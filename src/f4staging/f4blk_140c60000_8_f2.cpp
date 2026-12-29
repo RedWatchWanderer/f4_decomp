@@ -8,12 +8,11 @@
 // @f4 0x140c684e0
 namespace f4m_140c684e0 {
 class BGSAttackData;
-
 class TESObjectREFR
 {
 public:
+    float GetDistanceFromReference(const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace) const;
     float GetScale() const;
-    float GetDistanceFromReference(const TESObjectREFR* apTarget, bool abIgnoreDisabled, bool abIgnoreHeight) const;
 };
 
 class Actor : public TESObjectREFR
@@ -25,69 +24,76 @@ public:
 class CombatUtilities
 {
 public:
-    static float GetAttackerTargetExtents(const Actor* apAttacker, const Actor* apTarget);
-    static bool IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR* apTarget, BGSAttackData* apAttackData,
-                                          float afAngleMult, float* afOutDelta, bool abUnk);
     static float CalculateMeleeDistanceSquared(const Actor* apAttacker, const Actor* apTarget);
+    static float GetAttackerTargetExtents(const Actor* apAttacker, const Actor* apTarget);
+    static bool IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR* apTarget, BGSAttackData* apAttackData, float afAngleMult, float* afDelta, bool abStriking);
 };
 
-extern float DAT_1437286b8; // fCombatDistance.uValue.f
+extern float DAT_1437286b8;   // the setting fCombatDistance
+
+class MagicItem;
+class MagicTarget;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
 
 class MagicCaster
 {
 public:
     virtual ~MagicCaster();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V0A();
-    virtual void V0B();
-    virtual void V0C();
-    virtual void V0D();
-    virtual TESObjectREFR* GetCasterObjectReference(Actor** apActor) const;
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;   // slot 14
 
 private:
     void CheckPotentialTouchTarget(Actor* apTarget, Actor** apClosestActor, float* afClosestDelta);
 };
 
+// Keeps the target if it is in reach, in front of the caster, and closer to straight ahead than the one so far.
 // src: PC_PDB_2019 0x140c684e0
 void MagicCaster::CheckPotentialTouchTarget(Actor* apTarget, Actor** apClosestActor, float* afClosestDelta)
 {
-    Actor* pactor = nullptr;
-    float reach;
-    float fdelta;
-    float distance;
+    Actor* pactor = NULL;
+    TESObjectREFR* pcaster = GetCasterObjectReference(&pactor);
 
-    TESObjectREFR* casterRef = GetCasterObjectReference(&pactor);
-
-    if (pactor != nullptr)
-        reach = pactor->GetReach() * pactor->GetScale();
-    else
-        reach = DAT_1437286b8;
-
-    if (pactor != nullptr) {
-        Actor* meleeAttacker = pactor;
-        float meleeSq = CombatUtilities::CalculateMeleeDistanceSquared(meleeAttacker, apTarget);
-        distance = sqrtf(meleeSq - CombatUtilities::GetAttackerTargetExtents(meleeAttacker, apTarget));
-        if (distance <= 0.0f)
-            distance = 0.0f;
+    float freach;
+    if (pactor) {
+        freach = pactor->GetReach() * pactor->GetScale();
     } else {
-        distance = casterRef->GetDistanceFromReference(apTarget, false, false);
+        freach = DAT_1437286b8;
     }
 
-    if (distance > reach)
+    float frange;
+    if (pactor) {
+        Actor* pattacker = pactor;
+        const float distanceSquared = CombatUtilities::CalculateMeleeDistanceSquared(pattacker, apTarget);
+        frange = sqrtf(distanceSquared - CombatUtilities::GetAttackerTargetExtents(pattacker, apTarget));
+        if (frange <= 0.0f) {
+            frange = 0.0f;
+        }
+    } else {
+        frange = pcaster->GetDistanceFromReference(apTarget, false, false);
+    }
+    if (frange > freach) {
         return;
+    }
 
-    fdelta = FLT_MAX;
-    if (pactor != nullptr && !CombatUtilities::IsTargetWithinStrikeAngle(pactor, apTarget, nullptr, 1.0f, &fdelta, false))
+    float fdelta = FLT_MAX;
+    if (pactor && !CombatUtilities::IsTargetWithinStrikeAngle(pactor, apTarget, NULL, 1.0f, &fdelta, false)) {
         return;
-
+    }
     if (fdelta <= *afClosestDelta) {
         *afClosestDelta = fdelta;
         *apClosestActor = apTarget;
@@ -97,15 +103,15 @@ void MagicCaster::CheckPotentialTouchTarget(Actor* apTarget, Actor** apClosestAc
 
 // @f4 0x140c68620
 namespace f4m_140c68620 {
-class NiPoint3;
 class Actor;
+class NiPoint3;
 class TESObjectREFR;
 
 template <class T>
-class NiPointer;
+class BSScrapArray;
 
 template <class T>
-class BSScrapArray;
+class NiPointer;
 
 class ProcessLists
 {
@@ -113,15 +119,14 @@ public:
     class GetActorsFilter
     {
     public:
-        virtual bool Check(Actor* apActor);
+        virtual bool IsValid(Actor* apActor);
     };
 
-    void GetActorsWithinRangeOfPointFilter(const NiPoint3& arPoint, float afRadius,
-        BSScrapArray<NiPointer<TESObjectREFR> >& arActorList, GetActorsFilter& arFilter) const;
+    void GetActorsWithinRangeOfPointFilter(const NiPoint3& arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> >& aRetArray, GetActorsFilter& arFilter) const;
 };
 
-extern float DAT_14372d328;
-extern ProcessLists* DAT_1458cee98;
+extern ProcessLists* DAT_1458cee98;   // the ProcessLists singleton
+extern float DAT_14372d328;           // the setting fMagicUnitsPerFoot
 
 class ActorTargetCheck : public ProcessLists::GetActorsFilter
 {
@@ -131,47 +136,49 @@ public:
     {
     }
 
-    virtual bool Check(Actor* apActor);
+    virtual bool IsValid(Actor* apActor);
 
-    const NiPoint3& rExplosionLocation;
-    Actor* pCaster;
-    bool bIgnoreLOS;
+    const NiPoint3& rExplosionLocation;   // 0x8
+    Actor* pCaster;                       // 0x10
+    bool bIgnoreLOS;                      // 0x18
 };
+
+class MagicItem;
+class MagicTarget;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
 
 class MagicCaster
 {
 public:
-    virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V0A();
-    virtual void V0B();
-    virtual void V0C();
-    virtual Actor* GetCasterAsActor() const;
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
 
 private:
-    void FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> >& arActorList,
-        const NiPoint3& arExplosionLocation, float afRadius, bool abConvertToWorldUnits,
-        bool abIgnoreLOS);
+    void FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> >& arActorList, const NiPoint3& arExplosionLocation, float afRadius, bool abConvertToWorldUnits, bool abIgnoreLOS);
 };
 
 // src: PC_PDB_2019 0x140c68620
-void MagicCaster::FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> >& arActorList,
-    const NiPoint3& arExplosionLocation, float afRadius, bool abConvertToWorldUnits,
-    bool abIgnoreLOS)
+void MagicCaster::FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> >& arActorList, const NiPoint3& arExplosionLocation, float afRadius, bool abConvertToWorldUnits, bool abIgnoreLOS)
 {
-    if (afRadius != 0.0f)
-    {
-        if (abConvertToWorldUnits)
+    if (afRadius != 0.0f) {
+        if (abConvertToWorldUnits) {
             afRadius *= DAT_14372d328;
-
+        }
         ActorTargetCheck filter(arExplosionLocation, GetCasterAsActor(), abIgnoreLOS);
         DAT_1458cee98->GetActorsWithinRangeOfPointFilter(arExplosionLocation, afRadius, arActorList, filter);
     }

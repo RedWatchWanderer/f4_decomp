@@ -5,11 +5,13 @@
 
 // @f4 0x140c662d0
 namespace f4m_140c662d0 {
-// The cost of the caster's current spell: the stored cost, or, while that still holds 1.0 and a spell is set, the
-// spell's cost calculated for the caster actor.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
 class Actor;
+class MagicTarget;
+class TESObjectREFR;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
 
 class MagicItem
 {
@@ -17,25 +19,25 @@ public:
     float GetCost(Actor* apActor) const;
 };
 
-extern float DAT_142c48d60;   // 1.0, the cost before it is calculated
+extern float DAT_142c48d60;   // 1.0f
 
 class MagicCaster
 {
 public:
     virtual ~MagicCaster();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual Actor* GetCasterAsActor() const;
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
 
     float GetCurrentSpellCost();
 
@@ -45,13 +47,15 @@ public:
     float fCurrentSpellCost;    // 0x38
 };
 
+// The stored cost, or the spell's cost for this caster while the stored one is still 1.
+// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 // src: PC_PDB_2019 0x140c662d0
 float MagicCaster::GetCurrentSpellCost()
 {
     if (fCurrentSpellCost == DAT_142c48d60) {
-        MagicItem* current = pCurrentSpell;
-        if (current) {
-            return current->GetCost(GetCasterAsActor());
+        MagicItem* pspell = pCurrentSpell;
+        if (pspell) {
+            return pspell->GetCost(GetCasterAsActor());
         }
     }
     return fCurrentSpellCost;

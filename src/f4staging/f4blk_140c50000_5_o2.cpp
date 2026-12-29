@@ -698,26 +698,22 @@ void* FUN_140c55b00(void* apArg1)
 
 // @f4 0x140c55b90
 namespace f4m_140c55b90 {
-namespace BSStringPool {
-struct Entry;
-}
-
-// The engine's fixed string.  src: RTTI (BSFixedString)
 class BSFixedString
 {
 public:
-    BSFixedString(const BSFixedString& other);
-    BSStringPool::Entry* pData;
+    BSFixedString(const BSFixedString& aRhs);
+
+    const char* pData;   // 0x0
 };
 
 class BSIntrusiveRefCounted
 {
 public:
     BSIntrusiveRefCounted() : uiRefCount(0) {}
-    uint32_t uiRefCount;
+
+    unsigned int uiRefCount;   // 0x0
 };
 
-// The animation graph channel.  src: RTTI (BSAnimationGraphChannel)
 class BSAnimationGraphChannel : public BSIntrusiveRefCounted
 {
 public:
@@ -726,15 +722,13 @@ public:
     virtual void PollChannelUpdateImpl(const bool) = 0;
     virtual void ResetImpl() = 0;
 
-    const BSFixedString ChannelName;   // +0x10
-    unsigned int iValue;               // +0x18
+    const BSFixedString ChannelName;   // 0x10
+    unsigned int iValue;               // 0x18
 };
 
-// Builds the channel from a name.  src: RTTI (BSAnimationGraphChannel)
 // src: PC_PDB_2019 0x140c55b90
 BSAnimationGraphChannel::BSAnimationGraphChannel(const BSFixedString& arChannelName)
-    : ChannelName(arChannelName)
-    , iValue(0)
+    : ChannelName(arChannelName), iValue(0)
 {
 }
 }   // namespace f4m_140c55b90
@@ -910,26 +904,30 @@ MagicItemDataCollector::~MagicItemDataCollector()
 
 // @f4 0x140c55da0
 namespace f4m_140c55da0 {
-class BSFixedString {
+// Both destructors are virtual in the game; declared plainly here because this one does not set the virtual table again.
+class BSFixedString
+{
 public:
     ~BSFixedString() throw();
 
-    char pad00[0x8];
+    const char* pData;   // 0x0
 };
 
 namespace BSAttachTechniques {
-struct AttachTechniqueInput {
+struct AttachTechniqueInput
+{
     ~AttachTechniqueInput() throw();
 
     char pad00[0x20];
 };
-}   // namespace BSAttachTechniques
+}
 
-struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput {
+struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
+{
     ~RefAttachTechniqueInput();
 
     char pad20[0x20];
-    BSFixedString TechniqueSuffix;
+    BSFixedString TechniqueSuffix;   // 0x40
 };
 
 // src: PC_PDB_2019 0x140c55da0

@@ -335,12 +335,13 @@ void FUN_140c56410()
 namespace f4m_140c56420 {
 class NiLight;
 
-class BSLight {
+class BSLight
+{
 public:
     NiLight* GetLight() const;
 
-    char pad00[0xb8];
-    NiLight* spLight;
+    char pad00[0xB8];
+    NiLight* spLight;   // 0xB8
 };
 
 // src: PC_PDB_2019 0x140c56420
@@ -352,12 +353,13 @@ NiLight* BSLight::GetLight() const
 
 // @f4 0x140c56430
 namespace f4m_140c56430 {
-class ActorMagicCaster {
+class ActorMagicCaster
+{
 public:
     bool IsFlagSet(unsigned int auiFlag) const;
 
-    char pad00[0xf8];
-    unsigned int uiFlags;
+    char pad00[0xF8];
+    unsigned int uiFlags;   // 0xF8
 };
 
 // src: PC_PDB_2019 0x140c56430
@@ -369,16 +371,18 @@ bool ActorMagicCaster::IsFlagSet(unsigned int auiFlag) const
 
 // @f4 0x140c56440
 namespace f4m_140c56440 {
-class NiRTTI {
+class NiRTTI
+{
 public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
+    const char* m_pcName;         // 0x0
+    const NiRTTI* m_pkBaseRTTI;   // 0x8
 };
 
-class BSTempEffect {
+class BSTempEffect
+{
 public:
-    virtual void unknown000();
-    virtual void unknown008();
+    virtual ~BSTempEffect();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 
     bool IsKindOf(const NiRTTI* pkRTTI) const;
@@ -387,12 +391,10 @@ public:
 // src: PC_PDB_2019 0x140c56440
 bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI) const
 {
-    const NiRTTI* pkCurrent = GetRTTI();
-    while (pkCurrent != nullptr)
-    {
-        if (pkCurrent == pkRTTI)
+    for (const NiRTTI* pkTmp = GetRTTI(); pkTmp; pkTmp = pkTmp->m_pkBaseRTTI) {
+        if (pkTmp == pkRTTI) {
             return true;
-        pkCurrent = pkCurrent->m_pkBaseRTTI;
+        }
     }
     return false;
 }
@@ -400,16 +402,18 @@ bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI) const
 
 // @f4 0x140c56480
 namespace f4m_140c56480 {
-class NiRTTI {
+class NiRTTI
+{
 public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
+    const char* m_pcName;         // 0x0
+    const NiRTTI* m_pkBaseRTTI;   // 0x8
 };
 
-class BSTempEffect {
+class BSTempEffect
+{
 public:
-    virtual void unknown000();
-    virtual void unknown008();
+    virtual ~BSTempEffect();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 
     static bool IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject);
@@ -418,17 +422,11 @@ public:
 // src: PC_PDB_2019 0x140c56480
 bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject)
 {
-    if (pkObject != nullptr)
-    {
-        const NiRTTI* pkCurrent = pkObject->GetRTTI();
-        if (pkCurrent != nullptr)
-        {
-            do
-            {
-                if (pkCurrent == pkRTTI)
-                    return true;
-                pkCurrent = pkCurrent->m_pkBaseRTTI;
-            } while (pkCurrent != nullptr);
+    if (pkObject) {
+        for (const NiRTTI* pkCurrent = pkObject->GetRTTI(); pkCurrent; pkCurrent = pkCurrent->m_pkBaseRTTI) {
+            if (pkCurrent == pkRTTI) {
+                return true;
+            }
         }
     }
     return false;
@@ -625,43 +623,68 @@ namespace
 
 // @f4 0x140c56920
 namespace f4m_140c56920 {
-class NiNode;
+class NiNode
+{
+public:
+    virtual ~NiNode();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        const long lcount = _InterlockedDecrement(&m_uiRefCount);
+        if (lcount == 0) {
+            DeleteThis();
+        }
+    }
+
+    long m_uiRefCount;   // 0x8
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer& operator=(T* apObject)
+    {
+        T* ptmp = m_pObject;
+        if (ptmp != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (ptmp) {
+                ptmp->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* m_pObject;   // 0x0
+};
 
 namespace BSAttachTechniques {
-struct AttachTechniqueInput {
+struct AttachTechniqueInput
+{
     void SetRoot(NiNode* apRoot);
 
     char pad00[0x8];
-    NiNode* spRoot;
+    NiPointer<NiNode> spRoot;   // 0x8
 };
+}
 
+// The first count and the last are those of a temporary pointer to the new root.
 // src: PC_PDB_2019 0x140c56920
-void AttachTechniqueInput::SetRoot(NiNode* apRoot)
+void BSAttachTechniques::AttachTechniqueInput::SetRoot(NiNode* apRoot)
 {
-    if (apRoot != 0) {
-        long lRefCount = _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<char*>(apRoot) + 0x8));
+    if (apRoot) {
+        apRoot->IncRefCount();
     }
-    NiNode* pOldRoot = spRoot;
-    if (pOldRoot != apRoot) {
-        if (apRoot != 0) {
-            long lRefCount = _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<char*>(apRoot) + 0x8));
-        }
-        spRoot = apRoot;
-        if (pOldRoot != 0) {
-            long lOldRefCount = _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<char*>(pOldRoot) + 0x8));
-            if (lOldRefCount == 0) {
-                (*reinterpret_cast<void (***)(NiNode*)>(pOldRoot))[1](pOldRoot);
-            }
-        }
-    }
-    if (apRoot != 0) {
-        long lRefCount = _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<char*>(apRoot) + 0x8));
-        if (lRefCount == 0) {
-            (*reinterpret_cast<void (***)(NiNode*)>(apRoot))[1](apRoot);
-        }
+    spRoot = apRoot;
+    if (apRoot) {
+        apRoot->DecRefCount();
     }
 }
-}   // namespace BSAttachTechniques
 }   // namespace f4m_140c56920
 
 // @f4 0x140c56980
@@ -735,127 +758,21 @@ bool MagicSystem_CastingSourceArraySmall4::SetSize(uint32_t newSize)
 // @f4 0x140c56a30
 namespace f4m_140c56a30 {
 namespace MagicSystem {
-enum Delivery : int;
-}   // namespace MagicSystem
+enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUNT };
+}
 
-class MagicItem {
+class MagicItem
+{
 public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
-    virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
-    virtual void VirtualSlot78();
-    virtual void VirtualSlot79();
-    virtual void VirtualSlot80();
-    virtual void VirtualSlot81();
-    virtual void VirtualSlot82();
-    virtual void VirtualSlot83();
-    virtual void VirtualSlot84();
-    virtual void VirtualSlot85();
-    virtual void VirtualSlot86();
-    virtual void VirtualSlot87();
-    virtual void VirtualSlot88();
-    virtual void VirtualSlot89();
-    virtual void VirtualSlot90();
-    virtual void VirtualSlot91();
-    virtual void VirtualSlot92();
-    virtual void VirtualSlot93();
-    virtual void VirtualSlot94();
-    virtual void VirtualSlot95();
-    virtual void VirtualSlot96();
-    virtual void VirtualSlot97();
-    virtual void VirtualSlot98();
-    virtual void VirtualSlot99();
-    virtual void VirtualSlot100();
-    virtual void VirtualSlot101();
-    virtual void VirtualSlot102();
-    virtual void VirtualSlot103();
-    virtual void VirtualSlot104();
-    virtual void VirtualSlot105();
-    virtual void VirtualSlot106();
-    virtual MagicSystem::Delivery GetDelivery() const;
-
+    // Slot 107.
+    MagicSystem::Delivery GetDelivery() const { return (*reinterpret_cast<MagicSystem::Delivery (***)(const MagicItem*)>(const_cast<MagicItem*>(this)))[107](this); }
     bool UsesProjectile() const;
 };
 
 // src: PC_PDB_2019 0x140c56a30
 bool MagicItem::UsesProjectile() const
 {
-    return static_cast<int>(GetDelivery()) == 2;
+    return GetDelivery() == MagicSystem::AIMED;
 }
 }   // namespace f4m_140c56a30
 

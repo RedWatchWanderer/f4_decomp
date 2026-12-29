@@ -5,186 +5,88 @@
 
 // @f4 0x140c53360
 namespace f4m_140c53360 {
-namespace MagicSystem {
-enum CastingSource : int;
+class EffectItem;
+class MagicTarget;
+class SpellItem;
+class TESObjectREFR;
 
-enum CannotCastReason : int
-{
-    NOCAST_OK = 0,
-    NOCAST_MAGICKA = 1,
-    NOCAST_POWERUSED = 2,
-    NOCAST_RANGEDUNDERWATER = 3,
-    NOCAST_MULTIPLECAST = 4,
-    NOCAST_ITEM_CHARGE = 5,
-    NOCAST_CASTWHILESHOUTING = 6,
-    NOCAST_SHOUTWHILECASTING = 7,
-    NOCAST_SHOUTWHILERECOVERING = 8,
-    NOCAST_CUSTOMREASON_START = 0x64,
-};
+struct ActorValueInfo;
+namespace MagicSystem {
+enum CannotCastReason { NOCAST_OK, NOCAST_MAGICKA, NOCAST_POWERUSED, NOCAST_RANGEDUNDERWATER, NOCAST_MULTIPLECAST, NOCAST_ITEM_CHARGE, NOCAST_CASTWHILESHOUTING, NOCAST_SHOUTWHILECASTING, NOCAST_SHOUTWHILERECOVERING, NOCAST_CUSTOMREASON_START = 0x64 };
+enum CastingSource : int;
+enum CastingType { CONSTANT_EFFECT, FIRE_AND_FORGET, CONCENTRATION, CASTING_COUNT };
+enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUNT };
+enum SpellType { SPELL, DISEASE, POWER, LESSER_POWER, ABILITY, POISON, ENCHANTMENT, POTION, WORTCRAFT, LEVELED_SPELL, ADDICTION, VOICE_POWER, STAFF_ENCHANTMENT, SCROLL, SPELL_TYPE_COUNT };
 }
 
 namespace EffectArchetypes {
 enum ArchetypeID : int;
-bool IsFlagSet(ArchetypeID archetype, unsigned int flag);
+bool IsFlagSet(ArchetypeID aeID, unsigned int aiFlag);
 }
 
-struct ActorValueInfo;
-class SpellItem;
-struct EffectItem;
-
-struct ActorValueOwner
-{
-    float GetValue(const ActorValueInfo* value)
-    {
-        typedef float (*Getter)(ActorValueOwner*, const ActorValueInfo*);
-        Getter** table = reinterpret_cast<Getter**>(this);
-        return (*table)[0x8 / sizeof(Getter)](this, value);
-    }
-    float GetBaseValue(const ActorValueInfo* value)
-    {
-        typedef float (*Getter)(ActorValueOwner*, const ActorValueInfo*);
-        Getter** table = reinterpret_cast<Getter**>(this);
-        return (*table)[0x18 / sizeof(Getter)](this, value);
-    }
-};
-
-struct ActorHeader
-{
-    uint8_t data[0x58];
-};
-
-class Actor : public ActorHeader, public ActorValueOwner
+class ActorValueOwner
 {
 public:
-    unsigned char WhoIsCasting();
-    bool IsInCastPowerList(SpellItem* spell) const;
+    // Slots 1 and 3.
+    float GetActorValue(const ActorValueInfo& arInfo) { return (*reinterpret_cast<float (***)(ActorValueOwner*, const ActorValueInfo&)>(this))[1](this, arInfo); }
+    float GetBaseActorValue(const ActorValueInfo& arInfo) { return (*reinterpret_cast<float (***)(ActorValueOwner*, const ActorValueInfo&)>(this))[3](this, arInfo); }
 };
 
-struct EffectItemList
+struct ActorBases
 {
-    EffectItem** entries;
-    uint64_t unknown08;
-    uint32_t count;
+    char pad00[0x58];
+};
+
+class Actor : public ActorBases, public ActorValueOwner
+{
+public:
+    bool IsInCastPowerList(SpellItem* apPower) const;
+    unsigned char WhoIsCasting();
 };
 
 class MagicItem
 {
 public:
-    uint8_t pad00[0x98];
-    EffectItemList listOfEffects;   // 0x98
+    // Slots 103, 105 and 113.
+    MagicSystem::SpellType GetSpellType() { return (*reinterpret_cast<MagicSystem::SpellType (***)(MagicItem*)>(this))[103](this); }
+    MagicSystem::CastingType GetCastingType() { return (*reinterpret_cast<MagicSystem::CastingType (***)(MagicItem*)>(this))[105](this); }
+    bool IsFood() { return (*reinterpret_cast<bool (***)(MagicItem*)>(this))[113](this); }
+    float GetCost(Actor* apActor) const;
 
-    int32_t State()
-    {
-        typedef int32_t (*Getter)(MagicItem*);
-        Getter** table = reinterpret_cast<Getter**>(this);
-        return (*table)[0x338 / sizeof(Getter)](this);
-    }
-    int32_t Mode()
-    {
-        typedef int32_t (*Getter)(MagicItem*);
-        Getter** table = reinterpret_cast<Getter**>(this);
-        return (*table)[0x348 / sizeof(Getter)](this);
-    }
-    bool IsLocked()
-    {
-        typedef bool (*Getter)(MagicItem*);
-        Getter** table = reinterpret_cast<Getter**>(this);
-        return (*table)[0x388 / sizeof(Getter)](this);
-    }
-    float GetCost(Actor* actor) const;
+    char pad00[0x98];
+    EffectItem** listOfEffects;   // 0x98 (the array's data pointer)
+    char padA0[0x8];
+    unsigned int uiEffectCount;   // 0xA8 (the array's size)
 };
 
-struct EffectSettingData
+class EffectSetting
 {
-    uint8_t pad00[0x60];
-    EffectArchetypes::ArchetypeID eArchetype; // 0x60
-    uint8_t pad64[0x20];
-    uint32_t eDelivery;                        // 0x84
+public:
+    char pad00[0xD0];
+    EffectArchetypes::ArchetypeID eArchetype;   // 0xD0
+    char padD4[0x20];
+    MagicSystem::Delivery eDelivery;            // 0xF4
 };
 
-struct EffectSetting
+class EffectItem
 {
-    uint8_t pad00[0x70];
-    EffectSettingData data; // 0x70
+public:
+    char pad00[0x10];
+    EffectSetting* pEffectSetting;   // 0x10
 };
 
-struct EffectItem
+class ActorValue
 {
-    uint64_t unknown00;
-    uint64_t unknown08;
-    EffectSetting* pEffectSetting; // 0x10
+public:
+    char pad00[0x28];
+    ActorValueInfo* pALCHEMY;   // 0x28
 };
 
-struct ActorValue
-{
-    uint8_t pad00[0x28];
-    ActorValueInfo* pALCHEMY; // 0x28
-};
-
-template <typename T>
+template <class T>
 class BSTSingletonImplicit
 {
 public:
     static T& QInstance();
-};
-
-class MagicCaster
-{
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual bool CheckCast(MagicItem* reference, bool useBonus, float* value, MagicSystem::CannotCastReason* reason, bool useBase);
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual bool GetIsDualCasting() const;
-
-    uint8_t pad08[0x20];
-    MagicItem* pCurrentSpell; // 0x28
-    int32_t eState;           // 0x30
-    uint8_t pad34[0x14];
-};
-
-class ActorMagicCaster : public MagicCaster
-{
-public:
-    enum Flags : int
-    {
-        DUAL_CAST = 1,
-        SKIP_CHECK_CAST = 2,
-        START_CLONE_TASK = 4,
-        CASTING_ART_ATTACHED = 8,
-        CHECK_DEFERRED_INTERRUPT = 0x10,
-        DEFER_INTERRUPT = 0x20,
-    };
-
-    uint8_t pad48[0x70];
-    Actor* pCasterActor;                         // 0xb8
-    uint8_t padC0[0x34];
-    MagicSystem::CastingSource eCastingSource;   // 0xf4
-    unsigned int uiFlags;                        // 0xf8
-
-    bool IsSkipCheckCast() const { return (uiFlags >> 1) & 1; }
-
-    virtual bool CheckCast(MagicItem* reference, bool useBonus, float* value, MagicSystem::CannotCastReason* reason, bool useBase);
-    virtual bool GetIsDualCasting() const;
 };
 
 class PlayerCharacter
@@ -193,154 +95,223 @@ public:
     static bool IsGodMode();
 };
 
+extern Actor* DAT_1459d6fd0;   // TESObjectREFR::pPlayerRefr
+
+class NiNode;
+
+namespace MagicSystem {
+enum SoundID : int;
+}
+
+class MagicCaster
+{
+public:
+    enum State { NO_SPELL, REQUEST, CHARGE, READY, CAST, RELEASE, FIND_TARGETS, ERR_SPELL_DISABLED, ERR_ALREADY_CASTING, ERR_CANNOT_CAST };
+
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;
+    virtual NiNode* GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl(MagicItem*);
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
+    virtual MagicSystem::CastingSource GetCastingSource() const;
+    virtual bool GetIsDualCasting() const;   // slot 23
+
+    char pad08[0x20];
+    MagicItem* pCurrentSpell;   // 0x28
+    State eState;               // 0x30
+    char pad34[0x14];
+};
+
+class ActorMagicCaster : public MagicCaster
+{
+public:
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
+
+    virtual bool CheckCast(MagicItem* apSpell, bool abDualCast, float* afEffectStrength, MagicSystem::CannotCastReason* apReason, bool abUseBaseMagicka);
+    virtual bool GetIsDualCasting() const;
+
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
+
+    char pad48[0x70];
+    Actor* pCasterActor;                         // 0xB8
+    char padC0[0x34];
+    MagicSystem::CastingSource eCastingSource;   // 0xF4
+    unsigned int uiFlags;                        // 0xF8
+};
+
 namespace MagicUtilities {
-const ActorValueInfo* GetAssociatedResource(const MagicItem* item, MagicSystem::CastingSource source);
-bool UsesResourceWhileCasting(const MagicItem* item, MagicSystem::CastingSource source);
-bool UsesResourceOnRelease(const MagicItem* item, MagicSystem::CastingSource source);
-MagicSystem::CannotCastReason GetAssociatedResourceReason(const MagicItem* item, MagicSystem::CastingSource source);
+const ActorValueInfo* GetAssociatedResource(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+MagicSystem::CannotCastReason GetAssociatedResourceReason(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+bool UsesResourceOnRelease(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+bool UsesResourceWhileCasting(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
 }
 
 class MagicFormulas
 {
 public:
-    static float CalcDualCastCost(ActorValueOwner* owner, float value);
-    static float GetWortcraftEffectStrength(float value);
+    static float CalcDualCastCost(ActorValueOwner*, float afSpellCost);
+    static float GetWortcraftEffectStrength(float afAlchemyLuckModded);
 };
 
 namespace ActiveEffectFactory {
-bool CheckCast(MagicCaster* caster, MagicItem* item, EffectItem* effect, unsigned int& reason);
+bool CheckCast(MagicCaster* apCaster, MagicItem* apSpell, EffectItem* apEffectItem, unsigned int& auiReason);
 }
 
-extern Actor* DAT_1459d6fd0;
-
+// Whether the actor can cast the spell now: the resource it costs, each of its effects, and the rules of its spell type.
 // src: PC_PDB_2019 0x140c53360
-bool ActorMagicCaster::CheckCast(MagicItem* reference, bool useBonus, float* value, MagicSystem::CannotCastReason* reason, bool useBase)
+bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afEffectStrength, MagicSystem::CannotCastReason* apReason, bool abUseBaseMagicka)
 {
-    bool result = true;
-    if (!IsSkipCheckCast()) {
-        if (reason)
-            *reason = MagicSystem::NOCAST_OK;
-        if (!reference && !pCurrentSpell) {
-            result = false;
+    bool bok = true;
+    if (!IsFlagSet(SKIP_CHECK_CAST)) {
+        if (apReason) {
+            *apReason = MagicSystem::NOCAST_OK;
+        }
+        if (!apSpell && !pCurrentSpell) {
+            bok = false;
         } else {
-            const bool unrestricted = pCasterActor == DAT_1459d6fd0 && PlayerCharacter::IsGodMode();
-            MagicItem* target = reference;
-            if (!reference) {
-                target = pCurrentSpell;
-                useBonus = GetIsDualCasting();
+            const bool bpcGod = pCasterActor == DAT_1459d6fd0 && PlayerCharacter::IsGodMode();
+            MagicItem* puseSpell = apSpell;
+            if (!apSpell) {
+                puseSpell = pCurrentSpell;
+                abDualCast = GetIsDualCasting();
             }
 
-            float required = 0.0f;
-            const ActorValueInfo* actorValue = MagicUtilities::GetAssociatedResource(target, eCastingSource);
-            if (actorValue) {
-                required = target->GetCost(pCasterActor);
-                if (useBonus)
-                    required = MagicFormulas::CalcDualCastCost(pCasterActor, required);
-            }
-
-            bool meetsValue = true;
-            if (!unrestricted && target) {
-                const int32_t eState = this->eState;
-                if (eState >= 0) {
-                    bool applies = false;
-                    switch (eState) {
-                    case 0:
-                    case 1:
-                        applies = actorValue != 0;
-                        break;
-                    case 4:
-                        applies = MagicUtilities::UsesResourceWhileCasting(target, eCastingSource);
-                        break;
-                    case 5:
-                        applies = MagicUtilities::UsesResourceOnRelease(target, eCastingSource);
-                        break;
-                    }
-                    if (applies && actorValue && required != 0.0f) {
-                        const float current = useBase ? pCasterActor->GetBaseValue(actorValue) : pCasterActor->GetValue(actorValue);
-                        if (target->Mode() == 2)
-                            meetsValue = current > 0.0f;
-                        else
-                            meetsValue = current >= required;
-                    }
+            float fspellCost = 0.0f;
+            const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(puseSpell, eCastingSource);
+            if (presource) {
+                fspellCost = puseSpell->GetCost(pCasterActor);
+                if (abDualCast) {
+                    fspellCost = MagicFormulas::CalcDualCastCost(pCasterActor, fspellCost);
                 }
             }
 
-            const bool scan = !target || target->State() != 6 || target->Mode() != 0;
-            bool blocked = false;
-            bool failed = false;
-            if (scan) {
-                unsigned int failure = 0;
-                for (uint32_t i = 0; i < target->listOfEffects.count && !blocked; ++i) {
-                    EffectItem* entry = target->listOfEffects.entries[i];
-                    if (!ActiveEffectFactory::CheckCast(this, reference, entry, failure)) {
-                        failed = true;
-                        if (reason)
-                            *reason = static_cast<MagicSystem::CannotCastReason>(failure);
+            bool benoughResource = true;
+            if (!bpcGod && puseSpell) {
+                const int estate = eState;
+                if (estate >= NO_SPELL) {
+                    bool bdoResourceCheck = false;
+                    switch (estate) {
+                    case NO_SPELL:
+                    case REQUEST:
+                        bdoResourceCheck = presource != NULL;
+                        break;
+                    case CAST:
+                        bdoResourceCheck = MagicUtilities::UsesResourceWhileCasting(puseSpell, eCastingSource);
+                        break;
+                    case RELEASE:
+                        bdoResourceCheck = MagicUtilities::UsesResourceOnRelease(puseSpell, eCastingSource);
                         break;
                     }
-                    if (entry) {
-                        const uint8_t mask = pCasterActor->WhoIsCasting();
-                        EffectSetting* pEffectSetting = entry->pEffectSetting;
-                        if (pEffectSetting->data.eDelivery == 0 && EffectArchetypes::IsFlagSet(pEffectSetting->data.eArchetype, 0x20))
-                        {
-                            const uint8_t bit = static_cast<uint8_t>(1 << eCastingSource);
-                            blocked = (mask & static_cast<uint8_t>(~bit)) != 0;
+                    if (bdoResourceCheck && presource && fspellCost != 0.0f) {
+                        const float favailableResource = abUseBaseMagicka ? pCasterActor->GetBaseActorValue(*presource) : pCasterActor->GetActorValue(*presource);
+                        if (puseSpell->GetCastingType() == MagicSystem::CONCENTRATION) {
+                            benoughResource = favailableResource > 0.0f;
+                        } else {
+                            benoughResource = favailableResource >= fspellCost;
                         }
                     }
                 }
             }
 
-            if (reason) {
-                if (!meetsValue)
-                    *reason = MagicUtilities::GetAssociatedResourceReason(target, eCastingSource);
-                else if (blocked)
-                    *reason = MagicSystem::NOCAST_MULTIPLECAST;
+            const bool bcheckSpell = !puseSpell || puseSpell->GetSpellType() != MagicSystem::ENCHANTMENT || puseSpell->GetCastingType() != MagicSystem::CONSTANT_EFFECT;
+            bool bmultiCastDQ = false;
+            bool beffectCheckFailed = false;
+            if (bcheckSpell) {
+                unsigned int uieffectReason = 0;
+                for (unsigned int i = 0; i < puseSpell->uiEffectCount && !bmultiCastDQ; ++i) {
+                    EffectItem* peffect = puseSpell->listOfEffects[i];
+                    if (!ActiveEffectFactory::CheckCast(this, apSpell, peffect, uieffectReason)) {
+                        beffectCheckFailed = true;
+                        if (apReason) {
+                            *apReason = static_cast<MagicSystem::CannotCastReason>(uieffectReason);
+                        }
+                        break;
+                    }
+                    if (peffect) {
+                        const unsigned char uccastersCasting = pCasterActor->WhoIsCasting();
+                        EffectSetting* psetting = peffect->pEffectSetting;
+                        if (psetting->eDelivery == MagicSystem::SELF && EffectArchetypes::IsFlagSet(psetting->eArchetype, 0x20)) {
+                            // Another of the actor's casters is casting.
+                            const unsigned char ucthisCaster = static_cast<unsigned char>(1 << eCastingSource);
+                            bmultiCastDQ = (uccastersCasting & static_cast<unsigned char>(~ucthisCaster)) != 0;
+                        }
+                    }
+                }
             }
 
-            if (failed) {
-                result = false;
+            if (apReason) {
+                if (!benoughResource) {
+                    *apReason = MagicUtilities::GetAssociatedResourceReason(puseSpell, eCastingSource);
+                } else if (bmultiCastDQ) {
+                    *apReason = MagicSystem::NOCAST_MULTIPLECAST;
+                }
+            }
+
+            if (beffectCheckFailed) {
+                bok = false;
             } else {
-                switch (target->State()) {
-                case 2:
-                    if (!unrestricted && pCasterActor->IsInCastPowerList(reinterpret_cast<SpellItem*>(target))) {
-                        if (reason)
-                            *reason = MagicSystem::NOCAST_POWERUSED;
-                        result = false;
+                switch (puseSpell->GetSpellType()) {
+                case MagicSystem::POWER:
+                    if (!bpcGod && pCasterActor->IsInCastPowerList(reinterpret_cast<SpellItem*>(puseSpell))) {
+                        if (apReason) {
+                            *apReason = MagicSystem::NOCAST_POWERUSED;
+                        }
+                        bok = false;
                         break;
                     }
-                case 3:
-                    if (!unrestricted && pCasterActor->IsInCastPowerList(reinterpret_cast<SpellItem*>(target))) {
-                        result = false;
+                    // falls through
+                case MagicSystem::LESSER_POWER:
+                    if (!bpcGod && pCasterActor->IsInCastPowerList(reinterpret_cast<SpellItem*>(puseSpell))) {
+                        bok = false;
                         break;
                     }
-                case 0:
-                    result = unrestricted || (meetsValue && !blocked);
+                    // falls through
+                case MagicSystem::SPELL:
+                    bok = bpcGod || (benoughResource && !bmultiCastDQ);
                     break;
-                case 5:
-                case 12:
-                    result = unrestricted || (meetsValue && !blocked);
+                case MagicSystem::POISON:
+                case MagicSystem::STAFF_ENCHANTMENT:
+                    bok = bpcGod || (benoughResource && !bmultiCastDQ);
                     break;
-                case 13:
-                    result = unrestricted || !blocked;
+                case MagicSystem::SCROLL:
+                    bok = bpcGod || !bmultiCastDQ;
                     break;
-                case 8:
-                    if (target->IsLocked()) {
-                        *value = 0.0f;
+                case MagicSystem::WORTCRAFT:
+                    if (puseSpell->IsFood()) {
+                        *afEffectStrength = 0.0f;
                     } else {
-                        const float skill = pCasterActor->GetValue(BSTSingletonImplicit<ActorValue>::QInstance().pALCHEMY);
-                        if (value)
-                            *value = MagicFormulas::GetWortcraftEffectStrength(skill);
+                        const float falchemyskill = pCasterActor->GetActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pALCHEMY);
+                        if (afEffectStrength) {
+                            *afEffectStrength = MagicFormulas::GetWortcraftEffectStrength(falchemyskill);
+                        }
                     }
-                    result = true;
+                    bok = true;
                     break;
-                case 6:
-                case 7:
-                    result = true;
+                case MagicSystem::ENCHANTMENT:
+                case MagicSystem::POTION:
+                    bok = true;
                     break;
                 }
             }
         }
     }
-    return result;
+    return bok;
 }
 }   // namespace f4m_140c53360

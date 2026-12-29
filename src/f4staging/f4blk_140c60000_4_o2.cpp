@@ -7,34 +7,36 @@
 namespace f4m_140c64a20 {
 class NiPoint3;
 class TESObjectREFR;
-class Projectile;
-
 class Explosion
 {
 public:
-    char pad00[0x53c];
-    float fOuterRadius;
+    char pad00[0x53C];
+    float fOuterRadius;   // 0x53C
+};
+
+class Projectile
+{
+public:
+    const NiPoint3& GetLocation() const { return *reinterpret_cast<const NiPoint3*>(Location); }
+
+    char pad00[0xD0];
+    float Location[4];   // 0xD0
+    char padE0[0x138];
+    float fPower;        // 0x218
 };
 
 class MagicCaster
 {
 public:
-    void FindTargets(const NiPoint3&, Projectile*, TESObjectREFR*, float, float, bool, bool);
     void FindTargets(Explosion* apExplosion, Projectile* apProjectile);
+    void FindTargets(const NiPoint3& arLocation, Projectile* apProjectile, TESObjectREFR* apCollidee, float afPowerScale, float afAreaOverride, bool abAreaOverrideInWorldUnits, bool);
 };
 
 // src: PC_PDB_2019 0x140c64a20
 void MagicCaster::FindTargets(Explosion* apExplosion, Projectile* apProjectile)
 {
-    if (!apExplosion || !apProjectile)
-        return;
-
-    const char* projectileBytes = reinterpret_cast<const char*>(apProjectile);
-    float outerRadius = apExplosion->fOuterRadius;
-    float projectileValue = *reinterpret_cast<const float*>(projectileBytes + 0x218);
-
-    FindTargets(*reinterpret_cast<const NiPoint3*>(projectileBytes + 0xd0),
-                apProjectile, nullptr, projectileValue, outerRadius,
-                true, true);
+    if (apExplosion && apProjectile) {
+        FindTargets(apProjectile->GetLocation(), apProjectile, NULL, apProjectile->fPower, apExplosion->fOuterRadius, true, true);
+    }
 }
 }   // namespace f4m_140c64a20

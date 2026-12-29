@@ -80,196 +80,72 @@ namespace f4m_140c6a130 {
 class MagicItem
 {
 public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
-    virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
-    virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-    virtual void unknown2a8();
-    virtual void unknown2b0();
-    virtual void unknown2b8();
-    virtual void unknown2c0();
-    virtual void unknown2c8();
-    virtual void unknown2d0();
-    virtual void unknown2d8();
-    virtual void unknown2e0();
-    virtual void unknown2e8();
-    virtual void unknown2f0();
-    virtual void unknown2f8();
-    virtual void unknown300();
-    virtual void unknown308();
-    virtual void unknown310();
-    virtual void unknown318();
-    virtual void unknown320();
-    virtual void unknown328();
-    virtual void unknown330();
-    virtual void unknown338();
-    virtual void unknown340();
-    virtual void unknown348();
-    virtual void unknown350();
-    virtual void unknown358();
-    virtual void unknown360();
-    virtual float unknown368() const;
-
+    // Slot 109.
+    float GetFixedCastDuration() const { return (*reinterpret_cast<float (***)(const MagicItem*)>(const_cast<MagicItem*>(this)))[109](this); }
     bool UsesFixedCastDuration(float* apfCastDurationOut) const;
 };
 
 // src: PC_PDB_2019 0x140c6a130
 bool MagicItem::UsesFixedCastDuration(float* apfCastDurationOut) const
 {
-    float value = unknown368();
-    if (apfCastDurationOut != NULL)
-        *apfCastDurationOut = value;
-    return value > 0.0f;
+    const float fcd = GetFixedCastDuration();
+    if (apfCastDurationOut) {
+        *apfCastDurationOut = fcd;
+    }
+    return fcd > 0.0f;
 }
 }   // namespace f4m_140c6a130
 
 // @f4 0x140c6a1d0
 namespace f4m_140c6a1d0 {
-class TESObjectREFR;
-class NiAVObject;
-
-struct NiRefObject {
-	virtual ~NiRefObject() {}
-	virtual void DeleteThis() {}
-	uint32_t m_uiRefCount; // +8
-};
-
-struct NiLight : NiRefObject {};
-struct BSLight : NiRefObject {};
-
-template <class T>
-struct NiPointer {
-	T* m_pObject;
-};
-
-struct REFR_LIGHT {
-	NiPointer<NiLight> spLight;
-	NiPointer<BSLight> spBSLight;
-	float fWantDimmer;
+struct HeldObject {
+    virtual ~HeldObject() {}
+    virtual void DeleteThis() {}
+    uint32_t refCount; // +8
 };
 
 struct SourceObject {
-	void** vtable;
+    void** vtable;
 };
 
-static inline void ReleaseRef(NiRefObject*& ref) {
-	NiRefObject* old = ref;
-	if (old) {
-		ref = 0;
-		uint32_t remaining = _InterlockedDecrement((long*)&old->m_uiRefCount);
-		if (remaining == 0) old->DeleteThis();
-	}
+static inline void ReleaseRef(HeldObject*& ref) {
+    HeldObject* old = ref;
+    if (old) {
+        ref = 0;
+        uint32_t remaining = _InterlockedDecrement((long*)&old->refCount);
+        if (remaining == 0) old->DeleteThis();
+    }
 }
 
-class MagicLight {
-public:
-	void* field00;
-	void* field08;
-	REFR_LIGHT LightData; // +0x10
-	void* field28;
-	bool bFadeIn;         // +0x30
-
-	// src: PC_PDB_2019 0x140c6a1d0
-	MagicLight(uint32_t aiLightID, TESObjectREFR* apRef);
-	void Init(uint32_t aiLightID, NiAVObject* apObj);
+struct HolderRecord {
+    void* field00;
+    void* field08;
+    HeldObject* first;   // +0x10
+    HeldObject* second;  // +0x18
+    float scale;         // +0x20
+    uint32_t pad24;
+    void* field28;
+    uint8_t flag30;
 };
 
-MagicLight::MagicLight(uint32_t aiLightID, TESObjectREFR* apRef)
+extern void FUN_140c6a630(HolderRecord* self, uint32_t id, void* target);
+
+HolderRecord* FUN_140c6a1d0(HolderRecord* self, uint32_t id, SourceObject* source)
 {
-	NiRefObject** slots = (NiRefObject**)&this->LightData.spLight;
-	this->field00 = 0;
-	slots[0] = 0;
-	slots[1] = 0;
-	this->field08 = 0;
-	ReleaseRef(slots[0]);
-	ReleaseRef(slots[1]);
-	this->LightData.fWantDimmer = 1.0f;
-	this->bFadeIn = false;
-	this->field28 = 0;
-	typedef void* (*GetTarget)(SourceObject*);
-	if (((GetTarget)((SourceObject*)apRef)->vtable[0x460 / 8])((SourceObject*)apRef))
-		this->Init(aiLightID, (NiAVObject*)((GetTarget)((SourceObject*)apRef)->vtable[0x460 / 8])((SourceObject*)apRef));
+    HeldObject** slots = &self->first;
+    self->field00 = 0;
+    slots[0] = 0;
+    slots[1] = 0;
+    self->field08 = 0;
+    ReleaseRef(slots[0]);
+    ReleaseRef(slots[1]);
+    self->scale = 1.0f;
+    self->flag30 = 0;
+    self->field28 = 0;
+    typedef void* (*GetTarget)(SourceObject*);
+    if (((GetTarget)source->vtable[0x460 / 8])(source))
+        FUN_140c6a630(self, id, ((GetTarget)source->vtable[0x460 / 8])(source));
+    return self;
 }
 }   // namespace f4m_140c6a1d0
 
@@ -354,15 +230,20 @@ MagicLight_140c6a290::MagicLight_140c6a290(unsigned int aiLightID, NiAVObject_14
 
 // @f4 0x140c6a330
 namespace f4m_140c6a330 {
-class NiNode;
-class NiLight;
-class BSLight;
-class TESObjectLIGH;
-class ShadowSceneNode;
+struct Object2;
+struct Object3;
+struct Object4;
 
-class NiNode
+struct MagicLight
 {
-public:
+    Object2* pParent;
+    void* pLightObject;
+    Object3* LightData;
+    Object4* field_18;
+};
+
+struct Object2
+{
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -428,58 +309,33 @@ public:
     int refCount;
 };
 
-class NiLight
+struct Object3
 {
-public:
     virtual void vf0();
     virtual void vf1();
     int refCount;
 };
 
-class BSLight
+struct Object4
 {
-public:
     virtual void vf0();
     virtual void vf1();
     int refCount;
 };
 
-class ShadowSceneNode
+extern void* DAT_146721b70;
+void FUN_14280fd90(void*, void*);
+
+void FUN_140c6a330(MagicLight* apThis)
 {
-public:
-    void RemoveLight(NiLight* apLight);
-};
-
-extern ShadowSceneNode* DAT_146721b70;
-
-struct REFR_LIGHT
-{
-    NiLight* spLight;
-    BSLight* spBSLight;
-    float fWantDimmer;
-};
-
-class MagicLight
-{
-public:
-    NiNode* pParent;
-    TESObjectLIGH* pLightObject;
-    REFR_LIGHT LightData;
-
-    ~MagicLight();
-};
-
-// src: PC_PDB_2019 0x140c6a330
-MagicLight::~MagicLight()
-{
-    if (pParent != 0)
+    if (apThis->pParent != 0)
     {
-        pParent->vf61(LightData.spLight);
+        apThis->pParent->vf61(apThis->LightData);
     }
-    if ((&pParent)[0] != 0)
+    if ((&apThis->pParent)[0] != 0)
     {
-        NiNode* parent = pParent;
-        (&pParent)[0] = 0;
+        Object2* parent = apThis->pParent;
+        (&apThis->pParent)[0] = 0;
         unsigned long count0 = _InterlockedDecrement((long*)&parent->refCount);
         if (count0 == 0)
         {
@@ -488,47 +344,47 @@ MagicLight::~MagicLight()
     }
     if (DAT_146721b70 != 0)
     {
-        DAT_146721b70->RemoveLight(LightData.spLight);
+        FUN_14280fd90(DAT_146721b70, apThis->LightData);
     }
-    if (LightData.spLight != 0)
+    if (apThis->LightData != 0)
     {
-        NiLight* lightData = LightData.spLight;
-        (&LightData.spLight)[0] = 0;
+        Object3* lightData = apThis->LightData;
+        (&apThis->LightData)[0] = 0;
         if (_InterlockedDecrement((long*)&lightData->refCount) == 0)
         {
             lightData->vf1();
         }
     }
-    if (LightData.spBSLight != 0)
+    if (apThis->field_18 != 0)
     {
-        BSLight* field18 = LightData.spBSLight;
-        (&LightData.spBSLight)[0] = 0;
+        Object4* field18 = apThis->field_18;
+        (&apThis->field_18)[0] = 0;
         if (_InterlockedDecrement((long*)&field18->refCount) == 0)
         {
             field18->vf1();
         }
     }
-    (&pLightObject)[0] = 0;
-    if (LightData.spBSLight != 0)
+    (&apThis->pLightObject)[0] = 0;
+    if (apThis->field_18 != 0)
     {
-        BSLight* field18 = LightData.spBSLight;
-        if (_InterlockedDecrement((long*)&LightData.spBSLight->refCount) == 0)
+        Object4* field18 = apThis->field_18;
+        if (_InterlockedDecrement((long*)&apThis->field_18->refCount) == 0)
         {
             field18->vf1();
         }
     }
-    if (LightData.spLight != 0)
+    if (apThis->LightData != 0)
     {
-        NiLight* lightData = LightData.spLight;
-        if (_InterlockedDecrement((long*)&LightData.spLight->refCount) == 0)
+        Object3* lightData = apThis->LightData;
+        if (_InterlockedDecrement((long*)&apThis->LightData->refCount) == 0)
         {
             lightData->vf1();
         }
     }
-    if (pParent != 0)
+    if (apThis->pParent != 0)
     {
-        NiNode* parent = pParent;
-        if (_InterlockedDecrement((long*)&pParent->refCount) == 0)
+        Object2* parent = apThis->pParent;
+        if (_InterlockedDecrement((long*)&apThis->pParent->refCount) == 0)
         {
             parent->vf1();
         }
@@ -538,55 +394,40 @@ MagicLight::~MagicLight()
 
 // @f4 0x140c6a550
 namespace f4m_140c6a550 {
-class TESObjectREFR;
-class NiAVObject;
+struct Cls_140c6a550 {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+};
 
-class NiAVObject
-{
-public:
+struct RefCounted_140c6a550 {
     void* vtable;
     volatile long refCount;
 };
 
-struct REFR_LIGHT
+extern "C" void FUN_140c6a550(Cls_140c6a550* self, void* arg)
 {
-    void* spLight;
-};
-
-class MagicLight
-{
-public:
-    NiAVObject* pParent;
-    void* pLightObject;
-    REFR_LIGHT LightData;
-
-    void Transfer(TESObjectREFR* apRef);
-};
-
-// src: PC_PDB_2019 0x140c6a550
-void MagicLight::Transfer(TESObjectREFR* apRef)
-{
-    void** vtbl = *reinterpret_cast<void***>(apRef);
-    void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(apRef);
+    void** vtbl = *reinterpret_cast<void***>(arg);
+    void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(arg);
     if (rax != nullptr) {
-        void** vtbl2 = *reinterpret_cast<void***>(apRef);
-        void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x8c])(apRef);
-        if (this->pLightObject != nullptr) {
-            NiAVObject* rcx = this->pParent;
+        void** vtbl2 = *reinterpret_cast<void***>(arg);
+        void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x8c])(arg);
+        if (self->unk08 != nullptr) {
+            void* rcx = self->unk00;
             if (rcx != rax2) {
                 if (rax2 != nullptr) {
-                    _InterlockedIncrement(&reinterpret_cast<NiAVObject*>(rax2)->refCount);
+                    _InterlockedIncrement(&reinterpret_cast<RefCounted_140c6a550*>(rax2)->refCount);
                 }
-                this->pParent = reinterpret_cast<NiAVObject*>(rax2);
+                self->unk00 = rax2;
                 if (rcx != nullptr) {
-                    if (_InterlockedDecrement(&rcx->refCount) == 0) {
+                    if (_InterlockedDecrement(&reinterpret_cast<RefCounted_140c6a550*>(rcx)->refCount) == 0) {
                         void** vtbl3 = *reinterpret_cast<void***>(rcx);
                         reinterpret_cast<void(*)(void*)>(vtbl3[1])(rcx);
                     }
                 }
             }
-            NiAVObject* rcx2 = this->pParent;
-            void* rdx = this->LightData.spLight;
+            void* rcx2 = self->unk00;
+            void* rdx = self->unk10;
             void** vtbl4 = *reinterpret_cast<void***>(rcx2);
             reinterpret_cast<void(*)(void*, void*, bool)>(vtbl4[0x3a])(rcx2, rdx, true);
         }
@@ -596,46 +437,39 @@ void MagicLight::Transfer(TESObjectREFR* apRef)
 
 // @f4 0x140c6a5d0
 namespace f4m_140c6a5d0 {
-class NiAVObject
-{
-public:
+struct RefCounted_140c6a5d0 {
     void* vtable;
     volatile long refCount;
 };
 
-class MagicLight
-{
-public:
-    NiAVObject* pParent;
-    void* pLightObject;
-    void* LightData; // REFR_LIGHT LightData (+0x10)
-
-    void Transfer(NiAVObject* apObj);
+struct Cls_140c6a5d0 {
+    RefCounted_140c6a5d0* ptr;
+    void* unk08;
+    void* unk10;
 };
 
-// src: PC_PDB_2019 0x140c6a5d0
-void MagicLight::Transfer(NiAVObject* apObj)
+extern "C" void FUN_140c6a5d0(Cls_140c6a5d0* self, RefCounted_140c6a5d0* ptr)
 {
-    if (this->pLightObject == nullptr) {
+    if (self->unk08 == nullptr) {
         return;
     }
-    NiAVObject* old = this->pParent;
-    if (old != apObj) {
-        if (apObj != nullptr) {
-            _InterlockedIncrement(&apObj->refCount);
+    RefCounted_140c6a5d0* old = self->ptr;
+    if (old != ptr) {
+        if (ptr != nullptr) {
+            _InterlockedIncrement(&ptr->refCount);
         }
-        this->pParent = apObj;
+        self->ptr = ptr;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(old);
-                reinterpret_cast<void(*)(NiAVObject*)>(vtbl[1])(old);
+                reinterpret_cast<void(*)(RefCounted_140c6a5d0*)>(vtbl[1])(old);
             }
         }
     }
-    NiAVObject* p = this->pParent;
-    void* arg = this->LightData;
+    RefCounted_140c6a5d0* p = self->ptr;
+    void* arg = self->unk10;
     void** vtbl = *reinterpret_cast<void***>(p);
-    reinterpret_cast<void(*)(NiAVObject*, void*, bool)>(vtbl[0x3a])(p, arg, true);
+    reinterpret_cast<void(*)(RefCounted_140c6a5d0*, void*, bool)>(vtbl[0x3a])(p, arg, true);
 }
 }   // namespace f4m_140c6a5d0
 
@@ -851,30 +685,19 @@ bool CheckTargetOverride(EffectItem* effect, CheckTargetArgs& args)
 
 // @f4 0x140c6ad80
 namespace f4m_140c6ad80 {
-class ActiveEffect;
-
-struct ActiveEffectListData
+struct PointerArray_140c6ad80
 {
-    void** data;
+    void** data;       
     uint32_t unk08;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t size;     
 };
 
-class ActiveEffectList
+void FUN_140c73040(PointerArray_140c6ad80* array, uint32_t index, int mode);
+
+void FUN_140c6ad80(PointerArray_140c6ad80* array, void* value)
 {
-public:
-    ActiveEffectListData DataA;
-
-    // src: PC_PDB_2019 0x140c6ad80
-    void Remove(ActiveEffect& arEffect);
-};
-
-void BSTArray_ActiveEffect_Remove(ActiveEffectListData* array, uint32_t aiIndex, int aiHowMany);
-
-void ActiveEffectList::Remove(ActiveEffect& arEffect)
-{
-    uint32_t size = this->DataA.size;
+    uint32_t size = array->size;
     uint32_t found = UINT32_MAX;
     uint32_t index = 0;
     if (size != 0)
@@ -883,39 +706,41 @@ void ActiveEffectList::Remove(ActiveEffect& arEffect)
         {
             if (found != UINT32_MAX)
                 break;
-            if (this->DataA.data[index] == &arEffect)
+            if (array->data[index] == value)
                 found = index;
             ++index;
         } while (index < size);
     }
     if (found != UINT32_MAX)
-        BSTArray_ActiveEffect_Remove(&this->DataA, found, 1);
+        FUN_140c73040(array, found, 1);
 }
 }   // namespace f4m_140c6ad80
 
 // @f4 0x140c6add0
 namespace f4m_140c6add0 {
 class ActiveEffect;
-class BGSSaveFormBuffer;
 class BGSSaveGameBuffer;
 
+// BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
+// src: PDB 1.10.155
 struct ActiveEffectArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
+// Active effect array plus the iteration guard.  src: PDB 1.10.155
 struct __declspec(align(8)) ActiveEffectList
 {
     ActiveEffectArray DataA;
     unsigned __int8 ucIterating;
 
-    // src: PC_PDB_2019 0x140c6add0
-    void Save(BGSSaveFormBuffer* apSaveGameBuffer) const;
+    void FUN_140c6add0(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
-void ActiveEffect__SaveActiveEffect(ActiveEffect* apEffect, BGSSaveFormBuffer* apSaveGameBuffer);
-void BGSSaveGameBuffer__SaveVariableSizedValue(BGSSaveGameBuffer* apSaveGameBuffer, uint32_t aiVariableValue);
+extern "C" void FUN_140c4faa0(ActiveEffect* apEffect, BGSSaveGameBuffer* apSaveGameBuffer);
+extern "C" void FUN_140d09c70(BGSSaveGameBuffer* apSaveGameBuffer, uint32_t auiValue);
 
-void ActiveEffectList::Save(BGSSaveFormBuffer* apSaveGameBuffer) const
+// ActiveEffectList::Save  // src: PDB 1.10.155
+void ActiveEffectList::FUN_140c6add0(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     uint32_t count;
     if (this != nullptr)
@@ -923,92 +748,50 @@ void ActiveEffectList::Save(BGSSaveFormBuffer* apSaveGameBuffer) const
     else
         count = 0;
 
-    BGSSaveGameBuffer__SaveVariableSizedValue(reinterpret_cast<BGSSaveGameBuffer*>(apSaveGameBuffer), count);
+    FUN_140d09c70(apSaveGameBuffer, count);
 
     for (uint32_t i = 0; i < count; ++i)
-        ActiveEffect__SaveActiveEffect(static_cast<ActiveEffect**>(DataA.data)[i], apSaveGameBuffer);
+        FUN_140c4faa0(static_cast<ActiveEffect**>(DataA.data)[i], apSaveGameBuffer);
 }
 }   // namespace f4m_140c6add0
 
 // @f4 0x140c6ae50
 namespace f4m_140c6ae50 {
-class BGSLoadGameBuffer
+struct Obj_140c6ae50
 {
-public:
-    unsigned int LoadVariableSizedValue();
+    virtual void Destroy(uint32_t flags);
+    volatile long refCount;     // 0x08
 };
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
+struct Src_140c6ae50;
+
+struct Array_140c6ae50
 {
+    Obj_140c6ae50** data;
 };
 
-class BSIntrusiveRefCounted
+void FUN_140c6afb0(Array_140c6ae50* self);
+uint32_t FUN_140d06dc0(Src_140c6ae50* src);
+void FUN_140c733a0(Array_140c6ae50* self, uint32_t n);
+Obj_140c6ae50* FUN_140c4fb60(Src_140c6ae50* src);
+
+void FUN_140c6ae50(Array_140c6ae50* self, Src_140c6ae50* src)
 {
-public:
-    unsigned int uiRefCount;    // 0x00
-};
-
-class ActiveEffect : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~ActiveEffect();
-    static ActiveEffect* LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer);
-};
-
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-template <class T, class Ref>
-class BSTSmartPointer
-{
-public:
-    T* pPtr;
-};
-
-class BSTArrayHeapAllocator;
-
-template <class T, class Alloc>
-class BSTArray
-{
-public:
-    void* pBuffer;              // 0x00
-    unsigned int iAllocSize;    // 0x08
-    unsigned int pad0C;         // 0x0C
-    unsigned int iSize;         // 0x10
-
-    bool SetSize(unsigned int aiNewSize);
-};
-
-class ActiveEffectList
-{
-public:
-    BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DataA;
-
-    void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    // src: PC_PDB_2019 0x140c6ae50
-    void Load(BGSLoadFormBuffer* apLoadGameBuffer);
-};
-
-// src: PC_PDB_2019 0x140c6ae50
-void ActiveEffectList::Load(BGSLoadFormBuffer* apLoadGameBuffer)
-{
-    Revert(apLoadGameBuffer);
-    unsigned int saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
-    DataA.SetSize(saveGameArrayCount);
-    for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop)
+    FUN_140c6afb0(self);
+    uint32_t count = FUN_140d06dc0(src);
+    FUN_140c733a0(self, count);
+    for (uint32_t i = 0; i < count; ++i)
     {
-        ActiveEffect** slot = &static_cast<ActiveEffect**>(DataA.pBuffer)[arrayLoop];
-        ActiveEffect* newObj = ActiveEffect::LoadActiveEffect(apLoadGameBuffer);
-        ActiveEffect* old = *slot;
+        Obj_140c6ae50** slot = &self->data[i];
+        Obj_140c6ae50* newObj = FUN_140c4fb60(src);
+        Obj_140c6ae50* old = *slot;
         if (newObj != old)
         {
             if (newObj)
-                _InterlockedIncrement(reinterpret_cast<long*>(&newObj->uiRefCount));
+                _InterlockedIncrement(&newObj->refCount);
             *slot = newObj;
-            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)) == 0)
-                delete old;
+            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                old->Destroy(1);
         }
     }
 }
@@ -1016,32 +799,22 @@ void ActiveEffectList::Load(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140c6aef0
 namespace f4m_140c6aef0 {
-class BGSLoadFormBuffer;
+struct BGSLoadFormBuffer;
 
-class ActiveEffect
+struct ActiveEffect
 {
-public:
     void* vtable;
-    // src: PC_PDB_2019 0x140c6aef0
     void FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-class BSTPointerArray
+class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-public:
-    void* pBuffer;
-    unsigned int iAllocSize;
-    uint32_t unk0C;
-    unsigned int iSize;
 };
 
 struct ActiveEffectList
 {
     BSTPointerArray DataA;
     uint8_t ucIterating;
-
-    // src: PC_PDB_2019 0x140c6aef0
-    void FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 struct Flag
@@ -1049,25 +822,25 @@ struct Flag
     volatile uint32_t value;
 };
 
-extern "C" int BSTArray_ActiveEffect_Remove(BSTPointerArray* a, uint32_t aiIndex, uint32_t aiHowMany);
+extern "C" int FUN_140c73040(BSTPointerArray* a, uint32_t index, uint32_t count);
 
-void ActiveEffect::FinishLoad(BGSLoadFormBuffer* /*apLoadGameBuffer*/)
+void ActiveEffect::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 }
 
-void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
+void FUN_140c6aef0(ActiveEffectList* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     uint32_t iterating = 0;
     Flag flag;
     flag.value = iterating;
 
-    void** iter = this->DataA.iSize == 0 ? 0 : (void**)this->DataA.pBuffer;
+    void** iter = apThis->DataA.size == 0 ? 0 : (void**)apThis->DataA.data;
 
     while (1)
     {
-        uint32_t count = this->DataA.iSize;
+        uint32_t count = apThis->DataA.size;
         iterating |= 1;
-        void** end = count == 0 ? 0 : (void**)((uint8_t*)this->DataA.pBuffer + (uint64_t)count * 8);
+        void** end = count == 0 ? 0 : (void**)((uint8_t*)apThis->DataA.data + (uint64_t)count * 8);
         {
             bool more = iter != end;
             if ((iterating & 1) != 0)
@@ -1083,9 +856,9 @@ void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
         }
         else
         {
-            uint64_t index = ((uint8_t*)iter - (uint8_t*)this->DataA.pBuffer) >> 3;
-            BSTArray_ActiveEffect_Remove(&this->DataA, (uint32_t)index, 1);
-            iter = (&this->DataA.iSize)[0] == 0 ? 0 : (void**)((uint8_t*)this->DataA.pBuffer + (uint64_t)(uint32_t)index * 8);
+            uint64_t index = ((uint8_t*)iter - (uint8_t*)apThis->DataA.data) >> 3;
+            FUN_140c73040(&apThis->DataA, (uint32_t)index, 1);
+            iter = (&apThis->DataA.size)[0] == 0 ? 0 : (void**)((uint8_t*)apThis->DataA.data + (uint64_t)(uint32_t)index * 8);
         }
     }
 }
@@ -1093,49 +866,36 @@ void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140c6afb0
 namespace f4m_140c6afb0 {
-class BGSLoadFormBuffer;
-class ActiveEffect;
-
-extern "C" void TaskQueueInterface__QueueDeleteActiveEffect(void* manager, ActiveEffect* apEffect);
+extern "C" void FUN_140d5c100(void* self, void* item);
 extern "C" void* DAT_145ac64f0;
 
-struct ActiveEffectListData
-{
-    ActiveEffect** data;
+struct Cls_140c6afb0 {
+    void** data;
     uint8_t unk08[8];
     uint32_t size;
-};
-
-class ActiveEffectList
-{
-public:
-    ActiveEffectListData DataA;
-
-    // src: PC_PDB_2019 0x140c6afb0
-    void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 struct RefCounted_140c6afb0 {
     volatile long refCount;
 };
 
-void ActiveEffectList::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+extern "C" void FUN_140c6afb0(Cls_140c6afb0* self, void* arg)
 {
-    if (this->DataA.size == 0) {
+    if (self->size == 0) {
         return;
     }
     do {
-        uint32_t idx = this->DataA.size - 1;
-        ActiveEffect* item = this->DataA.data[idx];
-        if (item != nullptr && apLoadGameBuffer != nullptr) {
+        uint32_t idx = self->size - 1;
+        void* item = self->data[idx];
+        if (item != nullptr && arg != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(item);
-            reinterpret_cast<void(*)(ActiveEffect*, BGSLoadFormBuffer*)>(vtbl[0xe])(item, apLoadGameBuffer);
+            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xe])(item, arg);
         }
-        TaskQueueInterface__QueueDeleteActiveEffect(DAT_145ac64f0, item);
+        FUN_140d5c100(DAT_145ac64f0, item);
 
-        uint32_t idx2 = this->DataA.size - 1;
-        ActiveEffect** slot = &this->DataA.data[idx2];
-        ActiveEffect* p = *slot;
+        uint32_t idx2 = self->size - 1;
+        void** slot = &self->data[idx2];
+        void* p = *slot;
         if (p != nullptr) {
             *slot = nullptr;
             RefCounted_140c6afb0* rc = reinterpret_cast<RefCounted_140c6afb0*>(reinterpret_cast<uint8_t*>(p) + 8);
@@ -1145,8 +905,8 @@ void ActiveEffectList::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
             }
         }
 
-        uint32_t idx3 = this->DataA.size - 1;
-        ActiveEffect* q = this->DataA.data[idx3];
+        uint32_t idx3 = self->size - 1;
+        void* q = self->data[idx3];
         if (q != nullptr) {
             RefCounted_140c6afb0* rc = reinterpret_cast<RefCounted_140c6afb0*>(reinterpret_cast<uint8_t*>(q) + 8);
             if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -1154,6 +914,6 @@ void ActiveEffectList::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
                 reinterpret_cast<void(*)(void*, int)>(vtbl[0])(q, 1);
             }
         }
-    } while (--this->DataA.size != 0);
+    } while (--self->size != 0);
 }
 }   // namespace f4m_140c6afb0
