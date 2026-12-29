@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdarg.h>
+#include "Scaleform_GFx_AS3_Tracer.h"
 
 // @f4 0x1420b6010
 namespace f4m_1420b6010 {
@@ -14,28 +15,9 @@ void FUN_1420b6010(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_1420b6010
 
 // @f4 0x1420b6020
-namespace f4m_1420b6020 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-namespace TR {
-enum MergeSet : int;
-}
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-
-class Tracer
-{
-private:
-    void JoinSNodesNoAssignment(unsigned __int64 rnum, Value& to, const Value& from, TR::MergeSet ms);
-};
-
 // src: PC_PDB_2019 0x1420b6020
 void Tracer::JoinSNodesNoAssignment(unsigned __int64 rnum, Value& to, const Value& from, TR::MergeSet ms)
 {
@@ -43,7 +25,6 @@ void Tracer::JoinSNodesNoAssignment(unsigned __int64 rnum, Value& to, const Valu
 }
 }
 }
-}   // namespace f4m_1420b6020
 
 // @f4 0x1420b6250
 namespace f4m_1420b6250 {

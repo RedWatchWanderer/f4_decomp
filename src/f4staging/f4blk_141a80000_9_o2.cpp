@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpConstraint.h"
+#include "hkpConstraintData.h"
 
 // @f4 0x141a89060
 namespace f4m_141a89060 {
@@ -463,42 +465,22 @@ void FUN_141a89520()
 }   // namespace f4m_141a89520
 
 // @f4 0x141a89530
-namespace f4m_141a89530 {
-class hkClass;
-
 extern const hkClass DAT_145b0bad0;   // hkpConstraintDataClass
-
-class hkpConstraintData
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141a89530
 const hkClass& hkpConstraintData::staticClass()
 {
     return DAT_145b0bad0;
 }
-}   // namespace f4m_141a89530
 
 // @f4 0x141a89540
-namespace f4m_141a89540 {
-class hkClass;
-
 extern const hkClass DAT_145b0bb20;   // hknpConstraintClass
-
-class hknpConstraint
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141a89540
 const hkClass& hknpConstraint::staticClass()
 {
     return DAT_145b0bb20;
 }
-}   // namespace f4m_141a89540
 
 // @f4 0x141a89550
 namespace f4m_141a89550 {

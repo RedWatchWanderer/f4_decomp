@@ -7,6 +7,8 @@
 #include <new>
 #include <stddef.h>
 #include "BSSimpleList.h"
+#include "BGSDebrisData.h"
+#include "BGSPreloadable.h"
 
 // @f4 0x1402ec050
 namespace f4m_1402ec050 {
@@ -326,36 +328,18 @@ void BSResource_IDArray::Clear(bool freeMemory)
 }   // namespace f4m_1402ec420
 
 // @f4 0x1402ec450
-namespace f4m_1402ec450 {
-class BGSPreloadable
-{
-public:
-    virtual ~BGSPreloadable();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1402ec450
 void BGSPreloadable::ClearDataComponent()
 {
 }
-}   // namespace f4m_1402ec450
 
 // @f4 0x1402ec460
-namespace f4m_1402ec460 {
 class BaseFormComponent;
-
-class BGSPreloadable
-{
-public:
-    virtual ~BGSPreloadable();
-    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x1402ec460
 void BGSPreloadable::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_1402ec460
 
 // @f4 0x1402ec510
 namespace f4m_1402ec510 {
@@ -385,21 +369,11 @@ uint64_t FUN_1402ec520(const Object_1402ec520* object)
 }   // namespace f4m_1402ec520
 
 // @f4 0x1402ec530
-namespace f4m_1402ec530 {
-struct BGSDebrisData
-{
-    bool GetHasCollisionData();
-
-    char pad00[0x52];
-    char cFlags;   // 0x52
-};
-
 // src: PC_PDB_2019 0x1402ec530
 bool BGSDebrisData::GetHasCollisionData()
 {
     return cFlags & 1;
 }
-}   // namespace f4m_1402ec530
 
 // @f4 0x1402ec540
 namespace f4m_1402ec540 {
@@ -456,19 +430,10 @@ OBJECT_TYPE GetBGSDebrisFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_1402ec580
 
 // @f4 0x1402ec590
-namespace f4m_1402ec590 {
-class BGSPreloadable
-{
-public:
-    virtual ~BGSPreloadable();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1402ec590
 void BGSPreloadable::InitializeDataComponent()
 {
 }
-}   // namespace f4m_1402ec590
 
 // @f4 0x1402ec5a0
 namespace f4m_1402ec5a0 {

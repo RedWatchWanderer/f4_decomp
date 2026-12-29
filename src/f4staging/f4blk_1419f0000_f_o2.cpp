@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkbLuaBase.h"
 
 // @f4 0x1419ff100
 namespace f4m_1419ff100 {
@@ -23,24 +24,11 @@ Quaternion_1419fe5d0* FUN_1419ff100(void* object, int typeIndex)
 }   // namespace f4m_1419ff100
 
 // @f4 0x1419ff160
-namespace f4m_1419ff160 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static bool isUserData(hkbInternal::lua_State* L, int i, const char* name);
-    static bool hkQuaternion_isType(hkbInternal::lua_State* L, int i);
-};
-
 // src: PC_PDB_2019 0x1419ff160
 bool hkbLuaBase::hkQuaternion_isType(hkbInternal::lua_State* L, int i)
 {
     return isUserData(L, i, "Havok.hkQuaternion");
 }
-}   // namespace f4m_1419ff160
 
 // @f4 0x1419ff180
 namespace f4m_1419ff180 {

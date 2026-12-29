@@ -7,6 +7,10 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include <DirectXMath.h>
+#include "BGSDecalEmitter.h"
+#include "BGSImpactData.h"
+#include "DECAL_DATA_DATA.h"
+#include "DecalData.h"
 
 // @f4 0x140187030
 namespace f4m_140187030 {
@@ -632,58 +636,18 @@ float BGSImpactData::GetDecalAngleThreshold() const
 }   // namespace f4m_140187540
 
 // @f4 0x140187550
-namespace f4m_140187550 {
-struct DECAL_DATA_DATA
-{
-    char pad00[0x20];
-    unsigned int iColor;   // 0x20
-};
-
-class DecalData
-{
-public:
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    unsigned int GetDecalColor() const;
-
-    char pad08[0x90];
-    DecalData DData;   // 0x98
-};
-
 // src: PC_PDB_2019 0x140187550
 unsigned int BGSImpactData::GetDecalColor() const
 {
     return DData.Data.iColor;
 }
-}   // namespace f4m_140187550
 
 // @f4 0x140187560
-namespace f4m_140187560 {
-struct DECAL_DATA_DATA
-{
-    char pad00[0x20];
-    unsigned int iColor;   // 0x20
-};
-
-class DecalData
-{
-public:
-    unsigned int GetDecalColor() const;
-
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140187560
 unsigned int DecalData::GetDecalColor() const
 {
     return Data.iColor;
 }
-}   // namespace f4m_140187560
 
 // @f4 0x140187570
 namespace f4m_140187570 {
@@ -695,27 +659,11 @@ float FUN_140187570(const void* record)
 }   // namespace f4m_140187570
 
 // @f4 0x140187580
-namespace f4m_140187580 {
-struct DECAL_DATA_DATA
-{
-    char pad00[0x4];
-    float fDecalMaxWidth;   // 0x4
-};
-
-class DecalData
-{
-public:
-    float GetDecalMaxWidth() const;
-
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140187580
 float DecalData::GetDecalMaxWidth() const
 {
     return Data.fDecalMaxWidth;
 }
-}   // namespace f4m_140187580
 
 // @f4 0x140187590
 namespace f4m_140187590 {
@@ -748,26 +696,11 @@ float BGSImpactData::GetDecalMinWidth() const
 }   // namespace f4m_140187590
 
 // @f4 0x1401875a0
-namespace f4m_1401875a0 {
-struct DECAL_DATA_DATA
-{
-    float fDecalMinWidth;   // 0x0
-};
-
-class DecalData
-{
-public:
-    float GetDecalMinWidth() const;
-
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1401875a0
 float DecalData::GetDecalMinWidth() const
 {
     return Data.fDecalMinWidth;
 }
-}   // namespace f4m_1401875a0
 
 // @f4 0x1401875b0
 namespace f4m_1401875b0 {
@@ -780,27 +713,11 @@ unsigned char FUN_1401875b0(void* self, void* a2)
 }   // namespace f4m_1401875b0
 
 // @f4 0x1401875c0
-namespace f4m_1401875c0 {
-struct DECAL_DATA_DATA
-{
-    char pad00[0x1c];
-    unsigned char cParallaxPasses;   // 0x1C
-};
-
-class DecalData
-{
-public:
-    unsigned char GetDecalParallaxPasses() const;
-
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1401875c0
 unsigned char DecalData::GetDecalParallaxPasses() const
 {
     return Data.cParallaxPasses;
 }
-}   // namespace f4m_1401875c0
 
 // @f4 0x1401875d0
 namespace f4m_1401875d0 {
@@ -819,27 +736,11 @@ float FUN_1401875d0(GetterSelf1401875d0* self)
 }   // namespace f4m_1401875d0
 
 // @f4 0x1401875e0
-namespace f4m_1401875e0 {
-struct DECAL_DATA_DATA
-{
-    char pad00[0x18];
-    float fParallaxScale;   // 0x18
-};
-
-class DecalData
-{
-public:
-    float GetDecalParallaxScale() const;
-
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1401875e0
 float DecalData::GetDecalParallaxScale() const
 {
     return Data.fParallaxScale;
 }
-}   // namespace f4m_1401875e0
 
 // @f4 0x1401875f0
 namespace f4m_1401875f0 {
@@ -873,48 +774,18 @@ float BGSImpactData::GetDecalShininess() const
 }   // namespace f4m_1401875f0
 
 // @f4 0x140187600
-namespace f4m_140187600 {
-struct DECAL_DATA_DATA
-{
-    char pad00[0x14];
-    float fShininess;   // 0x14
-};
-
-class DecalData
-{
-public:
-    float GetDecalShininess() const;
-
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140187600
 float DecalData::GetDecalShininess() const
 {
     return Data.fShininess;
 }
-}   // namespace f4m_140187600
 
 // @f4 0x140187610
-namespace f4m_140187610 {
-class BGSTextureSet;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    BGSTextureSet* GetDecalTextureSet() const;
-
-    char pad08[0x60];
-    BGSTextureSet* pDecalTextureSet;   // 0x68
-};
-
 // src: PC_PDB_2019 0x140187610
 BGSTextureSet* BGSImpactData::GetDecalTextureSet() const
 {
     return pDecalTextureSet;
 }
-}   // namespace f4m_140187610
 
 // @f4 0x140187620
 namespace f4m_140187620 {
@@ -932,22 +803,11 @@ bool FUN_140187620(const Flags* apThis)
 }   // namespace f4m_140187620
 
 // @f4 0x140187630
-namespace f4m_140187630 {
-class BGSDecalEmitter
-{
-public:
-    bool GetFinished();
-
-    char pad00[0x4];
-    bool bFinished;   // 0x4
-};
-
 // src: PC_PDB_2019 0x140187630
 bool BGSDecalEmitter::GetFinished()
 {
     return bFinished;
 }
-}   // namespace f4m_140187630
 
 // @f4 0x140187640
 namespace f4m_140187640 {
@@ -1154,25 +1014,11 @@ void** FUN_140187750()
 }   // namespace f4m_140187750
 
 // @f4 0x140187760
-namespace f4m_140187760 {
-class BGSTextureSet;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    BGSTextureSet* GetSecondaryDecalTextureSet() const;
-
-    char pad08[0x68];
-    BGSTextureSet* pDecalTextureSet2;   // 0x70
-};
-
 // src: PC_PDB_2019 0x140187760
 BGSTextureSet* BGSImpactData::GetSecondaryDecalTextureSet() const
 {
     return pDecalTextureSet2;
 }
-}   // namespace f4m_140187760
 
 // @f4 0x140187770
 namespace f4m_140187770 {
@@ -1296,21 +1142,6 @@ bool FlaggedRecord::FUN_1401877f0() const
 }   // namespace f4m_1401877f0
 
 // @f4 0x140187800
-namespace f4m_140187800 {
-struct DECAL_DATA_DATA
-{
-    char pad00[0x1d];
-    unsigned char cFlags;   // 0x1D
-};
-
-class DecalData
-{
-public:
-    bool HasParallaxShadows() const;
-
-    DECAL_DATA_DATA Data;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140187800
 bool DecalData::HasParallaxShadows() const
 {
@@ -1318,7 +1149,6 @@ bool DecalData::HasParallaxShadows() const
         return true;
     return false;
 }
-}   // namespace f4m_140187800
 
 // @f4 0x140187810
 namespace f4m_140187810 {

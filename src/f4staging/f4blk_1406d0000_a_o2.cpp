@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BGSVisitProceduresInitActorLocation.h"
+#include "PathingRequestFlyAction.h"
 
 // @f4 0x1406da010
 namespace f4m_1406da010 {
@@ -247,23 +249,11 @@ void Object_1406da2d0::FUN_1406da2d0(uint32_t a_index)
 }   // namespace f4m_1406da2d0
 
 // @f4 0x1406da2f0
-namespace f4m_1406da2f0 {
-class BGSVisitProceduresInitActorLocation
-{
-public:
-    virtual ~BGSVisitProceduresInitActorLocation();
-    const bool QLookingForSafePos() const;
-
-    char pad08[0x17];
-    bool bLookingForSafePos;   // 0x1F
-};
-
 // src: PC_PDB_2019 0x1406da2f0
 const bool BGSVisitProceduresInitActorLocation::QLookingForSafePos() const
 {
     return bLookingForSafePos;
 }
-}   // namespace f4m_1406da2f0
 
 // @f4 0x1406da300
 namespace f4m_1406da300 {
@@ -357,63 +347,25 @@ void FUN_1406da350(RefCounted* apObject)
 }   // namespace f4m_1406da350
 
 // @f4 0x1406da370
-namespace f4m_1406da370 {
-enum DEFAULT_OBJECT : int;
-
-class PathingRequestFlyAction
-{
-public:
-    virtual ~PathingRequestFlyAction();
-    void SetActionType(DEFAULT_OBJECT aeActionType);
-
-    char pad08[0x158];
-    DEFAULT_OBJECT eActionType;   // 0x160
-};
-
 // src: PC_PDB_2019 0x1406da370
 void PathingRequestFlyAction::SetActionType(DEFAULT_OBJECT aeActionType)
 {
     eActionType = aeActionType;
 }
-}   // namespace f4m_1406da370
 
 // @f4 0x1406da380
-namespace f4m_1406da380 {
-class BGSVisitProceduresInitActorLocation
-{
-public:
-    virtual ~BGSVisitProceduresInitActorLocation();
-    void SetAllowMovingToSafePos(bool abAllowMovingToSafePos);
-
-    char pad08[0x18];
-    bool bAllowMovingToSafePos;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1406da380
 void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool abAllowMovingToSafePos)
 {
     bAllowMovingToSafePos = abAllowMovingToSafePos;
 }
-}   // namespace f4m_1406da380
 
 // @f4 0x1406da390
-namespace f4m_1406da390 {
-class PathingRequestFlyAction
-{
-public:
-    virtual ~PathingRequestFlyAction();
-    void SetDisableCollisionChecks(bool abDisableCollisionChecks);
-
-    char pad08[0x188];
-    bool bDisableCollisionChecks;   // 0x190
-};
-
 // src: PC_PDB_2019 0x1406da390
 void PathingRequestFlyAction::SetDisableCollisionChecks(bool abDisableCollisionChecks)
 {
     bDisableCollisionChecks = abDisableCollisionChecks;
 }
-}   // namespace f4m_1406da390
 
 // @f4 0x1406da3a0
 namespace f4m_1406da3a0 {

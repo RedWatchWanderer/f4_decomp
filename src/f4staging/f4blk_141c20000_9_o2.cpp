@@ -2,17 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiBlendAccumTransformInterpolator.h"
+#include "NiBlendInterpolator.h"
+#include "NiInterpolator.h"
 
 // @f4 0x141c29680
-namespace f4m_141c29680 {
-class NiObject;
-
-class NiBlendAccumTransformInterpolator
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiBlendAccumTransformInterpolator {
 // src: PC_PDB_2019 0x141c29680
 NiObject* Create()
@@ -20,7 +14,6 @@ NiObject* Create()
     return NiBlendAccumTransformInterpolator::CreateObject();
 }
 }
-}   // namespace f4m_141c29680
 
 // @f4 0x141c29690
 namespace f4m_141c29690 {
@@ -269,28 +262,11 @@ void NiBlendAccumTransformInterpolator::AccumArrayItem::SaveBinary(NiStream& kSt
 }   // namespace f4m_141c29880
 
 // @f4 0x141c29d10
-namespace f4m_141c29d10 {
-class NiStream;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c29d10
 void NiBlendInterpolator::LinkObject(NiStream& kStream)
 {
     NiInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c29d10
 
 // @f4 0x141c29d20
 namespace f4m_141c29d20 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <stdlib.h>
+#include "Scaleform_GFx_FontResource.h"
 
 // @f4 0x14230b020
 namespace f4m_14230b020 {
@@ -1579,16 +1580,8 @@ __int64 FUN_14230be40(const __int64* value)
 }   // namespace f4m_14230be40
 
 // @f4 0x14230be50
-namespace f4m_14230be50 {
 namespace Scaleform {
 namespace GFx {
-class FontResource
-{
-public:
-    virtual ~FontResource();
-    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14230be50
 unsigned int FontResource::GetResourceTypeCode() const
 {
@@ -1596,7 +1589,6 @@ unsigned int FontResource::GetResourceTypeCode() const
 }
 }
 }
-}   // namespace f4m_14230be50
 
 // @f4 0x14230be60
 namespace f4m_14230be60 {

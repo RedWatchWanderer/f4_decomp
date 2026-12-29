@@ -6,6 +6,11 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_WritePropertyFunctor.h"
 
 // @f4 0x1426ea030
 namespace f4m_1426ea030 {
@@ -967,18 +972,8 @@ bool NiAVObject::FUN_1426eaa90()
 }   // namespace f4m_1426eaa90
 
 // @f4 0x1426eaaa0
-namespace f4m_1426eaaa0 {
 namespace BSScript {
 namespace ObjBindPolicyInternal {
-class FindBoundObjectOnChildFunctor
-{
-public:
-    bool QFound() const;
-
-    char pad00[0x8];
-    bool bFound;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1426eaaa0
 bool FindBoundObjectOnChildFunctor::QFound() const
 {
@@ -986,21 +981,10 @@ bool FindBoundObjectOnChildFunctor::QFound() const
 }
 }
 }
-}   // namespace f4m_1426eaaa0
 
 // @f4 0x1426eaab0
-namespace f4m_1426eaab0 {
 namespace BSScript {
 namespace ObjBindPolicyInternal {
-class FindBoundObjectOnParentFunctor
-{
-public:
-    bool QFound() const;
-
-    char pad00[0x10];
-    bool bFound;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1426eaab0
 bool FindBoundObjectOnParentFunctor::QFound() const
 {
@@ -1008,7 +992,6 @@ bool FindBoundObjectOnParentFunctor::QFound() const
 }
 }
 }
-}   // namespace f4m_1426eaab0
 
 // @f4 0x1426eaac0
 namespace f4m_1426eaac0 {
@@ -1125,17 +1108,8 @@ int FUN_1426eab60(Owner_1426eab60* self) { return self->value; }
 }   // namespace f4m_1426eab60
 
 // @f4 0x1426eab70
-namespace f4m_1426eab70 {
 namespace BSScript {
 namespace ObjBindPolicyInternal {
-class CalculateAttachmentSizeFunctor
-{
-public:
-    unsigned int QSize() const;
-
-    unsigned int uiSize;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1426eab70
 unsigned int CalculateAttachmentSizeFunctor::QSize() const
 {
@@ -1143,20 +1117,10 @@ unsigned int CalculateAttachmentSizeFunctor::QSize() const
 }
 }
 }
-}   // namespace f4m_1426eab70
 
 // @f4 0x1426eab80
-namespace f4m_1426eab80 {
 namespace BSScript {
 namespace ObjBindPolicyInternal {
-class CalculatePropertySizeFunctor
-{
-public:
-    unsigned int QSize() const;
-
-    unsigned int uiSize;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1426eab80
 unsigned int CalculatePropertySizeFunctor::QSize() const
 {
@@ -1164,7 +1128,6 @@ unsigned int CalculatePropertySizeFunctor::QSize() const
 }
 }
 }
-}   // namespace f4m_1426eab80
 
 // @f4 0x1426eab90
 namespace f4m_1426eab90 {
@@ -1201,18 +1164,8 @@ uint32_t SubtractDwordFieldsAt4And8_1426eabb0(const uint32_t* fields) {
 }   // namespace f4m_1426eabb0
 
 // @f4 0x1426eabc0
-namespace f4m_1426eabc0 {
 namespace BSScript {
 namespace ObjBindPolicyInternal {
-class WritePropertyFunctor
-{
-public:
-    bool QSuccess() const;
-
-    char pad00[0x10];
-    bool bSuccess;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1426eabc0
 bool WritePropertyFunctor::QSuccess() const
 {
@@ -1220,7 +1173,6 @@ bool WritePropertyFunctor::QSuccess() const
 }
 }
 }
-}   // namespace f4m_1426eabc0
 
 // @f4 0x1426eabd0
 namespace f4m_1426eabd0 {

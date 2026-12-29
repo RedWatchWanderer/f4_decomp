@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "AITimeStamp.h"
+#include "CombatBehaviorContextChargingMovement.h"
 
 // @f4 0x14087d190
 namespace f4m_14087d190 {
@@ -481,30 +483,13 @@ void FUN_14087dce0(InitWithValue80* object, void* argument, uint32_t value)
 }   // namespace f4m_14087dce0
 
 // @f4 0x14087ddb0
-namespace f4m_14087ddb0 {
 extern float DAT_145ac7a08;   // AITimer::fTimer
-
-class AITimeStamp
-{
-public:
-    float fTimeStamp;   // 0x0
-};
-
-class CombatBehaviorContextChargingMovement
-{
-public:
-    void SetTimeUntilChargeRoarAllowed(float afTime);
-
-    char pad00[0x40];
-    AITimeStamp AllowChargeRoar;   // 0x40
-};
 
 // src: PC_PDB_2019 0x14087ddb0
 void CombatBehaviorContextChargingMovement::SetTimeUntilChargeRoarAllowed(float afTime)
 {
     AllowChargeRoar.fTimeStamp = DAT_145ac7a08 + afTime;
 }
-}   // namespace f4m_14087ddb0
 
 // @f4 0x14087dec0
 namespace f4m_14087dec0 {

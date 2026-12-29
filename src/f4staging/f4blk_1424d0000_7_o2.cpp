@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "DynamicNavmesh.h"
 
 
 // @f4 0x1424d7c40
@@ -71,18 +72,6 @@ void TimedOwner::FUN_1424d7c40()
 }   // namespace f4m_1424d7c40
 
 // @f4 0x1424d7f40
-namespace f4m_1424d7f40 {
-class DynamicNavmesh
-{
-public:
-    void Update();
-    void ForceUpdate();
-
-    char pad00[0x98];
-    float LastModificationTime;   // 0x98
-    bool bNeedsBuild;   // 0x9C
-};
-
 // src: PC_PDB_2019 0x1424d7f40
 void DynamicNavmesh::ForceUpdate()
 {
@@ -90,4 +79,4 @@ void DynamicNavmesh::ForceUpdate()
     LastModificationTime = 0;
     Update();
 }
-}   // namespace f4m_1424d7f40
+

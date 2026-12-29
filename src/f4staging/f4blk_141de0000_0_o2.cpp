@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
+#include "hkbBlendingTransitionEffect.h"
+#include "hkbCharacterControllerModifierInternalState.h"
+#include "hkbCombineTransformsModifier.h"
 
 // @f4 0x141de0150
 namespace f4m_141de0150 {
@@ -451,23 +454,13 @@ void* FUN_141de0540(unsigned __int64 size, void* p)
 }   // namespace f4m_141de0540
 
 // @f4 0x141de0550
-namespace f4m_141de0550 {
-class hkClass;
-
 extern const hkClass DAT_146565ce0;   // hkbBlendingTransitionEffectClass
-
-class hkbBlendingTransitionEffect
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de0550
 const hkClass& hkbBlendingTransitionEffect::staticClass()
 {
     return DAT_146565ce0;
 }
-}   // namespace f4m_141de0550
 
 // @f4 0x141de0560
 namespace f4m_141de0560 {
@@ -957,23 +950,13 @@ void* FUN_141de0a90(unsigned __int64 size, void* p)
 }   // namespace f4m_141de0a90
 
 // @f4 0x141de0aa0
-namespace f4m_141de0aa0 {
-class hkClass;
-
 extern const hkClass DAT_146565fb0;   // hkbCharacterControllerModifierInternalStateClass
-
-class hkbCharacterControllerModifierInternalState
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de0aa0
 const hkClass& hkbCharacterControllerModifierInternalState::staticClass()
 {
     return DAT_146565fb0;
 }
-}   // namespace f4m_141de0aa0
 
 // @f4 0x141de0ab0
 namespace f4m_141de0ab0 {
@@ -1276,23 +1259,13 @@ void* FUN_141de0cc0(unsigned __int64 size, void* p)
 }   // namespace f4m_141de0cc0
 
 // @f4 0x141de0cd0
-namespace f4m_141de0cd0 {
-class hkClass;
-
 extern const hkClass DAT_146566130;   // hkbCombineTransformsModifierClass
-
-class hkbCombineTransformsModifier
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de0cd0
 const hkClass& hkbCombineTransformsModifier::staticClass()
 {
     return DAT_146566130;
 }
-}   // namespace f4m_141de0cd0
 
 // @f4 0x141de0ce0
 namespace f4m_141de0ce0 {

@@ -5,126 +5,48 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiSequenceStreamHelper.h"
+#include "NiStringPalette.h"
+#include "NiTextKey.h"
+#include "NiTextKeyExtraData.h"
 
 // @f4 0x141c46230
-namespace f4m_141c46230 {
-class NiStream;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiSequenceStreamHelper : public NiObjectNET
-{
-public:
-    virtual void LoadBinary(NiStream& stream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c46230
 void NiSequenceStreamHelper::LoadBinary(NiStream& stream)
 {
     NiObjectNET::LoadBinary(stream);
 }
-}   // namespace f4m_141c46230
 
 // @f4 0x141c46240
-namespace f4m_141c46240 {
-class NiStream;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiSequenceStreamHelper : public NiObjectNET
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c46240
 void NiSequenceStreamHelper::LinkObject(NiStream& stream)
 {
     NiObjectNET::LinkObject(stream);
 }
-}   // namespace f4m_141c46240
 
 // @f4 0x141c46250
-namespace f4m_141c46250 {
-class NiStream;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiSequenceStreamHelper : public NiObjectNET
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c46250
 bool NiSequenceStreamHelper::RegisterStreamables(NiStream& stream)
 {
     return NiObjectNET::RegisterStreamables(stream);
 }
-}   // namespace f4m_141c46250
 
 // @f4 0x141c46260
-namespace f4m_141c46260 {
-class NiStream;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiSequenceStreamHelper : public NiObjectNET
-{
-public:
-    virtual void SaveBinary(NiStream& stream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c46260
 void NiSequenceStreamHelper::SaveBinary(NiStream& stream)
 {
     NiObjectNET::SaveBinary(stream);
 }
-}   // namespace f4m_141c46260
 
 // @f4 0x141c46270
-namespace f4m_141c46270 {
-class NiObject;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiSequenceStreamHelper : public NiObjectNET
-{
-public:
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c46270
 bool NiSequenceStreamHelper::IsEqual(NiObject* pObject)
 {
     return NiObjectNET::IsEqual(pObject);
 }
-}   // namespace f4m_141c46270
 
 // @f4 0x141c46280
 namespace f4m_141c46280 {
@@ -174,15 +96,6 @@ void* Create_NiSequenceStreamHelper_141c46280()
 }   // namespace f4m_141c46280
 
 // @f4 0x141c46330
-namespace f4m_141c46330 {
-class NiObject;
-
-class NiSequenceStreamHelper
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiSequenceStreamHelper {
 // src: PC_PDB_2019 0x141c46330
 NiObject* Create()
@@ -190,7 +103,6 @@ NiObject* Create()
     return NiSequenceStreamHelper::CreateObject();
 }
 }
-}   // namespace f4m_141c46330
 
 // @f4 0x141c46340
 namespace f4m_141c46340 {
@@ -317,52 +229,18 @@ void NiStringPalette::LoadBinary(NiStream* stream)
 }   // namespace f4m_141c463f0
 
 // @f4 0x141c464a0
-namespace f4m_141c464a0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiStringPalette : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c464a0
 void NiStringPalette::LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141c464a0
 
 // @f4 0x141c464b0
-namespace f4m_141c464b0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiStringPalette : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c464b0
 bool NiStringPalette::RegisterStreamables(NiStream& kStream)
 {
     return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c464b0
 
 // @f4 0x141c464c0
 namespace f4m_141c464c0 {
@@ -522,14 +400,7 @@ NiStringPalette* FUN_141c465e0()
 }   // namespace f4m_141c465e0
 
 // @f4 0x141c466a0
-namespace f4m_141c466a0 {
 class NiObject;
-
-class NiStringPalette
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_NiStringPalette {
 // src: PC_PDB_2019 0x141c466a0
@@ -538,7 +409,6 @@ NiObject* Create()
     return NiStringPalette::CreateObject();
 }
 }
-}   // namespace f4m_141c466a0
 
 // @f4 0x141c466b0
 namespace f4m_141c466b0 {
@@ -638,28 +508,11 @@ const NiRTTI* NiStringPalette::GetRTTI() const
 }   // namespace f4m_141c467a0
 
 // @f4 0x141c46af0
-namespace f4m_141c46af0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiTextKeyExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c46af0
 void NiTextKeyExtraData::LinkObject(NiStream& stream)
 {
     NiExtraData::LinkObject(stream);
 }
-}   // namespace f4m_141c46af0
 
 // @f4 0x141c46b00
 namespace f4m_141c46b00 {
@@ -765,15 +618,6 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 }   // namespace f4m_141c46b70
 
 // @f4 0x141c46d50
-namespace f4m_141c46d50 {
-class NiObject;
-
-class NiTextKeyExtraData
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiTextKeyExtraData {
 // src: PC_PDB_2019 0x141c46d50
 NiObject* Create()
@@ -781,7 +625,6 @@ NiObject* Create()
     return NiTextKeyExtraData::CreateObject();
 }
 }
-}   // namespace f4m_141c46d50
 
 // @f4 0x141c46d60
 namespace f4m_141c46d60 {
@@ -973,20 +816,11 @@ const NiRTTI* NiTextKeyExtraData::GetRTTI() const
 }   // namespace f4m_141c46fc0
 
 // @f4 0x141c46fd0
-namespace f4m_141c46fd0 {
-class NiTextKeyExtraData
-{
-public:
-    virtual ~NiTextKeyExtraData();
-    virtual bool KeepForExporterOnly() const;   // slot 41 in the game
-};
-
 // src: PC_PDB_2019 0x141c46fd0
 bool NiTextKeyExtraData::KeepForExporterOnly() const
 {
     return true;
 }
-}   // namespace f4m_141c46fd0
 
 // @f4 0x141c46fe0
 namespace f4m_141c46fe0 {
@@ -1007,18 +841,9 @@ void SetRecordValueAndPointer(Record_141c46fe0* record, void* object, unsigned i
 }   // namespace f4m_141c46fe0
 
 // @f4 0x141c46ff0
-namespace f4m_141c46ff0 {
-class NiTextKey
-{
-public:
-    void SetTime(float fTime);
-
-    float m_fTime;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141c46ff0
 void NiTextKey::SetTime(float fTime)
 {
     m_fTime = fTime;
 }
-}   // namespace f4m_141c46ff0
+

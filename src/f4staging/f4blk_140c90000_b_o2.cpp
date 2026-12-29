@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c90000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BGSAcousticSpace.h"
 
 
 // @f4 0x140c9b170
@@ -1240,46 +1241,18 @@ Entry_140c9be70* FUN_140c9be70(Entry_140c9be70* a_begin, Entry_140c9be70* a_end)
 }   // namespace f4m_140c9be70
 
 // @f4 0x140c9be90
-namespace f4m_140c9be90 {
-class TESRegion;
-
-class BGSAcousticSpace
-{
-public:
-    virtual ~BGSAcousticSpace();
-    TESRegion* GetRegion() const;
-
-    char pad08[0x68];
-    TESRegion* pSoundRegion;   // 0x70
-};
-
 // src: PC_PDB_2019 0x140c9be90
 TESRegion* BGSAcousticSpace::GetRegion() const
 {
     return pSoundRegion;
 }
-}   // namespace f4m_140c9be90
 
 // @f4 0x140c9bea0
-namespace f4m_140c9bea0 {
-class BGSReverbParameters;
-
-class BGSAcousticSpace
-{
-public:
-    virtual ~BGSAcousticSpace();
-    BGSReverbParameters* GetReverbType() const;
-
-    char pad08[0x70];
-    BGSReverbParameters* pReverbType;   // 0x78
-};
-
 // src: PC_PDB_2019 0x140c9bea0
 BGSReverbParameters* BGSAcousticSpace::GetReverbType() const
 {
     return pReverbType;
 }
-}   // namespace f4m_140c9bea0
 
 // @f4 0x140c9beb0
 namespace f4m_140c9beb0 {

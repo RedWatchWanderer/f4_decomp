@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "FindClosestLandingZoneFunctor.h"
+#include "FindClosestPerchFunctor.h"
 
 // @f4 0x14049d010
 namespace f4m_14049d010 {
@@ -260,100 +262,39 @@ void FUN_14049d660()
 }   // namespace f4m_14049d660
 
 // @f4 0x14049d670
-namespace f4m_14049d670 {
-class TESObjectREFR;
-
-class FindClosestLandingZoneFunctor
-{
-public:
-    TESObjectREFR* QClosestCrashMarker() const;
-
-    char pad00[0x20];
-    TESObjectREFR* pClosestCrashMarker;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14049d670
 TESObjectREFR* FindClosestLandingZoneFunctor::QClosestCrashMarker() const
 {
     return pClosestCrashMarker;
 }
-}   // namespace f4m_14049d670
 
 // @f4 0x14049d680
-namespace f4m_14049d680 {
-class FindClosestLandingZoneFunctor
-{
-public:
-    float QClosestCrashMarkerDistanceSquared() const;
-
-    char pad00[0x18];
-    float fClosestCrashMarkerDistanceSquared;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14049d680
 float FindClosestLandingZoneFunctor::QClosestCrashMarkerDistanceSquared() const
 {
     return fClosestCrashMarkerDistanceSquared;
 }
-}   // namespace f4m_14049d680
 
 // @f4 0x14049d690
-namespace f4m_14049d690 {
-class TESObjectREFR;
-
-class FindClosestLandingZoneFunctor
-{
-public:
-    TESObjectREFR* QClosestLandMarker() const;
-
-    char pad00[0x10];
-    TESObjectREFR* pClosestLandMarker;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14049d690
 TESObjectREFR* FindClosestLandingZoneFunctor::QClosestLandMarker() const
 {
     return pClosestLandMarker;
 }
-}   // namespace f4m_14049d690
 
 // @f4 0x14049d6a0
-namespace f4m_14049d6a0 {
-class FindClosestLandingZoneFunctor
-{
-public:
-    float QClosestLandMarkerDistanceSquared() const;
-
-    char pad00[0xc];
-    float fClosestLandMarkerDistanceSquared;   // 0xC
-};
-
 // src: PC_PDB_2019 0x14049d6a0
 float FindClosestLandingZoneFunctor::QClosestLandMarkerDistanceSquared() const
 {
     return fClosestLandMarkerDistanceSquared;
 }
-}   // namespace f4m_14049d6a0
 
 // @f4 0x14049d6b0
-namespace f4m_14049d6b0 {
-class TESObjectREFR;
-
-class FindClosestPerchFunctor
-{
-public:
-    TESObjectREFR* QClosestPerch() const;
-
-    char pad00[0x10];
-    TESObjectREFR* pClosestPerch;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14049d6b0
 TESObjectREFR* FindClosestPerchFunctor::QClosestPerch() const
 {
     return pClosestPerch;
 }
-}   // namespace f4m_14049d6b0
 
 // @f4 0x14049d6c0
 namespace f4m_14049d6c0 {

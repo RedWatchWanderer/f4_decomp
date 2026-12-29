@@ -8,6 +8,8 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
+#include "BSSceneGraph.h"
+#include "SceneGraph.h"
 
 // @f4 0x140d55030
 namespace f4m_140d55030 {
@@ -741,26 +743,6 @@ uint64_t FUN_140d55d60(uint64_t arg1)
 }   // namespace f4m_140d55d60
 
 // @f4 0x140d55e40
-namespace f4m_140d55e40 {
-class BSSceneGraph
-{
-public:
-    virtual ~BSSceneGraph();
-    virtual float GetNearDistance();   // slot 68 in the game
-
-    char pad08[0x158];
-};
-
-class SceneGraph : public BSSceneGraph
-{
-public:
-    virtual float GetNearDistance();   // slot 68 in the game
-
-    float fCustomNearDistance;   // 0x160
-    char pad164[0x4];
-    bool bCustomNearDistanceActive;   // 0x168
-};
-
 // src: PC_PDB_2019 0x140d55e40
 float SceneGraph::GetNearDistance()
 {
@@ -768,7 +750,6 @@ float SceneGraph::GetNearDistance()
         return fCustomNearDistance;
     return BSSceneGraph::GetNearDistance();
 }
-}   // namespace f4m_140d55e40
 
 // @f4 0x140d55e60
 namespace f4m_140d55e60 {

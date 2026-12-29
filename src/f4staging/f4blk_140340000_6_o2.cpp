@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESObjectSTAT.h"
+#include "TESObjectSTATData.h"
 
 // @f4 0x140346110
 namespace f4m_140346110 {
@@ -623,19 +625,10 @@ void LinkedForm::FUN_140346830() {
 }   // namespace f4m_140346830
 
 // @f4 0x1403468c0
-namespace f4m_1403468c0 {
-class TESObjectSTAT
-{
-public:
-    virtual ~TESObjectSTAT();
-    virtual void ClearData();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1403468c0
 void TESObjectSTAT::ClearData()
 {
 }
-}   // namespace f4m_1403468c0
 
 // @f4 0x1403468d0
 namespace f4m_1403468d0 {
@@ -1155,29 +1148,11 @@ float FUN_140346f70(const void* record)
 }   // namespace f4m_140346f70
 
 // @f4 0x140346f80
-namespace f4m_140346f80 {
-struct TESObjectSTATData
-{
-    char pad00[0x10];
-    float fLeafFrequency;   // 0x10
-};
-
-class TESObjectSTAT
-{
-public:
-    virtual ~TESObjectSTAT();
-    float QLeafFrequency() const;
-
-    char pad08[0xc8];
-    TESObjectSTATData data;   // 0xD0
-};
-
 // src: PC_PDB_2019 0x140346f80
 float TESObjectSTAT::QLeafFrequency() const
 {
     return data.fLeafFrequency;
 }
-}   // namespace f4m_140346f80
 
 // @f4 0x140346f90
 namespace f4m_140346f90 {

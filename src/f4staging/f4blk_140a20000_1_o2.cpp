@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140a20000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGFxShaderFXTarget.h"
+#include "HUDCompassMarkerBase.h"
 
 
 // @f4 0x140a211c0
@@ -62,30 +64,11 @@ bool FUN_140a21210(void* context, ManagedObject* const& object)
 }   // namespace f4m_140a21210
 
 // @f4 0x140a21450
-namespace f4m_140a21450 {
-class BSGFxShaderFXTarget
-{
-public:
-    virtual ~BSGFxShaderFXTarget();
-    void SetToHUDColor(bool aUseWarningColor);
-
-    char pad08[0xa8];
-};
-
-class HUDCompassMarkerBase : public BSGFxShaderFXTarget
-{
-public:
-    void SetCompassMarkerColor();
-
-    bool bShowHUDWarningColor;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x140a21450
 void HUDCompassMarkerBase::SetCompassMarkerColor()
 {
     SetToHUDColor(bShowHUDWarningColor);
 }
-}   // namespace f4m_140a21450
 
 // @f4 0x140a21470
 namespace f4m_140a21470 {

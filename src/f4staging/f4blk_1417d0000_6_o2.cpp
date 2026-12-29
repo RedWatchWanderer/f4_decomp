@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "havok_base.h"
+#include "RealArrayView.h"
 
 // @f4 0x1417d6000
 #pragma push_macro("HK_FORCE_INLINE")
@@ -595,18 +596,10 @@ void* FUN_1417d65f0(const View_1417d65f0* view, int index)
 }   // namespace f4m_1417d65f0
 
 // @f4 0x1417d6610
-namespace f4m_1417d6610 {
-struct RealArrayView
-{
-    virtual ~RealArrayView();
-    virtual void reserve(int);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1417d6610
 void RealArrayView::reserve(int)
 {
 }
-}   // namespace f4m_1417d6610
 
 // @f4 0x1417d6620
 namespace f4m_1417d6620 {
@@ -1625,16 +1618,6 @@ void RealArrayImplementation::setAll(const float* vals, int n)
 }   // namespace f4m_1417d6c30
 
 // @f4 0x1417d6cb0
-namespace f4m_1417d6cb0 {
-struct RealArrayView
-{
-    virtual ~RealArrayView();
-    virtual void setAll(const float* vals, int n);   // slot 28 in the game
-
-    char pad08[0x10];
-    float* m_data;   // 0x18
-};
-
 namespace hkString {
 void memCpy(void* dst, const void* src, int n);
 }
@@ -1644,7 +1627,6 @@ void RealArrayView::setAll(const float* vals, int n)
 {
     hkString::memCpy(m_data, vals, n * 4);
 }
-}   // namespace f4m_1417d6cb0
 
 // @f4 0x1417d6cd0
 namespace f4m_1417d6cd0 {

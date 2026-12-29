@@ -3,25 +3,17 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "Script.h"
 
 // @f4 0x1404ef080
-namespace f4m_1404ef080 {
 class Script;
-
 extern char DAT_1436f0bc9;   // Script::m_cButtonValue
-
-class Script
-{
-public:
-    static void HandleMessageMenu(char acButtonPressed);
-};
 
 // src: PC_PDB_2019 0x1404ef080
 void Script::HandleMessageMenu(char acButtonPressed)
 {
     DAT_1436f0bc9 = acButtonPressed;
 }
-}   // namespace f4m_1404ef080
 
 // @f4 0x1404ef3b0
 namespace f4m_1404ef3b0 {

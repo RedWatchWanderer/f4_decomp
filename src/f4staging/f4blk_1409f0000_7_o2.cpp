@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "PipboyCommand.h"
 
 // @f4 0x1409f7030
 namespace f4m_1409f7030 {
@@ -694,23 +695,10 @@ void* FUN_1409f7c40(void* apArg1, int apArg2)
 }   // namespace f4m_1409f7c40
 
 // @f4 0x1409f7ca0
-namespace f4m_1409f7ca0 {
-namespace Json {
-class Value;
-}
-
-class PipboyCommand
-{
-public:
-    virtual ~PipboyCommand();
-    virtual void Init(Json::Value&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1409f7ca0
 void PipboyCommand::Init(Json::Value&)
 {
 }
-}   // namespace f4m_1409f7ca0
 
 // @f4 0x1409f7cb0
 namespace f4m_1409f7cb0 {

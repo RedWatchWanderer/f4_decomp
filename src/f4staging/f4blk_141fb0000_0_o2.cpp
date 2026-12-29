@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hclBufferUsageTracker.h"
 
 // @f4 0x141fb0000
 namespace f4m_141fb0000 {
@@ -654,23 +655,11 @@ void FUN_141fb0710(const char* object, int index)
 }   // namespace f4m_141fb0710
 
 // @f4 0x141fb0730
-namespace f4m_141fb0730 {
-class hclClothData;
-
-class hclBufferUsageTracker
-{
-public:
-    const hclClothData* getClothData() const;
-
-    const hclClothData* m_clothData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141fb0730
 const hclClothData* hclBufferUsageTracker::getClothData() const
 {
     return m_clothData;
 }
-}   // namespace f4m_141fb0730
 
 // @f4 0x141fb0870
 namespace f4m_141fb0870 {

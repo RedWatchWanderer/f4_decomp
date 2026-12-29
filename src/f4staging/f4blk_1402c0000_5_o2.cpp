@@ -5,6 +5,12 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
+#include "BGSSceneActionPlayerDialogue.h"
+#include "TESTopic.h"
 
 // @f4 0x1402c5cc0
 namespace f4m_1402c5cc0 {
@@ -102,56 +108,12 @@ void FUN_1402c5d00(TopicLoadData_1402c5d00* data, void* second, Reader* reader)
 }   // namespace f4m_1402c5d00
 
 // @f4 0x1402c5d80
-namespace f4m_1402c5d80 {
-class TESForm
-{
-};
-
-class TESTopic : public TESForm
-{
-};
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 12 in the game
-
-    char pad08[0x18];
-};
-
-class BGSSceneActionConversationBase : public BGSSceneAction
-{
-public:
-    char pad20[0x70];
-};
-
-class BGSSceneActionPlayerDialogue : public BGSSceneActionConversationBase
-{
-public:
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 12 in the game
-
-    char pad90[0x48];
-    TESTopic* pTopic;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x1402c5d80
 void BGSSceneActionPlayerDialogue::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveFormID(pTopic, 0);
     BGSSceneAction::SaveGame(apSaveGameBuffer);
 }
-}   // namespace f4m_1402c5d80
 
 // @f4 0x1402c5dc0
 namespace f4m_1402c5dc0 {

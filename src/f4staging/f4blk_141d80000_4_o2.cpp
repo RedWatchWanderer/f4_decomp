@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "bhkPhysicsSystem.h"
+#include "bhkRagdollSystem.h"
 
 // @f4 0x141d84010
 namespace f4m_141d84010 {
@@ -133,60 +136,18 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
 }   // namespace f4m_141d84f20
 
 // @f4 0x141d84fb0
-namespace f4m_141d84fb0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class bhkPhysicsSystem : public NiObject
-{
-};
-
-class bhkRagdollSystem : public bhkPhysicsSystem
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141d84fb0
 void bhkRagdollSystem::LinkObject(NiStream& arStream)
 {
     NiObject::LinkObject(arStream);
 }
-}   // namespace f4m_141d84fb0
 
 // @f4 0x141d84fc0
-namespace f4m_141d84fc0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class bhkPhysicsSystem : public NiObject
-{
-};
-
-class bhkRagdollSystem : public bhkPhysicsSystem
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141d84fc0
 bool bhkRagdollSystem::RegisterStreamables(NiStream& arStream)
 {
     return NiObject::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141d84fc0
 
 // @f4 0x141d84fd0
 namespace f4m_141d84fd0 {

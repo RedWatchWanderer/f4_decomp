@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "AttackData.h"
+#include "BGSAttackData.h"
 
 // @f4 0x1410ad040
 namespace f4m_1410ad040 {
@@ -987,29 +989,11 @@ float CombatThreat::QRadius() const
 }   // namespace f4m_1410ad9c0
 
 // @f4 0x1410ad9d0
-namespace f4m_1410ad9d0 {
-struct AttackData
-{
-    char pad00[0x18];
-    float fStrikeAngle;   // 0x18
-};
-
-class BGSAttackData
-{
-public:
-    virtual ~BGSAttackData();
-    float QStrikeAngle() const;
-
-    char pad08[0x10];
-    AttackData Data;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1410ad9d0
 float BGSAttackData::QStrikeAngle() const
 {
     return Data.fStrikeAngle;
 }
-}   // namespace f4m_1410ad9d0
 
 // @f4 0x1410ad9e0
 namespace f4m_1410ad9e0 {

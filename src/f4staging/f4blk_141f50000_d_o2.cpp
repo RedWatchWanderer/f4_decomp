@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hkMemoryMeshTexture.h"
 
 // @f4 0x141f5d0b0
 namespace f4m_141f5d0b0 {
@@ -841,24 +842,13 @@ bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
 }   // namespace f4m_141f5d670
 
 // @f4 0x141f5d770
-namespace f4m_141f5d770 {
-class hkClass;
-
 extern const hkClass DAT_14656da00;   // hkMemoryMeshTextureClass
-
-class hkMemoryMeshTexture
-{
-public:
-    virtual ~hkMemoryMeshTexture();
-    virtual const hkClass* getClassType() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x141f5d770
 const hkClass* hkMemoryMeshTexture::getClassType() const
 {
     return &DAT_14656da00;
 }
-}   // namespace f4m_141f5d770
 
 // @f4 0x141f5d780
 namespace f4m_141f5d780 {

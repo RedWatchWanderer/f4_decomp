@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "hkProductFeatures.h"
 
 // @f4 0x141d8b5b0
 namespace f4m_141d8b5b0 {
@@ -467,15 +468,8 @@ void* DeletebhkCollisionFilter(void* object, uint32_t flags) {
 }   // namespace f4m_141d8bae0
 
 // @f4 0x141d8bbc0
-namespace f4m_141d8bbc0 {
-class hkProductFeatures
-{
-public:
-    static void initialize();
-};
-
 // src: PC_PDB_2019 0x141d8bbc0
 void hkProductFeatures::initialize()
 {
 }
-}   // namespace f4m_141d8bbc0
+

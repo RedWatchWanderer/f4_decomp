@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSLocAlias.h"
+#include "BGSRefAlias.h"
+#include "BGSStoryEvent.h"
 
 // @f4 0x1405f5110
 namespace f4m_1405f5110 {
@@ -389,25 +392,11 @@ uint32_t Flags::FUN_1405f5660() const
 }   // namespace f4m_1405f5660
 
 // @f4 0x1405f5670
-namespace f4m_1405f5670 {
-class TESCondition;
-
-class BGSRefAlias
-{
-public:
-    virtual ~BGSRefAlias();
-    TESCondition* QAliasConditions() const;
-
-    char pad08[0x38];
-    TESCondition* pConditions;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1405f5670
 TESCondition* BGSRefAlias::QAliasConditions() const
 {
     return pConditions;
 }
-}   // namespace f4m_1405f5670
 
 // @f4 0x1405f5680
 namespace f4m_1405f5680 {
@@ -555,23 +544,11 @@ void* Cls1405f5710::FUN_1405f5710()
 }   // namespace f4m_1405f5710
 
 // @f4 0x1405f5730
-namespace f4m_1405f5730 {
-class BGSLocAlias
-{
-public:
-    virtual ~BGSLocAlias();
-    unsigned int QClosestToAlias() const;
-
-    char pad08[0x50];
-    unsigned int uiClosestToAlias;   // 0x58
-};
-
 // src: PC_PDB_2019 0x1405f5730
 unsigned int BGSLocAlias::QClosestToAlias() const
 {
     return uiClosestToAlias;
 }
-}   // namespace f4m_1405f5730
 
 // @f4 0x1405f5740
 namespace f4m_1405f5740 {
@@ -604,25 +581,11 @@ uint16_t* GetOffset28IfWordAt20Equals0_1405f5750(uint16_t* fields) {
 }   // namespace f4m_1405f5750
 
 // @f4 0x1405f5760
-namespace f4m_1405f5760 {
-class TESCondition;
-
-class BGSLocAlias
-{
-public:
-    virtual ~BGSLocAlias();
-    TESCondition* QConditions() const;
-
-    char pad08[0x38];
-    TESCondition* pConditions;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1405f5760
 TESCondition* BGSLocAlias::QConditions() const
 {
     return pConditions;
 }
-}   // namespace f4m_1405f5760
 
 // @f4 0x1405f5770
 namespace f4m_1405f5770 {
@@ -823,22 +786,11 @@ bool NiAVObject::FUN_1405f5920()
 }   // namespace f4m_1405f5920
 
 // @f4 0x1405f5930
-namespace f4m_1405f5930 {
-class BGSStoryEvent
-{
-public:
-    unsigned int QEventIndex() const;
-
-    char pad00[0x4];
-    unsigned int uiIndex;   // 0x4
-};
-
 // src: PC_PDB_2019 0x1405f5930
 unsigned int BGSStoryEvent::QEventIndex() const
 {
     return uiIndex;
 }
-}   // namespace f4m_1405f5930
 
 // @f4 0x1405f5940
 namespace f4m_1405f5940 {

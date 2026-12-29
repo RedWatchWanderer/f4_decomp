@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "NiStream.h"
 
 // @f4 0x141bbb0e0
 namespace f4m_141bbb0e0 {
@@ -651,18 +652,10 @@ void FUN_141bbb870(Self* self)
 }   // namespace f4m_141bbb870
 
 // @f4 0x141bbb8c0
-namespace f4m_141bbb8c0 {
-class NiStream
-{
-protected:
-    void SetSelectiveUpdateFlagsForOldVersions();
-};
-
 // src: PC_PDB_2019 0x141bbb8c0
 void NiStream::SetSelectiveUpdateFlagsForOldVersions()
 {
 }
-}   // namespace f4m_141bbb8c0
 
 // @f4 0x141bbb8d0
 namespace f4m_141bbb8d0 {

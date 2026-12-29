@@ -5,25 +5,17 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1403bc430
-namespace f4m_1403bc430 {
 class TESObjectCELL;
-
 extern int DAT_1436e9b40;   // the value of the setting TESObjectCELL::iHoursToClearCorpses
-
-class TESObjectCELL
-{
-public:
-    static unsigned int GetHoursToClearCorpses();
-};
 
 // src: PC_PDB_2019 0x1403bc430
 unsigned int TESObjectCELL::GetHoursToClearCorpses()
 {
     return DAT_1436e9b40;
 }
-}   // namespace f4m_1403bc430
 
 // @f4 0x1403bc440
 namespace f4m_1403bc440 {
@@ -519,20 +511,11 @@ bool CellCoordinateVolume::ContainsPosition(const float* position)
 }   // namespace f4m_1403bce30
 
 // @f4 0x1403bced0
-namespace f4m_1403bced0 {
-class TESObjectCELL
-{
-public:
-    virtual ~TESObjectCELL();
-    virtual bool IsParentForm();   // slot 60 in the game
-};
-
 // src: PC_PDB_2019 0x1403bced0
 bool TESObjectCELL::IsParentForm()
 {
     return true;
 }
-}   // namespace f4m_1403bced0
 
 // @f4 0x1403bcee0
 namespace f4m_1403bcee0 {

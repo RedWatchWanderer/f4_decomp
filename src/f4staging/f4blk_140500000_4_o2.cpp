@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "Script.h"
 
 // @f4 0x140504100
 namespace f4m_140504100 {
@@ -295,42 +296,22 @@ bool FUN_140504590(void* params,void* data,void* object,void* containing,void* s
 }   // namespace f4m_140504590
 
 // @f4 0x140504640
-namespace f4m_140504640 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool StartMasterFileSeekData(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140504640
-bool Script::StartMasterFileSeekData(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::StartMasterFileSeekData(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140504640
 
 // @f4 0x140504650
-namespace f4m_140504650 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool DumpMasterFileSeekData(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140504650
-bool Script::DumpMasterFileSeekData(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::DumpMasterFileSeekData(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140504650
 
 // @f4 0x140504660
 namespace f4m_140504660 {

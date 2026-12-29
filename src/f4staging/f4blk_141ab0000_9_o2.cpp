@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkxAnimatedFloat.h"
+#include "hkxAnimatedVector.h"
+#include "hkxAttribute.h"
 
 // @f4 0x141ab9040
 namespace f4m_141ab9040 {
@@ -484,43 +487,22 @@ Object_141ab9460* FUN_141ab9460(Object_141ab9460* apArg1, int apArg2)
 }   // namespace f4m_141ab9460
 
 // @f4 0x141ab9500
-namespace f4m_141ab9500 {
-class hkClass;
-
 extern const hkClass DAT_145b0cc40;   // hkxAnimatedFloatClass
-
-class hkxAnimatedFloat
-{
-public:
-    virtual ~hkxAnimatedFloat();
-    virtual const hkClass* getClassType() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x141ab9500
 const hkClass* hkxAnimatedFloat::getClassType() const
 {
     return &DAT_145b0cc40;
 }
-}   // namespace f4m_141ab9500
 
 // @f4 0x141ab9510
-namespace f4m_141ab9510 {
-class hkClass;
-
 extern const hkClass DAT_145b0ccc0;   // hkxAnimatedVectorClass
-
-class hkxAnimatedVector
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141ab9510
 const hkClass& hkxAnimatedVector::staticClass()
 {
     return DAT_145b0ccc0;
 }
-}   // namespace f4m_141ab9510
 
 // @f4 0x141ab9520
 namespace f4m_141ab9520 {
@@ -1340,22 +1322,13 @@ bool hkxIndexBuffer::getTriangleIndices(unsigned int triIndex, unsigned int& ind
 }   // namespace f4m_141ab9a90
 
 // @f4 0x141ab9b90
-namespace f4m_141ab9b90 {
-class hkClass;
-
 extern const hkClass DAT_145b0ce40;   // hkxAttributeClass
-
-struct hkxAttribute
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141ab9b90
 const hkClass& hkxAttribute::staticClass()
 {
     return DAT_145b0ce40;
 }
-}   // namespace f4m_141ab9b90
 
 // @f4 0x141ab9ba0
 namespace f4m_141ab9ba0 {

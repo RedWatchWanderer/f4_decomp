@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "hkbInternal_hks_StructProto.h"
 
 // @f4 0x141a0c060
 namespace f4m_141a0c060 {
@@ -144,23 +145,8 @@ void StructProto::addSlot(InternString* name)
 }   // namespace f4m_141a0c1e0
 
 // @f4 0x141a0c200
-namespace f4m_141a0c200 {
-namespace hkbInternal {
-enum HksObjectType : int;
-}
-
 namespace hkbInternal {
 namespace hks {
-class InternString;
-
-class StructProto
-{
-public:
-    void addSlot(InternString* name, hkbInternal::HksObjectType type);
-protected:
-    unsigned char addSlotImpl(InternString* name, hkbInternal::HksObjectType type, unsigned short protoIndex);
-};
-
 // src: PC_PDB_2019 0x141a0c200
 void StructProto::addSlot(InternString* name, hkbInternal::HksObjectType type)
 {
@@ -168,7 +154,6 @@ void StructProto::addSlot(InternString* name, hkbInternal::HksObjectType type)
 }
 }
 }
-}   // namespace f4m_141a0c200
 
 // @f4 0x141a0c220
 namespace f4m_141a0c220 {
@@ -189,18 +174,8 @@ void FUN_141a0c220(void* apArg1, void* apArg2, Object* apArg3)
 }   // namespace f4m_141a0c220
 
 // @f4 0x141a0c240
-namespace f4m_141a0c240 {
 namespace hkbInternal {
 namespace hks {
-class StructProto
-{
-public:
-    void enableBacking();
-
-    char pad00[0xc];
-    int m_hasBacking;   // 0xC
-};
-
 // src: PC_PDB_2019 0x141a0c240
 void StructProto::enableBacking()
 {
@@ -208,7 +183,6 @@ void StructProto::enableBacking()
 }
 }
 }
-}   // namespace f4m_141a0c240
 
 // @f4 0x141a0c250
 namespace f4m_141a0c250 {

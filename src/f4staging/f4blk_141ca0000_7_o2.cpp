@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <Windows.h>
+#include "QueuedFile.h"
 
 // @f4 0x141ca70e0
 namespace f4m_141ca70e0 {
@@ -315,23 +316,11 @@ bool QueuedFile::GetAllChildrenFinished() const
 }   // namespace f4m_141ca7d20
 
 // @f4 0x141ca7d40
-namespace f4m_141ca7d40 {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-    bool QQueueing() const;
-
-    char pad08[0x50];
-    volatile unsigned int uiState;   // 0x58
-};
-
 // src: PC_PDB_2019 0x141ca7d40
 bool QueuedFile::QQueueing() const
 {
     return uiState == 1;
 }
-}   // namespace f4m_141ca7d40
 
 // @f4 0x141ca7d50
 namespace f4m_141ca7d50 {
@@ -504,36 +493,17 @@ void QueuedFile::CheckFinished() throw()
 }   // namespace f4m_141ca7db0
 
 // @f4 0x141ca7ee0
-namespace f4m_141ca7ee0 {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-    virtual void Run();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141ca7ee0
 void QueuedFile::Run()
 {
 }
-}   // namespace f4m_141ca7ee0
 
 // @f4 0x141ca7ef0
-namespace f4m_141ca7ef0 {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-    void CheckFinished();
-    virtual void Finish();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141ca7ef0
 void QueuedFile::Finish()
 {
     CheckFinished();
 }
-}   // namespace f4m_141ca7ef0
 
 // @f4 0x141ca7f00
 namespace f4m_141ca7f00 {

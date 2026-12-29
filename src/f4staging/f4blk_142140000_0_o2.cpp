@@ -4,6 +4,8 @@
 #include "BSSimpleList.h"
 #include <type_traits>
 #include <Windows.h>
+#include "Scaleform_Render_ContextImpl_Context.h"
+#include "Scaleform_Render_ContextImpl_ContextCaptureNotify.h"
 
 // @f4 0x142140070
 namespace f4m_142140070 {
@@ -163,17 +165,9 @@ void EntryTable::NextSnapshot(Snapshot* pnewSnapshot)
 }   // namespace f4m_142140390
 
 // @f4 0x142140500
-namespace f4m_142140500 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class ContextCaptureNotify
-{
-public:
-    virtual ~ContextCaptureNotify();
-    virtual void OnCapture();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142140500
 void ContextCaptureNotify::OnCapture()
 {
@@ -181,22 +175,11 @@ void ContextCaptureNotify::OnCapture()
 }
 }
 }
-}   // namespace f4m_142140500
 
 // @f4 0x142140510
-namespace f4m_142140510 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class RenderNotify;
-
-class ContextCaptureNotify
-{
-public:
-    virtual ~ContextCaptureNotify();
-    virtual void OnNextCapture(RenderNotify* notify);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142140510
 void ContextCaptureNotify::OnNextCapture(RenderNotify* notify)
 {
@@ -204,20 +187,11 @@ void ContextCaptureNotify::OnNextCapture(RenderNotify* notify)
 }
 }
 }
-}   // namespace f4m_142140510
 
 // @f4 0x142140520
-namespace f4m_142140520 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class ContextCaptureNotify
-{
-public:
-    virtual ~ContextCaptureNotify();
-    virtual void OnShutdown(bool waitFlag);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142140520
 void ContextCaptureNotify::OnShutdown(bool waitFlag)
 {
@@ -225,7 +199,6 @@ void ContextCaptureNotify::OnShutdown(bool waitFlag)
 }
 }
 }
-}   // namespace f4m_142140520
 
 // @f4 0x142140a80
 namespace f4m_142140a80 {
@@ -559,16 +532,9 @@ void FUN_142140de0(int64_t *argument1)
 }   // namespace f4m_142140de0
 
 // @f4 0x142140ea0
-namespace f4m_142140ea0 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class Context
-{
-public:
-    void SetCaptureThreadId(void* captureThreadId);
-};
-
 // src: PC_PDB_2019 0x142140ea0
 void Context::SetCaptureThreadId(void* captureThreadId)
 {
@@ -576,7 +542,6 @@ void Context::SetCaptureThreadId(void* captureThreadId)
 }
 }
 }
-}   // namespace f4m_142140ea0
 
 // @f4 0x142140eb0
 namespace f4m_142140eb0 {

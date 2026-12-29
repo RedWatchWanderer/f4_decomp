@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "PACKAGE_DATA.h"
+#include "TESPackage.h"
 
 // @f4 0x140718000
 namespace f4m_140718000 {
@@ -1277,25 +1279,11 @@ void FUN_140718f70(Object* apArg1)
 }   // namespace f4m_140718f70
 
 // @f4 0x140718f90
-namespace f4m_140718f90 {
-class TESQuest;
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetOwnerQuest(TESQuest* apQuest);
-
-    char pad08[0x68];
-    TESQuest* pOwnerQuest;   // 0x70
-};
-
 // src: PC_PDB_2019 0x140718f90
 void TESPackage::SetOwnerQuest(TESQuest* apQuest)
 {
     pOwnerQuest = apQuest;
 }
-}   // namespace f4m_140718f90
 
 // @f4 0x140718fa0
 namespace f4m_140718fa0 {
@@ -1315,31 +1303,11 @@ int FUN_140718fa0(UnkObject* self) {
 }   // namespace f4m_140718fa0
 
 // @f4 0x140718fb0
-namespace f4m_140718fb0 {
-enum PACK_INTERRUPT_OVERRIDES : int;
-
-struct PACKAGE_DATA
-{
-    char pad00[0x5];
-    char cInterruptOverrideType;   // 0x5
-};
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetInterruptOverrideType(PACK_INTERRUPT_OVERRIDES aeOverride);
-
-    char pad08[0x18];
-    PACKAGE_DATA PackData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140718fb0
 void TESPackage::SetInterruptOverrideType(PACK_INTERRUPT_OVERRIDES aeOverride)
 {
     PackData.cInterruptOverrideType = aeOverride;
 }
-}   // namespace f4m_140718fb0
 
 // @f4 0x140718fc0
 namespace f4m_140718fc0 {
@@ -1359,31 +1327,11 @@ unsigned int FUN_140718fc0(UnkObject* self) {
 }   // namespace f4m_140718fc0
 
 // @f4 0x140718fd0
-namespace f4m_140718fd0 {
-enum PACK_MAX_SPEED : int;
-
-struct PACKAGE_DATA
-{
-    char pad00[0x6];
-    unsigned char ucMaxSpeed;   // 0x6
-};
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetMaxSpeed(PACK_MAX_SPEED aeSpeed);
-
-    char pad08[0x18];
-    PACKAGE_DATA PackData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140718fd0
 void TESPackage::SetMaxSpeed(PACK_MAX_SPEED aeSpeed)
 {
     PackData.ucMaxSpeed = aeSpeed;
 }
-}   // namespace f4m_140718fd0
 
 // @f4 0x140718fe0
 namespace f4m_140718fe0 {

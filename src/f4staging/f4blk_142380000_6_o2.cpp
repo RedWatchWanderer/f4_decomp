@@ -4,18 +4,13 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+#include "Scaleform_Render_StrokePath.h"
+#include "Scaleform_Render_StrokeSorter.h"
+#include "Scaleform_Render_Stroker.h"
 
 // @f4 0x142386150
-namespace f4m_142386150 {
 namespace Scaleform {
 namespace Render {
-class StrokeSorter
-{
-public:
-    void AddVertexNV(float x, float y, unsigned int segType);
-    void AddQuad(float x2, float y2, float x3, float y3);
-};
-
 // src: PC_PDB_2019 0x142386150
 void StrokeSorter::AddQuad(float x2, float y2, float x3, float y3)
 {
@@ -25,7 +20,6 @@ void StrokeSorter::AddQuad(float x2, float y2, float x3, float y3)
 }
 }
 }
-}   // namespace f4m_142386150
 
 // @f4 0x142386190
 namespace f4m_142386190 {
@@ -817,48 +811,18 @@ bool StrokePath::ClosePath()
 }   // namespace f4m_1423868f0
 
 // @f4 0x1423869a0
-namespace f4m_1423869a0 {
 namespace Scaleform {
 namespace Render {
-class StrokeSorter
-{
-public:
-    virtual ~StrokeSorter();
-    virtual void ClosePath();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1423869a0
 void StrokeSorter::ClosePath()
 {
 }
 }
 }
-}   // namespace f4m_1423869a0
 
 // @f4 0x1423869b0
-namespace f4m_1423869b0 {
 namespace Scaleform {
 namespace Render {
-class StrokePath
-{
-public:
-    bool ClosePath();
-
-    char pad00[0x28];
-};
-
-class Stroker
-{
-public:
-    virtual ~Stroker();
-    virtual void ClosePath();   // slot 5 in the game
-
-    char pad08[0x8];
-    StrokePath Path;   // 0x10
-    char pad38[0x1c];
-    bool Closed;   // 0x54
-};
-
 // src: PC_PDB_2019 0x1423869b0
 void Stroker::ClosePath()
 {
@@ -867,7 +831,6 @@ void Stroker::ClosePath()
 }
 }
 }
-}   // namespace f4m_1423869b0
 
 // @f4 0x1423869e0
 namespace f4m_1423869e0 {
@@ -997,20 +960,12 @@ void StrokeSorter::FinalizePath(unsigned closeFlag, unsigned, bool, bool)
 }   // namespace f4m_142386a20
 
 // @f4 0x142386ac0
-namespace f4m_142386ac0 {
 namespace Scaleform {
 namespace Render {
-class Stroker
-{
-public:
-    virtual ~Stroker();
-    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x142386ac0
 void Stroker::FinalizePath(unsigned int, unsigned int, bool, bool)
 {
 }
 }
 }
-}   // namespace f4m_142386ac0
+

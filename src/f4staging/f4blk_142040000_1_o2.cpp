@@ -7,6 +7,9 @@
 #include <stdarg.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "Scaleform_GFx_StateBag.h"
+#include "Scaleform_GFx_System.h"
+#include "Scaleform_System.h"
 
 // @f4 0x142041010
 namespace f4m_142041010 {
@@ -203,7 +206,6 @@ extern "C" void FUN_142041150(Cls_142041150* self, Cls_142041150* other)
 }   // namespace f4m_142041150
 
 // @f4 0x142041220
-namespace f4m_142041220 {
 namespace Scaleform {
 namespace GFx {
 class System;
@@ -211,21 +213,7 @@ class System;
 }
 
 namespace Scaleform {
-class System
-{
-public:
-    static void Destroy();
-};
-}
-
-namespace Scaleform {
 namespace GFx {
-class System
-{
-public:
-    static void Destroy();
-};
-
 // src: PC_PDB_2019 0x142041220
 void System::Destroy()
 {
@@ -233,7 +221,6 @@ void System::Destroy()
 }
 }
 }
-}   // namespace f4m_142041220
 
 // @f4 0x142041230
 namespace f4m_142041230 {
@@ -445,15 +432,8 @@ Member* Owner::FUN_1420413d0() const
 }   // namespace f4m_1420413d0
 
 // @f4 0x1420413e0
-namespace f4m_1420413e0 {
 namespace Scaleform {
 namespace GFx {
-class StateBag
-{
-protected:
-    virtual StateBag* GetStateBagImpl() const;   // slot 0 in the game
-};
-
 // src: PC_PDB_2019 0x1420413e0
 StateBag* StateBag::GetStateBagImpl() const
 {
@@ -461,7 +441,6 @@ StateBag* StateBag::GetStateBagImpl() const
 }
 }
 }
-}   // namespace f4m_1420413e0
 
 // @f4 0x1420413f0
 namespace f4m_1420413f0 {

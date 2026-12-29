@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <stdint.h>
+#include "Scaleform_HeapPT_AllocBitSet2.h"
+#include "Scaleform_HeapPT_FreeBin.h"
 
 // @f4 0x142120000
 namespace f4m_142120000 {
@@ -160,27 +162,8 @@ void FUN_142120410()
 }   // namespace f4m_142120410
 
 // @f4 0x142120420
-namespace f4m_142120420 {
 namespace Scaleform {
 namespace HeapPT {
-class FreeBin
-{
-public:
-    void CheckIntegrity(unsigned __int64) const;
-
-    char pad00[0x620];
-};
-
-class AllocBitSet2
-{
-public:
-    void CheckIntegrity() const;
-
-    unsigned __int64 MinAlignShift;   // 0x0
-    char pad08[0x8];
-    FreeBin Bin;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142120420
 void AllocBitSet2::CheckIntegrity() const
 {
@@ -188,7 +171,6 @@ void AllocBitSet2::CheckIntegrity() const
 }
 }
 }
-}   // namespace f4m_142120420
 
 // @f4 0x142120430
 namespace f4m_142120430 {

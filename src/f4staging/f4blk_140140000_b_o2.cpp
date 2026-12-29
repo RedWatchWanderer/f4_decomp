@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <new>
+#include "ACTOR_BASE_DATA.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x14014b040
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -969,21 +971,10 @@ void FUN_14014bbb0(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_14014bbb0
 
 // @f4 0x14014bbd0
-namespace f4m_14014bbd0 {
-class TESActorBase;
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    virtual void CopyFromTemplateForms(TESActorBase** appForceTemplateA);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x14014bbd0
 void TESActorBaseData::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
 {
 }
-}   // namespace f4m_14014bbd0
 
 // @f4 0x14014bbe0
 namespace f4m_14014bbe0 {
@@ -1304,28 +1295,11 @@ bool TESActorBaseData::FUN_14014bf10() const
 }   // namespace f4m_14014bf10
 
 // @f4 0x14014bf20
-namespace f4m_14014bf20 {
-struct ACTOR_BASE_DATA
-{
-    char pad00[0x6];
-    unsigned short sLevel;   // 0x6
-};
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    unsigned short GetLevelExact() const;
-
-    ACTOR_BASE_DATA actorData;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14014bf20
 unsigned short TESActorBaseData::GetLevelExact() const
 {
     return actorData.sLevel;
 }
-}   // namespace f4m_14014bf20
 
 // @f4 0x14014bf30
 namespace f4m_14014bf30 {

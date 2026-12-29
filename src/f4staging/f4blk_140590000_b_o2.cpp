@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BGSSceneActionDialogue.h"
 
 // @f4 0x14059b000
 namespace f4m_14059b000 {
@@ -112,25 +113,11 @@ bool FUN_14059b190_Object::FUN_14059b190() const
 }   // namespace f4m_14059b190
 
 // @f4 0x14059b1a0
-namespace f4m_14059b1a0 {
-class BGSKeyword;
-
-class BGSSceneActionDialogue
-{
-public:
-    virtual ~BGSSceneActionDialogue();
-    BGSKeyword* QDialogueAnimFaceArchType() const;
-
-    char pad08[0x48];
-    BGSKeyword* pAnimFaceArchType;   // 0x50
-};
-
 // src: PC_PDB_2019 0x14059b1a0
 BGSKeyword* BGSSceneActionDialogue::QDialogueAnimFaceArchType() const
 {
     return pAnimFaceArchType;
 }
-}   // namespace f4m_14059b1a0
 
 // @f4 0x14059b1b0
 namespace f4m_14059b1b0 {
@@ -193,63 +180,25 @@ unsigned char FUN_14059b1e0(const Record_14059b1e0* record)
 }   // namespace f4m_14059b1e0
 
 // @f4 0x14059b1f0
-namespace f4m_14059b1f0 {
-class BGSSceneActionDialogue
-{
-public:
-    virtual ~BGSSceneActionDialogue();
-    float QMaxLoopTime() const;
-
-    char pad08[0x20];
-    float fMaxLoopTime;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14059b1f0
 float BGSSceneActionDialogue::QMaxLoopTime() const
 {
     return fMaxLoopTime;
 }
-}   // namespace f4m_14059b1f0
 
 // @f4 0x14059b200
-namespace f4m_14059b200 {
-class BGSSceneActionDialogue
-{
-public:
-    virtual ~BGSSceneActionDialogue();
-    float QMinLoopTime() const;
-
-    char pad08[0x24];
-    float fMinLoopTime;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x14059b200
 float BGSSceneActionDialogue::QMinLoopTime() const
 {
     return fMinLoopTime;
 }
-}   // namespace f4m_14059b200
 
 // @f4 0x14059b210
-namespace f4m_14059b210 {
-class BGSSoundOutput;
-
-class BGSSceneActionDialogue
-{
-public:
-    virtual ~BGSSceneActionDialogue();
-    BGSSoundOutput* QSoundOutputModel() const;
-
-    char pad08[0x58];
-    BGSSoundOutput* pOutputModel;   // 0x60
-};
-
 // src: PC_PDB_2019 0x14059b210
 BGSSoundOutput* BGSSceneActionDialogue::QSoundOutputModel() const
 {
     return pOutputModel;
 }
-}   // namespace f4m_14059b210
 
 // @f4 0x14059b220
 namespace f4m_14059b220 {
@@ -267,25 +216,11 @@ unsigned char FUN_14059b220(const Record_14059b220* record)
 }   // namespace f4m_14059b220
 
 // @f4 0x14059b230
-namespace f4m_14059b230 {
-class BGSKeyword;
-
-class BGSSceneActionDialogue
-{
-public:
-    virtual ~BGSSceneActionDialogue();
-    BGSKeyword* QSubtypeKeyword() const;
-
-    char pad08[0x50];
-    BGSKeyword* pSubtypeKeyword;   // 0x58
-};
-
 // src: PC_PDB_2019 0x14059b230
 BGSKeyword* BGSSceneActionDialogue::QSubtypeKeyword() const
 {
     return pSubtypeKeyword;
 }
-}   // namespace f4m_14059b230
 
 // @f4 0x14059b240
 namespace f4m_14059b240 {

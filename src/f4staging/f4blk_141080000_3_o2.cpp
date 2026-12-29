@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "CheckForHostileCasterFunctor.h"
+#include "CombatMagicCaster.h"
+#include "CombatMagicItemData.h"
+#include "CombatState.h"
 
 
 // @f4 0x141083010
@@ -1025,22 +1029,11 @@ EffectItem* CombatInventoryItemMagic::QEffect() const
 }   // namespace f4m_141083650
 
 // @f4 0x141083660
-namespace f4m_141083660 {
-class CheckForHostileCasterFunctor
-{
-public:
-    bool QHostileCaster() const;
-
-    char pad00[0x5];
-    bool bHostileCaster;   // 0x5
-};
-
 // src: PC_PDB_2019 0x141083660
 bool CheckForHostileCasterFunctor::QHostileCaster() const
 {
     return bHostileCaster;
 }
-}   // namespace f4m_141083660
 
 // @f4 0x141083670
 namespace f4m_141083670 {
@@ -1095,25 +1088,11 @@ void* FUN_1410836b0(void* value)
 }   // namespace f4m_1410836b0
 
 // @f4 0x1410836c0
-namespace f4m_1410836c0 {
-class MagicItem;
-
-class CombatMagicItemData
-{
-public:
-    virtual ~CombatMagicItemData();
-    const MagicItem* QMagic() const;
-
-    char pad08[0x8];
-    const MagicItem* pMagic;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1410836c0
 const MagicItem* CombatMagicItemData::QMagic() const
 {
     return pMagic;
 }
-}   // namespace f4m_1410836c0
 
 // @f4 0x1410836d0
 namespace f4m_1410836d0 {
@@ -1151,22 +1130,11 @@ void* FUN_1410836e0(UnkObject* self) {
 }   // namespace f4m_1410836e0
 
 // @f4 0x1410836f0
-namespace f4m_1410836f0 {
-class CombatState
-{
-public:
-    bool QTargetDetected() const;
-
-    char pad00[0x20];
-    bool bTargetDetected;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1410836f0
 bool CombatState::QTargetDetected() const
 {
     return bTargetDetected;
 }
-}   // namespace f4m_1410836f0
 
 // @f4 0x141083700
 namespace f4m_141083700 {
@@ -2378,21 +2346,10 @@ void FUN_141083fb0()
 }   // namespace f4m_141083fb0
 
 // @f4 0x141083fc0
-namespace f4m_141083fc0 {
-class CombatController;
-class CombatInventoryItemMagic;
-
-class CombatMagicCaster
-{
-public:
-    static void Unequip(const CombatController*, const CombatInventoryItemMagic*);
-};
-
 // src: PC_PDB_2019 0x141083fc0
 void CombatMagicCaster::Unequip(const CombatController*, const CombatInventoryItemMagic*)
 {
 }
-}   // namespace f4m_141083fc0
 
 // @f4 0x141083fd0
 namespace f4m_141083fd0 {

@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
+#include "BSOcclusionShape.h"
+#include "BSPortalGraphEntry.h"
 
 // @f4 0x141cbe190
 namespace f4m_141cbe190 {
@@ -537,23 +539,11 @@ void* FUN_141cbe830(void* self)
 }   // namespace f4m_141cbe830
 
 // @f4 0x141cbe840
-namespace f4m_141cbe840 {
-class BSPortalGraphEntry
-{
-public:
-    virtual ~BSPortalGraphEntry();
-    unsigned int QWorldID() const;
-
-    char pad08[0x138];
-    unsigned int uiWorldID;   // 0x140
-};
-
 // src: PC_PDB_2019 0x141cbe840
 unsigned int BSPortalGraphEntry::QWorldID() const
 {
     return uiWorldID;
 }
-}   // namespace f4m_141cbe840
 
 // @f4 0x141cbe850
 namespace f4m_141cbe850 {
@@ -928,23 +918,13 @@ void FUN_141cbed30(HashMap_141cbed30* map, void** key, void** value)
 }   // namespace f4m_141cbed30
 
 // @f4 0x141cbee40
-namespace f4m_141cbee40 {
-class NiCloningProcess;
 class NiObject;
-
-class BSOcclusionShape
-{
-public:
-    virtual ~BSOcclusionShape();
-    virtual NiObject* CreateClone(NiCloningProcess&);   // slot 26 in the game
-};
 
 // src: PC_PDB_2019 0x141cbee40
 NiObject* BSOcclusionShape::CreateClone(NiCloningProcess&)
 {
     return NULL;
 }
-}   // namespace f4m_141cbee40
 
 // @f4 0x141cbee50
 namespace f4m_141cbee50 {

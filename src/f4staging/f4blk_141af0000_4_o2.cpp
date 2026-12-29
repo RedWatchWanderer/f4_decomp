@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSAudio.h"
+#include "BSAudioMonitor_Request.h"
 
 // @f4 0x141af41f0
 namespace f4m_141af41f0 {
@@ -17,24 +19,13 @@ int FUN_141af41f0(Obj* self) { return self->m_value; }
 }   // namespace f4m_141af41f0
 
 // @f4 0x141af4200
-namespace f4m_141af4200 {
 namespace BSAudioMonitor {
-class Request
-{
-public:
-    unsigned int QID() const;
-
-    char pad00[0x4];
-    unsigned short usMonitorID;   // 0x4
-};
-
 // src: PC_PDB_2019 0x141af4200
 unsigned int Request::QID() const
 {
     return usMonitorID;
 }
 }
-}   // namespace f4m_141af4200
 
 // @f4 0x141af4210
 namespace f4m_141af4210 {
@@ -90,23 +81,11 @@ void* FUN_141af4220(uint32_t auiID)
 }   // namespace f4m_141af4220
 
 // @f4 0x141af4280
-namespace f4m_141af4280 {
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    unsigned int QOutputChannels();
-
-    char pad08[0x8];
-    unsigned int uiOutputChannels;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141af4280
 unsigned int BSAudio::QOutputChannels()
 {
     return uiOutputChannels;
 }
-}   // namespace f4m_141af4280
 
 // @f4 0x141af4290
 namespace f4m_141af4290 {
@@ -141,23 +120,13 @@ void* GetTypedTableEntry_141af42b0(void* base, uint8_t type)
 }   // namespace f4m_141af42b0
 
 // @f4 0x141af42d0
-namespace f4m_141af42d0 {
 namespace BSAudioMonitor {
-class Request
-{
-public:
-    float QSendLevel() const;
-
-    float fSendLevel;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141af42d0
 float Request::QSendLevel() const
 {
     return fSendLevel;
 }
 }
-}   // namespace f4m_141af42d0
 
 // @f4 0x141af42e0
 namespace f4m_141af42e0 {

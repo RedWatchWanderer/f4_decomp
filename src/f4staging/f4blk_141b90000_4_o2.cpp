@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "NiObject.h"
 
 // @f4 0x141b94010
 namespace f4m_141b94010 {
@@ -674,22 +675,13 @@ void NiRefObject::FUN_141b94970()
 }   // namespace f4m_141b94970
 
 // @f4 0x141b94990
-namespace f4m_141b94990 {
 class NiCloningProcess;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);   // slot 26 in the game
-};
 
 // src: PC_PDB_2019 0x141b94990
 NiObject* NiObject::CreateClone(NiCloningProcess&)
 {
     return this;
 }
-}   // namespace f4m_141b94990
 
 // @f4 0x141b949a0
 namespace f4m_141b949a0 {
@@ -732,38 +724,20 @@ void FUN_141b949a0(void* apArg1, void* apArg2, Object* apArg3)
 }   // namespace f4m_141b949a0
 
 // @f4 0x141b94a40
-namespace f4m_141b94a40 {
 class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LoadBinary(NiStream&);   // slot 27 in the game
-};
 
 // src: PC_PDB_2019 0x141b94a40
 void NiObject::LoadBinary(NiStream&)
 {
 }
-}   // namespace f4m_141b94a40
 
 // @f4 0x141b94a50
-namespace f4m_141b94a50 {
 class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
 
 // src: PC_PDB_2019 0x141b94a50
 void NiObject::LinkObject(NiStream&)
 {
 }
-}   // namespace f4m_141b94a50
 
 // @f4 0x141b94a60
 namespace f4m_141b94a60 {
@@ -831,21 +805,12 @@ bool NiObject::FUN_141b94a60(NiStream& stream)
 }   // namespace f4m_141b94a60
 
 // @f4 0x141b94a80
-namespace f4m_141b94a80 {
 class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void SaveBinary(NiStream&);   // slot 30 in the game
-};
 
 // src: PC_PDB_2019 0x141b94a80
 void NiObject::SaveBinary(NiStream&)
 {
 }
-}   // namespace f4m_141b94a80
 
 // @f4 0x141b94a90
 namespace f4m_141b94a90 {
@@ -1204,37 +1169,19 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 }   // namespace f4m_141b94d80
 
 // @f4 0x141b94e70
-namespace f4m_141b94e70 {
 class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void PostLinkObject(NiStream&);   // slot 33 in the game
-};
 
 // src: PC_PDB_2019 0x141b94e70
 void NiObject::PostLinkObject(NiStream&)
 {
 }
-}   // namespace f4m_141b94e70
 
 // @f4 0x141b94e80
-namespace f4m_141b94e80 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool StreamCanSkip();   // slot 34 in the game
-};
-
 // src: PC_PDB_2019 0x141b94e80
 bool NiObject::StreamCanSkip()
 {
     return false;
 }
-}   // namespace f4m_141b94e80
 
 // @f4 0x141b94e90
 namespace f4m_141b94e90 {
@@ -1254,73 +1201,37 @@ void FUN_141b94e90(__int64 a0)
 }   // namespace f4m_141b94e90
 
 // @f4 0x141b94ea0
-namespace f4m_141b94ea0 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual unsigned int GetBlockAllocationSize() const;   // slot 36 in the game
-};
-
 // src: PC_PDB_2019 0x141b94ea0
 unsigned int NiObject::GetBlockAllocationSize() const
 {
     return 0;
 }
-}   // namespace f4m_141b94ea0
 
 // @f4 0x141b94eb0
-namespace f4m_141b94eb0 {
 class NiObjectGroup;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiObjectGroup* GetGroup() const;   // slot 37 in the game
-};
 
 // src: PC_PDB_2019 0x141b94eb0
 NiObjectGroup* NiObject::GetGroup() const
 {
     return NULL;
 }
-}   // namespace f4m_141b94eb0
 
 // @f4 0x141b94ec0
-namespace f4m_141b94ec0 {
 class NiObjectGroup;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void SetGroup(NiObjectGroup*);   // slot 38 in the game
-};
 
 // src: PC_PDB_2019 0x141b94ec0
 void NiObject::SetGroup(NiObjectGroup*)
 {
 }
-}   // namespace f4m_141b94ec0
 
 // @f4 0x141b94ed0
-namespace f4m_141b94ed0 {
 class NiControllerManager;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiControllerManager* IsNiControllerManager();   // slot 39 in the game
-};
 
 // src: PC_PDB_2019 0x141b94ed0
 NiControllerManager* NiObject::IsNiControllerManager()
 {
     return NULL;
 }
-}   // namespace f4m_141b94ed0
 
 // @f4 0x141b94ee0
 namespace f4m_141b94ee0 {

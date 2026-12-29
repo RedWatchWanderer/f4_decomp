@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "BSShaderAccumulator.h"
+#include "BSShadowDirectionalLight.h"
+#include "ImageSpaceTexture.h"
 
 // @f4 0x1428cd090
 namespace f4m_1428cd090 {
@@ -84,55 +87,25 @@ void* FUN_1428cd1d0(void* apArg1, int apArg2)
 }   // namespace f4m_1428cd1d0
 
 // @f4 0x1428cd230
-namespace f4m_1428cd230 {
-class BSShadowDirectionalLight
-{
-public:
-    virtual ~BSShadowDirectionalLight();
-    virtual bool GetIsDirectionalLight() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1428cd230
 bool BSShadowDirectionalLight::GetIsDirectionalLight() const
 {
     return true;
 }
-}   // namespace f4m_1428cd230
 
 // @f4 0x1428cd240
-namespace f4m_1428cd240 {
-class BSShadowDirectionalLight
-{
-public:
-    virtual ~BSShadowDirectionalLight();
-    virtual bool GetNeedsClipPlanes() const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1428cd240
 bool BSShadowDirectionalLight::GetNeedsClipPlanes() const
 {
     return true;
 }
-}   // namespace f4m_1428cd240
 
 // @f4 0x1428cd250
-namespace f4m_1428cd250 {
-class BSShaderAccumulator
-{
-public:
-    virtual ~BSShaderAccumulator();
-    void SetDepthPassIndex(unsigned int auiIndex);
-
-    char pad08[0x578];
-    unsigned int uiDepthPassIndex;   // 0x580
-};
-
 // src: PC_PDB_2019 0x1428cd250
 void BSShaderAccumulator::SetDepthPassIndex(unsigned int auiIndex)
 {
     uiDepthPassIndex = auiIndex;
 }
-}   // namespace f4m_1428cd250
 
 // @f4 0x1428cd260
 namespace f4m_1428cd260 {
@@ -408,21 +381,6 @@ void FUN_1428cd920(Object* apThis, unsigned int auiArg1)
 }   // namespace f4m_1428cd920
 
 // @f4 0x1428cd940
-namespace f4m_1428cd940 {
-class NiTexture;
-
-class ImageSpaceTexture
-{
-public:
-    void SetTextureDepthBuffer(int aiDepthBuffer);
-
-    char pad00[0x8];
-    NiTexture* pTexture;   // 0x8
-    int iRenderTarget;   // 0x10
-    int iDepthBuffer;   // 0x14
-    int iStencilBuffer;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1428cd940
 void ImageSpaceTexture::SetTextureDepthBuffer(int aiDepthBuffer)
 {
@@ -431,7 +389,6 @@ void ImageSpaceTexture::SetTextureDepthBuffer(int aiDepthBuffer)
     pTexture = NULL;
     iDepthBuffer = aiDepthBuffer;
 }
-}   // namespace f4m_1428cd940
 
 // @f4 0x1428cd960
 namespace f4m_1428cd960 {
@@ -528,58 +485,25 @@ void* FUN_1428cda50(void** block)
 }   // namespace f4m_1428cda50
 
 // @f4 0x1428cda60
-namespace f4m_1428cda60 {
-class ImageSpaceTexture
-{
-public:
-    int GetRenderTarget() const;
-
-    char pad00[0x10];
-    int iRenderTarget;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1428cda60
 int ImageSpaceTexture::GetRenderTarget() const
 {
     return iRenderTarget;
 }
-}   // namespace f4m_1428cda60
 
 // @f4 0x1428cda70
-namespace f4m_1428cda70 {
-class ImageSpaceTexture
-{
-public:
-    int GetDepthBuffer() const;
-
-    char pad00[0x14];
-    int iDepthBuffer;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1428cda70
 int ImageSpaceTexture::GetDepthBuffer() const
 {
     return iDepthBuffer;
 }
-}   // namespace f4m_1428cda70
 
 // @f4 0x1428cda80
-namespace f4m_1428cda80 {
-class ImageSpaceTexture
-{
-public:
-    int GetStencilBuffer() const;
-
-    char pad00[0x18];
-    int iStencilBuffer;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1428cda80
 int ImageSpaceTexture::GetStencilBuffer() const
 {
     return iStencilBuffer;
 }
-}   // namespace f4m_1428cda80
 
 // @f4 0x1428cda90
 namespace f4m_1428cda90 {
@@ -604,48 +528,18 @@ void FUN_1428cda90(Object_1428cda90* object)
 }   // namespace f4m_1428cda90
 
 // @f4 0x1428cdab0
-namespace f4m_1428cdab0 {
-namespace BSGraphics {
-enum TextureFilterMode : int;
-}
-
-class ImageSpaceTexture
-{
-public:
-    void SetFilterMode(BSGraphics::TextureFilterMode aiMode);
-
-    char pad00[0x1c];
-    BSGraphics::TextureFilterMode iFilterMode;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x1428cdab0
 void ImageSpaceTexture::SetFilterMode(BSGraphics::TextureFilterMode aiMode)
 {
     iFilterMode = aiMode;
 }
-}   // namespace f4m_1428cdab0
 
 // @f4 0x1428cdac0
-namespace f4m_1428cdac0 {
-namespace BSGraphics {
-enum TextureAddressMode : int;
-}
-
-class ImageSpaceTexture
-{
-public:
-    void SetClampMode(BSGraphics::TextureAddressMode aiMode);
-
-    char pad00[0x20];
-    BSGraphics::TextureAddressMode iClampMode;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1428cdac0
 void ImageSpaceTexture::SetClampMode(BSGraphics::TextureAddressMode aiMode)
 {
     iClampMode = aiMode;
 }
-}   // namespace f4m_1428cdac0
 
 // @f4 0x1428cdad0
 namespace f4m_1428cdad0 {

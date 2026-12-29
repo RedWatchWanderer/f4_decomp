@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPlane.h"
 
 // @f4 0x1429777b0
 namespace f4m_1429777b0 {
@@ -55,13 +56,6 @@ bool BSParabolicCullingProcess::FUN_1429777b0(const NiBound& bound) {
 }   // namespace f4m_1429777b0
 
 // @f4 0x142977af0
-namespace f4m_142977af0 {
-class NiPlane
-{
-public:
-    static int WhichSideDistance(float afDistance);
-};
-
 // src: PC_PDB_2019 0x142977af0
 int NiPlane::WhichSideDistance(float afDistance)
 {
@@ -69,4 +63,4 @@ int NiPlane::WhichSideDistance(float afDistance)
         return 2;
     return afDistance > 0.0f ? 1 : 0;
 }
-}   // namespace f4m_142977af0
+

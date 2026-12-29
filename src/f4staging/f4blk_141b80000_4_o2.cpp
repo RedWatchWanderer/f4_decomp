@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
+#include "BSResource_LooseFileLocation.h"
 
 // @f4 0x141b84010
 namespace f4m_141b84010 {
@@ -546,27 +547,13 @@ void FUN_141b84900(Object* apArg1)
 }   // namespace f4m_141b84900
 
 // @f4 0x141b84910
-namespace f4m_141b84910 {
 namespace BSResource {
-class LooseFileLocation
-{
-public:
-    virtual ~LooseFileLocation();
-private:
-    virtual unsigned int DoGetMinimumAsyncPacketSize() const;   // slot 11 in the game
-
-public:
-    char pad08[0x10];
-    unsigned int uiMinimumAsyncPacketSize;   // 0x18
-};
-
 // src: PC_PDB_2019 0x141b84910
 unsigned int LooseFileLocation::DoGetMinimumAsyncPacketSize() const
 {
     return uiMinimumAsyncPacketSize;
 }
 }
-}   // namespace f4m_141b84910
 
 // @f4 0x141b84920
 namespace f4m_141b84920 {

@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "Scaleform_KeyModifiers.h"
 
 // @f4 0x1421ad0a0
 namespace f4m_1421ad0a0 {
@@ -819,16 +820,7 @@ void Obj_1421ad5a0::FUN_1421ad5a0(__int64 v)
 }   // namespace f4m_1421ad5a0
 
 // @f4 0x1421ad5b0
-namespace f4m_1421ad5b0 {
 namespace Scaleform {
-class KeyModifiers
-{
-public:
-    void SetNumToggled(bool v);
-
-    unsigned char States;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1421ad5b0
 void KeyModifiers::SetNumToggled(bool v)
 {
@@ -838,7 +830,6 @@ void KeyModifiers::SetNumToggled(bool v)
         States &= 0xef;
 }
 }
-}   // namespace f4m_1421ad5b0
 
 // @f4 0x1421ad5c0
 namespace f4m_1421ad5c0 {
@@ -867,16 +858,7 @@ namespace Scaleform
 }   // namespace f4m_1421ad5c0
 
 // @f4 0x1421ad5d0
-namespace f4m_1421ad5d0 {
 namespace Scaleform {
-class KeyModifiers
-{
-public:
-    void SetShiftPressed(bool v);
-
-    unsigned char States;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1421ad5d0
 void KeyModifiers::SetShiftPressed(bool v)
 {
@@ -886,7 +868,6 @@ void KeyModifiers::SetShiftPressed(bool v)
         States &= 0xfe;
 }
 }
-}   // namespace f4m_1421ad5d0
 
 // @f4 0x1421ad5e0
 namespace f4m_1421ad5e0 {

@@ -7,6 +7,10 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiAVObjectPalette.h"
+#include "NiDefaultAVObjectPalette.h"
+#include "NiDirectionalLight.h"
+#include "NiLight.h"
 
 // @f4 0x141bc2040
 namespace f4m_141bc2040 {
@@ -81,25 +85,11 @@ const NiRTTI* NiDefaultAVObjectPalette::GetRTTI() const
 }   // namespace f4m_141bc20f0
 
 // @f4 0x141bc2100
-namespace f4m_141bc2100 {
-class NiAVObject;
-
-class NiDefaultAVObjectPalette
-{
-public:
-    virtual ~NiDefaultAVObjectPalette();
-    virtual NiAVObject* GetScene();   // slot 44 in the game
-
-    char pad08[0x38];
-    NiAVObject* m_pkScene;   // 0x40
-};
-
 // src: PC_PDB_2019 0x141bc2100
 NiAVObject* NiDefaultAVObjectPalette::GetScene()
 {
     return m_pkScene;
 }
-}   // namespace f4m_141bc2100
 
 // @f4 0x141bc2110
 namespace f4m_141bc2110 {
@@ -571,19 +561,10 @@ void Table_141bc2520::FUN_141bc2520(void* const& a_key, void* a_value)
 }   // namespace f4m_141bc2520
 
 // @f4 0x141bc2580
-namespace f4m_141bc2580 {
-class NiAVObjectPalette
-{
-public:
-    virtual ~NiAVObjectPalette();
-    virtual void ResetAndFillFromScenegraph();   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x141bc2580
 void NiAVObjectPalette::ResetAndFillFromScenegraph()
 {
 }
-}   // namespace f4m_141bc2580
 
 // @f4 0x141bc2590
 namespace f4m_141bc2590 {
@@ -884,25 +865,11 @@ void FUN_141bc2a00(HashMap_141bc2a00* map, void** key, void** value)
 }   // namespace f4m_141bc2a00
 
 // @f4 0x141bc2a90
-namespace f4m_141bc2a90 {
-class NiAVObject;
-
-class NiDefaultAVObjectPalette
-{
-public:
-    virtual ~NiDefaultAVObjectPalette();
-    virtual void SetScene(NiAVObject* pkScene);   // slot 43 in the game
-
-    char pad08[0x38];
-    NiAVObject* m_pkScene;   // 0x40
-};
-
 // src: PC_PDB_2019 0x141bc2a90
 void NiDefaultAVObjectPalette::SetScene(NiAVObject* pkScene)
 {
     m_pkScene = pkScene;
 }
-}   // namespace f4m_141bc2a90
 
 // @f4 0x141bc2aa0
 namespace f4m_141bc2aa0 {
@@ -985,124 +952,39 @@ extern "C" void FUN_141bc2c00(Object_141ba84d0* self, Object_141ba84d0* other)
 }   // namespace f4m_141bc2c00
 
 // @f4 0x141bc2c50
-namespace f4m_141bc2c50 {
-class NiStream;
-
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual void LoadBinary(NiStream& stream);   // slot 27 in the game
-};
-
-class NiDirectionalLight : public NiLight
-{
-public:
-    virtual void LoadBinary(NiStream& stream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141bc2c50
 void NiDirectionalLight::LoadBinary(NiStream& stream)
 {
     NiLight::LoadBinary(stream);
 }
-}   // namespace f4m_141bc2c50
 
 // @f4 0x141bc2c60
-namespace f4m_141bc2c60 {
-class NiStream;
-
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
-class NiDirectionalLight : public NiLight
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bc2c60
 void NiDirectionalLight::LinkObject(NiStream& stream)
 {
     NiLight::LinkObject(stream);
 }
-}   // namespace f4m_141bc2c60
 
 // @f4 0x141bc2c70
-namespace f4m_141bc2c70 {
-class NiStream;
-
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiDirectionalLight : public NiLight
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bc2c70
 bool NiDirectionalLight::RegisterStreamables(NiStream& stream)
 {
     return NiLight::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bc2c70
 
 // @f4 0x141bc2c80
-namespace f4m_141bc2c80 {
-class NiStream;
-
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual void SaveBinary(NiStream& stream);   // slot 30 in the game
-};
-
-class NiDirectionalLight : public NiLight
-{
-public:
-    virtual void SaveBinary(NiStream& stream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141bc2c80
 void NiDirectionalLight::SaveBinary(NiStream& stream)
 {
     NiLight::SaveBinary(stream);
 }
-}   // namespace f4m_141bc2c80
 
 // @f4 0x141bc2c90
-namespace f4m_141bc2c90 {
-class NiObject;
-
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
-class NiDirectionalLight : public NiLight
-{
-public:
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bc2c90
 bool NiDirectionalLight::IsEqual(NiObject* pObject)
 {
     return NiLight::IsEqual(pObject);
 }
-}   // namespace f4m_141bc2c90
 
 // @f4 0x141bc2d70
 namespace f4m_141bc2d70 {

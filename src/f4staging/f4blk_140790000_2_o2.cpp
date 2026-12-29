@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "PathingRequestFly.h"
 
 // @f4 0x140792010
 namespace f4m_140792010 {
@@ -1207,25 +1208,11 @@ void FUN_140792f70(void*, BSPathingRequest* product)
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140792f90
-namespace f4m_140792f90 {
-class TESIdleForm;
-
-class PathingRequestFly
-{
-public:
-    virtual ~PathingRequestFly();
-    const TESIdleForm* QIdle() const;
-
-    char pad08[0x140];
-    const TESIdleForm* pIdle;   // 0x148
-};
-
 // src: PC_PDB_2019 0x140792f90
 const TESIdleForm* PathingRequestFly::QIdle() const
 {
     return pIdle;
 }
-}   // namespace f4m_140792f90
 
 // @f4 0x140792fa0
 namespace f4m_140792fa0 {

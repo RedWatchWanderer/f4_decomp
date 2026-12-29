@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageData.h"
+#include "Scaleform_Render_ImageSwizzler.h"
 
 // @f4 0x14213b320
 namespace f4m_14213b320 {
@@ -469,25 +471,14 @@ void FUN_14213b5f0(void* self, int a, int b, uint8_t c)
 }   // namespace f4m_14213b5f0
 
 // @f4 0x14213b640
-namespace f4m_14213b640 {
 namespace Scaleform {
 namespace Render {
-struct ImageSwizzlerContext;
-
-class ImageSwizzler
-{
-public:
-    virtual ~ImageSwizzler();
-    virtual void Initialize(ImageSwizzlerContext&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14213b640
 void ImageSwizzler::Initialize(ImageSwizzlerContext&)
 {
 }
 }
 }
-}   // namespace f4m_14213b640
 
 // @f4 0x14213b650
 namespace f4m_14213b650 {
@@ -629,17 +620,8 @@ bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
 }   // namespace f4m_14213b700
 
 // @f4 0x14213b710
-namespace f4m_14213b710 {
 namespace Scaleform {
 namespace Render {
-enum ImageFormat : int;
-
-class ImageData
-{
-public:
-    static bool IsFormatCompressed(ImageFormat format);
-};
-
 // src: PC_PDB_2019 0x14213b710
 bool ImageData::IsFormatCompressed(ImageFormat format)
 {
@@ -648,7 +630,6 @@ bool ImageData::IsFormatCompressed(ImageFormat format)
 }
 }
 }
-}   // namespace f4m_14213b710
 
 // @f4 0x14213b720
 namespace f4m_14213b720 {

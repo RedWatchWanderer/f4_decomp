@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "MovementParameters.h"
 
 // @f4 0x140022110
 namespace f4m_140022110 {
@@ -1069,23 +1070,11 @@ bool FUN_140022ed0(void* unused, S* s, void* arg3, void* arg4)
 }   // namespace f4m_140022ed0
 
 // @f4 0x140022f10
-namespace f4m_140022f10 {
-class MovementParameters
-{
-public:
-    virtual ~MovementParameters();
-    virtual float GetAcceleration() const;   // slot 2 in the game
-
-    char pad08[0x18];
-    float fAcceleration;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140022f10
 float MovementParameters::GetAcceleration() const
 {
     return fAcceleration;
 }
-}   // namespace f4m_140022f10
 
 // @f4 0x140022f20
 namespace f4m_140022f20 {

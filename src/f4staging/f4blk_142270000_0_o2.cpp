@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142270000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_TextFormat.h"
+#include "Scaleform_String.h"
+#include "Scaleform_StringDH.h"
 
 
 // @f4 0x142270790
@@ -207,37 +210,9 @@ namespace Scaleform
 }   // namespace f4m_142270840
 
 // @f4 0x142270a40
-namespace f4m_142270a40 {
-namespace Scaleform {
-class String
-{
-public:
-    unsigned __int64 GetLength() const;
-
-    char pad00[0x8];
-};
-
-class StringDH : public String
-{
-public:
-    char pad08[0x8];
-};
-}
-
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    bool IsUrlCleared() const;
-
-    char pad00[0x20];
-    Scaleform::StringDH Url;   // 0x20
-    char pad30[0x1a];
-    unsigned short PresentMask;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x142270a40
 bool TextFormat::IsUrlCleared() const
 {
@@ -251,4 +226,4 @@ bool TextFormat::IsUrlCleared() const
 }
 }
 }
-}   // namespace f4m_142270a40
+

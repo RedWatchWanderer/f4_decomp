@@ -5,16 +5,11 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "bhkPhysicsSystem.h"
+#include "bhkRagdollSystem.h"
 
 // @f4 0x141d87260
-namespace f4m_141d87260 {
 class NiObject;
-
-class bhkPhysicsSystem
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_bhkPhysicsSystem {
 // src: PC_PDB_2019 0x141d87260
@@ -23,18 +18,8 @@ NiObject* Create()
     return bhkPhysicsSystem::CreateObject();
 }
 }
-}   // namespace f4m_141d87260
 
 // @f4 0x141d87270
-namespace f4m_141d87270 {
-class NiObject;
-
-class bhkRagdollSystem
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_bhkRagdollSystem {
 // src: PC_PDB_2019 0x141d87270
 NiObject* Create()
@@ -42,7 +27,6 @@ NiObject* Create()
     return bhkRagdollSystem::CreateObject();
 }
 }
-}   // namespace f4m_141d87270
 
 // @f4 0x141d87310
 namespace f4m_141d87310 {

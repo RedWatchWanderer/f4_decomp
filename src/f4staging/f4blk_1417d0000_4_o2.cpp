@@ -4,6 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "havok_base.h"
+#include "RealArrayView.h"
+#include "StructArrayImplementation.h"
+#include "VariableIntArrayImplementation.h"
+#include "hkDataClass.h"
 
 // @f4 0x1417d4030
 namespace f4m_1417d4030 {
@@ -482,23 +486,11 @@ __int64 FUN_1417d4270(const __int64* value)
 }   // namespace f4m_1417d4270
 
 // @f4 0x1417d4280
-namespace f4m_1417d4280 {
-class hkDataClassImpl;
-
-class hkDataClass
-{
-public:
-    const hkDataClassImpl* getImplementation() const;
-
-    hkDataClassImpl* m_impl;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1417d4280
 const hkDataClassImpl* hkDataClass::getImplementation() const
 {
     return m_impl;
 }
-}   // namespace f4m_1417d4280
 
 // @f4 0x1417d4290
 namespace f4m_1417d4290 {
@@ -532,22 +524,11 @@ void* Object_1417d42a0::FUN_1417d42a0() const
 }   // namespace f4m_1417d42a0
 
 // @f4 0x1417d42b0
-namespace f4m_1417d42b0 {
-struct VariableIntArrayImplementation
-{
-    virtual ~VariableIntArrayImplementation();
-    virtual int getIntType();   // slot 39 in the game
-
-    char pad08[0x10];
-    int m_arrayType;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1417d42b0
 int VariableIntArrayImplementation::getIntType()
 {
     return m_arrayType;
 }
-}   // namespace f4m_1417d42b0
 
 // @f4 0x1417d42c0
 namespace f4m_1417d42c0 {
@@ -1735,40 +1716,18 @@ int FUN_1417d4900(const View_1417d4900* view)
 }   // namespace f4m_1417d4900
 
 // @f4 0x1417d4920
-namespace f4m_1417d4920 {
-struct RealArrayView
-{
-    virtual ~RealArrayView();
-    virtual int getSize() const;   // slot 5 in the game
-
-    char pad08[0x18];
-    int m_size;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1417d4920
 int RealArrayView::getSize() const
 {
     return m_size;
 }
-}   // namespace f4m_1417d4920
 
 // @f4 0x1417d4930
-namespace f4m_1417d4930 {
-struct StructArrayImplementation
-{
-    virtual ~StructArrayImplementation();
-    virtual int getSize() const;   // slot 5 in the game
-
-    char pad08[0x28];
-    int m_size;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1417d4930
 int StructArrayImplementation::getSize() const
 {
     return m_size;
 }
-}   // namespace f4m_1417d4930
 
 // @f4 0x1417d4940
 namespace f4m_1417d4940 {
@@ -2487,22 +2446,11 @@ class hkTypeManager & hkDataWorldDict::getTypeManager()
 }   // namespace f4m_1417d4c90
 
 // @f4 0x1417d4ca0
-namespace f4m_1417d4ca0 {
-struct VariableIntArrayImplementation
-{
-    virtual ~VariableIntArrayImplementation();
-    virtual int getUnderlyingIntegerSize() const;   // slot 9 in the game
-
-    char pad08[0x10];
-    int m_arrayType;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1417d4ca0
 int VariableIntArrayImplementation::getUnderlyingIntegerSize() const
 {
     return m_arrayType == 0 ? 4 : 8;
 }
-}   // namespace f4m_1417d4ca0
 
 // @f4 0x1417d4cc0
 namespace f4m_1417d4cc0 {

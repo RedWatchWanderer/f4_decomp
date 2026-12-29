@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "BSParticleShader.h"
 
 // @f4 0x1428bfc00
 namespace f4m_1428bfc00 {
@@ -131,14 +132,6 @@ void BSParticleShader::FUN_1428bfc00(ParticlePass* pass)
 }   // namespace f4m_1428bfc00
 
 // @f4 0x1428bfd40
-namespace f4m_1428bfd40 {
-class BSParticleShader
-{
-public:
-    virtual ~BSParticleShader();
-    virtual void GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize);   // slot 9 in the game
-};
-
 int BSsprintf(char*, unsigned __int64, const char*, ...);
 
 namespace BSParticleShaderTechniques {
@@ -150,7 +143,6 @@ void BSParticleShader::GetTechniqueName(unsigned int auiTechniqueID, char* apBuf
 {
     BSsprintf(apBuffer, auiBufferSize, "Particle%s", BSParticleShaderTechniques::GetString(auiTechniqueID));
 }
-}   // namespace f4m_1428bfd40
 
 // @f4 0x1428bfd90
 namespace f4m_1428bfd90 {

@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_1417d0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkDataArrayNative.h"
+#include "hkDataClassImpl.h"
+#include "hkDataClassNative.h"
+#include "hkVariantDataUtil.h"
 
 
 // @f4 0x1417da270
@@ -816,35 +820,11 @@ void Obj_1417da9e0::FUN_1417da9e0()
 }   // namespace f4m_1417da9e0
 
 // @f4 0x1417da9f0
-namespace f4m_1417da9f0 {
-class hkClassMember;
-struct hkDataClass_MemberInfo;
-class hkDataWorldNative;
-
-class hkDataClassImpl
-{
-public:
-    virtual ~hkDataClassImpl();
-
-    char pad08[0x8];
-};
-
-class hkDataClassNative : public hkDataClassImpl
-{
-public:
-    static void _fillMemberInfo(const hkDataClassImpl* clsIn, hkDataWorldNative* world, const hkClassMember& mem, hkDataClass_MemberInfo& info);
-    void fillMemberInfo(const hkClassMember& mem, hkDataClass_MemberInfo& info) const;
-
-    char pad10[0x8];
-    hkDataWorldNative* m_world;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1417da9f0
 void hkDataClassNative::fillMemberInfo(const hkClassMember& mem, hkDataClass_MemberInfo& info) const
 {
     _fillMemberInfo(this, m_world, mem, info);
 }
-}   // namespace f4m_1417da9f0
 
 // @f4 0x1417daa00
 namespace f4m_1417daa00 {
@@ -1338,24 +1318,6 @@ void* FUN_1417dadc0(Object* apArg1)
 }   // namespace f4m_1417dadc0
 
 // @f4 0x1417dae20
-namespace f4m_1417dae20 {
-class hkDataArrayNative
-{
-public:
-    virtual ~hkDataArrayNative();
-    virtual int getSize() const;   // slot 5 in the game
-
-    char pad08[0x18];
-    int m_arraySize;   // 0x20
-    char pad24[0x24];
-    void* m_arrayObject;   // 0x48
-};
-
-struct hkVariantDataUtil
-{
-    static int getArraySize(void* arrayIn);
-};
-
 // src: PC_PDB_2019 0x1417dae20
 int hkDataArrayNative::getSize() const
 {
@@ -1364,7 +1326,6 @@ int hkDataArrayNative::getSize() const
         return hkVariantDataUtil::getArraySize(other);
     return m_arraySize;
 }
-}   // namespace f4m_1417dae20
 
 // @f4 0x1417dae40
 namespace f4m_1417dae40 {

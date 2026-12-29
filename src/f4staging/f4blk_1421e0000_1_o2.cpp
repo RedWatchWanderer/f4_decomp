@@ -5,6 +5,9 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "Scaleform_Render_BundleEntry.h"
+#include "Scaleform_Render_TreeCacheMeshBase.h"
+#include "Scaleform_Render_TreeCacheNode.h"
 
 // @f4 0x1421e1050
 namespace f4m_1421e1050 {
@@ -225,19 +228,8 @@ uint64_t FUN_1421e1110(int64_t argument1)
 }   // namespace f4m_1421e1110
 
 // @f4 0x1421e1150
-namespace f4m_1421e1150 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode
-{
-public:
-    virtual ~TreeCacheNode();
-    TreeCacheNode* GetParent() const;
-
-    char pad08[0x28];
-    TreeCacheNode* pParent;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1421e1150
 TreeCacheNode* TreeCacheNode::GetParent() const
 {
@@ -245,7 +237,6 @@ TreeCacheNode* TreeCacheNode::GetParent() const
 }
 }
 }
-}   // namespace f4m_1421e1150
 
 // @f4 0x1421e1160
 namespace f4m_1421e1160 {
@@ -672,33 +663,8 @@ void FUN_1421e1550(Object_1421e1550* obj, uint32_t flags)
 }   // namespace f4m_1421e1550
 
 // @f4 0x1421e1610
-namespace f4m_1421e1610 {
 namespace Scaleform {
 namespace Render {
-class BundleEntry
-{
-public:
-    char pad00[0x30];
-    bool Removed;   // 0x30
-};
-
-class TreeCacheNode
-{
-public:
-    virtual ~TreeCacheNode();
-    virtual void HandleRemoveNode();   // slot 3 in the game
-
-    char pad08[0x68];
-};
-
-class TreeCacheMeshBase : public TreeCacheNode
-{
-public:
-    virtual void HandleRemoveNode();   // slot 3 in the game
-
-    BundleEntry SorterShapeNode;   // 0x70
-};
-
 // src: PC_PDB_2019 0x1421e1610
 void TreeCacheMeshBase::HandleRemoveNode()
 {
@@ -707,19 +673,10 @@ void TreeCacheMeshBase::HandleRemoveNode()
 }
 }
 }
-}   // namespace f4m_1421e1610
 
 // @f4 0x1421e1690
-namespace f4m_1421e1690 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode
-{
-public:
-    virtual ~TreeCacheNode();
-    virtual bool IsPatternChainValid() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1421e1690
 bool TreeCacheNode::IsPatternChainValid() const
 {
@@ -727,7 +684,6 @@ bool TreeCacheNode::IsPatternChainValid() const
 }
 }
 }
-}   // namespace f4m_1421e1690
 
 // @f4 0x1421e16a0
 namespace f4m_1421e16a0 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142120000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_MemoryHeapPT.h"
 
 
 // @f4 0x142121020
@@ -271,22 +272,13 @@ extern "C" void FUN_1421211d0(Cls_1421211d0* self)
 }   // namespace f4m_1421211d0
 
 // @f4 0x142121240
-namespace f4m_142121240 {
 namespace Scaleform {
-class MemoryHeapPT
-{
-private:
-    virtual ~MemoryHeapPT();
-    virtual bool dumpMemoryLeaks();   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x142121240
 bool MemoryHeapPT::dumpMemoryLeaks()
 {
     return false;
 }
 }
-}   // namespace f4m_142121240
 
 // @f4 0x142121300
 namespace f4m_142121300 {
@@ -336,21 +328,12 @@ bool FUN_142121400()
 }   // namespace f4m_142121400
 
 // @f4 0x142121460
-namespace f4m_142121460 {
 namespace Scaleform {
-class MemoryHeapPT
-{
-private:
-    virtual ~MemoryHeapPT();
-    virtual void ultimateCheck();   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x142121460
 void MemoryHeapPT::ultimateCheck()
 {
 }
 }
-}   // namespace f4m_142121460
 
 // @f4 0x142121470
 namespace f4m_142121470 {

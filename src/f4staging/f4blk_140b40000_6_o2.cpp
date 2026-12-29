@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "CreationClubMenu.h"
 
 // @f4 0x140b46030
 namespace f4m_140b46030 {
@@ -441,13 +442,6 @@ void FUN_140b46da0()
 }   // namespace f4m_140b46da0
 
 // @f4 0x140b46de0
-namespace f4m_140b46de0 {
-class CreationClubMenu
-{
-public:
-    void UpdateCreationClub_RenderLock();
-};
-
 namespace CreationClub {
 void ProcessPendingImageLoads();
 void TryCleanUpTextureData();
@@ -459,7 +453,6 @@ void CreationClubMenu::UpdateCreationClub_RenderLock()
     CreationClub::ProcessPendingImageLoads();
     CreationClub::TryCleanUpTextureData();
 }
-}   // namespace f4m_140b46de0
 
 // @f4 0x140b46e00
 namespace f4m_140b46e00 {

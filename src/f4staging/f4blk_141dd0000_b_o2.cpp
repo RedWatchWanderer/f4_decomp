@@ -5,25 +5,14 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "hclSimClothInstance.h"
 
 // @f4 0x141ddb040
-namespace f4m_141ddb040 {
-class hclSimClothInstance
-{
-public:
-    virtual ~hclSimClothInstance();
-    void enableCollisionAabbsUpdate(bool enable);
-
-    char pad08[0x1c0];
-    bool m_updateCollisionAabbs;   // 0x1C8
-};
-
 // src: PC_PDB_2019 0x141ddb040
 void hclSimClothInstance::enableCollisionAabbsUpdate(bool enable)
 {
     m_updateCollisionAabbs = enable;
 }
-}   // namespace f4m_141ddb040
 
 // @f4 0x141ddb050
 namespace f4m_141ddb050 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "TESSpellList.h"
 
 // @f4 0x1401660f0
 namespace f4m_1401660f0 {
@@ -512,19 +513,10 @@ void FUN_1401667f0(TESSpellList* list)
 }   // namespace f4m_1401667f0
 
 // @f4 0x140166880
-namespace f4m_140166880 {
-class TESSpellList
-{
-public:
-    virtual ~TESSpellList();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140166880
 void TESSpellList::InitializeDataComponent()
 {
 }
-}   // namespace f4m_140166880
 
 // @f4 0x140166890
 namespace f4m_140166890 {

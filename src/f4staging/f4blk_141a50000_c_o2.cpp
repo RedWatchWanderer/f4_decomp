@@ -5,6 +5,9 @@
 #include <string.h>
 #include <setjmp.h>
 #include <intrin.h>
+#include "hkbInternal_hks_ApiStack.h"
+#include "hkbInternal_hks_Breakpoint.h"
+#include "hkbInternal_lua_State.h"
 
 // @f4 0x141a5c000
 namespace f4m_141a5c000 {
@@ -1167,18 +1170,8 @@ void FUN_141a5cb30::set(int v)
 }   // namespace f4m_141a5cb30
 
 // @f4 0x141a5cb40
-namespace f4m_141a5cb40 {
 namespace hkbInternal {
 namespace hks {
-class Breakpoint
-{
-public:
-    void setNext(Breakpoint* next);
-
-    char pad00[0x400];
-    Breakpoint* m_next;   // 0x400
-};
-
 // src: PC_PDB_2019 0x141a5cb40
 void Breakpoint::setNext(Breakpoint* next)
 {
@@ -1186,7 +1179,6 @@ void Breakpoint::setNext(Breakpoint* next)
 }
 }
 }
-}   // namespace f4m_141a5cb40
 
 // @f4 0x141a5cb50
 namespace f4m_141a5cb50 {
@@ -1207,18 +1199,8 @@ void hkbInternal::hks::ChunkHeader::setNext(class hkbInternal::hks::ChunkHeader 
 }   // namespace f4m_141a5cb50
 
 // @f4 0x141a5cb60
-namespace f4m_141a5cb60 {
 namespace hkbInternal {
 namespace hks {
-class Breakpoint
-{
-public:
-    void setNextInChain(Breakpoint* bp);
-
-    char pad00[0x408];
-    Breakpoint* m_nextInChain;   // 0x408
-};
-
 // src: PC_PDB_2019 0x141a5cb60
 void Breakpoint::setNextInChain(Breakpoint* bp)
 {
@@ -1226,7 +1208,6 @@ void Breakpoint::setNextInChain(Breakpoint* bp)
 }
 }
 }
-}   // namespace f4m_141a5cb60
 
 // @f4 0x141a5cb70
 namespace f4m_141a5cb70 {
@@ -2235,29 +2216,6 @@ bool FUN_141a5cfd0(Container_141a5cfd0* self, int index)
 }   // namespace f4m_141a5cfd0
 
 // @f4 0x141a5cff0
-namespace f4m_141a5cff0 {
-namespace hkbInternal {
-struct HksObject;
-}
-
-namespace hkbInternal {
-namespace hks {
-struct ApiStack
-{
-    char pad00[0x10];
-    hkbInternal::HksObject* alloc_top;   // 0x10
-};
-}
-}
-
-namespace hkbInternal {
-struct lua_State
-{
-    char pad00[0x48];
-    hks::ApiStack m_apistack;   // 0x48
-};
-}
-
 namespace hkbInternal {
 namespace hks {
 // src: PC_PDB_2019 0x141a5cff0
@@ -2267,4 +2225,4 @@ bool stateCheckStackPtr(hkbInternal::lua_State* s, hkbInternal::HksObject* newpt
 }
 }
 }
-}   // namespace f4m_141a5cff0
+

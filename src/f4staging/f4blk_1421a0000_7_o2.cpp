@@ -4,6 +4,11 @@
 #include <intrin.h>
 #include <string.h>
 #include <math.h>
+#include "Scaleform_GFx_AS3_Classes_fl_XML.h"
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
+#include "Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP.h"
+#include "Scaleform_GFx_AS3_Instances_fl_XML.h"
+#include "Scaleform_GFx_AS3_Instances_fl_XMLList.h"
 
 // @f4 0x1421a7040
 namespace f4m_1421a7040 {
@@ -70,27 +75,11 @@ void Math_1a7040::pow(double& result, double x, double y)
 }   // namespace f4m_1421a7040
 
 // @f4 0x1421a70c0
-namespace f4m_1421a70c0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class GlobalObjectCPP
-{
-public:
-    void trace(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv);
-    void print(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv);
-};
-
 // src: PC_PDB_2019 0x1421a70c0
 void GlobalObjectCPP::print(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv)
 {
@@ -101,7 +90,6 @@ void GlobalObjectCPP::print(Scaleform::GFx::AS3::Value& result, unsigned int arg
 }
 }
 }
-}   // namespace f4m_1421a70c0
 
 // @f4 0x1421a70d0
 namespace f4m_1421a70d0 {
@@ -393,26 +381,11 @@ void FUN_1421a71c0(Object* apArg1, Object5* apArg2)
 }   // namespace f4m_1421a71c0
 
 // @f4 0x1421a7330
-namespace f4m_1421a7330 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class XML
-{
-public:
-    void prototypeSet(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& p);
-};
-
 // src: PC_PDB_2019 0x1421a7330
 void XML::prototypeSet(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& p)
 {
@@ -422,29 +395,13 @@ void XML::prototypeSet(const Scaleform::GFx::AS3::Value& result, const Scaleform
 }
 }
 }
-}   // namespace f4m_1421a7330
 
 // @f4 0x1421a7340
-namespace f4m_1421a7340 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class XMLList
-{
-public:
-    void prototypeSet(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& p);
-};
-
 // src: PC_PDB_2019 0x1421a7340
 void XMLList::prototypeSet(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& p)
 {
@@ -454,7 +411,6 @@ void XMLList::prototypeSet(const Scaleform::GFx::AS3::Value& result, const Scale
 }
 }
 }
-}   // namespace f4m_1421a7340
 
 // @f4 0x1421a7350
 namespace f4m_1421a7350 {
@@ -587,19 +543,11 @@ void Math::round(double& result, double x)
 }   // namespace f4m_1421a73b0
 
 // @f4 0x1421a7460
-namespace f4m_1421a7460 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3getSeconds(double& result);
-    void secondsGet(double& result);
-};
-
 // src: PC_PDB_2019 0x1421a7460
 void Date::secondsGet(double& result)
 {
@@ -610,7 +558,6 @@ void Date::secondsGet(double& result)
 }
 }
 }
-}   // namespace f4m_1421a7460
 
 // @f4 0x1421a7470
 namespace f4m_1421a7470 {
@@ -649,19 +596,11 @@ namespace Scaleform
 }   // namespace f4m_1421a7470
 
 // @f4 0x1421a74b0
-namespace f4m_1421a74b0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3getUTCSeconds(double& result);
-    void secondsUTCGet(double& result);
-};
-
 // src: PC_PDB_2019 0x1421a74b0
 void Date::secondsUTCGet(double& result)
 {
@@ -672,7 +611,6 @@ void Date::secondsUTCGet(double& result)
 }
 }
 }
-}   // namespace f4m_1421a74b0
 
 // @f4 0x1421a74c0
 #pragma push_macro("F4_DATE_DECL")
@@ -1844,27 +1782,11 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }   // namespace f4m_1421a7a50
 
 // @f4 0x1421a7bd0
-namespace f4m_1421a7bd0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl {
-class XML
-{
-public:
-    void AS3setSettings(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& o);
-    void setSettings(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& o);
-};
-
 // src: PC_PDB_2019 0x1421a7bd0
 void XML::setSettings(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& o)
 {
@@ -1875,7 +1797,6 @@ void XML::setSettings(const Scaleform::GFx::AS3::Value& result, const Scaleform:
 }
 }
 }
-}   // namespace f4m_1421a7bd0
 
 // @f4 0x1421a7d50
 namespace f4m_1421a7d50 {
@@ -2276,19 +2197,11 @@ void Date_1421a7f10::SetTimeClip_1421a7f10(void*, double t) {
 }   // namespace f4m_1421a7f10
 
 // @f4 0x1421a7fa0
-namespace f4m_1421a7fa0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3getTimezoneOffset(double& result);
-    void timezoneOffsetGet(double& result);
-};
-
 // src: PC_PDB_2019 0x1421a7fa0
 void Date::timezoneOffsetGet(double& result)
 {
@@ -2299,7 +2212,6 @@ void Date::timezoneOffsetGet(double& result)
 }
 }
 }
-}   // namespace f4m_1421a7fa0
 
 // @f4 0x1421a7fb0
 namespace f4m_1421a7fb0 {

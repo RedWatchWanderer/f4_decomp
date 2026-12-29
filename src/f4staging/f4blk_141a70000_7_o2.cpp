@@ -5,6 +5,12 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "hkDebugDisplayProcess.h"
+#include "hkInspectProcess.h"
+#include "hkMemorySnapshotProcess.h"
+#include "hkProcessRegisterUtil.h"
+#include "hkRemoteObjectProcess.h"
+#include "hkStatisticsProcess.h"
 
 // @f4 0x141a77030
 namespace f4m_141a77030 {
@@ -298,43 +304,6 @@ float FUN_141a77340(int64_t argument1,int64_t argument2)
 }   // namespace f4m_141a77340
 
 // @f4 0x141a77360
-namespace f4m_141a77360 {
-class hkDebugDisplayProcess
-{
-public:
-    static void registerProcess();
-};
-
-class hkStatisticsProcess
-{
-public:
-    static void registerProcess();
-};
-
-class hkInspectProcess
-{
-public:
-    static void registerProcess();
-};
-
-class hkRemoteObjectProcess
-{
-public:
-    static void registerProcess();
-};
-
-class hkMemorySnapshotProcess
-{
-public:
-    static void registerProcess();
-};
-
-class hkProcessRegisterUtil
-{
-public:
-    static void registerAllCommonProcesses();
-};
-
 // src: PC_PDB_2019 0x141a77360
 void hkProcessRegisterUtil::registerAllCommonProcesses()
 {
@@ -344,7 +313,6 @@ void hkProcessRegisterUtil::registerAllCommonProcesses()
     hkRemoteObjectProcess::registerProcess();
     hkMemorySnapshotProcess::registerProcess();
 }
-}   // namespace f4m_141a77360
 
 // @f4 0x141a775e0
 namespace f4m_141a775e0 {

@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "BSMultiBoundAABB.h"
+#include "BSMultiBoundOBB.h"
 
 // @f4 0x141cac0d0
 namespace f4m_141cac0d0 {
@@ -401,53 +403,19 @@ void Owner::FUN_141cacaf0(Arg* arg)
 }   // namespace f4m_141cacaf0
 
 // @f4 0x141cacb30
-namespace f4m_141cacb30 {
-class NiStream;
-
-class BSMultiBoundAABB
-{
-public:
-    virtual ~BSMultiBoundAABB();
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
-class BSMultiBoundOBB : public BSMultiBoundAABB
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141cacb30
 void BSMultiBoundOBB::LinkObject(NiStream& arStream)
 {
     BSMultiBoundAABB::LinkObject(arStream);
 }
-}   // namespace f4m_141cacb30
 
 // @f4 0x141cacb40
-namespace f4m_141cacb40 {
-class NiStream;
-
-class BSMultiBoundAABB
-{
-public:
-    virtual ~BSMultiBoundAABB();
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
-class BSMultiBoundOBB : public BSMultiBoundAABB
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141cacb40
 bool BSMultiBoundOBB::RegisterStreamables(NiStream& arStream)
 {
     unsigned char result = BSMultiBoundAABB::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cacb40
 
 // @f4 0x141cacb60
 namespace f4m_141cacb60 {

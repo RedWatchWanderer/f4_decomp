@@ -5,26 +5,14 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbLuaBase.h"
 
 // @f4 0x1419fe060
-namespace f4m_1419fe060 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static bool isUserData(hkbInternal::lua_State* L, int i, const char* name);
-    static bool hkVector4_isType(hkbInternal::lua_State* L, int i);
-};
-
 // src: PC_PDB_2019 0x1419fe060
 bool hkbLuaBase::hkVector4_isType(hkbInternal::lua_State* L, int i)
 {
     return isUserData(L, i, "Havok.hkVector4");
 }
-}   // namespace f4m_1419fe060
 
 // @f4 0x1419fe080
 namespace f4m_1419fe080 {

@@ -6,6 +6,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "ACTOR_BASE_DATA.h"
+#include "PackageList.h"
+#include "TESAIForm.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x14014c030
 namespace f4m_14014c030 {
@@ -251,28 +255,11 @@ void* FUN_14014c200(UnkObject* self) {
 }   // namespace f4m_14014c200
 
 // @f4 0x14014c210
-namespace f4m_14014c210 {
-struct ACTOR_BASE_DATA
-{
-    char pad00[0x4];
-    short sXPValueOffset;   // 0x4
-};
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    short QXPValueOffset() const;
-
-    ACTOR_BASE_DATA actorData;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14014c210
 short TESActorBaseData::QXPValueOffset() const
 {
     return actorData.sXPValueOffset;
 }
-}   // namespace f4m_14014c210
 
 // @f4 0x14014c280
 namespace f4m_14014c280 {
@@ -698,31 +685,11 @@ void TESAIForm::FUN_14014c970()
 }   // namespace f4m_14014c970
 
 // @f4 0x14014c990
-namespace f4m_14014c990 {
-class PackageList
-{
-public:
-    void FreePackageList();
-
-    char pad00[0x10];
-};
-
-class TESAIForm
-{
-public:
-    virtual ~TESAIForm();
-    virtual void ClearDataComponent();   // slot 3 in the game
-
-    char pad08[0x10];
-    PackageList AIPackList;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14014c990
 void TESAIForm::ClearDataComponent()
 {
     AIPackList.FreePackageList();
 }
-}   // namespace f4m_14014c990
 
 // @f4 0x14014c9a0
 namespace f4m_14014c9a0 {

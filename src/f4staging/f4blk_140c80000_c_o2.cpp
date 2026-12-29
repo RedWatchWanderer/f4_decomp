@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BGSAddonNodeSoundHandleExtra.h"
 
 // @f4 0x140c8c190
 namespace f4m_140c8c190 {
@@ -250,13 +251,6 @@ void FUN_140c8c190(TESForm* form, NameBuffer* name, void* arg3, void* arg4, void
 }   // namespace f4m_140c8c190
 
 // @f4 0x140c8c570
-namespace f4m_140c8c570 {
-class BGSAddonNodeSoundHandleExtra
-{
-public:
-    static void UpdateLoopingSounds();
-};
-
 namespace TESAudio {
 void UpdateTimeSensitiveAudio();
 void UpdateVoiceCategories();
@@ -305,7 +299,6 @@ void DoUpdates()
     BGSAnimSoundStateManager::Update();
 }
 }
-}   // namespace f4m_140c8c570
 
 // @f4 0x140c8cff0
 namespace f4m_140c8cff0 {

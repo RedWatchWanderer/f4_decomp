@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "TESClass.h"
+#include "TESEyes.h"
 
 // @f4 0x1405a3000
 namespace f4m_1405a3000 {
@@ -627,76 +629,25 @@ bool TESClass::Load(TESFile* file)
 }   // namespace f4m_1405a32b0
 
 // @f4 0x1405a3580
-namespace f4m_1405a3580 {
-class BGSSaveFormBuffer;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 17 in the game
-};
-
-class TESClass : public TESForm
-{
-public:
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x1405a3580
 void TESClass::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm::SaveGame(apSaveGameBuffer);
 }
-}   // namespace f4m_1405a3580
 
 // @f4 0x1405a3590
-namespace f4m_1405a3590 {
-class BGSLoadFormBuffer;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 18 in the game
-};
-
-class TESClass : public TESForm
-{
-public:
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x1405a3590
 void TESClass::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::LoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_1405a3590
 
 // @f4 0x1405a35a0
-namespace f4m_1405a35a0 {
-class BGSLoadFormBuffer;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Revert(BGSLoadFormBuffer*);   // slot 21 in the game
-};
-
-class TESClass : public TESForm
-{
-public:
-    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x1405a35a0
 void TESClass::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::Revert(apLoadGameBuffer);
 }
-}   // namespace f4m_1405a35a0
 
 // @f4 0x1405a35b0
 namespace f4m_1405a35b0 {
@@ -1316,23 +1267,11 @@ void FUN_1405a3c70(Object* apThis)
 }   // namespace f4m_1405a3c70
 
 // @f4 0x1405a3cd0
-namespace f4m_1405a3cd0 {
-class TESEyes
-{
-public:
-    virtual ~TESEyes();
-    virtual void InitializeData();   // slot 7 in the game
-
-    char pad08[0x38];
-    char cFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1405a3cd0
 void TESEyes::InitializeData()
 {
     cFlags = 0;
 }
-}   // namespace f4m_1405a3cd0
 
 // @f4 0x1405a3ce0
 namespace f4m_1405a3ce0 {

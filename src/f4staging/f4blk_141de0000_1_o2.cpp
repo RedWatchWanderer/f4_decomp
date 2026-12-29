@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141de0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbComputeDirectionModifier.h"
 
 
 // @f4 0x141de1010
@@ -131,23 +132,13 @@ void* FUN_141de10a0(unsigned __int64 size, void* p)
 }   // namespace f4m_141de10a0
 
 // @f4 0x141de10b0
-namespace f4m_141de10b0 {
-class hkClass;
-
 extern const hkClass DAT_146566380;   // hkbComputeDirectionModifierClass
-
-class hkbComputeDirectionModifier
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de10b0
 const hkClass& hkbComputeDirectionModifier::staticClass()
 {
     return DAT_146566380;
 }
-}   // namespace f4m_141de10b0
 
 // @f4 0x141de10c0
 namespace f4m_141de10c0 {

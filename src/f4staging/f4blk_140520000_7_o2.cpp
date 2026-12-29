@@ -6,25 +6,16 @@
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include <stdio.h>
+#include "Script.h"
 
 // @f4 0x140527020
-namespace f4m_140527020 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool TestHandleManagerWarnAndKillSDM(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527020
-bool Script::TestHandleManagerWarnAndKillSDM(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::TestHandleManagerWarnAndKillSDM(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527020
 
 // @f4 0x140527030
 namespace f4m_140527030 {
@@ -854,194 +845,94 @@ bool FUN_140527620(void* context, void* source, void* data, void* tag,
 }   // namespace f4m_140527620
 
 // @f4 0x1405278d0
-namespace f4m_1405278d0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool DisplayGraphVariable(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1405278d0
-bool Script::DisplayGraphVariable(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::DisplayGraphVariable(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return false;
 }
-}   // namespace f4m_1405278d0
 
 // @f4 0x1405278e0
-namespace f4m_1405278e0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleGUIOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1405278e0
-bool Script::ToggleGUIOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleGUIOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405278e0
 
 // @f4 0x1405278f0
-namespace f4m_1405278f0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleCellInfo(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1405278f0
-bool Script::ToggleCellInfo(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleCellInfo(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405278f0
 
 // @f4 0x140527900
-namespace f4m_140527900 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleTextures(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527900
-bool Script::ToggleTextures(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleTextures(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527900
 
 // @f4 0x140527910
-namespace f4m_140527910 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleActorsOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527910
-bool Script::ToggleActorsOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleActorsOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527910
 
 // @f4 0x140527920
-namespace f4m_140527920 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleQuestOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527920
-bool Script::ToggleQuestOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleQuestOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527920
 
 // @f4 0x140527930
-namespace f4m_140527930 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleParticlesOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527930
-bool Script::ToggleParticlesOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleParticlesOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527930
 
 // @f4 0x140527940
-namespace f4m_140527940 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleTiming(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527940
-bool Script::ToggleTiming(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleTiming(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527940
 
 // @f4 0x140527950
-namespace f4m_140527950 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool TogglePolygons(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527950
-bool Script::TogglePolygons(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::TogglePolygons(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527950
 
 // @f4 0x140527960
-namespace f4m_140527960 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleMemory(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527960
-bool Script::ToggleMemory(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleMemory(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527960
 
 // @f4 0x140527970
 namespace f4m_140527970 {
@@ -1106,137 +997,66 @@ bool FUN_140527a20()
 }   // namespace f4m_140527a20
 
 // @f4 0x140527a50
-namespace f4m_140527a50 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleWarningsOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527a50
-bool Script::ToggleWarningsOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleWarningsOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527a50
 
 // @f4 0x140527a60
-namespace f4m_140527a60 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleControlsOverlay(const SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, float&, unsigned int&);
-};
-
 // src: PC_PDB_2019 0x140527a60
-bool Script::ToggleControlsOverlay(const SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, float&, unsigned int&)
+bool Script::ToggleControlsOverlay(
+    const SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, float&, unsigned int&)
 {
     return true;
 }
-}   // namespace f4m_140527a60
 
 // @f4 0x140527a70
-namespace f4m_140527a70 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ModifyGUIOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527a70
-bool Script::ModifyGUIOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ModifyGUIOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527a70
 
 // @f4 0x140527a80
-namespace f4m_140527a80 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool AddCustomOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527a80
-bool Script::AddCustomOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::AddCustomOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527a80
 
 // @f4 0x140527a90
-namespace f4m_140527a90 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool SetCustomOverlayForm(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527a90
-bool Script::SetCustomOverlayForm(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::SetCustomOverlayForm(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527a90
 
 // @f4 0x140527aa0
-namespace f4m_140527aa0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool CloseCustomOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527aa0
-bool Script::CloseCustomOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::CloseCustomOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527aa0
 
 // @f4 0x140527ab0
-namespace f4m_140527ab0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool SetActionCompleteConsoleFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527ab0
-bool Script::SetActionCompleteConsoleFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::SetActionCompleteConsoleFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527ab0
 
 // @f4 0x140527ac0
 namespace f4m_140527ac0 {
@@ -1412,61 +1232,31 @@ bool Script::GetDistanceFromActorsPath(const SCRIPT_PARAMETER* apParameters, con
 }   // namespace f4m_140527bb0
 
 // @f4 0x140527e60
-namespace f4m_140527e60 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ClearConsole(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527e60
-bool Script::ClearConsole(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ClearConsole(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527e60
 
 // @f4 0x140527e70
-namespace f4m_140527e70 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ToggleMarkers(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527e70
-bool Script::ToggleMarkers(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleMarkers(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527e70
 
 // @f4 0x140527e80
-namespace f4m_140527e80 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool KillAllProjectilesFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140527e80
-bool Script::KillAllProjectilesFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::KillAllProjectilesFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140527e80
 
 // @f4 0x140527e90
 namespace f4m_140527e90 {

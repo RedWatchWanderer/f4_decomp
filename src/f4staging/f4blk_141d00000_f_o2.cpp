@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <atomic>
 #include <d3d11.h>
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_Texture.h"
 
 // @f4 0x141d0f050
 namespace f4m_141d0f050 {
@@ -712,48 +714,22 @@ unsigned int BSGraphics::Renderer::GetTextureDataSize(const Texture* apTexture)
 }   // namespace f4m_141d0f680
 
 // @f4 0x141d0f7e0
-namespace f4m_141d0f7e0 {
 namespace BSGraphics {
-class Texture;
-
-class Renderer
-{
-public:
-    unsigned int GetTextureDataSize(const Texture* apTexture);
-    unsigned int GetTextureTotalSize(const Texture* apTexture);
-};
-
 // src: PC_PDB_2019 0x141d0f7e0
 unsigned int Renderer::GetTextureTotalSize(const Texture* apTexture)
 {
     return GetTextureDataSize(apTexture);
 }
 }
-}   // namespace f4m_141d0f7e0
 
 // @f4 0x141d0f7f0
-namespace f4m_141d0f7f0 {
 namespace BSGraphics {
-class Texture
-{
-public:
-    char pad00[0x3c];
-    unsigned char uiMinLOD;   // 0x3C
-};
-
-class Renderer
-{
-public:
-    unsigned short GetTextureMinLOD(Texture* apTexture);
-};
-
 // src: PC_PDB_2019 0x141d0f7f0
 unsigned short Renderer::GetTextureMinLOD(Texture* apTexture)
 {
     return apTexture->uiMinLOD;
 }
 }
-}   // namespace f4m_141d0f7f0
 
 // @f4 0x141d0fd70
 namespace f4m_141d0fd70 {

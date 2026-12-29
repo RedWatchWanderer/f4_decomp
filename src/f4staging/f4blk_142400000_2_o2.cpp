@@ -2,28 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext.h"
+#include "Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext.h"
 
 // @f4 0x142402000
-namespace f4m_142402000 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_external {
-class ExtensionContext
-{
-public:
-    void dispose(const Scaleform::GFx::AS3::Value& result);
-};
-
 // src: PC_PDB_2019 0x142402000
 void ExtensionContext::dispose(const Scaleform::GFx::AS3::Value& result)
 {
@@ -33,27 +20,13 @@ void ExtensionContext::dispose(const Scaleform::GFx::AS3::Value& result)
 }
 }
 }
-}   // namespace f4m_142402000
 
 // @f4 0x142402010
-namespace f4m_142402010 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_external {
-class ExtensionContext
-{
-public:
-    void getExtensionDirectory(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& extensionID);
-};
-
 // src: PC_PDB_2019 0x142402010
 void ExtensionContext::getExtensionDirectory(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& extensionID)
 {
@@ -63,7 +36,6 @@ void ExtensionContext::getExtensionDirectory(Scaleform::GFx::ASString& result, c
 }
 }
 }
-}   // namespace f4m_142402010
 
 // @f4 0x142402020
 namespace f4m_142402020 {

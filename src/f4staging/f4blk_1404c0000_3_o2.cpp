@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stdlib.h>
+#include "BGSTextureSet.h"
 
 // @f4 0x1404c30a0
 namespace f4m_1404c30a0 {
@@ -362,21 +363,11 @@ bool BGSTextureSet::Load(TESFile* file)
 }   // namespace f4m_1404c30a0
 
 // @f4 0x1404c3460
-namespace f4m_1404c3460 {
-class BGSTextureSet
-{
-public:
-    virtual ~BGSTextureSet();
-    void GetTexturesFromMaterial();
-    virtual void InitItemImpl();   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x1404c3460
 void BGSTextureSet::InitItemImpl()
 {
     GetTexturesFromMaterial();
 }
-}   // namespace f4m_1404c3460
 
 // @f4 0x1404c3560
 namespace f4m_1404c3560 {

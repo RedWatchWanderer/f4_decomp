@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSTextureArray_StaticTexture.h"
 
 // @f4 0x141ce6000
 namespace f4m_141ce6000 {
@@ -96,20 +97,7 @@ unsigned int StaticTexture::LoadSlices(LoadDesc* apToLoadA, unsigned int auiLoad
 }   // namespace f4m_141ce61d0
 
 // @f4 0x141ce6570
-namespace f4m_141ce6570 {
 namespace BSTextureArray {
-class StaticTexture
-{
-public:
-    virtual ~StaticTexture();
-    bool PollLoadSlices() const;
-
-    char pad08[0x48];
-    unsigned int uiLoadCount;   // 0x50
-    volatile unsigned int uiStreamLoadedCount;   // 0x54
-    unsigned int uiLooseLoadedCount;   // 0x58
-};
-
 // src: PC_PDB_2019 0x141ce6570
 bool StaticTexture::PollLoadSlices() const
 {
@@ -118,7 +106,6 @@ bool StaticTexture::PollLoadSlices() const
     return uiStreamLoadedCount + pair[0] + pair[1] == uiLoadCount;
 }
 }
-}   // namespace f4m_141ce6570
 
 // @f4 0x141ce6590
 namespace f4m_141ce6590 {

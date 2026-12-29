@@ -6,37 +6,17 @@
 #include <stdint.h>
 #include <float.h>
 #include <string.h>
+#include "NiPSysEmitterCtlr.h"
+#include "NiPSysModifierCtlr.h"
+#include "NiStream.h"
 
 // @f4 0x141c5d0f0
-namespace f4m_141c5d0f0 {
-class NiStream;
-
-class NiPSysModifierCtlr
-{
-public:
-    virtual ~NiPSysModifierCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysEmitterCtlr : public NiPSysModifierCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiStream
-{
-public:
-    void ReadLinkID();
-};
-
 // src: PC_PDB_2019 0x141c5d0f0
 void NiPSysEmitterCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierCtlr::LoadBinary(kStream);
     kStream.ReadLinkID();
 }
-}   // namespace f4m_141c5d0f0
 
 // @f4 0x141c5d300
 namespace f4m_141c5d300 {
@@ -492,20 +472,11 @@ void NiPSysEmitterCtlr::ResetTimeExtrema()
 }   // namespace f4m_141c5df00
 
 // @f4 0x141c5df80
-namespace f4m_141c5df80 {
-class NiPSysEmitterCtlr
-{
-public:
-    virtual ~NiPSysEmitterCtlr();
-    virtual unsigned short GetInterpolatorCount() const;   // slot 50 in the game
-};
-
 // src: PC_PDB_2019 0x141c5df80
 unsigned short NiPSysEmitterCtlr::GetInterpolatorCount() const
 {
     return 0x2u;
 }
-}   // namespace f4m_141c5df80
 
 // @f4 0x141c5df90
 namespace f4m_141c5df90 {

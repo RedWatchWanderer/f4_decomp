@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESLeveledList.h"
 
 // @f4 0x14015f000
 namespace f4m_14015f000 {
@@ -413,20 +414,11 @@ bool FUN_14015f440(HashMap_14015f440* map, const uint64_t* key, uint64_t* value)
 }   // namespace f4m_14015f440
 
 // @f4 0x14015f4f0
-namespace f4m_14015f4f0 {
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-    virtual int GetMaxLevelDifference();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x14015f4f0
 int TESLeveledList::GetMaxLevelDifference()
 {
     return 0;
 }
-}   // namespace f4m_14015f4f0
 
 // @f4 0x14015f500
 namespace f4m_14015f500 {
@@ -467,20 +459,11 @@ TESLeveledListTESGlobalEntry* TESLeveledListTESGlobalEntryKernel::FUN_14015f500(
 }   // namespace f4m_14015f500
 
 // @f4 0x14015f560
-namespace f4m_14015f560 {
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-    virtual const char* GetOverrideName();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x14015f560
 const char* TESLeveledList::GetOverrideName()
 {
     return NULL;
 }
-}   // namespace f4m_14015f560
 
 // @f4 0x14015f570
 namespace f4m_14015f570 {
@@ -596,57 +579,25 @@ BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocat
 }   // namespace f4m_14015f6a0
 
 // @f4 0x14015f6b0
-namespace f4m_14015f6b0 {
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-    unsigned char QLeveledListSize() const;
-
-    char pad08[0x21];
-    unsigned char ucBaseListCount;   // 0x29
-};
-
 // src: PC_PDB_2019 0x14015f6b0
 unsigned char TESLeveledList::QLeveledListSize() const
 {
     return ucBaseListCount;
 }
-}   // namespace f4m_14015f6b0
 
 // @f4 0x14015f6c0
-namespace f4m_14015f6c0 {
-class TESLeveledList
-{
-public:
-    unsigned int QMaxListIndex() const;
-};
-
 // src: PC_PDB_2019 0x14015f6c0
 unsigned int TESLeveledList::QMaxListIndex() const
 {
     return 0xff;
 }
-}   // namespace f4m_14015f6c0
 
 // @f4 0x14015f6d0
-namespace f4m_14015f6d0 {
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-    unsigned char QScriptAddedListSize() const;
-
-    char pad08[0x20];
-    unsigned char ucScriptListCount;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14015f6d0
 unsigned char TESLeveledList::QScriptAddedListSize() const
 {
     return ucScriptListCount;
 }
-}   // namespace f4m_14015f6d0
 
 // @f4 0x14015f6e0
 namespace f4m_14015f6e0 {

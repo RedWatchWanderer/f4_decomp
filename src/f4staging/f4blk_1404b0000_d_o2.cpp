@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <new>
+#include "BGSSoundCategory.h"
 
 // @f4 0x1404bd050
 namespace f4m_1404bd050 {
@@ -1017,23 +1018,11 @@ void FUN_1404bd8b0_Inner::FUN_1404bd8b0()
 }   // namespace f4m_1404bd8b0
 
 // @f4 0x1404bd8d0
-namespace f4m_1404bd8d0 {
-class BGSSoundCategory
-{
-public:
-    virtual ~BGSSoundCategory();
-    void LoadVolumeFromSettings(float aSettingValue);
-
-    char pad08[0x40];
-    float fVolumeMult;   // 0x48
-};
-
 // src: PC_PDB_2019 0x1404bd8d0
 void BGSSoundCategory::LoadVolumeFromSettings(float aSettingValue)
 {
     fVolumeMult = aSettingValue;
 }
-}   // namespace f4m_1404bd8d0
 
 // @f4 0x1404bd910
 namespace f4m_1404bd910 {

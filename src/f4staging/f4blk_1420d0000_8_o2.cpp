@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_Value.h"
 
 // @f4 0x1420d8010
 namespace f4m_1420d8010 {
@@ -2773,18 +2774,9 @@ template InteractiveBinding<InteractiveObject>::InteractiveBinding(InteractiveOb
 }   // namespace f4m_1420d8cdc
 
 // @f4 0x1420d8d00
-namespace f4m_1420d8d00 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    void SetBool(bool v);
-    bool Convert2Boolean() const;
-    void ToBooleanValue();
-};
-
 // src: PC_PDB_2019 0x1420d8d00
 void Value::ToBooleanValue()
 {
@@ -2793,7 +2785,6 @@ void Value::ToBooleanValue()
 }
 }
 }
-}   // namespace f4m_1420d8d00
 
 // @f4 0x1420d8d80
 namespace f4m_1420d8d80 {

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFaceGenBaseMorphExtraData.h"
+#include "BSFaceGenMorphData.h"
 
 // @f4 0x140684010
 namespace f4m_140684010 {
@@ -329,29 +331,11 @@ void FUN_140684540(Object* apThis)
 }   // namespace f4m_140684540
 
 // @f4 0x1406845b0
-namespace f4m_1406845b0 {
-class NiPoint3;
-
-namespace CompactingStore {
-class Accessor;
-}
-
-class BSFaceGenBaseMorphExtraData
-{
-public:
-    virtual ~BSFaceGenBaseMorphExtraData();
-    NiPoint3* AccessBaseVerts(CompactingStore::Accessor& arAccessor) const;
-
-    char pad08[0x10];
-    NiPoint3* pBaseVerts;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1406845b0
 NiPoint3* BSFaceGenBaseMorphExtraData::AccessBaseVerts(CompactingStore::Accessor& arAccessor) const
 {
     return pBaseVerts;
 }
-}   // namespace f4m_1406845b0
 
 // @f4 0x1406845c0
 namespace f4m_1406845c0 {
@@ -928,127 +912,51 @@ const NiRTTI* BSFaceGenMorphDataHead::GetRTTI() const
 }   // namespace f4m_140684f80
 
 // @f4 0x140684f90
-namespace f4m_140684f90 {
-class bhkBlendCollisionObject;
-
-class BSFaceGenMorphData
-{
-public:
-    virtual ~BSFaceGenMorphData();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x140684f90
 bhkBlendCollisionObject* BSFaceGenMorphData::IsBhkBlendCollisionObject()
 {
     return NULL;
 }
-}   // namespace f4m_140684f90
 
 // @f4 0x140684fa0
-namespace f4m_140684fa0 {
-class bhkLimitedHingeConstraint;
-
-class BSFaceGenMorphData
-{
-public:
-    virtual ~BSFaceGenMorphData();
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x140684fa0
 bhkLimitedHingeConstraint* BSFaceGenMorphData::IsBhkLimitedHingeConstraint()
 {
     return NULL;
 }
-}   // namespace f4m_140684fa0
 
 // @f4 0x140684fb0
-namespace f4m_140684fb0 {
-class bhkNiCollisionObject;
-
-class BSFaceGenMorphData
-{
-public:
-    virtual ~BSFaceGenMorphData();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x140684fb0
 bhkNiCollisionObject* BSFaceGenMorphData::IsBhkNiCollisionObject()
 {
     return NULL;
 }
-}   // namespace f4m_140684fb0
 
 // @f4 0x140684fc0
-namespace f4m_140684fc0 {
-class bhkRigidBody;
-
-class BSFaceGenMorphData
-{
-public:
-    virtual ~BSFaceGenMorphData();
-    virtual bhkRigidBody* IsBhkRigidBody() const;   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x140684fc0
 bhkRigidBody* BSFaceGenMorphData::IsBhkRigidBody() const
 {
     return NULL;
 }
-}   // namespace f4m_140684fc0
 
 // @f4 0x140684fd0
-namespace f4m_140684fd0 {
-class BSDynamicTriShape;
-
-class BSFaceGenMorphData
-{
-public:
-    virtual ~BSFaceGenMorphData();
-    virtual BSDynamicTriShape* IsDynamicTriShape();   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x140684fd0
 BSDynamicTriShape* BSFaceGenMorphData::IsDynamicTriShape()
 {
     return NULL;
 }
-}   // namespace f4m_140684fd0
 
 // @f4 0x140684fe0
-namespace f4m_140684fe0 {
-class BSFadeNode;
-
-class BSFaceGenMorphData
-{
-public:
-    virtual ~BSFaceGenMorphData();
-    virtual BSFadeNode* IsFadeNode();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x140684fe0
 BSFadeNode* BSFaceGenMorphData::IsFadeNode()
 {
     return NULL;
 }
-}   // namespace f4m_140684fe0
 
 // @f4 0x140684ff0
-namespace f4m_140684ff0 {
-class BSGeometry;
-
-class BSFaceGenMorphData
-{
-public:
-    virtual ~BSFaceGenMorphData();
-    virtual BSGeometry* IsGeometry();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x140684ff0
 BSGeometry* BSFaceGenMorphData::IsGeometry()
 {
     return NULL;
 }
-}   // namespace f4m_140684ff0
+

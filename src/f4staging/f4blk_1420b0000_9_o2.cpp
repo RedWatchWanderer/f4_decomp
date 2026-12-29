@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MethodInfo.h"
+#include "Scaleform_GFx_AS3_WeakProxy.h"
+#include "Scaleform_GFx_AvmSpriteBase.h"
 
 // @f4 0x1420b9090
 namespace f4m_1420b9090 {
@@ -549,16 +552,8 @@ bool FUN_1420b9380(SubObject_1420b9380* sub)
 }   // namespace f4m_1420b9380
 
 // @f4 0x1420b93d0
-namespace f4m_1420b93d0 {
 namespace Scaleform {
 namespace GFx {
-class AvmSpriteBase
-{
-public:
-    virtual ~AvmSpriteBase();
-    virtual bool MustBeInPlaylist() const;   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1420b93d0
 bool AvmSpriteBase::MustBeInPlaylist() const
 {
@@ -566,7 +561,6 @@ bool AvmSpriteBase::MustBeInPlaylist() const
 }
 }
 }
-}   // namespace f4m_1420b93d0
 
 // @f4 0x1420b93e0
 namespace f4m_1420b93e0 {
@@ -580,17 +574,10 @@ bool FUN_1420b93e0(const unsigned char* flags)
 }   // namespace f4m_1420b93e0
 
 // @f4 0x1420b93f0
-namespace f4m_1420b93f0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-class MethodInfo
-{
-public:
-    static bool NeedArguments(unsigned char flags);
-};
-
 // src: PC_PDB_2019 0x1420b93f0
 bool MethodInfo::NeedArguments(unsigned char flags)
 {
@@ -600,22 +587,12 @@ bool MethodInfo::NeedArguments(unsigned char flags)
 }
 }
 }
-}   // namespace f4m_1420b93f0
 
 // @f4 0x1420b9400
-namespace f4m_1420b9400 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-class MethodInfo
-{
-public:
-    bool NeedRest() const;
-
-    unsigned char Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b9400
 bool MethodInfo::NeedRest() const
 {
@@ -625,20 +602,12 @@ bool MethodInfo::NeedRest() const
 }
 }
 }
-}   // namespace f4m_1420b9400
 
 // @f4 0x1420b9410
-namespace f4m_1420b9410 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-class MethodInfo
-{
-public:
-    static bool NeedRest(unsigned char flags);
-};
-
 // src: PC_PDB_2019 0x1420b9410
 bool MethodInfo::NeedRest(unsigned char flags)
 {
@@ -648,7 +617,6 @@ bool MethodInfo::NeedRest(unsigned char flags)
 }
 }
 }
-}   // namespace f4m_1420b9410
 
 // @f4 0x1420b9420
 namespace f4m_1420b9420 {
@@ -1400,21 +1368,9 @@ void FUN_1420b9970() {
 }   // namespace f4m_1420b9970
 
 // @f4 0x1420b9980
-namespace f4m_1420b9980 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class GASRefCountBase;
-
-class WeakProxy
-{
-public:
-    void NotifyObjectDied();
-
-    char pad00[0x8];
-    GASRefCountBase* pObject;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1420b9980
 void WeakProxy::NotifyObjectDied()
 {
@@ -1423,7 +1379,6 @@ void WeakProxy::NotifyObjectDied()
 }
 }
 }
-}   // namespace f4m_1420b9980
 
 // @f4 0x1420b9990
 namespace f4m_1420b9990 {

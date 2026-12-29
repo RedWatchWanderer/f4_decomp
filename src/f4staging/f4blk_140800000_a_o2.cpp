@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "CachedRaycastData.h"
 
 // @f4 0x14080a010
 namespace f4m_14080a010 {
@@ -612,23 +613,11 @@ bool FUN_14080a730(UnkObject_14080a730* obj)
 }   // namespace f4m_14080a730
 
 // @f4 0x14080a740
-namespace f4m_14080a740 {
-class CachedRaycastData
-{
-public:
-    virtual ~CachedRaycastData();
-    bool QFree() const;
-
-    char pad08[0x15];
-    bool bFree;   // 0x1D
-};
-
 // src: PC_PDB_2019 0x14080a740
 bool CachedRaycastData::QFree() const
 {
     return bFree;
 }
-}   // namespace f4m_14080a740
 
 // @f4 0x14080a750
 namespace f4m_14080a750 {
@@ -1347,34 +1336,16 @@ void CachedRaycastData::getNearbyRigidBodies(const hkVector4f&, float, unsigned 
 }   // namespace f4m_14080ae20
 
 // @f4 0x14080ae30
-namespace f4m_14080ae30 {
-class CachedRaycastData
-{
-public:
-    virtual ~CachedRaycastData();
-    virtual void lock();   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14080ae30
 void CachedRaycastData::lock()
 {
 }
-}   // namespace f4m_14080ae30
 
 // @f4 0x14080ae40
-namespace f4m_14080ae40 {
-class CachedRaycastData
-{
-public:
-    virtual ~CachedRaycastData();
-    virtual void unlock();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14080ae40
 void CachedRaycastData::unlock()
 {
 }
-}   // namespace f4m_14080ae40
 
 // @f4 0x14080ae50
 namespace f4m_14080ae50 {

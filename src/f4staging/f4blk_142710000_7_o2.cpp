@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x1427170a0
 namespace f4m_1427170a0 {
@@ -90,18 +91,8 @@ void* FUN_142717130(void* object)
 }   // namespace f4m_142717130
 
 // @f4 0x142717140
-namespace f4m_142717140 {
 namespace BSScript {
 namespace Internal {
-class VDescTable
-{
-public:
-    unsigned int QParamCount() const;
-
-    char pad00[0x8];
-    unsigned short usParamCount;   // 0x8
-};
-
 // src: PC_PDB_2019 0x142717140
 unsigned int VDescTable::QParamCount() const
 {
@@ -109,7 +100,6 @@ unsigned int VDescTable::QParamCount() const
 }
 }
 }
-}   // namespace f4m_142717140
 
 // @f4 0x142717150
 namespace f4m_142717150 {

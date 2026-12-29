@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_Render_BundleEntryRange.h"
+#include "Scaleform_Render_TreeCacheNode.h"
 
 // @f4 0x1423601b0
 namespace f4m_1423601b0 {
@@ -327,20 +329,8 @@ uint64_t* CopyQword0To0And8To8(const uint64_t* src, uint64_t* dest) {
 }   // namespace f4m_142360df0
 
 // @f4 0x142360e10
-namespace f4m_142360e10 {
 namespace Scaleform {
 namespace Render {
-class BundleEntry;
-
-class BundleEntryRange
-{
-public:
-    BundleEntry* GetLast() const;
-
-    char pad00[0x8];
-    BundleEntry* pLast;   // 0x8
-};
-
 // src: PC_PDB_2019 0x142360e10
 BundleEntry* BundleEntryRange::GetLast() const
 {
@@ -348,21 +338,10 @@ BundleEntry* BundleEntryRange::GetLast() const
 }
 }
 }
-}   // namespace f4m_142360e10
 
 // @f4 0x142360e20
-namespace f4m_142360e20 {
 namespace Scaleform {
 namespace Render {
-class BundleEntryRange
-{
-public:
-    unsigned int GetLength() const;
-
-    char pad00[0x10];
-    unsigned long Length;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142360e20
 unsigned int BundleEntryRange::GetLength() const
 {
@@ -370,22 +349,10 @@ unsigned int BundleEntryRange::GetLength() const
 }
 }
 }
-}   // namespace f4m_142360e20
 
 // @f4 0x142360e30
-namespace f4m_142360e30 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode
-{
-public:
-    virtual ~TreeCacheNode();
-    TreeCacheNode* GetMask() const;
-
-    char pad08[0x38];
-    TreeCacheNode* pMask;   // 0x40
-};
-
 // src: PC_PDB_2019 0x142360e30
 TreeCacheNode* TreeCacheNode::GetMask() const
 {
@@ -393,7 +360,6 @@ TreeCacheNode* TreeCacheNode::GetMask() const
 }
 }
 }
-}   // namespace f4m_142360e30
 
 // @f4 0x142360e40
 namespace f4m_142360e40 {

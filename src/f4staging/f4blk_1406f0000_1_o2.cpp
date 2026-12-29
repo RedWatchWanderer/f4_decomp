@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "BSScrapArray.h"
+#include "PatrolRefData.h"
 
 // @f4 0x1406f10e0
 namespace f4m_1406f10e0 {
@@ -1065,21 +1066,11 @@ uint64_t FUN_1406f1fd0(const Object_1406f1fd0* object)
 }   // namespace f4m_1406f1fd0
 
 // @f4 0x1406f1fe0
-namespace f4m_1406f1fe0 {
-class PatrolRefData
-{
-public:
-    float GetTimeAtRef() const;
-
-    float fTimeAtRef;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1406f1fe0
 float PatrolRefData::GetTimeAtRef() const
 {
     return fTimeAtRef;
 }
-}   // namespace f4m_1406f1fe0
 
 // @f4 0x1406f1ff0
 namespace f4m_1406f1ff0 {

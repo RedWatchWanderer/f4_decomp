@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include <ostream>
+#include "Json_Value.h"
 
 // @f4 0x1414980b0
 namespace f4m_1414980b0 {
@@ -123,23 +124,13 @@ bool Value::isInt() const {
 }   // namespace f4m_1414981b0
 
 // @f4 0x141498240
-namespace f4m_141498240 {
 namespace Json {
-class Value
-{
-public:
-    bool isInt64() const;
-    bool isUInt64() const;
-    bool isIntegral() const;
-};
-
 // src: PC_PDB_2019 0x141498240
 bool Value::isIntegral() const
 {
     return isInt64() || isUInt64();
 }
 }
-}   // namespace f4m_141498240
 
 // @f4 0x141498270
 namespace f4m_141498270 {
@@ -168,22 +159,13 @@ bool FUN_141498270(const char* arg1, const StringObj* s)
 }   // namespace f4m_141498270
 
 // @f4 0x1414982b0
-namespace f4m_1414982b0 {
 namespace Json {
-class Value
-{
-public:
-    const Value* find(const char* key, const char* end) const;
-    bool isMember(const char* key, const char* end) const;
-};
-
 // src: PC_PDB_2019 0x1414982b0
 bool Value::isMember(const char* key, const char* end) const
 {
     return find(key, end) != NULL;
 }
 }
-}   // namespace f4m_1414982b0
 
 // @f4 0x1414982d0
 namespace f4m_1414982d0 {
@@ -525,22 +507,13 @@ bool Value::isUInt() const {
 }   // namespace f4m_141498860
 
 // @f4 0x141498900
-namespace f4m_141498900 {
 namespace Json {
-class Value
-{
-public:
-    unsigned int size() const;
-    bool isValidIndex(unsigned int index) const;
-};
-
 // src: PC_PDB_2019 0x141498900
 bool Value::isValidIndex(unsigned int index) const
 {
     return index < size();
 }
 }
-}   // namespace f4m_141498900
 
 // @f4 0x141498a40
 namespace f4m_141498a40 {

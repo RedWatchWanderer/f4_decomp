@@ -4,6 +4,8 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "hkaCompression.h"
+#include "hkaNURBS.h"
 
 // @f4 0x141fc0010
 namespace f4m_141fc0010 {
@@ -63,27 +65,13 @@ void FUN_141fc00c0(__m128i* out, const uint8_t* table, const uint8_t* in)
 }   // namespace f4m_141fc00c0
 
 // @f4 0x141fc0450
-namespace f4m_141fc0450 {
-class hkVector4f;
-
-class hkaNURBS
-{
-public:
-    static void ApproximateCurve(int numSamples, const float* sampleTimes, const hkVector4f* sampleData, int degree, float tolerance, int* numKnotsOut, float* knotsOut, int* numPointsOut, hkVector4f* pointsOut);
-};
-
-class hkaCompression
-{
-public:
-    static void approximateNURBSCurve(int numSamples, const float* sampleTimes, const hkVector4f* sampleData, int degree, float tolerance, int* numKnotsOut, float* knotsOut, int* numPointsOut, hkVector4f* pointsOut);
-};
-
 // src: PC_PDB_2019 0x141fc0450
-void hkaCompression::approximateNURBSCurve(int numSamples, const float* sampleTimes, const hkVector4f* sampleData, int degree, float tolerance, int* numKnotsOut, float* knotsOut, int* numPointsOut, hkVector4f* pointsOut)
+void hkaCompression::approximateNURBSCurve(
+    int numSamples, const float* sampleTimes, const hkVector4f* sampleData, int degree, float tolerance, int* numKnotsOut,
+    float* knotsOut, int* numPointsOut, hkVector4f* pointsOut)
 {
     hkaNURBS::ApproximateCurve(numSamples, sampleTimes, sampleData, degree, tolerance, numKnotsOut, knotsOut, numPointsOut, pointsOut);
 }
-}   // namespace f4m_141fc0450
 
 // @f4 0x141fc0830
 namespace f4m_141fc0830 {

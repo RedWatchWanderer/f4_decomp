@@ -7,6 +7,21 @@
 #include <stddef.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BGSAddonNode.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSMovableStatic.h"
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveLoadFormHeader.h"
+#include "BGSTextureSet.h"
+#include "BSAudioManager.h"
+#include "DialogueItem.h"
+#include "DialogueResponse.h"
+#include "ExtraDismemberedLimbs.h"
+#include "FindEquippedObjFunctor.h"
+#include "NiControllerSequence.h"
+#include "TESObjectACTI.h"
+#include "TESObjectLIGH.h"
 
 // @f4 0x14042b030
 namespace f4m_14042b030 {
@@ -48,46 +63,18 @@ const BSTSmartPointer<BipedAnim>& TESObjectREFR::FUN_14042b040(bool firstPerson)
 }   // namespace f4m_14042b040
 
 // @f4 0x14042b050
-namespace f4m_14042b050 {
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-    unsigned int GetBufferPosition() const;
-
-    char pad08[0xc];
-    unsigned int iBufferPosition;   // 0x14
-};
-
 // src: PC_PDB_2019 0x14042b050
 unsigned int BGSSaveGameBuffer::GetBufferPosition() const
 {
     return iBufferPosition;
 }
-}   // namespace f4m_14042b050
 
 // @f4 0x14042b080
-namespace f4m_14042b080 {
-namespace BGSBodyPartDefs {
-enum CAUSE_OF_DEATH : int;
-}
-
-class ExtraDismemberedLimbs
-{
-public:
-    virtual ~ExtraDismemberedLimbs();
-    BGSBodyPartDefs::CAUSE_OF_DEATH GetCauseofDeath() const;
-
-    char pad08[0x38];
-    BGSBodyPartDefs::CAUSE_OF_DEATH eCauseofDeath;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14042b080
 BGSBodyPartDefs::CAUSE_OF_DEATH ExtraDismemberedLimbs::GetCauseofDeath() const
 {
     return eCauseofDeath;
 }
-}   // namespace f4m_14042b080
 
 // @f4 0x14042b090
 namespace f4m_14042b090 {
@@ -562,22 +549,11 @@ void* FUN_14042b2c0(void* self) { return self; }
 }   // namespace f4m_14042b2c0
 
 // @f4 0x14042b2d0
-namespace f4m_14042b2d0 {
-class DialogueResponse
-{
-public:
-    unsigned short GetInterruptPercent() const;
-
-    char pad00[0x10];
-    unsigned short uiPercent;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14042b2d0
 unsigned short DialogueResponse::GetInterruptPercent() const
 {
     return uiPercent;
 }
-}   // namespace f4m_14042b2d0
 
 // @f4 0x14042b2e0
 namespace f4m_14042b2e0 {
@@ -601,46 +577,18 @@ extern "C" uintptr_t FUN_14042b2e0(TargetStruct* self, uint32_t index)
 }   // namespace f4m_14042b2e0
 
 // @f4 0x14042b300
-namespace f4m_14042b300 {
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM : int;
-}
-
-class ExtraDismemberedLimbs
-{
-public:
-    virtual ~ExtraDismemberedLimbs();
-    BGSBodyPartDefs::LIMB_ENUM GetLastHitLimb() const;
-
-    char pad08[0x3c];
-    BGSBodyPartDefs::LIMB_ENUM eLastHitLimb;   // 0x44
-};
-
 // src: PC_PDB_2019 0x14042b300
 BGSBodyPartDefs::LIMB_ENUM ExtraDismemberedLimbs::GetLastHitLimb() const
 {
     return eLastHitLimb;
 }
-}   // namespace f4m_14042b300
 
 // @f4 0x14042b310
-namespace f4m_14042b310 {
-class NiControllerSequence
-{
-public:
-    virtual ~NiControllerSequence();
-    float GetLastTime() const;
-
-    char pad08[0x48];
-    float m_fLastTime;   // 0x50
-};
-
 // src: PC_PDB_2019 0x14042b310
 float NiControllerSequence::GetLastTime() const
 {
     return m_fLastTime;
 }
-}   // namespace f4m_14042b310
 
 // @f4 0x14042b320
 namespace f4m_14042b320 {
@@ -669,67 +617,25 @@ float FUN_14042b320(C* self)
 }   // namespace f4m_14042b320
 
 // @f4 0x14042b330
-namespace f4m_14042b330 {
-class NiControllerSequence
-{
-public:
-    virtual ~NiControllerSequence();
-    float GetLength();
-
-    char pad08[0x3c];
-    float m_fFrequency;   // 0x44
-    float m_fBeginKeyTime;   // 0x48
-    float m_fEndKeyTime;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x14042b330
 float NiControllerSequence::GetLength()
 {
     return (m_fEndKeyTime - m_fBeginKeyTime) / m_fFrequency;
 }
-}   // namespace f4m_14042b330
 
 // @f4 0x14042b340
-namespace f4m_14042b340 {
-class BGSSoundDescriptorForm;
-
-class BGSMovableStatic
-{
-public:
-    virtual ~BGSMovableStatic();
-    BGSSoundDescriptorForm* GetLoopingSound();
-
-    char pad08[0x110];
-    BGSSoundDescriptorForm* pSoundLoop;   // 0x118
-};
-
 // src: PC_PDB_2019 0x14042b340
 BGSSoundDescriptorForm* BGSMovableStatic::GetLoopingSound()
 {
     return pSoundLoop;
 }
-}   // namespace f4m_14042b340
 
 // @f4 0x14042b350
-namespace f4m_14042b350 {
-class BGSSoundDescriptorForm;
-
-class TESObjectACTI
-{
-public:
-    virtual ~TESObjectACTI();
-    BGSSoundDescriptorForm* GetLoopingSound();
-
-    char pad08[0x120];
-    BGSSoundDescriptorForm* pSoundLoop;   // 0x128
-};
-
 // src: PC_PDB_2019 0x14042b350
 BGSSoundDescriptorForm* TESObjectACTI::GetLoopingSound()
 {
     return pSoundLoop;
 }
-}   // namespace f4m_14042b350
 
 // @f4 0x14042b360
 namespace f4m_14042b360 {
@@ -984,24 +890,11 @@ uint64_t FUN_14042b4f0(Owner_14042b4f0* p) { return p->value; }
 }   // namespace f4m_14042b4f0
 
 // @f4 0x14042b500
-namespace f4m_14042b500 {
-class TESQuest;
-
-class DialogueItem
-{
-public:
-    TESQuest* GetQuest() const;
-
-    char pad00[0x28];
-    TESQuest* pQuest;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14042b500
 TESQuest* DialogueItem::GetQuest() const
 {
     return pQuest;
 }
-}   // namespace f4m_14042b500
 
 // @f4 0x14042b510
 namespace f4m_14042b510 {
@@ -1374,46 +1267,18 @@ int FUN_14042b650(Owner_14042b650* p) { return p->value; }
 }   // namespace f4m_14042b650
 
 // @f4 0x14042b660
-namespace f4m_14042b660 {
-class BGSSoundDescriptorForm;
-
-class BGSAddonNode
-{
-public:
-    virtual ~BGSAddonNode();
-    BGSSoundDescriptorForm* GetSound() const;
-
-    char pad08[0xa8];
-    BGSSoundDescriptorForm* pSound;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x14042b660
 BGSSoundDescriptorForm* BGSAddonNode::GetSound() const
 {
     return pSound;
 }
-}   // namespace f4m_14042b660
 
 // @f4 0x14042b670
-namespace f4m_14042b670 {
-class BGSSoundDescriptorForm;
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    BGSSoundDescriptorForm* GetSound() const;
-
-    char pad08[0x180];
-    BGSSoundDescriptorForm* pSound;   // 0x188
-};
-
 // src: PC_PDB_2019 0x14042b670
 BGSSoundDescriptorForm* TESObjectLIGH::GetSound() const
 {
     return pSound;
 }
-}   // namespace f4m_14042b670
 
 // @f4 0x14042b680
 namespace f4m_14042b680 {
@@ -1523,29 +1388,11 @@ unsigned char FUN_14042b6f0(const Record_14042b6f0* record)
 }   // namespace f4m_14042b6f0
 
 // @f4 0x14042b700
-namespace f4m_14042b700 {
-struct BGSSaveLoadFormHeader
-{
-    char pad00[0x8];
-    unsigned char cVersion;   // 0x8
-};
-
-class BGSSaveFormBuffer
-{
-public:
-    virtual ~BGSSaveFormBuffer();
-    unsigned char GetVersion();
-
-    char pad08[0x10];
-    BGSSaveLoadFormHeader Header;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14042b700
 unsigned char BGSSaveFormBuffer::GetVersion()
 {
     return Header.cVersion;
 }
-}   // namespace f4m_14042b700
 
 // @f4 0x14042b710
 namespace f4m_14042b710 {
@@ -1562,24 +1409,11 @@ void* FUN_14042b710(UnkObject* self) {
 }   // namespace f4m_14042b710
 
 // @f4 0x14042b720
-namespace f4m_14042b720 {
-class BGSSoundDescriptorForm;
-
-class DialogueResponse
-{
-public:
-    BGSSoundDescriptorForm* GetVoiceSound() const;
-
-    char pad00[0x30];
-    BGSSoundDescriptorForm* pVoiceSound;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14042b720
 BGSSoundDescriptorForm* DialogueResponse::GetVoiceSound() const
 {
     return pVoiceSound;
 }
-}   // namespace f4m_14042b720
 
 // @f4 0x14042b730
 namespace f4m_14042b730 {
@@ -1648,25 +1482,11 @@ TargetEntry_14042b760* FUN_14042b760(TargetEntry_14042b760* entry, TargetHandle_
 }   // namespace f4m_14042b760
 
 // @f4 0x14042b780
-namespace f4m_14042b780 {
-class DecalData;
-
-class BGSTextureSet
-{
-public:
-    virtual ~BGSTextureSet();
-    bool HasDecalData();
-
-    char pad08[0xf8];
-    DecalData* pDecalData;   // 0x100
-};
-
 // src: PC_PDB_2019 0x14042b780
 bool BGSTextureSet::HasDecalData()
 {
     return pDecalData != NULL;
 }
-}   // namespace f4m_14042b780
 
 // @f4 0x14042b790
 namespace f4m_14042b790 {
@@ -1776,22 +1596,11 @@ bool TESObjectREFR::Is3rdPersonVisible() const
 }   // namespace f4m_14042b9c0
 
 // @f4 0x14042b9d0
-namespace f4m_14042b9d0 {
-class BSAudioManager
-{
-public:
-    bool IsAudioRunningDisabled() const;
-
-    char pad00[0x20c];
-    unsigned int uiStateFlags;   // 0x20C
-};
-
 // src: PC_PDB_2019 0x14042b9d0
 bool BSAudioManager::IsAudioRunningDisabled() const
 {
     return (uiStateFlags >> 5) & 1;
 }
-}   // namespace f4m_14042b9d0
 
 // @f4 0x14042b9e0
 namespace f4m_14042b9e0 {
@@ -2052,22 +1861,11 @@ uint32_t FUN_14042be30_Table::FUN_14042be30(const uint32_t& key) const
 }   // namespace f4m_14042be30
 
 // @f4 0x14042be40
-namespace f4m_14042be40 {
-class NiQuaternion;
-
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-    void LoadData(NiQuaternion* apData, unsigned int auiSize);
-};
-
 // src: PC_PDB_2019 0x14042be40
 void BGSLoadGameBuffer::LoadData(NiQuaternion* apData, unsigned int auiSize)
 {
     LoadDataEndian(apData, auiSize, 4);
 }
-}   // namespace f4m_14042be40
 
 // @f4 0x14042be50
 namespace f4m_14042be50 {
@@ -2230,19 +2028,11 @@ void FUN_14042bfa0()
 }   // namespace f4m_14042bfa0
 
 // @f4 0x14042bfb0
-namespace f4m_14042bfb0 {
-class FindEquippedObjFunctor
-{
-public:
-    static unsigned int NoStack();
-};
-
 // src: PC_PDB_2019 0x14042bfb0
 unsigned int FindEquippedObjFunctor::NoStack()
 {
     return -1;
 }
-}   // namespace f4m_14042bfb0
 
 // @f4 0x14042bfc0
 namespace f4m_14042bfc0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
+#include "havok_base.h"
 
 // @f4 0x1414ba040
 namespace f4m_1414ba040 {
@@ -313,22 +314,13 @@ void FUN_1414ba2d0()
 }   // namespace f4m_1414ba2d0
 
 // @f4 0x1414ba330
-namespace f4m_1414ba330 {
 class hkClass;
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual const hkClass* getClassType() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x1414ba330
 const hkClass* hkReferencedObject::getClassType() const
 {
     return NULL;
 }
-}   // namespace f4m_1414ba330
 
 // @f4 0x1414ba340
 namespace f4m_1414ba340 {

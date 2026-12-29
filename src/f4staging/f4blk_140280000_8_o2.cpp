@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSPathingRequest.h"
+#include "QuestPathingRequest.h"
 
 // @f4 0x140288060
 namespace f4m_140288060 {
@@ -580,28 +582,11 @@ int FUN_1402889f0()
 }   // namespace f4m_1402889f0
 
 // @f4 0x140288a30
-namespace f4m_140288a30 {
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    char pad08[0x131];
-    bool bRequiresPathStartIdle;   // 0x139
-};
-
-class QuestPathingRequest : public BSPathingRequest
-{
-public:
-    void SetStraightLinePath(bool aStraightLine);
-};
-
 // src: PC_PDB_2019 0x140288a30
 void QuestPathingRequest::SetStraightLinePath(bool aStraightLine)
 {
     bRequiresPathStartIdle = aStraightLine;
 }
-}   // namespace f4m_140288a30
 
 // @f4 0x140288a40
 namespace f4m_140288a40 {
@@ -642,52 +627,18 @@ extern "C" void FUN_140288a60(void* self, void* a, void* b)
 }   // namespace f4m_140288a60
 
 // @f4 0x140288ac0
-namespace f4m_140288ac0 {
-class BSPathingStreamWrite;
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
-class QuestPathingRequest : public BSPathingRequest
-{
-public:
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140288ac0
 void QuestPathingRequest::Write(BSPathingStreamWrite& arStream) const
 {
     BSPathingRequest::Write(arStream);
 }
-}   // namespace f4m_140288ac0
 
 // @f4 0x140288ad0
-namespace f4m_140288ad0 {
-class BSPathingStreamRead;
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
-class QuestPathingRequest : public BSPathingRequest
-{
-public:
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140288ad0
 void QuestPathingRequest::Read(BSPathingStreamRead& arStream)
 {
     BSPathingRequest::Read(arStream);
 }
-}   // namespace f4m_140288ad0
 
 // @f4 0x140288ae0
 namespace f4m_140288ae0 {

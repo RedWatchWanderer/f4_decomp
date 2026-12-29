@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include <d3d11.h>
+#include "Scaleform_Render_D3D1x_ShaderManager.h"
 
 // @f4 0x14233b060
 namespace f4m_14233b060 {
@@ -143,16 +144,9 @@ void FUN_14233b120(ResetOwner* self)
 }   // namespace f4m_14233b120
 
 // @f4 0x14233b1b0
-namespace f4m_14233b1b0 {
 namespace Scaleform {
 namespace Render {
 namespace D3D1x {
-class ShaderManager
-{
-public:
-    void BeginScene();
-};
-
 // src: PC_PDB_2019 0x14233b1b0
 void ShaderManager::BeginScene()
 {
@@ -160,7 +154,6 @@ void ShaderManager::BeginScene()
 }
 }
 }
-}   // namespace f4m_14233b1b0
 
 // @f4 0x14233b1c0
 namespace f4m_14233b1c0 {
@@ -305,16 +298,9 @@ void FUN_14233b270(ListNodeHolder* self)
 }   // namespace f4m_14233b270
 
 // @f4 0x14233b330
-namespace f4m_14233b330 {
 namespace Scaleform {
 namespace Render {
 namespace D3D1x {
-class ShaderManager
-{
-public:
-    void EndScene();
-};
-
 // src: PC_PDB_2019 0x14233b330
 void ShaderManager::EndScene()
 {
@@ -322,7 +308,6 @@ void ShaderManager::EndScene()
 }
 }
 }
-}   // namespace f4m_14233b330
 
 // @f4 0x14233b340
 namespace f4m_14233b340 {

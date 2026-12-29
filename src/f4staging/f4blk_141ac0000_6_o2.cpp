@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141ac0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkTrackerJobQueueDynamicDataLayoutHandler.h"
+#include "hkTrackerSetLayoutHandler.h"
 
 
 // @f4 0x141ac6030
@@ -69,23 +71,11 @@ void FUN_141ac6040(uint64_t argument1,uint64_t argument2,int64_t argument3,uint6
 }   // namespace f4m_141ac6040
 
 // @f4 0x141ac6160
-namespace f4m_141ac6160 {
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerJobQueueDynamicDataLayoutHandler
-{
-public:
-    virtual ~hkTrackerJobQueueDynamicDataLayoutHandler();
-    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ac6160
 unsigned __int64 hkTrackerJobQueueDynamicDataLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 0x220;
 }
-}   // namespace f4m_141ac6160
 
 // @f4 0x141ac6170
 namespace f4m_141ac6170 {
@@ -210,23 +200,11 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
 }   // namespace f4m_141ac61a0
 
 // @f4 0x141ac6240
-namespace f4m_141ac6240 {
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerSetLayoutHandler
-{
-public:
-    virtual ~hkTrackerSetLayoutHandler();
-    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ac6240
 unsigned __int64 hkTrackerSetLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 24u;
 }
-}   // namespace f4m_141ac6240
 
 // @f4 0x141ac6250
 namespace f4m_141ac6250 {

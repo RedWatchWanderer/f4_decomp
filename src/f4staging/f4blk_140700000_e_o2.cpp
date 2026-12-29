@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "GetObjectbyPackObjTypeFunctor.h"
 
 // @f4 0x14070e080
 namespace f4m_14070e080 {
@@ -913,24 +914,11 @@ void Object_14070ec30::FUN_14070ec30(uint32_t a_index)
 }   // namespace f4m_14070ec30
 
 // @f4 0x14070ec50
-namespace f4m_14070ec50 {
-class TESBoundObject;
-
-class GetObjectbyPackObjTypeFunctor
-{
-public:
-    TESBoundObject* QFoundObj() const;
-
-    char pad00[0x8];
-    TESBoundObject* pFoundObj;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14070ec50
 TESBoundObject* GetObjectbyPackObjTypeFunctor::QFoundObj() const
 {
     return pFoundObj;
 }
-}   // namespace f4m_14070ec50
 
 // @f4 0x14070ec60
 namespace f4m_14070ec60 {

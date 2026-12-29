@@ -3,22 +3,17 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSLightingShaderMaterialEye.h"
+#include "BSLightingShaderMaterialGlowmap.h"
+#include "BSLightingShaderMaterialParallax.h"
+#include "BSLightingShaderMaterialParallaxOcc.h"
 
 // @f4 0x142828010
-namespace f4m_142828010 {
-class BSLightingShaderMaterialEye
-{
-public:
-    virtual ~BSLightingShaderMaterialEye();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142828010
 unsigned int BSLightingShaderMaterialEye::GetFeature() const
 {
     return 16;
 }
-}   // namespace f4m_142828010
 
 // @f4 0x142828020
 namespace f4m_142828020 {
@@ -1235,20 +1230,11 @@ uint32_t GetTextures(BSLightingShaderMaterialGlowmap* material, NiSourceTexture*
 }   // namespace f4m_142828470
 
 // @f4 0x1428284e0
-namespace f4m_1428284e0 {
-class BSLightingShaderMaterialGlowmap
-{
-public:
-    virtual ~BSLightingShaderMaterialGlowmap();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1428284e0
 unsigned int BSLightingShaderMaterialGlowmap::GetFeature() const
 {
     return 2;
 }
-}   // namespace f4m_1428284e0
 
 // @f4 0x1428284f0
 namespace f4m_1428284f0 {
@@ -2234,20 +2220,11 @@ uint32_t GetTextures(BSLightingShaderMaterialParallax* material, NiSourceTexture
 }   // namespace f4m_1428287f0
 
 // @f4 0x142828860
-namespace f4m_142828860 {
-class BSLightingShaderMaterialParallax
-{
-public:
-    virtual ~BSLightingShaderMaterialParallax();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142828860
 unsigned int BSLightingShaderMaterialParallax::GetFeature() const
 {
     return 3;
 }
-}   // namespace f4m_142828860
 
 // @f4 0x142828870
 namespace f4m_142828870 {
@@ -3326,20 +3303,11 @@ uint32_t GetTextures(BSLightingShaderMaterialParallaxOcc* material, NiSourceText
 }   // namespace f4m_142828c40
 
 // @f4 0x142828cb0
-namespace f4m_142828cb0 {
-class BSLightingShaderMaterialParallaxOcc
-{
-public:
-    virtual ~BSLightingShaderMaterialParallaxOcc();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142828cb0
 unsigned int BSLightingShaderMaterialParallaxOcc::GetFeature() const
 {
     return 7;
 }
-}   // namespace f4m_142828cb0
 
 // @f4 0x142828cc0
 namespace f4m_142828cc0 {

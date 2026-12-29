@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stdlib.h>
+#include "ACTOR_BASE_DATA.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x140148010
 namespace f4m_140148010 {
@@ -393,22 +395,6 @@ uint32_t ShiftRightWordAt16ByF(const uint16_t* fields) {
 }   // namespace f4m_1401487f0
 
 // @f4 0x140148800
-namespace f4m_140148800 {
-struct ACTOR_BASE_DATA
-{
-    char pad00[0xe];
-    unsigned short sTemplateUseFlags;   // 0xE
-};
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    void SetCopiedTemplate(bool abVal);
-
-    ACTOR_BASE_DATA actorData;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140148800
 void TESActorBaseData::SetCopiedTemplate(bool abVal)
 {
@@ -418,7 +404,6 @@ void TESActorBaseData::SetCopiedTemplate(bool abVal)
     else
         actorData.sTemplateUseFlags &= static_cast<uint16_t>(~enabledMask);
 }
-}   // namespace f4m_140148800
 
 // @f4 0x140148820
 namespace f4m_140148820 {
@@ -464,25 +449,11 @@ bool FUN_140148850_Object::FUN_140148850(int32_t index) const
 }   // namespace f4m_140148850
 
 // @f4 0x140148880
-namespace f4m_140148880 {
-class TESForm;
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    TESForm* QBaseTemplateForm() const;
-
-    char pad08[0x28];
-    TESForm* pBaseTemplateForm;   // 0x30
-};
-
 // src: PC_PDB_2019 0x140148880
 TESForm* TESActorBaseData::QBaseTemplateForm() const
 {
     return pBaseTemplateForm;
 }
-}   // namespace f4m_140148880
 
 // @f4 0x140148890
 namespace f4m_140148890 {
@@ -516,25 +487,11 @@ void* FUN_140148890(Self_140148890* self, int a2)
 }   // namespace f4m_140148890
 
 // @f4 0x1401488e0
-namespace f4m_1401488e0 {
-class TESForm;
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    void SetBaseTemplateForm(TESForm* apTemplate);
-
-    char pad08[0x28];
-    TESForm* pBaseTemplateForm;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1401488e0
 void TESActorBaseData::SetBaseTemplateForm(TESForm* apTemplate)
 {
     pBaseTemplateForm = apTemplate;
 }
-}   // namespace f4m_1401488e0
 
 // @f4 0x1401488f0
 #pragma push_macro("MemoryManager_1401488f0")

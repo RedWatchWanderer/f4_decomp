@@ -6,6 +6,9 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSGameDataSystemUtility.h"
+#include "BSSaveDataSystemUtility.h"
+#include "BSSystemUtility.h"
 
 // @f4 0x14292c030
 namespace f4m_14292c030 {
@@ -33,68 +36,28 @@ Object* FUN_14292c030(Object* object, uint32_t flags)
 }   // namespace f4m_14292c030
 
 // @f4 0x14292c090
-namespace f4m_14292c090 {
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-private:
-    virtual void DoCheckSpace(int);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x14292c090
 void BSGameDataSystemUtility::DoCheckSpace(int)
 {
 }
-}   // namespace f4m_14292c090
 
 // @f4 0x14292c0a0
-namespace f4m_14292c0a0 {
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-private:
-    virtual void DoDataInit(int);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x14292c0a0
 void BSGameDataSystemUtility::DoDataInit(int)
 {
 }
-}   // namespace f4m_14292c0a0
 
 // @f4 0x14292c0b0
-namespace f4m_14292c0b0 {
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-private:
-    virtual void DoDestroy();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x14292c0b0
 void BSGameDataSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_14292c0b0
 
 // @f4 0x14292c0c0
-namespace f4m_14292c0c0 {
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-private:
-    virtual void DoInitialize();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14292c0c0
 void BSGameDataSystemUtility::DoInitialize()
 {
 }
-}   // namespace f4m_14292c0c0
 
 // @f4 0x14292c0d0
 namespace f4m_14292c0d0 {
@@ -119,49 +82,22 @@ void BSGameDataSystemUtility::DoMessage(const char*, BSMsgDialogSystemUtility::I
 }   // namespace f4m_14292c0d0
 
 // @f4 0x14292c0e0
-namespace f4m_14292c0e0 {
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-    virtual void EnumerateDLCPackages(bool aWarnAboutNewDLC);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14292c0e0
 void BSGameDataSystemUtility::EnumerateDLCPackages(bool aWarnAboutNewDLC)
 {
 }
-}   // namespace f4m_14292c0e0
 
 // @f4 0x14292c0f0
-namespace f4m_14292c0f0 {
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-    virtual void FindAndRegisterDLC(bool AllowRegisteringDLC);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14292c0f0
 void BSGameDataSystemUtility::FindAndRegisterDLC(bool AllowRegisteringDLC)
 {
 }
-}   // namespace f4m_14292c0f0
 
 // @f4 0x14292c100
-namespace f4m_14292c100 {
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-    virtual void UnregisterDLC(unsigned int aDLCIndex);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14292c100
 void BSGameDataSystemUtility::UnregisterDLC(unsigned int aDLCIndex)
 {
 }
-}   // namespace f4m_14292c100
 
 // @f4 0x14292c110
 namespace f4m_14292c110 {
@@ -585,127 +521,51 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 }   // namespace f4m_14292c2c0
 
 // @f4 0x14292c330
-namespace f4m_14292c330 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void AutoLoadData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 12 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c330
 void BSSaveDataSystemUtility::AutoLoadData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c330
 
 // @f4 0x14292c340
-namespace f4m_14292c340 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void AutoSaveData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 11 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c340
 void BSSaveDataSystemUtility::AutoSaveData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c340
 
 // @f4 0x14292c350
-namespace f4m_14292c350 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void CallPlatformSpecificUI();   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x14292c350
 void BSSaveDataSystemUtility::CallPlatformSpecificUI()
 {
 }
-}   // namespace f4m_14292c350
 
 // @f4 0x14292c360
-namespace f4m_14292c360 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void DeleteData(const char*);   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x14292c360
 void BSSaveDataSystemUtility::DeleteData(const char*)
 {
 }
-}   // namespace f4m_14292c360
 
 // @f4 0x14292c370
-namespace f4m_14292c370 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-protected:
-    virtual bool DoGetCanSave() const;   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x14292c370
 bool BSSaveDataSystemUtility::DoGetCanSave() const
 {
     return true;
 }
-}   // namespace f4m_14292c370
 
 // @f4 0x14292c380
-namespace f4m_14292c380 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-protected:
-    virtual unsigned __int64 DoGetFreeSpaceSize() const;   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x14292c380
 unsigned __int64 BSSaveDataSystemUtility::DoGetFreeSpaceSize() const
 {
     return 0;
 }
-}   // namespace f4m_14292c380
 
 // @f4 0x14292c390
-namespace f4m_14292c390 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-protected:
-    virtual bool DoValidateUser();   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x14292c390
 bool BSSaveDataSystemUtility::DoValidateUser()
 {
     return true;
 }
-}   // namespace f4m_14292c390
 
 // @f4 0x14292c3a0
 namespace f4m_14292c3a0 {
@@ -738,19 +598,10 @@ void BSSaveDataSystemUtility::FillPlayerIDNameMap(BSTHashMap<unsigned __int64,BS
 }   // namespace f4m_14292c3b0
 
 // @f4 0x14292c3c0
-namespace f4m_14292c3c0 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void FormatSaveDataName(char*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x14292c3c0
 void BSSaveDataSystemUtility::FormatSaveDataName(char*)
 {
 }
-}   // namespace f4m_14292c3c0
 
 // @f4 0x14292c3d0
 namespace f4m_14292c3d0 {
@@ -789,130 +640,46 @@ unsigned int BSSaveDataSystemUtility::GetSaveDataEntries(const char*, BSSaveData
 }   // namespace f4m_14292c3e0
 
 // @f4 0x14292c3f0
-namespace f4m_14292c3f0 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void LoadData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 9 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c3f0
 void BSSaveDataSystemUtility::LoadData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c3f0
 
 // @f4 0x14292c400
-namespace f4m_14292c400 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void LoadUserData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 16 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c400
 void BSSaveDataSystemUtility::LoadUserData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c400
 
 // @f4 0x14292c410
-namespace f4m_14292c410 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void QuickLoadData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 14 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c410
 void BSSaveDataSystemUtility::QuickLoadData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c410
 
 // @f4 0x14292c420
-namespace f4m_14292c420 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void QuickSaveData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 13 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c420
 void BSSaveDataSystemUtility::QuickSaveData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c420
 
 // @f4 0x14292c430
-namespace f4m_14292c430 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void SaveData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 8 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c430
 void BSSaveDataSystemUtility::SaveData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c430
 
 // @f4 0x14292c440
-namespace f4m_14292c440 {
-class BSSaveDataSystemUtilityFile;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void SaveUserData(BSSaveDataSystemUtilityFile* apSaveDataFile);   // slot 15 in the game
-
-    char pad08[0x18];
-    BSSaveDataSystemUtilityFile* pSaveDataFile;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14292c440
 void BSSaveDataSystemUtility::SaveUserData(BSSaveDataSystemUtilityFile* apSaveDataFile)
 {
     pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c440
 
 // @f4 0x14292c450
 namespace f4m_14292c450 {
@@ -924,19 +691,10 @@ void FUN_14292c450(char* buffer, const char* text)
 }   // namespace f4m_14292c450
 
 // @f4 0x14292c460
-namespace f4m_14292c460 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void WarnMinimumDiskSpaceNotMet();   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x14292c460
 void BSSaveDataSystemUtility::WarnMinimumDiskSpaceNotMet()
 {
 }
-}   // namespace f4m_14292c460
 
 // @f4 0x14292c470
 namespace f4m_14292c470 {
@@ -1775,167 +1533,68 @@ Object* FUN_14292c8f0(Object* apArg1, int apArg2)
 }   // namespace f4m_14292c8f0
 
 // @f4 0x14292c9a0
-namespace f4m_14292c9a0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoAuthenticateUser();   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x14292c9a0
 void BSSystemUtility::DoAuthenticateUser()
 {
 }
-}   // namespace f4m_14292c9a0
 
 // @f4 0x14292c9b0
-namespace f4m_14292c9b0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoDestroy();   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14292c9b0
 void BSSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_14292c9b0
 
 // @f4 0x14292c9c0
-namespace f4m_14292c9c0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoDisplayMarketplaceDialog(unsigned int);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x14292c9c0
 void BSSystemUtility::DoDisplayMarketplaceDialog(unsigned int)
 {
 }
-}   // namespace f4m_14292c9c0
 
 // @f4 0x14292c9d0
-namespace f4m_14292c9d0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoGetAdditionalContentIsAvailable(unsigned int) const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x14292c9d0
 bool BSSystemUtility::DoGetAdditionalContentIsAvailable(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292c9d0
 
 // @f4 0x14292c9e0
-namespace f4m_14292c9e0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoGetAdditionalContentIsDownloaded(unsigned int) const;   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x14292c9e0
 bool BSSystemUtility::DoGetAdditionalContentIsDownloaded(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292c9e0
 
 // @f4 0x14292c9f0
-namespace f4m_14292c9f0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoGetAdditionalContentIsInstalled(unsigned int) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x14292c9f0
 bool BSSystemUtility::DoGetAdditionalContentIsInstalled(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292c9f0
 
 // @f4 0x14292ca00
-namespace f4m_14292ca00 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoGetAdditionalContentIsOwned(unsigned int) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x14292ca00
 bool BSSystemUtility::DoGetAdditionalContentIsOwned(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292ca00
 
 // @f4 0x14292ca10
-namespace f4m_14292ca10 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoInitialize(const char*, const char*, unsigned int, bool, bool);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14292ca10
 void BSSystemUtility::DoInitialize(const char*, const char*, unsigned int, bool, bool)
 {
 }
-}   // namespace f4m_14292ca10
 
 // @f4 0x14292ca20
-namespace f4m_14292ca20 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoUpdate();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14292ca20
 void BSSystemUtility::DoUpdate()
 {
 }
-}   // namespace f4m_14292ca20
 
 // @f4 0x14292ca30
-namespace f4m_14292ca30 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-    virtual void GetAuthenticationInfo(char*& astrAuthID, unsigned __int64& aAuthIDSize);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14292ca30
 void BSSystemUtility::GetAuthenticationInfo(char*& astrAuthID, unsigned __int64& aAuthIDSize)
 {
 }
-}   // namespace f4m_14292ca30
 
 // @f4 0x14292ca40
 namespace f4m_14292ca40 {

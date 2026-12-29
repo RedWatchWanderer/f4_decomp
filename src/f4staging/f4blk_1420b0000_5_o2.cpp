@@ -3,6 +3,14 @@
 #include "f4_common.h"
 #include <string.h>
 #include <float.h>
+#include "Scaleform_GFx_AS3_Abc_Multiname.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceInfo.h"
+#include "Scaleform_GFx_AS3_GlobalSlotIndex.h"
+#include "Scaleform_GFx_AS3_SlotIndex.h"
+#include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_Render_Text_TextFormat.h"
+#include "Scaleform_String.h"
+#include "Scaleform_StringDH.h"
 
 // @f4 0x1420b5010
 namespace f4m_1420b5010 {
@@ -76,21 +84,10 @@ uint8_t FUN_1420b50f0(int64_t argument1, uint64_t argument2)
 }   // namespace f4m_1420b50f0
 
 // @f4 0x1420b5150
-namespace f4m_1420b5150 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-enum NamespaceKind : int;
-
-class NamespaceInfo
-{
-public:
-    bool IsPublic() const;
-
-    NamespaceKind Kind;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b5150
 bool NamespaceInfo::IsPublic() const
 {
@@ -100,7 +97,6 @@ bool NamespaceInfo::IsPublic() const
 }
 }
 }
-}   // namespace f4m_1420b5150
 
 // @f4 0x1420b5160
 namespace f4m_1420b5160 {
@@ -352,22 +348,10 @@ bool Multiname::IsRunTime() const
 }   // namespace f4m_1420b5200
 
 // @f4 0x1420b5220
-namespace f4m_1420b5220 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-enum MultinameKind : int;
-
-class Multiname
-{
-public:
-    bool IsRunTime() const;
-
-    char pad00[0xc];
-    MultinameKind Kind;   // 0xC
-};
-
 // src: PC_PDB_2019 0x1420b5220
 bool Multiname::IsRunTime() const
 {
@@ -377,7 +361,6 @@ bool Multiname::IsRunTime() const
 }
 }
 }
-}   // namespace f4m_1420b5220
 
 // @f4 0x1420b5230
 namespace f4m_1420b5230 {
@@ -902,18 +885,9 @@ bool TypeInfo::IsString() const
 }   // namespace f4m_1420b5540
 
 // @f4 0x1420b5580
-namespace f4m_1420b5580 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    bool IsString() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b5580
 bool Value::IsString() const
 {
@@ -922,7 +896,6 @@ bool Value::IsString() const
 }
 }
 }
-}   // namespace f4m_1420b5580
 
 // @f4 0x1420b5590
 namespace f4m_1420b5590 {
@@ -2197,37 +2170,9 @@ namespace Scaleform { namespace GFx { namespace AS3
 }   // namespace f4m_1420b5990
 
 // @f4 0x1420b5aa0
-namespace f4m_1420b5aa0 {
-namespace Scaleform {
-class String
-{
-public:
-    unsigned __int64 GetLength() const;
-
-    char pad00[0x8];
-};
-
-class StringDH : public String
-{
-public:
-    char pad08[0x8];
-};
-}
-
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    bool IsUrlSet() const;
-
-    char pad00[0x20];
-    Scaleform::StringDH Url;   // 0x20
-    char pad30[0x1a];
-    unsigned short PresentMask;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x1420b5aa0
 bool TextFormat::IsUrlSet() const
 {
@@ -2241,7 +2186,6 @@ bool TextFormat::IsUrlSet() const
 }
 }
 }
-}   // namespace f4m_1420b5aa0
 
 // @f4 0x1420b5ad0
 namespace f4m_1420b5ad0 {
@@ -2257,21 +2201,10 @@ uint32_t FUN_1420b5ad0(const UnkObject_1420b5ad0* obj)
 }   // namespace f4m_1420b5ad0
 
 // @f4 0x1420b5ae0
-namespace f4m_1420b5ae0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-enum NamespaceKind : int;
-
-class NamespaceInfo
-{
-public:
-    bool IsUserDefined() const;
-
-    NamespaceKind Kind;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b5ae0
 bool NamespaceInfo::IsUserDefined() const
 {
@@ -2281,7 +2214,6 @@ bool NamespaceInfo::IsUserDefined() const
 }
 }
 }
-}   // namespace f4m_1420b5ae0
 
 // @f4 0x1420b5af0
 namespace f4m_1420b5af0 {
@@ -2623,18 +2555,9 @@ bool FUN_1420b5e70(Object* apArg1)
 }   // namespace f4m_1420b5e70
 
 // @f4 0x1420b5e80
-namespace f4m_1420b5e80 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class GlobalSlotIndex
-{
-public:
-    bool IsValid() const;
-
-    unsigned long Index;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b5e80
 bool GlobalSlotIndex::IsValid() const
 {
@@ -2643,21 +2566,11 @@ bool GlobalSlotIndex::IsValid() const
 }
 }
 }
-}   // namespace f4m_1420b5e80
 
 // @f4 0x1420b5e90
-namespace f4m_1420b5e90 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class SlotIndex
-{
-public:
-    bool IsValid() const;
-
-    unsigned long Index;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b5e90
 bool SlotIndex::IsValid() const
 {
@@ -2666,7 +2579,6 @@ bool SlotIndex::IsValid() const
 }
 }
 }
-}   // namespace f4m_1420b5e90
 
 // @f4 0x1420b5ea0
 namespace f4m_1420b5ea0 {

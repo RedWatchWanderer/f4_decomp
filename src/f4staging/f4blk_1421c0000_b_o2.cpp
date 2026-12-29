@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdarg.h>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Instances_fl_net_Socket.h"
 
 // @f4 0x1421cb140
 namespace f4m_1421cb140 {
@@ -64,18 +65,11 @@ void SharedObject::sizeGet(UInt32&)
 }   // namespace f4m_1421cb140
 
 // @f4 0x1421cb170
-namespace f4m_1421cb170 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void timeoutGet(unsigned long& result);
-};
-
 // src: PC_PDB_2019 0x1421cb170
 void Socket::timeoutGet(unsigned long& result)
 {
@@ -85,29 +79,13 @@ void Socket::timeoutGet(unsigned long& result)
 }
 }
 }
-}   // namespace f4m_1421cb170
 
 // @f4 0x1421cb180
-namespace f4m_1421cb180 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void timeoutSet(const Scaleform::GFx::AS3::Value& result, unsigned long value);
-};
-
 // src: PC_PDB_2019 0x1421cb180
 void Socket::timeoutSet(const Scaleform::GFx::AS3::Value& result, unsigned long value)
 {
@@ -117,7 +95,6 @@ void Socket::timeoutSet(const Scaleform::GFx::AS3::Value& result, unsigned long 
 }
 }
 }
-}   // namespace f4m_1421cb180
 
 // @f4 0x1421cb440
 namespace f4m_1421cb440 {
@@ -601,26 +578,11 @@ void NetConnection::usingTLSGet(bool&)
 }   // namespace f4m_1421cb5a0
 
 // @f4 0x1421cb5d0
-namespace f4m_1421cb5d0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeBoolean(const Scaleform::GFx::AS3::Value& result, bool value);
-};
-
 // src: PC_PDB_2019 0x1421cb5d0
 void Socket::writeBoolean(const Scaleform::GFx::AS3::Value& result, bool value)
 {
@@ -630,29 +592,13 @@ void Socket::writeBoolean(const Scaleform::GFx::AS3::Value& result, bool value)
 }
 }
 }
-}   // namespace f4m_1421cb5d0
 
 // @f4 0x1421cb5e0
-namespace f4m_1421cb5e0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeByte(const Scaleform::GFx::AS3::Value& result, long value);
-};
-
 // src: PC_PDB_2019 0x1421cb5e0
 void Socket::writeByte(const Scaleform::GFx::AS3::Value& result, long value)
 {
@@ -662,43 +608,17 @@ void Socket::writeByte(const Scaleform::GFx::AS3::Value& result, long value)
 }
 }
 }
-}   // namespace f4m_1421cb5e0
 
 // @f4 0x1421cb5f0
-namespace f4m_1421cb5f0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl_utils {
-class ByteArray;
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeBytes(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_utils::ByteArray* bytes, unsigned long offset, unsigned long length);
-};
-
 // src: PC_PDB_2019 0x1421cb5f0
-void Socket::writeBytes(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_utils::ByteArray* bytes, unsigned long offset, unsigned long length)
+void Socket::writeBytes(
+    const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_utils::ByteArray* bytes, unsigned long offset,
+    unsigned long length)
 {
 }
 }
@@ -706,29 +626,13 @@ void Socket::writeBytes(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx
 }
 }
 }
-}   // namespace f4m_1421cb5f0
 
 // @f4 0x1421cb600
-namespace f4m_1421cb600 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeDouble(const Scaleform::GFx::AS3::Value& result, double value);
-};
-
 // src: PC_PDB_2019 0x1421cb600
 void Socket::writeDouble(const Scaleform::GFx::AS3::Value& result, double value)
 {
@@ -738,29 +642,13 @@ void Socket::writeDouble(const Scaleform::GFx::AS3::Value& result, double value)
 }
 }
 }
-}   // namespace f4m_1421cb600
 
 // @f4 0x1421cb610
-namespace f4m_1421cb610 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeFloat(const Scaleform::GFx::AS3::Value& result, double value);
-};
-
 // src: PC_PDB_2019 0x1421cb610
 void Socket::writeFloat(const Scaleform::GFx::AS3::Value& result, double value)
 {
@@ -770,29 +658,13 @@ void Socket::writeFloat(const Scaleform::GFx::AS3::Value& result, double value)
 }
 }
 }
-}   // namespace f4m_1421cb610
 
 // @f4 0x1421cb620
-namespace f4m_1421cb620 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeInt(const Scaleform::GFx::AS3::Value& result, long value);
-};
-
 // src: PC_PDB_2019 0x1421cb620
 void Socket::writeInt(const Scaleform::GFx::AS3::Value& result, long value)
 {
@@ -802,37 +674,16 @@ void Socket::writeInt(const Scaleform::GFx::AS3::Value& result, long value)
 }
 }
 }
-}   // namespace f4m_1421cb620
 
 // @f4 0x1421cb630
-namespace f4m_1421cb630 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeMultiByte(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value, const Scaleform::GFx::ASString& charSet);
-};
-
 // src: PC_PDB_2019 0x1421cb630
-void Socket::writeMultiByte(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value, const Scaleform::GFx::ASString& charSet)
+void Socket::writeMultiByte(
+    const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value, const Scaleform::GFx::ASString& charSet)
 {
 }
 }
@@ -840,7 +691,6 @@ void Socket::writeMultiByte(const Scaleform::GFx::AS3::Value& result, const Scal
 }
 }
 }
-}   // namespace f4m_1421cb630
 
 // @f4 0x1421cb640
 namespace f4m_1421cb640 {
@@ -903,26 +753,11 @@ void Socket::writeObject(const Value&, const Value&)
 }   // namespace f4m_1421cb640
 
 // @f4 0x1421cb670
-namespace f4m_1421cb670 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeShort(const Scaleform::GFx::AS3::Value& result, long value);
-};
-
 // src: PC_PDB_2019 0x1421cb670
 void Socket::writeShort(const Scaleform::GFx::AS3::Value& result, long value)
 {
@@ -932,35 +767,13 @@ void Socket::writeShort(const Scaleform::GFx::AS3::Value& result, long value)
 }
 }
 }
-}   // namespace f4m_1421cb670
 
 // @f4 0x1421cb680
-namespace f4m_1421cb680 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeUTF(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value);
-};
-
 // src: PC_PDB_2019 0x1421cb680
 void Socket::writeUTF(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value)
 {
@@ -970,35 +783,13 @@ void Socket::writeUTF(const Scaleform::GFx::AS3::Value& result, const Scaleform:
 }
 }
 }
-}   // namespace f4m_1421cb680
 
 // @f4 0x1421cb690
-namespace f4m_1421cb690 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeUTFBytes(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value);
-};
-
 // src: PC_PDB_2019 0x1421cb690
 void Socket::writeUTFBytes(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value)
 {
@@ -1008,29 +799,13 @@ void Socket::writeUTFBytes(const Scaleform::GFx::AS3::Value& result, const Scale
 }
 }
 }
-}   // namespace f4m_1421cb690
 
 // @f4 0x1421cb6a0
-namespace f4m_1421cb6a0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void writeUnsignedInt(const Scaleform::GFx::AS3::Value& result, unsigned long value);
-};
-
 // src: PC_PDB_2019 0x1421cb6a0
 void Socket::writeUnsignedInt(const Scaleform::GFx::AS3::Value& result, unsigned long value)
 {
@@ -1040,7 +815,6 @@ void Socket::writeUnsignedInt(const Scaleform::GFx::AS3::Value& result, unsigned
 }
 }
 }
-}   // namespace f4m_1421cb6a0
 
 // @f4 0x1421cb6b0
 namespace f4m_1421cb6b0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "hknpShapeInstance.h"
 
 // @f4 0x141a5e000
 namespace f4m_141a5e000 {
@@ -817,22 +818,13 @@ void* FUN_141a5e730(unsigned __int64 size, void* p)
 }   // namespace f4m_141a5e730
 
 // @f4 0x141a5e740
-namespace f4m_141a5e740 {
-class hkClass;
-
 extern const hkClass DAT_145b0a680;   // hknpShapeInstanceClass
-
-struct hknpShapeInstance
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141a5e740
 const hkClass& hknpShapeInstance::staticClass()
 {
     return DAT_145b0a680;
 }
-}   // namespace f4m_141a5e740
 
 // @f4 0x141a5e750
 namespace f4m_141a5e750 {

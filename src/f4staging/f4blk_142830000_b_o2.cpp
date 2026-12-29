@@ -1,19 +1,12 @@
 // src/f4staging/f4blk_142830000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSComputeShader.h"
 
 
 // @f4 0x14283b040
-namespace f4m_14283b040 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723140;   // BSDismemberCompute::pDismemberCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSDismemberCompute {
 // src: PC_PDB_2019 0x14283b040
@@ -22,19 +15,10 @@ void ReloadShaders()
     DAT_146723140->FreeComputeShaders();
 }
 }
-}   // namespace f4m_14283b040
 
 // @f4 0x14283b060
-namespace f4m_14283b060 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723140;   // BSDismemberCompute::pDismemberCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSDismemberCompute {
 // src: PC_PDB_2019 0x14283b060
@@ -43,7 +27,6 @@ void KillSDM()
     DAT_146723140->FreeComputeShaders();
 }
 }
-}   // namespace f4m_14283b060
 
 // @f4 0x14283b080
 namespace f4m_14283b080 {

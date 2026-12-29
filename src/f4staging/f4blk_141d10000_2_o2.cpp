@@ -4,6 +4,7 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSGraphics_Renderer.h"
 
 // @f4 0x141d120f0
 namespace f4m_141d120f0 {
@@ -147,7 +148,6 @@ void FUN_141d120f0(ShaderManager*, ShaderFile* file)
 }   // namespace f4m_141d120f0
 
 // @f4 0x141d125e0
-namespace f4m_141d125e0 {
 extern unsigned int DAT_14609dbd8;   // BSGraphics::ZPrePassDrawDataCount
 extern unsigned int DAT_14609dbdc;   // BSGraphics::FPZPrePassDrawDataCount
 extern unsigned int DAT_14609dbe0;   // BSGraphics::AlphaTestZPrePassDrawDataCount
@@ -156,12 +156,6 @@ extern unsigned int DAT_14609dbe8;   // BSGraphics::MergeInstancedZPrePassDrawDa
 extern unsigned int DAT_14609dbec;   // BSGraphics::AlphaTestMergeInstancedZPrePassDrawDataCount
 
 namespace BSGraphics {
-class Renderer
-{
-public:
-    void ResetZPrePass();
-};
-
 // src: PC_PDB_2019 0x141d125e0
 void Renderer::ResetZPrePass()
 {
@@ -173,7 +167,6 @@ void Renderer::ResetZPrePass()
     DAT_14609dbec = 0;
 }
 }
-}   // namespace f4m_141d125e0
 
 // @f4 0x141d12610
 namespace f4m_141d12610 {

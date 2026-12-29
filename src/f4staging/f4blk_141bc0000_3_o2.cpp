@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSDynamicTriShape.h"
+#include "BSTriShape.h"
 
 // @f4 0x141bc3090
 namespace f4m_141bc3090 {
@@ -70,52 +72,18 @@ void BSDynamicTriShape::LoadBinary(NiStream& kStream)
 }   // namespace f4m_141bc3090
 
 // @f4 0x141bc3120
-namespace f4m_141bc3120 {
-class NiStream;
-
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSDynamicTriShape : public BSTriShape
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bc3120
 void BSDynamicTriShape::LinkObject(NiStream& kStream)
 {
     BSTriShape::LinkObject(kStream);
 }
-}   // namespace f4m_141bc3120
 
 // @f4 0x141bc3130
-namespace f4m_141bc3130 {
-class NiStream;
-
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSDynamicTriShape : public BSTriShape
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bc3130
 bool BSDynamicTriShape::RegisterStreamables(NiStream& kStream)
 {
     return BSTriShape::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bc3130
 
 // @f4 0x141bc3140
 namespace f4m_141bc3140 {
@@ -157,22 +125,11 @@ void Record::FUN_141bc3140(File* file)
 }   // namespace f4m_141bc3140
 
 // @f4 0x141bc3190
-namespace f4m_141bc3190 {
-class NiObject;
-
-class BSDynamicTriShape
-{
-public:
-    virtual ~BSDynamicTriShape();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bc3190
 bool BSDynamicTriShape::IsEqual(NiObject* pkObject)
 {
     return false;
 }
-}   // namespace f4m_141bc3190
 
 // @f4 0x141bc3230
 namespace f4m_141bc3230 {
@@ -417,62 +374,20 @@ void FUN_141bc33a0(DynamicTriShape* shape)
 }   // namespace f4m_141bc33a0
 
 // @f4 0x141bc3430
-namespace f4m_141bc3430 {
-class BSSpinLock
-{
-public:
-    void Lock(const char*);
-
-    char pad00[0x8];
-};
-
-class BSDynamicTriShape
-{
-public:
-    virtual ~BSDynamicTriShape();
-    void* LockDynamicData();
-
-    char pad08[0x170];
-    BSSpinLock DynamicDataAccessSpinLock;   // 0x178
-    void* pDynamicData;   // 0x180
-};
-
 // src: PC_PDB_2019 0x141bc3430
 void* BSDynamicTriShape::LockDynamicData()
 {
     DynamicDataAccessSpinLock.Lock(NULL);
     return pDynamicData;
 }
-}   // namespace f4m_141bc3430
 
 // @f4 0x141bc3460
-namespace f4m_141bc3460 {
-class BSSpinLock
-{
-public:
-    void Lock(const char*);
-
-    char pad00[0x8];
-};
-
-class BSDynamicTriShape
-{
-public:
-    virtual ~BSDynamicTriShape();
-    const void* LockDynamicDataForRead();
-
-    char pad08[0x170];
-    BSSpinLock DynamicDataAccessSpinLock;   // 0x178
-    void* pDynamicData;   // 0x180
-};
-
 // src: PC_PDB_2019 0x141bc3460
 const void* BSDynamicTriShape::LockDynamicDataForRead()
 {
     DynamicDataAccessSpinLock.Lock(false);
     return pDynamicData;
 }
-}   // namespace f4m_141bc3460
 
 // @f4 0x141bc3490
 namespace f4m_141bc3490 {

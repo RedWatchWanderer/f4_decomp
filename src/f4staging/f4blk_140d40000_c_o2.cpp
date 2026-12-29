@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSAudioCallbacks.h"
 
 // @f4 0x140d4c030
 namespace f4m_140d4c030 {
@@ -642,17 +643,10 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(un
 }   // namespace f4m_140d4ce00
 
 // @f4 0x140d4ce70
-namespace f4m_140d4ce70 {
-struct BSAudioCallbacks
-{
-    static void DoNothingPostProcessFunc();
-};
-
 // src: PC_PDB_2019 0x140d4ce70
 void BSAudioCallbacks::DoNothingPostProcessFunc()
 {
 }
-}   // namespace f4m_140d4ce70
 
 // @f4 0x140d4ce80
 namespace f4m_140d4ce80 {

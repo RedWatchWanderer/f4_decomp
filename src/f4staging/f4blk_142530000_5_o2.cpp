@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <cstdint>
+#include "MovementMessageWarpToLocation.h"
+#include "MovementMessageWarpToMultiple.h"
 
 // @f4 0x142535140
 namespace f4m_142535140 {
@@ -744,21 +746,10 @@ uint64_t FUN_1425358e0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_1425358e0
 
 // @f4 0x142535940
-namespace f4m_142535940 {
-class BSPathingNumericIDVisitor;
-
-class MovementMessageWarpToLocation
-{
-public:
-    virtual ~MovementMessageWarpToLocation();
-    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142535940
 void MovementMessageWarpToLocation::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_142535940
 
 // @f4 0x142535950
 namespace f4m_142535950 {
@@ -1326,21 +1317,10 @@ void FUN_142535ee0(Obj* self, unsigned __int64 a) { FUN_142536660(a, self->m_arr
 }   // namespace f4m_142535ee0
 
 // @f4 0x142535f00
-namespace f4m_142535f00 {
-class BSPathingNumericIDVisitor;
-
-class MovementMessageWarpToMultiple
-{
-public:
-    virtual ~MovementMessageWarpToMultiple();
-    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142535f00
 void MovementMessageWarpToMultiple::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_142535f00
 
 // @f4 0x142535f10
 namespace f4m_142535f10 {

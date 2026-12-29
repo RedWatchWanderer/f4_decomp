@@ -1,6 +1,14 @@
 // src/f4staging/f4blk_141c70000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPSysEmitter.h"
+#include "NiPSysEmitterLifeSpanCtlr.h"
+#include "NiPSysEmitterPlanarAngleCtlr.h"
+#include "NiPSysEmitterPlanarAngleVarCtlr.h"
+#include "NiPSysEmitterSpeedCtlr.h"
+#include "NiPSysFieldAttenuationCtlr.h"
+#include "NiPSysFieldModifier.h"
+#include "NiPSysModifierFloatCtlr.h"
 
 
 // @f4 0x141c71070
@@ -71,15 +79,6 @@ void Object_141c71080::FUN_141c71080(float a_value)
 }   // namespace f4m_141c71080
 
 // @f4 0x141c71090
-namespace f4m_141c71090 {
-class NiObject;
-
-class NiPSysEmitterLifeSpanCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysEmitterLifeSpanCtlr {
 // src: PC_PDB_2019 0x141c71090
 NiObject* Create()
@@ -87,7 +86,6 @@ NiObject* Create()
     return NiPSysEmitterLifeSpanCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c71090
 
 // @f4 0x141c710a0
 namespace f4m_141c710a0 {
@@ -141,23 +139,11 @@ const NiRTTI* NiPSysEmitterLifeSpanCtlr::GetRTTI() const
 }   // namespace f4m_141c71110
 
 // @f4 0x141c71120
-namespace f4m_141c71120 {
-class NiPSysEmitter
-{
-public:
-    virtual ~NiPSysEmitter();
-    void SetLifeSpan(float fLifeSpan);
-
-    char pad08[0x5c];
-    float m_fLifeSpan;   // 0x64
-};
-
 // src: PC_PDB_2019 0x141c71120
 void NiPSysEmitter::SetLifeSpan(float fLifeSpan)
 {
     m_fLifeSpan = fLifeSpan;
 }
-}   // namespace f4m_141c71120
 
 // @f4 0x141c71130
 namespace f4m_141c71130 {
@@ -211,124 +197,39 @@ NiObject* FUN_141c71130(NiPSysEmitterPlanarAngleCtlr* self, NiCloningProcess* cl
 }   // namespace f4m_141c71130
 
 // @f4 0x141c71210
-namespace f4m_141c71210 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysEmitterPlanarAngleCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c71210
 void NiPSysEmitterPlanarAngleCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c71210
 
 // @f4 0x141c71220
-namespace f4m_141c71220 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysEmitterPlanarAngleCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c71220
 void NiPSysEmitterPlanarAngleCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c71220
 
 // @f4 0x141c71230
-namespace f4m_141c71230 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysEmitterPlanarAngleCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c71230
 bool NiPSysEmitterPlanarAngleCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c71230
 
 // @f4 0x141c71240
-namespace f4m_141c71240 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysEmitterPlanarAngleCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c71240
 void NiPSysEmitterPlanarAngleCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c71240
 
 // @f4 0x141c71250
-namespace f4m_141c71250 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysEmitterPlanarAngleCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c71250
 bool NiPSysEmitterPlanarAngleCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c71250
 
 // @f4 0x141c71310
 namespace f4m_141c71310 {
@@ -494,15 +395,6 @@ void Object_141c71420::FUN_141c71420(float a_value)
 }   // namespace f4m_141c71420
 
 // @f4 0x141c71430
-namespace f4m_141c71430 {
-class NiObject;
-
-class NiPSysEmitterPlanarAngleCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysEmitterPlanarAngleCtlr {
 // src: PC_PDB_2019 0x141c71430
 NiObject* Create()
@@ -510,7 +402,6 @@ NiObject* Create()
     return NiPSysEmitterPlanarAngleCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c71430
 
 // @f4 0x141c71440
 namespace f4m_141c71440 {
@@ -564,23 +455,11 @@ const NiRTTI* NiPSysEmitterPlanarAngleCtlr::GetRTTI() const
 }   // namespace f4m_141c714c0
 
 // @f4 0x141c714d0
-namespace f4m_141c714d0 {
-class NiPSysEmitter
-{
-public:
-    virtual ~NiPSysEmitter();
-    void SetPlanarAngle(float fPlanarAngle);
-
-    char pad08[0x3c];
-    float m_fPlanarAngle;   // 0x44
-};
-
 // src: PC_PDB_2019 0x141c714d0
 void NiPSysEmitter::SetPlanarAngle(float fPlanarAngle)
 {
     m_fPlanarAngle = fPlanarAngle;
 }
-}   // namespace f4m_141c714d0
 
 // @f4 0x141c714e0
 namespace f4m_141c714e0 {
@@ -634,124 +513,39 @@ NiObject* FUN_141c714e0(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess*
 }   // namespace f4m_141c714e0
 
 // @f4 0x141c715c0
-namespace f4m_141c715c0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c715c0
 void NiPSysEmitterPlanarAngleVarCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c715c0
 
 // @f4 0x141c715d0
-namespace f4m_141c715d0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c715d0
 void NiPSysEmitterPlanarAngleVarCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c715d0
 
 // @f4 0x141c715e0
-namespace f4m_141c715e0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c715e0
 bool NiPSysEmitterPlanarAngleVarCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c715e0
 
 // @f4 0x141c715f0
-namespace f4m_141c715f0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c715f0
 void NiPSysEmitterPlanarAngleVarCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c715f0
 
 // @f4 0x141c71600
-namespace f4m_141c71600 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c71600
 bool NiPSysEmitterPlanarAngleVarCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c71600
 
 // @f4 0x141c716c0
 namespace f4m_141c716c0 {
@@ -976,23 +770,11 @@ const NiRTTI* NiPSysEmitterPlanarAngleVarCtlr::GetRTTI() const
 }   // namespace f4m_141c71870
 
 // @f4 0x141c71880
-namespace f4m_141c71880 {
-class NiPSysEmitter
-{
-public:
-    virtual ~NiPSysEmitter();
-    void SetPlanarAngleVar(float fPlanarAngleVar);
-
-    char pad08[0x40];
-    float m_fPlanarAngleVar;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141c71880
 void NiPSysEmitter::SetPlanarAngleVar(float fPlanarAngleVar)
 {
     m_fPlanarAngleVar = fPlanarAngleVar;
 }
-}   // namespace f4m_141c71880
 
 // @f4 0x141c71890
 namespace f4m_141c71890 {
@@ -1046,124 +828,39 @@ NiObject* FUN_141c71890(NiPSysEmitterSpeedCtlr* self, NiCloningProcess* cloning)
 }   // namespace f4m_141c71890
 
 // @f4 0x141c71970
-namespace f4m_141c71970 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysEmitterSpeedCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c71970
 void NiPSysEmitterSpeedCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c71970
 
 // @f4 0x141c71980
-namespace f4m_141c71980 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysEmitterSpeedCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c71980
 void NiPSysEmitterSpeedCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c71980
 
 // @f4 0x141c71990
-namespace f4m_141c71990 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysEmitterSpeedCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c71990
 bool NiPSysEmitterSpeedCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c71990
 
 // @f4 0x141c719a0
-namespace f4m_141c719a0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysEmitterSpeedCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c719a0
 void NiPSysEmitterSpeedCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c719a0
 
 // @f4 0x141c719b0
-namespace f4m_141c719b0 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysEmitterSpeedCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c719b0
 bool NiPSysEmitterSpeedCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c719b0
 
 // @f4 0x141c71a70
 namespace f4m_141c71a70 {
@@ -1311,15 +1008,6 @@ void Object_141c71b80::FUN_141c71b80(float a_value)
 }   // namespace f4m_141c71b80
 
 // @f4 0x141c71b90
-namespace f4m_141c71b90 {
-class NiObject;
-
-class NiPSysEmitterSpeedCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysEmitterSpeedCtlr {
 // src: PC_PDB_2019 0x141c71b90
 NiObject* Create()
@@ -1327,7 +1015,6 @@ NiObject* Create()
     return NiPSysEmitterSpeedCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c71b90
 
 // @f4 0x141c71ba0
 namespace f4m_141c71ba0 {
@@ -1403,23 +1090,11 @@ float FUN_141c71c20(C* self)
 }   // namespace f4m_141c71c20
 
 // @f4 0x141c71c30
-namespace f4m_141c71c30 {
-class NiPSysEmitter
-{
-public:
-    virtual ~NiPSysEmitter();
-    void SetSpeed(float fSpeed);
-
-    char pad08[0x2c];
-    float m_fSpeed;   // 0x34
-};
-
 // src: PC_PDB_2019 0x141c71c30
 void NiPSysEmitter::SetSpeed(float fSpeed)
 {
     m_fSpeed = fSpeed;
 }
-}   // namespace f4m_141c71c30
 
 // @f4 0x141c71c40
 namespace f4m_141c71c40 {
@@ -1473,52 +1148,18 @@ NiObject* FUN_141c71c40(NiPSysFieldAttenuationCtlr* self, NiCloningProcess* clon
 }   // namespace f4m_141c71c40
 
 // @f4 0x141c71d20
-namespace f4m_141c71d20 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c71d20
 void NiPSysFieldAttenuationCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c71d20
 
 // @f4 0x141c71d30
-namespace f4m_141c71d30 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c71d30
 void NiPSysFieldAttenuationCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c71d30
 
 // @f4 0x141c71d40
 namespace f4m_141c71d40 {
@@ -1546,52 +1187,18 @@ bool NiPSysFieldAttenuationCtlr::RegisterStreamables(NiStream& kStream)
 }   // namespace f4m_141c71d40
 
 // @f4 0x141c71d50
-namespace f4m_141c71d50 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c71d50
 void NiPSysFieldAttenuationCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c71d50
 
 // @f4 0x141c71d60
-namespace f4m_141c71d60 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c71d60
 bool NiPSysFieldAttenuationCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c71d60
 
 // @f4 0x141c71e20
 namespace f4m_141c71e20 {
@@ -1748,15 +1355,6 @@ void Object_141c71f30::FUN_141c71f30(float a_value)
 }   // namespace f4m_141c71f30
 
 // @f4 0x141c71f40
-namespace f4m_141c71f40 {
-class NiObject;
-
-class NiPSysFieldAttenuationCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysFieldAttenuationCtlr {
 // src: PC_PDB_2019 0x141c71f40
 NiObject* Create()
@@ -1764,7 +1362,6 @@ NiObject* Create()
     return NiPSysFieldAttenuationCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c71f40
 
 // @f4 0x141c71f50
 namespace f4m_141c71f50 {
@@ -1819,23 +1416,11 @@ const NiRTTI* NiPSysFieldAttenuationCtlr::GetRTTI() const
 }   // namespace f4m_141c71fd0
 
 // @f4 0x141c71fe0
-namespace f4m_141c71fe0 {
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    void SetAttenuation(float fAttenuation);
-
-    char pad08[0x34];
-    float m_fAttenuation;   // 0x3C
-};
-
 // src: PC_PDB_2019 0x141c71fe0
 void NiPSysFieldModifier::SetAttenuation(float fAttenuation)
 {
     m_fAttenuation = fAttenuation;
 }
-}   // namespace f4m_141c71fe0
 
 // @f4 0x141c71ff0
 namespace f4m_141c71ff0 {

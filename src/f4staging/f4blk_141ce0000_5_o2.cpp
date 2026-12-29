@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSPSysMultiTargetEmitterCtlr.h"
+#include "BSTextureArray_Texture.h"
+#include "NiPSysEmitter.h"
+#include "NiPSysEmitterCtlr.h"
 
 // @f4 0x141ce5000
 namespace f4m_141ce5000 {
@@ -173,53 +177,19 @@ void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
 }   // namespace f4m_141ce5220
 
 // @f4 0x141ce52a0
-namespace f4m_141ce52a0 {
-class NiStream;
-
-class NiPSysEmitterCtlr
-{
-public:
-    virtual ~NiPSysEmitterCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141ce52a0
 void BSPSysMultiTargetEmitterCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysEmitterCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141ce52a0
 
 // @f4 0x141ce52b0
-namespace f4m_141ce52b0 {
-class NiStream;
-
-class NiPSysEmitterCtlr
-{
-public:
-    virtual ~NiPSysEmitterCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141ce52b0
 bool BSPSysMultiTargetEmitterCtlr::RegisterStreamables(NiStream& kStream)
 {
     unsigned char result = NiPSysEmitterCtlr::RegisterStreamables(kStream);
     return result != 0;
 }
-}   // namespace f4m_141ce52b0
 
 // @f4 0x141ce52d0
 namespace f4m_141ce52d0 {
@@ -590,15 +560,6 @@ Object* FUN_141ce5800(Object* apThis)
 }   // namespace f4m_141ce5800
 
 // @f4 0x141ce5af0
-namespace f4m_141ce5af0 {
-class NiObject;
-
-class BSPSysMultiTargetEmitterCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSPSysMultiTargetEmitterCtlr {
 // src: PC_PDB_2019 0x141ce5af0
 NiObject* Create()
@@ -606,7 +567,6 @@ NiObject* Create()
     return BSPSysMultiTargetEmitterCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141ce5af0
 
 // @f4 0x141ce5b00
 namespace f4m_141ce5b00 {
@@ -680,23 +640,11 @@ float FUN_141ce5bb0(void* self, void* a2)
 }   // namespace f4m_141ce5bb0
 
 // @f4 0x141ce5bc0
-namespace f4m_141ce5bc0 {
-class NiPSysEmitter
-{
-public:
-    virtual ~NiPSysEmitter();
-    void SetScale(float fScale);
-
-    char pad08[0x64];
-    float m_fScale;   // 0x6C
-};
-
 // src: PC_PDB_2019 0x141ce5bc0
 void NiPSysEmitter::SetScale(float fScale)
 {
     m_fScale = fScale;
 }
-}   // namespace f4m_141ce5bc0
 
 // @f4 0x141ce5bd0
 namespace f4m_141ce5bd0 {
@@ -734,22 +682,13 @@ void FUN_141ce5bd0(Object* apThis)
 }   // namespace f4m_141ce5bd0
 
 // @f4 0x141ce5c50
-namespace f4m_141ce5c50 {
 namespace BSTextureArray {
-class Texture
-{
-public:
-    virtual ~Texture();
-    virtual Texture* IsBSTextureArray();   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141ce5c50
 Texture* Texture::IsBSTextureArray()
 {
     return this;
 }
 }
-}   // namespace f4m_141ce5c50
 
 // @f4 0x141ce5c90
 namespace f4m_141ce5c90 {

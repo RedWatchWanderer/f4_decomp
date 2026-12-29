@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "TESProduceForm.h"
 
 // @f4 0x140161040
 namespace f4m_140161040 {
@@ -694,19 +695,10 @@ void TESProduceForm::FUN_140161fb0()
 }   // namespace f4m_140161fb0
 
 // @f4 0x140161fd0
-namespace f4m_140161fd0 {
-class TESProduceForm
-{
-public:
-    virtual ~TESProduceForm();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140161fd0
 void TESProduceForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_140161fd0
 
 // @f4 0x140161fe0
 namespace f4m_140161fe0 {

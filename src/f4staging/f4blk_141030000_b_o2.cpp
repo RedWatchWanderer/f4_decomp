@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSScrapArray.h"
+#include "BSPathingLOSGridMap.h"
 
 // @f4 0x14103b050
 namespace f4m_14103b050 {
@@ -719,23 +720,11 @@ Entry_14103ba40* FUN_14103ba40(Entry_14103ba40* a_begin, Entry_14103ba40* a_end)
 }   // namespace f4m_14103ba40
 
 // @f4 0x14103ba60
-namespace f4m_14103ba60 {
-class BSPathingLOSGridMap
-{
-public:
-    virtual ~BSPathingLOSGridMap();
-    float GetSeenPercent() const;
-
-    char pad08[0x30];
-    float fPercentSeen;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14103ba60
 float BSPathingLOSGridMap::GetSeenPercent() const
 {
     return fPercentSeen;
 }
-}   // namespace f4m_14103ba60
 
 // @f4 0x14103ba70
 namespace f4m_14103ba70 {

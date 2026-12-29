@@ -9,6 +9,7 @@
 #include "IMovementInterface.h"
 #include "BSFixedString.h"
 #include <DirectXMath.h>
+#include "MovementStateFollowPath.h"
 
 // @f4 0x14254e0c0
 namespace f4m_14254e0c0 {
@@ -657,54 +658,25 @@ void* FUN_14254e800()
 }   // namespace f4m_14254e800
 
 // @f4 0x14254e860
-namespace f4m_14254e860 {
-class MovementStateFollowPath
-{
-public:
-    virtual ~MovementStateFollowPath();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14254e860
 unsigned char MovementStateFollowPath::GetAgentSaveType() const
 {
     return false;
 }
-}   // namespace f4m_14254e860
 
 // @f4 0x14254e870
-namespace f4m_14254e870 {
-class MovementStateFollowPath
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x14254e870
 unsigned char MovementStateFollowPath::QClassAgentSaveType()
 {
     return false;
 }
-}   // namespace f4m_14254e870
 
 // @f4 0x14254e880
-namespace f4m_14254e880 {
-class BSFixedString;
-struct IPipelineStageInterface;
-
-class MovementStateFollowPath
-{
-public:
-    virtual ~MovementStateFollowPath();
-    virtual IPipelineStageInterface* GetPipelineStageInterface(const BSFixedString&);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14254e880
 IPipelineStageInterface* MovementStateFollowPath::GetPipelineStageInterface(const BSFixedString&)
 {
     return NULL;
 }
-}   // namespace f4m_14254e880
 
 // @f4 0x14254e890
 namespace f4m_14254e890 {

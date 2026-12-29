@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ce0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BGSSaveLoadManager.h"
 
 
 // @f4 0x140ced100
@@ -272,25 +273,18 @@ bool Owner::FUN_140ced6a0(Item* item)
 }   // namespace f4m_140ced6a0
 
 // @f4 0x140ced6d0
-namespace f4m_140ced6d0 {
 class BGSSaveLoadManager;
-
-class BGSSaveLoadManager
-{
-public:
-    bool LoadGame(const char* apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
-};
 
 namespace LoadGameJob {
 bool Run(BGSSaveLoadManager& arManager, const char* apFileName, int aDeviceID, unsigned int aOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
 }
 
 // src: PC_PDB_2019 0x140ced6d0
-bool BGSSaveLoadManager::LoadGame(const char* apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent)
+bool BGSSaveLoadManager::LoadGame(
+    const char* apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent)
 {
     return LoadGameJob::Run(*this, apFileName, aiDeviceID, auiOutputStats, aCheckForMods, abIgnoreMissingContent);
 }
-}   // namespace f4m_140ced6d0
 
 // @f4 0x140cedf20
 namespace f4m_140cedf20 {

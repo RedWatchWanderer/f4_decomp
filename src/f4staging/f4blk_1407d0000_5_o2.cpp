@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <cstdint>
+#include "BGSSoundCategory.h"
+#include "TESWaterForm.h"
 
 // @f4 0x1407d5170
 namespace f4m_1407d5170 {
@@ -984,23 +986,11 @@ Holder_1407db430* FUN_1407d5df0(Holder_1407db430* self)
 }   // namespace f4m_1407d5df0
 
 // @f4 0x1407d5e00
-namespace f4m_1407d5e00 {
-class BGSSoundCategory
-{
-public:
-    virtual ~BGSSoundCategory();
-    bool QMuteWhenSubmerged() const;
-
-    char pad08[0x58];
-    unsigned int uiAppFlags;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1407d5e00
 bool BGSSoundCategory::QMuteWhenSubmerged() const
 {
     return uiAppFlags & 1;
 }
-}   // namespace f4m_1407d5e00
 
 // @f4 0x1407d5e10
 namespace f4m_1407d5e10 {
@@ -1039,25 +1029,11 @@ void* FUN_1407d5e30(UnkObject* self) {
 }   // namespace f4m_1407d5e30
 
 // @f4 0x1407d5e40
-namespace f4m_1407d5e40 {
-class BGSSoundDescriptorForm;
-
-class TESWaterForm
-{
-public:
-    virtual ~TESWaterForm();
-    BGSSoundDescriptorForm* QWaterSound() const;
-
-    char pad08[0xa0];
-    BGSSoundDescriptorForm* pWaterSound;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x1407d5e40
 BGSSoundDescriptorForm* TESWaterForm::QWaterSound() const
 {
     return pWaterSound;
 }
-}   // namespace f4m_1407d5e40
 
 // @f4 0x1407d5eb0
 namespace f4m_1407d5eb0 {

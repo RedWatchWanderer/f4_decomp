@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "BGSExplosion.h"
+#include "BGSExplosionData.h"
 
 // @f4 0x1402ee060
 namespace f4m_1402ee060 {
@@ -255,31 +257,11 @@ void* FUN_1402ee310(UnkObject* self) {
 }   // namespace f4m_1402ee310
 
 // @f4 0x1402ee320
-namespace f4m_1402ee320 {
-class BGSImpactDataSet;
-
-struct BGSExplosionData
-{
-    char pad00[0x18];
-    BGSImpactDataSet* pImpactDataSet;   // 0x18
-};
-
-class BGSExplosion
-{
-public:
-    virtual ~BGSExplosion();
-    BGSImpactDataSet* GetImpactDataSet() const;
-
-    char pad08[0xd0];
-    BGSExplosionData Data;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x1402ee320
 BGSImpactDataSet* BGSExplosion::GetImpactDataSet() const
 {
     return Data.pImpactDataSet;
 }
-}   // namespace f4m_1402ee320
 
 // @f4 0x1402ee330
 namespace f4m_1402ee330 {

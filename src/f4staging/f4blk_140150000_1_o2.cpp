@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
+#include "IFormFactory.h"
 
 // @f4 0x1401510c0
 namespace f4m_1401510c0 {
@@ -515,62 +516,25 @@ int IFormFactory::FUN_140151b10()
 }   // namespace f4m_140151b10
 
 // @f4 0x140151b20
-namespace f4m_140151b20 {
-enum OBJECT_TYPE : int;
-
-class IFormFactory
-{
-public:
-    virtual ~IFormFactory();
-    virtual OBJECT_TYPE GetObjectType() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140151b20
 OBJECT_TYPE IFormFactory::GetObjectType() const
 {
     return static_cast<OBJECT_TYPE>(0x7e);
 }
-}   // namespace f4m_140151b20
 
 // @f4 0x140151b30
-namespace f4m_140151b30 {
-enum OBJECT_CATEGORY_TYPE : int;
-
-class IFormFactory
-{
-public:
-    virtual ~IFormFactory();
-    virtual OBJECT_CATEGORY_TYPE GetObjectCategory() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x140151b30
 OBJECT_CATEGORY_TYPE IFormFactory::GetObjectCategory() const
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(9);
 }
-}   // namespace f4m_140151b30
 
 // @f4 0x140151b40
-namespace f4m_140151b40 {
-namespace BGSMod {
-namespace Property {
-class BridgeI;
-}
-}
-
-class IFormFactory
-{
-public:
-    virtual ~IFormFactory();
-    virtual const BGSMod::Property::BridgeI* GetPropertyBridge() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x140151b40
 const BGSMod::Property::BridgeI* IFormFactory::GetPropertyBridge() const
 {
     return NULL;
 }
-}   // namespace f4m_140151b40
 
 // @f4 0x140151b50
 namespace f4m_140151b50 {

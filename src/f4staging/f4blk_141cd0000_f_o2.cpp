@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSSpinLock.h"
+#include "BSStream.h"
 
 // @f4 0x141cdf890
 namespace f4m_141cdf890 {
@@ -354,23 +355,11 @@ bool BSStream::FUN_141cdfe20(const char* apFileName, NiBinaryStream* apStream)
 }   // namespace f4m_141cdfe20
 
 // @f4 0x141cdfee0
-namespace f4m_141cdfee0 {
-class NiBinaryStream;
-
-class BSStream
-{
-public:
-    virtual ~BSStream();
-    bool Load(const char* apFileName, NiBinaryStream* apStream);
-    virtual bool Load(const char* apFileName);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141cdfee0
 bool BSStream::Load(const char* apFileName)
 {
     return Load(apFileName, NULL);
 }
-}   // namespace f4m_141cdfee0
 
 // @f4 0x141cdfef0
 namespace f4m_141cdfef0 {

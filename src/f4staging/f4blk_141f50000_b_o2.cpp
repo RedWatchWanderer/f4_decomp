@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "hkMeshMaterial.h"
 
 // @f4 0x141f5b020
 namespace f4m_141f5b020 {
@@ -149,19 +150,10 @@ void hkMemoryMeshMaterial::setDisplacementAmount(float f) { displacementAmount =
 }   // namespace f4m_141f5b0c0
 
 // @f4 0x141f5b0d0
-namespace f4m_141f5b0d0 {
-class hkMeshMaterial
-{
-public:
-    virtual ~hkMeshMaterial();
-    virtual void setDisplacementAmount(float f);   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x141f5b0d0
 void hkMeshMaterial::setDisplacementAmount(float f)
 {
 }
-}   // namespace f4m_141f5b0d0
 
 // @f4 0x141f5b0e0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -340,19 +332,10 @@ void hkMemoryMeshMaterial::setTesselationFactor(float f)
 }   // namespace f4m_141f5b320
 
 // @f4 0x141f5b330
-namespace f4m_141f5b330 {
-class hkMeshMaterial
-{
-public:
-    virtual ~hkMeshMaterial();
-    virtual void setTesselationFactor(float f);   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x141f5b330
 void hkMeshMaterial::setTesselationFactor(float f)
 {
 }
-}   // namespace f4m_141f5b330
 
 // @f4 0x141f5b340
 namespace f4m_141f5b340 {
@@ -368,19 +351,10 @@ void hkMemoryMeshMaterial::setUserData(unsigned __int64 value)
 }   // namespace f4m_141f5b340
 
 // @f4 0x141f5b350
-namespace f4m_141f5b350 {
-class hkMeshMaterial
-{
-public:
-    virtual ~hkMeshMaterial();
-    virtual void setUserData(unsigned __int64 userData);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x141f5b350
 void hkMeshMaterial::setUserData(unsigned __int64 userData)
 {
 }
-}   // namespace f4m_141f5b350
 
 // @f4 0x141f5b360
 namespace f4m_141f5b360 {

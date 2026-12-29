@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
+#include "BGSCompoundSoundDef.h"
 
 // @f4 0x1402ce030
 namespace f4m_1402ce030 {
@@ -630,21 +631,11 @@ bool BGSCompoundSoundDef::DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolu
 }   // namespace f4m_1402ce5c0
 
 // @f4 0x1402ce6a0
-namespace f4m_1402ce6a0 {
-class BGSCompoundSoundDef
-{
-public:
-    virtual ~BGSCompoundSoundDef();
-protected:
-    virtual bool DoGetMultiResolves() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1402ce6a0
 bool BGSCompoundSoundDef::DoGetMultiResolves() const
 {
     return true;
 }
-}   // namespace f4m_1402ce6a0
 
 // @f4 0x1402ce6b0
 namespace f4m_1402ce6b0 {

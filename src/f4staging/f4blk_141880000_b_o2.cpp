@@ -3,24 +3,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbGeneratorOutputUtils.h"
 
 // @f4 0x14188b200
-namespace f4m_14188b200 {
-class hkbGeneratorOutput;
-
-class hkbGeneratorOutputUtils
-{
-public:
-    static void copyTrackData(const hkbGeneratorOutput& from, hkbGeneratorOutput& to, bool copyPoseTrack);
-    static void copyGeneratorOutput(const hkbGeneratorOutput& from, hkbGeneratorOutput& to);
-};
-
 // src: PC_PDB_2019 0x14188b200
 void hkbGeneratorOutputUtils::copyGeneratorOutput(const hkbGeneratorOutput& from, hkbGeneratorOutput& to)
 {
     copyTrackData(from, to, true);
 }
-}   // namespace f4m_14188b200
 
 // @f4 0x14188b380
 namespace f4m_14188b380 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_Text_Paragraph.h"
 
 // @f4 0x14227c720
 namespace f4m_14227c720 {
@@ -848,19 +849,9 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_14227cc60()
 }   // namespace f4m_14227cc60
 
 // @f4 0x14227cc70
-namespace f4m_14227cc70 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class Paragraph
-{
-public:
-    unsigned __int64 GetStartIndex() const;
-
-    char pad00[0x38];
-    unsigned __int64 StartIndex;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14227cc70
 unsigned __int64 Paragraph::GetStartIndex() const
 {
@@ -869,7 +860,6 @@ unsigned __int64 Paragraph::GetStartIndex() const
 }
 }
 }
-}   // namespace f4m_14227cc70
 
 // @f4 0x14227cc80
 namespace f4m_14227cc80 {

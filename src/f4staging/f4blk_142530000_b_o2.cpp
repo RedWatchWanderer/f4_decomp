@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "MovementPlannerArbiter.h"
 
 // @f4 0x14253b060
 namespace f4m_14253b060 {
@@ -150,35 +151,18 @@ void* FUN_14253b1c0()
 }   // namespace f4m_14253b1c0
 
 // @f4 0x14253b220
-namespace f4m_14253b220 {
-class MovementPlannerArbiter
-{
-public:
-    virtual ~MovementPlannerArbiter();
-    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14253b220
 unsigned char MovementPlannerArbiter::GetArbiterSaveType() const
 {
     return 2;
 }
-}   // namespace f4m_14253b220
 
 // @f4 0x14253b230
-namespace f4m_14253b230 {
-class MovementPlannerArbiter
-{
-public:
-    static unsigned char QClassArbiterSaveType();
-};
-
 // src: PC_PDB_2019 0x14253b230
 unsigned char MovementPlannerArbiter::QClassArbiterSaveType()
 {
     return 2;
 }
-}   // namespace f4m_14253b230
 
 // @f4 0x14253b240
 namespace f4m_14253b240 {

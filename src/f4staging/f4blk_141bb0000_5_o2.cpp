@@ -7,6 +7,10 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
+#include "NiAVObject.h"
+#include "NiExtraData.h"
+#include "NiIntegerExtraData.h"
+#include "NiLight.h"
 
 // @f4 0x141bb50c0
 namespace f4m_141bb50c0 {
@@ -390,52 +394,18 @@ void NiIntegerExtraData::FUN_141bb5570(NiStream& stream) throw()
 }   // namespace f4m_141bb5570
 
 // @f4 0x141bb55c0
-namespace f4m_141bb55c0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiIntegerExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bb55c0
 void NiIntegerExtraData::LinkObject(NiStream& kStream)
 {
     NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bb55c0
 
 // @f4 0x141bb55d0
-namespace f4m_141bb55d0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiIntegerExtraData : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bb55d0
 bool NiIntegerExtraData::RegisterStreamables(NiStream& kStream)
 {
     return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bb55d0
 
 // @f4 0x141bb55e0
 namespace f4m_141bb55e0 {
@@ -773,52 +743,18 @@ void LoadBinary(NiLightStreamView* light, PairStream& stream)
 }   // namespace f4m_141bb58b0
 
 // @f4 0x141bb5930
-namespace f4m_141bb5930 {
-class NiStream;
-
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiLight : public NiAVObject
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bb5930
 void NiLight::LinkObject(NiStream& stream)
 {
     NiAVObject::LinkObject(stream);
 }
-}   // namespace f4m_141bb5930
 
 // @f4 0x141bb5940
-namespace f4m_141bb5940 {
-class NiStream;
-
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiLight : public NiAVObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bb5940
 bool NiLight::RegisterStreamables(NiStream& stream)
 {
     return NiAVObject::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bb5940
 
 // @f4 0x141bb5950
 namespace f4m_141bb5950 {
@@ -962,20 +898,11 @@ void FUN_141bb5c10(Obj* self) { self->m_value = &DAT_142e168e8; FUN_141ba3b50(se
 }   // namespace f4m_141bb5c10
 
 // @f4 0x141bb5e30
-namespace f4m_141bb5e30 {
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual NiLight* IsLight();   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x141bb5e30
 NiLight* NiLight::IsLight()
 {
     return this;
 }
-}   // namespace f4m_141bb5e30
 
 // @f4 0x141bb5e40
 namespace f4m_141bb5e40 {

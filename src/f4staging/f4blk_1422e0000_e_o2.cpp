@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_AS3_DoAbc.h"
 
 // @f4 0x1422ee030
 namespace f4m_1422ee030 {
@@ -811,17 +812,9 @@ namespace Scaleform
 }   // namespace f4m_1422eed20
 
 // @f4 0x1422eed30
-namespace f4m_1422eed30 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class DoAbc
-{
-public:
-    virtual ~DoAbc();
-    virtual bool IsActionTag() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1422eed30
 bool DoAbc::IsActionTag() const
 {
@@ -830,7 +823,6 @@ bool DoAbc::IsActionTag() const
 }
 }
 }
-}   // namespace f4m_1422eed30
 
 // @f4 0x1422eed40
 namespace f4m_1422eed40 {
@@ -879,17 +871,9 @@ void AS3Support::ReadButtonActions(LoadProcess*, ButtonDef*, TagType)
 }   // namespace f4m_1422eed50
 
 // @f4 0x1422eef50
-namespace f4m_1422eef50 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class DoAbc
-{
-public:
-    virtual ~DoAbc();
-    virtual void Trace(const char* str);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1422eef50
 void DoAbc::Trace(const char* str)
 {
@@ -897,7 +881,6 @@ void DoAbc::Trace(const char* str)
 }
 }
 }
-}   // namespace f4m_1422eef50
 
 // @f4 0x1422eef60
 namespace f4m_1422eef60 {

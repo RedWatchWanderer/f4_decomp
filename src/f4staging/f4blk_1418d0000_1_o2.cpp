@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbPoseMatchingGenerator.h"
 
 // @f4 0x1418d1390
 namespace f4m_1418d1390 {
@@ -39,23 +40,13 @@ template class hkArrayBase<hkbBlenderGenerator::ChildInternalState>;
 }   // namespace f4m_1418d1390
 
 // @f4 0x1418d14a0
-namespace f4m_1418d14a0 {
-class hkClass;
-
 extern const hkClass DAT_145b07710;   // hkbPoseMatchingGeneratorClass
-
-class hkbPoseMatchingGenerator
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1418d14a0
 const hkClass& hkbPoseMatchingGenerator::staticClass()
 {
     return DAT_145b07710;
 }
-}   // namespace f4m_1418d14a0
 
 // @f4 0x1418d14b0
 namespace f4m_1418d14b0 {

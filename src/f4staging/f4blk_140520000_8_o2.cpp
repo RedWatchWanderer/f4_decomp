@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140520000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Script.h"
 
 
 // @f4 0x140528130
@@ -61,39 +62,20 @@ bool Cmd_SetQuestAliasLogging_Execute(const SCRIPT_PARAMETER* parameters, const 
 }   // namespace f4m_1405281a0
 
 // @f4 0x140528200
-namespace f4m_140528200 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ShowNodes(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140528200
-bool Script::ShowNodes(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ShowNodes(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140528200
 
 // @f4 0x140528210
-namespace f4m_140528210 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ShowBones(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140528210
-bool Script::ShowBones(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ShowBones(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140528210
+

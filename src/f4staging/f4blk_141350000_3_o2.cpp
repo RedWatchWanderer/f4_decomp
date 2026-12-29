@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "GameScript_SavePatcher.h"
 
 // @f4 0x141353000
 namespace f4m_141353000 {
@@ -507,26 +508,12 @@ void FUN_141353a70(DispatchObject141353a70* self)
 }   // namespace f4m_141353a70
 
 // @f4 0x141353a90
-namespace f4m_141353a90 {
-namespace BSScript {
-class IVirtualMachine;
-class StackFrame;
-}
-
 namespace GameScript {
-class SavePatcher
-{
-public:
-    virtual ~SavePatcher();
-    virtual void PatchStackFrame(BSScript::StackFrame&, BSScript::IVirtualMachine&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141353a90
 void SavePatcher::PatchStackFrame(BSScript::StackFrame&, BSScript::IVirtualMachine&)
 {
 }
 }
-}   // namespace f4m_141353a90
 
 // @f4 0x141353aa0
 namespace f4m_141353aa0 {

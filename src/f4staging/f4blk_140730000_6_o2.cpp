@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiPSysGravityModifier.h"
+#include "NiTimeController.h"
 
 // @f4 0x140736240
 namespace f4m_140736240 {
@@ -563,63 +565,25 @@ void BGSParticleObjectCloneTask::FUN_140736c80()
 }   // namespace f4m_140736c80
 
 // @f4 0x140736c90
-namespace f4m_140736c90 {
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    float GetBeginKeyTime() const;
-
-    char pad08[0x14];
-    float m_fLoKeyTime;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x140736c90
 float NiTimeController::GetBeginKeyTime() const
 {
     return m_fLoKeyTime;
 }
-}   // namespace f4m_140736c90
 
 // @f4 0x140736ca0
-namespace f4m_140736ca0 {
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    float GetEndKeyTime() const;
-
-    char pad08[0x18];
-    float m_fHiKeyTime;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140736ca0
 float NiTimeController::GetEndKeyTime() const
 {
     return m_fHiKeyTime;
 }
-}   // namespace f4m_140736ca0
 
 // @f4 0x140736cb0
-namespace f4m_140736cb0 {
-class NiAVObject;
-
-class NiPSysGravityModifier
-{
-public:
-    virtual ~NiPSysGravityModifier();
-    NiAVObject* GetGravityObj() const;
-
-    char pad08[0x28];
-    NiAVObject* m_pkGravityObj;   // 0x30
-};
-
 // src: PC_PDB_2019 0x140736cb0
 NiAVObject* NiPSysGravityModifier::GetGravityObj() const
 {
     return m_pkGravityObj;
 }
-}   // namespace f4m_140736cb0
 
 // @f4 0x140736cc0
 namespace f4m_140736cc0 {

@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include <stdio.h>
+#include "BGSMod_Filter_Reader.h"
 
 // @f4 0x14004f010
 namespace f4m_14004f010 {
@@ -52,21 +53,8 @@ bool FUN_14004f1e0(BoundedCount* self)
 }   // namespace f4m_14004f1e0
 
 // @f4 0x14004f200
-namespace f4m_14004f200 {
 namespace BGSMod {
 namespace Filter {
-class Data;
-
-class Reader
-{
-protected:
-    void Init(const Data* apData);
-
-public:
-    const Data* pData;   // 0x0
-    unsigned int uiDataPos;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14004f200
 void Reader::Init(const Data* apData)
 {
@@ -75,7 +63,6 @@ void Reader::Init(const Data* apData)
 }
 }
 }
-}   // namespace f4m_14004f200
 
 // @f4 0x14004f210
 namespace f4m_14004f210 {

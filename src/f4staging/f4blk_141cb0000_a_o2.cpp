@@ -5,6 +5,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSTextureStreamer_TextureRequest.h"
+#include "BSTextureStreamer_TextureRequestAccess.h"
+#include "BSTextureStreamer_zlibStreamDetail.h"
+#include "z_stream_s.h"
 
 // @f4 0x141cba000
 namespace f4m_141cba000 {
@@ -59,31 +63,13 @@ bool TableOwner_InsertOrFind(TableOwner* owner, const void* key, void* value)
 }   // namespace f4m_141cba020
 
 // @f4 0x141cba0d0
-namespace f4m_141cba0d0 {
-struct z_stream_s
-{
-    char pad00[0x8];
-    unsigned int avail_in;   // 0x8
-};
-
 namespace BSTextureStreamer {
-class zlibStreamDetail
-{
-public:
-    virtual ~zlibStreamDetail();
-    virtual void SetAvailableIn(unsigned int aSize);   // slot 3 in the game
-
-    char pad08[0x8];
-    z_stream_s zlibStream;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141cba0d0
 void zlibStreamDetail::SetAvailableIn(unsigned int aSize)
 {
     zlibStream.avail_in = aSize;
 }
 }
-}   // namespace f4m_141cba0d0
 
 // @f4 0x141cba0e0
 namespace f4m_141cba0e0 {
@@ -111,31 +97,13 @@ void Object_141cba0e0::FUN_141cba0e0()
 }   // namespace f4m_141cba0e0
 
 // @f4 0x141cba0f0
-namespace f4m_141cba0f0 {
-struct z_stream_s
-{
-    char pad00[0x18];
-    unsigned int avail_out;   // 0x18
-};
-
 namespace BSTextureStreamer {
-class zlibStreamDetail
-{
-public:
-    virtual ~zlibStreamDetail();
-    virtual void SetAvailableOut(unsigned int aSize);   // slot 4 in the game
-
-    char pad08[0x8];
-    z_stream_s zlibStream;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141cba0f0
 void zlibStreamDetail::SetAvailableOut(unsigned int aSize)
 {
     zlibStream.avail_out = aSize;
 }
 }
-}   // namespace f4m_141cba0f0
 
 // @f4 0x141cba100
 namespace f4m_141cba100 {
@@ -227,26 +195,13 @@ void FUN_141cba150(void* self, void* a2, void* a3, void* a4)
 }   // namespace f4m_141cba150
 
 // @f4 0x141cba160
-namespace f4m_141cba160 {
 namespace BSTextureStreamer {
-struct TextureRequest
-{
-    char pad00[0x98];
-    TextureRequest* pLeft;   // 0x98
-};
-
-struct TextureRequestAccess
-{
-    static void SetLeftChild(TextureRequest* apReq, TextureRequest* apChild);
-};
-
 // src: PC_PDB_2019 0x141cba160
 void TextureRequestAccess::SetLeftChild(TextureRequest* apReq, TextureRequest* apChild)
 {
     apReq->pLeft = apChild;
 }
 }
-}   // namespace f4m_141cba160
 
 // @f4 0x141cba170
 namespace f4m_141cba170 {
@@ -410,26 +365,13 @@ void FUN_141cba220(void* self, void* a2, void* a3, void* a4)
 }   // namespace f4m_141cba220
 
 // @f4 0x141cba230
-namespace f4m_141cba230 {
 namespace BSTextureStreamer {
-struct TextureRequest
-{
-    char pad00[0xa0];
-    TextureRequest* pRight;   // 0xA0
-};
-
-struct TextureRequestAccess
-{
-    static void SetRightChild(TextureRequest* apReq, TextureRequest* apChild);
-};
-
 // src: PC_PDB_2019 0x141cba230
 void TextureRequestAccess::SetRightChild(TextureRequest* apReq, TextureRequest* apChild)
 {
     apReq->pRight = apChild;
 }
 }
-}   // namespace f4m_141cba230
 
 // @f4 0x141cba240
 namespace f4m_141cba240 {
@@ -442,26 +384,13 @@ void FUN_141cba240(void* self, void* a2, void* a3, void* a4)
 }   // namespace f4m_141cba240
 
 // @f4 0x141cba250
-namespace f4m_141cba250 {
 namespace BSTextureStreamer {
-struct TextureRequest
-{
-    char pad00[0xa8];
-    TextureRequest** ppRoot;   // 0xA8
-};
-
-struct TextureRequestAccess
-{
-    static void SetRootPtr(TextureRequest* apReq, TextureRequest** appRoot);
-};
-
 // src: PC_PDB_2019 0x141cba250
 void TextureRequestAccess::SetRootPtr(TextureRequest* apReq, TextureRequest** appRoot)
 {
     apReq->ppRoot = appRoot;
 }
 }
-}   // namespace f4m_141cba250
 
 // @f4 0x141cba260
 namespace f4m_141cba260 {
@@ -538,31 +467,13 @@ void Object_141cba2b0::FUN_141cba2b0()
 }   // namespace f4m_141cba2b0
 
 // @f4 0x141cba2c0
-namespace f4m_141cba2c0 {
-struct z_stream_s
-{
-    char pad00[0x1c];
-    unsigned long total_out;   // 0x1C
-};
-
 namespace BSTextureStreamer {
-class zlibStreamDetail
-{
-public:
-    virtual ~zlibStreamDetail();
-    virtual void SetTotalOut(unsigned int aSize);   // slot 2 in the game
-
-    char pad08[0x8];
-    z_stream_s zlibStream;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141cba2c0
 void zlibStreamDetail::SetTotalOut(unsigned int aSize)
 {
     zlibStream.total_out = aSize;
 }
 }
-}   // namespace f4m_141cba2c0
 
 // @f4 0x141cba2d0
 namespace f4m_141cba2d0 {

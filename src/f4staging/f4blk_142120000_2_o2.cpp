@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_Timer.h"
 
 // @f4 0x1421220b0
 namespace f4m_1421220b0 {
@@ -1112,36 +1113,20 @@ double Timer::TicksToSeconds(unsigned __int64 ticks)
 }   // namespace f4m_1421229c0
 
 // @f4 0x1421229e0
-namespace f4m_1421229e0 {
 namespace Scaleform {
-class Timer
-{
-private:
-    static void initializeTimerSystem();
-};
-
 // src: PC_PDB_2019 0x1421229e0
 void Timer::initializeTimerSystem()
 {
 }
 }
-}   // namespace f4m_1421229e0
 
 // @f4 0x1421229f0
-namespace f4m_1421229f0 {
 namespace Scaleform {
-class Timer
-{
-private:
-    static void shutdownTimerSystem();
-};
-
 // src: PC_PDB_2019 0x1421229f0
 void Timer::shutdownTimerSystem()
 {
 }
 }
-}   // namespace f4m_1421229f0
 
 // @f4 0x142122a00
 namespace f4m_142122a00 {

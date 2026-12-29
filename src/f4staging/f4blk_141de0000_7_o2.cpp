@@ -2,6 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "hkColor.h"
+#include "hkContactPointMaterial.h"
+#include "hkFourTransposedPointsf.h"
+#include "hkPlanarPrelude.h"
+#include "hkbSetWorldFromModelModifier.h"
+#include "hkbStateMachine.h"
+#include "hkbStringCondition.h"
+#include "hkbTimerModifier.h"
+#include "hkpParametricCurve.h"
 
 // @f4 0x141de7070
 namespace f4m_141de7070 {
@@ -77,23 +86,13 @@ void * hkbSequenceInternalState::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de70c0
 
 // @f4 0x141de70d0
-namespace f4m_141de70d0 {
-class hkClass;
-
 extern const hkClass DAT_146569120;   // hkColorClass
-
-class hkColor
-{
-private:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de70d0
 const hkClass& hkColor::staticClass()
 {
     return DAT_146569120;
 }
-}   // namespace f4m_141de70d0
 
 // @f4 0x141de70e0
 namespace f4m_141de70e0 {
@@ -103,23 +102,13 @@ void FUN_141de70e0() {
 }   // namespace f4m_141de70e0
 
 // @f4 0x141de70f0
-namespace f4m_141de70f0 {
-class hkClass;
-
 extern const hkClass DAT_146569170;   // hkbSetWorldFromModelModifierClass
-
-class hkbSetWorldFromModelModifier
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de70f0
 const hkClass& hkbSetWorldFromModelModifier::staticClass()
 {
     return DAT_146569170;
 }
-}   // namespace f4m_141de70f0
 
 // @f4 0x141de7120
 namespace f4m_141de7120 {
@@ -176,23 +165,13 @@ void FUN_141de7170() {
 }   // namespace f4m_141de7170
 
 // @f4 0x141de7180
-namespace f4m_141de7180 {
-class hkClass;
-
 extern const hkClass DAT_146569240;   // hkContactPointMaterialClass
-
-class hkContactPointMaterial
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de7180
 const hkClass& hkContactPointMaterial::staticClass()
 {
     return DAT_146569240;
 }
-}   // namespace f4m_141de7180
 
 // @f4 0x141de7190
 namespace f4m_141de7190 {
@@ -202,23 +181,13 @@ void FUN_141de7190() {
 }   // namespace f4m_141de7190
 
 // @f4 0x141de71a0
-namespace f4m_141de71a0 {
-class hkClass;
-
 extern const hkClass DAT_146569640;   // hkbStateMachineClass
-
-class hkbStateMachine
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de71a0
 const hkClass& hkbStateMachine::staticClass()
 {
     return DAT_146569640;
 }
-}   // namespace f4m_141de71a0
 
 // @f4 0x141de71b0
 namespace f4m_141de71b0 {
@@ -831,42 +800,23 @@ void * hkbStateMachineInternalState::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de7670
 
 // @f4 0x141de7680
-namespace f4m_141de7680 {
-class hkClass;
-
 extern const hkClass DAT_146569740;   // hkpParametricCurveClass
-
-class hkpParametricCurve
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de7680
 const hkClass& hkpParametricCurve::staticClass()
 {
     return DAT_146569740;
 }
-}   // namespace f4m_141de7680
 
 // @f4 0x141de7690
-namespace f4m_141de7690 {
 class hkClass;
-
 extern const hkClass DAT_146569790;   // hkFloat16Class
-
-class hkFloat16
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de7690
 const hkClass& hkFloat16::staticClass()
 {
     return DAT_146569790;
 }
-}   // namespace f4m_141de7690
 
 // @f4 0x141de76a0
 namespace f4m_141de76a0 {
@@ -876,23 +826,13 @@ void FUN_141de76a0() {
 }   // namespace f4m_141de76a0
 
 // @f4 0x141de76b0
-namespace f4m_141de76b0 {
-class hkClass;
-
 extern const hkClass DAT_1465697e0;   // hkbStringConditionClass
-
-class hkbStringCondition
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de76b0
 const hkClass& hkbStringCondition::staticClass()
 {
     return DAT_1465697e0;
 }
-}   // namespace f4m_141de76b0
 
 // @f4 0x141de76c0
 namespace f4m_141de76c0 {
@@ -1130,23 +1070,13 @@ void FUN_141de7870() {
 }   // namespace f4m_141de7870
 
 // @f4 0x141de7880
-namespace f4m_141de7880 {
-class hkClass;
-
 extern const hkClass DAT_1465698b0;   // hkFourTransposedPointsfClass
-
-class hkFourTransposedPointsf
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de7880
 const hkClass& hkFourTransposedPointsf::staticClass()
 {
     return DAT_1465698b0;
 }
-}   // namespace f4m_141de7880
 
 // @f4 0x141de7890
 namespace f4m_141de7890 {
@@ -1156,23 +1086,13 @@ void FUN_141de7890() {
 }   // namespace f4m_141de7890
 
 // @f4 0x141de78a0
-namespace f4m_141de78a0 {
-class hkClass;
-
 extern const hkClass DAT_146569900;   // hkbTimerModifierClass
-
-class hkbTimerModifier
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de78a0
 const hkClass& hkbTimerModifier::staticClass()
 {
     return DAT_146569900;
 }
-}   // namespace f4m_141de78a0
 
 // @f4 0x141de78b0
 namespace f4m_141de78b0 {

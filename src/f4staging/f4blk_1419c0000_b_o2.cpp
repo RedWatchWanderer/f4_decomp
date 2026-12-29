@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <cstdint>
 #include <intrin.h>
+#include "hkObjectCopier.h"
 
 // @f4 0x1419cb090
 namespace f4m_1419cb090 {
@@ -921,23 +922,11 @@ void FUN_1419cbb90(hkArrayBase* self)
 }   // namespace f4m_1419cbb90
 
 // @f4 0x1419cbc20
-namespace f4m_1419cbc20 {
-class hkClass;
-
-class hkObjectCopier
-{
-public:
-    virtual ~hkObjectCopier();
-private:
-    virtual const hkClass* lookupClass(const hkClass& klass);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1419cbc20
 const hkClass* hkObjectCopier::lookupClass(const hkClass& klass)
 {
     return &klass;
 }
-}   // namespace f4m_1419cbc20
 
 // @f4 0x1419cbc30
 namespace f4m_1419cbc30 {

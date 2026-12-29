@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "MovementHandlerAgentStandard.h"
 
 // @f4 0x142551040
 namespace f4m_142551040 {
@@ -435,35 +436,18 @@ void* FUN_142551470()
 }   // namespace f4m_142551470
 
 // @f4 0x1425514d0
-namespace f4m_1425514d0 {
-class MovementHandlerAgentStandard
-{
-public:
-    virtual ~MovementHandlerAgentStandard();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1425514d0
 unsigned char MovementHandlerAgentStandard::GetAgentSaveType() const
 {
     return 22;
 }
-}   // namespace f4m_1425514d0
 
 // @f4 0x1425514e0
-namespace f4m_1425514e0 {
-class MovementHandlerAgentStandard
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x1425514e0
 unsigned char MovementHandlerAgentStandard::QClassAgentSaveType()
 {
     return 22;
 }
-}   // namespace f4m_1425514e0
 
 // @f4 0x1425514f0
 namespace f4m_1425514f0 {
@@ -513,25 +497,11 @@ void FUN_142551510(BSTArray_142551510* self)
 }   // namespace f4m_142551510
 
 // @f4 0x142551530
-namespace f4m_142551530 {
-class IMovementControllerRegisterInterface;
-
-class MovementHandlerAgentStandard
-{
-public:
-    virtual ~MovementHandlerAgentStandard();
-    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
-
-    char pad08[0x78];
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x80
-};
-
 // src: PC_PDB_2019 0x142551530
 void MovementHandlerAgentStandard::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
 {
     pRegisterInterface = &arRegisterInterface;
 }
-}   // namespace f4m_142551530
 
 // @f4 0x142551540
 namespace f4m_142551540 {

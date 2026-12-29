@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stdlib.h>
+#include "NiObject.h"
+#include "NiSkinData.h"
 
 // @f4 0x141bcc080
 namespace f4m_141bcc080 {
@@ -498,53 +500,19 @@ extern "C" void FUN_141bcc770(Cls_141bcc770* self, uint32_t count)
 }   // namespace f4m_141bcc770
 
 // @f4 0x141bccb10
-namespace f4m_141bccb10 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiSkinData : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bccb10
 void NiSkinData::LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141bccb10
 
 // @f4 0x141bccb20
-namespace f4m_141bccb20 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiSkinData : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bccb20
 bool NiSkinData::RegisterStreamables(NiStream& kStream)
 {
     unsigned char result = NiObject::RegisterStreamables(kStream);
     return result != 0;
 }
-}   // namespace f4m_141bccb20
 
 // @f4 0x141bccb40
 namespace f4m_141bccb40 {

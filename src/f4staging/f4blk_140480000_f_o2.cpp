@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include <new>
+#include "TESTexture1024.h"
 
 // @f4 0x14048f030
 namespace f4m_14048f030 {
@@ -86,20 +87,11 @@ void* FUN_14048f0c0(void* self) { return self; }
 }   // namespace f4m_14048f0c0
 
 // @f4 0x14048f0d0
-namespace f4m_14048f0d0 {
-class TESTexture1024
-{
-public:
-    virtual ~TESTexture1024();
-    virtual unsigned int GetMaxAllowedSize();   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x14048f0d0
 unsigned int TESTexture1024::GetMaxAllowedSize()
 {
     return 0x400u;
 }
-}   // namespace f4m_14048f0d0
 
 // @f4 0x14048f0e0
 namespace f4m_14048f0e0 {

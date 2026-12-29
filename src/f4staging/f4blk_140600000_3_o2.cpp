@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "TESRace.h"
 
 // @f4 0x1406030a0
 namespace f4m_1406030a0 {
@@ -1296,23 +1297,11 @@ bool TESRace::QCanUseWeaponType(WEAPON_TYPE aeType) const
 }   // namespace f4m_140603f90
 
 // @f4 0x140603fb0
-namespace f4m_140603fb0 {
-class TESRace
-{
-public:
-    virtual ~TESRace();
-    bool QCanUseWeapons() const;
-
-    char pad08[0x5e8];
-    unsigned int uiValidEquipTypes;   // 0x5F0
-};
-
 // src: PC_PDB_2019 0x140603fb0
 bool TESRace::QCanUseWeapons() const
 {
     return (uiValidEquipTypes & 0x1fe) > 0;
 }
-}   // namespace f4m_140603fb0
 
 // @f4 0x140603fd0
 namespace f4m_140603fd0 {

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "NiMemManager.h"
 
 // @f4 0x141b3f180
 namespace f4m_141b3f180 {
@@ -183,18 +184,10 @@ void* ScalarDeletingDestructor(NiBinaryStream* object, unsigned int flags)
 }   // namespace f4m_141b3f2f0
 
 // @f4 0x141b3f3e0
-namespace f4m_141b3f3e0 {
-class NiMemManager
-{
-public:
-    static void _SDMShutdown();
-};
-
 // src: PC_PDB_2019 0x141b3f3e0
 void NiMemManager::_SDMShutdown()
 {
 }
-}   // namespace f4m_141b3f3e0
 
 // @f4 0x141b3f3f0
 namespace f4m_141b3f3f0 {

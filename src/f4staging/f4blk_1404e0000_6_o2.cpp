@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "Script.h"
+#include "TESQuest.h"
 
 // @f4 0x1404e6040
 namespace f4m_1404e6040 {
@@ -829,23 +831,11 @@ float Object_1404e6920::FUN_1404e6920()
 }   // namespace f4m_1404e6920
 
 // @f4 0x1404e6930
-namespace f4m_1404e6930 {
-class Script
-{
-public:
-    virtual ~Script();
-    char* GetText();
-
-    char pad08[0x30];
-    char* m_text;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1404e6930
 char* Script::GetText()
 {
     return m_text;
 }
-}   // namespace f4m_1404e6930
 
 // @f4 0x1404e6940
 namespace f4m_1404e6940 {
@@ -1033,46 +1023,18 @@ void FUN_1404e6a30(void)
 }   // namespace f4m_1404e6a30
 
 // @f4 0x1404e6a40
-namespace f4m_1404e6a40 {
-class TESQuest;
-
-class Script
-{
-public:
-    virtual ~Script();
-    TESQuest* QParentQuest() const;
-
-    char pad08[0x50];
-    TESQuest* pParentQuest;   // 0x58
-};
-
 // src: PC_PDB_2019 0x1404e6a40
 TESQuest* Script::QParentQuest() const
 {
     return pParentQuest;
 }
-}   // namespace f4m_1404e6a40
 
 // @f4 0x1404e6a50
-namespace f4m_1404e6a50 {
-class BGSStoryEvent;
-
-class TESQuest
-{
-public:
-    virtual ~TESQuest();
-    const BGSStoryEvent* QStartingEventData() const;
-
-    char pad08[0x2c0];
-    const BGSStoryEvent* pStartEventData;   // 0x2C8
-};
-
 // src: PC_PDB_2019 0x1404e6a50
 const BGSStoryEvent* TESQuest::QStartingEventData() const
 {
     return pStartEventData;
 }
-}   // namespace f4m_1404e6a50
 
 // @f4 0x1404e6a60
 namespace f4m_1404e6a60 {

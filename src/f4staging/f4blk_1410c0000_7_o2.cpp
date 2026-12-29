@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410c7030
 namespace f4m_1410c7030 {
@@ -1335,16 +1336,6 @@ unsigned char FUN_1410c7d20(Object* apThis)
 }   // namespace f4m_1410c7d20
 
 // @f4 0x1410c7d50
-namespace f4m_1410c7d50 {
-class CombatBehaviorThread
-{
-public:
-    bool CheckParent(const CombatBehaviorThread* apThread) const;
-
-    char pad00[0x160];
-    CombatBehaviorThread* pParentThread;   // 0x160
-};
-
 // src: PC_PDB_2019 0x1410c7d50
 bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* apThread) const
 {
@@ -1360,7 +1351,6 @@ bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* apThread) con
     }
     return current == apThread;
 }
-}   // namespace f4m_1410c7d50
 
 // @f4 0x1410c7d80
 namespace f4m_1410c7d80 {

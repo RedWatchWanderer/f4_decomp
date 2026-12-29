@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1420b0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_Multiname.h"
+#include "Scaleform_GFx_AS3_Multiname.h"
+#include "Scaleform_GFx_AS3_Value.h"
 
 
 // @f4 0x1420b4000
@@ -464,28 +467,9 @@ bool FUN_1420b4240()
 }   // namespace f4m_1420b4240
 
 // @f4 0x1420b4250
-namespace f4m_1420b4250 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-namespace Abc {
-enum MultinameKind : int;
-}
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Multiname
-{
-public:
-    bool IsMultiname() const;
-
-    Abc::MultinameKind Kind;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b4250
 bool Multiname::IsMultiname() const
 {
@@ -494,25 +478,12 @@ bool Multiname::IsMultiname() const
 }
 }
 }
-}   // namespace f4m_1420b4250
 
 // @f4 0x1420b4260
-namespace f4m_1420b4260 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-enum MultinameKind : int;
-
-class Multiname
-{
-public:
-    bool IsMultiname() const;
-
-    char pad00[0xc];
-    MultinameKind Kind;   // 0xC
-};
-
 // src: PC_PDB_2019 0x1420b4260
 bool Multiname::IsMultiname() const
 {
@@ -522,7 +493,6 @@ bool Multiname::IsMultiname() const
 }
 }
 }
-}   // namespace f4m_1420b4260
 
 // @f4 0x1420b4270
 namespace f4m_1420b4270 {
@@ -672,18 +642,9 @@ uint32_t FUN_1420b4350(UnkObject_1420b4350* obj)
 }   // namespace f4m_1420b4350
 
 // @f4 0x1420b4360
-namespace f4m_1420b4360 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    bool IsNamespace() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b4360
 bool Value::IsNamespace() const
 {
@@ -692,7 +653,6 @@ bool Value::IsNamespace() const
 }
 }
 }
-}   // namespace f4m_1420b4360
 
 // @f4 0x1420b4370
 namespace f4m_1420b4370 {

@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "AngleSinCos.h"
 
 // @f4 0x1424d50f0
 namespace f4m_1424d50f0 {
@@ -268,21 +269,11 @@ void AngleSinCos::DivideBy2()
 }   // namespace f4m_1424d52a0
 
 // @f4 0x1424d5340
-namespace f4m_1424d5340 {
-struct AngleSinCos
-{
-    float GetAngle() const;
-
-    float fCos;   // 0x0
-    float fSin;   // 0x4
-};
-
 // src: PC_PDB_2019 0x1424d5340
 float AngleSinCos::GetAngle() const
 {
     return atan2f(fSin, fCos);
 }
-}   // namespace f4m_1424d5340
 
 // @f4 0x1424d53f0
 namespace f4m_1424d53f0 {

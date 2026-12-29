@@ -8,6 +8,10 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "CombatBehaviorContextGrenade.h"
+#include "CombatGroup.h"
+#include "CombatInventory.h"
+#include "CombatInventoryItemSlot.h"
 
 // @f4 0x14088d010
 namespace f4m_14088d010 {
@@ -572,24 +576,11 @@ void* FUN_14088d840(MemberOwner8* owner)
 }   // namespace f4m_14088d840
 
 // @f4 0x14088d850
-namespace f4m_14088d850 {
-class CombatBlackboard;
-
-class CombatGroup
-{
-public:
-    CombatBlackboard* QCombatBlackboard() const;
-
-    char pad00[0x78];
-    CombatBlackboard* pCombatBlackboard;   // 0x78
-};
-
 // src: PC_PDB_2019 0x14088d850
 CombatBlackboard* CombatGroup::QCombatBlackboard() const
 {
     return pCombatBlackboard;
 }
-}   // namespace f4m_14088d850
 
 // @f4 0x14088d860
 namespace f4m_14088d860 {
@@ -631,22 +622,11 @@ Handle_14088d860 Object_14088d860::FUN_14088d860()
 }   // namespace f4m_14088d860
 
 // @f4 0x14088d870
-namespace f4m_14088d870 {
-class CombatInventory
-{
-public:
-    float QEffectiveDistanceMin() const;
-
-    char pad00[0x1c4];
-    float fEffectiveDistanceMin;   // 0x1C4
-};
-
 // src: PC_PDB_2019 0x14088d870
 float CombatInventory::QEffectiveDistanceMin() const
 {
     return fEffectiveDistanceMin;
 }
-}   // namespace f4m_14088d870
 
 // @f4 0x14088d880
 namespace f4m_14088d880 {
@@ -690,23 +670,11 @@ Handle_14088d890 Object_14088d890::FUN_14088d890()
 }   // namespace f4m_14088d890
 
 // @f4 0x14088d8a0
-namespace f4m_14088d8a0 {
-class BGSEquipSlot;
-
-class CombatInventoryItemSlot
-{
-public:
-    const BGSEquipSlot* QEquipSlot() const;
-
-    const BGSEquipSlot* pEquipSlot;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14088d8a0
 const BGSEquipSlot* CombatInventoryItemSlot::QEquipSlot() const
 {
     return pEquipSlot;
 }
-}   // namespace f4m_14088d8a0
 
 // @f4 0x14088d8b0
 namespace f4m_14088d8b0 {
@@ -735,22 +703,11 @@ uint32_t FUN_14088d8c0()
 }   // namespace f4m_14088d8c0
 
 // @f4 0x14088d8d0
-namespace f4m_14088d8d0 {
-class CombatBehaviorContextGrenade
-{
-public:
-    float QExplosionRadius() const;
-
-    char pad00[0x24];
-    float fExplosionRadius;   // 0x24
-};
-
 // src: PC_PDB_2019 0x14088d8d0
 float CombatBehaviorContextGrenade::QExplosionRadius() const
 {
     return fExplosionRadius;
 }
-}   // namespace f4m_14088d8d0
 
 // @f4 0x14088d8e0
 namespace f4m_14088d8e0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_GlyphFitter.h"
 
 // @f4 0x142476140
 namespace f4m_142476140 {
@@ -460,17 +461,8 @@ uint64_t * FUN_1424765f0(uint64_t *argument1,uint32_t argument2)
 }   // namespace f4m_1424765f0
 
 // @f4 0x142476630
-namespace f4m_142476630 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    void LineTo(float x, float y);
-    virtual void AddVertex(float x, float y);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x142476630
 void GlyphFitter::AddVertex(float x, float y)
 {
@@ -478,7 +470,6 @@ void GlyphFitter::AddVertex(float x, float y)
 }
 }
 }
-}   // namespace f4m_142476630
 
 // @f4 0x142476640
 namespace f4m_142476640 {
@@ -653,38 +644,18 @@ void Sizer::FUN_142476770() {
 }   // namespace f4m_142476770
 
 // @f4 0x1424767b0
-namespace f4m_1424767b0 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1424767b0
 void GlyphFitter::FinalizePath(unsigned int, unsigned int, bool, bool)
 {
 }
 }
 }
-}   // namespace f4m_1424767b0
 
 // @f4 0x142476920
-namespace f4m_142476920 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual float GetLastX() const;   // slot 2 in the game
-
-    char pad08[0x110];
-    float LastXf;   // 0x118
-};
-
 // src: PC_PDB_2019 0x142476920
 float GlyphFitter::GetLastX() const
 {
@@ -692,7 +663,6 @@ float GlyphFitter::GetLastX() const
 }
 }
 }
-}   // namespace f4m_142476920
 
 // @f4 0x142476930
 namespace f4m_142476930 {
@@ -747,37 +717,18 @@ float Object_142476930::FUN_142476930()
 }   // namespace f4m_142476930
 
 // @f4 0x142476940
-namespace f4m_142476940 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual void GetMesh(unsigned int, TessMesh*) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x142476940
 void GlyphFitter::GetMesh(unsigned int, TessMesh*) const
 {
 }
 }
 }
-}   // namespace f4m_142476940
 
 // @f4 0x142476950
-namespace f4m_142476950 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual unsigned int GetMeshCount() const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x142476950
 unsigned int GlyphFitter::GetMeshCount() const
 {
@@ -785,19 +736,10 @@ unsigned int GlyphFitter::GetMeshCount() const
 }
 }
 }
-}   // namespace f4m_142476950
 
 // @f4 0x142476960
-namespace f4m_142476960 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x142476960
 unsigned int GlyphFitter::GetMeshTriangleCount(unsigned int) const
 {
@@ -805,19 +747,10 @@ unsigned int GlyphFitter::GetMeshTriangleCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_142476960
 
 // @f4 0x142476970
-namespace f4m_142476970 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x142476970
 unsigned int GlyphFitter::GetMeshVertexCount(unsigned int) const
 {
@@ -825,7 +758,6 @@ unsigned int GlyphFitter::GetMeshVertexCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_142476970
 
 // @f4 0x142476980
 namespace f4m_142476980 {
@@ -852,35 +784,18 @@ void* FUN_142476990(UnkObject* self) {
 }   // namespace f4m_142476990
 
 // @f4 0x1424769a0
-namespace f4m_1424769a0 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual void GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1424769a0
 void GlyphFitter::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
 }
 }
-}   // namespace f4m_1424769a0
 
 // @f4 0x1424769b0
-namespace f4m_1424769b0 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual unsigned int GetVertexCount() const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1424769b0
 unsigned int GlyphFitter::GetVertexCount() const
 {
@@ -888,22 +803,10 @@ unsigned int GlyphFitter::GetVertexCount() const
 }
 }
 }
-}   // namespace f4m_1424769b0
 
 // @f4 0x1424769c0
-namespace f4m_1424769c0 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-struct TessVertex;
-
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual unsigned int GetVertices(TessMesh*, TessVertex*, unsigned int) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1424769c0
 unsigned int GlyphFitter::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 {
@@ -911,7 +814,6 @@ unsigned int GlyphFitter::GetVertices(TessMesh*, TessVertex*, unsigned int) cons
 }
 }
 }
-}   // namespace f4m_1424769c0
 
 // @f4 0x1424769d0
 namespace f4m_1424769d0 {

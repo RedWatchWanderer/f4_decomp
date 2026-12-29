@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422d0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_DICommand.h"
 
 
 // @f4 0x1422d9190
@@ -55,42 +56,24 @@ void FUN_1422d91a0(Scaleform::Render::DestroyDrawableImageThreadCommand* object)
 }   // namespace f4m_1422d91a0
 
 // @f4 0x1422d91c0
-namespace f4m_1422d91c0 {
 namespace Scaleform {
 namespace Render {
-struct DICommand
-{
-    virtual ~DICommand();
-    virtual void ExecuteDiscard();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1422d91c0
 void DICommand::ExecuteDiscard()
 {
 }
 }
 }
-}   // namespace f4m_1422d91c0
 
 // @f4 0x1422d91d0
-namespace f4m_1422d91d0 {
 namespace Scaleform {
 namespace Render {
-struct DICommandContext;
-
-struct DICommand
-{
-    virtual ~DICommand();
-    virtual void ExecuteHW(DICommandContext&) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1422d91d0
 void DICommand::ExecuteHW(DICommandContext&) const
 {
 }
 }
 }
-}   // namespace f4m_1422d91d0
 
 // @f4 0x1422d91e0
 namespace f4m_1422d91e0 {
@@ -1107,25 +1090,14 @@ void FUN_1422d9780(Holder_1422d9780* holder, void* arg)
 }   // namespace f4m_1422d9780
 
 // @f4 0x1422d97a0
-namespace f4m_1422d97a0 {
 namespace Scaleform {
 namespace Render {
-struct DICommandContext;
-class ImageData;
-
-struct DICommand
-{
-    virtual ~DICommand();
-    virtual void ExecuteSW(DICommandContext& context, ImageData& dest, ImageData** psrc) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1422d97a0
 void DICommand::ExecuteSW(DICommandContext& context, ImageData& dest, ImageData** psrc) const
 {
 }
 }
 }
-}   // namespace f4m_1422d97a0
 
 // @f4 0x1422d9a30
 namespace f4m_1422d9a30 {

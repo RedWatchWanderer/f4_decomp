@@ -5,6 +5,8 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "RACE_DATA.h"
+#include "TESRace.h"
 
 // @f4 0x1400240b0
 namespace f4m_1400240b0 {
@@ -442,29 +444,11 @@ unsigned int BSTArrayHeapAllocator::QAllocSize() const
 }   // namespace f4m_1400248d0
 
 // @f4 0x1400248e0
-namespace f4m_1400248e0 {
-struct RACE_DATA
-{
-    char pad00[0x54];
-    float fAngleTolerance;   // 0x54
-};
-
-class TESRace
-{
-public:
-    virtual ~TESRace();
-    float QAngleTolerance() const;
-
-    char pad08[0x178];
-    RACE_DATA Data;   // 0x180
-};
-
 // src: PC_PDB_2019 0x1400248e0
 float TESRace::QAngleTolerance() const
 {
     return Data.fAngleTolerance;
 }
-}   // namespace f4m_1400248e0
 
 // @f4 0x1400248f0
 namespace f4m_1400248f0 {

@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "BSWindModifier.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141cbb190
 namespace f4m_141cbb190 {
@@ -498,54 +500,18 @@ void Record::FUN_141cbb940(File* file)
 }   // namespace f4m_141cbb940
 
 // @f4 0x141cbb990
-namespace f4m_141cbb990 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class BSWindModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141cbb990
 void BSWindModifier::LinkObject(NiStream& arStream)
 {
     NiPSysModifier::LinkObject(arStream);
 }
-}   // namespace f4m_141cbb990
 
 // @f4 0x141cbb9a0
-namespace f4m_141cbb9a0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class BSWindModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141cbb9a0
 bool BSWindModifier::RegisterStreamables(NiStream& arStream)
 {
     return NiPSysModifier::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141cbb9a0
 
 // @f4 0x141cbb9b0
 namespace f4m_141cbb9b0 {
@@ -758,15 +724,6 @@ bool Update(BSWindModifier* modifier, float time, ParticleData* data)
 }   // namespace f4m_141cbbba0
 
 // @f4 0x141cbbc30
-namespace f4m_141cbbc30 {
-class NiObject;
-
-class BSWindModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSWindModifier {
 // src: PC_PDB_2019 0x141cbbc30
 NiObject* Create()
@@ -774,7 +731,6 @@ NiObject* Create()
     return BSWindModifier::CreateObject();
 }
 }
-}   // namespace f4m_141cbbc30
 
 // @f4 0x141cbbc40
 namespace f4m_141cbbc40 {
@@ -828,42 +784,18 @@ const NiRTTI* BSWindModifier::GetRTTI() const
 }   // namespace f4m_141cbbcb0
 
 // @f4 0x141cbbcc0
-namespace f4m_141cbbcc0 {
-class BSWindModifier
-{
-public:
-    virtual ~BSWindModifier();
-    float QStrength();
-
-    char pad08[0x28];
-    float fStrength;   // 0x30
-};
-
 // src: PC_PDB_2019 0x141cbbcc0
 float BSWindModifier::QStrength()
 {
     return fStrength;
 }
-}   // namespace f4m_141cbbcc0
 
 // @f4 0x141cbbcd0
-namespace f4m_141cbbcd0 {
-class BSWindModifier
-{
-public:
-    virtual ~BSWindModifier();
-    void SetStrength(float afStrength);
-
-    char pad08[0x28];
-    float fStrength;   // 0x30
-};
-
 // src: PC_PDB_2019 0x141cbbcd0
 void BSWindModifier::SetStrength(float afStrength)
 {
     fStrength = afStrength;
 }
-}   // namespace f4m_141cbbcd0
 
 // @f4 0x141cbbd80
 namespace f4m_141cbbd80 {

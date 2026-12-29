@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPSysModifier.h"
+#include "NiPSysPlanarCollider.h"
+#include "NiPSysPositionModifier.h"
 
 // @f4 0x141c76a30
 namespace f4m_141c76a30 {
@@ -77,15 +80,6 @@ void FUN_141c76a30(Owner_141c76a30* self, NiCloningProcess* cloning)
 }   // namespace f4m_141c76a30
 
 // @f4 0x141c76b40
-namespace f4m_141c76b40 {
-class NiObject;
-
-class NiPSysPlanarCollider
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysPlanarCollider {
 // src: PC_PDB_2019 0x141c76b40
 NiObject* Create()
@@ -93,7 +87,6 @@ NiObject* Create()
     return NiPSysPlanarCollider::CreateObject();
 }
 }
-}   // namespace f4m_141c76b40
 
 // @f4 0x141c76b50
 namespace f4m_141c76b50 {
@@ -349,129 +342,39 @@ NiObject* FUN_141c76d00(NiPSysPositionModifier* self, NiCloningProcess* cloning)
 }   // namespace f4m_141c76d00
 
 // @f4 0x141c76de0
-namespace f4m_141c76de0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysPositionModifier : public NiPSysModifier
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c76de0
 void NiPSysPositionModifier::LoadBinary(NiStream& kStream)
 {
     NiPSysModifier::LoadBinary(kStream);
 }
-}   // namespace f4m_141c76de0
 
 // @f4 0x141c76df0
-namespace f4m_141c76df0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysPositionModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c76df0
 void NiPSysPositionModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c76df0
 
 // @f4 0x141c76e00
-namespace f4m_141c76e00 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysPositionModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c76e00
 bool NiPSysPositionModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c76e00
 
 // @f4 0x141c76e10
-namespace f4m_141c76e10 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysPositionModifier : public NiPSysModifier
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c76e10
 void NiPSysPositionModifier::SaveBinary(NiStream& kStream)
 {
     NiPSysModifier::SaveBinary(kStream);
 }
-}   // namespace f4m_141c76e10
 
 // @f4 0x141c76e20
-namespace f4m_141c76e20 {
-class NiObject;
-
-class NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysPositionModifier : public NiPSysModifier
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c76e20
 bool NiPSysPositionModifier::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifier::IsEqual(pkObject);
 }
-}   // namespace f4m_141c76e20
 
 // @f4 0x141c76e30
 namespace f4m_141c76e30 {

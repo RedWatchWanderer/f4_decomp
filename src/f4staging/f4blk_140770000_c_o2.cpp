@@ -5,18 +5,9 @@
 #include <string.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "PathingStreamMasterFileRead.h"
 
 // @f4 0x14077c020
-namespace f4m_14077c020 {
-class PathingStreamMasterFileRead
-{
-private:
-    virtual bool DoRead(unsigned short& arRetShort);   // slot 6 in the game
-
-public:
-    char* pPointer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14077c020
 bool PathingStreamMasterFileRead::DoRead(unsigned short& arRetShort)
 {
@@ -24,19 +15,8 @@ bool PathingStreamMasterFileRead::DoRead(unsigned short& arRetShort)
     pPointer += 2;
     return true;
 }
-}   // namespace f4m_14077c020
 
 // @f4 0x14077c060
-namespace f4m_14077c060 {
-class PathingStreamMasterFileRead
-{
-private:
-    virtual bool DoRead(int& arRetInt);   // slot 5 in the game
-
-public:
-    char* pPointer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14077c060
 bool PathingStreamMasterFileRead::DoRead(int& arRetInt)
 {
@@ -44,19 +24,8 @@ bool PathingStreamMasterFileRead::DoRead(int& arRetInt)
     pPointer += 4;
     return true;
 }
-}   // namespace f4m_14077c060
 
 // @f4 0x14077c0a0
-namespace f4m_14077c0a0 {
-class PathingStreamMasterFileRead
-{
-private:
-    virtual bool DoRead(unsigned int& arRetInt);   // slot 4 in the game
-
-public:
-    char* pPointer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14077c0a0
 bool PathingStreamMasterFileRead::DoRead(unsigned int& arRetInt)
 {
@@ -64,7 +33,6 @@ bool PathingStreamMasterFileRead::DoRead(unsigned int& arRetInt)
     pPointer += 4;
     return true;
 }
-}   // namespace f4m_14077c0a0
 
 // @f4 0x14077c0e0
 namespace f4m_14077c0e0 {
@@ -101,16 +69,6 @@ bool FUN_14077c120(Stream* object, void* destination)
 }   // namespace f4m_14077c120
 
 // @f4 0x14077c160
-namespace f4m_14077c160 {
-class PathingStreamMasterFileRead
-{
-private:
-    virtual bool DoRead(float& arRetFloat);   // slot 1 in the game
-
-public:
-    char* pPointer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14077c160
 bool PathingStreamMasterFileRead::DoRead(float& arRetFloat)
 {
@@ -118,7 +76,6 @@ bool PathingStreamMasterFileRead::DoRead(float& arRetFloat)
     pPointer += 4;
     return true;
 }
-}   // namespace f4m_14077c160
 
 // @f4 0x14077c1a0
 namespace f4m_14077c1a0 {

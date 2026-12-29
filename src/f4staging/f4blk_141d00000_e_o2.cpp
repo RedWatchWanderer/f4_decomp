@@ -6,34 +6,13 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "BSGraphics_Renderer.h"
+#include "BSInstanceTriShape.h"
+#include "BSMultiStreamInstanceTriShape.h"
+#include "BSTriShape.h"
 
 // @f4 0x141d0e000
-namespace f4m_141d0e000 {
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-
-    char pad08[0x158];
-    unsigned int TriangleCount;   // 0x160
-    unsigned short VertexCount;   // 0x164
-};
-
-class BSInstanceTriShape : public BSTriShape
-{
-};
-
-class BSMultiStreamInstanceTriShape : public BSInstanceTriShape
-{
-};
-
 namespace BSGraphics {
-class Renderer
-{
-public:
-    unsigned int UpdateIndexBufferForInstancing(BSMultiStreamInstanceTriShape* apTrishape, unsigned int auiMaxInstances);
-};
-
 // src: PC_PDB_2019 0x141d0e000
 unsigned int Renderer::UpdateIndexBufferForInstancing(BSMultiStreamInstanceTriShape* apTrishape, unsigned int auiMaxInstances)
 {
@@ -43,7 +22,6 @@ unsigned int Renderer::UpdateIndexBufferForInstancing(BSMultiStreamInstanceTriSh
     return vertexLimit < indexLimit ? vertexLimit : indexLimit;
 }
 }
-}   // namespace f4m_141d0e000
 
 // @f4 0x141d0e040
 namespace f4m_141d0e040 {
@@ -1425,22 +1403,12 @@ Node_141d0ec90* Owner_141d0ec90::FUN_141d0ec90(Src_141d0ec90* src, void* unused,
 }   // namespace f4m_141d0ec90
 
 // @f4 0x141d0ed50
-namespace f4m_141d0ed50 {
 namespace BSGraphics {
-class Texture;
-
-class Renderer
-{
-public:
-    void FinishStreamingTexture(Texture* apTexture);
-};
-
 // src: PC_PDB_2019 0x141d0ed50
 void Renderer::FinishStreamingTexture(Texture* apTexture)
 {
 }
 }
-}   // namespace f4m_141d0ed50
 
 // @f4 0x141d0ed60
 namespace f4m_141d0ed60 {

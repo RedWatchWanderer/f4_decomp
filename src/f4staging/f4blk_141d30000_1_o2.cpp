@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSGraphics_RenderTargetManager.h"
 
 // @f4 0x141d312d0
 namespace f4m_141d312d0 {
@@ -419,21 +420,13 @@ int RenderTargetManager::QCurrentPlatformDepthStencilTarget() const
 }   // namespace f4m_141d31720
 
 // @f4 0x141d31770
-namespace f4m_141d31770 {
 namespace BSGraphics {
-class RenderTargetManager
-{
-public:
-    unsigned int QShadowMapArrayDepthStencil();
-};
-
 // src: PC_PDB_2019 0x141d31770
 unsigned int RenderTargetManager::QShadowMapArrayDepthStencil()
 {
     return 0x6;
 }
 }
-}   // namespace f4m_141d31770
 
 // @f4 0x141d31780
 namespace f4m_141d31780 {
@@ -2664,24 +2657,13 @@ void FUN_141d31b20()
 }   // namespace f4m_141d31b20
 
 // @f4 0x141d31b80
-namespace f4m_141d31b80 {
 namespace BSGraphics {
-class RenderTargetManager
-{
-public:
-    void SetUseDynamicResolutionViewportAsDefaultViewport(bool aUseDynamicResolutionViewport);
-
-    char pad00[0xfa7];
-    bool bUseDynamicResolutionViewportAsDefaultViewport;   // 0xFA7
-};
-
 // src: PC_PDB_2019 0x141d31b80
 void RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport(bool aUseDynamicResolutionViewport)
 {
     bUseDynamicResolutionViewportAsDefaultViewport = aUseDynamicResolutionViewport;
 }
 }
-}   // namespace f4m_141d31b80
 
 // @f4 0x141d31e20
 namespace f4m_141d31e20 {

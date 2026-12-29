@@ -1,25 +1,15 @@
 // src/f4staging/f4blk_140690000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSTreeManager.h"
 
 
 // @f4 0x140696110
-namespace f4m_140696110 {
-class BSTreeManager
-{
-public:
-    void SetTreesEnabled(bool abEnableTrees);
-
-    char pad00[0x1];
-    bool bTreesEnabled;   // 0x1
-};
-
 // src: PC_PDB_2019 0x140696110
 void BSTreeManager::SetTreesEnabled(bool abEnableTrees)
 {
     bTreesEnabled = abEnableTrees;
 }
-}   // namespace f4m_140696110
 
 // @f4 0x140696120
 namespace f4m_140696120 {

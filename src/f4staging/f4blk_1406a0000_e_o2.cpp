@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "ObjectListItem.h"
 
 // @f4 0x1406ae000
 namespace f4m_1406ae000 {
@@ -767,23 +768,11 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* a_context)
 }   // namespace f4m_1406ae7f0
 
 // @f4 0x1406ae860
-namespace f4m_1406ae860 {
-class ObjectListItem
-{
-public:
-    virtual ~ObjectListItem();
-    virtual unsigned int GetAcquireType() const;   // slot 6 in the game
-
-    char pad08[0x1c];
-    unsigned int uiAcquireType;   // 0x24
-};
-
 // src: PC_PDB_2019 0x1406ae860
 unsigned int ObjectListItem::GetAcquireType() const
 {
     return uiAcquireType;
 }
-}   // namespace f4m_1406ae860
 
 // @f4 0x1406ae870
 namespace f4m_1406ae870 {
@@ -806,54 +795,24 @@ bool FUN_1406ae870(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_1406ae870
 
 // @f4 0x1406ae8a0
-namespace f4m_1406ae8a0 {
-class ObjectListItem
-{
-public:
-    virtual ~ObjectListItem();
-    virtual bool GetHasFurtherTargets() const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1406ae8a0
 bool ObjectListItem::GetHasFurtherTargets() const
 {
     return false;
 }
-}   // namespace f4m_1406ae8a0
 
 // @f4 0x1406ae8b0
-namespace f4m_1406ae8b0 {
-class ObjectListItem
-{
-public:
-    virtual ~ObjectListItem();
-    virtual void AdvanceToNextTarget();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1406ae8b0
 void ObjectListItem::AdvanceToNextTarget()
 {
 }
-}   // namespace f4m_1406ae8b0
 
 // @f4 0x1406ae8c0
-namespace f4m_1406ae8c0 {
-class ObjectListItem
-{
-public:
-    virtual ~ObjectListItem();
-    virtual int GetCount() const;   // slot 10 in the game
-
-    char pad08[0x18];
-    int iAmount;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1406ae8c0
 int ObjectListItem::GetCount() const
 {
     return iAmount;
 }
-}   // namespace f4m_1406ae8c0
 
 // @f4 0x1406ae8d0
 namespace f4m_1406ae8d0 {

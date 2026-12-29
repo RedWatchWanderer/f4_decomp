@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <float.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140007070
 namespace f4m_140007070 {
@@ -1113,22 +1114,11 @@ void FUN_140007bd0(WorldLocationThreadState* self)
 }   // namespace f4m_140007bd0
 
 // @f4 0x140007bf0
-namespace f4m_140007bf0 {
-class NiPoint3;
-
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-    void LoadData(NiPoint3* apData, unsigned int auiSize);
-};
-
 // src: PC_PDB_2019 0x140007bf0
 void BGSLoadGameBuffer::LoadData(NiPoint3* apData, unsigned int auiSize)
 {
     LoadDataEndian(apData, auiSize, 4);
 }
-}   // namespace f4m_140007bf0
 
 // @f4 0x140007c00
 namespace f4m_140007c00 {

@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_141a40000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_Breakpoint.h"
+#include "hkbInternal_hks_CodeGenerator.h"
+#include "hkbInternal_hks_LookaheadReader.h"
 
 
 // @f4 0x141a4f0e0
@@ -328,21 +331,8 @@ HksObject StructInst::getByString(HksObject key) const
 }   // namespace f4m_141a4f2f0
 
 // @f4 0x141a4f3f0
-namespace f4m_141a4f3f0 {
 namespace hkbInternal {
 namespace hks {
-struct Method;
-
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual Method* getCompiledFunction();   // slot 146 in the game
-
-    char pad08[0x7de8];
-    Method* m_parseResult;   // 0x7DF0
-};
-
 // src: PC_PDB_2019 0x141a4f3f0
 Method* CodeGenerator::getCompiledFunction()
 {
@@ -350,7 +340,6 @@ Method* CodeGenerator::getCompiledFunction()
 }
 }
 }
-}   // namespace f4m_141a4f3f0
 
 // @f4 0x141a4f400
 namespace f4m_141a4f400 {
@@ -377,22 +366,8 @@ const char* hks::getCompilerTypeName(int t)
 }   // namespace f4m_141a4f400
 
 // @f4 0x141a4f410
-namespace f4m_141a4f410 {
-namespace hkbInternal {
-struct lua_State;
-}
-
 namespace hkbInternal {
 namespace hks {
-class Breakpoint
-{
-public:
-    hkbInternal::lua_State* getCoroutine() const;
-
-    char pad00[0x410];
-    hkbInternal::lua_State* m_coroutine;   // 0x410
-};
-
 // src: PC_PDB_2019 0x141a4f410
 hkbInternal::lua_State* Breakpoint::getCoroutine() const
 {
@@ -400,7 +375,6 @@ hkbInternal::lua_State* Breakpoint::getCoroutine() const
 }
 }
 }
-}   // namespace f4m_141a4f410
 
 // @f4 0x141a4f420
 namespace f4m_141a4f420 {
@@ -1107,18 +1081,8 @@ void * Object20::FUN_141a4f8e0()
 }   // namespace f4m_141a4f8e0
 
 // @f4 0x141a4f8f0
-namespace f4m_141a4f8f0 {
 namespace hkbInternal {
 namespace hks {
-class LookaheadReader
-{
-public:
-    unsigned __int64 getLastReadSize() const;
-
-    char pad00[0x28];
-    unsigned __int64 m_lastReadSize;   // 0x28
-};
-
 // src: PC_PDB_2019 0x141a4f8f0
 unsigned __int64 LookaheadReader::getLastReadSize() const
 {
@@ -1126,7 +1090,6 @@ unsigned __int64 LookaheadReader::getLastReadSize() const
 }
 }
 }
-}   // namespace f4m_141a4f8f0
 
 // @f4 0x141a4f900
 namespace f4m_141a4f900 {

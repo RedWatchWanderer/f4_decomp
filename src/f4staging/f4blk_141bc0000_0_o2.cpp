@@ -4,30 +4,15 @@
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
+#include "NiAVObjectPalette.h"
+#include "NiDefaultAVObjectPalette.h"
 
 // @f4 0x141bc02c0
-namespace f4m_141bc02c0 {
-class NiStream;
-
-class NiAVObjectPalette
-{
-public:
-    virtual ~NiAVObjectPalette();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiDefaultAVObjectPalette : public NiAVObjectPalette
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bc02c0
 bool NiDefaultAVObjectPalette::RegisterStreamables(NiStream& stream)
 {
     return NiAVObjectPalette::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bc02c0
 
 // @f4 0x141bc0520
 namespace f4m_141bc0520 {
@@ -255,15 +240,6 @@ int FUN_141bc0930(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace f4m_141bc0930
 
 // @f4 0x141bc0940
-namespace f4m_141bc0940 {
-class NiObject;
-
-class NiDefaultAVObjectPalette
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiDefaultAVObjectPalette {
 // src: PC_PDB_2019 0x141bc0940
 NiObject* Create()
@@ -271,7 +247,6 @@ NiObject* Create()
     return NiDefaultAVObjectPalette::CreateObject();
 }
 }
-}   // namespace f4m_141bc0940
 
 // @f4 0x141bc0950
 namespace f4m_141bc0950 {

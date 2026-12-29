@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <d3d11.h>
+#include "Scaleform_Render_ProfileModifier.h"
 
 // @f4 0x14214d080
 namespace f4m_14214d080 {
@@ -1338,18 +1339,8 @@ uint32_t FUN_14214d970(uint32_t index)
 }   // namespace f4m_14214d970
 
 // @f4 0x14214d990
-namespace f4m_14214d990 {
 namespace Scaleform {
 namespace Render {
-enum DrawModeType : int;
-
-class ProfileModifier
-{
-public:
-    virtual ~ProfileModifier();
-    virtual bool IsCxformChanged(DrawModeType) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14214d990
 bool ProfileModifier::IsCxformChanged(DrawModeType) const
 {
@@ -1357,7 +1348,6 @@ bool ProfileModifier::IsCxformChanged(DrawModeType) const
 }
 }
 }
-}   // namespace f4m_14214d990
 
 // @f4 0x14214d9a0
 namespace f4m_14214d9a0 {

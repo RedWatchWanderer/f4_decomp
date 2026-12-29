@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSTextureStreamer_TextureModifyBatch.h"
 
 // @f4 0x141cb4060
 namespace f4m_141cb4060 {
@@ -384,21 +385,12 @@ void EntryDB_141cb4a90::Cancel(RHandle_141cb4a90& arHandle) {
 }   // namespace f4m_141cb4a90
 
 // @f4 0x141cb4b00
-namespace f4m_141cb4b00 {
 namespace BSTextureStreamer {
-struct TextureModifyBatch
-{
-    virtual ~TextureModifyBatch();
-private:
-    virtual void Cleanup();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141cb4b00
 void TextureModifyBatch::Cleanup()
 {
 }
 }
-}   // namespace f4m_141cb4b00
 
 // @f4 0x141cb4b10
 namespace f4m_141cb4b10 {

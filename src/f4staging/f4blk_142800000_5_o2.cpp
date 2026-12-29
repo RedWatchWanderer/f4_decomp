@@ -2,6 +2,20 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSImagespaceShaderCopyShadowMapToArray.h"
+#include "BSImagespaceShaderCopyStencil.h"
+#include "BSImagespaceShaderCopyWaterMask.h"
+#include "BSImagespaceShaderDownsampleDepth.h"
+#include "BSImagespaceShaderSSLRBlurH.h"
+#include "BSImagespaceShaderSSLRBlurV.h"
+#include "BSImagespaceShaderSSLRPrepass.h"
+#include "BSImagespaceShaderSSLRRaytracing.h"
+#include "BSImagespaceShaderVLSScatterAccum.h"
+#include "BSImagespaceShaderVLSSliceCoord.h"
+#include "BSImagespaceShaderVLSSliceInterp.h"
+#include "BSImagespaceShaderVLSSliceScatterInterp.h"
+#include "BSImagespaceShaderVLSSliceScatterRay.h"
+#include "BSImagespaceShaderVLSSliceStencil.h"
 
 // @f4 0x1428050a0
 namespace f4m_1428050a0 {
@@ -286,242 +300,88 @@ void BSImagespaceShaderVLSSliceStencil::Render(BSTriShape * apGeometry, ImageSpa
 }   // namespace f4m_1428053f0
 
 // @f4 0x1428055b0
-namespace f4m_1428055b0 {
-class BSRenderPass;
-
-class BSImagespaceShaderCopyShadowMapToArray
-{
-public:
-    virtual ~BSImagespaceShaderCopyShadowMapToArray();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1428055b0
 void BSImagespaceShaderCopyShadowMapToArray::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055b0
 
 // @f4 0x1428055c0
-namespace f4m_1428055c0 {
-class BSRenderPass;
-
-class BSImagespaceShaderCopyStencil
-{
-public:
-    virtual ~BSImagespaceShaderCopyStencil();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1428055c0
 void BSImagespaceShaderCopyStencil::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055c0
 
 // @f4 0x1428055d0
-namespace f4m_1428055d0 {
-class BSRenderPass;
-
-class BSImagespaceShaderCopyWaterMask
-{
-public:
-    virtual ~BSImagespaceShaderCopyWaterMask();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1428055d0
 void BSImagespaceShaderCopyWaterMask::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055d0
 
 // @f4 0x1428055e0
-namespace f4m_1428055e0 {
-class BSRenderPass;
-
-class BSImagespaceShaderDownsampleDepth
-{
-public:
-    virtual ~BSImagespaceShaderDownsampleDepth();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1428055e0
 void BSImagespaceShaderDownsampleDepth::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055e0
 
 // @f4 0x1428055f0
-namespace f4m_1428055f0 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRBlurH
-{
-public:
-    virtual ~BSImagespaceShaderSSLRBlurH();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1428055f0
 void BSImagespaceShaderSSLRBlurH::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055f0
 
 // @f4 0x142805600
-namespace f4m_142805600 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRBlurV
-{
-public:
-    virtual ~BSImagespaceShaderSSLRBlurV();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805600
 void BSImagespaceShaderSSLRBlurV::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805600
 
 // @f4 0x142805610
-namespace f4m_142805610 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRPrepass
-{
-public:
-    virtual ~BSImagespaceShaderSSLRPrepass();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805610
 void BSImagespaceShaderSSLRPrepass::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805610
 
 // @f4 0x142805620
-namespace f4m_142805620 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRRaytracing
-{
-public:
-    virtual ~BSImagespaceShaderSSLRRaytracing();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805620
 void BSImagespaceShaderSSLRRaytracing::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805620
 
 // @f4 0x142805630
-namespace f4m_142805630 {
-class BSRenderPass;
-
-class BSImagespaceShaderVLSScatterAccum
-{
-public:
-    virtual ~BSImagespaceShaderVLSScatterAccum();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805630
 void BSImagespaceShaderVLSScatterAccum::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805630
 
 // @f4 0x142805640
-namespace f4m_142805640 {
-class BSRenderPass;
-
-class BSImagespaceShaderVLSSliceCoord
-{
-public:
-    virtual ~BSImagespaceShaderVLSSliceCoord();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805640
 void BSImagespaceShaderVLSSliceCoord::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805640
 
 // @f4 0x142805650
-namespace f4m_142805650 {
-class BSRenderPass;
-
-class BSImagespaceShaderVLSSliceInterp
-{
-public:
-    virtual ~BSImagespaceShaderVLSSliceInterp();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805650
 void BSImagespaceShaderVLSSliceInterp::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805650
 
 // @f4 0x142805660
-namespace f4m_142805660 {
-class BSRenderPass;
-
-class BSImagespaceShaderVLSSliceScatterInterp
-{
-public:
-    virtual ~BSImagespaceShaderVLSSliceScatterInterp();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805660
 void BSImagespaceShaderVLSSliceScatterInterp::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805660
 
 // @f4 0x142805670
-namespace f4m_142805670 {
-class BSRenderPass;
-
-class BSImagespaceShaderVLSSliceScatterRay
-{
-public:
-    virtual ~BSImagespaceShaderVLSSliceScatterRay();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805670
 void BSImagespaceShaderVLSSliceScatterRay::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805670
 
 // @f4 0x142805680
-namespace f4m_142805680 {
-class BSRenderPass;
-
-class BSImagespaceShaderVLSSliceStencil
-{
-public:
-    virtual ~BSImagespaceShaderVLSSliceStencil();
-    virtual void RestoreGeometry(BSRenderPass*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x142805680
 void BSImagespaceShaderVLSSliceStencil::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805680
 
 // @f4 0x142805690
 namespace f4m_142805690 {
@@ -1145,72 +1005,28 @@ void ImageSpaceEffect::Setup(ImageSpaceManager* /*apManager*/, ImageSpaceEffectP
 } // namespace f4m_142805e90
 
 // @f4 0x142805ea0
-namespace f4m_142805ea0 {
-class BSRenderPass;
-
-class BSImagespaceShaderCopyShadowMapToArray
-{
-public:
-    virtual ~BSImagespaceShaderCopyShadowMapToArray();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142805ea0
 void BSImagespaceShaderCopyShadowMapToArray::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805ea0
 
 // @f4 0x142805eb0
-namespace f4m_142805eb0 {
-class BSRenderPass;
-
-class BSImagespaceShaderCopyStencil
-{
-public:
-    virtual ~BSImagespaceShaderCopyStencil();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142805eb0
 void BSImagespaceShaderCopyStencil::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805eb0
 
 // @f4 0x142805ec0
-namespace f4m_142805ec0 {
-class BSRenderPass;
-
-class BSImagespaceShaderCopyWaterMask
-{
-public:
-    virtual ~BSImagespaceShaderCopyWaterMask();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142805ec0
 void BSImagespaceShaderCopyWaterMask::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805ec0
 
 // @f4 0x142805ed0
-namespace f4m_142805ed0 {
-class BSRenderPass;
-
-class BSImagespaceShaderDownsampleDepth
-{
-public:
-    virtual ~BSImagespaceShaderDownsampleDepth();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142805ed0
 void BSImagespaceShaderDownsampleDepth::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805ed0
 
 // @f4 0x142805ee0
 namespace f4m_142805ee0 {

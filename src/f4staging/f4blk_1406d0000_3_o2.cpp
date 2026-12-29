@@ -5,6 +5,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "BGSProcessParams.h"
+#include "ValidateAndAddToObjectListFunctor.h"
 
 // @f4 0x1406d3000
 namespace f4m_1406d3000 {
@@ -1131,40 +1133,18 @@ void FUN_1406d3be0(Record_1406d3be0* record, unsigned char value)
 }   // namespace f4m_1406d3be0
 
 // @f4 0x1406d3bf0
-namespace f4m_1406d3bf0 {
-class BGSProcessParams
-{
-public:
-    void SetContinueProcessing(bool abContinue);
-
-    char pad00[0x32];
-    bool bContinueProcessing;   // 0x32
-};
-
 // src: PC_PDB_2019 0x1406d3bf0
 void BGSProcessParams::SetContinueProcessing(bool abContinue)
 {
     bContinueProcessing = abContinue;
 }
-}   // namespace f4m_1406d3bf0
 
 // @f4 0x1406d3c00
-namespace f4m_1406d3c00 {
-class ValidateAndAddToObjectListFunctor
-{
-public:
-    void SetStopAfterFirstFind(bool abSetting);
-
-    char pad00[0x20];
-    bool bStopAfterFirstFind;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1406d3c00
 void ValidateAndAddToObjectListFunctor::SetStopAfterFirstFind(bool abSetting)
 {
     bStopAfterFirstFind = abSetting;
 }
-}   // namespace f4m_1406d3c00
 
 // @f4 0x1406d3c10
 namespace f4m_1406d3c10 {

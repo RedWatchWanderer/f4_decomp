@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_Render_ContextImpl_EntryData.h"
 
 // @f4 0x1420c6020
 namespace f4m_1420c6020 {
@@ -1189,18 +1191,8 @@ void target_1420c6590(const Scaleform::GFx::AS3::RefCountBaseGC<328>** self) {
 }   // namespace f4m_1420c6590
 
 // @f4 0x1420c65c0
-namespace f4m_1420c65c0 {
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode
-{
-    void ReleaseNode();
-    void Release();
-
-    char pad00[0x18];
-    unsigned long RefCount;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1420c65c0
 void ASStringNode::Release()
 {
@@ -1209,7 +1201,6 @@ void ASStringNode::Release()
 }
 }
 }
-}   // namespace f4m_1420c65c0
 
 // @f4 0x1420c65d0
 namespace f4m_1420c65d0 {
@@ -1573,17 +1564,9 @@ namespace Scaleform
 }   // namespace f4m_1420c6930
 
 // @f4 0x1420c6940
-namespace f4m_1420c6940 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class EntryData
-{
-public:
-    virtual ~EntryData();
-    virtual void ReleaseNodes() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1420c6940
 void EntryData::ReleaseNodes() const
 {
@@ -1591,7 +1574,6 @@ void EntryData::ReleaseNodes() const
 }
 }
 }
-}   // namespace f4m_1420c6940
 
 // @f4 0x1420c6950
 namespace f4m_1420c6950 {

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include "ExtraSayToTopicInfo.h"
 
 // @f4 0x1400be080
 namespace f4m_1400be080 {
@@ -578,44 +579,18 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo(DialogueItem* apItem, const BGSSoundOut
 }   // namespace f4m_1400be970
 
 // @f4 0x1400bea70
-namespace f4m_1400bea70 {
-class TESTopic;
-
-class ExtraSayToTopicInfo
-{
-public:
-    virtual ~ExtraSayToTopicInfo();
-    void SetTopic(TESTopic* apTopic);
-
-    char pad08[0x10];
-    TESTopic* pTopic;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400bea70
 void ExtraSayToTopicInfo::SetTopic(TESTopic* apTopic)
 {
     pTopic = apTopic;
 }
-}   // namespace f4m_1400bea70
 
 // @f4 0x1400bea80
-namespace f4m_1400bea80 {
-class ExtraSayToTopicInfo
-{
-public:
-    virtual ~ExtraSayToTopicInfo();
-    void SetVoiceDone(bool abDone);
-
-    char pad08[0x49];
-    bool bVoiceDone;   // 0x51
-};
-
 // src: PC_PDB_2019 0x1400bea80
 void ExtraSayToTopicInfo::SetVoiceDone(bool abDone)
 {
     bVoiceDone = abDone;
 }
-}   // namespace f4m_1400bea80
 
 // @f4 0x1400bea90
 namespace f4m_1400bea90 {

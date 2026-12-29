@@ -3,25 +3,18 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BGSDestructibleObjectForm.h"
+#include "Script.h"
+#include "TESGlobal.h"
 
 // @f4 0x140507010
-namespace f4m_140507010 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool GetBroadcastState(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140507010
-bool Script::GetBroadcastState(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::GetBroadcastState(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140507010
 
 // @f4 0x140507020
 namespace f4m_140507020 {
@@ -52,55 +45,26 @@ bool Cmd_StartRadioConversation_Execute(const SCRIPT_PARAMETER* parameters, cons
 }   // namespace f4m_140507020
 
 // @f4 0x140507080
-namespace f4m_140507080 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool ForceRadioStationUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140507080
-bool Script::ForceRadioStationUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ForceRadioStationUpdateFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140507080
 
 // @f4 0x140507090
-namespace f4m_140507090 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESGlobal;
-class TESObjectREFR;
-
 extern TESGlobal* DAT_1458d3060;   // pPlayCredits
 
-class TESGlobal
-{
-public:
-    virtual ~TESGlobal();
-
-    char pad08[0x28];
-    float fValue;   // 0x30
-};
-
-class Script
-{
-public:
-    static bool ExitGame(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140507090
-bool Script::ExitGame(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ExitGame(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     DAT_1458d3060->fValue = 1.0f;
     return true;
 }
-}   // namespace f4m_140507090
 
 // @f4 0x1405070b0
 namespace f4m_1405070b0 {
@@ -605,30 +569,14 @@ uintptr_t FUN_140507c40(void*, void*, const void* input, void*, void*, void*, vo
 }   // namespace f4m_140507c40
 
 // @f4 0x140507c80
-namespace f4m_140507c80 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class BGSDestructibleObjectForm
-{
-public:
-    static void ClearDestruction(TESObjectREFR* apRef);
-};
-
-class Script
-{
-public:
-    static bool ClearDestructionFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140507c80
-bool Script::ClearDestructionFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ClearDestructionFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     BGSDestructibleObjectForm::ClearDestruction(apRefObject);
     return true;
 }
-}   // namespace f4m_140507c80
 
 // @f4 0x140507ca0
 namespace f4m_140507ca0 {

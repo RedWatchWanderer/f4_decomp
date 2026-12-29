@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "Scaleform_GFx_ButtonDef.h"
+#include "Scaleform_GFx_ResourceReport.h"
 
 // @f4 0x1421fb050
 namespace f4m_1421fb050 {
@@ -683,27 +685,14 @@ void FUN_1421fb900() {
 }   // namespace f4m_1421fb900
 
 // @f4 0x1421fb910
-namespace f4m_1421fb910 {
-namespace Scaleform {
-class StatBag;
-}
-
 namespace Scaleform {
 namespace GFx {
-class ResourceReport
-{
-public:
-    virtual ~ResourceReport();
-    virtual void GetStats(Scaleform::StatBag* pbag, bool reset);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1421fb910
 void ResourceReport::GetStats(Scaleform::StatBag* pbag, bool reset)
 {
 }
 }
 }
-}   // namespace f4m_1421fb910
 
 // @f4 0x1421fb920
 namespace f4m_1421fb920 {
@@ -978,22 +967,14 @@ void FUN_1421fb9f0(Object* apArg1)
 }   // namespace f4m_1421fb9f0
 
 // @f4 0x1421fba00
-namespace f4m_1421fba00 {
 namespace Scaleform {
 namespace GFx {
-class ButtonDef
-{
-public:
-    void InitEmptyButtonDef();
-};
-
 // src: PC_PDB_2019 0x1421fba00
 void ButtonDef::InitEmptyButtonDef()
 {
 }
 }
 }
-}   // namespace f4m_1421fba00
 
 // @f4 0x1421fba10
 namespace f4m_1421fba10 {

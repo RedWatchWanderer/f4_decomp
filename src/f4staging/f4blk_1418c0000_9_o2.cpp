@@ -3,22 +3,9 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418c9110
-namespace f4m_1418c9110 {
-class hkMatrixfNm
-{
-public:
-    void setSize(int numRows, int numCols);
-protected:
-    void _setSize(int numRows, int numCols);
-
-public:
-    char pad00[0x10];
-    int m_numRows;   // 0x10
-    int m_numCols;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1418c9110
 void hkMatrixfNm::setSize(int numRows, int numCols)
 {
@@ -27,7 +14,6 @@ void hkMatrixfNm::setSize(int numRows, int numCols)
     }
     _setSize(numRows, numCols);
 }
-}   // namespace f4m_1418c9110
 
 // @f4 0x1418c9230
 namespace f4m_1418c9230 {

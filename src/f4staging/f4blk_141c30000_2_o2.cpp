@@ -2,17 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "NiBlendColorInterpolator.h"
+#include "NiBlendInterpolator.h"
+#include "NiBlendPoint3Interpolator.h"
+#include "NiBlendQuaternionInterpolator.h"
+#include "NiInterpolator.h"
 
 // @f4 0x141c32190
-namespace f4m_141c32190 {
-class NiObject;
-
-class NiBlendColorInterpolator
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiBlendColorInterpolator {
 // src: PC_PDB_2019 0x141c32190
 NiObject* Create()
@@ -20,7 +16,6 @@ NiObject* Create()
     return NiBlendColorInterpolator::CreateObject();
 }
 }
-}   // namespace f4m_141c32190
 
 // @f4 0x141c32230
 namespace f4m_141c32230 {
@@ -63,147 +58,39 @@ const NiRTTI* NiBlendColorInterpolator::GetRTTI() const
 }   // namespace f4m_141c32290
 
 // @f4 0x141c322a0
-namespace f4m_141c322a0 {
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendColorInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
-};
-
 // src: PC_PDB_2019 0x141c322a0
 bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
-}   // namespace f4m_141c322a0
 
 // @f4 0x141c322b0
-namespace f4m_141c322b0 {
-class NiObjectNET;
-class NiPoint3;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);   // slot 42 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendColorInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x141c322b0
 bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c322b0
 
 // @f4 0x141c322c0
-namespace f4m_141c322c0 {
-class NiObjectNET;
-class NiQuatTransform;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue);   // slot 40 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendColorInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue);   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141c322c0
 bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c322c0
 
 // @f4 0x141c322d0
-namespace f4m_141c322d0 {
-class NiObjectNET;
-class NiQuaternion;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendColorInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x141c322d0
 bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c322d0
 
 // @f4 0x141c322e0
-namespace f4m_141c322e0 {
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendColorInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
-};
-
 // src: PC_PDB_2019 0x141c322e0
 bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c322e0
 
 // @f4 0x141c32400
 namespace f4m_141c32400 {
@@ -242,52 +129,18 @@ void FUN_141c32400(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_141c32400
 
 // @f4 0x141c324b0
-namespace f4m_141c324b0 {
-class NiStream;
-
-class NiBlendInterpolator
-{
-public:
-    virtual ~NiBlendInterpolator();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiBlendPoint3Interpolator : public NiBlendInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c324b0
 void NiBlendPoint3Interpolator::LinkObject(NiStream& kStream)
 {
     NiBlendInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c324b0
 
 // @f4 0x141c324c0
-namespace f4m_141c324c0 {
-class NiStream;
-
-class NiBlendInterpolator
-{
-public:
-    virtual ~NiBlendInterpolator();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiBlendPoint3Interpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c324c0
 bool NiBlendPoint3Interpolator::RegisterStreamables(NiStream& kStream)
 {
     return NiBlendInterpolator::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c324c0
 
 // @f4 0x141c324d0
 namespace f4m_141c324d0 {
@@ -382,20 +235,11 @@ bool Update(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObj
 }   // namespace f4m_141c326a0
 
 // @f4 0x141c32720
-namespace f4m_141c32720 {
-class NiBlendPoint3Interpolator
-{
-public:
-    virtual ~NiBlendPoint3Interpolator();
-    virtual bool IsPoint3ValueSupported() const;   // slot 49 in the game
-};
-
 // src: PC_PDB_2019 0x141c32720
 bool NiBlendPoint3Interpolator::IsPoint3ValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c32720
 
 // @f4 0x141c32730
 namespace f4m_141c32730 {
@@ -509,15 +353,6 @@ void Object_141c32790::FUN_141c32790(Inner_141c32790* a_object)
 }   // namespace f4m_141c32790
 
 // @f4 0x141c32a80
-namespace f4m_141c32a80 {
-class NiObject;
-
-class NiBlendPoint3Interpolator
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiBlendPoint3Interpolator {
 // src: PC_PDB_2019 0x141c32a80
 NiObject* Create()
@@ -525,7 +360,6 @@ NiObject* Create()
     return NiBlendPoint3Interpolator::CreateObject();
 }
 }
-}   // namespace f4m_141c32a80
 
 // @f4 0x141c32aa0
 namespace f4m_141c32aa0 {
@@ -568,147 +402,39 @@ const NiRTTI* NiBlendPoint3Interpolator::GetRTTI() const
 }   // namespace f4m_141c32b00
 
 // @f4 0x141c32b10
-namespace f4m_141c32b10 {
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendPoint3Interpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
-};
-
 // src: PC_PDB_2019 0x141c32b10
 bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
-}   // namespace f4m_141c32b10
 
 // @f4 0x141c32b20
-namespace f4m_141c32b20 {
-class NiColorA;
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue);   // slot 41 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendPoint3Interpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue);   // slot 41 in the game
-};
-
 // src: PC_PDB_2019 0x141c32b20
 bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c32b20
 
 // @f4 0x141c32b30
-namespace f4m_141c32b30 {
-class NiObjectNET;
-class NiQuatTransform;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue);   // slot 40 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendPoint3Interpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue);   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141c32b30
 bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c32b30
 
 // @f4 0x141c32b40
-namespace f4m_141c32b40 {
-class NiObjectNET;
-class NiQuaternion;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendPoint3Interpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x141c32b40
 bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c32b40
 
 // @f4 0x141c32b50
-namespace f4m_141c32b50 {
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
-};
-
-class NiBlendInterpolator : public NiInterpolator
-{
-};
-
-class NiBlendPoint3Interpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
-};
-
 // src: PC_PDB_2019 0x141c32b50
 bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c32b50
 
 // @f4 0x141c32b60
 namespace f4m_141c32b60 {
@@ -809,52 +535,18 @@ void NiBlendQuaternionInterpolator::FUN_141c32cb0(Stream_141c32cb0* stream) thro
 }   // namespace f4m_141c32cb0
 
 // @f4 0x141c32cf0
-namespace f4m_141c32cf0 {
-class NiStream;
-
-class NiBlendInterpolator
-{
-public:
-    virtual ~NiBlendInterpolator();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiBlendQuaternionInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c32cf0
 void NiBlendQuaternionInterpolator::LinkObject(NiStream& kStream)
 {
     NiBlendInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c32cf0
 
 // @f4 0x141c32d00
-namespace f4m_141c32d00 {
-class NiStream;
-
-class NiBlendInterpolator
-{
-public:
-    virtual ~NiBlendInterpolator();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiBlendQuaternionInterpolator : public NiBlendInterpolator
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c32d00
 bool NiBlendQuaternionInterpolator::RegisterStreamables(NiStream& kStream)
 {
     return NiBlendInterpolator::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c32d00
 
 // @f4 0x141c32d10
 namespace f4m_141c32d10 {
@@ -943,20 +635,11 @@ bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, N
 }   // namespace f4m_141c32ee0
 
 // @f4 0x141c32f60
-namespace f4m_141c32f60 {
-class NiBlendQuaternionInterpolator
-{
-public:
-    virtual ~NiBlendQuaternionInterpolator();
-    virtual bool IsQuaternionValueSupported() const;   // slot 48 in the game
-};
-
 // src: PC_PDB_2019 0x141c32f60
 bool NiBlendQuaternionInterpolator::IsQuaternionValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c32f60
 
 // @f4 0x141c32f70
 namespace f4m_141c32f70 {

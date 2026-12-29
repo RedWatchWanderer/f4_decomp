@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <d3d11.h>
+#include "Scaleform_Render_ProfileModifier.h"
 
 // @f4 0x14214f0c0
 namespace f4m_14214f0c0 {
@@ -744,50 +745,24 @@ bool FUN_14214f790(Object_14214f790* object)
 }   // namespace f4m_14214f790
 
 // @f4 0x14214f860
-namespace f4m_14214f860 {
 namespace Scaleform {
 namespace Render {
-class ComplexMesh;
-class HAL;
-enum DrawModeType : int;
-
-class ProfileModifier
-{
-public:
-    virtual ~ProfileModifier();
-    virtual void SetBatch(DrawModeType, HAL* phal, ComplexMesh* prim, unsigned int index);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x14214f860
 void ProfileModifier::SetBatch(DrawModeType, HAL* phal, ComplexMesh* prim, unsigned int index)
 {
 }
 }
 }
-}   // namespace f4m_14214f860
 
 // @f4 0x14214f870
-namespace f4m_14214f870 {
 namespace Scaleform {
 namespace Render {
-class HAL;
-class Primitive;
-enum DrawModeType : int;
-
-class ProfileModifier
-{
-public:
-    virtual ~ProfileModifier();
-    virtual void SetBatch(DrawModeType, HAL* phal, Primitive* prim, unsigned int index);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x14214f870
 void ProfileModifier::SetBatch(DrawModeType, HAL* phal, Primitive* prim, unsigned int index)
 {
 }
 }
 }
-}   // namespace f4m_14214f870
 
 // @f4 0x14214f880
 namespace f4m_14214f880 {

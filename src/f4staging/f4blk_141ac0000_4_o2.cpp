@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkTrackerRefPtrLayoutHandler.h"
 
 // @f4 0x141ac4030
 namespace f4m_141ac4030 {
@@ -1558,20 +1559,9 @@ void FUN_141ac4f90(Owner_141ac4f90* unused, Owner_141ac4f90* owner, uint64_t* so
 }   // namespace f4m_141ac4f90
 
 // @f4 0x141ac4ff0
-namespace f4m_141ac4ff0 {
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerRefPtrLayoutHandler
-{
-public:
-    virtual ~hkTrackerRefPtrLayoutHandler();
-    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ac4ff0
 unsigned __int64 hkTrackerRefPtrLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }
-}   // namespace f4m_141ac4ff0
+

@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "CombatCoveredPathParameters.h"
+#include "CombatState.h"
 
 // @f4 0x1408bc010
 namespace f4m_1408bc010 {
@@ -750,36 +752,13 @@ bool Counter_1408bce00::FUN_1408bce00() const
 }   // namespace f4m_1408bce00
 
 // @f4 0x1408bce10
-namespace f4m_1408bce10 {
-class CombatCoveredPathParameters
-{
-public:
-    float QStopDistance() const;
-
-    char pad00[0x4];
-    float fStopDistance;   // 0x4
-};
-
 // src: PC_PDB_2019 0x1408bce10
 float CombatCoveredPathParameters::QStopDistance() const
 {
     return fStopDistance;
 }
-}   // namespace f4m_1408bce10
 
 // @f4 0x1408bce20
-namespace f4m_1408bce20 {
-class CombatState
-{
-public:
-    bool QTargetUnknown() const;
-
-    char pad00[0x21];
-    bool bTargetLost;   // 0x21
-    char pad22[0x1];
-    bool bTargetSuspected;   // 0x23
-};
-
 // src: PC_PDB_2019 0x1408bce20
 bool CombatState::QTargetUnknown() const
 {
@@ -788,7 +767,6 @@ bool CombatState::QTargetUnknown() const
     }
     return false;
 }
-}   // namespace f4m_1408bce20
 
 // @f4 0x1408bce40
 namespace f4m_1408bce40 {

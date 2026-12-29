@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiPSysVortexFieldModifier.h"
 
 // @f4 0x141c7c3b0
 namespace f4m_141c7c3b0 {
@@ -100,15 +101,6 @@ uint64_t FUN_141c7c4c0(uint64_t arg1)
 }   // namespace f4m_141c7c4c0
 
 // @f4 0x141c7cef0
-namespace f4m_141c7cef0 {
-class NiObject;
-
-class NiPSysVortexFieldModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysVortexFieldModifier {
 // src: PC_PDB_2019 0x141c7cef0
 NiObject* Create()
@@ -116,7 +108,6 @@ NiObject* Create()
     return NiPSysVortexFieldModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c7cef0
 
 // @f4 0x141c7cf10
 namespace f4m_141c7cf10 {

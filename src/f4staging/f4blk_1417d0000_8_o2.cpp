@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <new>
 #include <windows.h>
+#include "hkDataArrayImpl.h"
 
 // @f4 0x1417d8030
 namespace f4m_1417d8030 {
@@ -48,19 +49,10 @@ void FUN_1417d8030(const View_1417d8030* view, int index, void* value)
 }   // namespace f4m_1417d8030
 
 // @f4 0x1417d8050
-namespace f4m_1417d8050 {
-class hkDataArrayImpl
-{
-public:
-    virtual ~hkDataArrayImpl();
-    virtual void setString(int index, const char* val);   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1417d8050
 void hkDataArrayImpl::setString(int index, const char* val)
 {
 }
-}   // namespace f4m_1417d8050
 
 // @f4 0x1417d8060
 namespace f4m_1417d8060 {

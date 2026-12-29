@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_RQEmitBuffer.h"
+#include "Scaleform_Render_TextEmitBuffer.h"
+#include "Scaleform_Render_TextMeshProvider.h"
 
 // @f4 0x142478010
 namespace f4m_142478010 {
@@ -273,20 +276,8 @@ void Owner::FUN_1424781d0(const void* key, DrawContext* context)
 }   // namespace f4m_1424781d0
 
 // @f4 0x142478210
-namespace f4m_142478210 {
 namespace Scaleform {
 namespace Render {
-struct RQEmitBuffer
-{
-    void* pItem;   // 0x0
-};
-
-class TextEmitBuffer : public RQEmitBuffer
-{
-public:
-    void EndEmitting();
-};
-
 // src: PC_PDB_2019 0x142478210
 void TextEmitBuffer::EndEmitting()
 {
@@ -294,7 +285,6 @@ void TextEmitBuffer::EndEmitting()
 }
 }
 }
-}   // namespace f4m_142478210
 
 // @f4 0x142478220
 namespace f4m_142478220 {
@@ -318,21 +308,8 @@ uint64_t FUN_142478230(uint64_t arg1)
 }   // namespace f4m_142478230
 
 // @f4 0x142478240
-namespace f4m_142478240 {
 namespace Scaleform {
 namespace Render {
-class TextPrimitiveBundle;
-
-class TextMeshProvider
-{
-public:
-    virtual ~TextMeshProvider();
-    TextPrimitiveBundle* GetBundle() const;
-
-    char pad08[0x88];
-    TextPrimitiveBundle* pBundle;   // 0x90
-};
-
 // src: PC_PDB_2019 0x142478240
 TextPrimitiveBundle* TextMeshProvider::GetBundle() const
 {
@@ -340,7 +317,6 @@ TextPrimitiveBundle* TextMeshProvider::GetBundle() const
 }
 }
 }
-}   // namespace f4m_142478240
 
 // @f4 0x142478250
 namespace f4m_142478250 {
@@ -399,19 +375,8 @@ void FUN_1424782c0(void)
 }   // namespace f4m_1424782c0
 
 // @f4 0x1424782d0
-namespace f4m_1424782d0 {
 namespace Scaleform {
 namespace Render {
-class TextMeshProvider
-{
-public:
-    virtual ~TextMeshProvider();
-    void Pin();
-
-    char pad08[0x80];
-    unsigned __int64 PinCount;   // 0x88
-};
-
 // src: PC_PDB_2019 0x1424782d0
 void TextMeshProvider::Pin()
 {
@@ -419,7 +384,6 @@ void TextMeshProvider::Pin()
 }
 }
 }
-}   // namespace f4m_1424782d0
 
 // @f4 0x1424782e0
 namespace f4m_1424782e0 {

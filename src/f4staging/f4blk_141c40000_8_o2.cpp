@@ -4,6 +4,11 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSAnimNote.h"
+#include "BSAnimNotes.h"
+#include "BSGrabIKNote.h"
+#include "BSLookIKNote.h"
+#include "NiObject.h"
 
 // @f4 0x141c48030
 namespace f4m_141c48030 {
@@ -89,26 +94,11 @@ void SaveBinary(AnimNotesSaveView* notes, AnimNotesStream& stream)
 }   // namespace f4m_141c48030
 
 // @f4 0x141c480c0
-namespace f4m_141c480c0 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
-class BSAnimNotes : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c480c0
 bool BSAnimNotes::IsEqual(NiObject* apObject)
 {
     return NiObject::IsEqual(apObject);
 }
-}   // namespace f4m_141c480c0
 
 // @f4 0x141c480d0
 namespace f4m_141c480d0 {
@@ -277,14 +267,7 @@ BSAnimNotes::~BSAnimNotes() throw()
 }   // namespace f4m_141c481f0
 
 // @f4 0x141c482c0
-namespace f4m_141c482c0 {
 class NiObject;
-
-class BSAnimNotes
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_BSAnimNotes {
 // src: PC_PDB_2019 0x141c482c0
@@ -293,7 +276,6 @@ NiObject* Create()
     return BSAnimNotes::CreateObject();
 }
 }
-}   // namespace f4m_141c482c0
 
 // @f4 0x141c482d0
 namespace f4m_141c482d0 {
@@ -553,53 +535,19 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
 }   // namespace f4m_141c483f0
 
 // @f4 0x141c48480
-namespace f4m_141c48480 {
-class NiStream;
-
-class BSAnimNote
-{
-public:
-    virtual ~BSAnimNote();
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
-class BSGrabIKNote : public BSAnimNote
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c48480
 void BSGrabIKNote::LinkObject(NiStream& arStream)
 {
     BSAnimNote::LinkObject(arStream);
 }
-}   // namespace f4m_141c48480
 
 // @f4 0x141c48490
-namespace f4m_141c48490 {
-class NiStream;
-
-class BSAnimNote
-{
-public:
-    virtual ~BSAnimNote();
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
-class BSGrabIKNote : public BSAnimNote
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c48490
 bool BSGrabIKNote::RegisterStreamables(NiStream& arStream)
 {
     unsigned char result = BSAnimNote::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141c48490
 
 // @f4 0x141c484b0
 namespace f4m_141c484b0 {
@@ -865,15 +813,6 @@ BSGrabIKNote::BSGrabIKNote()
 }   // namespace f4m_141c48810
 
 // @f4 0x141c489b0
-namespace f4m_141c489b0 {
-class NiObject;
-
-class BSGrabIKNote
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSGrabIKNote {
 // src: PC_PDB_2019 0x141c489b0
 NiObject* Create()
@@ -881,7 +820,6 @@ NiObject* Create()
     return BSGrabIKNote::CreateObject();
 }
 }
-}   // namespace f4m_141c489b0
 
 // @f4 0x141c489c0
 namespace f4m_141c489c0 {
@@ -1351,53 +1289,19 @@ void LoadBinary(BSLookIKNoteView* object, PairStream& stream)
 }   // namespace f4m_141c48c00
 
 // @f4 0x141c48c70
-namespace f4m_141c48c70 {
-class NiStream;
-
-class BSAnimNote
-{
-public:
-    virtual ~BSAnimNote();
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
-class BSLookIKNote : public BSAnimNote
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c48c70
 void BSLookIKNote::LinkObject(NiStream& arStream)
 {
     BSAnimNote::LinkObject(arStream);
 }
-}   // namespace f4m_141c48c70
 
 // @f4 0x141c48c80
-namespace f4m_141c48c80 {
-class NiStream;
-
-class BSAnimNote
-{
-public:
-    virtual ~BSAnimNote();
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
-class BSLookIKNote : public BSAnimNote
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c48c80
 bool BSLookIKNote::RegisterStreamables(NiStream& arStream)
 {
     unsigned char result = BSAnimNote::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141c48c80
 
 // @f4 0x141c48ca0
 namespace f4m_141c48ca0 {

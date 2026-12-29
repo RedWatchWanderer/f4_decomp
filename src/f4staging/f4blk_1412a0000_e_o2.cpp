@@ -2,20 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MessageBoxData.h"
 
 // @f4 0x1412ae720
-namespace f4m_1412ae720 {
-enum UI_DEPTH_PRIORITY : int;
-
-class MessageBoxData
-{
-public:
-    virtual ~MessageBoxData();
-
-    char pad08[0x58];
-    UI_DEPTH_PRIORITY eMenuDepth;   // 0x60
-};
-
 namespace nsMessageBoxMenu {
 // src: PC_PDB_2019 0x1412ae720
 int MessageDataCompare(const MessageBoxData* apMenu1, const MessageBoxData* apMenu2)
@@ -25,7 +14,6 @@ int MessageDataCompare(const MessageBoxData* apMenu1, const MessageBoxData* apMe
     return apMenu2->eMenuDepth > apMenu1->eMenuDepth ? -1 : 0;
 }
 }
-}   // namespace f4m_1412ae720
 
 // @f4 0x1412ae750
 namespace f4m_1412ae750 {

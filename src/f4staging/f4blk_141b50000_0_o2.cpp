@@ -5,6 +5,9 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
+#include "BSJobs_JobList.h"
+#include "BSJobs_JobListLocal.h"
+#include "BSJobs_JobThread.h"
 
 // @f4 0x141b50000
 namespace f4m_141b50000 {
@@ -220,25 +223,7 @@ void FUN_141b50480(void* apArg1)
 }   // namespace f4m_141b50480
 
 // @f4 0x141b50490
-namespace f4m_141b50490 {
 namespace BSJobs {
-class JobListLocal
-{
-public:
-    char pad00[0xc4];
-    unsigned int UsedThreads;   // 0xC4
-    char padC8[0x4];
-    unsigned char OverallPriority;   // 0xCC
-};
-
-class JobList
-{
-public:
-    void SetConcurrencyParameters(unsigned char aPriority, unsigned int aNumThreads);
-
-    JobListLocal* pJob;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141b50490
 void JobList::SetConcurrencyParameters(unsigned char aPriority, unsigned int aNumThreads)
 {
@@ -247,33 +232,15 @@ void JobList::SetConcurrencyParameters(unsigned char aPriority, unsigned int aNu
     state->UsedThreads = aNumThreads < 0x20 ? aNumThreads : 0x20;
 }
 }
-}   // namespace f4m_141b50490
 
 // @f4 0x141b504c0
-namespace f4m_141b504c0 {
 namespace BSJobs {
-class JobListLocal
-{
-public:
-    char pad00[0xc4];
-    unsigned int UsedThreads;   // 0xC4
-};
-
-class JobList
-{
-public:
-    bool GetSingleThreaded() const;
-
-    JobListLocal* pJob;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141b504c0
 bool JobList::GetSingleThreaded() const
 {
     return pJob->UsedThreads == 0;
 }
 }
-}   // namespace f4m_141b504c0
 
 // @f4 0x141b504e0
 namespace f4m_141b504e0 {
@@ -356,24 +323,7 @@ void FUN_141b50520(void** apThis)
 }   // namespace f4m_141b50520
 
 // @f4 0x141b50540
-namespace f4m_141b50540 {
 namespace BSJobs {
-class JobListLocal;
-
-class JobList
-{
-public:
-    bool TryWait();
-
-    JobListLocal* pJob;   // 0x0
-};
-
-class JobListLocal
-{
-public:
-    bool TryWait();
-};
-
 // src: PC_PDB_2019 0x141b50540
 bool JobList::TryWait()
 {
@@ -384,7 +334,6 @@ bool JobList::TryWait()
     return true;
 }
 }
-}   // namespace f4m_141b50540
 
 // @f4 0x141b50560
 namespace f4m_141b50560 {
@@ -398,23 +347,7 @@ void FUN_141b50560(void** apThis)
 }   // namespace f4m_141b50560
 
 // @f4 0x141b50580
-namespace f4m_141b50580 {
 namespace BSJobs {
-class JobListLocal
-{
-public:
-    char pad00[0xc8];
-    unsigned int Flags;   // 0xC8
-};
-
-class JobList
-{
-public:
-    bool IsSubmitted() const;
-
-    JobListLocal* pJob;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141b50580
 bool JobList::IsSubmitted() const
 {
@@ -424,7 +357,6 @@ bool JobList::IsSubmitted() const
     return (uint8_t)~flags & 1;
 }
 }
-}   // namespace f4m_141b50580
 
 // @f4 0x141b505a0
 namespace f4m_141b505a0 {
@@ -535,21 +467,13 @@ void JobSystem::FUN_141b50690(uint32_t a_arg, uint32_t a_threadCount)
 }   // namespace f4m_141b50690
 
 // @f4 0x141b50710
-namespace f4m_141b50710 {
 namespace BSJobs {
-class JobThread
-{
-public:
-    static void ShutDown();
-};
-
 // src: PC_PDB_2019 0x141b50710
 void ShutdownSystem()
 {
     JobThread::ShutDown();
 }
 }
-}   // namespace f4m_141b50710
 
 // @f4 0x141b50720
 namespace f4m_141b50720 {

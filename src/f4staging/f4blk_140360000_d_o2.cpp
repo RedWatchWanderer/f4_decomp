@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BGSCombinedCellGeometryDB_CDXInfoKey.h"
 
 // @f4 0x14036d0e0
 namespace f4m_14036d0e0 {
@@ -894,24 +895,13 @@ void* FUN_14036d340(UnkObject* self) {
 }   // namespace f4m_14036d340
 
 // @f4 0x14036d350
-namespace f4m_14036d350 {
 namespace BGSCombinedCellGeometryDB {
-class CDXInfoKey
-{
-public:
-    unsigned int QFile() const;
-
-    char pad00[0x8];
-    unsigned __int64 LowBits;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14036d350
 unsigned int CDXInfoKey::QFile() const
 {
     return LowBits;
 }
 }
-}   // namespace f4m_14036d350
 
 // @f4 0x14036d360
 namespace f4m_14036d360 {

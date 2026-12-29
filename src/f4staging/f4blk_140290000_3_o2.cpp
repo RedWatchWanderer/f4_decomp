@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint2.h"
+#include "TESRegionNoiseFunction.h"
+#include "TESRegionPoint.h"
 
 // @f4 0x1402930b0
 namespace f4m_1402930b0 {
@@ -291,27 +294,6 @@ void FUN_140293800_Object::FUN_140293800(const FUN_140293800_Point* point, bool 
 }   // namespace f4m_140293800
 
 // @f4 0x140293830
-namespace f4m_140293830 {
-class NiPoint2
-{
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-};
-
-class TESRegionPoint
-{
-public:
-    NiPoint2 Point;   // 0x0
-};
-
-class TESRegionNoiseFunction
-{
-public:
-    float GetValue(float afVal1, float afVal2, bool abInterp, bool abSmooth);
-    float GetValue(TESRegionPoint* apCheck, bool abInterp, bool abSmooth);
-};
-
 // src: PC_PDB_2019 0x140293830
 float TESRegionNoiseFunction::GetValue(TESRegionPoint* apCheck, bool abInterp, bool abSmooth)
 {
@@ -319,7 +301,6 @@ float TESRegionNoiseFunction::GetValue(TESRegionPoint* apCheck, bool abInterp, b
         return 0.0f;
     return GetValue(apCheck->Point.x, apCheck->Point.y, (unsigned char)abInterp, abSmooth);
 }
-}   // namespace f4m_140293830
 
 // @f4 0x140293870
 namespace f4m_140293870 {

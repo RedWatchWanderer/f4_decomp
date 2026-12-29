@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "Script.h"
+#include "Sky.h"
 
 // @f4 0x140501010
 namespace f4m_140501010 {
@@ -629,31 +631,14 @@ bool Cmd_SetWeather_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 }   // namespace f4m_1405013e0
 
 // @f4 0x1405014a0
-namespace f4m_1405014a0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Sky
-{
-public:
-    void ReleaseWeatherOverride();
-    static Sky* GetInstance();
-};
-
-class Script
-{
-public:
-    static bool ReleaseWeatherOverride(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1405014a0
-bool Script::ReleaseWeatherOverride(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ReleaseWeatherOverride(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     Sky::GetInstance()->ReleaseWeatherOverride();
     return true;
 }
-}   // namespace f4m_1405014a0
 
 // @f4 0x1405014c0
 namespace f4m_1405014c0 {
@@ -670,23 +655,13 @@ uintptr_t FUN_1405014c0(void*, void*, const void* input, void*, void*, void*, vo
 }   // namespace f4m_1405014c0
 
 // @f4 0x140501500
-namespace f4m_140501500 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool TrapUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140501500
-bool Script::TrapUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::TrapUpdateFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140501500
 
 // @f4 0x140501510
 namespace f4m_140501510 {

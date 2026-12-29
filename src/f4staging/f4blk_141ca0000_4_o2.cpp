@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "IOManager.h"
+#include "IOTask.h"
 
 // @f4 0x141ca40a0
 namespace f4m_141ca40a0 {
@@ -68,23 +70,11 @@ extern "C" void FUN_141ca4100(Cls_141ca4100* self)
 }   // namespace f4m_141ca4100
 
 // @f4 0x141ca4150
-namespace f4m_141ca4150 {
-class IOManager
-{
-public:
-    virtual ~IOManager();
-    unsigned int GetThreadID() const;
-
-    char pad08[0x1418];
-    unsigned int iIOManagerThreadID;   // 0x1420
-};
-
 // src: PC_PDB_2019 0x141ca4150
 unsigned int IOManager::GetThreadID() const
 {
     return iIOManagerThreadID;
 }
-}   // namespace f4m_141ca4150
 
 // @f4 0x141ca4160
 namespace f4m_141ca4160 {
@@ -875,18 +865,10 @@ void FUN_141ca44b0(PendingRegistry* registry, PendingEntry* entry)
 }   // namespace f4m_141ca44b0
 
 // @f4 0x141ca45c0
-namespace f4m_141ca45c0 {
-class IOManager
-{
-public:
-    void SetThreadAffinityEnabled(bool aEnabled);
-};
-
 // src: PC_PDB_2019 0x141ca45c0
 void IOManager::SetThreadAffinityEnabled(bool aEnabled)
 {
 }
-}   // namespace f4m_141ca45c0
 
 // @f4 0x141ca45d0
 namespace f4m_141ca45d0 {
@@ -1792,14 +1774,6 @@ void FUN_141ca4c30(Obj* self) { self->m_vt = &DAT_142e2e368; _InterlockedDecreme
 }   // namespace f4m_141ca4c30
 
 // @f4 0x141ca4c50
-namespace f4m_141ca4c50 {
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual bool GetDescription(char* apDescription, unsigned int aiSize) const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141ca4c50
 bool IOTask::GetDescription(char* apDescription, unsigned int aiSize) const
 {
@@ -1807,98 +1781,41 @@ bool IOTask::GetDescription(char* apDescription, unsigned int aiSize) const
     strncpy_s(apDescription, (size_t)aiSize + 1, "Unnamed", (size_t)aiSize);
     return false;
 }
-}   // namespace f4m_141ca4c50
 
 // @f4 0x141ca4c80
-namespace f4m_141ca4c80 {
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual void Run();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141ca4c80
 void IOTask::Run()
 {
 }
-}   // namespace f4m_141ca4c80
 
 // @f4 0x141ca4c90
-namespace f4m_141ca4c90 {
-enum BS_TASK_STATE : int;
-
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual void Cancel(BS_TASK_STATE, void*);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141ca4c90
 void IOTask::Cancel(BS_TASK_STATE, void*)
 {
 }
-}   // namespace f4m_141ca4c90
 
 // @f4 0x141ca4ca0
-namespace f4m_141ca4ca0 {
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual bool Process();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ca4ca0
 bool IOTask::Process()
 {
     return false;
 }
-}   // namespace f4m_141ca4ca0
 
 // @f4 0x141ca4cb0
-namespace f4m_141ca4cb0 {
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual void PostProcess();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141ca4cb0
 void IOTask::PostProcess()
 {
 }
-}   // namespace f4m_141ca4cb0
 
 // @f4 0x141ca4cc0
-namespace f4m_141ca4cc0 {
 class IOManager;
-class IOTask;
-enum IO_TASK_PRIORITY : int;
-
 extern IOManager* DAT_145fff088;   // pIOManager
-
-class IOManager
-{
-public:
-    bool RequeueTask(IOTask* apTask, IO_TASK_PRIORITY aeNewPriority);
-};
-
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);   // slot 7 in the game
-};
 
 // src: PC_PDB_2019 0x141ca4cc0
 void IOTask::Requeue(IO_TASK_PRIORITY aeNewPriority)
 {
     DAT_145fff088->RequeueTask(this, aeNewPriority);
 }
-}   // namespace f4m_141ca4cc0
 
 // @f4 0x141ca4ce0
 namespace f4m_141ca4ce0 {

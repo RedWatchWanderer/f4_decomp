@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 #include <string.h>
+#include "BSMeshLODTriShape.h"
+#include "BSTriShape.h"
+#include "BSUtilityShader.h"
 
 // @f4 0x1428bc260
 namespace f4m_1428bc260 {
@@ -431,20 +434,11 @@ void FUN_1428bc8d0(const void* shader, unsigned flags, char* name, unsigned capa
 }   // namespace f4m_1428bc8d0
 
 // @f4 0x1428bcba0
-namespace f4m_1428bcba0 {
-class BSUtilityShader
-{
-public:
-    virtual ~BSUtilityShader();
-    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1428bcba0
 unsigned int BSUtilityShader::GetBonesVertexConstant() const
 {
     return 10u;
 }
-}   // namespace f4m_1428bcba0
 
 // @f4 0x1428bcbb0
 namespace f4m_1428bcbb0 {
@@ -586,52 +580,18 @@ void FUN_1428bcf60(Object_1428bcf60* object, Source_1428bcf60* source)
 }   // namespace f4m_1428bcf60
 
 // @f4 0x1428bcfb0
-namespace f4m_1428bcfb0 {
-class NiStream;
-
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSMeshLODTriShape : public BSTriShape
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1428bcfb0
 void BSMeshLODTriShape::LinkObject(NiStream& kStream)
 {
     BSTriShape::LinkObject(kStream);
 }
-}   // namespace f4m_1428bcfb0
 
 // @f4 0x1428bcfc0
-namespace f4m_1428bcfc0 {
-class NiStream;
-
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSMeshLODTriShape : public BSTriShape
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1428bcfc0
 bool BSMeshLODTriShape::RegisterStreamables(NiStream& kStream)
 {
     return BSTriShape::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428bcfc0
 
 // @f4 0x1428bcfd0
 namespace f4m_1428bcfd0 {

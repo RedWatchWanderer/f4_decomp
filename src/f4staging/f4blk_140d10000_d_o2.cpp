@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "BGSMoviePlayer.h"
+#include "BSGraphics_Renderer.h"
+#include "Calendar.h"
 
 // @f4 0x140d1d010
 namespace f4m_140d1d010 {
@@ -200,15 +203,7 @@ void FUN_140d1d470(void** apThis)
 }   // namespace f4m_140d1d470
 
 // @f4 0x140d1d4a0
-namespace f4m_140d1d4a0 {
 extern unsigned int DAT_14378a888;   // the value of the setting uMovieFadeGameAudioMS
-
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual void MuteAudio();   // slot 1 in the game
-};
 
 namespace TESAudio {
 void PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS);
@@ -219,18 +214,9 @@ void BGSMoviePlayer::MuteAudio()
 {
     TESAudio::PauseUnpauseAllAudio(true, DAT_14378a888);
 }
-}   // namespace f4m_140d1d4a0
 
 // @f4 0x140d1d4c0
-namespace f4m_140d1d4c0 {
 extern unsigned int DAT_14378a888;   // the value of the setting uMovieFadeGameAudioMS
-
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual void UnmuteAudio();   // slot 2 in the game
-};
 
 namespace TESAudio {
 void PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS);
@@ -241,7 +227,6 @@ void BGSMoviePlayer::UnmuteAudio()
 {
     TESAudio::PauseUnpauseAllAudio(false, DAT_14378a888);
 }
-}   // namespace f4m_140d1d4c0
 
 // @f4 0x140d1d4e0
 namespace f4m_140d1d4e0 {
@@ -288,64 +273,30 @@ void FUN_140d1d520()
 }   // namespace f4m_140d1d520
 
 // @f4 0x140d1d560
-namespace f4m_140d1d560 {
 namespace BSGraphics {
 class Renderer;
 }
 
 extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
-
-namespace BSGraphics {
-class Renderer
-{
-public:
-    void Lock();
-};
-}
-
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual void LockRenderer();   // slot 7 in the game
-};
 
 // src: PC_PDB_2019 0x140d1d560
 void BGSMoviePlayer::LockRenderer()
 {
     DAT_1461e0900.Lock();
 }
-}   // namespace f4m_140d1d560
 
 // @f4 0x140d1d580
-namespace f4m_140d1d580 {
 namespace BSGraphics {
 class Renderer;
 }
 
 extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
 
-namespace BSGraphics {
-class Renderer
-{
-public:
-    void Unlock();
-};
-}
-
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual void UnlockRenderer();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x140d1d580
 void BGSMoviePlayer::UnlockRenderer()
 {
     DAT_1461e0900.Unlock();
 }
-}   // namespace f4m_140d1d580
 
 // @f4 0x140d1d5a0
 namespace f4m_140d1d5a0 {
@@ -372,22 +323,13 @@ int FUN_140d1d5b0(void)
 }   // namespace f4m_140d1d5b0
 
 // @f4 0x140d1d5c0
-namespace f4m_140d1d5c0 {
 extern bool DAT_146541f90;   // BSGraphics::gState.bInsideFrame
-
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual bool IsRendererInsideFrame();   // slot 11 in the game
-};
 
 // src: PC_PDB_2019 0x140d1d5c0
 bool BGSMoviePlayer::IsRendererInsideFrame()
 {
     return DAT_146541f90;
 }
-}   // namespace f4m_140d1d5c0
 
 // @f4 0x140d1d5d0
 namespace f4m_140d1d5d0 {
@@ -490,34 +432,16 @@ void* DeleteBGSMoviePlayer(void* object, uint32_t flags) {
 }   // namespace f4m_140d1d630
 
 // @f4 0x140d1d6a0
-namespace f4m_140d1d6a0 {
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual void ResumeAudioThread();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x140d1d6a0
 void BGSMoviePlayer::ResumeAudioThread()
 {
 }
-}   // namespace f4m_140d1d6a0
 
 // @f4 0x140d1d6b0
-namespace f4m_140d1d6b0 {
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual void SuspendAudioThread();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140d1d6b0
 void BGSMoviePlayer::SuspendAudioThread()
 {
 }
-}   // namespace f4m_140d1d6b0
 
 // @f4 0x140d1d6c0
 namespace f4m_140d1d6c0 {
@@ -891,22 +815,11 @@ float FUN_140d1dba0(Owner* self)
 }   // namespace f4m_140d1dba0
 
 // @f4 0x140d1dbd0
-namespace f4m_140d1dbd0 {
-class Calendar
-{
-public:
-    unsigned int GetMidnightsPassed() const;
-
-    char pad00[0x38];
-    unsigned int iMidnightsPassed;   // 0x38
-};
-
 // src: PC_PDB_2019 0x140d1dbd0
 unsigned int Calendar::GetMidnightsPassed() const
 {
     return iMidnightsPassed;
 }
-}   // namespace f4m_140d1dbd0
 
 // @f4 0x140d1dbe0
 namespace f4m_140d1dbe0 {
@@ -1046,19 +959,11 @@ void FUN_140d1deb0(__int64 target, float value)
 }   // namespace f4m_140d1deb0
 
 // @f4 0x140d1df80
-namespace f4m_140d1df80 {
-class Calendar
-{
-public:
-    static float GetHourFromDaysPassed(float afDaysPassed);
-};
-
 // src: PC_PDB_2019 0x140d1df80
 float Calendar::GetHourFromDaysPassed(float afDaysPassed)
 {
     return fmodf(afDaysPassed, 1.0f) * 24.0f;
 }
-}   // namespace f4m_140d1df80
 
 // @f4 0x140d1dfb0
 namespace f4m_140d1dfb0 {

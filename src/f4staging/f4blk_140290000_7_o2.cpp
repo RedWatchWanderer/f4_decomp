@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <float.h>
+#include "TESRegionPointList.h"
 
 // @f4 0x140297000
 namespace f4m_140297000 {
@@ -80,40 +81,18 @@ void BufferOwner::FUN_140297040()
 }   // namespace f4m_140297040
 
 // @f4 0x1402972c0
-namespace f4m_1402972c0 {
-class TESRegionPointList
-{
-public:
-    unsigned int GetDistanceInsideAtMax() const;
-
-    char pad00[0x2c];
-    unsigned int iDistanceInsideAtMax;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x1402972c0
 unsigned int TESRegionPointList::GetDistanceInsideAtMax() const
 {
     return iDistanceInsideAtMax;
 }
-}   // namespace f4m_1402972c0
 
 // @f4 0x1402972d0
-namespace f4m_1402972d0 {
-class TESRegionPointList
-{
-public:
-    void SetDistanceInsideAtMax(unsigned int aiDistance);
-
-    char pad00[0x2c];
-    unsigned int iDistanceInsideAtMax;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x1402972d0
 void TESRegionPointList::SetDistanceInsideAtMax(unsigned int aiDistance)
 {
     iDistanceInsideAtMax = aiDistance;
 }
-}   // namespace f4m_1402972d0
 
 // @f4 0x140297670
 namespace f4m_140297670 {

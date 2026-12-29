@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hknpRagdollData.h"
 
 // @f4 0x1418ba0c0
 namespace f4m_1418ba0c0 {
@@ -1103,23 +1104,13 @@ void* FUN_1418baa00()
 }   // namespace f4m_1418baa00
 
 // @f4 0x1418baa30
-namespace f4m_1418baa30 {
-class hkClass;
-
 extern const hkClass DAT_145b07570;   // hknpRagdollDataClass
-
-class hknpRagdollData
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1418baa30
 const hkClass& hknpRagdollData::staticClass()
 {
     return DAT_145b07570;
 }
-}   // namespace f4m_1418baa30
 
 // @f4 0x1418baa40
 namespace f4m_1418baa40 {

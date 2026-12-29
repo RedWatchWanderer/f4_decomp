@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "OldScreenEffectControl.h"
 
 // @f4 0x1401ed020
 namespace f4m_1401ed020 {
@@ -317,22 +318,11 @@ Obj* FUN_1401ed410(Obj* self) { return (Obj*)((char*)self + 0xc8); }
 }   // namespace f4m_1401ed410
 
 // @f4 0x1401ed420
-namespace f4m_1401ed420 {
-class OldScreenEffectControl
-{
-public:
-    const float QBrightness();
-
-    char pad00[0xc];
-    float fBrightness;   // 0xC
-};
-
 // src: PC_PDB_2019 0x1401ed420
 const float OldScreenEffectControl::QBrightness()
 {
     return fBrightness;
 }
-}   // namespace f4m_1401ed420
 
 // @f4 0x1401ed430
 namespace f4m_1401ed430 {
@@ -356,22 +346,11 @@ void* Cls1401ed430::FUN_1401ed430()
 }   // namespace f4m_1401ed430
 
 // @f4 0x1401ed450
-namespace f4m_1401ed450 {
-class OldScreenEffectControl
-{
-public:
-    const float QBurstAmount();
-
-    char pad00[0x8];
-    float fBurstAmount;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1401ed450
 const float OldScreenEffectControl::QBurstAmount()
 {
     return fBurstAmount;
 }
-}   // namespace f4m_1401ed450
 
 // @f4 0x1401ed460
 namespace f4m_1401ed460 {

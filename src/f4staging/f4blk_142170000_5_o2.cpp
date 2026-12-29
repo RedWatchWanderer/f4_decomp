@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Instances_fl_XMLList.h"
 
 // @f4 0x142175070
 namespace f4m_142175070 {
@@ -1011,19 +1012,11 @@ void FUN_1421758f0(int64_t *argument1,uint64_t argument2)
 }   // namespace f4m_1421758f0
 
 // @f4 0x142175910
-namespace f4m_142175910 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class XMLList
-{
-public:
-    void AS3hasSimpleContent(bool& result);
-    void AS3hasComplexContent(bool& result);
-};
-
 // src: PC_PDB_2019 0x142175910
 void XMLList::AS3hasComplexContent(bool& result)
 {
@@ -1035,7 +1028,6 @@ void XMLList::AS3hasComplexContent(bool& result)
 }
 }
 }
-}   // namespace f4m_142175910
 
 // @f4 0x142175b20
 namespace f4m_142175b20 {

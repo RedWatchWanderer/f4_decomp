@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSPathingLOSMap.h"
 
 // @f4 0x14251f0f0
 namespace f4m_14251f0f0 {
@@ -1011,18 +1012,6 @@ bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned meshID, unsigned& offset) {
 }   // namespace f4m_14251fe70
 
 // @f4 0x14251ff00
-namespace f4m_14251ff00 {
-class BSPathingLOSMap
-{
-public:
-    void ClearUnseenTriangles();
-
-    char pad00[0x30];
-    char* pTriangleScores;   // 0x30
-    char pad38[0x18];
-    unsigned int iTotalTriangleCount;   // 0x50
-};
-
 // src: PC_PDB_2019 0x14251ff00
 void BSPathingLOSMap::ClearUnseenTriangles()
 {
@@ -1032,4 +1021,4 @@ void BSPathingLOSMap::ClearUnseenTriangles()
         }
     }
 }
-}   // namespace f4m_14251ff00
+

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140650000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatFormulas.h"
 
 
 // @f4 0x14065f010
@@ -585,14 +586,7 @@ float FUN_14065ff70(float scale, float factor, float bonus, bool firstFlag, bool
 }   // namespace f4m_14065ff70
 
 // @f4 0x14065fff0
-namespace f4m_14065fff0 {
 extern float DAT_1437286b8;   // the value of the setting fCombatDistance
-
-class CombatFormulas
-{
-public:
-    static float CalcWeaponReach(float afReachMultiplier);
-};
 
 // src: PC_PDB_2019 0x14065fff0
 float CombatFormulas::CalcWeaponReach(float afReachMultiplier)
@@ -600,4 +594,4 @@ float CombatFormulas::CalcWeaponReach(float afReachMultiplier)
     float factor = DAT_1437286b8;
     return afReachMultiplier * factor;
 }
-}   // namespace f4m_14065fff0
+

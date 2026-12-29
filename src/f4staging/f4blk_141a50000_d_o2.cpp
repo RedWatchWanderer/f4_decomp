@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <math.h>
+#include "hkbInternal_hks_GarbageCollector.h"
 
 // @f4 0x141a5d000
 namespace f4m_141a5d000 {
@@ -93,18 +94,8 @@ void FUN_141a5d060(int64_t argument1,int64_t argument2)
 }   // namespace f4m_141a5d060
 
 // @f4 0x141a5d080
-namespace f4m_141a5d080 {
 namespace hkbInternal {
 namespace hks {
-class GarbageCollector
-{
-public:
-    void stop();
-
-    char pad00[0x118];
-    bool m_stopped;   // 0x118
-};
-
 // src: PC_PDB_2019 0x141a5d080
 void GarbageCollector::stop()
 {
@@ -112,7 +103,6 @@ void GarbageCollector::stop()
 }
 }
 }
-}   // namespace f4m_141a5d080
 
 // @f4 0x141a5d090
 namespace f4m_141a5d090 {

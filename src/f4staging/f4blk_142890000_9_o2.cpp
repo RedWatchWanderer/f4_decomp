@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "ImageSpaceEffectBlur.h"
+#include "ImageSpaceShaderParam.h"
 
 // @f4 0x142899170
 namespace f4m_142899170 {
@@ -267,101 +269,40 @@ void* FUN_142899540(void* apArg1, int apArg2)
 }   // namespace f4m_142899540
 
 // @f4 0x1428995b0
-namespace f4m_1428995b0 {
-class ImageSpaceEffectBlur
-{
-public:
-    virtual ~ImageSpaceEffectBlur();
-    virtual void SetBrightPass(bool abBrightPass);   // slot 13 in the game
-
-    char pad08[0xac];
-    bool bBrightPass;   // 0xB4
-};
-
 // src: PC_PDB_2019 0x1428995b0
 void ImageSpaceEffectBlur::SetBrightPass(bool abBrightPass)
 {
     bBrightPass = abBrightPass;
 }
-}   // namespace f4m_1428995b0
 
 // @f4 0x1428995c0
-namespace f4m_1428995c0 {
-class ImageSpaceEffectBlur
-{
-public:
-    virtual ~ImageSpaceEffectBlur();
-    virtual void SetComputeShader(bool abComputeShader);   // slot 15 in the game
-
-    char pad08[0xae];
-    bool bComputeShader;   // 0xB6
-};
-
 // src: PC_PDB_2019 0x1428995c0
 void ImageSpaceEffectBlur::SetComputeShader(bool abComputeShader)
 {
     bComputeShader = abComputeShader;
 }
-}   // namespace f4m_1428995c0
 
 // @f4 0x1428995d0
-namespace f4m_1428995d0 {
-class ImageSpaceShaderParam
-{
-public:
-    virtual ~ImageSpaceShaderParam();
-    void SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY);
-
-    char pad08[0x78];
-    unsigned int uiDispatchX;   // 0x80
-    unsigned int uiDispatchY;   // 0x84
-};
-
 // src: PC_PDB_2019 0x1428995d0
 void ImageSpaceShaderParam::SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY)
 {
     uiDispatchX = auiDispatchX;
     uiDispatchY = auiDispatchY;
 }
-}   // namespace f4m_1428995d0
 
 // @f4 0x1428995e0
-namespace f4m_1428995e0 {
-class ImageSpaceEffectBlur
-{
-public:
-    virtual ~ImageSpaceEffectBlur();
-    virtual void SetHDRPass(bool abHDRPass);   // slot 14 in the game
-
-    char pad08[0xad];
-    bool bHDRPass;   // 0xB5
-};
-
 // src: PC_PDB_2019 0x1428995e0
 void ImageSpaceEffectBlur::SetHDRPass(bool abHDRPass)
 {
     bHDRPass = abHDRPass;
 }
-}   // namespace f4m_1428995e0
 
 // @f4 0x1428995f0
-namespace f4m_1428995f0 {
-class ImageSpaceEffectBlur
-{
-public:
-    virtual ~ImageSpaceEffectBlur();
-    virtual void SetRadius(int aiRadius);   // slot 12 in the game
-
-    char pad08[0xa8];
-    int iRadius;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x1428995f0
 void ImageSpaceEffectBlur::SetRadius(int aiRadius)
 {
     iRadius = aiRadius;
 }
-}   // namespace f4m_1428995f0
 
 // @f4 0x1428996a0
 namespace f4m_1428996a0 {

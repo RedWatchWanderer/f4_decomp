@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BGSZoneTargetListener.h"
 
 // @f4 0x140630040
 namespace f4m_140630040 {
@@ -940,24 +941,11 @@ TargetEntry* ZoneEntry::QTargetEntryList()
 }   // namespace f4m_140630910
 
 // @f4 0x140630920
-namespace f4m_140630920 {
-class ZoneEntry;
-
-class BGSZoneTargetListener
-{
-public:
-    virtual ~BGSZoneTargetListener();
-    ZoneEntry* QZoneEntryList();
-
-    ZoneEntry* pZones;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140630920
 ZoneEntry* BGSZoneTargetListener::QZoneEntryList()
 {
     return pZones;
 }
-}   // namespace f4m_140630920
 
 // @f4 0x140630930
 namespace f4m_140630930 {

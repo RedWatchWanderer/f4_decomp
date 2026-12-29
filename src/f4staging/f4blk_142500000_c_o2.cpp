@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "IMovementQueryPathFollowing.h"
 
 // @f4 0x14250c060
 namespace f4m_14250c060 {
@@ -171,19 +172,10 @@ bool FUN_14250c220(Stream_14250c220* stream, uint32_t* point)
 }   // namespace f4m_14250c220
 
 // @f4 0x14250c260
-namespace f4m_14250c260 {
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual void RecalculateNextActionNode(float aParameter);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x14250c260
 void IMovementQueryPathFollowing::RecalculateNextActionNode(float aParameter)
 {
 }
-}   // namespace f4m_14250c260
 
 // @f4 0x14250c270
 namespace f4m_14250c270 {

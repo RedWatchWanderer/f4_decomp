@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "Actor.h"
 #include <emmintrin.h>
+#include "BGSPrimitive.h"
 
 // @f4 0x1401bd020
 namespace f4m_1401bd020 {
@@ -415,23 +416,13 @@ const NiRTTI* BSPortal::GetRTTI() const
 }   // namespace f4m_1401bd430
 
 // @f4 0x1401bd440
-namespace f4m_1401bd440 {
-class BSMultiBoundShape;
 class NiPoint3;
-
-class BGSPrimitive
-{
-public:
-    virtual ~BGSPrimitive();
-    virtual BSMultiBoundShape* MakeMultiBoundShape(const NiPoint3&) const;   // slot 4 in the game
-};
 
 // src: PC_PDB_2019 0x1401bd440
 BSMultiBoundShape* BGSPrimitive::MakeMultiBoundShape(const NiPoint3&) const
 {
     return NULL;
 }
-}   // namespace f4m_1401bd440
 
 // @f4 0x1401bd450
 namespace f4m_1401bd450 {

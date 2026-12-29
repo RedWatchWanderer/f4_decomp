@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BGSMaterialType.h"
 
 // @f4 0x1404b4050
 namespace f4m_1404b4050 {
@@ -340,23 +341,11 @@ void FUN_1404b4310()
 }   // namespace f4m_1404b4310
 
 // @f4 0x1404b4320
-namespace f4m_1404b4320 {
-class BGSMaterialType
-{
-public:
-    virtual ~BGSMaterialType();
-    bool QIsStairs() const;
-
-    char pad08[0x74];
-    unsigned int uiFlags;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x1404b4320
 bool BGSMaterialType::QIsStairs() const
 {
     return uiFlags & 0x1u;
 }
-}   // namespace f4m_1404b4320
 
 // @f4 0x1404b4330
 namespace f4m_1404b4330 {

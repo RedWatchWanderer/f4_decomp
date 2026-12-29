@@ -6,6 +6,8 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Interface3D_Renderer.h"
+#include "Inventory3DManager.h"
 
 // @f4 0x141295090
 namespace f4m_141295090 {
@@ -519,24 +521,13 @@ void FUN_141295780()
 }   // namespace f4m_141295780
 
 // @f4 0x141295790
-namespace f4m_141295790 {
 namespace Interface3D {
-class Renderer
-{
-public:
-    void Offscreen_Enable3D(bool aFlag);
-
-    char pad00[0x4d];
-    bool _Offscreen3DEnabled;   // 0x4D
-};
-
 // src: PC_PDB_2019 0x141295790
 void Renderer::Offscreen_Enable3D(bool aFlag)
 {
     _Offscreen3DEnabled = aFlag;
 }
 }
-}   // namespace f4m_141295790
 
 // @f4 0x1412957a0
 namespace f4m_1412957a0 {
@@ -555,25 +546,11 @@ void FUN_1412957b0()
 }   // namespace f4m_1412957b0
 
 // @f4 0x1412957c0
-namespace f4m_1412957c0 {
-class TESObjectREFR;
-
-class Inventory3DManager
-{
-public:
-    virtual ~Inventory3DManager();
-    bool QActive() const;
-
-    char pad08[0xa8];
-    TESObjectREFR* pTempRef;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x1412957c0
 bool Inventory3DManager::QActive() const
 {
     return pTempRef != NULL;
 }
-}   // namespace f4m_1412957c0
 
 // @f4 0x1412957d0
 namespace f4m_1412957d0 {

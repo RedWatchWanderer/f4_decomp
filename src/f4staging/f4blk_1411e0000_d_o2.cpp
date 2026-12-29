@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "CombatPathingRequest.h"
 
 // @f4 0x1411ed0b0
 namespace f4m_1411ed0b0 {
@@ -402,22 +403,11 @@ void FUN_1411ed740(Object* apArg1)
 }   // namespace f4m_1411ed740
 
 // @f4 0x1411eda30
-namespace f4m_1411eda30 {
-class CombatNavmeshSearch;
-
-class CombatPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-    virtual bool SetupSearch(CombatNavmeshSearch*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1411eda30
 bool CombatPathingRequest::SetupSearch(CombatNavmeshSearch*)
 {
     return true;
 }
-}   // namespace f4m_1411eda30
 
 // @f4 0x1411eda40
 namespace f4m_1411eda40 {
@@ -511,21 +501,10 @@ void FUN_1411eda60(Owner_1411eda60* owner, Source_1411eda60** source)
 }   // namespace f4m_1411eda60
 
 // @f4 0x1411edad0
-namespace f4m_1411edad0 {
-class CombatNavmeshSearch;
-
-class CombatPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-    virtual void FinishedSearch(CombatNavmeshSearch* apSearch);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1411edad0
 void CombatPathingRequest::FinishedSearch(CombatNavmeshSearch* apSearch)
 {
 }
-}   // namespace f4m_1411edad0
 
 // @f4 0x1411edae0
 namespace f4m_1411edae0 {
@@ -716,20 +695,11 @@ void FUN_1411edc80(uint8_t* self, uint8_t* a1)
 }   // namespace f4m_1411edc80
 
 // @f4 0x1411edd20
-namespace f4m_1411edd20 {
-class CombatPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-    virtual unsigned int GetBuilderType() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1411edd20
 unsigned int CombatPathingRequest::GetBuilderType() const
 {
     return 0;
 }
-}   // namespace f4m_1411edd20
 
 // @f4 0x1411edd30
 namespace f4m_1411edd30 {

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESObjectACTI.h"
 
 // @f4 0x1403291d0
 namespace f4m_1403291d0 {
@@ -152,25 +153,11 @@ void FUN_140329300(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_140329300
 
 // @f4 0x140329390
-namespace f4m_140329390 {
-class TESWaterForm;
-
-class TESObjectACTI
-{
-public:
-    virtual ~TESObjectACTI();
-    virtual bool IsWater() const;   // slot 49 in the game
-
-    char pad08[0x130];
-    TESWaterForm* pWaterForm;   // 0x138
-};
-
 // src: PC_PDB_2019 0x140329390
 bool TESObjectACTI::IsWater() const
 {
     return pWaterForm != NULL;
 }
-}   // namespace f4m_140329390
 
 // @f4 0x1403293b0
 namespace f4m_1403293b0 {

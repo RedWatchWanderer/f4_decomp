@@ -5,6 +5,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSInputEventUser.h"
+#include "HeldStateHandler.h"
+#include "PlayerInputHandler.h"
 
 // @f4 0x140f4c040
 namespace f4m_140f4c040 {
@@ -293,60 +296,25 @@ void FUN_140f4c590_Object::FUN_140f4c590(bool on)
 }   // namespace f4m_140f4c590
 
 // @f4 0x140f4c5a0
-namespace f4m_140f4c5a0 {
-class HeldStateHandler
-{
-public:
-    virtual ~HeldStateHandler();
-    virtual void SetHeldStateActive(bool abFlag);   // slot 11 in the game
-
-    char pad08[0x18];
-    bool bHeldStateActive;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140f4c5a0
 void HeldStateHandler::SetHeldStateActive(bool abFlag)
 {
     bHeldStateActive = abFlag;
 }
-}   // namespace f4m_140f4c5a0
 
 // @f4 0x140f4c5b0
-namespace f4m_140f4c5b0 {
-class PlayerInputHandler
-{
-public:
-    virtual ~PlayerInputHandler();
-    void SetInQuickContainer(bool aInQuickContainer);
-
-    char pad08[0x10];
-    bool InQuickContainer;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140f4c5b0
 void PlayerInputHandler::SetInQuickContainer(bool aInQuickContainer)
 {
     InQuickContainer = aInQuickContainer;
 }
-}   // namespace f4m_140f4c5b0
 
 // @f4 0x140f4c5c0
-namespace f4m_140f4c5c0 {
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    void SetInputEventHandlingEnabled(bool abEnabled);
-
-    bool InputEventHandlingEnabled;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140f4c5c0
 void BSInputEventUser::SetInputEventHandlingEnabled(bool abEnabled)
 {
     InputEventHandlingEnabled = abEnabled;
 }
-}   // namespace f4m_140f4c5c0
 
 // @f4 0x140f4c5d0
 namespace f4m_140f4c5d0 {
@@ -358,23 +326,11 @@ void FUN_140f4c5d0(void* self, void* other)
 }   // namespace f4m_140f4c5d0
 
 // @f4 0x140f4c5e0
-namespace f4m_140f4c5e0 {
-class HeldStateHandler
-{
-public:
-    virtual ~HeldStateHandler();
-    void SetTriggerForceRelease(bool abProcRelease);
-
-    char pad08[0x19];
-    bool bTriggerReleaseEvent;   // 0x21
-};
-
 // src: PC_PDB_2019 0x140f4c5e0
 void HeldStateHandler::SetTriggerForceRelease(bool abProcRelease)
 {
     bTriggerReleaseEvent = abProcRelease;
 }
-}   // namespace f4m_140f4c5e0
 
 // @f4 0x140f4c5f0
 namespace f4m_140f4c5f0 {

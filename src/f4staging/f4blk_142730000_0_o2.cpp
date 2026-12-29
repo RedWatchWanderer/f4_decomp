@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSScript_CompiledScriptLoader.h"
 
 // @f4 0x142730110
 namespace f4m_142730110 {
@@ -131,21 +132,7 @@ void FUN_142730330(SwapRecord* first, SwapRecord* second)
 }   // namespace f4m_142730330
 
 // @f4 0x142730630
-namespace f4m_142730630 {
 namespace BSScript {
-class CompiledScriptLoader
-{
-public:
-    virtual ~CompiledScriptLoader();
-protected:
-    bool VersionOlderThan(unsigned char ucTargetMajor, unsigned char ucTargetMinor);
-
-public:
-    char pad08[0x28];
-    unsigned char ucFileMajorVersion;   // 0x30
-    unsigned char ucFileMinorVersion;   // 0x31
-};
-
 // src: PC_PDB_2019 0x142730630
 bool CompiledScriptLoader::VersionOlderThan(unsigned char ucTargetMajor, unsigned char ucTargetMinor)
 {
@@ -154,7 +141,6 @@ bool CompiledScriptLoader::VersionOlderThan(unsigned char ucTargetMajor, unsigne
     return false;
 }
 }
-}   // namespace f4m_142730630
 
 // @f4 0x142730650
 namespace f4m_142730650 {

@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <cstdint>
+#include "hkMemoryTrack.h"
+#include "hkMemoryTrackStreamWriter.h"
 
 // @f4 0x1418e20d0
 namespace f4m_1418e20d0 {
@@ -1209,55 +1211,19 @@ void hkMemoryTrack::read(void* data, int numBytes)
 }   // namespace f4m_1418e2ef0
 
 // @f4 0x1418e2fb0
-namespace f4m_1418e2fb0 {
-class hkMemoryTrack
-{
-public:
-    void clear();
-};
-
-class hkMemoryTrackStreamWriter
-{
-public:
-    virtual ~hkMemoryTrackStreamWriter();
-    virtual void clear();   // slot 11 in the game
-
-    char pad08[0x8];
-    hkMemoryTrack* m_track;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1418e2fb0
 void hkMemoryTrackStreamWriter::clear()
 {
     m_track->clear();
 }
-}   // namespace f4m_1418e2fb0
 
 // @f4 0x1418e2fc0
-namespace f4m_1418e2fc0 {
-class hkMemoryTrack
-{
-public:
-    void write(const void* data, int numBytes);
-};
-
-class hkMemoryTrackStreamWriter
-{
-public:
-    virtual ~hkMemoryTrackStreamWriter();
-    virtual int write(const void* mem, int size);   // slot 5 in the game
-
-    char pad08[0x8];
-    hkMemoryTrack* m_track;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1418e2fc0
 int hkMemoryTrackStreamWriter::write(const void* mem, int size)
 {
     m_track->write(mem, size);
     return size;
 }
-}   // namespace f4m_1418e2fc0
 
 // @f4 0x1418e2fe0
 namespace f4m_1418e2fe0 {

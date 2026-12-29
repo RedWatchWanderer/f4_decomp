@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpMultithreadedSimulation.h"
 
 // @f4 0x141779030
 namespace f4m_141779030 {
@@ -43,24 +44,11 @@ void hknpMultithreadedSimulation::solve(hknpSimulationContext& simulationContext
 }   // namespace f4m_141779030
 
 // @f4 0x1417790b0
-namespace f4m_1417790b0 {
-class hknpWorld;
-
-class hknpMultithreadedSimulation
-{
-public:
-    virtual ~hknpMultithreadedSimulation();
-    virtual void checkConsistency(hknpWorld* world, int checkFlags);   // slot 3 in the game
-protected:
-    static void checkConsistencyOfCollisionCaches(hknpWorld* world, int checkFlags, bool allowNewGridsToBeInvalid);
-};
-
 // src: PC_PDB_2019 0x1417790b0
 void hknpMultithreadedSimulation::checkConsistency(hknpWorld* world, int checkFlags)
 {
     checkConsistencyOfCollisionCaches(world, checkFlags, false);
 }
-}   // namespace f4m_1417790b0
 
 // @f4 0x141779f70
 namespace f4m_141779f70 {

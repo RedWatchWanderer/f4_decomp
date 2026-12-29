@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESLevCharacter.h"
+#include "TESObjectMISC.h"
 
 // @f4 0x14031b000
 namespace f4m_14031b000 {
@@ -1045,23 +1047,10 @@ OBJECT_TYPE GetTESKeyFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_14031b670
 
 // @f4 0x14031b680
-namespace f4m_14031b680 {
-class TESFile;
-enum CHUNK_ID : int;
-
-class TESObjectMISC
-{
-public:
-    virtual ~TESObjectMISC();
-protected:
-    virtual void LoadImpl(TESFile*, CHUNK_ID);   // slot 104 in the game
-};
-
 // src: PC_PDB_2019 0x14031b680
 void TESObjectMISC::LoadImpl(TESFile*, CHUNK_ID)
 {
 }
-}   // namespace f4m_14031b680
 
 // @f4 0x14031b690
 namespace f4m_14031b690 {
@@ -1540,21 +1529,10 @@ void FUN_14031be90(void* unusedRdx, void* unusedRcx, RefCountedObject** handle)
 }   // namespace f4m_14031be90
 
 // @f4 0x14031bec0
-namespace f4m_14031bec0 {
-class TESObjectREFR;
-
-class TESLevCharacter
-{
-public:
-    virtual ~TESLevCharacter();
-    virtual void UnClone3D(TESObjectREFR*);   // slot 79 in the game
-};
-
 // src: PC_PDB_2019 0x14031bec0
 void TESLevCharacter::UnClone3D(TESObjectREFR*)
 {
 }
-}   // namespace f4m_14031bec0
 
 // @f4 0x14031bed0
 namespace f4m_14031bed0 {

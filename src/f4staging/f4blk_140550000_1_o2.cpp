@@ -9,6 +9,13 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <xutility>
+#include "Atmosphere.h"
+#include "BSFaceGenManager.h"
+#include "BSTaskThread.h"
+#include "CombatController.h"
+#include "CombatDebugManager.h"
+#include "ImageSpaceEffectScalableAmbientObscuranceCS.h"
+#include "ShadowSceneNode.h"
 
 // @f4 0x140551010
 namespace f4m_140551010 {
@@ -172,78 +179,38 @@ void FUN_1405515b0(RefObject* object)
 }   // namespace f4m_1405515b0
 
 // @f4 0x1405515f0
-namespace f4m_1405515f0 {
 class BSTaskThread;
-
 extern int DAT_14384dcd0;   // BSTaskThread::sUpdateSleepValue
-
-class BSTaskThread
-{
-public:
-    static void SetUpdateSleepValue(int aiValue);
-};
 
 // src: PC_PDB_2019 0x1405515f0
 void BSTaskThread::SetUpdateSleepValue(int aiValue)
 {
     DAT_14384dcd0 = aiValue;
 }
-}   // namespace f4m_1405515f0
 
 // @f4 0x140551600
-namespace f4m_140551600 {
 class ImageSpaceEffectScalableAmbientObscuranceCS;
-
 extern bool DAT_146723be0;   // ImageSpaceEffectScalableAmbientObscuranceCS::UseAsync
-
-class ImageSpaceEffectScalableAmbientObscuranceCS
-{
-public:
-    static void SetUseAsync(bool aUseAsync);
-};
 
 // src: PC_PDB_2019 0x140551600
 void ImageSpaceEffectScalableAmbientObscuranceCS::SetUseAsync(bool aUseAsync)
 {
     DAT_146723be0 = aUseAsync;
 }
-}   // namespace f4m_140551600
 
 // @f4 0x140551610
-namespace f4m_140551610 {
-class BSFaceGenManager
-{
-public:
-    void SetUseEmotions(bool abUseEmotions);
-
-    char pad00[0x34a4];
-    bool bEmotions;   // 0x34A4
-};
-
 // src: PC_PDB_2019 0x140551610
 void BSFaceGenManager::SetUseEmotions(bool abUseEmotions)
 {
     bEmotions = abUseEmotions;
 }
-}   // namespace f4m_140551610
 
 // @f4 0x140551620
-namespace f4m_140551620 {
-class BSFaceGenManager
-{
-public:
-    void SetUseProceduralEyeBlinking(bool abUse);
-
-    char pad00[0x34f0];
-    bool bUseProceduralEyeBlinking;   // 0x34F0
-};
-
 // src: PC_PDB_2019 0x140551620
 void BSFaceGenManager::SetUseProceduralEyeBlinking(bool abUse)
 {
     bUseProceduralEyeBlinking = abUse;
 }
-}   // namespace f4m_140551620
 
 // @f4 0x140551630
 namespace f4m_140551630 {
@@ -305,23 +272,11 @@ void FUN_140551670(Record_140551670* destination, const unsigned __int64* source
 }   // namespace f4m_140551670
 
 // @f4 0x140551680
-namespace f4m_140551680 {
-class ShadowSceneNode
-{
-public:
-    virtual ~ShadowSceneNode();
-    void SetWireframe(bool abTF);
-
-    char pad08[0x21e];
-    bool bWireframe;   // 0x226
-};
-
 // src: PC_PDB_2019 0x140551680
 void ShadowSceneNode::SetWireframe(bool abTF)
 {
     bWireframe = abTF;
 }
-}   // namespace f4m_140551680
 
 // @f4 0x140551690
 namespace f4m_140551690 {
@@ -445,16 +400,8 @@ void Variable::Swap(Variable& other) {
 }   // namespace f4m_140551700
 
 // @f4 0x140551720
-namespace f4m_140551720 {
 class CombatController;
-
 extern bool DAT_1437559f0;   // CombatController::bProcessCombat
-
-class CombatController
-{
-public:
-    static bool ToggleCombatAI();
-};
 
 // src: PC_PDB_2019 0x140551720
 bool CombatController::ToggleCombatAI()
@@ -463,23 +410,12 @@ bool CombatController::ToggleCombatAI()
     DAT_1437559f0 = result;
     return result;
 }
-}   // namespace f4m_140551720
 
 // @f4 0x140551740
-namespace f4m_140551740 {
-class TESObjectREFR;
-
-class CombatDebugManager
-{
-public:
-    void ToggleDebug(const char*, TESObjectREFR*);
-};
-
 // src: PC_PDB_2019 0x140551740
 void CombatDebugManager::ToggleDebug(const char*, TESObjectREFR*)
 {
 }
-}   // namespace f4m_140551740
 
 // @f4 0x140551750
 namespace f4m_140551750 {
@@ -512,23 +448,11 @@ void FUN_140551780(uint64_t arg1)
 }   // namespace f4m_140551780
 
 // @f4 0x1405517a0
-namespace f4m_1405517a0 {
-class Atmosphere
-{
-public:
-    virtual ~Atmosphere();
-    void UpdateFogDistance(bool abUpdateFogDistance);
-
-    char pad08[0x28];
-    bool bUpdateFogDistance;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1405517a0
 void Atmosphere::UpdateFogDistance(bool abUpdateFogDistance)
 {
     bUpdateFogDistance = abUpdateFogDistance;
 }
-}   // namespace f4m_1405517a0
 
 // @f4 0x1405517b0
 namespace f4m_1405517b0 {

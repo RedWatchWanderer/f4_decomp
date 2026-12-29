@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "ExtraRoomRefData.h"
+#include "ExtraSayToTopicInfo.h"
 
 // @f4 0x1400b6000
 namespace f4m_1400b6000 {
@@ -14,25 +16,11 @@ void FUN_1400b6000(unsigned __int64* values, unsigned int index, unsigned __int6
 }   // namespace f4m_1400b6000
 
 // @f4 0x1400b6010
-namespace f4m_1400b6010 {
-class RoomRefData;
-
-class ExtraRoomRefData
-{
-public:
-    virtual ~ExtraRoomRefData();
-    void SetRoomLinkedRefData(RoomRefData* apData);
-
-    char pad08[0x10];
-    RoomRefData* pData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400b6010
 void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* apData)
 {
     pData = apData;
 }
-}   // namespace f4m_1400b6010
 
 // @f4 0x1400b6020
 namespace f4m_1400b6020 {
@@ -576,23 +564,11 @@ void MagicCaster::SetSkipCheckCast()
 }   // namespace f4m_1400b6800
 
 // @f4 0x1400b6810
-namespace f4m_1400b6810 {
-class ExtraSayToTopicInfo
-{
-public:
-    virtual ~ExtraSayToTopicInfo();
-    void SetSoundID(unsigned int aiId);
-
-    char pad08[0x4c];
-    unsigned int SoundID;   // 0x54
-};
-
 // src: PC_PDB_2019 0x1400b6810
 void ExtraSayToTopicInfo::SetSoundID(unsigned int aiId)
 {
     SoundID = aiId;
 }
-}   // namespace f4m_1400b6810
 
 // @f4 0x1400b6820
 namespace f4m_1400b6820 {

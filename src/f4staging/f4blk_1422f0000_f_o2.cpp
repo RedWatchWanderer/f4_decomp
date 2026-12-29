@@ -4,6 +4,7 @@
 #include <float.h>
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_GFx_StaticTextDef.h"
 
 // @f4 0x1422ff0a0
 namespace f4m_1422ff0a0 {
@@ -929,16 +930,8 @@ Obj* FUN_1422ff9c0(Obj* self) { return (Obj*)((char*)self + 0xa0); }
 }   // namespace f4m_1422ff9c0
 
 // @f4 0x1422ffa30
-namespace f4m_1422ffa30 {
 namespace Scaleform {
 namespace GFx {
-class StaticTextDef
-{
-public:
-    virtual ~StaticTextDef();
-    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422ffa30
 unsigned int StaticTextDef::GetResourceTypeCode() const
 {
@@ -946,7 +939,6 @@ unsigned int StaticTextDef::GetResourceTypeCode() const
 }
 }
 }
-}   // namespace f4m_1422ffa30
 
 // @f4 0x1422ffa40
 namespace f4m_1422ffa40 {

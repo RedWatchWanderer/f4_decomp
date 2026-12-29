@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSShadowFrustumLight.h"
 
 // @f4 0x1428da500
 namespace f4m_1428da500 {
@@ -187,20 +188,11 @@ BSShadowFrustumLight* BSShadowFrustumLight::FUN_1428da6a0(uint32_t deletionFlags
 }   // namespace f4m_1428da6a0
 
 // @f4 0x1428da700
-namespace f4m_1428da700 {
-class BSShadowFrustumLight
-{
-public:
-    virtual ~BSShadowFrustumLight();
-    virtual bool GetIsFrustumLight() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1428da700
 bool BSShadowFrustumLight::GetIsFrustumLight() const
 {
     return true;
 }
-}   // namespace f4m_1428da700
 
 // @f4 0x1428da710
 namespace f4m_1428da710 {

@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "IMovementQueryPathFollowing.h"
+#include "IPathFollowerAction.h"
 
 // @f4 0x142503110
 namespace f4m_142503110 {
@@ -697,21 +699,11 @@ void FUN_142503aa0(void* self)
 }   // namespace f4m_142503aa0
 
 // @f4 0x142503ac0
-namespace f4m_142503ac0 {
-struct PathFollowerStateUpdateData;
-
-struct IPathFollowerAction
-{
-    virtual ~IPathFollowerAction();
-    virtual bool Init(const PathFollowerStateUpdateData&, float, float&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142503ac0
 bool IPathFollowerAction::Init(const PathFollowerStateUpdateData&, float, float&)
 {
     return false;
 }
-}   // namespace f4m_142503ac0
 
 // @f4 0x142503ad0
 namespace f4m_142503ad0 {
@@ -727,176 +719,74 @@ void FUN_142503ad0(DispatchObject142503ad0* self)
 }   // namespace f4m_142503ad0
 
 // @f4 0x142503af0
-namespace f4m_142503af0 {
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool HasCurrentGoalAngle() const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x142503af0
 bool IMovementQueryPathFollowing::HasCurrentGoalAngle() const
 {
     return false;
 }
-}   // namespace f4m_142503af0
 
 // @f4 0x142503b00
-namespace f4m_142503b00 {
-class NiPoint3;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool CalculateAnticipatedLocation(float, NiPoint3&) const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x142503b00
 bool IMovementQueryPathFollowing::CalculateAnticipatedLocation(float, NiPoint3&) const
 {
     return false;
 }
-}   // namespace f4m_142503b00
 
 // @f4 0x142503b10
-namespace f4m_142503b10 {
-class NiPoint3;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool CalculateAnticipatedLocationAndDirection(float, NiPoint3&, NiPoint3&) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x142503b10
 bool IMovementQueryPathFollowing::CalculateAnticipatedLocationAndDirection(float, NiPoint3&, NiPoint3&) const
 {
     return false;
 }
-}   // namespace f4m_142503b10
 
 // @f4 0x142503b20
-namespace f4m_142503b20 {
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool CalculateMaximumSpeedToFollowPath(float, float, float, float, float, float, float&) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x142503b20
 bool IMovementQueryPathFollowing::CalculateMaximumSpeedToFollowPath(float, float, float, float, float, float, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b20
 
 // @f4 0x142503b30
-namespace f4m_142503b30 {
-class NiPoint3A;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool FindPointOnPath(float, NiPoint3A&) const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x142503b30
 bool IMovementQueryPathFollowing::FindPointOnPath(float, NiPoint3A&) const
 {
     return false;
 }
-}   // namespace f4m_142503b30
 
 // @f4 0x142503b40
-namespace f4m_142503b40 {
-class NiPoint3A;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool FindPointOnPath(float, NiPoint3A&, NiPoint3A&, float&) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x142503b40
 bool IMovementQueryPathFollowing::FindPointOnPath(float, NiPoint3A&, NiPoint3A&, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b40
 
 // @f4 0x142503b50
-namespace f4m_142503b50 {
-class NiPoint3A;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool FindClosestPointOnPath(const NiPoint3A&, float&, NiPoint3A&, NiPoint3A&) const;   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x142503b50
 bool IMovementQueryPathFollowing::FindClosestPointOnPath(const NiPoint3A&, float&, NiPoint3A&, NiPoint3A&) const
 {
     return false;
 }
-}   // namespace f4m_142503b50
 
 // @f4 0x142503b60
-namespace f4m_142503b60 {
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool GetDistanceToParameter(float, float&) const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x142503b60
 bool IMovementQueryPathFollowing::GetDistanceToParameter(float, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b60
 
 // @f4 0x142503b70
-namespace f4m_142503b70 {
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool GetDistanceToStoppingPoint(float&) const;   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x142503b70
 bool IMovementQueryPathFollowing::GetDistanceToStoppingPoint(float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b70
 
 // @f4 0x142503b80
-namespace f4m_142503b80 {
-class NiPoint3A;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool GetStoppingPoint(NiPoint3A&, float&) const;   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x142503b80
 bool IMovementQueryPathFollowing::GetStoppingPoint(NiPoint3A&, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b80
 
 // @f4 0x142503b90
 namespace f4m_142503b90 {
@@ -921,72 +811,32 @@ bool IMovementQueryPathFollowing::GetNextAction(BSTSmartPointer<MovementMessage,
 }   // namespace f4m_142503b90
 
 // @f4 0x142503ba0
-namespace f4m_142503ba0 {
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual int GetNumNodesRemaining() const;   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x142503ba0
 int IMovementQueryPathFollowing::GetNumNodesRemaining() const
 {
     return -1;
 }
-}   // namespace f4m_142503ba0
 
 // @f4 0x142503bb0
-namespace f4m_142503bb0 {
-class BSPathingNode;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual const BSPathingNode* GetNextNode() const;   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x142503bb0
 const BSPathingNode* IMovementQueryPathFollowing::GetNextNode() const
 {
     return NULL;
 }
-}   // namespace f4m_142503bb0
 
 // @f4 0x142503bc0
-namespace f4m_142503bc0 {
-class BSPathingNode;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual const BSPathingNode* GetLastNode() const;   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x142503bc0
 const BSPathingNode* IMovementQueryPathFollowing::GetLastNode() const
 {
     return NULL;
 }
-}   // namespace f4m_142503bc0
 
 // @f4 0x142503bd0
-namespace f4m_142503bd0 {
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual unsigned int GetLastNodeIndex() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x142503bd0
 unsigned int IMovementQueryPathFollowing::GetLastNodeIndex() const
 {
     return 0;
 }
-}   // namespace f4m_142503bd0
 
 // @f4 0x142503be0
 namespace f4m_142503be0 {
@@ -1021,22 +871,11 @@ bool IMovementQueryPathFollowing::IterateOverNextNodes(IMovementQueryPathFollowi
 }   // namespace f4m_142503c00
 
 // @f4 0x142503c10
-namespace f4m_142503c10 {
-class NiPoint3A;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool GetCurrentPathDirection(NiPoint3A&) const;   // slot 26 in the game
-};
-
 // src: PC_PDB_2019 0x142503c10
 bool IMovementQueryPathFollowing::GetCurrentPathDirection(NiPoint3A&) const
 {
     return false;
 }
-}   // namespace f4m_142503c10
 
 // @f4 0x142503c20
 namespace f4m_142503c20 {

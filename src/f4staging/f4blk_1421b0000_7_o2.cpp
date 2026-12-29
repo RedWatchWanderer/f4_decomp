@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_MsgFormat.h"
 
 
 // @f4 0x1421b70d0
@@ -612,23 +613,7 @@ void MsgFormat::Evaluate(UPInt ind)
 }   // namespace f4m_1421b7220
 
 // @f4 0x1421b7960
-namespace f4m_1421b7960 {
 namespace Scaleform {
-class MsgFormat
-{
-public:
-    virtual ~MsgFormat();
-    void FinishFormatD();
-private:
-    void BindNonPos();
-    void MakeString();
-
-public:
-    char pad08[0x1];
-    unsigned char FirstArgNum;   // 0x9
-    unsigned short NonPosParamNum;   // 0xA
-};
-
 // src: PC_PDB_2019 0x1421b7960
 void MsgFormat::FinishFormatD()
 {
@@ -643,4 +628,4 @@ void MsgFormat::FinishFormatD()
     }
 }
 }
-}   // namespace f4m_1421b7960
+

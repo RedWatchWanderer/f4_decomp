@@ -6,44 +6,29 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BGSTextureSet.h"
+#include "BSTextureSet.h"
+#include "CExpression.h"
 
 // @f4 0x1404c4100
-namespace f4m_1404c4100 {
 class BGSTextureSet;
-
 extern BGSTextureSet* DAT_1459d9c80;   // BGSTextureSet::pNullTextureSet
-
-class BGSTextureSet
-{
-public:
-    static void ClearNullTextureSet();
-};
 
 // src: PC_PDB_2019 0x1404c4100
 void BGSTextureSet::ClearNullTextureSet()
 {
     DAT_1459d9c80 = NULL;
 }
-}   // namespace f4m_1404c4100
 
 // @f4 0x1404c4120
-namespace f4m_1404c4120 {
 class BGSTextureSet;
-
 extern BGSTextureSet* DAT_1459d9c80;   // BGSTextureSet::pNullTextureSet
-
-class BGSTextureSet
-{
-public:
-    static BGSTextureSet* GetNullTextureSet();
-};
 
 // src: PC_PDB_2019 0x1404c4120
 BGSTextureSet* BGSTextureSet::GetNullTextureSet()
 {
     return DAT_1459d9c80;
 }
-}   // namespace f4m_1404c4120
 
 // @f4 0x1404c4130
 namespace f4m_1404c4130 {
@@ -646,25 +631,14 @@ const NiRTTI* BSShaderTextureSet::GetRTTI() const
 }   // namespace f4m_1404c4880
 
 // @f4 0x1404c4890
-namespace f4m_1404c4890 {
 class BSTextureSet;
-class NiRTTI;
-
 extern const NiRTTI DAT_1467218b0;   // BSTextureSet::ms_RTTI
-
-class BSTextureSet
-{
-public:
-    virtual ~BSTextureSet();
-    virtual const NiRTTI* GetRTTI() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x1404c4890
 const NiRTTI* BSTextureSet::GetRTTI() const
 {
     return &DAT_1467218b0;
 }
-}   // namespace f4m_1404c4890
 
 // @f4 0x1404c48a0
 namespace f4m_1404c48a0 {
@@ -838,24 +812,11 @@ bool HolderStub::FUN_1404c49a0(void **item)
 }   // namespace f4m_1404c49a0
 
 // @f4 0x1404c49e0
-namespace f4m_1404c49e0 {
-enum EXPRESSION_ERROR : int;
-
-class CExpression
-{
-private:
-    void SetError(EXPRESSION_ERROR errorCode);
-
-public:
-    EXPRESSION_ERROR m_ExpressionError;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1404c49e0
 void CExpression::SetError(EXPRESSION_ERROR errorCode)
 {
     m_ExpressionError = errorCode;
 }
-}   // namespace f4m_1404c49e0
 
 // @f4 0x1404c49f0
 namespace f4m_1404c49f0 {

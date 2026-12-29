@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <new>
+#include "BShkbHkxDB_StreamAdaptor.h"
 
 // @f4 0x1414ae0b0
 namespace f4m_1414ae0b0 {
@@ -568,25 +569,13 @@ int32_t BShkbHkxDB::StreamAdaptor::FUN_1414ae7c0()
 }   // namespace f4m_1414ae7c0
 
 // @f4 0x1414ae7d0
-namespace f4m_1414ae7d0 {
 namespace BShkbHkxDB {
-class StreamAdaptor
-{
-public:
-    virtual ~StreamAdaptor();
-    virtual int tell() const;   // slot 10 in the game
-
-    char pad08[0x10];
-    unsigned __int64 uiStreamPos;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1414ae7d0
 int StreamAdaptor::tell() const
 {
     return uiStreamPos;
 }
 }
-}   // namespace f4m_1414ae7d0
 
 // @f4 0x1414ae7e0
 namespace f4m_1414ae7e0 {

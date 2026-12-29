@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "REFR_LOCK.h"
 
 // @f4 0x140309070
 namespace f4m_140309070 {
@@ -787,21 +788,11 @@ bool FUN_1403098e0_Object::FUN_1403098e0(uint32_t bit) const
 }   // namespace f4m_1403098e0
 
 // @f4 0x140309900
-namespace f4m_140309900 {
-struct REFR_LOCK
-{
-    bool IsLocked() const;
-
-    char pad00[0x10];
-    char cFlags;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140309900
 bool REFR_LOCK::IsLocked() const
 {
     return cFlags & 1;
 }
-}   // namespace f4m_140309900
 
 // @f4 0x140309910
 namespace f4m_140309910 {

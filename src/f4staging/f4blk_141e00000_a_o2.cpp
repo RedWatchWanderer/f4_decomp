@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclRuntimeConversionInfo.h"
+#include "hclTransformSetUsage.h"
+#include "hknpMinMaxQuadTree.h"
 
 // @f4 0x141e0a010
 namespace f4m_141e0a010 {
@@ -197,22 +200,13 @@ void FUN_141e0a150() {
 }   // namespace f4m_141e0a150
 
 // @f4 0x141e0a160
-namespace f4m_141e0a160 {
-class hkClass;
-
 extern const hkClass DAT_1465763a0;   // hclRuntimeConversionInfoClass
-
-struct hclRuntimeConversionInfo
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e0a160
 const hkClass& hclRuntimeConversionInfo::staticClass()
 {
     return DAT_1465763a0;
 }
-}   // namespace f4m_141e0a160
 
 // @f4 0x141e0a170
 namespace f4m_141e0a170 {
@@ -302,22 +296,13 @@ const hkClass& hknpMinMaxQuadTree::MinMaxLevel::staticClass()
 }   // namespace f4m_141e0a1c0
 
 // @f4 0x141e0a1d0
-namespace f4m_141e0a1d0 {
-class hkClass;
-
 extern const hkClass DAT_146576440;   // hknpMinMaxQuadTreeClass
-
-struct hknpMinMaxQuadTree
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e0a1d0
 const hkClass& hknpMinMaxQuadTree::staticClass()
 {
     return DAT_146576440;
 }
-}   // namespace f4m_141e0a1d0
 
 // @f4 0x141e0a1e0
 namespace f4m_141e0a1e0 {
@@ -475,22 +460,13 @@ void FUN_141e0a350() {
 }   // namespace f4m_141e0a350
 
 // @f4 0x141e0a360
-namespace f4m_141e0a360 {
-class hkClass;
-
 extern const hkClass DAT_146576530;   // hclTransformSetUsageClass
-
-struct hclTransformSetUsage
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e0a360
 const hkClass& hclTransformSetUsage::staticClass()
 {
     return DAT_146576530;
 }
-}   // namespace f4m_141e0a360
 
 // @f4 0x141e0a370
 namespace f4m_141e0a370 {

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_Abc_MethodBodyInfo.h"
+#include "Scaleform_GFx_AS3_VM.h"
 
 // @f4 0x1420a8000
 namespace f4m_1420a8000 {
@@ -100,20 +102,10 @@ unsigned long UserDefinedFunction::GetMaxParamNum() const { return 4095; }
 }   // namespace f4m_1420a8030
 
 // @f4 0x1420a8040
-namespace f4m_1420a8040 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-class MethodBodyInfo
-{
-public:
-    long GetMaxStackSize() const;
-
-    char pad00[0x1c];
-    long max_stack;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x1420a8040
 long MethodBodyInfo::GetMaxStackSize() const
 {
@@ -123,7 +115,6 @@ long MethodBodyInfo::GetMaxStackSize() const
 }
 }
 }
-}   // namespace f4m_1420a8040
 
 // @f4 0x1420a8050
 namespace f4m_1420a8050 {
@@ -166,24 +157,9 @@ uint64_t FUN_1420a8560(AccessorTarget* self) {
 }   // namespace f4m_1420a8560
 
 // @f4 0x1420a8570
-namespace f4m_1420a8570 {
-namespace Scaleform {
-class MemoryHeap;
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    virtual ~VM();
-    Scaleform::MemoryHeap* GetMemoryHeap() const;
-
-    char pad08[0x28];
-    Scaleform::MemoryHeap* const MHeap;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1420a8570
 Scaleform::MemoryHeap* VM::GetMemoryHeap() const
 {
@@ -192,7 +168,6 @@ Scaleform::MemoryHeap* VM::GetMemoryHeap() const
 }
 }
 }
-}   // namespace f4m_1420a8570
 
 // @f4 0x1420a8580
 namespace f4m_1420a8580 {

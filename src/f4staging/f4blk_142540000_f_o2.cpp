@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "MovementTweenerAgentTargetPosAndVel.h"
 
 // @f4 0x14254f0d0
 namespace f4m_14254f0d0 {
@@ -681,35 +682,18 @@ void* FUN_14254f8e0()
 }   // namespace f4m_14254f8e0
 
 // @f4 0x14254f940
-namespace f4m_14254f940 {
-class MovementTweenerAgentTargetPosAndVel
-{
-public:
-    virtual ~MovementTweenerAgentTargetPosAndVel();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14254f940
 unsigned char MovementTweenerAgentTargetPosAndVel::GetAgentSaveType() const
 {
     return 20;
 }
-}   // namespace f4m_14254f940
 
 // @f4 0x14254f950
-namespace f4m_14254f950 {
-class MovementTweenerAgentTargetPosAndVel
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x14254f950
 unsigned char MovementTweenerAgentTargetPosAndVel::QClassAgentSaveType()
 {
     return 20;
 }
-}   // namespace f4m_14254f950
 
 // @f4 0x14254ffb0
 namespace f4m_14254ffb0 {

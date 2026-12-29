@@ -2,6 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_RefCountImplCore.h"
+#include "Scaleform_RefCountVImpl.h"
+#include "Scaleform_Render_DepthStencilBuffer.h"
+#include "Scaleform_Render_RBGenericImpl_DepthStencilBuffer.h"
+#include "Scaleform_Render_RBGenericImpl_RenderTarget.h"
+#include "Scaleform_Render_RenderBuffer.h"
+#include "Scaleform_Render_RenderTarget.h"
 
 // @f4 0x14233d050
 namespace f4m_14233d050 {
@@ -81,7 +88,6 @@ uint64_t FUN_14233d0a0(uint64_t arg1, uint32_t arg2)
 }   // namespace f4m_14233d0a0
 
 // @f4 0x14233d110
-namespace f4m_14233d110 {
 namespace Scaleform {
 namespace Render {
 namespace RBGenericImpl {
@@ -91,40 +97,8 @@ class DepthStencilBuffer;
 }
 
 namespace Scaleform {
-class RefCountImplCore
-{
-public:
-    virtual ~RefCountImplCore();
-
-    volatile int RefCount;   // 0x8
-};
-
-class RefCountVImpl : public RefCountImplCore
-{
-};
-}
-
-namespace Scaleform {
-namespace Render {
-class RenderBuffer : public Scaleform::RefCountVImpl
-{
-};
-
-class DepthStencilBuffer : public RenderBuffer
-{
-};
-}
-}
-
-namespace Scaleform {
 namespace Render {
 namespace RBGenericImpl {
-class DepthStencilBuffer : public Scaleform::Render::DepthStencilBuffer
-{
-public:
-    virtual void AddRef();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14233d110
 void DepthStencilBuffer::AddRef()
 {
@@ -133,10 +107,8 @@ void DepthStencilBuffer::AddRef()
 }
 }
 }
-}   // namespace f4m_14233d110
 
 // @f4 0x14233d120
-namespace f4m_14233d120 {
 namespace Scaleform {
 namespace Render {
 namespace RBGenericImpl {
@@ -146,40 +118,8 @@ class RenderTarget;
 }
 
 namespace Scaleform {
-class RefCountImplCore
-{
-public:
-    virtual ~RefCountImplCore();
-
-    volatile int RefCount;   // 0x8
-};
-
-class RefCountVImpl : public RefCountImplCore
-{
-};
-}
-
-namespace Scaleform {
-namespace Render {
-class RenderBuffer : public Scaleform::RefCountVImpl
-{
-};
-
-class RenderTarget : public RenderBuffer
-{
-};
-}
-}
-
-namespace Scaleform {
 namespace Render {
 namespace RBGenericImpl {
-class RenderTarget : public Scaleform::Render::RenderTarget
-{
-public:
-    virtual void AddRef();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14233d120
 void RenderTarget::AddRef()
 {
@@ -188,7 +128,6 @@ void RenderTarget::AddRef()
 }
 }
 }
-}   // namespace f4m_14233d120
 
 // @f4 0x14233d130
 namespace f4m_14233d130 {
@@ -544,26 +483,9 @@ void* FUN_14233d7c0(Getter14233d7c0* self) {
 }   // namespace f4m_14233d7c0
 
 // @f4 0x14233d7d0
-namespace f4m_14233d7d0 {
-namespace Scaleform {
-namespace Render {
-enum RenderTargetStatus : int;
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace RBGenericImpl {
-class RenderTarget
-{
-public:
-    virtual ~RenderTarget();
-    virtual Scaleform::Render::RenderTargetStatus GetStatus() const;   // slot 4 in the game
-
-    char pad08[0x68];
-    Scaleform::Render::RenderTargetStatus RTStatus;   // 0x70
-};
-
 // src: PC_PDB_2019 0x14233d7d0
 Scaleform::Render::RenderTargetStatus RenderTarget::GetStatus() const
 {
@@ -572,7 +494,6 @@ Scaleform::Render::RenderTargetStatus RenderTarget::GetStatus() const
 }
 }
 }
-}   // namespace f4m_14233d7d0
 
 // @f4 0x14233d7e0
 namespace f4m_14233d7e0 {

@@ -7,25 +7,14 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSShaderAccumulator.h"
 
 // @f4 0x1401e1010
-namespace f4m_1401e1010 {
-class BSShaderAccumulator
-{
-public:
-    virtual ~BSShaderAccumulator();
-    void SetZPrePass(bool abZPrePass);
-
-    char pad08[0xa9];
-    bool bZPrePass;   // 0xB1
-};
-
 // src: PC_PDB_2019 0x1401e1010
 void BSShaderAccumulator::SetZPrePass(bool abZPrePass)
 {
     bZPrePass = abZPrePass;
 }
-}   // namespace f4m_1401e1010
 
 // @f4 0x1401e1020
 namespace f4m_1401e1020 {

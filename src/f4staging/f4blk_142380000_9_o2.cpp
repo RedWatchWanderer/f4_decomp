@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_StrokePath.h"
+#include "Scaleform_Render_StrokerAA.h"
 
 // @f4 0x142389160
 namespace f4m_142389160 {
@@ -696,29 +698,8 @@ void FUN_142389ab0(Object* apThis)
 }   // namespace f4m_142389ab0
 
 // @f4 0x142389b70
-namespace f4m_142389b70 {
 namespace Scaleform {
 namespace Render {
-class StrokePath
-{
-public:
-    bool ClosePath();
-
-    char pad00[0x28];
-};
-
-class StrokerAA
-{
-public:
-    virtual ~StrokerAA();
-    virtual void ClosePath();   // slot 5 in the game
-
-    char pad08[0x30];
-    bool Closed;   // 0x38
-    char pad39[0x7];
-    StrokePath Path;   // 0x40
-};
-
 // src: PC_PDB_2019 0x142389b70
 void StrokerAA::ClosePath()
 {
@@ -727,7 +708,6 @@ void StrokerAA::ClosePath()
 }
 }
 }
-}   // namespace f4m_142389b70
 
 // @f4 0x142389b90
 namespace f4m_142389b90 {

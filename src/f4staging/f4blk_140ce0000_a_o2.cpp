@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BGSSaveLoadInitialData.h"
 
 // @f4 0x140cea030
 namespace f4m_140cea030 {
@@ -838,17 +839,8 @@ INITIAL_DATA_TYPE BGSSaveLoadInitialData::GetInitialDataType(
 }   // namespace f4m_140ceaaa0
 
 // @f4 0x140ceab70
-namespace f4m_140ceab70 {
 class BGSSaveLoadInitialData;
-enum INITIAL_DATA_TYPE : int;
-
 extern uint8_t DAT_143789ac0[];   // BGSSaveLoadInitialData::iInitialDataTypeData
-
-class BGSSaveLoadInitialData
-{
-public:
-    static unsigned int GetInitialDataTypeDataSize(INITIAL_DATA_TYPE aeType);
-};
 
 // src: PC_PDB_2019 0x140ceab70
 unsigned int BGSSaveLoadInitialData::GetInitialDataTypeDataSize(INITIAL_DATA_TYPE aeType)
@@ -857,7 +849,6 @@ unsigned int BGSSaveLoadInitialData::GetInitialDataTypeDataSize(INITIAL_DATA_TYP
     offset = offset + (offset * 2);
     return DAT_143789ac0[offset];
 }
-}   // namespace f4m_140ceab70
 
 // @f4 0x140ceab90
 namespace f4m_140ceab90 {

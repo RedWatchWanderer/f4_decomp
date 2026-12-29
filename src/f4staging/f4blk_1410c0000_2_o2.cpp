@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410c2010
 namespace f4m_1410c2010 {
@@ -872,24 +873,11 @@ void* FUN_1410c2c70(void* value)
 }   // namespace f4m_1410c2c70
 
 // @f4 0x1410c2c80
-namespace f4m_1410c2c80 {
-class CombatBehaviorTreeNode;
-
-class CombatBehaviorThread
-{
-public:
-    const CombatBehaviorTreeNode* QPreviousNode() const;
-
-    char pad00[0x140];
-    const CombatBehaviorTreeNode* pPreviousNode;   // 0x140
-};
-
 // src: PC_PDB_2019 0x1410c2c80
 const CombatBehaviorTreeNode* CombatBehaviorThread::QPreviousNode() const
 {
     return pPreviousNode;
 }
-}   // namespace f4m_1410c2c80
 
 // @f4 0x1410c2c90
 namespace f4m_1410c2c90 {

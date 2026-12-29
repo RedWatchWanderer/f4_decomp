@@ -5,6 +5,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "BGSMod_Template_Item.h"
+#include "BGSMod_Template_Items.h"
+#include "BSStreamer_ScrapAllocator.h"
 
 // @f4 0x140052060
 namespace f4m_140052060 {
@@ -595,25 +598,16 @@ void BGSMod_Template_ItemPtrArray::Clear(bool freeMemory)
 }   // namespace f4m_1400528a0
 
 // @f4 0x1400528d0
-namespace f4m_1400528d0 {
 class BaseFormComponent;
 
 namespace BGSMod {
 namespace Template {
-class Items
-{
-public:
-    virtual ~Items();
-    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1400528d0
 void Items::CopyComponent(BaseFormComponent*)
 {
 }
 }
 }
-}   // namespace f4m_1400528d0
 
 // @f4 0x1400528e0
 namespace f4m_1400528e0 {
@@ -659,16 +653,8 @@ D* FUN_1400528f0(S* self, D* dst)
 }   // namespace f4m_1400528f0
 
 // @f4 0x140052960
-namespace f4m_140052960 {
 namespace BGSMod {
 namespace Template {
-class Items
-{
-public:
-    virtual ~Items();
-    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140052960
 unsigned int Items::GetFormComponentType() const
 {
@@ -676,7 +662,6 @@ unsigned int Items::GetFormComponentType() const
 }
 }
 }
-}   // namespace f4m_140052960
 
 // @f4 0x140052970
 namespace f4m_140052970 {
@@ -841,39 +826,17 @@ bool FUN_140052a50(Self140052a50* self)
 }   // namespace f4m_140052a50
 
 // @f4 0x140052a60
-namespace f4m_140052a60 {
 namespace BSStreamer {
-class ScrapAllocator
-{
-public:
-    unsigned int QMaxSize() const;
-
-    char pad00[0x8];
-    unsigned int uiSize;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140052a60
 unsigned int ScrapAllocator::QMaxSize() const
 {
     return uiSize;
 }
 }
-}   // namespace f4m_140052a60
 
 // @f4 0x140052a70
-namespace f4m_140052a70 {
 namespace BGSMod {
 namespace Template {
-class Item
-{
-public:
-    virtual ~Item();
-    unsigned short QParent() const;
-
-    char pad08[0x28];
-    unsigned short usParent;   // 0x30
-};
-
 // src: PC_PDB_2019 0x140052a70
 unsigned short Item::QParent() const
 {
@@ -881,7 +844,6 @@ unsigned short Item::QParent() const
 }
 }
 }
-}   // namespace f4m_140052a70
 
 // @f4 0x140052a80
 namespace f4m_140052a80 {

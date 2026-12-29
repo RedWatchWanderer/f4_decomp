@@ -6,6 +6,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "NiExtraData.h"
+#include "NiExtraDataContainer.h"
 
 // @f4 0x141b96110
 namespace f4m_141b96110 {
@@ -205,21 +207,12 @@ void NiExtraData::LoadBinary(NiStream& stream)
 }   // namespace f4m_141b96400
 
 // @f4 0x141b96440
-namespace f4m_141b96440 {
 class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
 
 // src: PC_PDB_2019 0x141b96440
 void NiExtraData::LinkObject(NiStream&)
 {
 }
-}   // namespace f4m_141b96440
 
 // @f4 0x141b96450
 namespace f4m_141b96450 {
@@ -587,36 +580,18 @@ void FUN_141b966c0(Object* apArg1)
 }   // namespace f4m_141b966c0
 
 // @f4 0x141b966d0
-namespace f4m_141b966d0 {
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool IsStreamable() const;   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x141b966d0
 bool NiExtraData::IsStreamable() const
 {
     return true;
 }
-}   // namespace f4m_141b966d0
 
 // @f4 0x141b966e0
-namespace f4m_141b966e0 {
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool IsCloneable() const;   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x141b966e0
 bool NiExtraData::IsCloneable() const
 {
     return true;
 }
-}   // namespace f4m_141b966e0
 
 // @f4 0x141b966f0
 namespace f4m_141b966f0 {
@@ -926,18 +901,10 @@ void MessageListenerRegistry::FUN_141b96bd0(void* message) {
 }   // namespace f4m_141b96bd0
 
 // @f4 0x141b96e80
-namespace f4m_141b96e80 {
-class NiExtraDataContainer
-{
-private:
-    void CheckLargeSize() const;
-};
-
 // src: PC_PDB_2019 0x141b96e80
 void NiExtraDataContainer::CheckLargeSize() const
 {
 }
-}   // namespace f4m_141b96e80
 
 // @f4 0x141b96e90
 namespace f4m_141b96e90 {

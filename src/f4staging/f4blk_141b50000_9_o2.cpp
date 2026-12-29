@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b50000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSBTreeFile_PageInfoTable.h"
 
 
 // @f4 0x141b59020
@@ -408,14 +409,7 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 }   // namespace f4m_141b594d0
 
 // @f4 0x141b59590
-namespace f4m_141b59590 {
 namespace BSBTreeFile {
-class PageInfoTable
-{
-public:
-    static unsigned int QRequiredTableSize(unsigned int auiPageCount);
-};
-
 // src: PC_PDB_2019 0x141b59590
 unsigned int PageInfoTable::QRequiredTableSize(unsigned int auiPageCount)
 {
@@ -427,7 +421,6 @@ unsigned int PageInfoTable::QRequiredTableSize(unsigned int auiPageCount)
     return size;
 }
 }
-}   // namespace f4m_141b59590
 
 // @f4 0x141b595c0
 namespace f4m_141b595c0 {

@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSGameDataSystemUtility.h"
 
 // @f4 0x14292b000
 namespace f4m_14292b000 {
@@ -812,21 +813,11 @@ bool FUN_14292bb60(const char* name) {    int found = -1;
 }   // namespace f4m_14292bb60
 
 // @f4 0x14292bbe0
-namespace f4m_14292bbe0 {
-class BSGameDataSystemUtility
-{
-public:
-    static bool IsDLCMasterFile(const char* apESMname);
-    static bool IsCCFile(const char* apFilename);
-    static bool IsDLCMasterOrCCFile(const char* apFilename);
-};
-
 // src: PC_PDB_2019 0x14292bbe0
 bool BSGameDataSystemUtility::IsDLCMasterOrCCFile(const char* apFilename)
 {
     return IsDLCMasterFile(apFilename) || IsCCFile(apFilename);
 }
-}   // namespace f4m_14292bbe0
 
 // @f4 0x14292bc20
 namespace f4m_14292bc20 {

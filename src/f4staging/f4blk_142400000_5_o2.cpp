@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Classes_fl_ui_Keyboard.h"
 
 // @f4 0x142405020
 namespace f4m_142405020 {
@@ -1636,18 +1637,11 @@ void FUN_142405df0(Holder_142405df0* self, void* unused, Value_142405df0** value
 }   // namespace f4m_142405df0
 
 // @f4 0x142405eb0
-namespace f4m_142405eb0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_ui {
-class Keyboard
-{
-public:
-    void isAccessible(bool& result);
-};
-
 // src: PC_PDB_2019 0x142405eb0
 void Keyboard::isAccessible(bool& result)
 {
@@ -1658,7 +1652,6 @@ void Keyboard::isAccessible(bool& result)
 }
 }
 }
-}   // namespace f4m_142405eb0
 
 // @f4 0x142405ec0
 namespace f4m_142405ec0 {

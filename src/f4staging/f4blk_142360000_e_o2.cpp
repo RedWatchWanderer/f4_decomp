@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include <windows.h>
 #include <atomic>
+#include "Scaleform_Render_MeshKey.h"
 
 // @f4 0x14236e190
 namespace f4m_14236e190 {
@@ -706,15 +707,8 @@ Object* FUN_14236e3e0(Object* object, Object* source)
 }   // namespace f4m_14236e3e0
 
 // @f4 0x14236e410
-namespace f4m_14236e410 {
 namespace Scaleform {
 namespace Render {
-class MeshKey
-{
-public:
-    static unsigned int GetKeySize(unsigned int flags);
-};
-
 // src: PC_PDB_2019 0x14236e410
 unsigned int MeshKey::GetKeySize(unsigned int flags)
 {
@@ -725,7 +719,6 @@ unsigned int MeshKey::GetKeySize(unsigned int flags)
 }
 }
 }
-}   // namespace f4m_14236e410
 
 // @f4 0x14236e430
 namespace f4m_14236e430 {

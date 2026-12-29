@@ -7,38 +7,21 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "BSMeshCombinerComputeShader.h"
 
 // @f4 0x14286e0f0
-namespace f4m_14286e0f0 {
-class BSMeshCombinerComputeShader
-{
-public:
-    static void ClearShaders();
-    static void ReloadShaders();
-};
-
 // src: PC_PDB_2019 0x14286e0f0
 void BSMeshCombinerComputeShader::ReloadShaders()
 {
     ClearShaders();
 }
-}   // namespace f4m_14286e0f0
 
 // @f4 0x14286e100
-namespace f4m_14286e100 {
-class BSMeshCombinerComputeShader
-{
-public:
-    static void ClearShaders();
-    static void KillSDM();
-};
-
 // src: PC_PDB_2019 0x14286e100
 void BSMeshCombinerComputeShader::KillSDM()
 {
     ClearShaders();
 }
-}   // namespace f4m_14286e100
 
 // @f4 0x14286e110
 namespace f4m_14286e110 {
@@ -83,17 +66,8 @@ void BSMeshCombinerComputeShader::ClearShaders()
 }   // namespace f4m_14286e110
 
 // @f4 0x14286e190
-namespace f4m_14286e190 {
 class BSMeshCombinerComputeShader;
-
 extern unsigned int DAT_1438c99b8;   // BSMeshCombinerComputeShader::Threads2ExponentS
-
-class BSMeshCombinerComputeShader
-{
-public:
-    static void ClearShaders();
-    static void SetThreadsPerGroup(unsigned int a2Exponent);
-};
 
 // src: PC_PDB_2019 0x14286e190
 void BSMeshCombinerComputeShader::SetThreadsPerGroup(unsigned int a2Exponent)
@@ -101,7 +75,6 @@ void BSMeshCombinerComputeShader::SetThreadsPerGroup(unsigned int a2Exponent)
     DAT_1438c99b8 = a2Exponent;
     ClearShaders();
 }
-}   // namespace f4m_14286e190
 
 // @f4 0x14286e1b0
 namespace f4m_14286e1b0 {

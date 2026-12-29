@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_141c20000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
+#include "NiPosKey.h"
+#include "NiRotKey.h"
+#include "NiTransformData.h"
 
 
 // @f4 0x141c2e340
@@ -89,53 +93,29 @@ void* FUN_141c2e420(void* apArg1)
 }   // namespace f4m_141c2e420
 
 // @f4 0x141c2e440
-namespace f4m_141c2e440 {
 class NiAnimationKey;
-
-class NiRotKey
-{
-protected:
-    static void Copy(NiAnimationKey*, const NiAnimationKey*);
-};
 
 // src: PC_PDB_2019 0x141c2e440
 void NiRotKey::Copy(NiAnimationKey*, const NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2e440
 
 // @f4 0x141c2e450
-namespace f4m_141c2e450 {
 class NiAnimationKey;
-
-class NiRotKey
-{
-protected:
-    static NiAnimationKey* CreateArray(unsigned int);
-};
 
 // src: PC_PDB_2019 0x141c2e450
 NiAnimationKey* NiRotKey::CreateArray(unsigned int)
 {
     return NULL;
 }
-}   // namespace f4m_141c2e450
 
 // @f4 0x141c2e460
-namespace f4m_141c2e460 {
 class NiAnimationKey;
-
-class NiRotKey
-{
-protected:
-    static void DeleteArray(NiAnimationKey*);
-};
 
 // src: PC_PDB_2019 0x141c2e460
 void NiRotKey::DeleteArray(NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2e460
 
 // @f4 0x141c2e480
 namespace f4m_141c2e480 {
@@ -220,22 +200,11 @@ void FUN_141c2e550(unsigned int auiArg0, unsigned int auiArg1)
 }   // namespace f4m_141c2e550
 
 // @f4 0x141c2e5e0
-namespace f4m_141c2e5e0 {
-class NiAnimationKey;
-class NiStream;
-
-class NiPosKey
-{
-protected:
-    static NiAnimationKey* CreateFromStream(NiStream&, unsigned int);
-};
-
 // src: PC_PDB_2019 0x141c2e5e0
 NiAnimationKey* NiPosKey::CreateFromStream(NiStream&, unsigned int)
 {
     return NULL;
 }
-}   // namespace f4m_141c2e5e0
 
 // @f4 0x141c2e5f0
 namespace f4m_141c2e5f0 {
@@ -263,21 +232,10 @@ void FUN_141c2e5f0(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c2e5f0
 
 // @f4 0x141c2e630
-namespace f4m_141c2e630 {
-class NiAnimationKey;
-class NiStream;
-
-class NiPosKey
-{
-protected:
-    static void SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys);
-};
-
 // src: PC_PDB_2019 0x141c2e630
 void NiPosKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys)
 {
 }
-}   // namespace f4m_141c2e630
 
 // @f4 0x141c2e640
 namespace f4m_141c2e640 {
@@ -367,86 +325,36 @@ void* FUN_141c2ecd0(void* apArg1)
 }   // namespace f4m_141c2ecd0
 
 // @f4 0x141c2ecf0
-namespace f4m_141c2ecf0 {
-class NiAnimationKey;
-
-class NiPosKey
-{
-protected:
-    static float ComputeMaxCurvature(NiAnimationKey*, unsigned int);
-};
-
 // src: PC_PDB_2019 0x141c2ecf0
 float NiPosKey::ComputeMaxCurvature(NiAnimationKey*, unsigned int)
 {
     return 0.0f;
 }
-}   // namespace f4m_141c2ecf0
 
 // @f4 0x141c2ed00
-namespace f4m_141c2ed00 {
-class NiAnimationKey;
-
-class NiPosKey
-{
-protected:
-    static void Copy(NiAnimationKey*, const NiAnimationKey*);
-};
-
 // src: PC_PDB_2019 0x141c2ed00
 void NiPosKey::Copy(NiAnimationKey*, const NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2ed00
 
 // @f4 0x141c2ed10
-namespace f4m_141c2ed10 {
-class NiAnimationKey;
-
-class NiPosKey
-{
-protected:
-    static NiAnimationKey* CreateArray(unsigned int);
-};
-
 // src: PC_PDB_2019 0x141c2ed10
 NiAnimationKey* NiPosKey::CreateArray(unsigned int)
 {
     return NULL;
 }
-}   // namespace f4m_141c2ed10
 
 // @f4 0x141c2ed20
-namespace f4m_141c2ed20 {
-class NiAnimationKey;
-
-class NiPosKey
-{
-protected:
-    static void DeleteArray(NiAnimationKey*);
-};
-
 // src: PC_PDB_2019 0x141c2ed20
 void NiPosKey::DeleteArray(NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2ed20
 
 // @f4 0x141c2ed30
-namespace f4m_141c2ed30 {
-class NiAnimationKey;
-
-class NiPosKey
-{
-protected:
-    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
-};
-
 // src: PC_PDB_2019 0x141c2ed30
 void NiPosKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c2ed30
 
 // @f4 0x141c2ee00
 namespace f4m_141c2ee00 {
@@ -560,49 +468,16 @@ void NiTransformData::LoadBinary(NiStream& stream)
 }   // namespace f4m_141c2ee00
 
 // @f4 0x141c2efe0
-namespace f4m_141c2efe0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiTransformData : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c2efe0
 void NiTransformData::LinkObject(NiStream& stream)
 {
     NiObject::LinkObject(stream);
 }
-}   // namespace f4m_141c2efe0
 
 // @f4 0x141c2eff0
-namespace f4m_141c2eff0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiTransformData : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c2eff0
 bool NiTransformData::RegisterStreamables(NiStream& stream)
 {
     return NiObject::RegisterStreamables(stream);
 }
-}   // namespace f4m_141c2eff0
+

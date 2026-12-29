@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "BSClothUtils_BSInstantiationUtil.h"
+#include "hclInstantiationUtil.h"
 
 // @f4 0x141dab2e0
 namespace f4m_141dab2e0 {
@@ -105,68 +107,25 @@ BSClothUtils::BSInstantiationUtil::BSInstantiationUtil(NiAVObject* apCloth3d, BS
 }   // namespace f4m_141dab330
 
 // @f4 0x141dab3a0
-namespace f4m_141dab3a0 {
-class hclBuffer;
-class hclBufferDefinition;
-
 namespace BSClothUtils {
-class BSInstantiationUtil
-{
-public:
-    virtual ~BSInstantiationUtil();
-    virtual hclBuffer* getUserDisplayBuffer(const hclBufferDefinition* apBufferDefinition);   // slot 4 in the game
-private:
-    hclBuffer* instantiateBSTriShapeBuffer(const hclBufferDefinition* apBufferDefinition);
-};
-
 // src: PC_PDB_2019 0x141dab3a0
 hclBuffer* BSInstantiationUtil::getUserDisplayBuffer(const hclBufferDefinition* apBufferDefinition)
 {
     return instantiateBSTriShapeBuffer(apBufferDefinition);
 }
 }
-}   // namespace f4m_141dab3a0
 
 // @f4 0x141dab3b0
-namespace f4m_141dab3b0 {
-class hclBuffer;
-class hclBufferDefinition;
-
 namespace BSClothUtils {
-class BSInstantiationUtil
-{
-public:
-    virtual ~BSInstantiationUtil();
-    virtual hclBuffer* getUserStaticBuffer(const hclBufferDefinition* apBufferDefinition);   // slot 5 in the game
-private:
-    hclBuffer* instantiateBSTriShapeBuffer(const hclBufferDefinition* apBufferDefinition);
-};
-
 // src: PC_PDB_2019 0x141dab3b0
 hclBuffer* BSInstantiationUtil::getUserStaticBuffer(const hclBufferDefinition* apBufferDefinition)
 {
     return instantiateBSTriShapeBuffer(apBufferDefinition);
 }
 }
-}   // namespace f4m_141dab3b0
 
 // @f4 0x141dab3c0
-namespace f4m_141dab3c0 {
-class hclInstantiationUtil
-{
-public:
-    void instantiateBuffers();
-};
-
 namespace BSClothUtils {
-class BSInstantiationUtil : public hclInstantiationUtil
-{
-public:
-    void instantiate();
-private:
-    void instantiateTransformSet();
-};
-
 // src: PC_PDB_2019 0x141dab3c0
 void BSInstantiationUtil::instantiate()
 {
@@ -174,7 +133,6 @@ void BSInstantiationUtil::instantiate()
     instantiateTransformSet();
 }
 }
-}   // namespace f4m_141dab3c0
 
 // @f4 0x141dab720
 namespace f4m_141dab720 {

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <ctype.h>
 #include <string.h>
+#include "hkbInternal_hks_CompilerLexer.h"
 
 // @f4 0x141a1e050
 namespace f4m_141a1e050 {
@@ -1481,18 +1482,8 @@ void* FUN_141a1ecf0(Obj_141a1ecf0* p)
 }   // namespace f4m_141a1ecf0
 
 // @f4 0x141a1ed00
-namespace f4m_141a1ed00 {
 namespace hkbInternal {
 namespace hks {
-class CompilerLexer
-{
-public:
-    const char* getSourceName() const;
-
-    char pad00[0x80];
-    const char* const m_sourceName;   // 0x80
-};
-
 // src: PC_PDB_2019 0x141a1ed00
 const char* CompilerLexer::getSourceName() const
 {
@@ -1500,7 +1491,6 @@ const char* CompilerLexer::getSourceName() const
 }
 }
 }
-}   // namespace f4m_141a1ed00
 
 // @f4 0x141a1ed10
 namespace f4m_141a1ed10 {

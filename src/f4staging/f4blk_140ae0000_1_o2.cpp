@@ -5,6 +5,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedStringCS.h"
+#include "HUDInventoryChangeMessageEvent.h"
 
 // @f4 0x140ae1160
 namespace f4m_140ae1160 {
@@ -108,33 +110,12 @@ Object* FUN_140ae11f0(Object* apThis, unsigned __int64 auiArg1, unsigned __int64
 }   // namespace f4m_140ae11f0
 
 // @f4 0x140ae1230
-namespace f4m_140ae1230 {
-namespace BSStringPool {
-class Entry;
-}
-
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;   // 0x0
-};
-
-struct HUDInventoryChangeMessageEvent
-{
-private:
-    static bool MatchesDisplayName(const HUDInventoryChangeMessageEvent& arLHS, const HUDInventoryChangeMessageEvent& arRHS);
-
-public:
-    char pad00[0x8];
-    BSFixedStringCS FullDisplayName;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140ae1230
-bool HUDInventoryChangeMessageEvent::MatchesDisplayName(const HUDInventoryChangeMessageEvent& arLHS, const HUDInventoryChangeMessageEvent& arRHS)
+bool HUDInventoryChangeMessageEvent::MatchesDisplayName(
+    const HUDInventoryChangeMessageEvent& arLHS, const HUDInventoryChangeMessageEvent& arRHS)
 {
     return arLHS.FullDisplayName.pData == arRHS.FullDisplayName.pData;
 }
-}   // namespace f4m_140ae1230
 
 // @f4 0x140ae1250
 namespace f4m_140ae1250 {

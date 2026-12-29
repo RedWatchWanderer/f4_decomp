@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <Windows.h>
 #include "BSSpinLock.h"
+#include "AddCellGrassTask.h"
+#include "Sky.h"
 
 // @f4 0x140109010
 namespace f4m_140109010 {
@@ -819,19 +821,10 @@ void Container::FUN_140109ab0(uint32_t startIdx, uint32_t count) {
 }   // namespace f4m_140109ab0
 
 // @f4 0x140109b20
-namespace f4m_140109b20 {
-class AddCellGrassTask
-{
-public:
-    virtual ~AddCellGrassTask();
-    virtual void Finish();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140109b20
 void AddCellGrassTask::Finish()
 {
 }
-}   // namespace f4m_140109b20
 
 // @f4 0x140109b30
 namespace f4m_140109b30 {
@@ -999,27 +992,11 @@ void* FUN_140109f80(void* self) { return FUN_1401046b0(self); }
 }   // namespace f4m_140109f80
 
 // @f4 0x140109f90
-namespace f4m_140109f90 {
-class Sun;
-
-class Sky
-{
-public:
-    Sun* GetSun() const;
-private:
-    virtual ~Sky();
-
-public:
-    char pad08[0x78];
-    Sun* pSun;   // 0x80
-};
-
 // src: PC_PDB_2019 0x140109f90
 Sun* Sky::GetSun() const
 {
     return pSun;
 }
-}   // namespace f4m_140109f90
 
 // @f4 0x140109fa0
 namespace f4m_140109fa0 {

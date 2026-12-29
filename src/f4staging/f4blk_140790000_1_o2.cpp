@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "BSPathingActorAttributes.h"
+#include "PathingCoverLocation.h"
+#include "PathingRequestCover.h"
 
 // @f4 0x140791070
 namespace f4m_140791070 {
@@ -249,25 +252,10 @@ void FUN_1407912f0(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_1407912f0
 
 // @f4 0x140791400
-namespace f4m_140791400 {
-class PathingCoverLocation
-{
-public:
-    virtual ~PathingCoverLocation();
-    void SetCoverData(unsigned short aiCoverVal, unsigned short aiStandVal, unsigned short aiCrouchVal, bool abLeftOpen, bool abRightOpen, unsigned char acEdge);
-
-    char pad08[0x54];
-    unsigned char cCoverHeight;   // 0x5C
-    bool bStandCover;   // 0x5D
-    bool bHigherThanCrouch;   // 0x5E
-    bool bLeftEdgeOpen;   // 0x5F
-    bool bRightEdgeOpen;   // 0x60
-    unsigned char cEdge;   // 0x61
-    unsigned char cState;   // 0x62
-};
-
 // src: PC_PDB_2019 0x140791400
-void PathingCoverLocation::SetCoverData(unsigned short aiCoverVal, unsigned short aiStandVal, unsigned short aiCrouchVal, bool abLeftOpen, bool abRightOpen, unsigned char acEdge)
+void PathingCoverLocation::SetCoverData(
+    unsigned short aiCoverVal, unsigned short aiStandVal, unsigned short aiCrouchVal, bool abLeftOpen, bool abRightOpen,
+    unsigned char acEdge)
 {
     cCoverHeight = (uint8_t)aiCoverVal;
     cState = 0;
@@ -277,7 +265,6 @@ void PathingCoverLocation::SetCoverData(unsigned short aiCoverVal, unsigned shor
     bRightEdgeOpen = abRightOpen;
     cEdge = acEdge;
 }
-}   // namespace f4m_140791400
 
 // @f4 0x140791440
 namespace f4m_140791440 {
@@ -832,18 +819,6 @@ void FUN_140791dd0(__int64 a0)
 }   // namespace f4m_140791dd0
 
 // @f4 0x140791de0
-namespace f4m_140791de0 {
-class BSPathingActorAttributes
-{
-public:
-    void SetBipedShape(float afRadius, float afHeight);
-
-    float fRadius;   // 0x0
-    float fHeight;   // 0x4
-    char pad08[0x10];
-    unsigned int uiData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140791de0
 void BSPathingActorAttributes::SetBipedShape(float afRadius, float afHeight)
 {
@@ -852,7 +827,6 @@ void BSPathingActorAttributes::SetBipedShape(float afRadius, float afHeight)
     fRadius = afRadius;
     fHeight = afHeight;
 }
-}   // namespace f4m_140791de0
 
 // @f4 0x140791e00
 namespace f4m_140791e00 {
@@ -873,61 +847,25 @@ void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
 }   // namespace f4m_140791e10
 
 // @f4 0x140791e30
-namespace f4m_140791e30 {
-class PathingRequestCover
-{
-public:
-    virtual ~PathingRequestCover();
-    void SetFindBehindTarget(bool abValue);
-
-    char pad08[0x156];
-    bool bFindBehindTarget;   // 0x15E
-};
-
 // src: PC_PDB_2019 0x140791e30
 void PathingRequestCover::SetFindBehindTarget(bool abValue)
 {
     bFindBehindTarget = abValue;
 }
-}   // namespace f4m_140791e30
 
 // @f4 0x140791e40
-namespace f4m_140791e40 {
-class PathingRequestCover
-{
-public:
-    virtual ~PathingRequestCover();
-    void SetFindBothSides(bool abValue);
-
-    char pad08[0x155];
-    bool bFindBothSides;   // 0x15D
-};
-
 // src: PC_PDB_2019 0x140791e40
 void PathingRequestCover::SetFindBothSides(bool abValue)
 {
     bFindBothSides = abValue;
 }
-}   // namespace f4m_140791e40
 
 // @f4 0x140791e50
-namespace f4m_140791e50 {
-class PathingRequestCover
-{
-public:
-    virtual ~PathingRequestCover();
-    void SetHideCover(bool abValue);
-
-    char pad08[0x159];
-    bool bHideCover;   // 0x161
-};
-
 // src: PC_PDB_2019 0x140791e50
 void PathingRequestCover::SetHideCover(bool abValue)
 {
     bHideCover = abValue;
 }
-}   // namespace f4m_140791e50
 
 // @f4 0x140791e60
 namespace f4m_140791e60 {
@@ -946,61 +884,25 @@ void FUN_140791e70(void* self, float value)
 }   // namespace f4m_140791e70
 
 // @f4 0x140791e80
-namespace f4m_140791e80 {
-class PathingRequestCover
-{
-public:
-    virtual ~PathingRequestCover();
-    void SetMaxResults(unsigned int aiResults);
-
-    char pad08[0x150];
-    unsigned int iMaxResults;   // 0x158
-};
-
 // src: PC_PDB_2019 0x140791e80
 void PathingRequestCover::SetMaxResults(unsigned int aiResults)
 {
     iMaxResults = aiResults;
 }
-}   // namespace f4m_140791e80
 
 // @f4 0x140791e90
-namespace f4m_140791e90 {
-class PathingRequestCover
-{
-public:
-    virtual ~PathingRequestCover();
-    void SetSortDistanceFromTarget(bool abValue);
-
-    char pad08[0x158];
-    bool bSortDistanceFromTarget;   // 0x160
-};
-
 // src: PC_PDB_2019 0x140791e90
 void PathingRequestCover::SetSortDistanceFromTarget(bool abValue)
 {
     bSortDistanceFromTarget = abValue;
 }
-}   // namespace f4m_140791e90
 
 // @f4 0x140791ea0
-namespace f4m_140791ea0 {
-class PathingRequestCover
-{
-public:
-    virtual ~PathingRequestCover();
-    void SetSortFarthestFirst(bool abValue);
-
-    char pad08[0x157];
-    bool bSortFarthestFirst;   // 0x15F
-};
-
 // src: PC_PDB_2019 0x140791ea0
 void PathingRequestCover::SetSortFarthestFirst(bool abValue)
 {
     bSortFarthestFirst = abValue;
 }
-}   // namespace f4m_140791ea0
 
 // @f4 0x140791eb0
 namespace f4m_140791eb0 {

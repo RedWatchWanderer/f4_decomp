@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "MovementControllerNullDataTracker.h"
 
 // @f4 0x1424ef0d0
 namespace f4m_1424ef0d0 {
@@ -63,21 +64,10 @@ void FUN_1424ef130(void* self)
 }   // namespace f4m_1424ef130
 
 // @f4 0x1424ef150
-namespace f4m_1424ef150 {
-struct MovementUpdateDataSmallDelta;
-
-class MovementControllerNullDataTracker
-{
-public:
-    virtual ~MovementControllerNullDataTracker();
-    virtual void TrackData(const MovementUpdateDataSmallDelta&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1424ef150
 void MovementControllerNullDataTracker::TrackData(const MovementUpdateDataSmallDelta&)
 {
 }
-}   // namespace f4m_1424ef150
 
 // @f4 0x1424ef160
 namespace f4m_1424ef160 {

@@ -11,6 +11,7 @@
 #include <float.h>
 #include "TESForm.h"
 #include <type_traits>
+#include "CombatController.h"
 
 // @f4 0x1409b9000
 namespace f4m_1409b9000 {
@@ -217,24 +218,11 @@ uint32_t FUN_1409b91e0(const FieldHolder_u32_8* holder)
 }   // namespace f4m_1409b91e0
 
 // @f4 0x1409b91f0
-namespace f4m_1409b91f0 {
-class CombatBehaviorController;
-
-class CombatController
-{
-public:
-    CombatBehaviorController* QCombatBehaviorController() const;
-
-    char pad00[0x60];
-    CombatBehaviorController* pBehaviorController;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1409b91f0
 CombatBehaviorController* CombatController::QCombatBehaviorController() const
 {
     return pBehaviorController;
 }
-}   // namespace f4m_1409b91f0
 
 // @f4 0x1409b9200
 namespace f4m_1409b9200 {

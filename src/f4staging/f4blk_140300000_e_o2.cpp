@@ -5,6 +5,15 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <cstdint>
+#include "AMMO_DATA.h"
+#include "CombatStyleCloseRangeData.h"
+#include "CombatStyleCoverData.h"
+#include "CombatStyleFlightData.h"
+#include "CombatStyleGeneralData.h"
+#include "CombatStyleLongRangeData.h"
+#include "CombatStyleMeleeData.h"
+#include "TESAmmo.h"
+#include "TESCombatStyle.h"
 
 // @f4 0x14030e010
 namespace f4m_14030e010 {
@@ -657,30 +666,11 @@ bool TESAmmo::FUN_14030e810(const TBO_InstanceData* instance) const
 }   // namespace f4m_14030e810
 
 // @f4 0x14030e820
-namespace f4m_14030e820 {
-class BGSProjectile;
-
-struct AMMO_DATA
-{
-    BGSProjectile* pProjectile;   // 0x0
-};
-
-class TESAmmo
-{
-public:
-    virtual ~TESAmmo();
-    BGSProjectile* GetProjectile() const;
-
-    char pad08[0x158];
-    AMMO_DATA data;   // 0x160
-};
-
 // src: PC_PDB_2019 0x14030e820
 BGSProjectile* TESAmmo::GetProjectile() const
 {
     return data.pProjectile;
 }
-}   // namespace f4m_14030e820
 
 // @f4 0x14030e830
 namespace f4m_14030e830 {
@@ -735,30 +725,11 @@ extern "C" bool FUN_14030e8b0(const TESAmmo*)
 }   // namespace f4m_14030e8b0
 
 // @f4 0x14030e8c0
-namespace f4m_14030e8c0 {
-class BGSProjectile;
-
-struct AMMO_DATA
-{
-    BGSProjectile* pProjectile;   // 0x0
-};
-
-class TESAmmo
-{
-public:
-    virtual ~TESAmmo();
-    void SetProjectile(BGSProjectile* apProjectile);
-
-    char pad08[0x158];
-    AMMO_DATA data;   // 0x160
-};
-
 // src: PC_PDB_2019 0x14030e8c0
 void TESAmmo::SetProjectile(BGSProjectile* apProjectile)
 {
     data.pProjectile = apProjectile;
 }
-}   // namespace f4m_14030e8c0
 
 // @f4 0x14030e8d0
 namespace f4m_14030e8d0 {
@@ -810,203 +781,60 @@ uint64_t** Object::FUN_14030e8f0(uint64_t** result)
 }   // namespace f4m_14030e8f0
 
 // @f4 0x14030e920
-namespace f4m_14030e920 {
-struct CombatStyleGeneralData
-{
-    float fOffensiveMult;   // 0x0
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QOffensiveMult() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e920
 float TESCombatStyle::QOffensiveMult() const
 {
     return GeneralData.fOffensiveMult;
 }
-}   // namespace f4m_14030e920
 
 // @f4 0x14030e930
-namespace f4m_14030e930 {
-struct CombatStyleGeneralData
-{
-    char pad00[0x4];
-    float fDefensiveMult;   // 0x4
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QDefensiveMult() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e930
 float TESCombatStyle::QDefensiveMult() const
 {
     return GeneralData.fDefensiveMult;
 }
-}   // namespace f4m_14030e930
 
 // @f4 0x14030e940
-namespace f4m_14030e940 {
-struct CombatStyleGeneralData
-{
-    char pad00[0x8];
-    float fGroupOffensiveMult;   // 0x8
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QGroupOffensiveMult() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e940
 float TESCombatStyle::QGroupOffensiveMult() const
 {
     return GeneralData.fGroupOffensiveMult;
 }
-}   // namespace f4m_14030e940
 
 // @f4 0x14030e950
-namespace f4m_14030e950 {
-struct CombatStyleGeneralData
-{
-    char pad00[0x24];
-    float fAvoidThreatChance;   // 0x24
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QAvoidThreatChance() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e950
 float TESCombatStyle::QAvoidThreatChance() const
 {
     return GeneralData.fAvoidThreatChance;
 }
-}   // namespace f4m_14030e950
 
 // @f4 0x14030e960
-namespace f4m_14030e960 {
-struct CombatStyleGeneralData
-{
-    char pad00[0x28];
-    float fDodgeThreatChance;   // 0x28
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QDodgeThreatChance() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e960
 float TESCombatStyle::QDodgeThreatChance() const
 {
     return GeneralData.fDodgeThreatChance;
 }
-}   // namespace f4m_14030e960
 
 // @f4 0x14030e970
-namespace f4m_14030e970 {
-struct CombatStyleGeneralData
-{
-    char pad00[0x2c];
-    float fEvadeThreatChance;   // 0x2C
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QEvadeThreatChance() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e970
 float TESCombatStyle::QEvadeThreatChance() const
 {
     return GeneralData.fEvadeThreatChance;
 }
-}   // namespace f4m_14030e970
 
 // @f4 0x14030e980
-namespace f4m_14030e980 {
-struct CombatStyleGeneralData
-{
-    char pad00[0xc];
-    float fMeleeScoreMult;   // 0xC
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QMeleeScoreMult() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e980
 float TESCombatStyle::QMeleeScoreMult() const
 {
     return GeneralData.fMeleeScoreMult;
 }
-}   // namespace f4m_14030e980
 
 // @f4 0x14030e990
-namespace f4m_14030e990 {
-struct CombatStyleGeneralData
-{
-    char pad00[0x14];
-    float fRangedScoreMult;   // 0x14
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QRangedScoreMult() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e990
 float TESCombatStyle::QRangedScoreMult() const
 {
     return GeneralData.fRangedScoreMult;
 }
-}   // namespace f4m_14030e990
 
 // @f4 0x14030e9a0
 namespace f4m_14030e9a0 {
@@ -1051,29 +879,11 @@ float Unknown14030e9b0::FUN_14030e9b0() const
 }   // namespace f4m_14030e9b0
 
 // @f4 0x14030e9c0
-namespace f4m_14030e9c0 {
-struct CombatStyleGeneralData
-{
-    char pad00[0x1c];
-    float fUnarmedScoreMult;   // 0x1C
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QUnarmedScoreMult() const;
-
-    char pad08[0x18];
-    CombatStyleGeneralData GeneralData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14030e9c0
 float TESCombatStyle::QUnarmedScoreMult() const
 {
     return GeneralData.fUnarmedScoreMult;
 }
-}   // namespace f4m_14030e9c0
 
 // @f4 0x14030e9d0
 namespace f4m_14030e9d0 {
@@ -1128,29 +938,11 @@ float Unknown14030e9e0::FUN_14030e9e0() const
 }   // namespace f4m_14030e9e0
 
 // @f4 0x14030e9f0
-namespace f4m_14030e9f0 {
-struct CombatStyleMeleeData
-{
-    char pad00[0x24];
-    float fAttackWhenIncapacitatedMult;   // 0x24
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QAttackWhenIncapacitatedMult() const;
-
-    char pad08[0x48];
-    CombatStyleMeleeData MeleeData;   // 0x50
-};
-
 // src: PC_PDB_2019 0x14030e9f0
 float TESCombatStyle::QAttackWhenIncapacitatedMult() const
 {
     return MeleeData.fAttackWhenIncapacitatedMult;
 }
-}   // namespace f4m_14030e9f0
 
 // @f4 0x14030ea00
 namespace f4m_14030ea00 {
@@ -1454,426 +1246,123 @@ float Unknown14030ea90::FUN_14030ea90() const
 }   // namespace f4m_14030ea90
 
 // @f4 0x14030eaa0
-namespace f4m_14030eaa0 {
-struct CombatStyleCloseRangeData
-{
-    char pad00[0x4];
-    float fFallbackMult;   // 0x4
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QFallbackMult() const;
-
-    char pad08[0x74];
-    CombatStyleCloseRangeData CloseRangeData;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x14030eaa0
 float TESCombatStyle::QFallbackMult() const
 {
     return CloseRangeData.fFallbackMult;
 }
-}   // namespace f4m_14030eaa0
 
 // @f4 0x14030eab0
-namespace f4m_14030eab0 {
-struct CombatStyleCloseRangeData
-{
-    char pad00[0x8];
-    float fFlankDistanceMult;   // 0x8
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QFlankDistanceMult() const;
-
-    char pad08[0x74];
-    CombatStyleCloseRangeData CloseRangeData;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x14030eab0
 float TESCombatStyle::QFlankDistanceMult() const
 {
     return CloseRangeData.fFlankDistanceMult;
 }
-}   // namespace f4m_14030eab0
 
 // @f4 0x14030eac0
-namespace f4m_14030eac0 {
-struct CombatStyleCloseRangeData
-{
-    char pad00[0x28];
-    float fFlankVarianceMult;   // 0x28
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QFlankVarianceMult() const;
-
-    char pad08[0x74];
-    CombatStyleCloseRangeData CloseRangeData;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x14030eac0
 float TESCombatStyle::QFlankVarianceMult() const
 {
     return CloseRangeData.fFlankVarianceMult;
 }
-}   // namespace f4m_14030eac0
 
 // @f4 0x14030ead0
-namespace f4m_14030ead0 {
-struct CombatStyleCloseRangeData
-{
-    char pad00[0xc];
-    float fStalkTimeMult;   // 0xC
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QStalkTimeMult() const;
-
-    char pad08[0x74];
-    CombatStyleCloseRangeData CloseRangeData;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x14030ead0
 float TESCombatStyle::QStalkTimeMult() const
 {
     return CloseRangeData.fStalkTimeMult;
 }
-}   // namespace f4m_14030ead0
 
 // @f4 0x14030eae0
-namespace f4m_14030eae0 {
-struct CombatStyleLongRangeData
-{
-    float fStrafeMult;   // 0x0
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QStrafeMult() const;
-
-    char pad08[0xa0];
-    CombatStyleLongRangeData LongRangeData;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x14030eae0
 float TESCombatStyle::QStrafeMult() const
 {
     return LongRangeData.fStrafeMult;
 }
-}   // namespace f4m_14030eae0
 
 // @f4 0x14030eaf0
-namespace f4m_14030eaf0 {
-struct CombatStyleLongRangeData
-{
-    char pad00[0x4];
-    float fAdjustRangeMult;   // 0x4
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QAdjustRangeMult() const;
-
-    char pad08[0xa0];
-    CombatStyleLongRangeData LongRangeData;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x14030eaf0
 float TESCombatStyle::QAdjustRangeMult() const
 {
     return LongRangeData.fAdjustRangeMult;
 }
-}   // namespace f4m_14030eaf0
 
 // @f4 0x14030eb00
-namespace f4m_14030eb00 {
-struct CombatStyleLongRangeData
-{
-    char pad00[0x8];
-    float fCrouchMult;   // 0x8
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QCrouchMult() const;
-
-    char pad08[0xa0];
-    CombatStyleLongRangeData LongRangeData;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x14030eb00
 float TESCombatStyle::QCrouchMult() const
 {
     return LongRangeData.fCrouchMult;
 }
-}   // namespace f4m_14030eb00
 
 // @f4 0x14030eb10
-namespace f4m_14030eb10 {
-struct CombatStyleLongRangeData
-{
-    char pad00[0xc];
-    float fWaitMult;   // 0xC
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QWaitMult() const;
-
-    char pad08[0xa0];
-    CombatStyleLongRangeData LongRangeData;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x14030eb10
 float TESCombatStyle::QWaitMult() const
 {
     return LongRangeData.fWaitMult;
 }
-}   // namespace f4m_14030eb10
 
 // @f4 0x14030eb20
-namespace f4m_14030eb20 {
-struct CombatStyleLongRangeData
-{
-    char pad00[0x10];
-    float fRangeMult;   // 0x10
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QRangeMult() const;
-
-    char pad08[0xa0];
-    CombatStyleLongRangeData LongRangeData;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x14030eb20
 float TESCombatStyle::QRangeMult() const
 {
     return LongRangeData.fRangeMult;
 }
-}   // namespace f4m_14030eb20
 
 // @f4 0x14030eb30
-namespace f4m_14030eb30 {
-struct CombatStyleCoverData
-{
-    float fCoverSearchDistanceMult;   // 0x0
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QCoverSearchDistanceMult() const;
-
-    char pad08[0xb4];
-    CombatStyleCoverData CoverData;   // 0xBC
-};
-
 // src: PC_PDB_2019 0x14030eb30
 float TESCombatStyle::QCoverSearchDistanceMult() const
 {
     return CoverData.fCoverSearchDistanceMult;
 }
-}   // namespace f4m_14030eb30
 
 // @f4 0x14030eb40
-namespace f4m_14030eb40 {
-struct CombatStyleFlightData
-{
-    float fHoverChance;   // 0x0
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QHoverChance() const;
-
-    char pad08[0xb8];
-    CombatStyleFlightData FlightData;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14030eb40
 float TESCombatStyle::QHoverChance() const
 {
     return FlightData.fHoverChance;
 }
-}   // namespace f4m_14030eb40
 
 // @f4 0x14030eb50
-namespace f4m_14030eb50 {
-struct CombatStyleFlightData
-{
-    char pad00[0x4];
-    float fDiveBombChance;   // 0x4
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QDiveBombChance() const;
-
-    char pad08[0xb8];
-    CombatStyleFlightData FlightData;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14030eb50
 float TESCombatStyle::QDiveBombChance() const
 {
     return FlightData.fDiveBombChance;
 }
-}   // namespace f4m_14030eb50
 
 // @f4 0x14030eb60
-namespace f4m_14030eb60 {
-struct CombatStyleFlightData
-{
-    char pad00[0x8];
-    float fGroundAttackChance;   // 0x8
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QGroundAttackChance() const;
-
-    char pad08[0xb8];
-    CombatStyleFlightData FlightData;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14030eb60
 float TESCombatStyle::QGroundAttackChance() const
 {
     return FlightData.fGroundAttackChance;
 }
-}   // namespace f4m_14030eb60
 
 // @f4 0x14030eb70
-namespace f4m_14030eb70 {
-struct CombatStyleFlightData
-{
-    char pad00[0xc];
-    float fHoverTimeMult;   // 0xC
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QHoverTimeMult() const;
-
-    char pad08[0xb8];
-    CombatStyleFlightData FlightData;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14030eb70
 float TESCombatStyle::QHoverTimeMult() const
 {
     return FlightData.fHoverTimeMult;
 }
-}   // namespace f4m_14030eb70
 
 // @f4 0x14030eb80
-namespace f4m_14030eb80 {
-struct CombatStyleFlightData
-{
-    char pad00[0x10];
-    float fGroundAttackTimeMult;   // 0x10
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QGroundAttackTimeMult() const;
-
-    char pad08[0xb8];
-    CombatStyleFlightData FlightData;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14030eb80
 float TESCombatStyle::QGroundAttackTimeMult() const
 {
     return FlightData.fGroundAttackTimeMult;
 }
-}   // namespace f4m_14030eb80
 
 // @f4 0x14030eb90
-namespace f4m_14030eb90 {
-struct CombatStyleFlightData
-{
-    char pad00[0x14];
-    float fPerchAttackChance;   // 0x14
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QPerchAttackChance() const;
-
-    char pad08[0xb8];
-    CombatStyleFlightData FlightData;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14030eb90
 float TESCombatStyle::QPerchAttackChance() const
 {
     return FlightData.fPerchAttackChance;
 }
-}   // namespace f4m_14030eb90
 
 // @f4 0x14030eba0
-namespace f4m_14030eba0 {
-struct CombatStyleFlightData
-{
-    char pad00[0x18];
-    float fPerchAttackTimeMult;   // 0x18
-};
-
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    float QPerchAttackTimeMult() const;
-
-    char pad08[0xb8];
-    CombatStyleFlightData FlightData;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14030eba0
 float TESCombatStyle::QPerchAttackTimeMult() const
 {
     return FlightData.fPerchAttackTimeMult;
 }
-}   // namespace f4m_14030eba0
 
 // @f4 0x14030ebb0
 namespace f4m_14030ebb0 {

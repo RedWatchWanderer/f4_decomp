@@ -4,6 +4,10 @@
 #include <stdarg.h>
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_GFxInitImportActions.h"
+#include "Scaleform_GFx_LoadProcess.h"
+#include "Scaleform_GFx_RemoveObject2Tag.h"
 
 // @f4 0x142136000
 namespace f4m_142136000 {
@@ -371,16 +375,8 @@ void* FUN_142136200(Object* apArg1)
 }   // namespace f4m_142136200
 
 // @f4 0x142136270
-namespace f4m_142136270 {
 namespace Scaleform {
 namespace GFx {
-class ExecuteTag
-{
-public:
-    virtual ~ExecuteTag();
-    virtual bool IsActionTag() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x142136270
 bool ExecuteTag::IsActionTag() const
 {
@@ -388,7 +384,6 @@ bool ExecuteTag::IsActionTag() const
 }
 }
 }
-}   // namespace f4m_142136270
 
 // @f4 0x142136280
 namespace f4m_142136280 {
@@ -444,16 +439,8 @@ bool Scaleform::GFx::ResourceHandle::IsIndex() const
 }   // namespace f4m_142136290
 
 // @f4 0x1421362a0
-namespace f4m_1421362a0 {
 namespace Scaleform {
 namespace GFx {
-class ExecuteTag
-{
-public:
-    virtual ~ExecuteTag();
-    virtual bool IsInitImportActionsTag() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1421362a0
 bool ExecuteTag::IsInitImportActionsTag() const
 {
@@ -461,19 +448,10 @@ bool ExecuteTag::IsInitImportActionsTag() const
 }
 }
 }
-}   // namespace f4m_1421362a0
 
 // @f4 0x1421362b0
-namespace f4m_1421362b0 {
 namespace Scaleform {
 namespace GFx {
-class GFxInitImportActions
-{
-public:
-    virtual ~GFxInitImportActions();
-    virtual bool IsInitImportActionsTag() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1421362b0
 bool GFxInitImportActions::IsInitImportActionsTag() const
 {
@@ -481,18 +459,10 @@ bool GFxInitImportActions::IsInitImportActionsTag() const
 }
 }
 }
-}   // namespace f4m_1421362b0
 
 // @f4 0x1421362c0
-namespace f4m_1421362c0 {
 namespace Scaleform {
 namespace GFx {
-class LoadProcess
-{
-public:
-    bool IsLoadingImageData() const;
-};
-
 // src: PC_PDB_2019 0x1421362c0
 bool LoadProcess::IsLoadingImageData() const
 {
@@ -500,7 +470,6 @@ bool LoadProcess::IsLoadingImageData() const
 }
 }
 }
-}   // namespace f4m_1421362c0
 
 // @f4 0x1421362d0
 namespace f4m_1421362d0 {
@@ -548,16 +517,8 @@ bool FUN_142136310()
 }   // namespace f4m_142136310
 
 // @f4 0x142136320
-namespace f4m_142136320 {
 namespace Scaleform {
 namespace GFx {
-class ExecuteTag
-{
-public:
-    virtual ~ExecuteTag();
-    virtual bool IsRemoveTag() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142136320
 bool ExecuteTag::IsRemoveTag() const
 {
@@ -565,19 +526,10 @@ bool ExecuteTag::IsRemoveTag() const
 }
 }
 }
-}   // namespace f4m_142136320
 
 // @f4 0x142136330
-namespace f4m_142136330 {
 namespace Scaleform {
 namespace GFx {
-class RemoveObject2Tag
-{
-public:
-    virtual ~RemoveObject2Tag();
-    virtual bool IsRemoveTag() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142136330
 bool RemoveObject2Tag::IsRemoveTag() const
 {
@@ -585,7 +537,6 @@ bool RemoveObject2Tag::IsRemoveTag() const
 }
 }
 }
-}   // namespace f4m_142136330
 
 // @f4 0x142136340
 namespace f4m_142136340 {

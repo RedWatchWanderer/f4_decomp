@@ -7,6 +7,9 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "FACTION_CRIME_DATA.h"
+#include "FACTION_DATA.h"
+#include "TESFaction.h"
 
 // @f4 0x1405a7020
 namespace f4m_1405a7020 {
@@ -995,31 +998,11 @@ uint32_t Object_1405a7c40::FUN_1405a7c40() const
 }   // namespace f4m_1405a7c40
 
 // @f4 0x1405a7c50
-namespace f4m_1405a7c50 {
-class BGSListForm;
-
-struct FACTION_CRIME_DATA
-{
-    char pad00[0x20];
-    BGSListForm* pCrimeGroup;   // 0x20
-};
-
-class TESFaction
-{
-public:
-    virtual ~TESFaction();
-    BGSListForm* QCrimeGroup() const;
-
-    char pad08[0x58];
-    FACTION_CRIME_DATA CrimeData;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1405a7c50
 BGSListForm* TESFaction::QCrimeGroup() const
 {
     return CrimeData.pCrimeGroup;
 }
-}   // namespace f4m_1405a7c50
 
 // @f4 0x1405a7c60
 namespace f4m_1405a7c60 {
@@ -1094,22 +1077,6 @@ unsigned char FUN_1405a7c80(const Record_1405a7c80* record)
 }   // namespace f4m_1405a7c80
 
 // @f4 0x1405a7c90
-namespace f4m_1405a7c90 {
-struct FACTION_DATA
-{
-    unsigned int iFlags;   // 0x0
-};
-
-class TESFaction
-{
-public:
-    virtual ~TESFaction();
-    bool QIgnoreStealing() const;
-
-    char pad08[0x50];
-    FACTION_DATA data;   // 0x58
-};
-
 // src: PC_PDB_2019 0x1405a7c90
 bool TESFaction::QIgnoreStealing() const
 {
@@ -1117,7 +1084,6 @@ bool TESFaction::QIgnoreStealing() const
         return true;
     return false;
 }
-}   // namespace f4m_1405a7c90
 
 // @f4 0x1405a7ca0
 namespace f4m_1405a7ca0 {

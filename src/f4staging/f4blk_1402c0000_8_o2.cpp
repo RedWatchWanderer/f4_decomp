@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BGSSceneAction.h"
+#include "BGSSceneActionStartScene.h"
 
 // @f4 0x1402c8020
 namespace f4m_1402c8020 {
@@ -375,28 +377,11 @@ void FUN_1402c8d10(Object* apThis)
 }   // namespace f4m_1402c8d10
 
 // @f4 0x1402c8d30
-namespace f4m_1402c8d30 {
-class BGSScene;
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void ResetActionData(BGSScene* apParentScene);   // slot 15 in the game
-};
-
-class BGSSceneActionStartScene : public BGSSceneAction
-{
-public:
-    virtual void ResetActionData(BGSScene* apParentScene);   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1402c8d30
 void BGSSceneActionStartScene::ResetActionData(BGSScene* apParentScene)
 {
     BGSSceneAction::ResetActionData(apParentScene);
 }
-}   // namespace f4m_1402c8d30
 
 // @f4 0x1402c8d40
 namespace f4m_1402c8d40 {

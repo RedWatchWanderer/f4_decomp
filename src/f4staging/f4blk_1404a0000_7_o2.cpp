@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BGSCollisionLayer.h"
+#include "TESForm.h"
 
 // @f4 0x1404a7290
 namespace f4m_1404a7290 {
@@ -47,26 +49,11 @@ void BGSCollisionLayer::FUN_1404a7290()
 }   // namespace f4m_1404a7290
 
 // @f4 0x1404a72c0
-namespace f4m_1404a72c0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void SetDelete(bool abDeleted);   // slot 40 in the game
-};
-
-class BGSCollisionLayer : public TESForm
-{
-public:
-    virtual void SetDelete(bool abDeleted);   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x1404a72c0
 void BGSCollisionLayer::SetDelete(bool abDeleted)
 {
     TESForm::SetDelete(abDeleted);
 }
-}   // namespace f4m_1404a72c0
 
 // @f4 0x1404a72d0
 namespace f4m_1404a72d0 {

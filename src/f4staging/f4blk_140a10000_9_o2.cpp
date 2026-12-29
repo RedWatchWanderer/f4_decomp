@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
+#include "HUDAmmoCountModel.h"
 
 // @f4 0x140a19060
 namespace f4m_140a19060 {
@@ -637,21 +638,11 @@ bool FUN_140a19ba0(void* context, Entry140a19ba0** item)
 }   // namespace f4m_140a19ba0
 
 // @f4 0x140a19bf0
-namespace f4m_140a19bf0 {
-class HUDAmmoCountModel
-{
-public:
-    void UpdateHUDModel();
-private:
-    void UpdateAmmoCount();
-};
-
 // src: PC_PDB_2019 0x140a19bf0
 void HUDAmmoCountModel::UpdateHUDModel()
 {
     UpdateAmmoCount();
 }
-}   // namespace f4m_140a19bf0
 
 // @f4 0x140a19ee0
 namespace f4m_140a19ee0 {

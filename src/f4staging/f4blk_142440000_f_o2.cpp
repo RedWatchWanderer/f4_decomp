@@ -2,6 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_BlendModeEffect.h"
+#include "Scaleform_Render_BundleEntry.h"
+#include "Scaleform_Render_FilterEffect.h"
+#include "Scaleform_Render_MaskEffect.h"
+#include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
+#include "Scaleform_Render_ProjectionMatrix3DEffect.h"
+#include "Scaleform_Render_SortKey.h"
+#include "Scaleform_Render_UserDataEffect.h"
+#include "Scaleform_Render_ViewMatrix3DEffect.h"
 
 // @f4 0x14244f040
 namespace f4m_14244f040 {
@@ -685,18 +694,8 @@ void CacheEffect::ChainNextDefault(BundleEntryRange* chain, BundleEntry& StartEn
 }   // namespace f4m_14244f940
 
 // @f4 0x14244f980
-namespace f4m_14244f980 {
 namespace Scaleform {
 namespace Render {
-class SortKey
-{
-public:
-    void* GetData() const;
-
-    char pad00[0x8];
-    void* Data;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14244f980
 void* SortKey::GetData() const
 {
@@ -704,7 +703,6 @@ void* SortKey::GetData() const
 }
 }
 }
-}   // namespace f4m_14244f980
 
 // @f4 0x14244f990
 namespace f4m_14244f990 {
@@ -976,28 +974,8 @@ void FUN_14244fa80(FUN_14244fa40_Param* a1, FUN_14244fa40_Out* a2) {
 }   // namespace f4m_14244fa80
 
 // @f4 0x14244faa0
-namespace f4m_14244faa0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode;
-
-class BundleEntry
-{
-public:
-    char pad00[0x38];
-    TreeCacheNode* pSourceNode;   // 0x38
-};
-
-class BlendModeEffect
-{
-public:
-    virtual ~BlendModeEffect();
-    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
-
-    char pad08[0x10];
-    BundleEntry StartEntry;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14244faa0
 TreeCacheNode* BlendModeEffect::GetSourceNode() const
 {
@@ -1005,31 +983,10 @@ TreeCacheNode* BlendModeEffect::GetSourceNode() const
 }
 }
 }
-}   // namespace f4m_14244faa0
 
 // @f4 0x14244fab0
-namespace f4m_14244fab0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode;
-
-class BundleEntry
-{
-public:
-    char pad00[0x38];
-    TreeCacheNode* pSourceNode;   // 0x38
-};
-
-class FilterEffect
-{
-public:
-    virtual ~FilterEffect();
-    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
-
-    char pad08[0x18];
-    BundleEntry StartEntry;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14244fab0
 TreeCacheNode* FilterEffect::GetSourceNode() const
 {
@@ -1037,31 +994,10 @@ TreeCacheNode* FilterEffect::GetSourceNode() const
 }
 }
 }
-}   // namespace f4m_14244fab0
 
 // @f4 0x14244fac0
-namespace f4m_14244fac0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode;
-
-class BundleEntry
-{
-public:
-    char pad00[0x38];
-    TreeCacheNode* pSourceNode;   // 0x38
-};
-
-class MaskEffect
-{
-public:
-    virtual ~MaskEffect();
-    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
-
-    char pad08[0x10];
-    BundleEntry StartEntry;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14244fac0
 TreeCacheNode* MaskEffect::GetSourceNode() const
 {
@@ -1069,31 +1005,10 @@ TreeCacheNode* MaskEffect::GetSourceNode() const
 }
 }
 }
-}   // namespace f4m_14244fac0
 
 // @f4 0x14244fad0
-namespace f4m_14244fad0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode;
-
-class BundleEntry
-{
-public:
-    char pad00[0x38];
-    TreeCacheNode* pSourceNode;   // 0x38
-};
-
-class ProjectionMatrix3DEffect
-{
-public:
-    virtual ~ProjectionMatrix3DEffect();
-    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
-
-    char pad08[0x10];
-    BundleEntry StartEntry;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14244fad0
 TreeCacheNode* ProjectionMatrix3DEffect::GetSourceNode() const
 {
@@ -1101,31 +1016,10 @@ TreeCacheNode* ProjectionMatrix3DEffect::GetSourceNode() const
 }
 }
 }
-}   // namespace f4m_14244fad0
 
 // @f4 0x14244fae0
-namespace f4m_14244fae0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode;
-
-class BundleEntry
-{
-public:
-    char pad00[0x38];
-    TreeCacheNode* pSourceNode;   // 0x38
-};
-
-class UserDataEffect
-{
-public:
-    virtual ~UserDataEffect();
-    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
-
-    char pad08[0x10];
-    BundleEntry StartEntry;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14244fae0
 TreeCacheNode* UserDataEffect::GetSourceNode() const
 {
@@ -1133,31 +1027,10 @@ TreeCacheNode* UserDataEffect::GetSourceNode() const
 }
 }
 }
-}   // namespace f4m_14244fae0
 
 // @f4 0x14244faf0
-namespace f4m_14244faf0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode;
-
-class BundleEntry
-{
-public:
-    char pad00[0x38];
-    TreeCacheNode* pSourceNode;   // 0x38
-};
-
-class ViewMatrix3DEffect
-{
-public:
-    virtual ~ViewMatrix3DEffect();
-    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
-
-    char pad08[0x10];
-    BundleEntry StartEntry;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14244faf0
 TreeCacheNode* ViewMatrix3DEffect::GetSourceNode() const
 {
@@ -1165,7 +1038,6 @@ TreeCacheNode* ViewMatrix3DEffect::GetSourceNode() const
 }
 }
 }
-}   // namespace f4m_14244faf0
 
 // @f4 0x14244fb00
 namespace f4m_14244fb00 {
@@ -1372,17 +1244,8 @@ bool Object_14244fbb0::FUN_14244fbb0() const
 }   // namespace f4m_14244fbb0
 
 // @f4 0x14244fbc0
-namespace f4m_14244fbc0 {
 namespace Scaleform {
 namespace Render {
-class BundleEntry
-{
-public:
-    void SetNextPattern(BundleEntry* nextPattern);
-
-    BundleEntry* pNextPattern;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14244fbc0
 void BundleEntry::SetNextPattern(BundleEntry* nextPattern)
 {
@@ -1390,20 +1253,11 @@ void BundleEntry::SetNextPattern(BundleEntry* nextPattern)
 }
 }
 }
-}   // namespace f4m_14244fbc0
 
 // @f4 0x14244fbd0
-namespace f4m_14244fbd0 {
 namespace Scaleform {
 namespace Render {
 namespace MatrixPoolImpl {
-class HMatrix
-{
-public:
-    void SetUserData(const void* data, unsigned __int64 size);
-    void SetUserDataFloat(const float* data, unsigned __int64 count);
-};
-
 // src: PC_PDB_2019 0x14244fbd0
 void HMatrix::SetUserDataFloat(const float* data, unsigned __int64 count)
 {
@@ -1412,4 +1266,4 @@ void HMatrix::SetUserDataFloat(const float* data, unsigned __int64 count)
 }
 }
 }
-}   // namespace f4m_14244fbd0
+

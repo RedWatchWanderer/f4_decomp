@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <new>
+#include "hkbnpSerializedRagdollInterface.h"
 
 // @f4 0x141734020
 namespace f4m_141734020 {
@@ -1114,40 +1115,18 @@ extern "C" void FUN_141734b10()
 }   // namespace f4m_141734b10
 
 // @f4 0x141734b20
-namespace f4m_141734b20 {
-class hkReferencedObject;
-
-class hkbnpSerializedRagdollInterface
-{
-public:
-    virtual ~hkbnpSerializedRagdollInterface();
-    virtual hkReferencedObject* getRigidBodyOfBone(int) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141734b20
 hkReferencedObject* hkbnpSerializedRagdollInterface::getRigidBodyOfBone(int) const
 {
     return NULL;
 }
-}   // namespace f4m_141734b20
 
 // @f4 0x141734b30
-namespace f4m_141734b30 {
-class hkReferencedObject;
-
-class hkbnpSerializedRagdollInterface
-{
-public:
-    virtual ~hkbnpSerializedRagdollInterface();
-    virtual hkReferencedObject* getConstraintOfBone(int) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141734b30
 hkReferencedObject* hkbnpSerializedRagdollInterface::getConstraintOfBone(int) const
 {
     return NULL;
 }
-}   // namespace f4m_141734b30
 
 // @f4 0x141734b40
 namespace f4m_141734b40 {

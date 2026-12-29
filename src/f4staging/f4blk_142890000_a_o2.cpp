@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSDirectoryMonitor.h"
+#include "BSFogProperty.h"
+#include "BSResourceReloadManager.h"
 
 // @f4 0x14289a420
 namespace f4m_14289a420 {
@@ -262,19 +265,11 @@ void FUN_14289a7b0(Object* apThis, float afArg1)
 }   // namespace f4m_14289a7b0
 
 // @f4 0x14289a7e0
-namespace f4m_14289a7e0 {
-class BSFogProperty
-{
-public:
-    bool GetFog() const;
-};
-
 // src: PC_PDB_2019 0x14289a7e0
 bool BSFogProperty::GetFog() const
 {
     return false;
 }
-}   // namespace f4m_14289a7e0
 
 // @f4 0x14289a7f0
 namespace f4m_14289a7f0 {
@@ -385,45 +380,16 @@ void Mgr::FUN_14289a8b0() {
 }   // namespace f4m_14289a8b0
 
 // @f4 0x14289a9b0
-namespace f4m_14289a9b0 {
-class BSDirectoryMonitor
-{
-public:
-    void StopMonitoring();
-
-    char pad00[0x8];
-};
-
-class BSResourceReloadManager
-{
-public:
-    void Shutdown();
-
-    char pad00[0x18];
-    BSDirectoryMonitor TextureDirectoryMonitor;   // 0x18
-    BSDirectoryMonitor MaterialDirectoryMonitor;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14289a9b0
 void BSResourceReloadManager::Shutdown()
 {
     TextureDirectoryMonitor.StopMonitoring();
     MaterialDirectoryMonitor.StopMonitoring();
 }
-}   // namespace f4m_14289a9b0
 
 // @f4 0x14289a9e0
-namespace f4m_14289a9e0 {
-class NiAVObject;
-
-class BSResourceReloadManager
-{
-public:
-    void Update(NiAVObject* apWorldRoot);
-};
-
 // src: PC_PDB_2019 0x14289a9e0
 void BSResourceReloadManager::Update(NiAVObject* apWorldRoot)
 {
 }
-}   // namespace f4m_14289a9e0
+

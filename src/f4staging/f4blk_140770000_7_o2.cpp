@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "PathingDoor.h"
 
 // @f4 0x140777050
 namespace f4m_140777050 {
@@ -705,23 +706,11 @@ uint32_t PathingDoor::GetType()
 }   // namespace f4m_140777a70
 
 // @f4 0x140777aa0
-namespace f4m_140777aa0 {
-class PathingDoor
-{
-public:
-    virtual ~PathingDoor();
-    virtual unsigned int GetNumericID() const;   // slot 2 in the game
-
-    char pad08[0x8];
-    unsigned int DoorID;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140777aa0
 unsigned int PathingDoor::GetNumericID() const
 {
     return DoorID;
 }
-}   // namespace f4m_140777aa0
 
 // @f4 0x140777ab0
 namespace f4m_140777ab0 {

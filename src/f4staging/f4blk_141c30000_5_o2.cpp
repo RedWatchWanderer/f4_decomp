@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include <string.h>
 #include "NiRefObject.h"
+#include "NiBSplineBasisData.h"
+#include "NiBSplineData.h"
+#include "NiObject.h"
 
 // @f4 0x141c35010
 namespace f4m_141c35010 {
@@ -92,14 +95,7 @@ void* FUN_141c35110(void* self)
 }   // namespace f4m_141c35110
 
 // @f4 0x141c35120
-namespace f4m_141c35120 {
 class NiObject;
-
-class NiBSplineBasisData
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_NiBSplineBasisData {
 // src: PC_PDB_2019 0x141c35120
@@ -108,7 +104,6 @@ NiObject* Create()
     return NiBSplineBasisData::CreateObject();
 }
 }
-}   // namespace f4m_141c35120
 
 // @f4 0x141c35130
 namespace f4m_141c35130 {
@@ -272,52 +267,18 @@ void FUN_141c35240(int64_t argument1,int64_t argument2)
 }   // namespace f4m_141c35240
 
 // @f4 0x141c35320
-namespace f4m_141c35320 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiBSplineData : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c35320
 void NiBSplineData::LinkObject(NiStream& stream)
 {
     NiObject::LinkObject(stream);
 }
-}   // namespace f4m_141c35320
 
 // @f4 0x141c35330
-namespace f4m_141c35330 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiBSplineData : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c35330
 bool NiBSplineData::RegisterStreamables(NiStream& stream)
 {
     return NiObject::RegisterStreamables(stream);
 }
-}   // namespace f4m_141c35330
 
 // @f4 0x141c35340
 namespace f4m_141c35340 {
@@ -863,14 +824,7 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
 }   // namespace f4m_141c359d0
 
 // @f4 0x141c35c50
-namespace f4m_141c35c50 {
 class NiObject;
-
-class NiBSplineData
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_NiBSplineData {
 // src: PC_PDB_2019 0x141c35c50
@@ -879,7 +833,6 @@ NiObject* Create()
     return NiBSplineData::CreateObject();
 }
 }
-}   // namespace f4m_141c35c50
 
 // @f4 0x141c35c60
 namespace f4m_141c35c60 {

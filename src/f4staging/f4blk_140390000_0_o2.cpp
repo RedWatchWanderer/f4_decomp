@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <float.h>
+#include "BGSShaderParticleGeometryData.h"
+#include "BSEffectShaderProperty.h"
 
 // @f4 0x140390020
 namespace f4m_140390020 {
@@ -870,19 +872,11 @@ uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint3
 }   // namespace f4m_140390970
 
 // @f4 0x140390980
-namespace f4m_140390980 {
-class BGSShaderParticleGeometryData
-{
-public:
-    static unsigned int QDefaultBoxSize();
-};
-
 // src: PC_PDB_2019 0x140390980
 unsigned int BGSShaderParticleGeometryData::QDefaultBoxSize()
 {
     return 0x1000;
 }
-}   // namespace f4m_140390980
 
 // @f4 0x140390990
 namespace f4m_140390990 {
@@ -893,25 +887,11 @@ float FUN_140390990(const void* self)
 }   // namespace f4m_140390990
 
 // @f4 0x1403909a0
-namespace f4m_1403909a0 {
-class BSParticleShaderCubeEmitter;
-
-class BSEffectShaderProperty
-{
-public:
-    virtual ~BSEffectShaderProperty();
-    BSParticleShaderCubeEmitter* QEnvCubeEmitter() const;
-
-    char pad08[0x68];
-    BSParticleShaderCubeEmitter* pEnvCubeEmitter;   // 0x70
-};
-
 // src: PC_PDB_2019 0x1403909a0
 BSParticleShaderCubeEmitter* BSEffectShaderProperty::QEnvCubeEmitter() const
 {
     return pEnvCubeEmitter;
 }
-}   // namespace f4m_1403909a0
 
 // @f4 0x1403909b0
 namespace f4m_1403909b0 {
@@ -1005,25 +985,11 @@ void FUN_140390a50_Table::FUN_140390a50(uint32_t index, float value)
 }   // namespace f4m_140390a50
 
 // @f4 0x140390a80
-namespace f4m_140390a80 {
-class BSParticleShaderCubeEmitter;
-
-class BSEffectShaderProperty
-{
-public:
-    virtual ~BSEffectShaderProperty();
-    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter* apEmitter);
-
-    char pad08[0x68];
-    BSParticleShaderCubeEmitter* pEnvCubeEmitter;   // 0x70
-};
-
 // src: PC_PDB_2019 0x140390a80
 void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* apEmitter)
 {
     pEnvCubeEmitter = apEmitter;
 }
-}   // namespace f4m_140390a80
 
 // @f4 0x140390a90
 namespace f4m_140390a90 {

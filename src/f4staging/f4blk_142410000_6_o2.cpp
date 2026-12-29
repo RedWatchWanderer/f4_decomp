@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142410000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Classes_fl_gfx_GamePad.h"
 
 
 // @f4 0x142416290
@@ -651,18 +652,11 @@ void InteractiveObjectEx::setTopmostLevel(const Value& result, Instances::fl_dis
 }   // namespace f4m_142416740
 
 // @f4 0x142416b80
-namespace f4m_142416b80 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_gfx {
-class GamePad
-{
-public:
-    void supportsAnalogEvents(bool& result);
-};
-
 // src: PC_PDB_2019 0x142416b80
 void GamePad::supportsAnalogEvents(bool& result)
 {
@@ -673,4 +667,4 @@ void GamePad::supportsAnalogEvents(bool& result)
 }
 }
 }
-}   // namespace f4m_142416b80
+

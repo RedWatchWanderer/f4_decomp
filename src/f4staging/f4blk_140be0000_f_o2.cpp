@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "WorkshopMenu.h"
 
 
 // @f4 0x140befce0
@@ -32,13 +33,6 @@ void WorkshopMenu::PreDisplay()
 }   // namespace f4m_140befce0
 
 // @f4 0x140befe30
-namespace f4m_140befe30 {
-class WorkshopMenu
-{
-public:
-    static void CloseWorkshop(bool aAllowReentry);
-};
-
 namespace Workshop {
 void RequestExitWorkshop(bool aAllowReentry);
 }
@@ -48,7 +42,6 @@ void WorkshopMenu::CloseWorkshop(bool aAllowReentry)
 {
     Workshop::RequestExitWorkshop(aAllowReentry);
 }
-}   // namespace f4m_140befe30
 
 // @f4 0x140befe40
 namespace f4m_140befe40 {

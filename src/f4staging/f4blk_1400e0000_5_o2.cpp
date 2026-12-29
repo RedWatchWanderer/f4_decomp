@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "ModelLoader.h"
 
 // @f4 0x1400e51a0
 namespace f4m_1400e51a0 {
@@ -53,18 +54,10 @@ void FUN_1400e5630(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_1400e5630
 
 // @f4 0x1400e57f0
-namespace f4m_1400e57f0 {
-class ModelLoader
-{
-public:
-    void SetThreadAffinityEnabled(bool aEnabled);
-};
-
 // src: PC_PDB_2019 0x1400e57f0
 void ModelLoader::SetThreadAffinityEnabled(bool aEnabled)
 {
 }
-}   // namespace f4m_1400e57f0
 
 // @f4 0x1400e5800
 namespace f4m_1400e5800 {

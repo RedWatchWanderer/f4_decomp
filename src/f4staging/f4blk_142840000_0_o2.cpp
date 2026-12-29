@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSPackedCombinedGeomDataExtra.h"
 
 // @f4 0x142840110
 namespace f4m_142840110 {
@@ -790,20 +791,11 @@ const NiRTTI* BSPackedCombinedGeomDataExtra_GetRTTI(const BSPackedCombinedGeomDa
 }   // namespace f4m_142840f20
 
 // @f4 0x142840f30
-namespace f4m_142840f30 {
-class BSPackedCombinedGeomDataExtra
-{
-public:
-    virtual ~BSPackedCombinedGeomDataExtra();
-    virtual bool KeepForExport() const;   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x142840f30
 bool BSPackedCombinedGeomDataExtra::KeepForExport() const
 {
     return true;
 }
-}   // namespace f4m_142840f30
 
 // @f4 0x142840f40
 namespace f4m_142840f40 {

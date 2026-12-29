@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "Script.h"
 
 // @f4 0x1404f2400
 namespace f4m_1404f2400 {
@@ -961,23 +962,13 @@ bool Cmd_ForceValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 }   // namespace f4m_1404f2b90
 
 // @f4 0x1404f2ca0
-namespace f4m_1404f2ca0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool RadioShutOffFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1404f2ca0
-bool Script::RadioShutOffFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::RadioShutOffFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1404f2ca0
 
 // @f4 0x1404f2cb0
 namespace f4m_1404f2cb0 {

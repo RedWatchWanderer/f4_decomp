@@ -4,6 +4,9 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArenaScrapAllocBase.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141b13030
 namespace f4m_141b13030 {
@@ -302,31 +305,11 @@ void FUN_141b13890()
 }   // namespace f4m_141b13890
 
 // @f4 0x141b138a0
-namespace f4m_141b138a0 {
-class ScrapHeap;
-
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;   // 0x0
-};
-
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-};
-
-struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
-{
-    void* Allocate(unsigned int auiSize) const;
-};
-
 // src: PC_PDB_2019 0x141b138a0
 void* BSTObjectArenaScrapAlloc::Allocate(unsigned int auiSize) const
 {
     return pScrapHeap->Allocate(auiSize, 8);
 }
-}   // namespace f4m_141b138a0
 
 // @f4 0x141b138c0
 namespace f4m_141b138c0 {
@@ -557,41 +540,19 @@ bool FindTrimmedStringBounds(const char* text, size_t* first, size_t* last)
 }   // namespace f4m_141b13cf0
 
 // @f4 0x141b13d90
-namespace f4m_141b13d90 {
-class ScrapHeap
-{
-public:
-    virtual ~ScrapHeap();
-    void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-private:
-    virtual void* AllocateAlignImpl(unsigned __int64 aSize, unsigned int aAlignment);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141b13d90
 void* ScrapHeap::AllocateAlignImpl(unsigned __int64 aSize, unsigned int aAlignment)
 {
     return Allocate(aSize, aAlignment);
 }
-}   // namespace f4m_141b13d90
 
 // @f4 0x141b13da0
-namespace f4m_141b13da0 {
-class ScrapHeap
-{
-public:
-    virtual ~ScrapHeap();
-    void Deallocate(void* apMem);
-private:
-    virtual void DeallocateAlignImpl(void*& apBlock);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141b13da0
 void ScrapHeap::DeallocateAlignImpl(void*& apBlock)
 {
     Deallocate(apBlock);
     apBlock = 0;
 }
-}   // namespace f4m_141b13da0
 
 // @f4 0x141b13dd0
 namespace f4m_141b13dd0 {

@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_142800000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSImagespaceShaderHUDGlassClear.h"
+#include "BSImagespaceShaderSSLRBlurH.h"
+#include "BSImagespaceShaderSSLRBlurV.h"
+#include "BSImagespaceShaderSSLRPrepass.h"
+#include "BSImagespaceShaderSSLRRaytracing.h"
 
 
 // @f4 0x142806410
@@ -146,21 +151,10 @@ void BSImagespaceShaderGammaCorrectResize::FUN_142806410(uint32_t)
 }   // namespace f4m_142806410
 
 // @f4 0x142806570
-namespace f4m_142806570 {
-class BSRenderPass;
-
-class BSImagespaceShaderHUDGlassClear
-{
-public:
-    virtual ~BSImagespaceShaderHUDGlassClear();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142806570
 void BSImagespaceShaderHUDGlassClear::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142806570
 
 // @f4 0x142806580
 namespace f4m_142806580 {
@@ -314,69 +308,26 @@ void BSImagespaceShaderHUDGlassMarkers::SetupGeometry(BSRenderPass *pass) {
 }   // namespace f4m_142806580
 
 // @f4 0x142806840
-namespace f4m_142806840 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRBlurH
-{
-public:
-    virtual ~BSImagespaceShaderSSLRBlurH();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142806840
 void BSImagespaceShaderSSLRBlurH::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142806840
 
 // @f4 0x142806850
-namespace f4m_142806850 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRBlurV
-{
-public:
-    virtual ~BSImagespaceShaderSSLRBlurV();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142806850
 void BSImagespaceShaderSSLRBlurV::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142806850
 
 // @f4 0x142806860
-namespace f4m_142806860 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRPrepass
-{
-public:
-    virtual ~BSImagespaceShaderSSLRPrepass();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142806860
 void BSImagespaceShaderSSLRPrepass::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142806860
 
 // @f4 0x142806870
-namespace f4m_142806870 {
-class BSRenderPass;
-
-class BSImagespaceShaderSSLRRaytracing
-{
-public:
-    virtual ~BSImagespaceShaderSSLRRaytracing();
-    virtual void SetupGeometry(BSRenderPass*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142806870
 void BSImagespaceShaderSSLRRaytracing::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142806870
+

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiStepFloatKey.h"
+#include "NiStepPosKey.h"
 
 // @f4 0x141c511e0
 namespace f4m_141c511e0 {
@@ -30,20 +32,10 @@ void FUN_141c51200(void)
 }   // namespace f4m_141c51200
 
 // @f4 0x141c51210
-namespace f4m_141c51210 {
-class NiAnimationKey;
-
-class NiStepFloatKey
-{
-protected:
-    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
-};
-
 // src: PC_PDB_2019 0x141c51210
 void NiStepFloatKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c51210
 
 // @f4 0x141c51230
 namespace f4m_141c51230 {
@@ -240,21 +232,11 @@ void FUN_141c51670(void* apArg1)
 }   // namespace f4m_141c51670
 
 // @f4 0x141c518a0
-namespace f4m_141c518a0 {
-class NiAnimationKey;
-
-class NiStepPosKey
-{
-protected:
-    static float ComputeMaxCurvature(NiAnimationKey*, unsigned int);
-};
-
 // src: PC_PDB_2019 0x141c518a0
 float NiStepPosKey::ComputeMaxCurvature(NiAnimationKey*, unsigned int)
 {
     return 0.0f;
 }
-}   // namespace f4m_141c518a0
 
 // @f4 0x141c51970
 namespace f4m_141c51970 {
@@ -314,20 +296,10 @@ void FUN_141c51a30(void)
 }   // namespace f4m_141c51a30
 
 // @f4 0x141c51a40
-namespace f4m_141c51a40 {
-class NiAnimationKey;
-
-class NiStepPosKey
-{
-protected:
-    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
-};
-
 // src: PC_PDB_2019 0x141c51a40
 void NiStepPosKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c51a40
 
 // @f4 0x141c51a50
 namespace f4m_141c51a50 {

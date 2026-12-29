@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142450000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_HeapPT_AllocBitSet1.h"
+#include "Scaleform_HeapPT_FreeBin.h"
+#include "Scaleform_Heap_HeapSegment.h"
 
 
 // @f4 0x142458340
@@ -949,36 +952,8 @@ void AllocBitSet1::InitSegment(HeapSegment* seg)
 }   // namespace f4m_142458880
 
 // @f4 0x142458920
-namespace f4m_142458920 {
-namespace Scaleform {
-namespace Heap {
-struct HeapSegment
-{
-    char pad00[0x38];
-    unsigned char* pData;   // 0x38
-};
-}
-}
-
 namespace Scaleform {
 namespace HeapPT {
-class FreeBin
-{
-public:
-    void Pull(unsigned char* node);
-
-    char pad00[0x620];
-};
-
-class AllocBitSet1
-{
-public:
-    void ReleaseSegment(Scaleform::Heap::HeapSegment* seg);
-
-    char pad00[0x10];
-    FreeBin Bin;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142458920
 void AllocBitSet1::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
 {
@@ -986,7 +961,6 @@ void AllocBitSet1::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
 }
 }
 }
-}   // namespace f4m_142458920
 
 // @f4 0x142458930
 namespace f4m_142458930 {

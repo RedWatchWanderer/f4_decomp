@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "Procedure.h"
 
 // @f4 0x140f023a0
 namespace f4m_140f023a0 {
@@ -464,16 +465,7 @@ bool FUN_140f02ba0(PointerArray_140f02ba0* array, uint32_t count)
 }   // namespace f4m_140f02ba0
 
 // @f4 0x140f02c80
-namespace f4m_140f02c80 {
-enum PACKAGE_PROCEDURE_TYPE : int;
-
 extern const int8_t DAT_143797758[];   // ProcedureCount
-
-class Procedure
-{
-public:
-    static int GetProcedureCount(PACKAGE_PROCEDURE_TYPE aetype);
-};
 
 // src: PC_PDB_2019 0x140f02c80
 int Procedure::GetProcedureCount(PACKAGE_PROCEDURE_TYPE aetype)
@@ -482,7 +474,6 @@ int Procedure::GetProcedureCount(PACKAGE_PROCEDURE_TYPE aetype)
         return DAT_143797758[aetype];
     return -1;
 }
-}   // namespace f4m_140f02c80
 
 // @f4 0x140f02ca0
 namespace f4m_140f02ca0 {

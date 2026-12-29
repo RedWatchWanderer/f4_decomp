@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include <locale.h>
 #include <stdlib.h>
+#include "hkbInternal_hks_CompilerLexer.h"
 
 // @f4 0x141a1f340
 namespace f4m_141a1f340 {
@@ -566,15 +567,8 @@ CompilerToken CompilerLexer::readNumeral(char first) {
 }   // namespace f4m_141a1fa50
 
 // @f4 0x141a1fd50
-namespace f4m_141a1fd50 {
 namespace hkbInternal {
 namespace hks {
-class CompilerLexer
-{
-protected:
-    static int isNewline(char c);
-};
-
 // src: PC_PDB_2019 0x141a1fd50
 int CompilerLexer::isNewline(char c)
 {
@@ -589,7 +583,6 @@ int CompilerLexer::isNewline(char c)
 }
 }
 }
-}   // namespace f4m_141a1fd50
 
 // @f4 0x141a1fd70
 namespace f4m_141a1fd70 {

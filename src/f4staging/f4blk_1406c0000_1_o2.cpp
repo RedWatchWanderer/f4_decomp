@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "BGSProcessParams.h"
 
 // @f4 0x1406c1060
 namespace f4m_1406c1060 {
@@ -776,22 +777,11 @@ void FUN_1406c18e0(Record_1406c18e0* record, unsigned char value)
 }   // namespace f4m_1406c18e0
 
 // @f4 0x1406c18f0
-namespace f4m_1406c18f0 {
-class BGSProcessParams
-{
-public:
-    void SetPackageDone(bool abDone);
-
-    char pad00[0x30];
-    bool bPackageDone;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1406c18f0
 void BGSProcessParams::SetPackageDone(bool abDone)
 {
     bPackageDone = abDone;
 }
-}   // namespace f4m_1406c18f0
 
 // @f4 0x1406c1900
 namespace f4m_1406c1900 {

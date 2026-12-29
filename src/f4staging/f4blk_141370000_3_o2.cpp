@@ -6,6 +6,8 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include "TESObjectREFR.h"
+#include "GameScript_ObjectBindPolicy.h"
+#include "GameVM.h"
 
 // @f4 0x141373230
 namespace f4m_141373230 {
@@ -606,34 +608,6 @@ void FUN_141373930(char* arg0, char* arg1)
 }   // namespace f4m_141373930
 
 // @f4 0x1413739c0
-namespace f4m_1413739c0 {
-namespace GameScript {
-class ObjectBindPolicy
-{
-public:
-    virtual ~ObjectBindPolicy();
-    void StartSaveLoad();
-
-    char pad08[0xd0];
-};
-}
-
-class GameVM
-{
-public:
-    virtual ~GameVM();
-    void FreezeAndWait();
-    void StartSaveLoad();
-private:
-    void UnregisterForAllGameEvents();
-
-public:
-    char pad08[0x280];
-    GameScript::ObjectBindPolicy kObjectBindPolicy;   // 0x288
-    char pad360[0x2b9];
-    bool bSaveLoad;   // 0x619
-};
-
 // src: PC_PDB_2019 0x1413739c0
 void GameVM::StartSaveLoad()
 {
@@ -642,7 +616,6 @@ void GameVM::StartSaveLoad()
     bSaveLoad = true;
     UnregisterForAllGameEvents();
 }
-}   // namespace f4m_1413739c0
 
 // @f4 0x141373a00
 namespace f4m_141373a00 {

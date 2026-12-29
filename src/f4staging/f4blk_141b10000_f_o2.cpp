@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "AbstractHeap.h"
+#include "HeapBlock.h"
 
 // @f4 0x141b1f110
 namespace f4m_141b1f110 {
@@ -231,13 +233,6 @@ extern "C" void FUN_141b1f330(Cls_141b1f330* self, Node_141b1f330* node)
 }   // namespace f4m_141b1f330
 
 // @f4 0x141b1f3e0
-namespace f4m_141b1f3e0 {
-class AbstractHeap
-{
-protected:
-    static unsigned __int64 GetLargeFreeTreeForSize(unsigned __int64 auiSize);
-};
-
 // src: PC_PDB_2019 0x141b1f3e0
 unsigned __int64 AbstractHeap::GetLargeFreeTreeForSize(unsigned __int64 auiSize)
 {
@@ -245,7 +240,6 @@ unsigned __int64 AbstractHeap::GetLargeFreeTreeForSize(unsigned __int64 auiSize)
     _BitScanReverse64(&index, (auiSize + 0x3ff) >> 10);
     return index;
 }
-}   // namespace f4m_141b1f3e0
 
 // @f4 0x141b1f400
 namespace f4m_141b1f400 {
@@ -286,22 +280,11 @@ void* AbstractHeap::FUN_141b1f400(size_t size, uint32_t alignment)
 }   // namespace f4m_141b1f400
 
 // @f4 0x141b1f420
-namespace f4m_141b1f420 {
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-protected:
-    void* BaseAllocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment, bool abSplitAndCommit);
-    virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141b1f420
 void* AbstractHeap::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
 {
     return BaseAllocate(auiSize, auiAlignment, false);
 }
-}   // namespace f4m_141b1f420
 
 // @f4 0x141b1f430
 namespace f4m_141b1f430 {
@@ -369,19 +352,12 @@ void FUN_141b1f610(Slot* obj, uint64_t value)
 }   // namespace f4m_141b1f610
 
 // @f4 0x141b1f640
-namespace f4m_141b1f640 {
-class HeapBlock
-{
-public:
-    static unsigned int VerifyMemoryCommitted(const HeapBlock* apBlock, unsigned __int64 auiExpectedSize, unsigned int auiPageSize);
-};
-
 // src: PC_PDB_2019 0x141b1f640
-unsigned int HeapBlock::VerifyMemoryCommitted(const HeapBlock* apBlock, unsigned __int64 auiExpectedSize, unsigned int auiPageSize)
+unsigned int HeapBlock::VerifyMemoryCommitted(
+    const HeapBlock* apBlock, unsigned __int64 auiExpectedSize, unsigned int auiPageSize)
 {
     return 0;
 }
-}   // namespace f4m_141b1f640
 
 // @f4 0x141b1f650
 namespace f4m_141b1f650 {

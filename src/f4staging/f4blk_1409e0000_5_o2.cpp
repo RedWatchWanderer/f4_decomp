@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BackgroundScreenModel.h"
+#include "Interface3D_Renderer.h"
 
 // @f4 0x1409e53f0
 namespace f4m_1409e53f0 {
@@ -616,26 +618,7 @@ void ViewSwitcher::FUN_1409e5b20(bool enablePrimary, bool forceUpdate)
 }   // namespace f4m_1409e5b20
 
 // @f4 0x1409e5ba0
-namespace f4m_1409e5ba0 {
 class BSFixedString;
-
-class BackgroundScreenModel
-{
-public:
-    void Hide();
-
-    char pad00[0x20];
-    bool bShowing;   // 0x20
-};
-
-namespace Interface3D {
-class Renderer
-{
-public:
-    void Disable();
-    static Renderer* GetByName(const BSFixedString& astrName);
-};
-}
 
 namespace InterfaceStrings {
 const BSFixedString& QBackgroundScreenModel();
@@ -649,7 +632,6 @@ void BackgroundScreenModel::Hide()
         bShowing = false;
     }
 }
-}   // namespace f4m_1409e5ba0
 
 // @f4 0x1409e5be0
 namespace f4m_1409e5be0 {

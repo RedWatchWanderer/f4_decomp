@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BSBoneMap.h"
+#include "NiExtraData.h"
 
 // @f4 0x141cdd000
 namespace f4m_141cdd000 {
@@ -351,100 +353,32 @@ extern void* DAT_14609a098[];extern void* DAT_142e32178[];extern void* DAT_14384
 }   // namespace f4m_141cdd430
 
 // @f4 0x141cdd4f0
-namespace f4m_141cdd4f0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class BSBoneMap : public NiExtraData
-{
-public:
-    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141cdd4f0
 void BSBoneMap::LoadBinary(NiStream& arStream)
 {
     NiExtraData::LoadBinary(arStream);
 }
-}   // namespace f4m_141cdd4f0
 
 // @f4 0x141cdd500
-namespace f4m_141cdd500 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class BSBoneMap : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141cdd500
 void BSBoneMap::LinkObject(NiStream& arStream)
 {
     NiExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141cdd500
 
 // @f4 0x141cdd510
-namespace f4m_141cdd510 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSBoneMap : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141cdd510
 bool BSBoneMap::RegisterStreamables(NiStream& arStream)
 {
     return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141cdd510
 
 // @f4 0x141cdd520
-namespace f4m_141cdd520 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class BSBoneMap : public NiExtraData
-{
-public:
-    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141cdd520
 void BSBoneMap::SaveBinary(NiStream& arStream)
 {
     NiExtraData::SaveBinary(arStream);
 }
-}   // namespace f4m_141cdd520
 
 // @f4 0x141cdd530
 namespace f4m_141cdd530 {

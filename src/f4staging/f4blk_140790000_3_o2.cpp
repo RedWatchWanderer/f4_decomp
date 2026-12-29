@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "PathingRequestFlyAction.h"
 
 // @f4 0x140793010
 namespace f4m_140793010 {
@@ -900,67 +901,25 @@ void FUN_140793c40(void*, BSPathingRequest* product)
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140793c60
-namespace f4m_140793c60 {
-class TESIdleForm;
-
-class PathingRequestFlyAction
-{
-public:
-    virtual ~PathingRequestFlyAction();
-    const TESIdleForm* QActionFailedIdle() const;
-
-    char pad08[0x180];
-    const TESIdleForm* pFormActionFailed;   // 0x188
-};
-
 // src: PC_PDB_2019 0x140793c60
 const TESIdleForm* PathingRequestFlyAction::QActionFailedIdle() const
 {
     return pFormActionFailed;
 }
-}   // namespace f4m_140793c60
 
 // @f4 0x140793c70
-namespace f4m_140793c70 {
-class TESIdleForm;
-
-class PathingRequestFlyAction
-{
-public:
-    virtual ~PathingRequestFlyAction();
-    const TESIdleForm* QActionIdle() const;
-
-    char pad08[0x178];
-    const TESIdleForm* pFormAction;   // 0x180
-};
-
 // src: PC_PDB_2019 0x140793c70
 const TESIdleForm* PathingRequestFlyAction::QActionIdle() const
 {
     return pFormAction;
 }
-}   // namespace f4m_140793c70
 
 // @f4 0x140793c80
-namespace f4m_140793c80 {
-class TESIdleForm;
-
-class PathingRequestFlyAction
-{
-public:
-    virtual ~PathingRequestFlyAction();
-    const TESIdleForm* QEntryIdle() const;
-
-    char pad08[0x170];
-    const TESIdleForm* pFormEntry;   // 0x178
-};
-
 // src: PC_PDB_2019 0x140793c80
 const TESIdleForm* PathingRequestFlyAction::QEntryIdle() const
 {
     return pFormEntry;
 }
-}   // namespace f4m_140793c80
 
 // @f4 0x140793c90
 namespace f4m_140793c90 {

@@ -3,23 +3,17 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "ImageSpaceEffectHUDGlass.h"
+#include "ImageSpaceEffectNoise.h"
 
 // @f4 0x1428d6320
-namespace f4m_1428d6320 {
 extern float DAT_14309e188;   // -1.442695f
-
-class ImageSpaceEffectNoise
-{
-private:
-    float Bias(float a, float b);
-};
 
 // src: PC_PDB_2019 0x1428d6320
 float ImageSpaceEffectNoise::Bias(float a, float b)
 {
     return powf(a, logf(b) * DAT_14309e188);
 }
-}   // namespace f4m_1428d6320
 
 // @f4 0x1428d6430
 namespace f4m_1428d6430 {
@@ -45,20 +39,11 @@ void* FUN_1428d6430(void* apArg1, int apArg2)
 }   // namespace f4m_1428d6430
 
 // @f4 0x1428d6490
-namespace f4m_1428d6490 {
-class ImageSpaceEffectNoise
-{
-public:
-    virtual ~ImageSpaceEffectNoise();
-    virtual bool IsActive() const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1428d6490
 bool ImageSpaceEffectNoise::IsActive() const
 {
     return true;
 }
-}   // namespace f4m_1428d6490
 
 // @f4 0x1428d64a0
 namespace f4m_1428d64a0 {
@@ -257,18 +242,10 @@ float lerp(float t, float a, float b)
 }   // namespace f4m_1428d65c0
 
 // @f4 0x1428d65d0
-namespace f4m_1428d65d0 {
-class ImageSpaceEffectHUDGlass
-{
-public:
-    static void KillSDM();
-};
-
 // src: PC_PDB_2019 0x1428d65d0
 void ImageSpaceEffectHUDGlass::KillSDM()
 {
 }
-}   // namespace f4m_1428d65d0
 
 // @f4 0x1428d65e0
 namespace f4m_1428d65e0 {

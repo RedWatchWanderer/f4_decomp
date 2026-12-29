@@ -2,47 +2,21 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "BSFastNavmeshEdgeLocation.h"
+#include "BSPathSmootherPOV.h"
+#include "GroundPathRayValidator.h"
+#include "NiPoint3.h"
+#include "Sphere.h"
 
 // @f4 0x142557be0
-namespace f4m_142557be0 {
 extern const float DAT_142c54434;   // 1.8e+02f
 
-class NiPoint3
-{
-public:
-    char pad00[0x8];
-    float z;   // 0x8
-};
-
-struct BSFastNavmeshEdgeLocation
-{
-    char pad00[0x18];
-    NiPoint3 Location;   // 0x18
-};
-
-struct Sphere
-{
-    NiPoint3 Center;   // 0x0
-};
-
-struct BSPathSmootherPOV
-{
-    char pad00[0x4];
-    Sphere SphereData;   // 0x4
-};
-
-struct GroundPathRayValidator
-{
-    virtual ~GroundPathRayValidator();
-    virtual bool ValidateCastResult(const BSPathSmootherPOV& arDestinationPOV, const BSFastNavmeshEdgeLocation& arCastEndLocation);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142557be0
-bool GroundPathRayValidator::ValidateCastResult(const BSPathSmootherPOV& arDestinationPOV, const BSFastNavmeshEdgeLocation& arCastEndLocation)
+bool GroundPathRayValidator::ValidateCastResult(
+    const BSPathSmootherPOV& arDestinationPOV, const BSFastNavmeshEdgeLocation& arCastEndLocation)
 {
     return !(fabsf(arCastEndLocation.Location.z - arDestinationPOV.SphereData.Center.z) >= DAT_142c54434);
 }
-}   // namespace f4m_142557be0
 
 // @f4 0x142557f50
 namespace f4m_142557f50 {

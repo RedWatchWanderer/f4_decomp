@@ -6,6 +6,9 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiPSysBombModifier.h"
+#include "NiPSysBoundUpdateModifier.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141c6b210
 namespace f4m_141c6b210 {
@@ -121,15 +124,6 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 }   // namespace f4m_141c6b320
 
 // @f4 0x141c6b380
-namespace f4m_141c6b380 {
-class NiObject;
-
-class NiPSysBombModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysBombModifier {
 // src: PC_PDB_2019 0x141c6b380
 NiObject* Create()
@@ -137,7 +131,6 @@ NiObject* Create()
     return NiPSysBombModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c6b380
 
 // @f4 0x141c6b390
 namespace f4m_141c6b390 {
@@ -502,29 +495,11 @@ void FUN_141c6b670(NiPSysBoundUpdateModifier* self, NiStream* stream)
 }   // namespace f4m_141c6b670
 
 // @f4 0x141c6b700
-namespace f4m_141c6b700 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysBoundUpdateModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c6b700
 void NiPSysBoundUpdateModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c6b700
 
 // @f4 0x141c6b710
 namespace f4m_141c6b710 {

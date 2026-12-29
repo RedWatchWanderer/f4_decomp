@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_MeshProvider.h"
 
 
 // @f4 0x1421d73d0
@@ -40,25 +41,14 @@ uint32_t FUN_1421d73e0(Container_1421d73e0* container, uint32_t index)
 }   // namespace f4m_1421d73e0
 
 // @f4 0x1421d73f0
-namespace f4m_1421d73f0 {
 namespace Scaleform {
 namespace Render {
-class FillData;
-
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-    virtual void GetFillData(FillData* data, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1421d73f0
 void MeshProvider::GetFillData(FillData* data, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags)
 {
 }
 }
 }
-}   // namespace f4m_1421d73f0
 
 // @f4 0x1421d7400
 namespace f4m_1421d7400 {
@@ -597,16 +587,8 @@ Transform_1421d7b60* FUN_1421d7b60(void* arg, Transform_1421d7b60* self)
 }   // namespace f4m_1421d7b60
 
 // @f4 0x1421d7bb0
-namespace f4m_1421d7bb0 {
 namespace Scaleform {
 namespace Render {
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-    virtual unsigned int GetLayerCount() const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1421d7bb0
 unsigned int MeshProvider::GetLayerCount() const
 {
@@ -614,7 +596,6 @@ unsigned int MeshProvider::GetLayerCount() const
 }
 }
 }
-}   // namespace f4m_1421d7bb0
 
 // @f4 0x1421d7bc0
 namespace f4m_1421d7bc0 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "NiTriBasedGeomData.h"
+#include "NiTriShapeData.h"
+#include "NiTriStripsData.h"
 
 // @f4 0x141bd6060
 namespace f4m_141bd6060 {
@@ -445,15 +448,6 @@ void NiTriShapeData::FUN_141bd64a0(unsigned short& count, void** normals, void**
 }   // namespace f4m_141bd64a0
 
 // @f4 0x141bd64d0
-namespace f4m_141bd64d0 {
-class NiObject;
-
-class NiTriShapeData
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiTriShapeData {
 // src: PC_PDB_2019 0x141bd64d0
 NiObject* Create()
@@ -461,7 +455,6 @@ NiObject* Create()
     return NiTriShapeData::CreateObject();
 }
 }
-}   // namespace f4m_141bd64d0
 
 // @f4 0x141bd64e0
 namespace f4m_141bd64e0 {
@@ -503,23 +496,11 @@ void* FUN_141bd64e0(Object* apArg1, int apArg2)
 }   // namespace f4m_141bd64e0
 
 // @f4 0x141bd6560
-namespace f4m_141bd6560 {
-class NiTriBasedGeomData
-{
-public:
-    virtual ~NiTriBasedGeomData();
-    virtual unsigned short GetActiveTriangleCount() const;   // slot 46 in the game
-
-    char pad08[0x68];
-    unsigned short m_usTriangles;   // 0x70
-};
-
 // src: PC_PDB_2019 0x141bd6560
 unsigned short NiTriBasedGeomData::GetActiveTriangleCount() const
 {
     return m_usTriangles;
 }
-}   // namespace f4m_141bd6560
 
 // @f4 0x141bd6570
 namespace f4m_141bd6570 {
@@ -539,35 +520,17 @@ const NiRTTI* NiTriShapeData::GetRTTI() const
 }   // namespace f4m_141bd6570
 
 // @f4 0x141bd6580
-namespace f4m_141bd6580 {
-class NiTriShapeData
-{
-public:
-    virtual ~NiTriShapeData();
-    virtual NiTriShapeData* IsTriShapeData();   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x141bd6580
 NiTriShapeData* NiTriShapeData::IsTriShapeData()
 {
     return this;
 }
-}   // namespace f4m_141bd6580
 
 // @f4 0x141bd6590
-namespace f4m_141bd6590 {
-class NiTriBasedGeomData
-{
-public:
-    virtual ~NiTriBasedGeomData();
-    virtual void SetActiveTriangleCount(unsigned short);   // slot 45 in the game
-};
-
 // src: PC_PDB_2019 0x141bd6590
 void NiTriBasedGeomData::SetActiveTriangleCount(unsigned short)
 {
 }
-}   // namespace f4m_141bd6590
 
 // @f4 0x141bd65a0
 namespace f4m_141bd65a0 {
@@ -654,52 +617,18 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
 }   // namespace f4m_141bd65a0
 
 // @f4 0x141bd6720
-namespace f4m_141bd6720 {
-class NiStream;
-
-class NiTriBasedGeomData
-{
-public:
-    virtual ~NiTriBasedGeomData();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiTriStripsData : public NiTriBasedGeomData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd6720
 void NiTriStripsData::LinkObject(NiStream& kStream)
 {
     NiTriBasedGeomData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd6720
 
 // @f4 0x141bd6730
-namespace f4m_141bd6730 {
-class NiStream;
-
-class NiTriBasedGeomData
-{
-public:
-    virtual ~NiTriBasedGeomData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiTriStripsData : public NiTriBasedGeomData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd6730
 bool NiTriStripsData::RegisterStreamables(NiStream& kStream)
 {
     return NiTriBasedGeomData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd6730
 
 // @f4 0x141bd6740
 namespace f4m_141bd6740 {

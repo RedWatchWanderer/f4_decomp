@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "BSConnectPoint_ChildOrigin.h"
+#include "BSConnectPoint_Parents.h"
+#include "NiExtraData.h"
 
 // @f4 0x141d670b0
 namespace f4m_141d670b0 {
@@ -162,22 +165,12 @@ void* FUN_141d67420(void* value)
 }   // namespace f4m_141d67420
 
 // @f4 0x141d67430
-namespace f4m_141d67430 {
-class NiCloningProcess;
-
 namespace BSConnectPoint {
-class Parents
-{
-public:
-    void CopyMembers(Parents*, NiCloningProcess&);
-};
-
 // src: PC_PDB_2019 0x141d67430
 void Parents::CopyMembers(Parents*, NiCloningProcess&)
 {
 }
 }
-}   // namespace f4m_141d67430
 
 // @f4 0x141d67610
 namespace f4m_141d67610 {
@@ -225,30 +218,13 @@ void Object::FUN_141d67610(Object2* apArg2)
 }   // namespace f4m_141d67610
 
 // @f4 0x141d67690
-namespace f4m_141d67690 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 namespace BSConnectPoint {
-class Parents : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141d67690
 bool Parents::RegisterStreamables(NiStream& arStream)
 {
     return NiExtraData::RegisterStreamables(arStream);
 }
 }
-}   // namespace f4m_141d67690
 
 // @f4 0x141d676a0
 namespace f4m_141d676a0 {
@@ -335,30 +311,13 @@ void NamedEntryData::FUN_141d676a0(NiStream& stream) {
 }   // namespace f4m_141d676a0
 
 // @f4 0x141d67790
-namespace f4m_141d67790 {
-class NiObject;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
 namespace BSConnectPoint {
-class Parents : public NiExtraData
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141d67790
 bool Parents::IsEqual(NiObject* apObject)
 {
     return NiExtraData::IsEqual(apObject);
 }
 }
-}   // namespace f4m_141d67790
 
 // @f4 0x141d67870
 namespace f4m_141d67870 {
@@ -428,22 +387,12 @@ void* FUN_141d67d10(void* value)
 }   // namespace f4m_141d67d10
 
 // @f4 0x141d67d20
-namespace f4m_141d67d20 {
-class NiCloningProcess;
-
 namespace BSConnectPoint {
-class ChildOrigin
-{
-public:
-    void CopyMembers(ChildOrigin*, NiCloningProcess&);
-};
-
 // src: PC_PDB_2019 0x141d67d20
 void ChildOrigin::CopyMembers(ChildOrigin*, NiCloningProcess&)
 {
 }
 }
-}   // namespace f4m_141d67d20
 
 // @f4 0x141d67d30
 namespace f4m_141d67d30 {

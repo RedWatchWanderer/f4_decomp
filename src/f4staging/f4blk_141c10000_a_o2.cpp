@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSMultiTargetTreadTransfController.h"
+#include "NiInterpController.h"
 
 // @f4 0x141c1a150
 namespace f4m_141c1a150 {
@@ -360,124 +362,39 @@ void FUN_141c1a690(StateOwner_141c1a690* owner, uint32_t mode)
 }   // namespace f4m_141c1a690
 
 // @f4 0x141c1a730
-namespace f4m_141c1a730 {
-class NiStream;
-
-class NiInterpController
-{
-public:
-    virtual ~NiInterpController();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class BSMultiTargetTreadTransfController : public NiInterpController
-{
-public:
-    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c1a730
 void BSMultiTargetTreadTransfController::LoadBinary(NiStream& arStream)
 {
     NiInterpController::LoadBinary(arStream);
 }
-}   // namespace f4m_141c1a730
 
 // @f4 0x141c1a740
-namespace f4m_141c1a740 {
-class NiStream;
-
-class NiInterpController
-{
-public:
-    virtual ~NiInterpController();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSMultiTargetTreadTransfController : public NiInterpController
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c1a740
 void BSMultiTargetTreadTransfController::LinkObject(NiStream& arStream)
 {
     NiInterpController::LinkObject(arStream);
 }
-}   // namespace f4m_141c1a740
 
 // @f4 0x141c1a750
-namespace f4m_141c1a750 {
-class NiStream;
-
-class NiInterpController
-{
-public:
-    virtual ~NiInterpController();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSMultiTargetTreadTransfController : public NiInterpController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c1a750
 bool BSMultiTargetTreadTransfController::RegisterStreamables(NiStream& arStream)
 {
     return NiInterpController::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141c1a750
 
 // @f4 0x141c1a760
-namespace f4m_141c1a760 {
-class NiStream;
-
-class NiInterpController
-{
-public:
-    virtual ~NiInterpController();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class BSMultiTargetTreadTransfController : public NiInterpController
-{
-public:
-    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c1a760
 void BSMultiTargetTreadTransfController::SaveBinary(NiStream& arStream)
 {
     NiInterpController::SaveBinary(arStream);
 }
-}   // namespace f4m_141c1a760
 
 // @f4 0x141c1a770
-namespace f4m_141c1a770 {
-class NiObject;
-
-class NiInterpController
-{
-public:
-    virtual ~NiInterpController();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSMultiTargetTreadTransfController : public NiInterpController
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c1a770
 bool BSMultiTargetTreadTransfController::IsEqual(NiObject* apObject)
 {
     return NiInterpController::IsEqual(apObject);
 }
-}   // namespace f4m_141c1a770
 
 // @f4 0x141c1a840
 namespace f4m_141c1a840 {

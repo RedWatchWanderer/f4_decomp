@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESCamera.h"
 
 // @f4 0x14082e030
 namespace f4m_14082e030 {
@@ -445,23 +446,11 @@ extern "C" bool FUN_14082e7c0(RefCounted_14082e7c0* self, RefCounted_14082e7c0**
 }   // namespace f4m_14082e7c0
 
 // @f4 0x14082e810
-namespace f4m_14082e810 {
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-    virtual void SetEnabled(bool abEnabled);   // slot 2 in the game
-
-    char pad08[0x28];
-    bool bEnabled;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14082e810
 void TESCamera::SetEnabled(bool abEnabled)
 {
     bEnabled = abEnabled;
 }
-}   // namespace f4m_14082e810
 
 // @f4 0x14082e930
 namespace f4m_14082e930 {

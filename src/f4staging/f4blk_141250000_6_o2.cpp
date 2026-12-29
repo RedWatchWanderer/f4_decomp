@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141250000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CameraCollisionRig.h"
+#include "VATSCameraState.h"
 
 
 // @f4 0x1412560f0
@@ -195,33 +197,10 @@ void FUN_141256570(VatsCameraState* state)
 }   // namespace f4m_141256570
 
 // @f4 0x1412565b0
-namespace f4m_1412565b0 {
-class NiAVObject;
-
-class CameraCollisionRig
-{
-public:
-    void Destroy();
-
-    char pad00[0x8];
-};
-
-class VATSCameraState
-{
-public:
-    virtual ~VATSCameraState();
-    virtual void End();   // slot 10 in the game
-
-    char pad08[0x20];
-    CameraCollisionRig CollisionRig;   // 0x28
-    char pad30[0x18];
-    NiAVObject* pPrevCamLocationObj;   // 0x48
-};
-
 // src: PC_PDB_2019 0x1412565b0
 void VATSCameraState::End()
 {
     CollisionRig.Destroy();
     pPrevCamLocationObj = NULL;
 }
-}   // namespace f4m_1412565b0
+

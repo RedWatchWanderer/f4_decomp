@@ -5,21 +5,16 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSProceduralLightningController.h"
+#include "NiInterpController.h"
+#include "NiObject.h"
+#include "NiTimeController.h"
 
 // @f4 0x141cf6000
-namespace f4m_141cf6000 {
-class BSProceduralLightningController
-{
-public:
-    virtual ~BSProceduralLightningController();
-    virtual void GuaranteeTimeRange(float, float);   // slot 61 in the game
-};
-
 // src: PC_PDB_2019 0x141cf6000
 void BSProceduralLightningController::GuaranteeTimeRange(float, float)
 {
 }
-}   // namespace f4m_141cf6000
 
 // @f4 0x141cf6010
 namespace f4m_141cf6010 {
@@ -225,36 +220,11 @@ void FUN_141cf6010(__int64 a0, __int64 a1)
 }   // namespace f4m_141cf6010
 
 // @f4 0x141cf6180
-namespace f4m_141cf6180 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void PostLinkObject(NiStream&);   // slot 33 in the game
-};
-
-class NiTimeController : public NiObject
-{
-};
-
-class NiInterpController : public NiTimeController
-{
-};
-
-class BSProceduralLightningController : public NiInterpController
-{
-public:
-    virtual void PostLinkObject(NiStream& arStream);   // slot 33 in the game
-};
-
 // src: PC_PDB_2019 0x141cf6180
 void BSProceduralLightningController::PostLinkObject(NiStream& arStream)
 {
     NiObject::PostLinkObject(arStream);
 }
-}   // namespace f4m_141cf6180
 
 // @f4 0x141cf6190
 namespace f4m_141cf6190 {
@@ -710,15 +680,6 @@ void BSProceduralLightningController::SetTasklet(BSTasklet* apTasklet)
 }   // namespace f4m_141cf65f0
 
 // @f4 0x141cf6660
-namespace f4m_141cf6660 {
-class NiObject;
-
-class BSProceduralLightningController
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSProceduralLightningController {
 // src: PC_PDB_2019 0x141cf6660
 NiObject* Create()
@@ -726,7 +687,6 @@ NiObject* Create()
     return BSProceduralLightningController::CreateObject();
 }
 }
-}   // namespace f4m_141cf6660
 
 // @f4 0x141cf6680
 namespace f4m_141cf6680 {

@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142890000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_ComputeShader.h"
+#include "BSGraphics_Renderer.h"
+#include "BSShader.h"
 
 
 // @f4 0x142894030
@@ -595,27 +598,13 @@ HashEntry_142894a40* FUN_142894a40(HashTable_142894a40* table, HashEntry_142894a
 }   // namespace f4m_142894a40
 
 // @f4 0x142894a90
-namespace f4m_142894a90 {
 namespace BSGraphics {
-class ComputeShader
-{
-public:
-    unsigned int uiID;   // 0x0
-};
-
-class Renderer
-{
-public:
-    unsigned int GetShaderID(const ComputeShader* apShader);
-};
-
 // src: PC_PDB_2019 0x142894a90
 unsigned int Renderer::GetShaderID(const ComputeShader* apShader)
 {
     return apShader->uiID;
 }
 }
-}   // namespace f4m_142894a90
 
 // @f4 0x142894aa0
 namespace f4m_142894aa0 {
@@ -634,14 +623,6 @@ int FUN_142894ab0(void* self, int* value)
 }   // namespace f4m_142894ab0
 
 // @f4 0x142894ac0
-namespace f4m_142894ac0 {
-class BSShader
-{
-public:
-    virtual ~BSShader();
-    virtual void GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize);   // slot 9 in the game
-};
-
 int BSsprintf(char*, unsigned __int64, const char*, ...);
 
 // src: PC_PDB_2019 0x142894ac0
@@ -649,7 +630,6 @@ void BSShader::GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, uns
 {
     BSsprintf(apBuffer, auiBufferSize, "BSShader - Unspecified: %u", auiTechniqueID);
 }
-}   // namespace f4m_142894ac0
 
 // @f4 0x142894ae0
 namespace f4m_142894ae0 {

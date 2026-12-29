@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "Scaleform_Render_ProfileModifier.h"
 
 // @f4 0x14214c440
 namespace f4m_14214c440 {
@@ -256,19 +257,8 @@ void Scaleform::Render::FenceWrapperList::Free(Scaleform::Render::FenceWrapper* 
 }   // namespace f4m_14214c5a0
 
 // @f4 0x14214c640
-namespace f4m_14214c640 {
 namespace Scaleform {
 namespace Render {
-enum BlendMode : int;
-enum DrawModeType : int;
-
-class ProfileModifier
-{
-public:
-    virtual ~ProfileModifier();
-    virtual BlendMode GetBlendMode(DrawModeType, BlendMode mode) const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14214c640
 BlendMode ProfileModifier::GetBlendMode(DrawModeType, BlendMode mode) const
 {
@@ -276,7 +266,6 @@ BlendMode ProfileModifier::GetBlendMode(DrawModeType, BlendMode mode) const
 }
 }
 }
-}   // namespace f4m_14214c640
 
 // @f4 0x14214c650
 namespace f4m_14214c650 {

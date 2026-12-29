@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "MovementMessage.h"
+#include "MovementMessagePathEvent.h"
 
 // @f4 0x142554060
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
@@ -77,39 +79,17 @@ void FUN_1425540c0(void* self)
 }   // namespace f4m_1425540c0
 
 // @f4 0x1425540e0
-namespace f4m_1425540e0 {
-class BSPathingNumericIDVisitor;
-
-class MovementMessage
-{
-public:
-    virtual ~MovementMessage();
-    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1425540e0
 void MovementMessage::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_1425540e0
 
 // @f4 0x1425540f0
-namespace f4m_1425540f0 {
-struct IPathFollowerAction;
-
-class MovementMessage
-{
-public:
-    virtual ~MovementMessage();
-    virtual IPathFollowerAction* GetPathFollowerActionInterface();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1425540f0
 IPathFollowerAction* MovementMessage::GetPathFollowerActionInterface()
 {
     return NULL;
 }
-}   // namespace f4m_1425540f0
 
 // @f4 0x142554100
 namespace f4m_142554100 {
@@ -190,21 +170,10 @@ void FUN_142554170(MovementMessagePathEvent* object, Receiver_142554170* receive
 }   // namespace f4m_142554170
 
 // @f4 0x142554190
-namespace f4m_142554190 {
-class BSPathingNumericIDVisitor;
-
-class MovementMessagePathEvent
-{
-public:
-    virtual ~MovementMessagePathEvent();
-    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142554190
 void MovementMessagePathEvent::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_142554190
 
 // @f4 0x1425541a0
 namespace f4m_1425541a0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiBezFloatKey.h"
 
 // @f4 0x141c4b070
 namespace f4m_141c4b070 {
@@ -49,20 +50,10 @@ float FUN_141c4b3b0(float scale, const Float4 *a, const Float4 *b, float *out)
 }   // namespace f4m_141c4b3b0
 
 // @f4 0x141c4b450
-namespace f4m_141c4b450 {
-class NiAnimationKey;
-
-class NiBezFloatKey
-{
-protected:
-    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
-};
-
 // src: PC_PDB_2019 0x141c4b450
 void NiBezFloatKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c4b450
 
 // @f4 0x141c4b470
 namespace f4m_141c4b470 {

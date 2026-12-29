@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_HeapPT_FreeBin.h"
 
 
 // @f4 0x1422f2120
@@ -117,22 +118,14 @@ bool FUN_1422f21f0(const BinLNode* node, unsigned __int64 blocks,
 }   // namespace f4m_1422f21f0
 
 // @f4 0x1422f2250
-namespace f4m_1422f2250 {
 namespace Scaleform {
 namespace HeapPT {
-class FreeBin
-{
-public:
-    void CheckIntegrity(unsigned __int64) const;
-};
-
 // src: PC_PDB_2019 0x1422f2250
 void FreeBin::CheckIntegrity(unsigned __int64) const
 {
 }
 }
 }
-}   // namespace f4m_1422f2250
 
 // @f4 0x1422f2260
 namespace f4m_1422f2260 {

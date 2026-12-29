@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BGSStoryManagerNodeBase.h"
 
 // @f4 0x1407f0040
 namespace f4m_1407f0040 {
@@ -869,25 +870,11 @@ void* FUN_1407f0cc0(void* object)
 }   // namespace f4m_1407f0cc0
 
 // @f4 0x1407f0cd0
-namespace f4m_1407f0cd0 {
-class BGSStoryManagerBranchNode;
-
-class BGSStoryManagerNodeBase
-{
-public:
-    virtual ~BGSStoryManagerNodeBase();
-    BGSStoryManagerBranchNode* QParent() const;
-
-    char pad08[0x20];
-    BGSStoryManagerBranchNode* pParent;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1407f0cd0
 BGSStoryManagerBranchNode* BGSStoryManagerNodeBase::QParent() const
 {
     return pParent;
 }
-}   // namespace f4m_1407f0cd0
 
 // @f4 0x1407f0ce0
 namespace f4m_1407f0ce0 {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140e8e0b0
 namespace f4m_140e8e0b0 {
@@ -523,22 +524,11 @@ void** FUN_140e8e800(BlockPool_140e8e800* pool)
 }   // namespace f4m_140e8e800
 
 // @f4 0x140e8e8a0
-namespace f4m_140e8e8a0 {
-class hkVector4f;
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
-    void SaveData(const hkVector4f* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
-};
-
 // src: PC_PDB_2019 0x140e8e8a0
 void BGSSaveGameBuffer::SaveData(const hkVector4f* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
 {
     SaveDataEndian(apData, auiSize, 4, aiUnusuedMetaDataArg);
 }
-}   // namespace f4m_140e8e8a0
 
 // @f4 0x140e8e910
 namespace f4m_140e8e910 {

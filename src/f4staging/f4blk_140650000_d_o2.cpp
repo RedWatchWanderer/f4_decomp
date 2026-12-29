@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <emmintrin.h>
 #include <math.h>
+#include "AiFormulas.h"
 
 // @f4 0x14065d010
 namespace f4m_14065d010 {
@@ -18,14 +19,7 @@ float FUN_14065d010(float scalar)
 }   // namespace f4m_14065d010
 
 // @f4 0x14065d030
-namespace f4m_14065d030 {
 extern float DAT_14371c188;   // the value of the setting fFollowWalkZoneMult
-
-class AiFormulas
-{
-public:
-    static float GetFollowRadiusWalk(float afbasePackRadius);
-};
 
 // src: PC_PDB_2019 0x14065d030
 float AiFormulas::GetFollowRadiusWalk(float afbasePackRadius)
@@ -33,7 +27,6 @@ float AiFormulas::GetFollowRadiusWalk(float afbasePackRadius)
     float factor = DAT_14371c188;
     return afbasePackRadius * factor;
 }
-}   // namespace f4m_14065d030
 
 // @f4 0x14065d360
 namespace f4m_14065d360 {
@@ -107,17 +100,10 @@ int FUN_14065d360(float first, float second, uint32_t index, float fourth,
 }   // namespace f4m_14065d360
 
 // @f4 0x14065d510
-namespace f4m_14065d510 {
 extern float DAT_14371aca0;   // the value of the setting fAIMaxWanderTime
 extern float DAT_14371ac88;   // the value of the setting fAIEnergyLevelMult
 extern float DAT_14371ac70;   // the value of the setting fAIEnergyLevelBase
 extern float DAT_142c4b1a0;   // 0.5f
-
-class AiFormulas
-{
-public:
-    static float ComputeTimeTillNextWander(int aiEngergyLevel);
-};
 
 namespace BSRandom {
 float Float(float aMin, float aMax);
@@ -131,7 +117,6 @@ float AiFormulas::ComputeTimeTillNextWander(int aiEngergyLevel)
     v *= DAT_142c4b1a0;
     return BSRandom::Float(0.0f, v);
 }
-}   // namespace f4m_14065d510
 
 // @f4 0x14065d5c0
 namespace f4m_14065d5c0 {
@@ -291,44 +276,22 @@ float FUN_14065d770(void* secondary, void* arg)
 }   // namespace f4m_14065d770
 
 // @f4 0x14065d7e0
-namespace f4m_14065d7e0 {
-class ActorValueInfo;
-class ActorValueOwner;
-
 extern float DAT_14371c850;   // the value of the setting fVoiceRateBase
-
-class AiFormulas
-{
-public:
-    static float AVDeriveVoiceRate(const ActorValueOwner* apActor, const ActorValueInfo& arInfo);
-};
 
 // src: PC_PDB_2019 0x14065d7e0
 float AiFormulas::AVDeriveVoiceRate(const ActorValueOwner* apActor, const ActorValueInfo& arInfo)
 {
     return DAT_14371c850;
 }
-}   // namespace f4m_14065d7e0
 
 // @f4 0x14065d7f0
-namespace f4m_14065d7f0 {
-class ActorValueInfo;
-class ActorValueOwner;
-
 extern float DAT_14371ca00;   // the value of the setting fDefaultBowSpeedBonus
-
-class AiFormulas
-{
-public:
-    static float AVDeriveBowSpeedBonus(const ActorValueOwner* apActor, const ActorValueInfo& arInfo);
-};
 
 // src: PC_PDB_2019 0x14065d7f0
 float AiFormulas::AVDeriveBowSpeedBonus(const ActorValueOwner* apActor, const ActorValueInfo& arInfo)
 {
     return DAT_14371ca00;
 }
-}   // namespace f4m_14065d7f0
 
 // @f4 0x14065da30
 namespace f4m_14065da30 {
@@ -499,16 +462,9 @@ float AiFormulas::AVDeriveFatigueAPMax(const ActorValueOwner* apOwner, const Act
 }   // namespace f4m_14065dbe0
 
 // @f4 0x14065dd80
-namespace f4m_14065dd80 {
 extern float DAT_14371cb68;   // the value of the setting fXPModMult
 extern float DAT_14371cb50;   // the value of the setting fXPModBase
 extern const float DAT_142c48d60;   // 1.0f
-
-class AiFormulas
-{
-public:
-    static void ModEarnedExperience(float afXPModifier, float& arfXPOut);
-};
 
 // src: PC_PDB_2019 0x14065dd80
 void AiFormulas::ModEarnedExperience(float afXPModifier, float& arfXPOut)
@@ -521,7 +477,6 @@ void AiFormulas::ModEarnedExperience(float afXPModifier, float& arfXPOut)
     else
         arfXPOut = one;
 }
-}   // namespace f4m_14065dd80
 
 // @f4 0x14065ddc0
 namespace f4m_14065ddc0 {

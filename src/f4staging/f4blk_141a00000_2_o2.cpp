@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkbInternal_HksStateSettings.h"
+#include "hkbLuaBase.h"
 
 // @f4 0x141a02100
 namespace f4m_141a02100 {
@@ -536,19 +538,11 @@ void hkbLuaBase::closeLuaDebugger(void* vL)
 }   // namespace f4m_141a02b70
 
 // @f4 0x141a02b80
-namespace f4m_141a02b80 {
-class hkbLuaBase
-{
-public:
-    static bool isLuaDebuggerConnected(void* vL);
-};
-
 // src: PC_PDB_2019 0x141a02b80
 bool hkbLuaBase::isLuaDebuggerConnected(void* vL)
 {
     return false;
 }
-}   // namespace f4m_141a02b80
 
 // @f4 0x141a02b90
 namespace f4m_141a02b90 {
@@ -992,27 +986,15 @@ void FUN_141a02ed0(uint64_t *argument1)
 }   // namespace f4m_141a02ed0
 
 // @f4 0x141a02f10
-namespace f4m_141a02f10 {
-namespace hkbInternal {
-struct HksCompilerSettings;
-}
-
 extern hkbInternal::HksCompilerSettings DAT_145b0a4b0;   // s_defaultCompilerSettings
 
 namespace hkbInternal {
-class HksStateSettings
-{
-public:
-    static HksCompilerSettings& getDefaultCompilerSettings();
-};
-
 // src: PC_PDB_2019 0x141a02f10
 HksCompilerSettings& HksStateSettings::getDefaultCompilerSettings()
 {
     return DAT_145b0a4b0;
 }
 }
-}   // namespace f4m_141a02f10
 
 // @f4 0x141a02f20
 namespace f4m_141a02f20 {

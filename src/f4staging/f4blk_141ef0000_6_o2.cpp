@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hkUuid.h"
 
 // @f4 0x141ef60e0
 namespace f4m_141ef60e0 {
@@ -1698,23 +1699,14 @@ hkUuid::hkUuid(class hkFinishLoadedObjectFlag)
 }   // namespace f4m_141ef6eb0
 
 // @f4 0x141ef6ec0
-namespace f4m_141ef6ec0 {
 class hkUuid;
-
 extern hkUuid DAT_1465773b8;   // s_nilUuid
-
-class hkUuid
-{
-public:
-    static const hkUuid& getNil();
-};
 
 // src: PC_PDB_2019 0x141ef6ec0
 const hkUuid& hkUuid::getNil()
 {
     return DAT_1465773b8;
 }
-}   // namespace f4m_141ef6ec0
 
 // @f4 0x141ef6ed0
 namespace f4m_141ef6ed0 {

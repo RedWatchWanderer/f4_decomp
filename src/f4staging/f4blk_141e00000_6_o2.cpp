@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "hknpLinearSurfaceVelocity.h"
+#include "hknpLodShape.h"
+#include "hknpMaterialPalette.h"
 
 // @f4 0x141e06030
 namespace f4m_141e06030 {
@@ -360,23 +363,13 @@ void* FUN_141e063a0(__int64, void* p)
 }   // namespace f4m_141e063a0
 
 // @f4 0x141e063b0
-namespace f4m_141e063b0 {
-class hkClass;
-
 extern const hkClass DAT_146574cc0;   // hknpLinearSurfaceVelocityClass
-
-class hknpLinearSurfaceVelocity
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e063b0
 const hkClass& hknpLinearSurfaceVelocity::staticClass()
 {
     return DAT_146574cc0;
 }
-}   // namespace f4m_141e063b0
 
 // @f4 0x141e063c0
 namespace f4m_141e063c0 {
@@ -473,23 +466,13 @@ const hkClass& hknpLodShape::LevelOfDetailInfo::staticClass()
 }   // namespace f4m_141e06420
 
 // @f4 0x141e06430
-namespace f4m_141e06430 {
-class hkClass;
-
 extern const hkClass DAT_146574d90;   // hknpLodShapeClass
-
-class hknpLodShape
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e06430
 const hkClass& hknpLodShape::staticClass()
 {
     return DAT_146574d90;
 }
-}   // namespace f4m_141e06430
 
 // @f4 0x141e06440
 namespace f4m_141e06440 {
@@ -904,23 +887,13 @@ void * hknpMaterialLibrary::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141e066d0
 
 // @f4 0x141e066e0
-namespace f4m_141e066e0 {
-class hkClass;
-
 extern const hkClass DAT_146575060;   // hknpMaterialPaletteClass
-
-class hknpMaterialPalette
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e066e0
 const hkClass& hknpMaterialPalette::staticClass()
 {
     return DAT_146575060;
 }
-}   // namespace f4m_141e066e0
 
 // @f4 0x141e066f0
 namespace f4m_141e066f0 {

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSShaderManager.h"
 
 // @f4 0x1427d60b0
 namespace f4m_1427d60b0 {
@@ -45,18 +46,10 @@ void FUN_1427d60b0(uint64_t arg1)
 }   // namespace f4m_1427d60b0
 
 // @f4 0x1427d6100
-namespace f4m_1427d6100 {
 class BSShaderManager;
-
 extern bool DAT_146721bc4;   // BSShaderManager::St.bInterior
 extern float DAT_1467333d4;   // BSShadowLight::fFadeDistance
 extern float DAT_1467333d8;   // BSShadowLight::fFadeDistanceSquared
-
-class BSShaderManager
-{
-public:
-    static void SetInterior(bool abIsInterior);
-};
 
 // src: PC_PDB_2019 0x1427d6100
 void BSShaderManager::SetInterior(bool abIsInterior)
@@ -65,7 +58,6 @@ void BSShaderManager::SetInterior(bool abIsInterior)
     DAT_1467333d4 = 200000.0f;
     DAT_1467333d8 = 40000000000.0f;
 }
-}   // namespace f4m_1427d6100
 
 // @f4 0x1427d6130
 namespace f4m_1427d6130 {
@@ -540,18 +532,10 @@ void FUN_1427d6c20(AxisLine* lines, bool cached) {
 }   // namespace f4m_1427d6c20
 
 // @f4 0x1427d6e30
-namespace f4m_1427d6e30 {
-class BSShaderManager
-{
-public:
-    static void UpdateSLIMode();
-};
-
 // src: PC_PDB_2019 0x1427d6e30
 void BSShaderManager::UpdateSLIMode()
 {
 }
-}   // namespace f4m_1427d6e30
 
 // @f4 0x1427d6e40
 namespace f4m_1427d6e40 {
@@ -592,48 +576,22 @@ void FUN_1427d6e40(uint8_t argument1)
 }   // namespace f4m_1427d6e40
 
 // @f4 0x1427d6ec0
-namespace f4m_1427d6ec0 {
-class BSShaderManager
-{
-public:
-    static void ReloadShaders(const char* apFXPFilename);
-};
-
 // src: PC_PDB_2019 0x1427d6ec0
 void BSShaderManager::ReloadShaders(const char* apFXPFilename)
 {
 }
-}   // namespace f4m_1427d6ec0
 
 // @f4 0x1427d6ed0
-namespace f4m_1427d6ed0 {
-class BSReloadShaderI;
-
-class BSShaderManager
-{
-public:
-    static void RegisterShaderLoader(const char* apFXPFilename, BSReloadShaderI* apShaderLoader);
-};
-
 // src: PC_PDB_2019 0x1427d6ed0
 void BSShaderManager::RegisterShaderLoader(const char* apFXPFilename, BSReloadShaderI* apShaderLoader)
 {
 }
-}   // namespace f4m_1427d6ed0
 
 // @f4 0x1427d6ee0
-namespace f4m_1427d6ee0 {
-class BSShaderManager
-{
-public:
-    static void UnregisterShaderLoader(const char* apFXPFilename);
-};
-
 // src: PC_PDB_2019 0x1427d6ee0
 void BSShaderManager::UnregisterShaderLoader(const char* apFXPFilename)
 {
 }
-}   // namespace f4m_1427d6ee0
 
 // @f4 0x1427d6ef0
 namespace f4m_1427d6ef0 {
@@ -702,21 +660,12 @@ void FUN_1427d6f60()
 }   // namespace f4m_1427d6f60
 
 // @f4 0x1427d6ff0
-namespace f4m_1427d6ff0 {
-class BSShaderAccumulator;
 class BSShaderManager;
-
 extern BSShaderAccumulator* DAT_146721ab0;   // BSShaderManager::pCurrentShaderAccumulator
-
-class BSShaderManager
-{
-public:
-    static BSShaderAccumulator* GetCurrentAccumulator();
-};
 
 // src: PC_PDB_2019 0x1427d6ff0
 BSShaderAccumulator* BSShaderManager::GetCurrentAccumulator()
 {
     return DAT_146721ab0;
 }
-}   // namespace f4m_1427d6ff0
+

@@ -6,6 +6,12 @@
 #include <emmintrin.h>
 #include <new>
 #include <string.h>
+#include "NiExtraData.h"
+#include "NiParticleMeshes.h"
+#include "NiParticles.h"
+#include "NiPointLight.h"
+#include "NiSpotLight.h"
+#include "NiStringsExtraData.h"
 
 // @f4 0x141bd40a0
 namespace f4m_141bd40a0 {
@@ -107,124 +113,39 @@ NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
 }   // namespace f4m_141bd40b0
 
 // @f4 0x141bd41a0
-namespace f4m_141bd41a0 {
-class NiStream;
-
-class NiParticles
-{
-public:
-    virtual ~NiParticles();
-    virtual void LoadBinary(NiStream& stream);   // slot 27 in the game
-};
-
-class NiParticleMeshes : public NiParticles
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141bd41a0
 void NiParticleMeshes::LoadBinary(NiStream& kStream)
 {
     NiParticles::LoadBinary(kStream);
 }
-}   // namespace f4m_141bd41a0
 
 // @f4 0x141bd41b0
-namespace f4m_141bd41b0 {
-class NiStream;
-
-class NiParticles
-{
-public:
-    virtual ~NiParticles();
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
-class NiParticleMeshes : public NiParticles
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd41b0
 void NiParticleMeshes::LinkObject(NiStream& kStream)
 {
     NiParticles::LinkObject(kStream);
 }
-}   // namespace f4m_141bd41b0
 
 // @f4 0x141bd41c0
-namespace f4m_141bd41c0 {
-class NiStream;
-
-class NiParticles
-{
-public:
-    virtual ~NiParticles();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiParticleMeshes : public NiParticles
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd41c0
 bool NiParticleMeshes::RegisterStreamables(NiStream& kStream)
 {
     return NiParticles::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd41c0
 
 // @f4 0x141bd41d0
-namespace f4m_141bd41d0 {
-class NiStream;
-
-class NiParticles
-{
-public:
-    virtual ~NiParticles();
-    virtual void SaveBinary(NiStream& stream);   // slot 30 in the game
-};
-
-class NiParticleMeshes : public NiParticles
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141bd41d0
 void NiParticleMeshes::SaveBinary(NiStream& kStream)
 {
     NiParticles::SaveBinary(kStream);
 }
-}   // namespace f4m_141bd41d0
 
 // @f4 0x141bd41e0
-namespace f4m_141bd41e0 {
-class NiObject;
-
-class NiParticles
-{
-public:
-    virtual ~NiParticles();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
-class NiParticleMeshes : public NiParticles
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bd41e0
 bool NiParticleMeshes::IsEqual(NiObject* pkObject)
 {
     return NiParticles::IsEqual(pkObject);
 }
-}   // namespace f4m_141bd41e0
 
 // @f4 0x141bd42b0
 namespace f4m_141bd42b0 {
@@ -847,52 +768,18 @@ void LoadBinary(NiSpotLightStreamView* object, PairStream& stream)
 }   // namespace f4m_141bd4770
 
 // @f4 0x141bd4810
-namespace f4m_141bd4810 {
-class NiStream;
-
-class NiPointLight
-{
-public:
-    virtual ~NiPointLight();
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
-class NiSpotLight : public NiPointLight
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd4810
 void NiSpotLight::LinkObject(NiStream& stream)
 {
     NiPointLight::LinkObject(stream);
 }
-}   // namespace f4m_141bd4810
 
 // @f4 0x141bd4820
-namespace f4m_141bd4820 {
-class NiStream;
-
-class NiPointLight
-{
-public:
-    virtual ~NiPointLight();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiSpotLight : public NiPointLight
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd4820
 bool NiSpotLight::RegisterStreamables(NiStream& stream)
 {
     return NiPointLight::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bd4820
 
 // @f4 0x141bd4830
 namespace f4m_141bd4830 {
@@ -1324,52 +1211,18 @@ void Data::FUN_141bd4cf0(Stream& stream){FUN_141b96400(stream);Load(stream.under
 }   // namespace f4m_141bd4cf0
 
 // @f4 0x141bd4db0
-namespace f4m_141bd4db0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiStringsExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd4db0
 void NiStringsExtraData::LinkObject(NiStream& kStream)
 {
     NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd4db0
 
 // @f4 0x141bd4dc0
-namespace f4m_141bd4dc0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiStringsExtraData : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd4dc0
 bool NiStringsExtraData::RegisterStreamables(NiStream& kStream)
 {
     return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd4dc0
 
 // @f4 0x141bd4dd0
 namespace f4m_141bd4dd0 {

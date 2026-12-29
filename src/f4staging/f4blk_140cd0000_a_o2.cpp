@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "BGSSaveLoadFileEntry.h"
 
 // @f4 0x140cda040
 namespace f4m_140cda040 {
@@ -691,19 +692,6 @@ void* LazyObject::FUN_140cdaa00()
 }   // namespace f4m_140cdaa00
 
 // @f4 0x140cdaa30
-namespace f4m_140cdaa30 {
-class BGSSaveLoadFileEntry
-{
-public:
-    unsigned int GetPlayerLevel();
-protected:
-    void LoadData();
-
-public:
-    char pad00[0x38];
-    unsigned int iPlayerLevel;   // 0x38
-};
-
 // src: PC_PDB_2019 0x140cdaa30
 unsigned int BGSSaveLoadFileEntry::GetPlayerLevel()
 {
@@ -711,7 +699,6 @@ unsigned int BGSSaveLoadFileEntry::GetPlayerLevel()
         LoadData();
     return iPlayerLevel;
 }
-}   // namespace f4m_140cdaa30
 
 // @f4 0x140cdaa60
 namespace f4m_140cdaa60 {
@@ -735,22 +722,11 @@ void* CachedDataHolder_GetData(CachedDataHolder* self)
 }   // namespace f4m_140cdaa60
 
 // @f4 0x140cdaa90
-namespace f4m_140cdaa90 {
-class BGSSaveLoadFileEntry
-{
-public:
-    bool GetNeedsSync() const;
-
-    char pad00[0x66];
-    bool NeedsSync;   // 0x66
-};
-
 // src: PC_PDB_2019 0x140cdaa90
 bool BGSSaveLoadFileEntry::GetNeedsSync() const
 {
     return NeedsSync;
 }
-}   // namespace f4m_140cdaa90
 
 // @f4 0x140cdaaa0
 namespace f4m_140cdaaa0 {
@@ -797,21 +773,6 @@ void FUN_140cdaaa0(Request_140cdaaa0* request, uint32_t mode, Target_140cdaaa0* 
 }   // namespace f4m_140cdaaa0
 
 // @f4 0x140cdab70
-namespace f4m_140cdab70 {
-enum UI_SCREENSHOT_TYPE : int;
-
-class BGSSaveLoadFileEntry
-{
-public:
-    unsigned int GetScreenshotHeight(UI_SCREENSHOT_TYPE type);
-protected:
-    void LoadData();
-
-public:
-    char pad00[0x48];
-    unsigned int iScreenshotHeight;   // 0x48
-};
-
 // src: PC_PDB_2019 0x140cdab70
 unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(UI_SCREENSHOT_TYPE type)
 {
@@ -822,7 +783,6 @@ unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(UI_SCREENSHOT_TYPE type)
     }
     return 0;
 }
-}   // namespace f4m_140cdab70
 
 // @f4 0x140cdabb0
 namespace f4m_140cdabb0 {

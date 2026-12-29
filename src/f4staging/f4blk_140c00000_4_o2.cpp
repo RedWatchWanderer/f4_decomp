@@ -7,6 +7,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "PipboyValue.h"
 
 // @f4 0x140c04000
 namespace f4m_140c04000 {
@@ -1169,23 +1170,11 @@ void PipboyValuePtrArray::Clear(bool freeMemory)
 }   // namespace f4m_140c04e50
 
 // @f4 0x140c04e90
-namespace f4m_140c04e90 {
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-    virtual void ClearDirtyToGame();   // slot 1 in the game
-
-    char pad08[0x4];
-    bool IsDirtyToGame;   // 0xC
-};
-
 // src: PC_PDB_2019 0x140c04e90
 void PipboyValue::ClearDirtyToGame()
 {
     IsDirtyToGame = false;
 }
-}   // namespace f4m_140c04e90
 
 // @f4 0x140c04ea0
 namespace f4m_140c04ea0 {

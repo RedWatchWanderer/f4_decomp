@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "PipboyMapData.h"
 
 // @f4 0x140b8b050
 namespace f4m_140b8b050 {
@@ -861,25 +862,11 @@ extern "C" void* FUN_140b8bd90(TargetObject* this_ptr, void** out_ptr_pair) {
 }   // namespace f4m_140b8bd90
 
 // @f4 0x140b8bdc0
-namespace f4m_140b8bdc0 {
-class PipboyObject;
-
-class PipboyMapData
-{
-public:
-    virtual ~PipboyMapData();
-    const PipboyObject& GetLocalMapExtents() const;
-
-    char pad08[0x228];
-    PipboyObject* pLocalMapExtents;   // 0x230
-};
-
 // src: PC_PDB_2019 0x140b8bdc0
 const PipboyObject& PipboyMapData::GetLocalMapExtents() const
 {
     return *pLocalMapExtents;
 }
-}   // namespace f4m_140b8bdc0
 
 // @f4 0x140b8bdd0
 namespace f4m_140b8bdd0 {
@@ -924,25 +911,11 @@ Node140cd2190* FUN_140b8bdf0(Node140cd2190* cur, Node140cd2190* end)
 }   // namespace f4m_140b8bdf0
 
 // @f4 0x140b8be10
-namespace f4m_140b8be10 {
-class PipboyObject;
-
-class PipboyMapData
-{
-public:
-    virtual ~PipboyMapData();
-    const PipboyObject& GetWorldMapExtents() const;
-
-    char pad08[0x220];
-    PipboyObject* pWorldMapExtents;   // 0x228
-};
-
 // src: PC_PDB_2019 0x140b8be10
 const PipboyObject& PipboyMapData::GetWorldMapExtents() const
 {
     return *pWorldMapExtents;
 }
-}   // namespace f4m_140b8be10
 
 // @f4 0x140b8be20
 namespace f4m_140b8be20 {

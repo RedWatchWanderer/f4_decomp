@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "ImageSpaceEffect.h"
+#include "ImageSpaceEffectScalableAmbientObscuranceCS.h"
 
 // @f4 0x14286c140
 namespace f4m_14286c140 {
@@ -196,26 +198,6 @@ bool ImageSpaceEffectScalableAmbientObscuranceCS::UpdateParams(
 }   // namespace f4m_14286c140
 
 // @f4 0x14286c540
-namespace f4m_14286c540 {
-class ImageSpaceEffect
-{
-public:
-    virtual ~ImageSpaceEffect();
-
-    bool bIsActive;   // 0x8
-    char pad09[0xa7];
-};
-
-class ImageSpaceEffectScalableAmbientObscuranceCS : public ImageSpaceEffect
-{
-public:
-    void ToggleSAO();
-
-    char padB0[0x70];
-    bool DepthBufferRendering;   // 0x120
-    bool AOEnabled;   // 0x121
-};
-
 // src: PC_PDB_2019 0x14286c540
 void ImageSpaceEffectScalableAmbientObscuranceCS::ToggleSAO()
 {
@@ -227,7 +209,6 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::ToggleSAO()
         bIsActive = toggled;
     }
 }
-}   // namespace f4m_14286c540
 
 // @f4 0x14286c570
 namespace f4m_14286c570 {

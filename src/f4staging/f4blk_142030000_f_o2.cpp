@@ -4,6 +4,11 @@
 #include <windows.h>
 #include <intrin.h>
 #include <atomic>
+#include "Scaleform_Mutex_AreadyLockedAcquireInterface.h"
+#include "Scaleform_Thread.h"
+#include "Scaleform_ThreadList.h"
+#include "Scaleform_WaitCondition.h"
+#include "Scaleform_WaitConditionImpl.h"
 
 // @f4 0x14203f030
 namespace f4m_14203f030 {
@@ -331,39 +336,21 @@ void* FUN_14203f320(void* apArg1, int apArg2)
 }   // namespace f4m_14203f320
 
 // @f4 0x14203f360
-namespace f4m_14203f360 {
 namespace Scaleform {
-class Mutex_AreadyLockedAcquireInterface
-{
-public:
-    virtual ~Mutex_AreadyLockedAcquireInterface();
-    virtual void AddRef();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14203f360
 void Mutex_AreadyLockedAcquireInterface::AddRef()
 {
 }
 }
-}   // namespace f4m_14203f360
 
 // @f4 0x14203f460
-namespace f4m_14203f460 {
 namespace Scaleform {
-class Mutex_AreadyLockedAcquireInterface
-{
-public:
-    virtual ~Mutex_AreadyLockedAcquireInterface();
-    virtual bool CanAcquire();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14203f460
 bool Mutex_AreadyLockedAcquireInterface::CanAcquire()
 {
     return true;
 }
 }
-}   // namespace f4m_14203f460
 
 // @f4 0x14203f470
 namespace f4m_14203f470 {
@@ -554,27 +541,13 @@ void FUN_14203f650(Object* apArg1, int apArg2)
 }   // namespace f4m_14203f650
 
 // @f4 0x14203f690
-namespace f4m_14203f690 {
 namespace Scaleform {
-class ThreadList
-{
-public:
-    static void FinishAllThreads();
-};
-
-class Thread
-{
-public:
-    static void FinishAllThreads();
-};
-
 // src: PC_PDB_2019 0x14203f690
 void Thread::FinishAllThreads()
 {
     ThreadList::FinishAllThreads();
 }
 }
-}   // namespace f4m_14203f690
 
 // @f4 0x14203f6a0
 namespace f4m_14203f6a0 {
@@ -1123,14 +1096,7 @@ bool Thread::IsSuspended() const
 }   // namespace f4m_14203fb50
 
 // @f4 0x14203fb60
-namespace f4m_14203fb60 {
 namespace Scaleform {
-class Thread
-{
-public:
-    static bool MSleep(unsigned int msecs);
-};
-
 // src: PC_PDB_2019 0x14203fb60
 bool Thread::MSleep(unsigned int msecs)
 {
@@ -1138,7 +1104,6 @@ bool Thread::MSleep(unsigned int msecs)
     return true;
 }
 }
-}   // namespace f4m_14203fb60
 
 // @f4 0x14203fb80
 namespace f4m_14203fb80 {
@@ -1327,29 +1292,13 @@ void Object::FUN_14203fbe0()
 }   // namespace f4m_14203fbe0
 
 // @f4 0x14203fc30
-namespace f4m_14203fc30 {
 namespace Scaleform {
-class WaitConditionImpl
-{
-public:
-    void NotifyAll();
-};
-
-class WaitCondition
-{
-public:
-    void NotifyAll();
-
-    WaitConditionImpl* pImpl;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14203fc30
 void WaitCondition::NotifyAll()
 {
     pImpl->NotifyAll();
 }
 }
-}   // namespace f4m_14203fc30
 
 // @f4 0x14203fc40
 namespace f4m_14203fc40 {
@@ -1591,21 +1540,12 @@ int Thread::PRun()
 }   // namespace f4m_14203fce0
 
 // @f4 0x14203fe10
-namespace f4m_14203fe10 {
 namespace Scaleform {
-class Mutex_AreadyLockedAcquireInterface
-{
-public:
-    virtual ~Mutex_AreadyLockedAcquireInterface();
-    virtual void Release(unsigned int flags);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x14203fe10
 void Mutex_AreadyLockedAcquireInterface::Release(unsigned int flags)
 {
 }
 }
-}   // namespace f4m_14203fe10
 
 // @f4 0x14203fe20
 namespace f4m_14203fe20 {

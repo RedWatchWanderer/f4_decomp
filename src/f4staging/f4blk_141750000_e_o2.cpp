@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <atomic>
 #include "hkPlanarPrelude.h"
+#include "hkBlockStreamBase_Reader.h"
 
 // @f4 0x14175e040
 namespace f4m_14175e040 {
@@ -1299,24 +1300,13 @@ void hkBlockStreamBase::Block::FUN_14175ea80(unsigned short bytesUsed)
 }   // namespace f4m_14175ea80
 
 // @f4 0x14175ea90
-namespace f4m_14175ea90 {
 namespace hkBlockStreamBase {
-class Reader
-{
-public:
-    void setEmpty();
-
-    char pad00[0x8];
-    const char* m_currentByteLocation;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14175ea90
 void Reader::setEmpty()
 {
     m_currentByteLocation = NULL;
 }
 }
-}   // namespace f4m_14175ea90
 
 // @f4 0x14175eaa0
 namespace f4m_14175eaa0 {

@@ -6,6 +6,7 @@
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkStaticClassNameRegistry.h"
 
 // @f4 0x1417fb040
 namespace f4m_1417fb040 {
@@ -390,23 +391,11 @@ Object* FUN_1417fb400(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
 }   // namespace f4m_1417fb400
 
 // @f4 0x1417fb430
-namespace f4m_1417fb430 {
-class hkStaticClassNameRegistry
-{
-public:
-    virtual ~hkStaticClassNameRegistry();
-    virtual const char* getName() const;   // slot 4 in the game
-
-    char pad08[0x8];
-    const char* m_name;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1417fb430
 const char* hkStaticClassNameRegistry::getName() const
 {
     return m_name;
 }
-}   // namespace f4m_1417fb430
 
 // @f4 0x1417fb440
 namespace f4m_1417fb440 {

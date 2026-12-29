@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_MouseState.h"
 
 // @f4 0x1420aa200
 namespace f4m_1420aa200 {
@@ -178,18 +179,8 @@ int FUN_1420aa360()
 }   // namespace f4m_1420aa360
 
 // @f4 0x1420aa370
-namespace f4m_1420aa370 {
 namespace Scaleform {
 namespace GFx {
-class MouseState
-{
-public:
-    unsigned int GetPresetCursorType() const;
-
-    char pad00[0x40];
-    unsigned int mPresetCursorType;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1420aa370
 unsigned int MouseState::GetPresetCursorType() const
 {
@@ -197,7 +188,6 @@ unsigned int MouseState::GetPresetCursorType() const
 }
 }
 }
-}   // namespace f4m_1420aa370
 
 // @f4 0x1420aa380
 namespace f4m_1420aa380 {

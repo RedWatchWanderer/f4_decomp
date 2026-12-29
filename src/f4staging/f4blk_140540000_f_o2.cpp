@@ -6,6 +6,22 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "BGSCharacterMorph_FacialBoneRegion.h"
+#include "BGSDialogueEvent.h"
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_Texture.h"
+#include "BSShaderManager.h"
+#include "Console.h"
+#include "IUIMessageData.h"
+#include "Interface3D_Renderer.h"
+#include "LocalMapRenderer.h"
+#include "NiRTTI.h"
+#include "NiTexture.h"
+#include "PlayerCamera.h"
+#include "TESCamera.h"
+#include "TESQuestStageItem.h"
+#include "TESTopic.h"
+#include "bhkCharacterController.h"
 
 // @f4 0x14054f000
 namespace f4m_14054f000 {
@@ -56,61 +72,31 @@ uint64_t FUN_14054f040(uint64_t arg1)
 }   // namespace f4m_14054f040
 
 // @f4 0x14054f050
-namespace f4m_14054f050 {
 class NiTexture;
-
 extern NiTexture* DAT_145c08f60;   // NiTexture::ms_pkHead
-
-class NiTexture
-{
-public:
-    static NiTexture* GetListHead();
-};
 
 // src: PC_PDB_2019 0x14054f050
 NiTexture* NiTexture::GetListHead()
 {
     return DAT_145c08f60;
 }
-}   // namespace f4m_14054f050
 
 // @f4 0x14054f060
-namespace f4m_14054f060 {
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-    NiTexture* GetListNext();
-
-    char pad08[0x20];
-    NiTexture* m_pkNext;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14054f060
 NiTexture* NiTexture::GetListNext()
 {
     return m_pkNext;
 }
-}   // namespace f4m_14054f060
 
 // @f4 0x14054f070
-namespace f4m_14054f070 {
 class BSShaderManager;
-
 extern bool DAT_146721bc5;   // BSShaderManager::St.bLiteBrite
-
-class BSShaderManager
-{
-public:
-    static bool GetLiteBrite();
-};
 
 // src: PC_PDB_2019 0x14054f070
 bool BSShaderManager::GetLiteBrite()
 {
     return DAT_146721bc5;
 }
-}   // namespace f4m_14054f070
 
 // @f4 0x14054f080
 namespace f4m_14054f080 {
@@ -145,21 +131,11 @@ void FUN_14054f080(Object* apArg1)
 }   // namespace f4m_14054f080
 
 // @f4 0x14054f090
-namespace f4m_14054f090 {
-class NiRTTI
-{
-public:
-    const char* GetName() const;
-
-    const char* m_pcName;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14054f090
 const char* NiRTTI::GetName() const
 {
     return m_pcName;
 }
-}   // namespace f4m_14054f090
 
 // @f4 0x14054f0a0
 namespace f4m_14054f0a0 {
@@ -304,24 +280,11 @@ Node140cd2190* FUN_14054f170(Node140cd2190* cur, Node140cd2190* end)
 }   // namespace f4m_14054f170
 
 // @f4 0x14054f190
-namespace f4m_14054f190 {
-class TESQuest;
-
-class TESQuestStageItem
-{
-public:
-    TESQuest* GetOwner() const;
-
-    char pad00[0x18];
-    TESQuest* m_pOwner;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14054f190
 TESQuest* TESQuestStageItem::GetOwner() const
 {
     return m_pOwner;
 }
-}   // namespace f4m_14054f190
 
 // @f4 0x14054f1a0
 namespace f4m_14054f1a0 {
@@ -380,23 +343,14 @@ void* FUN_14054f1e0()
 }   // namespace f4m_14054f1e0
 
 // @f4 0x14054f1f0
-namespace f4m_14054f1f0 {
 class TESTopic;
-
 extern bool DAT_1459db488;   // TESTopic::bShowConversationStats
-
-class TESTopic
-{
-public:
-    static bool GetShowConversationStats();
-};
 
 // src: PC_PDB_2019 0x14054f1f0
 bool TESTopic::GetShowConversationStats()
 {
     return DAT_1459db488;
 }
-}   // namespace f4m_14054f1f0
 
 // @f4 0x14054f200
 namespace f4m_14054f200 {
@@ -424,28 +378,13 @@ Object_14054f210* Object_14054f210::FUN_14054f210()
 }   // namespace f4m_14054f210
 
 // @f4 0x14054f220
-namespace f4m_14054f220 {
 namespace BSGraphics {
-class Texture
-{
-public:
-    char pad00[0x3d];
-    unsigned char uiDegradeLevel;   // 0x3D
-};
-
-class Renderer
-{
-public:
-    unsigned int GetTextureDegradeLevel(const Texture* apTexture) const;
-};
-
 // src: PC_PDB_2019 0x14054f220
 unsigned int Renderer::GetTextureDegradeLevel(const Texture* apTexture) const
 {
     return apTexture->uiDegradeLevel;
 }
 }
-}   // namespace f4m_14054f220
 
 // @f4 0x14054f230
 namespace f4m_14054f230 {
@@ -819,36 +758,18 @@ bool FUN_14054f7d0(LockedQueue* queue, QueueNode** out)
 }   // namespace f4m_14054f7d0
 
 // @f4 0x14054f930
-namespace f4m_14054f930 {
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();
-    virtual IUIMessageData* QData();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14054f930
 IUIMessageData* IUIMessageData::QData()
 {
     return this;
 }
-}   // namespace f4m_14054f930
 
 // @f4 0x14054f940
-namespace f4m_14054f940 {
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();
-    virtual const IUIMessageData* QData() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14054f940
 const IUIMessageData* IUIMessageData::QData() const
 {
     return this;
 }
-}   // namespace f4m_14054f940
 
 // @f4 0x14054f950
 namespace f4m_14054f950 {
@@ -915,43 +836,20 @@ void* FUN_14054f970(CellGrid_14054f970* grid)
 }   // namespace f4m_14054f970
 
 // @f4 0x14054f9d0
-namespace f4m_14054f9d0 {
 namespace Interface3D {
-class Renderer
-{
-public:
-    bool QEnabled() const;
-
-    char pad00[0x4c];
-    bool bEnabled;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x14054f9d0
 bool Renderer::QEnabled() const
 {
     return bEnabled;
 }
 }
-}   // namespace f4m_14054f9d0
 
 // @f4 0x14054f9e0
-namespace f4m_14054f9e0 {
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-    bool QEnabled() const;
-
-    char pad08[0x28];
-    bool bEnabled;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14054f9e0
 bool TESCamera::QEnabled() const
 {
     return bEnabled;
 }
-}   // namespace f4m_14054f9e0
 
 // @f4 0x14054f9f0
 namespace f4m_14054f9f0 {
@@ -972,23 +870,14 @@ Obj* FUN_14054fa00(Obj* self) { return (Obj*)((char*)self + 0x30c); }
 }   // namespace f4m_14054fa00
 
 // @f4 0x14054fa10
-namespace f4m_14054fa10 {
 class LocalMapRenderer;
-
 extern bool DAT_1436da580;   // LocalMapRenderer::bFogOfWarEnabled
-
-class LocalMapRenderer
-{
-public:
-    static bool QFogOfWarEnabled();
-};
 
 // src: PC_PDB_2019 0x14054fa10
 bool LocalMapRenderer::QFogOfWarEnabled()
 {
     return DAT_1436da580;
 }
-}   // namespace f4m_14054fa10
 
 // @f4 0x14054fa20
 namespace f4m_14054fa20 {
@@ -1042,24 +931,13 @@ void* FUN_14054fa60(Obj* self) { return self->m_value; }
 }   // namespace f4m_14054fa60
 
 // @f4 0x14054fa70
-namespace f4m_14054fa70 {
 namespace BGSCharacterMorph {
-class FacialBoneRegion
-{
-public:
-    unsigned int QID() const;
-
-    char pad00[0x88];
-    const unsigned int uiID;   // 0x88
-};
-
 // src: PC_PDB_2019 0x14054fa70
 unsigned int FacialBoneRegion::QID() const
 {
     return uiID;
 }
 }
-}   // namespace f4m_14054fa70
 
 // @f4 0x14054fa80
 namespace f4m_14054fa80 {
@@ -1071,23 +949,14 @@ float FUN_14054fa80(void* object)
 }   // namespace f4m_14054fa80
 
 // @f4 0x14054fa90
-namespace f4m_14054fa90 {
 class BGSDialogueEvent;
-
 extern unsigned int DAT_14374ab74;   // BGSDialogueEvent::uiIndex
-
-class BGSDialogueEvent
-{
-public:
-    static unsigned int QIndex();
-};
 
 // src: PC_PDB_2019 0x14054fa90
 unsigned int BGSDialogueEvent::QIndex()
 {
     return DAT_14374ab74;
 }
-}   // namespace f4m_14054fa90
 
 // @f4 0x14054faa0
 namespace f4m_14054faa0 {
@@ -1435,21 +1304,11 @@ bool DwordAt30DiffersWithFFFFFFFF(const uint32_t* fields) {
 }   // namespace f4m_14054fcb0
 
 // @f4 0x14054fcc0
-namespace f4m_14054fcc0 {
-class PlayerCamera
-{
-public:
-    bool QIsInFreeCameraMode() const;
-private:
-    bool QCameraEquals(unsigned int auiState) const;
-};
-
 // src: PC_PDB_2019 0x14054fcc0
 bool PlayerCamera::QIsInFreeCameraMode() const
 {
     return QCameraEquals(3);
 }
-}   // namespace f4m_14054fcc0
 
 // @f4 0x14054fcd0
 namespace f4m_14054fcd0 {
@@ -1743,27 +1602,11 @@ uint8_t FUN_14054ff40(void* object)
 }   // namespace f4m_14054ff40
 
 // @f4 0x14054ff50
-namespace f4m_14054ff50 {
-namespace BSGraphics {
-class Texture;
-}
-
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-    BSGraphics::Texture* QRendererTexture() const;
-
-    char pad08[0x30];
-    BSGraphics::Texture* pRendererTexture;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14054ff50
 BSGraphics::Texture* NiTexture::QRendererTexture() const
 {
     return pRendererTexture;
 }
-}   // namespace f4m_14054ff50
 
 // @f4 0x14054ff60
 namespace f4m_14054ff60 {
@@ -1793,24 +1636,14 @@ uint8_t FUN_14054ff80(void* object)
 }   // namespace f4m_14054ff80
 
 // @f4 0x14054ff90
-namespace f4m_14054ff90 {
 class Console;
-class TESQuest;
-
 extern TESQuest* DAT_145adb408;   // Console::pScopeQuest
-
-class Console
-{
-public:
-    static TESQuest* QScopeQuest();
-};
 
 // src: PC_PDB_2019 0x14054ff90
 TESQuest* Console::QScopeQuest()
 {
     return DAT_145adb408;
 }
-}   // namespace f4m_14054ff90
 
 // @f4 0x14054ffa0
 namespace f4m_14054ffa0 {
@@ -1837,25 +1670,11 @@ int FUN_14054ffc0(const void *object) {
 }   // namespace f4m_14054ffc0
 
 // @f4 0x14054ffd0
-namespace f4m_14054ffd0 {
-enum SHAPE_TYPES : int;
-
-class bhkCharacterController
-{
-public:
-    virtual ~bhkCharacterController();
-    SHAPE_TYPES QShapeType() const;
-
-    char pad08[0x34c];
-    SHAPE_TYPES eShapeType;   // 0x354
-};
-
 // src: PC_PDB_2019 0x14054ffd0
 SHAPE_TYPES bhkCharacterController::QShapeType() const
 {
     return eShapeType;
 }
-}   // namespace f4m_14054ffd0
 
 // @f4 0x14054ffe0
 namespace f4m_14054ffe0 {

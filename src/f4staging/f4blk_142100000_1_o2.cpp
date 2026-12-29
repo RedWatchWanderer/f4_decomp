@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_FocusGroupDescr.h"
 
 // @f4 0x1421011f0
 namespace f4m_1421011f0 {
@@ -1072,15 +1073,8 @@ void FUN_1421019c0(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_1421019c0
 
 // @f4 0x1421019d0
-namespace f4m_1421019d0 {
 namespace Scaleform {
 namespace GFx {
-struct FocusGroupDescr
-{
-private:
-    FocusGroupDescr* GetThis();
-};
-
 // src: PC_PDB_2019 0x1421019d0
 FocusGroupDescr* FocusGroupDescr::GetThis()
 {
@@ -1088,7 +1082,6 @@ FocusGroupDescr* FocusGroupDescr::GetThis()
 }
 }
 }
-}   // namespace f4m_1421019d0
 
 // @f4 0x142101de0
 namespace f4m_142101de0 {

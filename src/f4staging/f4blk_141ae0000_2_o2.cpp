@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSAudio.h"
 
 // @f4 0x141ae2010
 namespace f4m_141ae2010 {
@@ -507,20 +508,11 @@ bool LinkedList::Init()
 }   // namespace f4m_141ae27f0
 
 // @f4 0x141ae2850
-namespace f4m_141ae2850 {
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual unsigned int CreateMonitor(float);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141ae2850
 unsigned int BSAudio::CreateMonitor(float)
 {
     return 0;
 }
-}   // namespace f4m_141ae2850
 
 // @f4 0x141ae2860
 namespace f4m_141ae2860 {

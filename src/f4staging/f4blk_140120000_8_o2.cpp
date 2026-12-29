@@ -6,6 +6,9 @@
 #include "BSSpinLock.h"
 #include <memory>
 #include <stdint.h>
+#include "ACTOR_BASE_DATA.h"
+#include "BGSAddonNode.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x140128110
 namespace f4m_140128110 {
@@ -1040,27 +1043,11 @@ unsigned int FUN_140128c00(C* self)
 }   // namespace f4m_140128c00
 
 // @f4 0x140128c10
-namespace f4m_140128c10 {
-struct ACTOR_BASE_DATA
-{
-    int iActorBaseFlags;   // 0x0
-};
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    bool GetFlagBit(int aiFlag) const;
-
-    ACTOR_BASE_DATA actorData;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140128c10
 bool TESActorBaseData::GetFlagBit(int aiFlag) const
 {
     return (actorData.iActorBaseFlags & aiFlag) != 0;
 }
-}   // namespace f4m_140128c10
 
 // @f4 0x140128c20
 namespace f4m_140128c20 {
@@ -1294,23 +1281,11 @@ unsigned int FUN_140128c50(C* self)
 }   // namespace f4m_140128c50
 
 // @f4 0x140128c60
-namespace f4m_140128c60 {
-class BGSAddonNode
-{
-public:
-    virtual ~BGSAddonNode();
-    unsigned int GetIndex() const;
-
-    char pad08[0xa0];
-    unsigned int iIndex;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x140128c60
 unsigned int BGSAddonNode::GetIndex() const
 {
     return iIndex;
 }
-}   // namespace f4m_140128c60
 
 // @f4 0x140128c70
 namespace f4m_140128c70 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "MovementAgentActorAvoider.h"
 
 // @f4 0x142543040
 namespace f4m_142543040 {
@@ -677,35 +678,18 @@ void* FUN_142543e70()
 }   // namespace f4m_142543e70
 
 // @f4 0x142543ed0
-namespace f4m_142543ed0 {
-class MovementAgentActorAvoider
-{
-public:
-    virtual ~MovementAgentActorAvoider();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142543ed0
 unsigned char MovementAgentActorAvoider::GetAgentSaveType() const
 {
     return 11;
 }
-}   // namespace f4m_142543ed0
 
 // @f4 0x142543ee0
-namespace f4m_142543ee0 {
-class MovementAgentActorAvoider
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x142543ee0
 unsigned char MovementAgentActorAvoider::QClassAgentSaveType()
 {
     return 11;
 }
-}   // namespace f4m_142543ee0
 
 // @f4 0x142543ef0
 namespace f4m_142543ef0 {

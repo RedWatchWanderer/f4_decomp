@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
+#include "GameScript_ObjectBindPolicy.h"
+#include "GameVM.h"
 
 // @f4 0x141371810
 namespace f4m_141371810 {
@@ -375,31 +377,9 @@ void FUN_141371f90(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_141371f90
 
 // @f4 0x141371fb0
-namespace f4m_141371fb0 {
-namespace GameScript {
-class ObjectBindPolicy
-{
-public:
-    virtual ~ObjectBindPolicy();
-    void ResolveScriptProperties();
-
-    char pad08[0xd0];
-};
-}
-
-class GameVM
-{
-public:
-    virtual ~GameVM();
-    void FinalizeScriptLoad();
-
-    char pad08[0x280];
-    GameScript::ObjectBindPolicy kObjectBindPolicy;   // 0x288
-};
-
 // src: PC_PDB_2019 0x141371fb0
 void GameVM::FinalizeScriptLoad()
 {
     kObjectBindPolicy.ResolveScriptProperties();
 }
-}   // namespace f4m_141371fb0
+

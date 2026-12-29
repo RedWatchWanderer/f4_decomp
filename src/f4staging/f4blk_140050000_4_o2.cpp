@@ -7,40 +7,26 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BGSModelMaterialSwap.h"
+#include "BGSNativeTerminalForm.h"
+#include "BGSPreviewTransform.h"
+#include "BGSPropertySheet.h"
+#include "BSShaderProperty.h"
+#include "NiRTTI.h"
 
 // @f4 0x140054060
-namespace f4m_140054060 {
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
-    virtual BGSModelMaterialSwap* GetAsModelMaterialSwap();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x140054060
 BGSModelMaterialSwap* BGSModelMaterialSwap::GetAsModelMaterialSwap()
 {
     return this;
 }
-}   // namespace f4m_140054060
 
 // @f4 0x140054070
-namespace f4m_140054070 {
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const;
-
-    char pad00[0x8];
-    const NiRTTI* m_pkBaseRTTI;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140054070
 const NiRTTI* NiRTTI::GetBaseRTTI() const
 {
     return m_pkBaseRTTI;
 }
-}   // namespace f4m_140054070
 
 // @f4 0x140054080
 namespace f4m_140054080 {
@@ -102,25 +88,11 @@ unsigned char FUN_1400540d0(const Record_1400540d0* record)
 }   // namespace f4m_1400540d0
 
 // @f4 0x1400540e0
-namespace f4m_1400540e0 {
-class BSShaderMaterial;
-
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    BSShaderMaterial* GetWritableMaterial();
-
-    char pad08[0x50];
-    BSShaderMaterial* pMaterial;   // 0x58
-};
-
 // src: PC_PDB_2019 0x1400540e0
 BSShaderMaterial* BSShaderProperty::GetWritableMaterial()
 {
     return pMaterial;
 }
-}   // namespace f4m_1400540e0
 
 // @f4 0x1400540f0
 namespace f4m_1400540f0 {
@@ -488,24 +460,11 @@ void FUN_1400544f0(__int64 a0)
 }   // namespace f4m_1400544f0
 
 // @f4 0x140054500
-namespace f4m_140054500 {
-class BGSTerminal;
-
-class BGSNativeTerminalForm
-{
-public:
-    virtual ~BGSNativeTerminalForm();
-    virtual void ClearDataComponent();   // slot 3 in the game
-
-    BGSTerminal* pTerminal;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140054500
 void BGSNativeTerminalForm::ClearDataComponent()
 {
     pTerminal = NULL;
 }
-}   // namespace f4m_140054500
 
 // @f4 0x140054510
 namespace f4m_140054510 {
@@ -775,20 +734,11 @@ BaseFormComponent* FUN_140054980(BaseFormComponent* object, unsigned int flags)
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1400549d0
-namespace f4m_1400549d0 {
-class BGSNativeTerminalForm
-{
-public:
-    virtual ~BGSNativeTerminalForm();
-    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1400549d0
 unsigned int BGSNativeTerminalForm::GetFormComponentType() const
 {
     return 0x52544e43u;
 }
-}   // namespace f4m_1400549d0
 
 // @f4 0x1400549e0
 namespace f4m_1400549e0 {
@@ -809,39 +759,17 @@ BGSPreviewTransform::BGSPreviewTransform()
 }   // namespace f4m_1400549e0
 
 // @f4 0x140054a00
-namespace f4m_140054a00 {
-class BGSTransform;
-
-class BGSPreviewTransform
-{
-public:
-    virtual ~BGSPreviewTransform();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-
-    BGSTransform* pTransform;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140054a00
 void BGSPreviewTransform::InitializeDataComponent()
 {
     pTransform = NULL;
 }
-}   // namespace f4m_140054a00
 
 // @f4 0x140054a10
-namespace f4m_140054a10 {
-class BGSPreviewTransform
-{
-public:
-    virtual ~BGSPreviewTransform();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140054a10
 void BGSPreviewTransform::ClearDataComponent()
 {
 }
-}   // namespace f4m_140054a10
 
 // @f4 0x140054a20
 namespace f4m_140054a20 {
@@ -1055,57 +983,26 @@ BaseFormComponent* FUN_140054cb0(BaseFormComponent* object, unsigned int flags)
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x140054d00
-namespace f4m_140054d00 {
 class BaseFormComponent;
-
-class BGSPreviewTransform
-{
-public:
-    virtual ~BGSPreviewTransform();
-    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x140054d00
 void BGSPreviewTransform::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_140054d00
 
 // @f4 0x140054d10
-namespace f4m_140054d10 {
-class BGSPreviewTransform
-{
-public:
-    virtual ~BGSPreviewTransform();
-    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140054d10
 unsigned int BGSPreviewTransform::GetFormComponentType() const
 {
     return 0x4e525450u;
 }
-}   // namespace f4m_140054d10
 
 // @f4 0x140054d20
-namespace f4m_140054d20 {
-class BGSTransform;
-
-class BGSPreviewTransform
-{
-public:
-    virtual ~BGSPreviewTransform();
-    BGSTransform* QTransform() const;
-
-    BGSTransform* pTransform;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140054d20
 BGSTransform* BGSPreviewTransform::QTransform() const
 {
     return pTransform;
 }
-}   // namespace f4m_140054d20
 
 // @f4 0x140054d30
 namespace f4m_140054d30 {
@@ -1156,19 +1053,10 @@ void FUN_140054d90(Object* apArg1)
 }   // namespace f4m_140054d90
 
 // @f4 0x140054da0
-namespace f4m_140054da0 {
-class BGSPropertySheet
-{
-public:
-    virtual ~BGSPropertySheet();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140054da0
 void BGSPropertySheet::InitializeDataComponent()
 {
 }
-}   // namespace f4m_140054da0
 
 // @f4 0x140054db0
 namespace f4m_140054db0 {
@@ -1325,34 +1213,17 @@ BGSPropertySheet* FUN_140054f70(BGSPropertySheet* self, uint32_t flags)
 }   // namespace f4m_140054f70
 
 // @f4 0x140054fe0
-namespace f4m_140054fe0 {
 class BaseFormComponent;
-
-class BGSPropertySheet
-{
-public:
-    virtual ~BGSPropertySheet();
-    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x140054fe0
 void BGSPropertySheet::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_140054fe0
 
 // @f4 0x140054ff0
-namespace f4m_140054ff0 {
-class BGSPropertySheet
-{
-public:
-    virtual ~BGSPropertySheet();
-    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140054ff0
 unsigned int BGSPropertySheet::GetFormComponentType() const
 {
     return 0x53525043u;
 }
-}   // namespace f4m_140054ff0
+

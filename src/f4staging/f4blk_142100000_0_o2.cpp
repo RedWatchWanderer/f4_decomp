@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "Scaleform_GFx_MouseState.h"
 
 // @f4 0x142100000
 namespace f4m_142100000 {
@@ -489,18 +490,8 @@ void* Owner::FUN_142100500()
 }   // namespace f4m_142100500
 
 // @f4 0x142100520
-namespace f4m_142100520 {
 namespace Scaleform {
 namespace GFx {
-class MouseState
-{
-public:
-    unsigned int GetCursorType() const;
-
-    char pad00[0x44];
-    unsigned int CursorType;   // 0x44
-};
-
 // src: PC_PDB_2019 0x142100520
 unsigned int MouseState::GetCursorType() const
 {
@@ -508,7 +499,6 @@ unsigned int MouseState::GetCursorType() const
 }
 }
 }
-}   // namespace f4m_142100520
 
 // @f4 0x142100530
 namespace f4m_142100530 {

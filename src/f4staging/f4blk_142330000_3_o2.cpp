@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include <stdint.h>
+#include "Scaleform_Render_RenderEvent.h"
 
 // @f4 0x142333010
 namespace f4m_142333010 {
@@ -36,16 +37,8 @@ RenderQueueItem::Interface* RenderQueueItem::GetInterface() const
 }   // namespace f4m_142333020
 
 // @f4 0x142333030
-namespace f4m_142333030 {
 namespace Scaleform {
 namespace Render {
-class RenderEvent
-{
-public:
-    virtual ~RenderEvent();
-    virtual bool GetListenerStatus() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142333030
 bool RenderEvent::GetListenerStatus() const
 {
@@ -53,7 +46,6 @@ bool RenderEvent::GetListenerStatus() const
 }
 }
 }
-}   // namespace f4m_142333030
 
 // @f4 0x142333040
 namespace f4m_142333040 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "BGSIdleCollection.h"
 
 // @f4 0x14070b030
 namespace f4m_14070b030 {
@@ -628,23 +629,11 @@ void Object_14070b7d0::FUN_14070b7d0(uint32_t a_index)
 }   // namespace f4m_14070b7d0
 
 // @f4 0x14070b7f0
-namespace f4m_14070b7f0 {
-class BGSIdleCollection
-{
-public:
-    virtual ~BGSIdleCollection();
-    float QTimerCheckForIdle() const;
-
-    char pad08[0x10];
-    float fTimerCheckForIdle;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14070b7f0
 float BGSIdleCollection::QTimerCheckForIdle() const
 {
     return fTimerCheckForIdle;
 }
-}   // namespace f4m_14070b7f0
 
 // @f4 0x14070b800
 namespace f4m_14070b800 {

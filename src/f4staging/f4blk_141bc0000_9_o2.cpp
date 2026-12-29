@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NiAVObjectPalette.h"
+#include "NiGeometry.h"
+#include "NiObject.h"
+#include "NiTriBasedGeom.h"
 
 // @f4 0x141bc90b0
 namespace f4m_141bc90b0 {
@@ -756,266 +760,82 @@ void NiAVObjectPalette::CopyMembers(NiAVObjectPalette* pkDest, NiCloningProcess&
 }   // namespace f4m_141bc9a70
 
 // @f4 0x141bc9a80
-namespace f4m_141bc9a80 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LoadBinary(NiStream&);   // slot 27 in the game
-};
-
-class NiAVObjectPalette : public NiObject
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9a80
 void NiAVObjectPalette::LoadBinary(NiStream& kStream)
 {
     NiObject::LoadBinary(kStream);
 }
-}   // namespace f4m_141bc9a80
 
 // @f4 0x141bc9a90
-namespace f4m_141bc9a90 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiAVObjectPalette : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9a90
 void NiAVObjectPalette::LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141bc9a90
 
 // @f4 0x141bc9aa0
-namespace f4m_141bc9aa0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiAVObjectPalette : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9aa0
 bool NiAVObjectPalette::RegisterStreamables(NiStream& kStream)
 {
     return NiObject::RegisterStreamables(kStream) != false;
 }
-}   // namespace f4m_141bc9aa0
 
 // @f4 0x141bc9ac0
-namespace f4m_141bc9ac0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void SaveBinary(NiStream&);   // slot 30 in the game
-};
-
-class NiAVObjectPalette : public NiObject
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9ac0
 void NiAVObjectPalette::SaveBinary(NiStream& kStream)
 {
     NiObject::SaveBinary(kStream);
 }
-}   // namespace f4m_141bc9ac0
 
 // @f4 0x141bc9ad0
-namespace f4m_141bc9ad0 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
-class NiAVObjectPalette : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9ad0
 bool NiAVObjectPalette::IsEqual(NiObject* pkObject)
 {
     unsigned char result = NiObject::IsEqual(pkObject);
     return result != 0;
 }
-}   // namespace f4m_141bc9ad0
 
 // @f4 0x141bc9af0
-namespace f4m_141bc9af0 {
-class NiCloningProcess;
-
-class NiGeometry
-{
-public:
-    void CopyMembers(NiGeometry* pkDest, NiCloningProcess& kCloning);
-};
-
-class NiTriBasedGeom : public NiGeometry
-{
-public:
-    void CopyMembers(NiTriBasedGeom* pkDest, NiCloningProcess& kCloning);
-};
-
 // src: PC_PDB_2019 0x141bc9af0
 void NiTriBasedGeom::CopyMembers(NiTriBasedGeom* pkDest, NiCloningProcess& kCloning)
 {
     NiGeometry::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141bc9af0
 
 // @f4 0x141bc9b00
-namespace f4m_141bc9b00 {
-class NiStream;
-
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiTriBasedGeom : public NiGeometry
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9b00
 void NiTriBasedGeom::LoadBinary(NiStream& kStream)
 {
     NiGeometry::LoadBinary(kStream);
 }
-}   // namespace f4m_141bc9b00
 
 // @f4 0x141bc9b10
-namespace f4m_141bc9b10 {
-class NiStream;
-
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiTriBasedGeom : public NiGeometry
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9b10
 void NiTriBasedGeom::LinkObject(NiStream& kStream)
 {
     NiGeometry::LinkObject(kStream);
 }
-}   // namespace f4m_141bc9b10
 
 // @f4 0x141bc9b20
-namespace f4m_141bc9b20 {
-class NiStream;
-
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiTriBasedGeom : public NiGeometry
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9b20
 bool NiTriBasedGeom::RegisterStreamables(NiStream& kStream)
 {
     return NiGeometry::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bc9b20
 
 // @f4 0x141bc9b30
-namespace f4m_141bc9b30 {
-class NiStream;
-
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiTriBasedGeom : public NiGeometry
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9b30
 void NiTriBasedGeom::SaveBinary(NiStream& kStream)
 {
     NiGeometry::SaveBinary(kStream);
 }
-}   // namespace f4m_141bc9b30
 
 // @f4 0x141bc9b40
-namespace f4m_141bc9b40 {
-class NiObject;
-
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiTriBasedGeom : public NiGeometry
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9b40
 bool NiTriBasedGeom::IsEqual(NiObject* pkObject)
 {
     return NiGeometry::IsEqual(pkObject);
 }
-}   // namespace f4m_141bc9b40
 
 // @f4 0x141bc9b50
 namespace f4m_141bc9b50 {
@@ -1031,28 +851,11 @@ void FUN_141bc9b50(DispatchObject141bc9b50* self)
 }   // namespace f4m_141bc9b50
 
 // @f4 0x141bc9b70
-namespace f4m_141bc9b70 {
-class NiGeometryData;
-
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual void SetModelData(NiGeometryData* pkModelData);   // slot 60 in the game
-};
-
-class NiTriBasedGeom : public NiGeometry
-{
-public:
-    virtual void SetModelData(NiGeometryData* pkModelData);   // slot 60 in the game
-};
-
 // src: PC_PDB_2019 0x141bc9b70
 void NiTriBasedGeom::SetModelData(NiGeometryData* pkModelData)
 {
     NiGeometry::SetModelData(pkModelData);
 }
-}   // namespace f4m_141bc9b70
 
 // @f4 0x141bc9b80
 namespace f4m_141bc9b80 {

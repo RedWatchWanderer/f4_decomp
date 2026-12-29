@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "Scaleform_Render_StrokeScaler.h"
 
 // @f4 0x142433214
 namespace f4m_142433214 {
@@ -924,23 +925,14 @@ void FUN_142433ac0(void** param) {
 }   // namespace f4m_142433ac0
 
 // @f4 0x142433af0
-namespace f4m_142433af0 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual void Clear();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142433af0
 void StrokeScaler::Clear()
 {
 }
 }
 }
-}   // namespace f4m_142433af0
 
 // @f4 0x142433b00
 namespace f4m_142433b00 {
@@ -1046,23 +1038,14 @@ extern "C" void FUN_142433ba0(Cls_142433ba0* self)
 }   // namespace f4m_142433ba0
 
 // @f4 0x142433c20
-namespace f4m_142433c20 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual void ClosePath();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142433c20
 void StrokeScaler::ClosePath()
 {
 }
 }
 }
-}   // namespace f4m_142433c20
 
 // @f4 0x142433c30
 namespace f4m_142433c30 {

@@ -5,6 +5,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include <cstdint>
+#include "hkbGetHandleOnBoneModifier.h"
+#include "hkbJigglerGroup.h"
 
 // @f4 0x141de4020
 namespace f4m_141de4020 {
@@ -164,23 +166,13 @@ void * hkbGeneratorTransitionEffectInternalState::operator new(unsigned __int64,
 }   // namespace f4m_141de4190
 
 // @f4 0x141de41a0
-namespace f4m_141de41a0 {
-class hkClass;
-
 extern const hkClass DAT_146567750;   // hkbGetHandleOnBoneModifierClass
-
-class hkbGetHandleOnBoneModifier
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de41a0
 const hkClass& hkbGetHandleOnBoneModifier::staticClass()
 {
     return DAT_146567750;
 }
-}   // namespace f4m_141de41a0
 
 // @f4 0x141de41b0
 namespace f4m_141de41b0 {
@@ -985,23 +977,13 @@ void * hkbHandle::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de4810
 
 // @f4 0x141de4820
-namespace f4m_141de4820 {
-class hkClass;
-
 extern const hkClass DAT_146567bf0;   // hkbJigglerGroupClass
-
-class hkbJigglerGroup
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de4820
 const hkClass& hkbJigglerGroup::staticClass()
 {
     return DAT_146567bf0;
 }
-}   // namespace f4m_141de4820
 
 // @f4 0x141de4830
 namespace f4m_141de4830 {

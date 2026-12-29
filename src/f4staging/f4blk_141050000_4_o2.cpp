@@ -9,6 +9,9 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "CombatMagicItemSkillChecker.h"
+#include "MagicItem.h"
+#include "MagicItemTraversalFunctor.h"
 
 // @f4 0x141054010
 namespace f4m_141054010 {
@@ -661,38 +664,12 @@ BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* a
 }   // namespace f4m_141054460
 
 // @f4 0x1410544c0
-namespace f4m_1410544c0 {
-class MagicItemTraversalFunctor
-{
-public:
-    virtual ~MagicItemTraversalFunctor();
-
-    char pad08[0x8];
-};
-
-class MagicItem
-{
-public:
-    void Traverse(MagicItemTraversalFunctor& arFunctor) const;
-};
-
-class CombatMagicItemSkillChecker : public MagicItemTraversalFunctor
-{
-public:
-    bool CheckValid();
-
-    char pad10[0x8];
-    const MagicItem* pMagic;   // 0x18
-    bool bValid;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1410544c0
 bool CombatMagicItemSkillChecker::CheckValid()
 {
     pMagic->Traverse(*this);
     return bValid;
 }
-}   // namespace f4m_1410544c0
 
 // @f4 0x1410544f0
 namespace f4m_1410544f0 {

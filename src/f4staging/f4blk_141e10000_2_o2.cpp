@@ -6,6 +6,11 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "hkaAngularReferenceFrame.h"
+#include "hkaParameterizedReferenceFrame.h"
+#include "hknpBSMaterial.h"
+#include "hknpBSMaterialProperties.h"
+#include "hkpLimitedForceConstraintMotor.h"
 
 // @f4 0x141e122e0
 namespace f4m_141e122e0 {
@@ -286,41 +291,22 @@ void FUN_141e12540(int64_t argument1)
 }   // namespace f4m_141e12540
 
 // @f4 0x141e12570
-namespace f4m_141e12570 {
-class hkClass;
-
 extern const hkClass DAT_1465769e0;   // hknpBSMaterialClass
-
-class hknpBSMaterial
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e12570
 const hkClass& hknpBSMaterial::staticClass()
 {
     return DAT_1465769e0;
 }
-}   // namespace f4m_141e12570
 
 // @f4 0x141e12580
-namespace f4m_141e12580 {
-class hkClass;
-
 extern const hkClass DAT_146576a60;   // hknpBSMaterialPropertiesClass
-
-struct hknpBSMaterialProperties
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e12580
 const hkClass& hknpBSMaterialProperties::staticClass()
 {
     return DAT_146576a60;
 }
-}   // namespace f4m_141e12580
 
 // @f4 0x141e12590
 namespace f4m_141e12590 {
@@ -485,61 +471,31 @@ void* FUN_141e12660(__int64, void* p)
 }   // namespace f4m_141e12660
 
 // @f4 0x141e12670
-namespace f4m_141e12670 {
-class hkClass;
-
 extern const hkClass DAT_146576ae0;   // hkpLimitedForceConstraintMotorClass
-
-class hkpLimitedForceConstraintMotor
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e12670
 const hkClass& hkpLimitedForceConstraintMotor::staticClass()
 {
     return DAT_146576ae0;
 }
-}   // namespace f4m_141e12670
 
 // @f4 0x141e12680
-namespace f4m_141e12680 {
-class hkClass;
-
 extern const hkClass DAT_146576b30;   // hkaParameterizedReferenceFrameClass
-
-class hkaParameterizedReferenceFrame
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e12680
 const hkClass& hkaParameterizedReferenceFrame::staticClass()
 {
     return DAT_146576b30;
 }
-}   // namespace f4m_141e12680
 
 // @f4 0x141e12690
-namespace f4m_141e12690 {
-class hkClass;
-
 extern const hkClass DAT_146576b80;   // hkaAngularReferenceFrameClass
-
-class hkaAngularReferenceFrame
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e12690
 const hkClass& hkaAngularReferenceFrame::staticClass()
 {
     return DAT_146576b80;
 }
-}   // namespace f4m_141e12690
 
 // @f4 0x141e126a0
 namespace f4m_141e126a0 {

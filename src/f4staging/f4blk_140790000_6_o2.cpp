@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "PathingRequestFly.h"
+#include "PathingRequestFlyTakeOff.h"
 
 // @f4 0x140796010
 namespace f4m_140796010 {
@@ -118,28 +120,11 @@ void* FUN_140796100(void* apOut, Virtual3* apObject)
 }   // namespace f4m_140796100
 
 // @f4 0x140796130
-namespace f4m_140796130 {
-class BSPathingRequest;
-
-class PathingRequestFly
-{
-public:
-    virtual ~PathingRequestFly();
-    virtual void CopyTo(BSPathingRequest* apDest) const;   // slot 2 in the game
-};
-
-class PathingRequestFlyTakeOff : public PathingRequestFly
-{
-public:
-    virtual void CopyTo(BSPathingRequest* apDest) const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140796130
 void PathingRequestFlyTakeOff::CopyTo(BSPathingRequest* apDest) const
 {
     PathingRequestFly::CopyTo(apDest);
 }
-}   // namespace f4m_140796130
 
 // @f4 0x140796140
 namespace f4m_140796140 {
@@ -172,52 +157,18 @@ int FUN_140796180()
 }   // namespace f4m_140796180
 
 // @f4 0x1407961c0
-namespace f4m_1407961c0 {
-class BSPathingStreamWrite;
-
-class PathingRequestFly
-{
-public:
-    virtual ~PathingRequestFly();
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
-class PathingRequestFlyTakeOff : public PathingRequestFly
-{
-public:
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1407961c0
 void PathingRequestFlyTakeOff::Write(BSPathingStreamWrite& arStream) const
 {
     PathingRequestFly::Write(arStream);
 }
-}   // namespace f4m_1407961c0
 
 // @f4 0x1407961d0
-namespace f4m_1407961d0 {
-class BSPathingStreamRead;
-
-class PathingRequestFly
-{
-public:
-    virtual ~PathingRequestFly();
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
-class PathingRequestFlyTakeOff : public PathingRequestFly
-{
-public:
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1407961d0
 void PathingRequestFlyTakeOff::Read(BSPathingStreamRead& arStream)
 {
     PathingRequestFly::Read(arStream);
 }
-}   // namespace f4m_1407961d0
 
 // @f4 0x1407961e0
 namespace f4m_1407961e0 {

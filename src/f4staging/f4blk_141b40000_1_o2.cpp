@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiMemManager.h"
+#include "NiSystemDesc.h"
+#include "NiSystemSDM.h"
 
 // @f4 0x141b41010
 namespace f4m_141b41010 {
@@ -88,28 +91,8 @@ unsigned int FUN_141b41120(unsigned __int64 auiArg0, unsigned int auiArg1, unsig
 }   // namespace f4m_141b41120
 
 // @f4 0x141b411a0
-namespace f4m_141b411a0 {
 class NiSystemSDM;
-
 extern bool DAT_145b67550;   // NiSystemSDM::ms_bInitialized
-
-class NiMemManager
-{
-public:
-    static void _SDMInit();
-};
-
-class NiSystemDesc
-{
-public:
-    static void InitSystemDesc();
-};
-
-class NiSystemSDM
-{
-public:
-    static void Init();
-};
 
 // src: PC_PDB_2019 0x141b411a0
 void NiSystemSDM::Init()
@@ -120,31 +103,10 @@ void NiSystemSDM::Init()
         NiSystemDesc::InitSystemDesc();
     }
 }
-}   // namespace f4m_141b411a0
 
 // @f4 0x141b411d0
-namespace f4m_141b411d0 {
 class NiSystemSDM;
-
 extern bool DAT_145b67550;   // NiSystemSDM::ms_bInitialized
-
-class NiSystemDesc
-{
-public:
-    static void ShutdownSystemDesc();
-};
-
-class NiMemManager
-{
-public:
-    static void _SDMShutdown();
-};
-
-class NiSystemSDM
-{
-public:
-    static void Shutdown();
-};
 
 // src: PC_PDB_2019 0x141b411d0
 void NiSystemSDM::Shutdown()
@@ -155,7 +117,6 @@ void NiSystemSDM::Shutdown()
         NiMemManager::_SDMShutdown();
     }
 }
-}   // namespace f4m_141b411d0
 
 // @f4 0x141b41200
 namespace f4m_141b41200 {

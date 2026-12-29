@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BGSAttachParentArray.h"
 
 // @f4 0x140048000
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -645,21 +646,12 @@ void BSTTupleBGSKeywordUintArray::Clear(bool freeMemory)
 }   // namespace f4m_140048b00
 
 // @f4 0x140048cb0
-namespace f4m_140048cb0 {
 class BaseFormComponent;
-
-class BGSAttachParentArray
-{
-public:
-    virtual ~BGSAttachParentArray();
-    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x140048cb0
 void BGSAttachParentArray::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_140048cb0
 
 // @f4 0x140048cc0
 namespace f4m_140048cc0 {
@@ -788,20 +780,11 @@ bool FUN_140048da0(const ScatterTable* table, const void* const& key, void*& val
 }   // namespace f4m_140048da0
 
 // @f4 0x140048e50
-namespace f4m_140048e50 {
-class BGSAttachParentArray
-{
-public:
-    virtual ~BGSAttachParentArray();
-    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140048e50
 unsigned int BGSAttachParentArray::GetFormComponentType() const
 {
     return 0x41505041u;
 }
-}   // namespace f4m_140048e50
 
 // @f4 0x140048e60
 namespace f4m_140048e60 {
@@ -871,19 +854,10 @@ int FUN_140048ed0(void* a, uint64_t* b)
 }   // namespace f4m_140048ed0
 
 // @f4 0x140048f40
-namespace f4m_140048f40 {
-class BGSAttachParentArray
-{
-public:
-    virtual ~BGSAttachParentArray();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140048f40
 void BGSAttachParentArray::InitializeDataComponent()
 {
 }
-}   // namespace f4m_140048f40
 
 // @f4 0x140048f50
 namespace f4m_140048f50 {

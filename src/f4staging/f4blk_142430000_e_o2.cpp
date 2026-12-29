@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_AllocAddr.h"
 
 // @f4 0x14243e010
 namespace f4m_14243e010 {
@@ -534,22 +535,13 @@ void FUN_14243e4e0(void)
 }   // namespace f4m_14243e4e0
 
 // @f4 0x14243e4f0
-namespace f4m_14243e4f0 {
 namespace Scaleform {
-class AllocAddr
-{
-public:
-    unsigned __int64 Free(unsigned __int64 addr, unsigned __int64 size);
-    void AddSegment(unsigned __int64 addr, unsigned __int64 size);
-};
-
 // src: PC_PDB_2019 0x14243e4f0
 void AllocAddr::AddSegment(unsigned __int64 addr, unsigned __int64 size)
 {
     Free(addr, size);
 }
 }
-}   // namespace f4m_14243e4f0
 
 // @f4 0x14243e500
 namespace f4m_14243e500 {

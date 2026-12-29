@@ -3,21 +3,13 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSFadeNode.h"
 
 // @f4 0x1427d2470
-namespace f4m_1427d2470 {
 class BSFadeNode;
-enum ENUM_LOD_MULT : int;
-
 extern float DAT_146721948[];   // BSFadeNode::fMeshLODLevel1Fade
 extern float DAT_142c4b1f0;   // -1.0f
 extern float DAT_1438c4eb8;   // the value of the setting fMeshLODLevel1FadeDist
-
-class BSFadeNode
-{
-public:
-    static void SetMeshLODLevel1Fade(float afFade, ENUM_LOD_MULT aeType);
-};
 
 // src: PC_PDB_2019 0x1427d2470
 void BSFadeNode::SetMeshLODLevel1Fade(float afFade, ENUM_LOD_MULT aeType)
@@ -27,22 +19,12 @@ void BSFadeNode::SetMeshLODLevel1Fade(float afFade, ENUM_LOD_MULT aeType)
         afFade = DAT_1438c4eb8;
     *slot = afFade;
 }
-}   // namespace f4m_1427d2470
 
 // @f4 0x1427d24a0
-namespace f4m_1427d24a0 {
 class BSFadeNode;
-enum ENUM_LOD_MULT : int;
-
 extern float DAT_146721978[];   // BSFadeNode::fMeshLODLevel2Fade
 extern float DAT_142c4b1f0;   // -1.0f
 extern float DAT_1438c4ed0;   // the value of the setting fMeshLODLevel2FadeDist
-
-class BSFadeNode
-{
-public:
-    static void SetMeshLODLevel2Fade(float afFade, ENUM_LOD_MULT aeType);
-};
 
 // src: PC_PDB_2019 0x1427d24a0
 void BSFadeNode::SetMeshLODLevel2Fade(float afFade, ENUM_LOD_MULT aeType)
@@ -52,7 +34,6 @@ void BSFadeNode::SetMeshLODLevel2Fade(float afFade, ENUM_LOD_MULT aeType)
         afFade = DAT_1438c4ed0;
     *slot = afFade;
 }
-}   // namespace f4m_1427d24a0
 
 // @f4 0x1427d2530
 namespace f4m_1427d2530 {

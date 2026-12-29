@@ -6,6 +6,8 @@
 #include <atomic>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSPSysArrayEmitter.h"
+#include "NiPSysVolumeEmitter.h"
 
 // @f4 0x141cc1040
 namespace f4m_141cc1040 {
@@ -605,124 +607,39 @@ void BSPSysArrayEmitter::CopyMembers(BSPSysArrayEmitter* apDest, NiCloningProces
 }   // namespace f4m_141cc17b0
 
 // @f4 0x141cc1830
-namespace f4m_141cc1830 {
-class NiStream;
-
-class NiPSysVolumeEmitter
-{
-public:
-    virtual ~NiPSysVolumeEmitter();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class BSPSysArrayEmitter : public NiPSysVolumeEmitter
-{
-public:
-    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141cc1830
 void BSPSysArrayEmitter::LoadBinary(NiStream& arStream)
 {
     NiPSysVolumeEmitter::LoadBinary(arStream);
 }
-}   // namespace f4m_141cc1830
 
 // @f4 0x141cc1840
-namespace f4m_141cc1840 {
-class NiStream;
-
-class NiPSysVolumeEmitter
-{
-public:
-    virtual ~NiPSysVolumeEmitter();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSPSysArrayEmitter : public NiPSysVolumeEmitter
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141cc1840
 void BSPSysArrayEmitter::LinkObject(NiStream& arStream)
 {
     NiPSysVolumeEmitter::LinkObject(arStream);
 }
-}   // namespace f4m_141cc1840
 
 // @f4 0x141cc1850
-namespace f4m_141cc1850 {
-class NiStream;
-
-class NiPSysVolumeEmitter
-{
-public:
-    virtual ~NiPSysVolumeEmitter();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSPSysArrayEmitter : public NiPSysVolumeEmitter
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141cc1850
 bool BSPSysArrayEmitter::RegisterStreamables(NiStream& arStream)
 {
     return NiPSysVolumeEmitter::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141cc1850
 
 // @f4 0x141cc1860
-namespace f4m_141cc1860 {
-class NiStream;
-
-class NiPSysVolumeEmitter
-{
-public:
-    virtual ~NiPSysVolumeEmitter();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class BSPSysArrayEmitter : public NiPSysVolumeEmitter
-{
-public:
-    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141cc1860
 void BSPSysArrayEmitter::SaveBinary(NiStream& arStream)
 {
     NiPSysVolumeEmitter::SaveBinary(arStream);
 }
-}   // namespace f4m_141cc1860
 
 // @f4 0x141cc1870
-namespace f4m_141cc1870 {
-class NiObject;
-
-class NiPSysVolumeEmitter
-{
-public:
-    virtual ~NiPSysVolumeEmitter();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSPSysArrayEmitter : public NiPSysVolumeEmitter
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141cc1870
 bool BSPSysArrayEmitter::IsEqual(NiObject* apObject)
 {
     return NiPSysVolumeEmitter::IsEqual(apObject);
 }
-}   // namespace f4m_141cc1870
 
 // @f4 0x141cc1880
 namespace f4m_141cc1880 {
@@ -774,32 +691,12 @@ NiObject* BSPSysArrayEmitter::CreateObject()
 }   // namespace f4m_141cc1880
 
 // @f4 0x141cc1a40
-namespace f4m_141cc1a40 {
-class NiAVObject;
-
-class NiPSysVolumeEmitter
-{
-public:
-    virtual ~NiPSysVolumeEmitter();
-
-    char pad08[0x68];
-    NiAVObject* m_pkEmitterObj;   // 0x70
-};
-
-class BSPSysArrayEmitter : public NiPSysVolumeEmitter
-{
-public:
-    void SetupArray();
-    virtual void SetEmitterObj(NiAVObject* apEmitter);   // slot 49 in the game
-};
-
 // src: PC_PDB_2019 0x141cc1a40
 void BSPSysArrayEmitter::SetEmitterObj(NiAVObject* apEmitter)
 {
     m_pkEmitterObj = apEmitter;
     SetupArray();
 }
-}   // namespace f4m_141cc1a40
 
 // @f4 0x141cc1c20
 namespace f4m_141cc1c20 {

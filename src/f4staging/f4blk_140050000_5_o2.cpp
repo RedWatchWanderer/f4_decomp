@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSSoundTagComponent.h"
 
 // @f4 0x140055000
 namespace f4m_140055000 {
@@ -330,35 +331,17 @@ void BGSSoundTagComponent::Load(TESFile* apFile)
 }   // namespace f4m_1400552f0
 
 // @f4 0x140055420
-namespace f4m_140055420 {
-class BGSSoundTagComponent
-{
-public:
-    virtual ~BGSSoundTagComponent();
-    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140055420
 unsigned int BGSSoundTagComponent::GetFormComponentType() const
 {
     return 0x43544143u;
 }
-}   // namespace f4m_140055420
 
 // @f4 0x140055430
-namespace f4m_140055430 {
-class BGSSoundTagComponent
-{
-public:
-    virtual ~BGSSoundTagComponent();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140055430
 void BGSSoundTagComponent::InitializeDataComponent()
 {
 }
-}   // namespace f4m_140055430
 
 // @f4 0x140055440
 namespace f4m_140055440 {
@@ -544,21 +527,12 @@ void BGSSoundTagComponent::InitComponent(TESForm* owner) {
 }   // namespace f4m_140055530
 
 // @f4 0x1400557b0
-namespace f4m_1400557b0 {
 class BaseFormComponent;
-
-class BGSSoundTagComponent
-{
-public:
-    virtual ~BGSSoundTagComponent();
-    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x1400557b0
 void BGSSoundTagComponent::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_1400557b0
 
 // @f4 0x1400557c0
 namespace f4m_1400557c0 {

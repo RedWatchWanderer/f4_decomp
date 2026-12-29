@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include <type_traits>
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
+#include "CombatPathingGoalPolicyFindCover.h"
+#include "CombatPathingGoalPolicyFindFlankCover.h"
 
 // @f4 0x1411c4630
 namespace f4m_1411c4630 {
@@ -161,38 +164,12 @@ uint64_t FUN_1411c4800(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_1411c4800
 
 // @f4 0x1411c4860
-namespace f4m_1411c4860 {
-class BGSLoadGameBuffer;
-
-class CombatPathingGoalPolicyFindCover
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    char pad00[0x10];
-};
-
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover
-{
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    float fThreatHeading;   // 0x10
-};
-
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-
 // src: PC_PDB_2019 0x1411c4860
 void CombatPathingGoalPolicyFindFlankCover::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathingGoalPolicyFindCover::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&fThreatHeading, 4, 4);
 }
-}   // namespace f4m_1411c4860
 
 // @f4 0x1411c48c0
 namespace f4m_1411c48c0 {

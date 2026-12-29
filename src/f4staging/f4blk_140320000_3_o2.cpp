@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "OBJ_LIGH.h"
+#include "TESObject.h"
+#include "TESObjectLIGH.h"
 
 // @f4 0x140323010
 namespace f4m_140323010 {
@@ -162,50 +165,18 @@ unsigned FUN_140323220(Obj* self) { return (self->m_value >> 18) & 1; }
 }   // namespace f4m_140323220
 
 // @f4 0x140323230
-namespace f4m_140323230 {
-class BGSLensFlare;
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    BGSLensFlare* GetLensFlare() const;
-
-    char pad08[0x1a8];
-    BGSLensFlare* pLensFlare;   // 0x1B0
-};
-
 // src: PC_PDB_2019 0x140323230
 BGSLensFlare* TESObjectLIGH::GetLensFlare() const
 {
     return pLensFlare;
 }
-}   // namespace f4m_140323230
 
 // @f4 0x140323240
-namespace f4m_140323240 {
-struct OBJ_LIGH
-{
-    char pad00[0x18];
-    float fNearDistance;   // 0x18
-};
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    float GetNearDistance();
-
-    char pad08[0x140];
-    OBJ_LIGH data;   // 0x148
-};
-
 // src: PC_PDB_2019 0x140323240
 float TESObjectLIGH::GetNearDistance()
 {
     return data.fNearDistance;
 }
-}   // namespace f4m_140323240
 
 // @f4 0x140323250
 namespace f4m_140323250 {
@@ -314,29 +285,11 @@ unsigned FUN_1403232d0(Obj* self) { return (self->m_value >> 8) & 1; }
 }   // namespace f4m_1403232d0
 
 // @f4 0x1403232e0
-namespace f4m_1403232e0 {
-struct OBJ_LIGH
-{
-    char pad00[0xc];
-    unsigned int flags;   // 0xC
-};
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    bool GetSpecular() const;
-
-    char pad08[0x140];
-    OBJ_LIGH data;   // 0x148
-};
-
 // src: PC_PDB_2019 0x1403232e0
 bool TESObjectLIGH::GetSpecular() const
 {
     return ~(data.flags >> 0xf) & 1;
 }
-}   // namespace f4m_1403232e0
 
 // @f4 0x1403232f0
 namespace f4m_1403232f0 {
@@ -407,50 +360,18 @@ const BSFixedString& QAttachLightOverride()
 }   // namespace f4m_140323380
 
 // @f4 0x140323390
-namespace f4m_140323390 {
-struct OBJ_LIGH
-{
-    char pad00[0x34];
-    float GodrayNearClipDistance;   // 0x34
-};
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    float QGodRayNearClipDistance() const;
-
-    char pad08[0x140];
-    OBJ_LIGH data;   // 0x148
-};
-
 // src: PC_PDB_2019 0x140323390
 float TESObjectLIGH::QGodRayNearClipDistance() const
 {
     return data.GodrayNearClipDistance;
 }
-}   // namespace f4m_140323390
 
 // @f4 0x1403233a0
-namespace f4m_1403233a0 {
-class BGSGodRays;
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    BGSGodRays* QGodRays() const;
-
-    char pad08[0x1b0];
-    BGSGodRays* pGodRays;   // 0x1B8
-};
-
 // src: PC_PDB_2019 0x1403233a0
 BGSGodRays* TESObjectLIGH::QGodRays() const
 {
     return pGodRays;
 }
-}   // namespace f4m_1403233a0
 
 // @f4 0x1403233b0
 namespace f4m_1403233b0 {
@@ -852,25 +773,11 @@ void Object_140323480::FUN_140323480(float a_value)
 }   // namespace f4m_140323480
 
 // @f4 0x140323490
-namespace f4m_140323490 {
-class BGSSoundDescriptorForm;
-
-class TESObjectLIGH
-{
-public:
-    virtual ~TESObjectLIGH();
-    void SetSound(BGSSoundDescriptorForm* apSound);
-
-    char pad08[0x180];
-    BGSSoundDescriptorForm* pSound;   // 0x188
-};
-
 // src: PC_PDB_2019 0x140323490
 void TESObjectLIGH::SetSound(BGSSoundDescriptorForm* apSound)
 {
     pSound = apSound;
 }
-}   // namespace f4m_140323490
 
 // @f4 0x1403234a0
 namespace f4m_1403234a0 {
@@ -1052,19 +959,11 @@ void FUN_140323590(Obj* self) { self->m_value = &DAT_142c79bc8; FUN_140152030(se
 }   // namespace f4m_140323590
 
 // @f4 0x1403235b0
-namespace f4m_1403235b0 {
-class TESObject
-{
-public:
-    unsigned int GetModelCount();
-};
-
 // src: PC_PDB_2019 0x1403235b0
 unsigned int TESObject::GetModelCount()
 {
     return 0;
 }
-}   // namespace f4m_1403235b0
 
 // @f4 0x1403235c0
 namespace f4m_1403235c0 {

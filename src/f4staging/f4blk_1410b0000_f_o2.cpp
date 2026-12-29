@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "CombatBehaviorNode.h"
+#include "CombatBehaviorTreeNode.h"
 
 // @f4 0x1410bf000
 namespace f4m_1410bf000 {
@@ -185,28 +187,11 @@ void FUN_1410bf170(uint64_t argument1,int64_t argument2,uint32_t argument3,char 
 }   // namespace f4m_1410bf170
 
 // @f4 0x1410bf200
-namespace f4m_1410bf200 {
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-
-    char pad08[0x18];
-    unsigned int uiChildCount;   // 0x20
-};
-
-class CombatBehaviorNode
-{
-public:
-    static bool Validate(const CombatBehaviorTreeNode* apNode);
-};
-
 // src: PC_PDB_2019 0x1410bf200
 bool CombatBehaviorNode::Validate(const CombatBehaviorTreeNode* apNode)
 {
     return apNode->uiChildCount > 0;
 }
-}   // namespace f4m_1410bf200
 
 // @f4 0x1410bf210
 namespace f4m_1410bf210 {

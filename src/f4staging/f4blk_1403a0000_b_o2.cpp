@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESLandTexture.h"
 
 // @f4 0x1403ab460
 namespace f4m_1403ab460 {
@@ -264,42 +265,18 @@ float FUN_1403ab6e0(Object1403ab6e0* object)
 }   // namespace f4m_1403ab6e0
 
 // @f4 0x1403ab710
-namespace f4m_1403ab710 {
-class TESLandTexture
-{
-public:
-    virtual ~TESLandTexture();
-    unsigned char GetSpecularExponent() const;
-
-    char pad08[0x30];
-    unsigned char cSpecularExponent;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1403ab710
 unsigned char TESLandTexture::GetSpecularExponent() const
 {
     return cSpecularExponent;
 }
-}   // namespace f4m_1403ab710
 
 // @f4 0x1403ab720
-namespace f4m_1403ab720 {
-class TESLandTexture
-{
-public:
-    virtual ~TESLandTexture();
-    void SetSpecularExponent(unsigned char acVal);
-
-    char pad08[0x30];
-    unsigned char cSpecularExponent;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1403ab720
 void TESLandTexture::SetSpecularExponent(unsigned char acVal)
 {
     cSpecularExponent = acVal;
 }
-}   // namespace f4m_1403ab720
 
 // @f4 0x1403ab730
 namespace f4m_1403ab730 {

@@ -8,6 +8,8 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "bhkMultithreadedSystem.h"
+#include "bhkThreadPool.h"
 
 // @f4 0x141db9050
 namespace f4m_141db9050 {
@@ -42,19 +44,11 @@ void FUN_141db9050(Object* apThis, unsigned char auiArg1)
 }   // namespace f4m_141db9050
 
 // @f4 0x141db90a0
-namespace f4m_141db90a0 {
-class bhkMultithreadedSystem
-{
-public:
-    unsigned int QMaxNumHavokJobThreads() const;
-};
-
 // src: PC_PDB_2019 0x141db90a0
 unsigned int bhkMultithreadedSystem::QMaxNumHavokJobThreads() const
 {
     return 6;
 }
-}   // namespace f4m_141db90a0
 
 // @f4 0x141db9460
 namespace f4m_141db9460 {
@@ -658,53 +652,23 @@ void bhkThreadPool::appendTimerData(hkArrayBase<hkTimerData>& timerDataOut, hkMe
 }   // namespace f4m_141db9720
 
 // @f4 0x141db9730
-namespace f4m_141db9730 {
-class bhkThreadPool
-{
-public:
-    virtual ~bhkThreadPool();
-    virtual void clearTimerData();   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x141db9730
 void bhkThreadPool::clearTimerData()
 {
 }
-}   // namespace f4m_141db9730
 
 // @f4 0x141db9740
-namespace f4m_141db9740 {
-class bhkThreadPool
-{
-public:
-    virtual ~bhkThreadPool();
-    virtual void gcThreadMemoryOnNextCompletion();   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141db9740
 void bhkThreadPool::gcThreadMemoryOnNextCompletion()
 {
 }
-}   // namespace f4m_141db9740
 
 // @f4 0x141db9750
-namespace f4m_141db9750 {
-class bhkThreadPool
-{
-public:
-    virtual ~bhkThreadPool();
-    virtual int getNumThreads() const;   // slot 8 in the game
-
-    char pad08[0x2c];
-    unsigned int uiNumThreads;   // 0x34
-};
-
 // src: PC_PDB_2019 0x141db9750
 int bhkThreadPool::getNumThreads() const
 {
     return uiNumThreads;
 }
-}   // namespace f4m_141db9750
 
 // @f4 0x141db9760
 namespace f4m_141db9760 {
@@ -875,23 +839,11 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
 }   // namespace f4m_141db9870
 
 // @f4 0x141db9960
-namespace f4m_141db9960 {
-class bhkThreadPool
-{
-public:
-    virtual ~bhkThreadPool();
-    virtual void setNumThreads(int numThreads);   // slot 9 in the game
-
-    char pad08[0x2c];
-    unsigned int uiNumThreads;   // 0x34
-};
-
 // src: PC_PDB_2019 0x141db9960
 void bhkThreadPool::setNumThreads(int numThreads)
 {
     uiNumThreads = numThreads;
 }
-}   // namespace f4m_141db9960
 
 // @f4 0x141db9970
 namespace f4m_141db9970 {

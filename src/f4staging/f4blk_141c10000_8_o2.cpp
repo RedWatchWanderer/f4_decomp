@@ -4,16 +4,10 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "NiControllerSequence.h"
 
 // @f4 0x141c189e0
-namespace f4m_141c189e0 {
 class NiObject;
-
-class NiControllerSequence
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_NiControllerSequence {
 // src: PC_PDB_2019 0x141c189e0
@@ -22,7 +16,6 @@ NiObject* Create()
     return NiControllerSequence::CreateObject();
 }
 }
-}   // namespace f4m_141c189e0
 
 // @f4 0x141c189f0
 namespace f4m_141c189f0 {

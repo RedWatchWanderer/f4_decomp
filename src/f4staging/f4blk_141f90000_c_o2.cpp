@@ -7,6 +7,7 @@
 #include "hkcdRay.h"
 #include <string.h>
 #include <intrin.h>
+#include "hknpVehicleLinearCastWheelCollide.h"
 
 // @f4 0x141f9c050
 namespace f4m_141f9c050 {
@@ -30,51 +31,22 @@ void FUN_141f9c050(int64_t argument1,uint64_t argument2)
 }   // namespace f4m_141f9c050
 
 // @f4 0x141f9c0c0
-namespace f4m_141f9c0c0 {
-class hknpWorld;
-
-class hknpVehicleLinearCastWheelCollide
-{
-public:
-    virtual ~hknpVehicleLinearCastWheelCollide();
-    virtual void addToWorld(hknpWorld* world);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141f9c0c0
 void hknpVehicleLinearCastWheelCollide::addToWorld(hknpWorld* world)
 {
 }
-}   // namespace f4m_141f9c0c0
 
 // @f4 0x141f9c0d0
-namespace f4m_141f9c0d0 {
-class hknpVehicleLinearCastWheelCollide
-{
-public:
-    virtual ~hknpVehicleLinearCastWheelCollide();
-    virtual void removeFromWorld();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141f9c0d0
 void hknpVehicleLinearCastWheelCollide::removeFromWorld()
 {
 }
-}   // namespace f4m_141f9c0d0
 
 // @f4 0x141f9c0e0
-namespace f4m_141f9c0e0 {
-class hknpVehicleLinearCastWheelCollide
-{
-public:
-    virtual ~hknpVehicleLinearCastWheelCollide();
-    virtual void setCollisionFilterInfo(unsigned int filterInfo);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141f9c0e0
 void hknpVehicleLinearCastWheelCollide::setCollisionFilterInfo(unsigned int filterInfo)
 {
 }
-}   // namespace f4m_141f9c0e0
 
 // @f4 0x141f9c0f0
 namespace f4m_141f9c0f0 {

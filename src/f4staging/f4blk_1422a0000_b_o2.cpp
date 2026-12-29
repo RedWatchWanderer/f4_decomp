@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Classes_fl_system_Capabilities.h"
 
 // @f4 0x1422ab090
 namespace f4m_1422ab090 {
@@ -386,18 +387,11 @@ void Capabilities::hasMP3Get(bool&)
 }   // namespace f4m_1422ab250
 
 // @f4 0x1422ab280
-namespace f4m_1422ab280 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_system {
-class Capabilities
-{
-public:
-    void hasPrintingGet(bool& result);
-};
-
 // src: PC_PDB_2019 0x1422ab280
 void Capabilities::hasPrintingGet(bool& result)
 {
@@ -408,21 +402,13 @@ void Capabilities::hasPrintingGet(bool& result)
 }
 }
 }
-}   // namespace f4m_1422ab280
 
 // @f4 0x1422ab290
-namespace f4m_1422ab290 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_system {
-class Capabilities
-{
-public:
-    void hasScreenBroadcastGet(bool& result);
-};
-
 // src: PC_PDB_2019 0x1422ab290
 void Capabilities::hasScreenBroadcastGet(bool& result)
 {
@@ -433,21 +419,13 @@ void Capabilities::hasScreenBroadcastGet(bool& result)
 }
 }
 }
-}   // namespace f4m_1422ab290
 
 // @f4 0x1422ab2a0
-namespace f4m_1422ab2a0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_system {
-class Capabilities
-{
-public:
-    void hasScreenPlaybackGet(bool& result);
-};
-
 // src: PC_PDB_2019 0x1422ab2a0
 void Capabilities::hasScreenPlaybackGet(bool& result)
 {
@@ -458,7 +436,6 @@ void Capabilities::hasScreenPlaybackGet(bool& result)
 }
 }
 }
-}   // namespace f4m_1422ab2a0
 
 // @f4 0x1422ab2b0
 namespace f4m_1422ab2b0 {
@@ -591,18 +568,11 @@ void FUN_1422ab370(const Binding_1422ab370* binding)
 }   // namespace f4m_1422ab370
 
 // @f4 0x1422ab3a0
-namespace f4m_1422ab3a0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_system {
-class Capabilities
-{
-public:
-    void isDebuggerGet(bool& result);
-};
-
 // src: PC_PDB_2019 0x1422ab3a0
 void Capabilities::isDebuggerGet(bool& result)
 {
@@ -613,7 +583,6 @@ void Capabilities::isDebuggerGet(bool& result)
 }
 }
 }
-}   // namespace f4m_1422ab3a0
 
 // @f4 0x1422ab3b0
 namespace f4m_1422ab3b0 {
@@ -634,18 +603,11 @@ void FUN_1422ab3b0(const Binding_1422ab3b0* binding)
 }   // namespace f4m_1422ab3b0
 
 // @f4 0x1422ab3e0
-namespace f4m_1422ab3e0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_system {
-class Capabilities
-{
-public:
-    void localFileReadDisableGet(bool& result);
-};
-
 // src: PC_PDB_2019 0x1422ab3e0
 void Capabilities::localFileReadDisableGet(bool& result)
 {
@@ -656,7 +618,6 @@ void Capabilities::localFileReadDisableGet(bool& result)
 }
 }
 }
-}   // namespace f4m_1422ab3e0
 
 // @f4 0x1422ab470
 #pragma push_macro("F4_ASSTRING_DECL")

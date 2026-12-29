@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "BSShaderTextureSet.h"
+#include "BSTextureSet.h"
+#include "NiObject.h"
 
 // @f4 0x1427bd000
 namespace f4m_1427bd000 {
@@ -90,60 +93,18 @@ void BSShaderTextureSet::FUN_1427bd080(NiStream* stream)
 }   // namespace f4m_1427bd080
 
 // @f4 0x1427bd110
-namespace f4m_1427bd110 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class BSTextureSet : public NiObject
-{
-};
-
-class BSShaderTextureSet : public BSTextureSet
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1427bd110
 void BSShaderTextureSet::LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_1427bd110
 
 // @f4 0x1427bd120
-namespace f4m_1427bd120 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class BSTextureSet : public NiObject
-{
-};
-
-class BSShaderTextureSet : public BSTextureSet
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1427bd120
 bool BSShaderTextureSet::RegisterStreamables(NiStream& kStream)
 {
     return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1427bd120
 
 // @f4 0x1427bd130
 namespace f4m_1427bd130 {
@@ -195,22 +156,11 @@ void SaveBinary(BSShaderTextureSetView* set, TextureSetStream& stream)
 }   // namespace f4m_1427bd130
 
 // @f4 0x1427bd1c0
-namespace f4m_1427bd1c0 {
-class NiObject;
-
-class BSShaderTextureSet
-{
-public:
-    virtual ~BSShaderTextureSet();
-    virtual bool IsEqual(NiObject*);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1427bd1c0
 bool BSShaderTextureSet::IsEqual(NiObject*)
 {
     return false;
 }
-}   // namespace f4m_1427bd1c0
 
 // @f4 0x1427bd2b0
 namespace f4m_1427bd2b0 {
@@ -445,15 +395,6 @@ void ThreadFlag_Set(uint8_t value)
 }   // namespace f4m_1427bd4a0
 
 // @f4 0x1427bd4d0
-namespace f4m_1427bd4d0 {
-class NiObject;
-
-class BSShaderTextureSet
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSShaderTextureSet {
 // src: PC_PDB_2019 0x1427bd4d0
 NiObject* Create()
@@ -461,7 +402,6 @@ NiObject* Create()
     return BSShaderTextureSet::CreateObject();
 }
 }
-}   // namespace f4m_1427bd4d0
 
 // @f4 0x1427bd4e0
 namespace f4m_1427bd4e0 {

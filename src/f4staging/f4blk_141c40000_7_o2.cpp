@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "BSAnimNote.h"
+#include "NiObject.h"
+#include "NiUVData.h"
 
 // @f4 0x141c47000
 namespace f4m_141c47000 {
@@ -119,52 +122,18 @@ void NiUVData::LoadBinary(NiStream& kStream) {
 }   // namespace f4m_141c47000
 
 // @f4 0x141c47280
-namespace f4m_141c47280 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiUVData : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c47280
 void NiUVData::LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141c47280
 
 // @f4 0x141c47290
-namespace f4m_141c47290 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiUVData : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c47290
 bool NiUVData::RegisterStreamables(NiStream& kStream)
 {
     return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c47290
 
 // @f4 0x141c472a0
 namespace f4m_141c472a0 {
@@ -867,14 +836,7 @@ void FUN_141c47af0(ObservedLayout1* typed1, float arg2, float arg3)
 }   // namespace f4m_141c47af0
 
 // @f4 0x141c47c00
-namespace f4m_141c47c00 {
 class NiObject;
-
-class NiUVData
-{
-public:
-    static NiObject* CreateObject();
-};
 
 namespace CreateNS_NiUVData {
 // src: PC_PDB_2019 0x141c47c00
@@ -883,7 +845,6 @@ NiObject* Create()
     return NiUVData::CreateObject();
 }
 }
-}   // namespace f4m_141c47c00
 
 // @f4 0x141c47c10
 namespace f4m_141c47c10 {
@@ -984,53 +945,19 @@ void LoadBinary(BSAnimNoteView* object, PairStream& stream)
 }   // namespace f4m_141c47c80
 
 // @f4 0x141c47cf0
-namespace f4m_141c47cf0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class BSAnimNote : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c47cf0
 void BSAnimNote::LinkObject(NiStream& arStream)
 {
     NiObject::LinkObject(arStream);
 }
-}   // namespace f4m_141c47cf0
 
 // @f4 0x141c47d00
-namespace f4m_141c47d00 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class BSAnimNote : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c47d00
 bool BSAnimNote::RegisterStreamables(NiStream& arStream)
 {
     unsigned char result = NiObject::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141c47d00
 
 // @f4 0x141c47d20
 namespace f4m_141c47d20 {

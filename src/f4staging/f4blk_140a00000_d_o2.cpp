@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "HUDActorValueMeterBase.h"
 
 // @f4 0x140a0d040
 namespace f4m_140a0d040 {
@@ -893,27 +894,11 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& d)
 }   // namespace f4m_140a0de60
 
 // @f4 0x140a0df40
-namespace f4m_140a0df40 {
-class ActorValueInfo;
-
-class HUDActorValueMeterBase
-{
-public:
-    virtual ~HUDActorValueMeterBase();
-protected:
-    virtual const ActorValueInfo* GetValueInfo() const;   // slot 14 in the game
-
-public:
-    char pad08[0x3f0];
-    const ActorValueInfo* pActorValue;   // 0x3F8
-};
-
 // src: PC_PDB_2019 0x140a0df40
 const ActorValueInfo* HUDActorValueMeterBase::GetValueInfo() const
 {
     return pActorValue;
 }
-}   // namespace f4m_140a0df40
 
 // @f4 0x140a0df50
 namespace f4m_140a0df50 {

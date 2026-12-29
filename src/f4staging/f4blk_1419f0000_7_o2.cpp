@@ -4,6 +4,8 @@
 #include <new>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbClosestLocalFrameCollector.h"
+#include "hkbLuaBase.h"
 
 // @f4 0x1419f7020
 namespace f4m_1419f7020 {
@@ -521,44 +523,18 @@ void FUN_1419f75f0(Object* apArg1, void* apArg2, unsigned short apArg3)
 }   // namespace f4m_1419f75f0
 
 // @f4 0x1419f7690
-namespace f4m_1419f7690 {
-class hkbClosestLocalFrameCollector
-{
-public:
-    virtual ~hkbClosestLocalFrameCollector();
-    void setMinimumDistance(float minDistance);
-
-    char pad08[0x70];
-    float m_minDistance;   // 0x78
-};
-
 // src: PC_PDB_2019 0x1419f7690
 void hkbClosestLocalFrameCollector::setMinimumDistance(float minDistance)
 {
     m_minDistance = minDistance;
 }
-}   // namespace f4m_1419f7690
 
 // @f4 0x1419f76a0
-namespace f4m_1419f76a0 {
-class hkLocalFrameGroup;
-
-class hkbClosestLocalFrameCollector
-{
-public:
-    virtual ~hkbClosestLocalFrameCollector();
-    void setGroup(const hkLocalFrameGroup* group);
-
-    char pad08[0x80];
-    const hkLocalFrameGroup* m_group;   // 0x88
-};
-
 // src: PC_PDB_2019 0x1419f76a0
 void hkbClosestLocalFrameCollector::setGroup(const hkLocalFrameGroup* group)
 {
     m_group = group;
 }
-}   // namespace f4m_1419f76a0
 
 // @f4 0x1419f76b0
 namespace f4m_1419f76b0 {
@@ -829,17 +805,6 @@ void FUN_1419f7ce0(void)
 }   // namespace f4m_1419f7ce0
 
 // @f4 0x1419f7d10
-namespace f4m_1419f7d10 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-public:
-    static void openLuaStdLibs(hkbInternal::lua_State* L);
-};
-
 namespace hkbInternal {
 void luaL_openlibs(lua_State* s);
 }
@@ -849,7 +814,6 @@ void hkbLuaBase::openLuaStdLibs(hkbInternal::lua_State* L)
 {
     hkbInternal::luaL_openlibs(L);
 }
-}   // namespace f4m_1419f7d10
 
 // @f4 0x1419f7d20
 namespace f4m_1419f7d20 {

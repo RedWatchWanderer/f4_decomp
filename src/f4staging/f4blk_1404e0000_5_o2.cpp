@@ -7,40 +7,25 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "Script.h"
 
 // @f4 0x1404e5100
-namespace f4m_1404e5100 {
 extern bool DAT_1436f0bc8;   // bProcessScripts
-
-class Script
-{
-public:
-    static void SetProcessScripts(bool abProcessScripts);
-};
 
 // src: PC_PDB_2019 0x1404e5100
 void Script::SetProcessScripts(bool abProcessScripts)
 {
     DAT_1436f0bc8 = abProcessScripts;
 }
-}   // namespace f4m_1404e5100
 
 // @f4 0x1404e5110
-namespace f4m_1404e5110 {
 extern bool DAT_1436f0bc8;   // bProcessScripts
-
-class Script
-{
-public:
-    static bool GetProcessScripts();
-};
 
 // src: PC_PDB_2019 0x1404e5110
 bool Script::GetProcessScripts()
 {
     return DAT_1436f0bc8;
 }
-}   // namespace f4m_1404e5110
 
 // @f4 0x1404e5120
 namespace f4m_1404e5120 {

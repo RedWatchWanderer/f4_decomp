@@ -4,45 +4,23 @@
 #include <intrin.h>
 #include <windows.h>
 #include <xmmintrin.h>
+#include "hkMultipleVertexBuffer.h"
 
 // @f4 0x141f62030
-namespace f4m_141f62030 {
-class hkClass;
-
 extern const hkClass DAT_14656dd00;   // hkMultipleVertexBufferClass
-
-class hkMultipleVertexBuffer
-{
-public:
-    virtual ~hkMultipleVertexBuffer();
-    virtual const hkClass* getClassType() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x141f62030
 const hkClass* hkMultipleVertexBuffer::getClassType() const
 {
     return &DAT_14656dd00;
 }
-}   // namespace f4m_141f62030
 
 // @f4 0x141f62040
-namespace f4m_141f62040 {
-class hkMultipleVertexBuffer
-{
-public:
-    virtual ~hkMultipleVertexBuffer();
-    virtual int getNumVertices();   // slot 7 in the game
-
-    char pad08[0x148];
-    int m_numVertices;   // 0x150
-};
-
 // src: PC_PDB_2019 0x141f62040
 int hkMultipleVertexBuffer::getNumVertices()
 {
     return m_numVertices;
 }
-}   // namespace f4m_141f62040
 
 // @f4 0x141f62050
 namespace f4m_141f62050 {

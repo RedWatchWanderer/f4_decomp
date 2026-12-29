@@ -5,22 +5,14 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
+#include "BGSTopicSubtypeUnion.h"
+#include "CreatureSounds.h"
 
 // @f4 0x1405a1010
-namespace f4m_1405a1010 {
-class TESForm;
-
-class BGSTopicSubtypeUnion
-{
-public:
-    void InitItem(TESForm* apOwner);
-};
-
 // src: PC_PDB_2019 0x1405a1010
 void BGSTopicSubtypeUnion::InitItem(TESForm* apOwner)
 {
 }
-}   // namespace f4m_1405a1010
 
 // @f4 0x1405a1020
 namespace f4m_1405a1020 {
@@ -916,23 +908,13 @@ const BGSSoundDescriptorForm* CreatureSounds::PickCreatureSound(const BSFixedStr
 }   // namespace f4m_1405a1ae0
 
 // @f4 0x1405a1b40
-namespace f4m_1405a1b40 {
-class BSFixedString;
-
 extern BSFixedString DAT_1459dabe0;   // awakeTagC
-
-class CreatureSounds
-{
-public:
-    static const BSFixedString& QAwakeTag();
-};
 
 // src: PC_PDB_2019 0x1405a1b40
 const BSFixedString& CreatureSounds::QAwakeTag()
 {
     return DAT_1459dabe0;
 }
-}   // namespace f4m_1405a1b40
 
 // @f4 0x1405a1b50
 namespace f4m_1405a1b50 {

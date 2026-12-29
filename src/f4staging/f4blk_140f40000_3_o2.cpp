@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include <stdint.h>
+#include "PlayerControls.h"
+#include "PlayerControlsData.h"
 
 // @f4 0x140f435a0
 namespace f4m_140f435a0 {
@@ -101,25 +103,12 @@ void FUN_140f437a0_Object::FUN_140f437a0()
 }   // namespace f4m_140f437a0
 
 // @f4 0x140f437d0
-namespace f4m_140f437d0 {
-class PlayerControls
-{
-public:
-    virtual ~PlayerControls();
-    void SetCameraAutoRotation(float aDirectionX, float aDirectionY);
-
-    char pad08[0x24c];
-    float CameraAutoRotationX;   // 0x254
-    float CameraAutoRotationY;   // 0x258
-};
-
 // src: PC_PDB_2019 0x140f437d0
 void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY)
 {
     CameraAutoRotationX = aDirectionX;
     CameraAutoRotationY = aDirectionY;
 }
-}   // namespace f4m_140f437d0
 
 // @f4 0x140f43bf0
 namespace f4m_140f43bf0 {
@@ -473,31 +462,11 @@ uint64_t FUN_140f43f30(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_140f43f30
 
 // @f4 0x140f43fe0
-namespace f4m_140f43fe0 {
-class BGSLoadGameBuffer;
-
-struct PlayerControlsData
-{
-    char pad00[0x48];
-    bool bCheckHeldStates;   // 0x48
-};
-
-class PlayerControls
-{
-public:
-    virtual ~PlayerControls();
-    void FinishLoadGame(BGSLoadGameBuffer*);
-
-    char pad08[0x3c];
-    PlayerControlsData Data;   // 0x44
-};
-
 // src: PC_PDB_2019 0x140f43fe0
 void PlayerControls::FinishLoadGame(BGSLoadGameBuffer*)
 {
     Data.bCheckHeldStates = true;
 }
-}   // namespace f4m_140f43fe0
 
 // @f4 0x140f43ff0
 namespace f4m_140f43ff0 {

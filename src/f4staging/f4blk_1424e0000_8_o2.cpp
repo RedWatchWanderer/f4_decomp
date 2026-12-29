@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <string.h>
+#include "MovementHandlerArbiter.h"
 
 // @f4 0x1424e80e0
 namespace f4m_1424e80e0 {
@@ -170,38 +171,16 @@ void FUN_1424e82c0(MovementHandlerArbiter* object)
 }   // namespace f4m_1424e82c0
 
 // @f4 0x1424e82e0
-namespace f4m_1424e82e0 {
-class BSPathingStreamWrite;
-
-class MovementHandlerArbiter
-{
-public:
-    virtual ~MovementHandlerArbiter();
-    virtual void SaveGame(BSPathingStreamWrite&) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1424e82e0
 void MovementHandlerArbiter::SaveGame(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_1424e82e0
 
 // @f4 0x1424e82f0
-namespace f4m_1424e82f0 {
-class BSPathingStreamRead;
-
-class MovementHandlerArbiter
-{
-public:
-    virtual ~MovementHandlerArbiter();
-    virtual void LoadGame(BSPathingStreamRead&);   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1424e82f0
 void MovementHandlerArbiter::LoadGame(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_1424e82f0
 
 // @f4 0x1424e8300
 namespace f4m_1424e8300 {

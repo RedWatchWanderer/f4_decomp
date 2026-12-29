@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140139080
 namespace f4m_140139080 {
@@ -504,18 +505,10 @@ BGSDestructibleObjectForm::~BGSDestructibleObjectForm()
 }   // namespace f4m_140139580
 
 // @f4 0x1401395b0
-namespace f4m_1401395b0 {
-class BGSDestructibleObjectForm
-{
-public:
-    static void KillSDM();
-};
-
 // src: PC_PDB_2019 0x1401395b0
 void BGSDestructibleObjectForm::KillSDM()
 {
 }
-}   // namespace f4m_1401395b0
 
 // @f4 0x1401395c0
 namespace f4m_1401395c0 {

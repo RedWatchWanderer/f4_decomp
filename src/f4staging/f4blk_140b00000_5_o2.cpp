@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <memory>
+#include "BSGFxObject.h"
+#include "ButtonHintData.h"
 
 // @f4 0x140b05080
 namespace f4m_140b05080 {
@@ -35,85 +37,28 @@ void FUN_140b05080(Object* apThis)
 }   // namespace f4m_140b05080
 
 // @f4 0x140b050d0
-namespace f4m_140b050d0 {
-class BSGFxObject
-{
-public:
-    void SetMemberBool(const char* apMemberName, bool aValue);
-
-    char pad00[0x38];
-};
-
-class ButtonHintData : public BSGFxObject
-{
-public:
-    void SetButtonDisabled(bool abDisabled);
-
-    char pad38[0x59];
-    bool bButtonDisabled;   // 0x91
-};
-
 // src: PC_PDB_2019 0x140b050d0
 void ButtonHintData::SetButtonDisabled(bool abDisabled)
 {
     bButtonDisabled = abDisabled;
     SetMemberBool("ButtonDisabled", abDisabled);
 }
-}   // namespace f4m_140b050d0
 
 // @f4 0x140b050f0
-namespace f4m_140b050f0 {
-class BSGFxObject
-{
-public:
-    void SetMemberBool(const char* apMemberName, bool aValue);
-
-    char pad00[0x38];
-};
-
-class ButtonHintData : public BSGFxObject
-{
-public:
-    void SetSecondaryButtonDisabled(bool abDisabled);
-
-    char pad38[0x5a];
-    bool bSecondaryButtonDisabled;   // 0x92
-};
-
 // src: PC_PDB_2019 0x140b050f0
 void ButtonHintData::SetSecondaryButtonDisabled(bool abDisabled)
 {
     bSecondaryButtonDisabled = abDisabled;
     SetMemberBool("SecondaryButtonDisabled", abDisabled);
 }
-}   // namespace f4m_140b050f0
 
 // @f4 0x140b05110
-namespace f4m_140b05110 {
-class BSGFxObject
-{
-public:
-    void SetMemberBool(const char* apMemberName, bool aValue);
-
-    char pad00[0x38];
-};
-
-class ButtonHintData : public BSGFxObject
-{
-public:
-    void SetButtonVisible(bool abVisible);
-
-    char pad38[0x5b];
-    bool bButtonVisible;   // 0x93
-};
-
 // src: PC_PDB_2019 0x140b05110
 void ButtonHintData::SetButtonVisible(bool abVisible)
 {
     bButtonVisible = abVisible;
     SetMemberBool("ButtonVisible", abVisible);
 }
-}   // namespace f4m_140b05110
 
 // @f4 0x140b05130
 namespace f4m_140b05130 {

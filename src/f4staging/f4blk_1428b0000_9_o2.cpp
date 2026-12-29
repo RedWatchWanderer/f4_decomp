@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSShaderPropertyLightData.h"
 
 // @f4 0x1428b9130
 namespace f4m_1428b9130 {
@@ -505,38 +506,18 @@ uint32_t FUN_1428b9ba0(List_1428b9ba0* list)
 }   // namespace f4m_1428b9ba0
 
 // @f4 0x1428b9bf0
-namespace f4m_1428b9bf0 {
-class BSShaderProperty;
-
-class BSShaderPropertyLightData
-{
-public:
-    unsigned int GetNumberofShadowLights(BSShaderProperty* apProperty);
-};
-
 // src: PC_PDB_2019 0x1428b9bf0
 unsigned int BSShaderPropertyLightData::GetNumberofShadowLights(BSShaderProperty* apProperty)
 {
     return 0;
 }
-}   // namespace f4m_1428b9bf0
 
 // @f4 0x1428b9c00
-namespace f4m_1428b9c00 {
-class BSShaderPropertyLightData
-{
-public:
-    void FenceAllLights();
-
-    unsigned int uiLightListFence;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1428b9c00
 void BSShaderPropertyLightData::FenceAllLights()
 {
     uiLightListFence = 0;
 }
-}   // namespace f4m_1428b9c00
 
 // @f4 0x1428b9c10
 namespace f4m_1428b9c10 {

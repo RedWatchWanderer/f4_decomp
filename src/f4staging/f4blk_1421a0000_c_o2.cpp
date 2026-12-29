@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "Scaleform_GFx_ASConstString.h"
+#include "Scaleform_String.h"
 
 // @f4 0x1421ac1a0
 namespace f4m_1421ac1a0 {
@@ -919,23 +921,8 @@ unsigned long GFx::ASConstString::FUN_1421ac700(char const ** chars) const
 }   // namespace f4m_1421ac700
 
 // @f4 0x1421ac750
-namespace f4m_1421ac750 {
-namespace Scaleform {
-class String
-{
-public:
-    static unsigned __int64 BernsteinHashFunctionCIS(const void* pdataIn, unsigned __int64 size, unsigned __int64 seed);
-};
-}
-
 namespace Scaleform {
 namespace GFx {
-class ASConstString
-{
-public:
-    static unsigned long HashFunction(const char* pchar, unsigned __int64 length);
-};
-
 // src: PC_PDB_2019 0x1421ac750
 unsigned long ASConstString::HashFunction(const char* pchar, unsigned __int64 length)
 {
@@ -943,7 +930,6 @@ unsigned long ASConstString::HashFunction(const char* pchar, unsigned __int64 le
 }
 }
 }
-}   // namespace f4m_1421ac750
 
 // @f4 0x1421ac770
 namespace f4m_1421ac770 {

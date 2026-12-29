@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_Text_Paragraph.h"
 
 // @f4 0x1423ee080
 namespace f4m_1423ee080 {
@@ -1494,19 +1495,9 @@ uint32_t Flags::FUN_1423eee60() const
 }   // namespace f4m_1423eee60
 
 // @f4 0x1423eee70
-namespace f4m_1423eee70 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class Paragraph
-{
-public:
-    void MarkToReformat();
-
-    char pad00[0x44];
-    unsigned short ModCounter;   // 0x44
-};
-
 // src: PC_PDB_2019 0x1423eee70
 void Paragraph::MarkToReformat()
 {
@@ -1515,7 +1506,6 @@ void Paragraph::MarkToReformat()
 }
 }
 }
-}   // namespace f4m_1423eee70
 
 // @f4 0x1423eee80
 #pragma push_macro("SF_MAX_UPINT")

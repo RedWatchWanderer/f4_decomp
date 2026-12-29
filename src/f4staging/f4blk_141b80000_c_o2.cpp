@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSResource_Archive2_ReaderStream.h"
 
 // @f4 0x141b8c040
 namespace f4m_141b8c040 {
@@ -1080,22 +1081,14 @@ unsigned int FUN_141b8cea0(void*, void*, Arg2* apArg2)
 }   // namespace f4m_141b8cea0
 
 // @f4 0x141b8cec0
-namespace f4m_141b8cec0 {
 namespace BSResource {
 namespace Archive2 {
-class ReaderStream
-{
-private:
-    void DestroyPlatformContext();
-};
-
 // src: PC_PDB_2019 0x141b8cec0
 void ReaderStream::DestroyPlatformContext()
 {
 }
 }
 }
-}   // namespace f4m_141b8cec0
 
 // @f4 0x141b8ced0
 namespace f4m_141b8ced0 {

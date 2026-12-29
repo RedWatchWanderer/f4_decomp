@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "NVFlex_PinnedArrayAllocator.h"
 
 // @f4 0x14025b010
 namespace f4m_14025b010 {
@@ -729,43 +730,22 @@ int FUN_14025bcb0(Obj* self) { return self->m_value; }
 }   // namespace f4m_14025bcb0
 
 // @f4 0x14025bcc0
-namespace f4m_14025bcc0 {
 namespace NVFlex {
-class PinnedArrayAllocator
-{
-public:
-    unsigned int QAllocSize() const;
-
-    char pad00[0x8];
-    unsigned int uiAllocSize;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14025bcc0
 unsigned int PinnedArrayAllocator::QAllocSize() const
 {
     return uiAllocSize;
 }
 }
-}   // namespace f4m_14025bcc0
 
 // @f4 0x14025bcd0
-namespace f4m_14025bcd0 {
 namespace NVFlex {
-class PinnedArrayAllocator
-{
-public:
-    void* QBuffer();
-
-    void* pBuffer;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14025bcd0
 void* PinnedArrayAllocator::QBuffer()
 {
     return pBuffer;
 }
 }
-}   // namespace f4m_14025bcd0
 
 // @f4 0x14025bce0
 namespace f4m_14025bce0 {

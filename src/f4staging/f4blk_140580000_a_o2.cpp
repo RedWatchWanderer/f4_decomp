@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSAssociationType.h"
 
 // @f4 0x14058a000
 namespace f4m_14058a000 {
@@ -32,23 +33,11 @@ void FUN_14058a000(ArrayObject* obj, void** data)
 }   // namespace f4m_14058a000
 
 // @f4 0x14058a020
-namespace f4m_14058a020 {
-class BGSAssociationType
-{
-public:
-    virtual ~BGSAssociationType();
-    bool QFamilyAssociation() const;
-
-    char pad08[0x38];
-    unsigned int uiFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14058a020
 bool BGSAssociationType::QFamilyAssociation() const
 {
     return uiFlags & 0x1u;
 }
-}   // namespace f4m_14058a020
 
 // @f4 0x14058a030
 namespace f4m_14058a030 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_IMEManagerBase.h"
 
 // @f4 0x1422e3000
 namespace f4m_1422e3000 {
@@ -1282,25 +1283,14 @@ void FUN_1422e3790(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_1422e3790
 
 // @f4 0x1422e37f0
-namespace f4m_1422e37f0 {
 namespace Scaleform {
 namespace GFx {
-class InteractiveObject;
-class Movie;
-
-class IMEManagerBase
-{
-public:
-    void OnMouseUp(Movie* pmovie, int buttonsState, InteractiveObject* pitemUnderMousePtr);
-};
-
 // src: PC_PDB_2019 0x1422e37f0
 void IMEManagerBase::OnMouseUp(Movie* pmovie, int buttonsState, InteractiveObject* pitemUnderMousePtr)
 {
 }
 }
 }
-}   // namespace f4m_1422e37f0
 
 // @f4 0x1422e3800
 namespace f4m_1422e3800 {

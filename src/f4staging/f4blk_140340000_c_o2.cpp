@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TESObjectWEAP.h"
 
 // @f4 0x14034c0b0
 namespace f4m_14034c0b0 {
@@ -849,21 +850,13 @@ float GetInstanceOrBaseScalar(const void *owner, const void *instance) {
 }   // namespace f4m_14034c8d0
 
 // @f4 0x14034caa0
-namespace f4m_14034caa0 {
 extern const float DAT_142c745e4;   // BGSZoomData::fDefaultFOVMult
-
-class TESObjectWEAP
-{
-public:
-    static float QDefaultFOVMult();
-};
 
 // src: PC_PDB_2019 0x14034caa0
 float TESObjectWEAP::QDefaultFOVMult()
 {
     return DAT_142c745e4;
 }
-}   // namespace f4m_14034caa0
 
 // @f4 0x14034cab0
 namespace f4m_14034cab0 {
@@ -1413,23 +1406,13 @@ int FUN_14034cee0(Source_14034cee0* self, Other_14034cee0* other)
 }   // namespace f4m_14034cee0
 
 // @f4 0x14034cf30
-namespace f4m_14034cf30 {
-class BSFixedString;
-
 extern BSFixedString DAT_1458e3e08;   // WEAPON_PROJECTILE_NODE
-
-class TESObjectWEAP
-{
-public:
-    const BSFixedString& GetFireNodeName() const;
-};
 
 // src: PC_PDB_2019 0x14034cf30
 const BSFixedString& TESObjectWEAP::GetFireNodeName() const
 {
     return DAT_1458e3e08;
 }
-}   // namespace f4m_14034cf30
 
 // @f4 0x14034cf40
 namespace f4m_14034cf40 {

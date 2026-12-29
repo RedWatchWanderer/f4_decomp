@@ -6,6 +6,18 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "AttackData.h"
+#include "BGSAttackData.h"
+#include "BGSMod_Template_Item.h"
+#include "BGSRelationship.h"
+#include "BGSVisitProceduresCheckGuardWarnTarget.h"
+#include "DetectionLevels.h"
+#include "DetectionState.h"
+#include "HitData.h"
+#include "PipboyRadioController.h"
+#include "TESCameraState.h"
+#include "TESCustomPackageData.h"
+#include "TESObjectWEAP.h"
 
 // @f4 0x1404de1a0
 namespace f4m_1404de1a0 {
@@ -284,15 +296,6 @@ bool StateOwner::FUN_1404de700()
 }   // namespace f4m_1404de700
 
 // @f4 0x1404de720
-namespace f4m_1404de720 {
-enum WEAPON_TYPE : int;
-
-class TESObjectWEAP
-{
-public:
-    static bool IsTwoHandedWeapon(WEAPON_TYPE aeType);
-};
-
 // src: PC_PDB_2019 0x1404de720
 bool TESObjectWEAP::IsTwoHandedWeapon(WEAPON_TYPE aeType)
 {
@@ -301,7 +304,6 @@ bool TESObjectWEAP::IsTwoHandedWeapon(WEAPON_TYPE aeType)
         result = true;
     return result;
 }
-}   // namespace f4m_1404de720
 
 // @f4 0x1404de740
 namespace f4m_1404de740 {
@@ -331,52 +333,18 @@ void* FUN_1404de780(UnkObject* self) {
 }   // namespace f4m_1404de780
 
 // @f4 0x1404de790
-namespace f4m_1404de790 {
-class BGSAssociationType;
-
-class BGSRelationship
-{
-public:
-    virtual ~BGSRelationship();
-    const BGSAssociationType* QAssociationType() const;
-
-    char pad08[0x28];
-    BGSAssociationType* pAssocType;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1404de790
 const BGSAssociationType* BGSRelationship::QAssociationType() const
 {
     return pAssocType;
 }
-}   // namespace f4m_1404de790
 
 // @f4 0x1404de7a0
-namespace f4m_1404de7a0 {
-class BGSKeyword;
-
-struct AttackData
-{
-    char pad00[0x20];
-    BGSKeyword* pAttackType;   // 0x20
-};
-
-class BGSAttackData
-{
-public:
-    virtual ~BGSAttackData();
-    BGSKeyword* QAttackType() const;
-
-    char pad08[0x10];
-    AttackData Data;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1404de7a0
 BGSKeyword* BGSAttackData::QAttackType() const
 {
     return Data.pAttackType;
 }
-}   // namespace f4m_1404de7a0
 
 // @f4 0x1404de7b0
 namespace f4m_1404de7b0 {
@@ -922,26 +890,11 @@ bool PlayerCharacter::QCurrentAlchemyIsPoison() const
 }   // namespace f4m_1404de870
 
 // @f4 0x1404de880
-namespace f4m_1404de880 {
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM : int;
-}
-
-class HitData
-{
-public:
-    BGSBodyPartDefs::LIMB_ENUM QDamageLimb() const;
-
-    char pad00[0xd0];
-    BGSBodyPartDefs::LIMB_ENUM eDamageLimb;   // 0xD0
-};
-
 // src: PC_PDB_2019 0x1404de880
 BGSBodyPartDefs::LIMB_ENUM HitData::QDamageLimb() const
 {
     return eDamageLimb;
 }
-}   // namespace f4m_1404de880
 
 // @f4 0x1404de890
 namespace f4m_1404de890 {
@@ -1011,23 +964,11 @@ bool FUN_1404de8c0_Object::FUN_1404de8c0(const FUN_1404de8c0_Other* other) const
 }   // namespace f4m_1404de8c0
 
 // @f4 0x1404de8e0
-namespace f4m_1404de8e0 {
-class TESCameraState
-{
-public:
-    virtual ~TESCameraState();
-    unsigned int QID();
-
-    char pad08[0x18];
-    unsigned int uiID;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1404de8e0
 unsigned int TESCameraState::QID()
 {
     return uiID;
 }
-}   // namespace f4m_1404de8e0
 
 // @f4 0x1404de8f0
 namespace f4m_1404de8f0 {
@@ -1120,19 +1061,8 @@ bool FUN_1404de970(const unsigned int* value)
 }   // namespace f4m_1404de970
 
 // @f4 0x1404de980
-namespace f4m_1404de980 {
 namespace BGSMod {
 namespace Template {
-class Item
-{
-public:
-    virtual ~Item();
-    unsigned char QKeywordCount() const;
-
-    char pad08[0x2c];
-    unsigned char cKeywords;   // 0x34
-};
-
 // src: PC_PDB_2019 0x1404de980
 unsigned char Item::QKeywordCount() const
 {
@@ -1140,7 +1070,6 @@ unsigned char Item::QKeywordCount() const
 }
 }
 }
-}   // namespace f4m_1404de980
 
 // @f4 0x1404de990
 namespace f4m_1404de990 {
@@ -1565,40 +1494,18 @@ Obj* FUN_1404dea50(Obj* self) { return (Obj*)((char*)self + 0x1ac); }
 }   // namespace f4m_1404dea50
 
 // @f4 0x1404dea60
-namespace f4m_1404dea60 {
-class PipboyRadioController
-{
-public:
-    float QRadioTargetFreq();
-
-    float fChaseStation;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1404dea60
 float PipboyRadioController::QRadioTargetFreq()
 {
     return fChaseStation;
 }
-}   // namespace f4m_1404dea60
 
 // @f4 0x1404dea70
-namespace f4m_1404dea70 {
-class BGSVisitProceduresCheckGuardWarnTarget
-{
-public:
-    virtual ~BGSVisitProceduresCheckGuardWarnTarget();
-    const bool QResult() const;
-
-    char pad08[0x8];
-    bool bResult;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1404dea70
 const bool BGSVisitProceduresCheckGuardWarnTarget::QResult() const
 {
     return bResult;
 }
-}   // namespace f4m_1404dea70
 
 // @f4 0x1404dea80
 namespace f4m_1404dea80 {
@@ -1630,69 +1537,25 @@ bool Object_1404dea90::FUN_1404dea90() const
 }   // namespace f4m_1404dea90
 
 // @f4 0x1404deaa0
-namespace f4m_1404deaa0 {
-class DetectionLevels
-{
-public:
-    int QSoundDetectionLevel() const;
-
-    char pad00[0x2];
-    short sSoundLevel;   // 0x2
-};
-
 // src: PC_PDB_2019 0x1404deaa0
 int DetectionLevels::QSoundDetectionLevel() const
 {
     return sSoundLevel;
 }
-}   // namespace f4m_1404deaa0
 
 // @f4 0x1404deab0
-namespace f4m_1404deab0 {
-class DetectionLevels
-{
-public:
-    char pad00[0x2];
-    short sSoundLevel;   // 0x2
-};
-
-class DetectionState
-{
-public:
-    virtual ~DetectionState();
-    int QSoundDetectionLevel() const;
-
-    char pad08[0x44];
-    DetectionLevels DetectionLevel;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x1404deab0
 int DetectionState::QSoundDetectionLevel() const
 {
     return DetectionLevel.sSoundLevel;
 }
-}   // namespace f4m_1404deab0
 
 // @f4 0x1404deac0
-namespace f4m_1404deac0 {
-class TESPackage;
-
-class TESCustomPackageData
-{
-public:
-    virtual ~TESCustomPackageData();
-    const TESPackage* QTemplateParent() const;
-
-    char pad08[0x28];
-    TESPackage* pTemplateParent;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1404deac0
 const TESPackage* TESCustomPackageData::QTemplateParent() const
 {
     return pTemplateParent;
 }
-}   // namespace f4m_1404deac0
 
 // @f4 0x1404dead0
 namespace f4m_1404dead0 {
@@ -1864,46 +1727,18 @@ unsigned char FUN_1404deaf0(const Record_1404deaf0* record)
 }   // namespace f4m_1404deaf0
 
 // @f4 0x1404deb00
-namespace f4m_1404deb00 {
-class DetectionLevels
-{
-public:
-    int QVisualDetectionLevel() const;
-
-    short sVisualLevel;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1404deb00
 int DetectionLevels::QVisualDetectionLevel() const
 {
     return sVisualLevel;
 }
-}   // namespace f4m_1404deb00
 
 // @f4 0x1404deb10
-namespace f4m_1404deb10 {
-class DetectionLevels
-{
-public:
-    short sVisualLevel;   // 0x0
-};
-
-class DetectionState
-{
-public:
-    virtual ~DetectionState();
-    int QVisualDetectionLevel() const;
-
-    char pad08[0x44];
-    DetectionLevels DetectionLevel;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x1404deb10
 int DetectionState::QVisualDetectionLevel() const
 {
     return DetectionLevel.sVisualLevel;
 }
-}   // namespace f4m_1404deb10
 
 // @f4 0x1404deb20
 namespace f4m_1404deb20 {

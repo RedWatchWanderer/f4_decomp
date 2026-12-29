@@ -5,6 +5,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "IKeywordFormBase.h"
+#include "TESObjectCONT.h"
 
 // @f4 0x14033a020
 namespace f4m_14033a020 {
@@ -835,25 +836,11 @@ unsigned int ContainerFormFactory::FUN_14033abe0() const
 }   // namespace f4m_14033abe0
 
 // @f4 0x14033abf0
-namespace f4m_14033abf0 {
-class BGSSoundDescriptorForm;
-
-class TESObjectCONT
-{
-public:
-    virtual ~TESObjectCONT();
-    BGSSoundDescriptorForm* GetOpenSound() const;
-
-    char pad08[0x148];
-    BGSSoundDescriptorForm* pOpenSound;   // 0x150
-};
-
 // src: PC_PDB_2019 0x14033abf0
 BGSSoundDescriptorForm* TESObjectCONT::GetOpenSound() const
 {
     return pOpenSound;
 }
-}   // namespace f4m_14033abf0
 
 // @f4 0x14033ac00
 namespace f4m_14033ac00 {
@@ -873,25 +860,11 @@ uint32_t FUN_14033ac00_Object::FUN_14033ac00() const
 }   // namespace f4m_14033ac00
 
 // @f4 0x14033ac10
-namespace f4m_14033ac10 {
-class BGSSoundDescriptorForm;
-
-class TESObjectCONT
-{
-public:
-    virtual ~TESObjectCONT();
-    void SetCloseSound(BGSSoundDescriptorForm* apSound);
-
-    char pad08[0x150];
-    BGSSoundDescriptorForm* pCloseSound;   // 0x158
-};
-
 // src: PC_PDB_2019 0x14033ac10
 void TESObjectCONT::SetCloseSound(BGSSoundDescriptorForm* apSound)
 {
     pCloseSound = apSound;
 }
-}   // namespace f4m_14033ac10
 
 // @f4 0x14033ac20
 namespace f4m_14033ac20 {
@@ -913,25 +886,11 @@ void BGSTalkingActivator::FUN_14033ac20(BGSVoiceType* voiceType)
 }   // namespace f4m_14033ac20
 
 // @f4 0x14033ac30
-namespace f4m_14033ac30 {
-class BGSSoundDescriptorForm;
-
-class TESObjectCONT
-{
-public:
-    virtual ~TESObjectCONT();
-    void SetTakeAllSound(BGSSoundDescriptorForm* apSound);
-
-    char pad08[0x158];
-    BGSSoundDescriptorForm* pTakeAllSound;   // 0x160
-};
-
 // src: PC_PDB_2019 0x14033ac30
 void TESObjectCONT::SetTakeAllSound(BGSSoundDescriptorForm* apSound)
 {
     pTakeAllSound = apSound;
 }
-}   // namespace f4m_14033ac30
 
 // @f4 0x14033ac40
 namespace f4m_14033ac40 {

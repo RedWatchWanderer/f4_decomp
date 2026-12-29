@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "IOTask.h"
 
 // @f4 0x1408220e0
 namespace f4m_1408220e0 {
@@ -159,25 +160,11 @@ void* FUN_1408222f0(const FieldHolder_ptr_318* holder)
 }   // namespace f4m_1408222f0
 
 // @f4 0x140822300
-namespace f4m_140822300 {
-enum BS_TASK_STATE : int;
-
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    bool GetTaskFinished() const;
-
-    char pad08[0x2c];
-    BS_TASK_STATE eState;   // 0x34
-};
-
 // src: PC_PDB_2019 0x140822300
 bool IOTask::GetTaskFinished() const
 {
     return eState >= 4;
 }
-}   // namespace f4m_140822300
 
 // @f4 0x140822310
 namespace f4m_140822310 {

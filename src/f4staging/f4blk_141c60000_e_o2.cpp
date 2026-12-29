@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiPSysDragFieldModifier.h"
+#include "NiPSysFieldModifier.h"
 
 // @f4 0x141c6e020
 namespace f4m_141c6e020 {
@@ -269,28 +271,11 @@ void NiPSysDragFieldModifier::LinkObject(NiStream& kStream)
 }   // namespace f4m_141c6e260
 
 // @f4 0x141c6e270
-namespace f4m_141c6e270 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysDragFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c6e270
 bool NiPSysDragFieldModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6e270
 
 // @f4 0x141c6e280
 namespace f4m_141c6e280 {
@@ -604,15 +589,6 @@ void Effect_FadeParticles(Effect* self, float value, ParticleArray* array)
 }   // namespace f4m_141c6ead0
 
 // @f4 0x141c6eec0
-namespace f4m_141c6eec0 {
-class NiObject;
-
-class NiPSysDragFieldModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysDragFieldModifier {
 // src: PC_PDB_2019 0x141c6eec0
 NiObject* Create()
@@ -620,7 +596,6 @@ NiObject* Create()
     return NiPSysDragFieldModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c6eec0
 
 // @f4 0x141c6eee0
 namespace f4m_141c6eee0 {

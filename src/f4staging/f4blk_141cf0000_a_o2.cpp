@@ -5,6 +5,10 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSMasterParticleSystem.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cfa100
 namespace f4m_141cfa100 {
@@ -157,36 +161,11 @@ void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, u
 }   // namespace f4m_141cfa320
 
 // @f4 0x141cfa3d0
-namespace f4m_141cfa3d0 {
-class NiStream;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
-};
-
-class NiAVObject : public NiObjectNET
-{
-};
-
-class NiNode : public NiAVObject
-{
-};
-
-class BSMasterParticleSystem : public NiNode
-{
-public:
-    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
-};
-
 // src: PC_PDB_2019 0x141cfa3d0
 void BSMasterParticleSystem::PostLinkObject(NiStream& kStream)
 {
     NiObjectNET::PostLinkObject(kStream);
 }
-}   // namespace f4m_141cfa3d0
 
 // @f4 0x141cfa3e0
 namespace f4m_141cfa3e0 {
@@ -870,15 +849,6 @@ bool Object::FUN_141cfaa20()
 }   // namespace f4m_141cfaa20
 
 // @f4 0x141cfab10
-namespace f4m_141cfab10 {
-class NiObject;
-
-class BSMasterParticleSystem
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSMasterParticleSystem {
 // src: PC_PDB_2019 0x141cfab10
 NiObject* Create()
@@ -886,7 +856,6 @@ NiObject* Create()
     return BSMasterParticleSystem::CreateObject();
 }
 }
-}   // namespace f4m_141cfab10
 
 // @f4 0x141cfab20
 namespace f4m_141cfab20 {

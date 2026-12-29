@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "BSIMusicTrack.h"
 
 // @f4 0x1404b8000
 namespace f4m_1404b8000 {
@@ -20,36 +21,16 @@ void FUN_1404b8000()
 }   // namespace f4m_1404b8000
 
 // @f4 0x1404b8010
-namespace f4m_1404b8010 {
-class BSIMusicTrack
-{
-public:
-    virtual ~BSIMusicTrack();
-protected:
-    virtual void DoClearDucking();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1404b8010
 void BSIMusicTrack::DoClearDucking()
 {
 }
-}   // namespace f4m_1404b8010
 
 // @f4 0x1404b8020
-namespace f4m_1404b8020 {
-class BSIMusicTrack
-{
-public:
-    virtual ~BSIMusicTrack();
-protected:
-    virtual void DoSetDuckingAttenuation(unsigned short ausDucking);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1404b8020
 void BSIMusicTrack::DoSetDuckingAttenuation(unsigned short ausDucking)
 {
 }
-}   // namespace f4m_1404b8020
 
 // @f4 0x1404b8030
 namespace f4m_1404b8030 {

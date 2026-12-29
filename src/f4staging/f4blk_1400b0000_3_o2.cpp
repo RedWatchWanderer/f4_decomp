@@ -5,6 +5,16 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BGSLoadGameBuffer.h"
+#include "BGSSaveLoadBuffer.h"
+#include "BGSSaveLoadGame.h"
+#include "BSCurrent_ActionArray.h"
+#include "BSExtraData.h"
+#include "ExtraEnableStateParent.h"
+#include "ExtraFactionChanges.h"
+#include "ExtraInvestedGold.h"
+#include "ExtraTextDisplayData.h"
+#include "TESDataHandler.h"
 
 // @f4 0x1400b3010
 namespace f4m_1400b3010 {
@@ -165,24 +175,11 @@ void* FUN_1400b3150(UnkObject* self) {
 }   // namespace f4m_1400b3150
 
 // @f4 0x1400b3160
-namespace f4m_1400b3160 {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-protected:
-    BSExtraData* GetNext() const;
-
-public:
-    BSExtraData* pNext;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1400b3160
 BSExtraData* BSExtraData::GetNext() const
 {
     return pNext;
 }
-}   // namespace f4m_1400b3160
 
 // @f4 0x1400b3170
 namespace f4m_1400b3170 {
@@ -262,42 +259,18 @@ bool FUN_1400b31b0()
 }   // namespace f4m_1400b31b0
 
 // @f4 0x1400b31e0
-namespace f4m_1400b31e0 {
-class TESRegionList;
-
-class TESDataHandler
-{
-public:
-    TESRegionList* GetRegionList();
-
-    char pad00[0xf50];
-    TESRegionList* pRegionList;   // 0xF50
-};
-
 // src: PC_PDB_2019 0x1400b31e0
 TESRegionList* TESDataHandler::GetRegionList()
 {
     return pRegionList;
 }
-}   // namespace f4m_1400b31e0
 
 // @f4 0x1400b31f0
-namespace f4m_1400b31f0 {
-class BGSSaveLoadGame
-{
-public:
-    bool GetSaveGameLoading() const;
-
-    char pad00[0x360];
-    unsigned int iGlobalFlags;   // 0x360
-};
-
 // src: PC_PDB_2019 0x1400b31f0
 bool BGSSaveLoadGame::GetSaveGameLoading() const
 {
     return iGlobalFlags & 2 ? true : false;
 }
-}   // namespace f4m_1400b31f0
 
 // @f4 0x1400b3200
 namespace f4m_1400b3200 {
@@ -599,17 +572,6 @@ bool FUN_1400b34d0(Node* self, Node* key)
 }   // namespace f4m_1400b34d0
 
 // @f4 0x1400b34f0
-namespace f4m_1400b34f0 {
-class ExtraEnableStateParent
-{
-public:
-    virtual ~ExtraEnableStateParent();
-    bool IsInverse();
-
-    char pad08[0x10];
-    unsigned char cFlags;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400b34f0
 bool ExtraEnableStateParent::IsInverse()
 {
@@ -617,39 +579,20 @@ bool ExtraEnableStateParent::IsInverse()
         return true;
     return false;
 }
-}   // namespace f4m_1400b34f0
 
 // @f4 0x1400b3500
-namespace f4m_1400b3500 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-    void LoadData(char* apData, unsigned int auiSize);
-};
-
 // src: PC_PDB_2019 0x1400b3500
 void BGSLoadGameBuffer::LoadData(char* apData, unsigned int auiSize)
 {
     LoadDataEndian(apData, auiSize, 1);
 }
-}   // namespace f4m_1400b3500
 
 // @f4 0x1400b3510
-namespace f4m_1400b3510 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-    void LoadData(short* apData, unsigned int auiSize);
-};
-
 // src: PC_PDB_2019 0x1400b3510
 void BGSLoadGameBuffer::LoadData(short* apData, unsigned int auiSize)
 {
     LoadDataEndian(apData, auiSize, 2);
 }
-}   // namespace f4m_1400b3510
 
 // @f4 0x1400b3520
 namespace f4m_1400b3520 {
@@ -976,23 +919,11 @@ unsigned int FUN_1400b3860(const unsigned int* value)
 }   // namespace f4m_1400b3860
 
 // @f4 0x1400b3870
-namespace f4m_1400b3870 {
-class ExtraInvestedGold
-{
-public:
-    virtual ~ExtraInvestedGold();
-    unsigned int QAmount() const;
-
-    char pad08[0x10];
-    unsigned int Amount;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400b3870
 unsigned int ExtraInvestedGold::QAmount() const
 {
     return Amount;
 }
-}   // namespace f4m_1400b3870
 
 // @f4 0x1400b3880
 namespace f4m_1400b3880 {
@@ -1027,25 +958,13 @@ bool Object_1400b3890::FUN_1400b3890()
 }   // namespace f4m_1400b3890
 
 // @f4 0x1400b38a0
-namespace f4m_1400b38a0 {
-union __m128;
-
 namespace BSCurrent {
-class ActionArray
-{
-public:
-    const __m128* QBase() const;
-
-    __m128* pBuffer;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1400b38a0
 const __m128* ActionArray::QBase() const
 {
     return pBuffer;
 }
 }
-}   // namespace f4m_1400b38a0
 
 // @f4 0x1400b38b0
 namespace f4m_1400b38b0 {
@@ -1132,27 +1051,11 @@ void* Cls1400b3910::FUN_1400b3910()
 }   // namespace f4m_1400b3910
 
 // @f4 0x1400b3930
-namespace f4m_1400b3930 {
-class BGSMessage;
-class TESQuest;
-
-class ExtraTextDisplayData
-{
-public:
-    virtual ~ExtraTextDisplayData();
-    bool QCanHaveCustomName() const;
-
-    char pad08[0x18];
-    BGSMessage* pDisplayNameText;   // 0x20
-    TESQuest* pOwnerQuest;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1400b3930
 bool ExtraTextDisplayData::QCanHaveCustomName() const
 {
     return pDisplayNameText == NULL && pOwnerQuest == NULL;
 }
-}   // namespace f4m_1400b3930
 
 // @f4 0x1400b3950
 namespace f4m_1400b3950 {
@@ -1181,65 +1084,29 @@ Handle_1400b3950 Object_1400b3950::FUN_1400b3950()
 }   // namespace f4m_1400b3950
 
 // @f4 0x1400b3960
-namespace f4m_1400b3960 {
 namespace BSCurrent {
-class ActionArray
-{
-public:
-    unsigned int QCount() const;
-
-    char pad00[0x10];
-    unsigned int uiCount;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1400b3960
 unsigned int ActionArray::QCount() const
 {
     return uiCount;
 }
 }
-}   // namespace f4m_1400b3960
 
 // @f4 0x1400b3970
-namespace f4m_1400b3970 {
-class TESFaction;
-
-class ExtraFactionChanges
-{
-public:
-    virtual ~ExtraFactionChanges();
-    TESFaction* QCrimeFaction() const;
-
-    char pad08[0x30];
-    TESFaction* pCrimeFaction;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1400b3970
 TESFaction* ExtraFactionChanges::QCrimeFaction() const
 {
     return pCrimeFaction;
 }
-}   // namespace f4m_1400b3970
 
 // @f4 0x1400b3980
-namespace f4m_1400b3980 {
 namespace BSCurrent {
-class ActionArray
-{
-public:
-    unsigned int QEffectiveSize() const;
-
-    char pad00[0xc];
-    unsigned int uiEffectiveSize;   // 0xC
-};
-
 // src: PC_PDB_2019 0x1400b3980
 unsigned int ActionArray::QEffectiveSize() const
 {
     return uiEffectiveSize;
 }
 }
-}   // namespace f4m_1400b3980
 
 // @f4 0x1400b3990
 namespace f4m_1400b3990 {
@@ -1259,21 +1126,11 @@ bool NiAVObject::FUN_1400b3990()
 }   // namespace f4m_1400b3990
 
 // @f4 0x1400b39a0
-namespace f4m_1400b39a0 {
-class BGSSaveLoadBuffer
-{
-public:
-    bool QEmpty() const;
-
-    char* pBuffer;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1400b39a0
 bool BGSSaveLoadBuffer::QEmpty() const
 {
     return pBuffer == NULL;
 }
-}   // namespace f4m_1400b39a0
 
 // @f4 0x1400b39b0
 namespace f4m_1400b39b0 {

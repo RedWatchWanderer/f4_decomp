@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSResource_Archive2_ReaderStream.h"
 
 // @f4 0x141b702e0
 namespace f4m_141b702e0 {
@@ -572,17 +573,8 @@ uint64_t ReaderStream::DoGetKey() const
 }   // namespace f4m_141b70c80
 
 // @f4 0x141b70cb0
-namespace f4m_141b70cb0 {
 namespace BSResource {
 namespace Archive2 {
-class ReaderStream
-{
-public:
-    virtual ~ReaderStream();
-private:
-    virtual bool DoGetIsFromArchive() const;   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x141b70cb0
 bool ReaderStream::DoGetIsFromArchive() const
 {
@@ -590,7 +582,6 @@ bool ReaderStream::DoGetIsFromArchive() const
 }
 }
 }
-}   // namespace f4m_141b70cb0
 
 // @f4 0x141b70ed0
 namespace f4m_141b70ed0 {

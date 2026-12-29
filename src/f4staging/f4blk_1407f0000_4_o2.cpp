@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <string.h>
+#include "BGSStoryManagerQuestNode.h"
 
 // @f4 0x1407f4000
 namespace f4m_1407f4000 {
@@ -342,24 +343,13 @@ HashEntry_1407f44e0* FUN_1407f44e0(HashTable_1407f44e0* table, HashEntry_1407f44
 }   // namespace f4m_1407f44e0
 
 // @f4 0x1407f4530
-namespace f4m_1407f4530 {
-class TESQuest;
-
 extern float DAT_142c67c3c;   // 0.041666668f
-
-class BGSStoryManagerQuestNode
-{
-public:
-    float GetQuestHoursUntilReset(TESQuest* apQuest) const;
-    float GetQuestDaysUntilReset(TESQuest* apQuest) const;
-};
 
 // src: PC_PDB_2019 0x1407f4530
 float BGSStoryManagerQuestNode::GetQuestDaysUntilReset(TESQuest* apQuest) const
 {
     return GetQuestHoursUntilReset(apQuest) * DAT_142c67c3c;
 }
-}   // namespace f4m_1407f4530
 
 // @f4 0x1407f4550
 namespace f4m_1407f4550 {

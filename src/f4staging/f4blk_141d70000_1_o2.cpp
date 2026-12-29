@@ -11,6 +11,7 @@
 #include "BSReadWriteLock.h"
 #include "hkMultiMap.h"
 #include <intrin.h>
+#include "bhkWorld.h"
 
 // @f4 0x141d71050
 namespace f4m_141d71050 {
@@ -722,24 +723,10 @@ void FUN_141d71e00(void *object)
 }   // namespace f4m_141d71e00
 
 // @f4 0x141d71e10
-namespace f4m_141d71e10 {
-class bhkNPCollisionObject;
-
-namespace bhkWorldNS {
-struct ObjectRecData;
-}
-
-class bhkWorld
-{
-public:
-    static void EnableObject(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&);
-};
-
 // src: PC_PDB_2019 0x141d71e10
 void bhkWorld::EnableObject(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&)
 {
 }
-}   // namespace f4m_141d71e10
 
 // @f4 0x141d71e20
 namespace f4m_141d71e20 {

@@ -6,6 +6,9 @@
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "BSAudioListener.h"
+#include "BSNullImplAudioListener.h"
+#include "NiPoint3.h"
 
 // @f4 0x141af5010
 namespace f4m_141af5010 {
@@ -40,31 +43,6 @@ void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
 }   // namespace f4m_141af5040
 
 // @f4 0x141af5060
-namespace f4m_141af5060 {
-class NiPoint3
-{
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-    float z;   // 0x8
-};
-
-class BSAudioListener
-{
-public:
-    virtual ~BSAudioListener();
-
-    char pad08[0xc];
-    NiPoint3 FrontOrientation;   // 0x14
-    NiPoint3 TopOrientation;   // 0x20
-};
-
-class BSNullImplAudioListener : public BSAudioListener
-{
-public:
-    virtual void SetOrientation(const NiPoint3& aFront, const NiPoint3& aTop);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141af5060
 void BSNullImplAudioListener::SetOrientation(const NiPoint3& aFront, const NiPoint3& aTop)
 {
@@ -75,7 +53,6 @@ void BSNullImplAudioListener::SetOrientation(const NiPoint3& aFront, const NiPoi
     FrontOrientation.y = aFront.y;
     FrontOrientation.z = aFront.z;
 }
-}   // namespace f4m_141af5060
 
 // @f4 0x141af5090
 namespace f4m_141af5090 {

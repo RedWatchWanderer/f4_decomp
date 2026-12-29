@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hknpStreamContactJacobianUtil.h"
 
 // @f4 0x1416b2040
 namespace f4m_1416b2040 {
@@ -671,18 +672,11 @@ void* FUN_1416b2b50(char* object, int index)
 }   // namespace f4m_1416b2b50
 
 // @f4 0x1416b2b70
-namespace f4m_1416b2b70 {
-struct hknpStreamContactJacobianUtil
-{
-    static int getPointEffMassStride();
-};
-
 // src: PC_PDB_2019 0x1416b2b70
 int hknpStreamContactJacobianUtil::getPointEffMassStride()
 {
     return 0x20;
 }
-}   // namespace f4m_1416b2b70
 
 // @f4 0x1416b2b80
 namespace f4m_1416b2b80 {

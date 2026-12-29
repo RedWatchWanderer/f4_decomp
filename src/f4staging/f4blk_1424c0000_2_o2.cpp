@@ -9,6 +9,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <new>
+#include "BSPathingRequest.h"
 
 // @f4 0x1424c2110
 namespace f4m_1424c2110 {
@@ -122,32 +123,16 @@ BSPathingRequest::~BSPathingRequest()
 }   // namespace f4m_1424c2110
 
 // @f4 0x1424c2210
-namespace f4m_1424c2210 {
-class BSPathingRequest
-{
-public:
-    static void InitSDM();
-};
-
 // src: PC_PDB_2019 0x1424c2210
 void BSPathingRequest::InitSDM()
 {
 }
-}   // namespace f4m_1424c2210
 
 // @f4 0x1424c2220
-namespace f4m_1424c2220 {
-class BSPathingRequest
-{
-public:
-    static void KillSDM();
-};
-
 // src: PC_PDB_2019 0x1424c2220
 void BSPathingRequest::KillSDM()
 {
 }
-}   // namespace f4m_1424c2220
 
 // @f4 0x1424c2230
 namespace f4m_1424c2230 {
@@ -655,19 +640,10 @@ void FUN_1424c25b0(BSPathingRequest* pThis, BSPathingStreamRead& arStream)
 }   // namespace f4m_1424c25b0
 
 // @f4 0x1424c26c0
-namespace f4m_1424c26c0 {
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    virtual void CheckValid() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1424c26c0
 void BSPathingRequest::CheckValid() const
 {
 }
-}   // namespace f4m_1424c26c0
 
 // @f4 0x1424c26d0
 namespace f4m_1424c26d0 {
@@ -1084,20 +1060,11 @@ void FUN_1424c2b00(Owner* self, const void* source, bool active, float value, bo
 }   // namespace f4m_1424c2b00
 
 // @f4 0x1424c2be0
-namespace f4m_1424c2be0 {
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    virtual bool UpdateRequest();   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1424c2be0
 bool BSPathingRequest::UpdateRequest()
 {
     return true;
 }
-}   // namespace f4m_1424c2be0
 
 // @f4 0x1424c2bf0
 namespace f4m_1424c2bf0 {

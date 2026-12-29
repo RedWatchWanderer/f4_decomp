@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ImageSpaceEffectRefraction.h"
 
 
 // @f4 0x1428d0050
@@ -363,24 +364,14 @@ void* FUN_1428d06d0(void* apArg1, int apArg2)
 }   // namespace f4m_1428d06d0
 
 // @f4 0x1428d0740
-namespace f4m_1428d0740 {
 class ImageSpaceEffectRefraction;
-
 extern bool DAT_146733409;   // ImageSpaceEffectRefraction::bActive
-
-class ImageSpaceEffectRefraction
-{
-public:
-    virtual ~ImageSpaceEffectRefraction();
-    virtual bool IsActive() const;   // slot 8 in the game
-};
 
 // src: PC_PDB_2019 0x1428d0740
 bool ImageSpaceEffectRefraction::IsActive() const
 {
     return DAT_146733409;
 }
-}   // namespace f4m_1428d0740
 
 // @f4 0x1428d0890
 namespace f4m_1428d0890 {

@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <Windows.h>
 #include "BSTArray.h"
+#include "BSSubBehaviorGraphSingletonData.h"
+#include "BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask.h"
+#include "IOManager.h"
+#include "IOTask.h"
 
 // @f4 0x141715020
 namespace f4m_141715020 {
@@ -261,33 +265,14 @@ void FUN_141715370(const Object_141715370* object)
 }   // namespace f4m_141715370
 
 // @f4 0x1417153a0
-namespace f4m_1417153a0 {
 class IOManager;
-
 extern IOManager* DAT_145fff088;   // pIOManager
-
-class IOTask
-{
-};
-
-class IOManager
-{
-public:
-    void CancelTask(IOTask*, void*);
-};
-
-class BSSubBehaviorGraphSingletonData : public IOTask
-{
-public:
-    void CancelSingletonDataTask();
-};
 
 // src: PC_PDB_2019 0x1417153a0
 void BSSubBehaviorGraphSingletonData::CancelSingletonDataTask()
 {
     DAT_145fff088->CancelTask(this, NULL);
 }
-}   // namespace f4m_1417153a0
 
 // @f4 0x1417153c0
 namespace f4m_1417153c0 {
@@ -764,36 +749,16 @@ extern "C" void* FUN_141715900(TargetObject* this_ptr, void** out_ptr_pair) {
 }   // namespace f4m_141715900
 
 // @f4 0x141715930
-namespace f4m_141715930 {
-class BSSubBehaviorGraphSingletonData
-{
-public:
-    virtual ~BSSubBehaviorGraphSingletonData();
-private:
-    virtual void Finish();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141715930
 void BSSubBehaviorGraphSingletonData::Finish()
 {
 }
-}   // namespace f4m_141715930
 
 // @f4 0x141715940
-namespace f4m_141715940 {
-class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask
-{
-public:
-    virtual ~BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask();
-private:
-    virtual void Finish();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141715940
 void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask::Finish()
 {
 }
-}   // namespace f4m_141715940
 
 // @f4 0x141715950
 namespace f4m_141715950 {

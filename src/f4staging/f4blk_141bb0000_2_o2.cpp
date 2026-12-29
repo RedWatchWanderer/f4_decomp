@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSSkin_BoneData.h"
+#include "BSSkin_Instance.h"
+#include "NiObject.h"
 
 // @f4 0x141bb2520
 namespace f4m_141bb2520 {
@@ -295,56 +298,22 @@ void BSSkin::BoneData::LoadBinary(NiStream& arStream) {
 }   // namespace f4m_141bb25f0
 
 // @f4 0x141bb26a0
-namespace f4m_141bb26a0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
 namespace BSSkin {
-class BoneData : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bb26a0
 void BoneData::LinkObject(NiStream& arStream)
 {
     NiObject::LinkObject(arStream);
 }
 }
-}   // namespace f4m_141bb26a0
 
 // @f4 0x141bb26b0
-namespace f4m_141bb26b0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 namespace BSSkin {
-class BoneData : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bb26b0
 bool BoneData::RegisterStreamables(NiStream& arStream)
 {
     return NiObject::RegisterStreamables(arStream);
 }
 }
-}   // namespace f4m_141bb26b0
 
 // @f4 0x141bb26c0
 namespace f4m_141bb26c0 {
@@ -584,28 +553,13 @@ void BoneData::SaveBinary(NiStream& stream)
 }   // namespace f4m_141bb26c0
 
 // @f4 0x141bb2760
-namespace f4m_141bb2760 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
 namespace BSSkin {
-class BoneData : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bb2760
 bool BoneData::IsEqual(NiObject* apObject)
 {
     return NiObject::IsEqual(apObject);
 }
 }
-}   // namespace f4m_141bb2760
 
 // @f4 0x141bb2770
 namespace f4m_141bb2770 {
@@ -1410,28 +1364,13 @@ void FUN_141bb2d00(SaveNode* node, Saver* saver)
 }   // namespace f4m_141bb2d00
 
 // @f4 0x141bb2e10
-namespace f4m_141bb2e10 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
 namespace BSSkin {
-class Instance : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bb2e10
 bool Instance::IsEqual(NiObject* apObject)
 {
     return NiObject::IsEqual(apObject);
 }
 }
-}   // namespace f4m_141bb2e10
 
 // @f4 0x141bb2f80
 namespace f4m_141bb2f80 {

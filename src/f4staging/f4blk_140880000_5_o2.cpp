@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "CombatBlackboard.h"
+#include "CombatBlackboardFlag.h"
 
 // @f4 0x140885030
 namespace f4m_140885030 {
@@ -672,23 +674,6 @@ void FUN_140885810(Obj* self, int a) { FUN_142936d38(self->m_arr, 0, a); }
 }   // namespace f4m_140885810
 
 // @f4 0x140885820
-namespace f4m_140885820 {
-class CombatBlackboardFlag
-{
-public:
-    char pad00[0x8];
-    unsigned int uiFlag;   // 0x8
-};
-
-class CombatBlackboard
-{
-public:
-    bool CheckFlag(const CombatBlackboardFlag* apFlag) const;
-
-    char pad00[0x48];
-    unsigned int uiFlags;   // 0x48
-};
-
 // src: PC_PDB_2019 0x140885820
 bool CombatBlackboard::CheckFlag(const CombatBlackboardFlag* apFlag) const
 {
@@ -697,7 +682,6 @@ bool CombatBlackboard::CheckFlag(const CombatBlackboardFlag* apFlag) const
     }
     return false;
 }
-}   // namespace f4m_140885820
 
 // @f4 0x140885840
 namespace f4m_140885840 {

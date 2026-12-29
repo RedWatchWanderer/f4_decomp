@@ -3,6 +3,23 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "hknpCharacterRigidBodyCinfo.h"
+#include "hkp2dAngConstraintAtom.h"
+#include "hkp3dAngConstraintAtom.h"
+#include "hkpAngLimitConstraintAtom.h"
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpCogWheelConstraintAtom.h"
+#include "hkpConeLimitConstraintAtom.h"
+#include "hkpConstraintInfo.h"
+#include "hkpDeformableLinConstraintAtom.h"
+#include "hkpLinConstraintAtom.h"
+#include "hkpLinLimitConstraintAtom.h"
+#include "hkpLinMotorConstraintAtom.h"
+#include "hkpLinSoftConstraintAtom.h"
+#include "hkpPulleyConstraintAtom.h"
+#include "hkpRackAndPinionConstraintAtom.h"
+#include "hkpStiffSpringConstraintAtom.h"
+#include "hkpTwistLimitConstraintAtom.h"
 
 // @f4 0x1419c8070
 namespace f4m_1419c8070 {
@@ -192,22 +209,13 @@ void* FUN_1419c81e0(unsigned __int64 size, void* p)
 }   // namespace f4m_1419c81e0
 
 // @f4 0x1419c81f0
-namespace f4m_1419c81f0 {
-class hkClass;
-
 extern const hkClass DAT_145b09ac0;   // hknpCharacterRigidBodyCinfoClass
-
-struct hknpCharacterRigidBodyCinfo
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419c81f0
 const hkClass& hknpCharacterRigidBodyCinfo::staticClass()
 {
     return DAT_145b09ac0;
 }
-}   // namespace f4m_1419c81f0
 
 // @f4 0x1419c8200
 namespace f4m_1419c8200 {
@@ -927,20 +935,6 @@ unsigned int FUN_1419c8720::get() const
 }   // namespace f4m_1419c8720
 
 // @f4 0x1419c8730
-namespace f4m_1419c8730 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkp2dAngConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8730
 void hkp2dAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -948,23 +942,8 @@ void hkp2dAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) con
     infoOut.m_numSolverResults += 2;
     infoOut.m_numSolverElemTemps += 2;
 }
-}   // namespace f4m_1419c8730
 
 // @f4 0x1419c8740
-namespace f4m_1419c8740 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkp3dAngConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8740
 void hkp3dAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -972,7 +951,6 @@ void hkp3dAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) con
     infoOut.m_numSolverResults += 3;
     infoOut.m_numSolverElemTemps += 3;
 }
-}   // namespace f4m_1419c8740
 
 // @f4 0x1419c8750
 namespace f4m_1419c8750 {
@@ -1048,20 +1026,6 @@ void hkpAngFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOu
 }   // namespace f4m_1419c8770
 
 // @f4 0x1419c8790
-namespace f4m_1419c8790 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpAngLimitConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8790
 void hkpAngLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1069,7 +1033,6 @@ void hkpAngLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8790
 
 // @f4 0x1419c87a0
 namespace f4m_1419c87a0 {
@@ -1123,20 +1086,6 @@ void FUN_1419c87b0(const hkpBallSocketConstraintAtom* object, hkpConstraintInfo&
 }   // namespace f4m_1419c87b0
 
 // @f4 0x1419c87c0
-namespace f4m_1419c87c0 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpCogWheelConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c87c0
 void hkpCogWheelConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1144,23 +1093,8 @@ void hkpCogWheelConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c87c0
 
 // @f4 0x1419c87d0
-namespace f4m_1419c87d0 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpConeLimitConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c87d0
 void hkpConeLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1168,7 +1102,6 @@ void hkpConeLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut)
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c87d0
 
 // @f4 0x1419c87e0
 namespace f4m_1419c87e0 {
@@ -1198,20 +1131,6 @@ void hkpDeformableAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
 }   // namespace f4m_1419c87e0
 
 // @f4 0x1419c87f0
-namespace f4m_1419c87f0 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpDeformableLinConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c87f0
 void hkpDeformableLinConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1219,23 +1138,8 @@ void hkpDeformableLinConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
     infoOut.m_numSolverResults += 3;
     infoOut.m_numSolverElemTemps += 3;
 }
-}   // namespace f4m_1419c87f0
 
 // @f4 0x1419c8800
-namespace f4m_1419c8800 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpLinConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8800
 void hkpLinConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1243,7 +1147,6 @@ void hkpLinConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8800
 
 // @f4 0x1419c8810
 namespace f4m_1419c8810 {
@@ -1279,20 +1182,6 @@ void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
 }   // namespace f4m_1419c8810
 
 // @f4 0x1419c8820
-namespace f4m_1419c8820 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpLinLimitConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8820
 void hkpLinLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1300,23 +1189,8 @@ void hkpLinLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8820
 
 // @f4 0x1419c8830
-namespace f4m_1419c8830 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpLinMotorConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8830
 void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1324,23 +1198,8 @@ void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
     infoOut.m_numSolverResults += 2;
     infoOut.m_numSolverElemTemps += 2;
 }
-}   // namespace f4m_1419c8830
 
 // @f4 0x1419c8840
-namespace f4m_1419c8840 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpLinSoftConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8840
 void hkpLinSoftConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1348,23 +1207,8 @@ void hkpLinSoftConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) c
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8840
 
 // @f4 0x1419c8850
-namespace f4m_1419c8850 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpPulleyConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8850
 void hkpPulleyConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1372,23 +1216,8 @@ void hkpPulleyConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) co
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8850
 
 // @f4 0x1419c8860
-namespace f4m_1419c8860 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpRackAndPinionConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8860
 void hkpRackAndPinionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1396,7 +1225,6 @@ void hkpRackAndPinionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8860
 
 // @f4 0x1419c8870
 namespace f4m_1419c8870 {
@@ -1424,20 +1252,6 @@ void FUN_1419c8870(const hkpRagdollMotorConstraintAtom* object, hkpConstraintInf
 }   // namespace f4m_1419c8870
 
 // @f4 0x1419c8880
-namespace f4m_1419c8880 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpStiffSpringConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8880
 void hkpStiffSpringConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1445,23 +1259,8 @@ void hkpStiffSpringConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOu
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8880
 
 // @f4 0x1419c8890
-namespace f4m_1419c8890 {
-struct hkpConstraintInfo
-{
-    char pad00[0x4];
-    int m_sizeOfSchemas;   // 0x4
-    int m_numSolverResults;   // 0x8
-    int m_numSolverElemTemps;   // 0xC
-};
-
-struct hkpTwistLimitConstraintAtom
-{
-    void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
-};
-
 // src: PC_PDB_2019 0x1419c8890
 void hkpTwistLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
@@ -1469,7 +1268,6 @@ void hkpTwistLimitConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut
     infoOut.m_numSolverResults++;
     infoOut.m_numSolverElemTemps++;
 }
-}   // namespace f4m_1419c8890
 
 // @f4 0x1419c88a0
 namespace f4m_1419c88a0 {
@@ -1846,18 +1644,11 @@ struct hkpConstraintAtom * hkpWheelFrictionConstraintAtom::next() const
 }   // namespace f4m_1419c8a30
 
 // @f4 0x1419c8a40
-namespace f4m_1419c8a40 {
-struct hkpBallSocketConstraintAtom
-{
-    int numSolverResults() const;
-};
-
 // src: PC_PDB_2019 0x1419c8a40
 int hkpBallSocketConstraintAtom::numSolverResults() const
 {
     return 3;
 }
-}   // namespace f4m_1419c8a40
 
 // @f4 0x1419c8a50
 namespace f4m_1419c8a50 {

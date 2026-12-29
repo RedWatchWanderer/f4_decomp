@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "Calendar.h"
 
 // @f4 0x140df4000
 namespace f4m_140df4000 {
@@ -62,19 +63,11 @@ void FUN_140df4090(float* v){float reciprocal=ReciprocalLength(v[0]*v[0]+v[1]*v[
 }   // namespace f4m_140df4090
 
 // @f4 0x140df4140
-namespace f4m_140df4140 {
-class Calendar
-{
-public:
-    static unsigned int UnpackDay(unsigned int auiPackedDate);
-};
-
 // src: PC_PDB_2019 0x140df4140
 unsigned int Calendar::UnpackDay(unsigned int auiPackedDate)
 {
     return auiPackedDate & 0x1ff;
 }
-}   // namespace f4m_140df4140
 
 // @f4 0x140df4150
 namespace f4m_140df4150 {

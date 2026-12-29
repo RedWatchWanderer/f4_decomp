@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSBoneLODExtraData.h"
+#include "BSMasterParticleSystem.h"
+#include "BSSegmentDataStorage.h"
 
 // @f4 0x141cf9070
 namespace f4m_141cf9070 {
@@ -85,15 +88,6 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 }   // namespace f4m_141cf90d0
 
 // @f4 0x141cf9230
-namespace f4m_141cf9230 {
-class NiObject;
-
-class BSBoneLODExtraData
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSBoneLODExtraData {
 // src: PC_PDB_2019 0x141cf9230
 NiObject* Create()
@@ -101,7 +95,6 @@ NiObject* Create()
     return BSBoneLODExtraData::CreateObject();
 }
 }
-}   // namespace f4m_141cf9230
 
 // @f4 0x141cf9240
 namespace f4m_141cf9240 {
@@ -717,20 +710,11 @@ void Array::FUN_141cf9910(uint32_t count)
 }   // namespace f4m_141cf9910
 
 // @f4 0x141cf9950
-namespace f4m_141cf9950 {
-class BSBoneLODExtraData
-{
-public:
-    virtual ~BSBoneLODExtraData();
-    virtual bool KeepForExport() const;   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141cf9950
 bool BSBoneLODExtraData::KeepForExport() const
 {
     return true;
 }
-}   // namespace f4m_141cf9950
 
 // @f4 0x141cf9960
 namespace f4m_141cf9960 {
@@ -933,20 +917,10 @@ BSSegmentDataStorage* FUN_141cf9be0(BSSegmentDataStorage* self)
 }   // namespace f4m_141cf9be0
 
 // @f4 0x141cf9bf0
-namespace f4m_141cf9bf0 {
-class NiCloningProcess;
-
-class BSSegmentDataStorage
-{
-public:
-    void CopyMembers(BSSegmentDataStorage*, NiCloningProcess&);
-};
-
 // src: PC_PDB_2019 0x141cf9bf0
 void BSSegmentDataStorage::CopyMembers(BSSegmentDataStorage*, NiCloningProcess&)
 {
 }
-}   // namespace f4m_141cf9bf0
 
 // @f4 0x141cf9c00
 namespace f4m_141cf9c00 {
@@ -1318,19 +1292,9 @@ struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void
 }   // namespace f4m_141cf9f20
 
 // @f4 0x141cf9fd0
-namespace f4m_141cf9fd0 {
-class NiObject;
-
-class BSMasterParticleSystem
-{
-public:
-    virtual ~BSMasterParticleSystem();
-    virtual bool IsEqual(NiObject*);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141cf9fd0
 bool BSMasterParticleSystem::IsEqual(NiObject*)
 {
     return false;
 }
-}   // namespace f4m_141cf9fd0
+

@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "RealArrayView.h"
+#include "VecArrayImplementation.h"
 
 // @f4 0x1417d7020
 namespace f4m_1417d7020 {
@@ -52,102 +54,46 @@ void FUN_1417d7020(Object* apArg1)
 }   // namespace f4m_1417d7020
 
 // @f4 0x1417d7030
-namespace f4m_1417d7030 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(signed char const*, int n);   // slot 36 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7030
 void VecArrayImplementation::setAll(signed char const*, int n)
 {
 }
-}   // namespace f4m_1417d7030
 
 // @f4 0x1417d7040
-namespace f4m_1417d7040 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const char*, int n);   // slot 37 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7040
 void VecArrayImplementation::setAll(const char*, int n)
 {
 }
-}   // namespace f4m_1417d7040
 
 // @f4 0x1417d7050
-namespace f4m_1417d7050 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const unsigned char*, int n);   // slot 35 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7050
 void VecArrayImplementation::setAll(const unsigned char*, int n)
 {
 }
-}   // namespace f4m_1417d7050
 
 // @f4 0x1417d7060
-namespace f4m_1417d7060 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const short*, int n);   // slot 34 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7060
 void VecArrayImplementation::setAll(const short*, int n)
 {
 }
-}   // namespace f4m_1417d7060
 
 // @f4 0x1417d7070
-namespace f4m_1417d7070 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const unsigned short*, int n);   // slot 33 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7070
 void VecArrayImplementation::setAll(const unsigned short*, int n)
 {
 }
-}   // namespace f4m_1417d7070
 
 // @f4 0x1417d7080
-namespace f4m_1417d7080 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const int*, int n);   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7080
 void VecArrayImplementation::setAll(const int*, int n)
 {
 }
-}   // namespace f4m_1417d7080
 
 // @f4 0x1417d7090
-namespace f4m_1417d7090 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const unsigned int*, int n);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7090
 void VecArrayImplementation::setAll(const unsigned int*, int n)
 {
 }
-}   // namespace f4m_1417d7090
 
 // @f4 0x1417d70a0
 namespace f4m_1417d70a0 {
@@ -215,64 +161,28 @@ void VecArrayImplementation::setAll(const float* data, int size)
 }   // namespace f4m_1417d70a0
 
 // @f4 0x1417d7150
-namespace f4m_1417d7150 {
-class hkBool;
-
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const hkBool*, int n);   // slot 38 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7150
 void VecArrayImplementation::setAll(const hkBool*, int n)
 {
 }
-}   // namespace f4m_1417d7150
 
 // @f4 0x1417d7160
-namespace f4m_1417d7160 {
-class hkHalf;
-
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const hkHalf*, int n);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7160
 void VecArrayImplementation::setAll(const hkHalf*, int n)
 {
 }
-}   // namespace f4m_1417d7160
 
 // @f4 0x1417d7170
-namespace f4m_1417d7170 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const __int64*, int n);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7170
 void VecArrayImplementation::setAll(const __int64*, int n)
 {
 }
-}   // namespace f4m_1417d7170
 
 // @f4 0x1417d7180
-namespace f4m_1417d7180 {
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual void setAll(const unsigned __int64*, int n);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7180
 void VecArrayImplementation::setAll(const unsigned __int64*, int n)
 {
 }
-}   // namespace f4m_1417d7180
 
 // @f4 0x1417d7190
 namespace f4m_1417d7190 {
@@ -1949,18 +1859,10 @@ void* FUN_1417d7d70(const View_1417d7d70* view, int index)
 }   // namespace f4m_1417d7d70
 
 // @f4 0x1417d7d90
-namespace f4m_1417d7d90 {
-struct RealArrayView
-{
-    virtual ~RealArrayView();
-    virtual void setSize(int);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1417d7d90
 void RealArrayView::setSize(int)
 {
 }
-}   // namespace f4m_1417d7d90
 
 // @f4 0x1417d7da0
 namespace f4m_1417d7da0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSCollisionLayer.h"
 
 // @f4 0x1402fb090
 namespace f4m_1402fb090 {
@@ -1081,23 +1082,11 @@ TESAmmo* Projectile::QAmmoSource() const
 }   // namespace f4m_1402fbbe0
 
 // @f4 0x1402fbbf0
-namespace f4m_1402fbbf0 {
-class BGSCollisionLayer
-{
-public:
-    virtual ~BGSCollisionLayer();
-    unsigned int QCollisionIdx() const;
-
-    char pad08[0x30];
-    unsigned int uiCollisionIdx;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1402fbbf0
 unsigned int BGSCollisionLayer::QCollisionIdx() const
 {
     return uiCollisionIdx;
 }
-}   // namespace f4m_1402fbbf0
 
 // @f4 0x1402fbc00
 namespace f4m_1402fbc00 {

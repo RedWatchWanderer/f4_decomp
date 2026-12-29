@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSScript_Internal_ScriptFunction.h"
 
 // @f4 0x1427ac010
 namespace f4m_1427ac010 {
@@ -1003,19 +1004,8 @@ bool GetIsNative(const ScriptFunction*)
 }   // namespace f4m_1427acb40
 
 // @f4 0x1427acb50
-namespace f4m_1427acb50 {
 namespace BSScript {
 namespace Internal {
-class ScriptFunction
-{
-public:
-    virtual ~ScriptFunction();
-    virtual bool GetIsStatic() const;   // slot 9 in the game
-
-    char pad08[0x52];
-    bool bStatic;   // 0x5A
-};
-
 // src: PC_PDB_2019 0x1427acb50
 bool ScriptFunction::GetIsStatic() const
 {
@@ -1023,7 +1013,6 @@ bool ScriptFunction::GetIsStatic() const
 }
 }
 }
-}   // namespace f4m_1427acb50
 
 // @f4 0x1427acb60
 namespace f4m_1427acb60 {
@@ -1066,19 +1055,8 @@ unsigned short FUN_1427acb70(C* self)
 }   // namespace f4m_1427acb70
 
 // @f4 0x1427acb80
-namespace f4m_1427acb80 {
 namespace BSScript {
 namespace Internal {
-class ScriptFunction
-{
-public:
-    virtual ~ScriptFunction();
-    virtual unsigned int GetUserFlags() const;   // slot 12 in the game
-
-    char pad08[0x38];
-    unsigned int uiUserFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1427acb80
 unsigned int ScriptFunction::GetUserFlags() const
 {
@@ -1086,7 +1064,6 @@ unsigned int ScriptFunction::GetUserFlags() const
 }
 }
 }
-}   // namespace f4m_1427acb80
 
 // @f4 0x1427acb90
 namespace f4m_1427acb90 {

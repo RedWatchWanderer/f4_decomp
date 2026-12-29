@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiLightRadiusController.h"
+#include "NiLookAtController.h"
 
 // @f4 0x141c3d0c0
 namespace f4m_141c3d0c0 {
@@ -47,15 +49,6 @@ void FUN_141c3d110(const Object_141c3d110* object, unsigned int* result)
 }   // namespace f4m_141c3d110
 
 // @f4 0x141c3d130
-namespace f4m_141c3d130 {
-class NiObject;
-
-class NiLightRadiusController
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiLightRadiusController {
 // src: PC_PDB_2019 0x141c3d130
 NiObject* Create()
@@ -63,7 +56,6 @@ NiObject* Create()
     return NiLightRadiusController::CreateObject();
 }
 }
-}   // namespace f4m_141c3d130
 
 // @f4 0x141c3d140
 namespace f4m_141c3d140 {
@@ -820,15 +812,6 @@ void FUN_141c3dc20(NiLookAtController* self, NiCloningProcess* cloning)
 }   // namespace f4m_141c3dc20
 
 // @f4 0x141c3dd30
-namespace f4m_141c3dd30 {
-class NiObject;
-
-class NiLookAtController
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiLookAtController {
 // src: PC_PDB_2019 0x141c3dd30
 NiObject* Create()
@@ -836,7 +819,6 @@ NiObject* Create()
     return NiLookAtController::CreateObject();
 }
 }
-}   // namespace f4m_141c3dd30
 
 // @f4 0x141c3dd40
 namespace f4m_141c3dd40 {
@@ -999,20 +981,11 @@ const NiRTTI* NiLookAtController::GetRTTI() const
 }   // namespace f4m_141c3deb0
 
 // @f4 0x141c3dec0
-namespace f4m_141c3dec0 {
-class NiLookAtController
-{
-public:
-    virtual ~NiLookAtController();
-    virtual bool IsTransformController() const;   // slot 44 in the game
-};
-
 // src: PC_PDB_2019 0x141c3dec0
 bool NiLookAtController::IsTransformController() const
 {
     return true;
 }
-}   // namespace f4m_141c3dec0
 
 // @f4 0x141c3ded0
 namespace f4m_141c3ded0 {

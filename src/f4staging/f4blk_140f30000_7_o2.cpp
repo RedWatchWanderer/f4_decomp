@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "MovementHandlerAgentDirectControl.h"
 
 // @f4 0x140f37170
 namespace f4m_140f37170 {
@@ -875,47 +876,19 @@ MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl()
 }   // namespace f4m_140f37bd0
 
 // @f4 0x140f37d00
-namespace f4m_140f37d00 {
-class IMovementControllerRegisterInterface;
-
-class MovementHandlerAgentDirectControl
-{
-public:
-    virtual ~MovementHandlerAgentDirectControl();
-    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
-
-    char pad08[0x40];
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x48
-};
-
 // src: PC_PDB_2019 0x140f37d00
 void MovementHandlerAgentDirectControl::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
 {
     pRegisterInterface = &arRegisterInterface;
 }
-}   // namespace f4m_140f37d00
 
 // @f4 0x140f37d10
-namespace f4m_140f37d10 {
-class IMovementControllerRegisterInterface;
-
-class MovementHandlerAgentDirectControl
-{
-public:
-    virtual ~MovementHandlerAgentDirectControl();
-    virtual void UnregisterWithController();   // slot 10 in the game
-
-    char pad08[0x40];
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x48
-};
-
 // src: PC_PDB_2019 0x140f37d10
 void MovementHandlerAgentDirectControl::UnregisterWithController()
 {
     if (pRegisterInterface)
         pRegisterInterface = NULL;
 }
-}   // namespace f4m_140f37d10
 
 // @f4 0x140f37d30
 namespace f4m_140f37d30 {
@@ -1012,32 +985,16 @@ void* FUN_140f37de0()
 }   // namespace f4m_140f37de0
 
 // @f4 0x140f37e40
-namespace f4m_140f37e40 {
-class MovementHandlerAgentDirectControl
-{
-public:
-    virtual ~MovementHandlerAgentDirectControl();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140f37e40
 unsigned char MovementHandlerAgentDirectControl::GetAgentSaveType() const
 {
     return 0x84;
 }
-}   // namespace f4m_140f37e40
 
 // @f4 0x140f37e50
-namespace f4m_140f37e50 {
-class MovementHandlerAgentDirectControl
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x140f37e50
 unsigned char MovementHandlerAgentDirectControl::QClassAgentSaveType()
 {
     return 0x84;
 }
-}   // namespace f4m_140f37e50
+

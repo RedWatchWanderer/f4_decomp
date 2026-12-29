@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSIMusicTrack.h"
 
 // @f4 0x1404ba100
 namespace f4m_1404ba100 {
@@ -418,21 +419,11 @@ void* FUN_1404ba640(PolymorphicObject* object, uint32_t flags)
 }   // namespace f4m_1404ba640
 
 // @f4 0x1404ba690
-namespace f4m_1404ba690 {
-class BSIMusicTrack
-{
-public:
-    virtual ~BSIMusicTrack();
-protected:
-    virtual bool TestCanPlay() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1404ba690
 bool BSIMusicTrack::TestCanPlay() const
 {
     return true;
 }
-}   // namespace f4m_1404ba690
 
 // @f4 0x1404ba6a0
 namespace f4m_1404ba6a0 {

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BGSSaveLoadFileEntry.h"
 
 // @f4 0x140cfa1a0
 namespace f4m_140cfa1a0 {
@@ -386,19 +387,6 @@ void* Object::FUN_140cfa5f0()
 }   // namespace f4m_140cfa5f0
 
 // @f4 0x140cfa620
-namespace f4m_140cfa620 {
-class BGSSaveLoadFileEntry
-{
-public:
-    unsigned int GetSaveGameNumber();
-protected:
-    void LoadData();
-
-public:
-    char pad00[0x34];
-    unsigned int uiSaveGameNumber;   // 0x34
-};
-
 // src: PC_PDB_2019 0x140cfa620
 unsigned int BGSSaveLoadFileEntry::GetSaveGameNumber()
 {
@@ -406,7 +394,6 @@ unsigned int BGSSaveLoadFileEntry::GetSaveGameNumber()
         LoadData();
     return uiSaveGameNumber;
 }
-}   // namespace f4m_140cfa620
 
 // @f4 0x140cfa650
 namespace f4m_140cfa650 {

@@ -1,171 +1,59 @@
 // src/f4staging/f4blk_140720000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "PACK_SCHED_DATA.h"
+#include "PackageSchedule.h"
+#include "PackageTarget.h"
 
 
 // @f4 0x140729020
-namespace f4m_140729020 {
-struct PACK_SCHED_DATA
-{
-    char pad00[0x4];
-    char cMin;   // 0x4
-};
-
-class PackageSchedule
-{
-public:
-    char QStartMins();
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140729020
 char PackageSchedule::QStartMins()
 {
     return PSData.cMin;
 }
-}   // namespace f4m_140729020
 
 // @f4 0x140729030
-namespace f4m_140729030 {
-struct PACK_SCHED_DATA
-{
-    char pad00[0x8];
-    int iDuration;   // 0x8
-};
-
-class PackageSchedule
-{
-public:
-    void SetDuration(int aiDur);
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140729030
 void PackageSchedule::SetDuration(int aiDur)
 {
     PSData.iDuration = aiDur;
 }
-}   // namespace f4m_140729030
 
 // @f4 0x140729040
-namespace f4m_140729040 {
-struct PACK_SCHED_DATA
-{
-    char pad00[0x2];
-    char cDate;   // 0x2
-};
-
-class PackageSchedule
-{
-public:
-    void SetStartDate(char acDate);
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140729040
 void PackageSchedule::SetStartDate(char acDate)
 {
     PSData.cDate = acDate;
 }
-}   // namespace f4m_140729040
 
 // @f4 0x140729050
-namespace f4m_140729050 {
-enum PSDAYOFWEEK : int;
-
-struct PACK_SCHED_DATA
-{
-    char pad00[0x1];
-    char eDayOfWeek;   // 0x1
-};
-
-class PackageSchedule
-{
-public:
-    void SetStartDayOfWeek(PSDAYOFWEEK aeWeekday);
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140729050
 void PackageSchedule::SetStartDayOfWeek(PSDAYOFWEEK aeWeekday)
 {
     PSData.eDayOfWeek = aeWeekday;
 }
-}   // namespace f4m_140729050
 
 // @f4 0x140729060
-namespace f4m_140729060 {
-struct PACK_SCHED_DATA
-{
-    char pad00[0x3];
-    char cHour;   // 0x3
-};
-
-class PackageSchedule
-{
-public:
-    void SetStartHour(char acHour);
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140729060
 void PackageSchedule::SetStartHour(char acHour)
 {
     PSData.cHour = acHour;
 }
-}   // namespace f4m_140729060
 
 // @f4 0x140729070
-namespace f4m_140729070 {
-struct PACK_SCHED_DATA
-{
-    char pad00[0x4];
-    char cMin;   // 0x4
-};
-
-class PackageSchedule
-{
-public:
-    void SetStartMins(char acMin);
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140729070
 void PackageSchedule::SetStartMins(char acMin)
 {
     PSData.cMin = acMin;
 }
-}   // namespace f4m_140729070
 
 // @f4 0x140729080
-namespace f4m_140729080 {
-enum PSMONTH : int;
-
-struct PACK_SCHED_DATA
-{
-    char eMonth;   // 0x0
-};
-
-class PackageSchedule
-{
-public:
-    void SetStartMonth(PSMONTH aeMonth);
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140729080
 void PackageSchedule::SetStartMonth(PSMONTH aeMonth)
 {
     PSData.eMonth = aeMonth;
 }
-}   // namespace f4m_140729080
 
 // @f4 0x140729090
 namespace f4m_140729090 {
@@ -702,22 +590,11 @@ int32_t FUN_1407295b0_Value::FUN_1407295b0() const
 }   // namespace f4m_1407295b0
 
 // @f4 0x1407295d0
-namespace f4m_1407295d0 {
-class PackageTarget
-{
-public:
-    int GetTargValue() const;
-
-    char pad00[0x10];
-    int iValue;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1407295d0
 int PackageTarget::GetTargValue() const
 {
     return iValue;
 }
-}   // namespace f4m_1407295d0
 
 // @f4 0x1407295e0
 namespace f4m_1407295e0 {
@@ -957,22 +834,11 @@ void TaggedValue_140729770::FUN_140729770(int a_value)
 }   // namespace f4m_140729770
 
 // @f4 0x140729780
-namespace f4m_140729780 {
-class PackageTarget
-{
-public:
-    void SetTargValue(int aiValue);
-
-    char pad00[0x10];
-    int iValue;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140729780
 void PackageTarget::SetTargValue(int aiValue)
 {
     iValue = aiValue;
 }
-}   // namespace f4m_140729780
 
 // @f4 0x140729790
 namespace f4m_140729790 {

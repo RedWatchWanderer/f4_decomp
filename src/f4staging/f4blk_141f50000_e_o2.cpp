@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <stddef.h>
+#include "hkMemoryMeshVertexBuffer.h"
 
 // @f4 0x141f5e0b0
 namespace f4m_141f5e0b0 {
@@ -492,23 +493,11 @@ hkObj* target_141f5e580(hkObj* self, uint32_t flags) {
 }   // namespace f4m_141f5e580
 
 // @f4 0x141f5e610
-namespace f4m_141f5e610 {
-class hkMemoryMeshVertexBuffer
-{
-public:
-    virtual ~hkMemoryMeshVertexBuffer();
-    virtual int getNumVertices();   // slot 7 in the game
-
-    char pad08[0x1a8];
-    int m_numVertices;   // 0x1B0
-};
-
 // src: PC_PDB_2019 0x141f5e610
 int hkMemoryMeshVertexBuffer::getNumVertices()
 {
     return m_numVertices;
 }
-}   // namespace f4m_141f5e610
 
 // @f4 0x141f5e620
 namespace f4m_141f5e620 {

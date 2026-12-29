@@ -5,6 +5,9 @@
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "ActionInput.h"
+#include "ActionOutput.h"
+#include "BGSActionData.h"
 
 // @f4 0x140014020
 namespace f4m_140014020 {
@@ -412,20 +415,11 @@ void FUN_140014650()
 }   // namespace f4m_140014650
 
 // @f4 0x140014660
-namespace f4m_140014660 {
-class BGSActionData
-{
-public:
-    virtual ~BGSActionData();
-    virtual bool DoIt();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140014660
 bool BGSActionData::DoIt()
 {
     return false;
 }
-}   // namespace f4m_140014660
 
 // @f4 0x140014670
 namespace f4m_140014670 {
@@ -441,40 +435,18 @@ int BGSActionData::FUN_140014670() {
 }   // namespace f4m_140014670
 
 // @f4 0x140014680
-namespace f4m_140014680 {
-class ActorState;
-
-class ActionInput
-{
-public:
-    virtual ~ActionInput();
-    virtual ActorState* GetActorState() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140014680
 ActorState* ActionInput::GetActorState() const
 {
     return NULL;
 }
-}   // namespace f4m_140014680
 
 // @f4 0x140014690
-namespace f4m_140014690 {
-class BGSAnimationSequencer;
-
-class ActionInput
-{
-public:
-    virtual ~ActionInput();
-    virtual BGSAnimationSequencer* GetAnimationSequencer() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140014690
 BGSAnimationSequencer* ActionInput::GetAnimationSequencer() const
 {
     return NULL;
 }
-}   // namespace f4m_140014690
 
 // @f4 0x1400146a0
 namespace f4m_1400146a0 {
@@ -972,46 +944,19 @@ unsigned int RandomUnsignedInt(unsigned int aiMax)
 }   // namespace f4m_140014940
 
 // @f4 0x140014950
-namespace f4m_140014950 {
-class ActionOutput
-{
-public:
-    void SetResult(int aiInt);
-
-    char pad00[0x10];
-    int iResult;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140014950
 void ActionOutput::SetResult(int aiInt)
 {
     iResult = aiInt;
 }
-}   // namespace f4m_140014950
 
 // @f4 0x140014960
-namespace f4m_140014960 {
-class TESIdleForm;
-
-class ActionOutput
-{
-protected:
-    void SetSequence(TESIdleForm* apSeq, unsigned int auiIndex);
-
-public:
-    char pad00[0x18];
-    TESIdleForm* pSequence;   // 0x18
-    char pad20[0x8];
-    unsigned int uiSequenceIndex;   // 0x28
-};
-
 // src: PC_PDB_2019 0x140014960
 void ActionOutput::SetSequence(TESIdleForm* apSeq, unsigned int auiIndex)
 {
     pSequence = apSeq;
     uiSequenceIndex = auiIndex;
 }
-}   // namespace f4m_140014960
 
 // @f4 0x140014970
 namespace f4m_140014970 {

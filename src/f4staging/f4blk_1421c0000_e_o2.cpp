@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
+#include "Scaleform_Render_UserDataState.h"
 
 // @f4 0x1421ce100
 namespace f4m_1421ce100 {
@@ -185,17 +186,8 @@ StateType ViewMatrix3DState::GetType_Static() { return ViewMatrix3D; }
 }   // namespace f4m_1421ce1c0
 
 // @f4 0x1421ce1d0
-namespace f4m_1421ce1d0 {
 namespace Scaleform {
 namespace Render {
-enum StateType : int;
-
-class UserDataState
-{
-public:
-    static StateType GetType_Static();
-};
-
 // src: PC_PDB_2019 0x1421ce1d0
 StateType UserDataState::GetType_Static()
 {
@@ -203,7 +195,6 @@ StateType UserDataState::GetType_Static()
 }
 }
 }
-}   // namespace f4m_1421ce1d0
 
 // @f4 0x1421ce1e0
 namespace f4m_1421ce1e0 {

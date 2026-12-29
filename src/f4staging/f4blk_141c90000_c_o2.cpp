@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSMaterialDB_DBTraits.h"
+#include "ITextureDB.h"
+#include "NiTexture.h"
 
 // @f4 0x141c9c020
 namespace f4m_141c9c020 {
@@ -401,43 +404,22 @@ void FUN_141c9c890(void*, void* value)
 }   // namespace f4m_141c9c890
 
 // @f4 0x141c9c8a0
-namespace f4m_141c9c8a0 {
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-    void SetWantState(unsigned int auiState);
-
-    char pad08[0x10];
-    unsigned int uiFlags;   // 0x18
-};
-
 // src: PC_PDB_2019 0x141c9c8a0
 void NiTexture::SetWantState(unsigned int auiState)
 {
     uiFlags = uiFlags & 0xfffffff8;
     uiFlags = uiFlags | ((unsigned int)auiState & 7);
 }
-}   // namespace f4m_141c9c8a0
 
 // @f4 0x141c9c8b0
-namespace f4m_141c9c8b0 {
 class ITextureDB;
-
 extern ITextureDB* DAT_145c0a220;   // ITextureDB::pHandler
-
-class ITextureDB
-{
-public:
-    static void Uninstall(ITextureDB* apHandler);
-};
 
 // src: PC_PDB_2019 0x141c9c8b0
 void ITextureDB::Uninstall(ITextureDB* apHandler)
 {
     DAT_145c0a220 = NULL;
 }
-}   // namespace f4m_141c9c8b0
 
 // @f4 0x141c9c8c0
 namespace f4m_141c9c8c0 {
@@ -519,26 +501,13 @@ void FUN_141c9cb60(void** self) {
 }   // namespace f4m_141c9cb60
 
 // @f4 0x141c9cbe0
-namespace f4m_141c9cbe0 {
-class BSShaderData;
-
-namespace BSResource {
-struct ID;
-}
-
 namespace BSMaterialDB {
-struct DBTraits
-{
-    static bool IsReleasable(const BSResource::ID&, BSShaderData* const&);
-};
-
 // src: PC_PDB_2019 0x141c9cbe0
 bool DBTraits::IsReleasable(const BSResource::ID&, BSShaderData* const&)
 {
     return true;
 }
 }
-}   // namespace f4m_141c9cbe0
 
 // @f4 0x141c9cca0
 namespace f4m_141c9cca0 {

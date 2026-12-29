@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b10000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSThread.h"
 
 
 // @f4 0x141b15020
@@ -764,18 +765,10 @@ void FUN_141b15b70(void* unused, unsigned long exitCode)
 }   // namespace f4m_141b15b70
 
 // @f4 0x141b15b90
-namespace f4m_141b15b90 {
-class BSThread
-{
-public:
-    void SetThreadProcessor(unsigned int);
-};
-
 // src: PC_PDB_2019 0x141b15b90
 void BSThread::SetThreadProcessor(unsigned int)
 {
 }
-}   // namespace f4m_141b15b90
 
 // @f4 0x141b15ba0
 namespace f4m_141b15ba0 {
@@ -798,18 +791,10 @@ void FUN_141b15ba0(const Thread_141b15ba0* thread, int priority)
 }   // namespace f4m_141b15ba0
 
 // @f4 0x141b15bc0
-namespace f4m_141b15bc0 {
-class BSThread
-{
-public:
-    void SetName(const char* apName);
-};
-
 // src: PC_PDB_2019 0x141b15bc0
 void BSThread::SetName(const char* apName)
 {
 }
-}   // namespace f4m_141b15bc0
 
 // @f4 0x141b15bd0
 namespace f4m_141b15bd0 {

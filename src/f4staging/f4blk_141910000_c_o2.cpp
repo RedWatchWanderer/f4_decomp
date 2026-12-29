@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hknpHBPUpdateTreeTask.h"
 
 // @f4 0x14191c170
 namespace f4m_14191c170 {
@@ -782,29 +783,11 @@ void FUN_14191cad0(void* apArg1, void* apArg2)
 }   // namespace f4m_14191cad0
 
 // @f4 0x14191cae0
-namespace f4m_14191cae0 {
-class hkStringBuf
-{
-public:
-    void printf(const char*, ...);
-};
-
-class hknpHBPUpdateTreeTask
-{
-public:
-    virtual ~hknpHBPUpdateTreeTask();
-    virtual void getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const;   // slot 6 in the game
-
-    char pad08[0x10];
-    const int m_treeIndex;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14191cae0
 void hknpHBPUpdateTreeTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
 {
     nameOut.printf("Broad phase: Update layer %i", m_treeIndex);
 }
-}   // namespace f4m_14191cae0
 
 // @f4 0x14191cb00
 namespace f4m_14191cb00 {

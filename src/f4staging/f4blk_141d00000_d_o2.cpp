@@ -4,34 +4,19 @@
 #include <intrin.h>
 #include <new>
 #include <d3d11.h>
+#include "BSGraphics_Buffer.h"
+#include "BSGraphics_LineShape.h"
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_TriShape.h"
 
 // @f4 0x141d0d0f0
-namespace f4m_141d0d0f0 {
 namespace BSGraphics {
-class TriShape
-{
-public:
-    char pad00[0x18];
-    unsigned int uiRefCount;   // 0x18
-};
-
-class LineShape : public TriShape
-{
-};
-
-class Renderer
-{
-public:
-    void IncRef(LineShape* apLineShape);
-};
-
 // src: PC_PDB_2019 0x141d0d0f0
 void Renderer::IncRef(LineShape* apLineShape)
 {
     _InterlockedIncrement(&apLineShape->uiRefCount);
 }
 }
-}   // namespace f4m_141d0d0f0
 
 // @f4 0x141d0d100
 namespace f4m_141d0d100 {
@@ -90,25 +75,14 @@ void FUN_141d0d100(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_141d0d100
 
 // @f4 0x141d0d170
-namespace f4m_141d0d170 {
-class NiStream;
-
 namespace BSGraphics {
-class DynamicLineShape;
-
-class Renderer
-{
-public:
-    DynamicLineShape* CreateDynamicLineShape(NiStream& kStream, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiIndexCount);
-};
-
 // src: PC_PDB_2019 0x141d0d170
-DynamicLineShape* Renderer::CreateDynamicLineShape(NiStream& kStream, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiIndexCount)
+DynamicLineShape* Renderer::CreateDynamicLineShape(
+    NiStream& kStream, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiIndexCount)
 {
     return NULL;
 }
 }
-}   // namespace f4m_141d0d170
 
 // @f4 0x141d0d180
 namespace f4m_141d0d180 {
@@ -1157,28 +1131,13 @@ void FUN_141d0dec0(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_141d0dec0
 
 // @f4 0x141d0df60
-namespace f4m_141d0df60 {
 namespace BSGraphics {
-class Buffer
-{
-public:
-    char pad00[0x4c];
-    bool InvalidCpuData;   // 0x4C
-};
-
-class Renderer
-{
-public:
-    void InvalidateBuffer(Buffer& aBuffer);
-};
-
 // src: PC_PDB_2019 0x141d0df60
 void Renderer::InvalidateBuffer(Buffer& aBuffer)
 {
     aBuffer.InvalidCpuData = true;
 }
 }
-}   // namespace f4m_141d0df60
 
 // @f4 0x141d0df70
 namespace f4m_141d0df70 {

@@ -7,6 +7,9 @@
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPSysAirFieldInheritVelocityCtlr.h"
+#include "NiPSysAirFieldModifier.h"
+#include "NiPSysFieldModifier.h"
 
 // @f4 0x141c68020
 namespace f4m_141c68020 {
@@ -287,15 +290,6 @@ void NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue(float fValue)
 }   // namespace f4m_141c68130
 
 // @f4 0x141c68160
-namespace f4m_141c68160 {
-class NiObject;
-
-class NiPSysAirFieldInheritVelocityCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysAirFieldInheritVelocityCtlr {
 // src: PC_PDB_2019 0x141c68160
 NiObject* Create()
@@ -303,7 +297,6 @@ NiObject* Create()
     return NiPSysAirFieldInheritVelocityCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c68160
 
 // @f4 0x141c68170
 namespace f4m_141c68170 {
@@ -542,52 +535,18 @@ void FUN_141c68340(NiPSysAirFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c68340
 
 // @f4 0x141c68470
-namespace f4m_141c68470 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysAirFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c68470
 void NiPSysAirFieldModifier::LinkObject(NiStream& kStream)
 {
     NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c68470
 
 // @f4 0x141c68480
-namespace f4m_141c68480 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysAirFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c68480
 bool NiPSysAirFieldModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c68480
 
 // @f4 0x141c68490
 namespace f4m_141c68490 {

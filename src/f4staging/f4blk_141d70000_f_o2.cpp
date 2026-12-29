@@ -7,22 +7,14 @@
 #include <xmmintrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "bhkNPCollisionObject.h"
 
 // @f4 0x141d7f260
-namespace f4m_141d7f260 {
-class bhkNPCollisionObject
-{
-public:
-    virtual ~bhkNPCollisionObject();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();   // slot 25 in the game
-};
-
 // src: PC_PDB_2019 0x141d7f260
 bhkNPCollisionObject* bhkNPCollisionObject::IsbhkNPCollisionObject()
 {
     return this;
 }
-}   // namespace f4m_141d7f260
 
 // @f4 0x141d7f270
 namespace f4m_141d7f270 {
@@ -205,46 +197,22 @@ void Object_141d7f3a0::FUN_141d7f3a0(void* arg)
 }   // namespace f4m_141d7f3a0
 
 // @f4 0x141d7f490
-namespace f4m_141d7f490 {
-class bhkNPCollisionObject
-{
-public:
-    void hktoNiTransform();
-};
-
 // src: PC_PDB_2019 0x141d7f490
 void bhkNPCollisionObject::hktoNiTransform()
 {
 }
-}   // namespace f4m_141d7f490
 
 // @f4 0x141d7f4a0
-namespace f4m_141d7f4a0 {
-class bhkNPCollisionObject
-{
-public:
-    void NitohkTransform();
-};
-
 // src: PC_PDB_2019 0x141d7f4a0
 void bhkNPCollisionObject::NitohkTransform()
 {
 }
-}   // namespace f4m_141d7f4a0
 
 // @f4 0x141d7f4b0
-namespace f4m_141d7f4b0 {
-class bhkNPCollisionObject
-{
-public:
-    void ClearVelocities();
-};
-
 // src: PC_PDB_2019 0x141d7f4b0
 void bhkNPCollisionObject::ClearVelocities()
 {
 }
-}   // namespace f4m_141d7f4b0
 
 // @f4 0x141d7f4c0
 namespace f4m_141d7f4c0 {

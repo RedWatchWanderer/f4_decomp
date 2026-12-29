@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESProduceForm.h"
 
 // @f4 0x140314030
 namespace f4m_140314030 {
@@ -128,24 +129,11 @@ extern "C" OBJECT_TYPE FUN_140314120(const IFormFactory*)
 }   // namespace f4m_140314120
 
 // @f4 0x140314130
-namespace f4m_140314130 {
-class BGSSoundDescriptorForm;
-
-class TESProduceForm
-{
-public:
-    virtual ~TESProduceForm();
-    void SetHarvestSound(BGSSoundDescriptorForm* apSound);
-
-    BGSSoundDescriptorForm* pHarvestSound;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140314130
 void TESProduceForm::SetHarvestSound(BGSSoundDescriptorForm* apSound)
 {
     pHarvestSound = apSound;
 }
-}   // namespace f4m_140314130
 
 // @f4 0x140314140
 namespace f4m_140314140 {

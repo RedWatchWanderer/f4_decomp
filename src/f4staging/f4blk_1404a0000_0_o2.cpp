@@ -6,6 +6,8 @@
 #include "BSSimpleList.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "BGSCameraPath.h"
+#include "PATH_DATA.h"
 
 // @f4 0x1404a0100
 namespace f4m_1404a0100 {
@@ -222,52 +224,18 @@ void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
 }   // namespace f4m_1404a0380
 
 // @f4 0x1404a03a0
-namespace f4m_1404a03a0 {
-struct PATH_DATA
-{
-    unsigned char cFlags;   // 0x0
-};
-
-class BGSCameraPath
-{
-public:
-    virtual ~BGSCameraPath();
-    bool GetZoomDefault();
-
-    char pad08[0x30];
-    PATH_DATA data;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1404a03a0
 bool BGSCameraPath::GetZoomDefault()
 {
     return !(data.cFlags & 1) && !(data.cFlags & 2);
 }
-}   // namespace f4m_1404a03a0
 
 // @f4 0x1404a03c0
-namespace f4m_1404a03c0 {
-struct PATH_DATA
-{
-    unsigned char cFlags;   // 0x0
-};
-
-class BGSCameraPath
-{
-public:
-    virtual ~BGSCameraPath();
-    void SetZoomDefault();
-
-    char pad08[0x30];
-    PATH_DATA data;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1404a03c0
 void BGSCameraPath::SetZoomDefault()
 {
     data.cFlags &= 0xfc;
 }
-}   // namespace f4m_1404a03c0
 
 // @f4 0x1404a03d0
 namespace f4m_1404a03d0 {

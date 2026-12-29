@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420a0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_ValueDetail.h"
 
 
 // @f4 0x1420a7000
@@ -986,20 +987,10 @@ unsigned short FUN_1420a72e0(const Record_1420a72e0* record)
 }   // namespace f4m_1420a72e0
 
 // @f4 0x1420a72f0
-namespace f4m_1420a72f0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-class ValueDetail
-{
-public:
-    long GetIndex() const;
-
-    char pad00[0x4];
-    long ValueIndex;   // 0x4
-};
-
 // src: PC_PDB_2019 0x1420a72f0
 long ValueDetail::GetIndex() const
 {
@@ -1009,7 +1000,6 @@ long ValueDetail::GetIndex() const
 }
 }
 }
-}   // namespace f4m_1420a72f0
 
 // @f4 0x1420a7300
 namespace f4m_1420a7300 {

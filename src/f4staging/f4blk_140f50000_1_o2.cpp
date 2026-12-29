@@ -5,24 +5,17 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "AlarmPackage.h"
+#include "Crime.h"
+#include "TESForm.h"
+#include "TESPackage.h"
 
 // @f4 0x140f51020
-namespace f4m_140f51020 {
-class Crime
-{
-public:
-    unsigned int CalculateValueofStolenItem() const;
-
-    char pad00[0x6c];
-    unsigned int iValue;   // 0x6C
-};
-
 // src: PC_PDB_2019 0x140f51020
 unsigned int Crime::CalculateValueofStolenItem() const
 {
     return iValue;
 }
-}   // namespace f4m_140f51020
 
 // @f4 0x140f51030
 namespace f4m_140f51030 {
@@ -532,32 +525,11 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace f4m_140f51580
 
 // @f4 0x140f516d0
-namespace f4m_140f516d0 {
-class BGSLoadFormBuffer;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 19 in the game
-};
-
-class TESPackage : public TESForm
-{
-};
-
-class AlarmPackage : public TESPackage
-{
-public:
-    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x140f516d0
 void AlarmPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm::InitLoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_140f516d0
 
 // @f4 0x140f516e0
 namespace f4m_140f516e0 {

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "TES.h"
 
 // @f4 0x1400fc030
 namespace f4m_1400fc030 {
@@ -513,21 +514,13 @@ void ControllerOwner::FUN_1400fcd90(bool flag) {
 }   // namespace f4m_1400fcd90
 
 // @f4 0x1400fcf00
-namespace f4m_1400fcf00 {
 extern int DAT_1436d4888;   // the value of the setting iExteriorBufferSize
-
-class TES
-{
-public:
-    unsigned int GetExteriorBufferSize() const;
-};
 
 // src: PC_PDB_2019 0x1400fcf00
 unsigned int TES::GetExteriorBufferSize() const
 {
     return DAT_1436d4888;
 }
-}   // namespace f4m_1400fcf00
 
 // @f4 0x1400fcf10
 namespace f4m_1400fcf10 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSInputDeviceManager.h"
 
 // @f4 0x141b2c000
 namespace f4m_141b2c000 {
@@ -63,18 +64,7 @@ void FUN_141b2c020(Manager_141b2c020* manager)
 }   // namespace f4m_141b2c020
 
 // @f4 0x141b2c060
-namespace f4m_141b2c060 {
 extern bool DAT_143846340;   // the value of the setting bGamepadEnable_G
-
-class BSInputDeviceManager
-{
-public:
-    void ProcessGamepadEnabledChange();
-
-    char pad00[0x33];
-    bool bQueuedGamepadEnableValue;   // 0x33
-    bool bValueQueued;   // 0x34
-};
 
 // src: PC_PDB_2019 0x141b2c060
 void BSInputDeviceManager::ProcessGamepadEnabledChange()
@@ -84,7 +74,6 @@ void BSInputDeviceManager::ProcessGamepadEnabledChange()
         bValueQueued = false;
     }
 }
-}   // namespace f4m_141b2c060
 
 // @f4 0x141b2c080
 namespace f4m_141b2c080 {

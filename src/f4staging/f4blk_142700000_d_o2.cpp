@@ -6,6 +6,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "BSScript_Internal_VDescTable.h"
+#include "BSScript_NF_util_NativeFunctionBase.h"
 
 // @f4 0x14270d040
 namespace f4m_14270d040 {
@@ -173,32 +175,8 @@ void** FUN_14270d360(Object_14270d360* object, void** result)
 }   // namespace f4m_14270d360
 
 // @f4 0x14270d380
-namespace f4m_14270d380 {
-namespace BSScript {
-namespace Internal {
-class VDescTable
-{
-public:
-    char pad00[0xa];
-    unsigned short usTotalEntries;   // 0xA
-};
-}
-}
-
 namespace BSScript {
 namespace NF_util {
-class NativeFunctionBase
-{
-public:
-    virtual unsigned int GetParamCount() const;   // slot 5 in the game
-protected:
-    virtual ~NativeFunctionBase();
-
-public:
-    char pad08[0x28];
-    BSScript::Internal::VDescTable kDescTable;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14270d380
 unsigned int NativeFunctionBase::GetParamCount() const
 {
@@ -206,7 +184,6 @@ unsigned int NativeFunctionBase::GetParamCount() const
 }
 }
 }
-}   // namespace f4m_14270d380
 
 // @f4 0x14270d390
 namespace f4m_14270d390 {
@@ -278,21 +255,8 @@ bool GetIsNative(const NativeFunctionBase*)
 }   // namespace f4m_14270d3b0
 
 // @f4 0x14270d3c0
-namespace f4m_14270d3c0 {
 namespace BSScript {
 namespace NF_util {
-class NativeFunctionBase
-{
-public:
-    virtual bool GetIsStatic() const;   // slot 9 in the game
-protected:
-    virtual ~NativeFunctionBase();
-
-public:
-    char pad08[0x38];
-    bool bStatic;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14270d3c0
 bool NativeFunctionBase::GetIsStatic() const
 {
@@ -300,7 +264,6 @@ bool NativeFunctionBase::GetIsStatic() const
 }
 }
 }
-}   // namespace f4m_14270d3c0
 
 // @f4 0x14270d3d0
 namespace f4m_14270d3d0 {
@@ -404,17 +367,8 @@ BSFixedString* NativeFunctionBase::GetSourceFile()
 }   // namespace f4m_14270d420
 
 // @f4 0x14270d430
-namespace f4m_14270d430 {
 namespace BSScript {
 namespace NF_util {
-class NativeFunctionBase
-{
-public:
-    virtual bool TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const;   // slot 17 in the game
-protected:
-    virtual ~NativeFunctionBase();
-};
-
 // src: PC_PDB_2019 0x14270d430
 bool NativeFunctionBase::TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const
 {
@@ -423,7 +377,6 @@ bool NativeFunctionBase::TranslateIPToLineNumber(unsigned int, unsigned int& aru
 }
 }
 }
-}   // namespace f4m_14270d430
 
 // @f4 0x14270d530
 namespace f4m_14270d530 {

@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "hkbBehaviorGraphStringData.h"
+#include "hkbBlendCurveUtils.h"
+#include "hkbEventInfo.h"
+#include "hknpBodyCinfo.h"
 
 // @f4 0x141a6a010
 namespace f4m_141a6a010 {
@@ -599,23 +603,13 @@ void FUN_141a6a4d0()
 }   // namespace f4m_141a6a4d0
 
 // @f4 0x141a6a4e0
-namespace f4m_141a6a4e0 {
-class hkClass;
-
 extern const hkClass DAT_145b0af10;   // hkbEventInfoClass
-
-class hkbEventInfo
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141a6a4e0
 const hkClass& hkbEventInfo::staticClass()
 {
     return DAT_145b0af10;
 }
-}   // namespace f4m_141a6a4e0
 
 // @f4 0x141a6a4f0
 namespace f4m_141a6a4f0 {
@@ -625,23 +619,13 @@ void FUN_141a6a4f0()
 }   // namespace f4m_141a6a4f0
 
 // @f4 0x141a6a500
-namespace f4m_141a6a500 {
-class hkClass;
-
 extern const hkClass DAT_145b0af60;   // hkbBehaviorGraphStringDataClass
-
-class hkbBehaviorGraphStringData
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141a6a500
 const hkClass& hkbBehaviorGraphStringData::staticClass()
 {
     return DAT_145b0af60;
 }
-}   // namespace f4m_141a6a500
 
 // @f4 0x141a6a510
 namespace f4m_141a6a510 {
@@ -710,23 +694,13 @@ void* FUN_141a6a560(unsigned __int64 size, void* p)
 }   // namespace f4m_141a6a560
 
 // @f4 0x141a6a570
-namespace f4m_141a6a570 {
-class hkClass;
-
 extern const hkClass DAT_145b0afe0;   // hkbBlendCurveUtilsClass
-
-class hkbBlendCurveUtils
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141a6a570
 const hkClass& hkbBlendCurveUtils::staticClass()
 {
     return DAT_145b0afe0;
 }
-}   // namespace f4m_141a6a570
 
 // @f4 0x141a6a580
 namespace f4m_141a6a580 {
@@ -759,22 +733,13 @@ const hkClass& hknpBody::staticClass()
 }   // namespace f4m_141a6a590
 
 // @f4 0x141a6a5a0
-namespace f4m_141a6a5a0 {
-class hkClass;
-
 extern const hkClass DAT_145b0b080;   // hknpBodyCinfoClass
-
-struct hknpBodyCinfo
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141a6a5a0
 const hkClass& hknpBodyCinfo::staticClass()
 {
     return DAT_145b0b080;
 }
-}   // namespace f4m_141a6a5a0
 
 // @f4 0x141a6a5b0
 namespace f4m_141a6a5b0 {

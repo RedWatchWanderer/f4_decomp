@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "Script.h"
 
 // @f4 0x1404da0f0
 namespace f4m_1404da0f0 {
@@ -375,12 +376,9 @@ bool Cmd_IsInRobotWorkbench_Eval(ConditionCheckParams& params, void* param1, voi
 }   // namespace f4m_1404da4e0
 
 // @f4 0x1404da5c0
-namespace f4m_1404da5c0 {
 class BGSVoiceType;
 class TESBoundObject;
 class TESFaction;
-class TESObjectREFR;
-
 extern TESFaction* DAT_1459d9ce0;   // pFaction
 extern TESObjectREFR* DAT_1459d9ce8;   // pInFactionRef
 extern float DAT_1459d9cf0;   // fInFaction
@@ -390,12 +388,6 @@ extern BGSVoiceType* DAT_1459d9d08;   // pOPTvoice
 extern TESObjectREFR* DAT_1459d9d10;   // pOPTvoiceref
 extern TESObjectREFR* DAT_1459d9d18;   // pIsPlayableRaceRef
 extern float DAT_1459d9cf4;   // fIsPlayableRace
-
-class Script
-{
-public:
-    static void ClearCachedValues();
-};
 
 // src: PC_PDB_2019 0x1404da5c0
 void Script::ClearCachedValues()
@@ -410,7 +402,6 @@ void Script::ClearCachedValues()
     DAT_1459d9d18 = NULL;
     DAT_1459d9cf4 = 0;
 }
-}   // namespace f4m_1404da5c0
 
 // @f4 0x1404da610
 namespace f4m_1404da610 {

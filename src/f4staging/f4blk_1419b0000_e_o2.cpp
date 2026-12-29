@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include <atomic>
 #include <windows.h>
+#include "hkLocalFrame.h"
+#include "hkLocalFrameGroup.h"
 
 // @f4 0x1419be0a0
 namespace f4m_1419be0a0 {
@@ -630,42 +632,22 @@ int FUN_1419bec90::get() const
 }   // namespace f4m_1419bec90
 
 // @f4 0x1419beca0
-namespace f4m_1419beca0 {
-class hkClass;
-
 extern const hkClass DAT_145b098f0;   // hkLocalFrameClass
-
-class hkLocalFrame
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419beca0
 const hkClass& hkLocalFrame::staticClass()
 {
     return DAT_145b098f0;
 }
-}   // namespace f4m_1419beca0
 
 // @f4 0x1419becb0
-namespace f4m_1419becb0 {
-class hkClass;
-
 extern const hkClass DAT_145b09940;   // hkLocalFrameGroupClass
-
-class hkLocalFrameGroup
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419becb0
 const hkClass& hkLocalFrameGroup::staticClass()
 {
     return DAT_145b09940;
 }
-}   // namespace f4m_1419becb0
 
 // @f4 0x1419becc0
 namespace f4m_1419becc0 {

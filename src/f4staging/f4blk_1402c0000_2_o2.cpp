@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "BGSScene.h"
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
 
 // @f4 0x1402c2010
 namespace f4m_1402c2010 {
@@ -25,24 +28,13 @@ void FUN_1402c2010(void*, void* block)
 }   // namespace f4m_1402c2010
 
 // @f4 0x1402c2060
-namespace f4m_1402c2060 {
-class BGSScene;
-
 extern float DAT_142c4b1f0;   // -1.0f
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual float GetActionPercentDone(const BGSScene*);   // slot 17 in the game
-};
 
 // src: PC_PDB_2019 0x1402c2060
 float BGSSceneAction::GetActionPercentDone(const BGSScene*)
 {
     return DAT_142c4b1f0;
 }
-}   // namespace f4m_1402c2060
 
 // @f4 0x1402c2070
 namespace f4m_1402c2070 {
@@ -83,19 +75,10 @@ TESTopicBGSSceneEntry* TESTopicBGSSceneEntryKernel::FUN_1402c2070(TESTopicBGSSce
 }   // namespace f4m_1402c2070
 
 // @f4 0x1402c2130
-namespace f4m_1402c2130 {
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void OnDelete();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1402c2130
 void BGSSceneAction::OnDelete()
 {
 }
-}   // namespace f4m_1402c2130
 
 // @f4 0x1402c2140
 namespace f4m_1402c2140 {
@@ -201,44 +184,18 @@ void* Object_1402c2220::FUN_1402c2220(int32_t index) const
 }   // namespace f4m_1402c2220
 
 // @f4 0x1402c2230
-namespace f4m_1402c2230 {
-class BGSSoundOutput;
-
-class BGSSceneActionConversationBase
-{
-public:
-    virtual ~BGSSceneActionConversationBase();
-    BGSSoundOutput* QSoundOutputModel() const;
-
-    char pad08[0x58];
-    BGSSoundOutput* pOutputModel;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1402c2230
 BGSSoundOutput* BGSSceneActionConversationBase::QSoundOutputModel() const
 {
     return pOutputModel;
 }
-}   // namespace f4m_1402c2230
 
 // @f4 0x1402c2240
-namespace f4m_1402c2240 {
-class BGSScene
-{
-public:
-    virtual ~BGSScene();
-    BGSScene* QTemplateScene() const;
-
-    char pad08[0xa8];
-    BGSScene* pTemplateScene;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x1402c2240
 BGSScene* BGSScene::QTemplateScene() const
 {
     return pTemplateScene;
 }
-}   // namespace f4m_1402c2240
 
 // @f4 0x1402c2250
 namespace f4m_1402c2250 {
@@ -475,19 +432,10 @@ void FUN_1402c2560(Table* table, const uint64_t* key, void* value)
 }   // namespace f4m_1402c2560
 
 // @f4 0x1402c2600
-namespace f4m_1402c2600 {
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void SetInput();   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x1402c2600
 void BGSSceneAction::SetInput()
 {
 }
-}   // namespace f4m_1402c2600
 
 // @f4 0x1402c2610
 namespace f4m_1402c2610 {

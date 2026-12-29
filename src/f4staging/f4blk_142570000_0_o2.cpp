@@ -8,6 +8,8 @@
 #include <memory>
 #include <type_traits>
 #include <vector>
+#include "bnet_UgcContent.h"
+#include "bnet_VCCS_Price.h"
 
 // @f4 0x142570160
 namespace f4m_142570160 {
@@ -532,24 +534,13 @@ void* FUN_142570800(StandInStruct* obj)
 }   // namespace f4m_142570800
 
 // @f4 0x142570810
-namespace f4m_142570810 {
 namespace bnet {
-class UgcContent
-{
-public:
-    int GetCreationClubCatalogItemId() const;
-
-    char pad00[0x8734];
-    int m_cc_catalogItemId;   // 0x8734
-};
-
 // src: PC_PDB_2019 0x142570810
 int UgcContent::GetCreationClubCatalogItemId() const
 {
     return m_cc_catalogItemId;
 }
 }
-}   // namespace f4m_142570810
 
 // @f4 0x142570820
 #pragma push_macro("BNET_ASSERT_MSG")
@@ -889,18 +880,8 @@ uint32_t FUN_142570e80(const void* self)
 }   // namespace f4m_142570e80
 
 // @f4 0x142570e90
-namespace f4m_142570e90 {
 namespace bnet {
 namespace VCCS {
-class Price
-{
-public:
-    bool IsOnSale() const;
-
-    char pad00[0x18];
-    bool m_isOnSale;   // 0x18
-};
-
 // src: PC_PDB_2019 0x142570e90
 bool Price::IsOnSale() const
 {
@@ -908,7 +889,6 @@ bool Price::IsOnSale() const
 }
 }
 }
-}   // namespace f4m_142570e90
 
 // @f4 0x142570ea0
 namespace f4m_142570ea0 {

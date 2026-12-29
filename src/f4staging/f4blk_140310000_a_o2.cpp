@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFurnitureMarker.h"
 
 // @f4 0x14031a000
 namespace f4m_14031a000 {
@@ -84,24 +85,11 @@ void FUN_14031a0e0()
 }   // namespace f4m_14031a0e0
 
 // @f4 0x14031a0f0
-namespace f4m_14031a0f0 {
-class BGSKeyword;
-
-class BSFurnitureMarker
-{
-public:
-    BGSKeyword* QActorMustHaveKeyword() const;
-
-    char pad00[0x10];
-    BGSKeyword* pActorMustHaveKeyword;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14031a0f0
 BGSKeyword* BSFurnitureMarker::QActorMustHaveKeyword() const
 {
     return pActorMustHaveKeyword;
 }
-}   // namespace f4m_14031a0f0
 
 // @f4 0x14031a100
 namespace f4m_14031a100 {

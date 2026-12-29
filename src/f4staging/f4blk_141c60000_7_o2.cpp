@@ -5,6 +5,12 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "NiMeshPSysData.h"
+#include "NiPSysAirFieldAirFrictionCtlr.h"
+#include "NiPSysAirFieldInheritVelocityCtlr.h"
+#include "NiPSysModifierFloatCtlr.h"
+#include "NiPSysUpdateCtlr.h"
+#include "NiTimeController.h"
 
 // @f4 0x141c67000
 namespace f4m_141c67000 {
@@ -97,15 +103,6 @@ Object* FUN_141c67040(Object* apThis)
 }   // namespace f4m_141c67040
 
 // @f4 0x141c670b0
-namespace f4m_141c670b0 {
-class NiObject;
-
-class NiMeshPSysData
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiMeshPSysData {
 // src: PC_PDB_2019 0x141c670b0
 NiObject* Create()
@@ -113,7 +110,6 @@ NiObject* Create()
     return NiMeshPSysData::CreateObject();
 }
 }
-}   // namespace f4m_141c670b0
 
 // @f4 0x141c670c0
 namespace f4m_141c670c0 {
@@ -367,23 +363,11 @@ void FUN_141c673d0(SlotArray* array, unsigned int index, void** value)
 }   // namespace f4m_141c673d0
 
 // @f4 0x141c67440
-namespace f4m_141c67440 {
-class NiMeshPSysData
-{
-public:
-    virtual ~NiMeshPSysData();
-    void SetFillPoolsOnLoad(bool bFill);
-
-    char pad08[0xb0];
-    bool m_bFillPoolsOnLoad;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x141c67440
 void NiMeshPSysData::SetFillPoolsOnLoad(bool bFill)
 {
     m_bFillPoolsOnLoad = bFill;
 }
-}   // namespace f4m_141c67440
 
 // @f4 0x141c67450
 namespace f4m_141c67450 {
@@ -442,124 +426,39 @@ void FUN_141c67450(PointerArray* array, uint16_t newSize)
 }   // namespace f4m_141c67450
 
 // @f4 0x141c67620
-namespace f4m_141c67620 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysUpdateCtlr : public NiTimeController
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c67620
 void NiPSysUpdateCtlr::LoadBinary(NiStream& kStream)
 {
     NiTimeController::LoadBinary(kStream);
 }
-}   // namespace f4m_141c67620
 
 // @f4 0x141c67630
-namespace f4m_141c67630 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysUpdateCtlr : public NiTimeController
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c67630
 void NiPSysUpdateCtlr::LinkObject(NiStream& kStream)
 {
     NiTimeController::LinkObject(kStream);
 }
-}   // namespace f4m_141c67630
 
 // @f4 0x141c67640
-namespace f4m_141c67640 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysUpdateCtlr : public NiTimeController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c67640
 bool NiPSysUpdateCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiTimeController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c67640
 
 // @f4 0x141c67650
-namespace f4m_141c67650 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysUpdateCtlr : public NiTimeController
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c67650
 void NiPSysUpdateCtlr::SaveBinary(NiStream& kStream)
 {
     NiTimeController::SaveBinary(kStream);
 }
-}   // namespace f4m_141c67650
 
 // @f4 0x141c67660
-namespace f4m_141c67660 {
-class NiObject;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysUpdateCtlr : public NiTimeController
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c67660
 bool NiPSysUpdateCtlr::IsEqual(NiObject* pkObject)
 {
     return NiTimeController::IsEqual(pkObject);
 }
-}   // namespace f4m_141c67660
 
 // @f4 0x141c67720
 namespace f4m_141c67720 {
@@ -699,15 +598,6 @@ bool FUN_141c67960(Object* object)
 }   // namespace f4m_141c67960
 
 // @f4 0x141c679b0
-namespace f4m_141c679b0 {
-class NiObject;
-
-class NiPSysUpdateCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysUpdateCtlr {
 // src: PC_PDB_2019 0x141c679b0
 NiObject* Create()
@@ -715,7 +605,6 @@ NiObject* Create()
     return NiPSysUpdateCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c679b0
 
 // @f4 0x141c679d0
 namespace f4m_141c679d0 {
@@ -808,124 +697,39 @@ NiObject* FUN_141c67a40(NiPSysAirFieldAirFrictionCtlr* self, NiCloningProcess* c
 }   // namespace f4m_141c67a40
 
 // @f4 0x141c67b20
-namespace f4m_141c67b20 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c67b20
 void NiPSysAirFieldAirFrictionCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c67b20
 
 // @f4 0x141c67b30
-namespace f4m_141c67b30 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c67b30
 void NiPSysAirFieldAirFrictionCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c67b30
 
 // @f4 0x141c67b40
-namespace f4m_141c67b40 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c67b40
 bool NiPSysAirFieldAirFrictionCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c67b40
 
 // @f4 0x141c67b50
-namespace f4m_141c67b50 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c67b50
 void NiPSysAirFieldAirFrictionCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c67b50
 
 // @f4 0x141c67b60
-namespace f4m_141c67b60 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c67b60
 bool NiPSysAirFieldAirFrictionCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c67b60
 
 // @f4 0x141c67b70
 namespace f4m_141c67b70 {
@@ -1239,15 +1043,6 @@ void NiPSysAirFieldAirFrictionCtlr::FUN_141c67d20(float& value) const
 }   // namespace f4m_141c67d20
 
 // @f4 0x141c67d60
-namespace f4m_141c67d60 {
-class NiObject;
-
-class NiPSysAirFieldAirFrictionCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysAirFieldAirFrictionCtlr {
 // src: PC_PDB_2019 0x141c67d60
 NiObject* Create()
@@ -1255,7 +1050,6 @@ NiObject* Create()
     return NiPSysAirFieldAirFrictionCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c67d60
 
 // @f4 0x141c67d70
 namespace f4m_141c67d70 {
@@ -1370,121 +1164,37 @@ NiObject* FUN_141c67e40(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProces
 }   // namespace f4m_141c67e40
 
 // @f4 0x141c67f20
-namespace f4m_141c67f20 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysAirFieldInheritVelocityCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c67f20
 void NiPSysAirFieldInheritVelocityCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c67f20
 
 // @f4 0x141c67f30
-namespace f4m_141c67f30 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysAirFieldInheritVelocityCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c67f30
 void NiPSysAirFieldInheritVelocityCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c67f30
 
 // @f4 0x141c67f40
-namespace f4m_141c67f40 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysAirFieldInheritVelocityCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c67f40
 bool NiPSysAirFieldInheritVelocityCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c67f40
 
 // @f4 0x141c67f50
-namespace f4m_141c67f50 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysAirFieldInheritVelocityCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c67f50
 void NiPSysAirFieldInheritVelocityCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c67f50
 
 // @f4 0x141c67f60
-namespace f4m_141c67f60 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysAirFieldInheritVelocityCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c67f60
 bool NiPSysAirFieldInheritVelocityCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c67f60
+

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSMultiBoundSphere.h"
 
 // @f4 0x141cc7430
 namespace f4m_141cc7430 {
@@ -233,26 +234,6 @@ bool CompletelyWithinFrustum(BSMultiBoundSphere* sphere, const NiFrustumPlanes& 
 }   // namespace f4m_141cc7840
 
 // @f4 0x141cc7910
-namespace f4m_141cc7910 {
-class NiPoint3
-{
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-    float z;   // 0x8
-};
-
-class BSMultiBoundSphere
-{
-public:
-    virtual ~BSMultiBoundSphere();
-    virtual bool GetPointWithin(const NiPoint3& aPoint) const;   // slot 47 in the game
-
-    char pad08[0x10];
-    NiPoint3 Center;   // 0x18
-    float Radius;   // 0x24
-};
-
 // src: PC_PDB_2019 0x141cc7910
 bool BSMultiBoundSphere::GetPointWithin(const NiPoint3& aPoint) const
 {
@@ -265,4 +246,4 @@ bool BSMultiBoundSphere::GetPointWithin(const NiPoint3& aPoint) const
 
     return distance < Radius;
 }
-}   // namespace f4m_141cc7910
+

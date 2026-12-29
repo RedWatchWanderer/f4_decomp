@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1416a38f0
 namespace f4m_1416a38f0 {
@@ -44,20 +45,6 @@ void FUN_1416a3920(void* object)
 }   // namespace f4m_1416a3920
 
 // @f4 0x1416a3a50
-namespace f4m_1416a3a50 {
-class hkMatrix3f
-{
-public:
-    bool isOk() const;
-};
-
-class hkRotationf : public hkMatrix3f
-{
-public:
-    bool isOrthonormal(float epsilon) const;
-    bool isOk() const;
-};
-
 // src: PC_PDB_2019 0x1416a3a50
 bool hkRotationf::isOk() const
 {
@@ -68,7 +55,6 @@ bool hkRotationf::isOk() const
     }
     return false;
 }
-}   // namespace f4m_1416a3a50
 
 // @f4 0x1416a3c70
 #pragma push_macro("HK_FORCE_INLINE")

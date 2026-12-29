@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSResource_Stream.h"
+#include "BSResource_StreamBase.h"
 
 // @f4 0x141b780c0
 namespace f4m_141b780c0 {
@@ -443,42 +445,22 @@ ErrorCode DoGetInfo(StreamBase*, Info&)
 }   // namespace f4m_141b78530
 
 // @f4 0x141b78540
-namespace f4m_141b78540 {
 namespace BSResource {
-class Stream
-{
-public:
-    virtual ~Stream();
-private:
-    virtual bool DoGetIsFromArchive() const;   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x141b78540
 bool Stream::DoGetIsFromArchive() const
 {
     return false;
 }
 }
-}   // namespace f4m_141b78540
 
 // @f4 0x141b78550
-namespace f4m_141b78550 {
 namespace BSResource {
-class StreamBase
-{
-public:
-    virtual ~StreamBase();
-private:
-    virtual unsigned __int64 DoGetKey() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141b78550
 unsigned __int64 StreamBase::DoGetKey() const
 {
     return 0xffffffff00000000ULL;
 }
 }
-}   // namespace f4m_141b78550
 
 // @f4 0x141b78560
 namespace f4m_141b78560 {
@@ -574,23 +556,13 @@ ErrorCode DoPrefetchAt(const Stream*, uint64_t, uint64_t, uint32_t)
 }   // namespace f4m_141b785f0
 
 // @f4 0x141b78600
-namespace f4m_141b78600 {
 namespace BSResource {
-class Stream
-{
-public:
-    virtual ~Stream();
-private:
-    virtual bool DoQTaggedPrioritizedReadSupported() const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x141b78600
 bool Stream::DoQTaggedPrioritizedReadSupported() const
 {
     return false;
 }
 }
-}   // namespace f4m_141b78600
 
 // @f4 0x141b78610
 namespace f4m_141b78610 {

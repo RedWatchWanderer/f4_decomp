@@ -5,25 +5,14 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "TESRace.h"
 
 // @f4 0x140604020
-namespace f4m_140604020 {
-class TESRace
-{
-public:
-    virtual ~TESRace();
-    bool QCanUseEquipType(unsigned int auiEquipType) const;
-
-    char pad08[0x5e8];
-    unsigned int uiValidEquipTypes;   // 0x5F0
-};
-
 // src: PC_PDB_2019 0x140604020
 bool TESRace::QCanUseEquipType(unsigned int auiEquipType) const
 {
     return (uiValidEquipTypes & (1 << auiEquipType)) != 0;
 }
-}   // namespace f4m_140604020
 
 // @f4 0x140604140
 namespace f4m_140604140 {

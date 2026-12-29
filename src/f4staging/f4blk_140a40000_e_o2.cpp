@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSGFxDisplayObject.h"
+#include "BSGFxShaderFXTarget.h"
+#include "HUDMeter.h"
+#include "HUDMeterBase.h"
 
 // @f4 0x140a4e2c0
 namespace f4m_140a4e2c0 {
@@ -177,36 +181,7 @@ void FUN_140a4e520(PercentDisplayOwner* owner, float percent)
 }   // namespace f4m_140a4e520
 
 // @f4 0x140a4e600
-namespace f4m_140a4e600 {
 extern char DAT_142d16d80[];
-
-class BSGFxDisplayObject
-{
-public:
-    virtual ~BSGFxDisplayObject();
-    bool GotoAndPlay(const char* frame);
-    bool GotoAndStopI(unsigned int frame);
-
-    char pad08[0x48];
-};
-
-class BSGFxShaderFXTarget : public BSGFxDisplayObject
-{
-public:
-    char pad50[0x60];
-};
-
-class HUDMeterBase
-{
-public:
-    virtual ~HUDMeterBase();
-protected:
-    void SetMeterFlashing(bool abFlashing);
-
-public:
-    char pad08[0x1a0];
-    BSGFxShaderFXTarget BarMC;   // 0x1A8
-};
 
 // src: PC_PDB_2019 0x140a4e600
 void HUDMeterBase::SetMeterFlashing(bool abFlashing)
@@ -217,7 +192,6 @@ void HUDMeterBase::SetMeterFlashing(bool abFlashing)
         BarMC.GotoAndStopI(1);
     }
 }
-}   // namespace f4m_140a4e600
 
 // @f4 0x140a4e630
 namespace f4m_140a4e630 {
@@ -254,22 +228,13 @@ Object* FUN_140a4e630(Object* apThis)
 }   // namespace f4m_140a4e630
 
 // @f4 0x140a4e6f0
-namespace f4m_140a4e6f0 {
 extern float DAT_142c4b7a8;   // 1e+02f
-
-class HUDMeter
-{
-public:
-    virtual ~HUDMeter();
-    virtual float CalculatePercent();   // slot 11 in the game
-};
 
 // src: PC_PDB_2019 0x140a4e6f0
 float HUDMeter::CalculatePercent()
 {
     return DAT_142c4b7a8;
 }
-}   // namespace f4m_140a4e6f0
 
 // @f4 0x140a4e700
 namespace f4m_140a4e700 {

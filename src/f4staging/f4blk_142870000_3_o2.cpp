@@ -1,32 +1,18 @@
 // src/f4staging/f4blk_142870000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ImageSpaceEffect.h"
+#include "ImageSpaceEffectScalableAmbientObscurance.h"
 
 
 // @f4 0x142873190
-namespace f4m_142873190 {
 extern bool DAT_1438c9b28;   // the value of the setting bSAOEnable
-
-class ImageSpaceEffect
-{
-public:
-    virtual ~ImageSpaceEffect();
-
-    bool bIsActive;   // 0x8
-};
-
-class ImageSpaceEffectScalableAmbientObscurance : public ImageSpaceEffect
-{
-public:
-    virtual bool IsActive() const;   // slot 8 in the game
-};
 
 // src: PC_PDB_2019 0x142873190
 bool ImageSpaceEffectScalableAmbientObscurance::IsActive() const
 {
     return DAT_1438c9b28 && bIsActive;
 }
-}   // namespace f4m_142873190
 
 // @f4 0x142873570
 namespace f4m_142873570 {

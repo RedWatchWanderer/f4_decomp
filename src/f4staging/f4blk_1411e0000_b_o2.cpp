@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSScrapArray.h"
+#include "BSPathingAvoidNode.h"
 
 // @f4 0x1411eb030
 namespace f4m_1411eb030 {
@@ -1395,22 +1396,11 @@ __int64 FUN_1411ebba0(const __int64* value)
 }   // namespace f4m_1411ebba0
 
 // @f4 0x1411ebbb0
-namespace f4m_1411ebbb0 {
-class BSPathingAvoidNode
-{
-public:
-    float GetRadius() const;
-
-    char pad00[0x18];
-    float fRadius;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1411ebbb0
 float BSPathingAvoidNode::GetRadius() const
 {
     return fRadius;
 }
-}   // namespace f4m_1411ebbb0
 
 // @f4 0x1411ebbc0
 namespace f4m_1411ebbc0 {

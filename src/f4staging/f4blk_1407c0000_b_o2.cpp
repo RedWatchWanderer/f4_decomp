@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSTerrainVisibilityDataDB_DBTraits.h"
 
 // @f4 0x1407cb050
 namespace f4m_1407cb050 {
@@ -578,26 +579,13 @@ void FUN_1407cbca0(void* apArg1)
 }   // namespace f4m_1407cbca0
 
 // @f4 0x1407cbd20
-namespace f4m_1407cbd20 {
-class BGSTerrainVisibilityData;
-
-namespace BSResource {
-struct ID;
-}
-
 namespace BGSTerrainVisibilityDataDB {
-struct DBTraits
-{
-    static bool IsReleasable(const BSResource::ID&, BGSTerrainVisibilityData* const&);
-};
-
 // src: PC_PDB_2019 0x1407cbd20
 bool DBTraits::IsReleasable(const BSResource::ID&, BGSTerrainVisibilityData* const&)
 {
     return true;
 }
 }
-}   // namespace f4m_1407cbd20
 
 // @f4 0x1407cbdd0
 namespace f4m_1407cbdd0 {

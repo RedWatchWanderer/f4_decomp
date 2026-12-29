@@ -5,6 +5,7 @@
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESContainer.h"
 
 // @f4 0x14014e010
 namespace f4m_14014e010 {
@@ -440,19 +441,10 @@ TESContainer::~TESContainer()
 }   // namespace f4m_14014e540
 
 // @f4 0x14014e570
-namespace f4m_14014e570 {
-class TESContainer
-{
-public:
-    virtual ~TESContainer();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14014e570
 void TESContainer::InitializeDataComponent()
 {
 }
-}   // namespace f4m_14014e570
 
 // @f4 0x14014e580
 namespace f4m_14014e580 {

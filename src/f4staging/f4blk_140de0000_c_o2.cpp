@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "FleePackage.h"
+#include "TrespassPackage.h"
+#include "bhkCharacterControllerCinfo.h"
 
 // @f4 0x140dec030
 namespace f4m_140dec030 {
@@ -16,61 +19,25 @@ bool FUN_140dec030(const Actor*)
 }   // namespace f4m_140dec030
 
 // @f4 0x140dec040
-namespace f4m_140dec040 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    void MarkFlag(unsigned int auiFlags);
-
-    char pad08[0x5c];
-    unsigned int uiFlags;   // 0x64
-};
-
 // src: PC_PDB_2019 0x140dec040
 void bhkCharacterControllerCinfo::MarkFlag(unsigned int auiFlags)
 {
     uiFlags |= auiFlags;
 }
-}   // namespace f4m_140dec040
 
 // @f4 0x140dec050
-namespace f4m_140dec050 {
-class FleePackage
-{
-public:
-    virtual ~FleePackage();
-    void ModFleeTimer(float aftime);
-
-    char pad08[0xe4];
-    float fFleeTimer;   // 0xEC
-};
-
 // src: PC_PDB_2019 0x140dec050
 void FleePackage::ModFleeTimer(float aftime)
 {
     fFleeTimer = aftime + fFleeTimer;
 }
-}   // namespace f4m_140dec050
 
 // @f4 0x140dec070
-namespace f4m_140dec070 {
-class TrespassPackage
-{
-public:
-    virtual ~TrespassPackage();
-    void ModNumberActors(int aiNumber);
-
-    char pad08[0xd8];
-    int iNumberActors;   // 0xE0
-};
-
 // src: PC_PDB_2019 0x140dec070
 void TrespassPackage::ModNumberActors(int aiNumber)
 {
     iNumberActors += aiNumber;
 }
-}   // namespace f4m_140dec070
 
 // @f4 0x140dec080
 namespace f4m_140dec080 {

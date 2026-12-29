@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "NiStandardAllocator.h"
 
 // @f4 0x141b40050
 namespace f4m_141b40050 {
@@ -1154,40 +1155,21 @@ void FUN_141b40f10(NiStandardAllocator* allocator)
 }   // namespace f4m_141b40f10
 
 // @f4 0x141b40fa0
-namespace f4m_141b40fa0 {
-class NiStandardAllocator
-{
-public:
-    virtual ~NiStandardAllocator();
-    virtual bool VerifyAddress(const void*);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141b40fa0
 bool NiStandardAllocator::VerifyAddress(const void*)
 {
     return true;
 }
-}   // namespace f4m_141b40fa0
 
 // @f4 0x141b40fb0
-namespace f4m_141b40fb0 {
-class NiSmallObjectAllocator;
 class NiStandardAllocator;
-
 extern NiSmallObjectAllocator* DAT_145b67548;   // NiStandardAllocator::ms_pkSmallAlloc
-
-class NiStandardAllocator
-{
-public:
-    static NiSmallObjectAllocator* GetSmallAllocator();
-};
 
 // src: PC_PDB_2019 0x141b40fb0
 NiSmallObjectAllocator* NiStandardAllocator::GetSmallAllocator()
 {
     return DAT_145b67548;
 }
-}   // namespace f4m_141b40fb0
 
 // @f4 0x141b40fc0
 namespace f4m_141b40fc0 {

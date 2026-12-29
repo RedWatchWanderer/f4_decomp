@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSPathingGoal.h"
+#include "BSPathingLocation.h"
+#include "BSPathingRequest.h"
+#include "IMovementQueryPathFollowing.h"
 
 // @f4 0x1406d80d0
 namespace f4m_1406d80d0 {
@@ -435,24 +439,14 @@ void RefCountedObject::AddRef()
 }   // namespace f4m_1406d85c0
 
 // @f4 0x1406d85d0
-namespace f4m_1406d85d0 {
-class BSFixedString;
 class IMovementQueryPathFollowing;
-
 extern const BSFixedString DAT_1465948e0;   // IMovementQueryPathFollowing::TypeString
-
-class IMovementQueryPathFollowing
-{
-public:
-    static const BSFixedString& QClassType();
-};
 
 // src: PC_PDB_2019 0x1406d85d0
 const BSFixedString& IMovementQueryPathFollowing::QClassType()
 {
     return DAT_1465948e0;
 }
-}   // namespace f4m_1406d85d0
 
 // @f4 0x1406d85e0
 namespace f4m_1406d85e0 {
@@ -774,37 +768,11 @@ void FUN_1406d8730(void* self, float value)
 }   // namespace f4m_1406d8730
 
 // @f4 0x1406d8740
-namespace f4m_1406d8740 {
-class BSPathingLocation
-{
-public:
-    char pad00[0x2a];
-    unsigned char uiFlags;   // 0x2A
-};
-
-class BSPathingGoal
-{
-public:
-    char pad00[0x10];
-    BSPathingLocation Location;   // 0x10
-};
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    void SetNoDestination();
-
-    char pad08[0x40];
-    BSPathingGoal Goal;   // 0x48
-};
-
 // src: PC_PDB_2019 0x1406d8740
 void BSPathingRequest::SetNoDestination()
 {
     Goal.Location.uiFlags |= 0x2u;
 }
-}   // namespace f4m_1406d8740
 
 // @f4 0x1406d8750
 namespace f4m_1406d8750 {

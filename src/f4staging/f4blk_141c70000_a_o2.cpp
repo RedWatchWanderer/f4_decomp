@@ -5,6 +5,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include <float.h>
+#include "NiPSysFieldModifier.h"
+#include "NiPSysSphericalCollider.h"
+#include "NiPSysTurbulenceFieldModifier.h"
 
 // @f4 0x141c7ab10
 namespace f4m_141c7ab10 {
@@ -80,15 +83,6 @@ void FUN_141c7ab10(Owner_141c7ab10* self, NiCloningProcess* cloning)
 }   // namespace f4m_141c7ab10
 
 // @f4 0x141c7ac20
-namespace f4m_141c7ac20 {
-class NiObject;
-
-class NiPSysSphericalCollider
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysSphericalCollider {
 // src: PC_PDB_2019 0x141c7ac20
 NiObject* Create()
@@ -96,7 +90,6 @@ NiObject* Create()
     return NiPSysSphericalCollider::CreateObject();
 }
 }
-}   // namespace f4m_141c7ac20
 
 // @f4 0x141c7ac30
 namespace f4m_141c7ac30 {
@@ -204,17 +197,6 @@ const NiRTTI* NiPSysSphericalCollider::GetRTTI() const
 }   // namespace f4m_141c7acf0
 
 // @f4 0x141c7ad00
-namespace f4m_141c7ad00 {
-class NiPSysSphericalCollider
-{
-public:
-    virtual ~NiPSysSphericalCollider();
-    void SetRadius(float fRadius);
-
-    char pad08[0x40];
-    float m_fRadius;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141c7ad00
 void NiPSysSphericalCollider::SetRadius(float fRadius)
 {
@@ -222,7 +204,6 @@ void NiPSysSphericalCollider::SetRadius(float fRadius)
         m_fRadius = fRadius;
     }
 }
-}   // namespace f4m_141c7ad00
 
 // @f4 0x141c7ad10
 namespace f4m_141c7ad10 {
@@ -346,52 +327,18 @@ void FUN_141c7ae80(NiPSysTurbulenceFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c7ae80
 
 // @f4 0x141c7af10
-namespace f4m_141c7af10 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c7af10
 void NiPSysTurbulenceFieldModifier::LinkObject(NiStream& kStream)
 {
     NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c7af10
 
 // @f4 0x141c7af20
-namespace f4m_141c7af20 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c7af20
 bool NiPSysTurbulenceFieldModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c7af20
 
 // @f4 0x141c7af30
 namespace f4m_141c7af30 {

@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "PlayerCamera.h"
+#include "TESCamera.h"
 
 // @f4 0x140e10010
 namespace f4m_140e10010 {
@@ -340,30 +342,12 @@ RefPtr* RefPtr::FUN_140e105b0(RefObject* other)
 }   // namespace f4m_140e105b0
 
 // @f4 0x140e105f0
-namespace f4m_140e105f0 {
-class TESCameraState;
-
-class TESCamera
-{
-protected:
-    void SetState(TESCameraState* apState);
-};
-
-class PlayerCamera : public TESCamera
-{
-public:
-    void ReturnToLastTempState();
-private:
-    TESCameraState* PopState();
-};
-
 // src: PC_PDB_2019 0x140e105f0
 void PlayerCamera::ReturnToLastTempState()
 {
     TESCameraState* result = PopState();
     SetState(result);
 }
-}   // namespace f4m_140e105f0
 
 // @f4 0x140e10680
 namespace f4m_140e10680 {

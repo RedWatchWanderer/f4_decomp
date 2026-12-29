@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include "NiPoint3.h"
+#include "MovementTweenerArbiter.h"
 
 // @f4 0x1424f6000
 namespace f4m_1424f6000 {
@@ -644,35 +645,18 @@ void* FUN_1424f66f0()
 }   // namespace f4m_1424f66f0
 
 // @f4 0x1424f6750
-namespace f4m_1424f6750 {
-class MovementTweenerArbiter
-{
-public:
-    virtual ~MovementTweenerArbiter();
-    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1424f6750
 unsigned char MovementTweenerArbiter::GetArbiterSaveType() const
 {
     return 4;
 }
-}   // namespace f4m_1424f6750
 
 // @f4 0x1424f6760
-namespace f4m_1424f6760 {
-class MovementTweenerArbiter
-{
-public:
-    static unsigned char QClassArbiterSaveType();
-};
-
 // src: PC_PDB_2019 0x1424f6760
 unsigned char MovementTweenerArbiter::QClassArbiterSaveType()
 {
     return 4;
 }
-}   // namespace f4m_1424f6760
 
 // @f4 0x1424f6770
 namespace f4m_1424f6770 {
@@ -819,21 +803,10 @@ void FUN_1424f68a0(MovementTweenerArbiter* object, char* record)
 }   // namespace f4m_1424f68a0
 
 // @f4 0x1424f68c0
-namespace f4m_1424f68c0 {
-struct MovementUpdateDataLargeDelta;
-
-class MovementTweenerArbiter
-{
-public:
-    virtual ~MovementTweenerArbiter();
-    virtual void UpdateLargeDelta(MovementUpdateDataLargeDelta&);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1424f68c0
 void MovementTweenerArbiter::UpdateLargeDelta(MovementUpdateDataLargeDelta&)
 {
 }
-}   // namespace f4m_1424f68c0
 
 // @f4 0x1424f68d0
 namespace f4m_1424f68d0 {

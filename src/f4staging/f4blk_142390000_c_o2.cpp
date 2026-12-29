@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_BundleEntry.h"
+#include "Scaleform_Render_BundleEntryRange.h"
 
 // @f4 0x14239c150
 namespace f4m_14239c150 {
@@ -889,25 +891,8 @@ void Bundle::UpdateMesh(BundleEntry*)
 }   // namespace f4m_14239c700
 
 // @f4 0x14239c710
-namespace f4m_14239c710 {
 namespace Scaleform {
 namespace Render {
-class BundleEntry
-{
-public:
-    BundleEntry* pNextPattern;   // 0x0
-    BundleEntry* pChain;   // 0x8
-};
-
-class BundleEntryRange
-{
-public:
-    void VerifyValidChildDepth();
-
-    BundleEntry* pFirst;   // 0x0
-    BundleEntry* pLast;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14239c710
 void BundleEntryRange::VerifyValidChildDepth()
 {
@@ -925,7 +910,6 @@ void BundleEntryRange::VerifyValidChildDepth()
 }
 }
 }
-}   // namespace f4m_14239c710
 
 // @f4 0x14239c740
 namespace f4m_14239c740 {

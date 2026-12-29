@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "bhkCharacterController.h"
 
 // @f4 0x141d9a530
 namespace f4m_141d9a530 {
@@ -131,19 +132,7 @@ MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllow
 }   // namespace f4m_141d9a530
 
 // @f4 0x141d9a5e0
-namespace f4m_141d9a5e0 {
 extern float DAT_143853350;   // the value of the setting fStepHeightModifier
-
-class bhkCharacterController
-{
-public:
-    virtual ~bhkCharacterController();
-    void EnableStepHeightMod();
-
-    char pad08[0x420];
-    float StepHeightMod;   // 0x428
-    float StepHeightModTimer;   // 0x42C
-};
 
 // src: PC_PDB_2019 0x141d9a5e0
 void bhkCharacterController::EnableStepHeightMod()
@@ -151,7 +140,6 @@ void bhkCharacterController::EnableStepHeightMod()
     StepHeightMod = DAT_143853350;
     StepHeightModTimer = 4.0f;
 }
-}   // namespace f4m_141d9a5e0
 
 // @f4 0x141d9a610
 namespace f4m_141d9a610 {

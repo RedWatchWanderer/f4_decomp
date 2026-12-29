@@ -5,6 +5,8 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSScript_SimpleAllocMemoryPagePolicy.h"
+#include "GameScript_ObjectBindPolicy.h"
 
 // @f4 0x141382070
 namespace f4m_141382070 {
@@ -94,23 +96,13 @@ void CachedErrorMessageImpl_GetErrorMessage(CachedErrorMessage141382140* self, v
 }   // namespace f4m_141382140
 
 // @f4 0x1413821c0
-namespace f4m_1413821c0 {
 namespace GameScript {
-class ObjectBindPolicy
-{
-public:
-    virtual ~ObjectBindPolicy();
-protected:
-    virtual unsigned int GetExtraInfoSize(unsigned __int64) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1413821c0
 unsigned int ObjectBindPolicy::GetExtraInfoSize(unsigned __int64) const
 {
     return 0;
 }
 }
-}   // namespace f4m_1413821c0
 
 // @f4 0x1413821d0
 namespace f4m_1413821d0 {
@@ -279,25 +271,13 @@ unsigned int FUN_141382310(unsigned int* ring, unsigned int index)
 }   // namespace f4m_141382310
 
 // @f4 0x141382320
-namespace f4m_141382320 {
 namespace BSScript {
-class SimpleAllocMemoryPagePolicy
-{
-public:
-    virtual ~SimpleAllocMemoryPagePolicy();
-    void IgnoreUpperMemoryLimit(bool abIgnoreLimit);
-
-    char pad08[0x10];
-    bool bIgnoreMemoryLimit;   // 0x18
-};
-
 // src: PC_PDB_2019 0x141382320
 void SimpleAllocMemoryPagePolicy::IgnoreUpperMemoryLimit(bool abIgnoreLimit)
 {
     bIgnoreMemoryLimit = abIgnoreLimit;
 }
 }
-}   // namespace f4m_141382320
 
 // @f4 0x141382330
 namespace f4m_141382330 {

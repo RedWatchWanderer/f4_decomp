@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "ExtraPoison.h"
 
 // @f4 0x1400bc140
 namespace f4m_1400bc140 {
@@ -307,25 +308,11 @@ ExtraPoison::~ExtraPoison() throw()
 }   // namespace f4m_1400bc3f0
 
 // @f4 0x1400bc460
-namespace f4m_1400bc460 {
-class AlchemyItem;
-
-class ExtraPoison
-{
-public:
-    virtual ~ExtraPoison();
-    AlchemyItem* QPoison();
-
-    char pad08[0x18];
-    AlchemyItem* pPoison;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1400bc460
 AlchemyItem* ExtraPoison::QPoison()
 {
     return pPoison;
 }
-}   // namespace f4m_1400bc460
 
 // @f4 0x1400bc470
 namespace f4m_1400bc470 {

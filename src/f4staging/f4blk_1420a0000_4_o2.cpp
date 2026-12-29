@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AS3_AvmStaticText.h"
 
 // @f4 0x1420a4110
 namespace f4m_1420a4110 {
@@ -20,17 +22,9 @@ const char* FUN_1420a4120()
 }   // namespace f4m_1420a4120
 
 // @f4 0x1420a4130
-namespace f4m_1420a4130 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmDisplayObj
-{
-public:
-    virtual ~AvmDisplayObj();
-    virtual const char* GetDefaultASClassName() const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1420a4130
 const char* AvmDisplayObj::GetDefaultASClassName() const
 {
@@ -39,7 +33,6 @@ const char* AvmDisplayObj::GetDefaultASClassName() const
 }
 }
 }
-}   // namespace f4m_1420a4130
 
 // @f4 0x1420a4140
 namespace f4m_1420a4140 {
@@ -90,17 +83,9 @@ const char* FUN_1420a4190()
 }   // namespace f4m_1420a4190
 
 // @f4 0x1420a41a0
-namespace f4m_1420a41a0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmStaticText
-{
-public:
-    virtual ~AvmStaticText();
-    virtual const char* GetDefaultASClassName() const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1420a41a0
 const char* AvmStaticText::GetDefaultASClassName() const
 {
@@ -109,7 +94,6 @@ const char* AvmStaticText::GetDefaultASClassName() const
 }
 }
 }
-}   // namespace f4m_1420a41a0
 
 // @f4 0x1420a41b0
 namespace f4m_1420a41b0 {

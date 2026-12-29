@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <stdint.h>
+#include "hkDummyMemoryTrackerImpl.h"
+#include "hkMeshBody.h"
 
 // @f4 0x141ac3000
 namespace f4m_141ac3000 {
@@ -378,19 +380,10 @@ void FUN_141ac3170(Object* apArg1)
 }   // namespace f4m_141ac3170
 
 // @f4 0x141ac3180
-namespace f4m_141ac3180 {
-class hkMeshBody
-{
-public:
-    virtual ~hkMeshBody();
-    virtual void setName(const char* n);   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x141ac3180
 void hkMeshBody::setName(const char* n)
 {
 }
-}   // namespace f4m_141ac3180
 
 // @f4 0x141ac3190
 namespace f4m_141ac3190 {
@@ -876,18 +869,10 @@ void FUN_141ac3610() {
 }   // namespace f4m_141ac3610
 
 // @f4 0x141ac3620
-namespace f4m_141ac3620 {
-class hkDummyMemoryTrackerImpl
-{
-public:
-    virtual void onNewReferencedObject(const char* typeName, unsigned __int64 size, void* ptr);   // slot 0 in the game
-};
-
 // src: PC_PDB_2019 0x141ac3620
 void hkDummyMemoryTrackerImpl::onNewReferencedObject(const char* typeName, unsigned __int64 size, void* ptr)
 {
 }
-}   // namespace f4m_141ac3620
 
 // @f4 0x141ac3630
 namespace f4m_141ac3630 {

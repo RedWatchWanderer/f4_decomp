@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "MovementControllerAI.h"
 
 // @f4 0x1424ee480
 namespace f4m_1424ee480 {
@@ -380,33 +381,14 @@ void MovementControllerAI::DestroyAllAgents() {
 }   // namespace f4m_1424ee750
 
 // @f4 0x1424ee970
-namespace f4m_1424ee970 {
-class MovementControllerAI
-{
-public:
-    virtual ~MovementControllerAI();
-private:
-    virtual void PreUpdateSmallDelta();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1424ee970
 void MovementControllerAI::PreUpdateSmallDelta()
 {
 }
-}   // namespace f4m_1424ee970
 
 // @f4 0x1424ee980
-namespace f4m_1424ee980 {
-class MovementControllerAI
-{
-public:
-    virtual ~MovementControllerAI();
-private:
-    virtual void PostUpdateSmallDelta();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1424ee980
 void MovementControllerAI::PostUpdateSmallDelta()
 {
 }
-}   // namespace f4m_1424ee980
+

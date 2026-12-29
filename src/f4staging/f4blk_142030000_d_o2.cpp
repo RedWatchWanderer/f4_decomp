@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_AcquireInterface.h"
 
 // @f4 0x14203d0b0
 namespace f4m_14203d0b0 {
@@ -333,22 +334,13 @@ void Waitable::CallWaitHandlers()
 }   // namespace f4m_14203d400
 
 // @f4 0x14203d410
-namespace f4m_14203d410 {
 namespace Scaleform {
-class AcquireInterface
-{
-public:
-    virtual ~AcquireInterface();
-    virtual bool CanAcquire();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14203d410
 bool AcquireInterface::CanAcquire()
 {
     return true;
 }
 }
-}   // namespace f4m_14203d410
 
 // @f4 0x14203d420
 namespace f4m_14203d420 {

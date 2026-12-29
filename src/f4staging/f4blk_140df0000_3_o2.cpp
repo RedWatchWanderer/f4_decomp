@@ -3,6 +3,15 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "BSPathingActorAttributes.h"
+#include "BSSimpleScaleController.h"
+#include "Crime.h"
+#include "EquippedWeaponData.h"
+#include "ExtraDismemberedLimbs.h"
+#include "FleePackage.h"
+#include "GuardActorPackageData.h"
+#include "TrespassPackage.h"
+#include "bhkCharacterControllerCinfo.h"
 
 // @f4 0x140df3170
 namespace f4m_140df3170 {
@@ -20,23 +29,11 @@ void Actor::SetCannibal(bool)
 }   // namespace f4m_140df3170
 
 // @f4 0x140df3180
-namespace f4m_140df3180 {
-class FleePackage
-{
-public:
-    virtual ~FleePackage();
-    void SetCombatMode(bool abCombatMode);
-
-    char pad08[0xf1];
-    bool bCombatMode;   // 0xF9
-};
-
 // src: PC_PDB_2019 0x140df3180
 void FleePackage::SetCombatMode(bool abCombatMode)
 {
     bCombatMode = abCombatMode;
 }
-}   // namespace f4m_140df3180
 
 // @f4 0x140df3190
 namespace f4m_140df3190 {
@@ -70,61 +67,25 @@ void PlayerCharacter::SetCommandTimer(float afTimer)
 }   // namespace f4m_140df31b0
 
 // @f4 0x140df31c0
-namespace f4m_140df31c0 {
-class TESFaction;
-
-class Crime
-{
-public:
-    void SetCrimeFaction(TESFaction* apFaction);
-
-    char pad00[0x60];
-    TESFaction* pCrimeFaction;   // 0x60
-};
-
 // src: PC_PDB_2019 0x140df31c0
 void Crime::SetCrimeFaction(TESFaction* apFaction)
 {
     pCrimeFaction = apFaction;
 }
-}   // namespace f4m_140df31c0
 
 // @f4 0x140df31d0
-namespace f4m_140df31d0 {
-class Crime
-{
-public:
-    void SetCrimeGoldAdded(unsigned int aiAmount);
-
-    char pad00[0x58];
-    unsigned int iCrimeGoldAdded;   // 0x58
-};
-
 // src: PC_PDB_2019 0x140df31d0
 void Crime::SetCrimeGoldAdded(unsigned int aiAmount)
 {
     iCrimeGoldAdded = aiAmount;
 }
-}   // namespace f4m_140df31d0
 
 // @f4 0x140df31e0
-namespace f4m_140df31e0 {
-class TrespassPackage
-{
-public:
-    virtual ~TrespassPackage();
-    void SetCrimeNumber(int ainumb);
-
-    char pad08[0xd0];
-    int iCrimeNumber;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x140df31e0
 void TrespassPackage::SetCrimeNumber(int ainumb)
 {
     iCrimeNumber = ainumb;
 }
-}   // namespace f4m_140df31e0
 
 // @f4 0x140df31f0
 namespace f4m_140df31f0 {
@@ -268,61 +229,25 @@ void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df32d0
 
 // @f4 0x140df32f0
-namespace f4m_140df32f0 {
-class ExtraDismemberedLimbs
-{
-public:
-    virtual ~ExtraDismemberedLimbs();
-    void SetEaten(bool abflag);
-
-    char pad08[0x14];
-    bool bEaten;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x140df32f0
 void ExtraDismemberedLimbs::SetEaten(bool abflag)
 {
     bEaten = abflag;
 }
-}   // namespace f4m_140df32f0
 
 // @f4 0x140df3300
-namespace f4m_140df3300 {
-class BSSimpleScaleController
-{
-public:
-    virtual ~BSSimpleScaleController();
-    void SetEndScale(float afEndScale);
-
-    char pad08[0x44];
-    float fEndScale;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x140df3300
 void BSSimpleScaleController::SetEndScale(float afEndScale)
 {
     fEndScale = afEndScale;
 }
-}   // namespace f4m_140df3300
 
 // @f4 0x140df3310
-namespace f4m_140df3310 {
-class BSSimpleScaleController
-{
-public:
-    virtual ~BSSimpleScaleController();
-    void SetEndTime(float afEndTime);
-
-    char pad08[0x48];
-    float fEndTime;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140df3310
 void BSSimpleScaleController::SetEndTime(float afEndTime)
 {
     fEndTime = afEndTime;
 }
-}   // namespace f4m_140df3310
 
 // @f4 0x140df3320
 namespace f4m_140df3320 {
@@ -563,25 +488,11 @@ void SetDwordBitAt440Mask80(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df3470
 
 // @f4 0x140df3490
-namespace f4m_140df3490 {
-class NiAVObject;
-
-class EquippedWeaponData
-{
-public:
-    virtual ~EquippedWeaponData();
-    void SetFireNode(NiAVObject* apFireNode);
-
-    char pad08[0x28];
-    NiAVObject* pFireNode;   // 0x30
-};
-
 // src: PC_PDB_2019 0x140df3490
 void EquippedWeaponData::SetFireNode(NiAVObject* apFireNode)
 {
     pFireNode = apFireNode;
 }
-}   // namespace f4m_140df3490
 
 // @f4 0x140df34a0
 namespace f4m_140df34a0 {
@@ -644,41 +555,18 @@ void Flags::FUN_140df34c0(uint32_t mask, bool on)
 }   // namespace f4m_140df34c0
 
 // @f4 0x140df34d0
-namespace f4m_140df34d0 {
-class FleePackage
-{
-public:
-    virtual ~FleePackage();
-    void SetFleeSucceeded(bool abflag);
-
-    char pad08[0xf2];
-    bool bFleeSucceeded;   // 0xFA
-};
-
 // src: PC_PDB_2019 0x140df34d0
 void FleePackage::SetFleeSucceeded(bool abflag)
 {
     bFleeSucceeded = abflag;
 }
-}   // namespace f4m_140df34d0
 
 // @f4 0x140df34e0
-namespace f4m_140df34e0 {
-class BSPathingActorAttributes
-{
-public:
-    void SetFloatHeight(float afFloatHeight);
-
-    char pad00[0x8];
-    float fFloatHeight;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140df34e0
 void BSPathingActorAttributes::SetFloatHeight(float afFloatHeight)
 {
     fFloatHeight = afFloatHeight;
 }
-}   // namespace f4m_140df34e0
 
 // @f4 0x140df34f0
 namespace f4m_140df34f0 {
@@ -736,22 +624,11 @@ bool ActorState::SetFlyState(FLY_STATE aeState)
 }   // namespace f4m_140df3510
 
 // @f4 0x140df3530
-namespace f4m_140df3530 {
-class Crime
-{
-public:
-    void SetGuardResponding(bool abflag);
-
-    char pad00[0x4c];
-    bool bguardrespond;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x140df3530
 void Crime::SetGuardResponding(bool abflag)
 {
     bguardrespond = abflag;
 }
-}   // namespace f4m_140df3530
 
 // @f4 0x140df3540
 namespace f4m_140df3540 {
@@ -778,22 +655,11 @@ void SetDwordBitAt2D0Mask10(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df3560
 
 // @f4 0x140df3580
-namespace f4m_140df3580 {
-class BSPathingActorAttributes
-{
-public:
-    void SetHeight(float afHeight);
-
-    char pad00[0x4];
-    float fHeight;   // 0x4
-};
-
 // src: PC_PDB_2019 0x140df3580
 void BSPathingActorAttributes::SetHeight(float afHeight)
 {
     fHeight = afHeight;
 }
-}   // namespace f4m_140df3580
 
 // @f4 0x140df3590
 namespace f4m_140df3590 {
@@ -846,23 +712,11 @@ void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
 }   // namespace f4m_140df35c0
 
 // @f4 0x140df35e0
-namespace f4m_140df35e0 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    void SetImmobile(bool abValue);
-
-    char pad08[0x90];
-    bool bImmobile;   // 0x98
-};
-
 // src: PC_PDB_2019 0x140df35e0
 void bhkCharacterControllerCinfo::SetImmobile(bool abValue)
 {
     bImmobile = abValue;
 }
-}   // namespace f4m_140df35e0
 
 // @f4 0x140df35f0
 namespace f4m_140df35f0 {
@@ -923,23 +777,11 @@ void FUN_140df3650(Object* apThis, unsigned int auiArg1)
 }   // namespace f4m_140df3650
 
 // @f4 0x140df3670
-namespace f4m_140df3670 {
-class GuardActorPackageData
-{
-public:
-    virtual ~GuardActorPackageData();
-    void SetInterruptMode(bool abmode);
-
-    char pad08[0x38];
-    bool bInterruptMode;   // 0x40
-};
-
 // src: PC_PDB_2019 0x140df3670
 void GuardActorPackageData::SetInterruptMode(bool abmode)
 {
     bInterruptMode = abmode;
 }
-}   // namespace f4m_140df3670
 
 // @f4 0x140df3680
 namespace f4m_140df3680 {
@@ -966,42 +808,18 @@ void SetDwordBitAt43CMask2(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df3690
 
 // @f4 0x140df36b0
-namespace f4m_140df36b0 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    void SetKeepScaledCharacterStep(bool abKeepStepSame);
-
-    char pad08[0x8c];
-    bool bKeepScaledCharacterStep;   // 0x94
-};
-
 // src: PC_PDB_2019 0x140df36b0
 void bhkCharacterControllerCinfo::SetKeepScaledCharacterStep(bool abKeepStepSame)
 {
     bKeepScaledCharacterStep = abKeepStepSame;
 }
-}   // namespace f4m_140df36b0
 
 // @f4 0x140df36c0
-namespace f4m_140df36c0 {
-class FleePackage
-{
-public:
-    virtual ~FleePackage();
-    void SetKnowsTarget(bool abflag);
-
-    char pad08[0xf3];
-    bool bknowstarget;   // 0xFB
-};
-
 // src: PC_PDB_2019 0x140df36c0
 void FleePackage::SetKnowsTarget(bool abflag)
 {
     bknowstarget = abflag;
 }
-}   // namespace f4m_140df36c0
 
 // @f4 0x140df36d0
 namespace f4m_140df36d0 {
@@ -1181,25 +999,11 @@ void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df3f90
 
 // @f4 0x140df3fb0
-namespace f4m_140df3fb0 {
-class bhkWorld;
-
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    void SetWorld(bhkWorld* apWorld);
-
-    char pad08[0x10];
-    bhkWorld* pWorld;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140df3fb0
 void bhkCharacterControllerCinfo::SetWorld(bhkWorld* apWorld)
 {
     pWorld = apWorld;
 }
-}   // namespace f4m_140df3fb0
 
 // @f4 0x140df3fc0
 namespace f4m_140df3fc0 {

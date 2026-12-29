@@ -4,6 +4,8 @@
 #include <string.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSShader.h"
+#include "NiTexture.h"
 
 // @f4 0x142833440
 namespace f4m_142833440 {
@@ -152,32 +154,11 @@ Obj* FUN_1428339f0(Obj* self) { return (Obj*)((char*)self + 0x218); }
 }   // namespace f4m_1428339f0
 
 // @f4 0x142833a00
-namespace f4m_142833a00 {
-namespace BSGraphics {
-class Texture;
-}
-
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-
-    char pad08[0x30];
-    BSGraphics::Texture* pRendererTexture;   // 0x38
-};
-
-class BSShader
-{
-public:
-    static BSGraphics::Texture* QBSGraphicsTexture(NiTexture* apTexture);
-};
-
 // src: PC_PDB_2019 0x142833a00
 BSGraphics::Texture* BSShader::QBSGraphicsTexture(NiTexture* apTexture)
 {
     return apTexture ? apTexture->pRendererTexture : 0;
 }
-}   // namespace f4m_142833a00
 
 // @f4 0x142833a10
 namespace f4m_142833a10 {

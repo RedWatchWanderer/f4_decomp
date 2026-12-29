@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
+#include "RandomChanceChildSelector.h"
+#include "WeightedRandomChildSelector.h"
 
 // @f4 0x1410c3000
 namespace f4m_1410c3000 {
@@ -543,29 +547,11 @@ extern "C" void FUN_1410c3af0(uint32_t* value, Buffer_1402abb20* buffer)
 }   // namespace f4m_1410c3af0
 
 // @f4 0x1410c3b40
-namespace f4m_1410c3b40 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
-
-class RandomChanceChildSelector
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-};
-
 // src: PC_PDB_2019 0x1410c3b40
 void RandomChanceChildSelector::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->LoadDataEndian(this, 4, 4);
 }
-}   // namespace f4m_1410c3b40
 
 // @f4 0x1410c3b60
 namespace f4m_1410c3b60 {
@@ -605,29 +591,11 @@ void FUN_1410c3d70(const uint32_t* value, ByteWriter_1410c3d70* writer)
 }   // namespace f4m_1410c3d70
 
 // @f4 0x1410c3dc0
-namespace f4m_1410c3dc0 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
-
-class WeightedRandomChildSelector
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-};
-
 // src: PC_PDB_2019 0x1410c3dc0
 void WeightedRandomChildSelector::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->LoadDataEndian(this, 4, 4);
 }
-}   // namespace f4m_1410c3dc0
 
 // @f4 0x1410c3de0
 namespace f4m_1410c3de0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "MovementTweenerAgentFixedDelta.h"
 
 // @f4 0x1424f8060
 namespace f4m_1424f8060 {
@@ -233,35 +234,18 @@ void* FUN_1424f8360()
 }   // namespace f4m_1424f8360
 
 // @f4 0x1424f83c0
-namespace f4m_1424f83c0 {
-class MovementTweenerAgentFixedDelta
-{
-public:
-    virtual ~MovementTweenerAgentFixedDelta();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1424f83c0
 unsigned char MovementTweenerAgentFixedDelta::GetAgentSaveType() const
 {
     return 0x13;
 }
-}   // namespace f4m_1424f83c0
 
 // @f4 0x1424f83d0
-namespace f4m_1424f83d0 {
-class MovementTweenerAgentFixedDelta
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x1424f83d0
 unsigned char MovementTweenerAgentFixedDelta::QClassAgentSaveType()
 {
     return 0x13;
 }
-}   // namespace f4m_1424f83d0
 
 // @f4 0x1424f86c0
 namespace f4m_1424f86c0 {

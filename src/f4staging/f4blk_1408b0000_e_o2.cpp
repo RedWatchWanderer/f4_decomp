@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "CombatPathingSearchPolicyCovered.h"
+#include "NiPoint3.h"
 
 // @f4 0x1408be0a0
 namespace f4m_1408be0a0 {
@@ -341,27 +343,6 @@ void CombatMathUtilities_GenericShapeArraySmall320::SetAllocSize(uint32_t newSiz
 }   // namespace f4m_1408be830
 
 // @f4 0x1408be8c0
-namespace f4m_1408be8c0 {
-class NiPoint3
-{
-public:
-    float GetZAngleFromVector() const;
-
-    float x;   // 0x0
-    float y;   // 0x4
-    float z;   // 0x8
-};
-
-class CombatPathingSearchPolicyCovered
-{
-public:
-    void SetData(const NiPoint3& arStart, const NiPoint3& arDirection);
-
-    char pad00[0x18];
-    NiPoint3 Start;   // 0x18
-    float fDirection;   // 0x24
-};
-
 // src: PC_PDB_2019 0x1408be8c0
 void CombatPathingSearchPolicyCovered::SetData(const NiPoint3& arStart, const NiPoint3& arDirection)
 {
@@ -370,7 +351,6 @@ void CombatPathingSearchPolicyCovered::SetData(const NiPoint3& arStart, const Ni
     Start.z = arStart.z;
     fDirection = arDirection.GetZAngleFromVector();
 }
-}   // namespace f4m_1408be8c0
 
 // @f4 0x1408be970
 namespace f4m_1408be970 {

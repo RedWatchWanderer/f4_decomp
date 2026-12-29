@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "PathingRequest.h"
+#include "PathingRequestClosePoint.h"
+#include "PathingRequestSafeStraightLine.h"
 
 // @f4 0x140798010
 namespace f4m_140798010 {
@@ -678,60 +681,18 @@ int FUN_140798730()
 }   // namespace f4m_140798730
 
 // @f4 0x140798770
-namespace f4m_140798770 {
-class BSPathingStreamWrite;
-
-class PathingRequest
-{
-public:
-    virtual ~PathingRequest();
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
-class PathingRequestClosePoint : public PathingRequest
-{
-};
-
-class PathingRequestSafeStraightLine : public PathingRequestClosePoint
-{
-public:
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140798770
 void PathingRequestSafeStraightLine::Write(BSPathingStreamWrite& arStream) const
 {
     PathingRequest::Write(arStream);
 }
-}   // namespace f4m_140798770
 
 // @f4 0x140798780
-namespace f4m_140798780 {
-class BSPathingStreamRead;
-
-class PathingRequest
-{
-public:
-    virtual ~PathingRequest();
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
-class PathingRequestClosePoint : public PathingRequest
-{
-};
-
-class PathingRequestSafeStraightLine : public PathingRequestClosePoint
-{
-public:
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140798780
 void PathingRequestSafeStraightLine::Read(BSPathingStreamRead& arStream)
 {
     PathingRequest::Read(arStream);
 }
-}   // namespace f4m_140798780
 
 // @f4 0x140798790
 namespace f4m_140798790 {
@@ -1131,46 +1092,18 @@ void FUN_140798b80(void*, BSPathingRequest* product)
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140798ba0
-namespace f4m_140798ba0 {
-class TESObjectREFR;
-
-class PathingRequestSafeStraightLine
-{
-public:
-    virtual ~PathingRequestSafeStraightLine();
-    TESObjectREFR* GetTarget() const;
-
-    char pad08[0x180];
-    TESObjectREFR* pTarget;   // 0x188
-};
-
 // src: PC_PDB_2019 0x140798ba0
 TESObjectREFR* PathingRequestSafeStraightLine::GetTarget() const
 {
     return pTarget;
 }
-}   // namespace f4m_140798ba0
 
 // @f4 0x140798bb0
-namespace f4m_140798bb0 {
-class TESObjectREFR;
-
-class PathingRequestSafeStraightLine
-{
-public:
-    virtual ~PathingRequestSafeStraightLine();
-    void SetTarget(TESObjectREFR* apTarget);
-
-    char pad08[0x180];
-    TESObjectREFR* pTarget;   // 0x188
-};
-
 // src: PC_PDB_2019 0x140798bb0
 void PathingRequestSafeStraightLine::SetTarget(TESObjectREFR* apTarget)
 {
     pTarget = apTarget;
 }
-}   // namespace f4m_140798bb0
 
 // @f4 0x140798bc0
 namespace f4m_140798bc0 {

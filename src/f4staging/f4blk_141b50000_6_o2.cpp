@@ -7,6 +7,7 @@
 #include <wchar.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "BSSystemDir.h"
 
 // @f4 0x141b56010
 #pragma push_macro("RET_T")
@@ -690,20 +691,11 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
 }   // namespace f4m_141b56a50
 
 // @f4 0x141b56b30
-namespace f4m_141b56b30 {
-class BSSystemDir
-{
-public:
-    static bool MakePartialDirPath(const char* apPath, unsigned __int64 aStartLoc);
-    static bool MakeEntireDirPath(const char* apPath);
-};
-
 // src: PC_PDB_2019 0x141b56b30
 bool BSSystemDir::MakeEntireDirPath(const char* apPath)
 {
     return MakePartialDirPath(apPath, 0);
 }
-}   // namespace f4m_141b56b30
 
 // @f4 0x141b56b40
 namespace f4m_141b56b40 {

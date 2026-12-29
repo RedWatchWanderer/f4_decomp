@@ -3,86 +3,43 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
+#include "BSShadowDirectionalLight.h"
+#include "BSShadowLight.h"
 
 // @f4 0x1428ca000
-namespace f4m_1428ca000 {
-class BSShadowLight
-{
-public:
-    virtual ~BSShadowLight();
-    virtual bool GetIsFrustumLight() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1428ca000
 bool BSShadowLight::GetIsFrustumLight() const
 {
     return false;
 }
-}   // namespace f4m_1428ca000
 
 // @f4 0x1428ca010
-namespace f4m_1428ca010 {
-class BSShadowLight
-{
-public:
-    virtual ~BSShadowLight();
-    virtual bool GetIsParabolicLight() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1428ca010
 bool BSShadowLight::GetIsParabolicLight() const
 {
     return false;
 }
-}   // namespace f4m_1428ca010
 
 // @f4 0x1428ca020
-namespace f4m_1428ca020 {
-class BSShadowLight
-{
-public:
-    virtual ~BSShadowLight();
-    virtual bool GetIsShadowLight() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1428ca020
 bool BSShadowLight::GetIsShadowLight() const
 {
     return true;
 }
-}   // namespace f4m_1428ca020
 
 // @f4 0x1428ca030
-namespace f4m_1428ca030 {
-class BSShadowLight
-{
-public:
-    virtual ~BSShadowLight();
-    virtual bool GetNeedsClipPlanes() const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1428ca030
 bool BSShadowLight::GetNeedsClipPlanes() const
 {
     return false;
 }
-}   // namespace f4m_1428ca030
 
 // @f4 0x1428ca040
-namespace f4m_1428ca040 {
-class BSShadowLight
-{
-public:
-    virtual ~BSShadowLight();
-    virtual unsigned int GetPassExtraParam(unsigned int) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1428ca040
 unsigned int BSShadowLight::GetPassExtraParam(unsigned int) const
 {
     return 0;
 }
-}   // namespace f4m_1428ca040
 
 // @f4 0x1428ca050
 namespace f4m_1428ca050 {
@@ -240,21 +197,10 @@ BSShadowDirectionalLight::~BSShadowDirectionalLight() throw()
 }   // namespace f4m_1428ca600
 
 // @f4 0x1428ca700
-namespace f4m_1428ca700 {
-class BSCullingGroup;
-
-class BSShadowDirectionalLight
-{
-public:
-    virtual ~BSShadowDirectionalLight();
-    virtual void Accumulate(BSCullingGroup*);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1428ca700
 void BSShadowDirectionalLight::Accumulate(BSCullingGroup*)
 {
 }
-}   // namespace f4m_1428ca700
 
 // @f4 0x1428ca710
 namespace f4m_1428ca710 {
@@ -340,21 +286,12 @@ void FUN_1428ca710(BSShadowDirectionalLightView* light, uint32_t mask)
 }   // namespace f4m_1428ca710
 
 // @f4 0x1428ca780
-namespace f4m_1428ca780 {
-class BSShadowDirectionalLight
-{
-public:
-    virtual ~BSShadowDirectionalLight();
-    virtual unsigned int GetPassExtraParam(unsigned int auiAccumFlag) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1428ca780
 unsigned int BSShadowDirectionalLight::GetPassExtraParam(unsigned int auiAccumFlag) const
 {
     (void)this;
     return auiAccumFlag;
 }
-}   // namespace f4m_1428ca780
 
 // @f4 0x1428ca790
 namespace f4m_1428ca790 {

@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "AutoVanityState.h"
+#include "CombatAIFormulas.h"
 
 // @f4 0x141241140
 namespace f4m_141241140 {
@@ -272,27 +274,15 @@ float FUN_141241830(void* a, void* b)
 }   // namespace f4m_141241830
 
 // @f4 0x141241860
-namespace f4m_141241860 {
-class Actor;
-
 extern float DAT_1437227f0;   // the value of the setting fCombatFindAttackLocationSearchDistanceMin
 extern float DAT_143722808;   // the value of the setting fCombatFindAttackLocationSearchDistanceMid
 extern float DAT_143722820;   // the value of the setting fCombatFindAttackLocationSearchDistanceMax
-
-class CombatAIFormulas
-{
-public:
-    static float Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax);
-    static float CalcOffensiveMultOffset(Actor* apActor);
-    static float CalcFindAttackLocationSearchDistance(Actor* apActor);
-};
 
 // src: PC_PDB_2019 0x141241860
 float CombatAIFormulas::CalcFindAttackLocationSearchDistance(Actor* apActor)
 {
     return Interpolate(CalcOffensiveMultOffset(apActor), DAT_1437227f0, DAT_143722808, DAT_143722820);
 }
-}   // namespace f4m_141241860
 
 // @f4 0x1412418a0
 namespace f4m_1412418a0 {
@@ -728,14 +718,6 @@ void FUN_141241c10(AutoVanityStateView* state)
 }   // namespace f4m_141241c10
 
 // @f4 0x141241e40
-namespace f4m_141241e40 {
-class AutoVanityState
-{
-public:
-    virtual ~AutoVanityState();
-    virtual void End();   // slot 10 in the game
-};
-
 namespace SendHUDMessage {
 void AutoVanityMode(bool abStart);
 }
@@ -745,7 +727,6 @@ void AutoVanityState::End()
 {
     SendHUDMessage::AutoVanityMode(false);
 }
-}   // namespace f4m_141241e40
 
 // @f4 0x141241e50
 namespace f4m_141241e50 {

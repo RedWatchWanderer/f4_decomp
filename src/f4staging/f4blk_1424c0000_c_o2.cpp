@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSPathSmootherPOVSearch.h"
 
 // @f4 0x1424cc000
 namespace f4m_1424cc000 {
@@ -2358,19 +2359,6 @@ bool FUN_1424ccf70(BSPathSmootherPOVSearch* object, void** argument)
 }   // namespace f4m_1424ccf70
 
 // @f4 0x1424ccf90
-namespace f4m_1424ccf90 {
-class BSPathSmootherPOVSearch
-{
-private:
-    void AddStartPOV();
-    void AddPOVsFromTrianglePath();
-    void AddGoalPOV();
-    void AddPOVsFromAvoidNodes();
-    void AddPOVsFromStaticAvoidNodes();
-    void AddGoalPOVsForGoalsOnNavMeshEdge();
-    void BuildPOVList();
-};
-
 // src: PC_PDB_2019 0x1424ccf90
 void BSPathSmootherPOVSearch::BuildPOVList()
 {
@@ -2381,7 +2369,6 @@ void BSPathSmootherPOVSearch::BuildPOVList()
     AddPOVsFromStaticAvoidNodes();
     AddGoalPOVsForGoalsOnNavMeshEdge();
 }
-}   // namespace f4m_1424ccf90
 
 // @f4 0x1424ccfe0
 namespace f4m_1424ccfe0 {

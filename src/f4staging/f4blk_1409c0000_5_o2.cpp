@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "PassengerInteraction.h"
 
 // @f4 0x1409c5210
 namespace f4m_1409c5210 {
@@ -272,20 +273,11 @@ unsigned int FUN_1409c55e0(const PassengerInteraction*)
 }   // namespace f4m_1409c55e0
 
 // @f4 0x1409c55f0
-namespace f4m_1409c55f0 {
-class PassengerInteraction
-{
-public:
-    virtual ~PassengerInteraction();
-    virtual bool CanInteractionTeleport() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1409c55f0
 bool PassengerInteraction::CanInteractionTeleport() const
 {
     return false;
 }
-}   // namespace f4m_1409c55f0
 
 // @f4 0x1409c56f0
 namespace f4m_1409c56f0 {

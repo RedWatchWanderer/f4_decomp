@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1421e0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_TreeCacheMeshBase.h"
+#include "Scaleform_Render_TreeCacheNode.h"
+#include "Scaleform_Render_TreeCacheShapeLayer.h"
 
 
 // @f4 0x1421e2530
@@ -30,17 +33,8 @@ int FUN_1421e2530(Object* apArg1)
 }   // namespace f4m_1421e2530
 
 // @f4 0x1421e2a20
-namespace f4m_1421e2a20 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheShapeLayer
-{
-public:
-    virtual ~TreeCacheShapeLayer();
-    void updateSortKey();
-    virtual void propagate3DFlag(unsigned int parent3D);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1421e2a20
 void TreeCacheShapeLayer::propagate3DFlag(unsigned int parent3D)
 {
@@ -48,7 +42,6 @@ void TreeCacheShapeLayer::propagate3DFlag(unsigned int parent3D)
 }
 }
 }
-}   // namespace f4m_1421e2a20
 
 // @f4 0x1421e2a30
 namespace f4m_1421e2a30 {
@@ -484,29 +477,8 @@ void TreeCacheShapeLayer::propagateEdgeAA(EdgeAAMode parentEdgeAA)
 }   // namespace f4m_1421e2a30
 
 // @f4 0x1421e2ac0
-namespace f4m_1421e2ac0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode
-{
-public:
-    virtual ~TreeCacheNode();
-
-    char pad08[0x42];
-    unsigned short Flags;   // 0x4A
-};
-
-class TreeCacheMeshBase : public TreeCacheNode
-{
-};
-
-class TreeCacheShapeLayer : public TreeCacheMeshBase
-{
-public:
-    void updateSortKey();
-    virtual void propagateMaskFlag(unsigned int partOfMask);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1421e2ac0
 void TreeCacheShapeLayer::propagateMaskFlag(unsigned int partOfMask)
 {
@@ -519,7 +491,6 @@ void TreeCacheShapeLayer::propagateMaskFlag(unsigned int partOfMask)
 }
 }
 }
-}   // namespace f4m_1421e2ac0
 
 // @f4 0x1421e2ae0
 namespace f4m_1421e2ae0 {

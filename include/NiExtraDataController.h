@@ -1,0 +1,25 @@
+// NiExtraDataController
+// Generated from PC_PDB_2019 for the functions of this class.
+#pragma once
+#include "f4_common.h"
+#include "BSFixedString.h"
+#include "NiSingleInterpController.h"
+
+class NiObject;
+class NiObjectNET;
+class NiStream;
+
+class NiExtraDataController : public NiSingleInterpController
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27
+    virtual void LinkObject(NiStream& kStream);   // slot 28
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29
+    virtual void SaveBinary(NiStream& kStream);   // slot 30
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31
+protected:
+    virtual bool InterpTargetIsCorrectType(NiObjectNET*) const;   // slot 63
+
+    BSFixedString m_kExtraDataName;   // 0x50
+    char pad58[0x8];
+};

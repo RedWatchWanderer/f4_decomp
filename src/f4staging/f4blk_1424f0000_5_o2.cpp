@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "ISelectIdleFilter.h"
+#include "MovementSelectIdleUtils_SelectClosestIdleToPath.h"
 
 // @f4 0x1424f58f0
 namespace f4m_1424f58f0 {
@@ -503,39 +505,20 @@ bool IMovementQueryPathFollowing::FindPointOnPath(float afDistance, NiPoint3A& a
 }   // namespace f4m_1424f5df0
 
 // @f4 0x1424f5e30
-namespace f4m_1424f5e30 {
-struct ISelectIdleFilter
-{
-    virtual ~ISelectIdleFilter();
-    virtual bool QTweenabilityRequired() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1424f5e30
 bool ISelectIdleFilter::QTweenabilityRequired() const
 {
     return true;
 }
-}   // namespace f4m_1424f5e30
 
 // @f4 0x1424f5e40
-namespace f4m_1424f5e40 {
 namespace MovementSelectIdleUtils {
-struct SelectClosestIdleToPath
-{
-    virtual ~SelectClosestIdleToPath();
-    virtual bool QTweenabilityRequired() const;   // slot 2 in the game
-
-    char pad08[0x1d];
-    bool bTweenabilityRequired;   // 0x25
-};
-
 // src: PC_PDB_2019 0x1424f5e40
 bool SelectClosestIdleToPath::QTweenabilityRequired() const
 {
     return bTweenabilityRequired;
 }
 }
-}   // namespace f4m_1424f5e40
 
 // @f4 0x1424f5e50
 namespace f4m_1424f5e50 {

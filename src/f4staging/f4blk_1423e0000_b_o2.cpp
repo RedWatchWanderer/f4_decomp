@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "Scaleform_Render_Text_LineBuffer.h"
+#include "Scaleform_Render_Text_LineBufferGeometry.h"
 
 // @f4 0x1423eb0f0
 namespace f4m_1423eb0f0 {
@@ -1322,26 +1324,9 @@ void GArr::FUN_1423eb930(void* alloc, size_t newSize) {
 }   // namespace f4m_1423eb930
 
 // @f4 0x1423ebdc0
-namespace f4m_1423ebdc0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct LineBufferGeometry
-{
-    unsigned int FirstVisibleLinePos;   // 0x0
-    char pad04[0x20];
-    unsigned char Flags;   // 0x24
-};
-
-class LineBuffer
-{
-public:
-    void SetFirstVisibleLine(unsigned int line);
-
-    char pad00[0x20];
-    LineBufferGeometry Geom;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1423ebdc0
 void LineBuffer::SetFirstVisibleLine(unsigned int line)
 {
@@ -1352,28 +1337,11 @@ void LineBuffer::SetFirstVisibleLine(unsigned int line)
 }
 }
 }
-}   // namespace f4m_1423ebdc0
 
 // @f4 0x1423ebdd0
-namespace f4m_1423ebdd0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct LineBufferGeometry
-{
-    char pad00[0x20];
-    unsigned int HScrollOffset;   // 0x20
-};
-
-class LineBuffer
-{
-public:
-    void SetHScrollOffset(unsigned int offset);
-
-    char pad00[0x20];
-    LineBufferGeometry Geom;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1423ebdd0
 void LineBuffer::SetHScrollOffset(unsigned int offset)
 {
@@ -1382,7 +1350,6 @@ void LineBuffer::SetHScrollOffset(unsigned int offset)
 }
 }
 }
-}   // namespace f4m_1423ebdd0
 
 // @f4 0x1423ebde0
 namespace f4m_1423ebde0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "MovementPathManagerAgentLoadedAreaMonitor.h"
 
 // @f4 0x14253f100
 namespace f4m_14253f100 {
@@ -147,35 +148,18 @@ void* FUN_14253f280()
 }   // namespace f4m_14253f280
 
 // @f4 0x14253f2e0
-namespace f4m_14253f2e0 {
-class MovementPathManagerAgentLoadedAreaMonitor
-{
-public:
-    virtual ~MovementPathManagerAgentLoadedAreaMonitor();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14253f2e0
 unsigned char MovementPathManagerAgentLoadedAreaMonitor::GetAgentSaveType() const
 {
     return 0x11;
 }
-}   // namespace f4m_14253f2e0
 
 // @f4 0x14253f2f0
-namespace f4m_14253f2f0 {
-class MovementPathManagerAgentLoadedAreaMonitor
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x14253f2f0
 unsigned char MovementPathManagerAgentLoadedAreaMonitor::QClassAgentSaveType()
 {
     return 0x11;
 }
-}   // namespace f4m_14253f2f0
 
 // @f4 0x14253f300
 namespace f4m_14253f300 {

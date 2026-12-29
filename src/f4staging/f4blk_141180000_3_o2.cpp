@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "CombatState.h"
 
 // @f4 0x1411831a0
 namespace f4m_1411831a0 {
@@ -400,23 +401,11 @@ void FUN_141183a90(HashMap_141183a90* map, const uint32_t* key, void* value)
 }   // namespace f4m_141183a90
 
 // @f4 0x141183bc0
-namespace f4m_141183bc0 {
-class Actor;
-class BGSWorldLocation;
-
-class CombatState
-{
-public:
-    void ModifyUnreachableTargetDistance(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance, bool abMax);
-    void SetUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance);
-};
-
 // src: PC_PDB_2019 0x141183bc0
 void CombatState::SetUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance)
 {
     ModifyUnreachableTargetDistance(apTarget, arTargetWorldLoc, afDistance, false);
 }
-}   // namespace f4m_141183bc0
 
 // @f4 0x141183c00
 namespace f4m_141183c00 {

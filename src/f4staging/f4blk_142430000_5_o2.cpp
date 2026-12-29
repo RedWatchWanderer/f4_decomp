@@ -5,39 +5,27 @@
 #include <stdarg.h>
 #include <windows.h>
 #include <math.h>
+#include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_GlyphFitter.h"
+#include "Scaleform_Render_ImgBlurWrapperX.h"
+#include "Scaleform_Render_ImgBlurWrapperY.h"
+#include "Scaleform_Render_Rasterizer.h"
+#include "Scaleform_Render_StrokeScaler.h"
+#include "Scaleform_Render_TextMeshProvider.h"
 
 // @f4 0x142435010
-namespace f4m_142435010 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual void GetMesh(unsigned int, TessMesh*) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x142435010
 void StrokeScaler::GetMesh(unsigned int, TessMesh*) const
 {
 }
 }
 }
-}   // namespace f4m_142435010
 
 // @f4 0x142435020
-namespace f4m_142435020 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual unsigned int GetMeshCount() const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x142435020
 unsigned int StrokeScaler::GetMeshCount() const
 {
@@ -45,19 +33,10 @@ unsigned int StrokeScaler::GetMeshCount() const
 }
 }
 }
-}   // namespace f4m_142435020
 
 // @f4 0x142435030
-namespace f4m_142435030 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x142435030
 unsigned int StrokeScaler::GetMeshTriangleCount(unsigned int) const
 {
@@ -65,19 +44,10 @@ unsigned int StrokeScaler::GetMeshTriangleCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_142435030
 
 // @f4 0x142435040
-namespace f4m_142435040 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x142435040
 unsigned int StrokeScaler::GetMeshVertexCount(unsigned int) const
 {
@@ -85,22 +55,10 @@ unsigned int StrokeScaler::GetMeshVertexCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_142435040
 
 // @f4 0x142435050
-namespace f4m_142435050 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    int GetMinX() const;
-
-    char pad08[0x2a0];
-    int MinX;   // 0x2A8
-};
-
 // src: PC_PDB_2019 0x142435050
 int Rasterizer::GetMinX() const
 {
@@ -108,7 +66,6 @@ int Rasterizer::GetMinX() const
 }
 }
 }
-}   // namespace f4m_142435050
 
 // @f4 0x142435060
 namespace f4m_142435060 {
@@ -442,38 +399,18 @@ unsigned int FUN_1424351c0(void* a_unused, const FlaggedWordRef_1424351c0& a_ref
 }   // namespace f4m_1424351c0
 
 // @f4 0x1424351d0
-namespace f4m_1424351d0 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual void GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1424351d0
 void StrokeScaler::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
 }
 }
-}   // namespace f4m_1424351d0
 
 // @f4 0x1424351e0
-namespace f4m_1424351e0 {
 namespace Scaleform {
 namespace Render {
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    int GetUnitsPerPixelY() const;
-
-    char pad08[0x100];
-    int UnitsPerPixelY;   // 0x108
-};
-
 // src: PC_PDB_2019 0x1424351e0
 int GlyphFitter::GetUnitsPerPixelY() const
 {
@@ -481,7 +418,6 @@ int GlyphFitter::GetUnitsPerPixelY() const
 }
 }
 }
-}   // namespace f4m_1424351e0
 
 // @f4 0x1424351f0
 namespace f4m_1424351f0 {
@@ -507,16 +443,8 @@ int Counter_1424351f0::FUN_1424351f0()
 }   // namespace f4m_1424351f0
 
 // @f4 0x142435250
-namespace f4m_142435250 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual unsigned int GetVertexCount() const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x142435250
 unsigned int StrokeScaler::GetVertexCount() const
 {
@@ -524,22 +452,10 @@ unsigned int StrokeScaler::GetVertexCount() const
 }
 }
 }
-}   // namespace f4m_142435250
 
 // @f4 0x142435260
-namespace f4m_142435260 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-struct TessVertex;
-
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual unsigned int GetVertices(TessMesh*, TessVertex*, unsigned int) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x142435260
 unsigned int StrokeScaler::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 {
@@ -547,21 +463,10 @@ unsigned int StrokeScaler::GetVertices(TessMesh*, TessVertex*, unsigned int) con
 }
 }
 }
-}   // namespace f4m_142435260
 
 // @f4 0x142435270
-namespace f4m_142435270 {
 namespace Scaleform {
 namespace Render {
-class ImgBlurWrapperX
-{
-public:
-    unsigned int GetWidth() const;
-
-    char pad00[0x14];
-    unsigned int W;   // 0x14
-};
-
 // src: PC_PDB_2019 0x142435270
 unsigned int ImgBlurWrapperX::GetWidth() const
 {
@@ -569,21 +474,10 @@ unsigned int ImgBlurWrapperX::GetWidth() const
 }
 }
 }
-}   // namespace f4m_142435270
 
 // @f4 0x142435280
-namespace f4m_142435280 {
 namespace Scaleform {
 namespace Render {
-class ImgBlurWrapperY
-{
-public:
-    unsigned int GetWidth() const;
-
-    char pad00[0x18];
-    unsigned int H;   // 0x18
-};
-
 // src: PC_PDB_2019 0x142435280
 unsigned int ImgBlurWrapperY::GetWidth() const
 {
@@ -591,7 +485,6 @@ unsigned int ImgBlurWrapperY::GetWidth() const
 }
 }
 }
-}   // namespace f4m_142435280
 
 // @f4 0x142435290
 namespace f4m_142435290 {
@@ -802,18 +695,8 @@ bool FUN_1424353d0(const uint64_t* self)
 }   // namespace f4m_1424353d0
 
 // @f4 0x1424353e0
-namespace f4m_1424353e0 {
 namespace Scaleform {
 namespace Render {
-enum MeshUseStatus : int;
-
-class TextMeshProvider
-{
-public:
-    MeshUseStatus GetMeshUseStatus() const;
-    bool IsInUse() const;
-};
-
 // src: PC_PDB_2019 0x1424353e0
 bool TextMeshProvider::IsInUse() const
 {
@@ -823,7 +706,6 @@ bool TextMeshProvider::IsInUse() const
 }
 }
 }
-}   // namespace f4m_1424353e0
 
 // @f4 0x142435480
 namespace f4m_142435480 {
@@ -1051,22 +933,14 @@ void GlyphCache::OnBeginFrame()
 }   // namespace f4m_142435570
 
 // @f4 0x1424355c0
-namespace f4m_1424355c0 {
 namespace Scaleform {
 namespace Render {
-class GlyphCache
-{
-public:
-    void OnEndFrame();
-};
-
 // src: PC_PDB_2019 0x1424355c0
 void GlyphCache::OnEndFrame()
 {
 }
 }
 }
-}   // namespace f4m_1424355c0
 
 // @f4 0x1424355d0
 namespace f4m_1424355d0 {

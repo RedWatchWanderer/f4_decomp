@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140890000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatBehaviorController.h"
+#include "CombatController.h"
 
 
 // @f4 0x14089fe70
@@ -75,27 +77,6 @@ void ListenerOwner::FUN_14089fe70(void* arg)
 }   // namespace f4m_14089fe70
 
 // @f4 0x14089ff80
-namespace f4m_14089ff80 {
-class CombatBehaviorController;
-
-class CombatController
-{
-public:
-    bool UpdateStance();
-    void PauseCombat();
-
-    char pad00[0x60];
-    CombatBehaviorController* pBehaviorController;   // 0x60
-    char pad68[0x123];
-    bool bPaused;   // 0x18B
-};
-
-class CombatBehaviorController
-{
-public:
-    void Abort();
-};
-
 // src: PC_PDB_2019 0x14089ff80
 void CombatController::PauseCombat()
 {
@@ -103,54 +84,20 @@ void CombatController::PauseCombat()
     pBehaviorController->Abort();
     UpdateStance();
 }
-}   // namespace f4m_14089ff80
 
 // @f4 0x14089ffb0
-namespace f4m_14089ffb0 {
-class CombatController
-{
-public:
-    void UnPauseCombat();
-protected:
-    void StartBehaviorController();
-
-public:
-    char pad00[0x18b];
-    bool bPaused;   // 0x18B
-};
-
 // src: PC_PDB_2019 0x14089ffb0
 void CombatController::UnPauseCombat()
 {
     bPaused = false;
     StartBehaviorController();
 }
-}   // namespace f4m_14089ffb0
 
 // @f4 0x14089ffd0
-namespace f4m_14089ffd0 {
-class CombatBehaviorController
-{
-public:
-    void Abort();
-};
-
-class CombatController
-{
-public:
-    void ShutdownCombat();
-protected:
-    void StartBehaviorController();
-
-public:
-    char pad00[0x60];
-    CombatBehaviorController* pBehaviorController;   // 0x60
-};
-
 // src: PC_PDB_2019 0x14089ffd0
 void CombatController::ShutdownCombat()
 {
     pBehaviorController->Abort();
     StartBehaviorController();
 }
-}   // namespace f4m_14089ffd0
+

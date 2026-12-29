@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hknpVehicleDefaultAerodynamics.h"
 
 // @f4 0x141f95060
 namespace f4m_141f95060 {
@@ -436,26 +437,11 @@ float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) co
 }   // namespace f4m_141f959f0
 
 // @f4 0x141f95a30
-namespace f4m_141f95a30 {
-class hknpVehicleDefaultAerodynamics
-{
-public:
-    virtual ~hknpVehicleDefaultAerodynamics();
-    virtual float calcAerodynamicLift(float forwardVelocity) const;   // slot 6 in the game
-
-    char pad08[0x8];
-    float m_airDensity;   // 0x10
-    float m_frontalArea;   // 0x14
-    char pad18[0x4];
-    float m_liftCoefficient;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x141f95a30
 float hknpVehicleDefaultAerodynamics::calcAerodynamicLift(float forwardVelocity) const
 {
     return m_airDensity * 0.5f * m_liftCoefficient * m_frontalArea * forwardVelocity * forwardVelocity;
 }
-}   // namespace f4m_141f95a30
 
 // @f4 0x141f95a50
 namespace f4m_141f95a50 {

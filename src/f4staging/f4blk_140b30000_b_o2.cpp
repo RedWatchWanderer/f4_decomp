@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "nsLevelUpMenu_LevelUpPromptRequest.h"
 
 // @f4 0x140b3b020
 namespace f4m_140b3b020 {
@@ -657,24 +658,17 @@ void* FUN_140b3ba40()
 }   // namespace f4m_140b3ba40
 
 // @f4 0x140b3baa0
-namespace f4m_140b3baa0 {
 namespace nsLevelUpMenu {
-class LevelUpPromptRequest
-{
-public:
-    virtual ~LevelUpPromptRequest();
-    virtual void onPromptPressed();   // slot 1 in the game
-};
-
 void ShowMenu(bool abFromPipboy);
+}
 
+namespace nsLevelUpMenu {
 // src: PC_PDB_2019 0x140b3baa0
 void LevelUpPromptRequest::onPromptPressed()
 {
     ShowMenu(false);
 }
 }
-}   // namespace f4m_140b3baa0
 
 // @f4 0x140b3bab0
 namespace f4m_140b3bab0 {

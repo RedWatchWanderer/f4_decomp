@@ -7,6 +7,8 @@
 #include <Windows.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSSmallBlockAllocator.h"
+#include "BSThread.h"
 
 // @f4 0x141b1c120
 namespace f4m_141b1c120 {
@@ -219,19 +221,11 @@ bool BSSmallBlockAllocator::GetPoolStats(MemoryPoolStats* apStats, unsigned int 
 }   // namespace f4m_141b1c280
 
 // @f4 0x141b1c370
-namespace f4m_141b1c370 {
-class BSSmallBlockAllocator
-{
-public:
-    unsigned int QTotalPools() const;
-};
-
 // src: PC_PDB_2019 0x141b1c370
 unsigned int BSSmallBlockAllocator::QTotalPools() const
 {
     return 0x40;
 }
-}   // namespace f4m_141b1c370
 
 // @f4 0x141b1c380
 namespace f4m_141b1c380 {
@@ -254,40 +248,18 @@ extern "C" bool FUN_141b1c380(TargetStruct* self, uint64_t value)
 }   // namespace f4m_141b1c380
 
 // @f4 0x141b1c3f0
-namespace f4m_141b1c3f0 {
-class BSSmallBlockAllocator
-{
-public:
-    virtual ~BSSmallBlockAllocator();
-private:
-    void* BaseAllocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAddPages);
-    virtual void* AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141b1c3f0
 void* BSSmallBlockAllocator::AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
 {
     return BaseAllocate(auiSize, auiAlignment, true);
 }
-}   // namespace f4m_141b1c3f0
 
 // @f4 0x141b1c400
-namespace f4m_141b1c400 {
-class BSSmallBlockAllocator
-{
-public:
-    virtual ~BSSmallBlockAllocator();
-private:
-    void* BaseAllocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAddPages);
-    virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141b1c400
 void* BSSmallBlockAllocator::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
 {
     return BaseAllocate(auiSize, auiAlignment, false);
 }
-}   // namespace f4m_141b1c400
 
 // @f4 0x141b1c410
 namespace f4m_141b1c410 {
@@ -1063,20 +1035,11 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, 
 }   // namespace f4m_141b1cee0
 
 // @f4 0x141b1cfa0
-namespace f4m_141b1cfa0 {
-class BSThread
-{
-public:
-    virtual ~BSThread();
-    virtual unsigned int ThreadProc();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141b1cfa0
 unsigned int BSThread::ThreadProc()
 {
     return 0;
 }
-}   // namespace f4m_141b1cfa0
 
 // @f4 0x141b1cfb0
 namespace f4m_141b1cfb0 {

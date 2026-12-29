@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <new>
+#include "BSPistonController.h"
 
 // @f4 0x141dce050
 namespace f4m_141dce050 {
@@ -876,23 +877,11 @@ float FUN_141dced40(void* self, void* a2)
 }   // namespace f4m_141dced40
 
 // @f4 0x141dced50
-namespace f4m_141dced50 {
-class BSPistonController
-{
-public:
-    virtual ~BSPistonController();
-    void SetEnabled(bool abTF);
-
-    char pad08[0x28];
-    bool bEnabled;   // 0x30
-};
-
 // src: PC_PDB_2019 0x141dced50
 void BSPistonController::SetEnabled(bool abTF)
 {
     bEnabled = abTF;
 }
-}   // namespace f4m_141dced50
 
 // @f4 0x141dced60
 namespace f4m_141dced60 {

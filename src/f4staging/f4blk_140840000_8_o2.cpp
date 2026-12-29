@@ -2,33 +2,17 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "AITimeStamp.h"
+#include "CombatBehaviorContextChargingMovement.h"
 
 // @f4 0x140848120
-namespace f4m_140848120 {
 extern float DAT_145ac7a08;   // AITimer::fTimer
-
-class AITimeStamp
-{
-public:
-    float fTimeStamp;   // 0x0
-};
-
-class CombatBehaviorContextChargingMovement
-{
-public:
-    bool QCanSideswipe() const;
-    bool QCanStartSideswipe() const;
-
-    char pad00[0x3c];
-    AITimeStamp AllowSideswipe;   // 0x3C
-};
 
 // src: PC_PDB_2019 0x140848120
 bool CombatBehaviorContextChargingMovement::QCanStartSideswipe() const
 {
     return !(AllowSideswipe.fTimeStamp - DAT_145ac7a08 > 0.0f) && QCanSideswipe();
 }
-}   // namespace f4m_140848120
 
 // @f4 0x140848160
 namespace f4m_140848160 {

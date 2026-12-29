@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141b20000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGamepadDevice.h"
+#include "ThumbstickDirectionHandler.h"
 
 
 // @f4 0x141b2e1e0
@@ -108,14 +110,7 @@ float RemapRange(float outMin, float outMax, float inMin, float inMax, float val
 }   // namespace f4m_141b2e5a0
 
 // @f4 0x141b2e5d0
-namespace f4m_141b2e5d0 {
 extern float DAT_142c48d60;   // 1.0f
-
-class BSGamepadDevice
-{
-protected:
-    static float FLerp01(float y1, float y2, float value);
-};
 
 // src: PC_PDB_2019 0x141b2e5d0
 float BSGamepadDevice::FLerp01(float y1, float y2, float value)
@@ -132,7 +127,6 @@ float BSGamepadDevice::FLerp01(float y1, float y2, float value)
     }
     return ratio;
 }
-}   // namespace f4m_141b2e5d0
 
 // @f4 0x141b2e600
 namespace f4m_141b2e600 {
@@ -777,20 +771,10 @@ void FUN_141b2efe0(BSGamepadDevice*)
 }   // namespace f4m_141b2efe0
 
 // @f4 0x141b2eff0
-namespace f4m_141b2eff0 {
-struct ThumbstickDirectionHandler
-{
-    void SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate);
-
-    char pad00[0x4];
-    float fLongRepeatRate;   // 0x4
-    float fShortRepeatRate;   // 0x8
-};
-
 // src: PC_PDB_2019 0x141b2eff0
 void ThumbstickDirectionHandler::SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate)
 {
     fShortRepeatRate = afShortRepeatRate;
     fLongRepeatRate = afLongRepeatRate;
 }
-}   // namespace f4m_141b2eff0
+

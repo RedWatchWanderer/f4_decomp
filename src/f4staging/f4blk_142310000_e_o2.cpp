@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_ButtonDef.h"
 
 // @f4 0x14231e1d0
 namespace f4m_14231e1d0 {
@@ -714,16 +715,8 @@ void* FUN_14231e9d0(Unk14231e9d0* obj) {
 }   // namespace f4m_14231e9d0
 
 // @f4 0x14231e9e0
-namespace f4m_14231e9e0 {
 namespace Scaleform {
 namespace GFx {
-class ButtonDef
-{
-public:
-    virtual ~ButtonDef();
-    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14231e9e0
 unsigned int ButtonDef::GetResourceTypeCode() const
 {
@@ -731,7 +724,6 @@ unsigned int ButtonDef::GetResourceTypeCode() const
 }
 }
 }
-}   // namespace f4m_14231e9e0
 
 // @f4 0x14231e9f0
 namespace f4m_14231e9f0 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <windows.h>
+#include "hkbCharacterStringData.h"
+#include "hkbFootIkDriverInfo.h"
+#include "hkbVariableInfo.h"
 
 // @f4 0x1419b4000
 namespace f4m_1419b4000 {
@@ -71,23 +74,13 @@ void* FUN_1419b4040(unsigned __int64 size, void* p)
 }   // namespace f4m_1419b4040
 
 // @f4 0x1419b4050
-namespace f4m_1419b4050 {
-class hkClass;
-
 extern const hkClass DAT_145b09170;   // hkbVariableInfoClass
-
-class hkbVariableInfo
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419b4050
 const hkClass& hkbVariableInfo::staticClass()
 {
     return DAT_145b09170;
 }
-}   // namespace f4m_1419b4050
 
 // @f4 0x1419b4060
 namespace f4m_1419b4060 {
@@ -99,23 +92,13 @@ void cleanupLoadedObjecthkbVariableInfo()
 }   // namespace f4m_1419b4060
 
 // @f4 0x1419b4070
-namespace f4m_1419b4070 {
-class hkClass;
-
 extern const hkClass DAT_145b09210;   // hkbFootIkDriverInfoClass
-
-class hkbFootIkDriverInfo
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419b4070
 const hkClass& hkbFootIkDriverInfo::staticClass()
 {
     return DAT_145b09210;
 }
-}   // namespace f4m_1419b4070
 
 // @f4 0x1419b4080
 namespace f4m_1419b4080 {
@@ -572,23 +555,13 @@ void* FUN_1419b4470(unsigned __int64 size, void* p)
 }   // namespace f4m_1419b4470
 
 // @f4 0x1419b4480
-namespace f4m_1419b4480 {
-class hkClass;
-
 extern const hkClass DAT_145b09360;   // hkbCharacterStringDataClass
-
-class hkbCharacterStringData
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419b4480
 const hkClass& hkbCharacterStringData::staticClass()
 {
     return DAT_145b09360;
 }
-}   // namespace f4m_1419b4480
 
 // @f4 0x1419b4490
 namespace f4m_1419b4490 {

@@ -4,18 +4,13 @@
 #include <stdint.h>
 #include <math.h>
 #include <string.h>
+#include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_GlyphQueue.h"
+#include "Scaleform_Render_TextMeshProvider.h"
 
 // @f4 0x14246c1c0
-namespace f4m_14246c1c0 {
 namespace Scaleform {
 namespace Render {
-class TextMeshProvider
-{
-public:
-    virtual ~TextMeshProvider();
-    virtual unsigned int GetFillCount(unsigned int layer, unsigned int meshGenFlags) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x14246c1c0
 unsigned int TextMeshProvider::GetFillCount(unsigned int layer, unsigned int meshGenFlags) const
 {
@@ -23,7 +18,6 @@ unsigned int TextMeshProvider::GetFillCount(unsigned int layer, unsigned int mes
 }
 }
 }
-}   // namespace f4m_14246c1c0
 
 // @f4 0x14246c1d0
 namespace f4m_14246c1d0 {
@@ -505,18 +499,8 @@ float FUN_14246c760(const Matrix14246c760* matrix)
 }   // namespace f4m_14246c760
 
 // @f4 0x14246c7a0
-namespace f4m_14246c7a0 {
 namespace Scaleform {
 namespace Render {
-class GlyphQueue
-{
-public:
-    unsigned int GetMaxSlotHeight() const;
-
-    char pad00[0x14];
-    unsigned int MaxSlotHeight;   // 0x14
-};
-
 // src: PC_PDB_2019 0x14246c7a0
 unsigned int GlyphQueue::GetMaxSlotHeight() const
 {
@@ -524,7 +508,6 @@ unsigned int GlyphQueue::GetMaxSlotHeight() const
 }
 }
 }
-}   // namespace f4m_14246c7a0
 
 // @f4 0x14246c7b0
 namespace f4m_14246c7b0 {
@@ -773,16 +756,8 @@ void FUN_14246ca20()
 }   // namespace f4m_14246ca20
 
 // @f4 0x14246ca30
-namespace f4m_14246ca30 {
 namespace Scaleform {
 namespace Render {
-class TextMeshProvider
-{
-public:
-    void Clear();
-    void OnEvictSlots();
-};
-
 // src: PC_PDB_2019 0x14246ca30
 void TextMeshProvider::OnEvictSlots()
 {
@@ -790,26 +765,10 @@ void TextMeshProvider::OnEvictSlots()
 }
 }
 }
-}   // namespace f4m_14246ca30
 
 // @f4 0x14246ca40
-namespace f4m_14246ca40 {
 namespace Scaleform {
 namespace Render {
-struct GlyphSlot;
-
-class GlyphQueue
-{
-public:
-    static void PinSlot(GlyphSlot* slot);
-};
-
-class GlyphCache
-{
-public:
-    void PinSlot(GlyphSlot* s);
-};
-
 // src: PC_PDB_2019 0x14246ca40
 void GlyphCache::PinSlot(GlyphSlot* s)
 {
@@ -817,7 +776,6 @@ void GlyphCache::PinSlot(GlyphSlot* s)
 }
 }
 }
-}   // namespace f4m_14246ca40
 
 // @f4 0x14246ca50
 namespace f4m_14246ca50 {

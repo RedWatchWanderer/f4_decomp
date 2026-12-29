@@ -5,22 +5,15 @@
 #include <windows.h>
 #include <d3d11.h>
 #include <xmmintrin.h>
+#include "BSGraphics_Renderer.h"
 
 // @f4 0x141d0a370
-namespace f4m_141d0a370 {
 namespace BSGraphics {
-class Renderer
-{
-public:
-    void ClearResources();
-};
-
 // src: PC_PDB_2019 0x141d0a370
 void Renderer::ClearResources()
 {
 }
 }
-}   // namespace f4m_141d0a370
 
 // @f4 0x141d0a380
 namespace f4m_141d0a380 {
@@ -492,36 +485,20 @@ void BSGraphics::Renderer::Shutdown()
 }   // namespace f4m_141d0a380
 
 // @f4 0x141d0a870
-namespace f4m_141d0a870 {
 namespace BSGraphics {
-class Renderer
-{
-public:
-    void PushDebugMarker(const char* apName);
-};
-
 // src: PC_PDB_2019 0x141d0a870
 void Renderer::PushDebugMarker(const char* apName)
 {
 }
 }
-}   // namespace f4m_141d0a870
 
 // @f4 0x141d0a880
-namespace f4m_141d0a880 {
 namespace BSGraphics {
-class Renderer
-{
-public:
-    void PopDebugMarker();
-};
-
 // src: PC_PDB_2019 0x141d0a880
 void Renderer::PopDebugMarker()
 {
 }
 }
-}   // namespace f4m_141d0a880
 
 // @f4 0x141d0a890
 namespace f4m_141d0a890 {

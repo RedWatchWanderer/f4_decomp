@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSLimbIKModifierUtility.h"
 
 // @f4 0x14081c080
 namespace f4m_14081c080 {
@@ -267,23 +268,13 @@ BSLimbIKModifierUtility* FUN_14081c4f0(BSLimbIKModifierUtility* object)
 }   // namespace f4m_14081c4f0
 
 // @f4 0x14081c570
-namespace f4m_14081c570 {
 extern const float DAT_14374c198;   // fHk2BSScaleSC
-
-class BSLimbIKModifierUtility
-{
-public:
-    virtual ~BSLimbIKModifierUtility();
-private:
-    virtual float GetConversionScaleImpl();   // slot 1 in the game
-};
 
 // src: PC_PDB_2019 0x14081c570
 float BSLimbIKModifierUtility::GetConversionScaleImpl()
 {
     return DAT_14374c198;
 }
-}   // namespace f4m_14081c570
 
 // @f4 0x14081c580
 namespace f4m_14081c580 {

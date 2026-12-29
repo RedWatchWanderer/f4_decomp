@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142800000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_ShaderMacro.h"
+#include "BSImagespaceShaderCopy.h"
+#include "BSImagespaceShaderDepthOfField.h"
 
 
 // @f4 0x142802010
@@ -914,22 +917,6 @@ ShaderMacroTable_1428029d0 BSImagespaceShaderBrightPassHDRBlurY15_270CS::FUN_142
 }   // namespace f4m_1428029d0
 
 // @f4 0x142802a30
-namespace f4m_142802a30 {
-namespace BSGraphics {
-struct ShaderMacro
-{
-    const char* Name;   // 0x0
-    const char* Definition;   // 0x8
-};
-}
-
-class BSImagespaceShaderCopy
-{
-public:
-    virtual ~BSImagespaceShaderCopy();
-    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x142802a30
 BSGraphics::ShaderMacro* BSImagespaceShaderCopy::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
@@ -937,7 +924,6 @@ BSGraphics::ShaderMacro* BSImagespaceShaderCopy::GetImagespaceFXMacros(BSGraphic
     apMacros->Definition = NULL;
     return apMacros;
 }
-}   // namespace f4m_142802a30
 
 // @f4 0x142802a40
 namespace f4m_142802a40 {
@@ -1070,22 +1056,6 @@ Descriptor* FUN_142802b00(Describer* describer, Descriptor* out)
 }   // namespace f4m_142802b00
 
 // @f4 0x142802b30
-namespace f4m_142802b30 {
-namespace BSGraphics {
-struct ShaderMacro
-{
-    const char* Name;   // 0x0
-    const char* Definition;   // 0x8
-};
-}
-
-class BSImagespaceShaderDepthOfField
-{
-public:
-    virtual ~BSImagespaceShaderDepthOfField();
-    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x142802b30
 BSGraphics::ShaderMacro* BSImagespaceShaderDepthOfField::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
@@ -1093,7 +1063,6 @@ BSGraphics::ShaderMacro* BSImagespaceShaderDepthOfField::GetImagespaceFXMacros(B
     apMacros->Definition = NULL;
     return apMacros;
 }
-}   // namespace f4m_142802b30
 
 // @f4 0x142802b40
 namespace f4m_142802b40 {

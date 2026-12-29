@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <d3d11.h>
 #include <type_traits>
+#include "BSImagespaceShader.h"
+#include "BSPSysLODModifier.h"
+#include "BSShader.h"
 
 // @f4 0x1428c8040
 namespace f4m_1428c8040 {
@@ -33,15 +36,6 @@ Object* FUN_1428c8040(Object* apThis)
 }   // namespace f4m_1428c8040
 
 // @f4 0x1428c8090
-namespace f4m_1428c8090 {
-class NiObject;
-
-class BSPSysLODModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSPSysLODModifier {
 // src: PC_PDB_2019 0x1428c8090
 NiObject* Create()
@@ -49,7 +43,6 @@ NiObject* Create()
     return BSPSysLODModifier::CreateObject();
 }
 }
-}   // namespace f4m_1428c8090
 
 // @f4 0x1428c80b0
 namespace f4m_1428c80b0 {
@@ -738,26 +731,11 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
 }   // namespace f4m_1428c8980
 
 // @f4 0x1428c8b00
-namespace f4m_1428c8b00 {
-class BSShader
-{
-public:
-    virtual ~BSShader();
-    virtual void ReloadShaders(bool);   // slot 11 in the game
-};
-
-class BSImagespaceShader : public BSShader
-{
-public:
-    virtual void ReloadShaders(bool abClear);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1428c8b00
 void BSImagespaceShader::ReloadShaders(bool abClear)
 {
     BSShader::ReloadShaders(abClear);
 }
-}   // namespace f4m_1428c8b00
 
 // @f4 0x1428c8b10
 namespace f4m_1428c8b10 {

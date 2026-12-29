@@ -7,6 +7,9 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "BSListenSocket.h"
+#include "BSSearchPath.h"
+#include "BSSocket.h"
 
 // @f4 0x141b67020
 namespace f4m_141b67020 {
@@ -216,20 +219,11 @@ bool FUN_141b67250(Lookup_141b67250* lookup, char* destination)
 }   // namespace f4m_141b67250
 
 // @f4 0x141b67290
-namespace f4m_141b67290 {
-class BSSearchPath
-{
-public:
-    virtual ~BSSearchPath();
-    virtual bool Access(char*);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141b67290
 bool BSSearchPath::Access(char*)
 {
     return true;
 }
-}   // namespace f4m_141b67290
 
 // @f4 0x141b672a0
 namespace f4m_141b672a0 {
@@ -629,22 +623,6 @@ uint64_t FUN_141b67820(uint64_t arg1, uint64_t arg2, uint16_t arg3, uint32_t arg
 }   // namespace f4m_141b67820
 
 // @f4 0x141b678a0
-namespace f4m_141b678a0 {
-class BSSocket
-{
-public:
-    void Disconnect();
-    void Close();
-};
-
-class BSListenSocket : public BSSocket
-{
-public:
-    void Renew();
-protected:
-    void Initialize();
-};
-
 // src: PC_PDB_2019 0x141b678a0
 void BSListenSocket::Renew()
 {
@@ -652,7 +630,6 @@ void BSListenSocket::Renew()
     Close();
     Initialize();
 }
-}   // namespace f4m_141b678a0
 
 // @f4 0x141b678d0
 namespace f4m_141b678d0 {

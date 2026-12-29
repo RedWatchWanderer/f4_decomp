@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
+#include "BSPSysInheritVelocityModifier.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141c5c000
 namespace f4m_141c5c000 {
@@ -100,25 +102,11 @@ void Object_141c5c020::FUN_141c5c020(Inner_141c5c020* a_object)
 }   // namespace f4m_141c5c020
 
 // @f4 0x141c5c040
-namespace f4m_141c5c040 {
-class NiPSysModifier
-{
-public:
-    virtual void SetActive(bool bActive);   // slot 43 in the game
-protected:
-    virtual ~NiPSysModifier();
-
-public:
-    char pad08[0x20];
-    bool m_bActive;   // 0x28
-};
-
 // src: PC_PDB_2019 0x141c5c040
 void NiPSysModifier::SetActive(bool bActive)
 {
     m_bActive = bActive;
 }
-}   // namespace f4m_141c5c040
 
 // @f4 0x141c5c050
 namespace f4m_141c5c050 {
@@ -528,29 +516,11 @@ void FUN_141c5c850(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c5c850
 
 // @f4 0x141c5c890
-namespace f4m_141c5c890 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class BSPSysInheritVelocityModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c5c890
 bool BSPSysInheritVelocityModifier::RegisterStreamables(NiStream& arStream)
 {
     return NiPSysModifier::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141c5c890
 
 // @f4 0x141c5c8a0
 namespace f4m_141c5c8a0 {
@@ -901,15 +871,6 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
 }   // namespace f4m_141c5cd70
 
 // @f4 0x141c5ce80
-namespace f4m_141c5ce80 {
-class NiObject;
-
-class BSPSysInheritVelocityModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSPSysInheritVelocityModifier {
 // src: PC_PDB_2019 0x141c5ce80
 NiObject* Create()
@@ -917,7 +878,6 @@ NiObject* Create()
     return BSPSysInheritVelocityModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c5ce80
 
 // @f4 0x141c5ce90
 namespace f4m_141c5ce90 {

@@ -6,6 +6,8 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "CombatInventory.h"
+#include "CombatMovementEvent.h"
 
 // @f4 0x1408c3140
 namespace f4m_1408c3140 {
@@ -694,23 +696,11 @@ void FUN_1408c3da0()
 }   // namespace f4m_1408c3da0
 
 // @f4 0x1408c3db0
-namespace f4m_1408c3db0 {
-class Actor;
-
-class CombatMovementEvent
-{
-public:
-    Actor* QActor() const;
-
-    Actor* pActor;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1408c3db0
 Actor* CombatMovementEvent::QActor() const
 {
     return pActor;
 }
-}   // namespace f4m_1408c3db0
 
 // @f4 0x1408c3dc0
 namespace f4m_1408c3dc0 {
@@ -857,24 +847,11 @@ char FUN_1408c3e40(HashMap* map, Key* key)
 }   // namespace f4m_1408c3e40
 
 // @f4 0x1408c3f30
-namespace f4m_1408c3f30 {
-class CombatInventory
-{
-public:
-    float QRawMaxRange() const;
-
-    char pad00[0x1b0];
-    float fMaxRange;   // 0x1B0
-    char pad1B4[0x8];
-    float fActorExtents;   // 0x1BC
-};
-
 // src: PC_PDB_2019 0x1408c3f30
 float CombatInventory::QRawMaxRange() const
 {
     return fMaxRange - fActorExtents;
 }
-}   // namespace f4m_1408c3f30
 
 // @f4 0x1408c3fa0
 namespace f4m_1408c3fa0 {

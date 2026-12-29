@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
+#include "PathingRequestFlyLand.h"
 
 // @f4 0x140702000
 namespace f4m_140702000 {
@@ -39,25 +40,11 @@ void Object_140702020::FUN_140702020(const uint32_t& value)
 }   // namespace f4m_140702020
 
 // @f4 0x140702030
-namespace f4m_140702030 {
-enum LANDING_TYPE : int;
-
-class PathingRequestFlyLand
-{
-public:
-    virtual ~PathingRequestFlyLand();
-    void SetLandingType(LANDING_TYPE aeLandingType);
-
-    char pad08[0x168];
-    LANDING_TYPE eLandingType;   // 0x170
-};
-
 // src: PC_PDB_2019 0x140702030
 void PathingRequestFlyLand::SetLandingType(LANDING_TYPE aeLandingType)
 {
     eLandingType = aeLandingType;
 }
-}   // namespace f4m_140702030
 
 // @f4 0x140702040
 namespace f4m_140702040 {

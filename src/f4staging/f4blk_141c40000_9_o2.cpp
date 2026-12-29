@@ -2,17 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSLookIKNote.h"
+#include "BSRotAccumTransfInterpolator.h"
+#include "BSTreadTransfInterpolator.h"
+#include "NiInterpolator.h"
+#include "NiKeyBasedInterpolator.h"
+#include "NiTransformInterpolator.h"
 
 // @f4 0x141c49150
-namespace f4m_141c49150 {
-class NiObject;
-
-class BSLookIKNote
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSLookIKNote {
 // src: PC_PDB_2019 0x141c49150
 NiObject* Create()
@@ -20,7 +17,6 @@ NiObject* Create()
     return BSLookIKNote::CreateObject();
 }
 }
-}   // namespace f4m_141c49150
 
 // @f4 0x141c49160
 namespace f4m_141c49160 {
@@ -219,28 +215,11 @@ const NiRTTI* BSLookIKNote::GetRTTI() const
 }   // namespace f4m_141c49280
 
 // @f4 0x141c49290
-namespace f4m_141c49290 {
-class NiStream;
-
-class NiTransformInterpolator
-{
-public:
-    virtual ~NiTransformInterpolator();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c49290
 void BSRotAccumTransfInterpolator::LoadBinary(NiStream& arStream)
 {
     NiTransformInterpolator::LoadBinary(arStream);
 }
-}   // namespace f4m_141c49290
 
 // @f4 0x141c492a0
 namespace f4m_141c492a0 {
@@ -267,28 +246,11 @@ __int64 FUN_141c492a0(__int64 obj)
 }   // namespace f4m_141c492a0
 
 // @f4 0x141c492f0
-namespace f4m_141c492f0 {
-class NiStream;
-
-class NiTransformInterpolator
-{
-public:
-    virtual ~NiTransformInterpolator();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c492f0
 bool BSRotAccumTransfInterpolator::RegisterStreamables(NiStream& arStream)
 {
     return NiTransformInterpolator::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141c492f0
 
 // @f4 0x141c49300
 namespace f4m_141c49300 {
@@ -314,28 +276,11 @@ void BSRotAccumTransfInterpolator::SaveBinary(NiStream& arStream)
 }   // namespace f4m_141c49300
 
 // @f4 0x141c49310
-namespace f4m_141c49310 {
-class NiObject;
-
-class NiTransformInterpolator
-{
-public:
-    virtual ~NiTransformInterpolator();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c49310
 bool BSRotAccumTransfInterpolator::IsEqual(NiObject* apObject)
 {
     return NiTransformInterpolator::IsEqual(apObject);
 }
-}   // namespace f4m_141c49310
 
 // @f4 0x141c49320
 namespace f4m_141c49320 {
@@ -645,15 +590,6 @@ void FUN_141c49600(Object* apThis)
 }   // namespace f4m_141c49600
 
 // @f4 0x141c499b0
-namespace f4m_141c499b0 {
-class NiObject;
-
-class BSRotAccumTransfInterpolator
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSRotAccumTransfInterpolator {
 // src: PC_PDB_2019 0x141c499b0
 NiObject* Create()
@@ -661,7 +597,6 @@ NiObject* Create()
     return BSRotAccumTransfInterpolator::CreateObject();
 }
 }
-}   // namespace f4m_141c499b0
 
 // @f4 0x141c499c0
 namespace f4m_141c499c0 {
@@ -741,191 +676,46 @@ const NiRTTI* BSRotAccumTransfInterpolator::GetRTTI() const
 }   // namespace f4m_141c49a40
 
 // @f4 0x141c49a50
-namespace f4m_141c49a50 {
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
-};
-
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
-
-class NiTransformInterpolator : public NiKeyBasedInterpolator
-{
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
-};
-
 // src: PC_PDB_2019 0x141c49a50
 bool BSRotAccumTransfInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
-}   // namespace f4m_141c49a50
 
 // @f4 0x141c49a60
-namespace f4m_141c49a60 {
-class NiColorA;
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue);   // slot 41 in the game
-};
-
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
-
-class NiTransformInterpolator : public NiKeyBasedInterpolator
-{
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue);   // slot 41 in the game
-};
-
 // src: PC_PDB_2019 0x141c49a60
 bool BSRotAccumTransfInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c49a60
 
 // @f4 0x141c49a70
-namespace f4m_141c49a70 {
-class NiObjectNET;
-class NiPoint3;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);   // slot 42 in the game
-};
-
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
-
-class NiTransformInterpolator : public NiKeyBasedInterpolator
-{
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x141c49a70
 bool BSRotAccumTransfInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c49a70
 
 // @f4 0x141c49a80
-namespace f4m_141c49a80 {
-class NiObjectNET;
-class NiQuaternion;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
-};
-
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
-
-class NiTransformInterpolator : public NiKeyBasedInterpolator
-{
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x141c49a80
 bool BSRotAccumTransfInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c49a80
 
 // @f4 0x141c49a90
-namespace f4m_141c49a90 {
-class NiObjectNET;
-
-class NiInterpolator
-{
-public:
-    virtual ~NiInterpolator();
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
-};
-
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
-
-class NiTransformInterpolator : public NiKeyBasedInterpolator
-{
-};
-
-class BSRotAccumTransfInterpolator : public NiTransformInterpolator
-{
-public:
-    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
-};
-
 // src: PC_PDB_2019 0x141c49a90
 bool BSRotAccumTransfInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
     return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c49a90
 
 // @f4 0x141c49c10
-namespace f4m_141c49c10 {
-class NiStream;
-
-class NiKeyBasedInterpolator
-{
-public:
-    virtual ~NiKeyBasedInterpolator();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSTreadTransfInterpolator : public NiKeyBasedInterpolator
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c49c10
 void BSTreadTransfInterpolator::LinkObject(NiStream& arStream)
 {
     NiKeyBasedInterpolator::LinkObject(arStream);
 }
-}   // namespace f4m_141c49c10
 
 // @f4 0x141c49c20
 namespace f4m_141c49c20 {
@@ -1125,25 +915,9 @@ void BSTreadTransfInterpolator::FUN_141c49cb0(Stream_141c49cb0* stream)
 }   // namespace f4m_141c49cb0
 
 // @f4 0x141c49d80
-namespace f4m_141c49d80 {
-class NiObject;
-
-class NiKeyBasedInterpolator
-{
-public:
-    virtual ~NiKeyBasedInterpolator();
-    virtual bool IsEqual(NiObject* pkOther);   // slot 31 in the game
-};
-
-class BSTreadTransfInterpolator : public NiKeyBasedInterpolator
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c49d80
 bool BSTreadTransfInterpolator::IsEqual(NiObject* apObject)
 {
     return NiKeyBasedInterpolator::IsEqual(apObject);
 }
-}   // namespace f4m_141c49d80
+

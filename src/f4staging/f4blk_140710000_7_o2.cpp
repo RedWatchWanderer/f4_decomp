@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BGSProcessContext.h"
+#include "PACKAGE_DATA.h"
+#include "TESPackage.h"
 
 // @f4 0x140717010
 namespace f4m_140717010 {
@@ -157,22 +160,11 @@ void StateFlags_SetBoth_1407170e0(StateFlags_1407170e0* state)
 }   // namespace f4m_1407170e0
 
 // @f4 0x140717100
-namespace f4m_140717100 {
-class BGSProcessContext
-{
-public:
-    void SetNodeFailed();
-
-    char pad00[0x10];
-    bool bNodeDone;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140717100
 void BGSProcessContext::SetNodeFailed()
 {
     bNodeDone = true;
 }
-}   // namespace f4m_140717100
 
 // @f4 0x140717110
 namespace f4m_140717110 {
@@ -1137,22 +1129,6 @@ unsigned char IsTwelfthFlagClear(const Record_140717d60* record)
 }   // namespace f4m_140717d60
 
 // @f4 0x140717d80
-namespace f4m_140717d80 {
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;   // 0x0
-};
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetLoadIntoFurniture(bool abVal);
-
-    char pad08[0x18];
-    PACKAGE_DATA PackData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140717d80
 void TESPackage::SetLoadIntoFurniture(bool abVal)
 {
@@ -1161,7 +1137,6 @@ void TESPackage::SetLoadIntoFurniture(bool abVal)
     else
         PackData.iPackFlags |= 0x1000;
 }
-}   // namespace f4m_140717d80
 
 // @f4 0x140717da0
 namespace f4m_140717da0 {

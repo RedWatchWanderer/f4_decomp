@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <stdint.h>
+#include "BGSSaveLoadUtilities_ZLibAllocator.h"
 
 // @f4 0x140d04110
 namespace f4m_140d04110 {
@@ -722,20 +723,12 @@ extern "C" void FUN_140d04b70(void* self, FUN_14049c970_Struct* ptr)
 }   // namespace f4m_140d04b70
 
 // @f4 0x140d04cc0
-namespace f4m_140d04cc0 {
 namespace BGSSaveLoadUtilities {
-class ZLibAllocator
-{
-public:
-    static void Free(void*, void*);
-};
-
 // src: PC_PDB_2019 0x140d04cc0
 void ZLibAllocator::Free(void*, void*)
 {
 }
 }
-}   // namespace f4m_140d04cc0
 
 // @f4 0x140d04d10
 namespace f4m_140d04d10 {

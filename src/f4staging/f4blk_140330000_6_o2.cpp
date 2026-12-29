@@ -7,6 +7,10 @@
 #include <string.h>
 #include <stddef.h>
 #include <xmmintrin.h>
+#include "TESBoundObject.h"
+#include "TESForm.h"
+#include "TESObject.h"
+#include "TESObjectBOOK.h"
 
 // @f4 0x140336050
 namespace f4m_140336050 {
@@ -460,34 +464,11 @@ void TESObjectBOOK::FUN_1403361e0()
 }   // namespace f4m_1403361e0
 
 // @f4 0x140336210
-namespace f4m_140336210 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();   // slot 8 in the game
-};
-
-class TESObject : public TESForm
-{
-};
-
-class TESBoundObject : public TESObject
-{
-};
-
-class TESObjectBOOK : public TESBoundObject
-{
-public:
-    virtual void ClearData();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x140336210
 void TESObjectBOOK::ClearData()
 {
     TESForm::ClearData();
 }
-}   // namespace f4m_140336210
 
 // @f4 0x140336220
 namespace f4m_140336220 {

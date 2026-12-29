@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "ActorKnowledge.h"
+#include "Main.h"
 
 // @f4 0x140cbe130
 namespace f4m_140cbe130 {
@@ -164,16 +166,8 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x140cbe290
-namespace f4m_140cbe290 {
 class Main;
-
 extern Main* DAT_145aa4278;   // appMain
-
-class Main
-{
-public:
-    void OnIdle_UpdateAudio();
-};
 
 namespace JobListManager {
 // src: PC_PDB_2019 0x140cbe290
@@ -182,16 +176,8 @@ void AudioUpdate(void*)
     DAT_145aa4278->OnIdle_UpdateAudio();
 }
 }
-}   // namespace f4m_140cbe290
 
 // @f4 0x140cbe2b0
-namespace f4m_140cbe2b0 {
-class ActorKnowledge
-{
-public:
-    static void UpdateQueuedDetectionListeners();
-};
-
 namespace JobListManager {
 // src: PC_PDB_2019 0x140cbe2b0
 void QueuedDetection(void*)
@@ -199,7 +185,6 @@ void QueuedDetection(void*)
     ActorKnowledge::UpdateQueuedDetectionListeners();
 }
 }
-}   // namespace f4m_140cbe2b0
 
 // @f4 0x140cbe510
 namespace f4m_140cbe510 {

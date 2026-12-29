@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFadeNode.h"
+#include "BSSceneGraph.h"
+#include "BSSearchPath.h"
+#include "TESImageSpaceModifier.h"
 
 // @f4 0x140d4d110
 namespace f4m_140d4d110 {
@@ -84,44 +88,21 @@ void* FUN_140d4d1a0(UnkObject* self) {
 }   // namespace f4m_140d4d1a0
 
 // @f4 0x140d4d1b0
-namespace f4m_140d4d1b0 {
-class BSCullingProcess;
-
-class BSSceneGraph
-{
-public:
-    virtual ~BSSceneGraph();
-    BSCullingProcess* GetCullingProcess();
-
-    char pad08[0x148];
-    BSCullingProcess* pCuller;   // 0x150
-};
-
 // src: PC_PDB_2019 0x140d4d1b0
 BSCullingProcess* BSSceneGraph::GetCullingProcess()
 {
     return pCuller;
 }
-}   // namespace f4m_140d4d1b0
 
 // @f4 0x140d4d1c0
-namespace f4m_140d4d1c0 {
 class TESImageSpaceModifier;
-
 extern bool DAT_1436e95e8;   // TESImageSpaceModifier::bEnable
-
-class TESImageSpaceModifier
-{
-public:
-    static bool GetEnable();
-};
 
 // src: PC_PDB_2019 0x140d4d1c0
 bool TESImageSpaceModifier::GetEnable()
 {
     return DAT_1436e95e8;
 }
-}   // namespace f4m_140d4d1c0
 
 // @f4 0x140d4d1d0
 namespace f4m_140d4d1d0 {
@@ -227,41 +208,24 @@ void* FUN_140d4d230(UnkObject* self) {
 }   // namespace f4m_140d4d230
 
 // @f4 0x140d4d270
-namespace f4m_140d4d270 {
 class BSFadeNode;
-
 extern int DAT_1438c4e6c;   // BSFadeNode::iFadeCounter
-
-class BSFadeNode
-{
-public:
-    static void IncFadeCounter();
-};
 
 // src: PC_PDB_2019 0x140d4d270
 void BSFadeNode::IncFadeCounter()
 {
     ++DAT_1438c4e6c;
 }
-}   // namespace f4m_140d4d270
 
 // @f4 0x140d4d280
-namespace f4m_140d4d280 {
 extern char* DAT_145b673c0;   // NiSearchPath::spSearchPathCreateCallback
 extern char DAT_141b672a0[];
-
-class BSSearchPath
-{
-public:
-    static void InitCallback();
-};
 
 // src: PC_PDB_2019 0x140d4d280
 void BSSearchPath::InitCallback()
 {
     DAT_145b673c0 = DAT_141b672a0;
 }
-}   // namespace f4m_140d4d280
 
 // @f4 0x140d4d290
 namespace f4m_140d4d290 {

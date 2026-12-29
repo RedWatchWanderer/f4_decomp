@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Main.h"
 
 // @f4 0x140d3b4e0
 namespace f4m_140d3b4e0 {
@@ -113,18 +114,10 @@ extern "C" void FUN_140d3b6f0()
 }   // namespace f4m_140d3b6f0
 
 // @f4 0x140d3b790
-namespace f4m_140d3b790 {
-class Main
-{
-public:
-    static void OnGameSettingsLoaded();
-};
-
 // src: PC_PDB_2019 0x140d3b790
 void Main::OnGameSettingsLoaded()
 {
 }
-}   // namespace f4m_140d3b790
 
 // @f4 0x140d3b7a0
 namespace f4m_140d3b7a0 {

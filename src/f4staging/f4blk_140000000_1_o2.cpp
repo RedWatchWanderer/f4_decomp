@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSAIWorldLocation.h"
 
 
 // @f4 0x140001060
@@ -118,20 +119,11 @@ bool BGSAIWorldLocation::FUN_140001090(BGSAIWorldLocation* other)
 }   // namespace f4m_140001090
 
 // @f4 0x140001110
-namespace f4m_140001110 {
-class BGSAIWorldLocation
-{
-public:
-    virtual ~BGSAIWorldLocation();
-    virtual bool IsSpherical() const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x140001110
 bool BGSAIWorldLocation::IsSpherical() const
 {
     return true;
 }
-}   // namespace f4m_140001110
 
 // @f4 0x140001120
 namespace f4m_140001120 {
@@ -200,20 +192,11 @@ void FUN_140001180(__int64 a0)
 }   // namespace f4m_140001180
 
 // @f4 0x140001190
-namespace f4m_140001190 {
-class BGSAIWorldLocation
-{
-public:
-    virtual ~BGSAIWorldLocation();
-    virtual bool IsAirborne() const;   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x140001190
 bool BGSAIWorldLocation::IsAirborne() const
 {
     return false;
 }
-}   // namespace f4m_140001190
 
 // @f4 0x1400011a0
 namespace f4m_1400011a0 {

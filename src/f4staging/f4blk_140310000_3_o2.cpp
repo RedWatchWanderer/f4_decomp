@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSEffectShaderData.h"
+#include "EffectShaderData.h"
+#include "NiColorA.h"
+#include "TESEffectShader.h"
 
 // @f4 0x140313020
 namespace f4m_140313020 {
@@ -132,57 +136,18 @@ unsigned int FUN_140313250(C* self)
 }   // namespace f4m_140313250
 
 // @f4 0x140313260
-namespace f4m_140313260 {
-enum _D3DBLEND : int;
-
-struct EffectShaderData
-{
-    _D3DBLEND eTextureBlendModeSource;   // 0x0
-};
-
-class TESEffectShader
-{
-public:
-    virtual ~TESEffectShader();
-    _D3DBLEND GetTextureBlendModeSource() const;
-
-    char pad08[0x48];
-    EffectShaderData Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140313260
 _D3DBLEND TESEffectShader::GetTextureBlendModeSource() const
 {
     return Data.eTextureBlendModeSource;
 }
-}   // namespace f4m_140313260
 
 // @f4 0x140313270
-namespace f4m_140313270 {
-enum _D3DCMPFUNC : int;
-
-struct EffectShaderData
-{
-    char pad00[0x8];
-    _D3DCMPFUNC eTextureZTestFunction;   // 0x8
-};
-
-class TESEffectShader
-{
-public:
-    virtual ~TESEffectShader();
-    _D3DCMPFUNC GetTextureZTestFunction() const;
-
-    char pad08[0x48];
-    EffectShaderData Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140313270
 _D3DCMPFUNC TESEffectShader::GetTextureZTestFunction() const
 {
     return Data.eTextureZTestFunction;
 }
-}   // namespace f4m_140313270
 
 // @f4 0x140313280
 namespace f4m_140313280 {
@@ -221,67 +186,25 @@ float NiMax(float a_first, float a_second)
 }   // namespace f4m_140313290
 
 // @f4 0x1403132b0
-namespace f4m_1403132b0 {
-class BGSSoundDescriptorForm;
-
-struct EffectShaderData
-{
-    char pad00[0x70];
-    BGSSoundDescriptorForm* pAmbientSound;   // 0x70
-};
-
-class TESEffectShader
-{
-public:
-    virtual ~TESEffectShader();
-    BGSSoundDescriptorForm* QAmbientSound() const;
-
-    char pad08[0x48];
-    EffectShaderData Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1403132b0
 BGSSoundDescriptorForm* TESEffectShader::QAmbientSound() const
 {
     return Data.pAmbientSound;
 }
-}   // namespace f4m_1403132b0
 
 // @f4 0x1403132c0
-namespace f4m_1403132c0 {
-class BSEffectShaderData
-{
-public:
-    float QBaseFillAlpha() const;
-
-    char pad00[0x50];
-    float fBaseFillAlpha;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1403132c0
 float BSEffectShaderData::QBaseFillAlpha() const
 {
     return fBaseFillAlpha;
 }
-}   // namespace f4m_1403132c0
 
 // @f4 0x1403132d0
-namespace f4m_1403132d0 {
-class BSEffectShaderData
-{
-public:
-    float QBaseRimAlpha() const;
-
-    char pad00[0x54];
-    float fBaseRimAlpha;   // 0x54
-};
-
 // src: PC_PDB_2019 0x1403132d0
 float BSEffectShaderData::QBaseRimAlpha() const
 {
     return fBaseRimAlpha;
 }
-}   // namespace f4m_1403132d0
 
 // @f4 0x1403132e0
 namespace f4m_1403132e0 {
@@ -296,58 +219,25 @@ void* FUN_1403132e0(UnkObject* self) {
 }   // namespace f4m_1403132e0
 
 // @f4 0x1403132f0
-namespace f4m_1403132f0 {
-class BSEffectShaderData
-{
-public:
-    float QUOffset() const;
-
-    char pad00[0x58];
-    float fUOffset;   // 0x58
-};
-
 // src: PC_PDB_2019 0x1403132f0
 float BSEffectShaderData::QUOffset() const
 {
     return fUOffset;
 }
-}   // namespace f4m_1403132f0
 
 // @f4 0x140313300
-namespace f4m_140313300 {
-class BSEffectShaderData
-{
-public:
-    float QVOffset() const;
-
-    char pad00[0x5c];
-    float fVOffset;   // 0x5C
-};
-
 // src: PC_PDB_2019 0x140313300
 float BSEffectShaderData::QVOffset() const
 {
     return fVOffset;
 }
-}   // namespace f4m_140313300
 
 // @f4 0x140313310
-namespace f4m_140313310 {
-class BSEffectShaderData
-{
-public:
-    void SetAlpha(bool abAlpha);
-
-    char pad00[0x83];
-    bool bAlpha;   // 0x83
-};
-
 // src: PC_PDB_2019 0x140313310
 void BSEffectShaderData::SetAlpha(bool abAlpha)
 {
     bAlpha = abAlpha;
 }
-}   // namespace f4m_140313310
 
 // @f4 0x140313320
 namespace f4m_140313320 {
@@ -374,94 +264,39 @@ void FUN_140313330(Owner_140313330* p, int value) { p->value = value; }
 }   // namespace f4m_140313330
 
 // @f4 0x140313340
-namespace f4m_140313340 {
-class BSEffectShaderData
-{
-public:
-    void SetAlphaTestRef(unsigned int auiRef);
-
-    char pad00[0x7c];
-    unsigned char ucAlphaTestRef;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x140313340
 void BSEffectShaderData::SetAlphaTestRef(unsigned int auiRef)
 {
     ucAlphaTestRef = auiRef;
 }
-}   // namespace f4m_140313340
 
 // @f4 0x140313350
-namespace f4m_140313350 {
-class BSEffectShaderData
-{
-public:
-    void SetBaseFillAlpha(float afAlpha);
-
-    char pad00[0x50];
-    float fBaseFillAlpha;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140313350
 void BSEffectShaderData::SetBaseFillAlpha(float afAlpha)
 {
     fBaseFillAlpha = afAlpha;
 }
-}   // namespace f4m_140313350
 
 // @f4 0x140313360
-namespace f4m_140313360 {
-class BSEffectShaderData
-{
-public:
-    void SetBaseFillScale(float afBaseFillScale);
-
-    char pad00[0x4c];
-    float fBaseFillScale;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x140313360
 void BSEffectShaderData::SetBaseFillScale(float afBaseFillScale)
 {
     fBaseFillScale = afBaseFillScale;
 }
-}   // namespace f4m_140313360
 
 // @f4 0x140313370
-namespace f4m_140313370 {
-class BSEffectShaderData
-{
-public:
-    void SetBaseRimAlpha(float afAlpha);
-
-    char pad00[0x54];
-    float fBaseRimAlpha;   // 0x54
-};
-
 // src: PC_PDB_2019 0x140313370
 void BSEffectShaderData::SetBaseRimAlpha(float afAlpha)
 {
     fBaseRimAlpha = afAlpha;
 }
-}   // namespace f4m_140313370
 
 // @f4 0x140313380
-namespace f4m_140313380 {
-class BSEffectShaderData
-{
-public:
-    void SetBaseTextureProjectedUVs(bool abProjected);
-
-    char pad00[0x80];
-    bool bBaseTextureProjectedUVs;   // 0x80
-};
-
 // src: PC_PDB_2019 0x140313380
 void BSEffectShaderData::SetBaseTextureProjectedUVs(bool abProjected)
 {
     bBaseTextureProjectedUVs = abProjected;
 }
-}   // namespace f4m_140313380
 
 // @f4 0x140313390
 namespace f4m_140313390 {
@@ -509,155 +344,60 @@ extern "C" void FUN_140313390(RefObject* rcx, RefObject* rdx)
 }   // namespace f4m_140313390
 
 // @f4 0x1403133c0
-namespace f4m_1403133c0 {
-class BSEffectShaderData
-{
-public:
-    void SetBoundDiameter(float afBoundDiameter);
-
-    char pad00[0x6c];
-    float fBoundDiameter;   // 0x6C
-};
-
 // src: PC_PDB_2019 0x1403133c0
 void BSEffectShaderData::SetBoundDiameter(float afBoundDiameter)
 {
     fBoundDiameter = afBoundDiameter;
 }
-}   // namespace f4m_1403133c0
 
 // @f4 0x1403133d0
-namespace f4m_1403133d0 {
-class BSEffectShaderData
-{
-public:
-    void SetEdgeExponent(float afEdgeExponent);
-
-    char pad00[0x68];
-    float fEdgeExponent;   // 0x68
-};
-
 // src: PC_PDB_2019 0x1403133d0
 void BSEffectShaderData::SetEdgeExponent(float afEdgeExponent)
 {
     fEdgeExponent = afEdgeExponent;
 }
-}   // namespace f4m_1403133d0
 
 // @f4 0x1403133e0
-namespace f4m_1403133e0 {
-class NiColorA
-{
-public:
-    char pad00[0xc];
-    float a;   // 0xC
-};
-
-class BSEffectShaderData
-{
-public:
-    void SetFillAlpha(float afAlpha);
-
-    char pad00[0x2c];
-    NiColorA FillColor;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x1403133e0
 void BSEffectShaderData::SetFillAlpha(float afAlpha)
 {
     FillColor.a = afAlpha;
 }
-}   // namespace f4m_1403133e0
 
 // @f4 0x1403133f0
-namespace f4m_1403133f0 {
-class BSEffectShaderData
-{
-public:
-    void SetGrayscaleToAlpha(bool abGrayscaleToAlpha);
-
-    char pad00[0x7e];
-    bool bGrayscaleToAlpha;   // 0x7E
-};
-
 // src: PC_PDB_2019 0x1403133f0
 void BSEffectShaderData::SetGrayscaleToAlpha(bool abGrayscaleToAlpha)
 {
     bGrayscaleToAlpha = abGrayscaleToAlpha;
 }
-}   // namespace f4m_1403133f0
 
 // @f4 0x140313400
-namespace f4m_140313400 {
-class BSEffectShaderData
-{
-public:
-    void SetGrayscaleToColor(bool abGrayscaleToColor);
-
-    char pad00[0x7d];
-    bool bGrayscaleToColor;   // 0x7D
-};
-
 // src: PC_PDB_2019 0x140313400
 void BSEffectShaderData::SetGrayscaleToColor(bool abGrayscaleToColor)
 {
     bGrayscaleToColor = abGrayscaleToColor;
 }
-}   // namespace f4m_140313400
 
 // @f4 0x140313410
-namespace f4m_140313410 {
-class BSEffectShaderData
-{
-public:
-    void SetIgnoreBaseGeometryTextureAlpha(bool abIgnore);
-
-    char pad00[0x81];
-    bool bIgnoreBaseGeomTexAlpha;   // 0x81
-};
-
 // src: PC_PDB_2019 0x140313410
 void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(bool abIgnore)
 {
     bIgnoreBaseGeomTexAlpha = abIgnore;
 }
-}   // namespace f4m_140313410
 
 // @f4 0x140313420
-namespace f4m_140313420 {
-class BSEffectShaderData
-{
-public:
-    void SetIgnoreTextureAlpha(bool abIgnore);
-
-    char pad00[0x7f];
-    bool bIgnoreTextureAlpha;   // 0x7F
-};
-
 // src: PC_PDB_2019 0x140313420
 void BSEffectShaderData::SetIgnoreTextureAlpha(bool abIgnore)
 {
     bIgnoreTextureAlpha = abIgnore;
 }
-}   // namespace f4m_140313420
 
 // @f4 0x140313430
-namespace f4m_140313430 {
-class BSEffectShaderData
-{
-public:
-    void SetLighting(bool abLit);
-
-    char pad00[0x82];
-    bool bLighting;   // 0x82
-};
-
 // src: PC_PDB_2019 0x140313430
 void BSEffectShaderData::SetLighting(bool abLit)
 {
     bLighting = abLit;
 }
-}   // namespace f4m_140313430
 
 // @f4 0x140313440
 namespace f4m_140313440 {
@@ -691,29 +431,11 @@ void Holder::FUN_140313440(RefObject* other)
 }   // namespace f4m_140313440
 
 // @f4 0x140313470
-namespace f4m_140313470 {
-class NiColorA
-{
-public:
-    char pad00[0xc];
-    float a;   // 0xC
-};
-
-class BSEffectShaderData
-{
-public:
-    void SetRimAlpha(float afAlpha);
-
-    char pad00[0x3c];
-    NiColorA RimColor;   // 0x3C
-};
-
 // src: PC_PDB_2019 0x140313470
 void BSEffectShaderData::SetRimAlpha(float afAlpha)
 {
     RimColor.a = afAlpha;
 }
-}   // namespace f4m_140313470
 
 // @f4 0x140313480
 namespace f4m_140313480 {
@@ -727,98 +449,39 @@ void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src)
 }   // namespace f4m_140313480
 
 // @f4 0x1403134a0
-namespace f4m_1403134a0 {
-class BSEffectShaderData
-{
-public:
-    void SetUOffset(float afOffset);
-
-    char pad00[0x58];
-    float fUOffset;   // 0x58
-};
-
 // src: PC_PDB_2019 0x1403134a0
 void BSEffectShaderData::SetUOffset(float afOffset)
 {
     fUOffset = afOffset;
 }
-}   // namespace f4m_1403134a0
 
 // @f4 0x1403134b0
-namespace f4m_1403134b0 {
-class BSEffectShaderData
-{
-public:
-    void SetUScale(float afScale);
-
-    char pad00[0x60];
-    float fUScale;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1403134b0
 void BSEffectShaderData::SetUScale(float afScale)
 {
     fUScale = afScale;
 }
-}   // namespace f4m_1403134b0
 
 // @f4 0x1403134c0
-namespace f4m_1403134c0 {
-class BSEffectShaderData
-{
-public:
-    void SetVOffset(float afOffset);
-
-    char pad00[0x5c];
-    float fVOffset;   // 0x5C
-};
-
 // src: PC_PDB_2019 0x1403134c0
 void BSEffectShaderData::SetVOffset(float afOffset)
 {
     fVOffset = afOffset;
 }
-}   // namespace f4m_1403134c0
 
 // @f4 0x1403134d0
-namespace f4m_1403134d0 {
-class BSEffectShaderData
-{
-public:
-    void SetVScale(float afScale);
-
-    char pad00[0x64];
-    float fVScale;   // 0x64
-};
-
 // src: PC_PDB_2019 0x1403134d0
 void BSEffectShaderData::SetVScale(float afScale)
 {
     fVScale = afScale;
 }
-}   // namespace f4m_1403134d0
 
 // @f4 0x1403134e0
-namespace f4m_1403134e0 {
-namespace BSGraphics {
-enum DepthStencilDepthMode : int;
-}
-
-class BSEffectShaderData
-{
-public:
-    void SetZTestFunc(BSGraphics::DepthStencilDepthMode aeTest);
-
-    char pad00[0x78];
-    BSGraphics::DepthStencilDepthMode eZTestFunc;   // 0x78
-};
-
 // src: PC_PDB_2019 0x1403134e0
 void BSEffectShaderData::SetZTestFunc(BSGraphics::DepthStencilDepthMode aeTest)
 {
     eZTestFunc = aeTest;
 }
-}   // namespace f4m_1403134e0
 
 // @f4 0x1403134f0
 namespace f4m_1403134f0 {

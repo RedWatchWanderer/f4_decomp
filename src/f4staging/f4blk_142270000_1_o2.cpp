@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdarg.h>
 #include <new>
+#include "Scaleform_Render_Text_ParagraphFormat.h"
+#include "Scaleform_Render_Text_TextFormat.h"
 
 // @f4 0x142271210
 namespace f4m_142271210 {
@@ -192,21 +194,9 @@ void TextFormat::SetFontList(const char* names, size_t length) {
 }   // namespace f4m_1422715c0
 
 // @f4 0x1422717d0
-namespace f4m_1422717d0 {
-namespace Scaleform {
-class String;
-}
-
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    void SetFontList(const Scaleform::String& fontList);
-    void SetFontName(const Scaleform::String& fontName);
-};
-
 // src: PC_PDB_2019 0x1422717d0
 void TextFormat::SetFontName(const Scaleform::String& fontName)
 {
@@ -215,7 +205,6 @@ void TextFormat::SetFontName(const Scaleform::String& fontName)
 }
 }
 }
-}   // namespace f4m_1422717d0
 
 // @f4 0x1422717e0
 namespace f4m_1422717e0 {
@@ -284,21 +273,9 @@ void FUN_142271840(Value_142271840* value, float amount)
 }   // namespace f4m_142271840
 
 // @f4 0x142271880
-namespace f4m_142271880 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    void SetFontSizeInFixp(unsigned int fontSize);
-
-    char pad00[0x46];
-    unsigned short FontSize;   // 0x46
-    char pad48[0x2];
-    unsigned short PresentMask;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x142271880
 void TextFormat::SetFontSizeInFixp(unsigned int fontSize)
 {
@@ -311,7 +288,6 @@ void TextFormat::SetFontSizeInFixp(unsigned int fontSize)
 }
 }
 }
-}   // namespace f4m_142271880
 
 // @f4 0x1422718a0
 namespace f4m_1422718a0 {
@@ -433,21 +409,9 @@ namespace Text
 }   // namespace f4m_1422718f0
 
 // @f4 0x142271970
-namespace f4m_142271970 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    void SetKerning(bool kerning);
-
-    char pad00[0x48];
-    unsigned char FormatFlags;   // 0x48
-    char pad49[0x1];
-    unsigned short PresentMask;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x142271970
 void TextFormat::SetKerning(bool kerning)
 {
@@ -461,24 +425,11 @@ void TextFormat::SetKerning(bool kerning)
 }
 }
 }
-}   // namespace f4m_142271970
 
 // @f4 0x142271990
-namespace f4m_142271990 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class ParagraphFormat
-{
-public:
-    void SetLeading(int value);
-
-    char pad00[0x1c];
-    short Leading;   // 0x1C
-    char pad1E[0x4];
-    unsigned short PresentMask;   // 0x22
-};
-
 // src: PC_PDB_2019 0x142271990
 void ParagraphFormat::SetLeading(int value)
 {
@@ -488,7 +439,6 @@ void ParagraphFormat::SetLeading(int value)
 }
 }
 }
-}   // namespace f4m_142271990
 
 // @f4 0x1422719a0
 namespace f4m_1422719a0 {
@@ -527,21 +477,9 @@ void ParagraphFormat::FUN_1422719a0(unsigned short value)
 }   // namespace f4m_1422719a0
 
 // @f4 0x1422719b0
-namespace f4m_1422719b0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    void SetLetterSpacingInFixp(int letterSpacing);
-
-    char pad00[0x44];
-    short LetterSpacing;   // 0x44
-    char pad46[0x4];
-    unsigned short PresentMask;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x1422719b0
 void TextFormat::SetLetterSpacingInFixp(int letterSpacing)
 {
@@ -551,23 +489,11 @@ void TextFormat::SetLetterSpacingInFixp(int letterSpacing)
 }
 }
 }
-}   // namespace f4m_1422719b0
 
 // @f4 0x1422719c0
-namespace f4m_1422719c0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class ParagraphFormat
-{
-public:
-    void SetRightMargin(unsigned int value);
-
-    char pad00[0x20];
-    unsigned short RightMargin;   // 0x20
-    unsigned short PresentMask;   // 0x22
-};
-
 // src: PC_PDB_2019 0x1422719c0
 void ParagraphFormat::SetRightMargin(unsigned int value)
 {
@@ -577,7 +503,6 @@ void ParagraphFormat::SetRightMargin(unsigned int value)
 }
 }
 }
-}   // namespace f4m_1422719c0
 
 // @f4 0x1422719d0
 namespace f4m_1422719d0 {
@@ -750,21 +675,9 @@ void FUN_142271b20(int64_t argument1,uint32_t argument2,uint32_t argument3)
 }   // namespace f4m_142271b20
 
 // @f4 0x142271b40
-namespace f4m_142271b40 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    void SetUnderline(bool underline);
-
-    char pad00[0x48];
-    unsigned char FormatFlags;   // 0x48
-    char pad49[0x1];
-    unsigned short PresentMask;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x142271b40
 void TextFormat::SetUnderline(bool underline)
 {
@@ -782,7 +695,6 @@ void TextFormat::SetUnderline(bool underline)
 }
 }
 }
-}   // namespace f4m_142271b40
 
 // @f4 0x142271b60
 namespace f4m_142271b60 {

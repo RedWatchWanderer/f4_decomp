@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "OBJ_TREE.h"
+#include "TESObjectTREE.h"
 
 // @f4 0x140347010
 namespace f4m_140347010 {
@@ -587,34 +589,16 @@ void FUN_1403477c0()
 }   // namespace f4m_1403477c0
 
 // @f4 0x1403477e0
-namespace f4m_1403477e0 {
-class TESObjectTREE
-{
-public:
-    virtual ~TESObjectTREE();
-    virtual void OnCheckModels();   // slot 100 in the game
-};
-
 // src: PC_PDB_2019 0x1403477e0
 void TESObjectTREE::OnCheckModels()
 {
 }
-}   // namespace f4m_1403477e0
 
 // @f4 0x1403477f0
-namespace f4m_1403477f0 {
-class TESObjectTREE
-{
-public:
-    virtual ~TESObjectTREE();
-    virtual void OnCopyReference();   // slot 101 in the game
-};
-
 // src: PC_PDB_2019 0x1403477f0
 void TESObjectTREE::OnCopyReference()
 {
 }
-}   // namespace f4m_1403477f0
 
 // @f4 0x140347800
 namespace f4m_140347800 {
@@ -1235,28 +1219,11 @@ float FUN_140347f40(const void* record)
 }   // namespace f4m_140347f40
 
 // @f4 0x140347f50
-namespace f4m_140347f50 {
-struct OBJ_TREE
-{
-    float fTrunkFlexibility;   // 0x0
-};
-
-class TESObjectTREE
-{
-public:
-    virtual ~TESObjectTREE();
-    float QTrunkFlexibility() const;
-
-    char pad08[0xd0];
-    OBJ_TREE Data;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x140347f50
 float TESObjectTREE::QTrunkFlexibility() const
 {
     return Data.fTrunkFlexibility;
 }
-}   // namespace f4m_140347f50
 
 // @f4 0x140347f60
 namespace f4m_140347f60 {

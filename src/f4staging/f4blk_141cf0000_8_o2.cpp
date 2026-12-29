@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSBoneLODExtraData.h"
+#include "NiExtraData.h"
 
 // @f4 0x141cf8980
 namespace f4m_141cf8980 {
@@ -333,28 +335,11 @@ void EntryList141cf8cd0_CopyTo(EntryList141cf8cd0* list, EntryList141cf8cd0* tar
 }   // namespace f4m_141cf8cd0
 
 // @f4 0x141cf8e40
-namespace f4m_141cf8e40 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class BSBoneLODExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141cf8e40
 void BSBoneLODExtraData::LinkObject(NiStream& arStream)
 {
     NiExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141cf8e40
 
 // @f4 0x141cf8e50
 namespace f4m_141cf8e50 {
@@ -473,25 +458,9 @@ extern "C" void __fastcall FUN_141cf8ed0(BSBoneLODExtraData *self, NiStream *str
 }   // namespace f4m_141cf8ed0
 
 // @f4 0x141cf8f80
-namespace f4m_141cf8f80 {
-class NiObject;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
-class BSBoneLODExtraData : public NiExtraData
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141cf8f80
 bool BSBoneLODExtraData::IsEqual(NiObject* apObject)
 {
     return NiExtraData::IsEqual(apObject);
 }
-}   // namespace f4m_141cf8f80
+

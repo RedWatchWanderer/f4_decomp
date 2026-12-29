@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "TESFurniture.h"
 
 // @f4 0x1403150f0
 namespace f4m_1403150f0 {
@@ -78,17 +79,6 @@ bool TESFurniture::IsSpecial()
 }   // namespace f4m_140315150
 
 // @f4 0x140315170
-namespace f4m_140315170 {
-class TESFurniture
-{
-public:
-    virtual ~TESFurniture();
-    bool GetMarkerEnabled(unsigned int aiMarkerIndex) const;
-
-    char pad08[0x174];
-    unsigned int iFurnFlags;   // 0x17C
-};
-
 // src: PC_PDB_2019 0x140315170
 bool TESFurniture::GetMarkerEnabled(unsigned int aiMarkerIndex) const
 {
@@ -99,7 +89,6 @@ bool TESFurniture::GetMarkerEnabled(unsigned int aiMarkerIndex) const
     }
     return result;
 }
-}   // namespace f4m_140315170
 
 // @f4 0x1403151a0
 namespace f4m_1403151a0 {
@@ -398,18 +387,10 @@ extern "C" uintptr_t FUN_1403153b0(TargetStruct* self, uint32_t index)
 }   // namespace f4m_1403153b0
 
 // @f4 0x1403153d0
-namespace f4m_1403153d0 {
-class TESFurniture
-{
-public:
-    void VerifyMarkers(bool abOnModelChanged);
-};
-
 // src: PC_PDB_2019 0x1403153d0
 void TESFurniture::VerifyMarkers(bool abOnModelChanged)
 {
 }
-}   // namespace f4m_1403153d0
 
 // @f4 0x1403153e0
 namespace f4m_1403153e0 {

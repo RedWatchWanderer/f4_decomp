@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include <string.h>
+#include "TESQuestStageItem.h"
 
 // @f4 0x1405f3010
 namespace f4m_1405f3010 {
@@ -1122,22 +1123,11 @@ int64_t FUN_1405f3f10(uintptr_t rcx, uintptr_t rdx)
 }   // namespace f4m_1405f3f10
 
 // @f4 0x1405f3f20
-namespace f4m_1405f3f20 {
-class TESQuestStageItem
-{
-public:
-    unsigned char GetIndex() const;
-
-    char pad00[0x15];
-    unsigned char ucIndex;   // 0x15
-};
-
 // src: PC_PDB_2019 0x1405f3f20
 unsigned char TESQuestStageItem::GetIndex() const
 {
     return ucIndex;
 }
-}   // namespace f4m_1405f3f20
 
 // @f4 0x1405f3f30
 namespace f4m_1405f3f30 {

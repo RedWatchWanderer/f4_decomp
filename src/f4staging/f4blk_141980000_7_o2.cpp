@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkaMirroredSkeleton.h"
 
 // @f4 0x141987280
 namespace f4m_141987280 {
@@ -59,17 +60,6 @@ void FUN_141987600(hkaMirroredSkeleton_141987600* self, int bone, const hkQuater
 }   // namespace f4m_141987600
 
 // @f4 0x141987620
-namespace f4m_141987620 {
-class hkaMirroredSkeleton
-{
-public:
-    virtual ~hkaMirroredSkeleton();
-    void setPartitionPairMap(const short* partitionPairMap, int numPartitionPairMap);
-
-    char pad08[0x10];
-    short* m_partitionPairMap;   // 0x18
-};
-
 namespace hkString {
 void memCpy(void* dst, const void* src, int n);
 }
@@ -79,7 +69,6 @@ void hkaMirroredSkeleton::setPartitionPairMap(const short* partitionPairMap, int
 {
     hkString::memCpy(m_partitionPairMap, partitionPairMap, numPartitionPairMap + numPartitionPairMap);
 }
-}   // namespace f4m_141987620
 
 // @f4 0x141987640
 namespace f4m_141987640 {
@@ -100,17 +89,6 @@ void FUN_141987660(int64_t argument1,short argument2,short argument3)
 }   // namespace f4m_141987660
 
 // @f4 0x141987690
-namespace f4m_141987690 {
-class hkaMirroredSkeleton
-{
-public:
-    virtual ~hkaMirroredSkeleton();
-    void setBonePairMap(const short* bonePairMap, int numBonePairMap);
-
-    char pad08[0x8];
-    short* m_bonePairMap;   // 0x10
-};
-
 namespace hkString {
 void memCpy(void* dst, const void* src, int n);
 }
@@ -120,7 +98,6 @@ void hkaMirroredSkeleton::setBonePairMap(const short* bonePairMap, int numBonePa
 {
     hkString::memCpy(m_bonePairMap, bonePairMap, numBonePairMap + numBonePairMap);
 }
-}   // namespace f4m_141987690
 
 // @f4 0x1419876b0
 namespace f4m_1419876b0 {

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkMultiThreadCheck.h"
 
 // @f4 0x14175a000
 namespace f4m_14175a000 {
@@ -793,22 +794,11 @@ void hkIntVector::setSubU32(const hkIntVector& a, const hkIntVector& b)
 }   // namespace f4m_14175afc0
 
 // @f4 0x14175afd0
-namespace f4m_14175afd0 {
-class hkMultiThreadCheck
-{
-public:
-    void disableChecks();
-
-    char pad00[0x8];
-    unsigned short m_markCount;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14175afd0
 void hkMultiThreadCheck::disableChecks()
 {
     m_markCount |= 0x8000;
 }
-}   // namespace f4m_14175afd0
 
 // @f4 0x14175afe0
 namespace f4m_14175afe0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a51000
 namespace f4m_141a51000 {
@@ -26,13 +27,7 @@ int FUN_141a51020(Object* object)
 }   // namespace f4m_141a51020
 
 // @f4 0x141a51030
-namespace f4m_141a51030 {
 namespace hkbInternal {
-struct HksObject
-{
-    unsigned int t;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141a51030
 int hks_obj_istable(const HksObject* x)
 {
@@ -46,7 +41,6 @@ int hks_obj_istable(const HksObject* x)
     return 1;
 }
 }
-}   // namespace f4m_141a51030
 
 // @f4 0x141a51050
 namespace f4m_141a51050 {
@@ -67,13 +61,7 @@ int FUN_141a51050(const hkbInternal::HksObject* x)
 }   // namespace f4m_141a51050
 
 // @f4 0x141a51060
-namespace f4m_141a51060 {
 namespace hkbInternal {
-struct HksObject
-{
-    unsigned int t;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141a51060
 int hks_obj_isuserdata(const HksObject* x)
 {
@@ -87,7 +75,6 @@ int hks_obj_isuserdata(const HksObject* x)
     return 1;
 }
 }
-}   // namespace f4m_141a51060
 
 // @f4 0x141a51080
 namespace f4m_141a51080 {
@@ -435,13 +422,7 @@ void* FUN_141a511f0(const FUN_141a511f0_Value* apValue)
 }   // namespace f4m_141a511f0
 
 // @f4 0x141a51210
-namespace f4m_141a51210 {
 namespace hkbInternal {
-struct HksObject
-{
-    unsigned int t;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141a51210
 int hks_obj_type(const HksObject* obj)
 {
@@ -453,7 +434,6 @@ int hks_obj_type(const HksObject* obj)
     return uiType;
 }
 }
-}   // namespace f4m_141a51210
 
 // @f4 0x141a51230
 namespace f4m_141a51230 {

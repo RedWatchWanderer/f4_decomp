@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "NiControllerManager.h"
 
 // @f4 0x141c0f1c0
 namespace f4m_141c0f1c0 {
@@ -953,15 +954,6 @@ __int64 FUN_141c0f9e0(__int64 a0, __int64 a1, __int64 a2)
 }   // namespace f4m_141c0f9e0
 
 // @f4 0x141c0fbf0
-namespace f4m_141c0fbf0 {
-class NiObject;
-
-class NiControllerManager
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiControllerManager {
 // src: PC_PDB_2019 0x141c0fbf0
 NiObject* Create()
@@ -969,7 +961,6 @@ NiObject* Create()
     return NiControllerManager::CreateObject();
 }
 }
-}   // namespace f4m_141c0fbf0
 
 // @f4 0x141c0fc00
 namespace f4m_141c0fc00 {

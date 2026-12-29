@@ -1,21 +1,23 @@
 // src/f4staging/f4blk_1420b0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AS3_AvmInteractiveObj.h"
+#include "Scaleform_GFx_AS3_ClassInfo.h"
+#include "Scaleform_GFx_AS3_TypeInfo.h"
+#include "Scaleform_GFx_AS3_VM.h"
+#include "Scaleform_GFx_AS3_VMAppDomain.h"
+#include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_GFx_ASConstString.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_ASStringNodeHolder.h"
+#include "Scaleform_GFx_LogState.h"
 
 
 // @f4 0x1420b31a0
-namespace f4m_1420b31a0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    bool IsCallable() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b31a0
 bool Value::IsCallable() const
 {
@@ -27,7 +29,6 @@ bool Value::IsCallable() const
 }
 }
 }
-}   // namespace f4m_1420b31a0
 
 // @f4 0x1420b31c0
 namespace f4m_1420b31c0 {
@@ -127,18 +128,9 @@ bool FUN_1420b3200(uint32_t *argument1)
 }   // namespace f4m_1420b3200
 
 // @f4 0x1420b3230
-namespace f4m_1420b3230 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    bool IsClass() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b3230
 bool Value::IsClass() const
 {
@@ -147,7 +139,6 @@ bool Value::IsClass() const
 }
 }
 }
-}   // namespace f4m_1420b3230
 
 // @f4 0x1420b3240
 namespace f4m_1420b3240 {
@@ -592,20 +583,9 @@ bool Scaleform::GFx::AS3::SlotInfo::IsDontEnum() const
 }   // namespace f4m_1420b3500
 
 // @f4 0x1420b3510
-namespace f4m_1420b3510 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmInteractiveObj
-{
-public:
-    virtual ~AvmInteractiveObj();
-    bool IsDoubleClickEnabled() const;
-
-    char pad08[0x39];
-    unsigned char Flags;   // 0x41
-};
-
 // src: PC_PDB_2019 0x1420b3510
 bool AvmInteractiveObj::IsDoubleClickEnabled() const
 {
@@ -614,7 +594,6 @@ bool AvmInteractiveObj::IsDoubleClickEnabled() const
 }
 }
 }
-}   // namespace f4m_1420b3510
 
 // @f4 0x1420b3520
 namespace f4m_1420b3520 {
@@ -1175,28 +1154,8 @@ bool FUN_1420b3750(const Object_1420b3750* rect)
 }   // namespace f4m_1420b3750
 
 // @f4 0x1420b3770
-namespace f4m_1420b3770 {
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode;
-
-struct ASStringNodeHolder
-{
-    ASStringNode* pNode;   // 0x0
-};
-
-struct ASStringNode
-{
-    char pad00[0x20];
-    unsigned int Size;   // 0x20
-};
-
-class ASConstString : protected ASStringNodeHolder
-{
-public:
-    bool IsEmpty() const;
-};
-
 // src: PC_PDB_2019 0x1420b3770
 bool ASConstString::IsEmpty() const
 {
@@ -1204,7 +1163,6 @@ bool ASConstString::IsEmpty() const
 }
 }
 }
-}   // namespace f4m_1420b3770
 
 // @f4 0x1420b3780
 namespace f4m_1420b3780 {
@@ -1284,7 +1242,6 @@ uint8_t FUN_1420b37c0(Object* apArg1)
 }   // namespace f4m_1420b37c0
 
 // @f4 0x1420b37e0
-namespace f4m_1420b37e0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -1298,12 +1255,6 @@ extern bool DAT_143866608;   // Scaleform::GFx::AS3::VMAppDomain::Enabled
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VMAppDomain
-{
-public:
-    static bool IsEnabled();
-};
-
 // src: PC_PDB_2019 0x1420b37e0
 bool VMAppDomain::IsEnabled()
 {
@@ -1312,7 +1263,6 @@ bool VMAppDomain::IsEnabled()
 }
 }
 }
-}   // namespace f4m_1420b37e0
 
 // @f4 0x1420b37f0
 namespace f4m_1420b37f0 {
@@ -1767,20 +1717,9 @@ bool FUN_1420b39c0(Object* apArg1)
 }   // namespace f4m_1420b39c0
 
 // @f4 0x1420b39d0
-namespace f4m_1420b39d0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    virtual ~VM();
-    bool IsException() const;
-
-    char pad08[0xa0];
-    bool HandleException;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x1420b39d0
 bool VM::IsException() const
 {
@@ -1789,7 +1728,6 @@ bool VM::IsException() const
 }
 }
 }
-}   // namespace f4m_1420b39d0
 
 // @f4 0x1420b39e0
 namespace f4m_1420b39e0 {
@@ -1842,22 +1780,9 @@ bool Scaleform::GFx::AS3::Traits::IsFinal() const
 }   // namespace f4m_1420b3a00
 
 // @f4 0x1420b3a10
-namespace f4m_1420b3a10 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-struct TypeInfo
-{
-    unsigned long Flags;   // 0x0
-};
-
-struct ClassInfo
-{
-    bool IsFinalType() const;
-
-    const TypeInfo* Type;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b3a10
 bool ClassInfo::IsFinalType() const
 {
@@ -1866,20 +1791,11 @@ bool ClassInfo::IsFinalType() const
 }
 }
 }
-}   // namespace f4m_1420b3a10
 
 // @f4 0x1420b3a20
-namespace f4m_1420b3a20 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-struct TypeInfo
-{
-    bool IsFinalType() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b3a20
 bool TypeInfo::IsFinalType() const
 {
@@ -1888,23 +1804,11 @@ bool TypeInfo::IsFinalType() const
 }
 }
 }
-}   // namespace f4m_1420b3a20
 
 // @f4 0x1420b3a30
-namespace f4m_1420b3a30 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmDisplayObj
-{
-public:
-    virtual ~AvmDisplayObj();
-    bool IsFirstFrameCalledFlagSet() const;
-
-    char pad08[0x28];
-    unsigned char Flags;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1420b3a30
 bool AvmDisplayObj::IsFirstFrameCalledFlagSet() const
 {
@@ -1913,7 +1817,6 @@ bool AvmDisplayObj::IsFirstFrameCalledFlagSet() const
 }
 }
 }
-}   // namespace f4m_1420b3a30
 
 // @f4 0x1420b3a40
 namespace f4m_1420b3a40 {
@@ -2363,18 +2266,9 @@ bool PropRef::IsFound() const
 }   // namespace f4m_1420b3bf0
 
 // @f4 0x1420b3c20
-namespace f4m_1420b3c20 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    bool IsFunction() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b3c20
 bool Value::IsFunction() const
 {
@@ -2383,7 +2277,6 @@ bool Value::IsFunction() const
 }
 }
 }
-}   // namespace f4m_1420b3c20
 
 // @f4 0x1420b3c30
 namespace f4m_1420b3c30 {
@@ -2486,22 +2379,9 @@ uint32_t FUN_1420b3c90(const UnkObject_1420b3c90* obj)
 }   // namespace f4m_1420b3c90
 
 // @f4 0x1420b3ca0
-namespace f4m_1420b3ca0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    virtual ~VM();
-private:
-    bool IsInInitializer() const;
-
-public:
-    char pad08[0x20];
-    int InInitializer;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1420b3ca0
 bool VM::IsInInitializer() const
 {
@@ -2510,7 +2390,6 @@ bool VM::IsInInitializer() const
 }
 }
 }
-}   // namespace f4m_1420b3ca0
 
 // @f4 0x1420b3cb0
 namespace f4m_1420b3cb0 {
@@ -3120,15 +2999,8 @@ bool FUN_1420b3f30()
 }   // namespace f4m_1420b3f30
 
 // @f4 0x1420b3f40
-namespace f4m_1420b3f40 {
 namespace Scaleform {
 namespace GFx {
-class LogState
-{
-public:
-    bool IsLogNotNull() const;
-};
-
 // src: PC_PDB_2019 0x1420b3f40
 bool LogState::IsLogNotNull() const
 {
@@ -3136,7 +3008,6 @@ bool LogState::IsLogNotNull() const
 }
 }
 }
-}   // namespace f4m_1420b3f40
 
 // @f4 0x1420b3f50
 namespace f4m_1420b3f50 {

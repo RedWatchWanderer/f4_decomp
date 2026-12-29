@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSNavmesh.h"
 
 // @f4 0x1424ac020
 namespace f4m_1424ac020 {
@@ -356,22 +357,9 @@ Obj* FUN_1424acde0(Obj* self) { return (Obj*)((char*)self + 0x1e0); }
 }   // namespace f4m_1424acde0
 
 // @f4 0x1424acdf0
-namespace f4m_1424acdf0 {
-class BSNavmeshInfo;
-
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    BSNavmeshInfo* QNavmeshInfo() const;
-
-    char pad08[0x1e0];
-    BSNavmeshInfo* pNavmeshInfo;   // 0x1E8
-};
-
 // src: PC_PDB_2019 0x1424acdf0
 BSNavmeshInfo* BSNavmesh::QNavmeshInfo() const
 {
     return pNavmeshInfo;
 }
-}   // namespace f4m_1424acdf0
+

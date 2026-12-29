@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <string.h>
 #include <windows.h>
+#include "BSPathingRequest.h"
+#include "PathingRequest.h"
+#include "PathingStreamMasterFileRead.h"
 
 // @f4 0x14077b0e0
 namespace f4m_14077b0e0 {
@@ -431,52 +434,18 @@ int FUN_14077b640()
 }   // namespace f4m_14077b640
 
 // @f4 0x14077b680
-namespace f4m_14077b680 {
-class BSPathingStreamWrite;
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
-class PathingRequest : public BSPathingRequest
-{
-public:
-    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14077b680
 void PathingRequest::Write(BSPathingStreamWrite& arStream) const
 {
     BSPathingRequest::Write(arStream);
 }
-}   // namespace f4m_14077b680
 
 // @f4 0x14077b690
-namespace f4m_14077b690 {
-class BSPathingStreamRead;
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
-class PathingRequest : public BSPathingRequest
-{
-public:
-    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14077b690
 void PathingRequest::Read(BSPathingStreamRead& arStream)
 {
     BSPathingRequest::Read(arStream);
 }
-}   // namespace f4m_14077b690
 
 // @f4 0x14077b6a0
 namespace f4m_14077b6a0 {
@@ -1253,16 +1222,6 @@ bool PathingStreamMasterFileRead::FUN_14077bf20(uint8_t* value)
 }   // namespace f4m_14077bf20
 
 // @f4 0x14077bf60
-namespace f4m_14077bf60 {
-class PathingStreamMasterFileRead
-{
-private:
-    virtual bool DoRead(char& arRetChar);   // slot 9 in the game
-
-public:
-    char* pPointer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14077bf60
 bool PathingStreamMasterFileRead::DoRead(char& arRetChar)
 {
@@ -1270,19 +1229,8 @@ bool PathingStreamMasterFileRead::DoRead(char& arRetChar)
     ++pPointer;
     return true;
 }
-}   // namespace f4m_14077bf60
 
 // @f4 0x14077bfa0
-namespace f4m_14077bfa0 {
-class PathingStreamMasterFileRead
-{
-private:
-    virtual bool DoRead(unsigned char& arRetByte);   // slot 8 in the game
-
-public:
-    char* pPointer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14077bfa0
 bool PathingStreamMasterFileRead::DoRead(unsigned char& arRetByte)
 {
@@ -1290,19 +1238,8 @@ bool PathingStreamMasterFileRead::DoRead(unsigned char& arRetByte)
     ++pPointer;
     return true;
 }
-}   // namespace f4m_14077bfa0
 
 // @f4 0x14077bfe0
-namespace f4m_14077bfe0 {
-class PathingStreamMasterFileRead
-{
-private:
-    virtual bool DoRead(short& arRetShort);   // slot 7 in the game
-
-public:
-    char* pPointer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14077bfe0
 bool PathingStreamMasterFileRead::DoRead(short& arRetShort)
 {
@@ -1310,4 +1247,4 @@ bool PathingStreamMasterFileRead::DoRead(short& arRetShort)
     pPointer += 2;
     return true;
 }
-}   // namespace f4m_14077bfe0
+

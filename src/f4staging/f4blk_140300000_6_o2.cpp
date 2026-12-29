@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BGSOpenCloseForm.h"
+#include "BGSTalkingActivator.h"
+#include "TESBoundAnimObject.h"
+#include "TESObjectACTI.h"
+#include "TESTopic.h"
 
 // @f4 0x140306040
 namespace f4m_140306040 {
@@ -671,20 +676,11 @@ BGSTalkingActivator* ConcreteFormFactory<BGSTalkingActivator, static_cast<ENUM_F
 }   // namespace f4m_140306b20
 
 // @f4 0x140306b70
-namespace f4m_140306b70 {
-class BGSTalkingActivator
-{
-public:
-    virtual ~BGSTalkingActivator();
-    virtual bool GetDangerous() const;   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x140306b70
 bool BGSTalkingActivator::GetDangerous() const
 {
     return false;
 }
-}   // namespace f4m_140306b70
 
 // @f4 0x140306b80
 namespace f4m_140306b80 {
@@ -775,59 +771,25 @@ void *FUN_140306be0(const void *object) {
 }   // namespace f4m_140306be0
 
 // @f4 0x140306bf0
-namespace f4m_140306bf0 {
-class TESQuest;
-
-class TESTopic
-{
-public:
-    virtual ~TESTopic();
-    TESQuest* GetOwnerQuest() const;
-
-    char pad08[0x38];
-    TESQuest* pOwnerQuest;   // 0x40
-};
-
 // src: PC_PDB_2019 0x140306bf0
 TESQuest* TESTopic::GetOwnerQuest() const
 {
     return pOwnerQuest;
 }
-}   // namespace f4m_140306bf0
 
 // @f4 0x140306c00
-namespace f4m_140306c00 {
-class TBO_InstanceData;
-
-class TESObjectACTI
-{
-public:
-    virtual ~TESObjectACTI();
-    virtual bool GetPlayable(const TBO_InstanceData*) const;   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x140306c00
 bool TESObjectACTI::GetPlayable(const TBO_InstanceData*) const
 {
     return true;
 }
-}   // namespace f4m_140306c00
 
 // @f4 0x140306c10
-namespace f4m_140306c10 {
-class BGSTalkingActivator
-{
-public:
-    virtual ~BGSTalkingActivator();
-    virtual bool GetReflectedByAutoWater();   // slot 103 in the game
-};
-
 // src: PC_PDB_2019 0x140306c10
 bool BGSTalkingActivator::GetReflectedByAutoWater()
 {
     return false;
 }
-}   // namespace f4m_140306c10
 
 // @f4 0x140306c20
 namespace f4m_140306c20 {
@@ -839,88 +801,35 @@ uintptr_t FUN_140306c20(const void* record)
 }   // namespace f4m_140306c20
 
 // @f4 0x140306c30
-namespace f4m_140306c30 {
-class TESObjectREFR;
-
-class BGSOpenCloseForm
-{
-public:
-    virtual ~BGSOpenCloseForm();
-    virtual void HandleCloseFinish(TESObjectREFR*, TESObjectREFR*);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140306c30
 void BGSOpenCloseForm::HandleCloseFinish(TESObjectREFR*, TESObjectREFR*)
 {
 }
-}   // namespace f4m_140306c30
 
 // @f4 0x140306c40
-namespace f4m_140306c40 {
-class TESObjectREFR;
-
-class BGSOpenCloseForm
-{
-public:
-    virtual ~BGSOpenCloseForm();
-    virtual void HandleCloseStart(TESObjectREFR*, TESObjectREFR*, bool);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140306c40
 void BGSOpenCloseForm::HandleCloseStart(TESObjectREFR*, TESObjectREFR*, bool)
 {
 }
-}   // namespace f4m_140306c40
 
 // @f4 0x140306c50
-namespace f4m_140306c50 {
-class TESObjectREFR;
-
-class BGSOpenCloseForm
-{
-public:
-    virtual ~BGSOpenCloseForm();
-    virtual void HandleOpenFinish(TESObjectREFR*, TESObjectREFR*);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140306c50
 void BGSOpenCloseForm::HandleOpenFinish(TESObjectREFR*, TESObjectREFR*)
 {
 }
-}   // namespace f4m_140306c50
 
 // @f4 0x140306c60
-namespace f4m_140306c60 {
-class TESObjectREFR;
-
-class BGSOpenCloseForm
-{
-public:
-    virtual ~BGSOpenCloseForm();
-    virtual void HandleOpenStart(TESObjectREFR*, TESObjectREFR*, bool);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140306c60
 void BGSOpenCloseForm::HandleOpenStart(TESObjectREFR*, TESObjectREFR*, bool)
 {
 }
-}   // namespace f4m_140306c60
 
 // @f4 0x140306c70
-namespace f4m_140306c70 {
-class TESBoundAnimObject
-{
-public:
-    virtual ~TESBoundAnimObject();
-    virtual bool IsBoundAnimObject();   // slot 74 in the game
-};
-
 // src: PC_PDB_2019 0x140306c70
 bool TESBoundAnimObject::IsBoundAnimObject()
 {
     return true;
 }
-}   // namespace f4m_140306c70
 
 // @f4 0x140306c80
 namespace f4m_140306c80 {

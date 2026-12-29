@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include "NiCloningProcess.h"
+#include "NiPoint3.h"
 
 // @f4 0x140305000
 namespace f4m_140305000 {
@@ -129,28 +131,11 @@ uint64_t FUN_1403050a0(const Object_1403050a0* object)
 }   // namespace f4m_1403050a0
 
 // @f4 0x1403050b0
-namespace f4m_1403050b0 {
-class NiPoint3
-{
-public:
-    float x;   // 0x0
-};
-
-class NiCloningProcess
-{
-public:
-    float QScaleU();
-
-    char pad00[0x68];
-    NiPoint3 Scale;   // 0x68
-};
-
 // src: PC_PDB_2019 0x1403050b0
 float NiCloningProcess::QScaleU()
 {
     return Scale.x;
 }
-}   // namespace f4m_1403050b0
 
 // @f4 0x1403050c0
 namespace f4m_1403050c0 {

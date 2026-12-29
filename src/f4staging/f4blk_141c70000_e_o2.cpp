@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSStripPSysData.h"
 
 // @f4 0x141c7e000
 namespace f4m_141c7e000 {
@@ -127,15 +128,6 @@ extern "C" BSStripPSysData_141c7e0c0* FUN_141c7e0c0(BSStripPSysData_141c7e0c0* s
 }   // namespace f4m_141c7e0c0
 
 // @f4 0x141c7e110
-namespace f4m_141c7e110 {
-class NiObject;
-
-class BSStripPSysData
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSStripPSysData {
 // src: PC_PDB_2019 0x141c7e110
 NiObject* Create()
@@ -143,7 +135,6 @@ NiObject* Create()
     return BSStripPSysData::CreateObject();
 }
 }
-}   // namespace f4m_141c7e110
 
 // @f4 0x141c7e8e0
 namespace f4m_141c7e8e0 {

@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "hkDefaultBuiltinTypeRegistry.h"
+#include "hkDynamicClassNameRegistry.h"
 
 // @f4 0x141506040
 namespace f4m_141506040 {
@@ -218,23 +220,11 @@ void hkVtableClassRegistry::getClasses(hkArray<const hkClass*>& classes) const
 }   // namespace f4m_1415061a0
 
 // @f4 0x141506330
-namespace f4m_141506330 {
-class hkDynamicClassNameRegistry
-{
-public:
-    virtual ~hkDynamicClassNameRegistry();
-    virtual const char* getName() const;   // slot 4 in the game
-
-    char pad08[0x8];
-    const char* m_name;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141506330
 const char* hkDynamicClassNameRegistry::getName() const
 {
     return m_name;
 }
-}   // namespace f4m_141506330
 
 // @f4 0x141506340
 namespace f4m_141506340 {
@@ -336,24 +326,13 @@ int hkArrayBase::FUN_1415063d0() const
 }   // namespace f4m_1415063d0
 
 // @f4 0x1415063e0
-namespace f4m_1415063e0 {
-class hkTypeInfoRegistry;
-
 extern hkTypeInfoRegistry* DAT_145b070b8;   // hkSingleton<hkTypeInfoRegistry>::s_instance
-
-class hkDefaultBuiltinTypeRegistry
-{
-public:
-    virtual ~hkDefaultBuiltinTypeRegistry();
-    virtual hkTypeInfoRegistry* getTypeInfoRegistry();   // slot 4 in the game
-};
 
 // src: PC_PDB_2019 0x1415063e0
 hkTypeInfoRegistry* hkDefaultBuiltinTypeRegistry::getTypeInfoRegistry()
 {
     return DAT_145b070b8;
 }
-}   // namespace f4m_1415063e0
 
 // @f4 0x1415063f0
 namespace f4m_1415063f0 {
@@ -444,24 +423,13 @@ void * Object20::FUN_141506420()
 }   // namespace f4m_141506420
 
 // @f4 0x141506430
-namespace f4m_141506430 {
-class hkVtableClassRegistry;
-
 extern hkVtableClassRegistry* DAT_145b070a8;   // hkSingleton<hkVtableClassRegistry>::s_instance
-
-class hkDefaultBuiltinTypeRegistry
-{
-public:
-    virtual ~hkDefaultBuiltinTypeRegistry();
-    virtual hkVtableClassRegistry* getVtableClassRegistry();   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x141506430
 hkVtableClassRegistry* hkDefaultBuiltinTypeRegistry::getVtableClassRegistry()
 {
     return DAT_145b070a8;
 }
-}   // namespace f4m_141506430
 
 // @f4 0x141506440
 namespace f4m_141506440 {

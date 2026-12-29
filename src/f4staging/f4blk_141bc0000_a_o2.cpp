@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "NiSkinPartition.h"
 
 // @f4 0x141bca000
 namespace f4m_141bca000 {
@@ -294,52 +296,18 @@ const NiRTTI* NiTriShape::GetRTTI() const
 }   // namespace f4m_141bca540
 
 // @f4 0x141bca800
-namespace f4m_141bca800 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiSkinPartition : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bca800
 void NiSkinPartition::LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141bca800
 
 // @f4 0x141bca810
-namespace f4m_141bca810 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
-class NiSkinPartition : public NiObject
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bca810
 bool NiSkinPartition::RegisterStreamables(NiStream& kStream)
 {
     return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bca810
 
 // @f4 0x141bca820
 namespace f4m_141bca820 {

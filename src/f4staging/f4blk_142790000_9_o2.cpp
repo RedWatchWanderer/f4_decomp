@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSScript_LinkerProcessor.h"
 
 // @f4 0x142799000
 namespace f4m_142799000 {
@@ -371,24 +372,11 @@ Object* FUN_142799310(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_142799310
 
 // @f4 0x142799b50
-namespace f4m_142799b50 {
 namespace BSScript {
-struct ILoader;
-
-class LinkerProcessor
-{
-public:
-    virtual ~LinkerProcessor();
-    virtual void SetLoader(ILoader* apNewLoader);   // slot 2 in the game
-
-    char pad08[0x10];
-    ILoader* pLoader;   // 0x18
-};
-
 // src: PC_PDB_2019 0x142799b50
 void LinkerProcessor::SetLoader(ILoader* apNewLoader)
 {
     pLoader = apNewLoader;
 }
 }
-}   // namespace f4m_142799b50
+

@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkbLuaBase.h"
 
 // @f4 0x141a00150
 namespace f4m_141a00150 {
@@ -550,24 +551,11 @@ QsTransform_1419fe5d0* FUN_141a00f60(void* object, int typeIndex)
 }   // namespace f4m_141a00f60
 
 // @f4 0x141a00fc0
-namespace f4m_141a00fc0 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static bool isUserData(hkbInternal::lua_State* L, int i, const char* name);
-    static bool hkQsTransform_isType(hkbInternal::lua_State* L, int i);
-};
-
 // src: PC_PDB_2019 0x141a00fc0
 bool hkbLuaBase::hkQsTransform_isType(hkbInternal::lua_State* L, int i)
 {
     return isUserData(L, i, "Havok.hkQsTransform");
 }
-}   // namespace f4m_141a00fc0
 
 // @f4 0x141a00fe0
 namespace f4m_141a00fe0 {

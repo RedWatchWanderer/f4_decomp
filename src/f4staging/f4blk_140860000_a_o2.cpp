@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "CombatState.h"
 
 // @f4 0x14086a280
 namespace f4m_14086a280 {
@@ -554,23 +555,11 @@ void FUN_14086a740(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afA
 }   // namespace f4m_14086a740
 
 // @f4 0x14086a760
-namespace f4m_14086a760 {
-class Actor;
-class BGSWorldLocation;
-
-class CombatState
-{
-public:
-    void ModifyUnreachableTargetDistance(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance, bool abMax);
-    void AddUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance);
-};
-
 // src: PC_PDB_2019 0x14086a760
 void CombatState::AddUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance)
 {
     ModifyUnreachableTargetDistance(apTarget, arTargetWorldLoc, afDistance, true);
 }
-}   // namespace f4m_14086a760
 
 // @f4 0x14086a780
 namespace f4m_14086a780 {

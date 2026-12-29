@@ -4,6 +4,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "CombatCoverEdge.h"
+#include "CombatCoverSegment.h"
 
 // @f4 0x141007000
 namespace f4m_141007000 {
@@ -544,22 +546,11 @@ void* FUN_1410076f0(UnkObject* self) {
 }   // namespace f4m_1410076f0
 
 // @f4 0x141007700
-namespace f4m_141007700 {
-class CombatCoverSegment
-{
-public:
-    float QEnd() const;
-
-    char pad00[0xc];
-    float fEnd;   // 0xC
-};
-
 // src: PC_PDB_2019 0x141007700
 float CombatCoverSegment::QEnd() const
 {
     return fEnd;
 }
-}   // namespace f4m_141007700
 
 // @f4 0x141007710
 namespace f4m_141007710 {
@@ -571,23 +562,11 @@ bool FUN_141007710(void* self, unsigned short mask) {
 }   // namespace f4m_141007710
 
 // @f4 0x141007720
-namespace f4m_141007720 {
-class CombatCoverLocation;
-
-class CombatCoverSegment
-{
-public:
-    bool QFree() const;
-
-    CombatCoverLocation* pCoverLocation;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141007720
 bool CombatCoverSegment::QFree() const
 {
     return !pCoverLocation;
 }
-}   // namespace f4m_141007720
 
 // @f4 0x141007730
 namespace f4m_141007730 {
@@ -631,22 +610,11 @@ int FUN_141007760(void* self) {
 }   // namespace f4m_141007760
 
 // @f4 0x141007770
-namespace f4m_141007770 {
-class CombatCoverEdge
-{
-public:
-    float QLength() const;
-
-    char pad00[0x48];
-    float fLength;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141007770
 float CombatCoverEdge::QLength() const
 {
     return fLength;
 }
-}   // namespace f4m_141007770
 
 // @f4 0x141007780
 namespace f4m_141007780 {

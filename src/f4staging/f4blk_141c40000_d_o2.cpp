@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <math.h>
+#include "NiBoolKey.h"
 
 // @f4 0x141c4d000
 namespace f4m_141c4d000 {
@@ -39,22 +40,11 @@ void FUN_141c4d000(int first, int second)
 }   // namespace f4m_141c4d000
 
 // @f4 0x141c4d090
-namespace f4m_141c4d090 {
-class NiAnimationKey;
-class NiStream;
-
-class NiBoolKey
-{
-protected:
-    static NiAnimationKey* CreateFromStream(NiStream&, unsigned int);
-};
-
 // src: PC_PDB_2019 0x141c4d090
 NiAnimationKey* NiBoolKey::CreateFromStream(NiStream&, unsigned int)
 {
     return NULL;
 }
-}   // namespace f4m_141c4d090
 
 // @f4 0x141c4d0a0
 namespace f4m_141c4d0a0 {
@@ -93,21 +83,10 @@ void FUN_141c4d0a0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141c4d0a0
 
 // @f4 0x141c4d120
-namespace f4m_141c4d120 {
-class NiAnimationKey;
-class NiStream;
-
-class NiBoolKey
-{
-protected:
-    static void SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys);
-};
-
 // src: PC_PDB_2019 0x141c4d120
 void NiBoolKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys)
 {
 }
-}   // namespace f4m_141c4d120
 
 // @f4 0x141c4d130
 namespace f4m_141c4d130 {
@@ -216,86 +195,36 @@ void* FUN_141c4d420(void* apArg1)
 }   // namespace f4m_141c4d420
 
 // @f4 0x141c4d440
-namespace f4m_141c4d440 {
-class NiAnimationKey;
-
-class NiBoolKey
-{
-protected:
-    static float ComputeMaxCurvature(NiAnimationKey*, unsigned int);
-};
-
 // src: PC_PDB_2019 0x141c4d440
 float NiBoolKey::ComputeMaxCurvature(NiAnimationKey*, unsigned int)
 {
     return 0.0f;
 }
-}   // namespace f4m_141c4d440
 
 // @f4 0x141c4d450
-namespace f4m_141c4d450 {
-class NiAnimationKey;
-
-class NiBoolKey
-{
-protected:
-    static void Copy(NiAnimationKey*, const NiAnimationKey*);
-};
-
 // src: PC_PDB_2019 0x141c4d450
 void NiBoolKey::Copy(NiAnimationKey*, const NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c4d450
 
 // @f4 0x141c4d460
-namespace f4m_141c4d460 {
-class NiAnimationKey;
-
-class NiBoolKey
-{
-protected:
-    static NiAnimationKey* CreateArray(unsigned int);
-};
-
 // src: PC_PDB_2019 0x141c4d460
 NiAnimationKey* NiBoolKey::CreateArray(unsigned int)
 {
     return NULL;
 }
-}   // namespace f4m_141c4d460
 
 // @f4 0x141c4d470
-namespace f4m_141c4d470 {
-class NiAnimationKey;
-
-class NiBoolKey
-{
-protected:
-    static void DeleteArray(NiAnimationKey*);
-};
-
 // src: PC_PDB_2019 0x141c4d470
 void NiBoolKey::DeleteArray(NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c4d470
 
 // @f4 0x141c4d480
-namespace f4m_141c4d480 {
-class NiAnimationKey;
-
-class NiBoolKey
-{
-protected:
-    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
-};
-
 // src: PC_PDB_2019 0x141c4d480
 void NiBoolKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c4d480
 
 // @f4 0x141c4d4a0
 namespace f4m_141c4d4a0 {

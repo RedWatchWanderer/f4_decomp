@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140120000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESFile.h"
 
 
 // @f4 0x14012e470
@@ -33,21 +34,9 @@ void FUN_14012e470(Object* apThis, unsigned int auiArg1, unsigned char auiArg2)
 }   // namespace f4m_14012e470
 
 // @f4 0x14012ed60
-namespace f4m_14012ed60 {
-class BSFile;
-
-class TESFile
-{
-public:
-    bool IsOpen();
-
-    char pad00[0x50];
-    BSFile* m_pFile;   // 0x50
-};
-
 // src: PC_PDB_2019 0x14012ed60
 bool TESFile::IsOpen()
 {
     return m_pFile != NULL;
 }
-}   // namespace f4m_14012ed60
+

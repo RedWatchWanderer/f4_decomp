@@ -7,6 +7,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hkSkinnedMeshShape.h"
 
 // @f4 0x141f59050
 namespace f4m_141f59050 {
@@ -887,19 +888,10 @@ void hkArray<hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushBack(const
 }   // namespace f4m_141f59860
 
 // @f4 0x141f598d0
-namespace f4m_141f598d0 {
-class hkSkinnedMeshShape
-{
-public:
-    virtual ~hkSkinnedMeshShape();
-    virtual void setName(const char* name);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141f598d0
 void hkSkinnedMeshShape::setName(const char* name)
 {
 }
-}   // namespace f4m_141f598d0
 
 // @f4 0x141f598e0
 namespace f4m_141f598e0 {
@@ -945,19 +937,10 @@ void hkArray<Elem_141f598e0, Alloc_141f598e0>::setSize(int n) {
 }   // namespace f4m_141f598e0
 
 // @f4 0x141f59940
-namespace f4m_141f59940 {
-class hkSkinnedMeshShape
-{
-public:
-    virtual ~hkSkinnedMeshShape();
-    virtual void sortParts();   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x141f59940
 void hkSkinnedMeshShape::sortParts()
 {
 }
-}   // namespace f4m_141f59940
 
 // @f4 0x141f59950
 namespace f4m_141f59950 {

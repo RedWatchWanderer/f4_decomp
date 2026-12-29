@@ -6,6 +6,9 @@
 #include "MemoryManager.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
+#include "BGSSaveLoadScrapBuffer.h"
+#include "BGSUnloadedFormBuffer.h"
 
 // @f4 0x140d0b070
 namespace f4m_140d0b070 {
@@ -21,19 +24,11 @@ uint64_t FUN_140d0b070(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 }   // namespace f4m_140d0b070
 
 // @f4 0x140d0b0b0
-namespace f4m_140d0b0b0 {
-class BGSUnloadedFormBuffer
-{
-public:
-    unsigned int QBufferOffset() const;
-};
-
 // src: PC_PDB_2019 0x140d0b0b0
 unsigned int BGSUnloadedFormBuffer::QBufferOffset() const
 {
     return -1;
 }
-}   // namespace f4m_140d0b0b0
 
 // @f4 0x140d0b0c0
 namespace f4m_140d0b0c0 {
@@ -66,28 +61,11 @@ uint32_t FUN_140d0b0d0(char* arg0)
 }   // namespace f4m_140d0b0d0
 
 // @f4 0x140d0b0e0
-namespace f4m_140d0b0e0 {
-class BGSSaveLoadScrapBuffer
-{
-public:
-    char* pBuffer;   // 0x0
-};
-
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    char* QBufferPtr();
-
-    BGSSaveLoadScrapBuffer Buffer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140d0b0e0
 char* BGSLoadGameBuffer::QBufferPtr()
 {
     return Buffer.pBuffer;
 }
-}   // namespace f4m_140d0b0e0
 
 // @f4 0x140d0b0f0
 namespace f4m_140d0b0f0 {

@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <emmintrin.h>
 #include "havok_base.h"
+#include "bhkIWorldStepListener.h"
+#include "hknpCharacterRigidBodyListener.h"
 
 // @f4 0x141dcd070
 namespace f4m_141dcd070 {
@@ -1322,21 +1324,10 @@ void hknpCharacterRigidBodyListener::onPostCollide(hknpCharacterRigidBody* chara
 }   // namespace f4m_141dcda80
 
 // @f4 0x141dcda90
-namespace f4m_141dcda90 {
-class hknpCharacterRigidBody;
-
-class hknpCharacterRigidBodyListener
-{
-public:
-    virtual ~hknpCharacterRigidBodyListener();
-    virtual void onPostSolve(hknpCharacterRigidBody* characterRB);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141dcda90
 void hknpCharacterRigidBodyListener::onPostSolve(hknpCharacterRigidBody* characterRB)
 {
 }
-}   // namespace f4m_141dcda90
 
 // @f4 0x141dcdaa0
 namespace f4m_141dcdaa0 {
@@ -2108,177 +2099,64 @@ hknpBSBroadPhaseConfig* FUN_141dcddf0(hknpBSBroadPhaseConfig* self, unsigned int
 }   // namespace f4m_141dcddf0
 
 // @f4 0x141dcde50
-namespace f4m_141dcde50 {
-struct hkTaskGraph;
-
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141dcde50
 void bhkIWorldStepListener::BeforeWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*)
 {
 }
-}   // namespace f4m_141dcde50
 
 // @f4 0x141dcde60
-namespace f4m_141dcde60 {
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void BeforeWholePhysicsUpdate_FinishImpl();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141dcde60
 void bhkIWorldStepListener::BeforeWholePhysicsUpdate_FinishImpl()
 {
 }
-}   // namespace f4m_141dcde60
 
 // @f4 0x141dcde70
-namespace f4m_141dcde70 {
-struct hkTaskGraph;
-
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void BeforeAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141dcde70
 void bhkIWorldStepListener::BeforeAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float)
 {
 }
-}   // namespace f4m_141dcde70
 
 // @f4 0x141dcde80
-namespace f4m_141dcde80 {
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void BeforeAnyPhysicsStep_FinishImpl(float, float);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141dcde80
 void bhkIWorldStepListener::BeforeAnyPhysicsStep_FinishImpl(float, float)
 {
 }
-}   // namespace f4m_141dcde80
 
 // @f4 0x141dcde90
-namespace f4m_141dcde90 {
-struct hkTaskGraph;
-class hknpSolverData;
-
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int, hkTaskGraph*, hknpSolverData*, float, float);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141dcde90
 void bhkIWorldStepListener::BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int, hkTaskGraph*, hknpSolverData*, float, float)
 {
 }
-}   // namespace f4m_141dcde90
 
 // @f4 0x141dcdea0
-namespace f4m_141dcdea0 {
-class hknpSolverData;
-
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void BetweenPhysicsCollideAndSolve_FinishImpl(hknpSolverData*, float, float);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141dcdea0
 void bhkIWorldStepListener::BetweenPhysicsCollideAndSolve_FinishImpl(hknpSolverData*, float, float)
 {
 }
-}   // namespace f4m_141dcdea0
 
 // @f4 0x141dcdeb0
-namespace f4m_141dcdeb0 {
-struct hkTaskGraph;
-
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void AfterAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141dcdeb0
 void bhkIWorldStepListener::AfterAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float)
 {
 }
-}   // namespace f4m_141dcdeb0
 
 // @f4 0x141dcdec0
-namespace f4m_141dcdec0 {
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void AfterAnyPhysicsStep_FinishImpl(float, float);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141dcdec0
 void bhkIWorldStepListener::AfterAnyPhysicsStep_FinishImpl(float, float)
 {
 }
-}   // namespace f4m_141dcdec0
 
 // @f4 0x141dcded0
-namespace f4m_141dcded0 {
-struct hkTaskGraph;
-
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141dcded0
 void bhkIWorldStepListener::AfterWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*)
 {
 }
-}   // namespace f4m_141dcded0
 
 // @f4 0x141dcdee0
-namespace f4m_141dcdee0 {
-class bhkIWorldStepListener
-{
-public:
-    virtual ~bhkIWorldStepListener();
-private:
-    virtual void AfterWholePhysicsUpdate_FinishImpl();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141dcdee0
 void bhkIWorldStepListener::AfterWholePhysicsUpdate_FinishImpl()
 {
 }
-}   // namespace f4m_141dcdee0
 
 // @f4 0x141dcdef0
 namespace f4m_141dcdef0 {

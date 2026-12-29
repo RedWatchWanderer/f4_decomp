@@ -10,6 +10,9 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BGSInventoryList.h"
+#include "BGSWaterCollisionManager_BGSWaterUpdateI.h"
+#include "BSConnectPoint_Children.h"
 
 // @f4 0x14042f010
 namespace f4m_14042f010 {
@@ -280,49 +283,22 @@ void ReferenceHandleMap::FUN_14042f260(ReferenceHandleMapItem* item, const Refer
 }   // namespace f4m_14042f260
 
 // @f4 0x14042f270
-namespace f4m_14042f270 {
-class TESWaterForm;
-
 namespace BGSWaterCollisionManager {
-class BGSWaterUpdateI
-{
-public:
-    virtual ~BGSWaterUpdateI();
-    void SetWaterType(TESWaterForm* apType);
-
-    char pad08[0x28];
-    TESWaterForm* pWaterType;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14042f270
 void BGSWaterUpdateI::SetWaterType(TESWaterForm* apType)
 {
     pWaterType = apType;
 }
 }
-}   // namespace f4m_14042f270
 
 // @f4 0x14042f280
-namespace f4m_14042f280 {
-class TESBoundObject;
-
-class BGSInventoryList
-{
-public:
-    static bool StandardObjectCompareCallbackFn(TESBoundObject* apObj1, TESBoundObject* apObj2);
-};
-
 // src: PC_PDB_2019 0x14042f280
 bool BGSInventoryList::StandardObjectCompareCallbackFn(TESBoundObject* apObj1, TESBoundObject* apObj2)
 {
     return apObj1 == apObj2;
 }
-}   // namespace f4m_14042f280
 
 // @f4 0x14042f290
-namespace f4m_14042f290 {
-class BSFixedString;
-
 namespace BSConnectPoint {
 class Children;
 }
@@ -330,19 +306,12 @@ class Children;
 extern const BSFixedString DAT_146542ba8;   // BSConnectPoint::Children::TagS
 
 namespace BSConnectPoint {
-class Children
-{
-public:
-    static const BSFixedString& Tag();
-};
-
 // src: PC_PDB_2019 0x14042f290
 const BSFixedString& Children::Tag()
 {
     return DAT_146542ba8;
 }
 }
-}   // namespace f4m_14042f290
 
 // @f4 0x14042f2a0
 namespace f4m_14042f2a0 {

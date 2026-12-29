@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
+#include "BSAudioManagerThread.h"
+#include "BSSoundInfo.h"
 
 // @f4 0x141ae4090
 namespace f4m_141ae4090 {
@@ -794,23 +796,11 @@ void* FUN_141ae4b20(const Owner_141ae4b20* owner)
 }   // namespace f4m_141ae4b20
 
 // @f4 0x141ae4b40
-namespace f4m_141ae4b40 {
-class BSAudioManagerThread
-{
-public:
-    virtual ~BSAudioManagerThread();
-    unsigned int GetSleepTime() const;
-
-    char pad08[0x5c];
-    unsigned int iSleepTime;   // 0x64
-};
-
 // src: PC_PDB_2019 0x141ae4b40
 unsigned int BSAudioManagerThread::GetSleepTime() const
 {
     return iSleepTime;
 }
-}   // namespace f4m_141ae4b40
 
 // @f4 0x141ae4b50
 namespace f4m_141ae4b50 {
@@ -911,22 +901,11 @@ void* FUN_141ae4b90(UnkObject* self) {
 }   // namespace f4m_141ae4b90
 
 // @f4 0x141ae4ba0
-namespace f4m_141ae4ba0 {
-class BSSoundInfo
-{
-public:
-    unsigned int GetType() const;
-
-    char pad00[0x1c];
-    unsigned int uiSoundType;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x141ae4ba0
 unsigned int BSSoundInfo::GetType() const
 {
     return uiSoundType;
 }
-}   // namespace f4m_141ae4ba0
 
 // @f4 0x141ae4bb0
 namespace f4m_141ae4bb0 {
@@ -969,22 +948,11 @@ float FUN_141ae4be0(const void* self)
 }   // namespace f4m_141ae4be0
 
 // @f4 0x141ae4bf0
-namespace f4m_141ae4bf0 {
-class BSSoundInfo
-{
-public:
-    float GetVolume() const;
-
-    char pad00[0x14];
-    float fVolume;   // 0x14
-};
-
 // src: PC_PDB_2019 0x141ae4bf0
 float BSSoundInfo::GetVolume() const
 {
     return fVolume;
 }
-}   // namespace f4m_141ae4bf0
 
 // @f4 0x141ae4c00
 namespace f4m_141ae4c00 {

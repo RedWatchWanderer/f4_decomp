@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <cstdint>
+#include "BSDismembermentLimbExtraData.h"
 
 // @f4 0x1402bf000
 namespace f4m_1402bf000 {
@@ -271,23 +272,11 @@ BGSCameraShot::CAM_OBJECT BGSCameraShot::GetTargetObject() const
 }   // namespace f4m_1402bf270
 
 // @f4 0x1402bf280
-namespace f4m_1402bf280 {
-class BSDismembermentLimbExtraData
-{
-public:
-    virtual ~BSDismembermentLimbExtraData();
-    int GetValue() const;
-
-    char pad08[0x10];
-    int iValue;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1402bf280
 int BSDismembermentLimbExtraData::GetValue() const
 {
     return iValue;
 }
-}   // namespace f4m_1402bf280
 
 // @f4 0x1402bf290
 namespace f4m_1402bf290 {

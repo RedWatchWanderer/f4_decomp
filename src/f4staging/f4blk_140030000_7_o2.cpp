@@ -7,6 +7,9 @@
 #include "TESObjectREFR.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "BGSRetargetOnDeleteExtraData.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 
 // @f4 0x1400371b0
 namespace f4m_1400371b0 {
@@ -29,55 +32,25 @@ BGSRetargetOnDeleteExtraData* FUN_1400371b0(BGSRetargetOnDeleteExtraData* self, 
 }   // namespace f4m_1400371b0
 
 // @f4 0x140037270
-namespace f4m_140037270 {
-class BGSRetargetOnDeleteExtraData
-{
-public:
-    virtual ~BGSRetargetOnDeleteExtraData();
-    virtual bool IsStreamable() const;   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x140037270
 bool BGSRetargetOnDeleteExtraData::IsStreamable() const
 {
     return false;
 }
-}   // namespace f4m_140037270
 
 // @f4 0x140037280
-namespace f4m_140037280 {
-class BGSRetargetOnDeleteExtraData
-{
-public:
-    virtual ~BGSRetargetOnDeleteExtraData();
-    virtual bool IsCloneable() const;   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x140037280
 bool BGSRetargetOnDeleteExtraData::IsCloneable() const
 {
     return false;
 }
-}   // namespace f4m_140037280
 
 // @f4 0x140037290
-namespace f4m_140037290 {
-class BGSRetargetOnDeleteExtraData
-{
-public:
-    virtual ~BGSRetargetOnDeleteExtraData();
-    void SkipRetarget();
-
-    char pad08[0x14];
-    bool bShouldRetarget;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x140037290
 void BGSRetargetOnDeleteExtraData::SkipRetarget()
 {
     bShouldRetarget = false;
 }
-}   // namespace f4m_140037290
 
 // @f4 0x1400372a0
 namespace f4m_1400372a0 {
@@ -227,61 +200,33 @@ void* BGSRetargetOnDeleteExtraData::FUN_1400374e0(unsigned int flags)
 }   // namespace f4m_1400374e0
 
 // @f4 0x140037540
-namespace f4m_140037540 {
 class NiExtraData;
 class NiRTTI;
-
 extern const NiRTTI DAT_145c08e90;   // NiExtraData::ms_RTTI
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual const NiRTTI* GetRTTI() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x140037540
 const NiRTTI* NiExtraData::GetRTTI() const
 {
     return &DAT_145c08e90;
 }
-}   // namespace f4m_140037540
 
 // @f4 0x140037550
-namespace f4m_140037550 {
 class bhkBlendCollisionObject;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();   // slot 22 in the game
-};
 
 // src: PC_PDB_2019 0x140037550
 bhkBlendCollisionObject* NiObject::IsBhkBlendCollisionObject()
 {
     return NULL;
 }
-}   // namespace f4m_140037550
 
 // @f4 0x140037560
-namespace f4m_140037560 {
 class bhkLimitedHingeConstraint;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();   // slot 24 in the game
-};
 
 // src: PC_PDB_2019 0x140037560
 bhkLimitedHingeConstraint* NiObject::IsBhkLimitedHingeConstraint()
 {
     return NULL;
 }
-}   // namespace f4m_140037560
 
 // @f4 0x140037570
 namespace f4m_140037570 {
@@ -314,58 +259,31 @@ int ReturnZero_140037590()
 }   // namespace f4m_140037590
 
 // @f4 0x1400375a0
-namespace f4m_1400375a0 {
 class BSFadeNode;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual BSFadeNode* IsFadeNode();   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x1400375a0
 BSFadeNode* NiObject::IsFadeNode()
 {
     return NULL;
 }
-}   // namespace f4m_1400375a0
 
 // @f4 0x1400375b0
-namespace f4m_1400375b0 {
 class BSGeometry;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual BSGeometry* IsGeometry();   // slot 8 in the game
-};
 
 // src: PC_PDB_2019 0x1400375b0
 BSGeometry* NiObject::IsGeometry()
 {
     return NULL;
 }
-}   // namespace f4m_1400375b0
 
 // @f4 0x1400375c0
-namespace f4m_1400375c0 {
 class NiLight;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiLight* IsLight();   // slot 20 in the game
-};
 
 // src: PC_PDB_2019 0x1400375c0
 NiLight* NiObject::IsLight()
 {
     return NULL;
 }
-}   // namespace f4m_1400375c0
 
 // @f4 0x1400375d0
 namespace f4m_1400375d0 {
@@ -384,272 +302,137 @@ int BGSRetargetOnDeleteExtraData::FUN_1400375d0()
 }   // namespace f4m_1400375d0
 
 // @f4 0x1400375e0
-namespace f4m_1400375e0 {
 class BSMultiBoundNode;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual BSMultiBoundNode* IsMultiBoundNode();   // slot 7 in the game
-};
 
 // src: PC_PDB_2019 0x1400375e0
 BSMultiBoundNode* NiObject::IsMultiBoundNode()
 {
     return NULL;
 }
-}   // namespace f4m_1400375e0
 
 // @f4 0x1400375f0
-namespace f4m_1400375f0 {
 class NiGeometry;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiGeometry* IsNiGeometry();   // slot 14 in the game
-};
 
 // src: PC_PDB_2019 0x1400375f0
 NiGeometry* NiObject::IsNiGeometry()
 {
     return NULL;
 }
-}   // namespace f4m_1400375f0
 
 // @f4 0x140037600
-namespace f4m_140037600 {
 class NiTriBasedGeom;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();   // slot 15 in the game
-};
 
 // src: PC_PDB_2019 0x140037600
 NiTriBasedGeom* NiObject::IsNiTriBasedGeom()
 {
     return NULL;
 }
-}   // namespace f4m_140037600
 
 // @f4 0x140037610
-namespace f4m_140037610 {
 class NiTriShape;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiTriShape* IsNiTriShape();   // slot 16 in the game
-};
 
 // src: PC_PDB_2019 0x140037610
 NiTriShape* NiObject::IsNiTriShape()
 {
     return NULL;
 }
-}   // namespace f4m_140037610
 
 // @f4 0x140037620
-namespace f4m_140037620 {
 class NiNode;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiNode* IsNode();   // slot 4 in the game
-};
 
 // src: PC_PDB_2019 0x140037620
 NiNode* NiObject::IsNode()
 {
     return NULL;
 }
-}   // namespace f4m_140037620
 
 // @f4 0x140037630
-namespace f4m_140037630 {
 class NiNode;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual const NiNode* IsNode() const;   // slot 3 in the game
-};
 
 // src: PC_PDB_2019 0x140037630
 const NiNode* NiObject::IsNode() const
 {
     return NULL;
 }
-}   // namespace f4m_140037630
 
 // @f4 0x140037640
-namespace f4m_140037640 {
 class NiParticleSystem;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiParticleSystem* IsParticleSystem();   // slot 18 in the game
-};
 
 // src: PC_PDB_2019 0x140037640
 NiParticleSystem* NiObject::IsParticleSystem()
 {
     return NULL;
 }
-}   // namespace f4m_140037640
 
 // @f4 0x140037650
-namespace f4m_140037650 {
 class NiParticles;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiParticles* IsParticlesGeom();   // slot 17 in the game
-};
 
 // src: PC_PDB_2019 0x140037650
 NiParticles* NiObject::IsParticlesGeom()
 {
     return NULL;
 }
-}   // namespace f4m_140037650
 
 // @f4 0x140037660
-namespace f4m_140037660 {
 class BSSegmentedTriShape;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();   // slot 12 in the game
-};
 
 // src: PC_PDB_2019 0x140037660
 BSSegmentedTriShape* NiObject::IsSegmentedTriShape()
 {
     return NULL;
 }
-}   // namespace f4m_140037660
 
 // @f4 0x140037670
-namespace f4m_140037670 {
 class BSSubIndexTriShape;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();   // slot 13 in the game
-};
 
 // src: PC_PDB_2019 0x140037670
 BSSubIndexTriShape* NiObject::IsSubIndexTriShape()
 {
     return NULL;
 }
-}   // namespace f4m_140037670
 
 // @f4 0x140037680
-namespace f4m_140037680 {
 class NiSwitchNode;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiSwitchNode* IsSwitchNode();   // slot 5 in the game
-};
 
 // src: PC_PDB_2019 0x140037680
 NiSwitchNode* NiObject::IsSwitchNode()
 {
     return NULL;
 }
-}   // namespace f4m_140037680
 
 // @f4 0x140037690
-namespace f4m_140037690 {
 class BSTriShape;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual BSTriShape* IsTriShape();   // slot 10 in the game
-};
 
 // src: PC_PDB_2019 0x140037690
 BSTriShape* NiObject::IsTriShape()
 {
     return NULL;
 }
-}   // namespace f4m_140037690
 
 // @f4 0x1400376a0
-namespace f4m_1400376a0 {
 class NiTriStrips;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiTriStrips* IsTriStrips();   // slot 9 in the game
-};
 
 // src: PC_PDB_2019 0x1400376a0
 NiTriStrips* NiObject::IsTriStrips()
 {
     return NULL;
 }
-}   // namespace f4m_1400376a0
 
 // @f4 0x1400376b0
-namespace f4m_1400376b0 {
 class bhkNPCollisionObject;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();   // slot 25 in the game
-};
 
 // src: PC_PDB_2019 0x1400376b0
 bhkNPCollisionObject* NiObject::IsbhkNPCollisionObject()
 {
     return NULL;
 }
-}   // namespace f4m_1400376b0
 
 // @f4 0x1400376c0
-namespace f4m_1400376c0 {
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool KeepForExport() const;   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x1400376c0
 bool NiExtraData::KeepForExport() const
 {
     return false;
 }
-}   // namespace f4m_1400376c0
 
 // @f4 0x1400376d0
 namespace f4m_1400376d0 {

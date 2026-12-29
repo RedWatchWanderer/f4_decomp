@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "NiOBBNode.h"
 
 // @f4 0x141c05190
 namespace f4m_141c05190 {
@@ -184,39 +185,18 @@ NiOBBNode g_node;
 }   // namespace f4m_141c052d0
 
 // @f4 0x141c053f0
-namespace f4m_141c053f0 {
-class NiOBBNode
-{
-public:
-    virtual ~NiOBBNode();
-    virtual bool IsLeaf();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141c053f0
 bool NiOBBNode::IsLeaf()
 {
     return false;
 }
-}   // namespace f4m_141c053f0
 
 // @f4 0x141c05400
-namespace f4m_141c05400 {
-class NiOBBNode
-{
-public:
-    virtual ~NiOBBNode();
-    void SetChangeStamp(unsigned int uiChangeStamp);
-
-    char pad08[0x90];
-    unsigned int m_uiChangeStamp;   // 0x98
-};
-
 // src: PC_PDB_2019 0x141c05400
 void NiOBBNode::SetChangeStamp(unsigned int uiChangeStamp)
 {
     m_uiChangeStamp = uiChangeStamp;
 }
-}   // namespace f4m_141c05400
 
 // @f4 0x141c05410
 namespace f4m_141c05410 {

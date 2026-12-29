@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSDecalStructuredBufferManager.h"
+#include "BSLODMultiIndexTriShape.h"
 
 // @f4 0x1428dd050
 namespace f4m_1428dd050 {
@@ -226,21 +228,11 @@ Object* FUN_1428dd3b0(Object* apThis)
 }   // namespace f4m_1428dd3b0
 
 // @f4 0x1428dd400
-namespace f4m_1428dd400 {
-class BSLODMultiIndexTriShape
-{
-public:
-    virtual ~BSLODMultiIndexTriShape();
-    unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode, unsigned int auiMaterial) const;
-    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);   // slot 65 in the game
-};
-
 // src: PC_PDB_2019 0x1428dd400
 unsigned int BSLODMultiIndexTriShape::GetRenderableTris(unsigned int auiLODMode)
 {
     return GetNumPrimitivesAtLodMode(auiLODMode, 0);
 }
-}   // namespace f4m_1428dd400
 
 // @f4 0x1428dd410
 namespace f4m_1428dd410 {
@@ -449,22 +441,11 @@ void BSDecalStructuredBufferManager::AcquireBuffers(const DecalBuffersDesc& arDe
 }   // namespace f4m_1428dd770
 
 // @f4 0x1428dd880
-namespace f4m_1428dd880 {
-class BSDecalStructuredBufferManager
-{
-public:
-    void ReleaseBuffers();
-
-    char pad00[0x24];
-    unsigned int BufferIndex;   // 0x24
-};
-
 // src: PC_PDB_2019 0x1428dd880
 void BSDecalStructuredBufferManager::ReleaseBuffers()
 {
     BufferIndex = (BufferIndex - 1) & 1;
 }
-}   // namespace f4m_1428dd880
 
 // @f4 0x1428dd8a0
 namespace f4m_1428dd8a0 {

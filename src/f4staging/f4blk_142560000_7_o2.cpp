@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "ICheckEndReachedFunctor.h"
 
 // @f4 0x142567020
 namespace f4m_142567020 {
@@ -742,36 +743,16 @@ void FUN_142567900(void* self)
 }   // namespace f4m_142567900
 
 // @f4 0x142567920
-namespace f4m_142567920 {
-class BSPathingStreamWrite;
-
-struct ICheckEndReachedFunctor
-{
-    virtual ~ICheckEndReachedFunctor();
-    virtual void SaveGame(BSPathingStreamWrite&) const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142567920
 void ICheckEndReachedFunctor::SaveGame(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_142567920
 
 // @f4 0x142567930
-namespace f4m_142567930 {
-class BSPathingStreamRead;
-
-struct ICheckEndReachedFunctor
-{
-    virtual ~ICheckEndReachedFunctor();
-    virtual void LoadGame(BSPathingStreamRead&);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142567930
 void ICheckEndReachedFunctor::LoadGame(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_142567930
 
 // @f4 0x142567940
 namespace f4m_142567940 {

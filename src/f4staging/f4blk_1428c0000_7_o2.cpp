@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1428c0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPSysLODModifier.h"
+#include "BSPSysSimpleColorModifier.h"
+#include "NiPSysModifier.h"
 
 
 // @f4 0x1428c7080
@@ -385,15 +388,6 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 }   // namespace f4m_1428c7520
 
 // @f4 0x1428c7960
-namespace f4m_1428c7960 {
-class NiObject;
-
-class BSPSysSimpleColorModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSPSysSimpleColorModifier {
 // src: PC_PDB_2019 0x1428c7960
 NiObject* Create()
@@ -401,7 +395,6 @@ NiObject* Create()
     return BSPSysSimpleColorModifier::CreateObject();
 }
 }
-}   // namespace f4m_1428c7960
 
 // @f4 0x1428c7970
 namespace f4m_1428c7970 {
@@ -671,54 +664,18 @@ void LoadBinary(BSPSysLODModifierLoadView* object, PairStream& stream)
 }   // namespace f4m_1428c7c50
 
 // @f4 0x1428c7d00
-namespace f4m_1428c7d00 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class BSPSysLODModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1428c7d00
 void BSPSysLODModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_1428c7d00
 
 // @f4 0x1428c7d10
-namespace f4m_1428c7d10 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class BSPSysLODModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1428c7d10
 bool BSPSysLODModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c7d10
 
 // @f4 0x1428c7d20
 namespace f4m_1428c7d20 {

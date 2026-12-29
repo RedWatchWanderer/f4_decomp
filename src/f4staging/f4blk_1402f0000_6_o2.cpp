@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <typeinfo>
 #include <stdint.h>
+#include "BGSMod_Attachment_Mod.h"
 
 // @f4 0x1402f6010
 namespace f4m_1402f6010 {
@@ -1001,19 +1002,8 @@ void* FUN_1402f6f50(void* value)
 }   // namespace f4m_1402f6f50
 
 // @f4 0x1402f6f60
-namespace f4m_1402f6f60 {
 namespace BGSMod {
 namespace Attachment {
-class Mod
-{
-public:
-    virtual ~Mod();
-    unsigned char QLvlsPerTierScaledOffset() const;
-
-    char pad08[0xbc];
-    unsigned char cLvlsPerTierScaledOffset;   // 0xC4
-};
-
 // src: PC_PDB_2019 0x1402f6f60
 unsigned char Mod::QLvlsPerTierScaledOffset() const
 {
@@ -1021,7 +1011,6 @@ unsigned char Mod::QLvlsPerTierScaledOffset() const
 }
 }
 }
-}   // namespace f4m_1402f6f60
 
 // @f4 0x1402f6f70
 namespace f4m_1402f6f70 {

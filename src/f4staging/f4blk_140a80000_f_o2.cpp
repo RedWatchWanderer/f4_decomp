@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "QuickContainerStateData.h"
 
 // @f4 0x140a8f060
 namespace f4m_140a8f060 {
@@ -596,17 +597,6 @@ bool Object_140a8fcd0::FUN_140a8fcd0()
 }   // namespace f4m_140a8fcd0
 
 // @f4 0x140a8fcf0
-namespace f4m_140a8fcf0 {
-enum QuickContainerMode : int;
-
-struct QuickContainerStateData
-{
-    bool IsBasicContainer() const;
-
-    char pad00[0xac];
-    QuickContainerMode eMode;   // 0xAC
-};
-
 // src: PC_PDB_2019 0x140a8fcf0
 bool QuickContainerStateData::IsBasicContainer() const
 {
@@ -616,7 +606,6 @@ bool QuickContainerStateData::IsBasicContainer() const
     }
     return false;
 }
-}   // namespace f4m_140a8fcf0
 
 // @f4 0x140a8fd10
 namespace f4m_140a8fd10 {

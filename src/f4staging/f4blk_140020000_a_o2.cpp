@@ -3,22 +3,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSSceneFillerSingleton.h"
 
 // @f4 0x14002a000
-namespace f4m_14002a000 {
-class Actor;
-
-class BGSSceneFillerSingleton
-{
-public:
-    void RegisterSceneFiller(Actor& arActor);
-};
-
 // src: PC_PDB_2019 0x14002a000
 void BGSSceneFillerSingleton::RegisterSceneFiller(Actor& arActor)
 {
 }
-}   // namespace f4m_14002a000
 
 // @f4 0x14002a010
 namespace f4m_14002a010 {

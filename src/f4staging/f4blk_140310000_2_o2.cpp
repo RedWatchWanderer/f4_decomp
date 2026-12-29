@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include <stdint.h>
+#include "EffectShaderData.h"
+#include "TESEffectShader.h"
 
 // @f4 0x140312270
 namespace f4m_140312270 {
@@ -115,29 +117,6 @@ float EvaluateSecondarySineWave(const void *object, float phase) {
 }   // namespace f4m_140312490
 
 // @f4 0x1403124c0
-namespace f4m_1403124c0 {
-struct EffectShaderData
-{
-    char pad00[0x10];
-    float fFillAlphaFadeInTime;   // 0x10
-    float fFillAlphaFullTime;   // 0x14
-    float fFillAlphaFadeOutTime;   // 0x18
-    char pad1C[0x1c];
-    float fEdgeAlphaFadeInTime;   // 0x38
-    float fEdgeAlphaFullTime;   // 0x3C
-    float fEdgeAlphaFadeOutTime;   // 0x40
-};
-
-class TESEffectShader
-{
-public:
-    virtual ~TESEffectShader();
-    float GetFullEffectTime() const;
-
-    char pad08[0x48];
-    EffectShaderData Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1403124c0
 float TESEffectShader::GetFullEffectTime() const
 {
@@ -147,30 +126,8 @@ float TESEffectShader::GetFullEffectTime() const
         return maxSum;
     return minSum;
 }
-}   // namespace f4m_1403124c0
 
 // @f4 0x140312500
-namespace f4m_140312500 {
-struct EffectShaderData
-{
-    char pad00[0x10];
-    float fFillAlphaFadeInTime;   // 0x10
-    float fFillAlphaFullTime;   // 0x14
-    char pad18[0x20];
-    float fEdgeAlphaFadeInTime;   // 0x38
-    float fEdgeAlphaFullTime;   // 0x3C
-};
-
-class TESEffectShader
-{
-public:
-    virtual ~TESEffectShader();
-    float GetFadeInTime() const;
-
-    char pad08[0x48];
-    EffectShaderData Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140312500
 float TESEffectShader::GetFadeInTime() const
 {
@@ -178,7 +135,6 @@ float TESEffectShader::GetFadeInTime() const
     float first = Data.fFillAlphaFullTime + Data.fFillAlphaFadeInTime;
     return second > first ? second : first;
 }
-}   // namespace f4m_140312500
 
 // @f4 0x140312530
 namespace f4m_140312530 {

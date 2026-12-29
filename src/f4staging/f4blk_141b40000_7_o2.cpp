@@ -5,6 +5,7 @@
 #include <utility>
 #include <windows.h>
 #include <intrin.h>
+#include "BSSystemFile.h"
 
 // @f4 0x141b47030
 namespace f4m_141b47030 {
@@ -34,24 +35,12 @@ int32_t FUN_141b47030(void* self, int64_t iDistance)
 }   // namespace f4m_141b47030
 
 // @f4 0x141b47070
-namespace f4m_141b47070 {
-class BSSystemFile
-{
-private:
-    void InvalidateFile();
-    void Invalidate();
-
-public:
-    unsigned int uiFlags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x141b47070
 void BSSystemFile::Invalidate()
 {
     uiFlags = 1;
     InvalidateFile();
 }
-}   // namespace f4m_141b47070
 
 // @f4 0x141b47090
 namespace f4m_141b47090 {

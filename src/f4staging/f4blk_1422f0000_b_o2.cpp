@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "Scaleform_GFx_Stream.h"
+#include "Scaleform_GFx_StreamContext.h"
 
 // @f4 0x1422fb110
 namespace f4m_1422fb110 {
@@ -383,16 +385,8 @@ long Scaleform::GFx::Stream::ReadS32()
 }   // namespace f4m_1422fb540
 
 // @f4 0x1422fb5b0
-namespace f4m_1422fb5b0 {
 namespace Scaleform {
 namespace GFx {
-class Stream
-{
-public:
-    unsigned int ReadUInt(unsigned int bitcount);
-    int ReadSInt(unsigned int bitcount);
-};
-
 // src: PC_PDB_2019 0x1422fb5b0
 int Stream::ReadSInt(unsigned int bitcount)
 {
@@ -404,18 +398,10 @@ int Stream::ReadSInt(unsigned int bitcount)
 }
 }
 }
-}   // namespace f4m_1422fb5b0
 
 // @f4 0x1422fb5e0
-namespace f4m_1422fb5e0 {
 namespace Scaleform {
 namespace GFx {
-struct StreamContext
-{
-    unsigned int ReadUInt(unsigned int bitcount);
-    int ReadSInt(unsigned int bitcount);
-};
-
 // src: PC_PDB_2019 0x1422fb5e0
 int StreamContext::ReadSInt(unsigned int bitcount)
 {
@@ -427,7 +413,6 @@ int StreamContext::ReadSInt(unsigned int bitcount)
 }
 }
 }
-}   // namespace f4m_1422fb5e0
 
 // @f4 0x1422fb900
 namespace f4m_1422fb900 {

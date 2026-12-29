@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "PackageLocation.h"
 
 // @f4 0x140728190
 namespace f4m_140728190 {
@@ -570,20 +571,6 @@ void FUN_140728860(L8860Value* value, L8860Loader* loader)
 }   // namespace f4m_140728860
 
 // @f4 0x1407289b0
-namespace f4m_1407289b0 {
-class PackageLocation
-{
-public:
-    virtual ~PackageLocation();
-private:
-    unsigned int GetRadius() const;
-
-public:
-    char eLocType;   // 0x8
-    char pad09[0x3];
-    unsigned int iRad;   // 0xC
-};
-
 // src: PC_PDB_2019 0x1407289b0
 unsigned int PackageLocation::GetRadius() const
 {
@@ -596,7 +583,6 @@ unsigned int PackageLocation::GetRadius() const
         return iRad;
     }
 }
-}   // namespace f4m_1407289b0
 
 // @f4 0x1407289e0
 namespace f4m_1407289e0 {
@@ -901,20 +887,11 @@ extern "C" IAIWorldLocationHandle_140728e10* FUN_140728e10(IAIWorldLocationHandl
 }   // namespace f4m_140728e10
 
 // @f4 0x140728e70
-namespace f4m_140728e70 {
-class PackageLocation
-{
-public:
-    virtual ~PackageLocation();
-    virtual const PackageLocation* GetAsPackageLocation() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140728e70
 const PackageLocation* PackageLocation::GetAsPackageLocation() const
 {
     return this;
 }
-}   // namespace f4m_140728e70
 
 // @f4 0x140728e80
 namespace f4m_140728e80 {

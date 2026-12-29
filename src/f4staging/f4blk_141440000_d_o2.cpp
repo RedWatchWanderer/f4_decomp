@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "GameScript_QuestCallbackMgr.h"
 
 // @f4 0x14144d040
 namespace f4m_14144d040 {
@@ -75,27 +76,13 @@ uint64_t FUN_14144d150(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 }   // namespace f4m_14144d150
 
 // @f4 0x14144d180
-namespace f4m_14144d180 {
-namespace BSScript {
-class IVirtualMachine;
-}
-
 namespace GameScript {
-class QuestCallbackMgr
-{
-public:
-    void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-private:
-    void WaitForQuestStartImpl(unsigned int auiQuestFormID, bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-};
-
 // src: PC_PDB_2019 0x14144d180
 void QuestCallbackMgr::WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStackID, BSScript::IVirtualMachine* apVM)
 {
     WaitForQuestStartImpl(auiQuestFormID, false, 0, auiStackID, apVM);
 }
 }
-}   // namespace f4m_14144d180
 
 // @f4 0x14144d1d0
 namespace f4m_14144d1d0 {

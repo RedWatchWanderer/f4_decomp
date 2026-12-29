@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "BSResource_CacheDrive.h"
+#include "BSResource_LooseFileLocation.h"
 
 // @f4 0x141b8f060
 namespace f4m_141b8f060 {
@@ -344,14 +346,7 @@ extern "C" bool FUN_141b8f550(const char* name, uint32_t* outSize)
 }   // namespace f4m_141b8f550
 
 // @f4 0x141b8f590
-namespace f4m_141b8f590 {
 namespace BSResource {
-class LooseFileLocation
-{
-protected:
-    static bool DirectoryExists(const char* apCanonicalFullPath);
-};
-
 // src: PC_PDB_2019 0x141b8f590
 bool LooseFileLocation::DirectoryExists(const char* apCanonicalFullPath)
 {
@@ -365,23 +360,14 @@ bool LooseFileLocation::DirectoryExists(const char* apCanonicalFullPath)
     return isDirectory;
 }
 }
-}   // namespace f4m_141b8f590
 
 // @f4 0x141b8f5f0
-namespace f4m_141b8f5f0 {
 namespace BSResource {
-class CacheDrive
-{
-public:
-    void FlushCache();
-};
-
 // src: PC_PDB_2019 0x141b8f5f0
 void CacheDrive::FlushCache()
 {
 }
 }
-}   // namespace f4m_141b8f5f0
 
 // @f4 0x141b8f600
 namespace f4m_141b8f600 {
@@ -445,54 +431,30 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
 }   // namespace f4m_141b8f600
 
 // @f4 0x141b8f6a0
-namespace f4m_141b8f6a0 {
 namespace BSResource {
-class CacheDrive
-{
-private:
-    static bool SetupDrive(bool);
-};
-
 // src: PC_PDB_2019 0x141b8f6a0
 bool CacheDrive::SetupDrive(bool)
 {
     return false;
 }
 }
-}   // namespace f4m_141b8f6a0
 
 // @f4 0x141b8f6b0
-namespace f4m_141b8f6b0 {
 namespace BSResource {
-class CacheDrive
-{
-private:
-    bool GetShouldValidate(unsigned __int64);
-};
-
 // src: PC_PDB_2019 0x141b8f6b0
 bool CacheDrive::GetShouldValidate(unsigned __int64)
 {
     return false;
 }
 }
-}   // namespace f4m_141b8f6b0
 
 // @f4 0x141b8f6c0
-namespace f4m_141b8f6c0 {
 namespace BSResource {
-class CacheDrive
-{
-private:
-    void PostValidate(unsigned __int64);
-};
-
 // src: PC_PDB_2019 0x141b8f6c0
 void CacheDrive::PostValidate(unsigned __int64)
 {
 }
 }
-}   // namespace f4m_141b8f6c0
 
 // @f4 0x141b8f880
 namespace f4m_141b8f880 {

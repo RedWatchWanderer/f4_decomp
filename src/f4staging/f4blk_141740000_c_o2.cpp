@@ -5,6 +5,10 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "LOCALNAMESPACE_hkNativeResource.h"
+#include "hkPackfileSectionHeader.h"
+#include "hkRootLevelContainer.h"
+#include "hkbProjectData.h"
 
 // @f4 0x14174c000
 namespace f4m_14174c000 {
@@ -361,81 +365,34 @@ void* FUN_14174c2c0(Source_14174c2c0* source, void* arg)
 }   // namespace f4m_14174c2c0
 
 // @f4 0x14174c360
-namespace f4m_14174c360 {
 namespace LOCALNAMESPACE {
-struct hkNativeResource
-{
-    virtual ~hkNativeResource();
-    virtual const char* getContentsTypeName() const;   // slot 8 in the game
-
-    char pad08[0x20];
-    const char* m_contentsTypeName;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14174c360
 const char* hkNativeResource::getContentsTypeName() const
 {
     return m_contentsTypeName;
 }
 }
-}   // namespace f4m_14174c360
 
 // @f4 0x14174c370
-namespace f4m_14174c370 {
-class hkPackfileSectionHeader
-{
-public:
-    int getExportsSize() const;
-
-    char pad00[0x24];
-    int m_exportsOffset;   // 0x24
-    int m_importsOffset;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14174c370
 int hkPackfileSectionHeader::getExportsSize() const
 {
     return m_importsOffset - m_exportsOffset;
 }
-}   // namespace f4m_14174c370
 
 // @f4 0x14174c380
-namespace f4m_14174c380 {
-class hkPackfileSectionHeader
-{
-public:
-    int getFinishSize() const;
-
-    char pad00[0x20];
-    int m_virtualFixupsOffset;   // 0x20
-    int m_exportsOffset;   // 0x24
-};
-
 // src: PC_PDB_2019 0x14174c380
 int hkPackfileSectionHeader::getFinishSize() const
 {
     return m_exportsOffset - m_virtualFixupsOffset;
 }
-}   // namespace f4m_14174c380
 
 // @f4 0x14174c390
-namespace f4m_14174c390 {
-class hkPackfileSectionHeader
-{
-public:
-    int getGlobalSize() const;
-
-    char pad00[0x1c];
-    int m_globalFixupsOffset;   // 0x1C
-    int m_virtualFixupsOffset;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14174c390
 int hkPackfileSectionHeader::getGlobalSize() const
 {
     return m_virtualFixupsOffset - m_globalFixupsOffset;
 }
-}   // namespace f4m_14174c390
 
 // @f4 0x14174c3a0
 namespace f4m_14174c3a0 {
@@ -456,59 +413,27 @@ void FUN_14174c3a0(Object* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_14174c3a0
 
 // @f4 0x14174c3c0
-namespace f4m_14174c3c0 {
-class hkPackfileSectionHeader
-{
-public:
-    int getImportsSize() const;
-
-    char pad00[0x28];
-    int m_importsOffset;   // 0x28
-    int m_endOffset;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x14174c3c0
 int hkPackfileSectionHeader::getImportsSize() const
 {
     return m_endOffset - m_importsOffset;
 }
-}   // namespace f4m_14174c3c0
 
 // @f4 0x14174c3d0
-namespace f4m_14174c3d0 {
-class hkPackfileSectionHeader
-{
-public:
-    int getLocalSize() const;
-
-    char pad00[0x18];
-    int m_localFixupsOffset;   // 0x18
-    int m_globalFixupsOffset;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x14174c3d0
 int hkPackfileSectionHeader::getLocalSize() const
 {
     return m_globalFixupsOffset - m_localFixupsOffset;
 }
-}   // namespace f4m_14174c3d0
 
 // @f4 0x14174c3e0
-namespace f4m_14174c3e0 {
 namespace LOCALNAMESPACE {
-struct hkNativeResource
-{
-    virtual ~hkNativeResource();
-    virtual const char* getName() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14174c3e0
 const char* hkNativeResource::getName() const
 {
     return "hkNativeResource";
 }
 }
-}   // namespace f4m_14174c3e0
 
 // @f4 0x14174c3f0
 namespace f4m_14174c3f0 {
@@ -761,23 +686,13 @@ Object2* FUN_14174c5c0(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_14174c5c0
 
 // @f4 0x14174c5d0
-namespace f4m_14174c5d0 {
-class hkClass;
-
 extern const hkClass DAT_145b069e0;   // hkbProjectDataClass
-
-class hkbProjectData
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x14174c5d0
 const hkClass& hkbProjectData::staticClass()
 {
     return DAT_145b069e0;
 }
-}   // namespace f4m_14174c5d0
 
 // @f4 0x14174c5e0
 namespace f4m_14174c5e0 {
@@ -841,23 +756,13 @@ void* FUN_14174c610()
 }   // namespace f4m_14174c610
 
 // @f4 0x14174c640
-namespace f4m_14174c640 {
-class hkClass;
-
 extern const hkClass DAT_145b06ab0;   // hkRootLevelContainerClass
-
-class hkRootLevelContainer
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x14174c640
 const hkClass& hkRootLevelContainer::staticClass()
 {
     return DAT_145b06ab0;
 }
-}   // namespace f4m_14174c640
 
 // @f4 0x14174c650
 namespace f4m_14174c650 {

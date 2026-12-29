@@ -5,6 +5,9 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "NiPSysFieldModifier.h"
+#include "NiPSysTurbulenceFieldModifier.h"
+#include "NiPSysVortexFieldModifier.h"
 
 // @f4 0x141c7b090
 namespace f4m_141c7b090 {
@@ -361,15 +364,6 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
 }   // namespace f4m_141c7b6e0
 
 // @f4 0x141c7ba30
-namespace f4m_141c7ba30 {
-class NiObject;
-
-class NiPSysTurbulenceFieldModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysTurbulenceFieldModifier {
 // src: PC_PDB_2019 0x141c7ba30
 NiObject* Create()
@@ -377,7 +371,6 @@ NiObject* Create()
     return NiPSysTurbulenceFieldModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c7ba30
 
 // @f4 0x141c7ba50
 namespace f4m_141c7ba50 {
@@ -539,52 +532,18 @@ void FUN_141c7bc40(NiPSysVortexFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c7bc40
 
 // @f4 0x141c7bc80
-namespace f4m_141c7bc80 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysVortexFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c7bc80
 void NiPSysVortexFieldModifier::LinkObject(NiStream& kStream)
 {
     NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c7bc80
 
 // @f4 0x141c7bc90
-namespace f4m_141c7bc90 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysVortexFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c7bc90
 bool NiPSysVortexFieldModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c7bc90
 
 // @f4 0x141c7bca0
 namespace f4m_141c7bca0 {

@@ -9,6 +9,13 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <stddef.h>
+#include "NiObject.h"
+#include "NiPSysData.h"
+#include "NiPSysModifier.h"
+#include "NiPSysModifierCtlr.h"
+#include "NiParticlesData.h"
+#include "NiSingleInterpController.h"
+#include "NiStream.h"
 
 // @f4 0x141c640b0
 namespace f4m_141c640b0 {
@@ -355,15 +362,6 @@ Object* FUN_141c645a0(Object* apThis)
 }   // namespace f4m_141c645a0
 
 // @f4 0x141c645e0
-namespace f4m_141c645e0 {
-class NiObject;
-
-class NiPSysData
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysData {
 // src: PC_PDB_2019 0x141c645e0
 NiObject* Create()
@@ -371,7 +369,6 @@ NiObject* Create()
     return NiPSysData::CreateObject();
 }
 }
-}   // namespace f4m_141c645e0
 
 // @f4 0x141c64640
 namespace f4m_141c64640 {
@@ -511,23 +508,11 @@ unsigned int FUN_141c64730(Object* apThis)
 }   // namespace f4m_141c64730
 
 // @f4 0x141c64740
-namespace f4m_141c64740 {
-class NiParticlesData
-{
-public:
-    virtual ~NiParticlesData();
-    void SetAspectRatio(float afRatio);
-
-    char pad08[0x74];
-    float fAspectRatio;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x141c64740
 void NiParticlesData::SetAspectRatio(float afRatio)
 {
     fAspectRatio = afRatio;
 }
-}   // namespace f4m_141c64740
 
 // @f4 0x141c64750
 namespace f4m_141c64750 {
@@ -820,52 +805,18 @@ void FUN_141c64820(NiPSysModifierCtlr* self, NiStream* stream)
 }   // namespace f4m_141c64820
 
 // @f4 0x141c64870
-namespace f4m_141c64870 {
-class NiStream;
-
-class NiSingleInterpController
-{
-public:
-    virtual ~NiSingleInterpController();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysModifierCtlr : public NiSingleInterpController
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c64870
 void NiPSysModifierCtlr::LinkObject(NiStream& kStream)
 {
     NiSingleInterpController::LinkObject(kStream);
 }
-}   // namespace f4m_141c64870
 
 // @f4 0x141c64880
-namespace f4m_141c64880 {
-class NiStream;
-
-class NiSingleInterpController
-{
-public:
-    virtual ~NiSingleInterpController();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysModifierCtlr : public NiSingleInterpController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c64880
 bool NiPSysModifierCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiSingleInterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c64880
 
 // @f4 0x141c64890
 namespace f4m_141c64890 {
@@ -1114,19 +1065,10 @@ void NiPSysModifierCtlr::SetTarget(NiObjectNET* pkTarget)
 }   // namespace f4m_141c649a0
 
 // @f4 0x141c64a10
-namespace f4m_141c64a10 {
-class NiPSysModifierCtlr
-{
-public:
-    virtual ~NiPSysModifierCtlr();
-    virtual void HandleReset();   // slot 64 in the game
-};
-
 // src: PC_PDB_2019 0x141c64a10
 void NiPSysModifierCtlr::HandleReset()
 {
 }
-}   // namespace f4m_141c64a10
 
 // @f4 0x141c64a20
 namespace f4m_141c64a20 {
@@ -1693,35 +1635,12 @@ void FUN_141c64e40(NiPSysModifier* self, NiStream* stream)
 }   // namespace f4m_141c64e40
 
 // @f4 0x141c64ee0
-namespace f4m_141c64ee0 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiPSysModifier : public NiObject
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiStream
-{
-public:
-    NiObject* GetObjectFromLinkID();
-};
-
 // src: PC_PDB_2019 0x141c64ee0
 void NiPSysModifier::LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
     kStream.GetObjectFromLinkID();
 }
-}   // namespace f4m_141c64ee0
 
 // @f4 0x141c64f10
 namespace f4m_141c64f10 {

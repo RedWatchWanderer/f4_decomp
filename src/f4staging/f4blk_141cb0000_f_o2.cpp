@@ -5,33 +5,21 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSNiNode.h"
+#include "BSOcclusionShape.h"
+#include "BSRangeNode.h"
+#include "NiFrustumPlanes.h"
+#include "NiNode.h"
 
 // @f4 0x141cbfb00
-namespace f4m_141cbfb00 {
 class BSOcclusionShape;
-class NiFrustumPlanes;
-class NiPoint3;
-
 extern NiFrustumPlanes DAT_146098c20;   // BSOcclusionShape::kAdjustedViewPlanes
-
-class NiFrustumPlanes
-{
-public:
-    void CopyToViewOffset(NiFrustumPlanes& aTarget, const NiPoint3& aOffset) const;
-};
-
-class BSOcclusionShape
-{
-public:
-    static void SetAdjustedViewPlanes(const NiFrustumPlanes& aViewPlanes, const NiPoint3& aViewPos);
-};
 
 // src: PC_PDB_2019 0x141cbfb00
 void BSOcclusionShape::SetAdjustedViewPlanes(const NiFrustumPlanes& aViewPlanes, const NiPoint3& aViewPos)
 {
     aViewPlanes.CopyToViewOffset(DAT_146098c20, aViewPos);
 }
-}   // namespace f4m_141cbfb00
 
 // @f4 0x141cbfb10
 namespace f4m_141cbfb10 {
@@ -271,61 +259,19 @@ uint64_t FUN_141cbfde0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141cbfde0
 
 // @f4 0x141cbfe90
-namespace f4m_141cbfe90 {
-class NiStream;
-
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSNiNode : public NiNode
-{
-};
-
-class BSRangeNode : public BSNiNode
-{
-public:
-    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141cbfe90
 void BSRangeNode::LinkObject(NiStream& arStream)
 {
     NiNode::LinkObject(arStream);
 }
-}   // namespace f4m_141cbfe90
 
 // @f4 0x141cbfea0
-namespace f4m_141cbfea0 {
-class NiStream;
-
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSNiNode : public NiNode
-{
-};
-
-class BSRangeNode : public BSNiNode
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141cbfea0
 bool BSRangeNode::RegisterStreamables(NiStream& arStream)
 {
     unsigned char result = NiNode::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cbfea0
 
 // @f4 0x141cbfec0
 namespace f4m_141cbfec0 {

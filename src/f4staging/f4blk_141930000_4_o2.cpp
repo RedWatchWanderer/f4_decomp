@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkOffsetOnlyStreamWriter.h"
 
 // @f4 0x141934310
 namespace f4m_141934310 {
@@ -280,18 +281,6 @@ unsigned char* FUN_141934800(const void* context, unsigned char* value)
 }   // namespace f4m_141934800
 
 // @f4 0x141934810
-namespace f4m_141934810 {
-class hkOffsetOnlyStreamWriter
-{
-public:
-    virtual ~hkOffsetOnlyStreamWriter();
-    virtual int write(const void*, int n);   // slot 5 in the game
-
-    char pad08[0x8];
-    int m_offset;   // 0x10
-    int m_eofOffset;   // 0x14
-};
-
 // src: PC_PDB_2019 0x141934810
 int hkOffsetOnlyStreamWriter::write(const void*, int n)
 {
@@ -302,7 +291,6 @@ int hkOffsetOnlyStreamWriter::write(const void*, int n)
     m_eofOffset = eofOffset;
     return n;
 }
-}   // namespace f4m_141934810
 
 // @f4 0x141934830
 namespace f4m_141934830 {

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSBttDB_DBTraits.h"
 
 // @f4 0x1407af040
 namespace f4m_1407af040 {
@@ -264,26 +265,13 @@ void PatrolHolder::FUN_1407af6e0() {
 }   // namespace f4m_1407af6e0
 
 // @f4 0x1407af790
-namespace f4m_1407af790 {
-class BGSDistantTreeBlock;
-
-namespace BSResource {
-struct ID;
-}
-
 namespace BGSBttDB {
-struct DBTraits
-{
-    static bool IsReleasable(const BSResource::ID&, BGSDistantTreeBlock* const&);
-};
-
 // src: PC_PDB_2019 0x1407af790
 bool DBTraits::IsReleasable(const BSResource::ID&, BGSDistantTreeBlock* const&)
 {
     return true;
 }
 }
-}   // namespace f4m_1407af790
 
 // @f4 0x1407af7a0
 namespace f4m_1407af7a0 {

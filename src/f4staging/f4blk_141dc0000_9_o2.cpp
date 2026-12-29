@@ -7,25 +7,18 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include <stdint.h>
+#include "bhkCharRigidBodyControllerCinfo.h"
+#include "hknpBSCharacterProxy.h"
+#include "hknpCharacterProxy.h"
+#include "hknpCharacterProxyInternals.h"
+#include "hknpCharacterProxyListener.h"
 
 // @f4 0x141dc9000
-namespace f4m_141dc9000 {
-struct hknpCharacterObjectInteractionEvent;
-struct hknpCharacterObjectInteractionResult;
-class hknpCharacterProxy;
-
-class hknpCharacterProxyListener
-{
-public:
-    virtual ~hknpCharacterProxyListener();
-    virtual void objectInteractionCallback(hknpCharacterProxy* proxy, const hknpCharacterObjectInteractionEvent& input, hknpCharacterObjectInteractionResult& output);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141dc9000
-void hknpCharacterProxyListener::objectInteractionCallback(hknpCharacterProxy* proxy, const hknpCharacterObjectInteractionEvent& input, hknpCharacterObjectInteractionResult& output)
+void hknpCharacterProxyListener::objectInteractionCallback(
+    hknpCharacterProxy* proxy, const hknpCharacterObjectInteractionEvent& input, hknpCharacterObjectInteractionResult& output)
 {
 }
-}   // namespace f4m_141dc9000
 
 // @f4 0x141dc9010
 namespace f4m_141dc9010 {
@@ -54,28 +47,6 @@ void hknpCharacterProxyListener::processConstraintsCallback(const hknpCharacterP
 }   // namespace f4m_141dc9010
 
 // @f4 0x141dc9020
-namespace f4m_141dc9020 {
-class hknpWorld;
-
-class hknpCharacterProxy
-{
-public:
-    virtual ~hknpCharacterProxy();
-
-    char pad08[0x30];
-    hknpWorld* m_world;   // 0x38
-    char pad40[0xf0];
-};
-
-class hknpBSCharacterProxy : public hknpCharacterProxy
-{
-public:
-    void removeWorldSubscriptions();
-
-    char pad130[0x8];
-    bool m_subscribedToWorld;   // 0x138
-};
-
 // src: PC_PDB_2019 0x141dc9020
 void hknpBSCharacterProxy::removeWorldSubscriptions()
 {
@@ -83,7 +54,6 @@ void hknpBSCharacterProxy::removeWorldSubscriptions()
       m_subscribedToWorld = false;
     }
 }
-}   // namespace f4m_141dc9020
 
 // @f4 0x141dc9040
 namespace f4m_141dc9040 {
@@ -154,28 +124,11 @@ void FUN_141dc9070(Quat_141dc9070* out, const Quat_141dc9070* in)
 }   // namespace f4m_141dc9070
 
 // @f4 0x141dc90a0
-namespace f4m_141dc90a0 {
-class hknpCharacterProxy
-{
-public:
-    virtual ~hknpCharacterProxy();
-
-    char pad08[0x120];
-    int m_maxCastIterations;   // 0x128
-};
-
-class hknpBSCharacterProxy : public hknpCharacterProxy
-{
-public:
-    void setMaxCastIterations(int aiMaxCastIterations);
-};
-
 // src: PC_PDB_2019 0x141dc90a0
 void hknpBSCharacterProxy::setMaxCastIterations(int aiMaxCastIterations)
 {
     m_maxCastIterations = aiMaxCastIterations;
 }
-}   // namespace f4m_141dc90a0
 
 // @f4 0x141dc90b0
 namespace f4m_141dc90b0 {
@@ -311,21 +264,10 @@ void FUN_141dc9100(Object* apArg1, void* apArg2)
 }   // namespace f4m_141dc9100
 
 // @f4 0x141dc91a0
-namespace f4m_141dc91a0 {
-class hknpCharacterProxy;
-
-class hknpCharacterProxyListener
-{
-public:
-    virtual ~hknpCharacterProxyListener();
-    virtual void shapeChangedCallback(const hknpCharacterProxy* proxy);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141dc91a0
 void hknpCharacterProxyListener::shapeChangedCallback(const hknpCharacterProxy* proxy)
 {
 }
-}   // namespace f4m_141dc91a0
 
 // @f4 0x141dc91b0
 namespace f4m_141dc91b0 {
@@ -739,31 +681,11 @@ void FUN_141dc9270() {
 }   // namespace f4m_141dc9270
 
 // @f4 0x141dc9280
-namespace f4m_141dc9280 {
-class hknpCharacterProxyInternals
-{
-public:
-    void validateManifold();
-};
-
-class hknpCharacterProxy
-{
-protected:
-    static hknpCharacterProxyInternals* getInternals(hknpCharacterProxy* proxy);
-};
-
-class hknpBSCharacterProxy : public hknpCharacterProxy
-{
-public:
-    void validateManifold();
-};
-
 // src: PC_PDB_2019 0x141dc9280
 void hknpBSCharacterProxy::validateManifold()
 {
     hknpCharacterProxy::getInternals(this)->validateManifold();
 }
-}   // namespace f4m_141dc9280
 
 // @f4 0x141dc92b0
 namespace f4m_141dc92b0 {
@@ -1173,54 +1095,24 @@ void FUN_141dc9950(Object* apThis)
 }   // namespace f4m_141dc9950
 
 // @f4 0x141dc9980
-namespace f4m_141dc9980 {
-class bhkCharRigidBodyControllerCinfo
-{
-public:
-    virtual ~bhkCharRigidBodyControllerCinfo();
-private:
-    virtual float GetKeepDistanceImpl() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141dc9980
 float bhkCharRigidBodyControllerCinfo::GetKeepDistanceImpl() const
 {
     return 0.0f;
 }
-}   // namespace f4m_141dc9980
 
 // @f4 0x141dc9990
-namespace f4m_141dc9990 {
-class bhkCharRigidBodyControllerCinfo
-{
-public:
-    virtual ~bhkCharRigidBodyControllerCinfo();
-private:
-    virtual float GetContactAngleSensitivityImpl() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141dc9990
 float bhkCharRigidBodyControllerCinfo::GetContactAngleSensitivityImpl() const
 {
     return 0.0f;
 }
-}   // namespace f4m_141dc9990
 
 // @f4 0x141dc99a0
-namespace f4m_141dc99a0 {
-class bhkCharRigidBodyControllerCinfo
-{
-public:
-    virtual ~bhkCharRigidBodyControllerCinfo();
-private:
-    virtual void SetContactAngleSensitivityImpl(float);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141dc99a0
 void bhkCharRigidBodyControllerCinfo::SetContactAngleSensitivityImpl(float)
 {
 }
-}   // namespace f4m_141dc99a0
 
 // @f4 0x141dc99b0
 namespace f4m_141dc99b0 {
@@ -1247,23 +1139,13 @@ void FUN_141dc99d0(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
 }   // namespace f4m_141dc99d0
 
 // @f4 0x141dc99f0
-namespace f4m_141dc99f0 {
 extern float DAT_142c48d60;   // 1.0f
-
-class bhkCharRigidBodyControllerCinfo
-{
-public:
-    virtual ~bhkCharRigidBodyControllerCinfo();
-private:
-    virtual float GetStepHeightMultiplier() const;   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x141dc99f0
 float bhkCharRigidBodyControllerCinfo::GetStepHeightMultiplier() const
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_141dc99f0
 
 // @f4 0x141dc9a00
 namespace f4m_141dc9a00 {

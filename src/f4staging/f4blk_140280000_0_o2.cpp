@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "MovementHandlerAgentAnimationDriven.h"
 
 // @f4 0x140280010
 namespace f4m_140280010 {
@@ -663,47 +664,19 @@ void FUN_140280cb0(AnimationMovementHandler* handler)
 }   // namespace f4m_140280cb0
 
 // @f4 0x140280d10
-namespace f4m_140280d10 {
-class IMovementControllerRegisterInterface;
-
-class MovementHandlerAgentAnimationDriven
-{
-public:
-    virtual ~MovementHandlerAgentAnimationDriven();
-    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
-
-    char pad08[0x50];
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x58
-};
-
 // src: PC_PDB_2019 0x140280d10
 void MovementHandlerAgentAnimationDriven::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
 {
     pRegisterInterface = &arRegisterInterface;
 }
-}   // namespace f4m_140280d10
 
 // @f4 0x140280d20
-namespace f4m_140280d20 {
-class IMovementControllerRegisterInterface;
-
-class MovementHandlerAgentAnimationDriven
-{
-public:
-    virtual ~MovementHandlerAgentAnimationDriven();
-    virtual void UnregisterWithController();   // slot 10 in the game
-
-    char pad08[0x50];
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x58
-};
-
 // src: PC_PDB_2019 0x140280d20
 void MovementHandlerAgentAnimationDriven::UnregisterWithController()
 {
     if (pRegisterInterface)
         pRegisterInterface = NULL;
 }
-}   // namespace f4m_140280d20
 
 // @f4 0x140280d40
 namespace f4m_140280d40 {
@@ -746,32 +719,16 @@ void* FUN_140280da0()
 }   // namespace f4m_140280da0
 
 // @f4 0x140280e00
-namespace f4m_140280e00 {
-class MovementHandlerAgentAnimationDriven
-{
-public:
-    virtual ~MovementHandlerAgentAnimationDriven();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140280e00
 unsigned char MovementHandlerAgentAnimationDriven::GetAgentSaveType() const
 {
     return 0x82;
 }
-}   // namespace f4m_140280e00
 
 // @f4 0x140280e10
-namespace f4m_140280e10 {
-class MovementHandlerAgentAnimationDriven
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x140280e10
 unsigned char MovementHandlerAgentAnimationDriven::QClassAgentSaveType()
 {
     return 0x82;
 }
-}   // namespace f4m_140280e10
+

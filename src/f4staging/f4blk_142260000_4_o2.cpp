@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142260000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_BitmapData.h"
 
 
 // @f4 0x142264080
@@ -494,38 +495,11 @@ void Loader::unloadAndStop(const Value&, bool collectGarbage)
 }   // namespace f4m_1422649c0
 
 // @f4 0x1422649f0
-namespace f4m_1422649f0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl_geom {
-class Rectangle;
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class BitmapData
-{
-public:
-    void unlock(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* changeRect);
-};
-
 // src: PC_PDB_2019 0x1422649f0
 void BitmapData::unlock(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* changeRect)
 {
@@ -535,7 +509,6 @@ void BitmapData::unlock(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx
 }
 }
 }
-}   // namespace f4m_1422649f0
 
 // @f4 0x142264a00
 namespace f4m_142264a00 {

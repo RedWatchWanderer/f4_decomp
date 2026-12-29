@@ -7,6 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <climits>
+#include "BSPathingSolution.h"
 
 // @f4 0x14249c050
 namespace f4m_14249c050 {
@@ -515,24 +516,12 @@ bool BSPathingSolution::IsValid() const
 }   // namespace f4m_14249ca00
 
 // @f4 0x14249cb80
-namespace f4m_14249cb80 {
-class BSPathingSolution
-{
-public:
-    void SetLoadedVirtualNodeIndices(int aiFirst, int aiLast);
-
-    char pad00[0x88];
-    int iFirstLoadedVirtualNodeIndex;   // 0x88
-    int iLastLoadedVirtualNodeIndex;   // 0x8C
-};
-
 // src: PC_PDB_2019 0x14249cb80
 void BSPathingSolution::SetLoadedVirtualNodeIndices(int aiFirst, int aiLast)
 {
     iFirstLoadedVirtualNodeIndex = aiFirst;
     iLastLoadedVirtualNodeIndex = aiLast;
 }
-}   // namespace f4m_14249cb80
 
 // @f4 0x14249cba0
 namespace f4m_14249cba0 {

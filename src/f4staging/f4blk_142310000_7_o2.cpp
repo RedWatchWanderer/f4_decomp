@@ -2,6 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_GFxPlaceObjectUnpacked.h"
+#include "Scaleform_GFx_PlaceObject2Tag.h"
+#include "Scaleform_GFx_PlaceObject3Tag.h"
+#include "Scaleform_GFx_PlaceObjectTag.h"
+#include "Scaleform_GFx_RemoveObject2Tag.h"
+#include "Scaleform_GFx_RemoveObjectTag.h"
 
 // @f4 0x142317070
 namespace f4m_142317070 {
@@ -668,117 +674,64 @@ void SpriteDef::SetLoadingPlaylistFrame(const TimelineDef::Frame& frame, LogStat
 }   // namespace f4m_142317610
 
 // @f4 0x142317720
-namespace f4m_142317720 {
 namespace Scaleform {
 namespace GFx {
-class GFxPlaceObjectUnpacked
-{
-public:
-    virtual ~GFxPlaceObjectUnpacked();
-    virtual void Trace(const char* str);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142317720
 void GFxPlaceObjectUnpacked::Trace(const char* str)
 {
 }
 }
 }
-}   // namespace f4m_142317720
 
 // @f4 0x142317730
-namespace f4m_142317730 {
 namespace Scaleform {
 namespace GFx {
-class PlaceObject3Tag
-{
-public:
-    virtual ~PlaceObject3Tag();
-    virtual void Trace(const char* str);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142317730
 void PlaceObject3Tag::Trace(const char* str)
 {
 }
 }
 }
-}   // namespace f4m_142317730
 
 // @f4 0x142317740
-namespace f4m_142317740 {
 namespace Scaleform {
 namespace GFx {
-class PlaceObjectTag
-{
-public:
-    virtual ~PlaceObjectTag();
-    virtual void Trace(const char* str);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142317740
 void PlaceObjectTag::Trace(const char* str)
 {
 }
 }
 }
-}   // namespace f4m_142317740
 
 // @f4 0x142317750
-namespace f4m_142317750 {
 namespace Scaleform {
 namespace GFx {
-class RemoveObject2Tag
-{
-public:
-    virtual ~RemoveObject2Tag();
-    virtual void Trace(const char* str);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142317750
 void RemoveObject2Tag::Trace(const char* str)
 {
 }
 }
 }
-}   // namespace f4m_142317750
 
 // @f4 0x142317760
-namespace f4m_142317760 {
 namespace Scaleform {
 namespace GFx {
-class RemoveObjectTag
-{
-public:
-    virtual ~RemoveObjectTag();
-    virtual void Trace(const char* str);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142317760
 void RemoveObjectTag::Trace(const char* str)
 {
 }
 }
 }
-}   // namespace f4m_142317760
 
 // @f4 0x142317770
-namespace f4m_142317770 {
 namespace Scaleform {
 namespace GFx {
-class PlaceObject2Tag
-{
-protected:
-    void TraceBase(const char* str, unsigned char version);
-};
-
 // src: PC_PDB_2019 0x142317770
 void PlaceObject2Tag::TraceBase(const char* str, unsigned char version)
 {
 }
 }
 }
-}   // namespace f4m_142317770
 
 // @f4 0x142317780
 namespace f4m_142317780 {

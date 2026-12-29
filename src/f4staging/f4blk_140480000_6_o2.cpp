@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BGSEncounterZone.h"
+#include "BGSForcedLocRefType.h"
+#include "ENCOUNTER_ZONE_DATA.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140486090
 namespace f4m_140486090 {
@@ -599,24 +603,11 @@ unsigned int FUN_1404869d0(UnkObject* self) {
 }   // namespace f4m_1404869d0
 
 // @f4 0x1404869e0
-namespace f4m_1404869e0 {
-class BGSLocationRefType;
-
-class BGSForcedLocRefType
-{
-public:
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* QForcedType() const;
-
-    BGSLocationRefType* pForcedType;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1404869e0
 BGSLocationRefType* BGSForcedLocRefType::QForcedType() const
 {
     return pForcedType;
 }
-}   // namespace f4m_1404869e0
 
 // @f4 0x1404869f0
 namespace f4m_1404869f0 {
@@ -631,23 +622,11 @@ int FUN_1404869f0(Owner_1404869f0* p) { return p->value; }
 }   // namespace f4m_1404869f0
 
 // @f4 0x140486a00
-namespace f4m_140486a00 {
-class TESWorldSpace
-{
-public:
-    virtual ~TESWorldSpace();
-    bool QHasDefaultLeveledData() const;
-
-    char pad08[0x2b8];
-    unsigned char* pLvlDataCellA;   // 0x2C0
-};
-
 // src: PC_PDB_2019 0x140486a00
 bool TESWorldSpace::QHasDefaultLeveledData() const
 {
     return pLvlDataCellA != NULL;
 }
-}   // namespace f4m_140486a00
 
 // @f4 0x140486a10
 namespace f4m_140486a10 {
@@ -672,29 +651,11 @@ void* FUN_140486a30(void* self) { return self; }
 }   // namespace f4m_140486a30
 
 // @f4 0x140486a40
-namespace f4m_140486a40 {
-struct ENCOUNTER_ZONE_DATA
-{
-    char pad00[0x10];
-    char iOwnerRank;   // 0x10
-};
-
-class BGSEncounterZone
-{
-public:
-    virtual ~BGSEncounterZone();
-    char QOwnerFactionRank() const;
-
-    char pad08[0x18];
-    ENCOUNTER_ZONE_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140486a40
 char BGSEncounterZone::QOwnerFactionRank() const
 {
     return Data.iOwnerRank;
 }
-}   // namespace f4m_140486a40
 
 // @f4 0x140486a50
 namespace f4m_140486a50 {

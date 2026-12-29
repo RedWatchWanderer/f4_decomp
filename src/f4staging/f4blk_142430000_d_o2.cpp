@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "Scaleform_Render_MeshCacheItem.h"
 
 // @f4 0x14243d010
 namespace f4m_14243d010 {
@@ -815,20 +816,8 @@ uint64_t FUN_14243d7c0(const Object_14243d7c0* object)
 }   // namespace f4m_14243d7c0
 
 // @f4 0x14243d7d0
-namespace f4m_14243d7d0 {
 namespace Scaleform {
 namespace Render {
-enum MeshCacheListType : int;
-
-class MeshCacheItem
-{
-public:
-    MeshCacheListType GetListType() const;
-
-    char pad00[0x18];
-    MeshCacheListType ListType;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14243d7d0
 MeshCacheListType MeshCacheItem::GetListType() const
 {
@@ -836,7 +825,6 @@ MeshCacheListType MeshCacheItem::GetListType() const
 }
 }
 }
-}   // namespace f4m_14243d7d0
 
 // @f4 0x14243d7e0
 namespace f4m_14243d7e0 {

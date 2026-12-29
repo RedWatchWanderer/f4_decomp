@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSPathingActorAttributes.h"
+#include "BSPathingRequest.h"
 
 // @f4 0x1406d1010
 namespace f4m_1406d1010 {
@@ -927,48 +929,18 @@ void BSPathingActorAttributes::SetTraversalFlag(BSPathingActorAttributes::TRAVER
 }   // namespace f4m_1406d19e0
 
 // @f4 0x1406d19f0
-namespace f4m_1406d19f0 {
-class BSPathingActorAttributes
-{
-public:
-    void SetTraversalFlags(unsigned char aucTraversalFlags);
-
-    char pad00[0x1c];
-    unsigned char ucTraversalFlags;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x1406d19f0
 void BSPathingActorAttributes::SetTraversalFlags(unsigned char aucTraversalFlags)
 {
     ucTraversalFlags = aucTraversalFlags;
 }
-}   // namespace f4m_1406d19f0
 
 // @f4 0x1406d1a00
-namespace f4m_1406d1a00 {
-class BSPathingActorAttributes
-{
-public:
-    char pad00[0x1c];
-    unsigned char ucTraversalFlags;   // 0x1C
-};
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    void SetTraversalFlags(unsigned char aucTraversalFlags);
-
-    char pad08[0xb8];
-    BSPathingActorAttributes ActorAttributes;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x1406d1a00
 void BSPathingRequest::SetTraversalFlags(unsigned char aucTraversalFlags)
 {
     ActorAttributes.ucTraversalFlags = aucTraversalFlags;
 }
-}   // namespace f4m_1406d1a00
 
 // @f4 0x1406d1a10
 namespace f4m_1406d1a10 {

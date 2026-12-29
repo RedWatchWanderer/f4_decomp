@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiPSysData.h"
+#include "NiParticleInfo.h"
+#include "NiParticlesData.h"
 
 // @f4 0x141c630e0
 namespace f4m_141c630e0 {
@@ -271,23 +274,11 @@ void* FUN_141c63750(C* self)
 }   // namespace f4m_141c63750
 
 // @f4 0x141c63760
-namespace f4m_141c63760 {
-class NiParticlesData
-{
-public:
-    virtual ~NiParticlesData();
-    unsigned int GetSubTextureOffsetCount() const;
-
-    char pad08[0x70];
-    unsigned int m_uiSubTextureOffsetCount;   // 0x78
-};
-
 // src: PC_PDB_2019 0x141c63760
 unsigned int NiParticlesData::GetSubTextureOffsetCount() const
 {
     return m_uiSubTextureOffsetCount;
 }
-}   // namespace f4m_141c63760
 
 // @f4 0x141c63770
 namespace f4m_141c63770 {
@@ -400,40 +391,18 @@ void* FUN_141c637a0(void* value)
 }   // namespace f4m_141c637a0
 
 // @f4 0x141c637b0
-namespace f4m_141c637b0 {
-class NiParticleInfo
-{
-public:
-    void SetAge(float aAge);
-
-    char pad00[0xc];
-    float m_fAge;   // 0xC
-};
-
 // src: PC_PDB_2019 0x141c637b0
 void NiParticleInfo::SetAge(float aAge)
 {
     m_fAge = aAge;
 }
-}   // namespace f4m_141c637b0
 
 // @f4 0x141c637c0
-namespace f4m_141c637c0 {
-class NiParticleInfo
-{
-public:
-    void SetLifeSpan(float aLifeSpan);
-
-    char pad00[0x10];
-    float m_fLifeSpan;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141c637c0
 void NiParticleInfo::SetLifeSpan(float aLifeSpan)
 {
     m_fLifeSpan = aLifeSpan;
 }
-}   // namespace f4m_141c637c0
 
 // @f4 0x141c637d0
 namespace f4m_141c637d0 {
@@ -495,52 +464,18 @@ NiObject* FUN_141c637d0(NiPSysData* self, NiCloningProcess* cloning)
 }   // namespace f4m_141c637d0
 
 // @f4 0x141c63f40
-namespace f4m_141c63f40 {
-class NiStream;
-
-class NiParticlesData
-{
-public:
-    virtual ~NiParticlesData();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysData : public NiParticlesData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c63f40
 void NiPSysData::LinkObject(NiStream& kStream)
 {
     NiParticlesData::LinkObject(kStream);
 }
-}   // namespace f4m_141c63f40
 
 // @f4 0x141c63f50
-namespace f4m_141c63f50 {
-class NiStream;
-
-class NiParticlesData
-{
-public:
-    virtual ~NiParticlesData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysData : public NiParticlesData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c63f50
 bool NiPSysData::RegisterStreamables(NiStream& kStream)
 {
     return NiParticlesData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c63f50
 
 // @f4 0x141c63f60
 namespace f4m_141c63f60 {

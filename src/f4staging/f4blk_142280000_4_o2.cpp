@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142280000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 
 
 // @f4 0x142284040
@@ -367,16 +368,9 @@ void FUN_1422843a0(Container* object, void* context)
 }   // namespace f4m_1422843a0
 
 // @f4 0x1422843f0
-namespace f4m_1422843f0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    void CheckIntegrity() const;
-};
-
 // src: PC_PDB_2019 0x1422843f0
 void LineBuffer::CheckIntegrity() const
 {
@@ -384,7 +378,6 @@ void LineBuffer::CheckIntegrity() const
 }
 }
 }
-}   // namespace f4m_1422843f0
 
 // @f4 0x142284660
 namespace f4m_142284660 {

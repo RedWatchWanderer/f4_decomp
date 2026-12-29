@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_RendererShadowState.h"
 
 // @f4 0x141d35080
 namespace f4m_141d35080 {
@@ -3740,55 +3742,29 @@ void FUN_141d354f0(Source_141d354f0* source, uint32_t index, int slotIndex, bool
 }   // namespace f4m_141d354f0
 
 // @f4 0x141d35590
-namespace f4m_141d35590 {
 namespace BSGraphics {
-struct RendererShadowState
-{
-    void SetVSTextureStateDirty(int aiFlag);
-
-    char pad00[0x8];
-    int uiVSTextureStateDirty;   // 0x8
-};
-
 // src: PC_PDB_2019 0x141d35590
 void RendererShadowState::SetVSTextureStateDirty(int aiFlag)
 {
     uiVSTextureStateDirty |= 1 << aiFlag;
 }
 }
-}   // namespace f4m_141d35590
 
 // @f4 0x141d355b0
-namespace f4m_141d355b0 {
 namespace BSGraphics {
-class Renderer
-{
-protected:
-    void SyncDepthTarget(unsigned int auiDepthTargetC);
-};
-
 // src: PC_PDB_2019 0x141d355b0
 void Renderer::SyncDepthTarget(unsigned int auiDepthTargetC)
 {
 }
 }
-}   // namespace f4m_141d355b0
 
 // @f4 0x141d355c0
-namespace f4m_141d355c0 {
 namespace BSGraphics {
-class Renderer
-{
-protected:
-    void SyncRenderTarget(unsigned int auiTargetC, unsigned int auiSlotC);
-};
-
 // src: PC_PDB_2019 0x141d355c0
 void Renderer::SyncRenderTarget(unsigned int auiTargetC, unsigned int auiSlotC)
 {
 }
 }
-}   // namespace f4m_141d355c0
 
 // @f4 0x141d355d0
 namespace f4m_141d355d0 {
@@ -4028,23 +4004,13 @@ BSGraphics::Texture* BSGraphics::Renderer::FUN_141d35760(const char* apFilename)
 }   // namespace f4m_141d35760
 
 // @f4 0x141d357c0
-namespace f4m_141d357c0 {
 namespace BSGraphics {
-class Texture;
-
-class Renderer
-{
-public:
-    unsigned int GetTextureMaxDegradeLevel(const Texture* apTexture) const;
-};
-
 // src: PC_PDB_2019 0x141d357c0
 unsigned int Renderer::GetTextureMaxDegradeLevel(const Texture* apTexture) const
 {
     return 3;
 }
 }
-}   // namespace f4m_141d357c0
 
 // @f4 0x141d357d0
 namespace f4m_141d357d0 {

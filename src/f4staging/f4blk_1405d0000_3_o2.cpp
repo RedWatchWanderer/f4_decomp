@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSGeometrySegmentData.h"
+#include "TESNPC.h"
 
 // @f4 0x1405d3030
 namespace f4m_1405d3030 {
@@ -320,44 +322,18 @@ void TESActorBase::FUN_1405d3580()
 }   // namespace f4m_1405d3580
 
 // @f4 0x1405d3590
-namespace f4m_1405d3590 {
-class TESFaction;
-
-class TESNPC
-{
-public:
-    virtual ~TESNPC();
-    void SetCrimeFaction(TESFaction* apFaction);
-
-    char pad08[0x2c0];
-    TESFaction* pCrimeFaction;   // 0x2C8
-};
-
 // src: PC_PDB_2019 0x1405d3590
 void TESNPC::SetCrimeFaction(TESFaction* apFaction)
 {
     pCrimeFaction = apFaction;
 }
-}   // namespace f4m_1405d3590
 
 // @f4 0x1405d35a0
-namespace f4m_1405d35a0 {
-class TESNPC
-{
-public:
-    virtual ~TESNPC();
-    void SetFaceNPC(TESNPC* apNPC);
-
-    char pad08[0x268];
-    TESNPC* pFaceNPC;   // 0x270
-};
-
 // src: PC_PDB_2019 0x1405d35a0
 void TESNPC::SetFaceNPC(TESNPC* apNPC)
 {
     pFaceNPC = apNPC;
 }
-}   // namespace f4m_1405d35a0
 
 // @f4 0x1405d35b0
 namespace f4m_1405d35b0 {
@@ -539,23 +515,11 @@ void BSFlattenedBoneRef::SetRotate(const NiMatrix3& arRotate) const
 }   // namespace f4m_1405d3660
 
 // @f4 0x1405d36f0
-namespace f4m_1405d36f0 {
-class BSGeometrySegmentData
-{
-public:
-    virtual ~BSGeometrySegmentData();
-    void SetSegToZeroMap(unsigned int auiValue);
-
-    char pad08[0x30];
-    unsigned int uiSegToZeroMap;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1405d36f0
 void BSGeometrySegmentData::SetSegToZeroMap(unsigned int auiValue)
 {
     uiSegToZeroMap = auiValue;
 }
-}   // namespace f4m_1405d36f0
 
 // @f4 0x1405d3700
 namespace f4m_1405d3700 {

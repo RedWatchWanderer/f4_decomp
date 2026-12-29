@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hkDataWorld.h"
 
 // @f4 0x141938010
 namespace f4m_141938010 {
@@ -751,22 +752,10 @@ void hkDataWorld::findObjectsByExactClass(const char* className, hkArray<hkDataO
 }   // namespace f4m_141938790
 
 // @f4 0x1419387a0
-namespace f4m_1419387a0 {
-class hkDataClass;
-class hkDataObject;
-
-class hkDataWorld
-{
-public:
-    virtual ~hkDataWorld();
-    virtual void castObject(hkDataObject& obj, const hkDataClass& objClass);   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x1419387a0
 void hkDataWorld::castObject(hkDataObject& obj, const hkDataClass& objClass)
 {
 }
-}   // namespace f4m_1419387a0
 
 // @f4 0x1419387b0
 namespace f4m_1419387b0 {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
+#include "TESWeightForm.h"
 
 // @f4 0x14016a050
 namespace f4m_14016a050 {
@@ -110,37 +111,17 @@ void ConstructBaseFormComponent_14016a200(BaseFormComponent* object)
 }   // namespace f4m_14016a200
 
 // @f4 0x14016a220
-namespace f4m_14016a220 {
-class TESWeightForm
-{
-public:
-    virtual ~TESWeightForm();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-
-    float fWeight;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14016a220
 void TESWeightForm::InitializeDataComponent()
 {
     fWeight = 0;
 }
-}   // namespace f4m_14016a220
 
 // @f4 0x14016a230
-namespace f4m_14016a230 {
-class TESWeightForm
-{
-public:
-    virtual ~TESWeightForm();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14016a230
 void TESWeightForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_14016a230
 
 // @f4 0x14016a240
 namespace f4m_14016a240 {

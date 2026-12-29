@@ -6,6 +6,10 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPSysAgeDeathModifier.h"
+#include "NiPSysBombModifier.h"
+#include "NiPSysModifier.h"
+#include "NiParticleInfo.h"
 
 // @f4 0x141c6a060
 namespace f4m_141c6a060 {
@@ -40,29 +44,11 @@ void FUN_141c6a060(AgeDeathModifier* modifier, ObjectStream* stream)
 }   // namespace f4m_141c6a060
 
 // @f4 0x141c6a0a0
-namespace f4m_141c6a0a0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysAgeDeathModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c6a0a0
 bool NiPSysAgeDeathModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6a0a0
 
 // @f4 0x141c6a0b0
 namespace f4m_141c6a0b0 {
@@ -326,15 +312,6 @@ Object* FUN_141c6a570(Object* apThis)
 }   // namespace f4m_141c6a570
 
 // @f4 0x141c6a5b0
-namespace f4m_141c6a5b0 {
-class NiObject;
-
-class NiPSysAgeDeathModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysAgeDeathModifier {
 // src: PC_PDB_2019 0x141c6a5b0
 NiObject* Create()
@@ -342,7 +319,6 @@ NiObject* Create()
     return NiPSysAgeDeathModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c6a5b0
 
 // @f4 0x141c6a5d0
 namespace f4m_141c6a5d0 {
@@ -385,22 +361,11 @@ const NiRTTI* NiPSysAgeDeathModifier::GetRTTI() const
 }   // namespace f4m_141c6a640
 
 // @f4 0x141c6a650
-namespace f4m_141c6a650 {
-class NiParticleInfo
-{
-public:
-    float QLifeSpan() const;
-
-    char pad00[0x10];
-    float m_fLifeSpan;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141c6a650
 float NiParticleInfo::QLifeSpan() const
 {
     return m_fLifeSpan;
 }
-}   // namespace f4m_141c6a650
 
 // @f4 0x141c6a790
 namespace f4m_141c6a790 {
@@ -527,29 +492,11 @@ void FUN_141c6a8a0(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c6a8a0
 
 // @f4 0x141c6a8e0
-namespace f4m_141c6a8e0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysBombModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c6a8e0
 bool NiPSysBombModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6a8e0
 
 // @f4 0x141c6a8f0
 namespace f4m_141c6a8f0 {

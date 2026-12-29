@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "SubtitleManager.h"
 
 // @f4 0x1412b33e0
 namespace f4m_1412b33e0 {
@@ -67,38 +68,22 @@ void FUN_1412b33e0(Registry* self)
 }   // namespace f4m_1412b33e0
 
 // @f4 0x1412b3460
-namespace f4m_1412b3460 {
 extern bool DAT_143809e28;   // the value of the setting bGeneralSubtitles_G
-
-class SubtitleManager
-{
-public:
-    bool GetGeneralSubtitlesEnabled() const;
-};
 
 // src: PC_PDB_2019 0x1412b3460
 bool SubtitleManager::GetGeneralSubtitlesEnabled() const
 {
     return DAT_143809e28;
 }
-}   // namespace f4m_1412b3460
 
 // @f4 0x1412b3470
-namespace f4m_1412b3470 {
 extern bool DAT_143809e40;   // the value of the setting bDialogueSubtitles_G
-
-class SubtitleManager
-{
-public:
-    bool GetDialogueSubtitlesEnabled() const;
-};
 
 // src: PC_PDB_2019 0x1412b3470
 bool SubtitleManager::GetDialogueSubtitlesEnabled() const
 {
     return DAT_143809e40;
 }
-}   // namespace f4m_1412b3470
 
 // @f4 0x1412b3480
 namespace f4m_1412b3480 {

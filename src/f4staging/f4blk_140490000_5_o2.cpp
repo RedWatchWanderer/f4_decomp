@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESWorldSpace.h"
 
 // @f4 0x140495160
 namespace f4m_140495160 {
@@ -212,25 +213,11 @@ void FUN_1404959e0_Owner::FUN_1404959e0(void* value)
 }   // namespace f4m_1404959e0
 
 // @f4 0x140495a00
-namespace f4m_140495a00 {
-class TESObjectCELL;
-
-class TESWorldSpace
-{
-public:
-    virtual ~TESWorldSpace();
-    TESObjectCELL* GetPersistentCell() const;
-
-    char pad08[0x68];
-    TESObjectCELL* pPersistentCell;   // 0x70
-};
-
 // src: PC_PDB_2019 0x140495a00
 TESObjectCELL* TESWorldSpace::GetPersistentCell() const
 {
     return pPersistentCell;
 }
-}   // namespace f4m_140495a00
 
 // @f4 0x140495a10
 namespace f4m_140495a10 {

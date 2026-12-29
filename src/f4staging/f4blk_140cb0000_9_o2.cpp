@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BGSCharacterMorph_FacialBoneRegion.h"
+#include "BGSCharacterTint_Template_Group.h"
+#include "BGSCharacterTint_Template_Palette.h"
 
 // @f4 0x140cb9070
 namespace f4m_140cb9070 {
@@ -976,28 +979,13 @@ void* FUN_140cb9e50(UnkObject* self) {
 }   // namespace f4m_140cb9e50
 
 // @f4 0x140cb9e60
-namespace f4m_140cb9e60 {
-namespace BGSCharacterTint {
-enum EntrySlot : int;
-}
-
 namespace BGSCharacterMorph {
-class FacialBoneRegion
-{
-public:
-    const BGSCharacterTint::EntrySlot& QAssociatedTintSlot() const;
-
-    char pad00[0x38];
-    BGSCharacterTint::EntrySlot AssociatedTintSlot;   // 0x38
-};
-
 // src: PC_PDB_2019 0x140cb9e60
 const BGSCharacterTint::EntrySlot& FacialBoneRegion::QAssociatedTintSlot() const
 {
     return AssociatedTintSlot;
 }
 }
-}   // namespace f4m_140cb9e60
 
 // @f4 0x140cb9e70
 namespace f4m_140cb9e70 {
@@ -1060,18 +1048,8 @@ Obj* FUN_140cb9eb0(Obj* self) { return (Obj*)((char*)self + 0x168); }
 }   // namespace f4m_140cb9eb0
 
 // @f4 0x140cb9ec0
-namespace f4m_140cb9ec0 {
 namespace BGSCharacterTint {
 namespace Template {
-class Group
-{
-public:
-    unsigned int QChargenIndex() const;
-
-    char pad00[0xc];
-    unsigned int ChargenIndex;   // 0xC
-};
-
 // src: PC_PDB_2019 0x140cb9ec0
 unsigned int Group::QChargenIndex() const
 {
@@ -1079,7 +1057,6 @@ unsigned int Group::QChargenIndex() const
 }
 }
 }
-}   // namespace f4m_140cb9ec0
 
 // @f4 0x140cb9ed0
 namespace f4m_140cb9ed0 {
@@ -1143,19 +1120,8 @@ void* FUN_140cb9ee0(UnkObject* self) {
 }   // namespace f4m_140cb9ee0
 
 // @f4 0x140cb9ef0
-namespace f4m_140cb9ef0 {
 namespace BGSCharacterTint {
 namespace Template {
-class Palette
-{
-public:
-    virtual ~Palette();
-    unsigned int QDefaultIndex() const;
-
-    char pad08[0x20];
-    unsigned int uiDefaultIndex;   // 0x28
-};
-
 // src: PC_PDB_2019 0x140cb9ef0
 unsigned int Palette::QDefaultIndex() const
 {
@@ -1163,7 +1129,6 @@ unsigned int Palette::QDefaultIndex() const
 }
 }
 }
-}   // namespace f4m_140cb9ef0
 
 // @f4 0x140cb9f00
 namespace f4m_140cb9f00 {

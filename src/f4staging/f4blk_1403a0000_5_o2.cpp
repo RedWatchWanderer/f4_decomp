@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESObjectLAND.h"
 
 // @f4 0x1403a5350
 namespace f4m_1403a5350 {
@@ -124,40 +125,22 @@ void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
 }   // namespace f4m_1403a5f40
 
 // @f4 0x1403a5f60
-namespace f4m_1403a5f60 {
-class TESLandTexture;
-
 extern TESLandTexture* DAT_1459d6b78;   // pDefText
-
-class TESObjectLAND
-{
-public:
-    static TESLandTexture* GetDefaultTexture();
-};
 
 // src: PC_PDB_2019 0x1403a5f60
 TESLandTexture* TESObjectLAND::GetDefaultTexture()
 {
     return DAT_1459d6b78;
 }
-}   // namespace f4m_1403a5f60
 
 // @f4 0x1403a5f70
-namespace f4m_1403a5f70 {
 extern unsigned short* DAT_1459d6b10;   // pDefTriListBLOCK
-
-class TESObjectLAND
-{
-public:
-    static unsigned short* GetDefTriListBLOCK();
-};
 
 // src: PC_PDB_2019 0x1403a5f70
 unsigned short* TESObjectLAND::GetDefTriListBLOCK()
 {
     return DAT_1459d6b10;
 }
-}   // namespace f4m_1403a5f70
 
 // @f4 0x1403a5f80
 namespace f4m_1403a5f80 {

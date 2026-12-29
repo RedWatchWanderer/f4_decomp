@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "ImageSpaceEffectNoise.h"
 
 // @f4 0x1428d5050
 namespace f4m_1428d5050 {
@@ -440,20 +441,6 @@ void ImageSpaceEffectNoise::InitializeUtilityBuffers()
 }   // namespace f4m_1428d5870
 
 // @f4 0x1428d59b0
-namespace f4m_1428d59b0 {
-class ImageSpaceEffectParam;
-
-class ImageSpaceEffectNoise
-{
-public:
-    virtual ~ImageSpaceEffectNoise();
-    void InitializeUtilityBuffers();
-    virtual bool UpdateParams(ImageSpaceEffectParam*);   // slot 9 in the game
-
-    char pad08[0x368];
-    bool bIsLoaded;   // 0x370
-};
-
 // src: PC_PDB_2019 0x1428d59b0
 bool ImageSpaceEffectNoise::UpdateParams(ImageSpaceEffectParam*)
 {
@@ -463,7 +450,6 @@ bool ImageSpaceEffectNoise::UpdateParams(ImageSpaceEffectParam*)
     }
     return true;
 }
-}   // namespace f4m_1428d59b0
 
 // @f4 0x1428d59d0
 namespace f4m_1428d59d0 {

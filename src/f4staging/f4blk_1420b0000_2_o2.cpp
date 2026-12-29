@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_1420b0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_Multiname.h"
+#include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_GFx_AS3_WeakProxy.h"
+#include "Scaleform_WeakPtrProxy.h"
 
 
 // @f4 0x1420b2bb0
@@ -288,21 +292,9 @@ bool InteractiveObject::IsAdvanceDisabled() const
 }   // namespace f4m_1420b2cd0
 
 // @f4 0x1420b2ce0
-namespace f4m_1420b2ce0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class GASRefCountBase;
-
-class WeakProxy
-{
-public:
-    bool IsAlive() const;
-
-    char pad00[0x8];
-    GASRefCountBase* pObject;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1420b2ce0
 bool WeakProxy::IsAlive() const
 {
@@ -311,29 +303,15 @@ bool WeakProxy::IsAlive() const
 }
 }
 }
-}   // namespace f4m_1420b2ce0
 
 // @f4 0x1420b2cf0
-namespace f4m_1420b2cf0 {
 namespace Scaleform {
-class RefCountWeakSupportImpl;
-
-class WeakPtrProxy
-{
-public:
-    bool IsAlive() const;
-
-    char pad00[0x8];
-    RefCountWeakSupportImpl* pObject;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1420b2cf0
 bool WeakPtrProxy::IsAlive() const
 {
     return (pObject != NULL);
 }
 }
-}   // namespace f4m_1420b2cf0
 
 // @f4 0x1420b2d00
 namespace f4m_1420b2d00 {
@@ -385,19 +363,10 @@ bool Multiname::IsAnyNamespace() const
 }   // namespace f4m_1420b2d00
 
 // @f4 0x1420b2d20
-namespace f4m_1420b2d20 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-class Multiname
-{
-public:
-    bool IsAnyNamespace() const;
-
-    long Ind;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b2d20
 bool Multiname::IsAnyNamespace() const
 {
@@ -407,7 +376,6 @@ bool Multiname::IsAnyNamespace() const
 }
 }
 }
-}   // namespace f4m_1420b2d20
 
 // @f4 0x1420b2e50
 namespace f4m_1420b2e50 {
@@ -503,18 +471,9 @@ bool Traits::IsArrayLike() const {
 }   // namespace f4m_1420b2e90
 
 // @f4 0x1420b2ea0
-namespace f4m_1420b2ea0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    bool IsArtificialClass() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420b2ea0
 bool Value::IsArtificialClass() const
 {
@@ -523,7 +482,6 @@ bool Value::IsArtificialClass() const
 }
 }
 }
-}   // namespace f4m_1420b2ea0
 
 // @f4 0x1420b2eb0
 namespace f4m_1420b2eb0 {

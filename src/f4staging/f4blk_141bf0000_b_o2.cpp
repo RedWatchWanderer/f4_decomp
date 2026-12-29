@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiIntersector.h"
 
 // @f4 0x141bfb430
 namespace f4m_141bfb430 {
@@ -196,23 +197,11 @@ NiIntersector::IntersectionType NiIntersector::GetIntersectionType() const
 }   // namespace f4m_141bfbf10
 
 // @f4 0x141bfbf20
-namespace f4m_141bfbf20 {
-class NiIntersector
-{
-public:
-    virtual ~NiIntersector();
-    float GetContactTime() const;
-
-    char pad08[0x18];
-    float m_fContactTime;   // 0x20
-};
-
 // src: PC_PDB_2019 0x141bfbf20
 float NiIntersector::GetContactTime() const
 {
     return m_fContactTime;
 }
-}   // namespace f4m_141bfbf20
 
 // @f4 0x141bfbf30
 namespace f4m_141bfbf30 {

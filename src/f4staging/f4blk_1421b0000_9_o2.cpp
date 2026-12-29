@@ -3,25 +3,15 @@
 #include "f4_common.h"
 #include <new>
 #include <stddef.h>
+#include "Scaleform_Formatter.h"
 
 // @f4 0x1421b91a0
-namespace f4m_1421b91a0 {
 namespace Scaleform {
-class StringDataPtr;
-
-class Formatter
-{
-public:
-    virtual ~Formatter();
-    virtual void Parse(const StringDataPtr&);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1421b91a0
 void Formatter::Parse(const StringDataPtr&)
 {
 }
 }
-}   // namespace f4m_1421b91a0
 
 // @f4 0x1421b9580
 namespace f4m_1421b9580 {

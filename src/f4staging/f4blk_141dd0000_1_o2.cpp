@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "hclWorldListener.h"
 
 // @f4 0x141dd10c0
 namespace f4m_141dd10c0 {
@@ -518,72 +519,28 @@ void PointerArray::FUN_141dd1910()
 }   // namespace f4m_141dd1910
 
 // @f4 0x141dd1970
-namespace f4m_141dd1970 {
-class hclClothInstance;
-
-class hclWorldListener
-{
-public:
-    virtual ~hclWorldListener();
-    virtual void clothAddedCallback(hclClothInstance* clothInstance);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141dd1970
 void hclWorldListener::clothAddedCallback(hclClothInstance* clothInstance)
 {
 }
-}   // namespace f4m_141dd1970
 
 // @f4 0x141dd1980
-namespace f4m_141dd1980 {
-class hclClothInstance;
-
-class hclWorldListener
-{
-public:
-    virtual ~hclWorldListener();
-    virtual void clothRemovedCallback(hclClothInstance* clothInstance);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141dd1980
 void hclWorldListener::clothRemovedCallback(hclClothInstance* clothInstance)
 {
 }
-}   // namespace f4m_141dd1980
 
 // @f4 0x141dd1990
-namespace f4m_141dd1990 {
-class hclCollidable;
-
-class hclWorldListener
-{
-public:
-    virtual ~hclWorldListener();
-    virtual void collidableAddedCallback(const hclCollidable* collidable);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141dd1990
 void hclWorldListener::collidableAddedCallback(const hclCollidable* collidable)
 {
 }
-}   // namespace f4m_141dd1990
 
 // @f4 0x141dd19a0
-namespace f4m_141dd19a0 {
-class hclCollidable;
-
-class hclWorldListener
-{
-public:
-    virtual ~hclWorldListener();
-    virtual void collidableRemovedCallback(const hclCollidable* collidable);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141dd19a0
 void hclWorldListener::collidableRemovedCallback(const hclCollidable* collidable)
 {
 }
-}   // namespace f4m_141dd19a0
 
 // @f4 0x141dd19b0
 namespace f4m_141dd19b0 {
@@ -807,38 +764,16 @@ void UnkClass_141dd1b10::FUN_141dd1b10(uint64_t value, uint32_t flags) {
 }   // namespace f4m_141dd1b10
 
 // @f4 0x141dd1b20
-namespace f4m_141dd1b20 {
-class hclWorld;
-
-class hclWorldListener
-{
-public:
-    virtual ~hclWorldListener();
-    virtual void postSimulationCallback(hclWorld* world, float timestep);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141dd1b20
 void hclWorldListener::postSimulationCallback(hclWorld* world, float timestep)
 {
 }
-}   // namespace f4m_141dd1b20
 
 // @f4 0x141dd1b30
-namespace f4m_141dd1b30 {
-class hclWorld;
-
-class hclWorldListener
-{
-public:
-    virtual ~hclWorldListener();
-    virtual void preSimulationCallback(hclWorld* world, float timeStep);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141dd1b30
 void hclWorldListener::preSimulationCallback(hclWorld* world, float timeStep)
 {
 }
-}   // namespace f4m_141dd1b30
 
 // @f4 0x141dd1b40
 namespace f4m_141dd1b40 {

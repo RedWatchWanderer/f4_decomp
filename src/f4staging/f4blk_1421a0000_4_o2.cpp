@@ -4,6 +4,7 @@
 #include <math.h>
 #include <cmath>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a4340
 namespace f4m_1421a4340 {
@@ -314,19 +315,11 @@ void FUN_1421a4500(uint8_t* self, uint8_t* a1)
 }   // namespace f4m_1421a4500
 
 // @f4 0x1421a4600
-namespace f4m_1421a4600 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3getDate(double& result);
-    void dateGet(double& result);
-};
-
 // src: PC_PDB_2019 0x1421a4600
 void Date::dateGet(double& result)
 {
@@ -337,7 +330,6 @@ void Date::dateGet(double& result)
 }
 }
 }
-}   // namespace f4m_1421a4600
 
 // @f4 0x1421a4610
 namespace f4m_1421a4610 {
@@ -469,19 +461,11 @@ void Date::dateUTCSet(const Value&, double value)
 }   // namespace f4m_1421a46b0
 
 // @f4 0x1421a46c0
-namespace f4m_1421a46c0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3getDay(double& result);
-    void dayGet(double& result);
-};
-
 // src: PC_PDB_2019 0x1421a46c0
 void Date::dayGet(double& result)
 {
@@ -492,22 +476,13 @@ void Date::dayGet(double& result)
 }
 }
 }
-}   // namespace f4m_1421a46c0
 
 // @f4 0x1421a46d0
-namespace f4m_1421a46d0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3getUTCDay(double& result);
-    void dayUTCGet(double& result);
-};
-
 // src: PC_PDB_2019 0x1421a46d0
 void Date::dayUTCGet(double& result)
 {
@@ -518,7 +493,6 @@ void Date::dayUTCGet(double& result)
 }
 }
 }
-}   // namespace f4m_1421a46d0
 
 // @f4 0x1421a46e0
 namespace f4m_1421a46e0 {

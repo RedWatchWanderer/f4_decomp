@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESLoadScreen.h"
 
 // @f4 0x1404df030
 namespace f4m_1404df030 {
@@ -787,19 +788,10 @@ void FUN_1404df830(Object* apThis)
 }   // namespace f4m_1404df830
 
 // @f4 0x1404df870
-namespace f4m_1404df870 {
-class TESLoadScreen
-{
-public:
-    virtual ~TESLoadScreen();
-    virtual void InitializeData();   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1404df870
 void TESLoadScreen::InitializeData()
 {
 }
-}   // namespace f4m_1404df870
 
 // @f4 0x1404df880
 namespace f4m_1404df880 {

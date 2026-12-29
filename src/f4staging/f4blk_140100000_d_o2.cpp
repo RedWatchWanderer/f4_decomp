@@ -5,6 +5,11 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSPerformanceTimer.h"
+#include "BSPortalGraphEntry.h"
+#include "MainMenu.h"
+#include "bhkCharacterController.h"
+#include "bhkWorld.h"
 
 // @f4 0x14010d0b0
 namespace f4m_14010d0b0 {
@@ -218,118 +223,64 @@ bool FUN_14010d530(void* self, unsigned char a1)
 }   // namespace f4m_14010d530
 
 // @f4 0x14010d570
-namespace f4m_14010d570 {
 class bhkWorld;
-
 extern float DAT_143851eec;   // bhkWorld::fMaxPickTime
-
-class bhkWorld
-{
-public:
-    static void SetMaxPickTimeNormal(float afTime);
-};
 
 // src: PC_PDB_2019 0x14010d570
 void bhkWorld::SetMaxPickTimeNormal(float afTime)
 {
     DAT_143851eec = afTime;
 }
-}   // namespace f4m_14010d570
 
 // @f4 0x14010d580
-namespace f4m_14010d580 {
 class bhkWorld;
-
 extern float DAT_143851ef0;   // bhkWorld::fMaxPickTimeVATS
-
-class bhkWorld
-{
-public:
-    static void SetMaxPickTimeVATS(float afTime);
-};
 
 // src: PC_PDB_2019 0x14010d580
 void bhkWorld::SetMaxPickTimeVATS(float afTime)
 {
     DAT_143851ef0 = afTime;
 }
-}   // namespace f4m_14010d580
 
 // @f4 0x14010d590
-namespace f4m_14010d590 {
 class bhkCharacterController;
-
 extern float DAT_146543df0;   // bhkCharacterController::fMinHurtfulMass
-
-class bhkCharacterController
-{
-public:
-    static void SetMinHurtfulMass(float afValue);
-};
 
 // src: PC_PDB_2019 0x14010d590
 void bhkCharacterController::SetMinHurtfulMass(float afValue)
 {
     DAT_146543df0 = afValue;
 }
-}   // namespace f4m_14010d590
 
 // @f4 0x14010d5a0
-namespace f4m_14010d5a0 {
 class bhkCharacterController;
-
 extern float DAT_1438532a8;   // bhkCharacterController::fMoveLimitMass
-
-class bhkCharacterController
-{
-public:
-    static void SetMoveLimitMass(float afValue);
-};
 
 // src: PC_PDB_2019 0x14010d5a0
 void bhkCharacterController::SetMoveLimitMass(float afValue)
 {
     DAT_1438532a8 = afValue;
 }
-}   // namespace f4m_14010d5a0
 
 // @f4 0x14010d5b0
-namespace f4m_14010d5b0 {
 class bhkCharacterController;
-
 extern float DAT_1438532bc;   // bhkCharacterController::fMultipleStepSpeedSquared
-
-class bhkCharacterController
-{
-public:
-    static void SetMultipleStepSpeed(float afValue);
-};
 
 // src: PC_PDB_2019 0x14010d5b0
 void bhkCharacterController::SetMultipleStepSpeed(float afValue)
 {
     DAT_1438532bc = afValue;
 }
-}   // namespace f4m_14010d5b0
 
 // @f4 0x14010d5c0
-namespace f4m_14010d5c0 {
 class MainMenu;
-
 extern bool DAT_145adbfa4;   // MainMenu::bNewGameSelected
-
-class MainMenu
-{
-public:
-    static void SetNewGameSelected(bool abFlag);
-};
 
 // src: PC_PDB_2019 0x14010d5c0
 void MainMenu::SetNewGameSelected(bool abFlag)
 {
     DAT_145adbfa4 = abFlag;
 }
-}   // namespace f4m_14010d5c0
 
 // @f4 0x14010d5d0
 namespace f4m_14010d5d0 {
@@ -610,51 +561,23 @@ void SetQwordBitAt108Mask40000000(uint64_t* fields, bool enabled) {
 }   // namespace f4m_14010d7e0
 
 // @f4 0x14010d800
-namespace f4m_14010d800 {
-class BSPortalGraphEntry
-{
-public:
-    virtual ~BSPortalGraphEntry();
-    void SetWorldID(unsigned int auiWorldID);
-
-    char pad08[0x138];
-    unsigned int uiWorldID;   // 0x140
-};
-
 // src: PC_PDB_2019 0x14010d800
 void BSPortalGraphEntry::SetWorldID(unsigned int auiWorldID)
 {
     uiWorldID = auiWorldID;
 }
-}   // namespace f4m_14010d800
 
 // @f4 0x14010d810
-namespace f4m_14010d810 {
-class BSPerformanceTimer
-{
-public:
-    void Start();
-};
-
 // src: PC_PDB_2019 0x14010d810
 void BSPerformanceTimer::Start()
 {
 }
-}   // namespace f4m_14010d810
 
 // @f4 0x14010d820
-namespace f4m_14010d820 {
-class BSPerformanceTimer
-{
-public:
-    void Stop();
-};
-
 // src: PC_PDB_2019 0x14010d820
 void BSPerformanceTimer::Stop()
 {
 }
-}   // namespace f4m_14010d820
 
 // @f4 0x14010d830
 namespace f4m_14010d830 {

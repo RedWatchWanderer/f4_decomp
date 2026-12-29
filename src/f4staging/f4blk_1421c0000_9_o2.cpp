@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421c0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_net_Socket.h"
 
 
 // @f4 0x1421c9540
@@ -203,18 +204,11 @@ void URLRequest::authenticateSet(const Value&, bool)
 }   // namespace f4m_1421c95c0
 
 // @f4 0x1421c95f0
-namespace f4m_1421c95f0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void bytesAvailableGet(unsigned long& result);
-};
-
 // src: PC_PDB_2019 0x1421c95f0
 void Socket::bytesAvailableGet(unsigned long& result)
 {
@@ -224,21 +218,13 @@ void Socket::bytesAvailableGet(unsigned long& result)
 }
 }
 }
-}   // namespace f4m_1421c95f0
 
 // @f4 0x1421c9600
-namespace f4m_1421c9600 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void bytesPendingGet(unsigned long& result);
-};
-
 // src: PC_PDB_2019 0x1421c9600
 void Socket::bytesPendingGet(unsigned long& result)
 {
@@ -248,7 +234,6 @@ void Socket::bytesPendingGet(unsigned long& result)
 }
 }
 }
-}   // namespace f4m_1421c9600
 
 // @f4 0x1421c9610
 namespace f4m_1421c9610 {
@@ -851,26 +836,11 @@ void SharedObject::close(const Value&)
 }   // namespace f4m_1421c97c0
 
 // @f4 0x1421c97f0
-namespace f4m_1421c97f0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void close(const Scaleform::GFx::AS3::Value& result);
-};
-
 // src: PC_PDB_2019 0x1421c97f0
 void Socket::close(const Scaleform::GFx::AS3::Value& result)
 {
@@ -880,7 +850,6 @@ void Socket::close(const Scaleform::GFx::AS3::Value& result)
 }
 }
 }
-}   // namespace f4m_1421c97f0
 
 // @f4 0x1421c9800
 namespace f4m_1421c9800 {
@@ -1066,32 +1035,11 @@ void SharedObject::connect(const Value&, fl_net::NetConnection*, const ASString&
 }   // namespace f4m_1421c9860
 
 // @f4 0x1421c98a0
-namespace f4m_1421c98a0 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void connect(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& host, long port);
-};
-
 // src: PC_PDB_2019 0x1421c98a0
 void Socket::connect(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& host, long port)
 {
@@ -1101,7 +1049,6 @@ void Socket::connect(const Scaleform::GFx::AS3::Value& result, const Scaleform::
 }
 }
 }
-}   // namespace f4m_1421c98a0
 
 // @f4 0x1421c98b0
 namespace f4m_1421c98b0 {
@@ -1162,18 +1109,11 @@ void NetConnection::connectedGet(bool&)
 }   // namespace f4m_1421c98b0
 
 // @f4 0x1421c98e0
-namespace f4m_1421c98e0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_net {
-class Socket
-{
-public:
-    void connectedGet(bool& result);
-};
-
 // src: PC_PDB_2019 0x1421c98e0
 void Socket::connectedGet(bool& result)
 {
@@ -1183,7 +1123,6 @@ void Socket::connectedGet(bool& result)
 }
 }
 }
-}   // namespace f4m_1421c98e0
 
 // @f4 0x1421c98f0
 namespace f4m_1421c98f0 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141df0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkpWheelFrictionConstraintData.h"
 
 
 // @f4 0x141df3000
@@ -359,23 +360,13 @@ const hkClass& hkpWheelFrictionConstraintData::Atoms::staticClass()
 }   // namespace f4m_141df3360
 
 // @f4 0x141df3370
-namespace f4m_141df3370 {
-class hkClass;
-
 extern const hkClass DAT_14656fc60;   // hkpWheelFrictionConstraintDataClass
-
-class hkpWheelFrictionConstraintData
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141df3370
 const hkClass& hkpWheelFrictionConstraintData::staticClass()
 {
     return DAT_14656fc60;
 }
-}   // namespace f4m_141df3370
 
 // @f4 0x141df3380
 namespace f4m_141df3380 {

@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include "TESObjectREFR.h"
+#include "DialogueItem.h"
 
 // @f4 0x140ca0070
 namespace f4m_140ca0070 {
@@ -912,18 +913,10 @@ bool FUN_140ca0e20(PredicateState* self)
 }   // namespace f4m_140ca0e20
 
 // @f4 0x140ca0e50
-namespace f4m_140ca0e50 {
-class DialogueItem
-{
-public:
-    void LogDialogueItem();
-};
-
 // src: PC_PDB_2019 0x140ca0e50
 void DialogueItem::LogDialogueItem()
 {
 }
-}   // namespace f4m_140ca0e50
 
 // @f4 0x140ca0e60
 namespace f4m_140ca0e60 {

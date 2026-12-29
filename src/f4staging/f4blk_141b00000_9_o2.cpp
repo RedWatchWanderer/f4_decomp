@@ -5,6 +5,8 @@
 #include <cstring>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSCompanionThread.h"
+#include "BSThread.h"
 
 // @f4 0x141b09b80
 namespace f4m_141b09b80 {
@@ -107,30 +109,12 @@ void* FUN_141b09c80(void* thread, void* function, void* context, const char* nam
 }   // namespace f4m_141b09c80
 
 // @f4 0x141b09ca0
-namespace f4m_141b09ca0 {
-class BSThread
-{
-public:
-    virtual ~BSThread();
-    void Close();
-
-    char pad08[0x38];
-    unsigned int m_ThreadID;   // 0x40
-};
-
-class BSCompanionThread : public BSThread
-{
-public:
-    void Close();
-};
-
 // src: PC_PDB_2019 0x141b09ca0
 void BSCompanionThread::Close()
 {
     BSThread::Close();
     memset(&m_ThreadID, 0, 8);
 }
-}   // namespace f4m_141b09ca0
 
 // @f4 0x141b09cd0
 namespace f4m_141b09cd0 {

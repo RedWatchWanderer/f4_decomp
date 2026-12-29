@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "TESAudio_VoiceCategoryMgmt_DuckingModeManager.h"
 
 // @f4 0x140c9f040
 namespace f4m_140c9f040 {
@@ -615,18 +616,8 @@ void FUN_140c9fbd0()
 }   // namespace f4m_140c9fbd0
 
 // @f4 0x140c9fbe0
-namespace f4m_140c9fbe0 {
 namespace TESAudio {
 namespace VoiceCategoryMgmt {
-class DuckingModeManager
-{
-public:
-    void SetCooldownMS(unsigned int aMillisecs);
-
-    char pad00[0x8];
-    unsigned int CooldownMS;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140c9fbe0
 void DuckingModeManager::SetCooldownMS(unsigned int aMillisecs)
 {
@@ -634,7 +625,6 @@ void DuckingModeManager::SetCooldownMS(unsigned int aMillisecs)
 }
 }
 }
-}   // namespace f4m_140c9fbe0
 
 // @f4 0x140c9fbf0
 namespace f4m_140c9fbf0 {

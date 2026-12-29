@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_Instances_fl_events_TouchEvent.h"
 
 // @f4 0x1422273d0
 namespace f4m_1422273d0 {
@@ -454,26 +455,11 @@ void TouchEvent::isRelatedObjectInaccessibleGet(bool& result)
 }   // namespace f4m_142227f00
 
 // @f4 0x142227f10
-namespace f4m_142227f10 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_events {
-class TouchEvent
-{
-public:
-    void isRelatedObjectInaccessibleSet(const Scaleform::GFx::AS3::Value& result, bool value);
-};
-
 // src: PC_PDB_2019 0x142227f10
 void TouchEvent::isRelatedObjectInaccessibleSet(const Scaleform::GFx::AS3::Value& result, bool value)
 {
@@ -483,7 +469,6 @@ void TouchEvent::isRelatedObjectInaccessibleSet(const Scaleform::GFx::AS3::Value
 }
 }
 }
-}   // namespace f4m_142227f10
 
 // @f4 0x142227f20
 namespace f4m_142227f20 {

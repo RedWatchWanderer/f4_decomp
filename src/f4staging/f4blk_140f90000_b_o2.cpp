@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSRagdollContactListenerModifierInterface.h"
 
 // @f4 0x140f9b060
 namespace f4m_140f9b060 {
@@ -881,18 +882,10 @@ void BSRagdollContactListenerModifierInterface::KillSDM()
 }   // namespace f4m_140f9bd00
 
 // @f4 0x140f9bdb0
-namespace f4m_140f9bdb0 {
-class BSRagdollContactListenerModifierInterface
-{
-public:
-    void ProcessQueue();
-};
-
 // src: PC_PDB_2019 0x140f9bdb0
 void BSRagdollContactListenerModifierInterface::ProcessQueue()
 {
 }
-}   // namespace f4m_140f9bdb0
 
 // @f4 0x140f9bdc0
 namespace f4m_140f9bdc0 {

@@ -5,6 +5,10 @@
 #include "MemoryManager.h"
 #include <type_traits>
 #include <stdint.h>
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
+#include "CombatBehaviorParallel.h"
+#include "CombatBehaviorSpawnParallel.h"
 
 // @f4 0x1410c4040
 namespace f4m_1410c4040 {
@@ -630,40 +634,12 @@ extern "C" void FUN_1410c4960(Cls_1410c4960* self, Buf_1410c4960* buf)
 }   // namespace f4m_1410c4960
 
 // @f4 0x1410c49c0
-namespace f4m_1410c49c0 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
-
-class CombatBehaviorParallel
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    char pad00[0x20];
-};
-
-class CombatBehaviorSpawnParallel : public CombatBehaviorParallel
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    unsigned int uiCount;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1410c49c0
 void CombatBehaviorSpawnParallel::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatBehaviorParallel::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&uiCount, 4, 4);
 }
-}   // namespace f4m_1410c49c0
 
 // @f4 0x1410c4a00
 namespace f4m_1410c4a00 {

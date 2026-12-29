@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "Scaleform_Render_SortKeyInterface.h"
 
 // @f4 0x14239a020
 namespace f4m_14239a020 {
@@ -54,22 +55,14 @@ void FUN_14239a050_Owner::FUN_14239a050(FUN_14239a050_Object* object)
 }   // namespace f4m_14239a050
 
 // @f4 0x14239a070
-namespace f4m_14239a070 {
 namespace Scaleform {
 namespace Render {
-struct SortKeyInterface
-{
-    virtual ~SortKeyInterface();
-    virtual void AddRef(void*);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14239a070
 void SortKeyInterface::AddRef(void*)
 {
 }
 }
 }
-}   // namespace f4m_14239a070
 
 // @f4 0x14239a080
 namespace f4m_14239a080 {
@@ -1543,25 +1536,14 @@ void FUN_14239a860(void* unused1, void* unused2, OwnerHolder* holder, Context* c
 }   // namespace f4m_14239a860
 
 // @f4 0x14239a8b0
-namespace f4m_14239a8b0 {
 namespace Scaleform {
 namespace Render {
-class BundleEntry;
-class Renderer2DImpl;
-
-struct SortKeyInterface
-{
-    virtual ~SortKeyInterface();
-    virtual void DrawBundleEntry(void*, BundleEntry*, Renderer2DImpl*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14239a8b0
 void SortKeyInterface::DrawBundleEntry(void*, BundleEntry*, Renderer2DImpl*)
 {
 }
 }
 }
-}   // namespace f4m_14239a8b0
 
 // @f4 0x14239a8c0
 namespace f4m_14239a8c0 {

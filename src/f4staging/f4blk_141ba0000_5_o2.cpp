@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSGraphics_Renderer.h"
+#include "NiTexture.h"
 
 // @f4 0x141ba5050
 namespace f4m_141ba5050 {
@@ -221,51 +223,18 @@ Texture_141ba5220* FUN_141ba5220(void* source, uint8_t flag)
 }   // namespace f4m_141ba5220
 
 // @f4 0x141ba5300
-namespace f4m_141ba5300 {
-namespace BSTextureArray {
-class Texture;
-}
-
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-    virtual BSTextureArray::Texture* IsBSTextureArray();   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141ba5300
 BSTextureArray::Texture* NiTexture::IsBSTextureArray()
 {
     return NULL;
 }
-}   // namespace f4m_141ba5300
 
 // @f4 0x141ba5310
-namespace f4m_141ba5310 {
 namespace BSGraphics {
 class Renderer;
-class Texture;
 }
 
 extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
-
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-    unsigned int GetMemorySize() const;
-
-    char pad08[0x30];
-    BSGraphics::Texture* pRendererTexture;   // 0x38
-};
-
-namespace BSGraphics {
-class Renderer
-{
-public:
-    unsigned int GetTextureDataSize(const Texture* apTexture);
-};
-}
 
 // src: PC_PDB_2019 0x141ba5310
 unsigned int NiTexture::GetMemorySize() const
@@ -276,34 +245,13 @@ unsigned int NiTexture::GetMemorySize() const
     }
     return 0;
 }
-}   // namespace f4m_141ba5310
 
 // @f4 0x141ba5330
-namespace f4m_141ba5330 {
 namespace BSGraphics {
 class Renderer;
-class Texture;
 }
 
 extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
-
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-    unsigned int GetTotalSize() const;
-
-    char pad08[0x30];
-    BSGraphics::Texture* pRendererTexture;   // 0x38
-};
-
-namespace BSGraphics {
-class Renderer
-{
-public:
-    unsigned int GetTextureTotalSize(const Texture* apTexture);
-};
-}
 
 // src: PC_PDB_2019 0x141ba5330
 unsigned int NiTexture::GetTotalSize() const
@@ -314,7 +262,6 @@ unsigned int NiTexture::GetTotalSize() const
     }
     return 0;
 }
-}   // namespace f4m_141ba5330
 
 // @f4 0x141ba5350
 namespace f4m_141ba5350 {

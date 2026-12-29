@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiPSysModifier.h"
+#include "NiPSysRotationModifier.h"
+#include "NiPSysSpawnModifier.h"
 
 // @f4 0x141c780d0
 namespace f4m_141c780d0 {
@@ -146,54 +149,18 @@ void NiPSysRotationModifier::LoadBinary(NiStream* stream)
 }   // namespace f4m_141c78130
 
 // @f4 0x141c78250
-namespace f4m_141c78250 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysRotationModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c78250
 void NiPSysRotationModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c78250
 
 // @f4 0x141c78260
-namespace f4m_141c78260 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysRotationModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c78260
 bool NiPSysRotationModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c78260
 
 // @f4 0x141c78270
 namespace f4m_141c78270 {
@@ -512,15 +479,6 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }   // namespace f4m_141c78bd0
 
 // @f4 0x141c78c30
-namespace f4m_141c78c30 {
-class NiObject;
-
-class NiPSysRotationModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysRotationModifier {
 // src: PC_PDB_2019 0x141c78c30
 NiObject* Create()
@@ -528,7 +486,6 @@ NiObject* Create()
     return NiPSysRotationModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c78c30
 
 // @f4 0x141c78c50
 namespace f4m_141c78c50 {
@@ -688,54 +645,18 @@ void FUN_141c78e50(NiPSysSpawnModifier* self, NiStream* stream)
 }   // namespace f4m_141c78e50
 
 // @f4 0x141c78f70
-namespace f4m_141c78f70 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysSpawnModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c78f70
 void NiPSysSpawnModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c78f70
 
 // @f4 0x141c78f80
-namespace f4m_141c78f80 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysSpawnModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c78f80
 bool NiPSysSpawnModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c78f80
 
 // @f4 0x141c78f90
 namespace f4m_141c78f90 {

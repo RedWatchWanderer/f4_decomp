@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141b14580
 namespace f4m_141b14580 {
@@ -78,21 +79,10 @@ extern "C" void FUN_141b14580(Cls_141b14580* self, void* ptr)
 }   // namespace f4m_141b14580
 
 // @f4 0x141b146d0
-namespace f4m_141b146d0 {
-struct MemoryStats;
-
-class ScrapHeap
-{
-public:
-    virtual ~ScrapHeap();
-    virtual void GetMemoryStats(MemoryStats*);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141b146d0
 void ScrapHeap::GetMemoryStats(MemoryStats*)
 {
 }
-}   // namespace f4m_141b146d0
 
 // @f4 0x141b146e0
 namespace f4m_141b146e0 {
@@ -123,23 +113,11 @@ extern "C" bool FUN_141b14700(TargetStruct* self, uint64_t value)
 }   // namespace f4m_141b14700
 
 // @f4 0x141b14720
-namespace f4m_141b14720 {
-class ScrapHeap
-{
-public:
-    virtual ~ScrapHeap();
-    void SetKeepPages();
-
-    char pad08[0x70];
-    unsigned int KeepPagesRequest;   // 0x78
-};
-
 // src: PC_PDB_2019 0x141b14720
 void ScrapHeap::SetKeepPages()
 {
     ++KeepPagesRequest;
 }
-}   // namespace f4m_141b14720
 
 // @f4 0x141b14730
 namespace f4m_141b14730 {
@@ -235,33 +213,17 @@ void Pool_141b14740::FUN_141b14740()
 }   // namespace f4m_141b14740
 
 // @f4 0x141b14810
-namespace f4m_141b14810 {
-class ScrapHeap
-{
-public:
-    static void SetMaxMemory(unsigned int auiMaxMemory);
-};
-
 // src: PC_PDB_2019 0x141b14810
 void ScrapHeap::SetMaxMemory(unsigned int auiMaxMemory)
 {
 }
-}   // namespace f4m_141b14810
 
 // @f4 0x141b14820
-namespace f4m_141b14820 {
-class ScrapHeap
-{
-private:
-    static unsigned int GetSmallBlockIndex(unsigned __int64 aSize);
-};
-
 // src: PC_PDB_2019 0x141b14820
 unsigned int ScrapHeap::GetSmallBlockIndex(unsigned __int64 aSize)
 {
     return ((aSize + 7) >> 3) - 1;
 }
-}   // namespace f4m_141b14820
 
 // @f4 0x141b14840
 namespace f4m_141b14840 {

@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <float.h>
 #include "BSTArray.h"
+#include "BSShaderProperty.h"
+#include "BSShaderPropertyLightData.h"
+#include "ImageSpaceEffectRefraction.h"
+#include "NiAlphaAccumulator.h"
 
 // @f4 0x14282f020
 namespace f4m_14282f020 {
@@ -782,23 +786,11 @@ const NiRTTI* BSShaderAccumulator::GetRTTI() const
 }   // namespace f4m_14282f9e0
 
 // @f4 0x14282f9f0
-namespace f4m_14282f9f0 {
-class NiAlphaAccumulator
-{
-public:
-    virtual ~NiAlphaAccumulator();
-    bool GetSortByClosestPoint() const;
-
-    char pad08[0x49];
-    bool m_bSortByClosestPoint;   // 0x51
-};
-
 // src: PC_PDB_2019 0x14282f9f0
 bool NiAlphaAccumulator::GetSortByClosestPoint() const
 {
     return m_bSortByClosestPoint;
 }
-}   // namespace f4m_14282f9f0
 
 // @f4 0x14282fa00
 namespace f4m_14282fa00 {
@@ -1017,60 +1009,28 @@ void FUN_14282fab0(Object_14282fab0* object, int32_t index, bool flag)
 }   // namespace f4m_14282fab0
 
 // @f4 0x14282fad0
-namespace f4m_14282fad0 {
 class ImageSpaceEffectRefraction;
-
 extern bool DAT_146733409;   // ImageSpaceEffectRefraction::bActive
-
-class ImageSpaceEffectRefraction
-{
-public:
-    static void SetActive();
-};
 
 // src: PC_PDB_2019 0x14282fad0
 void ImageSpaceEffectRefraction::SetActive()
 {
     DAT_146733409 = true;
 }
-}   // namespace f4m_14282fad0
 
 // @f4 0x14282fae0
-namespace f4m_14282fae0 {
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    void SetLastAccumTime(unsigned int auiTime);
-
-    char pad08[0x58];
-    unsigned int uiLastAccumTime;   // 0x60
-};
-
 // src: PC_PDB_2019 0x14282fae0
 void BSShaderProperty::SetLastAccumTime(unsigned int auiTime)
 {
     uiLastAccumTime = auiTime;
 }
-}   // namespace f4m_14282fae0
 
 // @f4 0x14282faf0
-namespace f4m_14282faf0 {
-class BSShaderPropertyLightData
-{
-public:
-    void SetLightListChanged(unsigned int auiChanged);
-
-    char pad00[0x8];
-    unsigned int uiLightListChanged;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14282faf0
 void BSShaderPropertyLightData::SetLightListChanged(unsigned int auiChanged)
 {
     uiLightListChanged = auiChanged;
 }
-}   // namespace f4m_14282faf0
 
 // @f4 0x14282fb00
 namespace f4m_14282fb00 {

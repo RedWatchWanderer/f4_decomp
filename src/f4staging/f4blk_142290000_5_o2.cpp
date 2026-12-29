@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_TextFieldDef.h"
 
 // @f4 0x142295050
 namespace f4m_142295050 {
@@ -639,18 +640,8 @@ bool TextField::IsHandCursor() const
 }   // namespace f4m_1422956d0
 
 // @f4 0x1422956e0
-namespace f4m_1422956e0 {
 namespace Scaleform {
 namespace GFx {
-struct TextFieldDef
-{
-    virtual ~TextFieldDef();
-    bool IsHtml() const;
-
-    char pad08[0x78];
-    unsigned short Flags;   // 0x80
-};
-
 // src: PC_PDB_2019 0x1422956e0
 bool TextFieldDef::IsHtml() const
 {
@@ -658,7 +649,6 @@ bool TextFieldDef::IsHtml() const
 }
 }
 }
-}   // namespace f4m_1422956e0
 
 // @f4 0x1422956f0
 namespace f4m_1422956f0 {
@@ -817,18 +807,8 @@ uint8_t FUN_142295760(int64_t argument1)
 }   // namespace f4m_142295760
 
 // @f4 0x142295780
-namespace f4m_142295780 {
 namespace Scaleform {
 namespace GFx {
-struct TextFieldDef
-{
-    virtual ~TextFieldDef();
-    bool IsMultiline() const;
-
-    char pad08[0x78];
-    unsigned short Flags;   // 0x80
-};
-
 // src: PC_PDB_2019 0x142295780
 bool TextFieldDef::IsMultiline() const
 {
@@ -836,7 +816,6 @@ bool TextFieldDef::IsMultiline() const
 }
 }
 }
-}   // namespace f4m_142295780
 
 // @f4 0x142295790
 namespace f4m_142295790 {
@@ -999,18 +978,8 @@ bool TextField::IsPassword() const
 }   // namespace f4m_142295810
 
 // @f4 0x142295820
-namespace f4m_142295820 {
 namespace Scaleform {
 namespace GFx {
-struct TextFieldDef
-{
-    virtual ~TextFieldDef();
-    bool IsPassword() const;
-
-    char pad08[0x78];
-    unsigned short Flags;   // 0x80
-};
-
 // src: PC_PDB_2019 0x142295820
 bool TextFieldDef::IsPassword() const
 {
@@ -1018,7 +987,6 @@ bool TextFieldDef::IsPassword() const
 }
 }
 }
-}   // namespace f4m_142295820
 
 // @f4 0x142295830
 namespace f4m_142295830 {
@@ -1091,18 +1059,8 @@ bool TextField::IsReadOnly() const
 }   // namespace f4m_142295830
 
 // @f4 0x142295870
-namespace f4m_142295870 {
 namespace Scaleform {
 namespace GFx {
-struct TextFieldDef
-{
-    virtual ~TextFieldDef();
-    bool IsReadOnly() const;
-
-    char pad08[0x78];
-    unsigned short Flags;   // 0x80
-};
-
 // src: PC_PDB_2019 0x142295870
 bool TextFieldDef::IsReadOnly() const
 {
@@ -1110,7 +1068,6 @@ bool TextFieldDef::IsReadOnly() const
 }
 }
 }
-}   // namespace f4m_142295870
 
 // @f4 0x142295880
 namespace f4m_142295880 {
@@ -1203,18 +1160,8 @@ bool ScaleformGFxTextField::FUN_1422958a0() const
 }   // namespace f4m_1422958a0
 
 // @f4 0x1422958e0
-namespace f4m_1422958e0 {
 namespace Scaleform {
 namespace GFx {
-struct TextFieldDef
-{
-    virtual ~TextFieldDef();
-    bool IsSelectable() const;
-
-    char pad08[0x78];
-    unsigned short Flags;   // 0x80
-};
-
 // src: PC_PDB_2019 0x1422958e0
 bool TextFieldDef::IsSelectable() const
 {
@@ -1222,7 +1169,6 @@ bool TextFieldDef::IsSelectable() const
 }
 }
 }
-}   // namespace f4m_1422958e0
 
 // @f4 0x1422958f0
 namespace f4m_1422958f0 {

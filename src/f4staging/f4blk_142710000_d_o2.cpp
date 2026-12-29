@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSScript_SimpleAllocMemoryPagePolicy.h"
 
 // @f4 0x14271d060
 namespace f4m_14271d060 {
@@ -300,46 +301,22 @@ void FUN_14271d310(void* self)
 }   // namespace f4m_14271d310
 
 // @f4 0x14271d330
-namespace f4m_14271d330 {
 namespace BSScript {
-class SimpleAllocMemoryPagePolicy
-{
-public:
-    virtual ~SimpleAllocMemoryPagePolicy();
-    virtual unsigned int MaximumPageSize() const;   // slot 1 in the game
-
-    char pad08[0x4];
-    const unsigned int uiMaxPageSizeC;   // 0xC
-};
-
 // src: PC_PDB_2019 0x14271d330
 unsigned int SimpleAllocMemoryPagePolicy::MaximumPageSize() const
 {
     return uiMaxPageSizeC;
 }
 }
-}   // namespace f4m_14271d330
 
 // @f4 0x14271d340
-namespace f4m_14271d340 {
 namespace BSScript {
-class SimpleAllocMemoryPagePolicy
-{
-public:
-    virtual ~SimpleAllocMemoryPagePolicy();
-    virtual unsigned int MaximumStackDepth() const;   // slot 2 in the game
-
-    char pad08[0xc];
-    const unsigned int MaxStackDepthC;   // 0x14
-};
-
 // src: PC_PDB_2019 0x14271d340
 unsigned int SimpleAllocMemoryPagePolicy::MaximumStackDepth() const
 {
     return MaxStackDepthC;
 }
 }
-}   // namespace f4m_14271d340
 
 // @f4 0x14271d5a0
 namespace f4m_14271d5a0 {

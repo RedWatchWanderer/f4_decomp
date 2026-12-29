@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BGSProcessContext.h"
 
 // @f4 0x1406c3000
 namespace f4m_1406c3000 {
@@ -765,40 +766,18 @@ void Object_1406c3820::FUN_1406c3820(uint32_t a_index)
 }   // namespace f4m_1406c3820
 
 // @f4 0x1406c3840
-namespace f4m_1406c3840 {
-class BGSProcessContext
-{
-public:
-    bool QIsNodeDone() const;
-
-    char pad00[0x10];
-    bool bNodeDone;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406c3840
 bool BGSProcessContext::QIsNodeDone() const
 {
     return bNodeDone;
 }
-}   // namespace f4m_1406c3840
 
 // @f4 0x1406c3850
-namespace f4m_1406c3850 {
-class BGSProcessContext
-{
-public:
-    bool QNodeSucceeded() const;
-
-    char pad00[0x11];
-    bool bNodeSucceeded;   // 0x11
-};
-
 // src: PC_PDB_2019 0x1406c3850
 bool BGSProcessContext::QNodeSucceeded() const
 {
     return bNodeSucceeded;
 }
-}   // namespace f4m_1406c3850
 
 // @f4 0x1406c3860
 namespace f4m_1406c3860 {

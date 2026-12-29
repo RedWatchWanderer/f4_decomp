@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <emmintrin.h>
+#include "Main.h"
 
 // @f4 0x140d69030
 namespace f4m_140d69030 {
@@ -805,15 +806,8 @@ bool FUN_140d69960_Ref::FUN_140d69960() const
 }   // namespace f4m_140d69960
 
 // @f4 0x140d69990
-namespace f4m_140d69990 {
 extern bool DAT_145ac65bb;   // TextureUpdateStage::bEnabledS
 extern bool DAT_143791d71;   // TextureUpdateStage::bRestrictedS
-
-class Main
-{
-public:
-    static void EnableTextureUpdate();
-};
 
 // src: PC_PDB_2019 0x140d69990
 void Main::EnableTextureUpdate()
@@ -821,7 +815,6 @@ void Main::EnableTextureUpdate()
     DAT_145ac65bb = true;
     DAT_143791d71 = false;
 }
-}   // namespace f4m_140d69990
 
 // @f4 0x140d699b0
 namespace f4m_140d699b0 {

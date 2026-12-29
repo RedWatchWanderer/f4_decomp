@@ -3,64 +3,24 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "AnimationStreamSaveGame.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140f90050
-namespace f4m_140f90050 {
-class hkVector4f;
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
-};
-
-class AnimationStreamSaveGame
-{
-public:
-    virtual ~AnimationStreamSaveGame();
-private:
-    virtual bool WriteImpl(const hkVector4f& arVector);   // slot 4 in the game
-
-public:
-    BGSSaveGameBuffer* apSaveGameBuffer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140f90050
 bool AnimationStreamSaveGame::WriteImpl(const hkVector4f& arVector)
 {
     apSaveGameBuffer->SaveDataEndian(&arVector, 16, 4, 0);
     return true;
 }
-}   // namespace f4m_140f90050
 
 // @f4 0x140f90080
-namespace f4m_140f90080 {
-class hkQuaternionf;
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
-};
-
-class AnimationStreamSaveGame
-{
-public:
-    virtual ~AnimationStreamSaveGame();
-private:
-    virtual bool WriteImpl(const hkQuaternionf& arQuaternion);   // slot 3 in the game
-
-public:
-    BGSSaveGameBuffer* apSaveGameBuffer;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140f90080
 bool AnimationStreamSaveGame::WriteImpl(const hkQuaternionf& arQuaternion)
 {
     apSaveGameBuffer->SaveDataEndian(&arQuaternion, 16u, 4u, 0u);
     return true;
 }
-}   // namespace f4m_140f90080
 
 // @f4 0x140f900b0
 namespace f4m_140f900b0 {
@@ -125,22 +85,11 @@ uint8_t FUN_140f90120(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_140f90120
 
 // @f4 0x140f90170
-namespace f4m_140f90170 {
-class hkQuaternionf;
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
-    void SaveData(const hkQuaternionf* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
-};
-
 // src: PC_PDB_2019 0x140f90170
 void BGSSaveGameBuffer::SaveData(const hkQuaternionf* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
 {
     SaveDataEndian(apData, auiSize, 4, (unsigned int)aiUnusuedMetaDataArg);
 }
-}   // namespace f4m_140f90170
 
 // @f4 0x140f90250
 namespace f4m_140f90250 {

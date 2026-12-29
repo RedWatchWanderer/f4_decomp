@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <string.h>
+#include "MovementParameters.h"
 
 // @f4 0x140023030
 namespace f4m_140023030 {
@@ -288,23 +289,11 @@ uint32_t* FUN_Unknown(uint32_t* out, const void* object)
 }   // namespace f4m_1400233e0
 
 // @f4 0x140023420
-namespace f4m_140023420 {
-class MovementParameters
-{
-public:
-    virtual ~MovementParameters();
-    virtual float GetDeceleration() const;   // slot 3 in the game
-
-    char pad08[0x1c];
-    float fDeceleration;   // 0x24
-};
-
 // src: PC_PDB_2019 0x140023420
 float MovementParameters::GetDeceleration() const
 {
     return fDeceleration;
 }
-}   // namespace f4m_140023420
 
 // @f4 0x140023430
 namespace f4m_140023430 {

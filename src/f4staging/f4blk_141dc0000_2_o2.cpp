@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "bhkCharProxyControllerCinfo.h"
 
 // @f4 0x141dc2020
 namespace f4m_141dc2020 {
@@ -356,23 +357,13 @@ void FUN_141dc28e0(bhkCharProxyControllerCinfo* object, const __m128* value)
 }   // namespace f4m_141dc28e0
 
 // @f4 0x141dc2900
-namespace f4m_141dc2900 {
 extern float DAT_142c48d60;   // 1.0f
-
-class bhkCharProxyControllerCinfo
-{
-public:
-    virtual ~bhkCharProxyControllerCinfo();
-private:
-    virtual float GetStepHeightMultiplier() const;   // slot 6 in the game
-};
 
 // src: PC_PDB_2019 0x141dc2900
 float bhkCharProxyControllerCinfo::GetStepHeightMultiplier() const
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_141dc2900
 
 // @f4 0x141dc2910
 namespace f4m_141dc2910 {

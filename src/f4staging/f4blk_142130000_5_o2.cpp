@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_PlaceObject2Tag.h"
 
 // @f4 0x142135030
 namespace f4m_142135030 {
@@ -1344,25 +1346,14 @@ void FUN_1421357f0(Object_1421357f0* array, void* value, uint32_t third, uint32_
 }   // namespace f4m_1421357f0
 
 // @f4 0x1421358b0
-namespace f4m_1421358b0 {
 namespace Scaleform {
 namespace GFx {
-class TimelineSnapshot;
-
-class ExecuteTag
-{
-public:
-    virtual ~ExecuteTag();
-    virtual void AddToTimelineSnapshot(TimelineSnapshot*, unsigned int);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1421358b0
 void ExecuteTag::AddToTimelineSnapshot(TimelineSnapshot*, unsigned int)
 {
 }
 }
 }
-}   // namespace f4m_1421358b0
 
 // @f4 0x142135990
 namespace f4m_142135990 {
@@ -1631,41 +1622,18 @@ void ConstructorMov<Render::TextureGlyph>::DestructArray(Render::TextureGlyph* p
 }   // namespace f4m_142135c30
 
 // @f4 0x142135ca0
-namespace f4m_142135ca0 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjContainer;
-
-class ExecuteTag
-{
-public:
-    virtual ~ExecuteTag();
-    virtual void Execute(DisplayObjContainer* m);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142135ca0
 void ExecuteTag::Execute(DisplayObjContainer* m)
 {
 }
 }
 }
-}   // namespace f4m_142135ca0
 
 // @f4 0x142135cb0
-namespace f4m_142135cb0 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjContainer;
-
-class PlaceObject2Tag
-{
-public:
-    virtual ~PlaceObject2Tag();
-    virtual void Execute(DisplayObjContainer* m);   // slot 1 in the game
-protected:
-    void ExecuteBase(DisplayObjContainer* m, unsigned char version);
-};
-
 // src: PC_PDB_2019 0x142135cb0
 void PlaceObject2Tag::Execute(DisplayObjContainer* m)
 {
@@ -1673,7 +1641,6 @@ void PlaceObject2Tag::Execute(DisplayObjContainer* m)
 }
 }
 }
-}   // namespace f4m_142135cb0
 
 // @f4 0x142135cc0
 namespace f4m_142135cc0 {

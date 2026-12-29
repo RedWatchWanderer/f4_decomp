@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "BSPathingSearchRayCast.h"
+#include "BSPrecisionTimer.h"
+#include "WaterPathRayValidator.h"
 
 // @f4 0x142557080
 namespace f4m_142557080 {
@@ -668,26 +671,6 @@ void FUN_1425577a0(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_1425577a0
 
 // @f4 0x1425577b0
-namespace f4m_1425577b0 {
-class BSPrecisionTimer
-{
-public:
-    static __int64 GetTimer();
-
-    __int64 iStartTime;   // 0x0
-    __int64 iTargetTime;   // 0x8
-};
-
-class BSPathingSearchRayCast
-{
-public:
-    virtual ~BSPathingSearchRayCast();
-    bool CheckUpdateTime() const;
-
-    char pad08[0xa0];
-    BSPrecisionTimer UpdateTimer;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x1425577b0
 bool BSPathingSearchRayCast::CheckUpdateTime() const
 {
@@ -697,7 +680,6 @@ bool BSPathingSearchRayCast::CheckUpdateTime() const
     }
     return false;
 }
-}   // namespace f4m_1425577b0
 
 // @f4 0x1425577f0
 namespace f4m_1425577f0 {
@@ -984,39 +966,18 @@ DispatchObject142557c10* FUN_142557c10(DispatchObject142557c10* self)
 }   // namespace f4m_142557c10
 
 // @f4 0x142557c30
-namespace f4m_142557c30 {
-struct BSPathSmootherPOV;
-
-struct WaterPathRayValidator
-{
-    virtual ~WaterPathRayValidator();
-    virtual bool ValidateZDelta(const BSPathSmootherPOV&, const BSPathSmootherPOV&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142557c30
 bool WaterPathRayValidator::ValidateZDelta(const BSPathSmootherPOV&, const BSPathSmootherPOV&)
 {
     return true;
 }
-}   // namespace f4m_142557c30
 
 // @f4 0x142557c40
-namespace f4m_142557c40 {
-struct BSFastNavmeshEdgeLocation;
-struct BSPathSmootherPOV;
-
-struct WaterPathRayValidator
-{
-    virtual ~WaterPathRayValidator();
-    virtual bool ValidateCastResult(const BSPathSmootherPOV&, const BSFastNavmeshEdgeLocation&);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142557c40
 bool WaterPathRayValidator::ValidateCastResult(const BSPathSmootherPOV&, const BSFastNavmeshEdgeLocation&)
 {
     return true;
 }
-}   // namespace f4m_142557c40
 
 // @f4 0x142557c50
 namespace f4m_142557c50 {

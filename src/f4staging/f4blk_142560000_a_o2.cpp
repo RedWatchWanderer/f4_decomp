@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "MovementErrorTracker.h"
 
 // @f4 0x14256a1e0
 namespace f4m_14256a1e0 {
@@ -485,19 +486,6 @@ void FUN_14256abb0(int64_t *a1,int64_t *a2)
 }   // namespace f4m_14256abb0
 
 // @f4 0x14256ae30
-namespace f4m_14256ae30 {
-class MovementErrorTracker
-{
-private:
-    void IncrementCurrentIndex();
-
-public:
-    char pad00[0x30];
-    unsigned short ErrorBufferSize;   // 0x30
-    unsigned short ErrorFrameCurrentIndex;   // 0x32
-    bool Buffering;   // 0x34
-};
-
 // src: PC_PDB_2019 0x14256ae30
 void MovementErrorTracker::IncrementCurrentIndex()
 {
@@ -508,7 +496,6 @@ void MovementErrorTracker::IncrementCurrentIndex()
         counter = 0;
     }
 }
-}   // namespace f4m_14256ae30
 
 // @f4 0x14256ae50
 namespace f4m_14256ae50 {

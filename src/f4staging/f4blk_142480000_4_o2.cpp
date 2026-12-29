@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "MoviePlayer.h"
 
 // @f4 0x1424840d0
 namespace f4m_1424840d0 {
@@ -190,23 +191,11 @@ void FUN_142484260(BinkMovieOwner* self)
 }   // namespace f4m_142484260
 
 // @f4 0x142484530
-namespace f4m_142484530 {
-class MoviePlayer
-{
-public:
-    virtual ~MoviePlayer();
-    void StopSequence();
-
-    char pad08[0x39];
-    bool bStopSequence;   // 0x41
-};
-
 // src: PC_PDB_2019 0x142484530
 void MoviePlayer::StopSequence()
 {
     bStopSequence = true;
 }
-}   // namespace f4m_142484530
 
 // @f4 0x142484540
 namespace f4m_142484540 {

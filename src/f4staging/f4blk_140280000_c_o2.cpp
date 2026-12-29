@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "TESDataHandler.h"
+#include "TESRegion.h"
+#include "TESRegionData.h"
+#include "TESRegionDataGrass.h"
 
 // @f4 0x14028c020
 namespace f4m_14028c020 {
@@ -166,45 +170,18 @@ void FUN_14028c1b0(Object* apArg1)
 }   // namespace f4m_14028c1b0
 
 // @f4 0x14028c1c0
-namespace f4m_14028c1c0 {
-class TESRegionDataList;
-
-class TESRegion
-{
-public:
-    virtual ~TESRegion();
-    TESRegionDataList* GetRegionDataList();
-
-    char pad08[0x18];
-    TESRegionDataList* pDataList;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14028c1c0
 TESRegionDataList* TESRegion::GetRegionDataList()
 {
     return pDataList;
 }
-}   // namespace f4m_14028c1c0
 
 // @f4 0x14028c1d0
-namespace f4m_14028c1d0 {
-class TESRegionDataManager;
-
-class TESDataHandler
-{
-public:
-    TESRegionDataManager* GetRegionDataManager();
-
-    char pad00[0x1018];
-    TESRegionDataManager* pRegionDataManager;   // 0x1018
-};
-
 // src: PC_PDB_2019 0x14028c1d0
 TESRegionDataManager* TESDataHandler::GetRegionDataManager()
 {
     return pRegionDataManager;
 }
-}   // namespace f4m_14028c1d0
 
 // @f4 0x14028c1e0
 namespace f4m_14028c1e0 {
@@ -248,25 +225,11 @@ void FUN_14028c1f0(Object* apArg1)
 }   // namespace f4m_14028c1f0
 
 // @f4 0x14028c200
-namespace f4m_14028c200 {
-class TESWorldSpace;
-
-class TESRegion
-{
-public:
-    virtual ~TESRegion();
-    TESWorldSpace* GetWorldSpace() const;
-
-    char pad08[0x28];
-    TESWorldSpace* pWorldSpace;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14028c200
 TESWorldSpace* TESRegion::GetWorldSpace() const
 {
     return pWorldSpace;
 }
-}   // namespace f4m_14028c200
 
 // @f4 0x14028c210
 namespace f4m_14028c210 {
@@ -548,39 +511,17 @@ void* FUN_14028c530(PolymorphicObject* object, uint32_t flags)
 }   // namespace f4m_14028c530
 
 // @f4 0x14028c580
-namespace f4m_14028c580 {
-class TESRegion;
-
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual void Initialize(TESRegion*);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14028c580
 void TESRegionData::Initialize(TESRegion*)
 {
 }
-}   // namespace f4m_14028c580
 
 // @f4 0x14028c590
-namespace f4m_14028c590 {
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    void SetOverride(bool abNewOverride);
-
-    bool bOverride;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14028c590
 void TESRegionData::SetOverride(bool abNewOverride)
 {
     bOverride = abNewOverride;
 }
-}   // namespace f4m_14028c590
 
 // @f4 0x14028c5a0
 namespace f4m_14028c5a0 {
@@ -783,20 +724,11 @@ Object* FUN_14028c980(Object* object, void* source)
 }   // namespace f4m_14028c980
 
 // @f4 0x14028cba0
-namespace f4m_14028cba0 {
-class TESRegionDataGrass
-{
-public:
-    virtual ~TESRegionDataGrass();
-    virtual bool Validate() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x14028cba0
 bool TESRegionDataGrass::Validate() const
 {
     return true;
 }
-}   // namespace f4m_14028cba0
 
 // @f4 0x14028cbb0
 namespace f4m_14028cbb0 {
@@ -844,62 +776,25 @@ unsigned int FUN_14028cc30(const TESRegionDataGrass*)
 }   // namespace f4m_14028cc30
 
 // @f4 0x14028cc40
-namespace f4m_14028cc40 {
-class TESRegionGrassObjectList;
-
-class TESRegionDataGrass
-{
-public:
-    virtual ~TESRegionDataGrass();
-    virtual TESRegionGrassObjectList* GetObjectList();   // slot 9 in the game
-
-    char pad08[0x8];
-    TESRegionGrassObjectList* pObjects;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14028cc40
 TESRegionGrassObjectList* TESRegionDataGrass::GetObjectList()
 {
     return pObjects;
 }
-}   // namespace f4m_14028cc40
 
 // @f4 0x14028cc50
-namespace f4m_14028cc50 {
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    bool GetOverride() const;
-
-    bool bOverride;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14028cc50
 bool TESRegionData::GetOverride() const
 {
     return bOverride;
 }
-}   // namespace f4m_14028cc50
 
 // @f4 0x14028cc60
-namespace f4m_14028cc60 {
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    unsigned char GetPriority() const;
-
-    char pad08[0x2];
-    unsigned char cPriority;   // 0xA
-};
-
 // src: PC_PDB_2019 0x14028cc60
 unsigned char TESRegionData::GetPriority() const
 {
     return cPriority;
 }
-}   // namespace f4m_14028cc60
 
 // @f4 0x14028cc70
 namespace f4m_14028cc70 {

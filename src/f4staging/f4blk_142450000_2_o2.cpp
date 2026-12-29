@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
+#include "Scaleform_Render_Rasterizer.h"
 
 // @f4 0x142452170
 namespace f4m_142452170 {
@@ -27,17 +28,8 @@ extern "C" Cls_142452170* FUN_142452170(Cls_142452170* self, uint32_t flags)
 }   // namespace f4m_142452170
 
 // @f4 0x1424521b0
-namespace f4m_1424521b0 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    void LineTo(float x, float y);
-    virtual void AddVertex(float x, float y);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1424521b0
 void Rasterizer::AddVertex(float x, float y)
 {
@@ -45,7 +37,6 @@ void Rasterizer::AddVertex(float x, float y)
 }
 }
 }
-}   // namespace f4m_1424521b0
 
 // @f4 0x1424521c0
 namespace f4m_1424521c0 {
@@ -138,23 +129,14 @@ extern "C" void FUN_1424522c0(Cls_1424522c0* self)
 }   // namespace f4m_1424522c0
 
 // @f4 0x142452320
-namespace f4m_142452320 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x142452320
 void Rasterizer::FinalizePath(unsigned int, unsigned int, bool, bool)
 {
 }
 }
 }
-}   // namespace f4m_142452320
 
 // @f4 0x142452330
 namespace f4m_142452330 {
@@ -271,37 +253,18 @@ float FUN_142452340(const void* self)
 }   // namespace f4m_142452340
 
 // @f4 0x142452350
-namespace f4m_142452350 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual void GetMesh(unsigned int, TessMesh*) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x142452350
 void Rasterizer::GetMesh(unsigned int, TessMesh*) const
 {
 }
 }
 }
-}   // namespace f4m_142452350
 
 // @f4 0x142452360
-namespace f4m_142452360 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual unsigned int GetMeshCount() const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x142452360
 unsigned int Rasterizer::GetMeshCount() const
 {
@@ -309,19 +272,10 @@ unsigned int Rasterizer::GetMeshCount() const
 }
 }
 }
-}   // namespace f4m_142452360
 
 // @f4 0x142452370
-namespace f4m_142452370 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x142452370
 unsigned int Rasterizer::GetMeshTriangleCount(unsigned int) const
 {
@@ -329,19 +283,10 @@ unsigned int Rasterizer::GetMeshTriangleCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_142452370
 
 // @f4 0x142452380
-namespace f4m_142452380 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x142452380
 unsigned int Rasterizer::GetMeshVertexCount(unsigned int) const
 {
@@ -349,7 +294,6 @@ unsigned int Rasterizer::GetMeshVertexCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_142452380
 
 // @f4 0x142452390
 namespace f4m_142452390 {
@@ -376,35 +320,18 @@ void* FUN_1424523a0(UnkObject* self) {
 }   // namespace f4m_1424523a0
 
 // @f4 0x1424523b0
-namespace f4m_1424523b0 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual void GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1424523b0
 void Rasterizer::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
 }
 }
-}   // namespace f4m_1424523b0
 
 // @f4 0x1424523c0
-namespace f4m_1424523c0 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual unsigned int GetVertexCount() const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1424523c0
 unsigned int Rasterizer::GetVertexCount() const
 {
@@ -412,22 +339,10 @@ unsigned int Rasterizer::GetVertexCount() const
 }
 }
 }
-}   // namespace f4m_1424523c0
 
 // @f4 0x1424523d0
-namespace f4m_1424523d0 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-struct TessVertex;
-
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual unsigned int GetVertices(TessMesh*, TessVertex*, unsigned int) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1424523d0
 unsigned int Rasterizer::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 {
@@ -435,7 +350,6 @@ unsigned int Rasterizer::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 }
 }
 }
-}   // namespace f4m_1424523d0
 
 // @f4 0x1424523e0
 namespace f4m_1424523e0 {

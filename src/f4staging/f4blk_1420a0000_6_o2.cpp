@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASConstString.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_ASStringNodeHolder.h"
 
 // @f4 0x1420a6000
 namespace f4m_1420a6000 {
@@ -2286,20 +2290,13 @@ int FUN_1420a6c40()
 }   // namespace f4m_1420a6c40
 
 // @f4 0x1420a6c50
-namespace f4m_1420a6c50 {
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    unsigned __int64 GetGranularity() const;
-};
-
 // src: PC_PDB_2019 0x1420a6c50
 unsigned __int64 ArrayDefaultPolicy::GetGranularity() const
 {
     return 4;
 }
 }
-}   // namespace f4m_1420a6c50
 
 // @f4 0x1420a6c60
 namespace f4m_1420a6c60 {
@@ -2643,28 +2640,8 @@ int64_t FUN_1420a6de0(int64_t argument1)
 }   // namespace f4m_1420a6de0
 
 // @f4 0x1420a6e10
-namespace f4m_1420a6e10 {
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode;
-
-struct ASStringNodeHolder
-{
-    ASStringNode* pNode;   // 0x0
-};
-
-struct ASStringNode
-{
-    char pad00[0x1c];
-    unsigned long HashFlags;   // 0x1C
-};
-
-class ASConstString : protected ASStringNodeHolder
-{
-public:
-    unsigned int GetHash() const;
-};
-
 // src: PC_PDB_2019 0x1420a6e10
 unsigned int ASConstString::GetHash() const
 {
@@ -2672,7 +2649,6 @@ unsigned int ASConstString::GetHash() const
 }
 }
 }
-}   // namespace f4m_1420a6e10
 
 // @f4 0x1420a6e20
 namespace f4m_1420a6e20 {
@@ -3116,17 +3092,8 @@ unsigned __int64 FUN_1420a6fc0(const StringStub& str)
 }   // namespace f4m_1420a6fc0
 
 // @f4 0x1420a6ff0
-namespace f4m_1420a6ff0 {
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode
-{
-    unsigned long GetHashCode();
-
-    char pad00[0x1c];
-    unsigned long HashFlags;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x1420a6ff0
 unsigned long ASStringNode::GetHashCode()
 {
@@ -3134,4 +3101,4 @@ unsigned long ASStringNode::GetHashCode()
 }
 }
 }
-}   // namespace f4m_1420a6ff0
+

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a50000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_FrequencyProfiler.h"
 
 
 // @f4 0x141a5b040
@@ -767,19 +768,8 @@ namespace hkbInternal
 }   // namespace f4m_141a5b3b0
 
 // @f4 0x141a5b430
-namespace f4m_141a5b430 {
 namespace hkbInternal {
 namespace hks {
-class FrequencyProfiler
-{
-public:
-    virtual ~FrequencyProfiler();
-    virtual unsigned __int64 opcodeFrequency() const;   // slot 4 in the game
-
-    char pad08[0x8];
-    unsigned __int64 m_freq;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141a5b430
 unsigned __int64 FrequencyProfiler::opcodeFrequency() const
 {
@@ -787,7 +777,6 @@ unsigned __int64 FrequencyProfiler::opcodeFrequency() const
 }
 }
 }
-}   // namespace f4m_141a5b430
 
 // @f4 0x141a5b440
 namespace f4m_141a5b440 {

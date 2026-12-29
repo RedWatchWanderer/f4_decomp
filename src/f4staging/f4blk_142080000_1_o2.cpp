@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_GFx_ASConstString.h"
+#include "Scaleform_GFx_ASString.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_ASStringNodeHolder.h"
 
 // @f4 0x1420810c0
 namespace f4m_1420810c0 {
@@ -551,34 +555,8 @@ void AvmDisplayObj::FUN_142081360(DisplayObject* pas3obj)
 }   // namespace f4m_142081360
 
 // @f4 0x1420813c0
-namespace f4m_1420813c0 {
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode;
-
-struct ASStringNodeHolder
-{
-    ASStringNode* pNode;   // 0x0
-};
-
-class ASConstString : protected ASStringNodeHolder
-{
-};
-
-struct ASStringNode
-{
-    void ReleaseNode();
-
-    char pad00[0x18];
-    unsigned long RefCount;   // 0x18
-};
-
-class ASString : public ASConstString
-{
-public:
-    void AssignNode(ASStringNode* pnode);
-};
-
 // src: PC_PDB_2019 0x1420813c0
 void ASString::AssignNode(ASStringNode* pnode)
 {
@@ -590,7 +568,6 @@ void ASString::AssignNode(ASStringNode* pnode)
 }
 }
 }
-}   // namespace f4m_1420813c0
 
 // @f4 0x142081400
 namespace f4m_142081400 {

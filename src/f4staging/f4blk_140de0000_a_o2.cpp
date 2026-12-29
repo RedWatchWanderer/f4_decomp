@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "DialogueResponse.h"
+#include "TESNPC.h"
 
 // @f4 0x140dea020
 namespace f4m_140dea020 {
@@ -130,25 +132,11 @@ void BSTObjectArena<BGSBodyPartDefs_LIMB_ENUMItem, BSTObjectArenaScrapAlignAlloc
 }   // namespace f4m_140dea090
 
 // @f4 0x140dea170
-namespace f4m_140dea170 {
-class Actor;
-class BGSListForm;
-class TESPackage;
-
-class TESNPC
-{
-public:
-    TESPackage* ComputePackage(Actor* apActor, BGSListForm* apFormList);
-    BGSListForm* GetDefaultPackList() const;
-    TESPackage* ComputeDefaultPackage(Actor* apActor);
-};
-
 // src: PC_PDB_2019 0x140dea170
 TESPackage* TESNPC::ComputeDefaultPackage(Actor* apActor)
 {
     return ComputePackage(apActor, GetDefaultPackList());
 }
-}   // namespace f4m_140dea170
 
 // @f4 0x140dea210
 namespace f4m_140dea210 {
@@ -815,24 +803,11 @@ uint8_t FUN_140dea920(const void* object)
 }   // namespace f4m_140dea920
 
 // @f4 0x140dea930
-namespace f4m_140dea930 {
-class BGSKeyword;
-
-class DialogueResponse
-{
-public:
-    BGSKeyword* GetAnimArchTypeKeyword() const;
-
-    char pad00[0x8];
-    BGSKeyword* pAnimFaceArchType;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140dea930
 BGSKeyword* DialogueResponse::GetAnimArchTypeKeyword() const
 {
     return pAnimFaceArchType;
 }
-}   // namespace f4m_140dea930
 
 // @f4 0x140dea940
 namespace f4m_140dea940 {

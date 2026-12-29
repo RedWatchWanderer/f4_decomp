@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <type_traits>
+#include "Main.h"
 
 // @f4 0x140359040
 namespace f4m_140359040 {
@@ -1344,23 +1345,14 @@ int FUN_140359c20(OuterRecord* self)
 }   // namespace f4m_140359c20
 
 // @f4 0x140359c40
-namespace f4m_140359c40 {
 class Main;
-
 extern int DAT_145aa4258;   // Main::iSceneIsComplex
-
-class Main
-{
-public:
-    static bool GetSceneIsComplex();
-};
 
 // src: PC_PDB_2019 0x140359c40
 bool Main::GetSceneIsComplex()
 {
     return DAT_145aa4258 != 0;
 }
-}   // namespace f4m_140359c40
 
 // @f4 0x140359c50
 namespace f4m_140359c50 {

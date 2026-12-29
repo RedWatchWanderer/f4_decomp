@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "BGSScene.h"
+#include "BGSSceneAction.h"
+#include "TESQuest.h"
 
 // @f4 0x1405970e0
 namespace f4m_1405970e0 {
@@ -268,34 +271,6 @@ bool BGSSceneAction::Load(TESFile* file)
 }   // namespace f4m_1405975e0
 
 // @f4 0x140597710
-namespace f4m_140597710 {
-class BGSBaseAlias;
-class TESQuest;
-
-class BGSScene
-{
-public:
-    virtual ~BGSScene();
-
-    char pad08[0xa0];
-    TESQuest* pParentQuest;   // 0xA8
-};
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void InitItem(BGSScene* apParentScene);   // slot 2 in the game
-
-    unsigned int iActorID;   // 0x8
-};
-
-class TESQuest
-{
-public:
-    BGSBaseAlias* GetAlias(unsigned int aiAliasID) const;
-};
-
 // src: PC_PDB_2019 0x140597710
 void BGSSceneAction::InitItem(BGSScene* apParentScene)
 {
@@ -304,7 +279,6 @@ void BGSSceneAction::InitItem(BGSScene* apParentScene)
     uint32_t result = (entry != NULL) ? index : 0xffffffff;
     iActorID = result;
 }
-}   // namespace f4m_140597710
 
 // @f4 0x140597750
 namespace f4m_140597750 {
@@ -360,58 +334,25 @@ void FUN_140597760(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_140597760
 
 // @f4 0x140597790
-namespace f4m_140597790 {
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual bool QIsLooping() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x140597790
 bool BGSSceneAction::QIsLooping() const
 {
     return false;
 }
-}   // namespace f4m_140597790
 
 // @f4 0x1405977a0
-namespace f4m_1405977a0 {
-class BGSScene;
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual bool QFaceHeadTrackTarget(const BGSScene*) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1405977a0
 bool BGSSceneAction::QFaceHeadTrackTarget(const BGSScene*) const
 {
     return true;
 }
-}   // namespace f4m_1405977a0
 
 // @f4 0x1405977b0
-namespace f4m_1405977b0 {
-class Actor;
-class BGSScene;
-class TESPackage;
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual bool IsPackageActive(BGSScene*, TESPackage*, Actor*) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1405977b0
 bool BGSSceneAction::IsPackageActive(BGSScene*, TESPackage*, Actor*) const
 {
     return false;
 }
-}   // namespace f4m_1405977b0
 
 // @f4 0x1405977c0
 namespace f4m_1405977c0 {
@@ -602,18 +543,6 @@ void FUN_1405978f0(Object* apThis)
 }   // namespace f4m_1405978f0
 
 // @f4 0x140597910
-namespace f4m_140597910 {
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    bool GetInPhaseRange(unsigned int aiNum);
-
-    char pad08[0x4];
-    unsigned short iStartPhase;   // 0xC
-    unsigned short iEndPhase;   // 0xE
-};
-
 // src: PC_PDB_2019 0x140597910
 bool BGSSceneAction::GetInPhaseRange(unsigned int aiNum)
 {
@@ -623,7 +552,6 @@ bool BGSSceneAction::GetInPhaseRange(unsigned int aiNum)
         inside = true;
     return inside;
 }
-}   // namespace f4m_140597910
 
 // @f4 0x140597940
 namespace f4m_140597940 {

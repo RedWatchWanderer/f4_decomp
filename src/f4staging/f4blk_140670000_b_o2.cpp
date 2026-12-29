@@ -5,25 +5,14 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSFaceGenPendingHeadData.h"
 
 // @f4 0x14067b390
-namespace f4m_14067b390 {
-class BSFaceGenPendingHeadData
-{
-public:
-    virtual ~BSFaceGenPendingHeadData();
-protected:
-    bool UpdateLoadState();
-private:
-    virtual bool TryCompleteTask();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x14067b390
 bool BSFaceGenPendingHeadData::TryCompleteTask()
 {
     return UpdateLoadState();
 }
-}   // namespace f4m_14067b390
 
 // @f4 0x14067b4a0
 namespace f4m_14067b4a0 {

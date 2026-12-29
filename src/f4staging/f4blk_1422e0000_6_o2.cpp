@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSScaleformExternalTexture.h"
 
 // @f4 0x1422e60b0
 namespace f4m_1422e60b0 {
@@ -1055,22 +1056,11 @@ void* FUN_1422e6cf0(void* object)
 }   // namespace f4m_1422e6cf0
 
 // @f4 0x1422e6d00
-namespace f4m_1422e6d00 {
-class BSScaleformExternalTexture
-{
-public:
-    unsigned int QRenderTarget() const;
-
-    char pad00[0x8];
-    unsigned int uiRenderTarget;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1422e6d00
 unsigned int BSScaleformExternalTexture::QRenderTarget() const
 {
     return uiRenderTarget;
 }
-}   // namespace f4m_1422e6d00
 
 // @f4 0x1422e6d10
 namespace f4m_1422e6d10 {

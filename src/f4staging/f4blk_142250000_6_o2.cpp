@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo.h"
 
 
 // @f4 0x142256070
@@ -349,18 +350,11 @@ void DisplayObject::accessibilityPropertiesSet(const Value&, fl_accessibility::A
 }   // namespace f4m_142256520
 
 // @f4 0x142256550
-namespace f4m_142256550 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class LoaderInfo
-{
-public:
-    void actionScriptVersionGet(unsigned long& result);
-};
-
 // src: PC_PDB_2019 0x142256550
 void LoaderInfo::actionScriptVersionGet(unsigned long& result)
 {
@@ -371,7 +365,6 @@ void LoaderInfo::actionScriptVersionGet(unsigned long& result)
 }
 }
 }
-}   // namespace f4m_142256550
 
 // @f4 0x142256560
 namespace f4m_142256560 {

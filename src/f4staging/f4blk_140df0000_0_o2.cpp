@@ -5,6 +5,13 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "CalcEquippedWeightFunctor.h"
+#include "CreatureSounds.h"
+#include "DialogueItem.h"
+#include "ExtraCanTalkToPlayer.h"
+#include "MovementMessageSetStaticPath.h"
+#include "bhkCharacterController.h"
+#include "bhkWorld.h"
 
 // @f4 0x140df00d0
 namespace f4m_140df00d0 {
@@ -134,23 +141,11 @@ void* FUN_140df02a0(UnkObject* self) {
 }   // namespace f4m_140df02a0
 
 // @f4 0x140df02b0
-namespace f4m_140df02b0 {
-class MovementMessageSetStaticPath
-{
-public:
-    virtual ~MovementMessageSetStaticPath();
-    bool QStaticPath() const;
-
-    char pad08[0x8];
-    bool bStaticPath;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140df02b0
 bool MovementMessageSetStaticPath::QStaticPath() const
 {
     return bStaticPath;
 }
-}   // namespace f4m_140df02b0
 
 // @f4 0x140df02c0
 namespace f4m_140df02c0 {
@@ -162,41 +157,21 @@ float FUN_140df02c0(const void* record)
 }   // namespace f4m_140df02c0
 
 // @f4 0x140df02d0
-namespace f4m_140df02d0 {
 class bhkWorld;
-
 extern float DAT_146542c1c;   // bhkWorld::fStepTimeS
-
-class bhkWorld
-{
-public:
-    static float QStepTime();
-};
 
 // src: PC_PDB_2019 0x140df02d0
 float bhkWorld::QStepTime()
 {
     return DAT_146542c1c;
 }
-}   // namespace f4m_140df02d0
 
 // @f4 0x140df02e0
-namespace f4m_140df02e0 {
-class CreatureSounds
-{
-public:
-    bool QStopLoopWhenUnconscious() const;
-
-    char pad00[0x18];
-    bool StopLoopWhenUnconscious;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140df02e0
 bool CreatureSounds::QStopLoopWhenUnconscious() const
 {
     return StopLoopWhenUnconscious;
 }
-}   // namespace f4m_140df02e0
 
 // @f4 0x140df02f0
 namespace f4m_140df02f0 {
@@ -219,22 +194,11 @@ unsigned int FUN_140df02f0(UnkObject* self) {
 }   // namespace f4m_140df02f0
 
 // @f4 0x140df0300
-namespace f4m_140df0300 {
-class DialogueItem
-{
-public:
-    bool QSubtitleShown() const;
-
-    char pad00[0x3e];
-    bool bSubtitle;   // 0x3E
-};
-
 // src: PC_PDB_2019 0x140df0300
 bool DialogueItem::QSubtitleShown() const
 {
     return bSubtitle;
 }
-}   // namespace f4m_140df0300
 
 // @f4 0x140df0310
 namespace f4m_140df0310 {
@@ -357,23 +321,11 @@ const void* BGSProcedureRangeExecState::FUN_140df0380() const
 }   // namespace f4m_140df0380
 
 // @f4 0x140df0390
-namespace f4m_140df0390 {
-class ExtraCanTalkToPlayer
-{
-public:
-    virtual ~ExtraCanTalkToPlayer();
-    bool QTalkToPlayer() const;
-
-    char pad08[0x10];
-    bool bTalk;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140df0390
 bool ExtraCanTalkToPlayer::QTalkToPlayer() const
 {
     return bTalk;
 }
-}   // namespace f4m_140df0390
 
 // @f4 0x140df03a0
 namespace f4m_140df03a0 {
@@ -515,22 +467,11 @@ hknpCharacterState::hknpCharacterStateType bhkCharacterStateChangeEvent::QTo() c
 }   // namespace f4m_140df03e0
 
 // @f4 0x140df03f0
-namespace f4m_140df03f0 {
-class CalcEquippedWeightFunctor
-{
-public:
-    float QTotal() const;
-
-    char pad00[0x8];
-    float fTotal;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140df03f0
 float CalcEquippedWeightFunctor::QTotal() const
 {
     return fTotal;
 }
-}   // namespace f4m_140df03f0
 
 // @f4 0x140df0400
 namespace f4m_140df0400 {
@@ -809,23 +750,11 @@ void* FUN_140df0530(UnkObject* self) {
 }   // namespace f4m_140df0530
 
 // @f4 0x140df0540
-namespace f4m_140df0540 {
-class bhkCharacterController
-{
-public:
-    virtual ~bhkCharacterController();
-    float QVelocityTime() const;
-
-    char pad08[0x300];
-    float fVelocityTime;   // 0x308
-};
-
 // src: PC_PDB_2019 0x140df0540
 float bhkCharacterController::QVelocityTime() const
 {
     return fVelocityTime;
 }
-}   // namespace f4m_140df0540
 
 // @f4 0x140df0550
 namespace f4m_140df0550 {

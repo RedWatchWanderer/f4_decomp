@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "LockUtils_FindActorToWarn.h"
 
 // @f4 0x1406e9060
 namespace f4m_1406e9060 {
@@ -1159,25 +1160,13 @@ uint8_t FUN_1406e9fa0(const void*, uint32_t index)
 }   // namespace f4m_1406e9fa0
 
 // @f4 0x1406e9fc0
-namespace f4m_1406e9fc0 {
-class Actor;
-
 namespace LockUtils {
-struct FindActorToWarn
-{
-    Actor* QActorToWarn() const;
-
-    char pad00[0x8];
-    Actor* pActorToWarn;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1406e9fc0
 Actor* FindActorToWarn::QActorToWarn() const
 {
     return pActorToWarn;
 }
 }
-}   // namespace f4m_1406e9fc0
 
 // @f4 0x1406e9fd0
 namespace f4m_1406e9fd0 {

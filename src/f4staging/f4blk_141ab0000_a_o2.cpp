@@ -7,24 +7,15 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkSubString.h"
 
 // @f4 0x141aba010
-namespace f4m_141aba010 {
-struct hkSubString
-{
-    void empty();
-
-    const char* m_start;   // 0x0
-    const char* m_end;   // 0x8
-};
-
 // src: PC_PDB_2019 0x141aba010
 void hkSubString::empty()
 {
     m_start = NULL;
     m_end = NULL;
 }
-}   // namespace f4m_141aba010
 
 // @f4 0x141aba020
 namespace f4m_141aba020 {

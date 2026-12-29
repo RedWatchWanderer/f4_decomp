@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include <stddef.h>
+#include "Scaleform_Render_SortKeyInterface.h"
 
 // @f4 0x14239b020
 namespace f4m_14239b020 {
@@ -29,22 +30,14 @@ void FUN_14239b020_Owner::FUN_14239b020(FUN_14239b020_Object* object)
 }   // namespace f4m_14239b020
 
 // @f4 0x14239b040
-namespace f4m_14239b040 {
 namespace Scaleform {
 namespace Render {
-struct SortKeyInterface
-{
-    virtual ~SortKeyInterface();
-    virtual void Release(void*);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14239b040
 void SortKeyInterface::Release(void*)
 {
 }
 }
 }
-}   // namespace f4m_14239b040
 
 // @f4 0x14239b050
 namespace f4m_14239b050 {
@@ -983,20 +976,8 @@ bool ChildFactory::FUN_14239ba50(void* source, Parent* parent, const void* heapO
 }   // namespace f4m_14239ba50
 
 // @f4 0x14239bae0
-namespace f4m_14239bae0 {
 namespace Scaleform {
 namespace Render {
-class BundleEntry;
-class BundleIterator;
-class Renderer2DImpl;
-class TreeCacheRoot;
-
-struct SortKeyInterface
-{
-    virtual ~SortKeyInterface();
-    virtual bool UpdateBundleEntry(void*, BundleEntry*, TreeCacheRoot*, Renderer2DImpl*, const BundleIterator&);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14239bae0
 bool SortKeyInterface::UpdateBundleEntry(void*, BundleEntry*, TreeCacheRoot*, Renderer2DImpl*, const BundleIterator&)
 {
@@ -1004,7 +985,6 @@ bool SortKeyInterface::UpdateBundleEntry(void*, BundleEntry*, TreeCacheRoot*, Re
 }
 }
 }
-}   // namespace f4m_14239bae0
 
 // @f4 0x14239baf0
 namespace f4m_14239baf0 {

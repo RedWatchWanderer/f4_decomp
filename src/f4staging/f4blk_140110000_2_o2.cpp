@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "TESDataHandler.h"
 
 // @f4 0x140112530
 namespace f4m_140112530 {
@@ -217,18 +218,10 @@ uint32_t FUN_140112890_Table::FUN_140112890(uint8_t index) const
 }   // namespace f4m_140112890
 
 // @f4 0x1401128b0
-namespace f4m_1401128b0 {
-class TESDataHandler
-{
-public:
-    void SortScriptList();
-};
-
 // src: PC_PDB_2019 0x1401128b0
 void TESDataHandler::SortScriptList()
 {
 }
-}   // namespace f4m_1401128b0
 
 // @f4 0x1401128c0
 namespace f4m_1401128c0 {

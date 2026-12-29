@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <cstddef>
+#include "hkClass.h"
 
 // @f4 0x1414ff0a0
 namespace f4m_1414ff0a0 {
@@ -226,22 +227,11 @@ bool hkClass::FUN_1414ff3c0(const hkClass* other) const
 }   // namespace f4m_1414ff3c0
 
 // @f4 0x1414ff420
-namespace f4m_1414ff420 {
-class hkClass
-{
-public:
-    const hkClass* getParent() const;
-
-    char pad00[0x8];
-    const hkClass* m_parent;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1414ff420
 const hkClass* hkClass::getParent() const
 {
     return m_parent;
 }
-}   // namespace f4m_1414ff420
 
 // @f4 0x1414ff430
 namespace f4m_1414ff430 {
@@ -301,18 +291,6 @@ extern "C" uint8_t* FUN_1414ff470(void* a, uint8_t* out, void* b)
 }   // namespace f4m_1414ff470
 
 // @f4 0x1414ff500
-namespace f4m_1414ff500 {
-class hkClass
-{
-public:
-    int getNumInterfaces() const;
-
-    char pad00[0x8];
-    const hkClass* m_parent;   // 0x8
-    char pad10[0x4];
-    int m_numImplementedInterfaces;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1414ff500
 int hkClass::getNumInterfaces() const
 {
@@ -323,40 +301,20 @@ int hkClass::getNumInterfaces() const
     }
     return total;
 }
-}   // namespace f4m_1414ff500
 
 // @f4 0x1414ff530
-namespace f4m_1414ff530 {
-class hkClass
-{
-public:
-    const hkClass* getDeclaredInterface(int i) const;
-};
-
 // src: PC_PDB_2019 0x1414ff530
 const hkClass* hkClass::getDeclaredInterface(int i) const
 {
     return NULL;
 }
-}   // namespace f4m_1414ff530
 
 // @f4 0x1414ff540
-namespace f4m_1414ff540 {
-class hkClass
-{
-public:
-    int getNumDeclaredInterfaces() const;
-
-    char pad00[0x14];
-    int m_numImplementedInterfaces;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1414ff540
 int hkClass::getNumDeclaredInterfaces() const
 {
     return m_numImplementedInterfaces;
 }
-}   // namespace f4m_1414ff540
 
 // @f4 0x1414ff550
 namespace f4m_1414ff550 {
@@ -433,18 +391,6 @@ extern "C" void* FUN_1414ff5c0(void* self, void* key)
 }   // namespace f4m_1414ff5c0
 
 // @f4 0x1414ff640
-namespace f4m_1414ff640 {
-class hkClass
-{
-public:
-    int getNumEnums() const;
-
-    char pad00[0x8];
-    const hkClass* m_parent;   // 0x8
-    char pad10[0x10];
-    int m_numDeclaredEnums;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1414ff640
 int hkClass::getNumEnums() const
 {
@@ -455,7 +401,6 @@ int hkClass::getNumEnums() const
     }
     return total;
 }
-}   // namespace f4m_1414ff640
 
 // @f4 0x1414ff670
 namespace f4m_1414ff670 {
@@ -502,22 +447,11 @@ extern "C" void* FUN_1414ff690(void* self, void* key)
 }   // namespace f4m_1414ff690
 
 // @f4 0x1414ff710
-namespace f4m_1414ff710 {
-class hkClass
-{
-public:
-    int getNumDeclaredEnums() const;
-
-    char pad00[0x20];
-    int m_numDeclaredEnums;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1414ff710
 int hkClass::getNumDeclaredEnums() const
 {
     return m_numDeclaredEnums;
 }
-}   // namespace f4m_1414ff710
 
 // @f4 0x1414ff720
 namespace f4m_1414ff720 {
@@ -637,18 +571,6 @@ extern "C" int FUN_1414ff8a0(void* self, void* key)
 }   // namespace f4m_1414ff8a0
 
 // @f4 0x1414ff920
-namespace f4m_1414ff920 {
-class hkClass
-{
-public:
-    int getNumMembers() const;
-
-    char pad00[0x8];
-    const hkClass* m_parent;   // 0x8
-    char pad10[0x20];
-    int m_numDeclaredMembers;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1414ff920
 int hkClass::getNumMembers() const
 {
@@ -659,7 +581,6 @@ int hkClass::getNumMembers() const
     }
     return total;
 }
-}   // namespace f4m_1414ff920
 
 // @f4 0x1414ff950
 namespace f4m_1414ff950 {
@@ -731,58 +652,25 @@ extern "C" int FUN_1414ff9f0(void* self, void* key)
 }   // namespace f4m_1414ff9f0
 
 // @f4 0x1414ffa70
-namespace f4m_1414ffa70 {
-class hkClass
-{
-public:
-    int getNumDeclaredMembers() const;
-
-    char pad00[0x30];
-    int m_numDeclaredMembers;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1414ffa70
 int hkClass::getNumDeclaredMembers() const
 {
     return m_numDeclaredMembers;
 }
-}   // namespace f4m_1414ffa70
 
 // @f4 0x1414ffa80
-namespace f4m_1414ffa80 {
-class hkClass
-{
-public:
-    int getObjectSize() const;
-
-    char pad00[0x10];
-    int m_objectSize;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1414ffa80
 int hkClass::getObjectSize() const
 {
     return m_objectSize;
 }
-}   // namespace f4m_1414ffa80
 
 // @f4 0x1414ffa90
-namespace f4m_1414ffa90 {
-class hkClass
-{
-public:
-    void setObjectSize(int size);
-
-    char pad00[0x10];
-    int m_objectSize;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1414ffa90
 void hkClass::setObjectSize(int size)
 {
     m_objectSize = size;
 }
-}   // namespace f4m_1414ffa90
 
 // @f4 0x1414ffaa0
 namespace f4m_1414ffaa0 {
@@ -1229,19 +1117,9 @@ extern "C" uint32_t FUN_1414fff60(Cls_1414fff60* self, uint32_t flags)
 }   // namespace f4m_1414fff60
 
 // @f4 0x1414fffe0
-namespace f4m_1414fffe0 {
-class hkClass
-{
-public:
-    int getDescribedVersion() const;
-
-    char pad00[0x4c];
-    int m_describedVersion;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x1414fffe0
 int hkClass::getDescribedVersion() const
 {
     return m_describedVersion;
 }
-}   // namespace f4m_1414fffe0
+

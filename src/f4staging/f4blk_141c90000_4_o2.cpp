@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include "NiMatrix3.h"
+#include "BSUtilities.h"
 
 // @f4 0x141c94030
 namespace f4m_141c94030 {
@@ -95,21 +96,11 @@ const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
 }   // namespace f4m_141c94100
 
 // @f4 0x141c944d0
-namespace f4m_141c944d0 {
-class NiObjectNET;
-
-class BSUtilities
-{
-public:
-    static bool HasMorpherController(NiObjectNET* apObj);
-};
-
 // src: PC_PDB_2019 0x141c944d0
 bool BSUtilities::HasMorpherController(NiObjectNET* apObj)
 {
     return false;
 }
-}   // namespace f4m_141c944d0
 
 // @f4 0x141c944e0
 namespace f4m_141c944e0 {
@@ -125,13 +116,6 @@ bool FUN_141c944e0(void* apThis)
 }   // namespace f4m_141c944e0
 
 // @f4 0x141c94510
-namespace f4m_141c94510 {
-class BSUtilities
-{
-public:
-    static unsigned short ConvertFloatToHalf(float afValue);
-};
-
 namespace DirectX {
 namespace PackedVector {
 unsigned short XMConvertFloatToHalf(float Value);
@@ -143,16 +127,8 @@ unsigned short BSUtilities::ConvertFloatToHalf(float afValue)
 {
     return DirectX::PackedVector::XMConvertFloatToHalf(afValue);
 }
-}   // namespace f4m_141c94510
 
 // @f4 0x141c94520
-namespace f4m_141c94520 {
-class BSUtilities
-{
-public:
-    static float ConvertHalfToFloat(unsigned short afValue);
-};
-
 namespace DirectX {
 namespace PackedVector {
 float XMConvertHalfToFloat(unsigned short Value);
@@ -164,7 +140,6 @@ float BSUtilities::ConvertHalfToFloat(unsigned short afValue)
 {
     return DirectX::PackedVector::XMConvertHalfToFloat(afValue);
 }
-}   // namespace f4m_141c94520
 
 // @f4 0x141c94530
 namespace f4m_141c94530 {

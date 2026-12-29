@@ -8,6 +8,8 @@
 #include "BSSimpleList.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TES.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140100140
 namespace f4m_140100140 {
@@ -238,24 +240,6 @@ bool TES::IsInteriorBuffered(TESObjectCELL* apCell)
 }   // namespace f4m_140100450
 
 // @f4 0x140100500
-namespace f4m_140100500 {
-class TESObjectCELL
-{
-public:
-    virtual ~TESObjectCELL();
-
-    char pad08[0x38];
-    unsigned short sCellFlags;   // 0x40
-};
-
-class TES
-{
-protected:
-    void AddToInteriorBuffer(TESObjectCELL* apCell);
-    void AddToExteriorBuffer(TESObjectCELL* apCell);
-    void AddToBuffer(TESObjectCELL* apCell);
-};
-
 // src: PC_PDB_2019 0x140100500
 void TES::AddToBuffer(TESObjectCELL* apCell)
 {
@@ -267,7 +251,6 @@ void TES::AddToBuffer(TESObjectCELL* apCell)
     else
         AddToExteriorBuffer(apCell);
 }
-}   // namespace f4m_140100500
 
 // @f4 0x140100520
 namespace f4m_140100520 {

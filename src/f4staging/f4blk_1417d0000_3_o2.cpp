@@ -3,20 +3,15 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "RealArrayView.h"
+#include "VariableIntArrayImplementation.h"
+#include "VecArrayImplementation.h"
 
 // @f4 0x1417d3010
-namespace f4m_1417d3010 {
-struct RealArrayView
-{
-    virtual ~RealArrayView();
-    virtual void clear();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1417d3010
 void RealArrayView::clear()
 {
 }
-}   // namespace f4m_1417d3010
 
 // @f4 0x1417d3020
 namespace f4m_1417d3020 {
@@ -2375,21 +2370,11 @@ void Object_1417d3f90::FUN_1417d3f90()
 }   // namespace f4m_1417d3f90
 
 // @f4 0x1417d3fa0
-namespace f4m_1417d3fa0 {
-class hkDataClassImpl;
-
-struct RealArrayView
-{
-    virtual ~RealArrayView();
-    virtual const hkDataClassImpl* getClass() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1417d3fa0
 const hkDataClassImpl* RealArrayView::getClass() const
 {
     return NULL;
 }
-}   // namespace f4m_1417d3fa0
 
 // @f4 0x1417d3fb0
 namespace f4m_1417d3fb0 {
@@ -2407,38 +2392,18 @@ void* FUN_1417d3fb0(UnkObject* self) {
 }   // namespace f4m_1417d3fb0
 
 // @f4 0x1417d3fc0
-namespace f4m_1417d3fc0 {
-class hkDataClassImpl;
-
-struct VariableIntArrayImplementation
-{
-    virtual ~VariableIntArrayImplementation();
-    virtual const hkDataClassImpl* getClass() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1417d3fc0
 const hkDataClassImpl* VariableIntArrayImplementation::getClass() const
 {
     return NULL;
 }
-}   // namespace f4m_1417d3fc0
 
 // @f4 0x1417d3fd0
-namespace f4m_1417d3fd0 {
-class hkDataClassImpl;
-
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual const hkDataClassImpl* getClass() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1417d3fd0
 const hkDataClassImpl* VecArrayImplementation::getClass() const
 {
     return NULL;
 }
-}   // namespace f4m_1417d3fd0
 
 // @f4 0x1417d3fe0
 namespace f4m_1417d3fe0 {

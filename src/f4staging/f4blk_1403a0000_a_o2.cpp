@@ -8,6 +8,9 @@
 #include <xmmintrin.h>
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "BGSTerrainNode.h"
+#include "TESGrass.h"
+#include "TESLandTexture.h"
 
 // @f4 0x1403aa0d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -692,80 +695,35 @@ TESObjectCELL* LandChildCell::FUN_1403aa810() const
 }   // namespace f4m_1403aa810
 
 // @f4 0x1403aa820
-namespace f4m_1403aa820 {
-class BGSTextureSet;
-
-class TESLandTexture
-{
-public:
-    virtual ~TESLandTexture();
-    BGSTextureSet* GetTextureSet() const;
-
-    char pad08[0x18];
-    BGSTextureSet* pTextureSet;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1403aa820
 BGSTextureSet* TESLandTexture::GetTextureSet() const
 {
     return pTextureSet;
 }
-}   // namespace f4m_1403aa820
 
 // @f4 0x1403aa830
-namespace f4m_1403aa830 {
 class TESGrass;
-
 extern float DAT_1436e35e8;   // the value of the setting TESGrass::fWaveOffsetRange
-
-class TESGrass
-{
-public:
-    static float GetWaveOffsetRange();
-};
 
 // src: PC_PDB_2019 0x1403aa830
 float TESGrass::GetWaveOffsetRange()
 {
     return DAT_1436e35e8;
 }
-}   // namespace f4m_1403aa830
 
 // @f4 0x1403aa840
-namespace f4m_1403aa840 {
-class BGSTerrainNode
-{
-public:
-    short GetX() const;
-
-    char pad00[0x48];
-    short sBaseCellX;   // 0x48
-};
-
 // src: PC_PDB_2019 0x1403aa840
 short BGSTerrainNode::GetX() const
 {
     return sBaseCellX;
 }
-}   // namespace f4m_1403aa840
 
 // @f4 0x1403aa850
-namespace f4m_1403aa850 {
-class BGSTerrainNode
-{
-public:
-    short GetY() const;
-
-    char pad00[0x4a];
-    short sBaseCellY;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x1403aa850
 short BGSTerrainNode::GetY() const
 {
     return sBaseCellY;
 }
-}   // namespace f4m_1403aa850
 
 // @f4 0x1403aa860
 namespace f4m_1403aa860 {
@@ -978,25 +936,11 @@ void Holder::FUN_1403aa920(RefObject* other)
 }   // namespace f4m_1403aa920
 
 // @f4 0x1403aa960
-namespace f4m_1403aa960 {
-class BGSTextureSet;
-
-class TESLandTexture
-{
-public:
-    virtual ~TESLandTexture();
-    void SetTextureSet(BGSTextureSet* apSet);
-
-    char pad08[0x18];
-    BGSTextureSet* pTextureSet;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1403aa960
 void TESLandTexture::SetTextureSet(BGSTextureSet* apSet)
 {
     pTextureSet = apSet;
 }
-}   // namespace f4m_1403aa960
 
 // @f4 0x1403aa970
 namespace f4m_1403aa970 {

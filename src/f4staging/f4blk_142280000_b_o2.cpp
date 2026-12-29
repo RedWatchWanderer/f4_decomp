@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_Text_RightToLeftIterator.h"
 
 // @f4 0x14228b270
 namespace f4m_14228b270 {
@@ -1554,19 +1555,9 @@ bool FUN_14228bda0(const LineBufferIterator* object)
 }   // namespace f4m_14228bda0
 
 // @f4 0x14228bdc0
-namespace f4m_14228bdc0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class RightToLeftIterator
-{
-public:
-    bool IsFinished() const;
-
-    char pad00[0x24];
-    int Index;   // 0x24
-};
-
 // src: PC_PDB_2019 0x14228bdc0
 bool RightToLeftIterator::IsFinished() const
 {
@@ -1575,7 +1566,6 @@ bool RightToLeftIterator::IsFinished() const
 }
 }
 }
-}   // namespace f4m_14228bdc0
 
 // @f4 0x14228bdd0
 namespace f4m_14228bdd0 {

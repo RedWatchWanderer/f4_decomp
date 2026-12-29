@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <math.h>
 #include <stdint.h>
+#include "Scaleform_Render_Viewport.h"
 
 // @f4 0x142335090
 namespace f4m_142335090 {
@@ -654,24 +655,8 @@ void RenderQueueProcessor::SetQueuePrepareFilter(RenderQueueProcessor::QueueProc
 }   // namespace f4m_142335890
 
 // @f4 0x1423358a0
-namespace f4m_1423358a0 {
 namespace Scaleform {
 namespace Render {
-class Viewport
-{
-public:
-    void SetStereoViewport(unsigned int display);
-
-    int BufferWidth;   // 0x0
-    int BufferHeight;   // 0x4
-    int Left;   // 0x8
-    int Top;   // 0xC
-    int Width;   // 0x10
-    int Height;   // 0x14
-    char pad18[0x10];
-    unsigned int Flags;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1423358a0
 void Viewport::SetStereoViewport(unsigned int display)
 {
@@ -699,7 +684,6 @@ void Viewport::SetStereoViewport(unsigned int display)
 }
 }
 }
-}   // namespace f4m_1423358a0
 
 // @f4 0x1423358e0
 namespace f4m_1423358e0 {

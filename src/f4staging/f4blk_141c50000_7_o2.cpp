@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiParticleSystem.h"
 
 // @f4 0x141c571a0
 namespace f4m_141c571a0 {
@@ -874,21 +875,10 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSel
 }   // namespace f4m_141c57de0
 
 // @f4 0x141c57e40
-namespace f4m_141c57e40 {
-class NiUpdateData;
-
-class NiParticleSystem
-{
-public:
-    virtual ~NiParticleSystem();
-    virtual void UpdateWorldData(NiUpdateData*);   // slot 52 in the game
-};
-
 // src: PC_PDB_2019 0x141c57e40
 void NiParticleSystem::UpdateWorldData(NiUpdateData*)
 {
 }
-}   // namespace f4m_141c57e40
 
 // @f4 0x141c57e50
 namespace f4m_141c57e50 {

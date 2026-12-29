@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <utility>
+#include "BGSSoundOutput.h"
+#include "BGSStandardSoundDef.h"
 
 // @f4 0x1404c1040
 namespace f4m_1404c1040 {
@@ -611,23 +613,11 @@ unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigne
 }   // namespace f4m_1404c1750
 
 // @f4 0x1404c1760
-namespace f4m_1404c1760 {
-class BGSSoundOutput
-{
-public:
-    virtual ~BGSSoundOutput();
-    bool QCanRumble() const;
-
-    char pad08[0x38];
-    unsigned int uiFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1404c1760
 bool BGSSoundOutput::QCanRumble() const
 {
     return (uiFlags >> 1) & 0x1;
 }
-}   // namespace f4m_1404c1760
 
 // @f4 0x1404c1770
 namespace f4m_1404c1770 {
@@ -722,42 +712,18 @@ int FUN_1404c17b0(Owner_1404c17b0* p) { return p->value; }
 }   // namespace f4m_1404c17b0
 
 // @f4 0x1404c17c0
-namespace f4m_1404c17c0 {
-class BGSSoundOutput
-{
-public:
-    virtual ~BGSSoundOutput();
-    bool QUseDoppler() const;
-
-    char pad08[0x38];
-    unsigned int uiFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1404c17c0
 bool BGSSoundOutput::QUseDoppler() const
 {
     return (uiFlags >> 2) & 0x1;
 }
-}   // namespace f4m_1404c17c0
 
 // @f4 0x1404c17d0
-namespace f4m_1404c17d0 {
-class BGSSoundOutput
-{
-public:
-    virtual ~BGSSoundOutput();
-    bool QUseSoSDelay() const;
-
-    char pad08[0x38];
-    unsigned int uiFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1404c17d0
 bool BGSSoundOutput::QUseSoSDelay() const
 {
     return (uiFlags >> 3) & 0x1;
 }
-}   // namespace f4m_1404c17d0
 
 // @f4 0x1404c17f0
 namespace f4m_1404c17f0 {
@@ -1231,25 +1197,11 @@ float FUN_1404c1f90(Outer* outer)
 }   // namespace f4m_1404c1f90
 
 // @f4 0x1404c1fc0
-namespace f4m_1404c1fc0 {
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-protected:
-    virtual bool DoGetIsLoop() const;   // slot 9 in the game
-
-public:
-    char pad08[0x48];
-    unsigned int uiFlags;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1404c1fc0
 bool BGSStandardSoundDef::DoGetIsLoop() const
 {
     return (uiFlags & 0x3800) != 0;
 }
-}   // namespace f4m_1404c1fc0
 
 // @f4 0x1404c1fe0
 namespace f4m_1404c1fe0 {

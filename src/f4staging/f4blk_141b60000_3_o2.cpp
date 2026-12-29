@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <stdlib.h>
+#include "BSThreadStagesManager.h"
 
 // @f4 0x141b63040
 namespace f4m_141b63040 {
@@ -228,18 +229,10 @@ int FUN_141b632c0(const Pool_141b632c0* pool, unsigned int group, unsigned int i
 }   // namespace f4m_141b632c0
 
 // @f4 0x141b632f0
-namespace f4m_141b632f0 {
-class BSThreadStagesManager
-{
-private:
-    void TestRange(unsigned int auiThread) const;
-};
-
 // src: PC_PDB_2019 0x141b632f0
 void BSThreadStagesManager::TestRange(unsigned int auiThread) const
 {
 }
-}   // namespace f4m_141b632f0
 
 // @f4 0x141b63300
 namespace f4m_141b63300 {

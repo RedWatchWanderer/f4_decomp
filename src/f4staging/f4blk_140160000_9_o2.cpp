@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include <typeinfo>
 #include "BSTArray.h"
+#include "TESTexture.h"
+#include "TESValueForm.h"
 
 // @f4 0x140169080
 namespace f4m_140169080 {
@@ -99,19 +101,10 @@ void AlchemyItem::FUN_140169100() {
 }   // namespace f4m_140169100
 
 // @f4 0x140169190
-namespace f4m_140169190 {
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140169190
 void TESTexture::ClearDataComponent()
 {
 }
-}   // namespace f4m_140169190
 
 // @f4 0x1401691a0
 namespace f4m_1401691a0 {
@@ -617,19 +610,10 @@ void SetDwordAt8To0(uint32_t* fields) {
 }   // namespace f4m_140169a70
 
 // @f4 0x140169a80
-namespace f4m_140169a80 {
-class TESValueForm
-{
-public:
-    virtual ~TESValueForm();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140169a80
 void TESValueForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_140169a80
 
 // @f4 0x140169a90
 namespace f4m_140169a90 {

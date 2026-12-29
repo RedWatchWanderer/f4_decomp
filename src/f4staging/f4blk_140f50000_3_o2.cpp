@@ -5,6 +5,10 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "EscortActorPackageData.h"
+#include "TESPackage.h"
 
 // @f4 0x140f53000
 namespace f4m_140f53000 {
@@ -487,41 +491,11 @@ void EscortActorPackageData::AddEscortedActor(ActorHandle ahActor)
 }   // namespace f4m_140f534b0
 
 // @f4 0x140f53580
-namespace f4m_140f53580 {
-class TESForm
-{
-};
-
-class TESPackage : public TESForm
-{
-};
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
-
-class EscortActorPackageData
-{
-public:
-    virtual ~EscortActorPackageData();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 5 in the game
-
-    char pad08[0x8];
-    TESPackage* pPackage;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140f53580
 void EscortActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->SaveFormID(pPackage, 0);
 }
-}   // namespace f4m_140f53580
 
 // @f4 0x140f535a0
 namespace f4m_140f535a0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "PipboyInventoryMenu.h"
 
 // @f4 0x140b8e390
 namespace f4m_140b8e390 {
@@ -117,17 +118,7 @@ void FUN_140b8e470()
 }   // namespace f4m_140b8e470
 
 // @f4 0x140b8e920
-namespace f4m_140b8e920 {
 extern unsigned int DAT_145a6809c;   // CurrFilterIndex
-
-class PipboyInventoryMenu
-{
-public:
-    void UpdatePageFilter();
-    void SetItemSortingForTab();
-    void UpdateStoredSelections();
-    void OnNewTab(unsigned int auiStoredTabs);
-};
 
 // src: PC_PDB_2019 0x140b8e920
 void PipboyInventoryMenu::OnNewTab(unsigned int auiStoredTabs)
@@ -137,7 +128,6 @@ void PipboyInventoryMenu::OnNewTab(unsigned int auiStoredTabs)
     SetItemSortingForTab();
     UpdateStoredSelections();
 }
-}   // namespace f4m_140b8e920
 
 // @f4 0x140b8e950
 namespace f4m_140b8e950 {
@@ -179,14 +169,7 @@ void FUN_140b8e980()
 }   // namespace f4m_140b8e980
 
 // @f4 0x140b8e9b0
-namespace f4m_140b8e9b0 {
 extern uint32_t DAT_142d22640[7];   // TabFiltersC
-
-class PipboyInventoryMenu
-{
-public:
-    unsigned int GetTabByFilter(int aiFilterVal);
-};
 
 // src: PC_PDB_2019 0x140b8e9b0
 unsigned int PipboyInventoryMenu::GetTabByFilter(int aiFilterVal)
@@ -203,7 +186,6 @@ unsigned int PipboyInventoryMenu::GetTabByFilter(int aiFilterVal)
     } while (found == -1);
     return found;
 }
-}   // namespace f4m_140b8e9b0
 
 // @f4 0x140b8eb00
 namespace f4m_140b8eb00 {

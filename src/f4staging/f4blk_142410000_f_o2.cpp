@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_HeapPT_AllocBitSet2.h"
+#include "Scaleform_HeapPT_FreeBin.h"
+#include "Scaleform_Heap_HeapSegment.h"
+#include "Scaleform_Render_ImageFileHandler.h"
+#include "Scaleform_Render_ImageFileReader.h"
 
 // @f4 0x14241f0a0
 namespace f4m_14241f0a0 {
@@ -548,36 +553,8 @@ void* AllocBitSet2::ReallocInPlace(HeapSegment* seg, void* oldPtr,
 }   // namespace f4m_14241f790
 
 // @f4 0x14241fac0
-namespace f4m_14241fac0 {
-namespace Scaleform {
-namespace Heap {
-struct HeapSegment
-{
-    char pad00[0x38];
-    unsigned char* pData;   // 0x38
-};
-}
-}
-
 namespace Scaleform {
 namespace HeapPT {
-class FreeBin
-{
-public:
-    void Pull(unsigned char* node);
-
-    char pad00[0x620];
-};
-
-class AllocBitSet2
-{
-public:
-    void ReleaseSegment(Scaleform::Heap::HeapSegment* seg);
-
-    char pad00[0x10];
-    FreeBin Bin;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14241fac0
 void AllocBitSet2::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
 {
@@ -585,7 +562,6 @@ void AllocBitSet2::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
 }
 }
 }
-}   // namespace f4m_14241fac0
 
 // @f4 0x14241fad0
 namespace f4m_14241fad0 {
@@ -955,16 +931,8 @@ int AlwaysTrue()
 }   // namespace f4m_14241ff80
 
 // @f4 0x14241ff90
-namespace f4m_14241ff90 {
 namespace Scaleform {
 namespace Render {
-class ImageFileHandler
-{
-public:
-    virtual ~ImageFileHandler();
-    virtual bool IsReader() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14241ff90
 bool ImageFileHandler::IsReader() const
 {
@@ -972,19 +940,10 @@ bool ImageFileHandler::IsReader() const
 }
 }
 }
-}   // namespace f4m_14241ff90
 
 // @f4 0x14241ffa0
-namespace f4m_14241ffa0 {
 namespace Scaleform {
 namespace Render {
-class ImageFileReader
-{
-public:
-    virtual ~ImageFileReader();
-    virtual bool IsReader() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14241ffa0
 bool ImageFileReader::IsReader() const
 {
@@ -992,7 +951,6 @@ bool ImageFileReader::IsReader() const
 }
 }
 }
-}   // namespace f4m_14241ffa0
 
 // @f4 0x14241ffb0
 namespace f4m_14241ffb0 {
@@ -1027,16 +985,8 @@ bool ImageScanlineBufferImpl::IsValid() const
 }   // namespace f4m_14241ffb0
 
 // @f4 0x14241ffd0
-namespace f4m_14241ffd0 {
 namespace Scaleform {
 namespace Render {
-class ImageFileHandler
-{
-public:
-    virtual ~ImageFileHandler();
-    virtual bool IsWriter() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14241ffd0
 bool ImageFileHandler::IsWriter() const
 {
@@ -1044,4 +994,4 @@ bool ImageFileHandler::IsWriter() const
 }
 }
 }
-}   // namespace f4m_14241ffd0
+

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "TrespassPackage.h"
 
 // @f4 0x140f5b050
 namespace f4m_140f5b050 {
@@ -925,23 +926,11 @@ extern "C" void FUN_140f5bdf0(void* self)
 }   // namespace f4m_140f5bdf0
 
 // @f4 0x140f5be40
-namespace f4m_140f5be40 {
-class TrespassPackage
-{
-public:
-    virtual ~TrespassPackage();
-    void ModWarning(int ainumb);
-
-    char pad08[0xc4];
-    int iwarning;   // 0xCC
-};
-
 // src: PC_PDB_2019 0x140f5be40
 void TrespassPackage::ModWarning(int ainumb)
 {
     iwarning += ainumb;
 }
-}   // namespace f4m_140f5be40
 
 // @f4 0x140f5be50
 namespace f4m_140f5be50 {

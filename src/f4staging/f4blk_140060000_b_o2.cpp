@@ -4,54 +4,32 @@
 #include <intrin.h>
 #include <cstdint>
 #include "TESForm.h"
+#include "BGSEquipType.h"
+#include "BGSModelMaterialSwap.h"
+#include "BGSPickupPutdownSounds.h"
+#include "TESBoundObject.h"
+#include "TESObject.h"
 
 // @f4 0x14006b000
-namespace f4m_14006b000 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool IsFormTypeChild(unsigned char);   // slot 62 in the game
-};
-
 // src: PC_PDB_2019 0x14006b000
 bool TESForm::IsFormTypeChild(unsigned char)
 {
     return false;
 }
-}   // namespace f4m_14006b000
 
 // @f4 0x14006b010
-namespace f4m_14006b010 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool IsHeadingMarker() const;   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x14006b010
 bool TESForm::IsHeadingMarker() const
 {
     return false;
 }
-}   // namespace f4m_14006b010
 
 // @f4 0x14006b020
-namespace f4m_14006b020 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool IsHeadtrackMarker() const;   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x14006b020
 bool TESForm::IsHeadtrackMarker() const
 {
     return false;
 }
-}   // namespace f4m_14006b020
 
 // @f4 0x14006b030
 namespace f4m_14006b030 {
@@ -91,20 +69,11 @@ bool AlchemyItem::IsMedicine() const
 }   // namespace f4m_14006b040
 
 // @f4 0x14006b060
-namespace f4m_14006b060 {
-class TESObject
-{
-public:
-    virtual ~TESObject();
-    virtual bool IsObject() const;   // slot 47 in the game
-};
-
 // src: PC_PDB_2019 0x14006b060
 bool TESObject::IsObject() const
 {
     return true;
 }
-}   // namespace f4m_14006b060
 
 // @f4 0x14006b070
 namespace f4m_14006b070 {
@@ -264,56 +233,29 @@ bool AlchemyItem::IsPoison() const
 }   // namespace f4m_14006b070
 
 // @f4 0x14006b090
-namespace f4m_14006b090 {
 class TESObjectREFR;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual TESObjectREFR* IsReference();   // slot 51 in the game
-};
 
 // src: PC_PDB_2019 0x14006b090
 TESObjectREFR* TESForm::IsReference()
 {
     return NULL;
 }
-}   // namespace f4m_14006b090
 
 // @f4 0x14006b0a0
-namespace f4m_14006b0a0 {
 class TESObjectREFR;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual const TESObjectREFR* IsReference() const;   // slot 50 in the game
-};
 
 // src: PC_PDB_2019 0x14006b0a0
 const TESObjectREFR* TESForm::IsReference() const
 {
     return NULL;
 }
-}   // namespace f4m_14006b0a0
 
 // @f4 0x14006b0b0
-namespace f4m_14006b0b0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool IsWater() const;   // slot 49 in the game
-};
-
 // src: PC_PDB_2019 0x14006b0b0
 bool TESForm::IsWater() const
 {
     return false;
 }
-}   // namespace f4m_14006b0b0
 
 // @f4 0x14006b0c0
 namespace f4m_14006b0c0 {
@@ -367,22 +309,13 @@ void FUN_14006b0d0(__int64 a0)
 }   // namespace f4m_14006b0d0
 
 // @f4 0x14006b0e0
-namespace f4m_14006b0e0 {
 class TESFile;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool LoadPartial(TESFile*);   // slot 10 in the game
-};
 
 // src: PC_PDB_2019 0x14006b0e0
 bool TESForm::LoadPartial(TESFile*)
 {
     return true;
 }
-}   // namespace f4m_14006b0e0
 
 // @f4 0x14006b0f0
 namespace f4m_14006b0f0 {
@@ -402,66 +335,28 @@ void* FUN_14006b0f0(AlchemyItem* self, void* a, void* b)
 }   // namespace f4m_14006b0f0
 
 // @f4 0x14006b120
-namespace f4m_14006b120 {
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void OnCheckModels();   // slot 100 in the game
-};
-
 // src: PC_PDB_2019 0x14006b120
 void TESBoundObject::OnCheckModels()
 {
 }
-}   // namespace f4m_14006b120
 
 // @f4 0x14006b130
-namespace f4m_14006b130 {
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void OnCopyReference();   // slot 101 in the game
-};
-
 // src: PC_PDB_2019 0x14006b130
 void TESBoundObject::OnCopyReference()
 {
 }
-}   // namespace f4m_14006b130
 
 // @f4 0x14006b140
-namespace f4m_14006b140 {
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void OnFinishScale();   // slot 102 in the game
-};
-
 // src: PC_PDB_2019 0x14006b140
 void TESBoundObject::OnFinishScale()
 {
 }
-}   // namespace f4m_14006b140
 
 // @f4 0x14006b150
-namespace f4m_14006b150 {
-class NiAVObject;
-
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void OnRemove3D(NiAVObject*);   // slot 99 in the game
-};
-
 // src: PC_PDB_2019 0x14006b150
 void TESBoundObject::OnRemove3D(NiAVObject*)
 {
 }
-}   // namespace f4m_14006b150
 
 // @f4 0x14006b160
 namespace f4m_14006b160 {
@@ -489,20 +384,11 @@ const ActorValueInfo& ActorValue::QALCHEMY()
 }   // namespace f4m_14006b160
 
 // @f4 0x14006b1a0
-namespace f4m_14006b1a0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool QAvailableInGame() const;   // slot 67 in the game
-};
-
 // src: PC_PDB_2019 0x14006b1a0
 bool TESForm::QAvailableInGame() const
 {
     return true;
 }
-}   // namespace f4m_14006b1a0
 
 // @f4 0x14006b1b0
 namespace f4m_14006b1b0 {
@@ -709,68 +595,32 @@ extern "C" BGSDefaultObjectManager* FUN_14006b2a0()
 }   // namespace f4m_14006b2a0
 
 // @f4 0x14006b350
-namespace f4m_14006b350 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool QIsLODLandObject() const;   // slot 35 in the game
-};
-
 // src: PC_PDB_2019 0x14006b350
 bool TESForm::QIsLODLandObject() const
 {
     return false;
 }
-}   // namespace f4m_14006b350
 
 // @f4 0x14006b360
-namespace f4m_14006b360 {
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual bool QSupportsCountPerInstance() const;   // slot 90 in the game
-};
-
 // src: PC_PDB_2019 0x14006b360
 bool TESBoundObject::QSupportsCountPerInstance() const
 {
     return false;
 }
-}   // namespace f4m_14006b360
 
 // @f4 0x14006b370
-namespace f4m_14006b370 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void SaveObjectBound();   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x14006b370
 void TESForm::SaveObjectBound()
 {
 }
-}   // namespace f4m_14006b370
 
 // @f4 0x14006b380
-namespace f4m_14006b380 {
 enum CHUNK_ID : int;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void SavePreviewTransform(CHUNK_ID);   // slot 44 in the game
-};
 
 // src: PC_PDB_2019 0x14006b380
 void TESForm::SavePreviewTransform(CHUNK_ID)
 {
 }
-}   // namespace f4m_14006b380
 
 // @f4 0x14006b390
 namespace f4m_14006b390 {
@@ -824,23 +674,11 @@ extern "C" void FUN_14006b3b0(TESObject*, bool)
 }   // namespace f4m_14006b3b0
 
 // @f4 0x14006b3c0
-namespace f4m_14006b3c0 {
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
-    void SetColorRemappingIndex(float afIndex);
-
-    char pad08[0x30];
-    float fColorRemappingIndex;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14006b3c0
 void BGSModelMaterialSwap::SetColorRemappingIndex(float afIndex)
 {
     fColorRemappingIndex = afIndex;
 }
-}   // namespace f4m_14006b3c0
 
 // @f4 0x14006b3d0
 namespace f4m_14006b3d0 {
@@ -902,24 +740,11 @@ void MagicItem::Data::SetCostOverride(int aiCostOverride)
 }   // namespace f4m_14006b3f0
 
 // @f4 0x14006b400
-namespace f4m_14006b400 {
-class BGSEquipSlot;
-
-class BGSEquipType
-{
-public:
-    virtual ~BGSEquipType();
-    virtual void SetEquipSlot(BGSEquipSlot* apSlot);   // slot 8 in the game
-
-    BGSEquipSlot* pEquipSlot;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14006b400
 void BGSEquipType::SetEquipSlot(BGSEquipSlot* apSlot)
 {
     pEquipSlot = apSlot;
 }
-}   // namespace f4m_14006b400
 
 // @f4 0x14006b410
 namespace f4m_14006b410 {
@@ -940,20 +765,11 @@ void MagicItem::Data::SetFlags(unsigned int auiFlags)
 }   // namespace f4m_14006b410
 
 // @f4 0x14006b420
-namespace f4m_14006b420 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool SetFormEditorID(const char*);   // slot 59 in the game
-};
-
 // src: PC_PDB_2019 0x14006b420
 bool TESForm::SetFormEditorID(const char*)
 {
     return true;
 }
-}   // namespace f4m_14006b420
 
 // @f4 0x14006b430
 namespace f4m_14006b430 {
@@ -977,83 +793,31 @@ void TESForm::SetFormType(ENUM_FORM_ID aType)
 }   // namespace f4m_14006b430
 
 // @f4 0x14006b440
-namespace f4m_14006b440 {
-class BGSMaterialSwap;
-
-class BGSModelMaterialSwap
-{
-public:
-    virtual ~BGSModelMaterialSwap();
-    void SetMaterialSwapForm(BGSMaterialSwap* apSwap);
-
-    char pad08[0x28];
-    BGSMaterialSwap* pSwapForm;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14006b440
 void BGSModelMaterialSwap::SetMaterialSwapForm(BGSMaterialSwap* apSwap)
 {
     pSwapForm = apSwap;
 }
-}   // namespace f4m_14006b440
 
 // @f4 0x14006b450
-namespace f4m_14006b450 {
-class BGSVoiceType;
-
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void SetObjectVoiceType(BGSVoiceType*);   // slot 91 in the game
-};
-
 // src: PC_PDB_2019 0x14006b450
 void TESBoundObject::SetObjectVoiceType(BGSVoiceType*)
 {
 }
-}   // namespace f4m_14006b450
 
 // @f4 0x14006b460
-namespace f4m_14006b460 {
-class BGSSoundDescriptorForm;
-
-class BGSPickupPutdownSounds
-{
-public:
-    virtual ~BGSPickupPutdownSounds();
-    void SetPickupSound(BGSSoundDescriptorForm* apSound);
-
-    BGSSoundDescriptorForm* pPickupSound;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14006b460
 void BGSPickupPutdownSounds::SetPickupSound(BGSSoundDescriptorForm* apSound)
 {
     pPickupSound = apSound;
 }
-}   // namespace f4m_14006b460
 
 // @f4 0x14006b470
-namespace f4m_14006b470 {
-class BGSSoundDescriptorForm;
-
-class BGSPickupPutdownSounds
-{
-public:
-    virtual ~BGSPickupPutdownSounds();
-    void SetPutdownSound(BGSSoundDescriptorForm* apSound);
-
-    char pad08[0x8];
-    BGSSoundDescriptorForm* pPutdownSound;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14006b470
 void BGSPickupPutdownSounds::SetPutdownSound(BGSSoundDescriptorForm* apSound)
 {
     pPutdownSound = apSound;
 }
-}   // namespace f4m_14006b470
 
 // @f4 0x14006b480
 namespace f4m_14006b480 {

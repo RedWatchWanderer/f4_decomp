@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ImageSpaceEffectBlurCS.h"
 
 
 // @f4 0x1428d3130
@@ -212,99 +213,39 @@ void* FUN_1428d36e0(void* apArg1, int apArg2)
 }   // namespace f4m_1428d36e0
 
 // @f4 0x1428d3740
-namespace f4m_1428d3740 {
-class ImageSpaceEffectBlurCS
-{
-public:
-    virtual ~ImageSpaceEffectBlurCS();
-    virtual void SetBlurHeight(int aiHeight);   // slot 16 in the game
-
-    char pad08[0xb4];
-    int iBlurHeight;   // 0xBC
-};
-
 // src: PC_PDB_2019 0x1428d3740
 void ImageSpaceEffectBlurCS::SetBlurHeight(int aiHeight)
 {
     iBlurHeight = aiHeight;
 }
-}   // namespace f4m_1428d3740
 
 // @f4 0x1428d3750
-namespace f4m_1428d3750 {
-class ImageSpaceEffectBlurCS
-{
-public:
-    virtual ~ImageSpaceEffectBlurCS();
-    virtual void SetBlurWidth(int aiWidth);   // slot 15 in the game
-
-    char pad08[0xb0];
-    int iBlurWidth;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x1428d3750
 void ImageSpaceEffectBlurCS::SetBlurWidth(int aiWidth)
 {
     iBlurWidth = aiWidth;
 }
-}   // namespace f4m_1428d3750
 
 // @f4 0x1428d3760
-namespace f4m_1428d3760 {
-class ImageSpaceEffectBlurCS
-{
-public:
-    virtual ~ImageSpaceEffectBlurCS();
-    virtual void SetBrightPass(bool abBrightPass);   // slot 13 in the game
-
-    char pad08[0xac];
-    bool bBrightPass;   // 0xB4
-};
-
 // src: PC_PDB_2019 0x1428d3760
 void ImageSpaceEffectBlurCS::SetBrightPass(bool abBrightPass)
 {
     bBrightPass = abBrightPass;
 }
-}   // namespace f4m_1428d3760
 
 // @f4 0x1428d3770
-namespace f4m_1428d3770 {
-class ImageSpaceEffectBlurCS
-{
-public:
-    virtual ~ImageSpaceEffectBlurCS();
-    virtual void SetHDRPass(bool abHDRPass);   // slot 14 in the game
-
-    char pad08[0xad];
-    bool bHDRPass;   // 0xB5
-};
-
 // src: PC_PDB_2019 0x1428d3770
 void ImageSpaceEffectBlurCS::SetHDRPass(bool abHDRPass)
 {
     bHDRPass = abHDRPass;
 }
-}   // namespace f4m_1428d3770
 
 // @f4 0x1428d3780
-namespace f4m_1428d3780 {
-class ImageSpaceEffectBlurCS
-{
-public:
-    virtual ~ImageSpaceEffectBlurCS();
-    virtual void SetRadius(int aiRadius);   // slot 12 in the game
-
-    char pad08[0xa8];
-    int iRadius;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x1428d3780
 void ImageSpaceEffectBlurCS::SetRadius(int aiRadius)
 {
     iRadius = aiRadius;
 }
-}   // namespace f4m_1428d3780
 
 // @f4 0x1428d3790
 namespace f4m_1428d3790 {

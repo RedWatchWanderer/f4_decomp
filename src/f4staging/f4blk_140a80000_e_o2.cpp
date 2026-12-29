@@ -4,31 +4,15 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedStringCS.h"
+#include "QuickContainerStateData.h"
 
 // @f4 0x140a8e020
-namespace f4m_140a8e020 {
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-
-    char pad00[0x8];
-};
-
-struct QuickContainerStateData
-{
-    bool HasPerkButton() const;
-
-    char pad00[0xa0];
-    BSFixedStringCS PerkButtonText;   // 0xA0
-};
-
 // src: PC_PDB_2019 0x140a8e020
 bool QuickContainerStateData::HasPerkButton() const
 {
     return PerkButtonText.QLength() != 0;
 }
-}   // namespace f4m_140a8e020
 
 // @f4 0x140a8e040
 namespace f4m_140a8e040 {

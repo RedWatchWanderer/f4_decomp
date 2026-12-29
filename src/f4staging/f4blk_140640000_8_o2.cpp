@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSSkyShaderProperty.h"
+#include "Sky.h"
+#include "Stars.h"
+#include "Sun.h"
 
 // @f4 0x1406483a0
 namespace f4m_1406483a0 {
@@ -393,27 +397,11 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 }   // namespace f4m_140648a30
 
 // @f4 0x140648a40
-namespace f4m_140648a40 {
-class Stars;
-
-class Sky
-{
-public:
-    Stars* GetStars() const;
-private:
-    virtual ~Sky();
-
-public:
-    char pad08[0x70];
-    Stars* pStars;   // 0x78
-};
-
 // src: PC_PDB_2019 0x140648a40
 Stars* Sky::GetStars() const
 {
     return pStars;
 }
-}   // namespace f4m_140648a40
 
 // @f4 0x140648a50
 namespace f4m_140648a50 {
@@ -553,80 +541,41 @@ uint8_t FUN_140648b90_Object::FUN_140648b90(int32_t index) const
 }   // namespace f4m_140648b90
 
 // @f4 0x140648bb0
-namespace f4m_140648bb0 {
-class Stars
-{
-public:
-    virtual ~Stars();
-    float GetVisibility();
-
-    char pad08[0x10];
-    float fAlpha;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140648bb0
 float Stars::GetVisibility()
 {
     return fAlpha;
 }
-}   // namespace f4m_140648bb0
 
 // @f4 0x140648bc0
-namespace f4m_140648bc0 {
 class Sun;
-
 extern float DAT_1437191f8;   // the value of the setting Sun::fSunAlphaTransTime
-
-class Sun
-{
-public:
-    static float QSunAlphaTransTime();
-};
 
 // src: PC_PDB_2019 0x140648bc0
 float Sun::QSunAlphaTransTime()
 {
     return DAT_1437191f8;
 }
-}   // namespace f4m_140648bc0
 
 // @f4 0x140648bd0
-namespace f4m_140648bd0 {
 class Sun;
-
 extern float DAT_143719210;   // the value of the setting Sun::fSunXExtreme
-
-class Sun
-{
-public:
-    static float QSunXExtreme();
-};
 
 // src: PC_PDB_2019 0x140648bd0
 float Sun::QSunXExtreme()
 {
     return DAT_143719210;
 }
-}   // namespace f4m_140648bd0
 
 // @f4 0x140648be0
-namespace f4m_140648be0 {
 class Sun;
-
 extern float DAT_143719228;   // the value of the setting Sun::fSunYExtreme
-
-class Sun
-{
-public:
-    static float QSunYExtreme();
-};
 
 // src: PC_PDB_2019 0x140648be0
 float Sun::QSunYExtreme()
 {
     return DAT_143719228;
 }
-}   // namespace f4m_140648be0
 
 // @f4 0x140648bf0
 namespace f4m_140648bf0 {
@@ -744,23 +693,11 @@ void Object_140648ca0::FUN_140648ca0(bool a_set)
 }   // namespace f4m_140648ca0
 
 // @f4 0x140648cc0
-namespace f4m_140648cc0 {
-class BSSkyShaderProperty
-{
-public:
-    virtual ~BSSkyShaderProperty();
-    void SetSkyObjectType(int type);
-
-    char pad08[0xa0];
-    int SkyObjectType;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x140648cc0
 void BSSkyShaderProperty::SetSkyObjectType(int type)
 {
     SkyObjectType = type;
 }
-}   // namespace f4m_140648cc0
 
 // @f4 0x140648cd0
 namespace f4m_140648cd0 {

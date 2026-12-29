@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "MovementParametersFixed.h"
 
 // @f4 0x1409c3110
 namespace f4m_1409c3110 {
@@ -1088,40 +1089,22 @@ float FUN_1409c3d20(Holder* self)
 }   // namespace f4m_1409c3d20
 
 // @f4 0x1409c3db0
-namespace f4m_1409c3db0 {
 extern float DAT_142c49180;   // 2.0f
-
-class MovementParametersFixed
-{
-public:
-    virtual ~MovementParametersFixed();
-    virtual float GetAcceleration() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x1409c3db0
 float MovementParametersFixed::GetAcceleration() const
 {
     return DAT_142c49180;
 }
-}   // namespace f4m_1409c3db0
 
 // @f4 0x1409c3dc0
-namespace f4m_1409c3dc0 {
 extern float DAT_142c49180;   // 2.0f
-
-class MovementParametersFixed
-{
-public:
-    virtual ~MovementParametersFixed();
-    virtual float GetDeceleration() const;   // slot 3 in the game
-};
 
 // src: PC_PDB_2019 0x1409c3dc0
 float MovementParametersFixed::GetDeceleration() const
 {
     return DAT_142c49180;
 }
-}   // namespace f4m_1409c3dc0
 
 // @f4 0x1409c3dd0
 namespace f4m_1409c3dd0 {

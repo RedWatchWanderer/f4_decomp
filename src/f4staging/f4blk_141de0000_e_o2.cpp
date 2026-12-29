@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <windows.h>
 #include <new>
+#include "hkcdStaticMeshTreeBase.h"
+#include "hkcdStaticMeshTreeDefaultDataRun.h"
 
 // @f4 0x141dee010
 namespace f4m_141dee010 {
@@ -340,22 +342,13 @@ void * hkcdFourAabb::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141dee330
 
 // @f4 0x141dee340
-namespace f4m_141dee340 {
-class hkClass;
-
 extern const hkClass DAT_14656c9d0;   // hkcdStaticMeshTreeBaseClass
-
-struct hkcdStaticMeshTreeBase
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141dee340
 const hkClass& hkcdStaticMeshTreeBase::staticClass()
 {
     return DAT_14656c9d0;
 }
-}   // namespace f4m_141dee340
 
 // @f4 0x141dee350
 namespace f4m_141dee350 {
@@ -480,22 +473,13 @@ const hkClass& hkcdStaticMeshTreeBase::Primitive::staticClass()
 }   // namespace f4m_141dee390
 
 // @f4 0x141dee3a0
-namespace f4m_141dee3a0 {
-class hkClass;
-
 extern const hkClass DAT_14656ca70;   // hkcdStaticMeshTreeDefaultDataRunClass
-
-struct hkcdStaticMeshTreeDefaultDataRun
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141dee3a0
 const hkClass& hkcdStaticMeshTreeDefaultDataRun::staticClass()
 {
     return DAT_14656ca70;
 }
-}   // namespace f4m_141dee3a0
 
 // @f4 0x141dee3b0
 namespace f4m_141dee3b0 {

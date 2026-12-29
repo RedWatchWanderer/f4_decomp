@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSGrassShaderProperty.h"
+#include "BSLightingShaderProperty.h"
+#include "BSShaderProperty.h"
 
 // @f4 0x142825230
 namespace f4m_142825230 {
@@ -145,112 +148,32 @@ void FUN_142825580(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_142825580
 
 // @f4 0x1428255c0
-namespace f4m_1428255c0 {
-class NiStream;
-
-class BSLightingShaderProperty
-{
-public:
-    virtual ~BSLightingShaderProperty();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class BSGrassShaderProperty : public BSLightingShaderProperty
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x1428255c0
 void BSGrassShaderProperty::LoadBinary(NiStream& kStream)
 {
     BSLightingShaderProperty::LoadBinary(kStream);
 }
-}   // namespace f4m_1428255c0
 
 // @f4 0x1428255d0
-namespace f4m_1428255d0 {
-class NiStream;
-
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSLightingShaderProperty : public BSShaderProperty
-{
-};
-
-class BSGrassShaderProperty : public BSLightingShaderProperty
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1428255d0
 void BSGrassShaderProperty::LinkObject(NiStream& kStream)
 {
     BSShaderProperty::LinkObject(kStream);
 }
-}   // namespace f4m_1428255d0
 
 // @f4 0x1428255e0
-namespace f4m_1428255e0 {
-class NiStream;
-
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSLightingShaderProperty : public BSShaderProperty
-{
-};
-
-class BSGrassShaderProperty : public BSLightingShaderProperty
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1428255e0
 bool BSGrassShaderProperty::RegisterStreamables(NiStream& kStream)
 {
     return BSShaderProperty::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428255e0
 
 // @f4 0x1428255f0
-namespace f4m_1428255f0 {
-class NiStream;
-
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class BSLightingShaderProperty : public BSShaderProperty
-{
-};
-
-class BSGrassShaderProperty : public BSLightingShaderProperty
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x1428255f0
 void BSGrassShaderProperty::SaveBinary(NiStream& kStream)
 {
     BSShaderProperty::SaveBinary(kStream);
 }
-}   // namespace f4m_1428255f0
 
 // @f4 0x142825600
 namespace f4m_142825600 {
@@ -334,20 +257,11 @@ void BSGrassShaderProperty::PostLinkObject(NiStream& kStream)
 }   // namespace f4m_1428256a0
 
 // @f4 0x142825820
-namespace f4m_142825820 {
-class BSGrassShaderProperty
-{
-public:
-    virtual ~BSGrassShaderProperty();
-    virtual int QShader() const;   // slot 54 in the game
-};
-
 // src: PC_PDB_2019 0x142825820
 int BSGrassShaderProperty::QShader() const
 {
     return 4;
 }
-}   // namespace f4m_142825820
 
 // @f4 0x142825830
 namespace f4m_142825830 {
@@ -371,15 +285,6 @@ void FUN_142825830(float a, float b, float c, float d)
 }   // namespace f4m_142825830
 
 // @f4 0x142825860
-namespace f4m_142825860 {
-class NiObject;
-
-class BSGrassShaderProperty
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSGrassShaderProperty {
 // src: PC_PDB_2019 0x142825860
 NiObject* Create()
@@ -387,7 +292,6 @@ NiObject* Create()
     return BSGrassShaderProperty::CreateObject();
 }
 }
-}   // namespace f4m_142825860
 
 // @f4 0x142825870
 namespace f4m_142825870 {
@@ -479,27 +383,11 @@ const NiRTTI* BSGrassShaderProperty::GetRTTI() const
 }   // namespace f4m_1428259c0
 
 // @f4 0x1428259d0
-namespace f4m_1428259d0 {
-namespace BSGraphics {
-enum TextureAddressMode : int;
-}
-
-class BSGrassShaderProperty
-{
-public:
-    virtual ~BSGrassShaderProperty();
-    virtual BSGraphics::TextureAddressMode QClampMode() const;   // slot 64 in the game
-
-    char pad08[0xe8];
-    BSGraphics::TextureAddressMode TextureClampMode;   // 0xF0
-};
-
 // src: PC_PDB_2019 0x1428259d0
 BSGraphics::TextureAddressMode BSGrassShaderProperty::QClampMode() const
 {
     return TextureClampMode;
 }
-}   // namespace f4m_1428259d0
 
 // @f4 0x1428259e0
 namespace f4m_1428259e0 {
@@ -549,22 +437,11 @@ void BSGrassShaderProperty::FUN_1428259e0(uint32_t value)
 }   // namespace f4m_1428259e0
 
 // @f4 0x1428259f0
-namespace f4m_1428259f0 {
-class BSGeometry;
-
-class BSGrassShaderProperty
-{
-public:
-    virtual ~BSGrassShaderProperty();
-    virtual bool SetupGeometry(BSGeometry*);   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x1428259f0
 bool BSGrassShaderProperty::SetupGeometry(BSGeometry*)
 {
     return true;
 }
-}   // namespace f4m_1428259f0
 
 // @f4 0x142825a00
 namespace f4m_142825a00 {

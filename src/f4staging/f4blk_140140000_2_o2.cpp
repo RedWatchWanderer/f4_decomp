@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BGSMenuDisplayObject.h"
 
 // @f4 0x140142070
 namespace f4m_140142070 {
@@ -75,19 +76,10 @@ void FUN_140142130(Self140142130* self)
 }   // namespace f4m_140142130
 
 // @f4 0x140142140
-namespace f4m_140142140 {
-class BGSMenuDisplayObject
-{
-public:
-    virtual ~BGSMenuDisplayObject();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140142140
 void BGSMenuDisplayObject::ClearDataComponent()
 {
 }
-}   // namespace f4m_140142140
 
 // @f4 0x140142150
 namespace f4m_140142150 {

@@ -5,6 +5,10 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "Scaleform_Render_BundleEntryRangeMatcher.h"
+#include "Scaleform_Render_SortKey.h"
+#include "Scaleform_Render_SortKeyInterface.h"
+#include "Scaleform_Render_TreeCacheMeshBase.h"
 
 // @f4 0x142361000
 namespace f4m_142361000 {
@@ -1073,23 +1077,14 @@ void TreeCacheContainer::HandleChanges(unsigned changeBits)
 }   // namespace f4m_142361670
 
 // @f4 0x1423619e0
-namespace f4m_1423619e0 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheMeshBase
-{
-public:
-    virtual ~TreeCacheMeshBase();
-    virtual void HandleChanges(unsigned int changeBits);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1423619e0
 void TreeCacheMeshBase::HandleChanges(unsigned int changeBits)
 {
 }
 }
 }
-}   // namespace f4m_1423619e0
 
 // @f4 0x1423619f0
 namespace f4m_1423619f0 {
@@ -1525,26 +1520,8 @@ void FUN_142361e80(PointerArray* self, uint32_t index, uint64_t* out, uint64_t v
 }   // namespace f4m_142361e80
 
 // @f4 0x142361ef0
-namespace f4m_142361ef0 {
 namespace Scaleform {
 namespace Render {
-struct SortKeyInterface
-{
-    virtual ~SortKeyInterface();
-
-    char pad08[0x4];
-    unsigned int Flags;   // 0xC
-};
-
-class SortKey
-{
-public:
-    bool MatchSingleItemOverlap(const SortKey& other);
-
-    SortKeyInterface* pImpl;   // 0x0
-    void* Data;   // 0x8
-};
-
 // src: PC_PDB_2019 0x142361ef0
 bool SortKey::MatchSingleItemOverlap(const SortKey& other)
 {
@@ -1556,21 +1533,10 @@ bool SortKey::MatchSingleItemOverlap(const SortKey& other)
 }
 }
 }
-}   // namespace f4m_142361ef0
 
 // @f4 0x142361f20
-namespace f4m_142361f20 {
 namespace Scaleform {
 namespace Render {
-class BundleEntryRange;
-
-class BundleEntryRangeMatcher
-{
-public:
-    bool Match(BundleEntryRange& other, unsigned int* mergeDepth) const;
-    void MergeMatchingChains(BundleEntryRange& other, unsigned int mergeDepth);
-};
-
 // src: PC_PDB_2019 0x142361f20
 void BundleEntryRangeMatcher::MergeMatchingChains(BundleEntryRange& other, unsigned int mergeDepth)
 {
@@ -1578,7 +1544,6 @@ void BundleEntryRangeMatcher::MergeMatchingChains(BundleEntryRange& other, unsig
 }
 }
 }
-}   // namespace f4m_142361f20
 
 // @f4 0x142361f60
 namespace f4m_142361f60 {

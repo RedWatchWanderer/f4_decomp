@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFadeNode.h"
 
 // @f4 0x140304000
 namespace f4m_140304000 {
@@ -1417,74 +1418,32 @@ void FUN_140304f40(void* self, uint32_t index)
 }   // namespace f4m_140304f40
 
 // @f4 0x140304fa0
-namespace f4m_140304fa0 {
-class BSFadeNode
-{
-public:
-    virtual ~BSFadeNode();
-    virtual BSFadeNode* IsFadeNode();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x140304fa0
 BSFadeNode* BSFadeNode::IsFadeNode()
 {
     return this;
 }
-}   // namespace f4m_140304fa0
 
 // @f4 0x140304fb0
-namespace f4m_140304fb0 {
-class BSLeafAnimNode;
-
-class BSFadeNode
-{
-public:
-    virtual ~BSFadeNode();
-    virtual BSLeafAnimNode* IsLeafAnimNode();   // slot 68 in the game
-};
-
 // src: PC_PDB_2019 0x140304fb0
 BSLeafAnimNode* BSFadeNode::IsLeafAnimNode()
 {
     return NULL;
 }
-}   // namespace f4m_140304fb0
 
 // @f4 0x140304fc0
-namespace f4m_140304fc0 {
-class BSLeafAnimNode;
-
-class BSFadeNode
-{
-public:
-    virtual ~BSFadeNode();
-    virtual const BSLeafAnimNode* IsLeafAnimNode() const;   // slot 69 in the game
-};
-
 // src: PC_PDB_2019 0x140304fc0
 const BSLeafAnimNode* BSFadeNode::IsLeafAnimNode() const
 {
     return NULL;
 }
-}   // namespace f4m_140304fc0
 
 // @f4 0x140304fd0
-namespace f4m_140304fd0 {
-class BSTreeNode;
-
-class BSFadeNode
-{
-public:
-    virtual ~BSFadeNode();
-    virtual BSTreeNode* IsTreeNode();   // slot 67 in the game
-};
-
 // src: PC_PDB_2019 0x140304fd0
 BSTreeNode* BSFadeNode::IsTreeNode()
 {
     return NULL;
 }
-}   // namespace f4m_140304fd0
 
 // @f4 0x140304fe0
 namespace f4m_140304fe0 {

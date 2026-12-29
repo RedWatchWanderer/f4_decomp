@@ -8,6 +8,9 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include <emmintrin.h>
+#include "BSQueuedResourceCollectionBase.h"
+#include "QueuedChildren.h"
+#include "QueuedFile.h"
 
 // @f4 0x141ca8080
 namespace f4m_141ca8080 {
@@ -138,25 +141,6 @@ void FUN_141ca8160(Object_141ca8160* object)
 }   // namespace f4m_141ca8160
 
 // @f4 0x141ca8180
-namespace f4m_141ca8180 {
-class QueuedChildren
-{
-public:
-    volatile unsigned int iNumChildrenFinished;   // 0x0
-};
-
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-private:
-    unsigned int GetChildCountFinished() const;
-
-public:
-    char pad08[0x48];
-    QueuedChildren* pChildren;   // 0x50
-};
-
 // src: PC_PDB_2019 0x141ca8180
 unsigned int QueuedFile::GetChildCountFinished() const
 {
@@ -166,55 +150,24 @@ unsigned int QueuedFile::GetChildCountFinished() const
     }
     return 0;
 }
-}   // namespace f4m_141ca8180
 
 // @f4 0x141ca81a0
-namespace f4m_141ca81a0 {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-private:
-    virtual void DoOnQueueMe();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141ca81a0
 void QueuedFile::DoOnQueueMe()
 {
 }
-}   // namespace f4m_141ca81a0
 
 // @f4 0x141ca81b0
-namespace f4m_141ca81b0 {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-private:
-    virtual void DoOnChildrenFinished();   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x141ca81b0
 void QueuedFile::DoOnChildrenFinished()
 {
 }
-}   // namespace f4m_141ca81b0
 
 // @f4 0x141ca81c0
-namespace f4m_141ca81c0 {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-private:
-    virtual void DoOnTaskFinished();   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141ca81c0
 void QueuedFile::DoOnTaskFinished()
 {
 }
-}   // namespace f4m_141ca81c0
 
 // @f4 0x141ca81d0
 namespace f4m_141ca81d0 {
@@ -811,28 +764,11 @@ extern "C" void FUN_141ca88f0(Cls_141ca88f0* self, uint32_t a, void* b)
 }   // namespace f4m_141ca88f0
 
 // @f4 0x141ca8960
-namespace f4m_141ca8960 {
-enum IO_TASK_PRIORITY : int;
-
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-    virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);   // slot 7 in the game
-};
-
-class BSQueuedResourceCollectionBase : public QueuedFile
-{
-public:
-    virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141ca8960
 void BSQueuedResourceCollectionBase::Requeue(IO_TASK_PRIORITY aeNewPriority)
 {
     QueuedFile::Requeue(aeNewPriority);
 }
-}   // namespace f4m_141ca8960
 
 // @f4 0x141ca8970
 namespace f4m_141ca8970 {
@@ -903,20 +839,10 @@ extern "C" void FUN_141ca89a0(FUN_141ca89a0_Struct* self)
 }   // namespace f4m_141ca89a0
 
 // @f4 0x141ca89f0
-namespace f4m_141ca89f0 {
-class BSQueuedResourceCollectionBase
-{
-public:
-    virtual ~BSQueuedResourceCollectionBase();
-protected:
-    virtual void DoOnCanceled();   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x141ca89f0
 void BSQueuedResourceCollectionBase::DoOnCanceled()
 {
 }
-}   // namespace f4m_141ca89f0
 
 // @f4 0x141ca8a00
 namespace f4m_141ca8a00 {
@@ -1160,36 +1086,16 @@ void FUN_141ca8b80(__int64 a0)
 }   // namespace f4m_141ca8b80
 
 // @f4 0x141ca8b90
-namespace f4m_141ca8b90 {
-class BSQueuedResourceCollectionBase
-{
-public:
-    virtual ~BSQueuedResourceCollectionBase();
-protected:
-    virtual void DoOnCollectionFinished();   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x141ca8b90
 void BSQueuedResourceCollectionBase::DoOnCollectionFinished()
 {
 }
-}   // namespace f4m_141ca8b90
 
 // @f4 0x141ca8ba0
-namespace f4m_141ca8ba0 {
-class BSQueuedResourceCollectionBase
-{
-public:
-    virtual ~BSQueuedResourceCollectionBase();
-protected:
-    virtual void DoRequestHandles();   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x141ca8ba0
 void BSQueuedResourceCollectionBase::DoRequestHandles()
 {
 }
-}   // namespace f4m_141ca8ba0
 
 // @f4 0x141ca8bb0
 namespace f4m_141ca8bb0 {

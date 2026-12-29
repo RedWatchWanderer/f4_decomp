@@ -5,6 +5,7 @@
 #include <stdarg.h>
 #include <new>
 #include <string.h>
+#include "Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1421d80a0
 namespace f4m_1421d80a0 {
@@ -635,16 +636,8 @@ bool FUN_1421d84a0()
 }   // namespace f4m_1421d84a0
 
 // @f4 0x1421d84b0
-namespace f4m_1421d84b0 {
 namespace Scaleform {
 namespace Render {
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-    virtual bool IsValid() const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1421d84b0
 bool MeshProvider::IsValid() const
 {
@@ -652,7 +645,6 @@ bool MeshProvider::IsValid() const
 }
 }
 }
-}   // namespace f4m_1421d84b0
 
 // @f4 0x1421d84c0
 namespace f4m_1421d84c0 {
@@ -887,25 +879,14 @@ namespace Scaleform
 }   // namespace f4m_1421d85c0
 
 // @f4 0x1421d8680
-namespace f4m_1421d8680 {
 namespace Scaleform {
 namespace Render {
-class MeshBase;
-
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-    virtual void OnEvict(MeshBase* mesh);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1421d8680
 void MeshProvider::OnEvict(MeshBase* mesh)
 {
 }
 }
 }
-}   // namespace f4m_1421d8680
 
 // @f4 0x1421d8690
 namespace f4m_1421d8690 {

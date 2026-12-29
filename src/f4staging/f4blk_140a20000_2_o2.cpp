@@ -11,6 +11,12 @@
 #include <string.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include "BSGFxShaderFXTarget.h"
+#include "HUDCompassDirectionMarker.h"
+#include "HUDCompassMarker.h"
+#include "HUDComponentBase.h"
+#include "HUDMarkerData.h"
+#include "HUDModes.h"
 
 // @f4 0x140a22000
 namespace f4m_140a22000 {
@@ -379,21 +385,11 @@ void* FUN_140a22470(void* apArg1, int apArg2)
 }   // namespace f4m_140a22470
 
 // @f4 0x140a224e0
-namespace f4m_140a224e0 {
-class HUDCompassDirectionMarker
-{
-public:
-    virtual ~HUDCompassDirectionMarker();
-private:
-    virtual bool CanBeVisible() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140a224e0
 bool HUDCompassDirectionMarker::CanBeVisible() const
 {
     return true;
 }
-}   // namespace f4m_140a224e0
 
 // @f4 0x140a224f0
 namespace f4m_140a224f0 {
@@ -440,21 +436,11 @@ bool Object_140a224f0::FUN_140a224f0()
 }   // namespace f4m_140a224f0
 
 // @f4 0x140a22500
-namespace f4m_140a22500 {
-class HUDCompassDirectionMarker
-{
-public:
-    virtual ~HUDCompassDirectionMarker();
-private:
-    virtual bool CanStickToSides() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140a22500
 bool HUDCompassDirectionMarker::CanStickToSides() const
 {
     return false;
 }
-}   // namespace f4m_140a22500
 
 // @f4 0x140a22510
 namespace f4m_140a22510 {
@@ -540,38 +526,18 @@ void FUN_140a22580(Record_140a22580* record)
 }   // namespace f4m_140a22580
 
 // @f4 0x140a22590
-namespace f4m_140a22590 {
-class HUDCompassDirectionMarker
-{
-public:
-    virtual ~HUDCompassDirectionMarker();
-private:
-    virtual bool IsDirectionMarker() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140a22590
 bool HUDCompassDirectionMarker::IsDirectionMarker() const
 {
     return true;
 }
-}   // namespace f4m_140a22590
 
 // @f4 0x140a225a0
-namespace f4m_140a225a0 {
-class HUDCompassMarker
-{
-public:
-    virtual ~HUDCompassMarker();
-private:
-    virtual bool IsDirectionMarker() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140a225a0
 bool HUDCompassMarker::IsDirectionMarker() const
 {
     return false;
 }
-}   // namespace f4m_140a225a0
 
 // @f4 0x140a225b0
 namespace f4m_140a225b0 {
@@ -595,71 +561,25 @@ bool Object_140a225b0::FUN_140a225b0()
 }   // namespace f4m_140a225b0
 
 // @f4 0x140a225c0
-namespace f4m_140a225c0 {
-class HUDCompassDirectionMarker
-{
-public:
-    virtual ~HUDCompassDirectionMarker();
-private:
-    virtual float QHeading() const;   // slot 3 in the game
-
-public:
-    char pad08[0x100];
-    float fHeading;   // 0x108
-};
-
 // src: PC_PDB_2019 0x140a225c0
 float HUDCompassDirectionMarker::QHeading() const
 {
     return fHeading;
 }
-}   // namespace f4m_140a225c0
 
 // @f4 0x140a225d0
-namespace f4m_140a225d0 {
-class HUDMarkerData
-{
-public:
-    char pad00[0x18];
-    float fHeading;   // 0x18
-};
-
-class HUDCompassMarker
-{
-public:
-    virtual ~HUDCompassMarker();
-private:
-    virtual float QHeading() const;   // slot 3 in the game
-
-public:
-    char pad08[0xb0];
-    HUDMarkerData CompassMarkerData;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x140a225d0
 float HUDCompassMarker::QHeading() const
 {
     return CompassMarkerData.fHeading;
 }
-}   // namespace f4m_140a225d0
 
 // @f4 0x140a225e0
-namespace f4m_140a225e0 {
-class HUDMarkerData
-{
-public:
-    bool QIsHostile() const;
-
-    char pad00[0x35];
-    bool bHostile;   // 0x35
-};
-
 // src: PC_PDB_2019 0x140a225e0
 bool HUDMarkerData::QIsHostile() const
 {
     return bHostile;
 }
-}   // namespace f4m_140a225e0
 
 // @f4 0x140a225f0
 namespace f4m_140a225f0 {
@@ -677,22 +597,11 @@ uint16_t FUN_140a225f0(const FieldHolder_u16_2a* holder)
 }   // namespace f4m_140a225f0
 
 // @f4 0x140a22600
-namespace f4m_140a22600 {
-class HUDMarkerData
-{
-public:
-    float QQuestMarkerDisplayDistance() const;
-
-    char pad00[0x20];
-    float fMarkerDisplayDistance;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140a22600
 float HUDMarkerData::QQuestMarkerDisplayDistance() const
 {
     return fMarkerDisplayDistance;
 }
-}   // namespace f4m_140a22600
 
 // @f4 0x140a22610
 namespace f4m_140a22610 {
@@ -992,31 +901,11 @@ void HUDActionPointMeter::FUN_140a22c10()
 }   // namespace f4m_140a22c10
 
 // @f4 0x140a22ca0
-namespace f4m_140a22ca0 {
-class BSGFxShaderFXTarget
-{
-public:
-    virtual ~BSGFxShaderFXTarget();
-    void SetToHUDColor(bool aUseWarningColor);
-
-    char pad08[0xa8];
-};
-
-class HUDComponentBase : public BSGFxShaderFXTarget
-{
-public:
-    virtual void SetColor();   // slot 6 in the game
-
-    char padB0[0x42];
-    bool DisplayWarningColor;   // 0xF2
-};
-
 // src: PC_PDB_2019 0x140a22ca0
 void HUDComponentBase::SetColor()
 {
     SetToHUDColor(DisplayWarningColor);
 }
-}   // namespace f4m_140a22ca0
 
 // @f4 0x140a22cc0
 namespace f4m_140a22cc0 {
@@ -1211,32 +1100,11 @@ bool HUDComponentBase::Impl_IsVisible()
 }   // namespace f4m_140a22db0
 
 // @f4 0x140a22e10
-namespace f4m_140a22e10 {
-class HUDModes
-{
-public:
-    char pad00[0x1c];
-    bool bCanBeVisible;   // 0x1C
-};
-
-class HUDComponentBase
-{
-public:
-    virtual ~HUDComponentBase();
-protected:
-    virtual bool IsValidHUDMode() const;   // slot 8 in the game
-
-public:
-    char pad08[0xc0];
-    HUDModes ValidHUDModes;   // 0xC8
-};
-
 // src: PC_PDB_2019 0x140a22e10
 bool HUDComponentBase::IsValidHUDMode() const
 {
     return ValidHUDModes.bCanBeVisible;
 }
-}   // namespace f4m_140a22e10
 
 // @f4 0x140a22e20
 namespace f4m_140a22e20 {

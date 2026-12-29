@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "Scaleform_Render_ProfileModifier.h"
 
 // @f4 0x142152070
 namespace f4m_142152070 {
@@ -257,16 +258,8 @@ namespace Scaleform
 }   // namespace f4m_142152170
 
 // @f4 0x1421522e0
-namespace f4m_1421522e0 {
 namespace Scaleform {
 namespace Render {
-class ProfileModifier
-{
-public:
-    virtual ~ProfileModifier();
-    virtual bool ShouldDrawCachedPrimArea() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1421522e0
 bool ProfileModifier::ShouldDrawCachedPrimArea() const
 {
@@ -274,7 +267,6 @@ bool ProfileModifier::ShouldDrawCachedPrimArea() const
 }
 }
 }
-}   // namespace f4m_1421522e0
 
 // @f4 0x1421522f0
 namespace f4m_1421522f0 {
@@ -297,16 +289,8 @@ bool ProfileViews::ShouldDrawCachedPrimArea() const
 }   // namespace f4m_1421522f0
 
 // @f4 0x142152300
-namespace f4m_142152300 {
 namespace Scaleform {
 namespace Render {
-class ProfileModifier
-{
-public:
-    virtual ~ProfileModifier();
-    virtual bool ShouldDrawMaskVisible() const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x142152300
 bool ProfileModifier::ShouldDrawMaskVisible() const
 {
@@ -314,7 +298,6 @@ bool ProfileModifier::ShouldDrawMaskVisible() const
 }
 }
 }
-}   // namespace f4m_142152300
 
 // @f4 0x142152310
 namespace f4m_142152310 {

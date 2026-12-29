@@ -6,20 +6,13 @@
 #include <string.h>
 #include <emmintrin.h>
 #include <stddef.h>
+#include "ActorMediator.h"
 
 // @f4 0x140e21080
-namespace f4m_140e21080 {
-class ActorMediator
-{
-public:
-    static void SetEventTraceActorID(unsigned int auiActorID);
-};
-
 // src: PC_PDB_2019 0x140e21080
 void ActorMediator::SetEventTraceActorID(unsigned int auiActorID)
 {
 }
-}   // namespace f4m_140e21080
 
 // @f4 0x140e21090
 namespace f4m_140e21090 {

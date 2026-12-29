@@ -402,24 +402,13 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_1417c4cc0()
 }   // namespace f4m_1417c4cc0
 
 // @f4 0x1417c4cd0
-namespace f4m_1417c4cd0 {
 class hkClassEnum;
-
-class hkClassMember
-{
-public:
-    const hkClassEnum& getEnumClass() const;
-
-    char pad00[0x10];
-    const hkClassEnum* m_enum;   // 0x10
-};
 
 // src: PC_PDB_2019 0x1417c4cd0
 const hkClassEnum& hkClassMember::getEnumClass() const
 {
     return *m_enum;
 }
-}   // namespace f4m_1417c4cd0
 
 // @f4 0x1417c4ce0
 namespace f4m_1417c4ce0 {
@@ -448,24 +437,13 @@ int hkClassMember::getCstyleArraySize() const { return m_cArraySize; }
 }   // namespace f4m_1417c4ce0
 
 // @f4 0x1417c4cf0
-namespace f4m_1417c4cf0 {
 class hkClassEnum;
-
-class hkClassMember
-{
-public:
-    const hkClassEnum& getEnumType() const;
-
-    char pad00[0x10];
-    const hkClassEnum* m_enum;   // 0x10
-};
 
 // src: PC_PDB_2019 0x1417c4cf0
 const hkClassEnum& hkClassMember::getEnumType() const
 {
     return *m_enum;
 }
-}   // namespace f4m_1417c4cf0
 
 // @f4 0x1417c4d00
 namespace f4m_1417c4d00 {

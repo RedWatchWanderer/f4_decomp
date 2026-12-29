@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142080000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AS3_CheckResult.h"
 
 
 // @f4 0x14208f060
@@ -1619,23 +1621,9 @@ bool AvmButton::DetachChild(DisplayObjectBase* child)
 }   // namespace f4m_14208f920
 
 // @f4 0x14208fb10
-namespace f4m_14208fb10 {
-namespace Scaleform {
-namespace GFx {
-class DisplayObjectBase;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmDisplayObj
-{
-public:
-    virtual ~AvmDisplayObj();
-    virtual bool DetachChild(Scaleform::GFx::DisplayObjectBase*);   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x14208fb10
 bool AvmDisplayObj::DetachChild(Scaleform::GFx::DisplayObjectBase*)
 {
@@ -1644,7 +1632,6 @@ bool AvmDisplayObj::DetachChild(Scaleform::GFx::DisplayObjectBase*)
 }
 }
 }
-}   // namespace f4m_14208fb10
 
 // @f4 0x14208fb20
 namespace f4m_14208fb20 {
@@ -1796,16 +1783,9 @@ void InteractiveObject::FUN_14208fe90()
 }   // namespace f4m_14208fe90
 
 // @f4 0x14208feb0
-namespace f4m_14208feb0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class CheckResult
-{
-public:
-    void DoNotCheck() const;
-};
-
 // src: PC_PDB_2019 0x14208feb0
 void CheckResult::DoNotCheck() const
 {
@@ -1813,7 +1793,6 @@ void CheckResult::DoNotCheck() const
 }
 }
 }
-}   // namespace f4m_14208feb0
 
 // @f4 0x14208fec0
 namespace f4m_14208fec0 {

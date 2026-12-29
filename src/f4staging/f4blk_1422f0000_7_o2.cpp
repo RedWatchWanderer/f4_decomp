@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_TextFieldDef.h"
+#include "Scaleform_GFx_TextKeyMap.h"
 
 // @f4 0x1422f7150
 namespace f4m_1422f7150 {
@@ -1530,15 +1532,8 @@ uint64_t FUN_1422f7df0(FUN_14231e9c0_Object *object)
 }   // namespace f4m_1422f7df0
 
 // @f4 0x1422f7e00
-namespace f4m_1422f7e00 {
 namespace Scaleform {
 namespace GFx {
-struct TextFieldDef
-{
-    virtual ~TextFieldDef();
-    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422f7e00
 unsigned int TextFieldDef::GetResourceTypeCode() const
 {
@@ -1546,7 +1541,6 @@ unsigned int TextFieldDef::GetResourceTypeCode() const
 }
 }
 }
-}   // namespace f4m_1422f7e00
 
 // @f4 0x1422f7e10
 namespace f4m_1422f7e10 {
@@ -1712,16 +1706,8 @@ void FUN_1422f7e70(Target_1422f7e70* target)
 }   // namespace f4m_1422f7e70
 
 // @f4 0x1422f7eb0
-namespace f4m_1422f7eb0 {
 namespace Scaleform {
 namespace GFx {
-class TextKeyMap
-{
-public:
-    TextKeyMap* InitWindowsKeyMap();
-    TextKeyMap* InitMacKeyMap();
-};
-
 // src: PC_PDB_2019 0x1422f7eb0
 TextKeyMap* TextKeyMap::InitMacKeyMap()
 {
@@ -1729,4 +1715,4 @@ TextKeyMap* TextKeyMap::InitMacKeyMap()
 }
 }
 }
-}   // namespace f4m_1422f7eb0
+

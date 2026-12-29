@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <type_traits>
+#include "MovementPostUpdateArbiter.h"
 
 // @f4 0x142539020
 namespace f4m_142539020 {
@@ -397,35 +398,18 @@ void* FUN_142539410()
 }   // namespace f4m_142539410
 
 // @f4 0x142539470
-namespace f4m_142539470 {
-class MovementPostUpdateArbiter
-{
-public:
-    virtual ~MovementPostUpdateArbiter();
-    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142539470
 unsigned char MovementPostUpdateArbiter::GetArbiterSaveType() const
 {
     return 3;
 }
-}   // namespace f4m_142539470
 
 // @f4 0x142539480
-namespace f4m_142539480 {
-class MovementPostUpdateArbiter
-{
-public:
-    static unsigned char QClassArbiterSaveType();
-};
-
 // src: PC_PDB_2019 0x142539480
 unsigned char MovementPostUpdateArbiter::QClassArbiterSaveType()
 {
     return 3;
 }
-}   // namespace f4m_142539480
 
 // @f4 0x142539490
 namespace f4m_142539490 {

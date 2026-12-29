@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "REFREventCallbacks_IEventCallback.h"
+#include "TerminalRunResultsCallback.h"
 
 // @f4 0x140bd3040
 namespace f4m_140bd3040 {
@@ -142,30 +144,11 @@ void FUN_140bd3170(Object* apThis)
 }   // namespace f4m_140bd3170
 
 // @f4 0x140bd31e0
-namespace f4m_140bd31e0 {
-class BSStorage;
-
-namespace REFREventCallbacks {
-class IEventCallback
-{
-public:
-    virtual ~IEventCallback();
-    virtual bool Save(BSStorage& arkStorage) const;   // slot 2 in the game
-};
-}
-
-class TerminalRunResultsCallback : public REFREventCallbacks::IEventCallback
-{
-public:
-    virtual bool Save(BSStorage& arkStorage) const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140bd31e0
 bool TerminalRunResultsCallback::Save(BSStorage& arkStorage) const
 {
     return REFREventCallbacks::IEventCallback::Save(arkStorage);
 }
-}   // namespace f4m_140bd31e0
 
 // @f4 0x140bd31f0
 namespace f4m_140bd31f0 {

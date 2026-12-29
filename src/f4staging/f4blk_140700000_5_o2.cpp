@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BGSVisitProceduresInitActorLocation.h"
+#include "PACKAGE_DATA.h"
+#include "PathingRequestFly.h"
+#include "TESPackage.h"
 
 // @f4 0x140705010
 namespace f4m_140705010 {
@@ -556,28 +560,11 @@ void FUN_1407055e0(void*, IProcedure* product)
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140705600
-namespace f4m_140705600 {
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;   // 0x0
-};
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    bool GetMustReachLocation() const;
-
-    char pad08[0x18];
-    PACKAGE_DATA PackData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140705600
 bool TESPackage::GetMustReachLocation() const
 {
     return ((PackData.iPackFlags >> 1) & 1) ? true : false;
 }
-}   // namespace f4m_140705600
 
 // @f4 0x140705610
 namespace f4m_140705610 {
@@ -724,42 +711,18 @@ void FUN_1407056d0(void* self, float value)
 }   // namespace f4m_1407056d0
 
 // @f4 0x1407056e0
-namespace f4m_1407056e0 {
-class BGSVisitProceduresInitActorLocation
-{
-public:
-    virtual ~BGSVisitProceduresInitActorLocation();
-    void SetRandomizeLocationAtPerimeter(bool abRandomize);
-
-    char pad08[0x15];
-    bool bRandomizeLocationAtPerimeter;   // 0x1D
-};
-
 // src: PC_PDB_2019 0x1407056e0
 void BGSVisitProceduresInitActorLocation::SetRandomizeLocationAtPerimeter(bool abRandomize)
 {
     bRandomizeLocationAtPerimeter = abRandomize;
 }
-}   // namespace f4m_1407056e0
 
 // @f4 0x1407056f0
-namespace f4m_1407056f0 {
-class PathingRequestFly
-{
-public:
-    virtual ~PathingRequestFly();
-    void SetUseHeightOffset(bool abUseOffset);
-
-    char pad08[0x154];
-    bool bUseHeightOffset;   // 0x15C
-};
-
 // src: PC_PDB_2019 0x1407056f0
 void PathingRequestFly::SetUseHeightOffset(bool abUseOffset)
 {
     bUseHeightOffset = abUseOffset;
 }
-}   // namespace f4m_1407056f0
 
 // @f4 0x140705700
 namespace f4m_140705700 {

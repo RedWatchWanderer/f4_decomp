@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "Scaleform_GFx_DisplayObjectBase.h"
 
 // @f4 0x1421e8050
 namespace f4m_1421e8050 {
@@ -474,22 +475,14 @@ namespace Scaleform { namespace Render
 }   // namespace f4m_1421e8470
 
 // @f4 0x1421e84a0
-namespace f4m_1421e84a0 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjectBase
-{
-public:
-    void SetDirtyFlag();
-};
-
 // src: PC_PDB_2019 0x1421e84a0
 void DisplayObjectBase::SetDirtyFlag()
 {
 }
 }
 }
-}   // namespace f4m_1421e84a0
 
 // @f4 0x1421e84b0
 namespace f4m_1421e84b0 {

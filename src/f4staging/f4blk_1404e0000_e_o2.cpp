@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <limits.h>
+#include "Script.h"
 
 // @f4 0x1404ee030
 namespace f4m_1404ee030 {
@@ -710,23 +711,13 @@ int FUN_1404eeb80(Closable221* self)
 }   // namespace f4m_1404eeb80
 
 // @f4 0x1404eebb0
-namespace f4m_1404eebb0 {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
-class Script
-{
-public:
-    static bool UnimplementedFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1404eebb0
-bool Script::UnimplementedFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::UnimplementedFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return false;
 }
-}   // namespace f4m_1404eebb0
 
 // @f4 0x1404eebc0
 namespace f4m_1404eebc0 {

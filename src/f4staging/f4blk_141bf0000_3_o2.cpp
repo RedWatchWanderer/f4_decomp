@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <array>
 #include <string.h>
+#include "NiBoundingVolume.h"
 
 // @f4 0x141bf30e0
 namespace f4m_141bf30e0 {
@@ -222,20 +223,10 @@ NiObject* NiStream::FUN_141bf3500()
 }   // namespace f4m_141bf3500
 
 // @f4 0x141bf3570
-namespace f4m_141bf3570 {
-class NiStream;
-
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);   // slot 0 in the game
-};
-
 // src: PC_PDB_2019 0x141bf3570
 void NiBoundingVolume::LoadBinary(NiStream&)
 {
 }
-}   // namespace f4m_141bf3570
 
 // @f4 0x141bf3580
 namespace f4m_141bf3580 {

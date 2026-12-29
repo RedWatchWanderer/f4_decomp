@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSShaderProperty.h"
+#include "NiObjectNET.h"
+#include "NiProperty.h"
+#include "NiShadeProperty.h"
 
 // @f4 0x1427bb0a0
 namespace f4m_1427bb0a0 {
@@ -319,23 +323,11 @@ int FUN_1427bb710() { return 0; }
 }   // namespace f4m_1427bb710
 
 // @f4 0x1427bb720
-namespace f4m_1427bb720 {
-class NiCloningProcess;
-class NiObject;
-
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    virtual NiObject* CreateClone(NiCloningProcess& arCloneData);   // slot 26 in the game
-};
-
 // src: PC_PDB_2019 0x1427bb720
 NiObject* BSShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 {
     return NULL;
 }
-}   // namespace f4m_1427bb720
 
 // @f4 0x1427bb730
 namespace f4m_1427bb730 {
@@ -404,52 +396,18 @@ void Object_1427bb7b0::FUN_1427bb7b0(void* argument)
 }   // namespace f4m_1427bb7b0
 
 // @f4 0x1427bb7c0
-namespace f4m_1427bb7c0 {
-class NiStream;
-
-class NiShadeProperty
-{
-public:
-    virtual ~NiShadeProperty();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSShaderProperty : public NiShadeProperty
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1427bb7c0
 void BSShaderProperty::LinkObject(NiStream& kStream)
 {
     NiShadeProperty::LinkObject(kStream);
 }
-}   // namespace f4m_1427bb7c0
 
 // @f4 0x1427bb7d0
-namespace f4m_1427bb7d0 {
-class NiStream;
-
-class NiShadeProperty
-{
-public:
-    virtual ~NiShadeProperty();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSShaderProperty : public NiShadeProperty
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1427bb7d0
 bool BSShaderProperty::RegisterStreamables(NiStream& kStream)
 {
     return NiShadeProperty::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1427bb7d0
 
 // @f4 0x1427bb7e0
 namespace f4m_1427bb7e0 {
@@ -559,22 +517,11 @@ void BSShaderProperty::FUN_1427bb7e0(NiStream& stream)
 }   // namespace f4m_1427bb7e0
 
 // @f4 0x1427bb850
-namespace f4m_1427bb850 {
-class NiObject;
-
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    virtual bool IsEqual(NiObject*);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1427bb850
 bool BSShaderProperty::IsEqual(NiObject*)
 {
     return false;
 }
-}   // namespace f4m_1427bb850
 
 // @f4 0x1427bb860
 namespace f4m_1427bb860 {
@@ -656,36 +603,11 @@ void ShaderProperty::FUN_1427bb860(NiStream& stream, ShaderTextureData* data) {
 }   // namespace f4m_1427bb860
 
 // @f4 0x1427bb940
-namespace f4m_1427bb940 {
-class NiStream;
-
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
-};
-
-class NiProperty : public NiObjectNET
-{
-};
-
-class NiShadeProperty : public NiProperty
-{
-};
-
-class BSShaderProperty : public NiShadeProperty
-{
-public:
-    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
-};
-
 // src: PC_PDB_2019 0x1427bb940
 void BSShaderProperty::PostLinkObject(NiStream& kStream)
 {
     NiObjectNET::PostLinkObject(kStream);
 }
-}   // namespace f4m_1427bb940
 
 // @f4 0x1427bb9d0
 namespace f4m_1427bb9d0 {
@@ -735,22 +657,11 @@ extern "C" void FUN_1427bb9d0(Cls_1427bb9d0* self)
 }   // namespace f4m_1427bb9d0
 
 // @f4 0x1427bba50
-namespace f4m_1427bba50 {
-class BSGeometry;
-
-class BSShaderProperty
-{
-public:
-    virtual ~BSShaderProperty();
-    virtual bool SetupGeometry(BSGeometry*);   // slot 42 in the game
-};
-
 // src: PC_PDB_2019 0x1427bba50
 bool BSShaderProperty::SetupGeometry(BSGeometry*)
 {
     return true;
 }
-}   // namespace f4m_1427bba50
 
 // @f4 0x1427bba60
 namespace f4m_1427bba60 {

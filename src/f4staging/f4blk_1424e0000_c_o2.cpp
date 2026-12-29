@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "MovementControllerAI.h"
 
 // @f4 0x1424ec270
 namespace f4m_1424ec270 {
@@ -165,19 +166,10 @@ void* FUN_1424ec560(Self_1424ec560* object)
 }   // namespace f4m_1424ec560
 
 // @f4 0x1424ec590
-namespace f4m_1424ec590 {
-class MovementControllerAI
-{
-public:
-    virtual ~MovementControllerAI();
-    virtual void Init();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1424ec590
 void MovementControllerAI::Init()
 {
 }
-}   // namespace f4m_1424ec590
 
 // @f4 0x1424ec8d0
 namespace f4m_1424ec8d0 {

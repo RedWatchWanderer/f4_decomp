@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "CombatBehaviorContextChargingMovement.h"
 
 // @f4 0x140847160
 namespace f4m_140847160 {
@@ -162,15 +163,7 @@ float CombatBehaviorContextChargingMovement::CalcFlipDynamicObjectChance()
 }   // namespace f4m_140847160
 
 // @f4 0x140847470
-namespace f4m_140847470 {
 extern float DAT_142c48d60;   // 1.0f
-
-class CombatBehaviorContextChargingMovement
-{
-public:
-    bool CheckShouldFlipThrow(bool abVeryNear);
-    float CalcFlipVeryNearDynamicObjectChance();
-};
 
 // src: PC_PDB_2019 0x140847470
 float CombatBehaviorContextChargingMovement::CalcFlipVeryNearDynamicObjectChance()
@@ -180,7 +173,6 @@ float CombatBehaviorContextChargingMovement::CalcFlipVeryNearDynamicObjectChance
     }
     return 0.0f;
 }
-}   // namespace f4m_140847470
 
 // @f4 0x140847de0
 namespace f4m_140847de0 {

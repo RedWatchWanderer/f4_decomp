@@ -5,6 +5,10 @@
 #include <cstring>
 #include <string.h>
 #include <new>
+#include "NiExtraData.h"
+#include "NiSwitchStringExtraData.h"
+#include "NiTriBasedGeomData.h"
+#include "NiTriShapeData.h"
 
 // @f4 0x141bd5000
 namespace f4m_141bd5000 {
@@ -398,52 +402,18 @@ void Data::FUN_141bd55a0(Stream& stream){FUN_141b96400(stream);Load(stream.under
 }   // namespace f4m_141bd55a0
 
 // @f4 0x141bd5660
-namespace f4m_141bd5660 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiSwitchStringExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd5660
 void NiSwitchStringExtraData::LinkObject(NiStream& kStream)
 {
     NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd5660
 
 // @f4 0x141bd5670
-namespace f4m_141bd5670 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiSwitchStringExtraData : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd5670
 bool NiSwitchStringExtraData::RegisterStreamables(NiStream& kStream)
 {
     return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd5670
 
 // @f4 0x141bd5680
 namespace f4m_141bd5680 {
@@ -864,52 +834,18 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
 }   // namespace f4m_141bd5be0
 
 // @f4 0x141bd5d10
-namespace f4m_141bd5d10 {
-class NiStream;
-
-class NiTriBasedGeomData
-{
-public:
-    virtual ~NiTriBasedGeomData();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiTriShapeData : public NiTriBasedGeomData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd5d10
 void NiTriShapeData::LinkObject(NiStream& kStream)
 {
     NiTriBasedGeomData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd5d10
 
 // @f4 0x141bd5d20
-namespace f4m_141bd5d20 {
-class NiStream;
-
-class NiTriBasedGeomData
-{
-public:
-    virtual ~NiTriBasedGeomData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiTriShapeData : public NiTriBasedGeomData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd5d20
 bool NiTriShapeData::RegisterStreamables(NiStream& kStream)
 {
     return NiTriBasedGeomData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd5d20
 
 // @f4 0x141bd5d30
 namespace f4m_141bd5d30 {

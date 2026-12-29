@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <d3d11.h>
 #include "Setting.h"
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_StructuredBuffer.h"
 
 // @f4 0x141d14410
 namespace f4m_141d14410 {
@@ -1115,30 +1117,13 @@ void fn_141d14d00(FormatDesc_141d14d00* desc, bool srgb) {
 }   // namespace f4m_141d14d00
 
 // @f4 0x141d14e40
-namespace f4m_141d14e40 {
-struct ID3D11Query;
-
 namespace BSGraphics {
-class StructuredBuffer
-{
-public:
-    char pad00[0x20];
-    ID3D11Query* pQuery;   // 0x20
-};
-
-class Renderer
-{
-public:
-    bool IsBufferWritePending(StructuredBuffer& arStructuredBuffer);
-};
-
 // src: PC_PDB_2019 0x141d14e40
 bool Renderer::IsBufferWritePending(StructuredBuffer& arStructuredBuffer)
 {
     return arStructuredBuffer.pQuery != NULL;
 }
 }
-}   // namespace f4m_141d14e40
 
 // @f4 0x141d14e50
 namespace f4m_141d14e50 {

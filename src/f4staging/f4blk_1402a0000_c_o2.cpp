@@ -5,6 +5,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <type_traits>
+#include "BGSBaseAlias.h"
 
 // @f4 0x1402ac0e0
 namespace f4m_1402ac0e0 {
@@ -731,23 +732,11 @@ void* FUN_1402aca30(Obj* self) { return self->m_type == 5 ? self->m_value : 0; }
 }   // namespace f4m_1402aca30
 
 // @f4 0x1402aca40
-namespace f4m_1402aca40 {
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-    unsigned int QFillType() const;
-
-    char pad08[0x18];
-    unsigned short eFillType;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1402aca40
 unsigned int BGSBaseAlias::QFillType() const
 {
     return eFillType;
 }
-}   // namespace f4m_1402aca40
 
 // @f4 0x1402aca50
 namespace f4m_1402aca50 {

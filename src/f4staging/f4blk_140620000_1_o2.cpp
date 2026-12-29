@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "TESTopicInfo.h"
 
 // @f4 0x140621210
 namespace f4m_140621210 {
@@ -1107,16 +1108,6 @@ void TESTopicInfo::SetChallengeLevel(CHARISMA_CHALLENGE_DIFFICULTY aueLevel)
 }   // namespace f4m_140621b00
 
 // @f4 0x140621c80
-namespace f4m_140621c80 {
-enum CHARISMA_CHALLENGE_DIFFICULTY : int;
-
-class TESTopicInfo
-{
-public:
-    CHARISMA_CHALLENGE_DIFFICULTY GetChallengeLevel() const;
-    bool IsRepeatableSpeechChallenge() const;
-};
-
 // src: PC_PDB_2019 0x140621c80
 bool TESTopicInfo::IsRepeatableSpeechChallenge() const
 {
@@ -1132,7 +1123,6 @@ bool TESTopicInfo::IsRepeatableSpeechChallenge() const
     }
     return flag;
 }
-}   // namespace f4m_140621c80
 
 // @f4 0x140621d50
 namespace f4m_140621d50 {

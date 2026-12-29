@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSPathBuilder.h"
+#include "NullPathBuilderTracker.h"
 
 // @f4 0x142520350
 namespace f4m_142520350 {
@@ -228,36 +230,16 @@ void FUN_142520570(void* self)
 }   // namespace f4m_142520570
 
 // @f4 0x142520590
-namespace f4m_142520590 {
-class BSPathingLocation;
-
-class NullPathBuilderTracker
-{
-public:
-    virtual ~NullPathBuilderTracker();
-    virtual void TrackMessageWithPathingLocation(const BSPathingLocation&, unsigned int, const char*, char*);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142520590
 void NullPathBuilderTracker::TrackMessageWithPathingLocation(const BSPathingLocation&, unsigned int, const char*, char*)
 {
 }
-}   // namespace f4m_142520590
 
 // @f4 0x1425205a0
-namespace f4m_1425205a0 {
-class NullPathBuilderTracker
-{
-public:
-    virtual ~NullPathBuilderTracker();
-    virtual void TrackMessage(unsigned int, const char*, char*);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1425205a0
 void NullPathBuilderTracker::TrackMessage(unsigned int, const char*, char*)
 {
 }
-}   // namespace f4m_1425205a0
 
 // @f4 0x1425205b0
 namespace f4m_1425205b0 {
@@ -424,20 +406,11 @@ extern "C" void FUN_1425206a0(Cls_1425206a0* self)
 }   // namespace f4m_1425206a0
 
 // @f4 0x142520bf0
-namespace f4m_142520bf0 {
-class BSPathBuilder
-{
-public:
-    virtual ~BSPathBuilder();
-    virtual bool CheckSearchFinished() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142520bf0
 bool BSPathBuilder::CheckSearchFinished() const
 {
     return true;
 }
-}   // namespace f4m_142520bf0
 
 // @f4 0x142520c00
 namespace f4m_142520c00 {

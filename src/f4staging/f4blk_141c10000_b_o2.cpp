@@ -4,6 +4,10 @@
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSBlendTreadTransfInterpolator.h"
+#include "BSMultiTargetTreadTransfController.h"
+#include "NiInterpController.h"
+#include "NiTimeController.h"
 
 // @f4 0x141c1b020
 namespace f4m_141c1b020 {
@@ -73,21 +77,10 @@ Entry_141c1b080* FUN_141c1b080(const EntryTable_141c1b080* table, uint16_t index
 }   // namespace f4m_141c1b080
 
 // @f4 0x141c1b0a0
-namespace f4m_141c1b0a0 {
-class NiInterpolator;
-
-class BSMultiTargetTreadTransfController
-{
-public:
-    virtual ~BSMultiTargetTreadTransfController();
-    virtual void SetInterpolator(NiInterpolator*, unsigned short);   // slot 55 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b0a0
 void BSMultiTargetTreadTransfController::SetInterpolator(NiInterpolator*, unsigned short)
 {
 }
-}   // namespace f4m_141c1b0a0
 
 // @f4 0x141c1b0b0
 namespace f4m_141c1b0b0 {
@@ -217,39 +210,17 @@ Entry_141c1b130* FUN_141c1b130(const EntryTable_141c1b130* table, uint16_t index
 }   // namespace f4m_141c1b130
 
 // @f4 0x141c1b150
-namespace f4m_141c1b150 {
-class NiInterpolator;
-
-class BSMultiTargetTreadTransfController
-{
-public:
-    virtual ~BSMultiTargetTreadTransfController();
-    virtual void SynchronizePoseInterpolator(NiInterpolator*, unsigned short);   // slot 59 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b150
 void BSMultiTargetTreadTransfController::SynchronizePoseInterpolator(NiInterpolator*, unsigned short)
 {
 }
-}   // namespace f4m_141c1b150
 
 // @f4 0x141c1b160
-namespace f4m_141c1b160 {
-class NiInterpolator;
-
-class BSMultiTargetTreadTransfController
-{
-public:
-    virtual ~BSMultiTargetTreadTransfController();
-    virtual NiInterpolator* CreatePoseInterpolator(unsigned short);   // slot 58 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b160
 NiInterpolator* BSMultiTargetTreadTransfController::CreatePoseInterpolator(unsigned short)
 {
     return NULL;
 }
-}   // namespace f4m_141c1b160
 
 // @f4 0x141c1b170
 namespace f4m_141c1b170 {
@@ -417,15 +388,6 @@ void Object_141c1b430::FUN_141c1b430(Inner_141c1b430* a_object)
 }   // namespace f4m_141c1b430
 
 // @f4 0x141c1b450
-namespace f4m_141c1b450 {
-class NiObject;
-
-class BSMultiTargetTreadTransfController
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSMultiTargetTreadTransfController {
 // src: PC_PDB_2019 0x141c1b450
 NiObject* Create()
@@ -433,7 +395,6 @@ NiObject* Create()
     return BSMultiTargetTreadTransfController::CreateObject();
 }
 }
-}   // namespace f4m_141c1b450
 
 // @f4 0x141c1b460
 namespace f4m_141c1b460 {
@@ -539,166 +500,53 @@ const NiRTTI* BSMultiTargetTreadTransfController::GetRTTI() const
 }   // namespace f4m_141c1b5d0
 
 // @f4 0x141c1b5e0
-namespace f4m_141c1b5e0 {
-class BSBlendTreadTransfInterpolator
-{
-public:
-    virtual ~BSBlendTreadTransfInterpolator();
-    float QCurrLerp();
-
-    char pad08[0x40];
-    float fCurrLerp;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141c1b5e0
 float BSBlendTreadTransfInterpolator::QCurrLerp()
 {
     return fCurrLerp;
 }
-}   // namespace f4m_141c1b5e0
 
 // @f4 0x141c1b5f0
-namespace f4m_141c1b5f0 {
-class NiCloningProcess;
-
-class NiTimeController
-{
-public:
-    void CopyMembers(NiTimeController* pkDest, NiCloningProcess& kCloning);
-};
-
-class NiInterpController : public NiTimeController
-{
-public:
-    void CopyMembers(NiInterpController* pkDest, NiCloningProcess& kCloning);
-};
-
 // src: PC_PDB_2019 0x141c1b5f0
 void NiInterpController::CopyMembers(NiInterpController* pkDest, NiCloningProcess& kCloning)
 {
     NiTimeController::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141c1b5f0
 
 // @f4 0x141c1b600
-namespace f4m_141c1b600 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiInterpController : public NiTimeController
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b600
 void NiInterpController::LoadBinary(NiStream& kStream)
 {
     NiTimeController::LoadBinary(kStream);
 }
-}   // namespace f4m_141c1b600
 
 // @f4 0x141c1b610
-namespace f4m_141c1b610 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiInterpController : public NiTimeController
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b610
 void NiInterpController::LinkObject(NiStream& kStream)
 {
     NiTimeController::LinkObject(kStream);
 }
-}   // namespace f4m_141c1b610
 
 // @f4 0x141c1b620
-namespace f4m_141c1b620 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiInterpController : public NiTimeController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b620
 bool NiInterpController::RegisterStreamables(NiStream& kStream)
 {
     return NiTimeController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c1b620
 
 // @f4 0x141c1b630
-namespace f4m_141c1b630 {
-class NiStream;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiInterpController : public NiTimeController
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b630
 void NiInterpController::SaveBinary(NiStream& kStream)
 {
     NiTimeController::SaveBinary(kStream);
 }
-}   // namespace f4m_141c1b630
 
 // @f4 0x141c1b640
-namespace f4m_141c1b640 {
-class NiObject;
-
-class NiTimeController
-{
-public:
-    virtual ~NiTimeController();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiInterpController : public NiTimeController
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c1b640
 bool NiInterpController::IsEqual(NiObject* pkObject)
 {
     return NiTimeController::IsEqual(pkObject);
 }
-}   // namespace f4m_141c1b640
 
 // @f4 0x141c1b650
 namespace f4m_141c1b650 {

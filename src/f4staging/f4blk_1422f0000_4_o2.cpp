@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1422f0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_HeapPT_Granulator.h"
+#include "Scaleform_HeapPT_SysAllocGranulator.h"
 
 
 // @f4 0x1422f4090
@@ -325,27 +327,8 @@ void* FUN_1422f4260(Object* apArg1)
 }   // namespace f4m_1422f4260
 
 // @f4 0x1422f4270
-namespace f4m_1422f4270 {
 namespace Scaleform {
 namespace HeapPT {
-class Granulator
-{
-public:
-    char pad00[0x90];
-    unsigned __int64 Footprint;   // 0x90
-};
-
-class SysAllocGranulator
-{
-public:
-    virtual ~SysAllocGranulator();
-    virtual unsigned __int64 GetFootprint() const;   // slot 11 in the game
-
-    Granulator* pGranulator;   // 0x8
-    char pad10[0x20];
-    unsigned __int64 SysDirectFootprint;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1422f4270
 unsigned __int64 SysAllocGranulator::GetFootprint() const
 {
@@ -353,7 +336,6 @@ unsigned __int64 SysAllocGranulator::GetFootprint() const
 }
 }
 }
-}   // namespace f4m_1422f4270
 
 // @f4 0x1422f4280
 namespace f4m_1422f4280 {

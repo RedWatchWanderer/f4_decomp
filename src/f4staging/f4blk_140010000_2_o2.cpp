@@ -7,6 +7,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "BGSPackageDataBool.h"
+#include "IProcedure.h"
+#include "IProcedureTreeExecState.h"
 
 // @f4 0x140012000
 namespace f4m_140012000 {
@@ -373,23 +376,13 @@ void* FUN_140012310()
 }   // namespace f4m_140012310
 
 // @f4 0x140012320
-namespace f4m_140012320 {
-class BSFixedString;
-
 extern const BSFixedString DAT_145a02fb8;   // kPackageDataBoolTypeName
-
-class BGSPackageDataBool
-{
-public:
-    static const BSFixedString& QTypeS();
-};
 
 // src: PC_PDB_2019 0x140012320
 const BSFixedString& BGSPackageDataBool::QTypeS()
 {
     return DAT_145a02fb8;
 }
-}   // namespace f4m_140012320
 
 // @f4 0x140012330
 namespace f4m_140012330 {
@@ -676,37 +669,16 @@ void EntryDBBase_1400124f0::ReleaseEntry(Entry_1400124f0* apEntry, uint32_t auiS
 }   // namespace f4m_1400124f0
 
 // @f4 0x1400126a0
-namespace f4m_1400126a0 {
-class IProcedure
-{
-public:
-    virtual ~IProcedure();
-    virtual void Save();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1400126a0
 void IProcedure::Save()
 {
 }
-}   // namespace f4m_1400126a0
 
 // @f4 0x1400126b0
-namespace f4m_1400126b0 {
-class BGSSaveFormBuffer;
-class CustomActorPackageData;
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void SaveGame(BGSSaveFormBuffer*, CustomActorPackageData*);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1400126b0
 void IProcedureTreeExecState::SaveGame(BGSSaveFormBuffer*, CustomActorPackageData*)
 {
 }
-}   // namespace f4m_1400126b0
 
 // @f4 0x1400126c0
 namespace f4m_1400126c0 {

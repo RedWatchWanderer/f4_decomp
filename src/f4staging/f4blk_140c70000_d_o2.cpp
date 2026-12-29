@@ -5,86 +5,45 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "OwnedCameraEffectController.h"
+#include "OwnedController.h"
+#include "ReferenceEffectController.h"
+#include "WeaponEnchantmentController.h"
 
 // @f4 0x140c7d020
-namespace f4m_140c7d020 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual float GetParticleAttachExtent();   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d020
 float ReferenceEffectController::GetParticleAttachExtent()
 {
     return 0.0f;
 }
-}   // namespace f4m_140c7d020
 
 // @f4 0x140c7d030
-namespace f4m_140c7d030 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetUseParticleAttachExtent() const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d030
 bool ReferenceEffectController::GetUseParticleAttachExtent() const
 {
     return false;
 }
-}   // namespace f4m_140c7d030
 
 // @f4 0x140c7d040
-namespace f4m_140c7d040 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetDoParticles() const;   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d040
 bool ReferenceEffectController::GetDoParticles() const
 {
     return true;
 }
-}   // namespace f4m_140c7d040
 
 // @f4 0x140c7d050
-namespace f4m_140c7d050 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetParticlesUseLocalSpace() const;   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d050
 bool ReferenceEffectController::GetParticlesUseLocalSpace() const
 {
     return false;
 }
-}   // namespace f4m_140c7d050
 
 // @f4 0x140c7d060
-namespace f4m_140c7d060 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetUseRootWorldRotate() const;   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d060
 bool ReferenceEffectController::GetUseRootWorldRotate() const
 {
     return false;
 }
-}   // namespace f4m_140c7d060
 
 // @f4 0x140c7d070
 namespace f4m_140c7d070 {
@@ -154,151 +113,66 @@ bool ReferenceEffectController::FUN_140c7d070()
 }   // namespace f4m_140c7d070
 
 // @f4 0x140c7d0b0
-namespace f4m_140c7d0b0 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetClearWhenCellIsUnloaded() const;   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d0b0
 bool ReferenceEffectController::GetClearWhenCellIsUnloaded() const
 {
     return false;
 }
-}   // namespace f4m_140c7d0b0
 
 // @f4 0x140c7d0c0
-namespace f4m_140c7d0c0 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool EffectShouldFaceTarget() const;   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d0c0
 bool ReferenceEffectController::EffectShouldFaceTarget() const
 {
     return false;
 }
-}   // namespace f4m_140c7d0c0
 
 // @f4 0x140c7d0d0
-namespace f4m_140c7d0d0 {
-class TESObjectREFR;
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual TESObjectREFR* GetFacingTarget() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d0d0
 TESObjectREFR* ReferenceEffectController::GetFacingTarget() const
 {
     return NULL;
 }
-}   // namespace f4m_140c7d0d0
 
 // @f4 0x140c7d0e0
-namespace f4m_140c7d0e0 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetShaderUseParentCell() const;   // slot 25 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d0e0
 bool ReferenceEffectController::GetShaderUseParentCell() const
 {
     return true;
 }
-}   // namespace f4m_140c7d0e0
 
 // @f4 0x140c7d0f0
-namespace f4m_140c7d0f0 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool EffectAttachesToCamera() const;   // slot 26 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d0f0
 bool ReferenceEffectController::EffectAttachesToCamera() const
 {
     return false;
 }
-}   // namespace f4m_140c7d0f0
 
 // @f4 0x140c7d100
-namespace f4m_140c7d100 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool EffectRotatesWithCamera() const;   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d100
 bool ReferenceEffectController::EffectRotatesWithCamera() const
 {
     return false;
 }
-}   // namespace f4m_140c7d100
 
 // @f4 0x140c7d110
-namespace f4m_140c7d110 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetAllowTargetRoot() const;   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d110
 bool ReferenceEffectController::GetAllowTargetRoot() const
 {
     return true;
 }
-}   // namespace f4m_140c7d110
 
 // @f4 0x140c7d120
-namespace f4m_140c7d120 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool IsReadyForAttach() const;   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d120
 bool ReferenceEffectController::IsReadyForAttach() const
 {
     return true;
 }
-}   // namespace f4m_140c7d120
 
 // @f4 0x140c7d130
-namespace f4m_140c7d130 {
-class NiPoint3;
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual void SetWindPoint(const NiPoint3&);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d130
 void ReferenceEffectController::SetWindPoint(const NiPoint3&)
 {
 }
-}   // namespace f4m_140c7d130
 
 // @f4 0x140c7d140
 namespace f4m_140c7d140 {
@@ -317,56 +191,23 @@ const void* BGSProcedureRangeExecState::FUN_140c7d140() const
 }   // namespace f4m_140c7d140
 
 // @f4 0x140c7d150
-namespace f4m_140c7d150 {
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual bool GetAllowNo3D() const;   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d150
 bool ReferenceEffectController::GetAllowNo3D() const
 {
     return false;
 }
-}   // namespace f4m_140c7d150
 
 // @f4 0x140c7d160
-namespace f4m_140c7d160 {
-class BGSSaveGameBuffer;
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-protected:
-    virtual void SaveGame(BGSSaveGameBuffer*) const;   // slot 33 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d160
 void ReferenceEffectController::SaveGame(BGSSaveGameBuffer*) const
 {
 }
-}   // namespace f4m_140c7d160
 
 // @f4 0x140c7d170
-namespace f4m_140c7d170 {
-class BGSLoadGameBuffer;
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-protected:
-    virtual void LoadGame(BGSLoadGameBuffer*);   // slot 34 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d170
 void ReferenceEffectController::LoadGame(BGSLoadGameBuffer*)
 {
 }
-}   // namespace f4m_140c7d170
 
 // @f4 0x140c7d180
 namespace f4m_140c7d180 {
@@ -405,45 +246,18 @@ CameraTarget* FUN_140c7d180(CameraEffectController* controller)
 }   // namespace f4m_140c7d180
 
 // @f4 0x140c7d1d0
-namespace f4m_140c7d1d0 {
-class BGSArtObject;
-
-class OwnedController
-{
-public:
-    virtual ~OwnedController();
-    virtual BGSArtObject* GetHitEffectArt() const;   // slot 12 in the game
-
-    char pad08[0x8];
-    BGSArtObject* pArt;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140c7d1d0
 BGSArtObject* OwnedController::GetHitEffectArt() const
 {
     return pArt;
 }
-}   // namespace f4m_140c7d1d0
 
 // @f4 0x140c7d1e0
-namespace f4m_140c7d1e0 {
-class TESEffectShader;
-
-class OwnedController
-{
-public:
-    virtual ~OwnedController();
-    virtual TESEffectShader* GetHitEffectShader() const;   // slot 13 in the game
-
-    TESEffectShader* pShader;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140c7d1e0
 TESEffectShader* OwnedController::GetHitEffectShader() const
 {
     return pShader;
 }
-}   // namespace f4m_140c7d1e0
 
 // @f4 0x140c7d1f0
 namespace f4m_140c7d1f0 {
@@ -487,20 +301,11 @@ extern "C" void* FUN_140c7d210(void* self)
 }   // namespace f4m_140c7d210
 
 // @f4 0x140c7d260
-namespace f4m_140c7d260 {
-class OwnedController
-{
-public:
-    virtual ~OwnedController();
-    virtual bool GetManagerHandlesSaveLoad() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d260
 bool OwnedController::GetManagerHandlesSaveLoad() const
 {
     return true;
 }
-}   // namespace f4m_140c7d260
 
 // @f4 0x140c7d270
 namespace f4m_140c7d270 {
@@ -683,55 +488,25 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
 }   // namespace f4m_140c7d5a0
 
 // @f4 0x140c7d660
-namespace f4m_140c7d660 {
-class OwnedCameraEffectController
-{
-public:
-    virtual ~OwnedCameraEffectController();
-    virtual bool EffectAttachesToCamera() const;   // slot 26 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d660
 bool OwnedCameraEffectController::EffectAttachesToCamera() const
 {
     return true;
 }
-}   // namespace f4m_140c7d660
 
 // @f4 0x140c7d670
-namespace f4m_140c7d670 {
-class OwnedCameraEffectController
-{
-public:
-    virtual ~OwnedCameraEffectController();
-    virtual bool EffectRotatesWithCamera() const;   // slot 27 in the game
-
-    char pad08[0x20];
-    bool bInheritRotation;   // 0x28
-};
-
 // src: PC_PDB_2019 0x140c7d670
 bool OwnedCameraEffectController::EffectRotatesWithCamera() const
 {
     return bInheritRotation;
 }
-}   // namespace f4m_140c7d670
 
 // @f4 0x140c7d680
-namespace f4m_140c7d680 {
-class OwnedCameraEffectController
-{
-public:
-    virtual ~OwnedCameraEffectController();
-    virtual bool GetClearWhenCellIsUnloaded() const;   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x140c7d680
 bool OwnedCameraEffectController::GetClearWhenCellIsUnloaded() const
 {
     return true;
 }
-}   // namespace f4m_140c7d680
 
 // @f4 0x140c7d690
 namespace f4m_140c7d690 {
@@ -2064,62 +1839,25 @@ void* FUN_140c7ddc0(UnkObject* self) {
 }   // namespace f4m_140c7ddc0
 
 // @f4 0x140c7ddd0
-namespace f4m_140c7ddd0 {
-class BGSArtObject;
-
-class WeaponEnchantmentController
-{
-public:
-    virtual ~WeaponEnchantmentController();
-    virtual BGSArtObject* GetHitEffectArt() const;   // slot 12 in the game
-
-    char pad08[0x18];
-    BGSArtObject* pArt;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140c7ddd0
 BGSArtObject* WeaponEnchantmentController::GetHitEffectArt() const
 {
     return pArt;
 }
-}   // namespace f4m_140c7ddd0
 
 // @f4 0x140c7dde0
-namespace f4m_140c7dde0 {
-class TESEffectShader;
-
-class WeaponEnchantmentController
-{
-public:
-    virtual ~WeaponEnchantmentController();
-    virtual TESEffectShader* GetHitEffectShader() const;   // slot 13 in the game
-
-    char pad08[0x10];
-    TESEffectShader* pShader;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140c7dde0
 TESEffectShader* WeaponEnchantmentController::GetHitEffectShader() const
 {
     return pShader;
 }
-}   // namespace f4m_140c7dde0
 
 // @f4 0x140c7ddf0
-namespace f4m_140c7ddf0 {
-class WeaponEnchantmentController
-{
-public:
-    virtual ~WeaponEnchantmentController();
-    virtual bool GetManagerHandlesSaveLoad() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x140c7ddf0
 bool WeaponEnchantmentController::GetManagerHandlesSaveLoad() const
 {
     return false;
 }
-}   // namespace f4m_140c7ddf0
 
 // @f4 0x140c7de00
 namespace f4m_140c7de00 {

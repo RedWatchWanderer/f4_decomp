@@ -5,126 +5,46 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPSysFieldMagnitudeCtlr.h"
+#include "NiPSysFieldMaxDistanceCtlr.h"
+#include "NiPSysFieldModifier.h"
+#include "NiPSysGravityFieldModifier.h"
+#include "NiPSysModifierFloatCtlr.h"
 
 // @f4 0x141c720d0
-namespace f4m_141c720d0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c720d0
 void NiPSysFieldMagnitudeCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c720d0
 
 // @f4 0x141c720e0
-namespace f4m_141c720e0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c720e0
 void NiPSysFieldMagnitudeCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c720e0
 
 // @f4 0x141c720f0
-namespace f4m_141c720f0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c720f0
 bool NiPSysFieldMagnitudeCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c720f0
 
 // @f4 0x141c72100
-namespace f4m_141c72100 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c72100
 void NiPSysFieldMagnitudeCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c72100
 
 // @f4 0x141c72110
-namespace f4m_141c72110 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c72110
 bool NiPSysFieldMagnitudeCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c72110
 
 // @f4 0x141c721d0
 namespace f4m_141c721d0 {
@@ -280,15 +200,6 @@ void Object_141c722e0::FUN_141c722e0(float a_value)
 }   // namespace f4m_141c722e0
 
 // @f4 0x141c722f0
-namespace f4m_141c722f0 {
-class NiObject;
-
-class NiPSysFieldMagnitudeCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysFieldMagnitudeCtlr {
 // src: PC_PDB_2019 0x141c722f0
 NiObject* Create()
@@ -296,7 +207,6 @@ NiObject* Create()
     return NiPSysFieldMagnitudeCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c722f0
 
 // @f4 0x141c72300
 namespace f4m_141c72300 {
@@ -350,23 +260,11 @@ const NiRTTI* NiPSysFieldMagnitudeCtlr::GetRTTI() const
 }   // namespace f4m_141c72380
 
 // @f4 0x141c72390
-namespace f4m_141c72390 {
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    void SetMagnitude(float fMagnitude);
-
-    char pad08[0x30];
-    float m_fMagnitude;   // 0x38
-};
-
 // src: PC_PDB_2019 0x141c72390
 void NiPSysFieldModifier::SetMagnitude(float fMagnitude)
 {
     m_fMagnitude = fMagnitude;
 }
-}   // namespace f4m_141c72390
 
 // @f4 0x141c723a0
 namespace f4m_141c723a0 {
@@ -419,124 +317,39 @@ NiObject* FUN_141c723a0(NiPSysFieldMaxDistanceCtlr* self, NiCloningProcess* clon
 }   // namespace f4m_141c723a0
 
 // @f4 0x141c72480
-namespace f4m_141c72480 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c72480
 void NiPSysFieldMaxDistanceCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c72480
 
 // @f4 0x141c72490
-namespace f4m_141c72490 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c72490
 void NiPSysFieldMaxDistanceCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c72490
 
 // @f4 0x141c724a0
-namespace f4m_141c724a0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c724a0
 bool NiPSysFieldMaxDistanceCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c724a0
 
 // @f4 0x141c724b0
-namespace f4m_141c724b0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c724b0
 void NiPSysFieldMaxDistanceCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c724b0
 
 // @f4 0x141c724c0
-namespace f4m_141c724c0 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c724c0
 bool NiPSysFieldMaxDistanceCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c724c0
 
 // @f4 0x141c72580
 namespace f4m_141c72580 {
@@ -695,15 +508,6 @@ void NiPSysFieldMaxDistanceCtlr::FUN_141c72690(float value)
 }   // namespace f4m_141c72690
 
 // @f4 0x141c726b0
-namespace f4m_141c726b0 {
-class NiObject;
-
-class NiPSysFieldMaxDistanceCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysFieldMaxDistanceCtlr {
 // src: PC_PDB_2019 0x141c726b0
 NiObject* Create()
@@ -711,7 +515,6 @@ NiObject* Create()
     return NiPSysFieldMaxDistanceCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c726b0
 
 // @f4 0x141c726c0
 namespace f4m_141c726c0 {
@@ -765,25 +568,12 @@ const NiRTTI* NiPSysFieldMaxDistanceCtlr::GetRTTI() const
 }   // namespace f4m_141c72740
 
 // @f4 0x141c72750
-namespace f4m_141c72750 {
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    void SetMaxDistance(float fMaxDistance);
-
-    char pad08[0x3c];
-    float m_fMaxDistance;   // 0x44
-    float m_fMaxDistanceSqr;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141c72750
 void NiPSysFieldModifier::SetMaxDistance(float fMaxDistance)
 {
     m_fMaxDistance = fMaxDistance;
     m_fMaxDistanceSqr = fMaxDistance * fMaxDistance;
 }
-}   // namespace f4m_141c72750
 
 // @f4 0x141c72760
 namespace f4m_141c72760 {
@@ -919,52 +709,18 @@ void FUN_141c72870(NiPSysGravityFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c72870
 
 // @f4 0x141c728c0
-namespace f4m_141c728c0 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysGravityFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c728c0
 void NiPSysGravityFieldModifier::LinkObject(NiStream& kStream)
 {
     NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c728c0
 
 // @f4 0x141c728d0
-namespace f4m_141c728d0 {
-class NiStream;
-
-class NiPSysFieldModifier
-{
-public:
-    virtual ~NiPSysFieldModifier();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysGravityFieldModifier : public NiPSysFieldModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c728d0
 bool NiPSysGravityFieldModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c728d0
 
 // @f4 0x141c728e0
 namespace f4m_141c728e0 {

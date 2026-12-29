@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "CombatManager.h"
 
 // @f4 0x141085040
 namespace f4m_141085040 {
@@ -505,83 +506,31 @@ bool CombatManager::GetHostileToActorsTargets(Actor* apActor, Actor* apAttacker)
 }   // namespace f4m_141085440
 
 // @f4 0x141085560
-namespace f4m_141085560 {
-class Actor;
-class CombatGroup;
-
-class CombatManager
-{
-public:
-    void TargetLocalActor(Actor* apActor, CombatGroup* apGroup);
-    void NotifyCombatGroupAddedTarget(CombatGroup* apGroup, Actor* apTarget);
-};
-
 // src: PC_PDB_2019 0x141085560
 void CombatManager::NotifyCombatGroupAddedTarget(CombatGroup* apGroup, Actor* apTarget)
 {
     TargetLocalActor(apTarget, apGroup);
 }
-}   // namespace f4m_141085560
 
 // @f4 0x141085580
-namespace f4m_141085580 {
-class Actor;
-class CombatGroup;
-
-class CombatManager
-{
-public:
-    void UntargetLocalActor(Actor* apActor, CombatGroup* apGroup);
-    void NotifyCombatGroupRemovedTarget(CombatGroup* apGroup, Actor* apTarget);
-};
-
 // src: PC_PDB_2019 0x141085580
 void CombatManager::NotifyCombatGroupRemovedTarget(CombatGroup* apGroup, Actor* apTarget)
 {
     UntargetLocalActor(apTarget, apGroup);
 }
-}   // namespace f4m_141085580
 
 // @f4 0x1410855a0
-namespace f4m_1410855a0 {
-class Actor;
-class CombatGroup;
-
-class CombatManager
-{
-public:
-    void AddLocalActor(Actor* apActor);
-    void NotifyCombatGroupAddedMember(CombatGroup*, Actor* apMember);
-
-    char pad00[0x54];
-    unsigned int uiCombatantCount;   // 0x54
-};
-
 // src: PC_PDB_2019 0x1410855a0
 void CombatManager::NotifyCombatGroupAddedMember(CombatGroup*, Actor* apMember)
 {
     AddLocalActor(apMember);
     ++uiCombatantCount;
 }
-}   // namespace f4m_1410855a0
 
 // @f4 0x1410855c0
-namespace f4m_1410855c0 {
-class Actor;
-class CombatGroup;
-
-class CombatManager
-{
-public:
-    void NotifyCombatGroupRemovedMember(CombatGroup*, Actor*);
-
-    char pad00[0x54];
-    unsigned int uiCombatantCount;   // 0x54
-};
-
 // src: PC_PDB_2019 0x1410855c0
 void CombatManager::NotifyCombatGroupRemovedMember(CombatGroup*, Actor*)
 {
     --uiCombatantCount;
 }
-}   // namespace f4m_1410855c0
+

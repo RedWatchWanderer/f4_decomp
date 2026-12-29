@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "SpectatorPackage.h"
 
 // @f4 0x140f5a280
 namespace f4m_140f5a280 {
@@ -328,23 +329,11 @@ uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
 }   // namespace f4m_140f5a570
 
 // @f4 0x140f5a5a0
-namespace f4m_140f5a5a0 {
-class SpectatorPackage
-{
-public:
-    virtual ~SpectatorPackage();
-    float GetEventRadius() const;
-
-    char pad08[0xd0];
-    float fEventRadius;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x140f5a5a0
 float SpectatorPackage::GetEventRadius() const
 {
     return fEventRadius;
 }
-}   // namespace f4m_140f5a5a0
 
 // @f4 0x140f5a5b0
 namespace f4m_140f5a5b0 {

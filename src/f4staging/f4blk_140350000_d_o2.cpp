@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSCombinedCellGeometryDB_DBTraits.h"
 
 // @f4 0x14035d080
 namespace f4m_14035d080 {
@@ -336,26 +337,13 @@ void Holder_14035d2a0::FUN_14035d2a0()
 }   // namespace f4m_14035d2a0
 
 // @f4 0x14035d320
-namespace f4m_14035d320 {
-namespace BSResource {
-struct ID;
-}
-
 namespace BGSCombinedCellGeometryDB {
-class Data;
-
-struct DBTraits
-{
-    static bool IsReleasable(const BSResource::ID&, Data* const&);
-};
-
 // src: PC_PDB_2019 0x14035d320
 bool DBTraits::IsReleasable(const BSResource::ID&, Data* const&)
 {
     return true;
 }
 }
-}   // namespace f4m_14035d320
 
 // @f4 0x14035d330
 namespace f4m_14035d330 {

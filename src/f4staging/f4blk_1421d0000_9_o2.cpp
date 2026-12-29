@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1421d9050
 namespace f4m_1421d9050 {
@@ -389,23 +390,14 @@ template class ShapeDataFloatTempl<
 }   // namespace f4m_1421d9400
 
 // @f4 0x1421d9870
-namespace f4m_1421d9870 {
 namespace Scaleform {
 namespace Render {
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-    virtual void Release();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1421d9870
 void MeshProvider::Release()
 {
 }
 }
 }
-}   // namespace f4m_1421d9870
 
 // @f4 0x1421d9880
 namespace f4m_1421d9880 {

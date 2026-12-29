@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "HUDComponentBase.h"
 
 // @f4 0x140a09050
 namespace f4m_140a09050 {
@@ -393,22 +394,11 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
 }   // namespace f4m_140a09580
 
 // @f4 0x140a095c0
-namespace f4m_140a095c0 {
-class HUDDataBase;
-
-class HUDComponentBase
-{
-public:
-    virtual ~HUDComponentBase();
-    virtual bool ProcessHUDMessage(const HUDDataBase&);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140a095c0
 bool HUDComponentBase::ProcessHUDMessage(const HUDDataBase&)
 {
     return false;
 }
-}   // namespace f4m_140a095c0
 
 // @f4 0x140a095d0
 namespace f4m_140a095d0 {

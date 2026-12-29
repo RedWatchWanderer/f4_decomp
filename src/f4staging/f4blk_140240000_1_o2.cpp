@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BGSListForm.h"
 
 // @f4 0x140241100
 namespace f4m_140241100 {
@@ -567,22 +568,11 @@ bool PowerGrid::CollectNodesExcludingEdge(TESObjectREFR* apNode, BSScrapArray<TE
 }   // namespace f4m_140241670
 
 // @f4 0x1402418f0
-namespace f4m_1402418f0 {
-class TESForm;
-
-class BGSListForm
-{
-public:
-    int GetItemIndex(const TESForm* apForm) const;
-    bool ContainsItem(const TESForm* apForm) const;
-};
-
 // src: PC_PDB_2019 0x1402418f0
 bool BGSListForm::ContainsItem(const TESForm* apForm) const
 {
     return GetItemIndex(apForm) >= 0;
 }
-}   // namespace f4m_1402418f0
 
 // @f4 0x140241910
 namespace f4m_140241910 {

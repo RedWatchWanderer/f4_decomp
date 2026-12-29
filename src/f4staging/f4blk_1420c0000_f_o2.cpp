@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AvmSpriteBase.h"
 
 // @f4 0x1420cfb10
 namespace f4m_1420cfb10 {
@@ -173,20 +175,9 @@ void Scaleform::GFx::AS3::Traits::FUN_1420cfc30(bool isFinal)
 }   // namespace f4m_1420cfc30
 
 // @f4 0x1420cfc50
-namespace f4m_1420cfc50 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmDisplayObj
-{
-public:
-    virtual ~AvmDisplayObj();
-    void SetFirstFrameCalledFlag(bool v);
-
-    char pad08[0x28];
-    unsigned char Flags;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1420cfc50
 void AvmDisplayObj::SetFirstFrameCalledFlag(bool v)
 {
@@ -198,7 +189,6 @@ void AvmDisplayObj::SetFirstFrameCalledFlag(bool v)
 }
 }
 }
-}   // namespace f4m_1420cfc50
 
 // @f4 0x1420cfc60
 namespace f4m_1420cfc60 {
@@ -298,25 +288,14 @@ void Multiname::SetFromQName(Value const& nameVal) {
 }   // namespace f4m_1420cfcc0
 
 // @f4 0x1420cfd20
-namespace f4m_1420cfd20 {
 namespace Scaleform {
 namespace GFx {
-class Sprite;
-
-class AvmSpriteBase
-{
-public:
-    virtual ~AvmSpriteBase();
-    virtual void SetHitAreaNotify(Sprite* phitArea);   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x1420cfd20
 void AvmSpriteBase::SetHitAreaNotify(Sprite* phitArea)
 {
 }
 }
 }
-}   // namespace f4m_1420cfd20
 
 // @f4 0x1420cfd30
 namespace f4m_1420cfd30 {

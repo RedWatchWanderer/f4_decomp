@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Instances_fl_geom_Rectangle.h"
 
 // @f4 0x1423d31f0
 namespace f4m_1423d31f0 {
@@ -434,26 +435,11 @@ void Vector3D::scaleBy(const Value&, double factor)
 }   // namespace f4m_1423d3c00
 
 // @f4 0x1423d3c30
-namespace f4m_1423d3c30 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_geom {
-class Rectangle
-{
-public:
-    void setEmpty(const Scaleform::GFx::AS3::Value& result);
-};
-
 // src: PC_PDB_2019 0x1423d3c30
 void Rectangle::setEmpty(const Scaleform::GFx::AS3::Value& result)
 {
@@ -463,7 +449,6 @@ void Rectangle::setEmpty(const Scaleform::GFx::AS3::Value& result)
 }
 }
 }
-}   // namespace f4m_1423d3c30
 
 // @f4 0x1423d3c40
 namespace f4m_1423d3c40 {

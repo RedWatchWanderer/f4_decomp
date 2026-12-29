@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSiStateTaggingStateListener.h"
 
 // @f4 0x14171c1b0
 namespace f4m_14171c1b0 {
@@ -928,22 +929,13 @@ void FUN_14171c9b0(void)
 }   // namespace f4m_14171c9b0
 
 // @f4 0x14171c9c0
-namespace f4m_14171c9c0 {
 class hkbStateListener;
-
-class BSiStateTaggingStateListener
-{
-public:
-    virtual ~BSiStateTaggingStateListener();
-    virtual hkbStateListener* clone();   // slot 7 in the game
-};
 
 // src: PC_PDB_2019 0x14171c9c0
 hkbStateListener* BSiStateTaggingStateListener::clone()
 {
     return NULL;
 }
-}   // namespace f4m_14171c9c0
 
 // @f4 0x14171c9d0
 namespace f4m_14171c9d0 {

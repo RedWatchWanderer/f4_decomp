@@ -7,20 +7,13 @@
 #include "BSSimpleList.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSGameSound.h"
 
 // @f4 0x141aef030
-namespace f4m_141aef030 {
-class BSGameSound
-{
-protected:
-    virtual void OutputModelChangedImpl();   // slot 0 in the game
-};
-
 // src: PC_PDB_2019 0x141aef030
 void BSGameSound::OutputModelChangedImpl()
 {
 }
-}   // namespace f4m_141aef030
 
 // @f4 0x141aef0a0
 namespace f4m_141aef0a0 {

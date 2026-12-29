@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include "TESObjectREFR.h"
+#include "DialogueCameraState.h"
 
 // @f4 0x14083b040
 namespace f4m_14083b040 {
@@ -25,25 +26,6 @@ void PositionedObject::FUN_14083b040(NiPoint3* out) const
 }   // namespace f4m_14083b040
 
 // @f4 0x14083b070
-namespace f4m_14083b070 {
-class NiPoint3
-{
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-    float z;   // 0x8
-};
-
-class DialogueCameraState
-{
-public:
-    virtual ~DialogueCameraState();
-    void SetCameraRotation(float afXRot, float afYRot, float afZRot);
-
-    char pad08[0x1ec];
-    NiPoint3 CamRotation;   // 0x1F4
-};
-
 // src: PC_PDB_2019 0x14083b070
 void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float afZRot)
 {
@@ -51,7 +33,6 @@ void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float af
     CamRotation.y = afYRot;
     CamRotation.z = afZRot;
 }
-}   // namespace f4m_14083b070
 
 // @f4 0x14083b090
 namespace f4m_14083b090 {
@@ -116,18 +97,7 @@ void FUN_14083b0c0(ReferenceHolder180* holder, HandleTargetReference* const* sou
 }   // namespace f4m_14083b0c0
 
 // @f4 0x14083b110
-namespace f4m_14083b110 {
 extern bool DAT_14374d370;   // the value of the setting bDialgoueCameraPlayShootCameras
-
-class DialogueCameraState
-{
-public:
-    virtual ~DialogueCameraState();
-    void SetPlayOpening(bool abPlayOpening);
-
-    char pad08[0x211];
-    bool bPlayOpening;   // 0x219
-};
 
 // src: PC_PDB_2019 0x14083b110
 void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
@@ -136,45 +106,20 @@ void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
         bPlayOpening = abPlayOpening;
     }
 }
-}   // namespace f4m_14083b110
 
 // @f4 0x14083b130
-namespace f4m_14083b130 {
-class DialogueCameraState
-{
-public:
-    virtual ~DialogueCameraState();
-    void SetEnteredFrom1stP(bool abEnteredFrom1stP);
-
-    char pad08[0x213];
-    bool bEnteredFrom1stP;   // 0x21B
-};
-
 // src: PC_PDB_2019 0x14083b130
 void DialogueCameraState::SetEnteredFrom1stP(bool abEnteredFrom1stP)
 {
     bEnteredFrom1stP = abEnteredFrom1stP;
 }
-}   // namespace f4m_14083b130
 
 // @f4 0x14083b140
-namespace f4m_14083b140 {
-class DialogueCameraState
-{
-public:
-    virtual ~DialogueCameraState();
-    void SetAllow1stP(bool abAllow1stP);
-
-    char pad08[0x214];
-    bool bAllow1stP;   // 0x21C
-};
-
 // src: PC_PDB_2019 0x14083b140
 void DialogueCameraState::SetAllow1stP(bool abAllow1stP)
 {
     bAllow1stP = abAllow1stP;
 }
-}   // namespace f4m_14083b140
 
 // @f4 0x14083b150
 namespace f4m_14083b150 {
@@ -483,16 +428,7 @@ void DialogueCameraState::PlayEventCamera(BGSCameraShot* apCamera, TESObjectREFR
 }   // namespace f4m_14083b210
 
 // @f4 0x14083b310
-namespace f4m_14083b310 {
 extern bool DAT_145a59161;   // bDelayClearData
-
-class DialogueCameraState
-{
-public:
-    void CheckClearData();
-protected:
-    void ClearData();
-};
 
 // src: PC_PDB_2019 0x14083b310
 void DialogueCameraState::CheckClearData()
@@ -503,7 +439,6 @@ void DialogueCameraState::CheckClearData()
         DAT_145a59161 = false;
     }
 }
-}   // namespace f4m_14083b310
 
 // @f4 0x14083b340
 namespace f4m_14083b340 {

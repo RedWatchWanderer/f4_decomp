@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BGSMessage.h"
 
 // @f4 0x1404b6000
 namespace f4m_1404b6000 {
@@ -557,25 +558,11 @@ size_t BSStringT<char, -1, DynamicMemoryManagementPol>::QByteLengthWithNull() co
 }   // namespace f4m_1404b6600
 
 // @f4 0x1404b6630
-namespace f4m_1404b6630 {
-class TESQuest;
-
-class BGSMessage
-{
-public:
-    virtual ~BGSMessage();
-    TESQuest* QOwnerQuest() const;
-
-    char pad08[0x48];
-    TESQuest* pOwnerQuest;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1404b6630
 TESQuest* BGSMessage::QOwnerQuest() const
 {
     return pOwnerQuest;
 }
-}   // namespace f4m_1404b6630
 
 // @f4 0x1404b6640
 namespace f4m_1404b6640 {

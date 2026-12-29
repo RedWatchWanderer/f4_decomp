@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "hkDebugDisplayProcess.h"
 
 // @f4 0x1418ea000
 namespace f4m_1418ea000 {
@@ -1535,19 +1536,11 @@ void* FUN_1418ea8f0()
 }   // namespace f4m_1418ea8f0
 
 // @f4 0x1418ea900
-namespace f4m_1418ea900 {
-class hkDebugDisplayProcess
-{
-public:
-    static const char* getName();
-};
-
 // src: PC_PDB_2019 0x1418ea900
 const char* hkDebugDisplayProcess::getName()
 {
     return "Debug Display";
 }
-}   // namespace f4m_1418ea900
 
 // @f4 0x1418ea910
 namespace f4m_1418ea910 {

@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <vector>
 #include "BSTArray.h"
+#include "BSPlatform_BSModsManager.h"
 
 // @f4 0x14257c020
 namespace f4m_14257c020 {
@@ -679,36 +680,20 @@ void FUN_14257cc30_Settings::FUN_14257cc30()
 }   // namespace f4m_14257cc30
 
 // @f4 0x14257cc60
-namespace f4m_14257cc60 {
 namespace BSPlatform {
-class BSModsManager
-{
-public:
-    void Shutdown();
-};
-
 // src: PC_PDB_2019 0x14257cc60
 void BSModsManager::Shutdown()
 {
 }
 }
-}   // namespace f4m_14257cc60
 
 // @f4 0x14257cc70
-namespace f4m_14257cc70 {
 namespace BSPlatform {
-class BSModsManager
-{
-public:
-    void Update();
-};
-
 // src: PC_PDB_2019 0x14257cc70
 void BSModsManager::Update()
 {
 }
 }
-}   // namespace f4m_14257cc70
 
 // @f4 0x14257cc80
 namespace f4m_14257cc80 {

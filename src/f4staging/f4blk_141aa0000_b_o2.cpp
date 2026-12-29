@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hkMemoryMeshBody.h"
 
 // @f4 0x141aab010
 namespace f4m_141aab010 {
@@ -123,23 +124,13 @@ hkObj* target_141aab170(hkObj* self, uint32_t flags) {
 }   // namespace f4m_141aab170
 
 // @f4 0x141aab1e0
-namespace f4m_141aab1e0 {
-class hkClass;
-
 extern const hkClass DAT_145b0c800;   // hkMemoryMeshBodyClass
-
-class hkMemoryMeshBody
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141aab1e0
 const hkClass& hkMemoryMeshBody::staticClass()
 {
     return DAT_145b0c800;
 }
-}   // namespace f4m_141aab1e0
 
 // @f4 0x141aab1f0
 namespace f4m_141aab1f0 {

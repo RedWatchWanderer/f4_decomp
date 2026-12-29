@@ -7,6 +7,9 @@
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BGSDirectionalAmbientLightingColors.h"
+#include "BGSLightingTemplate.h"
+#include "INTERIOR_DATA.h"
 
 // @f4 0x140379000
 namespace f4m_140379000 {
@@ -64,29 +67,11 @@ float Unknown140379040::FUN_140379040() const
 }   // namespace f4m_140379040
 
 // @f4 0x140379050
-namespace f4m_140379050 {
-struct INTERIOR_DATA
-{
-    char pad00[0xc];
-    float fFogNear;   // 0xC
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataFogNearPlane(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379050
 void BGSLightingTemplate::SetDataFogNearPlane(float afVal)
 {
     Data.fFogNear = afVal;
 }
-}   // namespace f4m_140379050
 
 // @f4 0x140379060
 namespace f4m_140379060 {
@@ -112,29 +97,11 @@ float Unknown140379060::FUN_140379060() const
 }   // namespace f4m_140379060
 
 // @f4 0x140379070
-namespace f4m_140379070 {
-struct INTERIOR_DATA
-{
-    char pad00[0x10];
-    float fFogFar;   // 0x10
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataFogFarPlane(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379070
 void BGSLightingTemplate::SetDataFogFarPlane(float afVal)
 {
     Data.fFogFar = afVal;
 }
-}   // namespace f4m_140379070
 
 // @f4 0x140379080
 namespace f4m_140379080 {
@@ -170,29 +137,11 @@ float Unknown140379080::FUN_140379080() const
 }   // namespace f4m_140379080
 
 // @f4 0x140379090
-namespace f4m_140379090 {
-struct INTERIOR_DATA
-{
-    char pad00[0x5c];
-    float fFogHeightMid;   // 0x5C
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataFogHeightMid(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379090
 void BGSLightingTemplate::SetDataFogHeightMid(float afVal)
 {
     Data.fFogHeightMid = afVal;
 }
-}   // namespace f4m_140379090
 
 // @f4 0x1403790a0
 namespace f4m_1403790a0 {
@@ -269,79 +218,25 @@ float Unknown140379100::FUN_140379100() const
 }   // namespace f4m_140379100
 
 // @f4 0x140379110
-namespace f4m_140379110 {
-struct INTERIOR_DATA
-{
-    char pad00[0x24];
-    float fFogPower;   // 0x24
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataFogPower(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379110
 void BGSLightingTemplate::SetDataFogPower(float afVal)
 {
     Data.fFogPower = afVal;
 }
-}   // namespace f4m_140379110
 
 // @f4 0x140379120
-namespace f4m_140379120 {
-struct INTERIOR_DATA
-{
-    char pad00[0x4c];
-    float fFogClamp;   // 0x4C
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    float GetDataFogClamp();
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379120
 float BGSLightingTemplate::GetDataFogClamp()
 {
     return Data.fFogClamp;
 }
-}   // namespace f4m_140379120
 
 // @f4 0x140379130
-namespace f4m_140379130 {
-struct INTERIOR_DATA
-{
-    char pad00[0x4c];
-    float fFogClamp;   // 0x4C
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataFogClamp(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379130
 void BGSLightingTemplate::SetDataFogClamp(float afVal)
 {
     Data.fFogClamp = afVal;
 }
-}   // namespace f4m_140379130
 
 // @f4 0x140379140
 namespace f4m_140379140 {
@@ -362,154 +257,46 @@ void FUN_140379150(void* self, float value)
 }   // namespace f4m_140379150
 
 // @f4 0x140379160
-namespace f4m_140379160 {
-struct INTERIOR_DATA
-{
-    char pad00[0x20];
-    float fClipDist;   // 0x20
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    float GetDataClipDist();
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379160
 float BGSLightingTemplate::GetDataClipDist()
 {
     return Data.fClipDist;
 }
-}   // namespace f4m_140379160
 
 // @f4 0x140379170
-namespace f4m_140379170 {
-struct INTERIOR_DATA
-{
-    char pad00[0x20];
-    float fClipDist;   // 0x20
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataClipDist(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379170
 void BGSLightingTemplate::SetDataClipDist(float afVal)
 {
     Data.fClipDist = afVal;
 }
-}   // namespace f4m_140379170
 
 // @f4 0x140379180
-namespace f4m_140379180 {
-struct INTERIOR_DATA
-{
-    char pad00[0x50];
-    float fLightFadeStart;   // 0x50
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    float GetDataLightFadeStart();
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379180
 float BGSLightingTemplate::GetDataLightFadeStart()
 {
     return Data.fLightFadeStart;
 }
-}   // namespace f4m_140379180
 
 // @f4 0x140379190
-namespace f4m_140379190 {
-struct INTERIOR_DATA
-{
-    char pad00[0x50];
-    float fLightFadeStart;   // 0x50
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataLightFadeStart(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140379190
 void BGSLightingTemplate::SetDataLightFadeStart(float afVal)
 {
     Data.fLightFadeStart = afVal;
 }
-}   // namespace f4m_140379190
 
 // @f4 0x1403791a0
-namespace f4m_1403791a0 {
-struct INTERIOR_DATA
-{
-    char pad00[0x54];
-    float fLightFadeEnd;   // 0x54
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    float GetDataLightFadeEnd();
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1403791a0
 float BGSLightingTemplate::GetDataLightFadeEnd()
 {
     return Data.fLightFadeEnd;
 }
-}   // namespace f4m_1403791a0
 
 // @f4 0x1403791b0
-namespace f4m_1403791b0 {
-struct INTERIOR_DATA
-{
-    char pad00[0x54];
-    float fLightFadeEnd;   // 0x54
-};
-
-class BGSLightingTemplate
-{
-public:
-    virtual ~BGSLightingTemplate();
-    void SetDataLightFadeEnd(float afVal);
-
-    char pad08[0x18];
-    INTERIOR_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1403791b0
 void BGSLightingTemplate::SetDataLightFadeEnd(float afVal)
 {
     Data.fLightFadeEnd = afVal;
 }
-}   // namespace f4m_1403791b0
 
 // @f4 0x1403791c0
 namespace f4m_1403791c0 {
@@ -970,22 +757,11 @@ int FUN_140379920(const int* elements, int index)
 }   // namespace f4m_140379920
 
 // @f4 0x140379930
-namespace f4m_140379930 {
-class BGSDirectionalAmbientLightingColors
-{
-public:
-    float QFresnel() const;
-
-    char pad00[0x1c];
-    float fFresnelPower;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x140379930
 float BGSDirectionalAmbientLightingColors::QFresnel() const
 {
     return fFresnelPower;
 }
-}   // namespace f4m_140379930
 
 // @f4 0x140379940
 namespace f4m_140379940 {

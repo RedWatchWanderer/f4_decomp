@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x1401301c0
 namespace f4m_1401301c0 {
@@ -306,19 +307,11 @@ bool FUN_140130540(const void* self)
 }   // namespace f4m_140130540
 
 // @f4 0x140130560
-namespace f4m_140130560 {
-class TESFile
-{
-public:
-    static bool CheckValidIDForSmallFile(unsigned int auiFormID);
-};
-
 // src: PC_PDB_2019 0x140130560
 bool TESFile::CheckValidIDForSmallFile(unsigned int auiFormID)
 {
     return (auiFormID & 0xFFF000) == 0;
 }
-}   // namespace f4m_140130560
 
 // @f4 0x1401306c0
 namespace f4m_1401306c0 {

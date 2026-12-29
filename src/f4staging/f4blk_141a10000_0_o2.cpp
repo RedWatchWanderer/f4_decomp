@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <atomic>
+#include "hkbInternal_hks_Breakpoint.h"
+#include "hkbInternal_hks_Debugger.h"
 
 // @f4 0x141a10000
 namespace f4m_141a10000 {
@@ -1760,21 +1762,8 @@ Breakpoint* Breakpoint::Create(Debugger* parent, const char* file, int line)
 }   // namespace f4m_141a10e60
 
 // @f4 0x141a10ef0
-namespace f4m_141a10ef0 {
 namespace hkbInternal {
 namespace hks {
-class Debugger
-{
-public:
-    void* Allocate(void* ptr, unsigned __int64 oSize, unsigned __int64 nSize);
-};
-
-class Breakpoint
-{
-public:
-    void Destroy(Debugger* parent);
-};
-
 // src: PC_PDB_2019 0x141a10ef0
 void Breakpoint::Destroy(Debugger* parent)
 {
@@ -1782,7 +1771,6 @@ void Breakpoint::Destroy(Debugger* parent)
 }
 }
 }
-}   // namespace f4m_141a10ef0
 
 // @f4 0x141a10f80
 namespace f4m_141a10f80 {

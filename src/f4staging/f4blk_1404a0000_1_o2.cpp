@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BGSCameraPath.h"
+#include "BGSCameraPathManager.h"
 
 // @f4 0x1404a1020
 namespace f4m_1404a1020 {
@@ -727,42 +729,18 @@ void* FUN_1404a18f0(UnkObject* self) {
 }   // namespace f4m_1404a18f0
 
 // @f4 0x1404a1900
-namespace f4m_1404a1900 {
-class BGSCameraPath
-{
-public:
-    virtual ~BGSCameraPath();
-    BGSCameraPath* GetParentPath();
-
-    char pad08[0x40];
-    BGSCameraPath* pParentPath;   // 0x48
-};
-
 // src: PC_PDB_2019 0x1404a1900
 BGSCameraPath* BGSCameraPath::GetParentPath()
 {
     return pParentPath;
 }
-}   // namespace f4m_1404a1900
 
 // @f4 0x1404a1910
-namespace f4m_1404a1910 {
-class BGSCameraPath
-{
-public:
-    virtual ~BGSCameraPath();
-    BGSCameraPath* GetPrevPath();
-
-    char pad08[0x48];
-    BGSCameraPath* pPrevPath;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1404a1910
 BGSCameraPath* BGSCameraPath::GetPrevPath()
 {
     return pPrevPath;
 }
-}   // namespace f4m_1404a1910
 
 // @f4 0x1404a1920
 namespace f4m_1404a1920 {
@@ -1207,24 +1185,14 @@ void FUN_1404a1e10(CameraPathOwner* owner)
 }   // namespace f4m_1404a1e10
 
 // @f4 0x1404a1f10
-namespace f4m_1404a1f10 {
-class BGSCameraPath;
 class BGSCameraPathManager;
-
 extern BGSCameraPath* DAT_1459d9848;   // BGSCameraPathManager::pDefaultPath
-
-class BGSCameraPathManager
-{
-public:
-    static BGSCameraPath* GetDefaultPath();
-};
 
 // src: PC_PDB_2019 0x1404a1f10
 BGSCameraPath* BGSCameraPathManager::GetDefaultPath()
 {
     return DAT_1459d9848;
 }
-}   // namespace f4m_1404a1f10
 
 // @f4 0x1404a1f20
 namespace f4m_1404a1f20 {

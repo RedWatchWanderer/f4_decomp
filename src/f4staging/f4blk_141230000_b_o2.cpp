@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include <math.h>
+#include "CombatAIFormulas.h"
 
 // @f4 0x14123b010
 namespace f4m_14123b010 {
@@ -890,13 +891,6 @@ float LerpByFactor(float t, float start, float end)
 }   // namespace f4m_14123ba30
 
 // @f4 0x14123ba90
-namespace f4m_14123ba90 {
-class CombatAIFormulas
-{
-public:
-    static float Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax);
-};
-
 // src: PC_PDB_2019 0x14123ba90
 float CombatAIFormulas::Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax)
 {
@@ -909,7 +903,6 @@ float CombatAIFormulas::Interpolate(float afValue, float afOutputRangeMin, float
 
     return fResult;
 }
-}   // namespace f4m_14123ba90
 
 // @f4 0x14123bb50
 namespace f4m_14123bb50 {

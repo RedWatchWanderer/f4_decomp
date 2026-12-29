@@ -5,6 +5,10 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "BSAudio.h"
+#include "BSSoundMessage.h"
+#include "BSXAudio2Audio.h"
+#include "SoundMessageList.h"
 
 // @f4 0x141aee030
 namespace f4m_141aee030 {
@@ -299,43 +303,19 @@ void BSAudio::FUN_141aee3d0()
 }   // namespace f4m_141aee3d0
 
 // @f4 0x141aee3f0
-namespace f4m_141aee3f0 {
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual bool Init();   // slot 1 in the game
-
-    char pad08[0xc];
-    bool bInitialized;   // 0x14
-};
-
 // src: PC_PDB_2019 0x141aee3f0
 bool BSAudio::Init()
 {
     bInitialized = 0x1u;
     return true;
 }
-}   // namespace f4m_141aee3f0
 
 // @f4 0x141aee400
-namespace f4m_141aee400 {
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual void Shutdown();   // slot 2 in the game
-
-    char pad08[0xc];
-    bool bInitialized;   // 0x14
-};
-
 // src: PC_PDB_2019 0x141aee400
 void BSAudio::Shutdown()
 {
     bInitialized = false;
 }
-}   // namespace f4m_141aee400
 
 // @f4 0x141aee410
 namespace f4m_141aee410 {
@@ -419,51 +399,22 @@ void* FUN_141aee450(Holder_141aee450* holder)
 }   // namespace f4m_141aee450
 
 // @f4 0x141aee470
-namespace f4m_141aee470 {
-class BSIReverbType;
-
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual void ApplyReverbType(unsigned char, const BSIReverbType*, unsigned __int64);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141aee470
 void BSAudio::ApplyReverbType(unsigned char, const BSIReverbType*, unsigned __int64)
 {
 }
-}   // namespace f4m_141aee470
 
 // @f4 0x141aee480
-namespace f4m_141aee480 {
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual void SetSpeedOfSound(float);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141aee480
 void BSAudio::SetSpeedOfSound(float)
 {
 }
-}   // namespace f4m_141aee480
 
 // @f4 0x141aee490
-namespace f4m_141aee490 {
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual void PostGameSoundUpdates();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141aee490
 void BSAudio::PostGameSoundUpdates()
 {
 }
-}   // namespace f4m_141aee490
 
 // @f4 0x141aee4a0
 namespace f4m_141aee4a0 {
@@ -543,13 +494,6 @@ void* ScalarDeletingDestructor(BSAudio* object, unsigned int flags)
 }   // namespace f4m_141aee4e0
 
 // @f4 0x141aee540
-namespace f4m_141aee540 {
-class BSXAudio2Audio
-{
-public:
-    static void InitSDM();
-};
-
 namespace BSAudioAPIInitializer {
 // src: PC_PDB_2019 0x141aee540
 void InitSDM()
@@ -557,16 +501,8 @@ void InitSDM()
     BSXAudio2Audio::InitSDM();
 }
 }
-}   // namespace f4m_141aee540
 
 // @f4 0x141aee550
-namespace f4m_141aee550 {
-class BSXAudio2Audio
-{
-public:
-    static void KillSDM();
-};
-
 namespace BSAudioAPIInitializer {
 // src: PC_PDB_2019 0x141aee550
 void KillSDM()
@@ -574,7 +510,6 @@ void KillSDM()
     BSXAudio2Audio::KillSDM();
 }
 }
-}   // namespace f4m_141aee550
 
 // @f4 0x141aee560
 namespace f4m_141aee560 {
@@ -588,24 +523,6 @@ void FUN_141aee560(void)
 }   // namespace f4m_141aee560
 
 // @f4 0x141aee570
-namespace f4m_141aee570 {
-class BSSoundMessage
-{
-public:
-    char pad00[0x28];
-    BSSoundMessage* pNext;   // 0x28
-    BSSoundMessage* pPrev;   // 0x30
-};
-
-class SoundMessageList
-{
-public:
-    BSSoundMessage* RemoveHead();
-
-    BSSoundMessage* pHead;   // 0x0
-    BSSoundMessage* pTail;   // 0x8
-};
-
 // src: PC_PDB_2019 0x141aee570
 BSSoundMessage* SoundMessageList::RemoveHead()
 {
@@ -630,7 +547,6 @@ BSSoundMessage* SoundMessageList::RemoveHead()
     }
     return node;
 }
-}   // namespace f4m_141aee570
 
 // @f4 0x141aee5c0
 namespace f4m_141aee5c0 {

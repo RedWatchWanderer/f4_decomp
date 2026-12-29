@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_StateData.h"
 
 // @f4 0x142326220
 namespace f4m_142326220 {
@@ -304,22 +305,14 @@ void* FUN_142326500(Unk142326500* obj) {
 }   // namespace f4m_142326500
 
 // @f4 0x142326510
-namespace f4m_142326510 {
 namespace Scaleform {
 namespace Render {
-class StateData
-{
-public:
-    static void InitDefaultStates_ForceLink();
-};
-
 // src: PC_PDB_2019 0x142326510
 void StateData::InitDefaultStates_ForceLink()
 {
 }
 }
 }
-}   // namespace f4m_142326510
 
 // @f4 0x142326520
 namespace f4m_142326520 {

@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <string.h>
+#include "BSPortalGraph.h"
+#include "BSPortalGraphEntry.h"
 
 // @f4 0x141cbd080
 namespace f4m_141cbd080 {
@@ -201,36 +203,11 @@ void FUN_141cbd1b0(Object* object, void* value)
 }   // namespace f4m_141cbd1b0
 
 // @f4 0x141cbd210
-namespace f4m_141cbd210 {
-class BSPortalGraph;
-
-class BSPortalGraphEntry
-{
-public:
-    virtual ~BSPortalGraphEntry();
-
-    char pad08[0x8];
-    BSPortalGraph* pPortalGraph;   // 0x10
-    char pad18[0x128];
-    unsigned int uiWorldID;   // 0x140
-};
-
-class BSPortalGraph
-{
-public:
-    virtual ~BSPortalGraph();
-    bool IsCompatibleEntry(BSPortalGraphEntry* apEntry);
-
-    char pad08[0xb8];
-    unsigned int uiWorldID;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x141cbd210
 bool BSPortalGraph::IsCompatibleEntry(BSPortalGraphEntry* apEntry)
 {
     return this == apEntry->pPortalGraph && uiWorldID == apEntry->uiWorldID;
 }
-}   // namespace f4m_141cbd210
 
 // @f4 0x141cbd230
 namespace f4m_141cbd230 {

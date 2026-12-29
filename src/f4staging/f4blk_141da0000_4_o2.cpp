@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "bhkCharacterController.h"
+#include "bhkCharacterControllerCinfo.h"
 
 // @f4 0x141da4480
 namespace f4m_141da4480 {
@@ -183,61 +185,25 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_141da4ac0()
 }   // namespace f4m_141da4ac0
 
 // @f4 0x141da4ad0
-namespace f4m_141da4ad0 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    float QAcrobatics() const;
-
-    char pad08[0x18];
-    float fAcrobatics;   // 0x20
-};
-
 // src: PC_PDB_2019 0x141da4ad0
 float bhkCharacterControllerCinfo::QAcrobatics() const
 {
     return fAcrobatics;
 }
-}   // namespace f4m_141da4ad0
 
 // @f4 0x141da4ae0
-namespace f4m_141da4ae0 {
-class bhkCharacterController
-{
-public:
-    virtual ~bhkCharacterController();
-    float QActorHeight() const;
-
-    char pad08[0x340];
-    float fActorHeight;   // 0x348
-};
-
 // src: PC_PDB_2019 0x141da4ae0
 float bhkCharacterController::QActorHeight() const
 {
     return fActorHeight;
 }
-}   // namespace f4m_141da4ae0
 
 // @f4 0x141da4af0
-namespace f4m_141da4af0 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    float QActorHeight() const;
-
-    char pad08[0x58];
-    float fActorHeight;   // 0x60
-};
-
 // src: PC_PDB_2019 0x141da4af0
 float bhkCharacterControllerCinfo::QActorHeight() const
 {
     return fActorHeight;
 }
-}   // namespace f4m_141da4af0
 
 // @f4 0x141da4b00
 namespace f4m_141da4b00 {
@@ -260,23 +226,11 @@ void* FUN_141da4b10()
 }   // namespace f4m_141da4b10
 
 // @f4 0x141da4b20
-namespace f4m_141da4b20 {
-class bhkCharacterController
-{
-public:
-    virtual ~bhkCharacterController();
-    float QBumpedForce() const;
-
-    char pad08[0x390];
-    float fBumpedForce;   // 0x398
-};
-
 // src: PC_PDB_2019 0x141da4b20
 float bhkCharacterController::QBumpedForce() const
 {
     return fBumpedForce;
 }
-}   // namespace f4m_141da4b20
 
 // @f4 0x141da4b30
 namespace f4m_141da4b30 {
@@ -330,61 +284,28 @@ void * Object20::FUN_141da4b30()
 }   // namespace f4m_141da4b30
 
 // @f4 0x141da4b40
-namespace f4m_141da4b40 {
 class bhkCharacterController;
-
 extern unsigned int DAT_146543de8;   // bhkCharacterController::uiBumperMaterialIDS
-
-class bhkCharacterController
-{
-public:
-    static unsigned int QBumperMaterial();
-};
 
 // src: PC_PDB_2019 0x141da4b40
 unsigned int bhkCharacterController::QBumperMaterial()
 {
     return DAT_146543de8;
 }
-}   // namespace f4m_141da4b40
 
 // @f4 0x141da4b50
-namespace f4m_141da4b50 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    bool QCalculateRotationCenter() const;
-
-    char pad08[0x8f];
-    bool bCalculateRotationCenter;   // 0x97
-};
-
 // src: PC_PDB_2019 0x141da4b50
 bool bhkCharacterControllerCinfo::QCalculateRotationCenter() const
 {
     return bCalculateRotationCenter;
 }
-}   // namespace f4m_141da4b50
 
 // @f4 0x141da4b60
-namespace f4m_141da4b60 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    float QCenter() const;
-
-    char pad08[0x48];
-    float fCenter;   // 0x50
-};
-
 // src: PC_PDB_2019 0x141da4b60
 float bhkCharacterControllerCinfo::QCenter() const
 {
     return fCenter;
 }
-}   // namespace f4m_141da4b60
 
 // @f4 0x141da4b70
 namespace f4m_141da4b70 {

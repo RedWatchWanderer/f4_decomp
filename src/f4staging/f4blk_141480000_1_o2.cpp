@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "BSSteamSystemUtility.h"
+#include "BSSystemUtility.h"
 
 // @f4 0x141481030
 namespace f4m_141481030 {
@@ -916,30 +918,11 @@ void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apPara
 }   // namespace f4m_1414817b0
 
 // @f4 0x1414817e0
-namespace f4m_1414817e0 {
-struct DlcInstalled_t;
-
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-
-    char pad08[0xdd];
-    bool DLCNewlyInstalled;   // 0xE5
-};
-
-class BSSteamSystemUtility : public BSSystemUtility
-{
-public:
-    void OnDLCInstalled(DlcInstalled_t*);
-};
-
 // src: PC_PDB_2019 0x1414817e0
 void BSSteamSystemUtility::OnDLCInstalled(DlcInstalled_t*)
 {
     DLCNewlyInstalled = true;
 }
-}   // namespace f4m_1414817e0
 
 // @f4 0x1414817f0
 namespace f4m_1414817f0 {
@@ -1025,20 +1008,10 @@ void FUN_1414818a0(SteamWrapperView_1414818a0* wrapper)
 }   // namespace f4m_1414818a0
 
 // @f4 0x1414818d0
-namespace f4m_1414818d0 {
-class BSSteamSystemUtility
-{
-public:
-    virtual ~BSSteamSystemUtility();
-private:
-    virtual void DoDestroy();   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1414818d0
 void BSSteamSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_1414818d0
 
 // @f4 0x1414818e0
 namespace f4m_1414818e0 {
@@ -1461,53 +1434,23 @@ void* FUN_141481e20(void* apArg1, int apArg2)
 }   // namespace f4m_141481e20
 
 // @f4 0x141481e80
-namespace f4m_141481e80 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoDeleteAdditionalContent(unsigned int);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x141481e80
 bool BSSystemUtility::DoDeleteAdditionalContent(unsigned int)
 {
     return false;
 }
-}   // namespace f4m_141481e80
 
 // @f4 0x141481e90
-namespace f4m_141481e90 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoDisplayNoUserWarningDialog();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141481e90
 void BSSystemUtility::DoDisplayNoUserWarningDialog()
 {
 }
-}   // namespace f4m_141481e90
 
 // @f4 0x141481ea0
-namespace f4m_141481ea0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoDisplaySelectUserDialog();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141481ea0
 void BSSystemUtility::DoDisplaySelectUserDialog()
 {
 }
-}   // namespace f4m_141481ea0
 
 // @f4 0x141481eb0
 namespace f4m_141481eb0 {
@@ -1566,15 +1509,6 @@ bool BSSystemUtility::DoGetUserIcon(MemoryManager::AutoScrapBuffer&, int&, int&)
 }   // namespace f4m_141481ee0
 
 // @f4 0x141481ef0
-namespace f4m_141481ef0 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoGetUserName(char* apBuffer, unsigned __int64 auiBufferSize) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141481ef0
 void BSSystemUtility::DoGetUserName(char* apBuffer, unsigned __int64 auiBufferSize) const
 {
@@ -1582,91 +1516,39 @@ void BSSystemUtility::DoGetUserName(char* apBuffer, unsigned __int64 auiBufferSi
         *apBuffer = false;
     }
 }
-}   // namespace f4m_141481ef0
 
 // @f4 0x141481f00
-namespace f4m_141481f00 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoGetUserSignedIn() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141481f00
 bool BSSystemUtility::DoGetUserSignedIn() const
 {
     return true;
 }
-}   // namespace f4m_141481f00
 
 // @f4 0x141481f10
-namespace f4m_141481f10 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoRequireMinimumProcessorResources(bool);   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x141481f10
 void BSSystemUtility::DoRequireMinimumProcessorResources(bool)
 {
 }
-}   // namespace f4m_141481f10
 
 // @f4 0x141481f20
-namespace f4m_141481f20 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual void DoResumeDeferredSignOut();   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x141481f20
 void BSSystemUtility::DoResumeDeferredSignOut()
 {
 }
-}   // namespace f4m_141481f20
 
 // @f4 0x141481f30
-namespace f4m_141481f30 {
-class BSInputDevice;
-
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoSetUserFromController(BSInputDevice*);   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x141481f30
 bool BSSystemUtility::DoSetUserFromController(BSInputDevice*)
 {
     return false;
 }
-}   // namespace f4m_141481f30
 
 // @f4 0x141481f40
-namespace f4m_141481f40 {
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-    virtual bool QHardwareDipSwitch(unsigned int);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141481f40
 bool BSSystemUtility::QHardwareDipSwitch(unsigned int)
 {
     return false;
 }
-}   // namespace f4m_141481f40
 
 // @f4 0x141481f50
 namespace f4m_141481f50 {

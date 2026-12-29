@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "GuardUtils_FindActorToWarn.h"
 
 // @f4 0x1406e3010
 namespace f4m_1406e3010 {
@@ -1228,25 +1229,13 @@ uint8_t FUN_1406e3c60(const void*, uint32_t index)
 }   // namespace f4m_1406e3c60
 
 // @f4 0x1406e3c80
-namespace f4m_1406e3c80 {
-class Actor;
-
 namespace GuardUtils {
-struct FindActorToWarn
-{
-    Actor* QActorToWarn() const;
-
-    char pad00[0x18];
-    Actor* pActorToWarn;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1406e3c80
 Actor* FindActorToWarn::QActorToWarn() const
 {
     return pActorToWarn;
 }
 }
-}   // namespace f4m_1406e3c80
 
 // @f4 0x1406e3c90
 namespace f4m_1406e3c90 {

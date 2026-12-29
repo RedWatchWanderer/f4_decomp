@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <functional>
+#include "GameScript_Internal_LOSEventData.h"
 
 // @f4 0x1413311d0
 namespace f4m_1413311d0 {
@@ -131,27 +132,14 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
 }   // namespace f4m_1413311d0
 
 // @f4 0x141331360
-namespace f4m_141331360 {
-namespace BSScript {
-class IVMSaveLoadInterface;
-}
-
 namespace GameScript {
 namespace Internal {
-class LOSEventData
-{
-public:
-    virtual ~LOSEventData();
-    virtual void PreSave(BSScript::IVMSaveLoadInterface&) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141331360
 void LOSEventData::PreSave(BSScript::IVMSaveLoadInterface&) const
 {
 }
 }
 }
-}   // namespace f4m_141331360
 
 // @f4 0x141331370
 namespace f4m_141331370 {

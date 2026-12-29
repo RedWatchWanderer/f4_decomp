@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "MovementArbiter.h"
 
 // @f4 0x14253a030
 namespace f4m_14253a030 {
@@ -242,150 +243,59 @@ void FUN_14253a2f0(void* self)
 }   // namespace f4m_14253a2f0
 
 // @f4 0x14253a310
-namespace f4m_14253a310 {
-class IMovementControllerRegisterInterface;
-
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void RegisterWithController(IMovementControllerRegisterInterface&);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14253a310
 void MovementArbiter::RegisterWithController(IMovementControllerRegisterInterface&)
 {
 }
-}   // namespace f4m_14253a310
 
 // @f4 0x14253a320
-namespace f4m_14253a320 {
-class IMovementDebugRenderingInterface;
-
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual IMovementDebugRenderingInterface* GetDebugRenderingInterface();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14253a320
 IMovementDebugRenderingInterface* MovementArbiter::GetDebugRenderingInterface()
 {
     return NULL;
 }
-}   // namespace f4m_14253a320
 
 // @f4 0x14253a330
-namespace f4m_14253a330 {
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void Activate();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x14253a330
 void MovementArbiter::Activate()
 {
 }
-}   // namespace f4m_14253a330
 
 // @f4 0x14253a340
-namespace f4m_14253a340 {
-class BSPathingStreamRead;
-
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void Init(BSPathingStreamRead&);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x14253a340
 void MovementArbiter::Init(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_14253a340
 
 // @f4 0x14253a350
-namespace f4m_14253a350 {
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void Kill();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x14253a350
 void MovementArbiter::Kill()
 {
 }
-}   // namespace f4m_14253a350
 
 // @f4 0x14253a360
-namespace f4m_14253a360 {
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void Deactivate();   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x14253a360
 void MovementArbiter::Deactivate()
 {
 }
-}   // namespace f4m_14253a360
 
 // @f4 0x14253a370
-namespace f4m_14253a370 {
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void UnregisterWithController();   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x14253a370
 void MovementArbiter::UnregisterWithController()
 {
 }
-}   // namespace f4m_14253a370
 
 // @f4 0x14253a380
-namespace f4m_14253a380 {
-class BSPathingStreamWrite;
-
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void SaveGame(BSPathingStreamWrite&) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x14253a380
 void MovementArbiter::SaveGame(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_14253a380
 
 // @f4 0x14253a390
-namespace f4m_14253a390 {
-class BSPathingStreamRead;
-
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void LoadGame(BSPathingStreamRead&);   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x14253a390
 void MovementArbiter::LoadGame(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_14253a390
 
 // @f4 0x14253a3a0
 namespace f4m_14253a3a0 {
@@ -430,19 +340,10 @@ bool MovementArbiter::RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerI
 }   // namespace f4m_14253a3b0
 
 // @f4 0x14253a3c0
-namespace f4m_14253a3c0 {
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual void RemoveAllAgents();   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x14253a3c0
 void MovementArbiter::RemoveAllAgents()
 {
 }
-}   // namespace f4m_14253a3c0
 
 // @f4 0x14253a3d0
 namespace f4m_14253a3d0 {

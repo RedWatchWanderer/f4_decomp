@@ -5,6 +5,8 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSSoundDescriptor.h"
+#include "BGSStandardSoundDef.h"
 
 // @f4 0x1404c2020
 namespace f4m_1404c2020 {
@@ -82,21 +84,11 @@ bool FUN_1404c23f0(SoundDef* self, SoundArg* arg, void* a3)
 }   // namespace f4m_1404c23f0
 
 // @f4 0x1404c2440
-namespace f4m_1404c2440 {
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-protected:
-    virtual bool DoGetMultiResolves() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1404c2440
 bool BGSStandardSoundDef::DoGetMultiResolves() const
 {
     return false;
 }
-}   // namespace f4m_1404c2440
 
 // @f4 0x1404c2450
 namespace f4m_1404c2450 {
@@ -690,105 +682,40 @@ float FUN_1404c2c30(Holder* object)
 }   // namespace f4m_1404c2c30
 
 // @f4 0x1404c2c50
-namespace f4m_1404c2c50 {
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-    bool IsLoop() const;
-
-    char pad08[0x48];
-    unsigned int uiFlags;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1404c2c50
 bool BGSStandardSoundDef::IsLoop() const
 {
     return (uiFlags & 0x3800) != 0;
 }
-}   // namespace f4m_1404c2c50
 
 // @f4 0x1404c2c60
-namespace f4m_1404c2c60 {
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-protected:
-    unsigned char QBigRumbleSend() const;
-
-public:
-    char pad08[0x48];
-    unsigned int uiFlags;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1404c2c60
 unsigned char BGSStandardSoundDef::QBigRumbleSend() const
 {
     uint8_t high = (uint8_t)(uiFlags >> 28);
     return high & 0xf;
 }
-}   // namespace f4m_1404c2c60
 
 // @f4 0x1404c2c70
-namespace f4m_1404c2c70 {
-class BGSSoundCategory;
-
-class BGSSoundDescriptor
-{
-public:
-    virtual ~BGSSoundDescriptor();
-    const BGSSoundCategory* QCategory() const;
-
-    BGSSoundCategory* pCategory;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1404c2c70
 const BGSSoundCategory* BGSSoundDescriptor::QCategory() const
 {
     return pCategory;
 }
-}   // namespace f4m_1404c2c70
 
 // @f4 0x1404c2c80
-namespace f4m_1404c2c80 {
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-    unsigned int QFlags() const;
-
-    char pad08[0x48];
-    unsigned int uiFlags;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1404c2c80
 unsigned int BGSStandardSoundDef::QFlags() const
 {
     return uiFlags;
 }
-}   // namespace f4m_1404c2c80
 
 // @f4 0x1404c2c90
-namespace f4m_1404c2c90 {
-class BGSSoundOutput;
-
-class BGSStandardSoundDef
-{
-public:
-    virtual ~BGSStandardSoundDef();
-    const BGSSoundOutput* QOutputModel() const;
-
-    char pad08[0x40];
-    BGSSoundOutput* pOutputModel;   // 0x48
-};
-
 // src: PC_PDB_2019 0x1404c2c90
 const BGSSoundOutput* BGSStandardSoundDef::QOutputModel() const
 {
     return pOutputModel;
 }
-}   // namespace f4m_1404c2c90
 
 // @f4 0x1404c2ca0
 namespace f4m_1404c2ca0 {

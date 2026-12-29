@@ -6,6 +6,8 @@
 #include <dxgiformat.h>
 #include <new>
 #include <intrin.h>
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_Texture.h"
 
 // @f4 0x141d36060
 namespace f4m_141d36060 {
@@ -239,21 +241,7 @@ void Object_141d363e0::FUN_141d363e0(uint8_t value)
 }   // namespace f4m_141d363e0
 
 // @f4 0x141d363f0
-namespace f4m_141d363f0 {
 namespace BSGraphics {
-class Texture
-{
-public:
-    char pad00[0x3e];
-    unsigned char usDesiredDegradeLevel;   // 0x3E
-};
-
-class Renderer
-{
-public:
-    bool TextureUpgrade(Texture* apTexture, unsigned int auiDegradeLevel, bool abForce, Texture*& apNewTexture);
-};
-
 // src: PC_PDB_2019 0x141d363f0
 bool Renderer::TextureUpgrade(Texture* apTexture, unsigned int auiDegradeLevel, bool abForce, Texture*& apNewTexture)
 {
@@ -262,7 +250,6 @@ bool Renderer::TextureUpgrade(Texture* apTexture, unsigned int auiDegradeLevel, 
     return true;
 }
 }
-}   // namespace f4m_141d363f0
 
 // @f4 0x141d36410
 namespace f4m_141d36410 {
@@ -346,22 +333,12 @@ bool BSGraphics::Renderer::StreamingTextureUpgrade(Texture *apTexture, unsigned 
 }   // namespace f4m_141d36410
 
 // @f4 0x141d36580
-namespace f4m_141d36580 {
 namespace BSGraphics {
-class Texture;
-
-class Renderer
-{
-public:
-    void FinishStreamingTextureUpgrade(Texture*);
-};
-
 // src: PC_PDB_2019 0x141d36580
 void Renderer::FinishStreamingTextureUpgrade(Texture*)
 {
 }
 }
-}   // namespace f4m_141d36580
 
 // @f4 0x141d36590
 namespace f4m_141d36590 {

@@ -5,40 +5,22 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "hkaQuantizedAnimationBuilder.h"
 
 // @f4 0x141faa030
-namespace f4m_141faa030 {
-class hkaQuantizedAnimationBuilder
-{
-public:
-    void appendData(const void* data, int size);
-    void appendData(const unsigned short& value);
-};
-
 // src: PC_PDB_2019 0x141faa030
 void hkaQuantizedAnimationBuilder::appendData(const unsigned short& value)
 {
     appendData(&value, 2);
 }
-}   // namespace f4m_141faa030
 
 // @f4 0x141faa050
-namespace f4m_141faa050 {
-class hkaQuantizedAnimationBuilder
-{
-public:
-    void align(int size);
-    void appendData(const void* data, int size);
-    void appendData(const unsigned int& val);
-};
-
 // src: PC_PDB_2019 0x141faa050
 void hkaQuantizedAnimationBuilder::appendData(const unsigned int& val)
 {
     align(4);
     appendData(&val, 4);
 }
-}   // namespace f4m_141faa050
 
 // @f4 0x141faa090
 namespace f4m_141faa090 {

@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "BGSVisitProceduresInitActorLocation.h"
+#include "LockUtils_FindActorToWarn.h"
 
 // @f4 0x1406ea010
 namespace f4m_1406ea010 {
@@ -90,23 +92,13 @@ void Object_1406ea070::FUN_1406ea070(uint32_t a_index)
 }   // namespace f4m_1406ea070
 
 // @f4 0x1406ea090
-namespace f4m_1406ea090 {
 namespace LockUtils {
-struct FindActorToWarn
-{
-    bool QNeedToRepeat() const;
-
-    char pad00[0x10];
-    bool bNeedToRepeat;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406ea090
 bool FindActorToWarn::QNeedToRepeat() const
 {
     return bNeedToRepeat;
 }
 }
-}   // namespace f4m_1406ea090
 
 // @f4 0x1406ea0a0
 namespace f4m_1406ea0a0 {
@@ -202,23 +194,11 @@ const char* FUN_1406ea0e0()
 }   // namespace f4m_1406ea0e0
 
 // @f4 0x1406ea0f0
-namespace f4m_1406ea0f0 {
-class BGSVisitProceduresInitActorLocation
-{
-public:
-    virtual ~BGSVisitProceduresInitActorLocation();
-    void SetRandomizeLocation(bool abRandomize);
-
-    char pad08[0x14];
-    bool bRandomizeLocationInInterior;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x1406ea0f0
 void BGSVisitProceduresInitActorLocation::SetRandomizeLocation(bool abRandomize)
 {
     bRandomizeLocationInInterior = abRandomize;
 }
-}   // namespace f4m_1406ea0f0
 
 // @f4 0x1406ea100
 namespace f4m_1406ea100 {

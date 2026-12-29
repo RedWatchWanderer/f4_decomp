@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1412c6040
 namespace f4m_1412c6040 {
@@ -416,24 +417,13 @@ uint32_t FUN_1412c6540(char* arg0)
 }   // namespace f4m_1412c6540
 
 // @f4 0x1412c6560
-namespace f4m_1412c6560 {
 namespace GameScript {
-class FormOrInventoryObj
-{
-public:
-    unsigned short GetUniqueID() const;
-
-    char pad00[0x8];
-    unsigned short usUniqueID;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1412c6560
 unsigned short FormOrInventoryObj::GetUniqueID() const
 {
     return usUniqueID;
 }
 }
-}   // namespace f4m_1412c6560
 
 // @f4 0x1412c6570
 namespace f4m_1412c6570 {

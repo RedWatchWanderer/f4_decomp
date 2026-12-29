@@ -4,6 +4,10 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <new>
+#include "BGSEncounterZone.h"
+#include "BGSLocation.h"
+#include "ENCOUNTER_ZONE_DATA.h"
+#include "ENCOUNTER_ZONE_GAME_DATA.h"
 
 // @f4 0x140373130
 namespace f4m_140373130 {
@@ -463,28 +467,11 @@ unsigned int EncounterZoneFormFactory::FUN_1403738e0() const
 }   // namespace f4m_1403738e0
 
 // @f4 0x1403738f0
-namespace f4m_1403738f0 {
-struct ENCOUNTER_ZONE_GAME_DATA
-{
-    unsigned int iDetachTime;   // 0x0
-};
-
-class BGSEncounterZone
-{
-public:
-    virtual ~BGSEncounterZone();
-    unsigned int QDetachTime() const;
-
-    char pad08[0x30];
-    ENCOUNTER_ZONE_GAME_DATA GameData;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1403738f0
 unsigned int BGSEncounterZone::QDetachTime() const
 {
     return GameData.iDetachTime;
 }
-}   // namespace f4m_1403738f0
 
 // @f4 0x140373900
 namespace f4m_140373900 {
@@ -514,54 +501,18 @@ unsigned char GetSecondFlagBit(const Record_140373910* record)
 }   // namespace f4m_140373910
 
 // @f4 0x140373920
-namespace f4m_140373920 {
-struct ENCOUNTER_ZONE_DATA
-{
-    char pad00[0x13];
-    char cMaxLevel;   // 0x13
-};
-
-class BGSEncounterZone
-{
-public:
-    virtual ~BGSEncounterZone();
-    unsigned char QMaxLevel() const;
-
-    char pad08[0x18];
-    ENCOUNTER_ZONE_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140373920
 unsigned char BGSEncounterZone::QMaxLevel() const
 {
     return Data.cMaxLevel;
 }
-}   // namespace f4m_140373920
 
 // @f4 0x140373930
-namespace f4m_140373930 {
-struct ENCOUNTER_ZONE_DATA
-{
-    char pad00[0x11];
-    unsigned char cMinLevel;   // 0x11
-};
-
-class BGSEncounterZone
-{
-public:
-    virtual ~BGSEncounterZone();
-    unsigned char QMinLevel() const;
-
-    char pad08[0x18];
-    ENCOUNTER_ZONE_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140373930
 unsigned char BGSEncounterZone::QMinLevel() const
 {
     return Data.cMinLevel;
 }
-}   // namespace f4m_140373930
 
 // @f4 0x140373940
 namespace f4m_140373940 {
@@ -626,25 +577,11 @@ bool FUN_140373940(const Record_140373940* record)
 }   // namespace f4m_140373940
 
 // @f4 0x140373950
-namespace f4m_140373950 {
-class BGSEncounterZone;
-
-class BGSLocation
-{
-public:
-    virtual ~BGSLocation();
-    void SetEncounterZone(BGSEncounterZone* apZone);
-
-    char pad08[0x60];
-    BGSEncounterZone* pZone;   // 0x68
-};
-
 // src: PC_PDB_2019 0x140373950
 void BGSLocation::SetEncounterZone(BGSEncounterZone* apZone)
 {
     pZone = apZone;
 }
-}   // namespace f4m_140373950
 
 // @f4 0x140373960
 namespace f4m_140373960 {

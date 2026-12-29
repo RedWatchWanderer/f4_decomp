@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "GameScript_DelayFunctor.h"
 
 // @f4 0x1412d4040
 namespace f4m_1412d4040 {
@@ -364,22 +365,13 @@ GameScript::DelayFunctor::~DelayFunctor()
 }   // namespace f4m_1412d45e0
 
 // @f4 0x1412d4600
-namespace f4m_1412d4600 {
 namespace GameScript {
-class DelayFunctor
-{
-public:
-    virtual ~DelayFunctor();
-    virtual bool WantsRequeue() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1412d4600
 bool DelayFunctor::WantsRequeue() const
 {
     return false;
 }
 }
-}   // namespace f4m_1412d4600
 
 // @f4 0x1412d4610
 namespace f4m_1412d4610 {

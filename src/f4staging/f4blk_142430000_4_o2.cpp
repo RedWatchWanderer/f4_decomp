@@ -3,6 +3,12 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_ImgBlurWrapperX.h"
+#include "Scaleform_Render_ImgBlurWrapperY.h"
+#include "Scaleform_Render_Rasterizer.h"
+#include "Scaleform_Render_StrokeScaler.h"
+#include "Scaleform_Render_TextMeshProvider.h"
 
 // @f4 0x142434940
 namespace f4m_142434940 {
@@ -216,21 +222,8 @@ void GlyphCache::EvictNotifier::Evict(TextMeshProvider* p)
 }   // namespace f4m_142434ab0
 
 // @f4 0x142434ac0
-namespace f4m_142434ac0 {
 namespace Scaleform {
 namespace Render {
-class TextMeshProvider
-{
-public:
-    void OnEvictSlots();
-};
-
-class GlyphCache
-{
-public:
-    void EvictText(TextMeshProvider* tm);
-};
-
 // src: PC_PDB_2019 0x142434ac0
 void GlyphCache::EvictText(TextMeshProvider* tm)
 {
@@ -238,7 +231,6 @@ void GlyphCache::EvictText(TextMeshProvider* tm)
 }
 }
 }
-}   // namespace f4m_142434ac0
 
 // @f4 0x142434ad0
 namespace f4m_142434ad0 {
@@ -260,23 +252,14 @@ uint32_t FUN_142434ad0(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_142434ad0
 
 // @f4 0x142434b10
-namespace f4m_142434b10 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x142434b10
 void StrokeScaler::FinalizePath(unsigned int, unsigned int, bool, bool)
 {
 }
 }
 }
-}   // namespace f4m_142434b10
 
 // @f4 0x142434b20
 namespace f4m_142434b20 {
@@ -621,19 +604,8 @@ float FUN_142434ec0(uint8_t* obj)
 }   // namespace f4m_142434ec0
 
 // @f4 0x142434ee0
-namespace f4m_142434ee0 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    float GetGamma1() const;
-
-    char pad08[0x2c];
-    float Gamma1;   // 0x34
-};
-
 // src: PC_PDB_2019 0x142434ee0
 float Rasterizer::GetGamma1() const
 {
@@ -641,22 +613,10 @@ float Rasterizer::GetGamma1() const
 }
 }
 }
-}   // namespace f4m_142434ee0
 
 // @f4 0x142434ef0
-namespace f4m_142434ef0 {
 namespace Scaleform {
 namespace Render {
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    float GetGamma2() const;
-
-    char pad08[0x30];
-    float Gamma2;   // 0x38
-};
-
 // src: PC_PDB_2019 0x142434ef0
 float Rasterizer::GetGamma2() const
 {
@@ -664,7 +624,6 @@ float Rasterizer::GetGamma2() const
 }
 }
 }
-}   // namespace f4m_142434ef0
 
 // @f4 0x142434f00
 namespace f4m_142434f00 {
@@ -693,18 +652,8 @@ uint64_t FUN_142434f00(const HashKey_142434f00* key)
 }   // namespace f4m_142434f00
 
 // @f4 0x142434f40
-namespace f4m_142434f40 {
 namespace Scaleform {
 namespace Render {
-class ImgBlurWrapperX
-{
-public:
-    unsigned int GetHeight() const;
-
-    char pad00[0x18];
-    unsigned int H;   // 0x18
-};
-
 // src: PC_PDB_2019 0x142434f40
 unsigned int ImgBlurWrapperX::GetHeight() const
 {
@@ -712,21 +661,10 @@ unsigned int ImgBlurWrapperX::GetHeight() const
 }
 }
 }
-}   // namespace f4m_142434f40
 
 // @f4 0x142434f50
-namespace f4m_142434f50 {
 namespace Scaleform {
 namespace Render {
-class ImgBlurWrapperY
-{
-public:
-    unsigned int GetHeight() const;
-
-    char pad00[0x14];
-    unsigned int W;   // 0x14
-};
-
 // src: PC_PDB_2019 0x142434f50
 unsigned int ImgBlurWrapperY::GetHeight() const
 {
@@ -734,7 +672,6 @@ unsigned int ImgBlurWrapperY::GetHeight() const
 }
 }
 }
-}   // namespace f4m_142434f50
 
 // @f4 0x142434f60
 namespace f4m_142434f60 {
@@ -801,19 +738,8 @@ void* FUN_142434fa0_Object::FUN_142434fa0() const
 }   // namespace f4m_142434fa0
 
 // @f4 0x142434fb0
-namespace f4m_142434fb0 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual float GetLastX() const;   // slot 2 in the game
-
-    char pad08[0x10];
-    float LastX;   // 0x18
-};
-
 // src: PC_PDB_2019 0x142434fb0
 float StrokeScaler::GetLastX() const
 {
@@ -821,22 +747,10 @@ float StrokeScaler::GetLastX() const
 }
 }
 }
-}   // namespace f4m_142434fb0
 
 // @f4 0x142434fc0
-namespace f4m_142434fc0 {
 namespace Scaleform {
 namespace Render {
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual float GetLastY() const;   // slot 3 in the game
-
-    char pad08[0x14];
-    float LastY;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x142434fc0
 float StrokeScaler::GetLastY() const
 {
@@ -844,7 +758,6 @@ float StrokeScaler::GetLastY() const
 }
 }
 }
-}   // namespace f4m_142434fc0
 
 // @f4 0x142434fd0
 namespace f4m_142434fd0 {

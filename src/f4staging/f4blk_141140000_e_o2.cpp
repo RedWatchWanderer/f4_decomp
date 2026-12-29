@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "CombatBehaviorTrackTarget.h"
 
 // @f4 0x14114e190
 namespace f4m_14114e190 {
@@ -634,18 +635,10 @@ void FUN_14114e6d0()
 }   // namespace f4m_14114e6d0
 
 // @f4 0x14114e6e0
-namespace f4m_14114e6e0 {
-class CombatBehaviorTrackTarget
-{
-public:
-    void Update();
-};
-
 // src: PC_PDB_2019 0x14114e6e0
 void CombatBehaviorTrackTarget::Update()
 {
 }
-}   // namespace f4m_14114e6e0
 
 // @f4 0x14114e6f0
 namespace f4m_14114e6f0 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142800000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSImagespaceShader.h"
+#include "BSImagespaceShaderAlphaBlend.h"
 
 
 // @f4 0x142803010
@@ -1745,34 +1747,16 @@ bool ImageSpaceEffect::IsActive() const
 } // namespace f4m_142803e60
 
 // @f4 0x142803e70
-namespace f4m_142803e70 {
-class BSImagespaceShader
-{
-public:
-    virtual ~BSImagespaceShader();
-    virtual void PostRender();   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x142803e70
 void BSImagespaceShader::PostRender()
 {
 }
-}   // namespace f4m_142803e70
 
 // @f4 0x142803e80
-namespace f4m_142803e80 {
-class BSImagespaceShaderAlphaBlend
-{
-public:
-    virtual ~BSImagespaceShaderAlphaBlend();
-    virtual void PostRender();   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x142803e80
 void BSImagespaceShaderAlphaBlend::PostRender()
 {
 }
-}   // namespace f4m_142803e80
 
 // @f4 0x142803e90
 namespace f4m_142803e90 {
@@ -1925,34 +1909,16 @@ void BSImagespaceShaderNoiseScrollAndBlend::FUN_142803f30()
 }   // namespace f4m_142803f30
 
 // @f4 0x142803f80
-namespace f4m_142803f80 {
-class BSImagespaceShader
-{
-public:
-    virtual ~BSImagespaceShader();
-    virtual void PreRender();   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x142803f80
 void BSImagespaceShader::PreRender()
 {
 }
-}   // namespace f4m_142803f80
 
 // @f4 0x142803f90
-namespace f4m_142803f90 {
-class BSImagespaceShaderAlphaBlend
-{
-public:
-    virtual ~BSImagespaceShaderAlphaBlend();
-    virtual void PreRender();   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x142803f90
 void BSImagespaceShaderAlphaBlend::PreRender()
 {
 }
-}   // namespace f4m_142803f90
 
 // @f4 0x142803fa0
 namespace f4m_142803fa0 {

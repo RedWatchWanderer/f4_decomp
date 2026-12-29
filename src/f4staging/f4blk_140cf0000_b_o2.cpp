@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BGSSaveLoadThread.h"
+#include "BSSaveDataSystemUtility.h"
 
 // @f4 0x140cfb2e0
 namespace f4m_140cfb2e0 {
@@ -43,23 +45,11 @@ void FUN_140cfb330(void)
 }   // namespace f4m_140cfb330
 
 // @f4 0x140cfb340
-namespace f4m_140cfb340 {
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    bool QActive() const;
-
-    char pad08[0x8];
-    bool bIsActive;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140cfb340
 bool BSSaveDataSystemUtility::QActive() const
 {
     return bIsActive;
 }
-}   // namespace f4m_140cfb340
 
 // @f4 0x140cfb350
 namespace f4m_140cfb350 {
@@ -78,23 +68,11 @@ const void* BGSProcedureRangeExecState::FUN_140cfb350() const
 }   // namespace f4m_140cfb350
 
 // @f4 0x140cfb360
-namespace f4m_140cfb360 {
-class BGSSaveLoadThread
-{
-public:
-    virtual ~BGSSaveLoadThread();
-    bool QBusy() const;
-
-    char pad08[0x49];
-    bool IsBusy;   // 0x51
-};
-
 // src: PC_PDB_2019 0x140cfb360
 bool BGSSaveLoadThread::QBusy() const
 {
     return IsBusy;
 }
-}   // namespace f4m_140cfb360
 
 // @f4 0x140cfb370
 namespace f4m_140cfb370 {

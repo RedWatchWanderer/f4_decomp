@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiNode.h"
+#include "NiSwitchNode.h"
 
 // @f4 0x141ba7020
 namespace f4m_141ba7020 {
@@ -254,52 +256,18 @@ uint64_t FUN_141ba7350(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141ba7350
 
 // @f4 0x141ba73e0
-namespace f4m_141ba73e0 {
-class NiStream;
-
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiSwitchNode : public NiNode
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141ba73e0
 void NiSwitchNode::LinkObject(NiStream& kStream)
 {
     NiNode::LinkObject(kStream);
 }
-}   // namespace f4m_141ba73e0
 
 // @f4 0x141ba73f0
-namespace f4m_141ba73f0 {
-class NiStream;
-
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiSwitchNode : public NiNode
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141ba73f0
 bool NiSwitchNode::RegisterStreamables(NiStream& kStream)
 {
     return NiNode::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141ba73f0
 
 // @f4 0x141ba7400
 namespace f4m_141ba7400 {

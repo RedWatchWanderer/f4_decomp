@@ -4,6 +4,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSLightingShader.h"
 
 // @f4 0x14289e500
 namespace f4m_14289e500 {
@@ -121,20 +122,12 @@ void BSLightingShader::FUN_14289e500(LightingPass* pass)
 }   // namespace f4m_14289e500
 
 // @f4 0x14289e6d0
-namespace f4m_14289e6d0 {
-class BSLightingShader
-{
-public:
-    unsigned int FindLoadedTechniqueID(unsigned int auiID);
-};
-
 // src: PC_PDB_2019 0x14289e6d0
 unsigned int BSLightingShader::FindLoadedTechniqueID(unsigned int auiID)
 {
     (void)this;
     return auiID;
 }
-}   // namespace f4m_14289e6d0
 
 // @f4 0x14289e6e0
 namespace f4m_14289e6e0 {

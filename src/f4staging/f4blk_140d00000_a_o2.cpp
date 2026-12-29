@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <cstdint>
 #include <string.h>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140d0a090
 namespace f4m_140d0a090 {
@@ -141,58 +142,25 @@ void* FUN_140d0a2a0(BGSSaveGameBuffer* p, unsigned int uiFlags)
 }   // namespace f4m_140d0a2a0
 
 // @f4 0x140d0a340
-namespace f4m_140d0a340 {
-class Actor;
-
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-    virtual Actor* GetActor();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140d0a340
 Actor* BGSSaveGameBuffer::GetActor()
 {
     return NULL;
 }
-}   // namespace f4m_140d0a340
 
 // @f4 0x140d0a350
-namespace f4m_140d0a350 {
-class TESForm;
-
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-    virtual TESForm* GetForm();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140d0a350
 TESForm* BGSSaveGameBuffer::GetForm()
 {
     return NULL;
 }
-}   // namespace f4m_140d0a350
 
 // @f4 0x140d0a360
-namespace f4m_140d0a360 {
-class TESObjectREFR;
-
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-    virtual TESObjectREFR* GetReference();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140d0a360
 TESObjectREFR* BGSSaveGameBuffer::GetReference()
 {
     return NULL;
 }
-}   // namespace f4m_140d0a360
 
 // @f4 0x140d0a4a0
 namespace f4m_140d0a4a0 {

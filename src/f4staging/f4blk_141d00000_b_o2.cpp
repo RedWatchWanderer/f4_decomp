@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "BSGraphics_Renderer.h"
 
 // @f4 0x141d0b020
 namespace f4m_141d0b020 {
@@ -395,37 +396,21 @@ bool FUN_141d0b3d0(uint64_t arg1)
 }   // namespace f4m_141d0b3d0
 
 // @f4 0x141d0b400
-namespace f4m_141d0b400 {
 namespace BSGraphics {
-class Renderer
-{
-public:
-    bool TryUnlockForDebugGeometry();
-};
-
 // src: PC_PDB_2019 0x141d0b400
 bool Renderer::TryUnlockForDebugGeometry()
 {
     return false;
 }
 }
-}   // namespace f4m_141d0b400
 
 // @f4 0x141d0b410
-namespace f4m_141d0b410 {
 namespace BSGraphics {
-class Renderer
-{
-public:
-    void LockForDebugGeometry();
-};
-
 // src: PC_PDB_2019 0x141d0b410
 void Renderer::LockForDebugGeometry()
 {
 }
 }
-}   // namespace f4m_141d0b410
 
 // @f4 0x141d0b420
 namespace f4m_141d0b420 {
@@ -799,23 +784,17 @@ void FUN_141d0b670(uint8_t* skip)
 }   // namespace f4m_141d0b670
 
 // @f4 0x141d0b760
-namespace f4m_141d0b760 {
 namespace BSGraphics {
-class Renderer
-{
-public:
-    void Flush();
-};
-
 void SetDirtyStates(bool abFlush, bool abIsComputeShader);
+}
 
+namespace BSGraphics {
 // src: PC_PDB_2019 0x141d0b760
 void Renderer::Flush()
 {
     SetDirtyStates(true, false);
 }
 }
-}   // namespace f4m_141d0b760
 
 // @f4 0x141d0b770
 namespace f4m_141d0b770 {

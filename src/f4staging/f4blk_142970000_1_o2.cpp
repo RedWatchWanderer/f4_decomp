@@ -7,6 +7,10 @@
 #include <string.h>
 #include <stdlib.h>
 #include <intrin.h>
+#include "NiCollisionObject.h"
+#include "NiMessageBox.h"
+#include "NiObject.h"
+#include "NiStream.h"
 
 // @f4 0x142971010
 namespace f4m_142971010 {
@@ -417,20 +421,12 @@ void FUN_142971710(uint64_t* items, uint32_t index, uint32_t last)
 }   // namespace f4m_142971710
 
 // @f4 0x142971780
-namespace f4m_142971780 {
-class NiMessageBox
-{
-public:
-    static unsigned int DefaultMessageBox(const char* pcText, const char* pcCaption, void*);
-};
-
 // src: PC_PDB_2019 0x142971780
 unsigned int NiMessageBox::DefaultMessageBox(const char* pcText, const char* pcCaption, void*)
 {
     MessageBoxA(0,pcText,pcCaption,MB_TOPMOST);
     return 0;
 }
-}   // namespace f4m_142971780
 
 // @f4 0x1429717a0
 namespace f4m_1429717a0 {
@@ -771,35 +767,12 @@ void NiCollisionObject::CopyMembers(NiCollisionObject* pDest, NiCloningProcess& 
 }   // namespace f4m_142971c20
 
 // @f4 0x142971c30
-namespace f4m_142971c30 {
-class NiStream;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void LoadBinary(NiStream&);   // slot 27 in the game
-};
-
-class NiCollisionObject : public NiObject
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiStream
-{
-public:
-    void ReadLinkID();
-};
-
 // src: PC_PDB_2019 0x142971c30
 void NiCollisionObject::LoadBinary(NiStream& kStream)
 {
     NiObject::LoadBinary(kStream);
     kStream.ReadLinkID();
 }
-}   // namespace f4m_142971c30
 
 // @f4 0x142971c60
 namespace f4m_142971c60 {

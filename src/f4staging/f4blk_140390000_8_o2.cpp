@@ -6,6 +6,8 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "ImageSpaceModifierInstance.h"
+#include "ImageSpaceModifierInstanceForm.h"
 
 // @f4 0x140398010
 namespace f4m_140398010 {
@@ -431,54 +433,25 @@ extern "C" bool FUN_140398660(TargetStruct* self)
 }   // namespace f4m_140398660
 
 // @f4 0x140398680
-namespace f4m_140398680 {
-class ImageSpaceModifierInstance
-{
-public:
-    virtual ~ImageSpaceModifierInstance();
-    virtual bool IsExpired();   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x140398680
 bool ImageSpaceModifierInstance::IsExpired()
 {
     return false;
 }
-}   // namespace f4m_140398680
 
 // @f4 0x140398690
-namespace f4m_140398690 {
-class ImageSpaceModifierInstanceForm;
-
-class ImageSpaceModifierInstance
-{
-public:
-    virtual ~ImageSpaceModifierInstance();
-    virtual ImageSpaceModifierInstanceForm* IsForm();   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x140398690
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstance::IsForm()
 {
     return NULL;
 }
-}   // namespace f4m_140398690
 
 // @f4 0x1403986a0
-namespace f4m_1403986a0 {
-class ImageSpaceModifierInstanceForm
-{
-public:
-    virtual ~ImageSpaceModifierInstanceForm();
-    virtual ImageSpaceModifierInstanceForm* IsForm();   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x1403986a0
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::IsForm()
 {
     return this;
 }
-}   // namespace f4m_1403986a0
 
 // @f4 0x1403986b0
 namespace f4m_1403986b0 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142270000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Range.h"
 
 
 // @f4 0x14227e610
@@ -852,17 +853,7 @@ int FUN_14227ed30(const Scaleform::Render::Text::Paragraph* paragraph, unsigned 
 }   // namespace f4m_14227ed30
 
 // @f4 0x14227ed70
-namespace f4m_14227ed70 {
 namespace Scaleform {
-class Range
-{
-public:
-    __int64 MoveIndex(__int64 delta);
-
-    __int64 Index;   // 0x0
-    unsigned __int64 Length;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14227ed70
 __int64 Range::MoveIndex(__int64 delta)
 {
@@ -874,7 +865,6 @@ __int64 Range::MoveIndex(__int64 delta)
     return Index;
 }
 }
-}   // namespace f4m_14227ed70
 
 // @f4 0x14227ed90
 namespace f4m_14227ed90 {

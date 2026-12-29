@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "hkMeshShape.h"
 
 // @f4 0x141f5c0c0
 namespace f4m_141f5c0c0 {
@@ -1008,19 +1009,10 @@ void FUN_141f5cd00(Object* apArg1)
 }   // namespace f4m_141f5cd00
 
 // @f4 0x141f5cd10
-namespace f4m_141f5cd10 {
-class hkMeshShape
-{
-public:
-    virtual ~hkMeshShape();
-    virtual void setName(const char* n);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141f5cd10
 void hkMeshShape::setName(const char* n)
 {
 }
-}   // namespace f4m_141f5cd10
 
 // @f4 0x141f5ce30
 namespace f4m_141f5ce30 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkbFootIkDriver.h"
 
 // @f4 0x1417262a0
 namespace f4m_1417262a0 {
@@ -323,18 +324,9 @@ uint64_t* FUN_141726400(FunHost* host) {
 }   // namespace f4m_141726400
 
 // @f4 0x141726410
-namespace f4m_141726410 {
-class hkbFootIkDriver
-{
-public:
-    void reset();
-private:
-    void disableFootIk();
-};
-
 // src: PC_PDB_2019 0x141726410
 void hkbFootIkDriver::disableFootIk()
 {
     reset();
 }
-}   // namespace f4m_141726410
+

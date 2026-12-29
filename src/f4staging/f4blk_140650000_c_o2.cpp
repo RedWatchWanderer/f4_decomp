@@ -5,6 +5,7 @@
 #include <math.h>
 #include <type_traits>
 #include <intrin.h>
+#include "AiFormulas.h"
 
 // @f4 0x14065c0c0
 namespace f4m_14065c0c0 {
@@ -418,19 +419,12 @@ void FUN_14065cfe0()
 }   // namespace f4m_14065cfe0
 
 // @f4 0x14065cff0
-namespace f4m_14065cff0 {
 extern const float DAT_142c4b1a0;   // 0.5f
 extern float DAT_14371c1a0;   // the value of the setting fFollowMatchSpeedZoneWidth
-
-class AiFormulas
-{
-public:
-    static float GetFollowRadiusStartMoving(float afbasePackRadius);
-};
 
 // src: PC_PDB_2019 0x14065cff0
 float AiFormulas::GetFollowRadiusStartMoving(float afbasePackRadius)
 {
     return (DAT_142c4b1a0 * DAT_14371c1a0) + afbasePackRadius;
 }
-}   // namespace f4m_14065cff0
+

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "REFR_LOCK.h"
 
 // @f4 0x1400b7040
 namespace f4m_1400b7040 {
@@ -1010,17 +1011,6 @@ int GetAdjustedLevel(const uint8_t* data, void* context)
 }   // namespace f4m_1400b7db0
 
 // @f4 0x1400b7e10
-namespace f4m_1400b7e10 {
-struct REFR_LOCK
-{
-    void SetLocked(bool abLocked);
-
-    char pad00[0x10];
-    char cFlags;   // 0x10
-    char pad11[0x3];
-    unsigned int uiNumTries;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1400b7e10
 void REFR_LOCK::SetLocked(bool abLocked)
 {
@@ -1031,17 +1021,8 @@ void REFR_LOCK::SetLocked(bool abLocked)
         uiNumTries = 0;
     }
 }
-}   // namespace f4m_1400b7e10
 
 // @f4 0x1400b7e90
-namespace f4m_1400b7e90 {
-enum LOCK_LEVEL : int;
-
-struct REFR_LOCK
-{
-    static bool IsInaccessible(LOCK_LEVEL aeLevel);
-};
-
 // src: PC_PDB_2019 0x1400b7e90
 bool REFR_LOCK::IsInaccessible(LOCK_LEVEL aeLevel)
 {
@@ -1051,7 +1032,6 @@ bool REFR_LOCK::IsInaccessible(LOCK_LEVEL aeLevel)
     }
     return false;
 }
-}   // namespace f4m_1400b7e90
 
 // @f4 0x1400b7eb0
 namespace f4m_1400b7eb0 {

@@ -6,6 +6,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hkgpConvexHull.h"
+#include "hkgpConvexHullImpl.h"
 
 // @f4 0x1418110d0
 namespace f4m_1418110d0 {
@@ -596,31 +598,12 @@ void FUN_141811930(uint64_t *argument1)
 }   // namespace f4m_141811930
 
 // @f4 0x1418119e0
-namespace f4m_1418119e0 {
-class hkgpConvexHullImpl
-{
-public:
-    void reset(bool keepPlane);
-};
-
-class hkgpConvexHull
-{
-public:
-    virtual ~hkgpConvexHull();
-    void deleteUserObject();
-    void reset();
-
-    char pad08[0x8];
-    hkgpConvexHullImpl* m_data;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1418119e0
 void hkgpConvexHull::reset()
 {
     m_data->reset(false);
     deleteUserObject();
 }
-}   // namespace f4m_1418119e0
 
 // @f4 0x141811a10
 namespace f4m_141811a10 {

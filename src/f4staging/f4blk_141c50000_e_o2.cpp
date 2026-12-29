@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiPSysEmitterCtlr.h"
 
 // @f4 0x141c5e020
 namespace f4m_141c5e020 {
@@ -105,21 +106,10 @@ unsigned int FUN_141c5e0a0(void*, unsigned short auiArg1)
 }   // namespace f4m_141c5e0a0
 
 // @f4 0x141c5e150
-namespace f4m_141c5e150 {
-class NiInterpolator;
-
-class NiPSysEmitterCtlr
-{
-public:
-    virtual ~NiPSysEmitterCtlr();
-    virtual void SynchronizePoseInterpolator(NiInterpolator*, unsigned short);   // slot 59 in the game
-};
-
 // src: PC_PDB_2019 0x141c5e150
 void NiPSysEmitterCtlr::SynchronizePoseInterpolator(NiInterpolator*, unsigned short)
 {
 }
-}   // namespace f4m_141c5e150
 
 // @f4 0x141c5e160
 namespace f4m_141c5e160 {
@@ -524,31 +514,12 @@ bool NiPSysEmitterCtlr::TargetIsRequiredType() const
 }   // namespace f4m_141c5e420
 
 // @f4 0x141c5e7a0
-namespace f4m_141c5e7a0 {
-class NiPSysEmitterCtlr
-{
-public:
-    virtual ~NiPSysEmitterCtlr();
-protected:
-    virtual void SetTargetData();   // slot 65 in the game
-};
-
 // src: PC_PDB_2019 0x141c5e7a0
 void NiPSysEmitterCtlr::SetTargetData()
 {
 }
-}   // namespace f4m_141c5e7a0
 
 // @f4 0x141c5e7b0
-namespace f4m_141c5e7b0 {
-class NiObject;
-
-class NiPSysEmitterCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysEmitterCtlr {
 // src: PC_PDB_2019 0x141c5e7b0
 NiObject* Create()
@@ -556,7 +527,6 @@ NiObject* Create()
     return NiPSysEmitterCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c5e7b0
 
 // @f4 0x141c5e7c0
 namespace f4m_141c5e7c0 {
@@ -1151,23 +1121,14 @@ float Object_141c5ebb0::FUN_141c5ebb0()
 }   // namespace f4m_141c5ebb0
 
 // @f4 0x141c5ebc0
-namespace f4m_141c5ebc0 {
 class NiPSysEmitterCtlr;
-
 extern unsigned short DAT_14384bbb0;   // NiPSysEmitterCtlr::sLimitParticlesS
-
-class NiPSysEmitterCtlr
-{
-public:
-    static unsigned short QLimitParticles();
-};
 
 // src: PC_PDB_2019 0x141c5ebc0
 unsigned short NiPSysEmitterCtlr::QLimitParticles()
 {
     return DAT_14384bbb0;
 }
-}   // namespace f4m_141c5ebc0
 
 // @f4 0x141c5ebd0
 namespace f4m_141c5ebd0 {

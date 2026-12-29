@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiOldAnimationConverter.h"
+#include "NiPosData.h"
 
 // @f4 0x141c30010
 namespace f4m_141c30010 {
@@ -110,15 +112,6 @@ void FUN_141c30010(Object2* apArg1, float apArg2, float apArg3, Object3* apArg4)
 }   // namespace f4m_141c30010
 
 // @f4 0x141c30140
-namespace f4m_141c30140 {
-class NiObject;
-
-class NiPosData
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPosData {
 // src: PC_PDB_2019 0x141c30140
 NiObject* Create()
@@ -126,7 +119,6 @@ NiObject* Create()
     return NiPosData::CreateObject();
 }
 }
-}   // namespace f4m_141c30140
 
 // @f4 0x141c30150
 namespace f4m_141c30150 {
@@ -155,21 +147,10 @@ OwnedRef** FUN_141c30150(OwnedRef** destination, OwnedRef* const* source) {
 }   // namespace f4m_141c30150
 
 // @f4 0x141c30190
-namespace f4m_141c30190 {
-class NiObject;
-class NiStream;
-
-class NiOldAnimationConverter
-{
-public:
-    static void Convert(NiStream& kStream, NiObject* pkObject);
-};
-
 // src: PC_PDB_2019 0x141c30190
 void NiOldAnimationConverter::Convert(NiStream& kStream, NiObject* pkObject)
 {
 }
-}   // namespace f4m_141c30190
 
 // @f4 0x141c301a0
 namespace f4m_141c301a0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <windows.h>
+#include "Scaleform_MemoryHeapMH.h"
 
 // @f4 0x1420390e0
 namespace f4m_1420390e0 {
@@ -148,23 +149,13 @@ void FUN_142039290(hkDefaultImage* object)
 }   // namespace f4m_142039290
 
 // @f4 0x142039780
-namespace f4m_142039780 {
 namespace Scaleform {
-class MemoryHeapMH
-{
-public:
-    virtual bool ArenaIsEmpty(unsigned __int64);   // slot 3 in the game
-private:
-    virtual ~MemoryHeapMH();
-};
-
 // src: PC_PDB_2019 0x142039780
 bool MemoryHeapMH::ArenaIsEmpty(unsigned __int64)
 {
     return true;
 }
 }
-}   // namespace f4m_142039780
 
 // @f4 0x142039790
 namespace f4m_142039790 {
@@ -182,24 +173,12 @@ void FUN_142039790()
 }   // namespace f4m_142039790
 
 // @f4 0x1420397c0
-namespace f4m_1420397c0 {
 namespace Scaleform {
-class SysAllocPaged;
-
-class MemoryHeapMH
-{
-public:
-    virtual void CreateArena(unsigned __int64, SysAllocPaged*);   // slot 1 in the game
-private:
-    virtual ~MemoryHeapMH();
-};
-
 // src: PC_PDB_2019 0x1420397c0
 void MemoryHeapMH::CreateArena(unsigned __int64, SysAllocPaged*)
 {
 }
 }
-}   // namespace f4m_1420397c0
 
 // @f4 0x142039890
 namespace f4m_142039890 {
@@ -274,22 +253,12 @@ ScaleformHeap* FUN_142039940()
 }   // namespace f4m_142039940
 
 // @f4 0x142039990
-namespace f4m_142039990 {
 namespace Scaleform {
-class MemoryHeapMH
-{
-public:
-    virtual void DestroyArena(unsigned __int64);   // slot 2 in the game
-private:
-    virtual ~MemoryHeapMH();
-};
-
 // src: PC_PDB_2019 0x142039990
 void MemoryHeapMH::DestroyArena(unsigned __int64)
 {
 }
 }
-}   // namespace f4m_142039990
 
 // @f4 0x1420399a0
 namespace f4m_1420399a0 {

@@ -5,6 +5,11 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSShaderAccumulator.h"
+#include "ImageSpaceShaderParam.h"
+#include "NiAccumulator.h"
+#include "NiAlphaAccumulator.h"
+#include "NiBackToFrontAccumulator.h"
 
 // @f4 0x14282c0c0
 namespace f4m_14282c0c0 {
@@ -258,17 +263,6 @@ void FUN_14282c420(Container* container, int index, const Record* source)
 }   // namespace f4m_14282c420
 
 // @f4 0x14282c460
-namespace f4m_14282c460 {
-class ImageSpaceShaderParam
-{
-public:
-    virtual ~ImageSpaceShaderParam();
-    void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
-
-    char pad08[0x38];
-    float* pfPixelConstantGroup;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14282c460
 void ImageSpaceShaderParam::SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3)
 {
@@ -279,7 +273,6 @@ void ImageSpaceShaderParam::SetPixelConstant(int aiIndex, float afVal0, float af
     values[offset + 2] = afVal2;
     values[offset + 3] = afVal3;
 }
-}   // namespace f4m_14282c460
 
 // @f4 0x14282c4a0
 namespace f4m_14282c4a0 {
@@ -296,25 +289,13 @@ void FUN_14282c4a0(Object_14282c4a0* object, int32_t row, const void* source, in
 }   // namespace f4m_14282c4a0
 
 // @f4 0x14282c4d0
-namespace f4m_14282c4d0 {
 extern bool DAT_146721acb;   // BSShaderManager::bSLIMode
-
-class ImageSpaceShaderParam
-{
-public:
-    virtual ~ImageSpaceShaderParam();
-    void SetBlurClearMode();
-
-    char pad08[0x4];
-    bool bClear;   // 0xC
-};
 
 // src: PC_PDB_2019 0x14282c4d0
 void ImageSpaceShaderParam::SetBlurClearMode()
 {
     bClear = DAT_146721acb != false;
 }
-}   // namespace f4m_14282c4d0
 
 // @f4 0x14282c4e0
 namespace f4m_14282c4e0 {
@@ -888,38 +869,11 @@ BSShaderAccumulator::~BSShaderAccumulator() throw()
 }   // namespace f4m_14282cdd0
 
 // @f4 0x14282cec0
-namespace f4m_14282cec0 {
-class NiCamera;
-
-class NiAccumulator
-{
-public:
-    virtual ~NiAccumulator();
-
-    char pad08[0x8];
-    const NiCamera* m_pkCamera;   // 0x10
-};
-
-class NiBackToFrontAccumulator : public NiAccumulator
-{
-};
-
-class NiAlphaAccumulator : public NiBackToFrontAccumulator
-{
-};
-
-class BSShaderAccumulator : public NiAlphaAccumulator
-{
-public:
-    virtual void StartAccumulating(const NiCamera* apCamera);   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x14282cec0
 void BSShaderAccumulator::StartAccumulating(const NiCamera* apCamera)
 {
     m_pkCamera = apCamera;
 }
-}   // namespace f4m_14282cec0
 
 // @f4 0x14282ced0
 namespace f4m_14282ced0 {

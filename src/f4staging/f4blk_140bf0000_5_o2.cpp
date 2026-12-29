@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "WorkshopMenu.h"
 
 // @f4 0x140bf5480
 namespace f4m_140bf5480 {
@@ -207,13 +208,6 @@ TESObjectREFR* WorkshopMenu::GetWorkshopPickRef(void*)
 }   // namespace f4m_140bf5e60
 
 // @f4 0x140bf5ec0
-namespace f4m_140bf5ec0 {
-class WorkshopMenu
-{
-protected:
-    bool CanBuildCurrentItem(unsigned short uiCurrentRow, unsigned int uicolumn);
-};
-
 namespace Workshop {
 bool GetAvailableCount(unsigned int& auiTotalAvailable, unsigned int auiRow, unsigned int auiColumn);
 }
@@ -228,4 +222,4 @@ bool WorkshopMenu::CanBuildCurrentItem(unsigned short uiCurrentRow, unsigned int
         uiValue2 = 0;
     return uiValue2 != 0;
 }
-}   // namespace f4m_140bf5ec0
+

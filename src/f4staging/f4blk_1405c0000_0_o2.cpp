@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "TESNPC.h"
 
 // @f4 0x1405c00e0
 namespace f4m_1405c00e0 {
@@ -319,27 +320,11 @@ void FUN_1405c0700(uint8_t* self, uint8_t* a1, uint64_t a2, uint64_t a3)
 }   // namespace f4m_1405c0700
 
 // @f4 0x1405c07a0
-namespace f4m_1405c07a0 {
-class TESCombatStyle;
-
-class TESNPC
-{
-public:
-    virtual ~TESNPC();
-protected:
-    virtual void SetCombatStyle(TESCombatStyle* apCombatStyle);   // slot 105 in the game
-
-public:
-    char pad08[0x250];
-    TESCombatStyle* pCombatStyle;   // 0x258
-};
-
 // src: PC_PDB_2019 0x1405c07a0
 void TESNPC::SetCombatStyle(TESCombatStyle* apCombatStyle)
 {
     pCombatStyle = apCombatStyle;
 }
-}   // namespace f4m_1405c07a0
 
 // @f4 0x1405c07b0
 namespace f4m_1405c07b0 {

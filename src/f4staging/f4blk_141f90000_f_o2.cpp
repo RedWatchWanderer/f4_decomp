@@ -3,25 +3,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkaDefaultAnimatedReferenceFrame.h"
 
 // @f4 0x141f9f2b0
-namespace f4m_141f9f2b0 {
-class hkaDefaultAnimatedReferenceFrame
-{
-public:
-    virtual ~hkaDefaultAnimatedReferenceFrame();
-    virtual float getDuration() const;   // slot 6 in the game
-
-    char pad08[0x38];
-    float m_duration;   // 0x40
-};
-
 // src: PC_PDB_2019 0x141f9f2b0
 float hkaDefaultAnimatedReferenceFrame::getDuration() const
 {
     return m_duration;
 }
-}   // namespace f4m_141f9f2b0
 
 // @f4 0x141f9f7b0
 namespace f4m_141f9f7b0 {

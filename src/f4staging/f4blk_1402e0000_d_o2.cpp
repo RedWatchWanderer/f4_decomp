@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "AiFormulas.h"
+#include "BGSExplosion.h"
+#include "BGSExplosionData.h"
 
 // @f4 0x1402ed340
 namespace f4m_1402ed340 {
@@ -515,37 +518,11 @@ void BGSExplosion::UnClone3D(TESObjectREFR* requester)
 }   // namespace f4m_1402edae0
 
 // @f4 0x1402edb00
-namespace f4m_1402edb00 {
-enum SOUND_LEVEL : int;
-
-struct BGSExplosionData
-{
-    char pad00[0x60];
-    SOUND_LEVEL eSoundLevel;   // 0x60
-};
-
-class AiFormulas
-{
-public:
-    static int GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelMult);
-};
-
-class BGSExplosion
-{
-public:
-    virtual ~BGSExplosion();
-    int GetSoundLevelValue() const;
-
-    char pad08[0xd0];
-    BGSExplosionData Data;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x1402edb00
 int BGSExplosion::GetSoundLevelValue() const
 {
     return AiFormulas::GetSoundLevelValue(Data.eSoundLevel, 1.0f);
 }
-}   // namespace f4m_1402edb00
 
 // @f4 0x1402edb20
 namespace f4m_1402edb20 {

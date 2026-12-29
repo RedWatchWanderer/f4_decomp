@@ -8,6 +8,11 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BGSDefaultObject.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSMod_Template_Item.h"
+#include "BSConnectPoint_ChildOrigin.h"
+#include "BSGeometrySegmentData.h"
 
 // @f4 0x140043030
 namespace f4m_140043030 {
@@ -415,19 +420,6 @@ BGSKeywordBGSAttachParentArrayEntry* BGSKeywordBGSAttachParentArrayEntryKernel::
 }   // namespace f4m_140043780
 
 // @f4 0x140043820
-namespace f4m_140043820 {
-class BSGeometrySegmentData
-{
-public:
-    virtual ~BSGeometrySegmentData();
-    unsigned int GetNumSegments() const;
-
-    char pad08[0x24];
-    unsigned int uiNumSegments;   // 0x2C
-    char pad30[0xd];
-    bool bIgnoreSegments;   // 0x3D
-};
-
 // src: PC_PDB_2019 0x140043820
 unsigned int BSGeometrySegmentData::GetNumSegments() const
 {
@@ -435,7 +427,6 @@ unsigned int BSGeometrySegmentData::GetNumSegments() const
         return 1;
     return uiNumSegments;
 }
-}   // namespace f4m_140043820
 
 // @f4 0x140043830
 namespace f4m_140043830 {
@@ -748,19 +739,8 @@ uint32_t FUN_140043af0(SlotObject* self)
 }   // namespace f4m_140043af0
 
 // @f4 0x140043b00
-namespace f4m_140043b00 {
 namespace BGSMod {
 namespace Template {
-class Item
-{
-public:
-    virtual ~Item();
-    unsigned char QAltLevelsPerTier() const;
-
-    char pad08[0x2e];
-    unsigned char cAltLevelsPerTier;   // 0x36
-};
-
 // src: PC_PDB_2019 0x140043b00
 unsigned char Item::QAltLevelsPerTier() const
 {
@@ -768,7 +748,6 @@ unsigned char Item::QAltLevelsPerTier() const
 }
 }
 }
-}   // namespace f4m_140043b00
 
 // @f4 0x140043b10
 namespace f4m_140043b10 {
@@ -818,25 +797,13 @@ void* FUN_140043b50(S* self)
 }   // namespace f4m_140043b50
 
 // @f4 0x140043b70
-namespace f4m_140043b70 {
 class TESForm;
-
-class BGSDefaultObject
-{
-public:
-    virtual ~BGSDefaultObject();
-    TESForm* QForm() const;
-
-    char pad08[0x18];
-    TESForm* pForm;   // 0x20
-};
 
 // src: PC_PDB_2019 0x140043b70
 TESForm* BGSDefaultObject::QForm() const
 {
     return pForm;
 }
-}   // namespace f4m_140043b70
 
 // @f4 0x140043b80
 namespace f4m_140043b80 {
@@ -940,46 +907,22 @@ uint8_t FUN_140043bc0(FlagByteHolder *self)
 }   // namespace f4m_140043bc0
 
 // @f4 0x140043bd0
-namespace f4m_140043bd0 {
 namespace BSConnectPoint {
-class ChildOrigin
-{
-public:
-    virtual ~ChildOrigin();
-    unsigned int QID() const;
-
-    char pad08[0x20];
-    unsigned int uiID;   // 0x28
-};
-
 // src: PC_PDB_2019 0x140043bd0
 unsigned int ChildOrigin::QID() const
 {
     return uiID;
 }
 }
-}   // namespace f4m_140043bd0
 
 // @f4 0x140043be0
-namespace f4m_140043be0 {
 namespace BSConnectPoint {
-class ChildOrigin
-{
-public:
-    virtual ~ChildOrigin();
-    unsigned char QIndex() const;
-
-    char pad08[0x24];
-    unsigned char cIndex;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x140043be0
 unsigned char ChildOrigin::QIndex() const
 {
     return cIndex;
 }
 }
-}   // namespace f4m_140043be0
 
 // @f4 0x140043bf0
 namespace f4m_140043bf0 {
@@ -1024,24 +967,11 @@ void* FUN_140043c20()
 }   // namespace f4m_140043c20
 
 // @f4 0x140043c30
-namespace f4m_140043c30 {
-class BGSInstanceNamingRules;
-
-class BGSInstanceNamingRulesForm
-{
-public:
-    virtual ~BGSInstanceNamingRulesForm();
-    const BGSInstanceNamingRules* QInstanceNamingRules() const;
-
-    BGSInstanceNamingRules* pInstanceNamingRules;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140043c30
 const BGSInstanceNamingRules* BGSInstanceNamingRulesForm::QInstanceNamingRules() const
 {
     return pInstanceNamingRules;
 }
-}   // namespace f4m_140043c30
 
 // @f4 0x140043c40
 namespace f4m_140043c40 {
@@ -1086,19 +1016,8 @@ void* FUN_140043c70(void* object)
 }   // namespace f4m_140043c70
 
 // @f4 0x140043c80
-namespace f4m_140043c80 {
 namespace BGSMod {
 namespace Template {
-class Item
-{
-public:
-    virtual ~Item();
-    unsigned char QLevelMax() const;
-
-    char pad08[0x2b];
-    unsigned char cLevelMax;   // 0x33
-};
-
 // src: PC_PDB_2019 0x140043c80
 unsigned char Item::QLevelMax() const
 {
@@ -1106,22 +1025,10 @@ unsigned char Item::QLevelMax() const
 }
 }
 }
-}   // namespace f4m_140043c80
 
 // @f4 0x140043c90
-namespace f4m_140043c90 {
 namespace BGSMod {
 namespace Template {
-class Item
-{
-public:
-    virtual ~Item();
-    unsigned char QLevelMin() const;
-
-    char pad08[0x2a];
-    unsigned char cLevelMin;   // 0x32
-};
-
 // src: PC_PDB_2019 0x140043c90
 unsigned char Item::QLevelMin() const
 {
@@ -1129,7 +1036,6 @@ unsigned char Item::QLevelMin() const
 }
 }
 }
-}   // namespace f4m_140043c90
 
 // @f4 0x140043ca0
 namespace f4m_140043ca0 {
@@ -1165,44 +1071,17 @@ bool FlagWord::FUN_140043cb0() {
 }   // namespace f4m_140043cb0
 
 // @f4 0x140043cc0
-namespace f4m_140043cc0 {
-class NiNode;
-
 namespace BSConnectPoint {
-class ChildOrigin
-{
-public:
-    virtual ~ChildOrigin();
-    NiNode* QOrigin() const;
-
-    char pad08[0x18];
-    NiNode* pOrigin;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140043cc0
 NiNode* ChildOrigin::QOrigin() const
 {
     return pOrigin;
 }
 }
-}   // namespace f4m_140043cc0
 
 // @f4 0x140043cd0
-namespace f4m_140043cd0 {
 namespace BGSMod {
 namespace Template {
-class Items;
-
-class Item
-{
-public:
-    virtual ~Item();
-    Items* QParentTemplate() const;
-
-    char pad08[0x18];
-    Items* pParentTemplate;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140043cd0
 Items* Item::QParentTemplate() const
 {
@@ -1210,7 +1089,6 @@ Items* Item::QParentTemplate() const
 }
 }
 }
-}   // namespace f4m_140043cd0
 
 // @f4 0x140043ce0
 namespace f4m_140043ce0 {
@@ -1278,19 +1156,8 @@ void* FUN_140043d30()
 }   // namespace f4m_140043d30
 
 // @f4 0x140043d40
-namespace f4m_140043d40 {
 namespace BGSMod {
 namespace Template {
-class Item
-{
-public:
-    virtual ~Item();
-    unsigned char QTierStartLevel() const;
-
-    char pad08[0x2d];
-    unsigned char cTierStartLevel;   // 0x35
-};
-
 // src: PC_PDB_2019 0x140043d40
 unsigned char Item::QTierStartLevel() const
 {
@@ -1298,7 +1165,6 @@ unsigned char Item::QTierStartLevel() const
 }
 }
 }
-}   // namespace f4m_140043d40
 
 // @f4 0x140043d50
 namespace f4m_140043d50 {

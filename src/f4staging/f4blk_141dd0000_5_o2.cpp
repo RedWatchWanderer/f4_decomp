@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "bhkBipedOrientationController.h"
 
 // @f4 0x141dd5050
 namespace f4m_141dd5050 {
@@ -900,60 +901,23 @@ void FUN_141dd5d80(Object* apThis)
 }   // namespace f4m_141dd5d80
 
 // @f4 0x141dd5e30
-namespace f4m_141dd5e30 {
-class bhkCharacterController;
-
-class bhkBipedOrientationController
-{
-public:
-    virtual ~bhkBipedOrientationController();
-private:
-    virtual void UpdateSupportQueryLocationsImpl(bhkCharacterController&);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141dd5e30
 void bhkBipedOrientationController::UpdateSupportQueryLocationsImpl(bhkCharacterController&)
 {
 }
-}   // namespace f4m_141dd5e30
 
 // @f4 0x141dd5e40
-namespace f4m_141dd5e40 {
-class hkVector4f;
-
-class bhkBipedOrientationController
-{
-public:
-    virtual ~bhkBipedOrientationController();
-private:
-    virtual void AddToClosestSupportImpl(const hkVector4f&);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141dd5e40
 void bhkBipedOrientationController::AddToClosestSupportImpl(const hkVector4f&)
 {
 }
-}   // namespace f4m_141dd5e40
 
 // @f4 0x141dd5e50
-namespace f4m_141dd5e50 {
-class bhkCharacterController;
-class hkVector4f;
-
-class bhkBipedOrientationController
-{
-public:
-    virtual ~bhkBipedOrientationController();
-private:
-    virtual int AdjustCastBasedOnSupportImpl(bhkCharacterController&, const hkVector4f&, hkVector4f&);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141dd5e50
 int bhkBipedOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterController&, const hkVector4f&, hkVector4f&)
 {
     return -1;
 }
-}   // namespace f4m_141dd5e50
 
 // @f4 0x141dd5e60
 namespace f4m_141dd5e60 {
@@ -1087,39 +1051,16 @@ void bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterCon
 }   // namespace f4m_141dd5e60
 
 // @f4 0x141dd5f30
-namespace f4m_141dd5f30 {
-class bhkCharacterController;
-class hkContactPoint;
-
-class bhkBipedOrientationController
-{
-public:
-    virtual ~bhkBipedOrientationController();
-private:
-    virtual void ApplyRotationForBumpedCharacterImpl(bhkCharacterController&, const hkContactPoint&, bhkCharacterController&);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141dd5f30
-void bhkBipedOrientationController::ApplyRotationForBumpedCharacterImpl(bhkCharacterController&, const hkContactPoint&, bhkCharacterController&)
+void bhkBipedOrientationController::ApplyRotationForBumpedCharacterImpl(
+    bhkCharacterController&, const hkContactPoint&, bhkCharacterController&)
 {
 }
-}   // namespace f4m_141dd5f30
 
 // @f4 0x141dd5f40
-namespace f4m_141dd5f40 {
-class bhkCharacterController;
-
-class bhkBipedOrientationController
-{
-public:
-    virtual ~bhkBipedOrientationController();
-private:
-    virtual bool IsContactPointTooHighImpl(bhkCharacterController&, float, float, int, bool&);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141dd5f40
 bool bhkBipedOrientationController::IsContactPointTooHighImpl(bhkCharacterController&, float, float, int, bool&)
 {
     return true;
 }
-}   // namespace f4m_141dd5f40
+

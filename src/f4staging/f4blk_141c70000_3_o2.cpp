@@ -2,17 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiPSysGravityFieldModifier.h"
+#include "NiPSysGravityModifier.h"
+#include "NiPSysGravityStrengthCtlr.h"
+#include "NiPSysGrowFadeModifier.h"
+#include "NiPSysModifier.h"
+#include "NiPSysModifierFloatCtlr.h"
 
 // @f4 0x141c733e0
-namespace f4m_141c733e0 {
-class NiObject;
-
-class NiPSysGravityFieldModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysGravityFieldModifier {
 // src: PC_PDB_2019 0x141c733e0
 NiObject* Create()
@@ -20,7 +17,6 @@ NiObject* Create()
     return NiPSysGravityFieldModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c733e0
 
 // @f4 0x141c73400
 namespace f4m_141c73400 {
@@ -114,124 +110,39 @@ NiObject* FUN_141c73510(NiPSysGravityStrengthCtlr* self, NiCloningProcess* cloni
 }   // namespace f4m_141c73510
 
 // @f4 0x141c735f0
-namespace f4m_141c735f0 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiPSysGravityStrengthCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c735f0
 void NiPSysGravityStrengthCtlr::LoadBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c735f0
 
 // @f4 0x141c73600
-namespace f4m_141c73600 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiPSysGravityStrengthCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c73600
 void NiPSysGravityStrengthCtlr::LinkObject(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c73600
 
 // @f4 0x141c73610
-namespace f4m_141c73610 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysGravityStrengthCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c73610
 bool NiPSysGravityStrengthCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c73610
 
 // @f4 0x141c73620
-namespace f4m_141c73620 {
-class NiStream;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysGravityStrengthCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c73620
 void NiPSysGravityStrengthCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c73620
 
 // @f4 0x141c73630
-namespace f4m_141c73630 {
-class NiObject;
-
-class NiPSysModifierFloatCtlr
-{
-public:
-    virtual ~NiPSysModifierFloatCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysGravityStrengthCtlr : public NiPSysModifierFloatCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c73630
 bool NiPSysGravityStrengthCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c73630
 
 // @f4 0x141c736f0
 namespace f4m_141c736f0 {
@@ -358,15 +269,6 @@ void FUN_141c73800(void *object, float value) {
 }   // namespace f4m_141c73800
 
 // @f4 0x141c73810
-namespace f4m_141c73810 {
-class NiObject;
-
-class NiPSysGravityStrengthCtlr
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysGravityStrengthCtlr {
 // src: PC_PDB_2019 0x141c73810
 NiObject* Create()
@@ -374,7 +276,6 @@ NiObject* Create()
     return NiPSysGravityStrengthCtlr::CreateObject();
 }
 }
-}   // namespace f4m_141c73810
 
 // @f4 0x141c73820
 namespace f4m_141c73820 {
@@ -428,42 +329,18 @@ const NiRTTI* NiPSysGravityStrengthCtlr::GetRTTI() const
 }   // namespace f4m_141c73890
 
 // @f4 0x141c738a0
-namespace f4m_141c738a0 {
-class NiPSysGravityModifier
-{
-public:
-    virtual ~NiPSysGravityModifier();
-    float GetStrength() const;
-
-    char pad08[0x40];
-    float m_fStrength;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141c738a0
 float NiPSysGravityModifier::GetStrength() const
 {
     return m_fStrength;
 }
-}   // namespace f4m_141c738a0
 
 // @f4 0x141c738b0
-namespace f4m_141c738b0 {
-class NiPSysGravityModifier
-{
-public:
-    virtual ~NiPSysGravityModifier();
-    void SetStrength(float fStrength);
-
-    char pad08[0x40];
-    float m_fStrength;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141c738b0
 void NiPSysGravityModifier::SetStrength(float fStrength)
 {
     m_fStrength = fStrength;
 }
-}   // namespace f4m_141c738b0
 
 // @f4 0x141c739c0
 namespace f4m_141c739c0 {
@@ -564,54 +441,18 @@ void FUN_141c73a10(NiPSysGrowFadeModifier* self, NiStream* stream)
 }   // namespace f4m_141c73a10
 
 // @f4 0x141c73ae0
-namespace f4m_141c73ae0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysGrowFadeModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c73ae0
 void NiPSysGrowFadeModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c73ae0
 
 // @f4 0x141c73af0
-namespace f4m_141c73af0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysGrowFadeModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c73af0
 bool NiPSysGrowFadeModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c73af0
 
 // @f4 0x141c73b00
 namespace f4m_141c73b00 {
@@ -753,15 +594,6 @@ Object* FUN_141c73e70(Object* apThis)
 }   // namespace f4m_141c73e70
 
 // @f4 0x141c73eb0
-namespace f4m_141c73eb0 {
-class NiObject;
-
-class NiPSysGrowFadeModifier
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiPSysGrowFadeModifier {
 // src: PC_PDB_2019 0x141c73eb0
 NiObject* Create()
@@ -769,7 +601,6 @@ NiObject* Create()
     return NiPSysGrowFadeModifier::CreateObject();
 }
 }
-}   // namespace f4m_141c73eb0
 
 // @f4 0x141c73ed0
 namespace f4m_141c73ed0 {

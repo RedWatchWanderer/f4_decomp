@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "TextureUpdateStage.h"
 
 // @f4 0x140d6b0d0
 namespace f4m_140d6b0d0 {
@@ -1001,7 +1002,6 @@ void FUN_140d6be50()
 }   // namespace f4m_140d6be50
 
 // @f4 0x140d6be90
-namespace f4m_140d6be90 {
 class TextureUpdateStage;
 
 namespace BSTextureStreamer {
@@ -1010,12 +1010,6 @@ struct TextureModifyBatch;
 
 extern bool DAT_145ac65b9;   // TextureUpdateStage::bBatchSubmitted
 extern BSTextureStreamer::TextureModifyBatch* DAT_145ac65c8;   // TextureUpdateStage::pCurTextureBatch
-
-class TextureUpdateStage
-{
-public:
-    static void EndBatch();
-};
 
 namespace BSTextureStreamer {
 bool SubmitBatch(TextureModifyBatch& arBatch);
@@ -1026,7 +1020,6 @@ void TextureUpdateStage::EndBatch()
 {
     DAT_145ac65b9 |= BSTextureStreamer::SubmitBatch(*DAT_145ac65c8);
 }
-}   // namespace f4m_140d6be90
 
 // @f4 0x140d6bf10
 namespace f4m_140d6bf10 {

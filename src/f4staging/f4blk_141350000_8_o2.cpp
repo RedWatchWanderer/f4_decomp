@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <memory>
+#include "GameScript_Store.h"
 
 // @f4 0x1413580b0
 namespace f4m_1413580b0 {
@@ -591,46 +592,22 @@ void* FUN_141358b10(void* apArg1, int apArg2)
 }   // namespace f4m_141358b10
 
 // @f4 0x141358b70
-namespace f4m_141358b70 {
 namespace GameScript {
-class Store
-{
-public:
-    virtual ~Store();
-    virtual bool GetIsGood() const;   // slot 10 in the game
-
-    char pad08[0x31];
-    bool bGood;   // 0x39
-};
-
 // src: PC_PDB_2019 0x141358b70
 bool Store::GetIsGood() const
 {
     return bGood;
 }
 }
-}   // namespace f4m_141358b70
 
 // @f4 0x141358b80
-namespace f4m_141358b80 {
 namespace GameScript {
-class Store
-{
-public:
-    virtual ~Store();
-    virtual bool GetIsOpen() const;   // slot 9 in the game
-
-    char pad08[0x30];
-    bool bOpen;   // 0x38
-};
-
 // src: PC_PDB_2019 0x141358b80
 bool Store::GetIsOpen() const
 {
     return bOpen;
 }
 }
-}   // namespace f4m_141358b80
 
 // @f4 0x141358b90
 namespace f4m_141358b90 {

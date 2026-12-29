@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "ActorState.h"
 
 // @f4 0x140e23000
 namespace f4m_140e23000 {
@@ -147,20 +148,10 @@ bool ActorState::FUN_140e23070(uint16_t bits) const
 }   // namespace f4m_140e23070
 
 // @f4 0x140e23090
-namespace f4m_140e23090 {
-class ActorState
-{
-public:
-    virtual ~ActorState();
-protected:
-    virtual void SetReloadingImpl(bool);   // slot 38 in the game
-};
-
 // src: PC_PDB_2019 0x140e23090
 void ActorState::SetReloadingImpl(bool)
 {
 }
-}   // namespace f4m_140e23090
 
 // @f4 0x140e230a0
 namespace f4m_140e230a0 {

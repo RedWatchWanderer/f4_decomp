@@ -7,6 +7,9 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPoint2.h"
+#include "TESRegionGrassObject.h"
+#include "TESRegionPoint.h"
 
 // @f4 0x1402912b0
 namespace f4m_1402912b0 {
@@ -156,46 +159,18 @@ void* FUN_140291500(UnkObject* self) {
 }   // namespace f4m_140291500
 
 // @f4 0x140291510
-namespace f4m_140291510 {
-class TESLandTexture;
-
-class TESRegionGrassObject
-{
-public:
-    virtual ~TESRegionGrassObject();
-    virtual TESLandTexture* GetParentTexture() const;   // slot 3 in the game
-
-    char pad08[0x8];
-    TESLandTexture* pParent;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140291510
 TESLandTexture* TESRegionGrassObject::GetParentTexture() const
 {
     return pParent;
 }
-}   // namespace f4m_140291510
 
 // @f4 0x140291520
-namespace f4m_140291520 {
-class TESLandTexture;
-
-class TESRegionGrassObject
-{
-public:
-    virtual ~TESRegionGrassObject();
-    virtual void SetParentTexture(TESLandTexture* apLandTexture);   // slot 4 in the game
-
-    char pad08[0x8];
-    TESLandTexture* pParent;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140291520
 void TESRegionGrassObject::SetParentTexture(TESLandTexture* apLandTexture)
 {
     pParent = apLandTexture;
 }
-}   // namespace f4m_140291520
 
 // @f4 0x140291530
 namespace f4m_140291530 {
@@ -206,28 +181,11 @@ void FUN_140291530(float* value, float source)
 }   // namespace f4m_140291530
 
 // @f4 0x140291540
-namespace f4m_140291540 {
-class NiPoint2
-{
-public:
-    char pad00[0x4];
-    float y;   // 0x4
-};
-
-class TESRegionPoint
-{
-public:
-    void SetY(float afY);
-
-    NiPoint2 Point;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140291540
 void TESRegionPoint::SetY(float afY)
 {
     Point.y = afY;
 }
-}   // namespace f4m_140291540
 
 // @f4 0x140291550
 namespace f4m_140291550 {

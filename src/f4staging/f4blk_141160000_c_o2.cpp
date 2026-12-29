@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include <intrin.h>
+#include "CombatStaticBlackboardMemberBase.h"
 
 // @f4 0x14116c090
 namespace f4m_14116c090 {
@@ -597,23 +598,11 @@ void FUN_14116ca70(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_14116ca70
 
 // @f4 0x14116ca80
-namespace f4m_14116ca80 {
-class CombatStaticBlackboardMemberBase
-{
-public:
-    virtual ~CombatStaticBlackboardMemberBase();
-    void SetOffset(unsigned int auiOffset);
-
-    char pad08[0x8];
-    unsigned int uiOffset;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14116ca80
 void CombatStaticBlackboardMemberBase::SetOffset(unsigned int auiOffset)
 {
     uiOffset = auiOffset;
 }
-}   // namespace f4m_14116ca80
 
 // @f4 0x14116ca90
 namespace f4m_14116ca90 {

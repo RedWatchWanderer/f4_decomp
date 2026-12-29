@@ -6,6 +6,8 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <new>
+#include "BSPrecisionTimeStamp.h"
+#include "BSPrecisionTimer.h"
 
 // @f4 0x140643030
 namespace f4m_140643030 {
@@ -1299,24 +1301,8 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 }   // namespace f4m_140643f40
 
 // @f4 0x140643fd0
-namespace f4m_140643fd0 {
 class BSPrecisionTimer;
-
 extern float DAT_143845854;   // BSPrecisionTimer::fFrequencyMSRecip
-
-class BSPrecisionTimer
-{
-public:
-    static __int64 GetTimer();
-};
-
-class BSPrecisionTimeStamp
-{
-public:
-    float ElapsedTime() const;
-
-    __int64 iTimeStamp;   // 0x0
-};
 
 // src: PC_PDB_2019 0x140643fd0
 float BSPrecisionTimeStamp::ElapsedTime() const
@@ -1325,4 +1311,4 @@ float BSPrecisionTimeStamp::ElapsedTime() const
     int64_t now = BSPrecisionTimer::GetTimer();
     return (float)(now - iTimeStamp) * scale;
 }
-}   // namespace f4m_140643fd0
+

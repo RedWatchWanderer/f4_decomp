@@ -6,6 +6,10 @@
 #include "BSTArray_inst.h"
 #include <memory>
 #include "MemoryManager.h"
+#include "HUDComponentBase.h"
+#include "HUDCriticalMeter.h"
+#include "HUDMeter.h"
+#include "HUDMeterBase.h"
 
 // @f4 0x140a23020
 namespace f4m_140a23020 {
@@ -157,35 +161,6 @@ bool FUN_140a23240(void* context, Entry140a23240** item)
 }   // namespace f4m_140a23240
 
 // @f4 0x140a233b0
-namespace f4m_140a233b0 {
-class HUDComponentBase
-{
-public:
-    virtual ~HUDComponentBase();
-    void DisableWidgetDisplay();
-
-    char pad08[0xf0];
-};
-
-class HUDMeterBase : public HUDComponentBase
-{
-public:
-    char padF8[0x228];
-};
-
-class HUDMeter : public HUDMeterBase
-{
-public:
-    char pad320[0xc];
-    bool bForceVisible;   // 0x32C
-};
-
-class HUDCriticalMeter : public HUDMeter
-{
-public:
-    virtual void SetForceVisible(bool abForceVisible);   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x140a233b0
 void HUDCriticalMeter::SetForceVisible(bool abForceVisible)
 {
@@ -194,7 +169,6 @@ void HUDCriticalMeter::SetForceVisible(bool abForceVisible)
         DisableWidgetDisplay();
     }
 }
-}   // namespace f4m_140a233b0
 
 // @f4 0x140a233d0
 namespace f4m_140a233d0 {

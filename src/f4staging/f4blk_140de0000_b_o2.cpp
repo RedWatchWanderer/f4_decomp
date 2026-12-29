@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "Crime.h"
+#include "DialogueResponse.h"
+#include "TrespassPackage.h"
+#include "bhkCharacterController.h"
 
 // @f4 0x140deb060
 namespace f4m_140deb060 {
@@ -637,22 +641,11 @@ Handle_140deb750 Object_140deb750::FUN_140deb750()
 }   // namespace f4m_140deb750
 
 // @f4 0x140deb760
-namespace f4m_140deb760 {
-class Crime
-{
-public:
-    bool GetReportedflag() const;
-
-    char pad00[0x10];
-    bool breported;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140deb760
 bool Crime::GetReportedflag() const
 {
     return breported;
 }
-}   // namespace f4m_140deb760
 
 // @f4 0x140deb770
 namespace f4m_140deb770 {
@@ -1195,25 +1188,11 @@ uint8_t FUN_140deb830(const void* object)
 }   // namespace f4m_140deb830
 
 // @f4 0x140deb840
-namespace f4m_140deb840 {
-class TESForm;
-
-class TrespassPackage
-{
-public:
-    virtual ~TrespassPackage();
-    TESForm* GetTrespassOwner();
-
-    char pad08[0xc8];
-    TESForm* pOwner;   // 0xD0
-};
-
 // src: PC_PDB_2019 0x140deb840
 TESForm* TrespassPackage::GetTrespassOwner()
 {
     return pOwner;
 }
-}   // namespace f4m_140deb840
 
 // @f4 0x140deb850
 namespace f4m_140deb850 {
@@ -1242,41 +1221,21 @@ FUN_140deb850_Entry* FUN_140deb850_Table::FUN_140deb850(uint16_t index)
 }   // namespace f4m_140deb850
 
 // @f4 0x140deb870
-namespace f4m_140deb870 {
 class bhkCharacterController;
-
 extern bool DAT_1438532f0;   // the value of the setting bhkCharacterController::bUseCharacterRBS
-
-class bhkCharacterController
-{
-public:
-    static bool GetUseCharRB();
-};
 
 // src: PC_PDB_2019 0x140deb870
 bool bhkCharacterController::GetUseCharRB()
 {
     return DAT_1438532f0;
 }
-}   // namespace f4m_140deb870
 
 // @f4 0x140deb880
-namespace f4m_140deb880 {
-class DialogueResponse
-{
-public:
-    bool GetUseEmotion() const;
-
-    char pad00[0x38];
-    bool bUseEmotion;   // 0x38
-};
-
 // src: PC_PDB_2019 0x140deb880
 bool DialogueResponse::GetUseEmotion() const
 {
     return bUseEmotion;
 }
-}   // namespace f4m_140deb880
 
 // @f4 0x140deb890
 namespace f4m_140deb890 {

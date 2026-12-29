@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "COORD_DATA.h"
+#include "TESObjectLAND.h"
 
 // @f4 0x1403a37e0
 namespace f4m_1403a37e0 {
@@ -238,31 +240,12 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 }   // namespace f4m_1403a39f0
 
 // @f4 0x1403a3ce0
-namespace f4m_1403a3ce0 {
-class NiColorA;
-
-struct COORD_DATA
-{
-    char pad00[0x18];
-    int iBlock;   // 0x18
-    char pad1C[0x20];
-    int iVertidx;   // 0x3C
-};
-
-class TESObjectLAND
-{
-public:
-    void GetColorA(int iblock, int index, NiColorA& color) const;
-    bool GetLandColor(const COORD_DATA& cdata, NiColorA& color);
-};
-
 // src: PC_PDB_2019 0x1403a3ce0
 bool TESObjectLAND::GetLandColor(const COORD_DATA& cdata, NiColorA& color)
 {
     GetColorA(cdata.iBlock, cdata.iVertidx, color);
     return true;
 }
-}   // namespace f4m_1403a3ce0
 
 // @f4 0x1403a3d00
 namespace f4m_1403a3d00 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "hknpVehicleRayCastWheelCollide.h"
 
 // @f4 0x141e09040
 namespace f4m_141e09040 {
@@ -1578,23 +1579,13 @@ void hknpVehicleWheelCollide::wheelCollideCallback(const hknpVehicleInstance* ve
 }   // namespace f4m_141e09f60
 
 // @f4 0x141e09f70
-namespace f4m_141e09f70 {
-class hkClass;
-
 extern const hkClass DAT_1465761b0;   // hknpVehicleRayCastWheelCollideClass
-
-class hknpVehicleRayCastWheelCollide
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141e09f70
 const hkClass& hknpVehicleRayCastWheelCollide::staticClass()
 {
     return DAT_1465761b0;
 }
-}   // namespace f4m_141e09f70
 
 // @f4 0x141e09f80
 namespace f4m_141e09f80 {

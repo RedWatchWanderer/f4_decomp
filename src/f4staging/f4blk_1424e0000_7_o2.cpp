@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "MovementHandlerArbiter.h"
 
 // @f4 0x1424e7080
 namespace f4m_1424e7080 {
@@ -906,78 +907,33 @@ void* FUN_1424e7e90()
 }   // namespace f4m_1424e7e90
 
 // @f4 0x1424e7ef0
-namespace f4m_1424e7ef0 {
-class MovementHandlerArbiter
-{
-public:
-    virtual ~MovementHandlerArbiter();
-    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1424e7ef0
 unsigned char MovementHandlerArbiter::GetArbiterSaveType() const
 {
     return false;
 }
-}   // namespace f4m_1424e7ef0
 
 // @f4 0x1424e7f00
-namespace f4m_1424e7f00 {
-class MovementHandlerArbiter
-{
-public:
-    static unsigned char QClassArbiterSaveType();
-};
-
 // src: PC_PDB_2019 0x1424e7f00
 unsigned char MovementHandlerArbiter::QClassArbiterSaveType()
 {
     return false;
 }
-}   // namespace f4m_1424e7f00
 
 // @f4 0x1424e7f10
-namespace f4m_1424e7f10 {
-class IMovementControllerRegisterInterface;
-
-class MovementHandlerArbiter
-{
-public:
-    virtual ~MovementHandlerArbiter();
-    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
-
-    char pad08[0x58];
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1424e7f10
 void MovementHandlerArbiter::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
 {
     pRegisterInterface = &arRegisterInterface;
 }
-}   // namespace f4m_1424e7f10
 
 // @f4 0x1424e7f20
-namespace f4m_1424e7f20 {
-class IMovementControllerRegisterInterface;
-
-class MovementHandlerArbiter
-{
-public:
-    virtual ~MovementHandlerArbiter();
-    virtual void UnregisterWithController();   // slot 12 in the game
-
-    char pad08[0x58];
-    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1424e7f20
 void MovementHandlerArbiter::UnregisterWithController()
 {
     if (pRegisterInterface)
         pRegisterInterface = NULL;
 }
-}   // namespace f4m_1424e7f20
 
 // @f4 0x1424e7f40
 namespace f4m_1424e7f40 {

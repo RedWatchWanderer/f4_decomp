@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "havok_base.h"
+#include "hkRefCountedProperties.h"
 
 // @f4 0x1417b9c00
 namespace f4m_1417b9c00 {
@@ -49,23 +51,14 @@ void cleanupLoadedObjecthkCompressedMassProperties(void* p) {}
 }   // namespace f4m_1417b9d20
 
 // @f4 0x1417b9d30
-namespace f4m_1417b9d30 {
 class hkClass;
-
 extern const hkClass DAT_145b06e30;   // hkReferencedObjectClass
-
-class hkReferencedObject
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1417b9d30
 const hkClass& hkReferencedObject::staticClass()
 {
     return DAT_145b06e30;
 }
-}   // namespace f4m_1417b9d30
 
 // @f4 0x1417b9d40
 namespace f4m_1417b9d40 {
@@ -116,23 +109,13 @@ void* FUN_1417b9d80(unsigned __int64 size, void* p)
 }   // namespace f4m_1417b9d80
 
 // @f4 0x1417b9d90
-namespace f4m_1417b9d90 {
-class hkClass;
-
 extern const hkClass DAT_145b06f00;   // hkRefCountedPropertiesClass
-
-class hkRefCountedProperties
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1417b9d90
 const hkClass& hkRefCountedProperties::staticClass()
 {
     return DAT_145b06f00;
 }
-}   // namespace f4m_1417b9d90
 
 // @f4 0x1417b9da0
 namespace f4m_1417b9da0 {

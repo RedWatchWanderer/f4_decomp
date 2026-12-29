@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1421b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_BoolFormatter.h"
+#include "Scaleform_Formatter.h"
+#include "Scaleform_StringDataPtr.h"
 
 
 // @f4 0x1421b8470
@@ -85,22 +88,13 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_1421b85a0()
 }   // namespace f4m_1421b85a0
 
 // @f4 0x1421b85b0
-namespace f4m_1421b85b0 {
 namespace Scaleform {
-class Formatter
-{
-public:
-    virtual ~Formatter();
-    virtual unsigned char GetParentPos() const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1421b85b0
 unsigned char Formatter::GetParentPos() const
 {
     return false;
 }
 }
-}   // namespace f4m_1421b85b0
 
 // @f4 0x1421b85c0
 namespace f4m_1421b85c0 {
@@ -151,22 +145,13 @@ Object* FUN_1421b85e0(void* apArg1, Object* apArg2)
 }   // namespace f4m_1421b85e0
 
 // @f4 0x1421b85f0
-namespace f4m_1421b85f0 {
 namespace Scaleform {
-class Formatter
-{
-public:
-    virtual ~Formatter();
-    virtual unsigned char GetRequirements() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1421b85f0
 unsigned char Formatter::GetRequirements() const
 {
     return false;
 }
 }
-}   // namespace f4m_1421b85f0
 
 // @f4 0x1421b8600
 namespace f4m_1421b8600 {
@@ -373,32 +358,13 @@ template unsigned __int64 StackArray<fmt_record, 16, ArrayPOD<fmt_record, 2, Arr
 }   // namespace f4m_1421b86f0
 
 // @f4 0x1421b8700
-namespace f4m_1421b8700 {
 namespace Scaleform {
-class StringDataPtr
-{
-public:
-    char pad00[0x8];
-    unsigned __int64 Size;   // 0x8
-};
-
-class BoolFormatter
-{
-public:
-    virtual ~BoolFormatter();
-    virtual unsigned __int64 GetSize() const;   // slot 5 in the game
-
-    char pad08[0x18];
-    StringDataPtr result;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1421b8700
 unsigned __int64 BoolFormatter::GetSize() const
 {
     return result.Size;
 }
 }
-}   // namespace f4m_1421b8700
 
 // @f4 0x1421b8710
 namespace f4m_1421b8710 {
@@ -587,28 +553,13 @@ uint64_t* FUN_1421b8790(Object* object)
 }   // namespace f4m_1421b8790
 
 // @f4 0x1421b87a0
-namespace f4m_1421b87a0 {
 namespace Scaleform {
-class MsgFormat;
-
-class Formatter
-{
-public:
-    virtual ~Formatter();
-protected:
-    bool HasParent() const;
-
-public:
-    MsgFormat* pParentFmt;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1421b87a0
 bool Formatter::HasParent() const
 {
     return (pParentFmt != NULL);
 }
 }
-}   // namespace f4m_1421b87a0
 
 // @f4 0x1421b87b0
 namespace f4m_1421b87b0 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BGSInstancedQuestObjective.h"
+#include "nsQuestMenuUtils_GetQuestTargetInfoFunctor.h"
 
 // @f4 0x140c3a120
 namespace f4m_140c3a120 {
@@ -243,24 +245,13 @@ unsigned char FUN_140c3a3b0()
 }   // namespace f4m_140c3a3b0
 
 // @f4 0x140c3a3c0
-namespace f4m_140c3a3c0 {
 namespace nsQuestMenuUtils {
-class GetQuestTargetInfoFunctor
-{
-public:
-    bool HasFoundFormId();
-
-    char pad00[0x8];
-    bool bFound;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140c3a3c0
 bool GetQuestTargetInfoFunctor::HasFoundFormId()
 {
     return bFound;
 }
 }
-}   // namespace f4m_140c3a3c0
 
 // @f4 0x140c3a3d0
 namespace f4m_140c3a3d0 {
@@ -402,23 +393,11 @@ bool FUN_140c3a590(char* arg0)
 }   // namespace f4m_140c3a590
 
 // @f4 0x140c3a5a0
-namespace f4m_140c3a5a0 {
-class BGSQuestObjective;
-
-class BGSInstancedQuestObjective
-{
-public:
-    BGSQuestObjective* QObjective() const;
-
-    BGSQuestObjective* pObjective;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140c3a5a0
 BGSQuestObjective* BGSInstancedQuestObjective::QObjective() const
 {
     return pObjective;
 }
-}   // namespace f4m_140c3a5a0
 
 // @f4 0x140c3a5b0
 namespace f4m_140c3a5b0 {

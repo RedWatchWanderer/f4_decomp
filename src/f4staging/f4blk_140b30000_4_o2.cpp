@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSGFxDisplayObject.h"
+#include "BSGFxShaderFXTarget.h"
+#include "FlashHitIndicator.h"
+#include "HUDComponentBase.h"
 
 // @f4 0x140b34030
 namespace f4m_140b34030 {
@@ -431,36 +435,12 @@ bool FlashHitIndicator::FUN_140b346f0(const UIMessage* message)
 }   // namespace f4m_140b346f0
 
 // @f4 0x140b34730
-namespace f4m_140b34730 {
-class BSGFxDisplayObject
-{
-public:
-    bool GotoAndPlay(const char* frame);
-};
-
-class BSGFxShaderFXTarget : public BSGFxDisplayObject
-{
-};
-
-class HUDComponentBase : public BSGFxShaderFXTarget
-{
-public:
-    void EnableWidgetDisplay();
-};
-
-class FlashHitIndicator : public HUDComponentBase
-{
-private:
-    void ShowHitIndicator();
-};
-
 // src: PC_PDB_2019 0x140b34730
 void FlashHitIndicator::ShowHitIndicator()
 {
     EnableWidgetDisplay();
     GotoAndPlay("Start");
 }
-}   // namespace f4m_140b34730
 
 // @f4 0x140b34760
 namespace f4m_140b34760 {

@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
+#include "BGSScenePhase.h"
 
 // @f4 0x1405950d0
 namespace f4m_1405950d0 {
@@ -850,22 +853,11 @@ void* FUN_140595890()
 }   // namespace f4m_140595890
 
 // @f4 0x1405958a0
-namespace f4m_1405958a0 {
-class BGSScenePhase
-{
-public:
-    bool HasScriptRun() const;
-
-    char pad00[0x13];
-    bool bScriptEndRun;   // 0x13
-};
-
 // src: PC_PDB_2019 0x1405958a0
 bool BGSScenePhase::HasScriptRun() const
 {
     return bScriptEndRun;
 }
-}   // namespace f4m_1405958a0
 
 // @f4 0x1405958b0
 namespace f4m_1405958b0 {
@@ -1044,22 +1036,11 @@ Obj* FUN_140595c00(Obj* self) { return (Obj*)((char*)self + 0x90); }
 }   // namespace f4m_140595c00
 
 // @f4 0x140595c10
-namespace f4m_140595c10 {
-class BGSScenePhase
-{
-public:
-    bool QActive() const;
-
-    char pad00[0x12];
-    bool bActive;   // 0x12
-};
-
 // src: PC_PDB_2019 0x140595c10
 bool BGSScenePhase::QActive() const
 {
     return bActive;
 }
-}   // namespace f4m_140595c10
 
 // @f4 0x140595c20
 namespace f4m_140595c20 {
@@ -1122,25 +1103,11 @@ uint32_t Object_140595c40::FUN_140595c40() const
 }   // namespace f4m_140595c40
 
 // @f4 0x140595c50
-namespace f4m_140595c50 {
-class TESTopic;
-
-class BGSSceneActionConversationBase
-{
-public:
-    virtual ~BGSSceneActionConversationBase();
-    TESTopic* QCurrentTopic() const;
-
-    char pad08[0x80];
-    TESTopic* pCurrentTopic;   // 0x88
-};
-
 // src: PC_PDB_2019 0x140595c50
 TESTopic* BGSSceneActionConversationBase::QCurrentTopic() const
 {
     return pCurrentTopic;
 }
-}   // namespace f4m_140595c50
 
 // @f4 0x140595c60
 namespace f4m_140595c60 {
@@ -1310,23 +1277,11 @@ unsigned char FUN_140595c70(const Record_140595c70* record)
 }   // namespace f4m_140595c70
 
 // @f4 0x140595c80
-namespace f4m_140595c80 {
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    unsigned int QEndPhase() const;
-
-    char pad08[0x6];
-    unsigned short iEndPhase;   // 0xE
-};
-
 // src: PC_PDB_2019 0x140595c80
 unsigned int BGSSceneAction::QEndPhase() const
 {
     return iEndPhase;
 }
-}   // namespace f4m_140595c80
 
 // @f4 0x140595c90
 namespace f4m_140595c90 {

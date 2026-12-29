@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stdarg.h>
+#include "DebugText.h"
 
 // @f4 0x14211a0b0
 namespace f4m_14211a0b0 {
@@ -1043,23 +1044,11 @@ uint32_t Object_14211af60::FUN_14211af60(int32_t index) const
 }   // namespace f4m_14211af60
 
 // @f4 0x14211af70
-namespace f4m_14211af70 {
-class DebugText
-{
-public:
-    virtual ~DebugText();
-    virtual int GetLineHeight() const;   // slot 13 in the game
-
-    char pad08[0x38];
-    int iFontHeight;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14211af70
 int DebugText::GetLineHeight() const
 {
     return iFontHeight;
 }
-}   // namespace f4m_14211af70
 
 // @f4 0x14211af80
 namespace f4m_14211af80 {

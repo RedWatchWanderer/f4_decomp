@@ -3,6 +3,13 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSEffectShaderPropertyColorController.h"
+#include "BSEffectShaderPropertyFloatController.h"
+#include "BSNiAlphaPropertyTestRefController.h"
+#include "BSPSysSimpleColorModifier.h"
+#include "NiFloatInterpController.h"
+#include "NiPSysModifier.h"
+#include "NiPoint3InterpController.h"
 
 // @f4 0x1428c6000
 namespace f4m_1428c6000 {
@@ -167,42 +174,18 @@ uint32_t* FUN_1428c6100(Object_1428c6100* object)
 }   // namespace f4m_1428c6100
 
 // @f4 0x1428c6120
-namespace f4m_1428c6120 {
-class BSEffectShaderPropertyFloatController
-{
-public:
-    virtual ~BSEffectShaderPropertyFloatController();
-    unsigned int QType() const;
-
-    char pad08[0x48];
-    unsigned int uiType;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1428c6120
 unsigned int BSEffectShaderPropertyFloatController::QType() const
 {
     return uiType;
 }
-}   // namespace f4m_1428c6120
 
 // @f4 0x1428c6130
-namespace f4m_1428c6130 {
-class BSEffectShaderPropertyFloatController
-{
-public:
-    virtual ~BSEffectShaderPropertyFloatController();
-    void SetType(unsigned int auiType);
-
-    char pad08[0x48];
-    unsigned int uiType;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1428c6130
 void BSEffectShaderPropertyFloatController::SetType(unsigned int auiType)
 {
     uiType = auiType;
 }
-}   // namespace f4m_1428c6130
 
 // @f4 0x1428c6140
 namespace f4m_1428c6140 {
@@ -366,52 +349,18 @@ void FUN_1428c6250(WrittenObject* self, WriteArg* arg)
 }   // namespace f4m_1428c6250
 
 // @f4 0x1428c62a0
-namespace f4m_1428c62a0 {
-class NiStream;
-
-class NiPoint3InterpController
-{
-public:
-    virtual ~NiPoint3InterpController();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSEffectShaderPropertyColorController : public NiPoint3InterpController
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1428c62a0
 void BSEffectShaderPropertyColorController::LinkObject(NiStream& kStream)
 {
     NiPoint3InterpController::LinkObject(kStream);
 }
-}   // namespace f4m_1428c62a0
 
 // @f4 0x1428c62b0
-namespace f4m_1428c62b0 {
-class NiStream;
-
-class NiPoint3InterpController
-{
-public:
-    virtual ~NiPoint3InterpController();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSEffectShaderPropertyColorController : public NiPoint3InterpController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1428c62b0
 bool BSEffectShaderPropertyColorController::RegisterStreamables(NiStream& kStream)
 {
     return NiPoint3InterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c62b0
 
 // @f4 0x1428c62c0
 namespace f4m_1428c62c0 {
@@ -453,28 +402,11 @@ void Record::FUN_1428c62c0(File* file)
 }   // namespace f4m_1428c62c0
 
 // @f4 0x1428c6310
-namespace f4m_1428c6310 {
-class NiObject;
-
-class NiPoint3InterpController
-{
-public:
-    virtual ~NiPoint3InterpController();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSEffectShaderPropertyColorController : public NiPoint3InterpController
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1428c6310
 bool BSEffectShaderPropertyColorController::IsEqual(NiObject* pkObject)
 {
     return NiPoint3InterpController::IsEqual(pkObject);
 }
-}   // namespace f4m_1428c6310
 
 // @f4 0x1428c6320
 namespace f4m_1428c6320 {
@@ -748,15 +680,6 @@ void BSEffectShaderPropertyColorController::FUN_1428c65d0(ShaderColor_1428c65d0&
 }   // namespace f4m_1428c65d0
 
 // @f4 0x1428c6600
-namespace f4m_1428c6600 {
-class NiObject;
-
-class BSEffectShaderPropertyColorController
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSEffectShaderPropertyColorController {
 // src: PC_PDB_2019 0x1428c6600
 NiObject* Create()
@@ -764,7 +687,6 @@ NiObject* Create()
     return BSEffectShaderPropertyColorController::CreateObject();
 }
 }
-}   // namespace f4m_1428c6600
 
 // @f4 0x1428c6610
 namespace f4m_1428c6610 {
@@ -887,42 +809,18 @@ char* FUN_1428c66d0(Object_1428c66d0* object)
 }   // namespace f4m_1428c66d0
 
 // @f4 0x1428c66f0
-namespace f4m_1428c66f0 {
-class BSEffectShaderPropertyColorController
-{
-public:
-    virtual ~BSEffectShaderPropertyColorController();
-    unsigned int QType() const;
-
-    char pad08[0x48];
-    unsigned int uiType;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1428c66f0
 unsigned int BSEffectShaderPropertyColorController::QType() const
 {
     return uiType;
 }
-}   // namespace f4m_1428c66f0
 
 // @f4 0x1428c6700
-namespace f4m_1428c6700 {
-class BSEffectShaderPropertyColorController
-{
-public:
-    virtual ~BSEffectShaderPropertyColorController();
-    void SetType(unsigned int auiType);
-
-    char pad08[0x48];
-    unsigned int uiType;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1428c6700
 void BSEffectShaderPropertyColorController::SetType(unsigned int auiType)
 {
     uiType = auiType;
 }
-}   // namespace f4m_1428c6700
 
 // @f4 0x1428c6710
 namespace f4m_1428c6710 {
@@ -971,28 +869,11 @@ void* CreateGuardedProperty_1428c6710(void* self, void* arg) {
 }   // namespace f4m_1428c6710
 
 // @f4 0x1428c67f0
-namespace f4m_1428c67f0 {
-class NiStream;
-
-class NiFloatInterpController
-{
-public:
-    virtual ~NiFloatInterpController();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class BSNiAlphaPropertyTestRefController : public NiFloatInterpController
-{
-public:
-    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x1428c67f0
 void BSNiAlphaPropertyTestRefController::LoadBinary(NiStream& arStream)
 {
     NiFloatInterpController::LoadBinary(arStream);
 }
-}   // namespace f4m_1428c67f0
 
 // @f4 0x1428c6800
 namespace f4m_1428c6800 {
@@ -1020,76 +901,25 @@ void BSNiAlphaPropertyTestRefController::LinkObject(NiStream& arStream)
 }   // namespace f4m_1428c6800
 
 // @f4 0x1428c6810
-namespace f4m_1428c6810 {
-class NiStream;
-
-class NiFloatInterpController
-{
-public:
-    virtual ~NiFloatInterpController();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSNiAlphaPropertyTestRefController : public NiFloatInterpController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1428c6810
 bool BSNiAlphaPropertyTestRefController::RegisterStreamables(NiStream& arStream)
 {
     return NiFloatInterpController::RegisterStreamables(arStream);
 }
-}   // namespace f4m_1428c6810
 
 // @f4 0x1428c6820
-namespace f4m_1428c6820 {
-class NiStream;
-
-class NiFloatInterpController
-{
-public:
-    virtual ~NiFloatInterpController();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class BSNiAlphaPropertyTestRefController : public NiFloatInterpController
-{
-public:
-    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x1428c6820
 void BSNiAlphaPropertyTestRefController::SaveBinary(NiStream& arStream)
 {
     NiFloatInterpController::SaveBinary(arStream);
 }
-}   // namespace f4m_1428c6820
 
 // @f4 0x1428c6830
-namespace f4m_1428c6830 {
-class NiObject;
-
-class NiFloatInterpController
-{
-public:
-    virtual ~NiFloatInterpController();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSNiAlphaPropertyTestRefController : public NiFloatInterpController
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1428c6830
 bool BSNiAlphaPropertyTestRefController::IsEqual(NiObject* apObject)
 {
     return NiFloatInterpController::IsEqual(apObject);
 }
-}   // namespace f4m_1428c6830
 
 // @f4 0x1428c6840
 namespace f4m_1428c6840 {
@@ -1186,15 +1016,6 @@ void BSNiAlphaPropertyTestRefController::FUN_1428c69f0(float* out) {
 }   // namespace f4m_1428c69f0
 
 // @f4 0x1428c6a20
-namespace f4m_1428c6a20 {
-class NiObject;
-
-class BSNiAlphaPropertyTestRefController
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSNiAlphaPropertyTestRefController {
 // src: PC_PDB_2019 0x1428c6a20
 NiObject* Create()
@@ -1202,7 +1023,6 @@ NiObject* Create()
     return BSNiAlphaPropertyTestRefController::CreateObject();
 }
 }
-}   // namespace f4m_1428c6a20
 
 // @f4 0x1428c6a30
 namespace f4m_1428c6a30 {
@@ -1456,54 +1276,18 @@ void FUN_1428c6cb0(BSPSysSimpleColorModifier* self, NiStream* stream)
 }   // namespace f4m_1428c6cb0
 
 // @f4 0x1428c6dc0
-namespace f4m_1428c6dc0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class BSPSysSimpleColorModifier : public NiPSysModifier
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1428c6dc0
 void BSPSysSimpleColorModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_1428c6dc0
 
 // @f4 0x1428c6dd0
-namespace f4m_1428c6dd0 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class BSPSysSimpleColorModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1428c6dd0
 bool BSPSysSimpleColorModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c6dd0
 
 // @f4 0x1428c6de0
 namespace f4m_1428c6de0 {

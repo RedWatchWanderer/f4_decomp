@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSLeafAnimNode.h"
+#include "BSTreeNode.h"
 
 // @f4 0x1427d4020
 namespace f4m_1427d4020 {
@@ -152,28 +154,11 @@ void BSTreeNode::FUN_1427d40d0(NiStream* stream)
 }   // namespace f4m_1427d40d0
 
 // @f4 0x1427d41c0
-namespace f4m_1427d41c0 {
-class NiObject;
-
-class BSLeafAnimNode
-{
-public:
-    virtual ~BSLeafAnimNode();
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
-class BSTreeNode : public BSLeafAnimNode
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1427d41c0
 bool BSTreeNode::IsEqual(NiObject* apObject)
 {
     return BSLeafAnimNode::IsEqual(apObject);
 }
-}   // namespace f4m_1427d41c0
 
 // @f4 0x1427d41d0
 namespace f4m_1427d41d0 {
@@ -309,28 +294,11 @@ BSTreeNode::BSTreeNode() throw() : first(0), second(0)
 }   // namespace f4m_1427d4310
 
 // @f4 0x1427d44b0
-namespace f4m_1427d44b0 {
-class NiCullingProcess;
-
-class BSLeafAnimNode
-{
-public:
-    virtual ~BSLeafAnimNode();
-    virtual void OnVisible(NiCullingProcess& arCuller);   // slot 57 in the game
-};
-
-class BSTreeNode : public BSLeafAnimNode
-{
-public:
-    virtual void OnVisible(NiCullingProcess& arCuller);   // slot 57 in the game
-};
-
 // src: PC_PDB_2019 0x1427d44b0
 void BSTreeNode::OnVisible(NiCullingProcess& arCuller)
 {
     BSLeafAnimNode::OnVisible(arCuller);
 }
-}   // namespace f4m_1427d44b0
 
 // @f4 0x1427d44c0
 namespace f4m_1427d44c0 {
@@ -1029,20 +997,11 @@ void Array::FUN_1427d4cf0(uint32_t count)
 }   // namespace f4m_1427d4cf0
 
 // @f4 0x1427d4d30
-namespace f4m_1427d4d30 {
-class BSTreeNode
-{
-public:
-    virtual ~BSTreeNode();
-    virtual BSTreeNode* IsTreeNode();   // slot 67 in the game
-};
-
 // src: PC_PDB_2019 0x1427d4d30
 BSTreeNode* BSTreeNode::IsTreeNode()
 {
     return this;
 }
-}   // namespace f4m_1427d4d30
 
 // @f4 0x1427d4d40
 namespace f4m_1427d4d40 {

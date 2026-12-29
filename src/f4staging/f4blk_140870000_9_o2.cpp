@@ -7,6 +7,11 @@
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "CombatBehaviorController.h"
+#include "CombatBehaviorThread.h"
+#include "CombatBehaviorTreeNode.h"
+#include "CombatController.h"
+#include "IMovementQueryStaticAvoider.h"
 
 // @f4 0x140879000
 namespace f4m_140879000 {
@@ -49,23 +54,11 @@ float CombatChargingSearchData::QChargeDistance() const
 }   // namespace f4m_140879010
 
 // @f4 0x140879020
-namespace f4m_140879020 {
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    unsigned int QChildCount() const;
-
-    char pad08[0x18];
-    unsigned int uiChildCount;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140879020
 unsigned int CombatBehaviorTreeNode::QChildCount() const
 {
     return uiChildCount;
 }
-}   // namespace f4m_140879020
 
 // @f4 0x140879030
 namespace f4m_140879030 {
@@ -83,104 +76,42 @@ void* FUN_140879030(MemberOwner34* owner)
 }   // namespace f4m_140879030
 
 // @f4 0x140879040
-namespace f4m_140879040 {
-class BSFixedString;
 class IMovementQueryStaticAvoider;
-
 extern const BSFixedString DAT_146594990;   // IMovementQueryStaticAvoider::TypeString
-
-class IMovementQueryStaticAvoider
-{
-public:
-    static const BSFixedString& QClassType();
-};
 
 // src: PC_PDB_2019 0x140879040
 const BSFixedString& IMovementQueryStaticAvoider::QClassType()
 {
     return DAT_146594990;
 }
-}   // namespace f4m_140879040
 
 // @f4 0x140879050
-namespace f4m_140879050 {
-class CombatBlackboard;
-
-class CombatController
-{
-public:
-    CombatBlackboard* QCombatBlackboard() const;
-
-    char pad00[0x58];
-    CombatBlackboard* pCombatBlackboard;   // 0x58
-};
-
 // src: PC_PDB_2019 0x140879050
 CombatBlackboard* CombatController::QCombatBlackboard() const
 {
     return pCombatBlackboard;
 }
-}   // namespace f4m_140879050
 
 // @f4 0x140879060
-namespace f4m_140879060 {
-class CombatController;
-
-class CombatBehaviorController
-{
-public:
-    CombatController* QCombatController() const;
-
-    char pad00[0x68];
-    CombatController* pCombatController;   // 0x68
-};
-
 // src: PC_PDB_2019 0x140879060
 CombatController* CombatBehaviorController::QCombatController() const
 {
     return pCombatController;
 }
-}   // namespace f4m_140879060
 
 // @f4 0x140879070
-namespace f4m_140879070 {
-class CombatInventory;
-
-class CombatController
-{
-public:
-    CombatInventory* QCombatInventory() const;
-
-    char pad00[0x50];
-    CombatInventory* pCombatInventory;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140879070
 CombatInventory* CombatController::QCombatInventory() const
 {
     return pCombatInventory;
 }
-}   // namespace f4m_140879070
 
 // @f4 0x140879080
-namespace f4m_140879080 {
-class CombatBehaviorTreeNode;
-
-class CombatBehaviorThread
-{
-public:
-    bool QCompleted() const;
-
-    char pad00[0x138];
-    const CombatBehaviorTreeNode* pCurrentNode;   // 0x138
-};
-
 // src: PC_PDB_2019 0x140879080
 bool CombatBehaviorThread::QCompleted() const
 {
     return pCurrentNode == NULL;
 }
-}   // namespace f4m_140879080
 
 // @f4 0x140879090
 namespace f4m_140879090 {

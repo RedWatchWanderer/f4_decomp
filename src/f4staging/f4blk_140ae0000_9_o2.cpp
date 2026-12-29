@@ -4,6 +4,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "Interface3D_Renderer.h"
 
 // @f4 0x140ae97e0
 namespace f4m_140ae97e0 {
@@ -413,25 +414,7 @@ uint32_t ModeOwner::FUN_140ae9d00() const
 }   // namespace f4m_140ae9d00
 
 // @f4 0x140ae9da0
-namespace f4m_140ae9da0 {
 namespace Interface3D {
-enum OffscreenMenuSize : int;
-enum PostEffect : int;
-
-class Renderer
-{
-private:
-    unsigned int FinalOffscreenTarget();
-
-public:
-    char pad00[0x60];
-    PostEffect postfx;   // 0x60
-    char pad64[0x4];
-    OffscreenMenuSize omsize;   // 0x68
-    char pad6C[0x154];
-    int iCustomRenderTarget;   // 0x1C0
-};
-
 // src: PC_PDB_2019 0x140ae9da0
 unsigned int Renderer::FinalOffscreenTarget()
 {
@@ -459,7 +442,6 @@ unsigned int Renderer::FinalOffscreenTarget()
     return result;
 }
 }
-}   // namespace f4m_140ae9da0
 
 // @f4 0x140ae9de0
 namespace f4m_140ae9de0 {

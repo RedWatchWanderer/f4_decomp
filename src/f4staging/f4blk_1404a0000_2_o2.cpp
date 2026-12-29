@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSCameraShot.h"
+#include "TESCondition.h"
 
 // @f4 0x1404a2010
 namespace f4m_1404a2010 {
@@ -896,31 +898,11 @@ int FUN_1404a2dd0(Set1404a2dd0* self)
 }   // namespace f4m_1404a2dd0
 
 // @f4 0x1404a2e20
-namespace f4m_1404a2e20 {
-class TESCondition
-{
-public:
-    void ClearAllConditionItems();
-
-    char pad00[0x8];
-};
-
-class BGSCameraShot
-{
-public:
-    virtual ~BGSCameraShot();
-    virtual void ClearData();   // slot 8 in the game
-
-    char pad08[0x98];
-    TESCondition Conditions;   // 0xA0
-};
-
 // src: PC_PDB_2019 0x1404a2e20
 void BGSCameraShot::ClearData()
 {
     Conditions.ClearAllConditionItems();
 }
-}   // namespace f4m_1404a2e20
 
 // @f4 0x1404a2e40
 namespace f4m_1404a2e40 {

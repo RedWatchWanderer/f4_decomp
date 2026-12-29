@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "bhkCharacterState.h"
 
 // @f4 0x141d95010
 namespace f4m_141d95010 {
@@ -1034,42 +1035,16 @@ float FUN_141d95da0(const float r)
 }   // namespace f4m_141d95da0
 
 // @f4 0x141d95f00
-namespace f4m_141d95f00 {
-class hknpCharacterContext;
-struct hknpCharacterInput;
-struct hknpCharacterOutput;
-
-class bhkCharacterState
-{
-public:
-    virtual ~bhkCharacterState();
-    virtual void update(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141d95f00
 void bhkCharacterState::update(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&)
 {
 }
-}   // namespace f4m_141d95f00
 
 // @f4 0x141d95f10
-namespace f4m_141d95f10 {
-class hknpCharacterContext;
-struct hknpCharacterInput;
-struct hknpCharacterOutput;
-
-class bhkCharacterState
-{
-public:
-    virtual ~bhkCharacterState();
-    virtual void change(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141d95f10
 void bhkCharacterState::change(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&)
 {
 }
-}   // namespace f4m_141d95f10
 
 // @f4 0x141d95f20
 namespace f4m_141d95f20 {

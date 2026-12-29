@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142360000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_TreeCacheNode.h"
 
 
 // @f4 0x142362020
@@ -357,23 +358,14 @@ void Owner_1423625f0::FUN_1423625f0()
 }   // namespace f4m_1423625f0
 
 // @f4 0x142362670
-namespace f4m_142362670 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheNode
-{
-public:
-    virtual ~TreeCacheNode();
-    virtual void UpdateBundlePattern(unsigned int);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x142362670
 void TreeCacheNode::UpdateBundlePattern(unsigned int)
 {
 }
 }
 }
-}   // namespace f4m_142362670
 
 // @f4 0x142362680
 namespace f4m_142362680 {

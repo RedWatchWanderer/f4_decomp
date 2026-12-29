@@ -6,23 +6,15 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include "AbstractHeap.h"
+#include "IMemoryStore.h"
 
 // @f4 0x141b1e000
-namespace f4m_141b1e000 {
-class IMemoryStore
-{
-public:
-    virtual ~IMemoryStore();
-private:
-    virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141b1e000
 void* IMemoryStore::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
 {
     return NULL;
 }
-}   // namespace f4m_141b1e000
 
 // @f4 0x141b1e010
 namespace f4m_141b1e010 {
@@ -254,23 +246,11 @@ uint64_t FUN_141b1e1e0(uint64_t arg1)
 }   // namespace f4m_141b1e1e0
 
 // @f4 0x141b1e220
-namespace f4m_141b1e220 {
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-    virtual const char* GetName() const;   // slot 7 in the game
-
-    char pad08[0x28];
-    const char* pName;   // 0x30
-};
-
 // src: PC_PDB_2019 0x141b1e220
 const char* AbstractHeap::GetName() const
 {
     return pName;
 }
-}   // namespace f4m_141b1e220
 
 // @f4 0x141b1e230
 namespace f4m_141b1e230 {
@@ -406,41 +386,18 @@ void FUN_141b1e3b0(const Heap_141b1e3b0* heap, Stats_141b1e3b0* stats)
 }   // namespace f4m_141b1e3b0
 
 // @f4 0x141b1e3f0
-namespace f4m_141b1e3f0 {
-enum MEM_CONTEXT : int;
-
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-    virtual bool ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext);   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x141b1e3f0
 bool AbstractHeap::ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext)
 {
     return true;
 }
-}   // namespace f4m_141b1e3f0
 
 // @f4 0x141b1e400
-namespace f4m_141b1e400 {
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-    virtual unsigned int GetPageSize() const;   // slot 14 in the game
-
-    char pad08[0x38];
-    unsigned int iPageSize;   // 0x40
-};
-
 // src: PC_PDB_2019 0x141b1e400
 unsigned int AbstractHeap::GetPageSize() const
 {
     return iPageSize;
 }
-}   // namespace f4m_141b1e400
 
 // @f4 0x141b1e410
 namespace f4m_141b1e410 {
@@ -611,74 +568,30 @@ void AbstractHeap::BaseFree(void * apPointer)
 }   // namespace f4m_141b1ee20
 
 // @f4 0x141b1eeb0
-namespace f4m_141b1eeb0 {
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-protected:
-    virtual unsigned __int64 CreateMorePages(void*, unsigned __int64, unsigned __int64);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x141b1eeb0
 unsigned __int64 AbstractHeap::CreateMorePages(void*, unsigned __int64, unsigned __int64)
 {
     return 0;
 }
-}   // namespace f4m_141b1eeb0
 
 // @f4 0x141b1eec0
-namespace f4m_141b1eec0 {
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-protected:
-    virtual unsigned __int64 CleanExtraPages(void*, unsigned __int64, unsigned __int64);   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x141b1eec0
 unsigned __int64 AbstractHeap::CleanExtraPages(void*, unsigned __int64, unsigned __int64)
 {
     return 0;
 }
-}   // namespace f4m_141b1eec0
 
 // @f4 0x141b1eed0
-namespace f4m_141b1eed0 {
-class HeapBlock;
-
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-protected:
-    virtual void DecommitPages(HeapBlock*);   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x141b1eed0
 void AbstractHeap::DecommitPages(HeapBlock*)
 {
 }
-}   // namespace f4m_141b1eed0
 
 // @f4 0x141b1eee0
-namespace f4m_141b1eee0 {
-class HeapBlock;
-
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-protected:
-    virtual void CommitPages(HeapBlock*, unsigned int);   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x141b1eee0
 void AbstractHeap::CommitPages(HeapBlock*, unsigned int)
 {
 }
-}   // namespace f4m_141b1eee0
 
 // @f4 0x141b1eef0
 namespace f4m_141b1eef0 {

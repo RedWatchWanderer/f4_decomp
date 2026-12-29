@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSShadowFrustumLight.h"
 
 // @f4 0x142804030
 namespace f4m_142804030 {
@@ -181,25 +182,12 @@ void* FUN_142804240(void* self) {
 }   // namespace f4m_142804240
 
 // @f4 0x142804250
-namespace f4m_142804250 {
-class BSShadowFrustumLight
-{
-public:
-    virtual ~BSShadowFrustumLight();
-    void QNearAndFarClip(float& afNear, float& afFar) const;
-
-    char pad08[0x1f8];
-    float fNearClip;   // 0x200
-    float fFarClip;   // 0x204
-};
-
 // src: PC_PDB_2019 0x142804250
 void BSShadowFrustumLight::QNearAndFarClip(float& afNear, float& afFar) const
 {
     afNear = fNearClip;
     afFar = fFarClip;
 }
-}   // namespace f4m_142804250
 
 // @f4 0x142804270
 namespace f4m_142804270 {

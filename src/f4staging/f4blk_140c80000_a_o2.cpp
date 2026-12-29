@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "bhkCharacterController.h"
 
 // @f4 0x140c8a220
 namespace f4m_140c8a220 {
@@ -22,23 +23,14 @@ void TelekinesisEffect::Finish(void)
 }   // namespace f4m_140c8a220
 
 // @f4 0x140c8a240
-namespace f4m_140c8a240 {
 class bhkCharacterController;
-
 extern float DAT_146543df0;   // bhkCharacterController::fMinHurtfulMass
-
-class bhkCharacterController
-{
-public:
-    static float GetMinHurtfulMass();
-};
 
 // src: PC_PDB_2019 0x140c8a240
 float bhkCharacterController::GetMinHurtfulMass()
 {
     return DAT_146543df0;
 }
-}   // namespace f4m_140c8a240
 
 // @f4 0x140c8a250
 namespace f4m_140c8a250 {

@@ -6,6 +6,12 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <cstdint>
+#include "hkbKeyFrameControlData.h"
+#include "hkbRigidBodyRagdollControlData.h"
+#include "hkcdPlanarEntity.h"
+#include "hkcdPlanarGeometry.h"
+#include "hkcdPlanarSolid.h"
+#include "hknpSphereShape.h"
 
 // @f4 0x141de9000
 namespace f4m_141de9000 {
@@ -339,23 +345,13 @@ void * hkbHandIkControlData::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de9260
 
 // @f4 0x141de9270
-namespace f4m_141de9270 {
-class hkClass;
-
 extern const hkClass DAT_14656a780;   // hknpSphereShapeClass
-
-class hknpSphereShape
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de9270
 const hkClass& hknpSphereShape::staticClass()
 {
     return DAT_14656a780;
 }
-}   // namespace f4m_141de9270
 
 // @f4 0x141de9280
 namespace f4m_141de9280 {
@@ -887,57 +883,28 @@ void* call_141de95c0(Wrapper_141de95c0* w, uint32_t flags) {
 }   // namespace f4m_141de95c0
 
 // @f4 0x141de9670
-namespace f4m_141de9670 {
-struct hkGeometry;
-
-class hkcdPlanarEntity
-{
-public:
-    virtual ~hkcdPlanarEntity();
-    virtual void extractGeometry(hkGeometry& geomOut) const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141de9670
 void hkcdPlanarEntity::extractGeometry(hkGeometry& geomOut) const
 {
 }
-}   // namespace f4m_141de9670
 
 // @f4 0x141de9680
-namespace f4m_141de9680 {
-class hkClass;
-
 extern const hkClass DAT_14656a950;   // hkbKeyFrameControlDataClass
-
-struct hkbKeyFrameControlData
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de9680
 const hkClass& hkbKeyFrameControlData::staticClass()
 {
     return DAT_14656a950;
 }
-}   // namespace f4m_141de9680
 
 // @f4 0x141de9690
-namespace f4m_141de9690 {
-class hkClass;
-
 extern const hkClass DAT_14656a9a0;   // hkbRigidBodyRagdollControlDataClass
-
-struct hkbRigidBodyRagdollControlData
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de9690
 const hkClass& hkbRigidBodyRagdollControlData::staticClass()
 {
     return DAT_14656a9a0;
 }
-}   // namespace f4m_141de9690
 
 // @f4 0x141de96a0
 namespace f4m_141de96a0 {
@@ -1017,23 +984,13 @@ void* FUN_141de9710(__int64, void* p)
 }   // namespace f4m_141de9710
 
 // @f4 0x141de9720
-namespace f4m_141de9720 {
-class hkClass;
-
 extern const hkClass DAT_14656a9f0;   // hkcdPlanarGeometryClass
-
-class hkcdPlanarGeometry
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de9720
 const hkClass& hkcdPlanarGeometry::staticClass()
 {
     return DAT_14656a9f0;
 }
-}   // namespace f4m_141de9720
 
 // @f4 0x141de9730
 namespace f4m_141de9730 {
@@ -1516,23 +1473,13 @@ void * hkbPoweredRagdollControlData::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de9ae0
 
 // @f4 0x141de9af0
-namespace f4m_141de9af0 {
-class hkClass;
-
 extern const hkClass DAT_14656ad60;   // hkcdPlanarSolidClass
-
-class hkcdPlanarSolid
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141de9af0
 const hkClass& hkcdPlanarSolid::staticClass()
 {
     return DAT_14656ad60;
 }
-}   // namespace f4m_141de9af0
 
 // @f4 0x141de9b00
 namespace f4m_141de9b00 {

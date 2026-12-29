@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "CombatGroup.h"
+#include "CombatSearchDoor.h"
 
 // @f4 0x14102d180
 namespace f4m_14102d180 {
@@ -392,22 +394,6 @@ void FUN_14102df80()
 }   // namespace f4m_14102df80
 
 // @f4 0x14102dfa0
-namespace f4m_14102dfa0 {
-class TESObjectREFR;
-
-struct CombatSearchDoor
-{
-    char pad00[0xa];
-    bool bReserved;   // 0xA
-};
-
-class CombatGroup
-{
-public:
-    CombatSearchDoor* GetCombatSearchDoor(TESObjectREFR* apDoor);
-    void ReserveSearchDoor(TESObjectREFR* apDoor);
-};
-
 // src: PC_PDB_2019 0x14102dfa0
 void CombatGroup::ReserveSearchDoor(TESObjectREFR* apDoor)
 {
@@ -415,7 +401,6 @@ void CombatGroup::ReserveSearchDoor(TESObjectREFR* apDoor)
     if (result != NULL)
         result->bReserved = true;
 }
-}   // namespace f4m_14102dfa0
 
 // @f4 0x14102dfc0
 namespace f4m_14102dfc0 {

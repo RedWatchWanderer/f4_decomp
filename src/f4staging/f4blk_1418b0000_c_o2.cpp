@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSiStateTaggingGenerator.h"
+#include "BSiStateTaggingStateListener.h"
 
 // @f4 0x1418bc550
 namespace f4m_1418bc550 {
@@ -163,42 +165,22 @@ hkbStateListener* hkbStateListener::clone()
 }   // namespace f4m_1418bc6f0
 
 // @f4 0x1418bc700
-namespace f4m_1418bc700 {
-class hkClass;
-
 extern const hkClass DAT_145b07600;   // BSiStateTaggingGeneratorClass
-
-class BSiStateTaggingGenerator
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1418bc700
 const hkClass& BSiStateTaggingGenerator::staticClass()
 {
     return DAT_145b07600;
 }
-}   // namespace f4m_1418bc700
 
 // @f4 0x1418bc710
-namespace f4m_1418bc710 {
-class hkClass;
-
 extern const hkClass DAT_145b07680;   // BSiStateTaggingStateListenerClass
-
-class BSiStateTaggingStateListener
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1418bc710
 const hkClass& BSiStateTaggingStateListener::staticClass()
 {
     return DAT_145b07680;
 }
-}   // namespace f4m_1418bc710
 
 // @f4 0x1418bc720
 namespace f4m_1418bc720 {

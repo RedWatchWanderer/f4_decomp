@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "MovementPathManagerAgentStaticAvoider.h"
 
 // @f4 0x14252e0a0
 namespace f4m_14252e0a0 {
@@ -131,35 +132,18 @@ void* FUN_14252e3b0()
 }   // namespace f4m_14252e3b0
 
 // @f4 0x14252e410
-namespace f4m_14252e410 {
-class MovementPathManagerAgentStaticAvoider
-{
-public:
-    virtual ~MovementPathManagerAgentStaticAvoider();
-    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14252e410
 unsigned char MovementPathManagerAgentStaticAvoider::GetAgentSaveType() const
 {
     return 18;
 }
-}   // namespace f4m_14252e410
 
 // @f4 0x14252e420
-namespace f4m_14252e420 {
-class MovementPathManagerAgentStaticAvoider
-{
-public:
-    static unsigned char QClassAgentSaveType();
-};
-
 // src: PC_PDB_2019 0x14252e420
 unsigned char MovementPathManagerAgentStaticAvoider::QClassAgentSaveType()
 {
     return 0x12;
 }
-}   // namespace f4m_14252e420
 
 // @f4 0x14252e430
 namespace f4m_14252e430 {

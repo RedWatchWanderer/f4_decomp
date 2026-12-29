@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_FileHeaderReaderImpl.h"
+#include "Scaleform_Render_ImageFileWriter.h"
 
 // @f4 0x142422080
 namespace f4m_142422080 {
@@ -84,17 +86,8 @@ unsigned int PNGFileImageSource::GetMipmapCount() const
 }   // namespace f4m_1424220a0
 
 // @f4 0x1424220b0
-namespace f4m_1424220b0 {
 namespace Scaleform {
 namespace Render {
-class FileHeaderReaderImpl
-{
-public:
-    unsigned char* GetPtr() const;
-
-    unsigned char* pHeader;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1424220b0
 unsigned char* FileHeaderReaderImpl::GetPtr() const
 {
@@ -102,7 +95,6 @@ unsigned char* FileHeaderReaderImpl::GetPtr() const
 }
 }
 }
-}   // namespace f4m_1424220b0
 
 // @f4 0x1424220c0
 namespace f4m_1424220c0 {
@@ -123,16 +115,8 @@ uint8_t ReadByteAt1A0(const uint8_t* fields) {
 }   // namespace f4m_1424220d0
 
 // @f4 0x1424220e0
-namespace f4m_1424220e0 {
 namespace Scaleform {
 namespace Render {
-class ImageFileWriter
-{
-public:
-    virtual ~ImageFileWriter();
-    virtual bool IsWriter() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1424220e0
 bool ImageFileWriter::IsWriter() const
 {
@@ -140,7 +124,6 @@ bool ImageFileWriter::IsWriter() const
 }
 }
 }
-}   // namespace f4m_1424220e0
 
 // @f4 0x142422160
 namespace f4m_142422160 {

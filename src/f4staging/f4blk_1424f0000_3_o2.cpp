@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "IMovementPlayIdleResult.h"
 
 // @f4 0x1424f3020
 namespace f4m_1424f3020 {
@@ -702,21 +703,11 @@ void StubOwner::FUN_1424f3b60(void* entry, int index)
 }   // namespace f4m_1424f3b60
 
 // @f4 0x1424f3b70
-namespace f4m_1424f3b70 {
-class IMovementPlayIdleResult
-{
-public:
-    virtual ~IMovementPlayIdleResult();
-private:
-    virtual unsigned int SelectIdleResultDecRef();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1424f3b70
 unsigned int IMovementPlayIdleResult::SelectIdleResultDecRef()
 {
     return 1u;
 }
-}   // namespace f4m_1424f3b70
 
 // @f4 0x1424f3b80
 namespace f4m_1424f3b80 {

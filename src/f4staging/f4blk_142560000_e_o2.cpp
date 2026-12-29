@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <stdlib.h>
+#include "BSPlatform_BSCreation.h"
 
 // @f4 0x14256e320
 namespace f4m_14256e320 {
@@ -727,20 +728,7 @@ void IntSetting::FUN_14256ee40(const char* text) {
 }   // namespace f4m_14256ee40
 
 // @f4 0x14256eec0
-namespace f4m_14256eec0 {
 namespace BSPlatform {
-class BSCreation
-{
-public:
-    bool IsDownloadable() const;
-
-    char pad00[0xd8];
-    int iProjectId;   // 0xD8
-    int iBranchId;   // 0xDC
-    char padE0[0x8];
-    unsigned __int64 uiFileSize;   // 0xE8
-};
-
 // src: PC_PDB_2019 0x14256eec0
 bool BSCreation::IsDownloadable() const
 {
@@ -750,4 +738,4 @@ bool BSCreation::IsDownloadable() const
     return result;
 }
 }
-}   // namespace f4m_14256eec0
+

@@ -3,22 +3,14 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiGeometry.h"
 
 // @f4 0x141bc7060
-namespace f4m_141bc7060 {
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);   // slot 59 in the game
-};
-
 // src: PC_PDB_2019 0x141bc7060
 unsigned int NiGeometry::GetRenderableTris(unsigned int auiLODMode)
 {
     return 0;
 }
-}   // namespace f4m_141bc7060
 
 // @f4 0x141bc7070
 namespace f4m_141bc7070 {

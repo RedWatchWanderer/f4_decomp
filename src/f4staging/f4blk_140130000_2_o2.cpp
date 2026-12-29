@@ -9,6 +9,7 @@
 #include <windows.h>
 #include "Setting.h"
 #include <string.h>
+#include "TESFile.h"
 
 // @f4 0x140132000
 namespace f4m_140132000 {
@@ -415,16 +416,6 @@ TESFile_1401322b0* FUN_1401322b0(TESFile_1401322b0* apThis, unsigned int auiBuff
 }   // namespace f4m_1401322b0
 
 // @f4 0x140132360
-namespace f4m_140132360 {
-class TESFile
-{
-public:
-    TESFile* GetThreadSafeParent();
-
-    char pad00[0x8];
-    TESFile* pThreadSafeParent;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140132360
 TESFile* TESFile::GetThreadSafeParent()
 {
@@ -433,35 +424,18 @@ TESFile* TESFile::GetThreadSafeParent()
         node = node->pThreadSafeParent;
     return node;
 }
-}   // namespace f4m_140132360
 
 // @f4 0x140132390
-namespace f4m_140132390 {
-class TESFile
-{
-public:
-    void CopyThreadSafeParentAuxBuffer();
-};
-
 // src: PC_PDB_2019 0x140132390
 void TESFile::CopyThreadSafeParentAuxBuffer()
 {
 }
-}   // namespace f4m_140132390
 
 // @f4 0x1401323a0
-namespace f4m_1401323a0 {
-class TESFile
-{
-public:
-    void ClearAuxBuffer();
-};
-
 // src: PC_PDB_2019 0x1401323a0
 void TESFile::ClearAuxBuffer()
 {
 }
-}   // namespace f4m_1401323a0
 
 // @f4 0x1401323b0
 namespace f4m_1401323b0 {
@@ -1132,19 +1106,11 @@ void TESFile::ChangeBufferSize(int aiNewSize)
 }   // namespace f4m_140132e70
 
 // @f4 0x140132f40
-namespace f4m_140132f40 {
-class TESFile
-{
-public:
-    bool AddAuxBuffer(unsigned int aiMinIndex, unsigned int aiMaxIndex);
-};
-
 // src: PC_PDB_2019 0x140132f40
 bool TESFile::AddAuxBuffer(unsigned int aiMinIndex, unsigned int aiMaxIndex)
 {
     return true;
 }
-}   // namespace f4m_140132f40
 
 // @f4 0x140132f50
 namespace f4m_140132f50 {

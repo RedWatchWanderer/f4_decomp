@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "GridCellArray.h"
 
 // @f4 0x1401d30c0
 namespace f4m_1401d30c0 {
@@ -407,18 +408,6 @@ void GridCellArray::ShowLandBorders(bool abShow)
 }   // namespace f4m_1401d3720
 
 // @f4 0x1401d38a0
-namespace f4m_1401d38a0 {
-class GridCellArray
-{
-public:
-    virtual ~GridCellArray();
-    void PerformQueuedCellAttachDetach(bool abAll);
-    void EnableQueuedCellAttachDetach(bool abEnable);
-
-    char pad08[0x18];
-    unsigned int CellAttachDetachQueueDisabled;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1401d38a0
 void GridCellArray::EnableQueuedCellAttachDetach(bool abEnable)
 {
@@ -433,7 +422,6 @@ void GridCellArray::EnableQueuedCellAttachDetach(bool abEnable)
     }
     ++CellAttachDetachQueueDisabled;
 }
-}   // namespace f4m_1401d38a0
 
 // @f4 0x1401d3b90
 namespace f4m_1401d3b90 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "hknpEaseConstraintsAction.h"
 
 // @f4 0x141884030
 namespace f4m_141884030 {
@@ -464,23 +465,11 @@ void* FUN_141884710(Object_141884710* object, void* source)
 }   // namespace f4m_141884710
 
 // @f4 0x141884770
-namespace f4m_141884770 {
-class hknpEaseConstraintsAction
-{
-public:
-    virtual ~hknpEaseConstraintsAction();
-    float getDuration() const;
-
-    char pad08[0x20];
-    float m_duration;   // 0x28
-};
-
 // src: PC_PDB_2019 0x141884770
 float hknpEaseConstraintsAction::getDuration() const
 {
     return m_duration;
 }
-}   // namespace f4m_141884770
 
 // @f4 0x141884950
 namespace f4m_141884950 {

@@ -8,6 +8,8 @@
 #include <math.h>
 #include <cstring>
 #include <stdint.h>
+#include "hkbInternal_hks_DebugHook.h"
+#include "hkbInternal_lua_State.h"
 
 // @f4 0x141a040b0
 namespace f4m_141a040b0 {
@@ -1282,58 +1284,22 @@ void* FUN_141a04ad0(Object* apArg1)
 }   // namespace f4m_141a04ad0
 
 // @f4 0x141a04ae0
-namespace f4m_141a04ae0 {
 namespace hkbInternal {
-namespace hks {
-struct DebugHook
-{
-    char pad00[0xc];
-    int m_count;   // 0xC
-};
-}
-}
-
-namespace hkbInternal {
-struct lua_State
-{
-    char pad00[0xc8];
-    hks::DebugHook m_debugHook;   // 0xC8
-};
-
 // src: PC_PDB_2019 0x141a04ae0
 int hksi_lua_gethookcount(lua_State* s)
 {
     return s->m_debugHook.m_count;
 }
 }
-}   // namespace f4m_141a04ae0
 
 // @f4 0x141a04af0
-namespace f4m_141a04af0 {
 namespace hkbInternal {
-namespace hks {
-struct DebugHook
-{
-    char pad00[0x8];
-    int m_mask;   // 0x8
-};
-}
-}
-
-namespace hkbInternal {
-struct lua_State
-{
-    char pad00[0xc8];
-    hks::DebugHook m_debugHook;   // 0xC8
-};
-
 // src: PC_PDB_2019 0x141a04af0
 int hksi_lua_gethookmask(lua_State* s)
 {
     return s->m_debugHook.m_mask;
 }
 }
-}   // namespace f4m_141a04af0
 
 // @f4 0x141a04b00
 namespace f4m_141a04b00 {

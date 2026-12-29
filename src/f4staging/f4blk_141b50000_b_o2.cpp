@@ -2,25 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ArchiveManager.h"
 
 // @f4 0x141b5b380
-namespace f4m_141b5b380 {
-class Archive;
-enum ARCHIVE_TYPE : int;
-
-class ArchiveManager
-{
-public:
-    static Archive* GetArchiveForFile(const char* apFileName, ARCHIVE_TYPE aeArchiveType);
-    static bool FindFile(const char* apFileName, ARCHIVE_TYPE aeArchiveType);
-};
-
 // src: PC_PDB_2019 0x141b5b380
 bool ArchiveManager::FindFile(const char* apFileName, ARCHIVE_TYPE aeArchiveType)
 {
     return GetArchiveForFile(apFileName, aeArchiveType) != NULL;
 }
-}   // namespace f4m_141b5b380
 
 // @f4 0x141b5b3a0
 namespace f4m_141b5b3a0 {

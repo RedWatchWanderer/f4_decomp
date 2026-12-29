@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "HUDComponentBase.h"
+#include "HUDMeter.h"
 
 // @f4 0x140a06010
 namespace f4m_140a06010 {
@@ -279,19 +281,10 @@ void FUN_140a063d0(EventSinkLists* source, void* sink)
 }   // namespace f4m_140a063d0
 
 // @f4 0x140a06580
-namespace f4m_140a06580 {
-class HUDComponentBase
-{
-public:
-    virtual ~HUDComponentBase();
-    virtual void Reinitialize();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140a06580
 void HUDComponentBase::Reinitialize()
 {
 }
-}   // namespace f4m_140a06580
 
 // @f4 0x140a06590
 namespace f4m_140a06590 {
@@ -345,23 +338,11 @@ void FUN_140a06650(void* storage, uint32_t first, uint32_t count)
 }   // namespace f4m_140a06650
 
 // @f4 0x140a066b0
-namespace f4m_140a066b0 {
-class HUDMeter
-{
-public:
-    virtual ~HUDMeter();
-    virtual void SetForceVisible(bool abForceVisible);   // slot 10 in the game
-
-    char pad08[0x324];
-    bool bForceVisible;   // 0x32C
-};
-
 // src: PC_PDB_2019 0x140a066b0
 void HUDMeter::SetForceVisible(bool abForceVisible)
 {
     bForceVisible = abForceVisible;
 }
-}   // namespace f4m_140a066b0
 
 // @f4 0x140a066c0
 namespace f4m_140a066c0 {

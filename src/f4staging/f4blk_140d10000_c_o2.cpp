@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
+#include "BGSImpactData.h"
 
 // @f4 0x140d1c040
 namespace f4m_140d1c040 {
@@ -1257,46 +1258,18 @@ BGSImpactData::ORIENTATION BGSImpactData::GetImpactOrientation() const
 }   // namespace f4m_140d1cfa0
 
 // @f4 0x140d1cfb0
-namespace f4m_140d1cfb0 {
-class BGSSoundDescriptorForm;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    BGSSoundDescriptorForm* GetSound1() const;
-
-    char pad08[0x70];
-    BGSSoundDescriptorForm* pSound1;   // 0x78
-};
-
 // src: PC_PDB_2019 0x140d1cfb0
 BGSSoundDescriptorForm* BGSImpactData::GetSound1() const
 {
     return pSound1;
 }
-}   // namespace f4m_140d1cfb0
 
 // @f4 0x140d1cfc0
-namespace f4m_140d1cfc0 {
-class BGSSoundDescriptorForm;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    BGSSoundDescriptorForm* GetSound2() const;
-
-    char pad08[0x78];
-    BGSSoundDescriptorForm* pSound2;   // 0x80
-};
-
 // src: PC_PDB_2019 0x140d1cfc0
 BGSSoundDescriptorForm* BGSImpactData::GetSound2() const
 {
     return pSound2;
 }
-}   // namespace f4m_140d1cfc0
 
 // @f4 0x140d1cfd0
 namespace f4m_140d1cfd0 {

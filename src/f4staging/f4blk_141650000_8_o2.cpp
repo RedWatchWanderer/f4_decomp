@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hknpCapsuleShape.h"
 
 // @f4 0x1416580c0
 namespace f4m_1416580c0 {
@@ -474,20 +475,11 @@ void FUN_141658550(void)
 }   // namespace f4m_141658550
 
 // @f4 0x141658570
-namespace f4m_141658570 {
-class hknpCapsuleShape
-{
-public:
-    virtual ~hknpCapsuleShape();
-    virtual int getNumberOfSupportVertices() const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141658570
 int hknpCapsuleShape::getNumberOfSupportVertices() const
 {
     return 8;
 }
-}   // namespace f4m_141658570
 
 // @f4 0x141658580
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -584,20 +576,11 @@ const hkcdVertex* hknpCapsuleShape::getSupportVertices(hkcdVertex* __restrict ve
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1416586a0
-namespace f4m_1416586a0 {
-class hknpCapsuleShape
-{
-public:
-    virtual ~hknpCapsuleShape();
-    virtual float calcMinAngleBetweenFaces() const;   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x1416586a0
 float hknpCapsuleShape::calcMinAngleBetweenFaces() const
 {
     return 1.5707964f;
 }
-}   // namespace f4m_1416586a0
 
 // @f4 0x1416586b0
 namespace f4m_1416586b0 {

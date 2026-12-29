@@ -6,6 +6,10 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "BSPathingStart.h"
+#include "SandBoxRefEvalFilter.h"
+#include "SandBoxTarget.h"
+#include "SandboxFurnitureInfo.h"
 
 // @f4 0x1406fd120
 namespace f4m_1406fd120 {
@@ -94,62 +98,25 @@ void FUN_1406fd150(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 }   // namespace f4m_1406fd150
 
 // @f4 0x1406fd190
-namespace f4m_1406fd190 {
-class TESQuest;
-
-class SandBoxRefEvalFilter
-{
-public:
-    TESQuest* GetQuest();
-
-    char pad00[0x8];
-    TESQuest* pQuest;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1406fd190
 TESQuest* SandBoxRefEvalFilter::GetQuest()
 {
     return pQuest;
 }
-}   // namespace f4m_1406fd190
 
 // @f4 0x1406fd1a0
-namespace f4m_1406fd1a0 {
-class SandBoxRefEvalFilter
-{
-public:
-    float GetRadius();
-
-    char pad00[0x20];
-    float fRadius;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1406fd1a0
 float SandBoxRefEvalFilter::GetRadius()
 {
     return fRadius;
 }
-}   // namespace f4m_1406fd1a0
 
 // @f4 0x1406fd1b0
-namespace f4m_1406fd1b0 {
-class BGSProcedureSandboxExecState;
-
-class SandBoxRefEvalFilter
-{
-public:
-    BGSProcedureSandboxExecState* GetSandBoxActorPackageData();
-
-    char pad00[0x10];
-    BGSProcedureSandboxExecState* pPackData;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406fd1b0
 BGSProcedureSandboxExecState* SandBoxRefEvalFilter::GetSandBoxActorPackageData()
 {
     return pPackData;
 }
-}   // namespace f4m_1406fd1b0
 
 // @f4 0x1406fd1c0
 namespace f4m_1406fd1c0 {
@@ -193,26 +160,11 @@ BGSSandbox::PROCEDURE BGSProcedureSandboxExecState::GetSandboxProcedure() const
 }   // namespace f4m_1406fd1d0
 
 // @f4 0x1406fd1e0
-namespace f4m_1406fd1e0 {
-namespace BGSSandbox {
-enum PROCEDURE : int;
-}
-
-class SandBoxTarget
-{
-public:
-    BGSSandbox::PROCEDURE GetSandboxProcedure() const;
-
-    char pad00[0x4];
-    BGSSandbox::PROCEDURE eProcedure;   // 0x4
-};
-
 // src: PC_PDB_2019 0x1406fd1e0
 BGSSandbox::PROCEDURE SandBoxTarget::GetSandboxProcedure() const
 {
     return eProcedure;
 }
-}   // namespace f4m_1406fd1e0
 
 // @f4 0x1406fd1f0
 namespace f4m_1406fd1f0 {
@@ -224,22 +176,11 @@ int* FUN_1406fd1f0(const int* src, int* dst)
 }   // namespace f4m_1406fd1f0
 
 // @f4 0x1406fd200
-namespace f4m_1406fd200 {
-class SandboxFurnitureInfo
-{
-public:
-    bool HasWalkingEnter();
-
-    char pad00[0x48];
-    bool bHasWalkingEnter;   // 0x48
-};
-
 // src: PC_PDB_2019 0x1406fd200
 bool SandboxFurnitureInfo::HasWalkingEnter()
 {
     return bHasWalkingEnter;
 }
-}   // namespace f4m_1406fd200
 
 // @f4 0x1406fd210
 namespace f4m_1406fd210 {
@@ -780,22 +721,11 @@ int FUN_1406fd7a0(int* object)
 }   // namespace f4m_1406fd7a0
 
 // @f4 0x1406fd7b0
-namespace f4m_1406fd7b0 {
-class BSPathingStart
-{
-public:
-    float QTangent() const;
-
-    char pad00[0x30];
-    float Tangent;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1406fd7b0
 float BSPathingStart::QTangent() const
 {
     return Tangent;
 }
-}   // namespace f4m_1406fd7b0
 
 // @f4 0x1406fd7c0
 namespace f4m_1406fd7c0 {

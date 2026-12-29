@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "ImageSpaceData.h"
+#include "ImageSpaceManager.h"
 
 // @f4 0x1427da0a0
 namespace f4m_1427da0a0 {
@@ -229,44 +231,18 @@ void FUN_1427daa70(Self1427daa70* self, long long value) {
 }   // namespace f4m_1427daa70
 
 // @f4 0x1427daa80
-namespace f4m_1427daa80 {
-struct ImageSpaceBaseData;
-
-class ImageSpaceManager
-{
-public:
-    void SetOverrideBaseData(const ImageSpaceBaseData* apBaseData);
-
-    char pad00[0x68];
-    const ImageSpaceBaseData* pOverRideBaseData;   // 0x68
-};
-
 // src: PC_PDB_2019 0x1427daa80
 void ImageSpaceManager::SetOverrideBaseData(const ImageSpaceBaseData* apBaseData)
 {
     pOverRideBaseData = apBaseData;
 }
-}   // namespace f4m_1427daa80
 
 // @f4 0x1427daa90
-namespace f4m_1427daa90 {
-struct ImageSpaceBaseData;
-
-class ImageSpaceManager
-{
-public:
-    void SetUnderwaterBaseData(const ImageSpaceBaseData* apBaseData);
-
-    char pad00[0x70];
-    const ImageSpaceBaseData* pUnderwaterBaseData;   // 0x70
-};
-
 // src: PC_PDB_2019 0x1427daa90
 void ImageSpaceManager::SetUnderwaterBaseData(const ImageSpaceBaseData* apBaseData)
 {
     pUnderwaterBaseData = apBaseData;
 }
-}   // namespace f4m_1427daa90
 
 // @f4 0x1427dabe0
 namespace f4m_1427dabe0 {
@@ -352,30 +328,11 @@ void FUN_1427dad50(Object* apArg1)
 }   // namespace f4m_1427dad50
 
 // @f4 0x1427dad60
-namespace f4m_1427dad60 {
-class ImageSpaceData
-{
-public:
-    void NormalizeColors();
-
-    char pad00[0xb0];
-};
-
-class ImageSpaceManager
-{
-public:
-    void FinishApplyModifiers();
-
-    char pad00[0x80];
-    ImageSpaceData kCurrentEOFData;   // 0x80
-};
-
 // src: PC_PDB_2019 0x1427dad60
 void ImageSpaceManager::FinishApplyModifiers()
 {
     kCurrentEOFData.NormalizeColors();
 }
-}   // namespace f4m_1427dad60
 
 // @f4 0x1427dad70
 namespace f4m_1427dad70 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
+#include "TESLeveledList.h"
 
 // @f4 0x14015b040
 namespace f4m_14015b040 {
@@ -650,36 +651,13 @@ uint8_t TESLeveledList::FUN_14015b770() const
 }   // namespace f4m_14015b770
 
 // @f4 0x14015b790
-namespace f4m_14015b790 {
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-    void SetChanceNone(unsigned char acChance);
-
-    char pad08[0x22];
-    unsigned char cChanceNone;   // 0x2A
-};
-
 // src: PC_PDB_2019 0x14015b790
 void TESLeveledList::SetChanceNone(unsigned char acChance)
 {
     cChanceNone = acChance;
 }
-}   // namespace f4m_14015b790
 
 // @f4 0x14015b7a0
-namespace f4m_14015b7a0 {
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-    bool GetCalcAllBelow();
-
-    char pad08[0x23];
-    unsigned char cLLFlags;   // 0x2B
-};
-
 // src: PC_PDB_2019 0x14015b7a0
 bool TESLeveledList::GetCalcAllBelow()
 {
@@ -687,7 +665,6 @@ bool TESLeveledList::GetCalcAllBelow()
         return true;
     return false;
 }
-}   // namespace f4m_14015b7a0
 
 // @f4 0x14015b7b0
 namespace f4m_14015b7b0 {

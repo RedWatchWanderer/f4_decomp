@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSDebris.h"
 
 // @f4 0x1402ea020
 namespace f4m_1402ea020 {
@@ -866,16 +867,8 @@ extern "C" void FUN_1402ead90(void* self)
 }   // namespace f4m_1402ead90
 
 // @f4 0x1402eade0
-namespace f4m_1402eade0 {
-class BGSDebris
-{
-public:
-    virtual ~BGSDebris();
-    virtual void InitializeData();   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1402eade0
 void BGSDebris::InitializeData()
 {
 }
-}   // namespace f4m_1402eade0
+

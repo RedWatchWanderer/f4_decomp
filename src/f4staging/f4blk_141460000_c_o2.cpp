@@ -7,6 +7,8 @@
 #include <functional>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "GameScript_Internal_BroadcastEventManager.h"
+#include "GameScript_TeleportEventHandler.h"
 
 // @f4 0x14146c010
 namespace f4m_14146c010 {
@@ -116,37 +118,13 @@ uint64_t FUN_14146c0a0(uint64_t arg1)
 }   // namespace f4m_14146c0a0
 
 // @f4 0x14146c110
-namespace f4m_14146c110 {
 namespace GameScript {
-namespace Internal {
-class BroadcastEventManager
-{
-public:
-    void DropAllRunningData();
-
-    char pad00[0x20];
-};
-}
-}
-
-namespace GameScript {
-class TeleportEventHandler
-{
-public:
-    virtual ~TeleportEventHandler();
-    void DropAllRunningData();
-
-    char pad08[0x10];
-    Internal::BroadcastEventManager EventManager;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14146c110
 void TeleportEventHandler::DropAllRunningData()
 {
     EventManager.DropAllRunningData();
 }
 }
-}   // namespace f4m_14146c110
 
 // @f4 0x14146c120
 namespace f4m_14146c120 {

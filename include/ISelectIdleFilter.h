@@ -1,0 +1,13 @@
+// ISelectIdleFilter
+// Generated from PC_PDB_2019 for the functions of this class.
+// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+#pragma once
+#include "f4_common.h"
+
+struct ISelectIdleFilter
+{
+    virtual ~ISelectIdleFilter();   // slot 0
+    // const IdleResultMovementData * operator()(const BSTObjectArena<IdleResultMovementData,BSTObjectArenaScrapAlignAlloc<16>,32> &) = 0
+    virtual void slot1() = 0;   // slot 1
+    virtual bool QTweenabilityRequired() const;   // slot 2
+};

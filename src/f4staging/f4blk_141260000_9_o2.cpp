@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "ContainerMenu.h"
 
 // @f4 0x141269030
 namespace f4m_141269030 {
@@ -342,23 +343,12 @@ uint32_t InventoryUserUIInterfaceEntryArrayScrap::AddUninitialized()
 }   // namespace f4m_1412699d0
 
 // @f4 0x141269a10
-namespace f4m_141269a10 {
-class BGSInventoryItem;
-
-class ContainerMenu
-{
-protected:
-    bool IsPlantedExplosiveWeapon(const BGSInventoryItem& arItem, unsigned int auiStackID) const;
-    bool CanTransferItem(const BGSInventoryItem& arItem, unsigned int auiStackID) const;
-};
-
 // src: PC_PDB_2019 0x141269a10
 bool ContainerMenu::CanTransferItem(const BGSInventoryItem& arItem, unsigned int auiStackID) const
 {
     unsigned char result = IsPlantedExplosiveWeapon(arItem, auiStackID);
     return result == 0;
 }
-}   // namespace f4m_141269a10
 
 // @f4 0x141269a30
 namespace f4m_141269a30 {

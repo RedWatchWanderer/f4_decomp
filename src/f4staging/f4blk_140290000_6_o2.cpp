@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiPoint2.h"
+#include "TESRegionPoint.h"
 
 // @f4 0x1402960c0
 namespace f4m_1402960c0 {
@@ -805,23 +807,7 @@ IdPair* FUN_140296ab0(const IdPair* source, IdPair* dest)
 }   // namespace f4m_140296ab0
 
 // @f4 0x140296b70
-namespace f4m_140296b70 {
 extern float DAT_142c4b1f0;   // -1.0f
-
-class NiPoint2
-{
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-};
-
-class TESRegionPoint
-{
-public:
-    float GetDistanceSquared(const TESRegionPoint* apOther) const;
-
-    NiPoint2 Point;   // 0x0
-};
 
 // src: PC_PDB_2019 0x140296b70
 float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
@@ -832,25 +818,8 @@ float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
     float dy = Point.y - apOther->Point.y;
     return dy * dy + dx * dx;
 }
-}   // namespace f4m_140296b70
 
 // @f4 0x140296c10
-namespace f4m_140296c10 {
-class NiPoint2
-{
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-};
-
-class TESRegionPoint
-{
-public:
-    static float XIntercept(const TESRegionPoint* apVertex1, const TESRegionPoint* apVertex2, float afTestY);
-
-    NiPoint2 Point;   // 0x0
-};
-
 // src: PC_PDB_2019 0x140296c10
 float TESRegionPoint::XIntercept(const TESRegionPoint* apVertex1, const TESRegionPoint* apVertex2, float afTestY)
 {
@@ -865,7 +834,6 @@ float TESRegionPoint::XIntercept(const TESRegionPoint* apVertex1, const TESRegio
     float dt = by - afTestY;
     return bx - dx / dy * dt;
 }
-}   // namespace f4m_140296c10
 
 // @f4 0x140296fa0
 namespace f4m_140296fa0 {

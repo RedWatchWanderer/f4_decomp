@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140129050
 namespace f4m_140129050 {
@@ -362,19 +363,10 @@ long FUN_1401293a0(RefCounted* object)
 }   // namespace f4m_1401293a0
 
 // @f4 0x140129510
-namespace f4m_140129510 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void InitItemImpl();   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x140129510
 void TESForm::InitItemImpl()
 {
 }
-}   // namespace f4m_140129510
 
 // @f4 0x140129520
 namespace f4m_140129520 {
@@ -710,22 +702,13 @@ void PlayerRegionStateSDMBase::KillSDM()
 }   // namespace f4m_1401299e0
 
 // @f4 0x140129a10
-namespace f4m_140129a10 {
 class TESFile;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual bool Load(TESFile*);   // slot 9 in the game
-};
 
 // src: PC_PDB_2019 0x140129a10
 bool TESForm::Load(TESFile*)
 {
     return true;
 }
-}   // namespace f4m_140129a10
 
 // @f4 0x140129ae0
 namespace f4m_140129ae0 {

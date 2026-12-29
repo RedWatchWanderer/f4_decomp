@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "BSNavmeshInfo.h"
 
 // @f4 0x14250e010
 namespace f4m_14250e010 {
@@ -398,45 +399,19 @@ bool FUN_14250edb0(const char* object, Counted_14250edb0** out)
 }   // namespace f4m_14250edb0
 
 // @f4 0x14250ee00
-namespace f4m_14250ee00 {
-class BSNavmesh;
-
-class BSNavmeshInfo
-{
-public:
-    bool GetNavMesh(BSNavmesh*& aReturnNavMeshPtr) const;
-
-    char pad00[0x40];
-    BSNavmesh* pNavMesh;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14250ee00
 bool BSNavmeshInfo::GetNavMesh(BSNavmesh*& aReturnNavMeshPtr) const
 {
     aReturnNavMeshPtr = pNavMesh;
     return pNavMesh != NULL;
 }
-}   // namespace f4m_14250ee00
 
 // @f4 0x14250ee20
-namespace f4m_14250ee20 {
-class BSNavmesh;
-
-class BSNavmeshInfo
-{
-public:
-    void SetNavMesh(BSNavmesh* apNavMesh);
-
-    char pad00[0x40];
-    BSNavmesh* pNavMesh;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14250ee20
 void BSNavmeshInfo::SetNavMesh(BSNavmesh* apNavMesh)
 {
     pNavMesh = apNavMesh;
 }
-}   // namespace f4m_14250ee20
 
 // @f4 0x14250ee30
 namespace f4m_14250ee30 {

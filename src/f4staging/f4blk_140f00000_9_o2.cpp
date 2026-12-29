@@ -5,23 +5,16 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "ProcessLists.h"
 
 // @f4 0x140f093c0
-namespace f4m_140f093c0 {
 extern float DAT_145ac8e84;   // fSystemTimeClock
-
-class ProcessLists
-{
-public:
-    float GetSystemTimeClock();
-};
 
 // src: PC_PDB_2019 0x140f093c0
 float ProcessLists::GetSystemTimeClock()
 {
     return DAT_145ac8e84;
 }
-}   // namespace f4m_140f093c0
 
 // @f4 0x140f094e0
 namespace f4m_140f094e0 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <windows.h>
+#include "Scaleform_Render_ContextImpl_EntryRef.h"
+#include "Scaleform_Render_ContextImpl_RenderNotify.h"
 
 // @f4 0x14213f3f0
 namespace f4m_14213f3f0 {
@@ -219,19 +221,9 @@ void RenderNotify::EntryChanges(Context&, Scaleform::Render::PagedItemBuffer<Ent
 }   // namespace f4m_14213f640
 
 // @f4 0x14213f650
-namespace f4m_14213f650 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class Entry;
-
-class RenderNotify
-{
-public:
-    virtual ~RenderNotify();
-    virtual void EntryDestroy(Entry*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14213f650
 void RenderNotify::EntryDestroy(Entry*)
 {
@@ -239,22 +231,11 @@ void RenderNotify::EntryDestroy(Entry*)
 }
 }
 }
-}   // namespace f4m_14213f650
 
 // @f4 0x14213f660
-namespace f4m_14213f660 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class Entry;
-
-class RenderNotify
-{
-public:
-    virtual ~RenderNotify();
-    virtual void EntryFlush(Entry*);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x14213f660
 void RenderNotify::EntryFlush(Entry*)
 {
@@ -262,7 +243,6 @@ void RenderNotify::EntryFlush(Entry*)
 }
 }
 }
-}   // namespace f4m_14213f660
 
 // @f4 0x14213f670
 namespace f4m_14213f670 {
@@ -780,19 +760,9 @@ ContextImpl::Entry* List2::GetLast()
 }   // namespace f4m_14213f9f0
 
 // @f4 0x14213fa00
-namespace f4m_14213fa00 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class EntryRef
-{
-public:
-    unsigned int GetIndex() const;
-
-    char pad00[0x8];
-    unsigned int Index;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14213fa00
 unsigned int EntryRef::GetIndex() const
 {
@@ -801,7 +771,6 @@ unsigned int EntryRef::GetIndex() const
 }
 }
 }
-}   // namespace f4m_14213fa00
 
 // @f4 0x14213fa10
 namespace f4m_14213fa10 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSComputeShader.h"
+#include "ImageSpaceEffectScalableAmbientObscuranceCS.h"
 
 // @f4 0x14286d3b0
 namespace f4m_14286d3b0 {
@@ -117,23 +119,14 @@ void FUN_14286d3b0(ImageEffect* effect)
 }   // namespace f4m_14286d3b0
 
 // @f4 0x14286d8a0
-namespace f4m_14286d8a0 {
 class ImageSpaceEffectScalableAmbientObscuranceCS;
-
 extern bool DAT_146723be0;   // ImageSpaceEffectScalableAmbientObscuranceCS::UseAsync
-
-class ImageSpaceEffectScalableAmbientObscuranceCS
-{
-public:
-    static void Init();
-};
 
 // src: PC_PDB_2019 0x14286d8a0
 void ImageSpaceEffectScalableAmbientObscuranceCS::Init()
 {
     DAT_146723be0 = false;
 }
-}   // namespace f4m_14286d8a0
 
 // @f4 0x14286d8b0
 namespace f4m_14286d8b0 {
@@ -185,16 +178,8 @@ void* FUN_14286d8d0(void* apArg1, int apArg2)
 }   // namespace f4m_14286d8d0
 
 // @f4 0x14286db50
-namespace f4m_14286db50 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723bf8;   // BSShadowDirectionalLight_Compute::pSDSMCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSShadowDirectionalLight_Compute {
 // src: PC_PDB_2019 0x14286db50
@@ -203,7 +188,6 @@ void ReloadShaders()
     DAT_146723bf8->FreeComputeShaders();
 }
 }
-}   // namespace f4m_14286db50
 
 // @f4 0x14286db70
 namespace f4m_14286db70 {
@@ -273,16 +257,8 @@ void FUN_14286dbd0(int mode, const Vec3_14286dbd0* a, float value, const Vec3_14
 }   // namespace f4m_14286dbd0
 
 // @f4 0x14286dea0
-namespace f4m_14286dea0 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723c28;   // BSDFTiledLighting::pDFTLCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSDFTiledLighting {
 // src: PC_PDB_2019 0x14286dea0
@@ -291,7 +267,6 @@ void ReloadShaders()
     DAT_146723c28->FreeComputeShaders();
 }
 }
-}   // namespace f4m_14286dea0
 
 // @f4 0x14286dec0
 namespace f4m_14286dec0 {

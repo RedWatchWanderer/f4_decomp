@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
+#include "BGSAcousticSpace.h"
 
 // @f4 0x14049f000
 namespace f4m_14049f000 {
@@ -322,86 +323,32 @@ unsigned int AcousticSpaceFormFactory::FUN_14049f2d0() const
 }   // namespace f4m_14049f2d0
 
 // @f4 0x14049f2e0
-namespace f4m_14049f2e0 {
-class BGSAcousticSpace
-{
-public:
-    virtual ~BGSAcousticSpace();
-    void SetIsInterior(bool abIsInterior);
-
-    char pad08[0x7a];
-    bool bIsInterior;   // 0x82
-};
-
 // src: PC_PDB_2019 0x14049f2e0
 void BGSAcousticSpace::SetIsInterior(bool abIsInterior)
 {
     bIsInterior = abIsInterior;
 }
-}   // namespace f4m_14049f2e0
 
 // @f4 0x14049f2f0
-namespace f4m_14049f2f0 {
-class BGSSoundDescriptorForm;
-
-class BGSAcousticSpace
-{
-public:
-    virtual ~BGSAcousticSpace();
-    void SetLoopingSound(BGSSoundDescriptorForm* apSound);
-
-    char pad08[0x60];
-    BGSSoundDescriptorForm* pLoopingSound;   // 0x68
-};
-
 // src: PC_PDB_2019 0x14049f2f0
 void BGSAcousticSpace::SetLoopingSound(BGSSoundDescriptorForm* apSound)
 {
     pLoopingSound = apSound;
 }
-}   // namespace f4m_14049f2f0
 
 // @f4 0x14049f300
-namespace f4m_14049f300 {
-class TESRegion;
-
-class BGSAcousticSpace
-{
-public:
-    virtual ~BGSAcousticSpace();
-    void SetRegion(TESRegion* apRegion);
-
-    char pad08[0x68];
-    TESRegion* pSoundRegion;   // 0x70
-};
-
 // src: PC_PDB_2019 0x14049f300
 void BGSAcousticSpace::SetRegion(TESRegion* apRegion)
 {
     pSoundRegion = apRegion;
 }
-}   // namespace f4m_14049f300
 
 // @f4 0x14049f310
-namespace f4m_14049f310 {
-class BGSReverbParameters;
-
-class BGSAcousticSpace
-{
-public:
-    virtual ~BGSAcousticSpace();
-    void SetReverbType(BGSReverbParameters* apType);
-
-    char pad08[0x70];
-    BGSReverbParameters* pReverbType;   // 0x78
-};
-
 // src: PC_PDB_2019 0x14049f310
 void BGSAcousticSpace::SetReverbType(BGSReverbParameters* apType)
 {
     pReverbType = apType;
 }
-}   // namespace f4m_14049f310
 
 // @f4 0x14049f320
 namespace f4m_14049f320 {

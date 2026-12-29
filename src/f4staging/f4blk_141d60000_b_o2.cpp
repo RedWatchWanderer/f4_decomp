@@ -8,6 +8,8 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include <stddef.h>
+#include "BSConnectPoint_Children.h"
+#include "BSConnectPoint_Parents.h"
 
 // @f4 0x141d6b070
 namespace f4m_141d6b070 {
@@ -715,40 +717,22 @@ void Array::FUN_141d6b8d0(uint32_t count)
 }   // namespace f4m_141d6b8d0
 
 // @f4 0x141d6b930
-namespace f4m_141d6b930 {
 namespace BSConnectPoint {
-class Children
-{
-public:
-    virtual ~Children();
-    virtual bool KeepForExport() const;   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141d6b930
 bool Children::KeepForExport() const
 {
     return true;
 }
 }
-}   // namespace f4m_141d6b930
 
 // @f4 0x141d6b940
-namespace f4m_141d6b940 {
 namespace BSConnectPoint {
-class Parents
-{
-public:
-    virtual ~Parents();
-    virtual bool KeepForExport() const;   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141d6b940
 bool Parents::KeepForExport() const
 {
     return true;
 }
 }
-}   // namespace f4m_141d6b940
 
 // @f4 0x141d6bb30
 namespace f4m_141d6bb30 {

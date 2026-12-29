@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a20000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_CodeGenerator.h"
 
 
 // @f4 0x141a23000
@@ -1298,18 +1299,8 @@ void FUN_141a23d40(Object2* apArg1)
 }   // namespace f4m_141a23d40
 
 // @f4 0x141a23d70
-namespace f4m_141a23d70 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onReturnEmpty();   // slot 69 in the game
-protected:
-    void appendReturn(unsigned int firstRegister, unsigned int numReturns);
-};
-
 // src: PC_PDB_2019 0x141a23d70
 void CodeGenerator::onReturnEmpty()
 {
@@ -1317,7 +1308,6 @@ void CodeGenerator::onReturnEmpty()
 }
 }
 }
-}   // namespace f4m_141a23d70
 
 // @f4 0x141a23d80
 namespace f4m_141a23d80 {

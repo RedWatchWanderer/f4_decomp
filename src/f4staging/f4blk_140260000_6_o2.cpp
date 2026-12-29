@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "NVFlex_DebrisRenderer.h"
 
 // @f4 0x1402660a0
 namespace f4m_1402660a0 {
@@ -294,22 +295,12 @@ __int64 FUN_140266210(__int64 a0)
 }   // namespace f4m_140266210
 
 // @f4 0x140266330
-namespace f4m_140266330 {
-class TESObjectCELL;
-
 namespace NVFlex {
-class DebrisRenderer
-{
-public:
-    void BeginUpdateDebris(TESObjectCELL*);
-};
-
 // src: PC_PDB_2019 0x140266330
 void DebrisRenderer::BeginUpdateDebris(TESObjectCELL*)
 {
 }
 }
-}   // namespace f4m_140266330
 
 // @f4 0x140266760
 namespace f4m_140266760 {
@@ -357,22 +348,12 @@ void FUN_140266760(void*, ObjectEvent* event)
 }   // namespace f4m_140266760
 
 // @f4 0x1402667d0
-namespace f4m_1402667d0 {
-class TESObjectCELL;
-
 namespace NVFlex {
-class DebrisRenderer
-{
-public:
-    void EndUpdateDebris(TESObjectCELL*);
-};
-
 // src: PC_PDB_2019 0x1402667d0
 void DebrisRenderer::EndUpdateDebris(TESObjectCELL*)
 {
 }
 }
-}   // namespace f4m_1402667d0
 
 // @f4 0x1402667e0
 namespace f4m_1402667e0 {

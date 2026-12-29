@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "ContainerItemExtra.h"
+#include "TESHealthForm.h"
 
 // @f4 0x14007e010
 namespace f4m_14007e010 {
@@ -1173,28 +1175,11 @@ void FUN_14007ec40(ObjInt* self, int value)
 }   // namespace f4m_14007ec40
 
 // @f4 0x14007ec60
-namespace f4m_14007ec60 {
-class TBO_InstanceData;
-class TESForm;
-
-class TESHealthForm
-{
-public:
-    static unsigned int GetFormHealth(const TESForm* apForm, const TBO_InstanceData* apData);
-};
-
-class ContainerItemExtra
-{
-public:
-    static bool CanFormHaveHealthData(TESForm* apForm);
-};
-
 // src: PC_PDB_2019 0x14007ec60
 bool ContainerItemExtra::CanFormHaveHealthData(TESForm* apForm)
 {
     return apForm && TESHealthForm::GetFormHealth(apForm, NULL) != 0;
 }
-}   // namespace f4m_14007ec60
 
 // @f4 0x14007ee10
 namespace f4m_14007ee10 {

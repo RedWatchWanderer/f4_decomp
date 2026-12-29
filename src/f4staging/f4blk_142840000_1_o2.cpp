@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSMaterialObject.h"
+#include "MeshOffsetsEntry.h"
 
 // @f4 0x142841060
 namespace f4m_142841060 {
@@ -110,20 +112,11 @@ void* FUN_142841170(void* self) {
 }   // namespace f4m_142841170
 
 // @f4 0x142841180
-namespace f4m_142841180 {
-struct MeshOffsetsEntry
-{
-    const void* QKey() const;
-
-    const void* pKey;   // 0x0
-};
-
 // src: PC_PDB_2019 0x142841180
 const void* MeshOffsetsEntry::QKey() const
 {
     return pKey;
 }
-}   // namespace f4m_142841180
 
 // @f4 0x142841190
 namespace f4m_142841190 {
@@ -324,21 +317,11 @@ void* FUN_142841260(void* self) {
 }   // namespace f4m_142841260
 
 // @f4 0x142841270
-namespace f4m_142841270 {
-struct MeshOffsetsEntry
-{
-    unsigned short QValue() const;
-
-    char pad00[0x8];
-    unsigned short usValue;   // 0x8
-};
-
 // src: PC_PDB_2019 0x142841270
 unsigned short MeshOffsetsEntry::QValue() const
 {
     return usValue;
 }
-}   // namespace f4m_142841270
 
 // @f4 0x142841280
 namespace f4m_142841280 {
@@ -610,19 +593,10 @@ BSMaterialObject::~BSMaterialObject() throw()
 }   // namespace f4m_142841930
 
 // @f4 0x1428419b0
-namespace f4m_1428419b0 {
-class BSMaterialObject
-{
-public:
-    virtual ~BSMaterialObject();
-    virtual void EnsureLoaded();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1428419b0
 void BSMaterialObject::EnsureLoaded()
 {
 }
-}   // namespace f4m_1428419b0
 
 // @f4 0x1428419c0
 namespace f4m_1428419c0 {

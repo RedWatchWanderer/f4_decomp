@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSPathingActorAttributes.h"
+#include "BSPathingRequest.h"
+#include "bhkCharacterControllerCinfo.h"
 
 // @f4 0x140df2020
 namespace f4m_140df2020 {
@@ -919,49 +922,18 @@ void Actor::ServePrisonTime()
 }   // namespace f4m_140df2a70
 
 // @f4 0x140df2a80
-namespace f4m_140df2a80 {
-class bhkCharacterControllerCinfo
-{
-public:
-    virtual ~bhkCharacterControllerCinfo();
-    void SetAcrobatics(float afValue);
-
-    char pad08[0x18];
-    float fAcrobatics;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140df2a80
 void bhkCharacterControllerCinfo::SetAcrobatics(float afValue)
 {
     fAcrobatics = afValue;
 }
-}   // namespace f4m_140df2a80
 
 // @f4 0x140df2a90
-namespace f4m_140df2a90 {
-class BSPathingActorAttributes
-{
-public:
-    char pad00[0x8];
-    float fFloatHeight;   // 0x8
-};
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    void SetActorFloatHeight(float afFloatHeight);
-
-    char pad08[0xb8];
-    BSPathingActorAttributes ActorAttributes;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x140df2a90
 void BSPathingRequest::SetActorFloatHeight(float afFloatHeight)
 {
     ActorAttributes.fFloatHeight = afFloatHeight;
 }
-}   // namespace f4m_140df2a90
 
 // @f4 0x140df2aa0
 namespace f4m_140df2aa0 {
@@ -976,30 +948,11 @@ void SetDwordBitAt2D0Mask40000000(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df2aa0
 
 // @f4 0x140df2ac0
-namespace f4m_140df2ac0 {
-class BSPathingActorAttributes
-{
-public:
-    char pad00[0x4];
-    float fHeight;   // 0x4
-};
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    void SetActorHeight(float aHeight);
-
-    char pad08[0xb8];
-    BSPathingActorAttributes ActorAttributes;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x140df2ac0
 void BSPathingRequest::SetActorHeight(float aHeight)
 {
     ActorAttributes.fHeight = aHeight;
 }
-}   // namespace f4m_140df2ac0
 
 // @f4 0x140df2ad0
 namespace f4m_140df2ad0 {

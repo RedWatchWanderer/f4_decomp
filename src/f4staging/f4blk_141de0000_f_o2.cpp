@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <intrin.h>
 #include <windows.h>
+#include "hkSkinnedMeshShape.h"
+#include "hkVariableTweakingHelper.h"
 
 // @f4 0x141def000
 namespace f4m_141def000 {
@@ -627,23 +629,13 @@ int BGSActionData::FUN_141def6d0() {
 }   // namespace f4m_141def6d0
 
 // @f4 0x141def6e0
-namespace f4m_141def6e0 {
-class hkClass;
-
 extern const hkClass DAT_14656d250;   // hkVariableTweakingHelperClass
-
-class hkVariableTweakingHelper
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141def6e0
 const hkClass& hkVariableTweakingHelper::staticClass()
 {
     return DAT_14656d250;
 }
-}   // namespace f4m_141def6e0
 
 // @f4 0x141def6f0
 namespace f4m_141def6f0 {
@@ -1451,23 +1443,13 @@ void * hkMeshTexture::RawBufferDescriptor::operator new(unsigned __int64, void *
 }   // namespace f4m_141defd30
 
 // @f4 0x141defd40
-namespace f4m_141defd40 {
-class hkClass;
-
 extern const hkClass DAT_14656d530;   // hkSkinnedMeshShapeClass
-
-class hkSkinnedMeshShape
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141defd40
 const hkClass& hkSkinnedMeshShape::staticClass()
 {
     return DAT_14656d530;
 }
-}   // namespace f4m_141defd40
 
 // @f4 0x141defd50
 namespace f4m_141defd50 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <math.h>
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a13b0
 namespace f4m_1421a13b0 {
@@ -220,7 +221,6 @@ double FUN_1421a1ea0(double year)
 }   // namespace f4m_1421a1ea0
 
 // @f4 0x1421a1f50
-namespace f4m_1421a1f50 {
 extern double DAT_142ec3ad8;   // 86400000.0
 
 namespace Scaleform {
@@ -228,12 +228,6 @@ namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    static double TimeWithinDay(double time);
-};
-
 // src: PC_PDB_2019 0x1421a1f50
 double Date::TimeWithinDay(double time)
 {
@@ -247,4 +241,4 @@ double Date::TimeWithinDay(double time)
 }
 }
 }
-}   // namespace f4m_1421a1f50
+

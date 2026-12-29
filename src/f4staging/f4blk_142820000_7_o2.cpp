@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "BSLightingShaderMaterial.h"
+#include "BSLightingShaderMaterialBase.h"
+#include "BSLightingShaderMaterialEnvmap.h"
+#include "BSShaderData.h"
 
 // @f4 0x142827270
 namespace f4m_142827270 {
@@ -18,25 +22,11 @@ void* FUN_142827270(void* unused1, void* b, void* a)
 }   // namespace f4m_142827270
 
 // @f4 0x1428272a0
-namespace f4m_1428272a0 {
-class BSTextureSet;
-
-class BSLightingShaderMaterialBase
-{
-public:
-    virtual ~BSLightingShaderMaterialBase();
-protected:
-    void LoadBaseTextures(const BSTextureSet* apTextureSet);
-private:
-    virtual void OnLoadTextureSet(const BSTextureSet* apTextureSet);   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x1428272a0
 void BSLightingShaderMaterialBase::OnLoadTextureSet(const BSTextureSet* apTextureSet)
 {
     LoadBaseTextures(apTextureSet);
 }
-}   // namespace f4m_1428272a0
 
 // @f4 0x1428272b0
 namespace f4m_1428272b0 {
@@ -50,22 +40,10 @@ void FUN_1428272b0(void)
 }   // namespace f4m_1428272b0
 
 // @f4 0x1428272c0
-namespace f4m_1428272c0 {
-class BSShaderData;
-
-class BSLightingShaderMaterialBase
-{
-public:
-    virtual ~BSLightingShaderMaterialBase();
-private:
-    virtual void DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x1428272c0
 void BSLightingShaderMaterialBase::DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData)
 {
 }
-}   // namespace f4m_1428272c0
 
 // @f4 0x1428272d0
 namespace f4m_1428272d0 {
@@ -79,20 +57,11 @@ void FUN_1428272d0(void)
 }   // namespace f4m_1428272d0
 
 // @f4 0x142827390
-namespace f4m_142827390 {
-class BSLightingShaderMaterial
-{
-public:
-    virtual ~BSLightingShaderMaterial();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142827390
 unsigned int BSLightingShaderMaterial::GetFeature() const
 {
     return 0;
 }
-}   // namespace f4m_142827390
 
 // @f4 0x1428273a0
 namespace f4m_1428273a0 {
@@ -764,20 +733,11 @@ uint32_t GetTextures(BSLightingShaderMaterialEnvmap* material, NiSourceTexture**
 }   // namespace f4m_142827770
 
 // @f4 0x142827800
-namespace f4m_142827800 {
-class BSLightingShaderMaterialEnvmap
-{
-public:
-    virtual ~BSLightingShaderMaterialEnvmap();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142827800
 unsigned int BSLightingShaderMaterialEnvmap::GetFeature() const
 {
     return 1;
 }
-}   // namespace f4m_142827800
 
 // @f4 0x142827810
 namespace f4m_142827810 {
@@ -1092,26 +1052,6 @@ void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(const BSTextureSet* apText
 }   // namespace f4m_142827a70
 
 // @f4 0x142827b40
-namespace f4m_142827b40 {
-class BSShaderData
-{
-public:
-    char pad00[0x54];
-    bool bWetnessControl_ScreenSpaceReflections;   // 0x54
-};
-
-class BSLightingShaderMaterialEnvmap
-{
-public:
-    virtual ~BSLightingShaderMaterialEnvmap();
-private:
-    virtual void DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData);   // slot 17 in the game
-
-public:
-    char pad08[0xcd];
-    bool bWetnessControl_UseScreenSpaceReflections;   // 0xD5
-};
-
 // src: PC_PDB_2019 0x142827b40
 void BSLightingShaderMaterialEnvmap::DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData)
 {
@@ -1119,7 +1059,6 @@ void BSLightingShaderMaterialEnvmap::DoReceiveValuesFromRootMaterial(const BSSha
         bWetnessControl_UseScreenSpaceReflections = arRootData.bWetnessControl_ScreenSpaceReflections;
     }
 }
-}   // namespace f4m_142827b40
 
 // @f4 0x142827b60
 namespace f4m_142827b60 {

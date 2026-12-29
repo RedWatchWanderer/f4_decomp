@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkbLuaBase.h"
 
 // @f4 0x1419fb000
 namespace f4m_1419fb000 {
@@ -1038,17 +1039,6 @@ void hkbLuaBase::getBoneModelSpaceInternal(int bone, hkaSkeleton const* skeleton
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1419fbdc0
-namespace f4m_1419fbdc0 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static bool bool_check(hkbInternal::lua_State* L, int i);
-};
-
 namespace hkbInternal {
 int lua_toboolean(lua_State* s, int index);
 }
@@ -1058,20 +1048,8 @@ bool hkbLuaBase::bool_check(hkbInternal::lua_State* L, int i)
 {
     return (hkbInternal::lua_toboolean(L, i) != 0);
 }
-}   // namespace f4m_1419fbdc0
 
 // @f4 0x1419fbde0
-namespace f4m_1419fbde0 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static void bool_push(hkbInternal::lua_State* L, bool b);
-};
-
 namespace hkbInternal {
 void lua_pushboolean(lua_State* s, int b);
 }
@@ -1081,7 +1059,6 @@ void hkbLuaBase::bool_push(hkbInternal::lua_State* L, bool b)
 {
     hkbInternal::lua_pushboolean(L, b);
 }
-}   // namespace f4m_1419fbde0
 
 // @f4 0x1419fbdf0
 namespace f4m_1419fbdf0 {
@@ -1098,17 +1075,6 @@ uint64_t FUN_1419fbdf0(uint64_t argument1,uint64_t argument2,uint32_t argument3)
 }   // namespace f4m_1419fbdf0
 
 // @f4 0x1419fbe20
-namespace f4m_1419fbe20 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static void hkBool_push(hkbInternal::lua_State* L, int b);
-};
-
 namespace hkbInternal {
 void lua_pushboolean(lua_State* s, int b);
 }
@@ -1118,20 +1084,8 @@ void hkbLuaBase::hkBool_push(hkbInternal::lua_State* L, int b)
 {
     hkbInternal::lua_pushboolean(L, b != 0);
 }
-}   // namespace f4m_1419fbe20
 
 // @f4 0x1419fbe40
-namespace f4m_1419fbe40 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static unsigned int hkBool32_check(hkbInternal::lua_State* L, int i);
-};
-
 namespace hkbInternal {
 int lua_toboolean(lua_State* s, int index);
 }
@@ -1141,7 +1095,6 @@ unsigned int hkbLuaBase::hkBool32_check(hkbInternal::lua_State* L, int i)
 {
     return hkbInternal::lua_toboolean(L, i) != 0;
 }
-}   // namespace f4m_1419fbe40
 
 // @f4 0x1419fbe60
 namespace f4m_1419fbe60 {
@@ -1183,17 +1136,6 @@ void hkbLuaBase::hkBool_open(hkbInternal::lua_State* L)
 }   // namespace f4m_1419fbe80
 
 // @f4 0x1419fbe90
-namespace f4m_1419fbe90 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static float hkReal_check(hkbInternal::lua_State* L, int i);
-};
-
 namespace hkbInternal {
 float luaL_checknumber(lua_State* s, int narg);
 }
@@ -1203,20 +1145,8 @@ float hkbLuaBase::hkReal_check(hkbInternal::lua_State* L, int i)
 {
     return hkbInternal::luaL_checknumber(L, i);
 }
-}   // namespace f4m_1419fbe90
 
 // @f4 0x1419fbea0
-namespace f4m_1419fbea0 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static void hkReal_push(hkbInternal::lua_State* L, float f);
-};
-
 namespace hkbInternal {
 void lua_pushnumber(lua_State* s, float n);
 }
@@ -1226,20 +1156,8 @@ void hkbLuaBase::hkReal_push(hkbInternal::lua_State* L, float f)
 {
     hkbInternal::lua_pushnumber(L, f);
 }
-}   // namespace f4m_1419fbea0
 
 // @f4 0x1419fbeb0
-namespace f4m_1419fbeb0 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static bool hkReal_isType(hkbInternal::lua_State* L, int i);
-};
-
 namespace hkbInternal {
 int lua_isnumber(lua_State* s, int index);
 }
@@ -1249,20 +1167,8 @@ bool hkbLuaBase::hkReal_isType(hkbInternal::lua_State* L, int i)
 {
     return (hkbInternal::lua_isnumber(L, i) != 0);
 }
-}   // namespace f4m_1419fbeb0
 
 // @f4 0x1419fbef0
-namespace f4m_1419fbef0 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static void int_push(hkbInternal::lua_State* L, int i);
-};
-
 namespace hkbInternal {
 void lua_pushinteger(lua_State* s, int n);
 }
@@ -1272,20 +1178,8 @@ void hkbLuaBase::int_push(hkbInternal::lua_State* L, int i)
 {
     hkbInternal::lua_pushinteger(L, i);
 }
-}   // namespace f4m_1419fbef0
 
 // @f4 0x1419fbf00
-namespace f4m_1419fbf00 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-private:
-    static bool int_isType(hkbInternal::lua_State* L, int i);
-};
-
 namespace hkbInternal {
 int lua_isnumber(lua_State* s, int index);
 }
@@ -1295,7 +1189,6 @@ bool hkbLuaBase::int_isType(hkbInternal::lua_State* L, int i)
 {
     return (hkbInternal::lua_isnumber(L, i) != 0);
 }
-}   // namespace f4m_1419fbf00
 
 // @f4 0x1419fbf30
 namespace f4m_1419fbf30 {

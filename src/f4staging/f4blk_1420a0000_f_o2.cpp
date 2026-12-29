@@ -3,6 +3,13 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <type_traits>
+#include "Scaleform_GFx_AS3_Abc_TraitInfo.h"
+#include "Scaleform_GFx_AS3_Abc_ValueDetail.h"
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_GFx_CharPosInfo.h"
+#include "Scaleform_GFx_CharPosInfoFlags.h"
+#include "Scaleform_GFx_SpriteDef.h"
 
 // @f4 0x1420af0d0
 namespace f4m_1420af0d0 {
@@ -278,18 +285,9 @@ int Scaleform::GFx::MouseState::GetWheelDelta() const
 }   // namespace f4m_1420af2f0
 
 // @f4 0x1420af300
-namespace f4m_1420af300 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    bool GetWith() const;
-
-    unsigned long Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420af300
 bool Value::GetWith() const
 {
@@ -298,7 +296,6 @@ bool Value::GetWith() const
 }
 }
 }
-}   // namespace f4m_1420af300
 
 // @f4 0x1420af310
 namespace f4m_1420af310 {
@@ -988,23 +985,8 @@ bool DisplayObjectBase::HasAvmObject() const
 }   // namespace f4m_1420afa50
 
 // @f4 0x1420afa60
-namespace f4m_1420afa60 {
 namespace Scaleform {
 namespace GFx {
-struct CharPosInfoFlags
-{
-    unsigned short Flags;   // 0x0
-};
-
-class CharPosInfo
-{
-public:
-    bool HasBlendMode() const;
-
-    char pad00[0x62];
-    CharPosInfoFlags Flags;   // 0x62
-};
-
 // src: PC_PDB_2019 0x1420afa60
 bool CharPosInfo::HasBlendMode() const
 {
@@ -1012,7 +994,6 @@ bool CharPosInfo::HasBlendMode() const
 }
 }
 }
-}   // namespace f4m_1420afa60
 
 // @f4 0x1420afa70
 namespace f4m_1420afa70 {
@@ -1041,20 +1022,9 @@ namespace Scaleform
 }   // namespace f4m_1420afa70
 
 // @f4 0x1420afa80
-namespace f4m_1420afa80 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmDisplayObj
-{
-public:
-    virtual ~AvmDisplayObj();
-    bool HasClassName() const;
-
-    char pad08[0x18];
-    const char* pClassName;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1420afa80
 bool AvmDisplayObj::HasClassName() const
 {
@@ -1063,26 +1033,10 @@ bool AvmDisplayObj::HasClassName() const
 }
 }
 }
-}   // namespace f4m_1420afa80
 
 // @f4 0x1420afa90
-namespace f4m_1420afa90 {
 namespace Scaleform {
 namespace GFx {
-struct CharPosInfoFlags
-{
-    unsigned short Flags;   // 0x0
-};
-
-class CharPosInfo
-{
-public:
-    bool HasClassName() const;
-
-    char pad00[0x62];
-    CharPosInfoFlags Flags;   // 0x62
-};
-
 // src: PC_PDB_2019 0x1420afa90
 bool CharPosInfo::HasClassName() const
 {
@@ -1090,19 +1044,10 @@ bool CharPosInfo::HasClassName() const
 }
 }
 }
-}   // namespace f4m_1420afa90
 
 // @f4 0x1420afaa0
-namespace f4m_1420afaa0 {
 namespace Scaleform {
 namespace GFx {
-struct CharPosInfoFlags
-{
-    bool HasClassName() const;
-
-    unsigned short Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420afaa0
 bool CharPosInfoFlags::HasClassName() const
 {
@@ -1110,7 +1055,6 @@ bool CharPosInfoFlags::HasClassName() const
 }
 }
 }
-}   // namespace f4m_1420afaa0
 
 // @f4 0x1420afab0
 namespace f4m_1420afab0 {
@@ -1165,16 +1109,8 @@ namespace Scaleform
 }   // namespace f4m_1420afac0
 
 // @f4 0x1420afad0
-namespace f4m_1420afad0 {
 namespace Scaleform {
 namespace GFx {
-struct CharPosInfoFlags
-{
-    bool HasCxform() const;
-
-    unsigned short Flags;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1420afad0
 bool CharPosInfoFlags::HasCxform() const
 {
@@ -1182,30 +1118,12 @@ bool CharPosInfoFlags::HasCxform() const
 }
 }
 }
-}   // namespace f4m_1420afad0
 
 // @f4 0x1420afae0
-namespace f4m_1420afae0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Abc {
-class ValueDetail
-{
-public:
-    char pad00[0x4];
-    long ValueIndex;   // 0x4
-};
-
-class TraitInfo
-{
-public:
-    bool HasDefaultValue() const;
-
-    char pad00[0x10];
-    ValueDetail default_value;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1420afae0
 bool TraitInfo::HasDefaultValue() const
 {
@@ -1215,7 +1133,6 @@ bool TraitInfo::HasDefaultValue() const
 }
 }
 }
-}   // namespace f4m_1420afae0
 
 // @f4 0x1420afaf0
 namespace f4m_1420afaf0 {
@@ -1394,23 +1311,9 @@ AvmDisplayObj displayObject;
 }   // namespace f4m_1420afb60
 
 // @f4 0x1420afb70
-namespace f4m_1420afb70 {
-namespace Scaleform {
-namespace GFx {
-class EventId;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmDisplayObj
-{
-public:
-    virtual ~AvmDisplayObj();
-    virtual bool HasEventHandler(const Scaleform::GFx::EventId&) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1420afb70
 bool AvmDisplayObj::HasEventHandler(const Scaleform::GFx::EventId&) const
 {
@@ -1419,7 +1322,6 @@ bool AvmDisplayObj::HasEventHandler(const Scaleform::GFx::EventId&) const
 }
 }
 }
-}   // namespace f4m_1420afb70
 
 // @f4 0x1420afb80
 namespace f4m_1420afb80 {
@@ -1806,19 +1708,8 @@ namespace Scaleform
 }   // namespace f4m_1420afc60
 
 // @f4 0x1420afc70
-namespace f4m_1420afc70 {
 namespace Scaleform {
 namespace GFx {
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    bool HasFrame_up() const;
-
-    char pad08[0x50];
-    unsigned char Flags;   // 0x58
-};
-
 // src: PC_PDB_2019 0x1420afc70
 bool SpriteDef::HasFrame_up() const
 {
@@ -1826,7 +1717,6 @@ bool SpriteDef::HasFrame_up() const
 }
 }
 }
-}   // namespace f4m_1420afc70
 
 // @f4 0x1420afc80
 namespace f4m_1420afc80 {

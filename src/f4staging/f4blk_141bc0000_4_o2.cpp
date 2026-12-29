@@ -6,6 +6,10 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSDynamicTriShape.h"
+#include "NiExtraData.h"
+#include "NiFrustumPlanes.h"
+#include "NiIntegersExtraData.h"
 
 // @f4 0x141bc4050
 namespace f4m_141bc4050 {
@@ -35,20 +39,11 @@ void* FUN_141bc4060(Obj* self) { return self->m_value; }
 }   // namespace f4m_141bc4060
 
 // @f4 0x141bc4070
-namespace f4m_141bc4070 {
-class BSDynamicTriShape
-{
-public:
-    virtual ~BSDynamicTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x141bc4070
 BSDynamicTriShape* BSDynamicTriShape::IsDynamicTriShape()
 {
     return this;
 }
-}   // namespace f4m_141bc4070
 
 // @f4 0x141bc4080
 namespace f4m_141bc4080 {
@@ -225,52 +220,18 @@ void LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream)
 }   // namespace f4m_141bc4530
 
 // @f4 0x141bc45d0
-namespace f4m_141bc45d0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiIntegersExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bc45d0
 void NiIntegersExtraData::LinkObject(NiStream& kStream)
 {
     NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bc45d0
 
 // @f4 0x141bc45e0
-namespace f4m_141bc45e0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiIntegersExtraData : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bc45e0
 bool NiIntegersExtraData::RegisterStreamables(NiStream& kStream)
 {
     return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bc45e0
 
 // @f4 0x141bc45f0
 namespace f4m_141bc45f0 {
@@ -1107,22 +1068,11 @@ NiCullingProcess* NiCullingProcess::FUN_141bc4e60(uint32_t flags)
 }   // namespace f4m_141bc4e60
 
 // @f4 0x141bc4eb0
-namespace f4m_141bc4eb0 {
-class NiFrustumPlanes
-{
-public:
-    void DisablePlane(unsigned int ePlane);
-
-    char pad00[0x60];
-    unsigned int m_uiActivePlanes;   // 0x60
-};
-
 // src: PC_PDB_2019 0x141bc4eb0
 void NiFrustumPlanes::DisablePlane(unsigned int ePlane)
 {
     m_uiActivePlanes &= ~(1 << ePlane);
 }
-}   // namespace f4m_141bc4eb0
 
 // @f4 0x141bc4ed0
 namespace f4m_141bc4ed0 {

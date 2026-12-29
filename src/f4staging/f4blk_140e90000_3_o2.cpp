@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "MountInteraction.h"
 
 // @f4 0x140e93100
 namespace f4m_140e93100 {
@@ -419,20 +420,11 @@ RefrInteraction::INTERACT_METHOD MountInteraction::QInteractMethod() const
 }   // namespace f4m_140e93a10
 
 // @f4 0x140e93a20
-namespace f4m_140e93a20 {
-class MountInteraction
-{
-public:
-    virtual ~MountInteraction();
-    virtual bool CanInteractionTeleport() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140e93a20
 bool MountInteraction::CanInteractionTeleport() const
 {
     return true;
 }
-}   // namespace f4m_140e93a20
 
 // @f4 0x140e93a30
 namespace f4m_140e93a30 {
@@ -711,23 +703,11 @@ bool FUN_140e93a50(MountInteraction* interaction, void* unused)
 }   // namespace f4m_140e93a50
 
 // @f4 0x140e93e90
-namespace f4m_140e93e90 {
-class MountInteraction
-{
-public:
-    virtual ~MountInteraction();
-protected:
-    virtual void EndInteractionFinalizeImpl();   // slot 15 in the game
-private:
-    void EndMountState();
-};
-
 // src: PC_PDB_2019 0x140e93e90
 void MountInteraction::EndInteractionFinalizeImpl()
 {
     EndMountState();
 }
-}   // namespace f4m_140e93e90
 
 // @f4 0x140e93ea0
 namespace f4m_140e93ea0 {

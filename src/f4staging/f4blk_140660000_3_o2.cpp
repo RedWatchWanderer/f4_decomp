@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <emmintrin.h>
+#include "CombatState.h"
 
 // @f4 0x140663060
 namespace f4m_140663060 {
@@ -960,22 +961,11 @@ const ActorValueInfo& ActorValue::QRIGHT_ATTACK_CONDITION()
 }   // namespace f4m_140663840
 
 // @f4 0x1406638b0
-namespace f4m_1406638b0 {
-class CombatState
-{
-public:
-    bool QTargetLost() const;
-
-    char pad00[0x21];
-    bool bTargetLost;   // 0x21
-};
-
 // src: PC_PDB_2019 0x1406638b0
 bool CombatState::QTargetLost() const
 {
     return bTargetLost;
 }
-}   // namespace f4m_1406638b0
 
 // @f4 0x1406638d0
 namespace f4m_1406638d0 {

@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "hkClass.h"
+#include "hkClassEnum.h"
+#include "hkMemoryStreamReader.h"
 
 // @f4 0x141935140
 namespace f4m_141935140 {
@@ -619,23 +622,13 @@ void FUN_141935770()
 }   // namespace f4m_141935770
 
 // @f4 0x141935780
-namespace f4m_141935780 {
-class hkClass;
-
 extern const hkClass DAT_145b07d20;   // hkClassEnumClass
-
-class hkClassEnum
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141935780
 const hkClass& hkClassEnum::staticClass()
 {
     return DAT_145b07d20;
 }
-}   // namespace f4m_141935780
 
 // @f4 0x141935790
 namespace f4m_141935790 {
@@ -675,23 +668,14 @@ void FUN_1419357b0()
 }   // namespace f4m_1419357b0
 
 // @f4 0x1419357c0
-namespace f4m_1419357c0 {
 class hkClass;
-
 extern const hkClass DAT_145b07d70;   // hkClassClass
-
-class hkClass
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419357c0
 const hkClass& hkClass::staticClass()
 {
     return DAT_145b07d70;
 }
-}   // namespace f4m_1419357c0
 
 // @f4 0x1419357d0
 namespace f4m_1419357d0 {
@@ -815,19 +799,6 @@ Object2* FUN_141935990(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_141935990
 
 // @f4 0x1419359b0
-namespace f4m_1419359b0 {
-class hkMemoryStreamReader
-{
-public:
-    virtual ~hkMemoryStreamReader();
-    virtual int peek(void* buf, int nbytes);   // slot 7 in the game
-
-    char pad08[0x8];
-    char* m_buf;   // 0x10
-    int m_bufCurrent;   // 0x18
-    int m_bufSize;   // 0x1C
-};
-
 namespace hkMemUtil {
 void memCpy(void* dst, const void* src, int nbytes);
 }
@@ -843,7 +814,6 @@ int hkMemoryStreamReader::peek(void* buf, int nbytes)
     hkMemUtil::memCpy(buf, m_buf + position, count);
     return count;
 }
-}   // namespace f4m_1419359b0
 
 // @f4 0x1419359f0
 namespace f4m_1419359f0 {

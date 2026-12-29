@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSProcessParams.h"
 
 // @f4 0x1406f2030
 namespace f4m_1406f2030 {
@@ -93,22 +94,11 @@ uint8_t FUN_1406f2090(const Outer1406f2090* self)
 }   // namespace f4m_1406f2090
 
 // @f4 0x1406f20a0
-namespace f4m_1406f20a0 {
-class BGSProcessParams
-{
-public:
-    bool QLoadIntoFurniture() const;
-
-    char pad00[0x34];
-    bool bLoadIntoFurniture;   // 0x34
-};
-
 // src: PC_PDB_2019 0x1406f20a0
 bool BGSProcessParams::QLoadIntoFurniture() const
 {
     return bLoadIntoFurniture;
 }
-}   // namespace f4m_1406f20a0
 
 // @f4 0x1406f20b0
 namespace f4m_1406f20b0 {
@@ -211,22 +201,11 @@ char *FUN_1406f2100(PointerAtStart *object) {
 }   // namespace f4m_1406f2100
 
 // @f4 0x1406f2110
-namespace f4m_1406f2110 {
-class BGSProcessParams
-{
-public:
-    void SetProcedureControlsSpeedAtPathEnd();
-
-    char pad00[0x33];
-    bool bProcedureControlsSpeedAtPathEnd;   // 0x33
-};
-
 // src: PC_PDB_2019 0x1406f2110
 void BGSProcessParams::SetProcedureControlsSpeedAtPathEnd()
 {
     bProcedureControlsSpeedAtPathEnd = true;
 }
-}   // namespace f4m_1406f2110
 
 // @f4 0x1406f2120
 namespace f4m_1406f2120 {

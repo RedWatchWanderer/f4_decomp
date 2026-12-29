@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSResource_StreamBase.h"
+#include "BSSystemDir.h"
 
 // @f4 0x14012b0f0
 namespace f4m_14012b0f0 {
@@ -35,23 +37,14 @@ bool TESQuest::QRunning() const
 }   // namespace f4m_14012b0f0
 
 // @f4 0x14012b120
-namespace f4m_14012b120 {
 class BSSystemDir;
-
 extern const char DAT_142e0f798;   // BSSystemDir::cSep
-
-class BSSystemDir
-{
-public:
-    static char QSeparator();
-};
 
 // src: PC_PDB_2019 0x14012b120
 char BSSystemDir::QSeparator()
 {
     return DAT_142e0f798;
 }
-}   // namespace f4m_14012b120
 
 // @f4 0x14012b130
 namespace f4m_14012b130 {
@@ -108,24 +101,13 @@ void* FUN_14012b170()
 }   // namespace f4m_14012b170
 
 // @f4 0x14012b180
-namespace f4m_14012b180 {
 namespace BSResource {
-class StreamBase
-{
-public:
-    virtual ~StreamBase();
-    unsigned int QTotalSize() const;
-
-    unsigned int uiTotalSize;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14012b180
 unsigned int StreamBase::QTotalSize() const
 {
     return uiTotalSize;
 }
 }
-}   // namespace f4m_14012b180
 
 // @f4 0x14012b190
 namespace f4m_14012b190 {
@@ -341,25 +323,13 @@ uint32_t Flags::FUN_14012b2b0() const
 }   // namespace f4m_14012b2b0
 
 // @f4 0x14012b2c0
-namespace f4m_14012b2c0 {
 namespace BSResource {
-class StreamBase
-{
-public:
-    virtual ~StreamBase();
-    unsigned int QWritable() const;
-
-    char pad08[0x4];
-    unsigned int uiFlags;   // 0xC
-};
-
 // src: PC_PDB_2019 0x14012b2c0
 unsigned int StreamBase::QWritable() const
 {
     return uiFlags & 0x1u;
 }
 }
-}   // namespace f4m_14012b2c0
 
 // @f4 0x14012b2d0
 namespace f4m_14012b2d0 {

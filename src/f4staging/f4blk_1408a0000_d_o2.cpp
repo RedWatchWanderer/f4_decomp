@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "CombatPathingRequest.h"
+#include "CombatPathingRequestCovered.h"
 
 // @f4 0x1408ad0f0
 namespace f4m_1408ad0f0 {
@@ -343,52 +345,18 @@ bool PackageOwner::FUN_1408ada60(PackageData* data) {
 }   // namespace f4m_1408ada60
 
 // @f4 0x1408adaf0
-namespace f4m_1408adaf0 {
-class CombatNavmeshSearch;
-
-class CombatPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-    virtual void FinishedSearch(CombatNavmeshSearch* apSearch);   // slot 12 in the game
-};
-
-class CombatPathingRequestCovered : public CombatPathingRequest
-{
-public:
-    virtual void FinishedSearch(CombatNavmeshSearch* apSearch);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1408adaf0
 void CombatPathingRequestCovered::FinishedSearch(CombatNavmeshSearch* apSearch)
 {
     CombatPathingRequest::FinishedSearch(apSearch);
 }
-}   // namespace f4m_1408adaf0
 
 // @f4 0x1408adb00
-namespace f4m_1408adb00 {
-class CombatPathBuilder;
-
-class CombatPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-    virtual void FinishedBuilding(CombatPathBuilder* apPathBuilder);   // slot 13 in the game
-};
-
-class CombatPathingRequestCovered : public CombatPathingRequest
-{
-public:
-    virtual void FinishedBuilding(CombatPathBuilder* apPathBuilder);   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1408adb00
 void CombatPathingRequestCovered::FinishedBuilding(CombatPathBuilder* apPathBuilder)
 {
     CombatPathingRequest::FinishedBuilding(apPathBuilder);
 }
-}   // namespace f4m_1408adb00
 
 // @f4 0x1408adb10
 namespace f4m_1408adb10 {

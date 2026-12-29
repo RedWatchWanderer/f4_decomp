@@ -4,6 +4,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSLightingShaderMaterialLODLandscape.h"
+#include "BSLightingShaderMaterialLandscape.h"
+#include "BSLightingShaderMaterialSnow.h"
 
 // @f4 0x14282a020
 namespace f4m_14282a020 {
@@ -332,20 +335,11 @@ uint32_t BSLightingShaderMaterialLandscape::FUN_14282a320(NiTexture** textures) 
 }   // namespace f4m_14282a320
 
 // @f4 0x14282a420
-namespace f4m_14282a420 {
-class BSLightingShaderMaterialLandscape
-{
-public:
-    virtual ~BSLightingShaderMaterialLandscape();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14282a420
 unsigned int BSLightingShaderMaterialLandscape::GetFeature() const
 {
     return 19;
 }
-}   // namespace f4m_14282a420
 
 // @f4 0x14282a430
 namespace f4m_14282a430 {
@@ -937,20 +931,11 @@ uint32_t GetTextures(BSLightingShaderMaterialLODLandscape* material, NiSourceTex
 }   // namespace f4m_14282a840
 
 // @f4 0x14282a8e0
-namespace f4m_14282a8e0 {
-class BSLightingShaderMaterialLODLandscape
-{
-public:
-    virtual ~BSLightingShaderMaterialLODLandscape();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14282a8e0
 unsigned int BSLightingShaderMaterialLODLandscape::GetFeature() const
 {
     return 18;
 }
-}   // namespace f4m_14282a8e0
 
 // @f4 0x14282a8f0
 namespace f4m_14282a8f0 {
@@ -1089,20 +1074,11 @@ uint32_t FUN_14282aa50(Object_14282aa50* object)
 }   // namespace f4m_14282aa50
 
 // @f4 0x14282aa90
-namespace f4m_14282aa90 {
-class BSLightingShaderMaterialSnow
-{
-public:
-    virtual ~BSLightingShaderMaterialSnow();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14282aa90
 unsigned int BSLightingShaderMaterialSnow::GetFeature() const
 {
     return 14;
 }
-}   // namespace f4m_14282aa90
 
 // @f4 0x14282aaa0
 namespace f4m_14282aaa0 {

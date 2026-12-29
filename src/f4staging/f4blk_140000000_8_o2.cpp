@@ -4,6 +4,8 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1400080c0
 namespace f4m_1400080c0 {
@@ -474,24 +476,11 @@ float BGSAIWorldLocationPointRadius::GetRadius() const
 }   // namespace f4m_140008860
 
 // @f4 0x140008870
-namespace f4m_140008870 {
-class TESForm;
-
-class BGSWorldLocation
-{
-public:
-    TESForm* GetSpace() const;
-
-    char pad00[0x10];
-    TESForm* pSpace;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140008870
 TESForm* BGSWorldLocation::GetSpace() const
 {
     return pSpace;
 }
-}   // namespace f4m_140008870
 
 // @f4 0x140008880
 namespace f4m_140008880 {
@@ -513,20 +502,11 @@ void* FUN_140008880(AIWorldLocation* self)
 }   // namespace f4m_140008880
 
 // @f4 0x1400088a0
-namespace f4m_1400088a0 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-    void LoadData(float* apData, unsigned int auiSize);
-};
-
 // src: PC_PDB_2019 0x1400088a0
 void BGSLoadGameBuffer::LoadData(float* apData, unsigned int auiSize)
 {
     LoadDataEndian(apData, auiSize, 4);
 }
-}   // namespace f4m_1400088a0
 
 // @f4 0x1400088b0
 namespace f4m_1400088b0 {

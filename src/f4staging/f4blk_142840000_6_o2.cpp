@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
+#include "BSPackedCombinedGeomDataExtra.h"
+#include "BSPackedCombinedSharedGeomDataExtra.h"
+#include "NiExtraData.h"
 
 // @f4 0x142846200
 namespace f4m_142846200 {
@@ -20,32 +23,11 @@ void BSPackedCombinedSharedGeomDataExtra::LinkObject(NiStream& stream)
 }   // namespace f4m_142846200
 
 // @f4 0x142846210
-namespace f4m_142846210 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSPackedCombinedGeomDataExtra : public NiExtraData
-{
-};
-
-class BSPackedCombinedSharedGeomDataExtra : public BSPackedCombinedGeomDataExtra
-{
-public:
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x142846210
 bool BSPackedCombinedSharedGeomDataExtra::RegisterStreamables(NiStream& arStream)
 {
     return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_142846210
 
 // @f4 0x142846220
 namespace f4m_142846220 {
@@ -98,22 +80,11 @@ void FUN_142846220(int64_t a1, int64_t a2)
 }   // namespace f4m_142846220
 
 // @f4 0x142846370
-namespace f4m_142846370 {
-class NiObject;
-
-class BSPackedCombinedSharedGeomDataExtra
-{
-public:
-    virtual ~BSPackedCombinedSharedGeomDataExtra();
-    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x142846370
 bool BSPackedCombinedSharedGeomDataExtra::IsEqual(NiObject* apObject)
 {
     return false;
 }
-}   // namespace f4m_142846370
 
 // @f4 0x142846440
 namespace f4m_142846440 {

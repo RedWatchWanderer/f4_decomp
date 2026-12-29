@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <atomic>
+#include "PlayerCamera.h"
 
 // @f4 0x14124d000
 #pragma push_macro("g_vectorfConstants")
@@ -258,22 +259,6 @@ extern "C" float FUN_14124d1e0(void* self)
 }   // namespace f4m_14124d1e0
 
 // @f4 0x14124d230
-namespace f4m_14124d230 {
-class PlayerCamera
-{
-public:
-    virtual ~PlayerCamera();
-    float GetAdjusted1stPersonFOV() const;
-
-    char pad08[0x164];
-    float f1stPersonFOV;   // 0x16C
-    float fFOVAdjustCurrent;   // 0x170
-    char pad174[0x8];
-    float fFOVAnimatorAdjust;   // 0x17C
-    char pad180[0x29];
-    bool bAdjustFOV;   // 0x1A9
-};
-
 // src: PC_PDB_2019 0x14124d230
 float PlayerCamera::GetAdjusted1stPersonFOV() const
 {
@@ -283,7 +268,6 @@ float PlayerCamera::GetAdjusted1stPersonFOV() const
     }
     return result;
 }
-}   // namespace f4m_14124d230
 
 // @f4 0x14124d260
 namespace f4m_14124d260 {

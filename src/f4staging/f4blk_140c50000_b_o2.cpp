@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <type_traits>
+#include "DetectionCollector.h"
+#include "DetectionListener.h"
 
 // @f4 0x140c5b010
 namespace f4m_140c5b010 {
@@ -1204,21 +1206,10 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 }   // namespace f4m_140c5bec0
 
 // @f4 0x140c5bf30
-namespace f4m_140c5bf30 {
-class ActorKnowledge;
-
-class DetectionListener
-{
-public:
-    virtual ~DetectionListener();
-    virtual void DetectionListenerRemoved(ActorKnowledge*);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140c5bf30
 void DetectionListener::DetectionListenerRemoved(ActorKnowledge*)
 {
 }
-}   // namespace f4m_140c5bf30
 
 // @f4 0x140c5bf40
 namespace f4m_140c5bf40 {
@@ -1242,23 +1233,11 @@ void DisguiseEffect::DetectionChecker::InvalidateStoredEffect()
 }   // namespace f4m_140c5bf40
 
 // @f4 0x140c5bf50
-namespace f4m_140c5bf50 {
-class DetectionCollector
-{
-public:
-    virtual ~DetectionCollector();
-    bool QFlag(int auiFlag) const;
-
-    char pad08[0x24];
-    unsigned int uiFlags;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x140c5bf50
 bool DetectionCollector::QFlag(int auiFlag) const
 {
     return (uiFlags & auiFlag) != 0;
 }
-}   // namespace f4m_140c5bf50
 
 // @f4 0x140c5bf60
 namespace f4m_140c5bf60 {

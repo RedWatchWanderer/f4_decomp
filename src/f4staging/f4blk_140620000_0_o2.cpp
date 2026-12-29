@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESTopicInfo.h"
 
 // @f4 0x1406203b0
 namespace f4m_1406203b0 {
@@ -741,23 +742,11 @@ uint32_t FUN_140620d80_Object::FUN_140620d80() const
 }   // namespace f4m_140620d80
 
 // @f4 0x140620db0
-namespace f4m_140620db0 {
-class TESTopicInfo
-{
-public:
-    virtual ~TESTopicInfo();
-    void SetInfoIndex(unsigned short iIdx);
-
-    char pad08[0x38];
-    unsigned short iInfoIndex;   // 0x40
-};
-
 // src: PC_PDB_2019 0x140620db0
 void TESTopicInfo::SetInfoIndex(unsigned short iIdx)
 {
     iInfoIndex = iIdx;
 }
-}   // namespace f4m_140620db0
 
 // @f4 0x140620dc0
 namespace f4m_140620dc0 {

@@ -4,6 +4,9 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "HitData.h"
+#include "TESObjectCELL.h"
+#include "bhkCharacterController.h"
 
 // @f4 0x140eed0f0
 namespace f4m_140eed0f0 {
@@ -1219,22 +1222,11 @@ const void* BGSProcedureRangeExecState::FUN_140eedb80() const
 }   // namespace f4m_140eedb80
 
 // @f4 0x140eedb90
-namespace f4m_140eedb90 {
-class HitData
-{
-public:
-    float QSneakAttackBonus() const;
-
-    char pad00[0xb0];
-    float fSneakAttackBonus;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x140eedb90
 float HitData::QSneakAttackBonus() const
 {
     return fSneakAttackBonus;
 }
-}   // namespace f4m_140eedb90
 
 // @f4 0x140eedba0
 namespace f4m_140eedba0 {
@@ -1263,23 +1255,11 @@ bool PlayerCharacter::QSprinting() const
 }   // namespace f4m_140eedba0
 
 // @f4 0x140eedbb0
-namespace f4m_140eedbb0 {
-class bhkCharacterController
-{
-public:
-    virtual ~bhkCharacterController();
-    int QSupportCount() const;
-
-    char pad08[0x380];
-    int iSupportCount;   // 0x388
-};
-
 // src: PC_PDB_2019 0x140eedbb0
 int bhkCharacterController::QSupportCount() const
 {
     return iSupportCount;
 }
-}   // namespace f4m_140eedbb0
 
 // @f4 0x140eedbc0
 namespace f4m_140eedbc0 {
@@ -1526,23 +1506,11 @@ void* FUN_140eedcd0(UnkObject* self) {
 }   // namespace f4m_140eedcd0
 
 // @f4 0x140eedce0
-namespace f4m_140eedce0 {
-class TESObjectCELL
-{
-public:
-    virtual ~TESObjectCELL();
-    unsigned short QVisCalcDate() const;
-
-    char pad08[0xe4];
-    unsigned short usVisCalcDate;   // 0xEC
-};
-
 // src: PC_PDB_2019 0x140eedce0
 unsigned short TESObjectCELL::QVisCalcDate() const
 {
     return usVisCalcDate;
 }
-}   // namespace f4m_140eedce0
 
 // @f4 0x140eedcf0
 namespace f4m_140eedcf0 {

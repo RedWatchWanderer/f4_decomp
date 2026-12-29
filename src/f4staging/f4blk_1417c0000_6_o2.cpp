@@ -4,6 +4,7 @@
 #include <string.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "hkPackfileWriter.h"
 
 // @f4 0x1417c6010
 namespace f4m_1417c6010 {
@@ -623,22 +624,11 @@ void FUN_1417c69d0(Object* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_1417c69d0
 
 // @f4 0x1417c69f0
-namespace f4m_1417c69f0 {
-class hkPackfileWriter
-{
-public:
-    virtual ~hkPackfileWriter();
-    virtual void addSection(const char* sectionTag);   // slot 9 in the game
-protected:
-    unsigned int sectionTagToIndex(const char* sectionTag);
-};
-
 // src: PC_PDB_2019 0x1417c69f0
 void hkPackfileWriter::addSection(const char* sectionTag)
 {
     sectionTagToIndex(sectionTag);
 }
-}   // namespace f4m_1417c69f0
 
 // @f4 0x1417c6a00
 namespace f4m_1417c6a00 {

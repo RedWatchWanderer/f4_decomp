@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <new>
+#include "hkbInternal_hks_CodeGenerator.h"
 
 // @f4 0x141a25040
 namespace f4m_141a25040 {
@@ -412,18 +413,8 @@ void hkbInternal::hks::CodeGenerator::FUN_141a25330(unsigned int)
 }   // namespace f4m_141a25330
 
 // @f4 0x141a25340
-namespace f4m_141a25340 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onUnaryOperatorEnd(unsigned int op);   // slot 113 in the game
-protected:
-    void emitPrefixCode(unsigned int op);
-};
-
 // src: PC_PDB_2019 0x141a25340
 void CodeGenerator::onUnaryOperatorEnd(unsigned int op)
 {
@@ -431,7 +422,6 @@ void CodeGenerator::onUnaryOperatorEnd(unsigned int op)
 }
 }
 }
-}   // namespace f4m_141a25340
 
 // @f4 0x141a25350
 namespace f4m_141a25350 {

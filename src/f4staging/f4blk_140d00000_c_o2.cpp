@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140d0c060
 namespace f4m_140d0c060 {
@@ -79,19 +80,11 @@ void FUN_140d0c060(SlotRing* ring, Owner* owner)
 }   // namespace f4m_140d0c060
 
 // @f4 0x140d0c4f0
-namespace f4m_140d0c4f0 {
-class ScrapHeap
-{
-public:
-    static unsigned int QMaxMemory();
-};
-
 // src: PC_PDB_2019 0x140d0c4f0
 unsigned int ScrapHeap::QMaxMemory()
 {
     return 0x4000000;
 }
-}   // namespace f4m_140d0c4f0
 
 // @f4 0x140d0c500
 namespace f4m_140d0c500 {

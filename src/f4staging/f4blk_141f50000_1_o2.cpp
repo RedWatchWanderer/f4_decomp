@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "hkbNullPhysicsInterface.h"
 
 // @f4 0x141f51130
 namespace f4m_141f51130 {
@@ -422,24 +423,12 @@ int BGSActionData::FUN_141f518e0() {
 }   // namespace f4m_141f518e0
 
 // @f4 0x141f518f0
-namespace f4m_141f518f0 {
-class hkbRagdollController;
-struct hkbRagdollControllerInstanceSetup;
-struct hkbRagdollControllerSetup;
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-    virtual hkbRagdollController* createRagdollController(const hkbRagdollControllerSetup&, const hkbRagdollControllerInstanceSetup&) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f518f0
-hkbRagdollController* hkbNullPhysicsInterface::createRagdollController(const hkbRagdollControllerSetup&, const hkbRagdollControllerInstanceSetup&) const
+hkbRagdollController* hkbNullPhysicsInterface::createRagdollController(
+    const hkbRagdollControllerSetup&, const hkbRagdollControllerInstanceSetup&) const
 {
     return NULL;
 }
-}   // namespace f4m_141f518f0
 
 // @f4 0x141f51900
 namespace f4m_141f51900 {
@@ -493,19 +482,10 @@ void hkbNullPhysicsInterface::getGravity(hkVector4f& gravityOut) const { gravity
 }   // namespace f4m_141f51950
 
 // @f4 0x141f51960
-namespace f4m_141f51960 {
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-    virtual void step(float);   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141f51960
 void hkbNullPhysicsInterface::step(float)
 {
 }
-}   // namespace f4m_141f51960
 
 // @f4 0x141f51970
 namespace f4m_141f51970 {
@@ -538,23 +518,10 @@ void hkbNullPhysicsInterface::getRigidBodyCenterOfMassImpl(hkReferencedObject*, 
 }   // namespace f4m_141f51970
 
 // @f4 0x141f51980
-namespace f4m_141f51980 {
-class hkQsTransformf;
-class hkReferencedObject;
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-protected:
-    virtual void setRigidBodyTransformImpl(hkReferencedObject*, const hkQsTransformf&) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x141f51980
 void hkbNullPhysicsInterface::setRigidBodyTransformImpl(hkReferencedObject*, const hkQsTransformf&) const
 {
 }
-}   // namespace f4m_141f51980
 
 // @f4 0x141f51990
 namespace f4m_141f51990 {
@@ -596,23 +563,10 @@ int BGSActionData::FUN_141f519f0() {
 }   // namespace f4m_141f519f0
 
 // @f4 0x141f51a00
-namespace f4m_141f51a00 {
-class hkReferencedObject;
-class hkVector4f;
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-protected:
-    virtual void setRigidBodyAngularVelocityImpl(hkReferencedObject*, const hkVector4f&) const;   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x141f51a00
 void hkbNullPhysicsInterface::setRigidBodyAngularVelocityImpl(hkReferencedObject*, const hkVector4f&) const
 {
 }
-}   // namespace f4m_141f51a00
 
 // @f4 0x141f51a10
 namespace f4m_141f51a10 {
@@ -645,23 +599,10 @@ void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*
 }   // namespace f4m_141f51a10
 
 // @f4 0x141f51a20
-namespace f4m_141f51a20 {
-class hkReferencedObject;
-class hkVector4f;
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-protected:
-    virtual void setRigidBodyLinearVelocityImpl(hkReferencedObject*, const hkVector4f&) const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x141f51a20
 void hkbNullPhysicsInterface::setRigidBodyLinearVelocityImpl(hkReferencedObject*, const hkVector4f&) const
 {
 }
-}   // namespace f4m_141f51a20
 
 // @f4 0x141f51a30
 namespace f4m_141f51a30 {
@@ -738,40 +679,16 @@ int BGSActionData::FUN_141f51a60() {
 }   // namespace f4m_141f51a60
 
 // @f4 0x141f51a70
-namespace f4m_141f51a70 {
-class hkReferencedObject;
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-protected:
-    virtual void setRigidBodyCollisionFilterInfoImpl(hkReferencedObject*, unsigned int) const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x141f51a70
 void hkbNullPhysicsInterface::setRigidBodyCollisionFilterInfoImpl(hkReferencedObject*, unsigned int) const
 {
 }
-}   // namespace f4m_141f51a70
 
 // @f4 0x141f51a80
-namespace f4m_141f51a80 {
-class hkReferencedObject;
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-protected:
-    virtual void disableRigidBodyCollisionImpl(hkReferencedObject*, hkReferencedObject*, int) const;   // slot 25 in the game
-};
-
 // src: PC_PDB_2019 0x141f51a80
 void hkbNullPhysicsInterface::disableRigidBodyCollisionImpl(hkReferencedObject*, hkReferencedObject*, int) const
 {
 }
-}   // namespace f4m_141f51a80
 
 // @f4 0x141f51a90
 namespace f4m_141f51a90 {
@@ -811,22 +728,10 @@ int BGSActionData::FUN_141f51ac0() {
 }   // namespace f4m_141f51ac0
 
 // @f4 0x141f51ad0
-namespace f4m_141f51ad0 {
-class hkReferencedObject;
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-protected:
-    virtual void removeConstraintImpl(hkReferencedObject*);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141f51ad0
 void hkbNullPhysicsInterface::removeConstraintImpl(hkReferencedObject*)
 {
 }
-}   // namespace f4m_141f51ad0
 
 // @f4 0x141f51ae0
 namespace f4m_141f51ae0 {

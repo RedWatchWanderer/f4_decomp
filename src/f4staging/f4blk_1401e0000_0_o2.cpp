@@ -5,6 +5,14 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "BSDistantObjectInstanceRenderer.h"
+#include "BSFadeNode.h"
+#include "BSGraphics_RendererShadowState.h"
+#include "BSShaderAccumulator.h"
+#include "BSShaderManager.h"
+#include "NiTexture.h"
+#include "ShadowSceneNode.h"
+#include "TESCameraState.h"
 
 // @f4 0x1401e00b0
 namespace f4m_1401e00b0 {
@@ -254,19 +262,10 @@ void FUN_1401e0320(void* self, int a2)
 }   // namespace f4m_1401e0320
 
 // @f4 0x1401e0370
-namespace f4m_1401e0370 {
-class TESCameraState
-{
-public:
-    virtual ~TESCameraState();
-    virtual void Begin();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1401e0370
 void TESCameraState::Begin()
 {
 }
-}   // namespace f4m_1401e0370
 
 // @f4 0x1401e0380
 namespace f4m_1401e0380 {
@@ -439,22 +438,11 @@ void FUN_1401e05d0(Renderer*, uint32_t mode)
 }   // namespace f4m_1401e05d0
 
 // @f4 0x1401e0620
-namespace f4m_1401e0620 {
-class BSDistantObjectInstanceRenderer
-{
-public:
-    void Enable(bool abEnable);
-
-    char pad00[0x70];
-    bool bEnabled;   // 0x70
-};
-
 // src: PC_PDB_2019 0x1401e0620
 void BSDistantObjectInstanceRenderer::Enable(bool abEnable)
 {
     bEnabled = abEnable;
 }
-}   // namespace f4m_1401e0620
 
 // @f4 0x1401e0630
 namespace f4m_1401e0630 {
@@ -475,23 +463,11 @@ void** FUN_1401e0640(void** apThis, unsigned int auiIndex)
 }   // namespace f4m_1401e0640
 
 // @f4 0x1401e0650
-namespace f4m_1401e0650 {
-class ShadowSceneNode
-{
-public:
-    virtual ~ShadowSceneNode();
-    bool GetDisableLightUpdate();
-
-    char pad08[0x21d];
-    bool bDisableLightUpdate;   // 0x225
-};
-
 // src: PC_PDB_2019 0x1401e0650
 bool ShadowSceneNode::GetDisableLightUpdate()
 {
     return bDisableLightUpdate;
 }
-}   // namespace f4m_1401e0650
 
 // @f4 0x1401e0660
 namespace f4m_1401e0660 {
@@ -513,23 +489,14 @@ void* Object_1401e0660::FUN_1401e0660(uint32_t a_index)
 }   // namespace f4m_1401e0660
 
 // @f4 0x1401e0670
-namespace f4m_1401e0670 {
 class BSFadeNode;
-
 extern bool DAT_1438c4e44;   // BSFadeNode::bFadeEnabled
-
-class BSFadeNode
-{
-public:
-    static bool GetFadeEnabled();
-};
 
 // src: PC_PDB_2019 0x1401e0670
 bool BSFadeNode::GetFadeEnabled()
 {
     return DAT_1438c4e44;
 }
-}   // namespace f4m_1401e0670
 
 // @f4 0x1401e0680
 namespace f4m_1401e0680 {
@@ -908,21 +875,10 @@ uint64_t FUN_1401e07d0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_1401e07d0
 
 // @f4 0x1401e0840
-namespace f4m_1401e0840 {
-class BGSLoadFormBuffer;
-
-class TESCameraState
-{
-public:
-    virtual ~TESCameraState();
-    virtual void LoadGame(BGSLoadFormBuffer*);   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1401e0840
 void TESCameraState::LoadGame(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_1401e0840
 
 // @f4 0x1401e0850
 namespace f4m_1401e0850 {
@@ -1064,21 +1020,10 @@ void FUN_1401e0c00(NodeQueue* queue, bool release)
 }   // namespace f4m_1401e0c00
 
 // @f4 0x1401e0e00
-namespace f4m_1401e0e00 {
-class BGSLoadFormBuffer;
-
-class TESCameraState
-{
-public:
-    virtual ~TESCameraState();
-    virtual void Revert(BGSLoadFormBuffer*);   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x1401e0e00
 void TESCameraState::Revert(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_1401e0e00
 
 // @f4 0x1401e0e10
 namespace f4m_1401e0e10 {
@@ -1143,23 +1088,14 @@ void FUN_1401e0e60(Obj* self, int v) { self->m_value = v; }
 }   // namespace f4m_1401e0e60
 
 // @f4 0x1401e0e70
-namespace f4m_1401e0e70 {
 class BSShaderManager;
-
 extern unsigned char DAT_146721c19;   // BSShaderManager::St.cSceneGraph
-
-class BSShaderManager
-{
-public:
-    static void SetCurrentSceneGraph(unsigned char acSceneGraph);
-};
 
 // src: PC_PDB_2019 0x1401e0e70
 void BSShaderManager::SetCurrentSceneGraph(unsigned char acSceneGraph)
 {
     DAT_146721c19 = acSceneGraph;
 }
-}   // namespace f4m_1401e0e70
 
 // @f4 0x1401e0e80
 namespace f4m_1401e0e80 {
@@ -1171,23 +1107,11 @@ void SetIndexedFlag(unsigned int* flags, unsigned int index)
 }   // namespace f4m_1401e0e80
 
 // @f4 0x1401e0e90
-namespace f4m_1401e0e90 {
-class ShadowSceneNode
-{
-public:
-    virtual ~ShadowSceneNode();
-    void SetDisableLightUpdate(bool abDisableLightUpdate);
-
-    char pad08[0x21d];
-    bool bDisableLightUpdate;   // 0x225
-};
-
 // src: PC_PDB_2019 0x1401e0e90
 void ShadowSceneNode::SetDisableLightUpdate(bool abDisableLightUpdate)
 {
     bDisableLightUpdate = abDisableLightUpdate;
 }
-}   // namespace f4m_1401e0e90
 
 // @f4 0x1401e0ea0
 namespace f4m_1401e0ea0 {
@@ -1448,18 +1372,10 @@ void Object_1401e0ee0::FUN_1401e0ee0(const Point3_1401e0ee0& a_point)
 }   // namespace f4m_1401e0ee0
 
 // @f4 0x1401e0f00
-namespace f4m_1401e0f00 {
 class BSFadeNode;
-
 extern bool DAT_1438c4e44;   // BSFadeNode::bFadeEnabled
 extern bool DAT_1438c4e45;   // BSFadeNode::bDrawFadingEnabled
 extern int DAT_1467219a4;   // BSFadeNode::iFadeEnableCounter
-
-class BSFadeNode
-{
-public:
-    static void SetFadeEnabled(bool abVal);
-};
 
 // src: PC_PDB_2019 0x1401e0f00
 void BSFadeNode::SetFadeEnabled(bool abVal)
@@ -1468,7 +1384,6 @@ void BSFadeNode::SetFadeEnabled(bool abVal)
     DAT_1438c4e45 = abVal;
     DAT_1467219a4 = 0;
 }
-}   // namespace f4m_1401e0f00
 
 // @f4 0x1401e0f20
 namespace f4m_1401e0f20 {
@@ -1549,27 +1464,11 @@ void BSShaderAccumulator::SetRenderMode(BSShaderManager::etRenderMode aeRenderMo
 }   // namespace f4m_1401e0f60
 
 // @f4 0x1401e0f70
-namespace f4m_1401e0f70 {
-namespace BSGraphics {
-class Texture;
-}
-
-class NiTexture
-{
-public:
-    virtual ~NiTexture();
-    void SetRendererTexture(BSGraphics::Texture* apRendererTexture);
-
-    char pad08[0x30];
-    BSGraphics::Texture* pRendererTexture;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1401e0f70
 void NiTexture::SetRendererTexture(BSGraphics::Texture* apRendererTexture)
 {
     pRendererTexture = apRendererTexture;
 }
-}   // namespace f4m_1401e0f70
 
 // @f4 0x1401e0f80
 namespace f4m_1401e0f80 {
@@ -1615,42 +1514,23 @@ void FUN_1401e0f90(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_1401e0f90
 
 // @f4 0x1401e0fc0
-namespace f4m_1401e0fc0 {
 class BSShaderAccumulator;
-
 extern bool DAT_146723030;   // BSShaderAccumulator::bSimpleWaterMode
-
-class BSShaderAccumulator
-{
-public:
-    static void SetSimpleWaterMode(bool abEnable);
-};
 
 // src: PC_PDB_2019 0x1401e0fc0
 void BSShaderAccumulator::SetSimpleWaterMode(bool abEnable)
 {
     DAT_146723030 = abEnable;
 }
-}   // namespace f4m_1401e0fc0
 
 // @f4 0x1401e0fd0
-namespace f4m_1401e0fd0 {
 namespace BSGraphics {
-struct RendererShadowState
-{
-    void SetTextureDirty(int aiFlag);
-
-    char pad00[0x14];
-    int uiPSTextureDirty;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1401e0fd0
 void RendererShadowState::SetTextureDirty(int aiFlag)
 {
     uiPSTextureDirty |= 1u << aiFlag;
 }
 }
-}   // namespace f4m_1401e0fd0
 
 // @f4 0x1401e0ff0
 namespace f4m_1401e0ff0 {

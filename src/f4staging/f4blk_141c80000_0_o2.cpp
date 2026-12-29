@@ -4,6 +4,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPSysFieldModifier.h"
+#include "NiPSysModifier.h"
+#include "NiPSysModifierBoolCtlr.h"
+#include "NiPSysModifierCtlr.h"
 
 // @f4 0x141c800f0
 namespace f4m_141c800f0 {
@@ -456,29 +460,11 @@ void FUN_141c80410(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c80410
 
 // @f4 0x141c80450
-namespace f4m_141c80450 {
-class NiStream;
-
-class NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-protected:
-    virtual ~NiPSysModifier();
-};
-
-class NiPSysFieldModifier : public NiPSysModifier
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c80450
 bool NiPSysFieldModifier::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c80450
 
 // @f4 0x141c80460
 namespace f4m_141c80460 {
@@ -751,27 +737,11 @@ const NiRTTI* NiPSysFieldModifier::GetRTTI() const
 }   // namespace f4m_141c80800
 
 // @f4 0x141c80810
-namespace f4m_141c80810 {
-class NiCloningProcess;
-
-class NiPSysModifierCtlr
-{
-public:
-    void CopyMembers(NiPSysModifierCtlr* pkDest, NiCloningProcess& kCloning);
-};
-
-class NiPSysModifierBoolCtlr : public NiPSysModifierCtlr
-{
-public:
-    void CopyMembers(NiPSysModifierBoolCtlr* pkDest, NiCloningProcess& kCloning);
-};
-
 // src: PC_PDB_2019 0x141c80810
 void NiPSysModifierBoolCtlr::CopyMembers(NiPSysModifierBoolCtlr* pkDest, NiCloningProcess& kCloning)
 {
     NiPSysModifierCtlr::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141c80810
 
 // @f4 0x141c80820
 namespace f4m_141c80820 {
@@ -817,76 +787,25 @@ struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* FUN_141c3
 }   // namespace f4m_141c80860
 
 // @f4 0x141c80910
-namespace f4m_141c80910 {
-class NiStream;
-
-class NiPSysModifierCtlr
-{
-public:
-    virtual ~NiPSysModifierCtlr();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiPSysModifierBoolCtlr : public NiPSysModifierCtlr
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c80910
 bool NiPSysModifierBoolCtlr::RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c80910
 
 // @f4 0x141c80920
-namespace f4m_141c80920 {
-class NiStream;
-
-class NiPSysModifierCtlr
-{
-public:
-    virtual ~NiPSysModifierCtlr();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiPSysModifierBoolCtlr : public NiPSysModifierCtlr
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c80920
 void NiPSysModifierBoolCtlr::SaveBinary(NiStream& kStream)
 {
     NiPSysModifierCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c80920
 
 // @f4 0x141c80930
-namespace f4m_141c80930 {
-class NiObject;
-
-class NiPSysModifierCtlr
-{
-public:
-    virtual ~NiPSysModifierCtlr();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiPSysModifierBoolCtlr : public NiPSysModifierCtlr
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c80930
 bool NiPSysModifierBoolCtlr::IsEqual(NiObject* pkObject)
 {
     return NiPSysModifierCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c80930
 
 // @f4 0x141c80940
 namespace f4m_141c80940 {

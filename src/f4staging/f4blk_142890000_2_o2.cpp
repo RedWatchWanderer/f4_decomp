@@ -2,9 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSShader.h"
 
 // @f4 0x142892020
-namespace f4m_142892020 {
 class BSShader;
 
 namespace BSGraphics {
@@ -21,12 +21,6 @@ extern BSGraphics::DomainShader* DAT_146732e20;   // BSShader::pCurrentDomainSha
 extern BSGraphics::PixelShader* DAT_146732e28;   // BSShader::pCurrentPixelShader
 extern BSGraphics::ComputeShader* DAT_146732e30;   // BSShader::pCurrentComputeShader
 
-class BSShader
-{
-protected:
-    void EndTechnique() const;
-};
-
 // src: PC_PDB_2019 0x142892020
 void BSShader::EndTechnique() const
 {
@@ -36,7 +30,6 @@ void BSShader::EndTechnique() const
     DAT_146732e28 = NULL;
     DAT_146732e30 = NULL;
 }
-}   // namespace f4m_142892020
 
 // @f4 0x142892050
 namespace f4m_142892050 {

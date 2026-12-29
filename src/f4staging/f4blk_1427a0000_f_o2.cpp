@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPrecomputedVisibility_MultiCellVisibilityData.h"
 
 // @f4 0x1427af3c0
 namespace f4m_1427af3c0 {
@@ -82,24 +83,13 @@ void SetSynchronizedStateFlag(void* state)
 }   // namespace f4m_1427afb90
 
 // @f4 0x1427afbd0
-namespace f4m_1427afbd0 {
 namespace BSPrecomputedVisibility {
-class MultiCellVisibilityData
-{
-public:
-    void Resume();
-
-    char pad00[0x104];
-    bool bIsPaused;   // 0x104
-};
-
 // src: PC_PDB_2019 0x1427afbd0
 void MultiCellVisibilityData::Resume()
 {
     bIsPaused = false;
 }
 }
-}   // namespace f4m_1427afbd0
 
 // @f4 0x1427afbe0
 namespace f4m_1427afbe0 {

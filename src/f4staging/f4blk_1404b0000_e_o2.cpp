@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "BGSSoundDescriptor.h"
 
 // @f4 0x1404be020
 namespace f4m_1404be020 {
@@ -589,23 +590,11 @@ void MovementSettings::FUN_1404bea00(RecordReader* reader)
 }   // namespace f4m_1404bea00
 
 // @f4 0x1404bea80
-namespace f4m_1404bea80 {
-class TESForm;
-
-class BGSSoundDescriptor
-{
-public:
-    virtual ~BGSSoundDescriptor();
-protected:
-    virtual bool DoHasChildForm(const TESForm*, unsigned int) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1404bea80
 bool BGSSoundDescriptor::DoHasChildForm(const TESForm*, unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_1404bea80
 
 // @f4 0x1404bea90
 namespace f4m_1404bea90 {

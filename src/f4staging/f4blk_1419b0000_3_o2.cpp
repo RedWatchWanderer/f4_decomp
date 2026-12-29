@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "hkaSkeleton.h"
 
 // @f4 0x1419b32a0
 namespace f4m_1419b32a0 {
@@ -922,23 +923,13 @@ void* Mapping_1419b3b40::FUN_1419b3b40(uint32_t flags)
 }   // namespace f4m_1419b3b40
 
 // @f4 0x1419b3bc0
-namespace f4m_1419b3bc0 {
-class hkClass;
-
 extern const hkClass DAT_145b08f30;   // hkaSkeletonClass
-
-class hkaSkeleton
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419b3bc0
 const hkClass& hkaSkeleton::staticClass()
 {
     return DAT_145b08f30;
 }
-}   // namespace f4m_1419b3bc0
 
 // @f4 0x1419b3bd0
 namespace f4m_1419b3bd0 {

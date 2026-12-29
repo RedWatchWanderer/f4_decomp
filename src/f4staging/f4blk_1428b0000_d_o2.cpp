@@ -2,30 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSMeshLODTriShape.h"
+#include "BSTriShape.h"
 
 // @f4 0x1428bd020
-namespace f4m_1428bd020 {
-class NiObject;
-
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSMeshLODTriShape : public BSTriShape
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1428bd020
 bool BSMeshLODTriShape::IsEqual(NiObject* pkObject)
 {
     return BSTriShape::IsEqual(pkObject);
 }
-}   // namespace f4m_1428bd020
 
 // @f4 0x1428bd030
 namespace f4m_1428bd030 {
@@ -188,21 +173,11 @@ unsigned int BSMeshLODTriShape::GetStartIndex(unsigned int aLodLevel) const
 }   // namespace f4m_1428bd160
 
 // @f4 0x1428bd1f0
-namespace f4m_1428bd1f0 {
-class BSMeshLODTriShape
-{
-public:
-    virtual ~BSMeshLODTriShape();
-    unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
-    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);   // slot 65 in the game
-};
-
 // src: PC_PDB_2019 0x1428bd1f0
 unsigned int BSMeshLODTriShape::GetRenderableTris(unsigned int auiLODMode)
 {
     return GetNumPrimitivesAtLodMode(auiLODMode);
 }
-}   // namespace f4m_1428bd1f0
 
 // @f4 0x1428bd200
 namespace f4m_1428bd200 {
@@ -247,15 +222,6 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMod
 }   // namespace f4m_1428bd270
 
 // @f4 0x1428bd3d0
-namespace f4m_1428bd3d0 {
-class NiObject;
-
-class BSMeshLODTriShape
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSMeshLODTriShape {
 // src: PC_PDB_2019 0x1428bd3d0
 NiObject* Create()
@@ -263,7 +229,6 @@ NiObject* Create()
     return BSMeshLODTriShape::CreateObject();
 }
 }
-}   // namespace f4m_1428bd3d0
 
 // @f4 0x1428bd3f0
 namespace f4m_1428bd3f0 {

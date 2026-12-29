@@ -10,6 +10,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSDynamicLines.h"
+#include "BSGeometry.h"
+#include "BSLines.h"
 
 // @f4 0x142976030
 namespace f4m_142976030 {
@@ -446,20 +449,11 @@ const NiRTTI* BSLines::GetRTTI() const
 }   // namespace f4m_1429767f0
 
 // @f4 0x142976800
-namespace f4m_142976800 {
-class BSLines
-{
-public:
-    virtual ~BSLines();
-    virtual BSLines* IsLinesGeom();   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x142976800
 BSLines* BSLines::IsLinesGeom()
 {
     return this;
 }
-}   // namespace f4m_142976800
 
 // @f4 0x142976910
 namespace f4m_142976910 {
@@ -604,60 +598,18 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 }   // namespace f4m_1429769f0
 
 // @f4 0x142976af0
-namespace f4m_142976af0 {
-class NiStream;
-
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSLines : public BSGeometry
-{
-};
-
-class BSDynamicLines : public BSLines
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x142976af0
 void BSDynamicLines::LinkObject(NiStream& kStream)
 {
     BSGeometry::LinkObject(kStream);
 }
-}   // namespace f4m_142976af0
 
 // @f4 0x142976b00
-namespace f4m_142976b00 {
-class NiStream;
-
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSLines : public BSGeometry
-{
-};
-
-class BSDynamicLines : public BSLines
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x142976b00
 bool BSDynamicLines::RegisterStreamables(NiStream& kStream)
 {
     return BSGeometry::RegisterStreamables(kStream);
 }
-}   // namespace f4m_142976b00
 
 // @f4 0x142976b10
 namespace f4m_142976b10 {
@@ -705,22 +657,11 @@ void BSDynamicLines::FUN_142976b10(ObjectStream* stream)
 }   // namespace f4m_142976b10
 
 // @f4 0x142976b60
-namespace f4m_142976b60 {
-class NiObject;
-
-class BSDynamicLines
-{
-public:
-    virtual ~BSDynamicLines();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x142976b60
 bool BSDynamicLines::IsEqual(NiObject* pkObject)
 {
     return false;
 }
-}   // namespace f4m_142976b60
 
 // @f4 0x142976c50
 namespace f4m_142976c50 {

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BGSSceneActionTimer.h"
+#include "CombatFormulas.h"
 
 // @f4 0x14059d200
 namespace f4m_14059d200 {
@@ -53,26 +55,6 @@ extern "C" void FUN_14059d380(FUN_14059d380_Object* self)
 }   // namespace f4m_14059d380
 
 // @f4 0x14059d5e0
-namespace f4m_14059d5e0 {
-class BGSSceneActionTimer
-{
-public:
-    virtual ~BGSSceneActionTimer();
-    void ComputeSeconds();
-
-    char pad08[0x18];
-    float fSeconds;   // 0x20
-    float fMinSeconds;   // 0x24
-    char pad28[0x8];
-    float fCurrentSeconds;   // 0x30
-};
-
-class CombatFormulas
-{
-public:
-    static float GetRandomBetween(float afMin, float afMax);
-};
-
 // src: PC_PDB_2019 0x14059d5e0
 void BGSSceneActionTimer::ComputeSeconds()
 {
@@ -82,4 +64,4 @@ void BGSSceneActionTimer::ComputeSeconds()
     if (current != target)
         fCurrentSeconds = CombatFormulas::GetRandomBetween(target, current);
 }
-}   // namespace f4m_14059d5e0
+

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <d3d11.h>
+#include "Scaleform_Render_PrimitiveBatch.h"
 
 // @f4 0x142338010
 namespace f4m_142338010 {
@@ -857,20 +858,8 @@ void* FUN_1423386f0(Self1423386f0* self) {
 }   // namespace f4m_1423386f0
 
 // @f4 0x142338700
-namespace f4m_142338700 {
 namespace Scaleform {
 namespace Render {
-class Primitive;
-
-class PrimitiveBatch
-{
-public:
-    Primitive* GetPrimitive() const;
-
-    char pad00[0x40];
-    Primitive* pPrimitive;   // 0x40
-};
-
 // src: PC_PDB_2019 0x142338700
 Primitive* PrimitiveBatch::GetPrimitive() const
 {
@@ -878,7 +867,6 @@ Primitive* PrimitiveBatch::GetPrimitive() const
 }
 }
 }
-}   // namespace f4m_142338700
 
 // @f4 0x142338710
 namespace f4m_142338710 {

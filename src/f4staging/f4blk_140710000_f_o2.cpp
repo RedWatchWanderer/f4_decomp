@@ -5,6 +5,13 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "PACKAGE_DATA.h"
+#include "PACK_SCHED_DATA.h"
+#include "PackageEventAction.h"
+#include "PackageLocation.h"
+#include "PackageSchedule.h"
+#include "TESPackage.h"
+#include "TESPackageData.h"
 
 // @f4 0x14071f070
 namespace f4m_14071f070 {
@@ -414,46 +421,18 @@ void* FUN_14071f520(UnkObject* self) {
 }   // namespace f4m_14071f520
 
 // @f4 0x14071f530
-namespace f4m_14071f530 {
-class PackageLocation;
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    PackageLocation* GetPackageLocation() const;
-
-    char pad08[0x30];
-    PackageLocation* pPackLoc;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14071f530
 PackageLocation* TESPackage::GetPackageLocation() const
 {
     return pPackLoc;
 }
-}   // namespace f4m_14071f530
 
 // @f4 0x14071f540
-namespace f4m_14071f540 {
-class PackageTarget;
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    PackageTarget* GetPackageTarget();
-
-    char pad08[0x38];
-    PackageTarget* pPackTarg;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14071f540
 PackageTarget* TESPackage::GetPackageTarget()
 {
     return pPackTarg;
 }
-}   // namespace f4m_14071f540
 
 // @f4 0x14071f550
 namespace f4m_14071f550 {
@@ -496,27 +475,11 @@ unsigned int FUN_14071f550(C* self)
 }   // namespace f4m_14071f550
 
 // @f4 0x14071f560
-namespace f4m_14071f560 {
-struct PACK_SCHED_DATA
-{
-    char pad00[0x2];
-    char cDate;   // 0x2
-};
-
-class PackageSchedule
-{
-public:
-    char GetStartDate();
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14071f560
 char PackageSchedule::GetStartDate()
 {
     return PSData.cDate;
 }
-}   // namespace f4m_14071f560
 
 // @f4 0x14071f570
 namespace f4m_14071f570 {
@@ -606,22 +569,11 @@ bool FUN_14071f5c0_Object::FUN_14071f5c0() const
 }   // namespace f4m_14071f5c0
 
 // @f4 0x14071f5d0
-namespace f4m_14071f5d0 {
-class Actor;
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    virtual bool IsPackageOwner(Actor*);   // slot 78 in the game
-};
-
 // src: PC_PDB_2019 0x14071f5d0
 bool TESPackage::IsPackageOwner(Actor*)
 {
     return true;
 }
-}   // namespace f4m_14071f5d0
 
 // @f4 0x14071f5e0
 namespace f4m_14071f5e0 {
@@ -682,46 +634,18 @@ void* FUN_14071f600(UnkObject* self) {
 }   // namespace f4m_14071f600
 
 // @f4 0x14071f610
-namespace f4m_14071f610 {
-class PackageLocation
-{
-public:
-    virtual ~PackageLocation();
-    unsigned int QRefCollectionIndex() const;
-
-    char pad08[0x8];
-    unsigned int uiRefCollectionIndex;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14071f610
 unsigned int PackageLocation::QRefCollectionIndex() const
 {
     return uiRefCollectionIndex;
 }
-}   // namespace f4m_14071f610
 
 // @f4 0x14071f620
-namespace f4m_14071f620 {
-struct PACK_SCHED_DATA
-{
-    char pad00[0x3];
-    char cHour;   // 0x3
-};
-
-class PackageSchedule
-{
-public:
-    char QStartHour();
-
-    PACK_SCHED_DATA PSData;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14071f620
 char PackageSchedule::QStartHour()
 {
     return PSData.cHour;
 }
-}   // namespace f4m_14071f620
 
 // @f4 0x14071f630
 namespace f4m_14071f630 {
@@ -975,22 +899,6 @@ void Object_14071f760::FUN_14071f760(bool a_set)
 }   // namespace f4m_14071f760
 
 // @f4 0x14071f780
-namespace f4m_14071f780 {
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;   // 0x0
-};
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetCombatAlert(bool abVal);
-
-    char pad08[0x18];
-    PACKAGE_DATA PackData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14071f780
 void TESPackage::SetCombatAlert(bool abVal)
 {
@@ -999,28 +907,13 @@ void TESPackage::SetCombatAlert(bool abVal)
     else
         PackData.iPackFlags &= 0xf7ffffff;
 }
-}   // namespace f4m_14071f780
 
 // @f4 0x14071f7a0
-namespace f4m_14071f7a0 {
-class TESCombatStyle;
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetCombatStyle(TESCombatStyle* apStyle);
-
-    char pad08[0x60];
-    TESCombatStyle* pCombatStyle;   // 0x68
-};
-
 // src: PC_PDB_2019 0x14071f7a0
 void TESPackage::SetCombatStyle(TESCombatStyle* apStyle)
 {
     pCombatStyle = apStyle;
 }
-}   // namespace f4m_14071f7a0
 
 // @f4 0x14071f7b0
 namespace f4m_14071f7b0 {
@@ -1233,23 +1126,6 @@ void Object_14071f8b0::FUN_14071f8b0(bool a_set)
 }   // namespace f4m_14071f8b0
 
 // @f4 0x14071f8d0
-namespace f4m_14071f8d0 {
-struct PACKAGE_DATA
-{
-    char pad00[0x8];
-    unsigned short iFOBehaviorFlags;   // 0x8
-};
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetFOEnableIdleChatterOffforScene(bool abVal);
-
-    char pad08[0x18];
-    PACKAGE_DATA PackData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14071f8d0
 void TESPackage::SetFOEnableIdleChatterOffforScene(bool abVal)
 {
@@ -1258,7 +1134,6 @@ void TESPackage::SetFOEnableIdleChatterOffforScene(bool abVal)
     else
         PackData.iFOBehaviorFlags &= ~0x400;
 }
-}   // namespace f4m_14071f8d0
 
 // @f4 0x14071f8f0
 namespace f4m_14071f8f0 {
@@ -1385,22 +1260,6 @@ void Object_14071f970::FUN_14071f970(bool a_set)
 }   // namespace f4m_14071f970
 
 // @f4 0x14071f990
-namespace f4m_14071f990 {
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags;   // 0x0
-};
-
-class TESPackage
-{
-public:
-    virtual ~TESPackage();
-    void SetGuardWarnBehavior(bool abVal);
-
-    char pad08[0x18];
-    PACKAGE_DATA PackData;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14071f990
 void TESPackage::SetGuardWarnBehavior(bool abVal)
 {
@@ -1409,7 +1268,6 @@ void TESPackage::SetGuardWarnBehavior(bool abVal)
     else
         PackData.iPackFlags &= 0xefffffff;
 }
-}   // namespace f4m_14071f990
 
 // @f4 0x14071f9b0
 namespace f4m_14071f9b0 {
@@ -1436,24 +1294,11 @@ void Object_14071f9b0::FUN_14071f9b0(bool a_set)
 }   // namespace f4m_14071f9b0
 
 // @f4 0x14071f9d0
-namespace f4m_14071f9d0 {
-enum PACK_EVENT_ACTION_TYPE : int;
-
-class PackageEventAction
-{
-public:
-    void SetType(PACK_EVENT_ACTION_TYPE aeType);
-
-    char pad00[0x8];
-    PACK_EVENT_ACTION_TYPE eType;   // 0x8
-};
-
 // src: PC_PDB_2019 0x14071f9d0
 void PackageEventAction::SetType(PACK_EVENT_ACTION_TYPE aeType)
 {
     eType = aeType;
 }
-}   // namespace f4m_14071f9d0
 
 // @f4 0x14071f9e0
 namespace f4m_14071f9e0 {
@@ -1843,54 +1688,23 @@ TESPackageData* TESPackageData::FUN_14071fd80(uint32_t flags)
 }   // namespace f4m_14071fd80
 
 // @f4 0x14071fdd0
-namespace f4m_14071fdd0 {
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual bool Compare(TESPackageData*);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14071fdd0
 bool TESPackageData::Compare(TESPackageData*)
 {
     return true;
 }
-}   // namespace f4m_14071fdd0
 
 // @f4 0x14071fde0
-namespace f4m_14071fde0 {
-class TESForm;
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual void Copy(TESPackageData*, TESForm*);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14071fde0
 void TESPackageData::Copy(TESPackageData*, TESForm*)
 {
 }
-}   // namespace f4m_14071fde0
 
 // @f4 0x14071fdf0
-namespace f4m_14071fdf0 {
-class TESForm;
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual void InitItem(TESForm*);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14071fdf0
 void TESPackageData::InitItem(TESForm*)
 {
 }
-}   // namespace f4m_14071fdf0
 
 // @f4 0x14071fe00
 namespace f4m_14071fe00 {

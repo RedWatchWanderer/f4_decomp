@@ -7,98 +7,36 @@
 #include <string.h>
 #include "NiRefObject.h"
 #include <new>
+#include "BSStream.h"
+#include "NiStream.h"
 
 // @f4 0x141ce01a0
-namespace f4m_141ce01a0 {
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(char* apcBuffer, unsigned __int64 auiBufferSize);   // slot 2 in the game
-};
-
-class BSStream : public NiStream
-{
-public:
-    virtual bool Load(char* apcBuffer, unsigned __int64 auiBufferSize);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141ce01a0
 bool BSStream::Load(char* apcBuffer, unsigned __int64 auiBufferSize)
 {
     return NiStream::Load(apcBuffer, auiBufferSize);
 }
-}   // namespace f4m_141ce01a0
 
 // @f4 0x141ce01b0
-namespace f4m_141ce01b0 {
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Save(char*& apcBuffer, unsigned __int64& auiBufferSize);   // slot 5 in the game
-};
-
-class BSStream : public NiStream
-{
-public:
-    virtual bool Save(char*& apcBuffer, unsigned __int64& auiBufferSize);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ce01b0
 bool BSStream::Save(char*& apcBuffer, unsigned __int64& auiBufferSize)
 {
     return NiStream::Save(apcBuffer, auiBufferSize);
 }
-}   // namespace f4m_141ce01b0
 
 // @f4 0x141ce01c0
-namespace f4m_141ce01c0 {
-class NiBinaryStream;
-
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(NiBinaryStream* pkIstr);   // slot 1 in the game
-};
-
-class BSStream : public NiStream
-{
-public:
-    virtual bool Load(NiBinaryStream* pkIstr);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141ce01c0
 bool BSStream::Load(NiBinaryStream* pkIstr)
 {
     return NiStream::Load(pkIstr);
 }
-}   // namespace f4m_141ce01c0
 
 // @f4 0x141ce01d0
-namespace f4m_141ce01d0 {
-class NiBinaryStream;
-
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Save(NiBinaryStream* pkOstr);   // slot 4 in the game
-};
-
-class BSStream : public NiStream
-{
-public:
-    virtual bool Save(NiBinaryStream* pkOstr);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141ce01d0
 bool BSStream::Save(NiBinaryStream* pkOstr)
 {
     return NiStream::Save(pkOstr);
 }
-}   // namespace f4m_141ce01d0
 
 // @f4 0x141ce01e0
 namespace f4m_141ce01e0 {

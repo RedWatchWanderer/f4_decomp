@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_PlaceObject2Tag.h"
 
 // @f4 0x142137050
 namespace f4m_142137050 {
@@ -547,37 +549,18 @@ void SpriteDef::SetScale9Grid(const Render::Rect<float>& r)
 }   // namespace f4m_1421372f0
 
 // @f4 0x1421373d0
-namespace f4m_1421373d0 {
 namespace Scaleform {
 namespace GFx {
-class ExecuteTag
-{
-public:
-    virtual ~ExecuteTag();
-    virtual void Trace(const char*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1421373d0
 void ExecuteTag::Trace(const char*)
 {
 }
 }
 }
-}   // namespace f4m_1421373d0
 
 // @f4 0x1421373e0
-namespace f4m_1421373e0 {
 namespace Scaleform {
 namespace GFx {
-class PlaceObject2Tag
-{
-public:
-    virtual ~PlaceObject2Tag();
-    virtual void Trace(const char* str);   // slot 7 in the game
-protected:
-    void TraceBase(const char* str, unsigned char version);
-};
-
 // src: PC_PDB_2019 0x1421373e0
 void PlaceObject2Tag::Trace(const char* str)
 {
@@ -585,7 +568,6 @@ void PlaceObject2Tag::Trace(const char* str)
 }
 }
 }
-}   // namespace f4m_1421373e0
 
 // @f4 0x1421373f0
 namespace f4m_1421373f0 {

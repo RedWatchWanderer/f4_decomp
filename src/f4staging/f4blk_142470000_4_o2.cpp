@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_GlyphQueue.h"
+#include "Scaleform_Render_GlyphSlot.h"
 
 // @f4 0x142474080
 namespace f4m_142474080 {
@@ -726,21 +728,8 @@ void GlyphQueue::MergeEmptySlots()
 }   // namespace f4m_1424746a0
 
 // @f4 0x142474870
-namespace f4m_142474870 {
 namespace Scaleform {
 namespace Render {
-struct GlyphSlot
-{
-    char pad00[0x48];
-    unsigned int PinCount;   // 0x48
-};
-
-class GlyphQueue
-{
-public:
-    static void PinSlot(GlyphSlot* slot);
-};
-
 // src: PC_PDB_2019 0x142474870
 void GlyphQueue::PinSlot(GlyphSlot* slot)
 {
@@ -748,25 +737,16 @@ void GlyphQueue::PinSlot(GlyphSlot* slot)
 }
 }
 }
-}   // namespace f4m_142474870
 
 // @f4 0x142474880
-namespace f4m_142474880 {
 namespace Scaleform {
 namespace Render {
-class GlyphQueue
-{
-public:
-    void PrintMemStats();
-};
-
 // src: PC_PDB_2019 0x142474880
 void GlyphQueue::PrintMemStats()
 {
 }
 }
 }
-}   // namespace f4m_142474880
 
 // @f4 0x142474890
 namespace f4m_142474890 {

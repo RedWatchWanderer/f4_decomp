@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSScript_Internal_NativeFunctionStub.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x142710070
 namespace f4m_142710070 {
@@ -390,26 +392,8 @@ Value_142710260 Object_142710260::FUN_142710260() const
 }   // namespace f4m_142710260
 
 // @f4 0x142710280
-namespace f4m_142710280 {
 namespace BSScript {
 namespace Internal {
-class VDescTable
-{
-public:
-    char pad00[0x8];
-    unsigned short usParamCount;   // 0x8
-};
-
-class NativeFunctionStub
-{
-public:
-    virtual ~NativeFunctionStub();
-    virtual unsigned int GetParamCount() const;   // slot 5 in the game
-
-    char pad08[0x28];
-    VDescTable kDescTable;   // 0x30
-};
-
 // src: PC_PDB_2019 0x142710280
 unsigned int NativeFunctionStub::GetParamCount() const
 {
@@ -417,7 +401,6 @@ unsigned int NativeFunctionStub::GetParamCount() const
 }
 }
 }
-}   // namespace f4m_142710280
 
 // @f4 0x142710290
 namespace f4m_142710290 {
@@ -489,19 +472,8 @@ bool GetIsNative(const NativeFunctionStub*)
 }   // namespace f4m_1427102b0
 
 // @f4 0x1427102c0
-namespace f4m_1427102c0 {
 namespace BSScript {
 namespace Internal {
-class NativeFunctionStub
-{
-public:
-    virtual ~NativeFunctionStub();
-    virtual bool GetIsStatic() const;   // slot 9 in the game
-
-    char pad08[0x38];
-    bool bStatic;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1427102c0
 bool NativeFunctionStub::GetIsStatic() const
 {
@@ -509,7 +481,6 @@ bool NativeFunctionStub::GetIsStatic() const
 }
 }
 }
-}   // namespace f4m_1427102c0
 
 // @f4 0x1427102d0
 namespace f4m_1427102d0 {
@@ -578,27 +549,14 @@ void* FUN_142710300(UnkObject* self) {
 }   // namespace f4m_142710300
 
 // @f4 0x142710310
-namespace f4m_142710310 {
-namespace BSScript {
-class StackFrame;
-}
-
 namespace BSScript {
 namespace Internal {
-class NativeFunctionStub
-{
-public:
-    virtual ~NativeFunctionStub();
-    virtual void InsertLocals(BSScript::StackFrame&) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x142710310
 void NativeFunctionStub::InsertLocals(BSScript::StackFrame&) const
 {
 }
 }
 }
-}   // namespace f4m_142710310
 
 // @f4 0x142710320
 namespace f4m_142710320 {
@@ -758,16 +716,8 @@ const void* BGSProcedureRangeExecState::FUN_142710450() const
 }   // namespace f4m_142710450
 
 // @f4 0x142710460
-namespace f4m_142710460 {
 namespace BSScript {
 namespace Internal {
-class NativeFunctionStub
-{
-public:
-    virtual ~NativeFunctionStub();
-    virtual bool TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x142710460
 bool NativeFunctionStub::TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const
 {
@@ -776,22 +726,10 @@ bool NativeFunctionStub::TranslateIPToLineNumber(unsigned int, unsigned int& aru
 }
 }
 }
-}   // namespace f4m_142710460
 
 // @f4 0x142710560
-namespace f4m_142710560 {
 namespace BSScript {
 namespace Internal {
-class NativeFunctionStub
-{
-public:
-    virtual ~NativeFunctionStub();
-    virtual bool CanBeCalledFromTasklets() const;   // slot 19 in the game
-
-    char pad08[0x39];
-    bool bCallableFromTasklets;   // 0x41
-};
-
 // src: PC_PDB_2019 0x142710560
 bool NativeFunctionStub::CanBeCalledFromTasklets() const
 {
@@ -799,7 +737,6 @@ bool NativeFunctionStub::CanBeCalledFromTasklets() const
 }
 }
 }
-}   // namespace f4m_142710560
 
 // @f4 0x142710570
 namespace f4m_142710570 {

@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "NavMesh.h"
 
 // @f4 0x14073d020
 namespace f4m_14073d020 {
@@ -625,19 +626,11 @@ int FUN_14073db80(int* field)
 }   // namespace f4m_14073db80
 
 // @f4 0x14073db90
-namespace f4m_14073db90 {
-class NavMesh
-{
-public:
-    bool CanChangeNavmesh();
-};
-
 // src: PC_PDB_2019 0x14073db90
 bool NavMesh::CanChangeNavmesh()
 {
     return true;
 }
-}   // namespace f4m_14073db90
 
 // @f4 0x14073dba0
 namespace f4m_14073dba0 {
@@ -697,18 +690,10 @@ void FUN_14073dba0_Object::FUN_14073dba0()
 }   // namespace f4m_14073dba0
 
 // @f4 0x14073dbc0
-namespace f4m_14073dbc0 {
-class NavMesh
-{
-public:
-    void OnNavmeshErrorDetected();
-};
-
 // src: PC_PDB_2019 0x14073dbc0
 void NavMesh::OnNavmeshErrorDetected()
 {
 }
-}   // namespace f4m_14073dbc0
 
 // @f4 0x14073dbd0
 namespace f4m_14073dbd0 {

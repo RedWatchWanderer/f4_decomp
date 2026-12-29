@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142330000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_HAL.h"
 
 
 // @f4 0x142336010
@@ -25,22 +26,14 @@ void FUN_142336010(Object* apThis)
 }   // namespace f4m_142336010
 
 // @f4 0x142336020
-namespace f4m_142336020 {
 namespace Scaleform {
 namespace Render {
-class HAL
-{
-protected:
-    void checkState_EmitWarnings(unsigned int stateFlags, const char* funcName);
-};
-
 // src: PC_PDB_2019 0x142336020
 void HAL::checkState_EmitWarnings(unsigned int stateFlags, const char* funcName)
 {
 }
 }
 }
-}   // namespace f4m_142336020
 
 // @f4 0x142336030
 namespace f4m_142336030 {

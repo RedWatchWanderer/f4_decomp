@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "ButtonHintBar.h"
 
 // @f4 0x140a010f0
 namespace f4m_140a010f0 {
@@ -775,23 +776,11 @@ uint32_t Object_140a01cb0::FUN_140a01cb0() const
 }   // namespace f4m_140a01cb0
 
 // @f4 0x140a01cc0
-namespace f4m_140a01cc0 {
-class ButtonHintBar
-{
-public:
-    virtual ~ButtonHintBar();
-    bool QIsTopButtonBar() const;
-
-    char pad08[0xc9];
-    bool bIsTopButtonBar;   // 0xD1
-};
-
 // src: PC_PDB_2019 0x140a01cc0
 bool ButtonHintBar::QIsTopButtonBar() const
 {
     return bIsTopButtonBar;
 }
-}   // namespace f4m_140a01cc0
 
 // @f4 0x140a01cd0
 namespace f4m_140a01cd0 {

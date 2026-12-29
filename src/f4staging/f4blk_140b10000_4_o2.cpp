@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include <memory>
+#include "ExamineConfirmMenu.h"
 
 // @f4 0x140b14030
 namespace f4m_140b14030 {
@@ -876,21 +877,13 @@ extern "C" void FUN_140b14e60(ExamineConfirmMenu_140b14e60* self)
 }   // namespace f4m_140b14e60
 
 // @f4 0x140b14ed0
-namespace f4m_140b14ed0 {
 extern bool DAT_145a67189;   // nsExamineConfirmMenu::LastResult
-
-class ExamineConfirmMenu
-{
-public:
-    static bool QLastResult();
-};
 
 // src: PC_PDB_2019 0x140b14ed0
 bool ExamineConfirmMenu::QLastResult()
 {
     return DAT_145a67189;
 }
-}   // namespace f4m_140b14ed0
 
 // @f4 0x140b14ee0
 namespace f4m_140b14ee0 {

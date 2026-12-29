@@ -6,6 +6,9 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BGSLocation.h"
+#include "QueuedPromoteLocationReferencesTask.h"
+#include "QueuedPromoteReferencesTask.h"
 
 // @f4 0x140389030
 namespace f4m_140389030 {
@@ -950,39 +953,12 @@ Range* FUN_140389c30(const Table* table, Range* out)
 }   // namespace f4m_140389c30
 
 // @f4 0x140389c60
-namespace f4m_140389c60 {
-class BGSLocation;
-
-class QueuedPromoteReferencesTask
-{
-public:
-    virtual ~QueuedPromoteReferencesTask();
-    virtual void Finish();   // slot 3 in the game
-
-    char pad08[0x70];
-};
-
-class QueuedPromoteLocationReferencesTask : public QueuedPromoteReferencesTask
-{
-public:
-    virtual void Finish();   // slot 3 in the game
-
-    BGSLocation* pLocation;   // 0x78
-};
-
-class BGSLocation
-{
-public:
-    void FinishLoadingLocation();
-};
-
 // src: PC_PDB_2019 0x140389c60
 void QueuedPromoteLocationReferencesTask::Finish()
 {
     QueuedPromoteReferencesTask::Finish();
     pLocation->FinishLoadingLocation();
 }
-}   // namespace f4m_140389c60
 
 // @f4 0x140389cf0
 namespace f4m_140389cf0 {

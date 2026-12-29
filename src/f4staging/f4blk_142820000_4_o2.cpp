@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSDFLightShader.h"
+#include "FindBloodDecalGeometryVisitor.h"
 
 // @f4 0x142824090
 namespace f4m_142824090 {
@@ -1253,23 +1255,14 @@ uint8_t Object_142824d00::FUN_142824d00()
 }   // namespace f4m_142824d00
 
 // @f4 0x142824d10
-namespace f4m_142824d10 {
 class BSDFLightShader;
-
 extern unsigned int DAT_1438caf9c;   // BSDFLightShader::uiNonOrthoFilter
-
-class BSDFLightShader
-{
-public:
-    static unsigned int QNonOrthoFilter();
-};
 
 // src: PC_PDB_2019 0x142824d10
 unsigned int BSDFLightShader::QNonOrthoFilter()
 {
     return DAT_1438caf9c;
 }
-}   // namespace f4m_142824d10
 
 // @f4 0x142824d20
 namespace f4m_142824d20 {
@@ -1339,23 +1332,11 @@ uint8_t Object_142824d20::FUN_142824d20()
 }   // namespace f4m_142824d20
 
 // @f4 0x142824d30
-namespace f4m_142824d30 {
-class NiAVObject;
-
-class FindBloodDecalGeometryVisitor
-{
-public:
-    NiAVObject* QResult() const;
-
-    NiAVObject* pResult;   // 0x0
-};
-
 // src: PC_PDB_2019 0x142824d30
 NiAVObject* FindBloodDecalGeometryVisitor::QResult() const
 {
     return pResult;
 }
-}   // namespace f4m_142824d30
 
 // @f4 0x142824d40
 namespace f4m_142824d40 {

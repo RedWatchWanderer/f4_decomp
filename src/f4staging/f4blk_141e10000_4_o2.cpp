@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "bhkCharacterStateFlying.h"
 
 // @f4 0x141e14010
 namespace f4m_141e14010 {
@@ -1628,21 +1629,10 @@ unsigned int FUN_141e14db0(const bhkCharacterStateFlying*)
 }   // namespace f4m_141e14db0
 
 // @f4 0x141e14dc0
-namespace f4m_141e14dc0 {
-class bhkCharacterController;
-
-class bhkCharacterStateFlying
-{
-public:
-    virtual ~bhkCharacterStateFlying();
-    virtual void Update(bhkCharacterController& arInput);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141e14dc0
 void bhkCharacterStateFlying::Update(bhkCharacterController& arInput)
 {
 }
-}   // namespace f4m_141e14dc0
 
 // @f4 0x141e14dd0
 namespace f4m_141e14dd0 {

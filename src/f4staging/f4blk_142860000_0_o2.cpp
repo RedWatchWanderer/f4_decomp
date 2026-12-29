@@ -8,6 +8,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "BSComputeShader.h"
 
 // @f4 0x1428600e0
 namespace f4m_1428600e0 {
@@ -155,16 +156,8 @@ void FUN_142860300(unsigned __int64 auiArg0)
 }   // namespace f4m_142860300
 
 // @f4 0x142860370
-namespace f4m_142860370 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723a28;   // BSDFDecals_Compute::pDFDecalCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSDFDecals_Compute {
 // src: PC_PDB_2019 0x142860370
@@ -173,19 +166,10 @@ void ReloadShaders()
     DAT_146723a28->FreeComputeShaders();
 }
 }
-}   // namespace f4m_142860370
 
 // @f4 0x142860390
-namespace f4m_142860390 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723a28;   // BSDFDecals_Compute::pDFDecalCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSDFDecals_Compute {
 // src: PC_PDB_2019 0x142860390
@@ -194,7 +178,6 @@ void KillSDM()
     DAT_146723a28->FreeComputeShaders();
 }
 }
-}   // namespace f4m_142860390
 
 // @f4 0x1428603b0
 namespace f4m_1428603b0 {
@@ -302,16 +285,8 @@ void FUN_1428604b0(unsigned __int64 auiArg0)
 }   // namespace f4m_1428604b0
 
 // @f4 0x142860520
-namespace f4m_142860520 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723a30;   // BSSkinnedDecalCompute::pSkinnedDecalCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSSkinnedDecalCompute {
 // src: PC_PDB_2019 0x142860520
@@ -320,19 +295,10 @@ void ReloadShaders()
     DAT_146723a30->FreeComputeShaders();
 }
 }
-}   // namespace f4m_142860520
 
 // @f4 0x142860540
-namespace f4m_142860540 {
 class BSComputeShader;
-
 extern BSComputeShader* DAT_146723a30;   // BSSkinnedDecalCompute::pSkinnedDecalCS
-
-class BSComputeShader
-{
-public:
-    void FreeComputeShaders();
-};
 
 namespace BSSkinnedDecalCompute {
 // src: PC_PDB_2019 0x142860540
@@ -341,7 +307,6 @@ void KillSDM()
     DAT_146723a30->FreeComputeShaders();
 }
 }
-}   // namespace f4m_142860540
 
 // @f4 0x142860560
 namespace f4m_142860560 {

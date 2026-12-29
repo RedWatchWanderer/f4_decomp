@@ -3,22 +3,14 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include "TESTopic.h"
 
 // @f4 0x14061a1d0
-namespace f4m_14061a1d0 {
-class TESTopic
-{
-public:
-    virtual ~TESTopic();
-    virtual bool IsParentForm();   // slot 60 in the game
-};
-
 // src: PC_PDB_2019 0x14061a1d0
 bool TESTopic::IsParentForm()
 {
     return true;
 }
-}   // namespace f4m_14061a1d0
 
 // @f4 0x14061a1e0
 namespace f4m_14061a1e0 {
@@ -37,19 +29,11 @@ bool TESTopic::FUN_14061a1e0(char c)
 }   // namespace f4m_14061a1e0
 
 // @f4 0x14061a1f0
-namespace f4m_14061a1f0 {
-class TESTopic
-{
-public:
-    static bool IsFormTypeDialogueChild(unsigned char aeType);
-};
-
 // src: PC_PDB_2019 0x14061a1f0
 bool TESTopic::IsFormTypeDialogueChild(unsigned char aeType)
 {
     return aeType == 0x4fu;
 }
-}   // namespace f4m_14061a1f0
 
 // @f4 0x14061a7a0
 namespace f4m_14061a7a0 {

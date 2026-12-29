@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSSpinLock.h"
+#include "BGSSaveLoadGlobalData.h"
 
 // @f4 0x140ce3000
 namespace f4m_140ce3000 {
@@ -439,20 +440,11 @@ unsigned int FUN_140ce36b0(unsigned int* ring, unsigned int index)
 }   // namespace f4m_140ce36b0
 
 // @f4 0x140ce36c0
-namespace f4m_140ce36c0 {
-class BGSSaveLoadGlobalData
-{
-public:
-    static void InitGlobalDataRange(unsigned int, unsigned int);
-    static void InitInitialGlobalData();
-};
-
 // src: PC_PDB_2019 0x140ce36c0
 void BGSSaveLoadGlobalData::InitInitialGlobalData()
 {
     InitGlobalDataRange(0, 0xc);
 }
-}   // namespace f4m_140ce36c0
 
 // @f4 0x140ce36d0
 namespace f4m_140ce36d0 {

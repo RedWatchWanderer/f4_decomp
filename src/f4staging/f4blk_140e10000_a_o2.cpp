@@ -6,6 +6,10 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "CheckCastMagicCasterVisitor.h"
+#include "FindEquippedExtraFunctor.h"
+#include "HasSpellVisitor.h"
+#include "IsCastingMagicCasterVisitor.h"
 
 // @f4 0x140e1a030
 namespace f4m_140e1a030 {
@@ -1146,40 +1150,18 @@ unsigned long long FUN_140e1add0(unsigned long long key)
 }   // namespace f4m_140e1add0
 
 // @f4 0x140e1ae30
-namespace f4m_140e1ae30 {
-class CheckCastMagicCasterVisitor
-{
-public:
-    bool QCastOK() const;
-
-    char pad00[0x8];
-    bool bCastOK;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140e1ae30
 bool CheckCastMagicCasterVisitor::QCastOK() const
 {
     return bCastOK;
 }
-}   // namespace f4m_140e1ae30
 
 // @f4 0x140e1ae40
-namespace f4m_140e1ae40 {
-class IsCastingMagicCasterVisitor
-{
-public:
-    unsigned char QCastersCasting() const;
-
-    char pad00[0xa];
-    unsigned char ucCastersCasting;   // 0xA
-};
-
 // src: PC_PDB_2019 0x140e1ae40
 unsigned char IsCastingMagicCasterVisitor::QCastersCasting() const
 {
     return ucCastersCasting;
 }
-}   // namespace f4m_140e1ae40
 
 // @f4 0x140e1ae50
 namespace f4m_140e1ae50 {
@@ -1209,43 +1191,18 @@ SpellItem* EffectSetting::QEquipAbility() const
 }   // namespace f4m_140e1ae50
 
 // @f4 0x140e1ae60
-namespace f4m_140e1ae60 {
-class ExtraDataList;
-
-class FindEquippedExtraFunctor
-{
-public:
-    const ExtraDataList* QExtra() const;
-
-    char pad00[0x18];
-    const ExtraDataList* pExtra;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140e1ae60
 const ExtraDataList* FindEquippedExtraFunctor::QExtra() const
 {
     return pExtra;
 }
-}   // namespace f4m_140e1ae60
 
 // @f4 0x140e1ae70
-namespace f4m_140e1ae70 {
-class HasSpellVisitor
-{
-public:
-    virtual ~HasSpellVisitor();
-    bool QFound() const;
-
-    char pad08[0x8];
-    bool bFound;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140e1ae70
 bool HasSpellVisitor::QFound() const
 {
     return bFound;
 }
-}   // namespace f4m_140e1ae70
 
 // @f4 0x140e1ae80
 namespace f4m_140e1ae80 {
@@ -1284,22 +1241,11 @@ int FUN_140e1aea0(void)
 }   // namespace f4m_140e1aea0
 
 // @f4 0x140e1aeb0
-namespace f4m_140e1aeb0 {
-class IsCastingMagicCasterVisitor
-{
-public:
-    bool QIsCasting(unsigned char aucCasters) const;
-
-    char pad00[0xa];
-    unsigned char ucCastersCasting;   // 0xA
-};
-
 // src: PC_PDB_2019 0x140e1aeb0
 bool IsCastingMagicCasterVisitor::QIsCasting(unsigned char aucCasters) const
 {
     return (ucCastersCasting & aucCasters) != 0;
 }
-}   // namespace f4m_140e1aeb0
 
 // @f4 0x140e1aec0
 namespace f4m_140e1aec0 {

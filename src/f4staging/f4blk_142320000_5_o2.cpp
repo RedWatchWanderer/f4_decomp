@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "Scaleform_Render_TreeCacheRoot.h"
+#include "Scaleform_Render_VertexPath.h"
 
 // @f4 0x142325030
 namespace f4m_142325030 {
@@ -79,25 +81,14 @@ Owner_142325090* FUN_142325090(Member_142325090* member)
 }   // namespace f4m_142325090
 
 // @f4 0x1423250a0
-namespace f4m_1423250a0 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual void GetMesh(unsigned int, TessMesh*) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1423250a0
 void VertexPath::GetMesh(unsigned int, TessMesh*) const
 {
 }
 }
 }
-}   // namespace f4m_1423250a0
 
 // @f4 0x1423250b0
 namespace f4m_1423250b0 {
@@ -191,16 +182,8 @@ void* FUN_1423250b0_Object::FUN_1423250b0() const
 }   // namespace f4m_1423250b0
 
 // @f4 0x1423250e0
-namespace f4m_1423250e0 {
 namespace Scaleform {
 namespace Render {
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual unsigned int GetMeshCount() const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1423250e0
 unsigned int VertexPath::GetMeshCount() const
 {
@@ -208,19 +191,10 @@ unsigned int VertexPath::GetMeshCount() const
 }
 }
 }
-}   // namespace f4m_1423250e0
 
 // @f4 0x1423250f0
-namespace f4m_1423250f0 {
 namespace Scaleform {
 namespace Render {
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1423250f0
 unsigned int VertexPath::GetMeshTriangleCount(unsigned int) const
 {
@@ -228,19 +202,10 @@ unsigned int VertexPath::GetMeshTriangleCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_1423250f0
 
 // @f4 0x142325100
-namespace f4m_142325100 {
 namespace Scaleform {
 namespace Render {
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x142325100
 unsigned int VertexPath::GetMeshVertexCount(unsigned int) const
 {
@@ -248,18 +213,10 @@ unsigned int VertexPath::GetMeshVertexCount(unsigned int) const
 }
 }
 }
-}   // namespace f4m_142325100
 
 // @f4 0x142325110
-namespace f4m_142325110 {
 namespace Scaleform {
 namespace Render {
-class TreeCacheRoot
-{
-public:
-    TreeCacheRoot* GetThis();
-};
-
 // src: PC_PDB_2019 0x142325110
 TreeCacheRoot* TreeCacheRoot::GetThis()
 {
@@ -267,7 +224,6 @@ TreeCacheRoot* TreeCacheRoot::GetThis()
 }
 }
 }
-}   // namespace f4m_142325110
 
 // @f4 0x142325120
 namespace f4m_142325120 {
@@ -303,35 +259,18 @@ void* Unk142325120::FUN_142325120()
 }   // namespace f4m_142325120
 
 // @f4 0x142325130
-namespace f4m_142325130 {
 namespace Scaleform {
 namespace Render {
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual void GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x142325130
 void VertexPath::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
 }
 }
-}   // namespace f4m_142325130
 
 // @f4 0x142325140
-namespace f4m_142325140 {
 namespace Scaleform {
 namespace Render {
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual unsigned int GetVertexCount() const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x142325140
 unsigned int VertexPath::GetVertexCount() const
 {
@@ -339,22 +278,10 @@ unsigned int VertexPath::GetVertexCount() const
 }
 }
 }
-}   // namespace f4m_142325140
 
 // @f4 0x142325150
-namespace f4m_142325150 {
 namespace Scaleform {
 namespace Render {
-struct TessMesh;
-struct TessVertex;
-
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual unsigned int GetVertices(TessMesh*, TessVertex*, unsigned int) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x142325150
 unsigned int VertexPath::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 {
@@ -362,7 +289,6 @@ unsigned int VertexPath::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 }
 }
 }
-}   // namespace f4m_142325150
 
 // @f4 0x142325160
 namespace f4m_142325160 {

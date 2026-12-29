@@ -6,27 +6,14 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSDefaultObject.h"
 
 // @f4 0x1402d2020
-namespace f4m_1402d2020 {
-class TESForm;
-
-class BGSDefaultObject
-{
-public:
-    virtual ~BGSDefaultObject();
-    virtual void ClearDataComponent();   // slot 3 in the game
-
-    char pad08[0x18];
-    TESForm* pForm;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1402d2020
 void BGSDefaultObject::ClearDataComponent()
 {
     pForm = NULL;
 }
-}   // namespace f4m_1402d2020
 
 // @f4 0x1402d2030
 namespace f4m_1402d2030 {

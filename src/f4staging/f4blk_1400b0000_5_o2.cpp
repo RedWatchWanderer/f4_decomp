@@ -5,6 +5,13 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
+#include "BGSSaveFormBuffer.h"
+#include "BSExtraData.h"
+#include "ExtraMissingRefIDs.h"
+#include "ExtraOcclusionPlaneRefData.h"
+#include "ExtraPatrolRefData.h"
+#include "ExtraPortalRefData.h"
+#include "MapMarkerData.h"
 
 // @f4 0x1400b5000
 namespace f4m_1400b5000 {
@@ -951,23 +958,11 @@ void MagicCaster::SetDualCasting(bool /*abDualCasting*/)
 }   // namespace f4m_1400b5df0
 
 // @f4 0x1400b5e00
-namespace f4m_1400b5e00 {
-class ExtraMissingRefIDs
-{
-public:
-    virtual ~ExtraMissingRefIDs();
-    void SetEnableParentID(unsigned int auiID);
-
-    char pad08[0x28];
-    unsigned int uiEnableParentID;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1400b5e00
 void ExtraMissingRefIDs::SetEnableParentID(unsigned int auiID)
 {
     uiEnableParentID = auiID;
 }
-}   // namespace f4m_1400b5e00
 
 // @f4 0x1400b5e10
 namespace f4m_1400b5e10 {
@@ -991,23 +986,11 @@ void ExtraEssentialProtected::SetEssential(ExtraEssentialProtected::Status aStat
 }   // namespace f4m_1400b5e10
 
 // @f4 0x1400b5e20
-namespace f4m_1400b5e20 {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    void SetExtraType(unsigned char acType);
-
-    char pad08[0xa];
-    unsigned char cEtype;   // 0x12
-};
-
 // src: PC_PDB_2019 0x1400b5e20
 void BSExtraData::SetExtraType(unsigned char acType)
 {
     cEtype = acType;
 }
-}   // namespace f4m_1400b5e20
 
 // @f4 0x1400b5e30
 namespace f4m_1400b5e30 {
@@ -1016,17 +999,6 @@ void SetFlagMask_1400b5e30(Flags18* s, uint32_t mask, bool set) { if (set) s->fl
 }   // namespace f4m_1400b5e30
 
 // @f4 0x1400b5e40
-namespace f4m_1400b5e40 {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    void SetFlags(unsigned short ausFlags, bool abTF);
-
-    char pad08[0x8];
-    unsigned short usFlags;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1400b5e40
 void BSExtraData::SetFlags(unsigned short ausFlags, bool abTF)
 {
@@ -1034,46 +1006,20 @@ void BSExtraData::SetFlags(unsigned short ausFlags, bool abTF)
       ? (usFlags | ausFlags)
       : (usFlags & ~ausFlags);
 }
-}   // namespace f4m_1400b5e40
 
 // @f4 0x1400b5e60
-namespace f4m_1400b5e60 {
-class MapMarkerData
-{
-public:
-    void SetFlags(unsigned char acFlags);
-
-    char pad00[0x10];
-    unsigned char cFlags;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1400b5e60
 void MapMarkerData::SetFlags(unsigned char acFlags)
 {
     cFlags = acFlags;
 }
-}   // namespace f4m_1400b5e60
 
 // @f4 0x1400b5e70
-namespace f4m_1400b5e70 {
-class TESForm;
-
-class BGSSaveFormBuffer
-{
-public:
-    virtual ~BGSSaveFormBuffer();
-    void SetForm(TESForm* apForm);
-
-    char pad08[0x20];
-    TESForm* pForm;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1400b5e70
 void BGSSaveFormBuffer::SetForm(TESForm* apForm)
 {
     pForm = apForm;
 }
-}   // namespace f4m_1400b5e70
 
 // @f4 0x1400b5e80
 namespace f4m_1400b5e80 {
@@ -1221,25 +1167,11 @@ void FUN_1400b5f40(Obj* self, void* v) { self->m_value = v; }
 }   // namespace f4m_1400b5f40
 
 // @f4 0x1400b5f50
-namespace f4m_1400b5f50 {
-class OcclusionPlaneLinkedRefData;
-
-class ExtraOcclusionPlaneRefData
-{
-public:
-    virtual ~ExtraOcclusionPlaneRefData();
-    void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* apData);
-
-    char pad08[0x10];
-    OcclusionPlaneLinkedRefData* pData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400b5f50
 void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* apData)
 {
     pData = apData;
 }
-}   // namespace f4m_1400b5f50
 
 // @f4 0x1400b5f60
 namespace f4m_1400b5f60 {
@@ -1265,25 +1197,11 @@ void FUN_1400b5f70(Self1400b5f70* self, int* src) { self->value = *src; }
 }   // namespace f4m_1400b5f70
 
 // @f4 0x1400b5f80
-namespace f4m_1400b5f80 {
-class PatrolRefData;
-
-class ExtraPatrolRefData
-{
-public:
-    virtual ~ExtraPatrolRefData();
-    void SetPatrolRefData(PatrolRefData* apPatrolRefData);
-
-    char pad08[0x10];
-    PatrolRefData* pPatrolData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400b5f80
 void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* apPatrolRefData)
 {
     pPatrolData = apPatrolRefData;
 }
-}   // namespace f4m_1400b5f80
 
 // @f4 0x1400b5f90
 namespace f4m_1400b5f90 {
@@ -1322,25 +1240,11 @@ void SetThirdFlag(Record_1400b5fa0* record, bool enabled)
 }   // namespace f4m_1400b5fa0
 
 // @f4 0x1400b5fb0
-namespace f4m_1400b5fb0 {
-class PortalLinkedRefData;
-
-class ExtraPortalRefData
-{
-public:
-    virtual ~ExtraPortalRefData();
-    void SetPortalLinkedRefData(PortalLinkedRefData* apData);
-
-    char pad08[0x10];
-    PortalLinkedRefData* pData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400b5fb0
 void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* apData)
 {
     pData = apData;
 }
-}   // namespace f4m_1400b5fb0
 
 // @f4 0x1400b5fc0
 namespace f4m_1400b5fc0 {

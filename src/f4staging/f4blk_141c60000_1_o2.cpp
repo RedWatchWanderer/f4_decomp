@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiMeshParticleSystem.h"
+#include "NiPSysData.h"
+#include "NiParticleInfo.h"
+#include "NiParticleSystem.h"
 
 // @f4 0x141c61080
 namespace f4m_141c61080 {
@@ -46,41 +50,18 @@ void* FUN_141c61090(C* self)
 }   // namespace f4m_141c61090
 
 // @f4 0x141c610a0
-namespace f4m_141c610a0 {
-class NiPSysData
-{
-public:
-    virtual ~NiPSysData();
-    float* GetRotationSpeeds();
-
-    char pad08[0x90];
-    float* m_pfRotationSpeeds;   // 0x98
-};
-
 // src: PC_PDB_2019 0x141c610a0
 float* NiPSysData::GetRotationSpeeds()
 {
     return m_pfRotationSpeeds;
 }
-}   // namespace f4m_141c610a0
 
 // @f4 0x141c610b0
-namespace f4m_141c610b0 {
-class NiParticleInfo
-{
-public:
-    float QAge() const;
-
-    char pad00[0xc];
-    float m_fAge;   // 0xC
-};
-
 // src: PC_PDB_2019 0x141c610b0
 float NiParticleInfo::QAge() const
 {
     return m_fAge;
 }
-}   // namespace f4m_141c610b0
 
 // @f4 0x141c610c0
 namespace f4m_141c610c0 {
@@ -118,22 +99,11 @@ void Object_141c610d0::FUN_141c610d0(Inner_141c610d0* a_object)
 }   // namespace f4m_141c610d0
 
 // @f4 0x141c610f0
-namespace f4m_141c610f0 {
-class NiParticleInfo
-{
-public:
-    void SetLastUpdate(float aLastUpdate);
-
-    char pad00[0x14];
-    float m_fLastUpdate;   // 0x14
-};
-
 // src: PC_PDB_2019 0x141c610f0
 void NiParticleInfo::SetLastUpdate(float aLastUpdate)
 {
     m_fLastUpdate = aLastUpdate;
 }
-}   // namespace f4m_141c610f0
 
 // @f4 0x141c61230
 namespace f4m_141c61230 {
@@ -239,124 +209,39 @@ void FUN_141c61330(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_141c61330
 
 // @f4 0x141c61370
-namespace f4m_141c61370 {
-class NiStream;
-
-class NiParticleSystem
-{
-public:
-    virtual ~NiParticleSystem();
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
-class NiMeshParticleSystem : public NiParticleSystem
-{
-public:
-    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x141c61370
 void NiMeshParticleSystem::LoadBinary(NiStream& kStream)
 {
     NiParticleSystem::LoadBinary(kStream);
 }
-}   // namespace f4m_141c61370
 
 // @f4 0x141c61380
-namespace f4m_141c61380 {
-class NiStream;
-
-class NiParticleSystem
-{
-public:
-    virtual ~NiParticleSystem();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiMeshParticleSystem : public NiParticleSystem
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141c61380
 void NiMeshParticleSystem::LinkObject(NiStream& kStream)
 {
     NiParticleSystem::LinkObject(kStream);
 }
-}   // namespace f4m_141c61380
 
 // @f4 0x141c61390
-namespace f4m_141c61390 {
-class NiStream;
-
-class NiParticleSystem
-{
-public:
-    virtual ~NiParticleSystem();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiMeshParticleSystem : public NiParticleSystem
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141c61390
 bool NiMeshParticleSystem::RegisterStreamables(NiStream& kStream)
 {
     return NiParticleSystem::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c61390
 
 // @f4 0x141c613a0
-namespace f4m_141c613a0 {
-class NiStream;
-
-class NiParticleSystem
-{
-public:
-    virtual ~NiParticleSystem();
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
-class NiMeshParticleSystem : public NiParticleSystem
-{
-public:
-    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x141c613a0
 void NiMeshParticleSystem::SaveBinary(NiStream& kStream)
 {
     NiParticleSystem::SaveBinary(kStream);
 }
-}   // namespace f4m_141c613a0
 
 // @f4 0x141c613b0
-namespace f4m_141c613b0 {
-class NiObject;
-
-class NiParticleSystem
-{
-public:
-    virtual ~NiParticleSystem();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiMeshParticleSystem : public NiParticleSystem
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141c613b0
 bool NiMeshParticleSystem::IsEqual(NiObject* pkObject)
 {
     return NiParticleSystem::IsEqual(pkObject);
 }
-}   // namespace f4m_141c613b0
 
 // @f4 0x141c61480
 namespace f4m_141c61480 {
@@ -862,15 +747,6 @@ float FUN_141c61920(uint64_t arg1)
 }   // namespace f4m_141c61920
 
 // @f4 0x141c61980
-namespace f4m_141c61980 {
-class NiObject;
-
-class NiMeshParticleSystem
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_NiMeshParticleSystem {
 // src: PC_PDB_2019 0x141c61980
 NiObject* Create()
@@ -878,7 +754,6 @@ NiObject* Create()
     return NiMeshParticleSystem::CreateObject();
 }
 }
-}   // namespace f4m_141c61980
 
 // @f4 0x141c61990
 namespace f4m_141c61990 {

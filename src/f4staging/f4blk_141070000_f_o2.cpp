@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141070000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatMagicCaster.h"
 
 
 // @f4 0x14107f000
@@ -648,21 +649,10 @@ void FUN_14107f2d0(CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMag
 }   // namespace f4m_14107f2d0
 
 // @f4 0x14107f2e0
-namespace f4m_14107f2e0 {
-class CombatController;
-class CombatInventoryItemMagic;
-
-class CombatMagicCaster
-{
-public:
-    static void Equip(const CombatController*, const CombatInventoryItemMagic*);
-};
-
 // src: PC_PDB_2019 0x14107f2e0
 void CombatMagicCaster::Equip(const CombatController*, const CombatInventoryItemMagic*)
 {
 }
-}   // namespace f4m_14107f2e0
 
 // @f4 0x14107f2f0
 namespace f4m_14107f2f0 {

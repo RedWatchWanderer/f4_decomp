@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BSResource_MemoryFileStream.h"
 
 // @f4 0x141b8e020
 namespace f4m_141b8e020 {
@@ -293,22 +294,12 @@ void FUN_141b8e410(void*, void* block)
 }   // namespace f4m_141b8e410
 
 // @f4 0x141b8e540
-namespace f4m_141b8e540 {
 namespace BSResource {
-class MemoryFileStream
-{
-public:
-    virtual ~MemoryFileStream();
-private:
-    virtual void DoClose();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141b8e540
 void MemoryFileStream::DoClose()
 {
 }
 }
-}   // namespace f4m_141b8e540
 
 // @f4 0x141b8e550
 namespace f4m_141b8e550 {

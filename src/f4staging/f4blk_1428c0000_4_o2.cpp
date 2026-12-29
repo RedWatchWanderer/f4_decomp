@@ -7,6 +7,9 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSDFLightShader.h"
+#include "BSLightingShaderPropertyFloatController.h"
+#include "NiFloatInterpController.h"
 
 // @f4 0x1428c4290
 namespace f4m_1428c4290 {
@@ -97,19 +100,11 @@ void BSDFLightShader::FUN_1428c4290()
 }   // namespace f4m_1428c4290
 
 // @f4 0x1428c43b0
-namespace f4m_1428c43b0 {
-class BSDFLightShader
-{
-public:
-    unsigned int GetShaderDeclFromID(unsigned int auiID);
-};
-
 // src: PC_PDB_2019 0x1428c43b0
 unsigned int BSDFLightShader::GetShaderDeclFromID(unsigned int auiID)
 {
     return 0;
 }
-}   // namespace f4m_1428c43b0
 
 // @f4 0x1428c43c0
 namespace f4m_1428c43c0 {
@@ -399,28 +394,11 @@ void FUN_1428c4870(BSLightingShaderPropertyFloatController* controller, NiStream
 }   // namespace f4m_1428c4870
 
 // @f4 0x1428c48c0
-namespace f4m_1428c48c0 {
-class NiStream;
-
-class NiFloatInterpController
-{
-public:
-    virtual ~NiFloatInterpController();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSLightingShaderPropertyFloatController : public NiFloatInterpController
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1428c48c0
 bool BSLightingShaderPropertyFloatController::RegisterStreamables(NiStream& kStream)
 {
     return NiFloatInterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c48c0
 
 // @f4 0x1428c48d0
 namespace f4m_1428c48d0 {
@@ -461,28 +439,11 @@ void FUN_1428c48d0(Source* object, Holder* holder)
 }   // namespace f4m_1428c48d0
 
 // @f4 0x1428c4920
-namespace f4m_1428c4920 {
-class NiObject;
-
-class NiFloatInterpController
-{
-public:
-    virtual ~NiFloatInterpController();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSLightingShaderPropertyFloatController : public NiFloatInterpController
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1428c4920
 bool BSLightingShaderPropertyFloatController::IsEqual(NiObject* pkObject)
 {
     return NiFloatInterpController::IsEqual(pkObject);
 }
-}   // namespace f4m_1428c4920
 
 // @f4 0x1428c4930
 namespace f4m_1428c4930 {
@@ -808,15 +769,6 @@ void BSLightingShaderPropertyFloatController::FUN_1428c4cb0(float& value) const
 }   // namespace f4m_1428c4cb0
 
 // @f4 0x1428c4ce0
-namespace f4m_1428c4ce0 {
-class NiObject;
-
-class BSLightingShaderPropertyFloatController
-{
-public:
-    static NiObject* CreateObject();
-};
-
 namespace CreateNS_BSLightingShaderPropertyFloatController {
 // src: PC_PDB_2019 0x1428c4ce0
 NiObject* Create()
@@ -824,7 +776,6 @@ NiObject* Create()
     return BSLightingShaderPropertyFloatController::CreateObject();
 }
 }
-}   // namespace f4m_1428c4ce0
 
 // @f4 0x1428c4cf0
 namespace f4m_1428c4cf0 {
@@ -1046,42 +997,18 @@ int FUN_1428c4ec0(void)
 }   // namespace f4m_1428c4ec0
 
 // @f4 0x1428c4ed0
-namespace f4m_1428c4ed0 {
-class BSLightingShaderPropertyFloatController
-{
-public:
-    virtual ~BSLightingShaderPropertyFloatController();
-    unsigned int QType() const;
-
-    char pad08[0x48];
-    unsigned int uiType;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1428c4ed0
 unsigned int BSLightingShaderPropertyFloatController::QType() const
 {
     return uiType;
 }
-}   // namespace f4m_1428c4ed0
 
 // @f4 0x1428c4ee0
-namespace f4m_1428c4ee0 {
-class BSLightingShaderPropertyFloatController
-{
-public:
-    virtual ~BSLightingShaderPropertyFloatController();
-    void SetType(unsigned int auiType);
-
-    char pad08[0x48];
-    unsigned int uiType;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1428c4ee0
 void BSLightingShaderPropertyFloatController::SetType(unsigned int auiType)
 {
     uiType = auiType;
 }
-}   // namespace f4m_1428c4ee0
 
 // @f4 0x1428c4ef0
 namespace f4m_1428c4ef0 {

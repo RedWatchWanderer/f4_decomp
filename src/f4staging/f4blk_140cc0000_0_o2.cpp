@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "JobListManager_JOBFUNC.h"
 
 // @f4 0x140cc0000
 namespace f4m_140cc0000 {
@@ -304,19 +305,12 @@ void Thread_140cc0640::FUN_140cc0640()
 }   // namespace f4m_140cc0640
 
 // @f4 0x140cc06a0
-namespace f4m_140cc06a0 {
 namespace JobListManager {
-struct JOBFUNC
-{
-    static void SigSync(void*);
-};
-
 // src: PC_PDB_2019 0x140cc06a0
 void JOBFUNC::SigSync(void*)
 {
 }
 }
-}   // namespace f4m_140cc06a0
 
 // @f4 0x140cc06d0
 namespace f4m_140cc06d0 {

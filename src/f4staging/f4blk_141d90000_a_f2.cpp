@@ -3,20 +3,9 @@
 #include "f4_common.h"
 #include <math.h>
 #include "hkPlanarPrelude.h"
+#include "bhkCharacterController.h"
 
 // @f4 0x141d9a7a0
-namespace f4m_141d9a7a0 {
-class bhkCharacterController
-{
-public:
-    virtual ~bhkCharacterController();
-    void SetRotationModifier(float afRotationMod, float afTime);
-
-    char pad08[0x304];
-    float fRotMod;   // 0x30C
-    float fRotModTime;   // 0x310
-};
-
 // src: PC_PDB_2019 0x141d9a7a0
 void bhkCharacterController::SetRotationModifier(float afRotationMod, float afTime)
 {
@@ -25,7 +14,6 @@ void bhkCharacterController::SetRotationModifier(float afRotationMod, float afTi
         fRotModTime = afTime;
     }
 }
-}   // namespace f4m_141d9a7a0
 
 // @f4 0x141d9a7e0
 namespace f4m_141d9a7e0 {

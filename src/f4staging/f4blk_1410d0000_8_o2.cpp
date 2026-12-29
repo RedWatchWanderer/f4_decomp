@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include <stdint.h>
+#include "CombatAcquireObject.h"
+#include "CombatBehaviorContextAcquireObject.h"
 
 // @f4 0x1410d80c0
 namespace f4m_1410d80c0 {
@@ -726,29 +728,11 @@ void Context140886780::FUN_1410d8bc0(void* arg2)
 }   // namespace f4m_1410d8bc0
 
 // @f4 0x1410d8d00
-namespace f4m_1410d8d00 {
-class CombatAcquireObject
-{
-public:
-    char pad00[0x18];
-    float fRadius;   // 0x18
-};
-
-class CombatBehaviorContextAcquireObject
-{
-public:
-    bool QHasSecondaryObject() const;
-
-    char pad00[0x30];
-    CombatAcquireObject SecondaryObject;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1410d8d00
 bool CombatBehaviorContextAcquireObject::QHasSecondaryObject() const
 {
     return !(SecondaryObject.fRadius < 0.0f);
 }
-}   // namespace f4m_1410d8d00
 
 // @f4 0x1410d8d10
 namespace f4m_1410d8d10 {

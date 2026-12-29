@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include <cmath>
+#include "Scaleform_GFx_AS3_Classes_fl_Math.h"
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a3970
 namespace f4m_1421a3970 {
@@ -283,7 +285,6 @@ void Date::UTC(Value& result, unsigned int argc, const Value* const argv)
 }   // namespace f4m_1421a3b40
 
 // @f4 0x1421a3bb0
-namespace f4m_1421a3bb0 {
 extern double DAT_142ec3ad8;   // 86400000.0
 extern double DAT_142d264e0;   // 4.0
 extern double DAT_142ec3a70;   // 7.0
@@ -293,12 +294,6 @@ namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    static int WeekDay(double time);
-};
-
 // src: PC_PDB_2019 0x1421a3bb0
 int Date::WeekDay(double time)
 {
@@ -312,7 +307,6 @@ int Date::WeekDay(double time)
 }
 }
 }
-}   // namespace f4m_1421a3bb0
 
 // @f4 0x1421a3bf0
 namespace f4m_1421a3bf0 {
@@ -391,18 +385,11 @@ void Math::abs(double& result, double x) {
 }   // namespace f4m_1421a3e50
 
 // @f4 0x1421a3ea0
-namespace f4m_1421a3ea0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl {
-class Math
-{
-public:
-    void acos(double& result, double x);
-};
-
 // src: PC_PDB_2019 0x1421a3ea0
 void Math::acos(double& result, double x)
 {
@@ -413,4 +400,4 @@ void Math::acos(double& result, double x)
 }
 }
 }
-}   // namespace f4m_1421a3ea0
+

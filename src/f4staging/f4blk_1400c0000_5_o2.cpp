@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "ExtraPowerArmor.h"
 
 // @f4 0x1400c5120
 namespace f4m_1400c5120 {
@@ -396,20 +397,10 @@ void FUN_1400c5dc0(ReferenceState* state, SaveReader* reader)
 }   // namespace f4m_1400c5dc0
 
 // @f4 0x1400c5e70
-namespace f4m_1400c5e70 {
-class Actor;
-
-class ExtraPowerArmor
-{
-public:
-    void FinishLoadGame(Actor&);
-};
-
 // src: PC_PDB_2019 0x1400c5e70
 void ExtraPowerArmor::FinishLoadGame(Actor&)
 {
 }
-}   // namespace f4m_1400c5e70
 
 // @f4 0x1400c5e80
 namespace f4m_1400c5e80 {

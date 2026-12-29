@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_HeapMH_AllocEngineMH.h"
 
 // @f4 0x14211f020
 namespace f4m_14211f020 {
@@ -109,22 +110,14 @@ extern "C" void FUN_14211f0c0(void* self, void* a, uint8_t b)
 }   // namespace f4m_14211f0c0
 
 // @f4 0x14211f1a0
-namespace f4m_14211f1a0 {
 namespace Scaleform {
 namespace HeapMH {
-class AllocEngineMH
-{
-public:
-    void FreeAll();
-};
-
 // src: PC_PDB_2019 0x14211f1a0
 void AllocEngineMH::FreeAll()
 {
 }
 }
 }
-}   // namespace f4m_14211f1a0
 
 // @f4 0x14211f1b0
 namespace f4m_14211f1b0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <windows.h>
+#include "TESFile.h"
 
 // @f4 0x14012f470
 namespace f4m_14012f470 {
@@ -292,18 +293,6 @@ bool Owner_14012f770::FUN_14012f770(void* a)
 }   // namespace f4m_14012f770
 
 // @f4 0x14012f980
-namespace f4m_14012f980 {
-class TESFile
-{
-public:
-    TESFile* GetIndexFile(unsigned int index);
-
-    char pad00[0x358];
-    unsigned int iMasterCount;   // 0x358
-    char pad35C[0x4];
-    TESFile** m_pMasterPtrs;   // 0x360
-};
-
 // src: PC_PDB_2019 0x14012f980
 TESFile* TESFile::GetIndexFile(unsigned int index)
 {
@@ -316,7 +305,6 @@ TESFile* TESFile::GetIndexFile(unsigned int index)
         return NULL;
     return masters[index - 1];
 }
-}   // namespace f4m_14012f980
 
 // @f4 0x14012f9b0
 namespace f4m_14012f9b0 {
@@ -390,18 +378,9 @@ uint32_t TableObj::FUN_14012fa00(const void* target) {
 }   // namespace f4m_14012fa00
 
 // @f4 0x14012fa40
-namespace f4m_14012fa40 {
-class TESFile
-{
-public:
-    void ClearMasters();
-protected:
-    void ClearMasterLists();
-};
-
 // src: PC_PDB_2019 0x14012fa40
 void TESFile::ClearMasters()
 {
     ClearMasterLists();
 }
-}   // namespace f4m_14012fa40
+

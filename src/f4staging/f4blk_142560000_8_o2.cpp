@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "PathFollowerStateFollowPathToParameter.h"
 
 // @f4 0x142568010
 namespace f4m_142568010 {
@@ -220,23 +221,11 @@ void FUN_142568230(S* self, A* a2, R** a3, float f, bool b1, float f2, void* p, 
 }   // namespace f4m_142568230
 
 // @f4 0x1425682d0
-namespace f4m_1425682d0 {
-class PathFollowerStateFollowPathToParameter
-{
-public:
-    virtual ~PathFollowerStateFollowPathToParameter();
-    void Init();
-
-    char pad08[0x30];
-    bool bActorVectorToPathContributing;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1425682d0
 void PathFollowerStateFollowPathToParameter::Init()
 {
     bActorVectorToPathContributing = false;
 }
-}   // namespace f4m_1425682d0
 
 // @f4 0x142568850
 namespace f4m_142568850 {
@@ -594,51 +583,26 @@ bool FUN_142568aa0(MovementPath *path, const PathVector &motion, float tolerance
 }   // namespace f4m_142568aa0
 
 // @f4 0x142568cd0
-namespace f4m_142568cd0 {
 class NiPoint3A;
-struct PathFollowerStateUpdateData;
-
-class PathFollowerStateFollowPathToParameter
-{
-public:
-    static bool ComputeCurrentMovementDirection(const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection);
-private:
-    static bool ComputeCurrentMovementDirection(const PathFollowerStateUpdateData& arData, bool& arbActorVectorToPathContributing, NiPoint3A& arRetDirection);
-};
 
 // src: PC_PDB_2019 0x142568cd0
-bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection)
+bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(
+    const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection)
 {
     bool result = false;
     return PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(arData, result, arRetDirection);
 }
-}   // namespace f4m_142568cd0
 
 // @f4 0x142568d00
-namespace f4m_142568d00 {
 class NiPoint3A;
-struct PathFollowerStateUpdateData;
-
-class PathFollowerStateFollowPathToParameter
-{
-public:
-    virtual ~PathFollowerStateFollowPathToParameter();
-    bool ComputePotentialMovementDirection(const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection) const;
-private:
-    static bool ComputeCurrentMovementDirection(const PathFollowerStateUpdateData& arData, bool& arbActorVectorToPathContributing, NiPoint3A& arRetDirection);
-
-public:
-    char pad08[0x30];
-    bool bActorVectorToPathContributing;   // 0x38
-};
 
 // src: PC_PDB_2019 0x142568d00
-bool PathFollowerStateFollowPathToParameter::ComputePotentialMovementDirection(const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection) const
+bool PathFollowerStateFollowPathToParameter::ComputePotentialMovementDirection(
+    const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection) const
 {
     bool flag = bActorVectorToPathContributing;
     return ComputeCurrentMovementDirection(arData, flag, arRetDirection);
 }
-}   // namespace f4m_142568d00
 
 // @f4 0x142568f80
 namespace f4m_142568f80 {

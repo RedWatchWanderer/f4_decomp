@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142170000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 
 // @f4 0x14217d460
@@ -221,25 +222,11 @@ void FUN_14217d4e0(Object* apArg1, Object7* apArg2)
 }   // namespace f4m_14217d4e0
 
 // @f4 0x14217dc40
-namespace f4m_14217dc40 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3toDateString(Scaleform::GFx::ASString& result);
-    void AS3toLocaleDateString(Scaleform::GFx::ASString& result);
-};
-
 // src: PC_PDB_2019 0x14217dc40
 void Date::AS3toLocaleDateString(Scaleform::GFx::ASString& result)
 {
@@ -250,28 +237,13 @@ void Date::AS3toLocaleDateString(Scaleform::GFx::ASString& result)
 }
 }
 }
-}   // namespace f4m_14217dc40
 
 // @f4 0x14217dcd0
-namespace f4m_14217dcd0 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3toString(Scaleform::GFx::ASString& result);
-    void AS3toLocaleString(Scaleform::GFx::ASString& result);
-};
-
 // src: PC_PDB_2019 0x14217dcd0
 void Date::AS3toLocaleString(Scaleform::GFx::ASString& result)
 {
@@ -282,7 +254,6 @@ void Date::AS3toLocaleString(Scaleform::GFx::ASString& result)
 }
 }
 }
-}   // namespace f4m_14217dcd0
 
 // @f4 0x14217dce0
 namespace f4m_14217dce0 {
@@ -296,25 +267,11 @@ void FUN_14217dce0(void)
 }   // namespace f4m_14217dce0
 
 // @f4 0x14217dcf0
-namespace f4m_14217dcf0 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl {
-class Date
-{
-public:
-    void AS3toTimeString(Scaleform::GFx::ASString& result);
-    void AS3toLocaleTimeString(Scaleform::GFx::ASString& result);
-};
-
 // src: PC_PDB_2019 0x14217dcf0
 void Date::AS3toLocaleTimeString(Scaleform::GFx::ASString& result)
 {
@@ -325,7 +282,6 @@ void Date::AS3toLocaleTimeString(Scaleform::GFx::ASString& result)
 }
 }
 }
-}   // namespace f4m_14217dcf0
 
 // @f4 0x14217dd80
 namespace f4m_14217dd80 {

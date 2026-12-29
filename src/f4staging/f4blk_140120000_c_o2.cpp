@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSImagespaceShaderLensFlare.h"
+#include "BSLensFlareRenderData.h"
 
 // @f4 0x14012c0b0
 namespace f4m_14012c0b0 {
@@ -722,24 +724,8 @@ void FUN_14012ce40(PointerArray* array, uint16_t newSize)
 }   // namespace f4m_14012ce40
 
 // @f4 0x14012cf40
-namespace f4m_14012cf40 {
 class BSImagespaceShaderLensFlare;
-class BSLensFlareRenderData;
-
 extern BSLensFlareRenderData* DAT_146722bd0;   // BSImagespaceShaderLensFlare::pSolarLensFlare_DO
-
-class BSLensFlareRenderData
-{
-public:
-    void ClearTextures();
-    void LoadTextures();
-};
-
-class BSImagespaceShaderLensFlare
-{
-public:
-    static void SetSolarLensFlareDO(BSLensFlareRenderData* apSolarLensFlare_DO);
-};
 
 // src: PC_PDB_2019 0x14012cf40
 void BSImagespaceShaderLensFlare::SetSolarLensFlareDO(BSLensFlareRenderData* apSolarLensFlare_DO)
@@ -754,4 +740,4 @@ void BSImagespaceShaderLensFlare::SetSolarLensFlareDO(BSLensFlareRenderData* apS
         }
     }
 }
-}   // namespace f4m_14012cf40
+

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141df0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkpLinearParametricCurve.h"
 
 
 // @f4 0x141df2020
@@ -673,23 +674,13 @@ void* FUN_141df2700(__int64, void* p)
 }   // namespace f4m_141df2700
 
 // @f4 0x141df2710
-namespace f4m_141df2710 {
-class hkClass;
-
 extern const hkClass DAT_14656f440;   // hkpLinearParametricCurveClass
-
-class hkpLinearParametricCurve
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x141df2710
 const hkClass& hkpLinearParametricCurve::staticClass()
 {
     return DAT_14656f440;
 }
-}   // namespace f4m_141df2710
 
 // @f4 0x141df2720
 namespace f4m_141df2720 {

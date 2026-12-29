@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESCombatStyle.h"
 
 // @f4 0x14030f140
 namespace f4m_14030f140 {
@@ -901,23 +902,11 @@ bool DwordAtE0HasMaskBits(const uint32_t* fields, uint32_t mask) {
 }   // namespace f4m_14030fdd0
 
 // @f4 0x14030fde0
-namespace f4m_14030fde0 {
-class TESCombatStyle
-{
-public:
-    virtual ~TESCombatStyle();
-    unsigned int QFlags() const;
-
-    char pad08[0xd8];
-    unsigned int uiFlags;   // 0xE0
-};
-
 // src: PC_PDB_2019 0x14030fde0
 unsigned int TESCombatStyle::QFlags() const
 {
     return uiFlags;
 }
-}   // namespace f4m_14030fde0
 
 // @f4 0x14030fdf0
 namespace f4m_14030fdf0 {

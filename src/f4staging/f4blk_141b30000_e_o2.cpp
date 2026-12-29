@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "NiFilename.h"
+#include "NiPath.h"
 
 // @f4 0x141b3e0e0
 namespace f4m_141b3e0e0 {
@@ -199,19 +201,11 @@ void RemoveDotDots(char* pcPath)
 }   // namespace f4m_141b3e3b0
 
 // @f4 0x141b3e530
-namespace f4m_141b3e530 {
-class NiPath
-{
-public:
-    static bool Standardize(char* pcPath);
-};
-
 // src: PC_PDB_2019 0x141b3e530
 bool NiPath::Standardize(char* pcPath)
 {
     return false;
 }
-}   // namespace f4m_141b3e530
 
 // @f4 0x141b3e540
 namespace f4m_141b3e540 {
@@ -809,21 +803,11 @@ PathParts::PathParts(const char* path) {
 }   // namespace f4m_141b3eea0
 
 // @f4 0x141b3ef10
-namespace f4m_141b3ef10 {
-class NiFilename
-{
-public:
-    bool GetFullPath(char* pcFullPath, unsigned int uiStrLen) const;
-private:
-    bool Makepath(char* apcStr, unsigned __int64 auiStrLen) const;
-};
-
 // src: PC_PDB_2019 0x141b3ef10
 bool NiFilename::GetFullPath(char* pcFullPath, unsigned int uiStrLen) const
 {
     return Makepath(pcFullPath, uiStrLen);
 }
-}   // namespace f4m_141b3ef10
 
 // @f4 0x141b3ef20
 namespace f4m_141b3ef20 {

@@ -8,6 +8,10 @@
 #include <Windows.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "AbstractHeap.h"
+#include "HeapBlock.h"
+#include "MemoryHeap.h"
+#include "ZeroOverheadHeap.h"
 
 // @f4 0x141b1a0f0
 namespace f4m_141b1a0f0 {
@@ -242,58 +246,25 @@ uint64_t MemoryHeap::GetSize(const void* block)
 }   // namespace f4m_141b1a300
 
 // @f4 0x141b1a330
-namespace f4m_141b1a330 {
-struct HeapStats;
-
-class AbstractHeap
-{
-public:
-    virtual ~AbstractHeap();
-    virtual void GetHeapStats(HeapStats* apStats, bool abFullBlockInfo);   // slot 12 in the game
-};
-
-class MemoryHeap : public AbstractHeap
-{
-public:
-    virtual void GetHeapStats(HeapStats* apStats, bool abFullBlockInfo);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141b1a330
 void MemoryHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
 {
     AbstractHeap::GetHeapStats(apStats, abFullBlockInfo);
 }
-}   // namespace f4m_141b1a330
 
 // @f4 0x141b1a340
-namespace f4m_141b1a340 {
-class MemoryHeap
-{
-public:
-    int GetCalculatedMemoryUsed();
-};
-
 // src: PC_PDB_2019 0x141b1a340
 int MemoryHeap::GetCalculatedMemoryUsed()
 {
     return 0;
 }
-}   // namespace f4m_141b1a340
 
 // @f4 0x141b1a350
-namespace f4m_141b1a350 {
-class MemoryHeap
-{
-public:
-    int GetReportedMemoryUsed();
-};
-
 // src: PC_PDB_2019 0x141b1a350
 int MemoryHeap::GetReportedMemoryUsed()
 {
     return 0;
 }
-}   // namespace f4m_141b1a350
 
 // @f4 0x141b1a360
 namespace f4m_141b1a360 {
@@ -725,22 +696,11 @@ bool FUN_141b1a9c0(const Heap_141b1a9c0* heap, const char* address)
 }   // namespace f4m_141b1a9c0
 
 // @f4 0x141b1a9e0
-namespace f4m_141b1a9e0 {
-class HeapBlock
-{
-public:
-    HeapBlock* Prev();
-
-    char pad00[0x8];
-    HeapBlock* pPrevious;   // 0x8
-};
-
 // src: PC_PDB_2019 0x141b1a9e0
 HeapBlock* HeapBlock::Prev()
 {
     return pPrevious;
 }
-}   // namespace f4m_141b1a9e0
 
 // @f4 0x141b1a9f0
 namespace f4m_141b1a9f0 {
@@ -752,19 +712,11 @@ void FUN_141b1a9f0(unsigned long long* word)
 }   // namespace f4m_141b1a9f0
 
 // @f4 0x141b1aa00
-namespace f4m_141b1aa00 {
-class HeapBlock
-{
-public:
-    static unsigned __int64 TotalSize(unsigned __int64 aSize);
-};
-
 // src: PC_PDB_2019 0x141b1aa00
 unsigned __int64 HeapBlock::TotalSize(unsigned __int64 aSize)
 {
     return ((aSize + 15) & ~15ull) + 0x20;
 }
-}   // namespace f4m_141b1aa00
 
 // @f4 0x141b1aa10
 namespace f4m_141b1aa10 {
@@ -849,23 +801,11 @@ extern "C" void FUN_141b1aac0(void* self)
 }   // namespace f4m_141b1aac0
 
 // @f4 0x141b1ab00
-namespace f4m_141b1ab00 {
-class ZeroOverheadHeap
-{
-public:
-    virtual ~ZeroOverheadHeap();
-    virtual const char* GetName() const;   // slot 7 in the game
-
-    char pad08[0x8];
-    const char* pName;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141b1ab00
 const char* ZeroOverheadHeap::GetName() const
 {
     return pName;
 }
-}   // namespace f4m_141b1ab00
 
 // @f4 0x141b1ab10
 namespace f4m_141b1ab10 {
@@ -886,19 +826,10 @@ void* FUN_141b1ab10(Heap_141b1ab10* heap, unsigned long long size)
 }   // namespace f4m_141b1ab10
 
 // @f4 0x141b1ab30
-namespace f4m_141b1ab30 {
-class ZeroOverheadHeap
-{
-public:
-    virtual ~ZeroOverheadHeap();
-    virtual void Deallocate(void*, unsigned int);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141b1ab30
 void ZeroOverheadHeap::Deallocate(void*, unsigned int)
 {
 }
-}   // namespace f4m_141b1ab30
 
 // @f4 0x141b1ab40
 namespace f4m_141b1ab40 {
@@ -945,20 +876,11 @@ char* FUN_141b1ab80(Object_141b1ab80* object)
 }   // namespace f4m_141b1ab80
 
 // @f4 0x141b1aba0
-namespace f4m_141b1aba0 {
-class ZeroOverheadHeap
-{
-public:
-    virtual ~ZeroOverheadHeap();
-    virtual unsigned int GetPageSize() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x141b1aba0
 unsigned int ZeroOverheadHeap::GetPageSize() const
 {
     return 0;
 }
-}   // namespace f4m_141b1aba0
 
 // @f4 0x141b1abb0
 namespace f4m_141b1abb0 {
@@ -1052,22 +974,11 @@ uint32_t FUN_141b1ac40(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141b1ac40
 
 // @f4 0x141b1aca0
-namespace f4m_141b1aca0 {
-enum MEM_CONTEXT : int;
-
-class ZeroOverheadHeap
-{
-public:
-    virtual ~ZeroOverheadHeap();
-    virtual bool ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext);   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x141b1aca0
 bool ZeroOverheadHeap::ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext)
 {
     return false;
 }
-}   // namespace f4m_141b1aca0
 
 // @f4 0x141b1acb0
 namespace f4m_141b1acb0 {

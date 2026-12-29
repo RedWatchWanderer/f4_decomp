@@ -3,32 +3,16 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "bhkPhysicsSystem.h"
+#include "bhkRagdollSystem.h"
 
 // @f4 0x141d85010
-namespace f4m_141d85010 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
-class bhkPhysicsSystem : public NiObject
-{
-};
-
-class bhkRagdollSystem : public bhkPhysicsSystem
-{
-public:
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141d85010
 bool bhkRagdollSystem::IsEqual(NiObject* pObject)
 {
     return NiObject::IsEqual(pObject);
 }
-}   // namespace f4m_141d85010
 
 // @f4 0x141d85020
 namespace f4m_141d85020 {

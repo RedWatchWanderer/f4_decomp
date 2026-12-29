@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stddef.h>
+#include "BGSEquipType.h"
 
 // @f4 0x14013f040
 namespace f4m_14013f040 {
@@ -250,19 +251,10 @@ void FUN_14013f3d0(Self14013f3d0* self)
 }   // namespace f4m_14013f3d0
 
 // @f4 0x14013f3e0
-namespace f4m_14013f3e0 {
-class BGSEquipType
-{
-public:
-    virtual ~BGSEquipType();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14013f3e0
 void BGSEquipType::ClearDataComponent()
 {
 }
-}   // namespace f4m_14013f3e0
 
 // @f4 0x14013f3f0
 namespace f4m_14013f3f0 {

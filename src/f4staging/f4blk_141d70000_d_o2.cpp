@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "hclClothInstance.h"
 
 // @f4 0x141d7d160
 namespace f4m_141d7d160 {
@@ -548,23 +549,11 @@ void* FUN_141d7d860_Object::FUN_141d7d860(int32_t index) const
 }   // namespace f4m_141d7d860
 
 // @f4 0x141d7d870
-namespace f4m_141d7d870 {
-class hclClothInstance
-{
-public:
-    virtual ~hclClothInstance();
-    unsigned int getCurrentState() const;
-
-    char pad08[0x10];
-    unsigned int m_currentState;   // 0x18
-};
-
 // src: PC_PDB_2019 0x141d7d870
 unsigned int hclClothInstance::getCurrentState() const
 {
     return m_currentState;
 }
-}   // namespace f4m_141d7d870
 
 // @f4 0x141d7d880
 namespace f4m_141d7d880 {

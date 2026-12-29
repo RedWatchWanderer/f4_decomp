@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "CompanionWarpUtil.h"
 
 // @f4 0x140837030
 namespace f4m_140837030 {
@@ -340,21 +341,9 @@ NearestRecord* FUN_140837520(NearestRecord* record)
 }   // namespace f4m_140837520
 
 // @f4 0x140837540
-namespace f4m_140837540 {
-class CompanionWarpUtil
-{
-public:
-    void Initialize(unsigned int aFailCountThreshold, float aPathToStraightLineRatio, unsigned int aFramesToWaitAfterWarp, bool aClearCount);
-
-    float PathToStraightLineFailRatio;   // 0x0
-    unsigned short FailCount;   // 0x4
-    unsigned short FailThreshold;   // 0x6
-    unsigned short FramesToSkip;   // 0x8
-    unsigned short FramesToWaitAfterWarp;   // 0xA
-};
-
 // src: PC_PDB_2019 0x140837540
-void CompanionWarpUtil::Initialize(unsigned int aFailCountThreshold, float aPathToStraightLineRatio, unsigned int aFramesToWaitAfterWarp, bool aClearCount)
+void CompanionWarpUtil::Initialize(
+    unsigned int aFailCountThreshold, float aPathToStraightLineRatio, unsigned int aFramesToWaitAfterWarp, bool aClearCount)
 {
     PathToStraightLineFailRatio = aPathToStraightLineRatio;
     FailThreshold = aFailCountThreshold;
@@ -364,41 +353,16 @@ void CompanionWarpUtil::Initialize(unsigned int aFailCountThreshold, float aPath
         FailCount = 0;
     }
 }
-}   // namespace f4m_140837540
 
 // @f4 0x140837570
-namespace f4m_140837570 {
-class CompanionWarpUtil
-{
-public:
-    void ClearFailCount();
-
-    char pad00[0x4];
-    unsigned short FailCount;   // 0x4
-    char pad06[0x2];
-    unsigned short FramesToSkip;   // 0x8
-    unsigned short FramesToWaitAfterWarp;   // 0xA
-};
-
 // src: PC_PDB_2019 0x140837570
 void CompanionWarpUtil::ClearFailCount()
 {
     FailCount = 0;
     FramesToSkip = FramesToWaitAfterWarp;
 }
-}   // namespace f4m_140837570
 
 // @f4 0x140837590
-namespace f4m_140837590 {
-class CompanionWarpUtil
-{
-public:
-    bool UpdateTrackerAndCheckIfReadyToRun();
-
-    char pad00[0x8];
-    unsigned short FramesToSkip;   // 0x8
-};
-
 // src: PC_PDB_2019 0x140837590
 bool CompanionWarpUtil::UpdateTrackerAndCheckIfReadyToRun()
 {
@@ -409,7 +373,6 @@ bool CompanionWarpUtil::UpdateTrackerAndCheckIfReadyToRun()
     }
     return empty;
 }
-}   // namespace f4m_140837590
 
 // @f4 0x1408375b0
 namespace f4m_1408375b0 {

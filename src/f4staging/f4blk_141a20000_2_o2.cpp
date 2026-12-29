@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_hks_CodeGenerator.h"
+#include "hkbInternal_hks_Parser.h"
 
 // @f4 0x141a22000
 namespace f4m_141a22000 {
@@ -183,21 +185,8 @@ void FUN_141a22160(Object* apArg1, int apArg2)
 }   // namespace f4m_141a22160
 
 // @f4 0x141a221a0
-namespace f4m_141a221a0 {
 namespace hkbInternal {
 namespace hks {
-class Parser
-{
-public:
-    void signalError(const char* message);
-protected:
-    void enterLevel();
-
-public:
-    char pad00[0x28];
-    unsigned int m_numLevels;   // 0x28
-};
-
 // src: PC_PDB_2019 0x141a221a0
 void Parser::enterLevel()
 {
@@ -207,7 +196,6 @@ void Parser::enterLevel()
 }
 }
 }
-}   // namespace f4m_141a221a0
 
 // @f4 0x141a221e0
 namespace f4m_141a221e0 {
@@ -561,18 +549,8 @@ void CodeGenerator::onParseEnd()
 }   // namespace f4m_141a22660
 
 // @f4 0x141a226c0
-namespace f4m_141a226c0 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onEnterBlock(int isBreakable);   // slot 3 in the game
-protected:
-    void enterBlock(int isBreakable);
-};
-
 // src: PC_PDB_2019 0x141a226c0
 void CodeGenerator::onEnterBlock(int isBreakable)
 {
@@ -580,21 +558,10 @@ void CodeGenerator::onEnterBlock(int isBreakable)
 }
 }
 }
-}   // namespace f4m_141a226c0
 
 // @f4 0x141a226d0
-namespace f4m_141a226d0 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onLeaveBlock();   // slot 4 in the game
-protected:
-    void leaveBlock();
-};
-
 // src: PC_PDB_2019 0x141a226d0
 void CodeGenerator::onLeaveBlock()
 {
@@ -602,7 +569,6 @@ void CodeGenerator::onLeaveBlock()
 }
 }
 }
-}   // namespace f4m_141a226d0
 
 // @f4 0x141a226e0
 namespace f4m_141a226e0 {
@@ -940,18 +906,8 @@ void FUN_141a229a0(Self_141a229a0* self)
 }   // namespace f4m_141a229a0
 
 // @f4 0x141a22a00
-namespace f4m_141a22a00 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onWhileConditionEnd();   // slot 16 in the game
-protected:
-    void enterBlock(int isBreakable);
-};
-
 // src: PC_PDB_2019 0x141a22a00
 void CodeGenerator::onWhileConditionEnd()
 {
@@ -959,7 +915,6 @@ void CodeGenerator::onWhileConditionEnd()
 }
 }
 }
-}   // namespace f4m_141a22a00
 
 // @f4 0x141a22a10
 namespace f4m_141a22a10 {
@@ -1007,18 +962,8 @@ void FUN_141a22a20(void* self)
 }   // namespace f4m_141a22a20
 
 // @f4 0x141a22a80
-namespace f4m_141a22a80 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onForStart();   // slot 19 in the game
-protected:
-    void enterBlock(int isBreakable);
-};
-
 // src: PC_PDB_2019 0x141a22a80
 void CodeGenerator::onForStart()
 {
@@ -1026,21 +971,10 @@ void CodeGenerator::onForStart()
 }
 }
 }
-}   // namespace f4m_141a22a80
 
 // @f4 0x141a22a90
-namespace f4m_141a22a90 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onForEnd();   // slot 20 in the game
-protected:
-    void leaveBlock();
-};
-
 // src: PC_PDB_2019 0x141a22a90
 void CodeGenerator::onForEnd()
 {
@@ -1048,21 +982,10 @@ void CodeGenerator::onForEnd()
 }
 }
 }
-}   // namespace f4m_141a22a90
 
 // @f4 0x141a22aa0
-namespace f4m_141a22aa0 {
 namespace hkbInternal {
 namespace hks {
-class CodeGenerator
-{
-public:
-    virtual ~CodeGenerator();
-    virtual void onForBody();   // slot 21 in the game
-protected:
-    void updateBlockVars(unsigned int numvars);
-};
-
 // src: PC_PDB_2019 0x141a22aa0
 void CodeGenerator::onForBody()
 {
@@ -1070,7 +993,6 @@ void CodeGenerator::onForBody()
 }
 }
 }
-}   // namespace f4m_141a22aa0
 
 // @f4 0x141a22ab0
 namespace f4m_141a22ab0 {

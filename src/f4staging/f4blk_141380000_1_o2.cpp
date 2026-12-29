@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSScript_SimpleAllocMemoryPagePolicy.h"
 
 // @f4 0x141381040
 namespace f4m_141381040 {
@@ -901,25 +902,13 @@ int FUN_141381c70()
 }   // namespace f4m_141381c70
 
 // @f4 0x141381c80
-namespace f4m_141381c80 {
 namespace BSScript {
-class SimpleAllocMemoryPagePolicy
-{
-public:
-    virtual ~SimpleAllocMemoryPagePolicy();
-    unsigned int GetCurrentMemorySize() const;
-
-    char pad08[0x1c];
-    unsigned int uiCurrentMemorySize;   // 0x24
-};
-
 // src: PC_PDB_2019 0x141381c80
 unsigned int SimpleAllocMemoryPagePolicy::GetCurrentMemorySize() const
 {
     return uiCurrentMemorySize;
 }
 }
-}   // namespace f4m_141381c80
 
 // @f4 0x141381c90
 namespace f4m_141381c90 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "DIALOGUE_DATA.h"
+#include "TESTopic.h"
+#include "TESTopicInfo.h"
 
 // @f4 0x14061e020
 namespace f4m_14061e020 {
@@ -147,23 +150,11 @@ void* FUN_14061e1e0(UnkObject* self) {
 }   // namespace f4m_14061e1e0
 
 // @f4 0x14061e1f0
-namespace f4m_14061e1f0 {
-class TESTopicInfo
-{
-public:
-    virtual ~TESTopicInfo();
-    unsigned short GetInfoIndex() const;
-
-    char pad08[0x38];
-    unsigned short iInfoIndex;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14061e1f0
 unsigned short TESTopicInfo::GetInfoIndex() const
 {
     return iInfoIndex;
 }
-}   // namespace f4m_14061e1f0
 
 // @f4 0x14061e200
 namespace f4m_14061e200 {
@@ -352,28 +343,11 @@ void* FUN_14061e500(void* rcx)
 }   // namespace f4m_14061e500
 
 // @f4 0x14061e510
-namespace f4m_14061e510 {
-struct DIALOGUE_DATA
-{
-    char cFlags;   // 0x0
-};
-
-class TESTopic
-{
-public:
-    virtual ~TESTopic();
-    bool QDoAllBeforeRepeating() const;
-
-    char pad08[0x28];
-    DIALOGUE_DATA m_Data;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14061e510
 bool TESTopic::QDoAllBeforeRepeating() const
 {
     return m_Data.cFlags & 0x1;
 }
-}   // namespace f4m_14061e510
 
 // @f4 0x14061e520
 namespace f4m_14061e520 {

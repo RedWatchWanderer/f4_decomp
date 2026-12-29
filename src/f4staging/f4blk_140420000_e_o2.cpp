@@ -6,6 +6,12 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include <intrin.h>
+#include "BSLight.h"
+#include "DialogueItem.h"
+#include "ExtraDismemberedLimbs.h"
+#include "bhkCharacterController.h"
+#include "bhkPhysicsSystem.h"
+#include "bhkPickData.h"
 
 // @f4 0x14042e040
 namespace f4m_14042e040 {
@@ -640,23 +646,11 @@ void TESObjectREFR::SetActionComplete(bool)
 }   // namespace f4m_14042e820
 
 // @f4 0x14042e830
-namespace f4m_14042e830 {
-class bhkPhysicsSystem
-{
-public:
-    virtual ~bhkPhysicsSystem();
-    void SetActivateOnAdd(bool aActivate);
-
-    char pad08[0x18];
-    bool ActivateOnAdd;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14042e830
 void bhkPhysicsSystem::SetActivateOnAdd(bool aActivate)
 {
     ActivateOnAdd = aActivate;
 }
-}   // namespace f4m_14042e830
 
 // @f4 0x14042e850
 namespace f4m_14042e850 {
@@ -944,66 +938,25 @@ void UpdateByteBitsAt140(uint8_t* fields, bool enabled, uint8_t mask) {
 }   // namespace f4m_14042ed80
 
 // @f4 0x14042eda0
-namespace f4m_14042eda0 {
-class DialogueItem
-{
-public:
-    void SetCanSkip();
-
-    char pad00[0x3d];
-    bool bCanSkip;   // 0x3D
-};
-
 // src: PC_PDB_2019 0x14042eda0
 void DialogueItem::SetCanSkip()
 {
     bCanSkip = true;
 }
-}   // namespace f4m_14042eda0
 
 // @f4 0x14042edb0
-namespace f4m_14042edb0 {
-namespace BGSBodyPartDefs {
-enum CAUSE_OF_DEATH : int;
-}
-
-class ExtraDismemberedLimbs
-{
-public:
-    virtual ~ExtraDismemberedLimbs();
-    void SetCauseofDeath(BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath);
-
-    char pad08[0x38];
-    BGSBodyPartDefs::CAUSE_OF_DEATH eCauseofDeath;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14042edb0
 void ExtraDismemberedLimbs::SetCauseofDeath(BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath)
 {
     eCauseofDeath = aeDeath;
 }
-}   // namespace f4m_14042edb0
 
 // @f4 0x14042edc0
-namespace f4m_14042edc0 {
-class TESForm;
-
-class ExtraDismemberedLimbs
-{
-public:
-    virtual ~ExtraDismemberedLimbs();
-    void SetDeathObject(TESForm* apObject);
-
-    char pad08[0x30];
-    TESForm* pDeathObject;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14042edc0
 void ExtraDismemberedLimbs::SetDeathObject(TESForm* apObject)
 {
     pDeathObject = apObject;
 }
-}   // namespace f4m_14042edc0
 
 // @f4 0x14042edd0
 namespace f4m_14042edd0 {
@@ -1089,16 +1042,8 @@ extern "C" void FUN_14042ee20(void* rcx, uint32_t edx, uint8_t r8b)
 }   // namespace f4m_14042ee20
 
 // @f4 0x14042ee50
-namespace f4m_14042ee50 {
 class bhkCharacterController;
-
 extern float DAT_1438532c0;   // bhkCharacterController::fGravFrictionDampSpeed
-
-class bhkCharacterController
-{
-public:
-    static void SetGravFrictDampSpeed(float afSpeed);
-};
 
 // src: PC_PDB_2019 0x14042ee50
 void bhkCharacterController::SetGravFrictDampSpeed(float afSpeed)
@@ -1106,7 +1051,6 @@ void bhkCharacterController::SetGravFrictDampSpeed(float afSpeed)
     if (afSpeed > 0.0f)
         DAT_1438532c0 = afSpeed;
 }
-}   // namespace f4m_14042ee50
 
 // @f4 0x14042ee70
 namespace f4m_14042ee70 {
@@ -1138,45 +1082,18 @@ void PlayerCharacter::SetHolotape(BGSNote* apHolotape)
 }   // namespace f4m_14042ee90
 
 // @f4 0x14042eea0
-namespace f4m_14042eea0 {
-class bhkPickData
-{
-public:
-    void SetIncrementPickTime(bool aValue);
-
-    char pad00[0xdc];
-    bool IncrementPickTime;   // 0xDC
-};
-
 // src: PC_PDB_2019 0x14042eea0
 void bhkPickData::SetIncrementPickTime(bool aValue)
 {
     IncrementPickTime = aValue;
 }
-}   // namespace f4m_14042eea0
 
 // @f4 0x14042eeb0
-namespace f4m_14042eeb0 {
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM : int;
-}
-
-class ExtraDismemberedLimbs
-{
-public:
-    virtual ~ExtraDismemberedLimbs();
-    void SetLastHitLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb);
-
-    char pad08[0x3c];
-    BGSBodyPartDefs::LIMB_ENUM eLastHitLimb;   // 0x44
-};
-
 // src: PC_PDB_2019 0x14042eeb0
 void ExtraDismemberedLimbs::SetLastHitLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb)
 {
     eLastHitLimb = aeLimb;
 }
-}   // namespace f4m_14042eeb0
 
 // @f4 0x14042eec0
 namespace f4m_14042eec0 {
@@ -1218,23 +1135,11 @@ extern "C" void FUN_14042ef20(TESObjectREFR*, bool)
 }   // namespace f4m_14042ef20
 
 // @f4 0x14042ef30
-namespace f4m_14042ef30 {
-class BSLight
-{
-public:
-    virtual ~BSLight();
-    void SetOccluded(bool abOccluded);
-
-    char pad08[0x174];
-    bool bOccluded;   // 0x17C
-};
-
 // src: PC_PDB_2019 0x14042ef30
 void BSLight::SetOccluded(bool abOccluded)
 {
     bOccluded = abOccluded;
 }
-}   // namespace f4m_14042ef30
 
 // @f4 0x14042ef40
 namespace f4m_14042ef40 {

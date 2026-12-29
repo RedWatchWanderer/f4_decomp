@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSDFCompositeShader.h"
 
 // @f4 0x142878120
 namespace f4m_142878120 {
@@ -84,19 +85,11 @@ void BSDFCompositeShader::FUN_142878120()
 }   // namespace f4m_142878120
 
 // @f4 0x1428781b0
-namespace f4m_1428781b0 {
-class BSDFCompositeShader
-{
-public:
-    unsigned int GetShaderDeclFromID(unsigned int auiID);
-};
-
 // src: PC_PDB_2019 0x1428781b0
 unsigned int BSDFCompositeShader::GetShaderDeclFromID(unsigned int auiID)
 {
     return auiID & 0x7u;
 }
-}   // namespace f4m_1428781b0
 
 // @f4 0x1428781c0
 namespace f4m_1428781c0 {
@@ -138,21 +131,11 @@ void BSDFCompositeShader::GetTechniqueName(unsigned int auiTechniqueID, char* ap
 }   // namespace f4m_1428781c0
 
 // @f4 0x1428782f0
-namespace f4m_1428782f0 {
-class BSDFCompositeShader
-{
-public:
-    virtual ~BSDFCompositeShader();
-protected:
-    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1428782f0
 unsigned int BSDFCompositeShader::GetBonesVertexConstant() const
 {
     return 3u;
 }
-}   // namespace f4m_1428782f0
 
 // @f4 0x142878300
 namespace f4m_142878300 {

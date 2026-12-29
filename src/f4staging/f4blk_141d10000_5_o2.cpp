@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <d3d11.h>
+#include "BSGraphics_Renderer.h"
 
 // @f4 0x141d15160
 namespace f4m_141d15160 {
@@ -881,20 +882,12 @@ void FUN_141d15b70(Renderer* pRenderer, unsigned int auiTarget, unsigned int aui
 }   // namespace f4m_141d15b70
 
 // @f4 0x141d15bf0
-namespace f4m_141d15bf0 {
 namespace BSGraphics {
-class Renderer
-{
-protected:
-    void AliasRenderTarget(unsigned int auiTargetSrc, unsigned int auiTargetAlias);
-};
-
 // src: PC_PDB_2019 0x141d15bf0
 void Renderer::AliasRenderTarget(unsigned int auiTargetSrc, unsigned int auiTargetAlias)
 {
 }
 }
-}   // namespace f4m_141d15bf0
 
 // @f4 0x141d15c00
 namespace f4m_141d15c00 {

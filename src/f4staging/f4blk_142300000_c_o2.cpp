@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_LoadProcess.h"
 
 // @f4 0x14230c040
 namespace f4m_14230c040 {
@@ -663,15 +664,8 @@ void Object_14230c230::FUN_14230c230()
 }   // namespace f4m_14230c230
 
 // @f4 0x14230c240
-namespace f4m_14230c240 {
 namespace Scaleform {
 namespace GFx {
-class LoadProcess
-{
-public:
-    bool IsLoadingFontShapes() const;
-};
-
 // src: PC_PDB_2019 0x14230c240
 bool LoadProcess::IsLoadingFontShapes() const
 {
@@ -679,7 +673,6 @@ bool LoadProcess::IsLoadingFontShapes() const
 }
 }
 }
-}   // namespace f4m_14230c240
 
 // @f4 0x14230c250
 namespace f4m_14230c250 {

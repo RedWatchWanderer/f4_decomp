@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "IMultiActivateUser.h"
 
 // @f4 0x140b7e050
 namespace f4m_140b7e050 {
@@ -278,21 +279,10 @@ void BSTEventSource::FUN_140b7e270(BSTEventSink* sink) {
 }   // namespace f4m_140b7e270
 
 // @f4 0x140b7e410
-namespace f4m_140b7e410 {
-struct PickRefUpdateEvent;
-
-class IMultiActivateUser
-{
-public:
-    virtual ~IMultiActivateUser();
-    virtual void UpdatePickRef(const PickRefUpdateEvent&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140b7e410
 void IMultiActivateUser::UpdatePickRef(const PickRefUpdateEvent&)
 {
 }
-}   // namespace f4m_140b7e410
 
 // @f4 0x140b7e420
 namespace f4m_140b7e420 {

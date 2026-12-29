@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "GameScript_HandlePolicy.h"
 
 // @f4 0x1412e31e0
 namespace f4m_1412e31e0 {
@@ -260,21 +261,13 @@ extern "C" uint64_t FUN_1412e3720(uint32_t ecx)
 }   // namespace f4m_1412e3720
 
 // @f4 0x1412e3740
-namespace f4m_1412e3740 {
 namespace GameScript {
-class HandlePolicy
-{
-public:
-    static unsigned __int64 GetHandleForAliasID(unsigned short ausAliasID, unsigned int auiQuestID);
-};
-
 // src: PC_PDB_2019 0x1412e3740
 unsigned __int64 HandlePolicy::GetHandleForAliasID(unsigned short ausAliasID, unsigned int auiQuestID)
 {
     return ((uint64_t)ausAliasID << 32) | auiQuestID;
 }
 }
-}   // namespace f4m_1412e3740
 
 // @f4 0x1412e3760
 namespace f4m_1412e3760 {

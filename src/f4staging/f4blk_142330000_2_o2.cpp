@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_RenderEvent.h"
 
 // @f4 0x142332730
 namespace f4m_142332730 {
@@ -772,23 +773,14 @@ void FUN_142332c10(void*, void*, Arg2* apArg2)
 }   // namespace f4m_142332c10
 
 // @f4 0x142332c20
-namespace f4m_142332c20 {
 namespace Scaleform {
 namespace Render {
-class RenderEvent
-{
-public:
-    virtual ~RenderEvent();
-    virtual void End();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142332c20
 void RenderEvent::End()
 {
 }
 }
 }
-}   // namespace f4m_142332c20
 
 // @f4 0x142332c30
 namespace f4m_142332c30 {

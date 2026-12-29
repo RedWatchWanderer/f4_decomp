@@ -12,6 +12,7 @@
 #include <string.h>
 #include "Setting.h"
 #include "BSTArray.h"
+#include "BGSImpactData.h"
 
 // @f4 0x1404ac130
 namespace f4m_1404ac130 {
@@ -709,130 +710,46 @@ bool FUN_1404ac690(const Record_1404ac690* record)
 }   // namespace f4m_1404ac690
 
 // @f4 0x1404ac6a0
-namespace f4m_1404ac6a0 {
-class BGSTextureSet;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    void SetDecalTextureSet(BGSTextureSet* apSet);
-
-    char pad08[0x60];
-    BGSTextureSet* pDecalTextureSet;   // 0x68
-};
-
 // src: PC_PDB_2019 0x1404ac6a0
 void BGSImpactData::SetDecalTextureSet(BGSTextureSet* apSet)
 {
     pDecalTextureSet = apSet;
 }
-}   // namespace f4m_1404ac6a0
 
 // @f4 0x1404ac6b0
-namespace f4m_1404ac6b0 {
-class BGSExplosion;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    void SetExplosion(BGSExplosion* apExplosion);
-
-    char pad08[0x80];
-    BGSExplosion* pExplosion;   // 0x88
-};
-
 // src: PC_PDB_2019 0x1404ac6b0
 void BGSImpactData::SetExplosion(BGSExplosion* apExplosion)
 {
     pExplosion = apExplosion;
 }
-}   // namespace f4m_1404ac6b0
 
 // @f4 0x1404ac6c0
-namespace f4m_1404ac6c0 {
-class BGSHazard;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    void SetHazard(BGSHazard* apHazard);
-
-    char pad08[0x88];
-    BGSHazard* pHazard;   // 0x90
-};
-
 // src: PC_PDB_2019 0x1404ac6c0
 void BGSImpactData::SetHazard(BGSHazard* apHazard)
 {
     pHazard = apHazard;
 }
-}   // namespace f4m_1404ac6c0
 
 // @f4 0x1404ac6d0
-namespace f4m_1404ac6d0 {
-class BGSTextureSet;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    void SetSecondaryDecalTextureSet(BGSTextureSet* apSet);
-
-    char pad08[0x68];
-    BGSTextureSet* pDecalTextureSet2;   // 0x70
-};
-
 // src: PC_PDB_2019 0x1404ac6d0
 void BGSImpactData::SetSecondaryDecalTextureSet(BGSTextureSet* apSet)
 {
     pDecalTextureSet2 = apSet;
 }
-}   // namespace f4m_1404ac6d0
 
 // @f4 0x1404ac6e0
-namespace f4m_1404ac6e0 {
-class BGSSoundDescriptorForm;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    void SetSound1(BGSSoundDescriptorForm* apSound);
-
-    char pad08[0x70];
-    BGSSoundDescriptorForm* pSound1;   // 0x78
-};
-
 // src: PC_PDB_2019 0x1404ac6e0
 void BGSImpactData::SetSound1(BGSSoundDescriptorForm* apSound)
 {
     pSound1 = apSound;
 }
-}   // namespace f4m_1404ac6e0
 
 // @f4 0x1404ac6f0
-namespace f4m_1404ac6f0 {
-class BGSSoundDescriptorForm;
-
-class BGSImpactData
-{
-public:
-    virtual ~BGSImpactData();
-    void SetSound2(BGSSoundDescriptorForm* apSound);
-
-    char pad08[0x78];
-    BGSSoundDescriptorForm* pSound2;   // 0x80
-};
-
 // src: PC_PDB_2019 0x1404ac6f0
 void BGSImpactData::SetSound2(BGSSoundDescriptorForm* apSound)
 {
     pSound2 = apSound;
 }
-}   // namespace f4m_1404ac6f0
 
 // @f4 0x1404ac700
 namespace f4m_1404ac700 {

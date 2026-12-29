@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hknpShapeMassProperties.h"
 
 // @f4 0x1414d8040
 namespace f4m_1414d8040 {
@@ -663,22 +664,13 @@ const void* BGSProcedureRangeExecState::FUN_1414d8420() const
 }   // namespace f4m_1414d8420
 
 // @f4 0x1414d8430
-namespace f4m_1414d8430 {
-class hkClass;
-
 extern const hkClass DAT_145b02b10;   // hknpShapeMassPropertiesClass
-
-struct hknpShapeMassProperties
-{
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1414d8430
 const hkClass& hknpShapeMassProperties::staticClass()
 {
     return DAT_145b02b10;
 }
-}   // namespace f4m_1414d8430
 
 // @f4 0x1414d8440
 namespace f4m_1414d8440 {

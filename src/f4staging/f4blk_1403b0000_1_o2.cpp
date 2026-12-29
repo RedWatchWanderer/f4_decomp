@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403b1010
 namespace f4m_1403b1010 {
@@ -523,25 +524,11 @@ Child_1403b1530* Owner_1403b1530::FUN_1403b1530()
 }   // namespace f4m_1403b1530
 
 // @f4 0x1403b1690
-namespace f4m_1403b1690 {
-class NavMeshArray;
-
-class TESObjectCELL
-{
-public:
-    virtual ~TESObjectCELL();
-    NavMeshArray* GetNavMeshArray();
-
-    char pad08[0x60];
-    NavMeshArray* pNavMeshes;   // 0x68
-};
-
 // src: PC_PDB_2019 0x1403b1690
 NavMeshArray* TESObjectCELL::GetNavMeshArray()
 {
     return pNavMeshes;
 }
-}   // namespace f4m_1403b1690
 
 // @f4 0x1403b16a0
 namespace f4m_1403b16a0 {

@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "Sky.h"
+#include "SkyObject.h"
+#include "Stars.h"
+#include "TempLoadGameBuffer.h"
 
 // @f4 0x140658130
 namespace f4m_140658130 {
@@ -18,27 +22,11 @@ void* FUN_140658130(UnkObject* self) {
 }   // namespace f4m_140658130
 
 // @f4 0x140658140
-namespace f4m_140658140 {
-class Clouds;
-
-class Sky
-{
-public:
-    Clouds* GetClouds() const;
-private:
-    virtual ~Sky();
-
-public:
-    char pad08[0x80];
-    Clouds* pClouds;   // 0x88
-};
-
 // src: PC_PDB_2019 0x140658140
 Clouds* Sky::GetClouds() const
 {
     return pClouds;
 }
-}   // namespace f4m_140658140
 
 // @f4 0x140658150
 namespace f4m_140658150 {
@@ -274,20 +262,11 @@ uint64_t FUN_140658340(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_140658340
 
 // @f4 0x140658540
-namespace f4m_140658540 {
-class TempLoadGameBuffer
-{
-public:
-    virtual ~TempLoadGameBuffer();
-    virtual unsigned char GetVersion();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140658540
 unsigned char TempLoadGameBuffer::GetVersion()
 {
     return 0xFF;
 }
-}   // namespace f4m_140658540
 
 // @f4 0x140658550
 namespace f4m_140658550 {
@@ -916,24 +895,9 @@ Object* FUN_140658ec0(Object* apThis)
 }   // namespace f4m_140658ec0
 
 // @f4 0x140658fc0
-namespace f4m_140658fc0 {
-class NiNode;
-
-class SkyObject
-{
-public:
-    void InitSkyObj(NiNode* apSkyRoot);
-};
-
-class Stars : public SkyObject
-{
-public:
-    void Init(NiNode* apSkyRoot);
-};
-
 // src: PC_PDB_2019 0x140658fc0
 void Stars::Init(NiNode* apSkyRoot)
 {
     InitSkyObj(apSkyRoot);
 }
-}   // namespace f4m_140658fc0
+

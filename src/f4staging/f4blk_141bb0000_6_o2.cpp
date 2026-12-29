@@ -6,6 +6,9 @@
 #include "BSFixedString.h"
 #include <stddef.h>
 #include "NiRefObject.h"
+#include "BSGeometry.h"
+#include "BSTriShape.h"
+#include "NiParticles.h"
 
 // @f4 0x141bb6090
 namespace f4m_141bb6090 {
@@ -52,52 +55,18 @@ void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* dst)  // src: reas
 }   // namespace f4m_141bb6090
 
 // @f4 0x141bb6340
-namespace f4m_141bb6340 {
-class NiStream;
-
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSTriShape : public BSGeometry
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bb6340
 void BSTriShape::LinkObject(NiStream& kStream)
 {
     BSGeometry::LinkObject(kStream);
 }
-}   // namespace f4m_141bb6340
 
 // @f4 0x141bb6350
-namespace f4m_141bb6350 {
-class NiStream;
-
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSTriShape : public BSGeometry
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bb6350
 bool BSTriShape::RegisterStreamables(NiStream& kStream)
 {
     return BSGeometry::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bb6350
 
 // @f4 0x141bb6360
 namespace f4m_141bb6360 {
@@ -234,22 +203,11 @@ void BSTriShape::SaveBinary(NiStream& kStream)
 }   // namespace f4m_141bb6360
 
 // @f4 0x141bb6510
-namespace f4m_141bb6510 {
-class NiObject;
-
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bb6510
 bool BSTriShape::IsEqual(NiObject* pkObject)
 {
     return false;
 }
-}   // namespace f4m_141bb6510
 
 // @f4 0x141bb65f0
 namespace f4m_141bb65f0 {
@@ -568,20 +526,11 @@ const NiRTTI* BSTriShape::GetRTTI() const
 }   // namespace f4m_141bb68e0
 
 // @f4 0x141bb68f0
-namespace f4m_141bb68f0 {
-class BSTriShape
-{
-public:
-    virtual ~BSTriShape();
-    virtual BSTriShape* IsTriShape();   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141bb68f0
 BSTriShape* BSTriShape::IsTriShape()
 {
     return this;
 }
-}   // namespace f4m_141bb68f0
 
 // @f4 0x141bb6a10
 namespace f4m_141bb6a10 {
@@ -1166,28 +1115,11 @@ void FUN_141bb6d80(Record_141bb6d80* record, Loader_141bb6d80* loader)
 }   // namespace f4m_141bb6d80
 
 // @f4 0x141bb6e50
-namespace f4m_141bb6e50 {
-class NiObject;
-
-class BSGeometry
-{
-public:
-    virtual ~BSGeometry();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class NiParticles : public BSGeometry
-{
-public:
-    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bb6e50
 bool NiParticles::IsEqual(NiObject* pObject)
 {
     return BSGeometry::IsEqual(pObject);
 }
-}   // namespace f4m_141bb6e50
 
 // @f4 0x141bb6e60
 namespace f4m_141bb6e60 {

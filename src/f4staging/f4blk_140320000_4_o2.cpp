@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140320000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TBO_InstanceData.h"
 
 
 // @f4 0x140324160
@@ -21,100 +22,42 @@ void ConstructTBO_InstanceData(TBO_InstanceData* object)
 }   // namespace f4m_140324160
 
 // @f4 0x140324180
-namespace f4m_140324180 {
-class BGSKeywordForm;
-
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual BGSKeywordForm* GetKeywordData() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140324180
 BGSKeywordForm* TBO_InstanceData::GetKeywordData() const
 {
     return NULL;
 }
-}   // namespace f4m_140324180
 
 // @f4 0x140324190
-namespace f4m_140324190 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void DeleteKeywordData();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140324190
 void TBO_InstanceData::DeleteKeywordData()
 {
 }
-}   // namespace f4m_140324190
 
 // @f4 0x1403241a0
-namespace f4m_1403241a0 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void CreateKeywordData();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1403241a0
 void TBO_InstanceData::CreateKeywordData()
 {
 }
-}   // namespace f4m_1403241a0
 
 // @f4 0x1403241b0
-namespace f4m_1403241b0 {
-class BGSBlockBashData;
-
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual BGSBlockBashData* GetBlockBashData() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1403241b0
 BGSBlockBashData* TBO_InstanceData::GetBlockBashData() const
 {
     return NULL;
 }
-}   // namespace f4m_1403241b0
 
 // @f4 0x1403241c0
-namespace f4m_1403241c0 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void DeleteBlockBashData();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1403241c0
 void TBO_InstanceData::DeleteBlockBashData()
 {
 }
-}   // namespace f4m_1403241c0
 
 // @f4 0x1403241d0
-namespace f4m_1403241d0 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void CreateBlockBashData();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1403241d0
 void TBO_InstanceData::CreateBlockBashData()
 {
 }
-}   // namespace f4m_1403241d0
 
 // @f4 0x1403241e0
 namespace f4m_1403241e0 {
@@ -138,34 +81,16 @@ BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* TBO_InstanceData::GetEnchantme
 }   // namespace f4m_1403241e0
 
 // @f4 0x1403241f0
-namespace f4m_1403241f0 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void DeleteEnchantmentArray();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1403241f0
 void TBO_InstanceData::DeleteEnchantmentArray()
 {
 }
-}   // namespace f4m_1403241f0
 
 // @f4 0x140324200
-namespace f4m_140324200 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void CreateEnchantmentArray();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x140324200
 void TBO_InstanceData::CreateEnchantmentArray()
 {
 }
-}   // namespace f4m_140324200
 
 // @f4 0x140324210
 namespace f4m_140324210 {
@@ -189,98 +114,44 @@ BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* TBO_InstanceData::GetMaterialS
 }   // namespace f4m_140324210
 
 // @f4 0x140324220
-namespace f4m_140324220 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void DeleteMaterialSwapArray();   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x140324220
 void TBO_InstanceData::DeleteMaterialSwapArray()
 {
 }
-}   // namespace f4m_140324220
 
 // @f4 0x140324230
-namespace f4m_140324230 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void CreateMaterialSwapArray();   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x140324230
 void TBO_InstanceData::CreateMaterialSwapArray()
 {
 }
-}   // namespace f4m_140324230
 
 // @f4 0x140324240
-namespace f4m_140324240 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual float GetWeight() const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x140324240
 float TBO_InstanceData::GetWeight() const
 {
     return -1.0f;
 }
-}   // namespace f4m_140324240
 
 // @f4 0x140324250
-namespace f4m_140324250 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual int GetValue() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x140324250
 int TBO_InstanceData::GetValue() const
 {
     return -1;
 }
-}   // namespace f4m_140324250
 
 // @f4 0x140324260
-namespace f4m_140324260 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual unsigned int GetHealth() const;   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x140324260
 unsigned int TBO_InstanceData::GetHealth() const
 {
     return 0;
 }
-}   // namespace f4m_140324260
 
 // @f4 0x140324270
-namespace f4m_140324270 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual float GetColorRemappingIndex() const;   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x140324270
 float TBO_InstanceData::GetColorRemappingIndex() const
 {
     return 3.402823466e+38f;
 }
-}   // namespace f4m_140324270
 
 // @f4 0x140324280
 namespace f4m_140324280 {
@@ -350,21 +221,10 @@ void TBO_InstanceData::PostAttach3D(NiAVObject* ap3D, TESObjectREFR* apRef) cons
 }   // namespace f4m_140324280
 
 // @f4 0x140324300
-namespace f4m_140324300 {
-class TESBoundObject;
-
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void PostApplyMods(const TESBoundObject*);   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x140324300
 void TBO_InstanceData::PostApplyMods(const TESBoundObject*)
 {
 }
-}   // namespace f4m_140324300
 
 // @f4 0x140324400
 namespace f4m_140324400 {

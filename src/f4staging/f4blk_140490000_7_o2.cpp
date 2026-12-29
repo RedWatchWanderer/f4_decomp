@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
+#include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1404972a0
 namespace f4m_1404972a0 {
@@ -28,23 +30,11 @@ extern "C" void FUN_1404972a0(Cls_1404972a0* self)
 }   // namespace f4m_1404972a0
 
 // @f4 0x140497300
-namespace f4m_140497300 {
-class TESWorldSpace
-{
-public:
-    virtual ~TESWorldSpace();
-    bool QHasMaxHeightData() const;
-
-    char pad08[0x2c0];
-    unsigned char* pMaxHeightData;   // 0x2C8
-};
-
 // src: PC_PDB_2019 0x140497300
 bool TESWorldSpace::QHasMaxHeightData() const
 {
     return pMaxHeightData != NULL;
 }
-}   // namespace f4m_140497300
 
 // @f4 0x140497a70
 namespace f4m_140497a70 {
@@ -135,36 +125,13 @@ uint32_t ReferenceRegistry::FUN_140497a70() const
 }   // namespace f4m_140497a70
 
 // @f4 0x140497f90
-namespace f4m_140497f90 {
-class TESWorldSpace
-{
-public:
-    virtual ~TESWorldSpace();
-    virtual bool IsParentForm();   // slot 60 in the game
-};
-
 // src: PC_PDB_2019 0x140497f90
 bool TESWorldSpace::IsParentForm()
 {
     return true;
 }
-}   // namespace f4m_140497f90
 
 // @f4 0x140497fa0
-namespace f4m_140497fa0 {
-class TESObjectCELL
-{
-public:
-    static bool IsFormTypeCellChild(unsigned char aeType);
-};
-
-class TESWorldSpace
-{
-public:
-    virtual ~TESWorldSpace();
-    virtual bool IsFormTypeChild(unsigned char aeType);   // slot 62 in the game
-};
-
 // src: PC_PDB_2019 0x140497fa0
 bool TESWorldSpace::IsFormTypeChild(unsigned char aeType)
 {
@@ -175,7 +142,6 @@ bool TESWorldSpace::IsFormTypeChild(unsigned char aeType)
         return true;
     return TESObjectCELL::IsFormTypeCellChild(aeType);
 }
-}   // namespace f4m_140497fa0
 
 // @f4 0x140497fc0
 namespace f4m_140497fc0 {

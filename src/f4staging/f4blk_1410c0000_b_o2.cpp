@@ -6,6 +6,9 @@
 #include <stddef.h>
 #include <atomic>
 #include <new>
+#include "CombatBehaviorThread.h"
+#include "CombatBehaviorTreeNode.h"
+#include "CombatBehaviorTreeRootNode.h"
 
 // @f4 0x1410cb080
 namespace f4m_1410cb080 {
@@ -759,38 +762,16 @@ extern "C" int FUN_1410cbb80(Cls_1410cbb80* self, void** key)
 }   // namespace f4m_1410cbb80
 
 // @f4 0x1410cbbc0
-namespace f4m_1410cbbc0 {
-class CombatBehaviorThread;
-
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void Enter(CombatBehaviorThread*) const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1410cbbc0
 void CombatBehaviorTreeNode::Enter(CombatBehaviorThread*) const
 {
 }
-}   // namespace f4m_1410cbbc0
 
 // @f4 0x1410cbbd0
-namespace f4m_1410cbbd0 {
-class CombatBehaviorThread;
-
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void Exit(CombatBehaviorThread*) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1410cbbd0
 void CombatBehaviorTreeNode::Exit(CombatBehaviorThread*) const
 {
 }
-}   // namespace f4m_1410cbbd0
 
 // @f4 0x1410cbbe0
 namespace f4m_1410cbbe0 {
@@ -809,99 +790,37 @@ void ReturnToParent(CombatBehaviorTreeCreateContextNodeBase* node, CombatBehavio
 }   // namespace f4m_1410cbbe0
 
 // @f4 0x1410cbbf0
-namespace f4m_1410cbbf0 {
-class CombatBehaviorThread
-{
-public:
-    void Ascend();
-};
-
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void Abort(CombatBehaviorThread* apThread) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1410cbbf0
 void CombatBehaviorTreeNode::Abort(CombatBehaviorThread* apThread) const
 {
     apThread->Ascend();
 }
-}   // namespace f4m_1410cbbf0
 
 // @f4 0x1410cbc00
-namespace f4m_1410cbc00 {
-class BGSSaveFormBuffer;
-class CombatBehaviorThread;
-
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void SaveGame(CombatBehaviorThread*, BGSSaveFormBuffer*) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1410cbc00
 void CombatBehaviorTreeNode::SaveGame(CombatBehaviorThread*, BGSSaveFormBuffer*) const
 {
 }
-}   // namespace f4m_1410cbc00
 
 // @f4 0x1410cbc10
-namespace f4m_1410cbc10 {
-class BGSLoadFormBuffer;
-class CombatBehaviorThread;
-
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void LoadGame(CombatBehaviorThread*, BGSLoadFormBuffer*) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1410cbc10
 void CombatBehaviorTreeNode::LoadGame(CombatBehaviorThread*, BGSLoadFormBuffer*) const
 {
 }
-}   // namespace f4m_1410cbc10
 
 // @f4 0x1410cbc20
-namespace f4m_1410cbc20 {
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual bool Validate(const CombatBehaviorTreeNode*) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1410cbc20
 bool CombatBehaviorTreeNode::Validate(const CombatBehaviorTreeNode*) const
 {
     return true;
 }
-}   // namespace f4m_1410cbc20
 
 // @f4 0x1410cbc30
-namespace f4m_1410cbc30 {
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-protected:
-    void SetParent(CombatBehaviorTreeNode* apParent);
-
-public:
-    char pad08[0x8];
-    CombatBehaviorTreeNode* pParent;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1410cbc30
 void CombatBehaviorTreeNode::SetParent(CombatBehaviorTreeNode* apParent)
 {
     pParent = apParent;
 }
-}   // namespace f4m_1410cbc30
 
 // @f4 0x1410cbc40
 namespace f4m_1410cbc40 {
@@ -1250,22 +1169,10 @@ bool CombatBehaviorTreeRootNode::FUN_1410cbde0(const CombatBehaviorTreeNode* nod
 }   // namespace f4m_1410cbde0
 
 // @f4 0x1410cbe00
-namespace f4m_1410cbe00 {
-class BGSSaveFormBuffer;
-class CombatBehaviorThread;
-
-class CombatBehaviorTreeRootNode
-{
-public:
-    virtual ~CombatBehaviorTreeRootNode();
-    virtual void SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1410cbe00
 void CombatBehaviorTreeRootNode::SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer) const
 {
 }
-}   // namespace f4m_1410cbe00
 
 // @f4 0x1410cbe10
 namespace f4m_1410cbe10 {

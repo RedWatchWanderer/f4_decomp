@@ -2,93 +2,25 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
+#include "BGSSceneActionNPCResponseDialogue.h"
 
 // @f4 0x1402c36c0
-namespace f4m_1402c36c0 {
-class BGSLoadFormBuffer;
-class BGSScene;
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void LoadGame(BGSScene*, BGSLoadFormBuffer* apLoadGameBuffer);   // slot 11 in the game
-};
-
-class BGSSceneActionConversationBase : public BGSSceneAction
-{
-};
-
-class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase
-{
-public:
-    virtual void LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1402c36c0
 void BGSSceneActionNPCResponseDialogue::LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSSceneAction::LoadGame(apParentScene, apLoadGameBuffer);
 }
-}   // namespace f4m_1402c36c0
 
 // @f4 0x1402c36d0
-namespace f4m_1402c36d0 {
-class BGSSaveFormBuffer;
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 12 in the game
-};
-
-class BGSSceneActionConversationBase : public BGSSceneAction
-{
-};
-
-class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase
-{
-public:
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1402c36d0
 void BGSSceneActionNPCResponseDialogue::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     BGSSceneAction::SaveGame(apSaveGameBuffer);
 }
-}   // namespace f4m_1402c36d0
 
 // @f4 0x1402c36e0
-namespace f4m_1402c36e0 {
-class BGSLoadFormBuffer;
-class TESTopic;
-
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual void Revert(BGSLoadFormBuffer*);   // slot 13 in the game
-
-    char pad08[0x8];
-    unsigned int iFlags;   // 0x10
-    char pad14[0xc];
-};
-
-class BGSSceneActionConversationBase : public BGSSceneAction
-{
-public:
-    char pad20[0x68];
-    TESTopic* pCurrentTopic;   // 0x88
-};
-
-class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase
-{
-public:
-    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1402c36e0
 void BGSSceneActionNPCResponseDialogue::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
@@ -96,7 +28,6 @@ void BGSSceneActionNPCResponseDialogue::Revert(BGSLoadFormBuffer* apLoadGameBuff
     pCurrentTopic = NULL;
     BGSSceneAction::Revert(apLoadGameBuffer);
 }
-}   // namespace f4m_1402c36e0
 
 // @f4 0x1402c3ac0
 namespace f4m_1402c3ac0 {

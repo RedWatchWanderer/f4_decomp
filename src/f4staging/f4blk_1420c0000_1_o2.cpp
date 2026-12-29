@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_ContextImpl_EntryData.h"
 
 // @f4 0x1420c10d0
 namespace f4m_1420c10d0 {
@@ -385,19 +386,9 @@ void FUN_1420c1310() {
 }   // namespace f4m_1420c1310
 
 // @f4 0x1420c1320
-namespace f4m_1420c1320 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class Entry;
-
-class EntryData
-{
-public:
-    virtual ~EntryData();
-    virtual bool PropagateUp(Entry* entry) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1420c1320
 bool EntryData::PropagateUp(Entry* entry) const
 {
@@ -406,7 +397,6 @@ bool EntryData::PropagateUp(Entry* entry) const
 }
 }
 }
-}   // namespace f4m_1420c1320
 
 // @f4 0x1420c1330
 namespace f4m_1420c1330 {

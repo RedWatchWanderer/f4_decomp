@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "ControlMap.h"
 
 // @f4 0x141b2a170
 namespace f4m_141b2a170 {
@@ -72,18 +73,10 @@ int ControlMap::MappingsValueCompFunc(const ControlMap::UserEventMapping& aItem1
 }   // namespace f4m_141b2a190
 
 // @f4 0x141b2a1c0
-namespace f4m_141b2a1c0 {
-class ControlMap
-{
-protected:
-    void DoPS3AcceptButtonSwap(int& arInputKey) const;
-};
-
 // src: PC_PDB_2019 0x141b2a1c0
 void ControlMap::DoPS3AcceptButtonSwap(int& arInputKey) const
 {
 }
-}   // namespace f4m_141b2a1c0
 
 // @f4 0x141b2a730
 namespace f4m_141b2a730 {

@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSLog.h"
+#include "BSScript_ErrorLogger.h"
+#include "GameScript_Logger.h"
 
 // @f4 0x14131b040
 namespace f4m_14131b040 {
@@ -635,28 +638,6 @@ GameScript::Logger::~Logger() throw()
 }   // namespace f4m_14131baf0
 
 // @f4 0x14131bb70
-namespace f4m_14131bb70 {
-class BSLog;
-
-namespace GameScript {
-class Logger
-{
-public:
-    void Flush();
-private:
-    BSLog* GetLog();
-};
-}
-
-class BSLog
-{
-public:
-    bool FlushBuffer(unsigned int auiBytes, bool abFlushFile);
-
-    char pad00[0x28];
-    const unsigned int uiBufferSizeC;   // 0x28
-};
-
 namespace GameScript {
 // src: PC_PDB_2019 0x14131bb70
 void Logger::Flush()
@@ -666,7 +647,6 @@ void Logger::Flush()
         p->FlushBuffer(p->uiBufferSizeC, true);
 }
 }
-}   // namespace f4m_14131bb70
 
 // @f4 0x14131bba0
 namespace f4m_14131bba0 {
@@ -788,22 +768,12 @@ void* FUN_14131bd10(void* apArg1, int apArg2)
 }   // namespace f4m_14131bd10
 
 // @f4 0x14131be10
-namespace f4m_14131be10 {
 namespace BSScript {
-class ErrorLogger
-{
-public:
-    virtual ~ErrorLogger();
-private:
-    virtual void ResetImpl();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14131be10
 void ErrorLogger::ResetImpl()
 {
 }
 }
-}   // namespace f4m_14131be10
 
 // @f4 0x14131be20
 namespace f4m_14131be20 {

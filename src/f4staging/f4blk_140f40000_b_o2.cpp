@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "PlayerInputHandler.h"
 
 // @f4 0x140f4b390
 namespace f4m_140f4b390 {
@@ -459,19 +460,10 @@ void Unknown140f4b7f0::FUN_140f4b7f0(const UnknownEvent140f4b7f0* event)
 }   // namespace f4m_140f4b7f0
 
 // @f4 0x140f4bcf0
-namespace f4m_140f4bcf0 {
-class PlayerInputHandler
-{
-public:
-    virtual ~PlayerInputHandler();
-    virtual void PerFrameUpdate();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x140f4bcf0
 void PlayerInputHandler::PerFrameUpdate()
 {
 }
-}   // namespace f4m_140f4bcf0
 
 // @f4 0x140f4bdd0
 namespace f4m_140f4bdd0 {

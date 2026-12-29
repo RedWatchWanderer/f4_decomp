@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "ScaleformFile_DBTraits.h"
 
 // @f4 0x1421180c0
 namespace f4m_1421180c0 {
@@ -418,26 +419,13 @@ void BSTIntrusiveRBTree<
 }   // namespace f4m_142118300
 
 // @f4 0x142118510
-namespace f4m_142118510 {
-namespace BSResource {
-struct ID;
-}
-
 namespace ScaleformFile {
-struct FileData;
-
-struct DBTraits
-{
-    static bool IsReleasable(const BSResource::ID&, FileData* const&);
-};
-
 // src: PC_PDB_2019 0x142118510
 bool DBTraits::IsReleasable(const BSResource::ID&, FileData* const&)
 {
     return true;
 }
 }
-}   // namespace f4m_142118510
 
 // @f4 0x142118520
 namespace f4m_142118520 {

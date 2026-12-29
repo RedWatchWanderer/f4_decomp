@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkTrackerPadSpuLayoutHandler.h"
+#include "hkTrackerQueueLayoutHandler.h"
+#include "hkTrackerStringPtrLayoutHandler.h"
 
 // @f4 0x141ac5340
 namespace f4m_141ac5340 {
@@ -78,23 +81,11 @@ void* FUN_141ac53a0(void* apArg1, void* apArg2)
 }   // namespace f4m_141ac53a0
 
 // @f4 0x141ac5500
-namespace f4m_141ac5500 {
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerStringPtrLayoutHandler
-{
-public:
-    virtual ~hkTrackerStringPtrLayoutHandler();
-    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ac5500
 unsigned __int64 hkTrackerStringPtrLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }
-}   // namespace f4m_141ac5500
 
 // @f4 0x141ac5510
 namespace f4m_141ac5510 {
@@ -175,23 +166,11 @@ void hkTrackerQueueLayoutHandler::getReferences(
 }   // namespace f4m_141ac5510
 
 // @f4 0x141ac56c0
-namespace f4m_141ac56c0 {
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerQueueLayoutHandler
-{
-public:
-    virtual ~hkTrackerQueueLayoutHandler();
-    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ac56c0
 unsigned __int64 hkTrackerQueueLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 24;
 }
-}   // namespace f4m_141ac56c0
 
 // @f4 0x141ac56d0
 namespace f4m_141ac56d0 {
@@ -806,23 +785,11 @@ void hkTrackerPadSpuLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock,
 }   // namespace f4m_141ac5eb0
 
 // @f4 0x141ac5ed0
-namespace f4m_141ac5ed0 {
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerPadSpuLayoutHandler
-{
-public:
-    virtual ~hkTrackerPadSpuLayoutHandler();
-    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ac5ed0
 unsigned __int64 hkTrackerPadSpuLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }
-}   // namespace f4m_141ac5ed0
 
 // @f4 0x141ac5ee0
 namespace f4m_141ac5ee0 {

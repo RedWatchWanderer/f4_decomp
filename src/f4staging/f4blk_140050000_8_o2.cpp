@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <atomic>
 #include "BSFixedString.h"
+#include "BGSConveyorBelt_ConveyorBelt.h"
+#include "InitActionI.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140058030
 namespace f4m_140058030 {
@@ -722,21 +725,11 @@ void* Object140058bf0::FUN_140058bf0()
 }   // namespace f4m_140058bf0
 
 // @f4 0x140058c00
-namespace f4m_140058c00 {
-struct LOADED_REF_DATA
-{
-    bool GetFlag(unsigned int aiFlag);
-
-    char pad00[0x20];
-    unsigned short iFlags;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140058c00
 bool LOADED_REF_DATA::GetFlag(unsigned int aiFlag)
 {
     return (aiFlag & iFlags) != 0;
 }
-}   // namespace f4m_140058c00
 
 // @f4 0x140058c10
 namespace f4m_140058c10 {
@@ -825,22 +818,13 @@ UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::FUN_1400
 }   // namespace f4m_140058c40
 
 // @f4 0x140058cb0
-namespace f4m_140058cb0 {
 namespace BGSConveyorBelt {
-class ConveyorBelt
-{
-public:
-    virtual ~ConveyorBelt();
-    virtual unsigned int GetType() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x140058cb0
 unsigned int ConveyorBelt::GetType() const
 {
     return 2;
 }
 }
-}   // namespace f4m_140058cb0
 
 // @f4 0x140058cc0
 namespace f4m_140058cc0 {
@@ -979,22 +963,10 @@ void BGSConveyorBelt::ConveyorBelt::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }   // namespace f4m_140058d10
 
 // @f4 0x140058e20
-namespace f4m_140058e20 {
-class BGSLoadFormBuffer;
-class ExtraInitActions;
-
-class InitActionI
-{
-public:
-    virtual ~InitActionI();
-    virtual void LoadGame(BGSLoadFormBuffer*, ExtraInitActions&);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140058e20
 void InitActionI::LoadGame(BGSLoadFormBuffer*, ExtraInitActions&)
 {
 }
-}   // namespace f4m_140058e20
 
 // @f4 0x140058e30
 namespace f4m_140058e30 {

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "BSStaticTriShapeDB_CsgStream.h"
 
 // @f4 0x141c8a040
 namespace f4m_141c8a040 {
@@ -216,22 +217,12 @@ void CsgStream::DoClone(BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrus
 }   // namespace f4m_141c8a210
 
 // @f4 0x141c8a220
-namespace f4m_141c8a220 {
 namespace BSStaticTriShapeDB {
-class CsgStream
-{
-public:
-    virtual ~CsgStream();
-private:
-    virtual void DoClose();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141c8a220
 void CsgStream::DoClose()
 {
 }
 }
-}   // namespace f4m_141c8a220
 
 // @f4 0x141c8a230
 namespace f4m_141c8a230 {

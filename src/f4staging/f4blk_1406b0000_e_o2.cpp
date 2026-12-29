@@ -4,6 +4,8 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BGSProcedureTreeBranch.h"
+#include "IProcedureTreeItem.h"
 
 // @f4 0x1406be060
 namespace f4m_1406be060 {
@@ -1225,20 +1227,11 @@ extern "C" void FUN_1406be890(void* self)
 }   // namespace f4m_1406be890
 
 // @f4 0x1406be920
-namespace f4m_1406be920 {
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
-    virtual bool GetAllowPreferredSpeed() const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1406be920
 bool IProcedureTreeItem::GetAllowPreferredSpeed() const
 {
     return false;
 }
-}   // namespace f4m_1406be920
 
 // @f4 0x1406be930
 namespace f4m_1406be930 {
@@ -1371,20 +1364,11 @@ bool ScatterTable::FUN_1406be9a0(const uint64_t& key, uint64_t& value) const
 }   // namespace f4m_1406be9a0
 
 // @f4 0x1406bea40
-namespace f4m_1406bea40 {
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
-    virtual bool GetCombatProcedure() const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1406bea40
 bool IProcedureTreeItem::GetCombatProcedure() const
 {
     return false;
 }
-}   // namespace f4m_1406bea40
 
 // @f4 0x1406bea50
 namespace f4m_1406bea50 {
@@ -1521,22 +1505,11 @@ void* ScatterTableFindValue_1406beae0(Owner_1406beae0* table, const uint64_t& ke
 }   // namespace f4m_1406beae0
 
 // @f4 0x1406beb70
-namespace f4m_1406beb70 {
-class BGSPackageFlagOverrides;
-
-class BGSProcedureTreeBranch
-{
-public:
-    virtual ~BGSProcedureTreeBranch();
-    virtual const BGSPackageFlagOverrides* GetFlagOverrides() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1406beb70
 const BGSPackageFlagOverrides* BGSProcedureTreeBranch::GetFlagOverrides() const
 {
     return NULL;
 }
-}   // namespace f4m_1406beb70
 
 // @f4 0x1406beb80
 namespace f4m_1406beb80 {
@@ -1771,20 +1744,11 @@ ScatterEntry24* FUN_1406bece0(ScatterTable24* table, ScatterEntry24* entries)
 }   // namespace f4m_1406bece0
 
 // @f4 0x1406bed40
-namespace f4m_1406bed40 {
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
-    virtual bool GetSuccessCompletesPackage() const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1406bed40
 bool IProcedureTreeItem::GetSuccessCompletesPackage() const
 {
     return false;
 }
-}   // namespace f4m_1406bed40
 
 // @f4 0x1406bed50
 namespace f4m_1406bed50 {

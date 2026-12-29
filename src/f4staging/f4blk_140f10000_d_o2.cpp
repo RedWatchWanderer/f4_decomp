@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "RefrInteraction.h"
 
 // @f4 0x140f1d210
 namespace f4m_140f1d210 {
@@ -734,23 +735,11 @@ void RefrInteraction::AssignInteractionImpl(BSTSmartPointer<RefrInteraction,BSTS
 }   // namespace f4m_140f1db60
 
 // @f4 0x140f1db70
-namespace f4m_140f1db70 {
-class Actor;
-
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual bool CanBeginInteractionImpl(Actor*) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x140f1db70
 bool RefrInteraction::CanBeginInteractionImpl(Actor*) const
 {
     return true;
 }
-}   // namespace f4m_140f1db70
 
 // @f4 0x140f1db80
 namespace f4m_140f1db80 {
@@ -781,79 +770,31 @@ SyncQueueObj::SYNC_STATUS RefrInteraction::SyncImpl()
 }   // namespace f4m_140f1db80
 
 // @f4 0x140f1db90
-namespace f4m_140f1db90 {
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual bool DesyncImpl(bool, bool);   // slot 10 in the game
-
-public:
-    char pad08[0x10];
-    bool bSynced;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140f1db90
 bool RefrInteraction::DesyncImpl(bool, bool)
 {
     bSynced = false;
     return true;
 }
-}   // namespace f4m_140f1db90
 
 // @f4 0x140f1dba0
-namespace f4m_140f1dba0 {
-class BGSSaveFormBuffer;
-
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual void SaveGameImpl(BGSSaveFormBuffer*) const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x140f1dba0
 void RefrInteraction::SaveGameImpl(BGSSaveFormBuffer*) const
 {
 }
-}   // namespace f4m_140f1dba0
 
 // @f4 0x140f1dbb0
-namespace f4m_140f1dbb0 {
-class BGSLoadFormBuffer;
-
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual bool LoadGameImpl(BGSLoadFormBuffer*);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x140f1dbb0
 bool RefrInteraction::LoadGameImpl(BGSLoadFormBuffer*)
 {
     return true;
 }
-}   // namespace f4m_140f1dbb0
 
 // @f4 0x140f1dbc0
-namespace f4m_140f1dbc0 {
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual void FinishLoadGameImpl();   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x140f1dbc0
 void RefrInteraction::FinishLoadGameImpl()
 {
 }
-}   // namespace f4m_140f1dbc0
 
 // @f4 0x140f1dbd0
 namespace f4m_140f1dbd0 {
@@ -880,20 +821,10 @@ void FUN_140f1dbd0(__int64 a0)
 }   // namespace f4m_140f1dbd0
 
 // @f4 0x140f1dbe0
-namespace f4m_140f1dbe0 {
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual void EndInteractionFinalizeImpl();   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x140f1dbe0
 void RefrInteraction::EndInteractionFinalizeImpl()
 {
 }
-}   // namespace f4m_140f1dbe0
 
 // @f4 0x140f1dbf0
 namespace f4m_140f1dbf0 {

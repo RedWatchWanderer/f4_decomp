@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
+#include "BSLightingShaderMaterialBase.h"
 
 // @f4 0x142826340
 namespace f4m_142826340 {
@@ -167,33 +168,16 @@ void BSLightingShaderMaterial::SaveBinary(NiStream* stream) {
 }   // namespace f4m_1428267d0
 
 // @f4 0x142826c90
-namespace f4m_142826c90 {
-class BSLightingShaderMaterialBase
-{
-public:
-    virtual ~BSLightingShaderMaterialBase();
-    virtual unsigned int GetFeature() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x142826c90
 unsigned int BSLightingShaderMaterialBase::GetFeature() const
 {
     return 0;
 }
-}   // namespace f4m_142826c90
 
 // @f4 0x142826ca0
-namespace f4m_142826ca0 {
-class BSLightingShaderMaterialBase
-{
-public:
-    virtual ~BSLightingShaderMaterialBase();
-    virtual unsigned int GetType() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x142826ca0
 unsigned int BSLightingShaderMaterialBase::GetType() const
 {
     return 2;
 }
-}   // namespace f4m_142826ca0
+

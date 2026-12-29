@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <memory>
 #include <string.h>
+#include "BGSSceneActionTimer.h"
 
 // @f4 0x14059e010
 namespace f4m_14059e010 {
@@ -626,23 +627,11 @@ void* FUN_14059e6b0(void* self) { return self; }
 }   // namespace f4m_14059e6b0
 
 // @f4 0x14059e6c0
-namespace f4m_14059e6c0 {
-class BGSSceneActionTimer
-{
-public:
-    virtual ~BGSSceneActionTimer();
-    float QSeconds() const;
-
-    char pad08[0x28];
-    float fCurrentSeconds;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14059e6c0
 float BGSSceneActionTimer::QSeconds() const
 {
     return fCurrentSeconds;
 }
-}   // namespace f4m_14059e6c0
 
 // @f4 0x14059e6d0
 namespace f4m_14059e6d0 {

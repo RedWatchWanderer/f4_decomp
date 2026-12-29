@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSSegmentedTriShape.h"
+#include "NiGeometry.h"
+#include "NiTriBasedGeom.h"
+#include "NiTriShape.h"
 
 // @f4 0x141bc5080
 namespace f4m_141bc5080 {
@@ -52,52 +56,18 @@ extern "C" void FUN_141bc50c0(Object_141bc50c0* self, void* arg)
 }   // namespace f4m_141bc50c0
 
 // @f4 0x141bc5100
-namespace f4m_141bc5100 {
-class NiStream;
-
-class NiTriShape
-{
-public:
-    virtual ~NiTriShape();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class BSSegmentedTriShape : public NiTriShape
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bc5100
 void BSSegmentedTriShape::LinkObject(NiStream& kStream)
 {
     NiTriShape::LinkObject(kStream);
 }
-}   // namespace f4m_141bc5100
 
 // @f4 0x141bc5110
-namespace f4m_141bc5110 {
-class NiStream;
-
-class NiTriShape
-{
-public:
-    virtual ~NiTriShape();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class BSSegmentedTriShape : public NiTriShape
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bc5110
 bool BSSegmentedTriShape::RegisterStreamables(NiStream& kStream)
 {
     return NiTriShape::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bc5110
 
 // @f4 0x141bc5120
 namespace f4m_141bc5120 {
@@ -118,28 +88,11 @@ extern "C" void FUN_141bc5120(Cls_141bc5120* self, void* arg)
 }   // namespace f4m_141bc5120
 
 // @f4 0x141bc5160
-namespace f4m_141bc5160 {
-class NiObject;
-
-class NiTriShape
-{
-public:
-    virtual ~NiTriShape();
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
-class BSSegmentedTriShape : public NiTriShape
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x141bc5160
 bool BSSegmentedTriShape::IsEqual(NiObject* pkObject)
 {
     return NiTriShape::IsEqual(pkObject);
 }
-}   // namespace f4m_141bc5160
 
 // @f4 0x141bc5170
 namespace f4m_141bc5170 {
@@ -346,86 +299,39 @@ Obj* FUN_141bc54d0(Obj* self) { return (Obj*)((char*)self + 0x150); }
 }   // namespace f4m_141bc54d0
 
 // @f4 0x141bc54e0
-namespace f4m_141bc54e0 {
-class BSMultiIndexTriShape;
-
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual BSMultiIndexTriShape* IsMultiIndexTriShape();   // slot 58 in the game
-};
-
 // src: PC_PDB_2019 0x141bc54e0
 BSMultiIndexTriShape* NiGeometry::IsMultiIndexTriShape()
 {
     return NULL;
 }
-}   // namespace f4m_141bc54e0
 
 // @f4 0x141bc54f0
-namespace f4m_141bc54f0 {
-class NiGeometry
-{
-public:
-    virtual ~NiGeometry();
-    virtual NiGeometry* IsNiGeometry();   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x141bc54f0
 NiGeometry* NiGeometry::IsNiGeometry()
 {
     return this;
 }
-}   // namespace f4m_141bc54f0
 
 // @f4 0x141bc5500
-namespace f4m_141bc5500 {
-class NiTriBasedGeom
-{
-public:
-    virtual ~NiTriBasedGeom();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x141bc5500
 NiTriBasedGeom* NiTriBasedGeom::IsNiTriBasedGeom()
 {
     return this;
 }
-}   // namespace f4m_141bc5500
 
 // @f4 0x141bc5510
-namespace f4m_141bc5510 {
-class NiTriShape
-{
-public:
-    virtual ~NiTriShape();
-    virtual NiTriShape* IsNiTriShape();   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x141bc5510
 NiTriShape* NiTriShape::IsNiTriShape()
 {
     return this;
 }
-}   // namespace f4m_141bc5510
 
 // @f4 0x141bc5520
-namespace f4m_141bc5520 {
-class BSSegmentedTriShape
-{
-public:
-    virtual ~BSSegmentedTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141bc5520
 BSSegmentedTriShape* BSSegmentedTriShape::IsSegmentedTriShape()
 {
     return this;
 }
-}   // namespace f4m_141bc5520
 
 // @f4 0x141bc5530
 namespace f4m_141bc5530 {

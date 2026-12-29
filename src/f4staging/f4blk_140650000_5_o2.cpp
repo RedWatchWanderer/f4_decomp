@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "Sky.h"
 
 // @f4 0x140655180
 namespace f4m_140655180 {
@@ -179,24 +180,12 @@ void FUN_140655180(Object* apArg1, void* apArg2)
 }   // namespace f4m_140655180
 
 // @f4 0x140655250
-namespace f4m_140655250 {
-class BGSLoadGameBuffer;
-
-class Sky
-{
-public:
-    void ResetWeather();
-    void ClearSavedWeatherState();
-    void Revert(BGSLoadGameBuffer*);
-};
-
 // src: PC_PDB_2019 0x140655250
 void Sky::Revert(BGSLoadGameBuffer*)
 {
     ResetWeather();
     ClearSavedWeatherState();
 }
-}   // namespace f4m_140655250
 
 // @f4 0x140655540
 namespace f4m_140655540 {

@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_Text_ParagraphFormat.h"
+#include "Scaleform_Render_Text_TextFormat.h"
+#include "Scaleform_String.h"
+#include "Scaleform_StringDH.h"
 
 // @f4 0x14226f100
 namespace f4m_14226f100 {
@@ -395,37 +399,9 @@ void FUN_14226f5c0(Target_14226f5c0* target)
 }   // namespace f4m_14226f5c0
 
 // @f4 0x14226f600
-namespace f4m_14226f600 {
-namespace Scaleform {
-class String
-{
-public:
-    void Clear();
-
-    char pad00[0x8];
-};
-
-class StringDH : public String
-{
-public:
-    char pad08[0x8];
-};
-}
-
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class TextFormat
-{
-public:
-    void ClearUrl();
-
-    char pad00[0x20];
-    Scaleform::StringDH Url;   // 0x20
-    char pad30[0x1a];
-    unsigned short PresentMask;   // 0x4A
-};
-
 // src: PC_PDB_2019 0x14226f600
 void TextFormat::ClearUrl()
 {
@@ -435,7 +411,6 @@ void TextFormat::ClearUrl()
 }
 }
 }
-}   // namespace f4m_14226f600
 
 // @f4 0x14226f650
 namespace f4m_14226f650 {
@@ -746,19 +721,9 @@ const unsigned int* ParagraphFormat::GetTabStops(unsigned int* pnum) const
 }   // namespace f4m_14226fc40
 
 // @f4 0x14226fc60
-namespace f4m_14226fc60 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class ParagraphFormat
-{
-public:
-    const unsigned int* GetTabStops() const;
-
-    char pad00[0x10];
-    unsigned int* pTabStops;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14226fc60
 const unsigned int* ParagraphFormat::GetTabStops() const
 {
@@ -767,7 +732,6 @@ const unsigned int* ParagraphFormat::GetTabStops() const
 }
 }
 }
-}   // namespace f4m_14226fc60
 
 // @f4 0x14226fc70
 namespace f4m_14226fc70 {

@@ -1,26 +1,18 @@
 // src/f4staging/f4blk_142140000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ProfileModifier.h"
 
 
 // @f4 0x14214a000
-namespace f4m_14214a000 {
 namespace Scaleform {
 namespace Render {
-class ProfileModifier
-{
-public:
-    virtual ~ProfileModifier();
-    virtual void BeginScene();   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x14214a000
 void ProfileModifier::BeginScene()
 {
 }
 }
 }
-}   // namespace f4m_14214a000
 
 // @f4 0x14214a010
 namespace f4m_14214a010 {

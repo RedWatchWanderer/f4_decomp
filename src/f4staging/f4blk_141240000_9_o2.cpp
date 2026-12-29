@@ -6,28 +6,15 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "PlayerCamera.h"
+#include "TESCamera.h"
 
 // @f4 0x141249a10
-namespace f4m_141249a10 {
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-    virtual void Update();   // slot 3 in the game
-};
-
-class PlayerCamera : public TESCamera
-{
-public:
-    void UpdateFreeCamera();
-};
-
 // src: PC_PDB_2019 0x141249a10
 void PlayerCamera::UpdateFreeCamera()
 {
     TESCamera::Update();
 }
-}   // namespace f4m_141249a10
 
 // @f4 0x141249a20
 namespace f4m_141249a20 {

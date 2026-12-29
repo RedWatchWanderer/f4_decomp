@@ -2,24 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <d3d11.h>
+#include "BSGraphics_Renderer.h"
 
 // @f4 0x141d100d0
-namespace f4m_141d100d0 {
 namespace BSGraphics {
-class Texture;
-
-class Renderer
-{
-public:
-    void RemoveTextureArraySlice(Texture* apTexture, unsigned int auiSlice);
-};
-
 // src: PC_PDB_2019 0x141d100d0
 void Renderer::RemoveTextureArraySlice(Texture* apTexture, unsigned int auiSlice)
 {
 }
 }
-}   // namespace f4m_141d100d0
 
 // @f4 0x141d100e0
 namespace f4m_141d100e0 {

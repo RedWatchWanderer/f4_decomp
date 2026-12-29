@@ -6,6 +6,11 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "Setting.h"
+#include "NiBSPNode.h"
+#include "NiBooleanExtraData.h"
+#include "NiColorExtraData.h"
+#include "NiExtraData.h"
+#include "NiNode.h"
 
 // @f4 0x141bd0040
 namespace f4m_141bd0040 {
@@ -235,52 +240,18 @@ void NiBooleanExtraData::FUN_141bd0360(NiStream& stream)
 }   // namespace f4m_141bd0360
 
 // @f4 0x141bd03b0
-namespace f4m_141bd03b0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiBooleanExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd03b0
 void NiBooleanExtraData::LinkObject(NiStream& kStream)
 {
     NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd03b0
 
 // @f4 0x141bd03c0
-namespace f4m_141bd03c0 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiBooleanExtraData : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd03c0
 bool NiBooleanExtraData::RegisterStreamables(NiStream& kStream)
 {
     return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd03c0
 
 // @f4 0x141bd03d0
 namespace f4m_141bd03d0 {
@@ -607,52 +578,18 @@ void Owner::FUN_141bd0750(Arg* arg)
 }   // namespace f4m_141bd0750
 
 // @f4 0x141bd0790
-namespace f4m_141bd0790 {
-class NiStream;
-
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
-class NiBSPNode : public NiNode
-{
-public:
-    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd0790
 void NiBSPNode::LinkObject(NiStream& stream)
 {
     NiNode::LinkObject(stream);
 }
-}   // namespace f4m_141bd0790
 
 // @f4 0x141bd07a0
-namespace f4m_141bd07a0 {
-class NiStream;
-
-class NiNode
-{
-public:
-    virtual ~NiNode();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiBSPNode : public NiNode
-{
-public:
-    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd07a0
 bool NiBSPNode::RegisterStreamables(NiStream& stream)
 {
     return NiNode::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bd07a0
 
 // @f4 0x141bd07b0
 namespace f4m_141bd07b0 {
@@ -908,52 +845,18 @@ void FUN_141bd0ec0(NiExtraData* self, void* stream) {
 }   // namespace f4m_141bd0ec0
 
 // @f4 0x141bd0f00
-namespace f4m_141bd0f00 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual void LinkObject(NiStream&);   // slot 28 in the game
-};
-
-class NiColorExtraData : public NiExtraData
-{
-public:
-    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x141bd0f00
 void NiColorExtraData::LinkObject(NiStream& kStream)
 {
     NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd0f00
 
 // @f4 0x141bd0f10
-namespace f4m_141bd0f10 {
-class NiStream;
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
-class NiColorExtraData : public NiExtraData
-{
-public:
-    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x141bd0f10
 bool NiColorExtraData::RegisterStreamables(NiStream& kStream)
 {
     return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd0f10
 
 // @f4 0x141bd0f20
 namespace f4m_141bd0f20 {

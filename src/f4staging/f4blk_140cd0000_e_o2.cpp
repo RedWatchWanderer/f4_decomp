@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSSaveLoadGame.h"
 
 // @f4 0x140cde0b0
 namespace f4m_140cde0b0 {
@@ -664,38 +665,16 @@ void FUN_140cde3d0(Object* apArg1)
 }   // namespace f4m_140cde3d0
 
 // @f4 0x140cde3f0
-namespace f4m_140cde3f0 {
-class IDebugText;
-class TESObjectREFR;
-
-class BGSSaveLoadGame
-{
-public:
-    void DisplayReferenceDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText);
-};
-
 // src: PC_PDB_2019 0x140cde3f0
 void BGSSaveLoadGame::DisplayReferenceDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText)
 {
 }
-}   // namespace f4m_140cde3f0
 
 // @f4 0x140cde400
-namespace f4m_140cde400 {
-class IDebugText;
-class TESObjectREFR;
-
-class BGSSaveLoadGame
-{
-public:
-    void DisplayCellDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText);
-};
-
 // src: PC_PDB_2019 0x140cde400
 void BGSSaveLoadGame::DisplayCellDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText)
 {
 }
-}   // namespace f4m_140cde400
 
 // @f4 0x140cde410
 namespace f4m_140cde410 {

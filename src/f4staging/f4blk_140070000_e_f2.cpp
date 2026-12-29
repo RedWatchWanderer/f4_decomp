@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "ContainerItemExtra.h"
 
 // @f4 0x14007ea90
 namespace f4m_14007ea90 {
@@ -19,27 +20,13 @@ bool FUN_14007ea90(SEA90* x, SEA90* y)
 }   // namespace f4m_14007ea90
 
 // @f4 0x14007eaf0
-namespace f4m_14007eaf0 {
-class TESForm;
-
 extern float DAT_142c48d60;   // 1.0f
-
-class ContainerItemExtra
-{
-public:
-    bool IsDefault() const;
-
-    TESForm* pOwnerForm;   // 0x0
-    char pad08[0x8];
-    float fHealthMult;   // 0x10
-};
 
 // src: PC_PDB_2019 0x14007eaf0
 bool ContainerItemExtra::IsDefault() const
 {
     return pOwnerForm == NULL && fHealthMult == DAT_142c48d60;
 }
-}   // namespace f4m_14007eaf0
 
 // @f4 0x14007eb10
 namespace f4m_14007eb10 {

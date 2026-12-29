@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSRenderPass.h"
 
 // @f4 0x14287d040
 namespace f4m_14287d040 {
@@ -304,32 +305,10 @@ void FUN_14287d350(uint8_t* a0)
 }   // namespace f4m_14287d350
 
 // @f4 0x14287d430
-namespace f4m_14287d430 {
-class BSGeometry;
-class BSLight;
-class BSShader;
-class BSShaderProperty;
-
-class BSRenderPass
-{
-public:
-    void SetLights(unsigned char aucNumLights, BSLight** appSceneLights);
-    void Set(BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, unsigned int auiPassEnum, unsigned char ausNumLights, BSLight** appSceneLights);
-
-    char pad00[0x8];
-    BSShader* pShader;   // 0x8
-    BSShaderProperty* pShaderProperty;   // 0x10
-    BSGeometry* pGeometry;   // 0x18
-    char pad20[0x28];
-    unsigned int uiPassEnum;   // 0x48
-    unsigned char eAccumulationHint;   // 0x4C
-    unsigned char ucExtraParam;   // 0x4D
-    unsigned char ucLODMode;   // 0x4E
-    bool bFirstPerson;   // 0x4F
-};
-
 // src: PC_PDB_2019 0x14287d430
-void BSRenderPass::Set(BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, unsigned int auiPassEnum, unsigned char ausNumLights, BSLight** appSceneLights)
+void BSRenderPass::Set(
+    BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, unsigned int auiPassEnum,
+    unsigned char ausNumLights, BSLight** appSceneLights)
 {
     pShader = apShader;
     pShaderProperty = apShaderProperty;
@@ -341,7 +320,6 @@ void BSRenderPass::Set(BSShader* apShader, BSShaderProperty* apShaderProperty, B
     ucLODMode = 3;
     bFirstPerson = false;
 }
-}   // namespace f4m_14287d430
 
 // @f4 0x14287d480
 namespace f4m_14287d480 {
@@ -419,16 +397,6 @@ RenderResource* RenderContext::FUN_14287d570() const
 }   // namespace f4m_14287d570
 
 // @f4 0x14287d590
-namespace f4m_14287d590 {
-class BSRenderPass
-{
-public:
-    void SetNext(BSRenderPass* apPass);
-
-    char pad00[0x38];
-    BSRenderPass* pNext;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14287d590
 void BSRenderPass::SetNext(BSRenderPass* apPass)
 {
@@ -438,7 +406,6 @@ void BSRenderPass::SetNext(BSRenderPass* apPass)
     }
     pNext = apPass;
 }
-}   // namespace f4m_14287d590
 
 // @f4 0x14287d5b0
 namespace f4m_14287d5b0 {

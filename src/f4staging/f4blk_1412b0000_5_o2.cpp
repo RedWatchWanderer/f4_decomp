@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstring>
 #include "BSSpinLock.h"
+#include "TutorialMenu.h"
 
 // @f4 0x1412b5040
 namespace f4m_1412b5040 {
@@ -140,20 +141,10 @@ TutorialMenu* FUN_1412b5260(TutorialMenu* menu)
 }   // namespace f4m_1412b5260
 
 // @f4 0x1412b5640
-namespace f4m_1412b5640 {
-enum DEFAULT_OBJECT : int;
-
-class TutorialMenu
-{
-public:
-    static void OpenTutorialMenu(DEFAULT_OBJECT);
-};
-
 // src: PC_PDB_2019 0x1412b5640
 void TutorialMenu::OpenTutorialMenu(DEFAULT_OBJECT)
 {
 }
-}   // namespace f4m_1412b5640
 
 // @f4 0x1412b5650
 namespace f4m_1412b5650 {

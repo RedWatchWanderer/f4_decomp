@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSResource_CacheDrive.h"
 
 // @f4 0x141b88090
 namespace f4m_141b88090 {
@@ -411,36 +412,20 @@ const void* BGSProcedureRangeExecState::FUN_141b886a0() const
 }   // namespace f4m_141b886a0
 
 // @f4 0x141b886b0
-namespace f4m_141b886b0 {
 namespace BSResource {
-class CacheDrive
-{
-public:
-    static void Message(const char* apLogMessage);
-};
-
 // src: PC_PDB_2019 0x141b886b0
 void CacheDrive::Message(const char* apLogMessage)
 {
 }
 }
-}   // namespace f4m_141b886b0
 
 // @f4 0x141b886c0
-namespace f4m_141b886c0 {
 namespace BSResource {
-class CacheDrive
-{
-public:
-    static void VMessage(const char*, ...);
-};
-
 // src: PC_PDB_2019 0x141b886c0
 void CacheDrive::VMessage(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b886c0
 
 // @f4 0x141b886e0
 namespace f4m_141b886e0 {

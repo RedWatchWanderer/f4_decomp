@@ -4,6 +4,8 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_Render_ImageCreateArgs.h"
+#include "Scaleform_Render_ImageScanlineBufferImpl.h"
 
 // @f4 0x1423020a0
 namespace f4m_1423020a0 {
@@ -526,23 +528,10 @@ ImageFormat MemoryBufferImage::GetFormat() const
 }   // namespace f4m_1423026f0
 
 // @f4 0x142302700
-namespace f4m_142302700 {
-namespace Scaleform {
-class MemoryHeap;
-}
-
 extern Scaleform::MemoryHeap* DAT_146577eb0;   // Scaleform::Memory::pGlobalHeap
 
 namespace Scaleform {
 namespace Render {
-struct ImageCreateArgs
-{
-    Scaleform::MemoryHeap* GetHeap() const;
-
-    char pad00[0x8];
-    Scaleform::MemoryHeap* pHeap;   // 0x8
-};
-
 // src: PC_PDB_2019 0x142302700
 Scaleform::MemoryHeap* ImageCreateArgs::GetHeap() const
 {
@@ -553,7 +542,6 @@ Scaleform::MemoryHeap* ImageCreateArgs::GetHeap() const
 }
 }
 }
-}   // namespace f4m_142302700
 
 // @f4 0x142302720
 namespace f4m_142302720 {
@@ -596,18 +584,8 @@ unsigned int ZlibImageSource::GetMipmapCount() const
 }   // namespace f4m_142302730
 
 // @f4 0x142302740
-namespace f4m_142302740 {
 namespace Scaleform {
 namespace Render {
-class ImageScanlineBufferImpl
-{
-public:
-    unsigned char* GetReadBuffer() const;
-
-    char pad00[0x10];
-    unsigned char* pReadScanline;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142302740
 unsigned char* ImageScanlineBufferImpl::GetReadBuffer() const
 {
@@ -615,7 +593,6 @@ unsigned char* ImageScanlineBufferImpl::GetReadBuffer() const
 }
 }
 }
-}   // namespace f4m_142302740
 
 // @f4 0x142302750
 namespace f4m_142302750 {

@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_1405b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESActorBase.h"
+#include "TESBoundAnimObject.h"
+#include "TESBoundObject.h"
+#include "TESNPC.h"
+#include "TESObject.h"
 
 
 // @f4 0x1405b80d0
@@ -45,40 +50,11 @@ void FUN_1405b80d0(Target_1405b80d0* target, Source_1405b80d0* source)
 }   // namespace f4m_1405b80d0
 
 // @f4 0x1405b8d20
-namespace f4m_1405b8d20 {
-class TESObjectREFR;
-
-class TESObject
-{
-public:
-    virtual ~TESObject();
-    virtual void UnClone3D(TESObjectREFR* apRequester);   // slot 79 in the game
-};
-
-class TESBoundObject : public TESObject
-{
-};
-
-class TESBoundAnimObject : public TESBoundObject
-{
-};
-
-class TESActorBase : public TESBoundAnimObject
-{
-};
-
-class TESNPC : public TESActorBase
-{
-public:
-    virtual void UnClone3D(TESObjectREFR* apRequester);   // slot 79 in the game
-};
-
 // src: PC_PDB_2019 0x1405b8d20
 void TESNPC::UnClone3D(TESObjectREFR* apRequester)
 {
     TESObject::UnClone3D(apRequester);
 }
-}   // namespace f4m_1405b8d20
 
 // @f4 0x1405b8d30
 namespace f4m_1405b8d30 {

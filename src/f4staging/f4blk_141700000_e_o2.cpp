@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSBoneLODTuple.h"
+#include "BShkbHkxDB_ProjectDBData.h"
+#include "BShkbUtils_CreateStateArrayFunctor.h"
 
 // @f4 0x14170e000
 namespace f4m_14170e000 {
@@ -255,21 +258,11 @@ void* FUN_14170e400(UnkObject* self) {
 }   // namespace f4m_14170e400
 
 // @f4 0x14170e410
-namespace f4m_14170e410 {
-class BSBoneLODTuple
-{
-public:
-    const unsigned int QDistance() const;
-
-    unsigned int uiDistance;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14170e410
 const unsigned int BSBoneLODTuple::QDistance() const
 {
     return uiDistance;
 }
-}   // namespace f4m_14170e410
 
 // @f4 0x14170e420
 namespace f4m_14170e420 {
@@ -333,23 +326,13 @@ void* FUN_14170e450(UnkObject* self) {
 }   // namespace f4m_14170e450
 
 // @f4 0x14170e460
-namespace f4m_14170e460 {
 namespace BShkbUtils {
-struct CreateStateArrayFunctor
-{
-    int QMaxID() const;
-
-    char pad00[0x48];
-    int iMaxID;   // 0x48
-};
-
 // src: PC_PDB_2019 0x14170e460
 int CreateStateArrayFunctor::QMaxID() const
 {
     return iMaxID;
 }
 }
-}   // namespace f4m_14170e460
 
 // @f4 0x14170e470
 namespace f4m_14170e470 {
@@ -645,27 +628,13 @@ const void* BGSProcedureRangeExecState::FUN_14170e560() const
 }   // namespace f4m_14170e560
 
 // @f4 0x14170e570
-namespace f4m_14170e570 {
-class hkbProjectData;
-
 namespace BShkbHkxDB {
-class ProjectDBData
-{
-public:
-    virtual ~ProjectDBData();
-    hkbProjectData* QhkbProjectData();
-
-    char pad08[0x148];
-    hkbProjectData* phkbProjectData;   // 0x150
-};
-
 // src: PC_PDB_2019 0x14170e570
 hkbProjectData* ProjectDBData::QhkbProjectData()
 {
     return phkbProjectData;
 }
 }
-}   // namespace f4m_14170e570
 
 // @f4 0x14170e580
 namespace f4m_14170e580 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "PathingRequestClosePoint.h"
 
 // @f4 0x140716140
 namespace f4m_140716140 {
@@ -898,23 +899,11 @@ void Object_140716ba0::FUN_140716ba0(uint32_t a_index)
 }   // namespace f4m_140716ba0
 
 // @f4 0x140716bc0
-namespace f4m_140716bc0 {
-class PathingRequestClosePoint
-{
-public:
-    virtual ~PathingRequestClosePoint();
-    bool QSucceeded() const;
-
-    char pad08[0x17b];
-    bool bSucceeded;   // 0x183
-};
-
 // src: PC_PDB_2019 0x140716bc0
 bool PathingRequestClosePoint::QSucceeded() const
 {
     return bSucceeded;
 }
-}   // namespace f4m_140716bc0
 
 // @f4 0x140716bd0
 namespace f4m_140716bd0 {
@@ -1126,18 +1115,6 @@ void FUN_140716c40(Object* apArg1)
 }   // namespace f4m_140716c40
 
 // @f4 0x140716c50
-namespace f4m_140716c50 {
-class PathingRequestClosePoint
-{
-public:
-    virtual ~PathingRequestClosePoint();
-    void SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly);
-
-    char pad08[0x178];
-    bool bPreferredTrisOnly;   // 0x180
-    bool NonPreferredTrisOnly;   // 0x181
-};
-
 // src: PC_PDB_2019 0x140716c50
 void PathingRequestClosePoint::SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly)
 {
@@ -1147,21 +1124,8 @@ void PathingRequestClosePoint::SetNonPreferredTrisOnly(bool aNonPreferredTrisOnl
         bPreferredTrisOnly = false;
     }
 }
-}   // namespace f4m_140716c50
 
 // @f4 0x140716c70
-namespace f4m_140716c70 {
-class PathingRequestClosePoint
-{
-public:
-    virtual ~PathingRequestClosePoint();
-    void SetPreferredTrisOnly(bool abPreferredTrisOnly);
-
-    char pad08[0x178];
-    bool bPreferredTrisOnly;   // 0x180
-    bool NonPreferredTrisOnly;   // 0x181
-};
-
 // src: PC_PDB_2019 0x140716c70
 void PathingRequestClosePoint::SetPreferredTrisOnly(bool abPreferredTrisOnly)
 {
@@ -1169,26 +1133,13 @@ void PathingRequestClosePoint::SetPreferredTrisOnly(bool abPreferredTrisOnly)
     if (abPreferredTrisOnly != false)
         NonPreferredTrisOnly = false;
 }
-}   // namespace f4m_140716c70
 
 // @f4 0x140716c90
-namespace f4m_140716c90 {
-class PathingRequestClosePoint
-{
-public:
-    virtual ~PathingRequestClosePoint();
-    void SetStochasticGoalSearch(bool abStochastic);
-
-    char pad08[0x17a];
-    bool bStochastic;   // 0x182
-};
-
 // src: PC_PDB_2019 0x140716c90
 void PathingRequestClosePoint::SetStochasticGoalSearch(bool abStochastic)
 {
     bStochastic = abStochastic;
 }
-}   // namespace f4m_140716c90
 
 // @f4 0x140716ca0
 namespace f4m_140716ca0 {

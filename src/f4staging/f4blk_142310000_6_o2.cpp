@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_SpriteDef.h"
 
 // @f4 0x1423163b0
 namespace f4m_1423163b0 {
@@ -307,19 +308,8 @@ uint16_t* FUN_142316580(Settings* settings, uint16_t* result)
 }   // namespace f4m_142316580
 
 // @f4 0x1423165a0
-namespace f4m_1423165a0 {
 namespace Scaleform {
 namespace GFx {
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual unsigned int GetFrameCount() const;   // slot 10 in the game
-
-    char pad08[0x28];
-    int FrameCount;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1423165a0
 unsigned int SpriteDef::GetFrameCount() const
 {
@@ -327,7 +317,6 @@ unsigned int SpriteDef::GetFrameCount() const
 }
 }
 }
-}   // namespace f4m_1423165a0
 
 // @f4 0x1423165b0
 namespace f4m_1423165b0 {
@@ -400,16 +389,8 @@ Point2_142316720* FUN_142316720(Point2_142316720* point, Point2_142316720* resul
 }   // namespace f4m_142316720
 
 // @f4 0x142316740
-namespace f4m_142316740 {
 namespace Scaleform {
 namespace GFx {
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual float GetHeight() const;   // slot 19 in the game
-};
-
 // src: PC_PDB_2019 0x142316740
 float SpriteDef::GetHeight() const
 {
@@ -417,7 +398,6 @@ float SpriteDef::GetHeight() const
 }
 }
 }
-}   // namespace f4m_142316740
 
 // @f4 0x142316750
 namespace f4m_142316750 {
@@ -464,19 +444,8 @@ void FUN_142316760(Object* apArg1)
 }   // namespace f4m_142316760
 
 // @f4 0x142316770
-namespace f4m_142316770 {
 namespace Scaleform {
 namespace GFx {
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual unsigned int GetLoadingFrame() const;   // slot 22 in the game
-
-    char pad08[0x2c];
-    int LoadingFrame;   // 0x34
-};
-
 // src: PC_PDB_2019 0x142316770
 unsigned int SpriteDef::GetLoadingFrame() const
 {
@@ -484,7 +453,6 @@ unsigned int SpriteDef::GetLoadingFrame() const
 }
 }
 }
-}   // namespace f4m_142316770
 
 // @f4 0x142316780
 namespace f4m_142316780 {
@@ -625,16 +593,8 @@ Entry* FUN_1423167f0(Object* object, Entry* result, int32_t index)
 }   // namespace f4m_1423167f0
 
 // @f4 0x142316810
-namespace f4m_142316810 {
 namespace Scaleform {
 namespace GFx {
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142316810
 unsigned int SpriteDef::GetResourceTypeCode() const
 {
@@ -642,7 +602,6 @@ unsigned int SpriteDef::GetResourceTypeCode() const
 }
 }
 }
-}   // namespace f4m_142316810
 
 // @f4 0x142316820
 namespace f4m_142316820 {
@@ -703,16 +662,8 @@ long long FUN_142316840(Self142316840* self)
 }   // namespace f4m_142316840
 
 // @f4 0x142316850
-namespace f4m_142316850 {
 namespace Scaleform {
 namespace GFx {
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual unsigned int GetTagCount() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x142316850
 unsigned int SpriteDef::GetTagCount() const
 {
@@ -720,7 +671,6 @@ unsigned int SpriteDef::GetTagCount() const
 }
 }
 }
-}   // namespace f4m_142316850
 
 // @f4 0x142316860
 namespace f4m_142316860 {
@@ -783,16 +733,8 @@ void Object_142316870::FUN_142316870()
 }   // namespace f4m_142316870
 
 // @f4 0x142316880
-namespace f4m_142316880 {
 namespace Scaleform {
 namespace GFx {
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual float GetWidth() const;   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x142316880
 float SpriteDef::GetWidth() const
 {
@@ -800,7 +742,6 @@ float SpriteDef::GetWidth() const
 }
 }
 }
-}   // namespace f4m_142316880
 
 // @f4 0x142316890
 namespace f4m_142316890 {

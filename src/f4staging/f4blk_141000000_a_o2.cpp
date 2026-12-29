@@ -6,6 +6,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "CombatCoverSearch.h"
 
 // @f4 0x14100a060
 namespace f4m_14100a060 {
@@ -699,18 +700,10 @@ void FUN_14100ad90(uint64_t arg1)
 }   // namespace f4m_14100ad90
 
 // @f4 0x14100add0
-namespace f4m_14100add0 {
-class CombatCoverSearch
-{
-public:
-    void FinishedSearch();
-};
-
 // src: PC_PDB_2019 0x14100add0
 void CombatCoverSearch::FinishedSearch()
 {
 }
-}   // namespace f4m_14100add0
 
 // @f4 0x14100ade0
 namespace f4m_14100ade0 {
@@ -756,15 +749,8 @@ void CombatCoverSearch::FinishedPath()
 }   // namespace f4m_14100ade0
 
 // @f4 0x14100af60
-namespace f4m_14100af60 {
-class CombatCoverSearch
-{
-public:
-    void ClearDebugData();
-};
-
 // src: PC_PDB_2019 0x14100af60
 void CombatCoverSearch::ClearDebugData()
 {
 }
-}   // namespace f4m_14100af60
+

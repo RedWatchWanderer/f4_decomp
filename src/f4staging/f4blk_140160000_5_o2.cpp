@@ -4,6 +4,7 @@
 #include <new>
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "TESReactionForm.h"
 
 // @f4 0x140165010
 namespace f4m_140165010 {
@@ -198,40 +199,18 @@ void FUN_140165280(Object* apThis)
 }   // namespace f4m_140165280
 
 // @f4 0x1401652c0
-namespace f4m_1401652c0 {
-class TESReactionForm
-{
-public:
-    virtual ~TESReactionForm();
-    virtual void InitializeDataComponent();   // slot 2 in the game
-
-    char pad08[0x10];
-    unsigned char m_cGroupFormType;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1401652c0
 void TESReactionForm::InitializeDataComponent()
 {
     m_cGroupFormType = 14;
 }
-}   // namespace f4m_1401652c0
 
 // @f4 0x1401652d0
-namespace f4m_1401652d0 {
-class TESReactionForm
-{
-public:
-    virtual ~TESReactionForm();
-    void FreeReactionList();
-    virtual void ClearDataComponent();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1401652d0
 void TESReactionForm::ClearDataComponent()
 {
     FreeReactionList();
 }
-}   // namespace f4m_1401652d0
 
 // @f4 0x1401652e0
 namespace f4m_1401652e0 {

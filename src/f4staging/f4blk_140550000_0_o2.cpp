@@ -13,6 +13,10 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSPerformanceTimerManager.h"
+#include "BSTreeManager.h"
+#include "ImageSpaceEffectScalableAmbientObscuranceCS.h"
+#include "ShadowSceneNode.h"
 
 // @f4 0x140550000
 namespace f4m_140550000 {
@@ -117,22 +121,11 @@ void* FUN_1405500d0()
 }   // namespace f4m_1405500d0
 
 // @f4 0x1405500e0
-namespace f4m_1405500e0 {
-class BSTreeManager
-{
-public:
-    bool QTreesEnabled();
-
-    char pad00[0x1];
-    bool bTreesEnabled;   // 0x1
-};
-
 // src: PC_PDB_2019 0x1405500e0
 bool BSTreeManager::QTreesEnabled()
 {
     return bTreesEnabled;
 }
-}   // namespace f4m_1405500e0
 
 // @f4 0x1405500f0
 namespace f4m_1405500f0 {
@@ -233,23 +226,14 @@ unsigned short ActiveEffect::QUniqueID() const
 }   // namespace f4m_1405501a0
 
 // @f4 0x1405501b0
-namespace f4m_1405501b0 {
 class ImageSpaceEffectScalableAmbientObscuranceCS;
-
 extern bool DAT_146723be0;   // ImageSpaceEffectScalableAmbientObscuranceCS::UseAsync
-
-class ImageSpaceEffectScalableAmbientObscuranceCS
-{
-public:
-    static bool QUseAsync();
-};
 
 // src: PC_PDB_2019 0x1405501b0
 bool ImageSpaceEffectScalableAmbientObscuranceCS::QUseAsync()
 {
     return DAT_146723be0;
 }
-}   // namespace f4m_1405501b0
 
 // @f4 0x1405501c0
 namespace f4m_1405501c0 {
@@ -458,23 +442,11 @@ unsigned int FUN_140550320(Object* apThis)
 }   // namespace f4m_140550320
 
 // @f4 0x140550330
-namespace f4m_140550330 {
-class ShadowSceneNode
-{
-public:
-    virtual ~ShadowSceneNode();
-    bool QWireframe() const;
-
-    char pad08[0x21e];
-    bool bWireframe;   // 0x226
-};
-
 // src: PC_PDB_2019 0x140550330
 bool ShadowSceneNode::QWireframe() const
 {
     return bWireframe;
 }
-}   // namespace f4m_140550330
 
 // @f4 0x140550340
 namespace f4m_140550340 {
@@ -1044,18 +1016,10 @@ void FUN_140550a80(Object* apThis)
 }   // namespace f4m_140550a80
 
 // @f4 0x140550a90
-namespace f4m_140550a90 {
-class BSPerformanceTimerManager
-{
-public:
-    static void ResetAllTimers();
-};
-
 // src: PC_PDB_2019 0x140550a90
 void BSPerformanceTimerManager::ResetAllTimers()
 {
 }
-}   // namespace f4m_140550a90
 
 // @f4 0x140550aa0
 namespace f4m_140550aa0 {

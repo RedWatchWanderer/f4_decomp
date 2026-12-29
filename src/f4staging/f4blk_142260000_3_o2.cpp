@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142260000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Classes_fl_display_Stage.h"
 
 
 // @f4 0x1422630a0
@@ -1862,18 +1863,11 @@ void Sprite::stopTouchDrag(const Value&, SInt32)
 }   // namespace f4m_142263b80
 
 // @f4 0x142263bb0
-namespace f4m_142263bb0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_display {
-class Stage
-{
-public:
-    void supportsOrientationChangeGet(bool& result);
-};
-
 // src: PC_PDB_2019 0x142263bb0
 void Stage::supportsOrientationChangeGet(bool& result)
 {
@@ -1885,7 +1879,6 @@ void Stage::supportsOrientationChangeGet(bool& result)
 }
 }
 }
-}   // namespace f4m_142263bb0
 
 // @f4 0x142263bc0
 namespace f4m_142263bc0 {

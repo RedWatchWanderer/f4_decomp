@@ -8,6 +8,13 @@
 #include <algorithm>
 #include <intrin.h>
 #include <type_traits>
+#include "hknpCollisionTypes.h"
+#include "hknpConstraintForceEventCreator.h"
+#include "hknpContactImpulseClippedEventCreator.h"
+#include "hknpContactImpulseEventCreator.h"
+#include "hknpMotionManager.h"
+#include "hknpSoftContactModifier.h"
+#include "hknpTriggerModifier.h"
 
 // @f4 0x1414d4080
 namespace f4m_1414d4080 {
@@ -127,20 +134,11 @@ hknpContactSolverType::Enum hknpStreamContactSolver::getContactSolverType()
 }   // namespace f4m_1414d4100
 
 // @f4 0x1414d4110
-namespace f4m_1414d4110 {
-class hknpConstraintForceEventCreator
-{
-public:
-    virtual ~hknpConstraintForceEventCreator();
-    virtual int getEnabledFunctions();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1414d4110
 int hknpConstraintForceEventCreator::getEnabledFunctions()
 {
     return 0x40;
 }
-}   // namespace f4m_1414d4110
 
 // @f4 0x1414d4120
 namespace f4m_1414d4120 {
@@ -158,36 +156,18 @@ int hknpConstraintForceExceededEventCreator::getEnabledFunctions()
 }   // namespace f4m_1414d4120
 
 // @f4 0x1414d4130
-namespace f4m_1414d4130 {
-class hknpContactImpulseClippedEventCreator
-{
-public:
-    virtual ~hknpContactImpulseClippedEventCreator();
-    virtual int getEnabledFunctions();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1414d4130
 int hknpContactImpulseClippedEventCreator::getEnabledFunctions()
 {
     return 33;
 }
-}   // namespace f4m_1414d4130
 
 // @f4 0x1414d4140
-namespace f4m_1414d4140 {
-class hknpContactImpulseEventCreator
-{
-public:
-    virtual ~hknpContactImpulseEventCreator();
-    virtual int getEnabledFunctions();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1414d4140
 int hknpContactImpulseEventCreator::getEnabledFunctions()
 {
     return 0x11;
 }
-}   // namespace f4m_1414d4140
 
 // @f4 0x1414d4150
 namespace f4m_1414d4150 {
@@ -252,36 +232,18 @@ int hknpTriggerModifier::getEnabledFunctions()
 }   // namespace f4m_1414d4170
 
 // @f4 0x1414d4180
-namespace f4m_1414d4180 {
-class hknpSoftContactModifier
-{
-public:
-    virtual ~hknpSoftContactModifier();
-    virtual int getEnabledFunctions();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1414d4180
 int hknpSoftContactModifier::getEnabledFunctions()
 {
     return 15;
 }
-}   // namespace f4m_1414d4180
 
 // @f4 0x1414d4190
-namespace f4m_1414d4190 {
-class hknpTriggerModifier
-{
-public:
-    virtual ~hknpTriggerModifier();
-    virtual int getEnabledFunctions();   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1414d4190
 int hknpTriggerModifier::getEnabledFunctions()
 {
     return 0x17;
 }
-}   // namespace f4m_1414d4190
 
 // @f4 0x1414d41a0
 namespace f4m_1414d41a0 {
@@ -881,26 +843,11 @@ void FUN_1414d45f0(uint8_t* flags, uint8_t bits)
 }   // namespace f4m_1414d45f0
 
 // @f4 0x1414d4600
-namespace f4m_1414d4600 {
-class hknpMotion
-{
-public:
-    char pad00[0x3e];
-    unsigned char m_cellIndex;   // 0x3E
-};
-
-class hknpMotionManager
-{
-protected:
-    static void overrideCellIndexInternal(hknpMotion& motion, unsigned char newCellIndex);
-};
-
 // src: PC_PDB_2019 0x1414d4600
 void hknpMotionManager::overrideCellIndexInternal(hknpMotion& motion, unsigned char newCellIndex)
 {
     motion.m_cellIndex = newCellIndex;
 }
-}   // namespace f4m_1414d4600
 
 // @f4 0x1414d4610
 namespace f4m_1414d4610 {

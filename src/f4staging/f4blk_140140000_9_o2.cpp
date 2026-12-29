@@ -4,6 +4,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x140149410
 #pragma push_macro("DAT_1458d35f8")
@@ -731,25 +732,11 @@ uint8_t ObjectByteTable::FUN_140149a80( TargetObject* target, bool filterFlag ) 
 }   // namespace f4m_140149a80
 
 // @f4 0x140149c80
-namespace f4m_140149c80 {
-class BGSVoiceType;
-
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    void SetVoiceType(BGSVoiceType* apVoiceType);
-
-    char pad08[0x20];
-    BGSVoiceType* pVoiceType;   // 0x28
-};
-
 // src: PC_PDB_2019 0x140149c80
 void TESActorBaseData::SetVoiceType(BGSVoiceType* apVoiceType)
 {
     pVoiceType = apVoiceType;
 }
-}   // namespace f4m_140149c80
 
 // @f4 0x140149c90
 namespace f4m_140149c90 {
@@ -823,42 +810,18 @@ void FUN_140149cb0(FUN_140149cb0_Inner* part)
 }   // namespace f4m_140149cb0
 
 // @f4 0x140149cd0
-namespace f4m_140149cd0 {
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    void AddChangeFlags(int aiChangeFlags);
-
-    char pad08[0x14];
-    int iChangeFlags;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x140149cd0
 void TESActorBaseData::AddChangeFlags(int aiChangeFlags)
 {
     iChangeFlags |= aiChangeFlags;
 }
-}   // namespace f4m_140149cd0
 
 // @f4 0x140149ce0
-namespace f4m_140149ce0 {
-class TESActorBaseData
-{
-public:
-    virtual ~TESActorBaseData();
-    void RemoveChangeFlags(int aiChangeFlags);
-
-    char pad08[0x14];
-    int iChangeFlags;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x140149ce0
 void TESActorBaseData::RemoveChangeFlags(int aiChangeFlags)
 {
     iChangeFlags &= ~aiChangeFlags;
 }
-}   // namespace f4m_140149ce0
 
 // @f4 0x140149cf0
 namespace f4m_140149cf0 {
