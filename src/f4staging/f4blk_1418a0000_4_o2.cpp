@@ -385,12 +385,23 @@ void* AllocAndConstruct_1418a48a0(void* arg) {
 
 // @f4 0x1418a48f0
 namespace f4m_1418a48f0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
+class hkbGenerator;
+
+class BSBehaviorGraphSwapGenerator
+{
+public:
+    virtual ~BSBehaviorGraphSwapGenerator();
+    virtual int getMaxNumChildren(int);   // slot 11 in the game
+
+    char pad08[0x88];
+    hkbGenerator* m_pDefaultGenerator;   // 0x90
 };
 
-bool FUN_1418a48f0(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x1418a48f0
+int BSBehaviorGraphSwapGenerator::getMaxNumChildren(int)
+{
+    return m_pDefaultGenerator != NULL;
+}
 }   // namespace f4m_1418a48f0
 
 // @f4 0x1418a4910
@@ -573,9 +584,15 @@ void FUN_1418a49f0(Generator_1418a49f0* generator, void* unused, void** sourceSl
 
 // @f4 0x1418a4b30
 namespace f4m_1418a4b30 {
-class BSBehaviorGraphSwapGenerator;
+class BSBehaviorGraphSwapGenerator
+{
+public:
+    virtual ~BSBehaviorGraphSwapGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
 
-bool FUN_1418a4b30(const BSBehaviorGraphSwapGenerator*)
+// src: PC_PDB_2019 0x1418a4b30
+bool BSBehaviorGraphSwapGenerator::canRecycleOutput() const
 {
     return true;
 }

@@ -105,9 +105,15 @@ void FUN_141eb7da0(Operator_141eb7da0* self)
 
 // @f4 0x141eb7e60
 namespace f4m_141eb7e60 {
-class hclObjectSpaceMeshMeshDeformPOperator;
+class hclObjectSpaceMeshMeshDeformPOperator
+{
+public:
+    virtual ~hclObjectSpaceMeshMeshDeformPOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141eb7e60(const hclObjectSpaceMeshMeshDeformPOperator*)
+// src: PC_PDB_2019 0x141eb7e60
+unsigned int hclObjectSpaceMeshMeshDeformPOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

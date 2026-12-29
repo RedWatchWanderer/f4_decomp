@@ -327,8 +327,16 @@ void FUN_1408821e0(void*, void* value)
 
 // @f4 0x1408821f0
 namespace f4m_1408821f0 {
-// Always true (a trivial override).
-bool FUN_1408821f0()
+class CombatBehaviorTreeNode;
+
+class ChildSelectorBase
+{
+public:
+    static bool Validate(const CombatBehaviorTreeNode*);
+};
+
+// src: PC_PDB_2019 0x1408821f0
+bool ChildSelectorBase::Validate(const CombatBehaviorTreeNode*)
 {
     return true;
 }

@@ -69,39 +69,41 @@ uint32_t FUN_1410a60f0() {
 
 // @f4 0x1410a6130
 namespace f4m_1410a6130 {
-struct Object;
-
-struct Object
+class CombatGroup
 {
-	char pad00[0x80];
-	float f80;
+public:
+    void UpdateCombatStrength();
+    float GetMemberTotalHealth();
+
+    char pad00[0x80];
+    float fMemberTotalHealth;   // 0x80
 };
 
-void FUN_14102e5f0();
-
-float FUN_1410a6130(Object* apThis)
+// src: PC_PDB_2019 0x1410a6130
+float CombatGroup::GetMemberTotalHealth()
 {
-	FUN_14102e5f0();
-	return apThis->f80;
+    UpdateCombatStrength();
+    return fMemberTotalHealth;
 }
 }   // namespace f4m_1410a6130
 
 // @f4 0x1410a6150
 namespace f4m_1410a6150 {
-struct Object;
-
-struct Object
+class CombatGroup
 {
-	char pad00[0x90];
-	float f90;
+public:
+    void UpdateCombatStrength();
+    float GetTargetWeightedDPS();
+
+    char pad00[0x90];
+    float fTargetWeightedDPS;   // 0x90
 };
 
-void FUN_14102e5f0();
-
-float FUN_1410a6150(Object* apThis)
+// src: PC_PDB_2019 0x1410a6150
+float CombatGroup::GetTargetWeightedDPS()
 {
-	FUN_14102e5f0();
-	return apThis->f90;
+    UpdateCombatStrength();
+    return fTargetWeightedDPS;
 }
 }   // namespace f4m_1410a6150
 

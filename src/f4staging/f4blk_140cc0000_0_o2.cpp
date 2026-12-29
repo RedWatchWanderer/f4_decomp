@@ -305,10 +305,16 @@ void Thread_140cc0640::FUN_140cc0640()
 
 // @f4 0x140cc06a0
 namespace f4m_140cc06a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_140cc06a0()
+namespace JobListManager {
+struct JOBFUNC
 {
+    static void SigSync(void*);
+};
+
+// src: PC_PDB_2019 0x140cc06a0
+void JOBFUNC::SigSync(void*)
+{
+}
 }
 }   // namespace f4m_140cc06a0
 

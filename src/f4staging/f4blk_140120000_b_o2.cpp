@@ -36,9 +36,18 @@ bool TESQuest::QRunning() const
 
 // @f4 0x14012b120
 namespace f4m_14012b120 {
-extern uint8_t DAT_142e0f798;
+class BSSystemDir;
 
-uint32_t FUN_14012b120()
+extern const char DAT_142e0f798;   // BSSystemDir::cSep
+
+class BSSystemDir
+{
+public:
+    static char QSeparator();
+};
+
+// src: PC_PDB_2019 0x14012b120
+char BSSystemDir::QSeparator()
 {
     return DAT_142e0f798;
 }
@@ -100,14 +109,22 @@ void* FUN_14012b170()
 
 // @f4 0x14012b180
 namespace f4m_14012b180 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14012b180 {
-    uint8_t unknown0[8];
-    int value;
+namespace BSResource {
+class StreamBase
+{
+public:
+    virtual ~StreamBase();
+    unsigned int QTotalSize() const;
+
+    unsigned int uiTotalSize;   // 0x8
 };
 
-// Reads the value through argument 1.
-int FUN_14012b180(Owner_14012b180* p) { return p->value; }
+// src: PC_PDB_2019 0x14012b180
+unsigned int StreamBase::QTotalSize() const
+{
+    return uiTotalSize;
+}
+}
 }   // namespace f4m_14012b180
 
 // @f4 0x14012b190
@@ -277,12 +294,23 @@ void* FUN_14012b280(UnkObject* self) {
 
 // @f4 0x14012b290
 namespace f4m_14012b290 {
-struct Obj {
-    char m_pad_0x0[0x330];
-    void* m_value;
+class TESFaction;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    TESFaction* QVendorFaction() const;
+
+    char pad08[0x328];
+    TESFaction* pVendorFaction;   // 0x330
 };
 
-void* FUN_14012b290(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14012b290
+TESFaction* Actor::QVendorFaction() const
+{
+    return pVendorFaction;
+}
 }   // namespace f4m_14012b290
 
 // @f4 0x14012b2a0
@@ -314,16 +342,22 @@ uint32_t Flags::FUN_14012b2b0() const
 
 // @f4 0x14012b2c0
 namespace f4m_14012b2c0 {
-struct Record_14012b2c0
+namespace BSResource {
+class StreamBase
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
+public:
+    virtual ~StreamBase();
+    unsigned int QWritable() const;
+
+    char pad08[0x4];
+    unsigned int uiFlags;   // 0xC
 };
-unsigned int FUN_14012b2c0(const Record_14012b2c0* record)
+
+// src: PC_PDB_2019 0x14012b2c0
+unsigned int StreamBase::QWritable() const
 {
-    return record->unk0c & 0x1u;
+    return uiFlags & 0x1u;
+}
 }
 }   // namespace f4m_14012b2c0
 

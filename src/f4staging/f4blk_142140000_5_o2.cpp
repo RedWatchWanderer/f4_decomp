@@ -298,19 +298,46 @@ namespace Scaleform
 
 // @f4 0x142145500
 namespace f4m_142145500 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142145500()
+namespace Scaleform {
+namespace Render {
+class HAL;
+class RenderTargetData;
+
+class Texture
+{
+public:
+    virtual ~Texture();
+    virtual bool UpdateRenderTargetData(RenderTargetData*, HAL*);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x142145500
+bool Texture::UpdateRenderTargetData(RenderTargetData*, HAL*)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142145500
 
 // @f4 0x142145510
 namespace f4m_142145510 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142145510()
+namespace Scaleform {
+namespace Render {
+class RenderTargetData;
+
+class Texture
+{
+public:
+    virtual ~Texture();
+    virtual bool UpdateStagingData(RenderTargetData*);   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x142145510
+bool Texture::UpdateStagingData(RenderTargetData*)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142145510
 
@@ -708,8 +735,23 @@ void TextureManager::processTextureKillList() {
 
 // @f4 0x142145980
 namespace f4m_142145980 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142145980() {
+namespace Scaleform {
+namespace Render {
+class ImageData;
+
+class Texture
+{
+public:
+    virtual ~Texture();
+protected:
+    virtual void uploadImage(ImageData*);   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x142145980
+void Texture::uploadImage(ImageData*)
+{
+}
+}
 }
 }   // namespace f4m_142145980
 

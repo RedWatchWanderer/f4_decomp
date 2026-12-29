@@ -89,34 +89,70 @@ unsigned int FUN_141b41120(unsigned __int64 auiArg0, unsigned int auiArg1, unsig
 
 // @f4 0x141b411a0
 namespace f4m_141b411a0 {
-extern bool DAT_145b67550;
+class NiSystemSDM;
 
-void FUN_141b3f360();
-void FUN_141b40120();
+extern bool DAT_145b67550;   // NiSystemSDM::ms_bInitialized
 
-void FUN_141b411a0()
+class NiMemManager
+{
+public:
+    static void _SDMInit();
+};
+
+class NiSystemDesc
+{
+public:
+    static void InitSystemDesc();
+};
+
+class NiSystemSDM
+{
+public:
+    static void Init();
+};
+
+// src: PC_PDB_2019 0x141b411a0
+void NiSystemSDM::Init()
 {
     if (!DAT_145b67550) {
         DAT_145b67550 = true;
-        FUN_141b3f360();
-        FUN_141b40120();
+        NiMemManager::_SDMInit();
+        NiSystemDesc::InitSystemDesc();
     }
 }
 }   // namespace f4m_141b411a0
 
 // @f4 0x141b411d0
 namespace f4m_141b411d0 {
-extern uint8_t DAT_145b67550;
+class NiSystemSDM;
 
-void FUN_141b3f3e0();
-void FUN_141b401b0();
+extern bool DAT_145b67550;   // NiSystemSDM::ms_bInitialized
 
-void FUN_141b411d0()
+class NiSystemDesc
 {
-    if (DAT_145b67550 != 0) {
-        DAT_145b67550 = 0;
-        FUN_141b401b0();
-        FUN_141b3f3e0();
+public:
+    static void ShutdownSystemDesc();
+};
+
+class NiMemManager
+{
+public:
+    static void _SDMShutdown();
+};
+
+class NiSystemSDM
+{
+public:
+    static void Shutdown();
+};
+
+// src: PC_PDB_2019 0x141b411d0
+void NiSystemSDM::Shutdown()
+{
+    if (DAT_145b67550 != false) {
+        DAT_145b67550 = false;
+        NiSystemDesc::ShutdownSystemDesc();
+        NiMemManager::_SDMShutdown();
     }
 }
 }   // namespace f4m_141b411d0
@@ -627,9 +663,11 @@ void NiSmallObjectAllocator::Deallocate(void* p, unsigned __int64 stNumBytes)
 
 // @f4 0x141b41a60
 namespace f4m_141b41a60 {
-// Does nothing (an empty override or callback).
-void FUN_141b41a60()
+namespace BSStringPool {
+// src: PC_PDB_2019 0x141b41a60
+void InitSDM()
 {
+}
 }
 }   // namespace f4m_141b41a60
 

@@ -44,9 +44,15 @@ float NiPathInterpolator::GetTotalPathLength() const
 
 // @f4 0x141c22160
 namespace f4m_141c22160 {
-class NiPathInterpolator;
+class NiPathInterpolator
+{
+public:
+    virtual ~NiPathInterpolator();
+    virtual unsigned short GetKeyChannelCount() const;   // slot 60 in the game
+};
 
-unsigned int FUN_141c22160(const NiPathInterpolator*)
+// src: PC_PDB_2019 0x141c22160
+unsigned short NiPathInterpolator::GetKeyChannelCount() const
 {
     return 2u;
 }
@@ -353,9 +359,15 @@ uint8_t NiPathInterpolator::FUN_141c22220(uint16_t channel) const
 
 // @f4 0x141c22250
 namespace f4m_141c22250 {
-class NiPathInterpolator;
+class NiPathInterpolator
+{
+public:
+    virtual ~NiPathInterpolator();
+    virtual bool GetChannelPosed(unsigned short usChannel) const;   // slot 66 in the game
+};
 
-bool FUN_141c22250(const NiPathInterpolator*)
+// src: PC_PDB_2019 0x141c22250
+bool NiPathInterpolator::GetChannelPosed(unsigned short usChannel) const
 {
     return false;
 }

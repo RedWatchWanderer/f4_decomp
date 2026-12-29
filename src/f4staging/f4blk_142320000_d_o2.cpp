@@ -173,22 +173,48 @@ uint8_t FUN_14232d0c0(unsigned int key, unsigned int subKey, unsigned int flags)
 
 // @f4 0x14232d110
 namespace f4m_14232d110 {
-struct Obj {
-    char m_pad[0x98];
-    int m_value;
+namespace Scaleform {
+namespace Render {
+class MeshBase
+{
+public:
+    virtual ~MeshBase();
+    unsigned int GetMeshGenFlags() const;
+
+    char pad08[0x90];
+    unsigned int MGFlags;   // 0x98
 };
 
-int FUN_14232d110(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14232d110
+unsigned int MeshBase::GetMeshGenFlags() const
+{
+    return MGFlags;
+}
+}
+}
 }   // namespace f4m_14232d110
 
 // @f4 0x14232d120
 namespace f4m_14232d120 {
-struct Obj {
-    char m_pad[0x40];
-    float m_value;
+namespace Scaleform {
+namespace Render {
+class GradientImage
+{
+public:
+    virtual ~GradientImage();
+    float GetMorphRatio() const;
+
+    char pad08[0x38];
+    float MorphRatio;   // 0x40
 };
 
-float FUN_14232d120(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14232d120
+float GradientImage::GetMorphRatio() const
+{
+    return MorphRatio;
+}
+}
+}
 }   // namespace f4m_14232d120
 
 // @f4 0x14232d130
@@ -274,25 +300,25 @@ __int64 FUN_14232d170(const __int64* value)
 
 // @f4 0x14232d180
 namespace f4m_14232d180 {
-struct Record_14232d180
+namespace Scaleform {
+namespace Render {
+class RenderQueueProcessor
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
+public:
+    enum QueueProcessFilter : int;
+
+    RenderQueueProcessor::QueueProcessFilter GetQueueEmitFilter() const;
+
+    char pad00[0x30];
+    RenderQueueProcessor::QueueProcessFilter QueueEmitFilter;   // 0x30
 };
-int FUN_14232d180(const Record_14232d180* record)
+
+// src: PC_PDB_2019 0x14232d180
+RenderQueueProcessor::QueueProcessFilter RenderQueueProcessor::GetQueueEmitFilter() const
 {
-    return record->unk30;
+    return QueueEmitFilter;
+}
+}
 }
 }   // namespace f4m_14232d180
 
@@ -396,22 +422,24 @@ found:
 
 // @f4 0x14232d2b0
 namespace f4m_14232d2b0 {
-struct Getter14232d2b0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    unsigned char value50;
+namespace Scaleform {
+namespace Render {
+class ViewMatrix3DPrimitive
+{
+public:
+    virtual ~ViewMatrix3DPrimitive();
+    bool HasViewMatrix3D() const;
+
+    char pad08[0x48];
+    bool bHasViewMatrix;   // 0x50
 };
 
-unsigned char FUN_14232d2b0(Getter14232d2b0* self) {
-    return self->value50;
+// src: PC_PDB_2019 0x14232d2b0
+bool ViewMatrix3DPrimitive::HasViewMatrix3D() const
+{
+    return bHasViewMatrix;
+}
+}
 }
 }   // namespace f4m_14232d2b0
 
@@ -1166,8 +1194,30 @@ uint32_t FUN_14232dd00(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x14232dd60
 namespace f4m_14232dd60 {
-// Returns zero.
-int FUN_14232dd60() { return 0; }
+namespace Scaleform {
+namespace Render {
+class RenderQueueProcessor;
+
+class RenderQueueItem
+{
+public:
+    enum QIPrepareResult { QIP_Done, QIP_NeedCache };
+    class Interface
+    {
+    public:
+        virtual ~Interface();
+        virtual RenderQueueItem::QIPrepareResult Prepare(RenderQueueItem&, RenderQueueProcessor&, bool waitForCache);   // slot 1 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x14232dd60
+RenderQueueItem::QIPrepareResult RenderQueueItem::Interface::Prepare(RenderQueueItem&, RenderQueueProcessor&, bool waitForCache)
+{
+    return RenderQueueItem::QIP_Done;
+}
+}
+}
 }   // namespace f4m_14232dd60
 
 // @f4 0x14232dd70

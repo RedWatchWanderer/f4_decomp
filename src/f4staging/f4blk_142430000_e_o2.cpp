@@ -403,9 +403,11 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 
 // @f4 0x14243e410
 namespace f4m_14243e410 {
-// Does nothing (an empty override or callback).
-void FUN_14243e410()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14243e410
+void Link_RenderStats()
 {
+}
 }
 }   // namespace f4m_14243e410
 
@@ -533,12 +535,19 @@ void FUN_14243e4e0(void)
 
 // @f4 0x14243e4f0
 namespace f4m_14243e4f0 {
-void FUN_14243e950();
-
-void FUN_14243e4f0(void)
+namespace Scaleform {
+class AllocAddr
 {
-    FUN_14243e950();
-    return;
+public:
+    unsigned __int64 Free(unsigned __int64 addr, unsigned __int64 size);
+    void AddSegment(unsigned __int64 addr, unsigned __int64 size);
+};
+
+// src: PC_PDB_2019 0x14243e4f0
+void AllocAddr::AddSegment(unsigned __int64 addr, unsigned __int64 size)
+{
+    Free(addr, size);
+}
 }
 }   // namespace f4m_14243e4f0
 

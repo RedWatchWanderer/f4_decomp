@@ -49,9 +49,15 @@ void* FUN_141ebbc40(Object* apArg1)
 
 // @f4 0x141ebbcc0
 namespace f4m_141ebbcc0 {
-class hclMeshBoneDeformOperator;
+class hclMeshBoneDeformOperator
+{
+public:
+    virtual ~hclMeshBoneDeformOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141ebbcc0(const hclMeshBoneDeformOperator*)
+// src: PC_PDB_2019 0x141ebbcc0
+unsigned int hclMeshBoneDeformOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

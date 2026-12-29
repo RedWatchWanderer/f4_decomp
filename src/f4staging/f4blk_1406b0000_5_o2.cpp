@@ -7,11 +7,14 @@
 
 // @f4 0x1406b54b0
 namespace f4m_1406b54b0 {
-extern uint8_t DAT_145a03050;
+extern bool DAT_145a03050;   // bBGSPackagesAndProceduresInitialized
 
-void FUN_1406b54b0()
+namespace BGSPackageProcedureSDM {
+// src: PC_PDB_2019 0x1406b54b0
+void KillSDM()
 {
-    DAT_145a03050 = 0;
+    DAT_145a03050 = false;
+}
 }
 }   // namespace f4m_1406b54b0
 

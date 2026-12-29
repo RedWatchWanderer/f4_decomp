@@ -19,12 +19,25 @@ void* FUN_140658130(UnkObject* self) {
 
 // @f4 0x140658140
 namespace f4m_140658140 {
-struct Obj {
-    char m_pad_0x0[0x88];
-    void* m_value;
+class Clouds;
+
+class Sky
+{
+public:
+    Clouds* GetClouds() const;
+private:
+    virtual ~Sky();
+
+public:
+    char pad08[0x80];
+    Clouds* pClouds;   // 0x88
 };
 
-void* FUN_140658140(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140658140
+Clouds* Sky::GetClouds() const
+{
+    return pClouds;
+}
 }   // namespace f4m_140658140
 
 // @f4 0x140658150
@@ -262,7 +275,15 @@ uint64_t FUN_140658340(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140658540
 namespace f4m_140658540 {
-unsigned char FUN_140658540(void* self)
+class TempLoadGameBuffer
+{
+public:
+    virtual ~TempLoadGameBuffer();
+    virtual unsigned char GetVersion();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140658540
+unsigned char TempLoadGameBuffer::GetVersion()
 {
     return 0xFF;
 }
@@ -896,11 +917,23 @@ Object* FUN_140658ec0(Object* apThis)
 
 // @f4 0x140658fc0
 namespace f4m_140658fc0 {
-void FUN_140658c10();
+class NiNode;
 
-void FUN_140658fc0(void)
+class SkyObject
 {
-    FUN_140658c10();
-    return;
+public:
+    void InitSkyObj(NiNode* apSkyRoot);
+};
+
+class Stars : public SkyObject
+{
+public:
+    void Init(NiNode* apSkyRoot);
+};
+
+// src: PC_PDB_2019 0x140658fc0
+void Stars::Init(NiNode* apSkyRoot)
+{
+    InitSkyObj(apSkyRoot);
 }
 }   // namespace f4m_140658fc0

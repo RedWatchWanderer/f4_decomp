@@ -295,11 +295,14 @@ char* FUN_14019bf60()
 
 // @f4 0x14019bf80
 namespace f4m_14019bf80 {
-extern float DAT_1458d4740;
+extern float DAT_1458d4740;   // UprightAngleCosine
 
-float FUN_14019bf80()
+namespace InteractionUtils {
+// src: PC_PDB_2019 0x14019bf80
+float QUprightAngleCosine()
 {
     return DAT_1458d4740;
+}
 }
 }   // namespace f4m_14019bf80
 
@@ -320,9 +323,11 @@ void InitializeFurnitureAngleAndNames()
 
 // @f4 0x14019bfd0
 namespace f4m_14019bfd0 {
-// Does nothing (an empty override or callback).
-void FUN_14019bfd0()
+namespace InteractionUtils {
+// src: PC_PDB_2019 0x14019bfd0
+void KillSDM()
 {
+}
 }
 }   // namespace f4m_14019bfd0
 

@@ -1105,14 +1105,25 @@ uint64_t FUN_142251c20(const void* self) {
 
 // @f4 0x142251c30
 namespace f4m_142251c30 {
-struct Record_142251c30
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class ArrayBase
 {
-    unsigned __int64 unk00;
-    unsigned char value;
+public:
+    virtual ~ArrayBase();
+    bool GetFixed() const;
+
+    bool Fixed;   // 0x8
 };
-unsigned char FUN_142251c30(const Record_142251c30* record)
+
+// src: PC_PDB_2019 0x142251c30
+bool ArrayBase::GetFixed() const
 {
-    return record->value;
+    return Fixed;
+}
+}
+}
 }
 }   // namespace f4m_142251c30
 

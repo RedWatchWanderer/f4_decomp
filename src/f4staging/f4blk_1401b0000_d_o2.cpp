@@ -416,11 +416,20 @@ const NiRTTI* BSPortal::GetRTTI() const
 
 // @f4 0x1401bd440
 namespace f4m_1401bd440 {
-class BGSPrimitive;
+class BSMultiBoundShape;
+class NiPoint3;
 
-int FUN_1401bd440(const BGSPrimitive*)
+class BGSPrimitive
 {
-    return 0;
+public:
+    virtual ~BGSPrimitive();
+    virtual BSMultiBoundShape* MakeMultiBoundShape(const NiPoint3&) const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1401bd440
+BSMultiBoundShape* BGSPrimitive::MakeMultiBoundShape(const NiPoint3&) const
+{
+    return NULL;
 }
 }   // namespace f4m_1401bd440
 
@@ -506,9 +515,12 @@ const char* GetBuildVersion()
 
 // @f4 0x1401bd4d0
 namespace f4m_1401bd4d0 {
-const char* FUN_1401bd4d0()
+namespace BGSVersion {
+// src: PC_PDB_2019 0x1401bd4d0
+const char* GetTargetFileName()
 {
     return "Target File Unknown";
+}
 }
 }   // namespace f4m_1401bd4d0
 

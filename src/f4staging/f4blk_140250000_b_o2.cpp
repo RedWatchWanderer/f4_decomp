@@ -730,21 +730,41 @@ int FUN_14025bcb0(Obj* self) { return self->m_value; }
 
 // @f4 0x14025bcc0
 namespace f4m_14025bcc0 {
-int32_t FUN_14025bcc0(const char *self)
+namespace NVFlex {
+class PinnedArrayAllocator
 {
-    return *reinterpret_cast<const int32_t *>(self + 8);
+public:
+    unsigned int QAllocSize() const;
+
+    char pad00[0x8];
+    unsigned int uiAllocSize;   // 0x8
+};
+
+// src: PC_PDB_2019 0x14025bcc0
+unsigned int PinnedArrayAllocator::QAllocSize() const
+{
+    return uiAllocSize;
+}
 }
 }   // namespace f4m_14025bcc0
 
 // @f4 0x14025bcd0
 namespace f4m_14025bcd0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14025bcd0 {
-    uint64_t value;
+namespace NVFlex {
+class PinnedArrayAllocator
+{
+public:
+    void* QBuffer();
+
+    void* pBuffer;   // 0x0
 };
 
-// Reads the value through argument 1.
-uint64_t FUN_14025bcd0(Owner_14025bcd0* p) { return p->value; }
+// src: PC_PDB_2019 0x14025bcd0
+void* PinnedArrayAllocator::QBuffer()
+{
+    return pBuffer;
+}
+}
 }   // namespace f4m_14025bcd0
 
 // @f4 0x14025bce0

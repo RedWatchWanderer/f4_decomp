@@ -48,28 +48,20 @@ void FUN_140b08060(void* self)
 
 // @f4 0x140b08070
 namespace f4m_140b08070 {
-// The object whose mask word sits at 0x58.
-struct UnkMaskHolder
+class IMenu
 {
-    uint64_t unk000; // 000
-    uint64_t unk008; // 008
-    uint64_t unk010; // 010
-    uint64_t unk018; // 018
-    uint64_t unk020; // 020
-    uint64_t unk028; // 028
-    uint64_t unk030; // 030
-    uint64_t unk038; // 038
-    uint64_t unk040; // 040
-    uint64_t unk048; // 048
-    uint64_t unk050; // 050
+public:
+    virtual ~IMenu();
+    bool CheckFlags(unsigned int auiFlags) const;
 
-    uint32_t unk058; // 058
+    char pad08[0x50];
+    unsigned int uiMenuFlags;   // 0x58
 };
 
-// Whether any of the given bits is set in the object's mask word.
-bool FUN_140b08070(UnkMaskHolder* holder, uint32_t mask)
+// src: PC_PDB_2019 0x140b08070
+bool IMenu::CheckFlags(unsigned int auiFlags) const
 {
-    return (holder->unk058 & mask) > 0;
+    return (uiMenuFlags & auiFlags) > 0;
 }
 }   // namespace f4m_140b08070
 
@@ -583,9 +575,17 @@ void Unknown140b08750::FUN_140b08750(const UnknownEvent140b08750* event)
 
 // @f4 0x140b08a50
 namespace f4m_140b08a50 {
-class ButtonBarMenu;
+class BSFixedString;
 
-bool FUN_140b08a50(const ButtonBarMenu*)
+class IMenu
+{
+public:
+    virtual ~IMenu();
+    virtual bool OnButtonEventRelease(const BSFixedString&);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x140b08a50
+bool IMenu::OnButtonEventRelease(const BSFixedString&)
 {
     return false;
 }
@@ -593,10 +593,15 @@ bool FUN_140b08a50(const ButtonBarMenu*)
 
 // @f4 0x140b08ad0
 namespace f4m_140b08ad0 {
-class ButtonBarMenu;
+class IMenu
+{
+public:
+    virtual ~IMenu();
+    virtual void PreDisplay();   // slot 5 in the game
+};
 
-// src: RTTI (slot 5 of ButtonBarMenu's vtable, shared with 36 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b08ad0(ButtonBarMenu* object)
+// src: PC_PDB_2019 0x140b08ad0
+void IMenu::PreDisplay()
 {
 }
 }   // namespace f4m_140b08ad0

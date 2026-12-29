@@ -777,8 +777,15 @@ void Object_140146e30::FUN_140146e30()
 
 // @f4 0x140146e50
 namespace f4m_140146e50 {
-// Does nothing (an empty override or callback).
-void FUN_140146e50()
+class BGSPickupPutdownSounds
+{
+public:
+    virtual ~BGSPickupPutdownSounds();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140146e50
+void BGSPickupPutdownSounds::ClearDataComponent()
 {
 }
 }   // namespace f4m_140146e50

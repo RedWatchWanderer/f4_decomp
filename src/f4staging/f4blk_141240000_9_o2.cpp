@@ -9,12 +9,23 @@
 
 // @f4 0x141249a10
 namespace f4m_141249a10 {
-void FUN_14082e820();
-
-void FUN_141249a10(void)
+class TESCamera
 {
-    FUN_14082e820();
-    return;
+public:
+    virtual ~TESCamera();
+    virtual void Update();   // slot 3 in the game
+};
+
+class PlayerCamera : public TESCamera
+{
+public:
+    void UpdateFreeCamera();
+};
+
+// src: PC_PDB_2019 0x141249a10
+void PlayerCamera::UpdateFreeCamera()
+{
+    TESCamera::Update();
 }
 }   // namespace f4m_141249a10
 

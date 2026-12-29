@@ -914,13 +914,21 @@ void Object_14070ec30::FUN_14070ec30(uint32_t a_index)
 
 // @f4 0x14070ec50
 namespace f4m_14070ec50 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class TESBoundObject;
+
+class GetObjectbyPackObjTypeFunctor
+{
+public:
+    TESBoundObject* QFoundObj() const;
+
+    char pad00[0x8];
+    TESBoundObject* pFoundObj;   // 0x8
 };
 
-void* FUN_14070ec50(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x14070ec50
+TESBoundObject* GetObjectbyPackObjTypeFunctor::QFoundObj() const
+{
+    return pFoundObj;
 }
 }   // namespace f4m_14070ec50
 

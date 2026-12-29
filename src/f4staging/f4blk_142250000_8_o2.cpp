@@ -1166,13 +1166,56 @@ namespace Scaleform
 
 // @f4 0x142258da0
 namespace f4m_142258da0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142226f30();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class Event;
 
-void FUN_142258da0(void)
+class EventDispatcher
 {
-    FUN_142226f30();
-    return;
+public:
+    void dispatchEvent(bool& result, Event* event);
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObject : public Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher
+{
+};
+
+class InteractiveObject : public DisplayObject
+{
+};
+
+class DisplayObjectContainer : public InteractiveObject
+{
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void dispatchEvent(bool& result, Scaleform::GFx::AS3::Instances::fl_events::Event* event);
+};
+
+// src: PC_PDB_2019 0x142258da0
+void Stage::dispatchEvent(bool& result, Scaleform::GFx::AS3::Instances::fl_events::Event* event)
+{
+    Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::dispatchEvent(result, event);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142258da0
 

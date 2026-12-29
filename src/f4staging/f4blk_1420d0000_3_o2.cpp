@@ -790,11 +790,36 @@ void FUN_1420d3b30(Object_1420d3b30* object)
 
 // @f4 0x1420d3be0
 namespace f4m_1420d3be0 {
-void FUN_1420d33c0(void*, int, void*);
+namespace Scaleform {
+namespace GFx {
+class DisplayObject;
 
-void FUN_1420d3be0(void* apArg1, void* apArg2)
+class Button
 {
-    FUN_1420d33c0(apArg1, 0, apArg2);
+public:
+    enum ButtonState { Up, Over, Down, Hit, StatesCount };
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmButton
+{
+public:
+    void SetUpStateObject(Scaleform::GFx::DisplayObject* ch);
+private:
+    void SetStateObject(Scaleform::GFx::Button::ButtonState state, Scaleform::GFx::DisplayObject* ch);
+};
+
+// src: PC_PDB_2019 0x1420d3be0
+void AvmButton::SetUpStateObject(Scaleform::GFx::DisplayObject* ch)
+{
+    SetStateObject(Scaleform::GFx::Button::Up, ch);
+}
+}
+}
 }
 }   // namespace f4m_1420d3be0
 

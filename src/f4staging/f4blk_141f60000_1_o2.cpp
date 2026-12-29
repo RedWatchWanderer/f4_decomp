@@ -1091,11 +1091,23 @@ extern "C" hkMultipleVertexBuffer::VertexBufferInfo& FUN_141f61760(hkArrayBase<h
 
 // @f4 0x141f617d0
 namespace f4m_141f617d0 {
-struct Entry_141f617d0 { unsigned char key, index; };
-
-int FUN_141f617d0(const Entry_141f617d0* left, const Entry_141f617d0* right)
+class hkMultipleVertexBuffer
 {
-    return left->key != right->key ? left->key < right->key : left->index < right->index;
+public:
+    struct LockedElement
+    {
+        unsigned char m_vertexBufferIndex;   // 0x0
+        unsigned char m_elementIndex;   // 0x1
+    };
+
+protected:
+    static bool _less(const hkMultipleVertexBuffer::LockedElement& a, const hkMultipleVertexBuffer::LockedElement& b);
+};
+
+// src: PC_PDB_2019 0x141f617d0
+bool hkMultipleVertexBuffer::_less(const hkMultipleVertexBuffer::LockedElement& a, const hkMultipleVertexBuffer::LockedElement& b)
+{
+    return a.m_vertexBufferIndex != b.m_vertexBufferIndex ? a.m_vertexBufferIndex < b.m_vertexBufferIndex : a.m_elementIndex < b.m_elementIndex;
 }
 }   // namespace f4m_141f617d0
 

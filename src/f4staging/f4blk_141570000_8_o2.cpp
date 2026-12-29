@@ -210,7 +210,15 @@ hknpSphereShape FUN_141578360(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x1415783a0
 namespace f4m_1415783a0 {
-float FUN_1415783a0()
+class hknpSphereShape
+{
+public:
+    virtual ~hknpSphereShape();
+    virtual float calcMinAngleBetweenFaces() const;   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x1415783a0
+float hknpSphereShape::calcMinAngleBetweenFaces() const
 {
     return 3.1415927f;
 }

@@ -354,9 +354,18 @@ unsigned char FUN_1412bc220(void*, unsigned __int64 auiArg1)
 
 // @f4 0x1412bc280
 namespace f4m_1412bc280 {
-int FUN_1412bc280()
+class UISaveLoadManager
 {
-    return 0;
+public:
+    enum UI_SAVE_DEVICE_ERROR { UISD_SUCCESS, UISD_CANT_ACCESS, UISD_DEVICE_FULL };
+
+    UISaveLoadManager::UI_SAVE_DEVICE_ERROR CanSaveOnCurrentDevice();
+};
+
+// src: PC_PDB_2019 0x1412bc280
+UISaveLoadManager::UI_SAVE_DEVICE_ERROR UISaveLoadManager::CanSaveOnCurrentDevice()
+{
+    return UISaveLoadManager::UISD_SUCCESS;
 }
 }   // namespace f4m_1412bc280
 

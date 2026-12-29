@@ -183,9 +183,15 @@ void FUN_141f70190(Object4* apArg1, void* apArg2, Object3* apArg3, void* apArg4)
 
 // @f4 0x141f70260
 namespace f4m_141f70260 {
-class BSOffsetAnimationGenerator;
+class BSOffsetAnimationGenerator
+{
+public:
+    virtual ~BSOffsetAnimationGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
 
-bool FUN_141f70260(const BSOffsetAnimationGenerator*)
+// src: PC_PDB_2019 0x141f70260
+bool BSOffsetAnimationGenerator::canRecycleOutput() const
 {
     return true;
 }

@@ -615,24 +615,28 @@ namespace BSTextureIndex
 
 // @f4 0x141cb6d00
 namespace f4m_141cb6d00 {
-struct UnknownRecord
+struct z_stream_s
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
+    char pad00[0x1c];
+    unsigned long total_out;   // 0x1C
 };
-int FUN_141cb6d00(const UnknownRecord* record)
+
+namespace BSTextureStreamer {
+class zlibStreamDetail
 {
-    return record->unk2c;
+public:
+    virtual ~zlibStreamDetail();
+    virtual unsigned __int64 GetTotalOut() const;   // slot 10 in the game
+
+    char pad08[0x8];
+    z_stream_s zlibStream;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141cb6d00
+unsigned __int64 zlibStreamDetail::GetTotalOut() const
+{
+    return zlibStream.total_out;
+}
 }
 }   // namespace f4m_141cb6d00
 

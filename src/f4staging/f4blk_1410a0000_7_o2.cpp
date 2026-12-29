@@ -144,9 +144,16 @@ void CombatThreat::Initialize(const CombatThreatData& arThreatData)
 
 // @f4 0x1410a75c0
 namespace f4m_1410a75c0 {
-class CombatThreat;
+class CombatThreat
+{
+public:
+    virtual ~CombatThreat();
+protected:
+    virtual bool CheckExpired();   // slot 7 in the game
+};
 
-bool FUN_1410a75c0(const CombatThreat*)
+// src: PC_PDB_2019 0x1410a75c0
+bool CombatThreat::CheckExpired()
 {
     return true;
 }

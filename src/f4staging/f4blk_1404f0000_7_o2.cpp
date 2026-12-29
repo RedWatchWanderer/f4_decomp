@@ -5,18 +5,36 @@
 
 // @f4 0x1404f7430
 namespace f4m_1404f7430 {
-struct FUN_1404f7430_Target;
+class BGSSaveLoadManager;
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
 
-void FUN_140cf1220(FUN_1404f7430_Target* target, int flag);
+extern bool DAT_143789b88;   // the value of the setting bAllowScriptedAutosave
+extern BGSSaveLoadManager* DAT_145a735c8;   // pSaveLoadManager
 
-extern uint8_t DAT_143789b88;
-extern FUN_1404f7430_Target* DAT_145a735c8;
+class BGSSaveLoadManager
+{
+public:
+    enum QUEUED_TASK
+    {
+        QUEUED_AUTO_SAVE = 1,
+    };   // only the values used here
 
-// Notifies the global target when the setting is enabled; always reports success.
-bool FUN_1404f7430()
+    void QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_TASK aeQueuedTask);
+};
+
+class Script
+{
+public:
+    static bool Autosave(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1404f7430
+bool Script::Autosave(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     if (DAT_143789b88) {
-        FUN_140cf1220(DAT_145a735c8, 1);
+        DAT_145a735c8->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_AUTO_SAVE);
     }
     return true;
 }

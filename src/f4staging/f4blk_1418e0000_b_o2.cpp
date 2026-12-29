@@ -808,18 +808,24 @@ void FUN_1418eb980(Entry_1418eb980* dest, Entry_1418eb980* src, int count)
 
 // @f4 0x1418eb9c0
 namespace f4m_1418eb9c0 {
-struct Field_1418eb9c0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t value;   
+struct hknpGskCollisionCache
+{
+    char pad00[0x18];
+    unsigned int m_propertyOffsets;   // 0x18
 };
 
-void FUN_1418eb9c0(Field_1418eb9c0* self, uint8_t index, uint32_t data)
+struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 {
-    uint32_t shift = (uint32_t)index * 4;
+protected:
+    void setPropertyOffset(unsigned char key, unsigned int offset);
+};
+
+// src: PC_PDB_2019 0x1418eb9c0
+void hknpManifoldCollisionCache::setPropertyOffset(unsigned char key, unsigned int offset)
+{
+    uint32_t shift = (uint32_t)key * 4;
     uint32_t mask = ~(0xFu << shift);
-    self->value = (self->value & mask) | ((data >> 2) << shift);
+    m_propertyOffsets = (m_propertyOffsets & mask) | ((offset >> 2) << shift);
 }
 }   // namespace f4m_1418eb9c0
 

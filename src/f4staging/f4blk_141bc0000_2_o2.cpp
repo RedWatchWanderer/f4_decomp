@@ -82,20 +82,22 @@ const NiRTTI* NiDefaultAVObjectPalette::GetRTTI() const
 
 // @f4 0x141bc2100
 namespace f4m_141bc2100 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+class NiAVObject;
+
+class NiDefaultAVObjectPalette
+{
+public:
+    virtual ~NiDefaultAVObjectPalette();
+    virtual NiAVObject* GetScene();   // slot 44 in the game
+
+    char pad08[0x38];
+    NiAVObject* m_pkScene;   // 0x40
 };
 
-void* FUN_141bc2100(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x141bc2100
+NiAVObject* NiDefaultAVObjectPalette::GetScene()
+{
+    return m_pkScene;
 }
 }   // namespace f4m_141bc2100
 
@@ -570,9 +572,15 @@ void Table_141bc2520::FUN_141bc2520(void* const& a_key, void* a_value)
 
 // @f4 0x141bc2580
 namespace f4m_141bc2580 {
-class NiAVObjectPalette;
+class NiAVObjectPalette
+{
+public:
+    virtual ~NiAVObjectPalette();
+    virtual void ResetAndFillFromScenegraph();   // slot 42 in the game
+};
 
-void FUN_141bc2580(NiAVObjectPalette*)
+// src: PC_PDB_2019 0x141bc2580
+void NiAVObjectPalette::ResetAndFillFromScenegraph()
 {
 }
 }   // namespace f4m_141bc2580
@@ -877,20 +885,22 @@ void FUN_141bc2a00(HashMap_141bc2a00* map, void** key, void** value)
 
 // @f4 0x141bc2a90
 namespace f4m_141bc2a90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+class NiAVObject;
+
+class NiDefaultAVObjectPalette
+{
+public:
+    virtual ~NiDefaultAVObjectPalette();
+    virtual void SetScene(NiAVObject* pkScene);   // slot 43 in the game
+
+    char pad08[0x38];
+    NiAVObject* m_pkScene;   // 0x40
 };
 
-void FUN_141bc2a90(UnkObject* self, void* value) {
-    self->unk40 = value;
+// src: PC_PDB_2019 0x141bc2a90
+void NiDefaultAVObjectPalette::SetScene(NiAVObject* pkScene)
+{
+    m_pkScene = pkScene;
 }
 }   // namespace f4m_141bc2a90
 
@@ -976,56 +986,121 @@ extern "C" void FUN_141bc2c00(Object_141ba84d0* self, Object_141ba84d0* other)
 
 // @f4 0x141bc2c50
 namespace f4m_141bc2c50 {
-void FUN_141bb58b0();
+class NiStream;
 
-void FUN_141bc2c50(void)
+class NiLight
 {
-    FUN_141bb58b0();
-    return;
+public:
+    virtual ~NiLight();
+    virtual void LoadBinary(NiStream& stream);   // slot 27 in the game
+};
+
+class NiDirectionalLight : public NiLight
+{
+public:
+    virtual void LoadBinary(NiStream& stream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141bc2c50
+void NiDirectionalLight::LoadBinary(NiStream& stream)
+{
+    NiLight::LoadBinary(stream);
 }
 }   // namespace f4m_141bc2c50
 
 // @f4 0x141bc2c60
 namespace f4m_141bc2c60 {
-void FUN_141bb5930();
+class NiStream;
 
-void FUN_141bc2c60(void)
+class NiLight
 {
-    FUN_141bb5930();
-    return;
+public:
+    virtual ~NiLight();
+    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
+};
+
+class NiDirectionalLight : public NiLight
+{
+public:
+    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bc2c60
+void NiDirectionalLight::LinkObject(NiStream& stream)
+{
+    NiLight::LinkObject(stream);
 }
 }   // namespace f4m_141bc2c60
 
 // @f4 0x141bc2c70
 namespace f4m_141bc2c70 {
-void FUN_141bb5940();
+class NiStream;
 
-void FUN_141bc2c70(void)
+class NiLight
 {
-    FUN_141bb5940();
-    return;
+public:
+    virtual ~NiLight();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class NiDirectionalLight : public NiLight
+{
+public:
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bc2c70
+bool NiDirectionalLight::RegisterStreamables(NiStream& stream)
+{
+    return NiLight::RegisterStreamables(stream);
 }
 }   // namespace f4m_141bc2c70
 
 // @f4 0x141bc2c80
 namespace f4m_141bc2c80 {
-void FUN_141bb5950();
+class NiStream;
 
-void FUN_141bc2c80(void)
+class NiLight
 {
-    FUN_141bb5950();
-    return;
+public:
+    virtual ~NiLight();
+    virtual void SaveBinary(NiStream& stream);   // slot 30 in the game
+};
+
+class NiDirectionalLight : public NiLight
+{
+public:
+    virtual void SaveBinary(NiStream& stream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141bc2c80
+void NiDirectionalLight::SaveBinary(NiStream& stream)
+{
+    NiLight::SaveBinary(stream);
 }
 }   // namespace f4m_141bc2c80
 
 // @f4 0x141bc2c90
 namespace f4m_141bc2c90 {
-void FUN_141bb59d0();
+class NiObject;
 
-void FUN_141bc2c90(void)
+class NiLight
 {
-    FUN_141bb59d0();
-    return;
+public:
+    virtual ~NiLight();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class NiDirectionalLight : public NiLight
+{
+public:
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bc2c90
+bool NiDirectionalLight::IsEqual(NiObject* pObject)
+{
+    return NiLight::IsEqual(pObject);
 }
 }   // namespace f4m_141bc2c90
 

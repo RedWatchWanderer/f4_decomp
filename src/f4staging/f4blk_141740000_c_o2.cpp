@@ -362,83 +362,78 @@ void* FUN_14174c2c0(Source_14174c2c0* source, void* arg)
 
 // @f4 0x14174c360
 namespace f4m_14174c360 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace LOCALNAMESPACE {
+struct hkNativeResource
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+    virtual ~hkNativeResource();
+    virtual const char* getContentsTypeName() const;   // slot 8 in the game
+
+    char pad08[0x20];
+    const char* m_contentsTypeName;   // 0x28
 };
 
-uint64_t FUN_14174c360(Word28Holder* object)
+// src: PC_PDB_2019 0x14174c360
+const char* hkNativeResource::getContentsTypeName() const
 {
-    return object->unk28;
+    return m_contentsTypeName;
+}
 }
 }   // namespace f4m_14174c360
 
 // @f4 0x14174c370
 namespace f4m_14174c370 {
-struct Record_14174c370
+class hkPackfileSectionHeader
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
+public:
+    int getExportsSize() const;
+
+    char pad00[0x24];
+    int m_exportsOffset;   // 0x24
+    int m_importsOffset;   // 0x28
 };
-unsigned int FUN_14174c370(const Record_14174c370* record)
+
+// src: PC_PDB_2019 0x14174c370
+int hkPackfileSectionHeader::getExportsSize() const
 {
-    return record->unk28 - record->unk24;
+    return m_importsOffset - m_exportsOffset;
 }
 }   // namespace f4m_14174c370
 
 // @f4 0x14174c380
 namespace f4m_14174c380 {
-struct Record_14174c380
+class hkPackfileSectionHeader
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
+public:
+    int getFinishSize() const;
+
+    char pad00[0x20];
+    int m_virtualFixupsOffset;   // 0x20
+    int m_exportsOffset;   // 0x24
 };
-unsigned int FUN_14174c380(const Record_14174c380* record)
+
+// src: PC_PDB_2019 0x14174c380
+int hkPackfileSectionHeader::getFinishSize() const
 {
-    return record->unk24 - record->unk20;
+    return m_exportsOffset - m_virtualFixupsOffset;
 }
 }   // namespace f4m_14174c380
 
 // @f4 0x14174c390
 namespace f4m_14174c390 {
-struct Record_14174c390
+class hkPackfileSectionHeader
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
+public:
+    int getGlobalSize() const;
+
+    char pad00[0x1c];
+    int m_globalFixupsOffset;   // 0x1C
+    int m_virtualFixupsOffset;   // 0x20
 };
-unsigned int FUN_14174c390(const Record_14174c390* record)
+
+// src: PC_PDB_2019 0x14174c390
+int hkPackfileSectionHeader::getGlobalSize() const
 {
-    return record->unk20 - record->unk1c;
+    return m_virtualFixupsOffset - m_globalFixupsOffset;
 }
 }   // namespace f4m_14174c390
 
@@ -462,55 +457,56 @@ void FUN_14174c3a0(Object* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x14174c3c0
 namespace f4m_14174c3c0 {
-struct Record_14174c3c0
+class hkPackfileSectionHeader
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
+public:
+    int getImportsSize() const;
+
+    char pad00[0x28];
+    int m_importsOffset;   // 0x28
+    int m_endOffset;   // 0x2C
 };
-unsigned int FUN_14174c3c0(const Record_14174c3c0* record)
+
+// src: PC_PDB_2019 0x14174c3c0
+int hkPackfileSectionHeader::getImportsSize() const
 {
-    return record->unk2c - record->unk28;
+    return m_endOffset - m_importsOffset;
 }
 }   // namespace f4m_14174c3c0
 
 // @f4 0x14174c3d0
 namespace f4m_14174c3d0 {
-// src: PC_PDB_2019 0x14174c3d0
-struct hkPackfileSectionHeader
+class hkPackfileSectionHeader
 {
-    char m_sectionTag[19];
-    char m_nullByte;
-    int m_absoluteDataStart;
-    int m_localFixupsOffset;
-    int m_globalFixupsOffset;
-    int m_virtualFixupsOffset;
-    int m_exportsOffset;
-    int m_importsOffset;
-    int m_endOffset;
-    char m_pad[16];
+public:
+    int getLocalSize() const;
+
+    char pad00[0x18];
+    int m_localFixupsOffset;   // 0x18
+    int m_globalFixupsOffset;   // 0x1C
 };
 
-int FUN_14174c3d0(const hkPackfileSectionHeader* header)
+// src: PC_PDB_2019 0x14174c3d0
+int hkPackfileSectionHeader::getLocalSize() const
 {
-    return header->m_globalFixupsOffset - header->m_localFixupsOffset;
+    return m_globalFixupsOffset - m_localFixupsOffset;
 }
 }   // namespace f4m_14174c3d0
 
 // @f4 0x14174c3e0
 namespace f4m_14174c3e0 {
-const char* FUN_14174c3e0()
+namespace LOCALNAMESPACE {
+struct hkNativeResource
+{
+    virtual ~hkNativeResource();
+    virtual const char* getName() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14174c3e0
+const char* hkNativeResource::getName() const
 {
     return "hkNativeResource";
+}
 }
 }   // namespace f4m_14174c3e0
 
@@ -766,9 +762,18 @@ Object2* FUN_14174c5c0(Object* apArg1, Object2* apArg2)
 
 // @f4 0x14174c5d0
 namespace f4m_14174c5d0 {
-extern unsigned char DAT_145b069e0[];
+class hkClass;
 
-void* FUN_14174c5d0()
+extern const hkClass DAT_145b069e0;   // hkbProjectDataClass
+
+class hkbProjectData
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x14174c5d0
+const hkClass& hkbProjectData::staticClass()
 {
     return DAT_145b069e0;
 }
@@ -837,9 +842,18 @@ void* FUN_14174c610()
 
 // @f4 0x14174c640
 namespace f4m_14174c640 {
-extern unsigned char DAT_145b06ab0[];
+class hkClass;
 
-void* FUN_14174c640()
+extern const hkClass DAT_145b06ab0;   // hkRootLevelContainerClass
+
+class hkRootLevelContainer
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x14174c640
+const hkClass& hkRootLevelContainer::staticClass()
 {
     return DAT_145b06ab0;
 }
@@ -847,9 +861,23 @@ void* FUN_14174c640()
 
 // @f4 0x14174c650
 namespace f4m_14174c650 {
-extern unsigned char DAT_145b06a60[];
+class hkClass;
 
-void* FUN_14174c650()
+extern const hkClass DAT_145b06a60;   // hkRootLevelContainerNamedVariantClass
+
+class hkRootLevelContainer
+{
+public:
+    class NamedVariant
+    {
+    public:
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x14174c650
+const hkClass& hkRootLevelContainer::NamedVariant::staticClass()
 {
     return DAT_145b06a60;
 }
@@ -1139,11 +1167,16 @@ void FUN_14174cab0(Receiver_14174cab0* receiver, void** items, uint32_t count, i
 
 // @f4 0x14174cb30
 namespace f4m_14174cb30 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
 extern const uint16_t DAT_142dc3b20[];
 
-uint16_t FUN_14174cb30(uint8_t index)
+class hkUFloat8
+{
+protected:
+    static unsigned short getEncodedFloat(unsigned char index);
+};
+
+// src: PC_PDB_2019 0x14174cb30
+unsigned short hkUFloat8::getEncodedFloat(unsigned char index)
 {
     return DAT_142dc3b20[index];
 }

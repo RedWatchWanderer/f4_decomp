@@ -137,10 +137,16 @@ void hkaQuantizedAnimationBuilder::identifyScalarElements(hkUint16 trackElement,
 
 // @f4 0x141fa9ef0
 namespace f4m_141fa9ef0 {
-void FUN_141fa9ef0(uint32_t *argument1,int argument2)
+class hkaQuantizedAnimationBuilder
 {
-  *argument1 = argument2 + -1 + *argument1 & ~(argument2 - 1U);
-  return;
+public:
+    static void align(unsigned int& numInOut, int size);
+};
+
+// src: PC_PDB_2019 0x141fa9ef0
+void hkaQuantizedAnimationBuilder::align(unsigned int& numInOut, int size)
+{
+    numInOut = size + -1 + numInOut & ~(size - 1U);
 }
 }   // namespace f4m_141fa9ef0
 

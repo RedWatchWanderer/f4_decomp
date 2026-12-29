@@ -820,8 +820,15 @@ void Container::FUN_140109ab0(uint32_t startIdx, uint32_t count) {
 
 // @f4 0x140109b20
 namespace f4m_140109b20 {
-// Does nothing (an empty override or callback).
-void FUN_140109b20()
+class AddCellGrassTask
+{
+public:
+    virtual ~AddCellGrassTask();
+    virtual void Finish();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140109b20
+void AddCellGrassTask::Finish()
 {
 }
 }   // namespace f4m_140109b20
@@ -965,12 +972,23 @@ uint16_t FUN_140109f60(WordField* self)
 
 // @f4 0x140109f70
 namespace f4m_140109f70 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    void* m_value;
+class Sky;
+
+class TES
+{
+public:
+    virtual ~TES();
+    Sky* GetSky();
+
+    char pad08[0x90];
+    Sky* pSky;   // 0x98
 };
 
-void* FUN_140109f70(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140109f70
+Sky* TES::GetSky()
+{
+    return pSky;
+}
 }   // namespace f4m_140109f70
 
 // @f4 0x140109f80
@@ -982,14 +1000,24 @@ void* FUN_140109f80(void* self) { return FUN_1401046b0(self); }
 
 // @f4 0x140109f90
 namespace f4m_140109f90 {
-struct Object {
-    uint8_t pad0[0x80];
-    void* field;
+class Sun;
+
+class Sky
+{
+public:
+    Sun* GetSun() const;
+private:
+    virtual ~Sky();
+
+public:
+    char pad08[0x78];
+    Sun* pSun;   // 0x80
 };
 
-void* FUN_140109f90(Object* obj)
+// src: PC_PDB_2019 0x140109f90
+Sun* Sky::GetSun() const
 {
-    return obj->field;
+    return pSun;
 }
 }   // namespace f4m_140109f90
 

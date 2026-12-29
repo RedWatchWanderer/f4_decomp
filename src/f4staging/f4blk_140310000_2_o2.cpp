@@ -116,22 +116,33 @@ float EvaluateSecondarySineWave(const void *object, float phase) {
 
 // @f4 0x1403124c0
 namespace f4m_1403124c0 {
-struct Bounds_1403124c0
+struct EffectShaderData
 {
-    char pad00[0x60];
-    float minX;      
-    float minY;      
-    float minZ;      
-    char pad6c[0x1c];
-    float maxX;      
-    float maxY;      
-    float maxZ;      
+    char pad00[0x10];
+    float fFillAlphaFadeInTime;   // 0x10
+    float fFillAlphaFullTime;   // 0x14
+    float fFillAlphaFadeOutTime;   // 0x18
+    char pad1C[0x1c];
+    float fEdgeAlphaFadeInTime;   // 0x38
+    float fEdgeAlphaFullTime;   // 0x3C
+    float fEdgeAlphaFadeOutTime;   // 0x40
 };
 
-float FUN_1403124c0(const Bounds_1403124c0* bounds)
+class TESEffectShader
 {
-    float maxSum = bounds->maxY + bounds->maxX + bounds->maxZ;
-    float minSum = bounds->minY + bounds->minX + bounds->minZ;
+public:
+    virtual ~TESEffectShader();
+    float GetFullEffectTime() const;
+
+    char pad08[0x48];
+    EffectShaderData Data;   // 0x50
+};
+
+// src: PC_PDB_2019 0x1403124c0
+float TESEffectShader::GetFullEffectTime() const
+{
+    float maxSum = Data.fEdgeAlphaFullTime + Data.fEdgeAlphaFadeInTime + Data.fEdgeAlphaFadeOutTime;
+    float minSum = Data.fFillAlphaFullTime + Data.fFillAlphaFadeInTime + Data.fFillAlphaFadeOutTime;
     if (maxSum > minSum)
         return maxSum;
     return minSum;
@@ -140,20 +151,31 @@ float FUN_1403124c0(const Bounds_1403124c0* bounds)
 
 // @f4 0x140312500
 namespace f4m_140312500 {
-struct Bounds140312500 {
-    uint8_t unk00[0x60];
-    float x60;
-    float y64;
-    uint8_t unk68[0x20];
-    float x88;
-    float y8C;
+struct EffectShaderData
+{
+    char pad00[0x10];
+    float fFillAlphaFadeInTime;   // 0x10
+    float fFillAlphaFullTime;   // 0x14
+    char pad18[0x20];
+    float fEdgeAlphaFadeInTime;   // 0x38
+    float fEdgeAlphaFullTime;   // 0x3C
 };
 
-// The larger of the two sums.
-float FUN_140312500(Bounds140312500* bounds)
+class TESEffectShader
 {
-    float second = bounds->y8C + bounds->x88;
-    float first = bounds->y64 + bounds->x60;
+public:
+    virtual ~TESEffectShader();
+    float GetFadeInTime() const;
+
+    char pad08[0x48];
+    EffectShaderData Data;   // 0x50
+};
+
+// src: PC_PDB_2019 0x140312500
+float TESEffectShader::GetFadeInTime() const
+{
+    float second = Data.fEdgeAlphaFullTime + Data.fEdgeAlphaFadeInTime;
+    float first = Data.fFillAlphaFullTime + Data.fFillAlphaFadeInTime;
     return second > first ? second : first;
 }
 }   // namespace f4m_140312500

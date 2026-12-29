@@ -500,15 +500,26 @@ uint32_t FUN_14212dc70(Outer_14212dc70* self)
 
 // @f4 0x14212dc80
 namespace f4m_14212dc80 {
-struct Obj_14212dc80
+namespace Scaleform {
+namespace GFx {
+struct TempBindData;
+
+class MovieBindProcess
 {
-    char pad[88];
-    __int64 f;
+public:
+    virtual ~MovieBindProcess();
+    TempBindData* GetTempBindData() const;
+
+    char pad08[0x50];
+    TempBindData* pTempBindData;   // 0x58
 };
 
-__int64 FUN_14212dc80(Obj_14212dc80* p)
+// src: PC_PDB_2019 0x14212dc80
+TempBindData* MovieBindProcess::GetTempBindData() const
 {
-    return p->f;
+    return pTempBindData;
+}
+}
 }
 }   // namespace f4m_14212dc80
 

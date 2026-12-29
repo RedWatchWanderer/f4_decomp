@@ -157,9 +157,15 @@ uint32_t IProcedureTreeItemPtrArray::AddUninitialized()
 
 // @f4 0x1406bd1e0
 namespace f4m_1406bd1e0 {
-class BGSProcedureTreeBranch;
+class BGSProcedureTreeBranch
+{
+public:
+    virtual ~BGSProcedureTreeBranch();
+    virtual bool CanHaveFlagOverrides() const;   // slot 16 in the game
+};
 
-bool FUN_1406bd1e0(const BGSProcedureTreeBranch*)
+// src: PC_PDB_2019 0x1406bd1e0
+bool BGSProcedureTreeBranch::CanHaveFlagOverrides() const
 {
     return false;
 }
@@ -167,9 +173,15 @@ bool FUN_1406bd1e0(const BGSProcedureTreeBranch*)
 
 // @f4 0x1406bd1f0
 namespace f4m_1406bd1f0 {
-class BGSProcedureTreeSimultaneous;
+class BGSProcedureTreeSimultaneous
+{
+public:
+    virtual ~BGSProcedureTreeSimultaneous();
+    virtual bool CanHaveFlagOverrides() const;   // slot 16 in the game
+};
 
-bool FUN_1406bd1f0(const BGSProcedureTreeSimultaneous*)
+// src: PC_PDB_2019 0x1406bd1f0
+bool BGSProcedureTreeSimultaneous::CanHaveFlagOverrides() const
 {
     return true;
 }

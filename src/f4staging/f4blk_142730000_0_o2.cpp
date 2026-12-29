@@ -132,17 +132,27 @@ void FUN_142730330(SwapRecord* first, SwapRecord* second)
 
 // @f4 0x142730630
 namespace f4m_142730630 {
-struct Version_142730630
+namespace BSScript {
+class CompiledScriptLoader
 {
-    char pad[0x30];
-    uint8_t major;
-    uint8_t minor;
+public:
+    virtual ~CompiledScriptLoader();
+protected:
+    bool VersionOlderThan(unsigned char ucTargetMajor, unsigned char ucTargetMinor);
+
+public:
+    char pad08[0x28];
+    unsigned char ucFileMajorVersion;   // 0x30
+    unsigned char ucFileMinorVersion;   // 0x31
 };
 
-bool FUN_142730630(Version_142730630* self, uint8_t major, uint8_t minor)
+// src: PC_PDB_2019 0x142730630
+bool CompiledScriptLoader::VersionOlderThan(unsigned char ucTargetMajor, unsigned char ucTargetMinor)
 {
-    if (self->major < major || (self->major == major && self->minor < minor)) return true;
+    if (ucFileMajorVersion < ucTargetMajor || (ucFileMajorVersion == ucTargetMajor && ucFileMinorVersion < ucTargetMinor))
+        return true;
     return false;
+}
 }
 }   // namespace f4m_142730630
 

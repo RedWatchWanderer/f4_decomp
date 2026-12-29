@@ -36,11 +36,20 @@ bool FUN_14042a080(uint64_t arg1)
 
 // @f4 0x14042a0b0
 namespace f4m_14042a0b0 {
-class TESObjectREFR;
+class TESPackage;
 
-int FUN_14042a0b0(const TESObjectREFR*)
+class TESObjectREFR
 {
-    return 0;
+public:
+    virtual TESPackage* CheckForCurrentAliasPackage();   // slot 91 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042a0b0
+TESPackage* TESObjectREFR::CheckForCurrentAliasPackage()
+{
+    return NULL;
 }
 }   // namespace f4m_14042a0b0
 
@@ -1078,8 +1087,16 @@ void BSTArray<BipedPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIn
 
 // @f4 0x14042aac0
 namespace f4m_14042aac0 {
-// Does nothing (an empty override or callback).
-void FUN_14042aac0()
+class TESObjectREFR
+{
+public:
+    virtual void DoMoveToHigh();   // slot 184 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042aac0
+void TESObjectREFR::DoMoveToHigh()
 {
 }
 }   // namespace f4m_14042aac0

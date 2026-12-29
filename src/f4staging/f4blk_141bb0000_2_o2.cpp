@@ -296,23 +296,53 @@ void BSSkin::BoneData::LoadBinary(NiStream& arStream) {
 
 // @f4 0x141bb26a0
 namespace f4m_141bb26a0 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141bb26a0(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+namespace BSSkin {
+class BoneData : public NiObject
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bb26a0
+void BoneData::LinkObject(NiStream& arStream)
+{
+    NiObject::LinkObject(arStream);
+}
 }
 }   // namespace f4m_141bb26a0
 
 // @f4 0x141bb26b0
 namespace f4m_141bb26b0 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141bb26b0(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+namespace BSSkin {
+class BoneData : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bb26b0
+bool BoneData::RegisterStreamables(NiStream& arStream)
+{
+    return NiObject::RegisterStreamables(arStream);
+}
 }
 }   // namespace f4m_141bb26b0
 
@@ -555,12 +585,25 @@ void BoneData::SaveBinary(NiStream& stream)
 
 // @f4 0x141bb2760
 namespace f4m_141bb2760 {
-void FUN_141b94a90();
-
-void FUN_141bb2760(void)
+class NiObject
 {
-    FUN_141b94a90();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+namespace BSSkin {
+class BoneData : public NiObject
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bb2760
+bool BoneData::IsEqual(NiObject* apObject)
+{
+    return NiObject::IsEqual(apObject);
+}
 }
 }   // namespace f4m_141bb2760
 
@@ -1368,12 +1411,25 @@ void FUN_141bb2d00(SaveNode* node, Saver* saver)
 
 // @f4 0x141bb2e10
 namespace f4m_141bb2e10 {
-void FUN_141b94a90();
-
-void FUN_141bb2e10(void)
+class NiObject
 {
-    FUN_141b94a90();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+namespace BSSkin {
+class Instance : public NiObject
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bb2e10
+bool Instance::IsEqual(NiObject* apObject)
+{
+    return NiObject::IsEqual(apObject);
+}
 }
 }   // namespace f4m_141bb2e10
 

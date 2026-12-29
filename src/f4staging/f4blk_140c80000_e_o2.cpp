@@ -355,15 +355,27 @@ void FUN_140c8e980(void* apArg1)
 
 // @f4 0x140c8e9a0
 namespace f4m_140c8e9a0 {
-extern uint32_t DAT_14372a7a0;
-extern unsigned char DAT_143787ea0[];
+class BSSoundHandle;
 
-void FUN_141ac8a60(void*, uint32_t);
-uint16_t FUN_141aedec0(uint32_t);
+extern BSSoundHandle DAT_143787ea0;   // hPlayerStatusSoundHandle
+extern int DAT_14372a7a0;   // the value of the setting iPlayerHealthHeartbeatFadeMS
 
-void FUN_140c8e9a0()
+class BSSoundHandle
 {
-    FUN_141ac8a60(DAT_143787ea0, FUN_141aedec0(DAT_14372a7a0));
+public:
+    bool FadeOutAndRelease(unsigned short ausMilliseconds);
+};
+
+namespace BSAudioUtil {
+unsigned short ClampFadeTimeMS(unsigned int auiMilliseconds);
+}
+
+namespace TESAudio {
+// src: PC_PDB_2019 0x140c8e9a0
+void StopPlayerHeartbeatSound()
+{
+    DAT_143787ea0.FadeOutAndRelease(BSAudioUtil::ClampFadeTimeMS(DAT_14372a7a0));
+}
 }
 }   // namespace f4m_140c8e9a0
 

@@ -716,19 +716,37 @@ void Array::FUN_141d6b8d0(uint32_t count)
 
 // @f4 0x141d6b930
 namespace f4m_141d6b930 {
-// Always true (a trivial override).
-bool FUN_141d6b930()
+namespace BSConnectPoint {
+class Children
+{
+public:
+    virtual ~Children();
+    virtual bool KeepForExport() const;   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141d6b930
+bool Children::KeepForExport() const
 {
     return true;
+}
 }
 }   // namespace f4m_141d6b930
 
 // @f4 0x141d6b940
 namespace f4m_141d6b940 {
-// Always true (a trivial override).
-bool FUN_141d6b940()
+namespace BSConnectPoint {
+class Parents
+{
+public:
+    virtual ~Parents();
+    virtual bool KeepForExport() const;   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141d6b940
+bool Parents::KeepForExport() const
 {
     return true;
+}
 }
 }   // namespace f4m_141d6b940
 

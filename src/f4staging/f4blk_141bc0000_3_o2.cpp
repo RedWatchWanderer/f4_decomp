@@ -71,23 +71,49 @@ void BSDynamicTriShape::LoadBinary(NiStream& kStream)
 
 // @f4 0x141bc3120
 namespace f4m_141bc3120 {
-void FUN_141bb6340();
+class NiStream;
 
-void FUN_141bc3120(void)
+class BSTriShape
 {
-    FUN_141bb6340();
-    return;
+public:
+    virtual ~BSTriShape();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSDynamicTriShape : public BSTriShape
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bc3120
+void BSDynamicTriShape::LinkObject(NiStream& kStream)
+{
+    BSTriShape::LinkObject(kStream);
 }
 }   // namespace f4m_141bc3120
 
 // @f4 0x141bc3130
 namespace f4m_141bc3130 {
-void FUN_141bb6350();
+class NiStream;
 
-void FUN_141bc3130(void)
+class BSTriShape
 {
-    FUN_141bb6350();
-    return;
+public:
+    virtual ~BSTriShape();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSDynamicTriShape : public BSTriShape
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bc3130
+bool BSDynamicTriShape::RegisterStreamables(NiStream& kStream)
+{
+    return BSTriShape::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bc3130
 
@@ -132,9 +158,17 @@ void Record::FUN_141bc3140(File* file)
 
 // @f4 0x141bc3190
 namespace f4m_141bc3190 {
-class BSDynamicTriShape;
+class NiObject;
 
-bool FUN_141bc3190(const BSDynamicTriShape*)
+class BSDynamicTriShape
+{
+public:
+    virtual ~BSDynamicTriShape();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bc3190
+bool BSDynamicTriShape::IsEqual(NiObject* pkObject)
 {
     return false;
 }
@@ -384,47 +418,59 @@ void FUN_141bc33a0(DynamicTriShape* shape)
 
 // @f4 0x141bc3430
 namespace f4m_141bc3430 {
-struct Object;
-
-struct Member178_Object
+class BSSpinLock
 {
-	char data[0x8];
+public:
+    void Lock(const char*);
+
+    char pad00[0x8];
 };
 
-struct Object
+class BSDynamicTriShape
 {
-	char pad00[0x178];
-	Member178_Object k178;
-	unsigned __int64 u180;
+public:
+    virtual ~BSDynamicTriShape();
+    void* LockDynamicData();
+
+    char pad08[0x170];
+    BSSpinLock DynamicDataAccessSpinLock;   // 0x178
+    void* pDynamicData;   // 0x180
 };
 
-void FUN_1400244d0(void*, unsigned int);
-
-unsigned __int64 FUN_141bc3430(Object* apThis)
+// src: PC_PDB_2019 0x141bc3430
+void* BSDynamicTriShape::LockDynamicData()
 {
-	FUN_1400244d0(&apThis->k178, 0);
-	return apThis->u180;
+    DynamicDataAccessSpinLock.Lock(NULL);
+    return pDynamicData;
 }
 }   // namespace f4m_141bc3430
 
 // @f4 0x141bc3460
 namespace f4m_141bc3460 {
-// Acquires the engine lock stored at the given address.  src: reasoned name
-extern "C" void FUN_1400244d0(void* lock, bool wait);
+class BSSpinLock
+{
+public:
+    void Lock(const char*);
 
-// The object owning the lock at 0x178 and the value at 0x180.  src: reasoned name
-struct Object {
-    uint8_t pad000[0x178];
-    uint32_t lock;       // 0x178
-    uint32_t pad17c;     // 0x17c
-    void* value;         // 0x180
+    char pad00[0x8];
 };
 
-// Takes the object's lock and reads its value.  src: reasoned name
-void* FUN_141bc3460(Object* self)
+class BSDynamicTriShape
 {
-    FUN_1400244d0(&self->lock, false);
-    return self->value;
+public:
+    virtual ~BSDynamicTriShape();
+    const void* LockDynamicDataForRead();
+
+    char pad08[0x170];
+    BSSpinLock DynamicDataAccessSpinLock;   // 0x178
+    void* pDynamicData;   // 0x180
+};
+
+// src: PC_PDB_2019 0x141bc3460
+const void* BSDynamicTriShape::LockDynamicDataForRead()
+{
+    DynamicDataAccessSpinLock.Lock(false);
+    return pDynamicData;
 }
 }   // namespace f4m_141bc3460
 

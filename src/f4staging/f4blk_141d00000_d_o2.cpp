@@ -7,24 +7,29 @@
 
 // @f4 0x141d0d0f0
 namespace f4m_141d0d0f0 {
-// Object whose word at offset 0x18 is bumped atomically by FUN_141d0d0f0.
-struct UnkObject18
+namespace BSGraphics {
+class TriShape
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
+public:
+    char pad00[0x18];
+    unsigned int uiRefCount;   // 0x18
 };
 
-// 32-bit atomic increment intrinsic.
-extern "C" long _InterlockedIncrement(int volatile*);
-
-void FUN_141d0d0f0(void* context, UnkObject18* object)
+class LineShape : public TriShape
 {
-    _InterlockedIncrement(&object->unk18);
+};
+
+class Renderer
+{
+public:
+    void IncRef(LineShape* apLineShape);
+};
+
+// src: PC_PDB_2019 0x141d0d0f0
+void Renderer::IncRef(LineShape* apLineShape)
+{
+    _InterlockedIncrement(&apLineShape->uiRefCount);
+}
 }
 }   // namespace f4m_141d0d0f0
 
@@ -86,10 +91,22 @@ void FUN_141d0d100(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141d0d170
 namespace f4m_141d0d170 {
-// Returns a null pointer.
-void *FUN_141d0d170()
+class NiStream;
+
+namespace BSGraphics {
+class DynamicLineShape;
+
+class Renderer
 {
-    return 0;
+public:
+    DynamicLineShape* CreateDynamicLineShape(NiStream& kStream, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiIndexCount);
+};
+
+// src: PC_PDB_2019 0x141d0d170
+DynamicLineShape* Renderer::CreateDynamicLineShape(NiStream& kStream, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiIndexCount)
+{
+    return NULL;
+}
 }
 }   // namespace f4m_141d0d170
 
@@ -1141,25 +1158,25 @@ void FUN_141d0dec0(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141d0df60
 namespace f4m_141d0df60 {
-// Object whose flag byte at 0x4c is set; the rest of the layout is not known yet.
-struct FlagWriteTarget {
-    uintptr_t unk00;
-    uintptr_t unk08;
-    uintptr_t unk10;
-    uintptr_t unk18;
-    uintptr_t unk20;
-    uintptr_t unk28;
-    uintptr_t unk30;
-    uintptr_t unk38;
-    uintptr_t unk40;
-    uint32_t unk48;
-    uint8_t unk4C;
+namespace BSGraphics {
+class Buffer
+{
+public:
+    char pad00[0x4c];
+    bool InvalidCpuData;   // 0x4C
 };
 
-static_assert(offsetof(FlagWriteTarget, unk4C) == 0x4c, "flag byte offset");
+class Renderer
+{
+public:
+    void InvalidateBuffer(Buffer& aBuffer);
+};
 
-void FUN_141d0df60(void* unused, FlagWriteTarget* target) {
-    target->unk4C = 1;
+// src: PC_PDB_2019 0x141d0df60
+void Renderer::InvalidateBuffer(Buffer& aBuffer)
+{
+    aBuffer.InvalidCpuData = true;
+}
 }
 }   // namespace f4m_141d0df60
 

@@ -8,12 +8,21 @@
 
 // @f4 0x141ddb040
 namespace f4m_141ddb040 {
-struct Obj {
-    char m_pad[0x1c8];
-    unsigned char m_value;
+class hclSimClothInstance
+{
+public:
+    virtual ~hclSimClothInstance();
+    void enableCollisionAabbsUpdate(bool enable);
+
+    char pad08[0x1c0];
+    bool m_updateCollisionAabbs;   // 0x1C8
 };
 
-void FUN_141ddb040(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141ddb040
+void hclSimClothInstance::enableCollisionAabbsUpdate(bool enable)
+{
+    m_updateCollisionAabbs = enable;
+}
 }   // namespace f4m_141ddb040
 
 // @f4 0x141ddb050

@@ -128,12 +128,26 @@ void FUN_141c6f130(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141c6f170
 namespace f4m_141c6f170 {
-void FUN_141c64f10();
+class NiStream;
 
-void FUN_141c6f170(void)
+class NiPSysModifier
 {
-    FUN_141c64f10();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class NiPSysDragModifier : public NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c6f170
+bool NiPSysDragModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c6f170
 
@@ -375,13 +389,20 @@ NiPSysDragModifier* NiPSysDragModifier::FUN_141c6f9c0()
 
 // @f4 0x141c6fa30
 namespace f4m_141c6fa30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6f2f0();
+class NiObject;
 
-void FUN_141c6fa30(void)
+class NiPSysDragModifier
 {
-    FUN_141c6f2f0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysDragModifier {
+// src: PC_PDB_2019 0x141c6fa30
+NiObject* Create()
+{
+    return NiPSysDragModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c6fa30
 
@@ -502,23 +523,49 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
 
 // @f4 0x141c6fc40
 namespace f4m_141c6fc40 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141c6fc40(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiPSysEmitterCtlrData : public NiObject
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c6fc40
+void NiPSysEmitterCtlrData::LinkObject(NiStream& kStream)
+{
+    NiObject::LinkObject(kStream);
 }
 }   // namespace f4m_141c6fc40
 
 // @f4 0x141c6fc50
 namespace f4m_141c6fc50 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141c6fc50(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class NiPSysEmitterCtlrData : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c6fc50
+bool NiPSysEmitterCtlrData::RegisterStreamables(NiStream& kStream)
+{
+    return NiObject::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c6fc50
 

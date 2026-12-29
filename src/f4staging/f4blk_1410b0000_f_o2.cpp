@@ -186,31 +186,73 @@ void FUN_1410bf170(uint64_t argument1,int64_t argument2,uint32_t argument3,char 
 
 // @f4 0x1410bf200
 namespace f4m_1410bf200 {
-struct Self1410bf200 {
-    void* f00; void* f08; void* f10; void* f18;
-    unsigned int value;
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+
+    char pad08[0x18];
+    unsigned int uiChildCount;   // 0x20
 };
 
-// src: reasoned — true when the dword field at 0x20 is non-zero
-bool FUN_1410bf200(Self1410bf200* self)
+class CombatBehaviorNode
 {
-    return self->value > 0;
+public:
+    static bool Validate(const CombatBehaviorTreeNode* apNode);
+};
+
+// src: PC_PDB_2019 0x1410bf200
+bool CombatBehaviorNode::Validate(const CombatBehaviorTreeNode* apNode)
+{
+    return apNode->uiChildCount > 0;
 }
 }   // namespace f4m_1410bf200
 
 // @f4 0x1410bf210
 namespace f4m_1410bf210 {
-// FUN_1410bf210: true if the dword at 0x20 of self equals 1.
-// src: reasoned â€” cmp immediate + sete bool test (Q4).
-bool FUN_1410bf210(void* self) { return *(int*)((char*)self + 0x20) == 1; }
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+
+    char pad08[0x18];
+    unsigned int uiChildCount;   // 0x20
+};
+
+class CombatBehaviorBranch
+{
+public:
+    static bool Validate(const CombatBehaviorTreeNode* apNode);
+};
+
+// src: PC_PDB_2019 0x1410bf210
+bool CombatBehaviorBranch::Validate(const CombatBehaviorTreeNode* apNode)
+{
+    return apNode->uiChildCount == 1;
+}
 }   // namespace f4m_1410bf210
 
 // @f4 0x1410bf220
 namespace f4m_1410bf220 {
-// src: reasoned - negated dword field test at 0x20
-bool FUN_1410bf220(void* self)
+class CombatBehaviorTreeNode
 {
-    return !(*(int*)((char*)self + 0x20));
+public:
+    virtual ~CombatBehaviorTreeNode();
+
+    char pad08[0x18];
+    unsigned int uiChildCount;   // 0x20
+};
+
+class CombatBehaviorAction
+{
+public:
+    static bool Validate(const CombatBehaviorTreeNode* apNode);
+};
+
+// src: PC_PDB_2019 0x1410bf220
+bool CombatBehaviorAction::Validate(const CombatBehaviorTreeNode* apNode)
+{
+    return !(apNode->uiChildCount);
 }
 }   // namespace f4m_1410bf220
 

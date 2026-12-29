@@ -527,57 +527,167 @@ int FUN_142332ad0(void*, DICommand* command)
 
 // @f4 0x142332b90
 namespace f4m_142332b90 {
-// Does nothing (an empty override or callback).
-void FUN_142332b90()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+class Texture;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void DrawableCompare(Texture** tex, Matrix2x4<float> const* texgen);   // slot 53 in the game
+};
+
+// src: PC_PDB_2019 0x142332b90
+void HAL::DrawableCompare(Texture** tex, Matrix2x4<float> const* texgen)
+{
+}
+}
 }
 }   // namespace f4m_142332b90
 
 // @f4 0x142332ba0
 namespace f4m_142332ba0 {
-// Does nothing (an empty override or callback).
-void FUN_142332ba0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+template <class T>
+class Matrix4x4;
+class Texture;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void DrawableCopyChannel(Texture** tex, Matrix2x4<float> const* texgen, Matrix4x4<float> const* cxmul);   // slot 54 in the game
+};
+
+// src: PC_PDB_2019 0x142332ba0
+void HAL::DrawableCopyChannel(Texture** tex, Matrix2x4<float> const* texgen, Matrix4x4<float> const* cxmul)
+{
+}
+}
 }
 }   // namespace f4m_142332ba0
 
 // @f4 0x142332bb0
 namespace f4m_142332bb0 {
-// Does nothing (an empty override or callback).
-void FUN_142332bb0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+class Texture;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void DrawableCopyPixels(Texture** tex, Matrix2x4<float> const* texgen, Matrix2x4<float> const& mvp, bool mergeAlpha, bool destAlpha);   // slot 56 in the game
+};
+
+// src: PC_PDB_2019 0x142332bb0
+void HAL::DrawableCopyPixels(Texture** tex, Matrix2x4<float> const* texgen, Matrix2x4<float> const& mvp, bool mergeAlpha, bool destAlpha)
+{
+}
+}
 }
 }   // namespace f4m_142332bb0
 
 // @f4 0x142332bc0
 namespace f4m_142332bc0 {
-// Does nothing (an empty override or callback).
-void FUN_142332bc0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+class Texture;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void DrawableCopyback(Texture* tex, Matrix2x4<float> const& mvp, Matrix2x4<float> const& texgen, unsigned int flagMask);   // slot 58 in the game
+};
+
+// src: PC_PDB_2019 0x142332bc0
+void HAL::DrawableCopyback(Texture* tex, Matrix2x4<float> const& mvp, Matrix2x4<float> const& texgen, unsigned int flagMask)
+{
+}
+}
 }
 }   // namespace f4m_142332bc0
 
 // @f4 0x142332bd0
 namespace f4m_142332bd0 {
-// Does nothing (an empty override or callback).
-void FUN_142332bd0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+class Cxform;
+class Texture;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void DrawableCxform(Texture** tex, Matrix2x4<float> const* texgen, const Cxform* cx);   // slot 52 in the game
+};
+
+// src: PC_PDB_2019 0x142332bd0
+void HAL::DrawableCxform(Texture** tex, Matrix2x4<float> const* texgen, const Cxform* cx)
+{
+}
+}
 }
 }   // namespace f4m_142332bd0
 
 // @f4 0x142332be0
 namespace f4m_142332be0 {
-// Does nothing (an empty override or callback).
-void FUN_142332be0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+template <class T>
+class Matrix4x4;
+class Texture;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void DrawableMerge(Texture** tex, Matrix2x4<float> const* texgen, Matrix4x4<float> const* cxmul);   // slot 55 in the game
+};
+
+// src: PC_PDB_2019 0x142332be0
+void HAL::DrawableMerge(Texture** tex, Matrix2x4<float> const* texgen, Matrix4x4<float> const* cxmul)
+{
+}
+}
 }
 }   // namespace f4m_142332be0
 
 // @f4 0x142332bf0
 namespace f4m_142332bf0 {
-// Does nothing (an empty override or callback).
-void FUN_142332bf0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+class Texture;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void DrawablePaletteMap(Texture** tex, Matrix2x4<float> const* texgen, Matrix2x4<float> const& mvp, unsigned int channelMask, const unsigned long* values);   // slot 57 in the game
+};
+
+// src: PC_PDB_2019 0x142332bf0
+void HAL::DrawablePaletteMap(Texture** tex, Matrix2x4<float> const* texgen, Matrix2x4<float> const& mvp, unsigned int channelMask, const unsigned long* values)
+{
+}
+}
 }
 }   // namespace f4m_142332bf0
 
@@ -663,9 +773,20 @@ void FUN_142332c10(void*, void*, Arg2* apArg2)
 
 // @f4 0x142332c20
 namespace f4m_142332c20 {
-// Does nothing (an empty override or callback).
-void FUN_142332c20()
+namespace Scaleform {
+namespace Render {
+class RenderEvent
 {
+public:
+    virtual ~RenderEvent();
+    virtual void End();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142332c20
+void RenderEvent::End()
+{
+}
+}
 }
 }   // namespace f4m_142332c20
 
@@ -707,9 +828,20 @@ extern "C" void FUN_142332c30(Cls_142332c30* self)
 
 // @f4 0x142332f10
 namespace f4m_142332f10 {
-// Does nothing (an empty override or callback).
-void FUN_142332f10()
+namespace Scaleform {
+namespace Render {
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void FinishFrame();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142332f10
+void HAL::FinishFrame()
+{
+}
+}
 }
 }   // namespace f4m_142332f10
 

@@ -514,9 +514,16 @@ void Unknown140b14510::FUN_140b14510(const UnknownEvent140b14510* event)
 
 // @f4 0x140b14820
 namespace f4m_140b14820 {
-class CookingMenu;
+class ExamineMenu
+{
+public:
+    virtual ~ExamineMenu();
+protected:
+    virtual bool QIgnoreRank();   // slot 65 in the game
+};
 
-bool FUN_140b14820(const CookingMenu*)
+// src: PC_PDB_2019 0x140b14820
+bool ExamineMenu::QIgnoreRank()
 {
     return false;
 }
@@ -559,9 +566,16 @@ void FUN_140b14850(void* storage, uint32_t first, uint32_t count)
 
 // @f4 0x140b148e0
 namespace f4m_140b148e0 {
-class CookingMenu;
+class ExamineMenu
+{
+public:
+    virtual ~ExamineMenu();
+protected:
+    virtual bool ShouldInitToFirstMod();   // slot 66 in the game
+};
 
-bool FUN_140b148e0(const CookingMenu*)
+// src: PC_PDB_2019 0x140b148e0
+bool ExamineMenu::ShouldInitToFirstMod()
 {
     return true;
 }
@@ -863,9 +877,16 @@ extern "C" void FUN_140b14e60(ExamineConfirmMenu_140b14e60* self)
 
 // @f4 0x140b14ed0
 namespace f4m_140b14ed0 {
-extern uint8_t DAT_145a67189;
+extern bool DAT_145a67189;   // nsExamineConfirmMenu::LastResult
 
-uint32_t FUN_140b14ed0()
+class ExamineConfirmMenu
+{
+public:
+    static bool QLastResult();
+};
+
+// src: PC_PDB_2019 0x140b14ed0
+bool ExamineConfirmMenu::QLastResult()
 {
     return DAT_145a67189;
 }

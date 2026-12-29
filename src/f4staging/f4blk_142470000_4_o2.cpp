@@ -727,39 +727,44 @@ void GlyphQueue::MergeEmptySlots()
 
 // @f4 0x142474870
 namespace f4m_142474870 {
-struct Record_142474870
+namespace Scaleform {
+namespace Render {
+struct GlyphSlot
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
+    char pad00[0x48];
+    unsigned int PinCount;   // 0x48
 };
-void FUN_142474870(Record_142474870* record)
+
+class GlyphQueue
 {
-    ++record->unk48;
+public:
+    static void PinSlot(GlyphSlot* slot);
+};
+
+// src: PC_PDB_2019 0x142474870
+void GlyphQueue::PinSlot(GlyphSlot* slot)
+{
+    ++slot->PinCount;
+}
+}
 }
 }   // namespace f4m_142474870
 
 // @f4 0x142474880
 namespace f4m_142474880 {
-// Does nothing (an empty override or callback).
-void FUN_142474880()
+namespace Scaleform {
+namespace Render {
+class GlyphQueue
 {
+public:
+    void PrintMemStats();
+};
+
+// src: PC_PDB_2019 0x142474880
+void GlyphQueue::PrintMemStats()
+{
+}
+}
 }
 }   // namespace f4m_142474880
 

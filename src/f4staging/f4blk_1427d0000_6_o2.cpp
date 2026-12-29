@@ -46,13 +46,22 @@ void FUN_1427d60b0(uint64_t arg1)
 
 // @f4 0x1427d6100
 namespace f4m_1427d6100 {
-extern uint8_t DAT_146721bc4;
-extern float DAT_1467333d4;
-extern float DAT_1467333d8;
+class BSShaderManager;
 
-void FUN_1427d6100(uint8_t value)
+extern bool DAT_146721bc4;   // BSShaderManager::St.bInterior
+extern float DAT_1467333d4;   // BSShadowLight::fFadeDistance
+extern float DAT_1467333d8;   // BSShadowLight::fFadeDistanceSquared
+
+class BSShaderManager
 {
-    DAT_146721bc4 = value;
+public:
+    static void SetInterior(bool abIsInterior);
+};
+
+// src: PC_PDB_2019 0x1427d6100
+void BSShaderManager::SetInterior(bool abIsInterior)
+{
+    DAT_146721bc4 = abIsInterior;
     DAT_1467333d4 = 200000.0f;
     DAT_1467333d8 = 40000000000.0f;
 }
@@ -122,13 +131,25 @@ void* FUN_1427d61d0(int32_t index)
 
 // @f4 0x1427d6390
 namespace f4m_1427d6390 {
-int32_t FUN_141c96bf0(const char* text);
+namespace BSResource {
+enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR, EC_INVALID_TYPE, EC_MEMORY_ERROR, EC_BUSY, EC_INVALID_PARAM, EC_UNSUPPORTED };
+}
 
-// True for an empty or missing text, or one FUN_141c96bf0 does not classify as 3.
-bool FUN_1427d6390(const char* text)
+class BSShaderManager
 {
-    if (text && *text) {
-        return FUN_141c96bf0(text) != 3;
+public:
+    static bool ReloadTexture(const char* apFilename);
+};
+
+namespace BSTextureDB {
+BSResource::ErrorCode Reload(const char* apNameText);
+}
+
+// src: PC_PDB_2019 0x1427d6390
+bool BSShaderManager::ReloadTexture(const char* apFilename)
+{
+    if (apFilename && *apFilename) {
+        return BSTextureDB::Reload(apFilename) != BSResource::EC_FILE_ERROR;
     }
     return true;
 }
@@ -520,8 +541,14 @@ void FUN_1427d6c20(AxisLine* lines, bool cached) {
 
 // @f4 0x1427d6e30
 namespace f4m_1427d6e30 {
-// Does nothing (an empty override or callback).
-void FUN_1427d6e30()
+class BSShaderManager
+{
+public:
+    static void UpdateSLIMode();
+};
+
+// src: PC_PDB_2019 0x1427d6e30
+void BSShaderManager::UpdateSLIMode()
 {
 }
 }   // namespace f4m_1427d6e30
@@ -566,24 +593,44 @@ void FUN_1427d6e40(uint8_t argument1)
 
 // @f4 0x1427d6ec0
 namespace f4m_1427d6ec0 {
-// Does nothing (an empty override or callback).
-void FUN_1427d6ec0()
+class BSShaderManager
+{
+public:
+    static void ReloadShaders(const char* apFXPFilename);
+};
+
+// src: PC_PDB_2019 0x1427d6ec0
+void BSShaderManager::ReloadShaders(const char* apFXPFilename)
 {
 }
 }   // namespace f4m_1427d6ec0
 
 // @f4 0x1427d6ed0
 namespace f4m_1427d6ed0 {
-// Does nothing (an empty override or callback).
-void FUN_1427d6ed0()
+class BSReloadShaderI;
+
+class BSShaderManager
+{
+public:
+    static void RegisterShaderLoader(const char* apFXPFilename, BSReloadShaderI* apShaderLoader);
+};
+
+// src: PC_PDB_2019 0x1427d6ed0
+void BSShaderManager::RegisterShaderLoader(const char* apFXPFilename, BSReloadShaderI* apShaderLoader)
 {
 }
 }   // namespace f4m_1427d6ed0
 
 // @f4 0x1427d6ee0
 namespace f4m_1427d6ee0 {
-// Does nothing (an empty override or callback).
-void FUN_1427d6ee0()
+class BSShaderManager
+{
+public:
+    static void UnregisterShaderLoader(const char* apFXPFilename);
+};
+
+// src: PC_PDB_2019 0x1427d6ee0
+void BSShaderManager::UnregisterShaderLoader(const char* apFXPFilename)
 {
 }
 }   // namespace f4m_1427d6ee0
@@ -656,9 +703,19 @@ void FUN_1427d6f60()
 
 // @f4 0x1427d6ff0
 namespace f4m_1427d6ff0 {
-extern void* DAT_146721ab0;
+class BSShaderAccumulator;
+class BSShaderManager;
 
-void* FUN_1427d6ff0()
+extern BSShaderAccumulator* DAT_146721ab0;   // BSShaderManager::pCurrentShaderAccumulator
+
+class BSShaderManager
+{
+public:
+    static BSShaderAccumulator* GetCurrentAccumulator();
+};
+
+// src: PC_PDB_2019 0x1427d6ff0
+BSShaderAccumulator* BSShaderManager::GetCurrentAccumulator()
 {
     return DAT_146721ab0;
 }

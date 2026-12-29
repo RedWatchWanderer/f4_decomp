@@ -595,20 +595,29 @@ uint64_t FUN_14256bcc0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14256bd10
 namespace f4m_14256bd10 {
-// Returns the fixed value 0x9205e; what the value means is not known yet.
-int FUN_14256bd10()
+namespace BSPlatform {
+namespace Steam {
+// src: PC_PDB_2019 0x14256bd10
+unsigned int QCcPackAppId()
 {
     return 0x9205e;
+}
+}
 }
 }   // namespace f4m_14256bd10
 
 // @f4 0x14256bd20
 namespace f4m_14256bd20 {
-extern void* DAT_1438ad8e8;
+extern const wchar_t* DAT_1438ad8e8;   // szXboxProductIdW
 
-void* FUN_14256bd20()
+namespace BSPlatform {
+namespace Xbox {
+// src: PC_PDB_2019 0x14256bd20
+const wchar_t* QProductIdW()
 {
     return DAT_1438ad8e8;
+}
+}
 }
 }   // namespace f4m_14256bd20
 

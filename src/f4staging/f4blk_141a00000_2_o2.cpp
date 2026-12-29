@@ -537,7 +537,14 @@ void hkbLuaBase::closeLuaDebugger(void* vL)
 
 // @f4 0x141a02b80
 namespace f4m_141a02b80 {
-bool FUN_141a02b80()
+class hkbLuaBase
+{
+public:
+    static bool isLuaDebuggerConnected(void* vL);
+};
+
+// src: PC_PDB_2019 0x141a02b80
+bool hkbLuaBase::isLuaDebuggerConnected(void* vL)
 {
     return false;
 }
@@ -986,11 +993,24 @@ void FUN_141a02ed0(uint64_t *argument1)
 
 // @f4 0x141a02f10
 namespace f4m_141a02f10 {
-extern unsigned char DAT_145b0a4b0[];
+namespace hkbInternal {
+struct HksCompilerSettings;
+}
 
-void* FUN_141a02f10()
+extern hkbInternal::HksCompilerSettings DAT_145b0a4b0;   // s_defaultCompilerSettings
+
+namespace hkbInternal {
+class HksStateSettings
+{
+public:
+    static HksCompilerSettings& getDefaultCompilerSettings();
+};
+
+// src: PC_PDB_2019 0x141a02f10
+HksCompilerSettings& HksStateSettings::getDefaultCompilerSettings()
 {
     return DAT_145b0a4b0;
+}
 }
 }   // namespace f4m_141a02f10
 

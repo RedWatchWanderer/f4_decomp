@@ -715,20 +715,23 @@ int64_t FUN_140b79a00(uintptr_t rcx, uintptr_t rdx)
 
 // @f4 0x140b79a10
 namespace f4m_140b79a10 {
-// The 32-bit value the object keeps at +0x18.
-struct UnkObject_140b7a1a0 {
-    int32_t unk00;  // +0x00
-    int32_t unk04;  // +0x04
-    int32_t unk08;  // +0x08
-    int32_t unk0c;  // +0x0c
-    int32_t unk10;  // +0x10
-    int32_t unk14;  // +0x14
-    int32_t unk18;  // +0x18
+namespace ModManager {
+class DownloadedTextureData
+{
+public:
+    enum USAGE : unsigned int;
+
+    DownloadedTextureData::USAGE GetUsage() const;
+
+    char pad00[0x18];
+    DownloadedTextureData::USAGE _Usage;   // 0x18
 };
 
-int32_t FUN_140b79a10(UnkObject_140b7a1a0 *object)
+// src: PC_PDB_2019 0x140b79a10
+DownloadedTextureData::USAGE DownloadedTextureData::GetUsage() const
 {
-    return object->unk18;
+    return _Usage;
+}
 }
 }   // namespace f4m_140b79a10
 

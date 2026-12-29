@@ -251,8 +251,15 @@ void FUN_14013f3d0(Self14013f3d0* self)
 
 // @f4 0x14013f3e0
 namespace f4m_14013f3e0 {
-// Does nothing (an empty override or callback).
-void FUN_14013f3e0()
+class BGSEquipType
+{
+public:
+    virtual ~BGSEquipType();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14013f3e0
+void BGSEquipType::ClearDataComponent()
 {
 }
 }   // namespace f4m_14013f3e0

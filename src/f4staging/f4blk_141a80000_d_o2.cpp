@@ -127,9 +127,12 @@ void hkSimplexSolverSolve3d(hkSimplexSolverInfo& info, const hkSurfaceConstraint
 
 // @f4 0x141a8d950
 namespace f4m_141a8d950 {
-uint64_t FUN_141a8d950(void)
+namespace hkSystemClock {
+// src: PC_PDB_2019 0x141a8d950
+unsigned __int64 getTickCounter()
 {
     return __rdtsc();
+}
 }
 }   // namespace f4m_141a8d950
 

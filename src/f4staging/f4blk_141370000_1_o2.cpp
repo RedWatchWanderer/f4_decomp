@@ -376,18 +376,30 @@ void FUN_141371f90(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 
 // @f4 0x141371fb0
 namespace f4m_141371fb0 {
-struct Object;
-
-struct Object
+namespace GameScript {
+class ObjectBindPolicy
 {
-    uint8_t pad0[0x288];
-    unsigned char m288; // +0x288
+public:
+    virtual ~ObjectBindPolicy();
+    void ResolveScriptProperties();
+
+    char pad08[0xd0];
+};
+}
+
+class GameVM
+{
+public:
+    virtual ~GameVM();
+    void FinalizeScriptLoad();
+
+    char pad08[0x280];
+    GameScript::ObjectBindPolicy kObjectBindPolicy;   // 0x288
 };
 
-void FUN_14131c0c0(void*);
-
-void FUN_141371fb0(Object* apArg1)
+// src: PC_PDB_2019 0x141371fb0
+void GameVM::FinalizeScriptLoad()
 {
-    FUN_14131c0c0(&apArg1->m288);
+    kObjectBindPolicy.ResolveScriptProperties();
 }
 }   // namespace f4m_141371fb0

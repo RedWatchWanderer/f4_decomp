@@ -298,11 +298,20 @@ const NiRTTI* BSParentVelocityModifier::GetRTTI() const
 
 // @f4 0x141cfc610
 namespace f4m_141cfc610 {
-// movss dword ptr [rcx + 0x38], xmm1. // src: reasoned name
-
-void FUN_141cfc610(void* self, float a1)
+class BSParentVelocityModifier
 {
-    *(float*)((char*)self + 0x38) = a1;
+public:
+    virtual ~BSParentVelocityModifier();
+    void SetPercentage(float afDamping);
+
+    char pad08[0x30];
+    float fDamping;   // 0x38
+};
+
+// src: PC_PDB_2019 0x141cfc610
+void BSParentVelocityModifier::SetPercentage(float afDamping)
+{
+    fDamping = afDamping;
 }
 }   // namespace f4m_141cfc610
 
@@ -614,23 +623,49 @@ void FUN_141cfc920(Object_141cfc920* self, Stream_141cfc920* stream)
 
 // @f4 0x141cfca10
 namespace f4m_141cfca10 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141cfca10(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class BSInvMarker : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cfca10
+void BSInvMarker::LinkObject(NiStream& arStream)
+{
+    NiExtraData::LinkObject(arStream);
 }
 }   // namespace f4m_141cfca10
 
 // @f4 0x141cfca20
 namespace f4m_141cfca20 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141cfca20(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSInvMarker : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cfca20
+bool BSInvMarker::RegisterStreamables(NiStream& arStream)
+{
+    return NiExtraData::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141cfca20
 
@@ -664,12 +699,25 @@ void Owner::FUN_141cfca30(Arg* arg)
 
 // @f4 0x141cfca70
 namespace f4m_141cfca70 {
-void FUN_141b964e0();
+class NiObject;
 
-void FUN_141cfca70(void)
+class NiExtraData
 {
-    FUN_141b964e0();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class BSInvMarker : public NiExtraData
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cfca70
+bool BSInvMarker::IsEqual(NiObject* apObject)
+{
+    return NiExtraData::IsEqual(apObject);
 }
 }   // namespace f4m_141cfca70
 
@@ -768,13 +816,20 @@ Object* FUN_141cfcb50(Object* apThis)
 
 // @f4 0x141cfcbe0
 namespace f4m_141cfcbe0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cfca80();
+class NiObject;
 
-void FUN_141cfcbe0(void)
+class BSInvMarker
 {
-    FUN_141cfca80();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSInvMarker {
+// src: PC_PDB_2019 0x141cfcbe0
+NiObject* Create()
+{
+    return BSInvMarker::CreateObject();
+}
 }
 }   // namespace f4m_141cfcbe0
 
@@ -886,67 +941,145 @@ BSWArray* FUN_141cfcd00(BSWArray* self)
 
 // @f4 0x141cfcd10
 namespace f4m_141cfcd10 {
-void FUN_141bc44a0();
+class NiCloningProcess;
 
-void FUN_141cfcd10(void)
+class NiIntegersExtraData
 {
-    FUN_141bc44a0();
-    return;
+public:
+    void CopyMembers(NiIntegersExtraData* pDest, NiCloningProcess& kCloning);
+};
+
+class BSWArray : public NiIntegersExtraData
+{
+public:
+    void CopyMembers(BSWArray* pDest, NiCloningProcess& arCloneData);
+};
+
+// src: PC_PDB_2019 0x141cfcd10
+void BSWArray::CopyMembers(BSWArray* pDest, NiCloningProcess& arCloneData)
+{
+    NiIntegersExtraData::CopyMembers(pDest, arCloneData);
 }
 }   // namespace f4m_141cfcd10
 
 // @f4 0x141cfcd20
 namespace f4m_141cfcd20 {
-void FUN_141bc4530();
+class NiStream;
 
-void FUN_141cfcd20(void)
+class NiIntegersExtraData
 {
-    FUN_141bc4530();
-    return;
+public:
+    virtual ~NiIntegersExtraData();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class BSWArray : public NiIntegersExtraData
+{
+public:
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141cfcd20
+void BSWArray::LoadBinary(NiStream& arStream)
+{
+    NiIntegersExtraData::LoadBinary(arStream);
 }
 }   // namespace f4m_141cfcd20
 
 // @f4 0x141cfcd30
 namespace f4m_141cfcd30 {
-void FUN_141bc45d0();
+class NiStream;
 
-void FUN_141cfcd30(void)
+class NiIntegersExtraData
 {
-    FUN_141bc45d0();
-    return;
+public:
+    virtual ~NiIntegersExtraData();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSWArray : public NiIntegersExtraData
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cfcd30
+void BSWArray::LinkObject(NiStream& arStream)
+{
+    NiIntegersExtraData::LinkObject(arStream);
 }
 }   // namespace f4m_141cfcd30
 
 // @f4 0x141cfcd40
 namespace f4m_141cfcd40 {
-unsigned char FUN_141bc45e0();
+class NiStream;
 
-bool FUN_141cfcd40()
+class NiIntegersExtraData
 {
-    unsigned char result = FUN_141bc45e0();
+public:
+    virtual ~NiIntegersExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSWArray : public NiIntegersExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cfcd40
+bool BSWArray::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = NiIntegersExtraData::RegisterStreamables(arStream);
     return result == 0;
 }
 }   // namespace f4m_141cfcd40
 
 // @f4 0x141cfcd60
 namespace f4m_141cfcd60 {
-void FUN_141bc45f0();
+class NiStream;
 
-void FUN_141cfcd60(void)
+class NiIntegersExtraData
 {
-    FUN_141bc45f0();
-    return;
+public:
+    virtual ~NiIntegersExtraData();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class BSWArray : public NiIntegersExtraData
+{
+public:
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141cfcd60
+void BSWArray::SaveBinary(NiStream& arStream)
+{
+    NiIntegersExtraData::SaveBinary(arStream);
 }
 }   // namespace f4m_141cfcd60
 
 // @f4 0x141cfcd70
 namespace f4m_141cfcd70 {
-void FUN_141bc4670();
+class NiObject;
 
-void FUN_141cfcd70(void)
+class NiIntegersExtraData
 {
-    FUN_141bc4670();
-    return;
+public:
+    virtual ~NiIntegersExtraData();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class BSWArray : public NiIntegersExtraData
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cfcd70
+bool BSWArray::IsEqual(NiObject* apObject)
+{
+    return NiIntegersExtraData::IsEqual(apObject);
 }
 }   // namespace f4m_141cfcd70
 
@@ -1146,13 +1279,20 @@ ListOwner* FUN_141cfcf10(NiObjectNET* object)
 
 // @f4 0x141cfcfb0
 namespace f4m_141cfcfb0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cfcd80();
+class NiObject;
 
-void FUN_141cfcfb0(void)
+class BSWArray
 {
-    FUN_141cfcd80();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSWArray {
+// src: PC_PDB_2019 0x141cfcfb0
+NiObject* Create()
+{
+    return BSWArray::CreateObject();
+}
 }
 }   // namespace f4m_141cfcfb0
 

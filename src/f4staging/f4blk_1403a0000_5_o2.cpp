@@ -125,9 +125,18 @@ void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
 
 // @f4 0x1403a5f60
 namespace f4m_1403a5f60 {
-extern void* DAT_1459d6b78;
+class TESLandTexture;
 
-void* FUN_1403a5f60()
+extern TESLandTexture* DAT_1459d6b78;   // pDefText
+
+class TESObjectLAND
+{
+public:
+    static TESLandTexture* GetDefaultTexture();
+};
+
+// src: PC_PDB_2019 0x1403a5f60
+TESLandTexture* TESObjectLAND::GetDefaultTexture()
 {
     return DAT_1459d6b78;
 }
@@ -135,9 +144,16 @@ void* FUN_1403a5f60()
 
 // @f4 0x1403a5f70
 namespace f4m_1403a5f70 {
-extern void* DAT_1459d6b10;
+extern unsigned short* DAT_1459d6b10;   // pDefTriListBLOCK
 
-void* FUN_1403a5f70()
+class TESObjectLAND
+{
+public:
+    static unsigned short* GetDefTriListBLOCK();
+};
+
+// src: PC_PDB_2019 0x1403a5f70
+unsigned short* TESObjectLAND::GetDefTriListBLOCK()
 {
     return DAT_1459d6b10;
 }

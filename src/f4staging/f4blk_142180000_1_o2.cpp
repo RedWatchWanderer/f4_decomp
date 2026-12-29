@@ -452,10 +452,27 @@ bool FUN_142181310(Outer_142181310* obj, uint64_t index)
 
 // @f4 0x142181440
 namespace f4m_142181440 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142181440()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class EmptyCallBack
+{
+public:
+    virtual ~EmptyCallBack();
+    virtual bool Call(unsigned __int64);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142181440
+bool EmptyCallBack::Call(unsigned __int64)
 {
     return false;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142181440
 

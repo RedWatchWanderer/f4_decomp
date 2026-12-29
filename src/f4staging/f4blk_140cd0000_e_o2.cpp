@@ -665,15 +665,34 @@ void FUN_140cde3d0(Object* apArg1)
 
 // @f4 0x140cde3f0
 namespace f4m_140cde3f0 {
-void FUN_140cde3f0(void* self)
+class IDebugText;
+class TESObjectREFR;
+
+class BGSSaveLoadGame
+{
+public:
+    void DisplayReferenceDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText);
+};
+
+// src: PC_PDB_2019 0x140cde3f0
+void BGSSaveLoadGame::DisplayReferenceDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText)
 {
 }
 }   // namespace f4m_140cde3f0
 
 // @f4 0x140cde400
 namespace f4m_140cde400 {
-// Does nothing (an empty override or callback).
-void FUN_140cde400()
+class IDebugText;
+class TESObjectREFR;
+
+class BGSSaveLoadGame
+{
+public:
+    void DisplayCellDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText);
+};
+
+// src: PC_PDB_2019 0x140cde400
+void BGSSaveLoadGame::DisplayCellDebugText(TESObjectREFR* apSelectedReference, IDebugText* apDebugText)
 {
 }
 }   // namespace f4m_140cde400

@@ -278,11 +278,23 @@ void FUN_1424f92d0(void*, MovementAgent* product)
 
 // @f4 0x1424f92f0
 namespace f4m_1424f92f0 {
-struct Obj {
-    int m_value;
+class MovementTweenerAgentFixedDelta
+{
+public:
+    struct StateData
+    {
+        void Init();
+
+        float fCurrentTime;   // 0x0
+    };
+
 };
 
-void FUN_1424f92f0(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x1424f92f0
+void MovementTweenerAgentFixedDelta::StateData::Init()
+{
+    fCurrentTime = 0;
+}
 }   // namespace f4m_1424f92f0
 
 // @f4 0x1424f9300
@@ -1167,10 +1179,16 @@ Pair_1424f9d70* FUN_1424f9d70(Pair_1424f9d70* self, uint16_t l, uint16_t h)
 namespace f4m_1424f9e70 {
 extern volatile const float DAT_142c4c1a0;
 
-// src: reasoned - scales input by DAT_142c4c1a0 and truncates to int64
-long long FUN_1424f9e70(float value)
+class BSNavmeshCoverEdge
 {
-    return (long long)(value * DAT_142c4c1a0);
+public:
+    static unsigned short GetVertexPositionIndex(float afPosition);
+};
+
+// src: PC_PDB_2019 0x1424f9e70
+unsigned short BSNavmeshCoverEdge::GetVertexPositionIndex(float afPosition)
+{
+    return (long long)(afPosition * DAT_142c4c1a0);
 }
 }   // namespace f4m_1424f9e70
 

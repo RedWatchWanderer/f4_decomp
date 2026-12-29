@@ -6,12 +6,19 @@
 
 // @f4 0x14100d3b0
 namespace f4m_14100d3b0 {
-extern const float DAT_1437201b0;
-extern const float DAT_142c49180;
+extern const float DAT_142c49180;   // 2.0f
+extern float DAT_1437201b0;   // the value of the setting fCombatCoverReservationRadius
 
-float FUN_14100d3b0(float value)
+class CombatCoverUtilities
 {
-    return (DAT_142c49180 * DAT_1437201b0) + value;
+public:
+    static float CalculateReservationWidth(float afActorWidth);
+};
+
+// src: PC_PDB_2019 0x14100d3b0
+float CombatCoverUtilities::CalculateReservationWidth(float afActorWidth)
+{
+    return (DAT_142c49180 * DAT_1437201b0) + afActorWidth;
 }
 }   // namespace f4m_14100d3b0
 

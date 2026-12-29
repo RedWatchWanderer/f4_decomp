@@ -492,26 +492,19 @@ uint32_t FUN_1424ab750(const Object_1424ab750* object)
 
 // @f4 0x1424ab760
 namespace f4m_1424ab760 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint32_t unk68;
-    uint8_t unk6C;
+class PathingTaskData
+{
+public:
+    bool QAttachFailed() const;
+
+    char pad00[0x6c];
+    bool bAttachFailed;   // 0x6C
 };
 
-unsigned int FUN_1424ab760(UnkObject* self) {
-    return self->unk6C;
+// src: PC_PDB_2019 0x1424ab760
+bool PathingTaskData::QAttachFailed() const
+{
+    return bAttachFailed;
 }
 }   // namespace f4m_1424ab760
 

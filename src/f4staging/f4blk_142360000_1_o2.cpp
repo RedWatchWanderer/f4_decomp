@@ -1074,9 +1074,20 @@ void TreeCacheContainer::HandleChanges(unsigned changeBits)
 
 // @f4 0x1423619e0
 namespace f4m_1423619e0 {
-// Does nothing (an empty override or callback).
-void FUN_1423619e0()
+namespace Scaleform {
+namespace Render {
+class TreeCacheMeshBase
 {
+public:
+    virtual ~TreeCacheMeshBase();
+    virtual void HandleChanges(unsigned int changeBits);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1423619e0
+void TreeCacheMeshBase::HandleChanges(unsigned int changeBits)
+{
+}
+}
 }
 }   // namespace f4m_1423619e0
 
@@ -1515,36 +1526,57 @@ void FUN_142361e80(PointerArray* self, uint32_t index, uint64_t* out, uint64_t v
 
 // @f4 0x142361ef0
 namespace f4m_142361ef0 {
-struct Target
+namespace Scaleform {
+namespace Render {
+struct SortKeyInterface
 {
-    uint8_t unknown000[0xc];
-    uint32_t unknown00c;
+    virtual ~SortKeyInterface();
+
+    char pad08[0x4];
+    unsigned int Flags;   // 0xC
 };
 
-struct Entry
+class SortKey
 {
-    Target* unknown000;
-    uint64_t unknown008;
+public:
+    bool MatchSingleItemOverlap(const SortKey& other);
+
+    SortKeyInterface* pImpl;   // 0x0
+    void* Data;   // 0x8
 };
 
-bool FUN_142361ef0(Entry* left, Entry* right)
+// src: PC_PDB_2019 0x142361ef0
+bool SortKey::MatchSingleItemOverlap(const SortKey& other)
 {
-    Target* target = left->unknown000;
-    uint32_t flags = target->unknown00c;
+    SortKeyInterface* target = pImpl;
+    uint32_t flags = target->Flags;
     if (flags & 0x8000)
         return false;
-    return left->unknown008 == right->unknown008 && target == right->unknown000 && (flags & 0x4000) != 0;
+    return Data == other.Data && target == other.pImpl && (flags & 0x4000) != 0;
+}
+}
 }
 }   // namespace f4m_142361ef0
 
 // @f4 0x142361f20
 namespace f4m_142361f20 {
-void FUN_14239be80(void* first, void* second, const uint32_t* value);  // takes the value by address
+namespace Scaleform {
+namespace Render {
+class BundleEntryRange;
 
-// src: reasoned name (one instance of a template). Passes the value to 0x14081f940 by address.
-void FUN_142361f20(void* first, void* second, uint32_t value)
+class BundleEntryRangeMatcher
 {
-    FUN_14239be80(first, second, &value);
+public:
+    bool Match(BundleEntryRange& other, unsigned int* mergeDepth) const;
+    void MergeMatchingChains(BundleEntryRange& other, unsigned int mergeDepth);
+};
+
+// src: PC_PDB_2019 0x142361f20
+void BundleEntryRangeMatcher::MergeMatchingChains(BundleEntryRange& other, unsigned int mergeDepth)
+{
+    Match(other, &mergeDepth);
+}
+}
 }
 }   // namespace f4m_142361f20
 

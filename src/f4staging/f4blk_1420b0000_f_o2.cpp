@@ -5,8 +5,24 @@
 
 // @f4 0x1420bf010
 namespace f4m_1420bf010 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420bf010() {
+namespace Scaleform {
+class Log;
+}
+
+namespace Scaleform {
+namespace GFx {
+class ASMovieRootBase
+{
+public:
+    virtual ~ASMovieRootBase();
+    virtual void PrintObjectsReport(unsigned long flags, Scaleform::Log* log, const char* swfName);   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x1420bf010
+void ASMovieRootBase::PrintObjectsReport(unsigned long flags, Scaleform::Log* log, const char* swfName)
+{
+}
+}
 }
 }   // namespace f4m_1420bf010
 

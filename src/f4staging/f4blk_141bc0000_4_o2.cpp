@@ -36,11 +36,17 @@ void* FUN_141bc4060(Obj* self) { return self->m_value; }
 
 // @f4 0x141bc4070
 namespace f4m_141bc4070 {
-class BSDynamicTriShape;
-
-BSDynamicTriShape* FUN_141bc4070(BSDynamicTriShape* self)
+class BSDynamicTriShape
 {
-    return self;
+public:
+    virtual ~BSDynamicTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x141bc4070
+BSDynamicTriShape* BSDynamicTriShape::IsDynamicTriShape()
+{
+    return this;
 }
 }   // namespace f4m_141bc4070
 
@@ -220,23 +226,49 @@ void LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream)
 
 // @f4 0x141bc45d0
 namespace f4m_141bc45d0 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141bc45d0(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiIntegersExtraData : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bc45d0
+void NiIntegersExtraData::LinkObject(NiStream& kStream)
+{
+    NiExtraData::LinkObject(kStream);
 }
 }   // namespace f4m_141bc45d0
 
 // @f4 0x141bc45e0
 namespace f4m_141bc45e0 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141bc45e0(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiIntegersExtraData : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bc45e0
+bool NiIntegersExtraData::RegisterStreamables(NiStream& kStream)
+{
+    return NiExtraData::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bc45e0
 
@@ -1076,25 +1108,19 @@ NiCullingProcess* NiCullingProcess::FUN_141bc4e60(uint32_t flags)
 
 // @f4 0x141bc4eb0
 namespace f4m_141bc4eb0 {
-// NiPlane  // src: PDB 1.10.155
-struct NiPlane
+class NiFrustumPlanes
 {
-    float a[4];
+public:
+    void DisablePlane(unsigned int ePlane);
+
+    char pad00[0x60];
+    unsigned int m_uiActivePlanes;   // 0x60
 };
 
-// NiFrustumPlanes  // src: PDB 1.10.155
-struct NiFrustumPlanes
+// src: PC_PDB_2019 0x141bc4eb0
+void NiFrustumPlanes::DisablePlane(unsigned int ePlane)
 {
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes;
-    unsigned int m_uiBasePlaneStates;
-    unsigned int m_Pad[2];
-};
-
-// NiFrustumPlanes::DisablePlane  // src: PDB 1.10.155
-void FUN_141bc4eb0(NiFrustumPlanes* this_, int ePlane)
-{
-    this_->m_uiActivePlanes &= ~(1 << ePlane);
+    m_uiActivePlanes &= ~(1 << ePlane);
 }
 }   // namespace f4m_141bc4eb0
 

@@ -581,9 +581,22 @@ ActionEntry const* ActionQueueIterator::getNext() // src: PC_PDB_2019 0x1420ee4c
 
 // @f4 0x1420ee610
 namespace f4m_1420ee610 {
-void FUN_1420ee610(void*, unsigned* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Class
 {
-    *result = 1;
+public:
+    void lengthGet(long& result);
+};
+
+// src: PC_PDB_2019 0x1420ee610
+void Class::lengthGet(long& result)
+{
+    result = 1;
+}
+}
+}
 }
 }   // namespace f4m_1420ee610
 
@@ -611,12 +624,31 @@ void FUN_1420ee620(void* apArg1, int apArg2)
 
 // @f4 0x1420ee680
 namespace f4m_1420ee680 {
-void FUN_1420812d0(void*, void*);
-void* FUN_1420aab10();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Object;
 
-void FUN_1420ee680(void*, void* object)
+class Value
 {
-    FUN_1420812d0(object, FUN_1420aab10());
+public:
+    void Assign(Object* v);
+};
+
+class Class
+{
+public:
+    Object& GetPrototype();
+    void prototypeGet(Value& result);
+};
+
+// src: PC_PDB_2019 0x1420ee680
+void Class::prototypeGet(Value& result)
+{
+    result.Assign(&GetPrototype());
+}
+}
+}
 }
 }   // namespace f4m_1420ee680
 

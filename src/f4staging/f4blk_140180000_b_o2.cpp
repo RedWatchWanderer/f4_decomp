@@ -171,21 +171,33 @@ unsigned char FUN_14018b380(void* self, void* a2)
 
 // @f4 0x14018b390
 namespace f4m_14018b390 {
-class BGSDecalNode;
-
-BGSDecalNode* FUN_14018b390(BGSDecalNode* self)
+class NiNode
 {
-    return self;
+public:
+    virtual ~NiNode();
+    virtual NiNode* IsNode();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14018b390
+NiNode* NiNode::IsNode()
+{
+    return this;
 }
 }   // namespace f4m_14018b390
 
 // @f4 0x14018b3a0
 namespace f4m_14018b3a0 {
-class BGSDecalNode;
-
-BGSDecalNode* FUN_14018b3a0(BGSDecalNode* self)
+class NiNode
 {
-    return self;
+public:
+    virtual ~NiNode();
+    virtual const NiNode* IsNode() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14018b3a0
+const NiNode* NiNode::IsNode() const
+{
+    return this;
 }
 }   // namespace f4m_14018b3a0
 
@@ -284,11 +296,22 @@ uint64_t * FUN_14018b4c0(uint64_t *argument1)
 
 // @f4 0x14018b4f0
 namespace f4m_14018b4f0 {
-void FUN_1401317f0(void*, void*, int);
-
-void FUN_14018b4f0(void* apArg1, void* apArg2)
+class TESFile
 {
-    FUN_1401317f0(apArg2, apArg1, 0x20);
+public:
+    bool GetChunkData(void* apData, unsigned int auiMaxSize);
+};
+
+class BGSDirectionalAmbientLightingColors
+{
+public:
+    void Load(TESFile* apFile);
+};
+
+// src: PC_PDB_2019 0x14018b4f0
+void BGSDirectionalAmbientLightingColors::Load(TESFile* apFile)
+{
+    apFile->GetChunkData(this, 0x20);
 }
 }   // namespace f4m_14018b4f0
 

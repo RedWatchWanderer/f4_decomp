@@ -259,22 +259,27 @@ extern "C" float FUN_14124d1e0(void* self)
 
 // @f4 0x14124d230
 namespace f4m_14124d230 {
-// Only the members this function reads are declared here.
-struct Subject {
-    uint8_t pad0000[0x16c];
-    float f016c;
-    float f0170;
-    uint8_t pad0174[0x17c - 0x174];
-    float f017c;
-    uint8_t pad0180[0x1a9 - 0x180];
-    uint8_t f01a9;
+class PlayerCamera
+{
+public:
+    virtual ~PlayerCamera();
+    float GetAdjusted1stPersonFOV() const;
+
+    char pad08[0x164];
+    float f1stPersonFOV;   // 0x16C
+    float fFOVAdjustCurrent;   // 0x170
+    char pad174[0x8];
+    float fFOVAnimatorAdjust;   // 0x17C
+    char pad180[0x29];
+    bool bAdjustFOV;   // 0x1A9
 };
 
-float FUN_14124d230(Subject* self)
+// src: PC_PDB_2019 0x14124d230
+float PlayerCamera::GetAdjusted1stPersonFOV() const
 {
-    float result = self->f016c;
-    if (self->f01a9 != 0) {
-        result += self->f017c + self->f0170;
+    float result = f1stPersonFOV;
+    if (bAdjustFOV != false) {
+        result += fFOVAnimatorAdjust + fFOVAdjustCurrent;
     }
     return result;
 }

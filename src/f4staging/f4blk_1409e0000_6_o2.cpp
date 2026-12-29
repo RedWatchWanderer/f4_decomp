@@ -860,10 +860,13 @@ bool FUN_1409e6dc0(void* context, Entry1409e6dc0** item)
 
 // @f4 0x1409e6e10
 namespace f4m_1409e6e10 {
-extern uint8_t DAT_145a5f8da;
+extern bool DAT_145a5f8da;   // BuildABot::bEnabled
 
-uint32_t FUN_1409e6e10()
+namespace BuildABot {
+// src: PC_PDB_2019 0x1409e6e10
+bool QEnabled()
 {
     return DAT_145a5f8da;
+}
 }
 }   // namespace f4m_1409e6e10

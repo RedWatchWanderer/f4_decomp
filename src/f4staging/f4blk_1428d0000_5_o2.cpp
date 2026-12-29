@@ -441,23 +441,27 @@ void ImageSpaceEffectNoise::InitializeUtilityBuffers()
 
 // @f4 0x1428d59b0
 namespace f4m_1428d59b0 {
-struct Object;
+class ImageSpaceEffectParam;
 
-struct Object
+class ImageSpaceEffectNoise
 {
-	char pad00[0x370];
-	unsigned char u370;
+public:
+    virtual ~ImageSpaceEffectNoise();
+    void InitializeUtilityBuffers();
+    virtual bool UpdateParams(ImageSpaceEffectParam*);   // slot 9 in the game
+
+    char pad08[0x368];
+    bool bIsLoaded;   // 0x370
 };
 
-void FUN_1428d5870();
-
-unsigned char FUN_1428d59b0(Object* apThis)
+// src: PC_PDB_2019 0x1428d59b0
+bool ImageSpaceEffectNoise::UpdateParams(ImageSpaceEffectParam*)
 {
-	if (!apThis->u370)
-	{
-	FUN_1428d5870();
-	}
-	return 1;
+    if (!bIsLoaded)
+    {
+    InitializeUtilityBuffers();
+    }
+    return true;
 }
 }   // namespace f4m_1428d59b0
 

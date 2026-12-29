@@ -398,20 +398,37 @@ void* FUN_140e93990(MountInteraction* self, void* aHandle, void* aOther)
 
 // @f4 0x140e93a10
 namespace f4m_140e93a10 {
-class MountInteraction;
-
-int FUN_140e93a10(const MountInteraction*)
+class RefrInteraction
 {
-    return 0;
+public:
+    enum INTERACT_METHOD { MOUNT, PASSENGER_MOUNT, COUNT };
+};
+
+class MountInteraction
+{
+public:
+    virtual ~MountInteraction();
+    virtual RefrInteraction::INTERACT_METHOD QInteractMethod() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140e93a10
+RefrInteraction::INTERACT_METHOD MountInteraction::QInteractMethod() const
+{
+    return RefrInteraction::MOUNT;
 }
 }   // namespace f4m_140e93a10
 
 // @f4 0x140e93a20
 namespace f4m_140e93a20 {
-class MountInteraction;
+class MountInteraction
+{
+public:
+    virtual ~MountInteraction();
+    virtual bool CanInteractionTeleport() const;   // slot 4 in the game
+};
 
-// src: RTTI (slot 4 of MountInteraction's vtable); the function's name is not known. It returns true.
-bool FUN_140e93a20(MountInteraction* object)
+// src: PC_PDB_2019 0x140e93a20
+bool MountInteraction::CanInteractionTeleport() const
 {
     return true;
 }
@@ -695,12 +712,20 @@ bool FUN_140e93a50(MountInteraction* interaction, void* unused)
 
 // @f4 0x140e93e90
 namespace f4m_140e93e90 {
-void FUN_140e949a0();
-
-void FUN_140e93e90(void)
+class MountInteraction
 {
-    FUN_140e949a0();
-    return;
+public:
+    virtual ~MountInteraction();
+protected:
+    virtual void EndInteractionFinalizeImpl();   // slot 15 in the game
+private:
+    void EndMountState();
+};
+
+// src: PC_PDB_2019 0x140e93e90
+void MountInteraction::EndInteractionFinalizeImpl()
+{
+    EndMountState();
 }
 }   // namespace f4m_140e93e90
 

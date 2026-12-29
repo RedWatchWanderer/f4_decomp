@@ -351,24 +351,22 @@ bool FUN_14241c500(uint64_t arg1)
 
 // @f4 0x14241c520
 namespace f4m_14241c520 {
-struct Record_14241c520
+namespace Scaleform {
+class FILEFile
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
+public:
+    virtual ~FILEFile();
+    virtual int GetErrorCode();   // slot 8 in the game
+
+    char pad08[0x24];
+    int ErrorCode;   // 0x2C
 };
-int FUN_14241c520(const Record_14241c520* record)
+
+// src: PC_PDB_2019 0x14241c520
+int FILEFile::GetErrorCode()
 {
-    return record->unk2c;
+    return ErrorCode;
+}
 }
 }   // namespace f4m_14241c520
 
@@ -427,15 +425,22 @@ int FUN_14241c610(Interface_14241c610* self)
 
 // @f4 0x14241c680
 namespace f4m_14241c680 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+namespace Scaleform {
+class FILEFile
+{
+public:
+    virtual ~FILEFile();
+    virtual bool IsValid();   // slot 2 in the game
+
+    char pad08[0x10];
+    bool Opened;   // 0x18
 };
 
-unsigned int FUN_14241c680(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x14241c680
+bool FILEFile::IsValid()
+{
+    return Opened;
+}
 }
 }   // namespace f4m_14241c680
 

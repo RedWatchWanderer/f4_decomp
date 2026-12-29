@@ -5,17 +5,41 @@
 
 // @f4 0x14214a000
 namespace f4m_14214a000 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214a000() {
+namespace Scaleform {
+namespace Render {
+class ProfileModifier
+{
+public:
+    virtual ~ProfileModifier();
+    virtual void BeginScene();   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x14214a000
+void ProfileModifier::BeginScene()
+{
+}
+}
 }
 }   // namespace f4m_14214a000
 
 // @f4 0x14214a010
 namespace f4m_14214a010 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14214a010()
+namespace Scaleform {
+namespace Render {
+class RenderSync
+{
+public:
+    virtual ~RenderSync();
+protected:
+    virtual bool CheckWraparound(unsigned __int64 handle);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x14214a010
+bool RenderSync::CheckWraparound(unsigned __int64 handle)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14214a010
 

@@ -547,19 +547,24 @@ void FUN_141b84900(Object* apArg1)
 
 // @f4 0x141b84910
 namespace f4m_141b84910 {
-struct UnknownRecord
+namespace BSResource {
+class LooseFileLocation
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
+public:
+    virtual ~LooseFileLocation();
+private:
+    virtual unsigned int DoGetMinimumAsyncPacketSize() const;   // slot 11 in the game
+
+public:
+    char pad08[0x10];
+    unsigned int uiMinimumAsyncPacketSize;   // 0x18
 };
-int FUN_141b84910(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x141b84910
+unsigned int LooseFileLocation::DoGetMinimumAsyncPacketSize() const
 {
-    return record->unk18;
+    return uiMinimumAsyncPacketSize;
+}
 }
 }   // namespace f4m_141b84910
 

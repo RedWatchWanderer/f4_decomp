@@ -341,44 +341,20 @@ void FUN_1404b4310()
 
 // @f4 0x1404b4320
 namespace f4m_1404b4320 {
-struct Record_1404b4320
+class BGSMaterialType
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
-    unsigned int unk44;
-    unsigned int unk48;
-    unsigned int unk4c;
-    unsigned int unk50;
-    unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
-    unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    unsigned int unk70;
-    unsigned int unk74;
-    unsigned int unk78;
-    unsigned int unk7c;
+public:
+    virtual ~BGSMaterialType();
+    bool QIsStairs() const;
+
+    char pad08[0x74];
+    unsigned int uiFlags;   // 0x7C
 };
-unsigned int FUN_1404b4320(const Record_1404b4320* record)
+
+// src: PC_PDB_2019 0x1404b4320
+bool BGSMaterialType::QIsStairs() const
 {
-    return record->unk7c & 0x1u;
+    return uiFlags & 0x1u;
 }
 }   // namespace f4m_1404b4320
 

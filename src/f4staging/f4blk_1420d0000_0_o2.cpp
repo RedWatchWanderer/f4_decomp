@@ -901,15 +901,24 @@ void Obj_1420d0d40::FUN_1420d0d40(__int64 v)
 
 // @f4 0x1420d0d50
 namespace f4m_1420d0d50 {
-struct FlagsObject_1420d0d50
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase
 {
-    uint8_t unk00[0x6a];
-    uint16_t flags;      
+public:
+    virtual ~DisplayObjectBase();
+    void SetMovieClipFlag();
+
+    char pad08[0x62];
+    unsigned short Flags;   // 0x6A
 };
 
-void FUN_1420d0d50(FlagsObject_1420d0d50* object)
+// src: PC_PDB_2019 0x1420d0d50
+void DisplayObjectBase::SetMovieClipFlag()
 {
-    object->flags |= 0x800;
+    Flags |= 0x800;
+}
+}
 }
 }   // namespace f4m_1420d0d50
 
@@ -1213,11 +1222,36 @@ void FUN_1420d0f30(Holder_1420d0f30* self, RefCounted_1420d0f30** source)
 
 // @f4 0x1420d0f70
 namespace f4m_1420d0f70 {
-void FUN_1420d33c0(void*, int, void*);
+namespace Scaleform {
+namespace GFx {
+class DisplayObject;
 
-void FUN_1420d0f70(void* apArg1, void* apArg2)
+class Button
 {
-    FUN_1420d33c0(apArg1, 1, apArg2);
+public:
+    enum ButtonState { Up, Over, Down, Hit, StatesCount };
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmButton
+{
+public:
+    void SetOverStateObject(Scaleform::GFx::DisplayObject* ch);
+private:
+    void SetStateObject(Scaleform::GFx::Button::ButtonState state, Scaleform::GFx::DisplayObject* ch);
+};
+
+// src: PC_PDB_2019 0x1420d0f70
+void AvmButton::SetOverStateObject(Scaleform::GFx::DisplayObject* ch)
+{
+    SetStateObject(Scaleform::GFx::Button::Over, ch);
+}
+}
+}
 }
 }   // namespace f4m_1420d0f70
 

@@ -5,9 +5,17 @@
 
 // @f4 0x140fb0510
 namespace f4m_140fb0510 {
-class ChainExplosion;
+class TESObjectCELL;
 
-bool FUN_140fb0510(const ChainExplosion*)
+class Explosion
+{
+public:
+    virtual ~Explosion();
+    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;   // slot 183 in the game
+};
+
+// src: PC_PDB_2019 0x140fb0510
+bool Explosion::OnAddCellPerformQueueReference(TESObjectCELL&) const
 {
     return false;
 }

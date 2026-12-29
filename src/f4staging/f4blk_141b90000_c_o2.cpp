@@ -8,23 +8,49 @@
 
 // @f4 0x141b9c240
 namespace f4m_141b9c240 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141b9c240(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class BSGeometrySegmentData : public NiObject
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141b9c240
+void BSGeometrySegmentData::LinkObject(NiStream& kStream)
+{
+    NiObject::LinkObject(kStream);
 }
 }   // namespace f4m_141b9c240
 
 // @f4 0x141b9c250
 namespace f4m_141b9c250 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141b9c250(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class BSGeometrySegmentData : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141b9c250
+bool BSGeometrySegmentData::RegisterStreamables(NiStream& kStream)
+{
+    return NiObject::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141b9c250
 
@@ -137,12 +163,23 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 
 // @f4 0x141b9c3d0
 namespace f4m_141b9c3d0 {
-void FUN_141b94a90();
-
-void FUN_141b9c3d0(void)
+class NiObject
 {
-    FUN_141b94a90();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class BSGeometrySegmentData : public NiObject
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141b9c3d0
+bool BSGeometrySegmentData::IsEqual(NiObject* pkObject)
+{
+    return NiObject::IsEqual(pkObject);
 }
 }   // namespace f4m_141b9c3d0
 

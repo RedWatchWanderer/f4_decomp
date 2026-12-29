@@ -192,8 +192,19 @@ template struct hkArray_141f8c2f0<Elem_141f8c2f0>;
 
 // @f4 0x141f8c350
 namespace f4m_141f8c350 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f8c350() {
+class hkTransformf;
+class hknpWorld;
+
+class hknpFirstPersonGun
+{
+public:
+    virtual ~hknpFirstPersonGun();
+    virtual void fireGun(hknpWorld* world, const hkTransformf& viewTransform);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141f8c350
+void hknpFirstPersonGun::fireGun(hknpWorld* world, const hkTransformf& viewTransform)
+{
 }
 }   // namespace f4m_141f8c350
 
@@ -216,8 +227,18 @@ int FUN_141f8c360(Object* apArg1)
 
 // @f4 0x141f8c370
 namespace f4m_141f8c370 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f8c370() {
+class hknpWorld;
+
+class hknpFirstPersonGun
+{
+public:
+    virtual ~hknpFirstPersonGun();
+    virtual void reset(hknpWorld* world);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141f8c370
+void hknpFirstPersonGun::reset(hknpWorld* world)
+{
 }
 }   // namespace f4m_141f8c370
 
@@ -278,9 +299,15 @@ unsigned char* FUN_141f8c3f0(const void* context, unsigned char* value)
 
 // @f4 0x141f8c400
 namespace f4m_141f8c400 {
-class hclStretchLinkConstraintSet;
+class hclStretchLinkConstraintSet
+{
+public:
+    virtual ~hclStretchLinkConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f8c400(const hclStretchLinkConstraintSet*)
+// src: PC_PDB_2019 0x141f8c400
+unsigned int hclStretchLinkConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -778,12 +805,21 @@ void FUN_141f8cc70(int64_t *argument1)
 
 // @f4 0x141f8cc90
 namespace f4m_141f8cc90 {
-void FUN_141f8cd60();
+class hknpWorld;
 
-void FUN_141f8cc90(void)
+class hknpProjectileGun
 {
-    FUN_141f8cd60();
-    return;
+public:
+    virtual ~hknpProjectileGun();
+    virtual void reset(hknpWorld* world);   // slot 9 in the game
+protected:
+    void clearProjectiles();
+};
+
+// src: PC_PDB_2019 0x141f8cc90
+void hknpProjectileGun::reset(hknpWorld* world)
+{
+    clearProjectiles();
 }
 }   // namespace f4m_141f8cc90
 

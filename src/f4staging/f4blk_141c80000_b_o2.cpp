@@ -511,22 +511,41 @@ bool EntryDBBase::FUN_141c8b7a0(unsigned int aPriority, bool abSkipIfBusy)
 
 // @f4 0x141c8baa0
 namespace f4m_141c8baa0 {
-struct Member10
+template <class T>
+class BSTEventSource;
+enum BSEventNotifyControl { Continue, Stop };
+
+namespace BSResource {
+namespace Archive2 {
+struct ClearRegistryEvent;
+}
+}
+
+namespace BSStaticTriShapeDB {
+class Index
 {
-	char data[0x8];
+public:
+    void OnClearRegistry();
+
+    char pad00[0x28];
 };
 
-struct Object
+class Manager
 {
-	char pad00[0x10];
-	Member10 k10;
-};
-void FUN_141c8b460(void* apThis);
+public:
+    virtual ~Manager();
+    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent&, BSTEventSource<BSResource::Archive2::ClearRegistryEvent>*);   // slot 1 in the game
 
-int FUN_141c8baa0(Object* apThis)
+    char pad08[0x8];
+    Index Registry;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141c8baa0
+BSEventNotifyControl Manager::ProcessEvent(const BSResource::Archive2::ClearRegistryEvent&, BSTEventSource<BSResource::Archive2::ClearRegistryEvent>*)
 {
-	FUN_141c8b460(&apThis->k10);
-	return 0;
+    Registry.OnClearRegistry();
+    return Continue;
+}
 }
 }   // namespace f4m_141c8baa0
 

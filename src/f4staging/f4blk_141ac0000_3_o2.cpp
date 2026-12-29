@@ -379,8 +379,16 @@ void FUN_141ac3170(Object* apArg1)
 
 // @f4 0x141ac3180
 namespace f4m_141ac3180 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac3180() {
+class hkMeshBody
+{
+public:
+    virtual ~hkMeshBody();
+    virtual void setName(const char* n);   // slot 20 in the game
+};
+
+// src: PC_PDB_2019 0x141ac3180
+void hkMeshBody::setName(const char* n)
+{
 }
 }   // namespace f4m_141ac3180
 
@@ -869,8 +877,15 @@ void FUN_141ac3610() {
 
 // @f4 0x141ac3620
 namespace f4m_141ac3620 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac3620() {
+class hkDummyMemoryTrackerImpl
+{
+public:
+    virtual void onNewReferencedObject(const char* typeName, unsigned __int64 size, void* ptr);   // slot 0 in the game
+};
+
+// src: PC_PDB_2019 0x141ac3620
+void hkDummyMemoryTrackerImpl::onNewReferencedObject(const char* typeName, unsigned __int64 size, void* ptr)
+{
 }
 }   // namespace f4m_141ac3620
 

@@ -367,9 +367,18 @@ DistTriggerModifier_141f664f0* DistTriggerModifier_141f664f0::FUN_141f664f0(Havo
 
 // @f4 0x141f66530
 namespace f4m_141f66530 {
-class BSDistTriggerModifier;
+class hkStringPtr;
+class hkbCharacter;
 
-bool FUN_141f66530(const BSDistTriggerModifier*)
+class BSDistTriggerModifier
+{
+public:
+    virtual ~BSDistTriggerModifier();
+    virtual bool isValid(const hkbCharacter*, hkStringPtr& errorString) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x141f66530
+bool BSDistTriggerModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) const
 {
     return true;
 }

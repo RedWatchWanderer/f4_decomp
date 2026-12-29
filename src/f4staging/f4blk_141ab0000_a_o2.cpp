@@ -10,20 +10,19 @@
 
 // @f4 0x141aba010
 namespace f4m_141aba010 {
-struct Object;
-
-struct Object
+struct hkSubString
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void empty();
+
+    const char* m_start;   // 0x0
+    const char* m_end;   // 0x8
 };
 
-
-int FUN_141aba010(Object* apArg1)
+// src: PC_PDB_2019 0x141aba010
+void hkSubString::empty()
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    return 0;
+    m_start = NULL;
+    m_end = NULL;
 }
 }   // namespace f4m_141aba010
 

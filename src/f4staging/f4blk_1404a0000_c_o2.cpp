@@ -710,107 +710,128 @@ bool FUN_1404ac690(const Record_1404ac690* record)
 
 // @f4 0x1404ac6a0
 namespace f4m_1404ac6a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+class BGSTextureSet;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    void SetDecalTextureSet(BGSTextureSet* apSet);
+
+    char pad08[0x60];
+    BGSTextureSet* pDecalTextureSet;   // 0x68
 };
 
-void FUN_1404ac6a0(UnkObject* self, void* value) {
-    self->unk68 = value;
+// src: PC_PDB_2019 0x1404ac6a0
+void BGSImpactData::SetDecalTextureSet(BGSTextureSet* apSet)
+{
+    pDecalTextureSet = apSet;
 }
 }   // namespace f4m_1404ac6a0
 
 // @f4 0x1404ac6b0
 namespace f4m_1404ac6b0 {
-struct Obj {
-    char m_pad_0x0[0x88];
-    void* m_value;
+class BGSExplosion;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    void SetExplosion(BGSExplosion* apExplosion);
+
+    char pad08[0x80];
+    BGSExplosion* pExplosion;   // 0x88
 };
 
-void FUN_1404ac6b0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1404ac6b0
+void BGSImpactData::SetExplosion(BGSExplosion* apExplosion)
+{
+    pExplosion = apExplosion;
+}
 }   // namespace f4m_1404ac6b0
 
 // @f4 0x1404ac6c0
 namespace f4m_1404ac6c0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
+class BGSHazard;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    void SetHazard(BGSHazard* apHazard);
+
+    char pad08[0x88];
+    BGSHazard* pHazard;   // 0x90
 };
 
-void FUN_1404ac6c0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1404ac6c0
+void BGSImpactData::SetHazard(BGSHazard* apHazard)
+{
+    pHazard = apHazard;
+}
 }   // namespace f4m_1404ac6c0
 
 // @f4 0x1404ac6d0
 namespace f4m_1404ac6d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+class BGSTextureSet;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    void SetSecondaryDecalTextureSet(BGSTextureSet* apSet);
+
+    char pad08[0x68];
+    BGSTextureSet* pDecalTextureSet2;   // 0x70
 };
 
-void FUN_1404ac6d0(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x1404ac6d0
+void BGSImpactData::SetSecondaryDecalTextureSet(BGSTextureSet* apSet)
+{
+    pDecalTextureSet2 = apSet;
 }
 }   // namespace f4m_1404ac6d0
 
 // @f4 0x1404ac6e0
 namespace f4m_1404ac6e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+class BGSSoundDescriptorForm;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    void SetSound1(BGSSoundDescriptorForm* apSound);
+
+    char pad08[0x70];
+    BGSSoundDescriptorForm* pSound1;   // 0x78
 };
 
-void FUN_1404ac6e0(UnkObject* self, void* value) {
-    self->unk78 = value;
+// src: PC_PDB_2019 0x1404ac6e0
+void BGSImpactData::SetSound1(BGSSoundDescriptorForm* apSound)
+{
+    pSound1 = apSound;
 }
 }   // namespace f4m_1404ac6e0
 
 // @f4 0x1404ac6f0
 namespace f4m_1404ac6f0 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    void* m_value;
+class BGSSoundDescriptorForm;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    void SetSound2(BGSSoundDescriptorForm* apSound);
+
+    char pad08[0x78];
+    BGSSoundDescriptorForm* pSound2;   // 0x80
 };
 
-void FUN_1404ac6f0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1404ac6f0
+void BGSImpactData::SetSound2(BGSSoundDescriptorForm* apSound)
+{
+    pSound2 = apSound;
+}
 }   // namespace f4m_1404ac6f0
 
 // @f4 0x1404ac700

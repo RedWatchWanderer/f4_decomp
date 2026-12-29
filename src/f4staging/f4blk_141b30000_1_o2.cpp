@@ -530,9 +530,14 @@ void FUN_141b319c0(void** apThis)
 
 // @f4 0x141b31a00
 namespace f4m_141b31a00 {
-class BSPCVirtualKeyboardDevice;
+class BSPCVirtualKeyboardDevice
+{
+public:
+    virtual void Initialize();   // slot 0 in the game
+};
 
-void FUN_141b31a00(BSPCVirtualKeyboardDevice*)
+// src: PC_PDB_2019 0x141b31a00
+void BSPCVirtualKeyboardDevice::Initialize()
 {
 }
 }   // namespace f4m_141b31a00

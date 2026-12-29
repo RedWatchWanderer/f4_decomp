@@ -135,14 +135,20 @@ void* FUN_140df02a0(UnkObject* self) {
 
 // @f4 0x140df02b0
 namespace f4m_140df02b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+class MovementMessageSetStaticPath
+{
+public:
+    virtual ~MovementMessageSetStaticPath();
+    bool QStaticPath() const;
+
+    char pad08[0x8];
+    bool bStaticPath;   // 0x10
 };
 
-unsigned int FUN_140df02b0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x140df02b0
+bool MovementMessageSetStaticPath::QStaticPath() const
+{
+    return bStaticPath;
 }
 }   // namespace f4m_140df02b0
 
@@ -157,9 +163,18 @@ float FUN_140df02c0(const void* record)
 
 // @f4 0x140df02d0
 namespace f4m_140df02d0 {
-extern float DAT_146542c1c;
+class bhkWorld;
 
-float FUN_140df02d0()
+extern float DAT_146542c1c;   // bhkWorld::fStepTimeS
+
+class bhkWorld
+{
+public:
+    static float QStepTime();
+};
+
+// src: PC_PDB_2019 0x140df02d0
+float bhkWorld::QStepTime()
 {
     return DAT_146542c1c;
 }
@@ -167,15 +182,19 @@ float FUN_140df02d0()
 
 // @f4 0x140df02e0
 namespace f4m_140df02e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+class CreatureSounds
+{
+public:
+    bool QStopLoopWhenUnconscious() const;
+
+    char pad00[0x18];
+    bool StopLoopWhenUnconscious;   // 0x18
 };
 
-unsigned int FUN_140df02e0(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140df02e0
+bool CreatureSounds::QStopLoopWhenUnconscious() const
+{
+    return StopLoopWhenUnconscious;
 }
 }   // namespace f4m_140df02e0
 
@@ -201,21 +220,19 @@ unsigned int FUN_140df02f0(UnkObject* self) {
 
 // @f4 0x140df0300
 namespace f4m_140df0300 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
-    uint16_t unk3C;
-    uint8_t unk3E;
+class DialogueItem
+{
+public:
+    bool QSubtitleShown() const;
+
+    char pad00[0x3e];
+    bool bSubtitle;   // 0x3E
 };
 
-unsigned int FUN_140df0300(UnkObject* self) {
-    return self->unk3E;
+// src: PC_PDB_2019 0x140df0300
+bool DialogueItem::QSubtitleShown() const
+{
+    return bSubtitle;
 }
 }   // namespace f4m_140df0300
 
@@ -341,15 +358,20 @@ const void* BGSProcedureRangeExecState::FUN_140df0380() const
 
 // @f4 0x140df0390
 namespace f4m_140df0390 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+class ExtraCanTalkToPlayer
+{
+public:
+    virtual ~ExtraCanTalkToPlayer();
+    bool QTalkToPlayer() const;
+
+    char pad08[0x10];
+    bool bTalk;   // 0x18
 };
 
-unsigned int FUN_140df0390(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140df0390
+bool ExtraCanTalkToPlayer::QTalkToPlayer() const
+{
+    return bTalk;
 }
 }   // namespace f4m_140df0390
 
@@ -470,30 +492,43 @@ float FUN_140df03d0(const void* self)
 
 // @f4 0x140df03e0
 namespace f4m_140df03e0 {
-struct UnknownRecord
+class hknpCharacterState
 {
-    int unk00;
-    int unk04;
+public:
+    enum hknpCharacterStateType : int;
 };
-int FUN_140df03e0(const UnknownRecord* record)
+
+class bhkCharacterStateChangeEvent
 {
-    return record->unk04;
+public:
+    hknpCharacterState::hknpCharacterStateType QTo() const;
+
+    char pad00[0x4];
+    hknpCharacterState::hknpCharacterStateType eToState;   // 0x4
+};
+
+// src: PC_PDB_2019 0x140df03e0
+hknpCharacterState::hknpCharacterStateType bhkCharacterStateChangeEvent::QTo() const
+{
+    return eToState;
 }
 }   // namespace f4m_140df03e0
 
 // @f4 0x140df03f0
 namespace f4m_140df03f0 {
-// src: reasoned name - the owner of the float this accessor returns.
-class FirstFieldHolder
+class CalcEquippedWeightFunctor
 {
 public:
-    uint64_t unk00;
-    float unk08;
+    float QTotal() const;
+
+    char pad00[0x8];
+    float fTotal;   // 0x8
 };
 
-float FUN_140df03f0(FirstFieldHolder* object)
+// src: PC_PDB_2019 0x140df03f0
+float CalcEquippedWeightFunctor::QTotal() const
 {
-    return object->unk08;
+    return fTotal;
 }
 }   // namespace f4m_140df03f0
 
@@ -510,18 +545,19 @@ float FUN_140df0400(UnkObject* self) {
 
 // @f4 0x140df0410
 namespace f4m_140df0410 {
-struct Self140df0410 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
-    void* f50; void* f58; void* f60; void* f68; void* f70;
-    void* f78; void* f80; void* f88; void* f90; void* f98;
-    float value;
+class AIProcess
+{
+public:
+    float QTrackedDamage() const;
+
+    char pad00[0xa0];
+    float fTrackedDamage;   // 0xA0
 };
 
-// src: reasoned — float getter at offset 0xa0
-float FUN_140df0410(Self140df0410* self)
+// src: PC_PDB_2019 0x140df0410
+float AIProcess::QTrackedDamage() const
 {
-    return self->value;
+    return fTrackedDamage;
 }
 }   // namespace f4m_140df0410
 
@@ -774,15 +810,20 @@ void* FUN_140df0530(UnkObject* self) {
 
 // @f4 0x140df0540
 namespace f4m_140df0540 {
-struct Self140df0540 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300;
-    float value;
+class bhkCharacterController
+{
+public:
+    virtual ~bhkCharacterController();
+    float QVelocityTime() const;
+
+    char pad08[0x300];
+    float fVelocityTime;   // 0x308
 };
 
-// src: reasoned - field accessor at offset 0x308
-float FUN_140df0540(Self140df0540* self)
+// src: PC_PDB_2019 0x140df0540
+float bhkCharacterController::QVelocityTime() const
 {
-    return self->value;
+    return fVelocityTime;
 }
 }   // namespace f4m_140df0540
 

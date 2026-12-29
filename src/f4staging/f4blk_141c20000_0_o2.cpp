@@ -138,9 +138,15 @@ Object* FUN_141c20190(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141c20470
 namespace f4m_141c20470 {
-class NiTransformInterpolator;
+class NiTransformInterpolator
+{
+public:
+    virtual ~NiTransformInterpolator();
+    virtual bool IsTransformValueSupported() const;   // slot 51 in the game
+};
 
-bool FUN_141c20470(const NiTransformInterpolator*)
+// src: PC_PDB_2019 0x141c20470
+bool NiTransformInterpolator::IsTransformValueSupported() const
 {
     return true;
 }
@@ -148,9 +154,15 @@ bool FUN_141c20470(const NiTransformInterpolator*)
 
 // @f4 0x141c20480
 namespace f4m_141c20480 {
-class NiTransformInterpolator;
+class NiTransformInterpolator
+{
+public:
+    virtual ~NiTransformInterpolator();
+    virtual unsigned short GetKeyChannelCount() const;   // slot 60 in the game
+};
 
-unsigned int FUN_141c20480(const NiTransformInterpolator*)
+// src: PC_PDB_2019 0x141c20480
+unsigned short NiTransformInterpolator::GetKeyChannelCount() const
 {
     return 3u;
 }
@@ -450,13 +462,20 @@ void NiTransformInterpolator::FUN_141c20b10(float start, float end)
 
 // @f4 0x141c20c00
 namespace f4m_141c20c00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c1ffb0();
+class NiObject;
 
-void FUN_141c20c00(void)
+class NiTransformInterpolator
 {
-    FUN_141c1ffb0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiTransformInterpolator {
+// src: PC_PDB_2019 0x141c20c00
+NiObject* Create()
+{
+    return NiTransformInterpolator::CreateObject();
+}
 }
 }   // namespace f4m_141c20c00
 

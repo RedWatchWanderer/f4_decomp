@@ -689,10 +689,23 @@ void FUN_1407b8be0(void** self) {
 
 // @f4 0x1407b8c60
 namespace f4m_1407b8c60 {
-// Always reports success.
-bool FUN_1407b8c60()
+class BGSTerrainChunk;
+
+namespace BSResource {
+struct ID;
+}
+
+namespace BGSBtrDB {
+struct DBTraits
+{
+    static bool IsReleasable(const BSResource::ID&, BGSTerrainChunk* const&);
+};
+
+// src: PC_PDB_2019 0x1407b8c60
+bool DBTraits::IsReleasable(const BSResource::ID&, BGSTerrainChunk* const&)
 {
     return true;
+}
 }
 }   // namespace f4m_1407b8c60
 

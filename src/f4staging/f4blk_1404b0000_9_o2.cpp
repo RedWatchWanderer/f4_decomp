@@ -884,14 +884,30 @@ void FUN_1404b9f20(void*, BSIMusicTrack* product)
 
 // @f4 0x1404b9f40
 namespace f4m_1404b9f40 {
-extern int DAT_1459d9b80;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1404b9f40()
+extern unsigned int DAT_1459d9b80;   // uiSingleClassKey
+
+class BGSMusicSingleTrack
+{
+public:
+    virtual ~BGSMusicSingleTrack();
+private:
+    virtual unsigned int GetType() const;   // slot 6 in the game
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404b9f40
+unsigned int BGSMusicSingleTrack::GetType() const
 {
     if (DAT_1459d9b80 == 0)
     {
-        FUN_141b10470(&DAT_1459d9b80, "BGSMusicSingleTrack", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9b80, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9b80;
 }

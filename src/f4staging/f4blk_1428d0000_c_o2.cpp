@@ -13,10 +13,11 @@
 namespace f4m_1428dc000 {
 extern const char DAT_14309ea38[];
 
-// The name of texture slot index (0 "Splatter", 1 "Flare").
-const char* FUN_1428dc000(uint32_t index)
+namespace BSBloodSplatterShaderTechniques {
+// src: PC_PDB_2019 0x1428dc000
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "Splatter";
     case 1:
@@ -24,16 +25,18 @@ const char* FUN_1428dc000(uint32_t index)
     }
     return DAT_14309ea38;
 }
+}
 }   // namespace f4m_1428dc000
 
 // @f4 0x1428dc030
 namespace f4m_1428dc030 {
 extern const char DAT_14309be70[];
 
-// The name of constant index (0 "WorldViewProj", 1 "LightLoc", 2 "Ctrl").
-const char* FUN_1428dc030(uint32_t index)
+namespace BSBloodSplatterShaderVertexConstants {
+// src: PC_PDB_2019 0x1428dc030
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "WorldViewProj";
     case 1:
@@ -43,14 +46,16 @@ const char* FUN_1428dc030(uint32_t index)
     }
     return DAT_14309be70;
 }
+}
 }   // namespace f4m_1428dc030
 
 // @f4 0x1428dc070
 namespace f4m_1428dc070 {
-// 4 for 0, 1 for 1 or 2, 0 otherwise.
-uint32_t FUN_1428dc070(uint32_t value)
+namespace BSBloodSplatterShaderVertexConstants {
+// src: PC_PDB_2019 0x1428dc070
+unsigned int GetSize(unsigned int auiIndex)
 {
-    switch (value) {
+    switch (auiIndex) {
     case 0:
         return 4;
     case 1:
@@ -60,16 +65,16 @@ uint32_t FUN_1428dc070(uint32_t value)
     }
     return 0;
 }
+}
 }   // namespace f4m_1428dc070
 
 // @f4 0x1428dc0a0
 namespace f4m_1428dc0a0 {
-// FUN_1428dc0a0: returns the name of a shader constant by its index; an index without a name gets the text asking
-// for the constant to be added.
-
-const char* FUN_1428dc0a0(uint32_t index)
+namespace BSBloodSplatterShaderPixelConstants {
+// src: PC_PDB_2019 0x1428dc0a0
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0:
         return "Alpha";
@@ -77,15 +82,17 @@ const char* FUN_1428dc0a0(uint32_t index)
         return "Add-your-constant-to-BSLightingShaderPixelConstants::GetString()";
     }
 }
+}
 }   // namespace f4m_1428dc0a0
 
 // @f4 0x1428dc0c0
 namespace f4m_1428dc0c0 {
-// FUN_1428dc0c0: returns 1 when a_value is zero, otherwise 0.
-
-int FUN_1428dc0c0(int a_value)
+namespace BSBloodSplatterShaderPixelConstants {
+// src: PC_PDB_2019 0x1428dc0c0
+unsigned int GetSize(unsigned int auiIndex, unsigned int)
 {
-    return a_value == 0;
+    return auiIndex == 0;
+}
 }
 }   // namespace f4m_1428dc0c0
 
@@ -93,10 +100,11 @@ int FUN_1428dc0c0(int a_value)
 namespace f4m_1428dc0d0 {
 extern const char DAT_14309ead0[];
 
-// The name of texture index (0 "BloodColor", 1 "BloodAlpha", 2 "FlareColor", 3 "FlareHDR").
-const char* FUN_1428dc0d0(uint32_t index)
+namespace BSBloodSplatterShaderSamplers {
+// src: PC_PDB_2019 0x1428dc0d0
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "BloodColor";
     case 1:
@@ -107,6 +115,7 @@ const char* FUN_1428dc0d0(uint32_t index)
         return "FlareHDR";
     }
     return DAT_14309ead0;
+}
 }
 }   // namespace f4m_1428dc0d0
 
@@ -148,19 +157,23 @@ Names_1428dc110* FUN_1428dc110(uint32_t index, Names_1428dc110* names)
 
 // @f4 0x1428dc170
 namespace f4m_1428dc170 {
-// Returns the value it was given unchanged.
-int FUN_1428dc170(int value)
+namespace BSBloodSplatterShaderMacros {
+// src: PC_PDB_2019 0x1428dc170
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
+}
 }
 }   // namespace f4m_1428dc170
 
 // @f4 0x1428dc180
 namespace f4m_1428dc180 {
-// Returns the handle it was given unchanged.
-int FUN_1428dc180(int handle)
+namespace BSBloodSplatterShaderMacros {
+// src: PC_PDB_2019 0x1428dc180
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    return handle;
+    return auiID;
+}
 }
 }   // namespace f4m_1428dc180
 

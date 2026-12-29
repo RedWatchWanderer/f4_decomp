@@ -399,18 +399,21 @@ void ConstructGridArray(GridArray* object)
 
 // @f4 0x1401d2750
 namespace f4m_1401d2750 {
-struct Object
+class GridArray
 {
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
+public:
+    virtual ~GridArray();
+    void Init();
+
+    int iCenterX;   // 0x8
+    int iCenterY;   // 0xC
 };
 
-
-void FUN_1401d2750(Object* apThis)
+// src: PC_PDB_2019 0x1401d2750
+void GridArray::Init()
 {
-	apThis->uc = 0xffffd8f0;
-	apThis->u8 = 0xffffd8f0;
+    iCenterY = 0xffffd8f0;
+    iCenterX = 0xffffd8f0;
 }
 }   // namespace f4m_1401d2750
 

@@ -5,77 +5,165 @@
 
 // @f4 0x140729020
 namespace f4m_140729020 {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
+struct PACK_SCHED_DATA
+{
+    char pad00[0x4];
+    char cMin;   // 0x4
 };
 
-unsigned int FUN_140729020(UnkObject* self) {
-    return self->unk04;
+class PackageSchedule
+{
+public:
+    char QStartMins();
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140729020
+char PackageSchedule::QStartMins()
+{
+    return PSData.cMin;
 }
 }   // namespace f4m_140729020
 
 // @f4 0x140729030
 namespace f4m_140729030 {
-// Stores a 32-bit value at offset 8 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729030(int* object, int value)
+struct PACK_SCHED_DATA
 {
-    object[2] = value;
+    char pad00[0x8];
+    int iDuration;   // 0x8
+};
+
+class PackageSchedule
+{
+public:
+    void SetDuration(int aiDur);
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140729030
+void PackageSchedule::SetDuration(int aiDur)
+{
+    PSData.iDuration = aiDur;
 }
 }   // namespace f4m_140729030
 
 // @f4 0x140729040
 namespace f4m_140729040 {
-// Stores a byte at offset 2 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729040(unsigned char* object, unsigned char value)
+struct PACK_SCHED_DATA
 {
-    object[2] = value;
+    char pad00[0x2];
+    char cDate;   // 0x2
+};
+
+class PackageSchedule
+{
+public:
+    void SetStartDate(char acDate);
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140729040
+void PackageSchedule::SetStartDate(char acDate)
+{
+    PSData.cDate = acDate;
 }
 }   // namespace f4m_140729040
 
 // @f4 0x140729050
 namespace f4m_140729050 {
-// Stores a byte at offset 1 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729050(unsigned char* object, unsigned char value)
+enum PSDAYOFWEEK : int;
+
+struct PACK_SCHED_DATA
 {
-    object[1] = value;
+    char pad00[0x1];
+    char eDayOfWeek;   // 0x1
+};
+
+class PackageSchedule
+{
+public:
+    void SetStartDayOfWeek(PSDAYOFWEEK aeWeekday);
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140729050
+void PackageSchedule::SetStartDayOfWeek(PSDAYOFWEEK aeWeekday)
+{
+    PSData.eDayOfWeek = aeWeekday;
 }
 }   // namespace f4m_140729050
 
 // @f4 0x140729060
 namespace f4m_140729060 {
-// Stores a byte at offset 3 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729060(unsigned char* object, unsigned char value)
+struct PACK_SCHED_DATA
 {
-    object[3] = value;
+    char pad00[0x3];
+    char cHour;   // 0x3
+};
+
+class PackageSchedule
+{
+public:
+    void SetStartHour(char acHour);
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140729060
+void PackageSchedule::SetStartHour(char acHour)
+{
+    PSData.cHour = acHour;
 }
 }   // namespace f4m_140729060
 
 // @f4 0x140729070
 namespace f4m_140729070 {
-// Stores a byte at offset 4 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729070(unsigned char* object, unsigned char value)
+struct PACK_SCHED_DATA
 {
-    object[4] = value;
+    char pad00[0x4];
+    char cMin;   // 0x4
+};
+
+class PackageSchedule
+{
+public:
+    void SetStartMins(char acMin);
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140729070
+void PackageSchedule::SetStartMins(char acMin)
+{
+    PSData.cMin = acMin;
 }
 }   // namespace f4m_140729070
 
 // @f4 0x140729080
 namespace f4m_140729080 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140729080 {
-    bool flag;
+enum PSMONTH : int;
+
+struct PACK_SCHED_DATA
+{
+    char eMonth;   // 0x0
 };
 
-// Stores the incoming flag into the object's leading byte.
-void FUN_140729080(Owner_140729080* self, bool value)
+class PackageSchedule
 {
-    self->flag = value;
+public:
+    void SetStartMonth(PSMONTH aeMonth);
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140729080
+void PackageSchedule::SetStartMonth(PSMONTH aeMonth)
+{
+    PSData.eMonth = aeMonth;
 }
 }   // namespace f4m_140729080
 
@@ -615,18 +703,19 @@ int32_t FUN_1407295b0_Value::FUN_1407295b0() const
 
 // @f4 0x1407295d0
 namespace f4m_1407295d0 {
-// The object whose value this accessor returns.
-struct Holder_1407295d0
+class PackageTarget
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint32_t value; // 10
+public:
+    int GetTargValue() const;
+
+    char pad00[0x10];
+    int iValue;   // 0x10
 };
 
-// Returns the object's value.
-uint32_t FUN_1407295d0(Holder_1407295d0* self)
+// src: PC_PDB_2019 0x1407295d0
+int PackageTarget::GetTargValue() const
 {
-    return self->value;
+    return iValue;
 }
 }   // namespace f4m_1407295d0
 
@@ -869,16 +958,19 @@ void TaggedValue_140729770::FUN_140729770(int a_value)
 
 // @f4 0x140729780
 namespace f4m_140729780 {
-// Stand-in for the object whose int field at 0x10 is written.
-struct UnkObject_140729780 {
-    uint64_t unk00;
-    uint64_t unk08;
-    int unk10;
+class PackageTarget
+{
+public:
+    void SetTargValue(int aiValue);
+
+    char pad00[0x10];
+    int iValue;   // 0x10
 };
 
-void FUN_140729780(UnkObject_140729780* self, int value)
+// src: PC_PDB_2019 0x140729780
+void PackageTarget::SetTargValue(int aiValue)
 {
-    self->unk10 = value;
+    iValue = aiValue;
 }
 }   // namespace f4m_140729780
 

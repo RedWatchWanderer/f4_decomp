@@ -605,14 +605,14 @@ float FUN_141b12ec0() {
 
 // @f4 0x141b12f10
 namespace f4m_141b12f10 {
-// src: reasoned name — indexed float table lookup, target index masked to 9 bits.
-extern "C" {
-    extern float DAT_145b5aea0[];
-}
+extern float DAT_145b5aea0[];   // Float0To1DistA
 
-float FUN_141b12f10(int index)
+namespace BSRandom {
+// src: PC_PDB_2019 0x141b12f10
+float Float0To1Seed(unsigned int aSeed)
 {
-    return DAT_145b5aea0[index & 0x1ff];
+    return DAT_145b5aea0[aSeed & 0x1ff];
+}
 }
 }   // namespace f4m_141b12f10
 

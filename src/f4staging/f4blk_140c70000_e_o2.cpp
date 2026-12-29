@@ -7,9 +7,15 @@
 
 // @f4 0x140c7e000
 namespace f4m_140c7e000 {
-class WeaponEnchantmentController;
+class WeaponEnchantmentController
+{
+public:
+    virtual ~WeaponEnchantmentController();
+    virtual bool GetUseParticleAttachExtent() const;   // slot 17 in the game
+};
 
-bool FUN_140c7e000(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e000
+bool WeaponEnchantmentController::GetUseParticleAttachExtent() const
 {
     return true;
 }
@@ -17,9 +23,15 @@ bool FUN_140c7e000(const WeaponEnchantmentController*)
 
 // @f4 0x140c7e010
 namespace f4m_140c7e010 {
-class WeaponEnchantmentController;
+class WeaponEnchantmentController
+{
+public:
+    virtual ~WeaponEnchantmentController();
+    virtual bool GetDoParticles() const;   // slot 18 in the game
+};
 
-bool FUN_140c7e010(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e010
+bool WeaponEnchantmentController::GetDoParticles() const
 {
     return true;
 }
@@ -27,9 +39,15 @@ bool FUN_140c7e010(const WeaponEnchantmentController*)
 
 // @f4 0x140c7e020
 namespace f4m_140c7e020 {
-class WeaponEnchantmentController;
+class WeaponEnchantmentController
+{
+public:
+    virtual ~WeaponEnchantmentController();
+    virtual bool GetParticlesUseLocalSpace() const;   // slot 19 in the game
+};
 
-bool FUN_140c7e020(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e020
+bool WeaponEnchantmentController::GetParticlesUseLocalSpace() const
 {
     return true;
 }
@@ -37,9 +55,15 @@ bool FUN_140c7e020(const WeaponEnchantmentController*)
 
 // @f4 0x140c7e030
 namespace f4m_140c7e030 {
-class WeaponEnchantmentController;
+class WeaponEnchantmentController
+{
+public:
+    virtual ~WeaponEnchantmentController();
+    virtual bool GetUseRootWorldRotate() const;   // slot 20 in the game
+};
 
-bool FUN_140c7e030(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e030
+bool WeaponEnchantmentController::GetUseRootWorldRotate() const
 {
     return true;
 }
@@ -47,9 +71,15 @@ bool FUN_140c7e030(const WeaponEnchantmentController*)
 
 // @f4 0x140c7e040
 namespace f4m_140c7e040 {
-class WeaponEnchantmentController;
+class WeaponEnchantmentController
+{
+public:
+    virtual ~WeaponEnchantmentController();
+    virtual bool GetIsRootActor() const;   // slot 21 in the game
+};
 
-bool FUN_140c7e040(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e040
+bool WeaponEnchantmentController::GetIsRootActor() const
 {
     return false;
 }
@@ -57,9 +87,15 @@ bool FUN_140c7e040(const WeaponEnchantmentController*)
 
 // @f4 0x140c7e050
 namespace f4m_140c7e050 {
-class WeaponEnchantmentController;
+class WeaponEnchantmentController
+{
+public:
+    virtual ~WeaponEnchantmentController();
+    virtual bool GetShaderUseParentCell() const;   // slot 25 in the game
+};
 
-bool FUN_140c7e050(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e050
+bool WeaponEnchantmentController::GetShaderUseParentCell() const
 {
     return false;
 }
@@ -67,9 +103,15 @@ bool FUN_140c7e050(const WeaponEnchantmentController*)
 
 // @f4 0x140c7e060
 namespace f4m_140c7e060 {
-class WeaponEnchantmentController;
+class WeaponEnchantmentController
+{
+public:
+    virtual ~WeaponEnchantmentController();
+    virtual bool GetAllowTargetRoot() const;   // slot 28 in the game
+};
 
-bool FUN_140c7e060(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e060
+bool WeaponEnchantmentController::GetAllowTargetRoot() const
 {
     return false;
 }
@@ -238,30 +280,57 @@ void* FUN_140c7e240()
 
 // @f4 0x140c7e250
 namespace f4m_140c7e250 {
-void FUN_1406555b0();
+class BGSArtObject;
 
-void FUN_140c7e250(void)
+class Sky
 {
-    FUN_1406555b0();
-    return;
+public:
+    static BGSArtObject* GetCurrentEffectArt();
+};
+
+class SkyEffectController
+{
+public:
+    virtual ~SkyEffectController();
+    virtual BGSArtObject* GetHitEffectArt() const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x140c7e250
+BGSArtObject* SkyEffectController::GetHitEffectArt() const
+{
+    return Sky::GetCurrentEffectArt();
 }
 }   // namespace f4m_140c7e250
 
 // @f4 0x140c7e260
 namespace f4m_140c7e260 {
-class SkyEffectController;
+class TESEffectShader;
 
-int FUN_140c7e260(const SkyEffectController*)
+class SkyEffectController
 {
-    return 0;
+public:
+    virtual ~SkyEffectController();
+    virtual TESEffectShader* GetHitEffectShader() const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x140c7e260
+TESEffectShader* SkyEffectController::GetHitEffectShader() const
+{
+    return NULL;
 }
 }   // namespace f4m_140c7e260
 
 // @f4 0x140c7e270
 namespace f4m_140c7e270 {
-class SkyEffectController;
+class SkyEffectController
+{
+public:
+    virtual ~SkyEffectController();
+    virtual bool GetManagerHandlesSaveLoad() const;   // slot 14 in the game
+};
 
-bool FUN_140c7e270(const SkyEffectController*)
+// src: PC_PDB_2019 0x140c7e270
+bool SkyEffectController::GetManagerHandlesSaveLoad() const
 {
     return false;
 }
@@ -269,9 +338,15 @@ bool FUN_140c7e270(const SkyEffectController*)
 
 // @f4 0x140c7e280
 namespace f4m_140c7e280 {
-class SkyEffectController;
+class SkyEffectController
+{
+public:
+    virtual ~SkyEffectController();
+    virtual bool EffectAttachesToCamera() const;   // slot 26 in the game
+};
 
-bool FUN_140c7e280(const SkyEffectController*)
+// src: PC_PDB_2019 0x140c7e280
+bool SkyEffectController::EffectAttachesToCamera() const
 {
     return true;
 }
@@ -279,22 +354,47 @@ bool FUN_140c7e280(const SkyEffectController*)
 
 // @f4 0x140c7e290
 namespace f4m_140c7e290 {
-void FUN_1406555e0();
-
-void FUN_140c7e290(void)
+class Sky
 {
-    FUN_1406555e0();
-    return;
+public:
+    static bool ReferenceEffectRotatesWithCamera();
+};
+
+class SkyEffectController
+{
+public:
+    virtual ~SkyEffectController();
+    virtual bool EffectRotatesWithCamera() const;   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x140c7e290
+bool SkyEffectController::EffectRotatesWithCamera() const
+{
+    return Sky::ReferenceEffectRotatesWithCamera();
 }
 }   // namespace f4m_140c7e290
 
 // @f4 0x140c7e2a0
 namespace f4m_140c7e2a0 {
-extern void FUN_140655540(void* value);
+class ReferenceEffect;
 
-void FUN_140c7e2a0(void*, void* value)
+class Sky
 {
-    FUN_140655540(value);
+public:
+    static void RemoveReferenceEffect(ReferenceEffect* apEffect);
+};
+
+class SkyEffectController
+{
+public:
+    virtual ~SkyEffectController();
+    virtual void RemoveHitEffect(ReferenceEffect* apHitEffect);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x140c7e2a0
+void SkyEffectController::RemoveHitEffect(ReferenceEffect* apHitEffect)
+{
+    Sky::RemoveReferenceEffect(apHitEffect);
 }
 }   // namespace f4m_140c7e2a0
 

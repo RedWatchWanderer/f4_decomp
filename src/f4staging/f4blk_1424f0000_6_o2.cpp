@@ -645,8 +645,15 @@ void* FUN_1424f66f0()
 
 // @f4 0x1424f6750
 namespace f4m_1424f6750 {
-// MovementTweenerArbiter virtual slot 3: reports a fixed arbiter kind.
-unsigned char FUN_1424f6750()
+class MovementTweenerArbiter
+{
+public:
+    virtual ~MovementTweenerArbiter();
+    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1424f6750
+unsigned char MovementTweenerArbiter::GetArbiterSaveType() const
 {
     return 4;
 }
@@ -654,7 +661,14 @@ unsigned char FUN_1424f6750()
 
 // @f4 0x1424f6760
 namespace f4m_1424f6760 {
-uint8_t FUN_1424f6760()
+class MovementTweenerArbiter
+{
+public:
+    static unsigned char QClassArbiterSaveType();
+};
+
+// src: PC_PDB_2019 0x1424f6760
+unsigned char MovementTweenerArbiter::QClassArbiterSaveType()
 {
     return 4;
 }
@@ -806,9 +820,17 @@ void FUN_1424f68a0(MovementTweenerArbiter* object, char* record)
 
 // @f4 0x1424f68c0
 namespace f4m_1424f68c0 {
-class MovementTweenerArbiter;
+struct MovementUpdateDataLargeDelta;
 
-void FUN_1424f68c0(MovementTweenerArbiter*)
+class MovementTweenerArbiter
+{
+public:
+    virtual ~MovementTweenerArbiter();
+    virtual void UpdateLargeDelta(MovementUpdateDataLargeDelta&);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1424f68c0
+void MovementTweenerArbiter::UpdateLargeDelta(MovementUpdateDataLargeDelta&)
 {
 }
 }   // namespace f4m_1424f68c0

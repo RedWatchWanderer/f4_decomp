@@ -341,28 +341,65 @@ uint32_t GetTextures(BSLightingShaderMaterialDismemberment* material, NiSourceTe
 
 // @f4 0x142829190
 namespace f4m_142829190 {
-int FUN_142829190(void* self) { return 20; }
+class BSLightingShaderMaterialDismemberment
+{
+public:
+    virtual ~BSLightingShaderMaterialDismemberment();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142829190
+unsigned int BSLightingShaderMaterialDismemberment::GetFeature() const
+{
+    return 20;
+}
 }   // namespace f4m_142829190
 
 // @f4 0x1428291a0
 namespace f4m_1428291a0 {
-void FUN_1428267d0();
+class NiStream;
 
-void FUN_1428291a0(void)
+class BSLightingShaderMaterialBase
 {
-    FUN_1428267d0();
-    return;
+public:
+    virtual ~BSLightingShaderMaterialBase();
+    virtual void SaveBinary(NiStream& kStream);   // slot 12 in the game
+};
+
+class BSLightingShaderMaterialDismemberment : public BSLightingShaderMaterialBase
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1428291a0
+void BSLightingShaderMaterialDismemberment::SaveBinary(NiStream& kStream)
+{
+    BSLightingShaderMaterialBase::SaveBinary(kStream);
 }
 }   // namespace f4m_1428291a0
 
 // @f4 0x1428291b0
 namespace f4m_1428291b0 {
-void FUN_142826a20();
+class NiStream;
 
-void FUN_1428291b0(void)
+class BSLightingShaderMaterialBase
 {
-    FUN_142826a20();
-    return;
+public:
+    virtual ~BSLightingShaderMaterialBase();
+    virtual void LoadBinary(NiStream& kStream);   // slot 13 in the game
+};
+
+class BSLightingShaderMaterialDismemberment : public BSLightingShaderMaterialBase
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1428291b0
+void BSLightingShaderMaterialDismemberment::LoadBinary(NiStream& kStream)
+{
+    BSLightingShaderMaterialBase::LoadBinary(kStream);
 }
 }   // namespace f4m_1428291b0
 
@@ -1428,7 +1465,18 @@ uint32_t GetTextures(BSLightingShaderMaterialFace* material, NiSourceTexture** t
 
 // @f4 0x1428295b0
 namespace f4m_1428295b0 {
-int FUN_1428295b0(void* self) { return 4; }
+class BSLightingShaderMaterialFace
+{
+public:
+    virtual ~BSLightingShaderMaterialFace();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1428295b0
+unsigned int BSLightingShaderMaterialFace::GetFeature() const
+{
+    return 4;
+}
 }   // namespace f4m_1428295b0
 
 // @f4 0x1428295c0
@@ -1733,50 +1781,91 @@ uint32_t FUN_142829930(Object_142829930* object)
 
 // @f4 0x142829970
 namespace f4m_142829970 {
-int FUN_142829970(void* self) { return 5; }
+class BSLightingShaderMaterialSkinTint
+{
+public:
+    virtual ~BSLightingShaderMaterialSkinTint();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142829970
+unsigned int BSLightingShaderMaterialSkinTint::GetFeature() const
+{
+    return 5;
+}
 }   // namespace f4m_142829970
 
 // @f4 0x142829980
 namespace f4m_142829980 {
-struct NiStream;
-struct ColorChannels { float red, green, blue; };
+class NiStream;
 
-struct SkinTintMaterial {
-    char base[0xC0];
-    ColorChannels tint;
+class BSLightingShaderMaterialBase
+{
+public:
+    virtual ~BSLightingShaderMaterialBase();
+    virtual void SaveBinary(NiStream& kStream);   // slot 12 in the game
+
+    char pad08[0xb8];
 };
 
-void FUN_1428267d0(SkinTintMaterial* material, NiStream* stream);
-void FUN_141ba9c70(const ColorChannels* tint, NiStream* stream);
+class NiColorA
+{
+public:
+    void SaveBinary(NiStream& stream);
 
-void FUN_142829980(SkinTintMaterial* material, NiStream* stream) {
-    FUN_1428267d0(material, stream);
-    FUN_141ba9c70(&material->tint, stream);
+    char pad00[0x10];
+};
+
+class BSLightingShaderMaterialSkinTint : public BSLightingShaderMaterialBase
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 12 in the game
+
+    NiColorA kTintColor;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x142829980
+void BSLightingShaderMaterialSkinTint::SaveBinary(NiStream& kStream)
+{
+    BSLightingShaderMaterialBase::SaveBinary(kStream);
+    kTintColor.SaveBinary(kStream);
 }
 }   // namespace f4m_142829980
 
 // @f4 0x1428299c0
 namespace f4m_1428299c0 {
-struct NiStream;
+class NiStream;
 
-struct SkinTintColor {
-    float red;
-    float green;
-    float blue;
-};
-
-struct SkinTintMaterial {
-    char base[0xc0];
-    SkinTintColor tint;
-};
-
-extern void FUN_142826a20(SkinTintMaterial*, NiStream*);
-extern void FUN_141ba9bc0(SkinTintColor*, NiStream*);
-
-void FUN_1428299c0(SkinTintMaterial* material, NiStream* stream)
+class BSLightingShaderMaterialBase
 {
-    FUN_142826a20(material, stream);
-    FUN_141ba9bc0(&material->tint, stream);
+public:
+    virtual ~BSLightingShaderMaterialBase();
+    virtual void LoadBinary(NiStream& kStream);   // slot 13 in the game
+
+    char pad08[0xb8];
+};
+
+class NiColorA
+{
+public:
+    void LoadBinary(NiStream& stream);
+
+    char pad00[0x10];
+};
+
+class BSLightingShaderMaterialSkinTint : public BSLightingShaderMaterialBase
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 13 in the game
+
+    NiColorA kTintColor;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x1428299c0
+void BSLightingShaderMaterialSkinTint::LoadBinary(NiStream& kStream)
+{
+    BSLightingShaderMaterialBase::LoadBinary(kStream);
+    kTintColor.LoadBinary(kStream);
 }
 }   // namespace f4m_1428299c0
 
@@ -1931,7 +2020,18 @@ uint32_t BSLightingShaderMaterialHairTint::FUN_142829b30(uint32_t flags)
 
 // @f4 0x142829b70
 namespace f4m_142829b70 {
-int FUN_142829b70(void* self) { return 6; }
+class BSLightingShaderMaterialHairTint
+{
+public:
+    virtual ~BSLightingShaderMaterialHairTint();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142829b70
+unsigned int BSLightingShaderMaterialHairTint::GetFeature() const
+{
+    return 6;
+}
 }   // namespace f4m_142829b70
 
 // @f4 0x142829b80

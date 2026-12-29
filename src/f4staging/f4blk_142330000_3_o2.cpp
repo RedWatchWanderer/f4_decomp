@@ -14,24 +14,44 @@ Obj* FUN_142333010(Obj* self) { return (Obj*)((char*)self + 0x2a0); }
 
 // @f4 0x142333020
 namespace f4m_142333020 {
-struct Object_142333020
+namespace Scaleform {
+namespace Render {
+class RenderQueueItem
 {
-    uint64_t value; // 0x00
+public:
+    class Interface;
+
+    RenderQueueItem::Interface* GetInterface() const;
+
+    RenderQueueItem::Interface* pImpl;   // 0x0
 };
 
-// Returns the 64-bit field at offset 0x0.
-uint64_t FUN_142333020(const Object_142333020* object)
+// src: PC_PDB_2019 0x142333020
+RenderQueueItem::Interface* RenderQueueItem::GetInterface() const
 {
-    return object->value;
+    return pImpl;
+}
+}
 }
 }   // namespace f4m_142333020
 
 // @f4 0x142333030
 namespace f4m_142333030 {
-// Always false (a trivial override).
-bool FUN_142333030()
+namespace Scaleform {
+namespace Render {
+class RenderEvent
+{
+public:
+    virtual ~RenderEvent();
+    virtual bool GetListenerStatus() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142333030
+bool RenderEvent::GetListenerStatus() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142333030
 

@@ -247,16 +247,27 @@ uint8_t FUN_1406c9320(const void*, uint32_t index)
 
 // @f4 0x1406c9340
 namespace f4m_1406c9340 {
-struct Flags
+class PlayerCharacter
 {
-	char pad00[0xdfd];
-	unsigned char ucLow : 4;
-	unsigned char ucField : 1;
+public:
+    virtual ~PlayerCharacter();
+    bool GetPlayerGreetFlag();
+
+    char pad08[0xdf5];
+    bool bForceQuestTargetRepath : 1;   // 0xDFD
+    bool bSpeaking : 1;
+    bool bIsSleeping : 1;
+    bool bActorinSneakRange : 1;
+    bool bGreetingPlayer : 1;
+    bool bBeenAttacked : 1;
+    bool bAllowEGMCacheClear : 1;
+    bool bAiControlledToPos : 1;
 };
 
-bool FUN_1406c9340(const Flags* apThis)
+// src: PC_PDB_2019 0x1406c9340
+bool PlayerCharacter::GetPlayerGreetFlag()
 {
-	return apThis->ucField;
+    return bGreetingPlayer;
 }
 }   // namespace f4m_1406c9340
 

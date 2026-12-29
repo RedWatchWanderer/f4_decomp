@@ -657,30 +657,33 @@ void FUN_140e47b10(Obj* self, unsigned char v) { if (self->m_value) self->m_valu
 
 // @f4 0x140e47b30
 namespace f4m_140e47b30 {
-// Object probed by the two flags.  src: reasoned name
-struct FlagObject {
-    char pad000[0x58e];
-    uint8_t firstFlag;      // +0x58e
-    uint8_t secondFlag;     // +0x58f
-};
-
-// Holder of the object pointer.  src: reasoned name
-struct FlagHolder {
-    char pad000[0x10];
-    FlagObject* object;     // +0x10
-};
-
-// Reports the two flags of the held object.  src: reasoned name
-void FUN_140e47b30(FlagHolder* self, bool* first, bool* second)
+struct HighProcessData
 {
-    FlagObject* object = self->object;
-    *first = object && object->firstFlag;
+    char pad00[0x58e];
+    bool bLastGraphAllowRotation;   // 0x58E
+    bool bLastGraphDriven;   // 0x58F
+};
 
-    FlagObject* object2 = self->object;
-    if (object2 && object2->secondFlag)
-        *second = true;
+class AIProcess
+{
+public:
+    void GetLastGraphMotionVariables(bool& arbIsAllowingRotation, bool& arbIsGraphDriven) const;
+
+    char pad00[0x10];
+    HighProcessData* pHigh;   // 0x10
+};
+
+// src: PC_PDB_2019 0x140e47b30
+void AIProcess::GetLastGraphMotionVariables(bool& arbIsAllowingRotation, bool& arbIsGraphDriven) const
+{
+    HighProcessData* object = pHigh;
+    arbIsAllowingRotation = object && object->bLastGraphAllowRotation;
+
+    HighProcessData* object2 = pHigh;
+    if (object2 && object2->bLastGraphDriven)
+        arbIsGraphDriven = true;
     else
-        *second = false;
+        arbIsGraphDriven = false;
 }
 }   // namespace f4m_140e47b30
 

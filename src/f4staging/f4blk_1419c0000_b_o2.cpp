@@ -922,10 +922,20 @@ void FUN_1419cbb90(hkArrayBase* self)
 
 // @f4 0x1419cbc20
 namespace f4m_1419cbc20 {
-// src: PC_PDB_2019 0x1419cbc20  virtual hkClass const* hkObjectCopier::lookupClass(hkClass const& klass)
-void* FUN_1419cbc20(unsigned __int64 size, void* p)
+class hkClass;
+
+class hkObjectCopier
 {
-    return p;
+public:
+    virtual ~hkObjectCopier();
+private:
+    virtual const hkClass* lookupClass(const hkClass& klass);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1419cbc20
+const hkClass* hkObjectCopier::lookupClass(const hkClass& klass)
+{
+    return &klass;
 }
 }   // namespace f4m_1419cbc20
 

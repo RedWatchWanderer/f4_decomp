@@ -7,18 +7,26 @@
 
 // @f4 0x140a8e020
 namespace f4m_140a8e020 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a8e020 {
-    char unk0[0xa0];
-    void* part;  // a0
+class BSFixedStringCS
+{
+public:
+    unsigned int QLength() const;
+
+    char pad00[0x8];
 };
 
-int FUN_141b42a90(void* part);  // a count of the part
-
-// src: reasoned name. Whether the part at +0xa0 reports anything.
-bool FUN_140a8e020(Record_140a8e020* record)
+struct QuickContainerStateData
 {
-    return FUN_141b42a90(&record->part) != 0;
+    bool HasPerkButton() const;
+
+    char pad00[0xa0];
+    BSFixedStringCS PerkButtonText;   // 0xA0
+};
+
+// src: PC_PDB_2019 0x140a8e020
+bool QuickContainerStateData::HasPerkButton() const
+{
+    return PerkButtonText.QLength() != 0;
 }
 }   // namespace f4m_140a8e020
 

@@ -5,12 +5,20 @@
 
 // @f4 0x141b5b380
 namespace f4m_141b5b380 {
-void* FUN_141b5b130(void* object, void* key);
+class Archive;
+enum ARCHIVE_TYPE : int;
 
-// src: reasoned; true when FUN_141b5b130 finds something. Name unknown.
-bool FUN_141b5b380(void* object, void* key)
+class ArchiveManager
 {
-    return FUN_141b5b130(object, key) != 0;
+public:
+    static Archive* GetArchiveForFile(const char* apFileName, ARCHIVE_TYPE aeArchiveType);
+    static bool FindFile(const char* apFileName, ARCHIVE_TYPE aeArchiveType);
+};
+
+// src: PC_PDB_2019 0x141b5b380
+bool ArchiveManager::FindFile(const char* apFileName, ARCHIVE_TYPE aeArchiveType)
+{
+    return GetArchiveForFile(apFileName, aeArchiveType) != NULL;
 }
 }   // namespace f4m_141b5b380
 

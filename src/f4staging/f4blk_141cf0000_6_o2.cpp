@@ -8,9 +8,15 @@
 
 // @f4 0x141cf6000
 namespace f4m_141cf6000 {
-class BSProceduralLightningController;
+class BSProceduralLightningController
+{
+public:
+    virtual ~BSProceduralLightningController();
+    virtual void GuaranteeTimeRange(float, float);   // slot 61 in the game
+};
 
-void FUN_141cf6000(BSProceduralLightningController*)
+// src: PC_PDB_2019 0x141cf6000
+void BSProceduralLightningController::GuaranteeTimeRange(float, float)
 {
 }
 }   // namespace f4m_141cf6000
@@ -220,12 +226,33 @@ void FUN_141cf6010(__int64 a0, __int64 a1)
 
 // @f4 0x141cf6180
 namespace f4m_141cf6180 {
-void FUN_141b94e70();
+class NiStream;
 
-void FUN_141cf6180(void)
+class NiObject
 {
-    FUN_141b94e70();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void PostLinkObject(NiStream&);   // slot 33 in the game
+};
+
+class NiTimeController : public NiObject
+{
+};
+
+class NiInterpController : public NiTimeController
+{
+};
+
+class BSProceduralLightningController : public NiInterpController
+{
+public:
+    virtual void PostLinkObject(NiStream& arStream);   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x141cf6180
+void BSProceduralLightningController::PostLinkObject(NiStream& arStream)
+{
+    NiObject::PostLinkObject(arStream);
 }
 }   // namespace f4m_141cf6180
 
@@ -684,13 +711,20 @@ void BSProceduralLightningController::SetTasklet(BSTasklet* apTasklet)
 
 // @f4 0x141cf6660
 namespace f4m_141cf6660 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cf5670();
+class NiObject;
 
-void FUN_141cf6660(void)
+class BSProceduralLightningController
 {
-    FUN_141cf5670();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSProceduralLightningController {
+// src: PC_PDB_2019 0x141cf6660
+NiObject* Create()
+{
+    return BSProceduralLightningController::CreateObject();
+}
 }
 }   // namespace f4m_141cf6660
 

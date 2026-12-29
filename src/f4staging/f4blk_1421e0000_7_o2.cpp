@@ -143,25 +143,40 @@ bool DisplayObjectBase::Is3D(bool inherit) const
 
 // @f4 0x1421e7240
 namespace f4m_1421e7240 {
-struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+class ASMovieRootBase;
 
-struct Object
+class DisplayObjectBase
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+public:
+    virtual ~DisplayObjectBase();
+
+    char pad08[0x18];
+    ASMovieRootBase* pASRoot;   // 0x20
 };
 
-struct Object2
+class ASMovieRootBase
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+    virtual ~ASMovieRootBase();
+
+    char pad08[0x18];
+    unsigned char AVMVersion;   // 0x20
 };
 
-
-bool FUN_1421e7240(Object* apArg1)
+class DisplayObject : public DisplayObjectBase
 {
-    return (apArg1->m20->m20 == 1);
+public:
+    bool IsAVM1() const;
+};
+
+// src: PC_PDB_2019 0x1421e7240
+bool DisplayObject::IsAVM1() const
+{
+    return (pASRoot->AVMVersion == 1);
+}
+}
 }
 }   // namespace f4m_1421e7240
 

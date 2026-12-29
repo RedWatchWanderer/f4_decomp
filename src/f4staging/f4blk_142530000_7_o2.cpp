@@ -54,11 +54,21 @@ void MovementCorrection::SetupCorrectionUpdateToFaceTarget(const IdleResultMovem
 
 // @f4 0x142537130
 namespace f4m_142537130 {
-struct Obj {
-    int m_value;
+class MovementCorrection
+{
+public:
+    enum CORRECTION_TYPE { CORRECTION_TYPE_NONE, CORRECTION_TYPE_TARGET_POS_VEL_AND_IDLE, CORRECTION_TYPE_FIXED_DELTA, CORRECTION_TYPE_UPDATE_TO_FACE_TARGET };
+
+    void ClearCorrection();
+
+    MovementCorrection::CORRECTION_TYPE eCorrectionType;   // 0x0
 };
 
-void FUN_142537130(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x142537130
+void MovementCorrection::ClearCorrection()
+{
+    eCorrectionType = MovementCorrection::CORRECTION_TYPE_NONE;
+}
 }   // namespace f4m_142537130
 
 // @f4 0x142537140

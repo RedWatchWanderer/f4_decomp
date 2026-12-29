@@ -24,40 +24,66 @@ void bhkICharOrientationController::FUN_141d9fa00()
 
 // @f4 0x141d9fa20
 namespace f4m_141d9fa20 {
-class bhkICharOrientationController;
+class bhkICharOrientationController
+{
+public:
+    virtual ~bhkICharOrientationController();
+private:
+    virtual void UpdateSupportedImpl(bool&);   // slot 11 in the game
+};
 
-// src: RTTI (slot 11 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d9fa20(bhkICharOrientationController* object)
+// src: PC_PDB_2019 0x141d9fa20
+void bhkICharOrientationController::UpdateSupportedImpl(bool&)
 {
 }
 }   // namespace f4m_141d9fa20
 
 // @f4 0x141d9fa30
 namespace f4m_141d9fa30 {
-class bhkICharOrientationController;
+class bhkWorld;
 
-// src: RTTI (slot 12 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d9fa30(bhkICharOrientationController* object)
+class bhkICharOrientationController
+{
+public:
+    virtual ~bhkICharOrientationController();
+private:
+    virtual void SetWorldImpl(bhkWorld*);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141d9fa30
+void bhkICharOrientationController::SetWorldImpl(bhkWorld*)
 {
 }
 }   // namespace f4m_141d9fa30
 
 // @f4 0x141d9fa40
 namespace f4m_141d9fa40 {
-class bhkICharOrientationController;
+class bhkICharOrientationController
+{
+public:
+    virtual ~bhkICharOrientationController();
+private:
+    virtual void UpdateNoSimImpl();   // slot 13 in the game
+};
 
-// src: RTTI (slot 13 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d9fa40(bhkICharOrientationController* object)
+// src: PC_PDB_2019 0x141d9fa40
+void bhkICharOrientationController::UpdateNoSimImpl()
 {
 }
 }   // namespace f4m_141d9fa40
 
 // @f4 0x141d9fa50
 namespace f4m_141d9fa50 {
-class bhkICharOrientationController;
+class bhkICharOrientationController
+{
+public:
+    virtual ~bhkICharOrientationController();
+private:
+    virtual void EnableNoSimImpl(bool);   // slot 14 in the game
+};
 
-// src: RTTI (slot 14 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d9fa50(bhkICharOrientationController* object)
+// src: PC_PDB_2019 0x141d9fa50
+void bhkICharOrientationController::EnableNoSimImpl(bool)
 {
 }
 }   // namespace f4m_141d9fa50

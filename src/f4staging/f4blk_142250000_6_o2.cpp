@@ -350,9 +350,26 @@ void DisplayObject::accessibilityPropertiesSet(const Value&, fl_accessibility::A
 
 // @f4 0x142256550
 namespace f4m_142256550 {
-void FUN_142256550(void*, unsigned* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class LoaderInfo
 {
-    *result = 3;
+public:
+    void actionScriptVersionGet(unsigned long& result);
+};
+
+// src: PC_PDB_2019 0x142256550
+void LoaderInfo::actionScriptVersionGet(unsigned long& result)
+{
+    result = 3;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142256550
 
@@ -563,13 +580,43 @@ void* FUN_142256680(void* apArg1, Object* apArg2)
 
 // @f4 0x1422566a0
 namespace f4m_1422566a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142256580();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+template <class T>
+class SPtr;
+}
+}
+}
 
-void FUN_1422566a0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObject;
+
+class DisplayObjectContainer
 {
-    FUN_142256580();
-    return;
+public:
+    void addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child);
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child);
+};
+
+// src: PC_PDB_2019 0x1422566a0
+void Stage::addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child)
+{
+    DisplayObjectContainer::addChild(result, child);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422566a0
 
@@ -613,13 +660,43 @@ void* FUN_142256850(void* apArg1, Object* apArg2)
 
 // @f4 0x142256870
 namespace f4m_142256870 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1422566d0();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+template <class T>
+class SPtr;
+}
+}
+}
 
-void FUN_142256870(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObject;
+
+class DisplayObjectContainer
 {
-    FUN_1422566d0();
-    return;
+public:
+    void addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child, long index);
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child, long index);
+};
+
+// src: PC_PDB_2019 0x142256870
+void Stage::addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child, long index)
+{
+    DisplayObjectContainer::addChildAt(result, child, index);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142256870
 

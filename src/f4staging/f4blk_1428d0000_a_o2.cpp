@@ -188,9 +188,15 @@ BSShadowFrustumLight* BSShadowFrustumLight::FUN_1428da6a0(uint32_t deletionFlags
 
 // @f4 0x1428da700
 namespace f4m_1428da700 {
-class BSShadowFrustumLight;
+class BSShadowFrustumLight
+{
+public:
+    virtual ~BSShadowFrustumLight();
+    virtual bool GetIsFrustumLight() const;   // slot 5 in the game
+};
 
-bool FUN_1428da700(const BSShadowFrustumLight*)
+// src: PC_PDB_2019 0x1428da700
+bool BSShadowFrustumLight::GetIsFrustumLight() const
 {
     return true;
 }

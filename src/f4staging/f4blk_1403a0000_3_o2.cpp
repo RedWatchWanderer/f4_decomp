@@ -239,23 +239,27 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 
 // @f4 0x1403a3ce0
 namespace f4m_1403a3ce0 {
-struct Target;
-struct Arg;
+class NiColorA;
 
-// src: reasoned name
-struct Source {
-    char unknown000[0x18];
-    uint32_t first;
-    char unknown01c[0x20];
-    uint32_t second;
+struct COORD_DATA
+{
+    char pad00[0x18];
+    int iBlock;   // 0x18
+    char pad1C[0x20];
+    int iVertidx;   // 0x3C
 };
 
-void FUN_1403a4560(Target* target, uint32_t first, uint32_t second, Arg* arg);
-
-// Passes the source's two values on; always succeeds.
-bool FUN_1403a3ce0(Target* target, const Source* source, Arg* arg)
+class TESObjectLAND
 {
-    FUN_1403a4560(target, source->first, source->second, arg);
+public:
+    void GetColorA(int iblock, int index, NiColorA& color) const;
+    bool GetLandColor(const COORD_DATA& cdata, NiColorA& color);
+};
+
+// src: PC_PDB_2019 0x1403a3ce0
+bool TESObjectLAND::GetLandColor(const COORD_DATA& cdata, NiColorA& color)
+{
+    GetColorA(cdata.iBlock, cdata.iVertidx, color);
     return true;
 }
 }   // namespace f4m_1403a3ce0

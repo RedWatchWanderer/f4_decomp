@@ -11,13 +11,25 @@
 
 // @f4 0x14292d030
 namespace f4m_14292d030 {
-// Values up to 5 stay; 8 stays; everything else becomes 1.
-int32_t FUN_14292d030(int32_t value)
+class BSSysInfoSystemUtility
 {
-    if (value > 5 && value != 8) {
-        value = 1;
+public:
+    enum LANGUAGE
+    {
+        LANGUAGE_ENGLISH = 1,
+        LANGUAGE_JAPANESE = 8,
+    };   // only the values used here
+
+    static BSSysInfoSystemUtility::LANGUAGE GetEFIGSLanguage(BSSysInfoSystemUtility::LANGUAGE aLang);
+};
+
+// src: PC_PDB_2019 0x14292d030
+BSSysInfoSystemUtility::LANGUAGE BSSysInfoSystemUtility::GetEFIGSLanguage(BSSysInfoSystemUtility::LANGUAGE aLang)
+{
+    if (aLang > 5 && aLang != BSSysInfoSystemUtility::LANGUAGE_JAPANESE) {
+        aLang = BSSysInfoSystemUtility::LANGUAGE_ENGLISH;
     }
-    return value;
+    return aLang;
 }
 }   // namespace f4m_14292d030
 
@@ -70,18 +82,32 @@ void* BSSysInfoSystemUtility::FUN_14292d070(unsigned int flags)
 
 // @f4 0x14292d0c0
 namespace f4m_14292d0c0 {
-class BSSysInfoSystemUtility;
+class BSSysInfoSystemUtility
+{
+public:
+    virtual ~BSSysInfoSystemUtility();
+private:
+    virtual void DoDestroy();   // slot 2 in the game
+};
 
-void FUN_14292d0c0(BSSysInfoSystemUtility*)
+// src: PC_PDB_2019 0x14292d0c0
+void BSSysInfoSystemUtility::DoDestroy()
 {
 }
 }   // namespace f4m_14292d0c0
 
 // @f4 0x14292d0d0
 namespace f4m_14292d0d0 {
-class BSSysInfoSystemUtility;
+class BSSysInfoSystemUtility
+{
+public:
+    virtual ~BSSysInfoSystemUtility();
+private:
+    virtual void DoInitialize();   // slot 1 in the game
+};
 
-void FUN_14292d0d0(BSSysInfoSystemUtility*)
+// src: PC_PDB_2019 0x14292d0d0
+void BSSysInfoSystemUtility::DoInitialize()
 {
 }
 }   // namespace f4m_14292d0d0
@@ -242,9 +268,16 @@ void BSAwardsSystemUtility::DoUnlockAward(int id)
 
 // @f4 0x14292d270
 namespace f4m_14292d270 {
-class BSAwardsSystemUtility;
+class BSAwardsSystemUtility
+{
+public:
+    virtual ~BSAwardsSystemUtility();
+private:
+    virtual bool DoGetUltimateAwardEarned() const;   // slot 6 in the game
+};
 
-bool FUN_14292d270(const BSAwardsSystemUtility*)
+// src: PC_PDB_2019 0x14292d270
+bool BSAwardsSystemUtility::DoGetUltimateAwardEarned() const
 {
     return false;
 }
@@ -427,27 +460,48 @@ void* BSCacheDriveSystemUtility::FUN_14292d3f0(unsigned int flags)
 
 // @f4 0x14292d440
 namespace f4m_14292d440 {
-class BSCacheDriveSystemUtility;
+class BSCacheDriveSystemUtility
+{
+public:
+    virtual ~BSCacheDriveSystemUtility();
+private:
+    virtual void DoDestroy();   // slot 2 in the game
+};
 
-void FUN_14292d440(BSCacheDriveSystemUtility*)
+// src: PC_PDB_2019 0x14292d440
+void BSCacheDriveSystemUtility::DoDestroy()
 {
 }
 }   // namespace f4m_14292d440
 
 // @f4 0x14292d450
 namespace f4m_14292d450 {
-class BSCacheDriveSystemUtility;
+class BSCacheDriveSystemUtility
+{
+public:
+    virtual ~BSCacheDriveSystemUtility();
+private:
+    virtual void DoFlush();   // slot 3 in the game
+};
 
-void FUN_14292d450(BSCacheDriveSystemUtility*)
+// src: PC_PDB_2019 0x14292d450
+void BSCacheDriveSystemUtility::DoFlush()
 {
 }
 }   // namespace f4m_14292d450
 
 // @f4 0x14292d460
 namespace f4m_14292d460 {
-class BSCacheDriveSystemUtility;
+class BSCacheDriveSystemUtility
+{
+public:
+    virtual ~BSCacheDriveSystemUtility();
+private:
+    virtual void DoInitialize();   // slot 1 in the game
+};
 
-void FUN_14292d460(BSCacheDriveSystemUtility*)
+// src: PC_PDB_2019 0x14292d460
+void BSCacheDriveSystemUtility::DoInitialize()
 {
 }
 }   // namespace f4m_14292d460
@@ -652,9 +706,15 @@ void FUN_14292d730(void* self)
 
 // @f4 0x14292d750
 namespace f4m_14292d750 {
-class BSGameStreamUtility;
+class BSGameStreamUtility
+{
+public:
+    virtual ~BSGameStreamUtility();
+    virtual bool IsChunkInstalled(unsigned int aChunkId);   // slot 1 in the game
+};
 
-bool FUN_14292d750(const BSGameStreamUtility*)
+// src: PC_PDB_2019 0x14292d750
+bool BSGameStreamUtility::IsChunkInstalled(unsigned int aChunkId)
 {
     return true;
 }
@@ -689,18 +749,34 @@ void FUN_14292d760(Object* apThis, unsigned char auiArg1, void*, void*, unsigned
 
 // @f4 0x14292d790
 namespace f4m_14292d790 {
-class BSGameStreamUtility;
+class BSGameStreamUtility
+{
+public:
+    virtual ~BSGameStreamUtility();
+protected:
+    virtual void doDestroy();   // slot 3 in the game
+};
 
-void FUN_14292d790(BSGameStreamUtility*)
+// src: PC_PDB_2019 0x14292d790
+void BSGameStreamUtility::doDestroy()
 {
 }
 }   // namespace f4m_14292d790
 
 // @f4 0x14292d7a0
 namespace f4m_14292d7a0 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_14292d7a0()
+class BSGameStreamUtility
+{
+public:
+    virtual ~BSGameStreamUtility();
+protected:
+    virtual float doGetInstallProgress();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14292d7a0
+float BSGameStreamUtility::doGetInstallProgress()
 {
     return DAT_142c48d60;
 }
@@ -801,46 +877,79 @@ void* BSMsgDialogSystemUtility::FUN_14292d820(unsigned int flags)
 
 // @f4 0x14292d870
 namespace f4m_14292d870 {
-class BSMsgDialogSystemUtility;
+class BSMsgDialogSystemUtility
+{
+public:
+    virtual ~BSMsgDialogSystemUtility();
+    virtual void DisplayMessage(const char*, unsigned int);   // slot 2 in the game
+};
 
-void FUN_14292d870(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d870
+void BSMsgDialogSystemUtility::DisplayMessage(const char*, unsigned int)
 {
 }
 }   // namespace f4m_14292d870
 
 // @f4 0x14292d880
 namespace f4m_14292d880 {
-class BSMsgDialogSystemUtility;
+class BSMsgDialogSystemUtility
+{
+public:
+    virtual ~BSMsgDialogSystemUtility();
+    virtual void IncrementProgressBar(unsigned int, unsigned int);   // slot 5 in the game
+};
 
-void FUN_14292d880(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d880
+void BSMsgDialogSystemUtility::IncrementProgressBar(unsigned int, unsigned int)
 {
 }
 }   // namespace f4m_14292d880
 
 // @f4 0x14292d890
 namespace f4m_14292d890 {
-class BSMsgDialogSystemUtility;
+class BSMsgDialogSystemUtility
+{
+public:
+    virtual ~BSMsgDialogSystemUtility();
+    virtual void ResetProgressBar(unsigned int);   // slot 4 in the game
+};
 
-void FUN_14292d890(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d890
+void BSMsgDialogSystemUtility::ResetProgressBar(unsigned int)
 {
 }
 }   // namespace f4m_14292d890
 
 // @f4 0x14292d8a0
 namespace f4m_14292d8a0 {
-class BSMsgDialogSystemUtility;
-
-int FUN_14292d8a0(const BSMsgDialogSystemUtility*)
+class BSMsgDialogSystemUtility
 {
-    return 0;
+public:
+    enum USER_RESPONSE { USER_RESPONSE_NONE, USER_RESPONSE_OK, USER_RESPONSE_YES = 1, USER_RESPONSE_NO, USER_RESPONSE_CANCEL };
+    enum INPUT_STYLE : int;
+
+    virtual ~BSMsgDialogSystemUtility();
+    virtual BSMsgDialogSystemUtility::USER_RESPONSE RunDialog(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int auiNumProgressBars);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14292d8a0
+BSMsgDialogSystemUtility::USER_RESPONSE BSMsgDialogSystemUtility::RunDialog(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int auiNumProgressBars)
+{
+    return BSMsgDialogSystemUtility::USER_RESPONSE_NONE;
 }
 }   // namespace f4m_14292d8a0
 
 // @f4 0x14292d8b0
 namespace f4m_14292d8b0 {
-class BSMsgDialogSystemUtility;
+class BSMsgDialogSystemUtility
+{
+public:
+    virtual ~BSMsgDialogSystemUtility();
+    virtual void SetProgressBarText(unsigned int, const char*);   // slot 3 in the game
+};
 
-void FUN_14292d8b0(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d8b0
+void BSMsgDialogSystemUtility::SetProgressBarText(unsigned int, const char*)
 {
 }
 }   // namespace f4m_14292d8b0
@@ -899,9 +1008,15 @@ void BSDiscBootSystemUtility::FUN_14292d8e0(const char* apcDefaultTitleID,
 
 // @f4 0x14292d970
 namespace f4m_14292d970 {
-class BSDiscBootSystemUtility;
+class BSDiscBootSystemUtility
+{
+public:
+    virtual ~BSDiscBootSystemUtility();
+    virtual void Destroy();   // slot 2 in the game
+};
 
-void FUN_14292d970(BSDiscBootSystemUtility*)
+// src: PC_PDB_2019 0x14292d970
+void BSDiscBootSystemUtility::Destroy()
 {
 }
 }   // namespace f4m_14292d970

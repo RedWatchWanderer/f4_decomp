@@ -6,15 +6,26 @@
 
 // @f4 0x1418c9110
 namespace f4m_1418c9110 {
-extern void FUN_1418ca890(void);
-
-void FUN_1418c9110(int64_t argument1,int argument2,int argument3)
+class hkMatrixfNm
 {
-  if ((argument3 == *(int *)(argument1 + 0x14)) && (argument2 == *(int *)(argument1 + 0x10))) {
-    return;
-  }
-  FUN_1418ca890();
-  return;
+public:
+    void setSize(int numRows, int numCols);
+protected:
+    void _setSize(int numRows, int numCols);
+
+public:
+    char pad00[0x10];
+    int m_numRows;   // 0x10
+    int m_numCols;   // 0x14
+};
+
+// src: PC_PDB_2019 0x1418c9110
+void hkMatrixfNm::setSize(int numRows, int numCols)
+{
+    if ((numCols == m_numCols) && (numRows == m_numRows)) {
+      return;
+    }
+    _setSize(numRows, numCols);
 }
 }   // namespace f4m_1418c9110
 

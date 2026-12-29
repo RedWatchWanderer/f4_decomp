@@ -1056,27 +1056,35 @@ bool FUN_140d71b30_Owner::FUN_140d71b30() const
 
 // @f4 0x140d71b50
 namespace f4m_140d71b50 {
-struct Object;
-struct Type1_418;
-
-struct Object
+struct RACE_DATA
 {
-	char pad00[0x418];
-	Type1_418* p418;
+    char pad00[0x58];
+    unsigned int uiFlags2;   // 0x58
 };
 
-struct Type1_418
+class TESRace
 {
-	char pad00[0x1d8];
-	unsigned int u1d8;
+public:
+    virtual ~TESRace();
+
+    char pad08[0x178];
+    RACE_DATA Data;   // 0x180
 };
 
-
-
-unsigned int FUN_140d71b50(Object* apThis)
+class Actor
 {
+public:
+    virtual ~Actor();
+    bool UsesLargeActorPathing() const;
 
-	return (apThis->p418->u1d8 >> 0xb) & 1;
+    char pad08[0x410];
+    TESRace* pRace;   // 0x418
+};
+
+// src: PC_PDB_2019 0x140d71b50
+bool Actor::UsesLargeActorPathing() const
+{
+    return (pRace->Data.uiFlags2 >> 0xb) & 1;
 }
 }   // namespace f4m_140d71b50
 

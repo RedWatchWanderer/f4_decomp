@@ -483,27 +483,39 @@ extern "C" uint32_t FUN_1406bf330(Lookup* self)
 
 // @f4 0x1406bf340
 namespace f4m_1406bf340 {
-// Reads the dword the object keeps at offset 0x10; no other part of the type is visible here.
-uint32_t FUN_1406bf340(uint32_t* object)
+class BGSProcedureTreeSequenceExecState
 {
-    return object[4];
+public:
+    virtual ~BGSProcedureTreeSequenceExecState();
+    virtual unsigned int QNodeIndex() const;   // slot 9 in the game
+
+    char pad08[0x8];
+    unsigned int iNodeIndex;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1406bf340
+unsigned int BGSProcedureTreeSequenceExecState::QNodeIndex() const
+{
+    return iNodeIndex;
 }
 }   // namespace f4m_1406bf340
 
 // @f4 0x1406bf350
 namespace f4m_1406bf350 {
-// An object whose word at 0x10 this getter reads; the words below it are not used here.
-struct ValueHolder
+class BGSProcedureTreeStackedExecState
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t value;   // 0x10
+public:
+    virtual ~BGSProcedureTreeStackedExecState();
+    virtual unsigned int QNodeIndex() const;   // slot 9 in the game
+
+    char pad08[0x8];
+    unsigned int iNodeIndex;   // 0x10
 };
 
-// Reads the object's value word.
-uint32_t FUN_1406bf350(const ValueHolder* object)
+// src: PC_PDB_2019 0x1406bf350
+unsigned int BGSProcedureTreeStackedExecState::QNodeIndex() const
 {
-    return object->value;
+    return iNodeIndex;
 }
 }   // namespace f4m_1406bf350
 

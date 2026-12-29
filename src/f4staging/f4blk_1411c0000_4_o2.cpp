@@ -162,26 +162,35 @@ uint64_t FUN_1411c4800(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1411c4860
 namespace f4m_1411c4860 {
-struct Object;
+class BGSLoadGameBuffer;
 
-struct Member10_Object
+class CombatPathingGoalPolicyFindCover
 {
-	char data[0x8];
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    char pad00[0x10];
 };
 
-struct Object
+class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover
 {
-	char pad00[0x10];
-	Member10_Object k10;
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    float fThreatHeading;   // 0x10
 };
 
-void FUN_1410122c0();
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_1411c4860(Object* apThis, unsigned __int64 auiArg1)
+class BGSLoadGameBuffer
 {
-	FUN_1410122c0();
-	FUN_140d06e20(auiArg1, &apThis->k10, 4, 4);
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+};
+
+// src: PC_PDB_2019 0x1411c4860
+void CombatPathingGoalPolicyFindFlankCover::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    CombatPathingGoalPolicyFindCover::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&fThreatHeading, 4, 4);
 }
 }   // namespace f4m_1411c4860
 

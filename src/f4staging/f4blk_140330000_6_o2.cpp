@@ -461,12 +461,31 @@ void TESObjectBOOK::FUN_1403361e0()
 
 // @f4 0x140336210
 namespace f4m_140336210 {
-void FUN_140152220();
-
-void FUN_140336210(void)
+class TESForm
 {
-    FUN_140152220();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void ClearData();   // slot 8 in the game
+};
+
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
+{
+};
+
+class TESObjectBOOK : public TESBoundObject
+{
+public:
+    virtual void ClearData();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140336210
+void TESObjectBOOK::ClearData()
+{
+    TESForm::ClearData();
 }
 }   // namespace f4m_140336210
 

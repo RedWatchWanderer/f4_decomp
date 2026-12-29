@@ -9,12 +9,23 @@
 
 // @f4 0x1402d2020
 namespace f4m_1402d2020 {
-struct Obj {
-    char m_pad_0x0[0x20];
-    void* m_value;
+class TESForm;
+
+class BGSDefaultObject
+{
+public:
+    virtual ~BGSDefaultObject();
+    virtual void ClearDataComponent();   // slot 3 in the game
+
+    char pad08[0x18];
+    TESForm* pForm;   // 0x20
 };
 
-void FUN_1402d2020(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x1402d2020
+void BGSDefaultObject::ClearDataComponent()
+{
+    pForm = NULL;
+}
 }   // namespace f4m_1402d2020
 
 // @f4 0x1402d2030

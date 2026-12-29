@@ -930,6 +930,20 @@ void* Scaleform_GFx_MorphCharacterDef_ScalarDeletingDestructor(Scaleform_GFx_Mor
 
 // @f4 0x14231fee0
 namespace f4m_14231fee0 {
-// Returns zero.
-int FUN_14231fee0() { return 0; }
+namespace Scaleform {
+namespace GFx {
+class MorphCharacterDef
+{
+public:
+    virtual ~MorphCharacterDef();
+    virtual unsigned long ComputeGeometryHash() const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x14231fee0
+unsigned long MorphCharacterDef::ComputeGeometryHash() const
+{
+    return 0;
+}
+}
+}
 }   // namespace f4m_14231fee0

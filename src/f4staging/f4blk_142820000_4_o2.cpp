@@ -1064,12 +1064,27 @@ void* FUN_142824b90(Object_142824b90* object, uint32_t index)
 
 // @f4 0x142824ba0
 namespace f4m_142824ba0 {
-struct Obj {
-    char m_pad_0x0[0x560];
-    int m_value;
+class BSShaderManager
+{
+public:
+    enum etRenderMode : int;
 };
 
-int FUN_142824ba0(Obj* self) { return self->m_value; }
+class BSShaderAccumulator
+{
+public:
+    virtual ~BSShaderAccumulator();
+    BSShaderManager::etRenderMode GetRenderMode();
+
+    char pad08[0x558];
+    BSShaderManager::etRenderMode eRenderMode;   // 0x560
+};
+
+// src: PC_PDB_2019 0x142824ba0
+BSShaderManager::etRenderMode BSShaderAccumulator::GetRenderMode()
+{
+    return eRenderMode;
+}
 }   // namespace f4m_142824ba0
 
 // @f4 0x142824bb0
@@ -1239,8 +1254,18 @@ uint8_t Object_142824d00::FUN_142824d00()
 
 // @f4 0x142824d10
 namespace f4m_142824d10 {
-extern unsigned int DAT_1438caf9c;
-unsigned int FUN_142824d10()
+class BSDFLightShader;
+
+extern unsigned int DAT_1438caf9c;   // BSDFLightShader::uiNonOrthoFilter
+
+class BSDFLightShader
+{
+public:
+    static unsigned int QNonOrthoFilter();
+};
+
+// src: PC_PDB_2019 0x142824d10
+unsigned int BSDFLightShader::QNonOrthoFilter()
 {
     return DAT_1438caf9c;
 }
@@ -1315,12 +1340,20 @@ uint8_t Object_142824d20::FUN_142824d20()
 
 // @f4 0x142824d30
 namespace f4m_142824d30 {
-struct UnkObject {
-    void* unk00;
+class NiAVObject;
+
+class FindBloodDecalGeometryVisitor
+{
+public:
+    NiAVObject* QResult() const;
+
+    NiAVObject* pResult;   // 0x0
 };
 
-void* FUN_142824d30(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x142824d30
+NiAVObject* FindBloodDecalGeometryVisitor::QResult() const
+{
+    return pResult;
 }
 }   // namespace f4m_142824d30
 

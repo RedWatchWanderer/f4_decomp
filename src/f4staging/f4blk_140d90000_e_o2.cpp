@@ -717,8 +717,18 @@ bool Actor::RestoreDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb)
 
 // @f4 0x140d9ee50
 namespace f4m_140d9ee50 {
-// Does nothing (an empty override or callback).
-void FUN_140d9ee50()
+class ActorValueInfo;
+class TESForm;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void UseSkill(const ActorValueInfo*, float, TESForm*);   // slot 264 in the game
+};
+
+// src: PC_PDB_2019 0x140d9ee50
+void Actor::UseSkill(const ActorValueInfo*, float, TESForm*)
 {
 }
 }   // namespace f4m_140d9ee50

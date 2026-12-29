@@ -420,10 +420,18 @@ int RenderTargetManager::QCurrentPlatformDepthStencilTarget() const
 
 // @f4 0x141d31770
 namespace f4m_141d31770 {
-// Returns the fixed value 0x6; what the value means is not known yet.
-int FUN_141d31770()
+namespace BSGraphics {
+class RenderTargetManager
+{
+public:
+    unsigned int QShadowMapArrayDepthStencil();
+};
+
+// src: PC_PDB_2019 0x141d31770
+unsigned int RenderTargetManager::QShadowMapArrayDepthStencil()
 {
     return 0x6;
+}
 }
 }   // namespace f4m_141d31770
 
@@ -2657,12 +2665,22 @@ void FUN_141d31b20()
 
 // @f4 0x141d31b80
 namespace f4m_141d31b80 {
-struct Obj {
-    char m_pad[0xfa7];
-    unsigned char m_value;
+namespace BSGraphics {
+class RenderTargetManager
+{
+public:
+    void SetUseDynamicResolutionViewportAsDefaultViewport(bool aUseDynamicResolutionViewport);
+
+    char pad00[0xfa7];
+    bool bUseDynamicResolutionViewportAsDefaultViewport;   // 0xFA7
 };
 
-void FUN_141d31b80(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141d31b80
+void RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport(bool aUseDynamicResolutionViewport)
+{
+    bUseDynamicResolutionViewportAsDefaultViewport = aUseDynamicResolutionViewport;
+}
+}
 }   // namespace f4m_141d31b80
 
 // @f4 0x141d31e20

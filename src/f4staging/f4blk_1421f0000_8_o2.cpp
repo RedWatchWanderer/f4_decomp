@@ -218,10 +218,30 @@ bool ResourceData::CreateResource(ResourceBindData* pbindData, LoadStates* plp, 
 
 // @f4 0x1421f85b0
 namespace f4m_1421f85b0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421f85b0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Point;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase;
+
+class CharacterDef
+{
+public:
+    virtual ~CharacterDef();
+    virtual bool DefPointTestLocal(Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1421f85b0
+bool CharacterDef::DefPointTestLocal(Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_1421f85b0
 

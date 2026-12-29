@@ -902,12 +902,21 @@ bool DwordAtE0HasMaskBits(const uint32_t* fields, uint32_t mask) {
 
 // @f4 0x14030fde0
 namespace f4m_14030fde0 {
-struct Obj {
-    char m_pad[0xe0];
-    int m_value;
+class TESCombatStyle
+{
+public:
+    virtual ~TESCombatStyle();
+    unsigned int QFlags() const;
+
+    char pad08[0xd8];
+    unsigned int uiFlags;   // 0xE0
 };
 
-int FUN_14030fde0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14030fde0
+unsigned int TESCombatStyle::QFlags() const
+{
+    return uiFlags;
+}
 }   // namespace f4m_14030fde0
 
 // @f4 0x14030fdf0

@@ -56,11 +56,17 @@ bool BSParabolicCullingProcess::FUN_1429777b0(const NiBound& bound) {
 
 // @f4 0x142977af0
 namespace f4m_142977af0 {
-// Classifies a value: 0 for zero, 1 for positive, 2 for negative.
-int FUN_142977af0(float value)
+class NiPlane
 {
-    if (value < 0.0f)
+public:
+    static int WhichSideDistance(float afDistance);
+};
+
+// src: PC_PDB_2019 0x142977af0
+int NiPlane::WhichSideDistance(float afDistance)
+{
+    if (afDistance < 0.0f)
         return 2;
-    return value > 0.0f ? 1 : 0;
+    return afDistance > 0.0f ? 1 : 0;
 }
 }   // namespace f4m_142977af0

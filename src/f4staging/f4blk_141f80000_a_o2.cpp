@@ -63,9 +63,15 @@ unsigned char* FUN_141f8a190(const void* context, unsigned char* value)
 
 // @f4 0x141f8a1a0
 namespace f4m_141f8a1a0 {
-class hclStandardLinkConstraintSetMx;
+class hclStandardLinkConstraintSetMx
+{
+public:
+    virtual ~hclStandardLinkConstraintSetMx();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f8a1a0(const hclStandardLinkConstraintSetMx*)
+// src: PC_PDB_2019 0x141f8a1a0
+unsigned int hclStandardLinkConstraintSetMx::spuElfsSupported() const
 {
     return 0x1u;
 }

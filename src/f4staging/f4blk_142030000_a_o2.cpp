@@ -405,9 +405,25 @@ void MemoryHeapMH::SetLimitHandler(LimitHandler* handler)
 
 // @f4 0x14203a570
 namespace f4m_14203a570 {
-// Does nothing (an empty override or callback).
-void FUN_14203a570()
+namespace Scaleform {
+class MemoryHeap
 {
+public:
+    struct HeapTracer;
+};
+
+class MemoryHeapMH
+{
+public:
+    virtual void SetTracer(MemoryHeap::HeapTracer* tracer);   // slot 28 in the game
+private:
+    virtual ~MemoryHeapMH();
+};
+
+// src: PC_PDB_2019 0x14203a570
+void MemoryHeapMH::SetTracer(MemoryHeap::HeapTracer* tracer)
+{
+}
 }
 }   // namespace f4m_14203a570
 
@@ -435,25 +451,73 @@ void FUN_14203a590(void)
 
 // @f4 0x14203a5a0
 namespace f4m_14203a5a0 {
-// Does nothing (an empty override or callback).
-void FUN_14203a5a0()
+namespace Scaleform {
+namespace Heap {
+class SegVisitor;
+}
+}
+
+namespace Scaleform {
+class MemoryHeapMH
 {
+public:
+    virtual void VisitHeapSegments(Heap::SegVisitor*) const;   // slot 27 in the game
+private:
+    virtual ~MemoryHeapMH();
+};
+
+// src: PC_PDB_2019 0x14203a5a0
+void MemoryHeapMH::VisitHeapSegments(Heap::SegVisitor*) const
+{
+}
 }
 }   // namespace f4m_14203a5a0
 
 // @f4 0x14203a5b0
 namespace f4m_14203a5b0 {
-// Does nothing (an empty override or callback).
-void FUN_14203a5b0()
+namespace Scaleform {
+namespace Heap {
+class MemVisitor;
+}
+}
+
+namespace Scaleform {
+class MemoryHeapMH
 {
+public:
+    virtual void VisitMem(Heap::MemVisitor*, unsigned int);   // slot 25 in the game
+private:
+    virtual ~MemoryHeapMH();
+};
+
+// src: PC_PDB_2019 0x14203a5b0
+void MemoryHeapMH::VisitMem(Heap::MemVisitor*, unsigned int)
+{
+}
 }
 }   // namespace f4m_14203a5b0
 
 // @f4 0x14203a5c0
 namespace f4m_14203a5c0 {
-// Does nothing (an empty override or callback).
-void FUN_14203a5c0()
+namespace Scaleform {
+namespace Heap {
+class SegVisitor;
+}
+}
+
+namespace Scaleform {
+class MemoryHeapMH
 {
+public:
+    virtual void VisitRootSegments(Heap::SegVisitor*);   // slot 26 in the game
+private:
+    virtual ~MemoryHeapMH();
+};
+
+// src: PC_PDB_2019 0x14203a5c0
+void MemoryHeapMH::VisitRootSegments(Heap::SegVisitor*)
+{
+}
 }
 }   // namespace f4m_14203a5c0
 
@@ -516,9 +580,18 @@ void FUN_14203a670(const char* object, void* argument)
 
 // @f4 0x14203a690
 namespace f4m_14203a690 {
-// Does nothing (an empty override or callback).
-void FUN_14203a690()
+namespace Scaleform {
+class MemoryHeapMH
 {
+private:
+    virtual ~MemoryHeapMH();
+    virtual void checkIntegrity() const;   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x14203a690
+void MemoryHeapMH::checkIntegrity() const
+{
+}
 }
 }   // namespace f4m_14203a690
 
@@ -595,10 +668,19 @@ void NodeOwner::FUN_14203a6a0() {
 
 // @f4 0x14203a710
 namespace f4m_14203a710 {
-// Always false (a trivial override).
-bool FUN_14203a710()
+namespace Scaleform {
+class MemoryHeapMH
+{
+private:
+    virtual ~MemoryHeapMH();
+    virtual bool dumpMemoryLeaks();   // slot 32 in the game
+};
+
+// src: PC_PDB_2019 0x14203a710
+bool MemoryHeapMH::dumpMemoryLeaks()
 {
     return false;
+}
 }
 }   // namespace f4m_14203a710
 
@@ -660,8 +742,18 @@ void* FUN_14203a8d0(Scaleform::MemoryHeapMH* object, Scaleform::HeapMH::NodeMH* 
 
 // @f4 0x14203a9e0
 namespace f4m_14203a9e0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203a9e0() {
+namespace Scaleform {
+class MemoryHeapMH
+{
+private:
+    virtual ~MemoryHeapMH();
+    virtual void releaseCachedMem();   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x14203a9e0
+void MemoryHeapMH::releaseCachedMem()
+{
+}
 }
 }   // namespace f4m_14203a9e0
 
@@ -686,8 +778,18 @@ bool FUN_14203a9f0()
 
 // @f4 0x14203aa30
 namespace f4m_14203aa30 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203aa30() {
+namespace Scaleform {
+class MemoryHeapMH
+{
+private:
+    virtual ~MemoryHeapMH();
+    virtual void ultimateCheck();   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x14203aa30
+void MemoryHeapMH::ultimateCheck()
+{
+}
 }
 }   // namespace f4m_14203aa30
 
@@ -981,10 +1083,19 @@ bool SysAllocStatic::Free(void* ptr, UPInt size, UPInt alignment)
 
 // @f4 0x14203ad00
 namespace f4m_14203ad00 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14203ad00()
+namespace Scaleform {
+class SysAllocPaged
+{
+public:
+    virtual ~SysAllocPaged();
+    virtual bool FreeSysDirect(void*, unsigned __int64, unsigned __int64);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x14203ad00
+bool SysAllocPaged::FreeSysDirect(void*, unsigned __int64, unsigned __int64)
 {
     return false;
+}
 }
 }   // namespace f4m_14203ad00
 
@@ -1254,80 +1365,57 @@ int BGSActionData::FUN_14203ae40() {
 
 // @f4 0x14203ae50
 namespace f4m_14203ae50 {
-struct UnkInner_14203ae50
+namespace Scaleform {
+namespace HeapPT {
+class AllocLite
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+public:
+    unsigned __int64 MinShift;   // 0x0
+    char pad08[0x20];
+    unsigned __int64 FreeBlocks;   // 0x28
+};
+}
+}
+
+namespace Scaleform {
+class SysAllocStatic
+{
+public:
+    virtual ~SysAllocStatic();
+    virtual unsigned __int64 GetUsedSpace() const;   // slot 12 in the game
+
+    char pad08[0x10];
+    HeapPT::AllocLite* pAllocator;   // 0x18
+    char pad20[0x140];
+    unsigned __int64 TotalSpace;   // 0x160
 };
 
-struct UnkObject_14203ae50
+// src: PC_PDB_2019 0x14203ae50
+unsigned __int64 SysAllocStatic::GetUsedSpace() const
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    UnkInner_14203ae50* unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-};
-
-uint64_t FUN_14203ae50(UnkObject_14203ae50* obj)
-{
-    UnkInner_14203ae50* inner = obj->unk18;
-    uint64_t shift = inner->unk00;
-    uint64_t amount = inner->unk28;
-    return obj->unk160 - (amount << shift);
+    HeapPT::AllocLite* inner = pAllocator;
+    uint64_t shift = inner->MinShift;
+    uint64_t amount = inner->FreeBlocks;
+    return TotalSpace - (amount << shift);
+}
 }
 }   // namespace f4m_14203ae50
 
 // @f4 0x14203ae70
 namespace f4m_14203ae70 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14203ae70()
+namespace Scaleform {
+class SysAllocPaged
+{
+public:
+    virtual ~SysAllocPaged();
+    virtual bool ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsigned __int64 newSize, unsigned __int64 align);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x14203ae70
+bool SysAllocPaged::ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsigned __int64 newSize, unsigned __int64 align)
 {
     return false;
+}
 }
 }   // namespace f4m_14203ae70
 
@@ -1390,33 +1478,91 @@ bool SysAllocStatic::ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsi
 
 // @f4 0x14203af20
 namespace f4m_14203af20 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203af20() {
+namespace Scaleform {
+namespace Heap {
+class MemVisitor;
+}
+}
+
+namespace Scaleform {
+class SysAllocPaged
+{
+public:
+    virtual ~SysAllocPaged();
+    virtual void VisitMem(Heap::MemVisitor*) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x14203af20
+void SysAllocPaged::VisitMem(Heap::MemVisitor*) const
+{
+}
 }
 }   // namespace f4m_14203af20
 
 // @f4 0x14203af30
 namespace f4m_14203af30 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Heap {
+class MemVisitor
 {
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
+public:
+    enum Category
+    {
+        Cat_SysAllocFree = 1,
+    };   // only the values used here
+};
+}
+}
+
+namespace Scaleform {
+namespace HeapPT {
+class AllocLite
+{
+public:
+    void VisitMem(Scaleform::Heap::MemVisitor* visitor, Scaleform::Heap::MemVisitor::Category cat) const;
+};
+}
+}
+
+namespace Scaleform {
+class SysAllocStatic
+{
+public:
+    virtual ~SysAllocStatic();
+    virtual void VisitMem(Heap::MemVisitor* visitor) const;   // slot 13 in the game
+
+    char pad08[0x10];
+    HeapPT::AllocLite* pAllocator;   // 0x18
 };
 
-void FUN_142122230(void*, void*, int);
-
-void FUN_14203af30(Object* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x14203af30
+void SysAllocStatic::VisitMem(Heap::MemVisitor* visitor) const
 {
-    FUN_142122230(apArg1->m18, apArg2, 1);
+    pAllocator->VisitMem(visitor, Heap::MemVisitor::Cat_SysAllocFree);
+}
 }
 }   // namespace f4m_14203af30
 
 // @f4 0x14203af40
 namespace f4m_14203af40 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203af40() {
+namespace Scaleform {
+namespace Heap {
+class SegVisitor;
+}
+}
+
+namespace Scaleform {
+class SysAllocPaged
+{
+public:
+    virtual ~SysAllocPaged();
+    virtual void VisitSegments(Heap::SegVisitor*, unsigned __int64, unsigned __int64) const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x14203af40
+void SysAllocPaged::VisitSegments(Heap::SegVisitor*, unsigned __int64, unsigned __int64) const
+{
+}
 }
 }   // namespace f4m_14203af40
 

@@ -398,8 +398,15 @@ void* FUN_142539410()
 
 // @f4 0x142539470
 namespace f4m_142539470 {
-// Virtual slot 3: the arbiter's stage index.
-unsigned char FUN_142539470()
+class MovementPostUpdateArbiter
+{
+public:
+    virtual ~MovementPostUpdateArbiter();
+    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142539470
+unsigned char MovementPostUpdateArbiter::GetArbiterSaveType() const
 {
     return 3;
 }
@@ -407,8 +414,14 @@ unsigned char FUN_142539470()
 
 // @f4 0x142539480
 namespace f4m_142539480 {
-// Returns a small constant stage index.
-unsigned char FUN_142539480()
+class MovementPostUpdateArbiter
+{
+public:
+    static unsigned char QClassArbiterSaveType();
+};
+
+// src: PC_PDB_2019 0x142539480
+unsigned char MovementPostUpdateArbiter::QClassArbiterSaveType()
 {
     return 3;
 }

@@ -294,53 +294,57 @@ void FUN_140f4c590_Object::FUN_140f4c590(bool on)
 
 // @f4 0x140f4c5a0
 namespace f4m_140f4c5a0 {
-struct UnknownRecord
+class HeldStateHandler
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    unsigned char unk20;
+public:
+    virtual ~HeldStateHandler();
+    virtual void SetHeldStateActive(bool abFlag);   // slot 11 in the game
+
+    char pad08[0x18];
+    bool bHeldStateActive;   // 0x20
 };
-void FUN_140f4c5a0(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x140f4c5a0
+void HeldStateHandler::SetHeldStateActive(bool abFlag)
 {
-    record->unk20 = value;
+    bHeldStateActive = abFlag;
 }
 }   // namespace f4m_140f4c5a0
 
 // @f4 0x140f4c5b0
 namespace f4m_140f4c5b0 {
-struct UnknownRecord
+class PlayerInputHandler
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    unsigned char unk18;
+public:
+    virtual ~PlayerInputHandler();
+    void SetInQuickContainer(bool aInQuickContainer);
+
+    char pad08[0x10];
+    bool InQuickContainer;   // 0x18
 };
-void FUN_140f4c5b0(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x140f4c5b0
+void PlayerInputHandler::SetInQuickContainer(bool aInQuickContainer)
 {
-    record->unk18 = value;
+    InQuickContainer = aInQuickContainer;
 }
 }   // namespace f4m_140f4c5b0
 
 // @f4 0x140f4c5c0
 namespace f4m_140f4c5c0 {
-struct UnknownRecord
+class BSInputEventUser
 {
-    int unk00;
-    int unk04;
-    unsigned char unk08;
+public:
+    virtual ~BSInputEventUser();
+    void SetInputEventHandlingEnabled(bool abEnabled);
+
+    bool InputEventHandlingEnabled;   // 0x8
 };
-void FUN_140f4c5c0(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x140f4c5c0
+void BSInputEventUser::SetInputEventHandlingEnabled(bool abEnabled)
 {
-    record->unk08 = value;
+    InputEventHandlingEnabled = abEnabled;
 }
 }   // namespace f4m_140f4c5c0
 
@@ -355,22 +359,20 @@ void FUN_140f4c5d0(void* self, void* other)
 
 // @f4 0x140f4c5e0
 namespace f4m_140f4c5e0 {
-struct UnknownRecord
+class HeldStateHandler
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    unsigned char unk20;
-    unsigned char unk21;
+public:
+    virtual ~HeldStateHandler();
+    void SetTriggerForceRelease(bool abProcRelease);
+
+    char pad08[0x19];
+    bool bTriggerReleaseEvent;   // 0x21
 };
-void FUN_140f4c5e0(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x140f4c5e0
+void HeldStateHandler::SetTriggerForceRelease(bool abProcRelease)
 {
-    record->unk21 = value;
+    bTriggerReleaseEvent = abProcRelease;
 }
 }   // namespace f4m_140f4c5e0
 

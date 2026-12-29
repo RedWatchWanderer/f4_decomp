@@ -107,31 +107,59 @@ void AllocLite::SizeAccessor::SetChild(DualTNode* n, unsigned __int64 i, DualTNo
 
 // @f4 0x142122140
 namespace f4m_142122140 {
-struct Obj_142122140
+namespace Scaleform {
+namespace HeapPT {
+struct DualTNode
 {
-    char pad[40];
-    __int64 f;
+    char pad00[0x28];
+    DualTNode* AddrParent;   // 0x28
 };
 
-void FUN_142122140(Obj_142122140* p, __int64 v)
+class AllocLite
 {
-    p->f = v;
+public:
+    struct AddrAccessor
+    {
+        static void SetParent(DualTNode* n, DualTNode* p);
+    };
+
+};
+
+// src: PC_PDB_2019 0x142122140
+void AllocLite::AddrAccessor::SetParent(DualTNode* n, DualTNode* p)
+{
+    n->AddrParent = p;
+}
+}
 }
 }   // namespace f4m_142122140
 
 // @f4 0x142122150
 namespace f4m_142122150 {
-// src: PC_PDB_2019 0x142122150
+namespace Scaleform {
+namespace HeapPT {
 struct DualTNode
 {
-    void* pPrev;
-    void* pNext;
-    DualTNode* Parent;
+    char pad00[0x10];
+    DualTNode* Parent;   // 0x10
 };
 
-void FUN_142122150(DualTNode* n, DualTNode* p)
+class AllocLite
+{
+public:
+    struct SizeAccessor
+    {
+        static void SetParent(DualTNode* n, DualTNode* p);
+    };
+
+};
+
+// src: PC_PDB_2019 0x142122150
+void AllocLite::SizeAccessor::SetParent(DualTNode* n, DualTNode* p)
 {
     n->Parent = p;
+}
+}
 }
 }   // namespace f4m_142122150
 
@@ -1085,15 +1113,33 @@ double Timer::TicksToSeconds(unsigned __int64 ticks)
 
 // @f4 0x1421229e0
 namespace f4m_1421229e0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421229e0() {
+namespace Scaleform {
+class Timer
+{
+private:
+    static void initializeTimerSystem();
+};
+
+// src: PC_PDB_2019 0x1421229e0
+void Timer::initializeTimerSystem()
+{
+}
 }
 }   // namespace f4m_1421229e0
 
 // @f4 0x1421229f0
 namespace f4m_1421229f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421229f0() {
+namespace Scaleform {
+class Timer
+{
+private:
+    static void shutdownTimerSystem();
+};
+
+// src: PC_PDB_2019 0x1421229f0
+void Timer::shutdownTimerSystem()
+{
+}
 }
 }   // namespace f4m_1421229f0
 

@@ -901,11 +901,22 @@ void FUN_1404f3ec0(Effect* self, float value)
 
 // @f4 0x1404f3f10
 namespace f4m_1404f3f10 {
-void FUN_1403ef280(void*, void*, unsigned char);
-
-void FUN_1404f3f10(void* apArg1, void* apArg2)
+class TESObjectREFR
 {
-    FUN_1403ef280(apArg1, apArg2, 1);
+public:
+    void DamageObject(float afDamage, bool abSelfDamage);
+};
+
+class Script
+{
+public:
+    static void DamageObjectBase(TESObjectREFR* apRef, float afValue);
+};
+
+// src: PC_PDB_2019 0x1404f3f10
+void Script::DamageObjectBase(TESObjectREFR* apRef, float afValue)
+{
+    apRef->DamageObject(afValue, true);
 }
 }   // namespace f4m_1404f3f10
 

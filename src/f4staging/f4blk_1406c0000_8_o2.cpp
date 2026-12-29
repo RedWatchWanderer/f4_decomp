@@ -24,19 +24,19 @@ void* FUN_1406c8010(UnkObject* self) {
 
 // @f4 0x1406c8020
 namespace f4m_1406c8020 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
-    uint8_t unk2A;
-    uint8_t unk2B;
+class ActorPackage
+{
+public:
+    unsigned char QPreferredSpeed() const;
+
+    char pad00[0x2b];
+    unsigned char ucPreferredSpeed;   // 0x2B
 };
 
-unsigned int FUN_1406c8020(UnkObject* self) {
-    return self->unk2B;
+// src: PC_PDB_2019 0x1406c8020
+unsigned char ActorPackage::QPreferredSpeed() const
+{
+    return ucPreferredSpeed;
 }
 }   // namespace f4m_1406c8020
 
@@ -161,56 +161,74 @@ void FUN_1406c8170(Object* apArg1)
 
 // @f4 0x1406c8180
 namespace f4m_1406c8180 {
-struct Record_1406c8180
+class BSPathingLocation
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned short unk38;
-    unsigned char unk3a;
-    unsigned char flags;
+public:
+    char pad00[0x2b];
+    unsigned char uiClientData;   // 0x2B
 };
-void FUN_1406c8180(Record_1406c8180* record, unsigned char value)
+
+class BSPathingGoal
 {
-    record->flags &= 0xefu;
-    record->flags |= value;
+public:
+    enum GOAL_HEIGHT_TYPE : int;
+
+    void SetHeightType(BSPathingGoal::GOAL_HEIGHT_TYPE aeType);
+
+    char pad00[0x10];
+    BSPathingLocation Location;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1406c8180
+void BSPathingGoal::SetHeightType(BSPathingGoal::GOAL_HEIGHT_TYPE aeType)
+{
+    Location.uiClientData &= 0xefu;
+    Location.uiClientData |= aeType;
 }
 }   // namespace f4m_1406c8180
 
 // @f4 0x1406c8190
 namespace f4m_1406c8190 {
-void FUN_140e22fe0();
-
-void FUN_1406c8190(void)
+class ActorState
 {
-    FUN_140e22fe0();
-    return;
+public:
+    bool SetMoveMode(unsigned short asMoveMode);
+protected:
+    bool DoSetMoveMode(unsigned short anMoveMode);
+};
+
+// src: PC_PDB_2019 0x1406c8190
+bool ActorState::SetMoveMode(unsigned short asMoveMode)
+{
+    return DoSetMoveMode(asMoveMode);
 }
 }   // namespace f4m_1406c8190
 
 // @f4 0x1406c81a0
 namespace f4m_1406c81a0 {
-struct Record_1406c81a0
+class BSPathingLocation
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned short unk38;
-    unsigned char unk3a;
-    unsigned char flags;
+public:
+    char pad00[0x2b];
+    unsigned char uiClientData;   // 0x2B
 };
-void FUN_1406c81a0(Record_1406c81a0* record, unsigned char value)
+
+class BSPathingGoal
 {
-    record->flags &= 0xf3u;
-    record->flags |= value;
+public:
+    enum FACE_TARGET_TYPE : int;
+
+    void SetTargetType(BSPathingGoal::FACE_TARGET_TYPE aeType);
+
+    char pad00[0x10];
+    BSPathingLocation Location;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1406c81a0
+void BSPathingGoal::SetTargetType(BSPathingGoal::FACE_TARGET_TYPE aeType)
+{
+    Location.uiClientData &= 0xf3u;
+    Location.uiClientData |= aeType;
 }
 }   // namespace f4m_1406c81a0
 

@@ -156,9 +156,11 @@ void FUN_140d111e0()
 
 // @f4 0x140d114b0
 namespace f4m_140d114b0 {
-// Does nothing (an empty override or callback).
-void FUN_140d114b0()
+namespace AppResourceLoaders {
+// src: PC_PDB_2019 0x140d114b0
+void KillSDM()
 {
+}
 }
 }   // namespace f4m_140d114b0
 

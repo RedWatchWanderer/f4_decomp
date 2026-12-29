@@ -954,13 +954,20 @@ __int64 FUN_141c0f9e0(__int64 a0, __int64 a1, __int64 a2)
 
 // @f4 0x141c0fbf0
 namespace f4m_141c0fbf0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c0c860();
+class NiObject;
 
-void FUN_141c0fbf0(void)
+class NiControllerManager
 {
-    FUN_141c0c860();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiControllerManager {
+// src: PC_PDB_2019 0x141c0fbf0
+NiObject* Create()
+{
+    return NiControllerManager::CreateObject();
+}
 }
 }   // namespace f4m_141c0fbf0
 

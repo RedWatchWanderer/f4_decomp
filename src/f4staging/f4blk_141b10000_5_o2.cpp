@@ -765,8 +765,14 @@ void FUN_141b15b70(void* unused, unsigned long exitCode)
 
 // @f4 0x141b15b90
 namespace f4m_141b15b90 {
-// Does nothing (an empty override or callback).
-void FUN_141b15b90()
+class BSThread
+{
+public:
+    void SetThreadProcessor(unsigned int);
+};
+
+// src: PC_PDB_2019 0x141b15b90
+void BSThread::SetThreadProcessor(unsigned int)
 {
 }
 }   // namespace f4m_141b15b90
@@ -793,8 +799,14 @@ void FUN_141b15ba0(const Thread_141b15ba0* thread, int priority)
 
 // @f4 0x141b15bc0
 namespace f4m_141b15bc0 {
-// Does nothing (an empty override or callback).
-void FUN_141b15bc0()
+class BSThread
+{
+public:
+    void SetName(const char* apName);
+};
+
+// src: PC_PDB_2019 0x141b15bc0
+void BSThread::SetName(const char* apName)
 {
 }
 }   // namespace f4m_141b15bc0
@@ -888,116 +900,162 @@ void FUN_141b15cd0(Object* object)
 
 // @f4 0x141b15d70
 namespace f4m_141b15d70 {
-// Does nothing (an empty override or callback).
-void FUN_141b15d70()
+enum WARNING_TYPES : int;
+
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15d70
+void DoWarning(WARNING_TYPES aeContext, const char* apMessage, char* const& arList)
 {
+}
 }
 }   // namespace f4m_141b15d70
 
 // @f4 0x141b15d80
 namespace f4m_141b15d80 {
-void FUN_141b15d80(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15d80
+void Warning(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15d80
 
 // @f4 0x141b15da0
 namespace f4m_141b15da0 {
-// FUN_141b15da0: a variadic function that does nothing with its arguments.  src: reasoned name (placeholder kept)
-void FUN_141b15da0(void* first, void* second, ...)
+enum WARNING_TYPES : int;
+
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15da0
+void Warning(WARNING_TYPES, const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15da0
 
 // @f4 0x141b15dc0
 namespace f4m_141b15dc0 {
-void FUN_141b15dc0(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15dc0
+void Assert(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15dc0
 
 // @f4 0x141b15de0
 namespace f4m_141b15de0 {
-void FUN_141b15de0(int a, int b, int c, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15de0
+void Assert(const char*, unsigned int, const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15de0
 
 // @f4 0x141b15df0
 namespace f4m_141b15df0 {
-// Does nothing (an empty override or callback).
-void FUN_141b15df0()
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15df0
+void DoAssert(const char* apFileName, unsigned int aiLineNumber, const char* apMessage, char* const& arList)
 {
+}
 }
 }   // namespace f4m_141b15df0
 
 // @f4 0x141b15e00
 namespace f4m_141b15e00 {
-void FUN_141b15e00(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15e00
+void Error(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15e00
 
 // @f4 0x141b15e20
 namespace f4m_141b15e20 {
-void FUN_141b15e20(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15e20
+void MemWarning(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15e20
 
 // @f4 0x141b15e40
 namespace f4m_141b15e40 {
-void FUN_141b15e40(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15e40
+void ProgramFlow(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15e40
 
 // @f4 0x141b15e60
 namespace f4m_141b15e60 {
-void FUN_141b15e60(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15e60
+void InitializationFlow(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15e60
 
 // @f4 0x141b15e80
 namespace f4m_141b15e80 {
-void FUN_141b15e80(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15e80
+void CrashTrace(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15e80
 
 // @f4 0x141b15ea0
 namespace f4m_141b15ea0 {
-void FUN_141b15ea0(const char* apFormat, ...)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15ea0
+void DebugString(const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15ea0
 
 // @f4 0x141b15ec0
 namespace f4m_141b15ec0 {
-// Reasoned: a logging function compiled out (its arguments are ignored).
-void FUN_141b15ec0(void* context, const char* format, ...)
+namespace BSCoreMessage {
+enum MessageEventType : int;
+
+// src: PC_PDB_2019 0x141b15ec0
+void Message(MessageEventType, const char*, ...)
 {
+}
 }
 }   // namespace f4m_141b15ec0
 
 // @f4 0x141b15ee0
 namespace f4m_141b15ee0 {
-// Does nothing (an empty override or callback).
-void FUN_141b15ee0()
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15ee0
+void Command(const char* apMessage, unsigned __int64 aParam0, unsigned __int64 aParam1, unsigned __int64 aParam2)
 {
+}
 }
 }   // namespace f4m_141b15ee0
 
 // @f4 0x141b15ef0
 namespace f4m_141b15ef0 {
-// A writable table of bytes, one per slot.
-extern unsigned char DAT_145b5b720[];
+enum WARNING_TYPES : int;
 
-// Stores a_value in slot a_slot of the table.
-void FUN_141b15ef0(int a_slot, unsigned char a_value)
+extern unsigned char DAT_145b5b720[];   // BSCoreMessage::bWarningDisabledA
+
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15ef0
+void SetWarningDisabled(WARNING_TYPES aeType, bool abTF)
 {
-	DAT_145b5b720[a_slot] = a_value;
+    DAT_145b5b720[aeType] = abTF;
+}
 }
 }   // namespace f4m_141b15ef0
 
@@ -1015,12 +1073,14 @@ unsigned char FUN_141b15f10(int a_slot)
 
 // @f4 0x141b15f30
 namespace f4m_141b15f30 {
-extern uint8_t DAT_145b5b718;
+extern bool DAT_145b5b718;   // BSCoreMessage::bConvertMessageNewlines
 
-// Sets the global value.
-void FUN_141b15f30(uint8_t value)
+namespace BSCoreMessage {
+// src: PC_PDB_2019 0x141b15f30
+void SetConvertNewlineMessages(bool abSet)
 {
-    DAT_145b5b718 = value;
+    DAT_145b5b718 = abSet;
+}
 }
 }   // namespace f4m_141b15f30
 

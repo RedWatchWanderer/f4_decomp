@@ -435,10 +435,33 @@ void Vector3D::scaleBy(const Value&, double factor)
 
 // @f4 0x1423d3c30
 namespace f4m_1423d3c30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_1423d3c30()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_geom {
+class Rectangle
 {
+public:
+    void setEmpty(const Scaleform::GFx::AS3::Value& result);
+};
+
+// src: PC_PDB_2019 0x1423d3c30
+void Rectangle::setEmpty(const Scaleform::GFx::AS3::Value& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1423d3c30
 

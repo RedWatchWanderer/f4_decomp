@@ -38,10 +38,20 @@ float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float 
 
 // @f4 0x1424e9fc0
 namespace f4m_1424e9fc0 {
-// Returns the elevation angle of a direction: atan2 of its z against the length of its x/y part.
-float FUN_1424e9fc0(const float* direction)
+class NiPoint3
 {
-    return atan2f(direction[2], sqrtf(direction[0] * direction[0] + direction[1] * direction[1]));
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
+};
+
+namespace MovementUtils {
+// src: PC_PDB_2019 0x1424e9fc0
+float ComputePitchFromVector(const NiPoint3& aVector)
+{
+    return atan2f(aVector.z, sqrtf(aVector.x * aVector.x + aVector.y * aVector.y));
+}
 }
 }   // namespace f4m_1424e9fc0
 

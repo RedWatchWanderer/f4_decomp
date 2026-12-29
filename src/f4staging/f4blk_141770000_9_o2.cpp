@@ -44,11 +44,21 @@ void hknpMultithreadedSimulation::solve(hknpSimulationContext& simulationContext
 
 // @f4 0x1417790b0
 namespace f4m_1417790b0 {
-void FUN_14177bab0(void*, int, int);
+class hknpWorld;
 
-void FUN_1417790b0(void* apArg1, void* apArg2, int apArg3)
+class hknpMultithreadedSimulation
 {
-    FUN_14177bab0(apArg2, apArg3, 0);
+public:
+    virtual ~hknpMultithreadedSimulation();
+    virtual void checkConsistency(hknpWorld* world, int checkFlags);   // slot 3 in the game
+protected:
+    static void checkConsistencyOfCollisionCaches(hknpWorld* world, int checkFlags, bool allowNewGridsToBeInvalid);
+};
+
+// src: PC_PDB_2019 0x1417790b0
+void hknpMultithreadedSimulation::checkConsistency(hknpWorld* world, int checkFlags)
+{
+    checkConsistencyOfCollisionCaches(world, checkFlags, false);
 }
 }   // namespace f4m_1417790b0
 

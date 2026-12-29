@@ -139,21 +139,30 @@ void FUN_141ca8160(Object_141ca8160* object)
 
 // @f4 0x141ca8180
 namespace f4m_141ca8180 {
-struct Counter_141ca8180 {
-    unsigned int count;  // 00
-};
-
-struct Object_141ca8180 {
-    char unk00[0x50];
-    Counter_141ca8180* counter;  // 50
-};
-
-// src: reasoned; the counter value, or 0 without a counter. Name unknown.
-unsigned int FUN_141ca8180(const Object_141ca8180* object)
+class QueuedChildren
 {
-    Counter_141ca8180* counter = object->counter;
+public:
+    volatile unsigned int iNumChildrenFinished;   // 0x0
+};
+
+class QueuedFile
+{
+public:
+    virtual ~QueuedFile();
+private:
+    unsigned int GetChildCountFinished() const;
+
+public:
+    char pad08[0x48];
+    QueuedChildren* pChildren;   // 0x50
+};
+
+// src: PC_PDB_2019 0x141ca8180
+unsigned int QueuedFile::GetChildCountFinished() const
+{
+    QueuedChildren* counter = pChildren;
     if (counter) {
-        return counter->count;
+        return counter->iNumChildrenFinished;
     }
     return 0;
 }
@@ -161,27 +170,48 @@ unsigned int FUN_141ca8180(const Object_141ca8180* object)
 
 // @f4 0x141ca81a0
 namespace f4m_141ca81a0 {
-class AddCellGrassTask;
+class QueuedFile
+{
+public:
+    virtual ~QueuedFile();
+private:
+    virtual void DoOnQueueMe();   // slot 10 in the game
+};
 
-void FUN_141ca81a0(AddCellGrassTask*)
+// src: PC_PDB_2019 0x141ca81a0
+void QueuedFile::DoOnQueueMe()
 {
 }
 }   // namespace f4m_141ca81a0
 
 // @f4 0x141ca81b0
 namespace f4m_141ca81b0 {
-class AddCellGrassTask;
+class QueuedFile
+{
+public:
+    virtual ~QueuedFile();
+private:
+    virtual void DoOnChildrenFinished();   // slot 11 in the game
+};
 
-void FUN_141ca81b0(AddCellGrassTask*)
+// src: PC_PDB_2019 0x141ca81b0
+void QueuedFile::DoOnChildrenFinished()
 {
 }
 }   // namespace f4m_141ca81b0
 
 // @f4 0x141ca81c0
 namespace f4m_141ca81c0 {
-class AddCellGrassTask;
+class QueuedFile
+{
+public:
+    virtual ~QueuedFile();
+private:
+    virtual void DoOnTaskFinished();   // slot 12 in the game
+};
 
-void FUN_141ca81c0(AddCellGrassTask*)
+// src: PC_PDB_2019 0x141ca81c0
+void QueuedFile::DoOnTaskFinished()
 {
 }
 }   // namespace f4m_141ca81c0
@@ -782,12 +812,25 @@ extern "C" void FUN_141ca88f0(Cls_141ca88f0* self, uint32_t a, void* b)
 
 // @f4 0x141ca8960
 namespace f4m_141ca8960 {
-void FUN_141ca7f00();
+enum IO_TASK_PRIORITY : int;
 
-void FUN_141ca8960(void)
+class QueuedFile
 {
-    FUN_141ca7f00();
-    return;
+public:
+    virtual ~QueuedFile();
+    virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);   // slot 7 in the game
+};
+
+class BSQueuedResourceCollectionBase : public QueuedFile
+{
+public:
+    virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141ca8960
+void BSQueuedResourceCollectionBase::Requeue(IO_TASK_PRIORITY aeNewPriority)
+{
+    QueuedFile::Requeue(aeNewPriority);
 }
 }   // namespace f4m_141ca8960
 
@@ -861,9 +904,16 @@ extern "C" void FUN_141ca89a0(FUN_141ca89a0_Struct* self)
 
 // @f4 0x141ca89f0
 namespace f4m_141ca89f0 {
-class BGSArtObjectCloneTask;
+class BSQueuedResourceCollectionBase
+{
+public:
+    virtual ~BSQueuedResourceCollectionBase();
+protected:
+    virtual void DoOnCanceled();   // slot 13 in the game
+};
 
-void FUN_141ca89f0(BGSArtObjectCloneTask*)
+// src: PC_PDB_2019 0x141ca89f0
+void BSQueuedResourceCollectionBase::DoOnCanceled()
 {
 }
 }   // namespace f4m_141ca89f0
@@ -1111,18 +1161,32 @@ void FUN_141ca8b80(__int64 a0)
 
 // @f4 0x141ca8b90
 namespace f4m_141ca8b90 {
-class BGSQueuedGrassModelHandles;
+class BSQueuedResourceCollectionBase
+{
+public:
+    virtual ~BSQueuedResourceCollectionBase();
+protected:
+    virtual void DoOnCollectionFinished();   // slot 14 in the game
+};
 
-void FUN_141ca8b90(BGSQueuedGrassModelHandles*)
+// src: PC_PDB_2019 0x141ca8b90
+void BSQueuedResourceCollectionBase::DoOnCollectionFinished()
 {
 }
 }   // namespace f4m_141ca8b90
 
 // @f4 0x141ca8ba0
 namespace f4m_141ca8ba0 {
-class BGSQueuedGrassModelHandles;
+class BSQueuedResourceCollectionBase
+{
+public:
+    virtual ~BSQueuedResourceCollectionBase();
+protected:
+    virtual void DoRequestHandles();   // slot 15 in the game
+};
 
-void FUN_141ca8ba0(BGSQueuedGrassModelHandles*)
+// src: PC_PDB_2019 0x141ca8ba0
+void BSQueuedResourceCollectionBase::DoRequestHandles()
 {
 }
 }   // namespace f4m_141ca8ba0

@@ -268,10 +268,18 @@ BSLimbIKModifierUtility* FUN_14081c4f0(BSLimbIKModifierUtility* object)
 
 // @f4 0x14081c570
 namespace f4m_14081c570 {
-extern float DAT_14374c198;  // a float setting or constant
+extern const float DAT_14374c198;   // fHk2BSScaleSC
 
-// src: reasoned name (one instance of a value getter). Returns the float.
-float FUN_14081c570()
+class BSLimbIKModifierUtility
+{
+public:
+    virtual ~BSLimbIKModifierUtility();
+private:
+    virtual float GetConversionScaleImpl();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14081c570
+float BSLimbIKModifierUtility::GetConversionScaleImpl()
 {
     return DAT_14374c198;
 }

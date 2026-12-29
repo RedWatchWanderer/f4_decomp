@@ -655,23 +655,49 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream& kStream)
 
 // @f4 0x141c27af0
 namespace f4m_141c27af0 {
-void FUN_141c29d10();
+class NiStream;
 
-void FUN_141c27af0(void)
+class NiBlendInterpolator
 {
-    FUN_141c29d10();
-    return;
+public:
+    virtual ~NiBlendInterpolator();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiBlendAccumTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c27af0
+void NiBlendAccumTransformInterpolator::LinkObject(NiStream& kStream)
+{
+    NiBlendInterpolator::LinkObject(kStream);
 }
 }   // namespace f4m_141c27af0
 
 // @f4 0x141c27b00
 namespace f4m_141c27b00 {
-void FUN_141c29d20();
+class NiStream;
 
-void FUN_141c27b00(void)
+class NiBlendInterpolator
 {
-    FUN_141c29d20();
-    return;
+public:
+    virtual ~NiBlendInterpolator();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiBlendAccumTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c27b00
+bool NiBlendAccumTransformInterpolator::RegisterStreamables(NiStream& kStream)
+{
+    return NiBlendInterpolator::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c27b00
 
@@ -799,9 +825,15 @@ void FUN_141c27c80(Object* apThis)
 
 // @f4 0x141c27eb0
 namespace f4m_141c27eb0 {
-class NiBlendAccumTransformInterpolator;
+class NiBlendAccumTransformInterpolator
+{
+public:
+    virtual ~NiBlendAccumTransformInterpolator();
+    virtual bool IsTransformValueSupported() const;   // slot 51 in the game
+};
 
-bool FUN_141c27eb0(const NiBlendAccumTransformInterpolator*)
+// src: PC_PDB_2019 0x141c27eb0
+bool NiBlendAccumTransformInterpolator::IsTransformValueSupported() const
 {
     return true;
 }

@@ -693,11 +693,21 @@ void hkOstream::setStreamWriter(hkStreamWriter* newWriter)
 
 // @f4 0x14174d820
 namespace f4m_14174d820 {
-extern unsigned char DAT_145b06b10[];
+class hkClass;
 
-void* FUN_14174d820()
+extern hkClass DAT_145b06b10;   // hkOstreamClass
+
+class hkOstream
 {
-    return DAT_145b06b10;
+public:
+    virtual ~hkOstream();
+    virtual const hkClass* getClassType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14174d820
+const hkClass* hkOstream::getClassType() const
+{
+    return &DAT_145b06b10;
 }
 }   // namespace f4m_14174d820
 

@@ -5,52 +5,123 @@
 
 // @f4 0x14241a0c0
 namespace f4m_14241a0c0 {
-// Always false (a trivial override).
-bool FUN_14241a0c0()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
+{
+public:
+    virtual ~ASIMEManager();
+    virtual bool AcquireCandidateList();   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x14241a0c0
+bool ASIMEManager::AcquireCandidateList()
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14241a0c0
 
 // @f4 0x14241a790
 namespace f4m_14241a790 {
-// Does nothing (an empty override or callback).
-void FUN_14241a790()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastDisplayStatusWindow(const char* pString);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x14241a790
+void ASIMEManager::BroadcastDisplayStatusWindow(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a790
 
 // @f4 0x14241a7a0
 namespace f4m_14241a7a0 {
-void FUN_14241a940(void*, void*, const char*, const char*);
-
-void FUN_14241a7a0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
 {
-    FUN_14241a940(apArg1, apArg2, "DisplayStatusWindow", "StatusWindow");
+public:
+    virtual ~IMEManager();
+    virtual void BroadcastDisplayStatusWindow(const char* pString);   // slot 12 in the game
+private:
+    void DispatchEvent(const char* message, const char* messageType, const char* type);
+};
+
+// src: PC_PDB_2019 0x14241a7a0
+void IMEManager::BroadcastDisplayStatusWindow(const char* pString)
+{
+    DispatchEvent(pString, "DisplayStatusWindow", "StatusWindow");
+}
+}
+}
 }
 }   // namespace f4m_14241a7a0
 
 // @f4 0x14241a7c0
 namespace f4m_14241a7c0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a7c0()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastIMEConversion(const wchar_t* pString);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14241a7c0
+void ASIMEManager::BroadcastIMEConversion(const wchar_t* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a7c0
 
 // @f4 0x14241a7d0
 namespace f4m_14241a7d0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a7d0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
 {
+public:
+    virtual ~IMEManager();
+    virtual void BroadcastIMEConversion(const wchar_t* pString);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14241a7d0
+void IMEManager::BroadcastIMEConversion(const wchar_t* pString)
+{
+}
+}
+}
 }
 }   // namespace f4m_14241a7d0
 
 // @f4 0x14241a7e0
 namespace f4m_14241a7e0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a7e0()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastRemoveStatusWindow(const char* pString);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x14241a7e0
+void ASIMEManager::BroadcastRemoveStatusWindow(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a7e0
 
@@ -67,9 +138,20 @@ void StatusWindowRemoveStatusWindow(void* first, void* second)
 
 // @f4 0x14241a810
 namespace f4m_14241a810 {
-// Does nothing (an empty override or callback).
-void FUN_14241a810()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastSetConversionStatus(const char* pString);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x14241a810
+void ASIMEManager::BroadcastSetConversionStatus(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a810
 
@@ -86,9 +168,20 @@ void StatusWindowSetConversionStatus(void* first, void* second)
 
 // @f4 0x14241a840
 namespace f4m_14241a840 {
-// Does nothing (an empty override or callback).
-void FUN_14241a840()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastSetCurrentInputLanguage(const char* pString);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x14241a840
+void ASIMEManager::BroadcastSetCurrentInputLanguage(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a840
 
@@ -105,9 +198,20 @@ void LangBarSetCurrentInputLanguage(void* first, void* second)
 
 // @f4 0x14241a870
 namespace f4m_14241a870 {
-// Does nothing (an empty override or callback).
-void FUN_14241a870()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastSetIMEName(const char* pString);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x14241a870
+void ASIMEManager::BroadcastSetIMEName(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a870
 
@@ -124,9 +228,20 @@ void LangBarSetIMEName(void* first, void* second)
 
 // @f4 0x14241a8a0
 namespace f4m_14241a8a0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a8a0()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastSetSupportedIMEs(const char* pString);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x14241a8a0
+void ASIMEManager::BroadcastSetSupportedIMEs(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a8a0
 
@@ -143,9 +258,20 @@ void LangBarSetSupportedIMENames(void* first, void* second)
 
 // @f4 0x14241a8d0
 namespace f4m_14241a8d0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a8d0()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastSetSupportedLanguages(const char* pString);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x14241a8d0
+void ASIMEManager::BroadcastSetSupportedLanguages(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a8d0
 
@@ -162,9 +288,20 @@ void LangBarSetSupportedLanguages(void* first, void* second)
 
 // @f4 0x14241a900
 namespace f4m_14241a900 {
-// Does nothing (an empty override or callback).
-void FUN_14241a900()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void BroadcastSwitchLanguage(const char* pString);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14241a900
+void ASIMEManager::BroadcastSwitchLanguage(const char* pString)
+{
+}
+}
 }
 }   // namespace f4m_14241a900
 
@@ -181,31 +318,45 @@ void StatusWindowSetCurrentLanguage(void* first, void* second)
 
 // @f4 0x14241a930
 namespace f4m_14241a930 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint8_t unk58;
+namespace Scaleform {
+namespace GFx {
+class IMEManagerBase
+{
+public:
+    virtual ~IMEManagerBase();
+    bool CheckCandListExists();
+
+    char pad08[0x50];
+    bool bCheckIMEExists;   // 0x58
 };
 
-unsigned int FUN_14241a930(UnkObject* self) {
-    return self->unk58;
+// src: PC_PDB_2019 0x14241a930
+bool IMEManagerBase::CheckCandListExists()
+{
+    return bCheckIMEExists;
+}
+}
 }
 }   // namespace f4m_14241a930
 
 // @f4 0x14241abb0
 namespace f4m_14241abb0 {
-// Does nothing (an empty override or callback).
-void FUN_14241abb0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class NotifyLoadInitCandidateList
 {
+public:
+    virtual ~NotifyLoadInitCandidateList();
+    virtual void ErrorEventCallback();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14241abb0
+void NotifyLoadInitCandidateList::ErrorEventCallback()
+{
+}
+}
+}
 }
 }   // namespace f4m_14241abb0
 
@@ -244,9 +395,23 @@ uint64_t FUN_14241ace0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14241ad00
 namespace f4m_14241ad00 {
-// FUN_14241ad00: unknown purpose; returns 0.
-int FUN_14241ad00()
+namespace Scaleform {
+namespace GFx {
+class InteractiveObject;
+class Movie;
+
+class ASIMEManager
 {
-    return 0;
+public:
+    virtual ~ASIMEManager();
+    virtual InteractiveObject* HandleFocus(Movie* pmovie, InteractiveObject* poldFocusedItem, InteractiveObject* pnewFocusingItem, InteractiveObject* ptopMostItem);   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x14241ad00
+InteractiveObject* ASIMEManager::HandleFocus(Movie* pmovie, InteractiveObject* poldFocusedItem, InteractiveObject* pnewFocusingItem, InteractiveObject* ptopMostItem)
+{
+    return NULL;
+}
+}
 }
 }   // namespace f4m_14241ad00

@@ -8,10 +8,23 @@
 
 // @f4 0x1414a61c0
 namespace f4m_1414a61c0 {
-// Always true (a trivial override).
-bool FUN_1414a61c0()
+class BSAnimationDBData;
+
+namespace BSResource {
+struct ID;
+}
+
+namespace BShkbHkxDB {
+struct DBTraits
+{
+    static bool IsReleasable(const BSResource::ID&, const BSAnimationDBData*);
+};
+
+// src: PC_PDB_2019 0x1414a61c0
+bool DBTraits::IsReleasable(const BSResource::ID&, const BSAnimationDBData*)
 {
     return true;
+}
 }
 }   // namespace f4m_1414a61c0
 
@@ -164,9 +177,19 @@ ProjectDBData* ProjectDBData::FUN_1414a61d0()
 
 // @f4 0x1414a6680
 namespace f4m_1414a6680 {
-void* FUN_1414a6680(void* value)
+namespace BShkbHkxDB {
+class ProjectDBData
 {
-    return value;
+public:
+    virtual ~ProjectDBData();
+    virtual ProjectDBData* QProjectData();   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1414a6680
+ProjectDBData* ProjectDBData::QProjectData()
+{
+    return this;
+}
 }
 }   // namespace f4m_1414a6680
 

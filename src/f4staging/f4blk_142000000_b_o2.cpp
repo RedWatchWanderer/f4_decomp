@@ -7,15 +7,29 @@
 
 // @f4 0x14200b020
 namespace f4m_14200b020 {
-extern void* DAT_145b07bc8;
-extern int DAT_145b07bd0;
-extern const float DAT_142c52e94;
+class hkDebugDisplay;
+class hkVector4f;
 
-void FUN_1418e8660(void* manager, void* arg, float radius, int color, int flags, int extra);
+extern hkDebugDisplay* DAT_145b07bc8;   // hkSingleton<hkDebugDisplay>::s_instance
+extern const float DAT_142c52e94;   // 1e+01f
+extern int DAT_145b07bd0;   // hkDebugDisplayProcess::m_tag
 
-void FUN_14200b020(void* arg)
+class hkDebugDisplay
 {
-    FUN_1418e8660(DAT_145b07bc8, arg, DAT_142c52e94, 0xff4982b8, 0, DAT_145b07bd0);
+public:
+    void displayStar(const hkVector4f& position, float scale, unsigned int color, int id, int tag);
+};
+
+class BSLookAtModifierUtils
+{
+protected:
+    static void DrawDebugTargetLocation(const hkVector4f& arTargetLocationWSC);
+};
+
+// src: PC_PDB_2019 0x14200b020
+void BSLookAtModifierUtils::DrawDebugTargetLocation(const hkVector4f& arTargetLocationWSC)
+{
+    DAT_145b07bc8->displayStar(arTargetLocationWSC, DAT_142c52e94, 0xff4982b8, 0, DAT_145b07bd0);
 }
 }   // namespace f4m_14200b020
 

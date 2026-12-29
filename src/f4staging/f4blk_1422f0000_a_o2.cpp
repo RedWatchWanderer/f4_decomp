@@ -698,11 +698,21 @@ int Stream::OpenTag_1422fa480() {
 
 // @f4 0x1422fa580
 namespace f4m_1422fa580 {
-void FUN_1422fa590(void*, int);
-
-void FUN_1422fa580(void* apArg1)
+namespace Scaleform {
+namespace GFx {
+class Stream
 {
-    FUN_1422fa590(apArg1, 1);
+private:
+    bool PopulateBuffer(int size);
+    bool PopulateBuffer1();
+};
+
+// src: PC_PDB_2019 0x1422fa580
+bool Stream::PopulateBuffer1()
+{
+    return PopulateBuffer(1);
+}
+}
 }
 }   // namespace f4m_1422fa580
 

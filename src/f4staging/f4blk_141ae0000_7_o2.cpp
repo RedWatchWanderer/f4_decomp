@@ -416,9 +416,15 @@ extern "C" void FUN_141ae7650(RefCounted_14042ddc0* self)
 
 // @f4 0x141ae76a0
 namespace f4m_141ae76a0 {
-class BSNullImplAudio;
+class BSAudio
+{
+public:
+    virtual ~BSAudio();
+    virtual void ReleaseMonitor(unsigned int);   // slot 10 in the game
+};
 
-void FUN_141ae76a0(BSNullImplAudio*)
+// src: PC_PDB_2019 0x141ae76a0
+void BSAudio::ReleaseMonitor(unsigned int)
 {
 }
 }   // namespace f4m_141ae76a0

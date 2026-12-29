@@ -520,8 +520,16 @@ void FUN_14108cda0(FloatHolder_14108cda0* holder)
 
 // @f4 0x14108cdc0
 namespace f4m_14108cdc0 {
-// Does nothing (an empty override or callback).
-void FUN_14108cdc0()
+class TESObjectWEAP;
+
+class CombatState
+{
+public:
+    void ReloadingWeapon(TESObjectWEAP*, bool);
+};
+
+// src: PC_PDB_2019 0x14108cdc0
+void CombatState::ReloadingWeapon(TESObjectWEAP*, bool)
 {
 }
 }   // namespace f4m_14108cdc0
@@ -580,8 +588,16 @@ void Obj_14108cdf0::FUN_14108cdf0(float unused, float delta) {
 
 // @f4 0x14108ce60
 namespace f4m_14108ce60 {
-// Does nothing (an empty override or callback).
-void FUN_14108ce60()
+class TESObjectREFR;
+
+class CombatState
+{
+public:
+    void PreActivateReference(TESObjectREFR* apRef);
+};
+
+// src: PC_PDB_2019 0x14108ce60
+void CombatState::PreActivateReference(TESObjectREFR* apRef)
 {
 }
 }   // namespace f4m_14108ce60

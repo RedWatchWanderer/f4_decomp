@@ -1021,18 +1021,35 @@ hkObj* target_141769b50(hkObj* self, uint32_t flags) {
 
 // @f4 0x141769bb0
 namespace f4m_141769bb0 {
-class ErrorCommandDispatcher;
+class hkCommand;
 
-void FUN_141769bb0(ErrorCommandDispatcher*)
+class ErrorCommandDispatcher
+{
+public:
+    virtual ~ErrorCommandDispatcher();
+    virtual void exec(const hkCommand& command);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141769bb0
+void ErrorCommandDispatcher::exec(const hkCommand& command)
 {
 }
 }   // namespace f4m_141769bb0
 
 // @f4 0x141769bc0
 namespace f4m_141769bc0 {
-class ErrorCommandDispatcher;
+class hkCommand;
+class hkOstream;
 
-void FUN_141769bc0(ErrorCommandDispatcher*)
+class ErrorCommandDispatcher
+{
+public:
+    virtual ~ErrorCommandDispatcher();
+    virtual void print(const hkCommand& command, hkOstream& stream) const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141769bc0
+void ErrorCommandDispatcher::print(const hkCommand& command, hkOstream& stream) const
 {
 }
 }   // namespace f4m_141769bc0
@@ -1300,8 +1317,15 @@ ConstructedObject* FUN_141769e30(ConstructedObject* object)
 
 // @f4 0x141769e60
 namespace f4m_141769e60 {
-// Fixed result: always reports four.
-int FUN_141769e60()
+class hknpDefaultBroadPhaseConfig
+{
+public:
+    virtual ~hknpDefaultBroadPhaseConfig();
+    virtual int getNumLayers() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141769e60
+int hknpDefaultBroadPhaseConfig::getNumLayers() const
 {
     return 4;
 }

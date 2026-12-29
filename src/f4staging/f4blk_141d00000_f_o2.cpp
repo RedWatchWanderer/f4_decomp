@@ -713,22 +713,45 @@ unsigned int BSGraphics::Renderer::GetTextureDataSize(const Texture* apTexture)
 
 // @f4 0x141d0f7e0
 namespace f4m_141d0f7e0 {
-void FUN_141d0f680();
+namespace BSGraphics {
+class Texture;
 
-void FUN_141d0f7e0(void)
+class Renderer
 {
-    FUN_141d0f680();
-    return;
+public:
+    unsigned int GetTextureDataSize(const Texture* apTexture);
+    unsigned int GetTextureTotalSize(const Texture* apTexture);
+};
+
+// src: PC_PDB_2019 0x141d0f7e0
+unsigned int Renderer::GetTextureTotalSize(const Texture* apTexture)
+{
+    return GetTextureDataSize(apTexture);
+}
 }
 }   // namespace f4m_141d0f7e0
 
 // @f4 0x141d0f7f0
 namespace f4m_141d0f7f0 {
-// movzx eax, byte ptr [rdx + 0x3c]. // src: reasoned name
-
-unsigned char FUN_141d0f7f0(void* self, void* a2)
+namespace BSGraphics {
+class Texture
 {
-    return *(unsigned char*)((char*)a2 + 0x3c);
+public:
+    char pad00[0x3c];
+    unsigned char uiMinLOD;   // 0x3C
+};
+
+class Renderer
+{
+public:
+    unsigned short GetTextureMinLOD(Texture* apTexture);
+};
+
+// src: PC_PDB_2019 0x141d0f7f0
+unsigned short Renderer::GetTextureMinLOD(Texture* apTexture)
+{
+    return apTexture->uiMinLOD;
+}
 }
 }   // namespace f4m_141d0f7f0
 

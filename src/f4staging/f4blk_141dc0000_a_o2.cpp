@@ -410,10 +410,17 @@ void FUN_141dca470(Object_141dca470* object, Record_141dca470* record)
 
 // @f4 0x141dca560
 namespace f4m_141dca560 {
-class bhkCharRigidBodyController;
+class NiUpdateData;
 
-// src: RTTI (slot 41 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dca560(bhkCharRigidBodyController* object)
+class bhkCharRigidBodyController
+{
+public:
+    virtual ~bhkCharRigidBodyController();
+    virtual void UpdateWorldData(NiUpdateData&);   // slot 41 in the game
+};
+
+// src: PC_PDB_2019 0x141dca560
+void bhkCharRigidBodyController::UpdateWorldData(NiUpdateData&)
 {
 }
 }   // namespace f4m_141dca560
@@ -1494,9 +1501,18 @@ uint64_t FUN_141dcaf70(uint64_t arg1)
 
 // @f4 0x141dcafe0
 namespace f4m_141dcafe0 {
-extern float DAT_142c67568;
+extern float DAT_142c67568;   // 0.75f
 
-float FUN_141dcafe0()
+class bhkCharRigidBodyController
+{
+public:
+    virtual ~bhkCharRigidBodyController();
+private:
+    virtual float GetVDBAlpha() const;   // slot 68 in the game
+};
+
+// src: PC_PDB_2019 0x141dcafe0
+float bhkCharRigidBodyController::GetVDBAlpha() const
 {
     return DAT_142c67568;
 }
@@ -1504,8 +1520,16 @@ float FUN_141dcafe0()
 
 // @f4 0x141dcaff0
 namespace f4m_141dcaff0 {
-// Always returns zero.
-float FUN_141dcaff0()
+class bhkCharRigidBodyController
+{
+public:
+    virtual ~bhkCharRigidBodyController();
+private:
+    virtual float GetKeepDistanceImpl() const;   // slot 49 in the game
+};
+
+// src: PC_PDB_2019 0x141dcaff0
+float bhkCharRigidBodyController::GetKeepDistanceImpl() const
 {
     return 0.0f;
 }

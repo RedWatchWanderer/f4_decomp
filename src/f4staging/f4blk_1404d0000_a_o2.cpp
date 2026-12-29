@@ -376,28 +376,39 @@ bool Cmd_IsInRobotWorkbench_Eval(ConditionCheckParams& params, void* param1, voi
 
 // @f4 0x1404da5c0
 namespace f4m_1404da5c0 {
-extern int DAT_1459d9cf0;
-extern int DAT_1459d9cf4;
-extern void* DAT_1459d9ce0;
-extern void* DAT_1459d9ce8;
-extern void* DAT_1459d9cf8;
-extern void* DAT_1459d9d00;
-extern void* DAT_1459d9d08;
-extern void* DAT_1459d9d10;
-extern void* DAT_1459d9d18;
+class BGSVoiceType;
+class TESBoundObject;
+class TESFaction;
+class TESObjectREFR;
 
-int FUN_1404da5c0()
+extern TESFaction* DAT_1459d9ce0;   // pFaction
+extern TESObjectREFR* DAT_1459d9ce8;   // pInFactionRef
+extern float DAT_1459d9cf0;   // fInFaction
+extern TESBoundObject* DAT_1459d9cf8;   // pOPTidobj
+extern TESObjectREFR* DAT_1459d9d00;   // pOPTidref
+extern BGSVoiceType* DAT_1459d9d08;   // pOPTvoice
+extern TESObjectREFR* DAT_1459d9d10;   // pOPTvoiceref
+extern TESObjectREFR* DAT_1459d9d18;   // pIsPlayableRaceRef
+extern float DAT_1459d9cf4;   // fIsPlayableRace
+
+class Script
 {
-    DAT_1459d9ce0 = 0;
-    DAT_1459d9ce8 = 0;
+public:
+    static void ClearCachedValues();
+};
+
+// src: PC_PDB_2019 0x1404da5c0
+void Script::ClearCachedValues()
+{
+    DAT_1459d9ce0 = NULL;
+    DAT_1459d9ce8 = NULL;
     DAT_1459d9cf0 = 0;
-    DAT_1459d9cf8 = 0;
-    DAT_1459d9d00 = 0;
-    DAT_1459d9d08 = 0;
-    DAT_1459d9d10 = 0;
-    DAT_1459d9d18 = 0;
+    DAT_1459d9cf8 = NULL;
+    DAT_1459d9d00 = NULL;
+    DAT_1459d9d08 = NULL;
+    DAT_1459d9d10 = NULL;
+    DAT_1459d9d18 = NULL;
     DAT_1459d9cf4 = 0;
-    return 0;
 }
 }   // namespace f4m_1404da5c0
 

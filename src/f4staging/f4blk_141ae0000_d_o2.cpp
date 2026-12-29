@@ -1281,49 +1281,59 @@ void FUN_141aedd90(Unk1402cd100* self, uint32_t* value, void* extra)
 
 // @f4 0x141aedea0
 namespace f4m_141aedea0 {
-// src: reasoned; scales the float by 1000.0 and truncates it to an int. Name unknown.
-int FUN_141aedea0(float value)
+namespace BSAudioUtil {
+// src: PC_PDB_2019 0x141aedea0
+unsigned int SecondsToMilliseconds(float afSeconds)
 {
-    return (int)(value * 1000.0f);
+    return (int)(afSeconds * 1000.0f);
+}
 }
 }   // namespace f4m_141aedea0
 
 // @f4 0x141aedec0
 namespace f4m_141aedec0 {
-// src: reasoned; clamps the value to 16 bits. Name unknown.
-unsigned short FUN_141aedec0(unsigned int value)
+namespace BSAudioUtil {
+// src: PC_PDB_2019 0x141aedec0
+unsigned short ClampFadeTimeMS(unsigned int auiMilliseconds)
 {
-    return (unsigned short)(value > 0xffff ? 0xffff : value);
+    return (unsigned short)(auiMilliseconds > 0xffff ? 0xffff : auiMilliseconds);
+}
 }
 }   // namespace f4m_141aedec0
 
 // @f4 0x141aedee0
 namespace f4m_141aedee0 {
-// src: reasoned; scales the float by 1000.0, truncates and clamps it to 0xffff. Name unknown.
-unsigned int FUN_141aedee0(float value)
+namespace BSAudioUtil {
+// src: PC_PDB_2019 0x141aedee0
+unsigned short ClampFadeTimeSeconds(float afSeconds)
 {
-    unsigned int v = (int)(value * 1000.0f);
+    unsigned int v = (int)(afSeconds * 1000.0f);
     return v > 0xffff ? 0xffff : v;
+}
 }
 }   // namespace f4m_141aedee0
 
 // @f4 0x141aedf00
 namespace f4m_141aedf00 {
-extern const float DAT_1438423e4;
+extern const float DAT_1438423e4;   // fDecibelsPerMillibelC
 
-// src: reasoned; the 16-bit value times the global factor. Name unknown.
-float FUN_141aedf00(const unsigned short* value)
+namespace BSAudioUtil {
+// src: PC_PDB_2019 0x141aedf00
+float MillibelsToDecibels(const unsigned short& ausrMillibels)
 {
-    return (float)*value * DAT_1438423e4;
+    return (float)ausrMillibels * DAT_1438423e4;
+}
 }
 }   // namespace f4m_141aedf00
 
 // @f4 0x141aedf20
 namespace f4m_141aedf20 {
-// src: reasoned; scales the float by 100.0 and truncates it to an unsigned value. Name unknown.
-unsigned int FUN_141aedf20(float value)
+namespace BSAudioUtil {
+// src: PC_PDB_2019 0x141aedf20
+unsigned short DecibelsToMillibels(float afDecibels)
 {
-    return (unsigned int)(value * 100.0f);
+    return (unsigned int)(afDecibels * 100.0f);
+}
 }
 }   // namespace f4m_141aedf20
 

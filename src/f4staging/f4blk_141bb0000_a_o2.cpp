@@ -334,8 +334,16 @@ void FUN_141bba360()
 
 // @f4 0x141bba380
 namespace f4m_141bba380 {
-// Does nothing (an empty override or callback).
-void FUN_141bba380()
+class NiSearchPath;
+
+class NiStream
+{
+public:
+    void SetSearchPath(NiSearchPath*);
+};
+
+// src: PC_PDB_2019 0x141bba380
+void NiStream::SetSearchPath(NiSearchPath*)
 {
 }
 }   // namespace f4m_141bba380

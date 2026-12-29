@@ -80,9 +80,22 @@ Owner_142325090* FUN_142325090(Member_142325090* member)
 
 // @f4 0x1423250a0
 namespace f4m_1423250a0 {
-// Does nothing (an empty override or callback).
-void FUN_1423250a0()
+namespace Scaleform {
+namespace Render {
+struct TessMesh;
+
+class VertexPath
 {
+public:
+    virtual ~VertexPath();
+    virtual void GetMesh(unsigned int, TessMesh*) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1423250a0
+void VertexPath::GetMesh(unsigned int, TessMesh*) const
+{
+}
+}
 }
 }   // namespace f4m_1423250a0
 
@@ -179,28 +192,80 @@ void* FUN_1423250b0_Object::FUN_1423250b0() const
 
 // @f4 0x1423250e0
 namespace f4m_1423250e0 {
-// Returns zero.
-int FUN_1423250e0() { return 0; }
+namespace Scaleform {
+namespace Render {
+class VertexPath
+{
+public:
+    virtual ~VertexPath();
+    virtual unsigned int GetMeshCount() const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1423250e0
+unsigned int VertexPath::GetMeshCount() const
+{
+    return 0;
+}
+}
+}
 }   // namespace f4m_1423250e0
 
 // @f4 0x1423250f0
 namespace f4m_1423250f0 {
-// Returns zero.
-int FUN_1423250f0() { return 0; }
+namespace Scaleform {
+namespace Render {
+class VertexPath
+{
+public:
+    virtual ~VertexPath();
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1423250f0
+unsigned int VertexPath::GetMeshTriangleCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 }   // namespace f4m_1423250f0
 
 // @f4 0x142325100
 namespace f4m_142325100 {
-// Returns zero.
-int FUN_142325100() { return 0; }
+namespace Scaleform {
+namespace Render {
+class VertexPath
+{
+public:
+    virtual ~VertexPath();
+    virtual unsigned int GetMeshVertexCount(unsigned int) const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x142325100
+unsigned int VertexPath::GetMeshVertexCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 }   // namespace f4m_142325100
 
 // @f4 0x142325110
 namespace f4m_142325110 {
-// Returns its argument unchanged.
-void* FUN_142325110(void* object)
+namespace Scaleform {
+namespace Render {
+class TreeCacheRoot
 {
-    return object;
+public:
+    TreeCacheRoot* GetThis();
+};
+
+// src: PC_PDB_2019 0x142325110
+TreeCacheRoot* TreeCacheRoot::GetThis()
+{
+    return this;
+}
+}
 }
 }   // namespace f4m_142325110
 
@@ -239,22 +304,64 @@ void* Unk142325120::FUN_142325120()
 
 // @f4 0x142325130
 namespace f4m_142325130 {
-// Does nothing (an empty override or callback).
-void FUN_142325130()
+namespace Scaleform {
+namespace Render {
+class VertexPath
 {
+public:
+    virtual ~VertexPath();
+    virtual void GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const;   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x142325130
+void VertexPath::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
+{
+}
+}
 }
 }   // namespace f4m_142325130
 
 // @f4 0x142325140
 namespace f4m_142325140 {
-// Returns zero.
-int FUN_142325140() { return 0; }
+namespace Scaleform {
+namespace Render {
+class VertexPath
+{
+public:
+    virtual ~VertexPath();
+    virtual unsigned int GetVertexCount() const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x142325140
+unsigned int VertexPath::GetVertexCount() const
+{
+    return 0;
+}
+}
+}
 }   // namespace f4m_142325140
 
 // @f4 0x142325150
 namespace f4m_142325150 {
-// Returns zero.
-int FUN_142325150() { return 0; }
+namespace Scaleform {
+namespace Render {
+struct TessMesh;
+struct TessVertex;
+
+class VertexPath
+{
+public:
+    virtual ~VertexPath();
+    virtual unsigned int GetVertices(TessMesh*, TessVertex*, unsigned int) const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x142325150
+unsigned int VertexPath::GetVertices(TessMesh*, TessVertex*, unsigned int) const
+{
+    return 0;
+}
+}
+}
 }   // namespace f4m_142325150
 
 // @f4 0x142325160
@@ -538,9 +645,23 @@ Arg1* FUN_142325520(void*, Arg1* apArg1)
 
 // @f4 0x142325540
 namespace f4m_142325540 {
-// Does nothing (an empty override or callback).
-void FUN_142325540()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+
+class VertexPath
 {
+public:
+    virtual ~VertexPath();
+    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142325540
+void VertexPath::Transform(Matrix2x4<float> const&)
+{
+}
+}
 }
 }   // namespace f4m_142325540
 

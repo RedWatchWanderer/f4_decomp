@@ -267,18 +267,26 @@ bool Obj_14189a160::FUN_14189a160()
 
 // @f4 0x14189a220
 namespace f4m_14189a220 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x141];
-    unsigned char m141; // +0x141
+public:
+    char m_bool;   // 0x0
 };
 
-
-void FUN_14189a220(Object* apArg1)
+class hkbStateMachine
 {
-    apArg1->m141 = 1;
+public:
+    virtual ~hkbStateMachine();
+    virtual void startEcho(float echoDuration);   // slot 27 in the game
+
+    char pad08[0x139];
+    hkBool m_echoNextUpdate;   // 0x141
+};
+
+// src: PC_PDB_2019 0x14189a220
+void hkbStateMachine::startEcho(float echoDuration)
+{
+    m_echoNextUpdate.m_bool = 1;
 }
 }   // namespace f4m_14189a220
 

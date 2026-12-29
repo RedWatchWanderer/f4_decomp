@@ -102,21 +102,22 @@ void FUN_140f437a0_Object::FUN_140f437a0()
 
 // @f4 0x140f437d0
 namespace f4m_140f437d0 {
-struct Object;
-
-struct Object
+class PlayerControls
 {
-	char pad00[0x254];
-	float f254;
-	float f258;
+public:
+    virtual ~PlayerControls();
+    void SetCameraAutoRotation(float aDirectionX, float aDirectionY);
+
+    char pad08[0x24c];
+    float CameraAutoRotationX;   // 0x254
+    float CameraAutoRotationY;   // 0x258
 };
 
-
-
-void FUN_140f437d0(Object* apThis, float afArg1, float afArg2)
+// src: PC_PDB_2019 0x140f437d0
+void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY)
 {
-	apThis->f254 = afArg1;
-	apThis->f258 = afArg2;
+    CameraAutoRotationX = aDirectionX;
+    CameraAutoRotationY = aDirectionY;
 }
 }   // namespace f4m_140f437d0
 
@@ -473,9 +474,29 @@ uint64_t FUN_140f43f30(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140f43fe0
 namespace f4m_140f43fe0 {
-// FUN_140f43fe0: sets a bool flag at far offset 0x8c.
-// src: reasoned â€” immediate byte store to an unknown owner (Q4).
-void FUN_140f43fe0(void* self) { *(bool*)((char*)self + 0x8c) = true; }
+class BGSLoadGameBuffer;
+
+struct PlayerControlsData
+{
+    char pad00[0x48];
+    bool bCheckHeldStates;   // 0x48
+};
+
+class PlayerControls
+{
+public:
+    virtual ~PlayerControls();
+    void FinishLoadGame(BGSLoadGameBuffer*);
+
+    char pad08[0x3c];
+    PlayerControlsData Data;   // 0x44
+};
+
+// src: PC_PDB_2019 0x140f43fe0
+void PlayerControls::FinishLoadGame(BGSLoadGameBuffer*)
+{
+    Data.bCheckHeldStates = true;
+}
 }   // namespace f4m_140f43fe0
 
 // @f4 0x140f43ff0

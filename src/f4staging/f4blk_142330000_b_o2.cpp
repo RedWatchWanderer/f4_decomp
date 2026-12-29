@@ -144,9 +144,21 @@ void FUN_14233b120(ResetOwner* self)
 
 // @f4 0x14233b1b0
 namespace f4m_14233b1b0 {
-// Does nothing (an empty override or callback).
-void FUN_14233b1b0()
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+class ShaderManager
 {
+public:
+    void BeginScene();
+};
+
+// src: PC_PDB_2019 0x14233b1b0
+void ShaderManager::BeginScene()
+{
+}
+}
+}
 }
 }   // namespace f4m_14233b1b0
 
@@ -294,9 +306,21 @@ void FUN_14233b270(ListNodeHolder* self)
 
 // @f4 0x14233b330
 namespace f4m_14233b330 {
-// Does nothing (an empty override or callback).
-void FUN_14233b330()
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+class ShaderManager
 {
+public:
+    void EndScene();
+};
+
+// src: PC_PDB_2019 0x14233b330
+void ShaderManager::EndScene()
+{
+}
+}
+}
 }
 }   // namespace f4m_14233b330
 
@@ -710,12 +734,32 @@ bool Table_14233b780::FUN_14233b780(void* key, Value_14233b780* out)
 
 // @f4 0x14233b8d0
 namespace f4m_14233b8d0 {
-struct Obj {
-    char m_pad[0x37168];
-    int m_value;
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct ShaderDesc
+{
+    enum ShaderVersion : int;
 };
 
-int FUN_14233b8d0(Obj* self) { return self->m_value; }
+class ShaderManager
+{
+public:
+    virtual ~ShaderManager();
+    virtual ShaderDesc::ShaderVersion GetShaderVersion() const;   // slot 1 in the game
+
+    char pad08[0x37160];
+    ShaderDesc::ShaderVersion ShaderModel;   // 0x37168
+};
+
+// src: PC_PDB_2019 0x14233b8d0
+ShaderDesc::ShaderVersion ShaderManager::GetShaderVersion() const
+{
+    return ShaderModel;
+}
+}
+}
+}
 }   // namespace f4m_14233b8d0
 
 // @f4 0x14233b8e0

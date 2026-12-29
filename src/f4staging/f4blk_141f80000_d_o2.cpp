@@ -803,8 +803,19 @@ int FUN_141f8d6b0(void* a, void* b, int c)
 
 // @f4 0x141f8d6d0
 namespace f4m_141f8d6d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f8d6d0() {
+class hkTransformf;
+class hknpWorld;
+
+class hknpProjectileGun
+{
+public:
+    virtual ~hknpProjectileGun();
+    virtual void onGunFired(hknpWorld* world, const hkTransformf& viewTransform);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141f8d6d0
+void hknpProjectileGun::onGunFired(hknpWorld* world, const hkTransformf& viewTransform)
+{
 }
 }   // namespace f4m_141f8d6d0
 
@@ -816,8 +827,18 @@ void Obj_141f8d6e0::FUN_141f8d6e0(void*, const void*) { f |= 2; }
 
 // @f4 0x141f8d6f0
 namespace f4m_141f8d6f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f8d6f0() {
+class hknpWorld;
+
+class hknpGunProjectile
+{
+public:
+    virtual ~hknpGunProjectile();
+    virtual void onUpdate(hknpWorld* npWorld, float timeStep);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141f8d6f0
+void hknpGunProjectile::onUpdate(hknpWorld* npWorld, float timeStep)
+{
 }
 }   // namespace f4m_141f8d6f0
 
@@ -954,9 +975,15 @@ unsigned char* FUN_141f8d820(const void* context, unsigned char* value)
 
 // @f4 0x141f8d830
 namespace f4m_141f8d830 {
-class hclStretchLinkConstraintSetMx;
+class hclStretchLinkConstraintSetMx
+{
+public:
+    virtual ~hclStretchLinkConstraintSetMx();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f8d830(const hclStretchLinkConstraintSetMx*)
+// src: PC_PDB_2019 0x141f8d830
+unsigned int hclStretchLinkConstraintSetMx::spuElfsSupported() const
 {
     return 1u;
 }

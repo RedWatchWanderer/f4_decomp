@@ -85,9 +85,16 @@ void BSDFCompositeShader::FUN_142878120()
 
 // @f4 0x1428781b0
 namespace f4m_1428781b0 {
-unsigned int FUN_1428781b0(const void* context, unsigned int value)
+class BSDFCompositeShader
 {
-    return value & 0x7u;
+public:
+    unsigned int GetShaderDeclFromID(unsigned int auiID);
+};
+
+// src: PC_PDB_2019 0x1428781b0
+unsigned int BSDFCompositeShader::GetShaderDeclFromID(unsigned int auiID)
+{
+    return auiID & 0x7u;
 }
 }   // namespace f4m_1428781b0
 
@@ -132,9 +139,16 @@ void BSDFCompositeShader::GetTechniqueName(unsigned int auiTechniqueID, char* ap
 
 // @f4 0x1428782f0
 namespace f4m_1428782f0 {
-class BSDFCompositeShader;
+class BSDFCompositeShader
+{
+public:
+    virtual ~BSDFCompositeShader();
+protected:
+    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
+};
 
-unsigned int FUN_1428782f0(const BSDFCompositeShader*)
+// src: PC_PDB_2019 0x1428782f0
+unsigned int BSDFCompositeShader::GetBonesVertexConstant() const
 {
     return 3u;
 }
@@ -332,17 +346,20 @@ void FUN_142878560()
 
 // @f4 0x142878580
 namespace f4m_142878580 {
-extern uint8_t DAT_1438c9ef0;
-extern uint8_t DAT_146732958;
+extern bool DAT_1438c9ef0;   // the value of the setting bNVGodraysEnable
+extern bool DAT_146732958;   // NVGodrays::override_disable
 
-bool FUN_142878580()
+namespace NVGodrays {
+// src: PC_PDB_2019 0x142878580
+bool IsEnabled()
 {
-    if (DAT_1438c9ef0 != 0) {
-        if (DAT_146732958 == 0) {
+    if (DAT_1438c9ef0 != false) {
+        if (DAT_146732958 == false) {
             return true;
         }
     }
     return false;
+}
 }
 }   // namespace f4m_142878580
 

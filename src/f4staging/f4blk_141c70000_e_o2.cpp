@@ -128,13 +128,20 @@ extern "C" BSStripPSysData_141c7e0c0* FUN_141c7e0c0(BSStripPSysData_141c7e0c0* s
 
 // @f4 0x141c7e110
 namespace f4m_141c7e110 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c7d530();
+class NiObject;
 
-void FUN_141c7e110(void)
+class BSStripPSysData
 {
-    FUN_141c7d530();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSStripPSysData {
+// src: PC_PDB_2019 0x141c7e110
+NiObject* Create()
+{
+    return BSStripPSysData::CreateObject();
+}
 }
 }   // namespace f4m_141c7e110
 
@@ -239,37 +246,55 @@ void FUN_141c7ea50_Ring::FUN_141c7ea50()
 
 // @f4 0x141c7ea70
 namespace f4m_141c7ea70 {
-struct Ring_141c7ea70 {
-    char unk00[0x10];
-    int count;    // 10
-    int unk14;    // 14
-    int current;  // 18
+class BSStripPSysData
+{
+public:
+    class StripData
+    {
+    public:
+        void IncLastIndex();
+
+        char pad00[0x10];
+        int usMaxPointCount;   // 0x10
+        char pad14[0x4];
+        int iLastIndex;   // 0x18
+    };
+
 };
 
-// src: reasoned; advances the ring position by one, wrapping at the count. Name unknown.
-void FUN_141c7ea70(Ring_141c7ea70* ring)
+// src: PC_PDB_2019 0x141c7ea70
+void BSStripPSysData::StripData::IncLastIndex()
 {
-    int next = (ring->current + 1) % ring->count;
+    int next = (iLastIndex + 1) % usMaxPointCount;
     if (next < 0) {
-        next += ring->count;
+        next += usMaxPointCount;
     }
-    ring->current = next;
+    iLastIndex = next;
 }
 }   // namespace f4m_141c7ea70
 
 // @f4 0x141c7ea90
 namespace f4m_141c7ea90 {
-struct Ring_141c7ea90 {
-    char unk00[0x10];
-    int count;  // 10
+class BSStripPSysData
+{
+public:
+    class StripData
+    {
+    public:
+        int PrevIndex(int aiIndex);
+
+        char pad00[0x10];
+        int usMaxPointCount;   // 0x10
+    };
+
 };
 
-// src: reasoned; the ring position before the index, wrapping at the count. Name unknown.
-int FUN_141c7ea90(const Ring_141c7ea90* ring, int index)
+// src: PC_PDB_2019 0x141c7ea90
+int BSStripPSysData::StripData::PrevIndex(int aiIndex)
 {
-    int previous = (index - 1) % ring->count;
+    int previous = (aiIndex - 1) % usMaxPointCount;
     if (previous < 0) {
-        previous += ring->count;
+        previous += usMaxPointCount;
     }
     return previous;
 }

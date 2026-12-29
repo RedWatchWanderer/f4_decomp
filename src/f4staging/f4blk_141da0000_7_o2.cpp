@@ -356,13 +356,20 @@ int ResourceRegistrar::FUN_141da7b10(SharedResource* resource) {
 
 // @f4 0x141da7ec0
 namespace f4m_141da7ec0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141da6240();
+class NiObject;
 
-void FUN_141da7ec0(void)
+class BSClothExtraData
 {
-    FUN_141da6240();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSClothExtraData {
+// src: PC_PDB_2019 0x141da7ec0
+NiObject* Create()
+{
+    return BSClothExtraData::CreateObject();
+}
 }
 }   // namespace f4m_141da7ec0
 

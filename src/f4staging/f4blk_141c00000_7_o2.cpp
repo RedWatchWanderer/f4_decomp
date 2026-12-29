@@ -178,9 +178,15 @@ void* FUN_141c07570(void* apArg1, int apArg2)
 
 // @f4 0x141c07630
 namespace f4m_141c07630 {
-class NiOBBLeaf;
+class NiOBBLeaf
+{
+public:
+    virtual ~NiOBBLeaf();
+    virtual bool IsLeaf();   // slot 1 in the game
+};
 
-bool FUN_141c07630(const NiOBBLeaf*)
+// src: PC_PDB_2019 0x141c07630
+bool NiOBBLeaf::IsLeaf()
 {
     return true;
 }

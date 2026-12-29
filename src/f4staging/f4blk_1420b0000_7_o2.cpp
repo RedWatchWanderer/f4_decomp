@@ -1391,10 +1391,23 @@ Pickable<Instances::fl::XMLList> XMLSupportImpl::MakeXMLList() const
 
 // @f4 0x1420b7bf0
 namespace f4m_1420b7bf0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1420b7bf0()
+namespace Scaleform {
+namespace Render {
+class ImageData;
+
+class Image
+{
+public:
+    virtual ~Image();
+    virtual bool Map(ImageData* pdata, unsigned int levelIndex, unsigned int levelCount);   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x1420b7bf0
+bool Image::Map(ImageData* pdata, unsigned int levelIndex, unsigned int levelCount)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_1420b7bf0
 

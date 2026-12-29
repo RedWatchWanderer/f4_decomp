@@ -1464,18 +1464,32 @@ void ReferenceEffectController::FUN_140c7cf30()
 
 // @f4 0x140c7cf50
 namespace f4m_140c7cf50 {
-class ReferenceEffectController;
+class BSFixedString;
 
-// src: RTTI (slot 1 of ReferenceEffectController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7cf50(ReferenceEffectController* object)
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual void HandleEvent(const BSFixedString&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140c7cf50
+void ReferenceEffectController::HandleEvent(const BSFixedString&)
 {
 }
 }   // namespace f4m_140c7cf50
 
 // @f4 0x140c7cf60
 namespace f4m_140c7cf60 {
-// Returns a zero value.
-float FUN_140c7cf60()
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual float GetElapsedTime() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140c7cf60
+float ReferenceEffectController::GetElapsedTime() const
 {
     return 0.0f;
 }
@@ -1483,9 +1497,17 @@ float FUN_140c7cf60()
 
 // @f4 0x140c7cf70
 namespace f4m_140c7cf70 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_140c7cf70()
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual float GetScale() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140c7cf70
+float ReferenceEffectController::GetScale() const
 {
     return DAT_142c48d60;
 }
@@ -1493,10 +1515,17 @@ float FUN_140c7cf70()
 
 // @f4 0x140c7cf80
 namespace f4m_140c7cf80 {
-class ReferenceEffectController;
+class NiNode;
 
-// src: RTTI (slot 4 of ReferenceEffectController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7cf80(ReferenceEffectController* object)
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual void SwitchAttachedRoot(NiNode*, NiNode*);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140c7cf80
+void ReferenceEffectController::SwitchAttachedRoot(NiNode*, NiNode*)
 {
 }
 }   // namespace f4m_140c7cf80
@@ -1519,9 +1548,15 @@ const void* BGSProcedureRangeExecState::FUN_140c7cf90() const
 
 // @f4 0x140c7cfa0
 namespace f4m_140c7cfa0 {
-class ReferenceEffectController;
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual bool GetUseSourcePosition() const;   // slot 6 in the game
+};
 
-bool FUN_140c7cfa0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7cfa0
+bool ReferenceEffectController::GetUseSourcePosition() const
 {
     return false;
 }
@@ -1529,9 +1564,15 @@ bool FUN_140c7cfa0(const ReferenceEffectController*)
 
 // @f4 0x140c7cfb0
 namespace f4m_140c7cfb0 {
-class ReferenceEffectController;
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual bool GetNoInitialFlare() const;   // slot 7 in the game
+};
 
-bool FUN_140c7cfb0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7cfb0
+bool ReferenceEffectController::GetNoInitialFlare() const
 {
     return false;
 }
@@ -1539,9 +1580,15 @@ bool FUN_140c7cfb0(const ReferenceEffectController*)
 
 // @f4 0x140c7cfc0
 namespace f4m_140c7cfc0 {
-class ReferenceEffectController;
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual bool GetEffectPersists() const;   // slot 8 in the game
+};
 
-bool FUN_140c7cfc0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7cfc0
+bool ReferenceEffectController::GetEffectPersists() const
 {
     return true;
 }
@@ -1549,9 +1596,15 @@ bool FUN_140c7cfc0(const ReferenceEffectController*)
 
 // @f4 0x140c7cfd0
 namespace f4m_140c7cfd0 {
-class ReferenceEffectController;
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual bool GetGoryVisuals() const;   // slot 9 in the game
+};
 
-bool FUN_140c7cfd0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7cfd0
+bool ReferenceEffectController::GetGoryVisuals() const
 {
     return false;
 }
@@ -1559,10 +1612,17 @@ bool FUN_140c7cfd0(const ReferenceEffectController*)
 
 // @f4 0x140c7cfe0
 namespace f4m_140c7cfe0 {
-class ReferenceEffectController;
+class ReferenceEffect;
 
-// src: RTTI (slot 10 of ReferenceEffectController's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7cfe0(ReferenceEffectController* object)
+class ReferenceEffectController
+{
+public:
+    virtual ~ReferenceEffectController();
+    virtual void RemoveHitEffect(ReferenceEffect*);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x140c7cfe0
+void ReferenceEffectController::RemoveHitEffect(ReferenceEffect*)
 {
 }
 }   // namespace f4m_140c7cfe0

@@ -140,31 +140,43 @@ void FUN_140f52320(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140f52360
 namespace f4m_140f52360 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class IProcedureTreeExecState;
+
+class CustomActorPackageData
+{
+public:
+    virtual ~CustomActorPackageData();
+    virtual IProcedureTreeExecState* GetProcedureExecState();   // slot 2 in the game
+
+    char pad08[0x18];
+    IProcedureTreeExecState* pProcedureExecState;   // 0x20
 };
 
-void* FUN_140f52360(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x140f52360
+IProcedureTreeExecState* CustomActorPackageData::GetProcedureExecState()
+{
+    return pProcedureExecState;
 }
 }   // namespace f4m_140f52360
 
 // @f4 0x140f52370
 namespace f4m_140f52370 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class IProcedureTreeExecState;
+
+class CustomActorPackageData
+{
+public:
+    virtual ~CustomActorPackageData();
+    virtual void SetProcedureExecState(IProcedureTreeExecState& apProcedureExecState);   // slot 3 in the game
+
+    char pad08[0x18];
+    IProcedureTreeExecState* pProcedureExecState;   // 0x20
 };
 
-void FUN_140f52370(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x140f52370
+void CustomActorPackageData::SetProcedureExecState(IProcedureTreeExecState& apProcedureExecState)
+{
+    pProcedureExecState = &apProcedureExecState;
 }
 }   // namespace f4m_140f52370
 
@@ -466,19 +478,20 @@ unsigned int FUN_140f52800(const CustomActorPackageData*)
 
 // @f4 0x140f52810
 namespace f4m_140f52810 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
+class TESCustomPackageData
+{
+public:
+    virtual ~TESCustomPackageData();
+    unsigned int QVersion() const;
+
+    char pad08[0x30];
+    unsigned short iVersion;   // 0x38
 };
 
-unsigned int FUN_140f52810(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x140f52810
+unsigned int TESCustomPackageData::QVersion() const
+{
+    return iVersion;
 }
 }   // namespace f4m_140f52810
 
@@ -609,12 +622,27 @@ DialoguePackage::~DialoguePackage() {
 
 // @f4 0x140f52af0
 namespace f4m_140f52af0 {
-void FUN_140154540();
-
-void FUN_140f52af0(void)
+class TESForm
 {
-    FUN_140154540();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void Copy(TESForm* apCopy);   // slot 54 in the game
+};
+
+class TESPackage : public TESForm
+{
+};
+
+class DialoguePackage : public TESPackage
+{
+public:
+    virtual void Copy(TESForm* apCopy);   // slot 54 in the game
+};
+
+// src: PC_PDB_2019 0x140f52af0
+void DialoguePackage::Copy(TESForm* apCopy)
+{
+    TESForm::Copy(apCopy);
 }
 }   // namespace f4m_140f52af0
 
@@ -814,12 +842,29 @@ void FUN_140f52c80(DialoguePackageLoadView* package, DialoguePackageLoadBuffer* 
 
 // @f4 0x140f52d10
 namespace f4m_140f52d10 {
-void FUN_140152b90();
+class BGSLoadFormBuffer;
 
-void FUN_140f52d10(void)
+class TESForm
 {
-    FUN_140152b90();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 19 in the game
+};
+
+class TESPackage : public TESForm
+{
+};
+
+class DialoguePackage : public TESPackage
+{
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x140f52d10
+void DialoguePackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESForm::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140f52d10
 

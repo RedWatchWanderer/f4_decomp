@@ -715,12 +715,48 @@ void* FUN_14231e9d0(Unk14231e9d0* obj) {
 
 // @f4 0x14231e9e0
 namespace f4m_14231e9e0 {
-int FUN_14231e9e0(void* self) { return 33024; }
+namespace Scaleform {
+namespace GFx {
+class ButtonDef
+{
+public:
+    virtual ~ButtonDef();
+    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14231e9e0
+unsigned int ButtonDef::GetResourceTypeCode() const
+{
+    return 33024;
+}
+}
+}
 }   // namespace f4m_14231e9e0
 
 // @f4 0x14231e9f0
 namespace f4m_14231e9f0 {
-int FUN_14231e9f0(void* self) { return 6; }
+namespace Scaleform {
+namespace GFx {
+class CharacterDef
+{
+public:
+    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
+};
+
+class ButtonDef
+{
+public:
+    virtual ~ButtonDef();
+    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14231e9f0
+CharacterDef::CharacterDefType ButtonDef::GetType() const
+{
+    return CharacterDef::Button;
+}
+}
+}
 }   // namespace f4m_14231e9f0
 
 // @f4 0x14231eae0

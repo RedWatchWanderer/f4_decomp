@@ -11,12 +11,20 @@
 
 // @f4 0x140ea6590
 namespace f4m_140ea6590 {
-void FUN_140ec4430();
-
-void FUN_140ea6590(void)
+class PlayerCharacter
 {
-    FUN_140ec4430();
-    return;
+public:
+    void UpdateMainThread();
+};
+
+namespace PerkUtilities {
+void UpdateGrenadeTrajectory();
+}
+
+// src: PC_PDB_2019 0x140ea6590
+void PlayerCharacter::UpdateMainThread()
+{
+    PerkUtilities::UpdateGrenadeTrajectory();
 }
 }   // namespace f4m_140ea6590
 
@@ -615,10 +623,20 @@ bool PlayerCharacter::GetCanForceGreet()
 
 // @f4 0x140ea6b30
 namespace f4m_140ea6b30 {
-// Answers whether the flag at offset 0xcf0 is set.
-bool FUN_140ea6b30(const char* object)
+class PlayerCharacter
 {
-    return object[0xcf0] != 0;
+public:
+    virtual ~PlayerCharacter();
+    bool IsAMurderer() const;
+
+    char pad08[0xce8];
+    char cMurder;   // 0xCF0
+};
+
+// src: PC_PDB_2019 0x140ea6b30
+bool PlayerCharacter::IsAMurderer() const
+{
+    return cMurder != 0;
 }
 }   // namespace f4m_140ea6b30
 
@@ -643,16 +661,27 @@ extern "C" void FUN_140ea6b50(Self* self)
 
 // @f4 0x140ea6b70
 namespace f4m_140ea6b70 {
-struct Flags
+class PlayerCharacter
 {
-	char pad00[0xdfd];
-	unsigned char ucLow : 5;
-	unsigned char ucField : 1;
+public:
+    virtual ~PlayerCharacter();
+    virtual bool HasBeenAttacked();   // slot 262 in the game
+
+    char pad08[0xdf5];
+    bool bForceQuestTargetRepath : 1;   // 0xDFD
+    bool bSpeaking : 1;
+    bool bIsSleeping : 1;
+    bool bActorinSneakRange : 1;
+    bool bGreetingPlayer : 1;
+    bool bBeenAttacked : 1;
+    bool bAllowEGMCacheClear : 1;
+    bool bAiControlledToPos : 1;
 };
 
-bool FUN_140ea6b70(const Flags* apThis)
+// src: PC_PDB_2019 0x140ea6b70
+bool PlayerCharacter::HasBeenAttacked()
 {
-	return apThis->ucField;
+    return bBeenAttacked;
 }
 }   // namespace f4m_140ea6b70
 

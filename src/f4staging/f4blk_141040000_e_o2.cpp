@@ -11,15 +11,20 @@
 
 // @f4 0x14104e000
 namespace f4m_14104e000 {
-struct Self14104e000 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
-    float value;
+class CombatInventoryItemMelee
+{
+public:
+    virtual ~CombatInventoryItemMelee();
+    virtual float GetMaxRange() const;   // slot 6 in the game
+
+    char pad08[0x30];
+    float fMaxRange;   // 0x38
 };
 
-// src: reasoned - float accessor at offset 0x38
-float FUN_14104e000(Self14104e000* self)
+// src: PC_PDB_2019 0x14104e000
+float CombatInventoryItemMelee::GetMaxRange() const
 {
-    return self->value;
+    return fMaxRange;
 }
 }   // namespace f4m_14104e000
 
@@ -58,13 +63,23 @@ float CombatInventoryItemMelee::FUN_14104e010()
 
 // @f4 0x14104e030
 namespace f4m_14104e030 {
-extern "C" float DAT_1437229d0;
-struct Obj {
-    char m_pad_0[0x38];
-    float m_f;
+extern float DAT_1437229d0;   // the value of the setting fCombatInventoryMeleeEquipRange
+
+class CombatInventoryItemMelee
+{
+public:
+    virtual ~CombatInventoryItemMelee();
+    virtual float GetEquipRange() const;   // slot 8 in the game
+
+    char pad08[0x30];
+    float fMaxRange;   // 0x38
 };
 
-float FUN_14104e030(Obj* self) { return DAT_1437229d0 + self->m_f; }
+// src: PC_PDB_2019 0x14104e030
+float CombatInventoryItemMelee::GetEquipRange() const
+{
+    return DAT_1437229d0 + fMaxRange;
+}
 }   // namespace f4m_14104e030
 
 // @f4 0x14104e050
@@ -827,29 +842,52 @@ void* FUN_14104e7a0(UnkObject* self) {
 
 // @f4 0x14104e7b0
 namespace f4m_14104e7b0 {
-struct Self14104e7b0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
-    float value;
+class CombatRange
+{
+public:
+    float fMinRange;   // 0x0
 };
 
-// src: reasoned - float accessor at offset 0x40
-float FUN_14104e7b0(Self14104e7b0* self)
+class CombatInventoryItemRanged
 {
-    return self->value;
+public:
+    virtual ~CombatInventoryItemRanged();
+    virtual float GetMinRange() const;   // slot 5 in the game
+
+    char pad08[0x38];
+    CombatRange Range;   // 0x40
+};
+
+// src: PC_PDB_2019 0x14104e7b0
+float CombatInventoryItemRanged::GetMinRange() const
+{
+    return Range.fMinRange;
 }
 }   // namespace f4m_14104e7b0
 
 // @f4 0x14104e7c0
 namespace f4m_14104e7c0 {
-struct Self14104e7c0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int f040;
-    float value;
+class CombatRange
+{
+public:
+    char pad00[0x4];
+    float fMaxRange;   // 0x4
 };
 
-// src: reasoned - float accessor at offset 0x44
-float FUN_14104e7c0(Self14104e7c0* self)
+class CombatInventoryItemRanged
 {
-    return self->value;
+public:
+    virtual ~CombatInventoryItemRanged();
+    virtual float GetMaxRange() const;   // slot 6 in the game
+
+    char pad08[0x38];
+    CombatRange Range;   // 0x40
+};
+
+// src: PC_PDB_2019 0x14104e7c0
+float CombatInventoryItemRanged::GetMaxRange() const
+{
+    return Range.fMaxRange;
 }
 }   // namespace f4m_14104e7c0
 
@@ -876,24 +914,27 @@ float FUN_14104e7d0(C* self)
 
 // @f4 0x14104e7e0
 namespace f4m_14104e7e0 {
-// The object whose float at 0x44 is read.
-struct FloatHolder
+class CombatRange
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-    float value;
+public:
+    char pad00[0x4];
+    float fMaxRange;   // 0x4
 };
 
-float FUN_14104e7e0(FloatHolder* self)
+class CombatInventoryItemRanged
 {
-    return self->value;
+public:
+    virtual ~CombatInventoryItemRanged();
+    virtual float GetEquipRange() const;   // slot 8 in the game
+
+    char pad08[0x38];
+    CombatRange Range;   // 0x40
+};
+
+// src: PC_PDB_2019 0x14104e7e0
+float CombatInventoryItemRanged::GetEquipRange() const
+{
+    return Range.fMaxRange;
 }
 }   // namespace f4m_14104e7e0
 
@@ -1200,34 +1241,48 @@ void FUN_14104ec60(Obj* self, GrowBuffer* buffer)
 
 // @f4 0x14104ece0
 namespace f4m_14104ece0 {
-struct Object;
-
-struct Member40_Object
+class BGSLoadGameBuffer
 {
-	char data[0x8];
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-struct Member48_Object
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-	char data[0x8];
 };
 
-struct Object
+class CombatInventoryItemComposite
 {
-	char pad00[0x40];
-	Member40_Object k40;
-	Member48_Object k48;
+public:
+    virtual ~CombatInventoryItemComposite();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 4 in the game
+
+    char pad08[0x38];
 };
 
-void FUN_14104de40();
-void FUN_1408aaae0(void*, unsigned __int64);
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_14104ece0(Object* apThis, unsigned __int64 auiArg1)
+class CombatRange
 {
-	FUN_14104de40();
-	FUN_1408aaae0(&apThis->k40, auiArg1);
-	FUN_140d06e20(auiArg1, &apThis->k48, 4, 4);
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    char pad00[0x8];
+};
+
+class CombatInventoryItemRanged : public CombatInventoryItemComposite
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 4 in the game
+
+    CombatRange Range;   // 0x40
+    float fOptimalRange;   // 0x48
+};
+
+// src: PC_PDB_2019 0x14104ece0
+void CombatInventoryItemRanged::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    CombatInventoryItemComposite::LoadGame(apLoadGameBuffer);
+    Range.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&fOptimalRange, 4, 4);
 }
 }   // namespace f4m_14104ece0
 
@@ -1336,13 +1391,35 @@ Object* FUN_14104edf0(Object* apThis, unsigned __int64 auiArg1, unsigned __int64
 
 // @f4 0x14104ee30
 namespace f4m_14104ee30 {
-extern "C" float DAT_143722a00;
-struct Obj {
-    char m_pad_0[0x44];
-    float m_f;
+extern float DAT_143722a00;   // the value of the setting fCombatInventoryThrownEquipRange
+
+class CombatRange
+{
+public:
+    char pad00[0x4];
+    float fMaxRange;   // 0x4
 };
 
-float FUN_14104ee30(Obj* self) { return DAT_143722a00 + self->m_f; }
+class CombatInventoryItemRanged
+{
+public:
+    virtual ~CombatInventoryItemRanged();
+
+    char pad08[0x38];
+    CombatRange Range;   // 0x40
+};
+
+class CombatInventoryItemThrown : public CombatInventoryItemRanged
+{
+public:
+    virtual float GetEquipRange() const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x14104ee30
+float CombatInventoryItemThrown::GetEquipRange() const
+{
+    return DAT_143722a00 + Range.fMaxRange;
+}
 }   // namespace f4m_14104ee30
 
 // @f4 0x14104ee50

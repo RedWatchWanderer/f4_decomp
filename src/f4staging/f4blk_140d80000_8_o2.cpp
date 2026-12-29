@@ -203,10 +203,21 @@ extern "C" uint8_t FUN_140d889d0(Actor_140d889d0* self)
 
 // @f4 0x140d88a40
 namespace f4m_140d88a40 {
-void FUN_140d88a50(void*, void*, int);
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+class PathingRequestClosePoint;
 
-void FUN_140d88a40(void* apArg1, void* apArg2)
+class Actor
 {
-    FUN_140d88a50(apArg1, apArg2, 0);
+public:
+    void InitPackageLocations(bool abUseInitialPackage, BSTSmartPointer<PathingRequestClosePoint,BSTSmartPointerIntrusiveRefCount>* aspRequest);
+    void InitPackageLocations(bool abUseInitialPackage);
+};
+
+// src: PC_PDB_2019 0x140d88a40
+void Actor::InitPackageLocations(bool abUseInitialPackage)
+{
+    InitPackageLocations(abUseInitialPackage, NULL);
 }
 }   // namespace f4m_140d88a40

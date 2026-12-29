@@ -5,10 +5,17 @@
 
 // @f4 0x141e28060
 namespace f4m_141e28060 {
-class hclUpdateAllVertexFramesOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclUpdateAllVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e28060(hclUpdateAllVertexFramesOperator* object)
+class hclUpdateAllVertexFramesOperator
+{
+public:
+    virtual ~hclUpdateAllVertexFramesOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141e28060
+void hclUpdateAllVertexFramesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141e28060

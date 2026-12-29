@@ -222,25 +222,65 @@ void FUN_14217d4e0(Object* apArg1, Object7* apArg2)
 
 // @f4 0x14217dc40
 namespace f4m_14217dc40 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_14217d760();
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_14217dc40(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Date
 {
-    FUN_14217d760();
-    return;
+public:
+    void AS3toDateString(Scaleform::GFx::ASString& result);
+    void AS3toLocaleDateString(Scaleform::GFx::ASString& result);
+};
+
+// src: PC_PDB_2019 0x14217dc40
+void Date::AS3toLocaleDateString(Scaleform::GFx::ASString& result)
+{
+    AS3toDateString(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_14217dc40
 
 // @f4 0x14217dcd0
 namespace f4m_14217dcd0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_14217e220();
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_14217dcd0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Date
 {
-    FUN_14217e220();
-    return;
+public:
+    void AS3toString(Scaleform::GFx::ASString& result);
+    void AS3toLocaleString(Scaleform::GFx::ASString& result);
+};
+
+// src: PC_PDB_2019 0x14217dcd0
+void Date::AS3toLocaleString(Scaleform::GFx::ASString& result)
+{
+    AS3toString(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_14217dcd0
 
@@ -257,12 +297,33 @@ void FUN_14217dce0(void)
 
 // @f4 0x14217dcf0
 namespace f4m_14217dcf0 {
-void FUN_14217ec30();
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_14217dcf0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Date
 {
-    FUN_14217ec30();
-    return;
+public:
+    void AS3toTimeString(Scaleform::GFx::ASString& result);
+    void AS3toLocaleTimeString(Scaleform::GFx::ASString& result);
+};
+
+// src: PC_PDB_2019 0x14217dcf0
+void Date::AS3toLocaleTimeString(Scaleform::GFx::ASString& result)
+{
+    AS3toTimeString(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_14217dcf0
 

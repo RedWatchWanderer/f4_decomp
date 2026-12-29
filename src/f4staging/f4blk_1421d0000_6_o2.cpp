@@ -315,8 +315,20 @@ void* FUN_1421d6270(Object* apArg1, unsigned char apArg2)
 
 // @f4 0x1421d62a0
 namespace f4m_1421d62a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421d62a0() {
+namespace Scaleform {
+namespace Render {
+class MeshProvider
+{
+public:
+    virtual ~MeshProvider();
+    virtual void AddRef();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1421d62a0
+void MeshProvider::AddRef()
+{
+}
+}
 }
 }   // namespace f4m_1421d62a0
 

@@ -1437,7 +1437,28 @@ void FUN_14209ecd0(Object* apArg1, void* apArg2)
 
 // @f4 0x14209ef80
 namespace f4m_14209ef80 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14209ef80() {
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Point;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class InteractiveObject;
+
+class ASMovieRootBase
+{
+public:
+    virtual ~ASMovieRootBase();
+    virtual void GenerateGestureEvents(InteractiveObject*, unsigned int, Scaleform::Render::Point<float> const&, Scaleform::Render::Point<float> const&, Scaleform::Render::Point<float> const&, float, unsigned int);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x14209ef80
+void ASMovieRootBase::GenerateGestureEvents(InteractiveObject*, unsigned int, Scaleform::Render::Point<float> const&, Scaleform::Render::Point<float> const&, Scaleform::Render::Point<float> const&, float, unsigned int)
+{
+}
+}
 }
 }   // namespace f4m_14209ef80

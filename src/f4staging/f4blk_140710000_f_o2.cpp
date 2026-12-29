@@ -415,38 +415,43 @@ void* FUN_14071f520(UnkObject* self) {
 
 // @f4 0x14071f530
 namespace f4m_14071f530 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+class PackageLocation;
+
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    PackageLocation* GetPackageLocation() const;
+
+    char pad08[0x30];
+    PackageLocation* pPackLoc;   // 0x38
 };
 
-void* FUN_14071f530(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x14071f530
+PackageLocation* TESPackage::GetPackageLocation() const
+{
+    return pPackLoc;
 }
 }   // namespace f4m_14071f530
 
 // @f4 0x14071f540
 namespace f4m_14071f540 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+class PackageTarget;
+
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    PackageTarget* GetPackageTarget();
+
+    char pad08[0x38];
+    PackageTarget* pPackTarg;   // 0x40
 };
 
-void* FUN_14071f540(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x14071f540
+PackageTarget* TESPackage::GetPackageTarget()
+{
+    return pPackTarg;
 }
 }   // namespace f4m_14071f540
 
@@ -492,13 +497,24 @@ unsigned int FUN_14071f550(C* self)
 
 // @f4 0x14071f560
 namespace f4m_14071f560 {
-struct UnkObject {
-    uint16_t unk00;
-    uint8_t unk02;
+struct PACK_SCHED_DATA
+{
+    char pad00[0x2];
+    char cDate;   // 0x2
 };
 
-unsigned int FUN_14071f560(UnkObject* self) {
-    return self->unk02;
+class PackageSchedule
+{
+public:
+    char GetStartDate();
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x14071f560
+char PackageSchedule::GetStartDate()
+{
+    return PSData.cDate;
 }
 }   // namespace f4m_14071f560
 
@@ -591,9 +607,17 @@ bool FUN_14071f5c0_Object::FUN_14071f5c0() const
 
 // @f4 0x14071f5d0
 namespace f4m_14071f5d0 {
-class TESPackage;
+class Actor;
 
-bool FUN_14071f5d0(const TESPackage*)
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    virtual bool IsPackageOwner(Actor*);   // slot 78 in the game
+};
+
+// src: PC_PDB_2019 0x14071f5d0
+bool TESPackage::IsPackageOwner(Actor*)
 {
     return true;
 }
@@ -659,29 +683,43 @@ void* FUN_14071f600(UnkObject* self) {
 
 // @f4 0x14071f610
 namespace f4m_14071f610 {
-// Stand-in for the object whose 32-bit field at 0x10 is read.
-struct UnkObject_14071f610 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+class PackageLocation
+{
+public:
+    virtual ~PackageLocation();
+    unsigned int QRefCollectionIndex() const;
+
+    char pad08[0x8];
+    unsigned int uiRefCollectionIndex;   // 0x10
 };
 
-uint32_t FUN_14071f610(UnkObject_14071f610* self)
+// src: PC_PDB_2019 0x14071f610
+unsigned int PackageLocation::QRefCollectionIndex() const
 {
-    return self->unk10;
+    return uiRefCollectionIndex;
 }
 }   // namespace f4m_14071f610
 
 // @f4 0x14071f620
 namespace f4m_14071f620 {
-struct UnkObject {
-    uint16_t unk00;
-    uint8_t unk02;
-    uint8_t unk03;
+struct PACK_SCHED_DATA
+{
+    char pad00[0x3];
+    char cHour;   // 0x3
 };
 
-unsigned int FUN_14071f620(UnkObject* self) {
-    return self->unk03;
+class PackageSchedule
+{
+public:
+    char QStartHour();
+
+    PACK_SCHED_DATA PSData;   // 0x0
+};
+
+// src: PC_PDB_2019 0x14071f620
+char PackageSchedule::QStartHour()
+{
+    return PSData.cHour;
 }
 }   // namespace f4m_14071f620
 
@@ -938,42 +976,49 @@ void Object_14071f760::FUN_14071f760(bool a_set)
 
 // @f4 0x14071f780
 namespace f4m_14071f780 {
-struct TargetData
+struct PACKAGE_DATA
 {
-    uint8_t unknown000[0x20];
-    uint32_t flags;
+    unsigned int iPackFlags;   // 0x0
 };
 
-void FUN_14071f780(TargetData* object, bool enabled)
+class TESPackage
 {
-    if (!enabled)
-        object->flags |= 0x8000000;
+public:
+    virtual ~TESPackage();
+    void SetCombatAlert(bool abVal);
+
+    char pad08[0x18];
+    PACKAGE_DATA PackData;   // 0x20
+};
+
+// src: PC_PDB_2019 0x14071f780
+void TESPackage::SetCombatAlert(bool abVal)
+{
+    if (!abVal)
+        PackData.iPackFlags |= 0x8000000;
     else
-        object->flags &= 0xf7ffffff;
+        PackData.iPackFlags &= 0xf7ffffff;
 }
 }   // namespace f4m_14071f780
 
 // @f4 0x14071f7a0
 namespace f4m_14071f7a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+class TESCombatStyle;
+
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    void SetCombatStyle(TESCombatStyle* apStyle);
+
+    char pad08[0x60];
+    TESCombatStyle* pCombatStyle;   // 0x68
 };
 
-void FUN_14071f7a0(UnkObject* self, void* value) {
-    self->unk68 = value;
+// src: PC_PDB_2019 0x14071f7a0
+void TESPackage::SetCombatStyle(TESCombatStyle* apStyle)
+{
+    pCombatStyle = apStyle;
 }
 }   // namespace f4m_14071f7a0
 
@@ -1189,16 +1234,29 @@ void Object_14071f8b0::FUN_14071f8b0(bool a_set)
 
 // @f4 0x14071f8d0
 namespace f4m_14071f8d0 {
-struct Obj_FUN_14071f8d0 {
-    char pad[0x28];
-    uint16_t flags;
+struct PACKAGE_DATA
+{
+    char pad00[0x8];
+    unsigned short iFOBehaviorFlags;   // 0x8
 };
 
-void FUN_14071f8d0(Obj_FUN_14071f8d0* self, bool set) {
-    if (set)
-        self->flags |= 0x400;
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    void SetFOEnableIdleChatterOffforScene(bool abVal);
+
+    char pad08[0x18];
+    PACKAGE_DATA PackData;   // 0x20
+};
+
+// src: PC_PDB_2019 0x14071f8d0
+void TESPackage::SetFOEnableIdleChatterOffforScene(bool abVal)
+{
+    if (abVal)
+        PackData.iFOBehaviorFlags |= 0x400;
     else
-        self->flags &= ~0x400;
+        PackData.iFOBehaviorFlags &= ~0x400;
 }
 }   // namespace f4m_14071f8d0
 
@@ -1328,18 +1386,28 @@ void Object_14071f970::FUN_14071f970(bool a_set)
 
 // @f4 0x14071f990
 namespace f4m_14071f990 {
-struct TargetData
+struct PACKAGE_DATA
 {
-    uint8_t unknown000[0x20];
-    uint32_t flags;
+    unsigned int iPackFlags;   // 0x0
 };
 
-void FUN_14071f990(TargetData* object, uint8_t enabled)
+class TESPackage
 {
-    if (!enabled)
-        object->flags |= 0x10000000;
+public:
+    virtual ~TESPackage();
+    void SetGuardWarnBehavior(bool abVal);
+
+    char pad08[0x18];
+    PACKAGE_DATA PackData;   // 0x20
+};
+
+// src: PC_PDB_2019 0x14071f990
+void TESPackage::SetGuardWarnBehavior(bool abVal)
+{
+    if (!abVal)
+        PackData.iPackFlags |= 0x10000000;
     else
-        object->flags &= 0xefffffff;
+        PackData.iPackFlags &= 0xefffffff;
 }
 }   // namespace f4m_14071f990
 
@@ -1369,15 +1437,21 @@ void Object_14071f9b0::FUN_14071f9b0(bool a_set)
 
 // @f4 0x14071f9d0
 namespace f4m_14071f9d0 {
-// Stand-in for the object whose 32-bit field at 0x8 is written.
-struct UnkObject_14071f9d0 {
-    uint64_t unk00;
-    uint32_t unk08;
+enum PACK_EVENT_ACTION_TYPE : int;
+
+class PackageEventAction
+{
+public:
+    void SetType(PACK_EVENT_ACTION_TYPE aeType);
+
+    char pad00[0x8];
+    PACK_EVENT_ACTION_TYPE eType;   // 0x8
 };
 
-void FUN_14071f9d0(UnkObject_14071f9d0* self, uint32_t value)
+// src: PC_PDB_2019 0x14071f9d0
+void PackageEventAction::SetType(PACK_EVENT_ACTION_TYPE aeType)
 {
-    self->unk08 = value;
+    eType = aeType;
 }
 }   // namespace f4m_14071f9d0
 
@@ -1770,9 +1844,15 @@ TESPackageData* TESPackageData::FUN_14071fd80(uint32_t flags)
 
 // @f4 0x14071fdd0
 namespace f4m_14071fdd0 {
-class TESPackageData;
+class TESPackageData
+{
+public:
+    virtual ~TESPackageData();
+    virtual bool Compare(TESPackageData*);   // slot 2 in the game
+};
 
-bool FUN_14071fdd0(const TESPackageData*)
+// src: PC_PDB_2019 0x14071fdd0
+bool TESPackageData::Compare(TESPackageData*)
 {
     return true;
 }
@@ -1780,16 +1860,34 @@ bool FUN_14071fdd0(const TESPackageData*)
 
 // @f4 0x14071fde0
 namespace f4m_14071fde0 {
-// Does nothing (an empty override or callback).
-void FUN_14071fde0()
+class TESForm;
+
+class TESPackageData
+{
+public:
+    virtual ~TESPackageData();
+    virtual void Copy(TESPackageData*, TESForm*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14071fde0
+void TESPackageData::Copy(TESPackageData*, TESForm*)
 {
 }
 }   // namespace f4m_14071fde0
 
 // @f4 0x14071fdf0
 namespace f4m_14071fdf0 {
-// Does nothing (an empty override or callback).
-void FUN_14071fdf0()
+class TESForm;
+
+class TESPackageData
+{
+public:
+    virtual ~TESPackageData();
+    virtual void InitItem(TESForm*);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14071fdf0
+void TESPackageData::InitItem(TESForm*)
 {
 }
 }   // namespace f4m_14071fdf0

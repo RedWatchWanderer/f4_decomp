@@ -285,11 +285,19 @@ bool StateOwner::FUN_1404de700()
 
 // @f4 0x1404de720
 namespace f4m_1404de720 {
-// Reasoned: whether a value is in 5..7.
-bool FUN_1404de720(int32_t value)
+enum WEAPON_TYPE : int;
+
+class TESObjectWEAP
+{
+public:
+    static bool IsTwoHandedWeapon(WEAPON_TYPE aeType);
+};
+
+// src: PC_PDB_2019 0x1404de720
+bool TESObjectWEAP::IsTwoHandedWeapon(WEAPON_TYPE aeType)
 {
     bool result = false;
-    if (value >= 5 && value <= 7)
+    if (aeType >= 5 && aeType <= 7)
         result = true;
     return result;
 }
@@ -324,48 +332,64 @@ void* FUN_1404de780(UnkObject* self) {
 
 // @f4 0x1404de790
 namespace f4m_1404de790 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class BGSAssociationType;
+
+class BGSRelationship
+{
+public:
+    virtual ~BGSRelationship();
+    const BGSAssociationType* QAssociationType() const;
+
+    char pad08[0x28];
+    BGSAssociationType* pAssocType;   // 0x30
 };
 
-void* FUN_1404de790(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x1404de790
+const BGSAssociationType* BGSRelationship::QAssociationType() const
+{
+    return pAssocType;
 }
 }   // namespace f4m_1404de790
 
 // @f4 0x1404de7a0
 namespace f4m_1404de7a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+class BGSKeyword;
+
+struct AttackData
+{
+    char pad00[0x20];
+    BGSKeyword* pAttackType;   // 0x20
 };
 
-void* FUN_1404de7a0(UnkObject* self) {
-    return self->unk38;
+class BGSAttackData
+{
+public:
+    virtual ~BGSAttackData();
+    BGSKeyword* QAttackType() const;
+
+    char pad08[0x10];
+    AttackData Data;   // 0x18
+};
+
+// src: PC_PDB_2019 0x1404de7a0
+BGSKeyword* BGSAttackData::QAttackType() const
+{
+    return Data.pAttackType;
 }
 }   // namespace f4m_1404de7a0
 
 // @f4 0x1404de7b0
 namespace f4m_1404de7b0 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4e50[];
+extern const BSFixedString DAT_1458d4e50;   // FixedStrings::strBip01Spine
 
-void* FUN_1404de7b0()
+namespace FixedStrings {
+// src: PC_PDB_2019 0x1404de7b0
+const BSFixedString& QBip01Spine()
 {
     return DAT_1458d4e50;
+}
 }
 }   // namespace f4m_1404de7b0
 
@@ -852,37 +876,71 @@ void* FUN_1404de840()
 
 // @f4 0x1404de860
 namespace f4m_1404de860 {
-struct Obj {
-    char m_pad_0x0[0xd18];
-    void* m_value;
+class EffectSetting;
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    EffectSetting* QCurrentAlchemyEffect() const;
+
+    char pad08[0xd10];
+    EffectSetting* pCurrentAlchemyEffect;   // 0xD18
 };
 
-void* FUN_1404de860(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1404de860
+EffectSetting* PlayerCharacter::QCurrentAlchemyEffect() const
+{
+    return pCurrentAlchemyEffect;
+}
 }   // namespace f4m_1404de860
 
 // @f4 0x1404de870
 namespace f4m_1404de870 {
-struct Flags
+class PlayerCharacter
 {
-	char pad00[0xdff];
-	unsigned char ucLow : 3;
-	unsigned char ucField : 1;
+public:
+    virtual ~PlayerCharacter();
+    bool QCurrentAlchemyIsPoison() const;
+
+    char pad08[0xdf7];
+    bool bTarget3DDistant : 1;   // 0xDFF
+    bool bPlayerInCombat : 1;
+    bool bAttemptedYieldInCurrentCombat : 1;
+    bool bCurrentAlchemyIsPoison : 1;
+    bool bPositioning : 1;
+    bool bCrimeReporting : 1;
+    bool bHealthTutorialShown : 1;
+    bool bMagickaTutorialShown : 1;
 };
 
-bool FUN_1404de870(const Flags* apThis)
+// src: PC_PDB_2019 0x1404de870
+bool PlayerCharacter::QCurrentAlchemyIsPoison() const
 {
-	return apThis->ucField;
+    return bCurrentAlchemyIsPoison;
 }
 }   // namespace f4m_1404de870
 
 // @f4 0x1404de880
 namespace f4m_1404de880 {
-struct Obj {
-    char m_pad[0xd0];
-    int m_value;
+namespace BGSBodyPartDefs {
+enum LIMB_ENUM : int;
+}
+
+class HitData
+{
+public:
+    BGSBodyPartDefs::LIMB_ENUM QDamageLimb() const;
+
+    char pad00[0xd0];
+    BGSBodyPartDefs::LIMB_ENUM eDamageLimb;   // 0xD0
 };
 
-int FUN_1404de880(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1404de880
+BGSBodyPartDefs::LIMB_ENUM HitData::QDamageLimb() const
+{
+    return eDamageLimb;
+}
 }   // namespace f4m_1404de880
 
 // @f4 0x1404de890
@@ -954,14 +1012,21 @@ bool FUN_1404de8c0_Object::FUN_1404de8c0(const FUN_1404de8c0_Other* other) const
 
 // @f4 0x1404de8e0
 namespace f4m_1404de8e0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1404de8e0 {
-    uint8_t unknown0[32];
-    int value;
+class TESCameraState
+{
+public:
+    virtual ~TESCameraState();
+    unsigned int QID();
+
+    char pad08[0x18];
+    unsigned int uiID;   // 0x20
 };
 
-// Reads the value through argument 1.
-int FUN_1404de8e0(Owner_1404de8e0* p) { return p->value; }
+// src: PC_PDB_2019 0x1404de8e0
+unsigned int TESCameraState::QID()
+{
+    return uiID;
+}
 }   // namespace f4m_1404de8e0
 
 // @f4 0x1404de8f0
@@ -1056,19 +1121,24 @@ bool FUN_1404de970(const unsigned int* value)
 
 // @f4 0x1404de980
 namespace f4m_1404de980 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint8_t unk34;
+namespace BGSMod {
+namespace Template {
+class Item
+{
+public:
+    virtual ~Item();
+    unsigned char QKeywordCount() const;
+
+    char pad08[0x2c];
+    unsigned char cKeywords;   // 0x34
 };
 
-unsigned int FUN_1404de980(UnkObject* self) {
-    return self->unk34;
+// src: PC_PDB_2019 0x1404de980
+unsigned char Item::QKeywordCount() const
+{
+    return cKeywords;
+}
+}
 }
 }   // namespace f4m_1404de980
 
@@ -1322,12 +1392,21 @@ float GetValue(Source* self) {
 
 // @f4 0x1404dea30
 namespace f4m_1404dea30 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    float m_value;
+class VATS
+{
+public:
+    virtual ~VATS();
+    float QPlaybackTimer() const;
+
+    char pad08[0xb8];
+    float fVATSPlaybackTimer;   // 0xC0
 };
 
-float FUN_1404dea30(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1404dea30
+float VATS::QPlaybackTimer() const
+{
+    return fVATSPlaybackTimer;
+}
 }   // namespace f4m_1404dea30
 
 // @f4 0x1404dea40
@@ -1487,25 +1566,37 @@ Obj* FUN_1404dea50(Obj* self) { return (Obj*)((char*)self + 0x1ac); }
 
 // @f4 0x1404dea60
 namespace f4m_1404dea60 {
-struct UnkObject {
-    float unk00;
+class PipboyRadioController
+{
+public:
+    float QRadioTargetFreq();
+
+    float fChaseStation;   // 0x0
 };
 
-float FUN_1404dea60(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x1404dea60
+float PipboyRadioController::QRadioTargetFreq()
+{
+    return fChaseStation;
 }
 }   // namespace f4m_1404dea60
 
 // @f4 0x1404dea70
 namespace f4m_1404dea70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+class BGSVisitProceduresCheckGuardWarnTarget
+{
+public:
+    virtual ~BGSVisitProceduresCheckGuardWarnTarget();
+    const bool QResult() const;
+
+    char pad08[0x8];
+    bool bResult;   // 0x10
 };
 
-unsigned int FUN_1404dea70(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1404dea70
+const bool BGSVisitProceduresCheckGuardWarnTarget::QResult() const
+{
+    return bResult;
 }
 }   // namespace f4m_1404dea70
 
@@ -1540,52 +1631,66 @@ bool Object_1404dea90::FUN_1404dea90() const
 
 // @f4 0x1404deaa0
 namespace f4m_1404deaa0 {
-struct UnkObject {
-    uint16_t unk00;
-    int16_t unk02;
+class DetectionLevels
+{
+public:
+    int QSoundDetectionLevel() const;
+
+    char pad00[0x2];
+    short sSoundLevel;   // 0x2
 };
 
-int FUN_1404deaa0(UnkObject* self) {
-    return self->unk02;
+// src: PC_PDB_2019 0x1404deaa0
+int DetectionLevels::QSoundDetectionLevel() const
+{
+    return sSoundLevel;
 }
 }   // namespace f4m_1404deaa0
 
 // @f4 0x1404deab0
 namespace f4m_1404deab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    uint16_t unk4C;
-    int16_t unk4E;
+class DetectionLevels
+{
+public:
+    char pad00[0x2];
+    short sSoundLevel;   // 0x2
 };
 
-int FUN_1404deab0(UnkObject* self) {
-    return self->unk4E;
+class DetectionState
+{
+public:
+    virtual ~DetectionState();
+    int QSoundDetectionLevel() const;
+
+    char pad08[0x44];
+    DetectionLevels DetectionLevel;   // 0x4C
+};
+
+// src: PC_PDB_2019 0x1404deab0
+int DetectionState::QSoundDetectionLevel() const
+{
+    return DetectionLevel.sSoundLevel;
 }
 }   // namespace f4m_1404deab0
 
 // @f4 0x1404deac0
 namespace f4m_1404deac0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class TESPackage;
+
+class TESCustomPackageData
+{
+public:
+    virtual ~TESCustomPackageData();
+    const TESPackage* QTemplateParent() const;
+
+    char pad08[0x28];
+    TESPackage* pTemplateParent;   // 0x30
 };
 
-void* FUN_1404deac0(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x1404deac0
+const TESPackage* TESCustomPackageData::QTemplateParent() const
+{
+    return pTemplateParent;
 }
 }   // namespace f4m_1404deac0
 
@@ -1760,36 +1865,43 @@ unsigned char FUN_1404deaf0(const Record_1404deaf0* record)
 
 // @f4 0x1404deb00
 namespace f4m_1404deb00 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1404deb00 {
-    int16_t value;
+class DetectionLevels
+{
+public:
+    int QVisualDetectionLevel() const;
+
+    short sVisualLevel;   // 0x0
 };
 
-// Reads the object's signed 16-bit field.
-int FUN_1404deb00(Owner_1404deb00* p)
+// src: PC_PDB_2019 0x1404deb00
+int DetectionLevels::QVisualDetectionLevel() const
 {
-    return p->value;
+    return sVisualLevel;
 }
 }   // namespace f4m_1404deb00
 
 // @f4 0x1404deb10
 namespace f4m_1404deb10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    int16_t unk4C;
+class DetectionLevels
+{
+public:
+    short sVisualLevel;   // 0x0
 };
 
-int FUN_1404deb10(UnkObject* self) {
-    return self->unk4C;
+class DetectionState
+{
+public:
+    virtual ~DetectionState();
+    int QVisualDetectionLevel() const;
+
+    char pad08[0x44];
+    DetectionLevels DetectionLevel;   // 0x4C
+};
+
+// src: PC_PDB_2019 0x1404deb10
+int DetectionState::QVisualDetectionLevel() const
+{
+    return DetectionLevel.sVisualLevel;
 }
 }   // namespace f4m_1404deb10
 

@@ -70,8 +70,18 @@ void FUN_141ac6040(uint64_t argument1,uint64_t argument2,int64_t argument3,uint6
 
 // @f4 0x141ac6160
 namespace f4m_141ac6160 {
-// hkTrackerJobQueueDynamicDataLayoutHandler::getSize - reports the fixed layout size.
-unsigned __int64 FUN_141ac6160()
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerJobQueueDynamicDataLayoutHandler
+{
+public:
+    virtual ~hkTrackerJobQueueDynamicDataLayoutHandler();
+    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141ac6160
+unsigned __int64 hkTrackerJobQueueDynamicDataLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 0x220;
 }
@@ -201,8 +211,18 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
 
 // @f4 0x141ac6240
 namespace f4m_141ac6240 {
-// Returns the fixed layout size reported for this handler.
-unsigned int FUN_141ac6240()
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerSetLayoutHandler
+{
+public:
+    virtual ~hkTrackerSetLayoutHandler();
+    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141ac6240
+unsigned __int64 hkTrackerSetLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 24u;
 }
@@ -210,8 +230,23 @@ unsigned int FUN_141ac6240()
 
 // @f4 0x141ac6250
 namespace f4m_141ac6250 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac6250() {
+template <class T, class U>
+class hkArray;
+struct hkContainerTempAllocator;
+struct hkTrackerLayoutBlock;
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerFlagsLayoutHandler
+{
+public:
+    virtual ~hkTrackerFlagsLayoutHandler();
+    virtual void getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141ac6250
+void hkTrackerFlagsLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
+{
 }
 }   // namespace f4m_141ac6250
 
@@ -260,8 +295,23 @@ uint64_t hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode* node,
 
 // @f4 0x141ac6270
 namespace f4m_141ac6270 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac6270() {
+template <class T, class U>
+class hkArray;
+struct hkContainerTempAllocator;
+struct hkTrackerLayoutBlock;
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerEnumLayoutHandler
+{
+public:
+    virtual ~hkTrackerEnumLayoutHandler();
+    virtual void getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141ac6270
+void hkTrackerEnumLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
+{
 }
 }   // namespace f4m_141ac6270
 

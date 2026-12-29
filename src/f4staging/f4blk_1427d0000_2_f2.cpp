@@ -6,31 +6,51 @@
 
 // @f4 0x1427d2470
 namespace f4m_1427d2470 {
-extern float DAT_142c4b1f0;
-extern float DAT_1438c4eb8;
-extern float DAT_146721948[];
+class BSFadeNode;
+enum ENUM_LOD_MULT : int;
 
-void FUN_1427d2470(float value, int index)
+extern float DAT_146721948[];   // BSFadeNode::fMeshLODLevel1Fade
+extern float DAT_142c4b1f0;   // -1.0f
+extern float DAT_1438c4eb8;   // the value of the setting fMeshLODLevel1FadeDist
+
+class BSFadeNode
 {
-    float* slot = &DAT_146721948[index];
-    if (value == DAT_142c4b1f0)
-        value = DAT_1438c4eb8;
-    *slot = value;
+public:
+    static void SetMeshLODLevel1Fade(float afFade, ENUM_LOD_MULT aeType);
+};
+
+// src: PC_PDB_2019 0x1427d2470
+void BSFadeNode::SetMeshLODLevel1Fade(float afFade, ENUM_LOD_MULT aeType)
+{
+    float* slot = &DAT_146721948[aeType];
+    if (afFade == DAT_142c4b1f0)
+        afFade = DAT_1438c4eb8;
+    *slot = afFade;
 }
 }   // namespace f4m_1427d2470
 
 // @f4 0x1427d24a0
 namespace f4m_1427d24a0 {
-extern float DAT_142c4b1f0;
-extern float DAT_1438c4ed0;
-extern float DAT_146721978[];
+class BSFadeNode;
+enum ENUM_LOD_MULT : int;
 
-void FUN_1427d24a0(float value, int index)
+extern float DAT_146721978[];   // BSFadeNode::fMeshLODLevel2Fade
+extern float DAT_142c4b1f0;   // -1.0f
+extern float DAT_1438c4ed0;   // the value of the setting fMeshLODLevel2FadeDist
+
+class BSFadeNode
 {
-    float* slot = &DAT_146721978[index];
-    if (value == DAT_142c4b1f0)
-        value = DAT_1438c4ed0;
-    *slot = value;
+public:
+    static void SetMeshLODLevel2Fade(float afFade, ENUM_LOD_MULT aeType);
+};
+
+// src: PC_PDB_2019 0x1427d24a0
+void BSFadeNode::SetMeshLODLevel2Fade(float afFade, ENUM_LOD_MULT aeType)
+{
+    float* slot = &DAT_146721978[aeType];
+    if (afFade == DAT_142c4b1f0)
+        afFade = DAT_1438c4ed0;
+    *slot = afFade;
 }
 }   // namespace f4m_1427d24a0
 

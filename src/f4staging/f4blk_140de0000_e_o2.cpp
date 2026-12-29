@@ -643,10 +643,17 @@ void Unknown140dee980::FUN_140dee980(const UnknownEvent140dee980* event)
 
 // @f4 0x140deece0
 namespace f4m_140deece0 {
-class Actor;
+class TESFaction;
 
-// src: RTTI (slot 220 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140deece0(Actor* object)
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void PayFine(TESFaction*, bool, bool);   // slot 220 in the game
+};
+
+// src: PC_PDB_2019 0x140deece0
+void Actor::PayFine(TESFaction*, bool, bool)
 {
 }
 }   // namespace f4m_140deece0

@@ -246,8 +246,15 @@ void FUN_141931440(Object* apArg1, void* apArg2)
 
 // @f4 0x1419314f0
 namespace f4m_1419314f0 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_1419314f0()
+class hkpPointToPathConstraintData
+{
+public:
+    virtual ~hkpPointToPathConstraintData();
+    virtual int getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1419314f0
+int hkpPointToPathConstraintData::getType() const
 {
     return 3;
 }

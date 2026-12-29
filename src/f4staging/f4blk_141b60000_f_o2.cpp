@@ -166,12 +166,14 @@ void FUN_141b6f1e0(ID& aResult, const char* __restrict apPath)
 
 // @f4 0x141b6f360
 namespace f4m_141b6f360 {
-void* FUN_141b106b0(void* a, void* b, void* c, void* d, unsigned int e);
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, unsigned __int64 auiNBytes, const char* apRemappingTable, unsigned int aInitialValue);
 
-// src: reasoned; FUN_141b106b0 with a zero fifth argument. Name unknown.
-void* FUN_141b6f360(void* a, void* b, void* c, void* d)
+// src: PC_PDB_2019 0x141b6f360
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, unsigned __int64 auiNBytes, const char* apRemappingTable)
 {
-    return FUN_141b106b0(a, b, c, d, 0);
+    return f4m_141b6f360::BSCRC32::GenerateCRC(aiCRC, apString, auiNBytes, apRemappingTable, 0);
+}
 }
 }   // namespace f4m_141b6f360
 

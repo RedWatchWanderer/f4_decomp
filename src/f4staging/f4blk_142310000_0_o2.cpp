@@ -920,9 +920,20 @@ void Handle_Assign(Handle* destination, Handle* source)
 
 // @f4 0x142310e90
 namespace f4m_142310e90 {
-// Does nothing (an empty override or callback).
-void FUN_142310e90()
+namespace Scaleform {
+namespace Render {
+class Font
 {
+public:
+    virtual ~Font();
+    virtual void SetTextureGlyphData(void*);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x142310e90
+void Font::SetTextureGlyphData(void*)
+{
+}
+}
 }
 }   // namespace f4m_142310e90
 

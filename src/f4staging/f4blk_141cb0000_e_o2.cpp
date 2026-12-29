@@ -538,12 +538,21 @@ void* FUN_141cbe830(void* self)
 
 // @f4 0x141cbe840
 namespace f4m_141cbe840 {
-struct Obj {
-    char m_pad[0x140];
-    int m_value;
+class BSPortalGraphEntry
+{
+public:
+    virtual ~BSPortalGraphEntry();
+    unsigned int QWorldID() const;
+
+    char pad08[0x138];
+    unsigned int uiWorldID;   // 0x140
 };
 
-int FUN_141cbe840(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141cbe840
+unsigned int BSPortalGraphEntry::QWorldID() const
+{
+    return uiWorldID;
+}
 }   // namespace f4m_141cbe840
 
 // @f4 0x141cbe850
@@ -920,11 +929,20 @@ void FUN_141cbed30(HashMap_141cbed30* map, void** key, void** value)
 
 // @f4 0x141cbee40
 namespace f4m_141cbee40 {
-class BSOcclusionShape;
+class NiCloningProcess;
+class NiObject;
 
-int FUN_141cbee40(const BSOcclusionShape*)
+class BSOcclusionShape
 {
-    return 0;
+public:
+    virtual ~BSOcclusionShape();
+    virtual NiObject* CreateClone(NiCloningProcess&);   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x141cbee40
+NiObject* BSOcclusionShape::CreateClone(NiCloningProcess&)
+{
+    return NULL;
 }
 }   // namespace f4m_141cbee40
 

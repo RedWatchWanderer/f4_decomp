@@ -114,12 +114,25 @@ void FUN_141f511e0(Object* apArg1)
 
 // @f4 0x141f51210
 namespace f4m_141f51210 {
-void FUN_141ecc760();
+class hkbContext;
 
-void FUN_141f51210(void)
+class hkbBlendingTransitionEffect
 {
-    FUN_141ecc760();
-    return;
+public:
+    virtual ~hkbBlendingTransitionEffect();
+    virtual void update(const hkbContext& arContext, float afTimestep);   // slot 8 in the game
+};
+
+class hkbHoldFromBlendingTransitionEffect : public hkbBlendingTransitionEffect
+{
+public:
+    virtual void update(const hkbContext& context, float timestep);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141f51210
+void hkbHoldFromBlendingTransitionEffect::update(const hkbContext& context, float timestep)
+{
+    hkbBlendingTransitionEffect::update(context, timestep);
 }
 }   // namespace f4m_141f51210
 
@@ -410,9 +423,21 @@ int BGSActionData::FUN_141f518e0() {
 
 // @f4 0x141f518f0
 namespace f4m_141f518f0 {
-// returns 0 (shared stub, caller unknown)
-int FUN_141f518f0() {
-    return 0;
+class hkbRagdollController;
+struct hkbRagdollControllerInstanceSetup;
+struct hkbRagdollControllerSetup;
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+    virtual hkbRagdollController* createRagdollController(const hkbRagdollControllerSetup&, const hkbRagdollControllerInstanceSetup&) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141f518f0
+hkbRagdollController* hkbNullPhysicsInterface::createRagdollController(const hkbRagdollControllerSetup&, const hkbRagdollControllerInstanceSetup&) const
+{
+    return NULL;
 }
 }   // namespace f4m_141f518f0
 
@@ -469,8 +494,16 @@ void hkbNullPhysicsInterface::getGravity(hkVector4f& gravityOut) const { gravity
 
 // @f4 0x141f51960
 namespace f4m_141f51960 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51960() {
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+    virtual void step(float);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141f51960
+void hkbNullPhysicsInterface::step(float)
+{
 }
 }   // namespace f4m_141f51960
 
@@ -506,8 +539,20 @@ void hkbNullPhysicsInterface::getRigidBodyCenterOfMassImpl(hkReferencedObject*, 
 
 // @f4 0x141f51980
 namespace f4m_141f51980 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51980() {
+class hkQsTransformf;
+class hkReferencedObject;
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+protected:
+    virtual void setRigidBodyTransformImpl(hkReferencedObject*, const hkQsTransformf&) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x141f51980
+void hkbNullPhysicsInterface::setRigidBodyTransformImpl(hkReferencedObject*, const hkQsTransformf&) const
+{
 }
 }   // namespace f4m_141f51980
 
@@ -552,8 +597,20 @@ int BGSActionData::FUN_141f519f0() {
 
 // @f4 0x141f51a00
 namespace f4m_141f51a00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51a00() {
+class hkReferencedObject;
+class hkVector4f;
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+protected:
+    virtual void setRigidBodyAngularVelocityImpl(hkReferencedObject*, const hkVector4f&) const;   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x141f51a00
+void hkbNullPhysicsInterface::setRigidBodyAngularVelocityImpl(hkReferencedObject*, const hkVector4f&) const
+{
 }
 }   // namespace f4m_141f51a00
 
@@ -589,8 +646,20 @@ void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*
 
 // @f4 0x141f51a20
 namespace f4m_141f51a20 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51a20() {
+class hkReferencedObject;
+class hkVector4f;
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+protected:
+    virtual void setRigidBodyLinearVelocityImpl(hkReferencedObject*, const hkVector4f&) const;   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x141f51a20
+void hkbNullPhysicsInterface::setRigidBodyLinearVelocityImpl(hkReferencedObject*, const hkVector4f&) const
+{
 }
 }   // namespace f4m_141f51a20
 
@@ -633,8 +702,25 @@ int FUN_141f51a40()
 
 // @f4 0x141f51a50
 namespace f4m_141f51a50 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51a50() {
+class hkReferencedObject;
+class hkbRagdollInterface;
+
+struct hkbRigidBodySetup
+{
+    enum Type : int;
+};
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+protected:
+    virtual void setRigidBodyTypeImpl(hkReferencedObject*, hkbRigidBodySetup::Type, hkbRagdollInterface*) const;   // slot 22 in the game
+};
+
+// src: PC_PDB_2019 0x141f51a50
+void hkbNullPhysicsInterface::setRigidBodyTypeImpl(hkReferencedObject*, hkbRigidBodySetup::Type, hkbRagdollInterface*) const
+{
 }
 }   // namespace f4m_141f51a50
 
@@ -653,15 +739,37 @@ int BGSActionData::FUN_141f51a60() {
 
 // @f4 0x141f51a70
 namespace f4m_141f51a70 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51a70() {
+class hkReferencedObject;
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+protected:
+    virtual void setRigidBodyCollisionFilterInfoImpl(hkReferencedObject*, unsigned int) const;   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x141f51a70
+void hkbNullPhysicsInterface::setRigidBodyCollisionFilterInfoImpl(hkReferencedObject*, unsigned int) const
+{
 }
 }   // namespace f4m_141f51a70
 
 // @f4 0x141f51a80
 namespace f4m_141f51a80 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51a80() {
+class hkReferencedObject;
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+protected:
+    virtual void disableRigidBodyCollisionImpl(hkReferencedObject*, hkReferencedObject*, int) const;   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x141f51a80
+void hkbNullPhysicsInterface::disableRigidBodyCollisionImpl(hkReferencedObject*, hkReferencedObject*, int) const
+{
 }
 }   // namespace f4m_141f51a80
 
@@ -704,8 +812,19 @@ int BGSActionData::FUN_141f51ac0() {
 
 // @f4 0x141f51ad0
 namespace f4m_141f51ad0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f51ad0() {
+class hkReferencedObject;
+
+class hkbNullPhysicsInterface
+{
+public:
+    virtual ~hkbNullPhysicsInterface();
+protected:
+    virtual void removeConstraintImpl(hkReferencedObject*);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141f51ad0
+void hkbNullPhysicsInterface::removeConstraintImpl(hkReferencedObject*)
+{
 }
 }   // namespace f4m_141f51ad0
 

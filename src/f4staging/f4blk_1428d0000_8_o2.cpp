@@ -231,11 +231,20 @@ void FUN_1428d8190(LightParameters *out, LightVolume *light) {
 
 // @f4 0x1428d8870
 namespace f4m_1428d8870 {
-extern unsigned char DAT_1438cbb7f;
+class ImageSpaceEffectVLSLight;
 
-void FUN_1428d8870()
+extern bool DAT_1438cbb7f;   // ImageSpaceEffectVLSLight::bNewFrame
+
+class ImageSpaceEffectVLSLight
 {
-    DAT_1438cbb7f = 1;
+public:
+    static void SetNewFrame();
+};
+
+// src: PC_PDB_2019 0x1428d8870
+void ImageSpaceEffectVLSLight::SetNewFrame()
+{
+    DAT_1438cbb7f = true;
 }
 }   // namespace f4m_1428d8870
 
@@ -325,9 +334,19 @@ void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS_Object* effect)
 
 // @f4 0x1428d8930
 namespace f4m_1428d8930 {
-extern uint8_t DAT_1467334a8;
+class ImageSpaceEffectVLS;
 
-uint32_t FUN_1428d8930()
+extern bool DAT_1467334a8;   // ImageSpaceEffectVLS::bEnable
+
+class ImageSpaceEffectVLS
+{
+public:
+    virtual ~ImageSpaceEffectVLS();
+    virtual bool IsActive() const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1428d8930
+bool ImageSpaceEffectVLS::IsActive() const
 {
     return DAT_1467334a8;
 }

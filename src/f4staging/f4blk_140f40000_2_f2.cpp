@@ -5,24 +5,30 @@
 
 // @f4 0x140f42340
 namespace f4m_140f42340 {
-// Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
-// src: reasoned (field offsets from the function's loads)
-struct Record {
-    uint8_t unk00[0x38]; // +0x00
-    float   value38;     // +0x38, compared against zero
-    float   value3c;     // +0x3c, compared against zero
-};
-
-// Destination object: a single boolean result byte at +0x20.
-// src: reasoned (field offset from the function's store)
-struct Result {
-    uint8_t unk00[0x20]; // +0x00
-    bool    flag;        // +0x20
-};
-
-void FUN_140f42340(Result* out, Record* record)
+class ButtonEvent
 {
-    int valid = (record->value38 == 0.0f) && (record->value3c >= 0.0f);
-    out->flag = static_cast<char>(valid) == 0;
+public:
+    virtual ~ButtonEvent();
+
+    char pad08[0x30];
+    float fValue;   // 0x38
+    float fHeldDownSecs;   // 0x3C
+};
+
+class HeldStateHandler
+{
+public:
+    virtual ~HeldStateHandler();
+    virtual void UpdateHeldStateActive(const ButtonEvent* apEvent);   // slot 10 in the game
+
+    char pad08[0x18];
+    bool bHeldStateActive;   // 0x20
+};
+
+// src: PC_PDB_2019 0x140f42340
+void HeldStateHandler::UpdateHeldStateActive(const ButtonEvent* apEvent)
+{
+    int valid = (apEvent->fValue == 0.0f) && (apEvent->fHeldDownSecs >= 0.0f);
+    bHeldStateActive = static_cast<char>(valid) == 0;
 }
 }   // namespace f4m_140f42340

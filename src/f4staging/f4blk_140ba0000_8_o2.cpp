@@ -672,11 +672,15 @@ void FUN_140ba8af0(char* arg0)
 
 // @f4 0x140ba8b30
 namespace f4m_140ba8b30 {
-namespace nsLevelUpMenu {
-class LevelUpPromptRequest;
-}
+class IPromptMenuRequest
+{
+public:
+    virtual ~IPromptMenuRequest();
+    virtual bool Continue();   // slot 2 in the game
+};
 
-bool FUN_140ba8b30(const nsLevelUpMenu::LevelUpPromptRequest*)
+// src: PC_PDB_2019 0x140ba8b30
+bool IPromptMenuRequest::Continue()
 {
     return true;
 }

@@ -1023,17 +1023,24 @@ BoneModifier_141f42bb0* FUN_141f42bb0(BoneModifier_141f42bb0* object)
 
 // @f4 0x141f42c30
 namespace f4m_141f42c30 {
-struct UnkHolder_141f42c30
+class hkbContext;
+
+class hkbAlignBoneModifier
 {
-    uint32_t unk00[0x27];  
-    uint32_t unk9c_lo;     
-    uint32_t unk9c_hi;     
+public:
+    virtual ~hkbAlignBoneModifier();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
+
+    char pad08[0x94];
+    float m_time;   // 0x9C
+    float m_timeSinceLastModify;   // 0xA0
 };
 
-void FUN_141f42c30(UnkHolder_141f42c30* self)
+// src: PC_PDB_2019 0x141f42c30
+void hkbAlignBoneModifier::activate(const hkbContext& context)
 {
-    self->unk9c_lo = 0;
-    self->unk9c_hi = 0;
+    m_time = 0;
+    m_timeSinceLastModify = 0;
 }
 }   // namespace f4m_141f42c30
 

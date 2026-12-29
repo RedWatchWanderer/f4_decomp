@@ -432,9 +432,15 @@ void FUN_1428bc8d0(const void* shader, unsigned flags, char* name, unsigned capa
 
 // @f4 0x1428bcba0
 namespace f4m_1428bcba0 {
-class BSUtilityShader;
+class BSUtilityShader
+{
+public:
+    virtual ~BSUtilityShader();
+    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
+};
 
-unsigned int FUN_1428bcba0(const BSUtilityShader*)
+// src: PC_PDB_2019 0x1428bcba0
+unsigned int BSUtilityShader::GetBonesVertexConstant() const
 {
     return 10u;
 }
@@ -581,23 +587,49 @@ void FUN_1428bcf60(Object_1428bcf60* object, Source_1428bcf60* source)
 
 // @f4 0x1428bcfb0
 namespace f4m_1428bcfb0 {
-void FUN_141bb6340();
+class NiStream;
 
-void FUN_1428bcfb0(void)
+class BSTriShape
 {
-    FUN_141bb6340();
-    return;
+public:
+    virtual ~BSTriShape();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSMeshLODTriShape : public BSTriShape
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x1428bcfb0
+void BSMeshLODTriShape::LinkObject(NiStream& kStream)
+{
+    BSTriShape::LinkObject(kStream);
 }
 }   // namespace f4m_1428bcfb0
 
 // @f4 0x1428bcfc0
 namespace f4m_1428bcfc0 {
-void FUN_141bb6350();
+class NiStream;
 
-void FUN_1428bcfc0(void)
+class BSTriShape
 {
-    FUN_141bb6350();
-    return;
+public:
+    virtual ~BSTriShape();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSMeshLODTriShape : public BSTriShape
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x1428bcfc0
+bool BSMeshLODTriShape::RegisterStreamables(NiStream& kStream)
+{
+    return BSTriShape::RegisterStreamables(kStream);
 }
 }   // namespace f4m_1428bcfc0
 

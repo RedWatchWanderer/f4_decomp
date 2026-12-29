@@ -223,25 +223,49 @@ void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404a03a0
 namespace f4m_1404a03a0 {
-struct Object1404a03a0 {
-    uint8_t unk00[0x38];
-    uint8_t flags;
+struct PATH_DATA
+{
+    unsigned char cFlags;   // 0x0
 };
 
-// True when neither of the two low flag bits is set.
-bool FUN_1404a03a0(Object1404a03a0* object)
+class BGSCameraPath
 {
-    return !(object->flags & 1) && !(object->flags & 2);
+public:
+    virtual ~BGSCameraPath();
+    bool GetZoomDefault();
+
+    char pad08[0x30];
+    PATH_DATA data;   // 0x38
+};
+
+// src: PC_PDB_2019 0x1404a03a0
+bool BGSCameraPath::GetZoomDefault()
+{
+    return !(data.cFlags & 1) && !(data.cFlags & 2);
 }
 }   // namespace f4m_1404a03a0
 
 // @f4 0x1404a03c0
 namespace f4m_1404a03c0 {
-// Clears two flag bits in a byte field. // src: reasoned name
-
-void FUN_1404a03c0(void* self)
+struct PATH_DATA
 {
-    *(unsigned char*)((char*)self + 0x38) &= 0xfc;
+    unsigned char cFlags;   // 0x0
+};
+
+class BGSCameraPath
+{
+public:
+    virtual ~BGSCameraPath();
+    void SetZoomDefault();
+
+    char pad08[0x30];
+    PATH_DATA data;   // 0x38
+};
+
+// src: PC_PDB_2019 0x1404a03c0
+void BGSCameraPath::SetZoomDefault()
+{
+    data.cFlags &= 0xfc;
 }
 }   // namespace f4m_1404a03c0
 

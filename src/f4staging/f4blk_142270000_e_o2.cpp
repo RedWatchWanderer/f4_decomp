@@ -731,14 +731,26 @@ bool FUN_14227ecc0()
 
 // @f4 0x14227ecd0
 namespace f4m_14227ecd0 {
-struct UnkObject_14227ecd0 {
-    uint8_t unk00[0x40];
-    uint8_t flags;                  
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText
+{
+public:
+    virtual ~StyledText();
+    bool IsNewLine0D() const;
+
+    char pad08[0x38];
+    unsigned char RTFlags;   // 0x40
 };
 
-uint32_t FUN_14227ecd0(const UnkObject_14227ecd0* obj)
+// src: PC_PDB_2019 0x14227ecd0
+bool StyledText::IsNewLine0D() const
 {
-    return (obj->flags >> 1) & 1;
+    return (RTFlags >> 1) & 1;
+}
+}
+}
 }
 }   // namespace f4m_14227ecd0
 
@@ -841,13 +853,26 @@ int FUN_14227ed30(const Scaleform::Render::Text::Paragraph* paragraph, unsigned 
 
 // @f4 0x14227ed70
 namespace f4m_14227ed70 {
+namespace Scaleform {
+class Range
+{
+public:
+    __int64 MoveIndex(__int64 delta);
+
+    __int64 Index;   // 0x0
+    unsigned __int64 Length;   // 0x8
+};
+
 // src: PC_PDB_2019 0x14227ed70
-long long FUN_14227ed70(void* self, long long amount) {
-    long long room = *(long long*)((char*)self + 8);
-    if (amount > room) amount = room;
-    *(long long*)self += amount;
-    *(long long*)((char*)self + 8) = room - amount;
-    return *(long long*)self;
+__int64 Range::MoveIndex(__int64 delta)
+{
+    long long room = Length;
+    if (delta > room)
+        delta = room;
+    Index += delta;
+    Length = room - delta;
+    return Index;
+}
 }
 }   // namespace f4m_14227ed70
 
@@ -877,18 +902,26 @@ namespace Scaleform
 
 // @f4 0x14227eda0
 namespace f4m_14227eda0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText
 {
-    uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+public:
+    virtual ~StyledText();
+    unsigned char NewLineChar() const;
+
+    char pad08[0x38];
+    unsigned char RTFlags;   // 0x40
 };
 
-
-int FUN_14227eda0(Object* apArg1)
+// src: PC_PDB_2019 0x14227eda0
+unsigned char StyledText::NewLineChar() const
 {
-    return ((apArg1->m40 & 2) != 0 ? 0xd : 0xa);
+    return ((RTFlags & 2) != 0 ? 0xd : 0xa);
+}
+}
+}
 }
 }   // namespace f4m_14227eda0
 
@@ -917,43 +950,135 @@ __int64 Range::FUN_14227edc0() const
 
 // @f4 0x14227edd0
 namespace f4m_14227edd0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14227edd0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText
+{
+public:
+    virtual ~StyledText();
+protected:
+    virtual void OnDocumentChanged();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x14227edd0
+void StyledText::OnDocumentChanged()
+{
+}
+}
+}
 }
 }   // namespace f4m_14227edd0
 
 // @f4 0x14227ede0
 namespace f4m_14227ede0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14227ede0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class Paragraph;
+
+class StyledText
+{
+public:
+    virtual ~StyledText();
+protected:
+    virtual void OnParagraphRemoving(const Paragraph& para);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14227ede0
+void StyledText::OnParagraphRemoving(const Paragraph& para)
+{
+}
+}
+}
 }
 }   // namespace f4m_14227ede0
 
 // @f4 0x14227edf0
 namespace f4m_14227edf0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14227edf0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText
+{
+public:
+    virtual ~StyledText();
+protected:
+    virtual void OnTextInserted(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14227edf0
+void StyledText::OnTextInserted(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt)
+{
+}
+}
+}
 }
 }   // namespace f4m_14227edf0
 
 // @f4 0x14227ee00
 namespace f4m_14227ee00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14227ee00() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText
+{
+public:
+    virtual ~StyledText();
+protected:
+    virtual void OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const char* ptxt);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14227ee00
+void StyledText::OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const char* ptxt)
+{
+}
+}
+}
 }
 }   // namespace f4m_14227ee00
 
 // @f4 0x14227ee10
 namespace f4m_14227ee10 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14227ee10() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText
+{
+public:
+    virtual ~StyledText();
+protected:
+    virtual void OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14227ee10
+void StyledText::OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt)
+{
+}
+}
+}
 }
 }   // namespace f4m_14227ee10
 
 // @f4 0x14227ee20
 namespace f4m_14227ee20 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14227ee20() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText
+{
+public:
+    virtual ~StyledText();
+protected:
+    virtual void OnTextRemoving(unsigned __int64 startPos, unsigned __int64 length);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14227ee20
+void StyledText::OnTextRemoving(unsigned __int64 startPos, unsigned __int64 length)
+{
+}
+}
+}
 }
 }   // namespace f4m_14227ee20
 

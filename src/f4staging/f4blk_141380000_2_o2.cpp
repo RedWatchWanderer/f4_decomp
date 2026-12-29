@@ -95,9 +95,20 @@ void CachedErrorMessageImpl_GetErrorMessage(CachedErrorMessage141382140* self, v
 
 // @f4 0x1413821c0
 namespace f4m_1413821c0 {
-int FUN_1413821c0()
+namespace GameScript {
+class ObjectBindPolicy
+{
+public:
+    virtual ~ObjectBindPolicy();
+protected:
+    virtual unsigned int GetExtraInfoSize(unsigned __int64) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1413821c0
+unsigned int ObjectBindPolicy::GetExtraInfoSize(unsigned __int64) const
 {
     return 0;
+}
 }
 }   // namespace f4m_1413821c0
 
@@ -269,19 +280,22 @@ unsigned int FUN_141382310(unsigned int* ring, unsigned int index)
 
 // @f4 0x141382320
 namespace f4m_141382320 {
-struct UnknownRecord
+namespace BSScript {
+class SimpleAllocMemoryPagePolicy
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    unsigned char unk18;
+public:
+    virtual ~SimpleAllocMemoryPagePolicy();
+    void IgnoreUpperMemoryLimit(bool abIgnoreLimit);
+
+    char pad08[0x10];
+    bool bIgnoreMemoryLimit;   // 0x18
 };
-void FUN_141382320(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x141382320
+void SimpleAllocMemoryPagePolicy::IgnoreUpperMemoryLimit(bool abIgnoreLimit)
 {
-    record->unk18 = value;
+    bIgnoreMemoryLimit = abIgnoreLimit;
+}
 }
 }   // namespace f4m_141382320
 

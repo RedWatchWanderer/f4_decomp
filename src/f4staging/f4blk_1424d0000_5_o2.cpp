@@ -269,10 +269,18 @@ void AngleSinCos::DivideBy2()
 
 // @f4 0x1424d5340
 namespace f4m_1424d5340 {
-// src: reasoned - atan2f(self[1], self[0])
-float FUN_1424d5340(float* self)
+struct AngleSinCos
 {
-    return atan2f(self[1], self[0]);
+    float GetAngle() const;
+
+    float fCos;   // 0x0
+    float fSin;   // 0x4
+};
+
+// src: PC_PDB_2019 0x1424d5340
+float AngleSinCos::GetAngle() const
+{
+    return atan2f(fSin, fCos);
 }
 }   // namespace f4m_1424d5340
 
@@ -783,11 +791,20 @@ void* FUN_1424d5ac0(void* object, unsigned int index)
 
 // @f4 0x1424d5ad0
 namespace f4m_1424d5ad0 {
-struct Obj {
-    int m_value;
+struct BSPathSmootherPOV
+{
+    enum POV_TYPE { POV_TYPE_INVALID = -1, POV_TYPE_LEFT_VERTEX, POV_TYPE_RIGHT_VERTEX, POV_TYPE_START, POV_TYPE_GOAL, POV_TYPE_AVOIDNODE, POV_TYPE_AVOIDNODE_ACTOR, POV_TYPE_NAVMESH_START_EDGE_HELPER, POV_TYPE_NAVMESH_GOAL_EDGE_HELPER, POV_TYPE_AVOIDNODE_START_HELPER, POV_TYPE_AVOIDNODE_GOAL_HELPER };
+
+    bool QLeftVert() const;
+
+    BSPathSmootherPOV::POV_TYPE eType;   // 0x0
 };
 
-bool FUN_1424d5ad0(Obj* self) { return self->m_value == 0; }
+// src: PC_PDB_2019 0x1424d5ad0
+bool BSPathSmootherPOV::QLeftVert() const
+{
+    return eType == BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX;
+}
 }   // namespace f4m_1424d5ad0
 
 // @f4 0x1424d5ae0

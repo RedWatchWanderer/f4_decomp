@@ -128,21 +128,29 @@ void FUN_140d8e250(Owner* owner)
 
 // @f4 0x140d8e270
 namespace f4m_140d8e270 {
-struct Part;
+class AIProcess;
 
-// An object holding an optional part at +0x300.  src: reasoned name
-struct Owner {
-    char unknown000[0x300];
-    Part* part;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void ClearAll3DUpdateFlags();   // slot 120 in the game
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
-void FUN_140e74960(Part* part);
-
-// Passes the part on when there is one.
-void FUN_140d8e270(Owner* owner)
+class AIProcess
 {
-    if (owner->part)
-        FUN_140e74960(owner->part);
+public:
+    void ClearAll3DUpdateFlags();
+};
+
+// src: PC_PDB_2019 0x140d8e270
+void Actor::ClearAll3DUpdateFlags()
+{
+    if (pCurrentProcess)
+        pCurrentProcess->ClearAll3DUpdateFlags();
 }
 }   // namespace f4m_140d8e270
 

@@ -95,48 +95,73 @@ void FUN_1406fd150(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 
 // @f4 0x1406fd190
 namespace f4m_1406fd190 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class TESQuest;
+
+class SandBoxRefEvalFilter
+{
+public:
+    TESQuest* GetQuest();
+
+    char pad00[0x8];
+    TESQuest* pQuest;   // 0x8
 };
 
-void* FUN_1406fd190(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1406fd190
+TESQuest* SandBoxRefEvalFilter::GetQuest()
+{
+    return pQuest;
 }
 }   // namespace f4m_1406fd190
 
 // @f4 0x1406fd1a0
 namespace f4m_1406fd1a0 {
-struct Self1406fd1a0 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
+class SandBoxRefEvalFilter
+{
+public:
+    float GetRadius();
+
+    char pad00[0x20];
+    float fRadius;   // 0x20
 };
 
-// src: reasoned - field accessor at offset 0x20
-float FUN_1406fd1a0(Self1406fd1a0* self)
+// src: PC_PDB_2019 0x1406fd1a0
+float SandBoxRefEvalFilter::GetRadius()
 {
-    return self->value;
+    return fRadius;
 }
 }   // namespace f4m_1406fd1a0
 
 // @f4 0x1406fd1b0
 namespace f4m_1406fd1b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+class BGSProcedureSandboxExecState;
+
+class SandBoxRefEvalFilter
+{
+public:
+    BGSProcedureSandboxExecState* GetSandBoxActorPackageData();
+
+    char pad00[0x10];
+    BGSProcedureSandboxExecState* pPackData;   // 0x10
 };
 
-void* FUN_1406fd1b0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1406fd1b0
+BGSProcedureSandboxExecState* SandBoxRefEvalFilter::GetSandBoxActorPackageData()
+{
+    return pPackData;
 }
 }   // namespace f4m_1406fd1b0
 
 // @f4 0x1406fd1c0
 namespace f4m_1406fd1c0 {
-class BGSProcedureSandbox;
+class BGSProcedureSandbox
+{
+public:
+    virtual ~BGSProcedureSandbox();
+    virtual bool GetSandbox() const;   // slot 24 in the game
+};
 
-bool FUN_1406fd1c0(const BGSProcedureSandbox*)
+// src: PC_PDB_2019 0x1406fd1c0
+bool BGSProcedureSandbox::GetSandbox() const
 {
     return true;
 }
@@ -144,26 +169,48 @@ bool FUN_1406fd1c0(const BGSProcedureSandbox*)
 
 // @f4 0x1406fd1d0
 namespace f4m_1406fd1d0 {
-struct Object_1406fd1d0
+namespace BGSSandbox {
+enum PROCEDURE : int;
+}
+
+class BGSProcedureSandboxExecState
 {
-    uint8_t unk00[0x68];
-    uint32_t value; // 0x68
+public:
+    virtual ~BGSProcedureSandboxExecState();
+protected:
+    BGSSandbox::PROCEDURE GetSandboxProcedure() const;
+
+public:
+    char pad08[0x60];
+    BGSSandbox::PROCEDURE eProcedure;   // 0x68
 };
 
-// Returns the 32-bit field at offset 0x68.
-uint32_t FUN_1406fd1d0(const Object_1406fd1d0* object)
+// src: PC_PDB_2019 0x1406fd1d0
+BGSSandbox::PROCEDURE BGSProcedureSandboxExecState::GetSandboxProcedure() const
 {
-    return object->value;
+    return eProcedure;
 }
 }   // namespace f4m_1406fd1d0
 
 // @f4 0x1406fd1e0
 namespace f4m_1406fd1e0 {
-// Returns the 32-bit value stored at offset 4 of the object.
-// src: reasoned name from the field read
-int FUN_1406fd1e0(int* object)
+namespace BGSSandbox {
+enum PROCEDURE : int;
+}
+
+class SandBoxTarget
 {
-    return object[1];
+public:
+    BGSSandbox::PROCEDURE GetSandboxProcedure() const;
+
+    char pad00[0x4];
+    BGSSandbox::PROCEDURE eProcedure;   // 0x4
+};
+
+// src: PC_PDB_2019 0x1406fd1e0
+BGSSandbox::PROCEDURE SandBoxTarget::GetSandboxProcedure() const
+{
+    return eProcedure;
 }
 }   // namespace f4m_1406fd1e0
 
@@ -178,21 +225,19 @@ int* FUN_1406fd1f0(const int* src, int* dst)
 
 // @f4 0x1406fd200
 namespace f4m_1406fd200 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint8_t unk48;
+class SandboxFurnitureInfo
+{
+public:
+    bool HasWalkingEnter();
+
+    char pad00[0x48];
+    bool bHasWalkingEnter;   // 0x48
 };
 
-unsigned int FUN_1406fd200(UnkObject* self) {
-    return self->unk48;
+// src: PC_PDB_2019 0x1406fd200
+bool SandboxFurnitureInfo::HasWalkingEnter()
+{
+    return bHasWalkingEnter;
 }
 }   // namespace f4m_1406fd200
 
@@ -736,10 +781,19 @@ int FUN_1406fd7a0(int* object)
 
 // @f4 0x1406fd7b0
 namespace f4m_1406fd7b0 {
-// Returns the float at offset 0x30 of the object, the twelfth float slot.
-float FUN_1406fd7b0(float* fields)
+class BSPathingStart
 {
-    return fields[12];
+public:
+    float QTangent() const;
+
+    char pad00[0x30];
+    float Tangent;   // 0x30
+};
+
+// src: PC_PDB_2019 0x1406fd7b0
+float BSPathingStart::QTangent() const
+{
+    return Tangent;
 }
 }   // namespace f4m_1406fd7b0
 

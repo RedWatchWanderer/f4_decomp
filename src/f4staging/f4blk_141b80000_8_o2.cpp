@@ -8,10 +8,12 @@
 
 // @f4 0x141b88090
 namespace f4m_141b88090 {
-// Returns the fixed value 0x5c; what the value means is not known yet.
-int FUN_141b88090()
+namespace BSResource {
+// src: PC_PDB_2019 0x141b88090
+unsigned int QPathSeparator()
 {
     return 0x5c;
+}
 }
 }   // namespace f4m_141b88090
 
@@ -410,16 +412,33 @@ const void* BGSProcedureRangeExecState::FUN_141b886a0() const
 
 // @f4 0x141b886b0
 namespace f4m_141b886b0 {
-// Does nothing (an empty override or callback).
-void FUN_141b886b0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    static void Message(const char* apLogMessage);
+};
+
+// src: PC_PDB_2019 0x141b886b0
+void CacheDrive::Message(const char* apLogMessage)
+{
+}
 }
 }   // namespace f4m_141b886b0
 
 // @f4 0x141b886c0
 namespace f4m_141b886c0 {
-void FUN_141b886c0(const char* apFormat, ...)
+namespace BSResource {
+class CacheDrive
 {
+public:
+    static void VMessage(const char*, ...);
+};
+
+// src: PC_PDB_2019 0x141b886c0
+void CacheDrive::VMessage(const char*, ...)
+{
+}
 }
 }   // namespace f4m_141b886c0
 

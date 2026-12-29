@@ -468,8 +468,15 @@ void hkpHingeConstraintData::setInWorldSpace(
 
 // @f4 0x14192ec90
 namespace f4m_14192ec90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_14192ec90()
+class hkpHingeConstraintData
+{
+public:
+    virtual ~hkpHingeConstraintData();
+    virtual int getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14192ec90
+int hkpHingeConstraintData::getType() const
 {
     return 1;
 }
@@ -589,51 +596,94 @@ void hkpHingeConstraintData::setBreachImpulse(float value)
 
 // @f4 0x14192ed60
 namespace f4m_14192ed60 {
-struct Object;
-
-struct Object
+struct hkpBallSocketConstraintAtom
 {
-    uint8_t pad0[0xd8];
-    float md8; // +0xd8
+    char pad00[0x8];
+    float m_breachImpulse;   // 0x8
 };
 
-
-float FUN_14192ed60(Object* apArg1)
+class hkpHingeConstraintData
 {
-    return apArg1->md8;
+public:
+    struct Atoms
+    {
+        char pad00[0xb0];
+        hkpBallSocketConstraintAtom m_ballSocket;   // 0xB0
+    };
+
+    virtual ~hkpHingeConstraintData();
+    virtual float getBreachImpulse() const;   // slot 12 in the game
+
+    char pad08[0x18];
+    hkpHingeConstraintData::Atoms m_atoms;   // 0x20
+};
+
+// src: PC_PDB_2019 0x14192ed60
+float hkpHingeConstraintData::getBreachImpulse() const
+{
+    return m_atoms.m_ballSocket.m_breachImpulse;
 }
 }   // namespace f4m_14192ed60
 
 // @f4 0x14192ed70
 namespace f4m_14192ed70 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
+struct hkpBallSocketConstraintAtom
+{
+    char pad00[0x3];
+    unsigned char m_bodiesToNotify;   // 0x3
+};
 
 class hkpHingeConstraintData
 {
 public:
-    uint8_t unknown008[0xcb];
-    uint8_t notifiedBodyIndex;
+    struct Atoms
+    {
+        char pad00[0xb0];
+        hkpBallSocketConstraintAtom m_ballSocket;   // 0xB0
+    };
 
-    virtual void setBodyToNotify(int bodyIdx);
+    virtual ~hkpHingeConstraintData();
+    virtual void setBodyToNotify(int bodyIdx);   // slot 13 in the game
+
+    char pad08[0x18];
+    hkpHingeConstraintData::Atoms m_atoms;   // 0x20
 };
 
-void FUN_14192ed70(hkpHingeConstraintData* object, int bodyIdx)
+// src: PC_PDB_2019 0x14192ed70
+void hkpHingeConstraintData::setBodyToNotify(int bodyIdx)
 {
-    object->notifiedBodyIndex = (uint8_t)(1 << bodyIdx);
+    m_atoms.m_ballSocket.m_bodiesToNotify = (uint8_t)(1 << bodyIdx);
 }
 }   // namespace f4m_14192ed70
 
 // @f4 0x14192ed90
 namespace f4m_14192ed90 {
-struct Object_14192ed90
+struct hkpBallSocketConstraintAtom
 {
-    uint8_t unk00[0xd3];   
-    uint8_t flags;         
+    char pad00[0x3];
+    unsigned char m_bodiesToNotify;   // 0x3
 };
 
-uint32_t FUN_14192ed90(Object_14192ed90* obj)
+class hkpHingeConstraintData
 {
-    return obj->flags >> 1;
+public:
+    struct Atoms
+    {
+        char pad00[0xb0];
+        hkpBallSocketConstraintAtom m_ballSocket;   // 0xB0
+    };
+
+    virtual ~hkpHingeConstraintData();
+    virtual unsigned char getNotifiedBodyIndex() const;   // slot 14 in the game
+
+    char pad08[0x18];
+    hkpHingeConstraintData::Atoms m_atoms;   // 0x20
+};
+
+// src: PC_PDB_2019 0x14192ed90
+unsigned char hkpHingeConstraintData::getNotifiedBodyIndex() const
+{
+    return m_atoms.m_ballSocket.m_bodiesToNotify >> 1;
 }
 }   // namespace f4m_14192ed90
 

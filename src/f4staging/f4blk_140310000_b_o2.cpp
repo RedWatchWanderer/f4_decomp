@@ -47,12 +47,27 @@ void* FUN_14031b020(UnkObject* self) {
 
 // @f4 0x14031b030
 namespace f4m_14031b030 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    float m_value;
+class TESGrass
+{
+public:
+    struct GRASS_DATA
+    {
+        char pad00[0x10];
+        float fHeightRange;   // 0x10
+    };
+
+    virtual ~TESGrass();
+    virtual float GetHeightRange() const;   // slot 117 in the game
+
+    char pad08[0x90];
+    TESGrass::GRASS_DATA Data;   // 0x98
 };
 
-float FUN_14031b030(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14031b030
+float TESGrass::GetHeightRange() const
+{
+    return Data.fHeightRange;
+}
 }   // namespace f4m_14031b030
 
 // @f4 0x14031b040
@@ -193,42 +208,52 @@ OBJECT_TYPE GetTESGrassFactoryObjectType(const IFormFactory*)
 
 // @f4 0x14031b0d0
 namespace f4m_14031b0d0 {
-struct Obj {
-    char m_pad_0x0[0xa4];
-    float m_value;
+class TESGrass
+{
+public:
+    struct GRASS_DATA
+    {
+        char pad00[0xc];
+        float fPositionRange;   // 0xC
+    };
+
+    virtual ~TESGrass();
+    virtual float GetPositionRange() const;   // slot 115 in the game
+
+    char pad08[0x90];
+    TESGrass::GRASS_DATA Data;   // 0x98
 };
 
-float FUN_14031b0d0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14031b0d0
+float TESGrass::GetPositionRange() const
+{
+    return Data.fPositionRange;
+}
 }   // namespace f4m_14031b0d0
 
 // @f4 0x14031b0e0
 namespace f4m_14031b0e0 {
-struct ObjectWithValueA0 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  void *unk28;
-  void *unk30;
-  void *unk38;
-  void *unk40;
-  void *unk48;
-  void *unk50;
-  void *unk58;
-  void *unk60;
-  void *unk68;
-  void *unk70;
-  void *unk78;
-  void *unk80;
-  void *unk88;
-  void *unk90;
-  void *unk98;
-  uint32_t valueA0;
+class TESGrass
+{
+public:
+    enum GRASS_WATER_STATE : int;
+    struct GRASS_DATA
+    {
+        char pad00[0x8];
+        TESGrass::GRASS_WATER_STATE eUnderwater;   // 0x8
+    };
+
+    virtual ~TESGrass();
+    virtual TESGrass::GRASS_WATER_STATE GetUnderwaterState() const;   // slot 113 in the game
+
+    char pad08[0x90];
+    TESGrass::GRASS_DATA Data;   // 0x98
 };
 
-uint32_t FUN_14031b0e0(const ObjectWithValueA0 *object) {
-  return object->valueA0;
+// src: PC_PDB_2019 0x14031b0e0
+TESGrass::GRASS_WATER_STATE TESGrass::GetUnderwaterState() const
+{
+    return Data.eUnderwater;
 }
 }   // namespace f4m_14031b0e0
 
@@ -268,12 +293,27 @@ bool Object_14031b100::FUN_14031b100() const
 
 // @f4 0x14031b110
 namespace f4m_14031b110 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    float m_value;
+class TESGrass
+{
+public:
+    struct GRASS_DATA
+    {
+        char pad00[0x18];
+        float fWavePeriod;   // 0x18
+    };
+
+    virtual ~TESGrass();
+    virtual float GetWavePeriod() const;   // slot 121 in the game
+
+    char pad08[0x90];
+    TESGrass::GRASS_DATA Data;   // 0x98
 };
 
-float FUN_14031b110(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14031b110
+float TESGrass::GetWavePeriod() const
+{
+    return Data.fWavePeriod;
+}
 }   // namespace f4m_14031b110
 
 // @f4 0x14031b120
@@ -298,12 +338,28 @@ void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
 
 // @f4 0x14031b150
 namespace f4m_14031b150 {
-struct Obj {
-    char m_pad[0xa0];
-    int m_value;
+class TESGrass
+{
+public:
+    enum GRASS_WATER_STATE : int;
+    struct GRASS_DATA
+    {
+        char pad00[0x8];
+        TESGrass::GRASS_WATER_STATE eUnderwater;   // 0x8
+    };
+
+    virtual ~TESGrass();
+    virtual void SetUnderwaterState(TESGrass::GRASS_WATER_STATE aeUnderwater);   // slot 114 in the game
+
+    char pad08[0x90];
+    TESGrass::GRASS_DATA Data;   // 0x98
 };
 
-void FUN_14031b150(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14031b150
+void TESGrass::SetUnderwaterState(TESGrass::GRASS_WATER_STATE aeUnderwater)
+{
+    Data.eUnderwater = aeUnderwater;
+}
 }   // namespace f4m_14031b150
 
 // @f4 0x14031b160
@@ -990,8 +1046,19 @@ OBJECT_TYPE GetTESKeyFactoryObjectType(const IFormFactory*)
 
 // @f4 0x14031b680
 namespace f4m_14031b680 {
-// Does nothing (an empty override or callback).
-void FUN_14031b680()
+class TESFile;
+enum CHUNK_ID : int;
+
+class TESObjectMISC
+{
+public:
+    virtual ~TESObjectMISC();
+protected:
+    virtual void LoadImpl(TESFile*, CHUNK_ID);   // slot 104 in the game
+};
+
+// src: PC_PDB_2019 0x14031b680
+void TESObjectMISC::LoadImpl(TESFile*, CHUNK_ID)
 {
 }
 }   // namespace f4m_14031b680
@@ -1474,8 +1541,17 @@ void FUN_14031be90(void* unusedRdx, void* unusedRcx, RefCountedObject** handle)
 
 // @f4 0x14031bec0
 namespace f4m_14031bec0 {
-// Does nothing (an empty override or callback).
-void FUN_14031bec0()
+class TESObjectREFR;
+
+class TESLevCharacter
+{
+public:
+    virtual ~TESLevCharacter();
+    virtual void UnClone3D(TESObjectREFR*);   // slot 79 in the game
+};
+
+// src: PC_PDB_2019 0x14031bec0
+void TESLevCharacter::UnClone3D(TESObjectREFR*)
 {
 }
 }   // namespace f4m_14031bec0

@@ -198,8 +198,17 @@ void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* currentPass)
 
 // @f4 0x142884400
 namespace f4m_142884400 {
-// Returns zero.
-int FUN_142884400() { return 0; }
+class BSFaceCustomizationShader
+{
+public:
+    unsigned int GetShaderDeclFromID(unsigned int auiID);
+};
+
+// src: PC_PDB_2019 0x142884400
+unsigned int BSFaceCustomizationShader::GetShaderDeclFromID(unsigned int auiID)
+{
+    return 0;
+}
 }   // namespace f4m_142884400
 
 // @f4 0x142884410
@@ -215,9 +224,14 @@ void FUN_142884410(void* unused1, void* unused2, void* buffer, uint32_t size)
 
 // @f4 0x142884430
 namespace f4m_142884430 {
-// mov eax, 1. // src: reasoned name
+class BSFaceCustomizationShader
+{
+public:
+    static unsigned int GetTechniqueCount();
+};
 
-int FUN_142884430(void)
+// src: PC_PDB_2019 0x142884430
+unsigned int BSFaceCustomizationShader::GetTechniqueCount()
 {
     return 1;
 }
@@ -784,9 +798,15 @@ void* FUN_142884ca0()
 
 // @f4 0x142884cb0
 namespace f4m_142884cb0 {
-class BSEffectShaderMaterial;
+class BSEffectShaderMaterial
+{
+public:
+    virtual ~BSEffectShaderMaterial();
+    virtual unsigned int GetType() const;   // slot 6 in the game
+};
 
-unsigned int FUN_142884cb0(const BSEffectShaderMaterial*)
+// src: PC_PDB_2019 0x142884cb0
+unsigned int BSEffectShaderMaterial::GetType() const
 {
     return 1u;
 }

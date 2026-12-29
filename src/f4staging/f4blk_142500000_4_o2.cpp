@@ -844,7 +844,15 @@ void* FUN_1425049a0()
 
 // @f4 0x142504a00
 namespace f4m_142504a00 {
-unsigned char FUN_142504a00()
+class MovementAgentPathFollowerStandard
+{
+public:
+    virtual ~MovementAgentPathFollowerStandard();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142504a00
+unsigned char MovementAgentPathFollowerStandard::GetAgentSaveType() const
 {
     return 13;
 }
@@ -852,8 +860,14 @@ unsigned char FUN_142504a00()
 
 // @f4 0x142504a10
 namespace f4m_142504a10 {
-// Returns a small constant tag.
-unsigned char FUN_142504a10()
+class MovementAgentPathFollowerStandard
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x142504a10
+unsigned char MovementAgentPathFollowerStandard::QClassAgentSaveType()
 {
     return 0x0D;
 }

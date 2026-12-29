@@ -29,9 +29,15 @@ Result_141f7e8b0 Object_141f7e8b0::FUN_141f7e8b0()
 
 // @f4 0x141f7e8c0
 namespace f4m_141f7e8c0 {
-class hclOperator;
+class hclOperator
+{
+public:
+    virtual ~hclOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-int FUN_141f7e8c0(const hclOperator*)
+// src: PC_PDB_2019 0x141f7e8c0
+unsigned int hclOperator::spuElfsSupported() const
 {
     return 0;
 }
@@ -39,19 +45,35 @@ int FUN_141f7e8c0(const hclOperator*)
 
 // @f4 0x141f7e8d0
 namespace f4m_141f7e8d0 {
-class hclOperator;
+class hclOperatorExecutionData;
 
-// src: RTTI (slot 6 of hclOperator's vtable, shared with 33 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141f7e8d0(hclOperator* object)
+class hclOperator
+{
+public:
+    virtual ~hclOperator();
+    virtual void notifyPreExecution(const hclOperatorExecutionData& data) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141f7e8d0
+void hclOperator::notifyPreExecution(const hclOperatorExecutionData& data) const
 {
 }
 }   // namespace f4m_141f7e8d0
 
 // @f4 0x141f7e8e0
 namespace f4m_141f7e8e0 {
-class hclOperator;
+class hclClothInstance;
+class hclWorld;
 
-int FUN_141f7e8e0(const hclOperator*)
+class hclOperator
+{
+public:
+    virtual ~hclOperator();
+    virtual unsigned int _getStepTempMemorySize(const hclWorld*, const hclClothInstance* clothInstance) const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141f7e8e0
+unsigned int hclOperator::_getStepTempMemorySize(const hclWorld*, const hclClothInstance* clothInstance) const
 {
     return 0;
 }
@@ -59,9 +81,18 @@ int FUN_141f7e8e0(const hclOperator*)
 
 // @f4 0x141f7e8f0
 namespace f4m_141f7e8f0 {
-class hclOperator;
+class hclClothInstance;
+class hclWorld;
 
-int FUN_141f7e8f0(const hclOperator*)
+class hclOperator
+{
+public:
+    virtual ~hclOperator();
+    virtual unsigned int _prepareStepTempMemory(const hclWorld*, const hclClothInstance* clothInstance, void* stepBuffer) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141f7e8f0
+unsigned int hclOperator::_prepareStepTempMemory(const hclWorld*, const hclClothInstance* clothInstance, void* stepBuffer) const
 {
     return 0;
 }
@@ -69,9 +100,17 @@ int FUN_141f7e8f0(const hclOperator*)
 
 // @f4 0x141f7e900
 namespace f4m_141f7e900 {
-class hclOperator;
+class hclClothInstance;
 
-int FUN_141f7e900(const hclOperator*)
+class hclOperator
+{
+public:
+    virtual ~hclOperator();
+    virtual unsigned int _getOperatorTempMemorySize(const hclClothInstance* clothInstance) const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x141f7e900
+unsigned int hclOperator::_getOperatorTempMemorySize(const hclClothInstance* clothInstance) const
 {
     return 0;
 }
@@ -79,9 +118,17 @@ int FUN_141f7e900(const hclOperator*)
 
 // @f4 0x141f7e910
 namespace f4m_141f7e910 {
-class hclOperator;
+class hclClothInstance;
 
-int FUN_141f7e910(const hclOperator*)
+class hclOperator
+{
+public:
+    virtual ~hclOperator();
+    virtual unsigned int _prepareOperatorTempMemory(const hclClothInstance* clothInstance, void* operatorBuffer) const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141f7e910
+unsigned int hclOperator::_prepareOperatorTempMemory(const hclClothInstance* clothInstance, void* operatorBuffer) const
 {
     return 0;
 }
@@ -208,9 +255,15 @@ Result_141f7e9d0 Object_141f7e9d0::FUN_141f7e9d0()
 
 // @f4 0x141f7e9e0
 namespace f4m_141f7e9e0 {
-class hclBonePlanesConstraintSet;
+class hclBonePlanesConstraintSet
+{
+public:
+    virtual ~hclBonePlanesConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f7e9e0(const hclBonePlanesConstraintSet*)
+// src: PC_PDB_2019 0x141f7e9e0
+unsigned int hclBonePlanesConstraintSet::spuElfsSupported() const
 {
     return 1u;
 }

@@ -181,22 +181,49 @@ void NiBSplineColorInterpolator::FUN_141c36460(NiStream& stream)
 
 // @f4 0x141c364b0
 namespace f4m_141c364b0 {
-void FUN_141c55a70();
+class NiStream;
 
-void FUN_141c364b0(void)
+class NiBSplineInterpolator
 {
-    FUN_141c55a70();
-    return;
+public:
+    virtual ~NiBSplineInterpolator();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiBSplineColorInterpolator : public NiBSplineInterpolator
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c364b0
+void NiBSplineColorInterpolator::LinkObject(NiStream& kStream)
+{
+    NiBSplineInterpolator::LinkObject(kStream);
 }
 }   // namespace f4m_141c364b0
 
 // @f4 0x141c364c0
 namespace f4m_141c364c0 {
-unsigned char FUN_141c55a80();
+class NiStream;
 
-bool FUN_141c364c0()
+class NiBSplineInterpolator
 {
-    unsigned char result = FUN_141c55a80();
+public:
+    virtual ~NiBSplineInterpolator();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiBSplineColorInterpolator : public NiBSplineInterpolator
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c364c0
+bool NiBSplineColorInterpolator::RegisterStreamables(NiStream& kStream)
+{
+    unsigned char result = NiBSplineInterpolator::RegisterStreamables(kStream);
     return result != 0;
 }
 }   // namespace f4m_141c364c0
@@ -370,9 +397,15 @@ NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& a_default
 
 // @f4 0x141c36800
 namespace f4m_141c36800 {
-class NiBSplineColorInterpolator;
+class NiBSplineColorInterpolator
+{
+public:
+    virtual ~NiBSplineColorInterpolator();
+    virtual bool IsColorAValueSupported() const;   // slot 50 in the game
+};
 
-bool FUN_141c36800(const NiBSplineColorInterpolator*)
+// src: PC_PDB_2019 0x141c36800
+bool NiBSplineColorInterpolator::IsColorAValueSupported() const
 {
     return true;
 }
@@ -429,9 +462,15 @@ void Stand141c36810::FUN_141c36810(const Rect141c36810& value)
 
 // @f4 0x141c36860
 namespace f4m_141c36860 {
-class NiBSplineColorInterpolator;
+class NiBSplineColorInterpolator
+{
+public:
+    virtual ~NiBSplineColorInterpolator();
+    virtual unsigned short GetChannelCount() const;   // slot 60 in the game
+};
 
-unsigned int FUN_141c36860(const NiBSplineColorInterpolator*)
+// src: PC_PDB_2019 0x141c36860
+unsigned short NiBSplineColorInterpolator::GetChannelCount() const
 {
     return 1u;
 }
@@ -562,12 +601,20 @@ void NiBSplineColorInterpolator::FUN_141c36910(uint32_t newHandle, uint16_t chan
 
 // @f4 0x141c36930
 namespace f4m_141c36930 {
-void FUN_141c365a0();
+class NiObject;
 
-void FUN_141c36930(void)
+class NiBSplineColorInterpolator
 {
-    FUN_141c365a0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiBSplineColorInterpolator {
+// src: PC_PDB_2019 0x141c36930
+NiObject* Create()
+{
+    return NiBSplineColorInterpolator::CreateObject();
+}
 }
 }   // namespace f4m_141c36930
 
@@ -688,56 +735,144 @@ void Object_141c36a40::FUN_141c36a40(Inner_141c36a40* a_object)
 
 // @f4 0x141c36a60
 namespace f4m_141c36a60 {
-void FUN_141c2bd50();
+class NiObjectNET;
 
-void FUN_141c36a60(void)
+class NiInterpolator
 {
-    FUN_141c2bd50();
-    return;
+public:
+    virtual ~NiInterpolator();
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
+};
+
+class NiBSplineInterpolator : public NiInterpolator
+{
+};
+
+class NiBSplineColorInterpolator : public NiBSplineInterpolator
+{
+public:
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue);   // slot 44 in the game
+};
+
+// src: PC_PDB_2019 0x141c36a60
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
+{
+    return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
 }   // namespace f4m_141c36a60
 
 // @f4 0x141c36a70
 namespace f4m_141c36a70 {
-void FUN_141c2bd70();
+class NiObjectNET;
+class NiPoint3;
 
-void FUN_141c36a70(void)
+class NiInterpolator
 {
-    FUN_141c2bd70();
-    return;
+public:
+    virtual ~NiInterpolator();
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);   // slot 42 in the game
+};
+
+class NiBSplineInterpolator : public NiInterpolator
+{
+};
+
+class NiBSplineColorInterpolator : public NiBSplineInterpolator
+{
+public:
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue);   // slot 42 in the game
+};
+
+// src: PC_PDB_2019 0x141c36a70
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
+{
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
 }   // namespace f4m_141c36a70
 
 // @f4 0x141c36a80
 namespace f4m_141c36a80 {
-void FUN_141c2bd90();
+class NiObjectNET;
+class NiQuatTransform;
 
-void FUN_141c36a80(void)
+class NiInterpolator
 {
-    FUN_141c2bd90();
-    return;
+public:
+    virtual ~NiInterpolator();
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue);   // slot 40 in the game
+};
+
+class NiBSplineInterpolator : public NiInterpolator
+{
+};
+
+class NiBSplineColorInterpolator : public NiBSplineInterpolator
+{
+public:
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue);   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141c36a80
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
+{
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
 }   // namespace f4m_141c36a80
 
 // @f4 0x141c36a90
 namespace f4m_141c36a90 {
-void FUN_141c2bd60();
+class NiObjectNET;
+class NiQuaternion;
 
-void FUN_141c36a90(void)
+class NiInterpolator
 {
-    FUN_141c2bd60();
-    return;
+public:
+    virtual ~NiInterpolator();
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
+};
+
+class NiBSplineInterpolator : public NiInterpolator
+{
+};
+
+class NiBSplineColorInterpolator : public NiBSplineInterpolator
+{
+public:
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue);   // slot 43 in the game
+};
+
+// src: PC_PDB_2019 0x141c36a90
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
+{
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
 }   // namespace f4m_141c36a90
 
 // @f4 0x141c36aa0
 namespace f4m_141c36aa0 {
-void FUN_141c2bd40();
+class NiObjectNET;
 
-void FUN_141c36aa0(void)
+class NiInterpolator
 {
-    FUN_141c2bd40();
-    return;
+public:
+    virtual ~NiInterpolator();
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
+};
+
+class NiBSplineInterpolator : public NiInterpolator
+{
+};
+
+class NiBSplineColorInterpolator : public NiBSplineInterpolator
+{
+public:
+    virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue);   // slot 45 in the game
+};
+
+// src: PC_PDB_2019 0x141c36aa0
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
+{
+    return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
 }   // namespace f4m_141c36aa0
 
@@ -811,22 +946,49 @@ void Record::FUN_141c36be0(File* file)
 
 // @f4 0x141c36c30
 namespace f4m_141c36c30 {
-void FUN_141c364b0();
+class NiStream;
 
-void FUN_141c36c30(void)
+class NiBSplineColorInterpolator
 {
-    FUN_141c364b0();
-    return;
+public:
+    virtual ~NiBSplineColorInterpolator();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiBSplineCompColorInterpolator : public NiBSplineColorInterpolator
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c36c30
+void NiBSplineCompColorInterpolator::LinkObject(NiStream& kStream)
+{
+    NiBSplineColorInterpolator::LinkObject(kStream);
 }
 }   // namespace f4m_141c36c30
 
 // @f4 0x141c36c40
 namespace f4m_141c36c40 {
-unsigned char FUN_141c364c0();
+class NiStream;
 
-bool FUN_141c36c40()
+class NiBSplineColorInterpolator
 {
-    unsigned char result = FUN_141c364c0();
+public:
+    virtual ~NiBSplineColorInterpolator();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiBSplineCompColorInterpolator : public NiBSplineColorInterpolator
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c36c40
+bool NiBSplineCompColorInterpolator::RegisterStreamables(NiStream& kStream)
+{
+    unsigned char result = NiBSplineColorInterpolator::RegisterStreamables(kStream);
     return result != 0;
 }
 }   // namespace f4m_141c36c40
@@ -1014,9 +1176,15 @@ uint64_t FUN_141c36e10(uint64_t arg1)
 
 // @f4 0x141c36fe0
 namespace f4m_141c36fe0 {
-class NiBSplineCompColorInterpolator;
+class NiBSplineCompColorInterpolator
+{
+public:
+    virtual ~NiBSplineCompColorInterpolator();
+    virtual bool UsesCompressedControlPoints() const;   // slot 65 in the game
+};
 
-bool FUN_141c36fe0(const NiBSplineCompColorInterpolator*)
+// src: PC_PDB_2019 0x141c36fe0
+bool NiBSplineCompColorInterpolator::UsesCompressedControlPoints() const
 {
     return true;
 }
@@ -1024,11 +1192,19 @@ bool FUN_141c36fe0(const NiBSplineCompColorInterpolator*)
 
 // @f4 0x141c36ff0
 namespace f4m_141c36ff0 {
-void FUN_141c36d10();
+class NiObject;
 
-void FUN_141c36ff0(void)
+class NiBSplineCompColorInterpolator
 {
-    FUN_141c36d10();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiBSplineCompColorInterpolator {
+// src: PC_PDB_2019 0x141c36ff0
+NiObject* Create()
+{
+    return NiBSplineCompColorInterpolator::CreateObject();
+}
 }
 }   // namespace f4m_141c36ff0

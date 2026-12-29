@@ -469,12 +469,28 @@ void FUN_140e004f0(Owner* owner)
 
 // @f4 0x140e006c0
 namespace f4m_140e006c0 {
-extern void* DAT_145ac64f0;
-void FUN_140d58e50(void*, void*, void*);
+class Actor;
+class HitData;
+class TaskQueueInterface;
 
-void FUN_140e006c0(void* apArg1, void* apArg2)
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+
+class TaskQueueInterface
 {
-    FUN_140d58e50(DAT_145ac64f0, apArg1, apArg2);
+public:
+    void QueueActorHitMe(Actor* apTarget, const HitData& arHitData);
+};
+
+class Actor
+{
+public:
+    void HitMe(const HitData& arData);
+};
+
+// src: PC_PDB_2019 0x140e006c0
+void Actor::HitMe(const HitData& arData)
+{
+    DAT_145ac64f0->QueueActorHitMe(this, arData);
 }
 }   // namespace f4m_140e006c0
 

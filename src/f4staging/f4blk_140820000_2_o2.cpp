@@ -160,16 +160,22 @@ void* FUN_1408222f0(const FieldHolder_ptr_318* holder)
 
 // @f4 0x140822300
 namespace f4m_140822300 {
-// src: unknown; tests whether the state value at +0x34 has reached 4.
-struct StateRecord_140822300
+enum BS_TASK_STATE : int;
+
+class IOTask
 {
-    uint8_t header[0x34];
-    int32_t state;      // +0x34
+public:
+    virtual ~IOTask();
+    bool GetTaskFinished() const;
+
+    char pad08[0x2c];
+    BS_TASK_STATE eState;   // 0x34
 };
 
-bool FUN_140822300(const StateRecord_140822300* record)
+// src: PC_PDB_2019 0x140822300
+bool IOTask::GetTaskFinished() const
 {
-    return record->state >= 4;
+    return eState >= 4;
 }
 }   // namespace f4m_140822300
 
@@ -328,22 +334,47 @@ extern "C" bool FUN_140822490(Cls_140822490* self, void* arg2, void* arg3, uint3
 
 // @f4 0x1408224f0
 namespace f4m_1408224f0 {
-void FUN_14081dbb0(void*, void*, unsigned char);
+class NiAVObject;
 
-void FUN_1408224f0(void* apArg1, void* apArg2)
+class IAnimationGraphManagerHolder
 {
-    FUN_14081dbb0(apArg1, apArg2, 1);
+protected:
+    bool SetAnimationGraphTargets(NiAVObject& arNodeToAnimate, bool abMapBonesC);
+};
+
+class WeaponAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
+{
+public:
+    bool TargetWeaponManager(NiAVObject& ar3DToAnimate);
+};
+
+// src: PC_PDB_2019 0x1408224f0
+bool WeaponAnimationGraphManagerHolder::TargetWeaponManager(NiAVObject& ar3DToAnimate)
+{
+    return SetAnimationGraphTargets(ar3DToAnimate, true);
 }
 }   // namespace f4m_1408224f0
 
 // @f4 0x140822500
 namespace f4m_140822500 {
-void FUN_14081cf50();
+struct BSAnimationUpdateData;
 
-void FUN_140822500(void)
+class IAnimationGraphManagerHolder
 {
-    FUN_14081cf50();
-    return;
+public:
+    bool UpdateAnimationGraphManager(const BSAnimationUpdateData& arUpdateData);
+};
+
+class WeaponAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
+{
+public:
+    void UpdateWeaponManager(const BSAnimationUpdateData& arUpdateData);
+};
+
+// src: PC_PDB_2019 0x140822500
+void WeaponAnimationGraphManagerHolder::UpdateWeaponManager(const BSAnimationUpdateData& arUpdateData)
+{
+    UpdateAnimationGraphManager(arUpdateData);
 }
 }   // namespace f4m_140822500
 

@@ -6,8 +6,18 @@
 
 // @f4 0x140507010
 namespace f4m_140507010 {
-// Always true (a trivial override).
-bool FUN_140507010()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool GetBroadcastState(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140507010
+bool Script::GetBroadcastState(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -43,8 +53,18 @@ bool Cmd_StartRadioConversation_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x140507080
 namespace f4m_140507080 {
-// Always true (a trivial override).
-bool FUN_140507080()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ForceRadioStationUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140507080
+bool Script::ForceRadioStationUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -52,18 +72,32 @@ bool FUN_140507080()
 
 // @f4 0x140507090
 namespace f4m_140507090 {
-struct FUN_140507090_State
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESGlobal;
+class TESObjectREFR;
+
+extern TESGlobal* DAT_1458d3060;   // pPlayCredits
+
+class TESGlobal
 {
-    uint8_t unk00[0x30];
-    float   scale; // 0x30
+public:
+    virtual ~TESGlobal();
+
+    char pad08[0x28];
+    float fValue;   // 0x30
 };
 
-extern FUN_140507090_State* DAT_1458d3060;
-
-// Reasoned: a console command that resets the global scale to 1.0.
-bool FUN_140507090()
+class Script
 {
-    DAT_1458d3060->scale = 1.0f;
+public:
+    static bool ExitGame(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140507090
+bool Script::ExitGame(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    DAT_1458d3060->fValue = 1.0f;
     return true;
 }
 }   // namespace f4m_140507090
@@ -572,12 +606,26 @@ uintptr_t FUN_140507c40(void*, void*, const void* input, void*, void*, void*, vo
 
 // @f4 0x140507c80
 namespace f4m_140507c80 {
-extern "C" {
-    void FUN_14013d230(void* param1);
-}
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
 
-bool FUN_140507c80(void* param1, void* param2, void* param3) {
-    FUN_14013d230(param3);
+class BGSDestructibleObjectForm
+{
+public:
+    static void ClearDestruction(TESObjectREFR* apRef);
+};
+
+class Script
+{
+public:
+    static bool ClearDestructionFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140507c80
+bool Script::ClearDestructionFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    BGSDestructibleObjectForm::ClearDestruction(apRefObject);
     return true;
 }
 }   // namespace f4m_140507c80

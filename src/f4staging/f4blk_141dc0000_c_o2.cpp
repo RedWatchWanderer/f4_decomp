@@ -123,29 +123,47 @@ bool FUN_141dcc040(bhkCharRigidBodyController* object)
 
 // @f4 0x141dcc070
 namespace f4m_141dcc070 {
-class bhkCharRigidBodyController;
+class bhkCharRigidBodyController
+{
+public:
+    virtual ~bhkCharRigidBodyController();
+private:
+    virtual void ApplyMoveImmediately();   // slot 75 in the game
+};
 
-// src: RTTI (slot 75 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcc070(bhkCharRigidBodyController* object)
+// src: PC_PDB_2019 0x141dcc070
+void bhkCharRigidBodyController::ApplyMoveImmediately()
 {
 }
 }   // namespace f4m_141dcc070
 
 // @f4 0x141dcc080
 namespace f4m_141dcc080 {
-struct Object;
-
-struct Object
+class bhkCharacterPointCollector
 {
-    uint8_t pad0[0x480];
-    unsigned char m480; // +0x480
+public:
+    virtual ~bhkCharacterPointCollector();
+    void ClearCollisionData();
+
+    char pad08[0x418];
 };
 
-void FUN_141e1bb10(void*);
-
-void FUN_141dcc080(Object* apArg1)
+class bhkCharRigidBodyController
 {
-    FUN_141e1bb10(&apArg1->m480);
+public:
+    virtual ~bhkCharRigidBodyController();
+private:
+    virtual void ClearCollectorDataImpl();   // slot 76 in the game
+
+public:
+    char pad08[0x478];
+    bhkCharacterPointCollector PointCollector;   // 0x480
+};
+
+// src: PC_PDB_2019 0x141dcc080
+void bhkCharRigidBodyController::ClearCollectorDataImpl()
+{
+    PointCollector.ClearCollisionData();
 }
 }   // namespace f4m_141dcc080
 

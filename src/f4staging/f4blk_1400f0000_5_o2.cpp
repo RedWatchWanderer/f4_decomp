@@ -6,26 +6,31 @@
 
 // @f4 0x1400f52e0
 namespace f4m_1400f52e0 {
-struct Bounds
+class TES
 {
-	char pad00[0x48];
-	int i48;
-	int i4c;
-	int i50;
-	int i54;
-	char pad58[0x20];
-	int i78;
-	int i7c;
+public:
+    virtual ~TES();
+    void InitVars();
+
+    char pad08[0x40];
+    int iCurrentGridX;   // 0x48
+    int iCurrentGridY;   // 0x4C
+    int iCurrentQueuedX;   // 0x50
+    int iCurrentQueuedY;   // 0x54
+    char pad58[0x20];
+    int iSaveGridX;   // 0x78
+    int iSaveGridY;   // 0x7C
 };
 
-void FUN_1400f52e0(Bounds* apThis)
+// src: PC_PDB_2019 0x1400f52e0
+void TES::InitVars()
 {
-	apThis->i48 = 0x7fffffff;
-	apThis->i4c = 0x7fffffff;
-	apThis->i50 = 0x7fffffff;
-	apThis->i54 = 0x7fffffff;
-	apThis->i78 = 0x7fffffff;
-	apThis->i7c = 0x7fffffff;
+    iCurrentGridX = 0x7fffffff;
+    iCurrentGridY = 0x7fffffff;
+    iCurrentQueuedX = 0x7fffffff;
+    iCurrentQueuedY = 0x7fffffff;
+    iSaveGridX = 0x7fffffff;
+    iSaveGridY = 0x7fffffff;
 }
 }   // namespace f4m_1400f52e0
 

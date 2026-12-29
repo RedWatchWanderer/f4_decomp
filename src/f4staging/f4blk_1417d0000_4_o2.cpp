@@ -483,15 +483,20 @@ __int64 FUN_1417d4270(const __int64* value)
 
 // @f4 0x1417d4280
 namespace f4m_1417d4280 {
-struct Object_1417d4280
+class hkDataClassImpl;
+
+class hkDataClass
 {
-    uint64_t value; // 0x00
+public:
+    const hkDataClassImpl* getImplementation() const;
+
+    hkDataClassImpl* m_impl;   // 0x0
 };
 
-// Returns the 64-bit field at offset 0x0.
-uint64_t FUN_1417d4280(const Object_1417d4280* object)
+// src: PC_PDB_2019 0x1417d4280
+const hkDataClassImpl* hkDataClass::getImplementation() const
 {
-    return object->value;
+    return m_impl;
 }
 }   // namespace f4m_1417d4280
 
@@ -528,19 +533,19 @@ void* Object_1417d42a0::FUN_1417d42a0() const
 
 // @f4 0x1417d42b0
 namespace f4m_1417d42b0 {
-struct UnknownRecord
+struct VariableIntArrayImplementation
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
+    virtual ~VariableIntArrayImplementation();
+    virtual int getIntType();   // slot 39 in the game
+
+    char pad08[0x10];
+    int m_arrayType;   // 0x18
 };
-int FUN_1417d42b0(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x1417d42b0
+int VariableIntArrayImplementation::getIntType()
 {
-    return record->unk18;
+    return m_arrayType;
 }
 }   // namespace f4m_1417d42b0
 
@@ -913,7 +918,18 @@ void FUN_1417d44e0(uint64_t argument1,uint64_t *argument2,uint64_t *argument3)
 
 // @f4 0x1417d45b0
 namespace f4m_1417d45b0 {
-int FUN_1417d45b0()
+struct StructArrayImplementation
+{
+    struct Object
+    {
+        virtual ~Object();
+        virtual int getMemberIterator() const;   // slot 5 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d45b0
+int StructArrayImplementation::Object::getMemberIterator() const
 {
     return 0;
 }
@@ -1224,9 +1240,20 @@ unsigned int FUN_1417d4710(const Array_1417d4710* array, int i)
 
 // @f4 0x1417d4720
 namespace f4m_1417d4720 {
-unsigned int FUN_1417d4720(const void* context, unsigned int value)
+struct StructArrayImplementation
 {
-    return value + 1;
+    struct Object
+    {
+        virtual ~Object();
+        virtual int getNextMember(int it) const;   // slot 7 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d4720
+int StructArrayImplementation::Object::getNextMember(int it) const
+{
+    return it + 1;
 }
 }   // namespace f4m_1417d4720
 
@@ -1709,45 +1736,37 @@ int FUN_1417d4900(const View_1417d4900* view)
 
 // @f4 0x1417d4920
 namespace f4m_1417d4920 {
-struct UnknownRecord
+struct RealArrayView
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
+    virtual ~RealArrayView();
+    virtual int getSize() const;   // slot 5 in the game
+
+    char pad08[0x18];
+    int m_size;   // 0x20
 };
-int FUN_1417d4920(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x1417d4920
+int RealArrayView::getSize() const
 {
-    return record->unk20;
+    return m_size;
 }
 }   // namespace f4m_1417d4920
 
 // @f4 0x1417d4930
 namespace f4m_1417d4930 {
-struct UnknownRecord
+struct StructArrayImplementation
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
+    virtual ~StructArrayImplementation();
+    virtual int getSize() const;   // slot 5 in the game
+
+    char pad08[0x28];
+    int m_size;   // 0x30
 };
-int FUN_1417d4930(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x1417d4930
+int StructArrayImplementation::getSize() const
 {
-    return record->unk30;
+    return m_size;
 }
 }   // namespace f4m_1417d4930
 
@@ -2346,17 +2365,25 @@ void* FUN_1417d4c20(const View_1417d4c20* view)
 
 // @f4 0x1417d4c40
 namespace f4m_1417d4c40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class hkTypeManager
+{
+public:
+    struct Type;
 };
 
-void* FUN_1417d4c40(UnkObject* self) {
-    return self->unk28;
+struct StructArrayImplementation
+{
+    virtual ~StructArrayImplementation();
+    virtual hkTypeManager::Type* getType() const;   // slot 1 in the game
+
+    char pad08[0x20];
+    hkTypeManager::Type* m_type;   // 0x28
+};
+
+// src: PC_PDB_2019 0x1417d4c40
+hkTypeManager::Type* StructArrayImplementation::getType() const
+{
+    return m_type;
 }
 }   // namespace f4m_1417d4c40
 
@@ -2385,17 +2412,25 @@ void* Object_1417d4c50::FUN_1417d4c50() const
 
 // @f4 0x1417d4c60
 namespace f4m_1417d4c60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class hkTypeManager
+{
+public:
+    struct Type;
 };
 
-void* FUN_1417d4c60(UnkObject* self) {
-    return self->unk28;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual hkTypeManager::Type* getType() const;   // slot 1 in the game
+
+    char pad08[0x20];
+    hkTypeManager::Type* m_type;   // 0x28
+};
+
+// src: PC_PDB_2019 0x1417d4c60
+hkTypeManager::Type* VecArrayImplementation::getType() const
+{
+    return m_type;
 }
 }   // namespace f4m_1417d4c60
 
@@ -2453,16 +2488,19 @@ class hkTypeManager & hkDataWorldDict::getTypeManager()
 
 // @f4 0x1417d4ca0
 namespace f4m_1417d4ca0 {
-// src: reasoned layout: a flag at +0x18
-struct View_1417d4ca0 {
-    char unk00[0x18];
-    int wide;  // 18
+struct VariableIntArrayImplementation
+{
+    virtual ~VariableIntArrayImplementation();
+    virtual int getUnderlyingIntegerSize() const;   // slot 9 in the game
+
+    char pad08[0x10];
+    int m_arrayType;   // 0x18
 };
 
-// src: reasoned; 8 when the flag is set, else 4 (an element size). Name unknown.
-int FUN_1417d4ca0(const View_1417d4ca0* view)
+// src: PC_PDB_2019 0x1417d4ca0
+int VariableIntArrayImplementation::getUnderlyingIntegerSize() const
 {
-    return view->wide == 0 ? 4 : 8;
+    return m_arrayType == 0 ? 4 : 8;
 }
 }   // namespace f4m_1417d4ca0
 
@@ -2875,19 +2913,22 @@ void Object_1417d4e50::FUN_1417d4e50()
 
 // @f4 0x1417d4e60
 namespace f4m_1417d4e60 {
-// FUN_1417d4e60: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+class hkDataWorldDict;
+
+class hkDataClassDict
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    virtual ~hkDataClassDict();
+    virtual hkDataWorldDict* getWorld() const;   // slot 1 in the game
+
+    char pad08[0x8];
+    hkDataWorldDict* m_world;   // 0x10
 };
 
-uint64_t FUN_1417d4e60(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x1417d4e60
+hkDataWorldDict* hkDataClassDict::getWorld() const
 {
-    return object->unk10;
+    return m_world;
 }
 }   // namespace f4m_1417d4e60
 

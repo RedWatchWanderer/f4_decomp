@@ -53,23 +53,49 @@ extern "C" void FUN_141bc50c0(Object_141bc50c0* self, void* arg)
 
 // @f4 0x141bc5100
 namespace f4m_141bc5100 {
-void FUN_141bc9d90();
+class NiStream;
 
-void FUN_141bc5100(void)
+class NiTriShape
 {
-    FUN_141bc9d90();
-    return;
+public:
+    virtual ~NiTriShape();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSSegmentedTriShape : public NiTriShape
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bc5100
+void BSSegmentedTriShape::LinkObject(NiStream& kStream)
+{
+    NiTriShape::LinkObject(kStream);
 }
 }   // namespace f4m_141bc5100
 
 // @f4 0x141bc5110
 namespace f4m_141bc5110 {
-void FUN_141bc9da0();
+class NiStream;
 
-void FUN_141bc5110(void)
+class NiTriShape
 {
-    FUN_141bc9da0();
-    return;
+public:
+    virtual ~NiTriShape();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSSegmentedTriShape : public NiTriShape
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bc5110
+bool BSSegmentedTriShape::RegisterStreamables(NiStream& kStream)
+{
+    return NiTriShape::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bc5110
 
@@ -93,12 +119,25 @@ extern "C" void FUN_141bc5120(Cls_141bc5120* self, void* arg)
 
 // @f4 0x141bc5160
 namespace f4m_141bc5160 {
-void FUN_141bc9dc0();
+class NiObject;
 
-void FUN_141bc5160(void)
+class NiTriShape
 {
-    FUN_141bc9dc0();
-    return;
+public:
+    virtual ~NiTriShape();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class BSSegmentedTriShape : public NiTriShape
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bc5160
+bool BSSegmentedTriShape::IsEqual(NiObject* pkObject)
+{
+    return NiTriShape::IsEqual(pkObject);
 }
 }   // namespace f4m_141bc5160
 
@@ -308,74 +347,126 @@ Obj* FUN_141bc54d0(Obj* self) { return (Obj*)((char*)self + 0x150); }
 
 // @f4 0x141bc54e0
 namespace f4m_141bc54e0 {
-class BSSegmentedTriShape;
+class BSMultiIndexTriShape;
 
-int FUN_141bc54e0(const BSSegmentedTriShape*)
+class NiGeometry
 {
-    return 0;
+public:
+    virtual ~NiGeometry();
+    virtual BSMultiIndexTriShape* IsMultiIndexTriShape();   // slot 58 in the game
+};
+
+// src: PC_PDB_2019 0x141bc54e0
+BSMultiIndexTriShape* NiGeometry::IsMultiIndexTriShape()
+{
+    return NULL;
 }
 }   // namespace f4m_141bc54e0
 
 // @f4 0x141bc54f0
 namespace f4m_141bc54f0 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc54f0(BSSegmentedTriShape* self)
+class NiGeometry
 {
-    return self;
+public:
+    virtual ~NiGeometry();
+    virtual NiGeometry* IsNiGeometry();   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x141bc54f0
+NiGeometry* NiGeometry::IsNiGeometry()
+{
+    return this;
 }
 }   // namespace f4m_141bc54f0
 
 // @f4 0x141bc5500
 namespace f4m_141bc5500 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc5500(BSSegmentedTriShape* self)
+class NiTriBasedGeom
 {
-    return self;
+public:
+    virtual ~NiTriBasedGeom();
+    virtual NiTriBasedGeom* IsNiTriBasedGeom();   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x141bc5500
+NiTriBasedGeom* NiTriBasedGeom::IsNiTriBasedGeom()
+{
+    return this;
 }
 }   // namespace f4m_141bc5500
 
 // @f4 0x141bc5510
 namespace f4m_141bc5510 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc5510(BSSegmentedTriShape* self)
+class NiTriShape
 {
-    return self;
+public:
+    virtual ~NiTriShape();
+    virtual NiTriShape* IsNiTriShape();   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x141bc5510
+NiTriShape* NiTriShape::IsNiTriShape()
+{
+    return this;
 }
 }   // namespace f4m_141bc5510
 
 // @f4 0x141bc5520
 namespace f4m_141bc5520 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc5520(BSSegmentedTriShape* self)
+class BSSegmentedTriShape
 {
-    return self;
+public:
+    virtual ~BSSegmentedTriShape();
+    virtual BSSegmentedTriShape* IsSegmentedTriShape();   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141bc5520
+BSSegmentedTriShape* BSSegmentedTriShape::IsSegmentedTriShape()
+{
+    return this;
 }
 }   // namespace f4m_141bc5520
 
 // @f4 0x141bc5530
 namespace f4m_141bc5530 {
-extern void* DAT_145c0a2f0;
-void* FUN_141b8fa80();
+class NiPoint3;
 
-void FUN_141bc5530()
+extern unsigned int* DAT_145c0a2f0;   // NiPoint3::ms_pSqrtTable
+
+class NiPoint3
 {
-    DAT_145c0a2f0 = FUN_141b8fa80();
+public:
+    static void _SDMInit();
+protected:
+    static unsigned int* InitSqrtTable();
+};
+
+// src: PC_PDB_2019 0x141bc5530
+void NiPoint3::_SDMInit()
+{
+    DAT_145c0a2f0 = InitSqrtTable();
 }
 }   // namespace f4m_141bc5530
 
 // @f4 0x141bc5550
 namespace f4m_141bc5550 {
-extern void* DAT_145c0a2f0;
-void FUN_141b3d920(void*);
+class NiPoint3;
 
-void FUN_141bc5550()
+extern unsigned int* DAT_145c0a2f0;   // NiPoint3::ms_pSqrtTable
+
+class NiPoint3
 {
-    FUN_141b3d920(DAT_145c0a2f0);
-    DAT_145c0a2f0 = 0;
+public:
+    static void _SDMShutdown();
+};
+
+void _NiFree(void* pvMem);
+
+// src: PC_PDB_2019 0x141bc5550
+void NiPoint3::_SDMShutdown()
+{
+    _NiFree(DAT_145c0a2f0);
+    DAT_145c0a2f0 = NULL;
 }
 }   // namespace f4m_141bc5550
 

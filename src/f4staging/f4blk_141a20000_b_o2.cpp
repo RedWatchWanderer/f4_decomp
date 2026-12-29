@@ -671,10 +671,19 @@ void FUN_141a2b970(CodeGenerator* self)
 
 // @f4 0x141a2b9f0
 namespace f4m_141a2b9f0 {
-uint32_t FUN_141a2b9f0(void* unused, uint32_t value)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
+{
+protected:
+    int int2fb(unsigned int x) const;
+};
+
+// src: PC_PDB_2019 0x141a2b9f0
+int CodeGenerator::int2fb(unsigned int x) const
 {
     uint32_t result = 0;
-    uint32_t v = value;
+    uint32_t v = x;
 
     if (v >= 0x10)
     {
@@ -689,6 +698,8 @@ uint32_t FUN_141a2b9f0(void* unused, uint32_t value)
         return v;
 
     return (result << 3) + 8 | (v - 8);
+}
+}
 }
 }   // namespace f4m_141a2b9f0
 
@@ -1168,25 +1179,31 @@ InternString* FUN_141a2bea0(SimpleCompilerState* self)
 
 // @f4 0x141a2bf10
 namespace f4m_141a2bf10 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class CompilerLexer
 {
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+public:
+    char pad00[0x5c];
+    unsigned int m_lastLineNumber;   // 0x5C
 };
 
-struct Object2
+class SimpleCompilerState
 {
-    uint8_t pad0[0x5c];
-    int m5c; // +0x5c
+public:
+    virtual ~SimpleCompilerState();
+    virtual unsigned int getLastLine();   // slot 5 in the game
+
+    char pad08[0x8];
+    CompilerLexer* m_lexer;   // 0x10
 };
 
-
-int FUN_141a2bf10(Object* apArg1)
+// src: PC_PDB_2019 0x141a2bf10
+unsigned int SimpleCompilerState::getLastLine()
 {
-    return apArg1->m10->m5c;
+    return m_lexer->m_lastLineNumber;
+}
+}
 }
 }   // namespace f4m_141a2bf10
 

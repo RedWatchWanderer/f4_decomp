@@ -6,12 +6,27 @@
 
 // @f4 0x141d85010
 namespace f4m_141d85010 {
-void FUN_141b94a90();
-
-void FUN_141d85010(void)
+class NiObject
 {
-    FUN_141b94a90();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class bhkPhysicsSystem : public NiObject
+{
+};
+
+class bhkRagdollSystem : public bhkPhysicsSystem
+{
+public:
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141d85010
+bool bhkRagdollSystem::IsEqual(NiObject* pObject)
+{
+    return NiObject::IsEqual(pObject);
 }
 }   // namespace f4m_141d85010
 
@@ -206,23 +221,52 @@ bool FUN_141d85dd0(const char* object, void* source)
 
 // @f4 0x141d85e10
 namespace f4m_141d85e10 {
-void FUN_141d84090();
+template <class T>
+class BSScrapArray;
 
-void FUN_141d85e10(void)
+class bhkPhysicsSystem
 {
-    FUN_141d84090();
-    return;
+public:
+    virtual ~bhkPhysicsSystem();
+    virtual bhkPhysicsSystem* CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA);   // slot 40 in the game
+};
+
+class bhkRagdollSystem : public bhkPhysicsSystem
+{
+public:
+    virtual bhkPhysicsSystem* CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA);   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141d85e10
+bhkPhysicsSystem* bhkRagdollSystem::CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA)
+{
+    return bhkPhysicsSystem::CreateUniqueSystem(arBodyIdxA);
 }
 }   // namespace f4m_141d85e10
 
 // @f4 0x141d85e20
 namespace f4m_141d85e20 {
-void FUN_141d84cc0();
+template <class T>
+class hkLocalArray;
+struct hknpBodyId;
 
-void FUN_141d85e20(void)
+class bhkPhysicsSystem
 {
-    FUN_141d84cc0();
-    return;
+public:
+    virtual ~bhkPhysicsSystem();
+    virtual bool RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA);   // slot 41 in the game
+};
+
+class bhkRagdollSystem : public bhkPhysicsSystem
+{
+public:
+    virtual bool RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA);   // slot 41 in the game
+};
+
+// src: PC_PDB_2019 0x141d85e20
+bool bhkRagdollSystem::RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA)
+{
+    return bhkPhysicsSystem::RemoveSubSystemFromWorld(arBodyIdA);
 }
 }   // namespace f4m_141d85e20
 

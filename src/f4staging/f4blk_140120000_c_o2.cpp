@@ -723,20 +723,34 @@ void FUN_14012ce40(PointerArray* array, uint16_t newSize)
 
 // @f4 0x14012cf40
 namespace f4m_14012cf40 {
-extern void* DAT_146722bd0;
+class BSImagespaceShaderLensFlare;
+class BSLensFlareRenderData;
 
-void FUN_140127a00(void*);
-void FUN_140129a20(void*);
+extern BSLensFlareRenderData* DAT_146722bd0;   // BSImagespaceShaderLensFlare::pSolarLensFlare_DO
 
-void FUN_14012cf40(void* object)
+class BSLensFlareRenderData
 {
-    if (object != DAT_146722bd0) {
-        if (DAT_146722bd0 != 0) {
-            FUN_140127a00(DAT_146722bd0);
+public:
+    void ClearTextures();
+    void LoadTextures();
+};
+
+class BSImagespaceShaderLensFlare
+{
+public:
+    static void SetSolarLensFlareDO(BSLensFlareRenderData* apSolarLensFlare_DO);
+};
+
+// src: PC_PDB_2019 0x14012cf40
+void BSImagespaceShaderLensFlare::SetSolarLensFlareDO(BSLensFlareRenderData* apSolarLensFlare_DO)
+{
+    if (apSolarLensFlare_DO != DAT_146722bd0) {
+        if (DAT_146722bd0 != NULL) {
+            DAT_146722bd0->ClearTextures();
         }
-        DAT_146722bd0 = object;
-        if (object != 0) {
-            FUN_140129a20(object);
+        DAT_146722bd0 = apSolarLensFlare_DO;
+        if (apSolarLensFlare_DO != NULL) {
+            apSolarLensFlare_DO->LoadTextures();
         }
     }
 }

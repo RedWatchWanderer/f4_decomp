@@ -1170,14 +1170,20 @@ void PipboyValuePtrArray::Clear(bool freeMemory)
 
 // @f4 0x140c04e90
 namespace f4m_140c04e90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0C;
+class PipboyValue
+{
+public:
+    virtual ~PipboyValue();
+    virtual void ClearDirtyToGame();   // slot 1 in the game
+
+    char pad08[0x4];
+    bool IsDirtyToGame;   // 0xC
 };
 
-void FUN_140c04e90(UnkObject* self) {
-    self->unk0C = 0;
+// src: PC_PDB_2019 0x140c04e90
+void PipboyValue::ClearDirtyToGame()
+{
+    IsDirtyToGame = false;
 }
 }   // namespace f4m_140c04e90
 
@@ -1191,10 +1197,24 @@ void FUN_140c04ea0()
 
 // @f4 0x140c04eb0
 namespace f4m_140c04eb0 {
-// Returns the constant byte value.
-uint8_t FUN_140c04eb0()
+class PipboyValue
 {
-    return 7;
+public:
+    enum SERIALIZATION_DATA_TYPE : unsigned char { SDT_BOOL, SDT_INT_8, SDT_UINT_8, SDT_INT_32, SDT_UINT_32, SDT_FLOAT, SDT_STRING, SDT_ARRAY, SDT_OBJECT };
+};
+
+class PipboyArray
+{
+public:
+    virtual ~PipboyArray();
+protected:
+    virtual PipboyValue::SERIALIZATION_DATA_TYPE GetType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140c04eb0
+PipboyValue::SERIALIZATION_DATA_TYPE PipboyArray::GetType() const
+{
+    return PipboyValue::SDT_ARRAY;
 }
 }   // namespace f4m_140c04eb0
 

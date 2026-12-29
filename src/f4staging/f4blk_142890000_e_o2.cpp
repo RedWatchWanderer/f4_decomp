@@ -122,10 +122,17 @@ void BSLightingShader::FUN_14289e500(LightingPass* pass)
 
 // @f4 0x14289e6d0
 namespace f4m_14289e6d0 {
-int FUN_14289e6d0(int callerValue, int value)
+class BSLightingShader
 {
-    (void)callerValue;
-    return value;
+public:
+    unsigned int FindLoadedTechniqueID(unsigned int auiID);
+};
+
+// src: PC_PDB_2019 0x14289e6d0
+unsigned int BSLightingShader::FindLoadedTechniqueID(unsigned int auiID)
+{
+    (void)this;
+    return auiID;
 }
 }   // namespace f4m_14289e6d0
 

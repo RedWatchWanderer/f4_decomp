@@ -142,29 +142,67 @@ void* FUN_141f9d2e0(Object* apArg1)
 
 // @f4 0x141f9d300
 namespace f4m_141f9d300 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d300() {
+class hknpVehicleInstance;
+
+class hknpVehicleRayCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleRayCastWheelCollide();
+    virtual void init(const hknpVehicleInstance* vehicle);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141f9d300
+void hknpVehicleRayCastWheelCollide::init(const hknpVehicleInstance* vehicle)
+{
 }
 }   // namespace f4m_141f9d300
 
 // @f4 0x141f9d310
 namespace f4m_141f9d310 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d310() {
+class hknpVehicleInstance;
+
+class hknpVehicleRayCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleRayCastWheelCollide();
+    virtual void updateBeforeCollisionDetection(const hknpVehicleInstance* vehicle);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141f9d310
+void hknpVehicleRayCastWheelCollide::updateBeforeCollisionDetection(const hknpVehicleInstance* vehicle)
+{
 }
 }   // namespace f4m_141f9d310
 
 // @f4 0x141f9d320
 namespace f4m_141f9d320 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d320() {
+class hknpWorld;
+
+class hknpVehicleRayCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleRayCastWheelCollide();
+    virtual void addToWorld(hknpWorld* world);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141f9d320
+void hknpVehicleRayCastWheelCollide::addToWorld(hknpWorld* world)
+{
 }
 }   // namespace f4m_141f9d320
 
 // @f4 0x141f9d330
 namespace f4m_141f9d330 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d330() {
+class hknpVehicleRayCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleRayCastWheelCollide();
+    virtual void removeFromWorld();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141f9d330
+void hknpVehicleRayCastWheelCollide::removeFromWorld()
+{
 }
 }   // namespace f4m_141f9d330
 

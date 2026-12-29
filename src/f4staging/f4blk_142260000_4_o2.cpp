@@ -495,10 +495,45 @@ void Loader::unloadAndStop(const Value&, bool collectGarbage)
 
 // @f4 0x1422649f0
 namespace f4m_1422649f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_1422649f0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_geom {
+class Rectangle;
+}
+}
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class BitmapData
 {
+public:
+    void unlock(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* changeRect);
+};
+
+// src: PC_PDB_2019 0x1422649f0
+void BitmapData::unlock(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* changeRect)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422649f0
 
@@ -1216,13 +1251,60 @@ void Stage::widthSet(const Value&, double)
 
 // @f4 0x142264f10
 namespace f4m_142264f10 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_14222d200();
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_142264f10(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class EventDispatcher
 {
-    FUN_14222d200();
-    return;
+public:
+    void willTrigger(bool& result, const Scaleform::GFx::ASString& type);
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObject : public Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher
+{
+};
+
+class InteractiveObject : public DisplayObject
+{
+};
+
+class DisplayObjectContainer : public InteractiveObject
+{
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void willTrigger(bool& result, const Scaleform::GFx::ASString& type);
+};
+
+// src: PC_PDB_2019 0x142264f10
+void Stage::willTrigger(bool& result, const Scaleform::GFx::ASString& type)
+{
+    Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::willTrigger(result, type);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142264f10
 

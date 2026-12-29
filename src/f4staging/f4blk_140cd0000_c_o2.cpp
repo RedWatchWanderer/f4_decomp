@@ -183,12 +183,29 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
 
 // @f4 0x140cdc9b0
 namespace f4m_140cdc9b0 {
-void FUN_140cfd350(char*, void*, uint32_t);
+class BGSReconstructFormsInAllFilesMap;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140cdc9b0(char* arg0, void* arg1)
+class BGSSaveLoadReferencesMap
 {
-    FUN_140cfd350((arg0 + 0xE0), arg1, 0);
+public:
+    void LoadChangedReference(unsigned int aiRefID, BGSReconstructFormsInAllFilesMap* apReconstructForms);
+
+    char pad00[0x98];
+};
+
+class BGSSaveLoadGame
+{
+public:
+    void LoadCreatedReference(unsigned int auiRefID);
+
+    char pad00[0xe0];
+    BGSSaveLoadReferencesMap ReferencesMap;   // 0xE0
+};
+
+// src: PC_PDB_2019 0x140cdc9b0
+void BGSSaveLoadGame::LoadCreatedReference(unsigned int auiRefID)
+{
+    ReferencesMap.LoadChangedReference(auiRefID, NULL);
 }
 }   // namespace f4m_140cdc9b0
 

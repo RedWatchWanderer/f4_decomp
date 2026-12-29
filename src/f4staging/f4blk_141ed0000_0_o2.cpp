@@ -121,8 +121,15 @@ void hkbDockingGenerator::updateSync(const hkbContext& context)
 
 // @f4 0x141ed0140
 namespace f4m_141ed0140 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141ed0140()
+class hkbDockingGenerator
+{
+public:
+    virtual ~hkbDockingGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x141ed0140
+bool hkbDockingGenerator::canRecycleOutput() const
 {
     return true;
 }

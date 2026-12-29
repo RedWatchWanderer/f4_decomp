@@ -368,8 +368,21 @@ void FUN_1422843a0(Container* object, void* context)
 
 // @f4 0x1422843f0
 namespace f4m_1422843f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422843f0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
+{
+public:
+    void CheckIntegrity() const;
+};
+
+// src: PC_PDB_2019 0x1422843f0
+void LineBuffer::CheckIntegrity() const
+{
+}
+}
+}
 }
 }   // namespace f4m_1422843f0
 
@@ -623,24 +636,33 @@ namespace Scaleform
 
 // @f4 0x142284870
 namespace f4m_142284870 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct DocViewLayout
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
 {
-    uint8_t unknown000[0x148];
-    uint8_t Flags;
-    uint8_t unknown149[2];
-    uint8_t RTFlags;
+public:
+    virtual ~DocView();
+    void ClearWordWrap();
+
+    char pad08[0x140];
+    unsigned char Flags;   // 0x148
+    char pad149[0x2];
+    unsigned char RTFlags;   // 0x14B
 };
 
-void FUN_142284870(DocViewLayout* object)
+// src: PC_PDB_2019 0x142284870
+void DocView::ClearWordWrap()
 {
-    uint8_t flags = object->Flags;
+    uint8_t flags = Flags;
     if ((flags & 8) != 0)
     {
-        object->Flags = flags & 0xf7;
-        object->RTFlags |= 2;
+        Flags = flags & 0xf7;
+        RTFlags |= 2;
     }
+}
+}
+}
 }
 }   // namespace f4m_142284870
 

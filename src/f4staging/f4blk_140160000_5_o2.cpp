@@ -199,23 +199,38 @@ void FUN_140165280(Object* apThis)
 
 // @f4 0x1401652c0
 namespace f4m_1401652c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+class TESReactionForm
+{
+public:
+    virtual ~TESReactionForm();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+
+    char pad08[0x10];
+    unsigned char m_cGroupFormType;   // 0x18
 };
 
-void FUN_1401652c0(UnkObject* self) {
-    self->unk18 = 14;
+// src: PC_PDB_2019 0x1401652c0
+void TESReactionForm::InitializeDataComponent()
+{
+    m_cGroupFormType = 14;
 }
 }   // namespace f4m_1401652c0
 
 // @f4 0x1401652d0
 namespace f4m_1401652d0 {
-extern "C" void FUN_140165600(void* self);
+class TESReactionForm
+{
+public:
+    virtual ~TESReactionForm();
+    void FreeReactionList();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
 // src: PC_PDB_2019 0x1401652d0
-void FUN_1401652d0(void* self) { FUN_140165600(self); }
+void TESReactionForm::ClearDataComponent()
+{
+    FreeReactionList();
+}
 }   // namespace f4m_1401652d0
 
 // @f4 0x1401652e0

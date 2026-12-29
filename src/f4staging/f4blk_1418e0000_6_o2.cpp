@@ -725,10 +725,22 @@ template struct hkArray_1418e6f30<Elem_1418e6f30>;
 
 // @f4 0x1418e6ff0
 namespace f4m_1418e6ff0 {
-struct Entry_1418e6ff0 { unsigned char unknown[4]; int key; };
-
-bool FUN_1418e6ff0(const Entry_1418e6ff0* left, const Entry_1418e6ff0* right)
+class hkTaskScheduler
 {
-    return left->key < right->key;
+public:
+    struct TaskDepth
+    {
+        static bool lessBreadthFirst(const hkTaskScheduler::TaskDepth& a, const hkTaskScheduler::TaskDepth& b);
+
+        char pad00[0x4];
+        int m_depth;   // 0x4
+    };
+
+};
+
+// src: PC_PDB_2019 0x1418e6ff0
+bool hkTaskScheduler::TaskDepth::lessBreadthFirst(const hkTaskScheduler::TaskDepth& a, const hkTaskScheduler::TaskDepth& b)
+{
+    return a.m_depth < b.m_depth;
 }
 }   // namespace f4m_1418e6ff0

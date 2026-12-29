@@ -33,20 +33,44 @@ void FUN_140b200e0_Owner::FUN_140b200e0(bool on)
 
 // @f4 0x140b20100
 namespace f4m_140b20100 {
-class CookingMenu;
+class ExamineMenu
+{
+public:
+    virtual ~ExamineMenu();
+protected:
+    virtual void ToggleItemEquipped();   // slot 61 in the game
+};
 
-// src: RTTI (slot 61 of CookingMenu's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b20100(CookingMenu* object)
+// src: PC_PDB_2019 0x140b20100
+void ExamineMenu::ToggleItemEquipped()
 {
 }
 }   // namespace f4m_140b20100
 
 // @f4 0x140b20a60
 namespace f4m_140b20a60 {
-extern void FUN_1402f2ca0(unsigned int value);
-void FUN_140b20a60(const void* context, unsigned int value)
+namespace BGSMod {
+namespace Attachment {
+class Mod
 {
-    FUN_1402f2ca0(value);
+public:
+    static const char* GetRankSuffix(unsigned int auiRank);
+};
+}
+}
+
+class ExamineMenu
+{
+public:
+    virtual ~ExamineMenu();
+protected:
+    virtual const char* GetRankSuffix(unsigned int uirank);   // slot 64 in the game
+};
+
+// src: PC_PDB_2019 0x140b20a60
+const char* ExamineMenu::GetRankSuffix(unsigned int uirank)
+{
+    return BGSMod::Attachment::Mod::GetRankSuffix(uirank);
 }
 }   // namespace f4m_140b20a60
 

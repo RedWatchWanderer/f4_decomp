@@ -394,9 +394,17 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
 
 // @f4 0x140a095c0
 namespace f4m_140a095c0 {
-class HUDActiveEffectsDisplay;
+class HUDDataBase;
 
-bool FUN_140a095c0(const HUDActiveEffectsDisplay*)
+class HUDComponentBase
+{
+public:
+    virtual ~HUDComponentBase();
+    virtual bool ProcessHUDMessage(const HUDDataBase&);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140a095c0
+bool HUDComponentBase::ProcessHUDMessage(const HUDDataBase&)
 {
     return false;
 }
@@ -922,35 +930,41 @@ bool FUN_140a09cc0(void* context, Entry140a09cc0** item)
 
 // @f4 0x140a09d10
 namespace f4m_140a09d10 {
-// src: reasoned — constant 2
-int FUN_140a09d10()
+namespace nsHUDActiveEffects {
+// src: PC_PDB_2019 0x140a09d10
+unsigned int GetDefaultSetting()
 {
     return 2;
+}
 }
 }   // namespace f4m_140a09d10
 
 // @f4 0x140a09d20
 namespace f4m_140a09d20 {
-extern uint32_t DAT_14375c9d0;  // the stored level
+extern unsigned int DAT_14375c9d0;   // the value of the setting nsHUDActiveEffects::uHUDActiveEffectWidget
 
-// src: reasoned name. Returns the stored level, at most 2.
-uint32_t FUN_140a09d20()
+namespace nsHUDActiveEffects {
+// src: PC_PDB_2019 0x140a09d20
+unsigned int GetCurrentSetting()
 {
     uint32_t level = DAT_14375c9d0;
     uint32_t limit = 2;
     return level > limit ? limit : level;
 }
+}
 }   // namespace f4m_140a09d20
 
 // @f4 0x140a09d40
 namespace f4m_140a09d40 {
-extern uint32_t DAT_14375c9d0;  // the stored level
+extern unsigned int DAT_14375c9d0;   // the value of the setting nsHUDActiveEffects::uHUDActiveEffectWidget
 
-// src: reasoned name. Stores the level, at most 2.
-void FUN_140a09d40(uint32_t level)
+namespace nsHUDActiveEffects {
+// src: PC_PDB_2019 0x140a09d40
+void UpdateSetting(unsigned int aNewSetting)
 {
     uint32_t limit = 2;
-    DAT_14375c9d0 = level > limit ? limit : level;
+    DAT_14375c9d0 = aNewSetting > limit ? limit : aNewSetting;
+}
 }
 }   // namespace f4m_140a09d40
 

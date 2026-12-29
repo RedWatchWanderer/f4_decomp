@@ -153,9 +153,15 @@ void hclLocalRangeConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker)c
 
 // @f4 0x141f85490
 namespace f4m_141f85490 {
-class hclLocalRangeConstraintSet;
+class hclLocalRangeConstraintSet
+{
+public:
+    virtual ~hclLocalRangeConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f85490(const hclLocalRangeConstraintSet*)
+// src: PC_PDB_2019 0x141f85490
+unsigned int hclLocalRangeConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }

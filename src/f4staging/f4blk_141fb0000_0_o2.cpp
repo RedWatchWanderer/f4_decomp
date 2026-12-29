@@ -655,15 +655,20 @@ void FUN_141fb0710(const char* object, int index)
 
 // @f4 0x141fb0730
 namespace f4m_141fb0730 {
-struct Object_141fb0730
+class hclClothData;
+
+class hclBufferUsageTracker
 {
-    uint64_t value; // 0x00
+public:
+    const hclClothData* getClothData() const;
+
+    const hclClothData* m_clothData;   // 0x0
 };
 
-// Returns the 64-bit field at offset 0x0.
-uint64_t FUN_141fb0730(const Object_141fb0730* object)
+// src: PC_PDB_2019 0x141fb0730
+const hclClothData* hclBufferUsageTracker::getClothData() const
 {
-    return object->value;
+    return m_clothData;
 }
 }   // namespace f4m_141fb0730
 

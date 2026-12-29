@@ -315,9 +315,18 @@ void* FUN_141ddf570(unsigned __int64 size, void* p)
 
 // @f4 0x141ddf580
 namespace f4m_141ddf580 {
-extern unsigned char DAT_146565780[];
+class hkClass;
 
-void* FUN_141ddf580()
+extern const hkClass DAT_146565780;   // hkpPositionConstraintMotorClass
+
+class hkpPositionConstraintMotor
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141ddf580
+const hkClass& hkpPositionConstraintMotor::staticClass()
 {
     return DAT_146565780;
 }
@@ -1075,9 +1084,18 @@ void FUN_141ddfb10(Object* apArg1)
 
 // @f4 0x141ddfb20
 namespace f4m_141ddfb20 {
-extern unsigned char DAT_146565990[];
+class hkClass;
 
-void* FUN_141ddfb20()
+extern const hkClass DAT_146565990;   // hkbAttachmentModifierClass
+
+class hkbAttachmentModifier
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141ddfb20
+const hkClass& hkbAttachmentModifier::staticClass()
 {
     return DAT_146565990;
 }

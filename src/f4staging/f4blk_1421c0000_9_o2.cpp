@@ -204,19 +204,49 @@ void URLRequest::authenticateSet(const Value&, bool)
 
 // @f4 0x1421c95f0
 namespace f4m_1421c95f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421c95f0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+class Socket
 {
+public:
+    void bytesAvailableGet(unsigned long& result);
+};
+
+// src: PC_PDB_2019 0x1421c95f0
+void Socket::bytesAvailableGet(unsigned long& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421c95f0
 
 // @f4 0x1421c9600
 namespace f4m_1421c9600 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421c9600()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+class Socket
 {
+public:
+    void bytesPendingGet(unsigned long& result);
+};
+
+// src: PC_PDB_2019 0x1421c9600
+void Socket::bytesPendingGet(unsigned long& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421c9600
 
@@ -822,10 +852,33 @@ void SharedObject::close(const Value&)
 
 // @f4 0x1421c97f0
 namespace f4m_1421c97f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_1421c97f0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+class Socket
 {
+public:
+    void close(const Scaleform::GFx::AS3::Value& result);
+};
+
+// src: PC_PDB_2019 0x1421c97f0
+void Socket::close(const Scaleform::GFx::AS3::Value& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421c97f0
 
@@ -1014,10 +1067,39 @@ void SharedObject::connect(const Value&, fl_net::NetConnection*, const ASString&
 
 // @f4 0x1421c98a0
 namespace f4m_1421c98a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_1421c98a0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+class Socket
 {
+public:
+    void connect(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& host, long port);
+};
+
+// src: PC_PDB_2019 0x1421c98a0
+void Socket::connect(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& host, long port)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421c98a0
 
@@ -1081,10 +1163,25 @@ void NetConnection::connectedGet(bool&)
 
 // @f4 0x1421c98e0
 namespace f4m_1421c98e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421c98e0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+class Socket
 {
+public:
+    void connectedGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x1421c98e0
+void Socket::connectedGet(bool& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421c98e0
 

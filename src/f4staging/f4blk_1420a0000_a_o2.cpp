@@ -179,15 +179,23 @@ int FUN_1420aa360()
 
 // @f4 0x1420aa370
 namespace f4m_1420aa370 {
-struct Obj_1420aa370
+namespace Scaleform {
+namespace GFx {
+class MouseState
 {
-    char pad[64];
-    int f;
+public:
+    unsigned int GetPresetCursorType() const;
+
+    char pad00[0x40];
+    unsigned int mPresetCursorType;   // 0x40
 };
 
-int FUN_1420aa370(Obj_1420aa370* p)
+// src: PC_PDB_2019 0x1420aa370
+unsigned int MouseState::GetPresetCursorType() const
 {
-    return p->f;
+    return mPresetCursorType;
+}
+}
 }
 }   // namespace f4m_1420aa370
 

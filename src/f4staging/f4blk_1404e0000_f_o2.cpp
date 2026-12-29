@@ -6,11 +6,20 @@
 
 // @f4 0x1404ef080
 namespace f4m_1404ef080 {
-// Same code as 0x1404e5100 (matched). Original name unknown.
-extern unsigned char DAT_1436f0bc9;
-void FUN_1404ef080(unsigned char value)
+class Script;
+
+extern char DAT_1436f0bc9;   // Script::m_cButtonValue
+
+class Script
 {
-    DAT_1436f0bc9 = value;
+public:
+    static void HandleMessageMenu(char acButtonPressed);
+};
+
+// src: PC_PDB_2019 0x1404ef080
+void Script::HandleMessageMenu(char acButtonPressed)
+{
+    DAT_1436f0bc9 = acButtonPressed;
 }
 }   // namespace f4m_1404ef080
 

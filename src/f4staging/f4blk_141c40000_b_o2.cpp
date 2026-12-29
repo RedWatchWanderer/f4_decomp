@@ -50,9 +50,16 @@ float FUN_141c4b3b0(float scale, const Float4 *a, const Float4 *b, float *out)
 
 // @f4 0x141c4b450
 namespace f4m_141c4b450 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c4b450()
+class NiBezFloatKey
+{
+protected:
+    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141c4b450
+void NiBezFloatKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 }   // namespace f4m_141c4b450

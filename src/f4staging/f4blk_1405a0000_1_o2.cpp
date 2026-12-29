@@ -8,8 +8,16 @@
 
 // @f4 0x1405a1010
 namespace f4m_1405a1010 {
-// Does nothing (an empty override or callback).
-void FUN_1405a1010()
+class TESForm;
+
+class BGSTopicSubtypeUnion
+{
+public:
+    void InitItem(TESForm* apOwner);
+};
+
+// src: PC_PDB_2019 0x1405a1010
+void BGSTopicSubtypeUnion::InitItem(TESForm* apOwner)
 {
 }
 }   // namespace f4m_1405a1010
@@ -909,12 +917,20 @@ const BGSSoundDescriptorForm* CreatureSounds::PickCreatureSound(const BSFixedStr
 
 // @f4 0x1405a1b40
 namespace f4m_1405a1b40 {
-extern void* DAT_1459dabe0;
+class BSFixedString;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459dabe0.
-void* FUN_1405a1b40()
+extern BSFixedString DAT_1459dabe0;   // awakeTagC
+
+class CreatureSounds
 {
-    return &DAT_1459dabe0;
+public:
+    static const BSFixedString& QAwakeTag();
+};
+
+// src: PC_PDB_2019 0x1405a1b40
+const BSFixedString& CreatureSounds::QAwakeTag()
+{
+    return DAT_1459dabe0;
 }
 }   // namespace f4m_1405a1b40
 

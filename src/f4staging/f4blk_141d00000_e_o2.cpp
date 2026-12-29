@@ -9,20 +9,39 @@
 
 // @f4 0x141d0e000
 namespace f4m_141d0e000 {
-struct InstanceBatch;
-struct RenderGeometry
+class BSTriShape
 {
-    uint8_t geometryState[0x160];
-    uint32_t triangleCount;
-    uint16_t vertexCount;
+public:
+    virtual ~BSTriShape();
+
+    char pad08[0x158];
+    unsigned int TriangleCount;   // 0x160
+    unsigned short VertexCount;   // 0x164
 };
 
-uint32_t FUN_141d0e000(const InstanceBatch*, const RenderGeometry* geometry)
+class BSInstanceTriShape : public BSTriShape
+{
+};
+
+class BSMultiStreamInstanceTriShape : public BSInstanceTriShape
+{
+};
+
+namespace BSGraphics {
+class Renderer
+{
+public:
+    unsigned int UpdateIndexBufferForInstancing(BSMultiStreamInstanceTriShape* apTrishape, unsigned int auiMaxInstances);
+};
+
+// src: PC_PDB_2019 0x141d0e000
+unsigned int Renderer::UpdateIndexBufferForInstancing(BSMultiStreamInstanceTriShape* apTrishape, unsigned int auiMaxInstances)
 {
     const uint32_t maxIndexCount = UINT16_MAX;
-    const uint32_t indexLimit = maxIndexCount / (geometry->triangleCount * 3);
-    const uint32_t vertexLimit = maxIndexCount / geometry->vertexCount;
+    const uint32_t indexLimit = maxIndexCount / (apTrishape->TriangleCount * 3);
+    const uint32_t vertexLimit = maxIndexCount / apTrishape->VertexCount;
     return vertexLimit < indexLimit ? vertexLimit : indexLimit;
+}
 }
 }   // namespace f4m_141d0e000
 
@@ -1407,9 +1426,19 @@ Node_141d0ec90* Owner_141d0ec90::FUN_141d0ec90(Src_141d0ec90* src, void* unused,
 
 // @f4 0x141d0ed50
 namespace f4m_141d0ed50 {
-// Does nothing (an empty override or callback).
-void FUN_141d0ed50()
+namespace BSGraphics {
+class Texture;
+
+class Renderer
 {
+public:
+    void FinishStreamingTexture(Texture* apTexture);
+};
+
+// src: PC_PDB_2019 0x141d0ed50
+void Renderer::FinishStreamingTexture(Texture* apTexture)
+{
+}
 }
 }   // namespace f4m_141d0ed50
 

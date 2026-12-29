@@ -7,18 +7,20 @@
 
 // @f4 0x141f98340
 namespace f4m_141f98340 {
-struct Object;
-
-struct Object
+class hknpVehicleInstance
 {
-    uint8_t pad0[0xfc];
-    float mfc; // +0xfc
+public:
+    virtual ~hknpVehicleInstance();
+    virtual float calcRPM() const;   // slot 12 in the game
+
+    char pad08[0xf4];
+    float m_rpm;   // 0xFC
 };
 
-
-float FUN_141f98340(Object* apArg1)
+// src: PC_PDB_2019 0x141f98340
+float hknpVehicleInstance::calcRPM() const
 {
-    return apArg1->mfc;
+    return m_rpm;
 }
 }   // namespace f4m_141f98340
 

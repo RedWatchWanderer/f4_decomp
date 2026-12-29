@@ -445,22 +445,38 @@ ErrorCode DoGetInfo(StreamBase*, Info&)
 // @f4 0x141b78540
 namespace f4m_141b78540 {
 namespace BSResource {
-    class Stream;
-}
+class Stream
+{
+public:
+    virtual ~Stream();
+private:
+    virtual bool DoGetIsFromArchive() const;   // slot 19 in the game
+};
 
-// src: RTTI (slot 19 of BSResource::Stream's vtable, shared with 4 other vtables); the function's name is not known. It returns false.
-bool FUN_141b78540(BSResource::Stream* object)
+// src: PC_PDB_2019 0x141b78540
+bool Stream::DoGetIsFromArchive() const
 {
     return false;
+}
 }
 }   // namespace f4m_141b78540
 
 // @f4 0x141b78550
 namespace f4m_141b78550 {
-// Returns the constant.
-uint64_t FUN_141b78550()
+namespace BSResource {
+class StreamBase
+{
+public:
+    virtual ~StreamBase();
+private:
+    virtual unsigned __int64 DoGetKey() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x141b78550
+unsigned __int64 StreamBase::DoGetKey() const
 {
     return 0xffffffff00000000ULL;
+}
 }
 }   // namespace f4m_141b78550
 
@@ -560,13 +576,19 @@ ErrorCode DoPrefetchAt(const Stream*, uint64_t, uint64_t, uint32_t)
 // @f4 0x141b78600
 namespace f4m_141b78600 {
 namespace BSResource {
-    class Stream;
-}
+class Stream
+{
+public:
+    virtual ~Stream();
+private:
+    virtual bool DoQTaggedPrioritizedReadSupported() const;   // slot 17 in the game
+};
 
-// src: RTTI (slot 17 of BSResource::Stream's vtable, shared with 4 other vtables); the function's name is not known. It returns false.
-bool FUN_141b78600(BSResource::Stream* object)
+// src: PC_PDB_2019 0x141b78600
+bool Stream::DoQTaggedPrioritizedReadSupported() const
 {
     return false;
+}
 }
 }   // namespace f4m_141b78600
 

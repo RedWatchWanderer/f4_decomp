@@ -5,12 +5,23 @@
 
 // @f4 0x1405ba130
 namespace f4m_1405ba130 {
-struct Obj {
-    char m_pad_0x0[0x258];
-    void* m_value;
+class TESCombatStyle;
+
+class TESNPC
+{
+public:
+    virtual ~TESNPC();
+    virtual TESCombatStyle* GetCombatStyle();   // slot 104 in the game
+
+    char pad08[0x250];
+    TESCombatStyle* pCombatStyle;   // 0x258
 };
 
-void* FUN_1405ba130(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1405ba130
+TESCombatStyle* TESNPC::GetCombatStyle()
+{
+    return pCombatStyle;
+}
 }   // namespace f4m_1405ba130
 
 // @f4 0x1405ba140
@@ -283,12 +294,20 @@ void TESNPC_1405bac70::FUN_1405bac70(float afWeight, NiPoint3_1405bac70& arkWeig
 
 // @f4 0x1405bad50
 namespace f4m_1405bad50 {
-extern void* DAT_143715478;
+class NiPoint3;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143715478.
-void* FUN_1405bad50()
+extern NiPoint3 DAT_143715478;   // kDefaultMorphWeight
+
+class TESNPC
 {
-    return &DAT_143715478;
+public:
+    static const NiPoint3& QDefaultMorphWeight();
+};
+
+// src: PC_PDB_2019 0x1405bad50
+const NiPoint3& TESNPC::QDefaultMorphWeight()
+{
+    return DAT_143715478;
 }
 }   // namespace f4m_1405bad50
 

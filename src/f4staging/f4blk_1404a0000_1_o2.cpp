@@ -728,42 +728,39 @@ void* FUN_1404a18f0(UnkObject* self) {
 
 // @f4 0x1404a1900
 namespace f4m_1404a1900 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+class BGSCameraPath
+{
+public:
+    virtual ~BGSCameraPath();
+    BGSCameraPath* GetParentPath();
+
+    char pad08[0x40];
+    BGSCameraPath* pParentPath;   // 0x48
 };
 
-void* FUN_1404a1900(UnkObject* self) {
-    return self->unk48;
+// src: PC_PDB_2019 0x1404a1900
+BGSCameraPath* BGSCameraPath::GetParentPath()
+{
+    return pParentPath;
 }
 }   // namespace f4m_1404a1900
 
 // @f4 0x1404a1910
 namespace f4m_1404a1910 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+class BGSCameraPath
+{
+public:
+    virtual ~BGSCameraPath();
+    BGSCameraPath* GetPrevPath();
+
+    char pad08[0x48];
+    BGSCameraPath* pPrevPath;   // 0x50
 };
 
-void* FUN_1404a1910(UnkObject* self) {
-    return self->unk50;
+// src: PC_PDB_2019 0x1404a1910
+BGSCameraPath* BGSCameraPath::GetPrevPath()
+{
+    return pPrevPath;
 }
 }   // namespace f4m_1404a1910
 
@@ -1211,9 +1208,19 @@ void FUN_1404a1e10(CameraPathOwner* owner)
 
 // @f4 0x1404a1f10
 namespace f4m_1404a1f10 {
-extern void* DAT_1459d9848;
+class BGSCameraPath;
+class BGSCameraPathManager;
 
-void* FUN_1404a1f10()
+extern BGSCameraPath* DAT_1459d9848;   // BGSCameraPathManager::pDefaultPath
+
+class BGSCameraPathManager
+{
+public:
+    static BGSCameraPath* GetDefaultPath();
+};
+
+// src: PC_PDB_2019 0x1404a1f10
+BGSCameraPath* BGSCameraPathManager::GetDefaultPath()
 {
     return DAT_1459d9848;
 }

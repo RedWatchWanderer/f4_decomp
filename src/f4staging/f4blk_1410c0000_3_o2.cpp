@@ -544,11 +544,26 @@ extern "C" void FUN_1410c3af0(uint32_t* value, Buffer_1402abb20* buffer)
 
 // @f4 0x1410c3b40
 namespace f4m_1410c3b40 {
-void FUN_140d06e20(void*, void*, int, int);
-
-void FUN_1410c3b40(void* apArg1, void* apArg2)
+class BGSLoadGameBuffer
 {
-    FUN_140d06e20(apArg2, apArg1, 4, 4);
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+};
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
+
+class RandomChanceChildSelector
+{
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x1410c3b40
+void RandomChanceChildSelector::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    apLoadGameBuffer->LoadDataEndian(this, 4, 4);
 }
 }   // namespace f4m_1410c3b40
 
@@ -591,11 +606,26 @@ void FUN_1410c3d70(const uint32_t* value, ByteWriter_1410c3d70* writer)
 
 // @f4 0x1410c3dc0
 namespace f4m_1410c3dc0 {
-void FUN_140d06e20(void*, void*, int, int);
-
-void FUN_1410c3dc0(void* apArg1, void* apArg2)
+class BGSLoadGameBuffer
 {
-    FUN_140d06e20(apArg2, apArg1, 4, 4);
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+};
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
+
+class WeightedRandomChildSelector
+{
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x1410c3dc0
+void WeightedRandomChildSelector::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    apLoadGameBuffer->LoadDataEndian(this, 4, 4);
 }
 }   // namespace f4m_1410c3dc0
 

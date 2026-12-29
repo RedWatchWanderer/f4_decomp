@@ -1082,20 +1082,20 @@ TESAmmo* Projectile::QAmmoSource() const
 
 // @f4 0x1402fbbf0
 namespace f4m_1402fbbf0 {
-struct UnknownRecord
+class BGSCollisionLayer
 {
-    __int64 unk00;
-    __int64 unk08;
-    __int64 unk10;
-    __int64 unk18;
-    __int64 unk20;
-    __int64 unk28;
-    __int64 unk30;
-    int unk38;
+public:
+    virtual ~BGSCollisionLayer();
+    unsigned int QCollisionIdx() const;
+
+    char pad08[0x30];
+    unsigned int uiCollisionIdx;   // 0x38
 };
-int FUN_1402fbbf0(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x1402fbbf0
+unsigned int BGSCollisionLayer::QCollisionIdx() const
 {
-    return record->unk38;
+    return uiCollisionIdx;
 }
 }   // namespace f4m_1402fbbf0
 

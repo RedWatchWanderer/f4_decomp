@@ -85,14 +85,21 @@ void FUN_14031a0e0()
 
 // @f4 0x14031a0f0
 namespace f4m_14031a0f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+class BGSKeyword;
+
+class BSFurnitureMarker
+{
+public:
+    BGSKeyword* QActorMustHaveKeyword() const;
+
+    char pad00[0x10];
+    BGSKeyword* pActorMustHaveKeyword;   // 0x10
 };
 
-void* FUN_14031a0f0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14031a0f0
+BGSKeyword* BSFurnitureMarker::QActorMustHaveKeyword() const
+{
+    return pActorMustHaveKeyword;
 }
 }   // namespace f4m_14031a0f0
 
@@ -1758,12 +1765,27 @@ TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate
 
 // @f4 0x14031afd0
 namespace f4m_14031afd0 {
-struct Obj {
-    char m_pad_0x0[0xac];
-    float m_value;
+class TESGrass
+{
+public:
+    struct GRASS_DATA
+    {
+        char pad00[0x14];
+        float fColorRange;   // 0x14
+    };
+
+    virtual ~TESGrass();
+    virtual float GetColorRange() const;   // slot 119 in the game
+
+    char pad08[0x90];
+    TESGrass::GRASS_DATA Data;   // 0x98
 };
 
-float FUN_14031afd0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14031afd0
+float TESGrass::GetColorRange() const
+{
+    return Data.fColorRange;
+}
 }   // namespace f4m_14031afd0
 
 // @f4 0x14031afe0

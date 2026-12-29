@@ -391,9 +391,23 @@ void FUN_14172a9e0()
 
 // @f4 0x14172a9f0
 namespace f4m_14172a9f0 {
-// Does nothing (an empty override or callback).
-void FUN_14172a9f0()
+class hkbBlenderGenerator;
+class hkbContext;
+
+namespace BShkbUtils {
+struct RecursionParameters;
+
+class GraphInspectionFunctor
 {
+public:
+    virtual ~GraphInspectionFunctor();
+    virtual void ActivateBlenderGeneratorChild(const hkbContext&, hkbBlenderGenerator&, const RecursionParameters&, int, RecursionParameters&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14172a9f0
+void GraphInspectionFunctor::ActivateBlenderGeneratorChild(const hkbContext&, hkbBlenderGenerator&, const RecursionParameters&, int, RecursionParameters&)
+{
+}
 }
 }   // namespace f4m_14172a9f0
 

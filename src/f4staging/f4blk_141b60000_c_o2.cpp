@@ -743,9 +743,15 @@ void BSTaskletManager::SignalInstanceAvailable()
 
 // @f4 0x141b6c950
 namespace f4m_141b6c950 {
-class BSTaskletManager;
+class BSTaskletManager
+{
+public:
+    virtual ~BSTaskletManager();
+    virtual void SetTaskletThreadPriority(unsigned int, int);   // slot 1 in the game
+};
 
-void FUN_141b6c950(BSTaskletManager*)
+// src: PC_PDB_2019 0x141b6c950
+void BSTaskletManager::SetTaskletThreadPriority(unsigned int, int)
 {
 }
 }   // namespace f4m_141b6c950
@@ -802,9 +808,16 @@ extern "C" void FUN_141b6c9b0()
 
 // @f4 0x141b6ca00
 namespace f4m_141b6ca00 {
-class BSTaskletManager;
+class BSTaskletManager
+{
+public:
+    virtual ~BSTaskletManager();
+private:
+    virtual void InstanceAvailable();   // slot 9 in the game
+};
 
-void FUN_141b6ca00(BSTaskletManager*)
+// src: PC_PDB_2019 0x141b6ca00
+void BSTaskletManager::InstanceAvailable()
 {
 }
 }   // namespace f4m_141b6ca00
@@ -826,9 +839,16 @@ BSTaskletGroupData::~BSTaskletGroupData()
 
 // @f4 0x141b6ca30
 namespace f4m_141b6ca30 {
-class BSTaskletGroupData;
+class BSTaskletGroupData
+{
+public:
+    virtual ~BSTaskletGroupData();
+private:
+    virtual void SetMaxConcurrent(unsigned int);   // slot 4 in the game
+};
 
-void FUN_141b6ca30(BSTaskletGroupData*)
+// src: PC_PDB_2019 0x141b6ca30
+void BSTaskletGroupData::SetMaxConcurrent(unsigned int)
 {
 }
 }   // namespace f4m_141b6ca30
@@ -873,9 +893,16 @@ void BSTaskletData::FUN_141b6ca60()
 
 // @f4 0x141b6ca80
 namespace f4m_141b6ca80 {
-class BSTaskletData;
+class BSTaskletData
+{
+public:
+    virtual ~BSTaskletData();
+protected:
+    virtual bool OnStartup();   // slot 1 in the game
+};
 
-bool FUN_141b6ca80(const BSTaskletData*)
+// src: PC_PDB_2019 0x141b6ca80
+bool BSTaskletData::OnStartup()
 {
     return true;
 }
@@ -883,19 +910,32 @@ bool FUN_141b6ca80(const BSTaskletData*)
 
 // @f4 0x141b6ca90
 namespace f4m_141b6ca90 {
-class BSTaskletData;
+class BSTaskletData
+{
+public:
+    virtual ~BSTaskletData();
+protected:
+    virtual void Process();   // slot 2 in the game
+};
 
-void FUN_141b6ca90(BSTaskletData*)
+// src: PC_PDB_2019 0x141b6ca90
+void BSTaskletData::Process()
 {
 }
 }   // namespace f4m_141b6ca90
 
 // @f4 0x141b6caa0
 namespace f4m_141b6caa0 {
-class BSTaskletData;
+class BSTaskletData
+{
+public:
+    virtual ~BSTaskletData();
+protected:
+    virtual void OnComplete();   // slot 3 in the game
+};
 
-// src: RTTI (slot 3 of BSTaskletData's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141b6caa0(BSTaskletData* object)
+// src: PC_PDB_2019 0x141b6caa0
+void BSTaskletData::OnComplete()
 {
 }
 }   // namespace f4m_141b6caa0

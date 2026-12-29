@@ -6,24 +6,30 @@
 
 // @f4 0x141ac8040
 namespace f4m_141ac8040 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    bool Play();
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac8040 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
+    char pad04[0x1];
+    unsigned char eState;   // 0x5
 };
 
-void FUN_141acb010(void* manager, int id);
-
-// src: reasoned; marks the handle state 1 and tells the manager (FUN_141acb010); false for an empty handle. Name unknown.
-bool FUN_141ac8040(Handle_141ac8040* handle)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    void Play(unsigned int auiSoundID);
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac8040
+bool BSSoundHandle::Play()
+{
+    int id = iSoundID;
     if (id != -1) {
-        handle->state = 1;
-        FUN_141acb010(FUN_141ac9a70(), id);
+        eState = 1;
+        BSAudioManager::QInstance().Play(id);
         return true;
     }
     return false;
@@ -56,24 +62,30 @@ extern "C" bool FUN_141ac8080(FUN_141ac8080_Struct* self, void* ptr)
 
 // @f4 0x141ac80d0
 namespace f4m_141ac80d0 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    bool Pause();
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac80d0 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
+    char pad04[0x1];
+    unsigned char eState;   // 0x5
 };
 
-void FUN_141acb1a0(void* manager, int id);
-
-// src: reasoned; marks the handle state 3 and tells the manager (FUN_141acb1a0); false for an empty handle. Name unknown.
-bool FUN_141ac80d0(Handle_141ac80d0* handle)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    void Pause(unsigned int auiSoundID);
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac80d0
+bool BSSoundHandle::Pause()
+{
+    int id = iSoundID;
     if (id != -1) {
-        handle->state = 3;
-        FUN_141acb1a0(FUN_141ac9a70(), id);
+        eState = 3;
+        BSAudioManager::QInstance().Pause(id);
         return true;
     }
     return false;
@@ -82,24 +94,30 @@ bool FUN_141ac80d0(Handle_141ac80d0* handle)
 
 // @f4 0x141ac8110
 namespace f4m_141ac8110 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    bool Stop();
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac8110 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
+    char pad04[0x1];
+    unsigned char eState;   // 0x5
 };
 
-void FUN_141acb320(void* manager, int id);
-
-// src: reasoned; marks the handle state 2 and tells the manager (FUN_141acb320); false for an empty handle. Name unknown.
-bool FUN_141ac8110(Handle_141ac8110* handle)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    void Stop(unsigned int auiSoundID);
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac8110
+bool BSSoundHandle::Stop()
+{
+    int id = iSoundID;
     if (id != -1) {
-        handle->state = 2;
-        FUN_141acb320(FUN_141ac9a70(), id);
+        eState = 2;
+        BSAudioManager::QInstance().Stop(id);
         return true;
     }
     return false;
@@ -172,23 +190,27 @@ bool ManagedHandle::FUN_141ac81a0() const
 
 // @f4 0x141ac81f0
 namespace f4m_141ac81f0 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    bool IsValid() const;
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac81f0 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
 };
 
-bool FUN_141acc3f0(void* manager, int id);
-
-// src: reasoned; the manager value for the handle (FUN_141acc3f0), or false for an empty handle. Name unknown.
-bool FUN_141ac81f0(const Handle_141ac81f0* handle)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    bool IsValid(unsigned int auiSoundID) const;
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac81f0
+bool BSSoundHandle::IsValid() const
+{
+    int id = iSoundID;
     if (id != -1) {
-        return FUN_141acc3f0(FUN_141ac9a70(), id);
+        return BSAudioManager::QInstance().IsValid(id);
     }
     return false;
 }
@@ -253,20 +275,28 @@ int FUN_141ac8250(const Handle_141ac8250* handle)
 
 // @f4 0x141ac82c0
 namespace f4m_141ac82c0 {
-struct Handle
+class BSSoundHandle
 {
-    uint32_t id;
+public:
+    bool IsEnvelopeLoop() const;
+
+    unsigned int iSoundID;   // 0x0
 };
 
-void* FUN_141ac9a70();
-uint32_t FUN_141acb7e0(void* mgr, uint32_t id);
-
-bool FUN_141ac82c0(Handle* handle)
+class BSAudioManager
 {
-    uint32_t id = handle->id;
+public:
+    unsigned int GetSoundType(unsigned int auiSoundID) const;
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac82c0
+bool BSSoundHandle::IsEnvelopeLoop() const
+{
+    uint32_t id = iSoundID;
     if (id != 0xffffffff)
     {
-        uint32_t kind = FUN_141acb7e0(FUN_141ac9a70(), id) & 0x3800;
+        uint32_t kind = BSAudioManager::QInstance().GetSoundType(id) & 0x3800;
         if (kind == 0x1000 || kind == 0x2000)
             return true;
     }
@@ -321,23 +351,29 @@ void FUN_141ac8360(BSSoundHandle* handle, const BSISoundOutputModel* apOutputMod
 
 // @f4 0x141ac83a0
 namespace f4m_141ac83a0 {
-void* FUN_141ac9a70();  // the audio manager
+class BSIAudioEffectChain;
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac83a0 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+class BSSoundHandle
+{
+public:
+    void SetEffectChain(const BSIAudioEffectChain* apEffectChain);
+
+    unsigned int iSoundID;   // 0x0
 };
 
-void FUN_141acbb80(void* manager, int id, void* value);
-
-// src: reasoned; passes the value to the manager for the handle (FUN_141acbb80). Name unknown.
-void FUN_141ac83a0(const Handle_141ac83a0* handle, void* value)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    void SetEffectChain(unsigned int auiSoundID, const BSIAudioEffectChain* apEffectChain);
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac83a0
+void BSSoundHandle::SetEffectChain(const BSIAudioEffectChain* apEffectChain)
+{
+    int id = iSoundID;
     if (id != -1) {
-        FUN_141acbb80(FUN_141ac9a70(), id, value);
+        BSAudioManager::QInstance().SetEffectChain(id, apEffectChain);
     }
 }
 }   // namespace f4m_141ac83a0
@@ -358,23 +394,27 @@ void FUN_141ac83e0(const uint32_t* handle, bool enable)
 
 // @f4 0x141ac8420
 namespace f4m_141ac8420 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    float GetVolume() const;
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac8420 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
 };
 
-float FUN_141acbc30(void* manager, int id);
-
-// src: reasoned; the manager value for the handle (FUN_141acbc30), or 0.0f for an empty handle. Name unknown.
-float FUN_141ac8420(const Handle_141ac8420* handle)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    float GetVolume(unsigned int auiSoundID) const;
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac8420
+float BSSoundHandle::GetVolume() const
+{
+    int id = iSoundID;
     if (id != -1) {
-        return FUN_141acbc30(FUN_141ac9a70(), id);
+        return BSAudioManager::QInstance().GetVolume(id);
     }
     return 0.0f;
 }
@@ -499,23 +539,27 @@ bool FUN_141ac85b0(const Handle_141ac85b0* handle, unsigned short value)
 
 // @f4 0x141ac8600
 namespace f4m_141ac8600 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    unsigned __int64 GetDuration() const;
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac8600 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
 };
 
-unsigned int FUN_141acc220(void* manager, int id);
-
-// src: reasoned; the manager value for the handle (FUN_141acc220), or 0 for an empty handle. Name unknown.
-unsigned int FUN_141ac8600(const Handle_141ac8600* handle)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    unsigned __int64 GetDuration(unsigned int auiSoundID) const;
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac8600
+unsigned __int64 BSSoundHandle::GetDuration() const
+{
+    int id = iSoundID;
     if (id != -1) {
-        return FUN_141acc220(FUN_141ac9a70(), id);
+        return BSAudioManager::QInstance().GetDuration(id);
     }
     return 0;
 }
@@ -558,23 +602,29 @@ bool BSSoundHandle::IsReady() const  // src: PC_PDB_2019 0x141ac8630
 
 // @f4 0x141ac8680
 namespace f4m_141ac8680 {
-void* FUN_141ac9a70();  // the audio manager
+class NiPoint3;
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac8680 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+class BSSoundHandle
+{
+public:
+    bool SetPosition(const NiPoint3& arPos);
+
+    unsigned int iSoundID;   // 0x0
 };
 
-void FUN_141acc2d0(void* manager, int id, void* value);
-
-// src: reasoned; passes the pointer value to the manager for the handle (FUN_141acc2d0); false for an empty handle. Name unknown.
-bool FUN_141ac8680(const Handle_141ac8680* handle, void* value)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    void SetPosition(unsigned int auiSoundID, const NiPoint3& arPos);
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac8680
+bool BSSoundHandle::SetPosition(const NiPoint3& arPos)
+{
+    int id = iSoundID;
     if (id != -1) {
-        FUN_141acc2d0(FUN_141ac9a70(), id, value);
+        BSAudioManager::QInstance().SetPosition(id, arPos);
         return true;
     }
     return false;
@@ -642,46 +692,54 @@ struct Manager{void FUN_141acc720(unsigned);};Manager* FUN_141ac9a70();struct Ha
 
 // @f4 0x141ac87a0
 namespace f4m_141ac87a0 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    void Seek(unsigned __int64 aiMilliseconds);
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac87a0 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
 };
 
-void FUN_141acc8a0(void* manager, int id, void* value);
-
-// src: reasoned; passes the value to the manager for the handle (FUN_141acc8a0). Name unknown.
-void FUN_141ac87a0(const Handle_141ac87a0* handle, void* value)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    void Seek(unsigned int auiSoundID, unsigned __int64 auiMilliseconds);
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac87a0
+void BSSoundHandle::Seek(unsigned __int64 aiMilliseconds)
+{
+    int id = iSoundID;
     if (id != -1) {
-        FUN_141acc8a0(FUN_141ac9a70(), id, value);
+        BSAudioManager::QInstance().Seek(id, aiMilliseconds);
     }
 }
 }   // namespace f4m_141ac87a0
 
 // @f4 0x141ac87e0
 namespace f4m_141ac87e0 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    unsigned int GetPlaybackPosition() const;
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac87e0 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
 };
 
-unsigned int FUN_141acc950(void* manager, int id);
-
-// src: reasoned; the manager value for the handle (FUN_141acc950), or 0 for an empty handle. Name unknown.
-unsigned int FUN_141ac87e0(const Handle_141ac87e0* handle)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    unsigned int GetPlaybackPosition(unsigned int auiSoundID) const;
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac87e0
+unsigned int BSSoundHandle::GetPlaybackPosition() const
+{
+    int id = iSoundID;
     if (id != -1) {
-        return FUN_141acc950(FUN_141ac9a70(), id);
+        return BSAudioManager::QInstance().GetPlaybackPosition(id);
     }
     return 0;
 }
@@ -971,23 +1029,27 @@ struct Manager{void FUN_141accb80(unsigned,unsigned char);};Manager* FUN_141ac9a
 
 // @f4 0x141ac8b20
 namespace f4m_141ac8b20 {
-void* FUN_141ac9a70();  // the audio manager
+class BSSoundHandle
+{
+public:
+    void CloneState(unsigned int auiIDToClone);
 
-// src: reasoned; a sound handle (manager id, cached flag, state)
-struct Handle_141ac8b20 {
-    int id;              // 00
-    bool cached;         // 04
-    unsigned char state; // 05
+    unsigned int iSoundID;   // 0x0
 };
 
-void FUN_141accc40(void* manager, unsigned int value, int id);
-
-// src: reasoned; passes the value to the manager for the handle (FUN_141accc40, value first). Name unknown.
-void FUN_141ac8b20(const Handle_141ac8b20* handle, unsigned int value)
+class BSAudioManager
 {
-    int id = handle->id;
+public:
+    void CloneSound(unsigned int auiSourceID, unsigned int auiDestID);
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac8b20
+void BSSoundHandle::CloneState(unsigned int auiIDToClone)
+{
+    int id = iSoundID;
     if (id != -1) {
-        FUN_141accc40(FUN_141ac9a70(), value, id);
+        BSAudioManager::QInstance().CloneSound(auiIDToClone, id);
     }
 }
 }   // namespace f4m_141ac8b20

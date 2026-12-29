@@ -7,8 +7,16 @@
 
 // @f4 0x141ecd830
 namespace f4m_141ecd830 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_141ecd830()
+class hkbBlendingTransitionEffect
+{
+public:
+    virtual ~hkbBlendingTransitionEffect();
+protected:
+    virtual bool useFromGeneratorToSyncOnly() const;   // slot 37 in the game
+};
+
+// src: PC_PDB_2019 0x141ecd830
+bool hkbBlendingTransitionEffect::useFromGeneratorToSyncOnly() const
 {
     return false;
 }
@@ -45,18 +53,22 @@ void* FUN_141ecd840(Context_141ecd840* context, void* graph)
 
 // @f4 0x141ecd880
 namespace f4m_141ecd880 {
-struct Object;
-
-struct Object
+class hkbBlendingTransitionEffect
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
+public:
+    virtual ~hkbBlendingTransitionEffect();
+protected:
+    virtual float getTransitionDuration() const;   // slot 39 in the game
+
+public:
+    char pad08[0xa0];
+    float m_duration;   // 0xA8
 };
 
-
-float FUN_141ecd880(Object* apArg1)
+// src: PC_PDB_2019 0x141ecd880
+float hkbBlendingTransitionEffect::getTransitionDuration() const
 {
-    return apArg1->ma8;
+    return m_duration;
 }
 }   // namespace f4m_141ecd880
 

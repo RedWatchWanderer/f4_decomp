@@ -183,17 +183,21 @@ int hkMallocAllocator::getAllocatedSize(void const *, int arg1) const
 
 // @f4 0x1417fb180
 namespace f4m_1417fb180 {
-struct Record_1417fb180
+class hkMallocAllocator
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
+public:
+    virtual ~hkMallocAllocator();
+    virtual void resetPeakMemoryStatistics();   // slot 10 in the game
+
+    char pad08[0x4];
+    unsigned int m_currentUsed;   // 0xC
+    unsigned int m_peakUse;   // 0x10
 };
-void FUN_1417fb180(Record_1417fb180* record)
+
+// src: PC_PDB_2019 0x1417fb180
+void hkMallocAllocator::resetPeakMemoryStatistics()
 {
-    record->unk10 = record->unk0c;
+    m_peakUse = m_currentUsed;
 }
 }   // namespace f4m_1417fb180
 
@@ -387,19 +391,20 @@ Object* FUN_1417fb400(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
 
 // @f4 0x1417fb430
 namespace f4m_1417fb430 {
-// FUN_1417fb430: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+class hkStaticClassNameRegistry
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    virtual ~hkStaticClassNameRegistry();
+    virtual const char* getName() const;   // slot 4 in the game
+
+    char pad08[0x8];
+    const char* m_name;   // 0x10
 };
 
-uint64_t FUN_1417fb430(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x1417fb430
+const char* hkStaticClassNameRegistry::getName() const
 {
-    return object->unk10;
+    return m_name;
 }
 }   // namespace f4m_1417fb430
 

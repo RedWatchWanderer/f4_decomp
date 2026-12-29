@@ -646,8 +646,17 @@ void BSTTupleBGSKeywordUintArray::Clear(bool freeMemory)
 
 // @f4 0x140048cb0
 namespace f4m_140048cb0 {
-// Does nothing (an empty override or callback).
-void FUN_140048cb0()
+class BaseFormComponent;
+
+class BGSAttachParentArray
+{
+public:
+    virtual ~BGSAttachParentArray();
+    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140048cb0
+void BGSAttachParentArray::CopyComponent(BaseFormComponent*)
 {
 }
 }   // namespace f4m_140048cb0
@@ -780,9 +789,15 @@ bool FUN_140048da0(const ScatterTable* table, const void* const& key, void*& val
 
 // @f4 0x140048e50
 namespace f4m_140048e50 {
-class BGSAttachParentArray;
+class BGSAttachParentArray
+{
+public:
+    virtual ~BGSAttachParentArray();
+    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
+};
 
-unsigned int FUN_140048e50(const BGSAttachParentArray*)
+// src: PC_PDB_2019 0x140048e50
+unsigned int BGSAttachParentArray::GetFormComponentType() const
 {
     return 0x41505041u;
 }
@@ -857,8 +872,15 @@ int FUN_140048ed0(void* a, uint64_t* b)
 
 // @f4 0x140048f40
 namespace f4m_140048f40 {
-// Does nothing (an empty override or callback).
-void FUN_140048f40()
+class BGSAttachParentArray
+{
+public:
+    virtual ~BGSAttachParentArray();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140048f40
+void BGSAttachParentArray::InitializeDataComponent()
 {
 }
 }   // namespace f4m_140048f40

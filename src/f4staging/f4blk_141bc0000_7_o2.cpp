@@ -6,9 +6,15 @@
 
 // @f4 0x141bc7060
 namespace f4m_141bc7060 {
-class NiGeometry;
+class NiGeometry
+{
+public:
+    virtual ~NiGeometry();
+    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);   // slot 59 in the game
+};
 
-int FUN_141bc7060(const NiGeometry*)
+// src: PC_PDB_2019 0x141bc7060
+unsigned int NiGeometry::GetRenderableTris(unsigned int auiLODMode)
 {
     return 0;
 }

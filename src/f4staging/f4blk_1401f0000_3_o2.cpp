@@ -5,10 +5,14 @@
 
 // @f4 0x1401f30f0
 namespace f4m_1401f30f0 {
-// Always false (a trivial override).
-bool FUN_1401f30f0()
+class TESObjectREFR;
+
+namespace Workshop {
+// src: PC_PDB_2019 0x1401f30f0
+bool DumpPowerGrids(TESObjectREFR& arRefr)
 {
     return false;
+}
 }
 }   // namespace f4m_1401f30f0
 

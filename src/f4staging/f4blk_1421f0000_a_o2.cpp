@@ -1190,10 +1190,27 @@ ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const 
 
 // @f4 0x1421fadd0
 namespace f4m_1421fadd0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1421fadd0()
+namespace Scaleform {
+namespace GFx {
+class ResourceKey
 {
-    return 1;
+public:
+    enum KeyType { Key_None, Key_Unique, Key_File, Key_Gradient, Key_SubImage };
+};
+
+class GFxMovieDefImplKeyInterface
+{
+public:
+    virtual ~GFxMovieDefImplKeyInterface();
+    virtual ResourceKey::KeyType GetKeyType(void* hdata) const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1421fadd0
+ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const
+{
+    return ResourceKey::Key_Unique;
+}
+}
 }
 }   // namespace f4m_1421fadd0
 

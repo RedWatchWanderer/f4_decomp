@@ -234,29 +234,35 @@ bool CompletelyWithinFrustum(BSMultiBoundSphere* sphere, const NiFrustumPlanes& 
 
 // @f4 0x141cc7910
 namespace f4m_141cc7910 {
-struct Point {
-    float x;
-    float y;
-    float z;
-};
-
-struct Sphere {
-    uint8_t pad0[0x18];
-    float center_x;
-    float center_y;
-    float center_z;
-    float radius;
-};
-
-bool FUN_141cc7910(Sphere* sphere, Point* point)
+class NiPoint3
 {
-    float dx = point->x - sphere->center_x;
-    float dy = point->y - sphere->center_y;
-    float dz = point->z - sphere->center_z;
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
+};
+
+class BSMultiBoundSphere
+{
+public:
+    virtual ~BSMultiBoundSphere();
+    virtual bool GetPointWithin(const NiPoint3& aPoint) const;   // slot 47 in the game
+
+    char pad08[0x10];
+    NiPoint3 Center;   // 0x18
+    float Radius;   // 0x24
+};
+
+// src: PC_PDB_2019 0x141cc7910
+bool BSMultiBoundSphere::GetPointWithin(const NiPoint3& aPoint) const
+{
+    float dx = aPoint.x - Center.x;
+    float dy = aPoint.y - Center.y;
+    float dz = aPoint.z - Center.z;
 
     float distance_squared = dx * dx + dy * dy + dz * dz;
     float distance = sqrtf(distance_squared);
 
-    return distance < sphere->radius;
+    return distance < Radius;
 }
 }   // namespace f4m_141cc7910

@@ -433,12 +433,28 @@ bool hkbCompiledExpressionSet::isOperatorLeftAssociative(Token::Operator op)
 
 // @f4 0x141a657c0
 namespace f4m_141a657c0 {
-bool FUN_141a657c0(unsigned int, int formType)
+class hkbCompiledExpressionSet
 {
-    if ((unsigned int)formType > 0x2b)
+public:
+    struct Token
+    {
+        enum Operator
+        {
+            OP_RAND01 = 1,
+        };   // only the values used here
+    };
+
+private:
+    bool isTokenFunction(hkbCompiledExpressionSet::Token::Operator op);
+};
+
+// src: PC_PDB_2019 0x141a657c0
+bool hkbCompiledExpressionSet::isTokenFunction(hkbCompiledExpressionSet::Token::Operator op)
+{
+    if ((unsigned int)op > 0x2b)
         return false;
-    if (formType == 1 || (formType >= 5 && formType <= 13) ||
-        (formType >= 26 && formType <= 31) || (formType >= 33 && formType <= 43))
+    if (op == hkbCompiledExpressionSet::Token::OP_RAND01 || (op >= 5 && op <= 13) ||
+        (op >= 26 && op <= 31) || (op >= 33 && op <= 43))
         return true;
     return false;
 }

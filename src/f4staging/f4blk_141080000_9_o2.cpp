@@ -1063,10 +1063,19 @@ int* FUN_141089e80(int* src, int* out) { *out = *src; return out; }
 
 // @f4 0x141089e90
 namespace f4m_141089e90 {
-// src: reasoned - float at offset 0x90
-float FUN_141089e90(void* self)
+class CombatController
 {
-    return *(float*)((char*)self + 0x90);
+public:
+    float QLowMovementDelta() const;
+
+    char pad00[0x90];
+    float fLowMovementDelta;   // 0x90
+};
+
+// src: PC_PDB_2019 0x141089e90
+float CombatController::QLowMovementDelta() const
+{
+    return fLowMovementDelta;
 }
 }   // namespace f4m_141089e90
 

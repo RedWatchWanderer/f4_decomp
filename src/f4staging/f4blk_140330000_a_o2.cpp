@@ -836,12 +836,23 @@ unsigned int ContainerFormFactory::FUN_14033abe0() const
 
 // @f4 0x14033abf0
 namespace f4m_14033abf0 {
-struct Obj {
-    char m_pad_0x0[0x150];
-    void* m_value;
+class BGSSoundDescriptorForm;
+
+class TESObjectCONT
+{
+public:
+    virtual ~TESObjectCONT();
+    BGSSoundDescriptorForm* GetOpenSound() const;
+
+    char pad08[0x148];
+    BGSSoundDescriptorForm* pOpenSound;   // 0x150
 };
 
-void* FUN_14033abf0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14033abf0
+BGSSoundDescriptorForm* TESObjectCONT::GetOpenSound() const
+{
+    return pOpenSound;
+}
 }   // namespace f4m_14033abf0
 
 // @f4 0x14033ac00
@@ -863,12 +874,23 @@ uint32_t FUN_14033ac00_Object::FUN_14033ac00() const
 
 // @f4 0x14033ac10
 namespace f4m_14033ac10 {
-struct Obj {
-    char m_pad_0x0[0x158];
-    void* m_value;
+class BGSSoundDescriptorForm;
+
+class TESObjectCONT
+{
+public:
+    virtual ~TESObjectCONT();
+    void SetCloseSound(BGSSoundDescriptorForm* apSound);
+
+    char pad08[0x150];
+    BGSSoundDescriptorForm* pCloseSound;   // 0x158
 };
 
-void FUN_14033ac10(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14033ac10
+void TESObjectCONT::SetCloseSound(BGSSoundDescriptorForm* apSound)
+{
+    pCloseSound = apSound;
+}
 }   // namespace f4m_14033ac10
 
 // @f4 0x14033ac20
@@ -892,12 +914,23 @@ void BGSTalkingActivator::FUN_14033ac20(BGSVoiceType* voiceType)
 
 // @f4 0x14033ac30
 namespace f4m_14033ac30 {
-struct Obj {
-    char m_pad_0x0[0x160];
-    void* m_value;
+class BGSSoundDescriptorForm;
+
+class TESObjectCONT
+{
+public:
+    virtual ~TESObjectCONT();
+    void SetTakeAllSound(BGSSoundDescriptorForm* apSound);
+
+    char pad08[0x158];
+    BGSSoundDescriptorForm* pTakeAllSound;   // 0x160
 };
 
-void FUN_14033ac30(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14033ac30
+void TESObjectCONT::SetTakeAllSound(BGSSoundDescriptorForm* apSound)
+{
+    pTakeAllSound = apSound;
+}
 }   // namespace f4m_14033ac30
 
 // @f4 0x14033ac40

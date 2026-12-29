@@ -141,8 +141,16 @@ void FUN_1403215c0(NiNode* node)
 
 // @f4 0x140321690
 namespace f4m_140321690 {
-// Does nothing (an empty override or callback).
-void FUN_140321690()
+class NiPoint3;
+
+class TESObjectLIGH
+{
+public:
+    void FixGravity(const NiPoint3&);
+};
+
+// src: PC_PDB_2019 0x140321690
+void TESObjectLIGH::FixGravity(const NiPoint3&)
 {
 }
 }   // namespace f4m_140321690
@@ -256,7 +264,18 @@ void FUN_140321de0()
 
 // @f4 0x140321df0
 namespace f4m_140321df0 {
-float FUN_140321df0()
+class TBO_InstanceData;
+class TESForm;
+
+class TESObjectLIGH
+{
+public:
+    virtual ~TESObjectLIGH();
+    virtual float GetDesirability(TBO_InstanceData*, const TESForm*) const;   // slot 73 in the game
+};
+
+// src: PC_PDB_2019 0x140321df0
+float TESObjectLIGH::GetDesirability(TBO_InstanceData*, const TESForm*) const
 {
     return 1e+02f;
 }
@@ -264,8 +283,17 @@ float FUN_140321df0()
 
 // @f4 0x140321e00
 namespace f4m_140321e00 {
-// Does nothing (an empty override or callback).
-void FUN_140321e00()
+class NiNode;
+class NiPoint3;
+
+class TESObjectLIGH
+{
+protected:
+    void FixGravityRecursive(NiNode*, const NiPoint3&);
+};
+
+// src: PC_PDB_2019 0x140321e00
+void TESObjectLIGH::FixGravityRecursive(NiNode*, const NiPoint3&)
 {
 }
 }   // namespace f4m_140321e00

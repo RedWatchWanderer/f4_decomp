@@ -715,20 +715,38 @@ extern "C" bool FUN_140f1dad0(Cls_140f1dad0* self, uint32_t unused, uint8_t flag
 
 // @f4 0x140f1db60
 namespace f4m_140f1db60 {
-class RefrInteraction;
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
 
-// src: RTTI (slot 7 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1db60(RefrInteraction* object)
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual void AssignInteractionImpl(BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount> const&) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140f1db60
+void RefrInteraction::AssignInteractionImpl(BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount> const&) const
 {
 }
 }   // namespace f4m_140f1db60
 
 // @f4 0x140f1db70
 namespace f4m_140f1db70 {
-class RefrInteraction;
+class Actor;
 
-// src: RTTI (slot 8 of RefrInteraction's vtable); the function's name is not known. It returns true.
-bool FUN_140f1db70(RefrInteraction* object)
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual bool CanBeginInteractionImpl(Actor*) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140f1db70
+bool RefrInteraction::CanBeginInteractionImpl(Actor*) const
 {
     return true;
 }
@@ -736,75 +754,86 @@ bool FUN_140f1db70(RefrInteraction* object)
 
 // @f4 0x140f1db80
 namespace f4m_140f1db80 {
-// src: reasoned name (marks an object as ready and reports success)
-struct UnkObject_140f1db80
+class SyncQueueObj
 {
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint8_t ready;
+public:
+    enum SYNC_STATUS { SYNC_OK, SYNC_WAIT, SYNC_FAIL };
 };
 
-int FUN_140f1db80(UnkObject_140f1db80* obj)
+class RefrInteraction
 {
-	obj->ready = 1;
-	return 0;
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual SyncQueueObj::SYNC_STATUS SyncImpl();   // slot 9 in the game
+
+public:
+    char pad08[0x10];
+    bool bSynced;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140f1db80
+SyncQueueObj::SYNC_STATUS RefrInteraction::SyncImpl()
+{
+    bSynced = true;
+    return SyncQueueObj::SYNC_OK;
 }
 }   // namespace f4m_140f1db80
 
 // @f4 0x140f1db90
 namespace f4m_140f1db90 {
-struct Record_140f1db90
+class RefrInteraction
 {
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    unsigned char unk12;
-    unsigned char unk13;
-    unsigned char unk14;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned char value;
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual bool DesyncImpl(bool, bool);   // slot 10 in the game
+
+public:
+    char pad08[0x10];
+    bool bSynced;   // 0x18
 };
-bool FUN_140f1db90(Record_140f1db90* record)
+
+// src: PC_PDB_2019 0x140f1db90
+bool RefrInteraction::DesyncImpl(bool, bool)
 {
-    record->value = 0;
+    bSynced = false;
     return true;
 }
 }   // namespace f4m_140f1db90
 
 // @f4 0x140f1dba0
 namespace f4m_140f1dba0 {
-class PassengerInteraction;
+class BGSSaveFormBuffer;
 
-// src: RTTI (slot 11 of PassengerInteraction's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1dba0(PassengerInteraction* object)
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual void SaveGameImpl(BGSSaveFormBuffer*) const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x140f1dba0
+void RefrInteraction::SaveGameImpl(BGSSaveFormBuffer*) const
 {
 }
 }   // namespace f4m_140f1dba0
 
 // @f4 0x140f1dbb0
 namespace f4m_140f1dbb0 {
-class PassengerInteraction;
+class BGSLoadFormBuffer;
 
-// src: RTTI (slot 12 of PassengerInteraction's vtable, shared with 2 other vtables); the function's name is not known. It returns true.
-bool FUN_140f1dbb0(PassengerInteraction* object)
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual bool LoadGameImpl(BGSLoadFormBuffer*);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x140f1dbb0
+bool RefrInteraction::LoadGameImpl(BGSLoadFormBuffer*)
 {
     return true;
 }
@@ -812,10 +841,16 @@ bool FUN_140f1dbb0(PassengerInteraction* object)
 
 // @f4 0x140f1dbc0
 namespace f4m_140f1dbc0 {
-class RefrInteraction;
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual void FinishLoadGameImpl();   // slot 13 in the game
+};
 
-// src: RTTI (slot 13 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1dbc0(RefrInteraction* object)
+// src: PC_PDB_2019 0x140f1dbc0
+void RefrInteraction::FinishLoadGameImpl()
 {
 }
 }   // namespace f4m_140f1dbc0
@@ -846,10 +881,16 @@ void FUN_140f1dbd0(__int64 a0)
 
 // @f4 0x140f1dbe0
 namespace f4m_140f1dbe0 {
-class RefrInteraction;
+class RefrInteraction
+{
+public:
+    virtual ~RefrInteraction();
+private:
+    virtual void EndInteractionFinalizeImpl();   // slot 15 in the game
+};
 
-// src: RTTI (slot 15 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1dbe0(RefrInteraction* object)
+// src: PC_PDB_2019 0x140f1dbe0
+void RefrInteraction::EndInteractionFinalizeImpl()
 {
 }
 }   // namespace f4m_140f1dbe0

@@ -324,11 +324,23 @@ void* FUN_140b1c950(Object* obj)
 
 // @f4 0x140b1cc80
 namespace f4m_140b1cc80 {
-void FUN_1401e8650();
-
-void FUN_140b1cc80(void)
+class VatsEffectControl
 {
-    FUN_1401e8650();
-    return;
+public:
+    static void ClearTargets();
+};
+
+class ExamineMenu
+{
+public:
+    virtual ~ExamineMenu();
+protected:
+    virtual void ResetHighlight();   // slot 41 in the game
+};
+
+// src: PC_PDB_2019 0x140b1cc80
+void ExamineMenu::ResetHighlight()
+{
+    VatsEffectControl::ClearTargets();
 }
 }   // namespace f4m_140b1cc80

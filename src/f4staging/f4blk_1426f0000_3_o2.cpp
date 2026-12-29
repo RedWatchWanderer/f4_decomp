@@ -631,13 +631,24 @@ bool FUN_1426f36e0(Container_1426f36e0* container, Node_1426f36e0* node, void* a
 
 // @f4 0x1426f3790
 namespace f4m_1426f3790 {
-uint32_t FUN_1426f4780(void* object, void* key);
-void FUN_1426f37e0(void* object, uint32_t index, void* value, bool flag);
+class BSFixedString;
 
-// Looks up the key's index (FUN_1426f4780) and runs FUN_1426f37e0 with it.
-void FUN_1426f3790(void* object, void* key, void* value, bool flag)
+namespace BSScript {
+class Variable;
+
+class ObjectTypeInfo
 {
-    FUN_1426f37e0(object, FUN_1426f4780(object, key), value, flag);
+public:
+    bool GetVariableInitialValue(unsigned int auiVarIndex, Variable& arInitialValue, bool abCheckValid) const;
+    unsigned int GetVariableIndex(const BSFixedString& asName) const;
+    bool GetVariableInitialValue(const BSFixedString& asName, Variable& arInitialValue, bool abCheckValid) const;
+};
+
+// src: PC_PDB_2019 0x1426f3790
+bool ObjectTypeInfo::GetVariableInitialValue(const BSFixedString& asName, Variable& arInitialValue, bool abCheckValid) const
+{
+    return GetVariableInitialValue(GetVariableIndex(asName), arInitialValue, abCheckValid);
+}
 }
 }   // namespace f4m_1426f3790
 

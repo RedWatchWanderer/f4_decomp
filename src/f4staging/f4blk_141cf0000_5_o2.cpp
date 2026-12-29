@@ -796,9 +796,15 @@ unsigned char FUN_141cf5dd0(Object* apThis)
 
 // @f4 0x141cf5e00
 namespace f4m_141cf5e00 {
-class BSProceduralLightningController;
+class BSProceduralLightningController
+{
+public:
+    virtual ~BSProceduralLightningController();
+    virtual unsigned short GetInterpolatorCount() const;   // slot 50 in the game
+};
 
-unsigned int FUN_141cf5e00(const BSProceduralLightningController*)
+// src: PC_PDB_2019 0x141cf5e00
+unsigned short BSProceduralLightningController::GetInterpolatorCount() const
 {
     return 0x9u;
 }
@@ -972,19 +978,35 @@ void FUN_141cf5ef0(Table* table, RefCounted* object, uint16_t index)
 
 // @f4 0x141cf5f30
 namespace f4m_141cf5f30 {
-class BSProceduralLightningController;
+class NiInterpolator;
 
-int FUN_141cf5f30(const BSProceduralLightningController*)
+class BSProceduralLightningController
 {
-    return 0;
+public:
+    virtual ~BSProceduralLightningController();
+    virtual NiInterpolator* CreatePoseInterpolator(unsigned short);   // slot 58 in the game
+};
+
+// src: PC_PDB_2019 0x141cf5f30
+NiInterpolator* BSProceduralLightningController::CreatePoseInterpolator(unsigned short)
+{
+    return NULL;
 }
 }   // namespace f4m_141cf5f30
 
 // @f4 0x141cf5f40
 namespace f4m_141cf5f40 {
-class BSProceduralLightningController;
+class NiInterpolator;
 
-void FUN_141cf5f40(BSProceduralLightningController*)
+class BSProceduralLightningController
+{
+public:
+    virtual ~BSProceduralLightningController();
+    virtual void SynchronizePoseInterpolator(NiInterpolator*, unsigned short);   // slot 59 in the game
+};
+
+// src: PC_PDB_2019 0x141cf5f40
+void BSProceduralLightningController::SynchronizePoseInterpolator(NiInterpolator*, unsigned short)
 {
 }
 }   // namespace f4m_141cf5f40

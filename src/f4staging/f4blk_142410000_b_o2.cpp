@@ -5,96 +5,243 @@
 
 // @f4 0x14241b340
 namespace f4m_14241b340 {
-// Does nothing (an empty override or callback).
-void FUN_14241b340()
+namespace Scaleform {
+namespace GFx {
+class Movie;
+
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void IMECommand(Movie* pmovie, const char* pcommand, const char* pparam);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14241b340
+void ASIMEManager::IMECommand(Movie* pmovie, const char* pcommand, const char* pparam)
+{
+}
+}
 }
 }   // namespace f4m_14241b340
 
 // @f4 0x14241b350
 namespace f4m_14241b350 {
-// Does nothing (an empty override or callback).
-void FUN_14241b350()
+namespace Scaleform {
+namespace GFx {
+class Movie;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
 {
+public:
+    virtual ~IMEManager();
+    virtual void IMECommand(Scaleform::GFx::Movie* pmovie, const char* pcommand, const char* pparam);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14241b350
+void IMEManager::IMECommand(Scaleform::GFx::Movie* pmovie, const char* pcommand, const char* pparam)
+{
+}
+}
+}
 }
 }   // namespace f4m_14241b350
 
 // @f4 0x14241b360
 namespace f4m_14241b360 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_14241b360()
+namespace Scaleform {
+class Log;
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
+{
+public:
+    virtual ~IMEManager();
+    virtual unsigned long Init(Scaleform::Log* plog);   // slot 22 in the game
+};
+
+// src: PC_PDB_2019 0x14241b360
+unsigned long IMEManager::Init(Scaleform::Log* plog)
 {
     return 0x1;
+}
+}
+}
 }
 }   // namespace f4m_14241b360
 
 // @f4 0x14241b780
 namespace f4m_14241b780 {
-// Always false (a trivial override).
-bool FUN_14241b780()
+namespace Scaleform {
+namespace GFx {
+class Value;
+
+class ASIMEManager
+{
+public:
+    virtual ~ASIMEManager();
+    virtual bool Invoke(const char* ppathToMethod, Value* presult, const Value* pargs, unsigned int numArgs);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x14241b780
+bool ASIMEManager::Invoke(const char* ppathToMethod, Value* presult, const Value* pargs, unsigned int numArgs)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14241b780
 
 // @f4 0x14241ba40
 namespace f4m_14241ba40 {
-// Always false (a trivial override).
-bool FUN_14241ba40()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
+{
+public:
+    virtual ~IMEManager();
+    virtual bool IsCandidateList(const char* ppath);   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x14241ba40
+bool IMEManager::IsCandidateList(const char* ppath)
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_14241ba40
 
 // @f4 0x14241ba50
 namespace f4m_14241ba50 {
-// Always false (a trivial override).
-bool FUN_14241ba50()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
+{
+public:
+    virtual ~ASIMEManager();
+    virtual bool IsCandidateListLoaded() const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x14241ba50
+bool ASIMEManager::IsCandidateListLoaded() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14241ba50
 
 // @f4 0x14241bb00
 namespace f4m_14241bb00 {
-// Always false (a trivial override).
-bool FUN_14241bb00()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
+{
+public:
+    virtual ~IMEManager();
+    virtual bool IsLangBar(const char* ppath);   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x14241bb00
+bool IMEManager::IsLangBar(const char* ppath)
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_14241bb00
 
 // @f4 0x14241bb10
 namespace f4m_14241bb10 {
-// Always false (a trivial override).
-bool FUN_14241bb10()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
+{
+public:
+    virtual ~IMEManager();
+    virtual bool IsStatusWindow(const char* ppath);   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x14241bb10
+bool IMEManager::IsStatusWindow(const char* ppath)
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_14241bb10
 
 // @f4 0x14241bb20
 namespace f4m_14241bb20 {
-// Always false (a trivial override).
-bool FUN_14241bb20()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
+{
+public:
+    virtual ~ASIMEManager();
+    virtual bool IsTextFieldFocused() const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x14241bb20
+bool ASIMEManager::IsTextFieldFocused() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14241bb20
 
 // @f4 0x14241bcd0
 namespace f4m_14241bcd0 {
-// Does nothing (an empty override or callback).
-void FUN_14241bcd0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class NotifyLoadInitCandidateList
 {
+public:
+    virtual ~NotifyLoadInitCandidateList();
+    virtual void LoadEventCallback();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14241bcd0
+void NotifyLoadInitCandidateList::LoadEventCallback()
+{
+}
+}
+}
 }
 }   // namespace f4m_14241bcd0
 
 // @f4 0x14241bce0
 namespace f4m_14241bce0 {
-// Does nothing (an empty override or callback).
-void FUN_14241bce0()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void OnOpenCandidateList();   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x14241bce0
+void ASIMEManager::OnOpenCandidateList()
+{
+}
+}
 }
 }   // namespace f4m_14241bce0
 
@@ -253,17 +400,43 @@ void IMEManager::SetCandidateListFont_14241bcf0() {
 
 // @f4 0x14241bde0
 namespace f4m_14241bde0 {
-// Does nothing (an empty override or callback).
-void FUN_14241bde0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
 {
+public:
+    virtual ~IMEManager();
+    virtual void OnShutdown();   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x14241bde0
+void IMEManager::OnShutdown()
+{
+}
+}
+}
 }
 }   // namespace f4m_14241bde0
 
 // @f4 0x14241bdf0
 namespace f4m_14241bdf0 {
-// Does nothing (an empty override or callback).
-void FUN_14241bdf0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class NotifyLoadInitCandidateList
 {
+public:
+    virtual ~NotifyLoadInitCandidateList();
+    virtual void OpenEventCallback();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14241bdf0
+void NotifyLoadInitCandidateList::OpenEventCallback()
+{
+}
+}
+}
 }
 }   // namespace f4m_14241bdf0
 
@@ -293,76 +466,168 @@ void FUN_14241be00(uint64_t arg1)
 
 // @f4 0x14241be30
 namespace f4m_14241be30 {
-struct Object
+namespace Scaleform {
+namespace GFx {
+class Movie;
+class TextField;
+
+class ASIMEManager
 {
-	char pad00[0x20];
-	unsigned __int64 u20;
-	char pad28[0x58];
-	unsigned __int64 u80;
+public:
+    virtual ~ASIMEManager();
+
+    char pad08[0x18];
+    Movie* pMovie;   // 0x20
+    char pad28[0x58];
+    TextField* pTextField;   // 0x80
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager : public Scaleform::GFx::ASIMEManager
+{
+public:
+    void Reset();
 };
 
-
-void FUN_14241be30(Object* apThis)
+// src: PC_PDB_2019 0x14241be30
+void IMEManager::Reset()
 {
-	apThis->u80 = 0;
-	apThis->u20 = 0;
+    pTextField = NULL;
+    pMovie = NULL;
+}
+}
+}
 }
 }   // namespace f4m_14241be30
 
 // @f4 0x14241be40
 namespace f4m_14241be40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+namespace Scaleform {
+namespace GFx {
+class Movie;
+
+class ASIMEManager
+{
+public:
+    virtual ~ASIMEManager();
+    virtual void SetActiveMovie(Movie* pmovie);   // slot 20 in the game
+
+    char pad08[0x18];
+    Movie* pMovie;   // 0x20
 };
 
-void FUN_14241be40(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14241be40
+void ASIMEManager::SetActiveMovie(Movie* pmovie)
+{
+    pMovie = pmovie;
+}
+}
 }
 }   // namespace f4m_14241be40
 
 // @f4 0x14241be50
 namespace f4m_14241be50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+namespace Scaleform {
+namespace GFx {
+class Movie;
+
+class ASIMEManager
+{
+public:
+    virtual ~ASIMEManager();
+
+    char pad08[0x18];
+    Movie* pMovie;   // 0x20
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager : public Scaleform::GFx::ASIMEManager
+{
+public:
+    virtual void SetActiveMovie(Scaleform::GFx::Movie* pmovie);   // slot 20 in the game
 };
 
-void FUN_14241be50(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14241be50
+void IMEManager::SetActiveMovie(Scaleform::GFx::Movie* pmovie)
+{
+    pMovie = pmovie;
+}
+}
+}
 }
 }   // namespace f4m_14241be50
 
 // @f4 0x14241be60
 namespace f4m_14241be60 {
-// Always false (a trivial override).
-bool FUN_14241be60()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IMEManager
+{
+public:
+    virtual ~IMEManager();
+    virtual bool SetCompositionString(const char* pCompString);   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x14241be60
+bool IMEManager::SetCompositionString(const char* pCompString)
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_14241be60
 
 // @f4 0x14241be70
 namespace f4m_14241be70 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    void* m_value;
+namespace Scaleform {
+namespace GFx {
+class IMEManagerBase;
+
+class ASIMEManager
+{
+public:
+    virtual ~ASIMEManager();
+    virtual void SetIMEManager(IMEManagerBase* pimeMgr);   // slot 21 in the game
+
+    char pad08[0x90];
+    IMEManagerBase* pimeManager;   // 0x98
 };
 
-void FUN_14241be70(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14241be70
+void ASIMEManager::SetIMEManager(IMEManagerBase* pimeMgr)
+{
+    pimeManager = pimeMgr;
+}
+}
+}
 }   // namespace f4m_14241be70
 
 // @f4 0x14241be80
 namespace f4m_14241be80 {
-// Does nothing (an empty override or callback).
-void FUN_14241be80()
+namespace Scaleform {
+namespace GFx {
+class ASIMEManager
 {
+public:
+    virtual ~ASIMEManager();
+    virtual void SetIMEMoviePath(const char* pcandidateSwfPath);   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x14241be80
+void ASIMEManager::SetIMEMoviePath(const char* pcandidateSwfPath)
+{
+}
+}
 }
 }   // namespace f4m_14241be80
 

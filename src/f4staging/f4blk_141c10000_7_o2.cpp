@@ -633,21 +633,27 @@ void Holder_141c17ca0::FUN_141c17ca0(float a, float b, float c)
 
 // @f4 0x141c17d30
 namespace f4m_141c17d30 {
-class Node
+class NiControllerSequence
 {
 public:
-    uint8_t unknown000[0x80];
-    Node* parent;
+    virtual ~NiControllerSequence();
+protected:
+    bool VerifyDependencies(NiControllerSequence* pkSequence);
+
+public:
+    char pad08[0x78];
+    NiControllerSequence* m_pkPartnerSequence;   // 0x80
 };
 
-bool FUN_141c17d30(Node* object, Node* node)
+// src: PC_PDB_2019 0x141c17d30
+bool NiControllerSequence::VerifyDependencies(NiControllerSequence* pkSequence)
 {
-    Node* current = node->parent;
+    NiControllerSequence* current = pkSequence->m_pkPartnerSequence;
     while (current != NULL)
     {
-        if (current == object)
+        if (current == this)
             return false;
-        current = current->parent;
+        current = current->m_pkPartnerSequence;
     }
     return true;
 }

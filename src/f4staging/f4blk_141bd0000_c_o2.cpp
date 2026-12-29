@@ -164,9 +164,19 @@ void RemoveRegisteredReference(void *const *reference) {
 
 // @f4 0x141bdc330
 namespace f4m_141bdc330 {
-// Does nothing (an empty override or callback).
-void FUN_141bdc330()
+class NiAVObject;
+
+class NiCollisionData
 {
+public:
+    enum CollisionMode : int;
+};
+
+namespace NiCollisionTraversals {
+// src: PC_PDB_2019 0x141bdc330
+void CreateCollisionData(NiAVObject*, NiCollisionData::CollisionMode)
+{
+}
 }
 }   // namespace f4m_141bdc330
 

@@ -60,12 +60,22 @@ void FUN_1401581b0(void *task)
 
 // @f4 0x1401581c0
 namespace f4m_1401581c0 {
-struct Obj {
-    char m_pad_0x0[0xfa8];
-    void* m_value;
+class TESFile;
+
+class TESDataHandler
+{
+public:
+    TESFile* GetActiveFile();
+
+    char pad00[0xfa8];
+    TESFile* pActiveFile;   // 0xFA8
 };
 
-void* FUN_1401581c0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1401581c0
+TESFile* TESDataHandler::GetActiveFile()
+{
+    return pActiveFile;
+}
 }   // namespace f4m_1401581c0
 
 // @f4 0x1401581d0

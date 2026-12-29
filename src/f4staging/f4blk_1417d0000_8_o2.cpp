@@ -49,7 +49,15 @@ void FUN_1417d8030(const View_1417d8030* view, int index, void* value)
 
 // @f4 0x1417d8050
 namespace f4m_1417d8050 {
-void FUN_1417d8050()
+class hkDataArrayImpl
+{
+public:
+    virtual ~hkDataArrayImpl();
+    virtual void setString(int index, const char* val);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x1417d8050
+void hkDataArrayImpl::setString(int index, const char* val)
 {
 }
 }   // namespace f4m_1417d8050
@@ -141,16 +149,20 @@ void Obj_1417d81b0::FUN_1417d81b0()
 
 // @f4 0x1417d81c0
 namespace f4m_1417d81c0 {
-struct Object_1417d81c0
+class hkDataClassDict
 {
-    uint8_t unk00[0x20];
-    uint32_t value; // 0x20
+public:
+    virtual ~hkDataClassDict();
+    void setVersion(int v);
+
+    char pad08[0x18];
+    int m_version;   // 0x20
 };
 
-// Sets the 32-bit field at offset 0x20.
-void FUN_1417d81c0(Object_1417d81c0* object, uint32_t value)
+// src: PC_PDB_2019 0x1417d81c0
+void hkDataClassDict::setVersion(int v)
 {
-    object->value = value;
+    m_version = v;
 }
 }   // namespace f4m_1417d81c0
 

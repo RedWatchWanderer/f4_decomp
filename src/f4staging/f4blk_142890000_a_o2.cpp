@@ -263,8 +263,14 @@ void FUN_14289a7b0(Object* apThis, float afArg1)
 
 // @f4 0x14289a7e0
 namespace f4m_14289a7e0 {
-// Always false (a trivial override).
-bool FUN_14289a7e0()
+class BSFogProperty
+{
+public:
+    bool GetFog() const;
+};
+
+// src: PC_PDB_2019 0x14289a7e0
+bool BSFogProperty::GetFog() const
 {
     return false;
 }
@@ -380,38 +386,44 @@ void Mgr::FUN_14289a8b0() {
 
 // @f4 0x14289a9b0
 namespace f4m_14289a9b0 {
-struct Object;
-
-struct Member18_Object
+class BSDirectoryMonitor
 {
-	char data[0x8];
+public:
+    void StopMonitoring();
+
+    char pad00[0x8];
 };
 
-struct Member20_Object
+class BSResourceReloadManager
 {
-	char data[0x8];
+public:
+    void Shutdown();
+
+    char pad00[0x18];
+    BSDirectoryMonitor TextureDirectoryMonitor;   // 0x18
+    BSDirectoryMonitor MaterialDirectoryMonitor;   // 0x20
 };
 
-struct Object
+// src: PC_PDB_2019 0x14289a9b0
+void BSResourceReloadManager::Shutdown()
 {
-	char pad00[0x18];
-	Member18_Object k18;
-	Member20_Object k20;
-};
-
-void FUN_1428e0330(void*);
-
-void FUN_14289a9b0(Object* apThis)
-{
-	FUN_1428e0330(&apThis->k18);
-	FUN_1428e0330(&apThis->k20);
+    TextureDirectoryMonitor.StopMonitoring();
+    MaterialDirectoryMonitor.StopMonitoring();
 }
 }   // namespace f4m_14289a9b0
 
 // @f4 0x14289a9e0
 namespace f4m_14289a9e0 {
-// Does nothing (an empty override or callback).
-void FUN_14289a9e0()
+class NiAVObject;
+
+class BSResourceReloadManager
+{
+public:
+    void Update(NiAVObject* apWorldRoot);
+};
+
+// src: PC_PDB_2019 0x14289a9e0
+void BSResourceReloadManager::Update(NiAVObject* apWorldRoot)
 {
 }
 }   // namespace f4m_14289a9e0

@@ -472,8 +472,18 @@ bool FUN_140517a40(void* unused, Record** recordSlot) {
 
 // @f4 0x140517a90
 namespace f4m_140517a90 {
-// Always true (a trivial override).
-bool FUN_140517a90()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleHeapTrackingFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517a90
+bool Script::ToggleHeapTrackingFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -481,8 +491,18 @@ bool FUN_140517a90()
 
 // @f4 0x140517aa0
 namespace f4m_140517aa0 {
-// Always true (a trivial override).
-bool FUN_140517aa0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool TogglePoolTrackingFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517aa0
+bool Script::TogglePoolTrackingFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -532,8 +552,18 @@ bool Script::RumbleManager(const SCRIPT_PARAMETER* apParameters, const char* apC
 
 // @f4 0x140517b70
 namespace f4m_140517b70 {
-// Always true (a trivial override).
-bool FUN_140517b70()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool InstallMemoryTracker(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517b70
+bool Script::InstallMemoryTracker(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -541,8 +571,18 @@ bool FUN_140517b70()
 
 // @f4 0x140517b80
 namespace f4m_140517b80 {
-// Always true (a trivial override).
-bool FUN_140517b80()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool UninstallMemoryTracker(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517b80
+bool Script::UninstallMemoryTracker(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -550,8 +590,18 @@ bool FUN_140517b80()
 
 // @f4 0x140517b90
 namespace f4m_140517b90 {
-// Always true (a trivial override).
-bool FUN_140517b90()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool CheckMemory(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517b90
+bool Script::CheckMemory(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -559,8 +609,18 @@ bool FUN_140517b90()
 
 // @f4 0x140517ba0
 namespace f4m_140517ba0 {
-// Always true (a trivial override).
-bool FUN_140517ba0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool SetStackDepth(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517ba0
+bool Script::SetStackDepth(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -653,8 +713,18 @@ bool FUN_140517c70(const SCRIPT_PARAMETER* parameters, const char* compiledParam
 
 // @f4 0x140517cc0
 namespace f4m_140517cc0 {
-// Always true (a trivial override).
-bool FUN_140517cc0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleFullHelp(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517cc0
+bool Script::ToggleFullHelp(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -768,8 +838,18 @@ bool FUN_140517dc0(const SCRIPT_PARAMETER* parameters, const char* compiledParam
 
 // @f4 0x140517e20
 namespace f4m_140517e20 {
-// Always true (a trivial override).
-bool FUN_140517e20()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleCollisionGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517e20
+bool Script::ToggleCollisionGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -810,8 +890,18 @@ bool ToggleActorMode(void* context, void* arguments, TESObjectREFR* ref)
 
 // @f4 0x140517ec0
 namespace f4m_140517ec0 {
-// Always true (a trivial override).
-bool FUN_140517ec0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleMaterialGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517ec0
+bool Script::ToggleMaterialGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -819,8 +909,18 @@ bool FUN_140517ec0()
 
 // @f4 0x140517ed0
 namespace f4m_140517ed0 {
-// Always true (a trivial override).
-bool FUN_140517ed0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleStairsGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517ed0
+bool Script::ToggleStairsGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -828,8 +928,18 @@ bool FUN_140517ed0()
 
 // @f4 0x140517ee0
 namespace f4m_140517ee0 {
-// Always true (a trivial override).
-bool FUN_140517ee0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleHiResHeightfieldGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140517ee0
+bool Script::ToggleHiResHeightfieldGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

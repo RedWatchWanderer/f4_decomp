@@ -1345,10 +1345,18 @@ int FUN_140359c20(OuterRecord* self)
 
 // @f4 0x140359c40
 namespace f4m_140359c40 {
-extern int32_t DAT_145aa4258;
+class Main;
 
-// Reasoned: whether the global counter is nonzero.
-bool FUN_140359c40()
+extern int DAT_145aa4258;   // Main::iSceneIsComplex
+
+class Main
+{
+public:
+    static bool GetSceneIsComplex();
+};
+
+// src: PC_PDB_2019 0x140359c40
+bool Main::GetSceneIsComplex()
 {
     return DAT_145aa4258 != 0;
 }

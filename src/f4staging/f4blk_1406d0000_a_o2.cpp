@@ -248,18 +248,20 @@ void Object_1406da2d0::FUN_1406da2d0(uint32_t a_index)
 
 // @f4 0x1406da2f0
 namespace f4m_1406da2f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint16_t unk1C;
-    uint8_t unk1E;
-    uint8_t unk1F;
+class BGSVisitProceduresInitActorLocation
+{
+public:
+    virtual ~BGSVisitProceduresInitActorLocation();
+    const bool QLookingForSafePos() const;
+
+    char pad08[0x17];
+    bool bLookingForSafePos;   // 0x1F
 };
 
-unsigned int FUN_1406da2f0(UnkObject* self) {
-    return self->unk1F;
+// src: PC_PDB_2019 0x1406da2f0
+const bool BGSVisitProceduresInitActorLocation::QLookingForSafePos() const
+{
+    return bLookingForSafePos;
 }
 }   // namespace f4m_1406da2f0
 
@@ -356,37 +358,61 @@ void FUN_1406da350(RefCounted* apObject)
 
 // @f4 0x1406da370
 namespace f4m_1406da370 {
-struct Obj {
-    char m_pad[0x160];
-    int m_value;
+enum DEFAULT_OBJECT : int;
+
+class PathingRequestFlyAction
+{
+public:
+    virtual ~PathingRequestFlyAction();
+    void SetActionType(DEFAULT_OBJECT aeActionType);
+
+    char pad08[0x158];
+    DEFAULT_OBJECT eActionType;   // 0x160
 };
 
-void FUN_1406da370(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1406da370
+void PathingRequestFlyAction::SetActionType(DEFAULT_OBJECT aeActionType)
+{
+    eActionType = aeActionType;
+}
 }   // namespace f4m_1406da370
 
 // @f4 0x1406da380
 namespace f4m_1406da380 {
-struct Object_1406da380
+class BGSVisitProceduresInitActorLocation
 {
-    uint8_t unk00[0x20];
-    uint8_t value; // 0x20
+public:
+    virtual ~BGSVisitProceduresInitActorLocation();
+    void SetAllowMovingToSafePos(bool abAllowMovingToSafePos);
+
+    char pad08[0x18];
+    bool bAllowMovingToSafePos;   // 0x20
 };
 
-// Sets the 8-bit field at offset 0x20.
-void FUN_1406da380(Object_1406da380* object, uint8_t value)
+// src: PC_PDB_2019 0x1406da380
+void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool abAllowMovingToSafePos)
 {
-    object->value = value;
+    bAllowMovingToSafePos = abAllowMovingToSafePos;
 }
 }   // namespace f4m_1406da380
 
 // @f4 0x1406da390
 namespace f4m_1406da390 {
-struct Obj {
-    char m_pad[0x190];
-    unsigned char m_value;
+class PathingRequestFlyAction
+{
+public:
+    virtual ~PathingRequestFlyAction();
+    void SetDisableCollisionChecks(bool abDisableCollisionChecks);
+
+    char pad08[0x188];
+    bool bDisableCollisionChecks;   // 0x190
 };
 
-void FUN_1406da390(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1406da390
+void PathingRequestFlyAction::SetDisableCollisionChecks(bool abDisableCollisionChecks)
+{
+    bDisableCollisionChecks = abDisableCollisionChecks;
+}
 }   // namespace f4m_1406da390
 
 // @f4 0x1406da3a0

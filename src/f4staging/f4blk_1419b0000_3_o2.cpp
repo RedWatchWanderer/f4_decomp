@@ -923,9 +923,18 @@ void* Mapping_1419b3b40::FUN_1419b3b40(uint32_t flags)
 
 // @f4 0x1419b3bc0
 namespace f4m_1419b3bc0 {
-extern unsigned char DAT_145b08f30[];
+class hkClass;
 
-void* FUN_1419b3bc0()
+extern const hkClass DAT_145b08f30;   // hkaSkeletonClass
+
+class hkaSkeleton
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419b3bc0
+const hkClass& hkaSkeleton::staticClass()
 {
     return DAT_145b08f30;
 }
@@ -933,9 +942,22 @@ void* FUN_1419b3bc0()
 
 // @f4 0x1419b3bd0
 namespace f4m_1419b3bd0 {
-extern unsigned char DAT_145b08e90[];
+class hkClass;
 
-void* FUN_1419b3bd0()
+extern const hkClass DAT_145b08e90;   // hkaSkeletonLocalFrameOnBoneClass
+
+class hkaSkeleton
+{
+public:
+    struct LocalFrameOnBone
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x1419b3bd0
+const hkClass& hkaSkeleton::LocalFrameOnBone::staticClass()
 {
     return DAT_145b08e90;
 }
@@ -943,9 +965,22 @@ void* FUN_1419b3bd0()
 
 // @f4 0x1419b3be0
 namespace f4m_1419b3be0 {
-extern unsigned char DAT_145b08ee0[];
+class hkClass;
 
-void* FUN_1419b3be0()
+extern const hkClass DAT_145b08ee0;   // hkaSkeletonPartitionClass
+
+class hkaSkeleton
+{
+public:
+    struct Partition
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x1419b3be0
+const hkClass& hkaSkeleton::Partition::staticClass()
 {
     return DAT_145b08ee0;
 }

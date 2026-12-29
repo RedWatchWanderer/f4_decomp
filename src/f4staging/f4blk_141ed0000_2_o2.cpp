@@ -1006,21 +1006,22 @@ void hkbEvaluateHandleModifier::activate(const hkbContext &context) {
 
 // @f4 0x141ed2da0
 namespace f4m_141ed2da0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
 class hkbContext;
 
 class hkbEvaluateHandleModifier
 {
 public:
-    uint8_t unknown008[0xd8];
-    float unknown0e0;
-    virtual void update(const hkbContext& context, float seconds);
+    virtual ~hkbEvaluateHandleModifier();
+    virtual void update(const hkbContext& context, float timestep);   // slot 8 in the game
+
+    char pad08[0xd8];
+    float m_timeSinceLastModify;   // 0xE0
 };
 
-void FUN_141ed2da0(hkbEvaluateHandleModifier* object, const hkbContext& context, float seconds)
+// src: PC_PDB_2019 0x141ed2da0
+void hkbEvaluateHandleModifier::update(const hkbContext& context, float timestep)
 {
-    object->unknown0e0 += seconds;
+    m_timeSinceLastModify += timestep;
 }
 }   // namespace f4m_141ed2da0
 

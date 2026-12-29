@@ -579,8 +579,24 @@ void FUN_1407cbca0(void* apArg1)
 
 // @f4 0x1407cbd20
 namespace f4m_1407cbd20 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_1407cbd20() { return 1; }
+class BGSTerrainVisibilityData;
+
+namespace BSResource {
+struct ID;
+}
+
+namespace BGSTerrainVisibilityDataDB {
+struct DBTraits
+{
+    static bool IsReleasable(const BSResource::ID&, BGSTerrainVisibilityData* const&);
+};
+
+// src: PC_PDB_2019 0x1407cbd20
+bool DBTraits::IsReleasable(const BSResource::ID&, BGSTerrainVisibilityData* const&)
+{
+    return true;
+}
+}
 }   // namespace f4m_1407cbd20
 
 // @f4 0x1407cbdd0

@@ -35,16 +35,21 @@ int32_t FUN_141b47030(void* self, int64_t iDistance)
 
 // @f4 0x141b47070
 namespace f4m_141b47070 {
-struct Object
+class BSSystemFile
 {
-	unsigned int u0;
-};
-void FUN_141b47d80(Object* apThis);
+private:
+    void InvalidateFile();
+    void Invalidate();
 
-void FUN_141b47070(Object* apThis)
+public:
+    unsigned int uiFlags;   // 0x0
+};
+
+// src: PC_PDB_2019 0x141b47070
+void BSSystemFile::Invalidate()
 {
-	apThis->u0 = 1;
-	FUN_141b47d80(apThis);
+    uiFlags = 1;
+    InvalidateFile();
 }
 }   // namespace f4m_141b47070
 

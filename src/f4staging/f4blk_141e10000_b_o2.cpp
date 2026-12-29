@@ -8,11 +8,20 @@
 
 // @f4 0x141e1b0d0
 namespace f4m_141e1b0d0 {
-void FUN_141e1b0e0(void*, void*, unsigned char);
+struct hknpCollisionResult;
 
-void FUN_141e1b0d0(void* apArg1, void* apArg2)
+class bhkCharacterPointCollector
 {
-    FUN_141e1b0e0(apArg1, apArg2, 1);
+public:
+    virtual ~bhkCharacterPointCollector();
+    void addHit(const hknpCollisionResult& arEvent, bool abFilterEdgeHitsOnAdd);
+    virtual void addHit(const hknpCollisionResult& arEvent);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x141e1b0d0
+void bhkCharacterPointCollector::addHit(const hknpCollisionResult& arEvent)
+{
+    addHit(arEvent, true);
 }
 }   // namespace f4m_141e1b0d0
 

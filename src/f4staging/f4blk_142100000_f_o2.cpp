@@ -656,9 +656,17 @@ void FUN_14210f6c0_Object::FUN_14210f6c0(bool value)
 
 // @f4 0x14210f6e0
 namespace f4m_14210f6e0 {
-class BarterMenu;
+class ButtonEvent;
 
-bool FUN_14210f6e0(const BarterMenu*)
+class IMenu
+{
+public:
+    virtual ~IMenu();
+    virtual bool CanHandleWhenDisabled(const ButtonEvent*);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x14210f6e0
+bool IMenu::CanHandleWhenDisabled(const ButtonEvent*)
 {
     return false;
 }
@@ -930,9 +938,16 @@ void *ObjectStub::FUN_14210fb80(unsigned int flag)
 
 // @f4 0x14210fbc0
 namespace f4m_14210fbc0 {
-class IMenu;
+class IMenu
+{
+public:
+    virtual ~IMenu();
+private:
+    virtual bool CacheShaderFXQuadsForRenderer_Impl();   // slot 16 in the game
+};
 
-bool FUN_14210fbc0(const IMenu*)
+// src: PC_PDB_2019 0x14210fbc0
+bool IMenu::CacheShaderFXQuadsForRenderer_Impl()
 {
     return false;
 }
@@ -940,10 +955,15 @@ bool FUN_14210fbc0(const IMenu*)
 
 // @f4 0x14210fbd0
 namespace f4m_14210fbd0 {
-class IMenu;
+class IMenu
+{
+public:
+    virtual ~IMenu();
+    virtual void OnMenuDisplayStateChanged();   // slot 10 in the game
+};
 
-// src: RTTI (slot 10 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fbd0(IMenu* object)
+// src: PC_PDB_2019 0x14210fbd0
+void IMenu::OnMenuDisplayStateChanged()
 {
 }
 }   // namespace f4m_14210fbd0
@@ -970,30 +990,50 @@ unsigned char FUN_14210fbf0(void* self, void* a2)
 
 // @f4 0x14210fc00
 namespace f4m_14210fc00 {
-class IMenu;
+class IMenu
+{
+public:
+    virtual ~IMenu();
+    virtual void SetIsTopButtonBar(bool abIsTopButtonBar);   // slot 8 in the game
+};
 
-// src: RTTI (slot 8 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fc00(IMenu* object)
+// src: PC_PDB_2019 0x14210fc00
+void IMenu::SetIsTopButtonBar(bool abIsTopButtonBar)
 {
 }
 }   // namespace f4m_14210fc00
 
 // @f4 0x14210fc10
 namespace f4m_14210fc10 {
-class IMenu;
+template <class T>
+class NiRect;
 
-// src: RTTI (slot 18 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fc10(IMenu* object)
+class IMenu
+{
+public:
+    virtual ~IMenu();
+    virtual void SetViewportRect(NiRect<float> const& arViewportRect);   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x14210fc10
+void IMenu::SetViewportRect(NiRect<float> const& arViewportRect)
 {
 }
 }   // namespace f4m_14210fc10
 
 // @f4 0x14210fc20
 namespace f4m_14210fc20 {
-class IMenu;
+class BSFixedString;
 
-// src: RTTI (slot 17 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fc20(IMenu* object)
+class IMenu
+{
+public:
+    virtual ~IMenu();
+    virtual void TransferCachedShaderFXQuadsForRenderer(const BSFixedString& arRendererName);   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x14210fc20
+void IMenu::TransferCachedShaderFXQuadsForRenderer(const BSFixedString& arRendererName)
 {
 }
 }   // namespace f4m_14210fc20

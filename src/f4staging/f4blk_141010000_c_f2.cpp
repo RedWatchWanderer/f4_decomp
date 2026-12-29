@@ -87,22 +87,26 @@ void* NavSearchNode::FUN_14101c0f0(const NavSrc* src, float arg3) {
 
 // @f4 0x14101c7f0
 namespace f4m_14101c7f0 {
-struct Data
+class CombatRange
 {
-    float unknown000;
-    float unknown004;
+public:
+    float CalculateDistanceFromRangeSquared(float afDistanceSquared) const;
+
+    float fMinRange;   // 0x0
+    float fMaxRange;   // 0x4
 };
 
-float FUN_14101c7f0(Data* object, float value)
+// src: PC_PDB_2019 0x14101c7f0
+float CombatRange::CalculateDistanceFromRangeSquared(float afDistanceSquared) const
 {
-    float first = object->unknown000;
+    float first = fMinRange;
     float firstSquared = first * first;
-    if (value < firstSquared)
-        return first - sqrtf(value);
-    float second = object->unknown004;
+    if (afDistanceSquared < firstSquared)
+        return first - sqrtf(afDistanceSquared);
+    float second = fMaxRange;
     float secondSquared = second * second;
-    if (value > secondSquared)
-        return sqrtf(value) - second;
+    if (afDistanceSquared > secondSquared)
+        return sqrtf(afDistanceSquared) - second;
     return 0.0f;
 }
 }   // namespace f4m_14101c7f0

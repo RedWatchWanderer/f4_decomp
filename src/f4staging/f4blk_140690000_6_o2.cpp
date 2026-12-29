@@ -5,14 +5,20 @@
 
 // @f4 0x140696110
 namespace f4m_140696110 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140696110 {
-    uint8_t unknown0[1];
-    bool value;
+class BSTreeManager
+{
+public:
+    void SetTreesEnabled(bool abEnableTrees);
+
+    char pad00[0x1];
+    bool bTreesEnabled;   // 0x1
 };
 
-// Stores the incoming value into the object's field.
-void FUN_140696110(Owner_140696110* p, bool value) { p->value = value; }
+// src: PC_PDB_2019 0x140696110
+void BSTreeManager::SetTreesEnabled(bool abEnableTrees)
+{
+    bTreesEnabled = abEnableTrees;
+}
 }   // namespace f4m_140696110
 
 // @f4 0x140696120

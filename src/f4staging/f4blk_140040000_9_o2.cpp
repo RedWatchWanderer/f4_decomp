@@ -550,16 +550,35 @@ void ConstructBaseFormComponent_140049940(BaseFormComponent* object)
 
 // @f4 0x140049960
 namespace f4m_140049960 {
-void FUN_140049960(void* rcx)
+class BGSSoundDescriptorForm;
+
+class BGSCraftingUseSound
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSCraftingUseSound();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+
+    BGSSoundDescriptorForm* pCraftingUseSound;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140049960
+void BGSCraftingUseSound::InitializeDataComponent()
+{
+    pCraftingUseSound = NULL;
 }
 }   // namespace f4m_140049960
 
 // @f4 0x140049970
 namespace f4m_140049970 {
-// Does nothing (an empty override or callback).
-void FUN_140049970()
+class BGSCraftingUseSound
+{
+public:
+    virtual ~BGSCraftingUseSound();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140049970
+void BGSCraftingUseSound::ClearDataComponent()
 {
 }
 }   // namespace f4m_140049970
@@ -736,17 +755,41 @@ void FUN_140049b30(BaseFormComponent* self)
 
 // @f4 0x140049b50
 namespace f4m_140049b50 {
-void FUN_140049b50(void* rcx)
+class BGSMessage;
+
+class BGSFeaturedItemMessage
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSFeaturedItemMessage();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+
+    BGSMessage* pFeaturedItemMessage;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140049b50
+void BGSFeaturedItemMessage::InitializeDataComponent()
+{
+    pFeaturedItemMessage = NULL;
 }
 }   // namespace f4m_140049b50
 
 // @f4 0x140049b60
 namespace f4m_140049b60 {
-void FUN_140049b60(void* rcx)
+class BGSMessage;
+
+class BGSFeaturedItemMessage
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSFeaturedItemMessage();
+    virtual void ClearDataComponent();   // slot 3 in the game
+
+    BGSMessage* pFeaturedItemMessage;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140049b60
+void BGSFeaturedItemMessage::ClearDataComponent()
+{
+    pFeaturedItemMessage = NULL;
 }
 }   // namespace f4m_140049b60
 
@@ -911,16 +954,35 @@ BGSForcedLocRefType* FUN_140049d80(BGSForcedLocRefType* self)
 
 // @f4 0x140049da0
 namespace f4m_140049da0 {
-void FUN_140049da0(void* rcx)
+class BGSLocationRefType;
+
+class BGSForcedLocRefType
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSForcedLocRefType();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+
+    BGSLocationRefType* pForcedType;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140049da0
+void BGSForcedLocRefType::InitializeDataComponent()
+{
+    pForcedType = NULL;
 }
 }   // namespace f4m_140049da0
 
 // @f4 0x140049db0
 namespace f4m_140049db0 {
-// Does nothing (an empty override or callback).
-void FUN_140049db0()
+class BGSForcedLocRefType
+{
+public:
+    virtual ~BGSForcedLocRefType();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140049db0
+void BGSForcedLocRefType::ClearDataComponent()
 {
 }
 }   // namespace f4m_140049db0
@@ -1039,17 +1101,32 @@ BaseFormComponent* FUN_140049f50(BaseFormComponent* component, uint32_t flags)
 
 // @f4 0x140049fa0
 namespace f4m_140049fa0 {
-// Does nothing (an empty override or callback).
-void FUN_140049fa0()
+class BaseFormComponent;
+
+class BGSForcedLocRefType
+{
+public:
+    virtual ~BGSForcedLocRefType();
+    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140049fa0
+void BGSForcedLocRefType::CopyComponent(BaseFormComponent*)
 {
 }
 }   // namespace f4m_140049fa0
 
 // @f4 0x140049fb0
 namespace f4m_140049fb0 {
-class BGSForcedLocRefType;
+class BGSForcedLocRefType
+{
+public:
+    virtual ~BGSForcedLocRefType();
+    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
+};
 
-unsigned int FUN_140049fb0(const BGSForcedLocRefType*)
+// src: PC_PDB_2019 0x140049fb0
+unsigned int BGSForcedLocRefType::GetFormComponentType() const
 {
     return 0x524c4643u;
 }

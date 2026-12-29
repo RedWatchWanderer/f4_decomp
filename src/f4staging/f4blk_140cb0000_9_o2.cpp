@@ -905,30 +905,27 @@ uint8_t* LargeObject::FUN_140cb9e20()
 
 // @f4 0x140cb9e30
 namespace f4m_140cb9e30 {
-struct GetterTarget_140cb9e30
+class BGSHeadPart
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
+public:
+    enum HeadPartType : int;
 };
 
-// Reads the 32-bit value at offset 0x3c.
-int FUN_140cb9e30(const GetterTarget_140cb9e30* object)
+namespace BGSCharacterMorph {
+class FacialBoneRegion
 {
-    return object->unk3c;
+public:
+    BGSHeadPart::HeadPartType QAssociatedHeadPartType() const;
+
+    char pad00[0x3c];
+    BGSHeadPart::HeadPartType eAssociatedHeadPartType;   // 0x3C
+};
+
+// src: PC_PDB_2019 0x140cb9e30
+BGSHeadPart::HeadPartType FacialBoneRegion::QAssociatedHeadPartType() const
+{
+    return eAssociatedHeadPartType;
+}
 }
 }   // namespace f4m_140cb9e30
 
@@ -980,19 +977,25 @@ void* FUN_140cb9e50(UnkObject* self) {
 
 // @f4 0x140cb9e60
 namespace f4m_140cb9e60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+namespace BGSCharacterTint {
+enum EntrySlot : int;
+}
+
+namespace BGSCharacterMorph {
+class FacialBoneRegion
+{
+public:
+    const BGSCharacterTint::EntrySlot& QAssociatedTintSlot() const;
+
+    char pad00[0x38];
+    BGSCharacterTint::EntrySlot AssociatedTintSlot;   // 0x38
 };
 
-void* FUN_140cb9e60(UnkObject* self) {
-    return &self->unk38;
+// src: PC_PDB_2019 0x140cb9e60
+const BGSCharacterTint::EntrySlot& FacialBoneRegion::QAssociatedTintSlot() const
+{
+    return AssociatedTintSlot;
+}
 }
 }   // namespace f4m_140cb9e60
 
@@ -1058,17 +1061,23 @@ Obj* FUN_140cb9eb0(Obj* self) { return (Obj*)((char*)self + 0x168); }
 
 // @f4 0x140cb9ec0
 namespace f4m_140cb9ec0 {
-// The object this getter reads.
-struct UnkObject_140cb9ec0 {
-    int32_t unk00;  // +0x00
-    int32_t unk04;  // +0x04
-    int32_t unk08;  // +0x08
-    int32_t unk0c;  // +0x0c
+namespace BGSCharacterTint {
+namespace Template {
+class Group
+{
+public:
+    unsigned int QChargenIndex() const;
+
+    char pad00[0xc];
+    unsigned int ChargenIndex;   // 0xC
 };
 
-int32_t FUN_140cb9ec0(UnkObject_140cb9ec0 *object)
+// src: PC_PDB_2019 0x140cb9ec0
+unsigned int Group::QChargenIndex() const
 {
-    return object->unk0c;
+    return ChargenIndex;
+}
+}
 }
 }   // namespace f4m_140cb9ec0
 
@@ -1135,20 +1144,24 @@ void* FUN_140cb9ee0(UnkObject* self) {
 
 // @f4 0x140cb9ef0
 namespace f4m_140cb9ef0 {
-// Stand-in for the block this accessor reads a counter from.
-struct CounterBlock
+namespace BGSCharacterTint {
+namespace Template {
+class Palette
 {
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    void *unk18;
-    void *unk20;
-    int unk28;
+public:
+    virtual ~Palette();
+    unsigned int QDefaultIndex() const;
+
+    char pad08[0x20];
+    unsigned int uiDefaultIndex;   // 0x28
 };
 
-int FUN_140cb9ef0(CounterBlock *self)
+// src: PC_PDB_2019 0x140cb9ef0
+unsigned int Palette::QDefaultIndex() const
 {
-    return self->unk28;
+    return uiDefaultIndex;
+}
+}
 }
 }   // namespace f4m_140cb9ef0
 

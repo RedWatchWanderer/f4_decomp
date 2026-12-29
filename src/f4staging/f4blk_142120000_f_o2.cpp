@@ -666,8 +666,16 @@ void FUN_14212f980() {
 
 // @f4 0x14212f990
 namespace f4m_14212f990 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14212f990() {
+namespace Scaleform {
+namespace GFx {
+class LoadProcess;
+struct TagInfo;
+
+// src: PC_PDB_2019 0x14212f990
+void GFx_NullLoader(LoadProcess* p, const TagInfo& tagInfo)
+{
+}
+}
 }
 }   // namespace f4m_14212f990
 

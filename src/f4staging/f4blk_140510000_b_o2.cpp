@@ -7,8 +7,18 @@
 
 // @f4 0x14051b000
 namespace f4m_14051b000 {
-// Always true (a trivial override).
-bool FUN_14051b000()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleWeaponCombinationBounds(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051b000
+bool Script::ToggleWeaponCombinationBounds(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -63,8 +73,18 @@ bool Cmd_SetThreadsNumMeshCombiner_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x14051b0b0
 namespace f4m_14051b0b0 {
-// Always true (a trivial override).
-bool FUN_14051b0b0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool CombineObject(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051b0b0
+bool Script::CombineObject(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -72,8 +92,18 @@ bool FUN_14051b0b0()
 
 // @f4 0x14051b0c0
 namespace f4m_14051b0c0 {
-// Always true (a trivial override).
-bool FUN_14051b0c0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleHandsCulled(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051b0c0
+bool Script::ToggleHandsCulled(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

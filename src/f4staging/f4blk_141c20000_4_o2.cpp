@@ -178,55 +178,121 @@ void* CreateGuardedProperty_141c24620(void* self, void* arg) {
 
 // @f4 0x141c24700
 namespace f4m_141c24700 {
-void FUN_141c29a90();
+class NiStream;
 
-void FUN_141c24700(void)
+class NiBlendInterpolator
 {
-    FUN_141c29a90();
-    return;
+public:
+    virtual ~NiBlendInterpolator();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiBlendTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141c24700
+void NiBlendTransformInterpolator::LoadBinary(NiStream& kStream)
+{
+    NiBlendInterpolator::LoadBinary(kStream);
 }
 }   // namespace f4m_141c24700
 
 // @f4 0x141c24710
 namespace f4m_141c24710 {
-void FUN_141c29d10();
+class NiStream;
 
-void FUN_141c24710(void)
+class NiBlendInterpolator
 {
-    FUN_141c29d10();
-    return;
+public:
+    virtual ~NiBlendInterpolator();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiBlendTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c24710
+void NiBlendTransformInterpolator::LinkObject(NiStream& kStream)
+{
+    NiBlendInterpolator::LinkObject(kStream);
 }
 }   // namespace f4m_141c24710
 
 // @f4 0x141c24720
 namespace f4m_141c24720 {
-void FUN_141c29d20();
+class NiStream;
 
-void FUN_141c24720(void)
+class NiBlendInterpolator
 {
-    FUN_141c29d20();
-    return;
+public:
+    virtual ~NiBlendInterpolator();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiBlendTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c24720
+bool NiBlendTransformInterpolator::RegisterStreamables(NiStream& kStream)
+{
+    return NiBlendInterpolator::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c24720
 
 // @f4 0x141c24730
 namespace f4m_141c24730 {
-void FUN_141c29da0();
+class NiStream;
 
-void FUN_141c24730(void)
+class NiBlendInterpolator
 {
-    FUN_141c29da0();
-    return;
+public:
+    virtual ~NiBlendInterpolator();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class NiBlendTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141c24730
+void NiBlendTransformInterpolator::SaveBinary(NiStream& kStream)
+{
+    NiBlendInterpolator::SaveBinary(kStream);
 }
 }   // namespace f4m_141c24730
 
 // @f4 0x141c24740
 namespace f4m_141c24740 {
-unsigned char FUN_141c29f70();
+class NiObject;
 
-bool FUN_141c24740()
+class NiBlendInterpolator
 {
-    unsigned char result = FUN_141c29f70();
+public:
+    virtual ~NiBlendInterpolator();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class NiBlendTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c24740
+bool NiBlendTransformInterpolator::IsEqual(NiObject* pkObject)
+{
+    unsigned char result = NiBlendInterpolator::IsEqual(pkObject);
     return result != 0;
 }
 }   // namespace f4m_141c24740
@@ -342,9 +408,15 @@ bool Update(NiBlendTransformInterpolatorUpdateView* interpolator, float time, Ni
 
 // @f4 0x141c248c0
 namespace f4m_141c248c0 {
-class NiBlendTransformInterpolator;
+class NiBlendTransformInterpolator
+{
+public:
+    virtual ~NiBlendTransformInterpolator();
+    virtual bool IsTransformValueSupported() const;   // slot 51 in the game
+};
 
-bool FUN_141c248c0(const NiBlendTransformInterpolator*)
+// src: PC_PDB_2019 0x141c248c0
+bool NiBlendTransformInterpolator::IsTransformValueSupported() const
 {
     return true;
 }
@@ -352,12 +424,24 @@ bool FUN_141c248c0(const NiBlendTransformInterpolator*)
 
 // @f4 0x141c248d0
 namespace f4m_141c248d0 {
-void FUN_141c298c0();
+class NiCloningProcess;
 
-void FUN_141c248d0(void)
+class NiBlendInterpolator
 {
-    FUN_141c298c0();
-    return;
+public:
+    void CopyMembers(NiBlendInterpolator* pkDest, NiCloningProcess& kCloning);
+};
+
+class NiBlendTransformInterpolator : public NiBlendInterpolator
+{
+public:
+    void CreateCloneInPlace(NiBlendTransformInterpolator* pkClone, NiCloningProcess& kCloning);
+};
+
+// src: PC_PDB_2019 0x141c248d0
+void NiBlendTransformInterpolator::CreateCloneInPlace(NiBlendTransformInterpolator* pkClone, NiCloningProcess& kCloning)
+{
+    CopyMembers(pkClone, kCloning);
 }
 }   // namespace f4m_141c248d0
 
@@ -457,13 +541,20 @@ void Object_141c24910::FUN_141c24910(Inner_141c24910* a_object)
 
 // @f4 0x141c24f60
 namespace f4m_141c24f60 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c24760();
+class NiObject;
 
-void FUN_141c24f60(void)
+class NiBlendTransformInterpolator
 {
-    FUN_141c24760();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiBlendTransformInterpolator {
+// src: PC_PDB_2019 0x141c24f60
+NiObject* Create()
+{
+    return NiBlendTransformInterpolator::CreateObject();
+}
 }
 }   // namespace f4m_141c24f60
 

@@ -9,27 +9,63 @@
 
 // @f4 0x142501060
 namespace f4m_142501060 {
-class MovementPathManagerNullTracker;
+struct IMovementPathManagerAgent;
 
-void FUN_142501060(MovementPathManagerNullTracker*)
+struct MovementPathManagerAgentReturnData
+{
+    enum AGENT_RESULT : int;
+};
+
+class MovementPathManagerNullTracker
+{
+public:
+    virtual ~MovementPathManagerNullTracker();
+    virtual void TrackAgentData(const IMovementPathManagerAgent&, const MovementPathManagerAgentReturnData::AGENT_RESULT&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142501060
+void MovementPathManagerNullTracker::TrackAgentData(const IMovementPathManagerAgent&, const MovementPathManagerAgentReturnData::AGENT_RESULT&)
 {
 }
 }   // namespace f4m_142501060
 
 // @f4 0x142501070
 namespace f4m_142501070 {
-class MovementPathManagerNullTracker;
+template <class T, class U>
+class BSTSmartPointer;
+class BSPathingRequest;
+struct BSTSmartPointerIntrusiveRefCount;
 
-void FUN_142501070(MovementPathManagerNullTracker*)
+class MovementPathManagerNullTracker
+{
+public:
+    virtual ~MovementPathManagerNullTracker();
+    virtual void TrackPathingRequest(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142501070
+void MovementPathManagerNullTracker::TrackPathingRequest(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
 }   // namespace f4m_142501070
 
 // @f4 0x142501080
 namespace f4m_142501080 {
-class MovementPathManagerNullTracker;
+template <class T, class U>
+class BSTSmartPointer;
+class BSPathingRequest;
+class BSPathingSolution;
+struct BSTSmartPointerIntrusiveRefCount;
 
-void FUN_142501080(MovementPathManagerNullTracker*)
+class MovementPathManagerNullTracker
+{
+public:
+    virtual ~MovementPathManagerNullTracker();
+    virtual void TrackPathingRequestResult(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&, BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> const&);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142501080
+void MovementPathManagerNullTracker::TrackPathingRequestResult(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&, BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
 }   // namespace f4m_142501080

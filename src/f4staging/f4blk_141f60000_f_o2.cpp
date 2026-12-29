@@ -1196,12 +1196,21 @@ OffsetAnimationGenerator* OffsetAnimationGenerator::FUN_141f6fe40(hkFinishLoaded
 
 // @f4 0x141f6fee0
 namespace f4m_141f6fee0 {
-void FUN_141f70320();
+class hkbContext;
 
-void FUN_141f6fee0(void)
+class BSOffsetAnimationGenerator
 {
-    FUN_141f70320();
-    return;
+public:
+    virtual ~BSOffsetAnimationGenerator();
+    virtual void activate(const hkbContext& arContext);   // slot 7 in the game
+private:
+    void SetupOffset(const hkbContext& arContext);
+};
+
+// src: PC_PDB_2019 0x141f6fee0
+void BSOffsetAnimationGenerator::activate(const hkbContext& arContext)
+{
+    SetupOffset(arContext);
 }
 }   // namespace f4m_141f6fee0
 

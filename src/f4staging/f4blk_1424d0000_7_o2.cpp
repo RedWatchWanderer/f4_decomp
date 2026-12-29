@@ -72,13 +72,22 @@ void TimedOwner::FUN_1424d7c40()
 
 // @f4 0x1424d7f40
 namespace f4m_1424d7f40 {
-void FUN_1424d7cf0(char* object);
-
-// Sets the flag at offset 0x9C, clears the 32-bit value at offset 0x98 and continues in FUN_1424d7cf0.
-void FUN_1424d7f40(char* object)
+class DynamicNavmesh
 {
-    object[0x9C] = 1;
-    *reinterpret_cast<unsigned int*>(object + 0x98) = 0;
-    FUN_1424d7cf0(object);
+public:
+    void Update();
+    void ForceUpdate();
+
+    char pad00[0x98];
+    float LastModificationTime;   // 0x98
+    bool bNeedsBuild;   // 0x9C
+};
+
+// src: PC_PDB_2019 0x1424d7f40
+void DynamicNavmesh::ForceUpdate()
+{
+    bNeedsBuild = true;
+    LastModificationTime = 0;
+    Update();
 }
 }   // namespace f4m_1424d7f40

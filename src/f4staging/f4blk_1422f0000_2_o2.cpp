@@ -118,8 +118,19 @@ bool FUN_1422f21f0(const BinLNode* node, unsigned __int64 blocks,
 
 // @f4 0x1422f2250
 namespace f4m_1422f2250 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422f2250() {
+namespace Scaleform {
+namespace HeapPT {
+class FreeBin
+{
+public:
+    void CheckIntegrity(unsigned __int64) const;
+};
+
+// src: PC_PDB_2019 0x1422f2250
+void FreeBin::CheckIntegrity(unsigned __int64) const
+{
+}
+}
 }
 }   // namespace f4m_1422f2250
 

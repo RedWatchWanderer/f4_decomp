@@ -135,19 +135,34 @@ void FUN_140e90120(Owner* owner)
 
 // @f4 0x140e90170
 namespace f4m_140e90170 {
-struct Object;
-
-struct Object
+class TESForm
 {
-	char pad00[0x18];
-	unsigned __int64 u18;
 };
 
-void FUN_140d09aa0(unsigned __int64, unsigned __int64, unsigned int);
-
-void FUN_140e90170(Object* apThis, unsigned __int64 auiArg1)
+class BGSMusicType : public TESForm
 {
-	FUN_140d09aa0(auiArg1, apThis->u18, 0);
+};
+
+class BGSSaveGameBuffer
+{
+public:
+    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
+};
+
+class BGSPlayerMusicChanger
+{
+public:
+    virtual ~BGSPlayerMusicChanger();
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+
+    char pad08[0x10];
+    BGSMusicType* pLastCellMusic;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140e90170
+void BGSPlayerMusicChanger::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+{
+    apSaveGameBuffer->SaveFormID(pLastCellMusic, 0);
 }
 }   // namespace f4m_140e90170
 

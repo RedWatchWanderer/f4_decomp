@@ -138,8 +138,22 @@ HashSlot_141da5300* FUN_141da5300(HashTable_141da5300* table, HashSlot_141da5300
 
 // @f4 0x141da5510
 namespace f4m_141da5510 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141da5510() {
+class hknpCharacterContext;
+struct hknpCharacterInput;
+struct hknpCharacterOutput;
+
+class hknpCharacterState
+{
+public:
+    enum hknpCharacterStateType : int;
+
+    virtual ~hknpCharacterState();
+    virtual void enterState(hknpCharacterContext& context, hknpCharacterState::hknpCharacterStateType prevState, const hknpCharacterInput& input, hknpCharacterOutput& output);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141da5510
+void hknpCharacterState::enterState(hknpCharacterContext& context, hknpCharacterState::hknpCharacterStateType prevState, const hknpCharacterInput& input, hknpCharacterOutput& output)
+{
 }
 }   // namespace f4m_141da5510
 
@@ -160,8 +174,22 @@ void* FUN_141da5520::getPtr() const
 
 // @f4 0x141da5530
 namespace f4m_141da5530 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141da5530() {
+class hknpCharacterContext;
+struct hknpCharacterInput;
+struct hknpCharacterOutput;
+
+class hknpCharacterState
+{
+public:
+    enum hknpCharacterStateType : int;
+
+    virtual ~hknpCharacterState();
+    virtual void leaveState(hknpCharacterContext& context, hknpCharacterState::hknpCharacterStateType nextState, const hknpCharacterInput& input, hknpCharacterOutput& output);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141da5530
+void hknpCharacterState::leaveState(hknpCharacterContext& context, hknpCharacterState::hknpCharacterStateType nextState, const hknpCharacterInput& input, hknpCharacterOutput& output)
+{
 }
 }   // namespace f4m_141da5530
 
@@ -383,32 +411,40 @@ void ShapeInstanceArray::FUN_141da5630(int count)
 
 // @f4 0x141da5810
 namespace f4m_141da5810 {
-extern float DAT_142c4b1d0;
+extern float DAT_142c4b1d0;   // 256.0f
 
-float FUN_141da5810()
+namespace DecalCaster {
+// src: PC_PDB_2019 0x141da5810
+float QLargeDecalWidth()
 {
     return DAT_142c4b1d0;
+}
 }
 }   // namespace f4m_141da5810
 
 // @f4 0x141da5820
 namespace f4m_141da5820 {
-extern float DAT_142c66a64;
+extern float DAT_142c66a64;   // 32.0f
 
-float FUN_141da5820()
+namespace DecalCaster {
+// src: PC_PDB_2019 0x141da5820
+float QSmallDecalWidth()
 {
     return DAT_142c66a64;
+}
 }
 }   // namespace f4m_141da5820
 
 // @f4 0x141da5830
 namespace f4m_141da5830 {
-// FUN_141da5830: choose a bit mask for the given variant and, when requested,
-// clear the reserved bit groups from it.
-uint64_t FUN_141da5830(int index, bool filter)
+namespace DecalCaster {
+enum CUSTOM_PICK : int;
+
+// src: PC_PDB_2019 0x141da5830
+unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK aeCustomPick, bool abIgnoreActorRagdoll)
 {
     uint64_t mask = 0;
-    switch (index)
+    switch (aeCustomPick)
     {
     case 0:
         mask = 0x20026636ULL;
@@ -418,8 +454,9 @@ uint64_t FUN_141da5830(int index, bool filter)
         break;
     }
 
-    if (filter)
+    if (abIgnoreActorRagdoll)
         return mask & 0xfffffffcfffffeffULL;
     return mask;
+}
 }
 }   // namespace f4m_141da5830

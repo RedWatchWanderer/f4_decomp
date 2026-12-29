@@ -1041,15 +1041,25 @@ unsigned int FUN_140128c00(C* self)
 
 // @f4 0x140128c10
 namespace f4m_140128c10 {
-// Stand-in for the object whose flags word sits at offset 8.
-struct S140128c10 {
-    int unk00;
-    int unk04;
-    int flags;
+struct ACTOR_BASE_DATA
+{
+    int iActorBaseFlags;   // 0x0
 };
 
-// Returns true when any of the given mask bits is set in the flags word.
-bool FUN_140128c10(S140128c10* self, int mask) { return (self->flags & mask) != 0; }
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    bool GetFlagBit(int aiFlag) const;
+
+    ACTOR_BASE_DATA actorData;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140128c10
+bool TESActorBaseData::GetFlagBit(int aiFlag) const
+{
+    return (actorData.iActorBaseFlags & aiFlag) != 0;
+}
 }   // namespace f4m_140128c10
 
 // @f4 0x140128c20
@@ -1285,12 +1295,21 @@ unsigned int FUN_140128c50(C* self)
 
 // @f4 0x140128c60
 namespace f4m_140128c60 {
-struct Obj {
-    char m_pad[0xa8];
-    int m_value;
+class BGSAddonNode
+{
+public:
+    virtual ~BGSAddonNode();
+    unsigned int GetIndex() const;
+
+    char pad08[0xa0];
+    unsigned int iIndex;   // 0xA8
 };
 
-int FUN_140128c60(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140128c60
+unsigned int BGSAddonNode::GetIndex() const
+{
+    return iIndex;
+}
 }   // namespace f4m_140128c60
 
 // @f4 0x140128c70

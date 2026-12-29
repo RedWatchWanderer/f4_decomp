@@ -54,10 +54,23 @@ void* Unknown142320140::FUN_142320140()
 
 // @f4 0x142320150
 namespace f4m_142320150 {
-// Always false (a trivial override).
-bool FUN_142320150()
+namespace Scaleform {
+namespace GFx {
+class ShapeBaseCharacterDef;
+
+class MorphCharacterDef
+{
+public:
+    virtual ~MorphCharacterDef();
+    virtual bool IsEqualGeometry(const ShapeBaseCharacterDef& cmpWith) const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x142320150
+bool MorphCharacterDef::IsEqualGeometry(const ShapeBaseCharacterDef& cmpWith) const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142320150
 

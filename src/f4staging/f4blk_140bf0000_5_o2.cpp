@@ -208,14 +208,24 @@ TESObjectREFR* WorkshopMenu::GetWorkshopPickRef(void*)
 
 // @f4 0x140bf5ec0
 namespace f4m_140bf5ec0 {
-extern "C" bool FUN_14020d7f0(uint32_t* puiOut, uint32_t uiId, uint32_t uiValue);
+class WorkshopMenu
+{
+protected:
+    bool CanBuildCurrentItem(unsigned short uiCurrentRow, unsigned int uicolumn);
+};
 
-bool FUN_140bf5ec0(void* pUnused, uint16_t uiId, uint32_t uiValue)
+namespace Workshop {
+bool GetAvailableCount(unsigned int& auiTotalAvailable, unsigned int auiRow, unsigned int auiColumn);
+}
+
+// src: PC_PDB_2019 0x140bf5ec0
+bool WorkshopMenu::CanBuildCurrentItem(unsigned short uiCurrentRow, unsigned int uicolumn)
 {
     uint32_t uiOut;
-    bool bFound = FUN_14020d7f0(&uiOut, uiId, uiValue);
+    bool bFound = Workshop::GetAvailableCount(uiOut, uiCurrentRow, uicolumn);
     uint32_t uiValue2 = uiOut;
-    if (!bFound) uiValue2 = 0;
+    if (!bFound)
+        uiValue2 = 0;
     return uiValue2 != 0;
 }
 }   // namespace f4m_140bf5ec0

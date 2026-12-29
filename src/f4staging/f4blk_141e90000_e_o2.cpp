@@ -82,9 +82,15 @@ hclObjectSpaceSkinPNTBOperator* FUN_141e9e380(hclObjectSpaceSkinPNTBOperator* ap
 
 // @f4 0x141e9e4b0
 namespace f4m_141e9e4b0 {
-class hclObjectSpaceSkinPNTBOperator;
+class hclObjectSpaceSkinPNTBOperator
+{
+public:
+    virtual ~hclObjectSpaceSkinPNTBOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e9e4b0(const hclObjectSpaceSkinPNTBOperator*)
+// src: PC_PDB_2019 0x141e9e4b0
+unsigned int hclObjectSpaceSkinPNTBOperator::spuElfsSupported() const
 {
     return 1u;
 }

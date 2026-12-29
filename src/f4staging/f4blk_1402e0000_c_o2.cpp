@@ -327,16 +327,32 @@ void BSResource_IDArray::Clear(bool freeMemory)
 
 // @f4 0x1402ec450
 namespace f4m_1402ec450 {
-// Does nothing (an empty override or callback).
-void FUN_1402ec450()
+class BGSPreloadable
+{
+public:
+    virtual ~BGSPreloadable();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1402ec450
+void BGSPreloadable::ClearDataComponent()
 {
 }
 }   // namespace f4m_1402ec450
 
 // @f4 0x1402ec460
 namespace f4m_1402ec460 {
-// Does nothing (an empty override or callback).
-void FUN_1402ec460()
+class BaseFormComponent;
+
+class BGSPreloadable
+{
+public:
+    virtual ~BGSPreloadable();
+    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1402ec460
+void BGSPreloadable::CopyComponent(BaseFormComponent*)
 {
 }
 }   // namespace f4m_1402ec460
@@ -370,25 +386,18 @@ uint64_t FUN_1402ec520(const Object_1402ec520* object)
 
 // @f4 0x1402ec530
 namespace f4m_1402ec530 {
-struct Record_1402ec530
+struct BGSDebrisData
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned short unk50;
-    signed char flags;
+    bool GetHasCollisionData();
+
+    char pad00[0x52];
+    char cFlags;   // 0x52
 };
 
-int FUN_1402ec530(const Record_1402ec530* record)
+// src: PC_PDB_2019 0x1402ec530
+bool BGSDebrisData::GetHasCollisionData()
 {
-    return record->flags & 1;
+    return cFlags & 1;
 }
 }   // namespace f4m_1402ec530
 
@@ -448,8 +457,15 @@ OBJECT_TYPE GetBGSDebrisFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1402ec590
 namespace f4m_1402ec590 {
-// Does nothing (an empty override or callback).
-void FUN_1402ec590()
+class BGSPreloadable
+{
+public:
+    virtual ~BGSPreloadable();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1402ec590
+void BGSPreloadable::InitializeDataComponent()
 {
 }
 }   // namespace f4m_1402ec590

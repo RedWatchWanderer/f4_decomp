@@ -355,11 +355,20 @@ bool BSStream::FUN_141cdfe20(const char* apFileName, NiBinaryStream* apStream)
 
 // @f4 0x141cdfee0
 namespace f4m_141cdfee0 {
-void FUN_141cdfe20(void*, void*, int);
+class NiBinaryStream;
 
-void FUN_141cdfee0(void* apArg1, void* apArg2)
+class BSStream
 {
-    FUN_141cdfe20(apArg1, apArg2, 0);
+public:
+    virtual ~BSStream();
+    bool Load(const char* apFileName, NiBinaryStream* apStream);
+    virtual bool Load(const char* apFileName);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x141cdfee0
+bool BSStream::Load(const char* apFileName)
+{
+    return Load(apFileName, NULL);
 }
 }   // namespace f4m_141cdfee0
 

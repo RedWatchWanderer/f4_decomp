@@ -7,42 +7,100 @@
 
 // @f4 0x142422080
 namespace f4m_142422080 {
-// Returns the fixed value 0x4; what the value means is not known yet.
-int FUN_142422080()
+namespace Scaleform {
+namespace Render {
+enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+class FileReader
 {
-    return 0x4;
+public:
+    virtual ~FileReader();
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142422080
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
+{
+    return Scaleform::Render::ImageFile_PNG;
+}
+}
+}
 }
 }   // namespace f4m_142422080
 
 // @f4 0x142422090
 namespace f4m_142422090 {
-// Returns the fixed value 0x4; what the value means is not known yet.
-int FUN_142422090()
+namespace Scaleform {
+namespace Render {
+enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+class FileWriter
 {
-    return 0x4;
+public:
+    virtual ~FileWriter();
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142422090
+Scaleform::Render::ImageFileFormat FileWriter::GetFormat() const
+{
+    return Scaleform::Render::ImageFile_PNG;
+}
+}
+}
 }
 }   // namespace f4m_142422090
 
 // @f4 0x1424220a0
 namespace f4m_1424220a0 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_1424220a0()
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+class PNGFileImageSource
+{
+public:
+    virtual ~PNGFileImageSource();
+    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1424220a0
+unsigned int PNGFileImageSource::GetMipmapCount() const
 {
     return 0x1;
+}
+}
+}
 }
 }   // namespace f4m_1424220a0
 
 // @f4 0x1424220b0
 namespace f4m_1424220b0 {
-struct Object_1424220b0
+namespace Scaleform {
+namespace Render {
+class FileHeaderReaderImpl
 {
-    uint64_t value; // 0x00
+public:
+    unsigned char* GetPtr() const;
+
+    unsigned char* pHeader;   // 0x0
 };
 
-// Returns the 64-bit field at offset 0x0.
-uint64_t FUN_1424220b0(const Object_1424220b0* object)
+// src: PC_PDB_2019 0x1424220b0
+unsigned char* FileHeaderReaderImpl::GetPtr() const
 {
-    return object->value;
+    return pHeader;
+}
+}
 }
 }   // namespace f4m_1424220b0
 
@@ -66,10 +124,21 @@ uint8_t ReadByteAt1A0(const uint8_t* fields) {
 
 // @f4 0x1424220e0
 namespace f4m_1424220e0 {
-// Always true (a trivial override).
-bool FUN_1424220e0()
+namespace Scaleform {
+namespace Render {
+class ImageFileWriter
+{
+public:
+    virtual ~ImageFileWriter();
+    virtual bool IsWriter() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1424220e0
+bool ImageFileWriter::IsWriter() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_1424220e0
 
@@ -693,10 +762,29 @@ bool SIFFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
 
 // @f4 0x142422c90
 namespace f4m_142422c90 {
-// Returns the fixed value 0xb; what the value means is not known yet.
-int FUN_142422c90()
+namespace Scaleform {
+namespace Render {
+enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace SIF {
+class FileReader
 {
-    return 0xb;
+public:
+    virtual ~FileReader();
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142422c90
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
+{
+    return Scaleform::Render::ImageFile_SIF;
+}
+}
+}
 }
 }   // namespace f4m_142422c90
 

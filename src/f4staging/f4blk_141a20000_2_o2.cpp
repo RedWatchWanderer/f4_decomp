@@ -184,23 +184,28 @@ void FUN_141a22160(Object* apArg1, int apArg2)
 
 // @f4 0x141a221a0
 namespace f4m_141a221a0 {
-void FUN_141a20030(void* context, const char* message);
-
-struct SyntaxLevel_141a221a0
+namespace hkbInternal {
+namespace hks {
+class Parser
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t level;
+public:
+    void signalError(const char* message);
+protected:
+    void enterLevel();
+
+public:
+    char pad00[0x28];
+    unsigned int m_numLevels;   // 0x28
 };
 
-void FUN_141a221a0(SyntaxLevel_141a221a0* context)
+// src: PC_PDB_2019 0x141a221a0
+void Parser::enterLevel()
 {
-    if (context->level > 0x7f)
-        FUN_141a20030(context, "chunk has too many syntax levels");
-    context->level++;
+    if (m_numLevels > 0x7f)
+        signalError("chunk has too many syntax levels");
+    m_numLevels++;
+}
+}
 }
 }   // namespace f4m_141a221a0
 
@@ -557,23 +562,45 @@ void CodeGenerator::onParseEnd()
 
 // @f4 0x141a226c0
 namespace f4m_141a226c0 {
-void FUN_141a26d40();
-
-void FUN_141a226c0(void)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a26d40();
-    return;
+public:
+    virtual ~CodeGenerator();
+    virtual void onEnterBlock(int isBreakable);   // slot 3 in the game
+protected:
+    void enterBlock(int isBreakable);
+};
+
+// src: PC_PDB_2019 0x141a226c0
+void CodeGenerator::onEnterBlock(int isBreakable)
+{
+    enterBlock(isBreakable);
+}
+}
 }
 }   // namespace f4m_141a226c0
 
 // @f4 0x141a226d0
 namespace f4m_141a226d0 {
-void FUN_141a26ee0();
-
-void FUN_141a226d0(void)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a26ee0();
-    return;
+public:
+    virtual ~CodeGenerator();
+    virtual void onLeaveBlock();   // slot 4 in the game
+protected:
+    void leaveBlock();
+};
+
+// src: PC_PDB_2019 0x141a226d0
+void CodeGenerator::onLeaveBlock()
+{
+    leaveBlock();
+}
+}
 }
 }   // namespace f4m_141a226d0
 
@@ -914,11 +941,23 @@ void FUN_141a229a0(Self_141a229a0* self)
 
 // @f4 0x141a22a00
 namespace f4m_141a22a00 {
-void FUN_141a26d40(void*, int);
-
-void FUN_141a22a00(void* apArg1)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a26d40(apArg1, 1);
+public:
+    virtual ~CodeGenerator();
+    virtual void onWhileConditionEnd();   // slot 16 in the game
+protected:
+    void enterBlock(int isBreakable);
+};
+
+// src: PC_PDB_2019 0x141a22a00
+void CodeGenerator::onWhileConditionEnd()
+{
+    enterBlock(1);
+}
+}
 }
 }   // namespace f4m_141a22a00
 
@@ -969,32 +1008,67 @@ void FUN_141a22a20(void* self)
 
 // @f4 0x141a22a80
 namespace f4m_141a22a80 {
-void FUN_141a26d40(void*, int);
-
-void FUN_141a22a80(void* apArg1)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a26d40(apArg1, 1);
+public:
+    virtual ~CodeGenerator();
+    virtual void onForStart();   // slot 19 in the game
+protected:
+    void enterBlock(int isBreakable);
+};
+
+// src: PC_PDB_2019 0x141a22a80
+void CodeGenerator::onForStart()
+{
+    enterBlock(1);
+}
+}
 }
 }   // namespace f4m_141a22a80
 
 // @f4 0x141a22a90
 namespace f4m_141a22a90 {
-void FUN_141a26ee0();
-
-void FUN_141a22a90(void)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a26ee0();
-    return;
+public:
+    virtual ~CodeGenerator();
+    virtual void onForEnd();   // slot 20 in the game
+protected:
+    void leaveBlock();
+};
+
+// src: PC_PDB_2019 0x141a22a90
+void CodeGenerator::onForEnd()
+{
+    leaveBlock();
+}
+}
 }
 }   // namespace f4m_141a22a90
 
 // @f4 0x141a22aa0
 namespace f4m_141a22aa0 {
-void FUN_141a289f0(void*, int);
-
-void FUN_141a22aa0(void* apArg1)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a289f0(apArg1, 3);
+public:
+    virtual ~CodeGenerator();
+    virtual void onForBody();   // slot 21 in the game
+protected:
+    void updateBlockVars(unsigned int numvars);
+};
+
+// src: PC_PDB_2019 0x141a22aa0
+void CodeGenerator::onForBody()
+{
+    updateBlockVars(3);
+}
+}
 }
 }   // namespace f4m_141a22aa0
 

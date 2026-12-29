@@ -727,11 +727,26 @@ void Context140886780::FUN_1410d8bc0(void* arg2)
 
 // @f4 0x1410d8d00
 namespace f4m_1410d8d00 {
-struct Record_1410d8d00 { unsigned char unknown[0x48]; float value; };
-
-bool FUN_1410d8d00(const Record_1410d8d00* self)
+class CombatAcquireObject
 {
-    return !(self->value < 0.0f);
+public:
+    char pad00[0x18];
+    float fRadius;   // 0x18
+};
+
+class CombatBehaviorContextAcquireObject
+{
+public:
+    bool QHasSecondaryObject() const;
+
+    char pad00[0x30];
+    CombatAcquireObject SecondaryObject;   // 0x30
+};
+
+// src: PC_PDB_2019 0x1410d8d00
+bool CombatBehaviorContextAcquireObject::QHasSecondaryObject() const
+{
+    return !(SecondaryObject.fRadius < 0.0f);
 }
 }   // namespace f4m_1410d8d00
 

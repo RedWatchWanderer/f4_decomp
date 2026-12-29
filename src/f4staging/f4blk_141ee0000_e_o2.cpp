@@ -724,18 +724,23 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext& context)
 
 // @f4 0x141eee880
 namespace f4m_141eee880 {
-struct Object;
+class hkbContext;
+class hkbTransitionEffect;
 
-struct Object
+class hkbManualSelectorTransitionEffect
 {
-    uint8_t pad0[0xd0];
-    void* md0; // +0xd0
+public:
+    virtual ~hkbManualSelectorTransitionEffect();
+    virtual void deactivate(const hkbContext& context);   // slot 10 in the game
+
+    char pad08[0xc8];
+    hkbTransitionEffect* m_currentTransitionEffect;   // 0xD0
 };
 
-
-void FUN_141eee880(Object* apArg1)
+// src: PC_PDB_2019 0x141eee880
+void hkbManualSelectorTransitionEffect::deactivate(const hkbContext& context)
 {
-    apArg1->md0 = 0;
+    m_currentTransitionEffect = NULL;
 }
 }   // namespace f4m_141eee880
 
@@ -1099,18 +1104,23 @@ bool hkbManualSelectorTransitionEffect::isDone()
 
 // @f4 0x141eeec20
 namespace f4m_141eeec20 {
-struct Object;
+class hkbContext;
+class hkbStateMachine;
 
-struct Object
+class hkbManualSelectorTransitionEffect
 {
-    uint8_t pad0[0xd8];
-    void* md8; // +0xd8
+public:
+    virtual ~hkbManualSelectorTransitionEffect();
+    virtual void setParentStateMachine(const hkbContext& context, const hkbStateMachine& parentStateMachine);   // slot 33 in the game
+
+    char pad08[0xd0];
+    const hkbStateMachine* m_parentStateMachine;   // 0xD8
 };
 
-
-void FUN_141eeec20(Object* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x141eeec20
+void hkbManualSelectorTransitionEffect::setParentStateMachine(const hkbContext& context, const hkbStateMachine& parentStateMachine)
 {
-    apArg1->md8 = apArg3;
+    m_parentStateMachine = &parentStateMachine;
 }
 }   // namespace f4m_141eeec20
 
@@ -1160,20 +1170,32 @@ float FUN_141eeec50(Object_141eeec50* self) {
 
 // @f4 0x141eeec70
 namespace f4m_141eeec70 {
-struct Object;
+class hkbBehaviorGraph;
+class hkbContext;
 
-struct Object
+class hkbTransitionEffect
 {
-    uint8_t pad0[0xe0];
-    void* me0; // +0xe0
+public:
+    virtual ~hkbTransitionEffect();
+    virtual void computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& referenceBehavior);   // slot 34 in the game
+
+    char pad08[0xa0];
 };
 
-void FUN_1419be0c0(void*, void*, void*);
-
-void FUN_141eeec70(Object* apArg1, void* apArg2, void* apArg3)
+class hkbManualSelectorTransitionEffect : public hkbTransitionEffect
 {
-    FUN_1419be0c0(apArg1, apArg2, apArg3);
-    apArg1->me0 = apArg3;
+public:
+    virtual void computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& referenceBehavior);   // slot 34 in the game
+
+    char padA8[0x38];
+    const hkbBehaviorGraph* m_referenceBehavior;   // 0xE0
+};
+
+// src: PC_PDB_2019 0x141eeec70
+void hkbManualSelectorTransitionEffect::computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& referenceBehavior)
+{
+    hkbTransitionEffect::computePatchedBindings(context, referenceBehavior);
+    m_referenceBehavior = &referenceBehavior;
 }
 }   // namespace f4m_141eeec70
 

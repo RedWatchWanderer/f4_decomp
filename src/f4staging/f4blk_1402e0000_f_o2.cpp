@@ -498,12 +498,29 @@ OBJECT_TYPE GetBGSHazardFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1402ef730
 namespace f4m_1402ef730 {
-struct Obj {
-    char m_pad_0x0[0xe8];
-    void* m_value;
+class BGSImpactDataSet;
+
+struct BGSHazardData
+{
+    char pad00[0x28];
+    BGSImpactDataSet* pImpactDataSet;   // 0x28
 };
 
-void* FUN_1402ef730(Obj* self) { return self->m_value; }
+class BGSHazard
+{
+public:
+    virtual ~BGSHazard();
+    BGSImpactDataSet* QImpactDataSet() const;
+
+    char pad08[0xb8];
+    BGSHazardData Data;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x1402ef730
+BGSImpactDataSet* BGSHazard::QImpactDataSet() const
+{
+    return Data.pImpactDataSet;
+}
 }   // namespace f4m_1402ef730
 
 // @f4 0x1402ef740

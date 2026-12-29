@@ -412,8 +412,14 @@ void Owner_14282e6f0::FUN_14282e6f0()
 
 // @f4 0x14282e790
 namespace f4m_14282e790 {
-// Does nothing (an empty override or callback).
-void FUN_14282e790()
+class BSShaderAccumulator
+{
+public:
+    void ClearDebugStats();
+};
+
+// src: PC_PDB_2019 0x14282e790
+void BSShaderAccumulator::ClearDebugStats()
 {
 }
 }   // namespace f4m_14282e790
@@ -656,19 +662,29 @@ void* FUN_14282eb00(Object_14282eb00* object, void* a, void* b)
 
 // @f4 0x14282eb30
 namespace f4m_14282eb30 {
-struct Object;
-
-struct Object
+class BSBatchRenderer
 {
-    uint8_t pad0[0xc8];
-    unsigned char mc8; // +0xc8
+public:
+    virtual ~BSBatchRenderer();
+    void StopGroupingAlphas();
+
+    char pad08[0x478];
 };
 
-void FUN_142881290(void*);
-
-void FUN_14282eb30(Object* apArg1)
+class BSShaderAccumulator
 {
-    FUN_142881290(&apArg1->mc8);
+public:
+    virtual ~BSShaderAccumulator();
+    virtual void StopGroupingAlphas();   // slot 44 in the game
+
+    char pad08[0xc0];
+    BSBatchRenderer BatchRenderer;   // 0xC8
+};
+
+// src: PC_PDB_2019 0x14282eb30
+void BSShaderAccumulator::StopGroupingAlphas()
+{
+    BatchRenderer.StopGroupingAlphas();
 }
 }   // namespace f4m_14282eb30
 

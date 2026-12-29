@@ -100,8 +100,15 @@ void AlchemyItem::FUN_140169100() {
 
 // @f4 0x140169190
 namespace f4m_140169190 {
-// Does nothing (an empty override or callback).
-void FUN_140169190()
+class TESTexture
+{
+public:
+    virtual ~TESTexture();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140169190
+void TESTexture::ClearDataComponent()
 {
 }
 }   // namespace f4m_140169190
@@ -611,8 +618,15 @@ void SetDwordAt8To0(uint32_t* fields) {
 
 // @f4 0x140169a80
 namespace f4m_140169a80 {
-// Does nothing (an empty override or callback).
-void FUN_140169a80()
+class TESValueForm
+{
+public:
+    virtual ~TESValueForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140169a80
+void TESValueForm::ClearDataComponent()
 {
 }
 }   // namespace f4m_140169a80

@@ -1300,18 +1300,21 @@ void hkBlockStreamBase::Block::FUN_14175ea80(unsigned short bytesUsed)
 
 // @f4 0x14175ea90
 namespace f4m_14175ea90 {
-struct Object;
-
-struct Object
+namespace hkBlockStreamBase {
+class Reader
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
+public:
+    void setEmpty();
+
+    char pad00[0x8];
+    const char* m_currentByteLocation;   // 0x8
 };
 
-
-void FUN_14175ea90(Object* apArg1)
+// src: PC_PDB_2019 0x14175ea90
+void Reader::setEmpty()
 {
-    apArg1->m8 = 0;
+    m_currentByteLocation = NULL;
+}
 }
 }   // namespace f4m_14175ea90
 

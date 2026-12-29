@@ -5,11 +5,25 @@
 
 // @f4 0x142121020
 namespace f4m_142121020 {
-class DebugText;
-
-// src: RTTI (slot 67 of DebugText's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142121020(DebugText* object)
+namespace Scaleform {
+class MemoryHeap
 {
+public:
+    struct HeapTracer;
+};
+
+class MemoryHeapPT
+{
+public:
+    virtual void SetTracer(MemoryHeap::HeapTracer* tracer);   // slot 28 in the game
+private:
+    virtual ~MemoryHeapPT();
+};
+
+// src: PC_PDB_2019 0x142121020
+void MemoryHeapPT::SetTracer(MemoryHeap::HeapTracer* tracer)
+{
+}
 }
 }   // namespace f4m_142121020
 
@@ -258,12 +272,19 @@ extern "C" void FUN_1421211d0(Cls_1421211d0* self)
 
 // @f4 0x142121240
 namespace f4m_142121240 {
-class DebugText;
+namespace Scaleform {
+class MemoryHeapPT
+{
+private:
+    virtual ~MemoryHeapPT();
+    virtual bool dumpMemoryLeaks();   // slot 32 in the game
+};
 
-// src: RTTI (slot 71 of DebugText's vtable); the function's name is not known. It returns false.
-bool FUN_142121240(DebugText* object)
+// src: PC_PDB_2019 0x142121240
+bool MemoryHeapPT::dumpMemoryLeaks()
 {
     return false;
+}
 }
 }   // namespace f4m_142121240
 
@@ -316,8 +337,18 @@ bool FUN_142121400()
 
 // @f4 0x142121460
 namespace f4m_142121460 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142121460() {
+namespace Scaleform {
+class MemoryHeapPT
+{
+private:
+    virtual ~MemoryHeapPT();
+    virtual void ultimateCheck();   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x142121460
+void MemoryHeapPT::ultimateCheck()
+{
+}
 }
 }   // namespace f4m_142121460
 

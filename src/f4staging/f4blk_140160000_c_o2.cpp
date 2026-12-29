@@ -177,60 +177,76 @@ void FUN_14016ca60(Actor* actor, ActorActionContext* context, const FixedString*
 
 // @f4 0x14016cb20
 namespace f4m_14016cb20 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4430[];
+extern BSFixedString DAT_1458d4430;   // PlayTagC
 
-void* FUN_14016cb20()
+namespace BGSAnimSoundStateManager {
+// src: PC_PDB_2019 0x14016cb20
+const BSFixedString& QPlayTag()
 {
     return DAT_1458d4430;
+}
 }
 }   // namespace f4m_14016cb20
 
 // @f4 0x14016cb30
 namespace f4m_14016cb30 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4438[];
+extern BSFixedString DAT_1458d4438;   // PlayAtTagC
 
-void* FUN_14016cb30()
+namespace BGSAnimSoundStateManager {
+// src: PC_PDB_2019 0x14016cb30
+const BSFixedString& QPlayAtTag()
 {
     return DAT_1458d4438;
+}
 }
 }   // namespace f4m_14016cb30
 
 // @f4 0x14016cb40
 namespace f4m_14016cb40 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4440[];
+extern BSFixedString DAT_1458d4440;   // StopTagC
 
-void* FUN_14016cb40()
+namespace BGSAnimSoundStateManager {
+// src: PC_PDB_2019 0x14016cb40
+const BSFixedString& QStopTag()
 {
     return DAT_1458d4440;
+}
 }
 }   // namespace f4m_14016cb40
 
 // @f4 0x14016cb50
 namespace f4m_14016cb50 {
-struct SharedState;
-extern SharedState DAT_1458d4448;
+class BSFixedString;
 
-SharedState* FUN_14016cb50()
+extern BSFixedString DAT_1458d4448;   // ReleaseTagC
+
+namespace BGSAnimSoundStateManager {
+// src: PC_PDB_2019 0x14016cb50
+const BSFixedString& QReleaseTag()
 {
-    return &DAT_1458d4448;
+    return DAT_1458d4448;
+}
 }
 }   // namespace f4m_14016cb50
 
 // @f4 0x14016cb60
 namespace f4m_14016cb60 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4450[];
+extern BSFixedString DAT_1458d4450;   // ReleaseAllTagC
 
-void* FUN_14016cb60()
+namespace BGSAnimSoundStateManager {
+// src: PC_PDB_2019 0x14016cb60
+const BSFixedString& QReleaseAllTag()
 {
     return DAT_1458d4450;
+}
 }
 }   // namespace f4m_14016cb60
 

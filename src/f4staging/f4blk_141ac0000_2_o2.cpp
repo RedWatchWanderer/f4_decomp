@@ -726,15 +726,33 @@ template struct hkArray_141ac2f00<Elem_141ac2f00>;
 
 // @f4 0x141ac2f60
 namespace f4m_141ac2f60 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac2f60() {
+class hkMatrix4f;
+
+class hkMemoryMeshBody
+{
+public:
+    virtual ~hkMemoryMeshBody();
+    virtual void completeUpdate(const hkMatrix4f& transform);   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x141ac2f60
+void hkMemoryMeshBody::completeUpdate(const hkMatrix4f& transform)
+{
 }
 }   // namespace f4m_141ac2f60
 
 // @f4 0x141ac2f70
 namespace f4m_141ac2f70 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac2f70() {
+class hkMemoryMeshBody
+{
+public:
+    virtual ~hkMemoryMeshBody();
+    virtual void completeUpdate();   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x141ac2f70
+void hkMemoryMeshBody::completeUpdate()
+{
 }
 }   // namespace f4m_141ac2f70
 

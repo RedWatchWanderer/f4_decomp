@@ -787,12 +787,20 @@ void FUN_1421246c0(Scaleform::StringBuffer* pThis)
 
 // @f4 0x1421246d0
 namespace f4m_1421246d0 {
-void FUN_14210fda0();
-
-void FUN_1421246d0(void)
+namespace Scaleform {
+class String
 {
-    FUN_14210fda0();
-    return;
+public:
+    static int CompareNoCase(const char* a, const char* b);
+};
+
+int SFstricmp(const char* a, const char* b);
+
+// src: PC_PDB_2019 0x1421246d0
+int String::CompareNoCase(const char* a, const char* b)
+{
+    return SFstricmp(a, b);
+}
 }
 }   // namespace f4m_1421246d0
 

@@ -46,12 +46,37 @@ void FUN_1405b80d0(Target_1405b80d0* target, Source_1405b80d0* source)
 
 // @f4 0x1405b8d20
 namespace f4m_1405b8d20 {
-void FUN_1403235d0();
+class TESObjectREFR;
 
-void FUN_1405b8d20(void)
+class TESObject
 {
-    FUN_1403235d0();
-    return;
+public:
+    virtual ~TESObject();
+    virtual void UnClone3D(TESObjectREFR* apRequester);   // slot 79 in the game
+};
+
+class TESBoundObject : public TESObject
+{
+};
+
+class TESBoundAnimObject : public TESBoundObject
+{
+};
+
+class TESActorBase : public TESBoundAnimObject
+{
+};
+
+class TESNPC : public TESActorBase
+{
+public:
+    virtual void UnClone3D(TESObjectREFR* apRequester);   // slot 79 in the game
+};
+
+// src: PC_PDB_2019 0x1405b8d20
+void TESNPC::UnClone3D(TESObjectREFR* apRequester)
+{
+    TESObject::UnClone3D(apRequester);
 }
 }   // namespace f4m_1405b8d20
 

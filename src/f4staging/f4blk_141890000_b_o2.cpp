@@ -1795,12 +1795,18 @@ void hkbStateMachine::removeState(int stateId)
 
 // @f4 0x14189b920
 namespace f4m_14189b920 {
-int FUN_14189bb90(void* collection, int index);
+class hkbStateMachine
+{
+public:
+    int getStateIndex(int stateId) const;
+    int getUnusedStateId() const;
+};
 
-int FUN_14189b920(void* collection)
+// src: PC_PDB_2019 0x14189b920
+int hkbStateMachine::getUnusedStateId() const
 {
     int index = 0;
-    while (FUN_14189bb90(collection, index) != -1)
+    while (getStateIndex(index) != -1)
         ++index;
     return index;
 }

@@ -118,13 +118,19 @@ void* FUN_1405500d0()
 
 // @f4 0x1405500e0
 namespace f4m_1405500e0 {
-struct UnkObject {
-    uint8_t unk00;
-    uint8_t unk01;
+class BSTreeManager
+{
+public:
+    bool QTreesEnabled();
+
+    char pad00[0x1];
+    bool bTreesEnabled;   // 0x1
 };
 
-unsigned int FUN_1405500e0(UnkObject* self) {
-    return self->unk01;
+// src: PC_PDB_2019 0x1405500e0
+bool BSTreeManager::QTreesEnabled()
+{
+    return bTreesEnabled;
 }
 }   // namespace f4m_1405500e0
 
@@ -228,10 +234,18 @@ unsigned short ActiveEffect::QUniqueID() const
 
 // @f4 0x1405501b0
 namespace f4m_1405501b0 {
-extern uint8_t DAT_146723be0;
+class ImageSpaceEffectScalableAmbientObscuranceCS;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x146723be0.
-uint8_t FUN_1405501b0()
+extern bool DAT_146723be0;   // ImageSpaceEffectScalableAmbientObscuranceCS::UseAsync
+
+class ImageSpaceEffectScalableAmbientObscuranceCS
+{
+public:
+    static bool QUseAsync();
+};
+
+// src: PC_PDB_2019 0x1405501b0
+bool ImageSpaceEffectScalableAmbientObscuranceCS::QUseAsync()
 {
     return DAT_146723be0;
 }
@@ -445,99 +459,39 @@ unsigned int FUN_140550320(Object* apThis)
 
 // @f4 0x140550330
 namespace f4m_140550330 {
-struct Record_140550330
+class ShadowSceneNode
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
-    unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned __int64 unk118;
-    unsigned __int64 unk120;
-    unsigned __int64 unk128;
-    unsigned __int64 unk130;
-    unsigned __int64 unk138;
-    unsigned __int64 unk140;
-    unsigned __int64 unk148;
-    unsigned __int64 unk150;
-    unsigned __int64 unk158;
-    unsigned __int64 unk160;
-    unsigned __int64 unk168;
-    unsigned __int64 unk170;
-    unsigned __int64 unk178;
-    unsigned __int64 unk180;
-    unsigned __int64 unk188;
-    unsigned __int64 unk190;
-    unsigned __int64 unk198;
-    unsigned __int64 unk1a0;
-    unsigned __int64 unk1a8;
-    unsigned __int64 unk1b0;
-    unsigned __int64 unk1b8;
-    unsigned __int64 unk1c0;
-    unsigned __int64 unk1c8;
-    unsigned __int64 unk1d0;
-    unsigned __int64 unk1d8;
-    unsigned __int64 unk1e0;
-    unsigned __int64 unk1e8;
-    unsigned __int64 unk1f0;
-    unsigned __int64 unk1f8;
-    unsigned __int64 unk200;
-    unsigned __int64 unk208;
-    unsigned __int64 unk210;
-    unsigned __int64 unk218;
-    unsigned int unk220;
-    unsigned short unk224;
-    unsigned char value;
+public:
+    virtual ~ShadowSceneNode();
+    bool QWireframe() const;
+
+    char pad08[0x21e];
+    bool bWireframe;   // 0x226
 };
-unsigned char FUN_140550330(const Record_140550330* record)
+
+// src: PC_PDB_2019 0x140550330
+bool ShadowSceneNode::QWireframe() const
 {
-    return record->value;
+    return bWireframe;
 }
 }   // namespace f4m_140550330
 
 // @f4 0x140550340
 namespace f4m_140550340 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+class Main
+{
+public:
+    virtual ~Main();
+    void QuitGame();
+
+    char pad08[0x1c];
+    bool bQuitGame;   // 0x24
 };
 
-void FUN_140550340(UnkObject* self) {
-    self->unk24 = 1;
+// src: PC_PDB_2019 0x140550340
+void Main::QuitGame()
+{
+    bQuitGame = true;
 }
 }   // namespace f4m_140550340
 
@@ -1091,8 +1045,14 @@ void FUN_140550a80(Object* apThis)
 
 // @f4 0x140550a90
 namespace f4m_140550a90 {
-// Does nothing (an empty override or callback).
-void FUN_140550a90()
+class BSPerformanceTimerManager
+{
+public:
+    static void ResetAllTimers();
+};
+
+// src: PC_PDB_2019 0x140550a90
+void BSPerformanceTimerManager::ResetAllTimers()
 {
 }
 }   // namespace f4m_140550a90

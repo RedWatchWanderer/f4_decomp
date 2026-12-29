@@ -727,13 +727,22 @@ void FUN_140d07a60(uint8_t *self)
 
 // @f4 0x140d07cf0
 namespace f4m_140d07cf0 {
-void FUN_140d07e50(void*, int);
+enum QUEUED_SUB_BUFFER_TYPE { QUEUED_SUB_BUFFER_ANIMATION, QUEUED_SUB_BUFFER_CHAR_CONTROLLER, QUEUED_SUB_BUFFER_HAVOK_DATA, QUEUED_SUB_BUFFER_COUNT };
 
-void FUN_140d07cf0(void* apArg1)
+class BGSSaveLoadQueuedSubBufferMap
 {
-    FUN_140d07e50(apArg1, 0);
-    FUN_140d07e50(apArg1, 1);
-    FUN_140d07e50(apArg1, 2);
+public:
+    void LoadAllQueuedSubBuffers();
+protected:
+    void LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_TYPE aeType);
+};
+
+// src: PC_PDB_2019 0x140d07cf0
+void BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers()
+{
+    LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_ANIMATION);
+    LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_CHAR_CONTROLLER);
+    LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_HAVOK_DATA);
 }
 }   // namespace f4m_140d07cf0
 

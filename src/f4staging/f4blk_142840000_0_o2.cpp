@@ -791,9 +791,15 @@ const NiRTTI* BSPackedCombinedGeomDataExtra_GetRTTI(const BSPackedCombinedGeomDa
 
 // @f4 0x142840f30
 namespace f4m_142840f30 {
-class BSPackedCombinedGeomDataExtra;
+class BSPackedCombinedGeomDataExtra
+{
+public:
+    virtual ~BSPackedCombinedGeomDataExtra();
+    virtual bool KeepForExport() const;   // slot 40 in the game
+};
 
-bool FUN_142840f30(const BSPackedCombinedGeomDataExtra*)
+// src: PC_PDB_2019 0x142840f30
+bool BSPackedCombinedGeomDataExtra::KeepForExport() const
 {
     return true;
 }

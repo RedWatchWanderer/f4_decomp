@@ -296,9 +296,15 @@ void* hknpDummyShape::FUN_141e252f0(unsigned int auiFlags)
 
 // @f4 0x141e25350
 namespace f4m_141e25350 {
+class hknpDummyShape
+{
+public:
+    virtual ~hknpDummyShape();
+    virtual int calcSize() const;   // slot 5 in the game
+};
+
 // src: PC_PDB_2019 0x141e25350
-// hknpDummyShape::getType - virtual slot 5; returns the hknpShapeType enum value 0x60.
-int FUN_141e25350()
+int hknpDummyShape::calcSize() const
 {
     return 0x60;
 }
@@ -306,8 +312,22 @@ int FUN_141e25350()
 
 // @f4 0x141e25360
 namespace f4m_141e25360 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141e25360() {
+class hknpCollisionQueryCollector;
+struct hknpCollisionQueryContext;
+struct hknpQueryFilterData;
+struct hknpRayCastQuery;
+struct hknpShapeQueryInfo;
+
+class hknpDummyShape
+{
+public:
+    virtual ~hknpDummyShape();
+    virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const;   // slot 22 in the game
+};
+
+// src: PC_PDB_2019 0x141e25360
+void hknpDummyShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const
+{
 }
 }   // namespace f4m_141e25360
 
@@ -347,22 +367,68 @@ extern "C" int FUN_141e25380(void* self)
 
 // @f4 0x141e25390
 namespace f4m_141e25390 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141e25390() {
+template <class T, class U>
+class hkArray;
+class hkAabb;
+struct hkContainerHeapAllocator;
+struct hknpAabbQuery;
+struct hknpCollisionQueryContext;
+struct hknpQueryFilterData;
+struct hknpShapeQueryInfo;
+
+class hknpDummyShape
+{
+public:
+    virtual ~hknpDummyShape();
+    virtual void queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hkArray<unsigned int,hkContainerHeapAllocator>* hits, hkAabb* nmpInOut) const;   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x141e25390
+void hknpDummyShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hkArray<unsigned int,hkContainerHeapAllocator>* hits, hkAabb* nmpInOut) const
+{
 }
 }   // namespace f4m_141e25390
 
 // @f4 0x141e253a0
 namespace f4m_141e253a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141e253a0() {
+class hkAabb;
+struct hknpAabbQuery;
+class hknpCollisionQueryCollector;
+struct hknpCollisionQueryContext;
+struct hknpQueryFilterData;
+struct hknpShapeQueryInfo;
+
+class hknpDummyShape
+{
+public:
+    virtual ~hknpDummyShape();
+    virtual void queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector, hkAabb* nmpInOut) const;   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x141e253a0
+void hknpDummyShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector, hkAabb* nmpInOut) const
+{
 }
 }   // namespace f4m_141e253a0
 
 // @f4 0x141e253b0
 namespace f4m_141e253b0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141e253b0() {
+class hknpCollisionQueryCollector;
+struct hknpCollisionQueryContext;
+struct hknpPointQuery;
+struct hknpQueryFilterData;
+struct hknpShapeQueryInfo;
+
+class hknpDummyShape
+{
+public:
+    virtual ~hknpDummyShape();
+    virtual void queryPointImpl(hknpCollisionQueryContext* queryContext, const hknpPointQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const;   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x141e253b0
+void hknpDummyShape::queryPointImpl(hknpCollisionQueryContext* queryContext, const hknpPointQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const
+{
 }
 }   // namespace f4m_141e253b0
 
@@ -893,11 +959,25 @@ void* hknpExternMeshShape::FUN_141e25a70(unsigned int auiFlags)
 
 // @f4 0x141e25ad0
 namespace f4m_141e25ad0 {
-// hknpExternMeshShape::getType: reports the shape type enum value used by extern meshes.
-// Source: Havok/Physics/Physics/Collide/Shape/Composite/Mesh/Extern/hknpExternMeshShape.cpp
-int FUN_141e25ad0()
+struct hknpShapeType
 {
-    return 6;
+    enum Enum
+    {
+        EXTERN_MESH = 6,
+    };   // only the values used here
+};
+
+class hknpExternMeshShape
+{
+public:
+    virtual ~hknpExternMeshShape();
+    virtual hknpShapeType::Enum getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141e25ad0
+hknpShapeType::Enum hknpExternMeshShape::getType() const
+{
+    return hknpShapeType::EXTERN_MESH;
 }
 }   // namespace f4m_141e25ad0
 
@@ -986,9 +1066,15 @@ void* FUN_141e25d50(Object* apArg1)
 
 // @f4 0x141e25dd0
 namespace f4m_141e25dd0 {
-class hclGatherAllVerticesOperator;
+class hclGatherAllVerticesOperator
+{
+public:
+    virtual ~hclGatherAllVerticesOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e25dd0(const hclGatherAllVerticesOperator*)
+// src: PC_PDB_2019 0x141e25dd0
+unsigned int hclGatherAllVerticesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -1056,10 +1142,17 @@ extern "C" void FUN_141e25df0(Cls_141e25df0* self, void* arg)
 
 // @f4 0x141e25eb0
 namespace f4m_141e25eb0 {
-class hclGatherAllVerticesOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclGatherAllVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e25eb0(hclGatherAllVerticesOperator* object)
+class hclGatherAllVerticesOperator
+{
+public:
+    virtual ~hclGatherAllVerticesOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141e25eb0
+void hclGatherAllVerticesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141e25eb0

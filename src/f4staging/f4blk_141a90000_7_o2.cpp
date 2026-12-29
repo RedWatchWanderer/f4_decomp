@@ -267,31 +267,61 @@ void* FUN_141a975b0(unsigned __int64 size, void* p)
 
 // @f4 0x141a975c0
 namespace f4m_141a975c0 {
-extern unsigned char DAT_145b0c000[];
+class hkClass;
 
-void* FUN_141a975c0()
+extern const hkClass DAT_145b0c000;   // hkcdDynamicTreeCentroidMetricClass
+
+namespace hkcdDynamicTree {
+struct CentroidMetric
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a975c0
+const hkClass& CentroidMetric::staticClass()
 {
     return DAT_145b0c000;
+}
 }
 }   // namespace f4m_141a975c0
 
 // @f4 0x141a975d0
 namespace f4m_141a975d0 {
-extern unsigned char DAT_145b0bfb0[];
+class hkClass;
 
-void* FUN_141a975d0()
+extern const hkClass DAT_145b0bfb0;   // hkcdDynamicTreeBalanceMetricClass
+
+namespace hkcdDynamicTree {
+struct BalanceMetric
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a975d0
+const hkClass& BalanceMetric::staticClass()
 {
     return DAT_145b0bfb0;
+}
 }
 }   // namespace f4m_141a975d0
 
 // @f4 0x141a975e0
 namespace f4m_141a975e0 {
-extern unsigned char DAT_145b0bf60[];
+class hkClass;
 
-void* FUN_141a975e0()
+extern const hkClass DAT_145b0bf60;   // hkcdDynamicTreeAnisotropicMetricClass
+
+namespace hkcdDynamicTree {
+struct AnisotropicMetric
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a975e0
+const hkClass& AnisotropicMetric::staticClass()
 {
     return DAT_145b0bf60;
+}
 }
 }   // namespace f4m_141a975e0
 
@@ -401,51 +431,101 @@ void* FUN_141a97690(unsigned __int64 size, void* p)
 
 // @f4 0x141a976a0
 namespace f4m_141a976a0 {
-extern unsigned char DAT_145b0c050[];
+class hkClass;
 
-void* FUN_141a976a0()
+extern const hkClass DAT_145b0c050;   // hkcdStaticTreeCodec3AxisClass
+
+namespace hkcdStaticTree {
+struct Codec3Axis
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a976a0
+const hkClass& Codec3Axis::staticClass()
 {
     return DAT_145b0c050;
+}
 }
 }   // namespace f4m_141a976a0
 
 // @f4 0x141a976b0
 namespace f4m_141a976b0 {
-extern unsigned char DAT_145b0c0a0[];
+class hkClass;
 
-void* FUN_141a976b0()
+extern const hkClass DAT_145b0c0a0;   // hkcdStaticTreeCodec3Axis4Class
+
+namespace hkcdStaticTree {
+struct Codec3Axis4
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a976b0
+const hkClass& Codec3Axis4::staticClass()
 {
     return DAT_145b0c0a0;
+}
 }
 }   // namespace f4m_141a976b0
 
 // @f4 0x141a976c0
 namespace f4m_141a976c0 {
-extern unsigned char DAT_145b0c0f0[];
+class hkClass;
 
-void* FUN_141a976c0()
+extern const hkClass DAT_145b0c0f0;   // hkcdStaticTreeCodec3Axis5Class
+
+namespace hkcdStaticTree {
+struct Codec3Axis5
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a976c0
+const hkClass& Codec3Axis5::staticClass()
 {
     return DAT_145b0c0f0;
+}
 }
 }   // namespace f4m_141a976c0
 
 // @f4 0x141a976d0
 namespace f4m_141a976d0 {
-extern unsigned char DAT_145b0c140[];
+class hkClass;
 
-void* FUN_141a976d0()
+extern const hkClass DAT_145b0c140;   // hkcdStaticTreeCodec3Axis6Class
+
+namespace hkcdStaticTree {
+struct Codec3Axis6
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a976d0
+const hkClass& Codec3Axis6::staticClass()
 {
     return DAT_145b0c140;
+}
 }
 }   // namespace f4m_141a976d0
 
 // @f4 0x141a976e0
 namespace f4m_141a976e0 {
-extern unsigned char DAT_145b0c190[];
+class hkClass;
 
-void* FUN_141a976e0()
+extern const hkClass DAT_145b0c190;   // hkcdStaticTreeCodecRawClass
+
+namespace hkcdStaticTree {
+struct CodecRaw
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a976e0
+const hkClass& CodecRaw::staticClass()
 {
     return DAT_145b0c190;
+}
 }
 }   // namespace f4m_141a976e0
 
@@ -490,9 +570,18 @@ void FUN_141a97730() {
 
 // @f4 0x141a97740
 namespace f4m_141a97740 {
-extern unsigned char DAT_145b0c1e0[];
+class hkClass;
 
-void* FUN_141a97740()
+extern const hkClass DAT_145b0c1e0;   // hkxIndexBufferClass
+
+class hkxIndexBuffer
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a97740
+const hkClass& hkxIndexBuffer::staticClass()
 {
     return DAT_145b0c1e0;
 }

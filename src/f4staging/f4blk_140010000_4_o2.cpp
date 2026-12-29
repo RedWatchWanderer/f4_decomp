@@ -413,8 +413,15 @@ void FUN_140014650()
 
 // @f4 0x140014660
 namespace f4m_140014660 {
-// Always false (a trivial override).
-bool FUN_140014660()
+class BGSActionData
+{
+public:
+    virtual ~BGSActionData();
+    virtual bool DoIt();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x140014660
+bool BGSActionData::DoIt()
 {
     return false;
 }
@@ -435,19 +442,37 @@ int BGSActionData::FUN_140014670() {
 
 // @f4 0x140014680
 namespace f4m_140014680 {
-// BGSActionData virtual slot 1: stub that returns zero.
-int FUN_140014680()
+class ActorState;
+
+class ActionInput
 {
-    return 0;
+public:
+    virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140014680
+ActorState* ActionInput::GetActorState() const
+{
+    return NULL;
 }
 }   // namespace f4m_140014680
 
 // @f4 0x140014690
 namespace f4m_140014690 {
-// BGSActionData virtual slot 3: stub that returns zero.
-int FUN_140014690()
+class BGSAnimationSequencer;
+
+class ActionInput
 {
-    return 0;
+public:
+    virtual ~ActionInput();
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140014690
+BGSAnimationSequencer* ActionInput::GetAnimationSequencer() const
+{
+    return NULL;
 }
 }   // namespace f4m_140014690
 
@@ -948,25 +973,43 @@ unsigned int RandomUnsignedInt(unsigned int aiMax)
 
 // @f4 0x140014950
 namespace f4m_140014950 {
-struct DwordSlot {                    // Q5 debt
-    char pad0000[0x10];
-    unsigned int value;               // 0x10
+class ActionOutput
+{
+public:
+    void SetResult(int aiInt);
+
+    char pad00[0x10];
+    int iResult;   // 0x10
 };
 
-// Stores the caller's word into the slot.
-void FUN_140014950(DwordSlot* slot, unsigned int value)
+// src: PC_PDB_2019 0x140014950
+void ActionOutput::SetResult(int aiInt)
 {
-    slot->value = value;
+    iResult = aiInt;
 }
 }   // namespace f4m_140014950
 
 // @f4 0x140014960
 namespace f4m_140014960 {
-// Unknown object type: stores two fields, one 64-bit value at 0x18 and one 32-bit value at 0x28.
-void FUN_140014960(void *obj, uint64_t value18, uint32_t value28)
+class TESIdleForm;
+
+class ActionOutput
 {
-    *(uint64_t *)((char *)obj + 0x18) = value18;
-    *(uint32_t *)((char *)obj + 0x28) = value28;
+protected:
+    void SetSequence(TESIdleForm* apSeq, unsigned int auiIndex);
+
+public:
+    char pad00[0x18];
+    TESIdleForm* pSequence;   // 0x18
+    char pad20[0x8];
+    unsigned int uiSequenceIndex;   // 0x28
+};
+
+// src: PC_PDB_2019 0x140014960
+void ActionOutput::SetSequence(TESIdleForm* apSeq, unsigned int auiIndex)
+{
+    pSequence = apSeq;
+    uiSequenceIndex = auiIndex;
 }
 }   // namespace f4m_140014960
 
@@ -1307,15 +1350,31 @@ BGSProcedureRange* BGSProcedureRange::FUN_140014bf0()
 
 // @f4 0x140014c70
 namespace f4m_140014c70 {
-// FUN_140014c70: returns the constant 15.
-// src: reasoned â€” immediate-return shape.
-int FUN_140014c70(void* self) { return 15; }
+class BGSProcedureRange
+{
+public:
+    virtual ~BGSProcedureRange();
+    virtual unsigned int GetNumParamsExpected() const;   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x140014c70
+unsigned int BGSProcedureRange::GetNumParamsExpected() const
+{
+    return 15;
+}
 }   // namespace f4m_140014c70
 
 // @f4 0x140014c80
 namespace f4m_140014c80 {
-// Always true (a trivial override).
-bool FUN_140014c80()
+class BGSProcedureRange
+{
+public:
+    virtual ~BGSProcedureRange();
+    virtual bool GetCanSucceed() const;   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x140014c80
+bool BGSProcedureRange::GetCanSucceed() const
 {
     return true;
 }

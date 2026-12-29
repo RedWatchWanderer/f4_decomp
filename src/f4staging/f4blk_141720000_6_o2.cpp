@@ -324,11 +324,17 @@ uint64_t* FUN_141726400(FunHost* host) {
 
 // @f4 0x141726410
 namespace f4m_141726410 {
-void FUN_141726320();
-
-void FUN_141726410(void)
+class hkbFootIkDriver
 {
-    FUN_141726320();
-    return;
+public:
+    void reset();
+private:
+    void disableFootIk();
+};
+
+// src: PC_PDB_2019 0x141726410
+void hkbFootIkDriver::disableFootIk()
+{
+    reset();
 }
 }   // namespace f4m_141726410

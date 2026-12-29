@@ -265,8 +265,15 @@ OBJECT_TYPE GetBGSDualCastDataFactoryObjectType(const IFormFactory*)
 
 // @f4 0x14006c360
 namespace f4m_14006c360 {
-// Always false (a trivial override).
-bool FUN_14006c360()
+class TESObject
+{
+public:
+    virtual ~TESObject();
+    virtual bool IsAutoCalc() const;   // slot 76 in the game
+};
+
+// src: PC_PDB_2019 0x14006c360
+bool TESObject::IsAutoCalc() const
 {
     return false;
 }
@@ -274,8 +281,15 @@ bool FUN_14006c360()
 
 // @f4 0x14006c370
 namespace f4m_14006c370 {
-// Always false (a trivial override).
-bool FUN_14006c370()
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual bool IsMagicItem() const;   // slot 48 in the game
+};
+
+// src: PC_PDB_2019 0x14006c370
+bool TESForm::IsMagicItem() const
 {
     return false;
 }

@@ -265,17 +265,35 @@ float GetWeaponAttackActionPoints(Weapon* self, uint8_t vats, uint8_t special)
 
 // @f4 0x140699520
 namespace f4m_140699520 {
-bool FUN_140699520(unsigned int value)
+class ActionPoints
 {
-    return value <= 0x4u;
+public:
+    enum Action : int;
+
+    static bool IsAttackAction(ActionPoints::Action aeAction);
+};
+
+// src: PC_PDB_2019 0x140699520
+bool ActionPoints::IsAttackAction(ActionPoints::Action aeAction)
+{
+    return aeAction <= 0x4u;
 }
 }   // namespace f4m_140699520
 
 // @f4 0x140699530
 namespace f4m_140699530 {
-bool FUN_140699530(unsigned int value)
+class ActionPoints
 {
-    return value <= 0x2u;
+public:
+    enum Action : int;
+
+    static bool IsMeleeAttackAction(ActionPoints::Action aeAction);
+};
+
+// src: PC_PDB_2019 0x140699530
+bool ActionPoints::IsMeleeAttackAction(ActionPoints::Action aeAction)
+{
+    return aeAction <= 0x2u;
 }
 }   // namespace f4m_140699530
 

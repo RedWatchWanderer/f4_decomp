@@ -879,12 +879,22 @@ void FUN_141444dd0(void)
 
 // @f4 0x141444de0
 namespace f4m_141444de0 {
-void* FUN_1401547a0(void* object, unsigned int kind, bool flag);
-
-// src: reasoned; forwards to FUN_1401547a0 with kind 0x10. Name unknown.
-void* FUN_141444de0(void* object, bool flag)
+class TESForm
 {
-    return FUN_1401547a0(object, 0x10, flag);
+public:
+    void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    void SetNoFavorAllowed(bool abVal);
+};
+
+// src: PC_PDB_2019 0x141444de0
+void TESObjectREFR::SetNoFavorAllowed(bool abVal)
+{
+    SetInGameFormFlags(0x10, abVal);
 }
 }   // namespace f4m_141444de0
 

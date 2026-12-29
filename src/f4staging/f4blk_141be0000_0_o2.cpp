@@ -67,22 +67,49 @@ void LoadBinary(NiCollisionDataView* data, CollisionStream& stream)
 
 // @f4 0x141be00b0
 namespace f4m_141be00b0 {
-void FUN_142971c60();
+class NiStream;
 
-void FUN_141be00b0(void)
+class NiCollisionObject
 {
-    FUN_142971c60();
-    return;
+public:
+    virtual ~NiCollisionObject();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiCollisionData : public NiCollisionObject
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141be00b0
+void NiCollisionData::LinkObject(NiStream& kStream)
+{
+    NiCollisionObject::LinkObject(kStream);
 }
 }   // namespace f4m_141be00b0
 
 // @f4 0x141be00c0
 namespace f4m_141be00c0 {
-unsigned char FUN_142971ca0();
+class NiStream;
 
-bool FUN_141be00c0()
+class NiCollisionObject
 {
-    unsigned char result = FUN_142971ca0();
+public:
+    virtual ~NiCollisionObject();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiCollisionData : public NiCollisionObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141be00c0
+bool NiCollisionData::RegisterStreamables(NiStream& kStream)
+{
+    unsigned char result = NiCollisionObject::RegisterStreamables(kStream);
     return result != 0;
 }
 }   // namespace f4m_141be00c0
@@ -311,27 +338,52 @@ void CollisionView::FUN_141be03c0(){void* buffer=buffer60;vptr=DAT_142e1bd98;Fre
 
 // @f4 0x141be04a0
 namespace f4m_141be04a0 {
-void FUN_142971e40();
+class NiAVObject;
 
-void FUN_141be04a0(void)
+class NiCollisionObject
 {
-    FUN_142971e40();
-    return;
+public:
+    virtual ~NiCollisionObject();
+    virtual void SetSceneGraphObject(NiAVObject* pkSceneObject);   // slot 40 in the game
+};
+
+class NiCollisionData : public NiCollisionObject
+{
+public:
+    virtual void SetSceneGraphObject(NiAVObject* pkSceneObject);   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141be04a0
+void NiCollisionData::SetSceneGraphObject(NiAVObject* pkSceneObject)
+{
+    NiCollisionObject::SetSceneGraphObject(pkSceneObject);
 }
 }   // namespace f4m_141be04a0
 
 // @f4 0x141be04b0
 namespace f4m_141be04b0 {
-// Does nothing (an empty override or callback).
-void FUN_141be04b0()
+class NiCollisionData
+{
+public:
+    void CreateWorldVertices();
+};
+
+// src: PC_PDB_2019 0x141be04b0
+void NiCollisionData::CreateWorldVertices()
 {
 }
 }   // namespace f4m_141be04b0
 
 // @f4 0x141be04c0
 namespace f4m_141be04c0 {
-// Does nothing (an empty override or callback).
-void FUN_141be04c0()
+class NiCollisionData
+{
+public:
+    void UpdateWorldVertices();
+};
+
+// src: PC_PDB_2019 0x141be04c0
+void NiCollisionData::UpdateWorldVertices()
 {
 }
 }   // namespace f4m_141be04c0
@@ -364,16 +416,28 @@ extern "C" void FUN_141be04d0(Cls_141be04d0* self)
 
 // @f4 0x141be0530
 namespace f4m_141be0530 {
-// Does nothing (an empty override or callback).
-void FUN_141be0530()
+class NiCollisionData
+{
+public:
+    void CreateWorldNormals();
+};
+
+// src: PC_PDB_2019 0x141be0530
+void NiCollisionData::CreateWorldNormals()
 {
 }
 }   // namespace f4m_141be0530
 
 // @f4 0x141be0540
 namespace f4m_141be0540 {
-// Does nothing (an empty override or callback).
-void FUN_141be0540()
+class NiCollisionData
+{
+public:
+    void UpdateWorldNormals();
+};
+
+// src: PC_PDB_2019 0x141be0540
+void NiCollisionData::UpdateWorldNormals()
 {
 }
 }   // namespace f4m_141be0540
@@ -719,8 +783,14 @@ void Collision::FUN_141be0950(Object*){
 
 // @f4 0x141be0b50
 namespace f4m_141be0b50 {
-// Does nothing (an empty override or callback).
-void FUN_141be0b50()
+class NiCollisionData
+{
+public:
+    void CreateOBB(int);
+};
+
+// src: PC_PDB_2019 0x141be0b50
+void NiCollisionData::CreateOBB(int)
 {
 }
 }   // namespace f4m_141be0b50
@@ -850,8 +920,16 @@ void FUN_141be0c50(Collidable* first, float radius, Collidable* second, void* c,
 
 // @f4 0x141be0d40
 namespace f4m_141be0d40 {
-// Always false (a trivial override).
-bool FUN_141be0d40()
+class NiPoint3;
+
+class NiCollisionData
+{
+public:
+    bool GetWorldTriangle(unsigned short, NiPoint3*&, NiPoint3*&, NiPoint3*&);
+};
+
+// src: PC_PDB_2019 0x141be0d40
+bool NiCollisionData::GetWorldTriangle(unsigned short, NiPoint3*&, NiPoint3*&, NiPoint3*&)
 {
     return false;
 }
@@ -1025,20 +1103,39 @@ Node* FUN_141be0f00(void* context, Node* object)
 
 // @f4 0x141be0f30
 namespace f4m_141be0f30 {
-// Does nothing (an empty override or callback).
-void FUN_141be0f30()
+class NiAVObject;
+
+class NiCollisionData
+{
+public:
+    enum CollisionMode : int;
+
+protected:
+    static void SetPrecacheAttributes(NiAVObject*, NiCollisionData::CollisionMode);
+};
+
+// src: PC_PDB_2019 0x141be0f30
+void NiCollisionData::SetPrecacheAttributes(NiAVObject*, NiCollisionData::CollisionMode)
 {
 }
 }   // namespace f4m_141be0f30
 
 // @f4 0x141be0f40
 namespace f4m_141be0f40 {
-void FUN_141be0280();
+class NiObject;
 
-void FUN_141be0f40(void)
+class NiCollisionData
 {
-    FUN_141be0280();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiCollisionData {
+// src: PC_PDB_2019 0x141be0f40
+NiObject* Create()
+{
+    return NiCollisionData::CreateObject();
+}
 }
 }   // namespace f4m_141be0f40
 

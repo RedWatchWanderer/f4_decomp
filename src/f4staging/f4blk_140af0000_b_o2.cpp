@@ -5,9 +5,16 @@
 
 // @f4 0x140afbb80
 namespace f4m_140afbb80 {
-class BarterMenu;
+class BarterMenu
+{
+public:
+    virtual ~BarterMenu();
+private:
+    virtual bool GetDisplayBarterValues() const;   // slot 22 in the game
+};
 
-bool FUN_140afbb80(const BarterMenu*)
+// src: PC_PDB_2019 0x140afbb80
+bool BarterMenu::GetDisplayBarterValues() const
 {
     return true;
 }

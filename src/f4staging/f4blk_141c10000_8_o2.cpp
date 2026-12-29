@@ -7,13 +7,20 @@
 
 // @f4 0x141c189e0
 namespace f4m_141c189e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c12c70();
+class NiObject;
 
-void FUN_141c189e0(void)
+class NiControllerSequence
 {
-    FUN_141c12c70();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiControllerSequence {
+// src: PC_PDB_2019 0x141c189e0
+NiObject* Create()
+{
+    return NiControllerSequence::CreateObject();
+}
 }
 }   // namespace f4m_141c189e0
 

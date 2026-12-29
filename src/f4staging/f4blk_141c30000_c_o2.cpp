@@ -10,9 +10,18 @@
 
 // @f4 0x141c3c110
 namespace f4m_141c3c110 {
-class NiKeyframeManager;
+class NiUpdateData;
 
-void FUN_141c3c110(NiKeyframeManager*)
+class NiKeyframeManager
+{
+public:
+    virtual ~NiKeyframeManager();
+protected:
+    virtual void Update(NiUpdateData&);   // slot 42 in the game
+};
+
+// src: PC_PDB_2019 0x141c3c110
+void NiKeyframeManager::Update(NiUpdateData&)
 {
 }
 }   // namespace f4m_141c3c110
@@ -84,22 +93,49 @@ void Record::FUN_141c3c230(File* file)
 
 // @f4 0x141c3c280
 namespace f4m_141c3c280 {
-void FUN_141c56160();
+class NiStream;
 
-void FUN_141c3c280(void)
+class NiPoint3InterpController
 {
-    FUN_141c56160();
-    return;
+public:
+    virtual ~NiPoint3InterpController();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiLightColorController : public NiPoint3InterpController
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c3c280
+void NiLightColorController::LinkObject(NiStream& kStream)
+{
+    NiPoint3InterpController::LinkObject(kStream);
 }
 }   // namespace f4m_141c3c280
 
 // @f4 0x141c3c290
 namespace f4m_141c3c290 {
-unsigned char FUN_141c56170();
+class NiStream;
 
-bool FUN_141c3c290()
+class NiPoint3InterpController
 {
-    unsigned char result = FUN_141c56170();
+public:
+    virtual ~NiPoint3InterpController();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiLightColorController : public NiPoint3InterpController
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c3c290
+bool NiLightColorController::RegisterStreamables(NiStream& kStream)
+{
+    unsigned char result = NiPoint3InterpController::RegisterStreamables(kStream);
     return result != 0;
 }
 }   // namespace f4m_141c3c290
@@ -430,12 +466,20 @@ void NiLightColorController::GetTargetPoint3Value(NiPoint3& kValue)
 
 // @f4 0x141c3c6f0
 namespace f4m_141c3c6f0 {
-void FUN_141c3c340();
+class NiObject;
 
-void FUN_141c3c6f0(void)
+class NiLightColorController
 {
-    FUN_141c3c340();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiLightColorController {
+// src: PC_PDB_2019 0x141c3c6f0
+NiObject* Create()
+{
+    return NiLightColorController::CreateObject();
+}
 }
 }   // namespace f4m_141c3c6f0
 
@@ -821,55 +865,122 @@ void* CreateGuardedProperty_141c3c920(void* self, void* arg) {
 
 // @f4 0x141c3ca00
 namespace f4m_141c3ca00 {
-void FUN_141c56420();
+class NiStream;
 
-void FUN_141c3ca00(void)
+class NiFloatInterpController
 {
-    FUN_141c56420();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiLightDimmerController : public NiFloatInterpController
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ca00
+void NiLightDimmerController::LoadBinary(NiStream& kStream)
+{
+    NiFloatInterpController::LoadBinary(kStream);
 }
 }   // namespace f4m_141c3ca00
 
 // @f4 0x141c3ca10
 namespace f4m_141c3ca10 {
-void FUN_141c56430();
+class NiStream;
 
-void FUN_141c3ca10(void)
+class NiFloatInterpController
 {
-    FUN_141c56430();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiLightDimmerController : public NiFloatInterpController
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ca10
+void NiLightDimmerController::LinkObject(NiStream& kStream)
+{
+    NiFloatInterpController::LinkObject(kStream);
 }
 }   // namespace f4m_141c3ca10
 
 // @f4 0x141c3ca20
 namespace f4m_141c3ca20 {
-unsigned char FUN_141c56440();
+class NiStream;
 
-bool FUN_141c3ca20()
+class NiFloatInterpController
 {
-    unsigned char result = FUN_141c56440();
+public:
+    virtual ~NiFloatInterpController();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiLightDimmerController : public NiFloatInterpController
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ca20
+bool NiLightDimmerController::RegisterStreamables(NiStream& kStream)
+{
+    unsigned char result = NiFloatInterpController::RegisterStreamables(kStream);
     return result != 0;
 }
 }   // namespace f4m_141c3ca20
 
 // @f4 0x141c3ca40
 namespace f4m_141c3ca40 {
-void FUN_141c56450();
+class NiStream;
 
-void FUN_141c3ca40(void)
+class NiFloatInterpController
 {
-    FUN_141c56450();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class NiLightDimmerController : public NiFloatInterpController
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ca40
+void NiLightDimmerController::SaveBinary(NiStream& kStream)
+{
+    NiFloatInterpController::SaveBinary(kStream);
 }
 }   // namespace f4m_141c3ca40
 
 // @f4 0x141c3ca50
 namespace f4m_141c3ca50 {
-unsigned char FUN_141c56460();
+class NiObject;
 
-bool FUN_141c3ca50()
+class NiFloatInterpController
 {
-    unsigned char result = FUN_141c56460();
+public:
+    virtual ~NiFloatInterpController();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class NiLightDimmerController : public NiFloatInterpController
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ca50
+bool NiLightDimmerController::IsEqual(NiObject* pkObject)
+{
+    unsigned char result = NiFloatInterpController::IsEqual(pkObject);
     return result != 0;
 }
 }   // namespace f4m_141c3ca50
@@ -1059,12 +1170,20 @@ void NiLightDimmerController::FUN_141c3cc80(float& value) const
 
 // @f4 0x141c3cca0
 namespace f4m_141c3cca0 {
-void FUN_141c3ca70();
+class NiObject;
 
-void FUN_141c3cca0(void)
+class NiLightDimmerController
 {
-    FUN_141c3ca70();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiLightDimmerController {
+// src: PC_PDB_2019 0x141c3cca0
+NiObject* Create()
+{
+    return NiLightDimmerController::CreateObject();
+}
 }
 }   // namespace f4m_141c3cca0
 
@@ -1218,56 +1337,121 @@ void* CreateGuardedProperty_141c3cd70(void* self, void* arg) {
 
 // @f4 0x141c3ce50
 namespace f4m_141c3ce50 {
-void FUN_141c56420();
+class NiStream;
 
-void FUN_141c3ce50(void)
+class NiFloatInterpController
 {
-    FUN_141c56420();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiLightRadiusController : public NiFloatInterpController
+{
+public:
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ce50
+void NiLightRadiusController::LoadBinary(NiStream& arStream)
+{
+    NiFloatInterpController::LoadBinary(arStream);
 }
 }   // namespace f4m_141c3ce50
 
 // @f4 0x141c3ce60
 namespace f4m_141c3ce60 {
-void FUN_141c56430();
+class NiStream;
 
-void FUN_141c3ce60(void)
+class NiFloatInterpController
 {
-    FUN_141c56430();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiLightRadiusController : public NiFloatInterpController
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ce60
+void NiLightRadiusController::LinkObject(NiStream& arStream)
+{
+    NiFloatInterpController::LinkObject(arStream);
 }
 }   // namespace f4m_141c3ce60
 
 // @f4 0x141c3ce70
 namespace f4m_141c3ce70 {
-void FUN_141c56440();
+class NiStream;
 
-void FUN_141c3ce70(void)
+class NiFloatInterpController
 {
-    FUN_141c56440();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiLightRadiusController : public NiFloatInterpController
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ce70
+bool NiLightRadiusController::RegisterStreamables(NiStream& arStream)
+{
+    return NiFloatInterpController::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141c3ce70
 
 // @f4 0x141c3ce80
 namespace f4m_141c3ce80 {
-void FUN_141c56450();
+class NiStream;
 
-void FUN_141c3ce80(void)
+class NiFloatInterpController
 {
-    FUN_141c56450();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class NiLightRadiusController : public NiFloatInterpController
+{
+public:
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ce80
+void NiLightRadiusController::SaveBinary(NiStream& arStream)
+{
+    NiFloatInterpController::SaveBinary(arStream);
 }
 }   // namespace f4m_141c3ce80
 
 // @f4 0x141c3ce90
 namespace f4m_141c3ce90 {
-void FUN_141c56460();
+class NiObject;
 
-void FUN_141c3ce90(void)
+class NiFloatInterpController
 {
-    FUN_141c56460();
-    return;
+public:
+    virtual ~NiFloatInterpController();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class NiLightRadiusController : public NiFloatInterpController
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c3ce90
+bool NiLightRadiusController::IsEqual(NiObject* apObject)
+{
+    return NiFloatInterpController::IsEqual(apObject);
 }
 }   // namespace f4m_141c3ce90
 

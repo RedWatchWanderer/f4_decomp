@@ -656,8 +656,15 @@ void FUN_140886af0(Owner* owner, Stream* stream)
 
 // @f4 0x140886c00
 namespace f4m_140886c00 {
-// Does nothing (an empty override or callback).
-void FUN_140886c00()
+class CombatMovementRequest
+{
+public:
+    virtual ~CombatMovementRequest();
+    virtual void Start();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x140886c00
+void CombatMovementRequest::Start()
 {
 }
 }   // namespace f4m_140886c00
@@ -917,8 +924,15 @@ template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForMovementReques
 
 // @f4 0x140886d90
 namespace f4m_140886d90 {
-// Does nothing (an empty override or callback).
-void FUN_140886d90()
+class CombatMovementRequest
+{
+public:
+    virtual ~CombatMovementRequest();
+    virtual void Update();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140886d90
+void CombatMovementRequest::Update()
 {
 }
 }   // namespace f4m_140886d90

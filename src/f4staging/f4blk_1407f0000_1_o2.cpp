@@ -187,12 +187,23 @@ bool BGSStoryManagerBranchNode::RemoveChild(BGSStoryManagerNodeBase* apChild, bo
 
 // @f4 0x1407f13a0
 namespace f4m_1407f13a0 {
-void FUN_1407f1db0();
-
-void FUN_1407f13a0(void)
+class BGSStoryManagerNodeBase
 {
-    FUN_1407f1db0();
-    return;
+public:
+    virtual ~BGSStoryManagerNodeBase();
+    virtual void ClearData();   // slot 8 in the game
+};
+
+class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase
+{
+public:
+    virtual void ClearData();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1407f13a0
+void BGSStoryManagerBranchNode::ClearData()
+{
+    BGSStoryManagerNodeBase::ClearData();
 }
 }   // namespace f4m_1407f13a0
 
@@ -605,12 +616,27 @@ void BGSStoryManagerEventNode::FUN_1407f1890()
 
 // @f4 0x1407f18c0
 namespace f4m_1407f18c0 {
-void FUN_1407f1db0();
-
-void FUN_1407f18c0(void)
+class BGSStoryManagerNodeBase
 {
-    FUN_1407f1db0();
-    return;
+public:
+    virtual ~BGSStoryManagerNodeBase();
+    virtual void ClearData();   // slot 8 in the game
+};
+
+class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase
+{
+};
+
+class BGSStoryManagerEventNode : public BGSStoryManagerBranchNode
+{
+public:
+    virtual void ClearData();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1407f18c0
+void BGSStoryManagerEventNode::ClearData()
+{
+    BGSStoryManagerNodeBase::ClearData();
 }
 }   // namespace f4m_1407f18c0
 
@@ -1091,24 +1117,22 @@ OBJECT_TYPE GetObjectType(const BGSStoryManagerEventNodeObjectFactory*)
 
 // @f4 0x1407f1d70
 namespace f4m_1407f1d70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
+class BGSRegisteredStoryEvent;
+
+class BGSStoryManagerEventNode
+{
+public:
+    virtual ~BGSStoryManagerEventNode();
+    const BGSRegisteredStoryEvent* QEvent() const;
+
+    char pad08[0x58];
+    const BGSRegisteredStoryEvent* pEvent;   // 0x60
 };
 
-void* FUN_1407f1d70(UnkObject* self) {
-    return self->unk60;
+// src: PC_PDB_2019 0x1407f1d70
+const BGSRegisteredStoryEvent* BGSStoryManagerEventNode::QEvent() const
+{
+    return pEvent;
 }
 }   // namespace f4m_1407f1d70
 

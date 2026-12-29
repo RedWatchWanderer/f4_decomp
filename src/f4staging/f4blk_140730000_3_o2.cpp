@@ -888,13 +888,16 @@ uint32_t BSTempEffectGeometryDecal::FUN_140733f50()
 
 // @f4 0x140733f60
 namespace f4m_140733f60 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4f58[];
+extern const BSFixedString DAT_1458d4f58;   // FixedStrings::strDecal
 
-void* FUN_140733f60()
+namespace FixedStrings {
+// src: PC_PDB_2019 0x140733f60
+const BSFixedString& QDecal()
 {
     return DAT_1458d4f58;
+}
 }
 }   // namespace f4m_140733f60
 

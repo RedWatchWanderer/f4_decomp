@@ -351,9 +351,12 @@ TableSlot* FUN_140af03e0(uint32_t index)
 
 // @f4 0x140af0400
 namespace f4m_140af0400 {
-uint32_t FUN_140af0400()
+namespace InventoryUserUIUtils {
+// src: PC_PDB_2019 0x140af0400
+unsigned int GetNumResistances()
 {
     return 9;
+}
 }
 }   // namespace f4m_140af0400
 

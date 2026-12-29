@@ -8,12 +8,25 @@
 
 // @f4 0x141627180
 namespace f4m_141627180 {
-struct Obj {
-    char m_pad_0x0[0x3b8];
-    void* m_value;
+class bhkWorld;
+
+class BShkbAnimationGraph
+{
+public:
+    virtual ~BShkbAnimationGraph();
+private:
+    virtual void SetPhysicsWorldImpl(bhkWorld* apPhysicsWorld);   // slot 5 in the game
+
+public:
+    char pad08[0x3b0];
+    bhkWorld* pPhysicsWorld;   // 0x3B8
 };
 
-void FUN_141627180(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141627180
+void BShkbAnimationGraph::SetPhysicsWorldImpl(bhkWorld* apPhysicsWorld)
+{
+    pPhysicsWorld = apPhysicsWorld;
+}
 }   // namespace f4m_141627180
 
 // @f4 0x141627190
@@ -39,18 +52,32 @@ void Owner::FUN_141627190()
 
 // @f4 0x141627360
 namespace f4m_141627360 {
-class BShkbAnimationGraph;
+class BShkbAnimationGraph
+{
+public:
+    virtual ~BShkbAnimationGraph();
+private:
+    virtual void UpdateRagdollConstraintsImpl();   // slot 8 in the game
+};
 
-void FUN_141627360(BShkbAnimationGraph*)
+// src: PC_PDB_2019 0x141627360
+void BShkbAnimationGraph::UpdateRagdollConstraintsImpl()
 {
 }
 }   // namespace f4m_141627360
 
 // @f4 0x1416277c0
 namespace f4m_1416277c0 {
-class BShkbAnimationGraph;
+class BShkbAnimationGraph
+{
+public:
+    virtual ~BShkbAnimationGraph();
+private:
+    virtual void RemoveAttachmentsFromWorldImpl();   // slot 10 in the game
+};
 
-void FUN_1416277c0(BShkbAnimationGraph*)
+// src: PC_PDB_2019 0x1416277c0
+void BShkbAnimationGraph::RemoveAttachmentsFromWorldImpl()
 {
 }
 }   // namespace f4m_1416277c0
@@ -445,18 +472,32 @@ void BShkbAnimationGraph::EaseInConstraintsImpl(float afDuration) throw()
 
 // @f4 0x141627a70
 namespace f4m_141627a70 {
-class BShkbAnimationGraph;
+class BShkbAnimationGraph
+{
+public:
+    virtual ~BShkbAnimationGraph();
+private:
+    virtual void SetConstraintsEnabledForUnlockedBonesImpl(bool);   // slot 14 in the game
+};
 
-void FUN_141627a70(BShkbAnimationGraph*)
+// src: PC_PDB_2019 0x141627a70
+void BShkbAnimationGraph::SetConstraintsEnabledForUnlockedBonesImpl(bool)
 {
 }
 }   // namespace f4m_141627a70
 
 // @f4 0x141627a80
 namespace f4m_141627a80 {
-class BShkbAnimationGraph;
+class BShkbAnimationGraph
+{
+public:
+    virtual ~BShkbAnimationGraph();
+private:
+    virtual void UpdateRagdollConstraintStateImpl();   // slot 15 in the game
+};
 
-void FUN_141627a80(BShkbAnimationGraph*)
+// src: PC_PDB_2019 0x141627a80
+void BShkbAnimationGraph::UpdateRagdollConstraintStateImpl()
 {
 }
 }   // namespace f4m_141627a80
@@ -744,11 +785,14 @@ void* FUN_141627dd0(UnkObject* self) {
 
 // @f4 0x141627de0
 namespace f4m_141627de0 {
-extern float DAT_14382b518;
+extern float DAT_14382b518;   // the value of the setting fAnimInterpNearDistS
 
-float FUN_141627de0()
+namespace BShkbAnimationGraphHelpers {
+// src: PC_PDB_2019 0x141627de0
+float GetMinimumInterpolationDistance()
 {
     return DAT_14382b518;
+}
 }
 }   // namespace f4m_141627de0
 

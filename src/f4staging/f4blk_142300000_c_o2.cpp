@@ -8,8 +8,22 @@
 
 // @f4 0x14230c040
 namespace f4m_14230c040 {
-// Returns zero.
-int FUN_14230c040() { return 0; }
+namespace Scaleform {
+namespace Render {
+class Font
+{
+public:
+    virtual ~Font();
+    virtual void* GetTextureGlyphData() const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x14230c040
+void* Font::GetTextureGlyphData() const
+{
+    return NULL;
+}
+}
+}
 }   // namespace f4m_14230c040
 
 // @f4 0x14230c050
@@ -56,9 +70,21 @@ long long FUN_14230c060(Self14230c060* self)
 
 // @f4 0x14230c070
 namespace f4m_14230c070 {
-float FUN_14230c070()
+namespace Scaleform {
+namespace Render {
+class Font
+{
+public:
+    virtual ~Font();
+    virtual float GetTextureGlyphHeight() const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x14230c070
+float Font::GetTextureGlyphHeight() const
 {
     return 0.0f;
+}
+}
 }
 }   // namespace f4m_14230c070
 
@@ -136,17 +162,42 @@ void Object_14230c0b0::FUN_14230c0b0()
 
 // @f4 0x14230c0c0
 namespace f4m_14230c0c0 {
-extern float DAT_142f00ce0;
+namespace Scaleform {
+namespace GFx {
+class FontPackParams;
+}
+}
 
-struct Object
+extern const float DAT_142f00ce0;   // Scaleform::GFx::FontPackParams::GlyphBoundBox
+
+namespace Scaleform {
+namespace GFx {
+class FontPackParams
 {
-    uint8_t unknown000[0x10];
-    int32_t value010;
+public:
+    struct TextureConfig
+    {
+        int NominalSize;   // 0x0
+    };
+
 };
 
-float FUN_14230c0c0(const Object* object)
+class TextureGlyphData
 {
-    return DAT_142f00ce0 / (float)object->value010;
+public:
+    virtual ~TextureGlyphData();
+    float GetTextureGlyphScale() const;
+
+    char pad08[0x8];
+    FontPackParams::TextureConfig PackTextureConfig;   // 0x10
+};
+
+// src: PC_PDB_2019 0x14230c0c0
+float TextureGlyphData::GetTextureGlyphScale() const
+{
+    return DAT_142f00ce0 / (float)PackTextureConfig.NominalSize;
+}
+}
 }
 }   // namespace f4m_14230c0c0
 
@@ -208,10 +259,21 @@ bool FUN_14230c100(FUN_14230c100_Object* object)
 
 // @f4 0x14230c120
 namespace f4m_14230c120 {
-// Always true (a trivial override).
-bool FUN_14230c120()
+namespace Scaleform {
+namespace Render {
+class Font
+{
+public:
+    virtual ~Font();
+    virtual bool HasVectorOrRasterGlyphs() const;   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x14230c120
+bool Font::HasVectorOrRasterGlyphs() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14230c120
 
@@ -489,10 +551,21 @@ bool Object_14230c1f0::FUN_14230c1f0()
 
 // @f4 0x14230c200
 namespace f4m_14230c200 {
-// Always false (a trivial override).
-bool FUN_14230c200()
+namespace Scaleform {
+namespace Render {
+class Font
+{
+public:
+    virtual ~Font();
+    virtual bool IsHintedRasterGlyph(unsigned int glyphIndex, unsigned int hintedSize) const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x14230c200
+bool Font::IsHintedRasterGlyph(unsigned int glyphIndex, unsigned int hintedSize) const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14230c200
 
@@ -535,10 +608,21 @@ void Object_14230c210::FUN_14230c210()
 
 // @f4 0x14230c220
 namespace f4m_14230c220 {
-// Always false (a trivial override).
-bool FUN_14230c220()
+namespace Scaleform {
+namespace Render {
+class Font
+{
+public:
+    virtual ~Font();
+    virtual bool IsHintedVectorGlyph(unsigned int glyphIndex, unsigned int hintedSize) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x14230c220
+bool Font::IsHintedVectorGlyph(unsigned int glyphIndex, unsigned int hintedSize) const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14230c220
 
@@ -580,10 +664,20 @@ void Object_14230c230::FUN_14230c230()
 
 // @f4 0x14230c240
 namespace f4m_14230c240 {
-// Always true (a trivial override).
-bool FUN_14230c240()
+namespace Scaleform {
+namespace GFx {
+class LoadProcess
+{
+public:
+    bool IsLoadingFontShapes() const;
+};
+
+// src: PC_PDB_2019 0x14230c240
+bool LoadProcess::IsLoadingFontShapes() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14230c240
 

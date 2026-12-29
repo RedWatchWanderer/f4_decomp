@@ -6,10 +6,16 @@
 
 // @f4 0x14011b060
 namespace f4m_14011b060 {
-// True when the second argument is 0xFF000000 or above; the first argument is not read.
-bool FUN_14011b060(void* a_unused, unsigned int a_value)
+class TESDataHandler
 {
-	return a_value >= 0xFF000000u;
+public:
+    bool IsFormIDCreated(unsigned int aiFormID);
+};
+
+// src: PC_PDB_2019 0x14011b060
+bool TESDataHandler::IsFormIDCreated(unsigned int aiFormID)
+{
+    return aiFormID >= 0xFF000000u;
 }
 }   // namespace f4m_14011b060
 

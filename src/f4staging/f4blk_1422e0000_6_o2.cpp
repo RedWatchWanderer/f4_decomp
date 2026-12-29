@@ -1056,16 +1056,19 @@ void* FUN_1422e6cf0(void* object)
 
 // @f4 0x1422e6d00
 namespace f4m_1422e6d00 {
-struct Object_1422e6d00
+class BSScaleformExternalTexture
 {
-    uint8_t unk00[0x8];
-    uint32_t value; // 0x08
+public:
+    unsigned int QRenderTarget() const;
+
+    char pad00[0x8];
+    unsigned int uiRenderTarget;   // 0x8
 };
 
-// Returns the 32-bit field at offset 0x8.
-uint32_t FUN_1422e6d00(const Object_1422e6d00* object)
+// src: PC_PDB_2019 0x1422e6d00
+unsigned int BSScaleformExternalTexture::QRenderTarget() const
 {
-    return object->value;
+    return uiRenderTarget;
 }
 }   // namespace f4m_1422e6d00
 

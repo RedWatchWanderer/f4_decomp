@@ -248,18 +248,30 @@ void Tessellator::clearHeap1()
 
 // @f4 0x1423773e0
 namespace f4m_1423773e0 {
-struct Object
+namespace Scaleform {
+namespace Render {
+class Tessellator
 {
-    uint8_t unknown000[0xc];
-    float unknown00c;
-    float unknown010;
+public:
+    struct MonoChainType
+    {
+        char pad00[0xc];
+        float xb;   // 0xC
+        float xt;   // 0x10
+    };
+
+private:
+    static bool cmpActiveChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b);
 };
 
-bool FUN_1423773e0(Object* first, Object* second)
+// src: PC_PDB_2019 0x1423773e0
+bool Tessellator::cmpActiveChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b)
 {
-    if (first->unknown00c != second->unknown00c)
-        return second->unknown00c > first->unknown00c;
-    return first->unknown010 < second->unknown010;
+    if (a->xb != b->xb)
+        return b->xb > a->xb;
+    return a->xt < b->xt;
+}
+}
 }
 }   // namespace f4m_1423773e0
 
@@ -303,23 +315,33 @@ bool FloatKey_142377440::FUN_142377440(const FloatKey_142377440& a_other) const
 
 // @f4 0x142377450
 namespace f4m_142377450 {
-// Item keyed by a 3D position stored at 0x08.
-struct PositionedItem
+namespace Scaleform {
+namespace Render {
+class Tessellator
 {
-    void* owner;
-    float x;  // 0x08
-    float y;  // 0x0c
-    float z;  // 0x10
+public:
+    struct MonoChainType
+    {
+        char pad00[0x8];
+        float ySort;   // 0x8
+        float xb;   // 0xC
+        float xt;   // 0x10
+    };
+
+private:
+    static bool cmpMonoChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b);
 };
 
-// Orders items by position: x, then y, then z.
-bool FUN_142377450(const PositionedItem* first, const PositionedItem* second)
+// src: PC_PDB_2019 0x142377450
+bool Tessellator::cmpMonoChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b)
 {
-    if (first->x != second->x)
-        return first->x < second->x;
-    if (first->y != second->y)
-        return first->y < second->y;
-    return first->z < second->z;
+    if (a->ySort != b->ySort)
+        return a->ySort < b->ySort;
+    if (a->xb != b->xb)
+        return a->xb < b->xb;
+    return a->xt < b->xt;
+}
+}
 }
 }   // namespace f4m_142377450
 
@@ -342,23 +364,35 @@ bool FUN_142377490(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1423774b0
 namespace f4m_1423774b0 {
-struct FormIdPair_1423774b0
+namespace Scaleform {
+namespace Render {
+class Tessellator
 {
-    uint32_t first;   
-    uint32_t second;  
+public:
+    struct StrokerEdgeType
+    {
+        unsigned int node1;   // 0x0
+        unsigned int node2;   // 0x4
+    };
+
+private:
+    static bool cmpStrokerEdges(const Tessellator::StrokerEdgeType& a, const Tessellator::StrokerEdgeType& b);
 };
 
-bool FUN_1423774b0(const FormIdPair_1423774b0* a, const FormIdPair_1423774b0* b)
+// src: PC_PDB_2019 0x1423774b0
+bool Tessellator::cmpStrokerEdges(const Tessellator::StrokerEdgeType& a, const Tessellator::StrokerEdgeType& b)
 {
-    uint32_t aFirst = a->first & 0x0FFFFFFF;
-    uint32_t bFirst = b->first & 0x0FFFFFFF;
+    uint32_t aFirst = a.node1 & 0x0FFFFFFF;
+    uint32_t bFirst = b.node1 & 0x0FFFFFFF;
 
     if (aFirst != bFirst)
         return aFirst < bFirst;
 
-    uint32_t aSecond = a->second & 0x0FFFFFFF;
-    uint32_t bSecond = b->second & 0x0FFFFFFF;
+    uint32_t aSecond = a.node2 & 0x0FFFFFFF;
+    uint32_t bSecond = b.node2 & 0x0FFFFFFF;
     return aSecond < bSecond;
+}
+}
 }
 }   // namespace f4m_1423774b0
 

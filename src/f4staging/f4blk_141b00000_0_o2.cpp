@@ -382,38 +382,71 @@ void* FUN_141b00390(void* rcx)
 
 // @f4 0x141b003a0
 namespace f4m_141b003a0 {
-// src: reasoned; a range (count at +4, start at +8)
-struct Range_141b003a0 {
-    unsigned int unk00;  // 00
-    unsigned int count;  // 04
-    unsigned int start;  // 08
+class BSXAudio2DataSrc
+{
+public:
+    struct StreamPacket
+    {
+        bool QContainsByte(unsigned int auiQueryByte) const;
+
+        char pad00[0x4];
+        unsigned int uiPlaybackBufferUtilization;   // 0x4
+        unsigned int uiDataOffset;   // 0x8
+    };
+
 };
 
-// src: reasoned; true when the position falls inside the range. Name unknown.
-bool FUN_141b003a0(const Range_141b003a0* range, unsigned int position)
+// src: PC_PDB_2019 0x141b003a0
+bool BSXAudio2DataSrc::StreamPacket::QContainsByte(unsigned int auiQueryByte) const
 {
-    return position >= range->start && position < range->start + range->count;
+    return auiQueryByte >= uiDataOffset && auiQueryByte < uiDataOffset + uiPlaybackBufferUtilization;
 }
 }   // namespace f4m_141b003a0
 
 // @f4 0x141b003c0
 namespace f4m_141b003c0 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
+class BSXAudio2DataSrc
+{
+public:
+    virtual ~BSXAudio2DataSrc();
+    const unsigned int* QDPDSPacketArray() const;
+
+    char pad08[0xb8];
+    unsigned int* pDPDSArray;   // 0xC0
 };
 
-void* FUN_141b003c0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141b003c0
+const unsigned int* BSXAudio2DataSrc::QDPDSPacketArray() const
+{
+    return pDPDSArray;
+}
 }   // namespace f4m_141b003c0
 
 // @f4 0x141b003d0
 namespace f4m_141b003d0 {
-struct Obj {
-    char m_pad[0x84];
-    int m_value;
+namespace RiffFile {
+struct RiffMetaData
+{
+    char pad00[0x2c];
+    unsigned int uiDPDSPackets;   // 0x2C
+};
+}
+
+class BSXAudio2DataSrc
+{
+public:
+    virtual ~BSXAudio2DataSrc();
+    unsigned int QDPDSPacketCount() const;
+
+    char pad08[0x50];
+    RiffFile::RiffMetaData RiffData;   // 0x58
 };
 
-int FUN_141b003d0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141b003d0
+unsigned int BSXAudio2DataSrc::QDPDSPacketCount() const
+{
+    return RiffData.uiDPDSPackets;
+}
 }   // namespace f4m_141b003d0
 
 // @f4 0x141b003e0
@@ -468,16 +501,23 @@ bool FUN_141b00400(const Handle_141b00400* handle)
 
 // @f4 0x141b00410
 namespace f4m_141b00410 {
-struct Record_141b00410
+class BSXAudio2DataSrc
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
+public:
+    struct StreamPacket
+    {
+        bool QLastPacket() const;
+
+        char pad00[0xc];
+        unsigned int uiFlags;   // 0xC
+    };
+
 };
-unsigned int FUN_141b00410(const Record_141b00410* record)
+
+// src: PC_PDB_2019 0x141b00410
+bool BSXAudio2DataSrc::StreamPacket::QLastPacket() const
 {
-    return record->unk0c & 0x1u;
+    return uiFlags & 0x1u;
 }
 }   // namespace f4m_141b00410
 

@@ -6,16 +6,37 @@
 
 // @f4 0x1403fb0e0
 namespace f4m_1403fb0e0 {
-// Does nothing (an empty override or callback).
-void FUN_1403fb0e0()
+class TargetEntry;
+class TrapEntry;
+
+class TESObjectREFR
+{
+public:
+    virtual void DoTrap(TrapEntry*, TargetEntry*);   // slot 113 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x1403fb0e0
+void TESObjectREFR::DoTrap(TrapEntry*, TargetEntry*)
 {
 }
 }   // namespace f4m_1403fb0e0
 
 // @f4 0x1403fb0f0
 namespace f4m_1403fb0f0 {
-// Does nothing (an empty override or callback).
-void FUN_1403fb0f0()
+class TrapData;
+
+class TESObjectREFR
+{
+public:
+    virtual void DoTrap(TrapData&);   // slot 112 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x1403fb0f0
+void TESObjectREFR::DoTrap(TrapData&)
 {
 }
 }   // namespace f4m_1403fb0f0
@@ -241,21 +262,38 @@ void FUN_1403fb430(Holder* holder, void* a, void* b, void* c, void* d, uint8_t f
 
 // @f4 0x1403fb460
 namespace f4m_1403fb460 {
-// The object holding the wrapped component.  src: reasoned name
-struct ComponentHolder
+class BGSInventoryList;
+
+class BGSInventoryItem
 {
-    uint8_t m_auGap00[0xf8];  // 0x00
-    void* m_pComponent;       // 0xf8
+public:
+    class StackDataCompareFunctor;
+    class StackDataWriteFunctor;
 };
 
-extern "C" void FUN_1401ac880(void* component, void* a2, void* a3, bool a4);
-
-// Forwards the call to the wrapped component when there is one.
-// src: reasoned name
-void FUN_1403fb460(ComponentHolder* self, void* a2, void* a3, bool a4)
+class TESObjectREFR
 {
-    if (self->m_pComponent != NULL)
-        FUN_1401ac880(self->m_pComponent, a2, a3, a4);
+public:
+    void FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor& arCompareFunc, BGSInventoryItem::StackDataWriteFunctor& arWriteFunc, bool abAlwaysContinue);
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    char pad08[0xf0];
+    BGSInventoryList* pInventoryList;   // 0xF8
+};
+
+class BGSInventoryList
+{
+public:
+    void FindAndWriteStackDataForItem(BGSInventoryItem::StackDataCompareFunctor& arCompareFunc, BGSInventoryItem::StackDataWriteFunctor& arWriteFunc, bool abAlwaysContinue);
+};
+
+// src: PC_PDB_2019 0x1403fb460
+void TESObjectREFR::FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor& arCompareFunc, BGSInventoryItem::StackDataWriteFunctor& arWriteFunc, bool abAlwaysContinue)
+{
+    if (pInventoryList != NULL)
+        pInventoryList->FindAndWriteStackDataForItem(arCompareFunc, arWriteFunc, abAlwaysContinue);
 }
 }   // namespace f4m_1403fb460
 

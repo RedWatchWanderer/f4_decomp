@@ -817,19 +817,32 @@ void Obj_1417da9e0::FUN_1417da9e0()
 
 // @f4 0x1417da9f0
 namespace f4m_1417da9f0 {
-struct Object;
+class hkClassMember;
+struct hkDataClass_MemberInfo;
+class hkDataWorldNative;
 
-struct Object
+class hkDataClassImpl
 {
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
+public:
+    virtual ~hkDataClassImpl();
+
+    char pad08[0x8];
 };
 
-void FUN_1417d9ad0(Object*, void*, void*, void*);
-
-void FUN_1417da9f0(Object* apArg1, void* apArg2, void* apArg3)
+class hkDataClassNative : public hkDataClassImpl
 {
-    FUN_1417d9ad0(apArg1, apArg1->m18, apArg2, apArg3);
+public:
+    static void _fillMemberInfo(const hkDataClassImpl* clsIn, hkDataWorldNative* world, const hkClassMember& mem, hkDataClass_MemberInfo& info);
+    void fillMemberInfo(const hkClassMember& mem, hkDataClass_MemberInfo& info) const;
+
+    char pad10[0x8];
+    hkDataWorldNative* m_world;   // 0x18
+};
+
+// src: PC_PDB_2019 0x1417da9f0
+void hkDataClassNative::fillMemberInfo(const hkClassMember& mem, hkDataClass_MemberInfo& info) const
+{
+    _fillMemberInfo(this, m_world, mem, info);
 }
 }   // namespace f4m_1417da9f0
 
@@ -1326,43 +1339,55 @@ void* FUN_1417dadc0(Object* apArg1)
 
 // @f4 0x1417dae20
 namespace f4m_1417dae20 {
-struct Object_1417dae20
+class hkDataArrayNative
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+public:
+    virtual ~hkDataArrayNative();
+    virtual int getSize() const;   // slot 5 in the game
+
+    char pad08[0x18];
+    int m_arraySize;   // 0x20
+    char pad24[0x24];
+    void* m_arrayObject;   // 0x48
 };
 
-uint32_t FUN_141932fa0(void* obj);
-
-uint32_t FUN_1417dae20(Object_1417dae20* obj)
+struct hkVariantDataUtil
 {
-    void* other = obj->unk48;
+    static int getArraySize(void* arrayIn);
+};
+
+// src: PC_PDB_2019 0x1417dae20
+int hkDataArrayNative::getSize() const
+{
+    void* other = m_arrayObject;
     if (other != 0)
-        return FUN_141932fa0(other);
-    return obj->unk20;
+        return hkVariantDataUtil::getArraySize(other);
+    return m_arraySize;
 }
 }   // namespace f4m_1417dae20
 
 // @f4 0x1417dae40
 namespace f4m_1417dae40 {
-struct Obj_1417dae40
+class hkTypeManager
 {
-    char pad[56];
-    __int64 f;
+public:
+    struct Type;
 };
 
-__int64 FUN_1417dae40(Obj_1417dae40* p)
+class hkDataArrayNative
 {
-    return p->f;
+public:
+    virtual ~hkDataArrayNative();
+    virtual hkTypeManager::Type* getType() const;   // slot 1 in the game
+
+    char pad08[0x30];
+    hkTypeManager::Type* m_dataType;   // 0x38
+};
+
+// src: PC_PDB_2019 0x1417dae40
+hkTypeManager::Type* hkDataArrayNative::getType() const
+{
+    return m_dataType;
 }
 }   // namespace f4m_1417dae40
 
@@ -1383,18 +1408,26 @@ class hkTypeManager & hkDataWorldNative::getTypeManager()
 
 // @f4 0x1417dae60
 namespace f4m_1417dae60 {
-struct Object;
-
-struct Object
+class hkClassMember
 {
-    uint8_t pad0[0x28];
-    int m28; // +0x28
+public:
+    enum Type : int;
 };
 
-
-int FUN_1417dae60(Object* apArg1)
+class hkDataArrayNative
 {
-    return (((unsigned int)(apArg1->m28 - 9)) > 1 ? 4 : 8);
+public:
+    virtual ~hkDataArrayNative();
+    virtual int getUnderlyingIntegerSize() const;   // slot 9 in the game
+
+    char pad08[0x20];
+    hkClassMember::Type m_nativeType;   // 0x28
+};
+
+// src: PC_PDB_2019 0x1417dae60
+int hkDataArrayNative::getUnderlyingIntegerSize() const
+{
+    return (((unsigned int)(m_nativeType - 9)) > 1 ? 4 : 8);
 }
 }   // namespace f4m_1417dae60
 

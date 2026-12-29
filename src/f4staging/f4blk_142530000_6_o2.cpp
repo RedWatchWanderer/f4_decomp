@@ -767,27 +767,51 @@ int FUN_1425368e0()
 
 // @f4 0x142536920
 namespace f4m_142536920 {
-class MovementMessageBlocked;
+class BSPathingStreamWrite;
 
-void FUN_142536920(MovementMessageBlocked*)
+class MovementMessageBlocked
+{
+public:
+    virtual ~MovementMessageBlocked();
+    virtual void Write(BSPathingStreamWrite&) const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142536920
+void MovementMessageBlocked::Write(BSPathingStreamWrite&) const
 {
 }
 }   // namespace f4m_142536920
 
 // @f4 0x142536930
 namespace f4m_142536930 {
-class MovementMessageBlocked;
+class BSPathingStreamRead;
 
-void FUN_142536930(MovementMessageBlocked*)
+class MovementMessageBlocked
+{
+public:
+    virtual ~MovementMessageBlocked();
+    virtual void Read(BSPathingStreamRead&);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x142536930
+void MovementMessageBlocked::Read(BSPathingStreamRead&)
 {
 }
 }   // namespace f4m_142536930
 
 // @f4 0x142536940
 namespace f4m_142536940 {
-class MovementMessageBlocked;
+class BSPathingNumericIDVisitor;
 
-void FUN_142536940(MovementMessageBlocked*)
+class MovementMessageBlocked
+{
+public:
+    virtual ~MovementMessageBlocked();
+    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142536940
+void MovementMessageBlocked::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
 }   // namespace f4m_142536940

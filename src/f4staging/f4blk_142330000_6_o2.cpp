@@ -26,9 +26,19 @@ void FUN_142336010(Object* apThis)
 
 // @f4 0x142336020
 namespace f4m_142336020 {
-// Does nothing (an empty override or callback).
-void FUN_142336020()
+namespace Scaleform {
+namespace Render {
+class HAL
 {
+protected:
+    void checkState_EmitWarnings(unsigned int stateFlags, const char* funcName);
+};
+
+// src: PC_PDB_2019 0x142336020
+void HAL::checkState_EmitWarnings(unsigned int stateFlags, const char* funcName)
+{
+}
+}
 }
 }   // namespace f4m_142336020
 
@@ -44,17 +54,43 @@ void FUN_142336030(unsigned __int64 auiArg0)
 
 // @f4 0x142336050
 namespace f4m_142336050 {
-// Does nothing (an empty override or callback).
-void FUN_142336050()
+namespace Scaleform {
+namespace Render {
+class FilterPrimitive;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+    virtual void drawCachedFilter(FilterPrimitive*);   // slot 50 in the game
+};
+
+// src: PC_PDB_2019 0x142336050
+void HAL::drawCachedFilter(FilterPrimitive*)
+{
+}
+}
 }
 }   // namespace f4m_142336050
 
 // @f4 0x1423361b0
 namespace f4m_1423361b0 {
-// Does nothing (an empty override or callback).
-void FUN_1423361b0()
+namespace Scaleform {
+namespace Render {
+class HAL
 {
+public:
+    struct FilterStackEntry;
+
+    virtual ~HAL();
+    virtual void drawUncachedFilter(const HAL::FilterStackEntry&);   // slot 49 in the game
+};
+
+// src: PC_PDB_2019 0x1423361b0
+void HAL::drawUncachedFilter(const HAL::FilterStackEntry&)
+{
+}
+}
 }
 }   // namespace f4m_1423361b0
 
@@ -260,17 +296,45 @@ void FUN_142336390(Object* apThis)
 
 // @f4 0x142336400
 namespace f4m_142336400 {
-// Does nothing (an empty override or callback).
-void FUN_142336400()
+namespace Scaleform {
+namespace Render {
+enum ProfilerUniform : int;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+protected:
+    virtual void profilerApplyUniform(ProfilerUniform uniform, unsigned int components, float* values);   // slot 76 in the game
+};
+
+// src: PC_PDB_2019 0x142336400
+void HAL::profilerApplyUniform(ProfilerUniform uniform, unsigned int components, float* values)
+{
+}
+}
 }
 }   // namespace f4m_142336400
 
 // @f4 0x142336410
 namespace f4m_142336410 {
-// Does nothing (an empty override or callback).
-void FUN_142336410()
+namespace Scaleform {
+namespace Render {
+class CacheablePrimitive;
+
+class HAL
 {
+public:
+    virtual ~HAL();
+protected:
+    virtual void profilerDrawCacheablePrimArea(const CacheablePrimitive* prim);   // slot 77 in the game
+};
+
+// src: PC_PDB_2019 0x142336410
+void HAL::profilerDrawCacheablePrimArea(const CacheablePrimitive* prim)
+{
+}
+}
 }
 }   // namespace f4m_142336410
 

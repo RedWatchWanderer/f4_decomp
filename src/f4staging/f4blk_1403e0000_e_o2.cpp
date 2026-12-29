@@ -647,8 +647,14 @@ extern "C" void FUN_1403eeb50(void* self, uint8_t flag)
 
 // @f4 0x1403eef00
 namespace f4m_1403eef00 {
-// Does nothing (an empty override or callback).
-void FUN_1403eef00()
+class TESObjectREFR
+{
+public:
+    static void AdvanceDialogueMenu();
+};
+
+// src: PC_PDB_2019 0x1403eef00
+void TESObjectREFR::AdvanceDialogueMenu()
 {
 }
 }   // namespace f4m_1403eef00

@@ -520,33 +520,21 @@ void FUN_141295780()
 
 // @f4 0x141295790
 namespace f4m_141295790 {
-struct UnknownRecord
+namespace Interface3D {
+class Renderer
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    unsigned char unk4c;
-    unsigned char unk4d;
+public:
+    void Offscreen_Enable3D(bool aFlag);
+
+    char pad00[0x4d];
+    bool _Offscreen3DEnabled;   // 0x4D
 };
-void FUN_141295790(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x141295790
+void Renderer::Offscreen_Enable3D(bool aFlag)
 {
-    record->unk4d = value;
+    _Offscreen3DEnabled = aFlag;
+}
 }
 }   // namespace f4m_141295790
 
@@ -568,24 +556,45 @@ void FUN_1412957b0()
 
 // @f4 0x1412957c0
 namespace f4m_1412957c0 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    void* m_value;
+class TESObjectREFR;
+
+class Inventory3DManager
+{
+public:
+    virtual ~Inventory3DManager();
+    bool QActive() const;
+
+    char pad08[0xa8];
+    TESObjectREFR* pTempRef;   // 0xB0
 };
 
-bool FUN_1412957c0(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x1412957c0
+bool Inventory3DManager::QActive() const
+{
+    return pTempRef != NULL;
+}
 }   // namespace f4m_1412957c0
 
 // @f4 0x1412957d0
 namespace f4m_1412957d0 {
-struct Object {
-    uint8_t pad0[0xd8];
-    void* field;
+class TESBoundObject;
+
+namespace nsInventory3DManager {
+class NewInventoryMenuItemLoadTask
+{
+public:
+    virtual ~NewInventoryMenuItemLoadTask();
+    TESBoundObject* QBound() const;
+
+    char pad08[0xd0];
+    TESBoundObject* pBound;   // 0xD8
 };
 
-void* FUN_1412957d0(Object* obj)
+// src: PC_PDB_2019 0x1412957d0
+TESBoundObject* NewInventoryMenuItemLoadTask::QBound() const
 {
-    return obj->field;
+    return pBound;
+}
 }
 }   // namespace f4m_1412957d0
 

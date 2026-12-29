@@ -89,25 +89,33 @@ void FUN_1422ec600(Object* apArg1)
 
 // @f4 0x1422ec610
 namespace f4m_1422ec610 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class DrawTextManagerImpl
 {
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+public:
+    char pad00[0x68];
+    unsigned char RTFlags;   // 0x68
 };
 
-struct Object2
+class DrawTextManager
 {
-    uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
+public:
+    virtual ~DrawTextManager();
+protected:
+    bool IsBeginDisplayInvokedFlagSet() const;
+
+public:
+    char pad08[0x10];
+    DrawTextManagerImpl* pImpl;   // 0x18
 };
 
-
-int FUN_1422ec610(Object* apArg1)
+// src: PC_PDB_2019 0x1422ec610
+bool DrawTextManager::IsBeginDisplayInvokedFlagSet() const
 {
-    return apArg1->m18->m68 & 1;
+    return pImpl->RTFlags & 1;
+}
+}
 }
 }   // namespace f4m_1422ec610
 

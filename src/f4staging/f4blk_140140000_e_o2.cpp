@@ -441,8 +441,15 @@ TESContainer::~TESContainer()
 
 // @f4 0x14014e570
 namespace f4m_14014e570 {
-// Does nothing (an empty override or callback).
-void FUN_14014e570()
+class TESContainer
+{
+public:
+    virtual ~TESContainer();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14014e570
+void TESContainer::InitializeDataComponent()
 {
 }
 }   // namespace f4m_14014e570

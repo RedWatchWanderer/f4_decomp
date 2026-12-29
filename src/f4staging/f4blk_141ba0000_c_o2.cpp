@@ -6,12 +6,25 @@
 
 // @f4 0x141bac020
 namespace f4m_141bac020 {
-void FUN_141ba39d0();
+class NiStream;
 
-void FUN_141bac020(void)
+class NiAVObject
 {
-    FUN_141ba39d0();
-    return;
+public:
+    virtual ~NiAVObject();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiCamera : public NiAVObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bac020
+bool NiCamera::RegisterStreamables(NiStream& kStream)
+{
+    return NiAVObject::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bac020
 

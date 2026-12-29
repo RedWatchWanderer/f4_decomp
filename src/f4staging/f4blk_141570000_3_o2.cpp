@@ -1140,18 +1140,20 @@ int FUN_141573a80::get() const
 
 // @f4 0x141573a90
 namespace f4m_141573a90 {
-struct Object;
-
-struct Object
+namespace hkcdStaticTree {
+struct Codec3Axis6
 {
-    uint8_t pad0[0x3];
-    unsigned char m3; // +0x3
+    unsigned int isInternal() const;
+
+    char pad00[0x3];
+    unsigned char m_hiData;   // 0x3
 };
 
-
-int FUN_141573a90(Object* apArg1)
+// src: PC_PDB_2019 0x141573a90
+unsigned int Codec3Axis6::isInternal() const
 {
-    return apArg1->m3 & 0x80;
+    return m_hiData & 0x80;
+}
 }
 }   // namespace f4m_141573a90
 

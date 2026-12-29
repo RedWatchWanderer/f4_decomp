@@ -394,13 +394,17 @@ float FUN_1408c5be0(const void* shape, SphereShape* sphere)
 
 // @f4 0x1408c5c20
 namespace f4m_1408c5c20 {
-float FUN_1408c6ea0(const void* first, const void* second);  // squared distance between the two shapes
+namespace CombatMathUtilities {
+class AABB;
 
-// src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
-float FUN_1408c5c20(const void* shapeA, const void* shapeB)
+float CalculateDistanceSquared(const AABB& arAABB1, const AABB& arAABB2);
+
+// src: PC_PDB_2019 0x1408c5c20
+float CalculateDistance(const AABB& arAABB1, const AABB& arAABB2)
 {
-    float distanceSquared = FUN_1408c6ea0(shapeA, shapeB);
+    float distanceSquared = CalculateDistanceSquared(arAABB1, arAABB2);
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
+}
 }
 }   // namespace f4m_1408c5c20
 

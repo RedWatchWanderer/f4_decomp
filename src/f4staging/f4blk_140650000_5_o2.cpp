@@ -180,13 +180,21 @@ void FUN_140655180(Object* apArg1, void* apArg2)
 
 // @f4 0x140655250
 namespace f4m_140655250 {
-void FUN_140651ae0(void*);
-void FUN_140657800(void*);
+class BGSLoadGameBuffer;
 
-void FUN_140655250(void* apArg1)
+class Sky
 {
-    FUN_140651ae0(apArg1);
-    FUN_140657800(apArg1);
+public:
+    void ResetWeather();
+    void ClearSavedWeatherState();
+    void Revert(BGSLoadGameBuffer*);
+};
+
+// src: PC_PDB_2019 0x140655250
+void Sky::Revert(BGSLoadGameBuffer*)
+{
+    ResetWeather();
+    ClearSavedWeatherState();
 }
 }   // namespace f4m_140655250
 

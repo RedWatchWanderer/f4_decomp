@@ -478,8 +478,14 @@ void TESObjectCELL::FillLootBag(TESObjectREFR* apBagRef)
 
 // @f4 0x1403bd5e0
 namespace f4m_1403bd5e0 {
-// Always false (a trivial override).
-bool FUN_1403bd5e0()
+class TESObjectCELL
+{
+public:
+    static bool CheckNeedLootBag();
+};
+
+// src: PC_PDB_2019 0x1403bd5e0
+bool TESObjectCELL::CheckNeedLootBag()
 {
     return false;
 }

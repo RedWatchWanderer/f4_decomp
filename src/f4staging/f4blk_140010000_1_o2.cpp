@@ -650,8 +650,15 @@ void FUN_140011710(void)
 
 // @f4 0x140011720
 namespace f4m_140011720 {
-// BGSProcedureBase vtable slot 33 (RTTI): always answers true.
-bool FUN_140011720()
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual bool CanHaveFlagOverrides() const;   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x140011720
+bool BGSProcedureBase::CanHaveFlagOverrides() const
 {
     return true;
 }
@@ -675,8 +682,17 @@ bool BGSProcedureBase::FUN_140011730()
 
 // @f4 0x140011740
 namespace f4m_140011740 {
-// Does nothing (an empty override or callback).
-void FUN_140011740()
+class BGSProcedureCleanUpContext;
+
+class IProcedureTreeExecState
+{
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual void CleanUp(BGSProcedureCleanUpContext&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140011740
+void IProcedureTreeExecState::CleanUp(BGSProcedureCleanUpContext&)
 {
 }
 }   // namespace f4m_140011740
@@ -704,8 +720,15 @@ void BGSProcedureBase_ParameterArray_ParameterArray::Clear(bool freeMemory)
 
 // @f4 0x140011780
 namespace f4m_140011780 {
-// Always true (a trivial override).
-bool FUN_140011780()
+class IProcedure
+{
+public:
+    virtual ~IProcedure();
+    virtual bool Compare(IProcedure*);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140011780
+bool IProcedure::Compare(IProcedure*)
 {
     return true;
 }
@@ -735,8 +758,15 @@ void FUN_140011790(TargetObject* object, void* value, void* context, void** sour
 
 // @f4 0x1400117e0
 namespace f4m_1400117e0 {
-// Does nothing (an empty override or callback).
-void FUN_1400117e0()
+class IProcedure
+{
+public:
+    virtual ~IProcedure();
+    virtual void Copy(IProcedure*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1400117e0
+void IProcedure::Copy(IProcedure*)
 {
 }
 }   // namespace f4m_1400117e0
@@ -1074,8 +1104,15 @@ bool BGSProcedureBase::FUN_140011b30()
 
 // @f4 0x140011b40
 namespace f4m_140011b40 {
-// Always false (a trivial override).
-bool FUN_140011b40()
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual bool GetCombatProcedure() const;   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x140011b40
+bool BGSProcedureBase::GetCombatProcedure() const
 {
     return false;
 }
@@ -1083,8 +1120,15 @@ bool FUN_140011b40()
 
 // @f4 0x140011b50
 namespace f4m_140011b50 {
-// BGSProcedureBase vtable slot 23 (RTTI): always answers false.
-bool FUN_140011b50()
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x140011b50
+bool BGSProcedureBase::GetContinueWhenDone() const
 {
     return false;
 }
@@ -1160,10 +1204,19 @@ void* BGSPackageDataTypeCheckTargetRef::FUN_140011b90()
 
 // @f4 0x140011ba0
 namespace f4m_140011ba0 {
-// IProcedureTreeExecState vtable slot 3 (RTTI): returns no object.
-void* FUN_140011ba0()
+class BGSTopicSubtypeUnion;
+
+class IProcedureTreeExecState
 {
-    return 0;
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual const BGSTopicSubtypeUnion* GetDialogueTopicSelection() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140011ba0
+const BGSTopicSubtypeUnion* IProcedureTreeExecState::GetDialogueTopicSelection() const
+{
+    return NULL;
 }
 }   // namespace f4m_140011ba0
 
@@ -1233,18 +1286,22 @@ void* ScatterTableFindValue_140011bc0(Owner_140011bc0* table, const uint64_t& ke
 
 // @f4 0x140011c50
 namespace f4m_140011c50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class BGSPackageFlagOverrides;
+
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual const BGSPackageFlagOverrides* GetFlagOverrides() const;   // slot 28 in the game
+
+    char pad08[0x28];
+    BGSPackageFlagOverrides* pFlagOverrides;   // 0x30
 };
 
-void* FUN_140011c50(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x140011c50
+const BGSPackageFlagOverrides* BGSProcedureBase::GetFlagOverrides() const
+{
+    return pFlagOverrides;
 }
 }   // namespace f4m_140011c50
 
@@ -1282,10 +1339,19 @@ ObjectRefHandle BGSProcedureBase::FUN_140011c60() const
 
 // @f4 0x140011c70
 namespace f4m_140011c70 {
-// IProcedureTreeExecState vtable slot 4 (RTTI): returns no object.
-void* FUN_140011c70()
+class IAIWorldLocation;
+
+class IProcedureTreeExecState
 {
-    return 0;
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual const IAIWorldLocation* GetHoldPositionLocation() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140011c70
+const IAIWorldLocation* IProcedureTreeExecState::GetHoldPositionLocation() const
+{
+    return NULL;
 }
 }   // namespace f4m_140011c70
 
@@ -1307,8 +1373,15 @@ bool BGSProcedureBase::FUN_140011c80()
 
 // @f4 0x140011c90
 namespace f4m_140011c90 {
-// Always true (a trivial override).
-bool FUN_140011c90()
+class BGSProcedureHeadtrack
+{
+public:
+    virtual ~BGSProcedureHeadtrack();
+    virtual bool GetMentalOnly() const;   // slot 32 in the game
+};
+
+// src: PC_PDB_2019 0x140011c90
+bool BGSProcedureHeadtrack::GetMentalOnly() const
 {
     return true;
 }
@@ -1368,8 +1441,15 @@ uint8_t FUN_140011d00(uint32_t unused, uint32_t index) {
 
 // @f4 0x140011d20
 namespace f4m_140011d20 {
-// Always false (a trivial override).
-bool FUN_140011d20()
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual bool GetSandbox() const;   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x140011d20
+bool BGSProcedureBase::GetSandbox() const
 {
     return false;
 }
@@ -1377,15 +1457,20 @@ bool FUN_140011d20()
 
 // @f4 0x140011d30
 namespace f4m_140011d30 {
-struct FUN_140011d30_Object {
-    uint8_t base[0x28];
-    uint32_t flags;
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual bool GetSuccessCompletesPackage() const;   // slot 22 in the game
+
+    char pad08[0x20];
+    unsigned int uiFlags;   // 0x28
 };
 
-// Returns the lowest flag bit of the object.
-uint32_t FUN_140011d30(FUN_140011d30_Object* object)
+// src: PC_PDB_2019 0x140011d30
+bool BGSProcedureBase::GetSuccessCompletesPackage() const
 {
-    return object->flags & 1;
+    return uiFlags & 1;
 }
 }   // namespace f4m_140011d30
 
@@ -1450,9 +1535,17 @@ unsigned char* FUN_140011d60()
 
 // @f4 0x140011dc0
 namespace f4m_140011dc0 {
-class BGSProcedureBase;
+class BGSProcessContext;
 
-bool FUN_140011dc0(const BGSProcedureBase*)
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual bool GetWarningToLeave(BGSProcessContext&) const;   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x140011dc0
+bool BGSProcedureBase::GetWarningToLeave(BGSProcessContext&) const
 {
     return false;
 }
@@ -1511,8 +1604,17 @@ uint32_t HashTable::FUN_140011e10(uint32_t hash)
 
 // @f4 0x140011e20
 namespace f4m_140011e20 {
-// Does nothing (an empty override or callback).
-void FUN_140011e20()
+class BGSProcessContext;
+
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual void InitActorAnimPose(BGSProcessContext&) const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x140011e20
+void BGSProcedureBase::InitActorAnimPose(BGSProcessContext&) const
 {
 }
 }   // namespace f4m_140011e20
@@ -1558,16 +1660,34 @@ void BGSProcedureBase::FUN_140011e40()
 
 // @f4 0x140011e50
 namespace f4m_140011e50 {
-// Does nothing (an empty override or callback).
-void FUN_140011e50()
+class BGSProcessContext;
+
+class IProcedure
+{
+public:
+    virtual ~IProcedure();
+    virtual void InitExecState(BGSProcessContext&) const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x140011e50
+void IProcedure::InitExecState(BGSProcessContext&) const
 {
 }
 }   // namespace f4m_140011e50
 
 // @f4 0x140011e60
 namespace f4m_140011e60 {
-// Does nothing (an empty override or callback).
-void FUN_140011e60()
+class BGSLoadFormBuffer;
+
+class IProcedureTreeExecState
+{
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140011e60
+void IProcedureTreeExecState::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
 }   // namespace f4m_140011e60
@@ -1606,8 +1726,15 @@ void C::FUN_140011e70(void* items)
 
 // @f4 0x140011e90
 namespace f4m_140011e90 {
-// Always false (a trivial override).
-bool FUN_140011e90()
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+    virtual bool IsForceGreet() const;   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x140011e90
+bool BGSProcedureBase::IsForceGreet() const
 {
     return false;
 }
@@ -1615,16 +1742,35 @@ bool FUN_140011e90()
 
 // @f4 0x140011ea0
 namespace f4m_140011ea0 {
-// Does nothing (an empty override or callback).
-void FUN_140011ea0()
+class TESFile;
+
+class IProcedure
+{
+public:
+    virtual ~IProcedure();
+    virtual void Load(TESFile*);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140011ea0
+void IProcedure::Load(TESFile*)
 {
 }
 }   // namespace f4m_140011ea0
 
 // @f4 0x140011eb0
 namespace f4m_140011eb0 {
-// Does nothing (an empty override or callback).
-void FUN_140011eb0()
+class BGSLoadFormBuffer;
+class CustomActorPackageData;
+
+class IProcedureTreeExecState
+{
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual void LoadGame(BGSLoadFormBuffer*, CustomActorPackageData*);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140011eb0
+void IProcedureTreeExecState::LoadGame(BGSLoadFormBuffer*, CustomActorPackageData*)
 {
 }
 }   // namespace f4m_140011eb0

@@ -806,13 +806,20 @@ bool FUN_140d69960_Ref::FUN_140d69960() const
 
 // @f4 0x140d69990
 namespace f4m_140d69990 {
-extern unsigned char DAT_143791d71;
-extern unsigned char DAT_145ac65bb;
+extern bool DAT_145ac65bb;   // TextureUpdateStage::bEnabledS
+extern bool DAT_143791d71;   // TextureUpdateStage::bRestrictedS
 
-void FUN_140d69990()
+class Main
 {
-    DAT_145ac65bb = 1;
-    DAT_143791d71 = 0;
+public:
+    static void EnableTextureUpdate();
+};
+
+// src: PC_PDB_2019 0x140d69990
+void Main::EnableTextureUpdate()
+{
+    DAT_145ac65bb = true;
+    DAT_143791d71 = false;
 }
 }   // namespace f4m_140d69990
 

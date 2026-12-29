@@ -623,22 +623,31 @@ BGSStoryTeller* FUN_1407f8980(BGSStoryTeller* teller)
 
 // @f4 0x1407f8d10
 namespace f4m_1407f8d10 {
-struct Object;
+template <class T>
+class BSTEventSource;
+enum BSEventNotifyControl { Continue, Stop };
 
-// A packed key.  src: reasoned name
-struct Key {
-    uint32_t id;
-    uint16_t index;
-    uint8_t kind;
+struct TESQuestStageItemDoneEvent
+{
+    unsigned int uiQuestFormID;   // 0x0
+    unsigned short usStageID;   // 0x4
+    unsigned char ucItemID;   // 0x6
 };
 
-void FUN_1407fafd0(Object* object, uint32_t id, uint16_t index, uint8_t kind);
-
-// Unpacks the key for the call; continues with 0.
-int FUN_1407f8d10(Object* object, const Key* key)
+class BGSStoryTeller
 {
-    FUN_1407fafd0(object, key->id, key->index, key->kind);
-    return 0;
+public:
+    virtual ~BGSStoryTeller();
+    virtual BSEventNotifyControl ProcessEvent(const TESQuestStageItemDoneEvent& arEvt, BSTEventSource<TESQuestStageItemDoneEvent>*);   // slot 1 in the game
+protected:
+    void RemoveWaitingStageForQuest(unsigned int auiQuestID, unsigned int auiStageID, unsigned int auiStageItemID);
+};
+
+// src: PC_PDB_2019 0x1407f8d10
+BSEventNotifyControl BGSStoryTeller::ProcessEvent(const TESQuestStageItemDoneEvent& arEvt, BSTEventSource<TESQuestStageItemDoneEvent>*)
+{
+    RemoveWaitingStageForQuest(arEvt.uiQuestFormID, arEvt.usStageID, arEvt.ucItemID);
+    return Continue;
 }
 }   // namespace f4m_1407f8d10
 

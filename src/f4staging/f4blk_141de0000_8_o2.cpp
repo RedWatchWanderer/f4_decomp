@@ -1195,9 +1195,18 @@ void FUN_141de8a30() {
 
 // @f4 0x141de8a40
 namespace f4m_141de8a40 {
-extern unsigned char DAT_146569ed0[];
+class hkClass;
 
-void* FUN_141de8a40()
+extern const hkClass DAT_146569ed0;   // hkMultiThreadCheckClass
+
+class hkMultiThreadCheck
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8a40
+const hkClass& hkMultiThreadCheck::staticClass()
 {
     return DAT_146569ed0;
 }
@@ -1212,9 +1221,17 @@ void FUN_141de8a50() {
 
 // @f4 0x141de8a60
 namespace f4m_141de8a60 {
-extern unsigned char DAT_146569f70[];
+class hkClass;
 
-void* FUN_141de8a60()
+extern const hkClass DAT_146569f70;   // hkbAiControlControlDataBlendableClass
+
+struct hkbAiControlControlDataBlendable
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8a60
+const hkClass& hkbAiControlControlDataBlendable::staticClass()
 {
     return DAT_146569f70;
 }
@@ -1222,9 +1239,17 @@ void* FUN_141de8a60()
 
 // @f4 0x141de8a70
 namespace f4m_141de8a70 {
-extern unsigned char DAT_146569fc0[];
+class hkClass;
 
-void* FUN_141de8a70()
+extern const hkClass DAT_146569fc0;   // hkbAiControlControlDataNonBlendableClass
+
+struct hkbAiControlControlDataNonBlendable
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8a70
+const hkClass& hkbAiControlControlDataNonBlendable::staticClass()
 {
     return DAT_146569fc0;
 }
@@ -1232,9 +1257,17 @@ void* FUN_141de8a70()
 
 // @f4 0x141de8a80
 namespace f4m_141de8a80 {
-extern unsigned char DAT_146569f20[];
+class hkClass;
 
-void* FUN_141de8a80()
+extern const hkClass DAT_146569f20;   // hkbAiControlControlDataClass
+
+struct hkbAiControlControlData
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8a80
+const hkClass& hkbAiControlControlData::staticClass()
 {
     return DAT_146569f20;
 }
@@ -1360,9 +1393,17 @@ void* FUN_141de8b40(__int64, void* p)
 
 // @f4 0x141de8b50
 namespace f4m_141de8b50 {
-extern unsigned char DAT_14656a010[];
+class hkClass;
 
-void* FUN_141de8b50()
+extern const hkClass DAT_14656a010;   // hkPackedVector3Class
+
+struct hkPackedVector3
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8b50
+const hkClass& hkPackedVector3::staticClass()
 {
     return DAT_14656a010;
 }
@@ -1370,9 +1411,17 @@ void* FUN_141de8b50()
 
 // @f4 0x141de8b60
 namespace f4m_141de8b60 {
-extern unsigned char DAT_14656a060[];
+class hkClass;
 
-void* FUN_141de8b60()
+extern const hkClass DAT_14656a060;   // hkPackedVector8_3Class
+
+struct hkPackedVector8_3
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8b60
+const hkClass& hkPackedVector8_3::staticClass()
 {
     return DAT_14656a060;
 }
@@ -1394,9 +1443,17 @@ void FUN_141de8b80() {
 
 // @f4 0x141de8b90
 namespace f4m_141de8b90 {
-extern unsigned char DAT_14656a0b0[];
+class hkClass;
 
-void* FUN_141de8b90()
+extern const hkClass DAT_14656a0b0;   // hkQTransformClass
+
+struct hkQTransform
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8b90
+const hkClass& hkQTransform::staticClass()
 {
     return DAT_14656a0b0;
 }
@@ -1459,9 +1516,18 @@ void * hkQTransform::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8bf0
 namespace f4m_141de8bf0 {
-extern unsigned char DAT_14656a100[];
+class hkClass;
 
-void* FUN_141de8bf0()
+extern const hkClass DAT_14656a100;   // hkQTransformfClass
+
+class hkQTransformf
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8bf0
+const hkClass& hkQTransformf::staticClass()
 {
     return DAT_14656a100;
 }
@@ -1496,9 +1562,18 @@ void * hkQTransformf::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8c30
 namespace f4m_141de8c30 {
-extern unsigned char DAT_14656a150[];
+class hkClass;
 
-void* FUN_141de8c30()
+extern const hkClass DAT_14656a150;   // hkbContextClass
+
+class hkbContext
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8c30
+const hkClass& hkbContext::staticClass()
 {
     return DAT_14656a150;
 }
@@ -1517,9 +1592,18 @@ void FUN_141de8c40(void)
 
 // @f4 0x141de8c50
 namespace f4m_141de8c50 {
-extern unsigned char DAT_14656a1a0[];
+class hkClass;
 
-void* FUN_141de8c50()
+extern const hkClass DAT_14656a1a0;   // hkbDefaultMessageLogClass
+
+class hkbDefaultMessageLog
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8c50
+const hkClass& hkbDefaultMessageLog::staticClass()
 {
     return DAT_14656a1a0;
 }
@@ -1568,9 +1652,17 @@ void * hkbDefaultMessageLog::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8ca0
 namespace f4m_141de8ca0 {
-extern unsigned char DAT_14656a240[];
+class hkClass;
 
-void* FUN_141de8ca0()
+extern const hkClass DAT_14656a240;   // hkSimplePropertyValueClass
+
+struct hkSimplePropertyValue
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8ca0
+const hkClass& hkSimplePropertyValue::staticClass()
 {
     return DAT_14656a240;
 }
@@ -1578,9 +1670,18 @@ void* FUN_141de8ca0()
 
 // @f4 0x141de8cb0
 namespace f4m_141de8cb0 {
-extern unsigned char DAT_14656a1f0[];
+class hkClass;
 
-void* FUN_141de8cb0()
+extern const hkClass DAT_14656a1f0;   // hkSimplePropertyClass
+
+class hkSimpleProperty
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8cb0
+const hkClass& hkSimpleProperty::staticClass()
 {
     return DAT_14656a1f0;
 }
@@ -1648,9 +1749,18 @@ void * hkSimpleProperty::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8d20
 namespace f4m_141de8d20 {
-extern unsigned char DAT_14656a290[];
+class hkClass;
 
-void* FUN_141de8d20()
+extern const hkClass DAT_14656a290;   // hkSphereClass
+
+class hkSphere
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8d20
+const hkClass& hkSphere::staticClass()
 {
     return DAT_14656a290;
 }
@@ -1665,9 +1775,18 @@ void FUN_141de8d30() {
 
 // @f4 0x141de8d40
 namespace f4m_141de8d40 {
-extern unsigned char DAT_14656a2e0[];
+class hkClass;
 
-void* FUN_141de8d40()
+extern const hkClass DAT_14656a2e0;   // hkSweptTransformfClass
+
+class hkSweptTransformf
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8d40
+const hkClass& hkSweptTransformf::staticClass()
 {
     return DAT_14656a2e0;
 }
@@ -1682,9 +1801,22 @@ void FUN_141de8d50() {
 
 // @f4 0x141de8d60
 namespace f4m_141de8d60 {
-extern unsigned char DAT_14656a330[];
+class hkClass;
 
-void* FUN_141de8d60()
+extern const hkClass DAT_14656a330;   // hkTraceStreamTitleClass
+
+class hkTraceStream
+{
+public:
+    struct Title
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141de8d60
+const hkClass& hkTraceStream::Title::staticClass()
 {
     return DAT_14656a330;
 }
@@ -1699,9 +1831,17 @@ void FUN_141de8d70() {
 
 // @f4 0x141de8d80
 namespace f4m_141de8d80 {
-extern unsigned char DAT_14656a380[];
+class hkClass;
 
-void* FUN_141de8d80()
+extern const hkClass DAT_14656a380;   // hkbFootIkControlDataClass
+
+struct hkbFootIkControlData
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8d80
+const hkClass& hkbFootIkControlData::staticClass()
 {
     return DAT_14656a380;
 }
@@ -1764,9 +1904,18 @@ void * hkbFootIkControlData::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8de0
 namespace f4m_141de8de0 {
-extern unsigned char DAT_14656a3d0[];
+class hkClass;
 
-void* FUN_141de8de0()
+extern const hkClass DAT_14656a3d0;   // hkpVelocityConstraintMotorClass
+
+class hkpVelocityConstraintMotor
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8de0
+const hkClass& hkpVelocityConstraintMotor::staticClass()
 {
     return DAT_14656a3d0;
 }
@@ -1966,9 +2115,17 @@ void * hkUuid::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8f60
 namespace f4m_141de8f60 {
-extern unsigned char DAT_14656a4a0[];
+class hkClass;
 
-void* FUN_141de8f60()
+extern const hkClass DAT_14656a4a0;   // hkbFootIkGainsClass
+
+struct hkbFootIkGains
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8f60
+const hkClass& hkbFootIkGains::staticClass()
 {
     return DAT_14656a4a0;
 }
@@ -2003,9 +2160,18 @@ void * hkbFootIkGains::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8fa0
 namespace f4m_141de8fa0 {
-extern unsigned char DAT_14656a640[];
+class hkClass;
 
-void* FUN_141de8fa0()
+extern const hkClass DAT_14656a640;   // hkResourceBaseClass
+
+class hkResourceBase
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8fa0
+const hkClass& hkResourceBase::staticClass()
 {
     return DAT_14656a640;
 }
@@ -2013,9 +2179,18 @@ void* FUN_141de8fa0()
 
 // @f4 0x141de8fb0
 namespace f4m_141de8fb0 {
-extern unsigned char DAT_14656a6e0[];
+class hkClass;
 
-void* FUN_141de8fb0()
+extern const hkClass DAT_14656a6e0;   // hkResourceHandleClass
+
+class hkResourceHandle
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8fb0
+const hkClass& hkResourceHandle::staticClass()
 {
     return DAT_14656a6e0;
 }
@@ -2023,9 +2198,18 @@ void* FUN_141de8fb0()
 
 // @f4 0x141de8fc0
 namespace f4m_141de8fc0 {
-extern unsigned char DAT_14656a690[];
+class hkClass;
 
-void* FUN_141de8fc0()
+extern const hkClass DAT_14656a690;   // hkResourceContainerClass
+
+class hkResourceContainer
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8fc0
+const hkClass& hkResourceContainer::staticClass()
 {
     return DAT_14656a690;
 }
@@ -2033,9 +2217,18 @@ void* FUN_141de8fc0()
 
 // @f4 0x141de8fd0
 namespace f4m_141de8fd0 {
-extern unsigned char DAT_14656a5c0[];
+class hkClass;
 
-void* FUN_141de8fd0()
+extern const hkClass DAT_14656a5c0;   // hkMemoryResourceHandleClass
+
+class hkMemoryResourceHandle
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8fd0
+const hkClass& hkMemoryResourceHandle::staticClass()
 {
     return DAT_14656a5c0;
 }
@@ -2043,9 +2236,22 @@ void* FUN_141de8fd0()
 
 // @f4 0x141de8fe0
 namespace f4m_141de8fe0 {
-extern unsigned char DAT_14656a570[];
+class hkClass;
 
-void* FUN_141de8fe0()
+extern const hkClass DAT_14656a570;   // hkMemoryResourceHandleExternalLinkClass
+
+class hkMemoryResourceHandle
+{
+public:
+    struct ExternalLink
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141de8fe0
+const hkClass& hkMemoryResourceHandle::ExternalLink::staticClass()
 {
     return DAT_14656a570;
 }
@@ -2053,9 +2259,18 @@ void* FUN_141de8fe0()
 
 // @f4 0x141de8ff0
 namespace f4m_141de8ff0 {
-extern unsigned char DAT_14656a4f0[];
+class hkClass;
 
-void* FUN_141de8ff0()
+extern const hkClass DAT_14656a4f0;   // hkMemoryResourceContainerClass
+
+class hkMemoryResourceContainer
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8ff0
+const hkClass& hkMemoryResourceContainer::staticClass()
 {
     return DAT_14656a4f0;
 }

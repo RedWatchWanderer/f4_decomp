@@ -335,14 +335,22 @@ void* FUN_1400f74c0(Obj_1400f74c0* self, void* a, void* b, Vec2_1400f74c0* pos, 
 
 // @f4 0x1400f7a80
 namespace f4m_1400f7a80 {
-struct Object {
-    uint8_t pad0[0xd8];
-    void* field;
+class TESWorldSpace;
+
+class TES
+{
+public:
+    virtual ~TES();
+    TESWorldSpace* GetWorldSpace() const;
+
+    char pad08[0xd0];
+    TESWorldSpace* pWorldSpace;   // 0xD8
 };
 
-void* FUN_1400f7a80(Object* obj)
+// src: PC_PDB_2019 0x1400f7a80
+TESWorldSpace* TES::GetWorldSpace() const
 {
-    return obj->field;
+    return pWorldSpace;
 }
 }   // namespace f4m_1400f7a80
 

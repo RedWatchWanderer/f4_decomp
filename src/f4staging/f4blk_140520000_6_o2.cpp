@@ -7,8 +7,18 @@
 
 // @f4 0x140526260
 namespace f4m_140526260 {
-// Always true (a trivial override).
-bool FUN_140526260()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ResetPerformanceTimers(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526260
+bool Script::ResetPerformanceTimers(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -16,8 +26,18 @@ bool FUN_140526260()
 
 // @f4 0x140526270
 namespace f4m_140526270 {
-// Always true (a trivial override).
-bool FUN_140526270()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleDecalDebug(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526270
+bool Script::ToggleDecalDebug(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -108,8 +128,18 @@ bool FUN_1405262e0(void* a, void* b, void* c, void* d, void* e, void* f, void* g
 
 // @f4 0x140526370
 namespace f4m_140526370 {
-// Always true (a trivial override).
-bool FUN_140526370()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool TogglePrimitivesFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526370
+bool Script::TogglePrimitivesFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -117,14 +147,27 @@ bool FUN_140526370()
 
 // @f4 0x140526380
 namespace f4m_140526380 {
-// src: reasoned name
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
 
-void FUN_1401e4ee0();
-
-bool FUN_140526380()
+class ScreenSplatter
 {
-    FUN_1401e4ee0();
-    return 1;
+public:
+    static void Clear();
+};
+
+class Script
+{
+public:
+    static bool ClearScreenBlood(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526380
+bool Script::ClearScreenBlood(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    ScreenSplatter::Clear();
+    return true;
 }
 }   // namespace f4m_140526380
 
@@ -287,8 +330,18 @@ bool Cmd_SetRace_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
 
 // @f4 0x1405265b0
 namespace f4m_1405265b0 {
-// Always true (a trivial override).
-bool FUN_1405265b0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleActorMover(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1405265b0
+bool Script::ToggleActorMover(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -355,8 +408,18 @@ bool FUN_140526630(const SCRIPT_PARAMETER* parameters, const char* compiledParam
 
 // @f4 0x140526680
 namespace f4m_140526680 {
-// Always true (a trivial override).
-bool FUN_140526680()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleSPURenderBatchFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526680
+bool Script::ToggleSPURenderBatchFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -364,8 +427,18 @@ bool FUN_140526680()
 
 // @f4 0x140526690
 namespace f4m_140526690 {
-// Always true (a trivial override).
-bool FUN_140526690()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleSPUTransformUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526690
+bool Script::ToggleSPUTransformUpdateFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -373,8 +446,18 @@ bool FUN_140526690()
 
 // @f4 0x1405266a0
 namespace f4m_1405266a0 {
-// Always true (a trivial override).
-bool FUN_1405266a0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleSPUCullingFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1405266a0
+bool Script::ToggleSPUCullingFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -382,8 +465,18 @@ bool FUN_1405266a0()
 
 // @f4 0x1405266b0
 namespace f4m_1405266b0 {
-// Always true (a trivial override).
-bool FUN_1405266b0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ForceRSXCrashFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1405266b0
+bool Script::ForceRSXCrashFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -529,8 +622,18 @@ bool Cmd_SetTaskThreadUpdateSleep_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x140526b80
 namespace f4m_140526b80 {
-// Always true (a trivial override).
-bool FUN_140526b80()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool CreateSaveDataFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526b80
+bool Script::CreateSaveDataFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -538,8 +641,18 @@ bool FUN_140526b80()
 
 // @f4 0x140526b90
 namespace f4m_140526b90 {
-// Always true (a trivial override).
-bool FUN_140526b90()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool CreateGameDataFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x140526b90
+bool Script::CreateGameDataFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

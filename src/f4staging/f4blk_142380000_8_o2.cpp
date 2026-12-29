@@ -290,17 +290,45 @@ void Container::FUN_142388560(Callback* callback)
 
 // @f4 0x1423885d0
 namespace f4m_1423885d0 {
-// Does nothing (an empty override or callback).
-void FUN_1423885d0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+
+class StrokeSorter
 {
+public:
+    virtual ~StrokeSorter();
+    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1423885d0
+void StrokeSorter::Transform(Matrix2x4<float> const&)
+{
+}
+}
 }
 }   // namespace f4m_1423885d0
 
 // @f4 0x1423885e0
 namespace f4m_1423885e0 {
-// Does nothing (an empty override or callback).
-void FUN_1423885e0()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+
+class Stroker
 {
+public:
+    virtual ~Stroker();
+    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1423885e0
+void Stroker::Transform(Matrix2x4<float> const&)
+{
+}
+}
 }
 }   // namespace f4m_1423885e0
 

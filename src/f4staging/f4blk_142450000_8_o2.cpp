@@ -950,33 +950,41 @@ void AllocBitSet1::InitSegment(HeapSegment* seg)
 
 // @f4 0x142458920
 namespace f4m_142458920 {
-// One allocated block descriptor.  src: reasoned name
-struct Block
+namespace Scaleform {
+namespace Heap {
+struct HeapSegment
 {
-    uint8_t m_auGap00[0x38];
-    void* m_pMemory;   // 0x38
+    char pad00[0x38];
+    unsigned char* pData;   // 0x38
+};
+}
+}
+
+namespace Scaleform {
+namespace HeapPT {
+class FreeBin
+{
+public:
+    void Pull(unsigned char* node);
+
+    char pad00[0x620];
 };
 
-// The allocator embedded in the owner at +0x10.  src: reasoned name
-struct Allocator
+class AllocBitSet1
 {
-    uint8_t m_auData[8];
+public:
+    void ReleaseSegment(Scaleform::Heap::HeapSegment* seg);
+
+    char pad00[0x10];
+    FreeBin Bin;   // 0x10
 };
 
-// The object whose allocator returns the block.  src: reasoned name
-struct Owner
+// src: PC_PDB_2019 0x142458920
+void AllocBitSet1::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
 {
-    uint8_t m_auGap00[0x10];
-    Allocator m_kAllocator;   // 0x10
-};
-
-// Returns the block's memory to the allocator.  src: reasoned name
-extern "C" void FUN_1422f2770(Allocator* allocator, void* memory);
-
-// src: reasoned name — frees the block through the owner's allocator.
-void FUN_142458920(Owner* self, Block* block)
-{
-    FUN_1422f2770(&self->m_kAllocator, block->m_pMemory);
+    Bin.Pull(seg->pData);
+}
+}
 }
 }   // namespace f4m_142458920
 

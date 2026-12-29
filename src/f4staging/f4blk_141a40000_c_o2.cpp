@@ -38,22 +38,36 @@ void* FUN_141a4c220(void* apArg1, Object_141a4c220* apArg2, Object2_141a4c220* a
 
 // @f4 0x141a4c2f0
 namespace f4m_141a4c2f0 {
-struct Object;
+namespace hkbInternal {
+namespace LuaPlus {
+class LuaState;
 
-struct Object
+class LuaObject
 {
-    void* m0; // +0x0
-    uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
+public:
+    void AssignNil(LuaState* state);
+
+    LuaState* m_state;   // 0x0
+    char pad08[0x20];
 };
 
-void FUN_141a16480(void*, void*);
-void FUN_141a4be20(void*);
-
-void FUN_141a4c2f0(Object* apArg1)
+class LuaTableIterator
 {
-    FUN_141a16480(&apArg1->m28, apArg1->m0);
-    FUN_141a4be20(apArg1);
+public:
+    void Next();
+    void Reset();
+
+    LuaObject m_table;   // 0x0
+    LuaObject m_key;   // 0x28
+};
+
+// src: PC_PDB_2019 0x141a4c2f0
+void LuaTableIterator::Reset()
+{
+    m_key.AssignNil(m_table.m_state);
+    Next();
+}
+}
 }
 }   // namespace f4m_141a4c2f0
 

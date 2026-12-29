@@ -1336,25 +1336,29 @@ unsigned char FUN_1410c7d20(Object* apThis)
 
 // @f4 0x1410c7d50
 namespace f4m_1410c7d50 {
-struct Node
+class CombatBehaviorThread
 {
-    uint8_t unknown000[0x160];
-    Node* unknown160;
+public:
+    bool CheckParent(const CombatBehaviorThread* apThread) const;
+
+    char pad00[0x160];
+    CombatBehaviorThread* pParentThread;   // 0x160
 };
 
-bool FUN_1410c7d50(Node* object, Node* target)
+// src: PC_PDB_2019 0x1410c7d50
+bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* apThread) const
 {
-    Node* current = object->unknown160;
-    if (current != 0)
+    CombatBehaviorThread* current = pParentThread;
+    if (current != NULL)
     {
         do
         {
-            if (current == target)
+            if (current == apThread)
                 break;
-            current = current->unknown160;
-        } while (current != 0);
+            current = current->pParentThread;
+        } while (current != NULL);
     }
-    return current == target;
+    return current == apThread;
 }
 }   // namespace f4m_1410c7d50
 

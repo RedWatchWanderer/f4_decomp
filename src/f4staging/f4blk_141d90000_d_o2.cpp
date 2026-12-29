@@ -47,12 +47,36 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* wor
 
 // @f4 0x141d9dd30
 namespace f4m_141d9dd30 {
-bool FUN_141d9dd30(int type)
+enum COL_LAYER
 {
-    if (type == 4 || type == 5 || type == 6 || type == 7 ||
-        type == 10 || type == 11 || type == 12 ||
-        type == 16 || type == 17 ||
-        type == 22 || type == 23 || type == 24 || type == 29)
+    L_CLUTTER = 4,
+    L_WEAPON = 5,
+    L_PROJECTILE = 6,
+    L_SPELL = 7,
+    L_PROPS = 10,
+    L_WATER = 11,
+    L_TRIGGER = 12,
+    L_CLOUDTRAP = 16,
+    L_GROUND = 17,
+    L_ACTORZONE = 22,
+    L_PROJECTILEZONE = 23,
+    L_GASTRAP = 24,
+    L_CLUTTER_LARGE = 29,
+};   // only the values used here
+
+class bhkCharacterController
+{
+protected:
+    static bool CheckLayerPenetration(COL_LAYER aeLayer);
+};
+
+// src: PC_PDB_2019 0x141d9dd30
+bool bhkCharacterController::CheckLayerPenetration(COL_LAYER aeLayer)
+{
+    if (aeLayer == L_CLUTTER || aeLayer == L_WEAPON || aeLayer == L_PROJECTILE || aeLayer == L_SPELL ||
+        aeLayer == L_PROPS || aeLayer == L_WATER || aeLayer == L_TRIGGER ||
+        aeLayer == L_CLOUDTRAP || aeLayer == L_GROUND ||
+        aeLayer == L_ACTORZONE || aeLayer == L_PROJECTILEZONE || aeLayer == L_GASTRAP || aeLayer == L_CLUTTER_LARGE)
     {
         return false;
     }

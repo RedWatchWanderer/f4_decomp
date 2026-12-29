@@ -7,12 +7,18 @@
 
 // @f4 0x14055f130
 namespace f4m_14055f130 {
-void FUN_14055f570();
-
-void FUN_14055f130(void)
+class BGSBodyPartData
 {
-    FUN_14055f570();
-    return;
+public:
+    virtual ~BGSBodyPartData();
+    void ClearParts();
+    virtual void ClearData();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x14055f130
+void BGSBodyPartData::ClearData()
+{
+    ClearParts();
 }
 }   // namespace f4m_14055f130
 

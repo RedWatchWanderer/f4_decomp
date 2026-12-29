@@ -709,9 +709,26 @@ extern "C" void FUN_142415740(void* unused, uint8_t* out, Holder* holder)
 
 // @f4 0x142415760
 namespace f4m_142415760 {
-void FUN_142415760(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_gfx {
+class Extensions
 {
-    *result = 1;
+public:
+    void isScaleformGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x142415760
+void Extensions::isScaleformGet(bool& result)
+{
+    result = 1;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142415760
 

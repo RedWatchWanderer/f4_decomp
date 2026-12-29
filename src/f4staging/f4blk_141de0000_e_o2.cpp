@@ -341,9 +341,17 @@ void * hkcdFourAabb::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141dee340
 namespace f4m_141dee340 {
-extern unsigned char DAT_14656c9d0[];
+class hkClass;
 
-void* FUN_141dee340()
+extern const hkClass DAT_14656c9d0;   // hkcdStaticMeshTreeBaseClass
+
+struct hkcdStaticMeshTreeBase
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141dee340
+const hkClass& hkcdStaticMeshTreeBase::staticClass()
 {
     return DAT_14656c9d0;
 }
@@ -351,9 +359,21 @@ void* FUN_141dee340()
 
 // @f4 0x141dee350
 namespace f4m_141dee350 {
-extern unsigned char DAT_14656c930[];
+class hkClass;
 
-void* FUN_141dee350()
+extern const hkClass DAT_14656c930;   // hkcdStaticMeshTreeBaseSectionClass
+
+struct hkcdStaticMeshTreeBase
+{
+    struct Section
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141dee350
+const hkClass& hkcdStaticMeshTreeBase::Section::staticClass()
 {
     return DAT_14656c930;
 }
@@ -361,9 +381,25 @@ void* FUN_141dee350()
 
 // @f4 0x141dee360
 namespace f4m_141dee360 {
-extern unsigned char DAT_14656c840[];
+class hkClass;
 
-void* FUN_141dee360()
+extern const hkClass DAT_14656c840;   // hkcdStaticMeshTreeBaseSectionSharedVerticesClass
+
+struct hkcdStaticMeshTreeBase
+{
+    struct Section
+    {
+        struct SharedVertices
+        {
+            static const hkClass& staticClass();
+        };
+
+    };
+
+};
+
+// src: PC_PDB_2019 0x141dee360
+const hkClass& hkcdStaticMeshTreeBase::Section::SharedVertices::staticClass()
 {
     return DAT_14656c840;
 }
@@ -371,9 +407,25 @@ void* FUN_141dee360()
 
 // @f4 0x141dee370
 namespace f4m_141dee370 {
-extern unsigned char DAT_14656c890[];
+class hkClass;
 
-void* FUN_141dee370()
+extern const hkClass DAT_14656c890;   // hkcdStaticMeshTreeBaseSectionPrimitivesClass
+
+struct hkcdStaticMeshTreeBase
+{
+    struct Section
+    {
+        struct Primitives
+        {
+            static const hkClass& staticClass();
+        };
+
+    };
+
+};
+
+// src: PC_PDB_2019 0x141dee370
+const hkClass& hkcdStaticMeshTreeBase::Section::Primitives::staticClass()
 {
     return DAT_14656c890;
 }
@@ -381,9 +433,25 @@ void* FUN_141dee370()
 
 // @f4 0x141dee380
 namespace f4m_141dee380 {
-extern unsigned char DAT_14656c8e0[];
+class hkClass;
 
-void* FUN_141dee380()
+extern const hkClass DAT_14656c8e0;   // hkcdStaticMeshTreeBaseSectionDataRunsClass
+
+struct hkcdStaticMeshTreeBase
+{
+    struct Section
+    {
+        struct DataRuns
+        {
+            static const hkClass& staticClass();
+        };
+
+    };
+
+};
+
+// src: PC_PDB_2019 0x141dee380
+const hkClass& hkcdStaticMeshTreeBase::Section::DataRuns::staticClass()
 {
     return DAT_14656c8e0;
 }
@@ -391,9 +459,21 @@ void* FUN_141dee380()
 
 // @f4 0x141dee390
 namespace f4m_141dee390 {
-extern unsigned char DAT_14656c980[];
+class hkClass;
 
-void* FUN_141dee390()
+extern const hkClass DAT_14656c980;   // hkcdStaticMeshTreeBasePrimitiveClass
+
+struct hkcdStaticMeshTreeBase
+{
+    struct Primitive
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141dee390
+const hkClass& hkcdStaticMeshTreeBase::Primitive::staticClass()
 {
     return DAT_14656c980;
 }
@@ -401,9 +481,17 @@ void* FUN_141dee390()
 
 // @f4 0x141dee3a0
 namespace f4m_141dee3a0 {
-extern unsigned char DAT_14656ca70[];
+class hkClass;
 
-void* FUN_141dee3a0()
+extern const hkClass DAT_14656ca70;   // hkcdStaticMeshTreeDefaultDataRunClass
+
+struct hkcdStaticMeshTreeDefaultDataRun
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141dee3a0
+const hkClass& hkcdStaticMeshTreeDefaultDataRun::staticClass()
 {
     return DAT_14656ca70;
 }

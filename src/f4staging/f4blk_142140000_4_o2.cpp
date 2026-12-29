@@ -152,18 +152,28 @@ bool FUN_1421443c0()
 
 // @f4 0x1421443d0
 namespace f4m_1421443d0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+class Texture
 {
-    uint8_t pad0[0x58];
-    void* m58; // +0x58
+public:
+    struct HWTextureDesc;
+
+    virtual ~Texture();
+    virtual bool IsValid() const;   // slot 2 in the game
+
+    char pad08[0x50];
+    Texture::HWTextureDesc* pTextures;   // 0x58
 };
 
-
-bool FUN_1421443d0(Object* apArg1)
+// src: PC_PDB_2019 0x1421443d0
+bool Texture::IsValid() const
 {
-    return (apArg1->m58 != 0);
+    return (pTextures != NULL);
+}
+}
+}
 }
 }   // namespace f4m_1421443d0
 

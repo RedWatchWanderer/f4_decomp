@@ -1104,9 +1104,18 @@ void* FUN_1418baa00()
 
 // @f4 0x1418baa30
 namespace f4m_1418baa30 {
-extern unsigned char DAT_145b07570[];
+class hkClass;
 
-void* FUN_1418baa30()
+extern const hkClass DAT_145b07570;   // hknpRagdollDataClass
+
+class hknpRagdollData
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1418baa30
+const hkClass& hknpRagdollData::staticClass()
 {
     return DAT_145b07570;
 }

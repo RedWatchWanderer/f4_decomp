@@ -631,26 +631,37 @@ extern "C" void FUN_1410c4960(Cls_1410c4960* self, Buf_1410c4960* buf)
 
 // @f4 0x1410c49c0
 namespace f4m_1410c49c0 {
-struct Object;
-
-struct Member20_Object
+class BGSLoadGameBuffer
 {
-	char data[0x8];
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-struct Object
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-	char pad00[0x20];
-	Member20_Object k20;
 };
 
-void FUN_1410c4750();
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_1410c49c0(Object* apThis, unsigned __int64 auiArg1)
+class CombatBehaviorParallel
 {
-	FUN_1410c4750();
-	FUN_140d06e20(auiArg1, &apThis->k20, 4, 4);
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad00[0x20];
+};
+
+class CombatBehaviorSpawnParallel : public CombatBehaviorParallel
+{
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    unsigned int uiCount;   // 0x20
+};
+
+// src: PC_PDB_2019 0x1410c49c0
+void CombatBehaviorSpawnParallel::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    CombatBehaviorParallel::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&uiCount, 4, 4);
 }
 }   // namespace f4m_1410c49c0
 

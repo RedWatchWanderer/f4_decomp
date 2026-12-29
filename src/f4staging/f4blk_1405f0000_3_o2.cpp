@@ -1123,16 +1123,19 @@ int64_t FUN_1405f3f10(uintptr_t rcx, uintptr_t rdx)
 
 // @f4 0x1405f3f20
 namespace f4m_1405f3f20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
+class TESQuestStageItem
+{
+public:
+    unsigned char GetIndex() const;
+
+    char pad00[0x15];
+    unsigned char ucIndex;   // 0x15
 };
 
-unsigned int FUN_1405f3f20(UnkObject* self) {
-    return self->unk15;
+// src: PC_PDB_2019 0x1405f3f20
+unsigned char TESQuestStageItem::GetIndex() const
+{
+    return ucIndex;
 }
 }   // namespace f4m_1405f3f20
 

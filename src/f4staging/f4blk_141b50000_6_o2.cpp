@@ -691,11 +691,17 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
 
 // @f4 0x141b56b30
 namespace f4m_141b56b30 {
-void FUN_141b56a50(void*, int);
-
-void FUN_141b56b30(void* first)
+class BSSystemDir
 {
-    FUN_141b56a50(first, 0);
+public:
+    static bool MakePartialDirPath(const char* apPath, unsigned __int64 aStartLoc);
+    static bool MakeEntireDirPath(const char* apPath);
+};
+
+// src: PC_PDB_2019 0x141b56b30
+bool BSSystemDir::MakeEntireDirPath(const char* apPath)
+{
+    return MakePartialDirPath(apPath, 0);
 }
 }   // namespace f4m_141b56b30
 

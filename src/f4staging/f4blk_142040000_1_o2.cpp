@@ -204,12 +204,34 @@ extern "C" void FUN_142041150(Cls_142041150* self, Cls_142041150* other)
 
 // @f4 0x142041220
 namespace f4m_142041220 {
-void FUN_142040910();
+namespace Scaleform {
+namespace GFx {
+class System;
+}
+}
 
-void FUN_142041220(void)
+namespace Scaleform {
+class System
 {
-    FUN_142040910();
-    return;
+public:
+    static void Destroy();
+};
+}
+
+namespace Scaleform {
+namespace GFx {
+class System
+{
+public:
+    static void Destroy();
+};
+
+// src: PC_PDB_2019 0x142041220
+void System::Destroy()
+{
+    Scaleform::System::Destroy();
+}
+}
 }
 }   // namespace f4m_142041220
 
@@ -331,19 +353,24 @@ void* FUN_142041350(C* self)
 
 // @f4 0x142041360
 namespace f4m_142041360 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+class String
 {
-	unsigned __int64 u0;
+public:
+    struct DataDesc
+    {
+        unsigned __int64 GetSize() const;
+
+        unsigned __int64 Size;   // 0x0
+    };
+
 };
 
-
-
-unsigned __int64 FUN_142041360(Object* apThis)
+// src: PC_PDB_2019 0x142041360
+unsigned __int64 String::DataDesc::GetSize() const
 {
-
-	return apThis->u0 & 0x7fffffffffffffff;
+    return Size & 0x7fffffffffffffff;
+}
 }
 }   // namespace f4m_142041360
 
@@ -419,10 +446,20 @@ Member* Owner::FUN_1420413d0() const
 
 // @f4 0x1420413e0
 namespace f4m_1420413e0 {
-// Returns a null pointer.
-void *FUN_1420413e0()
+namespace Scaleform {
+namespace GFx {
+class StateBag
 {
-    return 0;
+protected:
+    virtual StateBag* GetStateBagImpl() const;   // slot 0 in the game
+};
+
+// src: PC_PDB_2019 0x1420413e0
+StateBag* StateBag::GetStateBagImpl() const
+{
+    return NULL;
+}
+}
 }
 }   // namespace f4m_1420413e0
 
@@ -456,12 +493,44 @@ void FUN_1420413f0(ReceiverProvider* provider, const EventSource* source,
 
 // @f4 0x1420414b0
 namespace f4m_1420414b0 {
-void FUN_142040960();
+namespace Scaleform {
+class SysAllocBase;
+}
 
-void FUN_1420414b0(void)
+namespace Scaleform {
+namespace GFx {
+class System;
+}
+}
+
+namespace Scaleform {
+class MemoryHeap
 {
-    FUN_142040960();
-    return;
+public:
+    struct HeapDesc;
+};
+
+class System
+{
+public:
+    static void Init(const MemoryHeap::HeapDesc& rootHeapDesc, SysAllocBase* psysAlloc);
+};
+}
+
+namespace Scaleform {
+namespace GFx {
+class System
+{
+public:
+    static void Init(const Scaleform::MemoryHeap::HeapDesc& rootHeapDesc, Scaleform::SysAllocBase* psysAlloc);
+};
+
+// src: PC_PDB_2019 0x1420414b0
+void System::Init(const Scaleform::MemoryHeap::HeapDesc& rootHeapDesc, Scaleform::SysAllocBase* psysAlloc)
+{
+    Scaleform::System::Init(rootHeapDesc, psysAlloc);
+}
+}
 }
 }   // namespace f4m_1420414b0
 

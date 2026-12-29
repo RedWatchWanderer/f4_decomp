@@ -296,23 +296,49 @@ bool FUN_1424504c0(void* param_rcx)
 
 // @f4 0x142450ae0
 namespace f4m_142450ae0 {
-struct Sub_142450ae0 {
-    char data[8];
-};
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+enum MaskEffectState : int;
+}
+}
 
-struct Obj_142450ae0 {
-    char pad[0xd8];
-    int value;
-    char pad2[4];
-    Sub_142450ae0 sub;
-};
-
-void FUN_14233faf0(Sub_142450ae0* sub, void* arg);
-
-bool FUN_142450ae0(Obj_142450ae0* self, int expected, void* arg)
+namespace Scaleform {
+namespace Render {
+namespace MatrixPoolImpl {
+class HMatrix
 {
-    FUN_14233faf0(&self->sub, arg);
-    return expected != self->value;
+public:
+    void SetMatrix2D(Scaleform::Render::Matrix2x4<float> const& m);
+
+    char pad00[0x8];
+};
+}
+}
+}
+
+namespace Scaleform {
+namespace Render {
+class MaskEffect
+{
+public:
+    virtual ~MaskEffect();
+    bool UpdateMatrix(MaskEffectState mes, Matrix2x4<float> const& areaMatrix);
+
+    char pad08[0xd0];
+    MaskEffectState MES;   // 0xD8
+    char padDC[0x4];
+    MatrixPoolImpl::HMatrix BoundsMatrix;   // 0xE0
+};
+
+// src: PC_PDB_2019 0x142450ae0
+bool MaskEffect::UpdateMatrix(MaskEffectState mes, Matrix2x4<float> const& areaMatrix)
+{
+    BoundsMatrix.SetMatrix2D(areaMatrix);
+    return mes != MES;
+}
+}
 }
 }   // namespace f4m_142450ae0
 

@@ -85,9 +85,15 @@ void* FUN_1428cd1d0(void* apArg1, int apArg2)
 
 // @f4 0x1428cd230
 namespace f4m_1428cd230 {
-class BSShadowDirectionalLight;
+class BSShadowDirectionalLight
+{
+public:
+    virtual ~BSShadowDirectionalLight();
+    virtual bool GetIsDirectionalLight() const;   // slot 6 in the game
+};
 
-bool FUN_1428cd230(const BSShadowDirectionalLight*)
+// src: PC_PDB_2019 0x1428cd230
+bool BSShadowDirectionalLight::GetIsDirectionalLight() const
 {
     return true;
 }
@@ -95,9 +101,15 @@ bool FUN_1428cd230(const BSShadowDirectionalLight*)
 
 // @f4 0x1428cd240
 namespace f4m_1428cd240 {
-class BSShadowDirectionalLight;
+class BSShadowDirectionalLight
+{
+public:
+    virtual ~BSShadowDirectionalLight();
+    virtual bool GetNeedsClipPlanes() const;   // slot 13 in the game
+};
 
-bool FUN_1428cd240(const BSShadowDirectionalLight*)
+// src: PC_PDB_2019 0x1428cd240
+bool BSShadowDirectionalLight::GetNeedsClipPlanes() const
 {
     return true;
 }
@@ -105,12 +117,21 @@ bool FUN_1428cd240(const BSShadowDirectionalLight*)
 
 // @f4 0x1428cd250
 namespace f4m_1428cd250 {
-struct Obj {
-    char m_pad_0x0[0x580];
-    int m_value;
+class BSShaderAccumulator
+{
+public:
+    virtual ~BSShaderAccumulator();
+    void SetDepthPassIndex(unsigned int auiIndex);
+
+    char pad08[0x578];
+    unsigned int uiDepthPassIndex;   // 0x580
 };
 
-void FUN_1428cd250(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1428cd250
+void BSShaderAccumulator::SetDepthPassIndex(unsigned int auiIndex)
+{
+    uiDepthPassIndex = auiIndex;
+}
 }   // namespace f4m_1428cd250
 
 // @f4 0x1428cd260
@@ -388,21 +409,27 @@ void FUN_1428cd920(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x1428cd940
 namespace f4m_1428cd940 {
-struct Object_1428cd940 {
-    char pad00[8];
-    void* data;      // 08
-    int32_t first;   // 10
-    uint32_t kind;   // 14
-    int32_t second;  // 18
+class NiTexture;
+
+class ImageSpaceTexture
+{
+public:
+    void SetTextureDepthBuffer(int aiDepthBuffer);
+
+    char pad00[0x8];
+    NiTexture* pTexture;   // 0x8
+    int iRenderTarget;   // 0x10
+    int iDepthBuffer;   // 0x14
+    int iStencilBuffer;   // 0x18
 };
 
-// Initializes to the kind with no data and two invalid indices.
-void FUN_1428cd940(Object_1428cd940* object, uint32_t kind)
+// src: PC_PDB_2019 0x1428cd940
+void ImageSpaceTexture::SetTextureDepthBuffer(int aiDepthBuffer)
 {
-    object->first = -1;
-    object->second = -1;
-    object->data = 0;
-    object->kind = kind;
+    iRenderTarget = -1;
+    iStencilBuffer = -1;
+    pTexture = NULL;
+    iDepthBuffer = aiDepthBuffer;
 }
 }   // namespace f4m_1428cd940
 
@@ -502,42 +529,55 @@ void* FUN_1428cda50(void** block)
 
 // @f4 0x1428cda60
 namespace f4m_1428cda60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    int unk10;
+class ImageSpaceTexture
+{
+public:
+    int GetRenderTarget() const;
+
+    char pad00[0x10];
+    int iRenderTarget;   // 0x10
 };
 
-int FUN_1428cda60(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1428cda60
+int ImageSpaceTexture::GetRenderTarget() const
+{
+    return iRenderTarget;
 }
 }   // namespace f4m_1428cda60
 
 // @f4 0x1428cda70
 namespace f4m_1428cda70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    int unk14;
+class ImageSpaceTexture
+{
+public:
+    int GetDepthBuffer() const;
+
+    char pad00[0x14];
+    int iDepthBuffer;   // 0x14
 };
 
-int FUN_1428cda70(UnkObject* self) {
-    return self->unk14;
+// src: PC_PDB_2019 0x1428cda70
+int ImageSpaceTexture::GetDepthBuffer() const
+{
+    return iDepthBuffer;
 }
 }   // namespace f4m_1428cda70
 
 // @f4 0x1428cda80
 namespace f4m_1428cda80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int unk18;
+class ImageSpaceTexture
+{
+public:
+    int GetStencilBuffer() const;
+
+    char pad00[0x18];
+    int iStencilBuffer;   // 0x18
 };
 
-int FUN_1428cda80(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1428cda80
+int ImageSpaceTexture::GetStencilBuffer() const
+{
+    return iStencilBuffer;
 }
 }   // namespace f4m_1428cda80
 
@@ -565,31 +605,45 @@ void FUN_1428cda90(Object_1428cda90* object)
 
 // @f4 0x1428cdab0
 namespace f4m_1428cdab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    int unk1C;
+namespace BSGraphics {
+enum TextureFilterMode : int;
+}
+
+class ImageSpaceTexture
+{
+public:
+    void SetFilterMode(BSGraphics::TextureFilterMode aiMode);
+
+    char pad00[0x1c];
+    BSGraphics::TextureFilterMode iFilterMode;   // 0x1C
 };
 
-void FUN_1428cdab0(UnkObject* self, int value) {
-    self->unk1C = value;
+// src: PC_PDB_2019 0x1428cdab0
+void ImageSpaceTexture::SetFilterMode(BSGraphics::TextureFilterMode aiMode)
+{
+    iFilterMode = aiMode;
 }
 }   // namespace f4m_1428cdab0
 
 // @f4 0x1428cdac0
 namespace f4m_1428cdac0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    int unk20;
+namespace BSGraphics {
+enum TextureAddressMode : int;
+}
+
+class ImageSpaceTexture
+{
+public:
+    void SetClampMode(BSGraphics::TextureAddressMode aiMode);
+
+    char pad00[0x20];
+    BSGraphics::TextureAddressMode iClampMode;   // 0x20
 };
 
-void FUN_1428cdac0(UnkObject* self, int value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x1428cdac0
+void ImageSpaceTexture::SetClampMode(BSGraphics::TextureAddressMode aiMode)
+{
+    iClampMode = aiMode;
 }
 }   // namespace f4m_1428cdac0
 

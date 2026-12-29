@@ -122,9 +122,17 @@ void FUN_141b71520(uint64_t rcx, uint64_t rdx) {
 
 // @f4 0x141b71540
 namespace f4m_141b71540 {
-// Does nothing (an empty override or callback).
-void FUN_141b71540()
+namespace BSResource {
+namespace Archive2 {
+class StreamOpenedEvent;
+}
+}
+
+namespace BSResource {
+// src: PC_PDB_2019 0x141b71540
+void NotifyExternalStreamOpened(const Archive2::StreamOpenedEvent& arEvt)
 {
+}
 }
 }   // namespace f4m_141b71540
 

@@ -493,9 +493,18 @@ void FUN_1420387e0(uint64_t argument1)
 
 // @f4 0x142038830
 namespace f4m_142038830 {
-int FUN_142038830(int mode)
+class hkImage
 {
-    switch (mode)
+public:
+    enum DataType : int;
+
+    static int getSizeOf(hkImage::DataType dataType);
+};
+
+// src: PC_PDB_2019 0x142038830
+int hkImage::getSizeOf(hkImage::DataType dataType)
+{
+    switch (dataType)
     {
     case 0: return 1;
     case 1: return 2;

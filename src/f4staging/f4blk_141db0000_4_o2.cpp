@@ -48,20 +48,30 @@ Arg1* FUN_141db4510(void*, Arg1* apArg1)
 
 // @f4 0x141db4520
 namespace f4m_141db4520 {
-class hclInstantiationUtil;
+class hclInstantiationUtil
+{
+public:
+    virtual ~hclInstantiationUtil();
+    virtual void postInstantiate();   // slot 9 in the game
+};
 
-// src: RTTI (slot 9 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141db4520(hclInstantiationUtil* object)
+// src: PC_PDB_2019 0x141db4520
+void hclInstantiationUtil::postInstantiate()
 {
 }
 }   // namespace f4m_141db4520
 
 // @f4 0x141db4530
 namespace f4m_141db4530 {
-class hclInstantiationUtil;
+class hclInstantiationUtil
+{
+public:
+    virtual ~hclInstantiationUtil();
+    virtual void preInstantiate();   // slot 8 in the game
+};
 
-// src: RTTI (slot 8 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141db4530(hclInstantiationUtil* object)
+// src: PC_PDB_2019 0x141db4530
+void hclInstantiationUtil::preInstantiate()
 {
 }
 }   // namespace f4m_141db4530

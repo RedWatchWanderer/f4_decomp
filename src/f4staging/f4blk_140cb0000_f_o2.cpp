@@ -67,17 +67,31 @@ bool FUN_140cbf0c0(ManagedObject* const& object)
 
 // @f4 0x140cbf140
 namespace f4m_140cbf140 {
-// Does nothing (an empty override or callback).
-void FUN_140cbf140()
+namespace JobListManager {
+struct JOBFUNC
 {
+    static void Signal(void*);
+};
+
+// src: PC_PDB_2019 0x140cbf140
+void JOBFUNC::Signal(void*)
+{
+}
 }
 }   // namespace f4m_140cbf140
 
 // @f4 0x140cbf150
 namespace f4m_140cbf150 {
-// Does nothing (an empty override or callback).
-void FUN_140cbf150()
+namespace JobListManager {
+struct JOBFUNC
 {
+    static void Sync(void*);
+};
+
+// src: PC_PDB_2019 0x140cbf150
+void JOBFUNC::Sync(void*)
+{
+}
 }
 }   // namespace f4m_140cbf150
 

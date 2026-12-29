@@ -95,9 +95,15 @@ void FUN_1406e8170(void*, IProcedure* product)
 
 // @f4 0x1406e8190
 namespace f4m_1406e8190 {
-class BGSProcedureKeepAnEyeOn;
+class BGSProcedureKeepAnEyeOn
+{
+public:
+    virtual ~BGSProcedureKeepAnEyeOn();
+    virtual bool GetMentalOnly() const;   // slot 32 in the game
+};
 
-bool FUN_1406e8190(const BGSProcedureKeepAnEyeOn*)
+// src: PC_PDB_2019 0x1406e8190
+bool BGSProcedureKeepAnEyeOn::GetMentalOnly() const
 {
     return true;
 }

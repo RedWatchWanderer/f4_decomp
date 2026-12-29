@@ -8,13 +8,20 @@
 
 // @f4 0x141c699a0
 namespace f4m_141c699a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c68610();
+class NiObject;
 
-void FUN_141c699a0(void)
+class NiPSysAirFieldModifier
 {
-    FUN_141c68610();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysAirFieldModifier {
+// src: PC_PDB_2019 0x141c699a0
+NiObject* Create()
+{
+    return NiPSysAirFieldModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c699a0
 
@@ -112,56 +119,121 @@ NiObject* FUN_141c69b00(NiPSysAirFieldSpreadCtlr* self, NiCloningProcess* clonin
 
 // @f4 0x141c69be0
 namespace f4m_141c69be0 {
-void FUN_141c7fed0();
+class NiStream;
 
-void FUN_141c69be0(void)
+class NiPSysModifierFloatCtlr
 {
-    FUN_141c7fed0();
-    return;
+public:
+    virtual ~NiPSysModifierFloatCtlr();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiPSysAirFieldSpreadCtlr : public NiPSysModifierFloatCtlr
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141c69be0
+void NiPSysAirFieldSpreadCtlr::LoadBinary(NiStream& kStream)
+{
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
 }   // namespace f4m_141c69be0
 
 // @f4 0x141c69bf0
 namespace f4m_141c69bf0 {
-void FUN_141c7ff10();
+class NiStream;
 
-void FUN_141c69bf0(void)
+class NiPSysModifierFloatCtlr
 {
-    FUN_141c7ff10();
-    return;
+public:
+    virtual ~NiPSysModifierFloatCtlr();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiPSysAirFieldSpreadCtlr : public NiPSysModifierFloatCtlr
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c69bf0
+void NiPSysAirFieldSpreadCtlr::LinkObject(NiStream& kStream)
+{
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
 }   // namespace f4m_141c69bf0
 
 // @f4 0x141c69c00
 namespace f4m_141c69c00 {
-void FUN_141c7ffc0();
+class NiStream;
 
-void FUN_141c69c00(void)
+class NiPSysModifierFloatCtlr
 {
-    FUN_141c7ffc0();
-    return;
+public:
+    virtual ~NiPSysModifierFloatCtlr();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysAirFieldSpreadCtlr : public NiPSysModifierFloatCtlr
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c69c00
+bool NiPSysAirFieldSpreadCtlr::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c69c00
 
 // @f4 0x141c69c10
 namespace f4m_141c69c10 {
-void FUN_141c7ffd0();
+class NiStream;
 
-void FUN_141c69c10(void)
+class NiPSysModifierFloatCtlr
 {
-    FUN_141c7ffd0();
-    return;
+public:
+    virtual ~NiPSysModifierFloatCtlr();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class NiPSysAirFieldSpreadCtlr : public NiPSysModifierFloatCtlr
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141c69c10
+void NiPSysAirFieldSpreadCtlr::SaveBinary(NiStream& kStream)
+{
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
 }   // namespace f4m_141c69c10
 
 // @f4 0x141c69c20
 namespace f4m_141c69c20 {
-void FUN_141c7ffe0();
+class NiObject;
 
-void FUN_141c69c20(void)
+class NiPSysModifierFloatCtlr
 {
-    FUN_141c7ffe0();
-    return;
+public:
+    virtual ~NiPSysModifierFloatCtlr();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class NiPSysAirFieldSpreadCtlr : public NiPSysModifierFloatCtlr
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c69c20
+bool NiPSysAirFieldSpreadCtlr::IsEqual(NiObject* pkObject)
+{
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
 }   // namespace f4m_141c69c20
 
@@ -415,12 +487,20 @@ void NiPSysAirFieldSpreadCtlr::FUN_141c69de0(float& value) const
 
 // @f4 0x141c69e40
 namespace f4m_141c69e40 {
-void FUN_141c69c30();
+class NiObject;
 
-void FUN_141c69e40(void)
+class NiPSysAirFieldSpreadCtlr
 {
-    FUN_141c69c30();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysAirFieldSpreadCtlr {
+// src: PC_PDB_2019 0x141c69e40
+NiObject* Create()
+{
+    return NiPSysAirFieldSpreadCtlr::CreateObject();
+}
 }
 }   // namespace f4m_141c69e40
 

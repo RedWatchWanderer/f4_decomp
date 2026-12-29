@@ -173,40 +173,76 @@ void FUN_1405515b0(RefObject* object)
 
 // @f4 0x1405515f0
 namespace f4m_1405515f0 {
-extern unsigned int DAT_14384dcd0;
-void FUN_1405515f0(unsigned int value)
+class BSTaskThread;
+
+extern int DAT_14384dcd0;   // BSTaskThread::sUpdateSleepValue
+
+class BSTaskThread
 {
-    DAT_14384dcd0 = value;
+public:
+    static void SetUpdateSleepValue(int aiValue);
+};
+
+// src: PC_PDB_2019 0x1405515f0
+void BSTaskThread::SetUpdateSleepValue(int aiValue)
+{
+    DAT_14384dcd0 = aiValue;
 }
 }   // namespace f4m_1405515f0
 
 // @f4 0x140551600
 namespace f4m_140551600 {
-extern unsigned char DAT_146723be0;
-void FUN_140551600(unsigned char value)
+class ImageSpaceEffectScalableAmbientObscuranceCS;
+
+extern bool DAT_146723be0;   // ImageSpaceEffectScalableAmbientObscuranceCS::UseAsync
+
+class ImageSpaceEffectScalableAmbientObscuranceCS
 {
-    DAT_146723be0 = value;
+public:
+    static void SetUseAsync(bool aUseAsync);
+};
+
+// src: PC_PDB_2019 0x140551600
+void ImageSpaceEffectScalableAmbientObscuranceCS::SetUseAsync(bool aUseAsync)
+{
+    DAT_146723be0 = aUseAsync;
 }
 }   // namespace f4m_140551600
 
 // @f4 0x140551610
 namespace f4m_140551610 {
-struct Obj {
-    char m_pad[0x34a4];
-    unsigned char m_value;
+class BSFaceGenManager
+{
+public:
+    void SetUseEmotions(bool abUseEmotions);
+
+    char pad00[0x34a4];
+    bool bEmotions;   // 0x34A4
 };
 
-void FUN_140551610(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140551610
+void BSFaceGenManager::SetUseEmotions(bool abUseEmotions)
+{
+    bEmotions = abUseEmotions;
+}
 }   // namespace f4m_140551610
 
 // @f4 0x140551620
 namespace f4m_140551620 {
-struct Obj {
-    char m_pad[0x34f0];
-    unsigned char m_value;
+class BSFaceGenManager
+{
+public:
+    void SetUseProceduralEyeBlinking(bool abUse);
+
+    char pad00[0x34f0];
+    bool bUseProceduralEyeBlinking;   // 0x34F0
 };
 
-void FUN_140551620(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140551620
+void BSFaceGenManager::SetUseProceduralEyeBlinking(bool abUse)
+{
+    bUseProceduralEyeBlinking = abUse;
+}
 }   // namespace f4m_140551620
 
 // @f4 0x140551630
@@ -270,12 +306,21 @@ void FUN_140551670(Record_140551670* destination, const unsigned __int64* source
 
 // @f4 0x140551680
 namespace f4m_140551680 {
-struct Obj {
-    char m_pad[0x226];
-    unsigned char m_value;
+class ShadowSceneNode
+{
+public:
+    virtual ~ShadowSceneNode();
+    void SetWireframe(bool abTF);
+
+    char pad08[0x21e];
+    bool bWireframe;   // 0x226
 };
 
-void FUN_140551680(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140551680
+void ShadowSceneNode::SetWireframe(bool abTF)
+{
+    bWireframe = abTF;
+}
 }   // namespace f4m_140551680
 
 // @f4 0x140551690
@@ -401,11 +446,20 @@ void Variable::Swap(Variable& other) {
 
 // @f4 0x140551720
 namespace f4m_140551720 {
-extern uint8_t DAT_1437559f0;
+class CombatController;
 
-bool FUN_140551720()
+extern bool DAT_1437559f0;   // CombatController::bProcessCombat
+
+class CombatController
 {
-    bool result = DAT_1437559f0 == 0;
+public:
+    static bool ToggleCombatAI();
+};
+
+// src: PC_PDB_2019 0x140551720
+bool CombatController::ToggleCombatAI()
+{
+    bool result = DAT_1437559f0 == false;
     DAT_1437559f0 = result;
     return result;
 }
@@ -413,8 +467,16 @@ bool FUN_140551720()
 
 // @f4 0x140551740
 namespace f4m_140551740 {
-// Does nothing (an empty override or callback).
-void FUN_140551740()
+class TESObjectREFR;
+
+class CombatDebugManager
+{
+public:
+    void ToggleDebug(const char*, TESObjectREFR*);
+};
+
+// src: PC_PDB_2019 0x140551740
+void CombatDebugManager::ToggleDebug(const char*, TESObjectREFR*)
 {
 }
 }   // namespace f4m_140551740
@@ -451,14 +513,21 @@ void FUN_140551780(uint64_t arg1)
 
 // @f4 0x1405517a0
 namespace f4m_1405517a0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1405517a0 {
-    uint8_t unknown0[48];
-    bool value;
+class Atmosphere
+{
+public:
+    virtual ~Atmosphere();
+    void UpdateFogDistance(bool abUpdateFogDistance);
+
+    char pad08[0x28];
+    bool bUpdateFogDistance;   // 0x30
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1405517a0(Owner_1405517a0* p, bool value) { p->value = value; }
+// src: PC_PDB_2019 0x1405517a0
+void Atmosphere::UpdateFogDistance(bool abUpdateFogDistance)
+{
+    bUpdateFogDistance = abUpdateFogDistance;
+}
 }   // namespace f4m_1405517a0
 
 // @f4 0x1405517b0

@@ -695,8 +695,19 @@ void* FUN_1409f7c40(void* apArg1, int apArg2)
 
 // @f4 0x1409f7ca0
 namespace f4m_1409f7ca0 {
-// Does nothing (an empty override or callback).
-void FUN_1409f7ca0()
+namespace Json {
+class Value;
+}
+
+class PipboyCommand
+{
+public:
+    virtual ~PipboyCommand();
+    virtual void Init(Json::Value&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1409f7ca0
+void PipboyCommand::Init(Json::Value&)
 {
 }
 }   // namespace f4m_1409f7ca0

@@ -86,10 +86,19 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_1421b85a0()
 
 // @f4 0x1421b85b0
 namespace f4m_1421b85b0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421b85b0()
+namespace Scaleform {
+class Formatter
+{
+public:
+    virtual ~Formatter();
+    virtual unsigned char GetParentPos() const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1421b85b0
+unsigned char Formatter::GetParentPos() const
 {
     return false;
+}
 }
 }   // namespace f4m_1421b85b0
 
@@ -143,28 +152,46 @@ Object* FUN_1421b85e0(void* apArg1, Object* apArg2)
 
 // @f4 0x1421b85f0
 namespace f4m_1421b85f0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421b85f0()
+namespace Scaleform {
+class Formatter
+{
+public:
+    virtual ~Formatter();
+    virtual unsigned char GetRequirements() const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1421b85f0
+unsigned char Formatter::GetRequirements() const
 {
     return false;
+}
 }
 }   // namespace f4m_1421b85f0
 
 // @f4 0x1421b8600
 namespace f4m_1421b8600 {
-// FUN_1421b8600: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+namespace Scaleform {
+class ResouceProvider;
+
+class ResourceFormatter
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    class ValueType
+    {
+    public:
+        const ResouceProvider* GetResouceProvider() const;
+
+        char pad00[0x10];
+        const ResouceProvider* RC_Provider;   // 0x10
+    };
+
 };
 
-uint64_t FUN_1421b8600(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x1421b8600
+const ResouceProvider* ResourceFormatter::ValueType::GetResouceProvider() const
 {
-    return object->unk10;
+    return RC_Provider;
+}
 }
 }   // namespace f4m_1421b8600
 
@@ -347,20 +374,29 @@ template unsigned __int64 StackArray<fmt_record, 16, ArrayPOD<fmt_record, 2, Arr
 
 // @f4 0x1421b8700
 namespace f4m_1421b8700 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace Scaleform {
+class StringDataPtr
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+public:
+    char pad00[0x8];
+    unsigned __int64 Size;   // 0x8
 };
 
-uint64_t FUN_1421b8700(Word28Holder* object)
+class BoolFormatter
 {
-    return object->unk28;
+public:
+    virtual ~BoolFormatter();
+    virtual unsigned __int64 GetSize() const;   // slot 5 in the game
+
+    char pad08[0x18];
+    StringDataPtr result;   // 0x20
+};
+
+// src: PC_PDB_2019 0x1421b8700
+unsigned __int64 BoolFormatter::GetSize() const
+{
+    return result.Size;
+}
 }
 }   // namespace f4m_1421b8700
 
@@ -464,15 +500,29 @@ void * Object20::FUN_1421b8740()
 
 // @f4 0x1421b8750
 namespace f4m_1421b8750 {
-struct Obj_1421b8750
+namespace Scaleform {
+class StringDataPtr
 {
-    char pad[48];
-    __int64 f;
+public:
+    char pad00[0x8];
+    unsigned __int64 Size;   // 0x8
 };
 
-__int64 FUN_1421b8750(Obj_1421b8750* p)
+class SwitchFormatter
 {
-    return p->f;
+public:
+    virtual ~SwitchFormatter();
+    virtual unsigned __int64 GetSize() const;   // slot 5 in the game
+
+    char pad08[0x20];
+    StringDataPtr StrValue;   // 0x28
+};
+
+// src: PC_PDB_2019 0x1421b8750
+unsigned __int64 SwitchFormatter::GetSize() const
+{
+    return StrValue.Size;
+}
 }
 }   // namespace f4m_1421b8750
 
@@ -538,18 +588,25 @@ uint64_t* FUN_1421b8790(Object* object)
 
 // @f4 0x1421b87a0
 namespace f4m_1421b87a0 {
-struct Object;
+namespace Scaleform {
+class MsgFormat;
 
-struct Object
+class Formatter
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
+public:
+    virtual ~Formatter();
+protected:
+    bool HasParent() const;
+
+public:
+    MsgFormat* pParentFmt;   // 0x8
 };
 
-
-bool FUN_1421b87a0(Object* apArg1)
+// src: PC_PDB_2019 0x1421b87a0
+bool Formatter::HasParent() const
 {
-    return (apArg1->m8 != 0);
+    return (pParentFmt != NULL);
+}
 }
 }   // namespace f4m_1421b87a0
 

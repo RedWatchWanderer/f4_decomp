@@ -581,18 +581,20 @@ void* FUN_14080a710()
 
 // @f4 0x14080a720
 namespace f4m_14080a720 {
-struct Object;
-
-struct Object
+class BShkbAnimationGraph
 {
-    uint8_t pad0[0x3c9];
-    unsigned char m3c9; // +0x3c9
+public:
+    virtual ~BShkbAnimationGraph();
+    bool QFootIKEnabled() const;
+
+    char pad08[0x3c1];
+    bool bFootIKEnabled;   // 0x3C9
 };
 
-
-int FUN_14080a720(Object* apArg1)
+// src: PC_PDB_2019 0x14080a720
+bool BShkbAnimationGraph::QFootIKEnabled() const
 {
-    return apArg1->m3c9;
+    return bFootIKEnabled;
 }
 }   // namespace f4m_14080a720
 
@@ -611,15 +613,20 @@ bool FUN_14080a730(UnkObject_14080a730* obj)
 
 // @f4 0x14080a740
 namespace f4m_14080a740 {
-struct Obj_14080a740
+class CachedRaycastData
 {
-    char pad[29];
-    unsigned char f;
+public:
+    virtual ~CachedRaycastData();
+    bool QFree() const;
+
+    char pad08[0x15];
+    bool bFree;   // 0x1D
 };
 
-unsigned char FUN_14080a740(Obj_14080a740* p)
+// src: PC_PDB_2019 0x14080a740
+bool CachedRaycastData::QFree() const
 {
-    return p->f;
+    return bFree;
 }
 }   // namespace f4m_14080a740
 
@@ -1320,24 +1327,51 @@ namespace
 
 // @f4 0x14080ae20
 namespace f4m_14080ae20 {
-// Does nothing (an empty override or callback).
-void FUN_14080ae20()
+template <class T, class U>
+class hkArray;
+struct hkContainerHeapAllocator;
+class hkReferencedObject;
+class hkVector4f;
+
+class CachedRaycastData
+{
+public:
+    virtual ~CachedRaycastData();
+    virtual void getNearbyRigidBodies(const hkVector4f&, float, unsigned int, hkArray<hkReferencedObject*,hkContainerHeapAllocator>&) const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14080ae20
+void CachedRaycastData::getNearbyRigidBodies(const hkVector4f&, float, unsigned int, hkArray<hkReferencedObject*,hkContainerHeapAllocator>&) const
 {
 }
 }   // namespace f4m_14080ae20
 
 // @f4 0x14080ae30
 namespace f4m_14080ae30 {
-// Does nothing (an empty override or callback).
-void FUN_14080ae30()
+class CachedRaycastData
+{
+public:
+    virtual ~CachedRaycastData();
+    virtual void lock();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14080ae30
+void CachedRaycastData::lock()
 {
 }
 }   // namespace f4m_14080ae30
 
 // @f4 0x14080ae40
 namespace f4m_14080ae40 {
-// Does nothing (an empty override or callback).
-void FUN_14080ae40()
+class CachedRaycastData
+{
+public:
+    virtual ~CachedRaycastData();
+    virtual void unlock();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14080ae40
+void CachedRaycastData::unlock()
 {
 }
 }   // namespace f4m_14080ae40

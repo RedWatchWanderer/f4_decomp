@@ -401,16 +401,20 @@ void FUN_141183a90(HashMap_141183a90* map, const uint32_t* key, void* value)
 
 // @f4 0x141183bc0
 namespace f4m_141183bc0 {
-struct CombatPath;
-struct PathQuery;
-struct PathResult;
+class Actor;
+class BGSWorldLocation;
 
-bool FUN_14108e9c0(CombatPath* path, const PathQuery* query, PathResult* result,
-                  uint32_t options, bool allowPartial);
-
-bool FUN_141183bc0(CombatPath* path, const PathQuery* query, PathResult* result, uint32_t options)
+class CombatState
 {
-    return FUN_14108e9c0(path, query, result, options, false);
+public:
+    void ModifyUnreachableTargetDistance(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance, bool abMax);
+    void SetUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance);
+};
+
+// src: PC_PDB_2019 0x141183bc0
+void CombatState::SetUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance)
+{
+    ModifyUnreachableTargetDistance(apTarget, arTargetWorldLoc, afDistance, false);
 }
 }   // namespace f4m_141183bc0
 

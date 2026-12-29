@@ -33,21 +33,27 @@ float FUN_140eb33d0_Object::FUN_140eb33d0(int32_t index) const
 
 // @f4 0x140eb3850
 namespace f4m_140eb3850 {
-extern uint8_t DAT_143796168;
-extern float DAT_14372a770;
-extern bool DAT_145ac7bb7;
-extern float DAT_142c4b1f0;
-extern float DAT_143795a00;
+extern bool DAT_143796168;   // the value of the setting bLowHealthIModEnabled
+extern float DAT_14372a770;   // the value of the setting fPlayerHealthHeartbeatSlow
+extern bool DAT_145ac7bb7;   // bshouldPlayLowHealthIMod
+extern float DAT_143795a00;   // fLowHealthIModTimer
+extern float DAT_142c4b1f0;   // -1.0f
 
-bool FUN_140eb3850(void* object, float value)
+class PlayerCharacter
 {
-    bool enabled = DAT_143796168 != 0 && value <= DAT_14372a770;
+public:
+    void UpdateLowHealthIMod(float afHealthPct);
+};
+
+// src: PC_PDB_2019 0x140eb3850
+void PlayerCharacter::UpdateLowHealthIMod(float afHealthPct)
+{
+    bool enabled = DAT_143796168 != false && afHealthPct <= DAT_14372a770;
     if (enabled != DAT_145ac7bb7)
     {
         DAT_145ac7bb7 = enabled;
         if (enabled)
             DAT_143795a00 = DAT_142c4b1f0;
     }
-    return enabled;
 }
 }   // namespace f4m_140eb3850

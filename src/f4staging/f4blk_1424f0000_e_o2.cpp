@@ -759,18 +759,38 @@ void ParallelTables::FUN_1424fed40(uint32_t first, uint32_t last)
 
 // @f4 0x1424fee20
 namespace f4m_1424fee20 {
-class IMovementPathManagerAgent;
+template <class T, class U>
+class BSTSmartPointer;
+class BSPathingRequest;
+struct BSTSmartPointerIntrusiveRefCount;
 
-void FUN_1424fee20(IMovementPathManagerAgent*)
+struct IMovementPathManagerAgent
+{
+    virtual ~IMovementPathManagerAgent();
+    virtual void AddRestrictionsForRepath(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1424fee20
+void IMovementPathManagerAgent::AddRestrictionsForRepath(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
 }   // namespace f4m_1424fee20
 
 // @f4 0x1424fee30
 namespace f4m_1424fee30 {
-class IMovementPathManagerAgent;
+template <class T, class U>
+class BSTSmartPointer;
+class BSPathingRequest;
+struct BSTSmartPointerIntrusiveRefCount;
 
-void FUN_1424fee30(IMovementPathManagerAgent*)
+struct IMovementPathManagerAgent
+{
+    virtual ~IMovementPathManagerAgent();
+    virtual void OnPathComplete(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1424fee30
+void IMovementPathManagerAgent::OnPathComplete(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
 }   // namespace f4m_1424fee30

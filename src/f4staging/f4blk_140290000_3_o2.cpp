@@ -292,15 +292,32 @@ void FUN_140293800_Object::FUN_140293800(const FUN_140293800_Point* point, bool 
 
 // @f4 0x140293830
 namespace f4m_140293830 {
-// src: reasoned — signature derived from the caller argument registers and the callee prologue.
-extern float FUN_140293870(void* owner, float x, float y, unsigned char flag, char mode);
-
-// Forwards the two floats at the pointed-to address and the two byte flags.  src: reasoned (Q9).
-float FUN_140293830(void* owner, float* params, char flag, char mode)
+class NiPoint2
 {
-    if (!params)
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+};
+
+class TESRegionPoint
+{
+public:
+    NiPoint2 Point;   // 0x0
+};
+
+class TESRegionNoiseFunction
+{
+public:
+    float GetValue(float afVal1, float afVal2, bool abInterp, bool abSmooth);
+    float GetValue(TESRegionPoint* apCheck, bool abInterp, bool abSmooth);
+};
+
+// src: PC_PDB_2019 0x140293830
+float TESRegionNoiseFunction::GetValue(TESRegionPoint* apCheck, bool abInterp, bool abSmooth)
+{
+    if (!apCheck)
         return 0.0f;
-    return FUN_140293870(owner, params[0], params[1], (unsigned char)flag, mode);
+    return GetValue(apCheck->Point.x, apCheck->Point.y, (unsigned char)abInterp, abSmooth);
 }
 }   // namespace f4m_140293830
 

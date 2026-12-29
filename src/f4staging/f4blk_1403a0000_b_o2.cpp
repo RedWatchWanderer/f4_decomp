@@ -265,32 +265,40 @@ float FUN_1403ab6e0(Object1403ab6e0* object)
 
 // @f4 0x1403ab710
 namespace f4m_1403ab710 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+class TESLandTexture
+{
+public:
+    virtual ~TESLandTexture();
+    unsigned char GetSpecularExponent() const;
+
+    char pad08[0x30];
+    unsigned char cSpecularExponent;   // 0x38
 };
 
-unsigned int FUN_1403ab710(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x1403ab710
+unsigned char TESLandTexture::GetSpecularExponent() const
+{
+    return cSpecularExponent;
 }
 }   // namespace f4m_1403ab710
 
 // @f4 0x1403ab720
 namespace f4m_1403ab720 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1403ab720 {
-    uint8_t unknown0[56];
-    bool value;
+class TESLandTexture
+{
+public:
+    virtual ~TESLandTexture();
+    void SetSpecularExponent(unsigned char acVal);
+
+    char pad08[0x30];
+    unsigned char cSpecularExponent;   // 0x38
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1403ab720(Owner_1403ab720* p, bool value) { p->value = value; }
+// src: PC_PDB_2019 0x1403ab720
+void TESLandTexture::SetSpecularExponent(unsigned char acVal)
+{
+    cSpecularExponent = acVal;
+}
 }   // namespace f4m_1403ab720
 
 // @f4 0x1403ab730

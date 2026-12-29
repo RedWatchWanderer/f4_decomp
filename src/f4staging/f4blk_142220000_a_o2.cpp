@@ -5,9 +5,30 @@
 
 // @f4 0x14222a810
 namespace f4m_14222a810 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_14222a810()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class IMEEvent
 {
+public:
+    void toString(Scaleform::GFx::ASString& result);
+};
+
+// src: PC_PDB_2019 0x14222a810
+void IMEEvent::toString(Scaleform::GFx::ASString& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_14222a810

@@ -114,16 +114,29 @@ int FUN_14228a1e0(int* self)
 
 // @f4 0x14228a1f0
 namespace f4m_14228a1f0 {
-struct Record_14228a1f0
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned char value;
+public:
+    struct LineData8
+    {
+        unsigned int GetNumGlyphs() const;
+
+        char pad00[0x18];
+        unsigned char GlyphsCount;   // 0x18
+    };
+
 };
-unsigned char FUN_14228a1f0(const Record_14228a1f0* record)
+
+// src: PC_PDB_2019 0x14228a1f0
+unsigned int LineBuffer::LineData8::GetNumGlyphs() const
 {
-    return record->value;
+    return GlyphsCount;
+}
+}
+}
 }
 }   // namespace f4m_14228a1f0
 
@@ -168,14 +181,29 @@ int Scaleform::Render::Text::LineBuffer::LineData32::GetOffsetX() const
 
 // @f4 0x14228a220
 namespace f4m_14228a220 {
-struct Record_14228a220
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
 {
-    unsigned __int64 unk00;
-    int value;
+public:
+    struct LineData8
+    {
+        int GetOffsetX() const;
+
+        char pad00[0x8];
+        long OffsetX;   // 0x8
+    };
+
 };
-int FUN_14228a220(const Record_14228a220* record)
+
+// src: PC_PDB_2019 0x14228a220
+int LineBuffer::LineData8::GetOffsetX() const
 {
-    return record->value;
+    return OffsetX;
+}
+}
+}
 }
 }   // namespace f4m_14228a220
 
@@ -223,32 +251,54 @@ int Scaleform::Render::Text::LineBuffer::LineData8::GetOffsetY() const
 
 // @f4 0x14228a250
 namespace f4m_14228a250 {
-struct Record_14228a250
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
 {
-    unsigned __int64 unk00;
-    unsigned int unk08;
-    int value;
+public:
+    struct LineData8
+    {
+        int GetOffsetY() const;
+
+        char pad00[0xc];
+        long OffsetY;   // 0xC
+    };
+
 };
-int FUN_14228a250(const Record_14228a250* record)
+
+// src: PC_PDB_2019 0x14228a250
+int LineBuffer::LineData8::GetOffsetY() const
 {
-    return record->value;
+    return OffsetY;
+}
+}
+}
 }
 }   // namespace f4m_14228a250
 
 // @f4 0x14228a260
 namespace f4m_14228a260 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
 {
-    uint8_t pad0[0x144];
-    float m144; // +0x144
+public:
+    virtual ~DocView();
+    float GetOutline() const;
+
+    char pad08[0x13c];
+    float Outline;   // 0x144
 };
 
-
-float FUN_14228a260(Object* apArg1)
+// src: PC_PDB_2019 0x14228a260
+float DocView::GetOutline() const
 {
-    return apArg1->m144;
+    return Outline;
+}
+}
+}
 }
 }   // namespace f4m_14228a260
 

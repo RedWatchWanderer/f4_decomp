@@ -363,11 +363,20 @@ bool Scaleform::String::HasExtension(const char* path)
 
 // @f4 0x1421262f0
 namespace f4m_1421262f0 {
-void* FUN_1421263c0();
-
-bool FUN_1421262f0()
+namespace Scaleform {
+class String
 {
-    return (FUN_1421263c0() != 0);
+public:
+    static bool HasProtocol(const char* path);
+};
+
+const char* ScanPathProtocol(const char* url);
+
+// src: PC_PDB_2019 0x1421262f0
+bool String::HasProtocol(const char* path)
+{
+    return (ScanPathProtocol(path) != NULL);
+}
 }
 }   // namespace f4m_1421262f0
 

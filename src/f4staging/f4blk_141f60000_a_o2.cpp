@@ -927,22 +927,44 @@ Self* FUN_141f6ac70(Self* self, IntRef a2)
 
 // @f4 0x141f6acb0
 namespace f4m_141f6acb0 {
-struct Obj {
-    char m_pad_0x0[0x5c];
-    int m_value;
+class hkbContext;
+
+class BSLimbIKModifier
+{
+public:
+    virtual ~BSLimbIKModifier();
+    virtual void activate(const hkbContext& arContext);   // slot 7 in the game
+
+    char pad08[0x54];
+    float m_currentAngle;   // 0x5C
 };
 
-void FUN_141f6acb0(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x141f6acb0
+void BSLimbIKModifier::activate(const hkbContext& arContext)
+{
+    m_currentAngle = 0;
+}
 }   // namespace f4m_141f6acb0
 
 // @f4 0x141f6acc0
 namespace f4m_141f6acc0 {
-struct Obj {
-    char m_pad_0x0[0x70];
-    int m_value;
+class hkbContext;
+
+class BSLimbIKModifier
+{
+public:
+    virtual ~BSLimbIKModifier();
+    virtual void deactivate(const hkbContext& arContext);   // slot 10 in the game
+
+    char pad08[0x68];
+    float m_timeStep;   // 0x70
 };
 
-void FUN_141f6acc0(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x141f6acc0
+void BSLimbIKModifier::deactivate(const hkbContext& arContext)
+{
+    m_timeStep = 0;
+}
 }   // namespace f4m_141f6acc0
 
 // @f4 0x141f6acd0
@@ -995,40 +1017,21 @@ void* AllocAndConstruct_141f6ad20(void* arg) {
 
 // @f4 0x141f6ad70
 namespace f4m_141f6ad70 {
-struct Record_141f6ad70
+class hkbContext;
+
+class BSLimbIKModifier
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
-    unsigned int unk44;
-    unsigned int unk48;
-    unsigned int unk4c;
-    unsigned int unk50;
-    unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
-    unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    float value;
+public:
+    virtual ~BSLimbIKModifier();
+    virtual void update(const hkbContext&, float timestep);   // slot 8 in the game
+
+    char pad08[0x68];
+    float m_timeStep;   // 0x70
 };
-void FUN_141f6ad70(Record_141f6ad70* record, unsigned int context, float value)
+
+// src: PC_PDB_2019 0x141f6ad70
+void BSLimbIKModifier::update(const hkbContext&, float timestep)
 {
-    record->value = value;
+    m_timeStep = timestep;
 }
 }   // namespace f4m_141f6ad70

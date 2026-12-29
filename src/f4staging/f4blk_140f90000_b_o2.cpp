@@ -882,8 +882,14 @@ void BSRagdollContactListenerModifierInterface::KillSDM()
 
 // @f4 0x140f9bdb0
 namespace f4m_140f9bdb0 {
-// Does nothing (an empty override or callback).
-void FUN_140f9bdb0()
+class BSRagdollContactListenerModifierInterface
+{
+public:
+    void ProcessQueue();
+};
+
+// src: PC_PDB_2019 0x140f9bdb0
+void BSRagdollContactListenerModifierInterface::ProcessQueue()
 {
 }
 }   // namespace f4m_140f9bdb0

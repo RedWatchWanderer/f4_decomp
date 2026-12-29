@@ -574,11 +574,19 @@ void FUN_1402859d0(Object* apArg1)
 
 // @f4 0x1402859e0
 namespace f4m_1402859e0 {
-// src: reasoned name
+class BSFixedString;
+class IMovementMessageInterface;
 
-extern unsigned char DAT_1465946a0[];
+extern const BSFixedString DAT_1465946a0;   // IMovementMessageInterface::TypeString
 
-void* FUN_1402859e0()
+class IMovementMessageInterface
+{
+public:
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x1402859e0
+const BSFixedString& IMovementMessageInterface::QClassType()
 {
     return DAT_1465946a0;
 }
@@ -586,11 +594,18 @@ void* FUN_1402859e0()
 
 // @f4 0x1402859f0
 namespace f4m_1402859f0 {
-// src: reasoned name
+class BSFixedString;
+struct IMovementPlayerControls;
 
-extern unsigned char DAT_1458e1b10[];
+extern const BSFixedString DAT_1458e1b10;   // IMovementPlayerControls::TypeString
 
-void* FUN_1402859f0()
+struct IMovementPlayerControls
+{
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x1402859f0
+const BSFixedString& IMovementPlayerControls::QClassType()
 {
     return DAT_1458e1b10;
 }
@@ -598,11 +613,18 @@ void* FUN_1402859f0()
 
 // @f4 0x140285a00
 namespace f4m_140285a00 {
-// src: reasoned name
+class BSFixedString;
+struct IMovementPlayerControlsFilter;
 
-extern unsigned char DAT_1458e1b18[];
+extern const BSFixedString DAT_1458e1b18;   // IMovementPlayerControlsFilter::TypeString
 
-void* FUN_140285a00()
+struct IMovementPlayerControlsFilter
+{
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x140285a00
+const BSFixedString& IMovementPlayerControlsFilter::QClassType()
 {
     return DAT_1458e1b18;
 }
@@ -610,11 +632,19 @@ void* FUN_140285a00()
 
 // @f4 0x140285a10
 namespace f4m_140285a10 {
-// src: reasoned name
+class BSFixedString;
+class IMovementQueryDesiredDeltas;
 
-extern unsigned char DAT_1465946b0[];
+extern const BSFixedString DAT_1465946b0;   // IMovementQueryDesiredDeltas::TypeString
 
-void* FUN_140285a10()
+class IMovementQueryDesiredDeltas
+{
+public:
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x140285a10
+const BSFixedString& IMovementQueryDesiredDeltas::QClassType()
 {
     return DAT_1465946b0;
 }
@@ -622,11 +652,19 @@ void* FUN_140285a10()
 
 // @f4 0x140285a20
 namespace f4m_140285a20 {
-// src: reasoned name
+class BSFixedString;
+class IMovementSelectIdle;
 
-extern unsigned char DAT_146594690[];
+extern const BSFixedString DAT_146594690;   // IMovementSelectIdle::TypeString
 
-void* FUN_140285a20()
+class IMovementSelectIdle
+{
+public:
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x140285a20
+const BSFixedString& IMovementSelectIdle::QClassType()
 {
     return DAT_146594690;
 }
@@ -634,11 +672,18 @@ void* FUN_140285a20()
 
 // @f4 0x140285a30
 namespace f4m_140285a30 {
-// src: reasoned name
+class BSFixedString;
+struct IMovementSetPlayerControls;
 
-extern unsigned char DAT_1458e1b20[];
+extern const BSFixedString DAT_1458e1b20;   // IMovementSetPlayerControls::TypeString
 
-void* FUN_140285a30()
+struct IMovementSetPlayerControls
+{
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x140285a30
+const BSFixedString& IMovementSetPlayerControls::QClassType()
 {
     return DAT_1458e1b20;
 }
@@ -670,21 +715,37 @@ extern "C" bool FUN_140285a40(TargetStruct* self)
 
 // @f4 0x140285a60
 namespace f4m_140285a60 {
-extern char DAT_146594628;
+class BSFixedString;
+struct IMovementHandlerAgent;
 
-void *FUN_140285a60()
+extern const BSFixedString DAT_146594628;   // IMovementHandlerAgent::StageString
+
+struct IMovementHandlerAgent
 {
-    return &DAT_146594628;
+    static const BSFixedString& QPipelineStage();
+};
+
+// src: PC_PDB_2019 0x140285a60
+const BSFixedString& IMovementHandlerAgent::QPipelineStage()
+{
+    return DAT_146594628;
 }
 }   // namespace f4m_140285a60
 
 // @f4 0x140285a70
 namespace f4m_140285a70 {
-// src: reasoned name
+class BSFixedString;
+struct IMovementTweenerAgent;
 
-extern unsigned char DAT_146594748[];
+extern const BSFixedString DAT_146594748;   // IMovementTweenerAgent::StageString
 
-void* FUN_140285a70()
+struct IMovementTweenerAgent
+{
+    static const BSFixedString& QPipelineStage();
+};
+
+// src: PC_PDB_2019 0x140285a70
+const BSFixedString& IMovementTweenerAgent::QPipelineStage()
 {
     return DAT_146594748;
 }

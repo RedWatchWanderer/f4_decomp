@@ -1113,9 +1113,22 @@ BSParabolicCullingProcess* BSParabolicCullingProcess::FUN_142977a40(uint32_t fla
 
 // @f4 0x142977ae0
 namespace f4m_142977ae0 {
-extern char DAT_1467362d0;
+class BSParabolicCullingProcess;
+class NiRTTI;
 
-char *FUN_142977ae0() { return &DAT_1467362d0; }
+extern const NiRTTI DAT_1467362d0;   // BSParabolicCullingProcess::ms_RTTI
+
+class BSParabolicCullingProcess
+{
+public:
+    virtual const NiRTTI* GetRTTI() const;   // slot 0 in the game
+};
+
+// src: PC_PDB_2019 0x142977ae0
+const NiRTTI* BSParabolicCullingProcess::GetRTTI() const
+{
+    return &DAT_1467362d0;
+}
 }   // namespace f4m_142977ae0
 
 // @f4 0x142977b10

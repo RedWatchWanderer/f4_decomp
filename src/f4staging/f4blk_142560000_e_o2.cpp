@@ -728,20 +728,26 @@ void IntSetting::FUN_14256ee40(const char* text) {
 
 // @f4 0x14256eec0
 namespace f4m_14256eec0 {
-struct Unknown
+namespace BSPlatform {
+class BSCreation
 {
-    uint8_t unknown000[0xd8];
-    uint32_t unknown0d8;
-    uint32_t unknown0dc;
-    uint8_t unknown0e0[8];
-    uint64_t unknown0e8;
+public:
+    bool IsDownloadable() const;
+
+    char pad00[0xd8];
+    int iProjectId;   // 0xD8
+    int iBranchId;   // 0xDC
+    char padE0[0x8];
+    unsigned __int64 uiFileSize;   // 0xE8
 };
 
-bool FUN_14256eec0(Unknown* object)
+// src: PC_PDB_2019 0x14256eec0
+bool BSCreation::IsDownloadable() const
 {
     bool result = false;
-    if (object->unknown0d8 != -1 && object->unknown0dc != -1 && object->unknown0e8 > 0)
+    if (iProjectId != -1 && iBranchId != -1 && uiFileSize > 0)
         result = true;
     return result;
+}
 }
 }   // namespace f4m_14256eec0

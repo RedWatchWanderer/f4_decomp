@@ -383,12 +383,20 @@ bool BinkMoviePlayer_142485310::FUN_142485310(bool forceContinue, bool skipClear
 
 // @f4 0x1424854f0
 namespace f4m_1424854f0 {
-void FUN_1424862c0();
+struct BINKTEXTURESET;
 
-void FUN_1424854f0(void)
+class Movie
 {
-    FUN_1424862c0();
-    return;
+public:
+    static void HandleDelete(BINKTEXTURESET* apTextureSet);
+};
+
+void Close_RAD_3D_image_pow2(BINKTEXTURESET* rad_image);
+
+// src: PC_PDB_2019 0x1424854f0
+void Movie::HandleDelete(BINKTEXTURESET* apTextureSet)
+{
+    Close_RAD_3D_image_pow2(apTextureSet);
 }
 }   // namespace f4m_1424854f0
 
@@ -408,20 +416,39 @@ void FUN_142485500(void* unused, bool enable)
 
 // @f4 0x142485520
 namespace f4m_142485520 {
-extern unsigned char DAT_1461e0900[];
-extern void* DAT_146593bf0;
-extern void* DAT_146593bf8;
+namespace BSGraphics {
+class PixelShader;
+class Renderer;
+class VertexShader;
+}
 
-void FUN_141d10860(void*, void*);
-void FUN_141d10f10(void*, void*);
+extern BSGraphics::VertexShader* DAT_146593bf0;   // pVertexShader
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
+extern BSGraphics::PixelShader* DAT_146593bf8;   // pPixelShader
 
-void FUN_142485520()
+namespace BSGraphics {
+class Renderer
 {
-    if (DAT_146593bf0 != 0) {
-        FUN_141d10860(DAT_1461e0900, DAT_146593bf0);
+public:
+    void DestroyShader(VertexShader* apShader);
+    void DestroyShader(PixelShader* apShader);
+};
+}
+
+class MoviePlayer
+{
+public:
+    void Shutdown();
+};
+
+// src: PC_PDB_2019 0x142485520
+void MoviePlayer::Shutdown()
+{
+    if (DAT_146593bf0 != NULL) {
+        DAT_1461e0900.DestroyShader(DAT_146593bf0);
     }
-    if (DAT_146593bf8 != 0) {
-        FUN_141d10f10(DAT_1461e0900, DAT_146593bf8);
+    if (DAT_146593bf8 != NULL) {
+        DAT_1461e0900.DestroyShader(DAT_146593bf8);
     }
 }
 }   // namespace f4m_142485520

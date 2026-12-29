@@ -145,11 +145,23 @@ CombatFollowTargetPathController::CombatFollowTargetPathController(BSPointerHand
 
 // @f4 0x1411fa9b0
 namespace f4m_1411fa9b0 {
-extern void FUN_1411da9a0(void* value);
-
-void FUN_1411fa9b0(void*, void* value)
+class CombatPath
 {
-    FUN_1411da9a0(value);
+public:
+    void ResetSpeed();
+};
+
+class CombatFollowTargetPathController
+{
+public:
+    virtual ~CombatFollowTargetPathController();
+    virtual void Shutdown(CombatPath* apPath);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1411fa9b0
+void CombatFollowTargetPathController::Shutdown(CombatPath* apPath)
+{
+    apPath->ResetSpeed();
 }
 }   // namespace f4m_1411fa9b0
 

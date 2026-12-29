@@ -188,21 +188,37 @@ void* FUN_1420502e0(void** self, uint32_t flags) {
 
 // @f4 0x142050350
 namespace f4m_142050350 {
-class UIMessage;
+class IUIMessageData;
 
-int FUN_142050350(const UIMessage*)
+class UIMessage
 {
-    return 0;
+public:
+    virtual ~UIMessage();
+    virtual IUIMessageData* QData();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142050350
+IUIMessageData* UIMessage::QData()
+{
+    return NULL;
 }
 }   // namespace f4m_142050350
 
 // @f4 0x142050360
 namespace f4m_142050360 {
-class UIMessage;
+class IUIMessageData;
 
-int FUN_142050360(const UIMessage*)
+class UIMessage
 {
-    return 0;
+public:
+    virtual ~UIMessage();
+    virtual const IUIMessageData* QData() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142050360
+const IUIMessageData* UIMessage::QData() const
+{
+    return NULL;
 }
 }   // namespace f4m_142050360
 

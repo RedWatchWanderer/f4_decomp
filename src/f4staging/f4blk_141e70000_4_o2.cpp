@@ -283,9 +283,15 @@ void Owner::FUN_141e74900(){vtable=DAT_142e862d8;second.release(1024);first.rele
 
 // @f4 0x141e749c0
 namespace f4m_141e749c0 {
-class hclBoneSpaceSkinPNTBOperator;
+class hclBoneSpaceSkinPNTBOperator
+{
+public:
+    virtual ~hclBoneSpaceSkinPNTBOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e749c0(const hclBoneSpaceSkinPNTBOperator*)
+// src: PC_PDB_2019 0x141e749c0
+unsigned int hclBoneSpaceSkinPNTBOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

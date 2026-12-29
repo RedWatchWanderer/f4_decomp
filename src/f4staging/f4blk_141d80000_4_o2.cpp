@@ -134,23 +134,57 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
 
 // @f4 0x141d84fb0
 namespace f4m_141d84fb0 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141d84fb0(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class bhkPhysicsSystem : public NiObject
+{
+};
+
+class bhkRagdollSystem : public bhkPhysicsSystem
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141d84fb0
+void bhkRagdollSystem::LinkObject(NiStream& arStream)
+{
+    NiObject::LinkObject(arStream);
 }
 }   // namespace f4m_141d84fb0
 
 // @f4 0x141d84fc0
 namespace f4m_141d84fc0 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141d84fc0(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class bhkPhysicsSystem : public NiObject
+{
+};
+
+class bhkRagdollSystem : public bhkPhysicsSystem
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141d84fc0
+bool bhkRagdollSystem::RegisterStreamables(NiStream& arStream)
+{
+    return NiObject::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141d84fc0
 

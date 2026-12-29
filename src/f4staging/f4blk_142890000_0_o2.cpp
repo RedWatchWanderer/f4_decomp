@@ -29,9 +29,15 @@ void Array::FUN_142890030(uint32_t count)
 
 // @f4 0x142890070
 namespace f4m_142890070 {
-class ImageSpaceEffectWaterDisplacement;
+class ImageSpaceEffectWaterDisplacement
+{
+public:
+    virtual ~ImageSpaceEffectWaterDisplacement();
+    virtual bool IsActive() const;   // slot 8 in the game
+};
 
-bool FUN_142890070(const ImageSpaceEffectWaterDisplacement*)
+// src: PC_PDB_2019 0x142890070
+bool ImageSpaceEffectWaterDisplacement::IsActive() const
 {
     return true;
 }

@@ -139,8 +139,15 @@ void TESEnchantableForm::FUN_140150450()
 
 // @f4 0x140150470
 namespace f4m_140150470 {
-// Does nothing (an empty override or callback).
-void FUN_140150470()
+class TESEnchantableForm
+{
+public:
+    virtual ~TESEnchantableForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140150470
+void TESEnchantableForm::ClearDataComponent()
 {
 }
 }   // namespace f4m_140150470
@@ -461,66 +468,102 @@ uint32_t TESEnchantableForm::FUN_140150900() const
 
 // @f4 0x140150910
 namespace f4m_140150910 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint16_t unk12;
+class TESEnchantableForm
+{
+public:
+    virtual ~TESEnchantableForm();
+    unsigned short QBaseCharge() const;
+
+    char pad08[0xa];
+    unsigned short iAmountofEnchantment;   // 0x12
 };
 
-unsigned int FUN_140150910(UnkObject* self) {
-    return self->unk12;
+// src: PC_PDB_2019 0x140150910
+unsigned short TESEnchantableForm::QBaseCharge() const
+{
+    return iAmountofEnchantment;
 }
 }   // namespace f4m_140150910
 
 // @f4 0x140150920
 namespace f4m_140150920 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class EnchantmentItem;
+
+class TESEnchantableForm
+{
+public:
+    virtual ~TESEnchantableForm();
+    EnchantmentItem* QBaseEnchanting() const;
+
+    EnchantmentItem* pFormEnchanting;   // 0x8
 };
 
-void* FUN_140150920(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140150920
+EnchantmentItem* TESEnchantableForm::QBaseEnchanting() const
+{
+    return pFormEnchanting;
 }
 }   // namespace f4m_140150920
 
 // @f4 0x140150930
 namespace f4m_140150930 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint16_t unk12;
+class TESEnchantableForm
+{
+public:
+    virtual ~TESEnchantableForm();
+    void SetBaseCharge(unsigned short ausAmount);
+
+    char pad08[0xa];
+    unsigned short iAmountofEnchantment;   // 0x12
 };
 
-void FUN_140150930(UnkObject* self, uint16_t value) {
-    self->unk12 = value;
+// src: PC_PDB_2019 0x140150930
+void TESEnchantableForm::SetBaseCharge(unsigned short ausAmount)
+{
+    iAmountofEnchantment = ausAmount;
 }
 }   // namespace f4m_140150930
 
 // @f4 0x140150940
 namespace f4m_140150940 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class EnchantmentItem;
+
+class TESEnchantableForm
+{
+public:
+    virtual ~TESEnchantableForm();
+    void SetBaseEnchanting(EnchantmentItem* apEnch);
+
+    EnchantmentItem* pFormEnchanting;   // 0x8
 };
 
-void FUN_140150940(UnkObject* self, void* value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x140150940
+void TESEnchantableForm::SetBaseEnchanting(EnchantmentItem* apEnch)
+{
+    pFormEnchanting = apEnch;
 }
 }   // namespace f4m_140150940
 
 // @f4 0x140150950
 namespace f4m_140150950 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
+namespace MagicSystem {
+enum CastingType : int;
+}
+
+class TESEnchantableForm
+{
+public:
+    virtual ~TESEnchantableForm();
+    void SetCastingType(MagicSystem::CastingType aeCastingType);
+
+    char pad08[0x8];
+    unsigned short eCastingType;   // 0x10
 };
 
-void FUN_140150950(UnkObject* self, uint16_t value) {
-    self->unk10 = value;
+// src: PC_PDB_2019 0x140150950
+void TESEnchantableForm::SetCastingType(MagicSystem::CastingType aeCastingType)
+{
+    eCastingType = aeCastingType;
 }
 }   // namespace f4m_140150950
 
@@ -688,11 +731,20 @@ void* FUN_140150de0(SourceArray* self)
 
 // @f4 0x140150ec0
 namespace f4m_140150ec0 {
-void FUN_140151180(void* const* item, uint32_t count);
+class TESFile;
 
-void FUN_140150ec0(void* item)
+class TESFileArray
 {
-    FUN_140151180(&item, 1);
+protected:
+    static const TESFileArray* AddNew(TESFile* apFile);
+private:
+    static const TESFileArray* GetOrCreate(TESFile* const* appFileA, unsigned int auiSize);
+};
+
+// src: PC_PDB_2019 0x140150ec0
+const TESFileArray* TESFileArray::AddNew(TESFile* apFile)
+{
+    return GetOrCreate(&apFile, 1);
 }
 }   // namespace f4m_140150ec0
 

@@ -64,12 +64,24 @@ void FUN_141fc00c0(__m128i* out, const uint8_t* table, const uint8_t* in)
 
 // @f4 0x141fc0450
 namespace f4m_141fc0450 {
-void FUN_141fc0460();
+class hkVector4f;
 
-void FUN_141fc0450(void)
+class hkaNURBS
 {
-    FUN_141fc0460();
-    return;
+public:
+    static void ApproximateCurve(int numSamples, const float* sampleTimes, const hkVector4f* sampleData, int degree, float tolerance, int* numKnotsOut, float* knotsOut, int* numPointsOut, hkVector4f* pointsOut);
+};
+
+class hkaCompression
+{
+public:
+    static void approximateNURBSCurve(int numSamples, const float* sampleTimes, const hkVector4f* sampleData, int degree, float tolerance, int* numKnotsOut, float* knotsOut, int* numPointsOut, hkVector4f* pointsOut);
+};
+
+// src: PC_PDB_2019 0x141fc0450
+void hkaCompression::approximateNURBSCurve(int numSamples, const float* sampleTimes, const hkVector4f* sampleData, int degree, float tolerance, int* numKnotsOut, float* knotsOut, int* numPointsOut, hkVector4f* pointsOut)
+{
+    hkaNURBS::ApproximateCurve(numSamples, sampleTimes, sampleData, degree, tolerance, numKnotsOut, knotsOut, numPointsOut, pointsOut);
 }
 }   // namespace f4m_141fc0450
 
@@ -292,22 +304,43 @@ const uint32_t* AddressOfSignedIndexDword(const uint32_t* values, int32_t index)
 
 // @f4 0x141fc0b50
 namespace f4m_141fc0b50 {
-void FUN_141fc1080(void*, void*);
-
-void FUN_141fc0b50(void* apArg1)
+class hkaNURBS
 {
-    FUN_141fc1080(apArg1, apArg1);
+public:
+    class Point
+    {
+    public:
+        static float Dot(const hkaNURBS::Point& P, const hkaNURBS::Point& Q);
+        float mag2() const;
+    };
+
+};
+
+// src: PC_PDB_2019 0x141fc0b50
+float hkaNURBS::Point::mag2() const
+{
+    return Dot(*this, *this);
 }
 }   // namespace f4m_141fc0b50
 
 // @f4 0x141fc0b60
 namespace f4m_141fc0b60 {
-float FUN_141fc0b50(const void* vector);
-
-// Returns the square root of FUN_141fc0b50's result for the vector (its length from the squared length).
-float FUN_141fc0b60(const void* vector)
+class hkaNURBS
 {
-    float squared = FUN_141fc0b50(vector);
+public:
+    class Point
+    {
+    public:
+        float mag2() const;
+        float mag() const;
+    };
+
+};
+
+// src: PC_PDB_2019 0x141fc0b60
+float hkaNURBS::Point::mag() const
+{
+    float squared = mag2();
     return _mm_cvtss_f32(_mm_sqrt_ss(_mm_load_ss(&squared)));
 }
 }   // namespace f4m_141fc0b60

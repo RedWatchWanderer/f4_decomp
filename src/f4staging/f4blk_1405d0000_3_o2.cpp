@@ -285,12 +285,23 @@ void SlotOwner::FUN_1405d3470(int index, const NiMatrix3& rotate)
 
 // @f4 0x1405d3570
 namespace f4m_1405d3570 {
-struct Obj {
-    char m_pad_0x0[0xd10];
-    void* m_value;
+class TESRace;
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    void SetCharGenRace(TESRace* apRace);
+
+    char pad08[0xd08];
+    TESRace* pCharGenRace;   // 0xD10
 };
 
-void FUN_1405d3570(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1405d3570
+void PlayerCharacter::SetCharGenRace(TESRace* apRace)
+{
+    pCharGenRace = apRace;
+}
 }   // namespace f4m_1405d3570
 
 // @f4 0x1405d3580
@@ -310,22 +321,42 @@ void TESActorBase::FUN_1405d3580()
 
 // @f4 0x1405d3590
 namespace f4m_1405d3590 {
-struct Obj {
-    char m_pad_0x0[0x2c8];
-    void* m_value;
+class TESFaction;
+
+class TESNPC
+{
+public:
+    virtual ~TESNPC();
+    void SetCrimeFaction(TESFaction* apFaction);
+
+    char pad08[0x2c0];
+    TESFaction* pCrimeFaction;   // 0x2C8
 };
 
-void FUN_1405d3590(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1405d3590
+void TESNPC::SetCrimeFaction(TESFaction* apFaction)
+{
+    pCrimeFaction = apFaction;
+}
 }   // namespace f4m_1405d3590
 
 // @f4 0x1405d35a0
 namespace f4m_1405d35a0 {
-struct Obj {
-    char m_pad_0x0[0x270];
-    void* m_value;
+class TESNPC
+{
+public:
+    virtual ~TESNPC();
+    void SetFaceNPC(TESNPC* apNPC);
+
+    char pad08[0x268];
+    TESNPC* pFaceNPC;   // 0x270
 };
 
-void FUN_1405d35a0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1405d35a0
+void TESNPC::SetFaceNPC(TESNPC* apNPC)
+{
+    pFaceNPC = apNPC;
+}
 }   // namespace f4m_1405d35a0
 
 // @f4 0x1405d35b0
@@ -509,14 +540,21 @@ void BSFlattenedBoneRef::SetRotate(const NiMatrix3& arRotate) const
 
 // @f4 0x1405d36f0
 namespace f4m_1405d36f0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1405d36f0 {
-    uint8_t unknown0[56];
-    int value;
+class BSGeometrySegmentData
+{
+public:
+    virtual ~BSGeometrySegmentData();
+    void SetSegToZeroMap(unsigned int auiValue);
+
+    char pad08[0x30];
+    unsigned int uiSegToZeroMap;   // 0x38
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1405d36f0(Owner_1405d36f0* p, int value) { p->value = value; }
+// src: PC_PDB_2019 0x1405d36f0
+void BSGeometrySegmentData::SetSegToZeroMap(unsigned int auiValue)
+{
+    uiSegToZeroMap = auiValue;
+}
 }   // namespace f4m_1405d36f0
 
 // @f4 0x1405d3700

@@ -442,15 +442,30 @@ void FUN_141a0a3d0(hkbInternal::hks::GarbageCollector* object, const hkbInternal
 
 // @f4 0x141a0a3f0
 namespace f4m_141a0a3f0 {
-struct Object_141a0a3f0
+namespace hkbInternal {
+struct HksObject
 {
-    uint8_t unk000[0xe8];   
-    uint32_t unk0e8;        
+    unsigned int t;   // 0x0
+};
+}
+
+namespace hkbInternal {
+namespace hks {
+class GarbageCollector
+{
+public:
+    void clearValue();
+
+    char pad00[0xe8];
+    hkbInternal::HksObject m_safeValue;   // 0xE8
 };
 
-void FUN_141a0a3f0(Object_141a0a3f0* object)
+// src: PC_PDB_2019 0x141a0a3f0
+void GarbageCollector::clearValue()
 {
-    object->unk0e8 = 0;
+    m_safeValue.t = 0;
+}
+}
 }
 }   // namespace f4m_141a0a3f0
 

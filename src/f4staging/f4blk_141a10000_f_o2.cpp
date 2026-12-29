@@ -567,16 +567,27 @@ CompilerToken CompilerLexer::readNumeral(char first) {
 
 // @f4 0x141a1fd50
 namespace f4m_141a1fd50 {
-int FUN_141a1fd50(unsigned char apArg1)
+namespace hkbInternal {
+namespace hks {
+class CompilerLexer
 {
-    if (apArg1 != 0xd)
+protected:
+    static int isNewline(char c);
+};
+
+// src: PC_PDB_2019 0x141a1fd50
+int CompilerLexer::isNewline(char c)
+{
+    if (c != 0xd)
     {
-        if (apArg1 != 0xa)
+        if (c != 0xa)
         {
             return 0;
         }
     }
     return 1;
+}
+}
 }
 }   // namespace f4m_141a1fd50
 

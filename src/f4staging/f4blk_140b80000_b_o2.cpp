@@ -862,12 +862,23 @@ extern "C" void* FUN_140b8bd90(TargetObject* this_ptr, void** out_ptr_pair) {
 
 // @f4 0x140b8bdc0
 namespace f4m_140b8bdc0 {
-struct Obj {
-    char m_pad_0x0[0x230];
-    void* m_value;
+class PipboyObject;
+
+class PipboyMapData
+{
+public:
+    virtual ~PipboyMapData();
+    const PipboyObject& GetLocalMapExtents() const;
+
+    char pad08[0x228];
+    PipboyObject* pLocalMapExtents;   // 0x230
 };
 
-void* FUN_140b8bdc0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140b8bdc0
+const PipboyObject& PipboyMapData::GetLocalMapExtents() const
+{
+    return *pLocalMapExtents;
+}
 }   // namespace f4m_140b8bdc0
 
 // @f4 0x140b8bdd0
@@ -914,12 +925,23 @@ Node140cd2190* FUN_140b8bdf0(Node140cd2190* cur, Node140cd2190* end)
 
 // @f4 0x140b8be10
 namespace f4m_140b8be10 {
-struct Obj {
-    char m_pad_0x0[0x228];
-    void* m_value;
+class PipboyObject;
+
+class PipboyMapData
+{
+public:
+    virtual ~PipboyMapData();
+    const PipboyObject& GetWorldMapExtents() const;
+
+    char pad08[0x220];
+    PipboyObject* pWorldMapExtents;   // 0x228
 };
 
-void* FUN_140b8be10(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140b8be10
+const PipboyObject& PipboyMapData::GetWorldMapExtents() const
+{
+    return *pWorldMapExtents;
+}
 }   // namespace f4m_140b8be10
 
 // @f4 0x140b8be20

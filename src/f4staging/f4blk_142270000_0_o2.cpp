@@ -208,22 +208,47 @@ namespace Scaleform
 
 // @f4 0x142270a40
 namespace f4m_142270a40 {
-void* FUN_142124f30(void* object);
-
-struct FlaggedObject_142270a40
+namespace Scaleform {
+class String
 {
-    uint8_t unk00[0x20];
-    uint8_t sub[0x2a];   
-    uint16_t flags;      
+public:
+    unsigned __int64 GetLength() const;
+
+    char pad00[0x8];
 };
 
-bool FUN_142270a40(FlaggedObject_142270a40* object)
+class StringDH : public String
 {
-    if ((object->flags & 0x100) != 0)
+public:
+    char pad08[0x8];
+};
+}
+
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class TextFormat
+{
+public:
+    bool IsUrlCleared() const;
+
+    char pad00[0x20];
+    Scaleform::StringDH Url;   // 0x20
+    char pad30[0x1a];
+    unsigned short PresentMask;   // 0x4A
+};
+
+// src: PC_PDB_2019 0x142270a40
+bool TextFormat::IsUrlCleared() const
+{
+    if ((PresentMask & 0x100) != 0)
     {
-        if (FUN_142124f30(&object->sub) == 0)
+        if (Url.GetLength() == 0)
             return true;
     }
     return false;
+}
+}
+}
 }
 }   // namespace f4m_142270a40

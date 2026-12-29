@@ -1308,21 +1308,30 @@ namespace Scaleform
 
 // @f4 0x1422936a0
 namespace f4m_1422936a0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct DocView
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
 {
-    uint8_t unknown000[0x38];
-    uint64_t unknown038;
-    uint64_t unknown040;
+public:
+    virtual ~DocView();
+    unsigned __int64 GetEndSelection() const;
+
+    char pad08[0x30];
+    unsigned __int64 BeginSelection;   // 0x38
+    unsigned __int64 EndSelection;   // 0x40
 };
 
-uint64_t FUN_1422936a0(const DocView* object)
+// src: PC_PDB_2019 0x1422936a0
+unsigned __int64 DocView::GetEndSelection() const
 {
-    uint64_t selection = object->unknown040;
-    if (selection < object->unknown038)
-        selection = object->unknown038;
+    uint64_t selection = EndSelection;
+    if (selection < BeginSelection)
+        selection = BeginSelection;
     return selection;
+}
+}
+}
 }
 }   // namespace f4m_1422936a0
 

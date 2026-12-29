@@ -549,19 +549,41 @@ void* AllocBitSet2::ReallocInPlace(HeapSegment* seg, void* oldPtr,
 
 // @f4 0x14241fac0
 namespace f4m_14241fac0 {
-struct Arg1;
-
-struct Arg1
+namespace Scaleform {
+namespace Heap {
+struct HeapSegment
 {
-	char pad00[0x38];
-	unsigned __int64 u38;
+    char pad00[0x38];
+    unsigned char* pData;   // 0x38
+};
+}
+}
+
+namespace Scaleform {
+namespace HeapPT {
+class FreeBin
+{
+public:
+    void Pull(unsigned char* node);
+
+    char pad00[0x620];
 };
 
-void FUN_1422f2770(unsigned __int64, unsigned __int64);
-
-void FUN_14241fac0(unsigned __int64 auiArg0, Arg1* apArg1)
+class AllocBitSet2
 {
-	FUN_1422f2770(auiArg0 + 0x10, apArg1->u38);
+public:
+    void ReleaseSegment(Scaleform::Heap::HeapSegment* seg);
+
+    char pad00[0x10];
+    FreeBin Bin;   // 0x10
+};
+
+// src: PC_PDB_2019 0x14241fac0
+void AllocBitSet2::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
+{
+    Bin.Pull(seg->pData);
+}
+}
 }
 }   // namespace f4m_14241fac0
 
@@ -874,19 +896,51 @@ TgaVTableFn g_pTgaVTable = &ForceTgaVTable;
 
 // @f4 0x14241ff60
 namespace f4m_14241ff60 {
-// Returns the fixed value 0x5; what the value means is not known yet.
-int FUN_14241ff60()
+namespace Scaleform {
+namespace Render {
+enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace TGA {
+class FileReader
 {
-    return 0x5;
+public:
+    virtual ~FileReader();
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14241ff60
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
+{
+    return Scaleform::Render::ImageFile_TGA;
+}
+}
+}
 }
 }   // namespace f4m_14241ff60
 
 // @f4 0x14241ff70
 namespace f4m_14241ff70 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_14241ff70()
+namespace Scaleform {
+namespace Render {
+enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
+
+class ImageFileHandler
 {
-    return 0x1;
+public:
+    virtual ~ImageFileHandler();
+    virtual ImageFileFormat GetFormat() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14241ff70
+ImageFileFormat ImageFileHandler::GetFormat() const
+{
+    return ImageFile_Unknown;
+}
+}
 }
 }   // namespace f4m_14241ff70
 
@@ -902,46 +956,92 @@ int AlwaysTrue()
 
 // @f4 0x14241ff90
 namespace f4m_14241ff90 {
-// Always false (a trivial override).
-bool FUN_14241ff90()
+namespace Scaleform {
+namespace Render {
+class ImageFileHandler
+{
+public:
+    virtual ~ImageFileHandler();
+    virtual bool IsReader() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14241ff90
+bool ImageFileHandler::IsReader() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14241ff90
 
 // @f4 0x14241ffa0
 namespace f4m_14241ffa0 {
-// Always true (a trivial override).
-bool FUN_14241ffa0()
+namespace Scaleform {
+namespace Render {
+class ImageFileReader
+{
+public:
+    virtual ~ImageFileReader();
+    virtual bool IsReader() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14241ffa0
+bool ImageFileReader::IsReader() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14241ffa0
 
 // @f4 0x14241ffb0
 namespace f4m_14241ffb0 {
-struct UnknownData
+namespace Scaleform {
+namespace Render {
+enum ImageFormat
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    void* unknown010;
+    Image_None = 0,
+};   // only the values used here
+
+class ImageScanlineBufferImpl
+{
+public:
+    bool IsValid() const;
+
+    ImageFormat ReadFormat;   // 0x0
+    char pad04[0x4];
+    unsigned int Width;   // 0x8
+    char pad0C[0x4];
+    unsigned char* pReadScanline;   // 0x10
 };
 
-bool FUN_14241ffb0(const UnknownData* object)
+// src: PC_PDB_2019 0x14241ffb0
+bool ImageScanlineBufferImpl::IsValid() const
 {
-    if (object->unknown000 != 0 && object->unknown008 != 0 && object->unknown010 != NULL)
+    if (ReadFormat != Image_None && Width != 0 && pReadScanline != NULL)
         return true;
     return false;
+}
+}
 }
 }   // namespace f4m_14241ffb0
 
 // @f4 0x14241ffd0
 namespace f4m_14241ffd0 {
-// Always false (a trivial override).
-bool FUN_14241ffd0()
+namespace Scaleform {
+namespace Render {
+class ImageFileHandler
+{
+public:
+    virtual ~ImageFileHandler();
+    virtual bool IsWriter() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14241ffd0
+bool ImageFileHandler::IsWriter() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14241ffd0

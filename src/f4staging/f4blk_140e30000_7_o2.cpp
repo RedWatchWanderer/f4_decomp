@@ -592,23 +592,27 @@ void Owner::FUN_140e37e80()
 
 // @f4 0x140e37ea0
 namespace f4m_140e37ea0 {
-struct LinkedData
+struct DetectionEvent;
+
+struct HighProcessData
 {
-    uint8_t unk000[0x4b8];
-    void* target;  // 0x4b8
+    char pad00[0x4b8];
+    DetectionEvent* pActorsGeneratedDetectionEvent;   // 0x4B8
 };
 
-struct DataHolder
+class AIProcess
 {
-    void* unk00;
-    void* unk08;
-    LinkedData* data;  // 0x10
+public:
+    DetectionEvent* GetActorsDetectionEvent();
+
+    char pad00[0x10];
+    HighProcessData* pHigh;   // 0x10
 };
 
-// Returns the target of the holder's data, or null when there is no data.
-void* FUN_140e37ea0(const DataHolder* holder)
+// src: PC_PDB_2019 0x140e37ea0
+DetectionEvent* AIProcess::GetActorsDetectionEvent()
 {
-    LinkedData* data = holder->data;
-    return data ? data->target : 0;
+    HighProcessData* data = pHigh;
+    return data ? data->pActorsGeneratedDetectionEvent : 0;
 }
 }   // namespace f4m_140e37ea0

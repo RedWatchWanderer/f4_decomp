@@ -402,22 +402,49 @@ void Owner::FUN_141cacaf0(Arg* arg)
 
 // @f4 0x141cacb30
 namespace f4m_141cacb30 {
-void FUN_141cabab0();
+class NiStream;
 
-void FUN_141cacb30(void)
+class BSMultiBoundAABB
 {
-    FUN_141cabab0();
-    return;
+public:
+    virtual ~BSMultiBoundAABB();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSMultiBoundOBB : public BSMultiBoundAABB
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cacb30
+void BSMultiBoundOBB::LinkObject(NiStream& arStream)
+{
+    BSMultiBoundAABB::LinkObject(arStream);
 }
 }   // namespace f4m_141cacb30
 
 // @f4 0x141cacb40
 namespace f4m_141cacb40 {
-unsigned char FUN_141cabac0();
+class NiStream;
 
-bool FUN_141cacb40()
+class BSMultiBoundAABB
 {
-    unsigned char result = FUN_141cabac0();
+public:
+    virtual ~BSMultiBoundAABB();
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+class BSMultiBoundOBB : public BSMultiBoundAABB
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cacb40
+bool BSMultiBoundOBB::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = BSMultiBoundAABB::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141cacb40

@@ -159,22 +159,49 @@ extern "C" void FUN_141cfd170(Cls_141cfd170* self, Cls_141cfd170_arg* arg)
 
 // @f4 0x141cfd1d0
 namespace f4m_141cfd1d0 {
-void FUN_141cc2bc0();
+class NiStream;
 
-void FUN_141cfd1d0(void)
+class BSMultiBoundShape
 {
-    FUN_141cc2bc0();
-    return;
+public:
+    virtual ~BSMultiBoundShape();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSMultiBoundCapsule : public BSMultiBoundShape
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd1d0
+void BSMultiBoundCapsule::LinkObject(NiStream& arStream)
+{
+    BSMultiBoundShape::LinkObject(arStream);
 }
 }   // namespace f4m_141cfd1d0
 
 // @f4 0x141cfd1e0
 namespace f4m_141cfd1e0 {
-unsigned char FUN_141cc2bd0();
+class NiStream;
 
-bool FUN_141cfd1e0()
+class BSMultiBoundShape
 {
-    unsigned char result = FUN_141cc2bd0();
+public:
+    virtual ~BSMultiBoundShape();
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+class BSMultiBoundCapsule : public BSMultiBoundShape
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd1e0
+bool BSMultiBoundCapsule::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = BSMultiBoundShape::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141cfd1e0
@@ -272,11 +299,25 @@ unsigned int FUN_141cfd390(const BSMultiBoundCapsule*)
 
 // @f4 0x141cfd3a0
 namespace f4m_141cfd3a0 {
-class BSMultiBoundCapsule;
+class NiBound;
 
-int FUN_141cfd3a0(const BSMultiBoundCapsule*)
+class BSMultiBoundShape
 {
-    return 0;
+public:
+    enum BSMBIntersectResult { BS_INTERSECT_NONE, BS_INTERSECT_PARTIAL, BS_INTERSECT_CONTAINSTARGET };
+};
+
+class BSMultiBoundCapsule
+{
+public:
+    virtual ~BSMultiBoundCapsule();
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound&) const;   // slot 43 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd3a0
+BSMultiBoundShape::BSMBIntersectResult BSMultiBoundCapsule::CheckBound(const NiBound&) const
+{
+    return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace f4m_141cfd3a0
 
@@ -342,9 +383,17 @@ int FUN_141cfd3b0(void* unused, const Object_141cfd3b0* object)
 
 // @f4 0x141cfd3d0
 namespace f4m_141cfd3d0 {
-class BSMultiBoundCapsule;
+class NiFrustumPlanes;
 
-bool FUN_141cfd3d0(const BSMultiBoundCapsule*)
+class BSMultiBoundCapsule
+{
+public:
+    virtual ~BSMultiBoundCapsule();
+    virtual bool WithinFrustum(const NiFrustumPlanes&) const;   // slot 44 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd3d0
+bool BSMultiBoundCapsule::WithinFrustum(const NiFrustumPlanes&) const
 {
     return false;
 }
@@ -352,9 +401,17 @@ bool FUN_141cfd3d0(const BSMultiBoundCapsule*)
 
 // @f4 0x141cfd3e0
 namespace f4m_141cfd3e0 {
-class BSMultiBoundCapsule;
+class NiFrustumPlanes;
 
-bool FUN_141cfd3e0(const BSMultiBoundCapsule*)
+class BSMultiBoundCapsule
+{
+public:
+    virtual ~BSMultiBoundCapsule();
+    virtual bool CompletelyWithinFrustum(const NiFrustumPlanes&) const;   // slot 45 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd3e0
+bool BSMultiBoundCapsule::CompletelyWithinFrustum(const NiFrustumPlanes&) const
 {
     return false;
 }
@@ -362,9 +419,17 @@ bool FUN_141cfd3e0(const BSMultiBoundCapsule*)
 
 // @f4 0x141cfd3f0
 namespace f4m_141cfd3f0 {
-class BSMultiBoundCapsule;
+class NiBound;
 
-void FUN_141cfd3f0(BSMultiBoundCapsule*)
+class BSMultiBoundCapsule
+{
+public:
+    virtual ~BSMultiBoundCapsule();
+    virtual void GetNiBound(NiBound&) const;   // slot 46 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd3f0
+void BSMultiBoundCapsule::GetNiBound(NiBound&) const
 {
 }
 }   // namespace f4m_141cfd3f0
@@ -522,11 +587,20 @@ void FUN_141cfd560(void* self, const void* src)
 
 // @f4 0x141cfd580
 namespace f4m_141cfd580 {
-// movss dword ptr [rcx + 0x30], xmm1. // src: reasoned name
-
-void FUN_141cfd580(void* self, float a1)
+class BSMultiBoundCapsule
 {
-    *(float*)((char*)self + 0x30) = a1;
+public:
+    virtual ~BSMultiBoundCapsule();
+    void SetRadius(float afRadius);
+
+    char pad08[0x28];
+    float Radius;   // 0x30
+};
+
+// src: PC_PDB_2019 0x141cfd580
+void BSMultiBoundCapsule::SetRadius(float afRadius)
+{
+    Radius = afRadius;
 }
 }   // namespace f4m_141cfd580
 
@@ -602,23 +676,51 @@ uint64_t FUN_141cfd670(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141cfd6c0
 namespace f4m_141cfd6c0 {
-void FUN_141c64ee0();
+class NiStream;
 
-void FUN_141cfd6c0(void)
+class NiPSysModifier
 {
-    FUN_141c64ee0();
-    return;
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSPSysStripUpdateModifier : public NiPSysModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd6c0
+void BSPSysStripUpdateModifier::LinkObject(NiStream& kStream)
+{
+    NiPSysModifier::LinkObject(kStream);
 }
 }   // namespace f4m_141cfd6c0
 
 // @f4 0x141cfd6d0
 namespace f4m_141cfd6d0 {
-void FUN_141c64f10();
+class NiStream;
 
-void FUN_141cfd6d0(void)
+class NiPSysModifier
 {
-    FUN_141c64f10();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSPSysStripUpdateModifier : public NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cfd6d0
+bool BSPSysStripUpdateModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141cfd6d0
 
@@ -807,13 +909,20 @@ CombatInventoryItem* CombatInventoryItem::FUN_141cfd970()
 
 // @f4 0x141cfd9a0
 namespace f4m_141cfd9a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cfd780();
+class NiObject;
 
-void FUN_141cfd9a0(void)
+class BSPSysStripUpdateModifier
 {
-    FUN_141cfd780();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSPSysStripUpdateModifier {
+// src: PC_PDB_2019 0x141cfd9a0
+NiObject* Create()
+{
+    return BSPSysStripUpdateModifier::CreateObject();
+}
 }
 }   // namespace f4m_141cfd9a0
 
@@ -950,20 +1059,52 @@ extern "C" void FUN_141cfdb70(Cls_141cfdb70* self, Ctx_141cfdb70* ctx)
 
 // @f4 0x141cfdc80
 namespace f4m_141cfdc80 {
-void FUN_141c64ee0();
+class NiStream;
 
-void FUN_141cfdc80(void)
+class NiPSysModifier
 {
-    FUN_141c64ee0();
-    return;
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSPSysSubTexModifier : public NiPSysModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cfdc80
+void BSPSysSubTexModifier::LinkObject(NiStream& kStream)
+{
+    NiPSysModifier::LinkObject(kStream);
 }
 }   // namespace f4m_141cfdc80
 
 // @f4 0x141cfdc90
 namespace f4m_141cfdc90 {
-extern "C" bool FUN_141c64f10(void* self, void* stream);
+class NiStream;
+
+class NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSPSysSubTexModifier : public NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
 // src: PC_PDB_2019 0x141cfdc90
-bool FUN_141cfdc90(void* self, void* stream) { return FUN_141c64f10(self, stream); }
+bool BSPSysSubTexModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysModifier::RegisterStreamables(kStream);
+}
 }   // namespace f4m_141cfdc90
 
 // @f4 0x141cfdca0

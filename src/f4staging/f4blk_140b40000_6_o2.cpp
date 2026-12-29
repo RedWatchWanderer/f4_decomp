@@ -442,29 +442,44 @@ void FUN_140b46da0()
 
 // @f4 0x140b46de0
 namespace f4m_140b46de0 {
-// src: reasoned name
-
-void FUN_140b4f630();
-void* FUN_140b55800();
-
-void* FUN_140b46de0()
+class CreationClubMenu
 {
-    FUN_140b4f630();
-    return FUN_140b55800();
+public:
+    void UpdateCreationClub_RenderLock();
+};
+
+namespace CreationClub {
+void ProcessPendingImageLoads();
+void TryCleanUpTextureData();
+}
+
+// src: PC_PDB_2019 0x140b46de0
+void CreationClubMenu::UpdateCreationClub_RenderLock()
+{
+    CreationClub::ProcessPendingImageLoads();
+    CreationClub::TryCleanUpTextureData();
 }
 }   // namespace f4m_140b46de0
 
 // @f4 0x140b46e00
 namespace f4m_140b46e00 {
-// src: reasoned name
-
-void FUN_140b4f630();
-void* FUN_140b55800();
-
-void* FUN_140b46e00()
+class CreationClubMenu
 {
-    FUN_140b4f630();
-    return FUN_140b55800();
+public:
+    virtual ~CreationClubMenu();
+    virtual void PreDisplay();   // slot 5 in the game
+};
+
+namespace CreationClub {
+void ProcessPendingImageLoads();
+void TryCleanUpTextureData();
+}
+
+// src: PC_PDB_2019 0x140b46e00
+void CreationClubMenu::PreDisplay()
+{
+    CreationClub::ProcessPendingImageLoads();
+    CreationClub::TryCleanUpTextureData();
 }
 }   // namespace f4m_140b46e00
 

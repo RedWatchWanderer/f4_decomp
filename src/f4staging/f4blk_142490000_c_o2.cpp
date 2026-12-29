@@ -516,11 +516,21 @@ bool BSPathingSolution::IsValid() const
 
 // @f4 0x14249cb80
 namespace f4m_14249cb80 {
-// src: reasoned - stores two dwords at +0x88/+0x8c
-void FUN_14249cb80(void* self, unsigned int a, unsigned int b)
+class BSPathingSolution
 {
-    *(unsigned int*)((char*)self + 0x88) = a;
-    *(unsigned int*)((char*)self + 0x8c) = b;
+public:
+    void SetLoadedVirtualNodeIndices(int aiFirst, int aiLast);
+
+    char pad00[0x88];
+    int iFirstLoadedVirtualNodeIndex;   // 0x88
+    int iLastLoadedVirtualNodeIndex;   // 0x8C
+};
+
+// src: PC_PDB_2019 0x14249cb80
+void BSPathingSolution::SetLoadedVirtualNodeIndices(int aiFirst, int aiLast)
+{
+    iFirstLoadedVirtualNodeIndex = aiFirst;
+    iLastLoadedVirtualNodeIndex = aiLast;
 }
 }   // namespace f4m_14249cb80
 

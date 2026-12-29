@@ -59,29 +59,48 @@ namespace Scaleform
 
 // @f4 0x14228e4f0
 namespace f4m_14228e4f0 {
-struct Object2
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct HighlightDesc;
+
+class Highlighter
 {
-    uint8_t pad0[0x30];
-    uint8_t m30;    // +0x30
-    uint8_t m31;    // +0x31
+public:
+    char pad00[0x30];
+    bool Valid;   // 0x30
+    char HasUnderline;   // 0x31
 };
 
-struct Object
+class DocView
 {
-    uint8_t pad0[0x28];
-    Object2* m28;    // +0x28
-    uint8_t pad30[0x11b];
-    uint8_t m14b;    // +0x14b
-};
-
-void FUN_14228e4f0(Object* apArg1)
-{
-    Object2* obj2 = apArg1->m28;
-    if (obj2 != nullptr && (apArg1->m14b & 0x40) == 0)
+public:
+    struct HighlightDescLoc
     {
-        obj2->m30 = 0;
-        obj2->m31 = 0;
+        Highlighter HighlightManager;   // 0x0
+    };
+
+    virtual ~DocView();
+    void UpdateHighlight(const HighlightDesc& desc);
+
+    char pad08[0x20];
+    DocView::HighlightDescLoc* pHighlight;   // 0x28
+    char pad30[0x11b];
+    unsigned char RTFlags;   // 0x14B
+};
+
+// src: PC_PDB_2019 0x14228e4f0
+void DocView::UpdateHighlight(const HighlightDesc& desc)
+{
+    DocView::HighlightDescLoc* obj2 = pHighlight;
+    if (obj2 != NULL && (RTFlags & 0x40) == 0)
+    {
+        obj2->HighlightManager.Valid = false;
+        obj2->HighlightManager.HasUnderline = 0;
     }
+}
+}
+}
 }
 }   // namespace f4m_14228e4f0
 

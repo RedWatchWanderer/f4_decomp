@@ -40,39 +40,68 @@ unsigned int ASConstString::GetHashFlags() const {
 
 // @f4 0x1420a7010
 namespace f4m_1420a7010 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+namespace Scaleform {
+class MemoryHeap;
+}
 
-struct Object
+namespace Scaleform {
+namespace GFx {
+class ASMovieRootBase;
+class MovieImpl;
+
+class DisplayObjectBase
 {
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+public:
+    virtual ~DisplayObjectBase();
+
+    char pad08[0x18];
+    ASMovieRootBase* pASRoot;   // 0x20
 };
 
-struct Object2
+class DisplayObject : public DisplayObjectBase
 {
-    uint8_t pad0[0x20];
-    Object3* m20; // +0x20
 };
 
-struct Object3
+class ASMovieRootBase
 {
-    uint8_t pad0[0x10];
-    Object4* m10; // +0x10
+public:
+    virtual ~ASMovieRootBase();
+
+    char pad08[0x8];
+    MovieImpl* pMovieImpl;   // 0x10
 };
 
-struct Object4
+class MovieImpl
 {
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
+public:
+    virtual ~MovieImpl();
+
+    char pad08[0x38];
+    Scaleform::MemoryHeap* pHeap;   // 0x40
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmDisplayObj
+{
+public:
+    virtual ~AvmDisplayObj();
+    Scaleform::MemoryHeap* GetHeap() const;
+
+    char pad08[0x10];
+    Scaleform::GFx::DisplayObject* pDispObj;   // 0x18
 };
 
-
-void* FUN_1420a7010(Object* apArg1)
+// src: PC_PDB_2019 0x1420a7010
+Scaleform::MemoryHeap* AvmDisplayObj::GetHeap() const
 {
-    return apArg1->m18->m20->m10->m40;
+    return pDispObj->pASRoot->pMovieImpl->pHeap;
+}
+}
+}
 }
 }   // namespace f4m_1420a7010
 
@@ -724,15 +753,26 @@ Object2* FUN_1420a7200(Object* apArg1, Object2* apArg2)
 
 // @f4 0x1420a7210
 namespace f4m_1420a7210 {
-struct Obj_1420a7210
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class IntervalTimer
 {
-    char pad[104];
-    int f;
+public:
+    virtual ~IntervalTimer();
+    virtual int GetId() const;   // slot 8 in the game
+
+    char pad08[0x60];
+    int Id;   // 0x68
 };
 
-int FUN_1420a7210(Obj_1420a7210* p)
+// src: PC_PDB_2019 0x1420a7210
+int IntervalTimer::GetId() const
 {
-    return p->f;
+    return Id;
+}
+}
+}
 }
 }   // namespace f4m_1420a7210
 
@@ -800,10 +840,27 @@ void* FUN_1420a7240(Object* apArg1, Object2* apArg2)
 
 // @f4 0x1420a7280
 namespace f4m_1420a7280 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1420a7280()
+namespace Scaleform {
+namespace Render {
+class ImageBase
 {
-    return 1;
+public:
+    enum ImageType { Type_ImageBase, Type_Image, Type_RawImage, Type_GradientImage, Type_TextureImage, Type_SubImage, Type_DrawableImage, Type_Other };
+};
+
+class Image
+{
+public:
+    virtual ~Image();
+    virtual ImageBase::ImageType GetImageType() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1420a7280
+ImageBase::ImageType Image::GetImageType() const
+{
+    return ImageBase::Type_Image;
+}
+}
 }
 }   // namespace f4m_1420a7280
 
@@ -848,15 +905,30 @@ void FUN_1420a72a0(Object* apArg1)
 
 // @f4 0x1420a72b0
 namespace f4m_1420a72b0 {
-struct Obj_1420a72b0
+namespace Scaleform {
+namespace GFx {
+class Resource
 {
-    char pad[96];
-    int f;
+public:
+    enum ResourceUse : int;
 };
 
-int FUN_1420a72b0(Obj_1420a72b0* p)
+class ImageResource
 {
-    return p->f;
+public:
+    virtual ~ImageResource();
+    virtual Resource::ResourceUse GetImageUse();   // slot 5 in the game
+
+    char pad08[0x58];
+    Resource::ResourceUse UseType;   // 0x60
+};
+
+// src: PC_PDB_2019 0x1420a72b0
+Resource::ResourceUse ImageResource::GetImageUse()
+{
+    return UseType;
+}
+}
 }
 }   // namespace f4m_1420a72b0
 
@@ -915,15 +987,27 @@ unsigned short FUN_1420a72e0(const Record_1420a72e0* record)
 
 // @f4 0x1420a72f0
 namespace f4m_1420a72f0 {
-struct Obj_1420a72f0
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+class ValueDetail
 {
-    char pad[4];
-    int f;
+public:
+    long GetIndex() const;
+
+    char pad00[0x4];
+    long ValueIndex;   // 0x4
 };
 
-int FUN_1420a72f0(Obj_1420a72f0* p)
+// src: PC_PDB_2019 0x1420a72f0
+long ValueDetail::GetIndex() const
 {
-    return p->f;
+    return ValueIndex;
+}
+}
+}
+}
 }
 }   // namespace f4m_1420a72f0
 

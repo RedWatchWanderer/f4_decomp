@@ -9,23 +9,54 @@
 
 // @f4 0x141dc2020
 namespace f4m_141dc2020 {
-void FUN_141dc2100(void*, void*, void*, unsigned char);
+class hknpWorld;
 
-int FUN_141dc2020(void* apArg1, void* apArg2, void* apArg3)
+class hknpAction
 {
-    FUN_141dc2100(apArg1, apArg2, apArg3, 1);
-    return 0;
+public:
+    enum Result { RESULT_OK, RESULT_REMOVE };
+};
+
+class hknpBSMouseSpringAction
+{
+public:
+    virtual ~hknpBSMouseSpringAction();
+    virtual hknpAction::Result applyAction(hknpWorld* world, float deltaTime);   // slot 6 in the game
+protected:
+    void applyAction(hknpWorld* apWorld, float aDeltaTime, bool aCacheDiff);
+};
+
+// src: PC_PDB_2019 0x141dc2020
+hknpAction::Result hknpBSMouseSpringAction::applyAction(hknpWorld* world, float deltaTime)
+{
+    applyAction(world, deltaTime, true);
+    return hknpAction::RESULT_OK;
 }
 }   // namespace f4m_141dc2020
 
 // @f4 0x141dc2040
 namespace f4m_141dc2040 {
-void FUN_141dc2100(void*, void*, void*, int);
+class hknpWorld;
 
-int FUN_141dc2040(void* apArg1, void* apArg2, void* apArg3)
+class hknpAction
 {
-    FUN_141dc2100(apArg1, apArg2, apArg3, 0);
-    return 0;
+public:
+    enum Result { RESULT_OK, RESULT_REMOVE };
+};
+
+class hknpBSMouseSpringAction
+{
+public:
+    hknpAction::Result applyActionForPhysicsUpdate(hknpWorld* apWorld, float aDeltaTime);
+protected:
+    void applyAction(hknpWorld* apWorld, float aDeltaTime, bool aCacheDiff);
+};
+
+// src: PC_PDB_2019 0x141dc2040
+hknpAction::Result hknpBSMouseSpringAction::applyActionForPhysicsUpdate(hknpWorld* apWorld, float aDeltaTime)
+{
+    applyAction(apWorld, aDeltaTime, false);
+    return hknpAction::RESULT_OK;
 }
 }   // namespace f4m_141dc2040
 
@@ -326,9 +357,18 @@ void FUN_141dc28e0(bhkCharProxyControllerCinfo* object, const __m128* value)
 
 // @f4 0x141dc2900
 namespace f4m_141dc2900 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_141dc2900()
+class bhkCharProxyControllerCinfo
+{
+public:
+    virtual ~bhkCharProxyControllerCinfo();
+private:
+    virtual float GetStepHeightMultiplier() const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141dc2900
+float bhkCharProxyControllerCinfo::GetStepHeightMultiplier() const
 {
     return DAT_142c48d60;
 }

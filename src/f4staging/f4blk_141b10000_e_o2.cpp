@@ -9,11 +9,18 @@
 
 // @f4 0x141b1e000
 namespace f4m_141b1e000 {
-class ScrapHeap;
-
-int FUN_141b1e000(const ScrapHeap*)
+class IMemoryStore
 {
-    return 0;
+public:
+    virtual ~IMemoryStore();
+private:
+    virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141b1e000
+void* IMemoryStore::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
+{
+    return NULL;
 }
 }   // namespace f4m_141b1e000
 
@@ -248,18 +255,20 @@ uint64_t FUN_141b1e1e0(uint64_t arg1)
 
 // @f4 0x141b1e220
 namespace f4m_141b1e220 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class AbstractHeap
+{
+public:
+    virtual ~AbstractHeap();
+    virtual const char* GetName() const;   // slot 7 in the game
+
+    char pad08[0x28];
+    const char* pName;   // 0x30
 };
 
-void* FUN_141b1e220(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x141b1e220
+const char* AbstractHeap::GetName() const
+{
+    return pName;
 }
 }   // namespace f4m_141b1e220
 
@@ -398,9 +407,17 @@ void FUN_141b1e3b0(const Heap_141b1e3b0* heap, Stats_141b1e3b0* stats)
 
 // @f4 0x141b1e3f0
 namespace f4m_141b1e3f0 {
-class MemoryHeap;
+enum MEM_CONTEXT : int;
 
-bool FUN_141b1e3f0(const MemoryHeap*)
+class AbstractHeap
+{
+public:
+    virtual ~AbstractHeap();
+    virtual bool ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x141b1e3f0
+bool AbstractHeap::ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext)
 {
     return true;
 }
@@ -408,16 +425,20 @@ bool FUN_141b1e3f0(const MemoryHeap*)
 
 // @f4 0x141b1e400
 namespace f4m_141b1e400 {
-struct Object_141b1e400
+class AbstractHeap
 {
-    uint8_t unk00[0x40];
-    uint32_t value; // 0x40
+public:
+    virtual ~AbstractHeap();
+    virtual unsigned int GetPageSize() const;   // slot 14 in the game
+
+    char pad08[0x38];
+    unsigned int iPageSize;   // 0x40
 };
 
-// Returns the 32-bit field at offset 0x40.
-uint32_t FUN_141b1e400(const Object_141b1e400* object)
+// src: PC_PDB_2019 0x141b1e400
+unsigned int AbstractHeap::GetPageSize() const
 {
-    return object->value;
+    return iPageSize;
 }
 }   // namespace f4m_141b1e400
 
@@ -591,9 +612,16 @@ void AbstractHeap::BaseFree(void * apPointer)
 
 // @f4 0x141b1eeb0
 namespace f4m_141b1eeb0 {
-class AbstractHeap;
+class AbstractHeap
+{
+public:
+    virtual ~AbstractHeap();
+protected:
+    virtual unsigned __int64 CreateMorePages(void*, unsigned __int64, unsigned __int64);   // slot 17 in the game
+};
 
-int FUN_141b1eeb0(const AbstractHeap*)
+// src: PC_PDB_2019 0x141b1eeb0
+unsigned __int64 AbstractHeap::CreateMorePages(void*, unsigned __int64, unsigned __int64)
 {
     return 0;
 }
@@ -601,9 +629,16 @@ int FUN_141b1eeb0(const AbstractHeap*)
 
 // @f4 0x141b1eec0
 namespace f4m_141b1eec0 {
-class AbstractHeap;
+class AbstractHeap
+{
+public:
+    virtual ~AbstractHeap();
+protected:
+    virtual unsigned __int64 CleanExtraPages(void*, unsigned __int64, unsigned __int64);   // slot 18 in the game
+};
 
-int FUN_141b1eec0(const AbstractHeap*)
+// src: PC_PDB_2019 0x141b1eec0
+unsigned __int64 AbstractHeap::CleanExtraPages(void*, unsigned __int64, unsigned __int64)
 {
     return 0;
 }
@@ -611,18 +646,36 @@ int FUN_141b1eec0(const AbstractHeap*)
 
 // @f4 0x141b1eed0
 namespace f4m_141b1eed0 {
-class AbstractHeap;
+class HeapBlock;
 
-void FUN_141b1eed0(AbstractHeap*)
+class AbstractHeap
+{
+public:
+    virtual ~AbstractHeap();
+protected:
+    virtual void DecommitPages(HeapBlock*);   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x141b1eed0
+void AbstractHeap::DecommitPages(HeapBlock*)
 {
 }
 }   // namespace f4m_141b1eed0
 
 // @f4 0x141b1eee0
 namespace f4m_141b1eee0 {
-class MemoryHeap;
+class HeapBlock;
 
-void FUN_141b1eee0(MemoryHeap*)
+class AbstractHeap
+{
+public:
+    virtual ~AbstractHeap();
+protected:
+    virtual void CommitPages(HeapBlock*, unsigned int);   // slot 20 in the game
+};
+
+// src: PC_PDB_2019 0x141b1eee0
+void AbstractHeap::CommitPages(HeapBlock*, unsigned int)
 {
 }
 }   // namespace f4m_141b1eee0

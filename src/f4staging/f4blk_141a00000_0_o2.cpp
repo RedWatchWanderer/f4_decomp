@@ -551,11 +551,21 @@ QsTransform_1419fe5d0* FUN_141a00f60(void* object, int typeIndex)
 
 // @f4 0x141a00fc0
 namespace f4m_141a00fc0 {
-void FUN_1419fb070(void*, void*, const char*);
+namespace hkbInternal {
+struct lua_State;
+}
 
-void FUN_141a00fc0(void* apArg1, void* apArg2)
+class hkbLuaBase
 {
-    FUN_1419fb070(apArg1, apArg2, "Havok.hkQsTransform");
+private:
+    static bool isUserData(hkbInternal::lua_State* L, int i, const char* name);
+    static bool hkQsTransform_isType(hkbInternal::lua_State* L, int i);
+};
+
+// src: PC_PDB_2019 0x141a00fc0
+bool hkbLuaBase::hkQsTransform_isType(hkbInternal::lua_State* L, int i)
+{
+    return isUserData(L, i, "Havok.hkQsTransform");
 }
 }   // namespace f4m_141a00fc0
 

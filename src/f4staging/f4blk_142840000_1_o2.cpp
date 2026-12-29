@@ -111,12 +111,17 @@ void* FUN_142841170(void* self) {
 
 // @f4 0x142841180
 namespace f4m_142841180 {
-struct UnkObject {
-    void* unk00;
+struct MeshOffsetsEntry
+{
+    const void* QKey() const;
+
+    const void* pKey;   // 0x0
 };
 
-void* FUN_142841180(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x142841180
+const void* MeshOffsetsEntry::QKey() const
+{
+    return pKey;
 }
 }   // namespace f4m_142841180
 
@@ -170,12 +175,22 @@ uint32_t FUN_1428411b0(Object_1428411b0* object, uint32_t index)
 
 // @f4 0x1428411c0
 namespace f4m_1428411c0 {
-struct UnkObject {
-    void* unk00;
+class BSMeshCombinerUtility
+{
+public:
+    struct AutoBuffer
+    {
+        void* QPtr();
+
+        void* pBuffer;   // 0x0
+    };
+
 };
 
-void* FUN_1428411c0(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x1428411c0
+void* BSMeshCombinerUtility::AutoBuffer::QPtr()
+{
+    return pBuffer;
 }
 }   // namespace f4m_1428411c0
 
@@ -310,16 +325,18 @@ void* FUN_142841260(void* self) {
 
 // @f4 0x142841270
 namespace f4m_142841270 {
-// Stand-in for the object whose 16-bit field at +0x08 is read.
-struct WordTarget08 {
-    uint32_t unk00;  // +0x00
-    uint32_t unk04;  // +0x04
-    uint16_t word08; // +0x08
+struct MeshOffsetsEntry
+{
+    unsigned short QValue() const;
+
+    char pad00[0x8];
+    unsigned short usValue;   // 0x8
 };
 
-uint16_t FUN_142841270(WordTarget08* self)
+// src: PC_PDB_2019 0x142841270
+unsigned short MeshOffsetsEntry::QValue() const
 {
-    return self->word08;
+    return usValue;
 }
 }   // namespace f4m_142841270
 
@@ -594,9 +611,15 @@ BSMaterialObject::~BSMaterialObject() throw()
 
 // @f4 0x1428419b0
 namespace f4m_1428419b0 {
-class BSMaterialObject;
+class BSMaterialObject
+{
+public:
+    virtual ~BSMaterialObject();
+    virtual void EnsureLoaded();   // slot 1 in the game
+};
 
-void FUN_1428419b0(BSMaterialObject*)
+// src: PC_PDB_2019 0x1428419b0
+void BSMaterialObject::EnsureLoaded()
 {
 }
 }   // namespace f4m_1428419b0

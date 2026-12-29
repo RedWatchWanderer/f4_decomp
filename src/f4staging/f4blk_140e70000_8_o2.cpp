@@ -757,27 +757,28 @@ extern "C" void FUN_140e785f0(FUN_140e785f0_Target* self, uint8_t* val_rdx)
 
 // @f4 0x140e78890
 namespace f4m_140e78890 {
-struct OwnedData
+class HitData;
+
+struct MiddleHighProcessData
 {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
-    uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
-    uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220;
-    void* result;       // 0x228
-};
-struct DataHolder
-{
-    uint64_t unk00;
-    OwnedData* data;    // 0x08
+    char pad00[0x228];
+    HitData* pLastHitData;   // 0x228
 };
 
-// Returns the pointer at 0x228 of the held data, or null without data.
-void* FUN_140e78890(const DataHolder* holder)
+class AIProcess
 {
-    OwnedData* data = holder->data;
-    return data ? data->result : nullptr;
+public:
+    HitData* GetLastHitData();
+
+    char pad00[0x8];
+    MiddleHighProcessData* pMiddleHigh;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140e78890
+HitData* AIProcess::GetLastHitData()
+{
+    MiddleHighProcessData* data = pMiddleHigh;
+    return data ? data->pLastHitData : NULL;
 }
 }   // namespace f4m_140e78890
 

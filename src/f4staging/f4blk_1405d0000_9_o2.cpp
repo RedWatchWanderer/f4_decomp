@@ -11,12 +11,17 @@
 
 // @f4 0x1405d9420
 namespace f4m_1405d9420 {
-void FUN_1405d9430();
-
-void FUN_1405d9420(void)
+class TESQuest
 {
-    FUN_1405d9430();
-    return;
+public:
+    static void ClearUnneededChildData();
+    static void PostLoadGame();
+};
+
+// src: PC_PDB_2019 0x1405d9420
+void TESQuest::PostLoadGame()
+{
+    ClearUnneededChildData();
 }
 }   // namespace f4m_1405d9420
 

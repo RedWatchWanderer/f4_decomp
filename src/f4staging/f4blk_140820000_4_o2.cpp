@@ -6,10 +6,12 @@
 
 // @f4 0x1408245b0
 namespace f4m_1408245b0 {
-// src: reasoned — constant 9
-int FUN_1408245b0()
+namespace CameraCaster {
+// src: PC_PDB_2019 0x1408245b0
+unsigned int GetCollisionGroup()
 {
     return 9;
+}
 }
 }   // namespace f4m_1408245b0
 

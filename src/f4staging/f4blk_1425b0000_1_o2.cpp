@@ -8,9 +8,17 @@
 
 // @f4 0x1425b1060
 namespace f4m_1425b1060 {
-// Does nothing (an empty override or callback).
-void FUN_1425b1060()
+namespace BSPlatform {
+class BSBizIntEventManager
 {
+public:
+    void HandleBNetLogout();
+};
+
+// src: PC_PDB_2019 0x1425b1060
+void BSBizIntEventManager::HandleBNetLogout()
+{
+}
 }
 }   // namespace f4m_1425b1060
 
@@ -749,10 +757,18 @@ void FUN_1425b1d40(ServiceConfiguration *configuration, const char *name,
 
 // @f4 0x1425b1f90
 namespace f4m_1425b1f90 {
-// Returns the fixed value 0x190; what the value means is not known yet.
-int FUN_1425b1f90()
+namespace BSPlatform {
+class BSBNetEnvironment
+{
+public:
+    int QMinHttpResonseStatusToLog() const;
+};
+
+// src: PC_PDB_2019 0x1425b1f90
+int BSBNetEnvironment::QMinHttpResonseStatusToLog() const
 {
     return 0x190;
+}
 }
 }   // namespace f4m_1425b1f90
 

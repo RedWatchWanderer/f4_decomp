@@ -1199,33 +1199,47 @@ void FUN_1406cbf40(void* object, Container* const& containerRef)
 
 // @f4 0x1406cbf80
 namespace f4m_1406cbf80 {
-void FUN_1406cbf80(void* rcx)
+class TESBoundObject;
+
+class BGSProcedureEatExecState
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSProcedureEatExecState();
+    virtual void RecycleChildren();   // slot 2 in the game
+
+    TESBoundObject* pTargetFoodObject;   // 0x8
+};
+
+// src: PC_PDB_2019 0x1406cbf80
+void BGSProcedureEatExecState::RecycleChildren()
+{
+    pTargetFoodObject = NULL;
 }
 }   // namespace f4m_1406cbf80
 
 // @f4 0x1406cbf90
 namespace f4m_1406cbf90 {
-struct Object;
+class TESBoundObject;
 
-struct Object
+class BGSProcedureEatExecState
 {
-	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
+public:
+    virtual ~BGSProcedureEatExecState();
+    void Init(bool abCreateFakeFood);
+
+    TESBoundObject* pTargetFoodObject;   // 0x8
+    unsigned int uiTargetFoodType;   // 0x10
+    bool bAteRealFood;   // 0x14
+    bool bCreateFakeFood;   // 0x15
 };
 
-
-
-void FUN_1406cbf90(Object* apThis, unsigned char auiArg1)
+// src: PC_PDB_2019 0x1406cbf90
+void BGSProcedureEatExecState::Init(bool abCreateFakeFood)
 {
-	apThis->u14 = 0;
-	apThis->u15 = (unsigned char)auiArg1;
-	apThis->u8 = 0;
-	apThis->u10 = 0xf;
+    bAteRealFood = false;
+    bCreateFakeFood = (unsigned char)abCreateFakeFood;
+    pTargetFoodObject = NULL;
+    uiTargetFoodType = 0xf;
 }
 }   // namespace f4m_1406cbf90
 

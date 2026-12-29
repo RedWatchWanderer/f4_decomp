@@ -159,10 +159,33 @@ void* FUN_142260380(void* apArg1, Object* apArg2)
 
 // @f4 0x142260510
 namespace f4m_142260510 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_142260510()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class BitmapData
 {
+public:
+    void lock(const Scaleform::GFx::AS3::Value& result);
+};
+
+// src: PC_PDB_2019 0x142260510
+void BitmapData::lock(const Scaleform::GFx::AS3::Value& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142260510
 

@@ -156,8 +156,15 @@ Entry_14010b270* Streamer_14010b270::PopMatchingEntry(const Entry_14010b270* apE
 
 // @f4 0x14010b3c0
 namespace f4m_14010b3c0 {
-// Does nothing (an empty override or callback).
-void FUN_14010b3c0()
+class AddCellGrassTask
+{
+public:
+    virtual ~AddCellGrassTask();
+    virtual void PostProcess();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x14010b3c0
+void AddCellGrassTask::PostProcess()
 {
 }
 }   // namespace f4m_14010b3c0

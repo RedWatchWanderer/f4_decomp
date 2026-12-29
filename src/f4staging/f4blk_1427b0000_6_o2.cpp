@@ -143,12 +143,23 @@ void PackedStateBuffer::FUN_1427b62c0(int32_t count)
 
 // @f4 0x1427b64d0
 namespace f4m_1427b64d0 {
-int32_t FUN_1428b8ba0(void* a, void* b, void* c, void* d, void* e);
+namespace Umbra {
+class Vector3;
 
-// True when FUN_1428b8ba0 with two null trailing arguments returns non-zero.
-bool FUN_1427b64d0(void* a, void* b, void* c)
+class OcclusionBuffer
 {
-    return FUN_1428b8ba0(a, b, c, 0, 0) != 0;
+public:
+    enum VisibilityTestResult { OCCLUDED, VISIBLE, FULLY_VISIBLE = 3 };
+
+    OcclusionBuffer::VisibilityTestResult testAABBVisibility(const Vector3&, const Vector3&, unsigned int, float*) const;
+    bool isAABBVisible(const Vector3& mn, const Vector3& mx) const;
+};
+
+// src: PC_PDB_2019 0x1427b64d0
+bool OcclusionBuffer::isAABBVisible(const Vector3& mn, const Vector3& mx) const
+{
+    return testAABBVisibility(mn, mx, 0, NULL) != OcclusionBuffer::OCCLUDED;
+}
 }
 }   // namespace f4m_1427b64d0
 

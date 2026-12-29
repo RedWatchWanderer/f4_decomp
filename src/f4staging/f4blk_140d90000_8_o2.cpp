@@ -55,12 +55,18 @@ uint32_t* CopyDword2D8To0And2DCTo4And2E0To8(const uint32_t* src, uint32_t* dest)
 
 // @f4 0x140d98230
 namespace f4m_140d98230 {
-void FUN_140d754c0();
-
-void FUN_140d98230(void)
+class Actor
 {
-    FUN_140d754c0();
-    return;
+public:
+    virtual ~Actor();
+    void SetEditorLocation();
+    virtual void SetActorStartingPosition();   // slot 260 in the game
+};
+
+// src: PC_PDB_2019 0x140d98230
+void Actor::SetActorStartingPosition()
+{
+    SetEditorLocation();
 }
 }   // namespace f4m_140d98230
 
@@ -113,19 +119,42 @@ float FUN_140d98240(SelfObject_140d98240* self)
 
 // @f4 0x140d984a0
 namespace f4m_140d984a0 {
-struct Object;
-
-struct Object
+class NiPoint3
 {
-	char pad00[0xc0];
-	float fc0;
+public:
+    float x;   // 0x0
 };
 
-void FUN_140d982c0(Object*, float);
-
-void FUN_140d984a0(Object* apThis, float afArg1)
+class NiPoint3A : public NiPoint3
 {
-	FUN_140d982c0(apThis, afArg1 + apThis->fc0);
+};
+
+struct OBJ_REFR
+{
+    NiPoint3A Angle;   // 0x0
+};
+
+class TESObjectREFR
+{
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    char pad08[0xb8];
+    OBJ_REFR data;   // 0xC0
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    void SetLooking(float afAngle);
+    void ModLooking(float afModAngle);
+};
+
+// src: PC_PDB_2019 0x140d984a0
+void Actor::ModLooking(float afModAngle)
+{
+    SetLooking(afModAngle + data.Angle.x);
 }
 }   // namespace f4m_140d984a0
 
@@ -216,12 +245,23 @@ void FUN_140d98c60(Reference* self, bool enable)
 
 // @f4 0x140d98d90
 namespace f4m_140d98d90 {
-struct Obj {
-    char m_pad[0x378];
-    int m_value;
+enum ACTOR_CRITICAL_STAGE : int;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    void SetCriticalStage(ACTOR_CRITICAL_STAGE aeStage);
+
+    char pad08[0x370];
+    ACTOR_CRITICAL_STAGE eCriticalStage;   // 0x378
 };
 
-void FUN_140d98d90(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140d98d90
+void Actor::SetCriticalStage(ACTOR_CRITICAL_STAGE aeStage)
+{
+    eCriticalStage = aeStage;
+}
 }   // namespace f4m_140d98d90
 
 // @f4 0x140d98da0

@@ -59,8 +59,18 @@ bool FUN_14052e0f0(void*, void*, SceneReference* reference)
 
 // @f4 0x14052e150
 namespace f4m_14052e150 {
-// Always true (a trivial override).
-bool FUN_14052e150()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleWaterCurrentGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14052e150
+bool Script::ToggleWaterCurrentGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -68,8 +78,18 @@ bool FUN_14052e150()
 
 // @f4 0x14052e160
 namespace f4m_14052e160 {
-// Always true (a trivial override).
-bool FUN_14052e160()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ExportInventoryItemInfoFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14052e160
+bool Script::ExportInventoryItemInfoFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -582,8 +602,18 @@ bool FUN_14052e990(void* manager, const char* name, void* listener, void* contex
 
 // @f4 0x14052eb60
 namespace f4m_14052eb60 {
-// Always true (a trivial override).
-bool FUN_14052eb60()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleCollisionMesh(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14052eb60
+bool Script::ToggleCollisionMesh(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -591,8 +621,18 @@ bool FUN_14052eb60()
 
 // @f4 0x14052eb70
 namespace f4m_14052eb70 {
-// Always true (a trivial override).
-bool FUN_14052eb70()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ToggleHavokStepOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14052eb70
+bool Script::ToggleHavokStepOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -600,8 +640,18 @@ bool FUN_14052eb70()
 
 // @f4 0x14052eb80
 namespace f4m_14052eb80 {
-// Always true (a trivial override).
-bool FUN_14052eb80()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ClearAchievement(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14052eb80
+bool Script::ClearAchievement(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -609,21 +659,35 @@ bool FUN_14052eb80()
 
 // @f4 0x14052eb90
 namespace f4m_14052eb90 {
-struct FUN_14052eb90_State
+class Main;
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    uint8_t unk00[0x25];
-    bool    first;  // 0x25
-    bool    second; // 0x26
+public:
+    virtual ~Main();
+
+    char pad08[0x1d];
+    bool bResetGame;   // 0x25
+    bool bFullReset;   // 0x26
 };
 
-extern FUN_14052eb90_State* DAT_145aa4278;
-
-// Reasoned: a console/script command that sets two flags of the global state.
-bool FUN_14052eb90()
+class Script
 {
-    FUN_14052eb90_State* state = DAT_145aa4278;
-    state->first = true;
-    state->second = true;
+public:
+    static bool ForceGameReset(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14052eb90
+bool Script::ForceGameReset(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    Main* state = DAT_145aa4278;
+    state->bResetGame = true;
+    state->bFullReset = true;
     return true;
 }
 }   // namespace f4m_14052eb90

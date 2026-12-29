@@ -43,7 +43,17 @@ void FUN_141db9050(Object* apThis, unsigned char auiArg1)
 
 // @f4 0x141db90a0
 namespace f4m_141db90a0 {
-int FUN_141db90a0(void* self) { return 6; }
+class bhkMultithreadedSystem
+{
+public:
+    unsigned int QMaxNumHavokJobThreads() const;
+};
+
+// src: PC_PDB_2019 0x141db90a0
+unsigned int bhkMultithreadedSystem::QMaxNumHavokJobThreads() const
+{
+    return 6;
+}
 }   // namespace f4m_141db90a0
 
 // @f4 0x141db9460
@@ -629,56 +639,70 @@ void FUN_141db9710(const QueueOptions* options)
 
 // @f4 0x141db9720
 namespace f4m_141db9720 {
-class bhkThreadPool;
+template <class T>
+class hkArrayBase;
+class hkMemoryAllocator;
+struct hkTimerData;
 
-// src: RTTI (slot 10 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141db9720(bhkThreadPool* object)
+class bhkThreadPool
+{
+public:
+    virtual ~bhkThreadPool();
+    virtual void appendTimerData(hkArrayBase<hkTimerData>& timerDataOut, hkMemoryAllocator& alloc);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141db9720
+void bhkThreadPool::appendTimerData(hkArrayBase<hkTimerData>& timerDataOut, hkMemoryAllocator& alloc)
 {
 }
 }   // namespace f4m_141db9720
 
 // @f4 0x141db9730
 namespace f4m_141db9730 {
-class bhkThreadPool;
+class bhkThreadPool
+{
+public:
+    virtual ~bhkThreadPool();
+    virtual void clearTimerData();   // slot 11 in the game
+};
 
-// src: RTTI (slot 11 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141db9730(bhkThreadPool* object)
+// src: PC_PDB_2019 0x141db9730
+void bhkThreadPool::clearTimerData()
 {
 }
 }   // namespace f4m_141db9730
 
 // @f4 0x141db9740
 namespace f4m_141db9740 {
-class bhkThreadPool;
+class bhkThreadPool
+{
+public:
+    virtual ~bhkThreadPool();
+    virtual void gcThreadMemoryOnNextCompletion();   // slot 12 in the game
+};
 
-// src: RTTI (slot 12 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141db9740(bhkThreadPool* object)
+// src: PC_PDB_2019 0x141db9740
+void bhkThreadPool::gcThreadMemoryOnNextCompletion()
 {
 }
 }   // namespace f4m_141db9740
 
 // @f4 0x141db9750
 namespace f4m_141db9750 {
-struct UnknownRecord
+class bhkThreadPool
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
+public:
+    virtual ~bhkThreadPool();
+    virtual int getNumThreads() const;   // slot 8 in the game
+
+    char pad08[0x2c];
+    unsigned int uiNumThreads;   // 0x34
 };
-int FUN_141db9750(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x141db9750
+int bhkThreadPool::getNumThreads() const
 {
-    return record->unk34;
+    return uiNumThreads;
 }
 }   // namespace f4m_141db9750
 
@@ -852,26 +876,20 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
 
 // @f4 0x141db9960
 namespace f4m_141db9960 {
-struct UnknownRecord
+class bhkThreadPool
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
+public:
+    virtual ~bhkThreadPool();
+    virtual void setNumThreads(int numThreads);   // slot 9 in the game
+
+    char pad08[0x2c];
+    unsigned int uiNumThreads;   // 0x34
 };
-void FUN_141db9960(UnknownRecord* record, int value)
+
+// src: PC_PDB_2019 0x141db9960
+void bhkThreadPool::setNumThreads(int numThreads)
 {
-    record->unk34 = value;
+    uiNumThreads = numThreads;
 }
 }   // namespace f4m_141db9960
 
@@ -901,19 +919,35 @@ __m128i FUN_141db9990(const __m128i* value)
 
 // @f4 0x141db99b0
 namespace f4m_141db99b0 {
-extern unsigned int DAT_1465442c0;
-void FUN_141db99b0(unsigned int value)
+namespace bhkStream {
+enum SaveBinaryLayout : unsigned int;
+}
+
+extern bhkStream::SaveBinaryLayout DAT_1465442c0;   // CurrentLayout
+
+namespace bhkStream {
+// src: PC_PDB_2019 0x141db99b0
+void SetSaveTargetLayout(SaveBinaryLayout aLayout)
 {
-    DAT_1465442c0 = value;
+    DAT_1465442c0 = aLayout;
+}
 }
 }   // namespace f4m_141db99b0
 
 // @f4 0x141db99c0
 namespace f4m_141db99c0 {
-extern unsigned int DAT_1465442c0;
-unsigned int FUN_141db99c0()
+namespace bhkStream {
+enum SaveBinaryLayout : unsigned int;
+}
+
+extern bhkStream::SaveBinaryLayout DAT_1465442c0;   // CurrentLayout
+
+namespace bhkStream {
+// src: PC_PDB_2019 0x141db99c0
+SaveBinaryLayout GetSaveTargetLayout()
 {
     return DAT_1465442c0;
+}
 }
 }   // namespace f4m_141db99c0
 

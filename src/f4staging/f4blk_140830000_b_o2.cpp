@@ -26,20 +26,30 @@ void PositionedObject::FUN_14083b040(NiPoint3* out) const
 
 // @f4 0x14083b070
 namespace f4m_14083b070 {
-// src: reasoned name. The fields this function touches.
-struct Record_14083b070 {
-    char unk0[0x1f4];
-    float x;  // 1f4
-    float y;  // 1f8
-    float z;  // 1fc
+class NiPoint3
+{
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
 };
 
-// src: reasoned name. Stores the three floats at +0x1f4.
-void FUN_14083b070(Record_14083b070* record, float x, float y, float z)
+class DialogueCameraState
 {
-    record->x = x;
-    record->y = y;
-    record->z = z;
+public:
+    virtual ~DialogueCameraState();
+    void SetCameraRotation(float afXRot, float afYRot, float afZRot);
+
+    char pad08[0x1ec];
+    NiPoint3 CamRotation;   // 0x1F4
+};
+
+// src: PC_PDB_2019 0x14083b070
+void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float afZRot)
+{
+    CamRotation.x = afXRot;
+    CamRotation.y = afYRot;
+    CamRotation.z = afZRot;
 }
 }   // namespace f4m_14083b070
 
@@ -107,50 +117,62 @@ void FUN_14083b0c0(ReferenceHolder180* holder, HandleTargetReference* const* sou
 
 // @f4 0x14083b110
 namespace f4m_14083b110 {
-// src: reasoned name. The fields this function touches.
-struct Record_14083b110 {
-    char unk0[0x219];
-    bool flag;  // 219
+extern bool DAT_14374d370;   // the value of the setting bDialgoueCameraPlayShootCameras
+
+class DialogueCameraState
+{
+public:
+    virtual ~DialogueCameraState();
+    void SetPlayOpening(bool abPlayOpening);
+
+    char pad08[0x211];
+    bool bPlayOpening;   // 0x219
 };
 
-extern bool DAT_14374d370;  // whether the flag may change
-
-// src: reasoned name. Stores the flag at +0x219 while DAT_14374d370 allows it.
-void FUN_14083b110(Record_14083b110* record, bool flag)
+// src: PC_PDB_2019 0x14083b110
+void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
 {
     if (DAT_14374d370) {
-        record->flag = flag;
+        bPlayOpening = abPlayOpening;
     }
 }
 }   // namespace f4m_14083b110
 
 // @f4 0x14083b130
 namespace f4m_14083b130 {
-// src: reasoned name. An object with a uint8_t field at +0x21b.
-struct FieldHolder_u8_21b {
-    char unk00[0x21b];
-    uint8_t field;  // 21b
+class DialogueCameraState
+{
+public:
+    virtual ~DialogueCameraState();
+    void SetEnteredFrom1stP(bool abEnteredFrom1stP);
+
+    char pad08[0x213];
+    bool bEnteredFrom1stP;   // 0x21B
 };
 
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void FUN_14083b130(FieldHolder_u8_21b* holder, uint8_t value)
+// src: PC_PDB_2019 0x14083b130
+void DialogueCameraState::SetEnteredFrom1stP(bool abEnteredFrom1stP)
 {
-    holder->field = value;
+    bEnteredFrom1stP = abEnteredFrom1stP;
 }
 }   // namespace f4m_14083b130
 
 // @f4 0x14083b140
 namespace f4m_14083b140 {
-// src: reasoned name. An object with a uint8_t field at +0x21c.
-struct FieldHolder_u8_21c {
-    char unk00[0x21c];
-    uint8_t field;  // 21c
+class DialogueCameraState
+{
+public:
+    virtual ~DialogueCameraState();
+    void SetAllow1stP(bool abAllow1stP);
+
+    char pad08[0x214];
+    bool bAllow1stP;   // 0x21C
 };
 
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void FUN_14083b140(FieldHolder_u8_21c* holder, uint8_t value)
+// src: PC_PDB_2019 0x14083b140
+void DialogueCameraState::SetAllow1stP(bool abAllow1stP)
 {
-    holder->field = value;
+    bAllow1stP = abAllow1stP;
 }
 }   // namespace f4m_14083b140
 
@@ -462,15 +484,23 @@ void DialogueCameraState::PlayEventCamera(BGSCameraShot* apCamera, TESObjectREFR
 
 // @f4 0x14083b310
 namespace f4m_14083b310 {
-extern unsigned char DAT_145a59161;
-void FUN_14083bee0();
+extern bool DAT_145a59161;   // bDelayClearData
 
-void FUN_14083b310()
+class DialogueCameraState
 {
-    if (DAT_145a59161 != 0)
+public:
+    void CheckClearData();
+protected:
+    void ClearData();
+};
+
+// src: PC_PDB_2019 0x14083b310
+void DialogueCameraState::CheckClearData()
+{
+    if (DAT_145a59161 != false)
     {
-        FUN_14083bee0();
-        DAT_145a59161 = 0;
+        ClearData();
+        DAT_145a59161 = false;
     }
 }
 }   // namespace f4m_14083b310

@@ -261,11 +261,16 @@ void GetLoadedAreaExtents(NiPoint3& minimum, NiPoint3& maximum, bool companionMa
 
 // @f4 0x140b88bf0
 namespace f4m_140b88bf0 {
-void FUN_140b88aa0(void*, void*, int);
+class NiPoint3;
 
-void FUN_140b88bf0(void* apArg1, void* apArg2)
+namespace nsPipboy_LocalMap {
+void GetLoadedAreaExtents(NiPoint3& arMinExtent, NiPoint3& arMaxExtent, bool abIsCompanion);
+
+// src: PC_PDB_2019 0x140b88bf0
+void GetLoadedAreaExtents(NiPoint3& arMinExtent, NiPoint3& arMaxExtent)
 {
-    FUN_140b88aa0(apArg1, apArg2, 0);
+    f4m_140b88bf0::nsPipboy_LocalMap::GetLoadedAreaExtents(arMinExtent, arMaxExtent, false);
+}
 }
 }   // namespace f4m_140b88bf0
 

@@ -127,9 +127,15 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::~hclBoneSpaceMeshMeshDeformPNTBOperator(
 
 // @f4 0x141eb6ab0
 namespace f4m_141eb6ab0 {
-class hclBoneSpaceMeshMeshDeformPNTBOperator;
+class hclBoneSpaceMeshMeshDeformPNTBOperator
+{
+public:
+    virtual ~hclBoneSpaceMeshMeshDeformPNTBOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141eb6ab0(const hclBoneSpaceMeshMeshDeformPNTBOperator*)
+// src: PC_PDB_2019 0x141eb6ab0
+unsigned int hclBoneSpaceMeshMeshDeformPNTBOperator::spuElfsSupported() const
 {
     return 1u;
 }

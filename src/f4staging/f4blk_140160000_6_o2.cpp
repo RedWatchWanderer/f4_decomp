@@ -513,8 +513,15 @@ void FUN_1401667f0(TESSpellList* list)
 
 // @f4 0x140166880
 namespace f4m_140166880 {
-// Does nothing (an empty override or callback).
-void FUN_140166880()
+class TESSpellList
+{
+public:
+    virtual ~TESSpellList();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140166880
+void TESSpellList::InitializeDataComponent()
 {
 }
 }   // namespace f4m_140166880

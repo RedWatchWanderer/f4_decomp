@@ -518,13 +518,36 @@ void PipboyMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 
 // @f4 0x140b93d00
 namespace f4m_140b93d00 {
-uint8_t FUN_140cbce70(uint32_t);
-uint8_t FUN_14210f6a0();
+namespace JobListManager {
+enum RUNNING_STATE { RS_NONE, RS_JOBS, RS_LOADSCREEN };
+}
 
-bool FUN_140b93d00()
+class IMenu
 {
-    if (FUN_14210f6a0() != 0) {
-        if (FUN_140cbce70(1) == 0) {
+public:
+    virtual ~IMenu();
+    virtual bool CanAdvanceMovie(bool abPauseMenuShowing) const;   // slot 13 in the game
+};
+
+class GameMenuBase : public IMenu
+{
+};
+
+class PipboyMenu : public GameMenuBase
+{
+public:
+    virtual bool CanAdvanceMovie(bool abPauseMenuShowing) const;   // slot 13 in the game
+};
+
+namespace JobListManager {
+bool CheckState(RUNNING_STATE aeState);
+}
+
+// src: PC_PDB_2019 0x140b93d00
+bool PipboyMenu::CanAdvanceMovie(bool abPauseMenuShowing) const
+{
+    if (IMenu::CanAdvanceMovie(abPauseMenuShowing) != false) {
+        if (JobListManager::CheckState(JobListManager::RS_JOBS) == false) {
             return true;
         }
     }

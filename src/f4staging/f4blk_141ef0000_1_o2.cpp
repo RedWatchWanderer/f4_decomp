@@ -899,58 +899,43 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifie
 
 // @f4 0x141ef1750
 namespace f4m_141ef1750 {
-struct Object;
+class hkbContext;
 
-struct Object
+class hkbMoveCharacterModifier
 {
-    uint8_t pad0[0x70];
-    int m70; // +0x70
+public:
+    virtual ~hkbMoveCharacterModifier();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
+
+    char pad08[0x68];
+    float m_timeSinceLastModify;   // 0x70
 };
 
-
-void FUN_141ef1750(Object* apArg1)
+// src: PC_PDB_2019 0x141ef1750
+void hkbMoveCharacterModifier::activate(const hkbContext& context)
 {
-    apArg1->m70 = 0;
+    m_timeSinceLastModify = 0;
 }
 }   // namespace f4m_141ef1750
 
 // @f4 0x141ef1760
 namespace f4m_141ef1760 {
-struct Record_141ef1760
+class hkbContext;
+
+class hkbMoveCharacterModifier
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
-    unsigned int unk44;
-    unsigned int unk48;
-    unsigned int unk4c;
-    unsigned int unk50;
-    unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
-    unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    float value;
+public:
+    virtual ~hkbMoveCharacterModifier();
+    virtual void update(const hkbContext& context, float timestep);   // slot 8 in the game
+
+    char pad08[0x68];
+    float m_timeSinceLastModify;   // 0x70
 };
-void FUN_141ef1760(Record_141ef1760* record, unsigned int context, float value)
+
+// src: PC_PDB_2019 0x141ef1760
+void hkbMoveCharacterModifier::update(const hkbContext& context, float timestep)
 {
-    record->value = value;
+    m_timeSinceLastModify = timestep;
 }
 }   // namespace f4m_141ef1760
 

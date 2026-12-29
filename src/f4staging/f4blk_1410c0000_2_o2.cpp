@@ -873,9 +873,22 @@ void* FUN_1410c2c70(void* value)
 
 // @f4 0x1410c2c80
 namespace f4m_1410c2c80 {
-// FUN_1410c2c80: qword getter at far offset 0x140.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long FUN_1410c2c80(void* self) { return *(long long*)((char*)self + 0x140); }
+class CombatBehaviorTreeNode;
+
+class CombatBehaviorThread
+{
+public:
+    const CombatBehaviorTreeNode* QPreviousNode() const;
+
+    char pad00[0x140];
+    const CombatBehaviorTreeNode* pPreviousNode;   // 0x140
+};
+
+// src: PC_PDB_2019 0x1410c2c80
+const CombatBehaviorTreeNode* CombatBehaviorThread::QPreviousNode() const
+{
+    return pPreviousNode;
+}
 }   // namespace f4m_1410c2c80
 
 // @f4 0x1410c2c90

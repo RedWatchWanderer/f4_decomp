@@ -295,23 +295,49 @@ const NiRTTI* NiTriShape::GetRTTI() const
 
 // @f4 0x141bca800
 namespace f4m_141bca800 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141bca800(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiSkinPartition : public NiObject
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bca800
+void NiSkinPartition::LinkObject(NiStream& kStream)
+{
+    NiObject::LinkObject(kStream);
 }
 }   // namespace f4m_141bca800
 
 // @f4 0x141bca810
 namespace f4m_141bca810 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141bca810(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class NiSkinPartition : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bca810
+bool NiSkinPartition::RegisterStreamables(NiStream& kStream)
+{
+    return NiObject::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bca810
 

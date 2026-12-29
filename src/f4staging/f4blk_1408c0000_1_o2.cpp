@@ -323,14 +323,24 @@ void CombatPositionMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x1408c1a30
 namespace f4m_1408c1a30 {
-extern float DAT_142c4b1a0;  // the scale
+extern float DAT_142c4b1a0;   // 0.5f
 
-float FUN_140d86590(void* object);  // the measured value
-
-// src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by DAT_142c4b1a0.
-float FUN_1408c1a30(void* owner, void* object)
+class Actor
 {
-    return FUN_140d86590(object) * DAT_142c4b1a0;
+public:
+    float GetWidth() const;
+};
+
+class CombatPositionMap
+{
+protected:
+    float CalculateLOFRadius(Actor* apActor) const;
+};
+
+// src: PC_PDB_2019 0x1408c1a30
+float CombatPositionMap::CalculateLOFRadius(Actor* apActor) const
+{
+    return apActor->GetWidth() * DAT_142c4b1a0;
 }
 }   // namespace f4m_1408c1a30
 
@@ -348,13 +358,24 @@ float FUN_1408c1c80(void*, void* target)
 
 // @f4 0x1408c1cd0
 namespace f4m_1408c1cd0 {
-uint8_t FUN_140dff960(void*, void*);
-
-bool FUN_1408c1cd0(void*, void* object, void* object2)
+class Actor
 {
-    if (object2 != 0) {
-        if (object2 != object) {
-            if (FUN_140dff960(object, object2) == 0) {
+public:
+    bool IsInCombatWithActor(Actor* apActor) const;
+};
+
+class CombatPositionMap
+{
+protected:
+    bool CheckReservedActorValid(Actor* apActor, Actor* apReservedActor) const;
+};
+
+// src: PC_PDB_2019 0x1408c1cd0
+bool CombatPositionMap::CheckReservedActorValid(Actor* apActor, Actor* apReservedActor) const
+{
+    if (apReservedActor != NULL) {
+        if (apReservedActor != apActor) {
+            if (apActor->IsInCombatWithActor(apReservedActor) == false) {
                 return true;
             }
         }

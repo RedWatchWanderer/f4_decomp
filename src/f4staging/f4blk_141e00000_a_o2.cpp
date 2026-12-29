@@ -198,9 +198,17 @@ void FUN_141e0a150() {
 
 // @f4 0x141e0a160
 namespace f4m_141e0a160 {
-extern unsigned char DAT_1465763a0[];
+class hkClass;
 
-void* FUN_141e0a160()
+extern const hkClass DAT_1465763a0;   // hclRuntimeConversionInfoClass
+
+struct hclRuntimeConversionInfo
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e0a160
+const hkClass& hclRuntimeConversionInfo::staticClass()
 {
     return DAT_1465763a0;
 }
@@ -208,9 +216,21 @@ void* FUN_141e0a160()
 
 // @f4 0x141e0a170
 namespace f4m_141e0a170 {
-extern unsigned char DAT_146576300[];
+class hkClass;
 
-void* FUN_141e0a170()
+extern const hkClass DAT_146576300;   // hclRuntimeConversionInfoSlotConversionClass
+
+struct hclRuntimeConversionInfo
+{
+    struct SlotConversion
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141e0a170
+const hkClass& hclRuntimeConversionInfo::SlotConversion::staticClass()
 {
     return DAT_146576300;
 }
@@ -218,9 +238,21 @@ void* FUN_141e0a170()
 
 // @f4 0x141e0a180
 namespace f4m_141e0a180 {
-extern unsigned char DAT_146576350[];
+class hkClass;
 
-void* FUN_141e0a180()
+extern const hkClass DAT_146576350;   // hclRuntimeConversionInfoElementConversionClass
+
+struct hclRuntimeConversionInfo
+{
+    struct ElementConversion
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141e0a180
+const hkClass& hclRuntimeConversionInfo::ElementConversion::staticClass()
 {
     return DAT_146576350;
 }
@@ -249,9 +281,21 @@ void FUN_141e0a1b0() {
 
 // @f4 0x141e0a1c0
 namespace f4m_141e0a1c0 {
-extern unsigned char DAT_1465763f0[];
+class hkClass;
 
-void* FUN_141e0a1c0()
+extern const hkClass DAT_1465763f0;   // hknpMinMaxQuadTreeMinMaxLevelClass
+
+struct hknpMinMaxQuadTree
+{
+    struct MinMaxLevel
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141e0a1c0
+const hkClass& hknpMinMaxQuadTree::MinMaxLevel::staticClass()
 {
     return DAT_1465763f0;
 }
@@ -259,9 +303,17 @@ void* FUN_141e0a1c0()
 
 // @f4 0x141e0a1d0
 namespace f4m_141e0a1d0 {
-extern unsigned char DAT_146576440[];
+class hkClass;
 
-void* FUN_141e0a1d0()
+extern const hkClass DAT_146576440;   // hknpMinMaxQuadTreeClass
+
+struct hknpMinMaxQuadTree
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e0a1d0
+const hkClass& hknpMinMaxQuadTree::staticClass()
 {
     return DAT_146576440;
 }
@@ -424,9 +476,17 @@ void FUN_141e0a350() {
 
 // @f4 0x141e0a360
 namespace f4m_141e0a360 {
-extern unsigned char DAT_146576530[];
+class hkClass;
 
-void* FUN_141e0a360()
+extern const hkClass DAT_146576530;   // hclTransformSetUsageClass
+
+struct hclTransformSetUsage
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e0a360
+const hkClass& hclTransformSetUsage::staticClass()
 {
     return DAT_146576530;
 }
@@ -434,9 +494,21 @@ void* FUN_141e0a360()
 
 // @f4 0x141e0a370
 namespace f4m_141e0a370 {
-extern unsigned char DAT_1465764e0[];
+class hkClass;
 
-void* FUN_141e0a370()
+extern const hkClass DAT_1465764e0;   // hclTransformSetUsageTransformTrackerClass
+
+struct hclTransformSetUsage
+{
+    struct TransformTracker
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141e0a370
+const hkClass& hclTransformSetUsage::TransformTracker::staticClass()
 {
     return DAT_1465764e0;
 }

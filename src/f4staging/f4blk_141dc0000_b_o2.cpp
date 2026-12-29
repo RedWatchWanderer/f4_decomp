@@ -1176,10 +1176,16 @@ void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<
 
 // @f4 0x141dcbfe0
 namespace f4m_141dcbfe0 {
-class bhkCharRigidBodyController;
+class bhkCharRigidBodyController
+{
+public:
+    virtual ~bhkCharRigidBodyController();
+private:
+    virtual void ClearPreviousStepCachedDataImpl();   // slot 54 in the game
+};
 
-// src: RTTI (slot 54 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcbfe0(bhkCharRigidBodyController* object)
+// src: PC_PDB_2019 0x141dcbfe0
+void bhkCharRigidBodyController::ClearPreviousStepCachedDataImpl()
 {
 }
 }   // namespace f4m_141dcbfe0

@@ -649,18 +649,26 @@ BSTaskJobber::Task::~Task()
 
 // @f4 0x141b60b50
 namespace f4m_141b60b50 {
-void* FUN_141b60fb0(void* owner, void* task);
+class BSTaskJobber
+{
+public:
+    class Task
+    {
+    public:
+        virtual ~Task();
+        void TaskYield();
 
-struct Task_141b60b50 {
-    void* unk00;   // 00
-    void* unk08;   // 08
-    void* owner;   // 10
+        char pad08[0x8];
+        BSTaskJobber* pOwner;   // 0x10
+    };
+
+    void YieldTask(BSTaskJobber::Task* apTask);
 };
 
-// src: reasoned; FUN_141b60fb0 on the task owner with the task. Name unknown.
-void* FUN_141b60b50(Task_141b60b50* task)
+// src: PC_PDB_2019 0x141b60b50
+void BSTaskJobber::Task::TaskYield()
 {
-    return FUN_141b60fb0(task->owner, task);
+    pOwner->YieldTask(this);
 }
 }   // namespace f4m_141b60b50
 

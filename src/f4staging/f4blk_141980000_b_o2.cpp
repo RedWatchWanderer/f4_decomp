@@ -796,15 +796,22 @@ template void hkArrayBase<const hkLocalFrame*>::_pushBack(hkMemoryAllocator& all
 
 // @f4 0x14198bc40
 namespace f4m_14198bc40 {
-struct Obj_14198bc40
+class hkLocalFrameGroup;
+
+class hkSimpleLocalFrame
 {
-    char pad[104];
-    __int64 f;
+public:
+    virtual ~hkSimpleLocalFrame();
+    virtual const hkLocalFrameGroup* getGroup() const;   // slot 13 in the game
+
+    char pad08[0x60];
+    const hkLocalFrameGroup* m_group;   // 0x68
 };
 
-__int64 FUN_14198bc40(Obj_14198bc40* p)
+// src: PC_PDB_2019 0x14198bc40
+const hkLocalFrameGroup* hkSimpleLocalFrame::getGroup() const
 {
-    return p->f;
+    return m_group;
 }
 }   // namespace f4m_14198bc40
 

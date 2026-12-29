@@ -8,12 +8,20 @@
 
 // @f4 0x14067b390
 namespace f4m_14067b390 {
-void FUN_14067b2d0();
-
-void FUN_14067b390(void)
+class BSFaceGenPendingHeadData
 {
-    FUN_14067b2d0();
-    return;
+public:
+    virtual ~BSFaceGenPendingHeadData();
+protected:
+    bool UpdateLoadState();
+private:
+    virtual bool TryCompleteTask();   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x14067b390
+bool BSFaceGenPendingHeadData::TryCompleteTask()
+{
+    return UpdateLoadState();
 }
 }   // namespace f4m_14067b390
 

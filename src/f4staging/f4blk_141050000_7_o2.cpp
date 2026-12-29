@@ -405,11 +405,23 @@ bool CheckedObject_141057af0::FUN_141057af0(void* a_target)
 
 // @f4 0x141057b60
 namespace f4m_141057b60 {
-uint8_t FUN_14089e270(void*);
-
-bool FUN_141057b60(void*, void* object)
+class CombatController
 {
-    return FUN_14089e270(object) == 0;
+public:
+    bool IsSearching() const;
+};
+
+class CombatMagicCasterLight
+{
+public:
+    virtual ~CombatMagicCasterLight();
+    virtual bool CheckStopCast(const CombatController* apCombatController);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141057b60
+bool CombatMagicCasterLight::CheckStopCast(const CombatController* apCombatController)
+{
+    return apCombatController->IsSearching() == false;
 }
 }   // namespace f4m_141057b60
 

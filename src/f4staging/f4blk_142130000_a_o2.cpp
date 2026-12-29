@@ -44,18 +44,25 @@ void* Obj_14213a040::FUN_14213a040()
 
 // @f4 0x14213a050
 namespace f4m_14213a050 {
-struct Object;
+namespace Scaleform {
+namespace Render {
+enum ImageFormat : int;
 
-struct Object
+class ImageData
 {
-    int m0; // +0x0
+public:
+    static unsigned int GetFormatBitsPerPixel(ImageFormat, unsigned int);
+    unsigned int GetBitsPerPixel() const;
+
+    ImageFormat Format;   // 0x0
 };
 
-void FUN_14213a1b0(int, int);
-
-void FUN_14213a050(Object* apArg1)
+// src: PC_PDB_2019 0x14213a050
+unsigned int ImageData::GetBitsPerPixel() const
 {
-    FUN_14213a1b0(apArg1->m0, 0);
+    return GetFormatBitsPerPixel(Format, 0);
+}
+}
 }
 }   // namespace f4m_14213a050
 
@@ -255,10 +262,18 @@ unsigned long long fn_14213a320(int fmt, unsigned int width) {
 
 // @f4 0x14213a480
 namespace f4m_14213a480 {
-// src: PC_PDB_2019 0x14213a480
-// Number of image planes for a Scaleform render format.
+namespace Scaleform {
+namespace Render {
+enum ImageFormat : int;
 
-unsigned int FUN_14213a480(unsigned int fmt)
+class ImageData
+{
+public:
+    static unsigned int GetFormatPlaneCount(ImageFormat fmt);
+};
+
+// src: PC_PDB_2019 0x14213a480
+unsigned int ImageData::GetFormatPlaneCount(ImageFormat fmt)
 {
     switch (fmt & 0x0fff)
     {
@@ -271,6 +286,8 @@ unsigned int FUN_14213a480(unsigned int fmt)
     default:
         return 1;
     }
+}
+}
 }
 }   // namespace f4m_14213a480
 
@@ -386,25 +403,29 @@ int FUN_14213a510()
 
 // @f4 0x14213a520
 namespace f4m_14213a520 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+struct ImagePlane
 {
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    char pad00[0x4];
+    unsigned long Height;   // 0x4
 };
 
-struct Object2
+class ImageData
 {
-    uint8_t pad0[0x4];
-    int m4; // +0x4
+public:
+    unsigned long GetHeight() const;
+
+    char pad00[0x10];
+    ImagePlane* pPlanes;   // 0x10
 };
 
-
-int FUN_14213a520(Object* apArg1)
+// src: PC_PDB_2019 0x14213a520
+unsigned long ImageData::GetHeight() const
 {
-    return apArg1->m10->m4;
+    return pPlanes->Height;
+}
+}
 }
 }   // namespace f4m_14213a520
 
@@ -542,10 +563,27 @@ ImageBase::ImageType SubImage::GetImageType() const
 
 // @f4 0x14213a5b0
 namespace f4m_14213a5b0 {
-// Fixed result: always reports four.
-int FUN_14213a5b0()
+namespace Scaleform {
+namespace Render {
+class ImageBase
 {
-    return 4;
+public:
+    enum ImageType { Type_ImageBase, Type_Image, Type_RawImage, Type_GradientImage, Type_TextureImage, Type_SubImage, Type_DrawableImage, Type_Other };
+};
+
+class TextureImage
+{
+public:
+    virtual ~TextureImage();
+    virtual ImageBase::ImageType GetImageType() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14213a5b0
+ImageBase::ImageType TextureImage::GetImageType() const
+{
+    return ImageBase::Type_TextureImage;
+}
+}
 }
 }   // namespace f4m_14213a5b0
 
@@ -1428,24 +1466,32 @@ void FUN_14213acf0(const Scaleform::Render::ImageData* image, unsigned int index
 
 // @f4 0x14213ad60
 namespace f4m_14213ad60 {
-struct Dims_14213ad60
+namespace Scaleform {
+namespace Render {
+class ImageData
 {
-    uint64_t unk00;
-    uint8_t flags;   
-    uint8_t count;   
-    uint16_t size;   
+public:
+    unsigned int GetPlaneCount() const;
+
+    char pad00[0x8];
+    unsigned char Flags;   // 0x8
+    unsigned char LevelCount;   // 0x9
+    unsigned short RawPlaneCount;   // 0xA
 };
 
-int FUN_14213ad60(const Dims_14213ad60* dims)
+// src: PC_PDB_2019 0x14213ad60
+unsigned int ImageData::GetPlaneCount() const
 {
     int count;
-    if ((dims->flags & 1) != 0)
-        count = dims->count;
+    if ((Flags & 1) != 0)
+        count = LevelCount;
     else
         count = 1;
 
-    int size = dims->size;
+    int size = RawPlaneCount;
     return size * count;
+}
+}
 }
 }   // namespace f4m_14213ad60
 
@@ -1580,15 +1626,24 @@ int64_t FUN_14213adf0(int64_t argument1,uint32_t argument2)
 
 // @f4 0x14213ae10
 namespace f4m_14213ae10 {
-struct Object_14213ae10 {
-    uint64_t unk00;
-    uint64_t stride;
-    uint64_t unk10;
-    uint8_t* base;
+namespace Scaleform {
+namespace Render {
+struct ImagePlane
+{
+    unsigned char* GetScanline(unsigned int y);
+
+    char pad00[0x8];
+    unsigned __int64 Pitch;   // 0x8
+    char pad10[0x8];
+    unsigned char* pData;   // 0x18
 };
 
-uint8_t* FUN_14213ae10(Object_14213ae10* self, uint32_t index) {
-    return self->base + self->stride * index;
+// src: PC_PDB_2019 0x14213ae10
+unsigned char* ImagePlane::GetScanline(unsigned int y)
+{
+    return pData + Pitch * y;
+}
+}
 }
 }   // namespace f4m_14213ae10
 

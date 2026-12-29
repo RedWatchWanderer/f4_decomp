@@ -432,25 +432,64 @@ bool FlashHitIndicator::FUN_140b346f0(const UIMessage* message)
 
 // @f4 0x140b34730
 namespace f4m_140b34730 {
-void FUN_140a22cc0(void*);
-void FUN_14210d600(void*, const char*);
-
-void FUN_140b34730(void* apArg1)
+class BSGFxDisplayObject
 {
-    FUN_140a22cc0(apArg1);
-    FUN_14210d600(apArg1, "Start");
+public:
+    bool GotoAndPlay(const char* frame);
+};
+
+class BSGFxShaderFXTarget : public BSGFxDisplayObject
+{
+};
+
+class HUDComponentBase : public BSGFxShaderFXTarget
+{
+public:
+    void EnableWidgetDisplay();
+};
+
+class FlashHitIndicator : public HUDComponentBase
+{
+private:
+    void ShowHitIndicator();
+};
+
+// src: PC_PDB_2019 0x140b34730
+void FlashHitIndicator::ShowHitIndicator()
+{
+    EnableWidgetDisplay();
+    GotoAndPlay("Start");
 }
 }   // namespace f4m_140b34730
 
 // @f4 0x140b34760
 namespace f4m_140b34760 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_140a22ce0();
-
-void FUN_140b34760(void)
+namespace Scaleform {
+namespace GFx {
+class FunctionHandler
 {
-    FUN_140a22ce0();
-    return;
+public:
+    struct Params;
+};
+}
+}
+
+class HUDComponentBase
+{
+public:
+    void DisableWidgetDisplay();
+};
+
+class FlashHitIndicator : public HUDComponentBase
+{
+private:
+    void onAnimationComplete(const Scaleform::GFx::FunctionHandler::Params&);
+};
+
+// src: PC_PDB_2019 0x140b34760
+void FlashHitIndicator::onAnimationComplete(const Scaleform::GFx::FunctionHandler::Params&)
+{
+    DisableWidgetDisplay();
 }
 }   // namespace f4m_140b34760
 

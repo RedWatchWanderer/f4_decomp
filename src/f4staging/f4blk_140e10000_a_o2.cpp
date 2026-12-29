@@ -1147,63 +1147,103 @@ unsigned long long FUN_140e1add0(unsigned long long key)
 
 // @f4 0x140e1ae30
 namespace f4m_140e1ae30 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+class CheckCastMagicCasterVisitor
+{
+public:
+    bool QCastOK() const;
+
+    char pad00[0x8];
+    bool bCastOK;   // 0x8
 };
 
-unsigned int FUN_140e1ae30(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140e1ae30
+bool CheckCastMagicCasterVisitor::QCastOK() const
+{
+    return bCastOK;
 }
 }   // namespace f4m_140e1ae30
 
 // @f4 0x140e1ae40
 namespace f4m_140e1ae40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
+class IsCastingMagicCasterVisitor
+{
+public:
+    unsigned char QCastersCasting() const;
+
+    char pad00[0xa];
+    unsigned char ucCastersCasting;   // 0xA
 };
 
-unsigned int FUN_140e1ae40(UnkObject* self) {
-    return self->unk0A;
+// src: PC_PDB_2019 0x140e1ae40
+unsigned char IsCastingMagicCasterVisitor::QCastersCasting() const
+{
+    return ucCastersCasting;
 }
 }   // namespace f4m_140e1ae40
 
 // @f4 0x140e1ae50
 namespace f4m_140e1ae50 {
-struct Obj {
-    char m_pad_0x0[0x148];
-    void* m_value;
+class SpellItem;
+
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        char pad00[0xd8];
+        SpellItem* pEquipAbility;   // 0xD8
+    };
+
+    virtual ~EffectSetting();
+    SpellItem* QEquipAbility() const;
+
+    char pad08[0x68];
+    EffectSetting::EffectSettingData data;   // 0x70
 };
 
-void* FUN_140e1ae50(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140e1ae50
+SpellItem* EffectSetting::QEquipAbility() const
+{
+    return data.pEquipAbility;
+}
 }   // namespace f4m_140e1ae50
 
 // @f4 0x140e1ae60
 namespace f4m_140e1ae60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class ExtraDataList;
+
+class FindEquippedExtraFunctor
+{
+public:
+    const ExtraDataList* QExtra() const;
+
+    char pad00[0x18];
+    const ExtraDataList* pExtra;   // 0x18
 };
 
-void* FUN_140e1ae60(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140e1ae60
+const ExtraDataList* FindEquippedExtraFunctor::QExtra() const
+{
+    return pExtra;
 }
 }   // namespace f4m_140e1ae60
 
 // @f4 0x140e1ae70
 namespace f4m_140e1ae70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+class HasSpellVisitor
+{
+public:
+    virtual ~HasSpellVisitor();
+    bool QFound() const;
+
+    char pad08[0x8];
+    bool bFound;   // 0x10
 };
 
-unsigned int FUN_140e1ae70(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x140e1ae70
+bool HasSpellVisitor::QFound() const
+{
+    return bFound;
 }
 }   // namespace f4m_140e1ae70
 
@@ -1245,23 +1285,19 @@ int FUN_140e1aea0(void)
 
 // @f4 0x140e1aeb0
 namespace f4m_140e1aeb0 {
-struct Record_140e1aeb0
+class IsCastingMagicCasterVisitor
 {
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
+public:
+    bool QIsCasting(unsigned char aucCasters) const;
+
+    char pad00[0xa];
+    unsigned char ucCastersCasting;   // 0xA
 };
-bool FUN_140e1aeb0(const Record_140e1aeb0* record, unsigned char mask)
+
+// src: PC_PDB_2019 0x140e1aeb0
+bool IsCastingMagicCasterVisitor::QIsCasting(unsigned char aucCasters) const
 {
-    return (record->unk0a & mask) != 0;
+    return (ucCastersCasting & aucCasters) != 0;
 }
 }   // namespace f4m_140e1aeb0
 

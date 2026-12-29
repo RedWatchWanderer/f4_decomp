@@ -223,9 +223,16 @@ NiObject* NiStream::FUN_141bf3500()
 
 // @f4 0x141bf3570
 namespace f4m_141bf3570 {
-class NiBoundingVolume;
+class NiStream;
 
-void FUN_141bf3570(NiBoundingVolume*)
+class NiBoundingVolume
+{
+public:
+    virtual void LoadBinary(NiStream&);   // slot 0 in the game
+};
+
+// src: PC_PDB_2019 0x141bf3570
+void NiBoundingVolume::LoadBinary(NiStream&)
 {
 }
 }   // namespace f4m_141bf3570

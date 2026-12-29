@@ -1299,11 +1299,23 @@ void FUN_141a23d40(Object2* apArg1)
 
 // @f4 0x141a23d70
 namespace f4m_141a23d70 {
-void FUN_141a271f0(void*, int, int);
-
-void FUN_141a23d70(void* apArg1)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a271f0(apArg1, 0, 0);
+public:
+    virtual ~CodeGenerator();
+    virtual void onReturnEmpty();   // slot 69 in the game
+protected:
+    void appendReturn(unsigned int firstRegister, unsigned int numReturns);
+};
+
+// src: PC_PDB_2019 0x141a23d70
+void CodeGenerator::onReturnEmpty()
+{
+    appendReturn(0, 0);
+}
+}
 }
 }   // namespace f4m_141a23d70
 

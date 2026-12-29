@@ -16,16 +16,15 @@ void FUN_1409e7950(const uint32_t* value)
 
 // @f4 0x1409e7960
 namespace f4m_1409e7960 {
-// Compares two global counters for inequality. // src: reasoned name
+extern int DAT_145a5f970;   // BuildABot::hBuildRobot
+extern int DAT_1438cce04;   // BSUntypedPointerHandle<21,5>::hNull
 
-extern "C" {
-    extern int DAT_1438cce04;
-    extern int DAT_145a5f970;
-}
-
-bool FUN_1409e7960()
+namespace BuildABot {
+// src: PC_PDB_2019 0x1409e7960
+bool HasBuildRobot()
 {
     return DAT_145a5f970 != DAT_1438cce04;
+}
 }
 }   // namespace f4m_1409e7960
 

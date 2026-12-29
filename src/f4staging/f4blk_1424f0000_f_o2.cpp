@@ -162,9 +162,15 @@ void* FUN_1424ff1f0()
 
 // @f4 0x1424ff250
 namespace f4m_1424ff250 {
-class MovementPathManagerArbiter;
+class MovementPathManagerArbiter
+{
+public:
+    virtual ~MovementPathManagerArbiter();
+    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
+};
 
-bool FUN_1424ff250(const MovementPathManagerArbiter*)
+// src: PC_PDB_2019 0x1424ff250
+unsigned char MovementPathManagerArbiter::GetArbiterSaveType() const
 {
     return true;
 }
@@ -172,8 +178,14 @@ bool FUN_1424ff250(const MovementPathManagerArbiter*)
 
 // @f4 0x1424ff260
 namespace f4m_1424ff260 {
-// Always true (a trivial override).
-bool FUN_1424ff260()
+class MovementPathManagerArbiter
+{
+public:
+    static unsigned char QClassArbiterSaveType();
+};
+
+// src: PC_PDB_2019 0x1424ff260
+unsigned char MovementPathManagerArbiter::QClassArbiterSaveType()
 {
     return true;
 }

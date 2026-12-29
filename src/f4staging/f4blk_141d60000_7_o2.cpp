@@ -163,9 +163,19 @@ void* FUN_141d67420(void* value)
 
 // @f4 0x141d67430
 namespace f4m_141d67430 {
-// Does nothing (an empty override or callback).
-void FUN_141d67430()
+class NiCloningProcess;
+
+namespace BSConnectPoint {
+class Parents
 {
+public:
+    void CopyMembers(Parents*, NiCloningProcess&);
+};
+
+// src: PC_PDB_2019 0x141d67430
+void Parents::CopyMembers(Parents*, NiCloningProcess&)
+{
+}
 }
 }   // namespace f4m_141d67430
 
@@ -216,12 +226,27 @@ void Object::FUN_141d67610(Object2* apArg2)
 
 // @f4 0x141d67690
 namespace f4m_141d67690 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141d67690(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+namespace BSConnectPoint {
+class Parents : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141d67690
+bool Parents::RegisterStreamables(NiStream& arStream)
+{
+    return NiExtraData::RegisterStreamables(arStream);
+}
 }
 }   // namespace f4m_141d67690
 
@@ -311,12 +336,27 @@ void NamedEntryData::FUN_141d676a0(NiStream& stream) {
 
 // @f4 0x141d67790
 namespace f4m_141d67790 {
-void FUN_141b964e0();
+class NiObject;
 
-void FUN_141d67790(void)
+class NiExtraData
 {
-    FUN_141b964e0();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+namespace BSConnectPoint {
+class Parents : public NiExtraData
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141d67790
+bool Parents::IsEqual(NiObject* apObject)
+{
+    return NiExtraData::IsEqual(apObject);
+}
 }
 }   // namespace f4m_141d67790
 
@@ -389,9 +429,19 @@ void* FUN_141d67d10(void* value)
 
 // @f4 0x141d67d20
 namespace f4m_141d67d20 {
-// Does nothing (an empty override or callback).
-void FUN_141d67d20()
+class NiCloningProcess;
+
+namespace BSConnectPoint {
+class ChildOrigin
 {
+public:
+    void CopyMembers(ChildOrigin*, NiCloningProcess&);
+};
+
+// src: PC_PDB_2019 0x141d67d20
+void ChildOrigin::CopyMembers(ChildOrigin*, NiCloningProcess&)
+{
+}
 }
 }   // namespace f4m_141d67d20
 

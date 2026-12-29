@@ -2185,8 +2185,26 @@ const char* Scaleform::GFx::MovieDefImpl::GetFileURL() const
 
 // @f4 0x1421f9df0
 namespace f4m_1421f9df0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421f9df0() {
+namespace Scaleform {
+namespace Render {
+struct FillStyleType;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class ConstShapeNoStyles
+{
+public:
+    virtual ~ConstShapeNoStyles();
+    virtual void GetFillStyle(unsigned int idx, Scaleform::Render::FillStyleType* p) const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1421f9df0
+void ConstShapeNoStyles::GetFillStyle(unsigned int idx, Scaleform::Render::FillStyleType* p) const
+{
+}
+}
 }
 }   // namespace f4m_1421f9df0
 

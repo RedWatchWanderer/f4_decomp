@@ -927,16 +927,22 @@ OBJECT_TYPE GetObjectType(const BGSRelationshipObjectFactory*)
 
 // @f4 0x140589f90
 namespace f4m_140589f90 {
-// Reasoned: a 64-bit key for an unordered pair of ids (larger id in the high half).
-uint64_t FUN_140589f90(uint32_t a, uint32_t b)
+class BGSRelationship
 {
-    if (a < b)
+public:
+    static unsigned __int64 GetRelationshipKey(unsigned int auiNPCID1, unsigned int auiNPCID2);
+};
+
+// src: PC_PDB_2019 0x140589f90
+unsigned __int64 BGSRelationship::GetRelationshipKey(unsigned int auiNPCID1, unsigned int auiNPCID2)
+{
+    if (auiNPCID1 < auiNPCID2)
     {
-        uint32_t t = b;
-        b = a;
-        a = t;
+        uint32_t t = auiNPCID2;
+        auiNPCID2 = auiNPCID1;
+        auiNPCID1 = t;
     }
-    return ((uint64_t)a << 32) | b;
+    return ((uint64_t)auiNPCID1 << 32) | auiNPCID2;
 }
 }   // namespace f4m_140589f90
 

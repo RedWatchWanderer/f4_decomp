@@ -5,8 +5,20 @@
 
 // @f4 0x14209fe00
 namespace f4m_14209fe00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14209fe00() {
+namespace Scaleform {
+namespace GFx {
+class ASMovieRootBase
+{
+public:
+    virtual ~ASMovieRootBase();
+    virtual void GenerateTouchEvents(unsigned int);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x14209fe00
+void ASMovieRootBase::GenerateTouchEvents(unsigned int)
+{
+}
+}
 }
 }   // namespace f4m_14209fe00
 

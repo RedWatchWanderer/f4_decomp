@@ -171,70 +171,83 @@ void FUN_1424e82c0(MovementHandlerArbiter* object)
 
 // @f4 0x1424e82e0
 namespace f4m_1424e82e0 {
-class MovementHandlerArbiter;
+class BSPathingStreamWrite;
 
-void FUN_1424e82e0(MovementHandlerArbiter*)
+class MovementHandlerArbiter
+{
+public:
+    virtual ~MovementHandlerArbiter();
+    virtual void SaveGame(BSPathingStreamWrite&) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1424e82e0
+void MovementHandlerArbiter::SaveGame(BSPathingStreamWrite&) const
 {
 }
 }   // namespace f4m_1424e82e0
 
 // @f4 0x1424e82f0
 namespace f4m_1424e82f0 {
-class MovementHandlerArbiter;
+class BSPathingStreamRead;
 
-void FUN_1424e82f0(MovementHandlerArbiter*)
+class MovementHandlerArbiter
+{
+public:
+    virtual ~MovementHandlerArbiter();
+    virtual void LoadGame(BSPathingStreamRead&);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x1424e82f0
+void MovementHandlerArbiter::LoadGame(BSPathingStreamRead&)
 {
 }
 }   // namespace f4m_1424e82f0
 
 // @f4 0x1424e8300
 namespace f4m_1424e8300 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+template <class T, class U>
+class IMovementAgentDataTracker;
+struct IMovementHandlerAgent;
+struct MovementHandlerUpdateDataSmallDelta;
+
+class MovementHandlerArbiter
+{
+public:
+    virtual ~MovementHandlerArbiter();
+    void SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker);
+
+    char pad08[0x68];
+    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>* pInDataTracker;   // 0x70
 };
 
-void FUN_1424e8300(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x1424e8300
+void MovementHandlerArbiter::SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker)
+{
+    pInDataTracker = &arTracker;
 }
 }   // namespace f4m_1424e8300
 
 // @f4 0x1424e8310
 namespace f4m_1424e8310 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+template <class T, class U>
+class IMovementAgentDataTracker;
+struct IMovementHandlerAgent;
+struct MovementHandlerOutputDataSmallDelta;
+
+class MovementHandlerArbiter
+{
+public:
+    virtual ~MovementHandlerArbiter();
+    void SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker);
+
+    char pad08[0x70];
+    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>* pOutDataTracker;   // 0x78
 };
 
-void FUN_1424e8310(UnkObject* self, void* value) {
-    self->unk78 = value;
+// src: PC_PDB_2019 0x1424e8310
+void MovementHandlerArbiter::SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker)
+{
+    pOutDataTracker = &arTracker;
 }
 }   // namespace f4m_1424e8310
 

@@ -5,30 +5,48 @@
 
 // @f4 0x140befce0
 namespace f4m_140befce0 {
-struct Object;
-
-struct Object
+class Inventory3DManager
 {
-    uint8_t pad0[0x1b0];
-    unsigned char m8; // +0x8
+public:
+    virtual ~Inventory3DManager();
+    void Display();
+
+    char pad08[0x138];
 };
 
-void FUN_14128a520(void*);
-
-void FUN_140befce0(Object* apArg1)
+class WorkshopMenu
 {
-    FUN_14128a520(&apArg1->m8);
+public:
+    virtual ~WorkshopMenu();
+    virtual void PreDisplay();   // slot 5 in the game
+
+    char pad08[0x1a8];
+    Inventory3DManager _3DModelManager;   // 0x1B0
+};
+
+// src: PC_PDB_2019 0x140befce0
+void WorkshopMenu::PreDisplay()
+{
+    _3DModelManager.Display();
 }
 }   // namespace f4m_140befce0
 
 // @f4 0x140befe30
 namespace f4m_140befe30 {
-void FUN_14020a7b0();
-
-void FUN_140befe30(void)
+class WorkshopMenu
 {
-    FUN_14020a7b0();
-    return;
+public:
+    static void CloseWorkshop(bool aAllowReentry);
+};
+
+namespace Workshop {
+void RequestExitWorkshop(bool aAllowReentry);
+}
+
+// src: PC_PDB_2019 0x140befe30
+void WorkshopMenu::CloseWorkshop(bool aAllowReentry)
+{
+    Workshop::RequestExitWorkshop(aAllowReentry);
 }
 }   // namespace f4m_140befe30
 

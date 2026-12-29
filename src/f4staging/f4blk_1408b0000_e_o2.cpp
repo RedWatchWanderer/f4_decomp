@@ -342,29 +342,33 @@ void CombatMathUtilities_GenericShapeArraySmall320::SetAllocSize(uint32_t newSiz
 
 // @f4 0x1408be8c0
 namespace f4m_1408be8c0 {
-// src: reasoned name. Three 32-bit words (a point or direction).
-struct ThreeWords {
-    uint32_t x;  // 00
-    uint32_t y;  // 04
-    uint32_t z;  // 08
-};
-
-float FUN_141b8f780(const void* direction);  // the heading of a direction
-
-// src: reasoned name. An object with a position at +0x18 and a heading at +0x24.
-struct PositionAndHeading {
-    char unk00[0x18];
-    ThreeWords position;  // 18
-    float heading;        // 24
-};
-
-// src: reasoned name. Sets the position and the heading from the direction.
-void FUN_1408be8c0(PositionAndHeading* object, const ThreeWords* position, const void* direction)
+class NiPoint3
 {
-    object->position.x = position->x;
-    object->position.y = position->y;
-    object->position.z = position->z;
-    object->heading = FUN_141b8f780(direction);
+public:
+    float GetZAngleFromVector() const;
+
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
+};
+
+class CombatPathingSearchPolicyCovered
+{
+public:
+    void SetData(const NiPoint3& arStart, const NiPoint3& arDirection);
+
+    char pad00[0x18];
+    NiPoint3 Start;   // 0x18
+    float fDirection;   // 0x24
+};
+
+// src: PC_PDB_2019 0x1408be8c0
+void CombatPathingSearchPolicyCovered::SetData(const NiPoint3& arStart, const NiPoint3& arDirection)
+{
+    Start.x = arStart.x;
+    Start.y = arStart.y;
+    Start.z = arStart.z;
+    fDirection = arDirection.GetZAngleFromVector();
 }
 }   // namespace f4m_1408be8c0
 

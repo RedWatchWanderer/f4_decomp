@@ -7,23 +7,42 @@
 
 // @f4 0x140371070
 namespace f4m_140371070 {
-struct Object;
+extern char DAT_142c82820[];
 
-struct Object
+class BSThread
 {
-	char pad00[0x50];
-	unsigned __int64 u50;
+public:
+    enum StackSize : int;
+
+    virtual ~BSThread();
+    bool Initialize(BSThread::StackSize aeStackSize, const char* apName);
+    void SetThreadPriority(int aiPriority);
+
+    char pad08[0x48];
 };
 
-extern char DAT_142c82820[];
-void FUN_141b15a30(Object*, unsigned int, void*);
-void FUN_141b15ba0(Object*, unsigned int);
-
-void FUN_140371070(Object* apThis, unsigned __int64 auiArg1)
+namespace BGSCombinedCellGeometryDB {
+class Unpacker
 {
-	apThis->u50 = auiArg1;
-	FUN_141b15a30(apThis, 0x10000, DAT_142c82820);
-	FUN_141b15ba0(apThis, 0);
+public:
+    struct ThreadData;
+    class Thread : public BSThread
+    {
+    public:
+        void Start(Unpacker::ThreadData* apData);
+
+        Unpacker::ThreadData* pData;   // 0x50
+    };
+
+};
+
+// src: PC_PDB_2019 0x140371070
+void Unpacker::Thread::Start(Unpacker::ThreadData* apData)
+{
+    pData = apData;
+    Initialize(static_cast<BSThread::StackSize>(0x10000), DAT_142c82820);
+    SetThreadPriority(0);
+}
 }
 }   // namespace f4m_140371070
 

@@ -125,11 +125,24 @@ void FUN_141cf8ac0(BSTArrayHeapAllocator* pArray, uint32_t aiStartIndex, uint32_
 
 // @f4 0x141cf8b10
 namespace f4m_141cf8b10 {
-// movss dword ptr [rcx + 0xc], xmm1. // src: reasoned name
-
-void FUN_141cf8b10(void* self, float a1)
+class BSBezierCurve
 {
-    *(float*)((char*)self + 0xc) = a1;
+public:
+    class Sample
+    {
+    public:
+        void SetApproximateDistance(float afApprox);
+
+        char pad00[0xc];
+        float fApproximateDistance;   // 0xC
+    };
+
+};
+
+// src: PC_PDB_2019 0x141cf8b10
+void BSBezierCurve::Sample::SetApproximateDistance(float afApprox)
+{
+    fApproximateDistance = afApprox;
 }
 }   // namespace f4m_141cf8b10
 
@@ -321,12 +334,25 @@ void EntryList141cf8cd0_CopyTo(EntryList141cf8cd0* list, EntryList141cf8cd0* tar
 
 // @f4 0x141cf8e40
 namespace f4m_141cf8e40 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141cf8e40(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class BSBoneLODExtraData : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cf8e40
+void BSBoneLODExtraData::LinkObject(NiStream& arStream)
+{
+    NiExtraData::LinkObject(arStream);
 }
 }   // namespace f4m_141cf8e40
 
@@ -448,11 +474,24 @@ extern "C" void __fastcall FUN_141cf8ed0(BSBoneLODExtraData *self, NiStream *str
 
 // @f4 0x141cf8f80
 namespace f4m_141cf8f80 {
-void FUN_141b964e0();
+class NiObject;
 
-void FUN_141cf8f80(void)
+class NiExtraData
 {
-    FUN_141b964e0();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class BSBoneLODExtraData : public NiExtraData
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cf8f80
+bool BSBoneLODExtraData::IsEqual(NiObject* apObject)
+{
+    return NiExtraData::IsEqual(apObject);
 }
 }   // namespace f4m_141cf8f80

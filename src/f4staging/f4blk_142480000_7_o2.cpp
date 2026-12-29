@@ -7,11 +7,16 @@
 
 // @f4 0x1424871e0
 namespace f4m_1424871e0 {
-extern void* DAT_146593c70;
+class BSIMusicType;
 
-void* FUN_1424871e0()
+extern BSIMusicType* DAT_146593c70;   // pCurrent
+
+namespace BSMusicManager {
+// src: PC_PDB_2019 0x1424871e0
+const BSIMusicType* QCurrentMusic()
 {
     return DAT_146593c70;
+}
 }
 }   // namespace f4m_1424871e0
 

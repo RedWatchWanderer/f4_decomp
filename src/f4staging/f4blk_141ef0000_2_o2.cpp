@@ -628,18 +628,22 @@ hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkbRotateCharacterModifie
 
 // @f4 0x141ef2760
 namespace f4m_141ef2760 {
-struct Object;
+class hkbContext;
 
-struct Object
+class hkbRotateCharacterModifier
 {
-    uint8_t pad0[0x70];
-    int m70; // +0x70
+public:
+    virtual ~hkbRotateCharacterModifier();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
+
+    char pad08[0x68];
+    float m_angle;   // 0x70
 };
 
-
-void FUN_141ef2760(Object* apArg1)
+// src: PC_PDB_2019 0x141ef2760
+void hkbRotateCharacterModifier::activate(const hkbContext& context)
 {
-    apArg1->m70 = 0;
+    m_angle = 0;
 }
 }   // namespace f4m_141ef2760
 
@@ -1284,8 +1288,15 @@ void FUN_141ef2ef0(Object3* apArg1, Object* apArg2)
 
 // @f4 0x141ef2f80
 namespace f4m_141ef2f80 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141ef2f80()
+class hkbScriptGenerator
+{
+public:
+    virtual ~hkbScriptGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x141ef2f80
+bool hkbScriptGenerator::canRecycleOutput() const
 {
     return true;
 }

@@ -452,9 +452,18 @@ void* FUN_141de0540(unsigned __int64 size, void* p)
 
 // @f4 0x141de0550
 namespace f4m_141de0550 {
-extern unsigned char DAT_146565ce0[];
+class hkClass;
 
-void* FUN_141de0550()
+extern const hkClass DAT_146565ce0;   // hkbBlendingTransitionEffectClass
+
+class hkbBlendingTransitionEffect
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de0550
+const hkClass& hkbBlendingTransitionEffect::staticClass()
 {
     return DAT_146565ce0;
 }
@@ -949,9 +958,18 @@ void* FUN_141de0a90(unsigned __int64 size, void* p)
 
 // @f4 0x141de0aa0
 namespace f4m_141de0aa0 {
-extern unsigned char DAT_146565fb0[];
+class hkClass;
 
-void* FUN_141de0aa0()
+extern const hkClass DAT_146565fb0;   // hkbCharacterControllerModifierInternalStateClass
+
+class hkbCharacterControllerModifierInternalState
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de0aa0
+const hkClass& hkbCharacterControllerModifierInternalState::staticClass()
 {
     return DAT_146565fb0;
 }
@@ -1259,9 +1277,18 @@ void* FUN_141de0cc0(unsigned __int64 size, void* p)
 
 // @f4 0x141de0cd0
 namespace f4m_141de0cd0 {
-extern unsigned char DAT_146566130[];
+class hkClass;
 
-void* FUN_141de0cd0()
+extern const hkClass DAT_146566130;   // hkbCombineTransformsModifierClass
+
+class hkbCombineTransformsModifier
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de0cd0
+const hkClass& hkbCombineTransformsModifier::staticClass()
 {
     return DAT_146566130;
 }

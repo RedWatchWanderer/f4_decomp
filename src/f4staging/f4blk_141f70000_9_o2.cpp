@@ -433,9 +433,15 @@ unsigned char* FUN_141f798c0(const void* context, unsigned char* value)
 
 // @f4 0x141f798d0
 namespace f4m_141f798d0 {
-class hclBendLinkConstraintSet;
+class hclBendLinkConstraintSet
+{
+public:
+    virtual ~hclBendLinkConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f798d0(const hclBendLinkConstraintSet*)
+// src: PC_PDB_2019 0x141f798d0
+unsigned int hclBendLinkConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -574,9 +580,15 @@ unsigned char* FUN_141f79c80(const void* context, unsigned char* value)
 
 // @f4 0x141f79c90
 namespace f4m_141f79c90 {
-class hclBendLinkConstraintSetMx;
+class hclBendLinkConstraintSetMx
+{
+public:
+    virtual ~hclBendLinkConstraintSetMx();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f79c90(const hclBendLinkConstraintSetMx*)
+// src: PC_PDB_2019 0x141f79c90
+unsigned int hclBendLinkConstraintSetMx::spuElfsSupported() const
 {
     return 0x1u;
 }

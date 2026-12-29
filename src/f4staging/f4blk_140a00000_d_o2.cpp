@@ -894,16 +894,24 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& d)
 
 // @f4 0x140a0df40
 namespace f4m_140a0df40 {
-// src: reasoned name. An object with a void* field at +0x3f8.
-struct FieldHolder_ptr_3f8 {
-    char unk00[0x3f8];
-    void* field;  // 3f8
+class ActorValueInfo;
+
+class HUDActorValueMeterBase
+{
+public:
+    virtual ~HUDActorValueMeterBase();
+protected:
+    virtual const ActorValueInfo* GetValueInfo() const;   // slot 14 in the game
+
+public:
+    char pad08[0x3f0];
+    const ActorValueInfo* pActorValue;   // 0x3F8
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_140a0df40(const FieldHolder_ptr_3f8* holder)
+// src: PC_PDB_2019 0x140a0df40
+const ActorValueInfo* HUDActorValueMeterBase::GetValueInfo() const
 {
-    return holder->field;
+    return pActorValue;
 }
 }   // namespace f4m_140a0df40
 

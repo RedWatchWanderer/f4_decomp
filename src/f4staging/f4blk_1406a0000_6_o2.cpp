@@ -245,65 +245,94 @@ int FUN_1406a64b0(Obj* self) { return self->m_a - self->m_b; }
 
 // @f4 0x1406a64c0
 namespace f4m_1406a64c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class SpellItem;
+
+struct AttackData
+{
+    char pad00[0x8];
+    SpellItem* pAttackSpell;   // 0x8
 };
 
-void* FUN_1406a64c0(UnkObject* self) {
-    return self->unk20;
+class BGSAttackData
+{
+public:
+    virtual ~BGSAttackData();
+    SpellItem* QAttackSpell() const;
+
+    char pad08[0x10];
+    AttackData Data;   // 0x18
+};
+
+// src: PC_PDB_2019 0x1406a64c0
+SpellItem* BGSAttackData::QAttackSpell() const
+{
+    return Data.pAttackSpell;
 }
 }   // namespace f4m_1406a64c0
 
 // @f4 0x1406a64d0
 namespace f4m_1406a64d0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1406a64d0 {
-    uint64_t value;
+class ClipGeneratorData;
+
+class AnimationClipDataSingleton
+{
+public:
+    class AnimationClipData
+    {
+    public:
+        const ClipGeneratorData* QClipData() const;
+
+        const ClipGeneratorData* pClipData;   // 0x0
+    };
+
 };
 
-// Reads the value through argument 1.
-uint64_t FUN_1406a64d0(Owner_1406a64d0* p) { return p->value; }
+// src: PC_PDB_2019 0x1406a64d0
+const ClipGeneratorData* AnimationClipDataSingleton::AnimationClipData::QClipData() const
+{
+    return pClipData;
+}
 }   // namespace f4m_1406a64d0
 
 // @f4 0x1406a64e0
 namespace f4m_1406a64e0 {
-// The object whose float value this accessor exposes; only the fields before
-// the returned one are named here.
-struct UnkFloatSource_1406a64e0
+class ClipGeneratorData
 {
-    void* vtable;      // 00
-    uint32_t unk08;    // 08
-    float unk0C;       // 0C
+public:
+    float QCropStartTime() const;
+
+    char pad00[0xc];
+    float CropStartTime;   // 0xC
 };
 
-float FUN_1406a64e0(UnkFloatSource_1406a64e0* self)
+// src: PC_PDB_2019 0x1406a64e0
+float ClipGeneratorData::QCropStartTime() const
 {
-    return self->unk0C;
+    return CropStartTime;
 }
 }   // namespace f4m_1406a64e0
 
 // @f4 0x1406a64f0
 namespace f4m_1406a64f0 {
-// Object whose float payload sits at offset 0x18.
-struct FloatSource1406a64f0
+struct AttackData
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    float unk18;
+    float fDamageMult;   // 0x0
 };
 
-// Returns the float stored at offset 0x18 of the object.
-float FUN_1406a64f0(FloatSource1406a64f0* self)
+class BGSAttackData
 {
-    return self->unk18;
+public:
+    virtual ~BGSAttackData();
+    float QDamageMult() const;
+
+    char pad08[0x10];
+    AttackData Data;   // 0x18
+};
+
+// src: PC_PDB_2019 0x1406a64f0
+float BGSAttackData::QDamageMult() const
+{
+    return Data.fDamageMult;
 }
 }   // namespace f4m_1406a64f0
 
@@ -322,12 +351,16 @@ void* FUN_1406a6500(UnkObject* self) {
 
 // @f4 0x1406a6510
 namespace f4m_1406a6510 {
-extern void* DAT_1458d50a8;
+class BSFixedString;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1458d50a8.
-void* FUN_1406a6510()
+extern const BSFixedString DAT_1458d50a8;   // FixedStrings::strHitFrame
+
+namespace FixedStrings {
+// src: PC_PDB_2019 0x1406a6510
+const BSFixedString& QHitFrame()
 {
-    return &DAT_1458d50a8;
+    return DAT_1458d50a8;
+}
 }
 }   // namespace f4m_1406a6510
 
@@ -345,15 +378,19 @@ void* FUN_1406a6530(void* self) { return self; }
 
 // @f4 0x1406a6540
 namespace f4m_1406a6540 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
+class ClipGeneratorData
+{
+public:
+    bool QMirrored() const;
+
+    char pad00[0x11];
+    bool Mirrored;   // 0x11
 };
 
-unsigned int FUN_1406a6540(UnkObject* self) {
-    return self->unk11;
+// src: PC_PDB_2019 0x1406a6540
+bool ClipGeneratorData::QMirrored() const
+{
+    return Mirrored;
 }
 }   // namespace f4m_1406a6540
 
@@ -367,23 +404,22 @@ uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 
 // @f4 0x1406a6560
 namespace f4m_1406a6560 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+class BGSEquipSlot;
+
+class BGSAttackData
+{
+public:
+    virtual ~BGSAttackData();
+    BGSEquipSlot* QRequiredEquipSlot() const;
+
+    char pad08[0x50];
+    BGSEquipSlot* pRequiredEquipSlot;   // 0x58
 };
 
-void* FUN_1406a6560(UnkObject* self) {
-    return self->unk58;
+// src: PC_PDB_2019 0x1406a6560
+BGSEquipSlot* BGSAttackData::QRequiredEquipSlot() const
+{
+    return pRequiredEquipSlot;
 }
 }   // namespace f4m_1406a6560
 
@@ -412,15 +448,19 @@ unsigned int FUN_1406a6580(const Record_1406a6580* record)
 
 // @f4 0x1406a6590
 namespace f4m_1406a6590 {
-struct Self1406a6590 {
-    void* f000;
-    float value;
+class ClipGeneratorData
+{
+public:
+    float QSpeed() const;
+
+    char pad00[0x8];
+    float Speed;   // 0x8
 };
 
-// src: reasoned - field accessor at offset 0x8
-float FUN_1406a6590(Self1406a6590* self)
+// src: PC_PDB_2019 0x1406a6590
+float ClipGeneratorData::QSpeed() const
 {
-    return self->value;
+    return Speed;
 }
 }   // namespace f4m_1406a6590
 
@@ -473,22 +513,22 @@ void* FUN_1406a65d0(UnkObject* self) {
 
 // @f4 0x1406a65e0
 namespace f4m_1406a65e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+class BGSEquipSlot;
+
+class BGSAttackData
+{
+public:
+    virtual ~BGSAttackData();
+    BGSEquipSlot* QWeaponEquipSlot() const;
+
+    char pad08[0x48];
+    BGSEquipSlot* pWeaponEquipSlot;   // 0x50
 };
 
-void* FUN_1406a65e0(UnkObject* self) {
-    return self->unk50;
+// src: PC_PDB_2019 0x1406a65e0
+BGSEquipSlot* BGSAttackData::QWeaponEquipSlot() const
+{
+    return pWeaponEquipSlot;
 }
 }   // namespace f4m_1406a65e0
 

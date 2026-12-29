@@ -7,10 +7,21 @@
 
 // @f4 0x14246c1c0
 namespace f4m_14246c1c0 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_14246c1c0()
+namespace Scaleform {
+namespace Render {
+class TextMeshProvider
+{
+public:
+    virtual ~TextMeshProvider();
+    virtual unsigned int GetFillCount(unsigned int layer, unsigned int meshGenFlags) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x14246c1c0
+unsigned int TextMeshProvider::GetFillCount(unsigned int layer, unsigned int meshGenFlags) const
 {
     return 0x1;
+}
+}
 }
 }   // namespace f4m_14246c1c0
 
@@ -323,23 +334,28 @@ void FUN_14246c550(void* unused1, void* unused2, Rows2x4_14246c550* out)
 
 // @f4 0x14246c570
 namespace f4m_14246c570 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+namespace Scaleform {
+class MemoryHeap;
+}
+
+namespace Scaleform {
+namespace Render {
+class GlyphCache
+{
+public:
+    virtual ~GlyphCache();
+    Scaleform::MemoryHeap* GetHeap();
+
+    char pad08[0x50];
+    Scaleform::MemoryHeap* pHeap;   // 0x58
 };
 
-void* FUN_14246c570(UnkObject* self) {
-    return self->unk58;
+// src: PC_PDB_2019 0x14246c570
+Scaleform::MemoryHeap* GlyphCache::GetHeap()
+{
+    return pHeap;
+}
+}
 }
 }   // namespace f4m_14246c570
 
@@ -413,22 +429,61 @@ uint64_t FUN_14246c720(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14246c740
 namespace f4m_14246c740 {
-struct Obj {
-    char m_pad_0x0[0x10ac];
-    int m_value;
+namespace Scaleform {
+namespace Render {
+class GlyphQueue
+{
+public:
+    char pad00[0x14];
+    unsigned int MaxSlotHeight;   // 0x14
 };
 
-int FUN_14246c740(Obj* self) { return self->m_value; }
+class GlyphCache
+{
+public:
+    virtual ~GlyphCache();
+    unsigned int GetMaxGlyphHeight() const;
+
+    char pad08[0x1090];
+    GlyphQueue Queue;   // 0x1098
+};
+
+// src: PC_PDB_2019 0x14246c740
+unsigned int GlyphCache::GetMaxGlyphHeight() const
+{
+    return Queue.MaxSlotHeight;
+}
+}
+}
 }   // namespace f4m_14246c740
 
 // @f4 0x14246c750
 namespace f4m_14246c750 {
-struct Obj {
-    char m_pad[0x3c];
-    float m_value;
+namespace Scaleform {
+namespace Render {
+struct GlyphCacheParams
+{
+    char pad00[0x1c];
+    float MaxRasterScale;   // 0x1C
 };
 
-float FUN_14246c750(Obj* self) { return self->m_value; }
+class GlyphCache
+{
+public:
+    virtual ~GlyphCache();
+    float GetMaxRasterScale() const;
+
+    char pad08[0x18];
+    GlyphCacheParams Param;   // 0x20
+};
+
+// src: PC_PDB_2019 0x14246c750
+float GlyphCache::GetMaxRasterScale() const
+{
+    return Param.MaxRasterScale;
+}
+}
+}
 }   // namespace f4m_14246c750
 
 // @f4 0x14246c760
@@ -451,18 +506,23 @@ float FUN_14246c760(const Matrix14246c760* matrix)
 
 // @f4 0x14246c7a0
 namespace f4m_14246c7a0 {
-struct Record_14246c7a0
+namespace Scaleform {
+namespace Render {
+class GlyphQueue
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
+public:
+    unsigned int GetMaxSlotHeight() const;
+
+    char pad00[0x14];
+    unsigned int MaxSlotHeight;   // 0x14
 };
-int FUN_14246c7a0(const Record_14246c7a0* record)
+
+// src: PC_PDB_2019 0x14246c7a0
+unsigned int GlyphQueue::GetMaxSlotHeight() const
 {
-    return record->unk14;
+    return MaxSlotHeight;
+}
+}
 }
 }   // namespace f4m_14246c7a0
 
@@ -714,22 +774,48 @@ void FUN_14246ca20()
 
 // @f4 0x14246ca30
 namespace f4m_14246ca30 {
-void FUN_14246a460();
-
-void FUN_14246ca30(void)
+namespace Scaleform {
+namespace Render {
+class TextMeshProvider
 {
-    FUN_14246a460();
-    return;
+public:
+    void Clear();
+    void OnEvictSlots();
+};
+
+// src: PC_PDB_2019 0x14246ca30
+void TextMeshProvider::OnEvictSlots()
+{
+    Clear();
+}
+}
 }
 }   // namespace f4m_14246ca30
 
 // @f4 0x14246ca40
 namespace f4m_14246ca40 {
-extern void FUN_142474870(void* value);
+namespace Scaleform {
+namespace Render {
+struct GlyphSlot;
 
-void FUN_14246ca40(void*, void* value)
+class GlyphQueue
 {
-    FUN_142474870(value);
+public:
+    static void PinSlot(GlyphSlot* slot);
+};
+
+class GlyphCache
+{
+public:
+    void PinSlot(GlyphSlot* s);
+};
+
+// src: PC_PDB_2019 0x14246ca40
+void GlyphCache::PinSlot(GlyphSlot* s)
+{
+    GlyphQueue::PinSlot(s);
+}
+}
 }
 }   // namespace f4m_14246ca40
 

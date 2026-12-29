@@ -844,20 +844,22 @@ ScatterTable::Entry* ScatterTable::FUN_140066b40(Entry* entries)
 
 // @f4 0x140066b90
 namespace f4m_140066b90 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+class NiNode;
+
+class NiAVObject
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+public:
+    virtual ~NiAVObject();
+    NiNode* GetParent();
+
+    char pad08[0x20];
+    NiNode* m_pkParent;   // 0x28
 };
 
-uint64_t FUN_140066b90(Word28Holder* object)
+// src: PC_PDB_2019 0x140066b90
+NiNode* NiAVObject::GetParent()
 {
-    return object->unk28;
+    return m_pkParent;
 }
 }   // namespace f4m_140066b90
 

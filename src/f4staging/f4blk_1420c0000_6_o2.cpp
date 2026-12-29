@@ -1190,18 +1190,24 @@ void target_1420c6590(const Scaleform::GFx::AS3::RefCountBaseGC<328>** self) {
 
 // @f4 0x1420c65c0
 namespace f4m_1420c65c0 {
-struct Counter_1420c65c0
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode
 {
+    void ReleaseNode();
+    void Release();
+
     char pad00[0x18];
-    int count;
+    unsigned long RefCount;   // 0x18
 };
 
-void FUN_1421aca00(Counter_1420c65c0* self);
-
-void FUN_1420c65c0(Counter_1420c65c0* self)
+// src: PC_PDB_2019 0x1420c65c0
+void ASStringNode::Release()
 {
-    if (--self->count == 0)
-        FUN_1421aca00(self);
+    if (--RefCount == 0)
+        ReleaseNode();
+}
+}
 }
 }   // namespace f4m_1420c65c0
 
@@ -1568,8 +1574,22 @@ namespace Scaleform
 
 // @f4 0x1420c6940
 namespace f4m_1420c6940 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420c6940() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class EntryData
+{
+public:
+    virtual ~EntryData();
+    virtual void ReleaseNodes() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1420c6940
+void EntryData::ReleaseNodes() const
+{
+}
+}
+}
 }
 }   // namespace f4m_1420c6940
 

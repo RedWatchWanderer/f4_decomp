@@ -273,9 +273,15 @@ unsigned int FUN_1409c55e0(const PassengerInteraction*)
 
 // @f4 0x1409c55f0
 namespace f4m_1409c55f0 {
-class PassengerInteraction;
+class PassengerInteraction
+{
+public:
+    virtual ~PassengerInteraction();
+    virtual bool CanInteractionTeleport() const;   // slot 4 in the game
+};
 
-bool FUN_1409c55f0(const PassengerInteraction*)
+// src: PC_PDB_2019 0x1409c55f0
+bool PassengerInteraction::CanInteractionTeleport() const
 {
     return false;
 }

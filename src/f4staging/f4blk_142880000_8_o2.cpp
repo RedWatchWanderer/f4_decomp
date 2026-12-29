@@ -79,29 +79,51 @@ void FUN_1428887a0(const void* shader, unsigned int flags, char* name, unsigned 
 
 // @f4 0x142888af0
 namespace f4m_142888af0 {
-extern float DAT_146732cb0;
-extern float DAT_146732cb4;
+class BSEffectShader;
 
-void FUN_142888af0(float value, float value2)
+extern float DAT_146732cb0;   // BSEffectShader::fFalloffThreshold
+extern float DAT_146732cb4;   // BSEffectShader::fAlphaToRGBScale
+
+class BSEffectShader
 {
-    DAT_146732cb0 = value;
-    DAT_146732cb4 = value2;
+public:
+    static void SetBloodParams(float afFalloffThreshold, float afAlphaToRGBScale);
+};
+
+// src: PC_PDB_2019 0x142888af0
+void BSEffectShader::SetBloodParams(float afFalloffThreshold, float afAlphaToRGBScale)
+{
+    DAT_146732cb0 = afFalloffThreshold;
+    DAT_146732cb4 = afAlphaToRGBScale;
 }
 }   // namespace f4m_142888af0
 
 // @f4 0x142888b10
 namespace f4m_142888b10 {
-// Does nothing (an empty override or callback).
-void FUN_142888b10()
+class BSEffectShader
+{
+protected:
+    void Shutdown();
+};
+
+// src: PC_PDB_2019 0x142888b10
+void BSEffectShader::Shutdown()
 {
 }
 }   // namespace f4m_142888b10
 
 // @f4 0x142888b20
 namespace f4m_142888b20 {
-class BSEffectShader;
+class BSEffectShader
+{
+public:
+    virtual ~BSEffectShader();
+private:
+    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
+};
 
-unsigned int FUN_142888b20(const BSEffectShader*)
+// src: PC_PDB_2019 0x142888b20
+unsigned int BSEffectShader::GetBonesVertexConstant() const
 {
     return 2u;
 }

@@ -5,17 +5,21 @@
 
 // @f4 0x140800120
 namespace f4m_140800120 {
-class MeasureSource;
-class MeasureTarget;
+template <class T>
+class BSScrapArray;
+class BSFixedString;
 
-// src: reasoned name. Measures between two objects, writing two float results; returns whether it succeeded.
-bool FUN_1407fff40(MeasureSource* source, MeasureTarget* target, float* primary, float* secondary, bool flag);
+namespace AnimationSystemUtils {
+struct UtilsClipData;
 
-// The same measurement when only the first result is wanted.
-bool FUN_140800120(MeasureSource* source, MeasureTarget* target, float* primary, bool flag)
+bool GetTimesForClipDataFromEvent(BSScrapArray<UtilsClipData> const& arClipData, const BSFixedString& arEventName, float& arfTime, float& arfCurrentTime, bool abRelativeToCurrent);
+
+// src: PC_PDB_2019 0x140800120
+bool GetEventTimeFromClipData(BSScrapArray<UtilsClipData> const& arClipData, const BSFixedString& arEventName, float& arfTime, bool abRelativeToCurrent)
 {
     float unused;
-    return FUN_1407fff40(source, target, primary, &unused, flag);
+    return GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, unused, abRelativeToCurrent);
+}
 }
 }   // namespace f4m_140800120
 

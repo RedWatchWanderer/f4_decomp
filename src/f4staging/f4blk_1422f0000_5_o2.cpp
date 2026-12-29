@@ -61,20 +61,41 @@ unsigned long long Measure(Holder* self, unsigned long long key) {
 
 // @f4 0x1422f50d0
 namespace f4m_1422f50d0 {
-struct Layout_1422f50d0
+namespace Scaleform {
+namespace HeapPT {
+class FreeBin
 {
-    uint8_t unk00[0x28];       
-    uint64_t shift;            
-    uint8_t unk30[0x650 - 0x30]; 
-    uint64_t base;             
-    uint8_t unk658[0x718 - 0x658]; 
-    uint64_t total;            
-    uint64_t reserved;         
+public:
+    char pad00[0x618];
+    unsigned __int64 FreeBlocks;   // 0x618
 };
 
-uint64_t FUN_1422f50d0(Layout_1422f50d0* self)
+class AllocBitSet2
 {
-    return self->total - (self->base << self->shift) - self->reserved;
+public:
+    unsigned __int64 MinAlignShift;   // 0x0
+    char pad08[0x8];
+    FreeBin Bin;   // 0x10
+};
+
+class AllocEngine
+{
+public:
+    unsigned __int64 GetUsedSpace() const;
+
+    char pad00[0x28];
+    AllocBitSet2 Allocator;   // 0x28
+    char pad658[0xc0];
+    unsigned __int64 Footprint;   // 0x718
+    unsigned __int64 TinyFreeSpace;   // 0x720
+};
+
+// src: PC_PDB_2019 0x1422f50d0
+unsigned __int64 AllocEngine::GetUsedSpace() const
+{
+    return Footprint - (Allocator.Bin.FreeBlocks << Allocator.MinAlignShift) - TinyFreeSpace;
+}
+}
 }
 }   // namespace f4m_1422f50d0
 

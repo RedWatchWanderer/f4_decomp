@@ -920,14 +920,28 @@ unsigned long GFx::ASConstString::FUN_1421ac700(char const ** chars) const
 
 // @f4 0x1421ac750
 namespace f4m_1421ac750 {
-// addr: 0x1421ac750
-// src: public symbol map name at this address
-
-extern "C" unsigned __int64 FUN_142124630(void const* data, unsigned __int64 length, unsigned __int64 init);
-
-unsigned __int64 FUN_1421ac750(char const* data, unsigned __int64 length)
+namespace Scaleform {
+class String
 {
-    return FUN_142124630(data, length, 0x1505u) & 0xFFFFFFu;
+public:
+    static unsigned __int64 BernsteinHashFunctionCIS(const void* pdataIn, unsigned __int64 size, unsigned __int64 seed);
+};
+}
+
+namespace Scaleform {
+namespace GFx {
+class ASConstString
+{
+public:
+    static unsigned long HashFunction(const char* pchar, unsigned __int64 length);
+};
+
+// src: PC_PDB_2019 0x1421ac750
+unsigned long ASConstString::HashFunction(const char* pchar, unsigned __int64 length)
+{
+    return Scaleform::String::BernsteinHashFunctionCIS(pchar, length, 0x1505u) & 0xFFFFFFu;
+}
+}
 }
 }   // namespace f4m_1421ac750
 

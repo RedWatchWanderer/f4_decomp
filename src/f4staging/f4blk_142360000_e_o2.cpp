@@ -707,12 +707,23 @@ Object* FUN_14236e3e0(Object* object, Object* source)
 
 // @f4 0x14236e410
 namespace f4m_14236e410 {
-uint32_t FUN_14236e410(uint8_t flags)
+namespace Scaleform {
+namespace Render {
+class MeshKey
+{
+public:
+    static unsigned int GetKeySize(unsigned int flags);
+};
+
+// src: PC_PDB_2019 0x14236e410
+unsigned int MeshKey::GetKeySize(unsigned int flags)
 {
     uint32_t result = 3;
     if ((flags & 0x10) != 0)
         result = 0xd;
     return result + 1;
+}
+}
 }
 }   // namespace f4m_14236e410
 

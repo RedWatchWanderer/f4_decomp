@@ -154,12 +154,20 @@ extern "C" void FUN_141bd1170(TargetStruct* dest, SourceStruct* src)
 
 // @f4 0x141bd1190
 namespace f4m_141bd1190 {
-void FUN_141bd0fa0();
+class NiObject;
 
-void FUN_141bd1190(void)
+class NiColorExtraData
 {
-    FUN_141bd0fa0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiColorExtraData {
+// src: PC_PDB_2019 0x141bd1190
+NiObject* Create()
+{
+    return NiColorExtraData::CreateObject();
+}
 }
 }   // namespace f4m_141bd1190
 
@@ -354,23 +362,49 @@ void NiFloatExtraData::FUN_141bd1380(NiStream& stream)
 
 // @f4 0x141bd13d0
 namespace f4m_141bd13d0 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141bd13d0(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiFloatExtraData : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd13d0
+void NiFloatExtraData::LinkObject(NiStream& kStream)
+{
+    NiExtraData::LinkObject(kStream);
 }
 }   // namespace f4m_141bd13d0
 
 // @f4 0x141bd13e0
 namespace f4m_141bd13e0 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141bd13e0(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiFloatExtraData : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd13e0
+bool NiFloatExtraData::RegisterStreamables(NiStream& kStream)
+{
+    return NiExtraData::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd13e0
 
@@ -656,23 +690,49 @@ void LoadBinary(NiFloatsExtraDataLoadView* data, PairStream& stream)
 
 // @f4 0x141bd17e0
 namespace f4m_141bd17e0 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141bd17e0(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiFloatsExtraData : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd17e0
+void NiFloatsExtraData::LinkObject(NiStream& kStream)
+{
+    NiExtraData::LinkObject(kStream);
 }
 }   // namespace f4m_141bd17e0
 
 // @f4 0x141bd17f0
 namespace f4m_141bd17f0 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141bd17f0(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiFloatsExtraData : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd17f0
+bool NiFloatsExtraData::RegisterStreamables(NiStream& kStream)
+{
+    return NiExtraData::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd17f0
 
@@ -902,12 +962,20 @@ float FUN_141bd1b70(const Array_141bd1b70* array, unsigned int i)
 
 // @f4 0x141bd1b90
 namespace f4m_141bd1b90 {
-void FUN_141bd18f0();
+class NiObject;
 
-void FUN_141bd1b90(void)
+class NiFloatsExtraData
 {
-    FUN_141bd18f0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiFloatsExtraData {
+// src: PC_PDB_2019 0x141bd1b90
+NiObject* Create()
+{
+    return NiFloatsExtraData::CreateObject();
+}
 }
 }   // namespace f4m_141bd1b90
 
@@ -1149,23 +1217,49 @@ void FUN_141bd1de0(NiFogProperty* self, FogLoadSource* source)
 
 // @f4 0x141bd1e60
 namespace f4m_141bd1e60 {
-void FUN_141baaf00();
+class NiStream;
 
-void FUN_141bd1e60(void)
+class NiProperty
 {
-    FUN_141baaf00();
-    return;
+public:
+    virtual ~NiProperty();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiFogProperty : public NiProperty
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd1e60
+void NiFogProperty::LinkObject(NiStream& kStream)
+{
+    NiProperty::LinkObject(kStream);
 }
 }   // namespace f4m_141bd1e60
 
 // @f4 0x141bd1e70
 namespace f4m_141bd1e70 {
-void FUN_141baaf10();
+class NiStream;
 
-void FUN_141bd1e70(void)
+class NiProperty
 {
-    FUN_141baaf10();
-    return;
+public:
+    virtual ~NiProperty();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiFogProperty : public NiProperty
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd1e70
+bool NiFogProperty::RegisterStreamables(NiStream& kStream)
+{
+    return NiProperty::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd1e70
 

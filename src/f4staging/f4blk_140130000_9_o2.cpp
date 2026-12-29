@@ -505,8 +505,14 @@ BGSDestructibleObjectForm::~BGSDestructibleObjectForm()
 
 // @f4 0x1401395b0
 namespace f4m_1401395b0 {
-// Does nothing (an empty override or callback).
-void FUN_1401395b0()
+class BGSDestructibleObjectForm
+{
+public:
+    static void KillSDM();
+};
+
+// src: PC_PDB_2019 0x1401395b0
+void BGSDestructibleObjectForm::KillSDM()
 {
 }
 }   // namespace f4m_1401395b0

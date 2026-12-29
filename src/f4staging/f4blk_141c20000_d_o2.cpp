@@ -30,9 +30,19 @@ void FUN_141c2d030(unsigned int auiArg0, unsigned int auiArg1)
 
 // @f4 0x141c2d0a0
 namespace f4m_141c2d0a0 {
-int FUN_141c2d0a0()
+class NiAnimationKey;
+class NiStream;
+
+class NiFloatKey
 {
-    return 0;
+protected:
+    static NiAnimationKey* CreateFromStream(NiStream&, unsigned int);
+};
+
+// src: PC_PDB_2019 0x141c2d0a0
+NiAnimationKey* NiFloatKey::CreateFromStream(NiStream&, unsigned int)
+{
+    return NULL;
 }
 }   // namespace f4m_141c2d0a0
 
@@ -61,9 +71,17 @@ uint64_t FUN_141c2d0b0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141c2d100
 namespace f4m_141c2d100 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
+class NiStream;
 
-void FUN_141c2d100()
+class NiFloatKey
+{
+protected:
+    static void SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys);
+};
+
+// src: PC_PDB_2019 0x141c2d100
+void NiFloatKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys)
 {
 }
 }   // namespace f4m_141c2d100
@@ -94,9 +112,16 @@ uint64_t FUN_141c2d110(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141c2d160
 namespace f4m_141c2d160 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2d160()
+class NiFloatKey
+{
+protected:
+    static void Interpolate(float, const NiAnimationKey*, const NiAnimationKey*, void*);
+};
+
+// src: PC_PDB_2019 0x141c2d160
+void NiFloatKey::Interpolate(float, const NiAnimationKey*, const NiAnimationKey*, void*)
 {
 }
 }   // namespace f4m_141c2d160
@@ -115,36 +140,65 @@ void* FUN_141c2d410(void* object)
 
 // @f4 0x141c2d430
 namespace f4m_141c2d430 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2d430()
+class NiFloatKey
+{
+protected:
+    static void Copy(NiAnimationKey*, const NiAnimationKey*);
+};
+
+// src: PC_PDB_2019 0x141c2d430
+void NiFloatKey::Copy(NiAnimationKey*, const NiAnimationKey*)
 {
 }
 }   // namespace f4m_141c2d430
 
 // @f4 0x141c2d440
 namespace f4m_141c2d440 {
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
-int FUN_141c2d440()
+class NiAnimationKey;
+
+class NiFloatKey
 {
-    return 0;
+protected:
+    static NiAnimationKey* CreateArray(unsigned int);
+};
+
+// src: PC_PDB_2019 0x141c2d440
+NiAnimationKey* NiFloatKey::CreateArray(unsigned int)
+{
+    return NULL;
 }
 }   // namespace f4m_141c2d440
 
 // @f4 0x141c2d450
 namespace f4m_141c2d450 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2d450()
+class NiFloatKey
+{
+protected:
+    static void DeleteArray(NiAnimationKey*);
+};
+
+// src: PC_PDB_2019 0x141c2d450
+void NiFloatKey::DeleteArray(NiAnimationKey*)
 {
 }
 }   // namespace f4m_141c2d450
 
 // @f4 0x141c2d460
 namespace f4m_141c2d460 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2d460()
+class NiFloatKey
+{
+protected:
+    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141c2d460
+void NiFloatKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 }   // namespace f4m_141c2d460
@@ -227,10 +281,19 @@ void FUN_141c2d6d0(int32_t row, int32_t column)
 
 // @f4 0x141c2d740
 namespace f4m_141c2d740 {
-// Returns zero.
-int FUN_141c2d740()
+class NiAnimationKey;
+class NiStream;
+
+class NiColorKey
 {
-    return 0;
+protected:
+    static NiAnimationKey* CreateFromStream(NiStream&, unsigned int);
+};
+
+// src: PC_PDB_2019 0x141c2d740
+NiAnimationKey* NiColorKey::CreateFromStream(NiStream&, unsigned int)
+{
+    return NULL;
 }
 }   // namespace f4m_141c2d740
 
@@ -261,9 +324,17 @@ void FUN_141c2d750(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141c2d790
 namespace f4m_141c2d790 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
+class NiStream;
 
-void FUN_141c2d790()
+class NiColorKey
+{
+protected:
+    static void SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys);
+};
+
+// src: PC_PDB_2019 0x141c2d790
+void NiColorKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys)
 {
 }
 }   // namespace f4m_141c2d790
@@ -307,27 +378,49 @@ void* FUN_141c2db60(void* apArg1)
 
 // @f4 0x141c2db80
 namespace f4m_141c2db80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2db80()
+class NiColorKey
+{
+protected:
+    static void Copy(NiAnimationKey*, const NiAnimationKey*);
+};
+
+// src: PC_PDB_2019 0x141c2db80
+void NiColorKey::Copy(NiAnimationKey*, const NiAnimationKey*)
 {
 }
 }   // namespace f4m_141c2db80
 
 // @f4 0x141c2db90
 namespace f4m_141c2db90 {
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
-int FUN_141c2db90()
+class NiAnimationKey;
+
+class NiColorKey
 {
-    return 0;
+protected:
+    static NiAnimationKey* CreateArray(unsigned int);
+};
+
+// src: PC_PDB_2019 0x141c2db90
+NiAnimationKey* NiColorKey::CreateArray(unsigned int)
+{
+    return NULL;
 }
 }   // namespace f4m_141c2db90
 
 // @f4 0x141c2dba0
 namespace f4m_141c2dba0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2dba0()
+class NiColorKey
+{
+protected:
+    static void DeleteArray(NiAnimationKey*);
+};
+
+// src: PC_PDB_2019 0x141c2dba0
+void NiColorKey::DeleteArray(NiAnimationKey*)
 {
 }
 }   // namespace f4m_141c2dba0
@@ -435,37 +528,73 @@ void FUN_141c2dcb0(unsigned int auiArg0, unsigned int auiArg1)
 
 // @f4 0x141c2dd20
 namespace f4m_141c2dd20 {
-// Reports that no special handling is requested.
-int FUN_141c2dd20()
+class NiAnimationKey;
+class NiStream;
+
+class NiRotKey
 {
-    return 0;
+protected:
+    static NiAnimationKey* CreateFromStream(NiStream&, unsigned int);
+};
+
+// src: PC_PDB_2019 0x141c2dd20
+NiAnimationKey* NiRotKey::CreateFromStream(NiStream&, unsigned int)
+{
+    return NULL;
 }
 }   // namespace f4m_141c2dd20
 
 // @f4 0x141c2dd30
 namespace f4m_141c2dd30 {
-// The two halves of the object updated here.  src: reasoned name
-struct UpdateState {
-    uint32_t m_uiField0;        // 0x00
-    uint32_t m_uiField4;        // 0x04
+class NiStream;
+
+class NiAnimationKey
+{
+protected:
+    void LoadBinary(NiStream& stream);
+
+public:
+    char pad00[0x4];
 };
 
-extern "C" void FUN_141c2bf90(UpdateState* state, void* argument);
-extern "C" void FUN_141ba96e0(void* part, void* argument);
-
-// Updates both halves of the state from the same argument.  src: reasoned name
-void FUN_141c2dd30(UpdateState* state, void* argument)
+class NiQuaternion
 {
-    FUN_141c2bf90(state, argument);
-    FUN_141ba96e0((char*)state + 4, argument);
+public:
+    void LoadBinary(NiStream& stream);
+
+    char pad00[0x10];
+};
+
+class NiRotKey : public NiAnimationKey
+{
+protected:
+    void LoadBinary(NiStream& stream);
+
+public:
+    NiQuaternion m_quat;   // 0x4
+};
+
+// src: PC_PDB_2019 0x141c2dd30
+void NiRotKey::LoadBinary(NiStream& stream)
+{
+    NiAnimationKey::LoadBinary(stream);
+    m_quat.LoadBinary(stream);
 }
 }   // namespace f4m_141c2dd30
 
 // @f4 0x141c2dd70
 namespace f4m_141c2dd70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
+class NiStream;
 
-void FUN_141c2dd70()
+class NiRotKey
+{
+protected:
+    static void SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys);
+};
+
+// src: PC_PDB_2019 0x141c2dd70
+void NiRotKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys)
 {
 }
 }   // namespace f4m_141c2dd70

@@ -228,22 +228,57 @@ void LoadBinary(ValueNodeStreamView* node, PairStream& stream)
 
 // @f4 0x141cae1b0
 namespace f4m_141cae1b0 {
-void FUN_141b985b0();
+class NiStream;
 
-void FUN_141cae1b0(void)
+class NiNode
 {
-    FUN_141b985b0();
-    return;
+public:
+    virtual ~NiNode();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSNiNode : public NiNode
+{
+};
+
+class BSValueNode : public BSNiNode
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cae1b0
+void BSValueNode::LinkObject(NiStream& arStream)
+{
+    NiNode::LinkObject(arStream);
 }
 }   // namespace f4m_141cae1b0
 
 // @f4 0x141cae1c0
 namespace f4m_141cae1c0 {
-unsigned char FUN_141b98650();
+class NiStream;
 
-bool FUN_141cae1c0()
+class NiNode
 {
-    unsigned char result = FUN_141b98650();
+public:
+    virtual ~NiNode();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSNiNode : public NiNode
+{
+};
+
+class BSValueNode : public BSNiNode
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cae1c0
+bool BSValueNode::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = NiNode::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141cae1c0
@@ -796,13 +831,20 @@ void BSValueNode::UpdateWorldData(NiUpdateData* apData)
 
 // @f4 0x141cae700
 namespace f4m_141cae700 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cae2c0();
+class NiObject;
 
-void FUN_141cae700(void)
+class BSValueNode
 {
-    FUN_141cae2c0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSValueNode {
+// src: PC_PDB_2019 0x141cae700
+NiObject* Create()
+{
+    return BSValueNode::CreateObject();
+}
 }
 }   // namespace f4m_141cae700
 
@@ -1175,12 +1217,21 @@ void SetByteBitAt140Mask1(uint8_t* fields, bool enabled) {
 
 // @f4 0x141caeb20
 namespace f4m_141caeb20 {
-struct Obj {
-    char m_pad[0x144];
-    int m_value;
+class BSValueNode
+{
+public:
+    virtual ~BSValueNode();
+    void SetValue(int aiVal);
+
+    char pad08[0x13c];
+    int iValue;   // 0x144
 };
 
-void FUN_141caeb20(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141caeb20
+void BSValueNode::SetValue(int aiVal)
+{
+    iValue = aiVal;
+}
 }   // namespace f4m_141caeb20
 
 // @f4 0x141caeb30

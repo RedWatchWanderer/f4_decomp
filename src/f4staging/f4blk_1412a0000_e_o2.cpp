@@ -5,18 +5,25 @@
 
 // @f4 0x1412ae720
 namespace f4m_1412ae720 {
-struct FUN_1412ae720_Item
+enum UI_DEPTH_PRIORITY : int;
+
+class MessageBoxData
 {
-    uint8_t unk00[0x60];
-    int32_t order; // 0x60
+public:
+    virtual ~MessageBoxData();
+
+    char pad08[0x58];
+    UI_DEPTH_PRIORITY eMenuDepth;   // 0x60
 };
 
-// Reasoned: three-way comparison by order (0x60).
-int32_t FUN_1412ae720(const FUN_1412ae720_Item* a, const FUN_1412ae720_Item* b)
+namespace nsMessageBoxMenu {
+// src: PC_PDB_2019 0x1412ae720
+int MessageDataCompare(const MessageBoxData* apMenu1, const MessageBoxData* apMenu2)
 {
-    if (a->order > b->order)
+    if (apMenu1->eMenuDepth > apMenu2->eMenuDepth)
         return 1;
-    return b->order > a->order ? -1 : 0;
+    return apMenu2->eMenuDepth > apMenu1->eMenuDepth ? -1 : 0;
+}
 }
 }   // namespace f4m_1412ae720
 

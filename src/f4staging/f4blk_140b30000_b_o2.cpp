@@ -658,10 +658,21 @@ void* FUN_140b3ba40()
 
 // @f4 0x140b3baa0
 namespace f4m_140b3baa0 {
-extern void FUN_140b3a610(unsigned int value);
-void FUN_140b3baa0()
+namespace nsLevelUpMenu {
+class LevelUpPromptRequest
 {
-    FUN_140b3a610(0);
+public:
+    virtual ~LevelUpPromptRequest();
+    virtual void onPromptPressed();   // slot 1 in the game
+};
+
+void ShowMenu(bool abFromPipboy);
+
+// src: PC_PDB_2019 0x140b3baa0
+void LevelUpPromptRequest::onPromptPressed()
+{
+    ShowMenu(false);
+}
 }
 }   // namespace f4m_140b3baa0
 

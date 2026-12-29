@@ -5,7 +5,15 @@
 
 // @f4 0x142540050
 namespace f4m_142540050 {
-unsigned char FUN_142540050()
+class MovementAgentPathFollowerFlight
+{
+public:
+    virtual ~MovementAgentPathFollowerFlight();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142540050
+unsigned char MovementAgentPathFollowerFlight::GetAgentSaveType() const
 {
     return 12;
 }
@@ -13,8 +21,17 @@ unsigned char FUN_142540050()
 
 // @f4 0x142540060
 namespace f4m_142540060 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142540060() { return 12; }
+class MovementAgentPathFollowerFlight
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x142540060
+unsigned char MovementAgentPathFollowerFlight::QClassAgentSaveType()
+{
+    return 12;
+}
 }   // namespace f4m_142540060
 
 // @f4 0x142540070

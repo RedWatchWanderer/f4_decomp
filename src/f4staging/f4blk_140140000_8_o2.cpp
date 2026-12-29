@@ -394,22 +394,29 @@ uint32_t ShiftRightWordAt16ByF(const uint16_t* fields) {
 
 // @f4 0x140148800
 namespace f4m_140148800 {
-struct FlaggedRecord
+struct ACTOR_BASE_DATA
 {
-    const void* dispatch;
-    void* owner;
-    uint32_t identifier;
-    uint16_t state;
-    uint16_t flags;
+    char pad00[0xe];
+    unsigned short sTemplateUseFlags;   // 0xE
 };
 
-void FUN_140148800(FlaggedRecord* record, bool enabled)
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    void SetCopiedTemplate(bool abVal);
+
+    ACTOR_BASE_DATA actorData;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140148800
+void TESActorBaseData::SetCopiedTemplate(bool abVal)
 {
     const uint16_t enabledMask = 0x8000;
-    if (enabled)
-        record->flags |= enabledMask;
+    if (abVal)
+        actorData.sTemplateUseFlags |= enabledMask;
     else
-        record->flags &= static_cast<uint16_t>(~enabledMask);
+        actorData.sTemplateUseFlags &= static_cast<uint16_t>(~enabledMask);
 }
 }   // namespace f4m_140148800
 
@@ -458,18 +465,22 @@ bool FUN_140148850_Object::FUN_140148850(int32_t index) const
 
 // @f4 0x140148880
 namespace f4m_140148880 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class TESForm;
+
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    TESForm* QBaseTemplateForm() const;
+
+    char pad08[0x28];
+    TESForm* pBaseTemplateForm;   // 0x30
 };
 
-void* FUN_140148880(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x140148880
+TESForm* TESActorBaseData::QBaseTemplateForm() const
+{
+    return pBaseTemplateForm;
 }
 }   // namespace f4m_140148880
 
@@ -506,18 +517,22 @@ void* FUN_140148890(Self_140148890* self, int a2)
 
 // @f4 0x1401488e0
 namespace f4m_1401488e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class TESForm;
+
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    void SetBaseTemplateForm(TESForm* apTemplate);
+
+    char pad08[0x28];
+    TESForm* pBaseTemplateForm;   // 0x30
 };
 
-void FUN_1401488e0(UnkObject* self, void* value) {
-    self->unk30 = value;
+// src: PC_PDB_2019 0x1401488e0
+void TESActorBaseData::SetBaseTemplateForm(TESForm* apTemplate)
+{
+    pBaseTemplateForm = apTemplate;
 }
 }   // namespace f4m_1401488e0
 

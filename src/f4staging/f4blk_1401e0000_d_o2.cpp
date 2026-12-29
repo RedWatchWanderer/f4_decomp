@@ -318,14 +318,20 @@ Obj* FUN_1401ed410(Obj* self) { return (Obj*)((char*)self + 0xc8); }
 
 // @f4 0x1401ed420
 namespace f4m_1401ed420 {
-// FUN_1401ed420: float getter at offset 0xc.
-// src: reasoned â€” movss getter shape.
-struct Self1401ed420 {
-    void* f00;
-    int f08;
-    float value;
+class OldScreenEffectControl
+{
+public:
+    const float QBrightness();
+
+    char pad00[0xc];
+    float fBrightness;   // 0xC
 };
-float FUN_1401ed420(Self1401ed420* self) { return self->value; }
+
+// src: PC_PDB_2019 0x1401ed420
+const float OldScreenEffectControl::QBrightness()
+{
+    return fBrightness;
+}
 }   // namespace f4m_1401ed420
 
 // @f4 0x1401ed430
@@ -351,13 +357,20 @@ void* Cls1401ed430::FUN_1401ed430()
 
 // @f4 0x1401ed450
 namespace f4m_1401ed450 {
-// FUN_1401ed450: float getter at offset 8.
-// src: reasoned â€” movss getter shape.
-struct Self1401ed450 {
-    void* f00;
-    float value;
+class OldScreenEffectControl
+{
+public:
+    const float QBurstAmount();
+
+    char pad00[0x8];
+    float fBurstAmount;   // 0x8
 };
-float FUN_1401ed450(Self1401ed450* self) { return self->value; }
+
+// src: PC_PDB_2019 0x1401ed450
+const float OldScreenEffectControl::QBurstAmount()
+{
+    return fBurstAmount;
+}
 }   // namespace f4m_1401ed450
 
 // @f4 0x1401ed460

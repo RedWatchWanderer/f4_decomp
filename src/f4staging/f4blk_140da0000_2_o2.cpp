@@ -398,13 +398,27 @@ extern "C" void FUN_140da2320(FUN_140da2320_Object* rcx, void* rdx)
 
 // @f4 0x140da2350
 namespace f4m_140da2350 {
-extern void* DAT_145ac64f0;
+class Actor;
+class TaskQueueInterface;
 
-void FUN_140d5bd90(void*, void*, uint32_t, uint32_t);
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
 
-void FUN_140da2350(void* object, uint8_t value, uint8_t value2)
+class TaskQueueInterface
 {
-    FUN_140d5bd90(DAT_145ac64f0, object, value, value2);
+public:
+    void QueueActorTriggerPain(Actor* apActor, bool abVoice, bool abBlur);
+};
+
+class Actor
+{
+public:
+    void TriggerPain(bool abVoice, bool abBlur);
+};
+
+// src: PC_PDB_2019 0x140da2350
+void Actor::TriggerPain(bool abVoice, bool abBlur)
+{
+    DAT_145ac64f0->QueueActorTriggerPain(this, abVoice, abBlur);
 }
 }   // namespace f4m_140da2350
 

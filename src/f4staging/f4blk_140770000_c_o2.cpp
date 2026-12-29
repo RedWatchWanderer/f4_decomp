@@ -8,48 +8,60 @@
 
 // @f4 0x14077c020
 namespace f4m_14077c020 {
-struct Stream
+class PathingStreamMasterFileRead
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
+private:
+    virtual bool DoRead(unsigned short& arRetShort);   // slot 6 in the game
+
+public:
+    char* pPointer;   // 0x8
 };
 
-bool FUN_14077c020(Stream* object, void* destination)
+// src: PC_PDB_2019 0x14077c020
+bool PathingStreamMasterFileRead::DoRead(unsigned short& arRetShort)
 {
-    memcpy_s(destination, 2, object->source, 2);
-    object->source += 2;
+    memcpy_s(&arRetShort, 2, pPointer, 2);
+    pPointer += 2;
     return true;
 }
 }   // namespace f4m_14077c020
 
 // @f4 0x14077c060
 namespace f4m_14077c060 {
-struct Stream
+class PathingStreamMasterFileRead
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
+private:
+    virtual bool DoRead(int& arRetInt);   // slot 5 in the game
+
+public:
+    char* pPointer;   // 0x8
 };
 
-bool FUN_14077c060(Stream* object, void* destination)
+// src: PC_PDB_2019 0x14077c060
+bool PathingStreamMasterFileRead::DoRead(int& arRetInt)
 {
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(&arRetInt, 4, pPointer, 4);
+    pPointer += 4;
     return true;
 }
 }   // namespace f4m_14077c060
 
 // @f4 0x14077c0a0
 namespace f4m_14077c0a0 {
-struct Stream
+class PathingStreamMasterFileRead
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
+private:
+    virtual bool DoRead(unsigned int& arRetInt);   // slot 4 in the game
+
+public:
+    char* pPointer;   // 0x8
 };
 
-bool FUN_14077c0a0(Stream* object, void* destination)
+// src: PC_PDB_2019 0x14077c0a0
+bool PathingStreamMasterFileRead::DoRead(unsigned int& arRetInt)
 {
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(&arRetInt, 4, pPointer, 4);
+    pPointer += 4;
     return true;
 }
 }   // namespace f4m_14077c0a0
@@ -90,16 +102,20 @@ bool FUN_14077c120(Stream* object, void* destination)
 
 // @f4 0x14077c160
 namespace f4m_14077c160 {
-struct Stream
+class PathingStreamMasterFileRead
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
+private:
+    virtual bool DoRead(float& arRetFloat);   // slot 1 in the game
+
+public:
+    char* pPointer;   // 0x8
 };
 
-bool FUN_14077c160(Stream* object, void* destination)
+// src: PC_PDB_2019 0x14077c160
+bool PathingStreamMasterFileRead::DoRead(float& arRetFloat)
 {
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(&arRetFloat, 4, pPointer, 4);
+    pPointer += 4;
     return true;
 }
 }   // namespace f4m_14077c160

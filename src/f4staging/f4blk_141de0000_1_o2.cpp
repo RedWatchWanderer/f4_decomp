@@ -132,9 +132,18 @@ void* FUN_141de10a0(unsigned __int64 size, void* p)
 
 // @f4 0x141de10b0
 namespace f4m_141de10b0 {
-extern unsigned char DAT_146566380[];
+class hkClass;
 
-void* FUN_141de10b0()
+extern const hkClass DAT_146566380;   // hkbComputeDirectionModifierClass
+
+class hkbComputeDirectionModifier
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de10b0
+const hkClass& hkbComputeDirectionModifier::staticClass()
 {
     return DAT_146566380;
 }

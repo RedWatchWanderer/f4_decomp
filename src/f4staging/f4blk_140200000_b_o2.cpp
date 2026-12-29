@@ -393,18 +393,21 @@ bool ChangeFocusedRowSelection(bool abLeft, const ContextData& arContext)
 
 // @f4 0x14020b690
 namespace f4m_14020b690 {
-extern uint32_t DAT_1438cce04;
-extern uint8_t DAT_1458df5f0;
-extern uint32_t DAT_1458df96c;
+extern uint32_t DAT_1458df96c;   // Workshop::hPlacementItem
+extern uint32_t DAT_1438cce04;   // BSUntypedPointerHandle<21,5>::hNull
+extern bool DAT_1458df5f0;   // Workshop::bActiveEdit
 
-bool FUN_14020b690()
+namespace Workshop {
+// src: PC_PDB_2019 0x14020b690
+bool HasActiveEditItem()
 {
     if (DAT_1458df96c != DAT_1438cce04) {
-        if (DAT_1458df5f0 != 0) {
+        if (DAT_1458df5f0 != false) {
             return true;
         }
     }
     return false;
+}
 }
 }   // namespace f4m_14020b690
 

@@ -488,39 +488,47 @@ bool FUN_142252b50(uint32_t value)
 
 // @f4 0x142252b60
 namespace f4m_142252b60 {
-struct Record_142252b60
+namespace Scaleform {
+namespace Render {
+class DrawableImage
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned char value;
+public:
+    virtual ~DrawableImage();
+    bool IsTransparent() const;
+
+    char pad08[0x40];
+    bool Transparent;   // 0x48
 };
-unsigned char FUN_142252b60(const Record_142252b60* record)
+
+// src: PC_PDB_2019 0x142252b60
+bool DrawableImage::IsTransparent() const
 {
-    return record->value;
+    return Transparent;
+}
+}
 }
 }   // namespace f4m_142252b60
 
 // @f4 0x142252b70
 namespace f4m_142252b70 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class InteractiveObject
 {
-    uint8_t pad0[0xb8];
-    int mb8; // +0xb8
+public:
+    virtual ~InteractiveObject();
+    bool IsUseHandCursorFlagTrue() const;
+
+    char pad08[0xb0];
+    unsigned long Flags;   // 0xB8
 };
 
-
-bool FUN_142252b70(Object* apArg1)
+// src: PC_PDB_2019 0x142252b70
+bool InteractiveObject::IsUseHandCursorFlagTrue() const
 {
-    return ((apArg1->mb8 & 0x600) == 0x600);
+    return ((Flags & 0x600) == 0x600);
+}
+}
 }
 }   // namespace f4m_142252b70
 

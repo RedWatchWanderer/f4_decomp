@@ -783,19 +783,26 @@ void FUN_14191cad0(void* apArg1, void* apArg2)
 
 // @f4 0x14191cae0
 namespace f4m_14191cae0 {
-struct Object;
-
-struct Object
+class hkStringBuf
 {
-    uint8_t pad0[0x18];
-    int m18; // +0x18
+public:
+    void printf(const char*, ...);
 };
 
-void FUN_14175c1a0(void*, const char*, int);
-
-void FUN_14191cae0(Object* apArg1, void* apArg2)
+class hknpHBPUpdateTreeTask
 {
-    FUN_14175c1a0(apArg2, "Broad phase: Update layer %i", apArg1->m18);
+public:
+    virtual ~hknpHBPUpdateTreeTask();
+    virtual void getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const;   // slot 6 in the game
+
+    char pad08[0x10];
+    const int m_treeIndex;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14191cae0
+void hknpHBPUpdateTreeTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
+{
+    nameOut.printf("Broad phase: Update layer %i", m_treeIndex);
 }
 }   // namespace f4m_14191cae0
 

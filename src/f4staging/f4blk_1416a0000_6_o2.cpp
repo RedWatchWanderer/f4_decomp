@@ -69,21 +69,26 @@ hknpCharacterContext::~hknpCharacterContext() throw()
 
 // @f4 0x1416a60d0
 namespace f4m_1416a60d0 {
-struct UnknownRecord
+class hknpCharacterState
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
+public:
+    enum hknpCharacterStateType : int;
 };
-int FUN_1416a60d0(const UnknownRecord* record)
+
+class hknpCharacterContext
 {
-    return record->unk20;
+public:
+    virtual ~hknpCharacterContext();
+    hknpCharacterState::hknpCharacterStateType getState() const;
+
+    char pad08[0x18];
+    hknpCharacterState::hknpCharacterStateType m_currentState;   // 0x20
+};
+
+// src: PC_PDB_2019 0x1416a60d0
+hknpCharacterState::hknpCharacterStateType hknpCharacterContext::getState() const
+{
+    return m_currentState;
 }
 }   // namespace f4m_1416a60d0
 

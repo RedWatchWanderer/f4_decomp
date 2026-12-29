@@ -9,19 +9,32 @@
 
 // @f4 0x141c5d0f0
 namespace f4m_141c5d0f0 {
-// NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
-// the link id of the visibility interpolator.
+class NiStream;
 
-struct NiPSysEmitterCtlr;
-struct NiStream;
-
-void FUN_141c64820(NiPSysEmitterCtlr* self, NiStream* stream);
-void FUN_141bb9fe0(NiStream* stream);
-
-void FUN_141c5d0f0(NiPSysEmitterCtlr* self, NiStream* stream)
+class NiPSysModifierCtlr
 {
-	FUN_141c64820(self, stream);
-	FUN_141bb9fe0(stream);
+public:
+    virtual ~NiPSysModifierCtlr();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiPSysEmitterCtlr : public NiPSysModifierCtlr
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiStream
+{
+public:
+    void ReadLinkID();
+};
+
+// src: PC_PDB_2019 0x141c5d0f0
+void NiPSysEmitterCtlr::LoadBinary(NiStream& kStream)
+{
+    NiPSysModifierCtlr::LoadBinary(kStream);
+    kStream.ReadLinkID();
 }
 }   // namespace f4m_141c5d0f0
 
@@ -480,9 +493,15 @@ void NiPSysEmitterCtlr::ResetTimeExtrema()
 
 // @f4 0x141c5df80
 namespace f4m_141c5df80 {
-class NiPSysEmitterCtlr;
+class NiPSysEmitterCtlr
+{
+public:
+    virtual ~NiPSysEmitterCtlr();
+    virtual unsigned short GetInterpolatorCount() const;   // slot 50 in the game
+};
 
-unsigned int FUN_141c5df80(const NiPSysEmitterCtlr*)
+// src: PC_PDB_2019 0x141c5df80
+unsigned short NiPSysEmitterCtlr::GetInterpolatorCount() const
 {
     return 0x2u;
 }

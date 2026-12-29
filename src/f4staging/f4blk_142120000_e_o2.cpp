@@ -243,15 +243,39 @@ namespace Scaleform
 
 // @f4 0x14212e7c0
 namespace f4m_14212e7c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14212e7c0() {
+namespace Scaleform {
+namespace GFx {
+class MovieImageLoadTask
+{
+public:
+    virtual ~MovieImageLoadTask();
+    virtual void OnAbandon(bool);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14212e7c0
+void MovieImageLoadTask::OnAbandon(bool)
+{
+}
+}
 }
 }   // namespace f4m_14212e7c0
 
 // @f4 0x14212e7d0
 namespace f4m_14212e7d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14212e7d0() {
+namespace Scaleform {
+namespace GFx {
+class Task
+{
+public:
+    virtual ~Task();
+    virtual void OnAbandon(bool started);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14212e7d0
+void Task::OnAbandon(bool started)
+{
+}
+}
 }
 }   // namespace f4m_14212e7d0
 

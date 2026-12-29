@@ -101,16 +101,22 @@ void Object_141c5c020::FUN_141c5c020(Inner_141c5c020* a_object)
 
 // @f4 0x141c5c040
 namespace f4m_141c5c040 {
-struct Object_141c5c040
+class NiPSysModifier
 {
-    uint8_t unk00[0x28];
-    uint8_t value; // 0x28
+public:
+    virtual void SetActive(bool bActive);   // slot 43 in the game
+protected:
+    virtual ~NiPSysModifier();
+
+public:
+    char pad08[0x20];
+    bool m_bActive;   // 0x28
 };
 
-// Sets the 8-bit field at offset 0x28.
-void FUN_141c5c040(Object_141c5c040* object, uint8_t value)
+// src: PC_PDB_2019 0x141c5c040
+void NiPSysModifier::SetActive(bool bActive)
 {
-    object->value = value;
+    m_bActive = bActive;
 }
 }   // namespace f4m_141c5c040
 
@@ -523,12 +529,26 @@ void FUN_141c5c850(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141c5c890
 namespace f4m_141c5c890 {
-void FUN_141c64f10();
+class NiStream;
 
-void FUN_141c5c890(void)
+class NiPSysModifier
 {
-    FUN_141c64f10();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSPSysInheritVelocityModifier : public NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c5c890
+bool BSPSysInheritVelocityModifier::RegisterStreamables(NiStream& arStream)
+{
+    return NiPSysModifier::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141c5c890
 
@@ -882,13 +902,20 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
 
 // @f4 0x141c5ce80
 namespace f4m_141c5ce80 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c5ca10();
+class NiObject;
 
-void FUN_141c5ce80(void)
+class BSPSysInheritVelocityModifier
 {
-    FUN_141c5ca10();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSPSysInheritVelocityModifier {
+// src: PC_PDB_2019 0x141c5ce80
+NiObject* Create()
+{
+    return BSPSysInheritVelocityModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c5ce80
 

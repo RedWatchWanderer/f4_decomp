@@ -961,15 +961,19 @@ const ActorValueInfo& ActorValue::QRIGHT_ATTACK_CONDITION()
 
 // @f4 0x1406638b0
 namespace f4m_1406638b0 {
-struct Record_1406638b0
+class CombatState
 {
-    unsigned char unknown[0x21];
-    unsigned char value;
+public:
+    bool QTargetLost() const;
+
+    char pad00[0x21];
+    bool bTargetLost;   // 0x21
 };
 
-unsigned char FUN_1406638b0(const Record_1406638b0* self)
+// src: PC_PDB_2019 0x1406638b0
+bool CombatState::QTargetLost() const
 {
-    return self->value;
+    return bTargetLost;
 }
 }   // namespace f4m_1406638b0
 
@@ -1248,28 +1252,34 @@ float FUN_140663dd0(float scalar)
 
 // @f4 0x140663e00
 namespace f4m_140663e00 {
-// Reasoned: a 16-bit value as a float (SSE2 integer conversion).
-float FUN_140663e00(uint16_t value)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140663e00
+float GetActorAmmoDesirability(unsigned short asAmmoDamage)
 {
-    return _mm_cvtss_f32(_mm_cvtepi32_ps(_mm_cvtsi32_si128(value)));
+    return _mm_cvtss_f32(_mm_cvtepi32_ps(_mm_cvtsi32_si128(asAmmoDamage)));
+}
 }
 }   // namespace f4m_140663e00
 
 // @f4 0x140663e20
 namespace f4m_140663e20 {
-// Reasoned: an unsigned 32-bit value as a float.
-float FUN_140663e20(uint32_t value)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140663e20
+float GetActorClothingDesirability(unsigned int aiClothingValue)
 {
-    return (float)value;
+    return (float)aiClothingValue;
+}
 }
 }   // namespace f4m_140663e20
 
 // @f4 0x140663e40
 namespace f4m_140663e40 {
-// Adds two floats.
-float FUN_140663e40(float left, float right)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140663e40
+float GetActorArmorDesirability(float afActorArmorRating, float afHealth)
 {
-    return left + right;
+    return afActorArmorRating + afHealth;
+}
 }
 }   // namespace f4m_140663e40
 
@@ -1286,10 +1296,12 @@ extern "C" float FUN_140663e50(float a)
 
 // @f4 0x140663e70
 namespace f4m_140663e70 {
-// Reasoned: an unsigned 32-bit value as a float.
-float FUN_140663e70(uint32_t value)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140663e70
+float GetActorObjectDesirability(unsigned int aiValue)
 {
-    return (float)value;
+    return (float)aiValue;
+}
 }
 }   // namespace f4m_140663e70
 

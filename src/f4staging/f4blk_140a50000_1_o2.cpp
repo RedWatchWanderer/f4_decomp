@@ -295,12 +295,25 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const SaveLoadMessageTypeEvent& a
 
 // @f4 0x140a514c0
 namespace f4m_140a514c0 {
-void FUN_140a51580();
+template <class T>
+class BSTEventSource;
+struct ColorUpdateEvent;
+enum BSEventNotifyControl { Continue, Stop };
 
-int FUN_140a514c0()
+class GameUIModel
 {
-    FUN_140a51580();
-    return 0;
+public:
+    virtual ~GameUIModel();
+private:
+    void SetGameColors() const;
+    virtual BSEventNotifyControl ProcessEvent(const ColorUpdateEvent&, BSTEventSource<ColorUpdateEvent>*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140a514c0
+BSEventNotifyControl GameUIModel::ProcessEvent(const ColorUpdateEvent&, BSTEventSource<ColorUpdateEvent>*)
+{
+    SetGameColors();
+    return Continue;
 }
 }   // namespace f4m_140a514c0
 

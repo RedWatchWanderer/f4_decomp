@@ -24,12 +24,14 @@ int FUN_1401fc230(int aMode, unsigned int aValue, unsigned int aTest)
 
 // @f4 0x1401fc2c0
 namespace f4m_1401fc2c0 {
-// True unless the id is set and equals the other.
-bool FUN_1401fc2c0(int id, int other)
+namespace PowerUtils {
+// src: PC_PDB_2019 0x1401fc2c0
+bool CheckConnectionType(unsigned int aProposedLinkType, unsigned int aPreviousLinkType)
 {
-    if (id && id == other)
+    if (aProposedLinkType && aProposedLinkType == aPreviousLinkType)
         return false;
     return true;
+}
 }
 }   // namespace f4m_1401fc2c0
 

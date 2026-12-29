@@ -153,12 +153,23 @@ void FUN_140329300(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140329390
 namespace f4m_140329390 {
-struct Obj {
-    char m_pad_0x0[0x138];
-    void* m_value;
+class TESWaterForm;
+
+class TESObjectACTI
+{
+public:
+    virtual ~TESObjectACTI();
+    virtual bool IsWater() const;   // slot 49 in the game
+
+    char pad08[0x130];
+    TESWaterForm* pWaterForm;   // 0x138
 };
 
-bool FUN_140329390(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x140329390
+bool TESObjectACTI::IsWater() const
+{
+    return pWaterForm != NULL;
+}
 }   // namespace f4m_140329390
 
 // @f4 0x1403293b0

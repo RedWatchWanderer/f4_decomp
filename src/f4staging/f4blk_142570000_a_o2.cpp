@@ -577,19 +577,31 @@ void Owner::FUN_14257a9c0()
 
 // @f4 0x14257a9e0
 namespace f4m_14257a9e0 {
-struct Object;
-
-struct Object
+namespace bnet {
+class AsyncOperationProxy
 {
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+public:
+    void Cancel();
+
+    char pad00[0x20];
+};
+}
+
+namespace BSPlatform {
+class BSAsyncRequestBase
+{
+public:
+    virtual ~BSAsyncRequestBase();
+    void CancelRequest();
+
+    bnet::AsyncOperationProxy asyncProxy;   // 0x8
 };
 
-void FUN_1425adc40(void*);
-
-void FUN_14257a9e0(Object* apArg1)
+// src: PC_PDB_2019 0x14257a9e0
+void BSAsyncRequestBase::CancelRequest()
 {
-    FUN_1425adc40(&apArg1->m8);
+    asyncProxy.Cancel();
+}
 }
 }   // namespace f4m_14257a9e0
 

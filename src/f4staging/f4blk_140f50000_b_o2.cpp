@@ -926,64 +926,20 @@ extern "C" void FUN_140f5bdf0(void* self)
 
 // @f4 0x140f5be40
 namespace f4m_140f5be40 {
-struct Record_140f5be40
+class TrespassPackage
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
-    int unk74;
-    int unk78;
-    int unk7c;
-    int unk80;
-    int unk84;
-    int unk88;
-    int unk8c;
-    int unk90;
-    int unk94;
-    int unk98;
-    int unk9c;
-    int unka0;
-    int unka4;
-    int unka8;
-    int unkac;
-    int unkb0;
-    int unkb4;
-    int unkb8;
-    int unkbc;
-    int unkc0;
-    int unkc4;
-    int unkc8;
-    int unkcc;
+public:
+    virtual ~TrespassPackage();
+    void ModWarning(int ainumb);
+
+    char pad08[0xc4];
+    int iwarning;   // 0xCC
 };
-void FUN_140f5be40(Record_140f5be40* record, int value)
+
+// src: PC_PDB_2019 0x140f5be40
+void TrespassPackage::ModWarning(int ainumb)
 {
-    record->unkcc += value;
+    iwarning += ainumb;
 }
 }   // namespace f4m_140f5be40
 

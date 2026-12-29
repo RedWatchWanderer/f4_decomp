@@ -261,10 +261,18 @@ extern "C" uint64_t FUN_1412e3720(uint32_t ecx)
 
 // @f4 0x1412e3740
 namespace f4m_1412e3740 {
-// Reasoned: packs a 16-bit high part and a 32-bit low part into a 64-bit key.
-uint64_t FUN_1412e3740(uint16_t high, uint32_t low)
+namespace GameScript {
+class HandlePolicy
 {
-    return ((uint64_t)high << 32) | low;
+public:
+    static unsigned __int64 GetHandleForAliasID(unsigned short ausAliasID, unsigned int auiQuestID);
+};
+
+// src: PC_PDB_2019 0x1412e3740
+unsigned __int64 HandlePolicy::GetHandleForAliasID(unsigned short ausAliasID, unsigned int auiQuestID)
+{
+    return ((uint64_t)ausAliasID << 32) | auiQuestID;
+}
 }
 }   // namespace f4m_1412e3740
 

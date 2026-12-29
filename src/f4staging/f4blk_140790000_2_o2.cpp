@@ -1208,12 +1208,23 @@ void FUN_140792f70(void*, BSPathingRequest* product)
 
 // @f4 0x140792f90
 namespace f4m_140792f90 {
-struct Obj {
-    char m_pad_0x0[0x148];
-    void* m_value;
+class TESIdleForm;
+
+class PathingRequestFly
+{
+public:
+    virtual ~PathingRequestFly();
+    const TESIdleForm* QIdle() const;
+
+    char pad08[0x140];
+    const TESIdleForm* pIdle;   // 0x148
 };
 
-void* FUN_140792f90(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140792f90
+const TESIdleForm* PathingRequestFly::QIdle() const
+{
+    return pIdle;
+}
 }   // namespace f4m_140792f90
 
 // @f4 0x140792fa0

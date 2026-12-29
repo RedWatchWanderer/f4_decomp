@@ -399,12 +399,21 @@ void FUN_1400fdd90(Owner_1400fdd90* self)
 
 // @f4 0x1400fde60
 namespace f4m_1400fde60 {
-struct Obj {
-    char m_pad[0xca];
-    unsigned char m_value;
+class TES
+{
+public:
+    virtual ~TES();
+    void SetAllowUnusedPurge(bool abAllow);
+
+    char pad08[0xc2];
+    bool bAllowUnusedPurge;   // 0xCA
 };
 
-void FUN_1400fde60(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1400fde60
+void TES::SetAllowUnusedPurge(bool abAllow)
+{
+    bAllowUnusedPurge = abAllow;
+}
 }   // namespace f4m_1400fde60
 
 // @f4 0x1400fde70

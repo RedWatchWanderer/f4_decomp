@@ -996,14 +996,28 @@ uint32_t Object_1405a7c40::FUN_1405a7c40() const
 
 // @f4 0x1405a7c50
 namespace f4m_1405a7c50 {
-struct Object {
-    uint8_t pad0[0x80];
-    void* field;
+class BGSListForm;
+
+struct FACTION_CRIME_DATA
+{
+    char pad00[0x20];
+    BGSListForm* pCrimeGroup;   // 0x20
 };
 
-void* FUN_1405a7c50(Object* obj)
+class TESFaction
 {
-    return obj->field;
+public:
+    virtual ~TESFaction();
+    BGSListForm* QCrimeGroup() const;
+
+    char pad08[0x58];
+    FACTION_CRIME_DATA CrimeData;   // 0x60
+};
+
+// src: PC_PDB_2019 0x1405a7c50
+BGSListForm* TESFaction::QCrimeGroup() const
+{
+    return CrimeData.pCrimeGroup;
 }
 }   // namespace f4m_1405a7c50
 
@@ -1081,24 +1095,26 @@ unsigned char FUN_1405a7c80(const Record_1405a7c80* record)
 
 // @f4 0x1405a7c90
 namespace f4m_1405a7c90 {
-struct FlagsHolder1405a7c90 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    uint32_t flags;
+struct FACTION_DATA
+{
+    unsigned int iFlags;   // 0x0
 };
 
-bool FUN_1405a7c90(const FlagsHolder1405a7c90* self)
+class TESFaction
 {
-    if ((self->flags >> 9) & 1) return true;
+public:
+    virtual ~TESFaction();
+    bool QIgnoreStealing() const;
+
+    char pad08[0x50];
+    FACTION_DATA data;   // 0x58
+};
+
+// src: PC_PDB_2019 0x1405a7c90
+bool TESFaction::QIgnoreStealing() const
+{
+    if ((data.iFlags >> 9) & 1)
+        return true;
     return false;
 }
 }   // namespace f4m_1405a7c90

@@ -126,10 +126,32 @@ void FUN_1411950d0(uint64_t arg1)
 
 // @f4 0x141195110
 namespace f4m_141195110 {
-// Selector of the "Wait To Draw Weapon" node: the weapon state is 1 or 2 (the weapon is not drawn yet).
-bool FUN_141195110(const ActorState* actorState)
+class ActorState
 {
-    return actorState->nWeaponState == 1 || actorState->nWeaponState == 2;
+public:
+    virtual ~ActorState();
+    bool IsDrawingWeapon() const;
+
+    char pad08[0x4];
+    unsigned int bReanimating : 1;   // 0xC
+    unsigned int nWeaponState : 3;
+    unsigned int bWantBlocking : 1;
+    unsigned int bFlightBlocked : 1;
+    unsigned int nRecoil : 2;
+    unsigned int bAllowFlying : 1;
+    unsigned int bStaggered : 1;
+    unsigned int bInWrongProcessLevel : 1;
+    unsigned int nStance : 3;
+    unsigned int nGunState : 4;
+    unsigned int nInteractingState : 2;
+    unsigned int bHeadTrackRotation : 1;
+    unsigned int bInSyncAnim : 1;
+};
+
+// src: PC_PDB_2019 0x141195110
+bool ActorState::IsDrawingWeapon() const
+{
+    return nWeaponState == 1 || nWeaponState == 2;
 }
 }   // namespace f4m_141195110
 

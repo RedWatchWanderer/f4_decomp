@@ -1320,8 +1320,14 @@ void World_1416e4d20::FUN_1416e4d20()
 
 // @f4 0x1416e4db0
 namespace f4m_1416e4db0 {
-// Does nothing (an empty override or callback).
-void FUN_1416e4db0()
+class hknpBodyManager
+{
+public:
+    void checkConsistency() const;
+};
+
+// src: PC_PDB_2019 0x1416e4db0
+void hknpBodyManager::checkConsistency() const
 {
 }
 }   // namespace f4m_1416e4db0

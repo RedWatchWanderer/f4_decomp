@@ -48,12 +48,23 @@ void BGSCollisionLayer::FUN_1404a7290()
 
 // @f4 0x1404a72c0
 namespace f4m_1404a72c0 {
-void FUN_140153d20();
-
-void FUN_1404a72c0(void)
+class TESForm
 {
-    FUN_140153d20();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void SetDelete(bool abDeleted);   // slot 40 in the game
+};
+
+class BGSCollisionLayer : public TESForm
+{
+public:
+    virtual void SetDelete(bool abDeleted);   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x1404a72c0
+void BGSCollisionLayer::SetDelete(bool abDeleted)
+{
+    TESForm::SetDelete(abDeleted);
 }
 }   // namespace f4m_1404a72c0
 

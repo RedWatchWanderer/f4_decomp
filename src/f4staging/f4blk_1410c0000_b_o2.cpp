@@ -760,16 +760,34 @@ extern "C" int FUN_1410cbb80(Cls_1410cbb80* self, void** key)
 
 // @f4 0x1410cbbc0
 namespace f4m_1410cbbc0 {
-// Does nothing (an empty override or callback).
-void FUN_1410cbbc0()
+class CombatBehaviorThread;
+
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual void Enter(CombatBehaviorThread*) const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1410cbbc0
+void CombatBehaviorTreeNode::Enter(CombatBehaviorThread*) const
 {
 }
 }   // namespace f4m_1410cbbc0
 
 // @f4 0x1410cbbd0
 namespace f4m_1410cbbd0 {
-// Does nothing (an empty override or callback).
-void FUN_1410cbbd0()
+class CombatBehaviorThread;
+
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual void Exit(CombatBehaviorThread*) const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1410cbbd0
+void CombatBehaviorTreeNode::Exit(CombatBehaviorThread*) const
 {
 }
 }   // namespace f4m_1410cbbd0
@@ -792,41 +810,73 @@ void ReturnToParent(CombatBehaviorTreeCreateContextNodeBase* node, CombatBehavio
 
 // @f4 0x1410cbbf0
 namespace f4m_1410cbbf0 {
-class CombatBehaviorTreeCreateContextNodeBase;
-
-struct CombatBehaviorThread;
-
-// Moves a behavior thread to the current node's parent node.
-void FUN_1410c7be0(CombatBehaviorThread* thread);
-
-// Ends this node: the behavior thread it was given goes back to the parent node.
-void FUN_1410cbbf0(CombatBehaviorTreeCreateContextNodeBase* node, CombatBehaviorThread* thread)
+class CombatBehaviorThread
 {
-    FUN_1410c7be0(thread);
+public:
+    void Ascend();
+};
+
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual void Abort(CombatBehaviorThread* apThread) const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1410cbbf0
+void CombatBehaviorTreeNode::Abort(CombatBehaviorThread* apThread) const
+{
+    apThread->Ascend();
 }
 }   // namespace f4m_1410cbbf0
 
 // @f4 0x1410cbc00
 namespace f4m_1410cbc00 {
-// Does nothing (an empty override or callback).
-void FUN_1410cbc00()
+class BGSSaveFormBuffer;
+class CombatBehaviorThread;
+
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual void SaveGame(CombatBehaviorThread*, BGSSaveFormBuffer*) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1410cbc00
+void CombatBehaviorTreeNode::SaveGame(CombatBehaviorThread*, BGSSaveFormBuffer*) const
 {
 }
 }   // namespace f4m_1410cbc00
 
 // @f4 0x1410cbc10
 namespace f4m_1410cbc10 {
-// Does nothing (an empty override or callback).
-void FUN_1410cbc10()
+class BGSLoadFormBuffer;
+class CombatBehaviorThread;
+
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual void LoadGame(CombatBehaviorThread*, BGSLoadFormBuffer*) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1410cbc10
+void CombatBehaviorTreeNode::LoadGame(CombatBehaviorThread*, BGSLoadFormBuffer*) const
 {
 }
 }   // namespace f4m_1410cbc10
 
 // @f4 0x1410cbc20
 namespace f4m_1410cbc20 {
-class CombatBehaviorTreeCreateContextNodeBase;
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual bool Validate(const CombatBehaviorTreeNode*) const;   // slot 8 in the game
+};
 
-bool FUN_1410cbc20(const CombatBehaviorTreeCreateContextNodeBase*)
+// src: PC_PDB_2019 0x1410cbc20
+bool CombatBehaviorTreeNode::Validate(const CombatBehaviorTreeNode*) const
 {
     return true;
 }
@@ -834,14 +884,22 @@ bool FUN_1410cbc20(const CombatBehaviorTreeCreateContextNodeBase*)
 
 // @f4 0x1410cbc30
 namespace f4m_1410cbc30 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+protected:
+    void SetParent(CombatBehaviorTreeNode* apParent);
+
+public:
+    char pad08[0x8];
+    CombatBehaviorTreeNode* pParent;   // 0x10
 };
 
-void FUN_1410cbc30(UnkObject* self, void* value) {
-    self->unk10 = value;
+// src: PC_PDB_2019 0x1410cbc30
+void CombatBehaviorTreeNode::SetParent(CombatBehaviorTreeNode* apParent)
+{
+    pParent = apParent;
 }
 }   // namespace f4m_1410cbc30
 
@@ -1193,8 +1251,18 @@ bool CombatBehaviorTreeRootNode::FUN_1410cbde0(const CombatBehaviorTreeNode* nod
 
 // @f4 0x1410cbe00
 namespace f4m_1410cbe00 {
-// Does nothing (an empty override or callback).
-void FUN_1410cbe00()
+class BGSSaveFormBuffer;
+class CombatBehaviorThread;
+
+class CombatBehaviorTreeRootNode
+{
+public:
+    virtual ~CombatBehaviorTreeRootNode();
+    virtual void SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1410cbe00
+void CombatBehaviorTreeRootNode::SaveGame(CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer) const
 {
 }
 }   // namespace f4m_1410cbe00

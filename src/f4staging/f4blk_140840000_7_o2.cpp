@@ -163,14 +163,19 @@ float CombatBehaviorContextChargingMovement::CalcFlipDynamicObjectChance()
 
 // @f4 0x140847470
 namespace f4m_140847470 {
-extern float DAT_142c48d60;  // the value when the test passes
+extern float DAT_142c48d60;   // 1.0f
 
-bool FUN_1408479b0(void* object, bool flag);  // the test
-
-// src: reasoned name. DAT_142c48d60 when the object passes 0x1408479b0 (with true), else 0.
-float FUN_140847470(void* object)
+class CombatBehaviorContextChargingMovement
 {
-    if (FUN_1408479b0(object, true)) {
+public:
+    bool CheckShouldFlipThrow(bool abVeryNear);
+    float CalcFlipVeryNearDynamicObjectChance();
+};
+
+// src: PC_PDB_2019 0x140847470
+float CombatBehaviorContextChargingMovement::CalcFlipVeryNearDynamicObjectChance()
+{
+    if (CheckShouldFlipThrow(true)) {
         return DAT_142c48d60;
     }
     return 0.0f;

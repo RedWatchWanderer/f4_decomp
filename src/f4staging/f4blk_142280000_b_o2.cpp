@@ -1184,31 +1184,51 @@ uint32_t FUN_14228bc60(Object_14228bc60* object)
 
 // @f4 0x14228bc70
 namespace f4m_14228bc70 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
 {
-    uint8_t pad0[0x148];
-    unsigned char m148; // +0x148
+public:
+    virtual ~DocView();
+    bool IsAutoSizeX() const;
+
+    char pad08[0x140];
+    unsigned char Flags;   // 0x148
 };
 
-
-int FUN_14228bc70(Object* apArg1)
+// src: PC_PDB_2019 0x14228bc70
+bool DocView::IsAutoSizeX() const
 {
-    return apArg1->m148 & 1;
+    return Flags & 1;
+}
+}
+}
 }
 }   // namespace f4m_14228bc70
 
 // @f4 0x14228bc80
 namespace f4m_14228bc80 {
-struct UnkObject_14228bc80 {
-    uint8_t unk00[0x148];
-    uint8_t flags;                  
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
+{
+public:
+    virtual ~DocView();
+    bool IsAutoSizeY() const;
+
+    char pad08[0x140];
+    unsigned char Flags;   // 0x148
 };
 
-uint32_t FUN_14228bc80(const UnkObject_14228bc80* obj)
+// src: PC_PDB_2019 0x14228bc80
+bool DocView::IsAutoSizeY() const
 {
-    return (obj->flags >> 1) & 1;
+    return (Flags >> 1) & 1;
+}
+}
+}
 }
 }   // namespace f4m_14228bc80
 
@@ -1242,14 +1262,28 @@ bool FUN_14228bc90(Outer_14228bc90* outer)
 
 // @f4 0x14228bcb0
 namespace f4m_14228bcb0 {
-struct UnkObject_14228bcb0 {
-    uint8_t unk00[0x14b];
-    uint8_t unk14b;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
+{
+public:
+    virtual ~DocView();
+protected:
+    bool IsBidirectionalTextRTFlagSet() const;
+
+public:
+    char pad08[0x143];
+    unsigned char RTFlags;   // 0x14B
 };
 
-uint32_t FUN_14228bcb0(UnkObject_14228bcb0* obj)
+// src: PC_PDB_2019 0x14228bcb0
+bool DocView::IsBidirectionalTextRTFlagSet() const
 {
-    return (obj->unk14b >> 6) & 1;
+    return (RTFlags >> 6) & 1;
+}
+}
+}
 }
 }   // namespace f4m_14228bcb0
 
@@ -1308,13 +1342,28 @@ bool ParagraphFormat::IsCenterAlignment() const {
 
 // @f4 0x14228bcf0
 namespace f4m_14228bcf0 {
-class ScaleformDocView;
-
-// Reads the RTFlags byte of the document view; bit 1 requests a complete reformat.
-// src: PC_PDB_2019 0x14228bcf0
-bool FUN_14228bcf0(const ScaleformDocView* apView)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
 {
-    return (*((const unsigned char*)apView + 0x14b) >> 1) & 1;
+public:
+    virtual ~DocView();
+protected:
+    bool IsCompleteReformatReq() const;
+
+public:
+    char pad08[0x143];
+    unsigned char RTFlags;   // 0x14B
+};
+
+// src: PC_PDB_2019 0x14228bcf0
+bool DocView::IsCompleteReformatReq() const
+{
+    return (RTFlags >> 1) & 1;
+}
+}
+}
 }
 }   // namespace f4m_14228bcf0
 
@@ -1402,35 +1451,67 @@ bool FUN_14228bd20(Target_14228bd20* target)
 
 // @f4 0x14228bd60
 namespace f4m_14228bd60 {
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
 {
-    void* unknown000;
-    uint8_t unknown008[0x8];
-    uint32_t unknown010;
-    uint32_t unknown014;
+public:
+    class GlyphEntry;
+    class GlyphInserter
+    {
+    public:
+        bool IsFinished() const;
+
+        LineBuffer::GlyphEntry* pGlyphs;   // 0x0
+        char pad08[0x8];
+        unsigned int GlyphIndex;   // 0x10
+        unsigned int GlyphsCount;   // 0x14
+    };
+
 };
 
-bool FUN_14228bd60(Object* object)
+// src: PC_PDB_2019 0x14228bd60
+bool LineBuffer::GlyphInserter::IsFinished() const
 {
-    if (object->unknown000 && object->unknown010 < object->unknown014)
+    if (pGlyphs && GlyphIndex < GlyphsCount)
         return false;
     return true;
+}
+}
+}
 }
 }   // namespace f4m_14228bd60
 
 // @f4 0x14228bd80
 namespace f4m_14228bd80 {
-struct UnknownData
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
+public:
+    class GlyphEntry;
+    class GlyphIterator
+    {
+    public:
+        bool IsFinished() const;
+
+        LineBuffer::GlyphEntry* pGlyphs;   // 0x0
+        LineBuffer::GlyphEntry* pEndGlyphs;   // 0x8
+    };
+
 };
 
-bool FUN_14228bd80(const UnknownData* object)
+// src: PC_PDB_2019 0x14228bd80
+bool LineBuffer::GlyphIterator::IsFinished() const
 {
-    if (object->unknown000 == 0 || object->unknown000 >= object->unknown008)
+    if (pGlyphs == NULL || pGlyphs >= pEndGlyphs)
         return true;
     return false;
+}
+}
+}
 }
 }   // namespace f4m_14228bd80
 
@@ -1474,18 +1555,25 @@ bool FUN_14228bda0(const LineBufferIterator* object)
 
 // @f4 0x14228bdc0
 namespace f4m_14228bdc0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class RightToLeftIterator
 {
-    uint8_t pad0[0x24];
-    int m24; // +0x24
+public:
+    bool IsFinished() const;
+
+    char pad00[0x24];
+    int Index;   // 0x24
 };
 
-
-bool FUN_14228bdc0(Object* apArg1)
+// src: PC_PDB_2019 0x14228bdc0
+bool RightToLeftIterator::IsFinished() const
 {
-    return (apArg1->m24 < 0);
+    return (Index < 0);
+}
+}
+}
 }
 }   // namespace f4m_14228bdc0
 

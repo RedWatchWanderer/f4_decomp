@@ -842,8 +842,15 @@ void hkbDockingGenerator::activate(const hkbContext& context)
 
 // @f4 0x141ecfac0
 namespace f4m_141ecfac0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_141ecfac0()
+class hkbDockingGenerator
+{
+public:
+    virtual ~hkbDockingGenerator();
+    virtual int getMaxNumChildren(int flags);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x141ecfac0
+int hkbDockingGenerator::getMaxNumChildren(int flags)
 {
     return 1;
 }

@@ -76,59 +76,81 @@ void ListenerOwner::FUN_14089fe70(void* arg)
 
 // @f4 0x14089ff80
 namespace f4m_14089ff80 {
-// src: reasoned name. The fields this function touches.
-struct Record_14089ff80 {
-    char unk0[0x60];
-    void* part;  // 60
-    char unk68[0x123];
-    bool flag;  // 18b
+class CombatBehaviorController;
+
+class CombatController
+{
+public:
+    bool UpdateStance();
+    void PauseCombat();
+
+    char pad00[0x60];
+    CombatBehaviorController* pBehaviorController;   // 0x60
+    char pad68[0x123];
+    bool bPaused;   // 0x18B
 };
 
-void FUN_1410bfa50(void* part);  // tears the part down
-void FUN_14089ed70(Record_14089ff80* record);  // the follow-up
-
-// src: reasoned name. Sets the flag at +0x18b, tears the object at +0x60 down and runs 0x14089ed70.
-void FUN_14089ff80(Record_14089ff80* record)
+class CombatBehaviorController
 {
-    record->flag = true;
-    FUN_1410bfa50(record->part);
-    FUN_14089ed70(record);
+public:
+    void Abort();
+};
+
+// src: PC_PDB_2019 0x14089ff80
+void CombatController::PauseCombat()
+{
+    bPaused = true;
+    pBehaviorController->Abort();
+    UpdateStance();
 }
 }   // namespace f4m_14089ff80
 
 // @f4 0x14089ffb0
 namespace f4m_14089ffb0 {
-// src: reasoned name. The fields this function touches.
-struct Record_14089ffb0 {
-    char unk0[0x18b];
-    bool flag;  // 18b
+class CombatController
+{
+public:
+    void UnPauseCombat();
+protected:
+    void StartBehaviorController();
+
+public:
+    char pad00[0x18b];
+    bool bPaused;   // 0x18B
 };
 
-void FUN_1408a2680(Record_14089ffb0* record);  // the follow-up
-
-// src: reasoned name. Clears the flag at +0x18b, then runs 0x1408a2680.
-void FUN_14089ffb0(Record_14089ffb0* record)
+// src: PC_PDB_2019 0x14089ffb0
+void CombatController::UnPauseCombat()
 {
-    record->flag = false;
-    FUN_1408a2680(record);
+    bPaused = false;
+    StartBehaviorController();
 }
 }   // namespace f4m_14089ffb0
 
 // @f4 0x14089ffd0
 namespace f4m_14089ffd0 {
-// src: reasoned name. The fields this function touches.
-struct Record_14089ffd0 {
-    char unk0[0x60];
-    void* part;  // 60
+class CombatBehaviorController
+{
+public:
+    void Abort();
 };
 
-void FUN_1410bfa50(void* part);  // tears the part down
-void FUN_1408a2680(Record_14089ffd0* record);  // the follow-up
-
-// src: reasoned name. Tears the object at +0x60 down, then runs 0x1408a2680.
-void FUN_14089ffd0(Record_14089ffd0* record)
+class CombatController
 {
-    FUN_1410bfa50(record->part);
-    FUN_1408a2680(record);
+public:
+    void ShutdownCombat();
+protected:
+    void StartBehaviorController();
+
+public:
+    char pad00[0x60];
+    CombatBehaviorController* pBehaviorController;   // 0x60
+};
+
+// src: PC_PDB_2019 0x14089ffd0
+void CombatController::ShutdownCombat()
+{
+    pBehaviorController->Abort();
+    StartBehaviorController();
 }
 }   // namespace f4m_14089ffd0

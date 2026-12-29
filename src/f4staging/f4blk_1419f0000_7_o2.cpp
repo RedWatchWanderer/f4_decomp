@@ -522,35 +522,41 @@ void FUN_1419f75f0(Object* apArg1, void* apArg2, unsigned short apArg3)
 
 // @f4 0x1419f7690
 namespace f4m_1419f7690 {
-// The collector stores its minimum-distance setting at offset 0x78.
-struct hkbClosestLocalFrameCollector
+class hkbClosestLocalFrameCollector
 {
-    char reserved[120];
-    float m_minDistance;
+public:
+    virtual ~hkbClosestLocalFrameCollector();
+    void setMinimumDistance(float minDistance);
+
+    char pad08[0x70];
+    float m_minDistance;   // 0x78
 };
 
 // src: PC_PDB_2019 0x1419f7690
-// hkbClosestLocalFrameCollector::setMinimumDistance(float)
-void FUN_1419f7690(hkbClosestLocalFrameCollector* self, float minDistance)
+void hkbClosestLocalFrameCollector::setMinimumDistance(float minDistance)
 {
-    self->m_minDistance = minDistance;
+    m_minDistance = minDistance;
 }
 }   // namespace f4m_1419f7690
 
 // @f4 0x1419f76a0
 namespace f4m_1419f76a0 {
-struct Object;
+class hkLocalFrameGroup;
 
-struct Object
+class hkbClosestLocalFrameCollector
 {
-    uint8_t pad0[0x88];
-    void* m88; // +0x88
+public:
+    virtual ~hkbClosestLocalFrameCollector();
+    void setGroup(const hkLocalFrameGroup* group);
+
+    char pad08[0x80];
+    const hkLocalFrameGroup* m_group;   // 0x88
 };
 
-
-void FUN_1419f76a0(Object* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x1419f76a0
+void hkbClosestLocalFrameCollector::setGroup(const hkLocalFrameGroup* group)
 {
-    apArg1->m88 = apArg2;
+    m_group = group;
 }
 }   // namespace f4m_1419f76a0
 
@@ -824,12 +830,24 @@ void FUN_1419f7ce0(void)
 
 // @f4 0x1419f7d10
 namespace f4m_1419f7d10 {
-void FUN_141a0f0d0();
+namespace hkbInternal {
+struct lua_State;
+}
 
-void FUN_1419f7d10(void)
+class hkbLuaBase
 {
-    FUN_141a0f0d0();
-    return;
+public:
+    static void openLuaStdLibs(hkbInternal::lua_State* L);
+};
+
+namespace hkbInternal {
+void luaL_openlibs(lua_State* s);
+}
+
+// src: PC_PDB_2019 0x1419f7d10
+void hkbLuaBase::openLuaStdLibs(hkbInternal::lua_State* L)
+{
+    hkbInternal::luaL_openlibs(L);
 }
 }   // namespace f4m_1419f7d10
 

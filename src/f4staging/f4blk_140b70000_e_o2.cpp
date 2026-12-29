@@ -279,10 +279,17 @@ void BSTEventSource::FUN_140b7e270(BSTEventSink* sink) {
 
 // @f4 0x140b7e410
 namespace f4m_140b7e410 {
-class IMultiActivateUser;
+struct PickRefUpdateEvent;
 
-// src: RTTI (slot 1 of IMultiActivateUser's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b7e410(IMultiActivateUser* object)
+class IMultiActivateUser
+{
+public:
+    virtual ~IMultiActivateUser();
+    virtual void UpdatePickRef(const PickRefUpdateEvent&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140b7e410
+void IMultiActivateUser::UpdatePickRef(const PickRefUpdateEvent&)
 {
 }
 }   // namespace f4m_140b7e410

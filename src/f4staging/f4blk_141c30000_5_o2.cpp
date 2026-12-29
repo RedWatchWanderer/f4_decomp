@@ -93,12 +93,20 @@ void* FUN_141c35110(void* self)
 
 // @f4 0x141c35120
 namespace f4m_141c35120 {
-void FUN_141c34e30();
+class NiObject;
 
-void FUN_141c35120(void)
+class NiBSplineBasisData
 {
-    FUN_141c34e30();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiBSplineBasisData {
+// src: PC_PDB_2019 0x141c35120
+NiObject* Create()
+{
+    return NiBSplineBasisData::CreateObject();
+}
 }
 }   // namespace f4m_141c35120
 
@@ -265,23 +273,49 @@ void FUN_141c35240(int64_t argument1,int64_t argument2)
 
 // @f4 0x141c35320
 namespace f4m_141c35320 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141c35320(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiBSplineData : public NiObject
+{
+public:
+    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c35320
+void NiBSplineData::LinkObject(NiStream& stream)
+{
+    NiObject::LinkObject(stream);
 }
 }   // namespace f4m_141c35320
 
 // @f4 0x141c35330
 namespace f4m_141c35330 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141c35330(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class NiBSplineData : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c35330
+bool NiBSplineData::RegisterStreamables(NiStream& stream)
+{
+    return NiObject::RegisterStreamables(stream);
 }
 }   // namespace f4m_141c35330
 
@@ -830,13 +864,20 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
 
 // @f4 0x141c35c50
 namespace f4m_141c35c50 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c35460();
+class NiObject;
 
-void FUN_141c35c50(void)
+class NiBSplineData
 {
-    FUN_141c35460();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiBSplineData {
+// src: PC_PDB_2019 0x141c35c50
+NiObject* Create()
+{
+    return NiBSplineData::CreateObject();
+}
 }
 }   // namespace f4m_141c35c50
 

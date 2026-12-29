@@ -680,23 +680,49 @@ void BSLODTriShape::FUN_141bd8940(Stream_141bd8940* stream) {
 
 // @f4 0x141bd8990
 namespace f4m_141bd8990 {
-void FUN_141bc9d90();
+class NiStream;
 
-void FUN_141bd8990(void)
+class NiTriShape
 {
-    FUN_141bc9d90();
-    return;
+public:
+    virtual ~NiTriShape();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSLODTriShape : public NiTriShape
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd8990
+void BSLODTriShape::LinkObject(NiStream& kStream)
+{
+    NiTriShape::LinkObject(kStream);
 }
 }   // namespace f4m_141bd8990
 
 // @f4 0x141bd89a0
 namespace f4m_141bd89a0 {
-void FUN_141bc9da0();
+class NiStream;
 
-void FUN_141bd89a0(void)
+class NiTriShape
 {
-    FUN_141bc9da0();
-    return;
+public:
+    virtual ~NiTriShape();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSLODTriShape : public NiTriShape
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd89a0
+bool BSLODTriShape::RegisterStreamables(NiStream& kStream)
+{
+    return NiTriShape::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd89a0
 
@@ -883,12 +909,25 @@ void BSLODTriShape::FUN_141bd89b0(Stream_141bd89b0* stream) {
 
 // @f4 0x141bd8a00
 namespace f4m_141bd8a00 {
-void FUN_141bc9dc0();
+class NiObject;
 
-void FUN_141bd8a00(void)
+class NiTriShape
 {
-    FUN_141bc9dc0();
-    return;
+public:
+    virtual ~NiTriShape();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class BSLODTriShape : public NiTriShape
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bd8a00
+bool BSLODTriShape::IsEqual(NiObject* pkObject)
+{
+    return NiTriShape::IsEqual(pkObject);
 }
 }   // namespace f4m_141bd8a00
 
@@ -1016,12 +1055,18 @@ int FUN_141bd8b40(const ValueTable* table, uint32_t flags)
 
 // @f4 0x141bd8bd0
 namespace f4m_141bd8bd0 {
-void FUN_141bd8cc0();
-
-void FUN_141bd8bd0(void)
+class BSLODTriShape
 {
-    FUN_141bd8cc0();
-    return;
+public:
+    virtual ~BSLODTriShape();
+    unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
+    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);   // slot 59 in the game
+};
+
+// src: PC_PDB_2019 0x141bd8bd0
+unsigned int BSLODTriShape::GetRenderableTris(unsigned int auiLODMode)
+{
+    return GetNumPrimitivesAtLodMode(auiLODMode);
 }
 }   // namespace f4m_141bd8bd0
 
@@ -1147,23 +1192,49 @@ const NiRTTI* BSLODTriShape::GetRTTI() const
 
 // @f4 0x141bd8f90
 namespace f4m_141bd8f90 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141bd8f90(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiAdditionalGeometryData : public NiObject
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd8f90
+void NiAdditionalGeometryData::LinkObject(NiStream& kStream)
+{
+    NiObject::LinkObject(kStream);
 }
 }   // namespace f4m_141bd8f90
 
 // @f4 0x141bd8fa0
 namespace f4m_141bd8fa0 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141bd8fa0(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class NiAdditionalGeometryData : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd8fa0
+bool NiAdditionalGeometryData::RegisterStreamables(NiStream& kStream)
+{
+    return NiObject::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd8fa0
 

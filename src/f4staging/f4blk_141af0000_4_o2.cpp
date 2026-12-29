@@ -18,13 +18,21 @@ int FUN_141af41f0(Obj* self) { return self->m_value; }
 
 // @f4 0x141af4200
 namespace f4m_141af4200 {
-struct UnkObject {
-    uint32_t unk00;
-    uint16_t unk04;
+namespace BSAudioMonitor {
+class Request
+{
+public:
+    unsigned int QID() const;
+
+    char pad00[0x4];
+    unsigned short usMonitorID;   // 0x4
 };
 
-unsigned int FUN_141af4200(UnkObject* self) {
-    return self->unk04;
+// src: PC_PDB_2019 0x141af4200
+unsigned int Request::QID() const
+{
+    return usMonitorID;
+}
 }
 }   // namespace f4m_141af4200
 
@@ -83,17 +91,20 @@ void* FUN_141af4220(uint32_t auiID)
 
 // @f4 0x141af4280
 namespace f4m_141af4280 {
-struct UnknownRecord
+class BSAudio
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
+public:
+    virtual ~BSAudio();
+    unsigned int QOutputChannels();
+
+    char pad08[0x8];
+    unsigned int uiOutputChannels;   // 0x10
 };
-int FUN_141af4280(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x141af4280
+unsigned int BSAudio::QOutputChannels()
 {
-    return record->unk10;
+    return uiOutputChannels;
 }
 }   // namespace f4m_141af4280
 
@@ -131,12 +142,20 @@ void* GetTypedTableEntry_141af42b0(void* base, uint8_t type)
 
 // @f4 0x141af42d0
 namespace f4m_141af42d0 {
-struct UnkObject {
-    float unk00;
+namespace BSAudioMonitor {
+class Request
+{
+public:
+    float QSendLevel() const;
+
+    float fSendLevel;   // 0x0
 };
 
-float FUN_141af42d0(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x141af42d0
+float Request::QSendLevel() const
+{
+    return fSendLevel;
+}
 }
 }   // namespace f4m_141af42d0
 

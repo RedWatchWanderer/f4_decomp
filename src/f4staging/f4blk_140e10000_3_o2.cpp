@@ -692,14 +692,31 @@ extern "C" void FUN_140e139b0(Cls_140e139b0* self, bool flag)
 
 // @f4 0x140e13a10
 namespace f4m_140e13a10 {
-bool FUN_140e3c4c0(void* apObject);
+class AIProcess;
 
-bool FUN_140e13a10(char* apThis)
+class Actor
 {
-	void* pObject = *reinterpret_cast<void**>(apThis + 0x300);
-	if (pObject)
-		return FUN_140e3c4c0(pObject);
-	return false;
+public:
+    virtual ~Actor();
+    bool GetIsDualCasting() const;
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
+};
+
+class AIProcess
+{
+public:
+    bool GetIsDualCasting() const;
+};
+
+// src: PC_PDB_2019 0x140e13a10
+bool Actor::GetIsDualCasting() const
+{
+    AIProcess* pObject = pCurrentProcess;
+    if (pObject)
+        return pObject->GetIsDualCasting();
+    return false;
 }
 }   // namespace f4m_140e13a10
 

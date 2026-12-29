@@ -69,16 +69,28 @@ void FUN_141fbfda0(const Float4* source, __m128* destination)
 
 // @f4 0x141fbfdb0
 namespace f4m_141fbfdb0 {
-// Does nothing (an empty override or callback).
-void FUN_141fbfdb0()
+class hkaSignedQuaternion
+{
+public:
+    static void handleEndianSignedQuaternion24(unsigned char* dataInOut);
+};
+
+// src: PC_PDB_2019 0x141fbfdb0
+void hkaSignedQuaternion::handleEndianSignedQuaternion24(unsigned char* dataInOut)
 {
 }
 }   // namespace f4m_141fbfdb0
 
 // @f4 0x141fbfdc0
 namespace f4m_141fbfdc0 {
-// Does nothing (an empty override or callback).
-void FUN_141fbfdc0()
+class hkaSignedQuaternion
+{
+public:
+    static void handleEndianSignedQuaternion16(unsigned char* dataInOut);
+};
+
+// src: PC_PDB_2019 0x141fbfdc0
+void hkaSignedQuaternion::handleEndianSignedQuaternion16(unsigned char* dataInOut)
 {
 }
 }   // namespace f4m_141fbfdc0
@@ -90,8 +102,14 @@ inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void FUN_1
 
 // @f4 0x141fbfe00
 namespace f4m_141fbfe00 {
-// Does nothing (an empty override or callback).
-void FUN_141fbfe00()
+class hkaSignedQuaternion
+{
+public:
+    static void handleEndianSignedQuaternion40(unsigned char* dataInOut);
+};
+
+// src: PC_PDB_2019 0x141fbfe00
+void hkaSignedQuaternion::handleEndianSignedQuaternion40(unsigned char* dataInOut)
 {
 }
 }   // namespace f4m_141fbfe00
@@ -127,9 +145,16 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
 
 // @f4 0x141fbfee0
 namespace f4m_141fbfee0 {
-extern float DAT_142c5fdb0;
+extern float DAT_142c5fdb0;   // 0.25f
 
-float FUN_141fbfee0()
+class hkaSignedQuaternion
+{
+public:
+    static float getApproximateAccuracySignedQuaternion16();
+};
+
+// src: PC_PDB_2019 0x141fbfee0
+float hkaSignedQuaternion::getApproximateAccuracySignedQuaternion16()
 {
     return DAT_142c5fdb0;
 }
@@ -137,9 +162,16 @@ float FUN_141fbfee0()
 
 // @f4 0x141fbfef0
 namespace f4m_141fbfef0 {
-extern float DAT_142d02434;
+extern float DAT_142d02434;   // 0.03125f
 
-float FUN_141fbfef0()
+class hkaSignedQuaternion
+{
+public:
+    static float getApproximateAccuracySignedQuaternion24();
+};
+
+// src: PC_PDB_2019 0x141fbfef0
+float hkaSignedQuaternion::getApproximateAccuracySignedQuaternion24()
 {
     return DAT_142d02434;
 }
@@ -147,9 +179,16 @@ float FUN_141fbfef0()
 
 // @f4 0x141fbff00
 namespace f4m_141fbff00 {
-extern float DAT_142c865c4;
+extern float DAT_142c865c4;   // 0.0078125f
 
-float FUN_141fbff00()
+class hkaSignedQuaternion
+{
+public:
+    static float getApproximateAccuracySignedQuaternion32();
+};
+
+// src: PC_PDB_2019 0x141fbff00
+float hkaSignedQuaternion::getApproximateAccuracySignedQuaternion32()
 {
     return DAT_142c865c4;
 }
@@ -157,9 +196,16 @@ float FUN_141fbff00()
 
 // @f4 0x141fbff10
 namespace f4m_141fbff10 {
-extern float DAT_142d02fd0;
+extern float DAT_142d02fd0;   // 0.0009765625f
 
-float FUN_141fbff10()
+class hkaSignedQuaternion
+{
+public:
+    static float getApproximateAccuracySignedQuaternion40();
+};
+
+// src: PC_PDB_2019 0x141fbff10
+float hkaSignedQuaternion::getApproximateAccuracySignedQuaternion40()
 {
     return DAT_142d02fd0;
 }
@@ -167,9 +213,16 @@ float FUN_141fbff10()
 
 // @f4 0x141fbff20
 namespace f4m_141fbff20 {
-extern float DAT_142eab318;
+extern float DAT_142eab318;   // 0.00012207031f
 
-float FUN_141fbff20()
+class hkaSignedQuaternion
+{
+public:
+    static float getApproximateAccuracySignedQuaternion48();
+};
+
+// src: PC_PDB_2019 0x141fbff20
+float hkaSignedQuaternion::getApproximateAccuracySignedQuaternion48()
 {
     return DAT_142eab318;
 }
@@ -177,9 +230,16 @@ float FUN_141fbff20()
 
 // @f4 0x141fbff30
 namespace f4m_141fbff30 {
-extern float DAT_142eab310;
+extern float DAT_142eab310;   // 2.3841858e-07f
 
-float FUN_141fbff30()
+class hkaSignedQuaternion
+{
+public:
+    static float getApproximateAccuracySignedQuaternion128();
+};
+
+// src: PC_PDB_2019 0x141fbff30
+float hkaSignedQuaternion::getApproximateAccuracySignedQuaternion128()
 {
     return DAT_142eab310;
 }

@@ -10,46 +10,60 @@
 
 // @f4 0x140879000
 namespace f4m_140879000 {
-// src: unknown; tests whether the kind value at +0x14 equals 8.
-struct KindRecord_140879000
+class CombatPath
 {
-    uint8_t header[0x14];
-    int32_t kind;       // +0x14
+public:
+    enum STATE { NONE, BUILDING, FOLLOWING, RETRYING, PAUSED, COMPLETED, FAILED, QUEUED, BUILT, REQUEUING, STATE_COUNT };
+
+    virtual ~CombatPath();
+    bool QBuilt() const;
+
+    char pad08[0xc];
+    CombatPath::STATE eState;   // 0x14
 };
 
-bool FUN_140879000(const KindRecord_140879000* record)
+// src: PC_PDB_2019 0x140879000
+bool CombatPath::QBuilt() const
 {
-    return record->kind == 8;
+    return eState == CombatPath::BUILT;
 }
 }   // namespace f4m_140879000
 
 // @f4 0x140879010
 namespace f4m_140879010 {
-// src: reasoned name. An object with a float field at +0x50.
-struct FieldHolder_f32_50 {
-    char unk00[0x50];
-    float field;  // 50
+class CombatChargingSearchData
+{
+public:
+    virtual ~CombatChargingSearchData();
+    float QChargeDistance() const;
+
+    char pad08[0x48];
+    float fChargeDistance;   // 0x50
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_140879010(const FieldHolder_f32_50* holder)
+// src: PC_PDB_2019 0x140879010
+float CombatChargingSearchData::QChargeDistance() const
 {
-    return holder->field;
+    return fChargeDistance;
 }
 }   // namespace f4m_140879010
 
 // @f4 0x140879020
 namespace f4m_140879020 {
-// src: reasoned name. An object with a uint32_t field at +0x20.
-struct FieldHolder_u32_20 {
-    char unk00[0x20];
-    uint32_t field;  // 20
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    unsigned int QChildCount() const;
+
+    char pad08[0x18];
+    unsigned int uiChildCount;   // 0x20
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint32_t FUN_140879020(const FieldHolder_u32_20* holder)
+// src: PC_PDB_2019 0x140879020
+unsigned int CombatBehaviorTreeNode::QChildCount() const
 {
-    return holder->field;
+    return uiChildCount;
 }
 }   // namespace f4m_140879020
 
@@ -70,74 +84,101 @@ void* FUN_140879030(MemberOwner34* owner)
 
 // @f4 0x140879040
 namespace f4m_140879040 {
-struct StaticObject;
+class BSFixedString;
+class IMovementQueryStaticAvoider;
 
-extern StaticObject DAT_146594990;  // a static object
+extern const BSFixedString DAT_146594990;   // IMovementQueryStaticAvoider::TypeString
 
-// src: reasoned name (one instance of a singleton getter). Returns the static object.
-StaticObject* FUN_140879040()
+class IMovementQueryStaticAvoider
 {
-    return &DAT_146594990;
+public:
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x140879040
+const BSFixedString& IMovementQueryStaticAvoider::QClassType()
+{
+    return DAT_146594990;
 }
 }   // namespace f4m_140879040
 
 // @f4 0x140879050
 namespace f4m_140879050 {
-// src: reasoned name. An object with a void* field at +0x58.
-struct FieldHolder_ptr_58 {
-    char unk00[0x58];
-    void* field;  // 58
+class CombatBlackboard;
+
+class CombatController
+{
+public:
+    CombatBlackboard* QCombatBlackboard() const;
+
+    char pad00[0x58];
+    CombatBlackboard* pCombatBlackboard;   // 0x58
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_140879050(const FieldHolder_ptr_58* holder)
+// src: PC_PDB_2019 0x140879050
+CombatBlackboard* CombatController::QCombatBlackboard() const
 {
-    return holder->field;
+    return pCombatBlackboard;
 }
 }   // namespace f4m_140879050
 
 // @f4 0x140879060
 namespace f4m_140879060 {
-// src: reasoned name. An object with a void* field at +0x68.
-struct FieldHolder_ptr_68 {
-    char unk00[0x68];
-    void* field;  // 68
+class CombatController;
+
+class CombatBehaviorController
+{
+public:
+    CombatController* QCombatController() const;
+
+    char pad00[0x68];
+    CombatController* pCombatController;   // 0x68
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_140879060(const FieldHolder_ptr_68* holder)
+// src: PC_PDB_2019 0x140879060
+CombatController* CombatBehaviorController::QCombatController() const
 {
-    return holder->field;
+    return pCombatController;
 }
 }   // namespace f4m_140879060
 
 // @f4 0x140879070
 namespace f4m_140879070 {
-// src: reasoned name. An object with a void* field at +0x50.
-struct FieldHolder_ptr_50 {
-    char unk00[0x50];
-    void* field;  // 50
+class CombatInventory;
+
+class CombatController
+{
+public:
+    CombatInventory* QCombatInventory() const;
+
+    char pad00[0x50];
+    CombatInventory* pCombatInventory;   // 0x50
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_140879070(const FieldHolder_ptr_50* holder)
+// src: PC_PDB_2019 0x140879070
+CombatInventory* CombatController::QCombatInventory() const
 {
-    return holder->field;
+    return pCombatInventory;
 }
 }   // namespace f4m_140879070
 
 // @f4 0x140879080
 namespace f4m_140879080 {
-// src: reasoned name. The fields this function touches.
-struct Record_140879080 {
-    char unk0[0x138];
-    void* pointer;  // 138
+class CombatBehaviorTreeNode;
+
+class CombatBehaviorThread
+{
+public:
+    bool QCompleted() const;
+
+    char pad00[0x138];
+    const CombatBehaviorTreeNode* pCurrentNode;   // 0x138
 };
 
-// src: reasoned name. Whether the pointer at +0x138 is null.
-bool FUN_140879080(const Record_140879080* record)
+// src: PC_PDB_2019 0x140879080
+bool CombatBehaviorThread::QCompleted() const
 {
-    return record->pointer == 0;
+    return pCurrentNode == NULL;
 }
 }   // namespace f4m_140879080
 
@@ -152,24 +193,20 @@ bool FUN_140879090(uint64_t arg1)
 
 // @f4 0x1408790a0
 namespace f4m_1408790a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint32_t unk58;
-    uint8_t unk5C;
+class CombatChargingSearchData
+{
+public:
+    virtual ~CombatChargingSearchData();
+    bool QConsiderDirectPath() const;
+
+    char pad08[0x54];
+    bool bConsiderDirectPath;   // 0x5C
 };
 
-unsigned int FUN_1408790a0(UnkObject* self) {
-    return self->unk5C;
+// src: PC_PDB_2019 0x1408790a0
+bool CombatChargingSearchData::QConsiderDirectPath() const
+{
+    return bConsiderDirectPath;
 }
 }   // namespace f4m_1408790a0
 

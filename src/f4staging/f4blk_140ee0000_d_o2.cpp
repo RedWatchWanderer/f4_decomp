@@ -215,10 +215,16 @@ extern "C" void FUN_140eed370(void* self, uint8_t flag)
 
 // @f4 0x140eed3c0
 namespace f4m_140eed3c0 {
-class PlayerCharacter;
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+protected:
+    virtual void PotentiallyFixRagdollState();   // slot 211 in the game
+};
 
-// src: RTTI (slot 211 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140eed3c0(PlayerCharacter* object)
+// src: PC_PDB_2019 0x140eed3c0
+void PlayerCharacter::PotentiallyFixRagdollState()
 {
 }
 }   // namespace f4m_140eed3c0
@@ -838,25 +844,26 @@ Handle_140eed9c0 Object_140eed9c0::FUN_140eed9c0()
 
 // @f4 0x140eed9d0
 namespace f4m_140eed9d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
-    uint8_t unk61;
+class PlayerRegionState
+{
+public:
+    struct Data
+    {
+        char pad00[0x49];
+        bool bLastTestInBorderRegion;   // 0x49
+    };
+
+    virtual ~PlayerRegionState();
+    bool QLastTestInBorderRegion() const;
+
+    char pad08[0x10];
+    PlayerRegionState::Data MyData;   // 0x18
 };
 
-unsigned int FUN_140eed9d0(UnkObject* self) {
-    return self->unk61;
+// src: PC_PDB_2019 0x140eed9d0
+bool PlayerRegionState::QLastTestInBorderRegion() const
+{
+    return MyData.bLastTestInBorderRegion;
 }
 }   // namespace f4m_140eed9d0
 
@@ -911,15 +918,20 @@ int32_t FUN_140eeda10(const int32_t* value)
 
 // @f4 0x140eeda20
 namespace f4m_140eeda20 {
-struct Self140eeda20 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8;
-    float value;
+class ProcessLists
+{
+public:
+    virtual ~ProcessLists();
+    float QPlayerActionsCommentTimer() const;
+
+    char pad08[0x1f8];
+    float fPlayerActionCommentTimer;   // 0x200
 };
 
-// src: reasoned - field accessor at offset 0x200
-float FUN_140eeda20(Self140eeda20* self)
+// src: PC_PDB_2019 0x140eeda20
+float ProcessLists::QPlayerActionsCommentTimer() const
 {
-    return self->value;
+    return fPlayerActionCommentTimer;
 }
 }   // namespace f4m_140eeda20
 
@@ -959,24 +971,20 @@ void* FUN_140eeda50(void* self)
 
 // @f4 0x140eeda60
 namespace f4m_140eeda60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t unk50;
-    uint16_t unk54;
-    uint8_t unk56;
+class MenuTopicManager
+{
+public:
+    virtual ~MenuTopicManager();
+    bool QReady3rdPersonCamera();
+
+    char pad08[0x4e];
+    bool b3rdPersonCameraReady;   // 0x56
 };
 
-unsigned int FUN_140eeda60(UnkObject* self) {
-    return self->unk56;
+// src: PC_PDB_2019 0x140eeda60
+bool MenuTopicManager::QReady3rdPersonCamera()
+{
+    return b3rdPersonCameraReady;
 }
 }   // namespace f4m_140eeda60
 
@@ -1212,41 +1220,65 @@ const void* BGSProcedureRangeExecState::FUN_140eedb80() const
 
 // @f4 0x140eedb90
 namespace f4m_140eedb90 {
-struct Self140eedb90 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
-    float value;
+class HitData
+{
+public:
+    float QSneakAttackBonus() const;
+
+    char pad00[0xb0];
+    float fSneakAttackBonus;   // 0xB0
 };
 
-// src: reasoned - field accessor at offset 0xb0
-float FUN_140eedb90(Self140eedb90* self)
+// src: PC_PDB_2019 0x140eedb90
+float HitData::QSneakAttackBonus() const
 {
-    return self->value;
+    return fSneakAttackBonus;
 }
 }   // namespace f4m_140eedb90
 
 // @f4 0x140eedba0
 namespace f4m_140eedba0 {
-struct Flags
+class PlayerCharacter
 {
-	char pad00[0xe00];
-	unsigned char ucLow : 3;
-	unsigned char ucField : 1;
+public:
+    virtual ~PlayerCharacter();
+    bool QSprinting() const;
+
+    char pad08[0xdf8];
+    bool bStaminaTutorialShown : 1;   // 0xE00
+    bool bGoToJailQueued : 1;
+    bool bDoorAutosaveQueued : 1;
+    bool bSprintToggled : 1;
+    bool bUseHighSpeedLoading : 1;
+    bool bSceneActionActive : 1;
+    bool bSayingHello : 1;
+    bool bDisabledRadio : 1;
 };
 
-bool FUN_140eedba0(const Flags* apThis)
+// src: PC_PDB_2019 0x140eedba0
+bool PlayerCharacter::QSprinting() const
 {
-	return apThis->ucField;
+    return bSprintToggled;
 }
 }   // namespace f4m_140eedba0
 
 // @f4 0x140eedbb0
 namespace f4m_140eedbb0 {
-struct Obj {
-    char m_pad[0x388];
-    int m_value;
+class bhkCharacterController
+{
+public:
+    virtual ~bhkCharacterController();
+    int QSupportCount() const;
+
+    char pad08[0x380];
+    int iSupportCount;   // 0x388
 };
 
-int FUN_140eedbb0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140eedbb0
+int bhkCharacterController::QSupportCount() const
+{
+    return iSupportCount;
+}
 }   // namespace f4m_140eedbb0
 
 // @f4 0x140eedbc0
@@ -1495,10 +1527,20 @@ void* FUN_140eedcd0(UnkObject* self) {
 
 // @f4 0x140eedce0
 namespace f4m_140eedce0 {
-// FUN_140eedce0: word field getter at far offset 0xec.
-// src: reasoned â€” movzx word of an unknown owner's field; Q4 byte arithmetic.
-unsigned short FUN_140eedce0(void* self) {
-    return *(unsigned short*)((char*)self + 0xec);
+class TESObjectCELL
+{
+public:
+    virtual ~TESObjectCELL();
+    unsigned short QVisCalcDate() const;
+
+    char pad08[0xe4];
+    unsigned short usVisCalcDate;   // 0xEC
+};
+
+// src: PC_PDB_2019 0x140eedce0
+unsigned short TESObjectCELL::QVisCalcDate() const
+{
+    return usVisCalcDate;
 }
 }   // namespace f4m_140eedce0
 

@@ -168,24 +168,31 @@ void FUN_1406fe260(BoolSource* source, ByteBufferWriter* buffer)
 
 // @f4 0x1406fe2b0
 namespace f4m_1406fe2b0 {
-struct Object;
+class CustomActorPackageData;
 
-struct Member8_Object
+class BGSLoadGameBuffer
 {
-	char data[0x8];
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-struct Object
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-	char pad00[0x8];
-	Member8_Object k8;
 };
 
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_1406fe2b0(Object* apThis, unsigned __int64 auiArg1)
+class BGSProcedureSayExecState
 {
-	FUN_140d06e20(auiArg1, &apThis->k8, 1, 1);
+public:
+    virtual ~BGSProcedureSayExecState();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData*);   // slot 7 in the game
+
+    bool bBeganSpeaking;   // 0x8
+};
+
+// src: PC_PDB_2019 0x1406fe2b0
+void BGSProcedureSayExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData*)
+{
+    apLoadGameBuffer->LoadDataEndian(&bBeganSpeaking, 1, 1);
 }
 }   // namespace f4m_1406fe2b0
 
@@ -940,9 +947,15 @@ void FUN_1406feb10(void*, IProcedure* product)
 
 // @f4 0x1406feb30
 namespace f4m_1406feb30 {
-class BGSProcedureSay;
+class BGSProcedureSay
+{
+public:
+    virtual ~BGSProcedureSay();
+    virtual bool GetMentalOnly() const;   // slot 32 in the game
+};
 
-bool FUN_1406feb30(const BGSProcedureSay*)
+// src: PC_PDB_2019 0x1406feb30
+bool BGSProcedureSay::GetMentalOnly() const
 {
     return true;
 }
@@ -1273,9 +1286,15 @@ uint32_t BGSProcedureSit::FUN_1406fed00()
 
 // @f4 0x1406fed10
 namespace f4m_1406fed10 {
-class BGSProcedureSit;
+class BGSProcedureSit
+{
+public:
+    virtual ~BGSProcedureSit();
+    virtual bool GetCanSucceed() const;   // slot 21 in the game
+};
 
-bool FUN_1406fed10(const BGSProcedureSit*)
+// src: PC_PDB_2019 0x1406fed10
+bool BGSProcedureSit::GetCanSucceed() const
 {
     return true;
 }

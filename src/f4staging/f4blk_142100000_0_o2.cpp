@@ -490,16 +490,23 @@ void* Owner::FUN_142100500()
 
 // @f4 0x142100520
 namespace f4m_142100520 {
-struct Object_142100520
+namespace Scaleform {
+namespace GFx {
+class MouseState
 {
-    uint8_t unk00[0x44];
-    uint32_t value; // 0x44
+public:
+    unsigned int GetCursorType() const;
+
+    char pad00[0x44];
+    unsigned int CursorType;   // 0x44
 };
 
-// Returns the 32-bit field at offset 0x44.
-uint32_t FUN_142100520(const Object_142100520* object)
+// src: PC_PDB_2019 0x142100520
+unsigned int MouseState::GetCursorType() const
 {
-    return object->value;
+    return CursorType;
+}
+}
 }
 }   // namespace f4m_142100520
 
@@ -515,16 +522,24 @@ void* FUN_142100530(void* self, void* a2)
 
 // @f4 0x142100540
 namespace f4m_142100540 {
-struct Object_142100540
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase
 {
-    uint8_t unk00[0x2C];
-    uint32_t value; // 0x2C
+public:
+    virtual ~DisplayObjectBase();
+    int GetDepth() const;
+
+    char pad08[0x24];
+    int Depth;   // 0x2C
 };
 
-// Returns the 32-bit field at offset 0x2C.
-uint32_t FUN_142100540(const Object_142100540* object)
+// src: PC_PDB_2019 0x142100540
+int DisplayObjectBase::GetDepth() const
 {
-    return object->value;
+    return Depth;
+}
+}
 }
 }   // namespace f4m_142100540
 
@@ -791,16 +806,24 @@ void* FUN_142100790(void* self, void* a2)
 
 // @f4 0x1421007a0
 namespace f4m_1421007a0 {
-struct Object_1421007a0
+namespace Scaleform {
+namespace Render {
+class Font
 {
-    uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
+public:
+    virtual ~Font();
+    unsigned int GetFontFlags() const;
+
+    char pad08[0x14];
+    unsigned int Flags;   // 0x1C
 };
 
-// Returns the 32-bit field at offset 0x1C.
-uint32_t FUN_1421007a0(const Object_1421007a0* object)
+// src: PC_PDB_2019 0x1421007a0
+unsigned int Font::GetFontFlags() const
 {
-    return object->value;
+    return Flags;
+}
+}
 }
 }   // namespace f4m_1421007a0
 

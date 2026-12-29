@@ -596,15 +596,24 @@ HashEntry_142894a40* FUN_142894a40(HashTable_142894a40* table, HashEntry_142894a
 
 // @f4 0x142894a90
 namespace f4m_142894a90 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_142894a90 {
-    int value;
+namespace BSGraphics {
+class ComputeShader
+{
+public:
+    unsigned int uiID;   // 0x0
 };
 
-// Reads the value through the second argument.
-int FUN_142894a90(void*, Owner_142894a90* p)
+class Renderer
 {
-    return p->value;
+public:
+    unsigned int GetShaderID(const ComputeShader* apShader);
+};
+
+// src: PC_PDB_2019 0x142894a90
+unsigned int Renderer::GetShaderID(const ComputeShader* apShader)
+{
+    return apShader->uiID;
+}
 }
 }   // namespace f4m_142894a90
 
@@ -626,12 +635,19 @@ int FUN_142894ab0(void* self, int* value)
 
 // @f4 0x142894ac0
 namespace f4m_142894ac0 {
-void FUN_1400431d0(void* buffer, uint32_t size, const char* format, uint32_t value);
-
-// Writes "BSShader - Unspecified: <value>" into the buffer.
-void FUN_142894ac0(void* unused, uint32_t value, void* buffer, uint32_t size)
+class BSShader
 {
-    FUN_1400431d0(buffer, size, "BSShader - Unspecified: %u", value);
+public:
+    virtual ~BSShader();
+    virtual void GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize);   // slot 9 in the game
+};
+
+int BSsprintf(char*, unsigned __int64, const char*, ...);
+
+// src: PC_PDB_2019 0x142894ac0
+void BSShader::GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize)
+{
+    BSsprintf(apBuffer, auiBufferSize, "BSShader - Unspecified: %u", auiTechniqueID);
 }
 }   // namespace f4m_142894ac0
 

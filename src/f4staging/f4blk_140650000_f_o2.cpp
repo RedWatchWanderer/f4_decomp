@@ -5,12 +5,26 @@
 
 // @f4 0x14065f010
 namespace f4m_14065f010 {
-void FUN_14065f030(void* a, void* b, void* c, float d, float e);
+class TESAmmo;
+class TESForm;
 
-// Reasoned: FUN_14065f030 without the third argument.
-void FUN_14065f010(void* a, void* b, float d, float e)
+class TESObjectWEAP
 {
-    FUN_14065f030(a, b, NULL, d, e);
+public:
+    struct InstanceData;
+};
+
+class CombatFormulas
+{
+public:
+    static float CalcWeaponDamage(const TESForm*, const TESObjectWEAP::InstanceData*, const TESAmmo*, float, float);
+    static float CalcWeaponDamage(const TESForm* apActorForm, const TESObjectWEAP::InstanceData* apWeapon, float afCondition, float afDamageMultiplier);
+};
+
+// src: PC_PDB_2019 0x14065f010
+float CombatFormulas::CalcWeaponDamage(const TESForm* apActorForm, const TESObjectWEAP::InstanceData* apWeapon, float afCondition, float afDamageMultiplier)
+{
+    return CombatFormulas::CalcWeaponDamage(apActorForm, apWeapon, NULL, afCondition, afDamageMultiplier);
 }
 }   // namespace f4m_14065f010
 
@@ -572,11 +586,18 @@ float FUN_14065ff70(float scale, float factor, float bonus, bool firstFlag, bool
 
 // @f4 0x14065fff0
 namespace f4m_14065fff0 {
-extern "C" float DAT_1437286b8;
+extern float DAT_1437286b8;   // the value of the setting fCombatDistance
 
-float FUN_14065fff0(float scalar)
+class CombatFormulas
+{
+public:
+    static float CalcWeaponReach(float afReachMultiplier);
+};
+
+// src: PC_PDB_2019 0x14065fff0
+float CombatFormulas::CalcWeaponReach(float afReachMultiplier)
 {
     float factor = DAT_1437286b8;
-    return scalar * factor;
+    return afReachMultiplier * factor;
 }
 }   // namespace f4m_14065fff0

@@ -6,9 +6,21 @@
 
 // @f4 0x1400e25a0
 namespace f4m_1400e25a0 {
-extern "C" void FUN_1400e20c0(void* self);
+class QueuedReference
+{
+public:
+    virtual ~QueuedReference();
+protected:
+    void DoAttach3D();
+private:
+    virtual void DoAttach();   // slot 23 in the game
+};
+
 // src: PC_PDB_2019 0x1400e25a0
-void FUN_1400e25a0(void* self) { FUN_1400e20c0(self); }
+void QueuedReference::DoAttach()
+{
+    DoAttach3D();
+}
 }   // namespace f4m_1400e25a0
 
 // @f4 0x1400e25b0

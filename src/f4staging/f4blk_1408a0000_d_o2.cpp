@@ -58,19 +58,33 @@ bool CombatFilter::FUN_1408ad0f0(Actor* actor) {
 
 // @f4 0x1408ad580
 namespace f4m_1408ad580 {
-struct ValueRecord
+class CombatPath
 {
-    uint8_t unk00[0x40];
-    uint32_t value;  // 0x40
+public:
+    enum STATE : int;
+
+    virtual ~CombatPath();
+protected:
+    void SetState(CombatPath::STATE aeState);
+
+public:
+    char pad08[0x38];
 };
 
-void FUN_1411dc520(ValueRecord* record, void* source);
-
-// Fills the record from source, then stores value at 0x40.
-void FUN_1408ad580(ValueRecord* record, void* source, uint32_t value)
+class CombatCoveredPath : public CombatPath
 {
-    FUN_1411dc520(record, source);
-    record->value = value;
+protected:
+    void SetStates(CombatPath::STATE aeState, CombatPath::STATE aeInternalState);
+
+public:
+    CombatPath::STATE eInternalState;   // 0x40
+};
+
+// src: PC_PDB_2019 0x1408ad580
+void CombatCoveredPath::SetStates(CombatPath::STATE aeState, CombatPath::STATE aeInternalState)
+{
+    SetState(aeState);
+    eInternalState = aeInternalState;
 }
 }   // namespace f4m_1408ad580
 
@@ -330,23 +344,49 @@ bool PackageOwner::FUN_1408ada60(PackageData* data) {
 
 // @f4 0x1408adaf0
 namespace f4m_1408adaf0 {
-void FUN_1411edad0();
+class CombatNavmeshSearch;
 
-void FUN_1408adaf0(void)
+class CombatPathingRequest
 {
-    FUN_1411edad0();
-    return;
+public:
+    virtual ~CombatPathingRequest();
+    virtual void FinishedSearch(CombatNavmeshSearch* apSearch);   // slot 12 in the game
+};
+
+class CombatPathingRequestCovered : public CombatPathingRequest
+{
+public:
+    virtual void FinishedSearch(CombatNavmeshSearch* apSearch);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1408adaf0
+void CombatPathingRequestCovered::FinishedSearch(CombatNavmeshSearch* apSearch)
+{
+    CombatPathingRequest::FinishedSearch(apSearch);
 }
 }   // namespace f4m_1408adaf0
 
 // @f4 0x1408adb00
 namespace f4m_1408adb00 {
-void FUN_1411edae0();
+class CombatPathBuilder;
 
-void FUN_1408adb00(void)
+class CombatPathingRequest
 {
-    FUN_1411edae0();
-    return;
+public:
+    virtual ~CombatPathingRequest();
+    virtual void FinishedBuilding(CombatPathBuilder* apPathBuilder);   // slot 13 in the game
+};
+
+class CombatPathingRequestCovered : public CombatPathingRequest
+{
+public:
+    virtual void FinishedBuilding(CombatPathBuilder* apPathBuilder);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1408adb00
+void CombatPathingRequestCovered::FinishedBuilding(CombatPathBuilder* apPathBuilder)
+{
+    CombatPathingRequest::FinishedBuilding(apPathBuilder);
 }
 }   // namespace f4m_1408adb00
 

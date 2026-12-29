@@ -919,10 +919,27 @@ int GameScript::Internal::LOSDetectionEventData::FUN_141335b80()
 
 // @f4 0x141335b90
 namespace f4m_141335b90 {
-// src: reasoned - constant getter
-int FUN_141335b90()
+namespace GameScript {
+namespace Internal {
+class LOSEventData
 {
-    return 1;
+public:
+    enum DataType { DATA_TYPE_DETECTION, DATA_TYPE_DIRECT, DATA_TYPE_COUNT };
+};
+
+class LOSDirectEventData
+{
+public:
+    virtual ~LOSDirectEventData();
+    virtual LOSEventData::DataType LOSType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x141335b90
+LOSEventData::DataType LOSDirectEventData::LOSType() const
+{
+    return LOSEventData::DATA_TYPE_DIRECT;
+}
+}
 }
 }   // namespace f4m_141335b90
 

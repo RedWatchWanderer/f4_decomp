@@ -23,9 +23,18 @@ void TelekinesisEffect::Finish(void)
 
 // @f4 0x140c8a240
 namespace f4m_140c8a240 {
-extern float DAT_146543df0;
+class bhkCharacterController;
 
-float FUN_140c8a240()
+extern float DAT_146543df0;   // bhkCharacterController::fMinHurtfulMass
+
+class bhkCharacterController
+{
+public:
+    static float GetMinHurtfulMass();
+};
+
+// src: PC_PDB_2019 0x140c8a240
+float bhkCharacterController::GetMinHurtfulMass()
 {
     return DAT_146543df0;
 }

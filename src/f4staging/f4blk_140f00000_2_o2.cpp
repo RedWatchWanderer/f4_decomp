@@ -465,13 +465,21 @@ bool FUN_140f02ba0(PointerArray_140f02ba0* array, uint32_t count)
 
 // @f4 0x140f02c80
 namespace f4m_140f02c80 {
-extern const int8_t DAT_143797758[]; // a per-kind table (52 entries)
+enum PACKAGE_PROCEDURE_TYPE : int;
 
-// Reasoned: the table entry for a kind, or -1 out of range.
-int32_t FUN_140f02c80(int32_t kind)
+extern const int8_t DAT_143797758[];   // ProcedureCount
+
+class Procedure
 {
-    if ((uint32_t)kind <= 0x33)
-        return DAT_143797758[kind];
+public:
+    static int GetProcedureCount(PACKAGE_PROCEDURE_TYPE aetype);
+};
+
+// src: PC_PDB_2019 0x140f02c80
+int Procedure::GetProcedureCount(PACKAGE_PROCEDURE_TYPE aetype)
+{
+    if ((uint32_t)aetype <= 0x33)
+        return DAT_143797758[aetype];
     return -1;
 }
 }   // namespace f4m_140f02c80

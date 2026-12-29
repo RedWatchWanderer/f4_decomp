@@ -634,11 +634,14 @@ void FUN_141b25e20()
 
 // @f4 0x141b25e40
 namespace f4m_141b25e40 {
-extern uint32_t DAT_145b5bdb8;
+extern unsigned int DAT_145b5bdb8;   // uiCurrentContinuous
 
-void FUN_141b25e40()
+namespace Rumble {
+// src: PC_PDB_2019 0x141b25e40
+void InitSDM()
 {
     DAT_145b5bdb8 = 0;
+}
 }
 }   // namespace f4m_141b25e40
 

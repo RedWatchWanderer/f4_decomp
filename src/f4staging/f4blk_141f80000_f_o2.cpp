@@ -630,9 +630,15 @@ unsigned char* FUN_141f8f720(const void* context, unsigned char* value)
 
 // @f4 0x141f8f730
 namespace f4m_141f8f730 {
-class hclTransitionConstraintSet;
+class hclTransitionConstraintSet
+{
+public:
+    virtual ~hclTransitionConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f8f730(const hclTransitionConstraintSet*)
+// src: PC_PDB_2019 0x141f8f730
+unsigned int hclTransitionConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }

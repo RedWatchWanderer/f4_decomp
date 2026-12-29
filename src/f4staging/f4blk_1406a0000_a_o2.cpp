@@ -297,11 +297,19 @@ void Object_1406aa1d0::FUN_1406aa1d0()
 
 // @f4 0x1406aa1f0
 namespace f4m_1406aa1f0 {
-class BGSPackageDataLocationWrapper;
+class PackageLocation;
 
-int FUN_1406aa1f0(const BGSPackageDataLocationWrapper*)
+class BGSPackageDataLocationWrapper
 {
-    return 0;
+public:
+    virtual ~BGSPackageDataLocationWrapper();
+    virtual const PackageLocation* GetAsPackageLocation() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1406aa1f0
+const PackageLocation* BGSPackageDataLocationWrapper::GetAsPackageLocation() const
+{
+    return NULL;
 }
 }   // namespace f4m_1406aa1f0
 
@@ -336,12 +344,20 @@ bool FUN_1406aa200_Owner::FUN_1406aa200(void* unused, void* value)
 
 // @f4 0x1406aa220
 namespace f4m_1406aa220 {
-extern void* DAT_145a02fd8;
+class BSFixedString;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fd8.
-void* FUN_1406aa220()
+extern const BSFixedString DAT_145a02fd8;   // kPackageDataLocationWrapperTypeName
+
+class BGSPackageDataLocationWrapper
 {
-    return &DAT_145a02fd8;
+public:
+    static const BSFixedString& QTypeS();
+};
+
+// src: PC_PDB_2019 0x1406aa220
+const BSFixedString& BGSPackageDataLocationWrapper::QTypeS()
+{
+    return DAT_145a02fd8;
 }
 }   // namespace f4m_1406aa220
 

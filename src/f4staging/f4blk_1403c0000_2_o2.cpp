@@ -963,24 +963,43 @@ Settings1403c2c40* FUN_1403c2c40(Object1403c2c40* object)
 
 // @f4 0x1403c2c70
 namespace f4m_1403c2c70 {
-struct Obj {
-    char m_pad_0x0[0xd8];
-    void* m_value;
+class BGSLightingTemplate;
+
+class TESObjectCELL
+{
+public:
+    virtual ~TESObjectCELL();
+    void SetLightingTemplate(BGSLightingTemplate* apTemplate);
+
+    char pad08[0xd0];
+    BGSLightingTemplate* pLightingTemplate;   // 0xD8
 };
 
-void FUN_1403c2c70(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1403c2c70
+void TESObjectCELL::SetLightingTemplate(BGSLightingTemplate* apTemplate)
+{
+    pLightingTemplate = apTemplate;
+}
 }   // namespace f4m_1403c2c70
 
 // @f4 0x1403c2c80
 namespace f4m_1403c2c80 {
-struct Object {
-    uint8_t pad0[0xd8];
-    void* field;
+class BGSLightingTemplate;
+
+class TESObjectCELL
+{
+public:
+    virtual ~TESObjectCELL();
+    BGSLightingTemplate* GetLightingTemplate() const;
+
+    char pad08[0xd0];
+    BGSLightingTemplate* pLightingTemplate;   // 0xD8
 };
 
-void* FUN_1403c2c80(Object* obj)
+// src: PC_PDB_2019 0x1403c2c80
+BGSLightingTemplate* TESObjectCELL::GetLightingTemplate() const
 {
-    return obj->field;
+    return pLightingTemplate;
 }
 }   // namespace f4m_1403c2c80
 

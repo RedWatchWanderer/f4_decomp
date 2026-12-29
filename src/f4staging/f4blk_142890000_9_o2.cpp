@@ -268,58 +268,99 @@ void* FUN_142899540(void* apArg1, int apArg2)
 
 // @f4 0x1428995b0
 namespace f4m_1428995b0 {
-struct Obj {
-    char m_pad_0x0[0xb4];
-    unsigned char m_value;
+class ImageSpaceEffectBlur
+{
+public:
+    virtual ~ImageSpaceEffectBlur();
+    virtual void SetBrightPass(bool abBrightPass);   // slot 13 in the game
+
+    char pad08[0xac];
+    bool bBrightPass;   // 0xB4
 };
 
-void FUN_1428995b0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1428995b0
+void ImageSpaceEffectBlur::SetBrightPass(bool abBrightPass)
+{
+    bBrightPass = abBrightPass;
+}
 }   // namespace f4m_1428995b0
 
 // @f4 0x1428995c0
 namespace f4m_1428995c0 {
-struct Obj {
-    char m_pad_0x0[0xb6];
-    unsigned char m_value;
+class ImageSpaceEffectBlur
+{
+public:
+    virtual ~ImageSpaceEffectBlur();
+    virtual void SetComputeShader(bool abComputeShader);   // slot 15 in the game
+
+    char pad08[0xae];
+    bool bComputeShader;   // 0xB6
 };
 
-void FUN_1428995c0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1428995c0
+void ImageSpaceEffectBlur::SetComputeShader(bool abComputeShader)
+{
+    bComputeShader = abComputeShader;
+}
 }   // namespace f4m_1428995c0
 
 // @f4 0x1428995d0
 namespace f4m_1428995d0 {
-struct Object_1428995d0 {
-    char pad00[0x80];
-    uint32_t width;   // 80
-    uint32_t height;  // 84
+class ImageSpaceShaderParam
+{
+public:
+    virtual ~ImageSpaceShaderParam();
+    void SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY);
+
+    char pad08[0x78];
+    unsigned int uiDispatchX;   // 0x80
+    unsigned int uiDispatchY;   // 0x84
 };
 
-// Stores the two values at +0x80 and +0x84.
-void FUN_1428995d0(Object_1428995d0* object, uint32_t width, uint32_t height)
+// src: PC_PDB_2019 0x1428995d0
+void ImageSpaceShaderParam::SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY)
 {
-    object->width = width;
-    object->height = height;
+    uiDispatchX = auiDispatchX;
+    uiDispatchY = auiDispatchY;
 }
 }   // namespace f4m_1428995d0
 
 // @f4 0x1428995e0
 namespace f4m_1428995e0 {
-struct Obj {
-    char m_pad_0x0[0xb5];
-    unsigned char m_value;
+class ImageSpaceEffectBlur
+{
+public:
+    virtual ~ImageSpaceEffectBlur();
+    virtual void SetHDRPass(bool abHDRPass);   // slot 14 in the game
+
+    char pad08[0xad];
+    bool bHDRPass;   // 0xB5
 };
 
-void FUN_1428995e0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1428995e0
+void ImageSpaceEffectBlur::SetHDRPass(bool abHDRPass)
+{
+    bHDRPass = abHDRPass;
+}
 }   // namespace f4m_1428995e0
 
 // @f4 0x1428995f0
 namespace f4m_1428995f0 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    int m_value;
+class ImageSpaceEffectBlur
+{
+public:
+    virtual ~ImageSpaceEffectBlur();
+    virtual void SetRadius(int aiRadius);   // slot 12 in the game
+
+    char pad08[0xa8];
+    int iRadius;   // 0xB0
 };
 
-void FUN_1428995f0(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1428995f0
+void ImageSpaceEffectBlur::SetRadius(int aiRadius)
+{
+    iRadius = aiRadius;
+}
 }   // namespace f4m_1428995f0
 
 // @f4 0x1428996a0

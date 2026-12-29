@@ -218,8 +218,14 @@ uint32_t FUN_140112890_Table::FUN_140112890(uint8_t index) const
 
 // @f4 0x1401128b0
 namespace f4m_1401128b0 {
-// Does nothing (an empty override or callback).
-void FUN_1401128b0()
+class TESDataHandler
+{
+public:
+    void SortScriptList();
+};
+
+// src: PC_PDB_2019 0x1401128b0
+void TESDataHandler::SortScriptList()
 {
 }
 }   // namespace f4m_1401128b0

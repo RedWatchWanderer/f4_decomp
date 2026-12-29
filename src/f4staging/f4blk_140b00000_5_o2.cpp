@@ -36,37 +36,82 @@ void FUN_140b05080(Object* apThis)
 
 // @f4 0x140b050d0
 namespace f4m_140b050d0 {
-void FUN_1420f1130(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b050d0(char* p0, uint8_t p1)
+class BSGFxObject
 {
-    *reinterpret_cast<uint8_t*>((p0 + 0x91)) = p1;
-    FUN_1420f1130(p0, "ButtonDisabled", p1);
+public:
+    void SetMemberBool(const char* apMemberName, bool aValue);
+
+    char pad00[0x38];
+};
+
+class ButtonHintData : public BSGFxObject
+{
+public:
+    void SetButtonDisabled(bool abDisabled);
+
+    char pad38[0x59];
+    bool bButtonDisabled;   // 0x91
+};
+
+// src: PC_PDB_2019 0x140b050d0
+void ButtonHintData::SetButtonDisabled(bool abDisabled)
+{
+    bButtonDisabled = abDisabled;
+    SetMemberBool("ButtonDisabled", abDisabled);
 }
 }   // namespace f4m_140b050d0
 
 // @f4 0x140b050f0
 namespace f4m_140b050f0 {
-void FUN_1420f1130(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b050f0(char* p0, uint8_t p1)
+class BSGFxObject
 {
-    *reinterpret_cast<uint8_t*>((p0 + 0x92)) = p1;
-    FUN_1420f1130(p0, "SecondaryButtonDisabled", p1);
+public:
+    void SetMemberBool(const char* apMemberName, bool aValue);
+
+    char pad00[0x38];
+};
+
+class ButtonHintData : public BSGFxObject
+{
+public:
+    void SetSecondaryButtonDisabled(bool abDisabled);
+
+    char pad38[0x5a];
+    bool bSecondaryButtonDisabled;   // 0x92
+};
+
+// src: PC_PDB_2019 0x140b050f0
+void ButtonHintData::SetSecondaryButtonDisabled(bool abDisabled)
+{
+    bSecondaryButtonDisabled = abDisabled;
+    SetMemberBool("SecondaryButtonDisabled", abDisabled);
 }
 }   // namespace f4m_140b050f0
 
 // @f4 0x140b05110
 namespace f4m_140b05110 {
-void FUN_1420f1130(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b05110(char* p0, uint8_t p1)
+class BSGFxObject
 {
-    *reinterpret_cast<uint8_t*>((p0 + 0x93)) = p1;
-    FUN_1420f1130(p0, "ButtonVisible", p1);
+public:
+    void SetMemberBool(const char* apMemberName, bool aValue);
+
+    char pad00[0x38];
+};
+
+class ButtonHintData : public BSGFxObject
+{
+public:
+    void SetButtonVisible(bool abVisible);
+
+    char pad38[0x5b];
+    bool bButtonVisible;   // 0x93
+};
+
+// src: PC_PDB_2019 0x140b05110
+void ButtonHintData::SetButtonVisible(bool abVisible)
+{
+    bButtonVisible = abVisible;
+    SetMemberBool("ButtonVisible", abVisible);
 }
 }   // namespace f4m_140b05110
 
@@ -93,14 +138,41 @@ void FlashingWidget::FUN_140b05130(bool a_flashing)
 
 // @f4 0x140b05390
 namespace f4m_140b05390 {
-void FUN_140b04d90(char*);
-void FUN_140b04fb0(char*, char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b05390(char* p0)
+namespace Scaleform {
+namespace GFx {
+class FunctionHandler
 {
-    FUN_140b04d90(p0);
-    FUN_140b04fb0((p0 + 0x98), p0);
+public:
+    struct Params;
+};
+}
+}
+
+class ButtonHintData
+{
+public:
+    void ImportValues(const ButtonHintData& arRHS);
+protected:
+    void ReadValues();
+
+public:
+    char pad00[0x98];
+};
+
+class ButtonHintDataWithClone : public ButtonHintData
+{
+private:
+    void onAnnounceDataChange(const Scaleform::GFx::FunctionHandler::Params&);
+
+public:
+    ButtonHintData ClonedButton;   // 0x98
+};
+
+// src: PC_PDB_2019 0x140b05390
+void ButtonHintDataWithClone::onAnnounceDataChange(const Scaleform::GFx::FunctionHandler::Params&)
+{
+    ReadValues();
+    ClonedButton.ImportValues(*this);
 }
 }   // namespace f4m_140b05390
 

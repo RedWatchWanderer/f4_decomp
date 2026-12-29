@@ -7,18 +7,28 @@
 
 // @f4 0x1418ae060
 namespace f4m_1418ae060 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x151];
-    unsigned char m151; // +0x151
+public:
+    char m_bool;   // 0x0
 };
 
-
-void FUN_1418ae060(Object* apArg1)
+class hkbClipGenerator
 {
-    apArg1->m151 = 0;
+public:
+    virtual ~hkbClipGenerator();
+private:
+    void deactivateInternal();
+
+public:
+    char pad08[0x149];
+    hkBool m_ignoreStartTime;   // 0x151
+};
+
+// src: PC_PDB_2019 0x1418ae060
+void hkbClipGenerator::deactivateInternal()
+{
+    m_ignoreStartTime.m_bool = 0;
 }
 }   // namespace f4m_1418ae060
 

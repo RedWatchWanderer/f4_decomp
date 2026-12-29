@@ -308,16 +308,22 @@ ExtraPoison::~ExtraPoison() throw()
 
 // @f4 0x1400bc460
 namespace f4m_1400bc460 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class AlchemyItem;
+
+class ExtraPoison
+{
+public:
+    virtual ~ExtraPoison();
+    AlchemyItem* QPoison();
+
+    char pad08[0x18];
+    AlchemyItem* pPoison;   // 0x20
 };
 
-void* FUN_1400bc460(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1400bc460
+AlchemyItem* ExtraPoison::QPoison()
+{
+    return pPoison;
 }
 }   // namespace f4m_1400bc460
 

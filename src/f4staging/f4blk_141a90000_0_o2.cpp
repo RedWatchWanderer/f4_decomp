@@ -1036,22 +1036,35 @@ void hkDisplaySerializeOStream::writeTransform(hkTransformf const& t)
 
 // @f4 0x141a90ef0
 namespace f4m_141a90ef0 {
-struct Object;
-
-struct Object
+struct hkGeometry
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
+    struct Triangle
+    {
+        int m_a;   // 0x0
+        int m_b;   // 0x4
+        int m_c;   // 0x8
+    };
+
 };
 
-void FUN_1417c59e0(void*, int);
-
-void FUN_141a90ef0(void* apArg1, Object* apArg2)
+class hkOArchive
 {
-    FUN_1417c59e0(apArg1, apArg2->m0);
-    FUN_1417c59e0(apArg1, apArg2->m4);
-    FUN_1417c59e0(apArg1, apArg2->m8);
+public:
+    void write32(int i);
+};
+
+class hkDisplaySerializeOStream : public hkOArchive
+{
+public:
+    void writeTriangle(const hkGeometry::Triangle& ti);
+};
+
+// src: PC_PDB_2019 0x141a90ef0
+void hkDisplaySerializeOStream::writeTriangle(const hkGeometry::Triangle& ti)
+{
+    write32(ti.m_a);
+    write32(ti.m_b);
+    write32(ti.m_c);
 }
 }   // namespace f4m_141a90ef0
 

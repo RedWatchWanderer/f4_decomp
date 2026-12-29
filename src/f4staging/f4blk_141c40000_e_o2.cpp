@@ -539,9 +539,16 @@ void FUN_141c4efb0(void)
 
 // @f4 0x141c4efc0
 namespace f4m_141c4efc0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c4efc0()
+class NiLinFloatKey
+{
+protected:
+    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141c4efc0
+void NiLinFloatKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 }   // namespace f4m_141c4efc0

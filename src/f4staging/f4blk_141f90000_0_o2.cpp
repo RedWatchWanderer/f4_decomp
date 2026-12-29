@@ -363,9 +363,15 @@ Bool_141f90de0 hclVolumeConstraint_141f90de0::FUN_141f90de0() const
 
 // @f4 0x141f90e00
 namespace f4m_141f90e00 {
-class hclVolumeConstraint;
+class hclVolumeConstraint
+{
+public:
+    virtual ~hclVolumeConstraint();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f90e00(const hclVolumeConstraint*)
+// src: PC_PDB_2019 0x141f90e00
+unsigned int hclVolumeConstraint::spuElfsSupported() const
 {
     return 1u;
 }

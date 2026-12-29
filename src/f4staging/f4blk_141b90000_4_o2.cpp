@@ -675,11 +675,19 @@ void NiRefObject::FUN_141b94970()
 
 // @f4 0x141b94990
 namespace f4m_141b94990 {
-class BGSRetargetOnDeleteExtraData;
+class NiCloningProcess;
 
-BGSRetargetOnDeleteExtraData* FUN_141b94990(BGSRetargetOnDeleteExtraData* self)
+class NiObject
 {
-    return self;
+public:
+    virtual ~NiObject();
+    virtual NiObject* CreateClone(NiCloningProcess&);   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x141b94990
+NiObject* NiObject::CreateClone(NiCloningProcess&)
+{
+    return this;
 }
 }   // namespace f4m_141b94990
 
@@ -725,20 +733,34 @@ void FUN_141b949a0(void* apArg1, void* apArg2, Object* apArg3)
 
 // @f4 0x141b94a40
 namespace f4m_141b94a40 {
-class BSPortal;
+class NiStream;
 
-// src: RTTI (slot 27 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141b94a40(BSPortal* object)
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void LoadBinary(NiStream&);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141b94a40
+void NiObject::LoadBinary(NiStream&)
 {
 }
 }   // namespace f4m_141b94a40
 
 // @f4 0x141b94a50
 namespace f4m_141b94a50 {
-class BSPortal;
+class NiStream;
 
-// src: RTTI (slot 28 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141b94a50(BSPortal* object)
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141b94a50
+void NiObject::LinkObject(NiStream&)
 {
 }
 }   // namespace f4m_141b94a50
@@ -810,10 +832,17 @@ bool NiObject::FUN_141b94a60(NiStream& stream)
 
 // @f4 0x141b94a80
 namespace f4m_141b94a80 {
-class BSPortal;
+class NiStream;
 
-// src: RTTI (slot 30 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141b94a80(BSPortal* object)
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void SaveBinary(NiStream&);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141b94a80
+void NiObject::SaveBinary(NiStream&)
 {
 }
 }   // namespace f4m_141b94a80
@@ -1176,18 +1205,32 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 
 // @f4 0x141b94e70
 namespace f4m_141b94e70 {
-class BGSRetargetOnDeleteExtraData;
+class NiStream;
 
-void FUN_141b94e70(BGSRetargetOnDeleteExtraData*)
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void PostLinkObject(NiStream&);   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x141b94e70
+void NiObject::PostLinkObject(NiStream&)
 {
 }
 }   // namespace f4m_141b94e70
 
 // @f4 0x141b94e80
 namespace f4m_141b94e80 {
-class BGSRetargetOnDeleteExtraData;
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual bool StreamCanSkip();   // slot 34 in the game
+};
 
-bool FUN_141b94e80(const BGSRetargetOnDeleteExtraData*)
+// src: PC_PDB_2019 0x141b94e80
+bool NiObject::StreamCanSkip()
 {
     return false;
 }
@@ -1212,9 +1255,15 @@ void FUN_141b94e90(__int64 a0)
 
 // @f4 0x141b94ea0
 namespace f4m_141b94ea0 {
-class BGSRetargetOnDeleteExtraData;
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual unsigned int GetBlockAllocationSize() const;   // slot 36 in the game
+};
 
-int FUN_141b94ea0(const BGSRetargetOnDeleteExtraData*)
+// src: PC_PDB_2019 0x141b94ea0
+unsigned int NiObject::GetBlockAllocationSize() const
 {
     return 0;
 }
@@ -1222,30 +1271,54 @@ int FUN_141b94ea0(const BGSRetargetOnDeleteExtraData*)
 
 // @f4 0x141b94eb0
 namespace f4m_141b94eb0 {
-class BGSRetargetOnDeleteExtraData;
+class NiObjectGroup;
 
-int FUN_141b94eb0(const BGSRetargetOnDeleteExtraData*)
+class NiObject
 {
-    return 0;
+public:
+    virtual ~NiObject();
+    virtual NiObjectGroup* GetGroup() const;   // slot 37 in the game
+};
+
+// src: PC_PDB_2019 0x141b94eb0
+NiObjectGroup* NiObject::GetGroup() const
+{
+    return NULL;
 }
 }   // namespace f4m_141b94eb0
 
 // @f4 0x141b94ec0
 namespace f4m_141b94ec0 {
-class BGSRetargetOnDeleteExtraData;
+class NiObjectGroup;
 
-void FUN_141b94ec0(BGSRetargetOnDeleteExtraData*)
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void SetGroup(NiObjectGroup*);   // slot 38 in the game
+};
+
+// src: PC_PDB_2019 0x141b94ec0
+void NiObject::SetGroup(NiObjectGroup*)
 {
 }
 }   // namespace f4m_141b94ec0
 
 // @f4 0x141b94ed0
 namespace f4m_141b94ed0 {
-class BGSRetargetOnDeleteExtraData;
+class NiControllerManager;
 
-int FUN_141b94ed0(const BGSRetargetOnDeleteExtraData*)
+class NiObject
 {
-    return 0;
+public:
+    virtual ~NiObject();
+    virtual NiControllerManager* IsNiControllerManager();   // slot 39 in the game
+};
+
+// src: PC_PDB_2019 0x141b94ed0
+NiControllerManager* NiObject::IsNiControllerManager()
+{
+    return NULL;
 }
 }   // namespace f4m_141b94ed0
 

@@ -5,28 +5,32 @@
 
 // @f4 0x140b65730
 namespace f4m_140b65730 {
+extern unsigned int DAT_145a67a2c;   // ModManager::_QueuedActions
 
-extern uint32_t DAT_145a67a2c;
+namespace ModManager {
+void ShowSpinnerText(const char* astrText);
 
-void FUN_140b65330(const char*);
-
-void FUN_140b65730()
+// src: PC_PDB_2019 0x140b65730
+void onLoginSuccess()
 {
-    FUN_140b65330("$Waiting for data...");
+    ShowSpinnerText("$Waiting for data...");
     DAT_145a67a2c |= 2;
+}
 }
 }   // namespace f4m_140b65730
 
 // @f4 0x140b65b40
 namespace f4m_140b65b40 {
+extern unsigned int DAT_145a67a2c;   // ModManager::_QueuedActions
 
-extern uint32_t DAT_145a67a2c;
+namespace ModManager {
+void ShowSpinnerText(const char* astrText);
 
-void FUN_140b65330(const char*);
-
-void FUN_140b65b40()
+// src: PC_PDB_2019 0x140b65b40
+void onInitEULAAccepted()
 {
-    FUN_140b65330("$Waiting for data...");
+    ShowSpinnerText("$Waiting for data...");
     DAT_145a67a2c |= 2;
+}
 }
 }   // namespace f4m_140b65b40

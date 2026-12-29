@@ -255,23 +255,49 @@ uint64_t FUN_141ba7350(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141ba73e0
 namespace f4m_141ba73e0 {
-void FUN_141b985b0();
+class NiStream;
 
-void FUN_141ba73e0(void)
+class NiNode
 {
-    FUN_141b985b0();
-    return;
+public:
+    virtual ~NiNode();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiSwitchNode : public NiNode
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141ba73e0
+void NiSwitchNode::LinkObject(NiStream& kStream)
+{
+    NiNode::LinkObject(kStream);
 }
 }   // namespace f4m_141ba73e0
 
 // @f4 0x141ba73f0
 namespace f4m_141ba73f0 {
-void FUN_141b98650();
+class NiStream;
 
-void FUN_141ba73f0(void)
+class NiNode
 {
-    FUN_141b98650();
-    return;
+public:
+    virtual ~NiNode();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiSwitchNode : public NiNode
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141ba73f0
+bool NiSwitchNode::RegisterStreamables(NiStream& kStream)
+{
+    return NiNode::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141ba73f0
 

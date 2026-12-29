@@ -1108,14 +1108,19 @@ void TESTopicInfo::SetChallengeLevel(CHARISMA_CHALLENGE_DIFFICULTY aueLevel)
 
 // @f4 0x140621c80
 namespace f4m_140621c80 {
-// Returns the current state value.  src: reasoned name
-extern "C" int FUN_140621a60(void);
+enum CHARISMA_CHALLENGE_DIFFICULTY : int;
 
-// Reports whether the state value is in the small range.
-// src: reasoned name
-bool FUN_140621c80()
+class TESTopicInfo
 {
-    int result = FUN_140621a60();
+public:
+    CHARISMA_CHALLENGE_DIFFICULTY GetChallengeLevel() const;
+    bool IsRepeatableSpeechChallenge() const;
+};
+
+// src: PC_PDB_2019 0x140621c80
+bool TESTopicInfo::IsRepeatableSpeechChallenge() const
+{
+    int result = GetChallengeLevel();
     bool flag = false;
     switch (result)
     {

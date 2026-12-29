@@ -404,9 +404,19 @@ bool CameraShakeHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 
 // @f4 0x140f6d360
 namespace f4m_140f6d360 {
-class KillMoveStartHandler;
+class Actor;
+class BSFixedString;
 
-bool FUN_140f6d360(const KillMoveStartHandler*)
+class KillMoveStartHandler
+{
+public:
+    virtual ~KillMoveStartHandler();
+protected:
+    virtual bool executeHandler(Actor&, const BSFixedString&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140f6d360
+bool KillMoveStartHandler::executeHandler(Actor&, const BSFixedString&)
 {
     return true;
 }
@@ -796,12 +806,30 @@ bool ExecuteHandler(NPCDetachHandler* handler, Actor& actor, const BSFixedString
 
 // @f4 0x140f6dea0
 namespace f4m_140f6dea0 {
-extern void* DAT_145ac64f0;
-void FUN_140d5ab40(void* manager, void* argument, bool flag);
+class Actor;
+class BSFixedString;
+class TaskQueueInterface;
 
-bool FUN_140f6dea0(void* unused, void* argument)
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+
+class TaskQueueInterface
 {
-    FUN_140d5ab40(DAT_145ac64f0, argument, true);
+public:
+    void QueueCharConBumperState(Actor& arActor, bool abEnable);
+};
+
+class EnableCharacterBumperHandler
+{
+public:
+    virtual ~EnableCharacterBumperHandler();
+protected:
+    virtual bool executeHandler(Actor& arActor, const BSFixedString&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140f6dea0
+bool EnableCharacterBumperHandler::executeHandler(Actor& arActor, const BSFixedString&)
+{
+    DAT_145ac64f0->QueueCharConBumperState(arActor, true);
     return true;
 }
 }   // namespace f4m_140f6dea0

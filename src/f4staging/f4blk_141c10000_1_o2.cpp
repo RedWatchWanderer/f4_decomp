@@ -228,9 +228,17 @@ void FUN_141c11210(ArrayObject* obj, void** data)
 
 // @f4 0x141c11230
 namespace f4m_141c11230 {
-void* FUN_141c11230(void* value)
+class NiControllerManager
 {
-    return value;
+public:
+    virtual ~NiControllerManager();
+    virtual NiControllerManager* IsNiControllerManager();   // slot 39 in the game
+};
+
+// src: PC_PDB_2019 0x141c11230
+NiControllerManager* NiControllerManager::IsNiControllerManager()
+{
+    return this;
 }
 }   // namespace f4m_141c11230
 
@@ -903,8 +911,17 @@ void FUN_141c11a00(HashMap_141c11a00* map, void** key, void** value)
 
 // @f4 0x141c11c70
 namespace f4m_141c11c70 {
-// Does nothing (an empty override or callback).
-void FUN_141c11c70()
+class NiObjectNET;
+
+class NiControllerManager
+{
+public:
+    virtual ~NiControllerManager();
+    virtual void SetTarget(NiObjectNET*);   // slot 43 in the game
+};
+
+// src: PC_PDB_2019 0x141c11c70
+void NiControllerManager::SetTarget(NiObjectNET*)
 {
 }
 }   // namespace f4m_141c11c70
@@ -960,24 +977,45 @@ void FUN_141c11cc0(Object* obj, void** ptr)
 
 // @f4 0x141c11cd0
 namespace f4m_141c11cd0 {
-// Does nothing (an empty override or callback).
-void FUN_141c11cd0()
+class NiControllerManager
+{
+public:
+    virtual ~NiControllerManager();
+    virtual void Start(float);   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141c11cd0
+void NiControllerManager::Start(float)
 {
 }
 }   // namespace f4m_141c11cd0
 
 // @f4 0x141c11ce0
 namespace f4m_141c11ce0 {
-// Does nothing (an empty override or callback).
-void FUN_141c11ce0()
+class NiControllerManager
+{
+public:
+    virtual ~NiControllerManager();
+    virtual void Start();   // slot 50 in the game
+};
+
+// src: PC_PDB_2019 0x141c11ce0
+void NiControllerManager::Start()
 {
 }
 }   // namespace f4m_141c11ce0
 
 // @f4 0x141c11cf0
 namespace f4m_141c11cf0 {
-// Does nothing (an empty override or callback).
-void FUN_141c11cf0()
+class NiControllerManager
+{
+public:
+    virtual ~NiControllerManager();
+    virtual void Stop();   // slot 41 in the game
+};
+
+// src: PC_PDB_2019 0x141c11cf0
+void NiControllerManager::Stop()
 {
 }
 }   // namespace f4m_141c11cf0

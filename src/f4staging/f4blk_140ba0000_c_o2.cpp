@@ -5,55 +5,106 @@
 
 // @f4 0x140bac300
 namespace f4m_140bac300 {
-void FUN_140b1c300(void*);
-void FUN_140baab90(void*);
-
-void FUN_140bac300(void* apArg1)
+class ExamineMenu
 {
-    FUN_140b1c300(apArg1);
-    FUN_140baab90(apArg1);
+public:
+    virtual ~ExamineMenu();
+protected:
+    virtual void PreviousItemPart();   // slot 35 in the game
+};
+
+class RobotModMenu : public ExamineMenu
+{
+protected:
+    void SetCurrentModTreeNode();
+    virtual void PreviousItemPart();   // slot 35 in the game
+};
+
+// src: PC_PDB_2019 0x140bac300
+void RobotModMenu::PreviousItemPart()
+{
+    ExamineMenu::PreviousItemPart();
+    SetCurrentModTreeNode();
 }
 }   // namespace f4m_140bac300
 
 // @f4 0x140bac330
 namespace f4m_140bac330 {
-void FUN_140b1c160(void*);
-void FUN_140baab90(void*);
-
-void FUN_140bac330(void* apArg1)
+class ExamineMenu
 {
-    FUN_140b1c160(apArg1);
-    FUN_140baab90(apArg1);
+public:
+    virtual ~ExamineMenu();
+protected:
+    virtual void NextItemPart();   // slot 34 in the game
+};
+
+class RobotModMenu : public ExamineMenu
+{
+protected:
+    void SetCurrentModTreeNode();
+    virtual void NextItemPart();   // slot 34 in the game
+};
+
+// src: PC_PDB_2019 0x140bac330
+void RobotModMenu::NextItemPart()
+{
+    ExamineMenu::NextItemPart();
+    SetCurrentModTreeNode();
 }
 }   // namespace f4m_140bac330
 
 // @f4 0x140bac550
 namespace f4m_140bac550 {
-class RobotModMenu;
+class BGSObjectInstanceExtra;
 
-int FUN_140bac550(const RobotModMenu*)
+class RobotModMenu
 {
-    return 0;
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual BGSObjectInstanceExtra* GetInitialObjectInstanceExtra();   // slot 37 in the game
+};
+
+// src: PC_PDB_2019 0x140bac550
+BGSObjectInstanceExtra* RobotModMenu::GetInitialObjectInstanceExtra()
+{
+    return NULL;
 }
 }   // namespace f4m_140bac550
 
 // @f4 0x140bac600
 namespace f4m_140bac600 {
-class RobotModMenu;
+class RobotModMenu
+{
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual void HighlightWeaponPart();   // slot 40 in the game
+};
 
-// src: RTTI (slot 40 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140bac600(RobotModMenu* object)
+// src: PC_PDB_2019 0x140bac600
+void RobotModMenu::HighlightWeaponPart()
 {
 }
 }   // namespace f4m_140bac600
 
 // @f4 0x140bac610
 namespace f4m_140bac610 {
-void FUN_140baafc0(void*, void*, int);
+class BGSKeyword;
 
-void FUN_140bac610(void* apArg1, void* apArg2)
+class RobotModMenu
 {
-    FUN_140baafc0(apArg1, apArg2, 0);
+public:
+    virtual ~RobotModMenu();
+protected:
+    bool ShouldShowModSlot(const BGSKeyword* apKeyword, unsigned char aIndex);
+    virtual bool ShouldShowModSlot(const BGSKeyword* apKeyword);   // slot 69 in the game
+};
+
+// src: PC_PDB_2019 0x140bac610
+bool RobotModMenu::ShouldShowModSlot(const BGSKeyword* apKeyword)
+{
+    return ShouldShowModSlot(apKeyword, 0);
 }
 }   // namespace f4m_140bac610
 
@@ -125,19 +176,35 @@ TESBoundObject* RobotModMenu::GetCurrentObj() {
 
 // @f4 0x140bacae0
 namespace f4m_140bacae0 {
-extern unsigned char DAT_143759a2c;
-void FUN_140bacae0(const void* context, unsigned char value)
+extern bool DAT_143759a2c;   // BuildABot::inputHandler.bMouseRotation
+
+class RobotModMenu
 {
-    DAT_143759a2c = value;
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual void SetMouseRotation(bool aRotation);   // slot 60 in the game
+};
+
+// src: PC_PDB_2019 0x140bacae0
+void RobotModMenu::SetMouseRotation(bool aRotation)
+{
+    DAT_143759a2c = aRotation;
 }
 }   // namespace f4m_140bacae0
 
 // @f4 0x140bacaf0
 namespace f4m_140bacaf0 {
-class RobotModMenu;
+class RobotModMenu
+{
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual void UpdateItemCard(bool);   // slot 46 in the game
+};
 
-// src: RTTI (slot 46 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140bacaf0(RobotModMenu* object)
+// src: PC_PDB_2019 0x140bacaf0
+void RobotModMenu::UpdateItemCard(bool)
 {
 }
 }   // namespace f4m_140bacaf0

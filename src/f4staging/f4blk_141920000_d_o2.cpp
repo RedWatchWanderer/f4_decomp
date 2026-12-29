@@ -259,9 +259,15 @@ hkpStiffSpringConstraintData_14192d150* hkpStiffSpringConstraintData_14192d150::
 
 // @f4 0x14192d1f0
 namespace f4m_14192d1f0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_14192d1f0()
+class hkpStiffSpringConstraintData
+{
+public:
+    virtual ~hkpStiffSpringConstraintData();
+    virtual int getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14192d1f0
+int hkpStiffSpringConstraintData::getType() const
 {
     return 8;
 }
@@ -663,25 +669,33 @@ float Obj_14192d520::FUN_14192d520()
 
 // @f4 0x14192d530
 namespace f4m_14192d530 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkpConstraintData
+struct hkpBallSocketConstraintAtom
 {
-public:
-    uint8_t unknown000[0x20];
+    char pad00[0x3];
+    unsigned char m_bodiesToNotify;   // 0x3
 };
 
-class hkpBallAndSocketConstraintData : public hkpConstraintData
+class hkpBallAndSocketConstraintData
 {
 public:
-    uint8_t unknown020[0x43];
-    uint8_t notifiedBodyIndex;
+    struct Atoms
+    {
+        char pad00[0x40];
+        hkpBallSocketConstraintAtom m_ballSocket;   // 0x40
+    };
+
+    virtual ~hkpBallAndSocketConstraintData();
+    virtual void setBodyToNotify(int bodyIdx);   // slot 13 in the game
+
+    char pad08[0x18];
+    hkpBallAndSocketConstraintData::Atoms m_atoms;   // 0x20
 };
 
-void FUN_14192d530(hkpBallAndSocketConstraintData *object, int bodyIdx)
+// src: PC_PDB_2019 0x14192d530
+void hkpBallAndSocketConstraintData::setBodyToNotify(int bodyIdx)
 {
     uint8_t mask = 1;
-    object->notifiedBodyIndex = mask << bodyIdx;
+    m_atoms.m_ballSocket.m_bodiesToNotify = mask << bodyIdx;
 }
 }   // namespace f4m_14192d530
 

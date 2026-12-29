@@ -488,19 +488,38 @@ void EscortActorPackageData::AddEscortedActor(ActorHandle ahActor)
 
 // @f4 0x140f53580
 namespace f4m_140f53580 {
-struct Object;
-
-struct Object
+class TESForm
 {
-	char pad00[0x10];
-	unsigned __int64 u10;
 };
 
-void FUN_140d09aa0(unsigned __int64, unsigned __int64, unsigned int);
-
-void FUN_140f53580(Object* apThis, unsigned __int64 auiArg1)
+class TESPackage : public TESForm
 {
-	FUN_140d09aa0(auiArg1, apThis->u10, 0);
+};
+
+class BGSSaveGameBuffer
+{
+public:
+    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+};
+
+class EscortActorPackageData
+{
+public:
+    virtual ~EscortActorPackageData();
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 5 in the game
+
+    char pad08[0x8];
+    TESPackage* pPackage;   // 0x10
+};
+
+// src: PC_PDB_2019 0x140f53580
+void EscortActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    apSaveGameBuffer->SaveFormID(pPackage, 0);
 }
 }   // namespace f4m_140f53580
 

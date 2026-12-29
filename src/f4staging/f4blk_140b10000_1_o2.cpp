@@ -7,10 +7,18 @@
 
 // @f4 0x140b11000
 namespace f4m_140b11000 {
-class CookingMenu;
+class TESBoundObject;
 
-// src: RTTI (slot 32 of CookingMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b11000(CookingMenu* object)
+class CookingMenu
+{
+public:
+    virtual ~CookingMenu();
+protected:
+    virtual void BuildPossibleModList(TESBoundObject*);   // slot 32 in the game
+};
+
+// src: PC_PDB_2019 0x140b11000
+void CookingMenu::BuildPossibleModList(TESBoundObject*)
 {
 }
 }   // namespace f4m_140b11000
@@ -85,9 +93,18 @@ void FUN_140b11010(CookingMenuView* menu)
 
 // @f4 0x140b11080
 namespace f4m_140b11080 {
-class CookingMenu;
+class BGSInventoryItem;
 
-bool FUN_140b11080(const CookingMenu*)
+class CookingMenu
+{
+public:
+    virtual ~CookingMenu();
+protected:
+    virtual bool GetIsValidInventoryItem(const BGSInventoryItem&, unsigned int) const;   // slot 53 in the game
+};
+
+// src: PC_PDB_2019 0x140b11080
+bool CookingMenu::GetIsValidInventoryItem(const BGSInventoryItem&, unsigned int) const
 {
     return false;
 }

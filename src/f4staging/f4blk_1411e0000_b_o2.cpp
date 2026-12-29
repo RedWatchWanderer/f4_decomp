@@ -1396,15 +1396,19 @@ __int64 FUN_1411ebba0(const __int64* value)
 
 // @f4 0x1411ebbb0
 namespace f4m_1411ebbb0 {
-struct Self1411ebbb0 {
-    void* f000; void* f008; void* f010;
-    float value;
+class BSPathingAvoidNode
+{
+public:
+    float GetRadius() const;
+
+    char pad00[0x18];
+    float fRadius;   // 0x18
 };
 
-// src: reasoned - float accessor at offset 0x18
-float FUN_1411ebbb0(Self1411ebbb0* self)
+// src: PC_PDB_2019 0x1411ebbb0
+float BSPathingAvoidNode::GetRadius() const
 {
-    return self->value;
+    return fRadius;
 }
 }   // namespace f4m_1411ebbb0
 

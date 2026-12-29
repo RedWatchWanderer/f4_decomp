@@ -281,32 +281,26 @@ unsigned char* FUN_141934800(const void* context, unsigned char* value)
 
 // @f4 0x141934810
 namespace f4m_141934810 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkStreamWriter
+class hkOffsetOnlyStreamWriter
 {
 public:
-    virtual void unknown000();
-    uint8_t unknown008[8];
+    virtual ~hkOffsetOnlyStreamWriter();
+    virtual int write(const void*, int n);   // slot 5 in the game
+
+    char pad08[0x8];
+    int m_offset;   // 0x10
+    int m_eofOffset;   // 0x14
 };
 
-class hkOffsetOnlyStreamWriter : public hkStreamWriter
+// src: PC_PDB_2019 0x141934810
+int hkOffsetOnlyStreamWriter::write(const void*, int n)
 {
-public:
-    int m_offset;
-    int m_eofOffset;
-
-    virtual int write(const void* source, int count);
-};
-
-int FUN_141934810(hkOffsetOnlyStreamWriter* const object, const void* source, int count)
-{
-    int eofOffset = object->m_eofOffset;
-    object->m_offset += count;
-    if (object->m_offset > eofOffset)
-        eofOffset = object->m_offset;
-    object->m_eofOffset = eofOffset;
-    return count;
+    int eofOffset = m_eofOffset;
+    m_offset += n;
+    if (m_offset > eofOffset)
+        eofOffset = m_offset;
+    m_eofOffset = eofOffset;
+    return n;
 }
 }   // namespace f4m_141934810
 

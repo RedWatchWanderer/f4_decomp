@@ -1226,10 +1226,21 @@ Pickable<XML> XMLText::DeepCopy(XML* parent)
 
 // @f4 0x142184e00
 namespace f4m_142184e00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142184e00()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class XMLParser
 {
+private:
+    static void DefaultExpatCallback(void* userData, const char* s, int len);
+};
+
+// src: PC_PDB_2019 0x142184e00
+void XMLParser::DefaultExpatCallback(void* userData, const char* s, int len)
+{
+}
+}
+}
 }
 }   // namespace f4m_142184e00
 

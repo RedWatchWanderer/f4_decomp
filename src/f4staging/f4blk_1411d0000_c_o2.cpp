@@ -590,19 +590,24 @@ void CombatPath::SetState(STATE aeState)
 
 // @f4 0x1411dc630
 namespace f4m_1411dc630 {
-struct UnknownRecord
+class CombatPath
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
+public:
+    enum STATE : int;
+
+    virtual ~CombatPath();
+protected:
+    void SetLastState(CombatPath::STATE aeState);
+
+public:
+    char pad08[0x10];
+    CombatPath::STATE eLastState;   // 0x18
 };
-void FUN_1411dc630(UnknownRecord* record, int value)
+
+// src: PC_PDB_2019 0x1411dc630
+void CombatPath::SetLastState(CombatPath::STATE aeState)
 {
-    record->unk18 = value;
+    eLastState = aeState;
 }
 }   // namespace f4m_1411dc630
 

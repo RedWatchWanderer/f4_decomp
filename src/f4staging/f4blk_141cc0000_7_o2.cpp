@@ -166,9 +166,15 @@ const void* BGSProcedureRangeExecState::FUN_141cc71b0() const
 
 // @f4 0x141cc71c0
 namespace f4m_141cc71c0 {
-class BSFurnitureMarkerNode;
+class BSFurnitureMarkerNode
+{
+public:
+    virtual ~BSFurnitureMarkerNode();
+    virtual bool KeepForExport() const;   // slot 40 in the game
+};
 
-bool FUN_141cc71c0(const BSFurnitureMarkerNode*)
+// src: PC_PDB_2019 0x141cc71c0
+bool BSFurnitureMarkerNode::KeepForExport() const
 {
     return true;
 }
@@ -343,22 +349,49 @@ extern "C" void FUN_141cc7360(Obj_141cc7360* self, void* arg)
 
 // @f4 0x141cc73b0
 namespace f4m_141cc73b0 {
-void FUN_141cc2bc0();
+class NiStream;
 
-void FUN_141cc73b0(void)
+class BSMultiBoundShape
 {
-    FUN_141cc2bc0();
-    return;
+public:
+    virtual ~BSMultiBoundShape();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSMultiBoundSphere : public BSMultiBoundShape
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cc73b0
+void BSMultiBoundSphere::LinkObject(NiStream& arStream)
+{
+    BSMultiBoundShape::LinkObject(arStream);
 }
 }   // namespace f4m_141cc73b0
 
 // @f4 0x141cc73c0
 namespace f4m_141cc73c0 {
-unsigned char FUN_141cc2bd0();
+class NiStream;
 
-bool FUN_141cc73c0()
+class BSMultiBoundShape
 {
-    unsigned char result = FUN_141cc2bd0();
+public:
+    virtual ~BSMultiBoundShape();
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+class BSMultiBoundSphere : public BSMultiBoundShape
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cc73c0
+bool BSMultiBoundSphere::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = BSMultiBoundShape::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141cc73c0

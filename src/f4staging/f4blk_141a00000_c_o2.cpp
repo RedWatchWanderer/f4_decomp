@@ -118,21 +118,55 @@ uint64_t FUN_141a0c1b0(uint64_t *argument1,uint64_t argument2)
 
 // @f4 0x141a0c1e0
 namespace f4m_141a0c1e0 {
-void FUN_141a0da20(void*, void*, int, int);
+namespace hkbInternal {
+enum HksObjectType { TANY = -2, TNONE, TNIL, TBOOLEAN, TLIGHTUSERDATA, TNUMBER, TSTRING, TTABLE, TFUNCTION, TUSERDATA, TTHREAD, TIFUNCTION, TCFUNCTION, TUI64, TSTRUCT, NUM_TYPE_OBJECTS = 14 };
+}
 
-void FUN_141a0c1e0(void* apArg1, void* apArg2)
+namespace hkbInternal {
+namespace hks {
+class InternString;
+
+class StructProto
 {
-    FUN_141a0da20(apArg1, apArg2, 0, 0xffff);
+public:
+    void addSlot(InternString* name);
+protected:
+    unsigned char addSlotImpl(InternString* name, hkbInternal::HksObjectType type, unsigned short protoIndex);
+};
+
+// src: PC_PDB_2019 0x141a0c1e0
+void StructProto::addSlot(InternString* name)
+{
+    addSlotImpl(name, hkbInternal::TNIL, 0xffff);
+}
+}
 }
 }   // namespace f4m_141a0c1e0
 
 // @f4 0x141a0c200
 namespace f4m_141a0c200 {
-void FUN_141a0da20(void*, void*, void*, int);
+namespace hkbInternal {
+enum HksObjectType : int;
+}
 
-void FUN_141a0c200(void* apArg1, void* apArg2, void* apArg3)
+namespace hkbInternal {
+namespace hks {
+class InternString;
+
+class StructProto
 {
-    FUN_141a0da20(apArg1, apArg2, apArg3, 0xffff);
+public:
+    void addSlot(InternString* name, hkbInternal::HksObjectType type);
+protected:
+    unsigned char addSlotImpl(InternString* name, hkbInternal::HksObjectType type, unsigned short protoIndex);
+};
+
+// src: PC_PDB_2019 0x141a0c200
+void StructProto::addSlot(InternString* name, hkbInternal::HksObjectType type)
+{
+    addSlotImpl(name, type, 0xffff);
+}
+}
 }
 }   // namespace f4m_141a0c200
 
@@ -156,18 +190,23 @@ void FUN_141a0c220(void* apArg1, void* apArg2, Object* apArg3)
 
 // @f4 0x141a0c240
 namespace f4m_141a0c240 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class StructProto
 {
-    uint8_t pad0[0xc];
-    int mc; // +0xc
+public:
+    void enableBacking();
+
+    char pad00[0xc];
+    int m_hasBacking;   // 0xC
 };
 
-
-void FUN_141a0c240(Object* apArg1)
+// src: PC_PDB_2019 0x141a0c240
+void StructProto::enableBacking()
 {
-    apArg1->mc = 1;
+    m_hasBacking = 1;
+}
+}
 }
 }   // namespace f4m_141a0c240
 

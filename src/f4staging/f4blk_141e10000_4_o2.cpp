@@ -457,8 +457,15 @@ uint8_t FUN_141e14510(Container_141e14510* container)
 
 // @f4 0x141e14550
 namespace f4m_141e14550 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141e14550() {
+class hknpMaskedShape
+{
+public:
+    static void postFinish(void* data);
+};
+
+// src: PC_PDB_2019 0x141e14550
+void hknpMaskedShape::postFinish(void* data)
+{
 }
 }   // namespace f4m_141e14550
 
@@ -1622,10 +1629,17 @@ unsigned int FUN_141e14db0(const bhkCharacterStateFlying*)
 
 // @f4 0x141e14dc0
 namespace f4m_141e14dc0 {
-class bhkCharacterStateFlying;
+class bhkCharacterController;
 
-// src: RTTI (slot 9 of bhkCharacterStateFlying's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e14dc0(bhkCharacterStateFlying* object)
+class bhkCharacterStateFlying
+{
+public:
+    virtual ~bhkCharacterStateFlying();
+    virtual void Update(bhkCharacterController& arInput);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141e14dc0
+void bhkCharacterStateFlying::Update(bhkCharacterController& arInput)
 {
 }
 }   // namespace f4m_141e14dc0

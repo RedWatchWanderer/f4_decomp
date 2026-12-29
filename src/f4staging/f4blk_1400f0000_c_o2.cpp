@@ -514,10 +514,16 @@ void ControllerOwner::FUN_1400fcd90(bool flag) {
 
 // @f4 0x1400fcf00
 namespace f4m_1400fcf00 {
-extern "C" int DAT_1436d4888;
+extern int DAT_1436d4888;   // the value of the setting iExteriorBufferSize
 
-// src: reasoned - reads a global dword
-int FUN_1400fcf00()
+class TES
+{
+public:
+    unsigned int GetExteriorBufferSize() const;
+};
+
+// src: PC_PDB_2019 0x1400fcf00
+unsigned int TES::GetExteriorBufferSize() const
 {
     return DAT_1436d4888;
 }

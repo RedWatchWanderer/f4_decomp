@@ -624,19 +624,45 @@ void LinkedForm::FUN_140346830() {
 
 // @f4 0x1403468c0
 namespace f4m_1403468c0 {
-// Does nothing (an empty override or callback).
-void FUN_1403468c0()
+class TESObjectSTAT
+{
+public:
+    virtual ~TESObjectSTAT();
+    virtual void ClearData();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1403468c0
+void TESObjectSTAT::ClearData()
 {
 }
 }   // namespace f4m_1403468c0
 
 // @f4 0x1403468d0
 namespace f4m_1403468d0 {
-void FUN_1401547a0(unsigned __int64, unsigned int, unsigned int);
-
-void FUN_1403468d0(unsigned __int64 auiArg0, unsigned char auiArg1)
+class TESForm
 {
-	FUN_1401547a0(auiArg0, 0x20, (unsigned char)auiArg1);
+public:
+    void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
+};
+
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
+{
+};
+
+class TESObjectSTAT : public TESBoundObject
+{
+public:
+    void SetIsSkyObject(bool abSetting);
+};
+
+// src: PC_PDB_2019 0x1403468d0
+void TESObjectSTAT::SetIsSkyObject(bool abSetting)
+{
+    SetInGameFormFlags(0x20, (unsigned char)abSetting);
 }
 }   // namespace f4m_1403468d0
 
@@ -1130,12 +1156,27 @@ float FUN_140346f70(const void* record)
 
 // @f4 0x140346f80
 namespace f4m_140346f80 {
-struct Obj {
-    char m_pad_0x0[0xe0];
-    float m_value;
+struct TESObjectSTATData
+{
+    char pad00[0x10];
+    float fLeafFrequency;   // 0x10
 };
 
-float FUN_140346f80(Obj* self) { return self->m_value; }
+class TESObjectSTAT
+{
+public:
+    virtual ~TESObjectSTAT();
+    float QLeafFrequency() const;
+
+    char pad08[0xc8];
+    TESObjectSTATData data;   // 0xD0
+};
+
+// src: PC_PDB_2019 0x140346f80
+float TESObjectSTAT::QLeafFrequency() const
+{
+    return data.fLeafFrequency;
+}
 }   // namespace f4m_140346f80
 
 // @f4 0x140346f90

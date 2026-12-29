@@ -672,8 +672,13 @@ void* FUN_1416b2b50(char* object, int index)
 
 // @f4 0x1416b2b70
 namespace f4m_1416b2b70 {
-// src: reasoned - constant getter
-int FUN_1416b2b70()
+struct hknpStreamContactJacobianUtil
+{
+    static int getPointEffMassStride();
+};
+
+// src: PC_PDB_2019 0x1416b2b70
+int hknpStreamContactJacobianUtil::getPointEffMassStride()
 {
     return 0x20;
 }
@@ -738,14 +743,21 @@ void FUN_1416b2ba0(Object* apArg1, float apArg2, float apArg3)
 
 // @f4 0x1416b2c10
 namespace f4m_1416b2c10 {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
+struct hknpStreamContactJacobian
+{
+    char pad00[0x5];
+    unsigned char m_manifoldType;   // 0x5
 };
 
-void FUN_1416b2c10(UnkObject* self) {
-    self->unk05 = 3;
+struct hknpStreamContactJacobianUtil
+{
+    static void disableContact(hknpStreamContactJacobian* jh);
+};
+
+// src: PC_PDB_2019 0x1416b2c10
+void hknpStreamContactJacobianUtil::disableContact(hknpStreamContactJacobian* jh)
+{
+    jh->m_manifoldType = 3;
 }
 }   // namespace f4m_1416b2c10
 

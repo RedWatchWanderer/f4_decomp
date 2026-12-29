@@ -87,8 +87,15 @@ void FUN_141a61310()
 
 // @f4 0x141a61380
 namespace f4m_141a61380 {
-// FUN_141a61380: reports the maximum temporary buffer needed for decompression.
-int FUN_141a61380()
+class hkaAnimation
+{
+public:
+    virtual ~hkaAnimation();
+    virtual int getMaxSizeOfCombinedDataChunks() const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141a61380
+int hkaAnimation::getMaxSizeOfCombinedDataChunks() const
 {
     return 0;
 }
@@ -199,7 +206,15 @@ hkUint32 hkaAnimation::getAnnotations(hkReal startTimeR, hkReal deltaTime, Track
 
 // @f4 0x141a61650
 namespace f4m_141a61650 {
-bool FUN_141a61650()
+class hkaAnimation
+{
+public:
+    virtual ~hkaAnimation();
+    virtual bool requiresSkeleton() const;   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x141a61650
+bool hkaAnimation::requiresSkeleton() const
 {
     return false;
 }

@@ -25,7 +25,15 @@ void* FUN_142547010()
 
 // @f4 0x142547070
 namespace f4m_142547070 {
-unsigned char FUN_142547070()
+class MovementHandlerAgentAngleGain
+{
+public:
+    virtual ~MovementHandlerAgentAngleGain();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142547070
+unsigned char MovementHandlerAgentAngleGain::GetAgentSaveType() const
 {
     return 3;
 }
@@ -33,8 +41,17 @@ unsigned char FUN_142547070()
 
 // @f4 0x142547080
 namespace f4m_142547080 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142547080() { return 3; }
+class MovementHandlerAgentAngleGain
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x142547080
+unsigned char MovementHandlerAgentAngleGain::QClassAgentSaveType()
+{
+    return 3;
+}
 }   // namespace f4m_142547080
 
 // @f4 0x1425473b0
@@ -479,14 +496,33 @@ void* FUN_142547ad0()
 
 // @f4 0x142547b30
 namespace f4m_142547b30 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142547b30() { return 7; }
+class MovementHandlerAgentSpeedPassThrough
+{
+public:
+    virtual ~MovementHandlerAgentSpeedPassThrough();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142547b30
+unsigned char MovementHandlerAgentSpeedPassThrough::GetAgentSaveType() const
+{
+    return 7;
+}
 }   // namespace f4m_142547b30
 
 // @f4 0x142547b40
 namespace f4m_142547b40 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142547b40() { return 7; }
+class MovementHandlerAgentSpeedPassThrough
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x142547b40
+unsigned char MovementHandlerAgentSpeedPassThrough::QClassAgentSaveType()
+{
+    return 7;
+}
 }   // namespace f4m_142547b40
 
 // @f4 0x142547b50

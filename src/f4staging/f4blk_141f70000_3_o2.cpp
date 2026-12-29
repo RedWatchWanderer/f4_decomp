@@ -561,8 +561,15 @@ void FUN_141f73750(Holder_141f73750* self, Shared_1414cec70* incoming)
 
 // @f4 0x141f73820
 namespace f4m_141f73820 {
-// Returns the constraint-data type identifier for this constraint.
-int FUN_141f73820()
+class hkpLinearClearanceConstraintData
+{
+public:
+    virtual ~hkpLinearClearanceConstraintData();
+    virtual int getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141f73820
+int hkpLinearClearanceConstraintData::getType() const
 {
     return 0x19;
 }
@@ -732,8 +739,18 @@ void* FUN_141f739a0(void* object)
 
 // @f4 0x141f739b0
 namespace f4m_141f739b0 {
-// src: reasoned - constant getter
-int FUN_141f739b0()
+class hkpLinearClearanceConstraintData
+{
+public:
+    struct Atoms
+    {
+        int getSizeOfAllAtoms() const;
+    };
+
+};
+
+// src: PC_PDB_2019 0x141f739b0
+int hkpLinearClearanceConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 0x118;
 }

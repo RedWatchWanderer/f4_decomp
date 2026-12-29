@@ -44,10 +44,29 @@ extern "C" void FUN_14066c090(Cls_14066c090* self)
 
 // @f4 0x14066c100
 namespace f4m_14066c100 {
-// Always true (a trivial override).
-bool FUN_14066c100()
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+
+namespace BSResource {
+struct ID;
+}
+
+namespace BSFaceGenDB {
+namespace FG {
+class CoordData;
+
+struct DBTraits
+{
+    static bool IsReleasable(const BSResource::ID&, BSTSmartPointer<CoordData,BSTSmartPointerIntrusiveRefCount> const&);
+};
+
+// src: PC_PDB_2019 0x14066c100
+bool DBTraits::IsReleasable(const BSResource::ID&, BSTSmartPointer<CoordData,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14066c100
 

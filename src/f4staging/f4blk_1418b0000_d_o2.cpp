@@ -7,25 +7,47 @@
 
 // @f4 0x1418bd750
 namespace f4m_1418bd750 {
-void FUN_1418bca10(void*);
-void FUN_1418bd7b0(void*);
+template <class T, class U>
+class hkArray;
+struct hkContainerHeapAllocator;
+class hkQsTransformf;
 
-void FUN_1418bd750(void* apArg1)
+class hkaPose
 {
-    FUN_1418bca10(apArg1);
-    FUN_1418bd7b0(apArg1);
+public:
+    void syncLocalSpace() const;
+    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessUnsyncedPoseLocalSpace();
+    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessSyncedPoseLocalSpace();
+};
+
+// src: PC_PDB_2019 0x1418bd750
+hkArray<hkQsTransformf,hkContainerHeapAllocator>& hkaPose::accessSyncedPoseLocalSpace()
+{
+    syncLocalSpace();
+    return accessUnsyncedPoseLocalSpace();
 }
 }   // namespace f4m_1418bd750
 
 // @f4 0x1418bd780
 namespace f4m_1418bd780 {
-void FUN_1418bccc0(void*);
-void FUN_1418bd7f0(void*);
+template <class T, class U>
+class hkArray;
+struct hkContainerHeapAllocator;
+class hkQsTransformf;
 
-void FUN_1418bd780(void* apArg1)
+class hkaPose
 {
-    FUN_1418bccc0(apArg1);
-    FUN_1418bd7f0(apArg1);
+public:
+    void syncModelSpace() const;
+    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessUnsyncedPoseModelSpace();
+    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessSyncedPoseModelSpace();
+};
+
+// src: PC_PDB_2019 0x1418bd780
+hkArray<hkQsTransformf,hkContainerHeapAllocator>& hkaPose::accessSyncedPoseModelSpace()
+{
+    syncModelSpace();
+    return accessUnsyncedPoseModelSpace();
 }
 }   // namespace f4m_1418bd780
 

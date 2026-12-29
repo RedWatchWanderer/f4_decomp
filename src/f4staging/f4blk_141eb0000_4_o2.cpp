@@ -106,9 +106,15 @@ void FUN_141eb4350(Operator_141eb4350* self)
 
 // @f4 0x141eb4410
 namespace f4m_141eb4410 {
-class hclBoneSpaceMeshMeshDeformPOperator;
+class hclBoneSpaceMeshMeshDeformPOperator
+{
+public:
+    virtual ~hclBoneSpaceMeshMeshDeformPOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141eb4410(const hclBoneSpaceMeshMeshDeformPOperator*)
+// src: PC_PDB_2019 0x141eb4410
+unsigned int hclBoneSpaceMeshMeshDeformPOperator::spuElfsSupported() const
 {
     return 1u;
 }
@@ -409,9 +415,15 @@ void FUN_141eb4cc0(Operator_141eb4cc0* self)
 
 // @f4 0x141eb4d80
 namespace f4m_141eb4d80 {
-class hclBoneSpaceMeshMeshDeformPNOperator;
+class hclBoneSpaceMeshMeshDeformPNOperator
+{
+public:
+    virtual ~hclBoneSpaceMeshMeshDeformPNOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141eb4d80(const hclBoneSpaceMeshMeshDeformPNOperator*)
+// src: PC_PDB_2019 0x141eb4d80
+unsigned int hclBoneSpaceMeshMeshDeformPNOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

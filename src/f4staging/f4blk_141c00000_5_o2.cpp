@@ -185,9 +185,15 @@ NiOBBNode g_node;
 
 // @f4 0x141c053f0
 namespace f4m_141c053f0 {
-class NiOBBNode;
+class NiOBBNode
+{
+public:
+    virtual ~NiOBBNode();
+    virtual bool IsLeaf();   // slot 1 in the game
+};
 
-bool FUN_141c053f0(const NiOBBNode*)
+// src: PC_PDB_2019 0x141c053f0
+bool NiOBBNode::IsLeaf()
 {
     return false;
 }
@@ -195,12 +201,21 @@ bool FUN_141c053f0(const NiOBBNode*)
 
 // @f4 0x141c05400
 namespace f4m_141c05400 {
-struct Obj {
-    char m_pad[0x98];
-    int m_value;
+class NiOBBNode
+{
+public:
+    virtual ~NiOBBNode();
+    void SetChangeStamp(unsigned int uiChangeStamp);
+
+    char pad08[0x90];
+    unsigned int m_uiChangeStamp;   // 0x98
 };
 
-void FUN_141c05400(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141c05400
+void NiOBBNode::SetChangeStamp(unsigned int uiChangeStamp)
+{
+    m_uiChangeStamp = uiChangeStamp;
+}
 }   // namespace f4m_141c05400
 
 // @f4 0x141c05410

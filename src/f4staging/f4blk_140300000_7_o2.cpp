@@ -303,12 +303,23 @@ BGSTerminal_140307380* BGSTerminal_140307380::FUN_140307380()
 
 // @f4 0x140307560
 namespace f4m_140307560 {
-void FUN_140314500();
-
-void FUN_140307560(void)
+class TESFurniture
 {
-    FUN_140314500();
-    return;
+public:
+    virtual ~TESFurniture();
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+class BGSTerminal : public TESFurniture
+{
+public:
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140307560
+void BGSTerminal::InitializeData()
+{
+    TESFurniture::InitializeData();
 }
 }   // namespace f4m_140307560
 

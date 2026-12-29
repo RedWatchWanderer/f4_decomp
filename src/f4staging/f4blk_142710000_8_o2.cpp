@@ -259,10 +259,22 @@ int FUN_142718340(__int64 obj, __int64 value, __int64 value2, __int64 obj2)
 
 // @f4 0x142718440
 namespace f4m_142718440 {
-// Always true (a trivial override).
-bool FUN_142718440()
+class BSStorage;
+
+namespace BSScript {
+class IVMSaveLoadInterface;
+
+class Array
+{
+public:
+    static bool SaveEmptyArray(BSStorage&, const IVMSaveLoadInterface&);
+};
+
+// src: PC_PDB_2019 0x142718440
+bool Array::SaveEmptyArray(BSStorage&, const IVMSaveLoadInterface&)
 {
     return true;
+}
 }
 }   // namespace f4m_142718440
 

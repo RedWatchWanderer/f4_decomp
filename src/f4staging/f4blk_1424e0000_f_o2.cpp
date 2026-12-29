@@ -64,9 +64,17 @@ void FUN_1424ef130(void* self)
 
 // @f4 0x1424ef150
 namespace f4m_1424ef150 {
-class MovementControllerNullDataTracker;
+struct MovementUpdateDataSmallDelta;
 
-void FUN_1424ef150(MovementControllerNullDataTracker*)
+class MovementControllerNullDataTracker
+{
+public:
+    virtual ~MovementControllerNullDataTracker();
+    virtual void TrackData(const MovementUpdateDataSmallDelta&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1424ef150
+void MovementControllerNullDataTracker::TrackData(const MovementUpdateDataSmallDelta&)
 {
 }
 }   // namespace f4m_1424ef150

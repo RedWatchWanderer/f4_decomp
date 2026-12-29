@@ -689,9 +689,24 @@ BSFixedStringPipboyValueEntry* BSFixedStringPipboyValueEntryKernel::GetNewEntry(
 
 // @f4 0x140c32d90
 namespace f4m_140c32d90 {
-unsigned char FUN_140c32d90(void* self)
+class PipboyValue
 {
-    return 8;
+public:
+    enum SERIALIZATION_DATA_TYPE : unsigned char { SDT_BOOL, SDT_INT_8, SDT_UINT_8, SDT_INT_32, SDT_UINT_32, SDT_FLOAT, SDT_STRING, SDT_ARRAY, SDT_OBJECT };
+};
+
+class PipboyObject
+{
+public:
+    virtual ~PipboyObject();
+protected:
+    virtual PipboyValue::SERIALIZATION_DATA_TYPE GetType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140c32d90
+PipboyValue::SERIALIZATION_DATA_TYPE PipboyObject::GetType() const
+{
+    return PipboyValue::SDT_OBJECT;
 }
 }   // namespace f4m_140c32d90
 

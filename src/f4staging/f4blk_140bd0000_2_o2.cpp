@@ -828,19 +828,23 @@ void* FUN_140bd2b40(UnkObject* self) {
 
 // @f4 0x140bd2b50
 namespace f4m_140bd2b50 {
-// src: reasoned — constant 0xc0
-int FUN_140bd2b50()
+namespace HackingGame {
+// src: PC_PDB_2019 0x140bd2b50
+unsigned int GetNumCharsPerColumn()
 {
     return 0xc0;
+}
 }
 }   // namespace f4m_140bd2b50
 
 // @f4 0x140bd2b60
 namespace f4m_140bd2b60 {
-// Returns the fixed size 0x180.
-int FUN_140bd2b60()
+namespace HackingGame {
+// src: PC_PDB_2019 0x140bd2b60
+unsigned int GetNumSelectableChars()
 {
     return 0x180;
+}
 }
 }   // namespace f4m_140bd2b60
 
@@ -1155,16 +1159,24 @@ unsigned int FUN_140bd2e50(UnkObject* self) {
 
 // @f4 0x140bd2e60
 namespace f4m_140bd2e60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
+class BGSTerminal
+{
+public:
+    class MenuItem
+    {
+    public:
+        unsigned short QPapyrusID() const;
+
+        char pad00[0x20];
+        unsigned short usID;   // 0x20
+    };
+
 };
 
-unsigned int FUN_140bd2e60(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x140bd2e60
+unsigned short BGSTerminal::MenuItem::QPapyrusID() const
+{
+    return usID;
 }
 }   // namespace f4m_140bd2e60
 

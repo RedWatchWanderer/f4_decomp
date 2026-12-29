@@ -292,8 +292,18 @@ void FUN_1403faf50(Object* apArg1)
 
 // @f4 0x1403faf60
 namespace f4m_1403faf60 {
-// Does nothing (an empty override or callback).
-void FUN_1403faf60()
+class BGSOutfit;
+
+class TESObjectREFR
+{
+public:
+    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);   // slot 110 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x1403faf60
+void TESObjectREFR::AddWornOutfitImpl(BGSOutfit* apOutfit, bool)
 {
 }
 }   // namespace f4m_1403faf60

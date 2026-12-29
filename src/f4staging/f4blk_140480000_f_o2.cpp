@@ -87,9 +87,15 @@ void* FUN_14048f0c0(void* self) { return self; }
 
 // @f4 0x14048f0d0
 namespace f4m_14048f0d0 {
-class TESTexture1024;
+class TESTexture1024
+{
+public:
+    virtual ~TESTexture1024();
+    virtual unsigned int GetMaxAllowedSize();   // slot 7 in the game
+};
 
-unsigned int FUN_14048f0d0(const TESTexture1024*)
+// src: PC_PDB_2019 0x14048f0d0
+unsigned int TESTexture1024::GetMaxAllowedSize()
 {
     return 0x400u;
 }

@@ -86,8 +86,15 @@ void FUN_140311170(Object* apArg1)
 
 // @f4 0x140311200
 namespace f4m_140311200 {
-// Does nothing (an empty override or callback).
-void FUN_140311200()
+class TESEffectShader
+{
+public:
+    virtual ~TESEffectShader();
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140311200
+void TESEffectShader::InitializeData()
 {
 }
 }   // namespace f4m_140311200

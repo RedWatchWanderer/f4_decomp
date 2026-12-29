@@ -153,12 +153,25 @@ void BSTreeNode::FUN_1427d40d0(NiStream* stream)
 
 // @f4 0x1427d41c0
 namespace f4m_1427d41c0 {
-void FUN_1427d39a0();
+class NiObject;
 
-void FUN_1427d41c0(void)
+class BSLeafAnimNode
 {
-    FUN_1427d39a0();
-    return;
+public:
+    virtual ~BSLeafAnimNode();
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+class BSTreeNode : public BSLeafAnimNode
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x1427d41c0
+bool BSTreeNode::IsEqual(NiObject* apObject)
+{
+    return BSLeafAnimNode::IsEqual(apObject);
 }
 }   // namespace f4m_1427d41c0
 
@@ -297,12 +310,25 @@ BSTreeNode::BSTreeNode() throw() : first(0), second(0)
 
 // @f4 0x1427d44b0
 namespace f4m_1427d44b0 {
-void FUN_1427d3b10();
+class NiCullingProcess;
 
-void FUN_1427d44b0(void)
+class BSLeafAnimNode
 {
-    FUN_1427d3b10();
-    return;
+public:
+    virtual ~BSLeafAnimNode();
+    virtual void OnVisible(NiCullingProcess& arCuller);   // slot 57 in the game
+};
+
+class BSTreeNode : public BSLeafAnimNode
+{
+public:
+    virtual void OnVisible(NiCullingProcess& arCuller);   // slot 57 in the game
+};
+
+// src: PC_PDB_2019 0x1427d44b0
+void BSTreeNode::OnVisible(NiCullingProcess& arCuller)
+{
+    BSLeafAnimNode::OnVisible(arCuller);
 }
 }   // namespace f4m_1427d44b0
 
@@ -1004,11 +1030,17 @@ void Array::FUN_1427d4cf0(uint32_t count)
 
 // @f4 0x1427d4d30
 namespace f4m_1427d4d30 {
-class BSTreeNode;
-
-BSTreeNode* FUN_1427d4d30(BSTreeNode* self)
+class BSTreeNode
 {
-    return self;
+public:
+    virtual ~BSTreeNode();
+    virtual BSTreeNode* IsTreeNode();   // slot 67 in the game
+};
+
+// src: PC_PDB_2019 0x1427d4d30
+BSTreeNode* BSTreeNode::IsTreeNode()
+{
+    return this;
 }
 }   // namespace f4m_1427d4d30
 

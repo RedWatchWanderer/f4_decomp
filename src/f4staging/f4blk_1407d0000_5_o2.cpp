@@ -985,17 +985,20 @@ Holder_1407db430* FUN_1407d5df0(Holder_1407db430* self)
 
 // @f4 0x1407d5e00
 namespace f4m_1407d5e00 {
-// Stand-in for the object whose flag word at 0x60 is tested.
-struct FlagWord_1407d5e00
+class BGSSoundCategory
 {
-    uint8_t unk00[0x60];
-    uint32_t unk60;                 // 0x60
+public:
+    virtual ~BGSSoundCategory();
+    bool QMuteWhenSubmerged() const;
+
+    char pad08[0x58];
+    unsigned int uiAppFlags;   // 0x60
 };
 
-// Reports whether the low flag bit is set.
-int32_t FUN_1407d5e00(const FlagWord_1407d5e00* self)
+// src: PC_PDB_2019 0x1407d5e00
+bool BGSSoundCategory::QMuteWhenSubmerged() const
 {
-    return self->unk60 & 1;
+    return uiAppFlags & 1;
 }
 }   // namespace f4m_1407d5e00
 
@@ -1037,12 +1040,23 @@ void* FUN_1407d5e30(UnkObject* self) {
 
 // @f4 0x1407d5e40
 namespace f4m_1407d5e40 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
+class BGSSoundDescriptorForm;
+
+class TESWaterForm
+{
+public:
+    virtual ~TESWaterForm();
+    BGSSoundDescriptorForm* QWaterSound() const;
+
+    char pad08[0xa0];
+    BGSSoundDescriptorForm* pWaterSound;   // 0xA8
 };
 
-void* FUN_1407d5e40(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1407d5e40
+BGSSoundDescriptorForm* TESWaterForm::QWaterSound() const
+{
+    return pWaterSound;
+}
 }   // namespace f4m_1407d5e40
 
 // @f4 0x1407d5eb0

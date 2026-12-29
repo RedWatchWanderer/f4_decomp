@@ -9,19 +9,37 @@
 
 // @f4 0x1404c4100
 namespace f4m_1404c4100 {
-extern void* DAT_1459d9c80;
+class BGSTextureSet;
 
-void FUN_1404c4100()
+extern BGSTextureSet* DAT_1459d9c80;   // BGSTextureSet::pNullTextureSet
+
+class BGSTextureSet
 {
-    DAT_1459d9c80 = 0;
+public:
+    static void ClearNullTextureSet();
+};
+
+// src: PC_PDB_2019 0x1404c4100
+void BGSTextureSet::ClearNullTextureSet()
+{
+    DAT_1459d9c80 = NULL;
 }
 }   // namespace f4m_1404c4100
 
 // @f4 0x1404c4120
 namespace f4m_1404c4120 {
-extern void* DAT_1459d9c80;
+class BGSTextureSet;
 
-void* FUN_1404c4120()
+extern BGSTextureSet* DAT_1459d9c80;   // BGSTextureSet::pNullTextureSet
+
+class BGSTextureSet
+{
+public:
+    static BGSTextureSet* GetNullTextureSet();
+};
+
+// src: PC_PDB_2019 0x1404c4120
+BGSTextureSet* BGSTextureSet::GetNullTextureSet()
 {
     return DAT_1459d9c80;
 }
@@ -629,13 +647,22 @@ const NiRTTI* BSShaderTextureSet::GetRTTI() const
 
 // @f4 0x1404c4890
 namespace f4m_1404c4890 {
-// src: reasoned name
+class BSTextureSet;
+class NiRTTI;
 
-extern unsigned char DAT_1467218b0[];
+extern const NiRTTI DAT_1467218b0;   // BSTextureSet::ms_RTTI
 
-void* FUN_1404c4890()
+class BSTextureSet
 {
-    return DAT_1467218b0;
+public:
+    virtual ~BSTextureSet();
+    virtual const NiRTTI* GetRTTI() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1404c4890
+const NiRTTI* BSTextureSet::GetRTTI() const
+{
+    return &DAT_1467218b0;
 }
 }   // namespace f4m_1404c4890
 
@@ -812,15 +839,21 @@ bool HolderStub::FUN_1404c49a0(void **item)
 
 // @f4 0x1404c49e0
 namespace f4m_1404c49e0 {
-struct IntField
+enum EXPRESSION_ERROR : int;
+
+class CExpression
 {
-    int value;
+private:
+    void SetError(EXPRESSION_ERROR errorCode);
+
+public:
+    EXPRESSION_ERROR m_ExpressionError;   // 0x0
 };
 
-// Stores a new value in the field this object starts with.
-void FUN_1404c49e0(IntField* self, int value)
+// src: PC_PDB_2019 0x1404c49e0
+void CExpression::SetError(EXPRESSION_ERROR errorCode)
 {
-    self->value = value;
+    m_ExpressionError = errorCode;
 }
 }   // namespace f4m_1404c49e0
 

@@ -712,8 +712,18 @@ unsigned char FUN_140505930(unsigned __int64 auiArg0, unsigned __int64 auiArg1, 
 
 // @f4 0x1405059c0
 namespace f4m_1405059c0 {
-// Always true (a trivial override).
-bool FUN_1405059c0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ShowCharGenMenu(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1405059c0
+bool Script::ShowCharGenMenu(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

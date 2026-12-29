@@ -251,8 +251,14 @@ void FUN_140f0f410(const ProcessLists_140f0f410* apThis)
 
 // @f4 0x140f0f740
 namespace f4m_140f0f740 {
-// Does nothing (an empty override or callback).
-void FUN_140f0f740()
+class ProcessLists
+{
+public:
+    void CleanUpHandleListsAndMaps();
+};
+
+// src: PC_PDB_2019 0x140f0f740
+void ProcessLists::CleanUpHandleListsAndMaps()
 {
 }
 }   // namespace f4m_140f0f740
@@ -463,12 +469,19 @@ void ProcessLists::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x140f0fa90
 namespace f4m_140f0fa90 {
-void FUN_140f06330();
+class BGSLoadGameBuffer;
 
-void FUN_140f0fa90(void)
+class ProcessLists
 {
-    FUN_140f06330();
-    return;
+public:
+    void CalculateAliveActorList();
+    void InitLoadGame(BGSLoadGameBuffer*);
+};
+
+// src: PC_PDB_2019 0x140f0fa90
+void ProcessLists::InitLoadGame(BGSLoadGameBuffer*)
+{
+    CalculateAliveActorList();
 }
 }   // namespace f4m_140f0fa90
 

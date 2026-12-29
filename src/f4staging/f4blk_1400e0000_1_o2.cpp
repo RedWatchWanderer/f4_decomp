@@ -205,8 +205,15 @@ void FUN_1400e14e0(Object* apArg1)
 
 // @f4 0x1400e14f0
 namespace f4m_1400e14f0 {
-// Does nothing (an empty override or callback).
-void FUN_1400e14f0()
+class QueuedReference
+{
+public:
+    virtual ~QueuedReference();
+    virtual void FinishAttach();   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x1400e14f0
+void QueuedReference::FinishAttach()
 {
 }
 }   // namespace f4m_1400e14f0

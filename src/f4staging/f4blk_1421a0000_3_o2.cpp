@@ -284,16 +284,33 @@ void Date::UTC(Value& result, unsigned int argc, const Value* const argv)
 
 // @f4 0x1421a3bb0
 namespace f4m_1421a3bb0 {
-extern double DAT_142ec3ad8;
-extern double DAT_142ec3a70;
-extern double DAT_142d264e0;
+extern double DAT_142ec3ad8;   // 86400000.0
+extern double DAT_142d264e0;   // 4.0
+extern double DAT_142ec3a70;   // 7.0
 
-int FUN_1421a3bb0(double value)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Date
 {
-    int result = (int)fmod(floor(value / DAT_142ec3ad8) + DAT_142d264e0, DAT_142ec3a70);
+public:
+    static int WeekDay(double time);
+};
+
+// src: PC_PDB_2019 0x1421a3bb0
+int Date::WeekDay(double time)
+{
+    int result = (int)fmod(floor(time / DAT_142ec3ad8) + DAT_142d264e0, DAT_142ec3a70);
     if (result < 0)
         result += 7;
     return result;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421a3bb0
 
@@ -375,8 +392,25 @@ void Math::abs(double& result, double x) {
 
 // @f4 0x1421a3ea0
 namespace f4m_1421a3ea0 {
-void FUN_1421a3ea0(void* object, double& result, double value)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl {
+class Math
 {
-    result = std::acos(value);
+public:
+    void acos(double& result, double x);
+};
+
+// src: PC_PDB_2019 0x1421a3ea0
+void Math::acos(double& result, double x)
+{
+    result = std::acos(x);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421a3ea0

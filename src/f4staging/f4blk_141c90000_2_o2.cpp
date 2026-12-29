@@ -50,9 +50,15 @@ uint32_t TypedValue::FUN_141c920e0() const
 
 // @f4 0x141c92250
 namespace f4m_141c92250 {
-class Setting;
+class Setting
+{
+public:
+    virtual ~Setting();
+    virtual bool IsPrefSetting();   // slot 1 in the game
+};
 
-bool FUN_141c92250(const Setting*)
+// src: PC_PDB_2019 0x141c92250
+bool Setting::IsPrefSetting()
 {
     return false;
 }

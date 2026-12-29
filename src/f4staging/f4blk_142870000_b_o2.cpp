@@ -473,8 +473,17 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 
 // @f4 0x14287bc60
 namespace f4m_14287bc60 {
-// Returns argument 1 unchanged.
-int FUN_14287bc60(int value) { return value; }
+class BSSkyShader
+{
+public:
+    static unsigned int GetTechniqueID(unsigned int auiPass);
+};
+
+// src: PC_PDB_2019 0x14287bc60
+unsigned int BSSkyShader::GetTechniqueID(unsigned int auiPass)
+{
+    return auiPass;
+}
 }   // namespace f4m_14287bc60
 
 // @f4 0x14287bc70

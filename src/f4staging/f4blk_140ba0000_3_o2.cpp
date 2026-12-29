@@ -531,9 +531,16 @@ void FUN_140ba3580(Arg* arg)
 
 // @f4 0x140ba35a0
 namespace f4m_140ba35a0 {
-class PowerArmorModMenu;
+class PowerArmorModMenu
+{
+public:
+    virtual ~PowerArmorModMenu();
+protected:
+    virtual bool GetWorkbenchHasInventory() const;   // slot 24 in the game
+};
 
-bool FUN_140ba35a0(const PowerArmorModMenu*)
+// src: PC_PDB_2019 0x140ba35a0
+bool PowerArmorModMenu::GetWorkbenchHasInventory() const
 {
     return true;
 }

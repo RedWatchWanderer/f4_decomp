@@ -318,24 +318,48 @@ void ExtraGroupConstraint::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x1400c43c0
 namespace f4m_1400c43c0 {
-// Does nothing (an empty override or callback).
-void FUN_1400c43c0()
+class TESObjectREFR;
+
+class ExtraGroupConstraint
+{
+public:
+    void FinishLoadGame(TESObjectREFR* apRef);
+};
+
+// src: PC_PDB_2019 0x1400c43c0
+void ExtraGroupConstraint::FinishLoadGame(TESObjectREFR* apRef)
 {
 }
 }   // namespace f4m_1400c43c0
 
 // @f4 0x1400c43d0
 namespace f4m_1400c43d0 {
-// Does nothing (an empty override or callback).
-void FUN_1400c43d0()
+class TESObjectREFR;
+
+class ExtraGroupConstraint
+{
+public:
+    void Revert(TESObjectREFR* apRef);
+};
+
+// src: PC_PDB_2019 0x1400c43d0
+void ExtraGroupConstraint::Revert(TESObjectREFR* apRef)
 {
 }
 }   // namespace f4m_1400c43d0
 
 // @f4 0x1400c43e0
 namespace f4m_1400c43e0 {
-// Does nothing (an empty override or callback).
-void FUN_1400c43e0()
+class TESObjectREFR;
+
+class ExtraGroupConstraint
+{
+public:
+    void ConfigureConstraint(TESObjectREFR*, bool);
+};
+
+// src: PC_PDB_2019 0x1400c43e0
+void ExtraGroupConstraint::ConfigureConstraint(TESObjectREFR*, bool)
 {
 }
 }   // namespace f4m_1400c43e0

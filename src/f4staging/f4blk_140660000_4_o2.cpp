@@ -239,25 +239,30 @@ extern "C" bool FUN_1406648f0(int value)
 
 // @f4 0x140664940
 namespace f4m_140664940 {
-float FUN_140664940(unsigned int auiArg0)
+enum LOCK_LEVEL : int;
+
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140664940
+float GetLockXPReward(LOCK_LEVEL aeLockLevel)
 {
-	float uResult = 0.0f;
-	switch (auiArg0)
-	{
-	case 0:
-		uResult = 30.0f;
-		break;
-	case 1:
-		uResult = 40.0f;
-		break;
-	case 2:
-		uResult = 50.0f;
-		break;
-	case 3:
-		uResult = 60.0f;
-		break;
-	}
-	return uResult;
+    float uResult = 0.0f;
+    switch (aeLockLevel)
+    {
+    case 0:
+        uResult = 30.0f;
+        break;
+    case 1:
+        uResult = 40.0f;
+        break;
+    case 2:
+        uResult = 50.0f;
+        break;
+    case 3:
+        uResult = 60.0f;
+        break;
+    }
+    return uResult;
+}
 }
 }   // namespace f4m_140664940
 
@@ -364,47 +369,56 @@ void FUN_140664d10(int index, uint32_t* firstOut, uint32_t* secondOut)
 
 // @f4 0x140664db0
 namespace f4m_140664db0 {
-extern "C" float DAT_14372cd08;
+extern float DAT_14372cd08;   // the value of the setting fXPDeathRewardHealthThreshold
 
-bool FUN_140664db0(float val, float scalar)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140664db0
+bool ShouldRewardExperienceForKill(float afPCDamage, float afOriginalHealth)
 {
     float threshold = DAT_14372cd08;
-    float limit = scalar * threshold;
-    return val >= limit;
+    float limit = afOriginalHealth * threshold;
+    return afPCDamage >= limit;
+}
 }
 }   // namespace f4m_140664db0
 
 // @f4 0x140664dd0
 namespace f4m_140664dd0 {
-float FUN_140664dd0(unsigned int auiArg0)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140664dd0
+float GetLockPickSkillUsage(unsigned int auiLockLevel)
 {
-	float uResult = 0.0f;
-	switch (auiArg0)
-	{
-	case 0:
-		uResult = 2.0f;
-		break;
-	case 1:
-		uResult = 3.0f;
-		break;
-	case 2:
-		uResult = 4.0f;
-		break;
-	case 3:
-		uResult = 5.0f;
-		break;
-	}
-	return uResult;
+    float uResult = 0.0f;
+    switch (auiLockLevel)
+    {
+    case 0:
+        uResult = 2.0f;
+        break;
+    case 1:
+        uResult = 3.0f;
+        break;
+    case 2:
+        uResult = 4.0f;
+        break;
+    case 3:
+        uResult = 5.0f;
+        break;
+    }
+    return uResult;
+}
 }
 }   // namespace f4m_140664dd0
 
 // @f4 0x140664e10
 namespace f4m_140664e10 {
-extern float DAT_14372ce70;
+extern float DAT_14372ce70;   // the value of the setting fSkillUsageLockPickBroken
 
-float FUN_140664e10()
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140664e10
+float GetLockPickBrokenSkillUsage()
 {
     return DAT_14372ce70;
+}
 }
 }   // namespace f4m_140664e10
 
@@ -508,24 +522,31 @@ float FUN_140664f20(float input, int32_t level, float scale)
 
 // @f4 0x140664f80
 namespace f4m_140664f80 {
-extern int DAT_14372d068;
-extern float DAT_14372d080;
+extern int DAT_14372d068;   // the value of the setting iSkillUsageSneakFullDetection
+extern float DAT_14372d080;   // the value of the setting fSkillUsageSneakPerSecond
 
-float FUN_140664f80(int a1) {
-    if (a1 == 0 || a1 >= DAT_14372d068 || a1 == -1000)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140664f80
+float GetSneakPerSecondSkillUsage(int aiDetectionLevel)
+{
+    if (aiDetectionLevel == 0 || aiDetectionLevel >= DAT_14372d068 || aiDetectionLevel == -1000)
         return 0.0f;
     return DAT_14372d080;
+}
 }
 }   // namespace f4m_140664f80
 
 // @f4 0x140664fb0
 namespace f4m_140664fb0 {
-extern "C" float DAT_14372d0b0;
+extern float DAT_14372d0b0;   // the value of the setting fSkillUsageRechargeMult
 
-float FUN_140664fb0(float scalar)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140664fb0
+float GetRechargeSkillUsage(float afSoulGemAmount)
 {
     float factor = DAT_14372d0b0;
-    return scalar * factor;
+    return afSoulGemAmount * factor;
+}
 }
 }   // namespace f4m_140664fb0
 

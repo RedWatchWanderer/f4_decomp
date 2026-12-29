@@ -949,19 +949,27 @@ uint32_t FUN_1422659d0(int64_t argument1,uint64_t argument2)
 
 // @f4 0x142265dd0
 namespace f4m_142265dd0 {
-struct Flags142265dd0_142265dd0
+namespace Scaleform {
+namespace GFx {
+class DrawingContext
 {
-    char unk00[0xcc];
-    uint8_t flags;
+public:
+    virtual ~DrawingContext();
+    void EndFill();
+    void BeginFill();
+
+    char pad08[0xc4];
+    unsigned char States;   // 0xCC
 };
 
-void FUN_142266990(Flags142265dd0_142265dd0* actor);
-
-void FUN_142265dd0(Flags142265dd0_142265dd0* actor)
+// src: PC_PDB_2019 0x142265dd0
+void DrawingContext::BeginFill()
 {
-    if ((actor->flags & 0x10) != 0)
-        FUN_142266990(actor);
-    actor->flags |= 0x14;
+    if ((States & 0x10) != 0)
+        EndFill();
+    States |= 0x14;
+}
+}
 }
 }   // namespace f4m_142265dd0
 

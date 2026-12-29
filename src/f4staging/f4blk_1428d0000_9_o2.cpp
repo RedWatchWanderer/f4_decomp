@@ -8,9 +8,15 @@
 
 // @f4 0x1428d9030
 namespace f4m_1428d9030 {
-class ImageSpaceEffectUpsampleDynamicResolution;
+class ImageSpaceEffectUpsampleDynamicResolution
+{
+public:
+    virtual ~ImageSpaceEffectUpsampleDynamicResolution();
+    virtual bool IsActive() const;   // slot 8 in the game
+};
 
-bool FUN_1428d9030(const ImageSpaceEffectUpsampleDynamicResolution*)
+// src: PC_PDB_2019 0x1428d9030
+bool ImageSpaceEffectUpsampleDynamicResolution::IsActive() const
 {
     return false;
 }

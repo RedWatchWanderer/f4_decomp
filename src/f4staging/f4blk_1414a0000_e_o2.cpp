@@ -569,19 +569,22 @@ int32_t BShkbHkxDB::StreamAdaptor::FUN_1414ae7c0()
 
 // @f4 0x1414ae7d0
 namespace f4m_1414ae7d0 {
-struct UnknownRecord
+namespace BShkbHkxDB {
+class StreamAdaptor
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
+public:
+    virtual ~StreamAdaptor();
+    virtual int tell() const;   // slot 10 in the game
+
+    char pad08[0x10];
+    unsigned __int64 uiStreamPos;   // 0x18
 };
-int FUN_1414ae7d0(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x1414ae7d0
+int StreamAdaptor::tell() const
 {
-    return record->unk18;
+    return uiStreamPos;
+}
 }
 }   // namespace f4m_1414ae7d0
 

@@ -85,23 +85,49 @@ void FUN_141c622b0(NiPSysCylinderEmitter* self, NiStream* stream)
 
 // @f4 0x141c62320
 namespace f4m_141c62320 {
-void FUN_141c7f640();
+class NiStream;
 
-void FUN_141c62320(void)
+class NiPSysVolumeEmitter
 {
-    FUN_141c7f640();
-    return;
+public:
+    virtual ~NiPSysVolumeEmitter();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiPSysCylinderEmitter : public NiPSysVolumeEmitter
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c62320
+void NiPSysCylinderEmitter::LinkObject(NiStream& kStream)
+{
+    NiPSysVolumeEmitter::LinkObject(kStream);
 }
 }   // namespace f4m_141c62320
 
 // @f4 0x141c62330
 namespace f4m_141c62330 {
-void FUN_141c7f680();
+class NiStream;
 
-void FUN_141c62330(void)
+class NiPSysVolumeEmitter
 {
-    FUN_141c7f680();
-    return;
+public:
+    virtual ~NiPSysVolumeEmitter();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysCylinderEmitter : public NiPSysVolumeEmitter
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c62330
+bool NiPSysCylinderEmitter::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysVolumeEmitter::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c62330
 
@@ -227,12 +253,25 @@ NiPSysCylinderEmitter::NiPSysCylinderEmitter(char const* pcName, NiAVObject* pkE
 
 // @f4 0x141c625b0
 namespace f4m_141c625b0 {
-void FUN_141c7f730();
+class NiCloningProcess;
 
-void FUN_141c625b0(void)
+class NiPSysVolumeEmitter
 {
-    FUN_141c7f730();
-    return;
+public:
+    virtual ~NiPSysVolumeEmitter();
+    virtual void ProcessClone(NiCloningProcess& kCloning);   // slot 32 in the game
+};
+
+class NiPSysCylinderEmitter : public NiPSysVolumeEmitter
+{
+public:
+    virtual void ProcessClone(NiCloningProcess& kCloning);   // slot 32 in the game
+};
+
+// src: PC_PDB_2019 0x141c625b0
+void NiPSysCylinderEmitter::ProcessClone(NiCloningProcess& kCloning)
+{
+    NiPSysVolumeEmitter::ProcessClone(kCloning);
 }
 }   // namespace f4m_141c625b0
 
@@ -272,13 +311,20 @@ NiPSysCylinderEmitter* FUN_141c625c0(NiPSysCylinderEmitter* self)
 
 // @f4 0x141c627f0
 namespace f4m_141c627f0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c62400();
+class NiObject;
 
-void FUN_141c627f0(void)
+class NiPSysCylinderEmitter
 {
-    FUN_141c62400();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysCylinderEmitter {
+// src: PC_PDB_2019 0x141c627f0
+NiObject* Create()
+{
+    return NiPSysCylinderEmitter::CreateObject();
+}
 }
 }   // namespace f4m_141c627f0
 
@@ -324,7 +370,16 @@ const NiRTTI* NiPSysCylinderEmitter::GetRTTI() const
 
 // @f4 0x141c62890
 namespace f4m_141c62890 {
-float FUN_141c62890()
+class NiPSysEmitter
+{
+public:
+    virtual ~NiPSysEmitter();
+protected:
+    virtual float QEmitRateMultiplier();   // slot 47 in the game
+};
+
+// src: PC_PDB_2019 0x141c62890
+float NiPSysEmitter::QEmitRateMultiplier()
 {
     return 1.0f;
 }
@@ -332,7 +387,16 @@ float FUN_141c62890()
 
 // @f4 0x141c628a0
 namespace f4m_141c628a0 {
-float FUN_141c628a0()
+class NiPSysEmitter
+{
+public:
+    virtual ~NiPSysEmitter();
+protected:
+    virtual float QRadiusMultiplier();   // slot 48 in the game
+};
+
+// src: PC_PDB_2019 0x141c628a0
+float NiPSysEmitter::QRadiusMultiplier()
 {
     return 1.0f;
 }
@@ -366,56 +430,121 @@ void FUN_141c628b0(C* self, void* value)
 
 // @f4 0x141c629b0
 namespace f4m_141c629b0 {
-void FUN_141c571a0();
+class NiStream;
 
-void FUN_141c629b0(void)
+class NiParticleSystem
 {
-    FUN_141c571a0();
-    return;
+public:
+    virtual ~NiParticleSystem();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class BSStripParticleSystem : public NiParticleSystem
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141c629b0
+void BSStripParticleSystem::LoadBinary(NiStream& kStream)
+{
+    NiParticleSystem::LoadBinary(kStream);
 }
 }   // namespace f4m_141c629b0
 
 // @f4 0x141c629c0
 namespace f4m_141c629c0 {
-void FUN_141c57220();
+class NiStream;
 
-void FUN_141c629c0(void)
+class NiParticleSystem
 {
-    FUN_141c57220();
-    return;
+public:
+    virtual ~NiParticleSystem();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSStripParticleSystem : public NiParticleSystem
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c629c0
+void BSStripParticleSystem::LinkObject(NiStream& kStream)
+{
+    NiParticleSystem::LinkObject(kStream);
 }
 }   // namespace f4m_141c629c0
 
 // @f4 0x141c629d0
 namespace f4m_141c629d0 {
-void FUN_141c57430();
+class NiStream;
 
-void FUN_141c629d0(void)
+class NiParticleSystem
 {
-    FUN_141c57430();
-    return;
+public:
+    virtual ~NiParticleSystem();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSStripParticleSystem : public NiParticleSystem
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c629d0
+bool BSStripParticleSystem::RegisterStreamables(NiStream& kStream)
+{
+    return NiParticleSystem::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c629d0
 
 // @f4 0x141c629e0
 namespace f4m_141c629e0 {
-void FUN_141c57490();
+class NiStream;
 
-void FUN_141c629e0(void)
+class NiParticleSystem
 {
-    FUN_141c57490();
-    return;
+public:
+    virtual ~NiParticleSystem();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class BSStripParticleSystem : public NiParticleSystem
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141c629e0
+void BSStripParticleSystem::SaveBinary(NiStream& kStream)
+{
+    NiParticleSystem::SaveBinary(kStream);
 }
 }   // namespace f4m_141c629e0
 
 // @f4 0x141c629f0
 namespace f4m_141c629f0 {
-void FUN_141c57540();
+class NiObject;
 
-void FUN_141c629f0(void)
+class NiParticleSystem
 {
-    FUN_141c57540();
-    return;
+public:
+    virtual ~NiParticleSystem();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class BSStripParticleSystem : public NiParticleSystem
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c629f0
+bool BSStripParticleSystem::IsEqual(NiObject* pkObject)
+{
+    return NiParticleSystem::IsEqual(pkObject);
 }
 }   // namespace f4m_141c629f0
 
@@ -455,12 +584,33 @@ void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short a
 
 // @f4 0x141c62b90
 namespace f4m_141c62b90 {
-void FUN_141bb11e0();
+class NiCullingProcess;
 
-void FUN_141c62b90(void)
+class BSGeometry
 {
-    FUN_141bb11e0();
-    return;
+public:
+    virtual ~BSGeometry();
+    virtual void OnVisible(NiCullingProcess& kCuller);   // slot 57 in the game
+};
+
+class NiParticles : public BSGeometry
+{
+};
+
+class NiParticleSystem : public NiParticles
+{
+};
+
+class BSStripParticleSystem : public NiParticleSystem
+{
+public:
+    virtual void OnVisible(NiCullingProcess& kCuller);   // slot 57 in the game
+};
+
+// src: PC_PDB_2019 0x141c62b90
+void BSStripParticleSystem::OnVisible(NiCullingProcess& kCuller)
+{
+    BSGeometry::OnVisible(kCuller);
 }
 }   // namespace f4m_141c62b90
 
@@ -486,13 +636,20 @@ Object* FUN_141c62ba0(Object* apThis)
 
 // @f4 0x141c62bd0
 namespace f4m_141c62bd0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c62a00();
+class NiObject;
 
-void FUN_141c62bd0(void)
+class BSStripParticleSystem
 {
-    FUN_141c62a00();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSStripParticleSystem {
+// src: PC_PDB_2019 0x141c62bd0
+NiObject* Create()
+{
+    return BSStripParticleSystem::CreateObject();
+}
 }
 }   // namespace f4m_141c62bd0
 
@@ -759,23 +916,51 @@ void FUN_141c62d10(NiPSysEmitter* self, NiStream* stream)
 
 // @f4 0x141c62e90
 namespace f4m_141c62e90 {
-void FUN_141c64ee0();
+class NiStream;
 
-void FUN_141c62e90(void)
+class NiPSysModifier
 {
-    FUN_141c64ee0();
-    return;
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class NiPSysEmitter : public NiPSysModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c62e90
+void NiPSysEmitter::LinkObject(NiStream& kStream)
+{
+    NiPSysModifier::LinkObject(kStream);
 }
 }   // namespace f4m_141c62e90
 
 // @f4 0x141c62ea0
 namespace f4m_141c62ea0 {
-void FUN_141c64f10();
+class NiStream;
 
-void FUN_141c62ea0(void)
+class NiPSysModifier
 {
-    FUN_141c64f10();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class NiPSysEmitter : public NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c62ea0
+bool NiPSysEmitter::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c62ea0
 

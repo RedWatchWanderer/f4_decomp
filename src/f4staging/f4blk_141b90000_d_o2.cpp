@@ -1387,21 +1387,26 @@ void FUN_141b9ddb0(BSGeometrySegmentData* thisPtr)
 
 // @f4 0x141b9dea0
 namespace f4m_141b9dea0 {
-extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
+class BSGeometrySegmentData
+{
+public:
+    struct DrawData;
 
-struct Table_141b9dea0 {
-    char unk00[0x20];
-    void** buckets;       // 20
-    unsigned int count;   // 28
-    unsigned int unk2c;   // 2c
-    unsigned int size;    // 30
+    virtual ~BSGeometrySegmentData();
+    void ClearDrawData();
+
+    char pad08[0x18];
+    BSGeometrySegmentData::DrawData* pSegmentDrawData;   // 0x20
+    unsigned int uiNumDraws;   // 0x28
+    char pad2C[0x4];
+    unsigned int uiTotalNumSegments;   // 0x30
 };
 
-// src: reasoned; clears every bucket and the element count. Name unknown.
-void FUN_141b9dea0(Table_141b9dea0* table)
+// src: PC_PDB_2019 0x141b9dea0
+void BSGeometrySegmentData::ClearDrawData()
 {
-    memset(table->buckets, 0, (unsigned long long)table->size * 8);
-    table->count = 0;
+    memset(pSegmentDrawData, 0, (unsigned long long)uiTotalNumSegments * 8);
+    uiNumDraws = 0;
 }
 }   // namespace f4m_141b9dea0
 

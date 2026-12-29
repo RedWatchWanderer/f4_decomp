@@ -6,8 +6,22 @@
 
 // @f4 0x142151240
 namespace f4m_142151240 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142151240() {
+namespace Scaleform {
+namespace Render {
+enum RenderTargetUse : int;
+
+class RenderTarget
+{
+public:
+    virtual ~RenderTarget();
+    virtual void SetInUse(RenderTargetUse inUse);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142151240
+void RenderTarget::SetInUse(RenderTargetUse inUse)
+{
+}
+}
 }
 }   // namespace f4m_142151240
 

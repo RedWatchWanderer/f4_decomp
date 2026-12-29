@@ -477,8 +477,15 @@ void FUN_141eedcf0(void* unused1, void* unused2, void** slot, void* value)
 
 // @f4 0x141eedd10
 namespace f4m_141eedd10 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141eedd10()
+class hkbManualSelectorGenerator
+{
+public:
+    virtual ~hkbManualSelectorGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x141eedd10
+bool hkbManualSelectorGenerator::canRecycleOutput() const
 {
     return true;
 }

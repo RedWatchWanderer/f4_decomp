@@ -148,20 +148,20 @@ void* FUN_14061e1e0(UnkObject* self) {
 
 // @f4 0x14061e1f0
 namespace f4m_14061e1f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
+class TESTopicInfo
+{
+public:
+    virtual ~TESTopicInfo();
+    unsigned short GetInfoIndex() const;
+
+    char pad08[0x38];
+    unsigned short iInfoIndex;   // 0x40
 };
 
-unsigned int FUN_14061e1f0(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x14061e1f0
+unsigned short TESTopicInfo::GetInfoIndex() const
+{
+    return iInfoIndex;
 }
 }   // namespace f4m_14061e1f0
 
@@ -353,61 +353,25 @@ void* FUN_14061e500(void* rcx)
 
 // @f4 0x14061e510
 namespace f4m_14061e510 {
-struct Record_14061e510
+struct DIALOGUE_DATA
 {
-    signed char unk00;
-    signed char unk01;
-    signed char unk02;
-    signed char unk03;
-    signed char unk04;
-    signed char unk05;
-    signed char unk06;
-    signed char unk07;
-    signed char unk08;
-    signed char unk09;
-    signed char unk0a;
-    signed char unk0b;
-    signed char unk0c;
-    signed char unk0d;
-    signed char unk0e;
-    signed char unk0f;
-    signed char unk10;
-    signed char unk11;
-    signed char unk12;
-    signed char unk13;
-    signed char unk14;
-    signed char unk15;
-    signed char unk16;
-    signed char unk17;
-    signed char unk18;
-    signed char unk19;
-    signed char unk1a;
-    signed char unk1b;
-    signed char unk1c;
-    signed char unk1d;
-    signed char unk1e;
-    signed char unk1f;
-    signed char unk20;
-    signed char unk21;
-    signed char unk22;
-    signed char unk23;
-    signed char unk24;
-    signed char unk25;
-    signed char unk26;
-    signed char unk27;
-    signed char unk28;
-    signed char unk29;
-    signed char unk2a;
-    signed char unk2b;
-    signed char unk2c;
-    signed char unk2d;
-    signed char unk2e;
-    signed char unk2f;
-    signed char flags;
+    char cFlags;   // 0x0
 };
-int FUN_14061e510(const Record_14061e510* record)
+
+class TESTopic
 {
-    return record->flags & 0x1;
+public:
+    virtual ~TESTopic();
+    bool QDoAllBeforeRepeating() const;
+
+    char pad08[0x28];
+    DIALOGUE_DATA m_Data;   // 0x30
+};
+
+// src: PC_PDB_2019 0x14061e510
+bool TESTopic::QDoAllBeforeRepeating() const
+{
+    return m_Data.cFlags & 0x1;
 }
 }   // namespace f4m_14061e510
 
@@ -465,13 +429,29 @@ unsigned short GetEntrySecondValue(const Entry_14061e540* entries, unsigned shor
 
 // @f4 0x14061e550
 namespace f4m_14061e550 {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
+class TESTopic
+{
+public:
+    class InfoTree
+    {
+    public:
+        struct Node
+        {
+            char pad00[0x2];
+            unsigned short usRight;   // 0x2
+        };
+
+        unsigned short QFirstRoot() const;
+
+        TESTopic::InfoTree::Node Roots;   // 0x0
+    };
+
 };
 
-unsigned int FUN_14061e550(UnkObject* self) {
-    return self->unk02;
+// src: PC_PDB_2019 0x14061e550
+unsigned short TESTopic::InfoTree::QFirstRoot() const
+{
+    return Roots.usRight;
 }
 }   // namespace f4m_14061e550
 
@@ -548,15 +528,27 @@ void* FUN_14061e5b0(void* self) { return self; }
 
 // @f4 0x14061e5c0
 namespace f4m_14061e5c0 {
-struct Object_14061e5c0
+class TESTopic
 {
-    uint16_t value; // 0x00
+public:
+    class InfoTree
+    {
+    public:
+        struct Node
+        {
+            unsigned short QLeft() const;
+
+            unsigned short usLeft;   // 0x0
+        };
+
+    };
+
 };
 
-// Returns the 16-bit field at offset 0x0.
-uint32_t FUN_14061e5c0(const Object_14061e5c0* object)
+// src: PC_PDB_2019 0x14061e5c0
+unsigned short TESTopic::InfoTree::Node::QLeft() const
 {
-    return object->value;
+    return usLeft;
 }
 }   // namespace f4m_14061e5c0
 
@@ -586,13 +578,28 @@ void* FUN_14061e5e0(UnkObject* self) {
 
 // @f4 0x14061e5f0
 namespace f4m_14061e5f0 {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
+class TESTopic
+{
+public:
+    class InfoTree
+    {
+    public:
+        struct Node
+        {
+            unsigned short QRight() const;
+
+            char pad00[0x2];
+            unsigned short usRight;   // 0x2
+        };
+
+    };
+
 };
 
-unsigned int FUN_14061e5f0(UnkObject* self) {
-    return self->unk02;
+// src: PC_PDB_2019 0x14061e5f0
+unsigned short TESTopic::InfoTree::Node::QRight() const
+{
+    return usRight;
 }
 }   // namespace f4m_14061e5f0
 

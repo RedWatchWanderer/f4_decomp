@@ -6,9 +6,19 @@
 
 // @f4 0x1419ec040
 namespace f4m_1419ec040 {
-// _handleError reports a lexical error token to the caller.
-int FUN_1419ec040(char const* desc) {
-    return 12;
+class hkXmlLexAnalyzer
+{
+public:
+    enum Token { TOKEN_START_BLOCK, TOKEN_START_QBLOCK, TOKEN_TEXT, TOKEN_WHITESPACE, TOKEN_COMMENT, TOKEN_EOF, TOKEN_END_BLOCK, TOKEN_END_QBLOCK, TOKEN_IDENTIFIER, TOKEN_EQUALS, TOKEN_QUOTED_STRING, TOKEN_SLASH, TOKEN_ERROR, TOKEN_COUNT_OF };
+
+protected:
+    hkXmlLexAnalyzer::Token _handleError(const char* desc);
+};
+
+// src: PC_PDB_2019 0x1419ec040
+hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_handleError(const char* desc)
+{
+    return hkXmlLexAnalyzer::TOKEN_ERROR;
 }
 }   // namespace f4m_1419ec040
 

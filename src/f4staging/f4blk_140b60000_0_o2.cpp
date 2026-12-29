@@ -64,15 +64,22 @@ void Menu_140b60360::FUN_140b60360()
 
 // @f4 0x140b60440
 namespace f4m_140b60440 {
-// src: reasoned name
-
-void FUN_140b6db30();
-void* FUN_140b6dc10();
-
-void* FUN_140b60440()
+class StartMenuBase
 {
-    FUN_140b6db30();
-    return FUN_140b6dc10();
+protected:
+    void UpdateModManager_RenderLock();
+};
+
+namespace ModManager {
+void ProcessPendingImageLoads();
+void CleanUpTextureData();
+}
+
+// src: PC_PDB_2019 0x140b60440
+void StartMenuBase::UpdateModManager_RenderLock()
+{
+    ModManager::ProcessPendingImageLoads();
+    ModManager::CleanUpTextureData();
 }
 }   // namespace f4m_140b60440
 
@@ -103,9 +110,19 @@ void FUN_140b60480(char* arg0)
 
 // @f4 0x140b604a0
 namespace f4m_140b604a0 {
-extern uint8_t DAT_145a67a14;
+extern bool DAT_145a67a14;   // ModManager::_ChangedPluginOrder
 
-int FUN_140b604a0() { return DAT_145a67a14; }
+class StartMenuBase
+{
+protected:
+    bool HasModPluginOrderChanged();
+};
+
+// src: PC_PDB_2019 0x140b604a0
+bool StartMenuBase::HasModPluginOrderChanged()
+{
+    return DAT_145a67a14;
+}
 }   // namespace f4m_140b604a0
 
 // @f4 0x140b604b0

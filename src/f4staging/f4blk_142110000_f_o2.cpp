@@ -110,9 +110,19 @@ extern "C" void FUN_14211f0c0(void* self, void* a, uint8_t b)
 
 // @f4 0x14211f1a0
 namespace f4m_14211f1a0 {
-// Does nothing (an empty override or callback).
-void FUN_14211f1a0()
+namespace Scaleform {
+namespace HeapMH {
+class AllocEngineMH
 {
+public:
+    void FreeAll();
+};
+
+// src: PC_PDB_2019 0x14211f1a0
+void AllocEngineMH::FreeAll()
+{
+}
+}
 }
 }   // namespace f4m_14211f1a0
 

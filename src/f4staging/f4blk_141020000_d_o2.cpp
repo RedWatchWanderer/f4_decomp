@@ -393,20 +393,27 @@ void FUN_14102df80()
 
 // @f4 0x14102dfa0
 namespace f4m_14102dfa0 {
-// The object returned by the lookup.  src: reasoned name
-struct LookupResult {
-    char pad00[0x0a];
-    uint8_t flag;   // +0x0a
+class TESObjectREFR;
+
+struct CombatSearchDoor
+{
+    char pad00[0xa];
+    bool bReserved;   // 0xA
 };
 
-LookupResult* FUN_14102dd70(void* self, void* arg);
-
-// Marks the looked-up object.  src: reasoned name
-void FUN_14102dfa0(void* self, void* arg)
+class CombatGroup
 {
-    LookupResult* result = FUN_14102dd70(self, arg);
+public:
+    CombatSearchDoor* GetCombatSearchDoor(TESObjectREFR* apDoor);
+    void ReserveSearchDoor(TESObjectREFR* apDoor);
+};
+
+// src: PC_PDB_2019 0x14102dfa0
+void CombatGroup::ReserveSearchDoor(TESObjectREFR* apDoor)
+{
+    CombatSearchDoor* result = GetCombatSearchDoor(apDoor);
     if (result != NULL)
-        result->flag = 1;
+        result->bReserved = true;
 }
 }   // namespace f4m_14102dfa0
 

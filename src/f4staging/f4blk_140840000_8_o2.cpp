@@ -5,20 +5,28 @@
 
 // @f4 0x140848120
 namespace f4m_140848120 {
-extern float DAT_145ac7a08;  // the current game time, in seconds
+extern float DAT_145ac7a08;   // AITimer::fTimer
 
-// src: reasoned name. A timed object with its end time at +0x3c.
-struct TimedCheck {
-    char unk00[0x3c];
-    float endTime;  // 3C
+class AITimeStamp
+{
+public:
+    float fTimeStamp;   // 0x0
 };
 
-bool FUN_140848160(TimedCheck* check);  // the check
-
-// src: reasoned name. Whether the time is up and the check passes.
-bool FUN_140848120(TimedCheck* check)
+class CombatBehaviorContextChargingMovement
 {
-    return !(check->endTime - DAT_145ac7a08 > 0.0f) && FUN_140848160(check);
+public:
+    bool QCanSideswipe() const;
+    bool QCanStartSideswipe() const;
+
+    char pad00[0x3c];
+    AITimeStamp AllowSideswipe;   // 0x3C
+};
+
+// src: PC_PDB_2019 0x140848120
+bool CombatBehaviorContextChargingMovement::QCanStartSideswipe() const
+{
+    return !(AllowSideswipe.fTimeStamp - DAT_145ac7a08 > 0.0f) && QCanSideswipe();
 }
 }   // namespace f4m_140848120
 

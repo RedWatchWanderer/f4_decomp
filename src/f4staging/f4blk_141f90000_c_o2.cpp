@@ -31,33 +31,73 @@ void FUN_141f9c050(int64_t argument1,uint64_t argument2)
 
 // @f4 0x141f9c0c0
 namespace f4m_141f9c0c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9c0c0() {
+class hknpWorld;
+
+class hknpVehicleLinearCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleLinearCastWheelCollide();
+    virtual void addToWorld(hknpWorld* world);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141f9c0c0
+void hknpVehicleLinearCastWheelCollide::addToWorld(hknpWorld* world)
+{
 }
 }   // namespace f4m_141f9c0c0
 
 // @f4 0x141f9c0d0
 namespace f4m_141f9c0d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9c0d0() {
+class hknpVehicleLinearCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleLinearCastWheelCollide();
+    virtual void removeFromWorld();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141f9c0d0
+void hknpVehicleLinearCastWheelCollide::removeFromWorld()
+{
 }
 }   // namespace f4m_141f9c0d0
 
 // @f4 0x141f9c0e0
 namespace f4m_141f9c0e0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9c0e0() {
+class hknpVehicleLinearCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleLinearCastWheelCollide();
+    virtual void setCollisionFilterInfo(unsigned int filterInfo);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141f9c0e0
+void hknpVehicleLinearCastWheelCollide::setCollisionFilterInfo(unsigned int filterInfo)
+{
 }
 }   // namespace f4m_141f9c0e0
 
 // @f4 0x141f9c0f0
 namespace f4m_141f9c0f0 {
-void FUN_141f9c100();
+class hknpVehicleInstance;
 
-void FUN_141f9c0f0(void)
+class hknpVehicleWheelCollide
 {
-    FUN_141f9c100();
-    return;
+public:
+    struct CollisionDetectionWheelOutput;
+};
+
+class hknpVehicleLinearCastWheelCollide
+{
+public:
+    virtual ~hknpVehicleLinearCastWheelCollide();
+    void centerWheelContactPoint(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo) const;
+    virtual void wheelCollideCallback(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141f9c0f0
+void hknpVehicleLinearCastWheelCollide::wheelCollideCallback(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo)
+{
+    centerWheelContactPoint(vehicle, wheelIndex, cdInfo);
 }
 }   // namespace f4m_141f9c0f0
 

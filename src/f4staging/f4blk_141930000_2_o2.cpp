@@ -353,14 +353,29 @@ void __cdecl hkVariantDataUtil::setInt( hkClassMember::Type type, void* data, hk
 
 // @f4 0x141932840
 namespace f4m_141932840 {
-void FUN_1419327c0(int code, void* arg, void* arg2);
-
-void FUN_141932840(int code, int value, void* arg, void* arg2)
+class hkClassMember
 {
-    if (code == 0x18 || code == 0x1f)
-        FUN_1419327c0(value, arg, arg2);
+public:
+    enum Type
+    {
+        TYPE_ENUM = 24,
+        TYPE_FLAGS = 31,
+    };   // only the values used here
+};
+
+struct hkVariantDataUtil
+{
+    static void setInt(hkClassMember::Type, void*, __int64);
+    static void setInt(hkClassMember::Type type, hkClassMember::Type subType, void* data, __int64 value);
+};
+
+// src: PC_PDB_2019 0x141932840
+void hkVariantDataUtil::setInt(hkClassMember::Type type, hkClassMember::Type subType, void* data, __int64 value)
+{
+    if (type == hkClassMember::TYPE_ENUM || type == hkClassMember::TYPE_FLAGS)
+        hkVariantDataUtil::setInt(subType, data, value);
     else
-        FUN_1419327c0(code, arg, arg2);
+        hkVariantDataUtil::setInt(type, data, value);
 }
 }   // namespace f4m_141932840
 

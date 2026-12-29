@@ -816,19 +816,25 @@ uint64_t FUN_14243d7c0(const Object_14243d7c0* object)
 
 // @f4 0x14243d7d0
 namespace f4m_14243d7d0 {
-struct Record_14243d7d0
+namespace Scaleform {
+namespace Render {
+enum MeshCacheListType : int;
+
+class MeshCacheItem
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
+public:
+    MeshCacheListType GetListType() const;
+
+    char pad00[0x18];
+    MeshCacheListType ListType;   // 0x18
 };
-int FUN_14243d7d0(const Record_14243d7d0* record)
+
+// src: PC_PDB_2019 0x14243d7d0
+MeshCacheListType MeshCacheItem::GetListType() const
 {
-    return record->unk18;
+    return ListType;
+}
+}
 }
 }   // namespace f4m_14243d7d0
 
@@ -843,25 +849,30 @@ int FUN_14243d7e0()
 
 // @f4 0x14243d7f0
 namespace f4m_14243d7f0 {
-struct Record_14243d7f0
+namespace Scaleform {
+namespace Render {
+class MeshCache
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
+public:
+    enum AllocResult : int;
 };
-int FUN_14243d7f0(const Record_14243d7f0* record)
+
+class ComplexMeshVertexOutput
 {
-    return record->unk30;
+public:
+    virtual ~ComplexMeshVertexOutput();
+    MeshCache::AllocResult GetResult() const;
+
+    char pad08[0x28];
+    MeshCache::AllocResult AllocState;   // 0x30
+};
+
+// src: PC_PDB_2019 0x14243d7f0
+MeshCache::AllocResult ComplexMeshVertexOutput::GetResult() const
+{
+    return AllocState;
+}
+}
 }
 }   // namespace f4m_14243d7f0
 

@@ -161,12 +161,18 @@ float FUN_140d865d0(uint8_t* a0)
 
 // @f4 0x140d86610
 namespace f4m_140d86610 {
-void FUN_140d866a0();
-
-void FUN_140d86610(void)
+class Actor
 {
-    FUN_140d866a0();
-    return;
+public:
+    virtual ~Actor();
+    float GetHeight() const;
+    virtual float GetActorHeightOrRefBound() const;   // slot 104 in the game
+};
+
+// src: PC_PDB_2019 0x140d86610
+float Actor::GetActorHeightOrRefBound() const
+{
+    return GetHeight();
 }
 }   // namespace f4m_140d86610
 

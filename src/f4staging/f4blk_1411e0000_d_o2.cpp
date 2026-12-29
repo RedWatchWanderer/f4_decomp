@@ -403,9 +403,17 @@ void FUN_1411ed740(Object* apArg1)
 
 // @f4 0x1411eda30
 namespace f4m_1411eda30 {
-class CombatPathingRequest;
+class CombatNavmeshSearch;
 
-bool FUN_1411eda30(const CombatPathingRequest*)
+class CombatPathingRequest
+{
+public:
+    virtual ~CombatPathingRequest();
+    virtual bool SetupSearch(CombatNavmeshSearch*);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1411eda30
+bool CombatPathingRequest::SetupSearch(CombatNavmeshSearch*)
 {
     return true;
 }
@@ -504,9 +512,17 @@ void FUN_1411eda60(Owner_1411eda60* owner, Source_1411eda60** source)
 
 // @f4 0x1411edad0
 namespace f4m_1411edad0 {
-class CombatPathingRequest;
+class CombatNavmeshSearch;
 
-void FUN_1411edad0(CombatPathingRequest*)
+class CombatPathingRequest
+{
+public:
+    virtual ~CombatPathingRequest();
+    virtual void FinishedSearch(CombatNavmeshSearch* apSearch);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1411edad0
+void CombatPathingRequest::FinishedSearch(CombatNavmeshSearch* apSearch)
 {
 }
 }   // namespace f4m_1411edad0
@@ -701,9 +717,15 @@ void FUN_1411edc80(uint8_t* self, uint8_t* a1)
 
 // @f4 0x1411edd20
 namespace f4m_1411edd20 {
-class CombatPathingRequestCovered;
+class CombatPathingRequest
+{
+public:
+    virtual ~CombatPathingRequest();
+    virtual unsigned int GetBuilderType() const;   // slot 14 in the game
+};
 
-int FUN_1411edd20(const CombatPathingRequestCovered*)
+// src: PC_PDB_2019 0x1411edd20
+unsigned int CombatPathingRequest::GetBuilderType() const
 {
     return 0;
 }
@@ -711,11 +733,23 @@ int FUN_1411edd20(const CombatPathingRequestCovered*)
 
 // @f4 0x1411edd30
 namespace f4m_1411edd30 {
-class CombatPathingRequest;
+template <class T, class U>
+class BSTSmartPointer;
+class BSPathingSolution;
+struct BSTSmartPointerIntrusiveRefCount;
+class CombatPathBuilder;
 
-int FUN_1411edd30(const CombatPathingRequest*)
+class CombatPathingRequest
 {
-    return 0;
+public:
+    virtual ~CombatPathingRequest();
+    virtual CombatPathBuilder* CreateBuilder(BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> const&);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1411edd30
+CombatPathBuilder* CombatPathingRequest::CreateBuilder(BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> const&)
+{
+    return NULL;
 }
 }   // namespace f4m_1411edd30
 

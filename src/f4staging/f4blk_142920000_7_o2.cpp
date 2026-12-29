@@ -174,18 +174,34 @@ void FUN_142927840(BSSystemMonitor *worker) {
 
 // @f4 0x142927c10
 namespace f4m_142927c10 {
-struct Object_142927c10 {
-    char pad00[0x50];
-    void* worker;  // 50
-};
-void FUN_141b14810(uint32_t size);
-void FUN_142927590(void* worker);
-
-// Reserves 1 MB through FUN_141b14810, then runs FUN_142927590 on the worker at +0x50; answers 0.
-uint32_t FUN_142927c10(Object_142927c10* object)
+class ScrapHeap
 {
-    FUN_141b14810(0x100000);
-    FUN_142927590(object->worker);
+public:
+    static void SetMaxMemory(unsigned int auiMaxMemory);
+};
+
+class BSSystemMonitor
+{
+public:
+    class SocketThread
+    {
+    public:
+        virtual ~SocketThread();
+        virtual unsigned int ThreadProc();   // slot 1 in the game
+
+        char pad08[0x48];
+        BSSystemMonitor* pMonitor;   // 0x50
+    };
+
+private:
+    void DoSocketThreadProc();
+};
+
+// src: PC_PDB_2019 0x142927c10
+unsigned int BSSystemMonitor::SocketThread::ThreadProc()
+{
+    ScrapHeap::SetMaxMemory(0x100000);
+    pMonitor->DoSocketThreadProc();
     return 0;
 }
 }   // namespace f4m_142927c10

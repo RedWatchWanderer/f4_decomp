@@ -6,45 +6,77 @@
 
 // @f4 0x1420141c0
 namespace f4m_1420141c0 {
-void FUN_142015770();
+namespace hkaPredictiveBlockCompression {
+struct Block;
+}
 
-void FUN_1420141c0(void)
+namespace hkaPredictiveBlockCompression {
+namespace ScalarEncoder {
+unsigned char* encodeBlock(hkaPredictiveBlockCompression::Block* data, int nframes, int nchannels, unsigned char* out);
+}
+}
+
+namespace hkaPredictiveBlockCompression {
+// src: PC_PDB_2019 0x1420141c0
+unsigned char* encodeBlock(Block* data, int nframes, int nchannels, unsigned char* out)
 {
-    FUN_142015770();
-    return;
+    return f4m_1420141c0::hkaPredictiveBlockCompression::ScalarEncoder::encodeBlock(data, nframes, nchannels, out);
+}
 }
 }   // namespace f4m_1420141c0
 
 // @f4 0x1420141d0
 namespace f4m_1420141d0 {
-void FUN_1420150e0();
+namespace hkaPredictiveBlockCompression {
+struct Block;
+}
 
-void FUN_1420141d0(void)
+namespace hkaPredictiveBlockCompression {
+namespace ScalarDecoder {
+const unsigned char* decodeWholeBlock(const unsigned char* data, hkaPredictiveBlockCompression::Block* block);
+}
+}
+
+namespace hkaPredictiveBlockCompression {
+// src: PC_PDB_2019 0x1420141d0
+const unsigned char* decodeWholeBlock(const unsigned char* data, Block* block)
 {
-    FUN_1420150e0();
-    return;
+    return f4m_1420141d0::hkaPredictiveBlockCompression::ScalarDecoder::decodeWholeBlock(data, block);
+}
 }
 }   // namespace f4m_1420141d0
 
 // @f4 0x1420141e0
 namespace f4m_1420141e0 {
-void FUN_142014200();
+namespace hkaPredictiveBlockCompression {
+namespace ScalarDecoder {
+const unsigned char* decodeSingleFrame(const unsigned char* data, int whichFrame, short* out);
+}
+}
 
-void FUN_1420141e0(void)
+namespace hkaPredictiveBlockCompression {
+// src: PC_PDB_2019 0x1420141e0
+const unsigned char* decodeSingleFrame(const unsigned char* data, int whichFrame, short* frameData)
 {
-    FUN_142014200();
-    return;
+    return f4m_1420141e0::hkaPredictiveBlockCompression::ScalarDecoder::decodeSingleFrame(data, whichFrame, frameData);
+}
 }
 }   // namespace f4m_1420141e0
 
 // @f4 0x1420141f0
 namespace f4m_1420141f0 {
-void FUN_142014960();
+namespace hkaPredictiveBlockCompression {
+namespace ScalarDecoder {
+const unsigned char* decodeAdjacentFrames(const unsigned char* data, int whichFrame, short* out);
+}
+}
 
-void FUN_1420141f0(void)
+namespace hkaPredictiveBlockCompression {
+// src: PC_PDB_2019 0x1420141f0
+const unsigned char* decodeAdjacentFrames(const unsigned char* data, int whichFrame, short* frameData)
 {
-    FUN_142014960();
-    return;
+    return f4m_1420141f0::hkaPredictiveBlockCompression::ScalarDecoder::decodeAdjacentFrames(data, whichFrame, frameData);
+}
 }
 }   // namespace f4m_1420141f0
 

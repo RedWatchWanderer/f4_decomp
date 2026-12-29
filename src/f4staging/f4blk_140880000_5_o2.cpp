@@ -673,22 +673,26 @@ void FUN_140885810(Obj* self, int a) { FUN_142936d38(self->m_arr, 0, a); }
 
 // @f4 0x140885820
 namespace f4m_140885820 {
-// src: reasoned name. The fields this function touches.
-struct Record_140885820 {
-    char unk0[0x48];
-    uint32_t mask;  // 48
-};
-
-// src: reasoned name. What is tested against the mask.
-struct MaskedThing {
-    char unk00[8];
-    uint32_t bits;  // 08
-};
-
-// src: reasoned name. Whether the thing has any of the record's mask bits.
-bool FUN_140885820(const Record_140885820* record, const MaskedThing* thing)
+class CombatBlackboardFlag
 {
-    if (thing && (thing->bits & record->mask) > 0) {
+public:
+    char pad00[0x8];
+    unsigned int uiFlag;   // 0x8
+};
+
+class CombatBlackboard
+{
+public:
+    bool CheckFlag(const CombatBlackboardFlag* apFlag) const;
+
+    char pad00[0x48];
+    unsigned int uiFlags;   // 0x48
+};
+
+// src: PC_PDB_2019 0x140885820
+bool CombatBlackboard::CheckFlag(const CombatBlackboardFlag* apFlag) const
+{
+    if (apFlag && (apFlag->uiFlag & uiFlags) > 0) {
         return true;
     }
     return false;
@@ -697,8 +701,15 @@ bool FUN_140885820(const Record_140885820* record, const MaskedThing* thing)
 
 // @f4 0x140885840
 namespace f4m_140885840 {
-// Does nothing (an empty override or callback).
-void FUN_140885840()
+class CombatMovementRequest
+{
+public:
+    virtual ~CombatMovementRequest();
+    virtual void Clear();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140885840
+void CombatMovementRequest::Clear()
 {
 }
 }   // namespace f4m_140885840

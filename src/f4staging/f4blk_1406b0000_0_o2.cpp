@@ -1028,8 +1028,15 @@ void FUN_1406b0df0(Arr_1406b0df0* arr, uint32_t index, uint32_t count) {
 
 // @f4 0x1406b0ec0
 namespace f4m_1406b0ec0 {
-// Does nothing (an empty override or callback).
-void FUN_1406b0ec0()
+class ObjectListItem
+{
+public:
+    virtual ~ObjectListItem();
+    virtual void Save();   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1406b0ec0
+void ObjectListItem::Save()
 {
 }
 }   // namespace f4m_1406b0ec0

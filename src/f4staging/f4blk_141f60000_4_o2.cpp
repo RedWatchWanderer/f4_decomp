@@ -89,12 +89,19 @@ void* AllocAndConstruct_141f643b0(void* arg) {
 
 // @f4 0x141f64400
 namespace f4m_141f64400 {
-void FUN_141f647d0();
-
-void FUN_141f64400(void)
+class BSCyclicBlendTransitionGenerator
 {
-    FUN_141f647d0();
-    return;
+public:
+    virtual ~BSCyclicBlendTransitionGenerator();
+    virtual int getMaxNumChildren(int);   // slot 11 in the game
+private:
+    int GetCurrentNumberOfChildren() const;
+};
+
+// src: PC_PDB_2019 0x141f64400
+int BSCyclicBlendTransitionGenerator::getMaxNumChildren(int)
+{
+    return GetCurrentNumberOfChildren();
 }
 }   // namespace f4m_141f64400
 
@@ -328,9 +335,15 @@ void FUN_141f646a0(BSCyclicBlendTransitionGenerator* object, void* unused, void*
 
 // @f4 0x141f646c0
 namespace f4m_141f646c0 {
-class BSCyclicBlendTransitionGenerator;
+class BSCyclicBlendTransitionGenerator
+{
+public:
+    virtual ~BSCyclicBlendTransitionGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
 
-bool FUN_141f646c0(const BSCyclicBlendTransitionGenerator*)
+// src: PC_PDB_2019 0x141f646c0
+bool BSCyclicBlendTransitionGenerator::canRecycleOutput() const
 {
     return true;
 }
@@ -443,12 +456,25 @@ fail:
 
 // @f4 0x141f647d0
 namespace f4m_141f647d0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
+class hkbGenerator;
+
+class BSCyclicBlendTransitionGenerator
+{
+public:
+    virtual ~BSCyclicBlendTransitionGenerator();
+private:
+    int GetCurrentNumberOfChildren() const;
+
+public:
+    char pad08[0x88];
+    hkbGenerator* m_pBlenderGenerator;   // 0x90
 };
 
-bool FUN_141f647d0(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x141f647d0
+int BSCyclicBlendTransitionGenerator::GetCurrentNumberOfChildren() const
+{
+    return m_pBlenderGenerator != NULL;
+}
 }   // namespace f4m_141f647d0
 
 // @f4 0x141f64b60

@@ -22,21 +22,27 @@ int ClampToThreeStates(int value)
 
 // @f4 0x14259f540
 namespace f4m_14259f540 {
-extern void* DAT_1438b0988;
+extern const char* DAT_1438b0988;   // pProductNameC
 
-void* FUN_14259f540()
+namespace BSPlatform {
+// src: PC_PDB_2019 0x14259f540
+const char* GetProductName()
 {
     return DAT_1438b0988;
+}
 }
 }   // namespace f4m_14259f540
 
 // @f4 0x14259f550
 namespace f4m_14259f550 {
-extern void* DAT_1438b0990;
+extern const char* DAT_1438b0990;   // pCreationCreditsIdC
 
-void* FUN_14259f550()
+namespace BSPlatform {
+// src: PC_PDB_2019 0x14259f550
+const char* GetVirtualCurrencyId()
 {
     return DAT_1438b0990;
+}
 }
 }   // namespace f4m_14259f550
 

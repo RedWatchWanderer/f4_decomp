@@ -1011,29 +1011,42 @@ int GetAdjustedLevel(const uint8_t* data, void* context)
 
 // @f4 0x1400b7e10
 namespace f4m_1400b7e10 {
-struct S_1400b7e10 {
-    unsigned char unk00[0x10];
-    unsigned char flags;  // 0x10
-    unsigned int unk14;   // 0x14
+struct REFR_LOCK
+{
+    void SetLocked(bool abLocked);
+
+    char pad00[0x10];
+    char cFlags;   // 0x10
+    char pad11[0x3];
+    unsigned int uiNumTries;   // 0x14
 };
 
-void FUN_1400b7e10(S_1400b7e10* self, bool set)
+// src: PC_PDB_2019 0x1400b7e10
+void REFR_LOCK::SetLocked(bool abLocked)
 {
-    if (set) {
-        self->flags |= 1;
+    if (abLocked) {
+        cFlags |= 1;
     } else {
-        self->flags &= 0xfe;
-        self->unk14 = 0;
+        cFlags &= 0xfe;
+        uiNumTries = 0;
     }
 }
 }   // namespace f4m_1400b7e10
 
 // @f4 0x1400b7e90
 namespace f4m_1400b7e90 {
-bool FUN_1400b7e90(unsigned int x)
+enum LOCK_LEVEL : int;
+
+struct REFR_LOCK
 {
-    if (((x - 5u) & ~3u) == 0) {
-        if (x != 6u)
+    static bool IsInaccessible(LOCK_LEVEL aeLevel);
+};
+
+// src: PC_PDB_2019 0x1400b7e90
+bool REFR_LOCK::IsInaccessible(LOCK_LEVEL aeLevel)
+{
+    if (((aeLevel - 5u) & ~3u) == 0) {
+        if (aeLevel != 6u)
             return true;
     }
     return false;

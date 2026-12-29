@@ -299,17 +299,24 @@ void FUN_142288700(Object* apArg1)
 
 // @f4 0x142288710
 namespace f4m_142288710 {
-// Scaleform::Render::Font layout (relevant prefix): Ascent is a float at offset 0x10.
-struct FontFields
+namespace Scaleform {
+namespace Render {
+class Font
 {
-    char     _pad[0x10];
-    float    Ascent;
+public:
+    virtual ~Font();
+    float GetAscent() const;
+
+    char pad08[0x8];
+    float Ascent;   // 0x10
 };
 
-// Return the Font's ascent metric.
-float FUN_142288710(const FontFields* thisPtr)
+// src: PC_PDB_2019 0x142288710
+float Font::GetAscent() const
 {
-    return thisPtr->Ascent;
+    return Ascent;
+}
+}
 }
 }   // namespace f4m_142288710
 
@@ -417,35 +424,81 @@ float FUN_142288790(const ValueState_142288790* state)
 
 // @f4 0x1422887c0
 namespace f4m_1422887c0 {
-struct Rec1422887c0_1422887c0 {
-    uint8_t unk00[0x22];   
-    uint16_t unk22;        
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
+{
+public:
+    struct LineData32
+    {
+        float GetBaseLineOffset() const;
+
+        char pad00[0x22];
+        unsigned short BaseLineOffset;   // 0x22
+    };
+
 };
 
-float FUN_1422887c0(Rec1422887c0_1422887c0* self)
+// src: PC_PDB_2019 0x1422887c0
+float LineBuffer::LineData32::GetBaseLineOffset() const
 {
-    return (float)self->unk22;
+    return (float)BaseLineOffset;
+}
+}
+}
 }
 }   // namespace f4m_1422887c0
 
 // @f4 0x1422887d0
 namespace f4m_1422887d0 {
-struct Rec1422887d0_1422887d0 {
-    uint8_t unk00[0x16];   
-    uint16_t unk16;        
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
+{
+public:
+    struct LineData8
+    {
+        float GetBaseLineOffset() const;
+
+        char pad00[0x16];
+        unsigned short BaseLineOffset;   // 0x16
+    };
+
 };
 
-float FUN_1422887d0(Rec1422887d0_1422887d0* self)
+// src: PC_PDB_2019 0x1422887d0
+float LineBuffer::LineData8::GetBaseLineOffset() const
 {
-    return (float)self->unk16;
+    return (float)BaseLineOffset;
+}
+}
+}
 }
 }   // namespace f4m_1422887d0
 
 // @f4 0x1422887e0
 namespace f4m_1422887e0 {
-float FUN_1422887e0(float* param)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct ImageDesc
 {
-	return param[6];
+    virtual ~ImageDesc();
+    float GetBaseLineX() const;
+
+    char pad08[0x10];
+    float BaseLineX;   // 0x18
+};
+
+// src: PC_PDB_2019 0x1422887e0
+float ImageDesc::GetBaseLineX() const
+{
+    return BaseLineX;
+}
+}
+}
 }
 }   // namespace f4m_1422887e0
 

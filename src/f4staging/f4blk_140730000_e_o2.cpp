@@ -9,8 +9,16 @@
 
 // @f4 0x14073e230
 namespace f4m_14073e230 {
-// Does nothing (an empty override or callback).
-void FUN_14073e230()
+class TESObjectREFR;
+
+class NavMesh
+{
+public:
+    void DeleteDoorPortalFromTriangle(const TESObjectREFR* apDoorRef);
+};
+
+// src: PC_PDB_2019 0x14073e230
+void NavMesh::DeleteDoorPortalFromTriangle(const TESObjectREFR* apDoorRef)
 {
 }
 }   // namespace f4m_14073e230

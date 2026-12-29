@@ -447,11 +447,17 @@ const NiRTTI* BSLines::GetRTTI() const
 
 // @f4 0x142976800
 namespace f4m_142976800 {
-class BSLines;
-
-BSLines* FUN_142976800(BSLines* self)
+class BSLines
 {
-    return self;
+public:
+    virtual ~BSLines();
+    virtual BSLines* IsLinesGeom();   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x142976800
+BSLines* BSLines::IsLinesGeom()
+{
+    return this;
 }
 }   // namespace f4m_142976800
 
@@ -599,23 +605,57 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 
 // @f4 0x142976af0
 namespace f4m_142976af0 {
-void FUN_141bb09f0();
+class NiStream;
 
-void FUN_142976af0(void)
+class BSGeometry
 {
-    FUN_141bb09f0();
-    return;
+public:
+    virtual ~BSGeometry();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSLines : public BSGeometry
+{
+};
+
+class BSDynamicLines : public BSLines
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x142976af0
+void BSDynamicLines::LinkObject(NiStream& kStream)
+{
+    BSGeometry::LinkObject(kStream);
 }
 }   // namespace f4m_142976af0
 
 // @f4 0x142976b00
 namespace f4m_142976b00 {
-void FUN_141bb0aa0();
+class NiStream;
 
-void FUN_142976b00(void)
+class BSGeometry
 {
-    FUN_141bb0aa0();
-    return;
+public:
+    virtual ~BSGeometry();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSLines : public BSGeometry
+{
+};
+
+class BSDynamicLines : public BSLines
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x142976b00
+bool BSDynamicLines::RegisterStreamables(NiStream& kStream)
+{
+    return BSGeometry::RegisterStreamables(kStream);
 }
 }   // namespace f4m_142976b00
 
@@ -666,9 +706,17 @@ void BSDynamicLines::FUN_142976b10(ObjectStream* stream)
 
 // @f4 0x142976b60
 namespace f4m_142976b60 {
-class BSDynamicLines;
+class NiObject;
 
-bool FUN_142976b60(const BSDynamicLines*)
+class BSDynamicLines
+{
+public:
+    virtual ~BSDynamicLines();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x142976b60
+bool BSDynamicLines::IsEqual(NiObject* pkObject)
 {
     return false;
 }

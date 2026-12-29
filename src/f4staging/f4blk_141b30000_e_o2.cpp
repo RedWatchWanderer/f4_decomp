@@ -200,8 +200,14 @@ void RemoveDotDots(char* pcPath)
 
 // @f4 0x141b3e530
 namespace f4m_141b3e530 {
-// Always false (a trivial override).
-bool FUN_141b3e530()
+class NiPath
+{
+public:
+    static bool Standardize(char* pcPath);
+};
+
+// src: PC_PDB_2019 0x141b3e530
+bool NiPath::Standardize(char* pcPath)
 {
     return false;
 }
@@ -690,8 +696,29 @@ uint64_t FUN_141b3ed80(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x141b3edc0
 namespace f4m_141b3edc0 {
-extern "C" int FUN_141b56bd0();
-bool FUN_141b3edc0() { return FUN_141b56bd0() == 0; }
+class BSSystemFile
+{
+public:
+    enum ErrorCode { EC_NONE, EC_INVALID_FILE, EC_NOT_EXIST, EC_ALREADY_EXISTS, EC_INVALID_PATH, EC_NO_PERMISSION, EC_FAILED };
+};
+
+class BSSystemDir
+{
+public:
+    static BSSystemFile::ErrorCode MakeDir(const char* apcPath);
+};
+
+class NiFile
+{
+protected:
+    static bool DefaultCreateDirectoryFunc(const char* pcDirName);
+};
+
+// src: PC_PDB_2019 0x141b3edc0
+bool NiFile::DefaultCreateDirectoryFunc(const char* pcDirName)
+{
+    return BSSystemDir::MakeDir(pcDirName) == BSSystemFile::EC_NONE;
+}
 }   // namespace f4m_141b3edc0
 
 // @f4 0x141b3ede0
@@ -783,12 +810,18 @@ PathParts::PathParts(const char* path) {
 
 // @f4 0x141b3ef10
 namespace f4m_141b3ef10 {
-void FUN_141b3ef80(void* a, void* b, uint64_t value);
-
-// Forwards with the value widened.
-void FUN_141b3ef10(void* a, void* b, uint32_t value)
+class NiFilename
 {
-    FUN_141b3ef80(a, b, value);
+public:
+    bool GetFullPath(char* pcFullPath, unsigned int uiStrLen) const;
+private:
+    bool Makepath(char* apcStr, unsigned __int64 auiStrLen) const;
+};
+
+// src: PC_PDB_2019 0x141b3ef10
+bool NiFilename::GetFullPath(char* pcFullPath, unsigned int uiStrLen) const
+{
+    return Makepath(pcFullPath, uiStrLen);
 }
 }   // namespace f4m_141b3ef10
 

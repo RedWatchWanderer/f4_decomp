@@ -83,38 +83,66 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams() {
 
 // @f4 0x142016990
 namespace f4m_142016990 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142016990() {
+class hkQsTransformf;
+
+class hkaPredictiveCompressedAnimation
+{
+public:
+    virtual ~hkaPredictiveCompressedAnimation();
+    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x142016990
+void hkaPredictiveCompressedAnimation::sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const
+{
 }
 }   // namespace f4m_142016990
 
 // @f4 0x1420169a0
 namespace f4m_1420169a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420169a0() {
+class hkaPredictiveCompressedAnimation
+{
+public:
+    virtual ~hkaPredictiveCompressedAnimation();
+    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1420169a0
+void hkaPredictiveCompressedAnimation::sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const
+{
 }
 }   // namespace f4m_1420169a0
 
 // @f4 0x1420169b0
 namespace f4m_1420169b0 {
-// hkaPredictiveCompressedAnimation::getNumOriginalFrames - returns the number
-// of original frames stored in m_numFrames at offset 0xa4.
-// src: PC_PDB_2019 0x1420169b0
-struct hkaPredictiveCompressedAnimation {
-    char m_padding[0xa4];
-    int m_numFrames;
+class hkaPredictiveCompressedAnimation
+{
+public:
+    virtual ~hkaPredictiveCompressedAnimation();
+    virtual int getNumOriginalFrames() const;   // slot 9 in the game
+
+    char pad08[0x9c];
+    int m_numFrames;   // 0xA4
 };
 
-int FUN_1420169b0(const hkaPredictiveCompressedAnimation* anim)
+// src: PC_PDB_2019 0x1420169b0
+int hkaPredictiveCompressedAnimation::getNumOriginalFrames() const
 {
-    return anim->m_numFrames;
+    return m_numFrames;
 }
 }   // namespace f4m_1420169b0
 
 // @f4 0x1420169c0
 namespace f4m_1420169c0 {
-// Fixed result: always reports four.
-int FUN_1420169c0()
+class hkaPredictiveCompressedAnimation
+{
+public:
+    virtual ~hkaPredictiveCompressedAnimation();
+    virtual int getNumDataChunks(unsigned int frame, float delta) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1420169c0
+int hkaPredictiveCompressedAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 4;
 }
@@ -271,8 +299,15 @@ int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const
 
 // @f4 0x142016b10
 namespace f4m_142016b10 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142016b10()
+class hkaPredictiveCompressedAnimation
+{
+public:
+    virtual ~hkaPredictiveCompressedAnimation();
+    virtual bool requiresSkeleton() const;   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x142016b10
+bool hkaPredictiveCompressedAnimation::requiresSkeleton() const
 {
     return true;
 }
@@ -280,35 +315,43 @@ bool FUN_142016b10()
 
 // @f4 0x142016b20
 namespace f4m_142016b20 {
-struct Object;
+class hkaSkeleton;
 
-struct Object
+class hkaPredictiveCompressedAnimation
 {
-    uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
+public:
+    virtual ~hkaPredictiveCompressedAnimation();
+    virtual const hkaSkeleton* getSkeleton() const;   // slot 19 in the game
+
+    char pad08[0xa8];
+    const hkaSkeleton* m_skeleton;   // 0xB0
 };
 
-
-void* FUN_142016b20(Object* apArg1)
+// src: PC_PDB_2019 0x142016b20
+const hkaSkeleton* hkaPredictiveCompressedAnimation::getSkeleton() const
 {
-    return apArg1->mb0;
+    return m_skeleton;
 }
 }   // namespace f4m_142016b20
 
 // @f4 0x142016b30
 namespace f4m_142016b30 {
-struct Object;
+class hkaSkeleton;
 
-struct Object
+class hkaPredictiveCompressedAnimation
 {
-    uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
+public:
+    virtual ~hkaPredictiveCompressedAnimation();
+    virtual void setSkeleton(const hkaSkeleton* skeleton);   // slot 20 in the game
+
+    char pad08[0xa8];
+    const hkaSkeleton* m_skeleton;   // 0xB0
 };
 
-
-void FUN_142016b30(Object* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x142016b30
+void hkaPredictiveCompressedAnimation::setSkeleton(const hkaSkeleton* skeleton)
 {
-    apArg1->mb0 = apArg2;
+    m_skeleton = skeleton;
 }
 }   // namespace f4m_142016b30
 

@@ -178,18 +178,22 @@ bool FUN_141caf180(State* self, uint32_t* frame, uint32_t* value)
 
 // @f4 0x141caf2a0
 namespace f4m_141caf2a0 {
-// Does nothing (an empty override or callback).
-void FUN_141caf2a0()
+namespace BSTextureStreamer {
+// src: PC_PDB_2019 0x141caf2a0
+void SetThreadAffinityEnabled(bool aEnabled)
 {
+}
 }
 }   // namespace f4m_141caf2a0
 
 // @f4 0x141caf2b0
 namespace f4m_141caf2b0 {
-// Always false (a trivial override).
-bool FUN_141caf2b0()
+namespace BSTextureStreamer {
+// src: PC_PDB_2019 0x141caf2b0
+bool CanUseHardwareDecompression(unsigned int aTextureSize)
 {
     return false;
+}
 }
 }   // namespace f4m_141caf2b0
 

@@ -80,7 +80,20 @@ HashSlot_14184a9c0* FUN_14184a9c0(HashTable_14184a9c0* table, HashSlot_14184a9c0
 
 // @f4 0x14184aa20
 namespace f4m_14184aa20 {
-void FUN_14184aa20()
+namespace hkcdSimdTreeUtils {
+struct Build
 {
+    struct EmptyRunnable
+    {
+        virtual ~EmptyRunnable();
+        virtual void run();   // slot 1 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x14184aa20
+void Build::EmptyRunnable::run()
+{
+}
 }
 }   // namespace f4m_14184aa20

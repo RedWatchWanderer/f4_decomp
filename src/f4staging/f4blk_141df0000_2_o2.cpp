@@ -674,9 +674,18 @@ void* FUN_141df2700(__int64, void* p)
 
 // @f4 0x141df2710
 namespace f4m_141df2710 {
-extern unsigned char DAT_14656f440[];
+class hkClass;
 
-void* FUN_141df2710()
+extern const hkClass DAT_14656f440;   // hkpLinearParametricCurveClass
+
+class hkpLinearParametricCurve
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141df2710
+const hkClass& hkpLinearParametricCurve::staticClass()
 {
     return DAT_14656f440;
 }

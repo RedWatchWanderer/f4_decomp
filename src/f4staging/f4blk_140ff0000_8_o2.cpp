@@ -1544,15 +1544,22 @@ void BSTTupleNiPoint3NiPoint3Array::Clear(bool freeMemory)
 
 // @f4 0x140ff8b80
 namespace f4m_140ff8b80 {
-struct Self140ff8b80 {
-    void* f0;
-    void* f1;
-    void* value;
+class CombatController;
+
+class CombatAimController
+{
+public:
+    virtual ~CombatAimController();
+    virtual void ClearCombatController();   // slot 14 in the game
+
+    char pad08[0x8];
+    CombatController* pCombatController;   // 0x10
 };
 
-void FUN_140ff8b80(Self140ff8b80* self)
+// src: PC_PDB_2019 0x140ff8b80
+void CombatAimController::ClearCombatController()
 {
-    self->value = nullptr;
+    pCombatController = NULL;
 }
 }   // namespace f4m_140ff8b80
 

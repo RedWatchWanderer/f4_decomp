@@ -28,12 +28,22 @@ extern "C" Cls_142452170* FUN_142452170(Cls_142452170* self, uint32_t flags)
 
 // @f4 0x1424521b0
 namespace f4m_1424521b0 {
-void FUN_1424523e0();
-
-void FUN_1424521b0(void)
+namespace Scaleform {
+namespace Render {
+class Rasterizer
 {
-    FUN_1424523e0();
-    return;
+public:
+    virtual ~Rasterizer();
+    void LineTo(float x, float y);
+    virtual void AddVertex(float x, float y);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1424521b0
+void Rasterizer::AddVertex(float x, float y)
+{
+    LineTo(x, y);
+}
+}
 }
 }   // namespace f4m_1424521b0
 
@@ -129,9 +139,20 @@ extern "C" void FUN_1424522c0(Cls_1424522c0* self)
 
 // @f4 0x142452320
 namespace f4m_142452320 {
-// Does nothing (an empty override or callback).
-void FUN_142452320()
+namespace Scaleform {
+namespace Render {
+class Rasterizer
 {
+public:
+    virtual ~Rasterizer();
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x142452320
+void Rasterizer::FinalizePath(unsigned int, unsigned int, bool, bool)
+{
+}
+}
 }
 }   // namespace f4m_142452320
 
@@ -251,36 +272,82 @@ float FUN_142452340(const void* self)
 
 // @f4 0x142452350
 namespace f4m_142452350 {
-// Does nothing (an empty override or callback).
-void FUN_142452350()
+namespace Scaleform {
+namespace Render {
+struct TessMesh;
+
+class Rasterizer
 {
+public:
+    virtual ~Rasterizer();
+    virtual void GetMesh(unsigned int, TessMesh*) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x142452350
+void Rasterizer::GetMesh(unsigned int, TessMesh*) const
+{
+}
+}
 }
 }   // namespace f4m_142452350
 
 // @f4 0x142452360
 namespace f4m_142452360 {
-// Returns a null value for this interface slot.
-int FUN_142452360()
+namespace Scaleform {
+namespace Render {
+class Rasterizer
+{
+public:
+    virtual ~Rasterizer();
+    virtual unsigned int GetMeshCount() const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x142452360
+unsigned int Rasterizer::GetMeshCount() const
 {
     return 0;
+}
+}
 }
 }   // namespace f4m_142452360
 
 // @f4 0x142452370
 namespace f4m_142452370 {
-// Returns a null value for this interface slot.
-int FUN_142452370()
+namespace Scaleform {
+namespace Render {
+class Rasterizer
+{
+public:
+    virtual ~Rasterizer();
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x142452370
+unsigned int Rasterizer::GetMeshTriangleCount(unsigned int) const
 {
     return 0;
+}
+}
 }
 }   // namespace f4m_142452370
 
 // @f4 0x142452380
 namespace f4m_142452380 {
-// Returns a null value for this interface slot.
-int FUN_142452380()
+namespace Scaleform {
+namespace Render {
+class Rasterizer
+{
+public:
+    virtual ~Rasterizer();
+    virtual unsigned int GetMeshVertexCount(unsigned int) const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x142452380
+unsigned int Rasterizer::GetMeshVertexCount(unsigned int) const
 {
     return 0;
+}
+}
 }
 }   // namespace f4m_142452380
 
@@ -310,27 +377,63 @@ void* FUN_1424523a0(UnkObject* self) {
 
 // @f4 0x1424523b0
 namespace f4m_1424523b0 {
-// Does nothing (an empty override or callback).
-void FUN_1424523b0()
+namespace Scaleform {
+namespace Render {
+class Rasterizer
 {
+public:
+    virtual ~Rasterizer();
+    virtual void GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const;   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1424523b0
+void Rasterizer::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
+{
+}
+}
 }
 }   // namespace f4m_1424523b0
 
 // @f4 0x1424523c0
 namespace f4m_1424523c0 {
-// Returns a null value for this interface slot.
-int FUN_1424523c0()
+namespace Scaleform {
+namespace Render {
+class Rasterizer
+{
+public:
+    virtual ~Rasterizer();
+    virtual unsigned int GetVertexCount() const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1424523c0
+unsigned int Rasterizer::GetVertexCount() const
 {
     return 0;
+}
+}
 }
 }   // namespace f4m_1424523c0
 
 // @f4 0x1424523d0
 namespace f4m_1424523d0 {
-// Stub that always returns zero.
-int FUN_1424523d0()
+namespace Scaleform {
+namespace Render {
+struct TessMesh;
+struct TessVertex;
+
+class Rasterizer
+{
+public:
+    virtual ~Rasterizer();
+    virtual unsigned int GetVertices(TessMesh*, TessVertex*, unsigned int) const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x1424523d0
+unsigned int Rasterizer::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 {
     return 0;
+}
+}
 }
 }   // namespace f4m_1424523d0
 
@@ -1052,9 +1155,23 @@ void Rasterizer::SweepScanlineThreshold(unsigned int scanline, unsigned char* pR
 
 // @f4 0x142452c30
 namespace f4m_142452c30 {
-// Does nothing (an empty override or callback).
-void FUN_142452c30()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+
+class Rasterizer
 {
+public:
+    virtual ~Rasterizer();
+    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142452c30
+void Rasterizer::Transform(Matrix2x4<float> const&)
+{
+}
+}
 }
 }   // namespace f4m_142452c30
 

@@ -1130,9 +1130,18 @@ hkObj* target_1419b5ed0(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419b5f30
 namespace f4m_1419b5f30 {
-extern unsigned char DAT_145b096d0[];
+class hkClass;
 
-void* FUN_1419b5f30()
+extern const hkClass DAT_145b096d0;   // hknpPhysicsSystemDataClass
+
+class hknpPhysicsSystemData
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419b5f30
+const hkClass& hknpPhysicsSystemData::staticClass()
 {
     return DAT_145b096d0;
 }

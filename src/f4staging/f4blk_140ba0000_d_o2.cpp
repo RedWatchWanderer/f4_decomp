@@ -5,10 +5,16 @@
 
 // @f4 0x140badac0
 namespace f4m_140badac0 {
-class RobotModMenu;
+class RobotModMenu
+{
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual void PreDisplay();   // slot 5 in the game
+};
 
-// src: RTTI (slot 5 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140badac0(RobotModMenu* object)
+// src: PC_PDB_2019 0x140badac0
+void RobotModMenu::PreDisplay()
 {
 }
 }   // namespace f4m_140badac0

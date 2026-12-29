@@ -636,15 +636,35 @@ GameScript::Logger::~Logger() throw()
 
 // @f4 0x14131bb70
 namespace f4m_14131bb70 {
-struct Obj { uint8_t unknown0[0x28]; uint32_t f28; };
-Obj* FUN_14131bc40();
-void FUN_14131bd70(Obj* p, uint32_t v, bool flag);
-// Resolves the current object and forwards it with its field set.
-void FUN_14131bb70()
+class BSLog;
+
+namespace GameScript {
+class Logger
 {
-    Obj* p = FUN_14131bc40();
+public:
+    void Flush();
+private:
+    BSLog* GetLog();
+};
+}
+
+class BSLog
+{
+public:
+    bool FlushBuffer(unsigned int auiBytes, bool abFlushFile);
+
+    char pad00[0x28];
+    const unsigned int uiBufferSizeC;   // 0x28
+};
+
+namespace GameScript {
+// src: PC_PDB_2019 0x14131bb70
+void Logger::Flush()
+{
+    BSLog* p = GetLog();
     if (p)
-        FUN_14131bd70(p, p->f28, true);
+        p->FlushBuffer(p->uiBufferSizeC, true);
+}
 }
 }   // namespace f4m_14131bb70
 
@@ -769,9 +789,19 @@ void* FUN_14131bd10(void* apArg1, int apArg2)
 
 // @f4 0x14131be10
 namespace f4m_14131be10 {
-// Does nothing (an empty override or callback).
-void FUN_14131be10()
+namespace BSScript {
+class ErrorLogger
 {
+public:
+    virtual ~ErrorLogger();
+private:
+    virtual void ResetImpl();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14131be10
+void ErrorLogger::ResetImpl()
+{
+}
 }
 }   // namespace f4m_14131be10
 

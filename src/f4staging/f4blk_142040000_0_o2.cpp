@@ -302,19 +302,30 @@ bool Scaleform::MutexImpl::TryLock() {
 
 // @f4 0x142040300
 namespace f4m_142040300 {
-struct Object;
+namespace Scaleform {
+class Mutex;
 
-struct Object
+class MutexImpl
 {
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
+public:
+    void Unlock(Mutex* pmutex);
 };
 
-void FUN_142040310(void*, void*);
-
-void FUN_142040300(Object* apArg1)
+class Mutex
 {
-    FUN_142040310(apArg1->m20, apArg1);
+public:
+    virtual ~Mutex();
+    void Unlock();
+
+    char pad08[0x18];
+    MutexImpl* pImpl;   // 0x20
+};
+
+// src: PC_PDB_2019 0x142040300
+void Mutex::Unlock()
+{
+    pImpl->Unlock(this);
+}
 }
 }   // namespace f4m_142040300
 

@@ -662,22 +662,64 @@ void* FUN_1422ee910(void* self, Holder1422ee910_1422ee910* holder)
 
 // @f4 0x1422eebe0
 namespace f4m_1422eebe0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422eebe0() {
+namespace Scaleform {
+namespace GFx {
+class LoadProcess;
+struct TagInfo;
+
+class AS3Support
+{
+public:
+    virtual ~AS3Support();
+    virtual void DoActionLoader(LoadProcess*, const TagInfo&);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1422eebe0
+void AS3Support::DoActionLoader(LoadProcess*, const TagInfo&)
+{
+}
+}
 }
 }   // namespace f4m_1422eebe0
 
 // @f4 0x1422eebf0
 namespace f4m_1422eebf0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422eebf0() {
+namespace Scaleform {
+namespace GFx {
+class AS3Support
+{
+public:
+    virtual ~AS3Support();
+    virtual void DoActions();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1422eebf0
+void AS3Support::DoActions()
+{
+}
+}
 }
 }   // namespace f4m_1422eebf0
 
 // @f4 0x1422eec00
 namespace f4m_1422eec00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422eec00() {
+namespace Scaleform {
+namespace GFx {
+class LoadProcess;
+struct TagInfo;
+
+class AS3Support
+{
+public:
+    virtual ~AS3Support();
+    virtual void DoInitActionLoader(LoadProcess*, const TagInfo&);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1422eec00
+void AS3Support::DoInitActionLoader(LoadProcess*, const TagInfo&)
+{
+}
+}
 }
 }   // namespace f4m_1422eec00
 
@@ -699,22 +741,44 @@ void FUN_1422eecf0(__int64 a0)
 
 // @f4 0x1422eed00
 namespace f4m_1422eed00 {
-struct SettingHolder {
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8; uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8; uint64_t unk3F0; uint64_t unk3F8; uint64_t unk400; uint64_t unk408;
-    uint32_t value;   // +0x410
+namespace Scaleform {
+namespace GFx {
+class LoadProcess
+{
+public:
+    virtual ~LoadProcess();
+    unsigned int GetASInitActionTagsNum() const;
+
+    char pad08[0x408];
+    unsigned int ASInitActionTagsNum;   // 0x410
 };
 
-uint32_t FUN_1422eed00(SettingHolder* holder)
+// src: PC_PDB_2019 0x1422eed00
+unsigned int LoadProcess::GetASInitActionTagsNum() const
 {
-    return holder->value;
+    return ASInitActionTagsNum;
+}
+}
 }
 }   // namespace f4m_1422eed00
 
 // @f4 0x1422eed10
 namespace f4m_1422eed10 {
-char FUN_1422eed10()
+namespace Scaleform {
+namespace GFx {
+class AS3Support
+{
+public:
+    virtual ~AS3Support();
+    virtual unsigned char GetAVMVersion() const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1422eed10
+unsigned char AS3Support::GetAVMVersion() const
 {
     return 2;
+}
+}
 }
 }   // namespace f4m_1422eed10
 
@@ -748,31 +812,90 @@ namespace Scaleform
 
 // @f4 0x1422eed30
 namespace f4m_1422eed30 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1422eed30()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class DoAbc
+{
+public:
+    virtual ~DoAbc();
+    virtual bool IsActionTag() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1422eed30
+bool DoAbc::IsActionTag() const
 {
     return true;
+}
+}
+}
 }
 }   // namespace f4m_1422eed30
 
 // @f4 0x1422eed40
 namespace f4m_1422eed40 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422eed40() {
+namespace Scaleform {
+namespace GFx {
+class ButtonDef;
+class LoadProcess;
+enum TagType : int;
+
+class AS3Support
+{
+public:
+    virtual ~AS3Support();
+    virtual void ReadButton2ActionConditions(LoadProcess*, ButtonDef*, TagType);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x1422eed40
+void AS3Support::ReadButton2ActionConditions(LoadProcess*, ButtonDef*, TagType)
+{
+}
+}
 }
 }   // namespace f4m_1422eed40
 
 // @f4 0x1422eed50
 namespace f4m_1422eed50 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422eed50() {
+namespace Scaleform {
+namespace GFx {
+class ButtonDef;
+class LoadProcess;
+enum TagType : int;
+
+class AS3Support
+{
+public:
+    virtual ~AS3Support();
+    virtual void ReadButtonActions(LoadProcess*, ButtonDef*, TagType);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1422eed50
+void AS3Support::ReadButtonActions(LoadProcess*, ButtonDef*, TagType)
+{
+}
+}
 }
 }   // namespace f4m_1422eed50
 
 // @f4 0x1422eef50
 namespace f4m_1422eef50 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422eef50() {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class DoAbc
+{
+public:
+    virtual ~DoAbc();
+    virtual void Trace(const char* str);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1422eef50
+void DoAbc::Trace(const char* str)
+{
+}
+}
+}
 }
 }   // namespace f4m_1422eef50
 

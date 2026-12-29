@@ -483,16 +483,26 @@ void FUN_14287f9f0(Object* self, uint32_t arg2)
 
 // @f4 0x14287fae0
 namespace f4m_14287fae0 {
-extern int DAT_146732c18;
-extern void* DAT_146732c10;
-extern void* DAT_146732c20;
+class BSBatchRenderer;
+class BSShader;
+class BSShaderMaterial;
 
-int FUN_14287fae0()
+extern BSShader* DAT_146732c10;   // BSBatchRenderer::pLastShader
+extern unsigned int DAT_146732c18;   // BSBatchRenderer::uiLastPass
+extern const BSShaderMaterial* DAT_146732c20;   // BSBatchRenderer::pLastMaterial
+
+class BSBatchRenderer
 {
-    DAT_146732c10 = 0;
+public:
+    static void InitSDM();
+};
+
+// src: PC_PDB_2019 0x14287fae0
+void BSBatchRenderer::InitSDM()
+{
+    DAT_146732c10 = NULL;
     DAT_146732c18 = 0;
-    DAT_146732c20 = 0;
-    return 0;
+    DAT_146732c20 = NULL;
 }
 }   // namespace f4m_14287fae0
 

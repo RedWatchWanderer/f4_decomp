@@ -820,17 +820,23 @@ void Obj_1421ad5a0::FUN_1421ad5a0(__int64 v)
 
 // @f4 0x1421ad5b0
 namespace f4m_1421ad5b0 {
-struct FlagsByte_1421ad5b0
+namespace Scaleform {
+class KeyModifiers
 {
-    uint8_t flags; 
+public:
+    void SetNumToggled(bool v);
+
+    unsigned char States;   // 0x0
 };
 
-void FUN_1421ad5b0(FlagsByte_1421ad5b0* obj, uint8_t set)
+// src: PC_PDB_2019 0x1421ad5b0
+void KeyModifiers::SetNumToggled(bool v)
 {
-    if (set)
-        obj->flags |= 0x10;
+    if (v)
+        States |= 0x10;
     else
-        obj->flags &= 0xef;
+        States &= 0xef;
+}
 }
 }   // namespace f4m_1421ad5b0
 
@@ -862,17 +868,23 @@ namespace Scaleform
 
 // @f4 0x1421ad5d0
 namespace f4m_1421ad5d0 {
-struct FlagByte_1421ad5d0
+namespace Scaleform {
+class KeyModifiers
 {
-    uint8_t flags; 
+public:
+    void SetShiftPressed(bool v);
+
+    unsigned char States;   // 0x0
 };
 
-void FUN_1421ad5d0(FlagByte_1421ad5d0* object, bool set)
+// src: PC_PDB_2019 0x1421ad5d0
+void KeyModifiers::SetShiftPressed(bool v)
 {
-    if (set)
-        object->flags |= 1;
+    if (v)
+        States |= 1;
     else
-        object->flags &= 0xfe;
+        States &= 0xfe;
+}
 }
 }   // namespace f4m_1421ad5d0
 

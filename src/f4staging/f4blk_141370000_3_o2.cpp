@@ -607,27 +607,40 @@ void FUN_141373930(char* arg0, char* arg1)
 
 // @f4 0x1413739c0
 namespace f4m_1413739c0 {
-struct Member288
+namespace GameScript {
+class ObjectBindPolicy
 {
-	char data[0x391];
+public:
+    virtual ~ObjectBindPolicy();
+    void StartSaveLoad();
+
+    char pad08[0xd0];
+};
+}
+
+class GameVM
+{
+public:
+    virtual ~GameVM();
+    void FreezeAndWait();
+    void StartSaveLoad();
+private:
+    void UnregisterForAllGameEvents();
+
+public:
+    char pad08[0x280];
+    GameScript::ObjectBindPolicy kObjectBindPolicy;   // 0x288
+    char pad360[0x2b9];
+    bool bSaveLoad;   // 0x619
 };
 
-struct Object
+// src: PC_PDB_2019 0x1413739c0
+void GameVM::StartSaveLoad()
 {
-	char pad00[0x288];
-	Member288 k288;
-	unsigned char u619;
-};
-void FUN_1413732a0(Object* apThis);
-void FUN_14131c310(void* apThis);
-void FUN_141376220(Object* apThis);
-
-void FUN_1413739c0(Object* apThis)
-{
-	FUN_1413732a0(apThis);
-	FUN_14131c310(&apThis->k288);
-	apThis->u619 = 1;
-	FUN_141376220(apThis);
+    FreezeAndWait();
+    kObjectBindPolicy.StartSaveLoad();
+    bSaveLoad = true;
+    UnregisterForAllGameEvents();
 }
 }   // namespace f4m_1413739c0
 

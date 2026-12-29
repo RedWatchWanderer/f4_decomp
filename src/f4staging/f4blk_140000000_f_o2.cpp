@@ -232,9 +232,15 @@ bool FUN_14000f460(void* context, ManagedObject* const& object)
 
 // @f4 0x14000f4b0
 namespace f4m_14000f4b0 {
-class BGSProcedureHeadtrack;
+class BGSProcedureHeadtrack
+{
+public:
+    virtual ~BGSProcedureHeadtrack();
+    virtual unsigned int GetNumParamsExpected() const;   // slot 17 in the game
+};
 
-unsigned int FUN_14000f4b0(const BGSProcedureHeadtrack*)
+// src: PC_PDB_2019 0x14000f4b0
+unsigned int BGSProcedureHeadtrack::GetNumParamsExpected() const
 {
     return 0x5u;
 }
@@ -374,8 +380,15 @@ void ConstructIProcedureTreeExecState_14000f9c0(IProcedureTreeExecState* object)
 
 // @f4 0x14000f9e0
 namespace f4m_14000f9e0 {
-// BGSProcedureHeadtrackExecState vtable slot 2 (RTTI): an empty handler that does nothing and returns.
-void FUN_14000f9e0()
+class BGSProcedureHeadtrackExecState
+{
+public:
+    virtual ~BGSProcedureHeadtrackExecState();
+    virtual void RecycleChildren();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14000f9e0
+void BGSProcedureHeadtrackExecState::RecycleChildren()
 {
 }
 }   // namespace f4m_14000f9e0
@@ -435,8 +448,17 @@ void FUN_14000fa90(Src_fa90* src, void* arr)
 
 // @f4 0x14000fad0
 namespace f4m_14000fad0 {
-// Does nothing (an empty override or callback).
-void FUN_14000fad0()
+class BGSLoadFormBuffer;
+
+class BGSProcedureHeadtrackExecState
+{
+public:
+    virtual ~BGSProcedureHeadtrackExecState();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x14000fad0
+void BGSProcedureHeadtrackExecState::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
 }   // namespace f4m_14000fad0

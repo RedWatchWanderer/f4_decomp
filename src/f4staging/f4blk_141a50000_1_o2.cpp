@@ -27,24 +27,24 @@ int FUN_141a51020(Object* object)
 
 // @f4 0x141a51030
 namespace f4m_141a51030 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+struct HksObject
 {
-    int m0; // +0x0
+    unsigned int t;   // 0x0
 };
 
-
-int FUN_141a51030(Object* apArg1)
+// src: PC_PDB_2019 0x141a51030
+int hks_obj_istable(const HksObject* x)
 {
-    if ((apArg1->m0 & 0xf) != 5)
+    if ((x->t & 0xf) != 5)
     {
-        if ((apArg1->m0 & 0xf) != 0xc)
+        if ((x->t & 0xf) != 0xc)
         {
             return 0;
         }
     }
     return 1;
+}
 }
 }   // namespace f4m_141a51030
 
@@ -68,24 +68,24 @@ int FUN_141a51050(const hkbInternal::HksObject* x)
 
 // @f4 0x141a51060
 namespace f4m_141a51060 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+struct HksObject
 {
-    int m0; // +0x0
+    unsigned int t;   // 0x0
 };
 
-
-int FUN_141a51060(Object* apArg1)
+// src: PC_PDB_2019 0x141a51060
+int hks_obj_isuserdata(const HksObject* x)
 {
-    if ((apArg1->m0 & 0xf) != 7)
+    if ((x->t & 0xf) != 7)
     {
-        if ((apArg1->m0 & 0xf) != 2)
+        if ((x->t & 0xf) != 2)
         {
             return 0;
         }
     }
     return 1;
+}
 }
 }   // namespace f4m_141a51060
 
@@ -436,20 +436,22 @@ void* FUN_141a511f0(const FUN_141a511f0_Value* apValue)
 
 // @f4 0x141a51210
 namespace f4m_141a51210 {
-// Returns the type held in the low four bits of the header, reporting types 9 and 10 as type 6. Name unknown.
-struct FUN_141a51210_Value
+namespace hkbInternal {
+struct HksObject
 {
-    unsigned int uiFlags;  // 00
+    unsigned int t;   // 0x0
 };
 
-unsigned int FUN_141a51210(const FUN_141a51210_Value* apValue)
+// src: PC_PDB_2019 0x141a51210
+int hks_obj_type(const HksObject* obj)
 {
-    unsigned int uiType = apValue->uiFlags & 0xF;
+    unsigned int uiType = obj->t & 0xF;
     if (uiType == 9 || uiType == 10)
     {
         return 6;
     }
     return uiType;
+}
 }
 }   // namespace f4m_141a51210
 

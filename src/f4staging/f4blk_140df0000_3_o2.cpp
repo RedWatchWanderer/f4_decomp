@@ -6,22 +6,36 @@
 
 // @f4 0x140df3170
 namespace f4m_140df3170 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void SetCannibal(bool);   // slot 224 in the game
+};
 
-// src: RTTI (slot 224 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140df3170(Actor* object)
+// src: PC_PDB_2019 0x140df3170
+void Actor::SetCannibal(bool)
 {
 }
 }   // namespace f4m_140df3170
 
 // @f4 0x140df3180
 namespace f4m_140df3180 {
-struct Obj {
-    char m_pad[0xf9];
-    unsigned char m_value;
+class FleePackage
+{
+public:
+    virtual ~FleePackage();
+    void SetCombatMode(bool abCombatMode);
+
+    char pad08[0xf1];
+    bool bCombatMode;   // 0xF9
 };
 
-void FUN_140df3180(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df3180
+void FleePackage::SetCombatMode(bool abCombatMode)
+{
+    bCombatMode = abCombatMode;
+}
 }   // namespace f4m_140df3180
 
 // @f4 0x140df3190
@@ -38,78 +52,78 @@ void FUN_140df3190(char* arg0, uint8_t arg1)
 
 // @f4 0x140df31b0
 namespace f4m_140df31b0 {
-// src: reasoned - float setter at 0xcd8
-void FUN_140df31b0(void* self, float v)
+class PlayerCharacter
 {
-    *(float*)((char*)self + 0xcd8) = v;
+public:
+    virtual ~PlayerCharacter();
+    void SetCommandTimer(float afTimer);
+
+    char pad08[0xcd0];
+    float fCommandTimer;   // 0xCD8
+};
+
+// src: PC_PDB_2019 0x140df31b0
+void PlayerCharacter::SetCommandTimer(float afTimer)
+{
+    fCommandTimer = afTimer;
 }
 }   // namespace f4m_140df31b0
 
 // @f4 0x140df31c0
 namespace f4m_140df31c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
+class TESFaction;
+
+class Crime
+{
+public:
+    void SetCrimeFaction(TESFaction* apFaction);
+
+    char pad00[0x60];
+    TESFaction* pCrimeFaction;   // 0x60
 };
 
-void FUN_140df31c0(UnkObject* self, void* value) {
-    self->unk60 = value;
+// src: PC_PDB_2019 0x140df31c0
+void Crime::SetCrimeFaction(TESFaction* apFaction)
+{
+    pCrimeFaction = apFaction;
 }
 }   // namespace f4m_140df31c0
 
 // @f4 0x140df31d0
 namespace f4m_140df31d0 {
-struct UnknownRecord
+class Crime
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
+public:
+    void SetCrimeGoldAdded(unsigned int aiAmount);
+
+    char pad00[0x58];
+    unsigned int iCrimeGoldAdded;   // 0x58
 };
-void FUN_140df31d0(UnknownRecord* record, int value)
+
+// src: PC_PDB_2019 0x140df31d0
+void Crime::SetCrimeGoldAdded(unsigned int aiAmount)
 {
-    record->unk58 = value;
+    iCrimeGoldAdded = aiAmount;
 }
 }   // namespace f4m_140df31d0
 
 // @f4 0x140df31e0
 namespace f4m_140df31e0 {
-struct Obj {
-    char m_pad[0xd8];
-    int m_value;
+class TrespassPackage
+{
+public:
+    virtual ~TrespassPackage();
+    void SetCrimeNumber(int ainumb);
+
+    char pad08[0xd0];
+    int iCrimeNumber;   // 0xD8
 };
 
-void FUN_140df31e0(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df31e0
+void TrespassPackage::SetCrimeNumber(int ainumb)
+{
+    iCrimeNumber = ainumb;
+}
 }   // namespace f4m_140df31e0
 
 // @f4 0x140df31f0
@@ -199,16 +213,21 @@ void SetDwordBitAt20Mask20(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3280
 namespace f4m_140df3280 {
-struct Self140df3280 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    int f28;
-    unsigned int value;
+class CachedValues
+{
+public:
+    enum Flags : int;
+
+    void SetDirty(CachedValues::Flags aiFlag);
+
+    char pad00[0x2c];
+    unsigned int iFlags;   // 0x2C
 };
 
-// src: reasoned — clears the given bits in the field at 0x2c
-void FUN_140df3280(Self140df3280* self, unsigned int mask)
+// src: PC_PDB_2019 0x140df3280
+void CachedValues::SetDirty(CachedValues::Flags aiFlag)
 {
-    self->value &= ~mask;
+    iFlags &= ~aiFlag;
 }
 }   // namespace f4m_140df3280
 
@@ -250,75 +269,97 @@ void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df32f0
 namespace f4m_140df32f0 {
-struct UnknownRecord
+class ExtraDismemberedLimbs
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    unsigned char unk1c;
+public:
+    virtual ~ExtraDismemberedLimbs();
+    void SetEaten(bool abflag);
+
+    char pad08[0x14];
+    bool bEaten;   // 0x1C
 };
-void FUN_140df32f0(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x140df32f0
+void ExtraDismemberedLimbs::SetEaten(bool abflag)
 {
-    record->unk1c = value;
+    bEaten = abflag;
 }
 }   // namespace f4m_140df32f0
 
 // @f4 0x140df3300
 namespace f4m_140df3300 {
-struct ObjectWithFloat4c {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  void *unk28;
-  void *unk30;
-  void *unk38;
-  void *unk40;
-  uint32_t unk48;
-  float value4c;
+class BSSimpleScaleController
+{
+public:
+    virtual ~BSSimpleScaleController();
+    void SetEndScale(float afEndScale);
+
+    char pad08[0x44];
+    float fEndScale;   // 0x4C
 };
 
-void FUN_140df3300(ObjectWithFloat4c *object, float value) {
-  object->value4c = value;
+// src: PC_PDB_2019 0x140df3300
+void BSSimpleScaleController::SetEndScale(float afEndScale)
+{
+    fEndScale = afEndScale;
 }
 }   // namespace f4m_140df3300
 
 // @f4 0x140df3310
 namespace f4m_140df3310 {
-// Stores value into the object's float slot at offset 0x50, its twenty-first float field.
-void FUN_140df3310(float* fields, float value)
+class BSSimpleScaleController
 {
-    fields[20] = value;
+public:
+    virtual ~BSSimpleScaleController();
+    void SetEndTime(float afEndTime);
+
+    char pad08[0x48];
+    float fEndTime;   // 0x50
+};
+
+// src: PC_PDB_2019 0x140df3310
+void BSSimpleScaleController::SetEndTime(float afEndTime)
+{
+    fEndTime = afEndTime;
 }
 }   // namespace f4m_140df3310
 
 // @f4 0x140df3320
 namespace f4m_140df3320 {
-struct Self140df3320 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300; void* f308; void* f310; void* f318; void* f320; void* f328; void* f330; void* f338; void* f340; void* f348; void* f350; void* f358; void* f360; void* f368; void* f370; void* f378; void* f380; void* f388; void* f390; void* f398; void* f3a0; int f3a8;
-    float value;
+class Actor
+{
+public:
+    virtual ~Actor();
+    void SetEquippedWeight(float afvalue);
+
+    char pad08[0x3a4];
+    float fEquippedWeight;   // 0x3AC
 };
 
-// src: reasoned - field accessor at offset 0x3ac
-void FUN_140df3320(Self140df3320* self, float value)
+// src: PC_PDB_2019 0x140df3320
+void Actor::SetEquippedWeight(float afvalue)
 {
-    self->value = value;
+    fEquippedWeight = afvalue;
 }
 }   // namespace f4m_140df3320
 
 // @f4 0x140df3330
 namespace f4m_140df3330 {
-struct Obj {
-    char m_pad[0xd88];
-    int m_value;
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    void SetEquippingAmmoCount(int aCount);
+
+    char pad08[0xd80];
+    int EquippingAmmoCount;   // 0xD88
 };
 
-void FUN_140df3330(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df3330
+void PlayerCharacter::SetEquippingAmmoCount(int aCount)
+{
+    EquippingAmmoCount = aCount;
+}
 }   // namespace f4m_140df3330
 
 // @f4 0x140df3340
@@ -335,12 +376,23 @@ void SetDwordBitAt440Mask4000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3360
 namespace f4m_140df3360 {
-struct Obj {
-    char m_pad_0x0[0x370];
-    void* m_value;
+class BGSDialogueBranch;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);   // slot 96 in the game
+
+    char pad08[0x368];
+    BGSDialogueBranch* pExclusiveBranch;   // 0x370
 };
 
-void FUN_140df3360(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df3360
+void Actor::SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch)
+{
+    pExclusiveBranch = apExclusiveBranch;
+}
 }   // namespace f4m_140df3360
 
 // @f4 0x140df3370
@@ -512,18 +564,22 @@ void SetDwordBitAt440Mask80(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3490
 namespace f4m_140df3490 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class NiAVObject;
+
+class EquippedWeaponData
+{
+public:
+    virtual ~EquippedWeaponData();
+    void SetFireNode(NiAVObject* apFireNode);
+
+    char pad08[0x28];
+    NiAVObject* pFireNode;   // 0x30
 };
 
-void FUN_140df3490(UnkObject* self, void* value) {
-    self->unk30 = value;
+// src: PC_PDB_2019 0x140df3490
+void EquippedWeaponData::SetFireNode(NiAVObject* apFireNode)
+{
+    pFireNode = apFireNode;
 }
 }   // namespace f4m_140df3490
 
@@ -589,26 +645,38 @@ void Flags::FUN_140df34c0(uint32_t mask, bool on)
 
 // @f4 0x140df34d0
 namespace f4m_140df34d0 {
-struct Obj {
-    char m_pad[0xfa];
-    unsigned char m_value;
+class FleePackage
+{
+public:
+    virtual ~FleePackage();
+    void SetFleeSucceeded(bool abflag);
+
+    char pad08[0xf2];
+    bool bFleeSucceeded;   // 0xFA
 };
 
-void FUN_140df34d0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df34d0
+void FleePackage::SetFleeSucceeded(bool abflag)
+{
+    bFleeSucceeded = abflag;
+}
 }   // namespace f4m_140df34d0
 
 // @f4 0x140df34e0
 namespace f4m_140df34e0 {
-// The object whose float at 8 is written.
-struct ScalarHolder
+class BSPathingActorAttributes
 {
-    uint64_t unk00;
-    float value;
+public:
+    void SetFloatHeight(float afFloatHeight);
+
+    char pad00[0x8];
+    float fFloatHeight;   // 0x8
 };
 
-void FUN_140df34e0(ScalarHolder* self, float value)
+// src: PC_PDB_2019 0x140df34e0
+void BSPathingActorAttributes::SetFloatHeight(float afFloatHeight)
 {
-    self->value = value;
+    fFloatHeight = afFloatHeight;
 }
 }   // namespace f4m_140df34e0
 
@@ -640,51 +708,48 @@ void Object_140df34f0::FUN_140df34f0(bool a_set)
 
 // @f4 0x140df3510
 namespace f4m_140df3510 {
-// A flags word with a three-bit field at bit 14.  src: reasoned name
-struct Flags
+enum FLY_STATE : int;
+
+class ActorState
 {
-    char pad0[8];
-    unsigned int m_uiLow : 14;   // bits 0..13
-    unsigned int m_uiValue : 3;  // bits 14..16
-    unsigned int m_uiHigh : 15;  // bits 17..31
+public:
+    virtual ~ActorState();
+    bool SetFlyState(FLY_STATE aeState);
+
+    unsigned int nMoveMode : 14;   // 0x8
+    unsigned int nFlyState : 3;
+    unsigned int nLifeState : 4;
+    unsigned int nKnockState : 4;
+    unsigned int nMeleeAttackState : 3;
+    unsigned int bTalkingToPlayer : 1;
+    unsigned int bForceRun : 1;
+    unsigned int bForceSneak : 1;
+    unsigned int bHeadTracking : 1;
 };
 
-// Stores the three-bit field.  src: reasoned name
-bool FUN_140df3510(Flags* self, unsigned int aValue)
+// src: PC_PDB_2019 0x140df3510
+bool ActorState::SetFlyState(FLY_STATE aeState)
 {
-    self->m_uiValue = aValue;
+    nFlyState = aeState;
     return true;
 }
 }   // namespace f4m_140df3510
 
 // @f4 0x140df3530
 namespace f4m_140df3530 {
-struct UnknownRecord
+class Crime
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    unsigned char unk4c;
+public:
+    void SetGuardResponding(bool abflag);
+
+    char pad00[0x4c];
+    bool bguardrespond;   // 0x4C
 };
-void FUN_140df3530(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x140df3530
+void Crime::SetGuardResponding(bool abflag)
 {
-    record->unk4c = value;
+    bguardrespond = abflag;
 }
 }   // namespace f4m_140df3530
 
@@ -714,15 +779,19 @@ void SetDwordBitAt2D0Mask10(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3580
 namespace f4m_140df3580 {
-struct Self140df3580 {
-    int f000;
-    float value;
+class BSPathingActorAttributes
+{
+public:
+    void SetHeight(float afHeight);
+
+    char pad00[0x4];
+    float fHeight;   // 0x4
 };
 
-// src: reasoned - field accessor at offset 0x4
-void FUN_140df3580(Self140df3580* self, float value)
+// src: PC_PDB_2019 0x140df3580
+void BSPathingActorAttributes::SetHeight(float afHeight)
 {
-    self->value = value;
+    fHeight = afHeight;
 }
 }   // namespace f4m_140df3580
 
@@ -778,12 +847,21 @@ void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
 
 // @f4 0x140df35e0
 namespace f4m_140df35e0 {
-struct Obj {
-    char m_pad[0x98];
-    unsigned char m_value;
+class bhkCharacterControllerCinfo
+{
+public:
+    virtual ~bhkCharacterControllerCinfo();
+    void SetImmobile(bool abValue);
+
+    char pad08[0x90];
+    bool bImmobile;   // 0x98
 };
 
-void FUN_140df35e0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df35e0
+void bhkCharacterControllerCinfo::SetImmobile(bool abValue)
+{
+    bImmobile = abValue;
+}
 }   // namespace f4m_140df35e0
 
 // @f4 0x140df35f0
@@ -846,29 +924,20 @@ void FUN_140df3650(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x140df3670
 namespace f4m_140df3670 {
-struct UnknownRecord
+class GuardActorPackageData
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    unsigned char unk40;
+public:
+    virtual ~GuardActorPackageData();
+    void SetInterruptMode(bool abmode);
+
+    char pad08[0x38];
+    bool bInterruptMode;   // 0x40
 };
-void FUN_140df3670(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x140df3670
+void GuardActorPackageData::SetInterruptMode(bool abmode)
 {
-    record->unk40 = value;
+    bInterruptMode = abmode;
 }
 }   // namespace f4m_140df3670
 
@@ -898,22 +967,40 @@ void SetDwordBitAt43CMask2(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df36b0
 namespace f4m_140df36b0 {
-struct Obj {
-    char m_pad[0x94];
-    unsigned char m_value;
+class bhkCharacterControllerCinfo
+{
+public:
+    virtual ~bhkCharacterControllerCinfo();
+    void SetKeepScaledCharacterStep(bool abKeepStepSame);
+
+    char pad08[0x8c];
+    bool bKeepScaledCharacterStep;   // 0x94
 };
 
-void FUN_140df36b0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df36b0
+void bhkCharacterControllerCinfo::SetKeepScaledCharacterStep(bool abKeepStepSame)
+{
+    bKeepScaledCharacterStep = abKeepStepSame;
+}
 }   // namespace f4m_140df36b0
 
 // @f4 0x140df36c0
 namespace f4m_140df36c0 {
-struct Obj {
-    char m_pad[0xfb];
-    unsigned char m_value;
+class FleePackage
+{
+public:
+    virtual ~FleePackage();
+    void SetKnowsTarget(bool abflag);
+
+    char pad08[0xf3];
+    bool bknowstarget;   // 0xFB
 };
 
-void FUN_140df36c0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140df36c0
+void FleePackage::SetKnowsTarget(bool abflag)
+{
+    bknowstarget = abflag;
+}
 }   // namespace f4m_140df36c0
 
 // @f4 0x140df36d0
@@ -1010,44 +1097,61 @@ void SetDwordBitAt2D0Mask20(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3c20
 namespace f4m_140df3c20 {
-void FUN_140e23020(char*, uint32_t);
-void FUN_140e23000(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140df3c20(char* arg0, uint8_t arg1)
+class ActorState
 {
-    if (arg1 != 0) {
-        FUN_140e23000(arg0, 0x100);
+public:
+    bool SetSprinting(bool abTF);
+protected:
+    bool DoSetMoveModeBits(unsigned short asBits);
+    bool DoClearMoveModeBits(unsigned short asBits);
+};
+
+// src: PC_PDB_2019 0x140df3c20
+bool ActorState::SetSprinting(bool abTF)
+{
+    if (abTF != false) {
+        DoSetMoveModeBits(0x100);
         return true;
     }
-    FUN_140e23020(arg0, 0x100);
+    DoClearMoveModeBits(0x100);
     return true;
 }
 }   // namespace f4m_140df3c20
 
 // @f4 0x140df3d30
 namespace f4m_140df3d30 {
-void FUN_140e23020(char*, uint32_t);
-void FUN_140e23000(char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140df3d30(char* arg0, uint8_t arg1)
+class ActorState
 {
-    if (arg1 != 0) {
-        FUN_140e23000(arg0, 0x400);
+public:
+    bool SetSwimming(bool abTF);
+protected:
+    bool DoSetMoveModeBits(unsigned short asBits);
+    bool DoClearMoveModeBits(unsigned short asBits);
+};
+
+// src: PC_PDB_2019 0x140df3d30
+bool ActorState::SetSwimming(bool abTF)
+{
+    if (abTF != false) {
+        DoSetMoveModeBits(0x400);
         return true;
     }
-    FUN_140e23020(arg0, 0x400);
+    DoClearMoveModeBits(0x400);
     return true;
 }
 }   // namespace f4m_140df3d30
 
 // @f4 0x140df3f60
 namespace f4m_140df3f60 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void SetVampireFeed(bool);   // slot 226 in the game
+};
 
-// src: RTTI (slot 226 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140df3f60(Actor* object)
+// src: PC_PDB_2019 0x140df3f60
+void Actor::SetVampireFeed(bool)
 {
 }
 }   // namespace f4m_140df3f60
@@ -1078,15 +1182,22 @@ void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3fb0
 namespace f4m_140df3fb0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class bhkWorld;
+
+class bhkCharacterControllerCinfo
+{
+public:
+    virtual ~bhkCharacterControllerCinfo();
+    void SetWorld(bhkWorld* apWorld);
+
+    char pad08[0x10];
+    bhkWorld* pWorld;   // 0x18
 };
 
-void FUN_140df3fb0(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x140df3fb0
+void bhkCharacterControllerCinfo::SetWorld(bhkWorld* apWorld)
+{
+    pWorld = apWorld;
 }
 }   // namespace f4m_140df3fb0
 
@@ -1156,9 +1267,16 @@ void FUN_140df3fd0(Object* apArg1)
 
 // @f4 0x140df3fe0
 namespace f4m_140df3fe0 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+protected:
+    virtual bool ShouldDoCharacterUpdate() const;   // slot 290 in the game
+};
 
-bool FUN_140df3fe0(const Actor*)
+// src: PC_PDB_2019 0x140df3fe0
+bool Actor::ShouldDoCharacterUpdate() const
 {
     return true;
 }

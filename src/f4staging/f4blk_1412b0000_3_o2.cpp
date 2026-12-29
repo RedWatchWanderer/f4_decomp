@@ -68,9 +68,16 @@ void FUN_1412b33e0(Registry* self)
 
 // @f4 0x1412b3460
 namespace f4m_1412b3460 {
-extern uint8_t DAT_143809e28;
+extern bool DAT_143809e28;   // the value of the setting bGeneralSubtitles_G
 
-uint32_t FUN_1412b3460()
+class SubtitleManager
+{
+public:
+    bool GetGeneralSubtitlesEnabled() const;
+};
+
+// src: PC_PDB_2019 0x1412b3460
+bool SubtitleManager::GetGeneralSubtitlesEnabled() const
 {
     return DAT_143809e28;
 }
@@ -78,9 +85,16 @@ uint32_t FUN_1412b3460()
 
 // @f4 0x1412b3470
 namespace f4m_1412b3470 {
-extern uint8_t DAT_143809e40;
+extern bool DAT_143809e40;   // the value of the setting bDialogueSubtitles_G
 
-uint32_t FUN_1412b3470()
+class SubtitleManager
+{
+public:
+    bool GetDialogueSubtitlesEnabled() const;
+};
+
+// src: PC_PDB_2019 0x1412b3470
+bool SubtitleManager::GetDialogueSubtitlesEnabled() const
 {
     return DAT_143809e40;
 }

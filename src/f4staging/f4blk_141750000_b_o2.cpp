@@ -6,15 +6,19 @@
 
 // @f4 0x14175b010
 namespace f4m_14175b010 {
-struct UnkObject_14175b010 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint16_t flags;   
+class hkMultiThreadCheck
+{
+public:
+    void reenableChecks();
+
+    char pad00[0x8];
+    unsigned short m_markCount;   // 0x8
 };
 
-void FUN_14175b010(UnkObject_14175b010* obj)
+// src: PC_PDB_2019 0x14175b010
+void hkMultiThreadCheck::reenableChecks()
 {
-    obj->flags &= 0x7fff;
+    m_markCount &= 0x7fff;
 }
 }   // namespace f4m_14175b010
 

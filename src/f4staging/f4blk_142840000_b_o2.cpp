@@ -8,9 +8,18 @@
 
 // @f4 0x14284b470
 namespace f4m_14284b470 {
-class BSParticleShaderCubeEmitter;
+class NiPoint3;
 
-bool FUN_14284b470(const BSParticleShaderCubeEmitter*)
+class BSParticleShaderCubeEmitter
+{
+public:
+    virtual ~BSParticleShaderCubeEmitter();
+protected:
+    virtual bool Generate(bool abWorldSpace, NiPoint3& arOutPosition, NiPoint3& arOutNormal);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14284b470
+bool BSParticleShaderCubeEmitter::Generate(bool abWorldSpace, NiPoint3& arOutPosition, NiPoint3& arOutNormal)
 {
     return false;
 }

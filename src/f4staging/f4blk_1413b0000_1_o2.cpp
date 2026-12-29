@@ -546,9 +546,19 @@ void FUN_1413b1880(void** owner)
 
 // @f4 0x1413b18a0
 namespace f4m_1413b18a0 {
-// Does nothing (an empty override or callback).
-void FUN_1413b18a0()
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+// src: PC_PDB_2019 0x1413b18a0
+void BindBGSPerkToScript(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&)
 {
+}
 }
 }   // namespace f4m_1413b18a0
 

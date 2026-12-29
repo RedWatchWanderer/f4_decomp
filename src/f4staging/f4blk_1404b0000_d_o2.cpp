@@ -1018,25 +1018,20 @@ void FUN_1404bd8b0_Inner::FUN_1404bd8b0()
 
 // @f4 0x1404bd8d0
 namespace f4m_1404bd8d0 {
-// src: reasoned name - the state block whose volume field this sets.
-class AudioState
+class BGSSoundCategory
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float unk48;
+    virtual ~BGSSoundCategory();
+    void LoadVolumeFromSettings(float aSettingValue);
+
+    char pad08[0x40];
+    float fVolumeMult;   // 0x48
 };
 
-void FUN_1404bd8d0(AudioState* state, float value)
+// src: PC_PDB_2019 0x1404bd8d0
+void BGSSoundCategory::LoadVolumeFromSettings(float aSettingValue)
 {
-    state->unk48 = value;
+    fVolumeMult = aSettingValue;
 }
 }   // namespace f4m_1404bd8d0
 

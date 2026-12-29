@@ -52,9 +52,15 @@ _141e60060_Op::_141e60060_Op() : _141e60060_Mid(0x12) {
 
 // @f4 0x141e60190
 namespace f4m_141e60190 {
-class hclBoneSpaceSkinPOperator;
+class hclBoneSpaceSkinPOperator
+{
+public:
+    virtual ~hclBoneSpaceSkinPOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e60190(const hclBoneSpaceSkinPOperator*)
+// src: PC_PDB_2019 0x141e60190
+unsigned int hclBoneSpaceSkinPOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

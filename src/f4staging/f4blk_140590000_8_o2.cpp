@@ -791,11 +791,19 @@ void FUN_140598ae0_Object::FUN_140598ae0()
 
 // @f4 0x140598b10
 namespace f4m_140598b10 {
-class BGSSceneActionDialogue;
+enum SCENE_ACTION_TYPE { SAT_DIALOGUE, SAT_PACKAGE, SAT_TIMER, SAT_PLAYER_DIALOGUE, SAT_START_SCENE, SAT_NPC_RESPONSE_DIALOGUE, SAT_RADIO, SAT_COUNT };
 
-int FUN_140598b10(const BGSSceneActionDialogue*)
+class BGSSceneActionDialogue
 {
-    return 0;
+public:
+    virtual ~BGSSceneActionDialogue();
+    virtual SCENE_ACTION_TYPE GetActionType() const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140598b10
+SCENE_ACTION_TYPE BGSSceneActionDialogue::GetActionType() const
+{
+    return SAT_DIALOGUE;
 }
 }   // namespace f4m_140598b10
 

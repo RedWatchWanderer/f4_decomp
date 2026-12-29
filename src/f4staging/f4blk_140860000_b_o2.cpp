@@ -190,14 +190,18 @@ void FUN_14086baf0(AStarSearch_1407881e0* self) {
 
 // @f4 0x14086bf00
 namespace f4m_14086bf00 {
-uint32_t* FUN_141b10470(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
 
-// src: reasoned name (one instance of a template). Looks the name up and returns the id it gives.
-uint32_t FUN_14086bf00(const char* name)
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+
+// src: PC_PDB_2019 0x14086bf00
+unsigned int CRC(const char* apString)
 {
     uint32_t id;
-    FUN_141b10470(&id, name, 0, 0);
+    GenerateCRC(id, apString, FORCE_CASE_NONE, 0);
     return id;
+}
 }
 }   // namespace f4m_14086bf00
 

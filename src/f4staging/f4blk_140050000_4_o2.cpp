@@ -10,26 +10,35 @@
 
 // @f4 0x140054060
 namespace f4m_140054060 {
-class BGSModelMaterialSwap;
-
-BGSModelMaterialSwap* FUN_140054060(BGSModelMaterialSwap* self)
+class BGSModelMaterialSwap
 {
-    return self;
+public:
+    virtual ~BGSModelMaterialSwap();
+    virtual BGSModelMaterialSwap* GetAsModelMaterialSwap();   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x140054060
+BGSModelMaterialSwap* BGSModelMaterialSwap::GetAsModelMaterialSwap()
+{
+    return this;
 }
 }   // namespace f4m_140054060
 
 // @f4 0x140054070
 namespace f4m_140054070 {
-struct Object_140054070
+class NiRTTI
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+public:
+    const NiRTTI* GetBaseRTTI() const;
+
+    char pad00[0x8];
+    const NiRTTI* m_pkBaseRTTI;   // 0x8
 };
 
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140054070(const Object_140054070* object)
+// src: PC_PDB_2019 0x140054070
+const NiRTTI* NiRTTI::GetBaseRTTI() const
 {
-    return object->value;
+    return m_pkBaseRTTI;
 }
 }   // namespace f4m_140054070
 
@@ -94,16 +103,22 @@ unsigned char FUN_1400540d0(const Record_1400540d0* record)
 
 // @f4 0x1400540e0
 namespace f4m_1400540e0 {
-struct Object_1400540e0
+class BSShaderMaterial;
+
+class BSShaderProperty
 {
-    uint8_t unk00[0x58];
-    uint64_t value; // 0x58
+public:
+    virtual ~BSShaderProperty();
+    BSShaderMaterial* GetWritableMaterial();
+
+    char pad08[0x50];
+    BSShaderMaterial* pMaterial;   // 0x58
 };
 
-// Returns the 64-bit field at offset 0x58.
-uint64_t FUN_1400540e0(const Object_1400540e0* object)
+// src: PC_PDB_2019 0x1400540e0
+BSShaderMaterial* BSShaderProperty::GetWritableMaterial()
 {
-    return object->value;
+    return pMaterial;
 }
 }   // namespace f4m_1400540e0
 
@@ -474,9 +489,21 @@ void FUN_1400544f0(__int64 a0)
 
 // @f4 0x140054500
 namespace f4m_140054500 {
-void FUN_140054500(void* rcx)
+class BGSTerminal;
+
+class BGSNativeTerminalForm
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSNativeTerminalForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+
+    BGSTerminal* pTerminal;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140054500
+void BGSNativeTerminalForm::ClearDataComponent()
+{
+    pTerminal = NULL;
 }
 }   // namespace f4m_140054500
 
@@ -749,9 +776,15 @@ BaseFormComponent* FUN_140054980(BaseFormComponent* object, unsigned int flags)
 
 // @f4 0x1400549d0
 namespace f4m_1400549d0 {
-class BGSNativeTerminalForm;
+class BGSNativeTerminalForm
+{
+public:
+    virtual ~BGSNativeTerminalForm();
+    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
+};
 
-unsigned int FUN_1400549d0(const BGSNativeTerminalForm*)
+// src: PC_PDB_2019 0x1400549d0
+unsigned int BGSNativeTerminalForm::GetFormComponentType() const
 {
     return 0x52544e43u;
 }
@@ -777,16 +810,35 @@ BGSPreviewTransform::BGSPreviewTransform()
 
 // @f4 0x140054a00
 namespace f4m_140054a00 {
-void FUN_140054a00(void* rcx)
+class BGSTransform;
+
+class BGSPreviewTransform
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSPreviewTransform();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+
+    BGSTransform* pTransform;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140054a00
+void BGSPreviewTransform::InitializeDataComponent()
+{
+    pTransform = NULL;
 }
 }   // namespace f4m_140054a00
 
 // @f4 0x140054a10
 namespace f4m_140054a10 {
-// Does nothing (an empty override or callback).
-void FUN_140054a10()
+class BGSPreviewTransform
+{
+public:
+    virtual ~BGSPreviewTransform();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140054a10
+void BGSPreviewTransform::ClearDataComponent()
 {
 }
 }   // namespace f4m_140054a10
@@ -1004,17 +1056,32 @@ BaseFormComponent* FUN_140054cb0(BaseFormComponent* object, unsigned int flags)
 
 // @f4 0x140054d00
 namespace f4m_140054d00 {
-// Does nothing (an empty override or callback).
-void FUN_140054d00()
+class BaseFormComponent;
+
+class BGSPreviewTransform
+{
+public:
+    virtual ~BGSPreviewTransform();
+    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140054d00
+void BGSPreviewTransform::CopyComponent(BaseFormComponent*)
 {
 }
 }   // namespace f4m_140054d00
 
 // @f4 0x140054d10
 namespace f4m_140054d10 {
-class BGSPreviewTransform;
+class BGSPreviewTransform
+{
+public:
+    virtual ~BGSPreviewTransform();
+    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
+};
 
-unsigned int FUN_140054d10(const BGSPreviewTransform*)
+// src: PC_PDB_2019 0x140054d10
+unsigned int BGSPreviewTransform::GetFormComponentType() const
 {
     return 0x4e525450u;
 }
@@ -1022,16 +1089,21 @@ unsigned int FUN_140054d10(const BGSPreviewTransform*)
 
 // @f4 0x140054d20
 namespace f4m_140054d20 {
-struct Object_140054d20
+class BGSTransform;
+
+class BGSPreviewTransform
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+public:
+    virtual ~BGSPreviewTransform();
+    BGSTransform* QTransform() const;
+
+    BGSTransform* pTransform;   // 0x8
 };
 
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140054d20(const Object_140054d20* object)
+// src: PC_PDB_2019 0x140054d20
+BGSTransform* BGSPreviewTransform::QTransform() const
 {
-    return object->value;
+    return pTransform;
 }
 }   // namespace f4m_140054d20
 
@@ -1085,8 +1157,15 @@ void FUN_140054d90(Object* apArg1)
 
 // @f4 0x140054da0
 namespace f4m_140054da0 {
-// Does nothing (an empty override or callback).
-void FUN_140054da0()
+class BGSPropertySheet
+{
+public:
+    virtual ~BGSPropertySheet();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140054da0
+void BGSPropertySheet::InitializeDataComponent()
 {
 }
 }   // namespace f4m_140054da0
@@ -1247,17 +1326,32 @@ BGSPropertySheet* FUN_140054f70(BGSPropertySheet* self, uint32_t flags)
 
 // @f4 0x140054fe0
 namespace f4m_140054fe0 {
-// Does nothing (an empty override or callback).
-void FUN_140054fe0()
+class BaseFormComponent;
+
+class BGSPropertySheet
+{
+public:
+    virtual ~BGSPropertySheet();
+    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140054fe0
+void BGSPropertySheet::CopyComponent(BaseFormComponent*)
 {
 }
 }   // namespace f4m_140054fe0
 
 // @f4 0x140054ff0
 namespace f4m_140054ff0 {
-class BGSPropertySheet;
+class BGSPropertySheet
+{
+public:
+    virtual ~BGSPropertySheet();
+    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
+};
 
-unsigned int FUN_140054ff0(const BGSPropertySheet*)
+// src: PC_PDB_2019 0x140054ff0
+unsigned int BGSPropertySheet::GetFormComponentType() const
 {
     return 0x53525043u;
 }

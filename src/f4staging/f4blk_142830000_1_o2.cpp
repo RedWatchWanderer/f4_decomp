@@ -504,9 +504,17 @@ void Record::FUN_142831900(File* file)
 
 // @f4 0x142831950
 namespace f4m_142831950 {
-class BSWaterShaderProperty;
+class NiObject;
 
-bool FUN_142831950(const BSWaterShaderProperty*)
+class BSWaterShaderProperty
+{
+public:
+    virtual ~BSWaterShaderProperty();
+    virtual bool IsEqual(NiObject*);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x142831950
+bool BSWaterShaderProperty::IsEqual(NiObject*)
 {
     return false;
 }
@@ -559,12 +567,37 @@ void* AllocWithTag_142831960()
 
 // @f4 0x1428319f0
 namespace f4m_1428319f0 {
-void FUN_141b97e60();
+class NiStream;
 
-void FUN_1428319f0(void)
+class NiObjectNET
 {
-    FUN_141b97e60();
-    return;
+public:
+    virtual ~NiObjectNET();
+    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
+};
+
+class NiProperty : public NiObjectNET
+{
+};
+
+class NiShadeProperty : public NiProperty
+{
+};
+
+class BSShaderProperty : public NiShadeProperty
+{
+};
+
+class BSWaterShaderProperty : public BSShaderProperty
+{
+public:
+    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x1428319f0
+void BSWaterShaderProperty::PostLinkObject(NiStream& kStream)
+{
+    NiObjectNET::PostLinkObject(kStream);
 }
 }   // namespace f4m_1428319f0
 
@@ -632,9 +665,15 @@ BSWaterShaderProperty::~BSWaterShaderProperty() throw()
 
 // @f4 0x142831b00
 namespace f4m_142831b00 {
-class BSWaterShaderProperty;
+class BSWaterShaderProperty
+{
+public:
+    virtual ~BSWaterShaderProperty();
+    virtual int QShader() const;   // slot 54 in the game
+};
 
-unsigned int FUN_142831b00(const BSWaterShaderProperty*)
+// src: PC_PDB_2019 0x142831b00
+int BSWaterShaderProperty::QShader() const
 {
     return 10u;
 }

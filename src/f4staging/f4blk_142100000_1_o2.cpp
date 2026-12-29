@@ -255,12 +255,27 @@ void* FUN_142101420(void* self, void* a2)
 
 // @f4 0x142101430
 namespace f4m_142101430 {
-struct Obj {
-    char m_pad[0x3110];
-    int m_value;
+namespace Scaleform {
+namespace GFx {
+class MovieImpl
+{
+public:
+    enum MultitouchInputMode : int;
+
+    virtual ~MovieImpl();
+    MovieImpl::MultitouchInputMode GetMultitouchInputMode() const;
+
+    char pad08[0x3108];
+    MovieImpl::MultitouchInputMode MultitouchMode;   // 0x3110
 };
 
-int FUN_142101430(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x142101430
+MovieImpl::MultitouchInputMode MovieImpl::GetMultitouchInputMode() const
+{
+    return MultitouchMode;
+}
+}
+}
 }   // namespace f4m_142101430
 
 // @f4 0x142101440
@@ -849,16 +864,26 @@ Member* Owner::FUN_1421017b0() const
 
 // @f4 0x1421017c0
 namespace f4m_1421017c0 {
-struct Object_1421017c0
+namespace Scaleform {
+namespace GFx {
+class State
 {
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
+public:
+    enum StateType : int;
+
+    virtual ~State();
+    State::StateType GetStateType() const;
+
+    char pad08[0x8];
+    State::StateType SType;   // 0x10
 };
 
-// Returns the 32-bit field at offset 0x10.
-uint32_t FUN_1421017c0(const Object_1421017c0* object)
+// src: PC_PDB_2019 0x1421017c0
+State::StateType State::GetStateType() const
 {
-    return object->value;
+    return SType;
+}
+}
 }
 }   // namespace f4m_1421017c0
 
@@ -1048,10 +1073,20 @@ void FUN_1421019c0(Obj* self) { self->m_obj->target(); }
 
 // @f4 0x1421019d0
 namespace f4m_1421019d0 {
-// Returns its argument unchanged.
-void* FUN_1421019d0(void* object)
+namespace Scaleform {
+namespace GFx {
+struct FocusGroupDescr
 {
-    return object;
+private:
+    FocusGroupDescr* GetThis();
+};
+
+// src: PC_PDB_2019 0x1421019d0
+FocusGroupDescr* FocusGroupDescr::GetThis()
+{
+    return this;
+}
+}
 }
 }   // namespace f4m_1421019d0
 

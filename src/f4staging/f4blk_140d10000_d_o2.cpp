@@ -201,23 +201,45 @@ void FUN_140d1d470(void** apThis)
 
 // @f4 0x140d1d4a0
 namespace f4m_140d1d4a0 {
-extern int DAT_14378a888;
-void FUN_140c8ed70(unsigned char, int);
+extern unsigned int DAT_14378a888;   // the value of the setting uMovieFadeGameAudioMS
 
-void FUN_140d1d4a0()
+class BGSMoviePlayer
 {
-    FUN_140c8ed70(1, DAT_14378a888);
+public:
+    virtual ~BGSMoviePlayer();
+    virtual void MuteAudio();   // slot 1 in the game
+};
+
+namespace TESAudio {
+void PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS);
+}
+
+// src: PC_PDB_2019 0x140d1d4a0
+void BGSMoviePlayer::MuteAudio()
+{
+    TESAudio::PauseUnpauseAllAudio(true, DAT_14378a888);
 }
 }   // namespace f4m_140d1d4a0
 
 // @f4 0x140d1d4c0
 namespace f4m_140d1d4c0 {
-extern int DAT_14378a888;
-void FUN_140c8ed70(int, int);
+extern unsigned int DAT_14378a888;   // the value of the setting uMovieFadeGameAudioMS
 
-void FUN_140d1d4c0()
+class BGSMoviePlayer
 {
-    FUN_140c8ed70(0, DAT_14378a888);
+public:
+    virtual ~BGSMoviePlayer();
+    virtual void UnmuteAudio();   // slot 2 in the game
+};
+
+namespace TESAudio {
+void PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS);
+}
+
+// src: PC_PDB_2019 0x140d1d4c0
+void BGSMoviePlayer::UnmuteAudio()
+{
+    TESAudio::PauseUnpauseAllAudio(false, DAT_14378a888);
 }
 }   // namespace f4m_140d1d4c0
 
@@ -267,21 +289,61 @@ void FUN_140d1d520()
 
 // @f4 0x140d1d560
 namespace f4m_140d1d560 {
-extern uint8_t DAT_1461e0900;
-void* FUN_141d0b390(void*);
+namespace BSGraphics {
+class Renderer;
+}
 
-void* FUN_140d1d560(void) {
-    return FUN_141d0b390(&DAT_1461e0900);
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
+
+namespace BSGraphics {
+class Renderer
+{
+public:
+    void Lock();
+};
+}
+
+class BGSMoviePlayer
+{
+public:
+    virtual ~BGSMoviePlayer();
+    virtual void LockRenderer();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140d1d560
+void BGSMoviePlayer::LockRenderer()
+{
+    DAT_1461e0900.Lock();
 }
 }   // namespace f4m_140d1d560
 
 // @f4 0x140d1d580
 namespace f4m_140d1d580 {
-extern uint8_t DAT_1461e0900;
-void* FUN_141d0b3b0(void*);
+namespace BSGraphics {
+class Renderer;
+}
 
-void* FUN_140d1d580(void) {
-    return FUN_141d0b3b0(&DAT_1461e0900);
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
+
+namespace BSGraphics {
+class Renderer
+{
+public:
+    void Unlock();
+};
+}
+
+class BGSMoviePlayer
+{
+public:
+    virtual ~BGSMoviePlayer();
+    virtual void UnlockRenderer();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140d1d580
+void BGSMoviePlayer::UnlockRenderer()
+{
+    DAT_1461e0900.Unlock();
 }
 }   // namespace f4m_140d1d580
 
@@ -311,9 +373,17 @@ int FUN_140d1d5b0(void)
 
 // @f4 0x140d1d5c0
 namespace f4m_140d1d5c0 {
-extern uint8_t DAT_146541f90;
+extern bool DAT_146541f90;   // BSGraphics::gState.bInsideFrame
 
-uint32_t FUN_140d1d5c0()
+class BGSMoviePlayer
+{
+public:
+    virtual ~BGSMoviePlayer();
+    virtual bool IsRendererInsideFrame();   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x140d1d5c0
+bool BGSMoviePlayer::IsRendererInsideFrame()
 {
     return DAT_146541f90;
 }
@@ -345,20 +415,32 @@ void __fastcall FUN_140d1d5d0(void * /*this*/, BINKTEXTURESET *apTextureSet)
 
 // @f4 0x140d1d600
 namespace f4m_140d1d600 {
-struct FUN_140d1d600_State
+class Main;
+
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    uint8_t  unk00[0x40];
-    uint32_t value; // 0x40
+public:
+    virtual ~Main();
+
+    char pad08[0x38];
+    unsigned int iThreadID;   // 0x40
 };
 
-extern FUN_140d1d600_State* DAT_145aa4278;
-
-// Reasoned: the global state's value, or 0 without a state.
-uint32_t FUN_140d1d600()
+class BGSMoviePlayer
 {
-    FUN_140d1d600_State* state = DAT_145aa4278;
+public:
+    virtual ~BGSMoviePlayer();
+    virtual unsigned int GetMainThreadID();   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x140d1d600
+unsigned int BGSMoviePlayer::GetMainThreadID()
+{
+    Main* state = DAT_145aa4278;
     if (state)
-        return state->value;
+        return state->iThreadID;
     return 0;
 }
 }   // namespace f4m_140d1d600
@@ -409,20 +491,30 @@ void* DeleteBGSMoviePlayer(void* object, uint32_t flags) {
 
 // @f4 0x140d1d6a0
 namespace f4m_140d1d6a0 {
-class BGSMoviePlayer;
+class BGSMoviePlayer
+{
+public:
+    virtual ~BGSMoviePlayer();
+    virtual void ResumeAudioThread();   // slot 6 in the game
+};
 
-// src: RTTI (slot 6 of BGSMoviePlayer's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140d1d6a0(BGSMoviePlayer* object)
+// src: PC_PDB_2019 0x140d1d6a0
+void BGSMoviePlayer::ResumeAudioThread()
 {
 }
 }   // namespace f4m_140d1d6a0
 
 // @f4 0x140d1d6b0
 namespace f4m_140d1d6b0 {
-class BGSMoviePlayer;
+class BGSMoviePlayer
+{
+public:
+    virtual ~BGSMoviePlayer();
+    virtual void SuspendAudioThread();   // slot 5 in the game
+};
 
-// src: RTTI (slot 5 of BGSMoviePlayer's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140d1d6b0(BGSMoviePlayer* object)
+// src: PC_PDB_2019 0x140d1d6b0
+void BGSMoviePlayer::SuspendAudioThread()
 {
 }
 }   // namespace f4m_140d1d6b0
@@ -553,24 +645,30 @@ void FUN_140d1d820(char* arg0)
 
 // @f4 0x140d1d9f0
 namespace f4m_140d1d9f0 {
-// Data record holding a float value at offset 0x30.
-struct ValueRecord {
-    uint8_t pad[0x30];
-    float value;
-};
-
-// Wrapper holding an optional record pointer at offset 8.
-struct ValueRecordHolder {
-    void* vtbl;
-    ValueRecord* record;
-};
-
-// Returns the record's value truncated to an integer, or 77 when there is no record.
-int64_t FUN_140d1d9f0(ValueRecordHolder* holder)
+class TESGlobal
 {
-    ValueRecord* record = holder->record;
+public:
+    virtual ~TESGlobal();
+
+    char pad08[0x28];
+    float fValue;   // 0x30
+};
+
+class Calendar
+{
+public:
+    unsigned int GetYear() const;
+
+    char pad00[0x8];
+    TESGlobal* pGameYear;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140d1d9f0
+unsigned int Calendar::GetYear() const
+{
+    TESGlobal* record = pGameYear;
     if (record)
-        return (int64_t)record->value;
+        return (int64_t)record->fValue;
     return 77;
 }
 }   // namespace f4m_140d1d9f0
@@ -794,27 +892,19 @@ float FUN_140d1dba0(Owner* self)
 
 // @f4 0x140d1dbd0
 namespace f4m_140d1dbd0 {
-struct UnknownRecord
+class Calendar
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
+public:
+    unsigned int GetMidnightsPassed() const;
+
+    char pad00[0x38];
+    unsigned int iMidnightsPassed;   // 0x38
 };
-int FUN_140d1dbd0(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x140d1dbd0
+unsigned int Calendar::GetMidnightsPassed() const
 {
-    return record->unk38;
+    return iMidnightsPassed;
 }
 }   // namespace f4m_140d1dbd0
 
@@ -957,9 +1047,16 @@ void FUN_140d1deb0(__int64 target, float value)
 
 // @f4 0x140d1df80
 namespace f4m_140d1df80 {
-float FUN_140d1df80(float value)
+class Calendar
 {
-    return fmodf(value, 1.0f) * 24.0f;
+public:
+    static float GetHourFromDaysPassed(float afDaysPassed);
+};
+
+// src: PC_PDB_2019 0x140d1df80
+float Calendar::GetHourFromDaysPassed(float afDaysPassed)
+{
+    return fmodf(afDaysPassed, 1.0f) * 24.0f;
 }
 }   // namespace f4m_140d1df80
 

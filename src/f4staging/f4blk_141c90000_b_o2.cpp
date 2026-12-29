@@ -142,26 +142,21 @@ void FUN_141c9b1e0(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x141c9b1f0
 namespace f4m_141c9b1f0 {
-struct UnknownRecord
+namespace BSGraphics {
+class Texture
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
+public:
+    char pad00[0x34];
+    unsigned int uiRefCount;   // 0x34
 };
-int FUN_141c9b1f0(const UnknownRecord* record)
+}
+
+namespace BSTextureDB {
+// src: PC_PDB_2019 0x141c9b1f0
+unsigned int GetTextureRefCount(const BSGraphics::Texture* apTexture)
 {
-    return record->unk34;
+    return apTexture->uiRefCount;
+}
 }
 }   // namespace f4m_141c9b1f0
 

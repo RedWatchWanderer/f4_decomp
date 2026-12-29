@@ -288,12 +288,20 @@ void NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue(float fValue)
 
 // @f4 0x141c68160
 namespace f4m_141c68160 {
-void FUN_141c67f70();
+class NiObject;
 
-void FUN_141c68160(void)
+class NiPSysAirFieldInheritVelocityCtlr
 {
-    FUN_141c67f70();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysAirFieldInheritVelocityCtlr {
+// src: PC_PDB_2019 0x141c68160
+NiObject* Create()
+{
+    return NiPSysAirFieldInheritVelocityCtlr::CreateObject();
+}
 }
 }   // namespace f4m_141c68160
 
@@ -535,23 +543,49 @@ void FUN_141c68340(NiPSysAirFieldModifier* self, NiStream* stream)
 
 // @f4 0x141c68470
 namespace f4m_141c68470 {
-void FUN_141c80410();
+class NiStream;
 
-void FUN_141c68470(void)
+class NiPSysFieldModifier
 {
-    FUN_141c80410();
-    return;
+public:
+    virtual ~NiPSysFieldModifier();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiPSysAirFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c68470
+void NiPSysAirFieldModifier::LinkObject(NiStream& kStream)
+{
+    NiPSysFieldModifier::LinkObject(kStream);
 }
 }   // namespace f4m_141c68470
 
 // @f4 0x141c68480
 namespace f4m_141c68480 {
-void FUN_141c80450();
+class NiStream;
 
-void FUN_141c68480(void)
+class NiPSysFieldModifier
 {
-    FUN_141c80450();
-    return;
+public:
+    virtual ~NiPSysFieldModifier();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysAirFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c68480
+bool NiPSysAirFieldModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c68480
 

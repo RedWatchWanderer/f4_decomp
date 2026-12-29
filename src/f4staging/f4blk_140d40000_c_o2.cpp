@@ -643,9 +643,13 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(un
 
 // @f4 0x140d4ce70
 namespace f4m_140d4ce70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+struct BSAudioCallbacks
+{
+    static void DoNothingPostProcessFunc();
+};
 
-void FUN_140d4ce70()
+// src: PC_PDB_2019 0x140d4ce70
+void BSAudioCallbacks::DoNothingPostProcessFunc()
 {
 }
 }   // namespace f4m_140d4ce70

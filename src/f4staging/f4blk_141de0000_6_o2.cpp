@@ -559,8 +559,15 @@ void FUN_141de6420(GameObject* object, uint64_t index)
 
 // @f4 0x141de64e0
 namespace f4m_141de64e0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141de64e0()
+class hkbScriptCondition
+{
+public:
+    virtual ~hkbScriptCondition();
+    virtual bool requiresLua() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141de64e0
+bool hkbScriptCondition::requiresLua() const
 {
     return true;
 }
@@ -568,9 +575,18 @@ bool FUN_141de64e0()
 
 // @f4 0x141de64f0
 namespace f4m_141de64f0 {
-extern unsigned char DAT_146568d60[];
+class hkClass;
 
-void* FUN_141de64f0()
+extern const hkClass DAT_146568d60;   // hkBitFieldClass
+
+class hkBitField
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de64f0
+const hkClass& hkBitField::staticClass()
 {
     return DAT_146568d60;
 }
@@ -578,9 +594,18 @@ void* FUN_141de64f0()
 
 // @f4 0x141de6500
 namespace f4m_141de6500 {
-extern unsigned char DAT_146568ea0[];
+class hkClass;
 
-void* FUN_141de6500()
+extern const hkClass DAT_146568ea0;   // hkOffsetBitFieldClass
+
+class hkOffsetBitField
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de6500
+const hkClass& hkOffsetBitField::staticClass()
 {
     return DAT_146568ea0;
 }

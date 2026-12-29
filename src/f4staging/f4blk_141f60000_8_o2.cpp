@@ -493,9 +493,18 @@ BSInterpValueModifier::BSInterpValueModifier(InterpOptions_141f68850 options)
 
 // @f4 0x141f68890
 namespace f4m_141f68890 {
-class BSInterpValueModifier;
+class hkStringPtr;
+class hkbCharacter;
 
-bool FUN_141f68890(const BSInterpValueModifier*)
+class BSInterpValueModifier
+{
+public:
+    virtual ~BSInterpValueModifier();
+    virtual bool isValid(const hkbCharacter*, hkStringPtr& errorString) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x141f68890
+bool BSInterpValueModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) const
 {
     return true;
 }
@@ -1032,9 +1041,18 @@ void* AllocAndConstruct_141f68c00(void* arg) {
 
 // @f4 0x141f68c50
 namespace f4m_141f68c50 {
-class BSIsActiveModifier;
+class hkStringPtr;
+class hkbCharacter;
 
-bool FUN_141f68c50(const BSIsActiveModifier*)
+class BSIsActiveModifier
+{
+public:
+    virtual ~BSIsActiveModifier();
+    virtual bool isValid(const hkbCharacter*, hkStringPtr&) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x141f68c50
+bool BSIsActiveModifier::isValid(const hkbCharacter*, hkStringPtr&) const
 {
     return true;
 }

@@ -617,22 +617,36 @@ void ViewSwitcher::FUN_1409e5b20(bool enablePrimary, bool forceUpdate)
 
 // @f4 0x1409e5ba0
 namespace f4m_1409e5ba0 {
-void* FUN_14204cab0();            // the top-level object
-void* FUN_140ae5ca0(void* top);    // its part
-void FUN_140ae5c10(void* part);    // handles the part
+class BSFixedString;
 
-// src: reasoned name. An object with a pending flag at +0x20.
-struct PendingFlagOwner {
-    char unk00[0x20];
-    bool pending;  // 20
+class BackgroundScreenModel
+{
+public:
+    void Hide();
+
+    char pad00[0x20];
+    bool bShowing;   // 0x20
 };
 
-// src: reasoned name. Handles the pending work once and clears the flag.
-void FUN_1409e5ba0(PendingFlagOwner* owner)
+namespace Interface3D {
+class Renderer
 {
-    if (owner->pending) {
-        FUN_140ae5c10(FUN_140ae5ca0(FUN_14204cab0()));
-        owner->pending = false;
+public:
+    void Disable();
+    static Renderer* GetByName(const BSFixedString& astrName);
+};
+}
+
+namespace InterfaceStrings {
+const BSFixedString& QBackgroundScreenModel();
+}
+
+// src: PC_PDB_2019 0x1409e5ba0
+void BackgroundScreenModel::Hide()
+{
+    if (bShowing) {
+        Interface3D::Renderer::GetByName(InterfaceStrings::QBackgroundScreenModel())->Disable();
+        bShowing = false;
     }
 }
 }   // namespace f4m_1409e5ba0

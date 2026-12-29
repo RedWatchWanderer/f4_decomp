@@ -386,10 +386,25 @@ void FUN_1420c1310() {
 
 // @f4 0x1420c1320
 namespace f4m_1420c1320 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1420c1320()
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class Entry;
+
+class EntryData
+{
+public:
+    virtual ~EntryData();
+    virtual bool PropagateUp(Entry* entry) const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1420c1320
+bool EntryData::PropagateUp(Entry* entry) const
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_1420c1320
 

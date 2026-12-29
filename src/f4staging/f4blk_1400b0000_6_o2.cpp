@@ -15,15 +15,22 @@ void FUN_1400b6000(unsigned __int64* values, unsigned int index, unsigned __int6
 
 // @f4 0x1400b6010
 namespace f4m_1400b6010 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class RoomRefData;
+
+class ExtraRoomRefData
+{
+public:
+    virtual ~ExtraRoomRefData();
+    void SetRoomLinkedRefData(RoomRefData* apData);
+
+    char pad08[0x10];
+    RoomRefData* pData;   // 0x18
 };
 
-void FUN_1400b6010(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x1400b6010
+void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* apData)
+{
+    pData = apData;
 }
 }   // namespace f4m_1400b6010
 
@@ -570,14 +577,21 @@ void MagicCaster::SetSkipCheckCast()
 
 // @f4 0x1400b6810
 namespace f4m_1400b6810 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1400b6810 {
-    uint8_t unknown0[84];
-    int value;
+class ExtraSayToTopicInfo
+{
+public:
+    virtual ~ExtraSayToTopicInfo();
+    void SetSoundID(unsigned int aiId);
+
+    char pad08[0x4c];
+    unsigned int SoundID;   // 0x54
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1400b6810(Owner_1400b6810* self, int value) { self->value = value; }
+// src: PC_PDB_2019 0x1400b6810
+void ExtraSayToTopicInfo::SetSoundID(unsigned int aiId)
+{
+    SoundID = aiId;
+}
 }   // namespace f4m_1400b6810
 
 // @f4 0x1400b6820

@@ -117,19 +117,34 @@ uint64_t FUN_14146c0a0(uint64_t arg1)
 
 // @f4 0x14146c110
 namespace f4m_14146c110 {
-struct Object;
-
-struct Object
+namespace GameScript {
+namespace Internal {
+class BroadcastEventManager
 {
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+public:
+    void DropAllRunningData();
+
+    char pad00[0x20];
+};
+}
+}
+
+namespace GameScript {
+class TeleportEventHandler
+{
+public:
+    virtual ~TeleportEventHandler();
+    void DropAllRunningData();
+
+    char pad08[0x10];
+    Internal::BroadcastEventManager EventManager;   // 0x18
 };
 
-void FUN_1412e8980(void*);
-
-void FUN_14146c110(Object* apArg1)
+// src: PC_PDB_2019 0x14146c110
+void TeleportEventHandler::DropAllRunningData()
 {
-    FUN_1412e8980(&apArg1->m18);
+    EventManager.DropAllRunningData();
+}
 }
 }   // namespace f4m_14146c110
 

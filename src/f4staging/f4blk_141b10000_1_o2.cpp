@@ -377,22 +377,28 @@ extern "C" bool FUN_141b11850(ScrapAlloc* self, uint8_t align, uint32_t minCap, 
 
 // @f4 0x141b11960
 namespace f4m_141b11960 {
-struct Object;
-
-struct Object
+class ScrapHeap
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+public:
+    void Deallocate(void* apMem);
 };
 
-void FUN_141b14580(unsigned __int64, unsigned __int64);
-
-void FUN_141b11960(Object* apThis)
+class BSTAlignedScrapArrayAllocatorBase
 {
-	FUN_141b14580(apThis->u0, apThis->u8);
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+public:
+    void Deallocate();
+
+    ScrapHeap* pScrapHeap;   // 0x0
+    void* pBuffer;   // 0x8
+    unsigned int iAllocSize;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141b11960
+void BSTAlignedScrapArrayAllocatorBase::Deallocate()
+{
+    pScrapHeap->Deallocate(pBuffer);
+    pBuffer = NULL;
+    iAllocSize = 0;
 }
 }   // namespace f4m_141b11960
 

@@ -252,14 +252,25 @@ void* FUN_14014c200(UnkObject* self) {
 
 // @f4 0x14014c210
 namespace f4m_14014c210 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
+struct ACTOR_BASE_DATA
+{
+    char pad00[0x4];
+    short sXPValueOffset;   // 0x4
 };
 
-unsigned int FUN_14014c210(UnkObject* self) {
-    return self->unk0C;
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    short QXPValueOffset() const;
+
+    ACTOR_BASE_DATA actorData;   // 0x8
+};
+
+// src: PC_PDB_2019 0x14014c210
+short TESActorBaseData::QXPValueOffset() const
+{
+    return actorData.sXPValueOffset;
 }
 }   // namespace f4m_14014c210
 
@@ -688,19 +699,28 @@ void TESAIForm::FUN_14014c970()
 
 // @f4 0x14014c990
 namespace f4m_14014c990 {
-struct Object;
-
-struct Object
+class PackageList
 {
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+public:
+    void FreePackageList();
+
+    char pad00[0x10];
 };
 
-void FUN_140725950(void*);
-
-void FUN_14014c990(Object* apArg1)
+class TESAIForm
 {
-    FUN_140725950(&apArg1->m18);
+public:
+    virtual ~TESAIForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+
+    char pad08[0x10];
+    PackageList AIPackList;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14014c990
+void TESAIForm::ClearDataComponent()
+{
+    AIPackList.FreePackageList();
 }
 }   // namespace f4m_14014c990
 

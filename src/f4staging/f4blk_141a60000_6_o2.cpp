@@ -825,23 +825,40 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
 
 // @f4 0x141a66780
 namespace f4m_141a66780 {
-void FUN_141a66ba0();
+class hkbContext;
 
-void FUN_141a66780(void)
+class hkbProceduralBlenderGenerator
 {
-    FUN_141a66ba0();
-    return;
+public:
+    virtual ~hkbProceduralBlenderGenerator();
+    virtual void preUpdate(const hkbContext& context, float timestep);   // slot 28 in the game
+private:
+    void updateWeights(const hkbContext& context);
+};
+
+// src: PC_PDB_2019 0x141a66780
+void hkbProceduralBlenderGenerator::preUpdate(const hkbContext& context, float timestep)
+{
+    updateWeights(context);
 }
 }   // namespace f4m_141a66780
 
 // @f4 0x141a66790
 namespace f4m_141a66790 {
-void FUN_141a66b30();
-
-void FUN_141a66790(void)
+class hkbProceduralBlenderGenerator
 {
-    FUN_141a66b30();
-    return;
+public:
+    virtual ~hkbProceduralBlenderGenerator();
+protected:
+    virtual void cleanup();   // slot 33 in the game
+private:
+    void destroyBlender();
+};
+
+// src: PC_PDB_2019 0x141a66790
+void hkbProceduralBlenderGenerator::cleanup()
+{
+    destroyBlender();
 }
 }   // namespace f4m_141a66790
 

@@ -1522,15 +1522,37 @@ void Texture::ApplyTexture(unsigned int stage, const ImageFillMode& fillMode)
 
 // @f4 0x142138e20
 namespace f4m_142138e20 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142138e20() {
+namespace Scaleform {
+namespace Render {
+class Texture
+{
+protected:
+    void BGS_OnTextureConstructed(const char*);
+};
+
+// src: PC_PDB_2019 0x142138e20
+void Texture::BGS_OnTextureConstructed(const char*)
+{
+}
+}
 }
 }   // namespace f4m_142138e20
 
 // @f4 0x142138e30
 namespace f4m_142138e30 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142138e30() {
+namespace Scaleform {
+namespace Render {
+class Texture
+{
+protected:
+    void BGS_OnTextureDestructed();
+};
+
+// src: PC_PDB_2019 0x142138e30
+void Texture::BGS_OnTextureDestructed()
+{
+}
+}
 }
 }   // namespace f4m_142138e30
 

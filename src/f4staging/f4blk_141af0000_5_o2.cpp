@@ -41,34 +41,39 @@ void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
 
 // @f4 0x141af5060
 namespace f4m_141af5060 {
-// A three-component audio vector, stored as 32-bit components.
-struct AudioVec3 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-};
-
-// The state a null audio listener keeps for one emitter.
-struct NullListenerState {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t posX;
-    uint32_t posY;
-    uint32_t posZ;
-    uint32_t dirX;
-    uint32_t dirY;
-    uint32_t dirZ;
-};
-
-void FUN_141af5060(NullListenerState* self, const AudioVec3* position, const AudioVec3* direction)
+class NiPoint3
 {
-    self->dirX = direction->x;
-    self->dirY = direction->y;
-    self->dirZ = direction->z;
-    self->posX = position->x;
-    self->posY = position->y;
-    self->posZ = position->z;
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
+};
+
+class BSAudioListener
+{
+public:
+    virtual ~BSAudioListener();
+
+    char pad08[0xc];
+    NiPoint3 FrontOrientation;   // 0x14
+    NiPoint3 TopOrientation;   // 0x20
+};
+
+class BSNullImplAudioListener : public BSAudioListener
+{
+public:
+    virtual void SetOrientation(const NiPoint3& aFront, const NiPoint3& aTop);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x141af5060
+void BSNullImplAudioListener::SetOrientation(const NiPoint3& aFront, const NiPoint3& aTop)
+{
+    TopOrientation.x = aTop.x;
+    TopOrientation.y = aTop.y;
+    TopOrientation.z = aTop.z;
+    FrontOrientation.x = aFront.x;
+    FrontOrientation.y = aFront.y;
+    FrontOrientation.z = aFront.z;
 }
 }   // namespace f4m_141af5060
 
@@ -821,12 +826,26 @@ void FUN_141af5ab0()
 
 // @f4 0x141af5da0
 namespace f4m_141af5da0 {
-struct Obj {
-    char m_pad[0xc8];
-    int m_value;
+class BSXAudio2DataSrc
+{
+public:
+    struct XAud2SoundBuffer
+    {
+        unsigned int uiSize;   // 0x0
+    };
+
+    virtual ~BSXAudio2DataSrc();
+    virtual unsigned int GetStorageSize() const;   // slot 1 in the game
+
+    char pad08[0xc0];
+    BSXAudio2DataSrc::XAud2SoundBuffer LeadBuff;   // 0xC8
 };
 
-int FUN_141af5da0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141af5da0
+unsigned int BSXAudio2DataSrc::GetStorageSize() const
+{
+    return LeadBuff.uiSize;
+}
 }   // namespace f4m_141af5da0
 
 // @f4 0x141af5db0

@@ -163,22 +163,48 @@ unsigned FUN_140323220(Obj* self) { return (self->m_value >> 18) & 1; }
 
 // @f4 0x140323230
 namespace f4m_140323230 {
-struct Obj {
-    char m_pad_0x0[0x1b0];
-    void* m_value;
+class BGSLensFlare;
+
+class TESObjectLIGH
+{
+public:
+    virtual ~TESObjectLIGH();
+    BGSLensFlare* GetLensFlare() const;
+
+    char pad08[0x1a8];
+    BGSLensFlare* pLensFlare;   // 0x1B0
 };
 
-void* FUN_140323230(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140323230
+BGSLensFlare* TESObjectLIGH::GetLensFlare() const
+{
+    return pLensFlare;
+}
 }   // namespace f4m_140323230
 
 // @f4 0x140323240
 namespace f4m_140323240 {
-struct Obj {
-    char m_pad_0x0[0x160];
-    float m_value;
+struct OBJ_LIGH
+{
+    char pad00[0x18];
+    float fNearDistance;   // 0x18
 };
 
-float FUN_140323240(Obj* self) { return self->m_value; }
+class TESObjectLIGH
+{
+public:
+    virtual ~TESObjectLIGH();
+    float GetNearDistance();
+
+    char pad08[0x140];
+    OBJ_LIGH data;   // 0x148
+};
+
+// src: PC_PDB_2019 0x140323240
+float TESObjectLIGH::GetNearDistance()
+{
+    return data.fNearDistance;
+}
 }   // namespace f4m_140323240
 
 // @f4 0x140323250
@@ -289,20 +315,26 @@ unsigned FUN_1403232d0(Obj* self) { return (self->m_value >> 8) & 1; }
 
 // @f4 0x1403232e0
 namespace f4m_1403232e0 {
-struct Object;
-
-struct Object
+struct OBJ_LIGH
 {
-	char pad00[0x154];
-	unsigned int u154;
+    char pad00[0xc];
+    unsigned int flags;   // 0xC
 };
 
-
-
-unsigned int FUN_1403232e0(Object* apThis)
+class TESObjectLIGH
 {
+public:
+    virtual ~TESObjectLIGH();
+    bool GetSpecular() const;
 
-	return ~(apThis->u154 >> 0xf) & 1;
+    char pad08[0x140];
+    OBJ_LIGH data;   // 0x148
+};
+
+// src: PC_PDB_2019 0x1403232e0
+bool TESObjectLIGH::GetSpecular() const
+{
+    return ~(data.flags >> 0xf) & 1;
 }
 }   // namespace f4m_1403232e0
 
@@ -361,64 +393,102 @@ float NiSinQ(float value)
 
 // @f4 0x140323380
 namespace f4m_140323380 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4f38[];
+extern const BSFixedString DAT_1458d4f38;   // FixedStrings::strAttachLightOverride
 
-void* FUN_140323380()
+namespace FixedStrings {
+// src: PC_PDB_2019 0x140323380
+const BSFixedString& QAttachLightOverride()
 {
     return DAT_1458d4f38;
+}
 }
 }   // namespace f4m_140323380
 
 // @f4 0x140323390
 namespace f4m_140323390 {
-struct Obj {
-    char m_pad_0x0[0x17c];
-    float m_value;
+struct OBJ_LIGH
+{
+    char pad00[0x34];
+    float GodrayNearClipDistance;   // 0x34
 };
 
-float FUN_140323390(Obj* self) { return self->m_value; }
+class TESObjectLIGH
+{
+public:
+    virtual ~TESObjectLIGH();
+    float QGodRayNearClipDistance() const;
+
+    char pad08[0x140];
+    OBJ_LIGH data;   // 0x148
+};
+
+// src: PC_PDB_2019 0x140323390
+float TESObjectLIGH::QGodRayNearClipDistance() const
+{
+    return data.GodrayNearClipDistance;
+}
 }   // namespace f4m_140323390
 
 // @f4 0x1403233a0
 namespace f4m_1403233a0 {
-struct Obj {
-    char m_pad_0x0[0x1b8];
-    void* m_value;
+class BGSGodRays;
+
+class TESObjectLIGH
+{
+public:
+    virtual ~TESObjectLIGH();
+    BGSGodRays* QGodRays() const;
+
+    char pad08[0x1b0];
+    BGSGodRays* pGodRays;   // 0x1B8
 };
 
-void* FUN_1403233a0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1403233a0
+BGSGodRays* TESObjectLIGH::QGodRays() const
+{
+    return pGodRays;
+}
 }   // namespace f4m_1403233a0
 
 // @f4 0x1403233b0
 namespace f4m_1403233b0 {
-// FUN_1403233b0: float getter at offset 0x44.
-// src: reasoned â€” movss getter shape.
-struct Self1403233b0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    int pad40;
-    float value;
+class BGSGodRays
+{
+public:
+    struct GodRaysData
+    {
+        char pad00[0x24];
+        float Intensity;   // 0x24
+    };
+
+    virtual ~BGSGodRays();
+    float QIntensity() const;
+
+    char pad08[0x18];
+    BGSGodRays::GodRaysData Data;   // 0x20
 };
-float FUN_1403233b0(Self1403233b0* self) { return self->value; }
+
+// src: PC_PDB_2019 0x1403233b0
+float BGSGodRays::QIntensity() const
+{
+    return Data.Intensity;
+}
 }   // namespace f4m_1403233b0
 
 // @f4 0x1403233c0
 namespace f4m_1403233c0 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458d4f98[];
+extern const BSFixedString DAT_1458d4f98;   // FixedStrings::strTorchFire
 
-void* FUN_1403233c0()
+namespace FixedStrings {
+// src: PC_PDB_2019 0x1403233c0
+const BSFixedString& QTorchFire()
 {
     return DAT_1458d4f98;
+}
 }
 }   // namespace f4m_1403233c0
 
@@ -783,12 +853,23 @@ void Object_140323480::FUN_140323480(float a_value)
 
 // @f4 0x140323490
 namespace f4m_140323490 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
+class BGSSoundDescriptorForm;
+
+class TESObjectLIGH
+{
+public:
+    virtual ~TESObjectLIGH();
+    void SetSound(BGSSoundDescriptorForm* apSound);
+
+    char pad08[0x180];
+    BGSSoundDescriptorForm* pSound;   // 0x188
 };
 
-void FUN_140323490(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140323490
+void TESObjectLIGH::SetSound(BGSSoundDescriptorForm* apSound)
+{
+    pSound = apSound;
+}
 }   // namespace f4m_140323490
 
 // @f4 0x1403234a0
@@ -972,8 +1053,14 @@ void FUN_140323590(Obj* self) { self->m_value = &DAT_142c79bc8; FUN_140152030(se
 
 // @f4 0x1403235b0
 namespace f4m_1403235b0 {
-// Reports that this object has no value to give: zero.
-int FUN_1403235b0()
+class TESObject
+{
+public:
+    unsigned int GetModelCount();
+};
+
+// src: PC_PDB_2019 0x1403235b0
+unsigned int TESObject::GetModelCount()
 {
     return 0;
 }
@@ -981,8 +1068,20 @@ int FUN_1403235b0()
 
 // @f4 0x1403235c0
 namespace f4m_1403235c0 {
-// Does nothing (an empty override or callback).
-void FUN_1403235c0()
+template <class T>
+class NiPointer;
+class NiAVObject;
+class TESObjectREFR;
+
+class TESObject
+{
+public:
+    virtual ~TESObject();
+    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);   // slot 78 in the game
+};
+
+// src: PC_PDB_2019 0x1403235c0
+void TESObject::Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool)
 {
 }
 }   // namespace f4m_1403235c0

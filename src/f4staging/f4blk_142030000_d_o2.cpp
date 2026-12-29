@@ -306,27 +306,47 @@ void ArrayData<Waitable::HandlerStruct, AllocatorGH<Waitable::HandlerStruct, 2>,
 
 // @f4 0x14203d400
 namespace f4m_14203d400 {
-struct Object_14203d400 {
-    char pad00[0x10];
-    void* pTarget;
+namespace Scaleform {
+class Waitable
+{
+public:
+    struct HandlerArray
+    {
+        void CallWaitHandlers();
+    };
+
+    virtual ~Waitable();
+    void CallWaitHandlers();
+
+    char pad08[0x8];
+    Waitable::HandlerArray* pHandlers;   // 0x10
 };
 
-void FUN_14203d340(void* target);
-
-void FUN_14203d400(Object_14203d400* object)
+// src: PC_PDB_2019 0x14203d400
+void Waitable::CallWaitHandlers()
 {
-    void* target = object->pTarget;
-    if (target != 0)
-        FUN_14203d340(target);
+    Waitable::HandlerArray* target = pHandlers;
+    if (target != NULL)
+        target->CallWaitHandlers();
+}
 }
 }   // namespace f4m_14203d400
 
 // @f4 0x14203d410
 namespace f4m_14203d410 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203d410()
+namespace Scaleform {
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+    virtual bool CanAcquire();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14203d410
+bool AcquireInterface::CanAcquire()
 {
     return true;
+}
 }
 }   // namespace f4m_14203d410
 
@@ -839,10 +859,19 @@ bool SemaphoreWaitableIncrement::IsSignaled() const
 
 // @f4 0x14203d7d0
 namespace f4m_14203d7d0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203d7d0()
+namespace Scaleform {
+class Waitable
+{
+public:
+    virtual ~Waitable();
+    virtual bool IsSignaled() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14203d7d0
+bool Waitable::IsSignaled() const
 {
     return true;
+}
 }
 }   // namespace f4m_14203d7d0
 
@@ -1352,26 +1381,38 @@ void ArrayDataBase<Scaleform::Waitable::HandlerStruct, AllocatorGH<Scaleform::Wa
 
 // @f4 0x14203deb0
 namespace f4m_14203deb0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+class Mutex
 {
-    bool pad0[0x20];
-    volatile bool State;
-    volatile bool Temporary;
-    bool pad22[0x6];
-    unsigned char m28;
+public:
+    virtual ~Mutex();
+    void DoLock();
+    void Unlock();
+
+    char pad08[0x20];
 };
 
-extern "C" void FUN_14203f5b0(void*);
-extern "C" void FUN_142040300(void*);
-
-void FUN_14203deb0(Object* apArg1)
+class Event
 {
-    FUN_14203f5b0((uint8_t*)apArg1 + 0x28);
-    apArg1->State = false;
-    apArg1->Temporary = false;
-    FUN_142040300((uint8_t*)apArg1 + 0x28);
+public:
+    virtual ~Event();
+    void ResetEvent();
+
+    char pad08[0x18];
+    volatile bool State;   // 0x20
+    volatile bool Temporary;   // 0x21
+    char pad22[0x6];
+    Mutex StateMutex;   // 0x28
+};
+
+// src: PC_PDB_2019 0x14203deb0
+void Event::ResetEvent()
+{
+    StateMutex.DoLock();
+    State = false;
+    Temporary = false;
+    StateMutex.Unlock();
+}
 }
 }   // namespace f4m_14203deb0
 

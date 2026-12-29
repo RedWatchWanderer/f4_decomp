@@ -72,9 +72,18 @@ void* FUN_1419b4040(unsigned __int64 size, void* p)
 
 // @f4 0x1419b4050
 namespace f4m_1419b4050 {
-extern unsigned char DAT_145b09170[];
+class hkClass;
 
-void* FUN_1419b4050()
+extern const hkClass DAT_145b09170;   // hkbVariableInfoClass
+
+class hkbVariableInfo
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419b4050
+const hkClass& hkbVariableInfo::staticClass()
 {
     return DAT_145b09170;
 }
@@ -91,9 +100,18 @@ void cleanupLoadedObjecthkbVariableInfo()
 
 // @f4 0x1419b4070
 namespace f4m_1419b4070 {
-extern unsigned char DAT_145b09210[];
+class hkClass;
 
-void* FUN_1419b4070()
+extern const hkClass DAT_145b09210;   // hkbFootIkDriverInfoClass
+
+class hkbFootIkDriverInfo
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419b4070
+const hkClass& hkbFootIkDriverInfo::staticClass()
 {
     return DAT_145b09210;
 }
@@ -101,9 +119,22 @@ void* FUN_1419b4070()
 
 // @f4 0x1419b4080
 namespace f4m_1419b4080 {
-extern unsigned char DAT_145b091c0[];
+class hkClass;
 
-void* FUN_1419b4080()
+extern const hkClass DAT_145b091c0;   // hkbFootIkDriverInfoLegClass
+
+class hkbFootIkDriverInfo
+{
+public:
+    struct Leg
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x1419b4080
+const hkClass& hkbFootIkDriverInfo::Leg::staticClass()
 {
     return DAT_145b091c0;
 }
@@ -542,9 +573,18 @@ void* FUN_1419b4470(unsigned __int64 size, void* p)
 
 // @f4 0x1419b4480
 namespace f4m_1419b4480 {
-extern unsigned char DAT_145b09360[];
+class hkClass;
 
-void* FUN_1419b4480()
+extern const hkClass DAT_145b09360;   // hkbCharacterStringDataClass
+
+class hkbCharacterStringData
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419b4480
+const hkClass& hkbCharacterStringData::staticClass()
 {
     return DAT_145b09360;
 }
@@ -552,9 +592,22 @@ void* FUN_1419b4480()
 
 // @f4 0x1419b4490
 namespace f4m_1419b4490 {
-extern unsigned char DAT_145b09310[];
+class hkClass;
 
-void* FUN_1419b4490()
+extern const hkClass DAT_145b09310;   // hkbCharacterStringDataFileNameMeshNamePairClass
+
+class hkbCharacterStringData
+{
+public:
+    struct FileNameMeshNamePair
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x1419b4490
+const hkClass& hkbCharacterStringData::FileNameMeshNamePair::staticClass()
 {
     return DAT_145b09310;
 }

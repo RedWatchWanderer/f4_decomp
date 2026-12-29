@@ -450,19 +450,27 @@ bool CombatMovementAnimation::FindAnimation(float minDistance, float maxDistance
 
 // @f4 0x140ffaa50
 namespace f4m_140ffaa50 {
-struct Object;
-
-struct Object
+class CombatAnimation
 {
-	char pad00[0xa0];
-	float fa0;
+public:
+    bool ExecuteTween(float afDirection);
+
+    char pad00[0x88];
 };
 
-void FUN_140ff9960(Object*, float);
-
-void FUN_140ffaa50(Object* apThis)
+class CombatMovementAnimation : public CombatAnimation
 {
-	FUN_140ff9960(apThis, apThis->fa0);
+public:
+    bool Execute();
+
+    char pad88[0x18];
+    float fMovementDirection;   // 0xA0
+};
+
+// src: PC_PDB_2019 0x140ffaa50
+bool CombatMovementAnimation::Execute()
+{
+    return ExecuteTween(fMovementDirection);
 }
 }   // namespace f4m_140ffaa50
 

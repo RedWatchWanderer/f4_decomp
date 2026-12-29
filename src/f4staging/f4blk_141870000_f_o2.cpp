@@ -7,18 +7,20 @@
 
 // @f4 0x14187f090
 namespace f4m_14187f090 {
-struct Object;
-
-struct Object
+class hkbCharacter
 {
-    uint8_t pad0[0xc0];
-    void* mc0; // +0xc0
+public:
+    virtual ~hkbCharacter();
+    void* getLuaState() const;
+
+    char pad08[0xb8];
+    void* m_characterLuaState;   // 0xC0
 };
 
-
-void* FUN_14187f090(Object* apArg1)
+// src: PC_PDB_2019 0x14187f090
+void* hkbCharacter::getLuaState() const
 {
-    return apArg1->mc0;
+    return m_characterLuaState;
 }
 }   // namespace f4m_14187f090
 
@@ -372,17 +374,26 @@ void hkbCharacter::getOutputSetupInternal(hkbGeneratorOutput::OutputSetup& setup
 
 // @f4 0x14187f6e0
 namespace f4m_14187f6e0 {
-struct Object_14187f6e0 {
-    char pad00[0x30];
-    void* pTarget;
+class hkbGeneratorOutput;
+
+class hkbCharacter
+{
+public:
+    virtual ~hkbCharacter();
+    void allocateOutput();
+private:
+    void refreshOutput();
+
+public:
+    char pad08[0x28];
+    hkbGeneratorOutput* m_generatorOutput;   // 0x30
 };
 
-void FUN_14187ec60(Object_14187f6e0* object);
-
-void FUN_14187f6e0(Object_14187f6e0* object)
+// src: PC_PDB_2019 0x14187f6e0
+void hkbCharacter::refreshOutput()
 {
-    if (object->pTarget != 0)
-        FUN_14187ec60(object);
+    if (m_generatorOutput != NULL)
+        allocateOutput();
 }
 }   // namespace f4m_14187f6e0
 

@@ -1300,21 +1300,29 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 
 // @f4 0x140643fd0
 namespace f4m_140643fd0 {
-// src: reasoned name — seconds-per-tick scale factor.
-extern "C" float DAT_143845854;
+class BSPrecisionTimer;
 
-// src: reasoned name — reads the performance counter.
-extern "C" int64_t FUN_141b158f0() throw();
+extern float DAT_143845854;   // BSPrecisionTimer::fFrequencyMSRecip
 
-struct TimedObject
+class BSPrecisionTimer
 {
-    int64_t m_start;                     // 0x00
+public:
+    static __int64 GetTimer();
 };
 
-float FUN_140643fd0(TimedObject* self)
+class BSPrecisionTimeStamp
+{
+public:
+    float ElapsedTime() const;
+
+    __int64 iTimeStamp;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140643fd0
+float BSPrecisionTimeStamp::ElapsedTime() const
 {
     float scale = DAT_143845854;
-    int64_t now = FUN_141b158f0();
-    return (float)(now - self->m_start) * scale;
+    int64_t now = BSPrecisionTimer::GetTimer();
+    return (float)(now - iTimeStamp) * scale;
 }
 }   // namespace f4m_140643fd0

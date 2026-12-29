@@ -8,18 +8,41 @@
 
 // @f4 0x140deb060
 namespace f4m_140deb060 {
-struct Obj {
-    char m_pad_0x0[0x2f8];
-    void* m_value;
+class BGSLocation;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual BGSLocation* GetEditorLocation() const;   // slot 76 in the game
+
+    char pad08[0x2f0];
+    BGSLocation* pEditorLocation;   // 0x2F8
 };
 
-void* FUN_140deb060(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140deb060
+BGSLocation* Actor::GetEditorLocation() const
+{
+    return pEditorLocation;
+}
 }   // namespace f4m_140deb060
 
 // @f4 0x140deb070
 namespace f4m_140deb070 {
-// Returns zero.
-int FUN_140deb070() { return 0; }
+class Actor;
+class TESObjectREFR;
+
+class AIProcess
+{
+public:
+    int GetEmotionsDisposition(Actor*, TESObjectREFR*) const;
+};
+
+// src: PC_PDB_2019 0x140deb070
+int AIProcess::GetEmotionsDisposition(Actor*, TESObjectREFR*) const
+{
+    return 0;
+}
 }   // namespace f4m_140deb070
 
 // @f4 0x140deb080
@@ -40,41 +63,52 @@ uint32_t FUN_140deb080(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140deb0b0
 namespace f4m_140deb0b0 {
-// Tests the object's state.  src: reasoned name
-extern "C" bool FUN_140024370(void* self);
-
-// Computes the fallback value.  src: reasoned name
-extern "C" float FUN_140dc3f20(void* self);
-
-// The owner.  src: reasoned name
-struct Self
+class Actor
 {
-    char pad000[0x3ac];
-    float m_f3ac;  // 0x3ac
+public:
+    virtual ~Actor();
+    bool IsOnMount() const;
+    float GetEquippedWeight();
+protected:
+    float CalcEquippedWeight();
+
+public:
+    char pad08[0x3a4];
+    float fEquippedWeight;   // 0x3AC
 };
 
-// Returns the object's value, or a fallback.
-// src: reasoned name
-float FUN_140deb0b0(Self* self)
+// src: PC_PDB_2019 0x140deb0b0
+float Actor::GetEquippedWeight()
 {
-    if (FUN_140024370(self))
+    if (IsOnMount())
         return 0.0f;
 
-    if (self->m_f3ac >= 0.0f)
-        return self->m_f3ac;
+    if (fEquippedWeight >= 0.0f)
+        return fEquippedWeight;
 
-    return FUN_140dc3f20(self);
+    return CalcEquippedWeight();
 }
 }   // namespace f4m_140deb0b0
 
 // @f4 0x140deb100
 namespace f4m_140deb100 {
-struct Obj {
-    char m_pad_0x0[0x370];
-    void* m_value;
+class BGSDialogueBranch;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual BGSDialogueBranch* GetExclusiveBranch() const;   // slot 95 in the game
+
+    char pad08[0x368];
+    BGSDialogueBranch* pExclusiveBranch;   // 0x370
 };
 
-void* FUN_140deb100(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140deb100
+BGSDialogueBranch* Actor::GetExclusiveBranch() const
+{
+    return pExclusiveBranch;
+}
 }   // namespace f4m_140deb100
 
 // @f4 0x140deb110
@@ -510,9 +544,17 @@ extern "C" int FUN_140deb6b0(void* self)
 
 // @f4 0x140deb710
 namespace f4m_140deb710 {
-class Actor;
+enum POWER_ATTACK_TYPE : int;
 
-bool FUN_140deb710(const Actor*)
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual unsigned char GetPowerAttackPercent(POWER_ATTACK_TYPE);   // slot 258 in the game
+};
+
+// src: PC_PDB_2019 0x140deb710
+unsigned char Actor::GetPowerAttackPercent(POWER_ATTACK_TYPE)
 {
     return false;
 }
@@ -596,14 +638,19 @@ Handle_140deb750 Object_140deb750::FUN_140deb750()
 
 // @f4 0x140deb760
 namespace f4m_140deb760 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+class Crime
+{
+public:
+    bool GetReportedflag() const;
+
+    char pad00[0x10];
+    bool breported;   // 0x10
 };
 
-unsigned int FUN_140deb760(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x140deb760
+bool Crime::GetReportedflag() const
+{
+    return breported;
 }
 }   // namespace f4m_140deb760
 
@@ -619,11 +666,18 @@ unsigned FUN_140deb770(Obj* self) { return (self->m_value >> 17) & 1; }
 
 // @f4 0x140deb780
 namespace f4m_140deb780 {
-void FUN_140e23070(void*, int);
-
-void FUN_140deb780(void* apArg1)
+class ActorState
 {
-    FUN_140e23070(apArg1, 0x80);
+public:
+    bool GetRunning() const;
+protected:
+    bool DoGetMoveModeBits(unsigned short asBits) const;
+};
+
+// src: PC_PDB_2019 0x140deb780
+bool ActorState::GetRunning() const
+{
+    return DoGetMoveModeBits(0x80);
 }
 }   // namespace f4m_140deb780
 
@@ -696,12 +750,23 @@ unsigned FUN_140deb7b0(Obj* self) { return (self->m_value >> 28) & 1; }
 
 // @f4 0x140deb7c0
 namespace f4m_140deb7c0 {
-struct Obj {
-    char m_pad_0x0[0x310];
-    void* m_value;
+class BGSKeyword;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual BGSKeyword* GetSpeakingAnimArchType();   // slot 278 in the game
+
+    char pad08[0x308];
+    BGSKeyword* pSpeakingAnimArchType;   // 0x310
 };
 
-void* FUN_140deb7c0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140deb7c0
+BGSKeyword* Actor::GetSpeakingAnimArchType()
+{
+    return pSpeakingAnimArchType;
+}
 }   // namespace f4m_140deb7c0
 
 // @f4 0x140deb7d0
@@ -1131,14 +1196,22 @@ uint8_t FUN_140deb830(const void* object)
 
 // @f4 0x140deb840
 namespace f4m_140deb840 {
-struct Object {
-    uint8_t pad0[0xd0];
-    void* field_d0;
+class TESForm;
+
+class TrespassPackage
+{
+public:
+    virtual ~TrespassPackage();
+    TESForm* GetTrespassOwner();
+
+    char pad08[0xc8];
+    TESForm* pOwner;   // 0xD0
 };
 
-void* FUN_140deb840(Object* obj)
+// src: PC_PDB_2019 0x140deb840
+TESForm* TrespassPackage::GetTrespassOwner()
 {
-    return obj->field_d0;
+    return pOwner;
 }
 }   // namespace f4m_140deb840
 
@@ -1170,9 +1243,18 @@ FUN_140deb850_Entry* FUN_140deb850_Table::FUN_140deb850(uint16_t index)
 
 // @f4 0x140deb870
 namespace f4m_140deb870 {
-extern uint8_t DAT_1438532f0;
+class bhkCharacterController;
 
-uint32_t FUN_140deb870()
+extern bool DAT_1438532f0;   // the value of the setting bhkCharacterController::bUseCharacterRBS
+
+class bhkCharacterController
+{
+public:
+    static bool GetUseCharRB();
+};
+
+// src: PC_PDB_2019 0x140deb870
+bool bhkCharacterController::GetUseCharRB()
 {
     return DAT_1438532f0;
 }
@@ -1180,27 +1262,33 @@ uint32_t FUN_140deb870()
 
 // @f4 0x140deb880
 namespace f4m_140deb880 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+class DialogueResponse
+{
+public:
+    bool GetUseEmotion() const;
+
+    char pad00[0x38];
+    bool bUseEmotion;   // 0x38
 };
 
-unsigned int FUN_140deb880(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x140deb880
+bool DialogueResponse::GetUseEmotion() const
+{
+    return bUseEmotion;
 }
 }   // namespace f4m_140deb880
 
 // @f4 0x140deb890
 namespace f4m_140deb890 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual bool GetUsesAttackPercents();   // slot 257 in the game
+};
 
-bool FUN_140deb890(const Actor*)
+// src: PC_PDB_2019 0x140deb890
+bool Actor::GetUsesAttackPercents()
 {
     return false;
 }
@@ -1208,9 +1296,15 @@ bool FUN_140deb890(const Actor*)
 
 // @f4 0x140deb8a0
 namespace f4m_140deb8a0 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual bool GetVampireFeed();   // slot 225 in the game
+};
 
-bool FUN_140deb8a0(const Actor*)
+// src: PC_PDB_2019 0x140deb8a0
+bool Actor::GetVampireFeed()
 {
     return false;
 }
@@ -1273,10 +1367,17 @@ bool FUN_140deb8c0(const Record_140deb8c0* record)
 
 // @f4 0x140deb8d0
 namespace f4m_140deb8d0 {
-class Actor;
+class TESFaction;
 
-// src: RTTI (slot 218 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140deb8d0(Actor* object)
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void GoToPrison(TESFaction*, bool, bool);   // slot 218 in the game
+};
+
+// src: PC_PDB_2019 0x140deb8d0
+void Actor::GoToPrison(TESFaction*, bool, bool)
 {
 }
 }   // namespace f4m_140deb8d0

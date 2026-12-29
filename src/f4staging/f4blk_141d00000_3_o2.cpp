@@ -901,9 +901,20 @@ BSShapeConstructor::~BSShapeConstructor()
 
 // @f4 0x141d03c00
 namespace f4m_141d03c00 {
-class BSShapeConstructor;
+template <class T>
+class BSScrapArray;
+class NiColorA;
+class NiPoint3;
 
-bool FUN_141d03c00(const BSShapeConstructor*)
+class BSShapeConstructor
+{
+public:
+    virtual ~BSShapeConstructor();
+    virtual bool CreateTriangleData(BSScrapArray<NiPoint3>&, BSScrapArray<NiColorA>&, BSScrapArray<unsigned short>&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x141d03c00
+bool BSShapeConstructor::CreateTriangleData(BSScrapArray<NiPoint3>&, BSScrapArray<NiColorA>&, BSScrapArray<unsigned short>&)
 {
     return false;
 }

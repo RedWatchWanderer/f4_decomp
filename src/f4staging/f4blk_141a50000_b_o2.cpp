@@ -768,19 +768,24 @@ namespace hkbInternal
 
 // @f4 0x141a5b430
 namespace f4m_141a5b430 {
-// FUN_141a5b430: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+namespace hkbInternal {
+namespace hks {
+class FrequencyProfiler
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    virtual ~FrequencyProfiler();
+    virtual unsigned __int64 opcodeFrequency() const;   // slot 4 in the game
+
+    char pad08[0x8];
+    unsigned __int64 m_freq;   // 0x10
 };
 
-uint64_t FUN_141a5b430(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x141a5b430
+unsigned __int64 FrequencyProfiler::opcodeFrequency() const
 {
-    return object->unk10;
+    return m_freq;
+}
+}
 }
 }   // namespace f4m_141a5b430
 

@@ -8,19 +8,30 @@
 
 // @f4 0x1401a8050
 namespace f4m_1401a8050 {
-struct Record_1401a8050
+class BGSInventoryItem
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned int unk20;
-    unsigned char flags;
+public:
+    class Stack
+    {
+    public:
+        virtual ~Stack();
+
+        char pad08[0x1c];
+        unsigned short usFlags;   // 0x24
+    };
+
+    class FindEquippedStackFunctor
+    {
+    public:
+        virtual bool CompareData(const BGSInventoryItem::Stack& arStack);   // slot 0 in the game
+    };
+
 };
 
-bool FUN_1401a8050(const void*, const Record_1401a8050* record)
+// src: PC_PDB_2019 0x1401a8050
+bool BGSInventoryItem::FindEquippedStackFunctor::CompareData(const BGSInventoryItem::Stack& arStack)
 {
-    return (record->flags & 7) != 0;
+    return (arStack.usFlags & 7) != 0;
 }
 }   // namespace f4m_1401a8050
 

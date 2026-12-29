@@ -57,9 +57,18 @@ uint64_t FUN_14054f040(uint64_t arg1)
 
 // @f4 0x14054f050
 namespace f4m_14054f050 {
-extern uint64_t DAT_145c08f60;
+class NiTexture;
 
-uint64_t FUN_14054f050()
+extern NiTexture* DAT_145c08f60;   // NiTexture::ms_pkHead
+
+class NiTexture
+{
+public:
+    static NiTexture* GetListHead();
+};
+
+// src: PC_PDB_2019 0x14054f050
+NiTexture* NiTexture::GetListHead()
 {
     return DAT_145c08f60;
 }
@@ -67,26 +76,37 @@ uint64_t FUN_14054f050()
 
 // @f4 0x14054f060
 namespace f4m_14054f060 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class NiTexture
+{
+public:
+    virtual ~NiTexture();
+    NiTexture* GetListNext();
+
+    char pad08[0x20];
+    NiTexture* m_pkNext;   // 0x28
 };
 
-void* FUN_14054f060(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x14054f060
+NiTexture* NiTexture::GetListNext()
+{
+    return m_pkNext;
 }
 }   // namespace f4m_14054f060
 
 // @f4 0x14054f070
 namespace f4m_14054f070 {
-extern uint8_t DAT_146721bc5;
+class BSShaderManager;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x146721bc5.
-uint8_t FUN_14054f070()
+extern bool DAT_146721bc5;   // BSShaderManager::St.bLiteBrite
+
+class BSShaderManager
+{
+public:
+    static bool GetLiteBrite();
+};
+
+// src: PC_PDB_2019 0x14054f070
+bool BSShaderManager::GetLiteBrite()
 {
     return DAT_146721bc5;
 }
@@ -126,13 +146,19 @@ void FUN_14054f080(Object* apArg1)
 
 // @f4 0x14054f090
 namespace f4m_14054f090 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054f090 {
-    uint64_t value;
+class NiRTTI
+{
+public:
+    const char* GetName() const;
+
+    const char* m_pcName;   // 0x0
 };
 
-// Reads the value through argument 1.
-uint64_t FUN_14054f090(Owner_14054f090* p) { return p->value; }
+// src: PC_PDB_2019 0x14054f090
+const char* NiRTTI::GetName() const
+{
+    return m_pcName;
+}
 }   // namespace f4m_14054f090
 
 // @f4 0x14054f0a0
@@ -279,15 +305,21 @@ Node140cd2190* FUN_14054f170(Node140cd2190* cur, Node140cd2190* end)
 
 // @f4 0x14054f190
 namespace f4m_14054f190 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class TESQuest;
+
+class TESQuestStageItem
+{
+public:
+    TESQuest* GetOwner() const;
+
+    char pad00[0x18];
+    TESQuest* m_pOwner;   // 0x18
 };
 
-void* FUN_14054f190(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x14054f190
+TESQuest* TESQuestStageItem::GetOwner() const
+{
+    return m_pOwner;
 }
 }   // namespace f4m_14054f190
 
@@ -349,10 +381,18 @@ void* FUN_14054f1e0()
 
 // @f4 0x14054f1f0
 namespace f4m_14054f1f0 {
-extern uint8_t DAT_1459db488;
+class TESTopic;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x1459db488.
-uint8_t FUN_14054f1f0()
+extern bool DAT_1459db488;   // TESTopic::bShowConversationStats
+
+class TESTopic
+{
+public:
+    static bool GetShowConversationStats();
+};
+
+// src: PC_PDB_2019 0x14054f1f0
+bool TESTopic::GetShowConversationStats()
 {
     return DAT_1459db488;
 }
@@ -385,11 +425,25 @@ Object_14054f210* Object_14054f210::FUN_14054f210()
 
 // @f4 0x14054f220
 namespace f4m_14054f220 {
-// Reads a byte field from an object. // src: reasoned name
-
-unsigned char FUN_14054f220(void* unused, void* self)
+namespace BSGraphics {
+class Texture
 {
-    return *(unsigned char*)((char*)self + 0x3d);
+public:
+    char pad00[0x3d];
+    unsigned char uiDegradeLevel;   // 0x3D
+};
+
+class Renderer
+{
+public:
+    unsigned int GetTextureDegradeLevel(const Texture* apTexture) const;
+};
+
+// src: PC_PDB_2019 0x14054f220
+unsigned int Renderer::GetTextureDegradeLevel(const Texture* apTexture) const
+{
+    return apTexture->uiDegradeLevel;
+}
 }
 }   // namespace f4m_14054f220
 
@@ -766,21 +820,33 @@ bool FUN_14054f7d0(LockedQueue* queue, QueueNode** out)
 
 // @f4 0x14054f930
 namespace f4m_14054f930 {
-class IUIMessageData;
-
-IUIMessageData* FUN_14054f930(IUIMessageData* self)
+class IUIMessageData
 {
-    return self;
+public:
+    virtual ~IUIMessageData();
+    virtual IUIMessageData* QData();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14054f930
+IUIMessageData* IUIMessageData::QData()
+{
+    return this;
 }
 }   // namespace f4m_14054f930
 
 // @f4 0x14054f940
 namespace f4m_14054f940 {
-class IUIMessageData;
-
-IUIMessageData* FUN_14054f940(IUIMessageData* self)
+class IUIMessageData
 {
-    return self;
+public:
+    virtual ~IUIMessageData();
+    virtual const IUIMessageData* QData() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14054f940
+const IUIMessageData* IUIMessageData::QData() const
+{
+    return this;
 }
 }   // namespace f4m_14054f940
 
@@ -850,39 +916,40 @@ void* FUN_14054f970(CellGrid_14054f970* grid)
 
 // @f4 0x14054f9d0
 namespace f4m_14054f9d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    uint8_t unk4C;
+namespace Interface3D {
+class Renderer
+{
+public:
+    bool QEnabled() const;
+
+    char pad00[0x4c];
+    bool bEnabled;   // 0x4C
 };
 
-unsigned int FUN_14054f9d0(UnkObject* self) {
-    return self->unk4C;
+// src: PC_PDB_2019 0x14054f9d0
+bool Renderer::QEnabled() const
+{
+    return bEnabled;
+}
 }
 }   // namespace f4m_14054f9d0
 
 // @f4 0x14054f9e0
 namespace f4m_14054f9e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
+class TESCamera
+{
+public:
+    virtual ~TESCamera();
+    bool QEnabled() const;
+
+    char pad08[0x28];
+    bool bEnabled;   // 0x30
 };
 
-unsigned int FUN_14054f9e0(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x14054f9e0
+bool TESCamera::QEnabled() const
+{
+    return bEnabled;
 }
 }   // namespace f4m_14054f9e0
 
@@ -906,10 +973,18 @@ Obj* FUN_14054fa00(Obj* self) { return (Obj*)((char*)self + 0x30c); }
 
 // @f4 0x14054fa10
 namespace f4m_14054fa10 {
-extern uint8_t DAT_1436da580;
+class LocalMapRenderer;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x1436da580.
-uint8_t FUN_14054fa10()
+extern bool DAT_1436da580;   // LocalMapRenderer::bFogOfWarEnabled
+
+class LocalMapRenderer
+{
+public:
+    static bool QFogOfWarEnabled();
+};
+
+// src: PC_PDB_2019 0x14054fa10
+bool LocalMapRenderer::QFogOfWarEnabled()
 {
     return DAT_1436da580;
 }
@@ -968,12 +1043,22 @@ void* FUN_14054fa60(Obj* self) { return self->m_value; }
 
 // @f4 0x14054fa70
 namespace f4m_14054fa70 {
-struct Obj {
-    char m_pad[0x88];
-    int m_value;
+namespace BGSCharacterMorph {
+class FacialBoneRegion
+{
+public:
+    unsigned int QID() const;
+
+    char pad00[0x88];
+    const unsigned int uiID;   // 0x88
 };
 
-int FUN_14054fa70(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14054fa70
+unsigned int FacialBoneRegion::QID() const
+{
+    return uiID;
+}
+}
 }   // namespace f4m_14054fa70
 
 // @f4 0x14054fa80
@@ -987,10 +1072,18 @@ float FUN_14054fa80(void* object)
 
 // @f4 0x14054fa90
 namespace f4m_14054fa90 {
-extern uint32_t DAT_14374ab74;
+class BGSDialogueEvent;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the 32-bit global 0x14374ab74.
-uint32_t FUN_14054fa90()
+extern unsigned int DAT_14374ab74;   // BGSDialogueEvent::uiIndex
+
+class BGSDialogueEvent
+{
+public:
+    static unsigned int QIndex();
+};
+
+// src: PC_PDB_2019 0x14054fa90
+unsigned int BGSDialogueEvent::QIndex()
 {
     return DAT_14374ab74;
 }
@@ -1343,11 +1436,18 @@ bool DwordAt30DiffersWithFFFFFFFF(const uint32_t* fields) {
 
 // @f4 0x14054fcc0
 namespace f4m_14054fcc0 {
-void FUN_14124e7f0(void*, int);
-
-void FUN_14054fcc0(void* apArg1)
+class PlayerCamera
 {
-    FUN_14124e7f0(apArg1, 3);
+public:
+    bool QIsInFreeCameraMode() const;
+private:
+    bool QCameraEquals(unsigned int auiState) const;
+};
+
+// src: PC_PDB_2019 0x14054fcc0
+bool PlayerCamera::QIsInFreeCameraMode() const
+{
+    return QCameraEquals(3);
 }
 }   // namespace f4m_14054fcc0
 
@@ -1423,14 +1523,25 @@ uint64_t FUN_14054fd60(Owner_14054fd60* p) { return p->value; }
 
 // @f4 0x14054fd70
 namespace f4m_14054fd70 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054fd70 {
-    uint8_t unknown0[40];
-    int value;
+namespace BSResource {
+enum ErrorCode : int;
+}
+
+class BSResourceNiBinaryStream
+{
+public:
+    virtual ~BSResourceNiBinaryStream();
+    BSResource::ErrorCode QLastError() const;
+
+    char pad08[0x20];
+    BSResource::ErrorCode eLastError;   // 0x28
 };
 
-// Reads the value through argument 1.
-int FUN_14054fd70(Owner_14054fd70* p) { return p->value; }
+// src: PC_PDB_2019 0x14054fd70
+BSResource::ErrorCode BSResourceNiBinaryStream::QLastError() const
+{
+    return eLastError;
+}
 }   // namespace f4m_14054fd70
 
 // @f4 0x14054fd80
@@ -1575,14 +1686,24 @@ uint8_t FUN_14054fee0(void* object)
 
 // @f4 0x14054fef0
 namespace f4m_14054fef0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054fef0 {
-    uint8_t unknown0[24];
-    int value;
+namespace BSScript {
+class PropertyTypeInfo
+{
+public:
+    enum Permissions : int;
+
+    PropertyTypeInfo::Permissions QPermissions() const;
+
+    char pad00[0x18];
+    PropertyTypeInfo::Permissions ePermissions;   // 0x18
 };
 
-// Reads the value through argument 1.
-int FUN_14054fef0(Owner_14054fef0* p) { return p->value; }
+// src: PC_PDB_2019 0x14054fef0
+PropertyTypeInfo::Permissions PropertyTypeInfo::QPermissions() const
+{
+    return ePermissions;
+}
+}
 }   // namespace f4m_14054fef0
 
 // @f4 0x14054ff00
@@ -1623,18 +1744,25 @@ uint8_t FUN_14054ff40(void* object)
 
 // @f4 0x14054ff50
 namespace f4m_14054ff50 {
-struct ObjectWithPointer38 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  void *unk28;
-  void *unk30;
-  void *pointer38;
+namespace BSGraphics {
+class Texture;
+}
+
+class NiTexture
+{
+public:
+    virtual ~NiTexture();
+    BSGraphics::Texture* QRendererTexture() const;
+
+    char pad08[0x30];
+    BSGraphics::Texture* pRendererTexture;   // 0x38
 };
 
-void *FUN_14054ff50(ObjectWithPointer38 *object) { return object->pointer38; }
+// src: PC_PDB_2019 0x14054ff50
+BSGraphics::Texture* NiTexture::QRendererTexture() const
+{
+    return pRendererTexture;
+}
 }   // namespace f4m_14054ff50
 
 // @f4 0x14054ff60
@@ -1666,10 +1794,19 @@ uint8_t FUN_14054ff80(void* object)
 
 // @f4 0x14054ff90
 namespace f4m_14054ff90 {
-extern void* DAT_145adb408;
+class Console;
+class TESQuest;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x145adb408.
-void* FUN_14054ff90()
+extern TESQuest* DAT_145adb408;   // Console::pScopeQuest
+
+class Console
+{
+public:
+    static TESQuest* QScopeQuest();
+};
+
+// src: PC_PDB_2019 0x14054ff90
+TESQuest* Console::QScopeQuest()
 {
     return DAT_145adb408;
 }
@@ -1701,15 +1838,22 @@ int FUN_14054ffc0(const void *object) {
 
 // @f4 0x14054ffd0
 namespace f4m_14054ffd0 {
-struct FUN_14054ffd0_Object {
-    uint8_t base[0x354];
-    uint32_t value;
+enum SHAPE_TYPES : int;
+
+class bhkCharacterController
+{
+public:
+    virtual ~bhkCharacterController();
+    SHAPE_TYPES QShapeType() const;
+
+    char pad08[0x34c];
+    SHAPE_TYPES eShapeType;   // 0x354
 };
 
-// Returns the 32-bit field at offset 0x354.
-uint32_t FUN_14054ffd0(FUN_14054ffd0_Object* object)
+// src: PC_PDB_2019 0x14054ffd0
+SHAPE_TYPES bhkCharacterController::QShapeType() const
 {
-    return object->value;
+    return eShapeType;
 }
 }   // namespace f4m_14054ffd0
 
@@ -1727,11 +1871,15 @@ int FUN_14054ffe0(Owner_14054ffe0* p) { return p->value; }
 
 // @f4 0x14054fff0
 namespace f4m_14054fff0 {
-extern void* DAT_1458d4e60;
+class BSFixedString;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1458d4e60.
-void* FUN_14054fff0()
+extern const BSFixedString DAT_1458d4e60;   // FixedStrings::strSpecialIdle_AreaEffect
+
+namespace FixedStrings {
+// src: PC_PDB_2019 0x14054fff0
+const BSFixedString& QSpecialIdle_AreaEffect()
 {
-    return &DAT_1458d4e60;
+    return DAT_1458d4e60;
+}
 }
 }   // namespace f4m_14054fff0

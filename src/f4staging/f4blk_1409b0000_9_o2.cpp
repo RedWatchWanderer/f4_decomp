@@ -218,31 +218,46 @@ uint32_t FUN_1409b91e0(const FieldHolder_u32_8* holder)
 
 // @f4 0x1409b91f0
 namespace f4m_1409b91f0 {
-// src: reasoned name. An object with a void* field at +0x60.
-struct FieldHolder_ptr_60 {
-    char unk00[0x60];
-    void* field;  // 60
+class CombatBehaviorController;
+
+class CombatController
+{
+public:
+    CombatBehaviorController* QCombatBehaviorController() const;
+
+    char pad00[0x60];
+    CombatBehaviorController* pBehaviorController;   // 0x60
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_1409b91f0(const FieldHolder_ptr_60* holder)
+// src: PC_PDB_2019 0x1409b91f0
+CombatBehaviorController* CombatController::QCombatBehaviorController() const
 {
-    return holder->field;
+    return pBehaviorController;
 }
 }   // namespace f4m_1409b91f0
 
 // @f4 0x1409b9200
 namespace f4m_1409b9200 {
-// src: reasoned name. An object with a uint8_t field at +0x2d.
-struct FieldHolder_u8_2d {
-    char unk00[0x2d];
-    uint8_t field;  // 2d
+class BGSAttractionRule
+{
+public:
+    struct ATTRACTION_RULE_DATA
+    {
+        char pad00[0xd];
+        bool bCombatTarget;   // 0xD
+    };
+
+    virtual ~BGSAttractionRule();
+    bool QCombatTarget() const;
+
+    char pad08[0x18];
+    BGSAttractionRule::ATTRACTION_RULE_DATA Data;   // 0x20
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t FUN_1409b9200(const FieldHolder_u8_2d* holder)
+// src: PC_PDB_2019 0x1409b9200
+bool BGSAttractionRule::QCombatTarget() const
 {
-    return holder->field;
+    return Data.bCombatTarget;
 }
 }   // namespace f4m_1409b9200
 
@@ -334,16 +349,22 @@ PlacedObject* FUN_1409b9250(PlacedObject* object)
 
 // @f4 0x1409b9260
 namespace f4m_1409b9260 {
-// src: reasoned name. An object with a uint32_t field at +0x2c.
-struct FieldHolder_u32_2c {
-    char unk00[0x2c];
-    uint32_t field;  // 2c
+class CombatSuppressiveFireBehavior
+{
+public:
+    enum TYPE : int;
+
+    virtual ~CombatSuppressiveFireBehavior();
+    CombatSuppressiveFireBehavior::TYPE QType() const;
+
+    char pad08[0x24];
+    CombatSuppressiveFireBehavior::TYPE eType;   // 0x2C
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint32_t FUN_1409b9260(const FieldHolder_u32_2c* holder)
+// src: PC_PDB_2019 0x1409b9260
+CombatSuppressiveFireBehavior::TYPE CombatSuppressiveFireBehavior::QType() const
 {
-    return holder->field;
+    return eType;
 }
 }   // namespace f4m_1409b9260
 

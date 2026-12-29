@@ -758,9 +758,18 @@ void FUN_1424e9ba0(void* object, float* angles)
 
 // @f4 0x1424e9fa0
 namespace f4m_1424e9fa0 {
-// src: reasoned - atan2f(self[0], self[1])
-float FUN_1424e9fa0(float* self)
+class NiPoint3
 {
-    return atan2f(self[0], self[1]);
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+};
+
+namespace MovementUtils {
+// src: PC_PDB_2019 0x1424e9fa0
+float ComputeHeadingFromVector(const NiPoint3& aVector)
+{
+    return atan2f(aVector.x, aVector.y);
+}
 }
 }   // namespace f4m_1424e9fa0

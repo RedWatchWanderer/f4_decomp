@@ -297,12 +297,21 @@ uint8_t Object_141cc0310::FUN_141cc0310() const
 
 // @f4 0x141cc0320
 namespace f4m_141cc0320 {
-struct Obj {
-    char m_pad[0x143];
-    unsigned char m_value;
+class BSRangeNode
+{
+public:
+    virtual ~BSRangeNode();
+    void SetMax(unsigned char acVal);
+
+    char pad08[0x13b];
+    unsigned char cMax;   // 0x143
 };
 
-void FUN_141cc0320(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141cc0320
+void BSRangeNode::SetMax(unsigned char acVal)
+{
+    cMax = acVal;
+}
 }   // namespace f4m_141cc0320
 
 // @f4 0x141cc0330
@@ -350,23 +359,49 @@ extern "C" void* FUN_141cc0340(void* self, void* arg)
 
 // @f4 0x141cc03e0
 namespace f4m_141cc03e0 {
-void FUN_141cbfde0();
+class NiStream;
 
-void FUN_141cc03e0(void)
+class BSRangeNode
 {
-    FUN_141cbfde0();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+class BSBlastNode : public BSRangeNode
+{
+public:
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141cc03e0
+void BSBlastNode::LoadBinary(NiStream& arStream)
+{
+    BSRangeNode::LoadBinary(arStream);
 }
 }   // namespace f4m_141cc03e0
 
 // @f4 0x141cc03f0
 namespace f4m_141cc03f0 {
-void FUN_141cbfe90();
+class NiStream;
 
-void FUN_141cc03f0(void)
+class BSRangeNode
 {
-    FUN_141cbfe90();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSBlastNode : public BSRangeNode
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cc03f0
+void BSBlastNode::LinkObject(NiStream& arStream)
+{
+    BSRangeNode::LinkObject(arStream);
 }
 }   // namespace f4m_141cc03f0
 
@@ -393,23 +428,49 @@ bool BSBlastNode::FUN_141cc0400(NiStream& stream)
 
 // @f4 0x141cc0420
 namespace f4m_141cc0420 {
-void FUN_141cbfec0();
+class NiStream;
 
-void FUN_141cc0420(void)
+class BSRangeNode
 {
-    FUN_141cbfec0();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+class BSBlastNode : public BSRangeNode
+{
+public:
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0420
+void BSBlastNode::SaveBinary(NiStream& arStream)
+{
+    BSRangeNode::SaveBinary(arStream);
 }
 }   // namespace f4m_141cc0420
 
 // @f4 0x141cc0430
 namespace f4m_141cc0430 {
-void FUN_141cbff70();
+class NiObject;
 
-void FUN_141cc0430(void)
+class BSRangeNode
 {
-    FUN_141cbff70();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+class BSBlastNode : public BSRangeNode
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0430
+bool BSBlastNode::IsEqual(NiObject* apObject)
+{
+    return BSRangeNode::IsEqual(apObject);
 }
 }   // namespace f4m_141cc0430
 
@@ -447,13 +508,20 @@ Result1* FUN_141cc0440()
 
 // @f4 0x141cc04b0
 namespace f4m_141cc04b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cc0440();
+class NiObject;
 
-void FUN_141cc04b0(void)
+class BSBlastNode
 {
-    FUN_141cc0440();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSBlastNode {
+// src: PC_PDB_2019 0x141cc04b0
+NiObject* Create()
+{
+    return BSBlastNode::CreateObject();
+}
 }
 }   // namespace f4m_141cc04b0
 
@@ -554,56 +622,122 @@ extern "C" void* FUN_141cc0570(void* self, void* arg)
 
 // @f4 0x141cc0610
 namespace f4m_141cc0610 {
-void FUN_141cbfde0();
+class NiStream;
 
-void FUN_141cc0610(void)
+class BSRangeNode
 {
-    FUN_141cbfde0();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+class BSDebrisNode : public BSRangeNode
+{
+public:
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0610
+void BSDebrisNode::LoadBinary(NiStream& arStream)
+{
+    BSRangeNode::LoadBinary(arStream);
 }
 }   // namespace f4m_141cc0610
 
 // @f4 0x141cc0620
 namespace f4m_141cc0620 {
-void FUN_141cbfe90();
+class NiStream;
 
-void FUN_141cc0620(void)
+class BSRangeNode
 {
-    FUN_141cbfe90();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSDebrisNode : public BSRangeNode
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0620
+void BSDebrisNode::LinkObject(NiStream& arStream)
+{
+    BSRangeNode::LinkObject(arStream);
 }
 }   // namespace f4m_141cc0620
 
 // @f4 0x141cc0630
 namespace f4m_141cc0630 {
-unsigned char FUN_141cbfea0();
+class NiStream;
 
-bool FUN_141cc0630()
+class BSRangeNode
 {
-    unsigned char result = FUN_141cbfea0();
+public:
+    virtual ~BSRangeNode();
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+class BSDebrisNode : public BSRangeNode
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0630
+bool BSDebrisNode::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = BSRangeNode::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141cc0630
 
 // @f4 0x141cc0650
 namespace f4m_141cc0650 {
-void FUN_141cbfec0();
+class NiStream;
 
-void FUN_141cc0650(void)
+class BSRangeNode
 {
-    FUN_141cbfec0();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+class BSDebrisNode : public BSRangeNode
+{
+public:
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0650
+void BSDebrisNode::SaveBinary(NiStream& arStream)
+{
+    BSRangeNode::SaveBinary(arStream);
 }
 }   // namespace f4m_141cc0650
 
 // @f4 0x141cc0660
 namespace f4m_141cc0660 {
-void FUN_141cbff70();
+class NiObject;
 
-void FUN_141cc0660(void)
+class BSRangeNode
 {
-    FUN_141cbff70();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+class BSDebrisNode : public BSRangeNode
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0660
+bool BSDebrisNode::IsEqual(NiObject* apObject)
+{
+    return BSRangeNode::IsEqual(apObject);
 }
 }   // namespace f4m_141cc0660
 
@@ -641,13 +775,20 @@ Result1* FUN_141cc0670()
 
 // @f4 0x141cc06e0
 namespace f4m_141cc06e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cc0670();
+class NiObject;
 
-void FUN_141cc06e0(void)
+class BSDebrisNode
 {
-    FUN_141cc0670();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSDebrisNode {
+// src: PC_PDB_2019 0x141cc06e0
+NiObject* Create()
+{
+    return BSDebrisNode::CreateObject();
+}
 }
 }   // namespace f4m_141cc06e0
 
@@ -754,56 +895,122 @@ Result1* FUN_141cc07a0(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 
 // @f4 0x141cc0840
 namespace f4m_141cc0840 {
-void FUN_141cbfde0();
+class NiStream;
 
-void FUN_141cc0840(void)
+class BSRangeNode
 {
-    FUN_141cbfde0();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+class BSDamageStage : public BSRangeNode
+{
+public:
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0840
+void BSDamageStage::LoadBinary(NiStream& arStream)
+{
+    BSRangeNode::LoadBinary(arStream);
 }
 }   // namespace f4m_141cc0840
 
 // @f4 0x141cc0850
 namespace f4m_141cc0850 {
-void FUN_141cbfe90();
+class NiStream;
 
-void FUN_141cc0850(void)
+class BSRangeNode
 {
-    FUN_141cbfe90();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSDamageStage : public BSRangeNode
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0850
+void BSDamageStage::LinkObject(NiStream& arStream)
+{
+    BSRangeNode::LinkObject(arStream);
 }
 }   // namespace f4m_141cc0850
 
 // @f4 0x141cc0860
 namespace f4m_141cc0860 {
-unsigned char FUN_141cbfea0();
+class NiStream;
 
-bool FUN_141cc0860()
+class BSRangeNode
 {
-    unsigned char result = FUN_141cbfea0();
+public:
+    virtual ~BSRangeNode();
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+class BSDamageStage : public BSRangeNode
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0860
+bool BSDamageStage::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = BSRangeNode::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141cc0860
 
 // @f4 0x141cc0880
 namespace f4m_141cc0880 {
-void FUN_141cbfec0();
+class NiStream;
 
-void FUN_141cc0880(void)
+class BSRangeNode
 {
-    FUN_141cbfec0();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+class BSDamageStage : public BSRangeNode
+{
+public:
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0880
+void BSDamageStage::SaveBinary(NiStream& arStream)
+{
+    BSRangeNode::SaveBinary(arStream);
 }
 }   // namespace f4m_141cc0880
 
 // @f4 0x141cc0890
 namespace f4m_141cc0890 {
-void FUN_141cbff70();
+class NiObject;
 
-void FUN_141cc0890(void)
+class BSRangeNode
 {
-    FUN_141cbff70();
-    return;
+public:
+    virtual ~BSRangeNode();
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+class BSDamageStage : public BSRangeNode
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0890
+bool BSDamageStage::IsEqual(NiObject* apObject)
+{
+    return BSRangeNode::IsEqual(apObject);
 }
 }   // namespace f4m_141cc0890
 
@@ -894,12 +1101,20 @@ void FUN_141cc0950(Object_141cc0950* object)
 
 // @f4 0x141cc0970
 namespace f4m_141cc0970 {
-void FUN_141cc08a0();
+class NiObject;
 
-void FUN_141cc0970(void)
+class BSDamageStage
 {
-    FUN_141cc08a0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSDamageStage {
+// src: PC_PDB_2019 0x141cc0970
+NiObject* Create()
+{
+    return BSDamageStage::CreateObject();
+}
 }
 }   // namespace f4m_141cc0970
 
@@ -1066,19 +1281,38 @@ BSAttachTechniques::BSAttachTechnique::~BSAttachTechnique()
 
 // @f4 0x141cc0b10
 namespace f4m_141cc0b10 {
-// Always true (a trivial override).
-bool FUN_141cc0b10()
+namespace BSAttachTechniques {
+struct AttachTechniqueInput;
+
+class BSAttachTechnique
+{
+public:
+    virtual ~BSAttachTechnique();
+    virtual bool Detach(const AttachTechniqueInput&);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0b10
+bool BSAttachTechnique::Detach(const AttachTechniqueInput&)
 {
     return true;
+}
 }
 }   // namespace f4m_141cc0b10
 
 // @f4 0x141cc0b20
 namespace f4m_141cc0b20 {
-class BGSHavokGeometryAttach;
-
-void FUN_141cc0b20(BGSHavokGeometryAttach*)
+namespace BSAttachTechniques {
+class BSAttachTechnique
 {
+public:
+    virtual ~BSAttachTechnique();
+    virtual void Init();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x141cc0b20
+void BSAttachTechnique::Init()
+{
+}
 }
 }   // namespace f4m_141cc0b20
 

@@ -53,16 +53,27 @@ bool FUN_14004f1e0(BoundedCount* self)
 
 // @f4 0x14004f200
 namespace f4m_14004f200 {
-struct Object
+namespace BGSMod {
+namespace Filter {
+class Data;
+
+class Reader
 {
-	void* pValue;
-	unsigned int uiValue;
+protected:
+    void Init(const Data* apData);
+
+public:
+    const Data* pData;   // 0x0
+    unsigned int uiDataPos;   // 0x8
 };
 
-void FUN_14004f200(Object* apThis, void* apValue)
+// src: PC_PDB_2019 0x14004f200
+void Reader::Init(const Data* apData)
 {
-	apThis->pValue = apValue;
-	apThis->uiValue = 0;
+    pData = apData;
+    uiDataPos = 0;
+}
+}
 }
 }   // namespace f4m_14004f200
 

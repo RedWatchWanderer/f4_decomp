@@ -680,17 +680,33 @@ void FUN_14257cc30_Settings::FUN_14257cc30()
 
 // @f4 0x14257cc60
 namespace f4m_14257cc60 {
-// Does nothing (an empty override or callback).
-void FUN_14257cc60()
+namespace BSPlatform {
+class BSModsManager
 {
+public:
+    void Shutdown();
+};
+
+// src: PC_PDB_2019 0x14257cc60
+void BSModsManager::Shutdown()
+{
+}
 }
 }   // namespace f4m_14257cc60
 
 // @f4 0x14257cc70
 namespace f4m_14257cc70 {
-// Does nothing (an empty override or callback).
-void FUN_14257cc70()
+namespace BSPlatform {
+class BSModsManager
 {
+public:
+    void Update();
+};
+
+// src: PC_PDB_2019 0x14257cc70
+void BSModsManager::Update()
+{
+}
 }
 }   // namespace f4m_14257cc70
 

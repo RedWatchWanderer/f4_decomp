@@ -7,18 +7,35 @@
 
 // @f4 0x141c65050
 namespace f4m_141c65050 {
-class NiPSysMeshEmitter;
+class NiPSysData;
+class NiPoint3;
 
-void FUN_141c65050(NiPSysMeshEmitter*)
+class NiPSysModifier
+{
+public:
+    virtual void Initialize(NiPSysData*, unsigned short, NiPoint3*);   // slot 41 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+// src: PC_PDB_2019 0x141c65050
+void NiPSysModifier::Initialize(NiPSysData*, unsigned short, NiPoint3*)
 {
 }
 }   // namespace f4m_141c65050
 
 // @f4 0x141c65060
 namespace f4m_141c65060 {
-class NiPSysMeshEmitter;
+class NiPSysModifier
+{
+public:
+    virtual void HandleReset();   // slot 42 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
 
-void FUN_141c65060(NiPSysMeshEmitter*)
+// src: PC_PDB_2019 0x141c65060
+void NiPSysModifier::HandleReset()
 {
 }
 }   // namespace f4m_141c65060
@@ -420,25 +437,38 @@ NiPSysMeshUpdateModifier* FUN_141c65330(const NiPSysMeshUpdateModifier* source, 
 
 // @f4 0x141c654c0
 namespace f4m_141c654c0 {
-// NiPSysMeshUpdateModifier::LoadBinary (vtable slot 27): loads the base
-// modifier data, sets the update order, then reads the mesh link array.
+class NiStream;
 
-struct NiStream;
-
-struct NiPSysMeshUpdateModifier
+class NiPSysModifier
 {
-	char pad00[0x18];
-	uint32_t order;  // +0x18
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+protected:
+    virtual ~NiPSysModifier();
+
+public:
+    char pad08[0x10];
+    unsigned int m_uiOrder;   // 0x18
 };
 
-void FUN_141c64e40(NiPSysMeshUpdateModifier* self, NiStream* stream);
-void FUN_141bba070(NiStream* stream);
-
-void FUN_141c654c0(NiPSysMeshUpdateModifier* self, NiStream* stream)
+class NiPSysMeshUpdateModifier : public NiPSysModifier
 {
-	FUN_141c64e40(self, stream);
-	self->order = 0x1964;
-	FUN_141bba070(stream);
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiStream
+{
+public:
+    unsigned int ReadMultipleLinkIDs();
+};
+
+// src: PC_PDB_2019 0x141c654c0
+void NiPSysMeshUpdateModifier::LoadBinary(NiStream& kStream)
+{
+    NiPSysModifier::LoadBinary(kStream);
+    m_uiOrder = 0x1964;
+    kStream.ReadMultipleLinkIDs();
 }
 }   // namespace f4m_141c654c0
 
@@ -924,13 +954,20 @@ NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self
 
 // @f4 0x141c65e30
 namespace f4m_141c65e30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c65800();
+class NiObject;
 
-void FUN_141c65e30(void)
+class NiPSysMeshUpdateModifier
 {
-    FUN_141c65800();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysMeshUpdateModifier {
+// src: PC_PDB_2019 0x141c65e30
+NiObject* Create()
+{
+    return NiPSysMeshUpdateModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c65e30
 

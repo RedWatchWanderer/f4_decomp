@@ -6,9 +6,15 @@
 
 // @f4 0x141ec1020
 namespace f4m_141ec1020 {
-class hclOutputConvertOperator;
+class hclOutputConvertOperator
+{
+public:
+    virtual ~hclOutputConvertOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141ec1020(const hclOutputConvertOperator*)
+// src: PC_PDB_2019 0x141ec1020
+unsigned int hclOutputConvertOperator::spuElfsSupported() const
 {
     return 1u;
 }
@@ -57,20 +63,34 @@ hkBool hclInputConvertOperator::FUN_141ec1030() const {
 
 // @f4 0x141ec1080
 namespace f4m_141ec1080 {
-class hclOutputConvertOperator;
+class hclBufferUsageTracker;
 
-// src: RTTI (slot 7 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141ec1080(hclOutputConvertOperator* object)
+class hclOutputConvertOperator
+{
+public:
+    virtual ~hclOutputConvertOperator();
+    virtual void getBufferUsage(hclBufferUsageTracker& tracker) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141ec1080
+void hclOutputConvertOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141ec1080
 
 // @f4 0x141ec1090
 namespace f4m_141ec1090 {
-class hclOutputConvertOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141ec1090(hclOutputConvertOperator* object)
+class hclOutputConvertOperator
+{
+public:
+    virtual ~hclOutputConvertOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141ec1090
+void hclOutputConvertOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141ec1090

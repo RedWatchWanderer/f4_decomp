@@ -56,11 +56,20 @@ void FUN_141f782c0(Object* apThis)
 
 // @f4 0x141f78300
 namespace f4m_141f78300 {
-class hclConstraintSet;
+class hclSimClothInstance;
+class hkReferencedObject;
 
-int FUN_141f78300(const hclConstraintSet*)
+class hclConstraintSet
 {
-    return 0;
+public:
+    virtual ~hclConstraintSet();
+    virtual hkReferencedObject* createInstanceData(const hclSimClothInstance*) const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141f78300
+hkReferencedObject* hclConstraintSet::createInstanceData(const hclSimClothInstance*) const
+{
+    return NULL;
 }
 }   // namespace f4m_141f78300
 
@@ -75,9 +84,15 @@ unsigned char* FUN_141f78310(const void* context, unsigned char* value)
 
 // @f4 0x141f78320
 namespace f4m_141f78320 {
-class hclConstraintSet;
+class hclConstraintSet
+{
+public:
+    virtual ~hclConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-int FUN_141f78320(const hclConstraintSet*)
+// src: PC_PDB_2019 0x141f78320
+unsigned int hclConstraintSet::spuElfsSupported() const
 {
     return 0;
 }
@@ -85,20 +100,34 @@ int FUN_141f78320(const hclConstraintSet*)
 
 // @f4 0x141f78330
 namespace f4m_141f78330 {
-class hclConstraintSet;
+class hclBufferUsageTracker;
 
-// src: RTTI (slot 7 of hclConstraintSet's vtable, shared with 13 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141f78330(hclConstraintSet* object)
+class hclConstraintSet
+{
+public:
+    virtual ~hclConstraintSet();
+    virtual void getBufferUsage(hclBufferUsageTracker& tracker) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141f78330
+void hclConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141f78330
 
 // @f4 0x141f78340
 namespace f4m_141f78340 {
-class hclConstraintSet;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclConstraintSet's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141f78340(hclConstraintSet* object)
+class hclConstraintSet
+{
+public:
+    virtual ~hclConstraintSet();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141f78340
+void hclConstraintSet::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141f78340

@@ -34,13 +34,20 @@ Object* FUN_1428c8040(Object* apThis)
 
 // @f4 0x1428c8090
 namespace f4m_1428c8090 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1428c7e40();
+class NiObject;
 
-void FUN_1428c8090(void)
+class BSPSysLODModifier
 {
-    FUN_1428c7e40();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSPSysLODModifier {
+// src: PC_PDB_2019 0x1428c8090
+NiObject* Create()
+{
+    return BSPSysLODModifier::CreateObject();
+}
 }
 }   // namespace f4m_1428c8090
 
@@ -732,12 +739,23 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
 
 // @f4 0x1428c8b00
 namespace f4m_1428c8b00 {
-void FUN_142891430();
-
-void FUN_1428c8b00(void)
+class BSShader
 {
-    FUN_142891430();
-    return;
+public:
+    virtual ~BSShader();
+    virtual void ReloadShaders(bool);   // slot 11 in the game
+};
+
+class BSImagespaceShader : public BSShader
+{
+public:
+    virtual void ReloadShaders(bool abClear);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1428c8b00
+void BSImagespaceShader::ReloadShaders(bool abClear)
+{
+    BSShader::ReloadShaders(abClear);
 }
 }   // namespace f4m_1428c8b00
 

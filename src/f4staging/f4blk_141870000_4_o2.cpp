@@ -222,12 +222,25 @@ void FUN_1418743a0(Object* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1418747c0
 namespace f4m_1418747c0 {
-void FUN_1418749d0();
+class hkQsTransformf;
 
-void FUN_1418747c0(void)
+class hkaAnimationBinding
 {
-    FUN_1418749d0();
-    return;
+public:
+    enum BlendHint : int;
+};
+
+class hkaSkeletonMapper
+{
+public:
+    static void combineSparsePoseWithFullPose(const hkQsTransformf* sparsePose, const hkQsTransformf* fullPose, const short* sparsePoseBoneToTrackIndices, int startBoneIndex, int numBones, hkaAnimationBinding::BlendHint additiveHint, hkQsTransformf* sparseMulFull_sparseOut);
+    static void combinedPoseFromAdditivePoseAndReferencePose(const hkQsTransformf* additivePose, const hkQsTransformf* referencePose, const short* boneToTrackIndices, int startBoneIndex, int numBones, hkaAnimationBinding::BlendHint additiveHint, hkQsTransformf* combinedPoseOut);
+};
+
+// src: PC_PDB_2019 0x1418747c0
+void hkaSkeletonMapper::combinedPoseFromAdditivePoseAndReferencePose(const hkQsTransformf* additivePose, const hkQsTransformf* referencePose, const short* boneToTrackIndices, int startBoneIndex, int numBones, hkaAnimationBinding::BlendHint additiveHint, hkQsTransformf* combinedPoseOut)
+{
+    combineSparsePoseWithFullPose(additivePose, referencePose, boneToTrackIndices, startBoneIndex, numBones, additiveHint, combinedPoseOut);
 }
 }   // namespace f4m_1418747c0
 

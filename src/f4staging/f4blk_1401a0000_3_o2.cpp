@@ -449,9 +449,16 @@ void TableId_Lookup(TableId* self)
 
 // @f4 0x1401a3730
 namespace f4m_1401a3730 {
-bool FUN_1401a3730(const int* value)
+class BGSInventoryInterface
 {
-    return *value != -1;
+public:
+    static bool IsValidHandle(const unsigned int& arHandleID);
+};
+
+// src: PC_PDB_2019 0x1401a3730
+bool BGSInventoryInterface::IsValidHandle(const unsigned int& arHandleID)
+{
+    return arHandleID != -1;
 }
 }   // namespace f4m_1401a3730
 

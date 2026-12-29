@@ -39,22 +39,44 @@ Obj* FUN_14010a020(Obj* self) { return (Obj*)((char*)self + 0x250); }
 
 // @f4 0x14010a030
 namespace f4m_14010a030 {
-struct Obj {
-    char m_pad_0x0[0x320];
-    float m_value;
+class Sky
+{
+public:
+    float GetWindAngle() const;
+private:
+    virtual ~Sky();
+
+public:
+    char pad08[0x318];
+    float fWindAngle;   // 0x320
 };
 
-float FUN_14010a030(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14010a030
+float Sky::GetWindAngle() const
+{
+    return fWindAngle;
+}
 }   // namespace f4m_14010a030
 
 // @f4 0x14010a040
 namespace f4m_14010a040 {
-struct Obj {
-    char m_pad_0x0[0x31c];
-    float m_value;
+class Sky
+{
+public:
+    float GetWindSpeed() const;
+private:
+    virtual ~Sky();
+
+public:
+    char pad08[0x314];
+    float fWindSpeed;   // 0x31C
 };
 
-float FUN_14010a040(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14010a040
+float Sky::GetWindSpeed() const
+{
+    return fWindSpeed;
+}
 }   // namespace f4m_14010a040
 
 // @f4 0x14010a050

@@ -700,20 +700,31 @@ void FUN_1421fe760(Object2* apArg1, Object* apArg2)
 
 // @f4 0x1421fe780
 namespace f4m_1421fe780 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class MovieDefImpl
 {
-    uint8_t pad0[0xf0];
-    int mf0; // +0xf0
-    int mf4; // +0xf4
+public:
+    class BindTaskData
+    {
+    public:
+        virtual ~BindTaskData();
+        void UpdateBindingFrame(unsigned int frame, unsigned long bytesLoaded);
+
+        char pad08[0xe8];
+        volatile unsigned int BindingFrame;   // 0xF0
+        volatile unsigned long BytesLoaded;   // 0xF4
+    };
+
 };
 
-
-void FUN_1421fe780(Object* apArg1, int apArg2, int apArg3)
+// src: PC_PDB_2019 0x1421fe780
+void MovieDefImpl::BindTaskData::UpdateBindingFrame(unsigned int frame, unsigned long bytesLoaded)
 {
-    apArg1->mf4 = apArg3;
-    apArg1->mf0 = apArg2;
+    BytesLoaded = bytesLoaded;
+    BindingFrame = frame;
+}
+}
 }
 }   // namespace f4m_1421fe780
 

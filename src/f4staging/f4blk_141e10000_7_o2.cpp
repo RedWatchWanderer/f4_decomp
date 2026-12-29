@@ -12,9 +12,16 @@
 
 // @f4 0x141e17030
 namespace f4m_141e17030 {
-class bhkQuadOrientationController;
+class bhkQuadOrientationController
+{
+public:
+    virtual ~bhkQuadOrientationController();
+private:
+    virtual bool IsReleasableImpl();   // slot 10 in the game
+};
 
-bool FUN_141e17030(const bhkQuadOrientationController*)
+// src: PC_PDB_2019 0x141e17030
+bool bhkQuadOrientationController::IsReleasableImpl()
 {
     return true;
 }

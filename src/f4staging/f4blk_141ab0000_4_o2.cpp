@@ -95,9 +95,18 @@ void FUN_141ab49f0() {
 
 // @f4 0x141ab4a00
 namespace f4m_141ab4a00 {
-extern unsigned char DAT_145b0c920[];
+class hkClass;
 
-void* FUN_141ab4a00()
+extern const hkClass DAT_145b0c920;   // hkxVertexDescriptionClass
+
+class hkxVertexDescription
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141ab4a00
+const hkClass& hkxVertexDescription::staticClass()
 {
     return DAT_145b0c920;
 }
@@ -105,9 +114,22 @@ void* FUN_141ab4a00()
 
 // @f4 0x141ab4a10
 namespace f4m_141ab4a10 {
-extern unsigned char DAT_145b0c8d0[];
+class hkClass;
 
-void* FUN_141ab4a10()
+extern const hkClass DAT_145b0c8d0;   // hkxVertexDescriptionElementDeclClass
+
+class hkxVertexDescription
+{
+public:
+    struct ElementDecl
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141ab4a10
+const hkClass& hkxVertexDescription::ElementDecl::staticClass()
 {
     return DAT_145b0c8d0;
 }

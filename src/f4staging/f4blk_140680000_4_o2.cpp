@@ -330,15 +330,26 @@ void FUN_140684540(Object* apThis)
 
 // @f4 0x1406845b0
 namespace f4m_1406845b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class NiPoint3;
+
+namespace CompactingStore {
+class Accessor;
+}
+
+class BSFaceGenBaseMorphExtraData
+{
+public:
+    virtual ~BSFaceGenBaseMorphExtraData();
+    NiPoint3* AccessBaseVerts(CompactingStore::Accessor& arAccessor) const;
+
+    char pad08[0x10];
+    NiPoint3* pBaseVerts;   // 0x18
 };
 
-void* FUN_1406845b0(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1406845b0
+NiPoint3* BSFaceGenBaseMorphExtraData::AccessBaseVerts(CompactingStore::Accessor& arAccessor) const
+{
+    return pBaseVerts;
 }
 }   // namespace f4m_1406845b0
 
@@ -918,70 +929,126 @@ const NiRTTI* BSFaceGenMorphDataHead::GetRTTI() const
 
 // @f4 0x140684f90
 namespace f4m_140684f90 {
-class BSFaceGenMorphData;
+class bhkBlendCollisionObject;
 
-int FUN_140684f90(const BSFaceGenMorphData*)
+class BSFaceGenMorphData
 {
-    return 0;
+public:
+    virtual ~BSFaceGenMorphData();
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();   // slot 22 in the game
+};
+
+// src: PC_PDB_2019 0x140684f90
+bhkBlendCollisionObject* BSFaceGenMorphData::IsBhkBlendCollisionObject()
+{
+    return NULL;
 }
 }   // namespace f4m_140684f90
 
 // @f4 0x140684fa0
 namespace f4m_140684fa0 {
-class BSFaceGenMorphData;
+class bhkLimitedHingeConstraint;
 
-int FUN_140684fa0(const BSFaceGenMorphData*)
+class BSFaceGenMorphData
 {
-    return 0;
+public:
+    virtual ~BSFaceGenMorphData();
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x140684fa0
+bhkLimitedHingeConstraint* BSFaceGenMorphData::IsBhkLimitedHingeConstraint()
+{
+    return NULL;
 }
 }   // namespace f4m_140684fa0
 
 // @f4 0x140684fb0
 namespace f4m_140684fb0 {
-class BSFaceGenMorphData;
+class bhkNiCollisionObject;
 
-int FUN_140684fb0(const BSFaceGenMorphData*)
+class BSFaceGenMorphData
 {
-    return 0;
+public:
+    virtual ~BSFaceGenMorphData();
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x140684fb0
+bhkNiCollisionObject* BSFaceGenMorphData::IsBhkNiCollisionObject()
+{
+    return NULL;
 }
 }   // namespace f4m_140684fb0
 
 // @f4 0x140684fc0
 namespace f4m_140684fc0 {
-class BSFaceGenMorphData;
+class bhkRigidBody;
 
-int FUN_140684fc0(const BSFaceGenMorphData*)
+class BSFaceGenMorphData
 {
-    return 0;
+public:
+    virtual ~BSFaceGenMorphData();
+    virtual bhkRigidBody* IsBhkRigidBody() const;   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x140684fc0
+bhkRigidBody* BSFaceGenMorphData::IsBhkRigidBody() const
+{
+    return NULL;
 }
 }   // namespace f4m_140684fc0
 
 // @f4 0x140684fd0
 namespace f4m_140684fd0 {
-class BSFaceGenMorphData;
+class BSDynamicTriShape;
 
-int FUN_140684fd0(const BSFaceGenMorphData*)
+class BSFaceGenMorphData
 {
-    return 0;
+public:
+    virtual ~BSFaceGenMorphData();
+    virtual BSDynamicTriShape* IsDynamicTriShape();   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x140684fd0
+BSDynamicTriShape* BSFaceGenMorphData::IsDynamicTriShape()
+{
+    return NULL;
 }
 }   // namespace f4m_140684fd0
 
 // @f4 0x140684fe0
 namespace f4m_140684fe0 {
-class BSFaceGenMorphData;
+class BSFadeNode;
 
-int FUN_140684fe0(const BSFaceGenMorphData*)
+class BSFaceGenMorphData
 {
-    return 0;
+public:
+    virtual ~BSFaceGenMorphData();
+    virtual BSFadeNode* IsFadeNode();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140684fe0
+BSFadeNode* BSFaceGenMorphData::IsFadeNode()
+{
+    return NULL;
 }
 }   // namespace f4m_140684fe0
 
 // @f4 0x140684ff0
 namespace f4m_140684ff0 {
-class BSFaceGenMorphData;
+class BSGeometry;
 
-int FUN_140684ff0(const BSFaceGenMorphData*)
+class BSFaceGenMorphData
 {
-    return 0;
+public:
+    virtual ~BSFaceGenMorphData();
+    virtual BSGeometry* IsGeometry();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140684ff0
+BSGeometry* BSFaceGenMorphData::IsGeometry()
+{
+    return NULL;
 }
 }   // namespace f4m_140684ff0

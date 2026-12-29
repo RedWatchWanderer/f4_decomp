@@ -96,8 +96,16 @@ const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
 
 // @f4 0x141c944d0
 namespace f4m_141c944d0 {
-// Always false (a trivial override).
-bool FUN_141c944d0()
+class NiObjectNET;
+
+class BSUtilities
+{
+public:
+    static bool HasMorpherController(NiObjectNET* apObj);
+};
+
+// src: PC_PDB_2019 0x141c944d0
+bool BSUtilities::HasMorpherController(NiObjectNET* apObj)
 {
     return false;
 }
@@ -118,23 +126,43 @@ bool FUN_141c944e0(void* apThis)
 
 // @f4 0x141c94510
 namespace f4m_141c94510 {
-void FUN_1403aa990();
-
-void FUN_141c94510(void)
+class BSUtilities
 {
-    FUN_1403aa990();
-    return;
+public:
+    static unsigned short ConvertFloatToHalf(float afValue);
+};
+
+namespace DirectX {
+namespace PackedVector {
+unsigned short XMConvertFloatToHalf(float Value);
+}
+}
+
+// src: PC_PDB_2019 0x141c94510
+unsigned short BSUtilities::ConvertFloatToHalf(float afValue)
+{
+    return DirectX::PackedVector::XMConvertFloatToHalf(afValue);
 }
 }   // namespace f4m_141c94510
 
 // @f4 0x141c94520
 namespace f4m_141c94520 {
-void FUN_140261cc0();
-
-void FUN_141c94520(void)
+class BSUtilities
 {
-    FUN_140261cc0();
-    return;
+public:
+    static float ConvertHalfToFloat(unsigned short afValue);
+};
+
+namespace DirectX {
+namespace PackedVector {
+float XMConvertHalfToFloat(unsigned short Value);
+}
+}
+
+// src: PC_PDB_2019 0x141c94520
+float BSUtilities::ConvertHalfToFloat(unsigned short afValue)
+{
+    return DirectX::PackedVector::XMConvertHalfToFloat(afValue);
 }
 }   // namespace f4m_141c94520
 

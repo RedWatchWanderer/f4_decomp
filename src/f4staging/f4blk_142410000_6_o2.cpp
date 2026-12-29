@@ -652,8 +652,25 @@ void InteractiveObjectEx::setTopmostLevel(const Value& result, Instances::fl_dis
 
 // @f4 0x142416b80
 namespace f4m_142416b80 {
-void FUN_142416b80(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_gfx {
+class GamePad
 {
-    *result = 1;
+public:
+    void supportsAnalogEvents(bool& result);
+};
+
+// src: PC_PDB_2019 0x142416b80
+void GamePad::supportsAnalogEvents(bool& result)
+{
+    result = 1;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142416b80

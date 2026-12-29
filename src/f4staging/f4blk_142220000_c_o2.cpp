@@ -5,12 +5,37 @@
 
 // @f4 0x14222c460
 namespace f4m_14222c460 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1422299d0();
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_14222c460(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class Event
 {
-    FUN_1422299d0();
-    return;
+public:
+    void toString(Scaleform::GFx::ASString& result);
+};
+
+class TimerEvent : public Event
+{
+public:
+    void toString(Scaleform::GFx::ASString& result);
+};
+
+// src: PC_PDB_2019 0x14222c460
+void TimerEvent::toString(Scaleform::GFx::ASString& result)
+{
+    Event::toString(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_14222c460

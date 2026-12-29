@@ -592,38 +592,43 @@ void* FUN_141358b10(void* apArg1, int apArg2)
 
 // @f4 0x141358b70
 namespace f4m_141358b70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
-    uint8_t unk39;
+namespace GameScript {
+class Store
+{
+public:
+    virtual ~Store();
+    virtual bool GetIsGood() const;   // slot 10 in the game
+
+    char pad08[0x31];
+    bool bGood;   // 0x39
 };
 
-unsigned int FUN_141358b70(UnkObject* self) {
-    return self->unk39;
+// src: PC_PDB_2019 0x141358b70
+bool Store::GetIsGood() const
+{
+    return bGood;
+}
 }
 }   // namespace f4m_141358b70
 
 // @f4 0x141358b80
 namespace f4m_141358b80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+namespace GameScript {
+class Store
+{
+public:
+    virtual ~Store();
+    virtual bool GetIsOpen() const;   // slot 9 in the game
+
+    char pad08[0x30];
+    bool bOpen;   // 0x38
 };
 
-unsigned int FUN_141358b80(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x141358b80
+bool Store::GetIsOpen() const
+{
+    return bOpen;
+}
 }
 }   // namespace f4m_141358b80
 
@@ -646,10 +651,23 @@ void* FUN_141358b90(UnkObject* self) {
 
 // @f4 0x141358ba0
 namespace f4m_141358ba0 {
-// Returns the fixed value 0x2; what the value means is not known yet.
-int FUN_141358ba0()
+namespace BSStorageDefs {
+enum ErrorCode { NONE, FAILED, NOTSUPPORTED };
+}
+
+namespace BSScript {
+class IStore
 {
-    return 0x2;
+public:
+    virtual ~IStore();
+    virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char* const);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141358ba0
+BSStorageDefs::ErrorCode IStore::Write(unsigned __int64, const unsigned char* const)
+{
+    return BSStorageDefs::NOTSUPPORTED;
+}
 }
 }   // namespace f4m_141358ba0
 

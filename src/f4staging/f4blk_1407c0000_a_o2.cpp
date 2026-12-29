@@ -1092,11 +1092,21 @@ uint32_t BGSQueuedTerrainInitialLoad::FUN_1407ca910()
 
 // @f4 0x1407ca920
 namespace f4m_1407ca920 {
-class BGSQueuedTerrainUpgrade;
+namespace BGSTerrainUpdateType {
+enum Type { LAND_UPGRADE, LAND_DOWNGRADE, LAND_INITIAL_LOAD, OBJECT_UPGRADE, OBJECT_DOWNGRADE, OBJECT_INITIAL_LOAD };
+}
 
-int FUN_1407ca920(const BGSQueuedTerrainUpgrade*)
+class BGSQueuedTerrainUpgrade
 {
-    return 0;
+public:
+    virtual ~BGSQueuedTerrainUpgrade();
+    virtual BGSTerrainUpdateType::Type QUpdateType();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1407ca920
+BGSTerrainUpdateType::Type BGSQueuedTerrainUpgrade::QUpdateType()
+{
+    return BGSTerrainUpdateType::LAND_UPGRADE;
 }
 }   // namespace f4m_1407ca920
 

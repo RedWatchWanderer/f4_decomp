@@ -5,35 +5,63 @@
 
 // @f4 0x14228d020
 namespace f4m_14228d020 {
-// The function-local static of this function, written out as the compiler generates it (guard bit, construction,
-// registration), because the checker binds only placeholders.
-
-void FUN_14228d020(uint8_t* object)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
 {
-    uint8_t flags = object[0x148];
+public:
+    virtual ~DocView();
+    void SetAutoSizeX();
+
+    char pad08[0x140];
+    unsigned char Flags;   // 0x148
+    char pad149[0x2];
+    unsigned char RTFlags;   // 0x14B
+};
+
+// src: PC_PDB_2019 0x14228d020
+void DocView::SetAutoSizeX()
+{
+    uint8_t flags = Flags;
     if ((flags & 1) == 0)
     {
-        object[0x148] = flags | 1;
-        object[0x14b] |= 2;
+        Flags = flags | 1;
+        RTFlags |= 2;
     }
+}
+}
+}
 }
 }   // namespace f4m_14228d020
 
 // @f4 0x14228d040
 namespace f4m_14228d040 {
-struct Object_14228d040 {
-    char pad00[0x148];
-    uint8_t flags148;   
-    char pad149[0x14b - 0x149];
-    uint8_t flags14b;   
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class DocView
+{
+public:
+    virtual ~DocView();
+    void SetAutoSizeY();
+
+    char pad08[0x140];
+    unsigned char Flags;   // 0x148
+    char pad149[0x2];
+    unsigned char RTFlags;   // 0x14B
 };
 
-void FUN_14228d040(Object_14228d040* object)
+// src: PC_PDB_2019 0x14228d040
+void DocView::SetAutoSizeY()
 {
-    if ((object->flags148 & 2) == 0) {
-        object->flags148 |= 2;
-        object->flags14b |= 2;
+    if ((Flags & 2) == 0) {
+        Flags |= 2;
+        RTFlags |= 2;
     }
+}
+}
+}
 }
 }   // namespace f4m_14228d040
 
@@ -116,26 +144,29 @@ void LineBuffer::Line::SetBaseLineOffset(float baseLine)
 
 // @f4 0x14228d090
 namespace f4m_14228d090 {
-// Per-line data of a text line rendered with 32-bit glyphs.
-struct LineData32 // src: PDB 1.10.155
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
 {
-    unsigned int GlyphsCount;
-    unsigned int TextPos;
-    int OffsetX;
-    int OffsetY;
-    unsigned int Width;
-    unsigned int Height;
-    unsigned int ParagraphId;
-    unsigned int TextLength;
-    unsigned __int16 ParagraphModId;
-    unsigned __int16 BaseLineOffset;
-    __int16 Leading;
+public:
+    struct LineData32
+    {
+        void SetBaseLineOffset(float baseLine);
+
+        char pad00[0x22];
+        unsigned short BaseLineOffset;   // 0x22
+    };
+
 };
 
-// LineBuffer::LineData32::SetBaseLineOffset
-void FUN_14228d090(LineData32* line, float baseLine) // src: PDB 1.10.155
+// src: PC_PDB_2019 0x14228d090
+void LineBuffer::LineData32::SetBaseLineOffset(float baseLine)
 {
-    line->BaseLineOffset = (unsigned __int16)(__int64)baseLine;
+    BaseLineOffset = (unsigned __int16)(__int64)baseLine;
+}
+}
+}
 }
 }   // namespace f4m_14228d090
 

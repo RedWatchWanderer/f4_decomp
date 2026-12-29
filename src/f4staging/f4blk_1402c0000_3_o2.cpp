@@ -5,45 +5,96 @@
 
 // @f4 0x1402c36c0
 namespace f4m_1402c36c0 {
-void FUN_1405977c0();
+class BGSLoadFormBuffer;
+class BGSScene;
 
-void FUN_1402c36c0(void)
+class BGSSceneAction
 {
-    FUN_1405977c0();
-    return;
+public:
+    virtual ~BGSSceneAction();
+    virtual void LoadGame(BGSScene*, BGSLoadFormBuffer* apLoadGameBuffer);   // slot 11 in the game
+};
+
+class BGSSceneActionConversationBase : public BGSSceneAction
+{
+};
+
+class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase
+{
+public:
+    virtual void LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1402c36c0
+void BGSSceneActionNPCResponseDialogue::LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    BGSSceneAction::LoadGame(apParentScene, apLoadGameBuffer);
 }
 }   // namespace f4m_1402c36c0
 
 // @f4 0x1402c36d0
 namespace f4m_1402c36d0 {
-void FUN_140597830();
+class BGSSaveFormBuffer;
 
-void FUN_1402c36d0(void)
+class BGSSceneAction
 {
-    FUN_140597830();
-    return;
+public:
+    virtual ~BGSSceneAction();
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 12 in the game
+};
+
+class BGSSceneActionConversationBase : public BGSSceneAction
+{
+};
+
+class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1402c36d0
+void BGSSceneActionNPCResponseDialogue::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    BGSSceneAction::SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_1402c36d0
 
 // @f4 0x1402c36e0
 namespace f4m_1402c36e0 {
-struct Object;
+class BGSLoadFormBuffer;
+class TESTopic;
 
-struct Object
+class BGSSceneAction
 {
-	char pad00[0x10];
-	unsigned int u10;
-	char pad14[0x74];
-	unsigned __int64 u88;
+public:
+    virtual ~BGSSceneAction();
+    virtual void Revert(BGSLoadFormBuffer*);   // slot 13 in the game
+
+    char pad08[0x8];
+    unsigned int iFlags;   // 0x10
+    char pad14[0xc];
 };
 
-void FUN_1405978d0();
-
-void FUN_1402c36e0(Object* apThis)
+class BGSSceneActionConversationBase : public BGSSceneAction
 {
-	apThis->u10 = apThis->u10 & 0xffffbfff;
-	apThis->u88 = 0;
-	FUN_1405978d0();
+public:
+    char pad20[0x68];
+    TESTopic* pCurrentTopic;   // 0x88
+};
+
+class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase
+{
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1402c36e0
+void BGSSceneActionNPCResponseDialogue::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    iFlags = iFlags & 0xffffbfff;
+    pCurrentTopic = NULL;
+    BGSSceneAction::Revert(apLoadGameBuffer);
 }
 }   // namespace f4m_1402c36e0
 

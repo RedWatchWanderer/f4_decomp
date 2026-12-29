@@ -8,11 +8,21 @@
 
 // @f4 0x1419fe060
 namespace f4m_1419fe060 {
-void FUN_1419fb070(void*, void*, const char*);
+namespace hkbInternal {
+struct lua_State;
+}
 
-void FUN_1419fe060(void* apArg1, void* apArg2)
+class hkbLuaBase
 {
-    FUN_1419fb070(apArg1, apArg2, "Havok.hkVector4");
+private:
+    static bool isUserData(hkbInternal::lua_State* L, int i, const char* name);
+    static bool hkVector4_isType(hkbInternal::lua_State* L, int i);
+};
+
+// src: PC_PDB_2019 0x1419fe060
+bool hkbLuaBase::hkVector4_isType(hkbInternal::lua_State* L, int i)
+{
+    return isUserData(L, i, "Havok.hkVector4");
 }
 }   // namespace f4m_1419fe060
 

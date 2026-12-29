@@ -244,13 +244,21 @@ unsigned char FUN_140c3a3b0()
 
 // @f4 0x140c3a3c0
 namespace f4m_140c3a3c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+namespace nsQuestMenuUtils {
+class GetQuestTargetInfoFunctor
+{
+public:
+    bool HasFoundFormId();
+
+    char pad00[0x8];
+    bool bFound;   // 0x8
 };
 
-unsigned int FUN_140c3a3c0(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140c3a3c0
+bool GetQuestTargetInfoFunctor::HasFoundFormId()
+{
+    return bFound;
+}
 }
 }   // namespace f4m_140c3a3c0
 
@@ -395,15 +403,20 @@ bool FUN_140c3a590(char* arg0)
 
 // @f4 0x140c3a5a0
 namespace f4m_140c3a5a0 {
-// Stand-in for the object this accessor reads its first field from.
-struct PointerObject
+class BGSQuestObjective;
+
+class BGSInstancedQuestObjective
 {
-    void *unk00;
+public:
+    BGSQuestObjective* QObjective() const;
+
+    BGSQuestObjective* pObjective;   // 0x0
 };
 
-void *FUN_140c3a5a0(PointerObject *self)
+// src: PC_PDB_2019 0x140c3a5a0
+BGSQuestObjective* BGSInstancedQuestObjective::QObjective() const
 {
-    return self->unk00;
+    return pObjective;
 }
 }   // namespace f4m_140c3a5a0
 

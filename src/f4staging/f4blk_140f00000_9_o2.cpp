@@ -8,10 +8,16 @@
 
 // @f4 0x140f093c0
 namespace f4m_140f093c0 {
-extern "C" float DAT_145ac8e84;
+extern float DAT_145ac8e84;   // fSystemTimeClock
 
-// src: reasoned — getter for a global float
-float FUN_140f093c0()
+class ProcessLists
+{
+public:
+    float GetSystemTimeClock();
+};
+
+// src: PC_PDB_2019 0x140f093c0
+float ProcessLists::GetSystemTimeClock()
 {
     return DAT_145ac8e84;
 }

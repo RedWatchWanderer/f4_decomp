@@ -1256,15 +1256,22 @@ void* CombatTargetSelectorStandard::FUN_1410a5ca0(uint32_t flags)
 
 // @f4 0x1410a5d50
 namespace f4m_1410a5d50 {
-struct Self1410a5d50 {
-    void* f0;
-    void* f1;
-    void* value;
+class CombatController;
+
+class CombatTargetSelector
+{
+public:
+    virtual ~CombatTargetSelector();
+    virtual void ClearCombatController();   // slot 7 in the game
+
+    char pad08[0x8];
+    CombatController* pCombatController;   // 0x10
 };
 
-void FUN_1410a5d50(Self1410a5d50* self)
+// src: PC_PDB_2019 0x1410a5d50
+void CombatTargetSelector::ClearCombatController()
 {
-    self->value = nullptr;
+    pCombatController = NULL;
 }
 }   // namespace f4m_1410a5d50
 

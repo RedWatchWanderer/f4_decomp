@@ -158,12 +158,25 @@ extern "C" void FUN_141c3e1e0(Cls_141c3e1e0* self, Src_141c3e1e0* src)
 
 // @f4 0x141c3e2a0
 namespace f4m_141c3e2a0 {
-void FUN_141c2bce0();
+class NiStream;
 
-void FUN_141c3e2a0(void)
+class NiInterpolator
 {
-    FUN_141c2bce0();
-    return;
+public:
+    virtual ~NiInterpolator();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiLookAtInterpolator : public NiInterpolator
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c3e2a0
+void NiLookAtInterpolator::LinkObject(NiStream& kStream)
+{
+    NiInterpolator::LinkObject(kStream);
 }
 }   // namespace f4m_141c3e2a0
 

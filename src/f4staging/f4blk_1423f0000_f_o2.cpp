@@ -808,10 +808,21 @@ extern "C" int32_t FUN_1423ffe50(Cls_1423ffe50* self)
 
 // @f4 0x1423ffeb0
 namespace f4m_1423ffeb0 {
-// Always false (a trivial override).
-bool FUN_1423ffeb0()
+namespace Scaleform {
+namespace GFx {
+class ZLibFile
+{
+public:
+    virtual ~ZLibFile();
+    virtual bool ChangeSize(int newSize);   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x1423ffeb0
+bool ZLibFile::ChangeSize(int newSize)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_1423ffeb0
 
@@ -866,16 +877,45 @@ extern "C" bool FUN_1423ffec0(Cls_1423ffec0* self)
 
 // @f4 0x1423fff70
 namespace f4m_1423fff70 {
-// Returns zero.
-int FUN_1423fff70() { return 0; }
+namespace Scaleform {
+class File;
+}
+
+namespace Scaleform {
+namespace GFx {
+class ZLibFile
+{
+public:
+    virtual ~ZLibFile();
+    virtual int CopyFromStream(Scaleform::File* pstream, int byteSize);   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x1423fff70
+int ZLibFile::CopyFromStream(Scaleform::File* pstream, int byteSize)
+{
+    return 0;
+}
+}
+}
 }   // namespace f4m_1423fff70
 
 // @f4 0x1423fff80
 namespace f4m_1423fff80 {
-// Always true (a trivial override).
-bool FUN_1423fff80()
+namespace Scaleform {
+namespace GFx {
+class ZLibFile
+{
+public:
+    virtual ~ZLibFile();
+    virtual bool Flush();   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1423fff80
+bool ZLibFile::Flush()
 {
     return true;
+}
+}
 }
 }   // namespace f4m_1423fff80
 

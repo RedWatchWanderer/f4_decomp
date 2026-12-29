@@ -551,16 +551,19 @@ PipboyValue::~PipboyValue()
 
 // @f4 0x140c47b10
 namespace f4m_140c47b10 {
-// Stand-in for the object this accessor reads a counter from.
-struct CounterObject
+class PipboyValue
 {
-    void *unk00;
-    int unk08;
+public:
+    virtual ~PipboyValue();
+    unsigned int GetId() const;
+
+    unsigned int uiId;   // 0x8
 };
 
-int FUN_140c47b10(CounterObject *self)
+// src: PC_PDB_2019 0x140c47b10
+unsigned int PipboyValue::GetId() const
 {
-    return self->unk08;
+    return uiId;
 }
 }   // namespace f4m_140c47b10
 

@@ -555,11 +555,20 @@ void FUN_14086a740(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afA
 
 // @f4 0x14086a760
 namespace f4m_14086a760 {
-void FUN_14108e9c0(void* first, void* second, void* third, void* fourth, uint8_t fifth);
+class Actor;
+class BGSWorldLocation;
 
-void FUN_14086a760(void* first, void* second, void* third, void* fourth)
+class CombatState
 {
-    FUN_14108e9c0(first, second, third, fourth, 1);
+public:
+    void ModifyUnreachableTargetDistance(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance, bool abMax);
+    void AddUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance);
+};
+
+// src: PC_PDB_2019 0x14086a760
+void CombatState::AddUnreachableTarget(Actor* apTarget, const BGSWorldLocation& arTargetWorldLoc, float afDistance)
+{
+    ModifyUnreachableTargetDistance(apTarget, arTargetWorldLoc, afDistance, true);
 }
 }   // namespace f4m_14086a760
 

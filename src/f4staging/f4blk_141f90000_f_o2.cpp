@@ -6,21 +6,20 @@
 
 // @f4 0x141f9f2b0
 namespace f4m_141f9f2b0 {
-struct Record_141f9f2b0
+class hkaDefaultAnimatedReferenceFrame
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    float value;
+public:
+    virtual ~hkaDefaultAnimatedReferenceFrame();
+    virtual float getDuration() const;   // slot 6 in the game
+
+    char pad08[0x38];
+    float m_duration;   // 0x40
 };
-float FUN_141f9f2b0(const Record_141f9f2b0* record)
+
+// src: PC_PDB_2019 0x141f9f2b0
+float hkaDefaultAnimatedReferenceFrame::getDuration() const
 {
-    return record->value;
+    return m_duration;
 }
 }   // namespace f4m_141f9f2b0
 

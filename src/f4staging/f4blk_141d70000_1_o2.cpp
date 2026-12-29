@@ -723,8 +723,20 @@ void FUN_141d71e00(void *object)
 
 // @f4 0x141d71e10
 namespace f4m_141d71e10 {
-// Does nothing (an empty override or callback).
-void FUN_141d71e10()
+class bhkNPCollisionObject;
+
+namespace bhkWorldNS {
+struct ObjectRecData;
+}
+
+class bhkWorld
+{
+public:
+    static void EnableObject(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&);
+};
+
+// src: PC_PDB_2019 0x141d71e10
+void bhkWorld::EnableObject(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&)
 {
 }
 }   // namespace f4m_141d71e10

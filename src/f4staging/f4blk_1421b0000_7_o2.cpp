@@ -613,26 +613,34 @@ void MsgFormat::Evaluate(UPInt ind)
 
 // @f4 0x1421b7960
 namespace f4m_1421b7960 {
-struct Object_1421b7960
+namespace Scaleform {
+class MsgFormat
 {
-    char pad00[9];
-    uint8_t unk09;
-    uint16_t unk0a;
+public:
+    virtual ~MsgFormat();
+    void FinishFormatD();
+private:
+    void BindNonPos();
+    void MakeString();
+
+public:
+    char pad08[0x1];
+    unsigned char FirstArgNum;   // 0x9
+    unsigned short NonPosParamNum;   // 0xA
 };
 
-void FUN_1421b6a50(Object_1421b7960* self);
-void FUN_1421b8990(Object_1421b7960* self);
-
-void FUN_1421b7960(Object_1421b7960* self)
+// src: PC_PDB_2019 0x1421b7960
+void MsgFormat::FinishFormatD()
 {
-    if (self->unk0a != 0)
+    if (NonPosParamNum != 0)
     {
-        self->unk09 = 0xff;
-        FUN_1421b6a50(self);
+        FirstArgNum = 0xff;
+        BindNonPos();
     }
     else
     {
-        FUN_1421b8990(self);
+        MakeString();
     }
+}
 }
 }   // namespace f4m_1421b7960

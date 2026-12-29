@@ -810,12 +810,21 @@ void BSShadowLight::RenderShadowMap(ShadowMapData &aData) {
 
 // @f4 0x1428c9a90
 namespace f4m_1428c9a90 {
-struct Obj {
-    char m_pad_0x0[0x1dc];
-    unsigned char m_value;
+class BSShadowLight
+{
+public:
+    virtual ~BSShadowLight();
+    void SetGodrayEmitter(bool abIsEmitter);
+
+    char pad08[0x1d4];
+    bool bIsGodrayEmitter;   // 0x1DC
 };
 
-void FUN_1428c9a90(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1428c9a90
+void BSShadowLight::SetGodrayEmitter(bool abIsEmitter)
+{
+    bIsGodrayEmitter = abIsEmitter;
+}
 }   // namespace f4m_1428c9a90
 
 // @f4 0x1428c9aa0
@@ -860,22 +869,40 @@ float FUN_1428c9ae0(const void* self)
 
 // @f4 0x1428c9af0
 namespace f4m_1428c9af0 {
-struct Obj {
-    char m_pad_0x0[0x1e8];
-    int m_value;
+class BSShadowLight
+{
+public:
+    virtual ~BSShadowLight();
+    void SetGodrayGridResolution(unsigned int auiGridResolution);
+
+    char pad08[0x1e0];
+    unsigned int uiGodrayGridResolution;   // 0x1E8
 };
 
-void FUN_1428c9af0(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1428c9af0
+void BSShadowLight::SetGodrayGridResolution(unsigned int auiGridResolution)
+{
+    uiGodrayGridResolution = auiGridResolution;
+}
 }   // namespace f4m_1428c9af0
 
 // @f4 0x1428c9b00
 namespace f4m_1428c9b00 {
-struct Obj {
-    char m_pad_0x0[0x1e8];
-    int m_value;
+class BSShadowLight
+{
+public:
+    virtual ~BSShadowLight();
+    unsigned int QGodrayGridResolution() const;
+
+    char pad08[0x1e0];
+    unsigned int uiGodrayGridResolution;   // 0x1E8
 };
 
-int FUN_1428c9b00(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1428c9b00
+unsigned int BSShadowLight::QGodrayGridResolution() const
+{
+    return uiGodrayGridResolution;
+}
 }   // namespace f4m_1428c9b00
 
 // @f4 0x1428c9b10
@@ -1234,9 +1261,15 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::DestructItem
 
 // @f4 0x1428c9fe0
 namespace f4m_1428c9fe0 {
-class BSShadowLight;
+class BSShadowLight
+{
+public:
+    virtual ~BSShadowLight();
+    virtual bool GetIsDirectionalLight() const;   // slot 6 in the game
+};
 
-bool FUN_1428c9fe0(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428c9fe0
+bool BSShadowLight::GetIsDirectionalLight() const
 {
     return false;
 }
@@ -1244,9 +1277,15 @@ bool FUN_1428c9fe0(const BSShadowLight*)
 
 // @f4 0x1428c9ff0
 namespace f4m_1428c9ff0 {
-class BSShadowLight;
+class BSShadowLight
+{
+public:
+    virtual ~BSShadowLight();
+    virtual bool GetIsDualParabolicLight() const;   // slot 8 in the game
+};
 
-bool FUN_1428c9ff0(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428c9ff0
+bool BSShadowLight::GetIsDualParabolicLight() const
 {
     return false;
 }

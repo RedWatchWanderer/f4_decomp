@@ -1130,16 +1130,30 @@ Scaleform::GFx::Resource::ResourceType Scaleform::GFx::Resource::GetResourceType
 
 // @f4 0x1420abb60
 namespace f4m_1420abb60 {
-struct FlagsOwner1420abb60
+namespace Scaleform {
+namespace GFx {
+class Resource
 {
-    char         Unknown000[0x60];
-    unsigned int Flags;
+public:
+    enum ResourceUse : int;
 };
 
-// Returns the object's flag word with bit 8 set (the stored value is left unchanged).
-unsigned int FUN_1420abb60(const FlagsOwner1420abb60* owner)
+class ImageResource
 {
-    return owner->Flags | 0x100;
+public:
+    virtual ~ImageResource();
+    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
+
+    char pad08[0x58];
+    Resource::ResourceUse UseType;   // 0x60
+};
+
+// src: PC_PDB_2019 0x1420abb60
+unsigned int ImageResource::GetResourceTypeCode() const
+{
+    return UseType | 0x100;
+}
+}
 }
 }   // namespace f4m_1420abb60
 

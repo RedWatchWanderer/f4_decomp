@@ -91,23 +91,57 @@ void BSShaderTextureSet::FUN_1427bd080(NiStream* stream)
 
 // @f4 0x1427bd110
 namespace f4m_1427bd110 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_1427bd110(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class BSTextureSet : public NiObject
+{
+};
+
+class BSShaderTextureSet : public BSTextureSet
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x1427bd110
+void BSShaderTextureSet::LinkObject(NiStream& kStream)
+{
+    NiObject::LinkObject(kStream);
 }
 }   // namespace f4m_1427bd110
 
 // @f4 0x1427bd120
 namespace f4m_1427bd120 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_1427bd120(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class BSTextureSet : public NiObject
+{
+};
+
+class BSShaderTextureSet : public BSTextureSet
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x1427bd120
+bool BSShaderTextureSet::RegisterStreamables(NiStream& kStream)
+{
+    return NiObject::RegisterStreamables(kStream);
 }
 }   // namespace f4m_1427bd120
 
@@ -162,9 +196,17 @@ void SaveBinary(BSShaderTextureSetView* set, TextureSetStream& stream)
 
 // @f4 0x1427bd1c0
 namespace f4m_1427bd1c0 {
-class BSShaderTextureSet;
+class NiObject;
 
-bool FUN_1427bd1c0(const BSShaderTextureSet*)
+class BSShaderTextureSet
+{
+public:
+    virtual ~BSShaderTextureSet();
+    virtual bool IsEqual(NiObject*);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x1427bd1c0
+bool BSShaderTextureSet::IsEqual(NiObject*)
 {
     return false;
 }
@@ -404,12 +446,20 @@ void ThreadFlag_Set(uint8_t value)
 
 // @f4 0x1427bd4d0
 namespace f4m_1427bd4d0 {
-void FUN_1427bd1d0();
+class NiObject;
 
-void FUN_1427bd4d0(void)
+class BSShaderTextureSet
 {
-    FUN_1427bd1d0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSShaderTextureSet {
+// src: PC_PDB_2019 0x1427bd4d0
+NiObject* Create()
+{
+    return BSShaderTextureSet::CreateObject();
+}
 }
 }   // namespace f4m_1427bd4d0
 

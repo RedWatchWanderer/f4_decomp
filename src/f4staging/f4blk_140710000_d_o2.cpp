@@ -408,15 +408,22 @@ int ComparePackageSchedules(TESPackage* left, TESPackage* right)
 
 // @f4 0x14071d660
 namespace f4m_14071d660 {
-struct Object
+enum PACKAGE_PROCEDURE_TYPE : int;
+
+class TESPackage
 {
-    uint8_t unknown000[0xc0];
-    int32_t unknown0c0;
+public:
+    virtual ~TESPackage();
+    bool GetShouldReserveTarget() const;
+
+    char pad08[0xb8];
+    PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE;   // 0xC0
 };
 
-bool FUN_14071d660(const Object* object)
+// src: PC_PDB_2019 0x14071d660
+bool TESPackage::GetShouldReserveTarget() const
 {
-    int64_t index = object->unknown0c0;
+    int64_t index = ePROCEDURE_TYPE;
     return (uint32_t)index <= 0x31 &&
            (0x340000100003cULL & (1ULL << index)) != 0;
 }

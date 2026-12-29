@@ -1070,19 +1070,34 @@ bool FUN_140022ed0(void* unused, S* s, void* arg3, void* arg4)
 
 // @f4 0x140022f10
 namespace f4m_140022f10 {
-// FUN_140022f10: float getter at offset 0x20.
-// src: reasoned â€” movss getter shape.
-struct Self140022f10 {
-    void* f00; void* f08; void* f10; void* f18;
-    float value;
+class MovementParameters
+{
+public:
+    virtual ~MovementParameters();
+    virtual float GetAcceleration() const;   // slot 2 in the game
+
+    char pad08[0x18];
+    float fAcceleration;   // 0x20
 };
-float FUN_140022f10(Self140022f10* self) { return self->value; }
+
+// src: PC_PDB_2019 0x140022f10
+float MovementParameters::GetAcceleration() const
+{
+    return fAcceleration;
+}
 }   // namespace f4m_140022f10
 
 // @f4 0x140022f20
 namespace f4m_140022f20 {
-// Always false (a trivial override).
-bool FUN_140022f20()
+class BGSProcedureRange
+{
+public:
+    virtual ~BGSProcedureRange();
+    virtual bool GetAllowPreferredSpeed() const;   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x140022f20
+bool BGSProcedureRange::GetAllowPreferredSpeed() const
 {
     return false;
 }

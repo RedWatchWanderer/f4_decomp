@@ -131,11 +131,14 @@ void PerkAccumulatorFunc::MarkPerkChainProcessed(const BGSPerk* apPerk)
 
 // @f4 0x140b3a600
 namespace f4m_140b3a600 {
-extern unsigned char DAT_145a67330;
+extern bool DAT_145a67330;   // nsLevelUpMenu::ShouldPlayLevelUpSound
 
-void FUN_140b3a600()
+namespace nsLevelUpMenu {
+// src: PC_PDB_2019 0x140b3a600
+void TriggerLevelUpSound()
 {
-    DAT_145a67330 = 1;
+    DAT_145a67330 = true;
+}
 }
 }   // namespace f4m_140b3a600
 

@@ -28,29 +28,37 @@ void FUN_140e2a1b0(TimedState* timer)
 
 // @f4 0x140e2a1d0
 namespace f4m_140e2a1d0 {
-struct Self140e2a1d0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
-    float value;
+class AIProcess
+{
+public:
+    float GetEssentialDownTimer() const;
+
+    char pad00[0x98];
+    float fEssentialDownTimer;   // 0x98
 };
 
-// src: reasoned - field accessor at offset 0x98
-float FUN_140e2a1d0(Self140e2a1d0* self)
+// src: PC_PDB_2019 0x140e2a1d0
+float AIProcess::GetEssentialDownTimer() const
 {
-    return self->value;
+    return fEssentialDownTimer;
 }
 }   // namespace f4m_140e2a1d0
 
 // @f4 0x140e2a1e0
 namespace f4m_140e2a1e0 {
-struct Self140e2a1e0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
-    float value;
+class AIProcess
+{
+public:
+    void SetEssentialDownTimer(float afvalue);
+
+    char pad00[0x98];
+    float fEssentialDownTimer;   // 0x98
 };
 
-// src: reasoned - field accessor at offset 0x98
-void FUN_140e2a1e0(Self140e2a1e0* self, float value)
+// src: PC_PDB_2019 0x140e2a1e0
+void AIProcess::SetEssentialDownTimer(float afvalue)
 {
-    self->value = value;
+    fEssentialDownTimer = afvalue;
 }
 }   // namespace f4m_140e2a1e0
 
@@ -269,12 +277,20 @@ void FUN_140e2a2f0(void* self, void* other)
 
 // @f4 0x140e2a300
 namespace f4m_140e2a300 {
-struct Obj {
-    char m_pad[0xe3];
-    unsigned char m_value;
+class AIProcess
+{
+public:
+    void SetEscortingPlayer(bool abVal);
+
+    char pad00[0xe3];
+    bool bEscortingPlayer;   // 0xE3
 };
 
-void FUN_140e2a300(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140e2a300
+void AIProcess::SetEscortingPlayer(bool abVal)
+{
+    bEscortingPlayer = abVal;
+}
 }   // namespace f4m_140e2a300
 
 // @f4 0x140e2a310
@@ -304,12 +320,20 @@ void FUN_140e2a310(TargetState* state) {
 
 // @f4 0x140e2a330
 namespace f4m_140e2a330 {
-struct Obj {
-    char m_pad[0xe4];
-    unsigned char m_value;
+class AIProcess
+{
+public:
+    void SetUpdateEditorDeadActorModel(bool abVal);
+
+    char pad00[0xe4];
+    bool bUpdateEditorDeadModel;   // 0xE4
 };
 
-void FUN_140e2a330(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140e2a330
+void AIProcess::SetUpdateEditorDeadActorModel(bool abVal)
+{
+    bUpdateEditorDeadModel = abVal;
+}
 }   // namespace f4m_140e2a330
 
 // @f4 0x140e2a340
@@ -324,12 +348,20 @@ unsigned char FUN_140e2a340(void* self, void* a2)
 
 // @f4 0x140e2a350
 namespace f4m_140e2a350 {
-struct Obj {
-    char m_pad[0xe5];
-    unsigned char m_value;
+class AIProcess
+{
+public:
+    void SetEditorDeadActorActive(bool abVal);
+
+    char pad00[0xe5];
+    bool bEditorDeadActive;   // 0xE5
 };
 
-void FUN_140e2a350(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140e2a350
+void AIProcess::SetEditorDeadActorActive(bool abVal)
+{
+    bEditorDeadActive = abVal;
+}
 }   // namespace f4m_140e2a350
 
 // @f4 0x140e2a360
@@ -344,54 +376,37 @@ unsigned char FUN_140e2a360(void* self, void* a2)
 
 // @f4 0x140e2a370
 namespace f4m_140e2a370 {
-struct Holder
+class AIProcess
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    int32_t value60;
+public:
+    int GetNumberOfItemsActivated() const;
+
+    char pad00[0x60];
+    int iNumberItemsActivate;   // 0x60
 };
 
-// Reads the value kept at 0x60.
-int32_t FUN_140e2a370(const Holder* holder)
+// src: PC_PDB_2019 0x140e2a370
+int AIProcess::GetNumberOfItemsActivated() const
 {
-    return holder->value60;
+    return iNumberItemsActivate;
 }
 }   // namespace f4m_140e2a370
 
 // @f4 0x140e2a380
 namespace f4m_140e2a380 {
-// Stand-in view of the object whose dword at 0x60 this stores.
-struct HolderState
+class AIProcess
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint32_t value60;
+public:
+    void SetNumberOfItemsActivated(int aiNumber);
+
+    char pad00[0x60];
+    int iNumberItemsActivate;   // 0x60
 };
 
-// Stores the value at 0x60.
-void FUN_140e2a380(HolderState* holder, uint32_t value)
+// src: PC_PDB_2019 0x140e2a380
+void AIProcess::SetNumberOfItemsActivated(int aiNumber)
 {
-    holder->value60 = value;
+    iNumberItemsActivate = aiNumber;
 }
 }   // namespace f4m_140e2a380
 
@@ -516,12 +531,22 @@ void SetByteBitAtDEMask4(uint8_t* fields, bool enabled) {
 
 // @f4 0x140e2a510
 namespace f4m_140e2a510 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
+class TESBoundObject;
+
+class AIProcess
+{
+public:
+    void SetItemBeingUsed(TESBoundObject* apobject);
+
+    char pad00[0xa8];
+    TESBoundObject* pItemBeingUsed;   // 0xA8
 };
 
-void FUN_140e2a510(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140e2a510
+void AIProcess::SetItemBeingUsed(TESBoundObject* apobject)
+{
+    pItemBeingUsed = apobject;
+}
 }   // namespace f4m_140e2a510
 
 // @f4 0x140e2a520
@@ -655,73 +680,76 @@ void FUN_140e2a670(Object* apArg1)
 
 // @f4 0x140e2a680
 namespace f4m_140e2a680 {
-// Stand-in view of the object whose dword at 0x34 this stores.
-struct HolderFields34
+class ActorPackage
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint32_t value34;
+public:
+    char pad00[0x1c];
+    int iCurrentProcedureIndex;   // 0x1C
 };
 
-// Stores the value at 0x34.
-void FUN_140e2a680(HolderFields34* holder, uint32_t value)
+class AIProcess
 {
-    holder->value34 = value;
+public:
+    void SetCurrentProcedureIndex(int aiNewIndex);
+
+    char pad00[0x18];
+    ActorPackage CurrentPackage;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140e2a680
+void AIProcess::SetCurrentProcedureIndex(int aiNewIndex)
+{
+    CurrentPackage.iCurrentProcedureIndex = aiNewIndex;
 }
 }   // namespace f4m_140e2a680
 
 // @f4 0x140e2a690
 namespace f4m_140e2a690 {
-struct UnknownRecord
+class ActorPackage
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
+public:
+    char pad00[0x1c];
+    int iCurrentProcedureIndex;   // 0x1C
 };
-int FUN_140e2a690(const UnknownRecord* record)
+
+class AIProcess
 {
-    return record->unk34;
+public:
+    int GetCurrentProcedureIndex() const;
+
+    char pad00[0x18];
+    ActorPackage CurrentPackage;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140e2a690
+int AIProcess::GetCurrentProcedureIndex() const
+{
+    return CurrentPackage.iCurrentProcedureIndex;
 }
 }   // namespace f4m_140e2a690
 
 // @f4 0x140e2a6a0
 namespace f4m_140e2a6a0 {
-struct UnknownRecord
+class ActorPackage
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
+public:
+    char pad00[0x1c];
+    int iCurrentProcedureIndex;   // 0x1C
 };
-void FUN_140e2a6a0(UnknownRecord* record, int value)
+
+class AIProcess
 {
-    record->unk34 += value;
+public:
+    void AddToCurrentProcedureIndex(int aiOffset);
+
+    char pad00[0x18];
+    ActorPackage CurrentPackage;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140e2a6a0
+void AIProcess::AddToCurrentProcedureIndex(int aiOffset)
+{
+    CurrentPackage.iCurrentProcedureIndex += aiOffset;
 }
 }   // namespace f4m_140e2a6a0
 
@@ -773,20 +801,31 @@ void* FUN_140e2a6e0(TargetObject* self) {
 
 // @f4 0x140e2a710
 namespace f4m_140e2a710 {
-extern "C" {
-    void* FUN_140e72bb0(void* param);
-}
+class TESPackage;
 
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    void* unk_field_3;
+class ActorPackage
+{
+public:
+    char pad00[0x8];
+    TESPackage* pPackage;   // 0x8
 };
 
-void* FUN_140e2a710(TargetObject* self) {
-    void* result = FUN_140e72bb0(self);
-    if (result == nullptr) {
-        result = *(void**)((uint8_t*)self + 0x20);
+class AIProcess
+{
+public:
+    TESPackage* GetRunOncePackage();
+    TESPackage* GetPackageThatIsRunning();
+
+    char pad00[0x18];
+    ActorPackage CurrentPackage;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140e2a710
+TESPackage* AIProcess::GetPackageThatIsRunning()
+{
+    TESPackage* result = GetRunOncePackage();
+    if (result == NULL) {
+        result = CurrentPackage.pPackage;
     }
     return result;
 }

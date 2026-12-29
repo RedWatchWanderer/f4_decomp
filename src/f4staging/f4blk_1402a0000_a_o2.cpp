@@ -1102,31 +1102,45 @@ void* FUN_1402aaf00(UnkObject* self) {
 
 // @f4 0x1402aaf10
 namespace f4m_1402aaf10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint16_t unk1C;
+namespace BGSCharacterTint {
+namespace Template {
+class Entry
+{
+public:
+    virtual ~Entry();
+    unsigned short QID() const;
+
+    char pad08[0x14];
+    const unsigned short usUniqueID;   // 0x1C
 };
 
-unsigned int FUN_1402aaf10(UnkObject* self) {
-    return self->unk1C;
+// src: PC_PDB_2019 0x1402aaf10
+unsigned short Entry::QID() const
+{
+    return usUniqueID;
+}
+}
 }
 }   // namespace f4m_1402aaf10
 
 // @f4 0x1402aaf20
 namespace f4m_1402aaf20 {
-struct Object_1402aaf20
+namespace BGSCharacterTint {
+class Entry
 {
-    uint8_t unk00[0x10];
-    uint16_t value; // 0x10
+public:
+    virtual ~Entry();
+    unsigned short QIDLink() const;
+
+    char pad08[0x8];
+    const unsigned short usIDLink;   // 0x10
 };
 
-// Returns the 16-bit field at offset 0x10.
-uint32_t FUN_1402aaf20(const Object_1402aaf20* object)
+// src: PC_PDB_2019 0x1402aaf20
+unsigned short Entry::QIDLink() const
 {
-    return object->value;
+    return usIDLink;
+}
 }
 }   // namespace f4m_1402aaf20
 
@@ -1144,19 +1158,24 @@ void* FUN_1402aaf40(void* self) { return self; }
 
 // @f4 0x1402aaf50
 namespace f4m_1402aaf50 {
-struct Record_1402aaf50
+namespace BGSCharacterTint {
+namespace Template {
+class Entry
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned int unk18;
-    unsigned short unk1c;
-    unsigned char flags;
+public:
+    virtual ~Entry();
+    bool QOnOffOnly() const;
+
+    char pad08[0x16];
+    unsigned char cFlags;   // 0x1E
 };
 
-bool FUN_1402aaf50(const Record_1402aaf50* record)
+// src: PC_PDB_2019 0x1402aaf50
+bool Entry::QOnOffOnly() const
 {
-    return (record->flags & 1u) > 0u;
+    return (cFlags & 1u) > 0u;
+}
+}
 }
 }   // namespace f4m_1402aaf50
 
@@ -1174,14 +1193,29 @@ int FUN_1402aaf60(Owner_1402aaf60* p) { return p->value; }
 
 // @f4 0x1402aaf70
 namespace f4m_1402aaf70 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402aaf70 {
-    uint8_t unknown0[24];
-    int value;
+namespace BGSCharacterTint {
+enum EntrySlot : int;
+}
+
+namespace BGSCharacterTint {
+namespace Template {
+class Entry
+{
+public:
+    virtual ~Entry();
+    BGSCharacterTint::EntrySlot QSlot() const;
+
+    char pad08[0x10];
+    BGSCharacterTint::EntrySlot eSlot;   // 0x18
 };
 
-// Reads the value through argument 1.
-int FUN_1402aaf70(Owner_1402aaf70* p) { return p->value; }
+// src: PC_PDB_2019 0x1402aaf70
+BGSCharacterTint::EntrySlot Entry::QSlot() const
+{
+    return eSlot;
+}
+}
+}
 }   // namespace f4m_1402aaf70
 
 // @f4 0x1402aaf80
@@ -1198,14 +1232,23 @@ void* FUN_1402aaf80()
 
 // @f4 0x1402aaf90
 namespace f4m_1402aaf90 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402aaf90 {
-    uint8_t unknown0[24];
-    int value;
+namespace BGSCharacterTint {
+class PaletteEntry
+{
+public:
+    virtual ~PaletteEntry();
+    unsigned int QTintingColor() const;
+
+    char pad08[0x10];
+    unsigned int uiTintingColor;   // 0x18
 };
 
-// Reads the value through argument 1.
-int FUN_1402aaf90(Owner_1402aaf90* p) { return p->value; }
+// src: PC_PDB_2019 0x1402aaf90
+unsigned int PaletteEntry::QTintingColor() const
+{
+    return uiTintingColor;
+}
+}
 }   // namespace f4m_1402aaf90
 
 // @f4 0x1402aafa0

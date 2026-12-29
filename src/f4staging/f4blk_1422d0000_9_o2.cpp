@@ -5,8 +5,21 @@
 
 // @f4 0x1422d9190
 namespace f4m_1422d9190 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d9190() {
+namespace Scaleform {
+namespace Render {
+struct DICommandContext;
+
+struct DICommand_CopyPixels
+{
+    virtual ~DICommand_CopyPixels();
+    virtual void Execute(DICommandContext&) const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9190
+void DICommand_CopyPixels::Execute(DICommandContext&) const
+{
+}
+}
 }
 }   // namespace f4m_1422d9190
 
@@ -43,15 +56,39 @@ void FUN_1422d91a0(Scaleform::Render::DestroyDrawableImageThreadCommand* object)
 
 // @f4 0x1422d91c0
 namespace f4m_1422d91c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d91c0() {
+namespace Scaleform {
+namespace Render {
+struct DICommand
+{
+    virtual ~DICommand();
+    virtual void ExecuteDiscard();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1422d91c0
+void DICommand::ExecuteDiscard()
+{
+}
+}
 }
 }   // namespace f4m_1422d91c0
 
 // @f4 0x1422d91d0
 namespace f4m_1422d91d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d91d0() {
+namespace Scaleform {
+namespace Render {
+struct DICommandContext;
+
+struct DICommand
+{
+    virtual ~DICommand();
+    virtual void ExecuteHW(DICommandContext&) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1422d91d0
+void DICommand::ExecuteHW(DICommandContext&) const
+{
+}
+}
 }
 }   // namespace f4m_1422d91d0
 
@@ -1071,8 +1108,22 @@ void FUN_1422d9780(Holder_1422d9780* holder, void* arg)
 
 // @f4 0x1422d97a0
 namespace f4m_1422d97a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d97a0() {
+namespace Scaleform {
+namespace Render {
+struct DICommandContext;
+class ImageData;
+
+struct DICommand
+{
+    virtual ~DICommand();
+    virtual void ExecuteSW(DICommandContext& context, ImageData& dest, ImageData** psrc) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1422d97a0
+void DICommand::ExecuteSW(DICommandContext& context, ImageData& dest, ImageData** psrc) const
+{
+}
+}
 }
 }   // namespace f4m_1422d97a0
 
@@ -1099,10 +1150,20 @@ int BGSActionData::FUN_1422d9a40() {
 
 // @f4 0x1422d9a50
 namespace f4m_1422d9a50 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a50()
+namespace Scaleform {
+namespace Render {
+struct DICommand_Clear
+{
+    virtual ~DICommand_Clear();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9a50
+unsigned int DICommand_Clear::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9a50
 
@@ -1134,28 +1195,58 @@ unsigned Scaleform::Render::DICommand_ColorTransform::GetCPUCaps() const {
 
 // @f4 0x1422d9a70
 namespace f4m_1422d9a70 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a70()
+namespace Scaleform {
+namespace Render {
+struct DICommand_Compare
+{
+    virtual ~DICommand_Compare();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9a70
+unsigned int DICommand_Compare::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9a70
 
 // @f4 0x1422d9a80
 namespace f4m_1422d9a80 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a80()
+namespace Scaleform {
+namespace Render {
+struct DICommand_CopyChannel
+{
+    virtual ~DICommand_CopyChannel();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9a80
+unsigned int DICommand_CopyChannel::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9a80
 
 // @f4 0x1422d9a90
 namespace f4m_1422d9a90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a90()
+namespace Scaleform {
+namespace Render {
+struct DICommand_CopyPixels
+{
+    virtual ~DICommand_CopyPixels();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9a90
+unsigned int DICommand_CopyPixels::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9a90
 
@@ -1187,19 +1278,39 @@ int BGSActionData::FUN_1422d9ab0() {
 
 // @f4 0x1422d9ac0
 namespace f4m_1422d9ac0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9ac0()
+namespace Scaleform {
+namespace Render {
+struct DICommand_FillRect
+{
+    virtual ~DICommand_FillRect();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9ac0
+unsigned int DICommand_FillRect::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9ac0
 
 // @f4 0x1422d9ad0
 namespace f4m_1422d9ad0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9ad0()
+namespace Scaleform {
+namespace Render {
+struct DICommand_FloodFill
+{
+    virtual ~DICommand_FloodFill();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9ad0
+unsigned int DICommand_FloodFill::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9ad0
 
@@ -1246,104 +1357,210 @@ unsigned int Scaleform::Render::DICommand_HitTest::GetCPUCaps() const
 
 // @f4 0x1422d9b10
 namespace f4m_1422d9b10 {
+namespace Scaleform {
+namespace Render {
+struct DICommand_Histogram
+{
+    virtual ~DICommand_Histogram();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
 // src: PC_PDB_2019 0x1422d9b10
-// Returns the CPU capability mask (constant for this build).
-unsigned int FUN_1422d9b10()
+unsigned int DICommand_Histogram::GetCPUCaps() const
 {
     return 0x31u;
+}
+}
 }
 }   // namespace f4m_1422d9b10
 
 // @f4 0x1422d9b20
 namespace f4m_1422d9b20 {
+namespace Scaleform {
+namespace Render {
+struct DICommand_HitTest
+{
+    virtual ~DICommand_HitTest();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
 // src: PC_PDB_2019 0x1422d9b20
-// Scaleform::Render::DICommand_Noise::GetCPUCaps() const
-unsigned int FUN_1422d9b20()
+unsigned int DICommand_HitTest::GetCPUCaps() const
 {
     return 0x31u;
+}
+}
 }
 }   // namespace f4m_1422d9b20
 
 // @f4 0x1422d9b30
 namespace f4m_1422d9b30 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b30()
+namespace Scaleform {
+namespace Render {
+struct DICommand_Merge
+{
+    virtual ~DICommand_Merge();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9b30
+unsigned int DICommand_Merge::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9b30
 
 // @f4 0x1422d9b40
 namespace f4m_1422d9b40 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b40()
+namespace Scaleform {
+namespace Render {
+struct DICommand_Noise
+{
+    virtual ~DICommand_Noise();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9b40
+unsigned int DICommand_Noise::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9b40
 
 // @f4 0x1422d9b50
 namespace f4m_1422d9b50 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b50()
+namespace Scaleform {
+namespace Render {
+struct DICommand_PaletteMap
+{
+    virtual ~DICommand_PaletteMap();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9b50
+unsigned int DICommand_PaletteMap::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9b50
 
 // @f4 0x1422d9b60
 namespace f4m_1422d9b60 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b60()
+namespace Scaleform {
+namespace Render {
+struct DICommand_PerlinNoise
+{
+    virtual ~DICommand_PerlinNoise();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9b60
+unsigned int DICommand_PerlinNoise::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9b60
 
 // @f4 0x1422d9b70
 namespace f4m_1422d9b70 {
+namespace Scaleform {
+namespace Render {
+struct DICommand_PixelDissolve
+{
+    virtual ~DICommand_PixelDissolve();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
 // src: PC_PDB_2019 0x1422d9b70
-// Returns the CPU capability mask reported by the pixel-dissolve draw command.
-unsigned int FUN_1422d9b70()
+unsigned int DICommand_PixelDissolve::GetCPUCaps() const
 {
     return 0x11u;
+}
+}
 }
 }   // namespace f4m_1422d9b70
 
 // @f4 0x1422d9b80
 namespace f4m_1422d9b80 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b80()
+namespace Scaleform {
+namespace Render {
+struct DICommand_Scroll
+{
+    virtual ~DICommand_Scroll();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9b80
+unsigned int DICommand_Scroll::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9b80
 
 // @f4 0x1422d9b90
 namespace f4m_1422d9b90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b90()
+namespace Scaleform {
+namespace Render {
+struct DICommand_SetPixel32
+{
+    virtual ~DICommand_SetPixel32();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9b90
+unsigned int DICommand_SetPixel32::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9b90
 
 // @f4 0x1422d9ba0
 namespace f4m_1422d9ba0 {
-// Scaleform::Render::DICommand_Threshold::GetCPUCaps
-// Returns the CPU capability mask reported to the Scaleform renderer.
-unsigned int FUN_1422d9ba0() // src: PC_PDB_2019 0x1422d9ba0
+namespace Scaleform {
+namespace Render {
+struct DICommand_SetPixels
+{
+    virtual ~DICommand_SetPixels();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9ba0
+unsigned int DICommand_SetPixels::GetCPUCaps() const
 {
     return 0x11;
+}
+}
 }
 }   // namespace f4m_1422d9ba0
 
 // @f4 0x1422d9bb0
 namespace f4m_1422d9bb0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9bb0()
+namespace Scaleform {
+namespace Render {
+struct DICommand_Threshold
+{
+    virtual ~DICommand_Threshold();
+    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9bb0
+unsigned int DICommand_Threshold::GetCPUCaps() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9bb0
 
@@ -1367,20 +1584,26 @@ uint64_t FUN_1422d9bc0(FUN_14231e9c0_Object *object)
 
 // @f4 0x1422d9d40
 namespace f4m_1422d9d40 {
-struct Record_1422d9d40
+namespace Scaleform {
+namespace Render {
+enum ImageFormat : int;
+
+class DrawableImage
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    int value;
+public:
+    virtual ~DrawableImage();
+    virtual ImageFormat GetFormat() const;   // slot 4 in the game
+
+    char pad08[0x30];
+    ImageFormat Format;   // 0x38
 };
-int FUN_1422d9d40(const Record_1422d9d40* record)
+
+// src: PC_PDB_2019 0x1422d9d40
+ImageFormat DrawableImage::GetFormat() const
 {
-    return record->value;
+    return Format;
+}
+}
 }
 }   // namespace f4m_1422d9d40
 
@@ -1425,10 +1648,21 @@ unsigned int DrawableImage::GetMipmapCount() const
 
 // @f4 0x1422d9d70
 namespace f4m_1422d9d70 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9d70()
+namespace Scaleform {
+namespace Render {
+class DrawableImage
+{
+public:
+    virtual ~DrawableImage();
+    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1422d9d70
+unsigned int DrawableImage::GetMipmapCount() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1422d9d70
 

@@ -723,10 +723,17 @@ extern "C" void FUN_140d04b70(void* self, FUN_14049c970_Struct* ptr)
 
 // @f4 0x140d04cc0
 namespace f4m_140d04cc0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_140d04cc0()
+namespace BGSSaveLoadUtilities {
+class ZLibAllocator
 {
+public:
+    static void Free(void*, void*);
+};
+
+// src: PC_PDB_2019 0x140d04cc0
+void ZLibAllocator::Free(void*, void*)
+{
+}
 }
 }   // namespace f4m_140d04cc0
 

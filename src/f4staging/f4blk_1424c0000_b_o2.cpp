@@ -1118,9 +1118,15 @@ float IMovementState::DenormalizeAngleAcceleration(float afAcceleration) const
 
 // @f4 0x1424cbec0
 namespace f4m_1424cbec0 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual unsigned int DoGetNumericID() const;   // slot 1 in the game
+};
 
-int FUN_1424cbec0(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cbec0
+unsigned int NullMovementState::DoGetNumericID() const
 {
     return 0;
 }
@@ -1128,10 +1134,17 @@ int FUN_1424cbec0(const NullMovementState*)
 
 // @f4 0x1424cbed0
 namespace f4m_1424cbed0 {
-struct NullMovementState;
+class BSPathingLocation;
 
-// src: RTTI (slot 2 of NullMovementState's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_1424cbed0(NullMovementState* object)
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual void DoGetPathingLocation(BSPathingLocation&) const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbed0
+void NullMovementState::DoGetPathingLocation(BSPathingLocation&) const
 {
 }
 }   // namespace f4m_1424cbed0
@@ -1188,7 +1201,15 @@ void Object_1424cbf10::FUN_1424cbf10(NiPoint3& point) const
 
 // @f4 0x1424cbf40
 namespace f4m_1424cbf40 {
-float FUN_1424cbf40()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetMovementSpeed() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbf40
+float NullMovementState::DoGetMovementSpeed() const
 {
     return 0.0f;
 }
@@ -1196,8 +1217,15 @@ float FUN_1424cbf40()
 
 // @f4 0x1424cbf50
 namespace f4m_1424cbf50 {
-// Always returns zero.
-float FUN_1424cbf50()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetAnimationSpeed() const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbf50
+float NullMovementState::DoGetAnimationSpeed() const
 {
     return 0.0f;
 }
@@ -1205,7 +1233,15 @@ float FUN_1424cbf50()
 
 // @f4 0x1424cbf60
 namespace f4m_1424cbf60 {
-float FUN_1424cbf60()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetCurrentSpeed() const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbf60
+float NullMovementState::DoGetCurrentSpeed() const
 {
     return 0.0f;
 }
@@ -1230,19 +1266,36 @@ void FUN_1424cbf70(void* unused_rcx, float* out_ptr)
 
 // @f4 0x1424cbfa0
 namespace f4m_1424cbfa0 {
-struct NullMovementState;
+class NiPoint3;
 
-// src: RTTI (slot 9 of NullMovementState's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_1424cbfa0(NullMovementState* object)
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual void DoGetMovementRotation(NiPoint3&) const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbfa0
+void NullMovementState::DoGetMovementRotation(NiPoint3&) const
 {
 }
 }   // namespace f4m_1424cbfa0
 
 // @f4 0x1424cbfb0
 namespace f4m_1424cbfb0 {
-class NullMovementState;
+namespace Movement {
+struct MaxSpeeds;
+}
 
-bool FUN_1424cbfb0(const NullMovementState*)
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds&) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbfb0
+bool NullMovementState::DoGetCurrentMaxSpeeds(Movement::MaxSpeeds&) const
 {
     return false;
 }
@@ -1250,7 +1303,15 @@ bool FUN_1424cbfb0(const NullMovementState*)
 
 // @f4 0x1424cbfc0
 namespace f4m_1424cbfc0 {
-float FUN_1424cbfc0()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetMovementRadius() const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbfc0
+float NullMovementState::DoGetMovementRadius() const
 {
     return 0.0f;
 }
@@ -1258,7 +1319,15 @@ float FUN_1424cbfc0()
 
 // @f4 0x1424cbfd0
 namespace f4m_1424cbfd0 {
-float FUN_1424cbfd0()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetMovementWidth() const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbfd0
+float NullMovementState::DoGetMovementWidth() const
 {
     return 0.0f;
 }
@@ -1266,8 +1335,15 @@ float FUN_1424cbfd0()
 
 // @f4 0x1424cbfe0
 namespace f4m_1424cbfe0 {
-// Always returns zero.
-float FUN_1424cbfe0()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetMovementLength() const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbfe0
+float NullMovementState::DoGetMovementLength() const
 {
     return 0.0f;
 }
@@ -1275,7 +1351,15 @@ float FUN_1424cbfe0()
 
 // @f4 0x1424cbff0
 namespace f4m_1424cbff0 {
-float FUN_1424cbff0()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetMovementHeight() const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x1424cbff0
+float NullMovementState::DoGetMovementHeight() const
 {
     return 0.0f;
 }

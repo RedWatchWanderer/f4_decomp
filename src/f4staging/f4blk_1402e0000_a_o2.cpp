@@ -867,8 +867,15 @@ extern "C" void FUN_1402ead90(void* self)
 
 // @f4 0x1402eade0
 namespace f4m_1402eade0 {
-// Does nothing (an empty override or callback).
-void FUN_1402eade0()
+class BGSDebris
+{
+public:
+    virtual ~BGSDebris();
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1402eade0
+void BGSDebris::InitializeData()
 {
 }
 }   // namespace f4m_1402eade0

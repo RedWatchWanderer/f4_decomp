@@ -189,18 +189,33 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
 
 // @f4 0x14013a2f0
 namespace f4m_14013a2f0 {
-struct Data_14013a2f0 { char pad00[4]; uint8_t count; };
-struct Entry_14013a2f0 { char pad00[8]; Data_14013a2f0* data; };
+class TESForm;
 
-Entry_14013a2f0* FUN_14013a360();
-
-bool FUN_14013a2f0()
+class DestructibleObjectData
 {
-    Entry_14013a2f0* entry = FUN_14013a360();
+public:
+    char pad00[0x4];
+    unsigned char cNumStages;   // 0x4
+};
+
+class BGSDestructibleObjectForm
+{
+public:
+    virtual ~BGSDestructibleObjectForm();
+    static BGSDestructibleObjectForm* GetDestructionForm(TESForm*);
+    static bool IsDestructible(TESForm* apForm);
+
+    DestructibleObjectData* pData;   // 0x8
+};
+
+// src: PC_PDB_2019 0x14013a2f0
+bool BGSDestructibleObjectForm::IsDestructible(TESForm* apForm)
+{
+    BGSDestructibleObjectForm* entry = GetDestructionForm(apForm);
     if (!entry)
         return false;
-    Data_14013a2f0* data = entry->data;
-    return data && data->count > 0;
+    DestructibleObjectData* data = entry->pData;
+    return data && data->cNumStages > 0;
 }
 }   // namespace f4m_14013a2f0
 

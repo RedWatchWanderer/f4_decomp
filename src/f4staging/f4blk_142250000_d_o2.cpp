@@ -784,13 +784,60 @@ void FUN_14225ddd0(Object* apArg1, Object8* apArg2)
 
 // @f4 0x14225ded0
 namespace f4m_14225ded0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1422278c0();
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_14225ded0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class EventDispatcher
 {
-    FUN_1422278c0();
-    return;
+public:
+    void hasEventListener(bool& result, const Scaleform::GFx::ASString& type);
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObject : public Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher
+{
+};
+
+class InteractiveObject : public DisplayObject
+{
+};
+
+class DisplayObjectContainer : public InteractiveObject
+{
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void hasEventListener(bool& result, const Scaleform::GFx::ASString& type);
+};
+
+// src: PC_PDB_2019 0x14225ded0
+void Stage::hasEventListener(bool& result, const Scaleform::GFx::ASString& type)
+{
+    Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::hasEventListener(result, type);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_14225ded0
 

@@ -359,12 +359,24 @@ int hks_obj_getmetatable(lua_State* s, const HksObject* obj, HksObject* ret)
 
 // @f4 0x141a0b500
 namespace f4m_141a0b500 {
-void FUN_141a2fa40();
+namespace hkbInternal {
+struct HksObject;
+struct lua_State;
+}
 
-int FUN_141a0b500()
+namespace hkbInternal {
+namespace hks {
+void setMetaTable(hkbInternal::lua_State* s, const hkbInternal::HksObject* o, const hkbInternal::HksObject* meta);
+}
+}
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a0b500
+int hks_obj_setmetatable(lua_State* s, const HksObject* obj, const HksObject* tbl)
 {
-    FUN_141a2fa40();
+    hks::setMetaTable(s, obj, tbl);
     return 0;
+}
 }
 }   // namespace f4m_141a0b500
 

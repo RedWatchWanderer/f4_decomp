@@ -115,9 +115,16 @@ void FUN_141c50550(void)
 
 // @f4 0x141c50560
 namespace f4m_141c50560 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c50560()
+class NiStepBoolKey
+{
+protected:
+    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141c50560
+void NiStepBoolKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 }   // namespace f4m_141c50560

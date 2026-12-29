@@ -617,28 +617,46 @@ bool Scaleform::GFx::TextField::IsForceOneTimeAdvance() const
 
 // @f4 0x1422956d0
 namespace f4m_1422956d0 {
-struct UnkObject_1422956d0 {
-    uint8_t unk00[0xfc];
-    uint32_t flags;   
+namespace Scaleform {
+namespace GFx {
+class TextField
+{
+public:
+    virtual ~TextField();
+    bool IsHandCursor() const;
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-uint32_t FUN_1422956d0(UnkObject_1422956d0* obj)
+// src: PC_PDB_2019 0x1422956d0
+bool TextField::IsHandCursor() const
 {
-    return (obj->flags >> 5) & 1;
+    return (Flags >> 5) & 1;
+}
+}
 }
 }   // namespace f4m_1422956d0
 
 // @f4 0x1422956e0
 namespace f4m_1422956e0 {
-struct UnkObject_1422956e0
+namespace Scaleform {
+namespace GFx {
+struct TextFieldDef
 {
-    uint8_t unk00[0x80];
-    uint16_t flags;                 
+    virtual ~TextFieldDef();
+    bool IsHtml() const;
+
+    char pad08[0x78];
+    unsigned short Flags;   // 0x80
 };
 
-uint32_t FUN_1422956e0(const UnkObject_1422956e0* obj)
+// src: PC_PDB_2019 0x1422956e0
+bool TextFieldDef::IsHtml() const
 {
-    return (obj->flags >> 7) & 1;
+    return (Flags >> 7) & 1;
+}
+}
 }
 }   // namespace f4m_1422956e0
 
@@ -672,61 +690,103 @@ namespace Scaleform
 
 // @f4 0x142295700
 namespace f4m_142295700 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class StyleManager
 {
-    uint8_t pad0[0x28];
-    int m28; // +0x28
+public:
+    enum States { Ready, Loading, LoadingFinished, Error };
+
+    virtual ~StyleManager();
+    bool IsLoading() const;
+
+    char pad08[0x20];
+    StyleManager::States State;   // 0x28
 };
 
-
-bool FUN_142295700(Object* apArg1)
+// src: PC_PDB_2019 0x142295700
+bool StyleManager::IsLoading() const
 {
-    return (apArg1->m28 == 1);
+    return (State == StyleManager::Loading);
+}
+}
+}
 }
 }   // namespace f4m_142295700
 
 // @f4 0x142295710
 namespace f4m_142295710 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class StyleManager
 {
-    uint8_t pad0[0x28];
-    int m28; // +0x28
+public:
+    enum States { Ready, Loading, LoadingFinished, Error };
+
+    virtual ~StyleManager();
+    bool IsLoadingFinished() const;
+
+    char pad08[0x20];
+    StyleManager::States State;   // 0x28
 };
 
-
-bool FUN_142295710(Object* apArg1)
+// src: PC_PDB_2019 0x142295710
+bool StyleManager::IsLoadingFinished() const
 {
-    return (apArg1->m28 == 2);
+    return (State == StyleManager::LoadingFinished);
+}
+}
+}
 }
 }   // namespace f4m_142295710
 
 // @f4 0x142295720
 namespace f4m_142295720 {
-struct UnkObject_142295720 {
-    uint8_t unk00[0xa0];
-    uint16_t flags;             
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit
+{
+public:
+    virtual ~EditorKit();
+    bool IsMouseCaptured() const;
+
+    char pad08[0x98];
+    unsigned short Flags;   // 0xA0
 };
 
-uint32_t FUN_142295720(const UnkObject_142295720* obj)
+// src: PC_PDB_2019 0x142295720
+bool EditorKit::IsMouseCaptured() const
 {
-    return (obj->flags >> 5) & 1;
+    return (Flags >> 5) & 1;
+}
+}
+}
 }
 }   // namespace f4m_142295720
 
 // @f4 0x142295730
 namespace f4m_142295730 {
-struct UnkObject_142295730 {
-    uint8_t unk000[0xfc];
-    uint32_t flags;      
+namespace Scaleform {
+namespace GFx {
+class TextField
+{
+public:
+    virtual ~TextField();
+    bool IsMouseWheelEnabled() const;
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-uint32_t FUN_142295730(UnkObject_142295730* obj)
+// src: PC_PDB_2019 0x142295730
+bool TextField::IsMouseWheelEnabled() const
 {
-    return (obj->flags >> 7) & 1;
+    return (Flags >> 7) & 1;
+}
+}
 }
 }   // namespace f4m_142295730
 
@@ -758,14 +818,23 @@ uint8_t FUN_142295760(int64_t argument1)
 
 // @f4 0x142295780
 namespace f4m_142295780 {
-struct UnkObject_142295780 {
-    uint8_t unk00[0x80];
-    uint16_t flags;                 
+namespace Scaleform {
+namespace GFx {
+struct TextFieldDef
+{
+    virtual ~TextFieldDef();
+    bool IsMultiline() const;
+
+    char pad08[0x78];
+    unsigned short Flags;   // 0x80
 };
 
-uint32_t FUN_142295780(const UnkObject_142295780* obj)
+// src: PC_PDB_2019 0x142295780
+bool TextFieldDef::IsMultiline() const
 {
-    return (obj->flags >> 1) & 1;
+    return (Flags >> 1) & 1;
+}
+}
 }
 }   // namespace f4m_142295780
 
@@ -788,53 +857,95 @@ int FUN_142295790(Object* apArg1)
 
 // @f4 0x1422957a0
 namespace f4m_1422957a0 {
-struct UnkObject_1422957a0 {
-    uint8_t unk000[0xfc];
-    uint32_t flags;      
+namespace Scaleform {
+namespace GFx {
+class TextField
+{
+public:
+    virtual ~TextField();
+    bool IsNoAutoSelection() const;
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-uint32_t FUN_1422957a0(UnkObject_1422957a0* obj)
+// src: PC_PDB_2019 0x1422957a0
+bool TextField::IsNoAutoSelection() const
 {
-    return (obj->flags >> 10) & 1;
+    return (Flags >> 10) & 1;
+}
+}
 }
 }   // namespace f4m_1422957a0
 
 // @f4 0x1422957b0
 namespace f4m_1422957b0 {
-struct UnkObject_1422957b0 {
-    uint8_t unk00[0xfc];
-    uint32_t flags;      
+namespace Scaleform {
+namespace GFx {
+class TextField
+{
+public:
+    virtual ~TextField();
+    bool IsNoTranslate() const;
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-bool FUN_1422957b0(UnkObject_1422957b0* obj)
+// src: PC_PDB_2019 0x1422957b0
+bool TextField::IsNoTranslate() const
 {
-    return (obj->flags >> 3) & 1;
+    return (Flags >> 3) & 1;
+}
+}
 }
 }   // namespace f4m_1422957b0
 
 // @f4 0x1422957c0
 namespace f4m_1422957c0 {
-struct UnkObject_1422957c0 {
-    uint8_t unk00[0xfc];
-    uint32_t flags;      
+namespace Scaleform {
+namespace GFx {
+class TextField
+{
+public:
+    virtual ~TextField();
+    bool IsOriginalHtml() const;
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-uint32_t FUN_1422957c0(UnkObject_1422957c0* obj)
+// src: PC_PDB_2019 0x1422957c0
+bool TextField::IsOriginalHtml() const
 {
-    return (obj->flags >> 12) & 1;
+    return (Flags >> 12) & 1;
+}
+}
 }
 }   // namespace f4m_1422957c0
 
 // @f4 0x1422957d0
 namespace f4m_1422957d0 {
-struct UnkObject_1422957d0 {
-    uint8_t unk00[0xa0];
-    uint16_t flags;             
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit
+{
+public:
+    virtual ~EditorKit();
+    bool IsOverwriteMode() const;
+
+    char pad08[0x98];
+    unsigned short Flags;   // 0xA0
 };
 
-uint32_t FUN_1422957d0(const UnkObject_1422957d0* obj)
+// src: PC_PDB_2019 0x1422957d0
+bool EditorKit::IsOverwriteMode() const
 {
-    return (obj->flags >> 7) & 1;
+    return (Flags >> 7) & 1;
+}
+}
+}
 }
 }   // namespace f4m_1422957d0
 
@@ -866,27 +977,46 @@ bool FUN_1422957e0(Outer_1422957e0* outer)
 
 // @f4 0x142295810
 namespace f4m_142295810 {
-struct UnkObject_142295810 {
-    uint8_t unk000[0xfc];
-    uint32_t unkFC;
+namespace Scaleform {
+namespace GFx {
+class TextField
+{
+public:
+    virtual ~TextField();
+    bool IsPassword() const;
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-bool FUN_142295810(UnkObject_142295810* obj)
+// src: PC_PDB_2019 0x142295810
+bool TextField::IsPassword() const
 {
-    return (obj->unkFC >> 2) & 1;
+    return (Flags >> 2) & 1;
+}
+}
 }
 }   // namespace f4m_142295810
 
 // @f4 0x142295820
 namespace f4m_142295820 {
-struct UnkObject_142295820 {
-    uint8_t unk00[0x80];
-    uint16_t flags;                 
+namespace Scaleform {
+namespace GFx {
+struct TextFieldDef
+{
+    virtual ~TextFieldDef();
+    bool IsPassword() const;
+
+    char pad08[0x78];
+    unsigned short Flags;   // 0x80
 };
 
-uint32_t FUN_142295820(const UnkObject_142295820* obj)
+// src: PC_PDB_2019 0x142295820
+bool TextFieldDef::IsPassword() const
 {
-    return (obj->flags >> 2) & 1;
+    return (Flags >> 2) & 1;
+}
+}
 }
 }   // namespace f4m_142295820
 
@@ -962,14 +1092,23 @@ bool TextField::IsReadOnly() const
 
 // @f4 0x142295870
 namespace f4m_142295870 {
-struct UnkObject_142295870 {
-    uint8_t unk00[0x80];
-    uint16_t unk80;
+namespace Scaleform {
+namespace GFx {
+struct TextFieldDef
+{
+    virtual ~TextFieldDef();
+    bool IsReadOnly() const;
+
+    char pad08[0x78];
+    unsigned short Flags;   // 0x80
 };
 
-uint32_t FUN_142295870(const UnkObject_142295870* obj)
+// src: PC_PDB_2019 0x142295870
+bool TextFieldDef::IsReadOnly() const
 {
-    return (obj->unk80 >> 3) & 1;
+    return (Flags >> 3) & 1;
+}
+}
 }
 }   // namespace f4m_142295870
 
@@ -997,14 +1136,26 @@ bool TranslateInfo::IsResultHtml() const
 
 // @f4 0x142295890
 namespace f4m_142295890 {
-struct UnkObject_142295890 {
-    uint8_t unk00[0xa0];
-    uint16_t unkA0;
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit
+{
+public:
+    virtual ~EditorKit();
+    bool IsSelectable() const;
+
+    char pad08[0x98];
+    unsigned short Flags;   // 0xA0
 };
 
-uint32_t FUN_142295890(const UnkObject_142295890* obj)
+// src: PC_PDB_2019 0x142295890
+bool EditorKit::IsSelectable() const
 {
-    return (obj->unkA0 >> 1) & 1;
+    return (Flags >> 1) & 1;
+}
+}
+}
 }
 }   // namespace f4m_142295890
 
@@ -1053,14 +1204,23 @@ bool ScaleformGFxTextField::FUN_1422958a0() const
 
 // @f4 0x1422958e0
 namespace f4m_1422958e0 {
-struct UnkObject_1422958e0 {
-    uint8_t unk00[0x80];
-    uint16_t flags;             
+namespace Scaleform {
+namespace GFx {
+struct TextFieldDef
+{
+    virtual ~TextFieldDef();
+    bool IsSelectable() const;
+
+    char pad08[0x78];
+    unsigned short Flags;   // 0x80
 };
 
-uint32_t FUN_1422958e0(const UnkObject_1422958e0* obj)
+// src: PC_PDB_2019 0x1422958e0
+bool TextFieldDef::IsSelectable() const
 {
-    return (obj->flags >> 5) & 1;
+    return (Flags >> 5) & 1;
+}
+}
 }
 }   // namespace f4m_1422958e0
 

@@ -148,10 +148,16 @@ bool ActorState::FUN_140e23070(uint16_t bits) const
 
 // @f4 0x140e23090
 namespace f4m_140e23090 {
-class Actor;
+class ActorState
+{
+public:
+    virtual ~ActorState();
+protected:
+    virtual void SetReloadingImpl(bool);   // slot 38 in the game
+};
 
-// src: RTTI (slot 38 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140e23090(Actor* object)
+// src: PC_PDB_2019 0x140e23090
+void ActorState::SetReloadingImpl(bool)
 {
 }
 }   // namespace f4m_140e23090

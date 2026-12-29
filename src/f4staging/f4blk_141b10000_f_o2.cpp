@@ -232,11 +232,17 @@ extern "C" void FUN_141b1f330(Cls_141b1f330* self, Node_141b1f330* node)
 
 // @f4 0x141b1f3e0
 namespace f4m_141b1f3e0 {
-// src: reasoned; the index of the highest set bit of the size in KB (rounded up), a size class. Name unknown.
-unsigned long FUN_141b1f3e0(unsigned long long size)
+class AbstractHeap
+{
+protected:
+    static unsigned __int64 GetLargeFreeTreeForSize(unsigned __int64 auiSize);
+};
+
+// src: PC_PDB_2019 0x141b1f3e0
+unsigned __int64 AbstractHeap::GetLargeFreeTreeForSize(unsigned __int64 auiSize)
 {
     unsigned long index = 0;
-    _BitScanReverse64(&index, (size + 0x3ff) >> 10);
+    _BitScanReverse64(&index, (auiSize + 0x3ff) >> 10);
     return index;
 }
 }   // namespace f4m_141b1f3e0
@@ -281,12 +287,19 @@ void* AbstractHeap::FUN_141b1f400(size_t size, uint32_t alignment)
 
 // @f4 0x141b1f420
 namespace f4m_141b1f420 {
-void* FUN_141b1e630(void* heap, void* memory, unsigned long long size, bool flag);
-
-// src: reasoned; FUN_141b1e630 with the 32-bit size widened and the flag clear. Name unknown.
-void* FUN_141b1f420(void* heap, void* memory, unsigned int size)
+class AbstractHeap
 {
-    return FUN_141b1e630(heap, memory, size, false);
+public:
+    virtual ~AbstractHeap();
+protected:
+    void* BaseAllocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment, bool abSplitAndCommit);
+    virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141b1f420
+void* AbstractHeap::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
+{
+    return BaseAllocate(auiSize, auiAlignment, false);
 }
 }   // namespace f4m_141b1f420
 
@@ -357,8 +370,14 @@ void FUN_141b1f610(Slot* obj, uint64_t value)
 
 // @f4 0x141b1f640
 namespace f4m_141b1f640 {
-// Returns zero.
-int FUN_141b1f640()
+class HeapBlock
+{
+public:
+    static unsigned int VerifyMemoryCommitted(const HeapBlock* apBlock, unsigned __int64 auiExpectedSize, unsigned int auiPageSize);
+};
+
+// src: PC_PDB_2019 0x141b1f640
+unsigned int HeapBlock::VerifyMemoryCommitted(const HeapBlock* apBlock, unsigned __int64 auiExpectedSize, unsigned int auiPageSize)
 {
     return 0;
 }

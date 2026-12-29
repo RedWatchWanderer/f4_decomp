@@ -300,48 +300,40 @@ void BSAudio::FUN_141aee3d0()
 
 // @f4 0x141aee3f0
 namespace f4m_141aee3f0 {
-struct Record_141aee3f0
+class BSAudio
 {
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    unsigned char unk12;
-    unsigned char unk13;
-    unsigned char value;
+public:
+    virtual ~BSAudio();
+    virtual bool Init();   // slot 1 in the game
+
+    char pad08[0xc];
+    bool bInitialized;   // 0x14
 };
-bool FUN_141aee3f0(Record_141aee3f0* record)
+
+// src: PC_PDB_2019 0x141aee3f0
+bool BSAudio::Init()
 {
-    record->value = 0x1u;
+    bInitialized = 0x1u;
     return true;
 }
 }   // namespace f4m_141aee3f0
 
 // @f4 0x141aee400
 namespace f4m_141aee400 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint8_t unk14;
+class BSAudio
+{
+public:
+    virtual ~BSAudio();
+    virtual void Shutdown();   // slot 2 in the game
+
+    char pad08[0xc];
+    bool bInitialized;   // 0x14
 };
 
-void FUN_141aee400(UnkObject* self) {
-    self->unk14 = 0;
+// src: PC_PDB_2019 0x141aee400
+void BSAudio::Shutdown()
+{
+    bInitialized = false;
 }
 }   // namespace f4m_141aee400
 
@@ -428,36 +420,66 @@ void* FUN_141aee450(Holder_141aee450* holder)
 
 // @f4 0x141aee470
 namespace f4m_141aee470 {
-class BSNullImplAudio;
+class BSIReverbType;
 
-void FUN_141aee470(BSNullImplAudio*)
+class BSAudio
+{
+public:
+    virtual ~BSAudio();
+    virtual void ApplyReverbType(unsigned char, const BSIReverbType*, unsigned __int64);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141aee470
+void BSAudio::ApplyReverbType(unsigned char, const BSIReverbType*, unsigned __int64)
 {
 }
 }   // namespace f4m_141aee470
 
 // @f4 0x141aee480
 namespace f4m_141aee480 {
-class BSNullImplAudio;
+class BSAudio
+{
+public:
+    virtual ~BSAudio();
+    virtual void SetSpeedOfSound(float);   // slot 7 in the game
+};
 
-void FUN_141aee480(BSNullImplAudio*)
+// src: PC_PDB_2019 0x141aee480
+void BSAudio::SetSpeedOfSound(float)
 {
 }
 }   // namespace f4m_141aee480
 
 // @f4 0x141aee490
 namespace f4m_141aee490 {
-class BSNullImplAudio;
+class BSAudio
+{
+public:
+    virtual ~BSAudio();
+    virtual void PostGameSoundUpdates();   // slot 8 in the game
+};
 
-void FUN_141aee490(BSNullImplAudio*)
+// src: PC_PDB_2019 0x141aee490
+void BSAudio::PostGameSoundUpdates()
 {
 }
 }   // namespace f4m_141aee490
 
 // @f4 0x141aee4a0
 namespace f4m_141aee4a0 {
-class BSNullImplAudio;
+template <class T, int U, class V>
+class BSStringT;
+class DynamicMemoryManagementPol;
 
-void FUN_141aee4a0(BSNullImplAudio*)
+class BSAudio
+{
+public:
+    virtual ~BSAudio();
+    virtual void GetDeviceInfo(BSStringT<char,-1,DynamicMemoryManagementPol>&);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141aee4a0
+void BSAudio::GetDeviceInfo(BSStringT<char,-1,DynamicMemoryManagementPol>&)
 {
 }
 }   // namespace f4m_141aee4a0
@@ -522,23 +544,35 @@ void* ScalarDeletingDestructor(BSAudio* object, unsigned int flags)
 
 // @f4 0x141aee540
 namespace f4m_141aee540 {
-void FUN_141af1e60();
-
-void FUN_141aee540(void)
+class BSXAudio2Audio
 {
-    FUN_141af1e60();
-    return;
+public:
+    static void InitSDM();
+};
+
+namespace BSAudioAPIInitializer {
+// src: PC_PDB_2019 0x141aee540
+void InitSDM()
+{
+    BSXAudio2Audio::InitSDM();
+}
 }
 }   // namespace f4m_141aee540
 
 // @f4 0x141aee550
 namespace f4m_141aee550 {
-void FUN_141af1f90();
-
-void FUN_141aee550(void)
+class BSXAudio2Audio
 {
-    FUN_141af1f90();
-    return;
+public:
+    static void KillSDM();
+};
+
+namespace BSAudioAPIInitializer {
+// src: PC_PDB_2019 0x141aee550
+void KillSDM()
+{
+    BSXAudio2Audio::KillSDM();
+}
 }
 }   // namespace f4m_141aee550
 
@@ -555,38 +589,43 @@ void FUN_141aee560(void)
 
 // @f4 0x141aee570
 namespace f4m_141aee570 {
-struct QueueNode
+class BSSoundMessage
 {
-    uint8_t payload[0x28];
-    QueueNode* next;
-    QueueNode* previous;
+public:
+    char pad00[0x28];
+    BSSoundMessage* pNext;   // 0x28
+    BSSoundMessage* pPrev;   // 0x30
 };
 
-struct NodeQueue
+class SoundMessageList
 {
-    QueueNode* first;
-    QueueNode* last;
+public:
+    BSSoundMessage* RemoveHead();
+
+    BSSoundMessage* pHead;   // 0x0
+    BSSoundMessage* pTail;   // 0x8
 };
 
-QueueNode* FUN_141aee570(NodeQueue* queue)
+// src: PC_PDB_2019 0x141aee570
+BSSoundMessage* SoundMessageList::RemoveHead()
 {
-    QueueNode* node = 0;
-    if (queue->first || queue->last)
+    BSSoundMessage* node = 0;
+    if (pHead || pTail)
     {
-        node = queue->first;
-        if (node == queue->last)
+        node = pHead;
+        if (node == pTail)
         {
-            queue->last = 0;
-            queue->first = 0;
+            pTail = NULL;
+            pHead = NULL;
         }
         else
         {
-            QueueNode* next = node->next;
-            queue->first = next;
+            BSSoundMessage* next = node->pNext;
+            pHead = next;
             if (next)
-                next->previous = 0;
-            node->next = 0;
-            node->previous = 0;
+                next->pPrev = NULL;
+            node->pNext = NULL;
+            node->pPrev = NULL;
         }
     }
     return node;
@@ -595,32 +634,37 @@ QueueNode* FUN_141aee570(NodeQueue* queue)
 
 // @f4 0x141aee5c0
 namespace f4m_141aee5c0 {
-struct Node
+class BSSoundMessage
 {
-    uint8_t unknown000[0x28];
-    Node* previous;
-    Node* next;
+public:
+    char pad00[0x28];
+    BSSoundMessage* pNext;   // 0x28
+    BSSoundMessage* pPrev;   // 0x30
 };
 
-struct List
+class SoundMessageList
 {
-    Node* last;
-    Node* first;
+public:
+    void AddHead(BSSoundMessage* apMsg);
+
+    BSSoundMessage* pHead;   // 0x0
+    BSSoundMessage* pTail;   // 0x8
 };
 
-void FUN_141aee5c0(List* list, Node* node)
+// src: PC_PDB_2019 0x141aee5c0
+void SoundMessageList::AddHead(BSSoundMessage* apMsg)
 {
-    Node* tail = list->last;
-    if (tail == 0 && list->first == tail)
+    BSSoundMessage* tail = pHead;
+    if (tail == NULL && pTail == tail)
     {
-        list->first = node;
-        list->last = node;
+        pTail = apMsg;
+        pHead = apMsg;
         return;
     }
-    node->previous = tail;
-    node->next = 0;
-    list->last->next = node;
-    list->last = node;
+    apMsg->pNext = tail;
+    apMsg->pPrev = NULL;
+    pHead->pPrev = apMsg;
+    pHead = apMsg;
 }
 }   // namespace f4m_141aee5c0
 

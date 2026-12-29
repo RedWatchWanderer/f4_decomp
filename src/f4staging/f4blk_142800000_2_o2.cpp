@@ -915,17 +915,27 @@ ShaderMacroTable_1428029d0 BSImagespaceShaderBrightPassHDRBlurY15_270CS::FUN_142
 
 // @f4 0x142802a30
 namespace f4m_142802a30 {
-struct Pair142802a30 {
-    void* first;
-    void* second;
+namespace BSGraphics {
+struct ShaderMacro
+{
+    const char* Name;   // 0x0
+    const char* Definition;   // 0x8
+};
+}
+
+class BSImagespaceShaderCopy
+{
+public:
+    virtual ~BSImagespaceShaderCopy();
+    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);   // slot 17 in the game
 };
 
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142802a30* FUN_142802a30(void* self, Pair142802a30* out)
+// src: PC_PDB_2019 0x142802a30
+BSGraphics::ShaderMacro* BSImagespaceShaderCopy::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
 }   // namespace f4m_142802a30
 
@@ -1061,17 +1071,27 @@ Descriptor* FUN_142802b00(Describer* describer, Descriptor* out)
 
 // @f4 0x142802b30
 namespace f4m_142802b30 {
-struct Pair142802b30 {
-    void* first;
-    void* second;
+namespace BSGraphics {
+struct ShaderMacro
+{
+    const char* Name;   // 0x0
+    const char* Definition;   // 0x8
+};
+}
+
+class BSImagespaceShaderDepthOfField
+{
+public:
+    virtual ~BSImagespaceShaderDepthOfField();
+    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);   // slot 17 in the game
 };
 
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142802b30* FUN_142802b30(void* self, Pair142802b30* out)
+// src: PC_PDB_2019 0x142802b30
+BSGraphics::ShaderMacro* BSImagespaceShaderDepthOfField::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
 }   // namespace f4m_142802b30
 

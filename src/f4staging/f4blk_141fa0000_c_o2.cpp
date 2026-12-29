@@ -6,15 +6,33 @@
 
 // @f4 0x141fac3f0
 namespace f4m_141fac3f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141fac3f0() {
+class hkQsTransformf;
+
+class hkaQuantizedAnimation
+{
+public:
+    virtual ~hkaQuantizedAnimation();
+    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141fac3f0
+void hkaQuantizedAnimation::sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const
+{
 }
 }   // namespace f4m_141fac3f0
 
 // @f4 0x141fac400
 namespace f4m_141fac400 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141fac400() {
+class hkaQuantizedAnimation
+{
+public:
+    virtual ~hkaQuantizedAnimation();
+    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141fac400
+void hkaQuantizedAnimation::sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const
+{
 }
 }   // namespace f4m_141fac400
 
@@ -44,8 +62,15 @@ int FUN_141fac410(Object* apArg1)
 
 // @f4 0x141facf70
 namespace f4m_141facf70 {
-// Fixed result: always reports four.
-int FUN_141facf70()
+class hkaQuantizedAnimation
+{
+public:
+    virtual ~hkaQuantizedAnimation();
+    virtual int getNumDataChunks(unsigned int frame, float delta) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141facf70
+int hkaQuantizedAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 4;
 }

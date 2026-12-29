@@ -442,8 +442,15 @@ void hkaReferencePoseAnimation::sampleIndividualFloatTracks(float time, const in
 
 // @f4 0x1419ae7e0
 namespace f4m_1419ae7e0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1419ae7e0()
+class hkaReferencePoseAnimation
+{
+public:
+    virtual ~hkaReferencePoseAnimation();
+    virtual int getNumDataChunks(unsigned int frame, float delta) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1419ae7e0
+int hkaReferencePoseAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 1;
 }

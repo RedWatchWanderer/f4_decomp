@@ -273,22 +273,25 @@ void BSSkin::BoneData::Set(unsigned int auiIndex, const NiBound& arBound, const 
 
 // @f4 0x141d30680
 namespace f4m_141d30680 {
-struct Object;
-
-struct Object
+namespace BSSkin {
+class Instance
 {
-	char pad00[0xa0];
-	unsigned __int64 ua0;
-	char pada8[0x10];
-	unsigned int ub8;
+public:
+    virtual ~Instance();
+    void SetBoneMatrixCache(void* apvMatrices, unsigned int auiAllocatedSize);
+
+    char pad08[0x98];
+    void* pvBoneMatrices;   // 0xA0
+    char padA8[0x10];
+    unsigned int uiAllocatedSize;   // 0xB8
 };
 
-
-
-void FUN_141d30680(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+// src: PC_PDB_2019 0x141d30680
+void Instance::SetBoneMatrixCache(void* apvMatrices, unsigned int auiAllocatedSize)
 {
-	apThis->ua0 = auiArg1;
-	apThis->ub8 = (unsigned int)auiArg2;
+    pvBoneMatrices = apvMatrices;
+    uiAllocatedSize = (unsigned int)auiAllocatedSize;
+}
 }
 }   // namespace f4m_141d30680
 
@@ -314,12 +317,23 @@ void FUN_141d30690(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
 
 // @f4 0x141d306a0
 namespace f4m_141d306a0 {
-struct Obj {
-    char m_pad[0xbc];
-    int m_value;
+namespace BSSkin {
+class Instance
+{
+public:
+    virtual ~Instance();
+    void SetFrameID(unsigned int auiID);
+
+    char pad08[0xb4];
+    unsigned int uiFrameID;   // 0xBC
 };
 
-void FUN_141d306a0(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141d306a0
+void Instance::SetFrameID(unsigned int auiID)
+{
+    uiFrameID = auiID;
+}
+}
 }   // namespace f4m_141d306a0
 
 // @f4 0x141d306b0
@@ -354,12 +368,23 @@ void FUN_141d306d0(Object_141d306d0* object, unsigned long long height)
 
 // @f4 0x141d306f0
 namespace f4m_141d306f0 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
+namespace BSSkin {
+class Instance
+{
+public:
+    virtual ~Instance();
+    void SetPreviousBoneMatrixCache(void* apvMatrices);
+
+    char pad08[0xa0];
+    void* pvPrevBoneMatrices;   // 0xA8
 };
 
-void FUN_141d306f0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141d306f0
+void Instance::SetPreviousBoneMatrixCache(void* apvMatrices)
+{
+    pvPrevBoneMatrices = apvMatrices;
+}
+}
 }   // namespace f4m_141d306f0
 
 // @f4 0x141d30700
@@ -427,11 +452,22 @@ void F4_141d30710::FUN_141d30710(uint16_t value)
 
 // @f4 0x141d30720
 namespace f4m_141d30720 {
-// Stores a 32-bit value at offset 0x20 and a 64-bit value at offset 0x18 of the object.
-void FUN_141d30720(char *obj, int a, void *b)
+class NiBinaryExtraData
 {
-    *(int *)(obj + 0x20) = a;
-    *(void **)(obj + 0x18) = b;
+public:
+    virtual ~NiBinaryExtraData();
+    void SetValue(unsigned int uiSize, char* pcBinaryData);
+
+    char pad08[0x10];
+    char* m_pcBinaryData;   // 0x18
+    unsigned int m_uiSize;   // 0x20
+};
+
+// src: PC_PDB_2019 0x141d30720
+void NiBinaryExtraData::SetValue(unsigned int uiSize, char* pcBinaryData)
+{
+    m_uiSize = uiSize;
+    m_pcBinaryData = pcBinaryData;
 }
 }   // namespace f4m_141d30720
 

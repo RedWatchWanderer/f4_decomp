@@ -124,29 +124,26 @@ bool FUN_140fec370(Self140fec370* self)
 
 // @f4 0x140fec380
 namespace f4m_140fec380 {
-// The object whose float at 0x70 is read.
-struct WideFloatHolder
+class BGSCameraShot
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    float value;
+public:
+    struct CAMERA_SHOT_DATA
+    {
+        char pad00[0x10];
+        float fPlayerTimeMult;   // 0x10
+    };
+
+    virtual ~BGSCameraShot();
+    float GetPlayerTimeMult() const;
+
+    char pad08[0x58];
+    BGSCameraShot::CAMERA_SHOT_DATA Data;   // 0x60
 };
 
-float FUN_140fec380(WideFloatHolder* self)
+// src: PC_PDB_2019 0x140fec380
+float BGSCameraShot::GetPlayerTimeMult() const
 {
-    return self->value;
+    return Data.fPlayerTimeMult;
 }
 }   // namespace f4m_140fec380
 

@@ -80,12 +80,20 @@ void FUN_141bd20b0()
 
 // @f4 0x141bd20e0
 namespace f4m_141bd20e0 {
-void FUN_141bd1fa0();
+class NiObject;
 
-void FUN_141bd20e0(void)
+class NiFogProperty
 {
-    FUN_141bd1fa0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiFogProperty {
+// src: PC_PDB_2019 0x141bd20e0
+NiObject* Create()
+{
+    return NiFogProperty::CreateObject();
+}
 }
 }   // namespace f4m_141bd20e0
 
@@ -478,9 +486,15 @@ void FUN_141bd23f0(Object_141bd23f0* object, unsigned short value)
 
 // @f4 0x141bd2410
 namespace f4m_141bd2410 {
-class NiFogProperty;
+class NiFogProperty
+{
+public:
+    virtual ~NiFogProperty();
+    virtual int Type() const;   // slot 40 in the game
+};
 
-unsigned int FUN_141bd2410(const NiFogProperty*)
+// src: PC_PDB_2019 0x141bd2410
+int NiFogProperty::Type() const
 {
     return 0x4u;
 }
@@ -488,22 +502,49 @@ unsigned int FUN_141bd2410(const NiFogProperty*)
 
 // @f4 0x141bd2b30
 namespace f4m_141bd2b30 {
-extern void FUN_141bba1a0(void* value);
+class NiObject;
 
-void FUN_141bd2b30(void*, void* value)
+class NiStream
 {
-    FUN_141bba1a0(value);
+public:
+    NiObject* GetObjectFromLinkID();
+};
+
+class NiParticlesData
+{
+public:
+    virtual ~NiParticlesData();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd2b30
+void NiParticlesData::LinkObject(NiStream& kStream)
+{
+    kStream.GetObjectFromLinkID();
 }
 }   // namespace f4m_141bd2b30
 
 // @f4 0x141bd2b40
 namespace f4m_141bd2b40 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141bd2b40(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class NiParticlesData : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd2b40
+bool NiParticlesData::RegisterStreamables(NiStream& kStream)
+{
+    return NiObject::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd2b40
 
@@ -630,9 +671,17 @@ void NiParticlesData::SaveBinary(NiStream& stream)
 
 // @f4 0x141bd2ea0
 namespace f4m_141bd2ea0 {
-class NiParticlesData;
+class NiObject;
 
-bool FUN_141bd2ea0(const NiParticlesData*)
+class NiParticlesData
+{
+public:
+    virtual ~NiParticlesData();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bd2ea0
+bool NiParticlesData::IsEqual(NiObject* pkObject)
 {
     return false;
 }

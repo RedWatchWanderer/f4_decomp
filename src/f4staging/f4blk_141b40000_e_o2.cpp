@@ -900,10 +900,22 @@ void* FUN_141b4ec90(void* self, void* unused1, void* unused2, bool flag)
 
 // @f4 0x141b4ef00
 namespace f4m_141b4ef00 {
-void FUN_141b4ef20(void*, void*, void*, int);
-
-void FUN_141b4ef00(void* apArg1, void* apArg2, void* apArg3)
+class NiFile
 {
-    FUN_141b4ef20(apArg1, apArg2, apArg3, 0xffff);
+public:
+    enum OpenMode : int;
+};
+
+class FileFinder
+{
+public:
+    static NiFile* GetFile(const char* apName, NiFile::OpenMode aeMode, unsigned int aiSize, unsigned int aiArchiveType);
+    static NiFile* GetFile(const char* apName, NiFile::OpenMode aeMode, unsigned int aiSize);
+};
+
+// src: PC_PDB_2019 0x141b4ef00
+NiFile* FileFinder::GetFile(const char* apName, NiFile::OpenMode aeMode, unsigned int aiSize)
+{
+    return FileFinder::GetFile(apName, aeMode, aiSize, 0xffff);
 }
 }   // namespace f4m_141b4ef00

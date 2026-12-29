@@ -499,23 +499,51 @@ void Record::FUN_141cbb940(File* file)
 
 // @f4 0x141cbb990
 namespace f4m_141cbb990 {
-void FUN_141c64ee0();
+class NiStream;
 
-void FUN_141cbb990(void)
+class NiPSysModifier
 {
-    FUN_141c64ee0();
-    return;
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSWindModifier : public NiPSysModifier
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cbb990
+void BSWindModifier::LinkObject(NiStream& arStream)
+{
+    NiPSysModifier::LinkObject(arStream);
 }
 }   // namespace f4m_141cbb990
 
 // @f4 0x141cbb9a0
 namespace f4m_141cbb9a0 {
-void FUN_141c64f10();
+class NiStream;
 
-void FUN_141cbb9a0(void)
+class NiPSysModifier
 {
-    FUN_141c64f10();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSWindModifier : public NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cbb9a0
+bool BSWindModifier::RegisterStreamables(NiStream& arStream)
+{
+    return NiPSysModifier::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141cbb9a0
 
@@ -731,12 +759,20 @@ bool Update(BSWindModifier* modifier, float time, ParticleData* data)
 
 // @f4 0x141cbbc30
 namespace f4m_141cbbc30 {
-void FUN_141cbba50();
+class NiObject;
 
-void FUN_141cbbc30(void)
+class BSWindModifier
 {
-    FUN_141cbba50();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSWindModifier {
+// src: PC_PDB_2019 0x141cbbc30
+NiObject* Create()
+{
+    return BSWindModifier::CreateObject();
+}
 }
 }   // namespace f4m_141cbbc30
 
@@ -793,29 +829,39 @@ const NiRTTI* BSWindModifier::GetRTTI() const
 
 // @f4 0x141cbbcc0
 namespace f4m_141cbbcc0 {
-struct Self141cbbcc0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
+class BSWindModifier
+{
+public:
+    virtual ~BSWindModifier();
+    float QStrength();
+
+    char pad08[0x28];
+    float fStrength;   // 0x30
 };
 
-// src: reasoned - float accessor at offset 0x30
-float FUN_141cbbcc0(Self141cbbcc0* self)
+// src: PC_PDB_2019 0x141cbbcc0
+float BSWindModifier::QStrength()
 {
-    return self->value;
+    return fStrength;
 }
 }   // namespace f4m_141cbbcc0
 
 // @f4 0x141cbbcd0
 namespace f4m_141cbbcd0 {
-struct Self141cbbcd0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
+class BSWindModifier
+{
+public:
+    virtual ~BSWindModifier();
+    void SetStrength(float afStrength);
+
+    char pad08[0x28];
+    float fStrength;   // 0x30
 };
 
-// src: reasoned - float accessor at offset 0x30
-void FUN_141cbbcd0(Self141cbbcd0* self, float value)
+// src: PC_PDB_2019 0x141cbbcd0
+void BSWindModifier::SetStrength(float afStrength)
 {
-    self->value = value;
+    fStrength = afStrength;
 }
 }   // namespace f4m_141cbbcd0
 

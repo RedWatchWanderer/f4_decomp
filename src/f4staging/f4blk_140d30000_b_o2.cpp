@@ -114,8 +114,14 @@ extern "C" void FUN_140d3b6f0()
 
 // @f4 0x140d3b790
 namespace f4m_140d3b790 {
-// Does nothing (an empty override or callback).
-void FUN_140d3b790()
+class Main
+{
+public:
+    static void OnGameSettingsLoaded();
+};
+
+// src: PC_PDB_2019 0x140d3b790
+void Main::OnGameSettingsLoaded()
 {
 }
 }   // namespace f4m_140d3b790

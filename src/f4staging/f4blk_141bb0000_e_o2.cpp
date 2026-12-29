@@ -901,11 +901,20 @@ void FUN_141bbe9b0(Object* apArg1)
 
 // @f4 0x141bbe9c0
 namespace f4m_141bbe9c0 {
-extern void* DAT_145c0a220;
+class ITextureDB;
 
-void* FUN_141bbe9c0()
+extern ITextureDB* DAT_145c0a220;   // ITextureDB::pHandler
+
+class ITextureDB
 {
-    return DAT_145c0a220;
+public:
+    static ITextureDB& QInstance();
+};
+
+// src: PC_PDB_2019 0x141bbe9c0
+ITextureDB& ITextureDB::QInstance()
+{
+    return *DAT_145c0a220;
 }
 }   // namespace f4m_141bbe9c0
 

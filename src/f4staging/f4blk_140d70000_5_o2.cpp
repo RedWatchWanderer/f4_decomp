@@ -385,12 +385,23 @@ char* FUN_140d75410(char* arg0)
 
 // @f4 0x140d75460
 namespace f4m_140d75460 {
-struct Obj {
-    char m_pad_0x0[0x2f8];
-    void* m_value;
+class BGSLocation;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void ForceEditorLocation(BGSLocation* apLocation);   // slot 79 in the game
+
+    char pad08[0x2f0];
+    BGSLocation* pEditorLocation;   // 0x2F8
 };
 
-void FUN_140d75460(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140d75460
+void Actor::ForceEditorLocation(BGSLocation* apLocation)
+{
+    pEditorLocation = apLocation;
+}
 }   // namespace f4m_140d75460
 
 // @f4 0x140d75470

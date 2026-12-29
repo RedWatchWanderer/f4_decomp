@@ -1620,10 +1620,29 @@ bool AvmButton::DetachChild(DisplayObjectBase* child)
 
 // @f4 0x14208fb10
 namespace f4m_14208fb10 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14208fb10()
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmDisplayObj
+{
+public:
+    virtual ~AvmDisplayObj();
+    virtual bool DetachChild(Scaleform::GFx::DisplayObjectBase*);   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x14208fb10
+bool AvmDisplayObj::DetachChild(Scaleform::GFx::DisplayObjectBase*)
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_14208fb10
 
@@ -1778,8 +1797,21 @@ void InteractiveObject::FUN_14208fe90()
 
 // @f4 0x14208feb0
 namespace f4m_14208feb0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14208feb0() {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class CheckResult
+{
+public:
+    void DoNotCheck() const;
+};
+
+// src: PC_PDB_2019 0x14208feb0
+void CheckResult::DoNotCheck() const
+{
+}
+}
+}
 }
 }   // namespace f4m_14208feb0
 

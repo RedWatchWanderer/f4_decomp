@@ -78,21 +78,36 @@ void FUN_1425540c0(void* self)
 
 // @f4 0x1425540e0
 namespace f4m_1425540e0 {
-class MovementMessage;
+class BSPathingNumericIDVisitor;
 
-// src: RTTI (slot 5 of MovementMessage's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_1425540e0(MovementMessage* object)
+class MovementMessage
+{
+public:
+    virtual ~MovementMessage();
+    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1425540e0
+void MovementMessage::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
 }   // namespace f4m_1425540e0
 
 // @f4 0x1425540f0
 namespace f4m_1425540f0 {
-class MovementMessage;
+struct IPathFollowerAction;
 
-int FUN_1425540f0(const MovementMessage*)
+class MovementMessage
 {
-    return 0;
+public:
+    virtual ~MovementMessage();
+    virtual IPathFollowerAction* GetPathFollowerActionInterface();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1425540f0
+IPathFollowerAction* MovementMessage::GetPathFollowerActionInterface()
+{
+    return NULL;
 }
 }   // namespace f4m_1425540f0
 
@@ -176,10 +191,17 @@ void FUN_142554170(MovementMessagePathEvent* object, Receiver_142554170* receive
 
 // @f4 0x142554190
 namespace f4m_142554190 {
-class MovementMessageNewPath;
+class BSPathingNumericIDVisitor;
 
-// src: RTTI (slot 5 of MovementMessageNewPath's vtable, shared with 5 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142554190(MovementMessageNewPath* object)
+class MovementMessagePathEvent
+{
+public:
+    virtual ~MovementMessagePathEvent();
+    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142554190
+void MovementMessagePathEvent::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
 }   // namespace f4m_142554190

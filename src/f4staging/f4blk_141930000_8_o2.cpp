@@ -752,7 +752,18 @@ void hkDataWorld::findObjectsByExactClass(const char* className, hkArray<hkDataO
 
 // @f4 0x1419387a0
 namespace f4m_1419387a0 {
-void FUN_1419387a0()
+class hkDataClass;
+class hkDataObject;
+
+class hkDataWorld
+{
+public:
+    virtual ~hkDataWorld();
+    virtual void castObject(hkDataObject& obj, const hkDataClass& objClass);   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x1419387a0
+void hkDataWorld::castObject(hkDataObject& obj, const hkDataClass& objClass)
 {
 }
 }   // namespace f4m_1419387a0

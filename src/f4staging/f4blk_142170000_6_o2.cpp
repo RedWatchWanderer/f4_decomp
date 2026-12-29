@@ -417,9 +417,26 @@ void FUN_142176400(XMLList *self, void *first, void *second)
 
 // @f4 0x142176890
 namespace f4m_142176890 {
-void FUN_142176890(void*, unsigned* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class XML
 {
-    *result = 1;
+public:
+    void AS3length(long& result);
+};
+
+// src: PC_PDB_2019 0x142176890
+void XML::AS3length(long& result)
+{
+    result = 1;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142176890
 

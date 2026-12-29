@@ -8,25 +8,39 @@
 
 // @f4 0x141d87260
 namespace f4m_141d87260 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141d83830();
+class NiObject;
 
-void FUN_141d87260(void)
+class bhkPhysicsSystem
 {
-    FUN_141d83830();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_bhkPhysicsSystem {
+// src: PC_PDB_2019 0x141d87260
+NiObject* Create()
+{
+    return bhkPhysicsSystem::CreateObject();
+}
 }
 }   // namespace f4m_141d87260
 
 // @f4 0x141d87270
 namespace f4m_141d87270 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141d85020();
+class NiObject;
 
-void FUN_141d87270(void)
+class bhkRagdollSystem
 {
-    FUN_141d85020();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_bhkRagdollSystem {
+// src: PC_PDB_2019 0x141d87270
+NiObject* Create()
+{
+    return bhkRagdollSystem::CreateObject();
+}
 }
 }   // namespace f4m_141d87270
 

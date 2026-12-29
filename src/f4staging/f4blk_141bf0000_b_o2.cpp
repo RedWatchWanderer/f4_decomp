@@ -176,30 +176,41 @@ void FUN_141bfbcb0(__int64 a0)
 
 // @f4 0x141bfbf10
 namespace f4m_141bfbf10 {
-struct Object_141bfbf10
+class NiIntersector
 {
-    uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
+public:
+    enum IntersectionType : int;
+
+    virtual ~NiIntersector();
+    NiIntersector::IntersectionType GetIntersectionType() const;
+
+    char pad08[0x14];
+    NiIntersector::IntersectionType m_eIntersectionType;   // 0x1C
 };
 
-// Returns the 32-bit field at offset 0x1C.
-uint32_t FUN_141bfbf10(const Object_141bfbf10* object)
+// src: PC_PDB_2019 0x141bfbf10
+NiIntersector::IntersectionType NiIntersector::GetIntersectionType() const
 {
-    return object->value;
+    return m_eIntersectionType;
 }
 }   // namespace f4m_141bfbf10
 
 // @f4 0x141bfbf20
 namespace f4m_141bfbf20 {
-struct Self141bfbf20 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
+class NiIntersector
+{
+public:
+    virtual ~NiIntersector();
+    float GetContactTime() const;
+
+    char pad08[0x18];
+    float m_fContactTime;   // 0x20
 };
 
-// src: reasoned - float accessor at offset 0x20
-float FUN_141bfbf20(Self141bfbf20* self)
+// src: PC_PDB_2019 0x141bfbf20
+float NiIntersector::GetContactTime() const
 {
-    return self->value;
+    return m_fContactTime;
 }
 }   // namespace f4m_141bfbf20
 

@@ -1089,10 +1089,17 @@ float FUN_1409c3d20(Holder* self)
 
 // @f4 0x1409c3db0
 namespace f4m_1409c3db0 {
-extern float DAT_142c49180;  // a float setting or constant
+extern float DAT_142c49180;   // 2.0f
 
-// src: reasoned name (one instance of a value getter). Returns the float.
-float FUN_1409c3db0()
+class MovementParametersFixed
+{
+public:
+    virtual ~MovementParametersFixed();
+    virtual float GetAcceleration() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1409c3db0
+float MovementParametersFixed::GetAcceleration() const
 {
     return DAT_142c49180;
 }
@@ -1100,10 +1107,17 @@ float FUN_1409c3db0()
 
 // @f4 0x1409c3dc0
 namespace f4m_1409c3dc0 {
-extern float DAT_142c49180;  // a float setting or constant
+extern float DAT_142c49180;   // 2.0f
 
-// src: reasoned name (one instance of a value getter). Returns the float.
-float FUN_1409c3dc0()
+class MovementParametersFixed
+{
+public:
+    virtual ~MovementParametersFixed();
+    virtual float GetDeceleration() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1409c3dc0
+float MovementParametersFixed::GetDeceleration() const
 {
     return DAT_142c49180;
 }

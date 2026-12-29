@@ -6,20 +6,36 @@
 
 // @f4 0x141b0e1e0
 namespace f4m_141b0e1e0 {
-// src: reasoned layout: a handler at +0x438
-struct Owner_141b0e1e0 {
-    char unk000[0x438];
-    void* handler;  // 438
+class IMemoryTracker;
+
+namespace CompactingStore {
+class BatchDeallocateOperation;
+class Store;
+}
+
+class MemoryManager
+{
+public:
+    void BeginBatchDeallocateCompactable(CompactingStore::BatchDeallocateOperation& arBatch);
+
+    char pad00[0x438];
+    CompactingStore::Store* pCompactingStore;   // 0x438
 };
 
-void FUN_141b17730(void* handler, void* a, void* b, void* value);
-
-// src: reasoned; FUN_141b17730 on the handler (two null arguments, then the value) when there is one. Name unknown.
-void FUN_141b0e1e0(const Owner_141b0e1e0* owner, void* value)
+namespace CompactingStore {
+class Store
 {
-    void* handler = owner->handler;
+public:
+    void BeginBatchDeallocate(IMemoryTracker* apTrack, bool abTrack, BatchDeallocateOperation& arBatch);
+};
+}
+
+// src: PC_PDB_2019 0x141b0e1e0
+void MemoryManager::BeginBatchDeallocateCompactable(CompactingStore::BatchDeallocateOperation& arBatch)
+{
+    CompactingStore::Store* handler = pCompactingStore;
     if (handler) {
-        FUN_141b17730(handler, 0, 0, value);
+        handler->BeginBatchDeallocate(NULL, false, arBatch);
     }
 }
 }   // namespace f4m_141b0e1e0
@@ -67,12 +83,22 @@ void* MemoryManager::AllocateCompactablePinned(unsigned __int64 auiSize, unsigne
 
 // @f4 0x141b0e2f0
 namespace f4m_141b0e2f0 {
-struct Obj {
-    char m_pad_0x0[0x440];
-    void* m_value;
+class IMemoryHeap;
+
+class MemoryManager
+{
+public:
+    void SetExternalHavokAllocator(IMemoryHeap* apAllocator);
+
+    char pad00[0x440];
+    IMemoryHeap* pExternalHavokAllocator;   // 0x440
 };
 
-void FUN_141b0e2f0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141b0e2f0
+void MemoryManager::SetExternalHavokAllocator(IMemoryHeap* apAllocator)
+{
+    pExternalHavokAllocator = apAllocator;
+}
 }   // namespace f4m_141b0e2f0
 
 // @f4 0x141b0e300
@@ -104,12 +130,22 @@ void FUN_141b0e300(const Owner_141b0e300* owner, void** result)
 
 // @f4 0x141b0e330
 namespace f4m_141b0e330 {
-struct Obj {
-    char m_pad_0x0[0x440];
-    void* m_value;
+class IMemoryHeap;
+
+class MemoryManager
+{
+public:
+    IMemoryHeap* QExternalHavokAllocator() const;
+
+    char pad00[0x440];
+    IMemoryHeap* pExternalHavokAllocator;   // 0x440
 };
 
-void* FUN_141b0e330(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141b0e330
+IMemoryHeap* MemoryManager::QExternalHavokAllocator() const
+{
+    return pExternalHavokAllocator;
+}
 }   // namespace f4m_141b0e330
 
 // @f4 0x141b0e340
@@ -164,40 +200,68 @@ void HeapWrapper::FUN_141b0e360(bool a_flag)
 
 // @f4 0x141b0e3d0
 namespace f4m_141b0e3d0 {
-void FUN_141b17760(void* session);
-void FUN_141b17a50(void* session);
+namespace CompactingStore {
+class Store;
+}
 
-struct Owner_141b0e3d0 {
-    char unk000[0x438];
-    void* session;  // 438
+class MemoryManager
+{
+public:
+    void CompactCompactingStore();
+
+    char pad00[0x438];
+    CompactingStore::Store* pCompactingStore;   // 0x438
 };
 
-// src: reasoned; FUN_141b17760 then FUN_141b17a50 on the session when there is one. Name unknown.
-void FUN_141b0e3d0(const Owner_141b0e3d0* owner)
+namespace CompactingStore {
+class Store
 {
-    if (owner->session) {
-        FUN_141b17760(owner->session);
-        FUN_141b17a50(owner->session);
+public:
+    void FlushBatchDeallocates();
+    void RequestFullCompact();
+};
+}
+
+// src: PC_PDB_2019 0x141b0e3d0
+void MemoryManager::CompactCompactingStore()
+{
+    if (pCompactingStore) {
+        pCompactingStore->FlushBatchDeallocates();
+        pCompactingStore->RequestFullCompact();
     }
 }
 }   // namespace f4m_141b0e3d0
 
 // @f4 0x141b0e410
 namespace f4m_141b0e410 {
-void FUN_141b17760(void* session);
-void FUN_141b17b70(void* session);
+namespace CompactingStore {
+class Store;
+}
 
-struct Owner_141b0e410 {
-    char unk000[0x438];
-    void* session;  // 438
+class MemoryManager
+{
+public:
+    void StepCompactingStoreMerge();
+
+    char pad00[0x438];
+    CompactingStore::Store* pCompactingStore;   // 0x438
 };
 
-// src: reasoned; FUN_141b17760 then FUN_141b17b70 on the session when there is one. Name unknown.
-void FUN_141b0e410(const Owner_141b0e410* owner)
+namespace CompactingStore {
+class Store
 {
-    if (owner->session) {
-        FUN_141b17760(owner->session);
-        FUN_141b17b70(owner->session);
+public:
+    void FlushBatchDeallocates();
+    void RequestStepMerge();
+};
+}
+
+// src: PC_PDB_2019 0x141b0e410
+void MemoryManager::StepCompactingStoreMerge()
+{
+    if (pCompactingStore) {
+        pCompactingStore->FlushBatchDeallocates();
+        pCompactingStore->RequestStepMerge();
     }
 }
 }   // namespace f4m_141b0e410
@@ -351,20 +415,36 @@ uint8_t FUN_141b0e610(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4
 
 // @f4 0x141b0e660
 namespace f4m_141b0e660 {
-void FUN_141b17d30(void* session, void* value, bool flag);
+struct HeapStats;
 
-struct Owner_141b0e660 {
-    char unk000[0x438];
-    void* session;  // 438
+namespace CompactingStore {
+class Store;
+}
+
+class MemoryManager
+{
+public:
+    bool GetCompactingStoreHeapStats(bool abFullBlockInfo, HeapStats* apStats) const;
+
+    char pad00[0x438];
+    CompactingStore::Store* pCompactingStore;   // 0x438
 };
 
-// src: reasoned; FUN_141b17d30 on the session with the value and flag; true when there is a session. Name unknown.
-bool FUN_141b0e660(const Owner_141b0e660* owner, bool flag, void* value)
+namespace CompactingStore {
+class Store
 {
-    void* session = owner->session;
-    bool ok = session != 0;
+public:
+    void GetHeapStats(HeapStats* apStats, bool abFullBlockInfo);
+};
+}
+
+// src: PC_PDB_2019 0x141b0e660
+bool MemoryManager::GetCompactingStoreHeapStats(bool abFullBlockInfo, HeapStats* apStats) const
+{
+    CompactingStore::Store* session = pCompactingStore;
+    bool ok = session != NULL;
     if (ok) {
-        FUN_141b17d30(session, value, flag);
+        session->GetHeapStats(apStats, abFullBlockInfo);
     }
     return ok;
 }
@@ -422,12 +502,16 @@ bool IsValidIndex(Holder* self, uint32_t index)
 
 // @f4 0x141b0e7a0
 namespace f4m_141b0e7a0 {
-extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
-
-// src: reasoned; clears the 0x1fc-byte block and returns false. Name unknown.
-bool FUN_141b0e7a0(void* unused0, void* unused1, void* block)
+class MemoryManager
 {
-    memset(block, 0, 0x1fc);
+public:
+    bool GetPoolContextInfo(unsigned int auiPoolIndex, unsigned int* apInfoDest) const;
+};
+
+// src: PC_PDB_2019 0x141b0e7a0
+bool MemoryManager::GetPoolContextInfo(unsigned int auiPoolIndex, unsigned int* apInfoDest) const
+{
+    memset(apInfoDest, 0, 0x1fc);
     return false;
 }
 }   // namespace f4m_141b0e7a0
@@ -514,13 +598,31 @@ size_t MemoryManager::Size(const void* apPtr) const
 
 // @f4 0x141b0e8e0
 namespace f4m_141b0e8e0 {
-// Stub that always reports zero.
-int FUN_141b0e8e0() { return 0; }
+class IMemoryManagerFile;
+
+class MemoryManager
+{
+public:
+    int OutputDebugInfo(IMemoryManagerFile* apFile, bool abOutputWalk);
+};
+
+// src: PC_PDB_2019 0x141b0e8e0
+int MemoryManager::OutputDebugInfo(IMemoryManagerFile* apFile, bool abOutputWalk)
+{
+    return 0;
+}
 }   // namespace f4m_141b0e8e0
 
 // @f4 0x141b0e8f0
 namespace f4m_141b0e8f0 {
-int FUN_141b0e8f0()
+class MemoryManager
+{
+public:
+    unsigned int GetMemoryInThreadStacks();
+};
+
+// src: PC_PDB_2019 0x141b0e8f0
+unsigned int MemoryManager::GetMemoryInThreadStacks()
 {
     return 0;
 }

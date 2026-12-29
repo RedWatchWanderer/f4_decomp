@@ -8,23 +8,35 @@
 
 // @f4 0x141faa030
 namespace f4m_141faa030 {
-void FUN_141fa9fa0(void*, void*, int);
-
-void FUN_141faa030(void* apArg1, void* apArg2)
+class hkaQuantizedAnimationBuilder
 {
-    FUN_141fa9fa0(apArg1, apArg2, 2);
+public:
+    void appendData(const void* data, int size);
+    void appendData(const unsigned short& value);
+};
+
+// src: PC_PDB_2019 0x141faa030
+void hkaQuantizedAnimationBuilder::appendData(const unsigned short& value)
+{
+    appendData(&value, 2);
 }
 }   // namespace f4m_141faa030
 
 // @f4 0x141faa050
 namespace f4m_141faa050 {
-void FUN_141fa9f10(void*, int);
-void FUN_141fa9fa0(void*, void*, int);
-
-void FUN_141faa050(void* apArg1, void* apArg2)
+class hkaQuantizedAnimationBuilder
 {
-    FUN_141fa9f10(apArg1, 4);
-    FUN_141fa9fa0(apArg1, apArg2, 4);
+public:
+    void align(int size);
+    void appendData(const void* data, int size);
+    void appendData(const unsigned int& val);
+};
+
+// src: PC_PDB_2019 0x141faa050
+void hkaQuantizedAnimationBuilder::appendData(const unsigned int& val)
+{
+    align(4);
+    appendData(&val, 4);
 }
 }   // namespace f4m_141faa050
 

@@ -14,7 +14,14 @@ uint64_t FUN_14188d020(uint32_t count)
 
 // @f4 0x14188d040
 namespace f4m_14188d040 {
-int FUN_14188d040()
+class hkbGeneratorOutputUtils
+{
+public:
+    static int getSizeOfPartitionInfoBuffer();
+};
+
+// src: PC_PDB_2019 0x14188d040
+int hkbGeneratorOutputUtils::getSizeOfPartitionInfoBuffer()
 {
     return 0x30;
 }

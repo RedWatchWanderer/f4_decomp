@@ -732,16 +732,20 @@ void* FUN_1402aca30(Obj* self) { return self->m_type == 5 ? self->m_value : 0; }
 
 // @f4 0x1402aca40
 namespace f4m_1402aca40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
+class BGSBaseAlias
+{
+public:
+    virtual ~BGSBaseAlias();
+    unsigned int QFillType() const;
+
+    char pad08[0x18];
+    unsigned short eFillType;   // 0x20
 };
 
-unsigned int FUN_1402aca40(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1402aca40
+unsigned int BGSBaseAlias::QFillType() const
+{
+    return eFillType;
 }
 }   // namespace f4m_1402aca40
 

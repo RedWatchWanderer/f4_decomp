@@ -695,8 +695,15 @@ void TESProduceForm::FUN_140161fb0()
 
 // @f4 0x140161fd0
 namespace f4m_140161fd0 {
-// Does nothing (an empty override or callback).
-void FUN_140161fd0()
+class TESProduceForm
+{
+public:
+    virtual ~TESProduceForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140161fd0
+void TESProduceForm::ClearDataComponent()
 {
 }
 }   // namespace f4m_140161fd0

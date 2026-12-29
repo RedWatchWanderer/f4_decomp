@@ -350,20 +350,35 @@ hkMemorySnapshot::hkMemorySnapshot(const hkMemorySnapshot& rhs)
 
 // @f4 0x141a7c7c0
 namespace f4m_141a7c7c0 {
-struct Object;
+class hkMemoryAllocator;
 
-struct Object
+class hkStackTracer
 {
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    void* m50; // +0x50
+public:
+    class CallTree
+    {
+    public:
+        char pad00[0x10];
+        hkMemoryAllocator* m_allocator;   // 0x10
+    };
+
 };
 
-
-void FUN_141a7c7c0(Object* apArg1, void* apArg2)
+class hkMemorySnapshot
 {
-    apArg1->m0 = apArg2;
-    apArg1->m50 = apArg2;
+public:
+    void setAllocator(hkMemoryAllocator* a);
+
+    hkMemoryAllocator* m_mem;   // 0x0
+    char pad08[0x38];
+    hkStackTracer::CallTree m_callTree;   // 0x40
+};
+
+// src: PC_PDB_2019 0x141a7c7c0
+void hkMemorySnapshot::setAllocator(hkMemoryAllocator* a)
+{
+    m_mem = a;
+    m_callTree.m_allocator = a;
 }
 }   // namespace f4m_141a7c7c0
 

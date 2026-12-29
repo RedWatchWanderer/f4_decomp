@@ -455,10 +455,33 @@ void TouchEvent::isRelatedObjectInaccessibleGet(bool& result)
 
 // @f4 0x142227f10
 namespace f4m_142227f10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_142227f10()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class TouchEvent
 {
+public:
+    void isRelatedObjectInaccessibleSet(const Scaleform::GFx::AS3::Value& result, bool value);
+};
+
+// src: PC_PDB_2019 0x142227f10
+void TouchEvent::isRelatedObjectInaccessibleSet(const Scaleform::GFx::AS3::Value& result, bool value)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142227f10
 

@@ -684,15 +684,49 @@ void FUN_1421fb900() {
 
 // @f4 0x1421fb910
 namespace f4m_1421fb910 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421fb910() {
+namespace Scaleform {
+class StatBag;
+}
+
+namespace Scaleform {
+namespace GFx {
+class ResourceReport
+{
+public:
+    virtual ~ResourceReport();
+    virtual void GetStats(Scaleform::StatBag* pbag, bool reset);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1421fb910
+void ResourceReport::GetStats(Scaleform::StatBag* pbag, bool reset)
+{
+}
+}
 }
 }   // namespace f4m_1421fb910
 
 // @f4 0x1421fb920
 namespace f4m_1421fb920 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421fb920() {
+namespace Scaleform {
+namespace Render {
+struct StrokeStyleType;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class ConstShapeNoStyles
+{
+public:
+    virtual ~ConstShapeNoStyles();
+    virtual void GetStrokeStyle(unsigned int idx, Scaleform::Render::StrokeStyleType* p) const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1421fb920
+void ConstShapeNoStyles::GetStrokeStyle(unsigned int idx, Scaleform::Render::StrokeStyleType* p) const
+{
+}
+}
 }
 }   // namespace f4m_1421fb920
 
@@ -853,18 +887,29 @@ float FUN_1421fb9a0(Outer_1421fb9a0* outer)
 
 // @f4 0x1421fb9d0
 namespace f4m_1421fb9d0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class MovieDataDef
 {
-    uint8_t pad0[0x1e8];
-    int m1e8; // +0x1e8
+public:
+    class LoadTaskData
+    {
+    public:
+        virtual ~LoadTaskData();
+        bool HasInitActions() const;
+
+        char pad08[0x1e0];
+        int InitActionsCnt;   // 0x1E8
+    };
+
 };
 
-
-bool FUN_1421fb9d0(Object* apArg1)
+// src: PC_PDB_2019 0x1421fb9d0
+bool MovieDataDef::LoadTaskData::HasInitActions() const
 {
-    return (apArg1->m1e8 > 0);
+    return (InitActionsCnt > 0);
+}
+}
 }
 }   // namespace f4m_1421fb9d0
 
@@ -934,8 +979,19 @@ void FUN_1421fb9f0(Object* apArg1)
 
 // @f4 0x1421fba00
 namespace f4m_1421fba00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421fba00() {
+namespace Scaleform {
+namespace GFx {
+class ButtonDef
+{
+public:
+    void InitEmptyButtonDef();
+};
+
+// src: PC_PDB_2019 0x1421fba00
+void ButtonDef::InitEmptyButtonDef()
+{
+}
+}
 }
 }   // namespace f4m_1421fba00
 

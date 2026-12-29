@@ -1208,82 +1208,93 @@ float FUN_140d1cf80(const void* self)
 
 // @f4 0x140d1cf90
 namespace f4m_140d1cf90 {
-// Returns the float at offset 0x50 of the object, its twenty-first float slot.
-float FUN_140d1cf90(float* fields)
+class BGSImpactData
 {
-    return fields[20];
+public:
+    struct IMPACT_DATA_DATA
+    {
+        float fEffectDuration;   // 0x0
+    };
+
+    virtual ~BGSImpactData();
+    float GetEffectDuration() const;
+
+    char pad08[0x48];
+    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
+};
+
+// src: PC_PDB_2019 0x140d1cf90
+float BGSImpactData::GetEffectDuration() const
+{
+    return Data.fEffectDuration;
 }
 }   // namespace f4m_140d1cf90
 
 // @f4 0x140d1cfa0
 namespace f4m_140d1cfa0 {
-struct UnknownRecord
+class BGSImpactData
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
+public:
+    enum ORIENTATION : int;
+    struct IMPACT_DATA_DATA
+    {
+        char pad00[0x4];
+        BGSImpactData::ORIENTATION eOrient;   // 0x4
+    };
+
+    virtual ~BGSImpactData();
+    BGSImpactData::ORIENTATION GetImpactOrientation() const;
+
+    char pad08[0x48];
+    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
 };
-int FUN_140d1cfa0(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x140d1cfa0
+BGSImpactData::ORIENTATION BGSImpactData::GetImpactOrientation() const
 {
-    return record->unk54;
+    return Data.eOrient;
 }
 }   // namespace f4m_140d1cfa0
 
 // @f4 0x140d1cfb0
 namespace f4m_140d1cfb0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+class BGSSoundDescriptorForm;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    BGSSoundDescriptorForm* GetSound1() const;
+
+    char pad08[0x70];
+    BGSSoundDescriptorForm* pSound1;   // 0x78
 };
 
-void* FUN_140d1cfb0(UnkObject* self) {
-    return self->unk78;
+// src: PC_PDB_2019 0x140d1cfb0
+BGSSoundDescriptorForm* BGSImpactData::GetSound1() const
+{
+    return pSound1;
 }
 }   // namespace f4m_140d1cfb0
 
 // @f4 0x140d1cfc0
 namespace f4m_140d1cfc0 {
-struct Object {
-    uint8_t pad0[0x80];
-    void* field;
+class BGSSoundDescriptorForm;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    BGSSoundDescriptorForm* GetSound2() const;
+
+    char pad08[0x78];
+    BGSSoundDescriptorForm* pSound2;   // 0x80
 };
 
-void* FUN_140d1cfc0(Object* obj)
+// src: PC_PDB_2019 0x140d1cfc0
+BGSSoundDescriptorForm* BGSImpactData::GetSound2() const
 {
-    return obj->field;
+    return pSound2;
 }
 }   // namespace f4m_140d1cfc0
 

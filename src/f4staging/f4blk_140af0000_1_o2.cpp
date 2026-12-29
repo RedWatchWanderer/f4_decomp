@@ -268,10 +268,12 @@ unsigned int GetDamageTypePosition(const BGSDamageType* damageType) {
 
 // @f4 0x140af1660
 namespace f4m_140af1660 {
-// Returns the fixed value 0x6; what the value means is not known yet.
-int FUN_140af1660()
+namespace InventoryUserUIUtils {
+// src: PC_PDB_2019 0x140af1660
+unsigned int GetNumDamagePositions()
 {
     return 0x6;
+}
 }
 }   // namespace f4m_140af1660
 

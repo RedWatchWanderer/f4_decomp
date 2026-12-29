@@ -633,50 +633,76 @@ void Object_14244f8f0::FUN_14244f8f0(List_14244f8f0* list)
 
 // @f4 0x14244f940
 namespace f4m_14244f940 {
-struct Node {
-    Node* unknown000;
-    uint64_t unknown008;
-    uint16_t unknown010;
-};
-
-struct Container {
-    Node* unknown000;
-    Node* unknown008;
-    uint32_t unknown010;
-};
-
-struct Result {
-    uint8_t unknown000[0x10];
-    uint32_t unknown010;
-};
-
-void FUN_14244f940(Result* out, Container* source, Node* dest, Node* value)
+namespace Scaleform {
+namespace Render {
+class BundleEntry
 {
-    dest->unknown000 = source->unknown000;
-    dest->unknown008 = 0;
-    dest->unknown010 = 0;
-    source->unknown008->unknown000 = value;
-    value->unknown008 = 0;
-    value->unknown010 = 0;
-    uint32_t count = source->unknown010;
+public:
+    BundleEntry* pNextPattern;   // 0x0
+    BundleEntry* pChain;   // 0x8
+    unsigned short ChainHeight;   // 0x10
+};
+
+class BundleEntryRange
+{
+public:
+    BundleEntry* pFirst;   // 0x0
+    BundleEntry* pLast;   // 0x8
+    unsigned long Length;   // 0x10
+};
+
+class CacheEffect
+{
+public:
+    virtual ~CacheEffect();
+protected:
+    void ChainNextDefault(BundleEntryRange* chain, BundleEntry& StartEntry, BundleEntry& EndEntry);
+
+public:
+    char pad08[0x8];
+    unsigned long Length;   // 0x10
+};
+
+// src: PC_PDB_2019 0x14244f940
+void CacheEffect::ChainNextDefault(BundleEntryRange* chain, BundleEntry& StartEntry, BundleEntry& EndEntry)
+{
+    StartEntry.pNextPattern = chain->pFirst;
+    StartEntry.pChain = NULL;
+    StartEntry.ChainHeight = 0;
+    chain->pLast->pNextPattern = &EndEntry;
+    EndEntry.pChain = NULL;
+    EndEntry.ChainHeight = 0;
+    uint32_t count = chain->Length;
     count &= 0x7FFFFFFFu;
     count += 2;
-    out->unknown010 = count;
-    source->unknown000 = dest;
-    source->unknown008 = value;
-    source->unknown010 = count;
+    Length = count;
+    chain->pFirst = &StartEntry;
+    chain->pLast = &EndEntry;
+    chain->Length = count;
+}
+}
 }
 }   // namespace f4m_14244f940
 
 // @f4 0x14244f980
 namespace f4m_14244f980 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+namespace Scaleform {
+namespace Render {
+class SortKey
+{
+public:
+    void* GetData() const;
+
+    char pad00[0x8];
+    void* Data;   // 0x8
 };
 
-void* FUN_14244f980(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x14244f980
+void* SortKey::GetData() const
+{
+    return Data;
+}
+}
 }
 }   // namespace f4m_14244f980
 
@@ -951,182 +977,325 @@ void FUN_14244fa80(FUN_14244fa40_Param* a1, FUN_14244fa40_Out* a2) {
 
 // @f4 0x14244faa0
 namespace f4m_14244faa0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode;
+
+class BundleEntry
+{
+public:
+    char pad00[0x38];
+    TreeCacheNode* pSourceNode;   // 0x38
 };
 
-void* FUN_14244faa0(UnkObject* self) {
-    return self->unk50;
+class BlendModeEffect
+{
+public:
+    virtual ~BlendModeEffect();
+    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
+
+    char pad08[0x10];
+    BundleEntry StartEntry;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14244faa0
+TreeCacheNode* BlendModeEffect::GetSourceNode() const
+{
+    return StartEntry.pSourceNode;
+}
+}
 }
 }   // namespace f4m_14244faa0
 
 // @f4 0x14244fab0
 namespace f4m_14244fab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode;
+
+class BundleEntry
+{
+public:
+    char pad00[0x38];
+    TreeCacheNode* pSourceNode;   // 0x38
 };
 
-void* FUN_14244fab0(UnkObject* self) {
-    return self->unk58;
+class FilterEffect
+{
+public:
+    virtual ~FilterEffect();
+    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
+
+    char pad08[0x18];
+    BundleEntry StartEntry;   // 0x20
+};
+
+// src: PC_PDB_2019 0x14244fab0
+TreeCacheNode* FilterEffect::GetSourceNode() const
+{
+    return StartEntry.pSourceNode;
+}
+}
 }
 }   // namespace f4m_14244fab0
 
 // @f4 0x14244fac0
 namespace f4m_14244fac0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode;
+
+class BundleEntry
+{
+public:
+    char pad00[0x38];
+    TreeCacheNode* pSourceNode;   // 0x38
 };
 
-void* FUN_14244fac0(UnkObject* self) {
-    return self->unk50;
+class MaskEffect
+{
+public:
+    virtual ~MaskEffect();
+    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
+
+    char pad08[0x10];
+    BundleEntry StartEntry;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14244fac0
+TreeCacheNode* MaskEffect::GetSourceNode() const
+{
+    return StartEntry.pSourceNode;
+}
+}
 }
 }   // namespace f4m_14244fac0
 
 // @f4 0x14244fad0
 namespace f4m_14244fad0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode;
+
+class BundleEntry
+{
+public:
+    char pad00[0x38];
+    TreeCacheNode* pSourceNode;   // 0x38
 };
 
-void* FUN_14244fad0(UnkObject* self) {
-    return self->unk50;
+class ProjectionMatrix3DEffect
+{
+public:
+    virtual ~ProjectionMatrix3DEffect();
+    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
+
+    char pad08[0x10];
+    BundleEntry StartEntry;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14244fad0
+TreeCacheNode* ProjectionMatrix3DEffect::GetSourceNode() const
+{
+    return StartEntry.pSourceNode;
+}
+}
 }
 }   // namespace f4m_14244fad0
 
 // @f4 0x14244fae0
 namespace f4m_14244fae0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode;
+
+class BundleEntry
+{
+public:
+    char pad00[0x38];
+    TreeCacheNode* pSourceNode;   // 0x38
 };
 
-void* FUN_14244fae0(UnkObject* self) {
-    return self->unk50;
+class UserDataEffect
+{
+public:
+    virtual ~UserDataEffect();
+    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
+
+    char pad08[0x10];
+    BundleEntry StartEntry;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14244fae0
+TreeCacheNode* UserDataEffect::GetSourceNode() const
+{
+    return StartEntry.pSourceNode;
+}
+}
 }
 }   // namespace f4m_14244fae0
 
 // @f4 0x14244faf0
 namespace f4m_14244faf0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode;
+
+class BundleEntry
+{
+public:
+    char pad00[0x38];
+    TreeCacheNode* pSourceNode;   // 0x38
 };
 
-void* FUN_14244faf0(UnkObject* self) {
-    return self->unk50;
+class ViewMatrix3DEffect
+{
+public:
+    virtual ~ViewMatrix3DEffect();
+    virtual TreeCacheNode* GetSourceNode() const;   // slot 2 in the game
+
+    char pad08[0x10];
+    BundleEntry StartEntry;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14244faf0
+TreeCacheNode* ViewMatrix3DEffect::GetSourceNode() const
+{
+    return StartEntry.pSourceNode;
+}
+}
 }
 }   // namespace f4m_14244faf0
 
 // @f4 0x14244fb00
 namespace f4m_14244fb00 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_14244fb00()
+namespace Scaleform {
+namespace Render {
+enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
+
+class BlendModeEffect
 {
-    return 0x1;
+public:
+    virtual ~BlendModeEffect();
+    virtual StateType GetType() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14244fb00
+StateType BlendModeEffect::GetType() const
+{
+    return State_BlendMode;
+}
+}
 }
 }   // namespace f4m_14244fb00
 
 // @f4 0x14244fb10
 namespace f4m_14244fb10 {
-// Returns the fixed value 0x3; what the value means is not known yet.
-int FUN_14244fb10()
+namespace Scaleform {
+namespace Render {
+enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
+
+class FilterEffect
 {
-    return 0x3;
+public:
+    virtual ~FilterEffect();
+    virtual StateType GetType() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14244fb10
+StateType FilterEffect::GetType() const
+{
+    return State_Filter;
+}
+}
 }
 }   // namespace f4m_14244fb10
 
 // @f4 0x14244fb20
 namespace f4m_14244fb20 {
-// Returns the fixed value 0x4; what the value means is not known yet.
-int FUN_14244fb20()
+namespace Scaleform {
+namespace Render {
+enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
+
+class MaskEffect
 {
-    return 0x4;
+public:
+    virtual ~MaskEffect();
+    virtual StateType GetType() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14244fb20
+StateType MaskEffect::GetType() const
+{
+    return State_MaskNode;
+}
+}
 }
 }   // namespace f4m_14244fb20
 
 // @f4 0x14244fb30
 namespace f4m_14244fb30 {
-// Returns the fixed value 0x6; what the value means is not known yet.
-int FUN_14244fb30()
+namespace Scaleform {
+namespace Render {
+enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
+
+class ProjectionMatrix3DEffect
 {
-    return 0x6;
+public:
+    virtual ~ProjectionMatrix3DEffect();
+    virtual StateType GetType() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14244fb30
+StateType ProjectionMatrix3DEffect::GetType() const
+{
+    return State_ProjectionMatrix3D;
+}
+}
 }
 }   // namespace f4m_14244fb30
 
 // @f4 0x14244fb40
 namespace f4m_14244fb40 {
-// Returns the fixed value 0x7; what the value means is not known yet.
-int FUN_14244fb40()
+namespace Scaleform {
+namespace Render {
+enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
+
+class UserDataEffect
 {
-    return 0x7;
+public:
+    virtual ~UserDataEffect();
+    virtual StateType GetType() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14244fb40
+StateType UserDataEffect::GetType() const
+{
+    return State_UserData;
+}
+}
 }
 }   // namespace f4m_14244fb40
 
 // @f4 0x14244fb50
 namespace f4m_14244fb50 {
-// Returns the fixed value 0x5; what the value means is not known yet.
-int FUN_14244fb50()
+namespace Scaleform {
+namespace Render {
+enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
+
+class ViewMatrix3DEffect
 {
-    return 0x5;
+public:
+    virtual ~ViewMatrix3DEffect();
+    virtual StateType GetType() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14244fb50
+StateType ViewMatrix3DEffect::GetType() const
+{
+    return State_ViewMatrix3D;
+}
+}
 }
 }   // namespace f4m_14244fb50
 
@@ -1204,25 +1373,43 @@ bool Object_14244fbb0::FUN_14244fbb0() const
 
 // @f4 0x14244fbc0
 namespace f4m_14244fbc0 {
-struct Object_14244fbc0
+namespace Scaleform {
+namespace Render {
+class BundleEntry
 {
-    uint64_t value; // 0x00
+public:
+    void SetNextPattern(BundleEntry* nextPattern);
+
+    BundleEntry* pNextPattern;   // 0x0
 };
 
-// Sets the 64-bit field at offset 0x0.
-void FUN_14244fbc0(Object_14244fbc0* object, uint64_t value)
+// src: PC_PDB_2019 0x14244fbc0
+void BundleEntry::SetNextPattern(BundleEntry* nextPattern)
 {
-    object->value = value;
+    pNextPattern = nextPattern;
+}
+}
 }
 }   // namespace f4m_14244fbc0
 
 // @f4 0x14244fbd0
 namespace f4m_14244fbd0 {
-void FUN_14233fe50(void* a, void* b, uint64_t bytes);
-
-// Reasoned: FUN_14233fe50 for a count of 32-bit items.
-void FUN_14244fbd0(void* a, void* b, uint64_t count)
+namespace Scaleform {
+namespace Render {
+namespace MatrixPoolImpl {
+class HMatrix
 {
-    FUN_14233fe50(a, b, count * 4);
+public:
+    void SetUserData(const void* data, unsigned __int64 size);
+    void SetUserDataFloat(const float* data, unsigned __int64 count);
+};
+
+// src: PC_PDB_2019 0x14244fbd0
+void HMatrix::SetUserDataFloat(const float* data, unsigned __int64 count)
+{
+    SetUserData(data, count * 4);
+}
+}
+}
 }
 }   // namespace f4m_14244fbd0

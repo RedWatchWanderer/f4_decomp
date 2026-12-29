@@ -1029,12 +1029,24 @@ extern "C" void FUN_14160ce60(void* self, uint32_t index, uint32_t count)
 
 // @f4 0x14160cea0
 namespace f4m_14160cea0 {
-void FUN_1416268c0();
+template <class T>
+class BSScrapArray;
+template <class T, class U>
+struct BSTTuple;
+class BSFixedString;
 
-void FUN_14160cea0(void)
+class BShkbAnimationGraph
 {
-    FUN_1416268c0();
-    return;
+public:
+    bool Deactivate(BSScrapArray<BSTTuple<BSFixedString,BSFixedString> >* apEventQueue);
+private:
+    bool DeactivateImpl(BSScrapArray<BSTTuple<BSFixedString,BSFixedString> >* apEventQueue);
+};
+
+// src: PC_PDB_2019 0x14160cea0
+bool BShkbAnimationGraph::Deactivate(BSScrapArray<BSTTuple<BSFixedString,BSFixedString> >* apEventQueue)
+{
+    return DeactivateImpl(apEventQueue);
 }
 }   // namespace f4m_14160cea0
 

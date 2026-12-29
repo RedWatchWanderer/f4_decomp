@@ -930,10 +930,21 @@ Obj* FUN_1422ff9c0(Obj* self) { return (Obj*)((char*)self + 0xa0); }
 
 // @f4 0x1422ffa30
 namespace f4m_1422ffa30 {
-// Returns the fixed value 0x8200; what the value means is not known yet.
-int FUN_1422ffa30()
+namespace Scaleform {
+namespace GFx {
+class StaticTextDef
+{
+public:
+    virtual ~StaticTextDef();
+    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1422ffa30
+unsigned int StaticTextDef::GetResourceTypeCode() const
 {
     return 0x8200;
+}
+}
 }
 }   // namespace f4m_1422ffa30
 
@@ -1260,10 +1271,27 @@ int FUN_1422ffd50()
 
 // @f4 0x1422ffd60
 namespace f4m_1422ffd60 {
-// Returns the fixed value 0x5; what the value means is not known yet.
-int FUN_1422ffd60()
+namespace Scaleform {
+namespace GFx {
+class CharacterDef
 {
-    return 0x5;
+public:
+    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
+};
+
+class StaticTextDef
+{
+public:
+    virtual ~StaticTextDef();
+    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1422ffd60
+CharacterDef::CharacterDefType StaticTextDef::GetType() const
+{
+    return CharacterDef::StaticText;
+}
+}
 }
 }   // namespace f4m_1422ffd60
 

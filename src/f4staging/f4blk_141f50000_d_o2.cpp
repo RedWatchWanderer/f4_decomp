@@ -336,8 +336,23 @@ void* FUN_141f5d390(hkReferencedObject* self, unsigned int flags)
 
 // @f4 0x141f5d3f0
 namespace f4m_141f5d3f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f5d3f0() {
+class hkVector4f;
+
+class hkMemoryMeshTexture
+{
+public:
+    class Sampler
+    {
+    public:
+        virtual ~Sampler();
+        virtual void sample(const hkVector4f& uvIn, hkVector4f& texelOut) const;   // slot 4 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141f5d3f0
+void hkMemoryMeshTexture::Sampler::sample(const hkVector4f& uvIn, hkVector4f& texelOut) const
+{
 }
 }   // namespace f4m_141f5d3f0
 
@@ -545,32 +560,51 @@ void FUN_141f5d590(Object* apArg1)
 
 // @f4 0x141f5d5a0
 namespace f4m_141f5d5a0 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x29];
-    unsigned char m29; // +0x29
+public:
+    char m_bool;   // 0x0
 };
 
-
-bool FUN_141f5d5a0(Object* apArg1)
+class hkMemoryMeshTexture
 {
-    return (apArg1->m29 != 0);
+public:
+    virtual ~hkMemoryMeshTexture();
+    virtual bool getHasMipMaps() const;   // slot 10 in the game
+
+    char pad08[0x21];
+    hkBool m_hasMipMaps;   // 0x29
+};
+
+// src: PC_PDB_2019 0x141f5d5a0
+bool hkMemoryMeshTexture::getHasMipMaps() const
+{
+    return (m_hasMipMaps.m_bool != 0);
 }
 }   // namespace f4m_141f5d5a0
 
 // @f4 0x141f5d5b0
 namespace f4m_141f5d5b0 {
-struct Obj_141f5d5b0
+class hkBool
 {
-    char pad[41];
-    char f;
+public:
+    char m_bool;   // 0x0
 };
 
-void FUN_141f5d5b0(Obj_141f5d5b0* p, char v)
+class hkMemoryMeshTexture
 {
-    p->f = v;
+public:
+    virtual ~hkMemoryMeshTexture();
+    virtual void setHasMipMaps(bool hasMipMaps);   // slot 11 in the game
+
+    char pad08[0x21];
+    hkBool m_hasMipMaps;   // 0x29
+};
+
+// src: PC_PDB_2019 0x141f5d5b0
+void hkMemoryMeshTexture::setHasMipMaps(bool hasMipMaps)
+{
+    m_hasMipMaps.m_bool = hasMipMaps;
 }
 }   // namespace f4m_141f5d5b0
 
@@ -808,11 +842,21 @@ bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
 
 // @f4 0x141f5d770
 namespace f4m_141f5d770 {
-extern unsigned char DAT_14656da00[];
+class hkClass;
 
-void* FUN_141f5d770()
+extern const hkClass DAT_14656da00;   // hkMemoryMeshTextureClass
+
+class hkMemoryMeshTexture
 {
-    return DAT_14656da00;
+public:
+    virtual ~hkMemoryMeshTexture();
+    virtual const hkClass* getClassType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x141f5d770
+const hkClass* hkMemoryMeshTexture::getClassType() const
+{
+    return &DAT_14656da00;
 }
 }   // namespace f4m_141f5d770
 
@@ -1240,32 +1284,46 @@ void* FUN_141f5dbb0(Object* apArg1)
 
 // @f4 0x141f5dc30
 namespace f4m_141f5dc30 {
-struct Object;
-struct Object2;
-
-struct Object
+class hkMeshVertexBuffer
 {
-    uint8_t pad0[0x1ac];
-    unsigned char m1ac; // +0x1ac
-};
-
-struct Object2
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-void FUN_141f5dec0(Object*, int, int, void*);
-
-int FUN_141f5dc30(Object* apArg1, Object2* apArg2, void* apArg3)
-{
-    if (apArg1->m1ac != 0)
+public:
+    enum LockResult { RESULT_FAILURE, RESULT_SUCCESS, RESULT_IN_USE };
+    struct LockInput
     {
-        return 0;
+        int m_startVertex;   // 0x0
+        int m_numVertices;   // 0x4
+    };
+
+    struct LockedVertices;
+};
+
+class hkBool
+{
+public:
+    char m_bool;   // 0x0
+};
+
+class hkMemoryMeshVertexBuffer
+{
+public:
+    virtual ~hkMemoryMeshVertexBuffer();
+    void getLockedVertices(int startVertex, int numVertices, hkMeshVertexBuffer::LockedVertices& lockedVerticesOut);
+    virtual hkMeshVertexBuffer::LockResult lock(const hkMeshVertexBuffer::LockInput& input, hkMeshVertexBuffer::LockedVertices& lockedVerticesOut);   // slot 8 in the game
+
+    char pad08[0x1a4];
+    hkBool m_locked;   // 0x1AC
+};
+
+// src: PC_PDB_2019 0x141f5dc30
+hkMeshVertexBuffer::LockResult hkMemoryMeshVertexBuffer::lock(const hkMeshVertexBuffer::LockInput& input, hkMeshVertexBuffer::LockedVertices& lockedVerticesOut)
+{
+    if (m_locked.m_bool != 0)
+    {
+        return hkMeshVertexBuffer::RESULT_FAILURE;
     }
-    FUN_141f5dec0(apArg1, apArg2->m0, apArg2->m4, apArg3);
-    apArg1->m1ac = 1;
-    return 1;
+    getLockedVertices(input.m_startVertex, input.m_numVertices, lockedVerticesOut);
+    m_locked.m_bool = 1;
+    return hkMeshVertexBuffer::RESULT_SUCCESS;
 }
 }   // namespace f4m_141f5dc30
 
@@ -1550,18 +1608,32 @@ void hkMemoryMeshVertexBuffer::setElementIntArray(const hkMeshVertexBuffer::Lock
 
 // @f4 0x141f5ddb0
 namespace f4m_141f5ddb0 {
-struct Object;
-
-struct Object
+class hkMeshVertexBuffer
 {
-    uint8_t pad0[0x1ac];
-    unsigned char m1ac; // +0x1ac
+public:
+    struct LockedVertices;
 };
 
-
-void FUN_141f5ddb0(Object* apArg1)
+class hkBool
 {
-    apArg1->m1ac = 0;
+public:
+    char m_bool;   // 0x0
+};
+
+class hkMemoryMeshVertexBuffer
+{
+public:
+    virtual ~hkMemoryMeshVertexBuffer();
+    virtual void unlock(const hkMeshVertexBuffer::LockedVertices& lockedVertices);   // slot 14 in the game
+
+    char pad08[0x1a4];
+    hkBool m_locked;   // 0x1AC
+};
+
+// src: PC_PDB_2019 0x141f5ddb0
+void hkMemoryMeshVertexBuffer::unlock(const hkMeshVertexBuffer::LockedVertices& lockedVertices)
+{
+    m_locked.m_bool = 0;
 }
 }   // namespace f4m_141f5ddb0
 

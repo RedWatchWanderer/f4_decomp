@@ -100,8 +100,16 @@ void FUN_141c4f370(void* apArg1)
 
 // @f4 0x141c4f5a0
 namespace f4m_141c4f5a0 {
-// Same code as 0x14104dbb0 (matched). Original name unknown.
-float FUN_141c4f5a0()
+class NiAnimationKey;
+
+class NiLinPosKey
+{
+protected:
+    static float ComputeMaxCurvature(NiAnimationKey*, unsigned int);
+};
+
+// src: PC_PDB_2019 0x141c4f5a0
+float NiLinPosKey::ComputeMaxCurvature(NiAnimationKey*, unsigned int)
 {
     return 0.0f;
 }
@@ -166,9 +174,16 @@ void FUN_141c4f750(void)
 
 // @f4 0x141c4f760
 namespace f4m_141c4f760 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c4f760()
+class NiLinPosKey
+{
+protected:
+    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141c4f760
+void NiLinPosKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 }   // namespace f4m_141c4f760

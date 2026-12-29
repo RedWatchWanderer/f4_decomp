@@ -1105,9 +1105,16 @@ unsigned int FUN_141b0cf60(UnkObject* self) {
 
 // @f4 0x141b0cf70
 namespace f4m_141b0cf70 {
-class BSCompanionDirectConnection;
+class BSCompanionDirectConnection
+{
+public:
+    virtual ~BSCompanionDirectConnection();
+protected:
+    virtual bool RequiresKeepAlive() const;   // slot 7 in the game
+};
 
-bool FUN_141b0cf70(const BSCompanionDirectConnection*)
+// src: PC_PDB_2019 0x141b0cf70
+bool BSCompanionDirectConnection::RequiresKeepAlive() const
 {
     return true;
 }

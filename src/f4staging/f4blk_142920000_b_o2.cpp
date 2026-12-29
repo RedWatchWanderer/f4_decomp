@@ -813,13 +813,18 @@ bool FUN_14292bb60(const char* name) {    int found = -1;
 
 // @f4 0x14292bbe0
 namespace f4m_14292bbe0 {
-bool FUN_14292bb60(void* object);
-bool FUN_14292baa0(void* object);
-
-// True when either check holds.
-bool FUN_14292bbe0(void* object)
+class BSGameDataSystemUtility
 {
-    return FUN_14292bb60(object) || FUN_14292baa0(object);
+public:
+    static bool IsDLCMasterFile(const char* apESMname);
+    static bool IsCCFile(const char* apFilename);
+    static bool IsDLCMasterOrCCFile(const char* apFilename);
+};
+
+// src: PC_PDB_2019 0x14292bbe0
+bool BSGameDataSystemUtility::IsDLCMasterOrCCFile(const char* apFilename)
+{
+    return IsDLCMasterFile(apFilename) || IsCCFile(apFilename);
 }
 }   // namespace f4m_14292bbe0
 

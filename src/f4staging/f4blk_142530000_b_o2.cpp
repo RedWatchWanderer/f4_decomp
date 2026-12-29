@@ -151,7 +151,15 @@ void* FUN_14253b1c0()
 
 // @f4 0x14253b220
 namespace f4m_14253b220 {
-unsigned char FUN_14253b220()
+class MovementPlannerArbiter
+{
+public:
+    virtual ~MovementPlannerArbiter();
+    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14253b220
+unsigned char MovementPlannerArbiter::GetArbiterSaveType() const
 {
     return 2;
 }
@@ -159,8 +167,14 @@ unsigned char FUN_14253b220()
 
 // @f4 0x14253b230
 namespace f4m_14253b230 {
-// Returns a small constant stage index.
-unsigned char FUN_14253b230()
+class MovementPlannerArbiter
+{
+public:
+    static unsigned char QClassArbiterSaveType();
+};
+
+// src: PC_PDB_2019 0x14253b230
+unsigned char MovementPlannerArbiter::QClassArbiterSaveType()
 {
     return 2;
 }
@@ -244,12 +258,28 @@ void FUN_14253b240(Context_14253b240* context)
 
 // @f4 0x14253b340
 namespace f4m_14253b340 {
-struct Obj {
-    char m_pad_0x0[0x20];
-    int m_value;
+class BSPathingStreamRead;
+
+class MovementPlannerArbiter
+{
+public:
+    struct StateData
+    {
+        float fTimeSinceLastUnblockedTranslation;   // 0x0
+    };
+
+    virtual ~MovementPlannerArbiter();
+    virtual void Init(BSPathingStreamRead&);   // slot 7 in the game
+
+    char pad08[0x18];
+    MovementPlannerArbiter::StateData State;   // 0x20
 };
 
-void FUN_14253b340(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x14253b340
+void MovementPlannerArbiter::Init(BSPathingStreamRead&)
+{
+    State.fTimeSinceLastUnblockedTranslation = 0;
+}
 }   // namespace f4m_14253b340
 
 // @f4 0x14253b350

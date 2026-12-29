@@ -111,13 +111,20 @@ void FUN_141c30010(Object2* apArg1, float apArg2, float apArg3, Object3* apArg4)
 
 // @f4 0x141c30140
 namespace f4m_141c30140 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c2fde0();
+class NiObject;
 
-void FUN_141c30140(void)
+class NiPosData
 {
-    FUN_141c2fde0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPosData {
+// src: PC_PDB_2019 0x141c30140
+NiObject* Create()
+{
+    return NiPosData::CreateObject();
+}
 }
 }   // namespace f4m_141c30140
 
@@ -149,9 +156,17 @@ OwnedRef** FUN_141c30150(OwnedRef** destination, OwnedRef* const* source) {
 
 // @f4 0x141c30190
 namespace f4m_141c30190 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiObject;
+class NiStream;
 
-void FUN_141c30190()
+class NiOldAnimationConverter
+{
+public:
+    static void Convert(NiStream& kStream, NiObject* pkObject);
+};
+
+// src: PC_PDB_2019 0x141c30190
+void NiOldAnimationConverter::Convert(NiStream& kStream, NiObject* pkObject)
 {
 }
 }   // namespace f4m_141c30190

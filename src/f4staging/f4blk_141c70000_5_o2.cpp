@@ -253,12 +253,20 @@ void NiPSysModifierActiveCtlr::FUN_141c750d0(uint8_t value)
 
 // @f4 0x141c750f0
 namespace f4m_141c750f0 {
-void FUN_141c74f30();
+class NiObject;
 
-void FUN_141c750f0(void)
+class NiPSysModifierActiveCtlr
 {
-    FUN_141c74f30();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysModifierActiveCtlr {
+// src: PC_PDB_2019 0x141c750f0
+NiObject* Create()
+{
+    return NiPSysModifierActiveCtlr::CreateObject();
+}
 }
 }   // namespace f4m_141c750f0
 
@@ -433,12 +441,25 @@ struct Stream{void* FUN_141bba1a0();};struct Controller{void* field0;void* field
 
 // @f4 0x141c75460
 namespace f4m_141c75460 {
-void FUN_141c80e00();
+class NiStream;
 
-void FUN_141c75460(void)
+class NiPSysCollider
 {
-    FUN_141c80e00();
-    return;
+public:
+    virtual ~NiPSysCollider();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysPlanarCollider : public NiPSysCollider
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c75460
+bool NiPSysPlanarCollider::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysCollider::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c75460
 

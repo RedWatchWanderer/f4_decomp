@@ -5,25 +5,61 @@
 
 // @f4 0x1421a5260
 namespace f4m_1421a5260 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142174ef0();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_1421a5260(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl {
+class String
 {
-    FUN_142174ef0();
-    return;
+public:
+    void AS3fromCharCode(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv);
+    void fromCharCode(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv);
+};
+
+// src: PC_PDB_2019 0x1421a5260
+void String::fromCharCode(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv)
+{
+    AS3fromCharCode(result, argc, argv);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421a5260
 
 // @f4 0x1421a5390
 namespace f4m_1421a5390 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142175120();
-
-void FUN_1421a5390(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Date
 {
-    FUN_142175120();
-    return;
+public:
+    void AS3getFullYear(double& result);
+    void fullYearGet(double& result);
+};
+
+// src: PC_PDB_2019 0x1421a5390
+void Date::fullYearGet(double& result)
+{
+    AS3getFullYear(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421a5390
 
@@ -626,13 +662,27 @@ void RegExp::globalGet(bool& result)
 
 // @f4 0x1421a58a0
 namespace f4m_1421a58a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1421751a0();
-
-void FUN_1421a58a0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Date
 {
-    FUN_1421751a0();
-    return;
+public:
+    void AS3getHours(double& result);
+    void hoursGet(double& result);
+};
+
+// src: PC_PDB_2019 0x1421a58a0
+void Date::hoursGet(double& result)
+{
+    AS3getHours(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421a58a0
 
@@ -650,13 +700,27 @@ void FUN_1421a58b0(void* self, double value, double second)
 
 // @f4 0x1421a58f0
 namespace f4m_1421a58f0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1421756a0();
-
-void FUN_1421a58f0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Date
 {
-    FUN_1421756a0();
-    return;
+public:
+    void AS3getUTCHours(double& result);
+    void hoursUTCGet(double& result);
+};
+
+// src: PC_PDB_2019 0x1421a58f0
+void Date::hoursUTCGet(double& result)
+{
+    AS3getUTCHours(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1421a58f0
 

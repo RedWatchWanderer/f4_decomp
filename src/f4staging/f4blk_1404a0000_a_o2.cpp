@@ -442,17 +442,22 @@ OBJECT_TYPE GetBGSFootstepFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1404aa6b0
 namespace f4m_1404aa6b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class BGSImpactDataSet;
+
+class BGSFootstep
+{
+public:
+    virtual ~BGSFootstep();
+    void SetImpactSet(BGSImpactDataSet* apImpactSet);
+
+    char pad08[0x20];
+    BGSImpactDataSet* pImpactSet;   // 0x28
 };
 
-void FUN_1404aa6b0(UnkObject* self, void* value) {
-    self->unk28 = value;
+// src: PC_PDB_2019 0x1404aa6b0
+void BGSFootstep::SetImpactSet(BGSImpactDataSet* apImpactSet)
+{
+    pImpactSet = apImpactSet;
 }
 }   // namespace f4m_1404aa6b0
 

@@ -277,9 +277,15 @@ Result_141f91410 Object_141f91410::FUN_141f91410()
 
 // @f4 0x141f91420
 namespace f4m_141f91420 {
-class hclVolumeConstraintMx;
+class hclVolumeConstraintMx
+{
+public:
+    virtual ~hclVolumeConstraintMx();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f91420(const hclVolumeConstraintMx*)
+// src: PC_PDB_2019 0x141f91420
+unsigned int hclVolumeConstraintMx::spuElfsSupported() const
 {
     return 0x1u;
 }

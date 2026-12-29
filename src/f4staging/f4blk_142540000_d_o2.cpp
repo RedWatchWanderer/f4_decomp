@@ -594,9 +594,15 @@ void* FUN_14254d7d0()
 
 // @f4 0x14254d830
 namespace f4m_14254d830 {
-class MovementStateTweener;
+class MovementStateTweener
+{
+public:
+    virtual ~MovementStateTweener();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
 
-bool FUN_14254d830(const MovementStateTweener*)
+// src: PC_PDB_2019 0x14254d830
+unsigned char MovementStateTweener::GetAgentSaveType() const
 {
     return true;
 }
@@ -604,8 +610,14 @@ bool FUN_14254d830(const MovementStateTweener*)
 
 // @f4 0x14254d840
 namespace f4m_14254d840 {
-// Always true (a trivial override).
-bool FUN_14254d840()
+class MovementStateTweener
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x14254d840
+unsigned char MovementStateTweener::QClassAgentSaveType()
 {
     return true;
 }
@@ -613,11 +625,20 @@ bool FUN_14254d840()
 
 // @f4 0x14254d850
 namespace f4m_14254d850 {
-class MovementStateTweener;
+class BSFixedString;
+struct IPipelineStageInterface;
 
-int FUN_14254d850(const MovementStateTweener*)
+class MovementStateTweener
 {
-    return 0;
+public:
+    virtual ~MovementStateTweener();
+    virtual IPipelineStageInterface* GetPipelineStageInterface(const BSFixedString&);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14254d850
+IPipelineStageInterface* MovementStateTweener::GetPipelineStageInterface(const BSFixedString&)
+{
+    return NULL;
 }
 }   // namespace f4m_14254d850
 

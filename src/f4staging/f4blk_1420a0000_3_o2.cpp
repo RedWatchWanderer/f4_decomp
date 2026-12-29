@@ -3035,19 +3035,33 @@ void FUN_1420a3d60(Object* apArg1)
 
 // @f4 0x1420a3d70
 namespace f4m_1420a3d70 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class ButtonRecord
 {
-    uint8_t pad0[0x168];
-    int m168; // +0x168
+public:
+    enum MouseState : int;
 };
 
-void FUN_142273f00(int);
-
-void FUN_1420a3d70(Object* apArg1)
+class Button
 {
-    FUN_142273f00(apArg1->m168);
+public:
+    enum ButtonState : int;
+
+    virtual ~Button();
+    static Button::ButtonState GetButtonState(ButtonRecord::MouseState mouseState);
+    Button::ButtonState GetCurrentState() const;
+
+    char pad08[0x160];
+    ButtonRecord::MouseState MouseState;   // 0x168
+};
+
+// src: PC_PDB_2019 0x1420a3d70
+Button::ButtonState Button::GetCurrentState() const
+{
+    return GetButtonState(MouseState);
+}
+}
 }
 }   // namespace f4m_1420a3d70
 

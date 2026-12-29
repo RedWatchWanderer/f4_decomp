@@ -104,9 +104,15 @@ void BGSProcedureSit::InitExecState(BGSProcessContext& context) const
 
 // @f4 0x1406ff450
 namespace f4m_1406ff450 {
-class BGSProcedureSit;
+class BGSProcedureSit
+{
+public:
+    virtual ~BGSProcedureSit();
+    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
+};
 
-bool FUN_1406ff450(const BGSProcedureSit*)
+// src: PC_PDB_2019 0x1406ff450
+bool BGSProcedureSit::GetContinueWhenDone() const
 {
     return true;
 }
@@ -363,9 +369,15 @@ uint32_t BGSProcedureSleep::FUN_1406ff620()
 
 // @f4 0x1406ff630
 namespace f4m_1406ff630 {
-class BGSProcedureSleep;
+class BGSProcedureSleep
+{
+public:
+    virtual ~BGSProcedureSleep();
+    virtual bool GetCanSucceed() const;   // slot 21 in the game
+};
 
-bool FUN_1406ff630(const BGSProcedureSleep*)
+// src: PC_PDB_2019 0x1406ff630
+bool BGSProcedureSleep::GetCanSucceed() const
 {
     return true;
 }
@@ -586,9 +598,15 @@ extern "C" void FUN_1406ffb80(void* self, void* keyPtr, void* out)
 
 // @f4 0x1406ffbd0
 namespace f4m_1406ffbd0 {
-class BGSProcedureSleep;
+class BGSProcedureSleep
+{
+public:
+    virtual ~BGSProcedureSleep();
+    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
+};
 
-bool FUN_1406ffbd0(const BGSProcedureSleep*)
+// src: PC_PDB_2019 0x1406ffbd0
+bool BGSProcedureSleep::GetContinueWhenDone() const
 {
     return true;
 }

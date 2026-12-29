@@ -8,23 +8,49 @@
 
 // @f4 0x14287c090
 namespace f4m_14287c090 {
-void FUN_1427bb7c0();
+class NiStream;
 
-void FUN_14287c090(void)
+class BSShaderProperty
 {
-    FUN_1427bb7c0();
-    return;
+public:
+    virtual ~BSShaderProperty();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSSkyShaderProperty : public BSShaderProperty
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x14287c090
+void BSSkyShaderProperty::LinkObject(NiStream& kStream)
+{
+    BSShaderProperty::LinkObject(kStream);
 }
 }   // namespace f4m_14287c090
 
 // @f4 0x14287c0a0
 namespace f4m_14287c0a0 {
-void FUN_1427bb7d0();
+class NiStream;
 
-void FUN_14287c0a0(void)
+class BSShaderProperty
 {
-    FUN_1427bb7d0();
-    return;
+public:
+    virtual ~BSShaderProperty();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSSkyShaderProperty : public BSShaderProperty
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x14287c0a0
+bool BSSkyShaderProperty::RegisterStreamables(NiStream& kStream)
+{
+    return BSShaderProperty::RegisterStreamables(kStream);
 }
 }   // namespace f4m_14287c0a0
 
@@ -71,12 +97,25 @@ void BSSkyShaderProperty::FUN_14287c0b0(SkyPropertyStream_14287c0b0* stream)
 
 // @f4 0x14287c110
 namespace f4m_14287c110 {
-void FUN_1427bb850();
+class NiObject;
 
-void FUN_14287c110(void)
+class BSShaderProperty
 {
-    FUN_1427bb850();
-    return;
+public:
+    virtual ~BSShaderProperty();
+    virtual bool IsEqual(NiObject*);   // slot 31 in the game
+};
+
+class BSSkyShaderProperty : public BSShaderProperty
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x14287c110
+bool BSSkyShaderProperty::IsEqual(NiObject* pkObject)
+{
+    return BSShaderProperty::IsEqual(pkObject);
 }
 }   // namespace f4m_14287c110
 
@@ -306,9 +345,15 @@ void FUN_14287c330(Object* apArg1)
 
 // @f4 0x14287c3f0
 namespace f4m_14287c3f0 {
-class BSSkyShaderProperty;
+class BSSkyShaderProperty
+{
+public:
+    virtual ~BSSkyShaderProperty();
+    virtual int QShader() const;   // slot 54 in the game
+};
 
-unsigned int FUN_14287c3f0(const BSSkyShaderProperty*)
+// src: PC_PDB_2019 0x14287c3f0
+int BSSkyShaderProperty::QShader() const
 {
     return 7u;
 }
@@ -342,13 +387,20 @@ int FUN_14287c620(SkyShaderProperty* property, SkyTextureVisitor* visitor)
 
 // @f4 0x14287c680
 namespace f4m_14287c680 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_14287c120();
+class NiObject;
 
-void FUN_14287c680(void)
+class BSSkyShaderProperty
 {
-    FUN_14287c120();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSSkyShaderProperty {
+// src: PC_PDB_2019 0x14287c680
+NiObject* Create()
+{
+    return BSSkyShaderProperty::CreateObject();
+}
 }
 }   // namespace f4m_14287c680
 
@@ -403,15 +455,20 @@ const NiRTTI* BSSkyShaderProperty_GetRTTI(const BSSkyShaderProperty*)
 
 // @f4 0x14287c710
 namespace f4m_14287c710 {
-struct Object_14287c710 {
-    char pad00[0xa8];
-    uint32_t state;  // A8
+class BSSkyShaderProperty
+{
+public:
+    virtual ~BSSkyShaderProperty();
+    bool GetVCOnly() const;
+
+    char pad08[0xa0];
+    int SkyObjectType;   // 0xA8
 };
 
-// True when the state at +0xa8 is 2 or 4.
-bool FUN_14287c710(Object_14287c710* object)
+// src: PC_PDB_2019 0x14287c710
+bool BSSkyShaderProperty::GetVCOnly() const
 {
-    return ((object->state - 2) & ~2u) == 0;
+    return ((SkyObjectType - 2) & ~2u) == 0;
 }
 }   // namespace f4m_14287c710
 

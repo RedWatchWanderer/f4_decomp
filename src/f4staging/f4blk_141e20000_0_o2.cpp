@@ -556,11 +556,19 @@ void FUN_141e20940(hkSolverAllocator* allocator, void* address, int size)
 
 // @f4 0x141e20970
 namespace f4m_141e20970 {
-void FUN_141e20c40(void*, void*, int);
-
-void FUN_141e20970(void* apArg1, void* apArg2)
+class hkSolverAllocator
 {
-    FUN_141e20c40(apArg1, apArg2, 0);
+public:
+    virtual ~hkSolverAllocator();
+    virtual void* bufAlloc(int& reqNumInOut);   // slot 3 in the game
+private:
+    void* allocate(int& reqNumInOut, bool useExactSize);
+};
+
+// src: PC_PDB_2019 0x141e20970
+void* hkSolverAllocator::bufAlloc(int& reqNumInOut)
+{
+    return allocate(reqNumInOut, false);
 }
 }   // namespace f4m_141e20970
 
@@ -702,19 +710,23 @@ void FUN_141e20be0(int64_t argument1,int64_t *argument2)
 
 // @f4 0x141e20c20
 namespace f4m_141e20c20 {
-struct BufferState_141e20c20
+class hkSolverAllocator
 {
-    uint64_t unk00;
-    uint64_t begin;     
-    uint64_t unk10;
-    uint64_t end;       
-    uint64_t unk20;
-    uint64_t length;    
+public:
+    virtual ~hkSolverAllocator();
+    virtual void resetPeakMemoryStatistics();   // slot 10 in the game
+
+    char* m_bufferStart;   // 0x8
+    char pad10[0x8];
+    char* m_currentEnd;   // 0x18
+    char pad20[0x8];
+    unsigned __int64 m_peakUse;   // 0x28
 };
 
-void FUN_141e20c20(BufferState_141e20c20* state)
+// src: PC_PDB_2019 0x141e20c20
+void hkSolverAllocator::resetPeakMemoryStatistics()
 {
-    state->length = state->end - state->begin;
+    m_peakUse = m_currentEnd - m_bufferStart;
 }
 }   // namespace f4m_141e20c20
 
@@ -885,9 +897,17 @@ void* FUN_141e20e30(void* apArg1)
 
 // @f4 0x141e20ea0
 namespace f4m_141e20ea0 {
-// Returns the third integer argument.
-int FUN_141e20ea0(int a, int b, int c) {
-    return c;
+class hkSolverAllocator
+{
+public:
+    virtual ~hkSolverAllocator();
+    virtual int getAllocatedSize(const void* obj, int nbytes) const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141e20ea0
+int hkSolverAllocator::getAllocatedSize(const void* obj, int nbytes) const
+{
+    return nbytes;
 }
 }   // namespace f4m_141e20ea0
 

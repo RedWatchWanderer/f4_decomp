@@ -293,24 +293,28 @@ bool Owner_14012f770::FUN_14012f770(void* a)
 
 // @f4 0x14012f980
 namespace f4m_14012f980 {
-struct Node14012f980 {
-    uint8_t unk000[0x358];
-    uint32_t childCount;
-    uint32_t unk35C;
-    Node14012f980** children;
+class TESFile
+{
+public:
+    TESFile* GetIndexFile(unsigned int index);
+
+    char pad00[0x358];
+    unsigned int iMasterCount;   // 0x358
+    char pad35C[0x4];
+    TESFile** m_pMasterPtrs;   // 0x360
 };
 
-// Index 0 is the node itself, 1..childCount its children; anything else gives nothing.
-Node14012f980* FUN_14012f980(Node14012f980* node, uint32_t index)
+// src: PC_PDB_2019 0x14012f980
+TESFile* TESFile::GetIndexFile(unsigned int index)
 {
-    if (index > node->childCount)
-        return nullptr;
+    if (index > iMasterCount)
+        return NULL;
     if (index == 0)
-        return node;
-    Node14012f980** children = node->children;
-    if (!children)
-        return nullptr;
-    return children[index - 1];
+        return this;
+    TESFile** masters = m_pMasterPtrs;
+    if (!masters)
+        return NULL;
+    return masters[index - 1];
 }
 }   // namespace f4m_14012f980
 
@@ -387,7 +391,17 @@ uint32_t TableObj::FUN_14012fa00(const void* target) {
 
 // @f4 0x14012fa40
 namespace f4m_14012fa40 {
-extern "C" void FUN_140132930(void* self);
+class TESFile
+{
+public:
+    void ClearMasters();
+protected:
+    void ClearMasterLists();
+};
+
 // src: PC_PDB_2019 0x14012fa40
-void FUN_14012fa40(void* self) { FUN_140132930(self); }
+void TESFile::ClearMasters()
+{
+    ClearMasterLists();
+}
 }   // namespace f4m_14012fa40

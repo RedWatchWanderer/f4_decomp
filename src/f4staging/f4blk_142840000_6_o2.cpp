@@ -21,12 +21,29 @@ void BSPackedCombinedSharedGeomDataExtra::LinkObject(NiStream& stream)
 
 // @f4 0x142846210
 namespace f4m_142846210 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_142846210(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSPackedCombinedGeomDataExtra : public NiExtraData
+{
+};
+
+class BSPackedCombinedSharedGeomDataExtra : public BSPackedCombinedGeomDataExtra
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x142846210
+bool BSPackedCombinedSharedGeomDataExtra::RegisterStreamables(NiStream& arStream)
+{
+    return NiExtraData::RegisterStreamables(arStream);
 }
 }   // namespace f4m_142846210
 
@@ -82,9 +99,17 @@ void FUN_142846220(int64_t a1, int64_t a2)
 
 // @f4 0x142846370
 namespace f4m_142846370 {
-class BSPackedCombinedSharedGeomDataExtra;
+class NiObject;
 
-bool FUN_142846370(const BSPackedCombinedSharedGeomDataExtra*)
+class BSPackedCombinedSharedGeomDataExtra
+{
+public:
+    virtual ~BSPackedCombinedSharedGeomDataExtra();
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x142846370
+bool BSPackedCombinedSharedGeomDataExtra::IsEqual(NiObject* apObject)
 {
     return false;
 }

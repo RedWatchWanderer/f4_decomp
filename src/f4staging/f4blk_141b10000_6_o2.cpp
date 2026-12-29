@@ -613,12 +613,23 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* entry)
 
 // @f4 0x141b16930
 namespace f4m_141b16930 {
-extern unsigned int DAT_143845970;
+namespace BSCoreUtils {
+struct StackTrace;
+}
 
-// src: reasoned; stores the value, capped at 64. Name unknown.
-void FUN_141b16930(unsigned int value)
+extern unsigned int DAT_143845970;   // BSCoreUtils::StackTrace::uiFramesS
+
+namespace BSCoreUtils {
+struct StackTrace
 {
-    DAT_143845970 = value < 0x40 ? value : 0x40;
+    static void SetCaptureDepth(unsigned int aDepth);
+};
+
+// src: PC_PDB_2019 0x141b16930
+void StackTrace::SetCaptureDepth(unsigned int aDepth)
+{
+    DAT_143845970 = aDepth < 0x40 ? aDepth : 0x40;
+}
 }
 }   // namespace f4m_141b16930
 

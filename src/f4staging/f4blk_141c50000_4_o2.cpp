@@ -599,12 +599,25 @@ void NiExtraDataController::FUN_141c54f40(NiStream& stream)
 
 // @f4 0x141c54f80
 namespace f4m_141c54f80 {
-void FUN_141c1f8b0();
+class NiStream;
 
-void FUN_141c54f80(void)
+class NiSingleInterpController
 {
-    FUN_141c1f8b0();
-    return;
+public:
+    virtual ~NiSingleInterpController();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiExtraDataController : public NiSingleInterpController
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c54f80
+void NiExtraDataController::LinkObject(NiStream& kStream)
+{
+    NiSingleInterpController::LinkObject(kStream);
 }
 }   // namespace f4m_141c54f80
 

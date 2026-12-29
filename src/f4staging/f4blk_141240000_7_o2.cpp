@@ -597,9 +597,15 @@ bool HorseCameraState::FUN_1412477c0() const
 
 // @f4 0x1412477f0
 namespace f4m_1412477f0 {
-class HorseCameraState;
+class HorseCameraState
+{
+public:
+    virtual ~HorseCameraState();
+    virtual void SetFreeRotationMode(bool, bool);   // slot 19 in the game
+};
 
-void FUN_1412477f0(HorseCameraState*)
+// src: PC_PDB_2019 0x1412477f0
+void HorseCameraState::SetFreeRotationMode(bool, bool)
 {
 }
 }   // namespace f4m_1412477f0

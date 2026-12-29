@@ -53,63 +53,98 @@ void FUN_1417d7020(Object* apArg1)
 
 // @f4 0x1417d7030
 namespace f4m_1417d7030 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(signed char const*, int n);   // slot 36 in the game
+};
 
-void FUN_1417d7030(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7030
+void VecArrayImplementation::setAll(signed char const*, int n)
 {
 }
 }   // namespace f4m_1417d7030
 
 // @f4 0x1417d7040
 namespace f4m_1417d7040 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const char*, int n);   // slot 37 in the game
+};
 
-void FUN_1417d7040(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7040
+void VecArrayImplementation::setAll(const char*, int n)
 {
 }
 }   // namespace f4m_1417d7040
 
 // @f4 0x1417d7050
 namespace f4m_1417d7050 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const unsigned char*, int n);   // slot 35 in the game
+};
 
-void FUN_1417d7050(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7050
+void VecArrayImplementation::setAll(const unsigned char*, int n)
 {
 }
 }   // namespace f4m_1417d7050
 
 // @f4 0x1417d7060
 namespace f4m_1417d7060 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const short*, int n);   // slot 34 in the game
+};
 
-void FUN_1417d7060(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7060
+void VecArrayImplementation::setAll(const short*, int n)
 {
 }
 }   // namespace f4m_1417d7060
 
 // @f4 0x1417d7070
 namespace f4m_1417d7070 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const unsigned short*, int n);   // slot 33 in the game
+};
 
-void FUN_1417d7070(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7070
+void VecArrayImplementation::setAll(const unsigned short*, int n)
 {
 }
 }   // namespace f4m_1417d7070
 
 // @f4 0x1417d7080
 namespace f4m_1417d7080 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const int*, int n);   // slot 32 in the game
+};
 
-void FUN_1417d7080(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7080
+void VecArrayImplementation::setAll(const int*, int n)
 {
 }
 }   // namespace f4m_1417d7080
 
 // @f4 0x1417d7090
 namespace f4m_1417d7090 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const unsigned int*, int n);   // slot 31 in the game
+};
 
-void FUN_1417d7090(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7090
+void VecArrayImplementation::setAll(const unsigned int*, int n)
 {
 }
 }   // namespace f4m_1417d7090
@@ -181,36 +216,60 @@ void VecArrayImplementation::setAll(const float* data, int size)
 
 // @f4 0x1417d7150
 namespace f4m_1417d7150 {
-class VecArrayImplementation;
+class hkBool;
 
-void FUN_1417d7150(VecArrayImplementation*)
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const hkBool*, int n);   // slot 38 in the game
+};
+
+// src: PC_PDB_2019 0x1417d7150
+void VecArrayImplementation::setAll(const hkBool*, int n)
 {
 }
 }   // namespace f4m_1417d7150
 
 // @f4 0x1417d7160
 namespace f4m_1417d7160 {
-class VecArrayImplementation;
+class hkHalf;
 
-void FUN_1417d7160(VecArrayImplementation*)
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const hkHalf*, int n);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x1417d7160
+void VecArrayImplementation::setAll(const hkHalf*, int n)
 {
 }
 }   // namespace f4m_1417d7160
 
 // @f4 0x1417d7170
 namespace f4m_1417d7170 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const __int64*, int n);   // slot 30 in the game
+};
 
-void FUN_1417d7170(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7170
+void VecArrayImplementation::setAll(const __int64*, int n)
 {
 }
 }   // namespace f4m_1417d7170
 
 // @f4 0x1417d7180
 namespace f4m_1417d7180 {
-class VecArrayImplementation;
+struct VecArrayImplementation
+{
+    virtual ~VecArrayImplementation();
+    virtual void setAll(const unsigned __int64*, int n);   // slot 29 in the game
+};
 
-void FUN_1417d7180(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7180
+void VecArrayImplementation::setAll(const unsigned __int64*, int n)
 {
 }
 }   // namespace f4m_1417d7180
@@ -1891,9 +1950,14 @@ void* FUN_1417d7d70(const View_1417d7d70* view, int index)
 
 // @f4 0x1417d7d90
 namespace f4m_1417d7d90 {
-class RealArrayView;
+struct RealArrayView
+{
+    virtual ~RealArrayView();
+    virtual void setSize(int);   // slot 4 in the game
+};
 
-void FUN_1417d7d90(RealArrayView*)
+// src: PC_PDB_2019 0x1417d7d90
+void RealArrayView::setSize(int)
 {
 }
 }   // namespace f4m_1417d7d90
@@ -2074,8 +2138,18 @@ void VecArrayImplementation::setSize(int n)
 
 // @f4 0x1417d7fb0
 namespace f4m_1417d7fb0 {
-// Does nothing (an empty override or callback).
-void FUN_1417d7fb0()
+struct ArrayOfTuplesImplementation
+{
+    struct View
+    {
+        virtual ~View();
+        virtual void setSize(int n);   // slot 4 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d7fb0
+void ArrayOfTuplesImplementation::View::setSize(int n)
 {
 }
 }   // namespace f4m_1417d7fb0

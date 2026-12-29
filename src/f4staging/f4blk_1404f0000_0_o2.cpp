@@ -510,8 +510,18 @@ bool Cmd_IsActionRef_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
 
 // @f4 0x1404f0bb0
 namespace f4m_1404f0bb0 {
-// Always true (a trivial override).
-bool FUN_1404f0bb0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool ShowViewerStringsFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1404f0bb0
+bool Script::ShowViewerStringsFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -519,8 +529,18 @@ bool FUN_1404f0bb0()
 
 // @f4 0x1404f0bc0
 namespace f4m_1404f0bc0 {
-// Always true (a trivial override).
-bool FUN_1404f0bc0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool TriggerHUDShudderFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1404f0bc0
+bool Script::TriggerHUDShudderFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

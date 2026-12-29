@@ -50,16 +50,24 @@ int D3DX_BC6H::Unquantize(int comp, uint8_t uBitsPerComp, bool bSigned)
 
 // @f4 0x141d5c180
 namespace f4m_141d5c180 {
-// Reasoned: scales a value by 31/32 (rounded toward zero when signed), or by 31/64 when not.
-int32_t FUN_141d5c180(int32_t value, bool signedScale)
+namespace DirectX {
+class D3DX_BC6H
 {
-    if (signedScale)
+private:
+    static int FinishUnquantize(int comp, bool bSigned);
+};
+
+// src: PC_PDB_2019 0x141d5c180
+int D3DX_BC6H::FinishUnquantize(int comp, bool bSigned)
+{
+    if (bSigned)
     {
-        if (value < 0)
-            return -((-value * 31) >> 5);
-        return (value * 31) >> 5;
+        if (comp < 0)
+            return -((-comp * 31) >> 5);
+        return (comp * 31) >> 5;
     }
-    return (value * 31) >> 6;
+    return (comp * 31) >> 6;
+}
 }
 }   // namespace f4m_141d5c180
 

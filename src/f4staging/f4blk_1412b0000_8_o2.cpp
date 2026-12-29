@@ -265,44 +265,68 @@ void FUN_1412b83f0(Self1412b83f0* self)
 
 // @f4 0x1412b8400
 namespace f4m_1412b8400 {
-struct Source {
-    char prefix[0x18];
-    void* handle;
-    uint32_t count;
+class NiAVObject;
+class TESImageSpaceModifier;
+
+class UIBlurManager
+{
+public:
+    virtual ~UIBlurManager();
+    void EndSaveGame();
+
+    char pad08[0x10];
+    TESImageSpaceModifier* pBlurEffect;   // 0x18
+    unsigned int uiBlurCount;   // 0x20
 };
 
-struct Node;
-Node* FUN_140396840(void* handle, float scale, void* argument);
-
-void FUN_1412b8400(const Source* source)
+class ImageSpaceModifierInstanceForm
 {
-    if (source->count > 0)
-        FUN_140396840(source->handle, 1.0f, 0);
+public:
+    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* apMod, float afStrength, NiAVObject* apTarget);
+};
+
+// src: PC_PDB_2019 0x1412b8400
+void UIBlurManager::EndSaveGame()
+{
+    if (uiBlurCount > 0)
+        ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, 1.0f, NULL);
 }
 }   // namespace f4m_1412b8400
 
 // @f4 0x1412b8430
 namespace f4m_1412b8430 {
-extern float DAT_142c48d60;
+class NiAVObject;
+class TESImageSpaceModifier;
 
-void FUN_140396840(void* target, float a, bool b);
+extern float DAT_142c48d60;   // 1.0f
 
-struct NestedCounterOwner_1412b8430
+class UIBlurManager
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* target;
-    uint32_t depth;
+public:
+    virtual ~UIBlurManager();
+protected:
+    void IncrementBlurCount();
+
+public:
+    char pad08[0x10];
+    TESImageSpaceModifier* pBlurEffect;   // 0x18
+    unsigned int uiBlurCount;   // 0x20
 };
 
-void FUN_1412b8430(NestedCounterOwner_1412b8430* owner)
+class ImageSpaceModifierInstanceForm
 {
-    if (owner->depth == 0)
+public:
+    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* apMod, float afStrength, NiAVObject* apTarget);
+};
+
+// src: PC_PDB_2019 0x1412b8430
+void UIBlurManager::IncrementBlurCount()
+{
+    if (uiBlurCount == 0)
     {
-        FUN_140396840(owner->target, DAT_142c48d60, false);
+        ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, DAT_142c48d60, false);
     }
-    owner->depth++;
+    uiBlurCount++;
 }
 }   // namespace f4m_1412b8430
 

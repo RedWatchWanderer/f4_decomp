@@ -65,18 +65,22 @@ hkSimdFloat32 hkgpMesh::squaredDistanceToPoint(const hkVector4f& x, hkVector4f& 
 
 // @f4 0x14194ab00
 namespace f4m_14194ab00 {
-struct Object;
+class hkgpConvexHull;
 
-struct Object
+class hkgpMesh
 {
-    uint8_t pad0[0x80];
-    void* m80; // +0x80
+public:
+    virtual ~hkgpMesh();
+    hkgpConvexHull* getConvexHull() const;
+
+    char pad08[0x78];
+    hkgpConvexHull* m_convexHull;   // 0x80
 };
 
-
-void* FUN_14194ab00(Object* apArg1)
+// src: PC_PDB_2019 0x14194ab00
+hkgpConvexHull* hkgpMesh::getConvexHull() const
 {
-    return apArg1->m80;
+    return m_convexHull;
 }
 }   // namespace f4m_14194ab00
 

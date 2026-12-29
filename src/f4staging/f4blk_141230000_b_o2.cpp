@@ -891,15 +891,21 @@ float LerpByFactor(float t, float start, float end)
 
 // @f4 0x14123ba90
 namespace f4m_14123ba90 {
-// Blends between the two ranges depending on the factor.  src: reasoned name
-float FUN_14123ba90(float fFactor, float fFrom, float fMiddle, float fTo)
+class CombatAIFormulas
+{
+public:
+    static float Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax);
+};
+
+// src: PC_PDB_2019 0x14123ba90
+float CombatAIFormulas::Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax)
 {
     float fResult;
 
-    if (fFactor > 0.0f)
-        fResult = (fTo - fMiddle) * fFactor + fMiddle;
+    if (afValue > 0.0f)
+        fResult = (afOutputRangeMax - afOutputRangeMid) * afValue + afOutputRangeMid;
     else
-        fResult = (fMiddle - fFrom) * (fFactor + 1.0f) + fFrom;
+        fResult = (afOutputRangeMid - afOutputRangeMin) * (afValue + 1.0f) + afOutputRangeMin;
 
     return fResult;
 }

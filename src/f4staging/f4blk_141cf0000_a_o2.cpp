@@ -158,12 +158,33 @@ void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, u
 
 // @f4 0x141cfa3d0
 namespace f4m_141cfa3d0 {
-void FUN_141b97e60();
+class NiStream;
 
-void FUN_141cfa3d0(void)
+class NiObjectNET
 {
-    FUN_141b97e60();
-    return;
+public:
+    virtual ~NiObjectNET();
+    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
+};
+
+class NiAVObject : public NiObjectNET
+{
+};
+
+class NiNode : public NiAVObject
+{
+};
+
+class BSMasterParticleSystem : public NiNode
+{
+public:
+    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x141cfa3d0
+void BSMasterParticleSystem::PostLinkObject(NiStream& kStream)
+{
+    NiObjectNET::PostLinkObject(kStream);
 }
 }   // namespace f4m_141cfa3d0
 
@@ -850,13 +871,20 @@ bool Object::FUN_141cfaa20()
 
 // @f4 0x141cfab10
 namespace f4m_141cfab10 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cf9fe0();
+class NiObject;
 
-void FUN_141cfab10(void)
+class BSMasterParticleSystem
 {
-    FUN_141cf9fe0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSMasterParticleSystem {
+// src: PC_PDB_2019 0x141cfab10
+NiObject* Create()
+{
+    return BSMasterParticleSystem::CreateObject();
+}
 }
 }   // namespace f4m_141cfab10
 

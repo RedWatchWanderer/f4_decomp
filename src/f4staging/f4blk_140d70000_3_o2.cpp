@@ -505,10 +505,15 @@ bool Owner::FUN_140d73bd0()
 
 // @f4 0x140d73bf0
 namespace f4m_140d73bf0 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void SetAvoidanceDisabled(bool abTF);   // slot 200 in the game
+};
 
-// src: RTTI (slot 200 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140d73bf0(Actor* object)
+// src: PC_PDB_2019 0x140d73bf0
+void Actor::SetAvoidanceDisabled(bool abTF)
 {
 }
 }   // namespace f4m_140d73bf0
@@ -555,21 +560,29 @@ unsigned int Actor::CheckHighDetail()
 
 // @f4 0x140d73d30
 namespace f4m_140d73d30 {
-struct Part;
+class AIProcess;
 
-// An object holding an optional part at +0x300.  src: reasoned name
-struct Owner {
-    char unknown000[0x300];
-    Part* part;
+class Actor
+{
+public:
+    virtual ~Actor();
+    void InitLastTimeProcessed();
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
-void FUN_140e29120(Part* part);
-
-// Passes the part on when there is one.
-void FUN_140d73d30(Owner* owner)
+class AIProcess
 {
-    if (owner->part)
-        FUN_140e29120(owner->part);
+public:
+    void ComputeLastTimeProcessed();
+};
+
+// src: PC_PDB_2019 0x140d73d30
+void Actor::InitLastTimeProcessed()
+{
+    if (pCurrentProcess)
+        pCurrentProcess->ComputeLastTimeProcessed();
 }
 }   // namespace f4m_140d73d30
 

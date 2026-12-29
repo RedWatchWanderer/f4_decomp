@@ -895,14 +895,22 @@ void* FUN_14036d340(UnkObject* self) {
 
 // @f4 0x14036d350
 namespace f4m_14036d350 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14036d350 {
-    uint8_t unknown0[8];
-    int value;
+namespace BGSCombinedCellGeometryDB {
+class CDXInfoKey
+{
+public:
+    unsigned int QFile() const;
+
+    char pad00[0x8];
+    unsigned __int64 LowBits;   // 0x8
 };
 
-// Reads the value through argument 1.
-int FUN_14036d350(Owner_14036d350* p) { return p->value; }
+// src: PC_PDB_2019 0x14036d350
+unsigned int CDXInfoKey::QFile() const
+{
+    return LowBits;
+}
+}
 }   // namespace f4m_14036d350
 
 // @f4 0x14036d360

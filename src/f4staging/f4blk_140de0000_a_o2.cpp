@@ -131,12 +131,22 @@ void BSTObjectArena<BGSBodyPartDefs_LIMB_ENUMItem, BSTObjectArenaScrapAlignAlloc
 
 // @f4 0x140dea170
 namespace f4m_140dea170 {
-void* FUN_1405b4f00(void*);
-void FUN_1405bdac0(void*, void*, void*);
+class Actor;
+class BGSListForm;
+class TESPackage;
 
-void FUN_140dea170(void* object, void* object2)
+class TESNPC
 {
-    FUN_1405bdac0(object, object2, FUN_1405b4f00(object));
+public:
+    TESPackage* ComputePackage(Actor* apActor, BGSListForm* apFormList);
+    BGSListForm* GetDefaultPackList() const;
+    TESPackage* ComputeDefaultPackage(Actor* apActor);
+};
+
+// src: PC_PDB_2019 0x140dea170
+TESPackage* TESNPC::ComputeDefaultPackage(Actor* apActor)
+{
+    return ComputePackage(apActor, GetDefaultPackList());
 }
 }   // namespace f4m_140dea170
 
@@ -607,9 +617,17 @@ void FUN_140dea870(Object* object, float amount)
 
 // @f4 0x140dea8d0
 namespace f4m_140dea8d0 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_140dea8d0()
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual float GetAcrobatics() const;   // slot 233 in the game
+};
+
+// src: PC_PDB_2019 0x140dea8d0
+float Actor::GetAcrobatics() const
 {
     return DAT_142c48d60;
 }
@@ -798,13 +816,21 @@ uint8_t FUN_140dea920(const void* object)
 
 // @f4 0x140dea930
 namespace f4m_140dea930 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class BGSKeyword;
+
+class DialogueResponse
+{
+public:
+    BGSKeyword* GetAnimArchTypeKeyword() const;
+
+    char pad00[0x8];
+    BGSKeyword* pAnimFaceArchType;   // 0x8
 };
 
-void* FUN_140dea930(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140dea930
+BGSKeyword* DialogueResponse::GetAnimArchTypeKeyword() const
+{
+    return pAnimFaceArchType;
 }
 }   // namespace f4m_140dea930
 
@@ -1227,9 +1253,15 @@ void Table_140dead60::FUN_140dead60(void* const& a_key, void* a_value)
 
 // @f4 0x140deae00
 namespace f4m_140deae00 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual bool GetCannibal();   // slot 223 in the game
+};
 
-bool FUN_140deae00(const Actor*)
+// src: PC_PDB_2019 0x140deae00
+bool Actor::GetCannibal()
 {
     return false;
 }

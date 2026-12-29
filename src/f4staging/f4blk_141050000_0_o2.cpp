@@ -13,9 +13,17 @@
 
 // @f4 0x141050090
 namespace f4m_141050090 {
-class CombatInventoryItemMagic;
+class CombatController;
 
-bool FUN_141050090(const CombatInventoryItemMagic*)
+class CombatInventoryItemMagic
+{
+public:
+    virtual ~CombatInventoryItemMagic();
+    virtual bool CheckShouldEquip(CombatController*) const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141050090
+bool CombatInventoryItemMagic::CheckShouldEquip(CombatController*) const
 {
     return true;
 }
@@ -23,29 +31,52 @@ bool FUN_141050090(const CombatInventoryItemMagic*)
 
 // @f4 0x1410501c0
 namespace f4m_1410501c0 {
-struct Self1410501c0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; int f048;
-    float value;
+class CombatRange
+{
+public:
+    float fMinRange;   // 0x0
 };
 
-// src: reasoned - float accessor at offset 0x4c
-float FUN_1410501c0(Self1410501c0* self)
+class CombatInventoryItemMagic
 {
-    return self->value;
+public:
+    virtual ~CombatInventoryItemMagic();
+    virtual float GetMinRange() const;   // slot 5 in the game
+
+    char pad08[0x44];
+    CombatRange Range;   // 0x4C
+};
+
+// src: PC_PDB_2019 0x1410501c0
+float CombatInventoryItemMagic::GetMinRange() const
+{
+    return Range.fMinRange;
 }
 }   // namespace f4m_1410501c0
 
 // @f4 0x1410501d0
 namespace f4m_1410501d0 {
-struct Self1410501d0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048;
-    float value;
+class CombatRange
+{
+public:
+    char pad00[0x4];
+    float fMaxRange;   // 0x4
 };
 
-// src: reasoned - float accessor at offset 0x50
-float FUN_1410501d0(Self1410501d0* self)
+class CombatInventoryItemMagic
 {
-    return self->value;
+public:
+    virtual ~CombatInventoryItemMagic();
+    virtual float GetMaxRange() const;   // slot 6 in the game
+
+    char pad08[0x44];
+    CombatRange Range;   // 0x4C
+};
+
+// src: PC_PDB_2019 0x1410501d0
+float CombatInventoryItemMagic::GetMaxRange() const
+{
+    return Range.fMaxRange;
 }
 }   // namespace f4m_1410501d0
 
@@ -1055,10 +1086,17 @@ CombatInventoryItemType GetType(const CombatInventoryItemStaff*)
 
 // @f4 0x141050920
 namespace f4m_141050920 {
-class CombatInventoryItemPotion;
+class CombatController;
 
-// src: RTTI (slot 11 of CombatInventoryItemPotion's vtable, shared with 16 other vtables); the function's name is not known. It returns false.
-bool FUN_141050920(CombatInventoryItemPotion* object)
+class CombatInventoryItemPotion
+{
+public:
+    virtual ~CombatInventoryItemPotion();
+    virtual bool CheckBusy(CombatController*) const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x141050920
+bool CombatInventoryItemPotion::CheckBusy(CombatController*) const
 {
     return false;
 }

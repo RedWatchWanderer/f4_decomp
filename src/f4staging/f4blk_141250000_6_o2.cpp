@@ -196,22 +196,32 @@ void FUN_141256570(VatsCameraState* state)
 
 // @f4 0x1412565b0
 namespace f4m_1412565b0 {
-struct Member28
+class NiAVObject;
+
+class CameraCollisionRig
 {
-	char data[0x20];
+public:
+    void Destroy();
+
+    char pad00[0x8];
 };
 
-struct Object
+class VATSCameraState
 {
-	char pad00[0x28];
-	Member28 k28;
-	unsigned __int64 u48;
-};
-void FUN_140824680(void* apThis);
+public:
+    virtual ~VATSCameraState();
+    virtual void End();   // slot 10 in the game
 
-void FUN_1412565b0(Object* apThis)
+    char pad08[0x20];
+    CameraCollisionRig CollisionRig;   // 0x28
+    char pad30[0x18];
+    NiAVObject* pPrevCamLocationObj;   // 0x48
+};
+
+// src: PC_PDB_2019 0x1412565b0
+void VATSCameraState::End()
 {
-	FUN_140824680(&apThis->k28);
-	apThis->u48 = 0;
+    CollisionRig.Destroy();
+    pPrevCamLocationObj = NULL;
 }
 }   // namespace f4m_1412565b0

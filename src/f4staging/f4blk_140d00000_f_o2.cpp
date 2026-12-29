@@ -700,33 +700,93 @@ void FUN_140d0faa0()
 
 // @f4 0x140d0fab0
 namespace f4m_140d0fab0 {
-// Does nothing (an empty override or callback).
-void FUN_140d0fab0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Op
+    {
+    public:
+        virtual ~Op();
+    private:
+        virtual void OnComplete(CacheDrive&);   // slot 4 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x140d0fab0
+void CacheDrive::Op::OnComplete(CacheDrive&)
+{
+}
 }
 }   // namespace f4m_140d0fab0
 
 // @f4 0x140d0fac0
 namespace f4m_140d0fac0 {
-// Does nothing (an empty override or callback).
-void FUN_140d0fac0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Op
+    {
+    public:
+        virtual ~Op();
+    private:
+        virtual void OnError(CacheDrive&);   // slot 5 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x140d0fac0
+void CacheDrive::Op::OnError(CacheDrive&)
+{
+}
 }
 }   // namespace f4m_140d0fac0
 
 // @f4 0x140d0fad0
 namespace f4m_140d0fad0 {
-// Does nothing (an empty override or callback).
-void FUN_140d0fad0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Op
+    {
+    public:
+        virtual ~Op();
+    private:
+        virtual void OnInit(CacheDrive&);   // slot 2 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x140d0fad0
+void CacheDrive::Op::OnInit(CacheDrive&)
+{
+}
 }
 }   // namespace f4m_140d0fad0
 
 // @f4 0x140d0fae0
 namespace f4m_140d0fae0 {
-// Does nothing (an empty override or callback).
-void FUN_140d0fae0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Op
+    {
+    public:
+        virtual ~Op();
+    private:
+        virtual void OnPacketWrite(CacheDrive&, unsigned __int64);   // slot 3 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x140d0fae0
+void CacheDrive::Op::OnPacketWrite(CacheDrive&, unsigned __int64)
+{
+}
 }
 }   // namespace f4m_140d0fae0
 
@@ -740,9 +800,24 @@ void FUN_140d0faf0()
 
 // @f4 0x140d0fb00
 namespace f4m_140d0fb00 {
-// Does nothing (an empty override or callback).
-void FUN_140d0fb00()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Op
+    {
+    public:
+        virtual ~Op();
+    private:
+        virtual void OnValid(CacheDrive&);   // slot 1 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x140d0fb00
+void CacheDrive::Op::OnValid(CacheDrive&)
+{
+}
 }
 }   // namespace f4m_140d0fb00
 

@@ -219,89 +219,160 @@ bool FUN_14010d530(void* self, unsigned char a1)
 
 // @f4 0x14010d570
 namespace f4m_14010d570 {
-extern float DAT_143851eec;
+class bhkWorld;
 
-void FUN_14010d570(float value)
+extern float DAT_143851eec;   // bhkWorld::fMaxPickTime
+
+class bhkWorld
 {
-    DAT_143851eec = value;
+public:
+    static void SetMaxPickTimeNormal(float afTime);
+};
+
+// src: PC_PDB_2019 0x14010d570
+void bhkWorld::SetMaxPickTimeNormal(float afTime)
+{
+    DAT_143851eec = afTime;
 }
 }   // namespace f4m_14010d570
 
 // @f4 0x14010d580
 namespace f4m_14010d580 {
-extern float DAT_143851ef0;
+class bhkWorld;
 
-void FUN_14010d580(float value)
+extern float DAT_143851ef0;   // bhkWorld::fMaxPickTimeVATS
+
+class bhkWorld
 {
-    DAT_143851ef0 = value;
+public:
+    static void SetMaxPickTimeVATS(float afTime);
+};
+
+// src: PC_PDB_2019 0x14010d580
+void bhkWorld::SetMaxPickTimeVATS(float afTime)
+{
+    DAT_143851ef0 = afTime;
 }
 }   // namespace f4m_14010d580
 
 // @f4 0x14010d590
 namespace f4m_14010d590 {
-extern float DAT_146543df0;
+class bhkCharacterController;
 
-void FUN_14010d590(float value)
+extern float DAT_146543df0;   // bhkCharacterController::fMinHurtfulMass
+
+class bhkCharacterController
 {
-    DAT_146543df0 = value;
+public:
+    static void SetMinHurtfulMass(float afValue);
+};
+
+// src: PC_PDB_2019 0x14010d590
+void bhkCharacterController::SetMinHurtfulMass(float afValue)
+{
+    DAT_146543df0 = afValue;
 }
 }   // namespace f4m_14010d590
 
 // @f4 0x14010d5a0
 namespace f4m_14010d5a0 {
-extern float DAT_1438532a8;
+class bhkCharacterController;
 
-void FUN_14010d5a0(float value)
+extern float DAT_1438532a8;   // bhkCharacterController::fMoveLimitMass
+
+class bhkCharacterController
 {
-    DAT_1438532a8 = value;
+public:
+    static void SetMoveLimitMass(float afValue);
+};
+
+// src: PC_PDB_2019 0x14010d5a0
+void bhkCharacterController::SetMoveLimitMass(float afValue)
+{
+    DAT_1438532a8 = afValue;
 }
 }   // namespace f4m_14010d5a0
 
 // @f4 0x14010d5b0
 namespace f4m_14010d5b0 {
-extern float DAT_1438532bc;
+class bhkCharacterController;
 
-void FUN_14010d5b0(float value)
+extern float DAT_1438532bc;   // bhkCharacterController::fMultipleStepSpeedSquared
+
+class bhkCharacterController
 {
-    DAT_1438532bc = value;
+public:
+    static void SetMultipleStepSpeed(float afValue);
+};
+
+// src: PC_PDB_2019 0x14010d5b0
+void bhkCharacterController::SetMultipleStepSpeed(float afValue)
+{
+    DAT_1438532bc = afValue;
 }
 }   // namespace f4m_14010d5b0
 
 // @f4 0x14010d5c0
 namespace f4m_14010d5c0 {
-extern "C" char DAT_145adbfa4;
+class MainMenu;
 
-// src: reasoned - stores a byte into a global
-void FUN_14010d5c0(char value)
+extern bool DAT_145adbfa4;   // MainMenu::bNewGameSelected
+
+class MainMenu
 {
-    DAT_145adbfa4 = value;
+public:
+    static void SetNewGameSelected(bool abFlag);
+};
+
+// src: PC_PDB_2019 0x14010d5c0
+void MainMenu::SetNewGameSelected(bool abFlag)
+{
+    DAT_145adbfa4 = abFlag;
 }
 }   // namespace f4m_14010d5c0
 
 // @f4 0x14010d5d0
 namespace f4m_14010d5d0 {
-struct SetterTarget {
-    void* unk00;   // 0x00
-    void* unk08;   // 0x08
-    void* value;   // 0x10
+class TES
+{
+public:
+    class ParticleObjectCache
+    {
+    public:
+        void SetNext(TES::ParticleObjectCache* apNext);
+
+        char pad00[0x10];
+        TES::ParticleObjectCache* pNext;   // 0x10
+    };
+
 };
 
-void FUN_14010d5d0(SetterTarget* self, void* value)
+// src: PC_PDB_2019 0x14010d5d0
+void TES::ParticleObjectCache::SetNext(TES::ParticleObjectCache* apNext)
 {
-    self->value = value;
+    pNext = apNext;
 }
 }   // namespace f4m_14010d5d0
 
 // @f4 0x14010d5e0
 namespace f4m_14010d5e0 {
-// FUN_14010d5e0: 27 bytes. Sets or clears one bit of a global bit field.
+class TESObjectCELL;
 
-extern "C" unsigned int DAT_1459d6be0;
+extern int DAT_1459d6be0;   // TESObjectCELL::iNodeCullFlags
 
-void FUN_14010d5e0(unsigned int bit, bool value)
+class TESObjectCELL
 {
-    unsigned int mask = 1u << bit;
-    if (value)
+public:
+    enum CELL_CULL_NODE : int;
+
+    static void SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal);
+};
+
+// src: PC_PDB_2019 0x14010d5e0
+void TESObjectCELL::SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal)
+{
+    unsigned int mask = 1u << aiNode;
+    if (abVal)
         DAT_1459d6be0 |= mask;
     else
         DAT_1459d6be0 &= ~mask;
@@ -540,26 +611,47 @@ void SetQwordBitAt108Mask40000000(uint64_t* fields, bool enabled) {
 
 // @f4 0x14010d800
 namespace f4m_14010d800 {
-struct Obj {
-    char m_pad[0x140];
-    int m_value;
+class BSPortalGraphEntry
+{
+public:
+    virtual ~BSPortalGraphEntry();
+    void SetWorldID(unsigned int auiWorldID);
+
+    char pad08[0x138];
+    unsigned int uiWorldID;   // 0x140
 };
 
-void FUN_14010d800(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14010d800
+void BSPortalGraphEntry::SetWorldID(unsigned int auiWorldID)
+{
+    uiWorldID = auiWorldID;
+}
 }   // namespace f4m_14010d800
 
 // @f4 0x14010d810
 namespace f4m_14010d810 {
-// Does nothing (an empty override or callback).
-void FUN_14010d810()
+class BSPerformanceTimer
+{
+public:
+    void Start();
+};
+
+// src: PC_PDB_2019 0x14010d810
+void BSPerformanceTimer::Start()
 {
 }
 }   // namespace f4m_14010d810
 
 // @f4 0x14010d820
 namespace f4m_14010d820 {
-// Does nothing (an empty override or callback).
-void FUN_14010d820()
+class BSPerformanceTimer
+{
+public:
+    void Stop();
+};
+
+// src: PC_PDB_2019 0x14010d820
+void BSPerformanceTimer::Stop()
 {
 }
 }   // namespace f4m_14010d820

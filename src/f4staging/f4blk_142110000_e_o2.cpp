@@ -978,10 +978,20 @@ bool FUN_14211e960(SelfLinkedEntry* entry) {
 
 // @f4 0x14211e970
 namespace f4m_14211e970 {
-// Always true (a trivial override).
-bool FUN_14211e970()
+namespace Scaleform {
+namespace HeapMH {
+class AllocEngineMH
+{
+public:
+    bool IsValid() const;
+};
+
+// src: PC_PDB_2019 0x14211e970
+bool AllocEngineMH::IsValid() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14211e970
 

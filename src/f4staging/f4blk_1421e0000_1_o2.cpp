@@ -226,17 +226,25 @@ uint64_t FUN_1421e1110(int64_t argument1)
 
 // @f4 0x1421e1150
 namespace f4m_1421e1150 {
-struct TargetObject {
-    void* field00;
-    void* field08;
-    void* field10;
-    void* field18;
-    void* field20;
-    void* field28;
-    void* field30;
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
+{
+public:
+    virtual ~TreeCacheNode();
+    TreeCacheNode* GetParent() const;
+
+    char pad08[0x28];
+    TreeCacheNode* pParent;   // 0x30
 };
 
-void* FUN_1421e1150(TargetObject* self) { return self->field30; }
+// src: PC_PDB_2019 0x1421e1150
+TreeCacheNode* TreeCacheNode::GetParent() const
+{
+    return pParent;
+}
+}
+}
 }   // namespace f4m_1421e1150
 
 // @f4 0x1421e1160
@@ -329,11 +337,22 @@ extern "C" int FUN_1421e11f0(void* pThis)
 
 // @f4 0x1421e1200
 namespace f4m_1421e1200 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_1421e1200()
+namespace Scaleform {
+namespace Render {
+enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
+
+class OrigScale9ParentState
 {
-    return 8;
+public:
+    static StateType GetType_Static();
+};
+
+// src: PC_PDB_2019 0x1421e1200
+StateType OrigScale9ParentState::GetType_Static()
+{
+    return State_OrigScale9Parent;
+}
+}
 }
 }   // namespace f4m_1421e1200
 
@@ -654,29 +673,59 @@ void FUN_1421e1550(Object_1421e1550* obj, uint32_t flags)
 
 // @f4 0x1421e1610
 namespace f4m_1421e1610 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+class BundleEntry
 {
-    uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
+public:
+    char pad00[0x30];
+    bool Removed;   // 0x30
 };
 
-void FUN_142361b40(void*);
-
-void FUN_1421e1610(Object* apArg1)
+class TreeCacheNode
 {
-    FUN_142361b40(apArg1);
-    apArg1->ma0 = 1;
+public:
+    virtual ~TreeCacheNode();
+    virtual void HandleRemoveNode();   // slot 3 in the game
+
+    char pad08[0x68];
+};
+
+class TreeCacheMeshBase : public TreeCacheNode
+{
+public:
+    virtual void HandleRemoveNode();   // slot 3 in the game
+
+    BundleEntry SorterShapeNode;   // 0x70
+};
+
+// src: PC_PDB_2019 0x1421e1610
+void TreeCacheMeshBase::HandleRemoveNode()
+{
+    TreeCacheNode::HandleRemoveNode();
+    SorterShapeNode.Removed = true;
+}
+}
 }
 }   // namespace f4m_1421e1610
 
 // @f4 0x1421e1690
 namespace f4m_1421e1690 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421e1690()
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
+{
+public:
+    virtual ~TreeCacheNode();
+    virtual bool IsPatternChainValid() const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1421e1690
+bool TreeCacheNode::IsPatternChainValid() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_1421e1690
 

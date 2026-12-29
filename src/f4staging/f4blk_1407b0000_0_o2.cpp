@@ -58,12 +58,17 @@ void FUN_1407b0040(Object* apThis)
 
 // @f4 0x1407b03a0
 namespace f4m_1407b03a0 {
-void FUN_1407afe80();
-
-void FUN_1407b03a0(void)
+class BGSDistantTreeBlock
 {
-    FUN_1407afe80();
-    return;
+public:
+    void ClearTrees();
+    void Detach();
+};
+
+// src: PC_PDB_2019 0x1407b03a0
+void BGSDistantTreeBlock::Detach()
+{
+    ClearTrees();
 }
 }   // namespace f4m_1407b03a0
 

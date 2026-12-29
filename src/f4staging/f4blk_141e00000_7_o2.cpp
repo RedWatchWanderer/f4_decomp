@@ -163,9 +163,17 @@ void* FUN_141e07140(__int64, void* p)
 
 // @f4 0x141e07150
 namespace f4m_141e07150 {
-extern unsigned char DAT_146575470[];
+class hkClass;
 
-void* FUN_141e07150()
+extern const hkClass DAT_146575470;   // hclBufferUsageClass
+
+struct hclBufferUsage
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e07150
+const hkClass& hclBufferUsage::staticClass()
 {
     return DAT_146575470;
 }
@@ -180,9 +188,17 @@ void FUN_141e07160() {
 
 // @f4 0x141e07170
 namespace f4m_141e07170 {
-extern unsigned char DAT_1465754c0[];
+class hkClass;
 
-void* FUN_141e07170()
+extern const hkClass DAT_1465754c0;   // hknpTyremarkPointClass
+
+struct hknpTyremarkPoint
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e07170
+const hkClass& hknpTyremarkPoint::staticClass()
 {
     return DAT_1465754c0;
 }
@@ -190,9 +206,18 @@ void* FUN_141e07170()
 
 // @f4 0x141e07180
 namespace f4m_141e07180 {
-extern unsigned char DAT_146575590[];
+class hkClass;
 
-void* FUN_141e07180()
+extern const hkClass DAT_146575590;   // hknpTyremarksWheelClass
+
+class hknpTyremarksWheel
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e07180
+const hkClass& hknpTyremarksWheel::staticClass()
 {
     return DAT_146575590;
 }
@@ -200,9 +225,18 @@ void* FUN_141e07180()
 
 // @f4 0x141e07190
 namespace f4m_141e07190 {
-extern unsigned char DAT_146575510[];
+class hkClass;
 
-void* FUN_141e07190()
+extern const hkClass DAT_146575510;   // hknpTyremarksInfoClass
+
+class hknpTyremarksInfo
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e07190
+const hkClass& hknpTyremarksInfo::staticClass()
 {
     return DAT_146575510;
 }

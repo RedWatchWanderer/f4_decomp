@@ -34,14 +34,20 @@ void FUN_14012e470(Object* apThis, unsigned int auiArg1, unsigned char auiArg2)
 
 // @f4 0x14012ed60
 namespace f4m_14012ed60 {
-struct Object
+class BSFile;
+
+class TESFile
 {
-    uint8_t unknown000[0x50];
-    uint64_t unknown050;
+public:
+    bool IsOpen();
+
+    char pad00[0x50];
+    BSFile* m_pFile;   // 0x50
 };
 
-bool FUN_14012ed60(Object* object)
+// src: PC_PDB_2019 0x14012ed60
+bool TESFile::IsOpen()
 {
-    return object->unknown050 != 0;
+    return m_pFile != NULL;
 }
 }   // namespace f4m_14012ed60

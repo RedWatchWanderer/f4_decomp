@@ -359,8 +359,29 @@ namespace Scaleform
 
 // @f4 0x142292b60
 namespace f4m_142292b60 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142292b60() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class EditorKitBase;
+
+class DocView
+{
+public:
+    class DocumentListener
+    {
+    public:
+        virtual ~DocumentListener();
+        virtual void Editor_OnChanged(EditorKitBase&);   // slot 9 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x142292b60
+void DocView::DocumentListener::Editor_OnChanged(EditorKitBase&)
+{
+}
+}
+}
 }
 }   // namespace f4m_142292b60
 
@@ -526,8 +547,29 @@ wchar_t DocView::DocumentListener::Editor_OnCharacter(EditorKitBase&, wchar_t sr
 
 // @f4 0x142292c10
 namespace f4m_142292c10 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142292c10() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class EditorKitBase;
+
+class DocView
+{
+public:
+    class DocumentListener
+    {
+    public:
+        virtual ~DocumentListener();
+        virtual void Editor_OnCursorBlink(EditorKitBase&, bool cursorState);   // slot 11 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x142292c10
+void DocView::DocumentListener::Editor_OnCursorBlink(EditorKitBase&, bool cursorState)
+{
+}
+}
+}
 }
 }   // namespace f4m_142292c10
 
@@ -555,8 +597,29 @@ void FUN_142292c20(__int64 self, __int64 editor, __int64 third, __int64 fourth)
 
 // @f4 0x142292c50
 namespace f4m_142292c50 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142292c50() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class EditorKitBase;
+
+class DocView
+{
+public:
+    class DocumentListener
+    {
+    public:
+        virtual ~DocumentListener();
+        virtual void Editor_OnCursorMoved(EditorKitBase&);   // slot 10 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x142292c50
+void DocView::DocumentListener::Editor_OnCursorMoved(EditorKitBase&)
+{
+}
+}
+}
 }
 }   // namespace f4m_142292c50
 
@@ -584,10 +647,30 @@ void FUN_142292c60(__int64 self, __int64 editor, __int64 third, __int64 fourth)
 
 // @f4 0x142292c90
 namespace f4m_142292c90 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142292c90()
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class EditorKitBase;
+
+class DocView
+{
+public:
+    class DocumentListener
+    {
+    public:
+        virtual ~DocumentListener();
+        virtual bool Editor_OnInsertingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len, const wchar_t*);   // slot 12 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x142292c90
+bool DocView::DocumentListener::Editor_OnInsertingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len, const wchar_t*)
 {
     return true;
+}
+}
+}
 }
 }   // namespace f4m_142292c90
 
@@ -699,10 +782,30 @@ unsigned int Scaleform::Render::Text::DocView::DocumentListener::Editor_OnKey(cl
 
 // @f4 0x142292d20
 namespace f4m_142292d20 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142292d20()
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class EditorKitBase;
+
+class DocView
+{
+public:
+    class DocumentListener
+    {
+    public:
+        virtual ~DocumentListener();
+        virtual bool Editor_OnRemovingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len);   // slot 13 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x142292d20
+bool DocView::DocumentListener::Editor_OnRemovingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len)
 {
     return true;
+}
+}
+}
 }
 }   // namespace f4m_142292d20
 

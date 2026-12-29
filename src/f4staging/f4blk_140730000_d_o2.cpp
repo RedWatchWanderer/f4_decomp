@@ -626,8 +626,14 @@ int FUN_14073db80(int* field)
 
 // @f4 0x14073db90
 namespace f4m_14073db90 {
-// Always true (a trivial override).
-bool FUN_14073db90()
+class NavMesh
+{
+public:
+    bool CanChangeNavmesh();
+};
+
+// src: PC_PDB_2019 0x14073db90
+bool NavMesh::CanChangeNavmesh()
 {
     return true;
 }
@@ -692,8 +698,14 @@ void FUN_14073dba0_Object::FUN_14073dba0()
 
 // @f4 0x14073dbc0
 namespace f4m_14073dbc0 {
-// Does nothing (an empty override or callback).
-void FUN_14073dbc0()
+class NavMesh
+{
+public:
+    void OnNavmeshErrorDetected();
+};
+
+// src: PC_PDB_2019 0x14073dbc0
+void NavMesh::OnNavmeshErrorDetected()
 {
 }
 }   // namespace f4m_14073dbc0

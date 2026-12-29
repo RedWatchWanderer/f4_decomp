@@ -5,15 +5,31 @@
 
 // @f4 0x14213b320
 namespace f4m_14213b320 {
-struct Obj_14213b320
+namespace Scaleform {
+namespace Render {
+class ImageData
 {
-    char pad[44];
-    int f;
+public:
+    char pad00[0x4];
+    unsigned int Use;   // 0x4
 };
 
-int FUN_14213b320(Obj_14213b320* p)
+class RawImage
 {
-    return p->f;
+public:
+    virtual ~RawImage();
+    virtual unsigned int GetUse() const;   // slot 12 in the game
+
+    char pad08[0x20];
+    ImageData Data;   // 0x28
+};
+
+// src: PC_PDB_2019 0x14213b320
+unsigned int RawImage::GetUse() const
+{
+    return Data.Use;
+}
+}
 }
 }   // namespace f4m_14213b320
 
@@ -115,8 +131,22 @@ unsigned long ImageData::GetWidth() const
 
 // @f4 0x14213b360
 namespace f4m_14213b360 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213b360() {
+namespace Scaleform {
+namespace Render {
+class TextureManager;
+
+class ImageUpdate
+{
+public:
+    virtual ~ImageUpdate();
+    virtual void HandleUpdate(TextureManager* pmanager);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14213b360
+void ImageUpdate::HandleUpdate(TextureManager* pmanager)
+{
+}
+}
 }
 }   // namespace f4m_14213b360
 
@@ -440,8 +470,22 @@ void FUN_14213b5f0(void* self, int a, int b, uint8_t c)
 
 // @f4 0x14213b640
 namespace f4m_14213b640 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213b640() {
+namespace Scaleform {
+namespace Render {
+struct ImageSwizzlerContext;
+
+class ImageSwizzler
+{
+public:
+    virtual ~ImageSwizzler();
+    virtual void Initialize(ImageSwizzlerContext&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14213b640
+void ImageSwizzler::Initialize(ImageSwizzlerContext&)
+{
+}
+}
 }
 }   // namespace f4m_14213b640
 
@@ -586,11 +630,23 @@ bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
 
 // @f4 0x14213b710
 namespace f4m_14213b710 {
-// src: REASONED (no name in the shared symbol map; range-checks a 12-bit field)
-bool FUN_14213b710(unsigned int value)
+namespace Scaleform {
+namespace Render {
+enum ImageFormat : int;
+
+class ImageData
 {
-    const unsigned int field = value & 0xfff;
+public:
+    static bool IsFormatCompressed(ImageFormat format);
+};
+
+// src: PC_PDB_2019 0x14213b710
+bool ImageData::IsFormatCompressed(ImageFormat format)
+{
+    const unsigned int field = format & 0xfff;
     return field >= 50 && field <= 65;
+}
+}
 }
 }   // namespace f4m_14213b710
 
@@ -624,15 +680,42 @@ bool FUN_14213b740()
 
 // @f4 0x14213b750
 namespace f4m_14213b750 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213b750() {
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Size;
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace BGSTextureUseDebug {
+// src: PC_PDB_2019 0x14213b750
+void LogTextureUse(const char*, Scaleform::Render::Size<unsigned long> const&)
+{
+}
+}
+}
 }
 }   // namespace f4m_14213b750
 
 // @f4 0x14213b760
 namespace f4m_14213b760 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213b760() {
+namespace Scaleform {
+namespace Render {
+class Texture;
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace BGSTextureUseDebug {
+// src: PC_PDB_2019 0x14213b760
+void LogTextureUse(const char*, const Scaleform::Render::Texture&)
+{
+}
+}
+}
 }
 }   // namespace f4m_14213b760
 
@@ -719,10 +802,23 @@ namespace Scaleform { namespace Render
 
 // @f4 0x14213b8c0
 namespace f4m_14213b8c0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14213b8c0()
+namespace Scaleform {
+namespace Render {
+class ImageData;
+
+class SubImage
+{
+public:
+    virtual ~SubImage();
+    virtual bool Map(ImageData*, unsigned int, unsigned int);   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x14213b8c0
+bool SubImage::Map(ImageData*, unsigned int, unsigned int)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14213b8c0
 

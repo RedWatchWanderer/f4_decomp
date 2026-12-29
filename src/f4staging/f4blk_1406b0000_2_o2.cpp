@@ -1154,12 +1154,21 @@ const BSFixedString& BGSPackageDataTopic::GetTypeName() const
 
 // @f4 0x1406b2d90
 namespace f4m_1406b2d90 {
-extern void* DAT_145a03030;
+class BGSPackageDataTopic;
+class BSFixedString;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a03030.
-void* FUN_1406b2d90()
+extern BSFixedString DAT_145a03030;   // BGSPackageDataTopic::Type
+
+class BGSPackageDataTopic
 {
-    return &DAT_145a03030;
+public:
+    static const BSFixedString& QTypeS();
+};
+
+// src: PC_PDB_2019 0x1406b2d90
+const BSFixedString& BGSPackageDataTopic::QTypeS()
+{
+    return DAT_145a03030;
 }
 }   // namespace f4m_1406b2d90
 

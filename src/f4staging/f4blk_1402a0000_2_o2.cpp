@@ -441,23 +441,45 @@ uint64_t FUN_1402a2620(uint64_t arg1)
 
 // @f4 0x1402a2660
 namespace f4m_1402a2660 {
-void FUN_140152130();
-
-void FUN_1402a2660(void)
+class TESForm
 {
-    FUN_140152130();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+class BGSAttractionRule : public TESForm
+{
+public:
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1402a2660
+void BGSAttractionRule::InitializeData()
+{
+    TESForm::InitializeData();
 }
 }   // namespace f4m_1402a2660
 
 // @f4 0x1402a2670
 namespace f4m_1402a2670 {
-void FUN_140152220();
-
-void FUN_1402a2670(void)
+class TESForm
 {
-    FUN_140152220();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void ClearData();   // slot 8 in the game
+};
+
+class BGSAttractionRule : public TESForm
+{
+public:
+    virtual void ClearData();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1402a2670
+void BGSAttractionRule::ClearData()
+{
+    TESForm::ClearData();
 }
 }   // namespace f4m_1402a2670
 

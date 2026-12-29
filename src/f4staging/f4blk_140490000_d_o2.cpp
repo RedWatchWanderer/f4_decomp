@@ -261,77 +261,97 @@ void FUN_14049d660()
 
 // @f4 0x14049d670
 namespace f4m_14049d670 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class TESObjectREFR;
+
+class FindClosestLandingZoneFunctor
+{
+public:
+    TESObjectREFR* QClosestCrashMarker() const;
+
+    char pad00[0x20];
+    TESObjectREFR* pClosestCrashMarker;   // 0x20
 };
 
-void* FUN_14049d670(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x14049d670
+TESObjectREFR* FindClosestLandingZoneFunctor::QClosestCrashMarker() const
+{
+    return pClosestCrashMarker;
 }
 }   // namespace f4m_14049d670
 
 // @f4 0x14049d680
 namespace f4m_14049d680 {
-// src: reasoned name - the owner of the float this accessor returns.
-class FieldHolder
+class FindClosestLandingZoneFunctor
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    float unk18;
+    float QClosestCrashMarkerDistanceSquared() const;
+
+    char pad00[0x18];
+    float fClosestCrashMarkerDistanceSquared;   // 0x18
 };
 
-float FUN_14049d680(FieldHolder* object)
+// src: PC_PDB_2019 0x14049d680
+float FindClosestLandingZoneFunctor::QClosestCrashMarkerDistanceSquared() const
 {
-    return object->unk18;
+    return fClosestCrashMarkerDistanceSquared;
 }
 }   // namespace f4m_14049d680
 
 // @f4 0x14049d690
 namespace f4m_14049d690 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+class TESObjectREFR;
+
+class FindClosestLandingZoneFunctor
+{
+public:
+    TESObjectREFR* QClosestLandMarker() const;
+
+    char pad00[0x10];
+    TESObjectREFR* pClosestLandMarker;   // 0x10
 };
 
-void* FUN_14049d690(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14049d690
+TESObjectREFR* FindClosestLandingZoneFunctor::QClosestLandMarker() const
+{
+    return pClosestLandMarker;
 }
 }   // namespace f4m_14049d690
 
 // @f4 0x14049d6a0
 namespace f4m_14049d6a0 {
-// src: reasoned name - the owner of the float this accessor returns.
-class TimedValueHolder
+class FindClosestLandingZoneFunctor
 {
 public:
-    uint64_t unk00;
-    float unk08;
-    float unk0C;
+    float QClosestLandMarkerDistanceSquared() const;
+
+    char pad00[0xc];
+    float fClosestLandMarkerDistanceSquared;   // 0xC
 };
 
-float FUN_14049d6a0(TimedValueHolder* object)
+// src: PC_PDB_2019 0x14049d6a0
+float FindClosestLandingZoneFunctor::QClosestLandMarkerDistanceSquared() const
 {
-    return object->unk0C;
+    return fClosestLandMarkerDistanceSquared;
 }
 }   // namespace f4m_14049d6a0
 
 // @f4 0x14049d6b0
 namespace f4m_14049d6b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+class TESObjectREFR;
+
+class FindClosestPerchFunctor
+{
+public:
+    TESObjectREFR* QClosestPerch() const;
+
+    char pad00[0x10];
+    TESObjectREFR* pClosestPerch;   // 0x10
 };
 
-void* FUN_14049d6b0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14049d6b0
+TESObjectREFR* FindClosestPerchFunctor::QClosestPerch() const
+{
+    return pClosestPerch;
 }
 }   // namespace f4m_14049d6b0
 

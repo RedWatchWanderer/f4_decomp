@@ -5,8 +5,20 @@
 
 // @f4 0x1420cd1f0
 namespace f4m_1420cd1f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420cd1f0() {
+namespace Scaleform {
+namespace Render {
+class ShapeDataInterface
+{
+public:
+    virtual ~ShapeDataInterface();
+    virtual void Rewind() const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1420cd1f0
+void ShapeDataInterface::Rewind() const
+{
+}
+}
 }
 }   // namespace f4m_1420cd1f0
 

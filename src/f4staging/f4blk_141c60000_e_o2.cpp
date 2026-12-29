@@ -270,12 +270,25 @@ void NiPSysDragFieldModifier::LinkObject(NiStream& kStream)
 
 // @f4 0x141c6e270
 namespace f4m_141c6e270 {
-void FUN_141c80450();
+class NiStream;
 
-void FUN_141c6e270(void)
+class NiPSysFieldModifier
 {
-    FUN_141c80450();
-    return;
+public:
+    virtual ~NiPSysFieldModifier();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysDragFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c6e270
+bool NiPSysDragFieldModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c6e270
 
@@ -592,13 +605,20 @@ void Effect_FadeParticles(Effect* self, float value, ParticleArray* array)
 
 // @f4 0x141c6eec0
 namespace f4m_141c6eec0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6e360();
+class NiObject;
 
-void FUN_141c6eec0(void)
+class NiPSysDragFieldModifier
 {
-    FUN_141c6e360();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysDragFieldModifier {
+// src: PC_PDB_2019 0x141c6eec0
+NiObject* Create()
+{
+    return NiPSysDragFieldModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c6eec0
 

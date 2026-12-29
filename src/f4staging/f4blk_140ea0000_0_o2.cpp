@@ -7,16 +7,33 @@
 
 // @f4 0x140ea0630
 namespace f4m_140ea0630 {
-struct Inner_140ea0630;
-void FUN_140e3c9c0(Inner_140ea0630* inner, void* owner, bool flag);
+class AIProcess;
 
-struct Owner_140ea0630 {
-    char pad[0x300];
-    Inner_140ea0630* inner;
+class Actor
+{
+public:
+    virtual ~Actor();
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
-void FUN_140ea0630(Owner_140ea0630* self) {
-    FUN_140e3c9c0(self->inner, self, true);
+class AIProcess
+{
+public:
+    void Update3dModel(Actor* apActor, bool abQueueUpdate);
+};
+
+class PlayerCharacter : public Actor
+{
+public:
+    void UpdatePlayer3d();
+};
+
+// src: PC_PDB_2019 0x140ea0630
+void PlayerCharacter::UpdatePlayer3d()
+{
+    pCurrentProcess->Update3dModel(this, true);
 }
 }   // namespace f4m_140ea0630
 

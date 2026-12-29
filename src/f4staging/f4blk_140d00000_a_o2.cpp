@@ -142,31 +142,55 @@ void* FUN_140d0a2a0(BGSSaveGameBuffer* p, unsigned int uiFlags)
 
 // @f4 0x140d0a340
 namespace f4m_140d0a340 {
-class BGSSaveGameBuffer;
+class Actor;
 
-int FUN_140d0a340(const BGSSaveGameBuffer*)
+class BGSSaveGameBuffer
 {
-    return 0;
+public:
+    virtual ~BGSSaveGameBuffer();
+    virtual Actor* GetActor();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140d0a340
+Actor* BGSSaveGameBuffer::GetActor()
+{
+    return NULL;
 }
 }   // namespace f4m_140d0a340
 
 // @f4 0x140d0a350
 namespace f4m_140d0a350 {
-class BGSSaveGameBuffer;
+class TESForm;
 
-int FUN_140d0a350(const BGSSaveGameBuffer*)
+class BGSSaveGameBuffer
 {
-    return 0;
+public:
+    virtual ~BGSSaveGameBuffer();
+    virtual TESForm* GetForm();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140d0a350
+TESForm* BGSSaveGameBuffer::GetForm()
+{
+    return NULL;
 }
 }   // namespace f4m_140d0a350
 
 // @f4 0x140d0a360
 namespace f4m_140d0a360 {
-class BGSSaveGameBuffer;
+class TESObjectREFR;
 
-int FUN_140d0a360(const BGSSaveGameBuffer*)
+class BGSSaveGameBuffer
 {
-    return 0;
+public:
+    virtual ~BGSSaveGameBuffer();
+    virtual TESObjectREFR* GetReference();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140d0a360
+TESObjectREFR* BGSSaveGameBuffer::GetReference()
+{
+    return NULL;
 }
 }   // namespace f4m_140d0a360
 

@@ -29,25 +29,35 @@ void FUN_1421e61e0(void)
 
 // @f4 0x1421e61f0
 namespace f4m_1421e61f0 {
-struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+class MovieImpl;
 
-struct Object
+class ASMovieRootBase
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+public:
+    virtual ~ASMovieRootBase();
+
+    char pad08[0x8];
+    MovieImpl* pMovieImpl;   // 0x10
 };
 
-struct Object2
+class DisplayObjectBase
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
+public:
+    virtual ~DisplayObjectBase();
+    MovieImpl* GetMovieImpl() const;
+
+    char pad08[0x18];
+    ASMovieRootBase* pASRoot;   // 0x20
 };
 
-
-void* FUN_1421e61f0(Object* apArg1)
+// src: PC_PDB_2019 0x1421e61f0
+MovieImpl* DisplayObjectBase::GetMovieImpl() const
 {
-    return apArg1->m20->m10;
+    return pASRoot->pMovieImpl;
+}
+}
 }
 }   // namespace f4m_1421e61f0
 

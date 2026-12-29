@@ -952,53 +952,61 @@ void MagicCaster::SetDualCasting(bool /*abDualCasting*/)
 
 // @f4 0x1400b5e00
 namespace f4m_1400b5e00 {
-// A record whose status word sits at 0x30.
-struct StatusRecord
+class ExtraMissingRefIDs
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t status;                 // 0x30
+public:
+    virtual ~ExtraMissingRefIDs();
+    void SetEnableParentID(unsigned int auiID);
+
+    char pad08[0x28];
+    unsigned int uiEnableParentID;   // 0x30
 };
 
-// Sets the record's status word.
-void FUN_1400b5e00(StatusRecord* record, uint32_t status)
+// src: PC_PDB_2019 0x1400b5e00
+void ExtraMissingRefIDs::SetEnableParentID(unsigned int auiID)
 {
-    record->status = status;
+    uiEnableParentID = auiID;
 }
 }   // namespace f4m_1400b5e00
 
 // @f4 0x1400b5e10
 namespace f4m_1400b5e10 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1400b5e10 {
-    uint8_t unknown0[24];
-    bool value;
+class ExtraEssentialProtected
+{
+public:
+    enum Status : char;
+
+    virtual ~ExtraEssentialProtected();
+    void SetEssential(ExtraEssentialProtected::Status aStatus);
+
+    char pad08[0x10];
+    ExtraEssentialProtected::Status Essential;   // 0x18
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1400b5e10(Owner_1400b5e10* self, bool value) { self->value = value; }
+// src: PC_PDB_2019 0x1400b5e10
+void ExtraEssentialProtected::SetEssential(ExtraEssentialProtected::Status aStatus)
+{
+    Essential = aStatus;
+}
 }   // namespace f4m_1400b5e10
 
 // @f4 0x1400b5e20
 namespace f4m_1400b5e20 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1400b5e20 {
-    uint8_t unknown0[18];
-    bool value;
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+    void SetExtraType(unsigned char acType);
+
+    char pad08[0xa];
+    unsigned char cEtype;   // 0x12
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1400b5e20(Owner_1400b5e20* self, bool value) { self->value = value; }
+// src: PC_PDB_2019 0x1400b5e20
+void BSExtraData::SetExtraType(unsigned char acType)
+{
+    cEtype = acType;
+}
 }   // namespace f4m_1400b5e20
 
 // @f4 0x1400b5e30
@@ -1009,40 +1017,61 @@ void SetFlagMask_1400b5e30(Flags18* s, uint32_t mask, bool set) { if (set) s->fl
 
 // @f4 0x1400b5e40
 namespace f4m_1400b5e40 {
-void FUN_1400b5e40(int64_t argument1,uint16_t argument2,char argument3)
+class BSExtraData
 {
-  *(uint16_t *)(argument1 + 0x10) = argument3 != '\0'
-    ? (*(uint16_t *)(argument1 + 0x10) | argument2)
-    : (*(uint16_t *)(argument1 + 0x10) & ~argument2);
-  return;
+public:
+    virtual ~BSExtraData();
+    void SetFlags(unsigned short ausFlags, bool abTF);
+
+    char pad08[0x8];
+    unsigned short usFlags;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1400b5e40
+void BSExtraData::SetFlags(unsigned short ausFlags, bool abTF)
+{
+    usFlags = abTF != '\0'
+      ? (usFlags | ausFlags)
+      : (usFlags & ~ausFlags);
 }
 }   // namespace f4m_1400b5e40
 
 // @f4 0x1400b5e60
 namespace f4m_1400b5e60 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1400b5e60 {
-    uint8_t unknown0[16];
-    bool value;
+class MapMarkerData
+{
+public:
+    void SetFlags(unsigned char acFlags);
+
+    char pad00[0x10];
+    unsigned char cFlags;   // 0x10
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1400b5e60(Owner_1400b5e60* self, bool value) { self->value = value; }
+// src: PC_PDB_2019 0x1400b5e60
+void MapMarkerData::SetFlags(unsigned char acFlags)
+{
+    cFlags = acFlags;
+}
 }   // namespace f4m_1400b5e60
 
 // @f4 0x1400b5e70
 namespace f4m_1400b5e70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class TESForm;
+
+class BGSSaveFormBuffer
+{
+public:
+    virtual ~BGSSaveFormBuffer();
+    void SetForm(TESForm* apForm);
+
+    char pad08[0x20];
+    TESForm* pForm;   // 0x28
 };
 
-void FUN_1400b5e70(UnkObject* self, void* value) {
-    self->unk28 = value;
+// src: PC_PDB_2019 0x1400b5e70
+void BGSSaveFormBuffer::SetForm(TESForm* apForm)
+{
+    pForm = apForm;
 }
 }   // namespace f4m_1400b5e70
 
@@ -1070,11 +1099,22 @@ void FUN_1400b5e80(Self_1400b5e80* self, unsigned int index, Src_1400b5e80* src)
 
 // @f4 0x1400b5ea0
 namespace f4m_1400b5ea0 {
-void FUN_1401547a0(unsigned __int64, unsigned int, unsigned int);
-
-void FUN_1400b5ea0(unsigned __int64 auiArg0, unsigned char auiArg1)
+class TESForm
 {
-	FUN_1401547a0(auiArg0, 4, (unsigned char)auiArg1);
+public:
+    void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    void SetHasAttachData(bool abVal);
+};
+
+// src: PC_PDB_2019 0x1400b5ea0
+void TESObjectREFR::SetHasAttachData(bool abVal)
+{
+    SetInGameFormFlags(4, (unsigned char)abVal);
 }
 }   // namespace f4m_1400b5ea0
 
@@ -1182,15 +1222,22 @@ void FUN_1400b5f40(Obj* self, void* v) { self->m_value = v; }
 
 // @f4 0x1400b5f50
 namespace f4m_1400b5f50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class OcclusionPlaneLinkedRefData;
+
+class ExtraOcclusionPlaneRefData
+{
+public:
+    virtual ~ExtraOcclusionPlaneRefData();
+    void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* apData);
+
+    char pad08[0x10];
+    OcclusionPlaneLinkedRefData* pData;   // 0x18
 };
 
-void FUN_1400b5f50(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x1400b5f50
+void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* apData)
+{
+    pData = apData;
 }
 }   // namespace f4m_1400b5f50
 
@@ -1219,15 +1266,22 @@ void FUN_1400b5f70(Self1400b5f70* self, int* src) { self->value = *src; }
 
 // @f4 0x1400b5f80
 namespace f4m_1400b5f80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class PatrolRefData;
+
+class ExtraPatrolRefData
+{
+public:
+    virtual ~ExtraPatrolRefData();
+    void SetPatrolRefData(PatrolRefData* apPatrolRefData);
+
+    char pad08[0x10];
+    PatrolRefData* pPatrolData;   // 0x18
 };
 
-void FUN_1400b5f80(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x1400b5f80
+void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* apPatrolRefData)
+{
+    pPatrolData = apPatrolRefData;
 }
 }   // namespace f4m_1400b5f80
 
@@ -1269,15 +1323,22 @@ void SetThirdFlag(Record_1400b5fa0* record, bool enabled)
 
 // @f4 0x1400b5fb0
 namespace f4m_1400b5fb0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class PortalLinkedRefData;
+
+class ExtraPortalRefData
+{
+public:
+    virtual ~ExtraPortalRefData();
+    void SetPortalLinkedRefData(PortalLinkedRefData* apData);
+
+    char pad08[0x10];
+    PortalLinkedRefData* pData;   // 0x18
 };
 
-void FUN_1400b5fb0(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x1400b5fb0
+void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* apData)
+{
+    pData = apData;
 }
 }   // namespace f4m_1400b5fb0
 

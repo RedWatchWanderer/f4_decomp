@@ -340,9 +340,18 @@ void * hkbHandIkControlData::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de9270
 namespace f4m_141de9270 {
-extern unsigned char DAT_14656a780[];
+class hkClass;
 
-void* FUN_141de9270()
+extern const hkClass DAT_14656a780;   // hknpSphereShapeClass
+
+class hknpSphereShape
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de9270
+const hkClass& hknpSphereShape::staticClass()
 {
     return DAT_14656a780;
 }
@@ -879,16 +888,34 @@ void* call_141de95c0(Wrapper_141de95c0* w, uint32_t flags) {
 
 // @f4 0x141de9670
 namespace f4m_141de9670 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141de9670() {
+struct hkGeometry;
+
+class hkcdPlanarEntity
+{
+public:
+    virtual ~hkcdPlanarEntity();
+    virtual void extractGeometry(hkGeometry& geomOut) const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141de9670
+void hkcdPlanarEntity::extractGeometry(hkGeometry& geomOut) const
+{
 }
 }   // namespace f4m_141de9670
 
 // @f4 0x141de9680
 namespace f4m_141de9680 {
-extern unsigned char DAT_14656a950[];
+class hkClass;
 
-void* FUN_141de9680()
+extern const hkClass DAT_14656a950;   // hkbKeyFrameControlDataClass
+
+struct hkbKeyFrameControlData
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de9680
+const hkClass& hkbKeyFrameControlData::staticClass()
 {
     return DAT_14656a950;
 }
@@ -896,9 +923,17 @@ void* FUN_141de9680()
 
 // @f4 0x141de9690
 namespace f4m_141de9690 {
-extern unsigned char DAT_14656a9a0[];
+class hkClass;
 
-void* FUN_141de9690()
+extern const hkClass DAT_14656a9a0;   // hkbRigidBodyRagdollControlDataClass
+
+struct hkbRigidBodyRagdollControlData
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de9690
+const hkClass& hkbRigidBodyRagdollControlData::staticClass()
 {
     return DAT_14656a9a0;
 }
@@ -983,9 +1018,18 @@ void* FUN_141de9710(__int64, void* p)
 
 // @f4 0x141de9720
 namespace f4m_141de9720 {
-extern unsigned char DAT_14656a9f0[];
+class hkClass;
 
-void* FUN_141de9720()
+extern const hkClass DAT_14656a9f0;   // hkcdPlanarGeometryClass
+
+class hkcdPlanarGeometry
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de9720
+const hkClass& hkcdPlanarGeometry::staticClass()
 {
     return DAT_14656a9f0;
 }
@@ -1473,9 +1517,18 @@ void * hkbPoweredRagdollControlData::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de9af0
 namespace f4m_141de9af0 {
-extern unsigned char DAT_14656ad60[];
+class hkClass;
 
-void* FUN_141de9af0()
+extern const hkClass DAT_14656ad60;   // hkcdPlanarSolidClass
+
+class hkcdPlanarSolid
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de9af0
+const hkClass& hkcdPlanarSolid::staticClass()
 {
     return DAT_14656ad60;
 }
@@ -1483,9 +1536,22 @@ void* FUN_141de9af0()
 
 // @f4 0x141de9b00
 namespace f4m_141de9b00 {
-extern unsigned char DAT_14656ac90[];
+class hkClass;
 
-void* FUN_141de9b00()
+extern const hkClass DAT_14656ac90;   // hkcdPlanarSolidNodeStorageClass
+
+class hkcdPlanarSolid
+{
+public:
+    struct NodeStorage
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141de9b00
+const hkClass& hkcdPlanarSolid::NodeStorage::staticClass()
 {
     return DAT_14656ac90;
 }
@@ -1493,9 +1559,22 @@ void* FUN_141de9b00()
 
 // @f4 0x141de9b10
 namespace f4m_141de9b10 {
-extern unsigned char DAT_14656ad10[];
+class hkClass;
 
-void* FUN_141de9b10()
+extern const hkClass DAT_14656ad10;   // hkcdPlanarSolidNodeClass
+
+class hkcdPlanarSolid
+{
+public:
+    struct Node
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141de9b10
+const hkClass& hkcdPlanarSolid::Node::staticClass()
 {
     return DAT_14656ad10;
 }

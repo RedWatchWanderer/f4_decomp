@@ -72,12 +72,20 @@ void NiCamera::FUN_141bae150()
 
 // @f4 0x141bae180
 namespace f4m_141bae180 {
-void FUN_141bac360();
+class NiObject;
 
-void FUN_141bae180(void)
+class NiCamera
 {
-    FUN_141bac360();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiCamera {
+// src: PC_PDB_2019 0x141bae180
+NiObject* Create()
+{
+    return NiCamera::CreateObject();
+}
 }
 }   // namespace f4m_141bae180
 

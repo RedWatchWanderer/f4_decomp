@@ -1002,14 +1002,29 @@ void FUN_140d6be50()
 
 // @f4 0x140d6be90
 namespace f4m_140d6be90 {
-extern uint8_t DAT_145ac65b9;
-extern void* DAT_145ac65c8;
+class TextureUpdateStage;
 
-uint8_t FUN_141caefe0(void*);
+namespace BSTextureStreamer {
+struct TextureModifyBatch;
+}
 
-void FUN_140d6be90()
+extern bool DAT_145ac65b9;   // TextureUpdateStage::bBatchSubmitted
+extern BSTextureStreamer::TextureModifyBatch* DAT_145ac65c8;   // TextureUpdateStage::pCurTextureBatch
+
+class TextureUpdateStage
 {
-    DAT_145ac65b9 |= FUN_141caefe0(DAT_145ac65c8);
+public:
+    static void EndBatch();
+};
+
+namespace BSTextureStreamer {
+bool SubmitBatch(TextureModifyBatch& arBatch);
+}
+
+// src: PC_PDB_2019 0x140d6be90
+void TextureUpdateStage::EndBatch()
+{
+    DAT_145ac65b9 |= BSTextureStreamer::SubmitBatch(*DAT_145ac65c8);
 }
 }   // namespace f4m_140d6be90
 

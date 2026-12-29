@@ -220,8 +220,14 @@ bool BSSmallBlockAllocator::GetPoolStats(MemoryPoolStats* apStats, unsigned int 
 
 // @f4 0x141b1c370
 namespace f4m_141b1c370 {
-// Returns the fixed value 0x40; what the value means is not known yet.
-int FUN_141b1c370()
+class BSSmallBlockAllocator
+{
+public:
+    unsigned int QTotalPools() const;
+};
+
+// src: PC_PDB_2019 0x141b1c370
+unsigned int BSSmallBlockAllocator::QTotalPools() const
 {
     return 0x40;
 }
@@ -249,21 +255,37 @@ extern "C" bool FUN_141b1c380(TargetStruct* self, uint64_t value)
 
 // @f4 0x141b1c3f0
 namespace f4m_141b1c3f0 {
-void FUN_141b1c590(void*, void*, void*, unsigned char);
-
-void FUN_141b1c3f0(void* apArg1, void* apArg2, void* apArg3)
+class BSSmallBlockAllocator
 {
-    FUN_141b1c590(apArg1, apArg2, apArg3, 1);
+public:
+    virtual ~BSSmallBlockAllocator();
+private:
+    void* BaseAllocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAddPages);
+    virtual void* AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141b1c3f0
+void* BSSmallBlockAllocator::AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
+{
+    return BaseAllocate(auiSize, auiAlignment, true);
 }
 }   // namespace f4m_141b1c3f0
 
 // @f4 0x141b1c400
 namespace f4m_141b1c400 {
-void FUN_141b1c590(void*, void*, void*, int);
-
-void FUN_141b1c400(void* apArg1, void* apArg2, void* apArg3)
+class BSSmallBlockAllocator
 {
-    FUN_141b1c590(apArg1, apArg2, apArg3, 0);
+public:
+    virtual ~BSSmallBlockAllocator();
+private:
+    void* BaseAllocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAddPages);
+    virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141b1c400
+void* BSSmallBlockAllocator::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
+{
+    return BaseAllocate(auiSize, auiAlignment, false);
 }
 }   // namespace f4m_141b1c400
 
@@ -1042,9 +1064,15 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, 
 
 // @f4 0x141b1cfa0
 namespace f4m_141b1cfa0 {
-class BSThread;
+class BSThread
+{
+public:
+    virtual ~BSThread();
+    virtual unsigned int ThreadProc();   // slot 1 in the game
+};
 
-int FUN_141b1cfa0(const BSThread*)
+// src: PC_PDB_2019 0x141b1cfa0
+unsigned int BSThread::ThreadProc()
 {
     return 0;
 }

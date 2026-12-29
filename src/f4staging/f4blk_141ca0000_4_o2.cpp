@@ -69,12 +69,21 @@ extern "C" void FUN_141ca4100(Cls_141ca4100* self)
 
 // @f4 0x141ca4150
 namespace f4m_141ca4150 {
-struct Obj {
-    char m_pad[0x1420];
-    int m_value;
+class IOManager
+{
+public:
+    virtual ~IOManager();
+    unsigned int GetThreadID() const;
+
+    char pad08[0x1418];
+    unsigned int iIOManagerThreadID;   // 0x1420
 };
 
-int FUN_141ca4150(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141ca4150
+unsigned int IOManager::GetThreadID() const
+{
+    return iIOManagerThreadID;
+}
 }   // namespace f4m_141ca4150
 
 // @f4 0x141ca4160
@@ -867,8 +876,14 @@ void FUN_141ca44b0(PendingRegistry* registry, PendingEntry* entry)
 
 // @f4 0x141ca45c0
 namespace f4m_141ca45c0 {
-// Does nothing (an empty override or callback).
-void FUN_141ca45c0()
+class IOManager
+{
+public:
+    void SetThreadAffinityEnabled(bool aEnabled);
+};
+
+// src: PC_PDB_2019 0x141ca45c0
+void IOManager::SetThreadAffinityEnabled(bool aEnabled)
 {
 }
 }   // namespace f4m_141ca45c0
@@ -1778,40 +1793,65 @@ void FUN_141ca4c30(Obj* self) { self->m_vt = &DAT_142e2e368; _InterlockedDecreme
 
 // @f4 0x141ca4c50
 namespace f4m_141ca4c50 {
-// FUN_141ca4c50: AttachDistant3DTask virtual slot 1. Copies the default
-// name "Unnamed" into the caller's buffer and reports failure.
-// The receiver (rcx) is unused by the original routine.
-bool FUN_141ca4c50(void* receiver, char* dest, unsigned int count)
+class IOTask
 {
-    (void)receiver;
-    strncpy_s(dest, (size_t)count + 1, "Unnamed", (size_t)count);
+public:
+    virtual ~IOTask();
+    virtual bool GetDescription(char* apDescription, unsigned int aiSize) const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x141ca4c50
+bool IOTask::GetDescription(char* apDescription, unsigned int aiSize) const
+{
+    (void)this;
+    strncpy_s(apDescription, (size_t)aiSize + 1, "Unnamed", (size_t)aiSize);
     return false;
 }
 }   // namespace f4m_141ca4c50
 
 // @f4 0x141ca4c80
 namespace f4m_141ca4c80 {
-class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
+class IOTask
+{
+public:
+    virtual ~IOTask();
+    virtual void Run();   // slot 2 in the game
+};
 
-void FUN_141ca4c80(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask*)
+// src: PC_PDB_2019 0x141ca4c80
+void IOTask::Run()
 {
 }
 }   // namespace f4m_141ca4c80
 
 // @f4 0x141ca4c90
 namespace f4m_141ca4c90 {
-class AttachDistant3DTask;
+enum BS_TASK_STATE : int;
 
-void FUN_141ca4c90(AttachDistant3DTask*)
+class IOTask
+{
+public:
+    virtual ~IOTask();
+    virtual void Cancel(BS_TASK_STATE, void*);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141ca4c90
+void IOTask::Cancel(BS_TASK_STATE, void*)
 {
 }
 }   // namespace f4m_141ca4c90
 
 // @f4 0x141ca4ca0
 namespace f4m_141ca4ca0 {
-class AddCellGrassTask;
+class IOTask
+{
+public:
+    virtual ~IOTask();
+    virtual bool Process();   // slot 5 in the game
+};
 
-bool FUN_141ca4ca0(const AddCellGrassTask*)
+// src: PC_PDB_2019 0x141ca4ca0
+bool IOTask::Process()
 {
     return false;
 }
@@ -1819,21 +1859,44 @@ bool FUN_141ca4ca0(const AddCellGrassTask*)
 
 // @f4 0x141ca4cb0
 namespace f4m_141ca4cb0 {
-class AudioLoadForPlaybackTask;
+class IOTask
+{
+public:
+    virtual ~IOTask();
+    virtual void PostProcess();   // slot 6 in the game
+};
 
-void FUN_141ca4cb0(AudioLoadForPlaybackTask*)
+// src: PC_PDB_2019 0x141ca4cb0
+void IOTask::PostProcess()
 {
 }
 }   // namespace f4m_141ca4cb0
 
 // @f4 0x141ca4cc0
 namespace f4m_141ca4cc0 {
-extern void* DAT_145fff088;
-void FUN_141ca3340(void*, void*, int);
+class IOManager;
+class IOTask;
+enum IO_TASK_PRIORITY : int;
 
-void FUN_141ca4cc0(void* apArg1, int apArg2)
+extern IOManager* DAT_145fff088;   // pIOManager
+
+class IOManager
 {
-    FUN_141ca3340(DAT_145fff088, apArg1, apArg2);
+public:
+    bool RequeueTask(IOTask* apTask, IO_TASK_PRIORITY aeNewPriority);
+};
+
+class IOTask
+{
+public:
+    virtual ~IOTask();
+    virtual void Requeue(IO_TASK_PRIORITY aeNewPriority);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141ca4cc0
+void IOTask::Requeue(IO_TASK_PRIORITY aeNewPriority)
+{
+    DAT_145fff088->RequeueTask(this, aeNewPriority);
 }
 }   // namespace f4m_141ca4cc0
 

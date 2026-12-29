@@ -33,29 +33,20 @@ void FUN_14058a000(ArrayObject* obj, void** data)
 
 // @f4 0x14058a020
 namespace f4m_14058a020 {
-struct Record_14058a020
+class BGSAssociationType
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
+public:
+    virtual ~BGSAssociationType();
+    bool QFamilyAssociation() const;
+
+    char pad08[0x38];
+    unsigned int uiFlags;   // 0x40
 };
-unsigned int FUN_14058a020(const Record_14058a020* record)
+
+// src: PC_PDB_2019 0x14058a020
+bool BGSAssociationType::QFamilyAssociation() const
 {
-    return record->unk40 & 0x1u;
+    return uiFlags & 0x1u;
 }
 }   // namespace f4m_14058a020
 

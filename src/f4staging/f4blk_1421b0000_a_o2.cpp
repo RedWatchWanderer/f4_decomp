@@ -410,29 +410,77 @@ void ArrayDataBase<Scaleform::MsgFormat::fmt_record, AllocatorGH_POD<Scaleform::
 
 // @f4 0x1421ba3e0
 namespace f4m_1421ba3e0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba3e0() {
+namespace Scaleform {
+class StringDataPtr;
+
+class Formatter
+{
+public:
+    virtual ~Formatter();
+    virtual void SetNextStr(const StringDataPtr&);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1421ba3e0
+void Formatter::SetNextStr(const StringDataPtr&)
+{
+}
 }
 }   // namespace f4m_1421ba3e0
 
 // @f4 0x1421ba3f0
 namespace f4m_1421ba3f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba3f0() {
+namespace Scaleform {
+class FmtResource;
+
+class Formatter
+{
+public:
+    virtual ~Formatter();
+    virtual void SetParent(const FmtResource&);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1421ba3f0
+void Formatter::SetParent(const FmtResource&)
+{
+}
 }
 }   // namespace f4m_1421ba3f0
 
 // @f4 0x1421ba400
 namespace f4m_1421ba400 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba400() {
+namespace Scaleform {
+class Formatter
+{
+public:
+    virtual ~Formatter();
+protected:
+    virtual void SetParentPos(unsigned char);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1421ba400
+void Formatter::SetParentPos(unsigned char)
+{
+}
 }
 }   // namespace f4m_1421ba400
 
 // @f4 0x1421ba410
 namespace f4m_1421ba410 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba410() {
+namespace Scaleform {
+class Formatter
+{
+public:
+    enum ParentRef : int;
+
+    virtual ~Formatter();
+protected:
+    virtual void SetParentRef(Formatter::ParentRef);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x1421ba410
+void Formatter::SetParentRef(Formatter::ParentRef)
+{
+}
 }
 }   // namespace f4m_1421ba410
 
@@ -453,8 +501,20 @@ void FUN_1421ba420(FlagsObject_1421ba420* object, uint8_t value)
 
 // @f4 0x1421ba430
 namespace f4m_1421ba430 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba430() {
+namespace Scaleform {
+class StringDataPtr;
+
+class Formatter
+{
+public:
+    virtual ~Formatter();
+    virtual void SetPrevStr(const StringDataPtr&);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1421ba430
+void Formatter::SetPrevStr(const StringDataPtr&)
+{
+}
 }
 }   // namespace f4m_1421ba430
 

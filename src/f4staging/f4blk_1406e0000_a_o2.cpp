@@ -91,14 +91,20 @@ void Object_1406ea070::FUN_1406ea070(uint32_t a_index)
 
 // @f4 0x1406ea090
 namespace f4m_1406ea090 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+namespace LockUtils {
+struct FindActorToWarn
+{
+    bool QNeedToRepeat() const;
+
+    char pad00[0x10];
+    bool bNeedToRepeat;   // 0x10
 };
 
-unsigned int FUN_1406ea090(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1406ea090
+bool FindActorToWarn::QNeedToRepeat() const
+{
+    return bNeedToRepeat;
+}
 }
 }   // namespace f4m_1406ea090
 
@@ -197,11 +203,20 @@ const char* FUN_1406ea0e0()
 
 // @f4 0x1406ea0f0
 namespace f4m_1406ea0f0 {
-// Stores a byte into the object at offset 0x1c.
-// src: reasoned name from the stored field offset
-void FUN_1406ea0f0(unsigned char* object, unsigned char value)
+class BGSVisitProceduresInitActorLocation
 {
-    object[0x1c] = value;
+public:
+    virtual ~BGSVisitProceduresInitActorLocation();
+    void SetRandomizeLocation(bool abRandomize);
+
+    char pad08[0x14];
+    bool bRandomizeLocationInInterior;   // 0x1C
+};
+
+// src: PC_PDB_2019 0x1406ea0f0
+void BGSVisitProceduresInitActorLocation::SetRandomizeLocation(bool abRandomize)
+{
+    bRandomizeLocationInInterior = abRandomize;
 }
 }   // namespace f4m_1406ea0f0
 
@@ -661,9 +676,15 @@ void FUN_1406ea4c0(void* param1, void** param2) {
 
 // @f4 0x1406ea4f0
 namespace f4m_1406ea4f0 {
-class BGSProcedureOrbit;
+class BGSProcedureOrbit
+{
+public:
+    virtual ~BGSProcedureOrbit();
+    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
+};
 
-bool FUN_1406ea4f0(const BGSProcedureOrbit*)
+// src: PC_PDB_2019 0x1406ea4f0
+bool BGSProcedureOrbit::GetContinueWhenDone() const
 {
     return true;
 }

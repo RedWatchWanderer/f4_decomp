@@ -470,9 +470,15 @@ unsigned char* FUN_141f814b0(const void* context, unsigned char* value)
 
 // @f4 0x141f814c0
 namespace f4m_141f814c0 {
-class hclCompressibleLinkConstraintSet;
+class hclCompressibleLinkConstraintSet
+{
+public:
+    virtual ~hclCompressibleLinkConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f814c0(const hclCompressibleLinkConstraintSet*)
+// src: PC_PDB_2019 0x141f814c0
+unsigned int hclCompressibleLinkConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -623,9 +629,15 @@ unsigned char* FUN_141f817d0(const void* context, unsigned char* value)
 
 // @f4 0x141f817e0
 namespace f4m_141f817e0 {
-class hclCompressibleLinkConstraintSetMx;
+class hclCompressibleLinkConstraintSetMx
+{
+public:
+    virtual ~hclCompressibleLinkConstraintSetMx();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f817e0(const hclCompressibleLinkConstraintSetMx*)
+// src: PC_PDB_2019 0x141f817e0
+unsigned int hclCompressibleLinkConstraintSetMx::spuElfsSupported() const
 {
     return 1u;
 }

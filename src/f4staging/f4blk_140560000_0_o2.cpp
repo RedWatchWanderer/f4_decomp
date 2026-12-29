@@ -953,18 +953,22 @@ void FUN_140560810(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140560870
 namespace f4m_140560870 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class TESTopic;
+
+class BGSDialogueBranch
+{
+public:
+    virtual ~BGSDialogueBranch();
+    void SetStartingTopic(TESTopic* apStartingTopic);
+
+    char pad08[0x28];
+    TESTopic* pStartingTopic;   // 0x30
 };
 
-void FUN_140560870(UnkObject* self, void* value) {
-    self->unk30 = value;
+// src: PC_PDB_2019 0x140560870
+void BGSDialogueBranch::SetStartingTopic(TESTopic* apStartingTopic)
+{
+    pStartingTopic = apStartingTopic;
 }
 }   // namespace f4m_140560870
 
@@ -1277,30 +1281,44 @@ void *FUN_140560bc0(ObjectWithPointer8 *object) { return object->pointer8; }
 
 // @f4 0x140560bd0
 namespace f4m_140560bd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class TESQuest;
+
+class BGSDialogueBranch
+{
+public:
+    virtual ~BGSDialogueBranch();
+    TESQuest* QQuest() const;
+
+    char pad08[0x20];
+    TESQuest* pQuest;   // 0x28
 };
 
-void* FUN_140560bd0(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x140560bd0
+TESQuest* BGSDialogueBranch::QQuest() const
+{
+    return pQuest;
 }
 }   // namespace f4m_140560bd0
 
 // @f4 0x140560be0
 namespace f4m_140560be0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140560be0 {
-    uint8_t unknown0[56];
-    int value;
+enum DIALOGUE_TYPE : int;
+
+class BGSDialogueBranch
+{
+public:
+    virtual ~BGSDialogueBranch();
+    DIALOGUE_TYPE QType() const;
+
+    char pad08[0x30];
+    DIALOGUE_TYPE eType;   // 0x38
 };
 
-// Reads the value through argument 1.
-int FUN_140560be0(Owner_140560be0* p) { return p->value; }
+// src: PC_PDB_2019 0x140560be0
+DIALOGUE_TYPE BGSDialogueBranch::QType() const
+{
+    return eType;
+}
 }   // namespace f4m_140560be0
 
 // @f4 0x140560bf0

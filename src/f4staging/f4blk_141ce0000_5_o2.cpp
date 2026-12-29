@@ -174,22 +174,49 @@ void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
 
 // @f4 0x141ce52a0
 namespace f4m_141ce52a0 {
-void FUN_141c5d120();
+class NiStream;
 
-void FUN_141ce52a0(void)
+class NiPSysEmitterCtlr
 {
-    FUN_141c5d120();
-    return;
+public:
+    virtual ~NiPSysEmitterCtlr();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141ce52a0
+void BSPSysMultiTargetEmitterCtlr::LinkObject(NiStream& kStream)
+{
+    NiPSysEmitterCtlr::LinkObject(kStream);
 }
 }   // namespace f4m_141ce52a0
 
 // @f4 0x141ce52b0
 namespace f4m_141ce52b0 {
-unsigned char FUN_141c5d300();
+class NiStream;
 
-bool FUN_141ce52b0()
+class NiPSysEmitterCtlr
 {
-    unsigned char result = FUN_141c5d300();
+public:
+    virtual ~NiPSysEmitterCtlr();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141ce52b0
+bool BSPSysMultiTargetEmitterCtlr::RegisterStreamables(NiStream& kStream)
+{
+    unsigned char result = NiPSysEmitterCtlr::RegisterStreamables(kStream);
     return result != 0;
 }
 }   // namespace f4m_141ce52b0
@@ -564,13 +591,20 @@ Object* FUN_141ce5800(Object* apThis)
 
 // @f4 0x141ce5af0
 namespace f4m_141ce5af0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141ce53a0();
+class NiObject;
 
-void FUN_141ce5af0(void)
+class BSPSysMultiTargetEmitterCtlr
 {
-    FUN_141ce53a0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSPSysMultiTargetEmitterCtlr {
+// src: PC_PDB_2019 0x141ce5af0
+NiObject* Create()
+{
+    return BSPSysMultiTargetEmitterCtlr::CreateObject();
+}
 }
 }   // namespace f4m_141ce5af0
 
@@ -647,11 +681,20 @@ float FUN_141ce5bb0(void* self, void* a2)
 
 // @f4 0x141ce5bc0
 namespace f4m_141ce5bc0 {
-// movss dword ptr [rcx + 0x6c], xmm1. // src: reasoned name
-
-void FUN_141ce5bc0(void* self, float a1)
+class NiPSysEmitter
 {
-    *(float*)((char*)self + 0x6c) = a1;
+public:
+    virtual ~NiPSysEmitter();
+    void SetScale(float fScale);
+
+    char pad08[0x64];
+    float m_fScale;   // 0x6C
+};
+
+// src: PC_PDB_2019 0x141ce5bc0
+void NiPSysEmitter::SetScale(float fScale)
+{
+    m_fScale = fScale;
 }
 }   // namespace f4m_141ce5bc0
 
@@ -692,9 +735,19 @@ void FUN_141ce5bd0(Object* apThis)
 
 // @f4 0x141ce5c50
 namespace f4m_141ce5c50 {
-void* FUN_141ce5c50(void* value)
+namespace BSTextureArray {
+class Texture
 {
-    return value;
+public:
+    virtual ~Texture();
+    virtual Texture* IsBSTextureArray();   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141ce5c50
+Texture* Texture::IsBSTextureArray()
+{
+    return this;
+}
 }
 }   // namespace f4m_141ce5c50
 

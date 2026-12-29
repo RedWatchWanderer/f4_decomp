@@ -213,17 +213,22 @@ Entry_1405d01b0* FUN_1405d01b0(Entry_1405d01b0* a_begin, Entry_1405d01b0* a_end)
 
 // @f4 0x1405d01d0
 namespace f4m_1405d01d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class NiNode;
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+    const NiNode* GetParent() const;
+
+    char pad08[0x20];
+    NiNode* m_pkParent;   // 0x28
 };
 
-void* FUN_1405d01d0(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x1405d01d0
+const NiNode* NiAVObject::GetParent() const
+{
+    return m_pkParent;
 }
 }   // namespace f4m_1405d01d0
 
@@ -592,9 +597,18 @@ void* Ref_1405d03f0::FUN_1405d03f0() const
 
 // @f4 0x1405d0430
 namespace f4m_1405d0430 {
-float FUN_1405d0430(int apArg1)
+enum SEX { SEX_NONE = -1, SEX_MALE, SEX_FEMALE, SEX_COUNT };
+
+class TESRace
 {
-    if (apArg1 == 0)
+public:
+    static float GetSexFaceOffset(SEX aeSex);
+};
+
+// src: PC_PDB_2019 0x1405d0430
+float TESRace::GetSexFaceOffset(SEX aeSex)
+{
+    if (aeSex == SEX_MALE)
     {
         return -2.0f;
     }

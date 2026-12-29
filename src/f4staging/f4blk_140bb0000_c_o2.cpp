@@ -80,20 +80,34 @@ void StartMenuBase::FUN_140bbc050()
 
 // @f4 0x140bbcd00
 namespace f4m_140bbcd00 {
-void FUN_140b60440();
-
-void FUN_140bbcd00(void)
+class StartMenuBase
 {
-    FUN_140b60440();
-    return;
+public:
+    virtual ~StartMenuBase();
+    virtual void PreDisplay();   // slot 5 in the game
+protected:
+    void UpdateModManager_RenderLock();
+};
+
+// src: PC_PDB_2019 0x140bbcd00
+void StartMenuBase::PreDisplay()
+{
+    UpdateModManager_RenderLock();
 }
 }   // namespace f4m_140bbcd00
 
 // @f4 0x140bbcd10
 namespace f4m_140bbcd10 {
-class PauseMenu;
+class StartMenuBase
+{
+public:
+    virtual ~StartMenuBase();
+protected:
+    virtual bool GetIsMenuReady() const;   // slot 22 in the game
+};
 
-bool FUN_140bbcd10(const PauseMenu*)
+// src: PC_PDB_2019 0x140bbcd10
+bool StartMenuBase::GetIsMenuReady() const
 {
     return true;
 }

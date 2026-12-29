@@ -1253,25 +1253,42 @@ void Scaleform::GFx::Sprite::SetIMECandidateListFont(FontHandle* pfontHandle) {
 
 // @f4 0x14226da00
 namespace f4m_14226da00 {
-struct Object_14226da00
+namespace Scaleform {
+namespace GFx {
+class DisplayObjContainer
 {
-    uint8_t unk00[0x138];
-    uint8_t flags;
+public:
+    virtual ~DisplayObjContainer();
+protected:
+    void AssignRootNode(bool importFlag);
+
+public:
+    char pad08[0x108];
 };
 
-void FUN_142208a60(Object_14226da00* object, uint8_t value);
-
-void FUN_14226da00(Object_14226da00* object, uint8_t enable)
+class Sprite : public DisplayObjContainer
 {
-    uint32_t flags = object->flags;
-    if (enable)
+public:
+    void SetLoadedSeparately(bool v);
+
+    char pad110[0x28];
+    unsigned char Flags;   // 0x138
+};
+
+// src: PC_PDB_2019 0x14226da00
+void Sprite::SetLoadedSeparately(bool v)
+{
+    uint32_t flags = Flags;
+    if (v)
         flags |= 0x10;
     else
         flags &= 0xffffffef;
-    object->flags = (uint8_t)flags;
+    Flags = (uint8_t)flags;
 
-    if (enable)
-        FUN_142208a60(object, 0);
+    if (v)
+        AssignRootNode(false);
+}
+}
 }
 }   // namespace f4m_14226da00
 
@@ -1384,15 +1401,26 @@ void FUN_14226daf0(int64_t argument1,uint32_t argument2,uint32_t argument3)
 
 // @f4 0x14226db20
 namespace f4m_14226db20 {
-struct FlagsObject_14226db20
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase
 {
-    uint8_t unk00[0x6a];
-    uint16_t flags;      
+public:
+    virtual ~DisplayObjectBase();
+protected:
+    void SetSpriteFlag();
+
+public:
+    char pad08[0x62];
+    unsigned short Flags;   // 0x6A
 };
 
-void FUN_14226db20(FlagsObject_14226db20* object)
+// src: PC_PDB_2019 0x14226db20
+void DisplayObjectBase::SetSpriteFlag()
 {
-    object->flags |= 0x400;
+    Flags |= 0x400;
+}
+}
 }
 }   // namespace f4m_14226db20
 

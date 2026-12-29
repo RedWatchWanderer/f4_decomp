@@ -846,10 +846,21 @@ void FUN_1406d1920(void* self, float value)
 
 // @f4 0x1406d1930
 namespace f4m_1406d1930 {
-// Sets the flags the object keeps at offset 0x18; no other part of the type is visible here.
-void FUN_1406d1930(uint32_t* object, uint32_t flags)
+class BSPathingActorAttributes
 {
-    object[6] |= flags;
+public:
+    enum ATTRIBUTE : int;
+
+    void SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag);
+
+    char pad00[0x18];
+    unsigned int uiData;   // 0x18
+};
+
+// src: PC_PDB_2019 0x1406d1930
+void BSPathingActorAttributes::SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag)
+{
+    uiData |= aeFlag;
 }
 }   // namespace f4m_1406d1930
 
@@ -897,30 +908,66 @@ void FUN_1406d19a0(float* target, float value)
 
 // @f4 0x1406d19e0
 namespace f4m_1406d19e0 {
-// Adds the bits the object keeps at offset 0x1c; no other part of the type is visible here.
-void FUN_1406d19e0(uint8_t* object, uint8_t bits)
+class BSPathingActorAttributes
 {
-    object[0x1c] |= bits;
+public:
+    enum TRAVERSAL_TYPE : int;
+
+    void SetTraversalFlag(BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag);
+
+    char pad00[0x1c];
+    unsigned char ucTraversalFlags;   // 0x1C
+};
+
+// src: PC_PDB_2019 0x1406d19e0
+void BSPathingActorAttributes::SetTraversalFlag(BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag)
+{
+    ucTraversalFlags |= aeFlag;
 }
 }   // namespace f4m_1406d19e0
 
 // @f4 0x1406d19f0
 namespace f4m_1406d19f0 {
-// Stores the byte the object keeps at offset 0x1c; no other part of the type is visible here.
-void FUN_1406d19f0(uint8_t* object, uint8_t value)
+class BSPathingActorAttributes
 {
-    object[0x1c] = value;
+public:
+    void SetTraversalFlags(unsigned char aucTraversalFlags);
+
+    char pad00[0x1c];
+    unsigned char ucTraversalFlags;   // 0x1C
+};
+
+// src: PC_PDB_2019 0x1406d19f0
+void BSPathingActorAttributes::SetTraversalFlags(unsigned char aucTraversalFlags)
+{
+    ucTraversalFlags = aucTraversalFlags;
 }
 }   // namespace f4m_1406d19f0
 
 // @f4 0x1406d1a00
 namespace f4m_1406d1a00 {
-struct Obj {
-    char m_pad[0xdc];
-    unsigned char m_value;
+class BSPathingActorAttributes
+{
+public:
+    char pad00[0x1c];
+    unsigned char ucTraversalFlags;   // 0x1C
 };
 
-void FUN_1406d1a00(Obj* self, unsigned char v) { self->m_value = v; }
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void SetTraversalFlags(unsigned char aucTraversalFlags);
+
+    char pad08[0xb8];
+    BSPathingActorAttributes ActorAttributes;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x1406d1a00
+void BSPathingRequest::SetTraversalFlags(unsigned char aucTraversalFlags)
+{
+    ActorAttributes.ucTraversalFlags = aucTraversalFlags;
+}
 }   // namespace f4m_1406d1a00
 
 // @f4 0x1406d1a10

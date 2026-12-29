@@ -144,12 +144,29 @@ void DispatchUnlinkedAnimationTask(void* task)
 
 // @f4 0x1400e33f0
 namespace f4m_1400e33f0 {
-extern void* DAT_145ac64f0;
-void FUN_140d5ae70(void*, void*);
+class QueuedAnimationObject;
+class TaskQueueInterface;
 
-void FUN_1400e33f0(void* apArg1)
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+
+class TaskQueueInterface
 {
-    FUN_140d5ae70(DAT_145ac64f0, apArg1);
+public:
+    void QueueAttachAnimationObject(QueuedAnimationObject* apQueuedAnimObj);
+};
+
+class QueuedAnimationObject
+{
+public:
+    virtual ~QueuedAnimationObject();
+private:
+    virtual void DoAttach();   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x1400e33f0
+void QueuedAnimationObject::DoAttach()
+{
+    DAT_145ac64f0->QueueAttachAnimationObject(this);
 }
 }   // namespace f4m_1400e33f0
 

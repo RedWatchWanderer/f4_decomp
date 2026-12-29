@@ -628,9 +628,18 @@ int BGSActionData::FUN_141def6d0() {
 
 // @f4 0x141def6e0
 namespace f4m_141def6e0 {
-extern unsigned char DAT_14656d250[];
+class hkClass;
 
-void* FUN_141def6e0()
+extern const hkClass DAT_14656d250;   // hkVariableTweakingHelperClass
+
+class hkVariableTweakingHelper
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141def6e0
+const hkClass& hkVariableTweakingHelper::staticClass()
 {
     return DAT_14656d250;
 }
@@ -638,9 +647,22 @@ void* FUN_141def6e0()
 
 // @f4 0x141def6f0
 namespace f4m_141def6f0 {
-extern unsigned char DAT_14656d110[];
+class hkClass;
 
-void* FUN_141def6f0()
+extern const hkClass DAT_14656d110;   // hkVariableTweakingHelperBoolVariableInfoClass
+
+class hkVariableTweakingHelper
+{
+public:
+    struct BoolVariableInfo
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141def6f0
+const hkClass& hkVariableTweakingHelper::BoolVariableInfo::staticClass()
 {
     return DAT_14656d110;
 }
@@ -648,9 +670,22 @@ void* FUN_141def6f0()
 
 // @f4 0x141def700
 namespace f4m_141def700 {
-extern unsigned char DAT_14656d160[];
+class hkClass;
 
-void* FUN_141def700()
+extern const hkClass DAT_14656d160;   // hkVariableTweakingHelperIntVariableInfoClass
+
+class hkVariableTweakingHelper
+{
+public:
+    struct IntVariableInfo
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141def700
+const hkClass& hkVariableTweakingHelper::IntVariableInfo::staticClass()
 {
     return DAT_14656d160;
 }
@@ -658,9 +693,22 @@ void* FUN_141def700()
 
 // @f4 0x141def710
 namespace f4m_141def710 {
-extern unsigned char DAT_14656d1b0[];
+class hkClass;
 
-void* FUN_141def710()
+extern const hkClass DAT_14656d1b0;   // hkVariableTweakingHelperRealVariableInfoClass
+
+class hkVariableTweakingHelper
+{
+public:
+    struct RealVariableInfo
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141def710
+const hkClass& hkVariableTweakingHelper::RealVariableInfo::staticClass()
 {
     return DAT_14656d1b0;
 }
@@ -668,9 +716,22 @@ void* FUN_141def710()
 
 // @f4 0x141def720
 namespace f4m_141def720 {
-extern unsigned char DAT_14656d200[];
+class hkClass;
 
-void* FUN_141def720()
+extern const hkClass DAT_14656d200;   // hkVariableTweakingHelperVector4VariableInfoClass
+
+class hkVariableTweakingHelper
+{
+public:
+    struct Vector4VariableInfo
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141def720
+const hkClass& hkVariableTweakingHelper::Vector4VariableInfo::staticClass()
 {
     return DAT_14656d200;
 }
@@ -1391,9 +1452,18 @@ void * hkMeshTexture::RawBufferDescriptor::operator new(unsigned __int64, void *
 
 // @f4 0x141defd40
 namespace f4m_141defd40 {
-extern unsigned char DAT_14656d530[];
+class hkClass;
 
-void* FUN_141defd40()
+extern const hkClass DAT_14656d530;   // hkSkinnedMeshShapeClass
+
+class hkSkinnedMeshShape
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141defd40
+const hkClass& hkSkinnedMeshShape::staticClass()
 {
     return DAT_14656d530;
 }
@@ -1401,9 +1471,22 @@ void* FUN_141defd40()
 
 // @f4 0x141defd50
 namespace f4m_141defd50 {
-extern unsigned char DAT_14656d440[];
+class hkClass;
 
-void* FUN_141defd50()
+extern const hkClass DAT_14656d440;   // hkSkinnedMeshShapeBoneSetClass
+
+class hkSkinnedMeshShape
+{
+public:
+    struct BoneSet
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141defd50
+const hkClass& hkSkinnedMeshShape::BoneSet::staticClass()
 {
     return DAT_14656d440;
 }
@@ -1411,9 +1494,22 @@ void* FUN_141defd50()
 
 // @f4 0x141defd60
 namespace f4m_141defd60 {
-extern unsigned char DAT_14656d490[];
+class hkClass;
 
-void* FUN_141defd60()
+extern const hkClass DAT_14656d490;   // hkSkinnedMeshShapeBoneSectionClass
+
+class hkSkinnedMeshShape
+{
+public:
+    struct BoneSection
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141defd60
+const hkClass& hkSkinnedMeshShape::BoneSection::staticClass()
 {
     return DAT_14656d490;
 }
@@ -1421,9 +1517,22 @@ void* FUN_141defd60()
 
 // @f4 0x141defd70
 namespace f4m_141defd70 {
-extern unsigned char DAT_14656d4e0[];
+class hkClass;
 
-void* FUN_141defd70()
+extern const hkClass DAT_14656d4e0;   // hkSkinnedMeshShapePartClass
+
+class hkSkinnedMeshShape
+{
+public:
+    struct Part
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141defd70
+const hkClass& hkSkinnedMeshShape::Part::staticClass()
 {
     return DAT_14656d4e0;
 }

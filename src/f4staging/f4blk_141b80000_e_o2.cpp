@@ -295,12 +295,18 @@ void FUN_141b8e410(void*, void* block)
 // @f4 0x141b8e540
 namespace f4m_141b8e540 {
 namespace BSResource {
-    class MemoryFileStream;
-}
-
-// src: RTTI (slot 2 of BSResource::MemoryFileStream's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141b8e540(BSResource::MemoryFileStream* object)
+class MemoryFileStream
 {
+public:
+    virtual ~MemoryFileStream();
+private:
+    virtual void DoClose();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x141b8e540
+void MemoryFileStream::DoClose()
+{
+}
 }
 }   // namespace f4m_141b8e540
 
@@ -1296,11 +1302,16 @@ namespace ReadBuffer
 
 // @f4 0x141b8efe0
 namespace f4m_141b8efe0 {
-void FUN_141b8ef10(void*, int);
+namespace BSResource {
+namespace ReadBuffer {
+void* AllocateAlign(unsigned __int64 aSize, unsigned __int64 aAlignment);
 
-void FUN_141b8efe0(void* apArg1)
+// src: PC_PDB_2019 0x141b8efe0
+void* Allocate(unsigned __int64 aSize)
 {
-    FUN_141b8ef10(apArg1, 0x10);
+    return AllocateAlign(aSize, 0x10);
+}
+}
 }
 }   // namespace f4m_141b8efe0
 

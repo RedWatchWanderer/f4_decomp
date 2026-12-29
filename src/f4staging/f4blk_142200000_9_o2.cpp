@@ -1050,21 +1050,54 @@ bool DisplayObjContainer::Has3D()
 
 // @f4 0x142209dc0
 namespace f4m_142209dc0 {
-struct Object;
+namespace Scaleform {
+namespace GFx {
+class CharPosInfo;
 
-struct Object
+class DisplayObjectBase
 {
-    uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
+public:
+    virtual ~DisplayObjectBase();
+    void SetDirtyFlag();
+
+    char pad08[0x68];
 };
 
-void FUN_1421e84a0(void*);
-void FUN_142206b80(void*, void*, void*);
-
-void FUN_142209dc0(Object* apArg1, void* apArg2)
+class DisplayObject : public DisplayObjectBase
 {
-    FUN_142206b80(&apArg1->md8, apArg1, apArg2);
-    FUN_1421e84a0(apArg1);
+public:
+    char pad70[0x20];
+};
+
+class InteractiveObject : public DisplayObject
+{
+public:
+    char pad90[0x48];
+};
+
+class DisplayList
+{
+public:
+    void MoveDisplayObject(DisplayObjectBase* owner, const CharPosInfo& pos);
+
+    char pad00[0x30];
+};
+
+class DisplayObjContainer : public InteractiveObject
+{
+public:
+    void MoveDisplayObject(const CharPosInfo& pos);
+
+    DisplayList mDisplayList;   // 0xD8
+};
+
+// src: PC_PDB_2019 0x142209dc0
+void DisplayObjContainer::MoveDisplayObject(const CharPosInfo& pos)
+{
+    mDisplayList.MoveDisplayObject(this, pos);
+    SetDirtyFlag();
+}
+}
 }
 }   // namespace f4m_142209dc0
 

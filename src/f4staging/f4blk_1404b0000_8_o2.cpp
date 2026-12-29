@@ -21,16 +21,32 @@ void FUN_1404b8000()
 
 // @f4 0x1404b8010
 namespace f4m_1404b8010 {
-// Does nothing (an empty override or callback).
-void FUN_1404b8010()
+class BSIMusicTrack
+{
+public:
+    virtual ~BSIMusicTrack();
+protected:
+    virtual void DoClearDucking();   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1404b8010
+void BSIMusicTrack::DoClearDucking()
 {
 }
 }   // namespace f4m_1404b8010
 
 // @f4 0x1404b8020
 namespace f4m_1404b8020 {
-// Does nothing (an empty override or callback).
-void FUN_1404b8020()
+class BSIMusicTrack
+{
+public:
+    virtual ~BSIMusicTrack();
+protected:
+    virtual void DoSetDuckingAttenuation(unsigned short ausDucking);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1404b8020
+void BSIMusicTrack::DoSetDuckingAttenuation(unsigned short ausDucking)
 {
 }
 }   // namespace f4m_1404b8020
@@ -104,14 +120,24 @@ int64_t FUN_1404b8050(uintptr_t rcx, uintptr_t rdx)
 
 // @f4 0x1404b8060
 namespace f4m_1404b8060 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1404b8060 {
-    uint8_t unknown0[8];
-    int value;
+class BSIMusicTrack
+{
+public:
+    enum MUSIC_STATUS : int;
+
+    virtual ~BSIMusicTrack();
+protected:
+    virtual BSIMusicTrack::MUSIC_STATUS GetMusicStatus() const;   // slot 8 in the game
+
+public:
+    BSIMusicTrack::MUSIC_STATUS eTrackStatus;   // 0x8
 };
 
-// Reads the value through argument 1.
-int FUN_1404b8060(Owner_1404b8060* p) { return p->value; }
+// src: PC_PDB_2019 0x1404b8060
+BSIMusicTrack::MUSIC_STATUS BSIMusicTrack::GetMusicStatus() const
+{
+    return eTrackStatus;
+}
 }   // namespace f4m_1404b8060
 
 // @f4 0x1404b8070
@@ -154,14 +180,30 @@ UintIBSTCreatorBSIMusicTrackEntry* UintIBSTCreatorBSIMusicTrackEntryKernel::FUN_
 
 // @f4 0x1404b80e0
 namespace f4m_1404b80e0 {
-extern int DAT_1459d9a60;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1404b80e0()
+extern unsigned int DAT_1459d9a60;   // uiPaletteClassKey
+
+class BGSMusicPaletteTrack
+{
+public:
+    virtual ~BGSMusicPaletteTrack();
+private:
+    virtual unsigned int GetType() const;   // slot 6 in the game
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404b80e0
+unsigned int BGSMusicPaletteTrack::GetType() const
 {
     if (DAT_1459d9a60 == 0)
     {
-        FUN_141b10470(&DAT_1459d9a60, "BGSMusicPaletteTrack", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9a60, "BGSMusicPaletteTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9a60;
 }
@@ -715,14 +757,28 @@ void FUN_1404b87a0(Unk1402cd100* self, uint32_t* value, void* extra)
 
 // @f4 0x1404b88d0
 namespace f4m_1404b88d0 {
-extern int DAT_1459d9b70;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1404b88d0()
+extern unsigned int DAT_1459d9b70;   // uiSilenceClassKey
+
+class BGSMusicSilenceTrack
+{
+public:
+    static unsigned int GetTrackTypeS();
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404b88d0
+unsigned int BGSMusicSilenceTrack::GetTrackTypeS()
 {
     if (DAT_1459d9b70 == 0)
     {
-        FUN_141b10470(&DAT_1459d9b70, "BGSMusicSilenceTrack", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9b70, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9b70;
 }
@@ -1213,14 +1269,30 @@ float FUN_1404b8da0(C* self)
 
 // @f4 0x1404b8db0
 namespace f4m_1404b8db0 {
-extern int DAT_1459d9b70;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1404b8db0()
+extern unsigned int DAT_1459d9b70;   // uiSilenceClassKey
+
+class BGSMusicSilenceTrack
+{
+public:
+    virtual ~BGSMusicSilenceTrack();
+private:
+    virtual unsigned int GetType() const;   // slot 6 in the game
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404b8db0
+unsigned int BGSMusicSilenceTrack::GetType() const
 {
     if (DAT_1459d9b70 == 0)
     {
-        FUN_141b10470(&DAT_1459d9b70, "BGSMusicSilenceTrack", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9b70, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9b70;
 }
@@ -1228,14 +1300,28 @@ int FUN_1404b8db0()
 
 // @f4 0x1404b8df0
 namespace f4m_1404b8df0 {
-extern int DAT_1459d9b80;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1404b8df0()
+extern unsigned int DAT_1459d9b80;   // uiSingleClassKey
+
+class BGSMusicSingleTrack
+{
+public:
+    static unsigned int GetTrackTypeS();
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404b8df0
+unsigned int BGSMusicSingleTrack::GetTrackTypeS()
 {
     if (DAT_1459d9b80 == 0)
     {
-        FUN_141b10470(&DAT_1459d9b80, "BGSMusicSingleTrack", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9b80, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9b80;
 }

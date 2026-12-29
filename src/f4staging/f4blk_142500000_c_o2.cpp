@@ -172,9 +172,15 @@ bool FUN_14250c220(Stream_14250c220* stream, uint32_t* point)
 
 // @f4 0x14250c260
 namespace f4m_14250c260 {
-class IMovementQueryPathFollowing;
+class IMovementQueryPathFollowing
+{
+public:
+    virtual ~IMovementQueryPathFollowing();
+    virtual void RecalculateNextActionNode(float aParameter);   // slot 28 in the game
+};
 
-void FUN_14250c260(IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x14250c260
+void IMovementQueryPathFollowing::RecalculateNextActionNode(float aParameter)
 {
 }
 }   // namespace f4m_14250c260

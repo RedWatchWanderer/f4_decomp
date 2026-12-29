@@ -598,17 +598,20 @@ void FUN_14116ca70(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x14116ca80
 namespace f4m_14116ca80 {
-struct UnknownRecord
+class CombatStaticBlackboardMemberBase
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
+public:
+    virtual ~CombatStaticBlackboardMemberBase();
+    void SetOffset(unsigned int auiOffset);
+
+    char pad08[0x8];
+    unsigned int uiOffset;   // 0x10
 };
-void FUN_14116ca80(UnknownRecord* record, int value)
+
+// src: PC_PDB_2019 0x14116ca80
+void CombatStaticBlackboardMemberBase::SetOffset(unsigned int auiOffset)
 {
-    record->unk10 = value;
+    uiOffset = auiOffset;
 }
 }   // namespace f4m_14116ca80
 

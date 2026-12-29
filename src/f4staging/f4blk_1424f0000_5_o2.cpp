@@ -504,9 +504,14 @@ bool IMovementQueryPathFollowing::FindPointOnPath(float afDistance, NiPoint3A& a
 
 // @f4 0x1424f5e30
 namespace f4m_1424f5e30 {
-class ISelectIdleFilter;
+struct ISelectIdleFilter
+{
+    virtual ~ISelectIdleFilter();
+    virtual bool QTweenabilityRequired() const;   // slot 2 in the game
+};
 
-bool FUN_1424f5e30(const ISelectIdleFilter*)
+// src: PC_PDB_2019 0x1424f5e30
+bool ISelectIdleFilter::QTweenabilityRequired() const
 {
     return true;
 }
@@ -514,18 +519,21 @@ bool FUN_1424f5e30(const ISelectIdleFilter*)
 
 // @f4 0x1424f5e40
 namespace f4m_1424f5e40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
+namespace MovementSelectIdleUtils {
+struct SelectClosestIdleToPath
+{
+    virtual ~SelectClosestIdleToPath();
+    virtual bool QTweenabilityRequired() const;   // slot 2 in the game
+
+    char pad08[0x1d];
+    bool bTweenabilityRequired;   // 0x25
 };
 
-unsigned int FUN_1424f5e40(UnkObject* self) {
-    return self->unk25;
+// src: PC_PDB_2019 0x1424f5e40
+bool SelectClosestIdleToPath::QTweenabilityRequired() const
+{
+    return bTweenabilityRequired;
+}
 }
 }   // namespace f4m_1424f5e40
 

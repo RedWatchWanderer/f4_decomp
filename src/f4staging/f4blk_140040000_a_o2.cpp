@@ -7,9 +7,21 @@
 
 // @f4 0x14004a000
 namespace f4m_14004a000 {
-void FUN_14004a000(void* rcx)
+class BGSInstanceNamingRules;
+
+class BGSInstanceNamingRulesForm
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~BGSInstanceNamingRulesForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+
+    BGSInstanceNamingRules* pInstanceNamingRules;   // 0x8
+};
+
+// src: PC_PDB_2019 0x14004a000
+void BGSInstanceNamingRulesForm::ClearDataComponent()
+{
+    pInstanceNamingRules = NULL;
 }
 }   // namespace f4m_14004a000
 
@@ -100,9 +112,15 @@ BaseFormComponent* FUN_14004a0d0(BaseFormComponent* object, unsigned int flags)
 
 // @f4 0x14004a120
 namespace f4m_14004a120 {
-class BGSInstanceNamingRulesForm;
+class BGSInstanceNamingRulesForm
+{
+public:
+    virtual ~BGSInstanceNamingRulesForm();
+    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
+};
 
-unsigned int FUN_14004a120(const BGSInstanceNamingRulesForm*)
+// src: PC_PDB_2019 0x14004a120
+unsigned int BGSInstanceNamingRulesForm::GetFormComponentType() const
 {
     return 0x524e4943u;
 }

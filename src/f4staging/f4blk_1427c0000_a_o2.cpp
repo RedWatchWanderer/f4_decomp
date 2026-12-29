@@ -1094,12 +1094,25 @@ void FUN_1427ca730(Owner* self, RenderState* state)
 
 // @f4 0x1427ca800
 namespace f4m_1427ca800 {
-void FUN_1427bb7d0();
+class NiStream;
 
-void FUN_1427ca800(void)
+class BSShaderProperty
 {
-    FUN_1427bb7d0();
-    return;
+public:
+    virtual ~BSShaderProperty();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSEffectShaderProperty : public BSShaderProperty
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x1427ca800
+bool BSEffectShaderProperty::RegisterStreamables(NiStream& kStream)
+{
+    return BSShaderProperty::RegisterStreamables(kStream);
 }
 }   // namespace f4m_1427ca800
 
@@ -1210,12 +1223,25 @@ void FUN_1427ca810(EffectShader_1427ca810* self, Stream_1427ca810* stream)
 
 // @f4 0x1427ca9d0
 namespace f4m_1427ca9d0 {
-void FUN_1427bb850();
+class NiObject;
 
-void FUN_1427ca9d0(void)
+class BSShaderProperty
 {
-    FUN_1427bb850();
-    return;
+public:
+    virtual ~BSShaderProperty();
+    virtual bool IsEqual(NiObject*);   // slot 31 in the game
+};
+
+class BSEffectShaderProperty : public BSShaderProperty
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x1427ca9d0
+bool BSEffectShaderProperty::IsEqual(NiObject* pkObject)
+{
+    return BSShaderProperty::IsEqual(pkObject);
 }
 }   // namespace f4m_1427ca9d0
 
@@ -1311,9 +1337,15 @@ extern "C" BSEffectShaderProperty_1427caac0* FUN_1427caac0(BSEffectShaderPropert
 
 // @f4 0x1427cab50
 namespace f4m_1427cab50 {
-class BSEffectShaderProperty;
+class BSEffectShaderProperty
+{
+public:
+    virtual ~BSEffectShaderProperty();
+    virtual int QShader() const;   // slot 54 in the game
+};
 
-int FUN_1427cab50(const BSEffectShaderProperty*)
+// src: PC_PDB_2019 0x1427cab50
+int BSEffectShaderProperty::QShader() const
 {
     return 0;
 }

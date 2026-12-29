@@ -50,9 +50,18 @@ void cleanupLoadedObjecthkCompressedMassProperties(void* p) {}
 
 // @f4 0x1417b9d30
 namespace f4m_1417b9d30 {
-extern unsigned char DAT_145b06e30[];
+class hkClass;
 
-void* FUN_1417b9d30()
+extern const hkClass DAT_145b06e30;   // hkReferencedObjectClass
+
+class hkReferencedObject
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1417b9d30
+const hkClass& hkReferencedObject::staticClass()
 {
     return DAT_145b06e30;
 }
@@ -108,9 +117,18 @@ void* FUN_1417b9d80(unsigned __int64 size, void* p)
 
 // @f4 0x1417b9d90
 namespace f4m_1417b9d90 {
-extern unsigned char DAT_145b06f00[];
+class hkClass;
 
-void* FUN_1417b9d90()
+extern const hkClass DAT_145b06f00;   // hkRefCountedPropertiesClass
+
+class hkRefCountedProperties
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1417b9d90
+const hkClass& hkRefCountedProperties::staticClass()
 {
     return DAT_145b06f00;
 }
@@ -118,9 +136,22 @@ void* FUN_1417b9d90()
 
 // @f4 0x1417b9da0
 namespace f4m_1417b9da0 {
-extern unsigned char DAT_145b06eb0[];
+class hkClass;
 
-void* FUN_1417b9da0()
+extern const hkClass DAT_145b06eb0;   // hkRefCountedPropertiesEntryClass
+
+class hkRefCountedProperties
+{
+public:
+    struct Entry
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417b9da0
+const hkClass& hkRefCountedProperties::Entry::staticClass()
 {
     return DAT_145b06eb0;
 }
@@ -229,9 +260,17 @@ void* FUN_1417b9e80(unsigned __int64 size, void* p)
 
 // @f4 0x1417b9e90
 namespace f4m_1417b9e90 {
-extern unsigned char DAT_145b06fa0[];
+class hkClass;
 
-void* FUN_1417b9e90()
+extern const hkClass DAT_145b06fa0;   // hknpShapeTypeClass
+
+struct hknpShapeType
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1417b9e90
+const hkClass& hknpShapeType::staticClass()
 {
     return DAT_145b06fa0;
 }
@@ -239,9 +278,17 @@ void* FUN_1417b9e90()
 
 // @f4 0x1417b9ea0
 namespace f4m_1417b9ea0 {
-extern unsigned char DAT_145b06f50[];
+class hkClass;
 
-void* FUN_1417b9ea0()
+extern const hkClass DAT_145b06f50;   // hknpCollisionDispatchTypeClass
+
+struct hknpCollisionDispatchType
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1417b9ea0
+const hkClass& hknpCollisionDispatchType::staticClass()
 {
     return DAT_145b06f50;
 }

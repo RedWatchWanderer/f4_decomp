@@ -503,9 +503,15 @@ uint64_t FUN_1406e53c0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1406e5440
 namespace f4m_1406e5440 {
-class BGSProcedureHover;
+class BGSProcedureHover
+{
+public:
+    virtual ~BGSProcedureHover();
+    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
+};
 
-bool FUN_1406e5440(const BGSProcedureHover*)
+// src: PC_PDB_2019 0x1406e5440
+bool BGSProcedureHover::GetContinueWhenDone() const
 {
     return true;
 }

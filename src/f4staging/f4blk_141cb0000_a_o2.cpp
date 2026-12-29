@@ -60,16 +60,28 @@ bool TableOwner_InsertOrFind(TableOwner* owner, const void* key, void* value)
 
 // @f4 0x141cba0d0
 namespace f4m_141cba0d0 {
-struct Object_141cba0d0
+struct z_stream_s
 {
-    uint8_t unk00[0x18];
-    uint32_t value; // 0x18
+    char pad00[0x8];
+    unsigned int avail_in;   // 0x8
 };
 
-// Sets the 32-bit field at offset 0x18.
-void FUN_141cba0d0(Object_141cba0d0* object, uint32_t value)
+namespace BSTextureStreamer {
+class zlibStreamDetail
 {
-    object->value = value;
+public:
+    virtual ~zlibStreamDetail();
+    virtual void SetAvailableIn(unsigned int aSize);   // slot 3 in the game
+
+    char pad08[0x8];
+    z_stream_s zlibStream;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141cba0d0
+void zlibStreamDetail::SetAvailableIn(unsigned int aSize)
+{
+    zlibStream.avail_in = aSize;
+}
 }
 }   // namespace f4m_141cba0d0
 
@@ -100,41 +112,58 @@ void Object_141cba0e0::FUN_141cba0e0()
 
 // @f4 0x141cba0f0
 namespace f4m_141cba0f0 {
-struct UnknownRecord
+struct z_stream_s
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
+    char pad00[0x18];
+    unsigned int avail_out;   // 0x18
 };
-void FUN_141cba0f0(UnknownRecord* record, int value)
+
+namespace BSTextureStreamer {
+class zlibStreamDetail
 {
-    record->unk28 = value;
+public:
+    virtual ~zlibStreamDetail();
+    virtual void SetAvailableOut(unsigned int aSize);   // slot 4 in the game
+
+    char pad08[0x8];
+    z_stream_s zlibStream;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141cba0f0
+void zlibStreamDetail::SetAvailableOut(unsigned int aSize)
+{
+    zlibStream.avail_out = aSize;
+}
 }
 }   // namespace f4m_141cba0f0
 
 // @f4 0x141cba100
 namespace f4m_141cba100 {
-// Sets or clears the low bit of the object's flag word.
-struct FlagOwner
+namespace BSTextureStreamer {
+class LocalHeap
 {
-    char padding[0x38];
-    unsigned __int64 flags;
+public:
+    struct FreeBlock
+    {
+        char pad00[0x38];
+        unsigned __int64 uiParentAndBlack;   // 0x38
+    };
+
+    struct FreeBlockAccess
+    {
+        static void SetBlack(LocalHeap::FreeBlock* apBlock, bool abBlack);
+    };
+
 };
 
-void FUN_141cba100(FlagOwner* owner, bool enable)
+// src: PC_PDB_2019 0x141cba100
+void LocalHeap::FreeBlockAccess::SetBlack(LocalHeap::FreeBlock* apBlock, bool abBlack)
 {
-    if (enable)
-        owner->flags |= 1ULL;
+    if (abBlack)
+        apBlock->uiParentAndBlack |= 1ULL;
     else
-        owner->flags &= ~1ULL;
+        apBlock->uiParentAndBlack &= ~1ULL;
+}
 }
 }   // namespace f4m_141cba100
 
@@ -199,12 +228,24 @@ void FUN_141cba150(void* self, void* a2, void* a3, void* a4)
 
 // @f4 0x141cba160
 namespace f4m_141cba160 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    void* m_value;
+namespace BSTextureStreamer {
+struct TextureRequest
+{
+    char pad00[0x98];
+    TextureRequest* pLeft;   // 0x98
 };
 
-void FUN_141cba160(Obj* self, void* v) { self->m_value = v; }
+struct TextureRequestAccess
+{
+    static void SetLeftChild(TextureRequest* apReq, TextureRequest* apChild);
+};
+
+// src: PC_PDB_2019 0x141cba160
+void TextureRequestAccess::SetLeftChild(TextureRequest* apReq, TextureRequest* apChild)
+{
+    apReq->pLeft = apChild;
+}
+}
 }   // namespace f4m_141cba160
 
 // @f4 0x141cba170
@@ -370,12 +411,24 @@ void FUN_141cba220(void* self, void* a2, void* a3, void* a4)
 
 // @f4 0x141cba230
 namespace f4m_141cba230 {
-struct Obj {
-    char m_pad_0x0[0xa0];
-    void* m_value;
+namespace BSTextureStreamer {
+struct TextureRequest
+{
+    char pad00[0xa0];
+    TextureRequest* pRight;   // 0xA0
 };
 
-void FUN_141cba230(Obj* self, void* v) { self->m_value = v; }
+struct TextureRequestAccess
+{
+    static void SetRightChild(TextureRequest* apReq, TextureRequest* apChild);
+};
+
+// src: PC_PDB_2019 0x141cba230
+void TextureRequestAccess::SetRightChild(TextureRequest* apReq, TextureRequest* apChild)
+{
+    apReq->pRight = apChild;
+}
+}
 }   // namespace f4m_141cba230
 
 // @f4 0x141cba240
@@ -390,12 +443,24 @@ void FUN_141cba240(void* self, void* a2, void* a3, void* a4)
 
 // @f4 0x141cba250
 namespace f4m_141cba250 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
+namespace BSTextureStreamer {
+struct TextureRequest
+{
+    char pad00[0xa8];
+    TextureRequest** ppRoot;   // 0xA8
 };
 
-void FUN_141cba250(Obj* self, void* v) { self->m_value = v; }
+struct TextureRequestAccess
+{
+    static void SetRootPtr(TextureRequest* apReq, TextureRequest** appRoot);
+};
+
+// src: PC_PDB_2019 0x141cba250
+void TextureRequestAccess::SetRootPtr(TextureRequest* apReq, TextureRequest** appRoot)
+{
+    apReq->ppRoot = appRoot;
+}
+}
 }   // namespace f4m_141cba250
 
 // @f4 0x141cba260
@@ -474,16 +539,28 @@ void Object_141cba2b0::FUN_141cba2b0()
 
 // @f4 0x141cba2c0
 namespace f4m_141cba2c0 {
-struct Object_141cba2c0
+struct z_stream_s
 {
-    uint8_t unk00[0x2C];
-    uint32_t value; // 0x2C
+    char pad00[0x1c];
+    unsigned long total_out;   // 0x1C
 };
 
-// Sets the 32-bit field at offset 0x2C.
-void FUN_141cba2c0(Object_141cba2c0* object, uint32_t value)
+namespace BSTextureStreamer {
+class zlibStreamDetail
 {
-    object->value = value;
+public:
+    virtual ~zlibStreamDetail();
+    virtual void SetTotalOut(unsigned int aSize);   // slot 2 in the game
+
+    char pad08[0x8];
+    z_stream_s zlibStream;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141cba2c0
+void zlibStreamDetail::SetTotalOut(unsigned int aSize)
+{
+    zlibStream.total_out = aSize;
+}
 }
 }   // namespace f4m_141cba2c0
 

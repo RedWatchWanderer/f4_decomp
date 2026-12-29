@@ -87,9 +87,18 @@ void FUN_1419410d0()
 
 // @f4 0x1419410e0
 namespace f4m_1419410e0 {
-extern unsigned char DAT_145b07e10[];
+class hkClass;
 
-void* FUN_1419410e0()
+extern const hkClass DAT_145b07e10;   // hkPackfileSectionHeaderClass
+
+class hkPackfileSectionHeader
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419410e0
+const hkClass& hkPackfileSectionHeader::staticClass()
 {
     return DAT_145b07e10;
 }

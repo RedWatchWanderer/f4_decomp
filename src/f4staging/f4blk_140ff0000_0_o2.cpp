@@ -206,42 +206,58 @@ void FUN_140ff0a80(Owner* self)
 
 // @f4 0x140ff0ab0
 namespace f4m_140ff0ab0 {
-class ForwardTarget;
+class CombatController;
 
-// src: reasoned layout from this function: the owner (a target at +0x10)
-struct ForwardOwner {
-    uint8_t unk00[0x10];
-    ForwardTarget* target;   // 10
+class CombatAimController
+{
+public:
+    virtual ~CombatAimController();
+    void Register();
+
+    char pad08[0x8];
+    CombatController* pCombatController;   // 0x10
 };
 
-void FUN_1408a00c0(ForwardTarget* target, ForwardOwner* owner);   // the target's handling of the owner
-
-// src: the function's name is not known. Passes the owner to its +0x10 target (FUN_1408a00c0) when it has one.
-void FUN_140ff0ab0(ForwardOwner* owner)
+class CombatController
 {
-    if (owner->target) {
-        FUN_1408a00c0(owner->target, owner);
+public:
+    void AddAimController(CombatAimController* apAimController);
+};
+
+// src: PC_PDB_2019 0x140ff0ab0
+void CombatAimController::Register()
+{
+    if (pCombatController) {
+        pCombatController->AddAimController(this);
     }
 }
 }   // namespace f4m_140ff0ab0
 
 // @f4 0x140ff0ad0
 namespace f4m_140ff0ad0 {
-class ForwardTarget;
+class CombatController;
 
-// src: reasoned layout from this function: the owner (a target at +0x10)
-struct ForwardOwner {
-    uint8_t unk00[0x10];
-    ForwardTarget* target;   // 10
+class CombatAimController
+{
+public:
+    virtual ~CombatAimController();
+    void Unregister();
+
+    char pad08[0x8];
+    CombatController* pCombatController;   // 0x10
 };
 
-void FUN_1408a0170(ForwardTarget* target, ForwardOwner* owner);   // the target's handling of the owner
-
-// src: the function's name is not known. Passes the owner to its +0x10 target (FUN_1408a0170) when it has one.
-void FUN_140ff0ad0(ForwardOwner* owner)
+class CombatController
 {
-    if (owner->target) {
-        FUN_1408a0170(owner->target, owner);
+public:
+    void RemoveAimController(CombatAimController* apAimController);
+};
+
+// src: PC_PDB_2019 0x140ff0ad0
+void CombatAimController::Unregister()
+{
+    if (pCombatController) {
+        pCombatController->RemoveAimController(this);
     }
 }
 }   // namespace f4m_140ff0ad0
@@ -597,10 +613,17 @@ void Component::FUN_140ff0d40(SaveStream* stream)
 
 // @f4 0x140ff0df0
 namespace f4m_140ff0df0 {
-class CombatAimController;
+class BGSLoadGameBuffer;
 
-// src: RTTI (slot 16 of CombatAimController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140ff0df0(CombatAimController* object)
+class CombatAimController
+{
+public:
+    virtual ~CombatAimController();
+    virtual void FinishLoadGame(BGSLoadGameBuffer*);   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x140ff0df0
+void CombatAimController::FinishLoadGame(BGSLoadGameBuffer*)
 {
 }
 }   // namespace f4m_140ff0df0

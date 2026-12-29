@@ -404,27 +404,48 @@ bool BSTTupleBGSWorldLocationFloatArray::SetSize(uint32_t newSize)
 
 // @f4 0x1411e2640
 namespace f4m_1411e2640 {
-class CombatAnimatedPath;
+class CombatAnimatedPath
+{
+public:
+    virtual ~CombatAnimatedPath();
+protected:
+    virtual void SetupDestination();   // slot 23 in the game
+};
 
-void FUN_1411e2640(CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2640
+void CombatAnimatedPath::SetupDestination()
 {
 }
 }   // namespace f4m_1411e2640
 
 // @f4 0x1411e2650
 namespace f4m_1411e2650 {
-class CombatAnimatedPath;
+class CombatAnimatedPath
+{
+public:
+    virtual ~CombatAnimatedPath();
+protected:
+    virtual void SetupRequest();   // slot 24 in the game
+};
 
-void FUN_1411e2650(CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2650
+void CombatAnimatedPath::SetupRequest()
 {
 }
 }   // namespace f4m_1411e2650
 
 // @f4 0x1411e2760
 namespace f4m_1411e2760 {
-class CombatAnimatedPath;
+class CombatAnimatedPath
+{
+public:
+    virtual ~CombatAnimatedPath();
+protected:
+    virtual bool StartRequest();   // slot 25 in the game
+};
 
-bool FUN_1411e2760(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2760
+bool CombatAnimatedPath::StartRequest()
 {
     return false;
 }
@@ -432,9 +453,16 @@ bool FUN_1411e2760(const CombatAnimatedPath*)
 
 // @f4 0x1411e2770
 namespace f4m_1411e2770 {
-class CombatAnimatedPath;
+class CombatAnimatedPath
+{
+public:
+    virtual ~CombatAnimatedPath();
+protected:
+    virtual void UpdateDestination();   // slot 22 in the game
+};
 
-void FUN_1411e2770(CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2770
+void CombatAnimatedPath::UpdateDestination()
 {
 }
 }   // namespace f4m_1411e2770

@@ -143,12 +143,27 @@ void FUN_140bd3170(Object* apThis)
 
 // @f4 0x140bd31e0
 namespace f4m_140bd31e0 {
-void FUN_1404340c0();
+class BSStorage;
 
-void FUN_140bd31e0(void)
+namespace REFREventCallbacks {
+class IEventCallback
 {
-    FUN_1404340c0();
-    return;
+public:
+    virtual ~IEventCallback();
+    virtual bool Save(BSStorage& arkStorage) const;   // slot 2 in the game
+};
+}
+
+class TerminalRunResultsCallback : public REFREventCallbacks::IEventCallback
+{
+public:
+    virtual bool Save(BSStorage& arkStorage) const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140bd31e0
+bool TerminalRunResultsCallback::Save(BSStorage& arkStorage) const
+{
+    return REFREventCallbacks::IEventCallback::Save(arkStorage);
 }
 }   // namespace f4m_140bd31e0
 

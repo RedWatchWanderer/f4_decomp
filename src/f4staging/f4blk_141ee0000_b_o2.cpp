@@ -46,18 +46,26 @@ void FUN_141eeba70(Object* apArg1)
 
 // @f4 0x141eeba80
 namespace f4m_141eeba80 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0xb0];
-    unsigned char mb0; // +0xb0
+public:
+    char m_bool;   // 0x0
 };
 
-
-void FUN_141eeba80(Object* apArg1)
+class hkbLayerGenerator
 {
-    apArg1->mb0 = 1;
+public:
+    virtual ~hkbLayerGenerator();
+    virtual void startEcho(float echoDuration);   // slot 27 in the game
+
+    char pad08[0xa8];
+    hkBool m_initSync;   // 0xB0
+};
+
+// src: PC_PDB_2019 0x141eeba80
+void hkbLayerGenerator::startEcho(float echoDuration)
+{
+    m_initSync.m_bool = 1;
 }
 }   // namespace f4m_141eeba80
 

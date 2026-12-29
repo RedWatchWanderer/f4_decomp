@@ -274,11 +274,26 @@ void Owner::FUN_1424781d0(const void* key, DrawContext* context)
 
 // @f4 0x142478210
 namespace f4m_142478210 {
-struct Obj {
-    void* m_value;
+namespace Scaleform {
+namespace Render {
+struct RQEmitBuffer
+{
+    void* pItem;   // 0x0
 };
 
-void FUN_142478210(Obj* self) { self->m_value = 0; }
+class TextEmitBuffer : public RQEmitBuffer
+{
+public:
+    void EndEmitting();
+};
+
+// src: PC_PDB_2019 0x142478210
+void TextEmitBuffer::EndEmitting()
+{
+    pItem = NULL;
+}
+}
+}
 }   // namespace f4m_142478210
 
 // @f4 0x142478220
@@ -304,12 +319,27 @@ uint64_t FUN_142478230(uint64_t arg1)
 
 // @f4 0x142478240
 namespace f4m_142478240 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
+namespace Scaleform {
+namespace Render {
+class TextPrimitiveBundle;
+
+class TextMeshProvider
+{
+public:
+    virtual ~TextMeshProvider();
+    TextPrimitiveBundle* GetBundle() const;
+
+    char pad08[0x88];
+    TextPrimitiveBundle* pBundle;   // 0x90
 };
 
-void* FUN_142478240(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x142478240
+TextPrimitiveBundle* TextMeshProvider::GetBundle() const
+{
+    return pBundle;
+}
+}
+}
 }   // namespace f4m_142478240
 
 // @f4 0x142478250
@@ -370,34 +400,24 @@ void FUN_1424782c0(void)
 
 // @f4 0x1424782d0
 namespace f4m_1424782d0 {
-// Object whose only known field is the 64-bit counter at 0x88.
-struct Unk1424782d0 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    unsigned __int64 unk88;
+namespace Scaleform {
+namespace Render {
+class TextMeshProvider
+{
+public:
+    virtual ~TextMeshProvider();
+    void Pin();
+
+    char pad08[0x80];
+    unsigned __int64 PinCount;   // 0x88
 };
 
-static_assert(offsetof(Unk1424782d0, unk88) == 0x88, "counter must sit at 0x88");
-
-// Increments the counter at 0x88.
-void FUN_1424782d0(Unk1424782d0* object)
+// src: PC_PDB_2019 0x1424782d0
+void TextMeshProvider::Pin()
 {
-    ++object->unk88;
+    ++PinCount;
+}
+}
 }
 }   // namespace f4m_1424782d0
 

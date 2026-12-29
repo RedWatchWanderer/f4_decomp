@@ -121,12 +121,25 @@ extern "C" void FUN_140129210(NEW_REFR_DATA*, TESObjectREFR*)
 
 // @f4 0x140129220
 namespace f4m_140129220 {
-struct Obj {
-    char m_pad_0x0[0xf8];
-    void* m_value;
+class BGSInventoryList;
+
+class TESObjectREFR
+{
+public:
+    bool HasInventoryChanges() const;
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    char pad08[0xf0];
+    BGSInventoryList* pInventoryList;   // 0xF8
 };
 
-bool FUN_140129220(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x140129220
+bool TESObjectREFR::HasInventoryChanges() const
+{
+    return pInventoryList != NULL;
+}
 }   // namespace f4m_140129220
 
 // @f4 0x140129230
@@ -350,8 +363,15 @@ long FUN_1401293a0(RefCounted* object)
 
 // @f4 0x140129510
 namespace f4m_140129510 {
-// Does nothing (an empty override or callback).
-void FUN_140129510()
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void InitItemImpl();   // slot 22 in the game
+};
+
+// src: PC_PDB_2019 0x140129510
+void TESForm::InitItemImpl()
 {
 }
 }   // namespace f4m_140129510
@@ -691,9 +711,17 @@ void PlayerRegionStateSDMBase::KillSDM()
 
 // @f4 0x140129a10
 namespace f4m_140129a10 {
-class BGSStoryManagerTreeForm;
+class TESFile;
 
-bool FUN_140129a10(const BGSStoryManagerTreeForm*)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual bool Load(TESFile*);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x140129a10
+bool TESForm::Load(TESFile*)
 {
     return true;
 }

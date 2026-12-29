@@ -672,9 +672,15 @@ BGSTalkingActivator* ConcreteFormFactory<BGSTalkingActivator, static_cast<ENUM_F
 
 // @f4 0x140306b70
 namespace f4m_140306b70 {
-class BGSTalkingActivator;
+class BGSTalkingActivator
+{
+public:
+    virtual ~BGSTalkingActivator();
+    virtual bool GetDangerous() const;   // slot 32 in the game
+};
 
-bool FUN_140306b70(const BGSTalkingActivator*)
+// src: PC_PDB_2019 0x140306b70
+bool BGSTalkingActivator::GetDangerous() const
 {
     return false;
 }
@@ -770,28 +776,38 @@ void *FUN_140306be0(const void *object) {
 
 // @f4 0x140306bf0
 namespace f4m_140306bf0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+class TESQuest;
+
+class TESTopic
+{
+public:
+    virtual ~TESTopic();
+    TESQuest* GetOwnerQuest() const;
+
+    char pad08[0x38];
+    TESQuest* pOwnerQuest;   // 0x40
 };
 
-void* FUN_140306bf0(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x140306bf0
+TESQuest* TESTopic::GetOwnerQuest() const
+{
+    return pOwnerQuest;
 }
 }   // namespace f4m_140306bf0
 
 // @f4 0x140306c00
 namespace f4m_140306c00 {
-class BGSTalkingActivator;
+class TBO_InstanceData;
 
-bool FUN_140306c00(const BGSTalkingActivator*)
+class TESObjectACTI
+{
+public:
+    virtual ~TESObjectACTI();
+    virtual bool GetPlayable(const TBO_InstanceData*) const;   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x140306c00
+bool TESObjectACTI::GetPlayable(const TBO_InstanceData*) const
 {
     return true;
 }
@@ -799,9 +815,15 @@ bool FUN_140306c00(const BGSTalkingActivator*)
 
 // @f4 0x140306c10
 namespace f4m_140306c10 {
-class BGSTalkingActivator;
+class BGSTalkingActivator
+{
+public:
+    virtual ~BGSTalkingActivator();
+    virtual bool GetReflectedByAutoWater();   // slot 103 in the game
+};
 
-bool FUN_140306c10(const BGSTalkingActivator*)
+// src: PC_PDB_2019 0x140306c10
+bool BGSTalkingActivator::GetReflectedByAutoWater()
 {
     return false;
 }
@@ -818,41 +840,83 @@ uintptr_t FUN_140306c20(const void* record)
 
 // @f4 0x140306c30
 namespace f4m_140306c30 {
-// Does nothing (an empty override or callback).
-void FUN_140306c30()
+class TESObjectREFR;
+
+class BGSOpenCloseForm
+{
+public:
+    virtual ~BGSOpenCloseForm();
+    virtual void HandleCloseFinish(TESObjectREFR*, TESObjectREFR*);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140306c30
+void BGSOpenCloseForm::HandleCloseFinish(TESObjectREFR*, TESObjectREFR*)
 {
 }
 }   // namespace f4m_140306c30
 
 // @f4 0x140306c40
 namespace f4m_140306c40 {
-// Does nothing (an empty override or callback).
-void FUN_140306c40()
+class TESObjectREFR;
+
+class BGSOpenCloseForm
+{
+public:
+    virtual ~BGSOpenCloseForm();
+    virtual void HandleCloseStart(TESObjectREFR*, TESObjectREFR*, bool);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140306c40
+void BGSOpenCloseForm::HandleCloseStart(TESObjectREFR*, TESObjectREFR*, bool)
 {
 }
 }   // namespace f4m_140306c40
 
 // @f4 0x140306c50
 namespace f4m_140306c50 {
-// Does nothing (an empty override or callback).
-void FUN_140306c50()
+class TESObjectREFR;
+
+class BGSOpenCloseForm
+{
+public:
+    virtual ~BGSOpenCloseForm();
+    virtual void HandleOpenFinish(TESObjectREFR*, TESObjectREFR*);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140306c50
+void BGSOpenCloseForm::HandleOpenFinish(TESObjectREFR*, TESObjectREFR*)
 {
 }
 }   // namespace f4m_140306c50
 
 // @f4 0x140306c60
 namespace f4m_140306c60 {
-// Does nothing (an empty override or callback).
-void FUN_140306c60()
+class TESObjectREFR;
+
+class BGSOpenCloseForm
+{
+public:
+    virtual ~BGSOpenCloseForm();
+    virtual void HandleOpenStart(TESObjectREFR*, TESObjectREFR*, bool);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140306c60
+void BGSOpenCloseForm::HandleOpenStart(TESObjectREFR*, TESObjectREFR*, bool)
 {
 }
 }   // namespace f4m_140306c60
 
 // @f4 0x140306c70
 namespace f4m_140306c70 {
-class BGSTalkingActivator;
+class TESBoundAnimObject
+{
+public:
+    virtual ~TESBoundAnimObject();
+    virtual bool IsBoundAnimObject();   // slot 74 in the game
+};
 
-bool FUN_140306c70(const BGSTalkingActivator*)
+// src: PC_PDB_2019 0x140306c70
+bool TESBoundAnimObject::IsBoundAnimObject()
 {
     return true;
 }
@@ -909,14 +973,21 @@ void BGSTalkingActivator::FUN_140306ca0(BGSVoiceType* voiceType)
 
 // @f4 0x140306cb0
 namespace f4m_140306cb0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140306cb0 {
-    uint8_t unknown0[86];
-    bool value;
+class MenuTopicManager
+{
+public:
+    virtual ~MenuTopicManager();
+    void SetReady3rdPersonCamera(bool abReady);
+
+    char pad08[0x4e];
+    bool b3rdPersonCameraReady;   // 0x56
 };
 
-// Stores the incoming value into the object's field.
-void FUN_140306cb0(Owner_140306cb0* p, bool value) { p->value = value; }
+// src: PC_PDB_2019 0x140306cb0
+void MenuTopicManager::SetReady3rdPersonCamera(bool abReady)
+{
+    b3rdPersonCameraReady = abReady;
+}
 }   // namespace f4m_140306cb0
 
 // @f4 0x140306cc0

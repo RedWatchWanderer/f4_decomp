@@ -482,12 +482,27 @@ void FUN_14087dce0(InitWithValue80* object, void* argument, uint32_t value)
 
 // @f4 0x14087ddb0
 namespace f4m_14087ddb0 {
-struct Record_14087ddb0 { unsigned char unknown[0x40]; float value; };
-extern const float DAT_145ac7a08;
+extern float DAT_145ac7a08;   // AITimer::fTimer
 
-void FUN_14087ddb0(Record_14087ddb0* self, float value)
+class AITimeStamp
 {
-    self->value = DAT_145ac7a08 + value;
+public:
+    float fTimeStamp;   // 0x0
+};
+
+class CombatBehaviorContextChargingMovement
+{
+public:
+    void SetTimeUntilChargeRoarAllowed(float afTime);
+
+    char pad00[0x40];
+    AITimeStamp AllowChargeRoar;   // 0x40
+};
+
+// src: PC_PDB_2019 0x14087ddb0
+void CombatBehaviorContextChargingMovement::SetTimeUntilChargeRoarAllowed(float afTime)
+{
+    AllowChargeRoar.fTimeStamp = DAT_145ac7a08 + afTime;
 }
 }   // namespace f4m_14087ddb0
 

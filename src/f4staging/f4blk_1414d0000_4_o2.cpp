@@ -87,10 +87,22 @@ hknpConstraintManager::Iterator hknpWorld::getConstraintIterator() const
 
 // @f4 0x1414d40f0
 namespace f4m_1414d40f0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1414d40f0()
+struct hknpContactSolverType
 {
-    return 1;
+    enum Enum { STREAM, MX, NUM_TYPES };
+};
+
+class hknpMxContactSolver
+{
+public:
+    virtual ~hknpMxContactSolver();
+    virtual hknpContactSolverType::Enum getContactSolverType();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1414d40f0
+hknpContactSolverType::Enum hknpMxContactSolver::getContactSolverType()
+{
+    return hknpContactSolverType::MX;
 }
 }   // namespace f4m_1414d40f0
 
@@ -116,8 +128,15 @@ hknpContactSolverType::Enum hknpStreamContactSolver::getContactSolverType()
 
 // @f4 0x1414d4110
 namespace f4m_1414d4110 {
-// Returns the bitmask of enabled functions for the event creator.
-int FUN_1414d4110()
+class hknpConstraintForceEventCreator
+{
+public:
+    virtual ~hknpConstraintForceEventCreator();
+    virtual int getEnabledFunctions();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1414d4110
+int hknpConstraintForceEventCreator::getEnabledFunctions()
 {
     return 0x40;
 }
@@ -140,17 +159,31 @@ int hknpConstraintForceExceededEventCreator::getEnabledFunctions()
 
 // @f4 0x1414d4130
 namespace f4m_1414d4130 {
-// Returns the bitmask of enabled event functions.
-int FUN_1414d4130()
+class hknpContactImpulseClippedEventCreator
 {
-	return 33;
+public:
+    virtual ~hknpContactImpulseClippedEventCreator();
+    virtual int getEnabledFunctions();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1414d4130
+int hknpContactImpulseClippedEventCreator::getEnabledFunctions()
+{
+    return 33;
 }
 }   // namespace f4m_1414d4130
 
 // @f4 0x1414d4140
 namespace f4m_1414d4140 {
-// Returns the bitmask of enabled functions for this event creator.
-int FUN_1414d4140()
+class hknpContactImpulseEventCreator
+{
+public:
+    virtual ~hknpContactImpulseEventCreator();
+    virtual int getEnabledFunctions();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1414d4140
+int hknpContactImpulseEventCreator::getEnabledFunctions()
 {
     return 0x11;
 }
@@ -220,8 +253,15 @@ int hknpTriggerModifier::getEnabledFunctions()
 
 // @f4 0x1414d4180
 namespace f4m_1414d4180 {
-// Returns the enabled modifier functions as a bitmask.
-int FUN_1414d4180()
+class hknpSoftContactModifier
+{
+public:
+    virtual ~hknpSoftContactModifier();
+    virtual int getEnabledFunctions();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1414d4180
+int hknpSoftContactModifier::getEnabledFunctions()
 {
     return 15;
 }
@@ -229,8 +269,15 @@ int FUN_1414d4180()
 
 // @f4 0x1414d4190
 namespace f4m_1414d4190 {
-// hknpTriggerModifier virtual slot 1: returns the enabled-function bitmask.
-int FUN_1414d4190()
+class hknpTriggerModifier
+{
+public:
+    virtual ~hknpTriggerModifier();
+    virtual int getEnabledFunctions();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1414d4190
+int hknpTriggerModifier::getEnabledFunctions()
 {
     return 0x17;
 }
@@ -620,10 +667,21 @@ bool* FUN_1414d4440(const Counted_1414d4440* object, bool* result)
 
 // @f4 0x1414d4450
 namespace f4m_1414d4450 {
-// src: reasoned - negated dword field test at 0xc
-bool FUN_1414d4450(void* self)
+namespace hkBlockStreamBase {
+class Range
 {
-    return !(*(int*)((char*)self + 0xc));
+public:
+    bool isEmpty() const;
+
+    char pad00[0xc];
+    int m_numElements;   // 0xC
+};
+
+// src: PC_PDB_2019 0x1414d4450
+bool Range::isEmpty() const
+{
+    return !(m_numElements);
+}
 }
 }   // namespace f4m_1414d4450
 
@@ -824,30 +882,23 @@ void FUN_1414d45f0(uint8_t* flags, uint8_t bits)
 
 // @f4 0x1414d4600
 namespace f4m_1414d4600 {
-struct UnknownRecord
+class hknpMotion
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    unsigned char unk3c;
-    unsigned char unk3d;
-    unsigned char unk3e;
+public:
+    char pad00[0x3e];
+    unsigned char m_cellIndex;   // 0x3E
 };
-void FUN_1414d4600(UnknownRecord* record, unsigned char value)
+
+class hknpMotionManager
 {
-    record->unk3e = value;
+protected:
+    static void overrideCellIndexInternal(hknpMotion& motion, unsigned char newCellIndex);
+};
+
+// src: PC_PDB_2019 0x1414d4600
+void hknpMotionManager::overrideCellIndexInternal(hknpMotion& motion, unsigned char newCellIndex)
+{
+    motion.m_cellIndex = newCellIndex;
 }
 }   // namespace f4m_1414d4600
 

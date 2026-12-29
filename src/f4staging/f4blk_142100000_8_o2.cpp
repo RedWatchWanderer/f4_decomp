@@ -155,26 +155,24 @@ void FUN_1421081b0(Object* apArg1)
 
 // @f4 0x1421081c0
 namespace f4m_1421081c0 {
-struct Record_1421081c0
+namespace Scaleform {
+namespace GFx {
+class MouseState
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
+public:
+    void ResetPrevButtonsState();
+
+    char pad00[0x30];
+    unsigned int CurButtonsState;   // 0x30
+    unsigned int PrevButtonsState;   // 0x34
 };
-void FUN_1421081c0(Record_1421081c0* record)
+
+// src: PC_PDB_2019 0x1421081c0
+void MouseState::ResetPrevButtonsState()
 {
-    record->unk34 = record->unk30;
+    PrevButtonsState = CurButtonsState;
+}
+}
 }
 }   // namespace f4m_1421081c0
 

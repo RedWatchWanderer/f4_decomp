@@ -171,10 +171,17 @@ Desc* FUN_141b53310(SubmitRingBuffer* this_, uint64_t* arLocalCursor)
 
 // @f4 0x141b53380
 namespace f4m_141b53380 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141b53380()
+namespace BSJobs {
+class JobListLocal
 {
+private:
+    static void Nop(void*);
+};
+
+// src: PC_PDB_2019 0x141b53380
+void JobListLocal::Nop(void*)
+{
+}
 }
 }   // namespace f4m_141b53380
 

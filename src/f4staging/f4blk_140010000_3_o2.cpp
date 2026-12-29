@@ -92,8 +92,15 @@ void Caller::FUN_140013220(Outer* arg2)
 
 // @f4 0x140013250
 namespace f4m_140013250 {
-// Does nothing (an empty override or callback).
-void FUN_140013250()
+class BGSProcedurePlayIdleExecState
+{
+public:
+    virtual ~BGSProcedurePlayIdleExecState();
+    virtual void RecycleChildren();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140013250
+void BGSProcedurePlayIdleExecState::RecycleChildren()
 {
 }
 }   // namespace f4m_140013250
@@ -199,8 +206,17 @@ void FUN_140013370(IdleLoadData_140013370* data, Reader* reader)
 
 // @f4 0x1400133f0
 namespace f4m_1400133f0 {
-// Does nothing (an empty override or callback).
-void FUN_1400133f0()
+class BGSLoadFormBuffer;
+
+class BGSProcedurePlayIdleExecState
+{
+public:
+    virtual ~BGSProcedurePlayIdleExecState();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1400133f0
+void BGSProcedurePlayIdleExecState::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
 }   // namespace f4m_1400133f0

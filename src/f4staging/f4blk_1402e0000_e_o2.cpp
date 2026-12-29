@@ -256,12 +256,29 @@ void* FUN_1402ee310(UnkObject* self) {
 
 // @f4 0x1402ee320
 namespace f4m_1402ee320 {
-struct Obj {
-    char m_pad_0x0[0xf0];
-    void* m_value;
+class BGSImpactDataSet;
+
+struct BGSExplosionData
+{
+    char pad00[0x18];
+    BGSImpactDataSet* pImpactDataSet;   // 0x18
 };
 
-void* FUN_1402ee320(Obj* self) { return self->m_value; }
+class BGSExplosion
+{
+public:
+    virtual ~BGSExplosion();
+    BGSImpactDataSet* GetImpactDataSet() const;
+
+    char pad08[0xd0];
+    BGSExplosionData Data;   // 0xD8
+};
+
+// src: PC_PDB_2019 0x1402ee320
+BGSImpactDataSet* BGSExplosion::GetImpactDataSet() const
+{
+    return Data.pImpactDataSet;
+}
 }   // namespace f4m_1402ee320
 
 // @f4 0x1402ee330

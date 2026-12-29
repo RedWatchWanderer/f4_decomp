@@ -242,30 +242,73 @@ void GlyphCache::TextureLost(unsigned int textureId, unsigned int reason)
 
 // @f4 0x142437310
 namespace f4m_142437310 {
-struct Object;
+namespace Scaleform {
+namespace Render {
+class GlyphCache;
 
-struct Object
+class Image
 {
-	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned int u40;
+public:
+    enum TextureLossReason : int;
+
+    virtual ~Image();
+protected:
+    void releaseTexture();
+
+public:
+    char pad08[0x20];
 };
 
-void FUN_14213ddd0();
-void FUN_142437220(unsigned __int64, unsigned int, unsigned int);
-
-void FUN_142437310(Object* apThis, unsigned int auiArg1)
+class TextureImage : public Image
 {
-	FUN_14213ddd0();
-	FUN_142437220(apThis->u38, apThis->u40, (unsigned int)auiArg1);
+public:
+    char pad28[0x10];
+};
+
+class GlyphTextureImage : public TextureImage
+{
+public:
+    virtual void TextureLost(Image::TextureLossReason reason);   // slot 24 in the game
+
+    GlyphCache* pCache;   // 0x38
+    unsigned int TextureId;   // 0x40
+};
+
+class GlyphCache
+{
+public:
+    void TextureLost(unsigned int textureId, unsigned int reason);
+};
+
+// src: PC_PDB_2019 0x142437310
+void GlyphTextureImage::TextureLost(Image::TextureLossReason reason)
+{
+    releaseTexture();
+    pCache->TextureLost(TextureId, (unsigned int)reason);
+}
+}
 }
 }   // namespace f4m_142437310
 
 // @f4 0x142437340
 namespace f4m_142437340 {
-// Does nothing (an empty override or callback).
-void FUN_142437340()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+
+class StrokeScaler
 {
+public:
+    virtual ~StrokeScaler();
+    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142437340
+void StrokeScaler::Transform(Matrix2x4<float> const&)
+{
+}
+}
 }
 }   // namespace f4m_142437340
 

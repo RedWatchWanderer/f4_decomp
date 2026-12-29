@@ -2244,21 +2244,52 @@ void FUN_142084d90(PoolState_142084d90* self)
 
 // @f4 0x142084ef0
 namespace f4m_142084ef0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase
 {
-    uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
+public:
+    virtual ~DisplayObjectBase();
+    void SetDirtyFlag();
+
+    char pad08[0x68];
 };
 
-void FUN_1421e84a0(void*);
-void FUN_1422054c0(void*, void*);
-
-void FUN_142084ef0(Object* apArg1)
+class DisplayObject : public DisplayObjectBase
 {
-    FUN_1422054c0(&apArg1->md8, apArg1);
-    FUN_1421e84a0(apArg1);
+public:
+    char pad70[0x20];
+};
+
+class InteractiveObject : public DisplayObject
+{
+public:
+    char pad90[0x48];
+};
+
+class DisplayList
+{
+public:
+    void Clear(DisplayObjectBase* owner);
+
+    char pad00[0x30];
+};
+
+class DisplayObjContainer : public InteractiveObject
+{
+public:
+    void ClearDisplayList();
+
+    DisplayList mDisplayList;   // 0xD8
+};
+
+// src: PC_PDB_2019 0x142084ef0
+void DisplayObjContainer::ClearDisplayList()
+{
+    mDisplayList.Clear(this);
+    SetDirtyFlag();
+}
+}
 }
 }   // namespace f4m_142084ef0
 

@@ -67,8 +67,22 @@ void FUN_1420ba060(Handle_1420ba060* handle)
 
 // @f4 0x1420ba0d0
 namespace f4m_1420ba0d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420ba0d0() {
+namespace Scaleform {
+namespace GFx {
+class OrientationEvent;
+
+class ASMovieRootBase
+{
+public:
+    virtual ~ASMovieRootBase();
+    virtual void OnDeviceOrientationChanged(const OrientationEvent&);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x1420ba0d0
+void ASMovieRootBase::OnDeviceOrientationChanged(const OrientationEvent&)
+{
+}
+}
 }
 }   // namespace f4m_1420ba0d0
 

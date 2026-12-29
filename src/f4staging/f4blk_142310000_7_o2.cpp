@@ -669,49 +669,114 @@ void SpriteDef::SetLoadingPlaylistFrame(const TimelineDef::Frame& frame, LogStat
 
 // @f4 0x142317720
 namespace f4m_142317720 {
-// Does nothing (an empty override or callback).
-void FUN_142317720()
+namespace Scaleform {
+namespace GFx {
+class GFxPlaceObjectUnpacked
 {
+public:
+    virtual ~GFxPlaceObjectUnpacked();
+    virtual void Trace(const char* str);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142317720
+void GFxPlaceObjectUnpacked::Trace(const char* str)
+{
+}
+}
 }
 }   // namespace f4m_142317720
 
 // @f4 0x142317730
 namespace f4m_142317730 {
-// Does nothing (an empty override or callback).
-void FUN_142317730()
+namespace Scaleform {
+namespace GFx {
+class PlaceObject3Tag
 {
+public:
+    virtual ~PlaceObject3Tag();
+    virtual void Trace(const char* str);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142317730
+void PlaceObject3Tag::Trace(const char* str)
+{
+}
+}
 }
 }   // namespace f4m_142317730
 
 // @f4 0x142317740
 namespace f4m_142317740 {
-// Does nothing (an empty override or callback).
-void FUN_142317740()
+namespace Scaleform {
+namespace GFx {
+class PlaceObjectTag
 {
+public:
+    virtual ~PlaceObjectTag();
+    virtual void Trace(const char* str);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142317740
+void PlaceObjectTag::Trace(const char* str)
+{
+}
+}
 }
 }   // namespace f4m_142317740
 
 // @f4 0x142317750
 namespace f4m_142317750 {
-// Does nothing (an empty override or callback).
-void FUN_142317750()
+namespace Scaleform {
+namespace GFx {
+class RemoveObject2Tag
 {
+public:
+    virtual ~RemoveObject2Tag();
+    virtual void Trace(const char* str);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142317750
+void RemoveObject2Tag::Trace(const char* str)
+{
+}
+}
 }
 }   // namespace f4m_142317750
 
 // @f4 0x142317760
 namespace f4m_142317760 {
-// Does nothing (an empty override or callback).
-void FUN_142317760()
+namespace Scaleform {
+namespace GFx {
+class RemoveObjectTag
 {
+public:
+    virtual ~RemoveObjectTag();
+    virtual void Trace(const char* str);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142317760
+void RemoveObjectTag::Trace(const char* str)
+{
+}
+}
 }
 }   // namespace f4m_142317760
 
 // @f4 0x142317770
 namespace f4m_142317770 {
-// Does nothing (an empty override or callback).
-void FUN_142317770()
+namespace Scaleform {
+namespace GFx {
+class PlaceObject2Tag
 {
+protected:
+    void TraceBase(const char* str, unsigned char version);
+};
+
+// src: PC_PDB_2019 0x142317770
+void PlaceObject2Tag::TraceBase(const char* str, unsigned char version)
+{
+}
+}
 }
 }   // namespace f4m_142317770
 

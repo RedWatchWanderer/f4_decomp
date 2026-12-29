@@ -341,13 +341,27 @@ RefPtr* RefPtr::FUN_140e105b0(RefObject* other)
 
 // @f4 0x140e105f0
 namespace f4m_140e105f0 {
-extern "C" void* FUN_14124e930(void* param);
-extern "C" void FUN_14082e930(void* param, void* param2);
+class TESCameraState;
 
-void FUN_140e105f0(void* param)
+class TESCamera
 {
-    void* result = FUN_14124e930(param);
-    FUN_14082e930(param, result);
+protected:
+    void SetState(TESCameraState* apState);
+};
+
+class PlayerCamera : public TESCamera
+{
+public:
+    void ReturnToLastTempState();
+private:
+    TESCameraState* PopState();
+};
+
+// src: PC_PDB_2019 0x140e105f0
+void PlayerCamera::ReturnToLastTempState()
+{
+    TESCameraState* result = PopState();
+    SetState(result);
 }
 }   // namespace f4m_140e105f0
 
@@ -1018,20 +1032,33 @@ void FUN_140e10d40(ActorSelf* self, float value) {
 
 // @f4 0x140e10dd0
 namespace f4m_140e10dd0 {
-extern float DAT_142c48d60;
+class AIProcess;
+enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH, PROCESS_TYPE_MIDDLE_HIGH, PROCESS_TYPE_MIDDLE_LOW, PROCESS_TYPE_LOW, PROCESS_TYPE_COUNT };
 
-int FUN_140db8920(void* self);
-float FUN_140e488d0(void* object);
+extern float DAT_142c48d60;   // 1.0f
 
-struct ObjectWithTarget_140e10dd0 {
-    char unk000[0x300];
-    void* target;
+class Actor
+{
+public:
+    virtual ~Actor();
+    PROCESS_TYPE GetProcessLevel() const;
+    virtual float GetAlpha();   // slot 253 in the game
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
-float FUN_140e10dd0(ObjectWithTarget_140e10dd0* self)
+class AIProcess
 {
-    if (FUN_140db8920(self) == 0) {
-        return FUN_140e488d0(self->target);
+public:
+    float QMaxAlpha() const;
+};
+
+// src: PC_PDB_2019 0x140e10dd0
+float Actor::GetAlpha()
+{
+    if (GetProcessLevel() == PROCESS_TYPE_HIGH) {
+        return pCurrentProcess->QMaxAlpha();
     }
     return DAT_142c48d60;
 }

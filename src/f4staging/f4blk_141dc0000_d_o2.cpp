@@ -1132,8 +1132,21 @@ Item_141dcd9b0* FUN_141dcd9b0(const Array_141dcd9b0* array)
 
 // @f4 0x141dcd9c0
 namespace f4m_141dcd9c0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_141dcd9c0()
+class hknpCharacterRigidBody
+{
+public:
+    struct ContactPointInfo;
+};
+
+class hknpCharacterRigidBodyListener
+{
+public:
+    virtual ~hknpCharacterRigidBodyListener();
+    virtual unsigned int filterContactPoint(hknpCharacterRigidBody* characterRB, hknpCharacterRigidBody::ContactPointInfo& contactInOut);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141dcd9c0
+unsigned int hknpCharacterRigidBodyListener::filterContactPoint(hknpCharacterRigidBody* characterRB, hknpCharacterRigidBody::ContactPointInfo& contactInOut)
 {
     return 1;
 }
@@ -1141,12 +1154,27 @@ int FUN_141dcd9c0()
 
 // @f4 0x141dcd9d0
 namespace f4m_141dcd9d0 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    void* m_value;
+class bhkCharRigidBodyManager
+{
+public:
+    struct ThreadLocalCharRBDeferredCmds;
 };
 
-void* FUN_141dcd9d0(Obj* self) { return self->m_value; }
+class hknpBSCharacterRigidBody
+{
+public:
+    virtual ~hknpBSCharacterRigidBody();
+    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* getDeferredCommandsBuffer();
+
+    char pad08[0xa8];
+    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* pDeferredCommands;   // 0xB0
+};
+
+// src: PC_PDB_2019 0x141dcd9d0
+bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* hknpBSCharacterRigidBody::getDeferredCommandsBuffer()
+{
+    return pDeferredCommands;
+}
 }   // namespace f4m_141dcd9d0
 
 // @f4 0x141dcd9e0
@@ -1269,15 +1297,44 @@ hkBool32 MemberSlot_141dcda40<bhkCharRigidBodyController, EventMethod_141dcda40>
 
 // @f4 0x141dcda80
 namespace f4m_141dcda80 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141dcda80() {
+template <class T, class U>
+class hkArray;
+struct hkContainerHeapAllocator;
+class hknpSolverData;
+
+class hknpCharacterRigidBody
+{
+public:
+    struct ContactPointInfo;
+};
+
+class hknpCharacterRigidBodyListener
+{
+public:
+    virtual ~hknpCharacterRigidBodyListener();
+    virtual void onPostCollide(hknpCharacterRigidBody* characterRB, hknpSolverData& solverData, hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator>& newContactPoints);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141dcda80
+void hknpCharacterRigidBodyListener::onPostCollide(hknpCharacterRigidBody* characterRB, hknpSolverData& solverData, hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator>& newContactPoints)
+{
 }
 }   // namespace f4m_141dcda80
 
 // @f4 0x141dcda90
 namespace f4m_141dcda90 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141dcda90() {
+class hknpCharacterRigidBody;
+
+class hknpCharacterRigidBodyListener
+{
+public:
+    virtual ~hknpCharacterRigidBodyListener();
+    virtual void onPostSolve(hknpCharacterRigidBody* characterRB);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141dcda90
+void hknpCharacterRigidBodyListener::onPostSolve(hknpCharacterRigidBody* characterRB)
+{
 }
 }   // namespace f4m_141dcda90
 
@@ -2052,100 +2109,173 @@ hknpBSBroadPhaseConfig* FUN_141dcddf0(hknpBSBroadPhaseConfig* self, unsigned int
 
 // @f4 0x141dcde50
 namespace f4m_141dcde50 {
-class bhkIWorldStepListener;
+struct hkTaskGraph;
 
-// src: RTTI (slot 1 of bhkIWorldStepListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcde50(bhkIWorldStepListener* object)
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x141dcde50
+void bhkIWorldStepListener::BeforeWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*)
 {
 }
 }   // namespace f4m_141dcde50
 
 // @f4 0x141dcde60
 namespace f4m_141dcde60 {
-class bhkIWorldStepListener;
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void BeforeWholePhysicsUpdate_FinishImpl();   // slot 2 in the game
+};
 
-// src: RTTI (slot 2 of bhkIWorldStepListener's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcde60(bhkIWorldStepListener* object)
+// src: PC_PDB_2019 0x141dcde60
+void bhkIWorldStepListener::BeforeWholePhysicsUpdate_FinishImpl()
 {
 }
 }   // namespace f4m_141dcde60
 
 // @f4 0x141dcde70
 namespace f4m_141dcde70 {
-class bhkIWorldStepListener;
+struct hkTaskGraph;
 
-// src: RTTI (slot 3 of bhkIWorldStepListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcde70(bhkIWorldStepListener* object)
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void BeforeAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x141dcde70
+void bhkIWorldStepListener::BeforeAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float)
 {
 }
 }   // namespace f4m_141dcde70
 
 // @f4 0x141dcde80
 namespace f4m_141dcde80 {
-class bhkIWorldStepListener;
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void BeforeAnyPhysicsStep_FinishImpl(float, float);   // slot 4 in the game
+};
 
-// src: RTTI (slot 4 of bhkIWorldStepListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcde80(bhkIWorldStepListener* object)
+// src: PC_PDB_2019 0x141dcde80
+void bhkIWorldStepListener::BeforeAnyPhysicsStep_FinishImpl(float, float)
 {
 }
 }   // namespace f4m_141dcde80
 
 // @f4 0x141dcde90
 namespace f4m_141dcde90 {
-class bhkIWorldStepListener;
+struct hkTaskGraph;
+class hknpSolverData;
 
-// src: RTTI (slot 5 of bhkIWorldStepListener's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcde90(bhkIWorldStepListener* object)
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int, hkTaskGraph*, hknpSolverData*, float, float);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141dcde90
+void bhkIWorldStepListener::BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int, hkTaskGraph*, hknpSolverData*, float, float)
 {
 }
 }   // namespace f4m_141dcde90
 
 // @f4 0x141dcdea0
 namespace f4m_141dcdea0 {
-class bhkIWorldStepListener;
+class hknpSolverData;
 
-// src: RTTI (slot 6 of bhkIWorldStepListener's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcdea0(bhkIWorldStepListener* object)
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void BetweenPhysicsCollideAndSolve_FinishImpl(hknpSolverData*, float, float);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141dcdea0
+void bhkIWorldStepListener::BetweenPhysicsCollideAndSolve_FinishImpl(hknpSolverData*, float, float)
 {
 }
 }   // namespace f4m_141dcdea0
 
 // @f4 0x141dcdeb0
 namespace f4m_141dcdeb0 {
-class bhkIWorldStepListener;
+struct hkTaskGraph;
 
-// src: RTTI (slot 7 of bhkIWorldStepListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcdeb0(bhkIWorldStepListener* object)
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void AfterAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141dcdeb0
+void bhkIWorldStepListener::AfterAnyPhysicsStep_GenerateGraphImpl(int, hkTaskGraph*, float, float)
 {
 }
 }   // namespace f4m_141dcdeb0
 
 // @f4 0x141dcdec0
 namespace f4m_141dcdec0 {
-class bhkIWorldStepListener;
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void AfterAnyPhysicsStep_FinishImpl(float, float);   // slot 8 in the game
+};
 
-// src: RTTI (slot 8 of bhkIWorldStepListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcdec0(bhkIWorldStepListener* object)
+// src: PC_PDB_2019 0x141dcdec0
+void bhkIWorldStepListener::AfterAnyPhysicsStep_FinishImpl(float, float)
 {
 }
 }   // namespace f4m_141dcdec0
 
 // @f4 0x141dcded0
 namespace f4m_141dcded0 {
-class bhkIWorldStepListener;
+struct hkTaskGraph;
 
-// src: RTTI (slot 9 of bhkIWorldStepListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcded0(bhkIWorldStepListener* object)
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141dcded0
+void bhkIWorldStepListener::AfterWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*)
 {
 }
 }   // namespace f4m_141dcded0
 
 // @f4 0x141dcdee0
 namespace f4m_141dcdee0 {
-class bhkIWorldStepListener;
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+private:
+    virtual void AfterWholePhysicsUpdate_FinishImpl();   // slot 10 in the game
+};
 
-// src: RTTI (slot 10 of bhkIWorldStepListener's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcdee0(bhkIWorldStepListener* object)
+// src: PC_PDB_2019 0x141dcdee0
+void bhkIWorldStepListener::AfterWholePhysicsUpdate_FinishImpl()
 {
 }
 }   // namespace f4m_141dcdee0

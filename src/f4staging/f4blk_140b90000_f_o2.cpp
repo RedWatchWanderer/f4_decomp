@@ -178,19 +178,28 @@ void SoundEmitter::FUN_140b9fa00(uint32_t formID)
 
 // @f4 0x140b9fa80
 namespace f4m_140b9fa80 {
-struct Object;
-
-struct Object
+class BSSoundHandle
 {
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+public:
+    bool Stop();
+
+    char pad00[0x8];
 };
 
-void FUN_141ac8110(void*);
-
-void FUN_140b9fa80(Object* apArg1)
+class PipboyStatsMenu
 {
-    FUN_141ac8110(&apArg1->m18);
+public:
+    virtual ~PipboyStatsMenu();
+    void StopPerkSound();
+
+    char pad08[0x10];
+    BSSoundHandle hPerkSound;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140b9fa80
+void PipboyStatsMenu::StopPerkSound()
+{
+    hPerkSound.Stop();
 }
 }   // namespace f4m_140b9fa80
 

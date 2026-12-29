@@ -163,9 +163,17 @@ void FUN_142564180(char* object, Stream_142564180* stream)
 
 // @f4 0x1425641c0
 namespace f4m_1425641c0 {
-// Does nothing (an empty override or callback).
-void FUN_1425641c0()
+namespace VelocityObstacle {
+class ObstaclePolygon
 {
+public:
+    void Invariant() const;
+};
+
+// src: PC_PDB_2019 0x1425641c0
+void ObstaclePolygon::Invariant() const
+{
+}
 }
 }   // namespace f4m_1425641c0
 

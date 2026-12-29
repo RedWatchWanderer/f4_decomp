@@ -6,10 +6,21 @@
 
 // @f4 0x1420da720
 namespace f4m_1420da720 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1420da720()
+namespace Scaleform {
+namespace Render {
+class Image
+{
+public:
+    virtual ~Image();
+    virtual bool Unmap();   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x1420da720
+bool Image::Unmap()
 {
     return false;
+}
+}
 }
 }   // namespace f4m_1420da720
 
@@ -991,12 +1002,27 @@ void FUN_1420dad20(StateHolder* self) {
 
 // @f4 0x1420dad40
 namespace f4m_1420dad40 {
-struct Obj {
-    char m_pad_0x0[0x460];
-    unsigned char m_value;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class MovieRoot
+{
+public:
+    virtual ~MovieRoot();
+    void ValidateStage();
+
+    char pad08[0x458];
+    bool StageInvalidated;   // 0x460
 };
 
-void FUN_1420dad40(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x1420dad40
+void MovieRoot::ValidateStage()
+{
+    StageInvalidated = false;
+}
+}
+}
+}
 }   // namespace f4m_1420dad40
 
 // @f4 0x1420dad50

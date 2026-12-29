@@ -245,9 +245,14 @@ void FUN_141b322e0(BSPCGamepadDeviceDelegate*)
 
 // @f4 0x141b322f0
 namespace f4m_141b322f0 {
-class BSPCGamepadDeviceDelegate;
+class BSPCGamepadDeviceDelegate
+{
+public:
+    virtual void Initialize();   // slot 0 in the game
+};
 
-void FUN_141b322f0(BSPCGamepadDeviceDelegate*)
+// src: PC_PDB_2019 0x141b322f0
+void BSPCGamepadDeviceDelegate::Initialize()
 {
 }
 }   // namespace f4m_141b322f0

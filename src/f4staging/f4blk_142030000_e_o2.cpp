@@ -5,10 +5,19 @@
 
 // @f4 0x14203e0b0
 namespace f4m_14203e0b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203e0b0()
+namespace Scaleform {
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+    virtual bool TryAcquire();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14203e0b0
+bool AcquireInterface::TryAcquire()
 {
     return true;
+}
 }
 }   // namespace f4m_14203e0b0
 
@@ -26,10 +35,19 @@ bool __fastcall FUN_14203e0c0(void* thisPtr)
 
 // @f4 0x14203e1b0
 namespace f4m_14203e1b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203e1b0()
+namespace Scaleform {
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+    virtual bool TryAcquireCancel();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14203e1b0
+bool AcquireInterface::TryAcquireCancel()
 {
     return true;
+}
 }
 }   // namespace f4m_14203e1b0
 
@@ -78,10 +96,19 @@ bool SemaphoreWaitableIncrement::TryAcquireCancel()
 
 // @f4 0x14203e2b0
 namespace f4m_14203e2b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203e2b0()
+namespace Scaleform {
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+    virtual bool TryAcquireCommit();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14203e2b0
+bool AcquireInterface::TryAcquireCommit()
 {
     return true;
+}
 }
 }   // namespace f4m_14203e2b0
 

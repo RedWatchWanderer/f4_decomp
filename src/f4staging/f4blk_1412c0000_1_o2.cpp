@@ -5,9 +5,13 @@
 
 // @f4 0x1412c1220
 namespace f4m_1412c1220 {
-// Does nothing (an empty override or callback).
-void FUN_1412c1220()
+class Actor;
+
+namespace UIUtils {
+// src: PC_PDB_2019 0x1412c1220
+void ShowTrainingMenu(Actor* apTrainer)
 {
+}
 }
 }   // namespace f4m_1412c1220
 
@@ -263,11 +267,16 @@ uint8_t FUN_1412c17d0(uint32_t* a, uint32_t* b) {
 
 // @f4 0x1412c1820
 namespace f4m_1412c1820 {
-extern void* DAT_145adc650;
+class NiAVObject;
 
-void FUN_1412c1820(void* rcx)
+extern NiAVObject* DAT_145adc650;   // UIUtils::pScreenTarget
+
+namespace UIUtils {
+// src: PC_PDB_2019 0x1412c1820
+void SetScreenGeometry(NiAVObject* apMouseTarget)
 {
-    DAT_145adc650 = rcx;
+    DAT_145adc650 = apMouseTarget;
+}
 }
 }   // namespace f4m_1412c1820
 

@@ -55,10 +55,17 @@ uint8_t* FUN_141f7f020(Object* object, uint8_t* result, Array* array)
 
 // @f4 0x141f7f070
 namespace f4m_141f7f070 {
-class hclBoneSpaceMeshMeshDeformOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclBoneSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141f7f070(hclBoneSpaceMeshMeshDeformOperator* object)
+class hclBoneSpaceMeshMeshDeformOperator
+{
+public:
+    virtual ~hclBoneSpaceMeshMeshDeformOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141f7f070
+void hclBoneSpaceMeshMeshDeformOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141f7f070

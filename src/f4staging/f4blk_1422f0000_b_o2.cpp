@@ -384,29 +384,48 @@ long Scaleform::GFx::Stream::ReadS32()
 
 // @f4 0x1422fb5b0
 namespace f4m_1422fb5b0 {
-uint32_t FUN_1422fbc20();
-
-uint32_t FUN_1422fb5b0(uint32_t unused, uint32_t bit)
+namespace Scaleform {
+namespace GFx {
+class Stream
 {
-    uint32_t mask = FUN_1422fbc20();
-    uint8_t index = (uint8_t)(bit - 1);
+public:
+    unsigned int ReadUInt(unsigned int bitcount);
+    int ReadSInt(unsigned int bitcount);
+};
+
+// src: PC_PDB_2019 0x1422fb5b0
+int Stream::ReadSInt(unsigned int bitcount)
+{
+    uint32_t mask = ReadUInt(bitcount);
+    uint8_t index = (uint8_t)(bitcount - 1);
     if (mask & (1u << index))
-        mask |= 0xFFFFFFFFu << bit;
+        mask |= 0xFFFFFFFFu << bitcount;
     return mask;
+}
+}
 }
 }   // namespace f4m_1422fb5b0
 
 // @f4 0x1422fb5e0
 namespace f4m_1422fb5e0 {
-uint32_t FUN_1422fbd00();
-
-uint32_t FUN_1422fb5e0(uint32_t unused, uint32_t bit)
+namespace Scaleform {
+namespace GFx {
+struct StreamContext
 {
-    uint32_t mask = FUN_1422fbd00();
-    uint8_t index = (uint8_t)(bit - 1);
+    unsigned int ReadUInt(unsigned int bitcount);
+    int ReadSInt(unsigned int bitcount);
+};
+
+// src: PC_PDB_2019 0x1422fb5e0
+int StreamContext::ReadSInt(unsigned int bitcount)
+{
+    uint32_t mask = ReadUInt(bitcount);
+    uint8_t index = (uint8_t)(bitcount - 1);
     if (mask & (1u << index))
-        mask |= 0xFFFFFFFFu << bit;
+        mask |= 0xFFFFFFFFu << bitcount;
     return mask;
+}
+}
 }
 }   // namespace f4m_1422fb5e0
 

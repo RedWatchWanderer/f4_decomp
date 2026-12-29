@@ -628,34 +628,73 @@ bool TESClass::Load(TESFile* file)
 
 // @f4 0x1405a3580
 namespace f4m_1405a3580 {
-void FUN_140152a00();
+class BGSSaveFormBuffer;
 
-void FUN_1405a3580(void)
+class TESForm
 {
-    FUN_140152a00();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 17 in the game
+};
+
+class TESClass : public TESForm
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x1405a3580
+void TESClass::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    TESForm::SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_1405a3580
 
 // @f4 0x1405a3590
 namespace f4m_1405a3590 {
-void FUN_140152a90();
+class BGSLoadFormBuffer;
 
-void FUN_1405a3590(void)
+class TESForm
 {
-    FUN_140152a90();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 18 in the game
+};
+
+class TESClass : public TESForm
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x1405a3590
+void TESClass::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESForm::LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_1405a3590
 
 // @f4 0x1405a35a0
 namespace f4m_1405a35a0 {
-void FUN_140152bb0();
+class BGSLoadFormBuffer;
 
-void FUN_1405a35a0(void)
+class TESForm
 {
-    FUN_140152bb0();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void Revert(BGSLoadFormBuffer*);   // slot 21 in the game
+};
+
+class TESClass : public TESForm
+{
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x1405a35a0
+void TESClass::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESForm::Revert(apLoadGameBuffer);
 }
 }   // namespace f4m_1405a35a0
 
@@ -1278,20 +1317,20 @@ void FUN_1405a3c70(Object* apThis)
 
 // @f4 0x1405a3cd0
 namespace f4m_1405a3cd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
+class TESEyes
+{
+public:
+    virtual ~TESEyes();
+    virtual void InitializeData();   // slot 7 in the game
+
+    char pad08[0x38];
+    char cFlags;   // 0x40
 };
 
-void FUN_1405a3cd0(UnkObject* self) {
-    self->unk40 = 0;
+// src: PC_PDB_2019 0x1405a3cd0
+void TESEyes::InitializeData()
+{
+    cFlags = 0;
 }
 }   // namespace f4m_1405a3cd0
 

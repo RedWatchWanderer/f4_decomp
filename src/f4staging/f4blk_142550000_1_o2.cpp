@@ -436,14 +436,33 @@ void* FUN_142551470()
 
 // @f4 0x1425514d0
 namespace f4m_1425514d0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_1425514d0() { return 22; }
+class MovementHandlerAgentStandard
+{
+public:
+    virtual ~MovementHandlerAgentStandard();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1425514d0
+unsigned char MovementHandlerAgentStandard::GetAgentSaveType() const
+{
+    return 22;
+}
 }   // namespace f4m_1425514d0
 
 // @f4 0x1425514e0
 namespace f4m_1425514e0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_1425514e0() { return 22; }
+class MovementHandlerAgentStandard
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x1425514e0
+unsigned char MovementHandlerAgentStandard::QClassAgentSaveType()
+{
+    return 22;
+}
 }   // namespace f4m_1425514e0
 
 // @f4 0x1425514f0
@@ -495,12 +514,23 @@ void FUN_142551510(BSTArray_142551510* self)
 
 // @f4 0x142551530
 namespace f4m_142551530 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    void* m_value;
+class IMovementControllerRegisterInterface;
+
+class MovementHandlerAgentStandard
+{
+public:
+    virtual ~MovementHandlerAgentStandard();
+    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
+
+    char pad08[0x78];
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x80
 };
 
-void FUN_142551530(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x142551530
+void MovementHandlerAgentStandard::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
+{
+    pRegisterInterface = &arRegisterInterface;
+}
 }   // namespace f4m_142551530
 
 // @f4 0x142551540

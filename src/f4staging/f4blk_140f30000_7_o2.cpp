@@ -876,32 +876,45 @@ MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl()
 
 // @f4 0x140f37d00
 namespace f4m_140f37d00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+class IMovementControllerRegisterInterface;
+
+class MovementHandlerAgentDirectControl
+{
+public:
+    virtual ~MovementHandlerAgentDirectControl();
+    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
+
+    char pad08[0x40];
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x48
 };
 
-void FUN_140f37d00(UnkObject* self, void* value) {
-    self->unk48 = value;
+// src: PC_PDB_2019 0x140f37d00
+void MovementHandlerAgentDirectControl::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
+{
+    pRegisterInterface = &arRegisterInterface;
 }
 }   // namespace f4m_140f37d00
 
 // @f4 0x140f37d10
 namespace f4m_140f37d10 {
-struct Obj {
-    char m_pad_0x0[0x48];
-    void* m_value;
+class IMovementControllerRegisterInterface;
+
+class MovementHandlerAgentDirectControl
+{
+public:
+    virtual ~MovementHandlerAgentDirectControl();
+    virtual void UnregisterWithController();   // slot 10 in the game
+
+    char pad08[0x40];
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x48
 };
 
-void FUN_140f37d10(Obj* self) { if (self->m_value) self->m_value = 0; }
+// src: PC_PDB_2019 0x140f37d10
+void MovementHandlerAgentDirectControl::UnregisterWithController()
+{
+    if (pRegisterInterface)
+        pRegisterInterface = NULL;
+}
 }   // namespace f4m_140f37d10
 
 // @f4 0x140f37d30
@@ -1000,7 +1013,15 @@ void* FUN_140f37de0()
 
 // @f4 0x140f37e40
 namespace f4m_140f37e40 {
-uint8_t FUN_140f37e40()
+class MovementHandlerAgentDirectControl
+{
+public:
+    virtual ~MovementHandlerAgentDirectControl();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140f37e40
+unsigned char MovementHandlerAgentDirectControl::GetAgentSaveType() const
 {
     return 0x84;
 }
@@ -1008,7 +1029,14 @@ uint8_t FUN_140f37e40()
 
 // @f4 0x140f37e50
 namespace f4m_140f37e50 {
-uint8_t FUN_140f37e50()
+class MovementHandlerAgentDirectControl
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x140f37e50
+unsigned char MovementHandlerAgentDirectControl::QClassAgentSaveType()
 {
     return 0x84;
 }

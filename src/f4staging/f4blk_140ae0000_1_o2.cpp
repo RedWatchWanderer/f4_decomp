@@ -109,16 +109,30 @@ Object* FUN_140ae11f0(Object* apThis, unsigned __int64 auiArg1, unsigned __int64
 
 // @f4 0x140ae1230
 namespace f4m_140ae1230 {
-// src: reasoned name. The fields this function touches.
-struct Record_140ae1230 {
-    char unk0[0x8];
-    void* key;  // 8
+namespace BSStringPool {
+class Entry;
+}
+
+class BSFixedStringCS
+{
+public:
+    BSStringPool::Entry* pData;   // 0x0
 };
 
-// src: reasoned name. Whether both records hold the same key.
-bool FUN_140ae1230(const Record_140ae1230* record, const Record_140ae1230* other)
+struct HUDInventoryChangeMessageEvent
 {
-    return record->key == other->key;
+private:
+    static bool MatchesDisplayName(const HUDInventoryChangeMessageEvent& arLHS, const HUDInventoryChangeMessageEvent& arRHS);
+
+public:
+    char pad00[0x8];
+    BSFixedStringCS FullDisplayName;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140ae1230
+bool HUDInventoryChangeMessageEvent::MatchesDisplayName(const HUDInventoryChangeMessageEvent& arLHS, const HUDInventoryChangeMessageEvent& arRHS)
+{
+    return arLHS.FullDisplayName.pData == arRHS.FullDisplayName.pData;
 }
 }   // namespace f4m_140ae1230
 

@@ -962,8 +962,18 @@ bool Cmd_ForceValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 
 // @f4 0x1404f2ca0
 namespace f4m_1404f2ca0 {
-// Always true (a trivial override).
-bool FUN_1404f2ca0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool RadioShutOffFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1404f2ca0
+bool Script::RadioShutOffFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

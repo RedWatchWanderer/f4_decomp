@@ -1536,7 +1536,14 @@ void* FUN_1418ea8f0()
 
 // @f4 0x1418ea900
 namespace f4m_1418ea900 {
-const char* FUN_1418ea900()
+class hkDebugDisplayProcess
+{
+public:
+    static const char* getName();
+};
+
+// src: PC_PDB_2019 0x1418ea900
+const char* hkDebugDisplayProcess::getName()
 {
     return "Debug Display";
 }

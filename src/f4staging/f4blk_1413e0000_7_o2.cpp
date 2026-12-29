@@ -8,52 +8,73 @@
 
 // @f4 0x1413e7040
 namespace f4m_1413e7040 {
-void FUN_141391590(void*);
-void FUN_1413bbaf0(void*);
-void FUN_141416480(void*);
-void FUN_14144ac00(void*);
-void FUN_14144dc90(void*);
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
 
-void FUN_1413e7040(void* apArg1)
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+void CleanupTESObjectREFRBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
+void CleanupActorBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
+void CleanupTESQuestBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
+void CleanupBGSSoundDescriptorFormBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
+void CleanupDebugBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
+
+// src: PC_PDB_2019 0x1413e7040
+void CleanupAllBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const& apVM)
 {
-    FUN_141416480(apArg1);
-    FUN_141391590(apArg1);
-    FUN_14144ac00(apArg1);
-    FUN_14144dc90(apArg1);
-    FUN_1413bbaf0(apArg1);
+    CleanupTESObjectREFRBindings(apVM);
+    CleanupActorBindings(apVM);
+    CleanupTESQuestBindings(apVM);
+    CleanupBGSSoundDescriptorFormBindings(apVM);
+    CleanupDebugBindings(apVM);
+}
 }
 }   // namespace f4m_1413e7040
 
 // @f4 0x1413e7080
 namespace f4m_1413e7080 {
-void FUN_1414164f0();
+namespace GameScript {
+void ClearTESObjectREFRBindingData();
 
-void FUN_1413e7080(void)
+// src: PC_PDB_2019 0x1413e7080
+void ClearAllBindingData()
 {
-    FUN_1414164f0();
-    return;
+    ClearTESObjectREFRBindingData();
+}
 }
 }   // namespace f4m_1413e7080
 
 // @f4 0x1413e7090
 namespace f4m_1413e7090 {
-void FUN_141416560();
+class BSStorage;
 
-void FUN_1413e7090(void)
+namespace GameScript {
+bool SaveTESObjectREFRBindingData(BSStorage& arkStorage);
+
+// src: PC_PDB_2019 0x1413e7090
+bool SaveAllBindingData(BSStorage& arkStorage)
 {
-    FUN_141416560();
-    return;
+    return SaveTESObjectREFRBindingData(arkStorage);
+}
 }
 }   // namespace f4m_1413e7090
 
 // @f4 0x1413e70a0
 namespace f4m_1413e70a0 {
-void FUN_141416790();
+class BSStorage;
 
-void FUN_1413e70a0(void)
+namespace GameScript {
+bool LoadTESObjectREFRBindingData(const BSStorage& akStorage);
+
+// src: PC_PDB_2019 0x1413e70a0
+bool LoadAllBindingData(const BSStorage& akStorage)
 {
-    FUN_141416790();
-    return;
+    return LoadTESObjectREFRBindingData(akStorage);
+}
 }
 }   // namespace f4m_1413e70a0
 

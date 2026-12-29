@@ -1174,12 +1174,25 @@ void FUN_14007ec40(ObjInt* self, int value)
 
 // @f4 0x14007ec60
 namespace f4m_14007ec60 {
-int FUN_14015acb0(void* object, void* filter);
+class TBO_InstanceData;
+class TESForm;
 
-// True when the object is non-null and FUN_14015acb0 reports a non-zero count for it.
-bool FUN_14007ec60(void* object)
+class TESHealthForm
 {
-    return object && FUN_14015acb0(object, 0) != 0;
+public:
+    static unsigned int GetFormHealth(const TESForm* apForm, const TBO_InstanceData* apData);
+};
+
+class ContainerItemExtra
+{
+public:
+    static bool CanFormHaveHealthData(TESForm* apForm);
+};
+
+// src: PC_PDB_2019 0x14007ec60
+bool ContainerItemExtra::CanFormHaveHealthData(TESForm* apForm)
+{
+    return apForm && TESHealthForm::GetFormHealth(apForm, NULL) != 0;
 }
 }   // namespace f4m_14007ec60
 

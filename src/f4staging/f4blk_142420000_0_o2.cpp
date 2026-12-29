@@ -824,41 +824,60 @@ void FUN_142420750(BitWidths_142420750* self)
 
 // @f4 0x142420ae0
 namespace f4m_142420ae0 {
-// Returns the fixed value 0x3; what the value means is not known yet.
-int FUN_142420ae0()
+namespace Scaleform {
+namespace Render {
+enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace DDS {
+class FileReader
 {
-    return 0x3;
+public:
+    virtual ~FileReader();
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142420ae0
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
+{
+    return Scaleform::Render::ImageFile_DDS;
+}
+}
+}
 }
 }   // namespace f4m_142420ae0
 
 // @f4 0x142420af0
 namespace f4m_142420af0 {
-struct Record_142420af0
+namespace Scaleform {
+namespace Render {
+namespace DDS {
+struct DDSHeaderInfo
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
+    char pad00[0x10];
+    unsigned long MipmapCount;   // 0x10
 };
-int FUN_142420af0(const Record_142420af0* record)
+
+class DDSFileImageSource
 {
-    return record->unk4c;
+public:
+    virtual ~DDSFileImageSource();
+    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
+
+    char pad08[0x34];
+    DDSHeaderInfo HeaderInfo;   // 0x3C
+};
+
+// src: PC_PDB_2019 0x142420af0
+unsigned int DDSFileImageSource::GetMipmapCount() const
+{
+    return HeaderInfo.MipmapCount;
+}
+}
+}
 }
 }   // namespace f4m_142420af0
 

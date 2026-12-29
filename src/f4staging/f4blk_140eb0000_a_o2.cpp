@@ -207,12 +207,21 @@ bool PlayerCharacter::IsReadyForAttach(const IO_TASK_PRIORITY& priority) const
 
 // @f4 0x140eba340
 namespace f4m_140eba340 {
-struct Obj {
-    char m_pad[0xd4c];
-    int m_value;
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    void SetVATSCriticalCount(unsigned int auiCriticalCount);
+
+    char pad08[0xd44];
+    unsigned int uiVATSCriticalCount;   // 0xD4C
 };
 
-void FUN_140eba340(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140eba340
+void PlayerCharacter::SetVATSCriticalCount(unsigned int auiCriticalCount)
+{
+    uiVATSCriticalCount = auiCriticalCount;
+}
 }   // namespace f4m_140eba340
 
 // @f4 0x140eba350
@@ -660,12 +669,22 @@ void FUN_140ebad30(Object* apArg1)
 
 // @f4 0x140ebae90
 namespace f4m_140ebae90 {
-void FUN_140ec8640();
+class MagicItem;
 
-void FUN_140ebae90(void)
+class PlayerCharacter
 {
-    FUN_140ec8640();
-    return;
+public:
+    static void RequestSpellExpiredFeedback(MagicItem* apSpell);
+};
+
+namespace SpellExpiredFeedback {
+void Request(MagicItem* apSpell);
+}
+
+// src: PC_PDB_2019 0x140ebae90
+void PlayerCharacter::RequestSpellExpiredFeedback(MagicItem* apSpell)
+{
+    SpellExpiredFeedback::Request(apSpell);
 }
 }   // namespace f4m_140ebae90
 

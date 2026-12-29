@@ -797,8 +797,15 @@ void FUN_1419af4d0(Object* apArg1)
 
 // @f4 0x1419af4e0
 namespace f4m_1419af4e0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1419af4e0()
+class hkaReferencePoseAnimation
+{
+public:
+    virtual ~hkaReferencePoseAnimation();
+    virtual int getNumOriginalFrames() const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1419af4e0
+int hkaReferencePoseAnimation::getNumOriginalFrames() const
 {
     return 1;
 }

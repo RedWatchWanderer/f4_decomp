@@ -508,9 +508,15 @@ bool LinkedList::Init()
 
 // @f4 0x141ae2850
 namespace f4m_141ae2850 {
-class BSNullImplAudio;
+class BSAudio
+{
+public:
+    virtual ~BSAudio();
+    virtual unsigned int CreateMonitor(float);   // slot 9 in the game
+};
 
-int FUN_141ae2850(const BSNullImplAudio*)
+// src: PC_PDB_2019 0x141ae2850
+unsigned int BSAudio::CreateMonitor(float)
 {
     return 0;
 }

@@ -126,25 +126,39 @@ template void hkArray<uint64_t>::FUN_1417db060(const uint64_t& t);
 
 // @f4 0x1417db0c0
 namespace f4m_1417db0c0 {
-struct Object;
+class hkClass;
 
-struct Object
+class hkClassMember
 {
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-    uint8_t pad20[0x8];
-    int m28; // +0x28
-    uint8_t pad2c[0x4];
-    void* m30; // +0x30
-    uint8_t pad38[0x10];
-    void* m48; // +0x48
+public:
+    enum Type : int;
 };
 
-void* FUN_141932fb0(void*, int, void*, int);
-
-void FUN_1417db0c0(Object* apArg1, int apArg2)
+class hkDataArrayNative
 {
-    apArg1->m18 = FUN_141932fb0(apArg1->m48, apArg1->m28, apArg1->m30, apArg2);
+public:
+    virtual ~hkDataArrayNative();
+    virtual void reserve(int n);   // slot 3 in the game
+
+    char pad08[0x10];
+    void* m_address;   // 0x18
+    char pad20[0x8];
+    hkClassMember::Type m_nativeType;   // 0x28
+    char pad2C[0x4];
+    const hkClass* m_class;   // 0x30
+    char pad38[0x10];
+    void* m_arrayObject;   // 0x48
+};
+
+struct hkVariantDataUtil
+{
+    static void* reserveArray(void* arrayIn, hkClassMember::Type type, const hkClass* cls, int size);
+};
+
+// src: PC_PDB_2019 0x1417db0c0
+void hkDataArrayNative::reserve(int n)
+{
+    m_address = hkVariantDataUtil::reserveArray(m_arrayObject, m_nativeType, m_class, n);
 }
 }   // namespace f4m_1417db0c0
 

@@ -783,17 +783,20 @@ const NiRTTI* BSShaderAccumulator::GetRTTI() const
 
 // @f4 0x14282f9f0
 namespace f4m_14282f9f0 {
-// FUN_14282f9f0: byte getter at offset 0x51.
-// src: reasoned â€” movzx of a byte field.
-struct Self14282f9f0 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
-    char pad50;
-    unsigned char value51;
+class NiAlphaAccumulator
+{
+public:
+    virtual ~NiAlphaAccumulator();
+    bool GetSortByClosestPoint() const;
+
+    char pad08[0x49];
+    bool m_bSortByClosestPoint;   // 0x51
 };
 
-unsigned char FUN_14282f9f0(Self14282f9f0* self) {
-    return self->value51;
+// src: PC_PDB_2019 0x14282f9f0
+bool NiAlphaAccumulator::GetSortByClosestPoint() const
+{
+    return m_bSortByClosestPoint;
 }
 }   // namespace f4m_14282f9f0
 
@@ -1015,46 +1018,57 @@ void FUN_14282fab0(Object_14282fab0* object, int32_t index, bool flag)
 
 // @f4 0x14282fad0
 namespace f4m_14282fad0 {
-extern unsigned char DAT_146733409;
+class ImageSpaceEffectRefraction;
 
-void FUN_14282fad0()
+extern bool DAT_146733409;   // ImageSpaceEffectRefraction::bActive
+
+class ImageSpaceEffectRefraction
 {
-    DAT_146733409 = 1;
+public:
+    static void SetActive();
+};
+
+// src: PC_PDB_2019 0x14282fad0
+void ImageSpaceEffectRefraction::SetActive()
+{
+    DAT_146733409 = true;
 }
 }   // namespace f4m_14282fad0
 
 // @f4 0x14282fae0
 namespace f4m_14282fae0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    int unk60;
+class BSShaderProperty
+{
+public:
+    virtual ~BSShaderProperty();
+    void SetLastAccumTime(unsigned int auiTime);
+
+    char pad08[0x58];
+    unsigned int uiLastAccumTime;   // 0x60
 };
 
-void FUN_14282fae0(UnkObject* self, int value) {
-    self->unk60 = value;
+// src: PC_PDB_2019 0x14282fae0
+void BSShaderProperty::SetLastAccumTime(unsigned int auiTime)
+{
+    uiLastAccumTime = auiTime;
 }
 }   // namespace f4m_14282fae0
 
 // @f4 0x14282faf0
 namespace f4m_14282faf0 {
-struct UnkObject {
-    uint64_t unk00;
-    int unk08;
+class BSShaderPropertyLightData
+{
+public:
+    void SetLightListChanged(unsigned int auiChanged);
+
+    char pad00[0x8];
+    unsigned int uiLightListChanged;   // 0x8
 };
 
-void FUN_14282faf0(UnkObject* self, int value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x14282faf0
+void BSShaderPropertyLightData::SetLightListChanged(unsigned int auiChanged)
+{
+    uiLightListChanged = auiChanged;
 }
 }   // namespace f4m_14282faf0
 

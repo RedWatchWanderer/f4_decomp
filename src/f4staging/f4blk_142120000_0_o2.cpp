@@ -161,25 +161,32 @@ void FUN_142120410()
 
 // @f4 0x142120420
 namespace f4m_142120420 {
-struct Object;
-
-struct Member10_Object
+namespace Scaleform {
+namespace HeapPT {
+class FreeBin
 {
-	char data[0x8];
+public:
+    void CheckIntegrity(unsigned __int64) const;
+
+    char pad00[0x620];
 };
 
-struct Object
+class AllocBitSet2
 {
-	unsigned __int64 u0;
-	char pad08[0x8];
-	Member10_Object k10;
+public:
+    void CheckIntegrity() const;
+
+    unsigned __int64 MinAlignShift;   // 0x0
+    char pad08[0x8];
+    FreeBin Bin;   // 0x10
 };
 
-void FUN_1422f2250(void*, unsigned __int64);
-
-void FUN_142120420(Object* apThis)
+// src: PC_PDB_2019 0x142120420
+void AllocBitSet2::CheckIntegrity() const
 {
-	FUN_1422f2250(&apThis->k10, apThis->u0);
+    Bin.CheckIntegrity(MinAlignShift);
+}
+}
 }
 }   // namespace f4m_142120420
 

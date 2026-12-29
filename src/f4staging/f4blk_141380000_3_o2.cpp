@@ -765,9 +765,25 @@ bool BSTCommonMessageQueue<DelayFunctorPtr>::TryPush(const DelayFunctorPtr& aMes
 
 // @f4 0x141383fc0
 namespace f4m_141383fc0 {
-// Does nothing (an empty override or callback).
-void FUN_141383fc0()
+class BSStorage;
+
+namespace BSScript {
+struct IHandleReaderWriter;
+}
+
+namespace GameScript {
+class ObjectBindPolicy
 {
+public:
+    virtual ~ObjectBindPolicy();
+protected:
+    virtual void WriteExtraInfo(unsigned __int64, const BSScript::IHandleReaderWriter&, BSStorage&) const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141383fc0
+void ObjectBindPolicy::WriteExtraInfo(unsigned __int64, const BSScript::IHandleReaderWriter&, BSStorage&) const
+{
+}
 }
 }   // namespace f4m_141383fc0
 

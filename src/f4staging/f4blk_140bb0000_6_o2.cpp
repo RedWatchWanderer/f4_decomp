@@ -676,9 +676,16 @@ void FUN_140bb68f0(HashMap_140bb68f0* map, void** key, void** value)
 
 // @f4 0x140bb69e0
 namespace f4m_140bb69e0 {
-class RobotModMenu;
+class RobotModMenu
+{
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual bool ShouldInitToFirstMod();   // slot 66 in the game
+};
 
-bool FUN_140bb69e0(const RobotModMenu*)
+// src: PC_PDB_2019 0x140bb69e0
+bool RobotModMenu::ShouldInitToFirstMod()
 {
     return false;
 }

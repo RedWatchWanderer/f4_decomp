@@ -6,10 +6,19 @@
 
 // @f4 0x1421180c0
 namespace f4m_1421180c0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421180c0()
+namespace Scaleform {
+class MemoryFile
+{
+public:
+    virtual ~MemoryFile();
+    virtual bool Flush();   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x1421180c0
+bool MemoryFile::Flush()
 {
     return true;
+}
 }
 }   // namespace f4m_1421180c0
 
@@ -410,10 +419,23 @@ void BSTIntrusiveRBTree<
 
 // @f4 0x142118510
 namespace f4m_142118510 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142118510()
+namespace BSResource {
+struct ID;
+}
+
+namespace ScaleformFile {
+struct FileData;
+
+struct DBTraits
+{
+    static bool IsReleasable(const BSResource::ID&, FileData* const&);
+};
+
+// src: PC_PDB_2019 0x142118510
+bool DBTraits::IsReleasable(const BSResource::ID&, FileData* const&)
 {
     return true;
+}
 }
 }   // namespace f4m_142118510
 
@@ -434,24 +456,40 @@ unsigned char Obj_142118520::FUN_142118520()
 
 // @f4 0x142118530
 namespace f4m_142118530 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142118530()
+namespace Scaleform {
+class MemoryFile
+{
+public:
+    virtual ~MemoryFile();
+    virtual bool IsWritable();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142118530
+bool MemoryFile::IsWritable()
 {
     return false;
+}
 }
 }   // namespace f4m_142118530
 
 // @f4 0x142118540
 namespace f4m_142118540 {
-struct Obj_142118540
+namespace Scaleform {
+class MemoryFile
 {
-    char pad[32];
-    int f;
+public:
+    virtual ~MemoryFile();
+    virtual __int64 LGetLength();   // slot 7 in the game
+
+    char pad08[0x18];
+    int FileSize;   // 0x20
 };
 
-__int64 FUN_142118540(Obj_142118540* p)
+// src: PC_PDB_2019 0x142118540
+__int64 MemoryFile::LGetLength()
 {
-    return p->f;
+    return FileSize;
+}
 }
 }   // namespace f4m_142118540
 

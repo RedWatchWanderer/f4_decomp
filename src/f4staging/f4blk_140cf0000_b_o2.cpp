@@ -44,14 +44,20 @@ void FUN_140cfb330(void)
 
 // @f4 0x140cfb340
 namespace f4m_140cfb340 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+class BSSaveDataSystemUtility
+{
+public:
+    virtual ~BSSaveDataSystemUtility();
+    bool QActive() const;
+
+    char pad08[0x8];
+    bool bIsActive;   // 0x10
 };
 
-unsigned int FUN_140cfb340(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x140cfb340
+bool BSSaveDataSystemUtility::QActive() const
+{
+    return bIsActive;
 }
 }   // namespace f4m_140cfb340
 
@@ -73,23 +79,20 @@ const void* BGSProcedureRangeExecState::FUN_140cfb350() const
 
 // @f4 0x140cfb360
 namespace f4m_140cfb360 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t unk50;
-    uint8_t unk51;
+class BGSSaveLoadThread
+{
+public:
+    virtual ~BGSSaveLoadThread();
+    bool QBusy() const;
+
+    char pad08[0x49];
+    bool IsBusy;   // 0x51
 };
 
-unsigned int FUN_140cfb360(UnkObject* self) {
-    return self->unk51;
+// src: PC_PDB_2019 0x140cfb360
+bool BGSSaveLoadThread::QBusy() const
+{
+    return IsBusy;
 }
 }   // namespace f4m_140cfb360
 

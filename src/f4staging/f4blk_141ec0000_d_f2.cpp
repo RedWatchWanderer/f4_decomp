@@ -212,16 +212,21 @@ bool hkbBlendingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGraph)
 
 // @f4 0x141ecd810
 namespace f4m_141ecd810 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkbBlendingTransitionEffect
+class hkbBlendingTransitionEffect
 {
-    uint8_t unknown000[0x134];
-    float timeInTransition;
+public:
+    virtual ~hkbBlendingTransitionEffect();
+protected:
+    virtual bool hasToGeneratorBeenActivatedInThisFrame() const;   // slot 36 in the game
+
+public:
+    char pad08[0x12c];
+    float m_timeInTransition;   // 0x134
 };
 
-bool FUN_141ecd810(const hkbBlendingTransitionEffect* object)
+// src: PC_PDB_2019 0x141ecd810
+bool hkbBlendingTransitionEffect::hasToGeneratorBeenActivatedInThisFrame() const
 {
-    return object->timeInTransition == 0.0f;
+    return m_timeInTransition == 0.0f;
 }
 }   // namespace f4m_141ecd810

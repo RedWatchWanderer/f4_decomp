@@ -122,13 +122,20 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 
 // @f4 0x141c6b380
 namespace f4m_141c6b380 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6aa80();
+class NiObject;
 
-void FUN_141c6b380(void)
+class NiPSysBombModifier
 {
-    FUN_141c6aa80();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysBombModifier {
+// src: PC_PDB_2019 0x141c6b380
+NiObject* Create()
+{
+    return NiPSysBombModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c6b380
 
@@ -496,12 +503,26 @@ void FUN_141c6b670(NiPSysBoundUpdateModifier* self, NiStream* stream)
 
 // @f4 0x141c6b700
 namespace f4m_141c6b700 {
-void FUN_141c64ee0();
+class NiStream;
 
-void FUN_141c6b700(void)
+class NiPSysModifier
 {
-    FUN_141c64ee0();
-    return;
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class NiPSysBoundUpdateModifier : public NiPSysModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c6b700
+void NiPSysBoundUpdateModifier::LinkObject(NiStream& kStream)
+{
+    NiPSysModifier::LinkObject(kStream);
 }
 }   // namespace f4m_141c6b700
 

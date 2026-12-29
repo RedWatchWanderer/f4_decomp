@@ -157,27 +157,43 @@ void* FUN_140291500(UnkObject* self) {
 
 // @f4 0x140291510
 namespace f4m_140291510 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+class TESLandTexture;
+
+class TESRegionGrassObject
+{
+public:
+    virtual ~TESRegionGrassObject();
+    virtual TESLandTexture* GetParentTexture() const;   // slot 3 in the game
+
+    char pad08[0x8];
+    TESLandTexture* pParent;   // 0x10
 };
 
-void* FUN_140291510(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x140291510
+TESLandTexture* TESRegionGrassObject::GetParentTexture() const
+{
+    return pParent;
 }
 }   // namespace f4m_140291510
 
 // @f4 0x140291520
 namespace f4m_140291520 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+class TESLandTexture;
+
+class TESRegionGrassObject
+{
+public:
+    virtual ~TESRegionGrassObject();
+    virtual void SetParentTexture(TESLandTexture* apLandTexture);   // slot 4 in the game
+
+    char pad08[0x8];
+    TESLandTexture* pParent;   // 0x10
 };
 
-void FUN_140291520(UnkObject* self, void* value) {
-    self->unk10 = value;
+// src: PC_PDB_2019 0x140291520
+void TESRegionGrassObject::SetParentTexture(TESLandTexture* apLandTexture)
+{
+    pParent = apLandTexture;
 }
 }   // namespace f4m_140291520
 
@@ -191,16 +207,25 @@ void FUN_140291530(float* value, float source)
 
 // @f4 0x140291540
 namespace f4m_140291540 {
-// The object this setter writes: a float at +0x04.
-struct FloatValueAt04_140291540
+class NiPoint2
 {
-    uint32_t unk00; // 00
-    float value;    // 04
+public:
+    char pad00[0x4];
+    float y;   // 0x4
 };
 
-void FUN_140291540(FloatValueAt04_140291540* object, float value)
+class TESRegionPoint
 {
-    object->value = value;
+public:
+    void SetY(float afY);
+
+    NiPoint2 Point;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140291540
+void TESRegionPoint::SetY(float afY)
+{
+    Point.y = afY;
 }
 }   // namespace f4m_140291540
 

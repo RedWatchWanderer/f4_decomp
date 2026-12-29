@@ -857,8 +857,25 @@ hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue
 
 // @f4 0x141e1a940
 namespace f4m_141e1a940 {
-// Same code as 0x142302720 (matched). Original name unknown.
-int FUN_141e1a940(void* self) { return 1; }
+class hkJobQueue
+{
+public:
+    enum JobCreationStatus { JOB_CREATED, NO_JOB_CREATED };
+    struct DynamicData;
+    struct JobQueueEntry;
+    struct JobQueueEntryInput;
+};
+
+struct hkbBehaviorJobQueueUtils
+{
+    static hkJobQueue::JobCreationStatus finishBehaviorJob(hkJobQueue& jobQueue, hkJobQueue::DynamicData* data, const hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntryInput& newJobCreated);
+};
+
+// src: PC_PDB_2019 0x141e1a940
+hkJobQueue::JobCreationStatus hkbBehaviorJobQueueUtils::finishBehaviorJob(hkJobQueue& jobQueue, hkJobQueue::DynamicData* data, const hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntryInput& newJobCreated)
+{
+    return hkJobQueue::NO_JOB_CREATED;
+}
 }   // namespace f4m_141e1a940
 
 // @f4 0x141e1a950

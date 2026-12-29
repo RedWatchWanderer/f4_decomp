@@ -132,9 +132,24 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
 
 // @f4 0x141331360
 namespace f4m_141331360 {
-// Does nothing (an empty override or callback).
-void FUN_141331360()
+namespace BSScript {
+class IVMSaveLoadInterface;
+}
+
+namespace GameScript {
+namespace Internal {
+class LOSEventData
 {
+public:
+    virtual ~LOSEventData();
+    virtual void PreSave(BSScript::IVMSaveLoadInterface&) const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x141331360
+void LOSEventData::PreSave(BSScript::IVMSaveLoadInterface&) const
+{
+}
+}
 }
 }   // namespace f4m_141331360
 

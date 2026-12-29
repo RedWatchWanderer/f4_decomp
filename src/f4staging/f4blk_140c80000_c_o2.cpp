@@ -251,31 +251,59 @@ void FUN_140c8c190(TESForm* form, NameBuffer* name, void* arg3, void* arg4, void
 
 // @f4 0x140c8c570
 namespace f4m_140c8c570 {
-void FUN_14016c190();
-void FUN_1402e1b00();
-void FUN_140413120();
-void FUN_140c8c3b0();
-void FUN_140c8c5c0();
-void FUN_140c8c6b0();
-void FUN_140c8df00();
-void FUN_140c8e830();
-void FUN_140c90990();
-void FUN_140cc3450();
-void FUN_140d12010();
-
-void FUN_140c8c570()
+class BGSAddonNodeSoundHandleExtra
 {
-    FUN_140c8c5c0();
-    FUN_140c8c3b0();
-    FUN_140c8c6b0();
-    FUN_140cc3450();
-    FUN_140c90990();
-    FUN_140c8df00();
-    FUN_140d12010();
-    FUN_140c8e830();
-    FUN_140413120();
-    FUN_1402e1b00();
-    FUN_14016c190();
+public:
+    static void UpdateLoopingSounds();
+};
+
+namespace TESAudio {
+void UpdateTimeSensitiveAudio();
+void UpdateVoiceCategories();
+void UpdateRegionSounds();
+}
+
+namespace RadioManager {
+void Update();
+}
+
+namespace TESAudio {
+void UpdateActiveSnapshot();
+void UpdateCategoryDucking();
+}
+
+namespace BGSAcousticSpaceListener {
+void Update();
+}
+
+namespace TESAudio {
+void UpdateRepeaterRefs();
+}
+
+namespace RefrAudioUtils {
+void UpdateRefrLoopingSounds();
+}
+
+namespace BGSAnimSoundStateManager {
+void Update();
+}
+
+namespace TESAudio {
+// src: PC_PDB_2019 0x140c8c570
+void DoUpdates()
+{
+    UpdateTimeSensitiveAudio();
+    UpdateVoiceCategories();
+    UpdateRegionSounds();
+    RadioManager::Update();
+    UpdateActiveSnapshot();
+    UpdateCategoryDucking();
+    BGSAcousticSpaceListener::Update();
+    UpdateRepeaterRefs();
+    RefrAudioUtils::UpdateRefrLoopingSounds();
+    BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds();
+    BGSAnimSoundStateManager::Update();
+}
 }
 }   // namespace f4m_140c8c570
 

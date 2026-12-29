@@ -341,34 +341,73 @@ void FUN_141246c50(FurnitureCameraStateView* state)
 
 // @f4 0x141246cd0
 namespace f4m_141246cd0 {
-void FUN_141252820();
+class BGSSaveFormBuffer;
 
-void FUN_141246cd0(void)
+class ThirdPersonState
 {
-    FUN_141252820();
-    return;
+public:
+    virtual ~ThirdPersonState();
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 14 in the game
+};
+
+class FurnitureCameraState : public ThirdPersonState
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x141246cd0
+void FurnitureCameraState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    ThirdPersonState::SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_141246cd0
 
 // @f4 0x141246ce0
 namespace f4m_141246ce0 {
-void FUN_1412529a0();
+class BGSLoadFormBuffer;
 
-void FUN_141246ce0(void)
+class ThirdPersonState
 {
-    FUN_1412529a0();
-    return;
+public:
+    virtual ~ThirdPersonState();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 15 in the game
+};
+
+class FurnitureCameraState : public ThirdPersonState
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x141246ce0
+void FurnitureCameraState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    ThirdPersonState::LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_141246ce0
 
 // @f4 0x141246cf0
 namespace f4m_141246cf0 {
-void FUN_141252a90();
+class BGSLoadFormBuffer;
 
-void FUN_141246cf0(void)
+class ThirdPersonState
 {
-    FUN_141252a90();
-    return;
+public:
+    virtual ~ThirdPersonState();
+    virtual void Revert(BGSLoadFormBuffer*);   // slot 16 in the game
+};
+
+class FurnitureCameraState : public ThirdPersonState
+{
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x141246cf0
+void FurnitureCameraState::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    ThirdPersonState::Revert(apLoadGameBuffer);
 }
 }   // namespace f4m_141246cf0
 

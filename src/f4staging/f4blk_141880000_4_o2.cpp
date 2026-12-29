@@ -465,15 +465,20 @@ void* FUN_141884710(Object_141884710* object, void* source)
 
 // @f4 0x141884770
 namespace f4m_141884770 {
-struct Self141884770 {
-    void* f000; void* f008; void* f010; void* f018; void* f020;
-    float value;
+class hknpEaseConstraintsAction
+{
+public:
+    virtual ~hknpEaseConstraintsAction();
+    float getDuration() const;
+
+    char pad08[0x20];
+    float m_duration;   // 0x28
 };
 
-// src: reasoned - float accessor at offset 0x28
-float FUN_141884770(Self141884770* self)
+// src: PC_PDB_2019 0x141884770
+float hknpEaseConstraintsAction::getDuration() const
 {
-    return self->value;
+    return m_duration;
 }
 }   // namespace f4m_141884770
 

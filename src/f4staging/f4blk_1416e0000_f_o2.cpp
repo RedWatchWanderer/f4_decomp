@@ -378,21 +378,38 @@ void FUN_1416efd80(Object* apThis)
 
 // @f4 0x1416efdc0
 namespace f4m_1416efdc0 {
-struct SpeedContour {
-    char base[0x70];
-    bool useAlternateContour;
+template <class T, class U, int V>
+class BSTObjectArena;
+struct BSTObjectArenaScrapAlloc;
+
+namespace AnimationSpeedInformationTypes {
+struct AnimationStateAdjustment;
+struct GraphSpeedInput;
+struct RequestedSpeed;
+enum GraphSpeedInputResponse : int;
+}
+
+class CollectionAnimationSpeedContour
+{
+public:
+    virtual ~CollectionAnimationSpeedContour();
+private:
+    AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeedC, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const;
+    AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeedC, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const;
+    virtual AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionImpl(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeed, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const;   // slot 1 in the game
+
+public:
+    char pad08[0x68];
+    bool bDirectionCollection;   // 0x70
 };
 
-extern void* FUN_1416f04c0(SpeedContour*, void*, void*, void*, void*, void*);
-extern void* FUN_1416f0340(SpeedContour*, void*, void*, void*, void*, void*);
-
-void* FUN_1416efdc0(SpeedContour* contour, void* context, void* input,
-                    void* output, void* state, void* extraData)
+// src: PC_PDB_2019 0x1416efdc0
+AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionImpl(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeed, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const
 {
-    if (contour->useAlternateContour)
-        return FUN_1416f04c0(contour, context, input, output, state, extraData);
+    if (bDirectionCollection)
+        return GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(arRequestedSpeed, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
 
-    return FUN_1416f0340(contour, context, input, output, state, extraData);
+    return GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(arRequestedSpeed, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
 }
 }   // namespace f4m_1416efdc0
 

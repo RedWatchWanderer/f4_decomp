@@ -872,12 +872,21 @@ void FUN_140f1abe0()
 
 // @f4 0x140f1abf0
 namespace f4m_140f1abf0 {
-struct Obj {
-    char m_pad[0x478];
-    int m_value;
+class Actor
+{
+public:
+    virtual ~Actor();
+    void ForceLastSeenTime(unsigned int aiTime);
+
+    char pad08[0x470];
+    unsigned int iLastSeenTime;   // 0x478
 };
 
-void FUN_140f1abf0(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140f1abf0
+void Actor::ForceLastSeenTime(unsigned int aiTime)
+{
+    iLastSeenTime = aiTime;
+}
 }   // namespace f4m_140f1abf0
 
 // @f4 0x140f1ac00

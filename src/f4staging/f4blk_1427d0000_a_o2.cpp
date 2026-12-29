@@ -230,50 +230,41 @@ void FUN_1427daa70(Self1427daa70* self, long long value) {
 
 // @f4 0x1427daa80
 namespace f4m_1427daa80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+struct ImageSpaceBaseData;
+
+class ImageSpaceManager
+{
+public:
+    void SetOverrideBaseData(const ImageSpaceBaseData* apBaseData);
+
+    char pad00[0x68];
+    const ImageSpaceBaseData* pOverRideBaseData;   // 0x68
 };
 
-void FUN_1427daa80(UnkObject* self, void* value) {
-    self->unk68 = value;
+// src: PC_PDB_2019 0x1427daa80
+void ImageSpaceManager::SetOverrideBaseData(const ImageSpaceBaseData* apBaseData)
+{
+    pOverRideBaseData = apBaseData;
 }
 }   // namespace f4m_1427daa80
 
 // @f4 0x1427daa90
 namespace f4m_1427daa90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+struct ImageSpaceBaseData;
+
+class ImageSpaceManager
+{
+public:
+    void SetUnderwaterBaseData(const ImageSpaceBaseData* apBaseData);
+
+    char pad00[0x70];
+    const ImageSpaceBaseData* pUnderwaterBaseData;   // 0x70
 };
 
-void FUN_1427daa90(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x1427daa90
+void ImageSpaceManager::SetUnderwaterBaseData(const ImageSpaceBaseData* apBaseData)
+{
+    pUnderwaterBaseData = apBaseData;
 }
 }   // namespace f4m_1427daa90
 
@@ -362,19 +353,27 @@ void FUN_1427dad50(Object* apArg1)
 
 // @f4 0x1427dad60
 namespace f4m_1427dad60 {
-struct Object;
-
-struct Object
+class ImageSpaceData
 {
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
+public:
+    void NormalizeColors();
+
+    char pad00[0xb0];
 };
 
-void FUN_14284cc30(void*);
-
-void FUN_1427dad60(Object* apArg1)
+class ImageSpaceManager
 {
-    FUN_14284cc30(&apArg1->m80);
+public:
+    void FinishApplyModifiers();
+
+    char pad00[0x80];
+    ImageSpaceData kCurrentEOFData;   // 0x80
+};
+
+// src: PC_PDB_2019 0x1427dad60
+void ImageSpaceManager::FinishApplyModifiers()
+{
+    kCurrentEOFData.NormalizeColors();
 }
 }   // namespace f4m_1427dad60
 

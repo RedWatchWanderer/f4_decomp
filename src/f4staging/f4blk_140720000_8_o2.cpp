@@ -571,22 +571,29 @@ void FUN_140728860(L8860Value* value, L8860Loader* loader)
 
 // @f4 0x1407289b0
 namespace f4m_1407289b0 {
-struct Object {
-    uint8_t pad0[0x8];
-    int8_t type;
-    uint8_t pad9[0x3];
-    uint32_t value;
+class PackageLocation
+{
+public:
+    virtual ~PackageLocation();
+private:
+    unsigned int GetRadius() const;
+
+public:
+    char eLocType;   // 0x8
+    char pad09[0x3];
+    unsigned int iRad;   // 0xC
 };
 
-uint32_t FUN_1407289b0(Object* obj)
+// src: PC_PDB_2019 0x1407289b0
+unsigned int PackageLocation::GetRadius() const
 {
-    switch (obj->type) {
+    switch (eLocType) {
     case -1:
     case 1:
     case 0xd:
         return 0;
     default:
-        return obj->value;
+        return iRad;
     }
 }
 }   // namespace f4m_1407289b0
@@ -895,11 +902,17 @@ extern "C" IAIWorldLocationHandle_140728e10* FUN_140728e10(IAIWorldLocationHandl
 
 // @f4 0x140728e70
 namespace f4m_140728e70 {
-class PackageLocation;
-
-PackageLocation* FUN_140728e70(PackageLocation* self)
+class PackageLocation
 {
-    return self;
+public:
+    virtual ~PackageLocation();
+    virtual const PackageLocation* GetAsPackageLocation() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140728e70
+const PackageLocation* PackageLocation::GetAsPackageLocation() const
+{
+    return this;
 }
 }   // namespace f4m_140728e70
 

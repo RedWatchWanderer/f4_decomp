@@ -795,16 +795,20 @@ void* FUN_141ae4b20(const Owner_141ae4b20* owner)
 
 // @f4 0x141ae4b40
 namespace f4m_141ae4b40 {
-struct Object_141ae4b40
+class BSAudioManagerThread
 {
-    uint8_t unk00[0x64];
-    uint32_t value; // 0x64
+public:
+    virtual ~BSAudioManagerThread();
+    unsigned int GetSleepTime() const;
+
+    char pad08[0x5c];
+    unsigned int iSleepTime;   // 0x64
 };
 
-// Returns the 32-bit field at offset 0x64.
-uint32_t FUN_141ae4b40(const Object_141ae4b40* object)
+// src: PC_PDB_2019 0x141ae4b40
+unsigned int BSAudioManagerThread::GetSleepTime() const
 {
-    return object->value;
+    return iSleepTime;
 }
 }   // namespace f4m_141ae4b40
 
@@ -908,20 +912,19 @@ void* FUN_141ae4b90(UnkObject* self) {
 
 // @f4 0x141ae4ba0
 namespace f4m_141ae4ba0 {
-struct UnknownRecord
+class BSSoundInfo
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
+public:
+    unsigned int GetType() const;
+
+    char pad00[0x1c];
+    unsigned int uiSoundType;   // 0x1C
 };
-int FUN_141ae4ba0(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x141ae4ba0
+unsigned int BSSoundInfo::GetType() const
 {
-    return record->unk1c;
+    return uiSoundType;
 }
 }   // namespace f4m_141ae4ba0
 
@@ -967,19 +970,19 @@ float FUN_141ae4be0(const void* self)
 
 // @f4 0x141ae4bf0
 namespace f4m_141ae4bf0 {
-// Stand-in for the object whose float field at 0x14 this getter returns.
-struct FloatAt14 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    float unk14;
+class BSSoundInfo
+{
+public:
+    float GetVolume() const;
+
+    char pad00[0x14];
+    float fVolume;   // 0x14
 };
 
-float FUN_141ae4bf0(FloatAt14* self)
+// src: PC_PDB_2019 0x141ae4bf0
+float BSSoundInfo::GetVolume() const
 {
-    return self->unk14;
+    return fVolume;
 }
 }   // namespace f4m_141ae4bf0
 

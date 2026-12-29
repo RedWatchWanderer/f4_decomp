@@ -574,15 +574,21 @@ uint64_t ReaderStream::DoGetKey() const
 // @f4 0x141b70cb0
 namespace f4m_141b70cb0 {
 namespace BSResource {
-    namespace Archive2 {
-        class ReaderStream;
-    }
-}
+namespace Archive2 {
+class ReaderStream
+{
+public:
+    virtual ~ReaderStream();
+private:
+    virtual bool DoGetIsFromArchive() const;   // slot 19 in the game
+};
 
-// src: RTTI (slot 19 of BSResource::Archive2::ReaderStream's vtable); the function's name is not known. It returns true.
-bool FUN_141b70cb0(BSResource::Archive2::ReaderStream* object)
+// src: PC_PDB_2019 0x141b70cb0
+bool ReaderStream::DoGetIsFromArchive() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_141b70cb0
 

@@ -1160,11 +1160,19 @@ void* FUN_1405cfd80_Object::FUN_1405cfd80(int32_t index) const
 
 // @f4 0x1405cfdb0
 namespace f4m_1405cfdb0 {
-class TESActorBase;
+class TESCombatStyle;
 
-int FUN_1405cfdb0(const TESActorBase*)
+class TESActorBase
 {
-    return 0;
+public:
+    virtual ~TESActorBase();
+    virtual TESCombatStyle* GetCombatStyle();   // slot 104 in the game
+};
+
+// src: PC_PDB_2019 0x1405cfdb0
+TESCombatStyle* TESActorBase::GetCombatStyle()
+{
+    return NULL;
 }
 }   // namespace f4m_1405cfdb0
 
@@ -1217,12 +1225,23 @@ FUN_1405cfde0_Part* FUN_1405cfde0_Owner::FUN_1405cfde0()
 
 // @f4 0x1405cfdf0
 namespace f4m_1405cfdf0 {
-struct Obj {
-    char m_pad_0x0[0x2a0];
-    void* m_value;
+class TESObjectARMO;
+
+class TESNPC
+{
+public:
+    virtual ~TESNPC();
+    TESObjectARMO* GetFarSkin() const;
+
+    char pad08[0x298];
+    TESObjectARMO* pFarSkin;   // 0x2A0
 };
 
-void* FUN_1405cfdf0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1405cfdf0
+TESObjectARMO* TESNPC::GetFarSkin() const
+{
+    return pFarSkin;
+}
 }   // namespace f4m_1405cfdf0
 
 // @f4 0x1405cfe00
@@ -1273,9 +1292,15 @@ void* FUN_1405cfe20(UnkObject* self) {
 
 // @f4 0x1405cfe30
 namespace f4m_1405cfe30 {
-class TESActorBase;
+class TESActorBase
+{
+public:
+    virtual ~TESActorBase();
+    virtual bool GetHasPLSpecTex() const;   // slot 103 in the game
+};
 
-bool FUN_1405cfe30(const TESActorBase*)
+// src: PC_PDB_2019 0x1405cfe30
+bool TESActorBase::GetHasPLSpecTex() const
 {
     return false;
 }

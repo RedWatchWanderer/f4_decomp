@@ -7,14 +7,23 @@
 
 // @f4 0x142386150
 namespace f4m_142386150 {
-struct PathBuilder;
-void FUN_142386330(PathBuilder* path, float x, float y, uint32_t command);
+namespace Scaleform {
+namespace Render {
+class StrokeSorter
+{
+public:
+    void AddVertexNV(float x, float y, unsigned int segType);
+    void AddQuad(float x2, float y2, float x3, float y3);
+};
 
-void FUN_142386150(PathBuilder* path, float startX, float startY, float endX, float endY)
+// src: PC_PDB_2019 0x142386150
+void StrokeSorter::AddQuad(float x2, float y2, float x3, float y3)
 {
     const uint32_t lineCommand = 2;
-    FUN_142386330(path, startX, startY, lineCommand);
-    return FUN_142386330(path, endX, endY, lineCommand);
+    AddVertexNV(x2, y2, lineCommand);
+    AddVertexNV(x3, y3, lineCommand);
+}
+}
 }
 }   // namespace f4m_142386150
 
@@ -809,31 +818,54 @@ bool StrokePath::ClosePath()
 
 // @f4 0x1423869a0
 namespace f4m_1423869a0 {
-// Does nothing (an empty override or callback).
-void FUN_1423869a0()
+namespace Scaleform {
+namespace Render {
+class StrokeSorter
 {
+public:
+    virtual ~StrokeSorter();
+    virtual void ClosePath();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1423869a0
+void StrokeSorter::ClosePath()
+{
+}
+}
 }
 }   // namespace f4m_1423869a0
 
 // @f4 0x1423869b0
 namespace f4m_1423869b0 {
-struct Member10
+namespace Scaleform {
+namespace Render {
+class StrokePath
 {
-	char data[0x44];
+public:
+    bool ClosePath();
+
+    char pad00[0x28];
 };
 
-struct Object
+class Stroker
 {
-	char pad00[0x10];
-	Member10 k10;
-	unsigned char u54;
-};
-void FUN_1423868f0(void* apThis);
+public:
+    virtual ~Stroker();
+    virtual void ClosePath();   // slot 5 in the game
 
-void FUN_1423869b0(Object* apThis)
+    char pad08[0x8];
+    StrokePath Path;   // 0x10
+    char pad38[0x1c];
+    bool Closed;   // 0x54
+};
+
+// src: PC_PDB_2019 0x1423869b0
+void Stroker::ClosePath()
 {
-	FUN_1423868f0(&apThis->k10);
-	apThis->u54 = 1;
+    Path.ClosePath();
+    Closed = true;
+}
+}
 }
 }   // namespace f4m_1423869b0
 
@@ -966,8 +998,19 @@ void StrokeSorter::FinalizePath(unsigned closeFlag, unsigned, bool, bool)
 
 // @f4 0x142386ac0
 namespace f4m_142386ac0 {
-// Does nothing (an empty override or callback).
-void FUN_142386ac0()
+namespace Scaleform {
+namespace Render {
+class Stroker
 {
+public:
+    virtual ~Stroker();
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x142386ac0
+void Stroker::FinalizePath(unsigned int, unsigned int, bool, bool)
+{
+}
+}
 }
 }   // namespace f4m_142386ac0

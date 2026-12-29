@@ -67,13 +67,24 @@ done:
 
 // @f4 0x140d3c1f0
 namespace f4m_140d3c1f0 {
-void* FUN_141ac9a70();
-void FUN_141aca9c0(void*, int, int);
-
-void FUN_140d3c1f0(uint8_t value)
+class BSAudioManager
 {
-    if (value != 0) {
-        FUN_141aca9c0(FUN_141ac9a70(), 0, 1000);
+public:
+    void KillAll(bool abWait, unsigned __int64 auiTimeout);
+    static BSAudioManager& QInstance();
+};
+
+class Main
+{
+public:
+    static void ForceFileCacheCallback(bool bPre);
+};
+
+// src: PC_PDB_2019 0x140d3c1f0
+void Main::ForceFileCacheCallback(bool bPre)
+{
+    if (bPre != false) {
+        BSAudioManager::QInstance().KillAll(false, 1000);
     }
 }
 }   // namespace f4m_140d3c1f0
@@ -1172,62 +1183,102 @@ bool Main::IsRoomVisible(NiNode* apRoom) {
 
 // @f4 0x140d3cb80
 namespace f4m_140d3cb80 {
-// Does nothing (an empty override or callback).
-void FUN_140d3cb80()
+class BGSSaveGameBuffer;
+
+class Main
+{
+public:
+    void SaveGame(BGSSaveGameBuffer*);
+};
+
+// src: PC_PDB_2019 0x140d3cb80
+void Main::SaveGame(BGSSaveGameBuffer*)
 {
 }
 }   // namespace f4m_140d3cb80
 
 // @f4 0x140d3cb90
 namespace f4m_140d3cb90 {
-// Does nothing (an empty override or callback).
-void FUN_140d3cb90()
+class BGSLoadGameBuffer;
+
+class Main
+{
+public:
+    void LoadGame(BGSLoadGameBuffer*);
+};
+
+// src: PC_PDB_2019 0x140d3cb90
+void Main::LoadGame(BGSLoadGameBuffer*)
 {
 }
 }   // namespace f4m_140d3cb90
 
 // @f4 0x140d3cba0
 namespace f4m_140d3cba0 {
-// Does nothing (an empty override or callback).
-void FUN_140d3cba0()
+class BGSLoadGameBuffer;
+
+class Main
+{
+public:
+    void Revert(BGSLoadGameBuffer*);
+};
+
+// src: PC_PDB_2019 0x140d3cba0
+void Main::Revert(BGSLoadGameBuffer*)
 {
 }
 }   // namespace f4m_140d3cba0
 
 // @f4 0x140d3cbb0
 namespace f4m_140d3cbb0 {
-class Main;
+template <class T>
+class BSTEventSource;
+struct PositionPlayerEvent;
+enum BSEventNotifyControl { Continue, Stop };
 
-int FUN_140d3cbb0(const Main*)
+class Main
 {
-    return 0;
+public:
+    virtual ~Main();
+    virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent&, BSTEventSource<PositionPlayerEvent>*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140d3cbb0
+BSEventNotifyControl Main::ProcessEvent(const PositionPlayerEvent&, BSTEventSource<PositionPlayerEvent>*)
+{
+    return Continue;
 }
 }   // namespace f4m_140d3cbb0
 
 // @f4 0x140d3cbc0
 namespace f4m_140d3cbc0 {
-struct UnknownRecord
+class Main
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
+public:
+    virtual ~Main();
+    void RequestDeferredLocalMapRender(unsigned int auiNbFrameDelay);
+
+    char pad08[0x18];
+    unsigned int uiLocalMapRenderDelay;   // 0x20
 };
-void FUN_140d3cbc0(UnknownRecord* record, int value)
+
+// src: PC_PDB_2019 0x140d3cbc0
+void Main::RequestDeferredLocalMapRender(unsigned int auiNbFrameDelay)
 {
-    record->unk20 = value;
+    uiLocalMapRenderDelay = auiNbFrameDelay;
 }
 }   // namespace f4m_140d3cbc0
 
 // @f4 0x140d3cbd0
 namespace f4m_140d3cbd0 {
-// Does nothing (an empty override or callback).
-void FUN_140d3cbd0()
+class Main
+{
+public:
+    static void SendUptimeEvent(const char* apEventName);
+};
+
+// src: PC_PDB_2019 0x140d3cbd0
+void Main::SendUptimeEvent(const char* apEventName)
 {
 }
 }   // namespace f4m_140d3cbd0

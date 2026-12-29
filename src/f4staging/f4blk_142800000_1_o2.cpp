@@ -1008,9 +1008,16 @@ void FUN_142801e40(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x142801ed0
 namespace f4m_142801ed0 {
-class BSImagespaceShaderVatsTargetDebug;
+class BSShader
+{
+public:
+    virtual ~BSShader();
+private:
+    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
+};
 
-int FUN_142801ed0(const BSImagespaceShaderVatsTargetDebug*)
+// src: PC_PDB_2019 0x142801ed0
+unsigned int BSShader::GetBonesVertexConstant() const
 {
     return 0;
 }
@@ -1060,49 +1067,79 @@ __m128* FUN_142801f10(Object_142801f10* object, __m128* result)
 
 // @f4 0x142801f20
 namespace f4m_142801f20 {
-struct Pair142801f20 {
-    void* first;
-    void* second;
+namespace BSGraphics {
+struct ShaderMacro
+{
+    const char* Name;   // 0x0
+    const char* Definition;   // 0x8
+};
+}
+
+class BSImagespaceShaderAlphaBlend
+{
+public:
+    virtual ~BSImagespaceShaderAlphaBlend();
+    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);   // slot 17 in the game
 };
 
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142801f20* FUN_142801f20(void* self, Pair142801f20* out)
+// src: PC_PDB_2019 0x142801f20
+BSGraphics::ShaderMacro* BSImagespaceShaderAlphaBlend::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
 }   // namespace f4m_142801f20
 
 // @f4 0x142801f30
 namespace f4m_142801f30 {
-struct Pair142801f30 {
-    void* first;
-    void* second;
+namespace BSGraphics {
+struct ShaderMacro
+{
+    const char* Name;   // 0x0
+    const char* Definition;   // 0x8
+};
+}
+
+class BSImagespaceShaderAmbientOcclusion
+{
+public:
+    virtual ~BSImagespaceShaderAmbientOcclusion();
+    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);   // slot 17 in the game
 };
 
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142801f30* FUN_142801f30(void* self, Pair142801f30* out)
+// src: PC_PDB_2019 0x142801f30
+BSGraphics::ShaderMacro* BSImagespaceShaderAmbientOcclusion::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
 }   // namespace f4m_142801f30
 
 // @f4 0x142801f40
 namespace f4m_142801f40 {
-struct Pair142801f40 {
-    void* first;
-    void* second;
+namespace BSGraphics {
+struct ShaderMacro
+{
+    const char* Name;   // 0x0
+    const char* Definition;   // 0x8
+};
+}
+
+class BSImagespaceShaderAmbientOcclusionBlur
+{
+public:
+    virtual ~BSImagespaceShaderAmbientOcclusionBlur();
+    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);   // slot 17 in the game
 };
 
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142801f40* FUN_142801f40(void* self, Pair142801f40* out)
+// src: PC_PDB_2019 0x142801f40
+BSGraphics::ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
 }   // namespace f4m_142801f40
 

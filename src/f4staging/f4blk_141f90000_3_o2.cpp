@@ -428,8 +428,21 @@ void* FUN_141f93490(Object* apArg1)
 
 // @f4 0x141f93510
 namespace f4m_141f93510 {
-struct Record_141f93510 { unsigned int prefix[15]; float value; };
-void FUN_141f93510(Record_141f93510* record, float value) { record->value = value; }
+class hknpMalleableConstraintData
+{
+public:
+    virtual ~hknpMalleableConstraintData();
+    void setStrength(float tau);
+
+    char pad08[0x34];
+    float m_strength;   // 0x3C
+};
+
+// src: PC_PDB_2019 0x141f93510
+void hknpMalleableConstraintData::setStrength(float tau)
+{
+    m_strength = tau;
+}
 }   // namespace f4m_141f93510
 
 // @f4 0x141f93520
@@ -460,10 +473,15 @@ float hknpMalleableConstraintData::getStrength() const {
 
 // @f4 0x141f93530
 namespace f4m_141f93530 {
-// hknpMalleableConstraintData::getType - virtual function slot 4.
-// Returns the constraint data type identifier (hknpConstraintDataTypes enum value).
+class hknpMalleableConstraintData
+{
+public:
+    virtual ~hknpMalleableConstraintData();
+    virtual int getType() const;   // slot 4 in the game
+};
+
 // src: PC_PDB_2019 0x141f93530
-int FUN_141f93530()
+int hknpMalleableConstraintData::getType() const
 {
     return 13;
 }

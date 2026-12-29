@@ -97,12 +97,18 @@ unsigned int hkColor::getRandomColor(hkPseudoRandomGenerator& rand)
 
 // @f4 0x1419cf560
 namespace f4m_1419cf560 {
-float FUN_141891cc0();
-
-float FUN_1419cf560(float a, float b, float c)
+class hkPseudoRandomGenerator
 {
-    float t = FUN_141891cc0();
-    return b + t * (c - b);
+public:
+    float getRandReal01();
+    float getRandRange(float min, float max);
+};
+
+// src: PC_PDB_2019 0x1419cf560
+float hkPseudoRandomGenerator::getRandRange(float min, float max)
+{
+    float t = getRandReal01();
+    return min + t * (max - min);
 }
 }   // namespace f4m_1419cf560
 

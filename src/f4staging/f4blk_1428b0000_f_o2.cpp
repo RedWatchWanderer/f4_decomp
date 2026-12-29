@@ -132,13 +132,23 @@ void BSParticleShader::FUN_1428bfc00(ParticlePass* pass)
 
 // @f4 0x1428bfd40
 namespace f4m_1428bfd40 {
-const char* FUN_14291ba80(uint32_t kind);
-void FUN_1400431d0(char* buffer, uint32_t size, const char* format, ...);
-
-// Writes "Particle<name>" for the kind into the buffer.
-void FUN_1428bfd40(void* self, uint32_t kind, char* buffer, uint32_t size)
+class BSParticleShader
 {
-    FUN_1400431d0(buffer, size, "Particle%s", FUN_14291ba80(kind));
+public:
+    virtual ~BSParticleShader();
+    virtual void GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize);   // slot 9 in the game
+};
+
+int BSsprintf(char*, unsigned __int64, const char*, ...);
+
+namespace BSParticleShaderTechniques {
+const char* GetString(unsigned int);
+}
+
+// src: PC_PDB_2019 0x1428bfd40
+void BSParticleShader::GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize)
+{
+    BSsprintf(apBuffer, auiBufferSize, "Particle%s", BSParticleShaderTechniques::GetString(auiTechniqueID));
 }
 }   // namespace f4m_1428bfd40
 

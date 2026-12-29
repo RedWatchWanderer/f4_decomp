@@ -335,9 +335,15 @@ extern "C" uint32_t FUN_141ccaf40(FUN_141ccaf40_Struct* self)
 
 // @f4 0x141ccaf80
 namespace f4m_141ccaf80 {
-class BSPortal;
+class BSOcclusionPlane
+{
+public:
+    virtual ~BSOcclusionPlane();
+    virtual bool GetIsPlane();   // slot 40 in the game
+};
 
-bool FUN_141ccaf80(const BSPortal*)
+// src: PC_PDB_2019 0x141ccaf80
+bool BSOcclusionPlane::GetIsPlane()
 {
     return true;
 }
@@ -345,9 +351,15 @@ bool FUN_141ccaf80(const BSPortal*)
 
 // @f4 0x141ccaf90
 namespace f4m_141ccaf90 {
-class BSPortal;
+class BSOcclusionPlane
+{
+public:
+    virtual ~BSOcclusionPlane();
+    virtual bool GetIsBox();   // slot 41 in the game
+};
 
-bool FUN_141ccaf90(const BSPortal*)
+// src: PC_PDB_2019 0x141ccaf90
+bool BSOcclusionPlane::GetIsBox()
 {
     return false;
 }

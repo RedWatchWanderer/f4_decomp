@@ -19,12 +19,22 @@ void* FUN_142827270(void* unused1, void* b, void* a)
 
 // @f4 0x1428272a0
 namespace f4m_1428272a0 {
-void FUN_14282bff0();
+class BSTextureSet;
 
-void FUN_1428272a0(void)
+class BSLightingShaderMaterialBase
 {
-    FUN_14282bff0();
-    return;
+public:
+    virtual ~BSLightingShaderMaterialBase();
+protected:
+    void LoadBaseTextures(const BSTextureSet* apTextureSet);
+private:
+    virtual void OnLoadTextureSet(const BSTextureSet* apTextureSet);   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x1428272a0
+void BSLightingShaderMaterialBase::OnLoadTextureSet(const BSTextureSet* apTextureSet)
+{
+    LoadBaseTextures(apTextureSet);
 }
 }   // namespace f4m_1428272a0
 
@@ -41,9 +51,18 @@ void FUN_1428272b0(void)
 
 // @f4 0x1428272c0
 namespace f4m_1428272c0 {
-class BSLightingShaderMaterial;
+class BSShaderData;
 
-void FUN_1428272c0(BSLightingShaderMaterial*)
+class BSLightingShaderMaterialBase
+{
+public:
+    virtual ~BSLightingShaderMaterialBase();
+private:
+    virtual void DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData);   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x1428272c0
+void BSLightingShaderMaterialBase::DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData)
 {
 }
 }   // namespace f4m_1428272c0
@@ -61,7 +80,15 @@ void FUN_1428272d0(void)
 
 // @f4 0x142827390
 namespace f4m_142827390 {
-int FUN_142827390()
+class BSLightingShaderMaterial
+{
+public:
+    virtual ~BSLightingShaderMaterial();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142827390
+unsigned int BSLightingShaderMaterial::GetFeature() const
 {
     return 0;
 }
@@ -738,7 +765,18 @@ uint32_t GetTextures(BSLightingShaderMaterialEnvmap* material, NiSourceTexture**
 
 // @f4 0x142827800
 namespace f4m_142827800 {
-int FUN_142827800(void* self) { return 1; }
+class BSLightingShaderMaterialEnvmap
+{
+public:
+    virtual ~BSLightingShaderMaterialEnvmap();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142827800
+unsigned int BSLightingShaderMaterialEnvmap::GetFeature() const
+{
+    return 1;
+}
 }   // namespace f4m_142827800
 
 // @f4 0x142827810
@@ -1055,20 +1093,30 @@ void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(const BSTextureSet* apText
 
 // @f4 0x142827b40
 namespace f4m_142827b40 {
-struct Source_142827b40 {
+class BSShaderData
+{
+public:
     char pad00[0x54];
-    bool value;  // 54
-};
-struct Object_142827b40 {
-    char pad00[0xd5];
-    bool value;  // D5
+    bool bWetnessControl_ScreenSpaceReflections;   // 0x54
 };
 
-// Takes the source's flag (+0x54) unless the object's flag (+0xd5) is already set.
-void FUN_142827b40(Object_142827b40* object, Source_142827b40* source)
+class BSLightingShaderMaterialEnvmap
 {
-    if (!object->value) {
-        object->value = source->value;
+public:
+    virtual ~BSLightingShaderMaterialEnvmap();
+private:
+    virtual void DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData);   // slot 17 in the game
+
+public:
+    char pad08[0xcd];
+    bool bWetnessControl_UseScreenSpaceReflections;   // 0xD5
+};
+
+// src: PC_PDB_2019 0x142827b40
+void BSLightingShaderMaterialEnvmap::DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData)
+{
+    if (!bWetnessControl_UseScreenSpaceReflections) {
+        bWetnessControl_UseScreenSpaceReflections = arRootData.bWetnessControl_ScreenSpaceReflections;
     }
 }
 }   // namespace f4m_142827b40

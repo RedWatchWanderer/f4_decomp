@@ -524,12 +524,19 @@ void** FUN_140e8e800(BlockPool_140e8e800* pool)
 
 // @f4 0x140e8e8a0
 namespace f4m_140e8e8a0 {
-int32_t FUN_140d09eb0(void* a, void* b, void* c, uint32_t size, uint32_t d);   // the general form
+class hkVector4f;
 
-// src: the function's name is not known. FUN_140d09eb0 with a size of 4.
-int32_t FUN_140e8e8a0(void* a, void* b, void* c, uint32_t d)
+class BGSSaveGameBuffer
 {
-    return FUN_140d09eb0(a, b, c, 4, d);
+public:
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
+    void SaveData(const hkVector4f* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
+};
+
+// src: PC_PDB_2019 0x140e8e8a0
+void BGSSaveGameBuffer::SaveData(const hkVector4f* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
+{
+    SaveDataEndian(apData, auiSize, 4, aiUnusuedMetaDataArg);
 }
 }   // namespace f4m_140e8e8a0
 

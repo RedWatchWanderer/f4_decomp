@@ -357,10 +357,21 @@ Obj* FUN_1424acde0(Obj* self) { return (Obj*)((char*)self + 0x1e0); }
 
 // @f4 0x1424acdf0
 namespace f4m_1424acdf0 {
-struct Obj {
-    char m_pad_0x0[0x1e8];
-    void* m_value;
+class BSNavmeshInfo;
+
+class BSNavmesh
+{
+public:
+    virtual ~BSNavmesh();
+    BSNavmeshInfo* QNavmeshInfo() const;
+
+    char pad08[0x1e0];
+    BSNavmeshInfo* pNavmeshInfo;   // 0x1E8
 };
 
-void* FUN_1424acdf0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1424acdf0
+BSNavmeshInfo* BSNavmesh::QNavmeshInfo() const
+{
+    return pNavmeshInfo;
+}
 }   // namespace f4m_1424acdf0

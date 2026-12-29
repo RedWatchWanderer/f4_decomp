@@ -245,15 +245,24 @@ Scaleform::GFx::Stream* FUN_142136160(Scaleform::GFx::LoadProcess* object)
 
 // @f4 0x142136180
 namespace f4m_142136180 {
-struct Obj_142136180
+namespace Scaleform {
+namespace GFx {
+class ConstShapeWithStyles
 {
-    char pad[44];
-    int f;
+public:
+    virtual ~ConstShapeWithStyles();
+    virtual unsigned int GetStrokeStyleCount() const;   // slot 3 in the game
+
+    char pad08[0x24];
+    unsigned int StrokeStylesNum;   // 0x2C
 };
 
-int FUN_142136180(Obj_142136180* p)
+// src: PC_PDB_2019 0x142136180
+unsigned int ConstShapeWithStyles::GetStrokeStyleCount() const
 {
-    return p->f;
+    return StrokeStylesNum;
+}
+}
 }
 }   // namespace f4m_142136180
 
@@ -363,10 +372,21 @@ void* FUN_142136200(Object* apArg1)
 
 // @f4 0x142136270
 namespace f4m_142136270 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142136270()
+namespace Scaleform {
+namespace GFx {
+class ExecuteTag
+{
+public:
+    virtual ~ExecuteTag();
+    virtual bool IsActionTag() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x142136270
+bool ExecuteTag::IsActionTag() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142136270
 
@@ -425,28 +445,60 @@ bool Scaleform::GFx::ResourceHandle::IsIndex() const
 
 // @f4 0x1421362a0
 namespace f4m_1421362a0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421362a0()
+namespace Scaleform {
+namespace GFx {
+class ExecuteTag
+{
+public:
+    virtual ~ExecuteTag();
+    virtual bool IsInitImportActionsTag() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1421362a0
+bool ExecuteTag::IsInitImportActionsTag() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_1421362a0
 
 // @f4 0x1421362b0
 namespace f4m_1421362b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421362b0()
+namespace Scaleform {
+namespace GFx {
+class GFxInitImportActions
+{
+public:
+    virtual ~GFxInitImportActions();
+    virtual bool IsInitImportActionsTag() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1421362b0
+bool GFxInitImportActions::IsInitImportActionsTag() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_1421362b0
 
 // @f4 0x1421362c0
 namespace f4m_1421362c0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421362c0()
+namespace Scaleform {
+namespace GFx {
+class LoadProcess
+{
+public:
+    bool IsLoadingImageData() const;
+};
+
+// src: PC_PDB_2019 0x1421362c0
+bool LoadProcess::IsLoadingImageData() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_1421362c0
 
@@ -497,37 +549,83 @@ bool FUN_142136310()
 
 // @f4 0x142136320
 namespace f4m_142136320 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142136320()
+namespace Scaleform {
+namespace GFx {
+class ExecuteTag
+{
+public:
+    virtual ~ExecuteTag();
+    virtual bool IsRemoveTag() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142136320
+bool ExecuteTag::IsRemoveTag() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142136320
 
 // @f4 0x142136330
 namespace f4m_142136330 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142136330()
+namespace Scaleform {
+namespace GFx {
+class RemoveObject2Tag
+{
+public:
+    virtual ~RemoveObject2Tag();
+    virtual bool IsRemoveTag() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142136330
+bool RemoveObject2Tag::IsRemoveTag() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_142136330
 
 // @f4 0x142136340
 namespace f4m_142136340 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142136340()
+namespace Scaleform {
+namespace Render {
+namespace JPEG {
+struct ExtraData
+{
+    virtual ~ExtraData();
+    virtual bool IsTableHeader() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142136340
+bool ExtraData::IsTableHeader() const
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_142136340
 
 // @f4 0x142136350
 namespace f4m_142136350 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142136350()
+namespace Scaleform {
+namespace Render {
+namespace JPEG {
+struct TablesHeader
+{
+    virtual ~TablesHeader();
+    virtual bool IsTableHeader() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142136350
+bool TablesHeader::IsTableHeader() const
 {
     return true;
+}
+}
+}
 }
 }   // namespace f4m_142136350
 
@@ -848,15 +946,57 @@ template void LogBase<LoadProcess>::LogWarning(const char* pfmt, ...) const;
 
 // @f4 0x1421364c0
 namespace f4m_1421364c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421364c0() {
+namespace Scaleform {
+namespace GFx {
+struct StreamContext;
+
+class GFxPlaceObjectBase
+{
+public:
+    struct UnpackedData;
+};
+
+class PlaceObject2Tag
+{
+public:
+    virtual ~PlaceObject2Tag();
+protected:
+    virtual void ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata, unsigned char version);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1421364c0
+void PlaceObject2Tag::ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata, unsigned char version)
+{
+}
+}
 }
 }   // namespace f4m_1421364c0
 
 // @f4 0x1421364d0
 namespace f4m_1421364d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421364d0() {
+namespace Scaleform {
+namespace GFx {
+struct StreamContext;
+
+class GFxPlaceObjectBase
+{
+public:
+    struct UnpackedData;
+};
+
+class PlaceObject3Tag
+{
+public:
+    virtual ~PlaceObject3Tag();
+protected:
+    virtual void ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1421364d0
+void PlaceObject3Tag::ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata)
+{
+}
+}
 }
 }   // namespace f4m_1421364d0
 

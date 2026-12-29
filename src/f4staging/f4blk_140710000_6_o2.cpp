@@ -899,11 +899,20 @@ void Object_140716ba0::FUN_140716ba0(uint32_t a_index)
 
 // @f4 0x140716bc0
 namespace f4m_140716bc0 {
-// FUN_140716bc0: 8 bytes.
-// Returns the byte stored at offset 0x183 in the object pointed to by its argument.
-uint8_t FUN_140716bc0(void* a)
+class PathingRequestClosePoint
 {
-    return *(uint8_t*)((char*)a + 0x183);
+public:
+    virtual ~PathingRequestClosePoint();
+    bool QSucceeded() const;
+
+    char pad08[0x17b];
+    bool bSucceeded;   // 0x183
+};
+
+// src: PC_PDB_2019 0x140716bc0
+bool PathingRequestClosePoint::QSucceeded() const
+{
+    return bSucceeded;
 }
 }   // namespace f4m_140716bc0
 
@@ -1118,48 +1127,67 @@ void FUN_140716c40(Object* apArg1)
 
 // @f4 0x140716c50
 namespace f4m_140716c50 {
-struct Object
+class PathingRequestClosePoint
 {
-    uint8_t unknown000[0x180];
-    uint8_t unknown180;
-    uint8_t unknown181;
+public:
+    virtual ~PathingRequestClosePoint();
+    void SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly);
+
+    char pad08[0x178];
+    bool bPreferredTrisOnly;   // 0x180
+    bool NonPreferredTrisOnly;   // 0x181
 };
 
-void FUN_140716c50(Object* object, uint8_t value)
+// src: PC_PDB_2019 0x140716c50
+void PathingRequestClosePoint::SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly)
 {
-    object->unknown181 = value;
-    if (value != 0)
+    NonPreferredTrisOnly = aNonPreferredTrisOnly;
+    if (aNonPreferredTrisOnly != false)
     {
-        object->unknown180 = 0;
+        bPreferredTrisOnly = false;
     }
 }
 }   // namespace f4m_140716c50
 
 // @f4 0x140716c70
 namespace f4m_140716c70 {
-struct Object
+class PathingRequestClosePoint
 {
-    uint8_t unknown000[0x180];
-    uint8_t unknown180;
-    uint8_t unknown181;
+public:
+    virtual ~PathingRequestClosePoint();
+    void SetPreferredTrisOnly(bool abPreferredTrisOnly);
+
+    char pad08[0x178];
+    bool bPreferredTrisOnly;   // 0x180
+    bool NonPreferredTrisOnly;   // 0x181
 };
 
-void FUN_140716c70(Object* object, uint8_t value)
+// src: PC_PDB_2019 0x140716c70
+void PathingRequestClosePoint::SetPreferredTrisOnly(bool abPreferredTrisOnly)
 {
-    object->unknown180 = value;
-    if (value != 0)
-        object->unknown181 = 0;
+    bPreferredTrisOnly = abPreferredTrisOnly;
+    if (abPreferredTrisOnly != false)
+        NonPreferredTrisOnly = false;
 }
 }   // namespace f4m_140716c70
 
 // @f4 0x140716c90
 namespace f4m_140716c90 {
-struct Obj {
-    char m_pad[0x182];
-    unsigned char m_value;
+class PathingRequestClosePoint
+{
+public:
+    virtual ~PathingRequestClosePoint();
+    void SetStochasticGoalSearch(bool abStochastic);
+
+    char pad08[0x17a];
+    bool bStochastic;   // 0x182
 };
 
-void FUN_140716c90(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140716c90
+void PathingRequestClosePoint::SetStochasticGoalSearch(bool abStochastic)
+{
+    bStochastic = abStochastic;
+}
 }   // namespace f4m_140716c90
 
 // @f4 0x140716ca0

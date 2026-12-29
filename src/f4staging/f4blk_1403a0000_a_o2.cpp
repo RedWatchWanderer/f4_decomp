@@ -693,24 +693,39 @@ TESObjectCELL* LandChildCell::FUN_1403aa810() const
 
 // @f4 0x1403aa820
 namespace f4m_1403aa820 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class BGSTextureSet;
+
+class TESLandTexture
+{
+public:
+    virtual ~TESLandTexture();
+    BGSTextureSet* GetTextureSet() const;
+
+    char pad08[0x18];
+    BGSTextureSet* pTextureSet;   // 0x20
 };
 
-void* FUN_1403aa820(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1403aa820
+BGSTextureSet* TESLandTexture::GetTextureSet() const
+{
+    return pTextureSet;
 }
 }   // namespace f4m_1403aa820
 
 // @f4 0x1403aa830
 namespace f4m_1403aa830 {
-extern float DAT_1436e35e8;
+class TESGrass;
 
-float FUN_1403aa830()
+extern float DAT_1436e35e8;   // the value of the setting TESGrass::fWaveOffsetRange
+
+class TESGrass
+{
+public:
+    static float GetWaveOffsetRange();
+};
+
+// src: PC_PDB_2019 0x1403aa830
+float TESGrass::GetWaveOffsetRange()
 {
     return DAT_1436e35e8;
 }
@@ -718,42 +733,37 @@ float FUN_1403aa830()
 
 // @f4 0x1403aa840
 namespace f4m_1403aa840 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint16_t unk48;
+class BGSTerrainNode
+{
+public:
+    short GetX() const;
+
+    char pad00[0x48];
+    short sBaseCellX;   // 0x48
 };
 
-unsigned int FUN_1403aa840(UnkObject* self) {
-    return self->unk48;
+// src: PC_PDB_2019 0x1403aa840
+short BGSTerrainNode::GetX() const
+{
+    return sBaseCellX;
 }
 }   // namespace f4m_1403aa840
 
 // @f4 0x1403aa850
 namespace f4m_1403aa850 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint16_t unk48;
-    uint16_t unk4A;
+class BGSTerrainNode
+{
+public:
+    short GetY() const;
+
+    char pad00[0x4a];
+    short sBaseCellY;   // 0x4A
 };
 
-unsigned int FUN_1403aa850(UnkObject* self) {
-    return self->unk4A;
+// src: PC_PDB_2019 0x1403aa850
+short BGSTerrainNode::GetY() const
+{
+    return sBaseCellY;
 }
 }   // namespace f4m_1403aa850
 
@@ -809,12 +819,22 @@ extern "C" bool FUN_1403aa870(TargetStruct* self)
 
 // @f4 0x1403aa890
 namespace f4m_1403aa890 {
-extern uint32_t DAT_1459d6be0; // a global flag word
+class TESObjectCELL;
 
-// Reasoned: tests one bit of the global flag word.
-bool FUN_1403aa890(uint32_t bit)
+extern int DAT_1459d6be0;   // TESObjectCELL::iNodeCullFlags
+
+class TESObjectCELL
 {
-    return ((DAT_1459d6be0 & (1 << bit)) != 0) ? true : false;
+public:
+    enum CELL_CULL_NODE { CCN_ACTOR, CCN_MARKER, CCN_LAND, CCN_STATIC, CCN_DYNAMIC, CCN_OCCLUSION_PLANE, CCN_PORTAL, CCN_MULTIBOUND, CCN_COLLISION, CCN_LIGHT_MARKER, CCN_SOUND_MARKER, CCN_WATER, NUM_CCN };
+
+    static bool IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode);
+};
+
+// src: PC_PDB_2019 0x1403aa890
+bool TESObjectCELL::IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode)
+{
+    return ((DAT_1459d6be0 & (1 << aiNode)) != TESObjectCELL::CCN_ACTOR) ? true : false;
 }
 }   // namespace f4m_1403aa890
 
@@ -959,30 +979,40 @@ void Holder::FUN_1403aa920(RefObject* other)
 
 // @f4 0x1403aa960
 namespace f4m_1403aa960 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class BGSTextureSet;
+
+class TESLandTexture
+{
+public:
+    virtual ~TESLandTexture();
+    void SetTextureSet(BGSTextureSet* apSet);
+
+    char pad08[0x18];
+    BGSTextureSet* pTextureSet;   // 0x20
 };
 
-void FUN_1403aa960(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x1403aa960
+void TESLandTexture::SetTextureSet(BGSTextureSet* apSet)
+{
+    pTextureSet = apSet;
 }
 }   // namespace f4m_1403aa960
 
 // @f4 0x1403aa970
 namespace f4m_1403aa970 {
-struct Vector2
+class NiPoint2
 {
-    float x;
-    float y;
+public:
+    float SqrLength() const;
+
+    float x;   // 0x0
+    float y;   // 0x4
 };
 
-float FUN_1403aa970(const Vector2* vector)
+// src: PC_PDB_2019 0x1403aa970
+float NiPoint2::SqrLength() const
 {
-    return vector->x * vector->x + vector->y * vector->y;
+    return x * x + y * y;
 }
 }   // namespace f4m_1403aa970
 

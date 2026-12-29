@@ -5,25 +5,36 @@
 
 // @f4 0x141d29fa0
 namespace f4m_141d29fa0 {
-// Logs the point.  src: reasoned name
-extern "C" void FUN_141d0b770(void* aLog, float aX, float aY, float aZ, float aW);
+namespace BSGraphics {
+class Renderer;
+}
 
-// The log channel.  src: reasoned name
-extern "C" char DAT_1461e0900[];
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
 
-// The four-float point.  src: reasoned name
-struct Point4
+class NiColorA
 {
-    float m_x;  // 0x00
-    float m_y;  // 0x04
-    float m_z;  // 0x08
-    float m_w;  // 0x0c
+public:
+    float r;   // 0x0
+    float g;   // 0x4
+    float b;   // 0x8
+    float a;   // 0xC
 };
 
-// Logs the point.
-// src: reasoned name
-void FUN_141d29fa0(Point4* point)
+namespace BSGraphics {
+class Renderer
 {
-    FUN_141d0b770(DAT_1461e0900, point->m_x, point->m_y, point->m_z, point->m_w);
+public:
+    void SetClearColor(float r, float g, float b, float a);
+};
+}
+
+namespace BSGraphics {
+namespace Utility {
+// src: PC_PDB_2019 0x141d29fa0
+void SetClearColor(const NiColorA& arColor)
+{
+    DAT_1461e0900.SetClearColor(arColor.r, arColor.g, arColor.b, arColor.a);
+}
+}
 }
 }   // namespace f4m_141d29fa0

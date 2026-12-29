@@ -414,7 +414,15 @@ bool FUN_14015f440(HashMap_14015f440* map, const uint64_t* key, uint64_t* value)
 
 // @f4 0x14015f4f0
 namespace f4m_14015f4f0 {
-int FUN_14015f4f0()
+class TESLeveledList
+{
+public:
+    virtual ~TESLeveledList();
+    virtual int GetMaxLevelDifference();   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x14015f4f0
+int TESLeveledList::GetMaxLevelDifference()
 {
     return 0;
 }
@@ -460,10 +468,17 @@ TESLeveledListTESGlobalEntry* TESLeveledListTESGlobalEntryKernel::FUN_14015f500(
 
 // @f4 0x14015f560
 namespace f4m_14015f560 {
-// TESLeveledList virtual slot 10 (src: RTTI): a stub that always reports zero.
-int FUN_14015f560()
+class TESLeveledList
 {
-    return 0;
+public:
+    virtual ~TESLeveledList();
+    virtual const char* GetOverrideName();   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x14015f560
+const char* TESLeveledList::GetOverrideName()
+{
+    return NULL;
 }
 }   // namespace f4m_14015f560
 
@@ -552,38 +567,63 @@ void* FUN_14015f690(void* self) { return self; }
 
 // @f4 0x14015f6a0
 namespace f4m_14015f6a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+template <class T, class U>
+class BSTArray;
+template <class T, class U>
+struct BSTTuple;
+class BSTArrayHeapAllocator;
+class TESForm;
+
+namespace BGSTypedFormValuePair {
+union SharedVal;
+}
+
+class TESLeveledList
+{
+public:
+    virtual ~TESLeveledList();
+    BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* QKeywordChanceData() const;
+
+    char pad08[0x8];
+    BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* pKeywordChanceA;   // 0x10
 };
 
-void* FUN_14015f6a0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14015f6a0
+BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* TESLeveledList::QKeywordChanceData() const
+{
+    return pKeywordChanceA;
 }
 }   // namespace f4m_14015f6a0
 
 // @f4 0x14015f6b0
 namespace f4m_14015f6b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
-    uint8_t unk29;
+class TESLeveledList
+{
+public:
+    virtual ~TESLeveledList();
+    unsigned char QLeveledListSize() const;
+
+    char pad08[0x21];
+    unsigned char ucBaseListCount;   // 0x29
 };
 
-unsigned int FUN_14015f6b0(UnkObject* self) {
-    return self->unk29;
+// src: PC_PDB_2019 0x14015f6b0
+unsigned char TESLeveledList::QLeveledListSize() const
+{
+    return ucBaseListCount;
 }
 }   // namespace f4m_14015f6b0
 
 // @f4 0x14015f6c0
 namespace f4m_14015f6c0 {
-// Largest value this record's byte-sized field can hold.
-uint32_t FUN_14015f6c0()
+class TESLeveledList
+{
+public:
+    unsigned int QMaxListIndex() const;
+};
+
+// src: PC_PDB_2019 0x14015f6c0
+unsigned int TESLeveledList::QMaxListIndex() const
 {
     return 0xff;
 }
@@ -591,17 +631,20 @@ uint32_t FUN_14015f6c0()
 
 // @f4 0x14015f6d0
 namespace f4m_14015f6d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
+class TESLeveledList
+{
+public:
+    virtual ~TESLeveledList();
+    unsigned char QScriptAddedListSize() const;
+
+    char pad08[0x20];
+    unsigned char ucScriptListCount;   // 0x28
 };
 
-unsigned int FUN_14015f6d0(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x14015f6d0
+unsigned char TESLeveledList::QScriptAddedListSize() const
+{
+    return ucScriptListCount;
 }
 }   // namespace f4m_14015f6d0
 

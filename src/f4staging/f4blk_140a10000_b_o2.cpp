@@ -324,13 +324,26 @@ bool FUN_140a1b710(void* context, Entry140a1b710** item)
 
 // @f4 0x140a1bcf0
 namespace f4m_140a1bcf0 {
-void FUN_140a1be10(void*);
-void FUN_140a22b10(void*);
-
-void FUN_140a1bcf0(void* apArg1)
+class HUDComponentBase
 {
-    FUN_140a1be10(apArg1);
-    FUN_140a22b10(apArg1);
+public:
+    virtual ~HUDComponentBase();
+    virtual void UpdateDisplayObject();   // slot 4 in the game
+};
+
+class HUDCompassBase : public HUDComponentBase
+{
+protected:
+    virtual void UpdateDisplayObject();   // slot 4 in the game
+private:
+    void ProcessCompassMarkerFunctor();
+};
+
+// src: PC_PDB_2019 0x140a1bcf0
+void HUDCompassBase::UpdateDisplayObject()
+{
+    ProcessCompassMarkerFunctor();
+    HUDComponentBase::UpdateDisplayObject();
 }
 }   // namespace f4m_140a1bcf0
 

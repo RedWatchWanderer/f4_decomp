@@ -229,8 +229,14 @@ int FUN_141b632c0(const Pool_141b632c0* pool, unsigned int group, unsigned int i
 
 // @f4 0x141b632f0
 namespace f4m_141b632f0 {
-// Does nothing (an empty override or callback).
-void FUN_141b632f0()
+class BSThreadStagesManager
+{
+private:
+    void TestRange(unsigned int auiThread) const;
+};
+
+// src: PC_PDB_2019 0x141b632f0
+void BSThreadStagesManager::TestRange(unsigned int auiThread) const
 {
 }
 }   // namespace f4m_141b632f0

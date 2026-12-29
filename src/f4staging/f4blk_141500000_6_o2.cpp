@@ -219,19 +219,20 @@ void hkVtableClassRegistry::getClasses(hkArray<const hkClass*>& classes) const
 
 // @f4 0x141506330
 namespace f4m_141506330 {
-// FUN_141506330: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+class hkDynamicClassNameRegistry
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    virtual ~hkDynamicClassNameRegistry();
+    virtual const char* getName() const;   // slot 4 in the game
+
+    char pad08[0x8];
+    const char* m_name;   // 0x10
 };
 
-uint64_t FUN_141506330(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x141506330
+const char* hkDynamicClassNameRegistry::getName() const
 {
-    return object->unk10;
+    return m_name;
 }
 }   // namespace f4m_141506330
 
@@ -336,9 +337,19 @@ int hkArrayBase::FUN_1415063d0() const
 
 // @f4 0x1415063e0
 namespace f4m_1415063e0 {
-extern void* DAT_145b070b8;
+class hkTypeInfoRegistry;
 
-void* FUN_1415063e0()
+extern hkTypeInfoRegistry* DAT_145b070b8;   // hkSingleton<hkTypeInfoRegistry>::s_instance
+
+class hkDefaultBuiltinTypeRegistry
+{
+public:
+    virtual ~hkDefaultBuiltinTypeRegistry();
+    virtual hkTypeInfoRegistry* getTypeInfoRegistry();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1415063e0
+hkTypeInfoRegistry* hkDefaultBuiltinTypeRegistry::getTypeInfoRegistry()
 {
     return DAT_145b070b8;
 }
@@ -434,9 +445,19 @@ void * Object20::FUN_141506420()
 
 // @f4 0x141506430
 namespace f4m_141506430 {
-extern void* DAT_145b070a8;
+class hkVtableClassRegistry;
 
-void* FUN_141506430()
+extern hkVtableClassRegistry* DAT_145b070a8;   // hkSingleton<hkVtableClassRegistry>::s_instance
+
+class hkDefaultBuiltinTypeRegistry
+{
+public:
+    virtual ~hkDefaultBuiltinTypeRegistry();
+    virtual hkVtableClassRegistry* getVtableClassRegistry();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141506430
+hkVtableClassRegistry* hkDefaultBuiltinTypeRegistry::getVtableClassRegistry()
 {
     return DAT_145b070a8;
 }

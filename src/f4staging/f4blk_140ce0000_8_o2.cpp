@@ -54,15 +54,20 @@ bool FUN_140ce8000(const Record_140ce8000* record)
 
 // @f4 0x140ce8010
 namespace f4m_140ce8010 {
-struct Self140ce8010 {
-    void* f000; void* f008;
-    float value;
+class ImageSpaceModifierInstance
+{
+public:
+    virtual ~ImageSpaceModifierInstance();
+    float QStrength() const;
+
+    char pad08[0x8];
+    float fStrength;   // 0x10
 };
 
-// src: reasoned - field accessor at offset 0x10
-float FUN_140ce8010(Self140ce8010* self)
+// src: PC_PDB_2019 0x140ce8010
+float ImageSpaceModifierInstance::QStrength() const
 {
-    return self->value;
+    return fStrength;
 }
 }   // namespace f4m_140ce8010
 

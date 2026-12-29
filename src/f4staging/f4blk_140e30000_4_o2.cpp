@@ -607,34 +607,32 @@ bool FUN_140e34a70(void* context, ManagedObject* const& object)
 
 // @f4 0x140e34ac0
 namespace f4m_140e34ac0 {
-// src: reasoned - clear the global flag byte at DAT_145ac7448
-extern "C" char DAT_145ac7448;
+extern bool DAT_145ac7448;   // bWanderStarted
 
-void FUN_140e34ac0()
+namespace AIProcessUtils {
+// src: PC_PDB_2019 0x140e34ac0
+void ClearWanderStarted()
 {
-    DAT_145ac7448 = 0;
+    DAT_145ac7448 = false;
+}
 }
 }   // namespace f4m_140e34ac0
 
 // @f4 0x140e34ad0
 namespace f4m_140e34ad0 {
-// The "was empty" flag.  src: reasoned name
-extern "C" uint8_t DAT_145ac7449;
+extern bool DAT_143794c98;   // AIProcessUtils::GreetingIdleChatterTicket::bGrantingTickets
+extern bool DAT_145ac7449;   // AIProcessUtils::GreetingIdleChatterTicket::bDeniedAnyRequests
+extern uint32_t DAT_145ac7510;   // AIProcessUtils::GreetingIdleChatterTicket::NumQueriesAllowed
 
-// The reset counter.  src: reasoned name
-extern "C" uint32_t DAT_145ac7510;
-
-// The remembered empty state.  src: reasoned name
-extern "C" bool DAT_143794c98;
-
-// Clears the state and remembers whether it was already empty.
-// src: reasoned name
-void FUN_140e34ad0()
+namespace AIProcessUtils {
+// src: PC_PDB_2019 0x140e34ad0
+void UpdateGreetingIdleChatterTickets()
 {
-    DAT_143794c98 = DAT_145ac7449 == 0;
+    DAT_143794c98 = DAT_145ac7449 == false;
 
     DAT_145ac7510 = 0;
-    DAT_145ac7449 = 0;
+    DAT_145ac7449 = false;
+}
 }
 }   // namespace f4m_140e34ad0
 

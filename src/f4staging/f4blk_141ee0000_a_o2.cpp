@@ -282,17 +282,19 @@ void hkbLayerGenerator::generate(const hkbContext& context, const hkbGeneratorOu
 
 // @f4 0x141eeafa0
 namespace f4m_141eeafa0 {
-struct Object;
-
-struct Object
+class hkbLayerGenerator
 {
-    uint8_t pad0[0x9c];
-    int m9c; // +0x9c
+public:
+    virtual ~hkbLayerGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+
+    char pad08[0x94];
+    int m_numActiveLayers;   // 0x9C
 };
 
-
-bool FUN_141eeafa0(Object* apArg1)
+// src: PC_PDB_2019 0x141eeafa0
+bool hkbLayerGenerator::canRecycleOutput() const
 {
-    return (apArg1->m9c == 1);
+    return (m_numActiveLayers == 1);
 }
 }   // namespace f4m_141eeafa0

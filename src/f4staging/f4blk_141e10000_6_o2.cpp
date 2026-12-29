@@ -79,10 +79,18 @@ void* DeletebhkCharacterStateSwimming(void* object, uint32_t flags) {
 
 // @f4 0x141e168c0
 namespace f4m_141e168c0 {
-class bhkQuadOrientationController;
+class bhkCharacterController;
 
-// src: RTTI (slot 1 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e168c0(bhkQuadOrientationController* object)
+class bhkQuadOrientationController
+{
+public:
+    virtual ~bhkQuadOrientationController();
+private:
+    virtual void SetSizeImpl(bhkCharacterController&, float);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x141e168c0
+void bhkQuadOrientationController::SetSizeImpl(bhkCharacterController&, float)
 {
 }
 }   // namespace f4m_141e168c0
@@ -199,10 +207,19 @@ int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterContr
 
 // @f4 0x141e16b60
 namespace f4m_141e16b60 {
-class bhkQuadOrientationController;
+class bhkCharacterController;
+class hkVector4f;
 
-// src: RTTI (slot 5 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e16b60(bhkQuadOrientationController* object)
+class bhkQuadOrientationController
+{
+public:
+    virtual ~bhkQuadOrientationController();
+private:
+    virtual void AdjustMovingBumpedObjectImpl(bhkCharacterController&, const hkVector4f&, float, hkVector4f&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141e16b60
+void bhkQuadOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterController&, const hkVector4f&, float, hkVector4f&)
 {
 }
 }   // namespace f4m_141e16b60

@@ -905,39 +905,61 @@ void FUN_140df2a60(Obj* self, unsigned __int64 a) { FUN_140ddc000(a, self->m_arr
 
 // @f4 0x140df2a70
 namespace f4m_140df2a70 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void ServePrisonTime();   // slot 219 in the game
+};
 
-// src: RTTI (slot 219 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140df2a70(Actor* object)
+// src: PC_PDB_2019 0x140df2a70
+void Actor::ServePrisonTime()
 {
 }
 }   // namespace f4m_140df2a70
 
 // @f4 0x140df2a80
 namespace f4m_140df2a80 {
-struct Self140df2a80 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
+class bhkCharacterControllerCinfo
+{
+public:
+    virtual ~bhkCharacterControllerCinfo();
+    void SetAcrobatics(float afValue);
+
+    char pad08[0x18];
+    float fAcrobatics;   // 0x20
 };
 
-// src: reasoned - field accessor at offset 0x20
-void FUN_140df2a80(Self140df2a80* self, float value)
+// src: PC_PDB_2019 0x140df2a80
+void bhkCharacterControllerCinfo::SetAcrobatics(float afValue)
 {
-    self->value = value;
+    fAcrobatics = afValue;
 }
 }   // namespace f4m_140df2a80
 
 // @f4 0x140df2a90
 namespace f4m_140df2a90 {
-struct Self140df2a90 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0;
-    float value;
+class BSPathingActorAttributes
+{
+public:
+    char pad00[0x8];
+    float fFloatHeight;   // 0x8
 };
 
-// src: reasoned - field accessor at offset 0xc8
-void FUN_140df2a90(Self140df2a90* self, float value)
+class BSPathingRequest
 {
-    self->value = value;
+public:
+    virtual ~BSPathingRequest();
+    void SetActorFloatHeight(float afFloatHeight);
+
+    char pad08[0xb8];
+    BSPathingActorAttributes ActorAttributes;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x140df2a90
+void BSPathingRequest::SetActorFloatHeight(float afFloatHeight)
+{
+    ActorAttributes.fFloatHeight = afFloatHeight;
 }
 }   // namespace f4m_140df2a90
 
@@ -955,15 +977,27 @@ void SetDwordBitAt2D0Mask40000000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df2ac0
 namespace f4m_140df2ac0 {
-struct Self140df2ac0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; int f0c0;
-    float value;
+class BSPathingActorAttributes
+{
+public:
+    char pad00[0x4];
+    float fHeight;   // 0x4
 };
 
-// src: reasoned - field accessor at offset 0xc4
-void FUN_140df2ac0(Self140df2ac0* self, float value)
+class BSPathingRequest
 {
-    self->value = value;
+public:
+    virtual ~BSPathingRequest();
+    void SetActorHeight(float aHeight);
+
+    char pad08[0xb8];
+    BSPathingActorAttributes ActorAttributes;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x140df2ac0
+void BSPathingRequest::SetActorHeight(float aHeight)
+{
+    ActorAttributes.fHeight = aHeight;
 }
 }   // namespace f4m_140df2ac0
 

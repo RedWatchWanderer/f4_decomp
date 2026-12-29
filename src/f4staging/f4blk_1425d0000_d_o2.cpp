@@ -561,35 +561,30 @@ Result* FUN_1425dd540(Object* object, Result* result)
 
 // @f4 0x1425dd560
 namespace f4m_1425dd560 {
-struct Record_1425dd560
+namespace bnet {
+namespace Status {
+class ExtServerStatusResult
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
+public:
+    class StatusEntry
+    {
+    public:
+        enum Value : int;
+
+        ExtServerStatusResult::StatusEntry::Value GetValue() const;
+
+        char pad00[0x58];
+        ExtServerStatusResult::StatusEntry::Value m_value;   // 0x58
+    };
+
 };
-int FUN_1425dd560(const Record_1425dd560* record)
+
+// src: PC_PDB_2019 0x1425dd560
+ExtServerStatusResult::StatusEntry::Value ExtServerStatusResult::StatusEntry::GetValue() const
 {
-    return record->unk58;
+    return m_value;
+}
+}
 }
 }   // namespace f4m_1425dd560
 

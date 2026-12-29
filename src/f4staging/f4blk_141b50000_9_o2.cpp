@@ -409,15 +409,23 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 
 // @f4 0x141b59590
 namespace f4m_141b59590 {
-// Reasoned: the power-of-two capacity for 1.5 times the count (at most 2^31).
-uint32_t FUN_141b59590(uint32_t count)
+namespace BSBTreeFile {
+class PageInfoTable
 {
-    uint32_t wanted = (count * 3) >> 1;
+public:
+    static unsigned int QRequiredTableSize(unsigned int auiPageCount);
+};
+
+// src: PC_PDB_2019 0x141b59590
+unsigned int PageInfoTable::QRequiredTableSize(unsigned int auiPageCount)
+{
+    uint32_t wanted = (auiPageCount * 3) >> 1;
     uint32_t size = 1;
     uint32_t steps = 31;
     while (size < wanted && steps-- != 0)
         size += size;
     return size;
+}
 }
 }   // namespace f4m_141b59590
 

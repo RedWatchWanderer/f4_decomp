@@ -1746,18 +1746,30 @@ bool ImageSpaceEffect::IsActive() const
 
 // @f4 0x142803e70
 namespace f4m_142803e70 {
-class BSImagespaceShaderVatsTargetDebug;
+class BSImagespaceShader
+{
+public:
+    virtual ~BSImagespaceShader();
+    virtual void PostRender();   // slot 15 in the game
+};
 
-void FUN_142803e70(BSImagespaceShaderVatsTargetDebug*)
+// src: PC_PDB_2019 0x142803e70
+void BSImagespaceShader::PostRender()
 {
 }
 }   // namespace f4m_142803e70
 
 // @f4 0x142803e80
 namespace f4m_142803e80 {
-class BSImagespaceShaderAlphaBlend;
+class BSImagespaceShaderAlphaBlend
+{
+public:
+    virtual ~BSImagespaceShaderAlphaBlend();
+    virtual void PostRender();   // slot 15 in the game
+};
 
-void FUN_142803e80(BSImagespaceShaderAlphaBlend*)
+// src: PC_PDB_2019 0x142803e80
+void BSImagespaceShaderAlphaBlend::PostRender()
 {
 }
 }   // namespace f4m_142803e80
@@ -1914,18 +1926,30 @@ void BSImagespaceShaderNoiseScrollAndBlend::FUN_142803f30()
 
 // @f4 0x142803f80
 namespace f4m_142803f80 {
-class BSImagespaceShaderVatsTargetDebug;
+class BSImagespaceShader
+{
+public:
+    virtual ~BSImagespaceShader();
+    virtual void PreRender();   // slot 14 in the game
+};
 
-void FUN_142803f80(BSImagespaceShaderVatsTargetDebug*)
+// src: PC_PDB_2019 0x142803f80
+void BSImagespaceShader::PreRender()
 {
 }
 }   // namespace f4m_142803f80
 
 // @f4 0x142803f90
 namespace f4m_142803f90 {
-class BSImagespaceShaderAlphaBlend;
+class BSImagespaceShaderAlphaBlend
+{
+public:
+    virtual ~BSImagespaceShaderAlphaBlend();
+    virtual void PreRender();   // slot 14 in the game
+};
 
-void FUN_142803f90(BSImagespaceShaderAlphaBlend*)
+// src: PC_PDB_2019 0x142803f90
+void BSImagespaceShaderAlphaBlend::PreRender()
 {
 }
 }   // namespace f4m_142803f90

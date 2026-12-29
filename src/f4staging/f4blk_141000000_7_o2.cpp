@@ -454,36 +454,27 @@ void* FUN_1410076a0(UnkObject* self) {
 
 // @f4 0x1410076b0
 namespace f4m_1410076b0 {
-struct UnknownRecord
+class CombatCoverEdge
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
+public:
+    char pad00[0x4c];
+    unsigned int uiCoverKey;   // 0x4C
 };
-int FUN_1410076b0(const UnknownRecord* record)
+
+class CombatCoverLocation
 {
-    return record->unk5c;
+public:
+    virtual ~CombatCoverLocation();
+    unsigned int QCoverKey() const;
+
+    char pad08[0x8];
+    CombatCoverEdge CoverEdge;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1410076b0
+unsigned int CombatCoverLocation::QCoverKey() const
+{
+    return CoverEdge.uiCoverKey;
 }
 }   // namespace f4m_1410076b0
 
@@ -497,29 +488,39 @@ __int64 FUN_1410076c0(const __int64* value)
 
 // @f4 0x1410076d0
 namespace f4m_1410076d0 {
-struct Self1410076d0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
-    float value;
+class CombatCoverLocation
+{
+public:
+    virtual ~CombatCoverLocation();
+    float QCoverOffset() const;
+
+    char pad08[0xa8];
+    float fCoverOffset;   // 0xB0
 };
 
-// src: reasoned - field accessor at offset 0xb0
-float FUN_1410076d0(Self1410076d0* self)
+// src: PC_PDB_2019 0x1410076d0
+float CombatCoverLocation::QCoverOffset() const
 {
-    return self->value;
+    return fCoverOffset;
 }
 }   // namespace f4m_1410076d0
 
 // @f4 0x1410076e0
 namespace f4m_1410076e0 {
-struct Self1410076e0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160;
-    float value;
+class CombatCoverSearch
+{
+public:
+    virtual ~CombatCoverSearch();
+    const float QCurrentCoverOffset() const;
+
+    char pad08[0x160];
+    float fCurrentCoverOffset;   // 0x168
 };
 
-// src: reasoned - field accessor at offset 0x168
-float FUN_1410076e0(Self1410076e0* self)
+// src: PC_PDB_2019 0x1410076e0
+const float CombatCoverSearch::QCurrentCoverOffset() const
 {
-    return self->value;
+    return fCurrentCoverOffset;
 }
 }   // namespace f4m_1410076e0
 
@@ -544,18 +545,19 @@ void* FUN_1410076f0(UnkObject* self) {
 
 // @f4 0x141007700
 namespace f4m_141007700 {
-// The object whose third float member is read.
-struct FloatHolder
+class CombatCoverSegment
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    float value;
+public:
+    float QEnd() const;
+
+    char pad00[0xc];
+    float fEnd;   // 0xC
 };
 
-float FUN_141007700(FloatHolder* self)
+// src: PC_PDB_2019 0x141007700
+float CombatCoverSegment::QEnd() const
 {
-    return self->value;
+    return fEnd;
 }
 }   // namespace f4m_141007700
 
@@ -570,14 +572,20 @@ bool FUN_141007710(void* self, unsigned short mask) {
 
 // @f4 0x141007720
 namespace f4m_141007720 {
-struct Self141007720 {
-    void* value;
+class CombatCoverLocation;
+
+class CombatCoverSegment
+{
+public:
+    bool QFree() const;
+
+    CombatCoverLocation* pCoverLocation;   // 0x0
 };
 
-// src: reasoned — true when the pointer field is null
-bool FUN_141007720(Self141007720* self)
+// src: PC_PDB_2019 0x141007720
+bool CombatCoverSegment::QFree() const
 {
-    return !self->value;
+    return !pCoverLocation;
 }
 }   // namespace f4m_141007720
 
@@ -624,24 +632,19 @@ int FUN_141007760(void* self) {
 
 // @f4 0x141007770
 namespace f4m_141007770 {
-// The object whose float at 0x48 is read.
-struct WideFloatHolder
+class CombatCoverEdge
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float value;
+public:
+    float QLength() const;
+
+    char pad00[0x48];
+    float fLength;   // 0x48
 };
 
-float FUN_141007770(WideFloatHolder* self)
+// src: PC_PDB_2019 0x141007770
+float CombatCoverEdge::QLength() const
 {
-    return self->value;
+    return fLength;
 }
 }   // namespace f4m_141007770
 

@@ -10,9 +10,14 @@
 
 // @f4 0x141aef030
 namespace f4m_141aef030 {
-class BSGameSound;
+class BSGameSound
+{
+protected:
+    virtual void OutputModelChangedImpl();   // slot 0 in the game
+};
 
-void FUN_141aef030(BSGameSound*)
+// src: PC_PDB_2019 0x141aef030
+void BSGameSound::OutputModelChangedImpl()
 {
 }
 }   // namespace f4m_141aef030

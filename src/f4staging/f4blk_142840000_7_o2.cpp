@@ -7,13 +7,20 @@
 
 // @f4 0x1428473d0
 namespace f4m_1428473d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1428431d0();
+class NiObject;
 
-void FUN_1428473d0(void)
+class BSPackedCombinedGeomDataExtra
 {
-    FUN_1428431d0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSPackedCombinedGeomDataExtra {
+// src: PC_PDB_2019 0x1428473d0
+NiObject* Create()
+{
+    return BSPackedCombinedGeomDataExtra::CreateObject();
+}
 }
 }   // namespace f4m_1428473d0
 
@@ -160,13 +167,20 @@ bool FUN_142847650(Object* object, void* context, const Request* request)
 
 // @f4 0x1428476c0
 namespace f4m_1428476c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142846380();
+class NiObject;
 
-void FUN_1428476c0(void)
+class BSPackedCombinedSharedGeomDataExtra
 {
-    FUN_142846380();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSPackedCombinedSharedGeomDataExtra {
+// src: PC_PDB_2019 0x1428476c0
+NiObject* Create()
+{
+    return BSPackedCombinedSharedGeomDataExtra::CreateObject();
+}
 }
 }   // namespace f4m_1428476c0
 

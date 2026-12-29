@@ -231,8 +231,18 @@ void FUN_1400082d0(CellLoadData* data, Reader* reader)
 
 // @f4 0x1400083e0
 namespace f4m_1400083e0 {
-// BGSAIWorldLocationPointRadius virtual slot 26: empty implementation, returns immediately.
-void FUN_1400083e0() {
+class BGSLoadFormBuffer;
+
+class BGSAIWorldLocationPointRadius
+{
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x1400083e0
+void BGSAIWorldLocationPointRadius::InitLoadGame(BGSLoadFormBuffer*)
+{
 }
 }   // namespace f4m_1400083e0
 
@@ -446,27 +456,40 @@ void* FUN_1400087e0(void* object, uint32_t flags)
 
 // @f4 0x140008860
 namespace f4m_140008860 {
-// FUN_140008860: float getter at offset 0x28.
-// src: reasoned â€” movss getter shape.
-struct Self140008860 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    float value;
+class BGSAIWorldLocationPointRadius
+{
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual float GetRadius() const;   // slot 11 in the game
+
+    char pad08[0x20];
+    float fRadius;   // 0x28
 };
-float FUN_140008860(Self140008860* self) { return self->value; }
+
+// src: PC_PDB_2019 0x140008860
+float BGSAIWorldLocationPointRadius::GetRadius() const
+{
+    return fRadius;
+}
 }   // namespace f4m_140008860
 
 // @f4 0x140008870
 namespace f4m_140008870 {
-struct Object_140008870
+class TESForm;
+
+class BGSWorldLocation
 {
-    uint8_t unk00[0x10];
-    uint64_t value; // 0x10
+public:
+    TESForm* GetSpace() const;
+
+    char pad00[0x10];
+    TESForm* pSpace;   // 0x10
 };
 
-// Returns the 64-bit field at offset 0x10.
-uint64_t FUN_140008870(const Object_140008870* object)
+// src: PC_PDB_2019 0x140008870
+TESForm* BGSWorldLocation::GetSpace() const
 {
-    return object->value;
+    return pSpace;
 }
 }   // namespace f4m_140008870
 
@@ -491,11 +514,17 @@ void* FUN_140008880(AIWorldLocation* self)
 
 // @f4 0x1400088a0
 namespace f4m_1400088a0 {
-void FUN_140d06e20(void*, void*, void*, int);
-
-void FUN_1400088a0(void* apArg1, void* apArg2, void* apArg3)
+class BGSLoadGameBuffer
 {
-    FUN_140d06e20(apArg1, apArg2, apArg3, 4);
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+    void LoadData(float* apData, unsigned int auiSize);
+};
+
+// src: PC_PDB_2019 0x1400088a0
+void BGSLoadGameBuffer::LoadData(float* apData, unsigned int auiSize)
+{
+    LoadDataEndian(apData, auiSize, 4);
 }
 }   // namespace f4m_1400088a0
 

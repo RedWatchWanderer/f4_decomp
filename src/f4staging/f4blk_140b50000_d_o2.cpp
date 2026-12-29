@@ -378,10 +378,18 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 
 // @f4 0x140b5d5c0
 namespace f4m_140b5d5c0 {
-// Returns the fixed count three.
-int FUN_140b5d5c0()
+enum HUDColorTypes { NO_COLOR_MULTIPLIER, MENU_NO_COLOR_BACKGROUND, GAMEPLAY_HUD_COLOR, PLAYER_SET_COLOR, POWER_ARMOR_COLOR_ONLY, WARNING_COLOR, ALT_WARNING_COLOR, CUSTOM_COLOR };
+
+class CreationClubMenu
 {
-    return 3;
+private:
+    HUDColorTypes GetColorType() const;
+};
+
+// src: PC_PDB_2019 0x140b5d5c0
+HUDColorTypes CreationClubMenu::GetColorType() const
+{
+    return PLAYER_SET_COLOR;
 }
 }   // namespace f4m_140b5d5c0
 
@@ -397,11 +405,23 @@ int64_t FUN_140b5d5d0(uintptr_t rcx, uintptr_t rdx)
 
 // @f4 0x140b5d5e0
 namespace f4m_140b5d5e0 {
-// Reads the word at offset 0x18 of the object.
-// src: reasoned name from the field offset it reads
-int FUN_140b5d5e0(int* object)
+namespace CreationClub {
+class DownloadedTextureData
 {
-    return object[6];
+public:
+    enum USAGE : unsigned int;
+
+    DownloadedTextureData::USAGE GetUsage() const;
+
+    char pad00[0x18];
+    DownloadedTextureData::USAGE _Usage;   // 0x18
+};
+
+// src: PC_PDB_2019 0x140b5d5e0
+DownloadedTextureData::USAGE DownloadedTextureData::GetUsage() const
+{
+    return _Usage;
+}
 }
 }   // namespace f4m_140b5d5e0
 

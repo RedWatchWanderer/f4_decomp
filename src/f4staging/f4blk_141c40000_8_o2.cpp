@@ -90,12 +90,23 @@ void SaveBinary(AnimNotesSaveView* notes, AnimNotesStream& stream)
 
 // @f4 0x141c480c0
 namespace f4m_141c480c0 {
-void FUN_141b94a90();
-
-void FUN_141c480c0(void)
+class NiObject
 {
-    FUN_141b94a90();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class BSAnimNotes : public NiObject
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c480c0
+bool BSAnimNotes::IsEqual(NiObject* apObject)
+{
+    return NiObject::IsEqual(apObject);
 }
 }   // namespace f4m_141c480c0
 
@@ -267,13 +278,20 @@ BSAnimNotes::~BSAnimNotes() throw()
 
 // @f4 0x141c482c0
 namespace f4m_141c482c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c480d0();
+class NiObject;
 
-void FUN_141c482c0(void)
+class BSAnimNotes
 {
-    FUN_141c480d0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSAnimNotes {
+// src: PC_PDB_2019 0x141c482c0
+NiObject* Create()
+{
+    return BSAnimNotes::CreateObject();
+}
 }
 }   // namespace f4m_141c482c0
 
@@ -536,22 +554,49 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
 
 // @f4 0x141c48480
 namespace f4m_141c48480 {
-void FUN_141c47cf0();
+class NiStream;
 
-void FUN_141c48480(void)
+class BSAnimNote
 {
-    FUN_141c47cf0();
-    return;
+public:
+    virtual ~BSAnimNote();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSGrabIKNote : public BSAnimNote
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c48480
+void BSGrabIKNote::LinkObject(NiStream& arStream)
+{
+    BSAnimNote::LinkObject(arStream);
 }
 }   // namespace f4m_141c48480
 
 // @f4 0x141c48490
 namespace f4m_141c48490 {
-unsigned char FUN_141c47d00();
+class NiStream;
 
-bool FUN_141c48490()
+class BSAnimNote
 {
-    unsigned char result = FUN_141c47d00();
+public:
+    virtual ~BSAnimNote();
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+class BSGrabIKNote : public BSAnimNote
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c48490
+bool BSGrabIKNote::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = BSAnimNote::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141c48490
@@ -821,13 +866,20 @@ BSGrabIKNote::BSGrabIKNote()
 
 // @f4 0x141c489b0
 namespace f4m_141c489b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c485a0();
+class NiObject;
 
-void FUN_141c489b0(void)
+class BSGrabIKNote
 {
-    FUN_141c485a0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSGrabIKNote {
+// src: PC_PDB_2019 0x141c489b0
+NiObject* Create()
+{
+    return BSGrabIKNote::CreateObject();
+}
 }
 }   // namespace f4m_141c489b0
 
@@ -1300,22 +1352,49 @@ void LoadBinary(BSLookIKNoteView* object, PairStream& stream)
 
 // @f4 0x141c48c70
 namespace f4m_141c48c70 {
-void FUN_141c47cf0();
+class NiStream;
 
-void FUN_141c48c70(void)
+class BSAnimNote
 {
-    FUN_141c47cf0();
-    return;
+public:
+    virtual ~BSAnimNote();
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+class BSLookIKNote : public BSAnimNote
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c48c70
+void BSLookIKNote::LinkObject(NiStream& arStream)
+{
+    BSAnimNote::LinkObject(arStream);
 }
 }   // namespace f4m_141c48c70
 
 // @f4 0x141c48c80
 namespace f4m_141c48c80 {
-unsigned char FUN_141c47d00();
+class NiStream;
 
-bool FUN_141c48c80()
+class BSAnimNote
 {
-    unsigned char result = FUN_141c47d00();
+public:
+    virtual ~BSAnimNote();
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+class BSLookIKNote : public BSAnimNote
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c48c80
+bool BSLookIKNote::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = BSAnimNote::RegisterStreamables(arStream);
     return result != 0;
 }
 }   // namespace f4m_141c48c80

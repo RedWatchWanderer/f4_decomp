@@ -205,18 +205,34 @@ uint32_t FUN_1411fc270() {
 
 // @f4 0x1411fc2b0
 namespace f4m_1411fc2b0 {
-class CombatPathMovementMessage;
+class BSPathingStreamWrite;
 
-void FUN_1411fc2b0(CombatPathMovementMessage*)
+class CombatPathMovementMessage
+{
+public:
+    virtual ~CombatPathMovementMessage();
+    virtual void Write(BSPathingStreamWrite&) const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1411fc2b0
+void CombatPathMovementMessage::Write(BSPathingStreamWrite&) const
 {
 }
 }   // namespace f4m_1411fc2b0
 
 // @f4 0x1411fc2c0
 namespace f4m_1411fc2c0 {
-class CombatPathMovementMessage;
+class BSPathingStreamRead;
 
-void FUN_1411fc2c0(CombatPathMovementMessage*)
+class CombatPathMovementMessage
+{
+public:
+    virtual ~CombatPathMovementMessage();
+    virtual void Read(BSPathingStreamRead&);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1411fc2c0
+void CombatPathMovementMessage::Read(BSPathingStreamRead&)
 {
 }
 }   // namespace f4m_1411fc2c0

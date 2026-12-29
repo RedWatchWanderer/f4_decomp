@@ -198,24 +198,26 @@ uint64_t FUN_141818f50(FUN_14231e9c0_Object *object)
 
 // @f4 0x141818f60
 namespace f4m_141818f60 {
-struct Object;
-struct Object2;
-
-struct Object
+class hkgpConvexHullImpl
 {
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+public:
+    char pad00[0x1e0];
+    int m_dimensions;   // 0x1E0
 };
 
-struct Object2
+class hkgpConvexHull
 {
-    uint8_t pad0[0x1e0];
-    int m1e0; // +0x1e0
+public:
+    virtual ~hkgpConvexHull();
+    int getDimensions() const;
+
+    char pad08[0x8];
+    hkgpConvexHullImpl* m_data;   // 0x10
 };
 
-
-int FUN_141818f60(Object* apArg1)
+// src: PC_PDB_2019 0x141818f60
+int hkgpConvexHull::getDimensions() const
 {
-    return apArg1->m10->m1e0;
+    return m_data->m_dimensions;
 }
 }   // namespace f4m_141818f60

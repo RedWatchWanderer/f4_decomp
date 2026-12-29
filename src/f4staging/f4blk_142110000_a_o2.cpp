@@ -129,30 +129,35 @@ CacheEntry** EntryCache::FUN_14211a1e0(const ID& arID, const CacheEntry* const a
 
 // @f4 0x14211a2a0
 namespace f4m_14211a2a0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct MemoryFile
+namespace Scaleform {
+class MemoryFile
 {
-    uint8_t unknown000[0x20];
-    int currentPosition;
-    int seekPosition;
+public:
+    virtual ~MemoryFile();
+    virtual int Seek(int offset, int origin);   // slot 14 in the game
+
+    char pad08[0x18];
+    int FileSize;   // 0x20
+    int FileIndex;   // 0x24
 };
 
-int FUN_14211a2a0(MemoryFile* object, int offset, int origin)
+// src: PC_PDB_2019 0x14211a2a0
+int MemoryFile::Seek(int offset, int origin)
 {
     switch (origin)
     {
     case 0:
-        object->seekPosition = offset;
+        FileIndex = offset;
         return offset;
     case 1:
-        object->seekPosition += offset;
+        FileIndex += offset;
         break;
     case 2:
-        object->seekPosition = object->currentPosition - offset;
-        return object->seekPosition;
+        FileIndex = FileSize - offset;
+        return FileIndex;
     }
-    return object->seekPosition;
+    return FileIndex;
+}
 }
 }   // namespace f4m_14211a2a0
 
@@ -1039,16 +1044,20 @@ uint32_t Object_14211af60::FUN_14211af60(int32_t index) const
 
 // @f4 0x14211af70
 namespace f4m_14211af70 {
-struct Object_14211af70
+class DebugText
 {
-    uint8_t unk00[0x40];
-    uint32_t value; // 0x40
+public:
+    virtual ~DebugText();
+    virtual int GetLineHeight() const;   // slot 13 in the game
+
+    char pad08[0x38];
+    int iFontHeight;   // 0x40
 };
 
-// Returns the 32-bit field at offset 0x40.
-uint32_t FUN_14211af70(const Object_14211af70* object)
+// src: PC_PDB_2019 0x14211af70
+int DebugText::GetLineHeight() const
 {
-    return object->value;
+    return iFontHeight;
 }
 }   // namespace f4m_14211af70
 

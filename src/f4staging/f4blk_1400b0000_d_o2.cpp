@@ -779,22 +779,25 @@ bool FUN_1400bda20(char* apA, char* apB)
 
 // @f4 0x1400bda30
 namespace f4m_1400bda30 {
-struct A
+struct RADIO_DATA
 {
-    uint32_t f0;
-    uint32_t f4;
-    uint32_t f8;
-    uint8_t fc;
+    void Copy(RADIO_DATA* apCopy);
+
+    float fRadioStation;   // 0x0
+    float fMinWeakSignalRange;   // 0x4
+    float fMaxWeakSignalRange;   // 0x8
+    bool bIgnoreDistanceCheck;   // 0xC
 };
 
-void FUN_1400bda30(A* dst, A* src)
+// src: PC_PDB_2019 0x1400bda30
+void RADIO_DATA::Copy(RADIO_DATA* apCopy)
 {
-    if (src)
+    if (apCopy)
     {
-        dst->f0 = src->f0;
-        dst->f4 = src->f4;
-        dst->f8 = src->f8;
-        dst->fc = src->fc;
+        fRadioStation = apCopy->fRadioStation;
+        fMinWeakSignalRange = apCopy->fMinWeakSignalRange;
+        fMaxWeakSignalRange = apCopy->fMaxWeakSignalRange;
+        bIgnoreDistanceCheck = apCopy->bIgnoreDistanceCheck;
     }
 }
 }   // namespace f4m_1400bda30

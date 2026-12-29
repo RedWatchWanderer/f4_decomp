@@ -114,8 +114,27 @@ void ConstShapeWithStyles::SetBoundsLocal(const Render::Rect<float>& r)
 
 // @f4 0x142137130
 namespace f4m_142137130 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142137130() {
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Rect;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class ShapeDataBase
+{
+public:
+    virtual ~ShapeDataBase();
+    virtual void SetBoundsLocal(Scaleform::Render::Rect<float> const&);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x142137130
+void ShapeDataBase::SetBoundsLocal(Scaleform::Render::Rect<float> const&)
+{
+}
+}
 }
 }   // namespace f4m_142137130
 
@@ -293,8 +312,27 @@ void GFx::ConstShapeWithStyles::SetRectBoundsLocal(const Render::Rect<float>& r)
 
 // @f4 0x142137230
 namespace f4m_142137230 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142137230() {
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Rect;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class ShapeDataBase
+{
+public:
+    virtual ~ShapeDataBase();
+    virtual void SetRectBoundsLocal(Scaleform::Render::Rect<float> const&);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x142137230
+void ShapeDataBase::SetRectBoundsLocal(Scaleform::Render::Rect<float> const&)
+{
+}
+}
 }
 }   // namespace f4m_142137230
 
@@ -510,18 +548,42 @@ void SpriteDef::SetScale9Grid(const Render::Rect<float>& r)
 
 // @f4 0x1421373d0
 namespace f4m_1421373d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421373d0() {
+namespace Scaleform {
+namespace GFx {
+class ExecuteTag
+{
+public:
+    virtual ~ExecuteTag();
+    virtual void Trace(const char*);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1421373d0
+void ExecuteTag::Trace(const char*)
+{
+}
+}
 }
 }   // namespace f4m_1421373d0
 
 // @f4 0x1421373e0
 namespace f4m_1421373e0 {
-void FUN_142317770(void*, void*, unsigned char);
-
-void FUN_1421373e0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+class PlaceObject2Tag
 {
-    FUN_142317770(apArg1, apArg2, 6);
+public:
+    virtual ~PlaceObject2Tag();
+    virtual void Trace(const char* str);   // slot 7 in the game
+protected:
+    void TraceBase(const char* str, unsigned char version);
+};
+
+// src: PC_PDB_2019 0x1421373e0
+void PlaceObject2Tag::Trace(const char* str)
+{
+    TraceBase(str, 6);
+}
+}
 }
 }   // namespace f4m_1421373e0
 
@@ -537,11 +599,29 @@ void FUN_1421373f0(void* apArg1, void* apArg2)
 
 // @f4 0x142137400
 namespace f4m_142137400 {
-void FUN_1423181e0(void*, void*, unsigned char);
-
-void FUN_142137400(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+class GFxPlaceObjectBase
 {
-    FUN_1423181e0(apArg1, apArg2, 6);
+public:
+    struct UnpackedData;
+};
+
+class PlaceObject2Tag
+{
+public:
+    virtual ~PlaceObject2Tag();
+    virtual void Unpack(GFxPlaceObjectBase::UnpackedData& data);   // slot 8 in the game
+protected:
+    void UnpackBase(GFxPlaceObjectBase::UnpackedData& data, unsigned char version);
+};
+
+// src: PC_PDB_2019 0x142137400
+void PlaceObject2Tag::Unpack(GFxPlaceObjectBase::UnpackedData& data)
+{
+    UnpackBase(data, 6);
+}
+}
 }
 }   // namespace f4m_142137400
 

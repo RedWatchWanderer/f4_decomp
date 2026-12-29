@@ -624,12 +624,19 @@ void FUN_1417c69d0(Object* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1417c69f0
 namespace f4m_1417c69f0 {
-void FUN_1417c7230();
-
-void FUN_1417c69f0(void)
+class hkPackfileWriter
 {
-    FUN_1417c7230();
-    return;
+public:
+    virtual ~hkPackfileWriter();
+    virtual void addSection(const char* sectionTag);   // slot 9 in the game
+protected:
+    unsigned int sectionTagToIndex(const char* sectionTag);
+};
+
+// src: PC_PDB_2019 0x1417c69f0
+void hkPackfileWriter::addSection(const char* sectionTag)
+{
+    sectionTagToIndex(sectionTag);
 }
 }   // namespace f4m_1417c69f0
 

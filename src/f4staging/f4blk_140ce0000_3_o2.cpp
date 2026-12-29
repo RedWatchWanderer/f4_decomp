@@ -440,11 +440,17 @@ unsigned int FUN_140ce36b0(unsigned int* ring, unsigned int index)
 
 // @f4 0x140ce36c0
 namespace f4m_140ce36c0 {
-void FUN_140ce5130(int, int);
-
-void FUN_140ce36c0()
+class BGSSaveLoadGlobalData
 {
-    FUN_140ce5130(0, 0xc);
+public:
+    static void InitGlobalDataRange(unsigned int, unsigned int);
+    static void InitInitialGlobalData();
+};
+
+// src: PC_PDB_2019 0x140ce36c0
+void BGSSaveLoadGlobalData::InitInitialGlobalData()
+{
+    InitGlobalDataRange(0, 0xc);
 }
 }   // namespace f4m_140ce36c0
 

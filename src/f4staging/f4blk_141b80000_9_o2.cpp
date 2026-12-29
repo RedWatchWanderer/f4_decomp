@@ -246,49 +246,139 @@ void FUN_141b89b00(Object_141b89b00* object)
 
 // @f4 0x141b89b70
 namespace f4m_141b89b70 {
-// Does nothing (an empty override or callback).
-void FUN_141b89b70()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Task
+    {
+    public:
+        virtual ~Task();
+    private:
+        virtual void OnAccumulateTotalsComplete();   // slot 2 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141b89b70
+void CacheDrive::Task::OnAccumulateTotalsComplete()
+{
+}
 }
 }   // namespace f4m_141b89b70
 
 // @f4 0x141b89b80
 namespace f4m_141b89b80 {
-// Does nothing (an empty override or callback).
-void FUN_141b89b80()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Task
+    {
+    public:
+        virtual ~Task();
+    private:
+        virtual void OnValidateFilesComplete(unsigned __int64);   // slot 3 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141b89b80
+void CacheDrive::Task::OnValidateFilesComplete(unsigned __int64)
+{
+}
 }
 }   // namespace f4m_141b89b80
 
 // @f4 0x141b89b90
 namespace f4m_141b89b90 {
-// Does nothing (an empty override or callback).
-void FUN_141b89b90()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Task
+    {
+    public:
+        virtual ~Task();
+    private:
+        virtual void OnValidateSpaceComplete();   // slot 4 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141b89b90
+void CacheDrive::Task::OnValidateSpaceComplete()
+{
+}
 }
 }   // namespace f4m_141b89b90
 
 // @f4 0x141b89ba0
 namespace f4m_141b89ba0 {
-// Does nothing (an empty override or callback).
-void FUN_141b89ba0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Task
+    {
+    public:
+        virtual ~Task();
+    private:
+        virtual void OnUpdateTotalProcessed(unsigned __int64);   // slot 5 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141b89ba0
+void CacheDrive::Task::OnUpdateTotalProcessed(unsigned __int64)
+{
+}
 }
 }   // namespace f4m_141b89ba0
 
 // @f4 0x141b89bb0
 namespace f4m_141b89bb0 {
-// Does nothing (an empty override or callback).
-void FUN_141b89bb0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Task
+    {
+    public:
+        virtual ~Task();
+    private:
+        virtual void OnBeginCaching();   // slot 6 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141b89bb0
+void CacheDrive::Task::OnBeginCaching()
+{
+}
 }
 }   // namespace f4m_141b89bb0
 
 // @f4 0x141b89bc0
 namespace f4m_141b89bc0 {
-// Does nothing (an empty override or callback).
-void FUN_141b89bc0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    class Task
+    {
+    public:
+        virtual ~Task();
+    private:
+        virtual void OnInitialCachingComplete();   // slot 7 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141b89bc0
+void CacheDrive::Task::OnInitialCachingComplete()
+{
+}
 }
 }   // namespace f4m_141b89bc0
 

@@ -118,11 +118,20 @@ void FUN_14286d3b0(ImageEffect* effect)
 
 // @f4 0x14286d8a0
 namespace f4m_14286d8a0 {
-extern uint8_t DAT_146723be0;
+class ImageSpaceEffectScalableAmbientObscuranceCS;
 
-void FUN_14286d8a0()
+extern bool DAT_146723be0;   // ImageSpaceEffectScalableAmbientObscuranceCS::UseAsync
+
+class ImageSpaceEffectScalableAmbientObscuranceCS
 {
-    DAT_146723be0 = 0;
+public:
+    static void Init();
+};
+
+// src: PC_PDB_2019 0x14286d8a0
+void ImageSpaceEffectScalableAmbientObscuranceCS::Init()
+{
+    DAT_146723be0 = false;
 }
 }   // namespace f4m_14286d8a0
 
@@ -177,12 +186,22 @@ void* FUN_14286d8d0(void* apArg1, int apArg2)
 
 // @f4 0x14286db50
 namespace f4m_14286db50 {
-extern void* DAT_146723bf8;
-void FUN_1428dd060(void*);
+class BSComputeShader;
 
-void FUN_14286db50()
+extern BSComputeShader* DAT_146723bf8;   // BSShadowDirectionalLight_Compute::pSDSMCS
+
+class BSComputeShader
 {
-    FUN_1428dd060(DAT_146723bf8);
+public:
+    void FreeComputeShaders();
+};
+
+namespace BSShadowDirectionalLight_Compute {
+// src: PC_PDB_2019 0x14286db50
+void ReloadShaders()
+{
+    DAT_146723bf8->FreeComputeShaders();
+}
 }
 }   // namespace f4m_14286db50
 
@@ -255,12 +274,22 @@ void FUN_14286dbd0(int mode, const Vec3_14286dbd0* a, float value, const Vec3_14
 
 // @f4 0x14286dea0
 namespace f4m_14286dea0 {
-extern void* DAT_146723c28;
-void FUN_1428dd060(void*);
+class BSComputeShader;
 
-void FUN_14286dea0()
+extern BSComputeShader* DAT_146723c28;   // BSDFTiledLighting::pDFTLCS
+
+class BSComputeShader
 {
-    FUN_1428dd060(DAT_146723c28);
+public:
+    void FreeComputeShaders();
+};
+
+namespace BSDFTiledLighting {
+// src: PC_PDB_2019 0x14286dea0
+void ReloadShaders()
+{
+    DAT_146723c28->FreeComputeShaders();
+}
 }
 }   // namespace f4m_14286dea0
 

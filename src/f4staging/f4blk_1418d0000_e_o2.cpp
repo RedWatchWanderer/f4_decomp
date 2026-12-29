@@ -695,43 +695,39 @@ void* FUN_1418de700(Object* apArg1)
 
 // @f4 0x1418de730
 namespace f4m_1418de730 {
-// Unknown class; FUN_1418de730 returns the float stored at offset 0x20.  src: placeholder
-struct Unk_140563960
+class hknpBreakableConstraintData
 {
-    int   unk00;
-    int   unk04;
-    int   unk08;
-    int   unk0C;
-    int   unk10;
-    int   unk14;
-    int   unk18;
-    int   unk1C;
-    float unk20;
+public:
+    virtual ~hknpBreakableConstraintData();
+    float getBreakingThreshold() const;
+
+    char pad08[0x18];
+    float m_threshold;   // 0x20
 };
 
-float FUN_1418de730(Unk_140563960* object)
+// src: PC_PDB_2019 0x1418de730
+float hknpBreakableConstraintData::getBreakingThreshold() const
 {
-    return object->unk20;
+    return m_threshold;
 }
 }   // namespace f4m_1418de730
 
 // @f4 0x1418de740
 namespace f4m_1418de740 {
-// Object touched by this setter; only the field at offset 0x20 is known.
-struct Unk563990 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    float unk20;
+class hknpBreakableConstraintData
+{
+public:
+    virtual ~hknpBreakableConstraintData();
+    void setBreakingThreshold(float value);
+
+    char pad08[0x18];
+    float m_threshold;   // 0x20
 };
 
-static_assert(offsetof(Unk563990, unk20) == 0x20, "field offset");
-
-// Stores the float argument into the object's field at offset 0x20.
-void FUN_1418de740(Unk563990* obj, float value)
+// src: PC_PDB_2019 0x1418de740
+void hknpBreakableConstraintData::setBreakingThreshold(float value)
 {
-    obj->unk20 = value;
+    m_threshold = value;
 }
 }   // namespace f4m_1418de740
 

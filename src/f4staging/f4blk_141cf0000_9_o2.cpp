@@ -86,13 +86,20 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 
 // @f4 0x141cf9230
 namespace f4m_141cf9230 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cf8f90();
+class NiObject;
 
-void FUN_141cf9230(void)
+class BSBoneLODExtraData
 {
-    FUN_141cf8f90();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSBoneLODExtraData {
+// src: PC_PDB_2019 0x141cf9230
+NiObject* Create()
+{
+    return BSBoneLODExtraData::CreateObject();
+}
 }
 }   // namespace f4m_141cf9230
 
@@ -711,9 +718,15 @@ void Array::FUN_141cf9910(uint32_t count)
 
 // @f4 0x141cf9950
 namespace f4m_141cf9950 {
-class BSBoneLODExtraData;
+class BSBoneLODExtraData
+{
+public:
+    virtual ~BSBoneLODExtraData();
+    virtual bool KeepForExport() const;   // slot 40 in the game
+};
 
-bool FUN_141cf9950(const BSBoneLODExtraData*)
+// src: PC_PDB_2019 0x141cf9950
+bool BSBoneLODExtraData::KeepForExport() const
 {
     return true;
 }
@@ -921,8 +934,16 @@ BSSegmentDataStorage* FUN_141cf9be0(BSSegmentDataStorage* self)
 
 // @f4 0x141cf9bf0
 namespace f4m_141cf9bf0 {
-// Does nothing (an empty override or callback).
-void FUN_141cf9bf0()
+class NiCloningProcess;
+
+class BSSegmentDataStorage
+{
+public:
+    void CopyMembers(BSSegmentDataStorage*, NiCloningProcess&);
+};
+
+// src: PC_PDB_2019 0x141cf9bf0
+void BSSegmentDataStorage::CopyMembers(BSSegmentDataStorage*, NiCloningProcess&)
 {
 }
 }   // namespace f4m_141cf9bf0
@@ -1027,14 +1048,44 @@ extern "C" void FUN_141cf9c20(void* self)
 
 // @f4 0x141cf9c60
 namespace f4m_141cf9c60 {
-extern char DAT_14609be70;
+class BSFixedString;
+class BSSegmentDataStorage;
+class NiExtraData;
 
-void* FUN_141b97a10(void* object, void* table);
+extern const BSFixedString DAT_14609be70;   // BSSegmentDataStorage::TagS
 
-// src: reasoned; true when FUN_141b97a10 finds the object in the global table. Name unknown.
-bool FUN_141cf9c60(void* object)
+class NiObjectNET
 {
-    return FUN_141b97a10(object, &DAT_14609be70) != 0;
+public:
+    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
+};
+
+class NiAVObject : public NiObjectNET
+{
+};
+
+class BSGeometry : public NiAVObject
+{
+};
+
+class BSTriShape : public BSGeometry
+{
+};
+
+class BSSubIndexTriShape : public BSTriShape
+{
+};
+
+class BSSegmentDataStorage
+{
+public:
+    static bool HasExtra(BSSubIndexTriShape* apObject);
+};
+
+// src: PC_PDB_2019 0x141cf9c60
+bool BSSegmentDataStorage::HasExtra(BSSubIndexTriShape* apObject)
+{
+    return apObject->GetExtraData(DAT_14609be70) != NULL;
 }
 }   // namespace f4m_141cf9c60
 
@@ -1268,9 +1319,17 @@ struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void
 
 // @f4 0x141cf9fd0
 namespace f4m_141cf9fd0 {
-class BSMasterParticleSystem;
+class NiObject;
 
-bool FUN_141cf9fd0(const BSMasterParticleSystem*)
+class BSMasterParticleSystem
+{
+public:
+    virtual ~BSMasterParticleSystem();
+    virtual bool IsEqual(NiObject*);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cf9fd0
+bool BSMasterParticleSystem::IsEqual(NiObject*)
 {
     return false;
 }

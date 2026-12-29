@@ -192,14 +192,28 @@ void BGSCompoundSoundDef::Load(TESFile* apFile)
 
 // @f4 0x1402ce390
 namespace f4m_1402ce390 {
-extern int DAT_1458e2e30;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1402ce390()
+extern unsigned int DAT_1458e2e30;   // uiCompoundSoundDefKey
+
+class BGSCompoundSoundDef
+{
+public:
+    static unsigned int GetTypeS();
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1402ce390
+unsigned int BGSCompoundSoundDef::GetTypeS()
 {
     if (DAT_1458e2e30 == 0)
     {
-        FUN_141b10470(&DAT_1458e2e30, "BGSCompoundSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1458e2e30, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1458e2e30;
 }
@@ -288,14 +302,30 @@ bool BGSCompoundSoundDef::DoGetIsLoop() const
 
 // @f4 0x1402ce460
 namespace f4m_1402ce460 {
-extern int DAT_1458e2e30;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1402ce460()
+extern unsigned int DAT_1458e2e30;   // uiCompoundSoundDefKey
+
+class BGSCompoundSoundDef
+{
+public:
+    virtual ~BGSCompoundSoundDef();
+protected:
+    virtual unsigned int DoGetType() const;   // slot 7 in the game
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1402ce460
+unsigned int BGSCompoundSoundDef::DoGetType() const
 {
     if (DAT_1458e2e30 == 0)
     {
-        FUN_141b10470(&DAT_1458e2e30, "BGSCompoundSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1458e2e30, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1458e2e30;
 }
@@ -601,8 +631,16 @@ bool BGSCompoundSoundDef::DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolu
 
 // @f4 0x1402ce6a0
 namespace f4m_1402ce6a0 {
-// Always true (a trivial override).
-bool FUN_1402ce6a0()
+class BGSCompoundSoundDef
+{
+public:
+    virtual ~BGSCompoundSoundDef();
+protected:
+    virtual bool DoGetMultiResolves() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1402ce6a0
+bool BGSCompoundSoundDef::DoGetMultiResolves() const
 {
     return true;
 }

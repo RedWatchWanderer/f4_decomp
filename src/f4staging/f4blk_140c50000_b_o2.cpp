@@ -1205,10 +1205,17 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 
 // @f4 0x140c5bf30
 namespace f4m_140c5bf30 {
-class DetectionListener;
+class ActorKnowledge;
 
-// src: RTTI (slot 4 of DetectionListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c5bf30(DetectionListener* object)
+class DetectionListener
+{
+public:
+    virtual ~DetectionListener();
+    virtual void DetectionListenerRemoved(ActorKnowledge*);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140c5bf30
+void DetectionListener::DetectionListenerRemoved(ActorKnowledge*)
 {
 }
 }   // namespace f4m_140c5bf30
@@ -1236,24 +1243,20 @@ void DisguiseEffect::DetectionChecker::InvalidateStoredEffect()
 
 // @f4 0x140c5bf50
 namespace f4m_140c5bf50 {
-struct Record_140c5bf50
+class DetectionCollector
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
+public:
+    virtual ~DetectionCollector();
+    bool QFlag(int auiFlag) const;
+
+    char pad08[0x24];
+    unsigned int uiFlags;   // 0x2C
 };
-bool FUN_140c5bf50(const Record_140c5bf50* record, unsigned int mask)
+
+// src: PC_PDB_2019 0x140c5bf50
+bool DetectionCollector::QFlag(int auiFlag) const
 {
-    return (record->unk2c & mask) != 0;
+    return (uiFlags & auiFlag) != 0;
 }
 }   // namespace f4m_140c5bf50
 

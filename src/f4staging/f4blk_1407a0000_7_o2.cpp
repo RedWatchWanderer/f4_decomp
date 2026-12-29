@@ -36,10 +36,23 @@ void FUN_1407a7210(void** self) {
 
 // @f4 0x1407a7290
 namespace f4m_1407a7290 {
-// Always true (a trivial override).
-bool FUN_1407a7290()
+class BGSDistantObjectBlock;
+
+namespace BSResource {
+struct ID;
+}
+
+namespace BGSBtoDB {
+struct DBTraits
+{
+    static bool IsReleasable(const BSResource::ID&, BGSDistantObjectBlock* const&);
+};
+
+// src: PC_PDB_2019 0x1407a7290
+bool DBTraits::IsReleasable(const BSResource::ID&, BGSDistantObjectBlock* const&)
 {
     return true;
+}
 }
 }   // namespace f4m_1407a7290
 

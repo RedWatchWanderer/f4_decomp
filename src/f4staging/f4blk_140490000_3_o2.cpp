@@ -59,12 +59,23 @@ TESClimate* TESWorldSpace::GetClimate() const
 
 // @f4 0x140493060
 namespace f4m_140493060 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    void* m_value;
+class TESClimate;
+
+class TESWorldSpace
+{
+public:
+    virtual ~TESWorldSpace();
+    void SetClimate(TESClimate* apClimate);
+
+    char pad08[0x78];
+    TESClimate* pClimate;   // 0x80
 };
 
-void FUN_140493060(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140493060
+void TESWorldSpace::SetClimate(TESClimate* apClimate)
+{
+    pClimate = apClimate;
+}
 }   // namespace f4m_140493060
 
 // @f4 0x140493160
@@ -622,12 +633,21 @@ void* FUN_1404935a0(Object* object, uint32_t index)
 
 // @f4 0x1404935e0
 namespace f4m_1404935e0 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
+class TESWorldSpace
+{
+public:
+    virtual ~TESWorldSpace();
+    TESWorldSpace* GetParentWorldSimple() const;
+
+    char pad08[0x180];
+    TESWorldSpace* pParentWorld;   // 0x188
 };
 
-void* FUN_1404935e0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1404935e0
+TESWorldSpace* TESWorldSpace::GetParentWorldSimple() const
+{
+    return pParentWorld;
+}
 }   // namespace f4m_1404935e0
 
 // @f4 0x1404935f0
@@ -860,12 +880,23 @@ TESWaterForm* TESWorldSpace::GetWaterType() const
 
 // @f4 0x140493960
 namespace f4m_140493960 {
-struct Obj {
-    char m_pad_0x0[0x198];
-    void* m_value;
+class TESWaterForm;
+
+class TESWorldSpace
+{
+public:
+    virtual ~TESWorldSpace();
+    void SetWaterType(TESWaterForm* apWater);
+
+    char pad08[0x190];
+    TESWaterForm* pWorldWater;   // 0x198
 };
 
-void FUN_140493960(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140493960
+void TESWorldSpace::SetWaterType(TESWaterForm* apWater)
+{
+    pWorldWater = apWater;
+}
 }   // namespace f4m_140493960
 
 // @f4 0x140493970
@@ -924,32 +955,65 @@ TESWaterForm* TESWorldSpace::GetLODWaterType() const
 
 // @f4 0x1404939c0
 namespace f4m_1404939c0 {
-struct Obj {
-    char m_pad_0x0[0x1a0];
-    void* m_value;
+class TESWaterForm;
+
+class TESWorldSpace
+{
+public:
+    virtual ~TESWorldSpace();
+    void SetLODWaterType(TESWaterForm* apWater);
+
+    char pad08[0x198];
+    TESWaterForm* pLODWater;   // 0x1A0
 };
 
-void FUN_1404939c0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1404939c0
+void TESWorldSpace::SetLODWaterType(TESWaterForm* apWater)
+{
+    pLODWater = apWater;
+}
 }   // namespace f4m_1404939c0
 
 // @f4 0x1404939d0
 namespace f4m_1404939d0 {
-struct Obj {
-    char m_pad_0x0[0x1d0];
-    void* m_value;
+class BGSMusicType;
+
+class TESWorldSpace
+{
+public:
+    virtual ~TESWorldSpace();
+    BGSMusicType* GetMusicType();
+
+    char pad08[0x1c8];
+    BGSMusicType* pMusicType;   // 0x1D0
 };
 
-void* FUN_1404939d0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1404939d0
+BGSMusicType* TESWorldSpace::GetMusicType()
+{
+    return pMusicType;
+}
 }   // namespace f4m_1404939d0
 
 // @f4 0x1404939e0
 namespace f4m_1404939e0 {
-struct Obj {
-    char m_pad_0x0[0x1d0];
-    void* m_value;
+class BGSMusicType;
+
+class TESWorldSpace
+{
+public:
+    virtual ~TESWorldSpace();
+    void SetMusicType(BGSMusicType* apType);
+
+    char pad08[0x1c8];
+    BGSMusicType* pMusicType;   // 0x1D0
 };
 
-void FUN_1404939e0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1404939e0
+void TESWorldSpace::SetMusicType(BGSMusicType* apType)
+{
+    pMusicType = apType;
+}
 }   // namespace f4m_1404939e0
 
 // @f4 0x140493d80

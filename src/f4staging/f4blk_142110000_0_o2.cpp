@@ -179,20 +179,40 @@ void FUN_142110220(void* apArg1, Object* apArg2)
 
 // @f4 0x142110370
 namespace f4m_142110370 {
-class ButtonBarMenu;
+class SWFToCodeFunctionHandler
+{
+public:
+    virtual ~SWFToCodeFunctionHandler();
+    virtual void MapCodeObjectFunctions();   // slot 2 in the game
+};
 
-// src: RTTI (slot 2 of ButtonBarMenu's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142110370(ButtonBarMenu* object)
+// src: PC_PDB_2019 0x142110370
+void SWFToCodeFunctionHandler::MapCodeObjectFunctions()
 {
 }
 }   // namespace f4m_142110370
 
 // @f4 0x142110380
 namespace f4m_142110380 {
-class ButtonBarMenu;
+namespace Scaleform {
+namespace GFx {
+class FunctionHandler
+{
+public:
+    struct Params;
+};
+}
+}
 
-// src: RTTI (slot 1 of ButtonBarMenu's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142110380(ButtonBarMenu* object)
+class SWFToCodeFunctionHandler
+{
+public:
+    virtual ~SWFToCodeFunctionHandler();
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142110380
+void SWFToCodeFunctionHandler::Call(const Scaleform::GFx::FunctionHandler::Params&)
 {
 }
 }   // namespace f4m_142110380

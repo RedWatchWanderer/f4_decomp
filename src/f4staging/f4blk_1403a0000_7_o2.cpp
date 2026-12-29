@@ -407,8 +407,14 @@ TESObjectLAND::LoadedLandData::LoadedLandData() : unk6560(0), unk6568(0)
 
 // @f4 0x1403a7ff0
 namespace f4m_1403a7ff0 {
-// Does nothing (an empty override or callback).
-void FUN_1403a7ff0()
+class TESObjectLAND
+{
+public:
+    static void RemoveFromLandShaderBuffers(TESObjectLAND* apLand);
+};
+
+// src: PC_PDB_2019 0x1403a7ff0
+void TESObjectLAND::RemoveFromLandShaderBuffers(TESObjectLAND* apLand)
 {
 }
 }   // namespace f4m_1403a7ff0

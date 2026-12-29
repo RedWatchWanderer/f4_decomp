@@ -736,8 +736,22 @@ CheckResult VM::ConstructBuiltinValue(Value& v, const char* gname, unsigned int 
 
 // @f4 0x1421c6bf0
 namespace f4m_1421c6bf0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421c6bf0() {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class ASSharedObjectLoader
+{
+public:
+    virtual ~ASSharedObjectLoader();
+    virtual void End();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1421c6bf0
+void ASSharedObjectLoader::End()
+{
+}
+}
+}
 }
 }   // namespace f4m_1421c6bf0
 

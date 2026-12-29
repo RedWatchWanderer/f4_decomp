@@ -533,10 +533,16 @@ bool FUN_141c8eb30(ModelAnimationHandles* handles)
 
 // @f4 0x141c8eb60
 namespace f4m_141c8eb60 {
-// Always false (a trivial override).
-bool FUN_141c8eb60()
+namespace BSResource {
+struct ID;
+}
+
+namespace BSModelDB {
+// src: PC_PDB_2019 0x141c8eb60
+bool RegisterErrorStream(const BSResource::ID& arID)
 {
     return false;
+}
 }
 }   // namespace f4m_141c8eb60
 

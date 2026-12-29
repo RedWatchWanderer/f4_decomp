@@ -391,23 +391,31 @@ Value_142710260 Object_142710260::FUN_142710260() const
 
 // @f4 0x142710280
 namespace f4m_142710280 {
-// src: RTTI (the class is BSScript::Internal::NativeFunctionStub). Stand-in for
-// that class, which holds a word-sized value at offset 0x38.
-struct NativeFunctionStub {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
+namespace BSScript {
+namespace Internal {
+class VDescTable
+{
+public:
+    char pad00[0x8];
+    unsigned short usParamCount;   // 0x8
 };
 
-// Returns the word-sized value at offset 0x38.
-uint16_t FUN_142710280(NativeFunctionStub* self)
+class NativeFunctionStub
 {
-    return self->unk38;
+public:
+    virtual ~NativeFunctionStub();
+    virtual unsigned int GetParamCount() const;   // slot 5 in the game
+
+    char pad08[0x28];
+    VDescTable kDescTable;   // 0x30
+};
+
+// src: PC_PDB_2019 0x142710280
+unsigned int NativeFunctionStub::GetParamCount() const
+{
+    return kDescTable.usParamCount;
+}
+}
 }
 }   // namespace f4m_142710280
 
@@ -482,26 +490,24 @@ bool GetIsNative(const NativeFunctionStub*)
 
 // @f4 0x1427102c0
 namespace f4m_1427102c0 {
-// src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
-// for the wider part of that object, which holds a byte at offset 0x40.
-struct NativeFunctionStubBytes {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t unk3a;
-    uint32_t unk3c;
-    uint8_t unk40;
+namespace BSScript {
+namespace Internal {
+class NativeFunctionStub
+{
+public:
+    virtual ~NativeFunctionStub();
+    virtual bool GetIsStatic() const;   // slot 9 in the game
+
+    char pad08[0x38];
+    bool bStatic;   // 0x40
 };
 
-// Returns the byte at offset 0x40.
-uint8_t FUN_1427102c0(NativeFunctionStubBytes* self)
+// src: PC_PDB_2019 0x1427102c0
+bool NativeFunctionStub::GetIsStatic() const
 {
-    return self->unk40;
+    return bStatic;
+}
+}
 }
 }   // namespace f4m_1427102c0
 
@@ -574,13 +580,23 @@ void* FUN_142710300(UnkObject* self) {
 // @f4 0x142710310
 namespace f4m_142710310 {
 namespace BSScript {
-namespace Internal {
-class NativeFunctionStub;
-}
+class StackFrame;
 }
 
-void FUN_142710310(BSScript::Internal::NativeFunctionStub*)
+namespace BSScript {
+namespace Internal {
+class NativeFunctionStub
 {
+public:
+    virtual ~NativeFunctionStub();
+    virtual void InsertLocals(BSScript::StackFrame&) const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x142710310
+void NativeFunctionStub::InsertLocals(BSScript::StackFrame&) const
+{
+}
+}
 }
 }   // namespace f4m_142710310
 
@@ -743,37 +759,45 @@ const void* BGSProcedureRangeExecState::FUN_142710450() const
 
 // @f4 0x142710460
 namespace f4m_142710460 {
-// Clears the result and returns false.
-bool FUN_142710460(void* unk1, void* unk2, float* result)
+namespace BSScript {
+namespace Internal {
+class NativeFunctionStub
 {
-    *result = 0.0f;
+public:
+    virtual ~NativeFunctionStub();
+    virtual bool TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const;   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x142710460
+bool NativeFunctionStub::TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const
+{
+    aruiLineNumber = 0.0f;
     return false;
+}
+}
 }
 }   // namespace f4m_142710460
 
 // @f4 0x142710560
 namespace f4m_142710560 {
-// src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
-// for the wider part of that object, which holds a flag byte at offset 0x41.
-struct NativeFunctionStubFlags {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t unk3a;
-    uint32_t unk3c;
-    uint8_t unk40;
-    uint8_t flag41;
+namespace BSScript {
+namespace Internal {
+class NativeFunctionStub
+{
+public:
+    virtual ~NativeFunctionStub();
+    virtual bool CanBeCalledFromTasklets() const;   // slot 19 in the game
+
+    char pad08[0x39];
+    bool bCallableFromTasklets;   // 0x41
 };
 
-// Returns the flag byte at offset 0x41.
-uint8_t FUN_142710560(NativeFunctionStubFlags* self)
+// src: PC_PDB_2019 0x142710560
+bool NativeFunctionStub::CanBeCalledFromTasklets() const
 {
-    return self->flag41;
+    return bCallableFromTasklets;
+}
+}
 }
 }   // namespace f4m_142710560
 

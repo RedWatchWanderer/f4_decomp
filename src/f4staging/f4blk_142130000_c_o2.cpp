@@ -797,10 +797,16 @@ unsigned short Scaleform::Alg::ByteUtil::SystemToLE(unsigned short value)
 
 // @f4 0x14213c940
 namespace f4m_14213c940 {
-// src: PC_PDB_2019 0x14213c940  long Scaleform::Alg::ByteUtil::SystemToLE(long v)
-int FUN_14213c940(int v)
+namespace Scaleform {
+namespace Alg {
+namespace ByteUtil {
+// src: PC_PDB_2019 0x14213c940
+long SystemToLE(long v)
 {
     return v;
+}
+}
+}
 }
 }   // namespace f4m_14213c940
 
@@ -1009,44 +1015,52 @@ void* FUN_14213c9a0(Object* apArg1)
 
 // @f4 0x14213c9c0
 namespace f4m_14213c9c0 {
-class ScaleformImage
+namespace Scaleform {
+namespace Render {
+class ImageData
 {
 public:
-    void* m_pVtable;       // 0x00
-    void* m_pRenderer;     // 0x08
-    void* m_pTexture;      // 0x10
-    unsigned int m_width;  // 0x18
-    unsigned int m_height; // 0x1c
-    unsigned int m_format; // 0x20
-    unsigned int m_flags;  // 0x24
+    char pad00[0x8];
+    unsigned char Flags;   // 0x8
 };
 
-struct ScaleformImageData
-{
-    void* m_pPixels;       // 0x00
-    unsigned char m_flags; // 0x08
-};
-
-class ScaleformRawImage : public ScaleformImage
+class RawImage
 {
 public:
-    ScaleformImageData Data; // 0x28
+    virtual ~RawImage();
+    virtual bool Unmap();   // slot 18 in the game
+
+    char pad08[0x20];
+    ImageData Data;   // 0x28
 };
 
 // src: PC_PDB_2019 0x14213c9c0
-bool FUN_14213c9c0(ScaleformRawImage* apImage)
+bool RawImage::Unmap()
 {
-    apImage->Data.m_flags &= ~0x10;
+    Data.Flags &= ~0x10;
     return true;
+}
+}
 }
 }   // namespace f4m_14213c9c0
 
 // @f4 0x14213c9d0
 namespace f4m_14213c9d0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14213c9d0()
+namespace Scaleform {
+namespace Render {
+class SubImage
+{
+public:
+    virtual ~SubImage();
+    virtual bool Unmap();   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x14213c9d0
+bool SubImage::Unmap()
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14213c9d0
 

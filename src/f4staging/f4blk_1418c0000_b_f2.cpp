@@ -172,11 +172,24 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
 
 // @f4 0x1418cbf40
 namespace f4m_1418cbf40 {
-uint8_t FUN_1418cbf40(int64_t argument1)
+class hkbBlenderGenerator
 {
-  if ((*(int *)(argument1 + 0xd4) == 1) && (*(float *)(argument1 + 0x88) == 0.0)) {
-    return 1;
-  }
-  return 0;
+public:
+    virtual ~hkbBlenderGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+
+    char pad08[0x80];
+    float m_referencePoseWeightThreshold;   // 0x88
+    char pad8C[0x48];
+    int m_numActiveChildren;   // 0xD4
+};
+
+// src: PC_PDB_2019 0x1418cbf40
+bool hkbBlenderGenerator::canRecycleOutput() const
+{
+    if ((m_numActiveChildren == 1) && (m_referencePoseWeightThreshold == 0.0)) {
+      return true;
+    }
+    return false;
 }
 }   // namespace f4m_1418cbf40

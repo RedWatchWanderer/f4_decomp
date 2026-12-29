@@ -400,30 +400,101 @@ bool FUN_140308580(Object_140308580* reference)
 
 // @f4 0x140308600
 namespace f4m_140308600 {
-extern "C" void FUN_1403292b0(void* self, void* buffer);
+class BGSSaveFormBuffer;
+
+class TESObjectACTI
+{
+public:
+    virtual ~TESObjectACTI();
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 17 in the game
+};
+
+class TESFurniture : public TESObjectACTI
+{
+};
+
+class BGSTerminal : public TESFurniture
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);   // slot 17 in the game
+};
+
 // src: PC_PDB_2019 0x140308600
-void FUN_140308600(void* self, void* buffer) { FUN_1403292b0(self, buffer); }
+void BGSTerminal::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    TESObjectACTI::SaveGame(apSaveGameBuffer);
+}
 }   // namespace f4m_140308600
 
 // @f4 0x140308610
 namespace f4m_140308610 {
-void FUN_140329300();
+class BGSLoadFormBuffer;
 
-void FUN_140308610(void)
+class TESObjectACTI
 {
-    FUN_140329300();
-    return;
+public:
+    virtual ~TESObjectACTI();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 18 in the game
+};
+
+class TESFurniture : public TESObjectACTI
+{
+};
+
+class BGSTerminal : public TESFurniture
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x140308610
+void BGSTerminal::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESObjectACTI::LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140308610
 
 // @f4 0x140308620
 namespace f4m_140308620 {
-void FUN_140152bb0();
+class BGSLoadFormBuffer;
 
-void FUN_140308620(void)
+class TESForm
 {
-    FUN_140152bb0();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void Revert(BGSLoadFormBuffer*);   // slot 21 in the game
+};
+
+class TESObject : public TESForm
+{
+};
+
+class TESBoundObject : public TESObject
+{
+};
+
+class TESBoundAnimObject : public TESBoundObject
+{
+};
+
+class TESObjectACTI : public TESBoundAnimObject
+{
+};
+
+class TESFurniture : public TESObjectACTI
+{
+};
+
+class BGSTerminal : public TESFurniture
+{
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x140308620
+void BGSTerminal::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESForm::Revert(apLoadGameBuffer);
 }
 }   // namespace f4m_140308620
 

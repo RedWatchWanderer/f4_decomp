@@ -213,10 +213,36 @@ __int64 FUN_142226360(__int64 obj, __int64 value)
 
 // @f4 0x1422264e0
 namespace f4m_1422264e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+template <class T>
+class SPtr;
+}
+}
+}
 
-void FUN_1422264e0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class Event;
+
+class IMEEvent
 {
+public:
+    void clone(Scaleform::GFx::AS3::SPtr<Event>& result);
+};
+
+// src: PC_PDB_2019 0x1422264e0
+void IMEEvent::clone(Scaleform::GFx::AS3::SPtr<Event>& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422264e0
 
@@ -332,13 +358,41 @@ void* FUN_142226b20(void* apArg1, Object* apArg2)
 
 // @f4 0x142226b40
 namespace f4m_142226b40 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1422261f0();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+template <class T>
+class SPtr;
+}
+}
+}
 
-void FUN_142226b40(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class Event
 {
-    FUN_1422261f0();
-    return;
+public:
+    void clone(Scaleform::GFx::AS3::SPtr<Event>& result);
+};
+
+class TimerEvent : public Event
+{
+public:
+    void clone(Scaleform::GFx::AS3::SPtr<Event>& result);
+};
+
+// src: PC_PDB_2019 0x142226b40
+void TimerEvent::clone(Scaleform::GFx::AS3::SPtr<Event>& result)
+{
+    Event::clone(result);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142226b40
 

@@ -48,12 +48,20 @@ void FUN_141c3d110(const Object_141c3d110* object, unsigned int* result)
 
 // @f4 0x141c3d130
 namespace f4m_141c3d130 {
-void FUN_141c3cea0();
+class NiObject;
 
-void FUN_141c3d130(void)
+class NiLightRadiusController
 {
-    FUN_141c3cea0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiLightRadiusController {
+// src: PC_PDB_2019 0x141c3d130
+NiObject* Create()
+{
+    return NiLightRadiusController::CreateObject();
+}
 }
 }   // namespace f4m_141c3d130
 
@@ -813,13 +821,20 @@ void FUN_141c3dc20(NiLookAtController* self, NiCloningProcess* cloning)
 
 // @f4 0x141c3dd30
 namespace f4m_141c3dd30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c3d510();
+class NiObject;
 
-void FUN_141c3dd30(void)
+class NiLookAtController
 {
-    FUN_141c3d510();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiLookAtController {
+// src: PC_PDB_2019 0x141c3dd30
+NiObject* Create()
+{
+    return NiLookAtController::CreateObject();
+}
 }
 }   // namespace f4m_141c3dd30
 
@@ -985,9 +1000,15 @@ const NiRTTI* NiLookAtController::GetRTTI() const
 
 // @f4 0x141c3dec0
 namespace f4m_141c3dec0 {
-class NiLookAtController;
+class NiLookAtController
+{
+public:
+    virtual ~NiLookAtController();
+    virtual bool IsTransformController() const;   // slot 44 in the game
+};
 
-bool FUN_141c3dec0(const NiLookAtController*)
+// src: PC_PDB_2019 0x141c3dec0
+bool NiLookAtController::IsTransformController() const
 {
     return true;
 }

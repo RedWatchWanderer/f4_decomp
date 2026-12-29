@@ -104,9 +104,15 @@ void* FUN_141eb1ae0(Object* apArg1)
 
 // @f4 0x141eb1b50
 namespace f4m_141eb1b50 {
-class hclMoveParticlesOperator;
+class hclMoveParticlesOperator
+{
+public:
+    virtual ~hclMoveParticlesOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141eb1b50(const hclMoveParticlesOperator*)
+// src: PC_PDB_2019 0x141eb1b50
+unsigned int hclMoveParticlesOperator::spuElfsSupported() const
 {
     return 1u;
 }
@@ -178,26 +184,56 @@ void hclMoveParticlesOperator::FUN_141eb1b90(ClothBufferUsage_141eb1b90* usage)
 
 // @f4 0x141eb1c00
 namespace f4m_141eb1c00 {
-class hclMoveParticlesOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclMoveParticlesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141eb1c00(hclMoveParticlesOperator* object)
+class hclMoveParticlesOperator
+{
+public:
+    virtual ~hclMoveParticlesOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141eb1c00
+void hclMoveParticlesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141eb1c00
 
 // @f4 0x141eb1c10
 namespace f4m_141eb1c10 {
-void FUN_141eb1c30(void* first, void* second, const char* record);
-void FUN_141eb1e10(void* first, void* second, const char* record);
+class hclSimClothInstance;
 
-// Dispatches on bit 0 of the record's flags (+0x20): FUN_141eb1c30 when it is set, FUN_141eb1e10 otherwise.
-void FUN_141eb1c10(void* first, void* second, const char* record)
+struct hclVectorBuffer
 {
-    if (record[0x20] & 1) {
-        FUN_141eb1c30(first, second, record);
+    char pad00[0x10];
+    unsigned int m_flags;   // 0x10
+};
+
+class hclBuffer
+{
+public:
+    virtual ~hclBuffer();
+
+    char pad08[0x8];
+    hclVectorBuffer m_positions;   // 0x10
+};
+
+class hclMoveParticlesOperator
+{
+public:
+    void executeCpu(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const;
+protected:
+    void _execute_simd(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const;
+    void _execute_float(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const;
+};
+
+// src: PC_PDB_2019 0x141eb1c10
+void hclMoveParticlesOperator::executeCpu(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const
+{
+    if (referenceMesh.m_positions.m_flags & 1) {
+        _execute_simd(simClothInstance, referenceMesh);
     } else {
-        FUN_141eb1e10(first, second, record);
+        _execute_float(simClothInstance, referenceMesh);
     }
 }
 }   // namespace f4m_141eb1c10

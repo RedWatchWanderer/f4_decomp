@@ -21,9 +21,23 @@ const char* FUN_1420a4120()
 
 // @f4 0x1420a4130
 namespace f4m_1420a4130 {
-const char* FUN_1420a4130()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmDisplayObj
+{
+public:
+    virtual ~AvmDisplayObj();
+    virtual const char* GetDefaultASClassName() const;   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1420a4130
+const char* AvmDisplayObj::GetDefaultASClassName() const
 {
     return "flash.display.DisplayObject";
+}
+}
+}
 }
 }   // namespace f4m_1420a4130
 
@@ -77,9 +91,23 @@ const char* FUN_1420a4190()
 
 // @f4 0x1420a41a0
 namespace f4m_1420a41a0 {
-const char* FUN_1420a41a0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmStaticText
+{
+public:
+    virtual ~AvmStaticText();
+    virtual const char* GetDefaultASClassName() const;   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1420a41a0
+const char* AvmStaticText::GetDefaultASClassName() const
 {
     return "flash.text.StaticText";
+}
+}
+}
 }
 }   // namespace f4m_1420a41a0
 

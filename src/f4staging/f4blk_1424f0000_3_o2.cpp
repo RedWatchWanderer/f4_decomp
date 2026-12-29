@@ -233,17 +233,24 @@ extern "C" void FUN_1424f32a0(uint32_t* out, Object_1424f32a0* obj)
 
 // @f4 0x1424f32f0
 namespace f4m_1424f32f0 {
-// Not a PairOfUInt32: the PDB (PC_PDB_2019) shows MovementLargeDelta::DesiredState here. A plain pair until the real type is written.
-struct PairOfUInt32 {
-    uint32_t first;
-    uint32_t second;
+namespace MovementLargeDelta {
+enum SPEED { STANDING, WALKING, RUNNING, SPEED_COUNT };
+enum TO_DIRECTION { TO_FACING_FORWARD, TO_STRAFING_RIGHT, TO_STRAFING_BACKWARD, TO_STRAFING_LEFT, TO_FACING_RIGHT, TO_FACING_BACKWARD, TO_FACING_LEFT, TO_DIRECTION_COUNT };
+
+struct DesiredState
+{
+    void Clear();
+
+    SPEED eToSpeed;   // 0x0
+    TO_DIRECTION eToDirection;   // 0x4
 };
 
-// Clears a spin lock, releasing its owning thread and lock count.
-void FUN_1424f32f0(PairOfUInt32* lock)
+// src: PC_PDB_2019 0x1424f32f0
+void DesiredState::Clear()
 {
-    lock->first = 0;
-    lock->second = 0;
+    eToSpeed = STANDING;
+    eToDirection = TO_FACING_FORWARD;
+}
 }
 }   // namespace f4m_1424f32f0
 
@@ -696,9 +703,16 @@ void StubOwner::FUN_1424f3b60(void* entry, int index)
 
 // @f4 0x1424f3b70
 namespace f4m_1424f3b70 {
-class IMovementPlayIdleResult;
+class IMovementPlayIdleResult
+{
+public:
+    virtual ~IMovementPlayIdleResult();
+private:
+    virtual unsigned int SelectIdleResultDecRef();   // slot 3 in the game
+};
 
-unsigned int FUN_1424f3b70(const IMovementPlayIdleResult*)
+// src: PC_PDB_2019 0x1424f3b70
+unsigned int IMovementPlayIdleResult::SelectIdleResultDecRef()
 {
     return 1u;
 }

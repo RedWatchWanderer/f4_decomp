@@ -882,9 +882,17 @@ void FUN_141d15b70(Renderer* pRenderer, unsigned int auiTarget, unsigned int aui
 
 // @f4 0x141d15bf0
 namespace f4m_141d15bf0 {
-// Does nothing (an empty override or callback).
-void FUN_141d15bf0()
+namespace BSGraphics {
+class Renderer
 {
+protected:
+    void AliasRenderTarget(unsigned int auiTargetSrc, unsigned int auiTargetAlias);
+};
+
+// src: PC_PDB_2019 0x141d15bf0
+void Renderer::AliasRenderTarget(unsigned int auiTargetSrc, unsigned int auiTargetAlias)
+{
+}
 }
 }   // namespace f4m_141d15bf0
 

@@ -295,12 +295,21 @@ unsigned int FUN_141bb9890(const char* text)
 
 // @f4 0x141bb9910
 namespace f4m_141bb9910 {
-struct Obj {
-    char m_pad[0x4e8];
-    int m_value;
+class NiStream
+{
+public:
+    virtual ~NiStream();
+    void SetLastError(unsigned int error);
+
+    char pad08[0x4e0];
+    unsigned int m_uiLastError;   // 0x4E8
 };
 
-void FUN_141bb9910(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141bb9910
+void NiStream::SetLastError(unsigned int error)
+{
+    m_uiLastError = error;
+}
 }   // namespace f4m_141bb9910
 
 // @f4 0x141bb9920

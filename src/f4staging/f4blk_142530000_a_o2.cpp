@@ -243,91 +243,166 @@ void FUN_14253a2f0(void* self)
 
 // @f4 0x14253a310
 namespace f4m_14253a310 {
-class MovementArbiter;
+class IMovementControllerRegisterInterface;
 
-void FUN_14253a310(MovementArbiter*)
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void RegisterWithController(IMovementControllerRegisterInterface&);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14253a310
+void MovementArbiter::RegisterWithController(IMovementControllerRegisterInterface&)
 {
 }
 }   // namespace f4m_14253a310
 
 // @f4 0x14253a320
 namespace f4m_14253a320 {
-class MovementHandlerArbiter;
+class IMovementDebugRenderingInterface;
 
-int FUN_14253a320(const MovementHandlerArbiter*)
+class MovementArbiter
 {
-    return 0;
+public:
+    virtual ~MovementArbiter();
+    virtual IMovementDebugRenderingInterface* GetDebugRenderingInterface();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14253a320
+IMovementDebugRenderingInterface* MovementArbiter::GetDebugRenderingInterface()
+{
+    return NULL;
 }
 }   // namespace f4m_14253a320
 
 // @f4 0x14253a330
 namespace f4m_14253a330 {
-class MovementPostUpdateArbiter;
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void Activate();   // slot 6 in the game
+};
 
-void FUN_14253a330(MovementPostUpdateArbiter*)
+// src: PC_PDB_2019 0x14253a330
+void MovementArbiter::Activate()
 {
 }
 }   // namespace f4m_14253a330
 
 // @f4 0x14253a340
 namespace f4m_14253a340 {
-class MovementPathManagerArbiter;
+class BSPathingStreamRead;
 
-void FUN_14253a340(MovementPathManagerArbiter*)
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void Init(BSPathingStreamRead&);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x14253a340
+void MovementArbiter::Init(BSPathingStreamRead&)
 {
 }
 }   // namespace f4m_14253a340
 
 // @f4 0x14253a350
 namespace f4m_14253a350 {
-class MovementHandlerArbiter;
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void Kill();   // slot 10 in the game
+};
 
-void FUN_14253a350(MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x14253a350
+void MovementArbiter::Kill()
 {
 }
 }   // namespace f4m_14253a350
 
 // @f4 0x14253a360
 namespace f4m_14253a360 {
-class MovementHandlerArbiter;
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void Deactivate();   // slot 11 in the game
+};
 
-void FUN_14253a360(MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x14253a360
+void MovementArbiter::Deactivate()
 {
 }
 }   // namespace f4m_14253a360
 
 // @f4 0x14253a370
 namespace f4m_14253a370 {
-class MovementArbiter;
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void UnregisterWithController();   // slot 12 in the game
+};
 
-void FUN_14253a370(MovementArbiter*)
+// src: PC_PDB_2019 0x14253a370
+void MovementArbiter::UnregisterWithController()
 {
 }
 }   // namespace f4m_14253a370
 
 // @f4 0x14253a380
 namespace f4m_14253a380 {
-class MovementArbiter;
+class BSPathingStreamWrite;
 
-void FUN_14253a380(MovementArbiter*)
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void SaveGame(BSPathingStreamWrite&) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x14253a380
+void MovementArbiter::SaveGame(BSPathingStreamWrite&) const
 {
 }
 }   // namespace f4m_14253a380
 
 // @f4 0x14253a390
 namespace f4m_14253a390 {
-class MovementArbiter;
+class BSPathingStreamRead;
 
-void FUN_14253a390(MovementArbiter*)
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void LoadGame(BSPathingStreamRead&);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x14253a390
+void MovementArbiter::LoadGame(BSPathingStreamRead&)
 {
 }
 }   // namespace f4m_14253a390
 
 // @f4 0x14253a3a0
 namespace f4m_14253a3a0 {
-class MovementPostUpdateArbiter;
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+class MovementAgent;
 
-bool FUN_14253a3a0(const MovementPostUpdateArbiter*)
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual bool AddAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x14253a3a0
+bool MovementArbiter::AddAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return false;
 }
@@ -335,9 +410,20 @@ bool FUN_14253a3a0(const MovementPostUpdateArbiter*)
 
 // @f4 0x14253a3b0
 namespace f4m_14253a3b0 {
-class MovementPostUpdateArbiter;
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+class MovementAgent;
 
-bool FUN_14253a3b0(const MovementPostUpdateArbiter*)
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual bool RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&);   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x14253a3b0
+bool MovementArbiter::RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return false;
 }
@@ -345,9 +431,15 @@ bool FUN_14253a3b0(const MovementPostUpdateArbiter*)
 
 // @f4 0x14253a3c0
 namespace f4m_14253a3c0 {
-class MovementPostUpdateArbiter;
+class MovementArbiter
+{
+public:
+    virtual ~MovementArbiter();
+    virtual void RemoveAllAgents();   // slot 17 in the game
+};
 
-void FUN_14253a3c0(MovementPostUpdateArbiter*)
+// src: PC_PDB_2019 0x14253a3c0
+void MovementArbiter::RemoveAllAgents()
 {
 }
 }   // namespace f4m_14253a3c0

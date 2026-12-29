@@ -250,10 +250,14 @@ int FUN_1402a4560(int x)
 
 // @f4 0x1402a4580
 namespace f4m_1402a4580 {
-// Compares two 32-bit keys for equality.
-bool FUN_1402a4580(unsigned int left, unsigned int right)
+namespace BGSCharacterTint {
+enum EntryType : int;
+
+// src: PC_PDB_2019 0x1402a4580
+bool CheckTypes(EntryType aeType1, EntryType aeType2)
 {
-    return left == right;
+    return aeType1 == aeType2;
+}
 }
 }   // namespace f4m_1402a4580
 

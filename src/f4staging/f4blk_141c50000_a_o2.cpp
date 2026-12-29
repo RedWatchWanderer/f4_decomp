@@ -42,13 +42,20 @@ int FUN_141c5ab70(float* values, int count)
 
 // @f4 0x141c5aeb0
 namespace f4m_141c5aeb0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c58de0();
+class NiObject;
 
-void FUN_141c5aeb0(void)
+class NiPSysMeshEmitter
 {
-    FUN_141c58de0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysMeshEmitter {
+// src: PC_PDB_2019 0x141c5aeb0
+NiObject* Create()
+{
+    return NiPSysMeshEmitter::CreateObject();
+}
 }
 }   // namespace f4m_141c5aeb0
 

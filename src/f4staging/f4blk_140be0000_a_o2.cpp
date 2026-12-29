@@ -409,9 +409,17 @@ void FUN_140bea9b0(void* object)
 
 // @f4 0x140beaa10
 namespace f4m_140beaa10 {
-extern uint32_t DAT_146541f9c;
+extern unsigned int DAT_146541f9c;   // BSGraphics::gState.TaaDisableCounter
 
-void FUN_140beaa10()
+class WorkbenchMenuBase
+{
+public:
+    virtual ~WorkbenchMenuBase();
+    virtual void OnHideMenu();   // slot 20 in the game
+};
+
+// src: PC_PDB_2019 0x140beaa10
+void WorkbenchMenuBase::OnHideMenu()
 {
     DAT_146541f9c--;
 }
@@ -437,19 +445,29 @@ void FUN_140beaa20(void* apArg1)
 
 // @f4 0x140beaaf0
 namespace f4m_140beaaf0 {
-struct Object;
-
-struct Object
+class Inventory3DManager
 {
-    uint8_t pad0[0x110];
-    unsigned char m110; // +0x110
+public:
+    virtual ~Inventory3DManager();
+    void Display();
+
+    char pad08[0x138];
 };
 
-void FUN_14128a520(void*);
-
-void FUN_140beaaf0(Object* apArg1)
+class WorkbenchMenuBase
 {
-    FUN_14128a520(&apArg1->m110);
+public:
+    virtual ~WorkbenchMenuBase();
+    virtual void PreDisplay();   // slot 5 in the game
+
+    char pad08[0x108];
+    Inventory3DManager _3DModelManager;   // 0x110
+};
+
+// src: PC_PDB_2019 0x140beaaf0
+void WorkbenchMenuBase::PreDisplay()
+{
+    _3DModelManager.Display();
 }
 }   // namespace f4m_140beaaf0
 

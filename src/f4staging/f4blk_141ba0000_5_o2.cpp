@@ -222,31 +222,57 @@ Texture_141ba5220* FUN_141ba5220(void* source, uint8_t flag)
 
 // @f4 0x141ba5300
 namespace f4m_141ba5300 {
-class NiTexture;
+namespace BSTextureArray {
+class Texture;
+}
 
-int FUN_141ba5300(const NiTexture*)
+class NiTexture
 {
-    return 0;
+public:
+    virtual ~NiTexture();
+    virtual BSTextureArray::Texture* IsBSTextureArray();   // slot 40 in the game
+};
+
+// src: PC_PDB_2019 0x141ba5300
+BSTextureArray::Texture* NiTexture::IsBSTextureArray()
+{
+    return NULL;
 }
 }   // namespace f4m_141ba5300
 
 // @f4 0x141ba5310
 namespace f4m_141ba5310 {
-extern char DAT_1461e0900;
+namespace BSGraphics {
+class Renderer;
+class Texture;
+}
 
-void* FUN_141d0f680(void* table, void* key);
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
 
-struct Object_141ba5310 {
-    char unk00[0x38];
-    void* key;  // 38
+class NiTexture
+{
+public:
+    virtual ~NiTexture();
+    unsigned int GetMemorySize() const;
+
+    char pad08[0x30];
+    BSGraphics::Texture* pRendererTexture;   // 0x38
 };
 
-// src: reasoned; FUN_141d0f680 in the global table for the object key, or null without a key. Name unknown.
-void* FUN_141ba5310(const Object_141ba5310* object)
+namespace BSGraphics {
+class Renderer
 {
-    void* key = object->key;
+public:
+    unsigned int GetTextureDataSize(const Texture* apTexture);
+};
+}
+
+// src: PC_PDB_2019 0x141ba5310
+unsigned int NiTexture::GetMemorySize() const
+{
+    BSGraphics::Texture* key = pRendererTexture;
     if (key) {
-        return FUN_141d0f680(&DAT_1461e0900, key);
+        return DAT_1461e0900.GetTextureDataSize(key);
     }
     return 0;
 }
@@ -254,21 +280,37 @@ void* FUN_141ba5310(const Object_141ba5310* object)
 
 // @f4 0x141ba5330
 namespace f4m_141ba5330 {
-extern char DAT_1461e0900;
+namespace BSGraphics {
+class Renderer;
+class Texture;
+}
 
-void* FUN_141d0f7e0(void* table, void* key);
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
 
-struct Object_141ba5330 {
-    char unk00[0x38];
-    void* key;  // 38
+class NiTexture
+{
+public:
+    virtual ~NiTexture();
+    unsigned int GetTotalSize() const;
+
+    char pad08[0x30];
+    BSGraphics::Texture* pRendererTexture;   // 0x38
 };
 
-// src: reasoned; FUN_141d0f7e0 in the global table for the object key, or null without a key. Name unknown.
-void* FUN_141ba5330(const Object_141ba5330* object)
+namespace BSGraphics {
+class Renderer
 {
-    void* key = object->key;
+public:
+    unsigned int GetTextureTotalSize(const Texture* apTexture);
+};
+}
+
+// src: PC_PDB_2019 0x141ba5330
+unsigned int NiTexture::GetTotalSize() const
+{
+    BSGraphics::Texture* key = pRendererTexture;
     if (key) {
-        return FUN_141d0f7e0(&DAT_1461e0900, key);
+        return DAT_1461e0900.GetTextureTotalSize(key);
     }
     return 0;
 }

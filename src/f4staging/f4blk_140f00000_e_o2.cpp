@@ -266,8 +266,14 @@ void FUN_140f0e5d0(void* arg) {
 
 // @f4 0x140f0e650
 namespace f4m_140f0e650 {
-// Does nothing (an empty override or callback).
-void FUN_140f0e650()
+class ProcessLists
+{
+public:
+    void PrintActorsInDialog();
+};
+
+// src: PC_PDB_2019 0x140f0e650
+void ProcessLists::PrintActorsInDialog()
 {
 }
 }   // namespace f4m_140f0e650

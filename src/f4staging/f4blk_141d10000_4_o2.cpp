@@ -1116,20 +1116,27 @@ void fn_141d14d00(FormatDesc_141d14d00* desc, bool srgb) {
 
 // @f4 0x141d14e40
 namespace f4m_141d14e40 {
-// An object with a pointer at +0x20.
-struct Holder_141d14e40
+struct ID3D11Query;
+
+namespace BSGraphics {
+class StructuredBuffer
 {
-	void* unk00;      // 00
-	void* unk08;      // 08
-	void* unk10;      // 10
-	void* unk18;      // 18
-	void* m_pointer;  // 20
+public:
+    char pad00[0x20];
+    ID3D11Query* pQuery;   // 0x20
 };
 
-// True when the object holds a pointer at +0x20. The first argument is not read.
-bool FUN_141d14e40(void* a_unused, const Holder_141d14e40* a_holder)
+class Renderer
 {
-	return a_holder->m_pointer != 0;
+public:
+    bool IsBufferWritePending(StructuredBuffer& arStructuredBuffer);
+};
+
+// src: PC_PDB_2019 0x141d14e40
+bool Renderer::IsBufferWritePending(StructuredBuffer& arStructuredBuffer)
+{
+    return arStructuredBuffer.pQuery != NULL;
+}
 }
 }   // namespace f4m_141d14e40
 

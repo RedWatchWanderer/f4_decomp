@@ -631,9 +631,18 @@ int FUN_1419bec90::get() const
 
 // @f4 0x1419beca0
 namespace f4m_1419beca0 {
-extern unsigned char DAT_145b098f0[];
+class hkClass;
 
-void* FUN_1419beca0()
+extern const hkClass DAT_145b098f0;   // hkLocalFrameClass
+
+class hkLocalFrame
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419beca0
+const hkClass& hkLocalFrame::staticClass()
 {
     return DAT_145b098f0;
 }
@@ -641,9 +650,18 @@ void* FUN_1419beca0()
 
 // @f4 0x1419becb0
 namespace f4m_1419becb0 {
-extern unsigned char DAT_145b09940[];
+class hkClass;
 
-void* FUN_1419becb0()
+extern const hkClass DAT_145b09940;   // hkLocalFrameGroupClass
+
+class hkLocalFrameGroup
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419becb0
+const hkClass& hkLocalFrameGroup::staticClass()
 {
     return DAT_145b09940;
 }
@@ -651,9 +669,18 @@ void* FUN_1419becb0()
 
 // @f4 0x1419becc0
 namespace f4m_1419becc0 {
-extern unsigned char DAT_145b099c0[];
+class hkClass;
 
-void* FUN_1419becc0()
+extern const hkClass DAT_145b099c0;   // hkSimpleLocalFrameClass
+
+class hkSimpleLocalFrame
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1419becc0
+const hkClass& hkSimpleLocalFrame::staticClass()
 {
     return DAT_145b099c0;
 }

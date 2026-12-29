@@ -8,9 +8,18 @@
 
 // @f4 0x1403bc430
 namespace f4m_1403bc430 {
-extern uint32_t DAT_1436e9b40;
+class TESObjectCELL;
 
-uint32_t FUN_1403bc430()
+extern int DAT_1436e9b40;   // the value of the setting TESObjectCELL::iHoursToClearCorpses
+
+class TESObjectCELL
+{
+public:
+    static unsigned int GetHoursToClearCorpses();
+};
+
+// src: PC_PDB_2019 0x1403bc430
+unsigned int TESObjectCELL::GetHoursToClearCorpses()
 {
     return DAT_1436e9b40;
 }
@@ -511,8 +520,15 @@ bool CellCoordinateVolume::ContainsPosition(const float* position)
 
 // @f4 0x1403bced0
 namespace f4m_1403bced0 {
-// Always true (a trivial override).
-bool FUN_1403bced0()
+class TESObjectCELL
+{
+public:
+    virtual ~TESObjectCELL();
+    virtual bool IsParentForm();   // slot 60 in the game
+};
+
+// src: PC_PDB_2019 0x1403bced0
+bool TESObjectCELL::IsParentForm()
 {
     return true;
 }

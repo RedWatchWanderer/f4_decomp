@@ -796,10 +796,21 @@ void* FUN_14230a740(void* apArg1, void* apArg2)
 
 // @f4 0x14230a760
 namespace f4m_14230a760 {
-// Always returns -1.
-int32_t FUN_14230a760()
+namespace Scaleform {
+namespace Render {
+class Font
+{
+public:
+    virtual ~Font();
+    virtual int GetCharValue(unsigned int glyphIndex) const;   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x14230a760
+int Font::GetCharValue(unsigned int glyphIndex) const
 {
     return -1;
+}
+}
 }
 }   // namespace f4m_14230a760
 

@@ -63,18 +63,27 @@ bool FUN_140a21210(void* context, ManagedObject* const& object)
 
 // @f4 0x140a21450
 namespace f4m_140a21450 {
-// src: reasoned name. An object with a byte at +0xb0.
-struct ByteAtb0 {
-    char unk00[0xb0];
-    uint8_t value;  // b0
+class BSGFxShaderFXTarget
+{
+public:
+    virtual ~BSGFxShaderFXTarget();
+    void SetToHUDColor(bool aUseWarningColor);
+
+    char pad08[0xa8];
 };
 
-void FUN_1420f1d40(ByteAtb0* object, uint8_t value);  // takes the object and the byte
-
-// src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
-void FUN_140a21450(ByteAtb0* object)
+class HUDCompassMarkerBase : public BSGFxShaderFXTarget
 {
-    FUN_1420f1d40(object, object->value);
+public:
+    void SetCompassMarkerColor();
+
+    bool bShowHUDWarningColor;   // 0xB0
+};
+
+// src: PC_PDB_2019 0x140a21450
+void HUDCompassMarkerBase::SetCompassMarkerColor()
+{
+    SetToHUDColor(bShowHUDWarningColor);
 }
 }   // namespace f4m_140a21450
 

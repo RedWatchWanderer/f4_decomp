@@ -5,14 +5,18 @@
 
 // @f4 0x1406f1e50
 namespace f4m_1406f1e50 {
-struct Point2
+class NiPoint3
 {
-    float x;
-    float y;
+public:
+    bool CloseEnoughXY(const NiPoint3& aptOther, float afDelta) const;
+
+    float x;   // 0x0
+    float y;   // 0x4
 };
 
-bool FUN_1406f1e50(const Point2* first, const Point2* second, float tolerance)
+// src: PC_PDB_2019 0x1406f1e50
+bool NiPoint3::CloseEnoughXY(const NiPoint3& aptOther, float afDelta) const
 {
-    return fabsf(first->x - second->x) < tolerance && fabsf(first->y - second->y) < tolerance;
+    return fabsf(x - aptOther.x) < afDelta && fabsf(y - aptOther.y) < afDelta;
 }
 }   // namespace f4m_1406f1e50

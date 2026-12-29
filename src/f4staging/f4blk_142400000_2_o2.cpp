@@ -5,19 +5,63 @@
 
 // @f4 0x142402000
 namespace f4m_142402000 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_142402000()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_external {
+class ExtensionContext
 {
+public:
+    void dispose(const Scaleform::GFx::AS3::Value& result);
+};
+
+// src: PC_PDB_2019 0x142402000
+void ExtensionContext::dispose(const Scaleform::GFx::AS3::Value& result)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142402000
 
 // @f4 0x142402010
 namespace f4m_142402010 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+namespace Scaleform {
+namespace GFx {
+class ASString;
+}
+}
 
-void FUN_142402010()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_external {
+class ExtensionContext
 {
+public:
+    void getExtensionDirectory(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& extensionID);
+};
+
+// src: PC_PDB_2019 0x142402010
+void ExtensionContext::getExtensionDirectory(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& extensionID)
+{
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142402010
 

@@ -418,8 +418,18 @@ void FUN_142971710(uint64_t* items, uint32_t index, uint32_t last)
 
 // @f4 0x142971780
 namespace f4m_142971780 {
-// Reference: saved FNV message-box helper; actual IAT, argument order and MB_TOPMOST value verified against target.
-int FUN_142971780(const char* text,const char* title){MessageBoxA(0,text,title,MB_TOPMOST);return 0;}
+class NiMessageBox
+{
+public:
+    static unsigned int DefaultMessageBox(const char* pcText, const char* pcCaption, void*);
+};
+
+// src: PC_PDB_2019 0x142971780
+unsigned int NiMessageBox::DefaultMessageBox(const char* pcText, const char* pcCaption, void*)
+{
+    MessageBoxA(0,pcText,pcCaption,MB_TOPMOST);
+    return 0;
+}
 }   // namespace f4m_142971780
 
 // @f4 0x1429717a0
@@ -739,24 +749,55 @@ void FUN_142971bc0(void* object)
 
 // @f4 0x142971c20
 namespace f4m_142971c20 {
-void FUN_141b949a0();
+class NiCloningProcess;
 
-void FUN_142971c20(void)
+class NiObject
 {
-    FUN_141b949a0();
-    return;
+public:
+    void CopyMembers(NiObject* pDest, NiCloningProcess& kCloning);
+};
+
+class NiCollisionObject : public NiObject
+{
+public:
+    void CopyMembers(NiCollisionObject* pDest, NiCloningProcess& kCloning);
+};
+
+// src: PC_PDB_2019 0x142971c20
+void NiCollisionObject::CopyMembers(NiCollisionObject* pDest, NiCloningProcess& kCloning)
+{
+    NiObject::CopyMembers(pDest, kCloning);
 }
 }   // namespace f4m_142971c20
 
 // @f4 0x142971c30
 namespace f4m_142971c30 {
-void FUN_141b94a40(void*, void*);
-void FUN_141bb9fe0(void*);
+class NiStream;
 
-void FUN_142971c30(void* apArg1, void* apArg2)
+class NiObject
 {
-    FUN_141b94a40(apArg1, apArg2);
-    FUN_141bb9fe0(apArg2);
+public:
+    virtual ~NiObject();
+    virtual void LoadBinary(NiStream&);   // slot 27 in the game
+};
+
+class NiCollisionObject : public NiObject
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiStream
+{
+public:
+    void ReadLinkID();
+};
+
+// src: PC_PDB_2019 0x142971c30
+void NiCollisionObject::LoadBinary(NiStream& kStream)
+{
+    NiObject::LoadBinary(kStream);
+    kStream.ReadLinkID();
 }
 }   // namespace f4m_142971c30
 

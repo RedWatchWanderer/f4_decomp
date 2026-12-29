@@ -31,9 +31,16 @@ void FUN_141c51200(void)
 
 // @f4 0x141c51210
 namespace f4m_141c51210 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c51210()
+class NiStepFloatKey
+{
+protected:
+    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141c51210
+void NiStepFloatKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 }   // namespace f4m_141c51210
@@ -234,8 +241,16 @@ void FUN_141c51670(void* apArg1)
 
 // @f4 0x141c518a0
 namespace f4m_141c518a0 {
-// Same code as 0x14104dbb0 (matched). Original name unknown.
-float FUN_141c518a0()
+class NiAnimationKey;
+
+class NiStepPosKey
+{
+protected:
+    static float ComputeMaxCurvature(NiAnimationKey*, unsigned int);
+};
+
+// src: PC_PDB_2019 0x141c518a0
+float NiStepPosKey::ComputeMaxCurvature(NiAnimationKey*, unsigned int)
 {
     return 0.0f;
 }
@@ -300,9 +315,16 @@ void FUN_141c51a30(void)
 
 // @f4 0x141c51a40
 namespace f4m_141c51a40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c51a40()
+class NiStepPosKey
+{
+protected:
+    static void FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
+};
+
+// src: PC_PDB_2019 0x141c51a40
+void NiStepPosKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
 }   // namespace f4m_141c51a40

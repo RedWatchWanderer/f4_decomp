@@ -191,21 +191,20 @@ void FUN_142484260(BinkMovieOwner* self)
 
 // @f4 0x142484530
 namespace f4m_142484530 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk41;
+class MoviePlayer
+{
+public:
+    virtual ~MoviePlayer();
+    void StopSequence();
+
+    char pad08[0x39];
+    bool bStopSequence;   // 0x41
 };
 
-void FUN_142484530(UnkObject* self) {
-    self->unk41 = 1;
+// src: PC_PDB_2019 0x142484530
+void MoviePlayer::StopSequence()
+{
+    bStopSequence = true;
 }
 }   // namespace f4m_142484530
 

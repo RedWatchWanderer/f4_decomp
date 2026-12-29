@@ -13,8 +13,17 @@
 
 // @f4 0x140018010
 namespace f4m_140018010 {
-// Does nothing (an empty override or callback).
-void FUN_140018010()
+class BGSProcedureCleanUpContext;
+
+class BGSProcedureRangeExecState
+{
+public:
+    virtual ~BGSProcedureRangeExecState();
+    virtual void CleanUp(BGSProcedureCleanUpContext& arContext);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140018010
+void BGSProcedureRangeExecState::CleanUp(BGSProcedureCleanUpContext& arContext)
 {
 }
 }   // namespace f4m_140018010

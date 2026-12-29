@@ -40,12 +40,23 @@ void Object_140702020::FUN_140702020(const uint32_t& value)
 
 // @f4 0x140702030
 namespace f4m_140702030 {
-struct Obj {
-    char m_pad[0x170];
-    int m_value;
+enum LANDING_TYPE : int;
+
+class PathingRequestFlyLand
+{
+public:
+    virtual ~PathingRequestFlyLand();
+    void SetLandingType(LANDING_TYPE aeLandingType);
+
+    char pad08[0x168];
+    LANDING_TYPE eLandingType;   // 0x170
 };
 
-void FUN_140702030(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140702030
+void PathingRequestFlyLand::SetLandingType(LANDING_TYPE aeLandingType)
+{
+    eLandingType = aeLandingType;
+}
 }   // namespace f4m_140702030
 
 // @f4 0x140702040
@@ -625,9 +636,15 @@ void BGSProcedureTravel::FUN_140702470(Context_140702470* context)
 
 // @f4 0x140702500
 namespace f4m_140702500 {
-class BGSProcedureTravel;
+class BGSProcedureTravel
+{
+public:
+    virtual ~BGSProcedureTravel();
+    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
+};
 
-bool FUN_140702500(const BGSProcedureTravel*)
+// src: PC_PDB_2019 0x140702500
+bool BGSProcedureTravel::GetContinueWhenDone() const
 {
     return true;
 }

@@ -320,11 +320,20 @@ int FUN_1427bb710() { return 0; }
 
 // @f4 0x1427bb720
 namespace f4m_1427bb720 {
-class BSShaderProperty;
+class NiCloningProcess;
+class NiObject;
 
-int FUN_1427bb720(const BSShaderProperty*)
+class BSShaderProperty
 {
-    return 0;
+public:
+    virtual ~BSShaderProperty();
+    virtual NiObject* CreateClone(NiCloningProcess& arCloneData);   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x1427bb720
+NiObject* BSShaderProperty::CreateClone(NiCloningProcess& arCloneData)
+{
+    return NULL;
 }
 }   // namespace f4m_1427bb720
 
@@ -396,23 +405,49 @@ void Object_1427bb7b0::FUN_1427bb7b0(void* argument)
 
 // @f4 0x1427bb7c0
 namespace f4m_1427bb7c0 {
-void FUN_141bcf430();
+class NiStream;
 
-void FUN_1427bb7c0(void)
+class NiShadeProperty
 {
-    FUN_141bcf430();
-    return;
+public:
+    virtual ~NiShadeProperty();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSShaderProperty : public NiShadeProperty
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x1427bb7c0
+void BSShaderProperty::LinkObject(NiStream& kStream)
+{
+    NiShadeProperty::LinkObject(kStream);
 }
 }   // namespace f4m_1427bb7c0
 
 // @f4 0x1427bb7d0
 namespace f4m_1427bb7d0 {
-void FUN_141bcf440();
+class NiStream;
 
-void FUN_1427bb7d0(void)
+class NiShadeProperty
 {
-    FUN_141bcf440();
-    return;
+public:
+    virtual ~NiShadeProperty();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSShaderProperty : public NiShadeProperty
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x1427bb7d0
+bool BSShaderProperty::RegisterStreamables(NiStream& kStream)
+{
+    return NiShadeProperty::RegisterStreamables(kStream);
 }
 }   // namespace f4m_1427bb7d0
 
@@ -525,9 +560,17 @@ void BSShaderProperty::FUN_1427bb7e0(NiStream& stream)
 
 // @f4 0x1427bb850
 namespace f4m_1427bb850 {
-class BSShaderProperty;
+class NiObject;
 
-bool FUN_1427bb850(const BSShaderProperty*)
+class BSShaderProperty
+{
+public:
+    virtual ~BSShaderProperty();
+    virtual bool IsEqual(NiObject*);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x1427bb850
+bool BSShaderProperty::IsEqual(NiObject*)
 {
     return false;
 }
@@ -614,12 +657,33 @@ void ShaderProperty::FUN_1427bb860(NiStream& stream, ShaderTextureData* data) {
 
 // @f4 0x1427bb940
 namespace f4m_1427bb940 {
-void FUN_141b97e60();
+class NiStream;
 
-void FUN_1427bb940(void)
+class NiObjectNET
 {
-    FUN_141b97e60();
-    return;
+public:
+    virtual ~NiObjectNET();
+    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
+};
+
+class NiProperty : public NiObjectNET
+{
+};
+
+class NiShadeProperty : public NiProperty
+{
+};
+
+class BSShaderProperty : public NiShadeProperty
+{
+public:
+    virtual void PostLinkObject(NiStream& kStream);   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x1427bb940
+void BSShaderProperty::PostLinkObject(NiStream& kStream)
+{
+    NiObjectNET::PostLinkObject(kStream);
 }
 }   // namespace f4m_1427bb940
 
@@ -672,9 +736,17 @@ extern "C" void FUN_1427bb9d0(Cls_1427bb9d0* self)
 
 // @f4 0x1427bba50
 namespace f4m_1427bba50 {
-class BSShaderProperty;
+class BSGeometry;
 
-bool FUN_1427bba50(const BSShaderProperty*)
+class BSShaderProperty
+{
+public:
+    virtual ~BSShaderProperty();
+    virtual bool SetupGeometry(BSGeometry*);   // slot 42 in the game
+};
+
+// src: PC_PDB_2019 0x1427bba50
+bool BSShaderProperty::SetupGeometry(BSGeometry*)
 {
     return true;
 }
@@ -755,16 +827,32 @@ void FUN_1427bbad0(void* owner, BSRenderPass* pass)
 
 // @f4 0x1427bbb40
 namespace f4m_1427bbb40 {
-struct List_1427bbb40 {
-    void* head;
-};
-void FUN_14287d590(void* node, void* head);
+class BSRenderPass;
 
-// Links the node in front of the head and makes it the head.
-void FUN_1427bbb40(List_1427bbb40* list, void* node)
+class BSShaderProperty
 {
-    FUN_14287d590(node, list->head);
-    list->head = node;
+public:
+    class RenderPassArray
+    {
+    public:
+        void AddHead(BSRenderPass* apPass);
+
+        BSRenderPass* pPassList;   // 0x0
+    };
+
+};
+
+class BSRenderPass
+{
+public:
+    void SetNext(BSRenderPass* apPass);
+};
+
+// src: PC_PDB_2019 0x1427bbb40
+void BSShaderProperty::RenderPassArray::AddHead(BSRenderPass* apPass)
+{
+    apPass->SetNext(pPassList);
+    pPassList = apPass;
 }
 }   // namespace f4m_1427bbb40
 
@@ -838,20 +926,42 @@ Node_1427bbd00* FUN_1427bbd00(Node_1427bbd00** head, void** slot)
 
 // @f4 0x1427bbd70
 namespace f4m_1427bbd70 {
-class BSShaderProperty;
+class BSGeometry;
+class BSShaderAccumulator;
 
-int FUN_1427bbd70(const BSShaderProperty*)
+class BSShaderProperty
 {
-    return 0;
+public:
+    class RenderPassArray;
+
+    virtual ~BSShaderProperty();
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*);   // slot 44 in the game
+};
+
+// src: PC_PDB_2019 0x1427bbd70
+BSShaderProperty::RenderPassArray* BSShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*)
+{
+    return NULL;
 }
 }   // namespace f4m_1427bbd70
 
 // @f4 0x1427bbd80
 namespace f4m_1427bbd80 {
-class BSShaderProperty;
+class BSGeometry;
+class BSShaderAccumulator;
 
-int FUN_1427bbd80(const BSShaderProperty*)
+class BSShaderProperty
 {
-    return 0;
+public:
+    class RenderPassArray;
+
+    virtual ~BSShaderProperty();
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*);   // slot 45 in the game
+};
+
+// src: PC_PDB_2019 0x1427bbd80
+BSShaderProperty::RenderPassArray* BSShaderProperty::GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*)
+{
+    return NULL;
 }
 }   // namespace f4m_1427bbd80

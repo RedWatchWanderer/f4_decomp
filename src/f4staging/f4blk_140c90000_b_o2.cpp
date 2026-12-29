@@ -1241,52 +1241,43 @@ Entry_140c9be70* FUN_140c9be70(Entry_140c9be70* a_begin, Entry_140c9be70* a_end)
 
 // @f4 0x140c9be90
 namespace f4m_140c9be90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+class TESRegion;
+
+class BGSAcousticSpace
+{
+public:
+    virtual ~BGSAcousticSpace();
+    TESRegion* GetRegion() const;
+
+    char pad08[0x68];
+    TESRegion* pSoundRegion;   // 0x70
 };
 
-void* FUN_140c9be90(UnkObject* self) {
-    return self->unk70;
+// src: PC_PDB_2019 0x140c9be90
+TESRegion* BGSAcousticSpace::GetRegion() const
+{
+    return pSoundRegion;
 }
 }   // namespace f4m_140c9be90
 
 // @f4 0x140c9bea0
 namespace f4m_140c9bea0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+class BGSReverbParameters;
+
+class BGSAcousticSpace
+{
+public:
+    virtual ~BGSAcousticSpace();
+    BGSReverbParameters* GetReverbType() const;
+
+    char pad08[0x70];
+    BGSReverbParameters* pReverbType;   // 0x78
 };
 
-void* FUN_140c9bea0(UnkObject* self) {
-    return self->unk78;
+// src: PC_PDB_2019 0x140c9bea0
+BGSReverbParameters* BGSAcousticSpace::GetReverbType() const
+{
+    return pReverbType;
 }
 }   // namespace f4m_140c9bea0
 

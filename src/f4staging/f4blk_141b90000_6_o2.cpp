@@ -206,9 +206,17 @@ void NiExtraData::LoadBinary(NiStream& stream)
 
 // @f4 0x141b96440
 namespace f4m_141b96440 {
-class BGSRetargetOnDeleteExtraData;
+class NiStream;
 
-void FUN_141b96440(BGSRetargetOnDeleteExtraData*)
+class NiExtraData
+{
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141b96440
+void NiExtraData::LinkObject(NiStream&)
 {
 }
 }   // namespace f4m_141b96440
@@ -580,11 +588,15 @@ void FUN_141b966c0(Object* apArg1)
 
 // @f4 0x141b966d0
 namespace f4m_141b966d0 {
-namespace BSConnectPoint {
-class ChildOrigin;
-}
+class NiExtraData
+{
+public:
+    virtual ~NiExtraData();
+    virtual bool IsStreamable() const;   // slot 42 in the game
+};
 
-bool FUN_141b966d0(const BSConnectPoint::ChildOrigin*)
+// src: PC_PDB_2019 0x141b966d0
+bool NiExtraData::IsStreamable() const
 {
     return true;
 }
@@ -592,11 +604,15 @@ bool FUN_141b966d0(const BSConnectPoint::ChildOrigin*)
 
 // @f4 0x141b966e0
 namespace f4m_141b966e0 {
-namespace BSConnectPoint {
-class ChildOrigin;
-}
+class NiExtraData
+{
+public:
+    virtual ~NiExtraData();
+    virtual bool IsCloneable() const;   // slot 43 in the game
+};
 
-bool FUN_141b966e0(const BSConnectPoint::ChildOrigin*)
+// src: PC_PDB_2019 0x141b966e0
+bool NiExtraData::IsCloneable() const
 {
     return true;
 }
@@ -604,9 +620,30 @@ bool FUN_141b966e0(const BSConnectPoint::ChildOrigin*)
 
 // @f4 0x141b966f0
 namespace f4m_141b966f0 {
-void FUN_141b966f0(void* rcx)
+namespace BSStringPool {
+class Entry;
+}
+
+class BSFixedString
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+public:
+    BSStringPool::Entry* pData;   // 0x0
+};
+
+class NiExtraData
+{
+public:
+    virtual ~NiExtraData();
+    void ClearName();
+
+    char pad08[0x8];
+    BSFixedString m_kName;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141b966f0
+void NiExtraData::ClearName()
+{
+    m_kName.pData = NULL;
 }
 }   // namespace f4m_141b966f0
 
@@ -890,19 +927,33 @@ void MessageListenerRegistry::FUN_141b96bd0(void* message) {
 
 // @f4 0x141b96e80
 namespace f4m_141b96e80 {
-// Does nothing (an empty override or callback).
-void FUN_141b96e80()
+class NiExtraDataContainer
+{
+private:
+    void CheckLargeSize() const;
+};
+
+// src: PC_PDB_2019 0x141b96e80
+void NiExtraDataContainer::CheckLargeSize() const
 {
 }
 }   // namespace f4m_141b96e80
 
 // @f4 0x141b96e90
 namespace f4m_141b96e90 {
-void FUN_141b96520();
+class NiObject;
 
-void FUN_141b96e90(void)
+class NiExtraData
 {
-    FUN_141b96520();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiExtraData {
+// src: PC_PDB_2019 0x141b96e90
+NiObject* Create()
+{
+    return NiExtraData::CreateObject();
+}
 }
 }   // namespace f4m_141b96e90

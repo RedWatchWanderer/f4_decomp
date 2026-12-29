@@ -158,20 +158,40 @@ bool FUN_140a23240(void* context, Entry140a23240** item)
 
 // @f4 0x140a233b0
 namespace f4m_140a233b0 {
-// src: reasoned name. An object with a shown flag at +0x32c.
-struct ShownFlagOwner {
-    char unk000[0x32c];
-    bool shown;  // 32C
+class HUDComponentBase
+{
+public:
+    virtual ~HUDComponentBase();
+    void DisableWidgetDisplay();
+
+    char pad08[0xf0];
 };
 
-void FUN_140a22ce0(ShownFlagOwner* owner);  // handles being hidden
-
-// src: reasoned name. Stores the shown flag; when it is cleared, handles being hidden.
-void FUN_140a233b0(ShownFlagOwner* owner, bool shown)
+class HUDMeterBase : public HUDComponentBase
 {
-    owner->shown = shown;
-    if (!shown) {
-        FUN_140a22ce0(owner);
+public:
+    char padF8[0x228];
+};
+
+class HUDMeter : public HUDMeterBase
+{
+public:
+    char pad320[0xc];
+    bool bForceVisible;   // 0x32C
+};
+
+class HUDCriticalMeter : public HUDMeter
+{
+public:
+    virtual void SetForceVisible(bool abForceVisible);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x140a233b0
+void HUDCriticalMeter::SetForceVisible(bool abForceVisible)
+{
+    bForceVisible = abForceVisible;
+    if (!abForceVisible) {
+        DisableWidgetDisplay();
     }
 }
 }   // namespace f4m_140a233b0

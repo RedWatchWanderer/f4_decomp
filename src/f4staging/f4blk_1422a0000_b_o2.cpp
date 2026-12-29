@@ -387,25 +387,76 @@ void Capabilities::hasMP3Get(bool&)
 
 // @f4 0x1422ab280
 namespace f4m_1422ab280 {
-void FUN_1422ab280(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_system {
+class Capabilities
 {
-    *result = 0;
+public:
+    void hasPrintingGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x1422ab280
+void Capabilities::hasPrintingGet(bool& result)
+{
+    result = 0;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422ab280
 
 // @f4 0x1422ab290
 namespace f4m_1422ab290 {
-void FUN_1422ab290(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_system {
+class Capabilities
 {
-    *result = 0;
+public:
+    void hasScreenBroadcastGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x1422ab290
+void Capabilities::hasScreenBroadcastGet(bool& result)
+{
+    result = 0;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422ab290
 
 // @f4 0x1422ab2a0
 namespace f4m_1422ab2a0 {
-void FUN_1422ab2a0(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_system {
+class Capabilities
 {
-    *result = 0;
+public:
+    void hasScreenPlaybackGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x1422ab2a0
+void Capabilities::hasScreenPlaybackGet(bool& result)
+{
+    result = 0;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422ab2a0
 
@@ -541,9 +592,26 @@ void FUN_1422ab370(const Binding_1422ab370* binding)
 
 // @f4 0x1422ab3a0
 namespace f4m_1422ab3a0 {
-void FUN_1422ab3a0(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_system {
+class Capabilities
 {
-    *result = 0;
+public:
+    void isDebuggerGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x1422ab3a0
+void Capabilities::isDebuggerGet(bool& result)
+{
+    result = 0;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422ab3a0
 
@@ -567,9 +635,26 @@ void FUN_1422ab3b0(const Binding_1422ab3b0* binding)
 
 // @f4 0x1422ab3e0
 namespace f4m_1422ab3e0 {
-void FUN_1422ab3e0(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_system {
+class Capabilities
 {
-    *result = 0;
+public:
+    void localFileReadDisableGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x1422ab3e0
+void Capabilities::localFileReadDisableGet(bool& result)
+{
+    result = 0;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422ab3e0
 

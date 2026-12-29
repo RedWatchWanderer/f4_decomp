@@ -164,11 +164,28 @@ bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* workingData, shor
 
 // @f4 0x142021230
 namespace f4m_142021230 {
-int FUN_1414b0240(void* obj);
-
-float FUN_142021230(char* obj)
+class hkStringPtr
 {
-    int result = FUN_1414b0240(obj + 0xa0);
+public:
+    int getLength() const;
+
+    char pad00[0x8];
+};
+
+class hkbScriptGenerator
+{
+public:
+    virtual ~hkbScriptGenerator();
+    float hasGenerateScript();
+
+    char pad08[0x98];
+    hkStringPtr m_onGenerateScript;   // 0xA0
+};
+
+// src: PC_PDB_2019 0x142021230
+float hkbScriptGenerator::hasGenerateScript()
+{
+    int result = m_onGenerateScript.getLength();
     return (float)(result != 0);
 }
 }   // namespace f4m_142021230

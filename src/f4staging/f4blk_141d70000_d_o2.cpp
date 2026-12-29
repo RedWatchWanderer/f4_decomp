@@ -549,19 +549,20 @@ void* FUN_141d7d860_Object::FUN_141d7d860(int32_t index) const
 
 // @f4 0x141d7d870
 namespace f4m_141d7d870 {
-struct UnknownRecord
+class hclClothInstance
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
+public:
+    virtual ~hclClothInstance();
+    unsigned int getCurrentState() const;
+
+    char pad08[0x10];
+    unsigned int m_currentState;   // 0x18
 };
-int FUN_141d7d870(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x141d7d870
+unsigned int hclClothInstance::getCurrentState() const
 {
-    return record->unk18;
+    return m_currentState;
 }
 }   // namespace f4m_141d7d870
 

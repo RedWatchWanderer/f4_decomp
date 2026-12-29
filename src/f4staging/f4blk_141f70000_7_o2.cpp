@@ -86,8 +86,18 @@ void* FUN_141f77090(void* value)
 
 // @f4 0x141f770a0
 namespace f4m_141f770a0 {
-// src: reasoned - constant getter
-int FUN_141f770a0()
+class hkpRackAndPinionConstraintData
+{
+public:
+    struct Atoms
+    {
+        int getSizeOfAllAtoms() const;
+    };
+
+};
+
+// src: PC_PDB_2019 0x141f770a0
+int hkpRackAndPinionConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 0xa0;
 }
@@ -209,12 +219,23 @@ void* AllocAndConstruct_141f77160(void* arg) {
 
 // @f4 0x141f771b0
 namespace f4m_141f771b0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
+class hkbGenerator;
+
+class DynamicAnimationTaggingGenerator
+{
+public:
+    virtual ~DynamicAnimationTaggingGenerator();
+    virtual int getMaxNumChildren(int);   // slot 11 in the game
+
+    char pad08[0x88];
+    hkbGenerator* m_pDefaultGenerator;   // 0x90
 };
 
-bool FUN_141f771b0(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x141f771b0
+int DynamicAnimationTaggingGenerator::getMaxNumChildren(int)
+{
+    return m_pDefaultGenerator != NULL;
+}
 }   // namespace f4m_141f771b0
 
 // @f4 0x141f771d0
@@ -413,9 +434,15 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
 
 // @f4 0x141f773a0
 namespace f4m_141f773a0 {
-class DynamicAnimationTaggingGenerator;
+class DynamicAnimationTaggingGenerator
+{
+public:
+    virtual ~DynamicAnimationTaggingGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
 
-bool FUN_141f773a0(const DynamicAnimationTaggingGenerator*)
+// src: PC_PDB_2019 0x141f773a0
+bool DynamicAnimationTaggingGenerator::canRecycleOutput() const
 {
     return true;
 }
@@ -738,21 +765,58 @@ void* DeleteDynamicAnimationTaggingGenerator(void* object, uint32_t flags) {
 
 // @f4 0x141f77670
 namespace f4m_141f77670 {
-void FUN_1416a3850(void* member, void* value);
+class hkQuaternionf;
 
-// Hands the first value to the member at +0x30 and the second to the member at +0x60 (FUN_1416a3850 each).
-void FUN_141f77670(char* object, void* first, void* second)
+class hkRotationf
 {
-    FUN_1416a3850(object + 0x30, first);
-    FUN_1416a3850(object + 0x60, second);
+public:
+    void set(const hkQuaternionf& qi);
+
+    char pad00[0x30];
+};
+
+struct hkpSetLocalRotationsConstraintAtom
+{
+    char pad00[0x10];
+    hkRotationf m_rotationA;   // 0x10
+    hkRotationf m_rotationB;   // 0x40
+};
+
+class hkpRotationalConstraintData
+{
+public:
+    struct Atoms
+    {
+        hkpSetLocalRotationsConstraintAtom m_rotations;   // 0x0
+        char pad70[0x10];
+    };
+
+    virtual ~hkpRotationalConstraintData();
+    void setInWorldSpace(const hkQuaternionf& bodyARotation, const hkQuaternionf& bodyBRotation);
+
+    char pad08[0x18];
+    hkpRotationalConstraintData::Atoms m_atoms;   // 0x20
+};
+
+// src: PC_PDB_2019 0x141f77670
+void hkpRotationalConstraintData::setInWorldSpace(const hkQuaternionf& bodyARotation, const hkQuaternionf& bodyBRotation)
+{
+    m_atoms.m_rotations.m_rotationA.set(bodyARotation);
+    m_atoms.m_rotations.m_rotationB.set(bodyBRotation);
 }
 }   // namespace f4m_141f77670
 
 // @f4 0x141f776b0
 namespace f4m_141f776b0 {
-// hkpRotationalConstraintData::getType - virtual function slot 4.
-// Returns the constraint data type identifier.
-int FUN_141f776b0()
+class hkpRotationalConstraintData
+{
+public:
+    virtual ~hkpRotationalConstraintData();
+    virtual int getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141f776b0
+int hkpRotationalConstraintData::getType() const
 {
     return 16;
 }
@@ -886,11 +950,18 @@ void* Obj_141f77790::FUN_141f77790()
 
 // @f4 0x141f777a0
 namespace f4m_141f777a0 {
-// hkpRotationalConstraintData::Atoms occupies 128 bytes: a
-// hkpSetLocalRotationsConstraintAtom (112 bytes) followed by a
-// hkpAngConstraintAtom (16 bytes).  getSizeOfAllAtoms reports that total.
+class hkpRotationalConstraintData
+{
+public:
+    struct Atoms
+    {
+        int getSizeOfAllAtoms() const;
+    };
 
-int FUN_141f777a0()
+};
+
+// src: PC_PDB_2019 0x141f777a0
+int hkpRotationalConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 128;
 }

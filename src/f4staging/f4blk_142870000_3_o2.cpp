@@ -5,16 +5,26 @@
 
 // @f4 0x142873190
 namespace f4m_142873190 {
-extern bool DAT_1438c9b28;
-struct Object_142873190 {
-    char pad00[8];
-    bool enabled;  // 08
+extern bool DAT_1438c9b28;   // the value of the setting bSAOEnable
+
+class ImageSpaceEffect
+{
+public:
+    virtual ~ImageSpaceEffect();
+
+    bool bIsActive;   // 0x8
 };
 
-// True when both the global flag at 0x1438c9b28 and the object's flag are set.
-bool FUN_142873190(Object_142873190* object)
+class ImageSpaceEffectScalableAmbientObscurance : public ImageSpaceEffect
 {
-    return DAT_1438c9b28 && object->enabled;
+public:
+    virtual bool IsActive() const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x142873190
+bool ImageSpaceEffectScalableAmbientObscurance::IsActive() const
+{
+    return DAT_1438c9b28 && bIsActive;
 }
 }   // namespace f4m_142873190
 

@@ -1184,15 +1184,41 @@ void TextKeyMap::AddKeyEntry(const KeyMapEntry& keyMapEntry) {
 
 // @f4 0x1422f7850
 namespace f4m_1422f7850 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422f7850() {
+namespace Scaleform {
+namespace GFx {
+class Clipboard
+{
+public:
+    virtual ~Clipboard();
+    virtual void Clear();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1422f7850
+void Clipboard::Clear()
+{
+}
+}
 }
 }   // namespace f4m_1422f7850
 
 // @f4 0x1422f7860
 namespace f4m_1422f7860 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422f7860() {
+namespace Scaleform {
+namespace GFx {
+class Clipboard
+{
+public:
+    enum Formats : int;
+
+    virtual ~Clipboard();
+    virtual void ClearData(Clipboard::Formats format);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1422f7860
+void Clipboard::ClearData(Clipboard::Formats format)
+{
+}
+}
 }
 }   // namespace f4m_1422f7860
 
@@ -1309,18 +1335,32 @@ void FUN_1422f78c0(int64_t argument1,int64_t argument2)
 
 // @f4 0x1422f78e0
 namespace f4m_1422f78e0 {
-struct Object;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText;
+}
+}
+}
 
-struct Object
+namespace Scaleform {
+namespace GFx {
+class Clipboard
 {
-    uint8_t pad0[0x38];
-    void* m38; // +0x38
+public:
+    virtual ~Clipboard();
+    virtual bool ContainsRichText() const;   // slot 6 in the game
+
+    char pad08[0x30];
+    Scaleform::Render::Text::StyledText* pStyledText;   // 0x38
 };
 
-
-bool FUN_1422f78e0(Object* apArg1)
+// src: PC_PDB_2019 0x1422f78e0
+bool Clipboard::ContainsRichText() const
 {
-    return (apArg1->m38 != 0);
+    return (pStyledText != NULL);
+}
+}
 }
 }   // namespace f4m_1422f78e0
 
@@ -1491,10 +1531,20 @@ uint64_t FUN_1422f7df0(FUN_14231e9c0_Object *object)
 
 // @f4 0x1422f7e00
 namespace f4m_1422f7e00 {
+namespace Scaleform {
+namespace GFx {
+struct TextFieldDef
+{
+    virtual ~TextFieldDef();
+    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
+};
+
 // src: PC_PDB_2019 0x1422f7e00
-unsigned int FUN_1422f7e00()
+unsigned int TextFieldDef::GetResourceTypeCode() const
 {
     return 0x8300u;
+}
+}
 }
 }   // namespace f4m_1422f7e00
 
@@ -1523,15 +1573,32 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_1422f7e10()
 
 // @f4 0x1422f7e20
 namespace f4m_1422f7e20 {
-struct Obj_1422f7e20
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class StyledText;
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class Clipboard
 {
-    char pad[56];
-    __int64 f;
+public:
+    virtual ~Clipboard();
+    virtual Scaleform::Render::Text::StyledText* GetStyledText();   // slot 5 in the game
+
+    char pad08[0x30];
+    Scaleform::Render::Text::StyledText* pStyledText;   // 0x38
 };
 
-__int64 FUN_1422f7e20(Obj_1422f7e20* p)
+// src: PC_PDB_2019 0x1422f7e20
+Scaleform::Render::Text::StyledText* Clipboard::GetStyledText()
 {
-    return p->f;
+    return pStyledText;
+}
+}
 }
 }   // namespace f4m_1422f7e20
 
@@ -1565,19 +1632,48 @@ void* Obj_1422f7e40::FUN_1422f7e40()
 
 // @f4 0x1422f7e50
 namespace f4m_1422f7e50 {
-// Fixed result: always reports four.
-int FUN_1422f7e50()
+namespace Scaleform {
+namespace GFx {
+class CharacterDef
 {
-    return 4;
+public:
+    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
+};
+
+struct TextFieldDef
+{
+    virtual ~TextFieldDef();
+    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1422f7e50
+CharacterDef::CharacterDefType TextFieldDef::GetType() const
+{
+    return CharacterDef::TextField;
+}
+}
 }
 }   // namespace f4m_1422f7e50
 
 // @f4 0x1422f7e60
 namespace f4m_1422f7e60 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1422f7e60()
+namespace Scaleform {
+namespace GFx {
+class Clipboard
+{
+public:
+    enum Formats : int;
+
+    virtual ~Clipboard();
+    virtual bool HasFormat(Clipboard::Formats format);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1422f7e60
+bool Clipboard::HasFormat(Clipboard::Formats format)
 {
     return false;
+}
+}
 }
 }   // namespace f4m_1422f7e60
 
@@ -1617,11 +1713,20 @@ void FUN_1422f7e70(Target_1422f7e70* target)
 
 // @f4 0x1422f7eb0
 namespace f4m_1422f7eb0 {
-void FUN_1422f7ec0();
-
-void FUN_1422f7eb0(void)
+namespace Scaleform {
+namespace GFx {
+class TextKeyMap
 {
-    FUN_1422f7ec0();
-    return;
+public:
+    TextKeyMap* InitWindowsKeyMap();
+    TextKeyMap* InitMacKeyMap();
+};
+
+// src: PC_PDB_2019 0x1422f7eb0
+TextKeyMap* TextKeyMap::InitMacKeyMap()
+{
+    return InitWindowsKeyMap();
+}
+}
 }
 }   // namespace f4m_1422f7eb0

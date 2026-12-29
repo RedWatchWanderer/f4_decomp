@@ -646,13 +646,21 @@ void* FUN_14028e5f0(PolymorphicObject* object, uint32_t flags)
 
 // @f4 0x14028e640
 namespace f4m_14028e640 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class TESRegion;
+
+class TESRegionDataManager
+{
+public:
+    virtual ~TESRegionDataManager();
+    virtual TESRegion* GetLastLoadedRegion() const;   // slot 1 in the game
+
+    TESRegion* pLastLoadedRegion;   // 0x8
 };
 
-void* FUN_14028e640(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x14028e640
+TESRegion* TESRegionDataManager::GetLastLoadedRegion() const
+{
+    return pLastLoadedRegion;
 }
 }   // namespace f4m_14028e640
 
@@ -903,9 +911,15 @@ extern "C" FUN_14028c980_Object* FUN_14028e860(FUN_14028c980_Object* self, void*
 
 // @f4 0x14028ea00
 namespace f4m_14028ea00 {
-class TESRegionDataMap;
+class TESRegionDataMap
+{
+public:
+    virtual ~TESRegionDataMap();
+    virtual bool Validate() const;   // slot 7 in the game
+};
 
-bool FUN_14028ea00(const TESRegionDataMap*)
+// src: PC_PDB_2019 0x14028ea00
+bool TESRegionDataMap::Validate() const
 {
     return true;
 }

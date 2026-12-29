@@ -15,8 +15,33 @@ void FUN_1420b6010(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1420b6020
 namespace f4m_1420b6020 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420b6020() {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace TR {
+enum MergeSet : int;
+}
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+
+class Tracer
+{
+private:
+    void JoinSNodesNoAssignment(unsigned __int64 rnum, Value& to, const Value& from, TR::MergeSet ms);
+};
+
+// src: PC_PDB_2019 0x1420b6020
+void Tracer::JoinSNodesNoAssignment(unsigned __int64 rnum, Value& to, const Value& from, TR::MergeSet ms)
+{
+}
+}
+}
 }
 }   // namespace f4m_1420b6020
 

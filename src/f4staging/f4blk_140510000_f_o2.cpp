@@ -65,8 +65,18 @@ bool Cmd_OutputMemStats_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x14051f5d0
 namespace f4m_14051f5d0 {
-// Always true (a trivial override).
-bool FUN_14051f5d0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool SetMemCheckPoint(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f5d0
+bool Script::SetMemCheckPoint(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -74,8 +84,18 @@ bool FUN_14051f5d0()
 
 // @f4 0x14051f5e0
 namespace f4m_14051f5e0 {
-// Always true (a trivial override).
-bool FUN_14051f5e0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool GetMemCheckPoint(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f5e0
+bool Script::GetMemCheckPoint(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -83,8 +103,18 @@ bool FUN_14051f5e0()
 
 // @f4 0x14051f5f0
 namespace f4m_14051f5f0 {
-// Always true (a trivial override).
-bool FUN_14051f5f0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool IncMemCheckPoint(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f5f0
+bool Script::IncMemCheckPoint(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -92,8 +122,18 @@ bool FUN_14051f5f0()
 
 // @f4 0x14051f600
 namespace f4m_14051f600 {
-// Always true (a trivial override).
-bool FUN_14051f600()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool OutputAllocations(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f600
+bool Script::OutputAllocations(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -140,8 +180,18 @@ bool FUN_14051f680(void* context, void* const& item)
 
 // @f4 0x14051f6a0
 namespace f4m_14051f6a0 {
-// Always true (a trivial override).
-bool FUN_14051f6a0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool SetSubgraphToDebug(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f6a0
+bool Script::SetSubgraphToDebug(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -149,8 +199,18 @@ bool FUN_14051f6a0()
 
 // @f4 0x14051f6b0
 namespace f4m_14051f6b0 {
-// Always true (a trivial override).
-bool FUN_14051f6b0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool HavokVDBCapture(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f6b0
+bool Script::HavokVDBCapture(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -314,8 +374,18 @@ bool FUN_14051f6c0(const void* params, const char* scriptName,
 
 // @f4 0x14051f9d0
 namespace f4m_14051f9d0 {
-// Always true (a trivial override).
-bool FUN_14051f9d0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool AddWatchAddress(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f9d0
+bool Script::AddWatchAddress(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -323,8 +393,18 @@ bool FUN_14051f9d0()
 
 // @f4 0x14051f9e0
 namespace f4m_14051f9e0 {
-// Always true (a trivial override).
-bool FUN_14051f9e0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool RemoveWatchAddress(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f9e0
+bool Script::RemoveWatchAddress(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -332,8 +412,18 @@ bool FUN_14051f9e0()
 
 // @f4 0x14051f9f0
 namespace f4m_14051f9f0 {
-// Always true (a trivial override).
-bool FUN_14051f9f0()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool OutputTextureUseMap(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051f9f0
+bool Script::OutputTextureUseMap(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -457,8 +547,18 @@ bool FUN_14051fb80() {
 
 // @f4 0x14051fc50
 namespace f4m_14051fc50 {
-// Always true (a trivial override).
-bool FUN_14051fc50()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool DPageSnapshot(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051fc50
+bool Script::DPageSnapshot(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -466,8 +566,18 @@ bool FUN_14051fc50()
 
 // @f4 0x14051fc60
 namespace f4m_14051fc60 {
-// Always true (a trivial override).
-bool FUN_14051fc60()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool OutputFixedStringTable(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051fc60
+bool Script::OutputFixedStringTable(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -475,13 +585,31 @@ bool FUN_14051fc60()
 
 // @f4 0x14051fc70
 namespace f4m_14051fc70 {
-extern void* DAT_145a73360;
+class BGSSaveLoadChangesMap;
+class BGSSaveLoadFormIDMap;
+class BGSSaveLoadGame;
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
 
-void FUN_140cdbd30(void*, int, int);
+extern BGSSaveLoadGame* DAT_145a73360;   // pSaveLoadGame
 
-bool FUN_14051fc70()
+class BGSSaveLoadGame
 {
-    FUN_140cdbd30(DAT_145a73360, 0, 0);
+public:
+    void RevertCurrentChanges(BGSSaveLoadChangesMap* apNewChangesMap, BGSSaveLoadFormIDMap* apOldFormIDMap);
+};
+
+class Script
+{
+public:
+    static bool RevertWorld(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x14051fc70
+bool Script::RevertWorld(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    DAT_145a73360->RevertCurrentChanges(NULL, NULL);
     return true;
 }
 }   // namespace f4m_14051fc70

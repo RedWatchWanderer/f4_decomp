@@ -776,16 +776,20 @@ uint32_t Object_140a01cb0::FUN_140a01cb0() const
 
 // @f4 0x140a01cc0
 namespace f4m_140a01cc0 {
-// src: reasoned name. An object with a uint8_t field at +0xd1.
-struct FieldHolder_u8_d1 {
-    char unk00[0xd1];
-    uint8_t field;  // d1
+class ButtonHintBar
+{
+public:
+    virtual ~ButtonHintBar();
+    bool QIsTopButtonBar() const;
+
+    char pad08[0xc9];
+    bool bIsTopButtonBar;   // 0xD1
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t FUN_140a01cc0(const FieldHolder_u8_d1* holder)
+// src: PC_PDB_2019 0x140a01cc0
+bool ButtonHintBar::QIsTopButtonBar() const
 {
-    return holder->field;
+    return bIsTopButtonBar;
 }
 }   // namespace f4m_140a01cc0
 

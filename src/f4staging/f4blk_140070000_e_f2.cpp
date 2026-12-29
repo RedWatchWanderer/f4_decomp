@@ -20,29 +20,47 @@ bool FUN_14007ea90(SEA90* x, SEA90* y)
 
 // @f4 0x14007eaf0
 namespace f4m_14007eaf0 {
-extern "C" float DAT_142c48d60;
-struct SEAF0 { void* p; char pad[8]; float f; };
+class TESForm;
 
-bool FUN_14007eaf0(SEAF0* s)
+extern float DAT_142c48d60;   // 1.0f
+
+class ContainerItemExtra
 {
-    return s->p == 0 && s->f == DAT_142c48d60;
+public:
+    bool IsDefault() const;
+
+    TESForm* pOwnerForm;   // 0x0
+    char pad08[0x8];
+    float fHealthMult;   // 0x10
+};
+
+// src: PC_PDB_2019 0x14007eaf0
+bool ContainerItemExtra::IsDefault() const
+{
+    return pOwnerForm == NULL && fHealthMult == DAT_142c48d60;
 }
 }   // namespace f4m_14007eaf0
 
 // @f4 0x14007eb10
 namespace f4m_14007eb10 {
-struct Entry14007eb10 {
-    void* owner;
-    uint8_t unk08[8];
-    float value;
+class TESForm;
+
+extern const float DAT_142c48d60;   // 1.0f
+
+class ContainerItemExtra
+{
+public:
+    bool IsEmpty() const;
+
+    TESForm* pOwnerForm;   // 0x0
+    char pad08[0x8];
+    float fHealthMult;   // 0x10
 };
 
-extern const float DAT_142c48d60;
-
-// True when the entry has no owner and its value equals the default.
-bool FUN_14007eb10(const Entry14007eb10* entry)
+// src: PC_PDB_2019 0x14007eb10
+bool ContainerItemExtra::IsEmpty() const
 {
-    return !entry->owner && entry->value == DAT_142c48d60;
+    return !pOwnerForm && fHealthMult == DAT_142c48d60;
 }
 }   // namespace f4m_14007eb10
 

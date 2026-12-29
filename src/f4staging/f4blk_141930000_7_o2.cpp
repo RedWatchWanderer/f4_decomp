@@ -643,13 +643,19 @@ template struct hkArray_141937c30<Elem_141937c30>;
 
 // @f4 0x141937cd0
 namespace f4m_141937cd0 {
-void FUN_1419e8f00(void*);
-void FUN_1419e9100(void*);
-
-void FUN_141937cd0(void* apArg1)
+class hkFreeList
 {
-    FUN_1419e8f00(apArg1);
-    FUN_1419e9100(apArg1);
+public:
+    int findGarbage();
+    int freeAllFreeBlocks();
+    void garbageCollect();
+};
+
+// src: PC_PDB_2019 0x141937cd0
+void hkFreeList::garbageCollect()
+{
+    findGarbage();
+    freeAllFreeBlocks();
 }
 }   // namespace f4m_141937cd0
 

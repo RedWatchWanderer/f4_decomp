@@ -768,14 +768,21 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* a_context)
 
 // @f4 0x1406ae860
 namespace f4m_1406ae860 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1406ae860 {
-    uint8_t unknown0[36];
-    int value;
+class ObjectListItem
+{
+public:
+    virtual ~ObjectListItem();
+    virtual unsigned int GetAcquireType() const;   // slot 6 in the game
+
+    char pad08[0x1c];
+    unsigned int uiAcquireType;   // 0x24
 };
 
-// Reads the value through argument 1.
-int FUN_1406ae860(Owner_1406ae860* p) { return p->value; }
+// src: PC_PDB_2019 0x1406ae860
+unsigned int ObjectListItem::GetAcquireType() const
+{
+    return uiAcquireType;
+}
 }   // namespace f4m_1406ae860
 
 // @f4 0x1406ae870
@@ -800,8 +807,15 @@ bool FUN_1406ae870(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x1406ae8a0
 namespace f4m_1406ae8a0 {
-// Always false (a trivial override).
-bool FUN_1406ae8a0()
+class ObjectListItem
+{
+public:
+    virtual ~ObjectListItem();
+    virtual bool GetHasFurtherTargets() const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1406ae8a0
+bool ObjectListItem::GetHasFurtherTargets() const
 {
     return false;
 }
@@ -809,24 +823,35 @@ bool FUN_1406ae8a0()
 
 // @f4 0x1406ae8b0
 namespace f4m_1406ae8b0 {
-// Does nothing (an empty override or callback).
-void FUN_1406ae8b0()
+class ObjectListItem
+{
+public:
+    virtual ~ObjectListItem();
+    virtual void AdvanceToNextTarget();   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1406ae8b0
+void ObjectListItem::AdvanceToNextTarget()
 {
 }
 }   // namespace f4m_1406ae8b0
 
 // @f4 0x1406ae8c0
 namespace f4m_1406ae8c0 {
-struct Object_1406ae8c0
+class ObjectListItem
 {
-    uint8_t unk00[0x20];
-    uint32_t value; // 0x20
+public:
+    virtual ~ObjectListItem();
+    virtual int GetCount() const;   // slot 10 in the game
+
+    char pad08[0x18];
+    int iAmount;   // 0x20
 };
 
-// Returns the 32-bit field at offset 0x20.
-uint32_t FUN_1406ae8c0(const Object_1406ae8c0* object)
+// src: PC_PDB_2019 0x1406ae8c0
+int ObjectListItem::GetCount() const
 {
-    return object->value;
+    return iAmount;
 }
 }   // namespace f4m_1406ae8c0
 

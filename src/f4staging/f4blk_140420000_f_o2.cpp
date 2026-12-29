@@ -139,8 +139,18 @@ bool UintArraySmall16::SetSize(uint32_t newSize)
 
 // @f4 0x14042f130
 namespace f4m_14042f130 {
-// Does nothing (an empty override or callback).
-void FUN_14042f130()
+class TESActorBase;
+
+class TESObjectREFR
+{
+public:
+    virtual void SetTemplateActorBase(TESActorBase*);   // slot 128 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042f130
+void TESObjectREFR::SetTemplateActorBase(TESActorBase*)
 {
 }
 }   // namespace f4m_14042f130
@@ -271,38 +281,66 @@ void ReferenceHandleMap::FUN_14042f260(ReferenceHandleMapItem* item, const Refer
 
 // @f4 0x14042f270
 namespace f4m_14042f270 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class TESWaterForm;
+
+namespace BGSWaterCollisionManager {
+class BGSWaterUpdateI
+{
+public:
+    virtual ~BGSWaterUpdateI();
+    void SetWaterType(TESWaterForm* apType);
+
+    char pad08[0x28];
+    TESWaterForm* pWaterType;   // 0x30
 };
 
-void FUN_14042f270(UnkObject* self, void* value) {
-    self->unk30 = value;
+// src: PC_PDB_2019 0x14042f270
+void BGSWaterUpdateI::SetWaterType(TESWaterForm* apType)
+{
+    pWaterType = apType;
+}
 }
 }   // namespace f4m_14042f270
 
 // @f4 0x14042f280
 namespace f4m_14042f280 {
-bool FUN_14042f280(const void* left, const void* right)
+class TESBoundObject;
+
+class BGSInventoryList
 {
-    return left == right;
+public:
+    static bool StandardObjectCompareCallbackFn(TESBoundObject* apObj1, TESBoundObject* apObj2);
+};
+
+// src: PC_PDB_2019 0x14042f280
+bool BGSInventoryList::StandardObjectCompareCallbackFn(TESBoundObject* apObj1, TESBoundObject* apObj2)
+{
+    return apObj1 == apObj2;
 }
 }   // namespace f4m_14042f280
 
 // @f4 0x14042f290
 namespace f4m_14042f290 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_146542ba8[];
+namespace BSConnectPoint {
+class Children;
+}
 
-void* FUN_14042f290()
+extern const BSFixedString DAT_146542ba8;   // BSConnectPoint::Children::TagS
+
+namespace BSConnectPoint {
+class Children
+{
+public:
+    static const BSFixedString& Tag();
+};
+
+// src: PC_PDB_2019 0x14042f290
+const BSFixedString& Children::Tag()
 {
     return DAT_146542ba8;
+}
 }
 }   // namespace f4m_14042f290
 
@@ -316,9 +354,16 @@ uint32_t FUN_14042f2a0(uint32_t n) {
 
 // @f4 0x14042f2b0
 namespace f4m_14042f2b0 {
-class TESObjectREFR;
+class TESObjectREFR
+{
+public:
+    virtual bool TryChangeSkyCellActorsProcessLevel();   // slot 186 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
 
-bool FUN_14042f2b0(const TESObjectREFR*)
+// src: PC_PDB_2019 0x14042f2b0
+bool TESObjectREFR::TryChangeSkyCellActorsProcessLevel()
 {
     return false;
 }
@@ -326,16 +371,32 @@ bool FUN_14042f2b0(const TESObjectREFR*)
 
 // @f4 0x14042f2c0
 namespace f4m_14042f2c0 {
-// Does nothing (an empty override or callback).
-void FUN_14042f2c0()
+class TESObjectREFR
+{
+public:
+    virtual void TryMoveToMiddleLow();   // slot 185 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042f2c0
+void TESObjectREFR::TryMoveToMiddleLow()
 {
 }
 }   // namespace f4m_14042f2c0
 
 // @f4 0x14042f2d0
 namespace f4m_14042f2d0 {
-// Does nothing (an empty override or callback).
-void FUN_14042f2d0()
+class TESObjectREFR
+{
+public:
+    virtual void TryUpdateActorLastSeenTime();   // slot 188 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042f2d0
+void TESObjectREFR::TryUpdateActorLastSeenTime()
 {
 }
 }   // namespace f4m_14042f2d0

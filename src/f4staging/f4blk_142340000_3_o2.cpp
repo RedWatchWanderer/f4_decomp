@@ -16,11 +16,21 @@ int LookupTableValue_142343c30(void* self, int i) { int k = FUN_1423410b0(self);
 
 // @f4 0x142343cd0
 namespace f4m_142343cd0 {
-// Reasoned: whether a kind is one of 0-3.
-bool FUN_142343cd0(int32_t kind)
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct ShaderDesc
+{
+    enum ShaderVersion : int;
+
+    static bool IsShaderVersionSupported(ShaderDesc::ShaderVersion ver);
+};
+
+// src: PC_PDB_2019 0x142343cd0
+bool ShaderDesc::IsShaderVersionSupported(ShaderDesc::ShaderVersion ver)
 {
     bool result = false;
-    switch (kind)
+    switch (ver)
     {
     case 0: result = true; break;
     case 1: result = true; break;
@@ -28,6 +38,9 @@ bool FUN_142343cd0(int32_t kind)
     case 3: result = true; break;
     }
     return result;
+}
+}
+}
 }
 }   // namespace f4m_142343cd0
 

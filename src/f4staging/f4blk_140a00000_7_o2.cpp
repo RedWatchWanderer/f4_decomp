@@ -7,8 +7,16 @@
 
 // @f4 0x140a07190
 namespace f4m_140a07190 {
-// Does nothing (an empty override or callback).
-void FUN_140a07190()
+class HUDActiveEffectsDisplay
+{
+public:
+    virtual ~HUDActiveEffectsDisplay();
+private:
+    virtual void SetColor();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140a07190
+void HUDActiveEffectsDisplay::SetColor()
 {
 }
 }   // namespace f4m_140a07190

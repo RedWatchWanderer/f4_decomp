@@ -380,9 +380,16 @@ void* FUN_140a22470(void* apArg1, int apArg2)
 
 // @f4 0x140a224e0
 namespace f4m_140a224e0 {
-class HUDCompassDirectionMarker;
+class HUDCompassDirectionMarker
+{
+public:
+    virtual ~HUDCompassDirectionMarker();
+private:
+    virtual bool CanBeVisible() const;   // slot 2 in the game
+};
 
-bool FUN_140a224e0(const HUDCompassDirectionMarker*)
+// src: PC_PDB_2019 0x140a224e0
+bool HUDCompassDirectionMarker::CanBeVisible() const
 {
     return true;
 }
@@ -434,9 +441,16 @@ bool Object_140a224f0::FUN_140a224f0()
 
 // @f4 0x140a22500
 namespace f4m_140a22500 {
-class HUDCompassDirectionMarker;
+class HUDCompassDirectionMarker
+{
+public:
+    virtual ~HUDCompassDirectionMarker();
+private:
+    virtual bool CanStickToSides() const;   // slot 4 in the game
+};
 
-bool FUN_140a22500(const HUDCompassDirectionMarker*)
+// src: PC_PDB_2019 0x140a22500
+bool HUDCompassDirectionMarker::CanStickToSides() const
 {
     return false;
 }
@@ -527,9 +541,16 @@ void FUN_140a22580(Record_140a22580* record)
 
 // @f4 0x140a22590
 namespace f4m_140a22590 {
-class HUDCompassDirectionMarker;
+class HUDCompassDirectionMarker
+{
+public:
+    virtual ~HUDCompassDirectionMarker();
+private:
+    virtual bool IsDirectionMarker() const;   // slot 5 in the game
+};
 
-bool FUN_140a22590(const HUDCompassDirectionMarker*)
+// src: PC_PDB_2019 0x140a22590
+bool HUDCompassDirectionMarker::IsDirectionMarker() const
 {
     return true;
 }
@@ -537,9 +558,16 @@ bool FUN_140a22590(const HUDCompassDirectionMarker*)
 
 // @f4 0x140a225a0
 namespace f4m_140a225a0 {
-class HUDCompassMarker;
+class HUDCompassMarker
+{
+public:
+    virtual ~HUDCompassMarker();
+private:
+    virtual bool IsDirectionMarker() const;   // slot 5 in the game
+};
 
-bool FUN_140a225a0(const HUDCompassMarker*)
+// src: PC_PDB_2019 0x140a225a0
+bool HUDCompassMarker::IsDirectionMarker() const
 {
     return false;
 }
@@ -568,46 +596,68 @@ bool Object_140a225b0::FUN_140a225b0()
 
 // @f4 0x140a225c0
 namespace f4m_140a225c0 {
-// src: reasoned name. An object with a float field at +0x108.
-struct FieldHolder_f32_108 {
-    char unk00[0x108];
-    float field;  // 108
+class HUDCompassDirectionMarker
+{
+public:
+    virtual ~HUDCompassDirectionMarker();
+private:
+    virtual float QHeading() const;   // slot 3 in the game
+
+public:
+    char pad08[0x100];
+    float fHeading;   // 0x108
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_140a225c0(const FieldHolder_f32_108* holder)
+// src: PC_PDB_2019 0x140a225c0
+float HUDCompassDirectionMarker::QHeading() const
 {
-    return holder->field;
+    return fHeading;
 }
 }   // namespace f4m_140a225c0
 
 // @f4 0x140a225d0
 namespace f4m_140a225d0 {
-// src: reasoned name. An object with a float field at +0xd0.
-struct FieldHolder_f32_d0 {
-    char unk00[0xd0];
-    float field;  // d0
+class HUDMarkerData
+{
+public:
+    char pad00[0x18];
+    float fHeading;   // 0x18
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_140a225d0(const FieldHolder_f32_d0* holder)
+class HUDCompassMarker
 {
-    return holder->field;
+public:
+    virtual ~HUDCompassMarker();
+private:
+    virtual float QHeading() const;   // slot 3 in the game
+
+public:
+    char pad08[0xb0];
+    HUDMarkerData CompassMarkerData;   // 0xB8
+};
+
+// src: PC_PDB_2019 0x140a225d0
+float HUDCompassMarker::QHeading() const
+{
+    return CompassMarkerData.fHeading;
 }
 }   // namespace f4m_140a225d0
 
 // @f4 0x140a225e0
 namespace f4m_140a225e0 {
-// src: reasoned name. An object with a uint8_t field at +0x35.
-struct FieldHolder_u8_35 {
-    char unk00[0x35];
-    uint8_t field;  // 35
+class HUDMarkerData
+{
+public:
+    bool QIsHostile() const;
+
+    char pad00[0x35];
+    bool bHostile;   // 0x35
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t FUN_140a225e0(const FieldHolder_u8_35* holder)
+// src: PC_PDB_2019 0x140a225e0
+bool HUDMarkerData::QIsHostile() const
 {
-    return holder->field;
+    return bHostile;
 }
 }   // namespace f4m_140a225e0
 
@@ -628,16 +678,19 @@ uint16_t FUN_140a225f0(const FieldHolder_u16_2a* holder)
 
 // @f4 0x140a22600
 namespace f4m_140a22600 {
-// src: reasoned name. An object with a float field at +0x20.
-struct FieldHolder_f32_20 {
-    char unk00[0x20];
-    float field;  // 20
+class HUDMarkerData
+{
+public:
+    float QQuestMarkerDisplayDistance() const;
+
+    char pad00[0x20];
+    float fMarkerDisplayDistance;   // 0x20
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_140a22600(const FieldHolder_f32_20* holder)
+// src: PC_PDB_2019 0x140a22600
+float HUDMarkerData::QQuestMarkerDisplayDistance() const
 {
-    return holder->field;
+    return fMarkerDisplayDistance;
 }
 }   // namespace f4m_140a22600
 
@@ -940,18 +993,28 @@ void HUDActionPointMeter::FUN_140a22c10()
 
 // @f4 0x140a22ca0
 namespace f4m_140a22ca0 {
-// src: reasoned name. An object with a byte at +0xf2.
-struct ByteAtf2 {
-    char unk00[0xf2];
-    uint8_t value;  // f2
+class BSGFxShaderFXTarget
+{
+public:
+    virtual ~BSGFxShaderFXTarget();
+    void SetToHUDColor(bool aUseWarningColor);
+
+    char pad08[0xa8];
 };
 
-void FUN_1420f1d40(ByteAtf2* object, uint8_t value);  // takes the object and the byte
-
-// src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xf2.
-void FUN_140a22ca0(ByteAtf2* object)
+class HUDComponentBase : public BSGFxShaderFXTarget
 {
-    FUN_1420f1d40(object, object->value);
+public:
+    virtual void SetColor();   // slot 6 in the game
+
+    char padB0[0x42];
+    bool DisplayWarningColor;   // 0xF2
+};
+
+// src: PC_PDB_2019 0x140a22ca0
+void HUDComponentBase::SetColor()
+{
+    SetToHUDColor(DisplayWarningColor);
 }
 }   // namespace f4m_140a22ca0
 
@@ -1149,16 +1212,29 @@ bool HUDComponentBase::Impl_IsVisible()
 
 // @f4 0x140a22e10
 namespace f4m_140a22e10 {
-// src: reasoned name. An object with a uint8_t field at +0xe4.
-struct FieldHolder_u8_e4 {
-    char unk00[0xe4];
-    uint8_t field;  // e4
+class HUDModes
+{
+public:
+    char pad00[0x1c];
+    bool bCanBeVisible;   // 0x1C
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t FUN_140a22e10(const FieldHolder_u8_e4* holder)
+class HUDComponentBase
 {
-    return holder->field;
+public:
+    virtual ~HUDComponentBase();
+protected:
+    virtual bool IsValidHUDMode() const;   // slot 8 in the game
+
+public:
+    char pad08[0xc0];
+    HUDModes ValidHUDModes;   // 0xC8
+};
+
+// src: PC_PDB_2019 0x140a22e10
+bool HUDComponentBase::IsValidHUDMode() const
+{
+    return ValidHUDModes.bCanBeVisible;
 }
 }   // namespace f4m_140a22e10
 

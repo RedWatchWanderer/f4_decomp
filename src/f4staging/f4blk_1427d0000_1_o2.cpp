@@ -286,12 +286,32 @@ void FUN_1427d1bf0_Object::FUN_1427d1bf0()
 
 // @f4 0x1427d1d40
 namespace f4m_1427d1d40 {
-struct Obj {
-    char m_pad_0x0[0x11c];
-    unsigned char m_value;
+enum ENUM_LOD_MULT : int;
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+
+    char pad08[0x114];
+    unsigned char eMultType;   // 0x11C
 };
 
-void FUN_1427d1d40(Obj* self, unsigned char v) { self->m_value = v; }
+class NiNode : public NiAVObject
+{
+};
+
+class BSFadeNode : public NiNode
+{
+public:
+    void SetLODMultType(ENUM_LOD_MULT aeMultType);
+};
+
+// src: PC_PDB_2019 0x1427d1d40
+void BSFadeNode::SetLODMultType(ENUM_LOD_MULT aeMultType)
+{
+    eMultType = aeMultType;
+}
 }   // namespace f4m_1427d1d40
 
 // @f4 0x1427d1f40

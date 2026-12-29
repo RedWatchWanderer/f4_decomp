@@ -130,41 +130,25 @@ uint64_t FUN_1403050a0(const Object_1403050a0* object)
 
 // @f4 0x1403050b0
 namespace f4m_1403050b0 {
-// A record of 32-bit values; only the field at offset 0x68 is read here.
-struct ScaledRecord {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    float unk20;
-    float unk24;
-    float unk28;
-    float unk2C;
-    float unk30;
-    float unk34;
-    float unk38;
-    float unk3C;
-    float unk40;
-    float unk44;
-    float unk48;
-    float unk4C;
-    float unk50;
-    float unk54;
-    float unk58;
-    float unk5C;
-    float unk60;
-    float unk64;
-    float unk68;
+class NiPoint3
+{
+public:
+    float x;   // 0x0
 };
 
-// Returns the record's field at offset 0x68.
-float FUN_1403050b0(ScaledRecord* record)
+class NiCloningProcess
 {
-    return record->unk68;
+public:
+    float QScaleU();
+
+    char pad00[0x68];
+    NiPoint3 Scale;   // 0x68
+};
+
+// src: PC_PDB_2019 0x1403050b0
+float NiCloningProcess::QScaleU()
+{
+    return Scale.x;
 }
 }   // namespace f4m_1403050b0
 

@@ -124,13 +124,20 @@ bool Value::isInt() const {
 
 // @f4 0x141498240
 namespace f4m_141498240 {
-bool FUN_141498110(void* value);
-bool FUN_1414987e0(void* value);
-
-// src: reasoned; true when either test (FUN_141498110, then FUN_1414987e0) holds. Name unknown.
-bool FUN_141498240(void* value)
+namespace Json {
+class Value
 {
-    return FUN_141498110(value) || FUN_1414987e0(value);
+public:
+    bool isInt64() const;
+    bool isUInt64() const;
+    bool isIntegral() const;
+};
+
+// src: PC_PDB_2019 0x141498240
+bool Value::isIntegral() const
+{
+    return isInt64() || isUInt64();
+}
 }
 }   // namespace f4m_141498240
 
@@ -162,14 +169,19 @@ bool FUN_141498270(const char* arg1, const StringObj* s)
 
 // @f4 0x1414982b0
 namespace f4m_1414982b0 {
-// FUN_1414982b0: 20 bytes.
-// Nullary predicate: reports whether the callee returns a non-null result.
-
-void* FUN_141496090();
-
-bool FUN_1414982b0()
+namespace Json {
+class Value
 {
-    return FUN_141496090() != 0;
+public:
+    const Value* find(const char* key, const char* end) const;
+    bool isMember(const char* key, const char* end) const;
+};
+
+// src: PC_PDB_2019 0x1414982b0
+bool Value::isMember(const char* key, const char* end) const
+{
+    return find(key, end) != NULL;
+}
 }
 }   // namespace f4m_1414982b0
 
@@ -514,12 +526,19 @@ bool Value::isUInt() const {
 
 // @f4 0x141498900
 namespace f4m_141498900 {
-unsigned int FUN_14149fe80(void* object);
-
-// src: reasoned; true when the index is below FUN_14149fe80's count. Name unknown.
-bool FUN_141498900(void* object, unsigned int index)
+namespace Json {
+class Value
 {
-    return index < FUN_14149fe80(object);
+public:
+    unsigned int size() const;
+    bool isValidIndex(unsigned int index) const;
+};
+
+// src: PC_PDB_2019 0x141498900
+bool Value::isValidIndex(unsigned int index) const
+{
+    return index < size();
+}
 }
 }   // namespace f4m_141498900
 

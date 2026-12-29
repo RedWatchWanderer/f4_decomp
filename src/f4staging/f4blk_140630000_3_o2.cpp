@@ -425,17 +425,21 @@ void FUN_1406333f0()
 
 // @f4 0x140633430
 namespace f4m_140633430 {
-// Does nothing (an empty override or callback).
-void FUN_140633430()
+namespace HavokSystem {
+// src: PC_PDB_2019 0x140633430
+void SetupEventSinks()
 {
+}
 }
 }   // namespace f4m_140633430
 
 // @f4 0x140633440
 namespace f4m_140633440 {
-// Does nothing (an empty override or callback).
-void FUN_140633440()
+namespace HavokSystem {
+// src: PC_PDB_2019 0x140633440
+void ApplyINISettings()
 {
+}
 }
 }   // namespace f4m_140633440
 
@@ -963,32 +967,36 @@ int* FUN_140633ae0(ObjectHolder* holder, int* result, int index, int value)
 
 // @f4 0x140633b20
 namespace f4m_140633b20 {
-// The stream state reached through the writer's +0x10 slot.  src: reasoned name
-struct Inner
+class BSFile
 {
-    uint8_t pad000[0x60];
-    int32_t field60;    // +0x60
-    uint8_t pad064[0x11c];
-    int32_t field180;   // +0x180
+public:
+    virtual ~BSFile();
+
+    char pad08[0x58];
+    int iAuxTrueFilePos;   // 0x60
+    char pad64[0x11c];
+    unsigned __int64 uiTrueFilePos;   // 0x180
 };
 
-// The writer holding the stream state.  src: reasoned name
-struct Writer
+class HavokFileStreambufWriter
 {
-    uint8_t pad000[0x10];
-    Inner*  field10;    // +0x10
+public:
+    virtual ~HavokFileStreambufWriter();
+    virtual int tell() const;   // slot 9 in the game
+
+    char pad08[0x8];
+    BSFile* pFile;   // 0x10
 };
 
-// Returns the stream's current position, or its stored position when unset.
-// src: reasoned name
-int32_t FUN_140633b20(Writer* self)
+// src: PC_PDB_2019 0x140633b20
+int HavokFileStreambufWriter::tell() const
 {
-    Inner* p = self->field10;
+    BSFile* p = pFile;
     if (p != NULL)
     {
-        int32_t v = p->field60;
+        int32_t v = p->iAuxTrueFilePos;
         if (v == -1)
-            v = p->field180;
+            v = p->uiTrueFilePos;
         return v;
     }
     return 0;

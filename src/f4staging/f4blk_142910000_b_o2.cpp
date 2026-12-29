@@ -337,36 +337,44 @@ ShaderDefine* FUN_14291b550(unsigned flags, ShaderDefine* defines)
 
 // @f4 0x14291b990
 namespace f4m_14291b990 {
-uint32_t FUN_14291b990(uint32_t value)
+namespace BSUtilityShaderMacros {
+// src: PC_PDB_2019 0x14291b990
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value & 0xf7a5ffdf;
+    return auiID & 0xf7a5ffdf;
+}
 }
 }   // namespace f4m_14291b990
 
 // @f4 0x14291b9a0
 namespace f4m_14291b9a0 {
-uint32_t FUN_14291b9a0(uint32_t flags)
+namespace BSUtilityShaderMacros {
+// src: PC_PDB_2019 0x14291b9a0
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    flags &= 0xfffffffb;
-    if ((flags & 0x20000000) != 0)
-        flags &= 0xfffffff7;
-    flags &= 0xfffffb8f;
-    if ((flags & 0x800000) != 0 && (flags & 0x200000) != 0)
+    auiID &= 0xfffffffb;
+    if ((auiID & 0x20000000) != 0)
+        auiID &= 0xfffffff7;
+    auiID &= 0xfffffb8f;
+    if ((auiID & 0x800000) != 0 && (auiID & 0x200000) != 0)
     {
-        flags &= 0xff5fffff;
-        return flags;
+        auiID &= 0xff5fffff;
+        return auiID;
     }
-    flags &= 0xff7fffff;
-    return flags;
+    auiID &= 0xff7fffff;
+    return auiID;
+}
 }
 }   // namespace f4m_14291b9a0
 
 // @f4 0x14291b9e0
 namespace f4m_14291b9e0 {
-// src: reasoned - constant getter
-int FUN_14291b9e0()
+namespace BSUtilityShaderMacros {
+// src: PC_PDB_2019 0x14291b9e0
+unsigned int GetShaderVersion()
 {
     return 0x25;
+}
 }
 }   // namespace f4m_14291b9e0
 
@@ -495,12 +503,11 @@ uint32_t FUN_14291bbd0(uint32_t kind)
 
 // @f4 0x14291bc40
 namespace f4m_14291bc40 {
-// FUN_14291bc40: returns the name of a shader constant by its index; an index without a name gets the text asking
-// for the constant to be added.
-
-const char* FUN_14291bc40(uint32_t index)
+namespace BSParticleShaderPixelConstants {
+// src: PC_PDB_2019 0x14291bc40
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index)
+    switch (auiIndex)
     {
     case 0:
         return "ColorScale";
@@ -508,14 +515,17 @@ const char* FUN_14291bc40(uint32_t index)
         return "Add-your-constant-to-BSLightingShaderPixelConstants::GetString()";
     }
 }
+}
 }   // namespace f4m_14291bc40
 
 // @f4 0x14291bc60
 namespace f4m_14291bc60 {
-// Returns 1 when the given value is zero, 0 otherwise.
-int FUN_14291bc60(int value)
+namespace BSParticleShaderPixelConstants {
+// src: PC_PDB_2019 0x14291bc60
+unsigned int GetSize(unsigned int auiIndex, unsigned int)
 {
-    return value == 0;
+    return auiIndex == 0;
+}
 }
 }   // namespace f4m_14291bc60
 
@@ -523,16 +533,18 @@ int FUN_14291bc60(int value)
 namespace f4m_14291bc70 {
 extern const char DAT_14309ead0[];
 
-// The name of texture slot index (0 "SourceTexture", 1 "GrayscaleTexture").
-const char* FUN_14291bc70(uint32_t index)
+namespace BSParticleShaderSamplers {
+// src: PC_PDB_2019 0x14291bc70
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "SourceTexture";
     case 1:
         return "GrayscaleTexture";
     }
     return DAT_14309ead0;
+}
 }
 }   // namespace f4m_14291bc70
 
@@ -588,30 +600,39 @@ ShaderMacro* FUN_14291bca0(unsigned int a_variant, ShaderMacro* a_defines)
 
 // @f4 0x14291bdb0
 namespace f4m_14291bdb0 {
-uint32_t FUN_14291bdb0(uint32_t value)
+namespace BSParticleShaderMacros {
+// src: PC_PDB_2019 0x14291bdb0
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    uint32_t result = value;
-    if (value - 1 <= 2)
+    uint32_t result = auiID;
+    if (auiID - 1 <= 2)
     {
         result = 0;
     }
     return result;
 }
+}
 }   // namespace f4m_14291bdb0
 
 // @f4 0x14291bdd0
 namespace f4m_14291bdd0 {
-// Returns argument 1 unchanged.
-int FUN_14291bdd0(int value) { return value; }
+namespace BSParticleShaderMacros {
+// src: PC_PDB_2019 0x14291bdd0
+unsigned int GetPixelShaderID(unsigned int auiID)
+{
+    return auiID;
+}
+}
 }   // namespace f4m_14291bdd0
 
 // @f4 0x14291bde0
 namespace f4m_14291bde0 {
-// mov eax, 7. // src: reasoned name
-
-int FUN_14291bde0(void)
+namespace BSParticleShaderMacros {
+// src: PC_PDB_2019 0x14291bde0
+unsigned int GetShaderVersion()
 {
     return 7;
+}
 }
 }   // namespace f4m_14291bde0
 

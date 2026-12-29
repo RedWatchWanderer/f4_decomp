@@ -742,25 +742,31 @@ uint64_t FUN_140d55d60(uint64_t arg1)
 
 // @f4 0x140d55e40
 namespace f4m_140d55e40 {
-// SceneGraph // src: RTTI (class, vtable slot 68); field names and offsets // src: PDB 1.10.155
-struct SceneGraph {
-    char pad[0x160];                // BSSceneGraph base (fallback near distance lives there)
-    float fCustomNearDistance;      // src: PDB 1.10.155
-    float fCustomFarDistance;       // src: PDB 1.10.155
-    bool bCustomNearDistanceActive; // src: PDB 1.10.155
-    bool bCustomFarDistanceActive;  // src: PDB 1.10.155
+class BSSceneGraph
+{
+public:
+    virtual ~BSSceneGraph();
+    virtual float GetNearDistance();   // slot 68 in the game
+
+    char pad08[0x158];
 };
 
-// BSSceneGraph::GetNearDistance // src: PDB 1.10.155
-float FUN_141cde7f0(SceneGraph* graph);
-
-// SceneGraph::GetNearDistance // src: RTTI (SceneGraph, vtable slot 68)
-// Returns the custom near distance while it is active, otherwise the base graph's near distance.
-float FUN_140d55e40(SceneGraph* graph)
+class SceneGraph : public BSSceneGraph
 {
-    if (graph->bCustomNearDistanceActive)
-        return graph->fCustomNearDistance;
-    return FUN_141cde7f0(graph);
+public:
+    virtual float GetNearDistance();   // slot 68 in the game
+
+    float fCustomNearDistance;   // 0x160
+    char pad164[0x4];
+    bool bCustomNearDistanceActive;   // 0x168
+};
+
+// src: PC_PDB_2019 0x140d55e40
+float SceneGraph::GetNearDistance()
+{
+    if (bCustomNearDistanceActive)
+        return fCustomNearDistance;
+    return BSSceneGraph::GetNearDistance();
 }
 }   // namespace f4m_140d55e40
 

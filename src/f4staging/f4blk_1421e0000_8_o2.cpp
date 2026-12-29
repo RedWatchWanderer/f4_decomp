@@ -475,8 +475,19 @@ namespace Scaleform { namespace Render
 
 // @f4 0x1421e84a0
 namespace f4m_1421e84a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421e84a0() {
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase
+{
+public:
+    void SetDirtyFlag();
+};
+
+// src: PC_PDB_2019 0x1421e84a0
+void DisplayObjectBase::SetDirtyFlag()
+{
+}
+}
 }
 }   // namespace f4m_1421e84a0
 

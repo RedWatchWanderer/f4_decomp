@@ -883,22 +883,45 @@ float FUN_1403dafc0(const void* self)
 
 // @f4 0x1403dafd0
 namespace f4m_1403dafd0 {
-struct Obj {
-    char m_pad_0x0[0x110];
-    void* m_value;
+class TESObjectCELL;
+
+class TESWaterSystem
+{
+public:
+    TESObjectCELL* GetLastWaterCell();
+
+    char pad00[0x110];
+    TESObjectCELL* pLastWaterCell;   // 0x110
 };
 
-void* FUN_1403dafd0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1403dafd0
+TESObjectCELL* TESWaterSystem::GetLastWaterCell()
+{
+    return pLastWaterCell;
+}
 }   // namespace f4m_1403dafd0
 
 // @f4 0x1403dafe0
 namespace f4m_1403dafe0 {
-struct Obj {
-    char m_pad_0x0[0xd0];
-    void* m_value;
+struct LOADED_CELL_DATA;
+
+class TESObjectCELL
+{
+public:
+    virtual ~TESObjectCELL();
+private:
+    LOADED_CELL_DATA* GetLoadedData();
+
+public:
+    char pad08[0xc8];
+    LOADED_CELL_DATA* pLoadedData;   // 0xD0
 };
 
-void* FUN_1403dafe0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1403dafe0
+LOADED_CELL_DATA* TESObjectCELL::GetLoadedData()
+{
+    return pLoadedData;
+}
 }   // namespace f4m_1403dafe0
 
 // @f4 0x1403daff0

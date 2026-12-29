@@ -16,10 +16,22 @@ void FUN_140e11710(void* apArg1)
 
 // @f4 0x140e11730
 namespace f4m_140e11730 {
-// src: reasoned — constant 1
-int FUN_140e11730()
+class BGSEquipSlot;
+
+namespace MagicSystem {
+enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
+}
+
+class Actor
 {
-    return 1;
+public:
+    MagicSystem::CastingSource GetMagicCastingSource(const BGSEquipSlot* apEquipSlot) const;
+};
+
+// src: PC_PDB_2019 0x140e11730
+MagicSystem::CastingSource Actor::GetMagicCastingSource(const BGSEquipSlot* apEquipSlot) const
+{
+    return MagicSystem::RIGHT_HAND;
 }
 }   // namespace f4m_140e11730
 

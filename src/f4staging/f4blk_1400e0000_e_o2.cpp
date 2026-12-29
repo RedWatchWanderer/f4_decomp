@@ -274,8 +274,16 @@ void CompleteOperation(void* self)
 
 // @f4 0x1400ee4c0
 namespace f4m_1400ee4c0 {
-// Does nothing (an empty override or callback).
-void FUN_1400ee4c0()
+class QueuedHead
+{
+public:
+    virtual ~QueuedHead();
+private:
+    virtual void DoOnTaskFinished();   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1400ee4c0
+void QueuedHead::DoOnTaskFinished()
 {
 }
 }   // namespace f4m_1400ee4c0
@@ -410,8 +418,15 @@ unsigned int FUN_1400ee610(unsigned __int64 auiArg0)
 
 // @f4 0x1400ee620
 namespace f4m_1400ee620 {
-// Does nothing (an empty override or callback).
-void FUN_1400ee620()
+class AttachDistant3DTask
+{
+public:
+    virtual ~AttachDistant3DTask();
+    virtual void Finish();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1400ee620
+void AttachDistant3DTask::Finish()
 {
 }
 }   // namespace f4m_1400ee620
@@ -687,12 +702,23 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::
 
 // @f4 0x1400eeaa0
 namespace f4m_1400eeaa0 {
-struct Obj {
-    char m_pad_0x0[0x2d0];
-    void* m_value;
+class BGSModelMaterialSwap;
+
+class TESObjectWEAP
+{
+public:
+    virtual ~TESObjectWEAP();
+    BGSModelMaterialSwap* Get1stPersonModel() const;
+
+    char pad08[0x2c8];
+    BGSModelMaterialSwap* p1stPersonModel;   // 0x2D0
 };
 
-void* FUN_1400eeaa0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1400eeaa0
+BGSModelMaterialSwap* TESObjectWEAP::Get1stPersonModel() const
+{
+    return p1stPersonModel;
+}
 }   // namespace f4m_1400eeaa0
 
 // @f4 0x1400eeab0

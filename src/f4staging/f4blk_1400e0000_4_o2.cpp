@@ -208,8 +208,14 @@ uint32_t ExchangeThreadStateValue(void *context, uint32_t value) {
 
 // @f4 0x1400e4b50
 namespace f4m_1400e4b50 {
-// Does nothing (an empty override or callback).
-void FUN_1400e4b50()
+class ModelLoader
+{
+public:
+    void DisplayBackgroundLoadDebugText(int aiFontHeight, int* aiLeftHeight, int* aiRightHeight, bool abShowList);
+};
+
+// src: PC_PDB_2019 0x1400e4b50
+void ModelLoader::DisplayBackgroundLoadDebugText(int aiFontHeight, int* aiLeftHeight, int* aiRightHeight, bool abShowList)
 {
 }
 }   // namespace f4m_1400e4b50

@@ -697,24 +697,35 @@ void FUN_142389ab0(Object* apThis)
 
 // @f4 0x142389b70
 namespace f4m_142389b70 {
-struct Member40
+namespace Scaleform {
+namespace Render {
+class StrokePath
 {
-	char data[0x8];
+public:
+    bool ClosePath();
+
+    char pad00[0x28];
 };
 
-struct Object
+class StrokerAA
 {
-	char pad00[0x38];
-	unsigned char u38;
-	char pad39[0x7];
-	Member40 k40;
-};
-void FUN_1423868f0(void* apThis);
+public:
+    virtual ~StrokerAA();
+    virtual void ClosePath();   // slot 5 in the game
 
-void FUN_142389b70(Object* apThis)
+    char pad08[0x30];
+    bool Closed;   // 0x38
+    char pad39[0x7];
+    StrokePath Path;   // 0x40
+};
+
+// src: PC_PDB_2019 0x142389b70
+void StrokerAA::ClosePath()
 {
-	FUN_1423868f0(&apThis->k40);
-	apThis->u38 = 1;
+    Path.ClosePath();
+    Closed = true;
+}
+}
 }
 }   // namespace f4m_142389b70
 

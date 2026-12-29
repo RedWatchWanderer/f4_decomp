@@ -364,9 +364,19 @@ void* FUN_1428d06d0(void* apArg1, int apArg2)
 
 // @f4 0x1428d0740
 namespace f4m_1428d0740 {
-extern uint8_t DAT_146733409;
+class ImageSpaceEffectRefraction;
 
-uint32_t FUN_1428d0740()
+extern bool DAT_146733409;   // ImageSpaceEffectRefraction::bActive
+
+class ImageSpaceEffectRefraction
+{
+public:
+    virtual ~ImageSpaceEffectRefraction();
+    virtual bool IsActive() const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1428d0740
+bool ImageSpaceEffectRefraction::IsActive() const
 {
     return DAT_146733409;
 }

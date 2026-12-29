@@ -20,13 +20,20 @@ DispatchObject141c77000* FUN_141c77000(DispatchObject141c77000* self)
 
 // @f4 0x141c77030
 namespace f4m_141c77030 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c76e30();
+class NiObject;
 
-void FUN_141c77030(void)
+class NiPSysPositionModifier
 {
-    FUN_141c76e30();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysPositionModifier {
+// src: PC_PDB_2019 0x141c77030
+NiObject* Create()
+{
+    return NiPSysPositionModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c77030
 
@@ -119,23 +126,49 @@ void FUN_141c771a0(NiPSysRadialFieldModifier* self, NiStream* stream)
 
 // @f4 0x141c771f0
 namespace f4m_141c771f0 {
-void FUN_141c80410();
+class NiStream;
 
-void FUN_141c771f0(void)
+class NiPSysFieldModifier
 {
-    FUN_141c80410();
-    return;
+public:
+    virtual ~NiPSysFieldModifier();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiPSysRadialFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c771f0
+void NiPSysRadialFieldModifier::LinkObject(NiStream& kStream)
+{
+    NiPSysFieldModifier::LinkObject(kStream);
 }
 }   // namespace f4m_141c771f0
 
 // @f4 0x141c77200
 namespace f4m_141c77200 {
-void FUN_141c80450();
+class NiStream;
 
-void FUN_141c77200(void)
+class NiPSysFieldModifier
 {
-    FUN_141c80450();
-    return;
+public:
+    virtual ~NiPSysFieldModifier();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysRadialFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c77200
+bool NiPSysRadialFieldModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c77200
 
@@ -309,13 +342,20 @@ NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : value(0)
 
 // @f4 0x141c77b70
 namespace f4m_141c77b70 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c77280();
+class NiObject;
 
-void FUN_141c77b70(void)
+class NiPSysRadialFieldModifier
 {
-    FUN_141c77280();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysRadialFieldModifier {
+// src: PC_PDB_2019 0x141c77b70
+NiObject* Create()
+{
+    return NiPSysRadialFieldModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c77b70
 
@@ -387,56 +427,121 @@ extern "C" void FUN_141c77c00(Cls_141c77c00* self, float v)
 
 // @f4 0x141c77d10
 namespace f4m_141c77d10 {
-void FUN_141ba6580();
+class NiStream;
 
-void FUN_141c77d10(void)
+class NiTimeController
 {
-    FUN_141ba6580();
-    return;
+public:
+    virtual ~NiTimeController();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiPSysResetOnLoopCtlr : public NiTimeController
+{
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141c77d10
+void NiPSysResetOnLoopCtlr::LoadBinary(NiStream& kStream)
+{
+    NiTimeController::LoadBinary(kStream);
 }
 }   // namespace f4m_141c77d10
 
 // @f4 0x141c77d20
 namespace f4m_141c77d20 {
-void FUN_141ba6680();
+class NiStream;
 
-void FUN_141c77d20(void)
+class NiTimeController
 {
-    FUN_141ba6680();
-    return;
+public:
+    virtual ~NiTimeController();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiPSysResetOnLoopCtlr : public NiTimeController
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c77d20
+void NiPSysResetOnLoopCtlr::LinkObject(NiStream& kStream)
+{
+    NiTimeController::LinkObject(kStream);
 }
 }   // namespace f4m_141c77d20
 
 // @f4 0x141c77d30
 namespace f4m_141c77d30 {
-void FUN_141ba66e0();
+class NiStream;
 
-void FUN_141c77d30(void)
+class NiTimeController
 {
-    FUN_141ba66e0();
-    return;
+public:
+    virtual ~NiTimeController();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysResetOnLoopCtlr : public NiTimeController
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c77d30
+bool NiPSysResetOnLoopCtlr::RegisterStreamables(NiStream& kStream)
+{
+    return NiTimeController::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c77d30
 
 // @f4 0x141c77d40
 namespace f4m_141c77d40 {
-void FUN_141ba6730();
+class NiStream;
 
-void FUN_141c77d40(void)
+class NiTimeController
 {
-    FUN_141ba6730();
-    return;
+public:
+    virtual ~NiTimeController();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class NiPSysResetOnLoopCtlr : public NiTimeController
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141c77d40
+void NiPSysResetOnLoopCtlr::SaveBinary(NiStream& kStream)
+{
+    NiTimeController::SaveBinary(kStream);
 }
 }   // namespace f4m_141c77d40
 
 // @f4 0x141c77d50
 namespace f4m_141c77d50 {
-void FUN_141ba6840();
+class NiObject;
 
-void FUN_141c77d50(void)
+class NiTimeController
 {
-    FUN_141ba6840();
-    return;
+public:
+    virtual ~NiTimeController();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class NiPSysResetOnLoopCtlr : public NiTimeController
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c77d50
+bool NiPSysResetOnLoopCtlr::IsEqual(NiObject* pkObject)
+{
+    return NiTimeController::IsEqual(pkObject);
 }
 }   // namespace f4m_141c77d50
 
@@ -577,13 +682,20 @@ bool FUN_141c77eb0(Object* object)
 
 // @f4 0x141c77f00
 namespace f4m_141c77f00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c77d60();
+class NiObject;
 
-void FUN_141c77f00(void)
+class NiPSysResetOnLoopCtlr
 {
-    FUN_141c77d60();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysResetOnLoopCtlr {
+// src: PC_PDB_2019 0x141c77f00
+NiObject* Create()
+{
+    return NiPSysResetOnLoopCtlr::CreateObject();
+}
 }
 }   // namespace f4m_141c77f00
 

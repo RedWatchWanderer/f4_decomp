@@ -365,10 +365,19 @@ GameScript::DelayFunctor::~DelayFunctor()
 
 // @f4 0x1412d4600
 namespace f4m_1412d4600 {
-// Always false (a trivial override).
-bool FUN_1412d4600()
+namespace GameScript {
+class DelayFunctor
+{
+public:
+    virtual ~DelayFunctor();
+    virtual bool WantsRequeue() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1412d4600
+bool DelayFunctor::WantsRequeue() const
 {
     return false;
+}
 }
 }   // namespace f4m_1412d4600
 

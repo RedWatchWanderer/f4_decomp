@@ -550,10 +550,20 @@ void CellLoader::FUN_140678a70() {
 
 // @f4 0x140678ae0
 namespace f4m_140678ae0 {
-extern void FUN_14066c770(bool flag);
-void FUN_140678ae0()
+class BSFaceGenManager
 {
-    FUN_14066c770(true);
+public:
+    void UnloadAllCachedFaceGenData();
+};
+
+namespace BSFaceGenDB {
+void FlushReleases(bool abAllBuckets);
+}
+
+// src: PC_PDB_2019 0x140678ae0
+void BSFaceGenManager::UnloadAllCachedFaceGenData()
+{
+    BSFaceGenDB::FlushReleases(true);
 }
 }   // namespace f4m_140678ae0
 

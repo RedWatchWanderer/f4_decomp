@@ -5,27 +5,32 @@
 
 // @f4 0x1404bd8e0
 namespace f4m_1404bd8e0 {
-extern float DAT_142c48d60;
-extern float DAT_142c5442c;
+extern float DAT_142c48d60;   // 1.0f
+extern float DAT_142c5442c;   // 0.1f
 
-struct Object
+class BGSSoundCategory
 {
-    uint8_t unknown000[0x5c];
-    float value;
+public:
+    virtual ~BGSSoundCategory();
+    void SetMinFrequencyMult(float afMultiplier);
+
+    char pad08[0x54];
+    float fMinFrequencyMult;   // 0x5C
 };
 
-void FUN_1404bd8e0(Object* object, float value)
+// src: PC_PDB_2019 0x1404bd8e0
+void BGSSoundCategory::SetMinFrequencyMult(float afMultiplier)
 {
-    if (value > DAT_142c48d60)
+    if (afMultiplier > DAT_142c48d60)
     {
-        object->value = DAT_142c48d60;
+        fMinFrequencyMult = DAT_142c48d60;
         return;
     }
-    if (value < DAT_142c5442c)
+    if (afMultiplier < DAT_142c5442c)
     {
-        object->value = DAT_142c5442c;
+        fMinFrequencyMult = DAT_142c5442c;
         return;
     }
-    object->value = value;
+    fMinFrequencyMult = afMultiplier;
 }
 }   // namespace f4m_1404bd8e0

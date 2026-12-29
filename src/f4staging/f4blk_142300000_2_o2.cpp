@@ -426,8 +426,24 @@ bool ZlibImageSource::Decode(Render::ImageData* pdest, CopyScanline copyScanline
 
 // @f4 0x1423026b0
 namespace f4m_1423026b0 {
-// Returns zero.
-int FUN_1423026b0() { return 0; }
+namespace Scaleform {
+namespace Render {
+class Image;
+
+class FileImageSource
+{
+public:
+    virtual ~FileImageSource();
+    virtual Image* GetAsImage();   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1423026b0
+Image* FileImageSource::GetAsImage()
+{
+    return NULL;
+}
+}
+}
 }   // namespace f4m_1423026b0
 
 // @f4 0x1423026c0
@@ -441,84 +457,163 @@ void* FUN_1423026c0(void* object)
 
 // @f4 0x1423026d0
 namespace f4m_1423026d0 {
-// Returns its argument unchanged.
-void* FUN_1423026d0(void* object)
+namespace Scaleform {
+namespace Render {
+class MemoryBufferImage
 {
-    return object;
+public:
+    virtual ~MemoryBufferImage();
+    virtual MemoryBufferImage* GetAsMemoryImage();   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x1423026d0
+MemoryBufferImage* MemoryBufferImage::GetAsMemoryImage()
+{
+    return this;
+}
+}
 }
 }   // namespace f4m_1423026d0
 
 // @f4 0x1423026e0
 namespace f4m_1423026e0 {
-struct Object_1423026e0
+namespace Scaleform {
+namespace Render {
+enum ImageFormat : int;
+
+class FileImageSource
 {
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
+public:
+    virtual ~FileImageSource();
+    virtual ImageFormat GetFormat() const;   // slot 4 in the game
+
+    char pad08[0x8];
+    ImageFormat Format;   // 0x10
 };
 
-// Returns the 32-bit field at offset 0x10.
-uint32_t FUN_1423026e0(const Object_1423026e0* object)
+// src: PC_PDB_2019 0x1423026e0
+ImageFormat FileImageSource::GetFormat() const
 {
-    return object->value;
+    return Format;
+}
+}
 }
 }   // namespace f4m_1423026e0
 
 // @f4 0x1423026f0
 namespace f4m_1423026f0 {
-struct Object_1423026f0
+namespace Scaleform {
+namespace Render {
+enum ImageFormat : int;
+
+class MemoryBufferImage
 {
-    uint8_t unk00[0x28];
-    uint32_t value; // 0x28
+public:
+    virtual ~MemoryBufferImage();
+    virtual ImageFormat GetFormat() const;   // slot 4 in the game
+
+    char pad08[0x20];
+    ImageFormat Format;   // 0x28
 };
 
-// Returns the 32-bit field at offset 0x28.
-uint32_t FUN_1423026f0(const Object_1423026f0* object)
+// src: PC_PDB_2019 0x1423026f0
+ImageFormat MemoryBufferImage::GetFormat() const
 {
-    return object->value;
+    return Format;
+}
+}
 }
 }   // namespace f4m_1423026f0
 
 // @f4 0x142302700
 namespace f4m_142302700 {
-struct Object
+namespace Scaleform {
+class MemoryHeap;
+}
+
+extern Scaleform::MemoryHeap* DAT_146577eb0;   // Scaleform::Memory::pGlobalHeap
+
+namespace Scaleform {
+namespace Render {
+struct ImageCreateArgs
 {
-    uint8_t unknown000[8];
-    void* unknown008;
+    Scaleform::MemoryHeap* GetHeap() const;
+
+    char pad00[0x8];
+    Scaleform::MemoryHeap* pHeap;   // 0x8
 };
 
-extern void* DAT_146577eb0;
-
-void* FUN_142302700(Object* object)
+// src: PC_PDB_2019 0x142302700
+Scaleform::MemoryHeap* ImageCreateArgs::GetHeap() const
 {
-    void* result = DAT_146577eb0;
-    if (object->unknown008 != nullptr)
-        result = object->unknown008;
+    Scaleform::MemoryHeap* result = DAT_146577eb0;
+    if (pHeap != NULL)
+        result = pHeap;
     return result;
+}
+}
 }
 }   // namespace f4m_142302700
 
 // @f4 0x142302720
 namespace f4m_142302720 {
-int FUN_142302720(void* self) { return 1; }
+namespace Scaleform {
+namespace Render {
+class MemoryBufferImage
+{
+public:
+    virtual ~MemoryBufferImage();
+    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142302720
+unsigned int MemoryBufferImage::GetMipmapCount() const
+{
+    return 1;
+}
+}
+}
 }   // namespace f4m_142302720
 
 // @f4 0x142302730
 namespace f4m_142302730 {
-int FUN_142302730(void* self) { return 1; }
+namespace Scaleform {
+namespace GFx {
+class ZlibImageSource
+{
+public:
+    virtual ~ZlibImageSource();
+    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x142302730
+unsigned int ZlibImageSource::GetMipmapCount() const
+{
+    return 1;
+}
+}
+}
 }   // namespace f4m_142302730
 
 // @f4 0x142302740
 namespace f4m_142302740 {
-// FUN_142302740: returns the pointer field at offset 0x10.
-// src: reasoned name from the field access shape.
-struct Unk142302740 {
-    void* f00;
-    void* f08;
-    void* value10;
+namespace Scaleform {
+namespace Render {
+class ImageScanlineBufferImpl
+{
+public:
+    unsigned char* GetReadBuffer() const;
+
+    char pad00[0x10];
+    unsigned char* pReadScanline;   // 0x10
 };
 
-void* FUN_142302740(Unk142302740* self) {
-    return self->value10;
+// src: PC_PDB_2019 0x142302740
+unsigned char* ImageScanlineBufferImpl::GetReadBuffer() const
+{
+    return pReadScanline;
+}
+}
 }
 }   // namespace f4m_142302740
 
@@ -605,31 +700,47 @@ Arg1* FUN_142302780(Object* apThis, Arg1* apArg1)
 
 // @f4 0x142302790
 namespace f4m_142302790 {
-struct Object_142302790
+namespace Scaleform {
+namespace Render {
+class FileImageSource
 {
-    uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
+public:
+    virtual ~FileImageSource();
+    virtual unsigned int GetUse() const;   // slot 13 in the game
+
+    char pad08[0x14];
+    unsigned int Use;   // 0x1C
 };
 
-// Returns the 32-bit field at offset 0x1C.
-uint32_t FUN_142302790(const Object_142302790* object)
+// src: PC_PDB_2019 0x142302790
+unsigned int FileImageSource::GetUse() const
 {
-    return object->value;
+    return Use;
+}
+}
 }
 }   // namespace f4m_142302790
 
 // @f4 0x1423027a0
 namespace f4m_1423027a0 {
-struct Object_1423027a0
+namespace Scaleform {
+namespace Render {
+class MemoryBufferImage
 {
-    uint8_t unk00[0x34];
-    uint32_t value; // 0x34
+public:
+    virtual ~MemoryBufferImage();
+    virtual unsigned int GetUse() const;   // slot 12 in the game
+
+    char pad08[0x2c];
+    unsigned int Use;   // 0x34
 };
 
-// Returns the 32-bit field at offset 0x34.
-uint32_t FUN_1423027a0(const Object_1423027a0* object)
+// src: PC_PDB_2019 0x1423027a0
+unsigned int MemoryBufferImage::GetUse() const
 {
-    return object->value;
+    return Use;
+}
+}
 }
 }   // namespace f4m_1423027a0
 

@@ -5,30 +5,60 @@
 
 // @f4 0x1404eae70
 namespace f4m_1404eae70 {
-void FUN_1404eaed0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+struct SCRIPT_LINE;
+struct SCRIPT_PARAMETER;
+class ScriptCompileData;
 
-void FUN_1404eae70(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+class ScriptCompiler
 {
-	FUN_1404eaed0(auiArg0, auiArg1, auiArg2, auiArg3, 1, 0);
+public:
+    static bool MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData, bool abIsMessageBox, bool abStringOnly);
+    static bool MessageBoxCompile(unsigned short asParamCount, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData);
+};
+
+// src: PC_PDB_2019 0x1404eae70
+bool ScriptCompiler::MessageBoxCompile(unsigned short asParamCount, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData)
+{
+    return ScriptCompiler::MessageBoxCompile(asParamCount, apParameters, apScriptLine, apCompileData, true, false);
 }
 }   // namespace f4m_1404eae70
 
 // @f4 0x1404eae90
 namespace f4m_1404eae90 {
-void FUN_1404eaed0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+struct SCRIPT_LINE;
+struct SCRIPT_PARAMETER;
+class ScriptCompileData;
 
-void FUN_1404eae90(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+class ScriptCompiler
 {
-	FUN_1404eaed0(auiArg0, auiArg1, auiArg2, auiArg3, 0, 0);
+public:
+    static bool MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData, bool abIsMessageBox, bool abStringOnly);
+    static bool MessageCompile(unsigned short asParamCount, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData);
+};
+
+// src: PC_PDB_2019 0x1404eae90
+bool ScriptCompiler::MessageCompile(unsigned short asParamCount, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData)
+{
+    return MessageBoxCompile(asParamCount, apParameters, apScriptLine, apCompileData, false, false);
 }
 }   // namespace f4m_1404eae90
 
 // @f4 0x1404eaeb0
 namespace f4m_1404eaeb0 {
-void FUN_1404eaed0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+struct SCRIPT_LINE;
+struct SCRIPT_PARAMETER;
+class ScriptCompileData;
 
-void FUN_1404eaeb0(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+class ScriptCompiler
 {
-	FUN_1404eaed0(auiArg0, auiArg1, auiArg2, auiArg3, 0, 1);
+public:
+    static bool MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData, bool abIsMessageBox, bool abStringOnly);
+    static bool OldMessageCompile(unsigned short asParamCount, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData);
+};
+
+// src: PC_PDB_2019 0x1404eaeb0
+bool ScriptCompiler::OldMessageCompile(unsigned short asParamCount, const SCRIPT_PARAMETER* apParameters, SCRIPT_LINE* apScriptLine, ScriptCompileData* apCompileData)
+{
+    return MessageBoxCompile(asParamCount, apParameters, apScriptLine, apCompileData, false, true);
 }
 }   // namespace f4m_1404eaeb0

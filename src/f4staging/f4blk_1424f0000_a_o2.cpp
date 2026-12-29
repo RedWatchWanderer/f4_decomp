@@ -69,23 +69,31 @@ void BSNavmeshCoverEdge::SetExtendEdge(bool abExtendLeft, bool abExtendRight)
 
 // @f4 0x1424fa110
 namespace f4m_1424fa110 {
-// The bit-field description: which bits the caller owns and where the value goes.
-struct DataMask {
-    uint32_t clearMask;
-    uint32_t position;
-};
-
-// A record whose data word is updated inside a bit field.
-struct MaskedData {
-    uint16_t unk00;
-    uint16_t unk02;
-    uint32_t value;
-};
-
-// Clear the caller's bits of the data word and store the shifted value there.
-void FUN_1424fa110(MaskedData* self, uint32_t data, const DataMask* mask)
+class BSNavmeshCoverEdgeBase
 {
-    self->value = (self->value & ~mask->clearMask) | (data << mask->position);
+public:
+    struct BitMask
+    {
+        unsigned int uiMask;   // 0x0
+        unsigned int uiPosition;   // 0x4
+    };
+
+};
+
+class BSNavmeshCoverEdge
+{
+protected:
+    void SetData(unsigned int auiData, const BSNavmeshCoverEdgeBase::BitMask& arBitMask);
+
+public:
+    char pad00[0x4];
+    unsigned int uiData;   // 0x4
+};
+
+// src: PC_PDB_2019 0x1424fa110
+void BSNavmeshCoverEdge::SetData(unsigned int auiData, const BSNavmeshCoverEdgeBase::BitMask& arBitMask)
+{
+    uiData = (uiData & ~arBitMask.uiMask) | (auiData << arBitMask.uiPosition);
 }
 }   // namespace f4m_1424fa110
 
@@ -575,12 +583,17 @@ bool FindOverlappingEdgeRange(const EdgeMesh* mesh, uint16_t edge, const NavPoin
 
 // @f4 0x1424fa9e0
 namespace f4m_1424fa9e0 {
-void* FUN_1424faa00(void* object, uint16_t from, uint16_t to, void* first, void* second);
+class BSNavmesh;
+class NiPoint3;
 
-// Calls FUN_1424faa00 with the same 16-bit id as both its start and end ids.
-void* FUN_1424fa9e0(void* object, uint16_t id, void* first, void* second)
+namespace BSNavmeshCoverUtilities {
+void GetCoverEdgeVertices(const BSNavmesh* apNavmesh, unsigned short ausCoverEdgeStartIndex, unsigned short ausCoverEdgeEndIndex, NiPoint3& arLeftVertex, NiPoint3& arRightVertex);
+
+// src: PC_PDB_2019 0x1424fa9e0
+void GetCoverEdgeVertices(const BSNavmesh* apNavmesh, unsigned short ausCoverEdgeIndex, NiPoint3& arLeftVertex, NiPoint3& arRightVertex)
 {
-    return FUN_1424faa00(object, id, id, first, second);
+    f4m_1424fa9e0::BSNavmeshCoverUtilities::GetCoverEdgeVertices(apNavmesh, ausCoverEdgeIndex, ausCoverEdgeIndex, arLeftVertex, arRightVertex);
+}
 }
 }   // namespace f4m_1424fa9e0
 

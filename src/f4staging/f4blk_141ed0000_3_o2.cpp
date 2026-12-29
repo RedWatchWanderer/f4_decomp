@@ -371,20 +371,29 @@ uint64_t * FUN_141ed3720(uint64_t *argument1,int64_t argument2)
 
 // @f4 0x141ed3770
 namespace f4m_141ed3770 {
-struct Object;
+class hkbContext;
 
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
-    unsigned char m69; // +0x69
+public:
+    char m_bool;   // 0x0
 };
 
-
-int FUN_141ed3770(Object* apArg1)
+class hkbEventDrivenModifier
 {
-    apArg1->m69 = apArg1->m68;
-    return apArg1->m68;
+public:
+    virtual ~hkbEventDrivenModifier();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
+
+    char pad08[0x60];
+    hkBool m_activeByDefault;   // 0x68
+    hkBool m_isActive;   // 0x69
+};
+
+// src: PC_PDB_2019 0x141ed3770
+void hkbEventDrivenModifier::activate(const hkbContext& context)
+{
+    m_isActive.m_bool = m_activeByDefault.m_bool;
 }
 }   // namespace f4m_141ed3770
 

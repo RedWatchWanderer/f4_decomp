@@ -132,17 +132,33 @@ void FUN_1403ef280(void* self, float value, uint8_t flag)
 
 // @f4 0x1403ef2d0
 namespace f4m_1403ef2d0 {
-struct Record_1403ef2d0
+class ActorValueInfo;
+
+class BGSDamageType
 {
-    unsigned __int64 field00, field08, field10, field18;
-    void* object;
+public:
+    struct Data
+    {
+        ActorValueInfo* pResistance;   // 0x0
+    };
+
+    virtual ~BGSDamageType();
+
+    char pad08[0x18];
+    BGSDamageType::Data kData;   // 0x20
 };
 
-extern void FUN_1403ef2e0(void* context, void* object, float amount, bool enabled);
-
-void FUN_1403ef2d0(void* context, const Record_1403ef2d0* record, float amount, bool enabled)
+class TESObjectREFR
 {
-    FUN_1403ef2e0(context, record->object, amount, enabled);
+public:
+    void DamageObject(const ActorValueInfo* apResistance, float afDamage, bool abSelfDamage);
+    void DamageObject(const BGSDamageType& arDamageType, float afDamage, bool abSelfDamage);
+};
+
+// src: PC_PDB_2019 0x1403ef2d0
+void TESObjectREFR::DamageObject(const BGSDamageType& arDamageType, float afDamage, bool abSelfDamage)
+{
+    DamageObject(arDamageType.kData.pResistance, afDamage, abSelfDamage);
 }
 }   // namespace f4m_1403ef2d0
 

@@ -6,7 +6,18 @@
 
 // @f4 0x14282b050
 namespace f4m_14282b050 {
-int FUN_14282b050(void* self) { return 11; }
+class BSLightingShaderMaterialMultiLayerParallax
+{
+public:
+    virtual ~BSLightingShaderMaterialMultiLayerParallax();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14282b050
+unsigned int BSLightingShaderMaterialMultiLayerParallax::GetFeature() const
+{
+    return 11;
+}
 }   // namespace f4m_14282b050
 
 // @f4 0x14282b060
@@ -1378,8 +1389,17 @@ void* FUN_14282bf30(void* apArg1, int apArg2)
 
 // @f4 0x14282bfe0
 namespace f4m_14282bfe0 {
-void* FUN_14282bfe0(void* self) {
-    return self;
+class BSLightingShaderMaterialEnvmap
+{
+public:
+    virtual ~BSLightingShaderMaterialEnvmap();
+    virtual const BSLightingShaderMaterialEnvmap* IsLightingShaderMaterialEnvmap() const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x14282bfe0
+const BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap::IsLightingShaderMaterialEnvmap() const
+{
+    return this;
 }
 }   // namespace f4m_14282bfe0
 

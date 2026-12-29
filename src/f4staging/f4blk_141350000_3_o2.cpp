@@ -508,9 +508,23 @@ void FUN_141353a70(DispatchObject141353a70* self)
 
 // @f4 0x141353a90
 namespace f4m_141353a90 {
-// Does nothing (an empty override or callback).
-void FUN_141353a90()
+namespace BSScript {
+class IVirtualMachine;
+class StackFrame;
+}
+
+namespace GameScript {
+class SavePatcher
 {
+public:
+    virtual ~SavePatcher();
+    virtual void PatchStackFrame(BSScript::StackFrame&, BSScript::IVirtualMachine&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x141353a90
+void SavePatcher::PatchStackFrame(BSScript::StackFrame&, BSScript::IVirtualMachine&)
+{
+}
 }
 }   // namespace f4m_141353a90
 
@@ -689,19 +703,34 @@ void FUN_141353cd0(Object* object)
 
 // @f4 0x141353d10
 namespace f4m_141353d10 {
-struct Object;
-
-struct Object
+namespace GameScript {
+namespace Internal {
+class BroadcastEventManager
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+    void DropAllRunningData();
+
+    char pad00[0x20];
+};
+}
+}
+
+namespace GameScript {
+class SleepEventHandler
+{
+public:
+    virtual ~SleepEventHandler();
+    void DropAllRunningData();
+
+    char pad08[0x18];
+    Internal::BroadcastEventManager EventManager;   // 0x20
 };
 
-void FUN_1412e8980(void*);
-
-void FUN_141353d10(Object* apArg1)
+// src: PC_PDB_2019 0x141353d10
+void SleepEventHandler::DropAllRunningData()
 {
-    FUN_1412e8980(&apArg1->m20);
+    EventManager.DropAllRunningData();
+}
 }
 }   // namespace f4m_141353d10
 

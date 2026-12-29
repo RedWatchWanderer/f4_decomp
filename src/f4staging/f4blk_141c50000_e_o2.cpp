@@ -106,9 +106,17 @@ unsigned int FUN_141c5e0a0(void*, unsigned short auiArg1)
 
 // @f4 0x141c5e150
 namespace f4m_141c5e150 {
-class NiPSysEmitterCtlr;
+class NiInterpolator;
 
-void FUN_141c5e150(NiPSysEmitterCtlr*)
+class NiPSysEmitterCtlr
+{
+public:
+    virtual ~NiPSysEmitterCtlr();
+    virtual void SynchronizePoseInterpolator(NiInterpolator*, unsigned short);   // slot 59 in the game
+};
+
+// src: PC_PDB_2019 0x141c5e150
+void NiPSysEmitterCtlr::SynchronizePoseInterpolator(NiInterpolator*, unsigned short)
 {
 }
 }   // namespace f4m_141c5e150
@@ -517,21 +525,36 @@ bool NiPSysEmitterCtlr::TargetIsRequiredType() const
 
 // @f4 0x141c5e7a0
 namespace f4m_141c5e7a0 {
-class NiPSysEmitterCtlr;
+class NiPSysEmitterCtlr
+{
+public:
+    virtual ~NiPSysEmitterCtlr();
+protected:
+    virtual void SetTargetData();   // slot 65 in the game
+};
 
-void FUN_141c5e7a0(NiPSysEmitterCtlr*)
+// src: PC_PDB_2019 0x141c5e7a0
+void NiPSysEmitterCtlr::SetTargetData()
 {
 }
 }   // namespace f4m_141c5e7a0
 
 // @f4 0x141c5e7b0
 namespace f4m_141c5e7b0 {
-void FUN_141c5d400();
+class NiObject;
 
-void FUN_141c5e7b0(void)
+class NiPSysEmitterCtlr
 {
-    FUN_141c5d400();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysEmitterCtlr {
+// src: PC_PDB_2019 0x141c5e7b0
+NiObject* Create()
+{
+    return NiPSysEmitterCtlr::CreateObject();
+}
 }
 }   // namespace f4m_141c5e7b0
 
@@ -1129,10 +1152,18 @@ float Object_141c5ebb0::FUN_141c5ebb0()
 
 // @f4 0x141c5ebc0
 namespace f4m_141c5ebc0 {
-extern unsigned short DAT_14384bbb0;
+class NiPSysEmitterCtlr;
 
-// Returns the global 16-bit setting value.
-unsigned short FUN_141c5ebc0()
+extern unsigned short DAT_14384bbb0;   // NiPSysEmitterCtlr::sLimitParticlesS
+
+class NiPSysEmitterCtlr
+{
+public:
+    static unsigned short QLimitParticles();
+};
+
+// src: PC_PDB_2019 0x141c5ebc0
+unsigned short NiPSysEmitterCtlr::QLimitParticles()
 {
     return DAT_14384bbb0;
 }

@@ -54,9 +54,15 @@ unsigned char* FUN_141f7b1d0(const void* context, unsigned char* value)
 
 // @f4 0x141f7b1e0
 namespace f4m_141f7b1e0 {
-class hclBendStiffnessConstraintSet;
+class hclBendStiffnessConstraintSet
+{
+public:
+    virtual ~hclBendStiffnessConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f7b1e0(const hclBendStiffnessConstraintSet*)
+// src: PC_PDB_2019 0x141f7b1e0
+unsigned int hclBendStiffnessConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -336,9 +342,15 @@ unsigned char* FUN_141f7b8e0(const void* context, unsigned char* value)
 
 // @f4 0x141f7b8f0
 namespace f4m_141f7b8f0 {
-class hclBendStiffnessConstraintSetMx;
+class hclBendStiffnessConstraintSetMx
+{
+public:
+    virtual ~hclBendStiffnessConstraintSetMx();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f7b8f0(const hclBendStiffnessConstraintSetMx*)
+// src: PC_PDB_2019 0x141f7b8f0
+unsigned int hclBendStiffnessConstraintSetMx::spuElfsSupported() const
 {
     return 0x1u;
 }

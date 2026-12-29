@@ -8,7 +8,15 @@
 
 // @f4 0x1418fe7b0
 namespace f4m_1418fe7b0 {
-void FUN_1418fe7b0()
+class hknpSolverTask
+{
+public:
+    virtual ~hknpSolverTask();
+    virtual void process();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x1418fe7b0
+void hknpSolverTask::process()
 {
 }
 }   // namespace f4m_1418fe7b0

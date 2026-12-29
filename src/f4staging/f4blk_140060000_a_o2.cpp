@@ -881,17 +881,33 @@ AlchemyItem* ConcreteFormFactory<AlchemyItem, static_cast<ENUM_FORM_ID>(48)>::FU
 
 // @f4 0x14006ac30
 namespace f4m_14006ac30 {
-// Returns zero.
-int FUN_14006ac30()
+class TBO_InstanceData;
+
+class TESBoundObject
 {
-    return 0;
+public:
+    virtual ~TESBoundObject();
+    virtual TBO_InstanceData* CreateInstanceData(const TBO_InstanceData*) const;   // slot 86 in the game
+};
+
+// src: PC_PDB_2019 0x14006ac30
+TBO_InstanceData* TESBoundObject::CreateInstanceData(const TBO_InstanceData*) const
+{
+    return NULL;
 }
 }   // namespace f4m_14006ac30
 
 // @f4 0x14006ac40
 namespace f4m_14006ac40 {
-// Reports failure: the call always yields zero.
-int FUN_14006ac40()
+class TESObject
+{
+public:
+    virtual ~TESObject();
+    virtual unsigned int DecRef();   // slot 84 in the game
+};
+
+// src: PC_PDB_2019 0x14006ac40
+unsigned int TESObject::DecRef()
 {
     return 0;
 }
@@ -899,10 +915,19 @@ int FUN_14006ac40()
 
 // @f4 0x14006ac50
 namespace f4m_14006ac50 {
-// Returns zero.
-int FUN_14006ac50()
+class TBO_InstanceData;
+
+class TESBoundObject
 {
-    return 0;
+public:
+    virtual ~TESBoundObject();
+    virtual const TBO_InstanceData* GetBaseInstanceData() const;   // slot 87 in the game
+};
+
+// src: PC_PDB_2019 0x14006ac50
+const TBO_InstanceData* TESBoundObject::GetBaseInstanceData() const
+{
+    return NULL;
 }
 }   // namespace f4m_14006ac50
 
@@ -1129,16 +1154,22 @@ TESFile* AlchemyItem::GetFile(int) {
 
 // @f4 0x14006ad10
 namespace f4m_14006ad10 {
-struct Object_14006ad10
+class BGSEquipSlot;
+class TBO_InstanceData;
+
+class BGSEquipType
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+public:
+    virtual ~BGSEquipType();
+    virtual BGSEquipSlot* GetEquipSlot(const TBO_InstanceData* apData) const;   // slot 7 in the game
+
+    BGSEquipSlot* pEquipSlot;   // 0x8
 };
 
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_14006ad10(const Object_14006ad10* object)
+// src: PC_PDB_2019 0x14006ad10
+BGSEquipSlot* BGSEquipType::GetEquipSlot(const TBO_InstanceData* apData) const
 {
-    return object->value;
+    return pEquipSlot;
 }
 }   // namespace f4m_14006ad10
 
@@ -1263,8 +1294,15 @@ uint64_t FUN_14006ad90(const Object_14006ad90* object)
 
 // @f4 0x14006ada0
 namespace f4m_14006ada0 {
-// Always false (a trivial override).
-bool FUN_14006ada0()
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual bool GetIgnoredBySandbox() const;   // slot 39 in the game
+};
+
+// src: PC_PDB_2019 0x14006ada0
+bool TESForm::GetIgnoredBySandbox() const
 {
     return false;
 }
@@ -1295,8 +1333,15 @@ bool TESForm::FUN_14006adb0() const
 
 // @f4 0x14006adc0
 namespace f4m_14006adc0 {
-// Returns zero.
-int FUN_14006adc0()
+class TESTexture
+{
+public:
+    virtual ~TESTexture();
+    virtual unsigned int GetMaxAllowedSize();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x14006adc0
+unsigned int TESTexture::GetMaxAllowedSize()
 {
     return 0;
 }
@@ -1410,10 +1455,19 @@ void* FUN_14006ae30()
 
 // @f4 0x14006ae40
 namespace f4m_14006ae40 {
-// Returns zero.
-int FUN_14006ae40()
+class BGSVoiceType;
+
+class TESBoundObject
 {
-    return 0;
+public:
+    virtual ~TESBoundObject();
+    virtual BGSVoiceType* GetObjectVoiceType() const;   // slot 92 in the game
+};
+
+// src: PC_PDB_2019 0x14006ae40
+BGSVoiceType* TESBoundObject::GetObjectVoiceType() const
+{
+    return NULL;
 }
 }   // namespace f4m_14006ae40
 
@@ -1527,8 +1581,15 @@ bool FUN_14006ae90(Self14006ae90* self)
 
 // @f4 0x14006aea0
 namespace f4m_14006aea0 {
-// Returns zero.
-int FUN_14006aea0()
+class TESObject
+{
+public:
+    virtual ~TESObject();
+    virtual unsigned int GetRefCount() const;   // slot 52 in the game
+};
+
+// src: PC_PDB_2019 0x14006aea0
+unsigned int TESObject::GetRefCount() const
 {
     return 0;
 }
@@ -1570,25 +1631,50 @@ MagicSystem::SpellType AlchemyItem::GetSpellType() const
 
 // @f4 0x14006aed0
 namespace f4m_14006aed0 {
-// Returns zero.
-int FUN_14006aed0()
+class TESWaterForm;
+
+class TESObject
 {
-    return 0;
+public:
+    virtual ~TESObject();
+    virtual TESWaterForm* GetWaterType() const;   // slot 75 in the game
+};
+
+// src: PC_PDB_2019 0x14006aed0
+TESWaterForm* TESObject::GetWaterType() const
+{
+    return NULL;
 }
 }   // namespace f4m_14006aed0
 
 // @f4 0x14006aee0
 namespace f4m_14006aee0 {
-// Does nothing (an empty override or callback).
-void FUN_14006aee0()
+class TESObjectREFR;
+
+class TESBoundObject
+{
+public:
+    virtual ~TESBoundObject();
+    virtual void HandleRemoveItemFromContainer(TESObjectREFR*);   // slot 98 in the game
+};
+
+// src: PC_PDB_2019 0x14006aee0
+void TESBoundObject::HandleRemoveItemFromContainer(TESObjectREFR*)
 {
 }
 }   // namespace f4m_14006aee0
 
 // @f4 0x14006aef0
 namespace f4m_14006aef0 {
-// Returns zero.
-int FUN_14006aef0()
+class TESObject
+{
+public:
+    virtual ~TESObject();
+    virtual unsigned int IncRef();   // slot 83 in the game
+};
+
+// src: PC_PDB_2019 0x14006aef0
+unsigned int TESObject::IncRef()
 {
     return 0;
 }
@@ -1669,8 +1755,15 @@ bool MagicItem::IsAutoCalc() const
 
 // @f4 0x14006af50
 namespace f4m_14006af50 {
-// Always false (a trivial override).
-bool FUN_14006af50()
+class TESObject
+{
+public:
+    virtual ~TESObject();
+    virtual bool IsBoundAnimObject();   // slot 74 in the game
+};
+
+// src: PC_PDB_2019 0x14006af50
+bool TESObject::IsBoundAnimObject()
 {
     return false;
 }
@@ -1678,8 +1771,15 @@ bool FUN_14006af50()
 
 // @f4 0x14006af60
 namespace f4m_14006af60 {
-// Always true (a trivial override).
-bool FUN_14006af60()
+class TESBoundObject
+{
+public:
+    virtual ~TESBoundObject();
+    virtual bool IsBoundObject() const;   // slot 46 in the game
+};
+
+// src: PC_PDB_2019 0x14006af60
+bool TESBoundObject::IsBoundObject() const
 {
     return true;
 }

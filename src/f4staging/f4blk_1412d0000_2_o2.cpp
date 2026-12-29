@@ -795,16 +795,24 @@ void* FUN_1412d2d50(UnkObject* self) {
 
 // @f4 0x1412d2d60
 namespace f4m_1412d2d60 {
-// The object whose state word at 0x0C this reads (src: reasoned name).
-struct UnkObject_1412d2d60
+namespace GameScript {
+namespace Internal {
+class AnimationCallbacks
 {
-    uint8_t unknown00[0x0C];
-    uint32_t state0C;
+public:
+    virtual ~AnimationCallbacks();
+    unsigned int QFormID() const;
+
+    char pad08[0x4];
+    unsigned int uiFormID;   // 0xC
 };
 
-uint32_t FUN_1412d2d60(UnkObject_1412d2d60* object)
+// src: PC_PDB_2019 0x1412d2d60
+unsigned int AnimationCallbacks::QFormID() const
 {
-    return object->state0C;
+    return uiFormID;
+}
+}
 }
 }   // namespace f4m_1412d2d60
 

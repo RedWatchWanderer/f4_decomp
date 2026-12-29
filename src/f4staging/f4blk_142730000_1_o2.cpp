@@ -5,16 +5,25 @@
 
 // @f4 0x142731670
 namespace f4m_142731670 {
-struct Object_142731670 {
-    char pad00[0x82bd];
-    bool dirty;  // 82BD
+namespace BSScript {
+namespace Internal {
+class VirtualMachine
+{
+public:
+    virtual ~VirtualMachine();
+    bool Initialize();
+
+    char pad08[0x82b5];
+    bool bInitialized;   // 0x82BD
 };
 
-// Sets the flag at +0x82bd and answers true.
-bool FUN_142731670(Object_142731670* object)
+// src: PC_PDB_2019 0x142731670
+bool VirtualMachine::Initialize()
 {
-    object->dirty = true;
+    bInitialized = true;
     return true;
+}
+}
 }
 }   // namespace f4m_142731670
 

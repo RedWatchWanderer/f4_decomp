@@ -261,11 +261,47 @@ namespace Scaleform
 
 // @f4 0x1423ed570
 namespace f4m_1423ed570 {
-void FUN_1423ed5a0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Rect;
+}
+}
 
-void FUN_1423ed570(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class LineBuffer
 {
-	FUN_1423ed5a0(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, 0, 0);
+public:
+    class Line
+    {
+    public:
+        enum Alignment : int;
+    };
+
+};
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit
+{
+public:
+    bool CalcCursorRectInLineBuffer(unsigned __int64 charIndex, Scaleform::Render::Rect<float>* pcursorRect, unsigned int* plineIndex, unsigned int* pglyphIndex, bool avoidComposStr, Scaleform::Render::Text::LineBuffer::Line::Alignment* plineAlignment);
+    bool CalcAbsCursorRectInLineBuffer(unsigned __int64 charIndex, Scaleform::Render::Rect<float>* pcursorRect, unsigned int* plineIndex, unsigned int* pglyphIndex);
+};
+
+// src: PC_PDB_2019 0x1423ed570
+bool EditorKit::CalcAbsCursorRectInLineBuffer(unsigned __int64 charIndex, Scaleform::Render::Rect<float>* pcursorRect, unsigned int* plineIndex, unsigned int* pglyphIndex)
+{
+    return CalcCursorRectInLineBuffer(charIndex, pcursorRect, plineIndex, pglyphIndex, false, NULL);
+}
+}
+}
 }
 }   // namespace f4m_1423ed570
 

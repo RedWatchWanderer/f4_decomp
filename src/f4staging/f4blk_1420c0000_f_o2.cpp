@@ -5,11 +5,36 @@
 
 // @f4 0x1420cfb10
 namespace f4m_1420cfb10 {
-void FUN_1420d33c0(void*, int, void*);
+namespace Scaleform {
+namespace GFx {
+class DisplayObject;
 
-void FUN_1420cfb10(void* apArg1, void* apArg2)
+class Button
 {
-    FUN_1420d33c0(apArg1, 2, apArg2);
+public:
+    enum ButtonState { Up, Over, Down, Hit, StatesCount };
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmButton
+{
+public:
+    void SetDownStateObject(Scaleform::GFx::DisplayObject* ch);
+private:
+    void SetStateObject(Scaleform::GFx::Button::ButtonState state, Scaleform::GFx::DisplayObject* ch);
+};
+
+// src: PC_PDB_2019 0x1420cfb10
+void AvmButton::SetDownStateObject(Scaleform::GFx::DisplayObject* ch)
+{
+    SetStateObject(Scaleform::GFx::Button::Down, ch);
+}
+}
+}
 }
 }   // namespace f4m_1420cfb10
 
@@ -38,17 +63,36 @@ void FUN_1420cfb20(ObjectState* self, bool value)
 
 // @f4 0x1420cfb40
 namespace f4m_1420cfb40 {
-struct Object
+namespace Scaleform {
+namespace Render {
+enum EdgeAAMode : int;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class Value
 {
-    uint8_t unknown000[0xd0];
-    uint32_t field0d0;
-    uint16_t field0d4;
+public:
+    class DisplayInfo
+    {
+    public:
+        void SetEdgeAAMode(Scaleform::Render::EdgeAAMode edgeaaMode);
+
+        char pad00[0xd0];
+        Scaleform::Render::EdgeAAMode EdgeAAMode;   // 0xD0
+        unsigned short VarsSet;   // 0xD4
+    };
+
 };
 
-void FUN_1420cfb40(Object* object, uint32_t value)
+// src: PC_PDB_2019 0x1420cfb40
+void Value::DisplayInfo::SetEdgeAAMode(Scaleform::Render::EdgeAAMode edgeaaMode)
 {
-    object->field0d0 = value;
-    object->field0d4 |= 0x4000;
+    EdgeAAMode = edgeaaMode;
+    VarsSet |= 0x4000;
+}
+}
 }
 }   // namespace f4m_1420cfb40
 
@@ -130,18 +174,29 @@ void Scaleform::GFx::AS3::Traits::FUN_1420cfc30(bool isFinal)
 
 // @f4 0x1420cfc50
 namespace f4m_1420cfc50 {
-struct FlagsObject_1420cfc50
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmDisplayObj
 {
-    uint8_t pad00[0x30];
-    uint8_t flags; 
+public:
+    virtual ~AvmDisplayObj();
+    void SetFirstFrameCalledFlag(bool v);
+
+    char pad08[0x28];
+    unsigned char Flags;   // 0x30
 };
 
-void FUN_1420cfc50(FlagsObject_1420cfc50* object, bool enable)
+// src: PC_PDB_2019 0x1420cfc50
+void AvmDisplayObj::SetFirstFrameCalledFlag(bool v)
 {
-    if (enable)
-        object->flags |= 2;
+    if (v)
+        Flags |= 2;
     else
-        object->flags &= 0xfd;
+        Flags &= 0xfd;
+}
+}
+}
 }
 }   // namespace f4m_1420cfc50
 
@@ -244,37 +299,83 @@ void Multiname::SetFromQName(Value const& nameVal) {
 
 // @f4 0x1420cfd20
 namespace f4m_1420cfd20 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420cfd20() {
+namespace Scaleform {
+namespace GFx {
+class Sprite;
+
+class AvmSpriteBase
+{
+public:
+    virtual ~AvmSpriteBase();
+    virtual void SetHitAreaNotify(Sprite* phitArea);   // slot 32 in the game
+};
+
+// src: PC_PDB_2019 0x1420cfd20
+void AvmSpriteBase::SetHitAreaNotify(Sprite* phitArea)
+{
+}
+}
 }
 }   // namespace f4m_1420cfd20
 
 // @f4 0x1420cfd30
 namespace f4m_1420cfd30 {
-void FUN_1420d33c0(void*, int, void*);
+namespace Scaleform {
+namespace GFx {
+class DisplayObject;
 
-void FUN_1420cfd30(void* apArg1, void* apArg2)
+class Button
 {
-    FUN_1420d33c0(apArg1, 3, apArg2);
+public:
+    enum ButtonState { Up, Over, Down, Hit, StatesCount };
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmButton
+{
+public:
+    void SetHitStateObject(Scaleform::GFx::DisplayObject* ch);
+private:
+    void SetStateObject(Scaleform::GFx::Button::ButtonState state, Scaleform::GFx::DisplayObject* ch);
+};
+
+// src: PC_PDB_2019 0x1420cfd30
+void AvmButton::SetHitStateObject(Scaleform::GFx::DisplayObject* ch)
+{
+    SetStateObject(Scaleform::GFx::Button::Hit, ch);
+}
+}
+}
 }
 }   // namespace f4m_1420cfd30
 
 // @f4 0x1420cfd40
 namespace f4m_1420cfd40 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct TextField
+namespace Scaleform {
+namespace GFx {
+class TextField
 {
-    uint8_t unknown000[0xfc];
-    uint32_t unknown0fc;
+public:
+    virtual ~TextField();
+    void SetHtml(bool v);
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-void FUN_1420cfd40(TextField* object, bool enable)
+// src: PC_PDB_2019 0x1420cfd40
+void TextField::SetHtml(bool v)
 {
-    if (enable)
-        object->unknown0fc |= 2;
+    if (v)
+        Flags |= 2;
     else
-        object->unknown0fc &= ~2u;
+        Flags &= ~2u;
+}
+}
 }
 }   // namespace f4m_1420cfd40
 

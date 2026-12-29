@@ -5,10 +5,33 @@
 
 // @f4 0x1422fd360
 namespace f4m_1422fd360 {
-// Name unknown; returns zero.
-int FUN_1422fd360()
+namespace Scaleform {
+class String;
+}
+
+namespace Scaleform {
+namespace Render {
+class Image;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class ImageCreateInfo;
+
+class ImageCreator
 {
-    return 0;
+public:
+    virtual ~ImageCreator();
+    virtual Scaleform::Render::Image* LoadProtocolImage(const ImageCreateInfo& info, const Scaleform::String& url);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1422fd360
+Scaleform::Render::Image* ImageCreator::LoadProtocolImage(const ImageCreateInfo& info, const Scaleform::String& url)
+{
+    return NULL;
+}
+}
 }
 }   // namespace f4m_1422fd360
 

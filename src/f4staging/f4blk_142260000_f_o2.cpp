@@ -396,13 +396,44 @@ void FUN_14226f5c0(Target_14226f5c0* target)
 
 // @f4 0x14226f600
 namespace f4m_14226f600 {
-extern void FUN_142124670(uint64_t);
-
-void FUN_14226f600(int64_t argument1)
+namespace Scaleform {
+class String
 {
-  FUN_142124670((uint64_t)(argument1 + 0x20));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) & 0xfeff;
-  return;
+public:
+    void Clear();
+
+    char pad00[0x8];
+};
+
+class StringDH : public String
+{
+public:
+    char pad08[0x8];
+};
+}
+
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class TextFormat
+{
+public:
+    void ClearUrl();
+
+    char pad00[0x20];
+    Scaleform::StringDH Url;   // 0x20
+    char pad30[0x1a];
+    unsigned short PresentMask;   // 0x4A
+};
+
+// src: PC_PDB_2019 0x14226f600
+void TextFormat::ClearUrl()
+{
+    Url.Clear();
+    PresentMask = PresentMask & 0xfeff;
+}
+}
+}
 }
 }   // namespace f4m_14226f600
 
@@ -716,19 +747,25 @@ const unsigned int* ParagraphFormat::GetTabStops(unsigned int* pnum) const
 
 // @f4 0x14226fc60
 namespace f4m_14226fc60 {
-// FUN_14226fc60: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class ParagraphFormat
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    const unsigned int* GetTabStops() const;
+
+    char pad00[0x10];
+    unsigned int* pTabStops;   // 0x10
 };
 
-uint64_t FUN_14226fc60(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x14226fc60
+const unsigned int* ParagraphFormat::GetTabStops() const
 {
-    return object->unk10;
+    return pTabStops;
+}
+}
+}
 }
 }   // namespace f4m_14226fc60
 

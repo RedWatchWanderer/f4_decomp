@@ -302,8 +302,15 @@ void FUN_1401471f0(Self1401471f0* self)
 
 // @f4 0x140147200
 namespace f4m_140147200 {
-// Does nothing (an empty override or callback).
-void FUN_140147200()
+class BGSSkinForm
+{
+public:
+    virtual ~BGSSkinForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140147200
+void BGSSkinForm::ClearDataComponent()
 {
 }
 }   // namespace f4m_140147200

@@ -343,12 +343,21 @@ HashEntry_1407f44e0* FUN_1407f44e0(HashTable_1407f44e0* table, HashEntry_1407f44
 
 // @f4 0x1407f4530
 namespace f4m_1407f4530 {
-extern float DAT_142c67c3c;
-float FUN_1407f51b0();
+class TESQuest;
 
-float FUN_1407f4530()
+extern float DAT_142c67c3c;   // 0.041666668f
+
+class BGSStoryManagerQuestNode
 {
-    return FUN_1407f51b0() * DAT_142c67c3c;
+public:
+    float GetQuestHoursUntilReset(TESQuest* apQuest) const;
+    float GetQuestDaysUntilReset(TESQuest* apQuest) const;
+};
+
+// src: PC_PDB_2019 0x1407f4530
+float BGSStoryManagerQuestNode::GetQuestDaysUntilReset(TESQuest* apQuest) const
+{
+    return GetQuestHoursUntilReset(apQuest) * DAT_142c67c3c;
 }
 }   // namespace f4m_1407f4530
 

@@ -1226,9 +1226,15 @@ extern "C" void FUN_1406be890(void* self)
 
 // @f4 0x1406be920
 namespace f4m_1406be920 {
-class IProcedureTreeItem;
+class IProcedureTreeItem
+{
+public:
+    virtual ~IProcedureTreeItem();
+    virtual bool GetAllowPreferredSpeed() const;   // slot 12 in the game
+};
 
-bool FUN_1406be920(const IProcedureTreeItem*)
+// src: PC_PDB_2019 0x1406be920
+bool IProcedureTreeItem::GetAllowPreferredSpeed() const
 {
     return false;
 }
@@ -1366,9 +1372,15 @@ bool ScatterTable::FUN_1406be9a0(const uint64_t& key, uint64_t& value) const
 
 // @f4 0x1406bea40
 namespace f4m_1406bea40 {
-class IProcedureTreeItem;
+class IProcedureTreeItem
+{
+public:
+    virtual ~IProcedureTreeItem();
+    virtual bool GetCombatProcedure() const;   // slot 9 in the game
+};
 
-bool FUN_1406bea40(const IProcedureTreeItem*)
+// src: PC_PDB_2019 0x1406bea40
+bool IProcedureTreeItem::GetCombatProcedure() const
 {
     return false;
 }
@@ -1510,40 +1522,60 @@ void* ScatterTableFindValue_1406beae0(Owner_1406beae0* table, const uint64_t& ke
 
 // @f4 0x1406beb70
 namespace f4m_1406beb70 {
-class BGSProcedureTreeBranch;
+class BGSPackageFlagOverrides;
 
-int FUN_1406beb70(const BGSProcedureTreeBranch*)
+class BGSProcedureTreeBranch
 {
-    return 0;
+public:
+    virtual ~BGSProcedureTreeBranch();
+    virtual const BGSPackageFlagOverrides* GetFlagOverrides() const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x1406beb70
+const BGSPackageFlagOverrides* BGSProcedureTreeBranch::GetFlagOverrides() const
+{
+    return NULL;
 }
 }   // namespace f4m_1406beb70
 
 // @f4 0x1406beb80
 namespace f4m_1406beb80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class BGSPackageFlagOverrides;
+
+class BGSProcedureTreeSimultaneous
+{
+public:
+    virtual ~BGSProcedureTreeSimultaneous();
+    virtual const BGSPackageFlagOverrides* GetFlagOverrides() const;   // slot 14 in the game
+
+    char pad08[0x28];
+    BGSPackageFlagOverrides* pFlagOverrides;   // 0x30
 };
 
-void* FUN_1406beb80(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x1406beb80
+const BGSPackageFlagOverrides* BGSProcedureTreeSimultaneous::GetFlagOverrides() const
+{
+    return pFlagOverrides;
 }
 }   // namespace f4m_1406beb80
 
 // @f4 0x1406beb90
 namespace f4m_1406beb90 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class IAIWorldLocation;
+
+class BGSProcedureHoldPositionExecState
+{
+public:
+    virtual ~BGSProcedureHoldPositionExecState();
+    virtual const IAIWorldLocation* GetHoldPositionLocation() const;   // slot 4 in the game
+
+    const IAIWorldLocation* pHoldLocation;   // 0x8
 };
 
-void* FUN_1406beb90(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1406beb90
+const IAIWorldLocation* BGSProcedureHoldPositionExecState::GetHoldPositionLocation() const
+{
+    return pHoldLocation;
 }
 }   // namespace f4m_1406beb90
 
@@ -1740,9 +1772,15 @@ ScatterEntry24* FUN_1406bece0(ScatterTable24* table, ScatterEntry24* entries)
 
 // @f4 0x1406bed40
 namespace f4m_1406bed40 {
-class IProcedureTreeItem;
+class IProcedureTreeItem
+{
+public:
+    virtual ~IProcedureTreeItem();
+    virtual bool GetSuccessCompletesPackage() const;   // slot 8 in the game
+};
 
-bool FUN_1406bed40(const IProcedureTreeItem*)
+// src: PC_PDB_2019 0x1406bed40
+bool IProcedureTreeItem::GetSuccessCompletesPackage() const
 {
     return false;
 }

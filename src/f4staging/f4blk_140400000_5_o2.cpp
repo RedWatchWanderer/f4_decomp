@@ -289,9 +289,18 @@ bool TESObjectREFR::ShouldBackgroundClone() const
 
 // @f4 0x140405c50
 namespace f4m_140405c50 {
-class TESObjectREFR;
+enum IO_TASK_PRIORITY : int;
 
-bool FUN_140405c50(const TESObjectREFR*)
+class TESObjectREFR
+{
+public:
+    virtual bool IsReadyForAttach(const IO_TASK_PRIORITY&) const;   // slot 138 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x140405c50
+bool TESObjectREFR::IsReadyForAttach(const IO_TASK_PRIORITY&) const
 {
     return true;
 }

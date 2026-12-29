@@ -589,22 +589,49 @@ void BSBound::FUN_141cd7740(NiStream& stream)
 
 // @f4 0x141cd7780
 namespace f4m_141cd7780 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141cd7780(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class BSBound : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cd7780
+void BSBound::LinkObject(NiStream& arStream)
+{
+    NiExtraData::LinkObject(arStream);
 }
 }   // namespace f4m_141cd7780
 
 // @f4 0x141cd7790
 namespace f4m_141cd7790 {
-unsigned char FUN_141b96450();
+class NiStream;
 
-bool FUN_141cd7790()
+class NiExtraData
 {
-    unsigned char result = FUN_141b96450();
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSBound : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cd7790
+bool BSBound::RegisterStreamables(NiStream& arStream)
+{
+    unsigned char result = NiExtraData::RegisterStreamables(arStream);
     return result == 0;
 }
 }   // namespace f4m_141cd7790
@@ -726,13 +753,20 @@ ListOwner* FUN_141cd7920(NiObjectNET* object)
 
 // @f4 0x141cd79a0
 namespace f4m_141cd79a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cd7880();
+class NiObject;
 
-void FUN_141cd79a0(void)
+class BSBound
 {
-    FUN_141cd7880();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSBound {
+// src: PC_PDB_2019 0x141cd79a0
+NiObject* Create()
+{
+    return BSBound::CreateObject();
+}
 }
 }   // namespace f4m_141cd79a0
 
@@ -821,9 +855,15 @@ const NiRTTI* BSBound::GetRTTI() const
 
 // @f4 0x141cd7ad0
 namespace f4m_141cd7ad0 {
-class BSBound;
+class BSBound
+{
+public:
+    virtual ~BSBound();
+    virtual bool KeepForExport() const;   // slot 40 in the game
+};
 
-bool FUN_141cd7ad0(const BSBound*)
+// src: PC_PDB_2019 0x141cd7ad0
+bool BSBound::KeepForExport() const
 {
     return true;
 }
@@ -907,49 +947,99 @@ uint64_t FUN_141cd7c60(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141cd7ce0
 namespace f4m_141cd7ce0 {
-class BSMergeInstancedTriShape;
+class NiStream;
 
-void FUN_141cd7ce0(BSMergeInstancedTriShape*)
+class BSMergeInstancedTriShape
+{
+public:
+    virtual ~BSMergeInstancedTriShape();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141cd7ce0
+void BSMergeInstancedTriShape::LoadBinary(NiStream& kStream)
 {
 }
 }   // namespace f4m_141cd7ce0
 
 // @f4 0x141cd7cf0
 namespace f4m_141cd7cf0 {
-void FUN_141bb6340();
+class NiStream;
 
-void FUN_141cd7cf0(void)
+class BSTriShape
 {
-    FUN_141bb6340();
-    return;
+public:
+    virtual ~BSTriShape();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSMergeInstancedTriShape : public BSTriShape
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cd7cf0
+void BSMergeInstancedTriShape::LinkObject(NiStream& kStream)
+{
+    BSTriShape::LinkObject(kStream);
 }
 }   // namespace f4m_141cd7cf0
 
 // @f4 0x141cd7d00
 namespace f4m_141cd7d00 {
-void FUN_141bb6350();
+class NiStream;
 
-void FUN_141cd7d00(void)
+class BSTriShape
 {
-    FUN_141bb6350();
-    return;
+public:
+    virtual ~BSTriShape();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSMergeInstancedTriShape : public BSTriShape
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cd7d00
+bool BSMergeInstancedTriShape::RegisterStreamables(NiStream& kStream)
+{
+    return BSTriShape::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141cd7d00
 
 // @f4 0x141cd7d10
 namespace f4m_141cd7d10 {
-class BSMergeInstancedTriShape;
+class NiStream;
 
-void FUN_141cd7d10(BSMergeInstancedTriShape*)
+class BSMergeInstancedTriShape
+{
+public:
+    virtual ~BSMergeInstancedTriShape();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141cd7d10
+void BSMergeInstancedTriShape::SaveBinary(NiStream& kStream)
 {
 }
 }   // namespace f4m_141cd7d10
 
 // @f4 0x141cd7d20
 namespace f4m_141cd7d20 {
-class BSMergeInstancedTriShape;
+class NiObject;
 
-bool FUN_141cd7d20(const BSMergeInstancedTriShape*)
+class BSMergeInstancedTriShape
+{
+public:
+    virtual ~BSMergeInstancedTriShape();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cd7d20
+bool BSMergeInstancedTriShape::IsEqual(NiObject* pkObject)
 {
     return false;
 }

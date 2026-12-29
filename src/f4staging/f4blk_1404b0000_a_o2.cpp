@@ -174,9 +174,21 @@ void Owner::FUN_1404ba280()
 
 // @f4 0x1404ba2a0
 namespace f4m_1404ba2a0 {
-bool FUN_1404ba2a0(void*, uint32_t value2)
+enum CHUNK_ID
 {
-    return value2 == 0x43544943;
+    CITC_ID = 0x43544943,
+};   // only the values used here
+
+class BGSMusicTrack
+{
+public:
+    bool IsConditionChunk(CHUNK_ID aeChunk);
+};
+
+// src: PC_PDB_2019 0x1404ba2a0
+bool BGSMusicTrack::IsConditionChunk(CHUNK_ID aeChunk)
+{
+    return aeChunk == CITC_ID;
 }
 }   // namespace f4m_1404ba2a0
 
@@ -407,9 +419,16 @@ void* FUN_1404ba640(PolymorphicObject* object, uint32_t flags)
 
 // @f4 0x1404ba690
 namespace f4m_1404ba690 {
-class BSIMusicTrack;
+class BSIMusicTrack
+{
+public:
+    virtual ~BSIMusicTrack();
+protected:
+    virtual bool TestCanPlay() const;   // slot 7 in the game
+};
 
-bool FUN_1404ba690(const BSIMusicTrack*)
+// src: PC_PDB_2019 0x1404ba690
+bool BSIMusicTrack::TestCanPlay() const
 {
     return true;
 }

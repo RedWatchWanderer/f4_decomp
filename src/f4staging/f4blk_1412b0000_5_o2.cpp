@@ -141,8 +141,16 @@ TutorialMenu* FUN_1412b5260(TutorialMenu* menu)
 
 // @f4 0x1412b5640
 namespace f4m_1412b5640 {
-// Does nothing (an empty override or callback).
-void FUN_1412b5640()
+enum DEFAULT_OBJECT : int;
+
+class TutorialMenu
+{
+public:
+    static void OpenTutorialMenu(DEFAULT_OBJECT);
+};
+
+// src: PC_PDB_2019 0x1412b5640
+void TutorialMenu::OpenTutorialMenu(DEFAULT_OBJECT)
 {
 }
 }   // namespace f4m_1412b5640

@@ -332,17 +332,36 @@ void* FUN_14203f320(void* apArg1, int apArg2)
 
 // @f4 0x14203f360
 namespace f4m_14203f360 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203f360() {
+namespace Scaleform {
+class Mutex_AreadyLockedAcquireInterface
+{
+public:
+    virtual ~Mutex_AreadyLockedAcquireInterface();
+    virtual void AddRef();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14203f360
+void Mutex_AreadyLockedAcquireInterface::AddRef()
+{
+}
 }
 }   // namespace f4m_14203f360
 
 // @f4 0x14203f460
 namespace f4m_14203f460 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203f460()
+namespace Scaleform {
+class Mutex_AreadyLockedAcquireInterface
+{
+public:
+    virtual ~Mutex_AreadyLockedAcquireInterface();
+    virtual bool CanAcquire();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14203f460
+bool Mutex_AreadyLockedAcquireInterface::CanAcquire()
 {
     return true;
+}
 }
 }   // namespace f4m_14203f460
 
@@ -536,12 +555,24 @@ void FUN_14203f650(Object* apArg1, int apArg2)
 
 // @f4 0x14203f690
 namespace f4m_14203f690 {
-void FUN_14203f6a0();
-
-void FUN_14203f690(void)
+namespace Scaleform {
+class ThreadList
 {
-    FUN_14203f6a0();
-    return;
+public:
+    static void FinishAllThreads();
+};
+
+class Thread
+{
+public:
+    static void FinishAllThreads();
+};
+
+// src: PC_PDB_2019 0x14203f690
+void Thread::FinishAllThreads()
+{
+    ThreadList::FinishAllThreads();
+}
 }
 }   // namespace f4m_14203f690
 
@@ -1093,22 +1124,19 @@ bool Thread::IsSuspended() const
 
 // @f4 0x14203fb60
 namespace f4m_14203fb60 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
 namespace Scaleform {
-
-namespace Thread {
-
-bool MSleep(unsigned int milliseconds);
-
-}
-
-}
-
-bool FUN_14203fb60(unsigned int milliseconds)
+class Thread
 {
-    Sleep(milliseconds);
+public:
+    static bool MSleep(unsigned int msecs);
+};
+
+// src: PC_PDB_2019 0x14203fb60
+bool Thread::MSleep(unsigned int msecs)
+{
+    Sleep(msecs);
     return true;
+}
 }
 }   // namespace f4m_14203fb60
 
@@ -1300,18 +1328,26 @@ void Object::FUN_14203fbe0()
 
 // @f4 0x14203fc30
 namespace f4m_14203fc30 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+class WaitConditionImpl
 {
-    void* m0; // +0x0
+public:
+    void NotifyAll();
 };
 
-void FUN_14203fc40(void*);
-
-void FUN_14203fc30(Object* apArg1)
+class WaitCondition
 {
-    FUN_14203fc40(apArg1->m0);
+public:
+    void NotifyAll();
+
+    WaitConditionImpl* pImpl;   // 0x0
+};
+
+// src: PC_PDB_2019 0x14203fc30
+void WaitCondition::NotifyAll()
+{
+    pImpl->NotifyAll();
+}
 }
 }   // namespace f4m_14203fc30
 
@@ -1556,8 +1592,18 @@ int Thread::PRun()
 
 // @f4 0x14203fe10
 namespace f4m_14203fe10 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203fe10() {
+namespace Scaleform {
+class Mutex_AreadyLockedAcquireInterface
+{
+public:
+    virtual ~Mutex_AreadyLockedAcquireInterface();
+    virtual void Release(unsigned int flags);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x14203fe10
+void Mutex_AreadyLockedAcquireInterface::Release(unsigned int flags)
+{
+}
 }
 }   // namespace f4m_14203fe10
 

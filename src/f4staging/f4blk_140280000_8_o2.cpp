@@ -581,12 +581,26 @@ int FUN_1402889f0()
 
 // @f4 0x140288a30
 namespace f4m_140288a30 {
-struct Obj {
-    char m_pad[0x139];
-    unsigned char m_value;
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+
+    char pad08[0x131];
+    bool bRequiresPathStartIdle;   // 0x139
 };
 
-void FUN_140288a30(Obj* self, unsigned char v) { self->m_value = v; }
+class QuestPathingRequest : public BSPathingRequest
+{
+public:
+    void SetStraightLinePath(bool aStraightLine);
+};
+
+// src: PC_PDB_2019 0x140288a30
+void QuestPathingRequest::SetStraightLinePath(bool aStraightLine)
+{
+    bRequiresPathStartIdle = aStraightLine;
+}
 }   // namespace f4m_140288a30
 
 // @f4 0x140288a40
@@ -601,8 +615,16 @@ unsigned char FUN_140288a40(void* self, void* a2)
 
 // @f4 0x140288a50
 namespace f4m_140288a50 {
-// Does nothing (an empty override or callback).
-void FUN_140288a50()
+class BSPathingLocation;
+
+class QuestPathingRequest
+{
+public:
+    void AddOptionalStart(const BSPathingLocation& aOrigin, bool abUseInitialHeading, float afInitialPathHeading, bool aStartsMovingC);
+};
+
+// src: PC_PDB_2019 0x140288a50
+void QuestPathingRequest::AddOptionalStart(const BSPathingLocation& aOrigin, bool abUseInitialHeading, float afInitialPathHeading, bool aStartsMovingC)
 {
 }
 }   // namespace f4m_140288a50
@@ -621,19 +643,49 @@ extern "C" void FUN_140288a60(void* self, void* a, void* b)
 
 // @f4 0x140288ac0
 namespace f4m_140288ac0 {
-extern "C" void FUN_1424c2480(void* self, void* stream);
+class BSPathingStreamWrite;
+
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
+};
+
+class QuestPathingRequest : public BSPathingRequest
+{
+public:
+    virtual void Write(BSPathingStreamWrite& arStream) const;   // slot 3 in the game
+};
+
 // src: PC_PDB_2019 0x140288ac0
-void FUN_140288ac0(void* self, void* stream) { FUN_1424c2480(self, stream); }
+void QuestPathingRequest::Write(BSPathingStreamWrite& arStream) const
+{
+    BSPathingRequest::Write(arStream);
+}
 }   // namespace f4m_140288ac0
 
 // @f4 0x140288ad0
 namespace f4m_140288ad0 {
-void FUN_1424c25b0();
+class BSPathingStreamRead;
 
-void FUN_140288ad0(void)
+class BSPathingRequest
 {
-    FUN_1424c25b0();
-    return;
+public:
+    virtual ~BSPathingRequest();
+    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
+};
+
+class QuestPathingRequest : public BSPathingRequest
+{
+public:
+    virtual void Read(BSPathingStreamRead& arStream);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140288ad0
+void QuestPathingRequest::Read(BSPathingStreamRead& arStream)
+{
+    BSPathingRequest::Read(arStream);
 }
 }   // namespace f4m_140288ad0
 

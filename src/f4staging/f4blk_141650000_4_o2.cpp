@@ -458,11 +458,16 @@ int FUN_1416547a0(char* buffer, int size, const char* format, ...)
 
 // @f4 0x1416547e0
 namespace f4m_1416547e0 {
-extern void* DAT_145b02f10;
+struct localeinfo_struct;
 
-int FUN_1416547e0(char* buffer, int count, const char* format, void* args)
+extern localeinfo_struct* const DAT_145b02f10;   // cLocale
+
+namespace hkString {
+// src: PC_PDB_2019 0x1416547e0
+int vsnprintf(char* buf, int len, const char* fmt, void* hkargs)
 {
-    return _vsnprintf_l(buffer, count, format, (_locale_t)DAT_145b02f10, (va_list)args);
+    return _vsnprintf_l(buf, len, fmt, (_locale_t)DAT_145b02f10, (va_list)hkargs);
+}
 }
 }   // namespace f4m_1416547e0
 
@@ -482,12 +487,12 @@ int FUN_141654810(char* buffer, const char* format, ...)
 
 // @f4 0x141654840
 namespace f4m_141654840 {
-// addr: 0x141654840
-// src: reasoned name
-
-int FUN_141654840(const char* a, const char* b)
+namespace hkString {
+// src: PC_PDB_2019 0x141654840
+int strCmp(const char* a, const char* b)
 {
     return strcmp(a, b);
+}
 }
 }   // namespace f4m_141654840
 
@@ -1010,11 +1015,20 @@ uint8_t* FUN_141654ef0(uint8_t* a0, int32_t a1, uint8_t* a2)
 
 // @f4 0x141654f60
 namespace f4m_141654f60 {
-void FUN_1414aea50(void*, void*);
+class hkMemoryAllocator;
 
-void FUN_141654f60(void* apArg1, void* apArg2)
+class hkMemoryRouter
 {
-    FUN_1414aea50(apArg2, apArg1);
+public:
+    static void easyFree(hkMemoryAllocator& b, void* p);
+};
+
+namespace hkString {
+// src: PC_PDB_2019 0x141654f60
+void strFree(char* s, hkMemoryAllocator& alloc)
+{
+    hkMemoryRouter::easyFree(alloc, s);
+}
 }
 }   // namespace f4m_141654f60
 

@@ -597,21 +597,28 @@ void FUN_141811930(uint64_t *argument1)
 
 // @f4 0x1418119e0
 namespace f4m_1418119e0 {
-struct Object;
-
-struct Object
+class hkgpConvexHullImpl
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
+public:
+    void reset(bool keepPlane);
 };
 
-void FUN_141811b10(void*);
-void FUN_14182d590(void*, int);
-
-void FUN_1418119e0(Object* apArg1)
+class hkgpConvexHull
 {
-    FUN_14182d590(apArg1->m10, 0);
-    FUN_141811b10(apArg1);
+public:
+    virtual ~hkgpConvexHull();
+    void deleteUserObject();
+    void reset();
+
+    char pad08[0x8];
+    hkgpConvexHullImpl* m_data;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1418119e0
+void hkgpConvexHull::reset()
+{
+    m_data->reset(false);
+    deleteUserObject();
 }
 }   // namespace f4m_1418119e0
 

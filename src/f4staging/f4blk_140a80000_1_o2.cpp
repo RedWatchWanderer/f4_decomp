@@ -485,13 +485,30 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
 
 // @f4 0x140a818c0
 namespace f4m_140a818c0 {
-void FUN_140a4e700(void*);
-void FUN_140a81ac0(void*);
-
-void FUN_140a818c0(void* apArg1)
+class HUDMeter
 {
-    FUN_140a81ac0(apArg1);
-    FUN_140a4e700(apArg1);
+public:
+    virtual ~HUDMeter();
+protected:
+    virtual void UpdateDisplayObject();   // slot 4 in the game
+};
+
+class HUDActorValueMeterBase : public HUDMeter
+{
+};
+
+class HUDPlayerHealthMeter : public HUDActorValueMeterBase
+{
+private:
+    void UpdateRadsBar();
+    virtual void UpdateDisplayObject();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140a818c0
+void HUDPlayerHealthMeter::UpdateDisplayObject()
+{
+    UpdateRadsBar();
+    HUDMeter::UpdateDisplayObject();
 }
 }   // namespace f4m_140a818c0
 

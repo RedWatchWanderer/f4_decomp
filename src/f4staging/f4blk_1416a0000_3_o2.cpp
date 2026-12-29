@@ -45,13 +45,24 @@ void FUN_1416a3920(void* object)
 
 // @f4 0x1416a3a50
 namespace f4m_1416a3a50 {
-uint8_t FUN_14169cec0(void*);
-uint8_t FUN_1416a3950(void*, float);
-
-bool FUN_1416a3a50(void* object)
+class hkMatrix3f
 {
-    if (FUN_1416a3950(object, 0.000011f) != 0) {
-        if (FUN_14169cec0(object) != 0) {
+public:
+    bool isOk() const;
+};
+
+class hkRotationf : public hkMatrix3f
+{
+public:
+    bool isOrthonormal(float epsilon) const;
+    bool isOk() const;
+};
+
+// src: PC_PDB_2019 0x1416a3a50
+bool hkRotationf::isOk() const
+{
+    if (isOrthonormal(0.000011f) != false) {
+        if (hkMatrix3f::isOk() != false) {
             return true;
         }
     }

@@ -6,11 +6,19 @@
 
 // @f4 0x14188b200
 namespace f4m_14188b200 {
-void FUN_14188a020(void*, void*, unsigned char);
+class hkbGeneratorOutput;
 
-void FUN_14188b200(void* apArg1, void* apArg2)
+class hkbGeneratorOutputUtils
 {
-    FUN_14188a020(apArg1, apArg2, 1);
+public:
+    static void copyTrackData(const hkbGeneratorOutput& from, hkbGeneratorOutput& to, bool copyPoseTrack);
+    static void copyGeneratorOutput(const hkbGeneratorOutput& from, hkbGeneratorOutput& to);
+};
+
+// src: PC_PDB_2019 0x14188b200
+void hkbGeneratorOutputUtils::copyGeneratorOutput(const hkbGeneratorOutput& from, hkbGeneratorOutput& to)
+{
+    copyTrackData(from, to, true);
 }
 }   // namespace f4m_14188b200
 

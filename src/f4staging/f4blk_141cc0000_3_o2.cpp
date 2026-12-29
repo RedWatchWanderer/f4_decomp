@@ -169,10 +169,19 @@ void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t count, const vo
 
 // @f4 0x141cc3650
 namespace f4m_141cc3650 {
-struct Obj {
-    char m_pad_0x0[0x198];
-    void* m_value;
+class BSMultiStreamInstanceTriShape
+{
+public:
+    virtual ~BSMultiStreamInstanceTriShape();
+    virtual bool GetIsAddingInstances() const;   // slot 69 in the game
+
+    char pad08[0x190];
+    unsigned short* pfInstanceDataBuffer;   // 0x198
 };
 
-bool FUN_141cc3650(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x141cc3650
+bool BSMultiStreamInstanceTriShape::GetIsAddingInstances() const
+{
+    return pfInstanceDataBuffer != NULL;
+}
 }   // namespace f4m_141cc3650

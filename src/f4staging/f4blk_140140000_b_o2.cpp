@@ -970,8 +970,17 @@ void FUN_14014bbb0(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 
 // @f4 0x14014bbd0
 namespace f4m_14014bbd0 {
-// Does nothing (an empty override or callback).
-void FUN_14014bbd0()
+class TESActorBase;
+
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    virtual void CopyFromTemplateForms(TESActorBase** appForceTemplateA);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x14014bbd0
+void TESActorBaseData::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
 {
 }
 }   // namespace f4m_14014bbd0
@@ -1296,15 +1305,25 @@ bool TESActorBaseData::FUN_14014bf10() const
 
 // @f4 0x14014bf20
 namespace f4m_14014bf20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-    uint16_t unk0E;
+struct ACTOR_BASE_DATA
+{
+    char pad00[0x6];
+    unsigned short sLevel;   // 0x6
 };
 
-unsigned int FUN_14014bf20(UnkObject* self) {
-    return self->unk0E;
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    unsigned short GetLevelExact() const;
+
+    ACTOR_BASE_DATA actorData;   // 0x8
+};
+
+// src: PC_PDB_2019 0x14014bf20
+unsigned short TESActorBaseData::GetLevelExact() const
+{
+    return actorData.sLevel;
 }
 }   // namespace f4m_14014bf20
 

@@ -41,8 +41,22 @@ uint32_t FUN_1421d73e0(Container_1421d73e0* container, uint32_t index)
 
 // @f4 0x1421d73f0
 namespace f4m_1421d73f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421d73f0() {
+namespace Scaleform {
+namespace Render {
+class FillData;
+
+class MeshProvider
+{
+public:
+    virtual ~MeshProvider();
+    virtual void GetFillData(FillData* data, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1421d73f0
+void MeshProvider::GetFillData(FillData* data, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags)
+{
+}
+}
 }
 }   // namespace f4m_1421d73f0
 
@@ -195,8 +209,24 @@ void ShapeMeshProvider::GetFillData(FillData* data, unsigned layer, unsigned fil
 
 // @f4 0x1421d7570
 namespace f4m_1421d7570 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421d7570() {
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Matrix2x4;
+class MeshBase;
+
+class MeshProvider
+{
+public:
+    virtual ~MeshProvider();
+    virtual void GetFillMatrix(MeshBase* mesh, Matrix2x4<float>* matrix, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1421d7570
+void MeshProvider::GetFillMatrix(MeshBase* mesh, Matrix2x4<float>* matrix, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags)
+{
+}
+}
 }
 }   // namespace f4m_1421d7570
 
@@ -568,10 +598,21 @@ Transform_1421d7b60* FUN_1421d7b60(void* arg, Transform_1421d7b60* self)
 
 // @f4 0x1421d7bb0
 namespace f4m_1421d7bb0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1421d7bb0()
+namespace Scaleform {
+namespace Render {
+class MeshProvider
+{
+public:
+    virtual ~MeshProvider();
+    virtual unsigned int GetLayerCount() const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1421d7bb0
+unsigned int MeshProvider::GetLayerCount() const
 {
     return 1;
+}
+}
 }
 }   // namespace f4m_1421d7bb0
 
@@ -663,18 +704,24 @@ void* FUN_1421d7c00(Obj_1421d7c00* p)
 
 // @f4 0x1421d7c10
 namespace f4m_1421d7c10 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+class MeshBase
 {
-    uint8_t pad0[0x90];
-    float m90; // +0x90
+public:
+    virtual ~MeshBase();
+    float GetMorphRatio() const;
+
+    char pad08[0x88];
+    float MorphRatio;   // 0x90
 };
 
-
-float FUN_1421d7c10(Object* apArg1)
+// src: PC_PDB_2019 0x1421d7c10
+float MeshBase::GetMorphRatio() const
 {
-    return apArg1->m90;
+    return MorphRatio;
+}
+}
 }
 }   // namespace f4m_1421d7c10
 
@@ -804,15 +851,26 @@ void* Obj_1421d7c80::FUN_1421d7c80()
 
 // @f4 0x1421d7c90
 namespace f4m_1421d7c90 {
-struct Obj_1421d7c90
+namespace Scaleform {
+namespace Render {
+class Renderer2DImpl;
+
+class MeshBase
 {
-    char pad[80];
-    __int64 f;
+public:
+    virtual ~MeshBase();
+    Renderer2DImpl* GetRenderer() const;
+
+    char pad08[0x48];
+    Renderer2DImpl* pRenderer2D;   // 0x50
 };
 
-__int64 FUN_1421d7c90(Obj_1421d7c90* p)
+// src: PC_PDB_2019 0x1421d7c90
+Renderer2DImpl* MeshBase::GetRenderer() const
 {
-    return p->f;
+    return pRenderer2D;
+}
+}
 }
 }   // namespace f4m_1421d7c90
 

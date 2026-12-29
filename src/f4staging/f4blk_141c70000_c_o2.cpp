@@ -101,13 +101,20 @@ uint64_t FUN_141c7c4c0(uint64_t arg1)
 
 // @f4 0x141c7cef0
 namespace f4m_141c7cef0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c7bd40();
+class NiObject;
 
-void FUN_141c7cef0(void)
+class NiPSysVortexFieldModifier
 {
-    FUN_141c7bd40();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysVortexFieldModifier {
+// src: PC_PDB_2019 0x141c7cef0
+NiObject* Create()
+{
+    return NiPSysVortexFieldModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c7cef0
 

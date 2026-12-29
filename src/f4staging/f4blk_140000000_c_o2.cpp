@@ -164,14 +164,21 @@ void* FUN_14000c400(void* object, uint32_t flags)
 
 // @f4 0x14000c470
 namespace f4m_14000c470 {
-// FUN_14000c470: float getter at offset 0xc.
-// src: reasoned â€” movss getter shape.
-struct Self14000c470 {
-    void* f00;
-    int   f08;
-    float value;
+class BGSAIWorldLocationRefRadius
+{
+public:
+    virtual ~BGSAIWorldLocationRefRadius();
+    virtual float GetRadius() const;   // slot 11 in the game
+
+    char pad08[0x4];
+    float fRadius;   // 0xC
 };
-float FUN_14000c470(Self14000c470* self) { return self->value; }
+
+// src: PC_PDB_2019 0x14000c470
+float BGSAIWorldLocationRefRadius::GetRadius() const
+{
+    return fRadius;
+}
 }   // namespace f4m_14000c470
 
 // @f4 0x14000c480

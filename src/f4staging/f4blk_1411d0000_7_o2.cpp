@@ -540,21 +540,57 @@ bool CombatBehaviorContextUsePotion::CheckUsePotion() const
 
 // @f4 0x1411d74e0
 namespace f4m_1411d74e0 {
-struct Object;
-
-struct Object
+class TESForm
 {
-	char pad00[0x20];
-	unsigned __int64 u20;
 };
 
-void FUN_14115f890();
-void FUN_140d09aa0(unsigned __int64, unsigned __int64, unsigned int);
-
-void FUN_1411d74e0(Object* apThis, unsigned __int64 auiArg1)
+class TESObject : public TESForm
 {
-	FUN_14115f890();
-	FUN_140d09aa0(auiArg1, apThis->u20, 0);
+};
+
+class TESBoundObject : public TESObject
+{
+};
+
+class MagicItem : public TESBoundObject
+{
+};
+
+class AlchemyItem : public MagicItem
+{
+};
+
+class BGSSaveGameBuffer
+{
+public:
+    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+};
+
+class CombatBehaviorContextMagic
+{
+public:
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+
+    char pad00[0x20];
+};
+
+class CombatBehaviorContextUsePotion : public CombatBehaviorContextMagic
+{
+public:
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+
+    AlchemyItem* pPotion;   // 0x20
+};
+
+// src: PC_PDB_2019 0x1411d74e0
+void CombatBehaviorContextUsePotion::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
+{
+    CombatBehaviorContextMagic::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(pPotion, 0);
 }
 }   // namespace f4m_1411d74e0
 

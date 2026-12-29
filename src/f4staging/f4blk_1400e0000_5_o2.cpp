@@ -54,8 +54,14 @@ void FUN_1400e5630(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x1400e57f0
 namespace f4m_1400e57f0 {
-// Does nothing (an empty override or callback).
-void FUN_1400e57f0()
+class ModelLoader
+{
+public:
+    void SetThreadAffinityEnabled(bool aEnabled);
+};
+
+// src: PC_PDB_2019 0x1400e57f0
+void ModelLoader::SetThreadAffinityEnabled(bool aEnabled)
 {
 }
 }   // namespace f4m_1400e57f0
@@ -121,9 +127,25 @@ void* InitializeQueuedTree(void* self, const uint32_t* value)
 
 // @f4 0x1400e5bd0
 namespace f4m_1400e5bd0 {
-extern "C" bool FUN_1400e16d0(void* self);
+class QueuedReference
+{
+public:
+    virtual ~QueuedReference();
+protected:
+    virtual bool BackgroundClone();   // slot 27 in the game
+};
+
+class QueuedTree : public QueuedReference
+{
+public:
+    virtual bool BackgroundClone();   // slot 27 in the game
+};
+
 // src: PC_PDB_2019 0x1400e5bd0
-bool FUN_1400e5bd0(void* self) { return FUN_1400e16d0(self); }
+bool QueuedTree::BackgroundClone()
+{
+    return QueuedReference::BackgroundClone();
+}
 }   // namespace f4m_1400e5bd0
 
 // @f4 0x1400e5cc0

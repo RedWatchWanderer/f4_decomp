@@ -221,9 +221,31 @@ void FUN_1423264b0(void*, void* value)
 
 // @f4 0x1423264c0
 namespace f4m_1423264c0 {
-// Does nothing (an empty override or callback).
-void FUN_1423264c0()
+namespace Scaleform {
+namespace Render {
+class StateData
 {
+public:
+    class Interface
+    {
+    public:
+        enum RefBehaviour : int;
+    };
+
+    class Interface_Value
+    {
+    public:
+        virtual ~Interface_Value();
+        virtual void AddRef(void*, StateData::Interface::RefBehaviour);   // slot 1 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1423264c0
+void StateData::Interface_Value::AddRef(void*, StateData::Interface::RefBehaviour)
+{
+}
+}
 }
 }   // namespace f4m_1423264c0
 
@@ -283,9 +305,19 @@ void* FUN_142326500(Unk142326500* obj) {
 
 // @f4 0x142326510
 namespace f4m_142326510 {
-// Does nothing (an empty override or callback).
-void FUN_142326510()
+namespace Scaleform {
+namespace Render {
+class StateData
 {
+public:
+    static void InitDefaultStates_ForceLink();
+};
+
+// src: PC_PDB_2019 0x142326510
+void StateData::InitDefaultStates_ForceLink()
+{
+}
+}
 }
 }   // namespace f4m_142326510
 
@@ -363,9 +395,31 @@ void FUN_142326580_Owner::FUN_142326580(void* object, int32_t mode)
 
 // @f4 0x142326590
 namespace f4m_142326590 {
-// Does nothing (an empty override or callback).
-void FUN_142326590()
+namespace Scaleform {
+namespace Render {
+class StateData
 {
+public:
+    class Interface
+    {
+    public:
+        enum RefBehaviour : int;
+    };
+
+    class Interface_Value
+    {
+    public:
+        virtual ~Interface_Value();
+        virtual void Release(void*, StateData::Interface::RefBehaviour);   // slot 2 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x142326590
+void StateData::Interface_Value::Release(void*, StateData::Interface::RefBehaviour)
+{
+}
+}
 }
 }   // namespace f4m_142326590
 

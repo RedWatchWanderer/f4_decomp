@@ -734,14 +734,20 @@ int64_t FUN_14069ac40(uintptr_t rcx, uintptr_t rdx)
 
 // @f4 0x14069ac50
 namespace f4m_14069ac50 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14069ac50 {
-    uint8_t unknown0[20];
-    int value;
+class ActorCause
+{
+public:
+    int GetRefCount();
+
+    char pad00[0x14];
+    int iRefCount;   // 0x14
 };
 
-// Reads the value through argument 1.
-int FUN_14069ac50(Owner_14069ac50* p) { return p->value; }
+// src: PC_PDB_2019 0x14069ac50
+int ActorCause::GetRefCount()
+{
+    return iRefCount;
+}
 }   // namespace f4m_14069ac50
 
 // @f4 0x14069ac60

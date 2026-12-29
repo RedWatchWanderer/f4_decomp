@@ -94,8 +94,15 @@ int hkaQuantizedAnimation::getMaxDecompressionTempBytes() const
 
 // @f4 0x141fad810
 namespace f4m_141fad810 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141fad810()
+class hkaQuantizedAnimation
+{
+public:
+    virtual ~hkaQuantizedAnimation();
+    virtual bool requiresSkeleton() const;   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x141fad810
+bool hkaQuantizedAnimation::requiresSkeleton() const
 {
     return true;
 }
@@ -103,23 +110,22 @@ bool FUN_141fad810()
 
 // @f4 0x141fad820
 namespace f4m_141fad820 {
-struct Record_141fad820
+class hkaSkeleton;
+
+class hkaQuantizedAnimation
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 value;
+public:
+    virtual ~hkaQuantizedAnimation();
+    virtual const hkaSkeleton* getSkeleton() const;   // slot 19 in the game
+
+    char pad08[0x48];
+    const hkaSkeleton* m_skeleton;   // 0x50
 };
-unsigned __int64 FUN_141fad820(const Record_141fad820* record)
+
+// src: PC_PDB_2019 0x141fad820
+const hkaSkeleton* hkaQuantizedAnimation::getSkeleton() const
 {
-    return record->value;
+    return m_skeleton;
 }
 }   // namespace f4m_141fad820
 

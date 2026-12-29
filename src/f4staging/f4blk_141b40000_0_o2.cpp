@@ -315,26 +315,20 @@ void* GetObjectAndMarkAccessed(Record_141b403c0* record)
 
 // @f4 0x141b403d0
 namespace f4m_141b403d0 {
-struct UnknownRecord
+class NiMemStream
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    unsigned char unk30;
-    unsigned char unk31;
+public:
+    virtual ~NiMemStream();
+    void Freeze(bool bFreeze);
+
+    char pad08[0x29];
+    bool m_bFreeze;   // 0x31
 };
-void FUN_141b403d0(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x141b403d0
+void NiMemStream::Freeze(bool bFreeze)
 {
-    record->unk31 = value;
+    m_bFreeze = bFreeze;
 }
 }   // namespace f4m_141b403d0
 
@@ -641,18 +635,20 @@ void* FUN_141b407c0(Target_141b407c0* target, void* value)
 
 // @f4 0x141b407e0
 namespace f4m_141b407e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class NiFile
+{
+public:
+    virtual ~NiFile();
+    char* GetBuffer();
+
+    char pad08[0x28];
+    char* m_pBuffer;   // 0x30
 };
 
-void* FUN_141b407e0(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x141b407e0
+char* NiFile::GetBuffer()
+{
+    return m_pBuffer;
 }
 }   // namespace f4m_141b407e0
 
@@ -1159,9 +1155,15 @@ void FUN_141b40f10(NiStandardAllocator* allocator)
 
 // @f4 0x141b40fa0
 namespace f4m_141b40fa0 {
-class NiStandardAllocator;
+class NiStandardAllocator
+{
+public:
+    virtual ~NiStandardAllocator();
+    virtual bool VerifyAddress(const void*);   // slot 9 in the game
+};
 
-bool FUN_141b40fa0(const NiStandardAllocator*)
+// src: PC_PDB_2019 0x141b40fa0
+bool NiStandardAllocator::VerifyAddress(const void*)
 {
     return true;
 }
@@ -1169,9 +1171,19 @@ bool FUN_141b40fa0(const NiStandardAllocator*)
 
 // @f4 0x141b40fb0
 namespace f4m_141b40fb0 {
-extern void* DAT_145b67548;
+class NiSmallObjectAllocator;
+class NiStandardAllocator;
 
-void* FUN_141b40fb0()
+extern NiSmallObjectAllocator* DAT_145b67548;   // NiStandardAllocator::ms_pkSmallAlloc
+
+class NiStandardAllocator
+{
+public:
+    static NiSmallObjectAllocator* GetSmallAllocator();
+};
+
+// src: PC_PDB_2019 0x141b40fb0
+NiSmallObjectAllocator* NiStandardAllocator::GetSmallAllocator()
 {
     return DAT_145b67548;
 }

@@ -402,30 +402,40 @@ void FUN_141c9c890(void*, void* value)
 
 // @f4 0x141c9c8a0
 namespace f4m_141c9c8a0 {
-struct Object;
-
-struct Object
+class NiTexture
 {
-	char pad00[0x18];
-	unsigned int u18;
+public:
+    virtual ~NiTexture();
+    void SetWantState(unsigned int auiState);
+
+    char pad08[0x10];
+    unsigned int uiFlags;   // 0x18
 };
 
-
-
-void FUN_141c9c8a0(Object* apThis, unsigned int auiArg1)
+// src: PC_PDB_2019 0x141c9c8a0
+void NiTexture::SetWantState(unsigned int auiState)
 {
-	apThis->u18 = apThis->u18 & 0xfffffff8;
-	apThis->u18 = apThis->u18 | ((unsigned int)auiArg1 & 7);
+    uiFlags = uiFlags & 0xfffffff8;
+    uiFlags = uiFlags | ((unsigned int)auiState & 7);
 }
 }   // namespace f4m_141c9c8a0
 
 // @f4 0x141c9c8b0
 namespace f4m_141c9c8b0 {
-extern void* DAT_145c0a220;
+class ITextureDB;
 
-void FUN_141c9c8b0()
+extern ITextureDB* DAT_145c0a220;   // ITextureDB::pHandler
+
+class ITextureDB
 {
-    DAT_145c0a220 = 0;
+public:
+    static void Uninstall(ITextureDB* apHandler);
+};
+
+// src: PC_PDB_2019 0x141c9c8b0
+void ITextureDB::Uninstall(ITextureDB* apHandler)
+{
+    DAT_145c0a220 = NULL;
 }
 }   // namespace f4m_141c9c8b0
 
@@ -510,10 +520,23 @@ void FUN_141c9cb60(void** self) {
 
 // @f4 0x141c9cbe0
 namespace f4m_141c9cbe0 {
-// Always true (a trivial override).
-bool FUN_141c9cbe0()
+class BSShaderData;
+
+namespace BSResource {
+struct ID;
+}
+
+namespace BSMaterialDB {
+struct DBTraits
+{
+    static bool IsReleasable(const BSResource::ID&, BSShaderData* const&);
+};
+
+// src: PC_PDB_2019 0x141c9cbe0
+bool DBTraits::IsReleasable(const BSResource::ID&, BSShaderData* const&)
 {
     return true;
+}
 }
 }   // namespace f4m_141c9cbe0
 

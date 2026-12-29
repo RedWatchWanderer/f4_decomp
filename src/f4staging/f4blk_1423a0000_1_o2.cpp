@@ -1179,10 +1179,27 @@ unsigned __int64 FUN_1423a1e50(void*, Arg1* apArg1)
 
 // @f4 0x1423a1ea0
 namespace f4m_1423a1ea0 {
-// Returns the fixed type code 2.
-int FUN_1423a1ea0()
+namespace Scaleform {
+namespace GFx {
+class ResourceKey
 {
-    return 2;
+public:
+    enum KeyType { Key_None, Key_Unique, Key_File, Key_Gradient, Key_SubImage };
+};
+
+class ImageFileKeyInterface
+{
+public:
+    virtual ~ImageFileKeyInterface();
+    virtual ResourceKey::KeyType GetKeyType(void* hdata) const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1423a1ea0
+ResourceKey::KeyType ImageFileKeyInterface::GetKeyType(void* hdata) const
+{
+    return ResourceKey::Key_File;
+}
+}
 }
 }   // namespace f4m_1423a1ea0
 

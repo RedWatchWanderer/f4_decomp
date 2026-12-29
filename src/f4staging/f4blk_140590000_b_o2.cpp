@@ -113,22 +113,22 @@ bool FUN_14059b190_Object::FUN_14059b190() const
 
 // @f4 0x14059b1a0
 namespace f4m_14059b1a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+class BGSKeyword;
+
+class BGSSceneActionDialogue
+{
+public:
+    virtual ~BGSSceneActionDialogue();
+    BGSKeyword* QDialogueAnimFaceArchType() const;
+
+    char pad08[0x48];
+    BGSKeyword* pAnimFaceArchType;   // 0x50
 };
 
-void* FUN_14059b1a0(UnkObject* self) {
-    return self->unk50;
+// src: PC_PDB_2019 0x14059b1a0
+BGSKeyword* BGSSceneActionDialogue::QDialogueAnimFaceArchType() const
+{
+    return pAnimFaceArchType;
 }
 }   // namespace f4m_14059b1a0
 
@@ -194,65 +194,60 @@ unsigned char FUN_14059b1e0(const Record_14059b1e0* record)
 
 // @f4 0x14059b1f0
 namespace f4m_14059b1f0 {
-// src: reasoned name - the object whose level field this accessor returns.
-class LevelHolder
+class BGSSceneActionDialogue
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    float unk28;
+    virtual ~BGSSceneActionDialogue();
+    float QMaxLoopTime() const;
+
+    char pad08[0x20];
+    float fMaxLoopTime;   // 0x28
 };
 
-float FUN_14059b1f0(LevelHolder* object)
+// src: PC_PDB_2019 0x14059b1f0
+float BGSSceneActionDialogue::QMaxLoopTime() const
 {
-    return object->unk28;
+    return fMaxLoopTime;
 }
 }   // namespace f4m_14059b1f0
 
 // @f4 0x14059b200
 namespace f4m_14059b200 {
-// The object whose value this accessor exposes; only the fields before the
-// returned one are named here.
-struct UnkLevelHolder_14059b200
+class BGSSceneActionDialogue
 {
-    void* vtable;      // 00
-    uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    uint64_t unk18;    // 18
-    uint64_t unk20;    // 20
-    uint32_t unk28;    // 28
-    float unk2C;       // 2C
+public:
+    virtual ~BGSSceneActionDialogue();
+    float QMinLoopTime() const;
+
+    char pad08[0x24];
+    float fMinLoopTime;   // 0x2C
 };
 
-float FUN_14059b200(UnkLevelHolder_14059b200* self)
+// src: PC_PDB_2019 0x14059b200
+float BGSSceneActionDialogue::QMinLoopTime() const
 {
-    return self->unk2C;
+    return fMinLoopTime;
 }
 }   // namespace f4m_14059b200
 
 // @f4 0x14059b210
 namespace f4m_14059b210 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
+class BGSSoundOutput;
+
+class BGSSceneActionDialogue
+{
+public:
+    virtual ~BGSSceneActionDialogue();
+    BGSSoundOutput* QSoundOutputModel() const;
+
+    char pad08[0x58];
+    BGSSoundOutput* pOutputModel;   // 0x60
 };
 
-void* FUN_14059b210(UnkObject* self) {
-    return self->unk60;
+// src: PC_PDB_2019 0x14059b210
+BGSSoundOutput* BGSSceneActionDialogue::QSoundOutputModel() const
+{
+    return pOutputModel;
 }
 }   // namespace f4m_14059b210
 
@@ -273,23 +268,22 @@ unsigned char FUN_14059b220(const Record_14059b220* record)
 
 // @f4 0x14059b230
 namespace f4m_14059b230 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+class BGSKeyword;
+
+class BGSSceneActionDialogue
+{
+public:
+    virtual ~BGSSceneActionDialogue();
+    BGSKeyword* QSubtypeKeyword() const;
+
+    char pad08[0x50];
+    BGSKeyword* pSubtypeKeyword;   // 0x58
 };
 
-void* FUN_14059b230(UnkObject* self) {
-    return self->unk58;
+// src: PC_PDB_2019 0x14059b230
+BGSKeyword* BGSSceneActionDialogue::QSubtypeKeyword() const
+{
+    return pSubtypeKeyword;
 }
 }   // namespace f4m_14059b230
 

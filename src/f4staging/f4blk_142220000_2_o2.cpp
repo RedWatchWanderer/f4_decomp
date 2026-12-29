@@ -843,21 +843,71 @@ void* FUN_142222280(Object* apArg1)
 
 // @f4 0x142222290
 namespace f4m_142222290 {
-extern unsigned char DAT_142ecedd8[];
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct TypeInfo;
+}
+}
+}
 
-void* FUN_142222290()
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ecedd8;   // Scaleform::GFx::AS3::fl_events::EventTI
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class Event
+{
+public:
+    static const Scaleform::GFx::AS3::TypeInfo& GetTypeInfo();
+};
+
+// src: PC_PDB_2019 0x142222290
+const Scaleform::GFx::AS3::TypeInfo& Event::GetTypeInfo()
 {
     return DAT_142ecedd8;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142222290
 
 // @f4 0x1422222a0
 namespace f4m_1422222a0 {
-extern unsigned char DAT_142ed5d90[];
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct TypeInfo;
+}
+}
+}
 
-void* FUN_1422222a0()
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ed5d90;   // Scaleform::GFx::AS3::fl_display::InteractiveObjectTI
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class InteractiveObject
+{
+public:
+    static const Scaleform::GFx::AS3::TypeInfo& GetTypeInfo();
+};
+
+// src: PC_PDB_2019 0x1422222a0
+const Scaleform::GFx::AS3::TypeInfo& InteractiveObject::GetTypeInfo()
 {
     return DAT_142ed5d90;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422222a0
 

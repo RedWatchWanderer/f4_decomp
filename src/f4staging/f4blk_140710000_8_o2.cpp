@@ -1278,26 +1278,22 @@ void FUN_140718f70(Object* apArg1)
 
 // @f4 0x140718f90
 namespace f4m_140718f90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+class TESQuest;
+
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    void SetOwnerQuest(TESQuest* apQuest);
+
+    char pad08[0x68];
+    TESQuest* pOwnerQuest;   // 0x70
 };
 
-void FUN_140718f90(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x140718f90
+void TESPackage::SetOwnerQuest(TESQuest* apQuest)
+{
+    pOwnerQuest = apQuest;
 }
 }   // namespace f4m_140718f90
 
@@ -1320,19 +1316,28 @@ int FUN_140718fa0(UnkObject* self) {
 
 // @f4 0x140718fb0
 namespace f4m_140718fb0 {
-// Stand-in for the object whose byte field at 0x25 is written.
-struct UnkObject_140718fb0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
+enum PACK_INTERRUPT_OVERRIDES : int;
+
+struct PACKAGE_DATA
+{
+    char pad00[0x5];
+    char cInterruptOverrideType;   // 0x5
 };
 
-void FUN_140718fb0(UnkObject_140718fb0* self, char value) {
-    self->unk25 = value;
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    void SetInterruptOverrideType(PACK_INTERRUPT_OVERRIDES aeOverride);
+
+    char pad08[0x18];
+    PACKAGE_DATA PackData;   // 0x20
+};
+
+// src: PC_PDB_2019 0x140718fb0
+void TESPackage::SetInterruptOverrideType(PACK_INTERRUPT_OVERRIDES aeOverride)
+{
+    PackData.cInterruptOverrideType = aeOverride;
 }
 }   // namespace f4m_140718fb0
 
@@ -1355,11 +1360,28 @@ unsigned int FUN_140718fc0(UnkObject* self) {
 
 // @f4 0x140718fd0
 namespace f4m_140718fd0 {
-// Stores a byte at offset 0x26 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140718fd0(char* object, char value)
+enum PACK_MAX_SPEED : int;
+
+struct PACKAGE_DATA
 {
-    object[0x26] = value;
+    char pad00[0x6];
+    unsigned char ucMaxSpeed;   // 0x6
+};
+
+class TESPackage
+{
+public:
+    virtual ~TESPackage();
+    void SetMaxSpeed(PACK_MAX_SPEED aeSpeed);
+
+    char pad08[0x18];
+    PACKAGE_DATA PackData;   // 0x20
+};
+
+// src: PC_PDB_2019 0x140718fd0
+void TESPackage::SetMaxSpeed(PACK_MAX_SPEED aeSpeed)
+{
+    PackData.ucMaxSpeed = aeSpeed;
 }
 }   // namespace f4m_140718fd0
 

@@ -127,8 +127,18 @@ void* FUN_141f71610(void* object)
 
 // @f4 0x141f71620
 namespace f4m_141f71620 {
-// src: reasoned - constant getter
-int FUN_141f71620()
+class hkpCogWheelConstraintData
+{
+public:
+    struct Atoms
+    {
+        int getSizeOfAllAtoms() const;
+    };
+
+};
+
+// src: PC_PDB_2019 0x141f71620
+int hkpCogWheelConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 0xa0;
 }
@@ -232,9 +242,18 @@ Self* FUN_141f716c0(Self* self, IntRef a2)
 
 // @f4 0x141f71700
 namespace f4m_141f71700 {
-class BSPassByTargetTriggerModifier;
+class hkStringPtr;
+class hkbCharacter;
 
-bool FUN_141f71700(const BSPassByTargetTriggerModifier*)
+class BSPassByTargetTriggerModifier
+{
+public:
+    virtual ~BSPassByTargetTriggerModifier();
+    virtual bool isValid(const hkbCharacter*, hkStringPtr& errorString) const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x141f71700
+bool BSPassByTargetTriggerModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) const
 {
     return true;
 }
@@ -802,20 +821,50 @@ void* AllocAndConstruct_141f71ef0(void* arg) {
 
 // @f4 0x141f71f40
 namespace f4m_141f71f40 {
-void FUN_141739930(void*, void*, unsigned char);
+class BSRagdollContactListenerModifier;
+class hkbContext;
 
-void FUN_141f71f40(void* apArg1, void* apArg2)
+class BSIRagdollContactListenerModifierSingleton
 {
-    FUN_141739930(apArg2, apArg1, 1);
+public:
+    static void ModifyListenerAttachment(const hkbContext& arContext, BSRagdollContactListenerModifier& arListener, bool abAttach);
+};
+
+class BSRagdollContactListenerModifier
+{
+public:
+    virtual ~BSRagdollContactListenerModifier();
+    virtual void activate(const hkbContext& arContext);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141f71f40
+void BSRagdollContactListenerModifier::activate(const hkbContext& arContext)
+{
+    BSIRagdollContactListenerModifierSingleton::ModifyListenerAttachment(arContext, *this, true);
 }
 }   // namespace f4m_141f71f40
 
 // @f4 0x141f71f60
 namespace f4m_141f71f60 {
-void FUN_141739930(void*, void*, int);
+class BSRagdollContactListenerModifier;
+class hkbContext;
 
-void FUN_141f71f60(void* apArg1, void* apArg2)
+class BSIRagdollContactListenerModifierSingleton
 {
-    FUN_141739930(apArg2, apArg1, 0);
+public:
+    static void ModifyListenerAttachment(const hkbContext& arContext, BSRagdollContactListenerModifier& arListener, bool abAttach);
+};
+
+class BSRagdollContactListenerModifier
+{
+public:
+    virtual ~BSRagdollContactListenerModifier();
+    virtual void deactivate(const hkbContext& arContext);   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141f71f60
+void BSRagdollContactListenerModifier::deactivate(const hkbContext& arContext)
+{
+    BSIRagdollContactListenerModifierSingleton::ModifyListenerAttachment(arContext, *this, false);
 }
 }   // namespace f4m_141f71f60

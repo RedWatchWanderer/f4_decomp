@@ -1637,9 +1637,26 @@ void FUN_142405df0(Holder_142405df0* self, void* unused, Value_142405df0** value
 
 // @f4 0x142405eb0
 namespace f4m_142405eb0 {
-void FUN_142405eb0(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_ui {
+class Keyboard
 {
-    *result = 0;
+public:
+    void isAccessible(bool& result);
+};
+
+// src: PC_PDB_2019 0x142405eb0
+void Keyboard::isAccessible(bool& result)
+{
+    result = 0;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142405eb0
 

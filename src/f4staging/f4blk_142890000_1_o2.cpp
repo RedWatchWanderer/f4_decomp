@@ -7,11 +7,20 @@
 
 // @f4 0x1428911d0
 namespace f4m_1428911d0 {
-extern void* DAT_146732e08;
+class NiSkinInstance;
 
-void FUN_1428911d0()
+extern NiSkinInstance* DAT_146732e08;   // pCurrentSkinInstance
+
+class BSShader
 {
-    DAT_146732e08 = 0;
+public:
+    static void InvalidateSkinInstance();
+};
+
+// src: PC_PDB_2019 0x1428911d0
+void BSShader::InvalidateSkinInstance()
+{
+    DAT_146732e08 = NULL;
 }
 }   // namespace f4m_1428911d0
 
@@ -185,12 +194,19 @@ void *BSShader::BuildCommandBuffer(BuildCommandBufferParam &aParam) {
 
 // @f4 0x142891430
 namespace f4m_142891430 {
-void FUN_142891bf0();
-
-void FUN_142891430(void)
+class BSShader
 {
-    FUN_142891bf0();
-    return;
+public:
+    virtual ~BSShader();
+    virtual void ReloadShaders(bool);   // slot 11 in the game
+protected:
+    void DeleteShaders();
+};
+
+// src: PC_PDB_2019 0x142891430
+void BSShader::ReloadShaders(bool)
+{
+    DeleteShaders();
 }
 }   // namespace f4m_142891430
 

@@ -139,23 +139,47 @@ void* RegisteredOwner::FUN_141acc220()
 
 // @f4 0x141acc2d0
 namespace f4m_141acc2d0 {
-void FUN_141acd110(void* manager, unsigned int message, unsigned int id, unsigned long long a, void* b, void* c, void* d);
-
-// src: reasoned; posts message 0x13 for the id with the pointer. Name unknown.
-void FUN_141acc2d0(void* manager, unsigned int id, void* pointer)
+class NiAVObject;
+class NiPoint3;
+enum SOUND_MSG
 {
-    FUN_141acd110(manager, 0x13, id, 0, 0, 0, pointer);
+    MSET_POS = 19,
+};   // only the values used here
+
+class BSAudioManager
+{
+public:
+    void ComposeMessage(SOUND_MSG aMsg, unsigned int aID, __int64 aIntData, void* apPointerData, NiAVObject* apAVOjbData, const NiPoint3& arVector);
+    void SetPosition(unsigned int auiSoundID, const NiPoint3& arPos);
+};
+
+// src: PC_PDB_2019 0x141acc2d0
+void BSAudioManager::SetPosition(unsigned int auiSoundID, const NiPoint3& arPos)
+{
+    ComposeMessage(MSET_POS, auiSoundID, 0, NULL, NULL, arPos);
 }
 }   // namespace f4m_141acc2d0
 
 // @f4 0x141acc300
 namespace f4m_141acc300 {
-void FUN_141acd110(void* manager, unsigned int message, unsigned int id, unsigned long long a, void* b, void* c, void* d);
-
-// src: reasoned; posts message 0x14 for the id with the pointer. Name unknown.
-void FUN_141acc300(void* manager, unsigned int id, void* pointer)
+class NiAVObject;
+class NiPoint3;
+enum SOUND_MSG
 {
-    FUN_141acd110(manager, 0x14, id, 0, 0, 0, pointer);
+    MSET_BEAM_END = 20,
+};   // only the values used here
+
+class BSAudioManager
+{
+public:
+    void ComposeMessage(SOUND_MSG aMsg, unsigned int aID, __int64 aIntData, void* apPointerData, NiAVObject* apAVOjbData, const NiPoint3& arVector);
+    void SetBeamEnd(unsigned int auiSoundID, const NiPoint3& arPos);
+};
+
+// src: PC_PDB_2019 0x141acc300
+void BSAudioManager::SetBeamEnd(unsigned int auiSoundID, const NiPoint3& arPos)
+{
+    ComposeMessage(MSET_BEAM_END, auiSoundID, 0, NULL, NULL, arPos);
 }
 }   // namespace f4m_141acc300
 
@@ -812,12 +836,24 @@ void FUN_141accdc0(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afA
 
 // @f4 0x141acce10
 namespace f4m_141acce10 {
-void FUN_141acd110(void* manager, unsigned int message, unsigned int id, unsigned long long a, void* b, void* c, void* d);
-
-// src: reasoned; posts message 0x21 (no id) with the pointer. Name unknown.
-void FUN_141acce10(void* manager, void* pointer)
+class NiAVObject;
+class NiPoint3;
+enum SOUND_MSG
 {
-    FUN_141acd110(manager, 0x21, 0, 0, 0, 0, pointer);
+    MSET_LISTENER_POSITION = 33,
+};   // only the values used here
+
+class BSAudioManager
+{
+public:
+    void ComposeMessage(SOUND_MSG aMsg, unsigned int aID, __int64 aIntData, void* apPointerData, NiAVObject* apAVOjbData, const NiPoint3& arVector);
+    void PositionListener(const NiPoint3& arNewPosition);
+};
+
+// src: PC_PDB_2019 0x141acce10
+void BSAudioManager::PositionListener(const NiPoint3& arNewPosition)
+{
+    ComposeMessage(MSET_LISTENER_POSITION, 0, 0, NULL, NULL, arNewPosition);
 }
 }   // namespace f4m_141acce10
 

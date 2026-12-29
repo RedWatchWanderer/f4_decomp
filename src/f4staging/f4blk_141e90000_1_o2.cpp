@@ -286,9 +286,15 @@ void SkinOperator_Destroy(SkinOperator* self)
 
 // @f4 0x141e917e0
 namespace f4m_141e917e0 {
-class hclObjectSpaceSkinPNTOperator;
+class hclObjectSpaceSkinPNTOperator
+{
+public:
+    virtual ~hclObjectSpaceSkinPNTOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e917e0(const hclObjectSpaceSkinPNTOperator*)
+// src: PC_PDB_2019 0x141e917e0
+unsigned int hclObjectSpaceSkinPNTOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

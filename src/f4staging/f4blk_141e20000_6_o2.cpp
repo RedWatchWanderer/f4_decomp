@@ -304,9 +304,15 @@ void* FUN_141e267b0(Object* apArg1)
 
 // @f4 0x141e26830
 namespace f4m_141e26830 {
-class hclGatherSomeVerticesOperator;
+class hclGatherSomeVerticesOperator
+{
+public:
+    virtual ~hclGatherSomeVerticesOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e26830(const hclGatherSomeVerticesOperator*)
+// src: PC_PDB_2019 0x141e26830
+unsigned int hclGatherSomeVerticesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -375,10 +381,17 @@ void hclGatherSomeVerticesOperator::FUN_141e26850(hclBufferUsageTracker& tracker
 
 // @f4 0x141e26910
 namespace f4m_141e26910 {
-class hclGatherSomeVerticesOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclGatherSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e26910(hclGatherSomeVerticesOperator* object)
+class hclGatherSomeVerticesOperator
+{
+public:
+    virtual ~hclGatherSomeVerticesOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141e26910
+void hclGatherSomeVerticesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141e26910

@@ -591,9 +591,17 @@ void FUN_140f5c960()
 
 // @f4 0x140f5c970
 namespace f4m_140f5c970 {
-class TrespassPackage;
+class Actor;
 
-bool FUN_140f5c970(const TrespassPackage*)
+class TrespassPackage
+{
+public:
+    virtual ~TrespassPackage();
+    virtual bool IsPackageOwner(Actor*);   // slot 78 in the game
+};
+
+// src: PC_PDB_2019 0x140f5c970
+bool TrespassPackage::IsPackageOwner(Actor*)
 {
     return false;
 }

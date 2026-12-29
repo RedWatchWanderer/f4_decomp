@@ -897,19 +897,28 @@ int FUN_1404a2dd0(Set1404a2dd0* self)
 
 // @f4 0x1404a2e20
 namespace f4m_1404a2e20 {
-struct Object;
-
-struct Object
+class TESCondition
 {
-    uint8_t pad0[0xa0];
-    unsigned char m8; // +0x8
+public:
+    void ClearAllConditionItems();
+
+    char pad00[0x8];
 };
 
-void FUN_14072aec0(void*);
-
-void FUN_1404a2e20(Object* apArg1)
+class BGSCameraShot
 {
-    FUN_14072aec0(&apArg1->m8);
+public:
+    virtual ~BGSCameraShot();
+    virtual void ClearData();   // slot 8 in the game
+
+    char pad08[0x98];
+    TESCondition Conditions;   // 0xA0
+};
+
+// src: PC_PDB_2019 0x1404a2e20
+void BGSCameraShot::ClearData()
+{
+    Conditions.ClearAllConditionItems();
 }
 }   // namespace f4m_1404a2e20
 

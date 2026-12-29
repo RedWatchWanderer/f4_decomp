@@ -78,9 +78,16 @@ bool Iter_142519260::FUN_142519260(Vec3_142519260* best)
 
 // @f4 0x142519340
 namespace f4m_142519340 {
-class NullMovementSelectIdleResult;
+class NullMovementSelectIdleResult
+{
+public:
+    virtual ~NullMovementSelectIdleResult();
+private:
+    virtual void OnPlayIdleResult(unsigned int, bool);   // slot 1 in the game
+};
 
-void FUN_142519340(NullMovementSelectIdleResult*)
+// src: PC_PDB_2019 0x142519340
+void NullMovementSelectIdleResult::OnPlayIdleResult(unsigned int, bool)
 {
 }
 }   // namespace f4m_142519340

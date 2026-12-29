@@ -192,9 +192,16 @@ int32_t FUN_140ec02e0(PlayerCharacterSinkView* sink, PlayerEventData** event)
 
 // @f4 0x140ec04f0
 namespace f4m_140ec04f0 {
-class PlayerCharacter;
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+protected:
+    virtual bool GetAnimationCanBeInterpolated() const;   // slot 291 in the game
+};
 
-bool FUN_140ec04f0(const PlayerCharacter*)
+// src: PC_PDB_2019 0x140ec04f0
+bool PlayerCharacter::GetAnimationCanBeInterpolated() const
 {
     return false;
 }

@@ -192,8 +192,16 @@ bool Object_1404033c0::FUN_1404033c0()
 
 // @f4 0x140403460
 namespace f4m_140403460 {
-// Does nothing (an empty override or callback).
-void FUN_140403460()
+enum IO_TASK_PRIORITY : int;
+
+class TESObjectREFR
+{
+public:
+    void AdjustQueuePriority(IO_TASK_PRIORITY& aerPriority);
+};
+
+// src: PC_PDB_2019 0x140403460
+void TESObjectREFR::AdjustQueuePriority(IO_TASK_PRIORITY& aerPriority)
 {
 }
 }   // namespace f4m_140403460

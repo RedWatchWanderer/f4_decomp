@@ -692,32 +692,24 @@ void* LazyObject::FUN_140cdaa00()
 
 // @f4 0x140cdaa30
 namespace f4m_140cdaa30 {
-struct LazyIndex {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    int index;
+class BGSSaveLoadFileEntry
+{
+public:
+    unsigned int GetPlayerLevel();
+protected:
+    void LoadData();
+
+public:
+    char pad00[0x38];
+    unsigned int iPlayerLevel;   // 0x38
 };
 
-void FUN_140cdad80(LazyIndex* self);
-
-// FUN_140cdaa30: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
-int FUN_140cdaa30(LazyIndex* self)
+// src: PC_PDB_2019 0x140cdaa30
+unsigned int BGSSaveLoadFileEntry::GetPlayerLevel()
 {
-    if (self->index == -1)
-        FUN_140cdad80(self);
-    return self->index;
+    if (iPlayerLevel == -1)
+        LoadData();
+    return iPlayerLevel;
 }
 }   // namespace f4m_140cdaa30
 
@@ -744,26 +736,19 @@ void* CachedDataHolder_GetData(CachedDataHolder* self)
 
 // @f4 0x140cdaa90
 namespace f4m_140cdaa90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint32_t unk60;
-    uint16_t unk64;
-    uint8_t unk66;
+class BGSSaveLoadFileEntry
+{
+public:
+    bool GetNeedsSync() const;
+
+    char pad00[0x66];
+    bool NeedsSync;   // 0x66
 };
 
-unsigned int FUN_140cdaa90(UnkObject* self) {
-    return self->unk66;
+// src: PC_PDB_2019 0x140cdaa90
+bool BGSSaveLoadFileEntry::GetNeedsSync() const
+{
+    return NeedsSync;
 }
 }   // namespace f4m_140cdaa90
 
@@ -813,24 +798,29 @@ void FUN_140cdaaa0(Request_140cdaaa0* request, uint32_t mode, Target_140cdaaa0* 
 
 // @f4 0x140cdab70
 namespace f4m_140cdab70 {
-struct Object;
+enum UI_SCREENSHOT_TYPE : int;
 
-struct Object
+class BGSSaveLoadFileEntry
 {
-	char pad00[0x48];
-	unsigned int u48;
+public:
+    unsigned int GetScreenshotHeight(UI_SCREENSHOT_TYPE type);
+protected:
+    void LoadData();
+
+public:
+    char pad00[0x48];
+    unsigned int iScreenshotHeight;   // 0x48
 };
 
-void FUN_140cdad80();
-
-unsigned int FUN_140cdab70(Object* apThis, unsigned int auiArg1)
+// src: PC_PDB_2019 0x140cdab70
+unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(UI_SCREENSHOT_TYPE type)
 {
-	FUN_140cdad80();
-	if (!(unsigned int)auiArg1)
-	{
-	return apThis->u48;
-	}
-	return 0;
+    LoadData();
+    if (!(unsigned int)type)
+    {
+    return iScreenshotHeight;
+    }
+    return 0;
 }
 }   // namespace f4m_140cdab70
 

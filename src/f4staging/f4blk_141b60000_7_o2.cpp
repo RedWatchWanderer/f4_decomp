@@ -217,9 +217,15 @@ bool FUN_141b67250(Lookup_141b67250* lookup, char* destination)
 
 // @f4 0x141b67290
 namespace f4m_141b67290 {
-class BSSearchPath;
+class BSSearchPath
+{
+public:
+    virtual ~BSSearchPath();
+    virtual bool Access(char*);   // slot 3 in the game
+};
 
-bool FUN_141b67290(const BSSearchPath*)
+// src: PC_PDB_2019 0x141b67290
+bool BSSearchPath::Access(char*)
 {
     return true;
 }
@@ -624,15 +630,27 @@ uint64_t FUN_141b67820(uint64_t arg1, uint64_t arg2, uint16_t arg3, uint32_t arg
 
 // @f4 0x141b678a0
 namespace f4m_141b678a0 {
-void FUN_141b67100(void*);
-void FUN_141b679a0(void*);
-void FUN_141b67140(void*);
-
-void FUN_141b678a0(void* object)
+class BSSocket
 {
-    FUN_141b67100(object);
-    FUN_141b67140(object);
-    FUN_141b679a0(object);
+public:
+    void Disconnect();
+    void Close();
+};
+
+class BSListenSocket : public BSSocket
+{
+public:
+    void Renew();
+protected:
+    void Initialize();
+};
+
+// src: PC_PDB_2019 0x141b678a0
+void BSListenSocket::Renew()
+{
+    Disconnect();
+    Close();
+    Initialize();
 }
 }   // namespace f4m_141b678a0
 

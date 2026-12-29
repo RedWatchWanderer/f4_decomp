@@ -426,8 +426,16 @@ float FUN_140872630()
 
 // @f4 0x140872640
 namespace f4m_140872640 {
-// Always false (a trivial override).
-bool FUN_140872640()
+class NiPoint3;
+
+class CombatPathingGoalPolicyWithdraw
+{
+public:
+    bool GetGoalLocation(NiPoint3&);
+};
+
+// src: PC_PDB_2019 0x140872640
+bool CombatPathingGoalPolicyWithdraw::GetGoalLocation(NiPoint3&)
 {
     return false;
 }
@@ -563,19 +571,34 @@ void* FUN_1408727d0(TypedPartOwner1d0* object, uint32_t id)
 
 // @f4 0x140872850
 namespace f4m_140872850 {
-void FUN_1411e50e0();
-
-void FUN_140872850(void)
+class CombatPathBuilder
 {
-    FUN_1411e50e0();
-    return;
+public:
+    virtual ~CombatPathBuilder();
+    virtual float GetGoalRadius() const;   // slot 3 in the game
+protected:
+    float GetTargetRadius() const;
+};
+
+// src: PC_PDB_2019 0x140872850
+float CombatPathBuilder::GetGoalRadius() const
+{
+    return GetTargetRadius();
 }
 }   // namespace f4m_140872850
 
 // @f4 0x140872860
 namespace f4m_140872860 {
-// Zero value for callers that query this entry.
-float FUN_140872860()
+class CombatNavmeshSearchNode;
+
+class CombatPathingGoalPolicy
+{
+public:
+    float GetHeuristic(const CombatNavmeshSearchNode&) const;
+};
+
+// src: PC_PDB_2019 0x140872860
+float CombatPathingGoalPolicy::GetHeuristic(const CombatNavmeshSearchNode&) const
 {
     return 0.0f;
 }

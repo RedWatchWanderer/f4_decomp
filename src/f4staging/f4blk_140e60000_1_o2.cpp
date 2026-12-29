@@ -82,27 +82,31 @@ unsigned char FUN_140e61140(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140e613c0
 namespace f4m_140e613c0 {
-extern uint8_t DAT_145ac7520[0x400];   // the cleared buffer
-extern uint32_t DAT_145ac74d0;          // its count
+extern uint8_t DAT_145ac7520[0x400];   // PendingTrackStaticDataA
+extern unsigned int DAT_145ac74d0;   // uiCurrentNumPending
 
-// src: the function's name is not known. Clears the 0x400-byte buffer DAT_145ac7520 and its count DAT_145ac74d0.
-void FUN_140e613c0()
+namespace PendingHeadTrackQueue {
+// src: PC_PDB_2019 0x140e613c0
+void InitSDM()
 {
     memset(DAT_145ac7520, 0, 0x400);
     DAT_145ac74d0 = 0;
+}
 }
 }   // namespace f4m_140e613c0
 
 // @f4 0x140e613f0
 namespace f4m_140e613f0 {
-extern uint8_t DAT_145ac7520[0x400];   // the cleared buffer
-extern uint32_t DAT_145ac74d0;          // its count
+extern uint8_t DAT_145ac7520[0x400];   // PendingTrackStaticDataA
+extern unsigned int DAT_145ac74d0;   // uiCurrentNumPending
 
-// src: the function's name is not known. Clears the 0x400-byte buffer DAT_145ac7520 and its count DAT_145ac74d0.
-void FUN_140e613f0()
+namespace PendingHeadTrackQueue {
+// src: PC_PDB_2019 0x140e613f0
+void KillSDM()
 {
     memset(DAT_145ac7520, 0, 0x400);
     DAT_145ac74d0 = 0;
+}
 }
 }   // namespace f4m_140e613f0
 

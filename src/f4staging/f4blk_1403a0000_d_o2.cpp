@@ -125,11 +125,22 @@ void TESObjectCELL::ClearData()
 
 // @f4 0x1403ad0d0
 namespace f4m_1403ad0d0 {
-class TESObjectCELL;
+template <class T, class U, class V>
+class BSTHashMap;
+struct BSTDefaultScatterTable;
+class TESForm;
 
-int FUN_1403ad0d0(const TESObjectCELL*)
+class TESObjectCELL
 {
-    return 0;
+public:
+    virtual ~TESObjectCELL();
+    virtual TESForm* CreateDuplicateForm(bool, BSTHashMap<TESForm*,TESForm*,BSTDefaultScatterTable>* apCopyMap);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1403ad0d0
+TESForm* TESObjectCELL::CreateDuplicateForm(bool, BSTHashMap<TESForm*,TESForm*,BSTDefaultScatterTable>* apCopyMap)
+{
+    return NULL;
 }
 }   // namespace f4m_1403ad0d0
 

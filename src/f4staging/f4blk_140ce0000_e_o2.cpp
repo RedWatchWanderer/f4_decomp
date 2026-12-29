@@ -73,10 +73,17 @@ void FUN_140cee250(uint8_t *self)
 
 // @f4 0x140cee3a0
 namespace f4m_140cee3a0 {
-extern "C" void FUN_140ced1d0(void* a, int b, int c, int d, bool e);
+class BGSSaveLoadManager
+{
+public:
+    bool SaveGame(const char* apFileName, int aiDeviceID, unsigned int auiOutputStats, bool abCompress);
+    void ForceSave();
+};
 
-void FUN_140cee3a0(void* a) {
-    FUN_140ced1d0(a, 0, -1, 0, true);
+// src: PC_PDB_2019 0x140cee3a0
+void BGSSaveLoadManager::ForceSave()
+{
+    SaveGame(NULL, -1, 0, true);
 }
 }   // namespace f4m_140cee3a0
 
@@ -258,8 +265,14 @@ bool FUN_140cee3d0(const BGSSaveLoadManager* self) // src: PC_PDB_2019 0x140cee3
 
 // @f4 0x140cee580
 namespace f4m_140cee580 {
-// Always true (a trivial override).
-bool FUN_140cee580()
+class BGSSaveLoadManager
+{
+public:
+    bool CanSave(int aiDeviceID) const;
+};
+
+// src: PC_PDB_2019 0x140cee580
+bool BGSSaveLoadManager::CanSave(int aiDeviceID) const
 {
     return true;
 }
@@ -328,9 +341,19 @@ int FUN_140ceea50(void)
 
 // @f4 0x140ceea60
 namespace f4m_140ceea60 {
-extern uint8_t DAT_142d37544;
+extern const unsigned char DAT_142d37544;   // BGSSaveLoadHeader::CURRENT_MINOR_VERSION
 
-int FUN_140ceea60() { return DAT_142d37544; }
+class BGSSaveLoadManager
+{
+public:
+    unsigned char GetMinorVersion();
+};
+
+// src: PC_PDB_2019 0x140ceea60
+unsigned char BGSSaveLoadManager::GetMinorVersion()
+{
+    return DAT_142d37544;
+}
 }   // namespace f4m_140ceea60
 
 // @f4 0x140ceea70

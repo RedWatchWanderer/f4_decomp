@@ -635,8 +635,14 @@ void FUN_14114e6d0()
 
 // @f4 0x14114e6e0
 namespace f4m_14114e6e0 {
-// Does nothing (an empty override or callback).
-void FUN_14114e6e0()
+class CombatBehaviorTrackTarget
+{
+public:
+    void Update();
+};
+
+// src: PC_PDB_2019 0x14114e6e0
+void CombatBehaviorTrackTarget::Update()
 {
 }
 }   // namespace f4m_14114e6e0

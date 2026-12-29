@@ -467,19 +467,21 @@ unsigned FUN_142543b30(Obj* self) { return (self->m_value >> 7) & 1; }
 
 // @f4 0x142543b40
 namespace f4m_142543b40 {
-struct Record_142543b40
+class BSPathingActorAttributes
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
+public:
+    enum ATTRIBUTE : int;
+
+    bool QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const;
+
+    char pad00[0x18];
+    unsigned int uiData;   // 0x18
 };
-bool FUN_142543b40(const Record_142543b40* record, unsigned int mask)
+
+// src: PC_PDB_2019 0x142543b40
+bool BSPathingActorAttributes::QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const
 {
-    return (record->unk18 & mask) != 0;
+    return (uiData & aeFlag) != 0;
 }
 }   // namespace f4m_142543b40
 
@@ -676,14 +678,33 @@ void* FUN_142543e70()
 
 // @f4 0x142543ed0
 namespace f4m_142543ed0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142543ed0() { return 11; }
+class MovementAgentActorAvoider
+{
+public:
+    virtual ~MovementAgentActorAvoider();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142543ed0
+unsigned char MovementAgentActorAvoider::GetAgentSaveType() const
+{
+    return 11;
+}
 }   // namespace f4m_142543ed0
 
 // @f4 0x142543ee0
 namespace f4m_142543ee0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142543ee0() { return 11; }
+class MovementAgentActorAvoider
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x142543ee0
+unsigned char MovementAgentActorAvoider::QClassAgentSaveType()
+{
+    return 11;
+}
 }   // namespace f4m_142543ee0
 
 // @f4 0x142543ef0

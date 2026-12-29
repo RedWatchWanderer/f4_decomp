@@ -275,11 +275,21 @@ UByte* PathAllocator::AllocPath(unsigned edgesDataSize, unsigned pathSize, unsig
 
 // @f4 0x1421e35a0
 namespace f4m_1421e35a0 {
-void FUN_1421e3400(void*, int, int);
-
-void FUN_1421e35a0(void* apArg1, int apArg2)
+namespace Scaleform {
+namespace GFx {
+class PathAllocator
 {
-    FUN_1421e3400(apArg1, apArg2, apArg2);
+public:
+    unsigned char* AllocMemoryBlock(unsigned long sizeForCurrentPage, unsigned long sizeInNewPage);
+    unsigned char* AllocRawPath(unsigned long sizeInBytes);
+};
+
+// src: PC_PDB_2019 0x1421e35a0
+unsigned char* PathAllocator::AllocRawPath(unsigned long sizeInBytes)
+{
+    return AllocMemoryBlock(sizeInBytes, sizeInBytes);
+}
+}
 }
 }   // namespace f4m_1421e35a0
 

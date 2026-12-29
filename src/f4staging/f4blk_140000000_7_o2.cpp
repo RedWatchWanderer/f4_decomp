@@ -418,8 +418,15 @@ bool AlwaysFalse()
 
 // @f4 0x140007410
 namespace f4m_140007410 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_140007410()
+class BGSAIWorldLocationInteriorCell
+{
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual bool GetPreferSoftPathing() const;   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x140007410
+bool BGSAIWorldLocationInteriorCell::GetPreferSoftPathing() const
 {
     return true;
 }
@@ -489,8 +496,17 @@ void BGSAIWorldLocationInteriorCell::FUN_1400074b0(void* stream)
 
 // @f4 0x140007530
 namespace f4m_140007530 {
-// Empty function: does nothing and returns.
-void FUN_140007530()
+class BGSLoadFormBuffer;
+
+class BGSAIWorldLocationInteriorCell
+{
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x140007530
+void BGSAIWorldLocationInteriorCell::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
 }   // namespace f4m_140007530
@@ -966,7 +982,15 @@ uint8_t* FUN_140007b50(Object_140007b50* object)
 
 // @f4 0x140007b60
 namespace f4m_140007b60 {
-float FUN_140007b60()
+class BGSAIWorldLocationInteriorCell
+{
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual float GetOrientation() const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x140007b60
+float BGSAIWorldLocationInteriorCell::GetOrientation() const
 {
     return 1.0f;
 }
@@ -974,22 +998,35 @@ float FUN_140007b60()
 
 // @f4 0x140007b70
 namespace f4m_140007b70 {
-struct Object_140007b70
+class TESObjectCELL;
+
+class BGSAIWorldLocationInteriorCell
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual TESObjectCELL* GetParentCell() const;   // slot 8 in the game
+
+    TESObjectCELL* pCell;   // 0x8
 };
 
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140007b70(const Object_140007b70* object)
+// src: PC_PDB_2019 0x140007b70
+TESObjectCELL* BGSAIWorldLocationInteriorCell::GetParentCell() const
 {
-    return object->value;
+    return pCell;
 }
 }   // namespace f4m_140007b70
 
 // @f4 0x140007b80
 namespace f4m_140007b80 {
-float FUN_140007b80()
+class BGSAIWorldLocationInteriorCell
+{
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual float GetPathingOrientAtEndTolerance() const;   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x140007b80
+float BGSAIWorldLocationInteriorCell::GetPathingOrientAtEndTolerance() const
 {
     return 3.402823466e+38f;
 }
@@ -997,8 +1034,15 @@ float FUN_140007b80()
 
 // @f4 0x140007b90
 namespace f4m_140007b90 {
-// Always answers false.
-bool FUN_140007b90()
+class BGSAIWorldLocationInteriorCell
+{
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual bool GetPathingShouldOrientAtEnd() const;   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x140007b90
+bool BGSAIWorldLocationInteriorCell::GetPathingShouldOrientAtEnd() const
 {
     return false;
 }
@@ -1006,7 +1050,15 @@ bool FUN_140007b90()
 
 // @f4 0x140007ba0
 namespace f4m_140007ba0 {
-float FUN_140007ba0()
+class BGSAIWorldLocationInteriorCell
+{
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual float GetRadius() const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x140007ba0
+float BGSAIWorldLocationInteriorCell::GetRadius() const
 {
     return 2.2e+09f;
 }
@@ -1014,9 +1066,19 @@ float FUN_140007ba0()
 
 // @f4 0x140007bb0
 namespace f4m_140007bb0 {
-int FUN_140007bb0()
+class TESWorldSpace;
+
+class BGSAIWorldLocationInteriorCell
 {
-    return 0;
+public:
+    virtual ~BGSAIWorldLocationInteriorCell();
+    virtual TESWorldSpace* GetWorldSpace() const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x140007bb0
+TESWorldSpace* BGSAIWorldLocationInteriorCell::GetWorldSpace() const
+{
+    return NULL;
 }
 }   // namespace f4m_140007bb0
 
@@ -1052,11 +1114,19 @@ void FUN_140007bd0(WorldLocationThreadState* self)
 
 // @f4 0x140007bf0
 namespace f4m_140007bf0 {
-void FUN_140d06e20(void*, void*, void*, int);
+class NiPoint3;
 
-void FUN_140007bf0(void* apArg1, void* apArg2, void* apArg3)
+class BGSLoadGameBuffer
 {
-    FUN_140d06e20(apArg1, apArg2, apArg3, 4);
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+    void LoadData(NiPoint3* apData, unsigned int auiSize);
+};
+
+// src: PC_PDB_2019 0x140007bf0
+void BGSLoadGameBuffer::LoadData(NiPoint3* apData, unsigned int auiSize)
+{
+    LoadDataEndian(apData, auiSize, 4);
 }
 }   // namespace f4m_140007bf0
 
@@ -1326,38 +1396,57 @@ uint8_t* FUN_140007f20(Object_140007f20* object)
 
 // @f4 0x140007f30
 namespace f4m_140007f30 {
-struct Object_140007f30
+class TESObjectCELL;
+
+class BGSAIWorldLocationPointRadius
 {
-    uint8_t unk00[0x18];
-    uint64_t value; // 0x18
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual TESObjectCELL* GetParentCell() const;   // slot 8 in the game
+
+    char pad08[0x10];
+    TESObjectCELL* pParentCell;   // 0x18
 };
 
-// Returns the 64-bit field at offset 0x18.
-uint64_t FUN_140007f30(const Object_140007f30* object)
+// src: PC_PDB_2019 0x140007f30
+TESObjectCELL* BGSAIWorldLocationPointRadius::GetParentCell() const
 {
-    return object->value;
+    return pParentCell;
 }
 }   // namespace f4m_140007f30
 
 // @f4 0x140007f40
 namespace f4m_140007f40 {
-struct Object_140007f40
+class TESWorldSpace;
+
+class BGSAIWorldLocationPointRadius
 {
-    uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual TESWorldSpace* GetWorldSpace() const;   // slot 9 in the game
+
+    char pad08[0x18];
+    TESWorldSpace* pWorldSpace;   // 0x20
 };
 
-// Returns the 64-bit field at offset 0x20.
-uint64_t FUN_140007f40(const Object_140007f40* object)
+// src: PC_PDB_2019 0x140007f40
+TESWorldSpace* BGSAIWorldLocationPointRadius::GetWorldSpace() const
 {
-    return object->value;
+    return pWorldSpace;
 }
 }   // namespace f4m_140007f40
 
 // @f4 0x140007f50
 namespace f4m_140007f50 {
-// Always answers false.
-bool FUN_140007f50()
+class BGSAIWorldLocationPointRadius
+{
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual bool IsMobile() const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x140007f50
+bool BGSAIWorldLocationPointRadius::IsMobile() const
 {
     return false;
 }
@@ -1365,27 +1454,37 @@ bool FUN_140007f50()
 
 // @f4 0x140007f60
 namespace f4m_140007f60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
+class BGSAIWorldLocationPointRadius
+{
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual bool GetPathingShouldOrientAtEnd() const;   // slot 13 in the game
+
+    char pad08[0x28];
+    bool bShouldOrient;   // 0x30
 };
 
-unsigned int FUN_140007f60(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x140007f60
+bool BGSAIWorldLocationPointRadius::GetPathingShouldOrientAtEnd() const
+{
+    return bShouldOrient;
 }
 }   // namespace f4m_140007f60
 
 // @f4 0x140007f70
 namespace f4m_140007f70 {
-extern float DAT_14371c308;
-extern const float DAT_1436cb24c;
+extern const float DAT_1436cb24c;   // DEG_TO_RAD
+extern float DAT_14371c308;   // the value of the setting fDefaultAngleTolerance
 
-float FUN_140007f70()
+class BGSAIWorldLocationPointRadius
+{
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual float GetPathingOrientAtEndTolerance() const;   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x140007f70
+float BGSAIWorldLocationPointRadius::GetPathingOrientAtEndTolerance() const
 {
     return DAT_1436cb24c * DAT_14371c308;
 }
@@ -1427,31 +1526,40 @@ bool CopyPointRadiusLocation(const PointRadiusLocation *location,
 
 // @f4 0x140007fd0
 namespace f4m_140007fd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-    uint8_t unk31;
+class BGSAIWorldLocationPointRadius
+{
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual bool GetPreferSoftPathing() const;   // slot 14 in the game
+
+    char pad08[0x29];
+    bool bPreferSoftPathing;   // 0x31
 };
 
-unsigned int FUN_140007fd0(UnkObject* self) {
-    return self->unk31;
+// src: PC_PDB_2019 0x140007fd0
+bool BGSAIWorldLocationPointRadius::GetPreferSoftPathing() const
+{
+    return bPreferSoftPathing;
 }
 }   // namespace f4m_140007fd0
 
 // @f4 0x140007fe0
 namespace f4m_140007fe0 {
-// FUN_140007fe0: float setter at offset 0x28.
-// src: reasoned â€” movss setter shape.
-struct Self140007fe0 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    float value;
+class BGSAIWorldLocationPointRadius
+{
+public:
+    virtual ~BGSAIWorldLocationPointRadius();
+    virtual void SetRadius(float afRadius);   // slot 22 in the game
+
+    char pad08[0x20];
+    float fRadius;   // 0x28
 };
-void FUN_140007fe0(Self140007fe0* self, float v) { self->value = v; }
+
+// src: PC_PDB_2019 0x140007fe0
+void BGSAIWorldLocationPointRadius::SetRadius(float afRadius)
+{
+    fRadius = afRadius;
+}
 }   // namespace f4m_140007fe0
 
 // @f4 0x140007ff0

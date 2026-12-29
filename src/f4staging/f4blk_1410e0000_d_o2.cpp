@@ -522,8 +522,16 @@ char* GetThreadScopedEntryAddress_1410ed8d0()
 
 // @f4 0x1410ed920
 namespace f4m_1410ed920 {
-// Always false (a trivial override).
-bool FUN_1410ed920()
+class NiPoint3;
+
+class CombatPathingGoalPolicy
+{
+public:
+    bool GetGoalLocation(NiPoint3&) const;
+};
+
+// src: PC_PDB_2019 0x1410ed920
+bool CombatPathingGoalPolicy::GetGoalLocation(NiPoint3&) const
 {
     return false;
 }

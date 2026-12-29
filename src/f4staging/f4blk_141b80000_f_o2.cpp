@@ -345,24 +345,41 @@ extern "C" bool FUN_141b8f550(const char* name, uint32_t* outSize)
 
 // @f4 0x141b8f590
 namespace f4m_141b8f590 {
-bool FUN_141b8f590(LPCSTR fileName)
+namespace BSResource {
+class LooseFileLocation
+{
+protected:
+    static bool DirectoryExists(const char* apCanonicalFullPath);
+};
+
+// src: PC_PDB_2019 0x141b8f590
+bool LooseFileLocation::DirectoryExists(const char* apCanonicalFullPath)
 {
     WIN32_FILE_ATTRIBUTE_DATA data;
     bool isDirectory = false;
-    if (GetFileAttributesExA(fileName, GetFileExInfoStandard, &data))
+    if (GetFileAttributesExA(apCanonicalFullPath, GetFileExInfoStandard, &data))
     {
         if (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
             isDirectory = true;
     }
     return isDirectory;
 }
+}
 }   // namespace f4m_141b8f590
 
 // @f4 0x141b8f5f0
 namespace f4m_141b8f5f0 {
-// Does nothing (an empty override or callback).
-void FUN_141b8f5f0()
+namespace BSResource {
+class CacheDrive
 {
+public:
+    void FlushCache();
+};
+
+// src: PC_PDB_2019 0x141b8f5f0
+void CacheDrive::FlushCache()
+{
+}
 }
 }   // namespace f4m_141b8f5f0
 
@@ -429,27 +446,51 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
 
 // @f4 0x141b8f6a0
 namespace f4m_141b8f6a0 {
-// Always false (a trivial override).
-bool FUN_141b8f6a0()
+namespace BSResource {
+class CacheDrive
+{
+private:
+    static bool SetupDrive(bool);
+};
+
+// src: PC_PDB_2019 0x141b8f6a0
+bool CacheDrive::SetupDrive(bool)
 {
     return false;
+}
 }
 }   // namespace f4m_141b8f6a0
 
 // @f4 0x141b8f6b0
 namespace f4m_141b8f6b0 {
-// Always false (a trivial override).
-bool FUN_141b8f6b0()
+namespace BSResource {
+class CacheDrive
+{
+private:
+    bool GetShouldValidate(unsigned __int64);
+};
+
+// src: PC_PDB_2019 0x141b8f6b0
+bool CacheDrive::GetShouldValidate(unsigned __int64)
 {
     return false;
+}
 }
 }   // namespace f4m_141b8f6b0
 
 // @f4 0x141b8f6c0
 namespace f4m_141b8f6c0 {
-// Does nothing (an empty override or callback).
-void FUN_141b8f6c0()
+namespace BSResource {
+class CacheDrive
 {
+private:
+    void PostValidate(unsigned __int64);
+};
+
+// src: PC_PDB_2019 0x141b8f6c0
+void CacheDrive::PostValidate(unsigned __int64)
+{
+}
 }
 }   // namespace f4m_141b8f6c0
 

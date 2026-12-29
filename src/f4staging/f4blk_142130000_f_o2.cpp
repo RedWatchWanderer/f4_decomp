@@ -189,22 +189,78 @@ void FUN_14213f610(int64_t argument1)
 
 // @f4 0x14213f640
 namespace f4m_14213f640 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213f640() {
+namespace Scaleform {
+namespace Render {
+template <class T, int U>
+class PagedItemBuffer;
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class Context;
+class EntryChange;
+
+class RenderNotify
+{
+public:
+    virtual ~RenderNotify();
+    virtual void EntryChanges(Context&, Scaleform::Render::PagedItemBuffer<EntryChange,63>&, bool);   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14213f640
+void RenderNotify::EntryChanges(Context&, Scaleform::Render::PagedItemBuffer<EntryChange,63>&, bool)
+{
+}
+}
+}
 }
 }   // namespace f4m_14213f640
 
 // @f4 0x14213f650
 namespace f4m_14213f650 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213f650() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class Entry;
+
+class RenderNotify
+{
+public:
+    virtual ~RenderNotify();
+    virtual void EntryDestroy(Entry*);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14213f650
+void RenderNotify::EntryDestroy(Entry*)
+{
+}
+}
+}
 }
 }   // namespace f4m_14213f650
 
 // @f4 0x14213f660
 namespace f4m_14213f660 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213f660() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class Entry;
+
+class RenderNotify
+{
+public:
+    virtual ~RenderNotify();
+    virtual void EntryFlush(Entry*);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x14213f660
+void RenderNotify::EntryFlush(Entry*)
+{
+}
+}
+}
 }
 }   // namespace f4m_14213f660
 
@@ -445,24 +501,36 @@ int FUN_14213f930(Obj_14213f930* p)
 
 // @f4 0x14213f940
 namespace f4m_14213f940 {
-struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+struct SnapshotPage;
 
-struct Object
+struct EntryPageBase
 {
-    Object2* m0; // +0x0
+    char pad00[0x28];
+    SnapshotPage* pDisplaySnapshotPage;   // 0x28
 };
 
-struct Object2
+struct EntryPage : public EntryPageBase
 {
-    uint8_t pad0[0x28];
-    void* m28; // +0x28
 };
 
-
-void* FUN_14213f940(Object* apArg1)
+class EntryRef
 {
-    return apArg1->m0->m28;
+public:
+    SnapshotPage* GetDisplaySnapshotPage() const;
+
+    EntryPage* pPage;   // 0x0
+};
+
+// src: PC_PDB_2019 0x14213f940
+SnapshotPage* EntryRef::GetDisplaySnapshotPage() const
+{
+    return pPage->pDisplaySnapshotPage;
+}
+}
+}
 }
 }   // namespace f4m_14213f940
 
@@ -713,15 +781,25 @@ ContextImpl::Entry* List2::GetLast()
 
 // @f4 0x14213fa00
 namespace f4m_14213fa00 {
-struct Obj_14213fa00
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class EntryRef
 {
-    char pad[8];
-    int f;
+public:
+    unsigned int GetIndex() const;
+
+    char pad00[0x8];
+    unsigned int Index;   // 0x8
 };
 
-int FUN_14213fa00(Obj_14213fa00* p)
+// src: PC_PDB_2019 0x14213fa00
+unsigned int EntryRef::GetIndex() const
 {
-    return p->f;
+    return Index;
+}
+}
+}
 }
 }   // namespace f4m_14213fa00
 
@@ -1032,47 +1110,71 @@ int Obj_14213faf0::FUN_14213faf0()
 
 // @f4 0x14213fb00
 namespace f4m_14213fb00 {
-struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class Snapshot;
 
-struct Object
+struct EntryPageBase
 {
-    Object2* m0; // +0x0
+    char pad00[0x18];
+    Snapshot* pSnapshot;   // 0x18
 };
 
-struct Object2
+struct EntryPage : public EntryPageBase
 {
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
 };
 
-
-void* FUN_14213fb00(Object* apArg1)
+class EntryRef
 {
-    return apArg1->m0->m18;
+public:
+    Snapshot* GetSnapshot() const;
+
+    EntryPage* pPage;   // 0x0
+};
+
+// src: PC_PDB_2019 0x14213fb00
+Snapshot* EntryRef::GetSnapshot() const
+{
+    return pPage->pSnapshot;
+}
+}
+}
 }
 }   // namespace f4m_14213fb00
 
 // @f4 0x14213fb10
 namespace f4m_14213fb10 {
-struct Object;
-struct Object2;
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+struct SnapshotPage;
 
-struct Object
+struct EntryPageBase
 {
-    Object2* m0; // +0x0
+    char pad00[0x20];
+    SnapshotPage* pSnapshotPage;   // 0x20
 };
 
-struct Object2
+struct EntryPage : public EntryPageBase
 {
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
 };
 
-
-void* FUN_14213fb10(Object* apArg1)
+class EntryRef
 {
-    return apArg1->m0->m20;
+public:
+    SnapshotPage* GetSnapshotPage() const;
+
+    EntryPage* pPage;   // 0x0
+};
+
+// src: PC_PDB_2019 0x14213fb10
+SnapshotPage* EntryRef::GetSnapshotPage() const
+{
+    return pPage->pSnapshotPage;
+}
+}
+}
 }
 }   // namespace f4m_14213fb10
 

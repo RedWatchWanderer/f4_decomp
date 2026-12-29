@@ -331,9 +331,15 @@ void BGSSoundTagComponent::Load(TESFile* apFile)
 
 // @f4 0x140055420
 namespace f4m_140055420 {
-class BGSSoundTagComponent;
+class BGSSoundTagComponent
+{
+public:
+    virtual ~BGSSoundTagComponent();
+    virtual unsigned int GetFormComponentType() const;   // slot 1 in the game
+};
 
-unsigned int FUN_140055420(const BGSSoundTagComponent*)
+// src: PC_PDB_2019 0x140055420
+unsigned int BGSSoundTagComponent::GetFormComponentType() const
 {
     return 0x43544143u;
 }
@@ -341,8 +347,15 @@ unsigned int FUN_140055420(const BGSSoundTagComponent*)
 
 // @f4 0x140055430
 namespace f4m_140055430 {
-// Does nothing (an empty override or callback).
-void FUN_140055430()
+class BGSSoundTagComponent
+{
+public:
+    virtual ~BGSSoundTagComponent();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140055430
+void BGSSoundTagComponent::InitializeDataComponent()
 {
 }
 }   // namespace f4m_140055430
@@ -532,8 +545,17 @@ void BGSSoundTagComponent::InitComponent(TESForm* owner) {
 
 // @f4 0x1400557b0
 namespace f4m_1400557b0 {
-// Does nothing (an empty override or callback).
-void FUN_1400557b0()
+class BaseFormComponent;
+
+class BGSSoundTagComponent
+{
+public:
+    virtual ~BGSSoundTagComponent();
+    virtual void CopyComponent(BaseFormComponent*);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1400557b0
+void BGSSoundTagComponent::CopyComponent(BaseFormComponent*)
 {
 }
 }   // namespace f4m_1400557b0

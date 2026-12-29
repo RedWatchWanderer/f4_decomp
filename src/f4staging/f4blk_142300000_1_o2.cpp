@@ -312,20 +312,40 @@ void FUN_142301600(void* dst, void* src)
 
 // @f4 0x1423016a0
 namespace f4m_1423016a0 {
-// FUN_1423016a0: sets a byte flag at offset 0x30.
-// src: reasoned name from the single immediate store (bool field write).
-struct Unk1423016a0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    bool  f30;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class Highlighter
+{
+public:
+    char pad00[0x30];
+    bool Valid;   // 0x30
+};
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class StaticTextCharacter
+{
+public:
+    class HighlightDesc
+    {
+    public:
+        void Validate();
+
+        Scaleform::Render::Text::Highlighter HighlightManager;   // 0x0
+    };
+
 };
 
-void FUN_1423016a0(Unk1423016a0* self) {
-    self->f30 = true;
+// src: PC_PDB_2019 0x1423016a0
+void StaticTextCharacter::HighlightDesc::Validate()
+{
+    HighlightManager.Valid = true;
+}
+}
 }
 }   // namespace f4m_1423016a0
 

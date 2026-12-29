@@ -91,15 +91,23 @@ void* FUN_142717130(void* object)
 
 // @f4 0x142717140
 namespace f4m_142717140 {
-// The object this accessor reads from: a 64-bit field followed by the 16-bit value it returns.
-struct Rec142717140 {
-    uint64_t unk00;   // 0x00
-    uint16_t unk08;   // 0x08
+namespace BSScript {
+namespace Internal {
+class VDescTable
+{
+public:
+    unsigned int QParamCount() const;
+
+    char pad00[0x8];
+    unsigned short usParamCount;   // 0x8
 };
 
-uint16_t FUN_142717140(Rec142717140* self)
+// src: PC_PDB_2019 0x142717140
+unsigned int VDescTable::QParamCount() const
 {
-    return self->unk08;
+    return usParamCount;
+}
+}
 }
 }   // namespace f4m_142717140
 

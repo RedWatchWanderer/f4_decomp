@@ -363,12 +363,18 @@ bool BGSTextureSet::Load(TESFile* file)
 
 // @f4 0x1404c3460
 namespace f4m_1404c3460 {
-void FUN_1404c3c10();
-
-void FUN_1404c3460(void)
+class BGSTextureSet
 {
-    FUN_1404c3c10();
-    return;
+public:
+    virtual ~BGSTextureSet();
+    void GetTexturesFromMaterial();
+    virtual void InitItemImpl();   // slot 22 in the game
+};
+
+// src: PC_PDB_2019 0x1404c3460
+void BGSTextureSet::InitItemImpl()
+{
+    GetTexturesFromMaterial();
 }
 }   // namespace f4m_1404c3460
 

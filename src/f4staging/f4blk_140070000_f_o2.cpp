@@ -1457,8 +1457,16 @@ bool FUN_14007fd70(ExtraData* self, ExtraData* other)
 
 // @f4 0x14007fd90
 namespace f4m_14007fd90 {
-// Always false (a trivial override).
-bool FUN_14007fd90()
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+private:
+    virtual bool CompareImpl(const BSExtraData& arCompare) const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14007fd90
+bool BSExtraData::CompareImpl(const BSExtraData& arCompare) const
 {
     return false;
 }

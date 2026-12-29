@@ -1169,22 +1169,56 @@ int64_t FUN_1423157f0(Object* object)
 
 // @f4 0x142315890
 namespace f4m_142315890 {
-// Always false (a trivial override).
-bool FUN_142315890()
+namespace Scaleform {
+namespace Render {
+template <class T>
+class Point;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase;
+
+class SpriteDef
+{
+public:
+    virtual ~SpriteDef();
+    virtual bool DefPointTestLocal(Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x142315890
+bool SpriteDef::DefPointTestLocal(Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142315890
 
 // @f4 0x1423158a0
 namespace f4m_1423158a0 {
-struct Obj_1423158a0 {
-    char pad[0x14];
-    int value;
+namespace Scaleform {
+namespace GFx {
+class TimelineSnapshot
+{
+public:
+    struct SnapshotElement
+    {
+        char pad00[0x14];
+        int Depth;   // 0x14
+    };
+
+private:
+    static int DepthLess(int depth, const TimelineSnapshot::SnapshotElement* pse);
 };
 
-int FUN_1423158a0(int x, const Obj_1423158a0* o) {
-    return x < o->value;
+// src: PC_PDB_2019 0x1423158a0
+int TimelineSnapshot::DepthLess(int depth, const TimelineSnapshot::SnapshotElement* pse)
+{
+    return depth < pse->Depth;
+}
+}
 }
 }   // namespace f4m_1423158a0
 
@@ -1198,22 +1232,31 @@ void FUN_1423158b0()
 
 // @f4 0x1423158c0
 namespace f4m_1423158c0 {
-struct Object;
+namespace Scaleform {
+namespace GFx {
+class TimelineIODef;
 
-struct Object
+class LoadProcess
 {
-	char pad00[0x3b8];
-	unsigned int u3b8;
-	char pad3bc[0x4];
-	unsigned __int64 u3c0;
+public:
+    enum LoadStateType { LS_LoadingRoot, LS_LoadingSprite, LS_LoadState_Count };
+
+    virtual ~LoadProcess();
+    void EnterSpriteDef(TimelineIODef* psprite);
+
+    char pad08[0x3b0];
+    LoadProcess::LoadStateType LoadState;   // 0x3B8
+    char pad3BC[0x4];
+    TimelineIODef* pTimelineDef;   // 0x3C0
 };
 
-
-
-void FUN_1423158c0(Object* apThis, unsigned __int64 auiArg1)
+// src: PC_PDB_2019 0x1423158c0
+void LoadProcess::EnterSpriteDef(TimelineIODef* psprite)
 {
-	apThis->u3b8 = 1;
-	apThis->u3c0 = auiArg1;
+    LoadState = LoadProcess::LS_LoadingSprite;
+    pTimelineDef = psprite;
+}
+}
 }
 }   // namespace f4m_1423158c0
 

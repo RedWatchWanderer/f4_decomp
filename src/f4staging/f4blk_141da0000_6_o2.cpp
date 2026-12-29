@@ -10,34 +10,75 @@
 
 // @f4 0x141da6040
 namespace f4m_141da6040 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141da6040(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class BSClothExtraData : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141da6040
+void BSClothExtraData::LinkObject(NiStream& arStream)
+{
+    NiExtraData::LinkObject(arStream);
 }
 }   // namespace f4m_141da6040
 
 // @f4 0x141da6050
 namespace f4m_141da6050 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141da6050(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSClothExtraData : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141da6050
+bool BSClothExtraData::RegisterStreamables(NiStream& arStream)
+{
+    return NiExtraData::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141da6050
 
 // @f4 0x141da6230
 namespace f4m_141da6230 {
-void FUN_141b94a90();
-
-void FUN_141da6230(void)
+class NiObject
 {
-    FUN_141b94a90();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class NiExtraData : public NiObject
+{
+};
+
+class BSClothExtraData : public NiExtraData
+{
+public:
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141da6230
+bool BSClothExtraData::IsEqual(NiObject* pObject)
+{
+    return NiObject::IsEqual(pObject);
 }
 }   // namespace f4m_141da6230
 
@@ -119,9 +160,15 @@ void* FUN_141da6410(void* self)
 
 // @f4 0x141da6880
 namespace f4m_141da6880 {
-class BSClothExtraData;
+class BSClothExtraData
+{
+public:
+    virtual ~BSClothExtraData();
+    virtual bool KeepForExport() const;   // slot 40 in the game
+};
 
-bool FUN_141da6880(const BSClothExtraData*)
+// src: PC_PDB_2019 0x141da6880
+bool BSClothExtraData::KeepForExport() const
 {
     return true;
 }

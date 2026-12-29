@@ -375,11 +375,24 @@ Log* Log::GetDefaultLog()
 
 // @f4 0x1421afab0
 namespace f4m_1421afab0 {
-extern void* DAT_14657e448;
+namespace Scaleform {
+class Log;
+}
 
-void* FUN_1421afab0()
+extern Scaleform::Log* volatile DAT_14657e448;   // Scaleform::SF_GlobalLog
+
+namespace Scaleform {
+class Log
+{
+public:
+    static Log* GetGlobalLog();
+};
+
+// src: PC_PDB_2019 0x1421afab0
+Log* Log::GetGlobalLog()
 {
     return DAT_14657e448;
+}
 }
 }   // namespace f4m_1421afab0
 

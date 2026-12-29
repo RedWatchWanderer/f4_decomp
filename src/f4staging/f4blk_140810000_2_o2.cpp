@@ -350,8 +350,19 @@ void FUN_1408129a0()
 
 // @f4 0x1408129e0
 namespace f4m_1408129e0 {
-// Does nothing (an empty override or callback).
-void FUN_1408129e0()
+class hkbClipGenerator;
+class hkbContext;
+
+class SynchronizedAnimationSingleton
+{
+public:
+    virtual ~SynchronizedAnimationSingleton();
+private:
+    virtual void SynchronizedAnimationCallbackImpl(hkbClipGenerator&, const hkbContext&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1408129e0
+void SynchronizedAnimationSingleton::SynchronizedAnimationCallbackImpl(hkbClipGenerator&, const hkbContext&)
 {
 }
 }   // namespace f4m_1408129e0

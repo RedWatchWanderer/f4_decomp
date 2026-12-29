@@ -67,9 +67,17 @@ extern "C" void FUN_140fef280(void* self)
 
 // @f4 0x140fef450
 namespace f4m_140fef450 {
-class CombatAimController;
+class NiPoint3;
 
-bool FUN_140fef450(const CombatAimController*)
+class CombatAimController
+{
+public:
+    virtual ~CombatAimController();
+    virtual bool CheckAim(const NiPoint3&);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x140fef450
+bool CombatAimController::CheckAim(const NiPoint3&)
 {
     return true;
 }
@@ -77,9 +85,17 @@ bool FUN_140fef450(const CombatAimController*)
 
 // @f4 0x140fef460
 namespace f4m_140fef460 {
-class CombatAimController;
+class NiPoint3;
 
-bool FUN_140fef460(const CombatAimController*)
+class CombatAimController
+{
+public:
+    virtual ~CombatAimController();
+    virtual bool CheckAim(const NiPoint3&, const NiPoint3&);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140fef460
+bool CombatAimController::CheckAim(const NiPoint3&, const NiPoint3&)
 {
     return true;
 }

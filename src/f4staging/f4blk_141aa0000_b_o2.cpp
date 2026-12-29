@@ -124,9 +124,18 @@ hkObj* target_141aab170(hkObj* self, uint32_t flags) {
 
 // @f4 0x141aab1e0
 namespace f4m_141aab1e0 {
-extern unsigned char DAT_145b0c800[];
+class hkClass;
 
-void* FUN_141aab1e0()
+extern const hkClass DAT_145b0c800;   // hkMemoryMeshBodyClass
+
+class hkMemoryMeshBody
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141aab1e0
+const hkClass& hkMemoryMeshBody::staticClass()
 {
     return DAT_145b0c800;
 }
@@ -532,8 +541,21 @@ void FUN_141aabd90(Object4* apArg1)
 
 // @f4 0x141aabe30
 namespace f4m_141aabe30 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141aabe30() {
+template <class T>
+class hkArrayBase;
+class hkMemoryAllocator;
+class hkVector4f;
+
+class hkDisplayCylinder
+{
+public:
+    virtual ~hkDisplayCylinder();
+    virtual void getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141aabe30
+void hkDisplayCylinder::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a)
+{
 }
 }   // namespace f4m_141aabe30
 

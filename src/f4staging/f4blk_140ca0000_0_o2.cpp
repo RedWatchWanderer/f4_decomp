@@ -913,8 +913,14 @@ bool FUN_140ca0e20(PredicateState* self)
 
 // @f4 0x140ca0e50
 namespace f4m_140ca0e50 {
-// Does nothing (an empty override or callback).
-void FUN_140ca0e50()
+class DialogueItem
+{
+public:
+    void LogDialogueItem();
+};
+
+// src: PC_PDB_2019 0x140ca0e50
+void DialogueItem::LogDialogueItem()
 {
 }
 }   // namespace f4m_140ca0e50

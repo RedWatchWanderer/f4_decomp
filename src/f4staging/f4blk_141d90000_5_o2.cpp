@@ -1035,20 +1035,38 @@ float FUN_141d95da0(const float r)
 
 // @f4 0x141d95f00
 namespace f4m_141d95f00 {
-class bhkCharacterState;
+class hknpCharacterContext;
+struct hknpCharacterInput;
+struct hknpCharacterOutput;
 
-// src: RTTI (slot 5 of bhkCharacterState's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d95f00(bhkCharacterState* object)
+class bhkCharacterState
+{
+public:
+    virtual ~bhkCharacterState();
+    virtual void update(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141d95f00
+void bhkCharacterState::update(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&)
 {
 }
 }   // namespace f4m_141d95f00
 
 // @f4 0x141d95f10
 namespace f4m_141d95f10 {
-class bhkCharacterState;
+class hknpCharacterContext;
+struct hknpCharacterInput;
+struct hknpCharacterOutput;
 
-// src: RTTI (slot 6 of bhkCharacterState's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d95f10(bhkCharacterState* object)
+class bhkCharacterState
+{
+public:
+    virtual ~bhkCharacterState();
+    virtual void change(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x141d95f10
+void bhkCharacterState::change(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&)
 {
 }
 }   // namespace f4m_141d95f10

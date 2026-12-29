@@ -8,9 +8,15 @@
 
 // @f4 0x141d83040
 namespace f4m_141d83040 {
-class bhkNPCollisionObjectBase;
+class NiCollisionObject
+{
+public:
+    virtual ~NiCollisionObject();
+    virtual void Convert(unsigned int, void* pkData);   // slot 43 in the game
+};
 
-void FUN_141d83040(bhkNPCollisionObjectBase*)
+// src: PC_PDB_2019 0x141d83040
+void NiCollisionObject::Convert(unsigned int, void* pkData)
 {
 }
 }   // namespace f4m_141d83040
@@ -162,9 +168,15 @@ uint32_t FUN_141d83190(void* unused, const uint64_t* value)
 
 // @f4 0x141d831e0
 namespace f4m_141d831e0 {
-class bhkNPCollisionObjectBase;
+class NiCollisionObject
+{
+public:
+    virtual ~NiCollisionObject();
+    virtual void Initialize(void*);   // slot 42 in the game
+};
 
-void FUN_141d831e0(bhkNPCollisionObjectBase*)
+// src: PC_PDB_2019 0x141d831e0
+void NiCollisionObject::Initialize(void*)
 {
 }
 }   // namespace f4m_141d831e0
@@ -676,23 +688,49 @@ void FUN_141d83730(bhkPhysicsSystem* apThis, NiStream& arStream)
 
 // @f4 0x141d837c0
 namespace f4m_141d837c0 {
-void FUN_141b94a50();
+class NiStream;
 
-void FUN_141d837c0(void)
+class NiObject
 {
-    FUN_141b94a50();
-    return;
+public:
+    virtual ~NiObject();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class bhkPhysicsSystem : public NiObject
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141d837c0
+void bhkPhysicsSystem::LinkObject(NiStream& arStream)
+{
+    NiObject::LinkObject(arStream);
 }
 }   // namespace f4m_141d837c0
 
 // @f4 0x141d837d0
 namespace f4m_141d837d0 {
-void FUN_141b94a60();
+class NiStream;
 
-void FUN_141d837d0(void)
+class NiObject
 {
-    FUN_141b94a60();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class bhkPhysicsSystem : public NiObject
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141d837d0
+bool bhkPhysicsSystem::RegisterStreamables(NiStream& arStream)
+{
+    return NiObject::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141d837d0
 
@@ -719,12 +757,23 @@ void FUN_141d837e0(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141d83820
 namespace f4m_141d83820 {
-void FUN_141b94a90();
-
-void FUN_141d83820(void)
+class NiObject
 {
-    FUN_141b94a90();
-    return;
+public:
+    virtual ~NiObject();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class bhkPhysicsSystem : public NiObject
+{
+public:
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141d83820
+bool bhkPhysicsSystem::IsEqual(NiObject* pObject)
+{
+    return NiObject::IsEqual(pObject);
 }
 }   // namespace f4m_141d83820
 

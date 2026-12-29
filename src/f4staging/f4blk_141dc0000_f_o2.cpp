@@ -793,23 +793,40 @@ void hclWorld::FUN_141dcfae0(float timestep, void* buffer)
 
 // @f4 0x141dcfd70
 namespace f4m_141dcfd70 {
-void FUN_141dcf6e0();
+template <class T, class U>
+class hkArray;
+struct hclFullClothJob;
+struct hkContainerHeapAllocator;
+class hkJobQueue;
 
-void FUN_141dcfd70(void)
+class hclWorld
 {
-    FUN_141dcf6e0();
-    return;
+public:
+    void startStepMultiThreaded(hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer, hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA);
+protected:
+    void addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer, hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA);
+};
+
+// src: PC_PDB_2019 0x141dcfd70
+void hclWorld::startStepMultiThreaded(hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer, hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA)
+{
+    addClothJobs(jobQueue, maxNumThreads, timestep, buffer, apOUTJobA);
 }
 }   // namespace f4m_141dcfd70
 
 // @f4 0x141dcfd80
 namespace f4m_141dcfd80 {
-void FUN_141dd0240();
-
-void FUN_141dcfd80(void)
+class hclWorld
 {
-    FUN_141dd0240();
-    return;
+public:
+    void firePostSimulateCallback(float timestep);
+    void finishStepMultiThreaded(float timestep);
+};
+
+// src: PC_PDB_2019 0x141dcfd80
+void hclWorld::finishStepMultiThreaded(float timestep)
+{
+    firePostSimulateCallback(timestep);
 }
 }   // namespace f4m_141dcfd80
 

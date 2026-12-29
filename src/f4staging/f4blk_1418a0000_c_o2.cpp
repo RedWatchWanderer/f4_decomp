@@ -233,18 +233,20 @@ void hkbClipGenerator::FUN_1418acc70(float localTime)
 
 // @f4 0x1418acc80
 namespace f4m_1418acc80 {
-struct Object;
-
-struct Object
+class hkbClipGenerator
 {
-    uint8_t pad0[0x140];
-    float m140; // +0x140
+public:
+    virtual ~hkbClipGenerator();
+    float getLocalLocalTime() const;
+
+    char pad08[0x138];
+    float m_localTime;   // 0x140
 };
 
-
-float FUN_1418acc80(Object* apArg1)
+// src: PC_PDB_2019 0x1418acc80
+float hkbClipGenerator::getLocalLocalTime() const
 {
-    return apArg1->m140;
+    return m_localTime;
 }
 }   // namespace f4m_1418acc80
 

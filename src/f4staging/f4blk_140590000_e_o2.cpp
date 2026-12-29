@@ -627,22 +627,20 @@ void* FUN_14059e6b0(void* self) { return self; }
 
 // @f4 0x14059e6c0
 namespace f4m_14059e6c0 {
-// The object whose value this accessor exposes; only the fields before the
-// returned one are named here.
-struct UnkValueSource_14059e6c0
+class BGSSceneActionTimer
 {
-    void* vtable;      // 00
-    uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    uint64_t unk18;    // 18
-    uint64_t unk20;    // 20
-    uint64_t unk28;    // 28
-    float unk30;       // 30
+public:
+    virtual ~BGSSceneActionTimer();
+    float QSeconds() const;
+
+    char pad08[0x28];
+    float fCurrentSeconds;   // 0x30
 };
 
-float FUN_14059e6c0(UnkValueSource_14059e6c0* self)
+// src: PC_PDB_2019 0x14059e6c0
+float BGSSceneActionTimer::QSeconds() const
 {
-    return self->unk30;
+    return fCurrentSeconds;
 }
 }   // namespace f4m_14059e6c0
 

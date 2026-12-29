@@ -1009,8 +1009,16 @@ void FUN_141f5cd00(Object* apArg1)
 
 // @f4 0x141f5cd10
 namespace f4m_141f5cd10 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f5cd10() {
+class hkMeshShape
+{
+public:
+    virtual ~hkMeshShape();
+    virtual void setName(const char* n);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141f5cd10
+void hkMeshShape::setName(const char* n)
+{
 }
 }   // namespace f4m_141f5cd10
 

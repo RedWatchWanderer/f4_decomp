@@ -129,12 +129,16 @@ float hkbInternal::luaL_optnumber(hkbInternal::lua_State* s, int narg, float d)
 
 // @f4 0x141a10150
 namespace f4m_141a10150 {
-void FUN_141a10160();
+namespace hkbInternal {
+struct luaL_Buffer;
 
-void FUN_141a10150(void)
+char* hksi_luaL_prepbuffer(luaL_Buffer* b);
+
+// src: PC_PDB_2019 0x141a10150
+char* luaL_prepbuffer(luaL_Buffer* b)
 {
-    FUN_141a10160();
-    return;
+    return hksi_luaL_prepbuffer(b);
+}
 }
 }   // namespace f4m_141a10150
 
@@ -163,12 +167,16 @@ void* FUN_141a10160(Object* apArg1)
 
 // @f4 0x141a10190
 namespace f4m_141a10190 {
-void FUN_141a101a0();
+namespace hkbInternal {
+struct luaL_Buffer;
 
-void FUN_141a10190(void)
+void hksi_luaL_pushresult(luaL_Buffer* b);
+
+// src: PC_PDB_2019 0x141a10190
+void luaL_pushresult(luaL_Buffer* b)
 {
-    FUN_141a101a0();
-    return;
+    hksi_luaL_pushresult(b);
+}
 }
 }   // namespace f4m_141a10190
 
@@ -376,12 +384,16 @@ void FUN_141a103b0(uint64_t argument1)
 
 // @f4 0x141a103e0
 namespace f4m_141a103e0 {
-void FUN_141a103f0();
+namespace hkbInternal {
+struct lua_State;
 
-void FUN_141a103e0(void)
+int hksi_luaL_typerror(lua_State* s, int narg, const char* tname);
+
+// src: PC_PDB_2019 0x141a103e0
+int luaL_typerror(lua_State* s, int narg, const char* tname)
 {
-    FUN_141a103f0();
-    return;
+    return hksi_luaL_typerror(s, narg, tname);
+}
 }
 }   // namespace f4m_141a103e0
 
@@ -509,12 +521,16 @@ void hksi_luaL_where(lua_State* s, int lvl)
 
 // @f4 0x141a10580
 namespace f4m_141a10580 {
-void FUN_141a10590();
+namespace hkbInternal {
+struct lua_State;
 
-void FUN_141a10580(void)
+void hksi_hks_traceback(lua_State* targetstate, lua_State* tracedstate, int startlvl, int maxlevels);
+
+// src: PC_PDB_2019 0x141a10580
+void hks_traceback(lua_State* targetstate, lua_State* tracedstate, int startlvl, int maxlevels)
 {
-    FUN_141a10590();
-    return;
+    hksi_hks_traceback(targetstate, tracedstate, startlvl, maxlevels);
+}
 }
 }   // namespace f4m_141a10580
 
@@ -637,12 +653,17 @@ void hksi_hks_traceback(lua_State* targetstate, lua_State* tracedstate, int star
 
 // @f4 0x141a10790
 namespace f4m_141a10790 {
-void FUN_141a107a0();
+namespace hkbInternal {
+struct HksCompilerSettings;
+struct lua_State;
 
-void FUN_141a10790(void)
+int hksi_hksL_loadbuffer(lua_State* s, const HksCompilerSettings& options, const char* buff, unsigned __int64 sz, const char* name);
+
+// src: PC_PDB_2019 0x141a10790
+int hksL_loadbuffer(lua_State* s, const HksCompilerSettings& options, const char* buff, unsigned __int64 sz, const char* name)
 {
-    FUN_141a107a0();
-    return;
+    return hksi_hksL_loadbuffer(s, options, buff, sz, name);
+}
 }
 }   // namespace f4m_141a10790
 
@@ -1088,12 +1109,16 @@ namespace hkbInternal
 
 // @f4 0x141a109f0
 namespace f4m_141a109f0 {
-void FUN_141a10a00();
+namespace hkbInternal {
+struct lua_State;
 
-void FUN_141a109f0(void)
+void hksi_hksL_checktable(lua_State* s, int narg);
+
+// src: PC_PDB_2019 0x141a109f0
+void hksL_checktable(lua_State* s, int narg)
 {
-    FUN_141a10a00();
-    return;
+    hksi_hksL_checktable(s, narg);
+}
 }
 }   // namespace f4m_141a109f0
 
@@ -1736,11 +1761,26 @@ Breakpoint* Breakpoint::Create(Debugger* parent, const char* file, int line)
 
 // @f4 0x141a10ef0
 namespace f4m_141a10ef0 {
-void FUN_141a12ac0(void*, void*, int, int);
-
-void FUN_141a10ef0(void* apArg1, void* apArg2)
+namespace hkbInternal {
+namespace hks {
+class Debugger
 {
-    FUN_141a12ac0(apArg2, apArg1, 0x430, 0);
+public:
+    void* Allocate(void* ptr, unsigned __int64 oSize, unsigned __int64 nSize);
+};
+
+class Breakpoint
+{
+public:
+    void Destroy(Debugger* parent);
+};
+
+// src: PC_PDB_2019 0x141a10ef0
+void Breakpoint::Destroy(Debugger* parent)
+{
+    parent->Allocate(this, 0x430, 0);
+}
+}
 }
 }   // namespace f4m_141a10ef0
 

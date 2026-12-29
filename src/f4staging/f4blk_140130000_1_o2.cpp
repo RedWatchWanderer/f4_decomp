@@ -843,11 +843,17 @@ bool TESFile::GetChunkData(void* chunkData, uint32_t maxSize)
 
 // @f4 0x140131a50
 namespace f4m_140131a50 {
-void FUN_1401317f0(void*, void*, int);
-
-void FUN_140131a50(void* apArg1, void* apArg2)
+class TESFile
 {
-    FUN_1401317f0(apArg1, apArg2, 0);
+public:
+    bool GetChunkData(void* apData, unsigned int auiMaxSize);
+    bool GetChunkData(char* apData);
+};
+
+// src: PC_PDB_2019 0x140131a50
+bool TESFile::GetChunkData(char* apData)
+{
+    return GetChunkData(apData, 0);
 }
 }   // namespace f4m_140131a50
 

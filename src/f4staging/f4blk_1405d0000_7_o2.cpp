@@ -518,13 +518,20 @@ void TESQuest::StopAllScenes()
 
 // @f4 0x1405d7af0
 namespace f4m_1405d7af0 {
-void FUN_1405d7d30(void*);
-void FUN_1405d7db0(void*);
-
-void FUN_1405d7af0(void* apArg1)
+class TESQuest
 {
-    FUN_1405d7d30(apArg1);
-    FUN_1405d7db0(apArg1);
+public:
+    void UpdateQuest();
+protected:
+    void StartOrEndScenes();
+    void RunActiveScenes();
+};
+
+// src: PC_PDB_2019 0x1405d7af0
+void TESQuest::UpdateQuest()
+{
+    StartOrEndScenes();
+    RunActiveScenes();
 }
 }   // namespace f4m_1405d7af0
 

@@ -55,9 +55,19 @@ void FUN_14239a050_Owner::FUN_14239a050(FUN_14239a050_Object* object)
 
 // @f4 0x14239a070
 namespace f4m_14239a070 {
-// Does nothing (an empty override or callback).
-void FUN_14239a070()
+namespace Scaleform {
+namespace Render {
+struct SortKeyInterface
 {
+    virtual ~SortKeyInterface();
+    virtual void AddRef(void*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14239a070
+void SortKeyInterface::AddRef(void*)
+{
+}
+}
 }
 }   // namespace f4m_14239a070
 
@@ -1534,9 +1544,22 @@ void FUN_14239a860(void* unused1, void* unused2, OwnerHolder* holder, Context* c
 
 // @f4 0x14239a8b0
 namespace f4m_14239a8b0 {
-// Does nothing (an empty override or callback).
-void FUN_14239a8b0()
+namespace Scaleform {
+namespace Render {
+class BundleEntry;
+class Renderer2DImpl;
+
+struct SortKeyInterface
 {
+    virtual ~SortKeyInterface();
+    virtual void DrawBundleEntry(void*, BundleEntry*, Renderer2DImpl*);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14239a8b0
+void SortKeyInterface::DrawBundleEntry(void*, BundleEntry*, Renderer2DImpl*)
+{
+}
+}
 }
 }   // namespace f4m_14239a8b0
 
@@ -2358,24 +2381,25 @@ void* FUN_14239aac0(UnkObject* self) {
 
 // @f4 0x14239aad0
 namespace f4m_14239aad0 {
-struct Record_14239aad0
+namespace Scaleform {
+namespace Render {
+class RenderQueueProcessor
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
+public:
+    enum QueueProcessFilter : int;
+
+    RenderQueueProcessor::QueueProcessFilter GetQueuePrepareFilter() const;
+
+    char pad00[0x2c];
+    RenderQueueProcessor::QueueProcessFilter QueuePrepareFilter;   // 0x2C
 };
-int FUN_14239aad0(const Record_14239aad0* record)
+
+// src: PC_PDB_2019 0x14239aad0
+RenderQueueProcessor::QueueProcessFilter RenderQueueProcessor::GetQueuePrepareFilter() const
 {
-    return record->unk2c;
+    return QueuePrepareFilter;
+}
+}
 }
 }   // namespace f4m_14239aad0
 
@@ -2534,8 +2558,24 @@ int32_t FUN_14239ab90_Rule::FUN_14239ab90(void* unused, FUN_14239ab90_Typed* con
 
 // @f4 0x14239abb0
 namespace f4m_14239abb0 {
-// Returns zero.
-int FUN_14239abb0() { return 0; }
+namespace Scaleform {
+namespace Render {
+class SortKey;
+enum SortKeyTransition { SKT_Skip, SKT_Replace, SKT_End };
+
+struct SortKeyInterface
+{
+    virtual ~SortKeyInterface();
+    virtual SortKeyTransition GetRangeTransition(void*, const SortKey&);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14239abb0
+SortKeyTransition SortKeyInterface::GetRangeTransition(void*, const SortKey&)
+{
+    return SKT_Skip;
+}
+}
+}
 }   // namespace f4m_14239abb0
 
 // @f4 0x14239abc0

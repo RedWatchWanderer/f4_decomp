@@ -560,18 +560,42 @@ void FUN_1402a5880(Self_1402a5880* self, Stream_1402a5880* st)
 
 // @f4 0x1402a58a0
 namespace f4m_1402a58a0 {
-// Does nothing (an empty override or callback).
-void FUN_1402a58a0()
+namespace BSStreamer {
+class ScrapStreamer;
+}
+
+namespace BGSCharacterTint {
+class Entry
 {
+public:
+    virtual ~Entry();
+    virtual void LoadFromImpl(const BSStreamer::ScrapStreamer& arStreamer);   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1402a58a0
+void Entry::LoadFromImpl(const BSStreamer::ScrapStreamer& arStreamer)
+{
+}
 }
 }   // namespace f4m_1402a58a0
 
 // @f4 0x1402a58b0
 namespace f4m_1402a58b0 {
-// src: RTTI - BGSCharacterTint::MaskEntry, virtual function slot 5.
-int FUN_1402a58b0()
+namespace BGSCharacterTint {
+enum EntryType { Type_Mask, Type_Palette, Type_Texture, Type_Unknown };
+
+class MaskEntry
 {
-	return 0;
+public:
+    virtual ~MaskEntry();
+    virtual EntryType GetType() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1402a58b0
+EntryType MaskEntry::GetType() const
+{
+    return Type_Mask;
+}
 }
 }   // namespace f4m_1402a58b0
 
@@ -984,8 +1008,22 @@ void* FUN_1402a5dd0(int aeSlot, unsigned short ausID)
 
 // @f4 0x1402a5f50
 namespace f4m_1402a5f50 {
-// Returns zero as a float.
-float FUN_1402a5f50() { return 0.0f; }
+namespace BGSCharacterTint {
+namespace Template {
+class Entry
+{
+public:
+    virtual ~Entry();
+    virtual float GetDefaultValue() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1402a5f50
+float Entry::GetDefaultValue() const
+{
+    return 0.0f;
+}
+}
+}
 }   // namespace f4m_1402a5f50
 
 // @f4 0x1402a5f60

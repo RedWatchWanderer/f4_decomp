@@ -386,13 +386,20 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 
 // @f4 0x1428c7960
 namespace f4m_1428c7960 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1428c6fb0();
+class NiObject;
 
-void FUN_1428c7960(void)
+class BSPSysSimpleColorModifier
 {
-    FUN_1428c6fb0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSPSysSimpleColorModifier {
+// src: PC_PDB_2019 0x1428c7960
+NiObject* Create()
+{
+    return BSPSysSimpleColorModifier::CreateObject();
+}
 }
 }   // namespace f4m_1428c7960
 
@@ -665,23 +672,51 @@ void LoadBinary(BSPSysLODModifierLoadView* object, PairStream& stream)
 
 // @f4 0x1428c7d00
 namespace f4m_1428c7d00 {
-void FUN_141c64ee0();
+class NiStream;
 
-void FUN_1428c7d00(void)
+class NiPSysModifier
 {
-    FUN_141c64ee0();
-    return;
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSPSysLODModifier : public NiPSysModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x1428c7d00
+void BSPSysLODModifier::LinkObject(NiStream& kStream)
+{
+    NiPSysModifier::LinkObject(kStream);
 }
 }   // namespace f4m_1428c7d00
 
 // @f4 0x1428c7d10
 namespace f4m_1428c7d10 {
-void FUN_141c64f10();
+class NiStream;
 
-void FUN_1428c7d10(void)
+class NiPSysModifier
 {
-    FUN_141c64f10();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+protected:
+    virtual ~NiPSysModifier();
+};
+
+class BSPSysLODModifier : public NiPSysModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x1428c7d10
+bool BSPSysLODModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_1428c7d10
 

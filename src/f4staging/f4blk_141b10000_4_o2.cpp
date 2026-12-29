@@ -79,9 +79,17 @@ extern "C" void FUN_141b14580(Cls_141b14580* self, void* ptr)
 
 // @f4 0x141b146d0
 namespace f4m_141b146d0 {
-class ScrapHeap;
+struct MemoryStats;
 
-void FUN_141b146d0(ScrapHeap*)
+class ScrapHeap
+{
+public:
+    virtual ~ScrapHeap();
+    virtual void GetMemoryStats(MemoryStats*);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x141b146d0
+void ScrapHeap::GetMemoryStats(MemoryStats*)
 {
 }
 }   // namespace f4m_141b146d0
@@ -116,43 +124,20 @@ extern "C" bool FUN_141b14700(TargetStruct* self, uint64_t value)
 
 // @f4 0x141b14720
 namespace f4m_141b14720 {
-struct UnknownRecord
+class ScrapHeap
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
-    int unk74;
-    int unk78;
+public:
+    virtual ~ScrapHeap();
+    void SetKeepPages();
+
+    char pad08[0x70];
+    unsigned int KeepPagesRequest;   // 0x78
 };
-void FUN_141b14720(UnknownRecord* record)
+
+// src: PC_PDB_2019 0x141b14720
+void ScrapHeap::SetKeepPages()
 {
-    ++record->unk78;
+    ++KeepPagesRequest;
 }
 }   // namespace f4m_141b14720
 
@@ -251,18 +236,30 @@ void Pool_141b14740::FUN_141b14740()
 
 // @f4 0x141b14810
 namespace f4m_141b14810 {
-// Does nothing (an empty override or callback).
-void FUN_141b14810()
+class ScrapHeap
+{
+public:
+    static void SetMaxMemory(unsigned int auiMaxMemory);
+};
+
+// src: PC_PDB_2019 0x141b14810
+void ScrapHeap::SetMaxMemory(unsigned int auiMaxMemory)
 {
 }
 }   // namespace f4m_141b14810
 
 // @f4 0x141b14820
 namespace f4m_141b14820 {
-// src: reasoned; the number of 8-byte units needed for the size, minus one. Name unknown.
-unsigned long long FUN_141b14820(unsigned long long size)
+class ScrapHeap
 {
-    return ((size + 7) >> 3) - 1;
+private:
+    static unsigned int GetSmallBlockIndex(unsigned __int64 aSize);
+};
+
+// src: PC_PDB_2019 0x141b14820
+unsigned int ScrapHeap::GetSmallBlockIndex(unsigned __int64 aSize)
+{
+    return ((aSize + 7) >> 3) - 1;
 }
 }   // namespace f4m_141b14820
 

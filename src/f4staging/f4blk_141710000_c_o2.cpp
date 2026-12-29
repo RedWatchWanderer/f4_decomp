@@ -527,12 +527,23 @@ void* AllocAndConstruct_14171c590(void* arg) {
 
 // @f4 0x14171c5e0
 namespace f4m_14171c5e0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
+class hkbGenerator;
+
+class BSiStateTaggingGenerator
+{
+public:
+    virtual ~BSiStateTaggingGenerator();
+    virtual int getMaxNumChildren(int);   // slot 11 in the game
+
+    char pad08[0x88];
+    hkbGenerator* m_pDefaultGenerator;   // 0x90
 };
 
-bool FUN_14171c5e0(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x14171c5e0
+int BSiStateTaggingGenerator::getMaxNumChildren(int)
+{
+    return m_pDefaultGenerator != NULL;
+}
 }   // namespace f4m_14171c5e0
 
 // @f4 0x14171c600
@@ -690,9 +701,15 @@ void FUN_14171c720(void*, void*, void** slot, void* value)
 
 // @f4 0x14171c7d0
 namespace f4m_14171c7d0 {
-class BSiStateTaggingGenerator;
+class BSiStateTaggingGenerator
+{
+public:
+    virtual ~BSiStateTaggingGenerator();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
 
-bool FUN_14171c7d0(const BSiStateTaggingGenerator*)
+// src: PC_PDB_2019 0x14171c7d0
+bool BSiStateTaggingGenerator::canRecycleOutput() const
 {
     return true;
 }
@@ -912,11 +929,19 @@ void FUN_14171c9b0(void)
 
 // @f4 0x14171c9c0
 namespace f4m_14171c9c0 {
-class BSiStateTaggingStateListener;
+class hkbStateListener;
 
-int FUN_14171c9c0(const BSiStateTaggingStateListener*)
+class BSiStateTaggingStateListener
 {
-    return 0;
+public:
+    virtual ~BSiStateTaggingStateListener();
+    virtual hkbStateListener* clone();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x14171c9c0
+hkbStateListener* BSiStateTaggingStateListener::clone()
+{
+    return NULL;
 }
 }   // namespace f4m_14171c9c0
 

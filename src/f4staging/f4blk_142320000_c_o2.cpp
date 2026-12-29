@@ -990,9 +990,27 @@ void FUN_14232ce10(EventBody* event, void* value, Manager* manager)
 
 // @f4 0x14232ce60
 namespace f4m_14232ce60 {
-// Does nothing (an empty override or callback).
-void FUN_14232ce60()
+namespace Scaleform {
+namespace Render {
+class RenderQueueProcessor;
+
+class RenderQueueItem
 {
+public:
+    class Interface
+    {
+    public:
+        virtual ~Interface();
+        virtual void EmitToHAL(RenderQueueItem&, RenderQueueProcessor&);   // slot 2 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x14232ce60
+void RenderQueueItem::Interface::EmitToHAL(RenderQueueItem&, RenderQueueProcessor&)
+{
+}
+}
 }
 }   // namespace f4m_14232ce60
 

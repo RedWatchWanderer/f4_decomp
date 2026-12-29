@@ -951,21 +951,36 @@ Range* FUN_140389c30(const Table* table, Range* out)
 
 // @f4 0x140389c60
 namespace f4m_140389c60 {
-struct Object;
+class BGSLocation;
 
-struct Object
+class QueuedPromoteReferencesTask
 {
-	char pad00[0x78];
-	unsigned __int64 u78;
+public:
+    virtual ~QueuedPromoteReferencesTask();
+    virtual void Finish();   // slot 3 in the game
+
+    char pad08[0x70];
 };
 
-void FUN_14018b7b0();
-void FUN_14037fb30(unsigned __int64);
-
-void FUN_140389c60(Object* apThis)
+class QueuedPromoteLocationReferencesTask : public QueuedPromoteReferencesTask
 {
-	FUN_14018b7b0();
-	FUN_14037fb30(apThis->u78);
+public:
+    virtual void Finish();   // slot 3 in the game
+
+    BGSLocation* pLocation;   // 0x78
+};
+
+class BGSLocation
+{
+public:
+    void FinishLoadingLocation();
+};
+
+// src: PC_PDB_2019 0x140389c60
+void QueuedPromoteLocationReferencesTask::Finish()
+{
+    QueuedPromoteReferencesTask::Finish();
+    pLocation->FinishLoadingLocation();
 }
 }   // namespace f4m_140389c60
 

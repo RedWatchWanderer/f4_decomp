@@ -9,11 +9,21 @@
 
 // @f4 0x1418f0010
 namespace f4m_1418f0010 {
-void FUN_1418f0190(void*, int, void*, int);
-
-void FUN_1418f0010(void* apArg1, void* apArg2, int apArg3)
+class hkJobQueue
 {
-    FUN_1418f0190(apArg1, 0, apArg2, apArg3);
+public:
+    enum JobStatus : int;
+    struct JobQueueEntry;
+    enum WaitStatus : int;
+
+    hkJobQueue::JobStatus finishJobAndGetNextJob(const hkJobQueue::JobQueueEntry* oldJob, hkJobQueue::JobQueueEntry& jobOut, hkJobQueue::WaitStatus waitStatus);
+    hkJobQueue::JobStatus getNextJob(hkJobQueue::JobQueueEntry& job, hkJobQueue::WaitStatus waitStatus);
+};
+
+// src: PC_PDB_2019 0x1418f0010
+hkJobQueue::JobStatus hkJobQueue::getNextJob(hkJobQueue::JobQueueEntry& job, hkJobQueue::WaitStatus waitStatus)
+{
+    return finishJobAndGetNextJob(NULL, job, waitStatus);
 }
 }   // namespace f4m_1418f0010
 

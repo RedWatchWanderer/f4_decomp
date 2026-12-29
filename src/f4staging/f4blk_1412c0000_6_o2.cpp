@@ -417,13 +417,21 @@ uint32_t FUN_1412c6540(char* arg0)
 
 // @f4 0x1412c6560
 namespace f4m_1412c6560 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
+namespace GameScript {
+class FormOrInventoryObj
+{
+public:
+    unsigned short GetUniqueID() const;
+
+    char pad00[0x8];
+    unsigned short usUniqueID;   // 0x8
 };
 
-unsigned int FUN_1412c6560(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1412c6560
+unsigned short FormOrInventoryObj::GetUniqueID() const
+{
+    return usUniqueID;
+}
 }
 }   // namespace f4m_1412c6560
 

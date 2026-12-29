@@ -168,7 +168,15 @@ void BSLightingShaderMaterial::SaveBinary(NiStream* stream) {
 
 // @f4 0x142826c90
 namespace f4m_142826c90 {
-int FUN_142826c90()
+class BSLightingShaderMaterialBase
+{
+public:
+    virtual ~BSLightingShaderMaterialBase();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142826c90
+unsigned int BSLightingShaderMaterialBase::GetFeature() const
 {
     return 0;
 }
@@ -176,5 +184,16 @@ int FUN_142826c90()
 
 // @f4 0x142826ca0
 namespace f4m_142826ca0 {
-int FUN_142826ca0(void* self) { return 2; }
+class BSLightingShaderMaterialBase
+{
+public:
+    virtual ~BSLightingShaderMaterialBase();
+    virtual unsigned int GetType() const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x142826ca0
+unsigned int BSLightingShaderMaterialBase::GetType() const
+{
+    return 2;
+}
 }   // namespace f4m_142826ca0

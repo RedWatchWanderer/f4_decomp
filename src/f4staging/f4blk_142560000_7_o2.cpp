@@ -743,20 +743,32 @@ void FUN_142567900(void* self)
 
 // @f4 0x142567920
 namespace f4m_142567920 {
-struct CheckStoppedMovingFunctor;
+class BSPathingStreamWrite;
 
-// src: RTTI (slot 2 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142567920(CheckStoppedMovingFunctor* object)
+struct ICheckEndReachedFunctor
+{
+    virtual ~ICheckEndReachedFunctor();
+    virtual void SaveGame(BSPathingStreamWrite&) const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142567920
+void ICheckEndReachedFunctor::SaveGame(BSPathingStreamWrite&) const
 {
 }
 }   // namespace f4m_142567920
 
 // @f4 0x142567930
 namespace f4m_142567930 {
-struct CheckStoppedMovingFunctor;
+class BSPathingStreamRead;
 
-// src: RTTI (slot 3 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142567930(CheckStoppedMovingFunctor* object)
+struct ICheckEndReachedFunctor
+{
+    virtual ~ICheckEndReachedFunctor();
+    virtual void LoadGame(BSPathingStreamRead&);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142567930
+void ICheckEndReachedFunctor::LoadGame(BSPathingStreamRead&)
 {
 }
 }   // namespace f4m_142567930
@@ -980,14 +992,27 @@ extern "C" void FUN_142567b50(PathFollowerStatePlayIdle_142567b50* self)
 
 // @f4 0x142567bd0
 namespace f4m_142567bd0 {
-extern const float DAT_145c08da0[3];  // the zero point
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+class IMovementPlayIdleResult;
+class NiPoint3;
+struct PathFollowerStateUpdateData;
+class PathIdleData;
 
-void FUN_142567c00(void* object, void* first, void* second, const float* offset, float radius, void* third);
+extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
 
-// Calls FUN_142567c00 with the zero point DAT_145c08da0 as the offset and a radius of 0.
-void FUN_142567bd0(void* object, void* first, void* second, void* third)
+class PathFollowerStatePlayIdle
 {
-    FUN_142567c00(object, first, second, DAT_145c08da0, 0.0f, third);
+public:
+    void Init(const PathFollowerStateUpdateData& arData, BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData, const NiPoint3& arGoalLocation, float afGoalRadius, BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult);
+    void Init(const PathFollowerStateUpdateData& arData, BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData, BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult);
+};
+
+// src: PC_PDB_2019 0x142567bd0
+void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData& arData, BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData, BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult)
+{
+    Init(arData, aspIdleData, DAT_145c08da0, 0.0f, aspIdleResult);
 }
 }   // namespace f4m_142567bd0
 

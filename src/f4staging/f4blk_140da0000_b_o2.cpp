@@ -354,19 +354,23 @@ extern "C" bool FUN_140dab700(float a, float b, float c)
 
 // @f4 0x140dab9c0
 namespace f4m_140dab9c0 {
-// Computes the distance of the point from the object.  src: traced callee
-extern "C" float FUN_140dabac0(void* pObject, void* pPoint);
+class NiPoint3;
 
-// The comparison scale.  src: data in the executable
-extern "C" float DAT_142c4b1a0;
+extern float DAT_142c4b1a0;   // 0.5f
 
-// Tells whether the point is farther than the scaled limit.
-// src: reasoned name
-bool FUN_140dab9c0(void* pObject, void* pPoint, float fLimit)
+class Actor
 {
-    float fDistance = FUN_140dabac0(pObject, pPoint);
+public:
+    float CalculateHeadingDelta(const NiPoint3& arPoint) const;
+    bool IsPointInHeadingCone(const NiPoint3& arPoint, float afFOV) const;
+};
 
-    float& fScaled = fLimit;
+// src: PC_PDB_2019 0x140dab9c0
+bool Actor::IsPointInHeadingCone(const NiPoint3& arPoint, float afFOV) const
+{
+    float fDistance = CalculateHeadingDelta(arPoint);
+
+    float& fScaled = afFOV;
     fScaled *= DAT_142c4b1a0;
     return fScaled > fDistance;
 }

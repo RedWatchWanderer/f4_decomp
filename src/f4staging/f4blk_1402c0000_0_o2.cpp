@@ -417,11 +417,19 @@ void FUN_1402c07a0(EntrySlots* slots, uint32_t first, uint32_t end)
 
 // @f4 0x1402c0830
 namespace f4m_1402c0830 {
-// src: reasoned name
+class BSDismembermentLimbExtraData;
+class BSFixedString;
 
-extern unsigned char DAT_1458e2a00[];
+extern const BSFixedString DAT_1458e2a00;   // BSDismembermentLimbExtraData::sTag
 
-void* FUN_1402c0830()
+class BSDismembermentLimbExtraData
+{
+public:
+    static const BSFixedString& Tag();
+};
+
+// src: PC_PDB_2019 0x1402c0830
+const BSFixedString& BSDismembermentLimbExtraData::Tag()
 {
     return DAT_1458e2a00;
 }
@@ -429,23 +437,44 @@ void* FUN_1402c0830()
 
 // @f4 0x1402c0840
 namespace f4m_1402c0840 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_146723118[];
+namespace BSDismember {
+class BSShaderDismembermentExtraData;
+}
 
-void* FUN_1402c0840()
+extern const BSFixedString DAT_146723118;   // BSDismember::BSShaderDismembermentExtraData::sTag
+
+namespace BSDismember {
+class BSShaderDismembermentExtraData
+{
+public:
+    static const BSFixedString& Tag();
+};
+
+// src: PC_PDB_2019 0x1402c0840
+const BSFixedString& BSShaderDismembermentExtraData::Tag()
 {
     return DAT_146723118;
+}
 }
 }   // namespace f4m_1402c0840
 
 // @f4 0x1402c0850
 namespace f4m_1402c0850 {
-// src: reasoned name
+class BSFixedString;
+class BSShaderMaterialExtraData;
 
-extern unsigned char DAT_146723138[];
+extern const BSFixedString DAT_146723138;   // BSShaderMaterialExtraData::TagS
 
-void* FUN_1402c0850()
+class BSShaderMaterialExtraData
+{
+public:
+    static const BSFixedString& Tag();
+};
+
+// src: PC_PDB_2019 0x1402c0850
+const BSFixedString& BSShaderMaterialExtraData::Tag()
 {
     return DAT_146723138;
 }

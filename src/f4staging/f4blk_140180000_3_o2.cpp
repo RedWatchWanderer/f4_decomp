@@ -66,16 +66,32 @@ void BGSDecalGroup::RemoveAllDecals()
 
 // @f4 0x1401838d0
 namespace f4m_1401838d0 {
-// Does nothing (an empty override or callback).
-void FUN_1401838d0()
+class BGSSaveGameBuffer;
+
+class BGSDecalGroup
+{
+public:
+    void SaveDecalGroup(BGSSaveGameBuffer* apSaveGameBuffer);
+};
+
+// src: PC_PDB_2019 0x1401838d0
+void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* apSaveGameBuffer)
 {
 }
 }   // namespace f4m_1401838d0
 
 // @f4 0x1401838e0
 namespace f4m_1401838e0 {
-// Does nothing (an empty override or callback).
-void FUN_1401838e0()
+class BGSLoadGameBuffer;
+
+class BGSDecalGroup
+{
+public:
+    void LoadDecalGroup(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x1401838e0
+void BGSDecalGroup::LoadDecalGroup(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 }
 }   // namespace f4m_1401838e0

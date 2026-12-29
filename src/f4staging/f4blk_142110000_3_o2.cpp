@@ -899,8 +899,22 @@ void FUN_142113900(Object* apArg1, void* apArg2)
 
 // @f4 0x142113910
 namespace f4m_142113910 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142113910() {
+namespace Scaleform {
+namespace GFx {
+class Translator
+{
+public:
+    class TranslateInfo;
+
+    virtual ~Translator();
+    virtual void Translate(Translator::TranslateInfo* ptranslateInfo);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142113910
+void Translator::Translate(Translator::TranslateInfo* ptranslateInfo)
+{
+}
+}
 }
 }   // namespace f4m_142113910
 

@@ -223,22 +223,34 @@ const NiRTTI* BSMergeInstancedTriShape_GetRTTI(const BSMergeInstancedTriShape*)
 
 // @f4 0x141cd83e0
 namespace f4m_141cd83e0 {
-void FUN_141cd8040();
-
-void FUN_141cd83e0(void)
+class BSMergeInstancedTriShape
 {
-    FUN_141cd8040();
-    return;
+public:
+    virtual ~BSMergeInstancedTriShape();
+    unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const;
+    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);   // slot 65 in the game
+};
+
+// src: PC_PDB_2019 0x141cd83e0
+unsigned int BSMergeInstancedTriShape::GetRenderableTris(unsigned int auiLODMode)
+{
+    return GetNumPrimitivesAtLodMode(auiLODMode);
 }
 }   // namespace f4m_141cd83e0
 
 // @f4 0x141cd83f0
 namespace f4m_141cd83f0 {
-class BSMergeInstancedTriShape;
-
-BSMergeInstancedTriShape* FUN_141cd83f0(BSMergeInstancedTriShape* self)
+class BSMergeInstancedTriShape
 {
-    return self;
+public:
+    virtual ~BSMergeInstancedTriShape();
+    virtual BSMergeInstancedTriShape* IsBSMergeInstancedTriShape();   // slot 63 in the game
+};
+
+// src: PC_PDB_2019 0x141cd83f0
+BSMergeInstancedTriShape* BSMergeInstancedTriShape::IsBSMergeInstancedTriShape()
+{
+    return this;
 }
 }   // namespace f4m_141cd83f0
 
@@ -751,11 +763,17 @@ BSMultiBoundNode::~BSMultiBoundNode() throw()
 
 // @f4 0x141cd8880
 namespace f4m_141cd8880 {
-class BSMultiBoundRoom;
-
-BSMultiBoundRoom* FUN_141cd8880(BSMultiBoundRoom* self)
+class BSMultiBoundNode
 {
-    return self;
+public:
+    virtual ~BSMultiBoundNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141cd8880
+BSMultiBoundNode* BSMultiBoundNode::IsMultiBoundNode()
+{
+    return this;
 }
 }   // namespace f4m_141cd8880
 
@@ -996,11 +1014,19 @@ void BSMultiBoundNode::FUN_141cd8d10(NiUpdateData& data)
 
 // @f4 0x141cd8d40
 namespace f4m_141cd8d40 {
-class BSMultiBoundNode;
+class BSMultiBoundRoom;
 
-int FUN_141cd8d40(const BSMultiBoundNode*)
+class BSMultiBoundNode
 {
-    return 0;
+public:
+    virtual ~BSMultiBoundNode();
+    virtual BSMultiBoundRoom* GetMultiBoundRoom();   // slot 67 in the game
+};
+
+// src: PC_PDB_2019 0x141cd8d40
+BSMultiBoundRoom* BSMultiBoundNode::GetMultiBoundRoom()
+{
+    return NULL;
 }
 }   // namespace f4m_141cd8d40
 
@@ -1247,12 +1273,20 @@ bool BSMultiBoundNode::FUN_141cd8e00(const BSMultiBound& bound)
 
 // @f4 0x141cd8e20
 namespace f4m_141cd8e20 {
-void FUN_141cd8710();
+class NiObject;
 
-void FUN_141cd8e20(void)
+class BSMultiBoundNode
 {
-    FUN_141cd8710();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_BSMultiBoundNode {
+// src: PC_PDB_2019 0x141cd8e20
+NiObject* Create()
+{
+    return BSMultiBoundNode::CreateObject();
+}
 }
 }   // namespace f4m_141cd8e20
 
@@ -1471,12 +1505,27 @@ const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
 
 // @f4 0x141cd8fb0
 namespace f4m_141cd8fb0 {
-struct Obj {
-    char m_pad[0x148];
-    int m_value;
+class BSCullingProcess
+{
+public:
+    enum BSCPCullingType : int;
 };
 
-int FUN_141cd8fb0(Obj* self) { return self->m_value; }
+class BSMultiBoundNode
+{
+public:
+    virtual ~BSMultiBoundNode();
+    BSCullingProcess::BSCPCullingType QCullingMode();
+
+    char pad08[0x140];
+    BSCullingProcess::BSCPCullingType CullingMode;   // 0x148
+};
+
+// src: PC_PDB_2019 0x141cd8fb0
+BSCullingProcess::BSCPCullingType BSMultiBoundNode::QCullingMode()
+{
+    return CullingMode;
+}
 }   // namespace f4m_141cd8fb0
 
 // @f4 0x141cd8fc0

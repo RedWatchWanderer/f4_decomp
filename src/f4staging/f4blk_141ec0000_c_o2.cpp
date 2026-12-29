@@ -1037,19 +1037,28 @@ void FUN_141ecc990(uint64_t argument1)
 
 // @f4 0x141ecca50
 namespace f4m_141ecca50 {
-struct Object;
+class hkbGenerator;
 
-struct Object
+class hkbTransitionEffect
 {
-    uint8_t pad0[0x98];
-    void* m98; // +0x98
-    void* ma0; // +0xa0
+public:
+    virtual ~hkbTransitionEffect();
+
+    char pad08[0x90];
+    hkbGenerator* m_fromGenerator;   // 0x98
+    hkbGenerator* m_toGenerator;   // 0xA0
 };
 
-
-bool FUN_141ecca50(Object* apArg1)
+class hkbBlendingTransitionEffect : public hkbTransitionEffect
 {
-    return (apArg1->m98 == apArg1->ma0);
+public:
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x141ecca50
+bool hkbBlendingTransitionEffect::canRecycleOutput() const
+{
+    return (m_fromGenerator == m_toGenerator);
 }
 }   // namespace f4m_141ecca50
 
@@ -1065,34 +1074,38 @@ void FUN_141ecca70(void* apArg1, void* apArg2)
 
 // @f4 0x141eccad0
 namespace f4m_141eccad0 {
-struct Object;
-
-struct Object
+class hkbBlendingTransitionEffect
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
+public:
+    virtual ~hkbBlendingTransitionEffect();
+    virtual float getFromGeneratorBlendOutTime();   // slot 31 in the game
+
+    char pad08[0xa0];
+    float m_duration;   // 0xA8
 };
 
-
-float FUN_141eccad0(Object* apArg1)
+// src: PC_PDB_2019 0x141eccad0
+float hkbBlendingTransitionEffect::getFromGeneratorBlendOutTime()
 {
-    return apArg1->ma8;
+    return m_duration;
 }
 }   // namespace f4m_141eccad0
 
 // @f4 0x141eccae0
 namespace f4m_141eccae0 {
-struct Object;
-
-struct Object
+class hkbBlendingTransitionEffect
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
+public:
+    virtual ~hkbBlendingTransitionEffect();
+    virtual float getToGeneratorBlendInTime();   // slot 32 in the game
+
+    char pad08[0xa0];
+    float m_duration;   // 0xA8
 };
 
-
-float FUN_141eccae0(Object* apArg1)
+// src: PC_PDB_2019 0x141eccae0
+float hkbBlendingTransitionEffect::getToGeneratorBlendInTime()
 {
-    return apArg1->ma8;
+    return m_duration;
 }
 }   // namespace f4m_141eccae0

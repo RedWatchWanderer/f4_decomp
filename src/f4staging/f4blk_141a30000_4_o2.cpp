@@ -66,16 +66,23 @@ void FUN_141a34220(Context_141a34220* context, Arg_141a34220* arg)
 
 // @f4 0x141a342e0
 namespace f4m_141a342e0 {
-// addr: 0x141a342e0
-// src: reasoned from disassembly
+namespace hkbInternal {
+namespace hks {
+class Serializer
+{
+private:
+    void write(const void* source, unsigned __int64 numBytes);
+    void persistReference(unsigned __int64 reference);
+};
 
-void FUN_141a32550(void* self, const void* data, unsigned __int64 size);
-
-void FUN_141a342e0(void* self, unsigned __int64 value)
+// src: PC_PDB_2019 0x141a342e0
+void Serializer::persistReference(unsigned __int64 reference)
 {
     int tag = 14;
-    FUN_141a32550(self, &tag, 4);
-    FUN_141a32550(self, &value, 8);
+    write(&tag, 4);
+    write(&reference, 8);
+}
+}
 }
 }   // namespace f4m_141a342e0
 

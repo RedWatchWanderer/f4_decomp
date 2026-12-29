@@ -901,32 +901,65 @@ void FUN_140793c40(void*, BSPathingRequest* product)
 
 // @f4 0x140793c60
 namespace f4m_140793c60 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
+class TESIdleForm;
+
+class PathingRequestFlyAction
+{
+public:
+    virtual ~PathingRequestFlyAction();
+    const TESIdleForm* QActionFailedIdle() const;
+
+    char pad08[0x180];
+    const TESIdleForm* pFormActionFailed;   // 0x188
 };
 
-void* FUN_140793c60(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140793c60
+const TESIdleForm* PathingRequestFlyAction::QActionFailedIdle() const
+{
+    return pFormActionFailed;
+}
 }   // namespace f4m_140793c60
 
 // @f4 0x140793c70
 namespace f4m_140793c70 {
-struct Obj {
-    char m_pad_0x0[0x180];
-    void* m_value;
+class TESIdleForm;
+
+class PathingRequestFlyAction
+{
+public:
+    virtual ~PathingRequestFlyAction();
+    const TESIdleForm* QActionIdle() const;
+
+    char pad08[0x178];
+    const TESIdleForm* pFormAction;   // 0x180
 };
 
-void* FUN_140793c70(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140793c70
+const TESIdleForm* PathingRequestFlyAction::QActionIdle() const
+{
+    return pFormAction;
+}
 }   // namespace f4m_140793c70
 
 // @f4 0x140793c80
 namespace f4m_140793c80 {
-struct Obj {
-    char m_pad_0x0[0x178];
-    void* m_value;
+class TESIdleForm;
+
+class PathingRequestFlyAction
+{
+public:
+    virtual ~PathingRequestFlyAction();
+    const TESIdleForm* QEntryIdle() const;
+
+    char pad08[0x170];
+    const TESIdleForm* pFormEntry;   // 0x178
 };
 
-void* FUN_140793c80(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140793c80
+const TESIdleForm* PathingRequestFlyAction::QEntryIdle() const
+{
+    return pFormEntry;
+}
 }   // namespace f4m_140793c80
 
 // @f4 0x140793c90

@@ -788,16 +788,18 @@ bool FUN_1403098e0_Object::FUN_1403098e0(uint32_t bit) const
 
 // @f4 0x140309900
 namespace f4m_140309900 {
-// Object this getter reads; only the flags byte at 0x10 is known.
-struct UnkObj309900 {
-    uint64_t unk00;
-    uint64_t unk08;
-    char unk10;
+struct REFR_LOCK
+{
+    bool IsLocked() const;
+
+    char pad00[0x10];
+    char cFlags;   // 0x10
 };
 
-// Returns bit 0 of the flags byte.
-int FUN_140309900(UnkObj309900* obj) {
-    return obj->unk10 & 1;
+// src: PC_PDB_2019 0x140309900
+bool REFR_LOCK::IsLocked() const
+{
+    return cFlags & 1;
 }
 }   // namespace f4m_140309900
 

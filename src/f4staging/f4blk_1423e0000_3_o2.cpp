@@ -674,21 +674,55 @@ void FUN_1423e33f0(Buffer* buffer, uint32_t value)
 
 // @f4 0x1423e3470
 namespace f4m_1423e3470 {
-void FUN_142278750(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class ParagraphFormat;
+class TextFormat;
 
-void FUN_1423e3470(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+class StyledText
 {
-	FUN_142278750(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
+public:
+    enum NewLinePolicy { NLP_CompressCRLF, NLP_ReplaceCRLF, NLP_IgnoreCRLF };
+
+    unsigned __int64 AppendString(const char* putf8String, unsigned __int64 stringSize, StyledText::NewLinePolicy newLinePolicy, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt);
+    unsigned __int64 AppendString(const char* putf8String, unsigned __int64 stringSize, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt);
+};
+
+// src: PC_PDB_2019 0x1423e3470
+unsigned __int64 StyledText::AppendString(const char* putf8String, unsigned __int64 stringSize, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt)
+{
+    return AppendString(putf8String, stringSize, StyledText::NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
+}
+}
+}
 }
 }   // namespace f4m_1423e3470
 
 // @f4 0x1423e34a0
 namespace f4m_1423e34a0 {
-void FUN_142278aa0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class ParagraphFormat;
+class TextFormat;
 
-void FUN_1423e34a0(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+class StyledText
 {
-	FUN_142278aa0(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
+public:
+    enum NewLinePolicy { NLP_CompressCRLF, NLP_ReplaceCRLF, NLP_IgnoreCRLF };
+
+    unsigned __int64 AppendString(const wchar_t* pstr, unsigned __int64 length, StyledText::NewLinePolicy newLinePolicy, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt);
+    unsigned __int64 AppendString(const wchar_t* pstr, unsigned __int64 length, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt);
+};
+
+// src: PC_PDB_2019 0x1423e34a0
+unsigned __int64 StyledText::AppendString(const wchar_t* pstr, unsigned __int64 length, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt)
+{
+    return AppendString(pstr, length, StyledText::NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
+}
+}
+}
 }
 }   // namespace f4m_1423e34a0
 

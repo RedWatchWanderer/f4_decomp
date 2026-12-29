@@ -6,9 +6,15 @@
 
 // @f4 0x14061a1d0
 namespace f4m_14061a1d0 {
-class TESTopic;
+class TESTopic
+{
+public:
+    virtual ~TESTopic();
+    virtual bool IsParentForm();   // slot 60 in the game
+};
 
-bool FUN_14061a1d0(const TESTopic*)
+// src: PC_PDB_2019 0x14061a1d0
+bool TESTopic::IsParentForm()
 {
     return true;
 }
@@ -32,9 +38,16 @@ bool TESTopic::FUN_14061a1e0(char c)
 
 // @f4 0x14061a1f0
 namespace f4m_14061a1f0 {
-bool FUN_14061a1f0(unsigned char value)
+class TESTopic
 {
-    return value == 0x4fu;
+public:
+    static bool IsFormTypeDialogueChild(unsigned char aeType);
+};
+
+// src: PC_PDB_2019 0x14061a1f0
+bool TESTopic::IsFormTypeDialogueChild(unsigned char aeType)
+{
+    return aeType == 0x4fu;
 }
 }   // namespace f4m_14061a1f0
 

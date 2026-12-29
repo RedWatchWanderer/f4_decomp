@@ -76,8 +76,15 @@ void FUN_140142130(Self140142130* self)
 
 // @f4 0x140142140
 namespace f4m_140142140 {
-// Does nothing (an empty override or callback).
-void FUN_140142140()
+class BGSMenuDisplayObject
+{
+public:
+    virtual ~BGSMenuDisplayObject();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x140142140
+void BGSMenuDisplayObject::ClearDataComponent()
 {
 }
 }   // namespace f4m_140142140

@@ -44,9 +44,15 @@ void* FUN_141eb0060(Object* apArg1)
 
 // @f4 0x141eb00d0
 namespace f4m_141eb00d0 {
-class hclBlendSomeVerticesOperator;
+class hclBlendSomeVerticesOperator
+{
+public:
+    virtual ~hclBlendSomeVerticesOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141eb00d0(const hclBlendSomeVerticesOperator*)
+// src: PC_PDB_2019 0x141eb00d0
+unsigned int hclBlendSomeVerticesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -96,10 +102,17 @@ void FUN_141eb00f0(Owner_141eb00f0* owner, void* context)
 
 // @f4 0x141eb0190
 namespace f4m_141eb0190 {
-class hclBlendSomeVerticesOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclBlendSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141eb0190(hclBlendSomeVerticesOperator* object)
+class hclBlendSomeVerticesOperator
+{
+public:
+    virtual ~hclBlendSomeVerticesOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141eb0190
+void hclBlendSomeVerticesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141eb0190

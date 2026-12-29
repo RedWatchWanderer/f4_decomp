@@ -5,8 +5,26 @@
 
 // @f4 0x1420bc340
 namespace f4m_1420bc340 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420bc340() {
+namespace Scaleform {
+namespace GFx {
+class TextField
+{
+public:
+    enum LinkEvent : int;
+};
+
+class AvmTextFieldBase
+{
+public:
+    virtual ~AvmTextFieldBase();
+    virtual void OnLinkEventEx(TextField::LinkEvent event, unsigned int pos, unsigned int controllerIndex);   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x1420bc340
+void AvmTextFieldBase::OnLinkEventEx(TextField::LinkEvent event, unsigned int pos, unsigned int controllerIndex)
+{
+}
+}
 }
 }   // namespace f4m_1420bc340
 
@@ -276,10 +294,23 @@ bool FUN_1420bc880()
 
 // @f4 0x1420bc890
 namespace f4m_1420bc890 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1420bc890()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Tracer
+{
+public:
+    virtual ~Tracer();
+    virtual bool OnOpCode(unsigned __int64 offset);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1420bc890
+bool Tracer::OnOpCode(unsigned __int64 offset)
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_1420bc890
 

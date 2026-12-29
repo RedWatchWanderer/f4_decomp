@@ -148,9 +148,14 @@ OBJECT_TYPE GetBGSSoundCategoryFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1404be160
 namespace f4m_1404be160 {
-bool FUN_1404be160(unsigned int value)
+namespace BSISoundCategoryUtils {
+enum FadeType : int;
+
+// src: PC_PDB_2019 0x1404be160
+bool IsExclusiveFadeType(FadeType aeType)
 {
-    return value <= 0x2u;
+    return aeType <= 0x2u;
+}
 }
 }   // namespace f4m_1404be160
 
@@ -585,9 +590,18 @@ void MovementSettings::FUN_1404bea00(RecordReader* reader)
 
 // @f4 0x1404bea80
 namespace f4m_1404bea80 {
-class BGSSoundDescriptor;
+class TESForm;
 
-bool FUN_1404bea80(const BGSSoundDescriptor*)
+class BGSSoundDescriptor
+{
+public:
+    virtual ~BGSSoundDescriptor();
+protected:
+    virtual bool DoHasChildForm(const TESForm*, unsigned int) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1404bea80
+bool BGSSoundDescriptor::DoHasChildForm(const TESForm*, unsigned int) const
 {
     return false;
 }

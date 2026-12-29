@@ -341,9 +341,26 @@ void hkaInterleavedUncompressedAnimation::getDataChunks(unsigned int frame, floa
 
 // @f4 0x141fa1d60
 namespace f4m_141fa1d60 {
-int FUN_141fa1d60(int64_t argument1)
+class hkaAnimation
 {
-  return (*(int *)(argument1 + 0x1c) * 8 + 0x1fU & 0xfffffff0) + (*(int *)(argument1 + 0x18) + 1) * 0x60
-  ;
+public:
+    virtual ~hkaAnimation();
+
+    char pad08[0x10];
+    int m_numberOfTransformTracks;   // 0x18
+    int m_numberOfFloatTracks;   // 0x1C
+};
+
+class hkaInterleavedUncompressedAnimation : public hkaAnimation
+{
+public:
+    virtual int getMaxSizeOfCombinedDataChunks() const;   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141fa1d60
+int hkaInterleavedUncompressedAnimation::getMaxSizeOfCombinedDataChunks() const
+{
+    return (m_numberOfFloatTracks * 8 + 0x1fU & 0xfffffff0) + (m_numberOfTransformTracks + 1) * 0x60
+    ;
 }
 }   // namespace f4m_141fa1d60

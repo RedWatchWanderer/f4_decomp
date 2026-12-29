@@ -608,50 +608,81 @@ void FUN_140187530_Vectors::FUN_140187530(uint32_t index, hkVector4_140187530& o
 
 // @f4 0x140187540
 namespace f4m_140187540 {
-// src: reasoned name (reads a float member). A small object that keeps a float
-// at offset 0x58.
-struct FloatValueAt58 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    float value58;
+class BGSImpactData
+{
+public:
+    struct IMPACT_DATA_DATA
+    {
+        char pad00[0x8];
+        float fAngleThreshold;   // 0x8
+    };
+
+    virtual ~BGSImpactData();
+    float GetDecalAngleThreshold() const;
+
+    char pad08[0x48];
+    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
 };
 
-// Returns the float at offset 0x58.
-float FUN_140187540(FloatValueAt58* self)
+// src: PC_PDB_2019 0x140187540
+float BGSImpactData::GetDecalAngleThreshold() const
 {
-    return self->value58;
+    return Data.fAngleThreshold;
 }
 }   // namespace f4m_140187540
 
 // @f4 0x140187550
 namespace f4m_140187550 {
-struct Obj {
-    char m_pad[0xb8];
-    int m_value;
+struct DECAL_DATA_DATA
+{
+    char pad00[0x20];
+    unsigned int iColor;   // 0x20
 };
 
-int FUN_140187550(Obj* self) { return self->m_value; }
+class DecalData
+{
+public:
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    unsigned int GetDecalColor() const;
+
+    char pad08[0x90];
+    DecalData DData;   // 0x98
+};
+
+// src: PC_PDB_2019 0x140187550
+unsigned int BGSImpactData::GetDecalColor() const
+{
+    return DData.Data.iColor;
+}
 }   // namespace f4m_140187550
 
 // @f4 0x140187560
 namespace f4m_140187560 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140187560 {
-    uint8_t unknown0[32];
-    int value;
+struct DECAL_DATA_DATA
+{
+    char pad00[0x20];
+    unsigned int iColor;   // 0x20
 };
 
-// Reads the value through argument 1.
-int FUN_140187560(Owner_140187560* p) { return p->value; }
+class DecalData
+{
+public:
+    unsigned int GetDecalColor() const;
+
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140187560
+unsigned int DecalData::GetDecalColor() const
+{
+    return Data.iColor;
+}
 }   // namespace f4m_140187560
 
 // @f4 0x140187570
@@ -665,37 +696,76 @@ float FUN_140187570(const void* record)
 
 // @f4 0x140187580
 namespace f4m_140187580 {
-// The object this getter reads: a float at +0x04.
-struct FloatValueAt04
+struct DECAL_DATA_DATA
 {
-    uint32_t unk00; // 00
-    float value;    // 04
+    char pad00[0x4];
+    float fDecalMaxWidth;   // 0x4
 };
 
-float FUN_140187580(FloatValueAt04* object)
+class DecalData
 {
-    return object->value;
+public:
+    float GetDecalMaxWidth() const;
+
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140187580
+float DecalData::GetDecalMaxWidth() const
+{
+    return Data.fDecalMaxWidth;
 }
 }   // namespace f4m_140187580
 
 // @f4 0x140187590
 namespace f4m_140187590 {
-struct Obj {
-    char m_pad_0x0[0x98];
-    float m_value;
+struct DECAL_DATA_DATA
+{
+    float fDecalMinWidth;   // 0x0
 };
 
-float FUN_140187590(Obj* self) { return self->m_value; }
+class DecalData
+{
+public:
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    float GetDecalMinWidth() const;
+
+    char pad08[0x90];
+    DecalData DData;   // 0x98
+};
+
+// src: PC_PDB_2019 0x140187590
+float BGSImpactData::GetDecalMinWidth() const
+{
+    return DData.Data.fDecalMinWidth;
+}
 }   // namespace f4m_140187590
 
 // @f4 0x1401875a0
 namespace f4m_1401875a0 {
-struct UnkObject {
-    float unk00;
+struct DECAL_DATA_DATA
+{
+    float fDecalMinWidth;   // 0x0
 };
 
-float FUN_1401875a0(UnkObject* self) {
-    return self->unk00;
+class DecalData
+{
+public:
+    float GetDecalMinWidth() const;
+
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+// src: PC_PDB_2019 0x1401875a0
+float DecalData::GetDecalMinWidth() const
+{
+    return Data.fDecalMinWidth;
 }
 }   // namespace f4m_1401875a0
 
@@ -711,16 +781,24 @@ unsigned char FUN_1401875b0(void* self, void* a2)
 
 // @f4 0x1401875c0
 namespace f4m_1401875c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1C;
+struct DECAL_DATA_DATA
+{
+    char pad00[0x1c];
+    unsigned char cParallaxPasses;   // 0x1C
 };
 
-unsigned int FUN_1401875c0(UnkObject* self) {
-    return self->unk1C;
+class DecalData
+{
+public:
+    unsigned char GetDecalParallaxPasses() const;
+
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+// src: PC_PDB_2019 0x1401875c0
+unsigned char DecalData::GetDecalParallaxPasses() const
+{
+    return Data.cParallaxPasses;
 }
 }   // namespace f4m_1401875c0
 
@@ -742,53 +820,99 @@ float FUN_1401875d0(GetterSelf1401875d0* self)
 
 // @f4 0x1401875e0
 namespace f4m_1401875e0 {
-// Returns the float stored at offset 0x18 of the object.
-float FUN_1401875e0(float* self)
+struct DECAL_DATA_DATA
 {
-    return self[6];
+    char pad00[0x18];
+    float fParallaxScale;   // 0x18
+};
+
+class DecalData
+{
+public:
+    float GetDecalParallaxScale() const;
+
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+// src: PC_PDB_2019 0x1401875e0
+float DecalData::GetDecalParallaxScale() const
+{
+    return Data.fParallaxScale;
 }
 }   // namespace f4m_1401875e0
 
 // @f4 0x1401875f0
 namespace f4m_1401875f0 {
-struct Obj {
-    char m_pad_0x0[0xac];
-    float m_value;
+struct DECAL_DATA_DATA
+{
+    char pad00[0x14];
+    float fShininess;   // 0x14
 };
 
-float FUN_1401875f0(Obj* self) { return self->m_value; }
+class DecalData
+{
+public:
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    float GetDecalShininess() const;
+
+    char pad08[0x90];
+    DecalData DData;   // 0x98
+};
+
+// src: PC_PDB_2019 0x1401875f0
+float BGSImpactData::GetDecalShininess() const
+{
+    return DData.Data.fShininess;
+}
 }   // namespace f4m_1401875f0
 
 // @f4 0x140187600
 namespace f4m_140187600 {
-// Returns the float stored at offset 0x14 of the object.
-float FUN_140187600(float* self)
+struct DECAL_DATA_DATA
 {
-    return self[5];
+    char pad00[0x14];
+    float fShininess;   // 0x14
+};
+
+class DecalData
+{
+public:
+    float GetDecalShininess() const;
+
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140187600
+float DecalData::GetDecalShininess() const
+{
+    return Data.fShininess;
 }
 }   // namespace f4m_140187600
 
 // @f4 0x140187610
 namespace f4m_140187610 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+class BGSTextureSet;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    BGSTextureSet* GetDecalTextureSet() const;
+
+    char pad08[0x60];
+    BGSTextureSet* pDecalTextureSet;   // 0x68
 };
 
-void* FUN_140187610(UnkObject* self) {
-    return self->unk68;
+// src: PC_PDB_2019 0x140187610
+BGSTextureSet* BGSImpactData::GetDecalTextureSet() const
+{
+    return pDecalTextureSet;
 }
 }   // namespace f4m_140187610
 
@@ -809,13 +933,19 @@ bool FUN_140187620(const Flags* apThis)
 
 // @f4 0x140187630
 namespace f4m_140187630 {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
+class BGSDecalEmitter
+{
+public:
+    bool GetFinished();
+
+    char pad00[0x4];
+    bool bFinished;   // 0x4
 };
 
-unsigned int FUN_140187630(UnkObject* self) {
-    return self->unk04;
+// src: PC_PDB_2019 0x140187630
+bool BGSDecalEmitter::GetFinished()
+{
+    return bFinished;
 }
 }   // namespace f4m_140187630
 
@@ -955,10 +1085,26 @@ void* FUN_140187710(UnkObject* self) {
 
 // @f4 0x140187720
 namespace f4m_140187720 {
-// Returns the float stored at offset 0x5c of the object.
-float FUN_140187720(float* self)
+class BGSImpactData
 {
-    return self[23];
+public:
+    struct IMPACT_DATA_DATA
+    {
+        char pad00[0xc];
+        float fPlacementRadius;   // 0xC
+    };
+
+    virtual ~BGSImpactData();
+    float GetPlacementRadius() const;
+
+    char pad08[0x48];
+    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
+};
+
+// src: PC_PDB_2019 0x140187720
+float BGSImpactData::GetPlacementRadius() const
+{
+    return Data.fPlacementRadius;
 }
 }   // namespace f4m_140187720
 
@@ -1009,26 +1155,22 @@ void** FUN_140187750()
 
 // @f4 0x140187760
 namespace f4m_140187760 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+class BGSTextureSet;
+
+class BGSImpactData
+{
+public:
+    virtual ~BGSImpactData();
+    BGSTextureSet* GetSecondaryDecalTextureSet() const;
+
+    char pad08[0x68];
+    BGSTextureSet* pDecalTextureSet2;   // 0x70
 };
 
-void* FUN_140187760(UnkObject* self) {
-    return self->unk70;
+// src: PC_PDB_2019 0x140187760
+BGSTextureSet* BGSImpactData::GetSecondaryDecalTextureSet() const
+{
+    return pDecalTextureSet2;
 }
 }   // namespace f4m_140187760
 
@@ -1155,15 +1297,24 @@ bool FlaggedRecord::FUN_1401877f0() const
 
 // @f4 0x140187800
 namespace f4m_140187800 {
-struct Self140187800 {
-    void* f000; void* f008; void* f010; int f018; char f01c;
-    unsigned char value;
+struct DECAL_DATA_DATA
+{
+    char pad00[0x1d];
+    unsigned char cFlags;   // 0x1D
 };
 
-// src: reasoned - low bit of the byte at 0x1d
-bool FUN_140187800(Self140187800* self)
+class DecalData
 {
-    if (self->value & 1)
+public:
+    bool HasParallaxShadows() const;
+
+    DECAL_DATA_DATA Data;   // 0x0
+};
+
+// src: PC_PDB_2019 0x140187800
+bool DecalData::HasParallaxShadows() const
+{
+    if (Data.cFlags & 1)
         return true;
     return false;
 }

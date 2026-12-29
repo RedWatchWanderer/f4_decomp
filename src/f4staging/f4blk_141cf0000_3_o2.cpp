@@ -184,22 +184,41 @@ int FlagsObject::GetMask() const {
 
 // @f4 0x141cf3310
 namespace f4m_141cf3310 {
-struct Obj {
-    char m_pad_0x0[0x1d0];
-    void* m_value;
+class BSMultiBoundShape;
+
+class BSOcclusionBox
+{
+public:
+    virtual ~BSOcclusionBox();
+    BSMultiBoundShape* QMBShape() const;
+
+    char pad08[0x1c8];
+    BSMultiBoundShape* pMBShape;   // 0x1D0
 };
 
-void* FUN_141cf3310(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141cf3310
+BSMultiBoundShape* BSOcclusionBox::QMBShape() const
+{
+    return pMBShape;
+}
 }   // namespace f4m_141cf3310
 
 // @f4 0x141cf3320
 namespace f4m_141cf3320 {
-struct Obj {
-    char m_pad[0xc4];
-    int m_value;
+class BSCompoundFrustum
+{
+public:
+    int QOpCount();
+
+    char pad00[0xc4];
+    int iFreeOp;   // 0xC4
 };
 
-int FUN_141cf3320(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141cf3320
+int BSCompoundFrustum::QOpCount()
+{
+    return iFreeOp;
+}
 }   // namespace f4m_141cf3320
 
 // @f4 0x141cf3330

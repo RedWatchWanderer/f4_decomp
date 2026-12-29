@@ -595,8 +595,22 @@ void FUN_1420bbbb0(HeapLimit* self, MemoryHeap* heap, unsigned __int64 freeingSi
 
 // @f4 0x1420bbbe0
 namespace f4m_1420bbbe0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420bbbe0() {
+namespace Scaleform {
+namespace GFx {
+class GeolocationEvent;
+
+class ASMovieRootBase
+{
+public:
+    virtual ~ASMovieRootBase();
+    virtual void OnGeolocationEvent(const GeolocationEvent&);   // slot 32 in the game
+};
+
+// src: PC_PDB_2019 0x1420bbbe0
+void ASMovieRootBase::OnGeolocationEvent(const GeolocationEvent&)
+{
+}
+}
 }
 }   // namespace f4m_1420bbbe0
 

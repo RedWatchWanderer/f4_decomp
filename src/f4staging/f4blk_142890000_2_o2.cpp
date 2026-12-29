@@ -5,20 +5,36 @@
 
 // @f4 0x142892020
 namespace f4m_142892020 {
-extern void* DAT_146732e10;
-extern void* DAT_146732e18;
-extern void* DAT_146732e20;
-extern void* DAT_146732e28;
-extern void* DAT_146732e30;
+class BSShader;
 
-int FUN_142892020()
+namespace BSGraphics {
+class ComputeShader;
+class DomainShader;
+class HullShader;
+class PixelShader;
+class VertexShader;
+}
+
+extern BSGraphics::VertexShader* DAT_146732e10;   // BSShader::pCurrentVertexShader
+extern BSGraphics::HullShader* DAT_146732e18;   // BSShader::pCurrentHullShader
+extern BSGraphics::DomainShader* DAT_146732e20;   // BSShader::pCurrentDomainShader
+extern BSGraphics::PixelShader* DAT_146732e28;   // BSShader::pCurrentPixelShader
+extern BSGraphics::ComputeShader* DAT_146732e30;   // BSShader::pCurrentComputeShader
+
+class BSShader
 {
-    DAT_146732e10 = 0;
-    DAT_146732e18 = 0;
-    DAT_146732e20 = 0;
-    DAT_146732e28 = 0;
-    DAT_146732e30 = 0;
-    return 0;
+protected:
+    void EndTechnique() const;
+};
+
+// src: PC_PDB_2019 0x142892020
+void BSShader::EndTechnique() const
+{
+    DAT_146732e10 = NULL;
+    DAT_146732e18 = NULL;
+    DAT_146732e20 = NULL;
+    DAT_146732e28 = NULL;
+    DAT_146732e30 = NULL;
 }
 }   // namespace f4m_142892020
 

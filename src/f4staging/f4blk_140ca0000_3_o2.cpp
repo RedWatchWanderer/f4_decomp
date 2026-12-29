@@ -22,15 +22,20 @@ void Object_140ca3080::FUN_140ca3080()
 
 // @f4 0x140ca30c0
 namespace f4m_140ca30c0 {
-struct Self140ca30c0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; int f028;
-    float value;
+class MenuTopicManager
+{
+public:
+    virtual ~MenuTopicManager();
+    void SetOutofDialogueMenuTimer(float afTime);
+
+    char pad08[0x24];
+    float fNotInMenuTimer;   // 0x2C
 };
 
-// src: reasoned - field accessor at offset 0x2c
-void FUN_140ca30c0(Self140ca30c0* self, float value)
+// src: PC_PDB_2019 0x140ca30c0
+void MenuTopicManager::SetOutofDialogueMenuTimer(float afTime)
 {
-    self->value = value;
+    fNotInMenuTimer = afTime;
 }
 }   // namespace f4m_140ca30c0
 
@@ -55,16 +60,28 @@ void FUN_140ca30d0(Object* apThis)
 
 // @f4 0x140ca30f0
 namespace f4m_140ca30f0 {
-// Does nothing (an empty override or callback).
-void FUN_140ca30f0()
+class MenuTopicManager
+{
+public:
+    void StartCamera();
+};
+
+// src: PC_PDB_2019 0x140ca30f0
+void MenuTopicManager::StartCamera()
 {
 }
 }   // namespace f4m_140ca30f0
 
 // @f4 0x140ca3100
 namespace f4m_140ca3100 {
-// Does nothing (an empty override or callback).
-void FUN_140ca3100()
+class MenuTopicManager
+{
+public:
+    void StopCamera();
+};
+
+// src: PC_PDB_2019 0x140ca3100
+void MenuTopicManager::StopCamera()
 {
 }
 }   // namespace f4m_140ca3100

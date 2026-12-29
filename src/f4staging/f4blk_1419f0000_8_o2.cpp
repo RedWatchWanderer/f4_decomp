@@ -299,11 +299,24 @@ void FUN_1419f89b0(void* self, void* arg, void* arg2)
 
 // @f4 0x1419f8a00
 namespace f4m_1419f8a00 {
-void FUN_141a56550(void*, unsigned int, void*);
+namespace hkbInternal {
+struct lua_State;
+}
 
-void FUN_1419f8a00(void* apArg1, void* apArg2)
+class hkbLuaBase
 {
-    FUN_141a56550(apArg1, 0xffffd8ee, apArg2);
+public:
+    static void hklua_setglobal(hkbInternal::lua_State* L, const char* k);
+};
+
+namespace hkbInternal {
+void lua_setfield(lua_State* s, int index, const char* k);
+}
+
+// src: PC_PDB_2019 0x1419f8a00
+void hkbLuaBase::hklua_setglobal(hkbInternal::lua_State* L, const char* k)
+{
+    hkbInternal::lua_setfield(L, 0xffffd8ee, k);
 }
 }   // namespace f4m_1419f8a00
 

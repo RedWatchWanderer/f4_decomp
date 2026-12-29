@@ -60,19 +60,24 @@ void FUN_141987600(hkaMirroredSkeleton_141987600* self, int bone, const hkQuater
 
 // @f4 0x141987620
 namespace f4m_141987620 {
-struct Holder_141987620
+class hkaMirroredSkeleton
 {
-    uint64_t unk00;   
-    uint64_t unk08;   
-    uint64_t unk10;   
-    void* target;     
+public:
+    virtual ~hkaMirroredSkeleton();
+    void setPartitionPairMap(const short* partitionPairMap, int numPartitionPairMap);
+
+    char pad08[0x10];
+    short* m_partitionPairMap;   // 0x18
 };
 
-void FUN_1416550a0(void* target, int index, int count);
+namespace hkString {
+void memCpy(void* dst, const void* src, int n);
+}
 
-void FUN_141987620(Holder_141987620* holder, int index, int count)
+// src: PC_PDB_2019 0x141987620
+void hkaMirroredSkeleton::setPartitionPairMap(const short* partitionPairMap, int numPartitionPairMap)
 {
-    return FUN_1416550a0(holder->target, index, count + count);
+    hkString::memCpy(m_partitionPairMap, partitionPairMap, numPartitionPairMap + numPartitionPairMap);
 }
 }   // namespace f4m_141987620
 
@@ -96,18 +101,24 @@ void FUN_141987660(int64_t argument1,short argument2,short argument3)
 
 // @f4 0x141987690
 namespace f4m_141987690 {
-struct Holder_141987690
+class hkaMirroredSkeleton
 {
-    uint64_t unk00;   
-    uint64_t unk08;   
-    void* ptr;        
+public:
+    virtual ~hkaMirroredSkeleton();
+    void setBonePairMap(const short* bonePairMap, int numBonePairMap);
+
+    char pad08[0x8];
+    short* m_bonePairMap;   // 0x10
 };
 
-void FUN_1416550a0(void* ptr, int index, int count);
+namespace hkString {
+void memCpy(void* dst, const void* src, int n);
+}
 
-void FUN_141987690(Holder_141987690* holder, int index, int count)
+// src: PC_PDB_2019 0x141987690
+void hkaMirroredSkeleton::setBonePairMap(const short* bonePairMap, int numBonePairMap)
 {
-    FUN_1416550a0(holder->ptr, index, count + count);
+    hkString::memCpy(m_bonePairMap, bonePairMap, numBonePairMap + numBonePairMap);
 }
 }   // namespace f4m_141987690
 

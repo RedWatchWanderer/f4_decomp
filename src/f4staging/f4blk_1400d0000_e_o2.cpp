@@ -388,15 +388,19 @@ void FUN_1400de9e0(__int64 a0)
 
 // @f4 0x1400dea40
 namespace f4m_1400dea40 {
-struct Self1400dea40 {
-    void* f000; void* f008;
-    unsigned char value;
+class MapMarkerData
+{
+public:
+    bool GetVisible() const;
+
+    char pad00[0x10];
+    unsigned char cFlags;   // 0x10
 };
 
-// src: reasoned - low bit of the byte at 0x10
-bool FUN_1400dea40(Self1400dea40* self)
+// src: PC_PDB_2019 0x1400dea40
+bool MapMarkerData::GetVisible() const
 {
-    if (self->value & 1)
+    if (cFlags & 1)
         return true;
     return false;
 }
@@ -686,28 +690,46 @@ bool FUN_1400dedc0(void* object, void* object2)
 
 // @f4 0x1400dee50
 namespace f4m_1400dee50 {
-struct Point1400dee50 {
-    float x;
-    float y;
-    float z;
+class NiPoint3
+{
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
 };
 
-// Copies the point when there is one.
-void FUN_1400dee50(Point1400dee50* destination, const Point1400dee50* source)
+class MultiBoundMarkerData
 {
-    if (source) {
-        destination->x = source->x;
-        destination->y = source->y;
-        destination->z = source->z;
+public:
+    void Copy(MultiBoundMarkerData* apCopy);
+
+    NiPoint3 HalfExtents;   // 0x0
+};
+
+// src: PC_PDB_2019 0x1400dee50
+void MultiBoundMarkerData::Copy(MultiBoundMarkerData* apCopy)
+{
+    if (apCopy) {
+        HalfExtents.x = apCopy->HalfExtents.x;
+        HalfExtents.y = apCopy->HalfExtents.y;
+        HalfExtents.z = apCopy->HalfExtents.z;
     }
 }
 }   // namespace f4m_1400dee50
 
 // @f4 0x1400deeb0
 namespace f4m_1400deeb0 {
-// Returns zero.
-int FUN_1400deeb0()
+class NiNode;
+
+class MultiBoundMarkerData
 {
-    return 0;
+public:
+    static NiNode* DrawMultiBound(MultiBoundMarkerData* apBound);
+};
+
+// src: PC_PDB_2019 0x1400deeb0
+NiNode* MultiBoundMarkerData::DrawMultiBound(MultiBoundMarkerData* apBound)
+{
+    return NULL;
 }
 }   // namespace f4m_1400deeb0

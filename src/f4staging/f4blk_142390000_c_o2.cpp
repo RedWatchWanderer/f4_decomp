@@ -869,39 +869,61 @@ void Bundle::UpdateChain(BundleEntry* pnewTop)
 
 // @f4 0x14239c700
 namespace f4m_14239c700 {
-// Does nothing (an empty override or callback).
-void FUN_14239c700()
+namespace Scaleform {
+namespace Render {
+class BundleEntry;
+
+class Bundle
 {
+public:
+    virtual ~Bundle();
+    virtual void UpdateMesh(BundleEntry*);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14239c700
+void Bundle::UpdateMesh(BundleEntry*)
+{
+}
+}
 }
 }   // namespace f4m_14239c700
 
 // @f4 0x14239c710
 namespace f4m_14239c710 {
-struct Node
+namespace Scaleform {
+namespace Render {
+class BundleEntry
 {
-    Node* next;
-    Node* value;
+public:
+    BundleEntry* pNextPattern;   // 0x0
+    BundleEntry* pChain;   // 0x8
 };
 
-struct Wrapper
+class BundleEntryRange
 {
-    Node* current;
-    Node* end;
+public:
+    void VerifyValidChildDepth();
+
+    BundleEntry* pFirst;   // 0x0
+    BundleEntry* pLast;   // 0x8
 };
 
-void FUN_14239c710(Wrapper* wrapper)
+// src: PC_PDB_2019 0x14239c710
+void BundleEntryRange::VerifyValidChildDepth()
 {
-    Node* node = wrapper->current;
-    Node* end = wrapper->end;
+    BundleEntry* node = pFirst;
+    BundleEntry* end = pLast;
     while (true)
     {
-        Node* item = node->value;
-        while (item != 0)
-            item = item->value;
+        BundleEntry* item = node->pChain;
+        while (item != NULL)
+            item = item->pChain;
         if (node == end)
             return;
-        node = node->next;
+        node = node->pNextPattern;
     }
+}
+}
 }
 }   // namespace f4m_14239c710
 

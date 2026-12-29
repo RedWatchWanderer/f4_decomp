@@ -404,8 +404,14 @@ uint32_t FUN_140c4b7c0(char* arg0)
 
 // @f4 0x140c4b7f0
 namespace f4m_140c4b7f0 {
-// Does nothing (an empty override or callback).
-void FUN_140c4b7f0()
+class QuestMenuUtils
+{
+public:
+    static void SetDisplayingMiscObjectives(bool);
+};
+
+// src: PC_PDB_2019 0x140c4b7f0
+void QuestMenuUtils::SetDisplayingMiscObjectives(bool)
 {
 }
 }   // namespace f4m_140c4b7f0

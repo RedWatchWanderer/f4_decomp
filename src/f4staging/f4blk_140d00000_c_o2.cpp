@@ -80,8 +80,14 @@ void FUN_140d0c060(SlotRing* ring, Owner* owner)
 
 // @f4 0x140d0c4f0
 namespace f4m_140d0c4f0 {
-// Returns the fixed value 0x4000000; what the value means is not known yet.
-int FUN_140d0c4f0()
+class ScrapHeap
+{
+public:
+    static unsigned int QMaxMemory();
+};
+
+// src: PC_PDB_2019 0x140d0c4f0
+unsigned int ScrapHeap::QMaxMemory()
 {
     return 0x4000000;
 }

@@ -135,19 +135,29 @@ void* FUN_1407c2200(Object* object)
 
 // @f4 0x1407c2220
 namespace f4m_1407c2220 {
-struct Arg1;
+class TESObjectCELL;
 
-struct Arg1
+class TESObjectREFR
 {
-	char pad00[0xb8];
-	unsigned __int64 ub8;
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    char pad08[0xb0];
+    TESObjectCELL* pParentCell;   // 0xB8
 };
 
-void FUN_1407c2240(unsigned __int64, unsigned __int64);
-
-void FUN_1407c2220(unsigned __int64 auiArg0, Arg1* apArg1)
+class BGSTerrainManager
 {
-	FUN_1407c2240(auiArg0, apArg1->ub8);
+public:
+    void UpdateTreeLOD(TESObjectCELL* apUpdateCell);
+    void UpdateTreeLOD(TESObjectREFR* apTreeRef);
+};
+
+// src: PC_PDB_2019 0x1407c2220
+void BGSTerrainManager::UpdateTreeLOD(TESObjectREFR* apTreeRef)
+{
+    UpdateTreeLOD(apTreeRef->pParentCell);
 }
 }   // namespace f4m_1407c2220
 

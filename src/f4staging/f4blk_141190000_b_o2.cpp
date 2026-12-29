@@ -474,25 +474,35 @@ void FUN_14119bf80(Object* object, Array* array)
 
 // @f4 0x14119bfe0
 namespace f4m_14119bfe0 {
-struct Object;
+class BGSLoadGameBuffer;
 
-struct Member38_Object
+class CombatPathingGoalPolicyFindCover
 {
-	char data[0x8];
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    char pad00[0x10];
 };
 
-struct Object
+class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover
 {
-	char pad00[0x38];
-	Member38_Object k38;
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    char pad10[0x28];
+    float fLOSDistance;   // 0x38
 };
 
-void FUN_1410122c0();
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_14119bfe0(Object* apThis, unsigned __int64 auiArg1)
+class BGSLoadGameBuffer
 {
-	FUN_1410122c0();
-	FUN_140d06e20(auiArg1, &apThis->k38, 4, 4);
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+};
+
+// src: PC_PDB_2019 0x14119bfe0
+void CombatPathingGoalPolicyInvestigateLocation::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    CombatPathingGoalPolicyFindCover::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&fLOSDistance, 4, 4);
 }
 }   // namespace f4m_14119bfe0

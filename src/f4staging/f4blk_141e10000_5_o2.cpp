@@ -96,10 +96,22 @@ Object* FUN_141e15860(Object* apThis)
 
 // @f4 0x141e15880
 namespace f4m_141e15880 {
-class bhkCharacterStateOnGround;
-
-int FUN_141e15880(const bhkCharacterStateOnGround*)
+class hknpCharacterState
 {
-    return 0;
+public:
+    enum hknpCharacterStateType { HK_CHARACTER_ON_GROUND, HK_CHARACTER_JUMPING, HK_CHARACTER_IN_AIR, HK_CHARACTER_CLIMBING, HK_CHARACTER_FLYING, HK_CHARACTER_USER_STATE_0, HK_CHARACTER_USER_STATE_1, HK_CHARACTER_USER_STATE_2, HK_CHARACTER_USER_STATE_3, HK_CHARACTER_USER_STATE_4, HK_CHARACTER_USER_STATE_5, HK_CHARACTER_MAX_STATE_ID };
+};
+
+class bhkCharacterStateOnGround
+{
+public:
+    virtual ~bhkCharacterStateOnGround();
+    virtual hknpCharacterState::hknpCharacterStateType getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141e15880
+hknpCharacterState::hknpCharacterStateType bhkCharacterStateOnGround::getType() const
+{
+    return hknpCharacterState::HK_CHARACTER_ON_GROUND;
 }
 }   // namespace f4m_141e15880

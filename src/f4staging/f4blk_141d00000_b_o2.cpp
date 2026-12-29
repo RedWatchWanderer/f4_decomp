@@ -396,18 +396,34 @@ bool FUN_141d0b3d0(uint64_t arg1)
 
 // @f4 0x141d0b400
 namespace f4m_141d0b400 {
-// Always false (a trivial override).
-bool FUN_141d0b400()
+namespace BSGraphics {
+class Renderer
+{
+public:
+    bool TryUnlockForDebugGeometry();
+};
+
+// src: PC_PDB_2019 0x141d0b400
+bool Renderer::TryUnlockForDebugGeometry()
 {
     return false;
+}
 }
 }   // namespace f4m_141d0b400
 
 // @f4 0x141d0b410
 namespace f4m_141d0b410 {
-// Does nothing (an empty override or callback).
-void FUN_141d0b410()
+namespace BSGraphics {
+class Renderer
 {
+public:
+    void LockForDebugGeometry();
+};
+
+// src: PC_PDB_2019 0x141d0b410
+void Renderer::LockForDebugGeometry()
+{
+}
 }
 }   // namespace f4m_141d0b410
 
@@ -784,11 +800,20 @@ void FUN_141d0b670(uint8_t* skip)
 
 // @f4 0x141d0b760
 namespace f4m_141d0b760 {
-void FUN_141d16c00(unsigned char, int);
-
-void FUN_141d0b760()
+namespace BSGraphics {
+class Renderer
 {
-    FUN_141d16c00(1, 0);
+public:
+    void Flush();
+};
+
+void SetDirtyStates(bool abFlush, bool abIsComputeShader);
+
+// src: PC_PDB_2019 0x141d0b760
+void Renderer::Flush()
+{
+    SetDirtyStates(true, false);
+}
 }
 }   // namespace f4m_141d0b760
 

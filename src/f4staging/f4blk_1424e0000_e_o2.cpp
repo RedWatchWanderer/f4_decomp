@@ -381,18 +381,32 @@ void MovementControllerAI::DestroyAllAgents() {
 
 // @f4 0x1424ee970
 namespace f4m_1424ee970 {
-class MovementControllerAI;
+class MovementControllerAI
+{
+public:
+    virtual ~MovementControllerAI();
+private:
+    virtual void PreUpdateSmallDelta();   // slot 9 in the game
+};
 
-void FUN_1424ee970(MovementControllerAI*)
+// src: PC_PDB_2019 0x1424ee970
+void MovementControllerAI::PreUpdateSmallDelta()
 {
 }
 }   // namespace f4m_1424ee970
 
 // @f4 0x1424ee980
 namespace f4m_1424ee980 {
-class MovementControllerAI;
+class MovementControllerAI
+{
+public:
+    virtual ~MovementControllerAI();
+private:
+    virtual void PostUpdateSmallDelta();   // slot 10 in the game
+};
 
-void FUN_1424ee980(MovementControllerAI*)
+// src: PC_PDB_2019 0x1424ee980
+void MovementControllerAI::PostUpdateSmallDelta()
 {
 }
 }   // namespace f4m_1424ee980

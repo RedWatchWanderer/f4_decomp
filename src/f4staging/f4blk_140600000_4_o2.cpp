@@ -8,14 +8,20 @@
 
 // @f4 0x140604020
 namespace f4m_140604020 {
-struct FlagsHolder_140604020 {
-    uint8_t unk00[0x5f0];
-    int flags;
+class TESRace
+{
+public:
+    virtual ~TESRace();
+    bool QCanUseEquipType(unsigned int auiEquipType) const;
+
+    char pad08[0x5e8];
+    unsigned int uiValidEquipTypes;   // 0x5F0
 };
 
-bool FUN_140604020(const FlagsHolder_140604020* holder, int bit)
+// src: PC_PDB_2019 0x140604020
+bool TESRace::QCanUseEquipType(unsigned int auiEquipType) const
 {
-    return (holder->flags & (1 << bit)) != 0;
+    return (uiValidEquipTypes & (1 << auiEquipType)) != 0;
 }
 }   // namespace f4m_140604020
 

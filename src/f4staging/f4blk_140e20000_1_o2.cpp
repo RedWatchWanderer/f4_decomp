@@ -9,8 +9,14 @@
 
 // @f4 0x140e21080
 namespace f4m_140e21080 {
-// Does nothing (an empty override or callback).
-void FUN_140e21080()
+class ActorMediator
+{
+public:
+    static void SetEventTraceActorID(unsigned int auiActorID);
+};
+
+// src: PC_PDB_2019 0x140e21080
+void ActorMediator::SetEventTraceActorID(unsigned int auiActorID)
 {
 }
 }   // namespace f4m_140e21080
@@ -564,15 +570,21 @@ void FUN_140e21b40(Obj_140e21b40* self, VirtObj_140e21b40* next) {
 
 // @f4 0x140e21bb0
 namespace f4m_140e21bb0 {
-struct Self140e21bb0 {
-    void* f000; void* f008;
-    void* value;
+class ActorPackageData;
+
+class ActorPackage
+{
+public:
+    void StealInstanceData();
+
+    char pad00[0x10];
+    ActorPackageData* pData;   // 0x10
 };
 
-// src: reasoned - field accessor at offset 0x10
-void FUN_140e21bb0(Self140e21bb0* self)
+// src: PC_PDB_2019 0x140e21bb0
+void ActorPackage::StealInstanceData()
 {
-    self->value = nullptr;
+    pData = NULL;
 }
 }   // namespace f4m_140e21bb0
 

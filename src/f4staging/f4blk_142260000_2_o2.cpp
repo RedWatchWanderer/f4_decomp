@@ -24,13 +24,43 @@ void* FUN_142262130(void* apArg1, Object* apArg2)
 
 // @f4 0x142262150
 namespace f4m_142262150 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142262000();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+template <class T>
+class SPtr;
+}
+}
+}
 
-void FUN_142262150(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObject;
+
+class DisplayObjectContainer
 {
-    FUN_142262000();
-    return;
+public:
+    void removeChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, long index);
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void removeChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, long index);
+};
+
+// src: PC_PDB_2019 0x142262150
+void Stage::removeChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, long index)
+{
+    DisplayObjectContainer::removeChildAt(result, index);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142262150
 

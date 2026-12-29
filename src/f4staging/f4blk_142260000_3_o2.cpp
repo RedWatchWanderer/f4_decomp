@@ -5,13 +5,42 @@
 
 // @f4 0x1422630a0
 namespace f4m_1422630a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142262fb0();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_1422630a0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObject;
+
+class DisplayObjectContainer
 {
-    FUN_142262fb0();
-    return;
+public:
+    void setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObject* child, long index);
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObject* child, long index);
+};
+
+// src: PC_PDB_2019 0x1422630a0
+void Stage::setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObject* child, long index)
+{
+    DisplayObjectContainer::setChildIndex(result, child, index);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_1422630a0
 
@@ -1834,11 +1863,27 @@ void Sprite::stopTouchDrag(const Value&, SInt32)
 
 // @f4 0x142263bb0
 namespace f4m_142263bb0 {
-// FUN_142263bb0: clears the byte pointed to by the second parameter.
-void FUN_142263bb0(int unused, uint8_t* value)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_display {
+class Stage
 {
-    (void)unused;
-    *value = 0;
+public:
+    void supportsOrientationChangeGet(bool& result);
+};
+
+// src: PC_PDB_2019 0x142263bb0
+void Stage::supportsOrientationChangeGet(bool& result)
+{
+    (void)this;
+    result = 0;
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142263bb0
 
@@ -2113,13 +2158,40 @@ void DisplayObjectContainer::swapChildrenAt(const Value& result, long index1, lo
 
 // @f4 0x142263d20
 namespace f4m_142263d20 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142263c70();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
-void FUN_142263d20(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+class DisplayObjectContainer
 {
-    FUN_142263c70();
-    return;
+public:
+    void swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1, long index2);
+};
+
+class Stage : public DisplayObjectContainer
+{
+public:
+    void swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1, long index2);
+};
+
+// src: PC_PDB_2019 0x142263d20
+void Stage::swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1, long index2)
+{
+    DisplayObjectContainer::swapChildrenAt(result, index1, index2);
+}
+}
+}
+}
+}
 }
 }   // namespace f4m_142263d20
 

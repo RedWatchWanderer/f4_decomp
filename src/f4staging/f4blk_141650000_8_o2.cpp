@@ -475,9 +475,15 @@ void FUN_141658550(void)
 
 // @f4 0x141658570
 namespace f4m_141658570 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_141658570()
+class hknpCapsuleShape
+{
+public:
+    virtual ~hknpCapsuleShape();
+    virtual int getNumberOfSupportVertices() const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141658570
+int hknpCapsuleShape::getNumberOfSupportVertices() const
 {
     return 8;
 }
@@ -579,7 +585,15 @@ const hkcdVertex* hknpCapsuleShape::getSupportVertices(hkcdVertex* __restrict ve
 
 // @f4 0x1416586a0
 namespace f4m_1416586a0 {
-float FUN_1416586a0()
+class hknpCapsuleShape
+{
+public:
+    virtual ~hknpCapsuleShape();
+    virtual float calcMinAngleBetweenFaces() const;   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x1416586a0
+float hknpCapsuleShape::calcMinAngleBetweenFaces() const
 {
     return 1.5707964f;
 }

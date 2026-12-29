@@ -403,19 +403,21 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_1417c4cc0()
 
 // @f4 0x1417c4cd0
 namespace f4m_1417c4cd0 {
-// FUN_1417c4cd0: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+class hkClassEnum;
+
+class hkClassMember
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    const hkClassEnum& getEnumClass() const;
+
+    char pad00[0x10];
+    const hkClassEnum* m_enum;   // 0x10
 };
 
-uint64_t FUN_1417c4cd0(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x1417c4cd0
+const hkClassEnum& hkClassMember::getEnumClass() const
 {
-    return object->unk10;
+    return *m_enum;
 }
 }   // namespace f4m_1417c4cd0
 
@@ -447,19 +449,21 @@ int hkClassMember::getCstyleArraySize() const { return m_cArraySize; }
 
 // @f4 0x1417c4cf0
 namespace f4m_1417c4cf0 {
-// FUN_1417c4cf0: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+class hkClassEnum;
+
+class hkClassMember
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
+public:
+    const hkClassEnum& getEnumType() const;
+
+    char pad00[0x10];
+    const hkClassEnum* m_enum;   // 0x10
 };
 
-uint64_t FUN_1417c4cf0(FUN_14231e9c0_Object *object)
+// src: PC_PDB_2019 0x1417c4cf0
+const hkClassEnum& hkClassMember::getEnumType() const
 {
-    return object->unk10;
+    return *m_enum;
 }
 }   // namespace f4m_1417c4cf0
 

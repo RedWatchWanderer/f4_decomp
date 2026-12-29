@@ -439,11 +439,17 @@ uint32_t MaskWordAt140By1(const uint16_t* fields) {
 
 // @f4 0x141ba82e0
 namespace f4m_141ba82e0 {
-class NiSwitchNode;
-
-NiSwitchNode* FUN_141ba82e0(NiSwitchNode* self)
+class NiSwitchNode
 {
-    return self;
+public:
+    virtual ~NiSwitchNode();
+    virtual NiSwitchNode* IsSwitchNode();   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141ba82e0
+NiSwitchNode* NiSwitchNode::IsSwitchNode()
+{
+    return this;
 }
 }   // namespace f4m_141ba82e0
 
@@ -787,23 +793,49 @@ void NiPointLight_AppendParameters(NiPointLight* self, LightingContext* context)
 
 // @f4 0x141ba85c0
 namespace f4m_141ba85c0 {
-void FUN_141bb5930();
+class NiStream;
 
-void FUN_141ba85c0(void)
+class NiLight
 {
-    FUN_141bb5930();
-    return;
+public:
+    virtual ~NiLight();
+    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
+};
+
+class NiPointLight : public NiLight
+{
+public:
+    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141ba85c0
+void NiPointLight::LinkObject(NiStream& stream)
+{
+    NiLight::LinkObject(stream);
 }
 }   // namespace f4m_141ba85c0
 
 // @f4 0x141ba85d0
 namespace f4m_141ba85d0 {
-void FUN_141bb5940();
+class NiStream;
 
-void FUN_141ba85d0(void)
+class NiLight
 {
-    FUN_141bb5940();
-    return;
+public:
+    virtual ~NiLight();
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+class NiPointLight : public NiLight
+{
+public:
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141ba85d0
+bool NiPointLight::RegisterStreamables(NiStream& stream)
+{
+    return NiLight::RegisterStreamables(stream);
 }
 }   // namespace f4m_141ba85d0
 

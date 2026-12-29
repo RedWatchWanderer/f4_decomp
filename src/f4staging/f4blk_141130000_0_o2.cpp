@@ -58,8 +58,16 @@ bool CopyThreeDwordsFromPointerAt28(const uint32_t* const* fields, uint32_t* des
 
 // @f4 0x1411300a0
 namespace f4m_1411300a0 {
-// Always false (a trivial override).
-bool FUN_1411300a0()
+class NiPoint3;
+
+class CombatPathingGoalPolicyFlankDistant
+{
+public:
+    bool GetGoalLocation(NiPoint3&);
+};
+
+// src: PC_PDB_2019 0x1411300a0
+bool CombatPathingGoalPolicyFlankDistant::GetGoalLocation(NiPoint3&)
 {
     return false;
 }

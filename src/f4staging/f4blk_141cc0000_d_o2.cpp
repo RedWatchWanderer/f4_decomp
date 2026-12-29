@@ -361,23 +361,39 @@ void FUN_141ccd740(CullingQueues* queues) {
 
 // @f4 0x141ccda60
 namespace f4m_141ccda60 {
-void FUN_141cce930();
-
-void FUN_141ccda60(void)
+class BSCullingGroup
 {
-    FUN_141cce930();
-    return;
+public:
+    static void InitSDM();
+};
+
+namespace CullingJob {
+void InitSDM();
+}
+
+// src: PC_PDB_2019 0x141ccda60
+void BSCullingGroup::InitSDM()
+{
+    f4m_141ccda60::CullingJob::InitSDM();
 }
 }   // namespace f4m_141ccda60
 
 // @f4 0x141ccda70
 namespace f4m_141ccda70 {
-void FUN_141ccea20();
-
-void FUN_141ccda70(void)
+class BSCullingGroup
 {
-    FUN_141ccea20();
-    return;
+public:
+    static void KillSDM();
+};
+
+namespace CullingJob {
+void KillSDM();
+}
+
+// src: PC_PDB_2019 0x141ccda70
+void BSCullingGroup::KillSDM()
+{
+    f4m_141ccda70::CullingJob::KillSDM();
 }
 }   // namespace f4m_141ccda70
 

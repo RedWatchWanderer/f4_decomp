@@ -629,15 +629,20 @@ void Object_14070b7d0::FUN_14070b7d0(uint32_t a_index)
 
 // @f4 0x14070b7f0
 namespace f4m_14070b7f0 {
-struct Self14070b7f0 {
-    void* f000; void* f008; void* f010;
-    float value;
+class BGSIdleCollection
+{
+public:
+    virtual ~BGSIdleCollection();
+    float QTimerCheckForIdle() const;
+
+    char pad08[0x10];
+    float fTimerCheckForIdle;   // 0x18
 };
 
-// src: reasoned - field accessor at offset 0x18
-float FUN_14070b7f0(Self14070b7f0* self)
+// src: PC_PDB_2019 0x14070b7f0
+float BGSIdleCollection::QTimerCheckForIdle() const
 {
-    return self->value;
+    return fTimerCheckForIdle;
 }
 }   // namespace f4m_14070b7f0
 

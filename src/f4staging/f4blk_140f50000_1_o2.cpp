@@ -8,40 +8,19 @@
 
 // @f4 0x140f51020
 namespace f4m_140f51020 {
-struct UnknownRecord
+class Crime
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
+public:
+    unsigned int CalculateValueofStolenItem() const;
+
+    char pad00[0x6c];
+    unsigned int iValue;   // 0x6C
 };
-int FUN_140f51020(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x140f51020
+unsigned int Crime::CalculateValueofStolenItem() const
 {
-    return record->unk6c;
+    return iValue;
 }
 }   // namespace f4m_140f51020
 
@@ -554,12 +533,29 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140f516d0
 namespace f4m_140f516d0 {
-void FUN_140152b90();
+class BGSLoadFormBuffer;
 
-void FUN_140f516d0(void)
+class TESForm
 {
-    FUN_140152b90();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 19 in the game
+};
+
+class TESPackage : public TESForm
+{
+};
+
+class AlarmPackage : public TESPackage
+{
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x140f516d0
+void AlarmPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESForm::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140f516d0
 

@@ -944,12 +944,36 @@ Value_1423eada0 Object_1423eada0::FUN_1423eada0() const
 
 // @f4 0x1423eadb0
 namespace f4m_1423eadb0 {
-struct Obj {
-    char m_pad[0x90];
-    int m_value;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct HighlightInfo
+{
+    enum UnderlineStyle : int;
 };
 
-int FUN_1423eadb0(Obj* self) { return self->m_value; }
+class LineBuffer
+{
+public:
+    class GlyphIterator
+    {
+    public:
+        HighlightInfo::UnderlineStyle GetUnderlineStyle() const;
+
+        char pad00[0x90];
+        HighlightInfo::UnderlineStyle UnderlineStyle;   // 0x90
+    };
+
+};
+
+// src: PC_PDB_2019 0x1423eadb0
+HighlightInfo::UnderlineStyle LineBuffer::GlyphIterator::GetUnderlineStyle() const
+{
+    return UnderlineStyle;
+}
+}
+}
+}
 }   // namespace f4m_1423eadb0
 
 // @f4 0x1423eadc0

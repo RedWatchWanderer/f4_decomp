@@ -2287,10 +2287,17 @@ int FUN_1420a6c40()
 
 // @f4 0x1420a6c50
 namespace f4m_1420a6c50 {
-// Fixed result: always reports four.
-int FUN_1420a6c50()
+namespace Scaleform {
+struct ArrayDefaultPolicy
+{
+    unsigned __int64 GetGranularity() const;
+};
+
+// src: PC_PDB_2019 0x1420a6c50
+unsigned __int64 ArrayDefaultPolicy::GetGranularity() const
 {
     return 4;
+}
 }
 }   // namespace f4m_1420a6c50
 
@@ -2637,24 +2644,33 @@ int64_t FUN_1420a6de0(int64_t argument1)
 
 // @f4 0x1420a6e10
 namespace f4m_1420a6e10 {
-struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode;
 
-struct Object
+struct ASStringNodeHolder
 {
-    Object2* m0; // +0x0
+    ASStringNode* pNode;   // 0x0
 };
 
-struct Object2
+struct ASStringNode
 {
-    uint8_t pad0[0x1c];
-    int m1c; // +0x1c
+    char pad00[0x1c];
+    unsigned long HashFlags;   // 0x1C
 };
 
-
-int FUN_1420a6e10(Object* apArg1)
+class ASConstString : protected ASStringNodeHolder
 {
-    return apArg1->m0->m1c & 0xffffff;
+public:
+    unsigned int GetHash() const;
+};
+
+// src: PC_PDB_2019 0x1420a6e10
+unsigned int ASConstString::GetHash() const
+{
+    return pNode->HashFlags & 0xffffff;
+}
+}
 }
 }   // namespace f4m_1420a6e10
 
@@ -3101,17 +3117,21 @@ unsigned __int64 FUN_1420a6fc0(const StringStub& str)
 
 // @f4 0x1420a6ff0
 namespace f4m_1420a6ff0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode
 {
-    uint8_t pad0[0x1c];
-    int m1c; // +0x1c
+    unsigned long GetHashCode();
+
+    char pad00[0x1c];
+    unsigned long HashFlags;   // 0x1C
 };
 
-
-int FUN_1420a6ff0(Object* apArg1)
+// src: PC_PDB_2019 0x1420a6ff0
+unsigned long ASStringNode::GetHashCode()
 {
-    return apArg1->m1c & 0xffffff;
+    return HashFlags & 0xffffff;
+}
+}
 }
 }   // namespace f4m_1420a6ff0

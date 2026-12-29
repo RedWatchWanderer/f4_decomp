@@ -479,9 +479,16 @@ void BSLightingShader::MaterialSetupMultiTextureLandscapeTextures(const BSLighti
 
 // @f4 0x1428a09e0
 namespace f4m_1428a09e0 {
-class BSLightingShader;
+class BSLightingShader
+{
+public:
+    virtual ~BSLightingShader();
+private:
+    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
+};
 
-unsigned int FUN_1428a09e0(const BSLightingShader*)
+// src: PC_PDB_2019 0x1428a09e0
+unsigned int BSLightingShader::GetBonesVertexConstant() const
 {
     return 2u;
 }

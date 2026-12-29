@@ -926,14 +926,38 @@ extern "C" void FUN_1406ad9d0(void* self)
 
 // @f4 0x1406ada20
 namespace f4m_1406ada20 {
-// Returns zero.
-int FUN_1406ada20() { return 0; }
+class PackageLocation;
+
+class IAIWorldLocationHandle
+{
+public:
+    virtual ~IAIWorldLocationHandle();
+    virtual const PackageLocation* GetAsPackageLocation() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1406ada20
+const PackageLocation* IAIWorldLocationHandle::GetAsPackageLocation() const
+{
+    return NULL;
+}
 }   // namespace f4m_1406ada20
 
 // @f4 0x1406ada30
 namespace f4m_1406ada30 {
-// Returns zero.
-int FUN_1406ada30() { return 0; }
+class ObjectListIterInterface;
+
+class IAITarget
+{
+public:
+    virtual ~IAITarget();
+    virtual ObjectListIterInterface* GetIterInterface();   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x1406ada30
+ObjectListIterInterface* IAITarget::GetIterInterface()
+{
+    return NULL;
+}
 }   // namespace f4m_1406ada30
 
 // @f4 0x1406ada40

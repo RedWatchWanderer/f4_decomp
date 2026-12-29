@@ -455,11 +455,21 @@ void FUN_140072b20(void)
 
 // @f4 0x140072b60
 namespace f4m_140072b60 {
-extern uint8_t DAT_1458d04b8;
-void* FUN_140072880(void*);
+class EffectSettingCollection;
 
-void* FUN_140072b60(void) {
-    return FUN_140072880(&DAT_1458d04b8);
+extern EffectSettingCollection DAT_1458d04b8;   // EffectSettingCollection::Instance
+
+class EffectSettingCollection
+{
+public:
+    void ClearData();
+    static void Reset();
+};
+
+// src: PC_PDB_2019 0x140072b60
+void EffectSettingCollection::Reset()
+{
+    DAT_1458d04b8.ClearData();
 }
 }   // namespace f4m_140072b60
 

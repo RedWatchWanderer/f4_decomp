@@ -186,11 +186,19 @@ void FUN_14026c2b0(Object_14026c2b0* object, Point4Pair_14026c2b0* result)
 
 // @f4 0x14026c710
 namespace f4m_14026c710 {
-void FUN_14026ca90();
-
-void FUN_14026c710(void)
+namespace NVFlex {
+class Simulation
 {
-    FUN_14026ca90();
-    return;
+public:
+    void finalize(float dt);
+private:
+    void updateInstances(float dt);
+};
+
+// src: PC_PDB_2019 0x14026c710
+void Simulation::finalize(float dt)
+{
+    updateInstances(dt);
+}
 }
 }   // namespace f4m_14026c710

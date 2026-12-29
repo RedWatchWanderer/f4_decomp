@@ -328,52 +328,70 @@ uint64_t* CopyQword0To0And8To8(const uint64_t* src, uint64_t* dest) {
 
 // @f4 0x142360e10
 namespace f4m_142360e10 {
-// Node of the singly linked list this getter walks.
-struct ListNode {
-    uint64_t unk00;  // 0x00
-    void*    next;   // 0x08
+namespace Scaleform {
+namespace Render {
+class BundleEntry;
+
+class BundleEntryRange
+{
+public:
+    BundleEntry* GetLast() const;
+
+    char pad00[0x8];
+    BundleEntry* pLast;   // 0x8
 };
 
-void* FUN_142360e10(ListNode* node)
+// src: PC_PDB_2019 0x142360e10
+BundleEntry* BundleEntryRange::GetLast() const
 {
-    return node->next;
+    return pLast;
+}
+}
 }
 }   // namespace f4m_142360e10
 
 // @f4 0x142360e20
 namespace f4m_142360e20 {
-struct Unk142360E20 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int flags;
+namespace Scaleform {
+namespace Render {
+class BundleEntryRange
+{
+public:
+    unsigned int GetLength() const;
+
+    char pad00[0x10];
+    unsigned long Length;   // 0x10
 };
 
-// Returns the flags word with its top bit cleared.
-unsigned int FUN_142360e20(Unk142360E20* obj) {
-    return (unsigned int)obj->flags & 0x7FFFFFFFu;
+// src: PC_PDB_2019 0x142360e20
+unsigned int BundleEntryRange::GetLength() const
+{
+    return (unsigned int)Length & 0x7FFFFFFFu;
+}
+}
 }
 }   // namespace f4m_142360e20
 
 // @f4 0x142360e30
 namespace f4m_142360e30 {
-// Object holding a pointer-sized entry at 0x40.
-struct Holder40 {
-    uint64_t unk00;  // 0x00
-    uint64_t unk08;  // 0x08
-    uint64_t unk10;  // 0x10
-    uint64_t unk18;  // 0x18
-    uint64_t unk20;  // 0x20
-    uint64_t unk28;  // 0x28
-    uint64_t unk30;  // 0x30
-    uint64_t unk38;  // 0x38
-    void*    entry;  // 0x40
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
+{
+public:
+    virtual ~TreeCacheNode();
+    TreeCacheNode* GetMask() const;
+
+    char pad08[0x38];
+    TreeCacheNode* pMask;   // 0x40
 };
 
-void* FUN_142360e30(Holder40* object)
+// src: PC_PDB_2019 0x142360e30
+TreeCacheNode* TreeCacheNode::GetMask() const
 {
-    return object->entry;
+    return pMask;
+}
+}
 }
 }   // namespace f4m_142360e30
 

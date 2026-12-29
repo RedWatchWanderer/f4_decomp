@@ -664,34 +664,45 @@ void FUN_140280cb0(AnimationMovementHandler* handler)
 
 // @f4 0x140280d10
 namespace f4m_140280d10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+class IMovementControllerRegisterInterface;
+
+class MovementHandlerAgentAnimationDriven
+{
+public:
+    virtual ~MovementHandlerAgentAnimationDriven();
+    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
+
+    char pad08[0x50];
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x58
 };
 
-void FUN_140280d10(UnkObject* self, void* value) {
-    self->unk58 = value;
+// src: PC_PDB_2019 0x140280d10
+void MovementHandlerAgentAnimationDriven::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
+{
+    pRegisterInterface = &arRegisterInterface;
 }
 }   // namespace f4m_140280d10
 
 // @f4 0x140280d20
 namespace f4m_140280d20 {
-struct Obj {
-    char m_pad_0x0[0x58];
-    void* m_value;
+class IMovementControllerRegisterInterface;
+
+class MovementHandlerAgentAnimationDriven
+{
+public:
+    virtual ~MovementHandlerAgentAnimationDriven();
+    virtual void UnregisterWithController();   // slot 10 in the game
+
+    char pad08[0x50];
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x58
 };
 
-void FUN_140280d20(Obj* self) { if (self->m_value) self->m_value = 0; }
+// src: PC_PDB_2019 0x140280d20
+void MovementHandlerAgentAnimationDriven::UnregisterWithController()
+{
+    if (pRegisterInterface)
+        pRegisterInterface = NULL;
+}
 }   // namespace f4m_140280d20
 
 // @f4 0x140280d40
@@ -736,14 +747,30 @@ void* FUN_140280da0()
 
 // @f4 0x140280e00
 namespace f4m_140280e00 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_140280e00() { return 0x82; }
+class MovementHandlerAgentAnimationDriven
+{
+public:
+    virtual ~MovementHandlerAgentAnimationDriven();
+    virtual unsigned char GetAgentSaveType() const;   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140280e00
+unsigned char MovementHandlerAgentAnimationDriven::GetAgentSaveType() const
+{
+    return 0x82;
+}
 }   // namespace f4m_140280e00
 
 // @f4 0x140280e10
 namespace f4m_140280e10 {
-// Returns a fixed flag byte.
-unsigned char FUN_140280e10()
+class MovementHandlerAgentAnimationDriven
+{
+public:
+    static unsigned char QClassAgentSaveType();
+};
+
+// src: PC_PDB_2019 0x140280e10
+unsigned char MovementHandlerAgentAnimationDriven::QClassAgentSaveType()
 {
     return 0x82;
 }

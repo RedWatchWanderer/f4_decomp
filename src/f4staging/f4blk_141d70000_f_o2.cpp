@@ -10,11 +10,17 @@
 
 // @f4 0x141d7f260
 namespace f4m_141d7f260 {
-class bhkNPCollisionObject;
-
-bhkNPCollisionObject* FUN_141d7f260(bhkNPCollisionObject* self)
+class bhkNPCollisionObject
 {
-    return self;
+public:
+    virtual ~bhkNPCollisionObject();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x141d7f260
+bhkNPCollisionObject* bhkNPCollisionObject::IsbhkNPCollisionObject()
+{
+    return this;
 }
 }   // namespace f4m_141d7f260
 
@@ -200,24 +206,42 @@ void Object_141d7f3a0::FUN_141d7f3a0(void* arg)
 
 // @f4 0x141d7f490
 namespace f4m_141d7f490 {
-// Does nothing (an empty override or callback).
-void FUN_141d7f490()
+class bhkNPCollisionObject
+{
+public:
+    void hktoNiTransform();
+};
+
+// src: PC_PDB_2019 0x141d7f490
+void bhkNPCollisionObject::hktoNiTransform()
 {
 }
 }   // namespace f4m_141d7f490
 
 // @f4 0x141d7f4a0
 namespace f4m_141d7f4a0 {
-// Does nothing (an empty override or callback).
-void FUN_141d7f4a0()
+class bhkNPCollisionObject
+{
+public:
+    void NitohkTransform();
+};
+
+// src: PC_PDB_2019 0x141d7f4a0
+void bhkNPCollisionObject::NitohkTransform()
 {
 }
 }   // namespace f4m_141d7f4a0
 
 // @f4 0x141d7f4b0
 namespace f4m_141d7f4b0 {
-// Does nothing (an empty override or callback).
-void FUN_141d7f4b0()
+class bhkNPCollisionObject
+{
+public:
+    void ClearVelocities();
+};
+
+// src: PC_PDB_2019 0x141d7f4b0
+void bhkNPCollisionObject::ClearVelocities()
 {
 }
 }   // namespace f4m_141d7f4b0

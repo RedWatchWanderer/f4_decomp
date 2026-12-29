@@ -343,11 +343,19 @@ uint32_t InventoryUserUIInterfaceEntryArrayScrap::AddUninitialized()
 
 // @f4 0x141269a10
 namespace f4m_141269a10 {
-unsigned char FUN_141266820();
+class BGSInventoryItem;
 
-bool FUN_141269a10()
+class ContainerMenu
 {
-    unsigned char result = FUN_141266820();
+protected:
+    bool IsPlantedExplosiveWeapon(const BGSInventoryItem& arItem, unsigned int auiStackID) const;
+    bool CanTransferItem(const BGSInventoryItem& arItem, unsigned int auiStackID) const;
+};
+
+// src: PC_PDB_2019 0x141269a10
+bool ContainerMenu::CanTransferItem(const BGSInventoryItem& arItem, unsigned int auiStackID) const
+{
+    unsigned char result = IsPlantedExplosiveWeapon(arItem, auiStackID);
     return result == 0;
 }
 }   // namespace f4m_141269a10

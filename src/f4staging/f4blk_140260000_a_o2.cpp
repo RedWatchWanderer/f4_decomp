@@ -544,12 +544,27 @@ void FUN_14026a910()
 
 // @f4 0x14026a920
 namespace f4m_14026a920 {
-struct Obj {
-    char m_pad_0x0[0x11c];
-    float m_value;
+struct BGSExplosionData
+{
+    char pad00[0x44];
+    float fForce;   // 0x44
 };
 
-float FUN_14026a920(Obj* self) { return self->m_value; }
+class BGSExplosion
+{
+public:
+    virtual ~BGSExplosion();
+    float GetForce() const;
+
+    char pad08[0xd0];
+    BGSExplosionData Data;   // 0xD8
+};
+
+// src: PC_PDB_2019 0x14026a920
+float BGSExplosion::GetForce() const
+{
+    return Data.fForce;
+}
 }   // namespace f4m_14026a920
 
 // @f4 0x14026a930

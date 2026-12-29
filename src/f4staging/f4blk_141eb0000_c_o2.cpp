@@ -183,9 +183,15 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator(int)
 
 // @f4 0x141ebc730
 namespace f4m_141ebc730 {
-class hclSimpleMeshBoneDeformOperator;
+class hclSimpleMeshBoneDeformOperator
+{
+public:
+    virtual ~hclSimpleMeshBoneDeformOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141ebc730(const hclSimpleMeshBoneDeformOperator*)
+// src: PC_PDB_2019 0x141ebc730
+unsigned int hclSimpleMeshBoneDeformOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

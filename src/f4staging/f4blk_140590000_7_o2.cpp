@@ -269,27 +269,40 @@ bool BGSSceneAction::Load(TESFile* file)
 
 // @f4 0x140597710
 namespace f4m_140597710 {
-struct IndexedHandle_140597710
+class BGSBaseAlias;
+class TESQuest;
+
+class BGSScene
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t index;
+public:
+    virtual ~BGSScene();
+
+    char pad08[0xa0];
+    TESQuest* pParentQuest;   // 0xA8
 };
 
-struct OwnerWithTable_140597710
+class BGSSceneAction
 {
-    uint8_t unk00[0xa8];
-    void* table;
+public:
+    virtual ~BGSSceneAction();
+    virtual void InitItem(BGSScene* apParentScene);   // slot 2 in the game
+
+    unsigned int iActorID;   // 0x8
 };
 
-void* FUN_1405d98e0(void* table, uint32_t index);
-
-void FUN_140597710(IndexedHandle_140597710* handle, OwnerWithTable_140597710* owner)
+class TESQuest
 {
-    uint32_t index = handle->index;
-    void* entry = FUN_1405d98e0(owner->table, index);
-    uint32_t result = (entry != 0) ? index : 0xffffffff;
-    handle->index = result;
+public:
+    BGSBaseAlias* GetAlias(unsigned int aiAliasID) const;
+};
+
+// src: PC_PDB_2019 0x140597710
+void BGSSceneAction::InitItem(BGSScene* apParentScene)
+{
+    uint32_t index = iActorID;
+    BGSBaseAlias* entry = apParentScene->pParentQuest->GetAlias(index);
+    uint32_t result = (entry != NULL) ? index : 0xffffffff;
+    iActorID = result;
 }
 }   // namespace f4m_140597710
 
@@ -348,9 +361,15 @@ void FUN_140597760(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140597790
 namespace f4m_140597790 {
-class BGSSceneAction;
+class BGSSceneAction
+{
+public:
+    virtual ~BGSSceneAction();
+    virtual bool QIsLooping() const;   // slot 6 in the game
+};
 
-bool FUN_140597790(const BGSSceneAction*)
+// src: PC_PDB_2019 0x140597790
+bool BGSSceneAction::QIsLooping() const
 {
     return false;
 }
@@ -358,9 +377,17 @@ bool FUN_140597790(const BGSSceneAction*)
 
 // @f4 0x1405977a0
 namespace f4m_1405977a0 {
-class BGSSceneAction;
+class BGSScene;
 
-bool FUN_1405977a0(const BGSSceneAction*)
+class BGSSceneAction
+{
+public:
+    virtual ~BGSSceneAction();
+    virtual bool QFaceHeadTrackTarget(const BGSScene*) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1405977a0
+bool BGSSceneAction::QFaceHeadTrackTarget(const BGSScene*) const
 {
     return true;
 }
@@ -368,9 +395,19 @@ bool FUN_1405977a0(const BGSSceneAction*)
 
 // @f4 0x1405977b0
 namespace f4m_1405977b0 {
-class BGSSceneAction;
+class Actor;
+class BGSScene;
+class TESPackage;
 
-bool FUN_1405977b0(const BGSSceneAction*)
+class BGSSceneAction
+{
+public:
+    virtual ~BGSSceneAction();
+    virtual bool IsPackageActive(BGSScene*, TESPackage*, Actor*) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1405977b0
+bool BGSSceneAction::IsPackageActive(BGSScene*, TESPackage*, Actor*) const
 {
     return false;
 }
@@ -566,23 +603,23 @@ void FUN_1405978f0(Object* apThis)
 
 // @f4 0x140597910
 namespace f4m_140597910 {
-// Two sixteen-bit bounds held inside a larger block; the fields ahead of them are not read here.
-struct Bounds
+class BGSSceneAction
 {
-    uint8_t earlier[0x0c];
-    uint16_t lowest;
-    uint16_t highest;
+public:
+    virtual ~BGSSceneAction();
+    bool GetInPhaseRange(unsigned int aiNum);
+
+    char pad08[0x4];
+    unsigned short iStartPhase;   // 0xC
+    unsigned short iEndPhase;   // 0xE
 };
 
-// FUN_140597910  // src: unknown
-//
-// Whether a value lies between the two bounds, counting both ends. A value below the lower bound
-// answers no without looking at the upper one.
-bool FUN_140597910(const Bounds* bounds, unsigned int value)
+// src: PC_PDB_2019 0x140597910
+bool BGSSceneAction::GetInPhaseRange(unsigned int aiNum)
 {
     bool inside = false;
 
-    if (value >= bounds->lowest && value <= bounds->highest)
+    if (aiNum >= iStartPhase && aiNum <= iEndPhase)
         inside = true;
     return inside;
 }

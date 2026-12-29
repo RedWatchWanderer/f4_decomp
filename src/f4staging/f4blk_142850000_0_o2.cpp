@@ -6,13 +6,18 @@
 
 // @f4 0x142850310
 namespace f4m_142850310 {
-extern bool DAT_1438c938c;
-bool FUN_141ccb850();
+extern bool DAT_1438c938c;   // DrawWorld::bShadows
 
-// True only when the base check passes and the global switch is on.
-bool FUN_142850310()
+namespace CullingJob {
+bool QBatchEnabled();
+}
+
+namespace DrawWorld {
+// src: PC_PDB_2019 0x142850310
+bool DoSunShadowLightAccumulate()
 {
-    return FUN_141ccb850() && DAT_1438c938c;
+    return CullingJob::QBatchEnabled() && DAT_1438c938c;
+}
 }
 }   // namespace f4m_142850310
 

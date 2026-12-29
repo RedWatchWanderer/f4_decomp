@@ -686,12 +686,26 @@ uint32_t FUN_141d6d830(void* a, void* b, void* c, void* d, Arg5 e)
 
 // @f4 0x141d6d850
 namespace f4m_141d6d850 {
-void FUN_1414bf2d0();
+struct hknpBodyId;
 
-void FUN_141d6d850(void)
+class hknpWorld
 {
-    FUN_1414bf2d0();
-    return;
+public:
+    enum UpdateMassPropertiesMode : int;
+
+    void detachBodies(const hknpBodyId* bodyIds, int numIds, hknpWorld::UpdateMassPropertiesMode updateMassProperties);
+};
+
+class hknpBSWorld : public hknpWorld
+{
+public:
+    void detachBodies(const hknpBodyId* bodyIds, int numIds, hknpWorld::UpdateMassPropertiesMode updateMassProperties);
+};
+
+// src: PC_PDB_2019 0x141d6d850
+void hknpBSWorld::detachBodies(const hknpBodyId* bodyIds, int numIds, hknpWorld::UpdateMassPropertiesMode updateMassProperties)
+{
+    hknpWorld::detachBodies(bodyIds, numIds, updateMassProperties);
 }
 }   // namespace f4m_141d6d850
 
@@ -714,12 +728,24 @@ void FUN_141d6d860(void* a_first, void* a_last, Less_141d6d860 a_pred)
 
 // @f4 0x141d6d880
 namespace f4m_141d6d880 {
-void FUN_1414c1c10();
+class hknpActionManager;
 
-void FUN_141d6d880(void)
+class hknpWorld
 {
-    FUN_1414c1c10();
-    return;
+public:
+    hknpActionManager* getActionManager();
+};
+
+class hknpBSWorld : public hknpWorld
+{
+public:
+    hknpActionManager* getActionManager();
+};
+
+// src: PC_PDB_2019 0x141d6d880
+hknpActionManager* hknpBSWorld::getActionManager()
+{
+    return hknpWorld::getActionManager();
 }
 }   // namespace f4m_141d6d880
 

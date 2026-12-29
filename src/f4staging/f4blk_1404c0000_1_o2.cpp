@@ -612,15 +612,20 @@ unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigne
 
 // @f4 0x1404c1760
 namespace f4m_1404c1760 {
-struct Flags
+class BGSSoundOutput
 {
-	char pad00[0x40];
-	unsigned int uiFlags;
+public:
+    virtual ~BGSSoundOutput();
+    bool QCanRumble() const;
+
+    char pad08[0x38];
+    unsigned int uiFlags;   // 0x40
 };
 
-unsigned int FUN_1404c1760(const Flags* apThis)
+// src: PC_PDB_2019 0x1404c1760
+bool BGSSoundOutput::QCanRumble() const
 {
-	return (apThis->uiFlags >> 1) & 0x1;
+    return (uiFlags >> 1) & 0x1;
 }
 }   // namespace f4m_1404c1760
 
@@ -643,22 +648,22 @@ bool NiAVObject::FUN_1404c1770()
 
 // @f4 0x1404c1780
 namespace f4m_1404c1780 {
-struct Record_1404c1780
+class BGSSoundOutput
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned int unk40;
-    unsigned int value;
+public:
+    enum SPEAKER_OUTPUT_MODE : int;
+
+    virtual ~BGSSoundOutput();
+    bool QHasSpeakerBias() const;
+
+    char pad08[0x3c];
+    BGSSoundOutput::SPEAKER_OUTPUT_MODE eMode;   // 0x44
 };
-bool FUN_1404c1780(const Record_1404c1780* record)
+
+// src: PC_PDB_2019 0x1404c1780
+bool BGSSoundOutput::QHasSpeakerBias() const
 {
-    return record->value == 0x1u;
+    return eMode == 0x1u;
 }
 }   // namespace f4m_1404c1780
 
@@ -718,29 +723,39 @@ int FUN_1404c17b0(Owner_1404c17b0* p) { return p->value; }
 
 // @f4 0x1404c17c0
 namespace f4m_1404c17c0 {
-struct Flags
+class BGSSoundOutput
 {
-	char pad00[0x40];
-	unsigned int uiFlags;
+public:
+    virtual ~BGSSoundOutput();
+    bool QUseDoppler() const;
+
+    char pad08[0x38];
+    unsigned int uiFlags;   // 0x40
 };
 
-unsigned int FUN_1404c17c0(const Flags* apThis)
+// src: PC_PDB_2019 0x1404c17c0
+bool BGSSoundOutput::QUseDoppler() const
 {
-	return (apThis->uiFlags >> 2) & 0x1;
+    return (uiFlags >> 2) & 0x1;
 }
 }   // namespace f4m_1404c17c0
 
 // @f4 0x1404c17d0
 namespace f4m_1404c17d0 {
-struct Flags
+class BGSSoundOutput
 {
-	char pad00[0x40];
-	unsigned int uiFlags;
+public:
+    virtual ~BGSSoundOutput();
+    bool QUseSoSDelay() const;
+
+    char pad08[0x38];
+    unsigned int uiFlags;   // 0x40
 };
 
-unsigned int FUN_1404c17d0(const Flags* apThis)
+// src: PC_PDB_2019 0x1404c17d0
+bool BGSSoundOutput::QUseSoSDelay() const
 {
-	return (apThis->uiFlags >> 3) & 0x1;
+    return (uiFlags >> 3) & 0x1;
 }
 }   // namespace f4m_1404c17d0
 
@@ -1011,14 +1026,28 @@ void FUN_1404c1b70(int64_t argument1,int64_t argument2)
 
 // @f4 0x1404c1f00
 namespace f4m_1404c1f00 {
-extern int DAT_1459d9c30;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1404c1f00()
+extern unsigned int DAT_1459d9c30;   // uiStandardSoundDefKey
+
+class BGSStandardSoundDef
+{
+public:
+    static unsigned int GetTypeS();
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404c1f00
+unsigned int BGSStandardSoundDef::GetTypeS()
 {
     if (DAT_1459d9c30 == 0)
     {
-        FUN_141b10470(&DAT_1459d9c30, "BGSStandardSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9c30, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9c30;
 }
@@ -1026,66 +1055,140 @@ int FUN_1404c1f00()
 
 // @f4 0x1404c1f40
 namespace f4m_1404c1f40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+class BGSStandardSoundDef
+{
+public:
+    struct SoundPlaybackCharacteristics
+    {
+        struct PlaybackPOD
+        {
+            char cFrequencyShift;   // 0x0
+        };
+
+        virtual ~SoundPlaybackCharacteristics();
+        virtual char GetFrequencyShift() const;   // slot 1 in the game
+
+        BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD Data;   // 0x8
+    };
+
 };
 
-unsigned int FUN_1404c1f40(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1404c1f40
+char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetFrequencyShift() const
+{
+    return Data.cFrequencyShift;
 }
 }   // namespace f4m_1404c1f40
 
 // @f4 0x1404c1f50
 namespace f4m_1404c1f50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
+class BGSStandardSoundDef
+{
+public:
+    struct SoundPlaybackCharacteristics
+    {
+        struct PlaybackPOD
+        {
+            char pad00[0x1];
+            unsigned char cFrequencyVariance;   // 0x1
+        };
+
+        virtual ~SoundPlaybackCharacteristics();
+        virtual unsigned char GetFrequencyVariance() const;   // slot 2 in the game
+
+        BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD Data;   // 0x8
+    };
+
 };
 
-unsigned int FUN_1404c1f50(UnkObject* self) {
-    return self->unk09;
+// src: PC_PDB_2019 0x1404c1f50
+unsigned char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetFrequencyVariance() const
+{
+    return Data.cFrequencyVariance;
 }
 }   // namespace f4m_1404c1f50
 
 // @f4 0x1404c1f60
 namespace f4m_1404c1f60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
+class BGSStandardSoundDef
+{
+public:
+    struct SoundPlaybackCharacteristics
+    {
+        struct PlaybackPOD
+        {
+            char pad00[0x2];
+            unsigned char ucPriority;   // 0x2
+        };
+
+        virtual ~SoundPlaybackCharacteristics();
+        virtual unsigned char GetPriority() const;   // slot 3 in the game
+
+        BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD Data;   // 0x8
+    };
+
 };
 
-unsigned int FUN_1404c1f60(UnkObject* self) {
-    return self->unk0A;
+// src: PC_PDB_2019 0x1404c1f60
+unsigned char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetPriority() const
+{
+    return Data.ucPriority;
 }
 }   // namespace f4m_1404c1f60
 
 // @f4 0x1404c1f70
 namespace f4m_1404c1f70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
-    uint8_t unk0B;
+class BGSStandardSoundDef
+{
+public:
+    struct SoundPlaybackCharacteristics
+    {
+        struct PlaybackPOD
+        {
+            char pad00[0x3];
+            unsigned char ucdBStaticAttenuationVariance;   // 0x3
+        };
+
+        virtual ~SoundPlaybackCharacteristics();
+        virtual unsigned char GetStaticAttenuationVariancedB() const;   // slot 5 in the game
+
+        BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD Data;   // 0x8
+    };
+
 };
 
-unsigned int FUN_1404c1f70(UnkObject* self) {
-    return self->unk0B;
+// src: PC_PDB_2019 0x1404c1f70
+unsigned char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetStaticAttenuationVariancedB() const
+{
+    return Data.ucdBStaticAttenuationVariance;
 }
 }   // namespace f4m_1404c1f70
 
 // @f4 0x1404c1f80
 namespace f4m_1404c1f80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
+class BGSStandardSoundDef
+{
+public:
+    struct SoundPlaybackCharacteristics
+    {
+        struct PlaybackPOD
+        {
+            char pad00[0x4];
+            unsigned short usmBStaticAttenuation;   // 0x4
+        };
+
+        virtual ~SoundPlaybackCharacteristics();
+        virtual unsigned short GetStaticAttenuation() const;   // slot 4 in the game
+
+        BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD Data;   // 0x8
+    };
+
 };
 
-unsigned int FUN_1404c1f80(UnkObject* self) {
-    return self->unk0C;
+// src: PC_PDB_2019 0x1404c1f80
+unsigned short BGSStandardSoundDef::SoundPlaybackCharacteristics::GetStaticAttenuation() const
+{
+    return Data.usmBStaticAttenuation;
 }
 }   // namespace f4m_1404c1f80
 
@@ -1129,35 +1232,51 @@ float FUN_1404c1f90(Outer* outer)
 
 // @f4 0x1404c1fc0
 namespace f4m_1404c1fc0 {
-struct ObjectState_1404c1fc0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t flags;
+class BGSStandardSoundDef
+{
+public:
+    virtual ~BGSStandardSoundDef();
+protected:
+    virtual bool DoGetIsLoop() const;   // slot 9 in the game
+
+public:
+    char pad08[0x48];
+    unsigned int uiFlags;   // 0x50
 };
 
-bool FUN_1404c1fc0(const ObjectState_1404c1fc0* state) {
-    return (state->flags & 0x3800) != 0;
+// src: PC_PDB_2019 0x1404c1fc0
+bool BGSStandardSoundDef::DoGetIsLoop() const
+{
+    return (uiFlags & 0x3800) != 0;
 }
 }   // namespace f4m_1404c1fc0
 
 // @f4 0x1404c1fe0
 namespace f4m_1404c1fe0 {
-extern int DAT_1459d9c30;
-void FUN_141b10470(void*, const char*, int, int);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-int FUN_1404c1fe0()
+extern unsigned int DAT_1459d9c30;   // uiStandardSoundDefKey
+
+class BGSStandardSoundDef
+{
+public:
+    virtual ~BGSStandardSoundDef();
+protected:
+    virtual unsigned int DoGetType() const;   // slot 7 in the game
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404c1fe0
+unsigned int BGSStandardSoundDef::DoGetType() const
 {
     if (DAT_1459d9c30 == 0)
     {
-        FUN_141b10470(&DAT_1459d9c30, "BGSStandardSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9c30, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9c30;
 }

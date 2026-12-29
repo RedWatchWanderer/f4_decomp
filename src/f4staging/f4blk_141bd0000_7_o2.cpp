@@ -330,11 +330,17 @@ int FUN_141bd7400(const Object_141bd7400* object)
 
 // @f4 0x141bd7410
 namespace f4m_141bd7410 {
-class NiTriStripsData;
-
-NiTriStripsData* FUN_141bd7410(NiTriStripsData* self)
+class NiTriStripsData
 {
-    return self;
+public:
+    virtual ~NiTriStripsData();
+    virtual NiTriStripsData* IsTriStripsData();   // slot 42 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7410
+NiTriStripsData* NiTriStripsData::IsTriStripsData()
+{
+    return this;
 }
 }   // namespace f4m_141bd7410
 
@@ -446,45 +452,97 @@ void NiTriStrips::LoadBinary(NiStream& kStream)
 
 // @f4 0x141bd7510
 namespace f4m_141bd7510 {
-void FUN_141bc9b10();
+class NiStream;
 
-void FUN_141bd7510(void)
+class NiTriBasedGeom
 {
-    FUN_141bc9b10();
-    return;
+public:
+    virtual ~NiTriBasedGeom();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiTriStrips : public NiTriBasedGeom
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7510
+void NiTriStrips::LinkObject(NiStream& kStream)
+{
+    NiTriBasedGeom::LinkObject(kStream);
 }
 }   // namespace f4m_141bd7510
 
 // @f4 0x141bd7520
 namespace f4m_141bd7520 {
-void FUN_141bc9b20();
+class NiStream;
 
-void FUN_141bd7520(void)
+class NiTriBasedGeom
 {
-    FUN_141bc9b20();
-    return;
+public:
+    virtual ~NiTriBasedGeom();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiTriStrips : public NiTriBasedGeom
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7520
+bool NiTriStrips::RegisterStreamables(NiStream& kStream)
+{
+    return NiTriBasedGeom::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd7520
 
 // @f4 0x141bd7530
 namespace f4m_141bd7530 {
-void FUN_141bc9b30();
+class NiStream;
 
-void FUN_141bd7530(void)
+class NiTriBasedGeom
 {
-    FUN_141bc9b30();
-    return;
+public:
+    virtual ~NiTriBasedGeom();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class NiTriStrips : public NiTriBasedGeom
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7530
+void NiTriStrips::SaveBinary(NiStream& kStream)
+{
+    NiTriBasedGeom::SaveBinary(kStream);
 }
 }   // namespace f4m_141bd7530
 
 // @f4 0x141bd7540
 namespace f4m_141bd7540 {
-void FUN_141bc9b40();
+class NiObject;
 
-void FUN_141bd7540(void)
+class NiTriBasedGeom
 {
-    FUN_141bc9b40();
-    return;
+public:
+    virtual ~NiTriBasedGeom();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class NiTriStrips : public NiTriBasedGeom
+{
+public:
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7540
+bool NiTriStrips::IsEqual(NiObject* pObject)
+{
+    return NiTriBasedGeom::IsEqual(pObject);
 }
 }   // namespace f4m_141bd7540
 
@@ -940,11 +998,17 @@ const NiRTTI* NiTriStrips::GetRTTI() const
 
 // @f4 0x141bd7da0
 namespace f4m_141bd7da0 {
-class NiTriStrips;
-
-NiTriStrips* FUN_141bd7da0(NiTriStrips* self)
+class NiTriStrips
 {
-    return self;
+public:
+    virtual ~NiTriStrips();
+    virtual NiTriStrips* IsTriStrips();   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7da0
+NiTriStrips* NiTriStrips::IsTriStrips()
+{
+    return this;
 }
 }   // namespace f4m_141bd7da0
 
@@ -1040,23 +1104,49 @@ void Object_141bd7ee0::FUN_141bd7ee0(NiStream* stream)
 
 // @f4 0x141bd7f90
 namespace f4m_141bd7f90 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141bd7f90(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiVectorExtraData : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7f90
+void NiVectorExtraData::LinkObject(NiStream& kStream)
+{
+    NiExtraData::LinkObject(kStream);
 }
 }   // namespace f4m_141bd7f90
 
 // @f4 0x141bd7fa0
 namespace f4m_141bd7fa0 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141bd7fa0(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiVectorExtraData : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bd7fa0
+bool NiVectorExtraData::RegisterStreamables(NiStream& kStream)
+{
+    return NiExtraData::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bd7fa0
 

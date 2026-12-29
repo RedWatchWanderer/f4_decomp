@@ -25,10 +25,12 @@ float FUN_1424ec270(float first, float second)
 
 // @f4 0x1424ec2a0
 namespace f4m_1424ec2a0 {
-// Linear interpolation from start to end by t.
-float FUN_1424ec2a0(float start, float end, float t)
+namespace MovementUtils {
+// src: PC_PDB_2019 0x1424ec2a0
+float InterpolateValue(float afSource, float afTarget, float afGain)
 {
-    return (end - start) * t + start;
+    return (afTarget - afSource) * afGain + afSource;
+}
 }
 }   // namespace f4m_1424ec2a0
 
@@ -164,9 +166,15 @@ void* FUN_1424ec560(Self_1424ec560* object)
 
 // @f4 0x1424ec590
 namespace f4m_1424ec590 {
-class MovementControllerAI;
+class MovementControllerAI
+{
+public:
+    virtual ~MovementControllerAI();
+    virtual void Init();   // slot 6 in the game
+};
 
-void FUN_1424ec590(MovementControllerAI*)
+// src: PC_PDB_2019 0x1424ec590
+void MovementControllerAI::Init()
 {
 }
 }   // namespace f4m_1424ec590

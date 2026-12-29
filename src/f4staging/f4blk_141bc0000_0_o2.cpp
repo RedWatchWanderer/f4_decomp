@@ -7,12 +7,25 @@
 
 // @f4 0x141bc02c0
 namespace f4m_141bc02c0 {
-void FUN_141bc9aa0();
+class NiStream;
 
-void FUN_141bc02c0(void)
+class NiAVObjectPalette
 {
-    FUN_141bc9aa0();
-    return;
+public:
+    virtual ~NiAVObjectPalette();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiDefaultAVObjectPalette : public NiAVObjectPalette
+{
+public:
+    virtual bool RegisterStreamables(NiStream& stream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bc02c0
+bool NiDefaultAVObjectPalette::RegisterStreamables(NiStream& stream)
+{
+    return NiAVObjectPalette::RegisterStreamables(stream);
 }
 }   // namespace f4m_141bc02c0
 
@@ -243,12 +256,20 @@ int FUN_141bc0930(Obj* self) { return self->m_a - self->m_b; }
 
 // @f4 0x141bc0940
 namespace f4m_141bc0940 {
-void FUN_141bc0520();
+class NiObject;
 
-void FUN_141bc0940(void)
+class NiDefaultAVObjectPalette
 {
-    FUN_141bc0520();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiDefaultAVObjectPalette {
+// src: PC_PDB_2019 0x141bc0940
+NiObject* Create()
+{
+    return NiDefaultAVObjectPalette::CreateObject();
+}
 }
 }   // namespace f4m_141bc0940
 

@@ -74,20 +74,29 @@ uint32_t FUN_1401ef130(Item* item)
 
 // @f4 0x1401ef1d0
 namespace f4m_1401ef1d0 {
-extern uint8_t DAT_1458df5e5;
-extern bool DAT_1458df5eb;
-extern bool DAT_1458df5ec;
+class TESObjectREFR;
 
-void FUN_14020a3a0(void*);
+namespace Workshop {
+struct ContextData;
+}
 
-void FUN_1401ef1d0(void*, void* object)
+extern bool DAT_1458df5e5;   // Workshop::bEnabled
+extern bool DAT_1458df5eb;   // Workshop::ExitSignaled
+extern bool DAT_1458df5ec;   // Workshop::AllowReentryOnExit
+
+namespace Workshop {
+void StartWorkshop(TESObjectREFR* apWorkshopRefr);
+
+// src: PC_PDB_2019 0x1401ef1d0
+void ToggleWorkshopMode(const ContextData& arContext, TESObjectREFR* apWorkshopRefr)
 {
-    if (DAT_1458df5e5 == 0) {
-        FUN_14020a3a0(object);
+    if (DAT_1458df5e5 == false) {
+        StartWorkshop(apWorkshopRefr);
         return;
     }
     DAT_1458df5eb = true;
     DAT_1458df5ec = true;
+}
 }
 }   // namespace f4m_1401ef1d0
 
@@ -108,11 +117,14 @@ void FUN_1401ef200(uint8_t enable)
 
 // @f4 0x1401ef270
 namespace f4m_1401ef270 {
-extern uint8_t DAT_1458df5e5;
+extern bool DAT_1458df5e5;   // Workshop::bEnabled
 
-uint32_t FUN_1401ef270()
+namespace Workshop {
+// src: PC_PDB_2019 0x1401ef270
+bool QEnabled()
 {
     return DAT_1458df5e5;
+}
 }
 }   // namespace f4m_1401ef270
 

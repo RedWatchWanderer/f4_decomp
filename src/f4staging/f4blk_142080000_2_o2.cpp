@@ -890,16 +890,40 @@ bool Scaleform::GFx::AS3::MovieRoot::CheckAvm()
 
 // @f4 0x142082fe0
 namespace f4m_142082fe0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142082fe0()
+namespace Scaleform {
+namespace GFx {
+class AvmSpriteBase
+{
+public:
+    virtual ~AvmSpriteBase();
+    virtual bool CheckCandidateListLevel(int) const;   // slot 33 in the game
+};
+
+// src: PC_PDB_2019 0x142082fe0
+bool AvmSpriteBase::CheckCandidateListLevel(int) const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142082fe0
 
 // @f4 0x142082ff0
 namespace f4m_142082ff0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142082ff0() {
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase;
+
+class DisplayList
+{
+public:
+    void CheckConsistency(DisplayObjectBase*) const;
+};
+
+// src: PC_PDB_2019 0x142082ff0
+void DisplayList::CheckConsistency(DisplayObjectBase*) const
+{
+}
+}
 }
 }   // namespace f4m_142082ff0

@@ -5,12 +5,26 @@
 
 // @f4 0x140bbd0e0
 namespace f4m_140bbd0e0 {
-extern void* DAT_145aa4278;
-void FUN_140d3b5c0(void*);
+class Main;
 
-void FUN_140bbd0e0()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d3b5c0(DAT_145aa4278);
+public:
+    void RequestQuitGame();
+};
+
+class StartMenuBase
+{
+protected:
+    void QuitToDesktop();
+};
+
+// src: PC_PDB_2019 0x140bbd0e0
+void StartMenuBase::QuitToDesktop()
+{
+    DAT_145aa4278->RequestQuitGame();
 }
 }   // namespace f4m_140bbd0e0
 

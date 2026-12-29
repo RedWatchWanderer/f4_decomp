@@ -898,10 +898,18 @@ void* FUN_140029b80()
 
 // @f4 0x140029b90
 namespace f4m_140029b90 {
-extern unsigned char DAT_145a03000[];
+class BSFixedString;
 
-// Hands out the address of the registry block.
-void* FUN_140029b90()
+extern const BSFixedString DAT_145a03000;   // kPackageDataObjectListTypeName
+
+class BGSPackageDataObjectList
+{
+public:
+    static const BSFixedString& QTypeS();
+};
+
+// src: PC_PDB_2019 0x140029b90
+const BSFixedString& BGSPackageDataObjectList::QTypeS()
 {
     return DAT_145a03000;
 }

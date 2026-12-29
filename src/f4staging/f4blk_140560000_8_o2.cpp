@@ -271,20 +271,19 @@ uint32_t BGSIdleMarker::FUN_140568410()
 
 // @f4 0x140568420
 namespace f4m_140568420 {
-struct Object;
-
-struct Object
+class BGSIdleCollection
 {
-	char pad00[0x8];
-	unsigned char u8;
+public:
+    virtual ~BGSIdleCollection();
+    bool GetNoSandboxAllowed() const;
+
+    unsigned char cIdleFlags;   // 0x8
 };
 
-
-
-unsigned int FUN_140568420(Object* apThis)
+// src: PC_PDB_2019 0x140568420
+bool BGSIdleCollection::GetNoSandboxAllowed() const
 {
-
-	return (apThis->u8 >> 4) & 1;
+    return (cIdleFlags >> 4) & 1;
 }
 }   // namespace f4m_140568420
 
@@ -713,12 +712,23 @@ void FUN_1405687d0()
 
 // @f4 0x140568820
 namespace f4m_140568820 {
-void FUN_140152130();
-
-void FUN_140568820(void)
+class TESForm
 {
-    FUN_140152130();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+class BGSKeyword : public TESForm
+{
+public:
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140568820
+void BGSKeyword::InitializeData()
+{
+    TESForm::InitializeData();
 }
 }   // namespace f4m_140568820
 

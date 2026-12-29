@@ -153,23 +153,29 @@ Obj* FUN_1428339f0(Obj* self) { return (Obj*)((char*)self + 0x218); }
 
 // @f4 0x142833a00
 namespace f4m_142833a00 {
-// An object with a pointer at +0x38.
-struct Holder_142833a00
+namespace BSGraphics {
+class Texture;
+}
+
+class NiTexture
 {
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* m_value;  // 38
+public:
+    virtual ~NiTexture();
+
+    char pad08[0x30];
+    BSGraphics::Texture* pRendererTexture;   // 0x38
 };
 
-// Returns the object's pointer at +0x38, or null when there is no object.
-void* FUN_142833a00(const Holder_142833a00* a_holder)
+class BSShader
 {
-	return a_holder ? a_holder->m_value : 0;
+public:
+    static BSGraphics::Texture* QBSGraphicsTexture(NiTexture* apTexture);
+};
+
+// src: PC_PDB_2019 0x142833a00
+BSGraphics::Texture* BSShader::QBSGraphicsTexture(NiTexture* apTexture)
+{
+    return apTexture ? apTexture->pRendererTexture : 0;
 }
 }   // namespace f4m_142833a00
 

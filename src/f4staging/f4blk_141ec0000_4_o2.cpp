@@ -57,13 +57,25 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 
 // @f4 0x141ec4070
 namespace f4m_141ec4070 {
-extern const float DAT_142c865c4;  // the value for kind 0
-extern const float DAT_142e0a4e8;  // the value for kind 1
+extern const float DAT_142c865c4;   // 0.0078125f
+extern const float DAT_142e0a4e8;   // 3.0517578e-05f
 
-// Returns the constant for kind 0 or 1, and 0 for every other kind.
-float FUN_141ec4070(int kind)
+class hkaSplineCompressedAnimation
 {
-    switch (kind) {
+public:
+    struct TrackCompressionParams
+    {
+        enum ScalarQuantization : int;
+
+        static float approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization type);
+    };
+
+};
+
+// src: PC_PDB_2019 0x141ec4070
+float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization type)
+{
+    switch (type) {
     case 0:
         return DAT_142c865c4;
     case 1:
@@ -675,8 +687,15 @@ int hkaSplineCompressedAnimation::getNumOriginalFrames() const
 
 // @f4 0x141ec4ec0
 namespace f4m_141ec4ec0 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_141ec4ec0()
+class hkaSplineCompressedAnimation
+{
+public:
+    virtual ~hkaSplineCompressedAnimation();
+    virtual int getNumDataChunks(unsigned int frame, float delta) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141ec4ec0
+int hkaSplineCompressedAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 3;
 }

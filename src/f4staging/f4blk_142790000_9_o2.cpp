@@ -372,14 +372,23 @@ Object* FUN_142799310(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
 
 // @f4 0x142799b50
 namespace f4m_142799b50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+namespace BSScript {
+struct ILoader;
+
+class LinkerProcessor
+{
+public:
+    virtual ~LinkerProcessor();
+    virtual void SetLoader(ILoader* apNewLoader);   // slot 2 in the game
+
+    char pad08[0x10];
+    ILoader* pLoader;   // 0x18
 };
 
-void FUN_142799b50(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x142799b50
+void LinkerProcessor::SetLoader(ILoader* apNewLoader)
+{
+    pLoader = apNewLoader;
+}
 }
 }   // namespace f4m_142799b50

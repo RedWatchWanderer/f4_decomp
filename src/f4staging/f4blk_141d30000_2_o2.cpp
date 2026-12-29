@@ -3929,17 +3929,33 @@ void RenderTargetManager::SetCSUnorderedAccessTarget(unsigned int aIndex, int aT
 
 // @f4 0x141d328c0
 namespace f4m_141d328c0 {
-// Does nothing (an empty override or callback).
-void FUN_141d328c0()
+namespace BSGraphics {
+class RenderTargetManager
 {
+public:
+    void DecompressDepthStencilTarget(int aTarget);
+};
+
+// src: PC_PDB_2019 0x141d328c0
+void RenderTargetManager::DecompressDepthStencilTarget(int aTarget)
+{
+}
 }
 }   // namespace f4m_141d328c0
 
 // @f4 0x141d328d0
 namespace f4m_141d328d0 {
-// Does nothing (an empty override or callback).
-void FUN_141d328d0()
+namespace BSGraphics {
+class RenderTargetManager
 {
+public:
+    void ResummarizeHTileDepthStencilTarget(int aTarget);
+};
+
+// src: PC_PDB_2019 0x141d328d0
+void RenderTargetManager::ResummarizeHTileDepthStencilTarget(int aTarget)
+{
+}
 }
 }   // namespace f4m_141d328d0
 
@@ -4398,17 +4414,33 @@ bool FUN_141d32d40(const Object_141d32d40* object, int i)
 
 // @f4 0x141d32d60
 namespace f4m_141d32d60 {
-// Does nothing (an empty override or callback).
-void FUN_141d32d60()
+namespace BSGraphics {
+class RenderTargetManager
 {
+public:
+    void SyncRenderTarget(int aTarget, unsigned int aSlot);
+};
+
+// src: PC_PDB_2019 0x141d32d60
+void RenderTargetManager::SyncRenderTarget(int aTarget, unsigned int aSlot)
+{
+}
 }
 }   // namespace f4m_141d32d60
 
 // @f4 0x141d32d70
 namespace f4m_141d32d70 {
-// Does nothing (an empty override or callback).
-void FUN_141d32d70()
+namespace BSGraphics {
+class RenderTargetManager
 {
+public:
+    void SyncDepthTarget(int aDepthTarget);
+};
+
+// src: PC_PDB_2019 0x141d32d70
+void RenderTargetManager::SyncDepthTarget(int aDepthTarget)
+{
+}
 }
 }   // namespace f4m_141d32d70
 

@@ -6,12 +6,23 @@
 
 // @f4 0x141d9a7a0
 namespace f4m_141d9a7a0 {
-// Keeps the strongest impulse: when the new magnitude beats the stored one (+0x30C), stores it with its time (+0x310).
-void FUN_141d9a7a0(char* object, float impulse, float time)
+class bhkCharacterController
 {
-    if (fabsf(impulse) > fabsf(*reinterpret_cast<float*>(object + 0x30C))) {
-        *reinterpret_cast<float*>(object + 0x30C) = impulse;
-        *reinterpret_cast<float*>(object + 0x310) = time;
+public:
+    virtual ~bhkCharacterController();
+    void SetRotationModifier(float afRotationMod, float afTime);
+
+    char pad08[0x304];
+    float fRotMod;   // 0x30C
+    float fRotModTime;   // 0x310
+};
+
+// src: PC_PDB_2019 0x141d9a7a0
+void bhkCharacterController::SetRotationModifier(float afRotationMod, float afTime)
+{
+    if (fabsf(afRotationMod) > fabsf(fRotMod)) {
+        fRotMod = afRotationMod;
+        fRotModTime = afTime;
     }
 }
 }   // namespace f4m_141d9a7a0

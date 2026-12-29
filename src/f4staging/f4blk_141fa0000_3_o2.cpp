@@ -111,40 +111,20 @@ int32_t FUN_141fa3480(uint8_t* self)
 
 // @f4 0x141fa34d0
 namespace f4m_141fa34d0 {
-struct Record_141fa34d0
+class hkaLosslessCompressedAnimation
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    int value;
+public:
+    virtual ~hkaLosslessCompressedAnimation();
+    virtual int getNumOriginalFrames() const;   // slot 9 in the game
+
+    char pad08[0xd0];
+    int m_numFrames;   // 0xD8
 };
-int FUN_141fa34d0(const Record_141fa34d0* record)
+
+// src: PC_PDB_2019 0x141fa34d0
+int hkaLosslessCompressedAnimation::getNumOriginalFrames() const
 {
-    return record->value;
+    return m_numFrames;
 }
 }   // namespace f4m_141fa34d0
 

@@ -837,8 +837,20 @@ void BGSParticleArrayAttach::CollectEmitterPolicy::Reset()
 
 // @f4 0x140175e70
 namespace f4m_140175e70 {
-// Does nothing (an empty override or callback).
-void FUN_140175e70()
+class BGSParticleArrayAttach
+{
+public:
+    class EmitterPolicy
+    {
+    public:
+        virtual ~EmitterPolicy();
+        virtual void Reset();   // slot 2 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x140175e70
+void BGSParticleArrayAttach::EmitterPolicy::Reset()
 {
 }
 }   // namespace f4m_140175e70

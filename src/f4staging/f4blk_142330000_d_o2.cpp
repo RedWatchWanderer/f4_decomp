@@ -82,29 +82,111 @@ uint64_t FUN_14233d0a0(uint64_t arg1, uint32_t arg2)
 
 // @f4 0x14233d110
 namespace f4m_14233d110 {
-struct Record_14233d110
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+class DepthStencilBuffer;
+}
+}
+}
+
+namespace Scaleform {
+class RefCountImplCore
 {
-    int unk00;
-    int unk04;
-    int unk08;
+public:
+    virtual ~RefCountImplCore();
+
+    volatile int RefCount;   // 0x8
 };
-void FUN_14233d110(Record_14233d110* record)
+
+class RefCountVImpl : public RefCountImplCore
 {
-    ++record->unk08;
+};
+}
+
+namespace Scaleform {
+namespace Render {
+class RenderBuffer : public Scaleform::RefCountVImpl
+{
+};
+
+class DepthStencilBuffer : public RenderBuffer
+{
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+class DepthStencilBuffer : public Scaleform::Render::DepthStencilBuffer
+{
+public:
+    virtual void AddRef();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14233d110
+void DepthStencilBuffer::AddRef()
+{
+    ++RefCount;
+}
+}
+}
 }
 }   // namespace f4m_14233d110
 
 // @f4 0x14233d120
 namespace f4m_14233d120 {
-struct Record_14233d120
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+class RenderTarget;
+}
+}
+}
+
+namespace Scaleform {
+class RefCountImplCore
 {
-    int unk00;
-    int unk04;
-    int unk08;
+public:
+    virtual ~RefCountImplCore();
+
+    volatile int RefCount;   // 0x8
 };
-void FUN_14233d120(Record_14233d120* record)
+
+class RefCountVImpl : public RefCountImplCore
 {
-    ++record->unk08;
+};
+}
+
+namespace Scaleform {
+namespace Render {
+class RenderBuffer : public Scaleform::RefCountVImpl
+{
+};
+
+class RenderTarget : public RenderBuffer
+{
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+class RenderTarget : public Scaleform::Render::RenderTarget
+{
+public:
+    virtual void AddRef();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14233d120
+void RenderTarget::AddRef()
+{
+    ++RefCount;
+}
+}
+}
 }
 }   // namespace f4m_14233d120
 
@@ -118,12 +200,28 @@ uint32_t MultiplyTwoComponents(const uint32_t* components) {
 
 // @f4 0x14233d140
 namespace f4m_14233d140 {
-void FUN_14233df60(void*, int);
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+enum RBCacheListType { RBCL_Uncached, RBCL_InUse, RBCL_ThisFrame, RBCL_PrevFrame, RBCL_LRU, RBCL_Reuse_ThisFrame, RBCL_Reuse_LRU, RBCL_ItemCount };
 
-void FUN_14233d140(void* apArg1)
+class RenderBufferManager
 {
-    FUN_14233df60(apArg1, 6);
-    FUN_14233df60(apArg1, 4);
+public:
+    virtual ~RenderBufferManager();
+    virtual void BeginFrame();   // slot 3 in the game
+protected:
+    void evictOverReuseLimit(RBCacheListType ltype);
+};
+
+// src: PC_PDB_2019 0x14233d140
+void RenderBufferManager::BeginFrame()
+{
+    evictOverReuseLimit(RBCL_Reuse_LRU);
+    evictOverReuseLimit(RBCL_LRU);
+}
+}
+}
 }
 }   // namespace f4m_14233d140
 
@@ -447,41 +545,32 @@ void* FUN_14233d7c0(Getter14233d7c0* self) {
 
 // @f4 0x14233d7d0
 namespace f4m_14233d7d0 {
-struct Record_14233d7d0
+namespace Scaleform {
+namespace Render {
+enum RenderTargetStatus : int;
+}
+}
+
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+class RenderTarget
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
+public:
+    virtual ~RenderTarget();
+    virtual Scaleform::Render::RenderTargetStatus GetStatus() const;   // slot 4 in the game
+
+    char pad08[0x68];
+    Scaleform::Render::RenderTargetStatus RTStatus;   // 0x70
 };
-int FUN_14233d7d0(const Record_14233d7d0* record)
+
+// src: PC_PDB_2019 0x14233d7d0
+Scaleform::Render::RenderTargetStatus RenderTarget::GetStatus() const
 {
-    return record->unk70;
+    return RTStatus;
+}
+}
+}
 }
 }   // namespace f4m_14233d7d0
 

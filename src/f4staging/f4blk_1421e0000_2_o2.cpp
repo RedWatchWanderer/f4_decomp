@@ -31,12 +31,22 @@ int FUN_1421e2530(Object* apArg1)
 
 // @f4 0x1421e2a20
 namespace f4m_1421e2a20 {
-void FUN_1421e3040();
-
-void FUN_1421e2a20(void)
+namespace Scaleform {
+namespace Render {
+class TreeCacheShapeLayer
 {
-    FUN_1421e3040();
-    return;
+public:
+    virtual ~TreeCacheShapeLayer();
+    void updateSortKey();
+    virtual void propagate3DFlag(unsigned int parent3D);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x1421e2a20
+void TreeCacheShapeLayer::propagate3DFlag(unsigned int parent3D)
+{
+    updateSortKey();
+}
+}
 }
 }   // namespace f4m_1421e2a20
 
@@ -475,20 +485,39 @@ void TreeCacheShapeLayer::propagateEdgeAA(EdgeAAMode parentEdgeAA)
 
 // @f4 0x1421e2ac0
 namespace f4m_1421e2ac0 {
-void FUN_1421e3040(void* self);
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
+{
+public:
+    virtual ~TreeCacheNode();
 
-struct Object_1421e2ac0 {
-    uint8_t pad0[0x4a];
-    uint16_t flags;
+    char pad08[0x42];
+    unsigned short Flags;   // 0x4A
 };
 
-void FUN_1421e2ac0(Object_1421e2ac0* self, uint32_t value) {
-    uint32_t oldFlags = self->flags;
-    uint32_t newFlags = (oldFlags & 0xffffffbf) | value;
+class TreeCacheMeshBase : public TreeCacheNode
+{
+};
+
+class TreeCacheShapeLayer : public TreeCacheMeshBase
+{
+public:
+    void updateSortKey();
+    virtual void propagateMaskFlag(unsigned int partOfMask);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1421e2ac0
+void TreeCacheShapeLayer::propagateMaskFlag(unsigned int partOfMask)
+{
+    uint32_t oldFlags = Flags;
+    uint32_t newFlags = (oldFlags & 0xffffffbf) | partOfMask;
     if (newFlags != oldFlags) {
-        self->flags = (uint16_t)newFlags;
-        FUN_1421e3040(self);
+        Flags = (uint16_t)newFlags;
+        updateSortKey();
     }
+}
+}
 }
 }   // namespace f4m_1421e2ac0
 

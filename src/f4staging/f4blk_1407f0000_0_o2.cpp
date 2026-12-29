@@ -870,20 +870,22 @@ void* FUN_1407f0cc0(void* object)
 
 // @f4 0x1407f0cd0
 namespace f4m_1407f0cd0 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+class BGSStoryManagerBranchNode;
+
+class BGSStoryManagerNodeBase
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+public:
+    virtual ~BGSStoryManagerNodeBase();
+    BGSStoryManagerBranchNode* QParent() const;
+
+    char pad08[0x20];
+    BGSStoryManagerBranchNode* pParent;   // 0x28
 };
 
-uint64_t FUN_1407f0cd0(Word28Holder* object)
+// src: PC_PDB_2019 0x1407f0cd0
+BGSStoryManagerBranchNode* BGSStoryManagerNodeBase::QParent() const
 {
-    return object->unk28;
+    return pParent;
 }
 }   // namespace f4m_1407f0cd0
 

@@ -899,9 +899,22 @@ void SmallArray_1408a8b50::FUN_1408a8b50(bool a_freeMemory)
 
 // @f4 0x1408a8b90
 namespace f4m_1408a8b90 {
-void FUN_1408a8b90(void* rcx)
+class CombatController;
+
+class CombatArea
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+public:
+    virtual ~CombatArea();
+    virtual void ClearCombatController();   // slot 13 in the game
+
+    char pad08[0x8];
+    CombatController* pCombatController;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1408a8b90
+void CombatArea::ClearCombatController()
+{
+    pCombatController = NULL;
 }
 }   // namespace f4m_1408a8b90
 

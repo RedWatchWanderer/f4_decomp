@@ -516,19 +516,34 @@ void BGSExplosion::UnClone3D(TESObjectREFR* requester)
 
 // @f4 0x1402edb00
 namespace f4m_1402edb00 {
-struct Object;
+enum SOUND_LEVEL : int;
 
-struct Object
+struct BGSExplosionData
 {
-	char pad00[0x138];
-	unsigned int u138;
+    char pad00[0x60];
+    SOUND_LEVEL eSoundLevel;   // 0x60
 };
 
-void FUN_14065cb60(unsigned int, float);
-
-void FUN_1402edb00(Object* apThis)
+class AiFormulas
 {
-	FUN_14065cb60(apThis->u138, 1.0f);
+public:
+    static int GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelMult);
+};
+
+class BGSExplosion
+{
+public:
+    virtual ~BGSExplosion();
+    int GetSoundLevelValue() const;
+
+    char pad08[0xd0];
+    BGSExplosionData Data;   // 0xD8
+};
+
+// src: PC_PDB_2019 0x1402edb00
+int BGSExplosion::GetSoundLevelValue() const
+{
+    return AiFormulas::GetSoundLevelValue(Data.eSoundLevel, 1.0f);
 }
 }   // namespace f4m_1402edb00
 

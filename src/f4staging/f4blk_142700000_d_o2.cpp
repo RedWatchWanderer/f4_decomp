@@ -174,23 +174,37 @@ void** FUN_14270d360(Object_14270d360* object, void** result)
 
 // @f4 0x14270d380
 namespace f4m_14270d380 {
-// A record whose word-sized counter sits at offset 0x3a.
-struct WordCountedRecordA {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t count;
+namespace BSScript {
+namespace Internal {
+class VDescTable
+{
+public:
+    char pad00[0xa];
+    unsigned short usTotalEntries;   // 0xA
+};
+}
+}
+
+namespace BSScript {
+namespace NF_util {
+class NativeFunctionBase
+{
+public:
+    virtual unsigned int GetParamCount() const;   // slot 5 in the game
+protected:
+    virtual ~NativeFunctionBase();
+
+public:
+    char pad08[0x28];
+    BSScript::Internal::VDescTable kDescTable;   // 0x30
 };
 
-// Returns the record's word-sized counter.
-uint16_t FUN_14270d380(WordCountedRecordA* self)
+// src: PC_PDB_2019 0x14270d380
+unsigned int NativeFunctionBase::GetParamCount() const
 {
-    return self->count;
+    return kDescTable.usTotalEntries;
+}
+}
 }
 }   // namespace f4m_14270d380
 
@@ -214,23 +228,37 @@ void FUN_14270d390(Object* apArg1)
 
 // @f4 0x14270d3a0
 namespace f4m_14270d3a0 {
-// A record whose word-sized counter sits at offset 0x3a.
-struct WordCountedRecordB {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t count;
+namespace BSScript {
+namespace Internal {
+class VDescTable
+{
+public:
+    char pad00[0xa];
+    unsigned short usTotalEntries;   // 0xA
+};
+}
+}
+
+namespace BSScript {
+namespace NF_util {
+class NativeFunctionBase
+{
+public:
+    virtual unsigned int GetStackFrameSize() const;   // slot 7 in the game
+protected:
+    virtual ~NativeFunctionBase();
+
+public:
+    char pad08[0x28];
+    BSScript::Internal::VDescTable kDescTable;   // 0x30
 };
 
-// Returns the record's word-sized counter.
-uint16_t FUN_14270d3a0(WordCountedRecordB* self)
+// src: PC_PDB_2019 0x14270d3a0
+unsigned int NativeFunctionBase::GetStackFrameSize() const
 {
-    return self->count;
+    return kDescTable.usTotalEntries;
+}
+}
 }
 }   // namespace f4m_14270d3a0
 
@@ -251,23 +279,26 @@ bool GetIsNative(const NativeFunctionBase*)
 
 // @f4 0x14270d3c0
 namespace f4m_14270d3c0 {
-// A record whose byte-sized flag sits at offset 0x40.
-struct FlaggedRecord {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t flag;
+namespace BSScript {
+namespace NF_util {
+class NativeFunctionBase
+{
+public:
+    virtual bool GetIsStatic() const;   // slot 9 in the game
+protected:
+    virtual ~NativeFunctionBase();
+
+public:
+    char pad08[0x38];
+    bool bStatic;   // 0x40
 };
 
-// Returns the record's byte-sized flag.
-uint8_t FUN_14270d3c0(FlaggedRecord* self)
+// src: PC_PDB_2019 0x14270d3c0
+bool NativeFunctionBase::GetIsStatic() const
 {
-    return self->flag;
+    return bStatic;
+}
+}
 }
 }   // namespace f4m_14270d3c0
 
@@ -374,11 +405,23 @@ BSFixedString* NativeFunctionBase::GetSourceFile()
 
 // @f4 0x14270d430
 namespace f4m_14270d430 {
-// Clears the output count and answers false.
-bool FUN_14270d430(void* object, void* argument, uint32_t* count)
+namespace BSScript {
+namespace NF_util {
+class NativeFunctionBase
 {
-    *count = 0;
+public:
+    virtual bool TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const;   // slot 17 in the game
+protected:
+    virtual ~NativeFunctionBase();
+};
+
+// src: PC_PDB_2019 0x14270d430
+bool NativeFunctionBase::TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const
+{
+    aruiLineNumber = 0;
     return false;
+}
+}
 }
 }   // namespace f4m_14270d430
 

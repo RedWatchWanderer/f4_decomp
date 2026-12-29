@@ -352,11 +352,19 @@ Object* FUN_141f89d90(Object* apThis)
 
 // @f4 0x141f89db0
 namespace f4m_141f89db0 {
-class hclAction;
+enum hclActionSpuDispatchId { HCL_SPU_ACTION_NOT_IMPLEMENTED, HCL_SPU_ACTION_SIMPLE_WIND, HCL_SPU_ACTION_USER_START = 100 };
 
-int FUN_141f89db0(const hclAction*)
+class hclAction
 {
-    return 0;
+public:
+    virtual ~hclAction();
+    virtual hclActionSpuDispatchId getSpuDispatchId() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141f89db0
+hclActionSpuDispatchId hclAction::getSpuDispatchId() const
+{
+    return HCL_SPU_ACTION_NOT_IMPLEMENTED;
 }
 }   // namespace f4m_141f89db0
 
@@ -507,9 +515,15 @@ unsigned char* FUN_141f89ea0(const void* context, unsigned char* value)
 
 // @f4 0x141f89eb0
 namespace f4m_141f89eb0 {
-class hclStandardLinkConstraintSet;
+class hclStandardLinkConstraintSet
+{
+public:
+    virtual ~hclStandardLinkConstraintSet();
+    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
+};
 
-unsigned int FUN_141f89eb0(const hclStandardLinkConstraintSet*)
+// src: PC_PDB_2019 0x141f89eb0
+unsigned int hclStandardLinkConstraintSet::spuElfsSupported() const
 {
     return 1u;
 }

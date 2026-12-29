@@ -122,9 +122,19 @@ void* FUN_141d66700(void* value)
 
 // @f4 0x141d66710
 namespace f4m_141d66710 {
-// Does nothing (an empty override or callback).
-void FUN_141d66710()
+class NiCloningProcess;
+
+namespace BSConnectPoint {
+class Children
 {
+public:
+    void CopyMembers(Children*, NiCloningProcess&);
+};
+
+// src: PC_PDB_2019 0x141d66710
+void Children::CopyMembers(Children*, NiCloningProcess&)
+{
+}
 }
 }   // namespace f4m_141d66710
 
@@ -157,12 +167,27 @@ extern "C" void FUN_141d66840(Cls_141d66840* self, Arg_141d66840* arg)
 
 // @f4 0x141d668a0
 namespace f4m_141d668a0 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141d668a0(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+namespace BSConnectPoint {
+class Children : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141d668a0
+bool Children::RegisterStreamables(NiStream& arStream)
+{
+    return NiExtraData::RegisterStreamables(arStream);
+}
 }
 }   // namespace f4m_141d668a0
 
@@ -384,12 +409,27 @@ void Children::SaveBinary(NiStream& stream)
 
 // @f4 0x141d66960
 namespace f4m_141d66960 {
-void FUN_141b964e0();
+class NiObject;
 
-void FUN_141d66960(void)
+class NiExtraData
 {
-    FUN_141b964e0();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+namespace BSConnectPoint {
+class Children : public NiExtraData
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141d66960
+bool Children::IsEqual(NiObject* apObject)
+{
+    return NiExtraData::IsEqual(apObject);
+}
 }
 }   // namespace f4m_141d66960
 

@@ -533,12 +533,22 @@ void* FUN_142570800(StandInStruct* obj)
 
 // @f4 0x142570810
 namespace f4m_142570810 {
-struct Obj {
-    char m_pad_0x0[0x8734];
-    int m_value;
+namespace bnet {
+class UgcContent
+{
+public:
+    int GetCreationClubCatalogItemId() const;
+
+    char pad00[0x8734];
+    int m_cc_catalogItemId;   // 0x8734
 };
 
-int FUN_142570810(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x142570810
+int UgcContent::GetCreationClubCatalogItemId() const
+{
+    return m_cc_catalogItemId;
+}
+}
 }   // namespace f4m_142570810
 
 // @f4 0x142570820
@@ -880,17 +890,23 @@ uint32_t FUN_142570e80(const void* self)
 
 // @f4 0x142570e90
 namespace f4m_142570e90 {
-struct FlagByteView142570e90
+namespace bnet {
+namespace VCCS {
+class Price
 {
-    void *field00;
-    void *field08;
-    void *field10;
-    uint8_t value;
+public:
+    bool IsOnSale() const;
+
+    char pad00[0x18];
+    bool m_isOnSale;   // 0x18
 };
 
-uint8_t FUN_142570e90(const FlagByteView142570e90 *object)
+// src: PC_PDB_2019 0x142570e90
+bool Price::IsOnSale() const
 {
-    return object->value;
+    return m_isOnSale;
+}
+}
 }
 }   // namespace f4m_142570e90
 

@@ -383,9 +383,25 @@ void FUN_1400c3d30(uint64_t arg1)
 
 // @f4 0x1400c3d50
 namespace f4m_1400c3d50 {
-extern "C" void FUN_140f1d3f0(void* buffer);
+class BGSLoadFormBuffer;
+
+class RefrInteraction
+{
+public:
+    static void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class ExtraInteraction
+{
+public:
+    static void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
 // src: PC_PDB_2019 0x1400c3d50
-void FUN_1400c3d50(void* buffer) { FUN_140f1d3f0(buffer); }
+void ExtraInteraction::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    RefrInteraction::LoadGame(apLoadGameBuffer);
+}
 }   // namespace f4m_1400c3d50
 
 // @f4 0x1400c3d60

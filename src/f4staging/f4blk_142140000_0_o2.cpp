@@ -164,22 +164,66 @@ void EntryTable::NextSnapshot(Snapshot* pnewSnapshot)
 
 // @f4 0x142140500
 namespace f4m_142140500 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142140500() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class ContextCaptureNotify
+{
+public:
+    virtual ~ContextCaptureNotify();
+    virtual void OnCapture();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142140500
+void ContextCaptureNotify::OnCapture()
+{
+}
+}
+}
 }
 }   // namespace f4m_142140500
 
 // @f4 0x142140510
 namespace f4m_142140510 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142140510() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class RenderNotify;
+
+class ContextCaptureNotify
+{
+public:
+    virtual ~ContextCaptureNotify();
+    virtual void OnNextCapture(RenderNotify* notify);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142140510
+void ContextCaptureNotify::OnNextCapture(RenderNotify* notify)
+{
+}
+}
+}
 }
 }   // namespace f4m_142140510
 
 // @f4 0x142140520
 namespace f4m_142140520 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142140520() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class ContextCaptureNotify
+{
+public:
+    virtual ~ContextCaptureNotify();
+    virtual void OnShutdown(bool waitFlag);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x142140520
+void ContextCaptureNotify::OnShutdown(bool waitFlag)
+{
+}
+}
+}
 }
 }   // namespace f4m_142140520
 
@@ -516,8 +560,21 @@ void FUN_142140de0(int64_t *argument1)
 
 // @f4 0x142140ea0
 namespace f4m_142140ea0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142140ea0() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+class Context
+{
+public:
+    void SetCaptureThreadId(void* captureThreadId);
+};
+
+// src: PC_PDB_2019 0x142140ea0
+void Context::SetCaptureThreadId(void* captureThreadId)
+{
+}
+}
+}
 }
 }   // namespace f4m_142140ea0
 

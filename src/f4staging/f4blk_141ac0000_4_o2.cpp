@@ -1559,9 +1559,18 @@ void FUN_141ac4f90(Owner_141ac4f90* unused, Owner_141ac4f90* owner, uint64_t* so
 
 // @f4 0x141ac4ff0
 namespace f4m_141ac4ff0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_141ac4ff0()
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerRefPtrLayoutHandler
+{
+public:
+    virtual ~hkTrackerRefPtrLayoutHandler();
+    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141ac4ff0
+unsigned __int64 hkTrackerRefPtrLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }

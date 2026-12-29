@@ -1583,9 +1583,18 @@ void * hkbPoseMatchingGeneratorInternalState::operator new(unsigned __int64, voi
 
 // @f4 0x141de5ce0
 namespace f4m_141de5ce0 {
-extern unsigned char DAT_1465687a0[];
+class hkClass;
 
-void* FUN_141de5ce0()
+extern const hkClass DAT_1465687a0;   // hkbPoweredRagdollControlsModifierClass
+
+class hkbPoweredRagdollControlsModifier
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de5ce0
+const hkClass& hkbPoweredRagdollControlsModifier::staticClass()
 {
     return DAT_1465687a0;
 }

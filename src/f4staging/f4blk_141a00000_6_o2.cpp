@@ -563,11 +563,28 @@ uint32_t FUN_141a06710(int64_t *argument1,uint32_t argument2)
 
 // @f4 0x141a06740
 namespace f4m_141a06740 {
-void FUN_141a06f10(void* a, void* b, void* c, void* d, void* e, uint32_t f);
+namespace hkbInternal {
+struct lua_State;
+}
 
-void FUN_141a06740(void* a, void* b, void* c, void* d, uint32_t stackArg)
+namespace hkbInternal {
+namespace hks {
+class InternString;
+
+class StringTable
 {
-    FUN_141a06f10(a, b, 0, c, d, stackArg);
+public:
+    InternString* internHashed(hkbInternal::lua_State* s, const char* data, unsigned __int64 length, unsigned int hash);
+private:
+    InternString* real_intern_inplace(hkbInternal::lua_State* s, InternString* new_str, const char* data, unsigned __int64 length, unsigned int hash);
+};
+
+// src: PC_PDB_2019 0x141a06740
+InternString* StringTable::internHashed(hkbInternal::lua_State* s, const char* data, unsigned __int64 length, unsigned int hash)
+{
+    return real_intern_inplace(s, NULL, data, length, hash);
+}
+}
 }
 }   // namespace f4m_141a06740
 

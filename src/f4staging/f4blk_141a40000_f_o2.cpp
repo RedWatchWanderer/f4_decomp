@@ -329,18 +329,26 @@ HksObject StructInst::getByString(HksObject key) const
 
 // @f4 0x141a4f3f0
 namespace f4m_141a4f3f0 {
-struct Object;
+namespace hkbInternal {
+namespace hks {
+struct Method;
 
-struct Object
+class CodeGenerator
 {
-    uint8_t pad0[0x7df0];
-    void* m7df0; // +0x7df0
+public:
+    virtual ~CodeGenerator();
+    virtual Method* getCompiledFunction();   // slot 146 in the game
+
+    char pad08[0x7de8];
+    Method* m_parseResult;   // 0x7DF0
 };
 
-
-void* FUN_141a4f3f0(Object* apArg1)
+// src: PC_PDB_2019 0x141a4f3f0
+Method* CodeGenerator::getCompiledFunction()
 {
-    return apArg1->m7df0;
+    return m_parseResult;
+}
+}
 }
 }   // namespace f4m_141a4f3f0
 
@@ -370,18 +378,27 @@ const char* hks::getCompilerTypeName(int t)
 
 // @f4 0x141a4f410
 namespace f4m_141a4f410 {
-struct Object;
+namespace hkbInternal {
+struct lua_State;
+}
 
-struct Object
+namespace hkbInternal {
+namespace hks {
+class Breakpoint
 {
-    uint8_t pad0[0x410];
-    void* m410; // +0x410
+public:
+    hkbInternal::lua_State* getCoroutine() const;
+
+    char pad00[0x410];
+    hkbInternal::lua_State* m_coroutine;   // 0x410
 };
 
-
-void* FUN_141a4f410(Object* apArg1)
+// src: PC_PDB_2019 0x141a4f410
+hkbInternal::lua_State* Breakpoint::getCoroutine() const
 {
-    return apArg1->m410;
+    return m_coroutine;
+}
+}
 }
 }   // namespace f4m_141a4f410
 
@@ -433,32 +450,39 @@ AllocationHeader* FUN_141a4f430(const void* apUnused, const ElementArray* apArra
 
 // @f4 0x141a4f440
 namespace f4m_141a4f440 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class Preprocessor
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+public:
+    class PreprocessorStateProxy
+    {
+    public:
+        virtual ~PreprocessorStateProxy();
+        virtual unsigned int getCurrentLine();   // slot 3 in the game
+
+        char pad08[0x18];
+        Preprocessor* m_owner;   // 0x20
+    };
+
+    struct Action
+    {
+        char pad00[0x4];
+        unsigned int m_currentLine;   // 0x4
+    };
+
+    virtual ~Preprocessor();
+
+    char pad08[0x50];
+    Preprocessor::Action* m_currentlyDispatchingAction;   // 0x58
 };
 
-struct Object2
+// src: PC_PDB_2019 0x141a4f440
+unsigned int Preprocessor::PreprocessorStateProxy::getCurrentLine()
 {
-    uint8_t pad0[0x58];
-    Object3* m58; // +0x58
-};
-
-struct Object3
-{
-    uint8_t pad0[0x4];
-    int m4; // +0x4
-};
-
-
-int FUN_141a4f440(Object* apArg1)
-{
-    return apArg1->m20->m58->m4;
+    return m_owner->m_currentlyDispatchingAction->m_currentLine;
+}
+}
 }
 }   // namespace f4m_141a4f440
 
@@ -979,32 +1003,39 @@ int64_t FUN_141a4f8a0(void)
 
 // @f4 0x141a4f8c0
 namespace f4m_141a4f8c0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class Preprocessor
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+public:
+    class PreprocessorStateProxy
+    {
+    public:
+        virtual ~PreprocessorStateProxy();
+        virtual unsigned int getLastLine();   // slot 5 in the game
+
+        char pad08[0x18];
+        Preprocessor* m_owner;   // 0x20
+    };
+
+    struct Action
+    {
+        char pad00[0x8];
+        unsigned int m_lastLine;   // 0x8
+    };
+
+    virtual ~Preprocessor();
+
+    char pad08[0x50];
+    Preprocessor::Action* m_currentlyDispatchingAction;   // 0x58
 };
 
-struct Object2
+// src: PC_PDB_2019 0x141a4f8c0
+unsigned int Preprocessor::PreprocessorStateProxy::getLastLine()
 {
-    uint8_t pad0[0x58];
-    Object3* m58; // +0x58
-};
-
-struct Object3
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-};
-
-
-int FUN_141a4f8c0(Object* apArg1)
-{
-    return apArg1->m20->m58->m8;
+    return m_owner->m_currentlyDispatchingAction->m_lastLine;
+}
+}
 }
 }   // namespace f4m_141a4f8c0
 
@@ -1077,20 +1108,23 @@ void * Object20::FUN_141a4f8e0()
 
 // @f4 0x141a4f8f0
 namespace f4m_141a4f8f0 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace hkbInternal {
+namespace hks {
+class LookaheadReader
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+public:
+    unsigned __int64 getLastReadSize() const;
+
+    char pad00[0x28];
+    unsigned __int64 m_lastReadSize;   // 0x28
 };
 
-uint64_t FUN_141a4f8f0(Word28Holder* object)
+// src: PC_PDB_2019 0x141a4f8f0
+unsigned __int64 LookaheadReader::getLastReadSize() const
 {
-    return object->unk28;
+    return m_lastReadSize;
+}
+}
 }
 }   // namespace f4m_141a4f8f0
 
@@ -1299,12 +1333,34 @@ namespace hkbInternal
 
 // @f4 0x141a4fe50
 namespace f4m_141a4fe50 {
-void FUN_141a2bea0();
+namespace hkbInternal {
+namespace hks {
+class InternString;
 
-void FUN_141a4fe50(void)
+class SimpleCompilerState
 {
-    FUN_141a2bea0();
-    return;
+public:
+    virtual ~SimpleCompilerState();
+    virtual InternString* getSourceName();   // slot 4 in the game
+};
+
+class Preprocessor
+{
+public:
+    class PreprocessorStateProxy : public SimpleCompilerState
+    {
+    public:
+        virtual InternString* getSourceName();   // slot 4 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141a4fe50
+InternString* Preprocessor::PreprocessorStateProxy::getSourceName()
+{
+    return SimpleCompilerState::getSourceName();
+}
+}
 }
 }   // namespace f4m_141a4fe50
 

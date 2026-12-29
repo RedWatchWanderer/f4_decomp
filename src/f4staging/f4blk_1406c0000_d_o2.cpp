@@ -165,12 +165,22 @@ bool BGSProcedureEat::FUN_1406cd230()
 
 // @f4 0x1406cd240
 namespace f4m_1406cd240 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
+class TESBoundObject;
+
+class AIProcess
+{
+public:
+    TESBoundObject* GetItemBeingUsed();
+
+    char pad00[0xa8];
+    TESBoundObject* pItemBeingUsed;   // 0xA8
 };
 
-void* FUN_1406cd240(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1406cd240
+TESBoundObject* AIProcess::GetItemBeingUsed()
+{
+    return pItemBeingUsed;
+}
 }   // namespace f4m_1406cd240
 
 // @f4 0x1406cd250

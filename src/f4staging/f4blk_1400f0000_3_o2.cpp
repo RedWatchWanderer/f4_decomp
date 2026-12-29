@@ -74,8 +74,15 @@ void FUN_1400f3080(Object* apThis, float afArg1)
 
 // @f4 0x1400f30c0
 namespace f4m_1400f30c0 {
-// Does nothing (an empty override or callback).
-void FUN_1400f30c0()
+class AttachDistant3DTask
+{
+public:
+    virtual ~AttachDistant3DTask();
+    virtual void Run();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1400f30c0
+void AttachDistant3DTask::Run()
 {
 }
 }   // namespace f4m_1400f30c0

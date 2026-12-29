@@ -56,17 +56,27 @@ void FUN_1405b2990(void* a, Object_1405b2990* obj, Form_1405b2990* form)
 
 // @f4 0x1405b2a10
 namespace f4m_1405b2a10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class BGSKeywordForm;
+
+class TESNPC
+{
+public:
+    class InstanceData
+    {
+    public:
+        virtual ~InstanceData();
+        virtual BGSKeywordForm* GetKeywordData() const;   // slot 1 in the game
+
+        char pad08[0x20];
+        BGSKeywordForm* pKeywords;   // 0x28
+    };
+
 };
 
-void* FUN_1405b2a10(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x1405b2a10
+BGSKeywordForm* TESNPC::InstanceData::GetKeywordData() const
+{
+    return pKeywords;
 }
 }   // namespace f4m_1405b2a10
 
@@ -125,15 +135,30 @@ void ClearNPCInstanceExtra(void *instance) {
 
 // @f4 0x1405b2ac0
 namespace f4m_1405b2ac0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+template <class T, class U>
+class BSTArray;
+class BSTArrayHeapAllocator;
+class EnchantmentItem;
+
+class TESNPC
+{
+public:
+    class InstanceData
+    {
+    public:
+        virtual ~InstanceData();
+        virtual BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* GetEnchantmentArray() const;   // slot 7 in the game
+
+        char pad08[0x10];
+        BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* pEnchantments;   // 0x18
+    };
+
 };
 
-void* FUN_1405b2ac0(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1405b2ac0
+BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* TESNPC::InstanceData::GetEnchantmentArray() const
+{
+    return pEnchantments;
 }
 }   // namespace f4m_1405b2ac0
 
@@ -227,16 +252,30 @@ void Holder_1405b2b60::FUN_1405b2b60()
 
 // @f4 0x1405b2c00
 namespace f4m_1405b2c00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+template <class T, class U>
+class BSTArray;
+class BGSMaterialSwap;
+class BSTArrayHeapAllocator;
+
+class TESNPC
+{
+public:
+    class InstanceData
+    {
+    public:
+        virtual ~InstanceData();
+        virtual BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* GetMaterialSwapArray() const;   // slot 10 in the game
+
+        char pad08[0x18];
+        BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* pMaterialSwapA;   // 0x20
+    };
+
 };
 
-void* FUN_1405b2c00(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1405b2c00
+BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* TESNPC::InstanceData::GetMaterialSwapArray() const
+{
+    return pMaterialSwapA;
 }
 }   // namespace f4m_1405b2c00
 
@@ -319,22 +358,25 @@ void FUN_1405b2ca0(Holder* holder)
 
 // @f4 0x1405b2d40
 namespace f4m_1405b2d40 {
-// src: reasoned name - one instance's data block whose scale field this accessor returns.
-class InstanceDataBlock
+class TESNPC
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    float unk30;
+    class InstanceData
+    {
+    public:
+        virtual ~InstanceData();
+        virtual float GetColorRemappingIndex() const;   // slot 16 in the game
+
+        char pad08[0x28];
+        float fColorRemappingIndex;   // 0x30
+    };
+
 };
 
-float FUN_1405b2d40(InstanceDataBlock* instance)
+// src: PC_PDB_2019 0x1405b2d40
+float TESNPC::InstanceData::GetColorRemappingIndex() const
 {
-    return instance->unk30;
+    return fColorRemappingIndex;
 }
 }   // namespace f4m_1405b2d40
 

@@ -596,9 +596,14 @@ void* FUN_1417d65f0(const View_1417d65f0* view, int index)
 
 // @f4 0x1417d6610
 namespace f4m_1417d6610 {
-class RealArrayView;
+struct RealArrayView
+{
+    virtual ~RealArrayView();
+    virtual void reserve(int);   // slot 3 in the game
+};
 
-void FUN_1417d6610(RealArrayView*)
+// src: PC_PDB_2019 0x1417d6610
+void RealArrayView::reserve(int)
 {
 }
 }   // namespace f4m_1417d6610
@@ -734,8 +739,18 @@ void VecArrayImplementation::reserve(int n)
 
 // @f4 0x1417d6750
 namespace f4m_1417d6750 {
-// Does nothing (an empty override or callback).
-void FUN_1417d6750()
+struct ArrayOfTuplesImplementation
+{
+    struct View
+    {
+        virtual ~View();
+        virtual void reserve(int n);   // slot 3 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d6750
+void ArrayOfTuplesImplementation::View::reserve(int n)
 {
 }
 }   // namespace f4m_1417d6750
@@ -1238,8 +1253,18 @@ void hkDataWorldDict::ObjectTracker::retractCastedObject(hkDataObjectDict* obj, 
 
 // @f4 0x1417d6990
 namespace f4m_1417d6990 {
-// Does nothing (an empty override or callback).
-void FUN_1417d6990()
+struct StructArrayImplementation
+{
+    struct Object
+    {
+        virtual ~Object();
+        virtual void selfDestruct();   // slot 32 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d6990
+void StructArrayImplementation::Object::selfDestruct()
 {
 }
 }   // namespace f4m_1417d6990
@@ -1601,17 +1626,23 @@ void RealArrayImplementation::setAll(const float* vals, int n)
 
 // @f4 0x1417d6cb0
 namespace f4m_1417d6cb0 {
-void* FUN_1416550a0(void* target, void* data, int bytes);
+struct RealArrayView
+{
+    virtual ~RealArrayView();
+    virtual void setAll(const float* vals, int n);   // slot 28 in the game
 
-struct View_1417d6cb0 {
-    char unk00[0x18];
-    void* target;  // 18
+    char pad08[0x10];
+    float* m_data;   // 0x18
 };
 
-// src: reasoned; FUN_1416550a0 on the target with the count scaled to bytes (4 per element). Name unknown.
-void* FUN_1417d6cb0(const View_1417d6cb0* view, void* data, int count)
+namespace hkString {
+void memCpy(void* dst, const void* src, int n);
+}
+
+// src: PC_PDB_2019 0x1417d6cb0
+void RealArrayView::setAll(const float* vals, int n)
 {
-    return FUN_1416550a0(view->target, data, count * 4);
+    hkString::memCpy(m_data, vals, n * 4);
 }
 }   // namespace f4m_1417d6cb0
 

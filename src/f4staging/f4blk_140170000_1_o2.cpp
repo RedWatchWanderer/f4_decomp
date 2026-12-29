@@ -438,15 +438,27 @@ void FUN_1401713f0()
 
 // @f4 0x140171450
 namespace f4m_140171450 {
-// src: reasoned name
-
-void FUN_140176230();
-void* FUN_141cc0c10();
-
-void* FUN_140171450()
+class BGSMultiTechniqueAttach
 {
-    FUN_140176230();
-    return FUN_141cc0c10();
+public:
+    static void Shutdown();
+};
+
+class BGSAttachTechniques
+{
+public:
+    static void KillSDM();
+};
+
+namespace BSAttachTechniques {
+void KillAll();
+}
+
+// src: PC_PDB_2019 0x140171450
+void BGSAttachTechniques::KillSDM()
+{
+    BGSMultiTechniqueAttach::Shutdown();
+    BSAttachTechniques::KillAll();
 }
 }   // namespace f4m_140171450
 

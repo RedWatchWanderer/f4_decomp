@@ -129,13 +129,21 @@ extern "C" OBJECT_TYPE FUN_140314120(const IFormFactory*)
 
 // @f4 0x140314130
 namespace f4m_140314130 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class BGSSoundDescriptorForm;
+
+class TESProduceForm
+{
+public:
+    virtual ~TESProduceForm();
+    void SetHarvestSound(BGSSoundDescriptorForm* apSound);
+
+    BGSSoundDescriptorForm* pHarvestSound;   // 0x8
 };
 
-void FUN_140314130(UnkObject* self, void* value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x140314130
+void TESProduceForm::SetHarvestSound(BGSSoundDescriptorForm* apSound)
+{
+    pHarvestSound = apSound;
 }
 }   // namespace f4m_140314130
 

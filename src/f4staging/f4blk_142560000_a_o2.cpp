@@ -486,13 +486,25 @@ void FUN_14256abb0(int64_t *a1,int64_t *a2)
 
 // @f4 0x14256ae30
 namespace f4m_14256ae30 {
-// Advances the 16-bit counter at +0x32; when it reaches the limit at +0x30 it wraps to 0 and sets the flag at +0x34.
-void FUN_14256ae30(char* object)
+class MovementErrorTracker
 {
-    uint16_t& counter = *reinterpret_cast<uint16_t*>(object + 0x32);
+private:
+    void IncrementCurrentIndex();
+
+public:
+    char pad00[0x30];
+    unsigned short ErrorBufferSize;   // 0x30
+    unsigned short ErrorFrameCurrentIndex;   // 0x32
+    bool Buffering;   // 0x34
+};
+
+// src: PC_PDB_2019 0x14256ae30
+void MovementErrorTracker::IncrementCurrentIndex()
+{
+    uint16_t& counter = ErrorFrameCurrentIndex;
     ++counter;
-    if (counter >= *reinterpret_cast<uint16_t*>(object + 0x30)) {
-        object[0x34] = 1;
+    if (counter >= ErrorBufferSize) {
+        Buffering = true;
         counter = 0;
     }
 }

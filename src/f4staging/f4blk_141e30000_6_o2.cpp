@@ -42,9 +42,15 @@ uint64_t FUN_141e36a60(uint8_t* a0)
 
 // @f4 0x141e36c30
 namespace f4m_141e36c30 {
-class hclSkinOperator;
+class hclSkinOperator
+{
+public:
+    virtual ~hclSkinOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e36c30(const hclSkinOperator*)
+// src: PC_PDB_2019 0x141e36c30
+unsigned int hclSkinOperator::spuElfsSupported() const
 {
     return 0x1u;
 }

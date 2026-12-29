@@ -106,35 +106,73 @@ BSClothUtils::BSInstantiationUtil::BSInstantiationUtil(NiAVObject* apCloth3d, BS
 
 // @f4 0x141dab3a0
 namespace f4m_141dab3a0 {
-void FUN_141dab720();
+class hclBuffer;
+class hclBufferDefinition;
 
-void FUN_141dab3a0(void)
+namespace BSClothUtils {
+class BSInstantiationUtil
 {
-    FUN_141dab720();
-    return;
+public:
+    virtual ~BSInstantiationUtil();
+    virtual hclBuffer* getUserDisplayBuffer(const hclBufferDefinition* apBufferDefinition);   // slot 4 in the game
+private:
+    hclBuffer* instantiateBSTriShapeBuffer(const hclBufferDefinition* apBufferDefinition);
+};
+
+// src: PC_PDB_2019 0x141dab3a0
+hclBuffer* BSInstantiationUtil::getUserDisplayBuffer(const hclBufferDefinition* apBufferDefinition)
+{
+    return instantiateBSTriShapeBuffer(apBufferDefinition);
+}
 }
 }   // namespace f4m_141dab3a0
 
 // @f4 0x141dab3b0
 namespace f4m_141dab3b0 {
-void FUN_141dab720();
+class hclBuffer;
+class hclBufferDefinition;
 
-void FUN_141dab3b0(void)
+namespace BSClothUtils {
+class BSInstantiationUtil
 {
-    FUN_141dab720();
-    return;
+public:
+    virtual ~BSInstantiationUtil();
+    virtual hclBuffer* getUserStaticBuffer(const hclBufferDefinition* apBufferDefinition);   // slot 5 in the game
+private:
+    hclBuffer* instantiateBSTriShapeBuffer(const hclBufferDefinition* apBufferDefinition);
+};
+
+// src: PC_PDB_2019 0x141dab3b0
+hclBuffer* BSInstantiationUtil::getUserStaticBuffer(const hclBufferDefinition* apBufferDefinition)
+{
+    return instantiateBSTriShapeBuffer(apBufferDefinition);
+}
 }
 }   // namespace f4m_141dab3b0
 
 // @f4 0x141dab3c0
 namespace f4m_141dab3c0 {
-void FUN_141dab3f0(void*);
-void FUN_141e18c10(void*);
-
-void FUN_141dab3c0(void* apArg1)
+class hclInstantiationUtil
 {
-    FUN_141e18c10(apArg1);
-    FUN_141dab3f0(apArg1);
+public:
+    void instantiateBuffers();
+};
+
+namespace BSClothUtils {
+class BSInstantiationUtil : public hclInstantiationUtil
+{
+public:
+    void instantiate();
+private:
+    void instantiateTransformSet();
+};
+
+// src: PC_PDB_2019 0x141dab3c0
+void BSInstantiationUtil::instantiate()
+{
+    instantiateBuffers();
+    instantiateTransformSet();
+}
 }
 }   // namespace f4m_141dab3c0
 

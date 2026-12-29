@@ -59,8 +59,14 @@ void Container_1403b7a70::FUN_1403b7a70(void* arg) throw()
 
 // @f4 0x1403b7b20
 namespace f4m_1403b7b20 {
-// src: reasoned — constant 0x80000000 (sign bit of a 32-bit mask)
-unsigned int FUN_1403b7b20()
+class TESObjectCELL
+{
+public:
+    static unsigned int QNonOccluderCombinedObjectBit();
+};
+
+// src: PC_PDB_2019 0x1403b7b20
+unsigned int TESObjectCELL::QNonOccluderCombinedObjectBit()
 {
     return 0x80000000u;
 }

@@ -1137,21 +1137,31 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
 
 // @f4 0x1419f9ee0
 namespace f4m_1419f9ee0 {
-// addr: 0x1419f9ee0
-// src: STRING "getTimestep"; reasoned from the exported Havok Lua binding symbols
-
+namespace hkbInternal {
 struct lua_State;
-struct LuaOptions;
+}
 
-void FUN_1419fafb0(lua_State* L, int numArgs, const char* functionName);
-const LuaOptions* FUN_1419fb100(lua_State* L);
-float FUN_1419fb170(lua_State* L, const LuaOptions* options);
-void FUN_141a563e0(lua_State* L, float value);
-
-int FUN_1419f9ee0(lua_State* L)
+class hkbLuaBase
 {
-    FUN_1419fafb0(L, 0, "getTimestep");
-    FUN_141a563e0(L, FUN_1419fb170(L, FUN_1419fb100(L)));
+public:
+    class LuaOptions;
+
+private:
+    static void checkNumArgs(hkbInternal::lua_State* L, int numArgsExpected, const char* name);
+    static float accessTimestep(hkbInternal::lua_State* L, const hkbLuaBase::LuaOptions* options);
+    static const hkbLuaBase::LuaOptions* getOptions(hkbInternal::lua_State* L);
+    static int hklua_hkbGetTimestep(hkbInternal::lua_State* L);
+};
+
+namespace hkbInternal {
+void lua_pushnumber(lua_State* s, float n);
+}
+
+// src: PC_PDB_2019 0x1419f9ee0
+int hkbLuaBase::hklua_hkbGetTimestep(hkbInternal::lua_State* L)
+{
+    checkNumArgs(L, 0, "getTimestep");
+    hkbInternal::lua_pushnumber(L, accessTimestep(L, getOptions(L)));
     return 1;
 }
 }   // namespace f4m_1419f9ee0

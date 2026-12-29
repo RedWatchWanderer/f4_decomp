@@ -468,12 +468,20 @@ void FUN_141a369c0(uint64_t argument1,int64_t argument2,uint32_t *argument3,uint
 
 // @f4 0x141a36a70
 namespace f4m_141a36a70 {
-void FUN_141a36a80();
+namespace hkbInternal {
+struct lua_State;
+}
 
-void FUN_141a36a70(void)
+namespace hkbInternal {
+namespace hks {
+void hksi_prepareLError(hkbInternal::lua_State* s, const char* fmt, const char* extraMessage, char* argp);
+
+// src: PC_PDB_2019 0x141a36a70
+void prepareLError(hkbInternal::lua_State* s, const char* fmt, const char* extraMessage, char* argp)
 {
-    FUN_141a36a80();
-    return;
+    hksi_prepareLError(s, fmt, extraMessage, argp);
+}
+}
 }
 }   // namespace f4m_141a36a70
 

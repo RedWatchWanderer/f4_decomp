@@ -166,8 +166,15 @@ void FUN_14014d290(Self14014d290* self)
 
 // @f4 0x14014d2a0
 namespace f4m_14014d2a0 {
-// Does nothing (an empty override or callback).
-void FUN_14014d2a0()
+class TESAttackDamageForm
+{
+public:
+    virtual ~TESAttackDamageForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14014d2a0
+void TESAttackDamageForm::ClearDataComponent()
 {
 }
 }   // namespace f4m_14014d2a0

@@ -569,9 +569,18 @@ void FUN_141994770()
 
 // @f4 0x141994780
 namespace f4m_141994780 {
-extern unsigned char DAT_145b083d0[];
+class hkClass;
 
-void* FUN_141994780()
+extern const hkClass DAT_145b083d0;   // hknpShapeSignalsClass
+
+class hknpShapeSignals
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141994780
+const hkClass& hknpShapeSignals::staticClass()
 {
     return DAT_145b083d0;
 }

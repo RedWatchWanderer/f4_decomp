@@ -50,9 +50,20 @@ void FUN_142364920(Object* object)
 
 // @f4 0x142364960
 namespace f4m_142364960 {
-// Does nothing (an empty override or callback).
-void FUN_142364960()
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
 {
+public:
+    virtual ~TreeCacheNode();
+    virtual void forceUpdateImages();   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x142364960
+void TreeCacheNode::forceUpdateImages()
+{
+}
+}
 }
 }   // namespace f4m_142364960
 
@@ -247,9 +258,20 @@ void Owner_142364ad0::FUN_142364ad0(uint32_t mask)
 
 // @f4 0x142364b40
 namespace f4m_142364b40 {
-// Does nothing (an empty override or callback).
-void FUN_142364b40()
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
 {
+public:
+    virtual ~TreeCacheNode();
+    virtual void propagate3DFlag(unsigned int parent3D);   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x142364b40
+void TreeCacheNode::propagate3DFlag(unsigned int parent3D)
+{
+}
+}
 }
 }   // namespace f4m_142364b40
 
@@ -1151,16 +1173,24 @@ void TreeCacheContainer::propagateMaskFlag(unsigned int partOfMask) // src: PC_P
 
 // @f4 0x142364d10
 namespace f4m_142364d10 {
-// The object holding the flags word at +0x4a.  src: reasoned name
-struct FlagsObject {
-    char pad00[0x4a];
-    uint16_t flags;   // +0x4a
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
+{
+public:
+    virtual ~TreeCacheNode();
+    virtual void propagateMaskFlag(unsigned int partOfMask);   // slot 5 in the game
+
+    char pad08[0x42];
+    unsigned short Flags;   // 0x4A
 };
 
-// Replaces the low flag bits while keeping the rest.
-void FUN_142364d10(FlagsObject* self, uint16_t value)
+// src: PC_PDB_2019 0x142364d10
+void TreeCacheNode::propagateMaskFlag(unsigned int partOfMask)
 {
-    self->flags = (self->flags & 0xffbf) | value;
+    Flags = (Flags & 0xffbf) | partOfMask;
+}
+}
 }
 }   // namespace f4m_142364d10
 

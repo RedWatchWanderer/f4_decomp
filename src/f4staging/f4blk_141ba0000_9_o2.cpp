@@ -706,12 +706,25 @@ void NiStringExtraData::FUN_141ba9f10(NiStream& stream)
 
 // @f4 0x141ba9f50
 namespace f4m_141ba9f50 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141ba9f50(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class NiStringExtraData : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& stream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141ba9f50
+void NiStringExtraData::LinkObject(NiStream& stream)
+{
+    NiExtraData::LinkObject(stream);
 }
 }   // namespace f4m_141ba9f50
 

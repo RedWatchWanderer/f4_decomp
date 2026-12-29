@@ -165,23 +165,39 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 
 // @f4 0x140cbe290
 namespace f4m_140cbe290 {
-extern void* DAT_145aa4278;
-void FUN_140d39db0(void*);
+class Main;
 
-void FUN_140cbe290()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d39db0(DAT_145aa4278);
+public:
+    void OnIdle_UpdateAudio();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbe290
+void AudioUpdate(void*)
+{
+    DAT_145aa4278->OnIdle_UpdateAudio();
+}
 }
 }   // namespace f4m_140cbe290
 
 // @f4 0x140cbe2b0
 namespace f4m_140cbe2b0 {
-void FUN_140f5d6a0();
-
-void FUN_140cbe2b0(void)
+class ActorKnowledge
 {
-    FUN_140f5d6a0();
-    return;
+public:
+    static void UpdateQueuedDetectionListeners();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbe2b0
+void QueuedDetection(void*)
+{
+    ActorKnowledge::UpdateQueuedDetectionListeners();
+}
 }
 }   // namespace f4m_140cbe2b0
 

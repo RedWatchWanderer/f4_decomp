@@ -625,22 +625,37 @@ bool _14042e700_StaticString::Set_14042e700(const char* src, size_t maxLen) {
 
 // @f4 0x14042e820
 namespace f4m_14042e820 {
-// Does nothing (an empty override or callback).
-void FUN_14042e820()
+class TESObjectREFR
+{
+public:
+    virtual void SetActionComplete(bool);   // slot 174 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042e820
+void TESObjectREFR::SetActionComplete(bool)
 {
 }
 }   // namespace f4m_14042e820
 
 // @f4 0x14042e830
 namespace f4m_14042e830 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14042e830 {
-    uint8_t unknown0[32];
-    bool value;
+class bhkPhysicsSystem
+{
+public:
+    virtual ~bhkPhysicsSystem();
+    void SetActivateOnAdd(bool aActivate);
+
+    char pad08[0x18];
+    bool ActivateOnAdd;   // 0x20
 };
 
-// Stores the incoming value into the object's field.
-void FUN_14042e830(Owner_14042e830* p, bool value) { p->value = value; }
+// src: PC_PDB_2019 0x14042e830
+void bhkPhysicsSystem::SetActivateOnAdd(bool aActivate)
+{
+    ActivateOnAdd = aActivate;
+}
 }   // namespace f4m_14042e830
 
 // @f4 0x14042e850
@@ -930,76 +945,102 @@ void UpdateByteBitsAt140(uint8_t* fields, bool enabled, uint8_t mask) {
 
 // @f4 0x14042eda0
 namespace f4m_14042eda0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
-    uint8_t unk3C;
-    uint8_t unk3D;
+class DialogueItem
+{
+public:
+    void SetCanSkip();
+
+    char pad00[0x3d];
+    bool bCanSkip;   // 0x3D
 };
 
-void FUN_14042eda0(UnkObject* self) {
-    self->unk3D = 1;
+// src: PC_PDB_2019 0x14042eda0
+void DialogueItem::SetCanSkip()
+{
+    bCanSkip = true;
 }
 }   // namespace f4m_14042eda0
 
 // @f4 0x14042edb0
 namespace f4m_14042edb0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14042edb0 {
-    uint8_t unknown0[64];
-    int value;
+namespace BGSBodyPartDefs {
+enum CAUSE_OF_DEATH : int;
+}
+
+class ExtraDismemberedLimbs
+{
+public:
+    virtual ~ExtraDismemberedLimbs();
+    void SetCauseofDeath(BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath);
+
+    char pad08[0x38];
+    BGSBodyPartDefs::CAUSE_OF_DEATH eCauseofDeath;   // 0x40
 };
 
-// Stores the incoming value into the object's field.
-void FUN_14042edb0(Owner_14042edb0* p, int value) { p->value = value; }
+// src: PC_PDB_2019 0x14042edb0
+void ExtraDismemberedLimbs::SetCauseofDeath(BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath)
+{
+    eCauseofDeath = aeDeath;
+}
 }   // namespace f4m_14042edb0
 
 // @f4 0x14042edc0
 namespace f4m_14042edc0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+class TESForm;
+
+class ExtraDismemberedLimbs
+{
+public:
+    virtual ~ExtraDismemberedLimbs();
+    void SetDeathObject(TESForm* apObject);
+
+    char pad08[0x30];
+    TESForm* pDeathObject;   // 0x38
 };
 
-void FUN_14042edc0(UnkObject* self, void* value) {
-    self->unk38 = value;
+// src: PC_PDB_2019 0x14042edc0
+void ExtraDismemberedLimbs::SetDeathObject(TESForm* apObject)
+{
+    pDeathObject = apObject;
 }
 }   // namespace f4m_14042edc0
 
 // @f4 0x14042edd0
 namespace f4m_14042edd0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14042edd0 {
-    uint8_t unknown0[76];
-    bool value;
+class MenuTopicManager
+{
+public:
+    virtual ~MenuTopicManager();
+    void SetDialogueMenuOpen(bool abflag);
+
+    char pad08[0x44];
+    bool bMenuOpen;   // 0x4C
 };
 
-// Stores the incoming value into the object's field.
-void FUN_14042edd0(Owner_14042edd0* p, bool value) { p->value = value; }
+// src: PC_PDB_2019 0x14042edd0
+void MenuTopicManager::SetDialogueMenuOpen(bool abflag)
+{
+    bMenuOpen = abflag;
+}
 }   // namespace f4m_14042edd0
 
 // @f4 0x14042ede0
 namespace f4m_14042ede0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14042ede0 {
-    uint8_t unknown0[80];
-    bool value;
+class MenuTopicManager
+{
+public:
+    virtual ~MenuTopicManager();
+    void SetDialogueMenuSlow(bool abflag);
+
+    char pad08[0x48];
+    bool bMenuSlow;   // 0x50
 };
 
-// Stores the incoming value into the object's field.
-void FUN_14042ede0(Owner_14042ede0* p, bool value) { p->value = value; }
+// src: PC_PDB_2019 0x14042ede0
+void MenuTopicManager::SetDialogueMenuSlow(bool abflag)
+{
+    bMenuSlow = abflag;
+}
 }   // namespace f4m_14042ede0
 
 // @f4 0x14042edf0
@@ -1049,9 +1090,21 @@ extern "C" void FUN_14042ee20(void* rcx, uint32_t edx, uint8_t r8b)
 
 // @f4 0x14042ee50
 namespace f4m_14042ee50 {
-extern "C" float DAT_1438532c0;
-void FUN_14042ee50(float v) {
-    if (v > 0.0f) DAT_1438532c0 = v;
+class bhkCharacterController;
+
+extern float DAT_1438532c0;   // bhkCharacterController::fGravFrictionDampSpeed
+
+class bhkCharacterController
+{
+public:
+    static void SetGravFrictDampSpeed(float afSpeed);
+};
+
+// src: PC_PDB_2019 0x14042ee50
+void bhkCharacterController::SetGravFrictDampSpeed(float afSpeed)
+{
+    if (afSpeed > 0.0f)
+        DAT_1438532c0 = afSpeed;
 }
 }   // namespace f4m_14042ee50
 
@@ -1065,34 +1118,64 @@ void FUN_14042ee70(S* dst, S* src) {
 
 // @f4 0x14042ee90
 namespace f4m_14042ee90 {
-struct Obj {
-    char m_pad_0x0[0xa40];
-    void* m_value;
+class BGSNote;
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    void SetHolotape(BGSNote* apHolotape);
+
+    char pad08[0xa38];
+    BGSNote* pCurrHolotape;   // 0xA40
 };
 
-void FUN_14042ee90(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14042ee90
+void PlayerCharacter::SetHolotape(BGSNote* apHolotape)
+{
+    pCurrHolotape = apHolotape;
+}
 }   // namespace f4m_14042ee90
 
 // @f4 0x14042eea0
 namespace f4m_14042eea0 {
-struct Obj {
-    char m_pad[0xdc];
-    unsigned char m_value;
+class bhkPickData
+{
+public:
+    void SetIncrementPickTime(bool aValue);
+
+    char pad00[0xdc];
+    bool IncrementPickTime;   // 0xDC
 };
 
-void FUN_14042eea0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14042eea0
+void bhkPickData::SetIncrementPickTime(bool aValue)
+{
+    IncrementPickTime = aValue;
+}
 }   // namespace f4m_14042eea0
 
 // @f4 0x14042eeb0
 namespace f4m_14042eeb0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14042eeb0 {
-    uint8_t unknown0[68];
-    int value;
+namespace BGSBodyPartDefs {
+enum LIMB_ENUM : int;
+}
+
+class ExtraDismemberedLimbs
+{
+public:
+    virtual ~ExtraDismemberedLimbs();
+    void SetLastHitLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb);
+
+    char pad08[0x3c];
+    BGSBodyPartDefs::LIMB_ENUM eLastHitLimb;   // 0x44
 };
 
-// Stores the incoming value into the object's field.
-void FUN_14042eeb0(Owner_14042eeb0* p, int value) { p->value = value; }
+// src: PC_PDB_2019 0x14042eeb0
+void ExtraDismemberedLimbs::SetLastHitLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb)
+{
+    eLastHitLimb = aeLimb;
+}
 }   // namespace f4m_14042eeb0
 
 // @f4 0x14042eec0
@@ -1136,23 +1219,45 @@ extern "C" void FUN_14042ef20(TESObjectREFR*, bool)
 
 // @f4 0x14042ef30
 namespace f4m_14042ef30 {
-struct Obj {
-    char m_pad[0x17c];
-    unsigned char m_value;
+class BSLight
+{
+public:
+    virtual ~BSLight();
+    void SetOccluded(bool abOccluded);
+
+    char pad08[0x174];
+    bool bOccluded;   // 0x17C
 };
 
-void FUN_14042ef30(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14042ef30
+void BSLight::SetOccluded(bool abOccluded)
+{
+    bOccluded = abOccluded;
+}
 }   // namespace f4m_14042ef30
 
 // @f4 0x14042ef40
 namespace f4m_14042ef40 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class BGSOutfit;
+
+class TESObjectREFR
+{
+public:
+    class AddOutfitFunctor
+    {
+    public:
+        void SetOutfit(BGSOutfit* apOutfit);
+
+        char pad00[0x8];
+        BGSOutfit* pOutfit;   // 0x8
+    };
+
 };
 
-void FUN_14042ef40(UnkObject* self, void* value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x14042ef40
+void TESObjectREFR::AddOutfitFunctor::SetOutfit(BGSOutfit* apOutfit)
+{
+    pOutfit = apOutfit;
 }
 }   // namespace f4m_14042ef40
 
@@ -1174,13 +1279,22 @@ void FUN_14042ef60(void* self, float value)
 
 // @f4 0x14042ef70
 namespace f4m_14042ef70 {
-// Sets or clears one of the object's active flags.  src: reasoned name
-void FUN_1401547a0(void* self, uint32_t mask, bool on);
-
-// Sets the "hidden" flag on the object.  src: reasoned name
-void FUN_14042ef70(void* self, bool on)
+class TESForm
 {
-    FUN_1401547a0(self, 0x80, on);
+public:
+    void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    void SetRefPermanentlyDeleted(bool abVal);
+};
+
+// src: PC_PDB_2019 0x14042ef70
+void TESObjectREFR::SetRefPermanentlyDeleted(bool abVal)
+{
+    SetInGameFormFlags(0x80, abVal);
 }
 }   // namespace f4m_14042ef70
 

@@ -600,9 +600,18 @@ void FUN_141a6a4d0()
 
 // @f4 0x141a6a4e0
 namespace f4m_141a6a4e0 {
-extern unsigned char DAT_145b0af10[];
+class hkClass;
 
-void* FUN_141a6a4e0()
+extern const hkClass DAT_145b0af10;   // hkbEventInfoClass
+
+class hkbEventInfo
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a6a4e0
+const hkClass& hkbEventInfo::staticClass()
 {
     return DAT_145b0af10;
 }
@@ -617,9 +626,18 @@ void FUN_141a6a4f0()
 
 // @f4 0x141a6a500
 namespace f4m_141a6a500 {
-extern unsigned char DAT_145b0af60[];
+class hkClass;
 
-void* FUN_141a6a500()
+extern const hkClass DAT_145b0af60;   // hkbBehaviorGraphStringDataClass
+
+class hkbBehaviorGraphStringData
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a6a500
+const hkClass& hkbBehaviorGraphStringData::staticClass()
 {
     return DAT_145b0af60;
 }
@@ -693,9 +711,18 @@ void* FUN_141a6a560(unsigned __int64 size, void* p)
 
 // @f4 0x141a6a570
 namespace f4m_141a6a570 {
-extern unsigned char DAT_145b0afe0[];
+class hkClass;
 
-void* FUN_141a6a570()
+extern const hkClass DAT_145b0afe0;   // hkbBlendCurveUtilsClass
+
+class hkbBlendCurveUtils
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a6a570
+const hkClass& hkbBlendCurveUtils::staticClass()
 {
     return DAT_145b0afe0;
 }
@@ -714,9 +741,18 @@ void hkBaseObject::cleanupLoadedObjecthkbBlendCurveUtils() {}
 
 // @f4 0x141a6a590
 namespace f4m_141a6a590 {
-extern unsigned char DAT_145b0b030[];
+class hkClass;
 
-void* FUN_141a6a590()
+extern const hkClass DAT_145b0b030;   // hknpBodyClass
+
+class hknpBody
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a6a590
+const hkClass& hknpBody::staticClass()
 {
     return DAT_145b0b030;
 }
@@ -724,9 +760,17 @@ void* FUN_141a6a590()
 
 // @f4 0x141a6a5a0
 namespace f4m_141a6a5a0 {
-extern unsigned char DAT_145b0b080[];
+class hkClass;
 
-void* FUN_141a6a5a0()
+extern const hkClass DAT_145b0b080;   // hknpBodyCinfoClass
+
+struct hknpBodyCinfo
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a6a5a0
+const hkClass& hknpBodyCinfo::staticClass()
 {
     return DAT_145b0b080;
 }

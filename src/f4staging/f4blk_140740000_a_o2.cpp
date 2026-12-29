@@ -37,12 +37,25 @@ extern "C" int FUN_14074a340(Cls_14074a340* self, char* buffer, uint32_t size)
 
 // @f4 0x14074a3d0
 namespace f4m_14074a3d0 {
-void FUN_140152ba0();
+class BGSLoadFormBuffer;
 
-void FUN_14074a3d0(void)
+class TESForm
 {
-    FUN_140152ba0();
-    return;
+public:
+    virtual ~TESForm();
+    virtual void FinishLoadGame(BGSLoadFormBuffer*);   // slot 20 in the game
+};
+
+class NavMesh : public TESForm
+{
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 20 in the game
+};
+
+// src: PC_PDB_2019 0x14074a3d0
+void NavMesh::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESForm::FinishLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_14074a3d0
 

@@ -53,23 +53,49 @@ void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* dst)  // src: reas
 
 // @f4 0x141bb6340
 namespace f4m_141bb6340 {
-void FUN_141bb09f0();
+class NiStream;
 
-void FUN_141bb6340(void)
+class BSGeometry
 {
-    FUN_141bb09f0();
-    return;
+public:
+    virtual ~BSGeometry();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSTriShape : public BSGeometry
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141bb6340
+void BSTriShape::LinkObject(NiStream& kStream)
+{
+    BSGeometry::LinkObject(kStream);
 }
 }   // namespace f4m_141bb6340
 
 // @f4 0x141bb6350
 namespace f4m_141bb6350 {
-void FUN_141bb0aa0();
+class NiStream;
 
-void FUN_141bb6350(void)
+class BSGeometry
 {
-    FUN_141bb0aa0();
-    return;
+public:
+    virtual ~BSGeometry();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSTriShape : public BSGeometry
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141bb6350
+bool BSTriShape::RegisterStreamables(NiStream& kStream)
+{
+    return BSGeometry::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141bb6350
 
@@ -209,9 +235,17 @@ void BSTriShape::SaveBinary(NiStream& kStream)
 
 // @f4 0x141bb6510
 namespace f4m_141bb6510 {
-class BSTriShape;
+class NiObject;
 
-bool FUN_141bb6510(const BSTriShape*)
+class BSTriShape
+{
+public:
+    virtual ~BSTriShape();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bb6510
+bool BSTriShape::IsEqual(NiObject* pkObject)
 {
     return false;
 }
@@ -535,11 +569,17 @@ const NiRTTI* BSTriShape::GetRTTI() const
 
 // @f4 0x141bb68f0
 namespace f4m_141bb68f0 {
-class BSTriShape;
-
-BSTriShape* FUN_141bb68f0(BSTriShape* self)
+class BSTriShape
 {
-    return self;
+public:
+    virtual ~BSTriShape();
+    virtual BSTriShape* IsTriShape();   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x141bb68f0
+BSTriShape* BSTriShape::IsTriShape()
+{
+    return this;
 }
 }   // namespace f4m_141bb68f0
 
@@ -1127,12 +1167,25 @@ void FUN_141bb6d80(Record_141bb6d80* record, Loader_141bb6d80* loader)
 
 // @f4 0x141bb6e50
 namespace f4m_141bb6e50 {
-void FUN_141bb0bb0();
+class NiObject;
 
-void FUN_141bb6e50(void)
+class BSGeometry
 {
-    FUN_141bb0bb0();
-    return;
+public:
+    virtual ~BSGeometry();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class NiParticles : public BSGeometry
+{
+public:
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141bb6e50
+bool NiParticles::IsEqual(NiObject* pObject)
+{
+    return BSGeometry::IsEqual(pObject);
 }
 }   // namespace f4m_141bb6e50
 

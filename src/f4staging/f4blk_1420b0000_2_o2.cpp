@@ -125,25 +125,44 @@ bool FUN_1420b2c20(Node_1420b2c20* node)
 
 // @f4 0x1420b2c70
 namespace f4m_1420b2c70 {
-struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+class ASMovieRootBase;
 
-struct Object
+class DisplayObjectBase
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+public:
+    virtual ~DisplayObjectBase();
+
+    char pad08[0x18];
+    ASMovieRootBase* pASRoot;   // 0x20
 };
 
-struct Object2
+class DisplayObject : public DisplayObjectBase
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
 };
 
-
-bool FUN_1420b2c70(Object* apArg1)
+class ASMovieRootBase
 {
-    return (apArg1->m20->m20 == 2);
+public:
+    virtual ~ASMovieRootBase();
+
+    char pad08[0x18];
+    unsigned char AVMVersion;   // 0x20
+};
+
+class InteractiveObject : public DisplayObject
+{
+public:
+    bool IsAVM2() const;
+};
+
+// src: PC_PDB_2019 0x1420b2c70
+bool InteractiveObject::IsAVM2() const
+{
+    return (pASRoot->AVMVersion == 2);
+}
+}
 }
 }   // namespace f4m_1420b2c70
 
@@ -180,15 +199,24 @@ bool Traits::IsAbcObject() const
 
 // @f4 0x1420b2c90
 namespace f4m_1420b2c90 {
-struct UnkObject_1420b2c90
+namespace Scaleform {
+namespace GFx {
+class DisplayObject
 {
-    uint8_t unk00[0x88];
-    uint16_t flags;                 
+public:
+    virtual ~DisplayObject();
+    bool IsAcceptAnimMovesFlagSet() const;
+
+    char pad08[0x80];
+    unsigned short Flags;   // 0x88
 };
 
-uint32_t FUN_1420b2c90(const UnkObject_1420b2c90* self)
+// src: PC_PDB_2019 0x1420b2c90
+bool DisplayObject::IsAcceptAnimMovesFlagSet() const
 {
-    return (self->flags >> 3) & 1;
+    return (Flags >> 3) & 1;
+}
+}
 }
 }   // namespace f4m_1420b2c90
 
@@ -238,52 +266,72 @@ uint32_t FUN_1420b2cc0(const UnkObject_1420b2cc0* obj)
 
 // @f4 0x1420b2cd0
 namespace f4m_1420b2cd0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class InteractiveObject
 {
-    uint8_t pad0[0xb8];
-    unsigned char mb8; // +0xb8
+public:
+    virtual ~InteractiveObject();
+    bool IsAdvanceDisabled() const;
+
+    char pad08[0xb0];
+    unsigned long Flags;   // 0xB8
 };
 
-
-bool FUN_1420b2cd0(Object* apArg1)
+// src: PC_PDB_2019 0x1420b2cd0
+bool InteractiveObject::IsAdvanceDisabled() const
 {
-    return ((apArg1->mb8 & 0xc) != 0);
+    return ((Flags & 0xc) != 0);
+}
+}
 }
 }   // namespace f4m_1420b2cd0
 
 // @f4 0x1420b2ce0
 namespace f4m_1420b2ce0 {
-struct Object;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class GASRefCountBase;
 
-struct Object
+class WeakProxy
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
+public:
+    bool IsAlive() const;
+
+    char pad00[0x8];
+    GASRefCountBase* pObject;   // 0x8
 };
 
-
-bool FUN_1420b2ce0(Object* apArg1)
+// src: PC_PDB_2019 0x1420b2ce0
+bool WeakProxy::IsAlive() const
 {
-    return (apArg1->m8 != 0);
+    return (pObject != NULL);
+}
+}
+}
 }
 }   // namespace f4m_1420b2ce0
 
 // @f4 0x1420b2cf0
 namespace f4m_1420b2cf0 {
-struct Object;
+namespace Scaleform {
+class RefCountWeakSupportImpl;
 
-struct Object
+class WeakPtrProxy
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
+public:
+    bool IsAlive() const;
+
+    char pad00[0x8];
+    RefCountWeakSupportImpl* pObject;   // 0x8
 };
 
-
-bool FUN_1420b2cf0(Object* apArg1)
+// src: PC_PDB_2019 0x1420b2cf0
+bool WeakPtrProxy::IsAlive() const
 {
-    return (apArg1->m8 != 0);
+    return (pObject != NULL);
+}
 }
 }   // namespace f4m_1420b2cf0
 
@@ -338,17 +386,26 @@ bool Multiname::IsAnyNamespace() const
 
 // @f4 0x1420b2d20
 namespace f4m_1420b2d20 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+class Multiname
 {
-    int m0; // +0x0
+public:
+    bool IsAnyNamespace() const;
+
+    long Ind;   // 0x0
 };
 
-
-bool FUN_1420b2d20(Object* apArg1)
+// src: PC_PDB_2019 0x1420b2d20
+bool Multiname::IsAnyNamespace() const
 {
-    return (apArg1->m0 == 0);
+    return (Ind == 0);
+}
+}
+}
+}
 }
 }   // namespace f4m_1420b2d20
 
@@ -447,13 +504,24 @@ bool Traits::IsArrayLike() const {
 
 // @f4 0x1420b2ea0
 namespace f4m_1420b2ea0 {
-struct UnkObject_1420b2ea0 {
-    uint32_t flags;  
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value
+{
+public:
+    bool IsArtificialClass() const;
+
+    unsigned long Flags;   // 0x0
 };
 
-uint32_t FUN_1420b2ea0(UnkObject_1420b2ea0* obj)
+// src: PC_PDB_2019 0x1420b2ea0
+bool Value::IsArtificialClass() const
 {
-    return (obj->flags >> 10) & 1;
+    return (Flags >> 10) & 1;
+}
+}
+}
 }
 }   // namespace f4m_1420b2ea0
 
@@ -506,18 +574,24 @@ bool FUN_1420b2ed0(FlagsObject_1420b2ed0* obj)
 
 // @f4 0x1420b2ee0
 namespace f4m_1420b2ee0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class TextField
 {
-    uint8_t pad0[0xfc];
-    int mfc; // +0xfc
+public:
+    virtual ~TextField();
+    bool IsAutoSize() const;
+
+    char pad08[0xf4];
+    unsigned long Flags;   // 0xFC
 };
 
-
-int FUN_1420b2ee0(Object* apArg1)
+// src: PC_PDB_2019 0x1420b2ee0
+bool TextField::IsAutoSize() const
 {
-    return apArg1->mfc & 1;
+    return Flags & 1;
+}
+}
 }
 }   // namespace f4m_1420b2ee0
 

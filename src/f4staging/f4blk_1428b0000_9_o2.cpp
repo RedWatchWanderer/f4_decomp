@@ -506,7 +506,16 @@ uint32_t FUN_1428b9ba0(List_1428b9ba0* list)
 
 // @f4 0x1428b9bf0
 namespace f4m_1428b9bf0 {
-int FUN_1428b9bf0()
+class BSShaderProperty;
+
+class BSShaderPropertyLightData
+{
+public:
+    unsigned int GetNumberofShadowLights(BSShaderProperty* apProperty);
+};
+
+// src: PC_PDB_2019 0x1428b9bf0
+unsigned int BSShaderPropertyLightData::GetNumberofShadowLights(BSShaderProperty* apProperty)
 {
     return 0;
 }
@@ -514,11 +523,19 @@ int FUN_1428b9bf0()
 
 // @f4 0x1428b9c00
 namespace f4m_1428b9c00 {
-struct Obj {
-    int m_value;
+class BSShaderPropertyLightData
+{
+public:
+    void FenceAllLights();
+
+    unsigned int uiLightListFence;   // 0x0
 };
 
-void FUN_1428b9c00(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x1428b9c00
+void BSShaderPropertyLightData::FenceAllLights()
+{
+    uiLightListFence = 0;
+}
 }   // namespace f4m_1428b9c00
 
 // @f4 0x1428b9c10

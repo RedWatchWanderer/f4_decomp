@@ -83,12 +83,24 @@ void HandleValueTable::FUN_140faa0b0(HandleSource* a_source, float a_value)
 
 // @f4 0x140faa140
 namespace f4m_140faa140 {
-extern float DAT_145b5b6d0;
-void FUN_140faa160(void*, float);
+extern float DAT_145b5b6d0;   // appTimer.fDelta
 
-void FUN_140faa140(void* apArg1)
+class Explosion
 {
-    FUN_140faa160(apArg1, DAT_145b5b6d0);
+public:
+    class Manager
+    {
+    public:
+        void Update(float afSecondsElapsed);
+        void Update();
+    };
+
+};
+
+// src: PC_PDB_2019 0x140faa140
+void Explosion::Manager::Update()
+{
+    Update(DAT_145b5b6d0);
 }
 }   // namespace f4m_140faa140
 

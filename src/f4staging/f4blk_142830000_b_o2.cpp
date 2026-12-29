@@ -5,31 +5,53 @@
 
 // @f4 0x14283b040
 namespace f4m_14283b040 {
-extern void* DAT_146723140;
-void FUN_1428dd060(void*);
+class BSComputeShader;
 
-void FUN_14283b040()
+extern BSComputeShader* DAT_146723140;   // BSDismemberCompute::pDismemberCS
+
+class BSComputeShader
 {
-    FUN_1428dd060(DAT_146723140);
+public:
+    void FreeComputeShaders();
+};
+
+namespace BSDismemberCompute {
+// src: PC_PDB_2019 0x14283b040
+void ReloadShaders()
+{
+    DAT_146723140->FreeComputeShaders();
+}
 }
 }   // namespace f4m_14283b040
 
 // @f4 0x14283b060
 namespace f4m_14283b060 {
-extern void* DAT_146723140;
-void FUN_1428dd060(void*);
+class BSComputeShader;
 
-void FUN_14283b060()
+extern BSComputeShader* DAT_146723140;   // BSDismemberCompute::pDismemberCS
+
+class BSComputeShader
 {
-    FUN_1428dd060(DAT_146723140);
+public:
+    void FreeComputeShaders();
+};
+
+namespace BSDismemberCompute {
+// src: PC_PDB_2019 0x14283b060
+void KillSDM()
+{
+    DAT_146723140->FreeComputeShaders();
+}
 }
 }   // namespace f4m_14283b060
 
 // @f4 0x14283b080
 namespace f4m_14283b080 {
-// Does nothing (an empty override or callback).
-void FUN_14283b080()
+namespace BSDismemberCompute {
+// src: PC_PDB_2019 0x14283b080
+void CompileShaders()
 {
+}
 }
 }   // namespace f4m_14283b080
 

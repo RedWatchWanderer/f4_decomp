@@ -237,25 +237,28 @@ hkThreadMemory1* FUN_141e21270(hkThreadMemory1* self, void* arg)
 
 // @f4 0x141e212e0
 namespace f4m_141e212e0 {
-struct Object;
+class hkMemoryAllocator;
 
-struct Object
+class hkThreadMemory
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
+public:
+    virtual ~hkThreadMemory();
+    void setMemory(hkMemoryAllocator* memoryInstance, int maxNumElemsOnFreeList);
+
+    hkMemoryAllocator* m_memory;   // 0x8
+    int m_maxNumElemsOnFreeList;   // 0x10
 };
 
-
-void FUN_141e212e0(Object* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x141e212e0
+void hkThreadMemory::setMemory(hkMemoryAllocator* memoryInstance, int maxNumElemsOnFreeList)
 {
-    if (apArg2 != 0)
+    if (memoryInstance != NULL)
     {
-        apArg1->m8 = apArg2;
-        apArg1->m10 = apArg3;
+        m_memory = memoryInstance;
+        m_maxNumElemsOnFreeList = maxNumElemsOnFreeList;
         return;
     }
-    apArg1->m8 = 0;
+    m_memory = NULL;
 }
 }   // namespace f4m_141e212e0
 
@@ -932,15 +935,18 @@ extern "C" void FUN_141e21cd0(Cls_141e21cd0* self)
 
 // @f4 0x141e21d90
 namespace f4m_141e21d90 {
-class bhkThreadMemorySource;
-
-void FUN_141e21e10(bhkThreadMemorySource* object, const uint32_t* value);
-
-// src: RTTI (slot 1 of bhkThreadMemorySource's vtable); the function's name is not known. Hands the 32-bit value it is
-// given, by address, to FUN_141e21e10.
-void FUN_141e21d90(bhkThreadMemorySource* object, uint32_t value)
+class bhkThreadMemorySource
 {
-    FUN_141e21e10(object, &value);
+public:
+    virtual ~bhkThreadMemorySource();
+    virtual void* bufAlloc(int& aiReqNumBytesInOut);   // slot 3 in the game
+    virtual void* blockAlloc(int ainBytes);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x141e21d90
+void* bhkThreadMemorySource::blockAlloc(int ainBytes)
+{
+    return bhkThreadMemorySource::bufAlloc(ainBytes);
 }
 }   // namespace f4m_141e21d90
 

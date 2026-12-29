@@ -358,9 +358,20 @@ void Owner_1423625f0::FUN_1423625f0()
 
 // @f4 0x142362670
 namespace f4m_142362670 {
-// Does nothing (an empty override or callback).
-void FUN_142362670()
+namespace Scaleform {
+namespace Render {
+class TreeCacheNode
 {
+public:
+    virtual ~TreeCacheNode();
+    virtual void UpdateBundlePattern(unsigned int);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x142362670
+void TreeCacheNode::UpdateBundlePattern(unsigned int)
+{
+}
+}
 }
 }   // namespace f4m_142362670
 

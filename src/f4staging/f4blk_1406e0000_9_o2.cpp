@@ -1094,9 +1094,15 @@ void FUN_1406e9f40(void*, IProcedure* product)
 
 // @f4 0x1406e9f60
 namespace f4m_1406e9f60 {
-class BGSProcedureLock;
+class BGSProcedureLock
+{
+public:
+    virtual ~BGSProcedureLock();
+    virtual bool GetMentalOnly() const;   // slot 32 in the game
+};
 
-bool FUN_1406e9f60(const BGSProcedureLock*)
+// src: PC_PDB_2019 0x1406e9f60
+bool BGSProcedureLock::GetMentalOnly() const
 {
     return true;
 }
@@ -1104,9 +1110,15 @@ bool FUN_1406e9f60(const BGSProcedureLock*)
 
 // @f4 0x1406e9f70
 namespace f4m_1406e9f70 {
-class BGSProcedureUnlock;
+class BGSProcedureUnlock
+{
+public:
+    virtual ~BGSProcedureUnlock();
+    virtual bool GetMentalOnly() const;   // slot 32 in the game
+};
 
-bool FUN_1406e9f70(const BGSProcedureUnlock*)
+// src: PC_PDB_2019 0x1406e9f70
+bool BGSProcedureUnlock::GetMentalOnly() const
 {
     return true;
 }
@@ -1148,13 +1160,22 @@ uint8_t FUN_1406e9fa0(const void*, uint32_t index)
 
 // @f4 0x1406e9fc0
 namespace f4m_1406e9fc0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class Actor;
+
+namespace LockUtils {
+struct FindActorToWarn
+{
+    Actor* QActorToWarn() const;
+
+    char pad00[0x8];
+    Actor* pActorToWarn;   // 0x8
 };
 
-void* FUN_1406e9fc0(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1406e9fc0
+Actor* FindActorToWarn::QActorToWarn() const
+{
+    return pActorToWarn;
+}
 }
 }   // namespace f4m_1406e9fc0
 

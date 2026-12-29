@@ -597,9 +597,18 @@ void FUN_141a82ad0()
 
 // @f4 0x141a82ae0
 namespace f4m_141a82ae0 {
-extern unsigned char DAT_145b0b2e0[];
+class hkClass;
 
-void* FUN_141a82ae0()
+extern const hkClass DAT_145b0b2e0;   // hknpSurfaceVelocityClass
+
+class hknpSurfaceVelocity
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a82ae0
+const hkClass& hknpSurfaceVelocity::staticClass()
 {
     return DAT_145b0b2e0;
 }
@@ -607,41 +616,81 @@ void* FUN_141a82ae0()
 
 // @f4 0x141a82af0
 namespace f4m_141a82af0 {
-extern unsigned char DAT_145b0b6a0[];
+class hkClass;
 
-void* FUN_141a82af0()
+extern const hkClass DAT_145b0b6a0;   // hkcdDynamicTreeDynamicStoragePtrClass
+
+namespace hkcdDynamicTree {
+struct DynamicStoragePtr
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a82af0
+const hkClass& DynamicStoragePtr::staticClass()
 {
     return DAT_145b0b6a0;
+}
 }
 }   // namespace f4m_141a82af0
 
 // @f4 0x141a82b00
 namespace f4m_141a82b00 {
-extern unsigned char DAT_145b0b600[];
+class hkClass;
 
-void* FUN_141a82b00()
+extern const hkClass DAT_145b0b600;   // hkcdDynamicTreeDynamicStorage32Class
+
+namespace hkcdDynamicTree {
+struct DynamicStorage32
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a82b00
+const hkClass& DynamicStorage32::staticClass()
 {
     return DAT_145b0b600;
+}
 }
 }   // namespace f4m_141a82b00
 
 // @f4 0x141a82b10
 namespace f4m_141a82b10 {
-extern unsigned char DAT_145b0b5b0[];
+class hkClass;
 
-void* FUN_141a82b10()
+extern const hkClass DAT_145b0b5b0;   // hkcdDynamicTreeDynamicStorage16Class
+
+namespace hkcdDynamicTree {
+struct DynamicStorage16
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a82b10
+const hkClass& DynamicStorage16::staticClass()
 {
     return DAT_145b0b5b0;
+}
 }
 }   // namespace f4m_141a82b10
 
 // @f4 0x141a82b20
 namespace f4m_141a82b20 {
-extern unsigned char DAT_145b0b650[];
+class hkClass;
 
-void* FUN_141a82b20()
+extern const hkClass DAT_145b0b650;   // hkcdDynamicTreeDynamicStorageInt16Class
+
+namespace hkcdDynamicTree {
+struct DynamicStorageInt16
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a82b20
+const hkClass& DynamicStorageInt16::staticClass()
 {
     return DAT_145b0b650;
+}
 }
 }   // namespace f4m_141a82b20
 

@@ -416,18 +416,24 @@ BGSKeywordBGSAttachParentArrayEntry* BGSKeywordBGSAttachParentArrayEntryKernel::
 
 // @f4 0x140043820
 namespace f4m_140043820 {
-struct S {
-    uint8_t unk00[0x2c];
-    uint32_t field2c;
-    uint8_t unk30[0xd];
-    uint8_t flag3d;
+class BSGeometrySegmentData
+{
+public:
+    virtual ~BSGeometrySegmentData();
+    unsigned int GetNumSegments() const;
+
+    char pad08[0x24];
+    unsigned int uiNumSegments;   // 0x2C
+    char pad30[0xd];
+    bool bIgnoreSegments;   // 0x3D
 };
 
-uint32_t FUN_140043820(S* self)
+// src: PC_PDB_2019 0x140043820
+unsigned int BSGeometrySegmentData::GetNumSegments() const
 {
-    if (self->flag3d != 0)
+    if (bIgnoreSegments != false)
         return 1;
-    return self->field2c;
+    return uiNumSegments;
 }
 }   // namespace f4m_140043820
 
@@ -459,12 +465,23 @@ void* FUN_140043840(void** object)
 
 // @f4 0x140043850
 namespace f4m_140043850 {
-struct Obj {
-    char m_pad_0x0[0x418];
-    void* m_value;
+class TESRace;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    TESRace* GetRace() const;
+
+    char pad08[0x410];
+    TESRace* pRace;   // 0x418
 };
 
-void* FUN_140043850(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140043850
+TESRace* Actor::GetRace() const
+{
+    return pRace;
+}
 }   // namespace f4m_140043850
 
 // @f4 0x140043860
@@ -508,12 +525,25 @@ void* FUN_140043870(UnkObject* self) {
 
 // @f4 0x140043880
 namespace f4m_140043880 {
-struct Obj {
-    char m_pad_0x0[0xf0];
-    void* m_value;
+struct LOADED_REF_DATA;
+
+class TESObjectREFR
+{
+public:
+    bool Has3D() const;
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    char pad08[0xe8];
+    LOADED_REF_DATA* pLoadedData;   // 0xF0
 };
 
-bool FUN_140043880(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x140043880
+bool TESObjectREFR::Has3D() const
+{
+    return pLoadedData != NULL;
+}
 }   // namespace f4m_140043880
 
 // @f4 0x140043890
@@ -719,20 +749,24 @@ uint32_t FUN_140043af0(SlotObject* self)
 
 // @f4 0x140043b00
 namespace f4m_140043b00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint16_t unk34;
-    uint8_t unk36;
+namespace BGSMod {
+namespace Template {
+class Item
+{
+public:
+    virtual ~Item();
+    unsigned char QAltLevelsPerTier() const;
+
+    char pad08[0x2e];
+    unsigned char cAltLevelsPerTier;   // 0x36
 };
 
-unsigned int FUN_140043b00(UnkObject* self) {
-    return self->unk36;
+// src: PC_PDB_2019 0x140043b00
+unsigned char Item::QAltLevelsPerTier() const
+{
+    return cAltLevelsPerTier;
+}
+}
 }
 }   // namespace f4m_140043b00
 
@@ -785,16 +819,22 @@ void* FUN_140043b50(S* self)
 
 // @f4 0x140043b70
 namespace f4m_140043b70 {
-struct Object_140043b70
+class TESForm;
+
+class BGSDefaultObject
 {
-    uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+public:
+    virtual ~BGSDefaultObject();
+    TESForm* QForm() const;
+
+    char pad08[0x18];
+    TESForm* pForm;   // 0x20
 };
 
-// Returns the 64-bit field at offset 0x20.
-uint64_t FUN_140043b70(const Object_140043b70* object)
+// src: PC_PDB_2019 0x140043b70
+TESForm* BGSDefaultObject::QForm() const
 {
-    return object->value;
+    return pForm;
 }
 }   // namespace f4m_140043b70
 
@@ -901,37 +941,43 @@ uint8_t FUN_140043bc0(FlagByteHolder *self)
 
 // @f4 0x140043bd0
 namespace f4m_140043bd0 {
-// A read-only word at offset 0x28.
-struct DwordAt28
+namespace BSConnectPoint {
+class ChildOrigin
 {
-    uint64_t unk00;   // 00
-    uint64_t unk08;   // 08
-    uint64_t unk10;   // 10
-    uint64_t unk18;   // 18
-    uint64_t unk20;   // 20
-    uint32_t unk28;   // 28
+public:
+    virtual ~ChildOrigin();
+    unsigned int QID() const;
+
+    char pad08[0x20];
+    unsigned int uiID;   // 0x28
 };
 
-uint32_t FUN_140043bd0(DwordAt28* self)
+// src: PC_PDB_2019 0x140043bd0
+unsigned int ChildOrigin::QID() const
 {
-    return self->unk28;
+    return uiID;
+}
 }
 }   // namespace f4m_140043bd0
 
 // @f4 0x140043be0
 namespace f4m_140043be0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint8_t unk2C;
+namespace BSConnectPoint {
+class ChildOrigin
+{
+public:
+    virtual ~ChildOrigin();
+    unsigned char QIndex() const;
+
+    char pad08[0x24];
+    unsigned char cIndex;   // 0x2C
 };
 
-unsigned int FUN_140043be0(UnkObject* self) {
-    return self->unk2C;
+// src: PC_PDB_2019 0x140043be0
+unsigned char ChildOrigin::QIndex() const
+{
+    return cIndex;
+}
 }
 }   // namespace f4m_140043be0
 
@@ -979,16 +1025,21 @@ void* FUN_140043c20()
 
 // @f4 0x140043c30
 namespace f4m_140043c30 {
-struct Object_140043c30
+class BGSInstanceNamingRules;
+
+class BGSInstanceNamingRulesForm
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+public:
+    virtual ~BGSInstanceNamingRulesForm();
+    const BGSInstanceNamingRules* QInstanceNamingRules() const;
+
+    BGSInstanceNamingRules* pInstanceNamingRules;   // 0x8
 };
 
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140043c30(const Object_140043c30* object)
+// src: PC_PDB_2019 0x140043c30
+const BGSInstanceNamingRules* BGSInstanceNamingRulesForm::QInstanceNamingRules() const
 {
-    return object->value;
+    return pInstanceNamingRules;
 }
 }   // namespace f4m_140043c30
 
@@ -1036,38 +1087,47 @@ void* FUN_140043c70(void* object)
 
 // @f4 0x140043c80
 namespace f4m_140043c80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint8_t unk32;
-    uint8_t unk33;
+namespace BGSMod {
+namespace Template {
+class Item
+{
+public:
+    virtual ~Item();
+    unsigned char QLevelMax() const;
+
+    char pad08[0x2b];
+    unsigned char cLevelMax;   // 0x33
 };
 
-unsigned int FUN_140043c80(UnkObject* self) {
-    return self->unk33;
+// src: PC_PDB_2019 0x140043c80
+unsigned char Item::QLevelMax() const
+{
+    return cLevelMax;
+}
+}
 }
 }   // namespace f4m_140043c80
 
 // @f4 0x140043c90
 namespace f4m_140043c90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint8_t unk32;
+namespace BGSMod {
+namespace Template {
+class Item
+{
+public:
+    virtual ~Item();
+    unsigned char QLevelMin() const;
+
+    char pad08[0x2a];
+    unsigned char cLevelMin;   // 0x32
 };
 
-unsigned int FUN_140043c90(UnkObject* self) {
-    return self->unk32;
+// src: PC_PDB_2019 0x140043c90
+unsigned char Item::QLevelMin() const
+{
+    return cLevelMin;
+}
+}
 }
 }   // namespace f4m_140043c90
 
@@ -1106,31 +1166,49 @@ bool FlagWord::FUN_140043cb0() {
 
 // @f4 0x140043cc0
 namespace f4m_140043cc0 {
-struct Object_140043cc0
+class NiNode;
+
+namespace BSConnectPoint {
+class ChildOrigin
 {
-    uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+public:
+    virtual ~ChildOrigin();
+    NiNode* QOrigin() const;
+
+    char pad08[0x18];
+    NiNode* pOrigin;   // 0x20
 };
 
-// Returns the 64-bit field at offset 0x20.
-uint64_t FUN_140043cc0(const Object_140043cc0* object)
+// src: PC_PDB_2019 0x140043cc0
+NiNode* ChildOrigin::QOrigin() const
 {
-    return object->value;
+    return pOrigin;
+}
 }
 }   // namespace f4m_140043cc0
 
 // @f4 0x140043cd0
 namespace f4m_140043cd0 {
-struct Object_140043cd0
+namespace BGSMod {
+namespace Template {
+class Items;
+
+class Item
 {
-    uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+public:
+    virtual ~Item();
+    Items* QParentTemplate() const;
+
+    char pad08[0x18];
+    Items* pParentTemplate;   // 0x20
 };
 
-// Returns the 64-bit field at offset 0x20.
-uint64_t FUN_140043cd0(const Object_140043cd0* object)
+// src: PC_PDB_2019 0x140043cd0
+Items* Item::QParentTemplate() const
 {
-    return object->value;
+    return pParentTemplate;
+}
+}
 }
 }   // namespace f4m_140043cd0
 
@@ -1201,20 +1279,24 @@ void* FUN_140043d30()
 
 // @f4 0x140043d40
 namespace f4m_140043d40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint8_t unk34;
-    uint8_t unk35;
+namespace BGSMod {
+namespace Template {
+class Item
+{
+public:
+    virtual ~Item();
+    unsigned char QTierStartLevel() const;
+
+    char pad08[0x2d];
+    unsigned char cTierStartLevel;   // 0x35
 };
 
-unsigned int FUN_140043d40(UnkObject* self) {
-    return self->unk35;
+// src: PC_PDB_2019 0x140043d40
+unsigned char Item::QTierStartLevel() const
+{
+    return cTierStartLevel;
+}
+}
 }
 }   // namespace f4m_140043d40
 

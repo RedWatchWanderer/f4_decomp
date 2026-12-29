@@ -839,12 +839,21 @@ INITIAL_DATA_TYPE BGSSaveLoadInitialData::GetInitialDataType(
 
 // @f4 0x140ceab70
 namespace f4m_140ceab70 {
-extern "C" {
-    extern uint8_t DAT_143789ac0[];
-}
+class BGSSaveLoadInitialData;
+enum INITIAL_DATA_TYPE : int;
 
-uint8_t FUN_140ceab70(int32_t index) {
-    int64_t offset = static_cast<int64_t>(index);
+extern uint8_t DAT_143789ac0[];   // BGSSaveLoadInitialData::iInitialDataTypeData
+
+class BGSSaveLoadInitialData
+{
+public:
+    static unsigned int GetInitialDataTypeDataSize(INITIAL_DATA_TYPE aeType);
+};
+
+// src: PC_PDB_2019 0x140ceab70
+unsigned int BGSSaveLoadInitialData::GetInitialDataTypeDataSize(INITIAL_DATA_TYPE aeType)
+{
+    int64_t offset = static_cast<int64_t>(aeType);
     offset = offset + (offset * 2);
     return DAT_143789ac0[offset];
 }

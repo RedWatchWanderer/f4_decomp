@@ -5,10 +5,19 @@
 
 // @f4 0x1408aef80
 namespace f4m_1408aef80 {
-class CombatPathBuilderCovered;
+class CombatNavmeshSearch;
 
-int FUN_1408aef80(const CombatPathBuilderCovered*)
+class CombatPathBuilderCovered
 {
-    return 0;
+public:
+    virtual ~CombatPathBuilderCovered();
+protected:
+    virtual CombatNavmeshSearch* CreateNavmeshSearch();   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x1408aef80
+CombatNavmeshSearch* CombatPathBuilderCovered::CreateNavmeshSearch()
+{
+    return NULL;
 }
 }   // namespace f4m_1408aef80

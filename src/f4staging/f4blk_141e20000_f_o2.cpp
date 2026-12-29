@@ -101,9 +101,15 @@ void* FUN_141e2f830(Object* apArg1)
 
 // @f4 0x141e2f940
 namespace f4m_141e2f940 {
-class hclUpdateSomeVertexFramesOperator;
+class hclUpdateSomeVertexFramesOperator
+{
+public:
+    virtual ~hclUpdateSomeVertexFramesOperator();
+    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
+};
 
-unsigned int FUN_141e2f940(const hclUpdateSomeVertexFramesOperator*)
+// src: PC_PDB_2019 0x141e2f940
+unsigned int hclUpdateSomeVertexFramesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
@@ -264,10 +270,17 @@ void FUN_141e2fa30(Object* apArg1, void* apArg2)
 
 // @f4 0x141e2fbc0
 namespace f4m_141e2fbc0 {
-class hclUpdateSomeVertexFramesOperator;
+class hclTransformSetUsageTracker;
 
-// src: RTTI (slot 8 of hclUpdateSomeVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e2fbc0(hclUpdateSomeVertexFramesOperator* object)
+class hclUpdateSomeVertexFramesOperator
+{
+public:
+    virtual ~hclUpdateSomeVertexFramesOperator();
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141e2fbc0
+void hclUpdateSomeVertexFramesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
 }   // namespace f4m_141e2fbc0

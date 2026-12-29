@@ -108,22 +108,27 @@ void* FUN_141b09c80(void* thread, void* function, void* context, const char* nam
 
 // @f4 0x141b09ca0
 namespace f4m_141b09ca0 {
-struct P8 { int a; int b; };
-struct S {
-    void* u0;
-    void* u8;
-    void* u10;
-    void* u18;
-    void* u20;
-    void* u28;
-    void* u30;
-    void* u38;
-    P8 f40;
+class BSThread
+{
+public:
+    virtual ~BSThread();
+    void Close();
+
+    char pad08[0x38];
+    unsigned int m_ThreadID;   // 0x40
 };
-void FUN_141b15b20(void* p);
-void FUN_141b09ca0(S* self) {
-    FUN_141b15b20(self);
-    memset(&self->f40, 0, 8);
+
+class BSCompanionThread : public BSThread
+{
+public:
+    void Close();
+};
+
+// src: PC_PDB_2019 0x141b09ca0
+void BSCompanionThread::Close()
+{
+    BSThread::Close();
+    memset(&m_ThreadID, 0, 8);
 }
 }   // namespace f4m_141b09ca0
 

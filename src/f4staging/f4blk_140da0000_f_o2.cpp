@@ -615,112 +615,179 @@ extern "C" void FUN_140daf770(FUN_140da2320_Object* rcx, void* rdx)
 
 // @f4 0x140daf7a0
 namespace f4m_140daf7a0 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f20ee0(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140daf7a0(Arg* arg)
+class ActorMover
 {
-    FUN_140f20ee0(FUN_140dadfb0(arg));
+public:
+    bool IsPathValid() const;
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool IsPathValid() const;
+};
+
+// src: PC_PDB_2019 0x140daf7a0
+bool Actor::IsPathValid() const
+{
+    return GetCurrentActorMover()->IsPathValid();
 }
 }   // namespace f4m_140daf7a0
 
 // @f4 0x140daf7c0
 namespace f4m_140daf7c0 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f209f0(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140daf7c0(Arg* arg)
+class ActorMover
 {
-    FUN_140f209f0(FUN_140dadfb0(arg));
+public:
+    bool IsPathingComplete() const;
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool IsPathingComplete() const;
+};
+
+// src: PC_PDB_2019 0x140daf7c0
+bool Actor::IsPathingComplete() const
+{
+    return GetCurrentActorMover()->IsPathingComplete();
 }
 }   // namespace f4m_140daf7c0
 
 // @f4 0x140daf7e0
 namespace f4m_140daf7e0 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f20cf0(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140daf7e0(Arg* arg)
+class ActorMover
 {
-    FUN_140f20cf0(FUN_140dadfb0(arg));
+public:
+    bool IsWaitingOnPath() const;
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool IsWaitingOnPath() const;
+};
+
+// src: PC_PDB_2019 0x140daf7e0
+bool Actor::IsWaitingOnPath() const
+{
+    return GetCurrentActorMover()->IsWaitingOnPath();
 }
 }   // namespace f4m_140daf7e0
 
 // @f4 0x140daf800
 namespace f4m_140daf800 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f20d70(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140daf800(Arg* arg)
+class ActorMover
 {
-    FUN_140f20d70(FUN_140dadfb0(arg));
+public:
+    bool IsPathing() const;
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool IsPathing() const;
+};
+
+// src: PC_PDB_2019 0x140daf800
+bool Actor::IsPathing() const
+{
+    return GetCurrentActorMover()->IsPathing();
 }
 }   // namespace f4m_140daf800
 
 // @f4 0x140daf820
 namespace f4m_140daf820 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f20df0(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140daf820(Arg* arg)
+class ActorMover
 {
-    FUN_140f20df0(FUN_140dadfb0(arg));
+public:
+    bool IsStopping() const;
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool IsStopping() const;
+};
+
+// src: PC_PDB_2019 0x140daf820
+bool Actor::IsStopping() const
+{
+    return GetCurrentActorMover()->IsStopping();
 }
 }   // namespace f4m_140daf820
 
 // @f4 0x140daf840
 namespace f4m_140daf840 {
-// src: reasoned name
+class ActorMover;
 
-void FUN_140dadfb0();
-
-bool FUN_140daf840()
+class Actor
 {
-    FUN_140dadfb0();
-    return 0;
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool IsWaitingForAvoidance() const;
+};
+
+// src: PC_PDB_2019 0x140daf840
+bool Actor::IsWaitingForAvoidance() const
+{
+    GetCurrentActorMover();
+    return false;
 }
 }   // namespace f4m_140daf840
 
 // @f4 0x140daf860
 namespace f4m_140daf860 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f20970(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140daf860(Arg* arg)
+class ActorMover
 {
-    FUN_140f20970(FUN_140dadfb0(arg));
+public:
+    bool DidPathingFail() const;
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool DidPathingFail() const;
+};
+
+// src: PC_PDB_2019 0x140daf860
+bool Actor::DidPathingFail() const
+{
+    return GetCurrentActorMover()->DidPathingFail();
 }
 }   // namespace f4m_140daf860
 
 // @f4 0x140daf880
 namespace f4m_140daf880 {
-void* FUN_140dadfb0();
-uint8_t FUN_140f20df0(void*);
-uint8_t FUN_140f20ee0(void*);
+class ActorMover;
 
-bool FUN_140daf880()
+class Actor
 {
-    void* result = FUN_140dadfb0();
-    if (FUN_140f20ee0(result) != 0) {
-        if (FUN_140f20df0(result) == 0) {
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool HasActivePath() const;
+};
+
+class ActorMover
+{
+public:
+    bool IsPathValid() const;
+    bool IsStopping() const;
+};
+
+// src: PC_PDB_2019 0x140daf880
+bool Actor::HasActivePath() const
+{
+    ActorMover* result = GetCurrentActorMover();
+    if (result->IsPathValid() != false) {
+        if (result->IsStopping() == false) {
             return true;
         }
     }
@@ -745,12 +812,25 @@ void* FUN_140dafad0(void* owner, void* arg, float a, float b, float c)
 
 // @f4 0x140dafb20
 namespace f4m_140dafb20 {
-struct Target_140dafb20;
-Target_140dafb20* FUN_140dadfb0(void* self);
-void FUN_140f1f920(Target_140dafb20* target, void* data, float a, float b, float e, float f);
-void FUN_140dafb20(void* self, float a, float b, void* data, float e, float f)
+class NiPoint3;
+
+class ActorMover
 {
-    FUN_140f1f920(FUN_140dadfb0(self), data, a, b, e, f);
+public:
+    void SetLookAtTarget(const NiPoint3& arPoint, float afToleranceCCW, float afToleranceCW, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration);
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    void SetLookAtTarget(float afAngleToleranceCCW, float afAngleToleranceCW, const NiPoint3& arPoint, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration);
+};
+
+// src: PC_PDB_2019 0x140dafb20
+void Actor::SetLookAtTarget(float afAngleToleranceCCW, float afAngleToleranceCW, const NiPoint3& arPoint, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
+{
+    GetCurrentActorMover()->SetLookAtTarget(arPoint, afAngleToleranceCCW, afAngleToleranceCW, afNormalizedRotationSpeed, afNormalizedRotationAcceleration);
 }
 }   // namespace f4m_140dafb20
 
@@ -770,15 +850,23 @@ void FUN_140dafb70(void* object, float amount, float scale, float factor, float 
 
 // @f4 0x140dafbc0
 namespace f4m_140dafbc0 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f1fb40(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140dafbc0(Arg* arg)
+class ActorMover
 {
-    FUN_140f1fb40(FUN_140dadfb0(arg));
+public:
+    bool HasLookAtTarget() const;
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    bool HasLookAtTarget() const;
+};
+
+// src: PC_PDB_2019 0x140dafbc0
+bool Actor::HasLookAtTarget() const
+{
+    return GetCurrentActorMover()->HasLookAtTarget();
 }
 }   // namespace f4m_140dafbc0
 
@@ -985,15 +1073,23 @@ bool Actor::GetLookAtVector(NiPoint3& arVector) const
 
 // @f4 0x140dafed0
 namespace f4m_140dafed0 {
-struct Arg;
-struct Result;
-Result* FUN_140dadfb0(Arg* arg);
-void FUN_140f1fbc0(Result* result);
-
-// Passes what the first helper finds for the argument to the second.
-void FUN_140dafed0(Arg* arg)
+class ActorMover
 {
-    FUN_140f1fbc0(FUN_140dadfb0(arg));
+public:
+    void ClearLookAtTarget();
+};
+
+class Actor
+{
+public:
+    ActorMover* GetCurrentActorMover() const;
+    void ClearLookAtTarget();
+};
+
+// src: PC_PDB_2019 0x140dafed0
+void Actor::ClearLookAtTarget()
+{
+    GetCurrentActorMover()->ClearLookAtTarget();
 }
 }   // namespace f4m_140dafed0
 

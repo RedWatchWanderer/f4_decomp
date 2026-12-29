@@ -621,8 +621,16 @@ void IProcedureTreeVisitor::FUN_140722740()
 
 // @f4 0x140722750
 namespace f4m_140722750 {
-// Does nothing (an empty override or callback).
-void FUN_140722750()
+class IProcedureTreeItem;
+
+class IProcedureTreeVisitor
+{
+public:
+    virtual void VisitTreeNode(const IProcedureTreeItem*);   // slot 0 in the game
+};
+
+// src: PC_PDB_2019 0x140722750
+void IProcedureTreeVisitor::VisitTreeNode(const IProcedureTreeItem*)
 {
 }
 }   // namespace f4m_140722750

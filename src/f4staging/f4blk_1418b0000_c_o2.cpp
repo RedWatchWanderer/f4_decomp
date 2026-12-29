@@ -164,9 +164,18 @@ hkbStateListener* hkbStateListener::clone()
 
 // @f4 0x1418bc700
 namespace f4m_1418bc700 {
-extern unsigned char DAT_145b07600[];
+class hkClass;
 
-void* FUN_1418bc700()
+extern const hkClass DAT_145b07600;   // BSiStateTaggingGeneratorClass
+
+class BSiStateTaggingGenerator
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1418bc700
+const hkClass& BSiStateTaggingGenerator::staticClass()
 {
     return DAT_145b07600;
 }
@@ -174,9 +183,18 @@ void* FUN_1418bc700()
 
 // @f4 0x1418bc710
 namespace f4m_1418bc710 {
-extern unsigned char DAT_145b07680[];
+class hkClass;
 
-void* FUN_1418bc710()
+extern const hkClass DAT_145b07680;   // BSiStateTaggingStateListenerClass
+
+class BSiStateTaggingStateListener
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1418bc710
+const hkClass& BSiStateTaggingStateListener::staticClass()
 {
     return DAT_145b07680;
 }

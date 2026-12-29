@@ -34,8 +34,18 @@ bool Cmd_LoopGroup_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
 
 // @f4 0x1404f4210
 namespace f4m_1404f4210 {
-// Always true (a trivial override).
-bool FUN_1404f4210()
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+class Script
+{
+public:
+    static bool SkipAnimFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PC_PDB_2019 0x1404f4210
+bool Script::SkipAnimFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

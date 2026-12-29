@@ -50,7 +50,19 @@ void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMa
 
 // @f4 0x1422f8ec0
 namespace f4m_1422f8ec0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422f8ec0() {
+namespace Scaleform {
+namespace GFx {
+class Clipboard
+{
+public:
+    virtual ~Clipboard();
+    virtual void OnTextStore(const wchar_t* ptext, unsigned __int64 len);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1422f8ec0
+void Clipboard::OnTextStore(const wchar_t* ptext, unsigned __int64 len)
+{
+}
+}
 }
 }   // namespace f4m_1422f8ec0

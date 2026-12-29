@@ -58,9 +58,16 @@ ConstructedObject* FUN_141482080(ConstructedObject* object)
 
 // @f4 0x1414820b0
 namespace f4m_1414820b0 {
-class BSSteamAwardsSystemUtility;
+class BSSteamAwardsSystemUtility
+{
+public:
+    virtual ~BSSteamAwardsSystemUtility();
+private:
+    virtual void DoInitialize();   // slot 1 in the game
+};
 
-void FUN_1414820b0(BSSteamAwardsSystemUtility*)
+// src: PC_PDB_2019 0x1414820b0
+void BSSteamAwardsSystemUtility::DoInitialize()
 {
 }
 }   // namespace f4m_1414820b0
@@ -108,9 +115,16 @@ void BSSteamAwardsSystemUtility::FUN_1414820c0(uint32_t award)
 
 // @f4 0x141482120
 namespace f4m_141482120 {
-class BSSteamAwardsSystemUtility;
+class BSSteamAwardsSystemUtility
+{
+public:
+    virtual ~BSSteamAwardsSystemUtility();
+private:
+    virtual void DoDestroy();   // slot 3 in the game
+};
 
-void FUN_141482120(BSSteamAwardsSystemUtility*)
+// src: PC_PDB_2019 0x141482120
+void BSSteamAwardsSystemUtility::DoDestroy()
 {
 }
 }   // namespace f4m_141482120
@@ -155,9 +169,16 @@ void FUN_141482130(int unused, int achievementIndex)
 
 // @f4 0x141482190
 namespace f4m_141482190 {
-class BSSteamAwardsSystemUtility;
+class BSSteamAwardsSystemUtility
+{
+public:
+    virtual ~BSSteamAwardsSystemUtility();
+private:
+    virtual bool DoGetUltimateAwardEarned() const;   // slot 6 in the game
+};
 
-bool FUN_141482190(const BSSteamAwardsSystemUtility*)
+// src: PC_PDB_2019 0x141482190
+bool BSSteamAwardsSystemUtility::DoGetUltimateAwardEarned() const
 {
     return false;
 }

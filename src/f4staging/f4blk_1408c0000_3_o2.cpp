@@ -695,15 +695,20 @@ void FUN_1408c3da0()
 
 // @f4 0x1408c3db0
 namespace f4m_1408c3db0 {
-// src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
-    void* field;  // 0
+class Actor;
+
+class CombatMovementEvent
+{
+public:
+    Actor* QActor() const;
+
+    Actor* pActor;   // 0x0
 };
 
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_1408c3db0(const FieldHolder_ptr_0* holder)
+// src: PC_PDB_2019 0x1408c3db0
+Actor* CombatMovementEvent::QActor() const
 {
-    return holder->field;
+    return pActor;
 }
 }   // namespace f4m_1408c3db0
 
@@ -853,11 +858,21 @@ char FUN_1408c3e40(HashMap* map, Key* key)
 
 // @f4 0x1408c3f30
 namespace f4m_1408c3f30 {
-struct Record_1408c3f30 { unsigned char unknown[0x1b0]; float first; float unknown2[2]; float second; };
-
-float FUN_1408c3f30(const Record_1408c3f30* self)
+class CombatInventory
 {
-    return self->first - self->second;
+public:
+    float QRawMaxRange() const;
+
+    char pad00[0x1b0];
+    float fMaxRange;   // 0x1B0
+    char pad1B4[0x8];
+    float fActorExtents;   // 0x1BC
+};
+
+// src: PC_PDB_2019 0x1408c3f30
+float CombatInventory::QRawMaxRange() const
+{
+    return fMaxRange - fActorExtents;
 }
 }   // namespace f4m_1408c3f30
 

@@ -1683,7 +1683,15 @@ int FUN_1416dcf50(Stream_1416dcf50* stream, int total)
 
 // @f4 0x1416dcfd0
 namespace f4m_1416dcfd0 {
-int FUN_1416dcfd0()
+class hkStreamReader
+{
+public:
+    virtual ~hkStreamReader();
+    virtual int peek(void* buf, int nbytes);   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1416dcfd0
+int hkStreamReader::peek(void* buf, int nbytes)
 {
     return 0;
 }

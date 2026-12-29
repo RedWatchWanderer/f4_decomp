@@ -907,9 +907,15 @@ void* FUN_1424e7e90()
 
 // @f4 0x1424e7ef0
 namespace f4m_1424e7ef0 {
-class MovementHandlerArbiter;
+class MovementHandlerArbiter
+{
+public:
+    virtual ~MovementHandlerArbiter();
+    virtual unsigned char GetArbiterSaveType() const;   // slot 3 in the game
+};
 
-bool FUN_1424e7ef0(const MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x1424e7ef0
+unsigned char MovementHandlerArbiter::GetArbiterSaveType() const
 {
     return false;
 }
@@ -917,8 +923,14 @@ bool FUN_1424e7ef0(const MovementHandlerArbiter*)
 
 // @f4 0x1424e7f00
 namespace f4m_1424e7f00 {
-// Always false (a trivial override).
-bool FUN_1424e7f00()
+class MovementHandlerArbiter
+{
+public:
+    static unsigned char QClassArbiterSaveType();
+};
+
+// src: PC_PDB_2019 0x1424e7f00
+unsigned char MovementHandlerArbiter::QClassArbiterSaveType()
 {
     return false;
 }
@@ -926,35 +938,45 @@ bool FUN_1424e7f00()
 
 // @f4 0x1424e7f10
 namespace f4m_1424e7f10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
+class IMovementControllerRegisterInterface;
+
+class MovementHandlerArbiter
+{
+public:
+    virtual ~MovementHandlerArbiter();
+    virtual void RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface);   // slot 4 in the game
+
+    char pad08[0x58];
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x60
 };
 
-void FUN_1424e7f10(UnkObject* self, void* value) {
-    self->unk60 = value;
+// src: PC_PDB_2019 0x1424e7f10
+void MovementHandlerArbiter::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
+{
+    pRegisterInterface = &arRegisterInterface;
 }
 }   // namespace f4m_1424e7f10
 
 // @f4 0x1424e7f20
 namespace f4m_1424e7f20 {
-struct Obj {
-    char m_pad_0x0[0x60];
-    void* m_value;
+class IMovementControllerRegisterInterface;
+
+class MovementHandlerArbiter
+{
+public:
+    virtual ~MovementHandlerArbiter();
+    virtual void UnregisterWithController();   // slot 12 in the game
+
+    char pad08[0x58];
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x60
 };
 
-void FUN_1424e7f20(Obj* self) { if (self->m_value) self->m_value = 0; }
+// src: PC_PDB_2019 0x1424e7f20
+void MovementHandlerArbiter::UnregisterWithController()
+{
+    if (pRegisterInterface)
+        pRegisterInterface = NULL;
+}
 }   // namespace f4m_1424e7f20
 
 // @f4 0x1424e7f40

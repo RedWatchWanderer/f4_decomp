@@ -94,11 +94,18 @@ void FUN_140cbd2b0()
 
 // @f4 0x140cbd2d0
 namespace f4m_140cbd2d0 {
-void FUN_140d69ba0(float value);
-
-void FUN_140cbd2d0()
+class Main
 {
-    FUN_140d69ba0(0.0f);
+public:
+    static void UpdateTextures(float afTime);
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd2d0
+void TextureUpdate(void*)
+{
+    Main::UpdateTextures(0.0f);
+}
 }
 }   // namespace f4m_140cbd2d0
 
@@ -168,12 +175,16 @@ void FUN_140cbd3b0()
 
 // @f4 0x140cbd3d0
 namespace f4m_140cbd3d0 {
-void FUN_1400c6ba0();
+namespace BreakableFXManager {
+void Update();
+}
 
-void FUN_140cbd3d0(void)
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd3d0
+void BreakableFXManager(void*)
 {
-    FUN_1400c6ba0();
-    return;
+    BreakableFXManager::Update();
+}
 }
 }   // namespace f4m_140cbd3d0
 
@@ -206,12 +217,22 @@ void FUN_140cbd400()
 
 // @f4 0x140cbd430
 namespace f4m_140cbd430 {
-extern void* DAT_145aa4278;
-void FUN_140d398c0(void*);
+class Main;
 
-void FUN_140cbd430()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d398c0(DAT_145aa4278);
+public:
+    void OnIdle_TreeUpdate();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd430
+void Trees(void*)
+{
+    DAT_145aa4278->OnIdle_TreeUpdate();
+}
 }
 }   // namespace f4m_140cbd430
 
@@ -323,12 +344,22 @@ void FUN_140cbd4f0(void)
 
 // @f4 0x140cbd5b0
 namespace f4m_140cbd5b0 {
-extern void* DAT_145aa4278;
-void FUN_140d3a090(void*);
+class Main;
 
-void FUN_140cbd5b0()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d3a090(DAT_145aa4278);
+public:
+    void OnIdle_UpdateAnimationsAndEffects();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd5b0
+void AnimsAndEffects(void*)
+{
+    DAT_145aa4278->OnIdle_UpdateAnimationsAndEffects();
+}
 }
 }   // namespace f4m_140cbd5b0
 
@@ -368,11 +399,18 @@ void FUN_140cbd5d0()
 
 // @f4 0x140cbd640
 namespace f4m_140cbd640 {
-void FUN_141b63170(int reason);
-
-void FUN_140cbd640()
+class BSThreadStagesManager
 {
-	FUN_141b63170(0);
+public:
+    static void SetThreadStage(unsigned int auiStage);
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd640
+void OkToRender(void*)
+{
+    BSThreadStagesManager::SetThreadStage(0);
+}
 }
 }   // namespace f4m_140cbd640
 
@@ -389,34 +427,64 @@ void FUN_140cbd650()
 
 // @f4 0x140cbd670
 namespace f4m_140cbd670 {
-extern void* DAT_145aa4278;
-void FUN_140d3a0a0(void*);
+class Main;
 
-void FUN_140cbd670()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d3a0a0(DAT_145aa4278);
+public:
+    void OnIdle_UpdateSky() const;
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd670
+void SkyUD(void*)
+{
+    DAT_145aa4278->OnIdle_UpdateSky();
+}
 }
 }   // namespace f4m_140cbd670
 
 // @f4 0x140cbd690
 namespace f4m_140cbd690 {
-extern void* DAT_145aa4278;
-void FUN_140d39d50(void*);
+class Main;
 
-void FUN_140cbd690()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d39d50(DAT_145aa4278);
+public:
+    void OnIdle_PollControls();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd690
+void PollControls(void*)
+{
+    DAT_145aa4278->OnIdle_PollControls();
+}
 }
 }   // namespace f4m_140cbd690
 
 // @f4 0x140cbd6b0
 namespace f4m_140cbd6b0 {
-extern void* DAT_145aa4278;
-void FUN_140d39e40(void*);
+class Main;
 
-void FUN_140cbd6b0()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d39e40(DAT_145aa4278);
+public:
+    void OnIdle_UpdatePlayer();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd6b0
+void UpdatePlayer(void*)
+{
+    DAT_145aa4278->OnIdle_UpdatePlayer();
+}
 }
 }   // namespace f4m_140cbd6b0
 
@@ -436,12 +504,18 @@ void FUN_140cbd6d0()
 
 // @f4 0x140cbd700
 namespace f4m_140cbd700 {
-void FUN_14013c3d0();
-
-void FUN_140cbd700(void)
+class BGSDestructibleObjectForm
 {
-    FUN_14013c3d0();
-    return;
+public:
+    static void UpdateDestructibleObjects();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd700
+void Destructible(void*)
+{
+    BGSDestructibleObjectForm::UpdateDestructibleObjects();
+}
 }
 }   // namespace f4m_140cbd700
 
@@ -553,25 +627,41 @@ void FUN_140cbd800()
 
 // @f4 0x140cbd820
 namespace f4m_140cbd820 {
-void FUN_141d6c840();
-
-void FUN_140cbd820(void)
+class hknpBSWorld
 {
-    FUN_141d6c840();
-    return;
+public:
+    static void ProcessDeferredCommands();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd820
+void RunDeferredHavokPhysicsCommands(void*)
+{
+    hknpBSWorld::ProcessDeferredCommands();
+}
 }
 }   // namespace f4m_140cbd820
 
 // @f4 0x140cbd830
 namespace f4m_140cbd830 {
-extern void* DAT_145aa4278;
-void FUN_140d397e0(void*);
-void FUN_140d39c60(void*);
+class Main;
 
-void FUN_140cbd830()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d39c60(DAT_145aa4278);
-    FUN_140d397e0(DAT_145aa4278);
+public:
+    void OnIdle_UpdateMessageBox();
+    void OnIdle_UpdateIOManager();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd830
+void IO(void*)
+{
+    DAT_145aa4278->OnIdle_UpdateMessageBox();
+    DAT_145aa4278->OnIdle_UpdateIOManager();
+}
 }
 }   // namespace f4m_140cbd830
 
@@ -712,12 +802,22 @@ void FUN_140cbd9c0()
 
 // @f4 0x140cbd9e0
 namespace f4m_140cbd9e0 {
-extern void* DAT_145aa4278;
-void FUN_140d39e00(void*);
+class Main;
 
-void FUN_140cbd9e0()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d39e00(DAT_145aa4278);
+public:
+    void OnIdle_UpdateProcessLists();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbd9e0
+void MiddleHighProcessLists(void*)
+{
+    DAT_145aa4278->OnIdle_UpdateProcessLists();
+}
 }
 }   // namespace f4m_140cbd9e0
 
@@ -849,15 +949,23 @@ void FUN_140cbdae0()
 
 // @f4 0x140cbdb10
 namespace f4m_140cbdb10 {
-// src: reasoned name
-
-void FUN_140d24480();
-void* FUN_141ba5950();
-
-void* FUN_140cbdb10()
+class NiObjectGarbage
 {
-    FUN_140d24480();
-    return FUN_141ba5950();
+public:
+    static void Update();
+};
+
+namespace DeferredDeleter {
+void Update();
+}
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbdb10
+void Garbage(void*)
+{
+    DeferredDeleter::Update();
+    NiObjectGarbage::Update();
+}
 }
 }   // namespace f4m_140cbdb10
 
@@ -934,12 +1042,18 @@ void RefreshScrapArray()
 
 // @f4 0x140cbdc60
 namespace f4m_140cbdc60 {
-void FUN_142114b50(bool flag);
-
-// Wrapper that invokes FUN_142114b50 with the flag cleared.
-void FUN_140cbdc60()
+class BSScaleformFileOpener
 {
-    FUN_142114b50(false);
+public:
+    static void FlushReleases(bool abAllBuckets);
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbdc60
+void MemCleanup_Scaleform(void*)
+{
+    BSScaleformFileOpener::FlushReleases(false);
+}
 }
 }   // namespace f4m_140cbdc60
 
@@ -1056,11 +1170,16 @@ void FUN_140cbddc0()
 
 // @f4 0x140cbdde0
 namespace f4m_140cbdde0 {
-void FUN_141c97840(int mode);
+namespace BSTextureDB {
+void PurgeUnusedTextures(bool abFullFlush);
+}
 
-void FUN_140cbdde0()
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbdde0
+void MemCleanup_TexPurge(void*)
 {
-	FUN_141c97840(0);
+    BSTextureDB::PurgeUnusedTextures(false);
+}
 }
 }   // namespace f4m_140cbdde0
 
@@ -1117,51 +1236,91 @@ void FUN_140cbde60(void* unused)
 
 // @f4 0x140cbdea0
 namespace f4m_140cbdea0 {
-void FUN_140d245a0();
+namespace DeferredDeleter {
+void DeleteTempEffects();
+}
 
-void FUN_140cbdea0(void)
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbdea0
+void MemCleanup_TempEffects(void*)
 {
-    FUN_140d245a0();
-    return;
+    DeferredDeleter::DeleteTempEffects();
+}
 }
 }   // namespace f4m_140cbdea0
 
 // @f4 0x140cbdeb0
 namespace f4m_140cbdeb0 {
-// src: reasoned name
-
-void FUN_1404e5190();
-void* FUN_1404e1630();
-
-void* FUN_140cbdeb0()
+class Script
 {
-    FUN_1404e5190();
-    return FUN_1404e1630();
+public:
+    static void ClearOptimizations();
+};
+
+class ScriptLocals
+{
+public:
+    static void ClearOptimizations();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbdeb0
+void ScriptClear(void*)
+{
+    Script::ClearOptimizations();
+    ScriptLocals::ClearOptimizations();
+}
 }
 }   // namespace f4m_140cbdeb0
 
 // @f4 0x140cbded0
 namespace f4m_140cbded0 {
-extern void* DAT_145aa4278;
-void FUN_140d38af0(void*);
+class Main;
 
-void FUN_140cbded0()
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
 {
-    FUN_140d38af0(DAT_145aa4278);
+public:
+    void PostSwapProcess();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbded0
+void PostSwap(void*)
+{
+    DAT_145aa4278->PostSwapProcess();
+}
 }
 }   // namespace f4m_140cbded0
 
 // @f4 0x140cbdef0
 namespace f4m_140cbdef0 {
-extern void* DAT_145aa4278;
-extern void* DAT_145aa4288;
-void FUN_1400f8cd0(void*);
-void FUN_140d3b4e0(void*);
+class Main;
+class TES;
 
-void FUN_140cbdef0()
+extern TES* DAT_145aa4288;   // tes
+extern Main* DAT_145aa4278;   // appMain
+
+class TES
 {
-    FUN_1400f8cd0(DAT_145aa4288);
-    FUN_140d3b4e0(DAT_145aa4278);
+public:
+    void RunReferenceMovement();
+};
+
+class Main
+{
+public:
+    void UpdateNonRenderSafeAITasks();
+};
+
+namespace JobListManager {
+// src: PC_PDB_2019 0x140cbdef0
+void NonRendersafeAI(void*)
+{
+    DAT_145aa4288->RunReferenceMovement();
+    DAT_145aa4278->UpdateNonRenderSafeAITasks();
+}
 }
 }   // namespace f4m_140cbdef0
 

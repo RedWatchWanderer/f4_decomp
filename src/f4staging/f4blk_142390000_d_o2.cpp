@@ -118,9 +118,23 @@ extern "C" void FUN_14239d820(Cls_14239d820* self)
 
 // @f4 0x14239d890
 namespace f4m_14239d890 {
-// Does nothing (an empty override or callback).
-void FUN_14239d890()
+namespace Scaleform {
+namespace GFx {
+class DisplayContext;
+class DisplayObjectBase;
+
+class CharacterDef
 {
+public:
+    virtual ~CharacterDef();
+    virtual void Display(DisplayContext&, DisplayObjectBase* pinstanceInfo);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x14239d890
+void CharacterDef::Display(DisplayContext&, DisplayObjectBase* pinstanceInfo)
+{
+}
+}
 }
 }   // namespace f4m_14239d890
 

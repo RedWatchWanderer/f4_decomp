@@ -742,8 +742,15 @@ void Object_14015ac40::FUN_14015ac40()
 
 // @f4 0x14015ac50
 namespace f4m_14015ac50 {
-// Does nothing (an empty override or callback).
-void FUN_14015ac50()
+class TESHealthForm
+{
+public:
+    virtual ~TESHealthForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14015ac50
+void TESHealthForm::ClearDataComponent()
 {
 }
 }   // namespace f4m_14015ac50
@@ -1012,16 +1019,35 @@ void** FUN_14015af70(void** apThis)
 
 // @f4 0x14015af90
 namespace f4m_14015af90 {
-void FUN_14015af90(void* rcx)
+class TESImageSpaceModifier;
+
+class TESImageSpaceModifiableForm
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+public:
+    virtual ~TESImageSpaceModifiableForm();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+
+    TESImageSpaceModifier* pFormImageSpaceModifying;   // 0x8
+};
+
+// src: PC_PDB_2019 0x14015af90
+void TESImageSpaceModifiableForm::InitializeDataComponent()
+{
+    pFormImageSpaceModifying = NULL;
 }
 }   // namespace f4m_14015af90
 
 // @f4 0x14015afa0
 namespace f4m_14015afa0 {
-// Does nothing (an empty override or callback).
-void FUN_14015afa0()
+class TESImageSpaceModifiableForm
+{
+public:
+    virtual ~TESImageSpaceModifiableForm();
+    virtual void ClearDataComponent();   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14015afa0
+void TESImageSpaceModifiableForm::ClearDataComponent()
 {
 }
 }   // namespace f4m_14015afa0

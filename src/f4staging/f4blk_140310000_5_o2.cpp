@@ -79,17 +79,22 @@ bool TESFurniture::IsSpecial()
 
 // @f4 0x140315170
 namespace f4m_140315170 {
-struct Object140315170 {
-    uint8_t unk000[0x17c];
-    uint32_t mask;
+class TESFurniture
+{
+public:
+    virtual ~TESFurniture();
+    bool GetMarkerEnabled(unsigned int aiMarkerIndex) const;
+
+    char pad08[0x174];
+    unsigned int iFurnFlags;   // 0x17C
 };
 
-// True when bit 'index' (0..21) of the mask is set.
-bool FUN_140315170(Object140315170* object, uint32_t index)
+// src: PC_PDB_2019 0x140315170
+bool TESFurniture::GetMarkerEnabled(unsigned int aiMarkerIndex) const
 {
     bool result = false;
-    if (index < 22) {
-        if (object->mask & (1 << index))
+    if (aiMarkerIndex < 22) {
+        if (iFurnFlags & (1 << aiMarkerIndex))
             result = true;
     }
     return result;
@@ -394,20 +399,50 @@ extern "C" uintptr_t FUN_1403153b0(TargetStruct* self, uint32_t index)
 
 // @f4 0x1403153d0
 namespace f4m_1403153d0 {
-// Does nothing (an empty override or callback).
-void FUN_1403153d0()
+class TESFurniture
+{
+public:
+    void VerifyMarkers(bool abOnModelChanged);
+};
+
+// src: PC_PDB_2019 0x1403153d0
+void TESFurniture::VerifyMarkers(bool abOnModelChanged)
 {
 }
 }   // namespace f4m_1403153d0
 
 // @f4 0x1403153e0
 namespace f4m_1403153e0 {
-void FUN_140325540();
+template <class T>
+class NiPointer;
+class NiAVObject;
+class TESObjectREFR;
 
-void FUN_1403153e0(void)
+class TESBoundObject
 {
-    FUN_140325540();
-    return;
+public:
+    virtual ~TESBoundObject();
+    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d);   // slot 94 in the game
+};
+
+class TESBoundAnimObject : public TESBoundObject
+{
+};
+
+class TESObjectACTI : public TESBoundAnimObject
+{
+};
+
+class TESFurniture : public TESObjectACTI
+{
+public:
+    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d);   // slot 94 in the game
+};
+
+// src: PC_PDB_2019 0x1403153e0
+void TESFurniture::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d)
+{
+    TESBoundObject::Clone3D(apRequester, arsp3d);
 }
 }   // namespace f4m_1403153e0
 

@@ -1004,24 +1004,24 @@ bool GetIsNative(const ScriptFunction*)
 
 // @f4 0x1427acb50
 namespace f4m_1427acb50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint16_t unk58;
-    uint8_t unk5A;
+namespace BSScript {
+namespace Internal {
+class ScriptFunction
+{
+public:
+    virtual ~ScriptFunction();
+    virtual bool GetIsStatic() const;   // slot 9 in the game
+
+    char pad08[0x52];
+    bool bStatic;   // 0x5A
 };
 
-unsigned int FUN_1427acb50(UnkObject* self) {
-    return self->unk5A;
+// src: PC_PDB_2019 0x1427acb50
+bool ScriptFunction::GetIsStatic() const
+{
+    return bStatic;
+}
+}
 }
 }   // namespace f4m_1427acb50
 
@@ -1067,20 +1067,24 @@ unsigned short FUN_1427acb70(C* self)
 
 // @f4 0x1427acb80
 namespace f4m_1427acb80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    int unk40;
+namespace BSScript {
+namespace Internal {
+class ScriptFunction
+{
+public:
+    virtual ~ScriptFunction();
+    virtual unsigned int GetUserFlags() const;   // slot 12 in the game
+
+    char pad08[0x38];
+    unsigned int uiUserFlags;   // 0x40
 };
 
-int FUN_1427acb80(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x1427acb80
+unsigned int ScriptFunction::GetUserFlags() const
+{
+    return uiUserFlags;
+}
+}
 }
 }   // namespace f4m_1427acb80
 

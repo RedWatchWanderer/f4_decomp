@@ -24,11 +24,21 @@ Quaternion_1419fe5d0* FUN_1419ff100(void* object, int typeIndex)
 
 // @f4 0x1419ff160
 namespace f4m_1419ff160 {
-void FUN_1419fb070(void*, void*, const char*);
+namespace hkbInternal {
+struct lua_State;
+}
 
-void FUN_1419ff160(void* apArg1, void* apArg2)
+class hkbLuaBase
 {
-    FUN_1419fb070(apArg1, apArg2, "Havok.hkQuaternion");
+private:
+    static bool isUserData(hkbInternal::lua_State* L, int i, const char* name);
+    static bool hkQuaternion_isType(hkbInternal::lua_State* L, int i);
+};
+
+// src: PC_PDB_2019 0x1419ff160
+bool hkbLuaBase::hkQuaternion_isType(hkbInternal::lua_State* L, int i)
+{
+    return isUserData(L, i, "Havok.hkQuaternion");
 }
 }   // namespace f4m_1419ff160
 

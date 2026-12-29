@@ -5,34 +5,56 @@
 
 // @f4 0x1410a7580
 namespace f4m_1410a7580 {
-extern float DAT_145ac7a08;
+class TESObjectCELL;
 
-struct Inner
+extern float DAT_145ac7a08;   // AITimer::fTimer
+
+class TESObjectREFR
 {
-    uint8_t unknown000[0x44];
-    uint8_t unknown044;
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    char pad08[0xb0];
+    TESObjectCELL* pParentCell;   // 0xB8
 };
 
-struct Object
+class TESObjectCELL
 {
-    uint8_t unknown000[0xb8];
-    Inner* unknown0b8;
+public:
+    virtual ~TESObjectCELL();
+
+    char pad08[0x3c];
+    unsigned char cCellState;   // 0x44
 };
 
-struct Target
+class AITimeStamp
 {
-    uint8_t unknown000[0x4c];
-    float unknown04c;
+public:
+    float fTimeStamp;   // 0x0
 };
 
-bool FUN_1410a7580(Target* target, Object* object)
+class CombatThreat
 {
-    if (object != nullptr)
+public:
+    virtual ~CombatThreat();
+protected:
+    virtual bool CheckValid(TESObjectREFR* apThreat) const;   // slot 6 in the game
+
+public:
+    char pad08[0x44];
+    AITimeStamp fEndTimeStamp;   // 0x4C
+};
+
+// src: PC_PDB_2019 0x1410a7580
+bool CombatThreat::CheckValid(TESObjectREFR* apThreat) const
+{
+    if (apThreat != NULL)
     {
-        Inner* inner = object->unknown0b8;
-        if (inner != nullptr && inner->unknown044 == 8)
+        TESObjectCELL* inner = apThreat->pParentCell;
+        if (inner != NULL && inner->cCellState == 8)
         {
-            if (DAT_145ac7a08 < target->unknown04c)
+            if (DAT_145ac7a08 < fEndTimeStamp.fTimeStamp)
                 return true;
         }
     }

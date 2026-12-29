@@ -240,28 +240,27 @@ void Object_141d363e0::FUN_141d363e0(uint8_t value)
 
 // @f4 0x141d363f0
 namespace f4m_141d363f0 {
-// An object with a byte flag at +0x3e.
-struct FlaggedObject_141d363f0
+namespace BSGraphics {
+class Texture
 {
-	void* m_unk00;           // 00
-	void* m_unk08;           // 08
-	void* m_unk10;           // 10
-	void* m_unk18;           // 18
-	void* m_unk20;           // 20
-	void* m_unk28;           // 28
-	void* m_unk30;           // 30
-	unsigned int m_unk38;    // 38
-	unsigned short m_unk3C;  // 3c
-	bool m_flag;             // 3e
+public:
+    char pad00[0x3e];
+    unsigned char usDesiredDegradeLevel;   // 0x3E
 };
 
-// Callback: hands the object back through the fifth argument, sets its flag from the third, and reports success.
-bool FUN_141d363f0(void* a_context, FlaggedObject_141d363f0* a_object, bool a_flag, void* a_unused,
-	FlaggedObject_141d363f0** a_result)
+class Renderer
 {
-	*a_result = a_object;
-	a_object->m_flag = a_flag;
-	return true;
+public:
+    bool TextureUpgrade(Texture* apTexture, unsigned int auiDegradeLevel, bool abForce, Texture*& apNewTexture);
+};
+
+// src: PC_PDB_2019 0x141d363f0
+bool Renderer::TextureUpgrade(Texture* apTexture, unsigned int auiDegradeLevel, bool abForce, Texture*& apNewTexture)
+{
+    apNewTexture = apTexture;
+    apTexture->usDesiredDegradeLevel = auiDegradeLevel;
+    return true;
+}
 }
 }   // namespace f4m_141d363f0
 
@@ -348,9 +347,19 @@ bool BSGraphics::Renderer::StreamingTextureUpgrade(Texture *apTexture, unsigned 
 
 // @f4 0x141d36580
 namespace f4m_141d36580 {
-// Does nothing (an empty override or callback).
-void FUN_141d36580()
+namespace BSGraphics {
+class Texture;
+
+class Renderer
 {
+public:
+    void FinishStreamingTextureUpgrade(Texture*);
+};
+
+// src: PC_PDB_2019 0x141d36580
+void Renderer::FinishStreamingTextureUpgrade(Texture*)
+{
+}
 }
 }   // namespace f4m_141d36580
 
@@ -584,19 +593,22 @@ void FUN_141d36800(uint32_t* out, const FUN_141d36800_Entry* entries, uint32_t c
 
 // @f4 0x141d36830
 namespace f4m_141d36830 {
-extern bool DAT_143850d18;
+extern bool DAT_143850d18;   // BSGraphics::bEnableDegrades
 
-bool FUN_141d36830(uint32_t width, uint32_t height, uint32_t mode, uint32_t format)
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d36830
+bool CanDegrade(unsigned int auiWidth, unsigned int auiHeight, unsigned int auiMips, unsigned int auiArraySize)
 {
     if (!DAT_143850d18)
         return false;
-    if (height < 0x200 && width < 0x200)
+    if (auiHeight < 0x200 && auiWidth < 0x200)
         return false;
-    if (mode == 1)
+    if (auiMips == 1)
         return false;
-    if (format != 6)
+    if (auiArraySize != 6)
         return true;
     return false;
+}
 }
 }   // namespace f4m_141d36830
 

@@ -323,86 +323,83 @@ unsigned int AcousticSpaceFormFactory::FUN_14049f2d0() const
 
 // @f4 0x14049f2e0
 namespace f4m_14049f2e0 {
-struct Obj {
-    char m_pad[0x82];
-    unsigned char m_value;
+class BGSAcousticSpace
+{
+public:
+    virtual ~BGSAcousticSpace();
+    void SetIsInterior(bool abIsInterior);
+
+    char pad08[0x7a];
+    bool bIsInterior;   // 0x82
 };
 
-void FUN_14049f2e0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14049f2e0
+void BGSAcousticSpace::SetIsInterior(bool abIsInterior)
+{
+    bIsInterior = abIsInterior;
+}
 }   // namespace f4m_14049f2e0
 
 // @f4 0x14049f2f0
 namespace f4m_14049f2f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+class BGSSoundDescriptorForm;
+
+class BGSAcousticSpace
+{
+public:
+    virtual ~BGSAcousticSpace();
+    void SetLoopingSound(BGSSoundDescriptorForm* apSound);
+
+    char pad08[0x60];
+    BGSSoundDescriptorForm* pLoopingSound;   // 0x68
 };
 
-void FUN_14049f2f0(UnkObject* self, void* value) {
-    self->unk68 = value;
+// src: PC_PDB_2019 0x14049f2f0
+void BGSAcousticSpace::SetLoopingSound(BGSSoundDescriptorForm* apSound)
+{
+    pLoopingSound = apSound;
 }
 }   // namespace f4m_14049f2f0
 
 // @f4 0x14049f300
 namespace f4m_14049f300 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+class TESRegion;
+
+class BGSAcousticSpace
+{
+public:
+    virtual ~BGSAcousticSpace();
+    void SetRegion(TESRegion* apRegion);
+
+    char pad08[0x68];
+    TESRegion* pSoundRegion;   // 0x70
 };
 
-void FUN_14049f300(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x14049f300
+void BGSAcousticSpace::SetRegion(TESRegion* apRegion)
+{
+    pSoundRegion = apRegion;
 }
 }   // namespace f4m_14049f300
 
 // @f4 0x14049f310
 namespace f4m_14049f310 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+class BGSReverbParameters;
+
+class BGSAcousticSpace
+{
+public:
+    virtual ~BGSAcousticSpace();
+    void SetReverbType(BGSReverbParameters* apType);
+
+    char pad08[0x70];
+    BGSReverbParameters* pReverbType;   // 0x78
 };
 
-void FUN_14049f310(UnkObject* self, void* value) {
-    self->unk78 = value;
+// src: PC_PDB_2019 0x14049f310
+void BGSAcousticSpace::SetReverbType(BGSReverbParameters* apType)
+{
+    pReverbType = apType;
 }
 }   // namespace f4m_14049f310
 

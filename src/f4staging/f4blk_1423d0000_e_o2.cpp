@@ -825,12 +825,25 @@ void* FUN_1423de480(UnkObject* self) {
 
 // @f4 0x1423de490
 namespace f4m_1423de490 {
-struct Obj {
-    char m_pad[0x3c];
-    float m_value;
+namespace Scaleform {
+namespace Render {
+class BlurFilterImpl
+{
+public:
+    virtual ~BlurFilterImpl();
+    float GetDistance() const;
+
+    char pad08[0x34];
+    float Distance;   // 0x3C
 };
 
-float FUN_1423de490(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1423de490
+float BlurFilterImpl::GetDistance() const
+{
+    return Distance;
+}
+}
+}
 }   // namespace f4m_1423de490
 
 // @f4 0x1423de4a0

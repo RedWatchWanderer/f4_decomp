@@ -154,18 +154,29 @@ Object* FUN_1420a2090(void* apArg1, Object* apArg2)
 
 // @f4 0x1420a20a0
 namespace f4m_1420a20a0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class MovieDefImpl
 {
-    uint8_t pad0[0xe0];
-    int me0; // +0xe0
+public:
+    class BindTaskData
+    {
+    public:
+        virtual ~BindTaskData();
+        unsigned int GetBindStateFlags() const;
+
+        char pad08[0xd8];
+        volatile unsigned int BindState;   // 0xE0
+    };
+
 };
 
-
-int FUN_1420a20a0(Object* apArg1)
+// src: PC_PDB_2019 0x1420a20a0
+unsigned int MovieDefImpl::BindTaskData::GetBindStateFlags() const
 {
-    return apArg1->me0 & 0xfffffff0;
+    return BindState & 0xfffffff0;
+}
+}
 }
 }   // namespace f4m_1420a20a0
 

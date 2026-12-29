@@ -362,13 +362,20 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
 
 // @f4 0x141c7ba30
 namespace f4m_141c7ba30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c7afd0();
+class NiObject;
 
-void FUN_141c7ba30(void)
+class NiPSysTurbulenceFieldModifier
 {
-    FUN_141c7afd0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysTurbulenceFieldModifier {
+// src: PC_PDB_2019 0x141c7ba30
+NiObject* Create()
+{
+    return NiPSysTurbulenceFieldModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c7ba30
 
@@ -533,23 +540,49 @@ void FUN_141c7bc40(NiPSysVortexFieldModifier* self, NiStream* stream)
 
 // @f4 0x141c7bc80
 namespace f4m_141c7bc80 {
-void FUN_141c80410();
+class NiStream;
 
-void FUN_141c7bc80(void)
+class NiPSysFieldModifier
 {
-    FUN_141c80410();
-    return;
+public:
+    virtual ~NiPSysFieldModifier();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiPSysVortexFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c7bc80
+void NiPSysVortexFieldModifier::LinkObject(NiStream& kStream)
+{
+    NiPSysFieldModifier::LinkObject(kStream);
 }
 }   // namespace f4m_141c7bc80
 
 // @f4 0x141c7bc90
 namespace f4m_141c7bc90 {
-void FUN_141c80450();
+class NiStream;
 
-void FUN_141c7bc90(void)
+class NiPSysFieldModifier
 {
-    FUN_141c80450();
-    return;
+public:
+    virtual ~NiPSysFieldModifier();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysVortexFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c7bc90
+bool NiPSysVortexFieldModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c7bc90
 

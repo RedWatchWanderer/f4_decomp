@@ -124,11 +124,21 @@ void FUN_14125bb30(const uint32_t* commandId)
 
 // @f4 0x14125bc80
 namespace f4m_14125bc80 {
-extern void* DAT_145adb408;
+class Console;
+class TESQuest;
 
-void FUN_14125bc80(void* rcx)
+extern TESQuest* DAT_145adb408;   // Console::pScopeQuest
+
+class Console
 {
-    DAT_145adb408 = rcx;
+public:
+    static void SetScopeQuest(TESQuest* apQuest);
+};
+
+// src: PC_PDB_2019 0x14125bc80
+void Console::SetScopeQuest(TESQuest* apQuest)
+{
+    DAT_145adb408 = apQuest;
 }
 }   // namespace f4m_14125bc80
 
@@ -241,8 +251,14 @@ extern "C" void FUN_14125bde0()
 
 // @f4 0x14125be50
 namespace f4m_14125be50 {
-// Does nothing (an empty override or callback).
-void FUN_14125be50()
+class Console
+{
+public:
+    static void ToggleOpenConsoleToggles();
+};
+
+// src: PC_PDB_2019 0x14125be50
+void Console::ToggleOpenConsoleToggles()
 {
 }
 }   // namespace f4m_14125be50

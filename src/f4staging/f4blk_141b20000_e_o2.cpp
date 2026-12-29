@@ -109,11 +109,18 @@ float RemapRange(float outMin, float outMax, float inMin, float inMax, float val
 
 // @f4 0x141b2e5d0
 namespace f4m_141b2e5d0 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_141b2e5d0(float start, float end, float value)
+class BSGamepadDevice
 {
-    float ratio = (value - start) / (end - start);
+protected:
+    static float FLerp01(float y1, float y2, float value);
+};
+
+// src: PC_PDB_2019 0x141b2e5d0
+float BSGamepadDevice::FLerp01(float y1, float y2, float value)
+{
+    float ratio = (value - y1) / (y2 - y1);
     if (ratio > 0.0f)
     {
         if (ratio >= DAT_142c48d60)
@@ -771,17 +778,19 @@ void FUN_141b2efe0(BSGamepadDevice*)
 
 // @f4 0x141b2eff0
 namespace f4m_141b2eff0 {
-// src: reasoned layout: two floats at +4 and +8
-struct Object_141b2eff0 {
-    unsigned int unk00;  // 00
-    float second;        // 04
-    float first;         // 08
+struct ThumbstickDirectionHandler
+{
+    void SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate);
+
+    char pad00[0x4];
+    float fLongRepeatRate;   // 0x4
+    float fShortRepeatRate;   // 0x8
 };
 
-// src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
-void FUN_141b2eff0(Object_141b2eff0* object, float first, float second)
+// src: PC_PDB_2019 0x141b2eff0
+void ThumbstickDirectionHandler::SetRepeatRates(float afShortRepeatRate, float afLongRepeatRate)
 {
-    object->first = first;
-    object->second = second;
+    fShortRepeatRate = afShortRepeatRate;
+    fLongRepeatRate = afLongRepeatRate;
 }
 }   // namespace f4m_141b2eff0

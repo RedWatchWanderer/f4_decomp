@@ -390,8 +390,20 @@ template class ShapeDataFloatTempl<
 
 // @f4 0x1421d9870
 namespace f4m_1421d9870 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421d9870() {
+namespace Scaleform {
+namespace Render {
+class MeshProvider
+{
+public:
+    virtual ~MeshProvider();
+    virtual void Release();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1421d9870
+void MeshProvider::Release()
+{
+}
+}
 }
 }   // namespace f4m_1421d9870
 

@@ -557,19 +557,25 @@ void FUN_1407055e0(void*, IProcedure* product)
 
 // @f4 0x140705600
 namespace f4m_140705600 {
-// Stand-in for the object whose flags word sits at +0x20.
-struct Unk705600 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    unsigned int unk20;
+struct PACKAGE_DATA
+{
+    unsigned int iPackFlags;   // 0x0
 };
 
-// src: reasoned name - returns bit 1 of the flags word at +0x20.
-bool FUN_140705600(Unk705600* obj)
+class TESPackage
 {
-    return ((obj->unk20 >> 1) & 1) ? true : false;
+public:
+    virtual ~TESPackage();
+    bool GetMustReachLocation() const;
+
+    char pad08[0x18];
+    PACKAGE_DATA PackData;   // 0x20
+};
+
+// src: PC_PDB_2019 0x140705600
+bool TESPackage::GetMustReachLocation() const
+{
+    return ((PackData.iPackFlags >> 1) & 1) ? true : false;
 }
 }   // namespace f4m_140705600
 
@@ -719,29 +725,40 @@ void FUN_1407056d0(void* self, float value)
 
 // @f4 0x1407056e0
 namespace f4m_1407056e0 {
-// Stand-in for the object whose byte field at 0x1d is written.
-struct UnkObject_1407056e0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1c;
-    uint8_t unk1d;
+class BGSVisitProceduresInitActorLocation
+{
+public:
+    virtual ~BGSVisitProceduresInitActorLocation();
+    void SetRandomizeLocationAtPerimeter(bool abRandomize);
+
+    char pad08[0x15];
+    bool bRandomizeLocationAtPerimeter;   // 0x1D
 };
 
-void FUN_1407056e0(UnkObject_1407056e0* self, char value) {
-    self->unk1d = value;
+// src: PC_PDB_2019 0x1407056e0
+void BGSVisitProceduresInitActorLocation::SetRandomizeLocationAtPerimeter(bool abRandomize)
+{
+    bRandomizeLocationAtPerimeter = abRandomize;
 }
 }   // namespace f4m_1407056e0
 
 // @f4 0x1407056f0
 namespace f4m_1407056f0 {
-struct Obj {
-    char m_pad[0x15c];
-    unsigned char m_value;
+class PathingRequestFly
+{
+public:
+    virtual ~PathingRequestFly();
+    void SetUseHeightOffset(bool abUseOffset);
+
+    char pad08[0x154];
+    bool bUseHeightOffset;   // 0x15C
 };
 
-void FUN_1407056f0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1407056f0
+void PathingRequestFly::SetUseHeightOffset(bool abUseOffset)
+{
+    bUseHeightOffset = abUseOffset;
+}
 }   // namespace f4m_1407056f0
 
 // @f4 0x140705700

@@ -156,9 +156,19 @@ bool ExecuteHandler(JumpAnimEventHandler* handler, Actor& actor, const BSFixedSt
 
 // @f4 0x140f6e180
 namespace f4m_140f6e180 {
-class IdleDialogueEnterHandler;
+class Actor;
+class BSFixedString;
 
-bool FUN_140f6e180(const IdleDialogueEnterHandler*)
+class IdleDialogueEnterHandler
+{
+public:
+    virtual ~IdleDialogueEnterHandler();
+protected:
+    virtual bool executeHandler(Actor&, const BSFixedString&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140f6e180
+bool IdleDialogueEnterHandler::executeHandler(Actor&, const BSFixedString&)
 {
     return true;
 }
@@ -259,26 +269,60 @@ bool ActorTask::FUN_140f6e190(Actor* actor, uint32_t taskFlags)
 
 // @f4 0x140f6e250
 namespace f4m_140f6e250 {
-extern void* DAT_145ac64f0;
+class Actor;
+class BSFixedString;
+class TaskQueueInterface;
 
-void FUN_140d5fbc0(void*, void*, int);
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
 
-bool FUN_140f6e250(void*, void*, void* object)
+class TaskQueueInterface
 {
-    FUN_140d5fbc0(DAT_145ac64f0, object, 0);
+public:
+    void QueueStartAnimatedCamera(const BSFixedString& arPayload, bool abApplyOffsets);
+};
+
+class AnimatedCameraStartHandler
+{
+public:
+    virtual ~AnimatedCameraStartHandler();
+protected:
+    virtual bool executeHandler(Actor&, const BSFixedString& arPayload);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140f6e250
+bool AnimatedCameraStartHandler::executeHandler(Actor&, const BSFixedString& arPayload)
+{
+    DAT_145ac64f0->QueueStartAnimatedCamera(arPayload, false);
     return true;
 }
 }   // namespace f4m_140f6e250
 
 // @f4 0x140f6e280
 namespace f4m_140f6e280 {
-extern void* DAT_145ac64f0;
+class Actor;
+class BSFixedString;
+class TaskQueueInterface;
 
-void FUN_140d5fbc0(void*, void*, bool);
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
 
-bool FUN_140f6e280(void*, void*, void* object)
+class TaskQueueInterface
 {
-    FUN_140d5fbc0(DAT_145ac64f0, object, true);
+public:
+    void QueueStartAnimatedCamera(const BSFixedString& arPayload, bool abApplyOffsets);
+};
+
+class AnimatedCameraDeltaStartHandler
+{
+public:
+    virtual ~AnimatedCameraDeltaStartHandler();
+protected:
+    virtual bool executeHandler(Actor&, const BSFixedString& arPayload);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140f6e280
+bool AnimatedCameraDeltaStartHandler::executeHandler(Actor&, const BSFixedString& arPayload)
+{
+    DAT_145ac64f0->QueueStartAnimatedCamera(arPayload, true);
     return true;
 }
 }   // namespace f4m_140f6e280
@@ -1901,16 +1945,38 @@ bool UncullFurnitureBoneHandler::FUN_140f6ecb0(Actor_140f6ecb0* actor, void* arg
 
 // @f4 0x140f6ed70
 namespace f4m_140f6ed70 {
-struct Obj
+class AIProcess;
+class BSFixedString;
+enum WEAPON_CULL_TYPE { WEAPON_CULL_GENERAL, WEAPON_CULL_ANIMATION, WEAPON_CULL_WEAPON_SWITCH };
+
+class Actor
 {
-    uint8_t m_auGap00[0x300];
-    void*   m_pField300;
+public:
+    virtual ~Actor();
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
-extern "C" bool FUN_140e7a7d0(void* a1, void* a2, bool a3, int a4);
-bool FUN_140f6ed70(void* self, Obj* obj)
+
+class AIProcess
 {
-    void* p = obj->m_pField300;
-    if (p && FUN_140e7a7d0(p, obj, true, 1))
+public:
+    bool SetWeaponBonesCulled(const Actor& arActor, bool aCullStateToSet, WEAPON_CULL_TYPE aeWeaponCullType);
+};
+
+class CullWeaponsHandler
+{
+public:
+    virtual ~CullWeaponsHandler();
+protected:
+    virtual bool executeHandler(Actor& arActor, const BSFixedString&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140f6ed70
+bool CullWeaponsHandler::executeHandler(Actor& arActor, const BSFixedString&)
+{
+    AIProcess* p = arActor.pCurrentProcess;
+    if (p && p->SetWeaponBonesCulled(arActor, true, WEAPON_CULL_ANIMATION))
         return true;
     return false;
 }
@@ -2038,21 +2104,37 @@ bool FUN_140f6edf0(void* aThis, Actor* arActor, void* arPayload) // IdleFlavorHa
 
 // @f4 0x140f6ef10
 namespace f4m_140f6ef10 {
-// The object that owns the target pointer.  src: reasoned name
-struct Holder
+class AIProcess;
+class BSFixedString;
+
+class Actor
 {
-    uint8_t m_auUnk000[0x300];
-    void* m_pTarget;   // 0x300
+public:
+    virtual ~Actor();
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
-// Runs the target with the given flag.  src: reasoned name
-extern "C" void FUN_140e35270(void* pTarget, bool bFlag);
-
-// Runs the holder's target when it is present.  src: reasoned name
-bool FUN_140f6ef10(void* pUnused, Holder* pHolder)
+class AIProcess
 {
-    if (pHolder->m_pTarget != NULL)
-        FUN_140e35270(pHolder->m_pTarget, true);
+public:
+    void SetActivateReady(bool abFlag);
+};
+
+class PerformActivationHandler
+{
+public:
+    virtual ~PerformActivationHandler();
+protected:
+    virtual bool executeHandler(Actor& arActor, const BSFixedString&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x140f6ef10
+bool PerformActivationHandler::executeHandler(Actor& arActor, const BSFixedString&)
+{
+    if (arActor.pCurrentProcess != NULL)
+        arActor.pCurrentProcess->SetActivateReady(true);
     return true;
 }
 }   // namespace f4m_140f6ef10

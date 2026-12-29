@@ -669,13 +669,30 @@ void FUN_1425577a0(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1425577b0
 namespace f4m_1425577b0 {
-int64_t FUN_141b158f0();  // the current tick count
-
-// Answers whether the timer's limit (+0xB0) is set and has been exceeded since its start (+0xA8).
-bool FUN_1425577b0(char* object)
+class BSPrecisionTimer
 {
-    int64_t limit = *reinterpret_cast<int64_t*>(object + 0xB0);
-    if (limit && FUN_141b158f0() - *reinterpret_cast<int64_t*>(object + 0xA8) > *reinterpret_cast<int64_t*>(object + 0xB0)) {
+public:
+    static __int64 GetTimer();
+
+    __int64 iStartTime;   // 0x0
+    __int64 iTargetTime;   // 0x8
+};
+
+class BSPathingSearchRayCast
+{
+public:
+    virtual ~BSPathingSearchRayCast();
+    bool CheckUpdateTime() const;
+
+    char pad08[0xa0];
+    BSPrecisionTimer UpdateTimer;   // 0xA8
+};
+
+// src: PC_PDB_2019 0x1425577b0
+bool BSPathingSearchRayCast::CheckUpdateTime() const
+{
+    int64_t limit = UpdateTimer.iTargetTime;
+    if (limit && BSPrecisionTimer::GetTimer() - UpdateTimer.iStartTime > UpdateTimer.iTargetTime) {
         return true;
     }
     return false;
@@ -968,9 +985,16 @@ DispatchObject142557c10* FUN_142557c10(DispatchObject142557c10* self)
 
 // @f4 0x142557c30
 namespace f4m_142557c30 {
-class WaterPathRayValidator;
+struct BSPathSmootherPOV;
 
-bool FUN_142557c30(const WaterPathRayValidator*)
+struct WaterPathRayValidator
+{
+    virtual ~WaterPathRayValidator();
+    virtual bool ValidateZDelta(const BSPathSmootherPOV&, const BSPathSmootherPOV&);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142557c30
+bool WaterPathRayValidator::ValidateZDelta(const BSPathSmootherPOV&, const BSPathSmootherPOV&)
 {
     return true;
 }
@@ -978,9 +1002,17 @@ bool FUN_142557c30(const WaterPathRayValidator*)
 
 // @f4 0x142557c40
 namespace f4m_142557c40 {
-class WaterPathRayValidator;
+struct BSFastNavmeshEdgeLocation;
+struct BSPathSmootherPOV;
 
-bool FUN_142557c40(const WaterPathRayValidator*)
+struct WaterPathRayValidator
+{
+    virtual ~WaterPathRayValidator();
+    virtual bool ValidateCastResult(const BSPathSmootherPOV&, const BSFastNavmeshEdgeLocation&);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x142557c40
+bool WaterPathRayValidator::ValidateCastResult(const BSPathSmootherPOV&, const BSFastNavmeshEdgeLocation&)
 {
     return true;
 }

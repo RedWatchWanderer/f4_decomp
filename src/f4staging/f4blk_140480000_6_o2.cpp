@@ -600,13 +600,21 @@ unsigned int FUN_1404869d0(UnkObject* self) {
 
 // @f4 0x1404869e0
 namespace f4m_1404869e0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class BGSLocationRefType;
+
+class BGSForcedLocRefType
+{
+public:
+    virtual ~BGSForcedLocRefType();
+    BGSLocationRefType* QForcedType() const;
+
+    BGSLocationRefType* pForcedType;   // 0x8
 };
 
-void* FUN_1404869e0(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1404869e0
+BGSLocationRefType* BGSForcedLocRefType::QForcedType() const
+{
+    return pForcedType;
 }
 }   // namespace f4m_1404869e0
 
@@ -624,12 +632,21 @@ int FUN_1404869f0(Owner_1404869f0* p) { return p->value; }
 
 // @f4 0x140486a00
 namespace f4m_140486a00 {
-struct Obj {
-    char m_pad_0x0[0x2c0];
-    void* m_value;
+class TESWorldSpace
+{
+public:
+    virtual ~TESWorldSpace();
+    bool QHasDefaultLeveledData() const;
+
+    char pad08[0x2b8];
+    unsigned char* pLvlDataCellA;   // 0x2C0
 };
 
-bool FUN_140486a00(Obj* self) { return self->m_value != 0; }
+// src: PC_PDB_2019 0x140486a00
+bool TESWorldSpace::QHasDefaultLeveledData() const
+{
+    return pLvlDataCellA != NULL;
+}
 }   // namespace f4m_140486a00
 
 // @f4 0x140486a10
@@ -656,18 +673,26 @@ void* FUN_140486a30(void* self) { return self; }
 
 // @f4 0x140486a40
 namespace f4m_140486a40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
+struct ENCOUNTER_ZONE_DATA
+{
+    char pad00[0x10];
+    char iOwnerRank;   // 0x10
 };
 
-unsigned int FUN_140486a40(UnkObject* self) {
-    return self->unk30;
+class BGSEncounterZone
+{
+public:
+    virtual ~BGSEncounterZone();
+    char QOwnerFactionRank() const;
+
+    char pad08[0x18];
+    ENCOUNTER_ZONE_DATA Data;   // 0x20
+};
+
+// src: PC_PDB_2019 0x140486a40
+char BGSEncounterZone::QOwnerFactionRank() const
+{
+    return Data.iOwnerRank;
 }
 }   // namespace f4m_140486a40
 

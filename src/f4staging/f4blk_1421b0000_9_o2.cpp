@@ -6,8 +6,20 @@
 
 // @f4 0x1421b91a0
 namespace f4m_1421b91a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421b91a0() {
+namespace Scaleform {
+class StringDataPtr;
+
+class Formatter
+{
+public:
+    virtual ~Formatter();
+    virtual void Parse(const StringDataPtr&);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x1421b91a0
+void Formatter::Parse(const StringDataPtr&)
+{
+}
 }
 }   // namespace f4m_1421b91a0
 

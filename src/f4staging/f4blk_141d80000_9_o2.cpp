@@ -237,9 +237,20 @@ int bhkCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBodyIdPair* 
 
 // @f4 0x141d891a0
 namespace f4m_141d891a0 {
-class bhkCollisionFilter;
+struct hknpCollisionQueryType
+{
+    enum Enum : int;
+};
 
-bool FUN_141d891a0(const bhkCollisionFilter*)
+class bhkCollisionFilter
+{
+public:
+    virtual ~bhkCollisionFilter();
+    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141d891a0
+bool bhkCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const
 {
     return true;
 }

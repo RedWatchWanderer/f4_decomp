@@ -352,24 +352,22 @@ void FUN_1406d8560(void*, IProcedure* product)
 
 // @f4 0x1406d8580
 namespace f4m_1406d8580 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
+class BGSProcedureFleeExecState
+{
+public:
+    virtual ~BGSProcedureFleeExecState();
+protected:
+    bool GetFleeSucceeded();
+
+public:
+    char pad08[0x58];
+    bool bFleeSucceeded;   // 0x60
 };
 
-unsigned int FUN_1406d8580(UnkObject* self) {
-    return self->unk60;
+// src: PC_PDB_2019 0x1406d8580
+bool BGSProcedureFleeExecState::GetFleeSucceeded()
+{
+    return bFleeSucceeded;
 }
 }   // namespace f4m_1406d8580
 
@@ -438,11 +436,19 @@ void RefCountedObject::AddRef()
 
 // @f4 0x1406d85d0
 namespace f4m_1406d85d0 {
-// src: reasoned name
+class BSFixedString;
+class IMovementQueryPathFollowing;
 
-extern unsigned char DAT_1465948e0[];
+extern const BSFixedString DAT_1465948e0;   // IMovementQueryPathFollowing::TypeString
 
-void* FUN_1406d85d0()
+class IMovementQueryPathFollowing
+{
+public:
+    static const BSFixedString& QClassType();
+};
+
+// src: PC_PDB_2019 0x1406d85d0
+const BSFixedString& IMovementQueryPathFollowing::QClassType()
 {
     return DAT_1465948e0;
 }
@@ -715,28 +721,22 @@ extern "C" void FUN_1406d86f0(void* self, uint8_t r8)
 
 // @f4 0x1406d8710
 namespace f4m_1406d8710 {
-// An object with a byte field at 0x60; the words below it are not read here.
-struct ByteSetter
+class BGSProcedureFleeExecState
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t value;   // 0x60
+public:
+    virtual ~BGSProcedureFleeExecState();
+protected:
+    void SetFleeSucceeded(bool abflag);
+
+public:
+    char pad08[0x58];
+    bool bFleeSucceeded;   // 0x60
 };
 
-// Stores a byte into the object's field at 0x60.
-void FUN_1406d8710(ByteSetter* target, uint8_t value)
+// src: PC_PDB_2019 0x1406d8710
+void BGSProcedureFleeExecState::SetFleeSucceeded(bool abflag)
 {
-    target->value = value;
+    bFleeSucceeded = abflag;
 }
 }   // namespace f4m_1406d8710
 
@@ -775,39 +775,52 @@ void FUN_1406d8730(void* self, float value)
 
 // @f4 0x1406d8740
 namespace f4m_1406d8740 {
-struct Record_1406d8740
+class BSPathingLocation
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned short unk80;
-    unsigned char flags;
+public:
+    char pad00[0x2a];
+    unsigned char uiFlags;   // 0x2A
 };
-void FUN_1406d8740(Record_1406d8740* record)
+
+class BSPathingGoal
 {
-    record->flags |= 0x2u;
+public:
+    char pad00[0x10];
+    BSPathingLocation Location;   // 0x10
+};
+
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void SetNoDestination();
+
+    char pad08[0x40];
+    BSPathingGoal Goal;   // 0x48
+};
+
+// src: PC_PDB_2019 0x1406d8740
+void BSPathingRequest::SetNoDestination()
+{
+    Goal.Location.uiFlags |= 0x2u;
 }
 }   // namespace f4m_1406d8740
 
 // @f4 0x1406d8750
 namespace f4m_1406d8750 {
-// Sets bit 0x2 of a byte located at offset 0x2a in the object passed in rcx.
-void FUN_1406d8750(uint8_t* arg)
+class BSPathingLocation
 {
-    arg[0x2a] |= 2;
+public:
+    void SetUnused();
+
+    char pad00[0x2a];
+    unsigned char uiFlags;   // 0x2A
+};
+
+// src: PC_PDB_2019 0x1406d8750
+void BSPathingLocation::SetUnused()
+{
+    uiFlags |= 2;
 }
 }   // namespace f4m_1406d8750
 

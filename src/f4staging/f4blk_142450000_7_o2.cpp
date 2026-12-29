@@ -1008,10 +1008,23 @@ extern "C" Cls_142457470* FUN_142457470(Cls_142457470* self, uint32_t flags)
 
 // @f4 0x142457820
 namespace f4m_142457820 {
-// Returns a null value for this interface slot.
-int FUN_142457820()
+namespace Scaleform {
+namespace Render {
+class MeshBase;
+
+class TreeCacheText
 {
-    return 0;
+public:
+    virtual ~TreeCacheText();
+    virtual MeshBase* GetMesh();   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x142457820
+MeshBase* TreeCacheText::GetMesh()
+{
+    return NULL;
+}
+}
 }
 }   // namespace f4m_142457820
 
@@ -1128,9 +1141,20 @@ void FUN_1424578b0(__int64 obj, int value)
 
 // @f4 0x1424579b0
 namespace f4m_1424579b0 {
-// Does nothing (an empty override or callback).
-void FUN_1424579b0()
+namespace Scaleform {
+namespace Render {
+class TreeCacheText
 {
+public:
+    virtual ~TreeCacheText();
+    virtual void RemoveMesh();   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1424579b0
+void TreeCacheText::RemoveMesh()
+{
+}
+}
 }
 }   // namespace f4m_1424579b0
 

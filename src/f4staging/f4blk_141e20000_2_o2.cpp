@@ -7,10 +7,21 @@
 
 // @f4 0x141e22450
 namespace f4m_141e22450 {
-class bhkThreadMemorySource;
+class hkMemoryAllocator
+{
+public:
+    struct MemoryStatistics;
+};
 
-// src: RTTI (slot 8 of bhkThreadMemorySource's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e22450(bhkThreadMemorySource* object)
+class bhkThreadMemorySource
+{
+public:
+    virtual ~bhkThreadMemorySource();
+    virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics&) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141e22450
+void bhkThreadMemorySource::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics&) const
 {
 }
 }   // namespace f4m_141e22450

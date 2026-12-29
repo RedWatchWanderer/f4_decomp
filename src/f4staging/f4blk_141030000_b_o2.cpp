@@ -720,15 +720,20 @@ Entry_14103ba40* FUN_14103ba40(Entry_14103ba40* a_begin, Entry_14103ba40* a_end)
 
 // @f4 0x14103ba60
 namespace f4m_14103ba60 {
-struct Self14103ba60 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
-    float value;
+class BSPathingLOSGridMap
+{
+public:
+    virtual ~BSPathingLOSGridMap();
+    float GetSeenPercent() const;
+
+    char pad08[0x30];
+    float fPercentSeen;   // 0x38
 };
 
-// src: reasoned - float accessor at offset 0x38
-float FUN_14103ba60(Self14103ba60* self)
+// src: PC_PDB_2019 0x14103ba60
+float BSPathingLOSGridMap::GetSeenPercent() const
 {
-    return self->value;
+    return fPercentSeen;
 }
 }   // namespace f4m_14103ba60
 

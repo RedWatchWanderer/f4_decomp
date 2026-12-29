@@ -200,21 +200,37 @@ void FUN_142867950(const void* shader, unsigned int flags, char* name, unsigned 
 
 // @f4 0x142867cc0
 namespace f4m_142867cc0 {
-// FUN_142867cc0: stores the given 32-bit value in the global DAT_1438c9560.
-// src: reasoned (name unknown)
-extern uint32_t DAT_1438c9560;
+namespace BSGraphics {
+enum DepthStencilDepthMode : int;
+}
 
-void FUN_142867cc0(uint32_t a_value)
+extern BSGraphics::DepthStencilDepthMode DAT_1438c9560;   // DefaultDepthMode
+
+class BSDFPrePassShader
 {
-    DAT_1438c9560 = a_value;
+public:
+    static void SetDefaultZMode(BSGraphics::DepthStencilDepthMode aMode);
+};
+
+// src: PC_PDB_2019 0x142867cc0
+void BSDFPrePassShader::SetDefaultZMode(BSGraphics::DepthStencilDepthMode aMode)
+{
+    DAT_1438c9560 = aMode;
 }
 }   // namespace f4m_142867cc0
 
 // @f4 0x142867cd0
 namespace f4m_142867cd0 {
-class BSDFPrePassShader;
+class BSDFPrePassShader
+{
+public:
+    virtual ~BSDFPrePassShader();
+protected:
+    virtual unsigned int GetBonesVertexConstant() const;   // slot 12 in the game
+};
 
-unsigned int FUN_142867cd0(const BSDFPrePassShader*)
+// src: PC_PDB_2019 0x142867cd0
+unsigned int BSDFPrePassShader::GetBonesVertexConstant() const
 {
     return 26u;
 }

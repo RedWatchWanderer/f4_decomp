@@ -883,19 +883,34 @@ void FUN_14147f9b0(Object_14147f9b0* object)
 
 // @f4 0x14147f9f0
 namespace f4m_14147f9f0 {
-struct Object;
-
-struct Object
+namespace GameScript {
+namespace Internal {
+class BroadcastEventManager
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+    void DropAllRunningData();
+
+    char pad00[0x20];
+};
+}
+}
+
+namespace GameScript {
+class WaitEventHandler
+{
+public:
+    virtual ~WaitEventHandler();
+    void DropAllRunningData();
+
+    char pad08[0x18];
+    Internal::BroadcastEventManager EventManager;   // 0x20
 };
 
-void FUN_1412e8980(void*);
-
-void FUN_14147f9f0(Object* apArg1)
+// src: PC_PDB_2019 0x14147f9f0
+void WaitEventHandler::DropAllRunningData()
 {
-    FUN_1412e8980(&apArg1->m20);
+    EventManager.DropAllRunningData();
+}
 }
 }   // namespace f4m_14147f9f0
 

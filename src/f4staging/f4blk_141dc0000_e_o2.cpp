@@ -877,25 +877,20 @@ float FUN_141dced40(void* self, void* a2)
 
 // @f4 0x141dced50
 namespace f4m_141dced50 {
-struct UnknownRecord
+class BSPistonController
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    unsigned char unk30;
+public:
+    virtual ~BSPistonController();
+    void SetEnabled(bool abTF);
+
+    char pad08[0x28];
+    bool bEnabled;   // 0x30
 };
-void FUN_141dced50(UnknownRecord* record, unsigned char value)
+
+// src: PC_PDB_2019 0x141dced50
+void BSPistonController::SetEnabled(bool abTF)
 {
-    record->unk30 = value;
+    bEnabled = abTF;
 }
 }   // namespace f4m_141dced50
 

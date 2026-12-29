@@ -79,9 +79,18 @@ void* FUN_141ac53a0(void* apArg1, void* apArg2)
 
 // @f4 0x141ac5500
 namespace f4m_141ac5500 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_141ac5500()
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerStringPtrLayoutHandler
+{
+public:
+    virtual ~hkTrackerStringPtrLayoutHandler();
+    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141ac5500
+unsigned __int64 hkTrackerStringPtrLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }
@@ -167,9 +176,18 @@ void hkTrackerQueueLayoutHandler::getReferences(
 
 // @f4 0x141ac56c0
 namespace f4m_141ac56c0 {
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerQueueLayoutHandler
+{
+public:
+    virtual ~hkTrackerQueueLayoutHandler();
+    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
+};
+
 // src: PC_PDB_2019 0x141ac56c0
-// hkTrackerQueueLayoutHandler::getSize(hkTrackerTypeTreeNode const*, hkTrackerLayoutCalculator*)
-unsigned __int64 FUN_141ac56c0(const void* node, void* calc)
+unsigned __int64 hkTrackerQueueLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 24;
 }
@@ -755,30 +773,52 @@ int FUN_141ac5b90(void* apArg1, Object* apArg2)
 
 // @f4 0x141ac5eb0
 namespace f4m_141ac5eb0 {
-struct HkTrackerTypeTreeNode
+template <class T, class U>
+class hkArray;
+struct hkContainerTempAllocator;
+struct hkTrackerLayoutBlock;
+
+class hkTrackerTypeTreeNode
 {
-    int m_type;                              // 0x00
-    void* m_nameData;                        // 0x08
-    void* m_nameExtra;                       // 0x10
-    int m_dimension;                         // 0x18
-    int m_unknown1C;                         // 0x1c
-    const HkTrackerTypeTreeNode* m_contains; // 0x20
+public:
+    char pad00[0x20];
+    const hkTrackerTypeTreeNode* m_contains;   // 0x20
 };
 
-void FUN_141abd0f0(void* apCalc, void* apBlock, const void* apData, const HkTrackerTypeTreeNode* apType, void* apArray);
+class hkTrackerLayoutCalculator
+{
+public:
+    void getReferencesRecursive(hkTrackerLayoutBlock*, const void*, const hkTrackerTypeTreeNode*, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&);
+};
+
+class hkTrackerPadSpuLayoutHandler
+{
+public:
+    virtual ~hkTrackerPadSpuLayoutHandler();
+    virtual void getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>& newBlocks);   // slot 4 in the game
+};
 
 // src: PC_PDB_2019 0x141ac5eb0
-void FUN_141ac5eb0(void* apThis, void* apBlock, const void* apData, const HkTrackerTypeTreeNode* apType, void* apCalc, void* apArray)
+void hkTrackerPadSpuLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>& newBlocks)
 {
-    FUN_141abd0f0(apCalc, apBlock, apData, apType->m_contains, apArray);
+    layoutCalc->getReferencesRecursive(curBlock, curData, curType->m_contains, newBlocks);
 }
 }   // namespace f4m_141ac5eb0
 
 // @f4 0x141ac5ed0
 namespace f4m_141ac5ed0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_141ac5ed0()
+class hkTrackerLayoutCalculator;
+class hkTrackerTypeTreeNode;
+
+class hkTrackerPadSpuLayoutHandler
+{
+public:
+    virtual ~hkTrackerPadSpuLayoutHandler();
+    virtual unsigned __int64 getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141ac5ed0
+unsigned __int64 hkTrackerPadSpuLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }

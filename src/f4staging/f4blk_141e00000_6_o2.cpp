@@ -361,9 +361,18 @@ void* FUN_141e063a0(__int64, void* p)
 
 // @f4 0x141e063b0
 namespace f4m_141e063b0 {
-extern unsigned char DAT_146574cc0[];
+class hkClass;
 
-void* FUN_141e063b0()
+extern const hkClass DAT_146574cc0;   // hknpLinearSurfaceVelocityClass
+
+class hknpLinearSurfaceVelocity
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e063b0
+const hkClass& hknpLinearSurfaceVelocity::staticClass()
 {
     return DAT_146574cc0;
 }
@@ -442,9 +451,22 @@ void * hknpLinearSurfaceVelocity::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141e06420
 namespace f4m_141e06420 {
-extern unsigned char DAT_146574d40[];
+class hkClass;
 
-void* FUN_141e06420()
+extern const hkClass DAT_146574d40;   // hknpLodShapeLevelOfDetailInfoClass
+
+class hknpLodShape
+{
+public:
+    struct LevelOfDetailInfo
+    {
+        static const hkClass& staticClass();
+    };
+
+};
+
+// src: PC_PDB_2019 0x141e06420
+const hkClass& hknpLodShape::LevelOfDetailInfo::staticClass()
 {
     return DAT_146574d40;
 }
@@ -452,9 +474,18 @@ void* FUN_141e06420()
 
 // @f4 0x141e06430
 namespace f4m_141e06430 {
-extern unsigned char DAT_146574d90[];
+class hkClass;
 
-void* FUN_141e06430()
+extern const hkClass DAT_146574d90;   // hknpLodShapeClass
+
+class hknpLodShape
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e06430
+const hkClass& hknpLodShape::staticClass()
 {
     return DAT_146574d90;
 }
@@ -874,9 +905,18 @@ void * hknpMaterialLibrary::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141e066e0
 namespace f4m_141e066e0 {
-extern unsigned char DAT_146575060[];
+class hkClass;
 
-void* FUN_141e066e0()
+extern const hkClass DAT_146575060;   // hknpMaterialPaletteClass
+
+class hknpMaterialPalette
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e066e0
+const hkClass& hknpMaterialPalette::staticClass()
 {
     return DAT_146575060;
 }

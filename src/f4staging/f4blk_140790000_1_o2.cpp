@@ -250,28 +250,32 @@ void FUN_1407912f0(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140791400
 namespace f4m_140791400 {
-struct FilterParams_140791400
+class PathingCoverLocation
 {
-    uint8_t unk00[0x5c];
-    uint8_t value;          
-    uint8_t atLeastMin;     
-    uint8_t aboveMax;       
-    uint8_t flag5f;          
-    uint8_t flag60;          
-    uint8_t flag61;          
-    uint8_t flag62;          
+public:
+    virtual ~PathingCoverLocation();
+    void SetCoverData(unsigned short aiCoverVal, unsigned short aiStandVal, unsigned short aiCrouchVal, bool abLeftOpen, bool abRightOpen, unsigned char acEdge);
+
+    char pad08[0x54];
+    unsigned char cCoverHeight;   // 0x5C
+    bool bStandCover;   // 0x5D
+    bool bHigherThanCrouch;   // 0x5E
+    bool bLeftEdgeOpen;   // 0x5F
+    bool bRightEdgeOpen;   // 0x60
+    unsigned char cEdge;   // 0x61
+    unsigned char cState;   // 0x62
 };
 
-void FUN_140791400(FilterParams_140791400* params, uint16_t value, uint16_t minValue, uint16_t maxValue,
-                   uint8_t flag5f, uint8_t flag60, uint8_t flag61)
+// src: PC_PDB_2019 0x140791400
+void PathingCoverLocation::SetCoverData(unsigned short aiCoverVal, unsigned short aiStandVal, unsigned short aiCrouchVal, bool abLeftOpen, bool abRightOpen, unsigned char acEdge)
 {
-    params->value = (uint8_t)value;
-    params->flag62 = 0;
-    params->atLeastMin = value >= minValue;
-    params->aboveMax = value > maxValue;
-    params->flag5f = flag5f;
-    params->flag60 = flag60;
-    params->flag61 = flag61;
+    cCoverHeight = (uint8_t)aiCoverVal;
+    cState = 0;
+    bStandCover = aiCoverVal >= aiStandVal;
+    bHigherThanCrouch = aiCoverVal > aiCrouchVal;
+    bLeftEdgeOpen = abLeftOpen;
+    bRightEdgeOpen = abRightOpen;
+    cEdge = acEdge;
 }
 }   // namespace f4m_140791400
 
@@ -829,24 +833,24 @@ void FUN_140791dd0(__int64 a0)
 
 // @f4 0x140791de0
 namespace f4m_140791de0 {
-struct Object;
-
-struct Object
+class BSPathingActorAttributes
 {
-	float f0;
-	float f4;
-	char pad08[0x10];
-	unsigned int u18;
+public:
+    void SetBipedShape(float afRadius, float afHeight);
+
+    float fRadius;   // 0x0
+    float fHeight;   // 0x4
+    char pad08[0x10];
+    unsigned int uiData;   // 0x18
 };
 
-
-
-void FUN_140791de0(Object* apThis, float afArg1, float afArg2)
+// src: PC_PDB_2019 0x140791de0
+void BSPathingActorAttributes::SetBipedShape(float afRadius, float afHeight)
 {
-	apThis->u18 = apThis->u18 & 0xfffffffd;
-	apThis->u18 = apThis->u18 | 1;
-	apThis->f0 = afArg1;
-	apThis->f4 = afArg2;
+    uiData = uiData & 0xfffffffd;
+    uiData = uiData | 1;
+    fRadius = afRadius;
+    fHeight = afHeight;
 }
 }   // namespace f4m_140791de0
 
@@ -870,32 +874,59 @@ void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
 
 // @f4 0x140791e30
 namespace f4m_140791e30 {
-struct Obj {
-    char m_pad[0x15e];
-    unsigned char m_value;
+class PathingRequestCover
+{
+public:
+    virtual ~PathingRequestCover();
+    void SetFindBehindTarget(bool abValue);
+
+    char pad08[0x156];
+    bool bFindBehindTarget;   // 0x15E
 };
 
-void FUN_140791e30(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140791e30
+void PathingRequestCover::SetFindBehindTarget(bool abValue)
+{
+    bFindBehindTarget = abValue;
+}
 }   // namespace f4m_140791e30
 
 // @f4 0x140791e40
 namespace f4m_140791e40 {
-struct Obj {
-    char m_pad[0x15d];
-    unsigned char m_value;
+class PathingRequestCover
+{
+public:
+    virtual ~PathingRequestCover();
+    void SetFindBothSides(bool abValue);
+
+    char pad08[0x155];
+    bool bFindBothSides;   // 0x15D
 };
 
-void FUN_140791e40(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140791e40
+void PathingRequestCover::SetFindBothSides(bool abValue)
+{
+    bFindBothSides = abValue;
+}
 }   // namespace f4m_140791e40
 
 // @f4 0x140791e50
 namespace f4m_140791e50 {
-struct Obj {
-    char m_pad[0x161];
-    unsigned char m_value;
+class PathingRequestCover
+{
+public:
+    virtual ~PathingRequestCover();
+    void SetHideCover(bool abValue);
+
+    char pad08[0x159];
+    bool bHideCover;   // 0x161
 };
 
-void FUN_140791e50(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140791e50
+void PathingRequestCover::SetHideCover(bool abValue)
+{
+    bHideCover = abValue;
+}
 }   // namespace f4m_140791e50
 
 // @f4 0x140791e60
@@ -916,32 +947,59 @@ void FUN_140791e70(void* self, float value)
 
 // @f4 0x140791e80
 namespace f4m_140791e80 {
-struct Obj {
-    char m_pad[0x158];
-    int m_value;
+class PathingRequestCover
+{
+public:
+    virtual ~PathingRequestCover();
+    void SetMaxResults(unsigned int aiResults);
+
+    char pad08[0x150];
+    unsigned int iMaxResults;   // 0x158
 };
 
-void FUN_140791e80(Obj* self, int v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140791e80
+void PathingRequestCover::SetMaxResults(unsigned int aiResults)
+{
+    iMaxResults = aiResults;
+}
 }   // namespace f4m_140791e80
 
 // @f4 0x140791e90
 namespace f4m_140791e90 {
-struct Obj {
-    char m_pad[0x160];
-    unsigned char m_value;
+class PathingRequestCover
+{
+public:
+    virtual ~PathingRequestCover();
+    void SetSortDistanceFromTarget(bool abValue);
+
+    char pad08[0x158];
+    bool bSortDistanceFromTarget;   // 0x160
 };
 
-void FUN_140791e90(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140791e90
+void PathingRequestCover::SetSortDistanceFromTarget(bool abValue)
+{
+    bSortDistanceFromTarget = abValue;
+}
 }   // namespace f4m_140791e90
 
 // @f4 0x140791ea0
 namespace f4m_140791ea0 {
-struct Obj {
-    char m_pad[0x15f];
-    unsigned char m_value;
+class PathingRequestCover
+{
+public:
+    virtual ~PathingRequestCover();
+    void SetSortFarthestFirst(bool abValue);
+
+    char pad08[0x157];
+    bool bSortFarthestFirst;   // 0x15F
 };
 
-void FUN_140791ea0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140791ea0
+void PathingRequestCover::SetSortFarthestFirst(bool abValue)
+{
+    bSortFarthestFirst = abValue;
+}
 }   // namespace f4m_140791ea0
 
 // @f4 0x140791eb0

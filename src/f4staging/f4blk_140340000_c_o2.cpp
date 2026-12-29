@@ -850,9 +850,16 @@ float GetInstanceOrBaseScalar(const void *owner, const void *instance) {
 
 // @f4 0x14034caa0
 namespace f4m_14034caa0 {
-extern float DAT_142c745e4;
+extern const float DAT_142c745e4;   // BGSZoomData::fDefaultFOVMult
 
-float FUN_14034caa0()
+class TESObjectWEAP
+{
+public:
+    static float QDefaultFOVMult();
+};
+
+// src: PC_PDB_2019 0x14034caa0
+float TESObjectWEAP::QDefaultFOVMult()
 {
     return DAT_142c745e4;
 }
@@ -1407,11 +1414,18 @@ int FUN_14034cee0(Source_14034cee0* self, Other_14034cee0* other)
 
 // @f4 0x14034cf30
 namespace f4m_14034cf30 {
-// src: reasoned name
+class BSFixedString;
 
-extern unsigned char DAT_1458e3e08[];
+extern BSFixedString DAT_1458e3e08;   // WEAPON_PROJECTILE_NODE
 
-void* FUN_14034cf30()
+class TESObjectWEAP
+{
+public:
+    const BSFixedString& GetFireNodeName() const;
+};
+
+// src: PC_PDB_2019 0x14034cf30
+const BSFixedString& TESObjectWEAP::GetFireNodeName() const
 {
     return DAT_1458e3e08;
 }

@@ -788,9 +788,16 @@ bool FUN_140bb5a80(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
 
 // @f4 0x140bb5b20
 namespace f4m_140bb5b20 {
-class RobotModMenu;
+class RobotModMenu
+{
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual bool GetCurrent3DLoaded() const;   // slot 52 in the game
+};
 
-bool FUN_140bb5b20(const RobotModMenu*)
+// src: PC_PDB_2019 0x140bb5b20
+bool RobotModMenu::GetCurrent3DLoaded() const
 {
     return true;
 }
@@ -1279,9 +1286,16 @@ void FUN_140bb5ee0(Container_140bb5ee0* container)
 
 // @f4 0x140bb5f80
 namespace f4m_140bb5f80 {
-class RobotModMenu;
+class RobotModMenu
+{
+public:
+    virtual ~RobotModMenu();
+protected:
+    virtual bool QIgnoreRank();   // slot 65 in the game
+};
 
-bool FUN_140bb5f80(const RobotModMenu*)
+// src: PC_PDB_2019 0x140bb5f80
+bool RobotModMenu::QIgnoreRank()
 {
     return true;
 }

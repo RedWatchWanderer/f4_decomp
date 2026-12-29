@@ -77,24 +77,45 @@ uint64_t FUN_1401520b0(uint8_t arg1)
 
 // @f4 0x140152130
 namespace f4m_140152130 {
-// Does nothing (an empty override or callback).
-void FUN_140152130()
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void InitializeData();   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x140152130
+void TESForm::InitializeData()
 {
 }
 }   // namespace f4m_140152130
 
 // @f4 0x140152140
 namespace f4m_140152140 {
-// Does nothing (an empty override or callback).
-void FUN_140152140()
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void InitializeDataComponent();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x140152140
+void TESForm::InitializeDataComponent()
 {
 }
 }   // namespace f4m_140152140
 
 // @f4 0x140152220
 namespace f4m_140152220 {
-// Does nothing (an empty override or callback).
-void FUN_140152220()
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void ClearData();   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x140152220
+void TESForm::ClearData()
 {
 }
 }   // namespace f4m_140152220
@@ -511,8 +532,17 @@ void TESForm::FUN_1401529b0(uint32_t changeFlags)
 
 // @f4 0x1401529e0
 namespace f4m_1401529e0 {
-// Always false (a trivial override).
-bool FUN_1401529e0()
+class TESFile;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual bool FindInFileFast(TESFile*);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1401529e0
+bool TESForm::FindInFileFast(TESFile*)
 {
     return false;
 }
@@ -520,8 +550,17 @@ bool FUN_1401529e0()
 
 // @f4 0x1401529f0
 namespace f4m_1401529f0 {
-// Always true (a trivial override).
-bool FUN_1401529f0()
+class BGSSaveFormBuffer;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual bool CheckSaveGame(BGSSaveFormBuffer*) const;   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x1401529f0
+bool TESForm::CheckSaveGame(BGSSaveFormBuffer*) const
 {
     return true;
 }
@@ -677,24 +716,51 @@ void Form::FUN_140152a90(LoadBuffer* a_buffer)
 
 // @f4 0x140152b90
 namespace f4m_140152b90 {
-// Does nothing (an empty override or callback).
-void FUN_140152b90()
+class BGSLoadFormBuffer;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x140152b90
+void TESForm::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
 }   // namespace f4m_140152b90
 
 // @f4 0x140152ba0
 namespace f4m_140152ba0 {
-// Does nothing (an empty override or callback).
-void FUN_140152ba0()
+class BGSLoadFormBuffer;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void FinishLoadGame(BGSLoadFormBuffer*);   // slot 20 in the game
+};
+
+// src: PC_PDB_2019 0x140152ba0
+void TESForm::FinishLoadGame(BGSLoadFormBuffer*)
 {
 }
 }   // namespace f4m_140152ba0
 
 // @f4 0x140152bb0
 namespace f4m_140152bb0 {
-// Does nothing (an empty override or callback).
-void FUN_140152bb0()
+class BGSLoadFormBuffer;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void Revert(BGSLoadFormBuffer*);   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x140152bb0
+void TESForm::Revert(BGSLoadFormBuffer*)
 {
 }
 }   // namespace f4m_140152bb0

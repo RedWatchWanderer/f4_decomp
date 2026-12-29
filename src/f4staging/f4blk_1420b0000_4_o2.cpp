@@ -37,14 +37,24 @@ bool Value::IsMethodInd(KindType k)
 
 // @f4 0x1420b4010
 namespace f4m_1420b4010 {
-struct UnkObject_1420b4010 {
-    uint8_t unk00[0xb8];
-    uint32_t flags;   
+namespace Scaleform {
+namespace GFx {
+class InteractiveObject
+{
+public:
+    virtual ~InteractiveObject();
+    bool IsMouseDisabledFlagSet() const;
+
+    char pad08[0xb0];
+    unsigned long Flags;   // 0xB8
 };
 
-uint32_t FUN_1420b4010(UnkObject_1420b4010* obj)
+// src: PC_PDB_2019 0x1420b4010
+bool InteractiveObject::IsMouseDisabledFlagSet() const
 {
-    return (obj->flags >> 12) & 1;
+    return (Flags >> 12) & 1;
+}
+}
 }
 }   // namespace f4m_1420b4010
 
@@ -144,18 +154,24 @@ bool MouseState::IsMouseMoved() const
 
 // @f4 0x1420b4040
 namespace f4m_1420b4040 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class MovieImpl
 {
-    uint8_t pad0[0x2220];
-    unsigned int m2220; // +0x2220
+public:
+    virtual ~MovieImpl();
+    bool IsMouseSupportEnabled() const;
+
+    char pad08[0x2218];
+    unsigned int MouseCursorCount;   // 0x2220
 };
 
-
-bool FUN_1420b4040(Object* apArg1)
+// src: PC_PDB_2019 0x1420b4040
+bool MovieImpl::IsMouseSupportEnabled() const
 {
-    return (apArg1->m2220 > 0);
+    return (MouseCursorCount > 0);
+}
+}
 }
 }   // namespace f4m_1420b4040
 
@@ -449,34 +465,62 @@ bool FUN_1420b4240()
 
 // @f4 0x1420b4250
 namespace f4m_1420b4250 {
-struct Object;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+enum MultinameKind : int;
+}
+}
+}
+}
 
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Multiname
 {
-    int m0; // +0x0
+public:
+    bool IsMultiname() const;
+
+    Abc::MultinameKind Kind;   // 0x0
 };
 
-
-bool FUN_1420b4250(Object* apArg1)
+// src: PC_PDB_2019 0x1420b4250
+bool Multiname::IsMultiname() const
 {
-    return ((apArg1->m0 & 3) == 2);
+    return ((Kind & 3) == 2);
+}
+}
+}
 }
 }   // namespace f4m_1420b4250
 
 // @f4 0x1420b4260
 namespace f4m_1420b4260 {
-struct Object;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+enum MultinameKind : int;
 
-struct Object
+class Multiname
 {
-    uint8_t pad0[0xc];
-    int mc; // +0xc
+public:
+    bool IsMultiname() const;
+
+    char pad00[0xc];
+    MultinameKind Kind;   // 0xC
 };
 
-
-bool FUN_1420b4260(Object* apArg1)
+// src: PC_PDB_2019 0x1420b4260
+bool Multiname::IsMultiname() const
 {
-    return ((apArg1->mc & 3) == 2);
+    return ((Kind & 3) == 2);
+}
+}
+}
+}
 }
 }   // namespace f4m_1420b4260
 
@@ -511,13 +555,20 @@ void FUN_1420b4290(Object* apArg1)
 
 // @f4 0x1420b42a0
 namespace f4m_1420b42a0 {
-bool FUN_1420b42a0(double value)
+namespace Scaleform {
+namespace GFx {
+namespace NumberUtil {
+// src: PC_PDB_2019 0x1420b42a0
+bool IsNaN(double v)
 {
     uint64_t bits;
-    memcpy(&bits, &value, sizeof(bits));
+    memcpy(&bits, &v, sizeof(bits));
     if ((bits & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL && (bits & 0x000fffffffffffffULL) != 0)
         return true;
     return false;
+}
+}
+}
 }
 }   // namespace f4m_1420b42a0
 
@@ -622,26 +673,50 @@ uint32_t FUN_1420b4350(UnkObject_1420b4350* obj)
 
 // @f4 0x1420b4360
 namespace f4m_1420b4360 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value
 {
-    int m0; // +0x0
+public:
+    bool IsNamespace() const;
+
+    unsigned long Flags;   // 0x0
 };
 
-
-bool FUN_1420b4360(Object* apArg1)
+// src: PC_PDB_2019 0x1420b4360
+bool Value::IsNamespace() const
 {
-    return ((apArg1->m0 & 0x1f) == 0xb);
+    return ((Flags & 0x1f) == 0xb);
+}
+}
+}
 }
 }   // namespace f4m_1420b4360
 
 // @f4 0x1420b4370
 namespace f4m_1420b4370 {
-// src: PC_PDB_2019 0x1420b4370
-bool FUN_1420b4370(int k)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value
 {
-    return k == 11;
+public:
+    enum KindType
+    {
+        kNamespace = 11,
+    };   // only the values used here
+
+    static bool IsNamespace(Value::KindType k);
+};
+
+// src: PC_PDB_2019 0x1420b4370
+bool Value::IsNamespace(Value::KindType k)
+{
+    return k == Value::kNamespace;
+}
+}
+}
 }
 }   // namespace f4m_1420b4370
 
@@ -751,14 +826,24 @@ bool Scaleform::GFx::MovieImpl::IsNoInvisibleAdvanceFlagSet() const
 
 // @f4 0x1420b43c0
 namespace f4m_1420b43c0 {
-struct UnkObject_1420b43c0 {
-    uint8_t unk0000[0x2f80];  
-    uint32_t unk2f80;         
+namespace Scaleform {
+namespace GFx {
+class MovieImpl
+{
+public:
+    virtual ~MovieImpl();
+    bool IsNoInvisibleAdvanceFlagSet() const;
+
+    char pad08[0x2f78];
+    unsigned long Flags;   // 0x2F80
 };
 
-uint32_t FUN_1420b43c0(UnkObject_1420b43c0* obj)
+// src: PC_PDB_2019 0x1420b43c0
+bool MovieImpl::IsNoInvisibleAdvanceFlagSet() const
 {
-    return (obj->unk2f80 >> 0xb) & 1;
+    return (Flags >> 0xb) & 1;
+}
+}
 }
 }   // namespace f4m_1420b43c0
 

@@ -794,15 +794,19 @@ void hkIntVector::setSubU32(const hkIntVector& a, const hkIntVector& b)
 
 // @f4 0x14175afd0
 namespace f4m_14175afd0 {
-struct FlagsObject_14175afd0
+class hkMultiThreadCheck
 {
-    uint64_t unk00;
-    uint16_t flags;   
+public:
+    void disableChecks();
+
+    char pad00[0x8];
+    unsigned short m_markCount;   // 0x8
 };
 
-void FUN_14175afd0(FlagsObject_14175afd0* object)
+// src: PC_PDB_2019 0x14175afd0
+void hkMultiThreadCheck::disableChecks()
 {
-    object->flags |= 0x8000;
+    m_markCount |= 0x8000;
 }
 }   // namespace f4m_14175afd0
 

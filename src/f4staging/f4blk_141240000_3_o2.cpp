@@ -502,12 +502,25 @@ void FirstPersonState::Init3D(NiAVObject& ar3DRoot, NiAVObject* apCameraParent)
 
 // @f4 0x141243de0
 namespace f4m_141243de0 {
-struct Record_141243de0 { unsigned char unknown[0x50]; void* first; void* last; };
+class NiAVObject;
+class NiNode;
 
-void FUN_141243de0(Record_141243de0* self)
+class FirstPersonState
 {
-    self->first = 0;
-    self->last = 0;
+public:
+    virtual ~FirstPersonState();
+    void Clear3D();
+
+    char pad08[0x48];
+    NiAVObject* p1stPersonCameraObj;   // 0x50
+    NiNode* p1stPersonFOVControl;   // 0x58
+};
+
+// src: PC_PDB_2019 0x141243de0
+void FirstPersonState::Clear3D()
+{
+    p1stPersonCameraObj = NULL;
+    p1stPersonFOVControl = NULL;
 }
 }   // namespace f4m_141243de0
 

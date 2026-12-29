@@ -239,37 +239,59 @@ void FUN_142142230(Object* apArg1)
 
 // @f4 0x142142240
 namespace f4m_142142240 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+class Renderer2DImpl
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
+public:
+    void EndDisplay();
 };
 
-void FUN_142324b60(void*);
-
-void FUN_142142240(Object* apArg1)
+class Renderer2D
 {
-    FUN_142324b60(apArg1->m10);
+public:
+    virtual ~Renderer2D();
+    void EndDisplay();
+
+    char pad08[0x8];
+    Renderer2DImpl* pImpl;   // 0x10
+};
+
+// src: PC_PDB_2019 0x142142240
+void Renderer2D::EndDisplay()
+{
+    pImpl->EndDisplay();
+}
+}
 }
 }   // namespace f4m_142142240
 
 // @f4 0x142142250
 namespace f4m_142142250 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+class Renderer2DImpl
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
+public:
+    void EndFrame();
 };
 
-void FUN_142324b90(void*);
-
-void FUN_142142250(Object* apArg1)
+class Renderer2D
 {
-    FUN_142324b90(apArg1->m10);
+public:
+    virtual ~Renderer2D();
+    void EndFrame();
+
+    char pad08[0x8];
+    Renderer2DImpl* pImpl;   // 0x10
+};
+
+// src: PC_PDB_2019 0x142142250
+void Renderer2D::EndFrame()
+{
+    pImpl->EndFrame();
+}
+}
 }
 }   // namespace f4m_142142250
 
@@ -348,19 +370,30 @@ void FUN_142142270(Object* apArg1)
 
 // @f4 0x142142280
 namespace f4m_142142280 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+class Renderer2DImpl
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
+public:
+    void FinishFrame();
 };
 
-void FUN_142324ee0(void*);
-
-void FUN_142142280(Object* apArg1)
+class Renderer2D
 {
-    FUN_142324ee0(apArg1->m10);
+public:
+    virtual ~Renderer2D();
+    void FinishFrame();
+
+    char pad08[0x8];
+    Renderer2DImpl* pImpl;   // 0x10
+};
+
+// src: PC_PDB_2019 0x142142280
+void Renderer2D::FinishFrame()
+{
+    pImpl->FinishFrame();
+}
+}
 }
 }   // namespace f4m_142142280
 

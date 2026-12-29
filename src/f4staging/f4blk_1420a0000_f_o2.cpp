@@ -279,13 +279,24 @@ int Scaleform::GFx::MouseState::GetWheelDelta() const
 
 // @f4 0x1420af300
 namespace f4m_1420af300 {
-struct UnkObject_1420af300 {
-    uint32_t flags;  
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value
+{
+public:
+    bool GetWith() const;
+
+    unsigned long Flags;   // 0x0
 };
 
-uint32_t FUN_1420af300(UnkObject_1420af300* obj)
+// src: PC_PDB_2019 0x1420af300
+bool Value::GetWith() const
 {
-    return (obj->flags >> 8) & 1;
+    return (Flags >> 8) & 1;
+}
+}
+}
 }
 }   // namespace f4m_1420af300
 
@@ -955,31 +966,51 @@ bool FUN_1420afa30(const AvmDisplayObj* object)
 
 // @f4 0x1420afa50
 namespace f4m_1420afa50 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class DisplayObjectBase
 {
-    uint8_t pad0[0x6d];
-    unsigned char m6d; // +0x6d
+public:
+    virtual ~DisplayObjectBase();
+    bool HasAvmObject() const;
+
+    char pad08[0x65];
+    unsigned char AvmObjOffset;   // 0x6D
 };
 
-
-bool FUN_1420afa50(Object* apArg1)
+// src: PC_PDB_2019 0x1420afa50
+bool DisplayObjectBase::HasAvmObject() const
 {
-    return (apArg1->m6d != 0);
+    return (AvmObjOffset != 0);
+}
+}
 }
 }   // namespace f4m_1420afa50
 
 // @f4 0x1420afa60
 namespace f4m_1420afa60 {
-struct UnkObject_1420afa60 {
-    uint8_t unk00[0x62];
-    uint16_t flags;                 
+namespace Scaleform {
+namespace GFx {
+struct CharPosInfoFlags
+{
+    unsigned short Flags;   // 0x0
 };
 
-uint32_t FUN_1420afa60(const UnkObject_1420afa60* obj)
+class CharPosInfo
 {
-    return (obj->flags >> 7) & 1;
+public:
+    bool HasBlendMode() const;
+
+    char pad00[0x62];
+    CharPosInfoFlags Flags;   // 0x62
+};
+
+// src: PC_PDB_2019 0x1420afa60
+bool CharPosInfo::HasBlendMode() const
+{
+    return (Flags.Flags >> 7) & 1;
+}
+}
 }
 }   // namespace f4m_1420afa60
 
@@ -1011,43 +1042,73 @@ namespace Scaleform
 
 // @f4 0x1420afa80
 namespace f4m_1420afa80 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmDisplayObj
 {
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
+public:
+    virtual ~AvmDisplayObj();
+    bool HasClassName() const;
+
+    char pad08[0x18];
+    const char* pClassName;   // 0x20
 };
 
-
-bool FUN_1420afa80(Object* apArg1)
+// src: PC_PDB_2019 0x1420afa80
+bool AvmDisplayObj::HasClassName() const
 {
-    return (apArg1->m20 != 0);
+    return (pClassName != NULL);
+}
+}
+}
 }
 }   // namespace f4m_1420afa80
 
 // @f4 0x1420afa90
 namespace f4m_1420afa90 {
-struct UnkObject_1420afa90 {
-    uint8_t unk00[0x62];
-    uint16_t unk62;
+namespace Scaleform {
+namespace GFx {
+struct CharPosInfoFlags
+{
+    unsigned short Flags;   // 0x0
 };
 
-uint32_t FUN_1420afa90(const UnkObject_1420afa90* obj)
+class CharPosInfo
 {
-    return (obj->unk62 >> 8) & 1;
+public:
+    bool HasClassName() const;
+
+    char pad00[0x62];
+    CharPosInfoFlags Flags;   // 0x62
+};
+
+// src: PC_PDB_2019 0x1420afa90
+bool CharPosInfo::HasClassName() const
+{
+    return (Flags.Flags >> 8) & 1;
+}
+}
 }
 }   // namespace f4m_1420afa90
 
 // @f4 0x1420afaa0
 namespace f4m_1420afaa0 {
-struct UnkObject_1420afaa0 {
-    uint16_t flags;                 
+namespace Scaleform {
+namespace GFx {
+struct CharPosInfoFlags
+{
+    bool HasClassName() const;
+
+    unsigned short Flags;   // 0x0
 };
 
-uint32_t FUN_1420afaa0(const UnkObject_1420afaa0* obj)
+// src: PC_PDB_2019 0x1420afaa0
+bool CharPosInfoFlags::HasClassName() const
 {
-    return (obj->flags >> 8) & 1;
+    return (Flags >> 8) & 1;
+}
+}
 }
 }   // namespace f4m_1420afaa0
 
@@ -1105,31 +1166,54 @@ namespace Scaleform
 
 // @f4 0x1420afad0
 namespace f4m_1420afad0 {
-struct Flags_1420afad0
+namespace Scaleform {
+namespace GFx {
+struct CharPosInfoFlags
 {
-    uint16_t value;                 
+    bool HasCxform() const;
+
+    unsigned short Flags;   // 0x0
 };
 
-uint32_t FUN_1420afad0(const Flags_1420afad0* self)
+// src: PC_PDB_2019 0x1420afad0
+bool CharPosInfoFlags::HasCxform() const
 {
-    return (self->value >> 3) & 1;
+    return (Flags >> 3) & 1;
+}
+}
 }
 }   // namespace f4m_1420afad0
 
 // @f4 0x1420afae0
 namespace f4m_1420afae0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+class ValueDetail
 {
-    uint8_t pad0[0x14];
-    int m14; // +0x14
+public:
+    char pad00[0x4];
+    long ValueIndex;   // 0x4
 };
 
-
-bool FUN_1420afae0(Object* apArg1)
+class TraitInfo
 {
-    return (apArg1->m14 > 0);
+public:
+    bool HasDefaultValue() const;
+
+    char pad00[0x10];
+    ValueDetail default_value;   // 0x10
+};
+
+// src: PC_PDB_2019 0x1420afae0
+bool TraitInfo::HasDefaultValue() const
+{
+    return (default_value.ValueIndex > 0);
+}
+}
+}
+}
 }
 }   // namespace f4m_1420afae0
 
@@ -1311,10 +1395,29 @@ AvmDisplayObj displayObject;
 
 // @f4 0x1420afb70
 namespace f4m_1420afb70 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1420afb70()
+namespace Scaleform {
+namespace GFx {
+class EventId;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class AvmDisplayObj
+{
+public:
+    virtual ~AvmDisplayObj();
+    virtual bool HasEventHandler(const Scaleform::GFx::EventId&) const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x1420afb70
+bool AvmDisplayObj::HasEventHandler(const Scaleform::GFx::EventId&) const
 {
     return false;
+}
+}
+}
 }
 }   // namespace f4m_1420afb70
 
@@ -1704,18 +1807,24 @@ namespace Scaleform
 
 // @f4 0x1420afc70
 namespace f4m_1420afc70 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+class SpriteDef
 {
-    uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+public:
+    virtual ~SpriteDef();
+    bool HasFrame_up() const;
+
+    char pad08[0x50];
+    unsigned char Flags;   // 0x58
 };
 
-
-int FUN_1420afc70(Object* apArg1)
+// src: PC_PDB_2019 0x1420afc70
+bool SpriteDef::HasFrame_up() const
 {
-    return apArg1->m58 & 1;
+    return Flags & 1;
+}
+}
 }
 }   // namespace f4m_1420afc70
 

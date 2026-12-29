@@ -483,16 +483,29 @@ void FUN_142870680()
 
 // @f4 0x142870690
 namespace f4m_142870690 {
-struct Object_142870690 {
-    void* first;   // 00
-    void* second;  // 08
-};
-void FUN_14285b6b0(void* first, void* second);
+class BSFadeNode;
 
-// Calls FUN_14285b6b0 with the object's two pointers.
-void FUN_142870690(Object_142870690* object)
+class BSLight
 {
-    FUN_14285b6b0(object->first, object->second);
+public:
+    void AddFadeNode(BSFadeNode* apFadeNode);
+};
+
+namespace BSDynamicObjectQueryManager {
+class AddFadeNodeToLightTask
+{
+public:
+    void Execute();
+
+    BSLight* pLight;   // 0x0
+    BSFadeNode* pFadeNode;   // 0x8
+};
+
+// src: PC_PDB_2019 0x142870690
+void AddFadeNodeToLightTask::Execute()
+{
+    pLight->AddFadeNode(pFadeNode);
+}
 }
 }   // namespace f4m_142870690
 

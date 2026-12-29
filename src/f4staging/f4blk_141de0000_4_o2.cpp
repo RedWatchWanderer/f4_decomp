@@ -165,9 +165,18 @@ void * hkbGeneratorTransitionEffectInternalState::operator new(unsigned __int64,
 
 // @f4 0x141de41a0
 namespace f4m_141de41a0 {
-extern unsigned char DAT_146567750[];
+class hkClass;
 
-void* FUN_141de41a0()
+extern const hkClass DAT_146567750;   // hkbGetHandleOnBoneModifierClass
+
+class hkbGetHandleOnBoneModifier
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de41a0
+const hkClass& hkbGetHandleOnBoneModifier::staticClass()
 {
     return DAT_146567750;
 }
@@ -977,9 +986,18 @@ void * hkbHandle::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de4820
 namespace f4m_141de4820 {
-extern unsigned char DAT_146567bf0[];
+class hkClass;
 
-void* FUN_141de4820()
+extern const hkClass DAT_146567bf0;   // hkbJigglerGroupClass
+
+class hkbJigglerGroup
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de4820
+const hkClass& hkbJigglerGroup::staticClass()
 {
     return DAT_146567bf0;
 }

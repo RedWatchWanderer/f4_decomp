@@ -800,8 +800,15 @@ hkObj* target_141df0940(hkObj* self, uint32_t flags) {
 
 // @f4 0x141df09a0
 namespace f4m_141df09a0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_141df09a0()
+class hkMemoryMeshTexture
+{
+public:
+    virtual ~hkMemoryMeshTexture();
+    virtual bool isReadOnly() const;   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x141df09a0
+bool hkMemoryMeshTexture::isReadOnly() const
 {
     return false;
 }

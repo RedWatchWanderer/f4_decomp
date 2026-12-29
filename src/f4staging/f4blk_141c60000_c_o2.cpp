@@ -6,13 +6,20 @@
 
 // @f4 0x141c6c5c0
 namespace f4m_141c6c5c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6b7b0();
+class NiObject;
 
-void FUN_141c6c5c0(void)
+class NiPSysBoundUpdateModifier
 {
-    FUN_141c6b7b0();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiPSysBoundUpdateModifier {
+// src: PC_PDB_2019 0x141c6c5c0
+NiObject* Create()
+{
+    return NiPSysBoundUpdateModifier::CreateObject();
+}
 }
 }   // namespace f4m_141c6c5c0
 
@@ -162,12 +169,21 @@ void* FUN_141c6c720(C* self)
 
 // @f4 0x141c6c730
 namespace f4m_141c6c730 {
-struct Obj {
-    char m_pad[0x19d];
-    unsigned char m_value;
+class NiParticleSystem
+{
+public:
+    virtual ~NiParticleSystem();
+    void SetDynamicBounds(bool bDynamicBounds);
+
+    char pad08[0x195];
+    bool m_bDynamicBounds;   // 0x19D
 };
 
-void FUN_141c6c730(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x141c6c730
+void NiParticleSystem::SetDynamicBounds(bool bDynamicBounds)
+{
+    m_bDynamicBounds = bDynamicBounds;
+}
 }   // namespace f4m_141c6c730
 
 // @f4 0x141c6c740
@@ -312,23 +328,49 @@ void FUN_141c6cac0(NiPSysBoxEmitter* self, NiStream* stream)
 
 // @f4 0x141c6cb50
 namespace f4m_141c6cb50 {
-void FUN_141c7f640();
+class NiStream;
 
-void FUN_141c6cb50(void)
+class NiPSysVolumeEmitter
 {
-    FUN_141c7f640();
-    return;
+public:
+    virtual ~NiPSysVolumeEmitter();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiPSysBoxEmitter : public NiPSysVolumeEmitter
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c6cb50
+void NiPSysBoxEmitter::LinkObject(NiStream& kStream)
+{
+    NiPSysVolumeEmitter::LinkObject(kStream);
 }
 }   // namespace f4m_141c6cb50
 
 // @f4 0x141c6cb60
 namespace f4m_141c6cb60 {
-void FUN_141c7f680();
+class NiStream;
 
-void FUN_141c6cb60(void)
+class NiPSysVolumeEmitter
 {
-    FUN_141c7f680();
-    return;
+public:
+    virtual ~NiPSysVolumeEmitter();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiPSysBoxEmitter : public NiPSysVolumeEmitter
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c6cb60
+bool NiPSysBoxEmitter::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysVolumeEmitter::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c6cb60
 
@@ -475,12 +517,25 @@ NiPSysBoxEmitter::NiPSysBoxEmitter(char const* pcName, NiAVObject* pkEmitterObj,
 
 // @f4 0x141c6ce20
 namespace f4m_141c6ce20 {
-void FUN_141c7f730();
+class NiCloningProcess;
 
-void FUN_141c6ce20(void)
+class NiPSysVolumeEmitter
 {
-    FUN_141c7f730();
-    return;
+public:
+    virtual ~NiPSysVolumeEmitter();
+    virtual void ProcessClone(NiCloningProcess& kCloning);   // slot 32 in the game
+};
+
+class NiPSysBoxEmitter : public NiPSysVolumeEmitter
+{
+public:
+    virtual void ProcessClone(NiCloningProcess& kCloning);   // slot 32 in the game
+};
+
+// src: PC_PDB_2019 0x141c6ce20
+void NiPSysBoxEmitter::ProcessClone(NiCloningProcess& kCloning)
+{
+    NiPSysVolumeEmitter::ProcessClone(kCloning);
 }
 }   // namespace f4m_141c6ce20
 

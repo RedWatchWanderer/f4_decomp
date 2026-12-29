@@ -732,9 +732,22 @@ uint8_t ObjectByteTable::FUN_140149a80( TargetObject* target, bool filterFlag ) 
 
 // @f4 0x140149c80
 namespace f4m_140149c80 {
-void FUN_140149c80(unsigned char* object, uint64_t value)
+class BGSVoiceType;
+
+class TESActorBaseData
 {
-    *reinterpret_cast<uint64_t*>(object + 0x28) = value;
+public:
+    virtual ~TESActorBaseData();
+    void SetVoiceType(BGSVoiceType* apVoiceType);
+
+    char pad08[0x20];
+    BGSVoiceType* pVoiceType;   // 0x28
+};
+
+// src: PC_PDB_2019 0x140149c80
+void TESActorBaseData::SetVoiceType(BGSVoiceType* apVoiceType)
+{
+    pVoiceType = apVoiceType;
 }
 }   // namespace f4m_140149c80
 
@@ -811,34 +824,39 @@ void FUN_140149cb0(FUN_140149cb0_Inner* part)
 
 // @f4 0x140149cd0
 namespace f4m_140149cd0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140149cd0 {
-    uint8_t unknown0[0x1c];
-    int value;
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    void AddChangeFlags(int aiChangeFlags);
+
+    char pad08[0x14];
+    int iChangeFlags;   // 0x1C
 };
 
-// Merges the incoming flags into the object's field.
-void FUN_140149cd0(Owner_140149cd0* p, int value)
+// src: PC_PDB_2019 0x140149cd0
+void TESActorBaseData::AddChangeFlags(int aiChangeFlags)
 {
-    p->value |= value;
+    iChangeFlags |= aiChangeFlags;
 }
 }   // namespace f4m_140149cd0
 
 // @f4 0x140149ce0
 namespace f4m_140149ce0 {
-// The object this accessor works on; the flags it clears live in the 32-bit word at 0x1c.
-struct Rec140149ce0 {
-    uint64_t unk00;   // 0x00
-    uint64_t unk08;   // 0x08
-    uint64_t unk10;   // 0x10
-    uint32_t unk18;   // 0x18
-    uint32_t unk1C;   // 0x1c
+class TESActorBaseData
+{
+public:
+    virtual ~TESActorBaseData();
+    void RemoveChangeFlags(int aiChangeFlags);
+
+    char pad08[0x14];
+    int iChangeFlags;   // 0x1C
 };
 
-// Clears the given flag bits.
-void FUN_140149ce0(Rec140149ce0* self, uint32_t mask)
+// src: PC_PDB_2019 0x140149ce0
+void TESActorBaseData::RemoveChangeFlags(int aiChangeFlags)
 {
-    self->unk1C &= ~mask;
+    iChangeFlags &= ~aiChangeFlags;
 }
 }   // namespace f4m_140149ce0
 

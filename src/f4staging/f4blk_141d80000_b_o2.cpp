@@ -76,8 +76,20 @@ void FUN_141d8b6a0(Object* object, int index, uint64_t value)
 
 // @f4 0x141d8b840
 namespace f4m_141d8b840 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141d8b840()
+struct hknpCollisionQueryType
+{
+    enum Enum : int;
+};
+
+class hknpBSCustomCollisionFilter
+{
+public:
+    virtual ~hknpBSCustomCollisionFilter();
+    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x141d8b840
+bool hknpBSCustomCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const
 {
     return true;
 }
@@ -456,8 +468,14 @@ void* DeletebhkCollisionFilter(void* object, uint32_t flags) {
 
 // @f4 0x141d8bbc0
 namespace f4m_141d8bbc0 {
-// Does nothing (an empty override or callback).
-void FUN_141d8bbc0()
+class hkProductFeatures
+{
+public:
+    static void initialize();
+};
+
+// src: PC_PDB_2019 0x141d8bbc0
+void hkProductFeatures::initialize()
 {
 }
 }   // namespace f4m_141d8bbc0

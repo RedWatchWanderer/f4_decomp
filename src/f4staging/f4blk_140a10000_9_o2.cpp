@@ -638,12 +638,18 @@ bool FUN_140a19ba0(void* context, Entry140a19ba0** item)
 
 // @f4 0x140a19bf0
 namespace f4m_140a19bf0 {
-void FUN_140a19c00();
-
-void FUN_140a19bf0(void)
+class HUDAmmoCountModel
 {
-    FUN_140a19c00();
-    return;
+public:
+    void UpdateHUDModel();
+private:
+    void UpdateAmmoCount();
+};
+
+// src: PC_PDB_2019 0x140a19bf0
+void HUDAmmoCountModel::UpdateHUDModel()
+{
+    UpdateAmmoCount();
 }
 }   // namespace f4m_140a19bf0
 

@@ -334,33 +334,61 @@ bool BSAudioManager::SyncedPlaybackManager::HandleStop(BSGameSound& arSound) {
 
 // @f4 0x141ac9a70
 namespace f4m_141ac9a70 {
-extern void* DAT_145b0d208;
+class BSAudioManager;
 
-void* FUN_141ac9a70()
+extern BSAudioManager* DAT_145b0d208;   // _tManagerInstanceS
+
+class BSAudioManager
 {
-    return DAT_145b0d208;
+public:
+    static BSAudioManager& QInstance();
+};
+
+// src: PC_PDB_2019 0x141ac9a70
+BSAudioManager& BSAudioManager::QInstance()
+{
+    return *DAT_145b0d208;
 }
 }   // namespace f4m_141ac9a70
 
 // @f4 0x141ac9a80
 namespace f4m_141ac9a80 {
-extern void* DAT_145b0d210;
+class BSAudio;
 
-void* FUN_141ac9a80()
+extern BSAudio* DAT_145b0d210;   // _tPlatformInstanceS
+
+class BSAudioManager
 {
-    return DAT_145b0d210;
+public:
+    static BSAudio& QPlatformInstance();
+};
+
+// src: PC_PDB_2019 0x141ac9a80
+BSAudio& BSAudioManager::QPlatformInstance()
+{
+    return *DAT_145b0d210;
 }
 }   // namespace f4m_141ac9a80
 
 // @f4 0x141ac9a90
 namespace f4m_141ac9a90 {
-extern void* DAT_145b0d208;
-extern void* DAT_145b0d210;
+class BSAudio;
+class BSAudioManager;
 
-bool FUN_141ac9a90()
+extern BSAudioManager* DAT_145b0d208;   // _tManagerInstanceS
+extern BSAudio* DAT_145b0d210;   // _tPlatformInstanceS
+
+class BSAudioManager
 {
-    if (DAT_145b0d208 != 0) {
-        if (DAT_145b0d210 != 0) {
+public:
+    static bool QInitialized();
+};
+
+// src: PC_PDB_2019 0x141ac9a90
+bool BSAudioManager::QInitialized()
+{
+    if (DAT_145b0d208 != NULL) {
+        if (DAT_145b0d210 != NULL) {
             return true;
         }
     }

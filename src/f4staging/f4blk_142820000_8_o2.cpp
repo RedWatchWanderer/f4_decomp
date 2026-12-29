@@ -6,7 +6,18 @@
 
 // @f4 0x142828010
 namespace f4m_142828010 {
-int FUN_142828010(void* self) { return 16; }
+class BSLightingShaderMaterialEye
+{
+public:
+    virtual ~BSLightingShaderMaterialEye();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142828010
+unsigned int BSLightingShaderMaterialEye::GetFeature() const
+{
+    return 16;
+}
 }   // namespace f4m_142828010
 
 // @f4 0x142828020
@@ -1225,7 +1236,18 @@ uint32_t GetTextures(BSLightingShaderMaterialGlowmap* material, NiSourceTexture*
 
 // @f4 0x1428284e0
 namespace f4m_1428284e0 {
-int FUN_1428284e0(void* self) { return 2; }
+class BSLightingShaderMaterialGlowmap
+{
+public:
+    virtual ~BSLightingShaderMaterialGlowmap();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x1428284e0
+unsigned int BSLightingShaderMaterialGlowmap::GetFeature() const
+{
+    return 2;
+}
 }   // namespace f4m_1428284e0
 
 // @f4 0x1428284f0
@@ -2213,7 +2235,18 @@ uint32_t GetTextures(BSLightingShaderMaterialParallax* material, NiSourceTexture
 
 // @f4 0x142828860
 namespace f4m_142828860 {
-int FUN_142828860(void* self) { return 3; }
+class BSLightingShaderMaterialParallax
+{
+public:
+    virtual ~BSLightingShaderMaterialParallax();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142828860
+unsigned int BSLightingShaderMaterialParallax::GetFeature() const
+{
+    return 3;
+}
 }   // namespace f4m_142828860
 
 // @f4 0x142828870
@@ -3294,7 +3327,18 @@ uint32_t GetTextures(BSLightingShaderMaterialParallaxOcc* material, NiSourceText
 
 // @f4 0x142828cb0
 namespace f4m_142828cb0 {
-int FUN_142828cb0(void* self) { return 7; }
+class BSLightingShaderMaterialParallaxOcc
+{
+public:
+    virtual ~BSLightingShaderMaterialParallaxOcc();
+    virtual unsigned int GetFeature() const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142828cb0
+unsigned int BSLightingShaderMaterialParallaxOcc::GetFeature() const
+{
+    return 7;
+}
 }   // namespace f4m_142828cb0
 
 // @f4 0x142828cc0

@@ -627,10 +627,25 @@ hkObj* target_14151eca0(hkObj* self, uint32_t flags) {
 
 // @f4 0x14151ed40
 namespace f4m_14151ed40 {
-// Fixed result: always reports four.
-int FUN_14151ed40()
+struct hknpShapeType
 {
-    return 4;
+    enum Enum
+    {
+        TRIANGLE = 4,
+    };   // only the values used here
+};
+
+class hknpTriangleShape
+{
+public:
+    virtual ~hknpTriangleShape();
+    virtual hknpShapeType::Enum getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14151ed40
+hknpShapeType::Enum hknpTriangleShape::getType() const
+{
+    return hknpShapeType::TRIANGLE;
 }
 }   // namespace f4m_14151ed40
 

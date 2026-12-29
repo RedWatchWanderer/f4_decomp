@@ -640,14 +640,29 @@ void FUN_1425357d0(Object* apThis)
 
 // @f4 0x142535800
 namespace f4m_142535800 {
-extern uint32_t DAT_146594a78;
-void FUN_141b10470(uint32_t* typeId, const char* name, uint32_t flags, uint32_t version);
+namespace BSCRC32 {
+enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
+}
 
-uint32_t FUN_142535800()
+extern uint32_t DAT_146594a78;
+
+class MovementMessageWarpToLocation
+{
+public:
+    virtual ~MovementMessageWarpToLocation();
+    virtual unsigned int GetType() const;   // slot 2 in the game
+};
+
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x142535800
+unsigned int MovementMessageWarpToLocation::GetType() const
 {
     uint32_t typeId = DAT_146594a78;
     if (typeId == 0) {
-        FUN_141b10470(&DAT_146594a78, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32::GenerateCRC(DAT_146594a78, "MovementMessageWarpToLocation", BSCRC32::FORCE_CASE_NONE, 0);
         typeId = DAT_146594a78;
     }
     return typeId;
@@ -730,9 +745,17 @@ uint64_t FUN_1425358e0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x142535940
 namespace f4m_142535940 {
-class MovementMessageWarpToLocation;
+class BSPathingNumericIDVisitor;
 
-void FUN_142535940(MovementMessageWarpToLocation*)
+class MovementMessageWarpToLocation
+{
+public:
+    virtual ~MovementMessageWarpToLocation();
+    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142535940
+void MovementMessageWarpToLocation::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
 }   // namespace f4m_142535940
@@ -1304,9 +1327,17 @@ void FUN_142535ee0(Obj* self, unsigned __int64 a) { FUN_142536660(a, self->m_arr
 
 // @f4 0x142535f00
 namespace f4m_142535f00 {
-class MovementMessageWarpToMultiple;
+class BSPathingNumericIDVisitor;
 
-void FUN_142535f00(MovementMessageWarpToMultiple*)
+class MovementMessageWarpToMultiple
+{
+public:
+    virtual ~MovementMessageWarpToMultiple();
+    virtual void FixupNumericID(BSPathingNumericIDVisitor&);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x142535f00
+void MovementMessageWarpToMultiple::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
 }   // namespace f4m_142535f00

@@ -1115,11 +1115,18 @@ void FUN_140135ec0(void* self) {
 
 // @f4 0x140135ee0
 namespace f4m_140135ee0 {
-void FUN_141b0f230(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char);
-
-void FUN_140135ee0(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+class MemoryManager
 {
-	FUN_141b0f230(auiArg0, auiArg1, auiArg2, 0, 0);
+public:
+    void* Reallocate(void* apMem, unsigned __int64 auiSize);
+protected:
+    void* Reallocate(void* apOldMem, unsigned __int64 auiNewSize, unsigned int auiAlignment, bool abAlignmentRequired);
+};
+
+// src: PC_PDB_2019 0x140135ee0
+void* MemoryManager::Reallocate(void* apMem, unsigned __int64 auiSize)
+{
+    return Reallocate(apMem, auiSize, 0, false);
 }
 }   // namespace f4m_140135ee0
 

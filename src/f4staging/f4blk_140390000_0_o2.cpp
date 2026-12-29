@@ -820,11 +820,19 @@ bool FUN_140390930(uint32_t kind)
 
 // @f4 0x140390940
 namespace f4m_140390940 {
-// Reasoned: whether a value is in 7..10.
-bool FUN_140390940(int32_t value)
+class BGSShaderParticleGeometryData
+{
+public:
+    enum DataID : int;
+
+    static bool IsUIntData(BGSShaderParticleGeometryData::DataID aeID);
+};
+
+// src: PC_PDB_2019 0x140390940
+bool BGSShaderParticleGeometryData::IsUIntData(BGSShaderParticleGeometryData::DataID aeID)
 {
     bool result = false;
-    if (value >= 7 && value <= 10)
+    if (aeID >= 7 && aeID <= 10)
         result = true;
     return result;
 }
@@ -863,8 +871,14 @@ uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint3
 
 // @f4 0x140390980
 namespace f4m_140390980 {
-// src: reasoned — constant 0x1000
-int FUN_140390980()
+class BGSShaderParticleGeometryData
+{
+public:
+    static unsigned int QDefaultBoxSize();
+};
+
+// src: PC_PDB_2019 0x140390980
+unsigned int BGSShaderParticleGeometryData::QDefaultBoxSize()
 {
     return 0x1000;
 }
@@ -880,26 +894,22 @@ float FUN_140390990(const void* self)
 
 // @f4 0x1403909a0
 namespace f4m_1403909a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+class BSParticleShaderCubeEmitter;
+
+class BSEffectShaderProperty
+{
+public:
+    virtual ~BSEffectShaderProperty();
+    BSParticleShaderCubeEmitter* QEnvCubeEmitter() const;
+
+    char pad08[0x68];
+    BSParticleShaderCubeEmitter* pEnvCubeEmitter;   // 0x70
 };
 
-void* FUN_1403909a0(UnkObject* self) {
-    return self->unk70;
+// src: PC_PDB_2019 0x1403909a0
+BSParticleShaderCubeEmitter* BSEffectShaderProperty::QEnvCubeEmitter() const
+{
+    return pEnvCubeEmitter;
 }
 }   // namespace f4m_1403909a0
 
@@ -996,26 +1006,22 @@ void FUN_140390a50_Table::FUN_140390a50(uint32_t index, float value)
 
 // @f4 0x140390a80
 namespace f4m_140390a80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+class BSParticleShaderCubeEmitter;
+
+class BSEffectShaderProperty
+{
+public:
+    virtual ~BSEffectShaderProperty();
+    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter* apEmitter);
+
+    char pad08[0x68];
+    BSParticleShaderCubeEmitter* pEnvCubeEmitter;   // 0x70
 };
 
-void FUN_140390a80(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x140390a80
+void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* apEmitter)
+{
+    pEnvCubeEmitter = apEmitter;
 }
 }   // namespace f4m_140390a80
 

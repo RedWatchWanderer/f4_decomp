@@ -8,23 +8,44 @@
 
 // @f4 0x14055d030
 namespace f4m_14055d030 {
-struct UnknownData
+class ActorValueInfo;
+
+struct PART_DATA
 {
-    uint8_t unknown000[0x170];
-    uint32_t unknown170;
+    char pad00[0x80];
+    ActorValueInfo* pActorValue;   // 0x80
 };
 
-struct ObjectData
+class ActorValue
 {
-    uint8_t unknown000[0x100];
-    UnknownData* unknown100;
+public:
+    enum AVType { DERIVED_ATTRIBUTE, ATTRIBUTE, SKILL, AI_ATTRIBUTE, RESISTANCE, CONDITION, CHARGE, INT_VALUE, VARIABLE, RESOURCE, TYPE_COUNT };
 };
 
-bool FUN_14055d030(ObjectData* object)
+class ActorValueInfo
 {
-    UnknownData* data = object->unknown100;
+public:
+    virtual ~ActorValueInfo();
+
+    char pad08[0x168];
+    ActorValue::AVType eAVType;   // 0x170
+};
+
+class BGSBodyPart
+{
+public:
+    bool IsDamageable() const;
+
+    char pad00[0x80];
+    PART_DATA Data;   // 0x80
+};
+
+// src: PC_PDB_2019 0x14055d030
+bool BGSBodyPart::IsDamageable() const
+{
+    ActorValueInfo* data = Data.pActorValue;
     bool result = false;
-    if (data != nullptr && data->unknown170 == 5)
+    if (data != NULL && data->eAVType == ActorValue::CONDITION)
         result = true;
     return result;
 }

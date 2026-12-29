@@ -34,8 +34,15 @@ void FUN_140e9c080(void* apArg1)
 
 // @f4 0x140e9c0b0
 namespace f4m_140e9c0b0 {
-// Does nothing (an empty override or callback).
-void FUN_140e9c0b0()
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    virtual void SetActorStartingPosition();   // slot 260 in the game
+};
+
+// src: PC_PDB_2019 0x140e9c0b0
+void PlayerCharacter::SetActorStartingPosition()
 {
 }
 }   // namespace f4m_140e9c0b0
@@ -136,9 +143,25 @@ void FUN_140e9c100(Holder_140e9c100* holder, const Settings_140e9c100* settings)
 
 // @f4 0x140e9c1d0
 namespace f4m_140e9c1d0 {
-// src: reasoned - read byte at offset 0x940
-unsigned char FUN_140e9c1d0(void* self)
+struct PLAYER_TARGET_LOC
 {
-    return *(unsigned char*)((char*)self + 0x940);
+    char pad00[0x58];
+    bool bIsValid;   // 0x58
+};
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    bool HasRequestedPositionPlayer() const;
+
+    char pad08[0x8e0];
+    PLAYER_TARGET_LOC kQueuedTargetLoc;   // 0x8E8
+};
+
+// src: PC_PDB_2019 0x140e9c1d0
+bool PlayerCharacter::HasRequestedPositionPlayer() const
+{
+    return kQueuedTargetLoc.bIsValid;
 }
 }   // namespace f4m_140e9c1d0

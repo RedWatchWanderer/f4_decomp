@@ -295,9 +295,19 @@ __int64 FUN_140266210(__int64 a0)
 
 // @f4 0x140266330
 namespace f4m_140266330 {
-// Does nothing (an empty override or callback).
-void FUN_140266330()
+class TESObjectCELL;
+
+namespace NVFlex {
+class DebrisRenderer
 {
+public:
+    void BeginUpdateDebris(TESObjectCELL*);
+};
+
+// src: PC_PDB_2019 0x140266330
+void DebrisRenderer::BeginUpdateDebris(TESObjectCELL*)
+{
+}
 }
 }   // namespace f4m_140266330
 
@@ -348,9 +358,19 @@ void FUN_140266760(void*, ObjectEvent* event)
 
 // @f4 0x1402667d0
 namespace f4m_1402667d0 {
-// Does nothing (an empty override or callback).
-void FUN_1402667d0()
+class TESObjectCELL;
+
+namespace NVFlex {
+class DebrisRenderer
 {
+public:
+    void EndUpdateDebris(TESObjectCELL*);
+};
+
+// src: PC_PDB_2019 0x1402667d0
+void DebrisRenderer::EndUpdateDebris(TESObjectCELL*)
+{
+}
 }
 }   // namespace f4m_1402667d0
 

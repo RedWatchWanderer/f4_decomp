@@ -8,12 +8,18 @@
 
 // @f4 0x140df4000
 namespace f4m_140df4000 {
-void FUN_140e04080();
-
-void FUN_140df4000(void)
+class Actor
 {
-    FUN_140e04080();
-    return;
+public:
+    virtual ~Actor();
+    bool IsEquipReady() const;
+    virtual bool ShouldHandleEquipNow() const;   // slot 213 in the game
+};
+
+// src: PC_PDB_2019 0x140df4000
+bool Actor::ShouldHandleEquipNow() const
+{
+    return IsEquipReady();
 }
 }   // namespace f4m_140df4000
 
@@ -57,10 +63,16 @@ void FUN_140df4090(float* v){float reciprocal=ReciprocalLength(v[0]*v[0]+v[1]*v[
 
 // @f4 0x140df4140
 namespace f4m_140df4140 {
-// src: reasoned — masks a value to its low 9 bits
-unsigned int FUN_140df4140(unsigned int value)
+class Calendar
 {
-    return value & 0x1ff;
+public:
+    static unsigned int UnpackDay(unsigned int auiPackedDate);
+};
+
+// src: PC_PDB_2019 0x140df4140
+unsigned int Calendar::UnpackDay(unsigned int auiPackedDate)
+{
+    return auiPackedDate & 0x1ff;
 }
 }   // namespace f4m_140df4140
 

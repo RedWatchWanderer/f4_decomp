@@ -771,23 +771,49 @@ void FUN_141cc6980(ExtraData_141cc6980* self, Stream_141cc6980* stream)
 
 // @f4 0x141cc6af0
 namespace f4m_141cc6af0 {
-void FUN_141b96440();
+class NiStream;
 
-void FUN_141cc6af0(void)
+class NiExtraData
 {
-    FUN_141b96440();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual void LinkObject(NiStream&);   // slot 28 in the game
+};
+
+class BSFurnitureMarkerNode : public NiExtraData
+{
+public:
+    virtual void LinkObject(NiStream& aStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141cc6af0
+void BSFurnitureMarkerNode::LinkObject(NiStream& aStream)
+{
+    NiExtraData::LinkObject(aStream);
 }
 }   // namespace f4m_141cc6af0
 
 // @f4 0x141cc6b00
 namespace f4m_141cc6b00 {
-void FUN_141b96450();
+class NiStream;
 
-void FUN_141cc6b00(void)
+class NiExtraData
 {
-    FUN_141b96450();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSFurnitureMarkerNode : public NiExtraData
+{
+public:
+    virtual bool RegisterStreamables(NiStream& aStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141cc6b00
+bool BSFurnitureMarkerNode::RegisterStreamables(NiStream& aStream)
+{
+    return NiExtraData::RegisterStreamables(aStream);
 }
 }   // namespace f4m_141cc6b00
 
@@ -894,12 +920,25 @@ void BSFurnitureMarkerNode::FUN_141cc6b10(NiStream* stream)
 
 // @f4 0x141cc6be0
 namespace f4m_141cc6be0 {
-void FUN_141b964e0();
+class NiObject;
 
-void FUN_141cc6be0(void)
+class NiExtraData
 {
-    FUN_141b964e0();
-    return;
+public:
+    virtual ~NiExtraData();
+    virtual bool IsEqual(NiObject* pObject);   // slot 31 in the game
+};
+
+class BSFurnitureMarkerNode : public NiExtraData
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141cc6be0
+bool BSFurnitureMarkerNode::IsEqual(NiObject* apObject)
+{
+    return NiExtraData::IsEqual(apObject);
 }
 }   // namespace f4m_141cc6be0
 

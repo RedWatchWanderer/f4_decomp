@@ -1168,18 +1168,23 @@ void FUN_141a5cb30::set(int v)
 
 // @f4 0x141a5cb40
 namespace f4m_141a5cb40 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class Breakpoint
 {
-    uint8_t pad0[0x400];
-    void* m400; // +0x400
+public:
+    void setNext(Breakpoint* next);
+
+    char pad00[0x400];
+    Breakpoint* m_next;   // 0x400
 };
 
-
-void FUN_141a5cb40(Object* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141a5cb40
+void Breakpoint::setNext(Breakpoint* next)
 {
-    apArg1->m400 = apArg2;
+    m_next = next;
+}
+}
 }
 }   // namespace f4m_141a5cb40
 
@@ -1203,18 +1208,23 @@ void hkbInternal::hks::ChunkHeader::setNext(class hkbInternal::hks::ChunkHeader 
 
 // @f4 0x141a5cb60
 namespace f4m_141a5cb60 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class Breakpoint
 {
-    uint8_t pad0[0x408];
-    void* m408; // +0x408
+public:
+    void setNextInChain(Breakpoint* bp);
+
+    char pad00[0x408];
+    Breakpoint* m_nextInChain;   // 0x408
 };
 
-
-void FUN_141a5cb60(Object* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141a5cb60
+void Breakpoint::setNextInChain(Breakpoint* bp)
 {
-    apArg1->m408 = apArg2;
+    m_nextInChain = bp;
+}
+}
 }
 }   // namespace f4m_141a5cb60
 
@@ -1343,15 +1353,30 @@ void FUN_141a5cbe0(Container_141a5cbe0* container, uint64_t index, uint64_t valu
 
 // @f4 0x141a5cc10
 namespace f4m_141a5cc10 {
-struct Obj_141a5cc10
+namespace hkbInternal {
+namespace hks {
+class StructProto;
+
+class CodeGenerator
 {
-    char pad[16];
-    __int64 f;
+public:
+    class ExpDescription
+    {
+    public:
+        void setProto(const StructProto* proto);
+
+        char pad00[0x10];
+        const StructProto* m_proto;   // 0x10
+    };
+
 };
 
-void FUN_141a5cc10(Obj_141a5cc10* p, __int64 v)
+// src: PC_PDB_2019 0x141a5cc10
+void CodeGenerator::ExpDescription::setProto(const StructProto* proto)
 {
-    p->f = v;
+    m_proto = proto;
+}
+}
 }
 }   // namespace f4m_141a5cc10
 
@@ -2068,12 +2093,34 @@ void FUN_141a5cf10(int64_t *argument1,uint64_t argument2)
 
 // @f4 0x141a5cf40
 namespace f4m_141a5cf40 {
-void FUN_141a2bd50();
+namespace hkbInternal {
+namespace hks {
+class CompilerToken;
 
-void FUN_141a5cf40(void)
+class SimpleCompilerState
 {
-    FUN_141a2bd50();
-    return;
+public:
+    virtual ~SimpleCompilerState();
+    virtual void signalError(const char* message, const CompilerToken& token);   // slot 2 in the game
+};
+
+class Preprocessor
+{
+public:
+    class PreprocessorStateProxy : public SimpleCompilerState
+    {
+    public:
+        virtual void signalError(const char* message, const CompilerToken& token);   // slot 2 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x141a5cf40
+void Preprocessor::PreprocessorStateProxy::signalError(const char* message, const CompilerToken& token)
+{
+    SimpleCompilerState::signalError(message, token);
+}
+}
 }
 }   // namespace f4m_141a5cf40
 
@@ -2189,17 +2236,35 @@ bool FUN_141a5cfd0(Container_141a5cfd0* self, int index)
 
 // @f4 0x141a5cff0
 namespace f4m_141a5cff0 {
-struct Object;
+namespace hkbInternal {
+struct HksObject;
+}
 
-struct Object
+namespace hkbInternal {
+namespace hks {
+struct ApiStack
 {
-    uint8_t pad0[0x58];
-    void* m58; // +0x58
+    char pad00[0x10];
+    hkbInternal::HksObject* alloc_top;   // 0x10
 };
+}
+}
 
-
-bool FUN_141a5cff0(Object* apArg1, void* apArg2)
+namespace hkbInternal {
+struct lua_State
 {
-    return (apArg2 > apArg1->m58);
+    char pad00[0x48];
+    hks::ApiStack m_apistack;   // 0x48
+};
+}
+
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a5cff0
+bool stateCheckStackPtr(hkbInternal::lua_State* s, hkbInternal::HksObject* newptr)
+{
+    return (newptr > s->m_apistack.alloc_top);
+}
+}
 }
 }   // namespace f4m_141a5cff0

@@ -872,19 +872,46 @@ bool FUN_142155940(Obj_142155940* obj, Arg_142155940* arg)
 
 // @f4 0x1421559c0
 namespace f4m_1421559c0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421559c0()
+namespace Scaleform {
+namespace Render {
+class FilterPrimitive;
+
+class HAL
+{
+public:
+    virtual ~HAL();
+    virtual bool shouldRenderFilters(const FilterPrimitive*) const;   // slot 74 in the game
+};
+
+// src: PC_PDB_2019 0x1421559c0
+bool HAL::shouldRenderFilters(const FilterPrimitive*) const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_1421559c0
 
 // @f4 0x1421559d0
 namespace f4m_1421559d0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421559d0()
+namespace Scaleform {
+namespace Render {
+class BlendPrimitive;
+
+class HAL
+{
+public:
+    virtual ~HAL();
+protected:
+    virtual bool shouldRenderTargetBlend(const BlendPrimitive*) const;   // slot 44 in the game
+};
+
+// src: PC_PDB_2019 0x1421559d0
+bool HAL::shouldRenderTargetBlend(const BlendPrimitive*) const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_1421559d0
 

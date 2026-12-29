@@ -5,9 +5,19 @@
 
 // @f4 0x141d100d0
 namespace f4m_141d100d0 {
-// Does nothing (an empty override or callback).
-void FUN_141d100d0()
+namespace BSGraphics {
+class Texture;
+
+class Renderer
 {
+public:
+    void RemoveTextureArraySlice(Texture* apTexture, unsigned int auiSlice);
+};
+
+// src: PC_PDB_2019 0x141d100d0
+void Renderer::RemoveTextureArraySlice(Texture* apTexture, unsigned int auiSlice)
+{
+}
 }
 }   // namespace f4m_141d100d0
 

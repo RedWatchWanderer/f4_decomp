@@ -875,9 +875,17 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSel
 
 // @f4 0x141c57e40
 namespace f4m_141c57e40 {
-class NiParticleSystem;
+class NiUpdateData;
 
-void FUN_141c57e40(NiParticleSystem*)
+class NiParticleSystem
+{
+public:
+    virtual ~NiParticleSystem();
+    virtual void UpdateWorldData(NiUpdateData*);   // slot 52 in the game
+};
+
+// src: PC_PDB_2019 0x141c57e40
+void NiParticleSystem::UpdateWorldData(NiUpdateData*)
 {
 }
 }   // namespace f4m_141c57e40

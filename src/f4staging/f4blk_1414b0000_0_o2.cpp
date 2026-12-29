@@ -23,12 +23,14 @@ bool FUN_1414b0010(const Pair_1414b0010* pair)
 
 // @f4 0x1414b0030
 namespace f4m_1414b0030 {
-void* FUN_140053f30(void* object, const char* name);
+const char* BSstristr(const char* apString1, const char* apString2);
 
-// src: a string in the executable ("Wrapping"); true when FUN_140053f30 finds that name. Name unknown.
-bool FUN_1414b0030(void* object)
+namespace BSSubBehaviorUtils {
+// src: PC_PDB_2019 0x1414b0030
+bool DoesBehaviorWrap(const char* apBehaviorNameC)
 {
-    return FUN_140053f30(object, "Wrapping") != 0;
+    return BSstristr(apBehaviorNameC, "Wrapping") != NULL;
+}
 }
 }   // namespace f4m_1414b0030
 
@@ -78,12 +80,16 @@ Object* FUN_1414b0080(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1414b00b0
 namespace f4m_1414b00b0 {
-void* FUN_141b10580(void* a, void* b, void* c, void* d, unsigned int e);
+namespace BSCRC32 {
+enum ForceCaseMode : int;
 
-// src: reasoned; FUN_141b10580 with a zero fifth argument. Name unknown.
-void* FUN_1414b00b0(void* a, void* b, void* c, void* d)
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, unsigned __int64 auiNBytes, ForceCaseMode eForceCase, unsigned int aInitialValue);
+
+// src: PC_PDB_2019 0x1414b00b0
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, unsigned __int64 auiNBytes, ForceCaseMode eForceCase)
 {
-    return FUN_141b10580(a, b, c, d, 0);
+    return f4m_1414b00b0::BSCRC32::GenerateCRC(aiCRC, apString, auiNBytes, eForceCase, 0);
+}
 }
 }   // namespace f4m_1414b00b0
 

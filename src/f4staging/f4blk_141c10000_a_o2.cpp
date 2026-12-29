@@ -361,56 +361,121 @@ void FUN_141c1a690(StateOwner_141c1a690* owner, uint32_t mode)
 
 // @f4 0x141c1a730
 namespace f4m_141c1a730 {
-void FUN_141c1b600();
+class NiStream;
 
-void FUN_141c1a730(void)
+class NiInterpController
 {
-    FUN_141c1b600();
-    return;
+public:
+    virtual ~NiInterpController();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class BSMultiTargetTreadTransfController : public NiInterpController
+{
+public:
+    virtual void LoadBinary(NiStream& arStream);   // slot 27 in the game
+};
+
+// src: PC_PDB_2019 0x141c1a730
+void BSMultiTargetTreadTransfController::LoadBinary(NiStream& arStream)
+{
+    NiInterpController::LoadBinary(arStream);
 }
 }   // namespace f4m_141c1a730
 
 // @f4 0x141c1a740
 namespace f4m_141c1a740 {
-void FUN_141c1b610();
+class NiStream;
 
-void FUN_141c1a740(void)
+class NiInterpController
 {
-    FUN_141c1b610();
-    return;
+public:
+    virtual ~NiInterpController();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class BSMultiTargetTreadTransfController : public NiInterpController
+{
+public:
+    virtual void LinkObject(NiStream& arStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c1a740
+void BSMultiTargetTreadTransfController::LinkObject(NiStream& arStream)
+{
+    NiInterpController::LinkObject(arStream);
 }
 }   // namespace f4m_141c1a740
 
 // @f4 0x141c1a750
 namespace f4m_141c1a750 {
-void FUN_141c1b620();
+class NiStream;
 
-void FUN_141c1a750(void)
+class NiInterpController
 {
-    FUN_141c1b620();
-    return;
+public:
+    virtual ~NiInterpController();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class BSMultiTargetTreadTransfController : public NiInterpController
+{
+public:
+    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c1a750
+bool BSMultiTargetTreadTransfController::RegisterStreamables(NiStream& arStream)
+{
+    return NiInterpController::RegisterStreamables(arStream);
 }
 }   // namespace f4m_141c1a750
 
 // @f4 0x141c1a760
 namespace f4m_141c1a760 {
-void FUN_141c1b630();
+class NiStream;
 
-void FUN_141c1a760(void)
+class NiInterpController
 {
-    FUN_141c1b630();
-    return;
+public:
+    virtual ~NiInterpController();
+    virtual void SaveBinary(NiStream& kStream);   // slot 30 in the game
+};
+
+class BSMultiTargetTreadTransfController : public NiInterpController
+{
+public:
+    virtual void SaveBinary(NiStream& arStream);   // slot 30 in the game
+};
+
+// src: PC_PDB_2019 0x141c1a760
+void BSMultiTargetTreadTransfController::SaveBinary(NiStream& arStream)
+{
+    NiInterpController::SaveBinary(arStream);
 }
 }   // namespace f4m_141c1a760
 
 // @f4 0x141c1a770
 namespace f4m_141c1a770 {
-void FUN_141c1b640();
+class NiObject;
 
-void FUN_141c1a770(void)
+class NiInterpController
 {
-    FUN_141c1b640();
-    return;
+public:
+    virtual ~NiInterpController();
+    virtual bool IsEqual(NiObject* pkObject);   // slot 31 in the game
+};
+
+class BSMultiTargetTreadTransfController : public NiInterpController
+{
+public:
+    virtual bool IsEqual(NiObject* apObject);   // slot 31 in the game
+};
+
+// src: PC_PDB_2019 0x141c1a770
+bool BSMultiTargetTreadTransfController::IsEqual(NiObject* apObject)
+{
+    return NiInterpController::IsEqual(apObject);
 }
 }   // namespace f4m_141c1a770
 
@@ -690,28 +755,35 @@ void FUN_141c1ab50(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x141c1ab80
 namespace f4m_141c1ab80 {
-struct Entry
-{
-    uint8_t m_auGap00[8];
-    void*   m_pField8;
-};
+class NiAVObject;
 
-struct Self
-{
-    uint8_t m_auGap00[0x58];
-    Entry** m_pArray58;
-    uint16_t m_uCount60;
-};
+extern const unsigned short DAT_142e1cc04;   // NiInterpController::INVALID_INDEX
 
-extern "C" uint16_t DAT_142e1cc04;
-
-uint16_t FUN_141c1ab80(Self* self, void* key)
+class BSMultiTargetTreadTransfController
 {
-    for (uint16_t i = 0; i < self->m_uCount60; ++i)
+public:
+    struct LinkAVObj
     {
-        Entry** arr = self->m_pArray58;
-        Entry* e = arr[i];
-        if (e->m_pField8 == key)
+        char pad00[0x8];
+        NiAVObject* pTarget;   // 0x8
+    };
+
+    virtual ~BSMultiTargetTreadTransfController();
+    unsigned short GetInterpolatorTargetIndex(NiAVObject* apTarget);
+
+    char pad08[0x50];
+    BSMultiTargetTreadTransfController::LinkAVObj** pLinksA;   // 0x58
+    unsigned short usNumLinks;   // 0x60
+};
+
+// src: PC_PDB_2019 0x141c1ab80
+unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* apTarget)
+{
+    for (uint16_t i = 0; i < usNumLinks; ++i)
+    {
+        BSMultiTargetTreadTransfController::LinkAVObj** arr = pLinksA;
+        BSMultiTargetTreadTransfController::LinkAVObj* e = arr[i];
+        if (e->pTarget == apTarget)
             return i;
     }
     return DAT_142e1cc04;

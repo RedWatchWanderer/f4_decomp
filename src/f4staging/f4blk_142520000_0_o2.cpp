@@ -229,27 +229,52 @@ void FUN_142520570(void* self)
 
 // @f4 0x142520590
 namespace f4m_142520590 {
-class NullPathBuilderTracker;
+class BSPathingLocation;
 
-void FUN_142520590(NullPathBuilderTracker*)
+class NullPathBuilderTracker
+{
+public:
+    virtual ~NullPathBuilderTracker();
+    virtual void TrackMessageWithPathingLocation(const BSPathingLocation&, unsigned int, const char*, char*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x142520590
+void NullPathBuilderTracker::TrackMessageWithPathingLocation(const BSPathingLocation&, unsigned int, const char*, char*)
 {
 }
 }   // namespace f4m_142520590
 
 // @f4 0x1425205a0
 namespace f4m_1425205a0 {
-class NullPathBuilderTracker;
+class NullPathBuilderTracker
+{
+public:
+    virtual ~NullPathBuilderTracker();
+    virtual void TrackMessage(unsigned int, const char*, char*);   // slot 2 in the game
+};
 
-void FUN_1425205a0(NullPathBuilderTracker*)
+// src: PC_PDB_2019 0x1425205a0
+void NullPathBuilderTracker::TrackMessage(unsigned int, const char*, char*)
 {
 }
 }   // namespace f4m_1425205a0
 
 // @f4 0x1425205b0
 namespace f4m_1425205b0 {
-class NullPathBuilderTracker;
+template <class T>
+class BSScrapArray;
+struct BSFastNavmeshEdgeHandle;
+struct BSFastNavmeshTriLocation;
 
-void FUN_1425205b0(NullPathBuilderTracker*)
+class NullPathBuilderTracker
+{
+public:
+    virtual ~NullPathBuilderTracker();
+    virtual void TrackNavmeshSearchResult(BSScrapArray<BSFastNavmeshTriLocation> const&, BSScrapArray<BSFastNavmeshEdgeHandle> const&);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x1425205b0
+void NullPathBuilderTracker::TrackNavmeshSearchResult(BSScrapArray<BSFastNavmeshTriLocation> const&, BSScrapArray<BSFastNavmeshEdgeHandle> const&)
 {
 }
 }   // namespace f4m_1425205b0
@@ -400,9 +425,15 @@ extern "C" void FUN_1425206a0(Cls_1425206a0* self)
 
 // @f4 0x142520bf0
 namespace f4m_142520bf0 {
-class BSPathBuilder;
+class BSPathBuilder
+{
+public:
+    virtual ~BSPathBuilder();
+    virtual bool CheckSearchFinished() const;   // slot 2 in the game
+};
 
-bool FUN_142520bf0(const BSPathBuilder*)
+// src: PC_PDB_2019 0x142520bf0
+bool BSPathBuilder::CheckSearchFinished() const
 {
     return true;
 }

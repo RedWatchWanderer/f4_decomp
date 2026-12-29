@@ -273,12 +273,22 @@ bool Owner::FUN_140ced6a0(Item* item)
 
 // @f4 0x140ced6d0
 namespace f4m_140ced6d0 {
-void FUN_140cf3a70(void* first, void* second, void* third, void* fourth, bool fifth, bool sixth);
+class BGSSaveLoadManager;
 
-// Forwards all six arguments unchanged to the shared routine.
-void FUN_140ced6d0(void* first, void* second, void* third, void* fourth, bool fifth, bool sixth)
+class BGSSaveLoadManager
 {
-    FUN_140cf3a70(first, second, third, fourth, fifth, sixth);
+public:
+    bool LoadGame(const char* apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
+};
+
+namespace LoadGameJob {
+bool Run(BGSSaveLoadManager& arManager, const char* apFileName, int aDeviceID, unsigned int aOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
+}
+
+// src: PC_PDB_2019 0x140ced6d0
+bool BGSSaveLoadManager::LoadGame(const char* apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent)
+{
+    return LoadGameJob::Run(*this, apFileName, aiDeviceID, auiOutputStats, aCheckForMods, abIgnoreMissingContent);
 }
 }   // namespace f4m_140ced6d0
 

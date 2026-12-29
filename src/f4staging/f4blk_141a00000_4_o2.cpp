@@ -1283,78 +1283,55 @@ void* FUN_141a04ad0(Object* apArg1)
 
 // @f4 0x141a04ae0
 namespace f4m_141a04ae0 {
-struct Record_141a04ae0
+namespace hkbInternal {
+namespace hks {
+struct DebugHook
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned int unkd0;
-    int value;
+    char pad00[0xc];
+    int m_count;   // 0xC
 };
-int FUN_141a04ae0(const Record_141a04ae0* record)
+}
+}
+
+namespace hkbInternal {
+struct lua_State
 {
-    return record->value;
+    char pad00[0xc8];
+    hks::DebugHook m_debugHook;   // 0xC8
+};
+
+// src: PC_PDB_2019 0x141a04ae0
+int hksi_lua_gethookcount(lua_State* s)
+{
+    return s->m_debugHook.m_count;
+}
 }
 }   // namespace f4m_141a04ae0
 
 // @f4 0x141a04af0
 namespace f4m_141a04af0 {
-struct Record_141a04af0
+namespace hkbInternal {
+namespace hks {
+struct DebugHook
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    int value;
+    char pad00[0x8];
+    int m_mask;   // 0x8
 };
-int FUN_141a04af0(const Record_141a04af0* record)
+}
+}
+
+namespace hkbInternal {
+struct lua_State
 {
-    return record->value;
+    char pad00[0xc8];
+    hks::DebugHook m_debugHook;   // 0xC8
+};
+
+// src: PC_PDB_2019 0x141a04af0
+int hksi_lua_gethookmask(lua_State* s)
+{
+    return s->m_debugHook.m_mask;
+}
 }
 }   // namespace f4m_141a04af0
 

@@ -162,19 +162,29 @@ void FUN_140b0a090(__int64 obj)
 
 // @f4 0x140b0a800
 namespace f4m_140b0a800 {
-struct Object;
-
-struct Object
+class Inventory3DManager
 {
-    uint8_t pad0[0x2a0];
-    unsigned char m8; // +0x8
+public:
+    virtual ~Inventory3DManager();
+    void Display();
+
+    char pad08[0x138];
 };
 
-void FUN_14128a520(void*);
-
-void FUN_140b0a800(Object* apArg1)
+class ContainerMenuBase
 {
-    FUN_14128a520(&apArg1->m8);
+public:
+    virtual ~ContainerMenuBase();
+    virtual void PreDisplay();   // slot 5 in the game
+
+    char pad08[0x298];
+    Inventory3DManager _3DModelManager;   // 0x2A0
+};
+
+// src: PC_PDB_2019 0x140b0a800
+void ContainerMenuBase::PreDisplay()
+{
+    _3DModelManager.Display();
 }
 }   // namespace f4m_140b0a800
 

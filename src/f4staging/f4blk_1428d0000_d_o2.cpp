@@ -227,11 +227,18 @@ Object* FUN_1428dd3b0(Object* apThis)
 
 // @f4 0x1428dd400
 namespace f4m_1428dd400 {
-void FUN_1428dd640(void*, void*, int);
-
-void FUN_1428dd400(void* apArg1, void* apArg2)
+class BSLODMultiIndexTriShape
 {
-    FUN_1428dd640(apArg1, apArg2, 0);
+public:
+    virtual ~BSLODMultiIndexTriShape();
+    unsigned int GetNumPrimitivesAtLodMode(unsigned int auiLODMode, unsigned int auiMaterial) const;
+    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);   // slot 65 in the game
+};
+
+// src: PC_PDB_2019 0x1428dd400
+unsigned int BSLODMultiIndexTriShape::GetRenderableTris(unsigned int auiLODMode)
+{
+    return GetNumPrimitivesAtLodMode(auiLODMode, 0);
 }
 }   // namespace f4m_1428dd400
 
@@ -443,15 +450,19 @@ void BSDecalStructuredBufferManager::AcquireBuffers(const DecalBuffersDesc& arDe
 
 // @f4 0x1428dd880
 namespace f4m_1428dd880 {
-struct Object_1428dd880 {
+class BSDecalStructuredBufferManager
+{
+public:
+    void ReleaseBuffers();
+
     char pad00[0x24];
-    uint32_t parity;  // 24
+    unsigned int BufferIndex;   // 0x24
 };
 
-// Flips the low bit of the counter at +0x24.
-void FUN_1428dd880(Object_1428dd880* object)
+// src: PC_PDB_2019 0x1428dd880
+void BSDecalStructuredBufferManager::ReleaseBuffers()
 {
-    object->parity = (object->parity - 1) & 1;
+    BufferIndex = (BufferIndex - 1) & 1;
 }
 }   // namespace f4m_1428dd880
 

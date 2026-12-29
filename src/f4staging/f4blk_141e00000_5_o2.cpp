@@ -1354,8 +1354,15 @@ void FUN_141e05e10(const hknpDefaultExternMeshShapeGeometry* object, int index, 
 
 // @f4 0x141e05e70
 namespace f4m_141e05e70 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_141e05e70()
+class hknpExternMeshShapeGeometry
+{
+public:
+    virtual ~hknpExternMeshShapeGeometry();
+    virtual bool isMutable() const;   // slot 7 in the game
+};
+
+// src: PC_PDB_2019 0x141e05e70
+bool hknpExternMeshShapeGeometry::isMutable() const
 {
     return false;
 }
@@ -1363,9 +1370,18 @@ bool FUN_141e05e70()
 
 // @f4 0x141e05e80
 namespace f4m_141e05e80 {
-extern unsigned char DAT_146574630[];
+class hkClass;
 
-void* FUN_141e05e80()
+extern const hkClass DAT_146574630;   // hknpDestructionShapePropertiesClass
+
+class hknpDestructionShapeProperties
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141e05e80
+const hkClass& hknpDestructionShapeProperties::staticClass()
 {
     return DAT_146574630;
 }

@@ -616,16 +616,23 @@ void FUN_140c9fbd0()
 
 // @f4 0x140c9fbe0
 namespace f4m_140c9fbe0 {
-// The state the setter stores into.
-struct UnkState_140c9fbe0 {
-    int32_t unk00;  // +0x00
-    int32_t unk04;  // +0x04
-    int32_t unk08;  // +0x08
+namespace TESAudio {
+namespace VoiceCategoryMgmt {
+class DuckingModeManager
+{
+public:
+    void SetCooldownMS(unsigned int aMillisecs);
+
+    char pad00[0x8];
+    unsigned int CooldownMS;   // 0x8
 };
 
-void FUN_140c9fbe0(UnkState_140c9fbe0 *state, int32_t value)
+// src: PC_PDB_2019 0x140c9fbe0
+void DuckingModeManager::SetCooldownMS(unsigned int aMillisecs)
 {
-    state->unk08 = value;
+    CooldownMS = aMillisecs;
+}
+}
 }
 }   // namespace f4m_140c9fbe0
 

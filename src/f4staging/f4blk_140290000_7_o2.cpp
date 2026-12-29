@@ -81,26 +81,38 @@ void BufferOwner::FUN_140297040()
 
 // @f4 0x1402972c0
 namespace f4m_1402972c0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402972c0 {
-    uint8_t unknown0[44];
-    int value;
+class TESRegionPointList
+{
+public:
+    unsigned int GetDistanceInsideAtMax() const;
+
+    char pad00[0x2c];
+    unsigned int iDistanceInsideAtMax;   // 0x2C
 };
 
-// Reads the value through argument 1.
-int FUN_1402972c0(Owner_1402972c0* p) { return p->value; }
+// src: PC_PDB_2019 0x1402972c0
+unsigned int TESRegionPointList::GetDistanceInsideAtMax() const
+{
+    return iDistanceInsideAtMax;
+}
 }   // namespace f4m_1402972c0
 
 // @f4 0x1402972d0
 namespace f4m_1402972d0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1402972d0 {
-    uint8_t unknown0[44];
-    int value;
+class TESRegionPointList
+{
+public:
+    void SetDistanceInsideAtMax(unsigned int aiDistance);
+
+    char pad00[0x2c];
+    unsigned int iDistanceInsideAtMax;   // 0x2C
 };
 
-// Stores the incoming value into the object's field.
-void FUN_1402972d0(Owner_1402972d0* p, int value) { p->value = value; }
+// src: PC_PDB_2019 0x1402972d0
+void TESRegionPointList::SetDistanceInsideAtMax(unsigned int aiDistance)
+{
+    iDistanceInsideAtMax = aiDistance;
+}
 }   // namespace f4m_1402972d0
 
 // @f4 0x140297670
