@@ -196,221 +196,321 @@ void FUN_1400732f0(ListNode* list, void* const* item, NodeDeleter deleter, void*
 
 // @f4 0x140073520
 namespace f4m_140073520 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x60];
-	void** pVtable68;
-	char pad70[0x8];
-	void** pVtable78;
-	void** pVtable80;
+// src: PC_PDB_2019 0x140073520
+
+class MagicItem {
+public:
+    void RemoveAllEffects();
+    ~MagicItem();
 };
+
+class EnchantmentItem
+{
+public:
+    void** pVtable;               // 0x00
+    char pad08[0x60];             // 0x08
+    void** pVtable68;             // 0x68
+    char pad70[0x8];              // 0x70
+    void** pVtable78;             // 0x78
+    void** pVtable80;             // 0x80
+
+    ~EnchantmentItem();
+};
+
 extern void* DAT_142c4e768[];
 extern void* DAT_142c4eb98[];
 extern void* DAT_142c4ebe8[];
 extern void* DAT_142c4ec30[];
-void FUN_140078cf0(Object* apThis);
-void FUN_140077740(Object* apThis);
 
-void FUN_140073520(Object* apThis)
+EnchantmentItem::~EnchantmentItem()
 {
-	apThis->pVtable = DAT_142c4e768;
-	apThis->pVtable68 = DAT_142c4eb98;
-	apThis->pVtable78 = DAT_142c4ebe8;
-	apThis->pVtable80 = DAT_142c4ec30;
-	FUN_140078cf0(apThis);
-	FUN_140077740(apThis);
+    this->pVtable = DAT_142c4e768;
+    this->pVtable68 = DAT_142c4eb98;
+    this->pVtable78 = DAT_142c4ebe8;
+    this->pVtable80 = DAT_142c4ec30;
+    ((MagicItem*)this)->RemoveAllEffects();
+    ((MagicItem*)this)->~MagicItem();
 }
 }   // namespace f4m_140073520
 
 // @f4 0x140073570
 namespace f4m_140073570 {
-void FUN_140077730(void*);
+// src: PC_PDB_2019 0x140073570
 
-struct S3570 {
-    char pad[0xd0];
-    int d0;
-    int d4;
-    int d8;
-    int dc;
-    int e0;
-    int e4;
-    int e8;
-    char pad2[0xf0 - 0xec];
-    uint64_t f0, f8;
+class MagicItem {
+public:
+    virtual void InitializeData();
 };
 
-void FUN_140073570(S3570* self)
+enum MagicSystem_CastingType : int {
+    kCastingCount = 3,
+};
+enum MagicSystem_Delivery : int {
+    kDeliveryCount = 5,
+};
+enum MagicSystem_SpellType : int {
+    kEnchantment = 6,
+};
+
+class EnchantmentItem : public MagicItem {
+public:
+    struct Data {
+        int iCostOverride;          // 0x00
+        int iFlags;                 // 0x04
+        MagicSystem_CastingType eCastingType; // 0x08
+        int iChargeOverride;        // 0x0c
+        MagicSystem_Delivery eDelivery; // 0x10
+        MagicSystem_SpellType eSpellType; // 0x14
+        float fChargeTime;          // 0x18
+        char pad1C[4];              // 0x1c
+        void* pBaseEnchantment;     // 0x20
+        void* pWornRestrictions;    // 0x28
+    };
+
+    char pad08[0xD0 - 0x8];
+    Data data; // 0xD0
+
+    virtual void InitializeData();
+};
+
+void EnchantmentItem::InitializeData()
 {
-    self->d0 = -1;
-    self->dc = -1;
-    self->e4 = 6;
-    self->d8 = 3;
-    self->e0 = 5;
-    self->d4 = 0;
-    self->e8 = 0;
-    self->f0 = 0;
-    self->f8 = 0;
-    FUN_140077730(self);
+    this->data.iCostOverride = -1;
+    this->data.iChargeOverride = -1;
+    this->data.eSpellType = kEnchantment;
+    this->data.eCastingType = kCastingCount;
+    this->data.eDelivery = kDeliveryCount;
+    this->data.iFlags = 0;
+    this->data.fChargeTime = 0.0f;
+    this->data.pBaseEnchantment = 0;
+    this->data.pWornRestrictions = 0;
+    MagicItem::InitializeData();
 }
 }   // namespace f4m_140073570
 
 // @f4 0x1400735d0
 namespace f4m_1400735d0 {
-extern "C" void FUN_140078cf0(void* self);
+struct MagicItem {
+    void RemoveAllEffects();
+};
+
+struct EnchantmentItem {
+    virtual void ClearData();
+};
+
 // src: PC_PDB_2019 0x1400735d0
-void FUN_1400735d0(void* self) { FUN_140078cf0(self); }
+void EnchantmentItem::ClearData()
+{
+    ((MagicItem*)this)->RemoveAllEffects();
+}
 }   // namespace f4m_1400735d0
 
 // @f4 0x1400735e0
 namespace f4m_1400735e0 {
-class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* FUN_140153690(int);};
-class EnchantmentItem:public TESForm{};class BGSListForm:public TESForm{};
-void FUN_1401549f0(unsigned&,void*);TESForm* FUN_140152c90(unsigned);
-class Object:public TESForm{public:char unknown18[0xd8];EnchantmentItem* enchantment;BGSListForm* list;void FUN_140077d70();void FUN_1400735e0();};
-void Object::FUN_1400735e0(){if(IsDeleted())return;FUN_140077d70();EnchantmentItem* e=enchantment;unsigned id=(unsigned)(size_t)e;if(id){FUN_1401549f0(id,FUN_140153690(-1));e=dynamic_cast<EnchantmentItem*>(FUN_140152c90(id));}enchantment=e;BGSListForm* l=list;id=(unsigned)(size_t)l;if(id){FUN_1401549f0(id,FUN_140153690(-1));l=dynamic_cast<BGSListForm*>(FUN_140152c90(id));}list=l;}
+// src: PC_PDB_2019 0x1400735e0
+// EnchantmentItem::InitItemImpl
+
+class TESFile;
+
+struct TESFileContainer {
+    TESFile** pArray;
+};
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    TESFileContainer SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    bool IsDeleted() const { return (iFormFlags >> 3) & 1; }
+    TESFile* GetFile(int aiIndex) const;
+    static void AddCompileIndex(unsigned int& aiID, TESFile* apFile);
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
+};
+
+class EnchantmentItem;
+class BGSListForm : public TESForm {};
+
+class MagicItem : public TESForm {
+public:
+    virtual void InitItemImpl();
+};
+
+class EnchantmentItem : public MagicItem {
+public:
+    char unknown18[0xd8];
+    EnchantmentItem* pBaseEnchantment;  // 0xf0
+    BGSListForm* pWornRestrictions;     // 0xf8
+
+    void InitItemImpl();
+};
+
+void EnchantmentItem::InitItemImpl()
+{
+    if (IsDeleted())
+        return;
+    MagicItem::InitItemImpl();
+    EnchantmentItem* pbaseEnch = this->pBaseEnchantment;
+    unsigned int uiID = (unsigned int)(size_t)pbaseEnch;
+    if (uiID) {
+        TESForm::AddCompileIndex(uiID, this->GetFile(-1));
+        pbaseEnch = dynamic_cast<EnchantmentItem*>(TESForm::GetFormByNumericID(uiID));
+    }
+    this->pBaseEnchantment = pbaseEnch;
+    BGSListForm* pwornRest = this->pWornRestrictions;
+    uiID = (unsigned int)(size_t)pwornRest;
+    if (uiID) {
+        TESForm::AddCompileIndex(uiID, this->GetFile(-1));
+        pwornRest = dynamic_cast<BGSListForm*>(TESForm::GetFormByNumericID(uiID));
+    }
+    this->pWornRestrictions = pwornRest;
+}
 }   // namespace f4m_1400735e0
 
 // @f4 0x1400736c0
 namespace f4m_1400736c0 {
+// src: PC_PDB_2019 0x1400736c0
+// EnchantmentItem::IsValidEnchantForObject
+
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    uint8_t unk08[0x1a - 0x08];
-    uint8_t formType;  // 1a
-    uint8_t unk1b[0x20 - 0x1b];
+    unsigned char unk08[0x1a - 0x08];
+    unsigned char cFormType;  // 0x1a
+    unsigned char unk1b[0x20 - 0x1b];
 };
 
 class TESObject : public TESForm
 {
 public:
-    uint8_t unk20[0x2cf - 0x20];
-    uint8_t unk2cf;  // 2cf
+    unsigned char unk20[0x2cf - 0x20];
+    unsigned char unk2cf;  // 0x2cf
 };
 
 class MagicItem;
 
-struct MagicItemVtbl1400736c0
+struct MagicItemVtbl
 {
     void* unk000[0x338 / 8];
-    int (*vf338)(const MagicItem* item);
+    int (*GetSpellType)(const MagicItem* item);     // 0x338
     void* unk340;
-    int (*vf348)(const MagicItem* item);
+    int (*GetCastingType)(const MagicItem* item);   // 0x348
     void* unk350;
-    int (*vf358)(const MagicItem* item);
+    int (*GetDelivery)(const MagicItem* item);      // 0x358
 };
 
 class MagicItem
 {
 public:
-    MagicItemVtbl1400736c0* vtbl;
+    MagicItemVtbl* vtbl;
 };
 
 bool HasUnitMagicItemModes(const MagicItem* item);
 
-// Tests whether the magic item can be used with the given form, by the form's type.
-// src: reasoned name unknown; kept as the placeholder.
-bool FUN_1400736c0(const MagicItem* item, TESForm* form)
+class EnchantmentItem : public MagicItem
 {
-    TESObject* object = dynamic_cast<TESObject*>(form);
-    bool result = false;
+public:
+    bool IsValidEnchantForObject(TESForm* apOwner);
+};
+
+// Tests whether the magic item can be used with the given form, by the form's type.
+bool EnchantmentItem::IsValidEnchantForObject(TESForm* apOwner)
+{
+    TESObject* object = dynamic_cast<TESObject*>(apOwner);
+    bool bresult = false;
     if (object)
     {
-        int type = object->formType;
+        int type = object->cFormType;
         switch (type)
         {
         case 0x1d:
-            result = item->vtbl->vf348(item) == 0 && item->vtbl->vf358(item) == 0;
+            bresult = this->vtbl->GetCastingType(this) == 0 && this->vtbl->GetDelivery(this) == 0;
             break;
         case 0x2b:
             if (object->unk2cf == 8)
-                result = item->vtbl->vf338(item) == 0xc;
+                bresult = this->vtbl->GetSpellType(this) == 0xc;
             else
-                result = HasUnitMagicItemModes(item);
+                bresult = HasUnitMagicItemModes(this);
             break;
         case 0x2c:
         case 0x2d:
-            result = HasUnitMagicItemModes(item);
+            bresult = HasUnitMagicItemModes(this);
             break;
         case 0x5a:
-            result = true;
+            bresult = true;
             break;
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace f4m_1400736c0
 
 // @f4 0x140073780
 namespace f4m_140073780 {
-// EffectArchetypes::ArchetypeID // src: PDB 1.10.155
-typedef int ArchetypeID;
+// src: PC_PDB_2019 0x140073780
+// EnchantmentItem::CanAddEffect
 
-// EffectSetting::EffectSettingData (minimal, offsets from disassembly) // src: PDB 1.10.155
+enum EffectArchetypes_ArchetypeID : int;
+
 struct EffectSettingData
 {
-    unsigned int iFlags;          // offset 0x00
-    float fBaseCost;              // offset 0x04
-    void* pAssociatedForm;        // offset 0x08
-    void* pAssociatedSkill;       // offset 0x10
-    void* pResistVariable;        // offset 0x18
-    int16_t iNumCounterEffects;   // offset 0x20
-    int16_t pad22;                // offset 0x22
-    void* pLight;                 // offset 0x28
-    float fTaperWeight;           // offset 0x30
-    void* pEffectShader;          // offset 0x38
-    void* pEnchantEffect;         // offset 0x40
-    int iMinimumSkill;            // offset 0x48
-    int iSpellmakingArea;         // offset 0x4C
-    float fSpellmakingChargeTime; // offset 0x50
-    float fTaperCurve;            // offset 0x54
-    float fTaperDuration;         // offset 0x58
-    float fSecondaryAVWeight;     // offset 0x5C
-    ArchetypeID eArchetype;       // offset 0x60
-    void* pPrimaryAV;             // offset 0x68
-    void* pProjectileBase;        // offset 0x70 -- but disassembly shows [rdx+0x70] = iFlags
+    unsigned int iFlags;          // 0x00
+    float fBaseCost;              // 0x04
+    void* pAssociatedForm;        // 0x08
+    void* pAssociatedSkill;       // 0x10
+    void* pResistVariable;        // 0x18
+    short iNumCounterEffects;     // 0x20
+    short pad22;                  // 0x22
+    void* pLight;                 // 0x28
+    float fTaperWeight;           // 0x30
+    void* pEffectShader;          // 0x38
+    void* pEnchantEffect;         // 0x40
+    int iMinimumSkill;            // 0x48
+    int iSpellmakingArea;         // 0x4C
+    float fSpellmakingChargeTime; // 0x50
+    float fTaperCurve;            // 0x54
+    float fTaperDuration;         // 0x58
+    float fSecondaryAVWeight;     // 0x5C
+    EffectArchetypes_ArchetypeID eArchetype; // 0x60
+    void* pPrimaryAV;             // 0x68
+    void* pProjectileBase;        // 0x70
 };
 
-// EffectSetting (minimal, offsets from disassembly) // src: PDB 1.10.155
-// [rdx+0x70] = iFlags, [rdx+0xd0] = eArchetype
-// EffectSetting inherits TESForm, TESFullName, BGSMenuDisplayObject, BGSKeywordForm
-// then has pFilterValidationFunction (8), pFilterValidationItem (8), then data
-struct EffectSetting
+class EffectSetting
 {
-    char _pad0[0x70];             // base classes + function pointers
-    EffectSettingData data;       // starts at 0x70 (iFlags at 0x70, eArchetype at 0xD0)
+public:
+    char _pad0[0x70];
+    EffectSettingData data;       // 0x70
 };
 
-// BSTArray<EffectItem*, BSTArrayHeapAllocator> layout:
-// BSTArrayHeapAllocator: void* data (8) + uint32_t capacity (4) + 4 padding = 16 bytes
-// BSTArrayBase: uint32_t size (4)
-// Total: 20 bytes, but aligned to 8 = 24 bytes
-// EnchantmentItem inherits MagicItem which inherits TESBoundObject, TESFullName, BGSKeywordForm
-// listOfEffects is the first field of MagicItem after base classes
-// [rcx+0xa8] = listOfEffects.size
-struct EnchantmentItem
+class EnchantmentItem
 {
-    char _pad0[0x98];             // base classes up to listOfEffects start
-    BSTArrayHeapAllocator listOfEffects_alloc;  // offset 0x98: data (8) + capacity (4) + pad (4) = 16
-    BSTArrayBase listOfEffects_base;            // offset 0xa8: size (4)
+public:
+    char _pad0[0x98];
+    struct {
+        void* pBuffer;            // 0x00
+        unsigned int iAllocSize;  // 0x08
+        unsigned int pad0c;       // 0x0c
+        unsigned int iSize;       // 0x10
+    } listOfEffects;              // 0x98
+
+    bool CanAddEffect(EffectSetting* apEffect);
 };
 
-// Callees from pack.json
-int __fastcall FUN_14006c410(int a1); // EffectArchetypes::GetAssociatedFormType // src: PDB 1.10.155
-bool __fastcall FUN_1400789e0(EnchantmentItem* a1, int a2); // MagicItem::HasEffect // src: PDB 1.10.155
+int EffectArchetypes_GetAssociatedFormType(EffectArchetypes_ArchetypeID aeID); // 0x14006c410
+bool MagicItem_HasEffect(EnchantmentItem* a1, unsigned int aeFlag); // 0x1400789e0
 
-// EnchantmentItem::CanAddEffect // src: PDB 1.10.155
-bool __fastcall FUN_140073780(EnchantmentItem* a_this, EffectSetting* apEffect)
+bool EnchantmentItem::CanAddEffect(EffectSetting* apEffect)
 {
-    if (a_this->listOfEffects_base.size != 0)
+    if (this->listOfEffects.iSize != 0)
     {
-        if ((unsigned int)FUN_14006c410(apEffect->data.eArchetype) != 0)
+        if ((unsigned int)EffectArchetypes_GetAssociatedFormType(apEffect->data.eArchetype) != 0)
         {
             if (((unsigned char)((unsigned int)apEffect->data.iFlags >> 0x12)) & 1)
             {
-                return FUN_1400789e0(a_this, 0x40000) == 0;
+                return !MagicItem_HasEffect(this, 0x40000);
             }
         }
     }
@@ -420,136 +520,107 @@ bool __fastcall FUN_140073780(EnchantmentItem* a_this, EffectSetting* apEffect)
 
 // @f4 0x1400737f0
 namespace f4m_1400737f0 {
-// The flag word at +0x70: the 0x40000 bit is bit 18.
-struct UnkFlagWord
+// src: PC_PDB_2019 0x1400737f0
+// EnchantmentItem::EnchantmentItemFilterValidationFunction
+
+enum EffectArchetypes_ArchetypeID : int;
+
+struct EffectSettingData
 {
-    uint32_t unkBits : 18;   // bits 00-11
-    uint32_t flag40000 : 1;  // bit 12
-    uint32_t unkRest : 13;   // bits 13-1F
+    unsigned int iFlags;          // 0x00
+    char pad04[0x5c];
+    EffectArchetypes_ArchetypeID eArchetype; // 0x60
 };
 
-// The object the check reads its flags and its id from.
-struct UnkFlagSource
+class EffectSetting
 {
-    uint64_t unk000; // 000
-    uint64_t unk008; // 008
-    uint64_t unk010; // 010
-    uint64_t unk018; // 018
-    uint64_t unk020; // 020
-    uint64_t unk028; // 028
-    uint64_t unk030; // 030
-    uint64_t unk038; // 038
-    uint64_t unk040; // 040
-    uint64_t unk048; // 048
-    uint64_t unk050; // 050
-    uint64_t unk058; // 058
-    uint64_t unk060; // 060
-    uint64_t unk068; // 068
-    UnkFlagWord unk070; // 070
-    uint32_t unk074; // 074
-    uint64_t unk078; // 078
-    uint64_t unk080; // 080
-    uint64_t unk088; // 088
-    uint64_t unk090; // 090
-    uint64_t unk098; // 098
-    uint64_t unk0A0; // 0A0
-    uint64_t unk0A8; // 0A8
-    uint64_t unk0B0; // 0B0
-    uint64_t unk0B8; // 0B8
-    uint64_t unk0C0; // 0C0
-    uint64_t unk0C8; // 0C8
-    uint32_t unk0D0; // 0D0
+public:
+    char _pad0[0x70];
+    EffectSettingData data;       // 0x70
 };
 
-// The other object: only its dword at 0xA8 matters here.
-struct UnkFlagQuery
+class EnchantmentItem
 {
-    uint64_t unk000; // 000
-    uint64_t unk008; // 008
-    uint64_t unk010; // 010
-    uint64_t unk018; // 018
-    uint64_t unk020; // 020
-    uint64_t unk028; // 028
-    uint64_t unk030; // 030
-    uint64_t unk038; // 038
-    uint64_t unk040; // 040
-    uint64_t unk048; // 048
-    uint64_t unk050; // 050
-    uint64_t unk058; // 058
-    uint64_t unk060; // 060
-    uint64_t unk068; // 068
-    uint64_t unk070; // 070
-    uint64_t unk078; // 078
-    uint64_t unk080; // 080
-    uint64_t unk088; // 088
-    uint64_t unk090; // 090
-    uint64_t unk098; // 098
-    uint64_t unk0A0; // 0A0
-    uint32_t unk0A8; // 0A8
+public:
+    char _pad0[0xa8];
+    unsigned int listOfEffects_size; // 0xa8
+
+    static bool EnchantmentItemFilterValidationFunction(EffectSetting* apCheckEffect, void* apValidationItem);
 };
 
-int32_t FUN_14006c410(uint32_t id);
-bool FUN_1400789e0(UnkFlagQuery* target, uint32_t flags);
+int EffectArchetypes_GetAssociatedFormType(EffectArchetypes_ArchetypeID aeID); // 0x14006c410
+bool MagicItem_HasEffect(EnchantmentItem* a1, unsigned int aeFlag); // 0x1400789e0
 
-// Whether the owner's id is live and carries the 0x40000 bit, and the target does
-// not itself answer for that flag.
-bool FUN_1400737f0(UnkFlagSource* owner, UnkFlagQuery* target)
+bool EnchantmentItem::EnchantmentItemFilterValidationFunction(EffectSetting* apCheckEffect, void* apValidationItem)
 {
-    bool result = true;
-    if (target->unk0A8 != 0 && FUN_14006c410(owner->unk0D0) && static_cast<bool>(owner->unk070.flag40000))
-        result = !FUN_1400789e0(target, 0x40000);
-    return result;
+    EnchantmentItem* item = (EnchantmentItem*)apValidationItem;
+    if (item->listOfEffects_size != 0)
+    {
+        if ((unsigned int)EffectArchetypes_GetAssociatedFormType(apCheckEffect->data.eArchetype) != 0)
+        {
+            if (((unsigned char)((unsigned int)apCheckEffect->data.iFlags >> 0x12)) & 1)
+            {
+                return !MagicItem_HasEffect(item, 0x40000);
+            }
+        }
+    }
+    return true;
 }
 }   // namespace f4m_1400737f0
 
 // @f4 0x140073860
 namespace f4m_140073860 {
-// An object whose dword at 0xD8 is handed to the follow-up call.
-struct UnkHeldValueOwner
-{
-    uint64_t unk000; // 000
-    uint64_t unk008; // 008
-    uint64_t unk010; // 010
-    uint64_t unk018; // 018
-    uint64_t unk020; // 020
-    uint64_t unk028; // 028
-    uint64_t unk030; // 030
-    uint64_t unk038; // 038
-    uint64_t unk040; // 040
-    uint64_t unk048; // 048
-    uint64_t unk050; // 050
-    uint64_t unk058; // 058
-    uint64_t unk060; // 060
-    uint64_t unk068; // 068
-    uint64_t unk070; // 070
-    uint64_t unk078; // 078
-    uint64_t unk080; // 080
-    uint64_t unk088; // 088
-    uint64_t unk090; // 090
-    uint64_t unk098; // 098
-    uint64_t unk0A0; // 0A0
-    uint64_t unk0A8; // 0A8
-    uint64_t unk0B0; // 0B0
-    uint64_t unk0B8; // 0B8
-    uint64_t unk0C0; // 0C0
-    uint64_t unk0C8; // 0C8
-    uint64_t unk0D0; // 0D0
-
-    uint32_t unkD8; // 0D8
+struct MagicSystem {
+    enum CastingType : int {
+        CONSTANT_EFFECT = 0,
+        FIRE_AND_FORGET = 1,
+        CONCENTRATION = 2,
+        CASTING_COUNT = 3,
+    };
 };
 
-void FUN_140077820(UnkHeldValueOwner* owner, uint32_t value);
+struct MagicItem {
+    void SetCastingType(MagicSystem::CastingType aeCastingType);
+};
 
-// Stores the value and lets the follow-up call refresh what depends on it.
-void FUN_140073860(UnkHeldValueOwner* owner, uint32_t value)
+struct EnchantmentItem {
+    virtual void SetCastingType(MagicSystem::CastingType aeCastingType);
+
+    char pad008[0xC8];
+    struct Data {
+        char pad00[0x8];
+        MagicSystem::CastingType eCastingType; // 0x08
+        char pad0C[0x24];
+    }; // 0x30
+    Data data; // 0xD0
+};
+
+// src: PC_PDB_2019 0x140073860
+void EnchantmentItem::SetCastingType(MagicSystem::CastingType aeCastingType)
 {
-    owner->unkD8 = value;
-    FUN_140077820(owner, value);
+    this->data.eCastingType = aeCastingType;
+    ((MagicItem*)this)->SetCastingType(aeCastingType);
 }
 }   // namespace f4m_140073860
 
 // @f4 0x140073880
 namespace f4m_140073880 {
+struct MagicSystem {
+    enum Delivery : int {
+        SELF = 0,
+        TOUCH = 1,
+        AIMED = 2,
+        TARGET_ACTOR = 3,
+        TARGET_LOCATION = 4,
+        DELIVERY_COUNT = 5,
+    };
+};
+
+class MagicItem {
+public:
+    void SetDelivery(MagicSystem::Delivery aeDelivery);
+};
+
 class EnchantmentItem {
 public:
     virtual ~EnchantmentItem();
@@ -658,37 +729,59 @@ public:
     virtual void ReservedSlot103() = 0;
     virtual void ReservedSlot104() = 0;
     virtual void ReservedSlot105() = 0;
-    virtual void FUN_140073880(int32_t value);
+    virtual void SetDelivery(MagicSystem::Delivery aeDelivery);
     virtual void ReservedSlot107() = 0;
-    virtual bool CanUpdateValue() const = 0;
-};
-extern void FUN_140077830(EnchantmentItem* item, int32_t value);
+    virtual bool IsValidDelivery() const = 0;
 
-// src: RTTI for EnchantmentItem, virtual slot 106; updates the stored value when permitted.
-void EnchantmentItem::FUN_140073880(int32_t value)
+    char pad08[0xC8];
+    struct Data {
+        char pad00[0x10];
+        MagicSystem::Delivery eDelivery; // 0x10
+        char pad14[0x1C];
+    }; // 0x30
+    Data data; // 0xD0
+};
+
+// src: PC_PDB_2019 0x140073880
+void EnchantmentItem::SetDelivery(MagicSystem::Delivery aeDelivery)
 {
-    if (CanUpdateValue()) {
-        *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(this) + 0xe0) = value;
-        FUN_140077830(this, value);
+    if (this->IsValidDelivery()) {
+        this->data.eDelivery = aeDelivery;
+        ((MagicItem*)this)->SetDelivery(aeDelivery);
     }
 }
 }   // namespace f4m_140073880
 
 // @f4 0x1400738c0
 namespace f4m_1400738c0 {
-extern "C" {
-    void* FUN_14006b1f0();
-}
+class ActorValueInfo;
 
-void* FUN_1400738c0()
+struct ActorValue {
+    char pad00[0xB8];
+    ActorValueInfo* pENCHANTING; // 0xB8
+};
+
+template<class T>
+struct BSTSingletonImplicit {
+    static T& QInstance();
+};
+
+class EnchantmentItem {
+public:
+    virtual const ActorValueInfo* GetAssociatedSkill() const;
+};
+
+// src: PC_PDB_2019 0x1400738c0
+const ActorValueInfo* EnchantmentItem::GetAssociatedSkill() const
 {
-    void* p = FUN_14006b1f0();
-    return *(void**)((char*)p + 0xb8);
+    ActorValue& actorValue = BSTSingletonImplicit<ActorValue>::QInstance();
+    return actorValue.pENCHANTING;
 }
 }   // namespace f4m_1400738c0
 
 // @f4 0x1400738e0
 namespace f4m_1400738e0 {
+// src: PC_PDB_2019 0x1400738e0
 // MagicItem::Data // src: PDB 1.10.155
 struct MagicItemData
 {
@@ -708,7 +801,6 @@ struct EnchantmentItemData : MagicItemData
     void* pWornRestrictions;        // 0x28
 };
 
-// The effect flags dword; its top byte holds one flag per bit. // src: reasoned
 struct EffectSettingFlags
 {
     unsigned char ucLow;                  // 0x00
@@ -718,7 +810,6 @@ struct EffectSettingFlags
     unsigned char : 7;
 };
 
-// EffectSetting::EffectSettingData // src: PDB 1.10.155
 struct EffectSettingData
 {
     EffectSettingFlags flags;               // 0x00
@@ -737,14 +828,12 @@ struct EffectSettingData
     float fSpellmakingChargeTime;           // 0x50
 };
 
-// EffectSetting: TESForm and its components, two filter pointers, then the data // src: PDB 1.10.155
 struct EffectSetting
 {
     char _pad0[0x70];
     EffectSettingData data;                 // 0x70
 };
 
-// EffectItemData // src: PDB 1.10.155
 struct EffectItemData
 {
     float fMagnitude;               // 0x00
@@ -752,7 +841,6 @@ struct EffectItemData
     int iDuration;                  // 0x08
 };
 
-// EffectItem // src: PDB 1.10.155
 struct EffectItem
 {
     EffectItemData data;                    // 0x00
@@ -782,7 +870,7 @@ struct EnchantmentItem
     virtual void pad_64() {}  virtual void pad_65() {}  virtual void pad_66() {}  virtual void pad_67() {}
     virtual void pad_68() {}  virtual void pad_69() {}  virtual void pad_70() {}  virtual void pad_71() {}
     virtual void pad_72() {}  virtual void pad_73() {}  virtual void pad_74() {}  virtual void pad_75() {}
-    virtual bool IsAutoCalc() { return false; }
+    virtual bool IsAutoCalc() const { return false; }
     virtual void pad_77() {}  virtual void pad_78() {}  virtual void pad_79() {}  virtual void pad_80() {}
     virtual void pad_81() {}  virtual void pad_82() {}  virtual void pad_83() {}  virtual void pad_84() {}
     virtual void pad_85() {}  virtual void pad_86() {}  virtual void pad_87() {}  virtual void pad_88() {}
@@ -790,59 +878,96 @@ struct EnchantmentItem
     virtual void pad_93() {}  virtual void pad_94() {}  virtual void pad_95() {}  virtual void pad_96() {}
     virtual void pad_97() {}  virtual void pad_98() {}  virtual void pad_99() {}  virtual void pad_100() {}
     virtual void pad_101() {} virtual void pad_102() {}
-    virtual int GetSpellType() { return 0; }
+    virtual int GetSpellType() const { return 0; }
+    virtual void pad_104() {} virtual void pad_105() {} virtual void pad_106() {} virtual void pad_107() {}
+    virtual void pad_108() {} virtual void pad_109() {} virtual void pad_110() {} virtual void pad_111() {}
+    virtual void pad_112() {} virtual void pad_113() {} virtual void pad_114() {} virtual void pad_115() {}
+    virtual void pad_116() {} virtual void pad_117() {} virtual void pad_118() {} virtual void pad_119() {}
 
     char _pad0[0x90];                             // base classes up to listOfEffects
-    BSTArrayHeapAllocator listOfEffects_alloc;    // 0x98
-    BSTArrayBase listOfEffects_base;              // 0xA8: element count
-    char _pad1[0x24];                             // 0xAC
+    struct {
+        EffectItem** pBuffer;                     // 0x00
+        char pad08[0x8];                          // 0x08
+        unsigned int iSize;                       // 0x10
+        char pad14[0x24];                         // 0x14
+    } listOfEffects;                              // 0x98
     EnchantmentItemData data;                     // 0xD0
+
+    virtual float GetChargeTime() const;
 };
 
-// EnchantmentItem::GetChargeTime // src: PDB 1.10.155
-float __fastcall FUN_1400738e0(EnchantmentItem* a_this)
+// src: PC_PDB_2019 0x1400738e0
+float EnchantmentItem::GetChargeTime() const
 {
     const int kStaffEnchantment = 12;
 
-    float fMaxChargeTime = 0.0f;
+    float fresult = 0.0f;
 
-    if (a_this->GetSpellType() == kStaffEnchantment)
+    if (this->GetSpellType() == kStaffEnchantment)
     {
-        float fChargeTime = a_this->data.fChargeTime;
-        if (a_this->IsAutoCalc())
+        float fChargeTime = this->data.fChargeTime;
+        if (this->IsAutoCalc())
         {
-            for (unsigned int i = 0; i < a_this->listOfEffects_base.size; ++i)
+            for (unsigned int i = 0; i < this->listOfEffects.iSize; ++i)
             {
                 EffectSetting* pEffectSetting =
-                    ((EffectItem**)a_this->listOfEffects_alloc.data)[i]->pEffectSetting;
+                    this->listOfEffects.pBuffer[i]->pEffectSetting;
                 if (!pEffectSetting->data.flags.ucNoChargeTime
-                    && pEffectSetting->data.fSpellmakingChargeTime > fMaxChargeTime)
+                    && pEffectSetting->data.fSpellmakingChargeTime > fresult)
                 {
-                    fMaxChargeTime = pEffectSetting->data.fSpellmakingChargeTime;
+                    fresult = pEffectSetting->data.fSpellmakingChargeTime;
                 }
             }
-            return fMaxChargeTime;
+            return fresult;
         }
         return fChargeTime;
     }
-    return fMaxChargeTime;
+    return fresult;
 }
 }   // namespace f4m_1400738e0
 
 // @f4 0x140073a60
 namespace f4m_140073a60 {
-struct Flags_73a60 { char pad[4]; uint8_t flag : 1; uint8_t rest : 7; };
-struct S_73a60 { void* vt; char pad[0xd4]; uint32_t f_dc; };
-extern "C" void FUN_140078da0(void*, uint32_t);
-extern "C" float FUN_140665df0();
-int32_t FUN_140073a60(S_73a60* self)
+class Actor;
+
+struct MagicItem {
+    struct Data {
+        int iCostOverride; // 0x00
+        unsigned int iFlags; // 0x04
+    };
+
+    float GetCost(Actor* apActor) const;
+};
+
+struct EnchantmentItem {
+    void** vt; // 0x00
+    char pad08[0xC8];
+    struct Data {
+        int iCostOverride; // 0x00
+        unsigned int iFlags; // 0x04
+        int eCastingType; // 0x08
+        int iChargeOverride; // 0x0C
+        char pad10[0x20];
+    }; // 0x30
+    Data data; // 0xD0
+
+    int GetCharge();
+};
+
+struct MagicFormulas {
+    static float GetEnchantmentCharge(float afSpellCost);
+};
+
+// src: PC_PDB_2019 0x140073a60
+int EnchantmentItem::GetCharge()
 {
-    void** vt = (void**)self->vt;
-    void* r = ((void*(*)(void*))vt[0x400/8])(self);
-    if (((Flags_73a60*)r)->flag)
-        return self->f_dc;
-    FUN_140078da0(self, 0);
-    return (int)FUN_140665df0();
+    void** vt = (void**)this->vt;
+    void* r = ((void* (*)(void*))vt[0x400 / 8])(this);
+    if (((MagicItem::Data*)r)->iFlags & 1) {
+        return this->data.iChargeOverride;
+    }
+    float cost = ((MagicItem*)this)->GetCost((Actor*)0);
+    return (int)MagicFormulas::GetEnchantmentCharge(cost);
 }
 }   // namespace f4m_140073a60
 
@@ -1045,102 +1170,156 @@ restoreMemoryContext:
 
 // @f4 0x140073ca0
 namespace f4m_140073ca0 {
-void FUN_1400742e0(void*, void*);
+class TESFile;
 
-struct SCA0 { char pad[0xd0]; int v; };
+class EnchantmentItem {
+public:
+    struct Data {
+        char pad00[0x30];
+    }; // 0x30
 
-void FUN_140073CA0(SCA0* self, void* other)
+    char pad08[0xC8];
+    Data data; // 0xD0
+
+protected:
+    // src: PC_PDB_2019 0x140073ca0
+    virtual void InitFromChunk(TESFile* apFile);
+};
+
+class TESFile {
+public:
+    template<class T>
+    bool GetChunkDataStructStream(T& aStruct);
+};
+
+// src: PC_PDB_2019 0x140073ca0
+void EnchantmentItem::InitFromChunk(TESFile* apFile)
 {
-    FUN_1400742e0(other, &self->v);
+    apFile->GetChunkDataStructStream<EnchantmentItem::Data>(this->data);
 }
 }   // namespace f4m_140073ca0
 
 // @f4 0x140073cc0
 namespace f4m_140073cc0 {
-// Private stand-in (Q5 debt): a tagged record with a scattered field block.
-struct TaggedRecord {
-    char pad0000[0x1A];
-    unsigned char tag;           // 0x1A
-    char pad001B[0xB5];
-    unsigned int fD0;            // 0xD0
-    unsigned int fD4;            // 0xD4
-    unsigned int fD8;            // 0xD8
-    unsigned int fDC;            // 0xDC
-    unsigned int fE0;            // 0xE0
-    unsigned int fE4;            // 0xE4
-    unsigned int fE8;            // 0xE8
-    unsigned int pad0EC;
-    unsigned long long fF0;      // 0xF0
-    unsigned long long fF8;      // 0xF8
+class BGSListForm;
+class EnchantmentItem;
+
+class MagicItem
+{
+public:
+    virtual void pad_0() {}
+    char pad08[0x12];
+    unsigned char cFormType;           // 0x1A
+    char pad1B[0xB5];                  // 0x1B
+    struct Data {
+        int iCostOverride;                 // 0x00
+        unsigned int iFlags;               // 0x04
+        int eCastingType;                  // 0x08
+        int iChargeOverride;               // 0x0C
+        int eDelivery;                     // 0x10
+        int eSpellType;                    // 0x14
+        float fChargeTime;                 // 0x18
+        unsigned int pad1C;                // 0x1C
+        EnchantmentItem* pBaseEnchantment; // 0x20
+        BGSListForm* pWornRestrictions;    // 0x28
+    } data;                            // 0xD0
 };
 
-// Copies the record block when the tags agree; a missing source is tolerated.
-void FUN_140073cc0(TaggedRecord* dst, const TaggedRecord* src)
+class EnchantmentItem : public MagicItem
 {
-    if (src == NULL) {
+protected:
+    virtual void CopyMagicItemData(MagicItem* apCopy);
+};
+
+// src: PC_PDB_2019 0x140073cc0
+void EnchantmentItem::CopyMagicItemData(MagicItem* apCopy)
+{
+    if (apCopy == NULL) {
         return;
     }
-    if (src->tag == dst->tag) {
-        dst->fD0 = src->fD0;
-        dst->fD4 = src->fD4;
-        dst->fE4 = src->fE4;
-        dst->fD8 = src->fD8;
-        dst->fDC = src->fDC;
-        dst->fE0 = src->fE0;
-        dst->fE8 = src->fE8;
-        dst->fF0 = src->fF0;
-        dst->fF8 = src->fF8;
+    if (apCopy->cFormType == this->cFormType) {
+        this->data.iCostOverride = apCopy->data.iCostOverride;
+        this->data.iFlags = apCopy->data.iFlags;
+        this->data.eSpellType = apCopy->data.eSpellType;
+        this->data.eCastingType = apCopy->data.eCastingType;
+        this->data.iChargeOverride = apCopy->data.iChargeOverride;
+        this->data.eDelivery = apCopy->data.eDelivery;
+        this->data.fChargeTime = apCopy->data.fChargeTime;
+        this->data.pBaseEnchantment = apCopy->data.pBaseEnchantment;
+        this->data.pWornRestrictions = apCopy->data.pWornRestrictions;
     }
 }
 }   // namespace f4m_140073cc0
 
 // @f4 0x140073d50
 namespace f4m_140073d50 {
-struct EnchantmentData {
-    int cost;
-    unsigned flags;
-    unsigned castType;
-    int amount;
-    unsigned targetType;
-    unsigned enchantType;
-    float chargeTime;
-    unsigned __int64 baseEnchantment;
-    unsigned __int64 wornRestrictions;
-};
+class BGSListForm;
+class EnchantmentItem;
 
-struct EnchantmentReader {
+namespace BSStreamer {
+class ScrapStreamer {
+public:
     const unsigned char* begin;
     const unsigned char* end;
-    const unsigned char* cursor;
+    mutable const unsigned char* pLoc;
 
-    template<class T> void Read(T& field) {
+    template<class T> void Read(T& field) const {
         unsigned char* bytes = reinterpret_cast<unsigned char*>(&field);
         for (unsigned i = 0; i < sizeof(T); ++i) {
-            bytes[i] = *cursor;
-            ++cursor;
+            bytes[i] = *pLoc;
+            ++pLoc;
         }
     }
 };
+}
 
-void FUN_140073d50(EnchantmentData* data, EnchantmentReader* reader)
+struct MagicItem
 {
-    int cost = 0;
-    unsigned flags = 0;
-    unsigned baseEnchantment = 0;
-    unsigned wornRestrictions = 0;
-    reader->Read(cost);
-    reader->Read(flags);
-    reader->Read(data->castType);
-    reader->Read(data->amount);
-    reader->Read(data->targetType);
-    reader->Read(data->enchantType);
-    reader->Read(data->chargeTime);
-    reader->Read(baseEnchantment);
-    reader->Read(wornRestrictions);
-    data->baseEnchantment = baseEnchantment;
-    data->wornRestrictions = wornRestrictions;
-    data->cost = cost;
-    data->flags = flags;
+    struct Data
+    {
+        int iCostOverride;             // 0x00
+        unsigned int iFlags;           // 0x04
+    };
+};
+
+class EnchantmentItem
+{
+public:
+    struct Data : MagicItem::Data
+    {
+        int eCastingType;                  // 0x08
+        int iChargeOverride;               // 0x0C
+        int eDelivery;                     // 0x10
+        int eSpellType;                    // 0x14
+        float fChargeTime;                 // 0x18
+        unsigned int pad1C;                // 0x1C
+        EnchantmentItem* pBaseEnchantment; // 0x20
+        BGSListForm* pWornRestrictions;    // 0x28
+
+        void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
+    };
+};
+
+// src: PC_PDB_2019 0x140073d50
+void EnchantmentItem::Data::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
+{
+    int icostOverride = 0;
+    unsigned int uiflags = 0;
+    unsigned int uibaseEnchantment = 0;
+    unsigned int uiwornRestrictions = 0;
+    arStreamer.Read(icostOverride);
+    arStreamer.Read(uiflags);
+    arStreamer.Read(this->eCastingType);
+    arStreamer.Read(this->iChargeOverride);
+    arStreamer.Read(this->eDelivery);
+    arStreamer.Read(this->eSpellType);
+    arStreamer.Read(this->fChargeTime);
+    arStreamer.Read(uibaseEnchantment);
+    arStreamer.Read(uiwornRestrictions);
+    this->pBaseEnchantment = (EnchantmentItem*)uibaseEnchantment;
+    this->pWornRestrictions = (BGSListForm*)uiwornRestrictions;
+    this->iCostOverride = icostOverride;
+    this->iFlags = uiflags;
 }
 }   // namespace f4m_140073d50
 

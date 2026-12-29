@@ -213,79 +213,109 @@ void Char_VoidArray::BSTArray()
 
 // @f4 0x14007c480
 namespace f4m_14007c480 {
-// src: PC_PDB_2019 0x14007c480 (declaration types; members are read and written at byte offsets)
+namespace BSContainer {
+enum ForEachResult : int {
+    kStop = 0,
+    kContinue = 1,
+    kSkipChildren = 2,
+};
+}
+
+class BSStringT_char {
+public:
+    char *pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+
+    BSStringT_char &operator+=(const char *apString);
+};
+
+class EffectItem {
+public:
+    void GetDescription(BSStringT_char &arBuffer, const char *apBeginTagFormat, const char *apEndTagFormat, float aCalcedMagnitude, float aCalcedDuration);
+};
+
+class MemoryManager {
+public:
+    void Deallocate(void *apMem, bool abAlignmentRequired);
+    static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
+};
 
 extern float DAT_142c48d68;
-extern uint8_t DAT_142c4bb83[];
-extern uint8_t DAT_142c50118[];
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_1438cce00[];
-uint8_t* FUN_14006e150(uint8_t*, uint8_t*);
-void FUN_14006d480(uint8_t*, uint8_t*, uint8_t*, uint8_t*, float, float);
-void FUN_141b0f2e0(uint8_t*, uint8_t*, bool);
-void FUN_141b0f450(uint8_t*, uint8_t*);
+extern char DAT_142c4bb83[];
+extern char DAT_142c50118[];
+extern MemoryManager DAT_1438cc980;
+extern unsigned int DAT_1438cce00;
 
-int32_t FUN_14007c480(uint8_t* self, uint8_t* a1)
+class GetMagicItemDescriptionFunctor {
+public:
+    virtual ~GetMagicItemDescriptionFunctor();
+    virtual BSContainer::ForEachResult operator()(EffectItem *apItem);
+
+    char pad08[0x08];
+    BSStringT_char *pBuffer;
+    const char *pBeginTagFormat;
+    const char *pEndTagFormat;
+    bool bHitDescription;
+};
+
+// src: PC_PDB_2019 0x14007c480
+BSContainer::ForEachResult GetMagicItemDescriptionFunctor::operator()(EffectItem *apItem)
 {
-    uint64_t l18[2];
+    uint64_t cbuf[2];
     uint64_t v0;
     uint64_t v1;
-    uint8_t* v2;
-    uint8_t* v3;
+    uint8_t *v2;
+    uint8_t *v3;
     uint64_t v4;
     float t0;
     uint64_t t1;
     uint64_t t2;
     uint64_t t3;
-    uint8_t* r4;
+    uint8_t *r4;
     uint64_t t5;
     uint64_t t6;
-    uint8_t* r7;
+    uint8_t *r7;
     uint64_t t8;
     t0 = DAT_142c48d68;
-    t1 = *(uint64_t*)(self + 0x20);
-    t2 = *(uint64_t*)(self + 0x18);
-    ((uint64_t*)((uint8_t*)l18))[0] = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)l18 + 0x8) = 0;
-    FUN_14006d480(a1, ((uint8_t*)l18), (uint8_t*)t2, (uint8_t*)t1, t0, t0);
-    if (((uint16_t)*(uint16_t*)((uint8_t*)l18 + 0x8) == (uint16_t)0xffff)) {
-        v0 = ((uint64_t)(uint32_t)*(uint16_t*)((uint8_t*)l18 + 0x8) | 0xffffffffffffffffull);
+    t1 = (uint64_t)pEndTagFormat;
+    t2 = (uint64_t)pBeginTagFormat;
+    ((uint64_t *)((uint8_t *)cbuf))[0] = (uint64_t)0;
+    *(uint32_t *)((uint8_t *)cbuf + 0x8) = 0;
+    apItem->GetDescription(*(BSStringT_char *)((uint8_t *)cbuf), (const char *)t2, (const char *)t1, t0, t0);
+    if (((uint16_t)*(uint16_t *)((uint8_t *)cbuf + 0x8) == (uint16_t)0xffff)) {
+        v0 = ((uint64_t)(uint32_t)*(uint16_t *)((uint8_t *)cbuf + 0x8) | 0xffffffffffffffffull);
         do {
             v0 = (v0 + (uint64_t)1);
-        } while ((*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l18) + v0)) != (uint8_t)0x0));
+        } while ((*(uint8_t *)(((uint8_t *)(uint8_t *)*(uint64_t *)((uint8_t *)cbuf) + v0)) != (uint8_t)0x0));
         v1 = v0;
     } else {
-        v1 = (uint64_t)(uint32_t)(uint16_t)*(uint16_t*)((uint8_t*)l18 + 0x8);
+        v1 = (uint64_t)(uint32_t)(uint16_t)*(uint16_t *)((uint8_t *)cbuf + 0x8);
     }
     if (((uint32_t)v1 != 0)) {
-        if ((*(uint8_t*)(self + 0x28) != (uint8_t)0x0)) {
-            t3 = *(uint64_t*)(self + 0x10);
-            r4 = FUN_14006e150((uint8_t*)t3, DAT_142c50118);
-            v2 = r4;
-        } else {
-            v2 = (uint8_t*)v1;
+        if (bHitDescription) {
+            (*pBuffer) += (const char *)DAT_142c50118;
         }
-        t5 = *(uint64_t*)((uint8_t*)l18);
-        t6 = *(uint64_t*)(self + 0x10);
-        r7 = FUN_14006e150((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)DAT_142c4bb83));
-        *(uint8_t*)(self + 0x28) = (uint8_t)0x1;
-        v3 = r7;
+        t5 = *(uint64_t *)((uint8_t *)cbuf);
+        t6 = (uint64_t)pBuffer;
+        (*((BSStringT_char *)t6)) += (const char *)((t5 != (uint64_t)0) ? t5 : (uint64_t)DAT_142c4bb83);
+        bHitDescription = true;
     } else {
         v3 = 0;
     }
-    t8 = *(uint64_t*)((uint8_t*)l18);
+    t8 = *(uint64_t *)((uint8_t *)cbuf);
     if ((t8 != (uint64_t)0)) {
-        if ((*(uint32_t*)DAT_1438cce00 != 2)) {
-            FUN_141b0f450(DAT_1438cc980, DAT_1438cce00);
+        if ((DAT_1438cce00 != 2)) {
+            MemoryManager::UpdateInitState((char *)&DAT_1438cc980, &DAT_1438cce00);
         }
-        FUN_141b0f2e0(DAT_1438cc980, (uint8_t*)t8, false);
+        DAT_1438cc980.Deallocate((void *)t8, false);
         v4 = t8;
     } else {
         v4 = (uint64_t)0;
     }
-    return (int32_t)1;
+    return (BSContainer::ForEachResult)1;
 }
-}   // namespace f4m_14007c480
+} // namespace f4m_14007c480
 
 // @f4 0x14007c590
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
@@ -388,83 +418,99 @@ void FUN_14007c6b0()
 
 // @f4 0x14007c6c0
 namespace f4m_14007c6c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+// src: PC_PDB_2019 0x14007c6c0
+class ActorValueInfo;
+
+class BGSEquipSlot
+{
+public:
+    char pad00[0x40];
+    ActorValueInfo* pConditionActorValue; // 0x40
+
+    const ActorValueInfo* QConditionActorValue() const;
 };
 
-void* FUN_14007c6c0(UnkObject* self) {
-    return self->unk40;
+const ActorValueInfo* BGSEquipSlot::QConditionActorValue() const
+{
+    return pConditionActorValue;
 }
 }   // namespace f4m_14007c6c0
 
 // @f4 0x14007c6d0
 namespace f4m_14007c6d0 {
-// src: reasoned name
+// src: PC_PDB_2019 0x14007c6d0
+class BSFixedString;
+extern BSFixedString DAT_1458d4fc8;
 
-extern unsigned char DAT_1458d4fc8[];
-
-void* FUN_14007c6d0()
+namespace FixedStrings {
+const BSFixedString& QHeadMagicNode()
 {
     return DAT_1458d4fc8;
+}
 }
 }   // namespace f4m_14007c6d0
 
 // @f4 0x14007c6e0
+// src: PC_PDB_2019 0x14007c6e0
 namespace f4m_14007c6e0 {
-// src: reasoned name
+class BSFixedString;
+extern BSFixedString DAT_1458d4fd0;
 
-extern unsigned char DAT_1458d4fd0[];
-
-void* FUN_14007c6e0()
+namespace FixedStrings {
+const BSFixedString &QLeftMagicNode()
 {
     return DAT_1458d4fd0;
+}
 }
 }   // namespace f4m_14007c6e0
 
 // @f4 0x14007c6f0
+// src: PC_PDB_2019 0x14007c6f0
 namespace f4m_14007c6f0 {
-// Returns the 32-bit field at offset 0x30 of the object.
-int FUN_14007c6f0(int* object)
+class BGSEquipSlot {
+public:
+    char pad00[0x30];
+    unsigned int m_parentCount;
+
+    unsigned int QParentCount() const;
+};
+
+unsigned int BGSEquipSlot::QParentCount() const
 {
-    return object[12];
+    return this->m_parentCount;
 }
 }   // namespace f4m_14007c6f0
 
 // @f4 0x14007c700
 namespace f4m_14007c700 {
-struct Object_14007c700
+class BGSEquipSlot
 {
-    uint32_t FUN_14007c700() const;
+public:
+	bool QParentsOptional() const;
 
-    uint8_t unk00[0x38];
-    uint32_t unkBits : 1; // 0x38
-    uint32_t flag : 1;    // bit 1
+	unsigned char pad00[0x38];
+	unsigned int unkBit0 : 1;
+	unsigned int flag : 1;
 };
 
-// Returns flag bit 1.
-uint32_t Object_14007c700::FUN_14007c700() const
+// src: PC_PDB_2019 0x14007c700
+bool BGSEquipSlot::QParentsOptional() const
 {
-    return flag;
+	return flag;
 }
-}   // namespace f4m_14007c700
+} // namespace f4m_14007c700
 
 // @f4 0x14007c710
+// src: PC_PDB_2019 0x14007c710
 namespace f4m_14007c710 {
-// src: reasoned name
+class BSFixedString;
+extern BSFixedString DAT_1458d4fd8;
 
-extern unsigned char DAT_1458d4fd8[];
-
-void* FUN_14007c710()
+namespace FixedStrings {
+const BSFixedString &QRightMagicNode()
 {
     return DAT_1458d4fd8;
+}
 }
 }   // namespace f4m_14007c710
 
@@ -503,13 +549,27 @@ void** FUN_14007c740(S740* self, void** out)
 
 // @f4 0x14007c770
 namespace f4m_14007c770 {
-extern "C" void FUN_14007d340(void* self);
-extern "C" void FUN_140052c50(void* self);
-extern "C" void FUN_140139560(void* self);
-extern "C" void FUN_140146df0(void* self);
-extern "C" void FUN_14016a1e0(void* self);
-extern "C" void FUN_140169a30(void* self);
-extern "C" void FUN_14007d540(void* self);
+class SpellItem;
+class BGSModelMaterialSwap;
+class BGSDestructibleObjectForm;
+class BGSPickupPutdownSounds;
+class TESWeightForm;
+class TESValueForm;
+
+// 0x14007d340
+extern "C" void SpellItem_SpellItem(void* /*this*/);
+// 0x140052c50
+extern "C" void BGSModelMaterialSwap_BGSModelMaterialSwap(void* /*this*/);
+// 0x140139560
+extern "C" void BGSDestructibleObjectForm_BGSDestructibleObjectForm(void* /*this*/);
+// 0x140146df0
+extern "C" void BGSPickupPutdownSounds_BGSPickupPutdownSounds(void* /*this*/);
+// 0x14016a1e0
+extern "C" void TESWeightForm_TESWeightForm(void* /*this*/);
+// 0x140169a30
+extern "C" void TESValueForm_TESValueForm(void* /*this*/);
+// 0x14007d540
+extern "C" void SpellItem_InitializeData(void* /*this*/);
 
 extern "C" void* DAT_142c509f8;
 extern "C" void* DAT_142c50e28;
@@ -524,121 +584,207 @@ extern "C" void* DAT_142c51068;
 extern "C" void* DAT_142c510a8;
 extern "C" void* DAT_142c510e8;
 
-struct Cls_14007c770 {
-    uint8_t unk00[0x1a];
-    uint8_t unk1a;
-    uint8_t unk1b[0x4d];
-    uint8_t unk68[0x10];
-    uint8_t unk78[0x8];
-    uint8_t unk80[0x50];
-    uint8_t unk_d0[0x10];
-    uint8_t unk_e0[0x10];
-    uint8_t unk_f0[0x40];
-    uint8_t unk130[0x40];
-    uint8_t unk170[0x10];
-    uint8_t unk180[0x18];
-    uint8_t unk198[0x10];
-    uint8_t unk1a8[0x8];
+class ScrollItem
+{
+public:
+	char pad00[0x1a];
+	uint8_t cFormType;
+	char pad1b[0x4d];
+	char pad68[0x10];
+	char pad78[0x8];
+	char pad80[0x50];
+	char padD0[0x10];
+	char padE0[0x10];
+	char padF0[0x40];
+	char modelMaterialSwap[0x40];
+	char destructibleObjectForm[0x10];
+	char pickupPutdownSounds[0x18];
+	char weightForm[0x10];
+	char valueForm[0x8];
+
+	ScrollItem();
 };
 
-extern "C" Cls_14007c770* FUN_14007c770(Cls_14007c770* self)
+// src: PC_PDB_2019 0x14007c770
+ScrollItem::ScrollItem()
 {
-    FUN_14007d340(self);
-    FUN_140052c50(&self->unk130);
-    FUN_140139560(&self->unk170);
-    FUN_140146df0(&self->unk180);
-    FUN_14016a1e0(&self->unk198);
-    FUN_140169a30(&self->unk1a8);
-    *reinterpret_cast<void**>(self) = &DAT_142c509f8;
-    self->unk1a = 0x1a;
-    *reinterpret_cast<void**>(&self->unk68) = &DAT_142c50e28;
-    *reinterpret_cast<void**>(&self->unk78) = &DAT_142c50e78;
-    *reinterpret_cast<void**>(&self->unk80) = &DAT_142c50ec0;
-    *reinterpret_cast<void**>(&self->unk_d0) = &DAT_142c50ee8;
-    *reinterpret_cast<void**>(&self->unk_e0) = &DAT_142c50f38;
-    *reinterpret_cast<void**>(&self->unk_f0) = &DAT_142c50f88;
-    *reinterpret_cast<void**>(&self->unk130) = &DAT_142c50fc8;
-    *reinterpret_cast<void**>(&self->unk170) = &DAT_142c51028;
-    *reinterpret_cast<void**>(&self->unk180) = &DAT_142c51068;
-    *reinterpret_cast<void**>(&self->unk198) = &DAT_142c510a8;
-    *reinterpret_cast<void**>(&self->unk1a8) = &DAT_142c510e8;
-    FUN_14007d540(self);
-    return self;
+	SpellItem_SpellItem(this);
+	BGSModelMaterialSwap_BGSModelMaterialSwap(&this->modelMaterialSwap);
+	BGSDestructibleObjectForm_BGSDestructibleObjectForm(&this->destructibleObjectForm);
+	BGSPickupPutdownSounds_BGSPickupPutdownSounds(&this->pickupPutdownSounds);
+	TESWeightForm_TESWeightForm(&this->weightForm);
+	TESValueForm_TESValueForm(&this->valueForm);
+	*reinterpret_cast<void**>(this) = &DAT_142c509f8;
+	this->cFormType = 0x1a;
+	*reinterpret_cast<void**>(&this->pad68) = &DAT_142c50e28;
+	*reinterpret_cast<void**>(&this->pad78) = &DAT_142c50e78;
+	*reinterpret_cast<void**>(&this->pad80) = &DAT_142c50ec0;
+	*reinterpret_cast<void**>(&this->padD0) = &DAT_142c50ee8;
+	*reinterpret_cast<void**>(&this->padE0) = &DAT_142c50f38;
+	*reinterpret_cast<void**>(&this->padF0) = &DAT_142c50f88;
+	*reinterpret_cast<void**>(&this->modelMaterialSwap) = &DAT_142c50fc8;
+	*reinterpret_cast<void**>(&this->destructibleObjectForm) = &DAT_142c51028;
+	*reinterpret_cast<void**>(&this->pickupPutdownSounds) = &DAT_142c51068;
+	*reinterpret_cast<void**>(&this->weightForm) = &DAT_142c510a8;
+	*reinterpret_cast<void**>(&this->valueForm) = &DAT_142c510e8;
+	SpellItem_InitializeData(this);
 }
 }   // namespace f4m_14007c770
 
 // @f4 0x14007c8a0
+// src: PC_PDB_2019 0x14007c8a0
 namespace f4m_14007c8a0 {
-// Always false (a trivial override).
-bool FUN_14007c8a0()
-{
-    return false;
-}
-}   // namespace f4m_14007c8a0
 
-// @f4 0x14007c8b0
-namespace f4m_14007c8b0 {
-struct Object14007c8b0 {
-    uint8_t unk00[0x10];
-    uint32_t flags;
+class MagicItem
+{
+public:
+	struct SkillUsageData;
 };
 
-void FUN_14007d5c0(Object14007c8b0* object);
-
-// Runs the update unless the object is marked to skip it.
-void FUN_14007c8b0(Object14007c8b0* object)
+class ScrollItem
 {
-    bool skip = (object->flags >> 3) & 1;
-    if (!skip)
-        FUN_14007d5c0(object);
+public:
+	virtual bool GetSkillUsageData(MagicItem::SkillUsageData& /*aData*/) const;
+};
+
+bool ScrollItem::GetSkillUsageData(MagicItem::SkillUsageData& /*aData*/) const
+{
+	return false;
 }
-}   // namespace f4m_14007c8b0
+
+}	// namespace f4m_14007c8a0
+
+// @f4 0x14007c8b0
+// src: PC_PDB_2019 0x14007c8b0
+namespace f4m_14007c8b0 {
+
+class SpellItem
+{
+public:
+	virtual void InitItemImpl();
+};
+
+class ScrollItem : public SpellItem
+{
+public:
+	virtual void InitItemImpl();
+};
+
+void ScrollItem::InitItemImpl()
+{
+	bool skip = ((*(unsigned int*)((char*)this + 0x10)) >> 3) & 1;
+	if (!skip) {
+		SpellItem::InitItemImpl();
+	}
+}
+
+}	// namespace f4m_14007c8b0
 
 // @f4 0x14007c8d0
+// src: PC_PDB_2019 0x14007c8d0
 namespace f4m_14007c8d0 {
-class ScrollItem;
 
-unsigned int FUN_14007c8d0(const ScrollItem*)
+namespace MagicSystem
 {
-    return 0xdu;
+enum SpellType : int
+{
+	SPELL = 0,
+	DISEASE = 1,
+	POWER = 2,
+	LESSER_POWER = 3,
+	ABILITY = 4,
+	POISON = 5,
+	ENCHANTMENT = 6,
+	POTION = 7,
+	WORTCRAFT = 8,
+	LEVELED_SPELL = 9,
+	ADDICTION = 10,
+	VOICE_POWER = 11,
+	STAFF_ENCHANTMENT = 12,
+	SCROLL = 13,
+	SPELL_TYPE_COUNT = 14,
+};
 }
-}   // namespace f4m_14007c8d0
+
+class ScrollItem
+{
+public:
+	virtual MagicSystem::SpellType GetSpellType() const;
+};
+
+MagicSystem::SpellType ScrollItem::GetSpellType() const
+{
+	return MagicSystem::SCROLL;
+}
+
+}	// namespace f4m_14007c8d0
 
 // @f4 0x14007c8e0
+// src: PC_PDB_2019 0x14007c8e0
 namespace f4m_14007c8e0 {
-class ScrollItem;
 
-unsigned int FUN_14007c8e0(const ScrollItem*)
+namespace MagicSystem
 {
-    return 0x1u;
+enum CastingType : int
+{
+	CONSTANT_EFFECT = 0,
+	FIRE_AND_FORGET = 1,
+	CONCENTRATION = 2,
+	CASTING_COUNT = 3,
+};
 }
-}   // namespace f4m_14007c8e0
+
+class ScrollItem
+{
+public:
+	virtual MagicSystem::CastingType GetCastingType() const;
+};
+
+MagicSystem::CastingType ScrollItem::GetCastingType() const
+{
+	return MagicSystem::FIRE_AND_FORGET;
+}
+
+}	// namespace f4m_14007c8e0
 
 // @f4 0x14007c8f0
+// src: PC_PDB_2019 0x14007c8f0
 namespace f4m_14007c8f0 {
-// Returns zero.
-int FUN_14007c8f0()
+
+class ActorValueInfo;
+
+class ScrollItem
 {
-    return 0;
+public:
+	virtual const ActorValueInfo* GetAssociatedSkill() const;
+};
+
+const ActorValueInfo* ScrollItem::GetAssociatedSkill() const
+{
+	return 0;
 }
-}   // namespace f4m_14007c8f0
+
+}	// namespace f4m_14007c8f0
 
 // @f4 0x14007c900
 namespace f4m_14007c900 {
-class ScrollItemBase
+class SpellItem
 {
 public:
-	virtual ~ScrollItemBase();
+	virtual ~SpellItem();
 	uint8_t unk08[0x128];
 };
 
-class TESModel
+class BGSMaterialSwap;
+struct DestructibleObjectData;
+
+class BGSModelMaterialSwap
 {
 public:
-	virtual ~TESModel();
+	virtual ~BGSModelMaterialSwap();
 	uint8_t unk08[0x28];
-	uint64_t materialSwap;
-	float colorRemapIndex;
+	BGSMaterialSwap* pSwapForm;
+	float fColorRemappingIndex;
 	uint32_t unk3c;
 };
 
@@ -646,69 +792,98 @@ class BGSDestructibleObjectForm
 {
 public:
 	virtual ~BGSDestructibleObjectForm();
-	void* data;
+	DestructibleObjectData* pData;
 };
 
-class ScrollItem : public ScrollItemBase, public TESModel, public BGSDestructibleObjectForm
+class BGSPickupPutdownSounds
 {
 public:
-	uint64_t unk180;
-	uint64_t pickupSound;
-	uint64_t putdownSound;
+	virtual ~BGSPickupPutdownSounds();
+	uint64_t pPickupSound;
+	uint64_t pPutdownSound;
 };
 
-void FUN_14007db50(ScrollItem* item, void* file, int32_t chunk);
-void FUN_1401317f0(void* file, void* buffer, uint32_t size);
-void FUN_1401523a0(ScrollItem* item, void* file, uint32_t unused0, uint32_t unused1);
-void FUN_140139650(BGSDestructibleObjectForm* destructible, void* file);
-void FUN_1401600f0(TESModel* model, void* file);
-
-// Loads one record chunk of a scroll.
-void FUN_14007c900(ScrollItem* item, void* file, int32_t chunk)
+class TESWeightForm
 {
-	FUN_14007db50(item, file, chunk);
-	switch (chunk)
+public:
+	virtual ~TESWeightForm();
+	uint8_t unk08[0x8];
+};
+
+class TESValueForm
+{
+public:
+	virtual ~TESValueForm();
+	uint8_t unk08[0x8];
+};
+
+class TESFile;
+enum CHUNK_ID : int;
+
+class ScrollItem : public SpellItem, public BGSModelMaterialSwap, public BGSDestructibleObjectForm,
+                   public BGSPickupPutdownSounds, public TESWeightForm, public TESValueForm
+{
+public:
+	virtual void LoadMagicItemChunk(TESFile* apFile, CHUNK_ID aeChunkID);
+};
+
+// 0x14007db50
+void SpellItem_LoadMagicItemChunk(ScrollItem* /*this*/, TESFile* apFile, CHUNK_ID aeChunkID);
+// 0x1401317f0
+bool TESFile_GetChunkData(TESFile* /*this*/, void* apData, uint32_t auiMaxSize);
+// 0x1401523a0
+void TESForm_LoadData(ScrollItem* /*this*/, TESFile* apFile, void* apData, uint16_t asSize);
+// 0x140139650
+void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* apDestruct, TESFile* apFile);
+// 0x1401600f0
+void TESModel_LoadModelChunk(BGSModelMaterialSwap* apModel, TESFile* apFile);
+
+// src: PC_PDB_2019 0x14007c900
+void ScrollItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID aeChunkID)
+{
+	SpellItem_LoadMagicItemChunk(this, apFile, aeChunkID);
+	switch (aeChunkID)
 	{
-	case 'CDOM':
+	case (CHUNK_ID)'CDOM':
 		{
-			float remap = 0.0f;
-			FUN_1401317f0(file, &remap, 4);
-			static_cast<TESModel*>(item)->colorRemapIndex = remap;
+			float fval = 0.0f;
+			TESFile_GetChunkData(apFile, &fval, 4);
+			static_cast<BGSModelMaterialSwap*>(this)->fColorRemappingIndex = fval;
 		}
 		break;
-	case 'ATAD':
-		FUN_1401523a0(item, file, 0, 0);
+	case (CHUNK_ID)'ATAD':
+		TESForm_LoadData(this, apFile, 0, 0);
 		break;
-	case 'CMAD':
-	case 'DTSD':
-	case 'TSED':
-		FUN_140139650(static_cast<BGSDestructibleObjectForm*>(item), file);
+	case (CHUNK_ID)'CMAD':
+	case (CHUNK_ID)'DTSD':
+	case (CHUNK_ID)'TSED':
+		BGSDestructibleObjectForm_LoadChunk(static_cast<BGSDestructibleObjectForm*>(this), apFile);
 		break;
-	case 'LDOM':
-	case 'DDOM':
-	case 'DSOM':
-	case 'TDOM':
-		FUN_1401600f0(static_cast<TESModel*>(item), file);
+	case (CHUNK_ID)'LDOM':
+	case (CHUNK_ID)'DDOM':
+	case (CHUNK_ID)'DSOM':
+	case (CHUNK_ID)'TDOM':
+		TESModel_LoadModelChunk(static_cast<BGSModelMaterialSwap*>(this), apFile);
 		break;
-	case 'SDOM':
+	case (CHUNK_ID)'SDOM':
 		{
-			uint32_t formID = 0;
-			FUN_1401317f0(file, &formID, 4);
-			static_cast<TESModel*>(item)->materialSwap = formID;
+			uint32_t uiid = 0;
+			TESFile_GetChunkData(apFile, &uiid, 4);
+			static_cast<BGSModelMaterialSwap*>(this)->pSwapForm = (BGSMaterialSwap*)(uintptr_t)uiid;
 		}
 		break;
-	case 'MANZ':
+	case (CHUNK_ID)'MANZ':
 		{
-			uint32_t formID = 0;
-			FUN_1401317f0(file, &formID, 4);
-			item->putdownSound = formID;
+			uint32_t uiputdownTemp = 0;
+			TESFile_GetChunkData(apFile, &uiputdownTemp, 4);
+			this->pPutdownSound = uiputdownTemp;
 		}
 		break;
-	case 'MANY':
+	case (CHUNK_ID)'MANY':
 		{
-			uint32_t formID = 0;
-			FUN_1401317f0(file, &formID, 4);
-			item->pickupSound = formID;
+			uint32_t uipickupTemp = 0;
+			TESFile_GetChunkData(apFile, &uipickupTemp, 4);
+			this->pPickupSound = uipickupTemp;
 		}
 		break;
 	}
@@ -935,22 +1110,34 @@ ConcreteObjectFormFactory<ScrollItem, 26, 100, 9>::~ConcreteObjectFormFactory()
 
 // @f4 0x14007ce60
 namespace f4m_14007ce60 {
-// Callees: cleanup routines of the embedded subobjects, then a shared routine on the whole object.
-void FUN_140169a50(void* subobject);
-void FUN_14016a200(void* subobject);
-void FUN_140146e10(void* subobject);
-void FUN_140139580(void* subobject);
-void FUN_140052c90(void* subobject);
-void FUN_14007d490(void* object);
+// 0x140169a50
+extern "C" void TESValueForm_dtor(void* /*this*/);
+// 0x14016a200
+extern "C" void TESWeightForm_dtor(void* /*this*/);
+// 0x140146e10
+extern "C" void BGSPickupPutdownSounds_dtor(void* /*this*/);
+// 0x140139580
+extern "C" void BGSDestructibleObjectForm_dtor(void* /*this*/);
+// 0x140052c90
+extern "C" void BGSModelMaterialSwap_dtor(void* /*this*/);
+// 0x14007d490
+extern "C" void SpellItem_dtor(void* /*this*/);
 
-// Destroys the subobjects stored at fixed offsets of the object and then tail-calls the object's base routine.
-void FUN_14007ce60(char* self) {
-    FUN_140169a50(self + 0x1a8);
-    FUN_14016a200(self + 0x198);
-    FUN_140146e10(self + 0x180);
-    FUN_140139580(self + 0x170);
-    FUN_140052c90(self + 0x130);
-    return FUN_14007d490(self);
+class ScrollItem
+{
+public:
+	~ScrollItem();
+};
+
+// src: PC_PDB_2019 0x14007ce60
+ScrollItem::~ScrollItem() {
+	char* self = reinterpret_cast<char*>(this);
+	TESValueForm_dtor(self + 0x1a8);
+	TESWeightForm_dtor(self + 0x198);
+	BGSPickupPutdownSounds_dtor(self + 0x180);
+	BGSDestructibleObjectForm_dtor(self + 0x170);
+	BGSModelMaterialSwap_dtor(self + 0x130);
+	SpellItem_dtor(self);
 }
 }   // namespace f4m_14007ce60
 

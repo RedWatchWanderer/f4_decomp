@@ -60,68 +60,106 @@ bool FUN_140c570d0(void* context, Entry140c570d0** item)
 
 // @f4 0x140c57120
 namespace f4m_140c57120 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x90];
-	unsigned __int64 uiValue;
-};
-extern void* DAT_142d2daf8[];
-void FUN_140c4e360(Object* apThis);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-Object* FUN_140c57120(Object* apThis)
+class ActiveEffect
 {
-	FUN_140c4e360(apThis);
-	apThis->pVtable = DAT_142d2daf8;
-	apThis->uiValue = 0;
-	return apThis;
+public:
+    void** pVtable;
+    char pad08[0x90];
+    uint64_t uiNextTargetCheck;
+
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+class CloakEffect : public ActiveEffect
+{
+public:
+    CloakEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+extern void* DAT_142d2daf8[];
+
+// src: PC_PDB_2019 0x140c57120
+CloakEffect::CloakEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ActiveEffect(apCaster, apSpell, apEffect)
+{
+    this->pVtable = DAT_142d2daf8;
+    this->uiNextTargetCheck = 0;
 }
 }   // namespace f4m_140c57120
 
 // @f4 0x140c57160
 namespace f4m_140c57160 {
-struct MemoryManager {
-    void* Allocate(size_t size, uint32_t align, bool aligned) throw();
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class ActiveEffect {
+public:
+	ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) throw();
+	static void* operator new(size_t, void* p) { return p; }
+	static void operator delete(void*, void*) {}
 };
 
-extern int DAT_1438cce00;
+class MemoryManager {
+public:
+	char bInitialized;
+	static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
+	void* Allocate(size_t size, uint32_t align, bool aligned) throw();
+};
+
+extern unsigned int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
 extern char DAT_142d2daf8[];
 extern __declspec(thread) int DAT_146a8c9c0;
-void FUN_140c4e360(void*, void*, void*, void*) throw();
-void FUN_141b0f450(void*, void*) throw();
 
-struct ContextGuard {
-    int saved;
-    ContextGuard(int value) { saved = DAT_146a8c9c0; DAT_146a8c9c0 = value; }
-    ~ContextGuard() { DAT_146a8c9c0 = saved; }
+class CloakEffect
+{
+public:
+	static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-void* FUN_140c57160(void* actor, void* magicItem, void* effectItem)
+struct ContextGuard
 {
-    ContextGuard guard(0x5c);
-    if (DAT_1438cce00 != 2)
-    {
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* obj = DAT_1438cc980.Allocate(0xa0, 0, false);
-    if (obj)
-    {
-        FUN_140c4e360(obj, actor, magicItem, effectItem);
-        *(void**)((uint8_t*)obj + 0x98) = 0;
-        ((void**)obj)[0] = (void*)DAT_142d2daf8;
-        return obj;
-    }
-    return obj;
+	int saved;
+	ContextGuard(int value) { saved = DAT_146a8c9c0; DAT_146a8c9c0 = value; }
+	~ContextGuard() { DAT_146a8c9c0 = saved; }
+};
+
+// src: PC_PDB_2019 0x140c57160
+ActiveEffect* CloakEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+	ContextGuard guard(0x5c);
+	if (DAT_1438cce00 != 2)
+	{
+		MemoryManager::UpdateInitState(&DAT_1438cc980.bInitialized, &DAT_1438cce00);
+	}
+	void* obj = DAT_1438cc980.Allocate(0xa0, 0, false);
+	if (obj)
+	{
+		new (obj) ActiveEffect(apCaster, apSpell, apEffect);
+		*(void**)((uint8_t*)obj + 0x98) = 0;
+		((void**)obj)[0] = (void*)DAT_142d2daf8;
+		return (ActiveEffect*)obj;
+	}
+	return (ActiveEffect*)obj;
 }
 }   // namespace f4m_140c57160
 
 // @f4 0x140c57230
 namespace f4m_140c57230 {
-class CloakEffect;
+class CloakEffect
+{
+public:
+protected:
+    virtual void Start();
+};
 
-// src: RTTI (slot 22 of CloakEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c57230(CloakEffect* object)
+// src: PC_PDB_2019 0x140c57230
+void CloakEffect::Start()
 {
 }
 }   // namespace f4m_140c57230
@@ -143,21 +181,24 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// src: RTTI (CloakEffect); the check time is named in our own words
+// src: RTTI (CloakEffect)
 class CloakEffect : public ActiveEffect
 {
 public:
-    void FUN_140c57240(float elapsed);   // the cloak's Update
-    void FUN_140c57280(float elapsed);   // looks for targets
+protected:
+    virtual void Update(float afSecondsElapsed);   // the cloak's Update
+    void FindTargets(float afSecondsElapsed);   // looks for targets
 
+public:
     unsigned char unknown010[0x88];
-    ULONGLONG nextCheckTick;   // 098
+    ULONGLONG uiNextTargetCheck;   // 098
 };
 
-void CloakEffect::FUN_140c57240(float elapsed)
+// src: PC_PDB_2019 0x140c57240
+void CloakEffect::Update(float afSecondsElapsed)
 {
-    if (GetTickCount64() >= nextCheckTick)
-        FUN_140c57280(elapsed);
+    if (GetTickCount64() >= this->uiNextTargetCheck)
+        this->FindTargets(afSecondsElapsed);
 }
 }   // namespace f4m_140c57240
 
@@ -722,20 +763,28 @@ bool FUN_140c57f90(void* context, ManagedObject* const& object)
 
 // @f4 0x140c57fe0
 namespace f4m_140c57fe0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x90];
-	volatile unsigned int uiValue;
-};
-extern void* DAT_142d2dd58[];
-void FUN_140c4e360(Object* apThis);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-Object* FUN_140c57fe0(Object* apThis)
+class CommandEffect
 {
-	FUN_140c4e360(apThis);
-	apThis->pVtable = DAT_142d2dd58;
-	apThis->uiValue = 0;
-	return apThis;
+public:
+    void** pVtable;
+    char pad08[0x90];
+    volatile unsigned int hCommandedActor;
+
+    CommandEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+extern void* DAT_142d2dd58[];
+void ActiveEffect_Ctor(CommandEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect); // 0x140c4e360 ActiveEffect::ActiveEffect
+
+// src: PC_PDB_2019 0x140c57fe0
+CommandEffect::CommandEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+    ActiveEffect_Ctor(this, apCaster, apSpell, apEffect);
+    this->pVtable = DAT_142d2dd58;
+    this->hCommandedActor = 0;
 }
 }   // namespace f4m_140c57fe0

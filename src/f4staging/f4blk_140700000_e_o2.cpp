@@ -926,37 +926,40 @@ void* FUN_14070ec50(UnkObject* self) {
 
 // @f4 0x14070ec60
 namespace f4m_14070ec60 {
-// FUN_14070ec60: whether the pointer at +0x28 is set.
-// src: reasoned (name unknown)
-struct Object_14070ec60 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    void*    value;  // 28
+class MagicItem;
 
-    bool FUN_14070ec60();
+class MagicCaster {
+public:
+    bool QIsCasting() const;
+
+    char pad00[0x28];
+    MagicItem* pCurrentSpell; // 0x28
 };
 
-bool Object_14070ec60::FUN_14070ec60()
+// src: PC_PDB_2019 0x14070ec60
+bool MagicCaster::QIsCasting() const
 {
-    return value != 0;
+    return pCurrentSpell != 0;
 }
 }   // namespace f4m_14070ec60
 
 // @f4 0x14070ec70
 namespace f4m_14070ec70 {
-struct Object_14070ec70
+class MagicCaster
 {
-    uint8_t unk00[0x30];
-    uint32_t value; // 0x30
+public:
+    enum State : int;
+
+    State QMagicCasterState() const;
+
+    char pad00[0x30];
+    State eState; // 0x30
 };
 
-// Returns the 32-bit field at offset 0x30.
-uint32_t FUN_14070ec70(const Object_14070ec70* object)
+// src: PC_PDB_2019 0x14070ec70
+MagicCaster::State MagicCaster::QMagicCasterState() const
 {
-    return object->value;
+    return eState;
 }
 }   // namespace f4m_14070ec70
 

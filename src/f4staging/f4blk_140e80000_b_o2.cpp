@@ -563,24 +563,34 @@ void* FUN_140e8b630(void* apArg1)
 
 // @f4 0x140e8b710
 namespace f4m_140e8b710 {
-extern "C" void FUN_141b10fd0(void* self);
-extern "C" void FUN_141b10d00(void* self);
+class BGSPerkEntry;
 
-struct Cls_140e8b710 {
-    uint8_t unk00[0x18];
+class BSTArrayHeapAllocator {
+public:
+    void* pBuffer;
+    unsigned int iAllocSize;
+    uint32_t pad0c;
+    BSTArrayHeapAllocator();
 };
 
-extern "C" Cls_140e8b710* FUN_140e8b710(Cls_140e8b710* self)
+class BSTArrayBase {
+public:
+    uint32_t iSize;
+    BSTArrayBase();
+};
+
+template <class T, class Alloc = BSTArrayHeapAllocator>
+class BSTArray : public Alloc, public BSTArrayBase {
+};
+
+struct AIPerkData {
+    BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator> PerkEntryArrays[158];
+    AIPerkData();
+};
+
+// src: PC_PDB_2019 0x140e8b710
+AIPerkData::AIPerkData()
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    int32_t i = 0x9D;
-    do {
-        FUN_141b10fd0(p);
-        FUN_141b10d00(p + 0x10);
-        p += 0x18;
-        --i;
-    } while (i >= 0);
-    return self;
 }
 }   // namespace f4m_140e8b710
 

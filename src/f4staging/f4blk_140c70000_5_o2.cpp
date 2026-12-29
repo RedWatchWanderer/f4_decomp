@@ -16,34 +16,32 @@ namespace f4m_140c757c0 {
 // Updates the parent cell as any reference effect does, unless bit 0 of the byte at +0xD0 is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
 // src: RTTI (NiAVObject)
 class NiAVObject;
 
 // src: RTTI (NiObject)
 // src: RTTI (ReferenceEffect; base BSTempEffect)
-class ReferenceEffect : public NiObject
+class ReferenceEffect
 {
 public:
-    void FUN_140c7c1c0(NiAVObject* root);   // the reference effect's own update
+    virtual void UpdateParentCell(NiAVObject* apRoot);
 };
 
 // src: RTTI (ModelReferenceEffect)
 class ModelReferenceEffect : public ReferenceEffect
 {
 public:
-    void FUN_140c757c0(NiAVObject* root);
+    // src: PC_PDB_2019 0x140c757c0
+    virtual void UpdateParentCell(NiAVObject* apRoot);
 
-    unsigned char unknown010[0xC0];
-    uint8_t unknown0D0;   // 0D0
+    unsigned char pad08[0xC8];
+    unsigned int uiFlags;   // 0xD0
 };
 
-void ModelReferenceEffect::FUN_140c757c0(NiAVObject* root)
+void ModelReferenceEffect::UpdateParentCell(NiAVObject* apRoot)
 {
-    if (!(unknown0D0 & 1))
-        ReferenceEffect::FUN_140c7c1c0(root);
+    if (!(uiFlags & 1))
+        ReferenceEffect::UpdateParentCell(apRoot);
 }
 }   // namespace f4m_140c757c0
 
@@ -52,35 +50,33 @@ namespace f4m_140c757e0 {
 // The root to attach to: the object at +0x78 when there is one, otherwise the reference effect's own.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
 // src: RTTI (NiAVObject)
 class NiAVObject;
 
 // src: RTTI (NiObject)
 // src: RTTI (ReferenceEffect; base BSTempEffect)
-class ReferenceEffect : public NiObject
+class ReferenceEffect
 {
 public:
-    NiAVObject* FUN_140c7c630();   // the reference effect's own root
+    virtual NiAVObject* GetAttachRoot();
 };
 
 // src: RTTI (ModelReferenceEffect)
 class ModelReferenceEffect : public ReferenceEffect
 {
 public:
-    NiAVObject* FUN_140c757e0();
+    // src: PC_PDB_2019 0x140c757e0
+    virtual NiAVObject* GetAttachRoot();
 
-    unsigned char unknown010[0x68];
-    NiAVObject* unknown078;   // 078
+    unsigned char pad08[0x70];
+    NiAVObject* unk78;   // 0x78
 };
 
-NiAVObject* ModelReferenceEffect::FUN_140c757e0()
+NiAVObject* ModelReferenceEffect::GetAttachRoot()
 {
-    if (unknown078)
-        return unknown078;
-    return ReferenceEffect::FUN_140c7c630();
+    if (unk78)
+        return unk78;
+    return ReferenceEffect::GetAttachRoot();
 }
 }   // namespace f4m_140c757e0
 
@@ -379,28 +375,59 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 namespace f4m_140c75a80 {
 extern "C" void* DAT_1458d5150;
 
-struct FUN_140c75a80_Sub {
+enum BSEventNotifyControl : int
+{
+    kContinue = 0,
+    kStop = 1,
+};
+
+class BSFixedString
+{
+public:
+    const char* pData;
+};
+
+struct BSAnimationGraphEvent
+{
+    const __int64 uiHolderIDC;
+    const BSFixedString TagC;
+    const BSFixedString PayloadC;
+};
+
+template <class T>
+class BSTEventSource
+{
+};
+
+struct RefAttachTechniqueInput
+{
     void** vtable;
 };
 
-struct FUN_140c75a80_Obj {
-    uint8_t unk00[0x70];
-    uint32_t flags;
+class ModelReferenceEffect
+{
+public:
+    unsigned char unk00[0xD0];
+    unsigned int uiFlags;
+
+    virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent& arEventC, BSTEventSource<BSAnimationGraphEvent>* apSource);
 };
 
-extern "C" int32_t FUN_140c75a80(FUN_140c75a80_Obj* self, uint8_t* param)
+// src: PC_PDB_2019 0x140c75a80
+BSEventNotifyControl ModelReferenceEffect::ProcessEvent(const BSAnimationGraphEvent& arEventC, BSTEventSource<BSAnimationGraphEvent>* /*apSource*/)
 {
-    FUN_140c75a80_Sub* sub = *reinterpret_cast<FUN_140c75a80_Sub**>(reinterpret_cast<uint8_t*>(self) - 0x30);
+    unsigned char* self = reinterpret_cast<unsigned char*>(this);
+    RefAttachTechniqueInput* sub = *reinterpret_cast<RefAttachTechniqueInput**>(self - 0x30);
     if (sub != nullptr) {
         void** vtable = sub->vtable;
-        typedef void (*Fn)(FUN_140c75a80_Sub*, uint8_t*);
+        typedef void (*Fn)(RefAttachTechniqueInput*, const BSFixedString*);
         Fn fn = reinterpret_cast<Fn>(vtable[1]);
-        fn(sub, param + 8);
+        fn(sub, &arEventC.TagC);
     }
-    if (*reinterpret_cast<void**>(param + 8) == DAT_1458d5150) {
-        self->flags |= 8;
+    if (arEventC.TagC.pData == (const char*)DAT_1458d5150) {
+        *(unsigned int*)(self + 0x70) |= 8;
     }
-    return 0;
+    return (BSEventNotifyControl)0;
 }
 }   // namespace f4m_140c75a80
 
@@ -805,37 +832,59 @@ void ModelReferenceEffect::DetachImpl()
 
 // @f4 0x140c75e30
 namespace f4m_140c75e30 {
-extern "C" void FUN_140171550(void* self);
-extern "C" void* FUN_140c7c130(void* self);
+class Actor;
+class RefAttachTechniqueInput;
+class ModelReferenceEffect;
 
-struct Sub_140c75e30 {
+class RefAttachTechniqueInput
+{
+public:
     void* vtable;
 };
 
-struct Obj_140c75e30 {
-    uint8_t unk00[0x68];
-    Sub_140c75e30 sub68;
+class BGSAttachTechniques
+{
+public:
+    static bool DetachItem(RefAttachTechniqueInput& arData);
 };
 
-extern "C" void FUN_140c75e30(Obj_140c75e30* self)
+class ReferenceEffect
 {
-    FUN_140171550(&self->sub68);
-    Sub_140c75e30* sub = &self->sub68;
+public:
+    Actor* GetTargetActor();
+};
+
+class ModelReferenceEffect
+{
+public:
+    unsigned char unk00[0x68];
+    RefAttachTechniqueInput HitEffectArtData;
+
+protected:
+    // src: PC_PDB_2019 0x140c75e30
+    void DetachHitEffectArt();
+};
+
+// src: PC_PDB_2019 0x140c75e30
+void ModelReferenceEffect::DetachHitEffectArt()
+{
+    BGSAttachTechniques::DetachItem(this->HitEffectArtData);
+    RefAttachTechniqueInput* sub = &this->HitEffectArtData;
     void** vtbl = reinterpret_cast<void**>(sub->vtable);
-    reinterpret_cast<void(*)(Sub_140c75e30*)>(vtbl[1])(sub);
-    void* result = FUN_140c7c130(self);
-    if (result != nullptr) {
-        void** rvtbl = *reinterpret_cast<void***>(result);
-        reinterpret_cast<void(*)(void*)>(rvtbl[0xA0])(result);
+    reinterpret_cast<void(*)(RefAttachTechniqueInput*)>(vtbl[1])(sub);
+    Actor* ptargetActor = reinterpret_cast<Actor*>(reinterpret_cast<ReferenceEffect*>(this)->GetTargetActor());
+    if (ptargetActor != nullptr) {
+        void** rvtbl = *reinterpret_cast<void***>(ptargetActor);
+        reinterpret_cast<void(*)(Actor*)>(rvtbl[0xA0])(ptargetActor);
     }
 }
 }   // namespace f4m_140c75e30
 
 // @f4 0x140c75e80
 namespace f4m_140c75e80 {
+class NiNode;
 class TargetItem;
 
-// Object returned by the actor's slot 178 query.
 class TargetSource
 {
 public:
@@ -846,7 +895,6 @@ public:
     virtual TargetItem* GetItem();
 };
 
-// Actor stand-in: only slot 178 is used here.
 class Actor
 {
 public:
@@ -1031,7 +1079,6 @@ public:
     virtual TargetSource* Unk178();
 };
 
-// Listener notified with the stored data and the new item.
 class TargetListener
 {
 public:
@@ -1042,18 +1089,30 @@ public:
     virtual void Notify(void* data, TargetItem* item);
 };
 
-struct TargetSlot
+class BSAttachTechniques
 {
-    const void* const* vtable;
-    void* data;
+public:
+    class AttachTechniqueInput
+    {
+    public:
+        const void* const* vtable;
+        void* data;
 
-    void FUN_140c56920(TargetItem* item);
+        void SetRoot(TargetItem* apRoot);
+    };
 };
 
 extern Actor* DAT_1459d6fd0;
 
-struct TargetTracker
+class ReferenceEffect
 {
+public:
+    Actor* GetTargetActor();
+};
+
+class ModelReferenceEffect
+{
+public:
     void* unk00;
     void* unk08;
     void* unk10;
@@ -1067,7 +1126,7 @@ struct TargetTracker
     void* unk50;
     void* unk58;
     void* unk60;
-    TargetSlot slot;
+    BSAttachTechniques::AttachTechniqueInput HitEffectArtData;
     void* unk78;
     void* unk80;
     void* unk88;
@@ -1079,28 +1138,28 @@ struct TargetTracker
     void* unkB8;
     void* unkC0;
     void* unkC8;
-    uint8_t flags;
+    unsigned char uiFlags;
 
-    Actor* FUN_140c7c130();
-    void FUN_140c75e30();
-    void FUN_140c75c20();
-    void FUN_140c75e80();
+protected:
+    void DetachHitEffectArt();
+    bool AttachHitEffectArt();
+    void SwitchFirstThirdPerson();
 };
 
-// Refreshes the tracked item when the owner actor is the global actor and tells the listener.
-void TargetTracker::FUN_140c75e80()
+// src: PC_PDB_2019 0x140c75e80
+void ModelReferenceEffect::SwitchFirstThirdPerson()
 {
-    if ((flags & 1) && listener)
+    if ((uiFlags & 1) && listener)
     {
-        Actor* actor = FUN_140c7c130();
-        if (actor && actor == DAT_1459d6fd0)
+        Actor* ptargetActor = ((ReferenceEffect*)this)->GetTargetActor();
+        if (ptargetActor && ptargetActor == DAT_1459d6fd0)
         {
-            void* data = slot.data;
-            FUN_140c75e30();
-            TargetItem* item = actor->Unk178()->GetItem();
-            slot.FUN_140c56920(item);
-            FUN_140c75c20();
-            listener->Notify(data, item);
+            void* pfromNode = HitEffectArtData.data;
+            DetachHitEffectArt();
+            TargetItem* prootObject = ptargetActor->Unk178()->GetItem();
+            HitEffectArtData.SetRoot(prootObject);
+            AttachHitEffectArt();
+            listener->Notify(pfromNode, prootObject);
         }
     }
 }

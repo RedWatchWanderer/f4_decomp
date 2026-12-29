@@ -109,96 +109,101 @@ bool DualValueModifierEffect::IsCausingHealthDamage()
 
 // @f4 0x140c5ce90
 namespace f4m_140c5ce90 {
-struct Object_140c5ce90
+class ActorValueInfo;
+class EffectSetting;
+
+class DualValueModifierEffect
 {
-    uint8_t unk00[0x1d0];          
-    void* currentActorValue;       
+public:
+	virtual void unk00() = 0;
+	virtual void unk08() = 0;
+	virtual void unk10() = 0;
+	virtual void unk18() = 0;
+	virtual void unk20() = 0;
+	virtual void unk28() = 0;
+	virtual void unk30() = 0;
+	virtual void unk38() = 0;
+	virtual void unk40() = 0;
+	// src: PC_PDB_2019 0x140c5ce90
+	virtual bool IsCausingRadDamage();
+	virtual void unk50() = 0;
+	virtual void unk58() = 0;
+	virtual void unk60() = 0;
+	virtual void unk68() = 0;
+	virtual void unk70() = 0;
+	virtual void unk78() = 0;
+	virtual void unk80() = 0;
+	virtual void unk88() = 0;
+	virtual void unk90() = 0;
+	virtual void unk98() = 0;
+	virtual void unka0() = 0;
+	virtual void unka8() = 0;
+	virtual void unkb0() = 0;
+	virtual void unkb8() = 0;
+	virtual void unkc0() = 0;
+	virtual void unkc8() = 0;
+	virtual void unkd0() = 0;
+	virtual void unkd8() = 0;
+	virtual void unke0() = 0;
+	virtual bool ShouldModifyOnUpdate() const = 0;
+	virtual void unkf0() = 0;
+	virtual void unkf8() = 0;
+	virtual void unk100() = 0;
+	virtual void unk108() = 0;
+	virtual const ActorValueInfo* GetAdditionalActorValue() const = 0;
+	virtual float GetSecondaryAVWeight() const = 0;
+
+	uint8_t pad08[0x90];
+	void* pActorValue;           // 0x98
+	uint8_t pada0[8];
+	void* pSecondaryActorValue;  // 0xa8
+	float fSecondaryAVWeight;    // 0xb0
+	uint8_t padb4[4];
 };
 
-struct Record_140c5ce90
+struct ActorValue
 {
-    uint8_t unk00[0x70];           
-    uint32_t flags;                
+	uint8_t unk00[0x1d0];
+	ActorValueInfo* pRADS; // 0x1d0
 };
 
-struct Block_140c5ce90
+struct EffectSetting_Layout
 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0() = 0;
-    virtual void unkd8() = 0;
-    virtual void unke0() = 0;
-    virtual bool baseIsCausingRadDamage() = 0;
-    virtual void unkf0() = 0;
-    virtual void unkf8() = 0;
-    virtual void unk100() = 0;
-    virtual void unk108() = 0;
-    virtual void* getSecondaryActorValue() = 0;
-    virtual float getSecondaryAVWeight() = 0;
-
-    uint8_t pad08[0x90];           
-    void* primaryActorValue;       
-    uint8_t pada0[8];              
-    void* secondaryActorValue;     
-    float secondaryAVWeight;       
-    uint8_t padb4[4];              
+	uint8_t unk00[0x70];
+	uint32_t flags; // 0x70
 };
 
-Object_140c5ce90& FUN_14006b1f0();
-float FUN_140c4eb90(Block_140c5ce90* effect);
-Record_140c5ce90* FUN_140c4eb80(Block_140c5ce90* effect);
+ActorValue& ActorValue_QInstance(); // 0x14006b1f0
+float ActiveEffect_GetMagnitude(DualValueModifierEffect* effect); // 0x140c4eb90
+EffectSetting_Layout* ActiveEffect_QEffectSetting(DualValueModifierEffect* effect); // 0x140c4eb80
 
 // src: PC_PDB_2019 0x140c5ce90
-bool FUN_140c5ce90(Block_140c5ce90* effect)
+bool DualValueModifierEffect::IsCausingRadDamage()
 {
-    if (FUN_140c4eb90(effect) > 0.0f) {
-        Object_140c5ce90& av = FUN_14006b1f0();
-        if (effect->primaryActorValue == av.currentActorValue)
-            goto checkBase;
-    }
+	if (ActiveEffect_GetMagnitude(this) > 0.0f) {
+		ActorValue& av = ActorValue_QInstance();
+		if (this->pActorValue == av.pRADS)
+			goto checkBase;
+	}
 
-    Record_140c5ce90* setting = FUN_140c4eb80(effect);
-    if (((uint8_t)(setting->flags >> 10) & 1) == 0) {
-        float weight = effect->getSecondaryAVWeight() * FUN_140c4eb90(effect);
-        if (weight <= 0.0f)
-            goto fail;
-    }
+	EffectSetting_Layout* setting = ActiveEffect_QEffectSetting(this);
+	if (((uint8_t)(setting->flags >> 10) & 1) == 0) {
+		float weight = this->GetSecondaryAVWeight() * ActiveEffect_GetMagnitude(this);
+		if (weight <= 0.0f)
+			goto fail;
+	}
 
-    Object_140c5ce90& av2 = FUN_14006b1f0();
-    void* current = av2.currentActorValue;
-    if (effect->getSecondaryActorValue() != current)
-        goto fail;
+	ActorValue& av2 = ActorValue_QInstance();
+	ActorValueInfo* current = av2.pRADS;
+	if (this->GetAdditionalActorValue() != current)
+		goto fail;
 
 checkBase:
-    if (!effect->baseIsCausingRadDamage())
-        goto fail;
-    return true;
+	if (!this->ShouldModifyOnUpdate())
+		goto fail;
+	return true;
 
 fail:
-    return false;
+	return false;
 }
 }   // namespace f4m_140c5ce90

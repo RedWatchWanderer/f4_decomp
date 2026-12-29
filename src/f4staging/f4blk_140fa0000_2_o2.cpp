@@ -13,25 +13,37 @@
 
 // @f4 0x140fa2030
 namespace f4m_140fa2030 {
-struct Object
+class AlchemyItem;
+
+class MissileProjectile
 {
-	void** pVtable;
-	char pad08[0x12];
-	unsigned char u1a;
-	char pad1b[0x5];
-	void** pVtable20;
-	char pad28[0x8];
-	void** pVtable30;
-	void** pVtable38;
-	void** pVtable40;
-	void** pVtable48;
-	void** pVtable50;
-	void** pVtable58;
-	char pad60[0x260];
-	unsigned __int64 u2c0;
+public:
+    MissileProjectile();
+
+    void** pVtable;
+    char pad08[0x12];
+    unsigned char cFormType;
+    char pad1b[0x5];
+    void** pVtable20;
+    char pad28[0x8];
+    void** pVtable30;
+    void** pVtable38;
+    void** pVtable40;
+    void** pVtable48;
+    void** pVtable50;
+    void** pVtable58;
+    char pad60[0x260];
 };
+
+class ArrowProjectile : public MissileProjectile
+{
+public:
+    ArrowProjectile();
+
+    AlchemyItem* pPoison;
+};
+
 extern void* DAT_142d51fb8[];
-void FUN_140fc3130(Object* apThis);
 extern void* DAT_142d52718[];
 extern void* DAT_142d52730[];
 extern void* DAT_142d52748[];
@@ -40,20 +52,19 @@ extern void* DAT_142d52778[];
 extern void* DAT_142d52850[];
 extern void* DAT_142d52878[];
 
-Object* FUN_140fa2030(Object* apThis)
+// src: PC_PDB_2019 0x140fa2030
+ArrowProjectile::ArrowProjectile()
 {
-	FUN_140fc3130(apThis);
-	apThis->pVtable = DAT_142d51fb8;
-	apThis->u2c0 = 0;
-	apThis->pVtable20 = DAT_142d52718;
-	apThis->u1a = 0x43;
-	apThis->pVtable30 = DAT_142d52730;
-	apThis->pVtable38 = DAT_142d52748;
-	apThis->pVtable40 = DAT_142d52760;
-	apThis->pVtable48 = DAT_142d52778;
-	apThis->pVtable50 = DAT_142d52850;
-	apThis->pVtable58 = DAT_142d52878;
-	return apThis;
+    pVtable = DAT_142d51fb8;
+    pPoison = 0;
+    pVtable20 = DAT_142d52718;
+    cFormType = 0x43;
+    pVtable30 = DAT_142d52730;
+    pVtable38 = DAT_142d52748;
+    pVtable40 = DAT_142d52760;
+    pVtable48 = DAT_142d52778;
+    pVtable50 = DAT_142d52850;
+    pVtable58 = DAT_142d52878;
 }
 }   // namespace f4m_140fa2030
 
@@ -163,92 +174,152 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
 
 // @f4 0x140fa21d0
 namespace f4m_140fa21d0 {
-uint64_t FUN_140fc33a0(uint64_t);
-uint64_t FUN_140153cc0(uint64_t);
-uint64_t FUN_140d14c30(uint64_t, uint64_t);
-
-extern unsigned char DAT_142d51fb8[];
-extern unsigned char DAT_142d52718[];
-extern unsigned char DAT_142d52730[];
-extern unsigned char DAT_142d52748[];
-extern unsigned char DAT_142d52760[];
-extern unsigned char DAT_142d52778[];
-extern unsigned char DAT_142d52850[];
-extern unsigned char DAT_142d52878[];
-extern uint64_t DAT_145a73360;
-extern uint64_t DAT_1458d0788;
-
-uint64_t FUN_140fa21d0(uint64_t arg1)
+class TESForm
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d51fb8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(DAT_142d52718);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(DAT_142d52730);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = reinterpret_cast<uintptr_t>(DAT_142d52748);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = reinterpret_cast<uintptr_t>(DAT_142d52760);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(DAT_142d52778);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(DAT_142d52850);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = reinterpret_cast<uintptr_t>(DAT_142d52878);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-    if (value9 == 0) {
-        return FUN_140fc33a0(arg1);
+public:
+    bool IsCreated() const throw();
+};
+
+class AlchemyItem : public TESForm
+{
+};
+
+class BGSCreatedObjectManager
+{
+public:
+    void DecrementRef(AlchemyItem* apAlchItem) throw();
+};
+
+struct BGSSaveLoadGame
+{
+    char pad00[0x360];
+    unsigned int iGlobalFlags;
+};
+
+class MissileProjectile
+{
+public:
+    virtual ~MissileProjectile() throw();
+
+    char pad08[0x18];
+    void** pVtable20;
+    char pad28[0x8];
+    void** pVtable30;
+    void** pVtable38;
+    void** pVtable40;
+    void** pVtable48;
+    void** pVtable50;
+    void** pVtable58;
+    char pad60[0x260];
+};
+
+class ArrowProjectile : public MissileProjectile
+{
+public:
+    virtual ~ArrowProjectile();
+
+    AlchemyItem* pPoison;
+};
+
+extern void* DAT_142d51fb8[];
+extern void* DAT_142d52718[];
+extern void* DAT_142d52730[];
+extern void* DAT_142d52748[];
+extern void* DAT_142d52760[];
+extern void* DAT_142d52778[];
+extern void* DAT_142d52850[];
+extern void* DAT_142d52878[];
+extern BGSSaveLoadGame* DAT_145a73360;
+extern BGSCreatedObjectManager* DAT_1458d0788;
+
+// src: PC_PDB_2019 0x140fa21d0
+ArrowProjectile::~ArrowProjectile()
+{
+    *reinterpret_cast<void***>(this) = DAT_142d51fb8;
+    pVtable20 = DAT_142d52718;
+    pVtable30 = DAT_142d52730;
+    pVtable38 = DAT_142d52748;
+    pVtable40 = DAT_142d52760;
+    pVtable48 = DAT_142d52778;
+    pVtable50 = DAT_142d52850;
+    pVtable58 = DAT_142d52878;
+    if (pPoison != nullptr && pPoison->IsCreated()) {
+        BGSSaveLoadGame* pSaveLoadGame = DAT_145a73360;
+        if (pSaveLoadGame == nullptr || (static_cast<uint8_t>(pSaveLoadGame->iGlobalFlags >> 1) & 1) == 0) {
+            DAT_1458d0788->DecrementRef(pPoison);
+        }
     }
-    const uint64_t callResult1 = FUN_140153cc0(value9);
-    if (static_cast<uint8_t>(callResult1) == 0) {
-        return FUN_140fc33a0(arg1);
-    }
-    const uint64_t value11 = DAT_145a73360;
-    if (value11 == 0) {
-        const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-        const uint64_t value13 = DAT_1458d0788;
-        const uint64_t callResult2 = FUN_140d14c30(value13, value12);
-        return FUN_140fc33a0(arg1);
-    }
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(value11 + 0x360);
-    if ((static_cast<uint8_t>((value12 >> 1)) & 1) != 0) {
-        return FUN_140fc33a0(arg1);
-    }
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2c0);
-    const uint64_t value14 = DAT_1458d0788;
-    const uint64_t callResult2 = FUN_140d14c30(value14, value13);
-    return FUN_140fc33a0(arg1);
 }
 }   // namespace f4m_140fa21d0
 
 // @f4 0x140fa2290
 namespace f4m_140fa2290 {
-// src: RTTI (.?AVArrowProjectile@@, a Projectile); fields from this function
-struct ArrowProjectileImpactView {
-    uint8_t unk000[0x120];
-    uint32_t unk120;     // 120
-    uint8_t unk124[0x13c];
-    uint64_t flags;      // 260 (bit 22 skips the impact work, bit 25 skips the notification)
-    uint8_t unk268[0x50];
-    uint32_t unk2B8;     // 2B8 (4 notifies)
+class Projectile
+{
+public:
+    class Manager
+    {
+    public:
+        void AddWobbleControl(Projectile* apProjectile);
+    };
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
+    struct ImpactArrayView
+    {
+        char pad00[0x10];
+        uint32_t iSize;
+    };
+
+protected:
+    virtual bool ProcessImpacts();
+
+public:
+    char pad08[0x108];
+    ImpactArrayView ImpactsA; // +0x110 (iSize at +0x120)
+    char pad124[0x13c];
+    uint64_t uiFlags;         // +0x260
+
+    bool TestFlag(uint32_t bit) const throw() { return (uiFlags >> bit) & 1; }
+    void TurnOffParticles(bool abDetach);
 };
 
-class ProjectileManager;
-class ProjectileImpactManager;
-extern ProjectileManager* DAT_1458d32f0;         // notified for state 4
-extern ProjectileImpactManager* DAT_1458d3478;   // told about every handled impact
-void FUN_140fceb40(ArrowProjectileImpactView* arrow, bool flag);                       // the projectile's impact step
-void FUN_140fc9700(ProjectileManager* manager, ArrowProjectileImpactView* arrow);       // the state-4 notification
-void FUN_1410a7d50(ProjectileImpactManager* manager, ArrowProjectileImpactView* arrow);  // the impact notification
-void FUN_140fc4110(ArrowProjectileImpactView* arrow);                                  // the base projectile's step
-
-// src: RTTI (slot 208 of ArrowProjectile's vtable); the function's name is not known. Unless flag bit 22 is set or
-// +0x120 is clear, runs the impact step and the notifications, then the base step.
-void FUN_140fa2290(ArrowProjectileImpactView* arrow)
+class MissileProjectile : public Projectile
 {
-    if (!arrow->TestFlag(22) && arrow->unk120) {
-        FUN_140fceb40(arrow, true);
-        if (arrow->unk2B8 == 4 && !arrow->TestFlag(25)) {
-            FUN_140fc9700(DAT_1458d32f0, arrow);
+public:
+    char pad268[0x50];
+    uint32_t eImpactResult;   // +0x2b8
+
+protected:
+    virtual bool ProcessImpacts();
+};
+
+class ArrowProjectile : public MissileProjectile
+{
+public:
+    virtual bool ProcessImpacts();
+};
+
+class CombatThreatMap
+{
+public:
+    void RemoveThreat(TESForm* apForm);
+};
+
+extern Projectile::Manager* DAT_1458d32f0;
+extern CombatThreatMap* DAT_1458d3478;
+
+// src: PC_PDB_2019 0x140fa2290
+// Unless flag bit 22 is set or ImpactsA is empty, turns off particles, adds wobble control for impact result 4
+// (unless bit 25 is set), removes the combat threat, then delegates to MissileProjectile::ProcessImpacts.
+bool ArrowProjectile::ProcessImpacts()
+{
+    if (!TestFlag(22) && ImpactsA.iSize) {
+        TurnOffParticles(true);
+        if (eImpactResult == 4 && !TestFlag(25)) {
+            DAT_1458d32f0->AddWobbleControl(this);
         }
-        FUN_1410a7d50(DAT_1458d3478, arrow);
+        DAT_1458d3478->RemoveThreat(reinterpret_cast<TESForm*>(this));
     }
-    FUN_140fc4110(arrow);
+    return MissileProjectile::ProcessImpacts();
 }
 }   // namespace f4m_140fa2290
 
@@ -260,79 +331,108 @@ namespace f4m_140fa2300 {
 
 extern float DAT_143728958;   // the unit gravity the arrow's power scales from
 
-// Private stand-ins until include/ has the types; power after CommonLibF4 Projectiles.h.
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
     virtual ~Projectile();
-    float FUN_140fceec0();   // the projectile's own gravity
+    virtual float GetGravity() const;
 
-    unsigned char unknown008[0x210];
-    float power;
+    char  pad08[0x210];
+    float fPower; // 0x218
 };
 
-// src: RTTI (ArrowProjectile)
 class ArrowProjectile : public Projectile
 {
 public:
-    float FUN_140fa2300();
+    virtual float GetGravity() const;
 };
 
-float ArrowProjectile::FUN_140fa2300()
+// src: PC_PDB_2019 0x140fa2300
+float ArrowProjectile::GetGravity() const
 {
-    float gravity = FUN_140fceec0();
-    float unit = DAT_143728958;
-    return unit - (unit - gravity) * power;
+    float fgravity = Projectile::GetGravity();
+    float fgravityRange = DAT_143728958 - fgravity;
+    return DAT_143728958 - fgravityRange * fPower;
 }
 }   // namespace f4m_140fa2300
 
 // @f4 0x140fa2340
 namespace f4m_140fa2340 {
-// src: reasoned name
-
-void FUN_140fce820();
-void* FUN_140660790();
-
-void* FUN_140fa2340()
+class CombatFormulas
 {
-    FUN_140fce820();
-    return FUN_140660790();
+public:
+    static float GetArrowPowerSpeedMult(float afProjectilePower);
+};
+
+class Projectile
+{
+public:
+    virtual float GetPowerSpeedMult() const;
+};
+
+class ArrowProjectile : public Projectile
+{
+public:
+    virtual float GetPowerSpeedMult() const;
+};
+
+// src: PC_PDB_2019 0x140fa2340
+float ArrowProjectile::GetPowerSpeedMult() const
+{
+    return CombatFormulas::GetArrowPowerSpeedMult(Projectile::GetPowerSpeedMult());
 }
 }   // namespace f4m_140fa2340
 
 // @f4 0x140fa2360
 namespace f4m_140fa2360 {
-struct Source_140fa2360
+struct TBO_InstanceData
 {
-    char pad[0xc8];
-    float ratio;          // 0xc8
+    char  pad00[0xc8];
+    float ratio; // 0xc8
 };
 
-struct Weapon_140fa2360
-{
-    char pad[0x260];
-    float value;          // 0x260
-};
-
-float FUN_1406607d0(float value, void* arg);
-
-class ArrowProjectile
+class TESObjectWEAP
 {
 public:
-    float FUN_140fa2360();
-
-    char pad[0x238];
-    Weapon_140fa2360* weapon;   // 0x238
-    Source_140fa2360* source;   // 0x240
+    char  pad00[0x260];
+    float value; // 0x260
 };
 
-float ArrowProjectile::FUN_140fa2360()
+struct BGSObjectInstance
 {
-    Weapon_140fa2360* w = weapon;
-    if (w) {
-        float value = source ? source->ratio : w->value;
-        return FUN_1406607d0(value, w);
+    TESObjectWEAP*    pObject;        // 0x00
+    TBO_InstanceData* spInstanceData; // 0x08
+};
+
+class CombatFormulas
+{
+public:
+    static float GetArrowWeaponSpeedMult(float afWeaponSpeed);
+};
+
+class Projectile
+{
+public:
+    virtual float GetWeaponSpeedMult() const;
+
+    char              pad08[0x230];
+    BGSObjectInstance WeaponSource; // 0x238
+};
+
+class ArrowProjectile : public Projectile
+{
+public:
+    virtual float GetWeaponSpeedMult() const;
+};
+
+// src: PC_PDB_2019 0x140fa2360
+float ArrowProjectile::GetWeaponSpeedMult() const
+{
+    TESObjectWEAP* weapon = WeaponSource.pObject;
+    if (weapon)
+    {
+        float value = WeaponSource.spInstanceData ? WeaponSource.spInstanceData->ratio : weapon->value;
+        return CombatFormulas::GetArrowWeaponSpeedMult(value);
     }
     return 1.0f;
 }
@@ -340,9 +440,14 @@ float ArrowProjectile::FUN_140fa2360()
 
 // @f4 0x140fa23b0
 namespace f4m_140fa23b0 {
-class ArrowProjectile;
+class ArrowProjectile
+{
+public:
+    virtual bool ShouldReorient() const;
+};
 
-bool FUN_140fa23b0(const ArrowProjectile*)
+// src: PC_PDB_2019 0x140fa23b0
+bool ArrowProjectile::ShouldReorient() const
 {
     return true;
 }
@@ -353,68 +458,80 @@ namespace f4m_140fa23c0 {
 // Whether the projectile counts against the limit: bit 22 of its flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (Projectile); flags after CommonLibF4 Projectiles.h, with a bit test of our own
 class Projectile
 {
 public:
     virtual ~Projectile();
 
-    bool IsFlagSet(uint32_t bit) const { return static_cast<bool>((flags >> bit) & 1); }
-
-    unsigned char unknown008[0x258];
-    uint64_t flags;   // 260
+    char             pad08[0x258];
+    unsigned __int64 uiFlags; // 0x260
 };
 
-// src: RTTI (ArrowProjectile)
 class ArrowProjectile : public Projectile
 {
 public:
-    bool FUN_140fa23c0() const;   // ArrowProjectile's ShouldBeLimited (src: CommonLibF4 Projectiles.h, slot DD)
+    virtual bool ShouldBeLimited() const;
 };
 
-bool ArrowProjectile::FUN_140fa23c0() const
+// src: PC_PDB_2019 0x140fa23c0
+bool ArrowProjectile::ShouldBeLimited() const
 {
-    return IsFlagSet(22);
+    return static_cast<bool>((uiFlags >> 22) & 1);
 }
 }   // namespace f4m_140fa23c0
 
 // @f4 0x140fa23e0
 namespace f4m_140fa23e0 {
-// src: RTTI (.?AVArrowProjectile@@, a Projectile); fields from this function
-struct ArrowProjectileHitView {
-    uint8_t unk000[0x260];
-    uint64_t flags;      // 260 (bit 22 skips the check, bit 18 is set by it)
+class NiNode;
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
-};
-
-// src: reasoned layout from this function: the object hit (slot 4 gives the value passed on)
-class ArrowHitObject {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void* v04();
-};
-
-extern float DAT_143728970;  // the threshold
-void FUN_140fcc280(ArrowProjectileHitView* arrow, ArrowHitObject* object);  // the base projectile's step
-void FUN_1403f6940(void* value, bool flag);                                 // applied to the hit object's value
-float FUN_140fce7d0(ArrowProjectileHitView* arrow);                          // the value compared with the threshold
-
-// src: RTTI (slot 206 of ArrowProjectile's vtable); the function's name is not known. Runs the base step; for a hit
-// object, applies FUN_1403f6940 to its slot-4 value and, unless flag bit 22 is set, sets bit 18 when FUN_140fce7d0
-// reaches the threshold.
-void FUN_140fa23e0(ArrowProjectileHitView* arrow, ArrowHitObject* object)
+class NiAVObject
 {
-    FUN_140fcc280(arrow, object);
-    if (object) {
-        FUN_1403f6940(object->v04(), true);
-        if (!arrow->TestFlag(22)) {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual NiNode* IsNode();
+};
+
+class TESObjectREFR
+{
+public:
+    static void CullAddonNodes(NiNode* apNode, bool abCull);
+};
+
+class Projectile
+{
+public:
+    virtual void PostLoad3D(NiAVObject* ap3D);
+    float GetSpeed() const;
+
+    bool TestFlag(uint32_t bit) const throw() { return (uiFlags >> bit) & 1; }
+
+    char pad08[0x258];
+    uint64_t uiFlags; // +0x260
+};
+
+class ArrowProjectile : public Projectile
+{
+public:
+    virtual void PostLoad3D(NiAVObject* ap3D);
+};
+
+extern float DAT_143728970;
+
+// src: PC_PDB_2019 0x140fa23e0
+// Runs Projectile::PostLoad3D; when ap3D is present, culls addon nodes and, unless flag bit 22 is set,
+// sets bit 18 when GetSpeed reaches the threshold.
+void ArrowProjectile::PostLoad3D(NiAVObject* ap3D)
+{
+    Projectile::PostLoad3D(ap3D);
+    if (ap3D) {
+        TESObjectREFR::CullAddonNodes(ap3D->IsNode(), true);
+        if (!TestFlag(22)) {
             float threshold = DAT_143728970;
-            if (FUN_140fce7d0(arrow) >= threshold) {
-                arrow->flags |= 0x40000;
+            if (GetSpeed() >= threshold) {
+                uiFlags |= 0x40000;
             }
         }
     }
@@ -422,60 +539,213 @@ void FUN_140fa23e0(ArrowProjectileHitView* arrow, ArrowHitObject* object)
 }   // namespace f4m_140fa23e0
 
 // @f4 0x140fa2460
-#pragma push_macro("V8")
 namespace f4m_140fa2460 {
 extern float DAT_143728988;
 
-struct Handle_140fa2460
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual Handle_140fa2460* v4();   // 0x20
-};
+class NiNode;
 
-void FUN_1403f6940(Handle_140fa2460* h, int arg) throw();
-
-class ArrowProjectile
+class NiAVObject
 {
 public:
-    virtual void d0();
-#define V8(n) virtual void n##_a(); virtual void n##_b(); virtual void n##_c(); virtual void n##_d(); virtual void n##_e(); virtual void n##_f(); virtual void n##_g(); virtual void n##_h();
-    V8(za) V8(zb) V8(zc) V8(zd) V8(ze) V8(zf) V8(zg) V8(zh) V8(zi) V8(zj) V8(zk) V8(zl) V8(zm) V8(zn) V8(zo) V8(zp) V8(zq)
-    // 1 + 17*8 = 137 so far
-    virtual void x0(); virtual void x1(); virtual void x2();
-    virtual Handle_140fa2460* GetHandle();  // slot 140 (0x460)
-    void FUN_140fa2460();
-    void FUN_140fc3510() throw();
-
-    char pad[0x254 - 8];
-    float timer;      // 0x254
-    char pad2[8];
-    uint64_t flags;   // 0x260
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual NiNode* IsNode(); // 0x20
 };
 
-void ArrowProjectile::FUN_140fa2460()
+class TESObjectREFR
 {
-    FUN_140fc3510();
-    bool set = (flags >> 18) & 1;
-    if (set && !(DAT_143728988 > timer)) {
-        Handle_140fa2460* h = GetHandle();
-        if (h) {
-            Handle_140fa2460* r = h->v4();
-            FUN_1403f6940(r, 0);
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    virtual void vf88();
+    virtual void vf89();
+    virtual void vf90();
+    virtual void vf91();
+    virtual void vf92();
+    virtual void vf93();
+    virtual void vf94();
+    virtual void vf95();
+    virtual void vf96();
+    virtual void vf97();
+    virtual void vf98();
+    virtual void vf99();
+    virtual void vf100();
+    virtual void vf101();
+    virtual void vf102();
+    virtual void vf103();
+    virtual void vf104();
+    virtual void vf105();
+    virtual void vf106();
+    virtual void vf107();
+    virtual void vf108();
+    virtual void vf109();
+    virtual void vf110();
+    virtual void vf111();
+    virtual void vf112();
+    virtual void vf113();
+    virtual void vf114();
+    virtual void vf115();
+    virtual void vf116();
+    virtual void vf117();
+    virtual void vf118();
+    virtual void vf119();
+    virtual void vf120();
+    virtual void vf121();
+    virtual void vf122();
+    virtual void vf123();
+    virtual void vf124();
+    virtual void vf125();
+    virtual void vf126();
+    virtual void vf127();
+    virtual void vf128();
+    virtual void vf129();
+    virtual void vf130();
+    virtual void vf131();
+    virtual void vf132();
+    virtual void vf133();
+    virtual void vf134();
+    virtual void vf135();
+    virtual void vf136();
+    virtual void vf137();
+    virtual void vf138();
+    virtual void vf139();
+    virtual NiAVObject* Get3D(); // slot 140 (0x460)
+
+    static void CullAddonNodes(NiNode* apNode, bool abCull) throw();
+};
+
+class MissileProjectile
+{
+protected:
+    virtual void UpdateImpl(float afDelta) throw();
+
+public:
+    char pad08[0x24c];
+    float fDistanceMoved; // +0x254
+    char pad258[8];
+    uint64_t uiFlags;     // +0x260
+};
+
+class ArrowProjectile : public MissileProjectile
+{
+public:
+    virtual void UpdateImpl(float afDelta);
+};
+
+// src: PC_PDB_2019 0x140fa2460
+void ArrowProjectile::UpdateImpl(float afDelta)
+{
+    MissileProjectile::UpdateImpl(afDelta);
+    bool set = (uiFlags >> 18) & 1;
+    if (set && !(DAT_143728988 > fDistanceMoved)) {
+        NiAVObject* p3d = reinterpret_cast<TESObjectREFR*>(this)->Get3D();
+        if (p3d) {
+            NiNode* node = p3d->IsNode();
+            TESObjectREFR::CullAddonNodes(node, false);
         }
-        flags &= ~0x40000ull;
+        uiFlags &= ~0x40000ull;
     }
 }
 }   // namespace f4m_140fa2460
-#pragma pop_macro("V8")
 
 // @f4 0x140fa24d0
 namespace f4m_140fa24d0 {
-class ArrowProjectile;
+class ArrowProjectile
+{
+public:
+    virtual bool GetStopMainSoundAfterImpact() const;
+};
 
-bool FUN_140fa24d0(const ArrowProjectile*)
+// src: PC_PDB_2019 0x140fa24d0
+bool ArrowProjectile::GetStopMainSoundAfterImpact() const
 {
     return true;
 }
@@ -483,54 +753,105 @@ bool FUN_140fa24d0(const ArrowProjectile*)
 
 // @f4 0x140fa24e0
 namespace f4m_140fa24e0 {
-extern "C" void FUN_140fc46f0(void* self);
-extern "C" bool FUN_140153cc0(void* self);
-extern "C" void FUN_140d09aa0(void* self, void* a, uint32_t b);
-
-extern "C" void FUN_140fa24e0(void* self, void* arg)
+class TESForm
 {
-    FUN_140fc46f0(self);
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2C0);
-    if (p != nullptr) {
-        if (FUN_140153cc0(p)) {
-            p = nullptr;
+public:
+    bool IsCreated() const;
+};
+
+class AlchemyItem : public TESForm
+{
+};
+
+class BGSSaveGameBuffer
+{
+public:
+    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+};
+
+class MissileProjectile
+{
+protected:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+};
+
+class ArrowProjectile : public MissileProjectile
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    char pad08[0x2b8];
+    AlchemyItem* pPoison; // +0x2c0
+};
+
+// src: PC_PDB_2019 0x140fa24e0
+void ArrowProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    MissileProjectile::SaveGame(apSaveGameBuffer);
+    AlchemyItem* ppoisonToSave = pPoison;
+    if (ppoisonToSave != nullptr) {
+        if (ppoisonToSave->IsCreated()) {
+            ppoisonToSave = nullptr;
         }
     }
-    FUN_140d09aa0(arg, p, 0);
+    apSaveGameBuffer->SaveFormID(ppoisonToSave, 0);
 }
 }   // namespace f4m_140fa24e0
 
 // @f4 0x140fa2530
 namespace f4m_140fa2530 {
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
+    bool IsCreated() const;
+};
+
 class AlchemyItem : public TESForm
 {
 };
 
-struct RecordReader;
-struct AlchemyRecord;
-
-struct AlchemyReference
+class BGSLoadGameBuffer
 {
-    AlchemyItem* item;
+public:
+    bool LoadFormID(unsigned int& aiFormID);
 };
 
-void FUN_140fc47c0(AlchemyRecord* record, RecordReader* reader);
-void FUN_140d06bc0(RecordReader* reader, uint32_t* formId);
-TESForm* FUN_140152c90(uint32_t formId);
-bool FUN_140153cc0(AlchemyItem* item);
-
-void FUN_140fa2530(AlchemyRecord* record, RecordReader* reader)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-    FUN_140fc47c0(record, reader);
-    uint32_t formId = 0;
-    FUN_140d06bc0(reader, &formId);
+};
 
-    AlchemyReference& reference = *reinterpret_cast<AlchemyReference*>(
-        reinterpret_cast<unsigned char*>(record) + 0x2c0);
-    AlchemyItem* resolved = dynamic_cast<AlchemyItem*>(FUN_140152c90(formId));
-    reference.item = resolved;
-    if (resolved && FUN_140153cc0(resolved))
-        reference.item = 0;
+class MissileProjectile
+{
+protected:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class ArrowProjectile : public MissileProjectile
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0x2b8];
+    AlchemyItem* pPoison; // +0x2c0
+};
+
+// src: PC_PDB_2019 0x140fa2530
+void ArrowProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    MissileProjectile::LoadGame(apLoadGameBuffer);
+    unsigned int formId = 0;
+    apLoadGameBuffer->LoadFormID(formId);
+
+    AlchemyItem* resolved = dynamic_cast<AlchemyItem*>(TESForm::GetFormByNumericID(formId));
+    pPoison = resolved;
+    if (resolved && resolved->IsCreated())
+        pPoison = nullptr;
 }
 }   // namespace f4m_140fa2530
 
@@ -1290,7 +1611,7 @@ BarrierProjectile::BarrierProjectile() : fWidth(0.0f)
 
 // @f4 0x140fa2e60
 namespace f4m_140fa2e60 {
-extern void* DAT_142d529e8[];    // ??_7BarrierProjectile@@6B@
+extern void* DAT_142d529e8[]; // ??_7BarrierProjectile@@6B@
 extern void* DAT_142d53140[]; // the vtables of the secondary bases
 extern void* DAT_142d53158[];
 extern void* DAT_142d53170[];
@@ -1298,56 +1619,91 @@ extern void* DAT_142d53188[];
 extern void* DAT_142d531a8[];
 extern void* DAT_142d53280[];
 extern void* DAT_142d532a8[];
-extern float DAT_14372d328;   // the scale applied to the strength
+extern float DAT_14372d328;   // the scale applied to the width
 
-void FUN_141b10fd0(void* allocator); // BSTArrayHeapAllocator constructor
-void FUN_141b10d00(void* base);      // BSTArrayBase constructor
+class ProjectileLaunchData;
 
-// src: RTTI
-class BarrierProjectile
+class BSTArrayHeapAllocator
 {
 public:
-    BarrierProjectile* FUN_140fa2e60(void* data, int32_t strength);
-    void               FUN_140fc9bc0(void* data); // the Projectile constructor
-    void               FUN_14040be70(float value);
+    BSTArrayHeapAllocator();
 
-    void**  vtable;        // 0x000
-    uint8_t unk008[0x12];
-    uint8_t formType;      // 0x01A
-    uint8_t unk01B[5];
-    void**  vtable20;      // 0x020
-    uint64_t unk028;
-    void**  vtable30;      // 0x030
-    void**  vtable38;      // 0x038
-    void**  vtable40;      // 0x040
-    void**  vtable48;      // 0x048
-    void**  vtable50;      // 0x050
-    void**  vtable58;      // 0x058
-    uint8_t unk060[0x210];
-    float   strength;      // 0x270
-    uint32_t unk274;
-    uint8_t collisionBlock[0x10]; // 0x278
-    uint8_t collisionSize[0x10];  // 0x288
+    void*    pBuffer;    // 0x00
+    uint32_t iAllocSize; // 0x08
+    uint32_t pad0C;      // 0x0C
 };
 
-// Constructor: the projectile part, this class's vtables, the scaled strength, the empty collision array, form
-// type 0x48.
-BarrierProjectile* BarrierProjectile::FUN_140fa2e60(void* data, int32_t value)
+class BSTArrayBase
 {
-    FUN_140fc9bc0(data);
-    vtable = DAT_142d529e8;
-    vtable20 = DAT_142d53140;
-    vtable30 = DAT_142d53158;
-    vtable38 = DAT_142d53170;
-    vtable40 = DAT_142d53188;
-    vtable48 = DAT_142d531a8;
-    vtable50 = DAT_142d53280;
-    vtable58 = DAT_142d532a8;
-    strength = (float)value * DAT_14372d328;
-    FUN_141b10fd0(collisionBlock);
-    FUN_141b10d00(collisionSize);
-    formType = 0x48;
-    FUN_14040be70(0.0f);
-    return this;
+public:
+    BSTArrayBase();
+
+    uint32_t iSize; // 0x00
+    uint8_t  pad04[0x0C];
+};
+
+class TESObjectREFR
+{
+public:
+    void SetAngleOnReferenceX(float afx);
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+    Projectile(const ProjectileLaunchData& arData);
+
+    void**   vtable;        // 0x000
+    uint8_t  pad008[0x12];
+    uint8_t  cFormType;     // 0x01A
+    uint8_t  pad01B[5];
+    void**   vtable20;      // 0x020
+    uint64_t pad028;
+    void**   vtable30;      // 0x030
+    void**   vtable38;      // 0x038
+    void**   vtable40;      // 0x040
+    void**   vtable48;      // 0x048
+    void**   vtable50;      // 0x050
+    void**   vtable58;      // 0x058
+    uint8_t  pad060[0x210];
+};
+
+class BarrierProjectile : public Projectile
+{
+public:
+    BarrierProjectile(const ProjectileLaunchData& arLaunchData, int aiArea);
+
+    struct CollisionArray
+    {
+        BSTArrayHeapAllocator allocator; // 0x00
+        BSTArrayBase          base;      // 0x10
+    };
+
+    float InitVtablesAndWidth(int aiArea)
+    {
+        vtable = DAT_142d529e8;
+        vtable20 = DAT_142d53140;
+        vtable30 = DAT_142d53158;
+        vtable38 = DAT_142d53170;
+        vtable40 = DAT_142d53188;
+        vtable48 = DAT_142d531a8;
+        vtable50 = DAT_142d53280;
+        vtable58 = DAT_142d532a8;
+        return (float)aiArea * DAT_14372d328;
+    }
+
+    float          fWidth;         // 0x270
+    uint32_t       pad274;
+    CollisionArray CollisionDataA; // 0x278
+};
+
+// src: PC_PDB_2019 0x140fa2e60
+// Constructor: the projectile part, this class's vtables, the scaled width, the empty collision array, form type 0x48.
+BarrierProjectile::BarrierProjectile(const ProjectileLaunchData& arLaunchData, int aiArea)
+    : Projectile(arLaunchData)
+    , fWidth(InitVtablesAndWidth(aiArea))
+{
+    cFormType = 0x48;
+    SetAngleOnReferenceX(0.0f);
 }
 }   // namespace f4m_140fa2e60

@@ -328,9 +328,6 @@ namespace f4m_140fa3400 {
 // Updates a barrier projectile: once its age reaches the lifetime its base projectile form gives, it is killed.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESObjectREFRs.h, Projectiles.h and
-// TESBoundObjects.h.
-// src: RTTI (TESBoundObject)
 class TESBoundObject
 {
 public:
@@ -339,84 +336,105 @@ public:
 
 struct BGSProjectileData
 {
-    unsigned char unknown00[0x68];
-    float lifetime;
+    char  pad00[0x68];
+    float fLifetime; // 0x68
 };
 
-// src: RTTI (BGSProjectile)
 class BGSProjectile : public TESBoundObject
 {
 public:
-    unsigned char unknown008[0xB8];
-    BGSProjectileData data;
+    char              pad08[0xb8];
+    BGSProjectileData Data; // 0xc0
 };
 
 struct OBJ_REFR
 {
-    unsigned char unknown00[0x20];
-    TESBoundObject* objectReference;
+    char            pad00[0x20];
+    TESBoundObject* pObjectReference; // 0x20
 };
 
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
-    void FUN_140fcb600();   // ends the projectile (Skyrim SE counterpart: Projectile::Kill, skyrim_decomp)
+    virtual void UpdateImpl(float);
+    void Kill();
 
-    unsigned char unknown000[0xC0];
-    OBJ_REFR data;
-    unsigned char unknown0E8[0x13C];
-    float age;
+    char     pad08[0xb8];
+    OBJ_REFR data; // 0xc0
+    char     padE8[0x13c];
+    float    fAge; // 0x224
 };
 
-// src: RTTI (BarrierProjectile)
 class BarrierProjectile : public Projectile
 {
 public:
-    void FUN_140fa3400(float delta);
+    virtual void UpdateImpl(float);
 };
 
-void BarrierProjectile::FUN_140fa3400(float delta)
+// src: PC_PDB_2019 0x140fa3400
+void BarrierProjectile::UpdateImpl(float)
 {
-    BGSProjectile* base = static_cast<BGSProjectile*>(data.objectReference);
-    if (!(base->data.lifetime > age))
-        FUN_140fcb600();
+    BGSProjectile* base = static_cast<BGSProjectile*>(data.pObjectReference);
+    if (!(base->Data.fLifetime > fAge))
+        Kill();
 }
 }   // namespace f4m_140fa3400
 
 // @f4 0x140fa3430
 namespace f4m_140fa3430 {
+class BarrierProjectile;
+
+struct BGSSaveLoadBuffer
+{
+    uint8_t* pBuffer; // 0x00
+};
+
 // Growable byte buffer used when saving.
-struct SaveBuffer
+class BGSSaveGameBuffer
 {
-    void* unk00;
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t size;      // 0x14
+public:
+    void*             vtable;          // 0x00
+    BGSSaveLoadBuffer Buffer;          // 0x08
+    uint32_t          iBufferSize;     // 0x10
+    uint32_t          iBufferPosition; // 0x14
+
+protected:
+    void ExpandBuffer(unsigned int auiMinSize);
+
+    friend class BarrierProjectile;
 };
 
-void FUN_140d0a110(SaveBuffer* buffer, uint32_t newCapacity);
-
-struct BarrierProjectile
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
-    uint8_t unk000[0x270];
-    float barrierValue;  // 0x270
-
-    void FUN_140fa3430(SaveBuffer* buffer);
 };
 
-void FUN_140fcd580(BarrierProjectile* projectile, SaveBuffer* buffer);
-
-// Saves the base projectile data, then appends the barrier value.
-void BarrierProjectile::FUN_140fa3430(SaveBuffer* buffer)
+class Projectile
 {
-    FUN_140fcd580(this, buffer);
-    float value = barrierValue;
-    uint32_t newSize = buffer->size + sizeof(float);
-    if (newSize > buffer->capacity)
-        FUN_140d0a110(buffer, newSize);
-    *reinterpret_cast<float*>(buffer->data + buffer->size) = value;
-    buffer->size = newSize;
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    uint8_t pad008[0x268];
+};
+
+class BarrierProjectile : public Projectile
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    float fWidth; // 0x270
+};
+
+// src: PC_PDB_2019 0x140fa3430
+// Saves the base projectile data, then appends the barrier width.
+void BarrierProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    Projectile::SaveGame(apSaveGameBuffer);
+    float value = fWidth;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + sizeof(float);
+    if (newSize > apSaveGameBuffer->iBufferSize)
+        apSaveGameBuffer->ExpandBuffer(newSize);
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer.pBuffer + apSaveGameBuffer->iBufferPosition) = value;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 }   // namespace f4m_140fa3430
 
@@ -425,58 +443,83 @@ namespace f4m_140fa3490 {
 // Loads a barrier projectile from a save: the projectile's own state, then its width.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-class BGSLoadFormBuffer
+class BGSLoadGameBuffer
 {
 public:
-    void FUN_140d06e20(void* data, uint32_t size, uint32_t elementSize);
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-// src: RTTI (Projectile)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
+
 class Projectile
 {
 public:
-    void FUN_140fcdaa0(BGSLoadFormBuffer* buffer);   // Projectile::LoadGame, the base class's own
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    unsigned char unknown000[0x270];
+    char pad08[0x268];
 };
 
-// src: RTTI (BarrierProjectile); width after CommonLibF4 Projectiles.h.
 class BarrierProjectile : public Projectile
 {
 public:
-    void FUN_140fa3490(BGSLoadFormBuffer* buffer);
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    float width;
+    float fWidth; // 0x270
 };
 
-void BarrierProjectile::FUN_140fa3490(BGSLoadFormBuffer* buffer)
+// src: PC_PDB_2019 0x140fa3490
+void BarrierProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FUN_140fcdaa0(buffer);
-    buffer->FUN_140d06e20(&width, sizeof(width), sizeof(width));
+    Projectile::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&fWidth, sizeof(fWidth), sizeof(fWidth));
 }
 }   // namespace f4m_140fa3490
 
 // @f4 0x140fa34d0
 namespace f4m_140fa34d0 {
-void FUN_140fcdf10();
+class BGSLoadFormBuffer;
 
-void FUN_140fa34d0(void)
+class Projectile
 {
-    FUN_140fcdf10();
-    return;
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BarrierProjectile : public Projectile
+{
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa34d0
+void BarrierProjectile::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa34d0
 
 // @f4 0x140fa34e0
 namespace f4m_140fa34e0 {
-void FUN_140fcdf70();
+class BGSLoadFormBuffer;
 
-void FUN_140fa34e0(void)
+class Projectile
 {
-    FUN_140fcdf70();
-    return;
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BarrierProjectile : public Projectile
+{
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa34e0
+void BarrierProjectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::FinishLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa34e0
 
@@ -487,37 +530,40 @@ namespace f4m_140fa34f0 {
 
 class BGSLoadFormBuffer;
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
-    void FUN_140fce030(BGSLoadFormBuffer* buffer);   // Projectile::Revert, the base class's own
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    unsigned char unknown000[0x270];
+    char pad08[0x268];
 };
 
-// src: RTTI (BarrierProjectile); width after CommonLibF4 Projectiles.h.
 class BarrierProjectile : public Projectile
 {
 public:
-    void FUN_140fa34f0(BGSLoadFormBuffer* buffer);
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    float width;
+    float fWidth; // 0x270
 };
 
-void BarrierProjectile::FUN_140fa34f0(BGSLoadFormBuffer* buffer)
+// src: PC_PDB_2019 0x140fa34f0
+void BarrierProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FUN_140fce030(buffer);
-    width = 0.0f;
+    Projectile::Revert(apLoadGameBuffer);
+    fWidth = 0.0f;
 }
 }   // namespace f4m_140fa34f0
 
 // @f4 0x140fa36a0
 namespace f4m_140fa36a0 {
-class BarrierProjectile;
+class BarrierProjectile
+{
+public:
+    virtual bool GetKillOnCollision() const;
+};
 
-bool FUN_140fa36a0(const BarrierProjectile*)
+// src: PC_PDB_2019 0x140fa36a0
+bool BarrierProjectile::GetKillOnCollision() const
 {
     return false;
 }
@@ -1040,19 +1086,29 @@ void Projectile_ImpactDataArray::DestructItems(uint32_t start, uint32_t count)
 
 // @f4 0x140fa3fa0
 namespace f4m_140fa3fa0 {
-class BarrierProjectile;
+class Projectile
+{
+protected:
+    virtual void Handle3DLoaded();
+};
 
-// src: RTTI (slot 232 of BarrierProjectile's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fa3fa0(BarrierProjectile* object)
+// src: PC_PDB_2019 0x140fa3fa0
+// Empty virtual function.
+void Projectile::Handle3DLoaded()
 {
 }
 }   // namespace f4m_140fa3fa0
 
 // @f4 0x140fa3fb0
 namespace f4m_140fa3fb0 {
-class BarrierProjectile;
+class BarrierProjectile
+{
+public:
+    virtual bool IsBarrierProjectile() const;
+};
 
-bool FUN_140fa3fb0(const BarrierProjectile*)
+// src: PC_PDB_2019 0x140fa3fb0
+bool BarrierProjectile::IsBarrierProjectile() const
 {
     return true;
 }

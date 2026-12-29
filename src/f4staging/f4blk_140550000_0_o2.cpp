@@ -210,31 +210,19 @@ uint64_t FUN_140550180(uint64_t arg1)
 
 // @f4 0x1405501a0
 namespace f4m_1405501a0 {
-struct Record_1405501a0
+class ActiveEffect
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned int unk88;
-    unsigned short value;
+public:
+    unsigned short QUniqueID() const;
+
+    char pad00[0x8c];
+    unsigned short usUniqueID; // 0x8c
 };
-unsigned short FUN_1405501a0(const Record_1405501a0* record)
+
+// src: PC_PDB_2019 0x1405501a0
+unsigned short ActiveEffect::QUniqueID() const
 {
-    return record->value;
+    return usUniqueID;
 }
 }   // namespace f4m_1405501a0
 

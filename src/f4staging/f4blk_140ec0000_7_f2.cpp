@@ -212,56 +212,67 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
 
 // @f4 0x140ec7590
 namespace f4m_140ec7590 {
-struct Object
+class TESObjectREFR
 {
-    void** vtable;
+public:
+	void** vtable;
 };
+
+namespace PerkUtilities
+{
+	bool CheckComponentRadarDistance(TESObjectREFR& arRef, float afRadarDistance);
+}
 
 extern float DAT_14372c678;
 extern float DAT_14372c690;
 extern unsigned char DAT_143796270[];
 extern void* volatile DAT_145aa4388;
 
-void* FUN_140411410(__int64, void*);
-unsigned char FUN_140eed760(__int64, __int64);
-float FUN_1410b6b10(__int64, __int64);
-float FUN_1410b6e20(__int64, __int64);
+void* TESObjectREFR_GetHandle(__int64 self, void* outHandle); // TESObjectREFR::GetHandle
+unsigned char FUN_140eed760(__int64 table, __int64 key);
 
-bool FUN_140ec7590(Object* arRef, float afRadarDistance)
+class CombatUtilities {
+public:
+	static float CalculateDistanceSquared(__int64 apRef, __int64 arLocation);
+	static float CalculateBoundDistanceSquared(__int64 arRef1, __int64 arRef2);
+};
+
+// src: PC_PDB_2019 0x140ec7590
+bool PerkUtilities::CheckComponentRadarDistance(TESObjectREFR& arRef, float afRadarDistance)
 {
-    uint64_t handle;
-    bool result = false;
-    __int64 ref = (__int64)arRef;
-    __int64 vtable = (__int64)arRef->vtable;
+	uint64_t handle;
+	bool bresult = false;
+	__int64 ref = (__int64)&arRef;
+	__int64 vtable = (__int64)arRef.vtable;
 
-    float threshold;
-    float boundDistance;
+	float fdistance;
+	float boundDistance;
 
-    float radius = afRadarDistance;
-    if (((__int64 (*)())*(__int64*)(vtable + 0x460))() != 0)
-    {
-        float base = DAT_14372c678;
-        float dist2 = FUN_1410b6b10(ref, (__int64)DAT_145aa4388 + 0xd0);
-        threshold = base + radius;
-        threshold = threshold * threshold;
-        if (dist2 < threshold)
-        {
-            void* handleOut = FUN_140411410(ref, &handle);
-            if (FUN_140eed760((__int64)DAT_143796270, (__int64)handleOut) != 0)
-            {
-                threshold = DAT_14372c690;
-                threshold = threshold + radius;
-            }
-            else
-            {
-                threshold = radius;
-            }
-            boundDistance = FUN_1410b6e20((__int64)DAT_145aa4388, ref);
-            threshold = threshold * threshold;
-            if (threshold > boundDistance)
-                result = true;
-        }
-    }
-    return result;
+	float radius = afRadarDistance;
+	if (((__int64 (*)())*(__int64*)(vtable + 0x460))() != 0)
+	{
+		float base = DAT_14372c678;
+		float dist2 = CombatUtilities::CalculateDistanceSquared(ref, (__int64)DAT_145aa4388 + 0xd0);
+		fdistance = base + radius;
+		fdistance = fdistance * fdistance;
+		if (dist2 < fdistance)
+		{
+			void* handleOut = TESObjectREFR_GetHandle(ref, &handle);
+			if (FUN_140eed760((__int64)DAT_143796270, (__int64)handleOut) != 0)
+			{
+				fdistance = DAT_14372c690;
+				fdistance = fdistance + radius;
+			}
+			else
+			{
+				fdistance = radius;
+			}
+			boundDistance = CombatUtilities::CalculateBoundDistanceSquared((__int64)DAT_145aa4388, ref);
+			fdistance = fdistance * fdistance;
+			if (fdistance > boundDistance)
+				bresult = true;
+		}
+	}
+	return bresult;
 }
 }   // namespace f4m_140ec7590

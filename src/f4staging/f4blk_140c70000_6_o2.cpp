@@ -10,140 +10,181 @@
 
 // @f4 0x140c76270
 namespace f4m_140c76270 {
-// src: modding community (NiRefObject-style reference count at +8; slot 0 the scalar deleting destructor)
-class ModelReferenceNode {
-public:
-    virtual void DeletingDestructor(uint32_t flags);  // slot 0 (1 frees the memory)
+class BSAnimationGraphManager;
+class Actor;
 
-    volatile long refCount;  // 08
+struct BSTSmartPointerIntrusiveRefCount
+{
 };
 
-// src: modding community (an NiPointer to a node, released by hand)
-struct ModelReferenceNodePointer {
-    ModelReferenceNode* object;
+template <class T, class RefCount>
+class BSTSmartPointer
+{
+public:
+    T* ptr;
+};
+
+class BSAnimationGraphManager
+{
+public:
+    volatile long refCount;
+    virtual void DeletingDestructor(unsigned int flags);
+
+    bool AddDependentManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& aspGraphManager, const bool abLinkChannelsC);
+    bool RemoveDependentManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& aspGraphManager);
+};
+
+struct BSTSmartPointer_BSAnimationGraphManager
+{
+    BSAnimationGraphManager* ptr;
 
     void Release() throw()
     {
-        ModelReferenceNode* released = object;
+        BSAnimationGraphManager* released = ptr;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
             released->DeletingDestructor(1);
         }
     }
 };
 
-// src: reasoned layout from this function: the model's interface at +0x48 (slot 4 fills the node)
-class ModelReferenceInterface {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual bool v04(ModelReferenceNodePointer* node);
-};
-
-// src: reasoned layout from this function: the model the effect refers to
-struct ModelReferenceModel {
-    uint8_t unk00[0x48];
-    ModelReferenceInterface node;   // 48
-};
-
-class ModelReferenceEffectBase;
-ModelReferenceModel* FUN_140c7c130(ModelReferenceEffectBase* effect) throw();               // the effect's model
-void FUN_141608a80(ModelReferenceNode* node, void** first, bool flag) throw();              // applies the first value
-void FUN_141608ce0(ModelReferenceNode* node, void** second) throw();                        // applies the second value
-
-// src: RTTI (slot 13 of ModelReferenceEffect's vtable for its base at +0x48); the function's name is not known. Gets
-// the model's node and applies each value that is set to it.
-void FUN_140c76270(void* base, void** first, void** second)
+class IAnimationGraphManagerHolder
 {
-    ModelReferenceNodePointer node;
-    node.object = 0;
-    ModelReferenceModel* model = FUN_140c7c130(reinterpret_cast<ModelReferenceEffectBase*>(reinterpret_cast<char*>(base) - 0x48));
-    if (model && model->node.v04(&node)) {
-        if (*first) {
-            FUN_141608a80(node.object, first, true);
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager* graphManager);
+};
+
+class Actor
+{
+public:
+};
+
+class ReferenceEffect
+{
+public:
+    Actor* GetTargetActor();
+};
+
+class ModelReferenceEffect
+{
+private:
+    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspOldAnimGraphMgr);
+};
+
+// src: PC_PDB_2019 0x140c76270
+void ModelReferenceEffect::PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspOldAnimGraphMgr)
+{
+    BSTSmartPointer_BSAnimationGraphManager spactorGraphManager;
+    spactorGraphManager.ptr = 0;
+    Actor* ptargetActor = ((ReferenceEffect*)((char*)this - 0x48))->GetTargetActor();
+    if (ptargetActor && ((IAnimationGraphManagerHolder*)((char*)ptargetActor + 0x48))->GetAnimationGraphManagerImpl(&spactorGraphManager)) {
+        if (arspNewAnimGraphMgr.ptr) {
+            spactorGraphManager.ptr->AddDependentManager(arspNewAnimGraphMgr, true);
         }
-        if (*second) {
-            FUN_141608ce0(node.object, second);
+        if (arspOldAnimGraphMgr.ptr) {
+            spactorGraphManager.ptr->RemoveDependentManager(arspOldAnimGraphMgr);
         }
     }
-    node.Release();
+    spactorGraphManager.Release();
 }
 }   // namespace f4m_140c76270
 
 // @f4 0x140c76440
 namespace f4m_140c76440 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
+class BShkbAnimationGraph;
+class TESObjectREFR;
+class BSHandleRefObject;
 
-struct Object
+struct BSTSmartPointerIntrusiveRefCount
 {
-    Object3* m0; // +0x0
 };
 
-struct Object2
+template <class T, class RefCount>
+class BSTSmartPointer
 {
-    int m0; // +0x0
-    uint8_t pad4[0x24];
+public:
+    T* ptr;
+};
+
+class BSTEventSource_BSAnimationGraphEvent
+{
+public:
+    void RegisterSink(void* pSink);
+};
+
+class BShkbAnimationGraph
+{
+public:
+    unsigned char pad0[0x68];
+    BSTEventSource_BSAnimationGraphEvent eventSource; // +0x68
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual void vf0();
+    virtual void* vf1();
+    int uiRefCount;
+};
+
+class TESObjectREFR
+{
+public:
+    unsigned char pad00[0x20];
+    BSHandleRefObject handleRef; // +0x20
+    unsigned char pad30[0x08];
+    unsigned char sink38; // +0x38
+};
+
+struct RefData
+{
+    int m0;
+    unsigned char pad4[0x24];
     unsigned char m28; // +0x28
 };
 
-struct Object3
+class BSPointerHandleManagerInterface_TESObjectREFR_HandleManager
 {
-    uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
+public:
+    static bool GetSmartPointer(const RefData& aHandle, TESObjectREFR*& spSmartPointerOut);
 };
 
-struct Object4
+class ModelReferenceEffect
 {
-    uint8_t pad0[0x38];
-    unsigned char m38; // +0x38
+private:
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& arspAnimGraph);
 };
 
-struct Object5
+// src: PC_PDB_2019 0x140c76440
+bool ModelReferenceEffect::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& arspAnimGraph)
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-struct Object6
-{
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
-};
-
-
-void* FUN_14000ac90(void*, void*);
-void* FUN_1404338f0(void*, void*);
-
-bool FUN_140c76440(Object2* apArg1, Object* apArg2)
-{
-    Object4* tmp;
+    TESObjectREFR* sptarget;
     int tmp2;
-    if (apArg2->m0 != 0)
+    if (arspAnimGraph.ptr != 0)
     {
         void* value;
-        if (((uint8_t*)apArg1 - 0x48) != 0)
+        if (((unsigned char*)this - 0x48) != 0)
         {
-            value = &((Object2*)((uint8_t*)apArg1 - 0x10))->m28;
+            value = &((RefData*)((unsigned char*)this - 0x10))->m28;
         }
         else
         {
             value = 0;
         }
-        FUN_1404338f0(&apArg2->m0->m68, value);
-        tmp2 = ((Object2*)((uint8_t*)apArg1 - 0x10))->m0;
-        tmp = 0;
-        FUN_14000ac90(&tmp2, &tmp);
-        void* value10 = tmp;
-        if (tmp != 0)
+        arspAnimGraph.ptr->eventSource.RegisterSink(value);
+        tmp2 = ((RefData*)((unsigned char*)this - 0x10))->m0;
+        sptarget = 0;
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager::GetSmartPointer(*(RefData*)&tmp2, sptarget);
+        TESObjectREFR* value10 = sptarget;
+        if (sptarget != 0)
         {
-            Object5* value5 = (Object5*)tmp;
-            FUN_1404338f0(&apArg2->m0->m68, &tmp->m38);
-            Object6* sub = (Object6*)&value5->m20;
-            long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            TESObjectREFR* value5 = sptarget;
+            arspAnimGraph.ptr->eventSource.RegisterSink(&sptarget->sink38);
+            BSHandleRefObject* sub = &value5->handleRef;
+            long result4 = _InterlockedExchangeAdd((long*)&sub->uiRefCount, -1);
             if (((result4 - 1) & 0x3ff) == 0)
             {
                 sub->vf1();
@@ -158,107 +199,177 @@ bool FUN_140c76440(Object2* apArg1, Object* apArg2)
 
 // @f4 0x140c764f0
 namespace f4m_140c764f0 {
-struct LoadBuffer140c764f0 {
-    void** vtbl;                      
-    uint8_t unk08[0x20];              
+
+class BGSLoadFormBuffer;
+class TESForm;
+class NiObjectNET;
+class NiControllerManager;
+class NiAVObject;
+class IAnimationStreamRead;
+
+class BGSLoadGameBuffer {
+public:
+	void** vtbl;
+	uint8_t unk08[0x20];
 };
 
-struct SubObject140c764f0 {
-    uint8_t unk00[0x28];              
+class BGSLoadFormData {
+public:
+	uint8_t unk00[0x28];
 };
 
-struct StreamObject140c764f0 {
-    void** vtbl;                      
-    LoadBuffer140c764f0* buffer;      
+class BGSSaveLoadBuffer {
+public:
+	char* pBuffer;
 };
 
-struct Locals140c764f0 {
-    StreamObject140c764f0 stream;     
-    LoadBuffer140c764f0 buffer;       
-    SubObject140c764f0 sub;           
+class BGSLoadGameSubBuffer {
+public:
+	BGSSaveLoadBuffer Buffer;
+
+	void CreateLoadFormData(BGSLoadFormBuffer& arBuffer, TESForm* apForm);
 };
 
-struct Owner140c764f0 {
-    uint8_t unk00[0x48];              
-    void* stream;                     
-    uint8_t unk50[0x60];              
-    void* buffer;                     
-    uint8_t unkb8[0x10];              
-    void* fallback;                   
+class AnimationStreamLoadGame {
+public:
+	void** vtbl;
+	BGSLoadGameBuffer* apLoadGameBuffer;
+};
+
+struct RefAttachTechniqueInput {
+	char pad00[0x48];
+};
+
+void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* self); // BGSLoadGameBuffer::BGSLoadGameBuffer
+void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self); // BGSLoadGameBuffer::~BGSLoadGameBuffer
+void BGSLoadFormData_ctor(BGSLoadFormData* self);     // BGSLoadFormData::BGSLoadFormData
+void AnimationStreamLoadGame_dtor(AnimationStreamLoadGame* self); // AnimationStreamLoadGame::~AnimationStreamLoadGame
+
+class SimpleAnimationGraphManagerHolder {
+public:
+	uint8_t pad00[0x18];
+
+	bool LoadAnimationGraphManager(IAnimationStreamRead& arReadFrom);
+	void ClearAnimationLoadingTask();
+};
+
+class ModelReferenceEffect {
+public:
+	char pad00[0x48];
+	SimpleAnimationGraphManagerHolder animationGraphManager; // 0x48
+	char pad60[0x8];
+	RefAttachTechniqueInput HitEffectArtData; // 0x68
+	BGSLoadGameSubBuffer LoadedDataSubBuffer; // 0xB0
+	void* pArtObject;                 // 0xB8
+	void* spCloneTask;                // 0xC0
+	NiAVObject* spArtObject3D;        // 0xC8
+	uint32_t uiFlags;                 // 0xD0
+
+private:
+	// src: PC_PDB_2019 0x140c764f0
+	void RestoreLoadedAnimationData();
 };
 
 extern "C" {
-extern MemoryManager DAT_1438cc980;
+extern ::MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 extern float DAT_142c4b1f0;
 extern void* DAT_142c56c68[];
 extern void* DAT_142c897f8[];
 }
 
-void FUN_141b0f450(void* allocator, void* state);
-void FUN_140d069a0(LoadBuffer140c764f0* buffer);
-void FUN_140d06340(SubObject140c764f0* sub);
-void FUN_140d077f0(void** slot, LoadBuffer140c764f0* buffer, int flags);
-bool FUN_14081d120(void* stream, StreamObject140c764f0* source);
-void* FUN_141c0f840(void* handle);
-void FUN_1403f2f60(void* obj, LoadBuffer140c764f0* buffer, float value);
-void FUN_140f8f910(StreamObject140c764f0* stream);
-void FUN_140d069d0(LoadBuffer140c764f0* buffer);
+class MemoryManager {
+public:
+	static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
+};
 
-void FUN_140c764f0(Owner140c764f0* owner)
+class TESObjectREFR {
+public:
+	static bool LoadControllerManager(NiControllerManager* apManager, BGSLoadFormBuffer* apLoadGameBuffer, float afTime);
+};
+
+class NiControllerManager {
+public:
+	static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
+};
+
+// src: PC_PDB_2019 0x140c764f0
+void ModelReferenceEffect::RestoreLoadedAnimationData()
 {
-    void** bufferSlot = &owner->buffer;
+	char** bufferSlot = &this->LoadedDataSubBuffer.Buffer.pBuffer;
 
-    if (*bufferSlot != 0) {
-        Locals140c764f0 locals;
-        FUN_140d069a0(&locals.buffer);
-        FUN_140d06340(&locals.sub);
-        locals.buffer.vtbl = DAT_142c56c68;
-        FUN_140d077f0(bufferSlot, &locals.buffer, 0);
+	if (*bufferSlot != 0) {
+		struct {
+			AnimationStreamLoadGame loadStream;
+			BGSLoadGameBuffer lfb;
+			BGSLoadFormData sub;
+		} locals;
+		BGSLoadGameBuffer_ctor(&locals.lfb);
+		BGSLoadFormData_ctor(&locals.sub);
+		locals.lfb.vtbl = DAT_142c56c68;
+		this->LoadedDataSubBuffer.CreateLoadFormData((BGSLoadFormBuffer&)locals.lfb, (TESForm*)0);
 
-        locals.stream.vtbl = DAT_142c897f8;
-        locals.stream.buffer = &locals.buffer;
-        if (!FUN_14081d120(&owner->stream, &locals.stream)) {
-            void* obj = FUN_141c0f840(owner->fallback);
-            if (obj != 0)
-                FUN_1403f2f60(obj, &locals.buffer, DAT_142c4b1f0);
-        }
+		locals.loadStream.vtbl = DAT_142c897f8;
+		locals.loadStream.apLoadGameBuffer = &locals.lfb;
+		if (!this->animationGraphManager.LoadAnimationGraphManager((IAnimationStreamRead&)locals.loadStream)) {
+			NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager((const NiObjectNET*)this->spArtObject3D);
+			if (pmanager != 0)
+				TESObjectREFR::LoadControllerManager(pmanager, (BGSLoadFormBuffer*)&locals.lfb, DAT_142c4b1f0);
+		}
 
-        FUN_140f8f910(&locals.stream);
-        FUN_140d069d0(&locals.buffer);
-    }
+		AnimationStreamLoadGame_dtor(&locals.loadStream);
+		BGSLoadGameBuffer_dtor(&locals.lfb);
+	}
 
-    void* oldBuffer = *bufferSlot;
-    if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    DAT_1438cc980.Deallocate(oldBuffer, false);
-    *bufferSlot = 0;
+	char* oldBuffer = *bufferSlot;
+	if (DAT_1438cce00 != 2)
+		MemoryManager::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
+	DAT_1438cc980.Deallocate(oldBuffer, false);
+	*bufferSlot = 0;
 }
 }   // namespace f4m_140c764f0
 
 // @f4 0x140c76600
 namespace f4m_140c76600 {
-uint8_t FUN_140c75c20();
-void FUN_140c764f0(char*);
-void FUN_140821ab0(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c76600(char* arg0)
+class SimpleAnimationGraphManagerHolder {
+public:
+	uint8_t pad00[0x18];
+
+	void ClearAnimationLoadingTask();
+};
+
+class ModelReferenceEffect {
+public:
+	char pad00[0x48];
+	SimpleAnimationGraphManagerHolder animationGraphManager; // 0x48
+	char pad60[0x70];
+	uint32_t uiFlags; // 0xD0
+
+private:
+	bool AttachHitEffectArt();
+	void RestoreLoadedAnimationData();
+
+	// src: PC_PDB_2019 0x140c76600
+	void FinishArtReady();
+};
+
+// src: PC_PDB_2019 0x140c76600
+void ModelReferenceEffect::FinishArtReady()
 {
-    uint8_t result1 = FUN_140c75c20();
-    if (result1 != 0) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) |= 0x1;
-    } else {
-        *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) &= 0xFFFFFFFE;
-    }
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0xD0));
-    if ((value2 & 1) == 0) {
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[64](arg0);
-    }
-    FUN_140c764f0(arg0);
-    FUN_140821ab0((arg0 + 0x48));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) |= 0x10;
+	if (this->AttachHitEffectArt()) {
+		this->uiFlags |= 0x1;
+	} else {
+		this->uiFlags &= 0xFFFFFFFE;
+	}
+	uint8_t value2 = *reinterpret_cast<uint8_t*>(&this->uiFlags);
+	if ((value2 & 1) == 0) {
+		char* value3 = *reinterpret_cast<char**>(this);
+		(*reinterpret_cast<void (***)(ModelReferenceEffect*)>(this))[64](this);
+	}
+	this->RestoreLoadedAnimationData();
+	this->animationGraphManager.ClearAnimationLoadingTask();
+	this->uiFlags |= 0x10;
 }
 }   // namespace f4m_140c76600
 
@@ -699,10 +810,21 @@ void FUN_140c76c50()
 
 // @f4 0x140c76cb0
 namespace f4m_140c76cb0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140c76cb0(char* arg0)
+class ReferenceEffectController;
+
+class ReferenceEffect
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
+public:
+    char pad00[0x30];
+    ReferenceEffectController* pController; // 0x30
+
+    // src: PC_PDB_2019 0x140c76cb0
+    virtual bool GetClearWhenCellIsUnloaded() const;
+};
+
+bool ReferenceEffect::GetClearWhenCellIsUnloaded() const
+{
+    char* value1 = *reinterpret_cast<char**>((char*)this + 0x30);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         return (*reinterpret_cast<bool (***)(char*)>(value1))[22](value1);
@@ -713,10 +835,21 @@ bool FUN_140c76cb0(char* arg0)
 
 // @f4 0x140c76cd0
 namespace f4m_140c76cd0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140c76cd0(char* arg0)
+class ReferenceEffectController;
+
+class ReferenceEffect
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
+public:
+    char pad00[0x30];
+    ReferenceEffectController* pController; // 0x30
+
+    // src: PC_PDB_2019 0x140c76cd0
+    virtual bool GetManagerHandlesSaveLoad() const;
+};
+
+bool ReferenceEffect::GetManagerHandlesSaveLoad() const
+{
+    char* value1 = *reinterpret_cast<char**>((char*)this + 0x30);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         return (*reinterpret_cast<bool (***)(char*)>(value1))[14](value1);
@@ -744,11 +877,33 @@ const NiRTTI* ModelReferenceEffect::GetRTTI() const
 
 // @f4 0x140c76d00
 namespace f4m_140c76d00 {
-class ModelReferenceEffect;
-
-unsigned int FUN_140c76d00(const ModelReferenceEffect*)
+enum TEMP_EFFECT_TYPE : int
 {
-    return 0x9u;
+    TEMP_EFFECT_TERRAIN = 0,
+    TEMP_EFFECT_WEAPON_BLOOD = 1,
+    TEMP_EFFECT_DECAL = 2,
+    TEMP_EFFECT_GEOMETRY_DECAL = 3,
+    TEMP_EFFECT_PARTICLE = 4,
+    TEMP_EFFECT_DEBRIS = 5,
+    TEMP_EFFECT_SPG = 6,
+    TEMP_EFFECT_DEFAULT = 7,
+    REFERENCE_EFFECT_DEFAULT = 8,
+    REFERENCE_EFFECT_MODEL = 9,
+    REFERENCE_EFFECT_SHADER = 10,
+    MAGIC_SUMMON_EFFECT = 11,
+    TEMP_EFFECT_TYPE_COUNT = 12,
+};
+
+class ModelReferenceEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c76d00
+    virtual TEMP_EFFECT_TYPE GetType() const;
+};
+
+TEMP_EFFECT_TYPE ModelReferenceEffect::GetType() const
+{
+    return (TEMP_EFFECT_TYPE)0x9u;
 }
 }   // namespace f4m_140c76d00
 
@@ -794,30 +949,41 @@ const void* BGSProcedureRangeExecState::FUN_140c76d30() const
 
 // @f4 0x140c76d40
 namespace f4m_140c76d40 {
-// FUN_140c76d40: returns the 32-bit handle at +0x38 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_140c76d40 {
-    Handle_140c76d40(uint32_t a_value) : value(a_value) {}
+class TESObjectREFR;
 
-    uint32_t value;  // 00
-};
-
-struct Object_140c76d40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint32_t handle;  // 38
-
-    Handle_140c76d40 FUN_140c76d40();
-};
-
-Handle_140c76d40 Object_140c76d40::FUN_140c76d40()
+template<unsigned int, unsigned int>
+class BSUntypedPointerHandle
 {
-    return Handle_140c76d40(handle);
+};
+
+template<class T, class Handle>
+class BSPointerHandle
+{
+public:
+    BSPointerHandle(unsigned int a_value) : value(a_value) {}
+
+    unsigned int value;  // 00
+};
+
+class ReferenceEffect
+{
+public:
+    unsigned long long unk00;  // 00
+    unsigned long long unk08;  // 08
+    unsigned long long unk10;  // 10
+    unsigned long long unk18;  // 18
+    unsigned long long unk20;  // 20
+    unsigned long long unk28;  // 28
+    unsigned long long unk30;  // 30
+    unsigned int hTarget;  // 38
+
+    // src: PC_PDB_2019 0x140c76d40
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> QTarget() const;
+};
+
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ReferenceEffect::QTarget() const
+{
+    return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hTarget);
 }
 }   // namespace f4m_140c76d40
 
@@ -843,21 +1009,26 @@ void Flags::FUN_140c76d50(uint32_t mask, bool on)
 
 // @f4 0x140c76d70
 namespace f4m_140c76d70 {
-// An object with 32-bit flags at +0xd0.  src: reasoned name
-struct Flags {
-    char unknown000[0xd0];
-    uint32_t bits;
+// An object with 32-bit flags at +0xd0.
+class ModelReferenceEffect
+{
+public:
+    enum Flags : unsigned int;
 
-    void FUN_140c76d70(uint32_t mask, bool on);
+    char unknown000[0xd0];
+    unsigned int uiFlags;
+
+    // src: PC_PDB_2019 0x140c76d70
+    void SetFlag(Flags aeFlag, bool abValue);
 };
 
 // Sets or clears the masked flags.
-void Flags::FUN_140c76d70(uint32_t mask, bool on)
+void ModelReferenceEffect::SetFlag(Flags aeFlag, bool abValue)
 {
-    if (on)
-        bits |= mask;
+    if (abValue)
+        uiFlags |= (unsigned int)aeFlag;
     else
-        bits &= ~mask;
+        uiFlags &= ~(unsigned int)aeFlag;
 }
 }   // namespace f4m_140c76d70
 
@@ -906,23 +1077,33 @@ bool HolderStub::FUN_140c76db0(void **item)
 
 // @f4 0x140c76df0
 namespace f4m_140c76df0 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class ValueModifierEffect
 {
+public:
     const void* vtable;  // 0x00
+
+    // src: PC_PDB_2019 0x140c8a820
+    ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-// Base constructor of the object.
-void FUN_140c8a820(ConstructedObject* object);
+class NightEyeEffect : public ValueModifierEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c76df0
+    NightEyeEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 
 extern const char DAT_142d30a78;
 
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* FUN_140c76df0(ConstructedObject* object)
+// src: PC_PDB_2019 0x140c76df0
+NightEyeEffect::NightEyeEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ValueModifierEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c8a820(object);
-    object->vtable = &DAT_142d30a78;
-    return object;
+    vtable = &DAT_142d30a78;
 }
 }   // namespace f4m_140c76df0
 
@@ -968,66 +1149,105 @@ void* CreateEffect_140c76e20(void* a, void* b, void* c) {
 
 // @f4 0x140c76ef0
 namespace f4m_140c76ef0 {
-void FUN_140c8aee0();
-
-void FUN_140c76ef0(void)
+class ValueModifierEffect
 {
-    FUN_140c8aee0();
+protected:
+    // src: PC_PDB_2019 0x140c8aee0
+    virtual void Update(float afSecondsElapsed);
+};
+
+class NightEyeEffect : public ValueModifierEffect
+{
+protected:
+    // src: PC_PDB_2019 0x140c76ef0
+    virtual void Update(float afSecondsElapsed);
+};
+
+void NightEyeEffect::Update(float afSecondsElapsed)
+{
+    ValueModifierEffect::Update(afSecondsElapsed);
     return;
 }
 }   // namespace f4m_140c76ef0
 
 // @f4 0x140c76f00
 namespace f4m_140c76f00 {
-struct Target_140c76f00;
+class TESObjectREFR;
 
-struct Provider_140c76f00
+class MagicTarget
 {
-    virtual void unk00();
-    virtual void unk01();
-    virtual Target_140c76f00* GetTarget(); // slot 2
+public:
+	virtual void unk00();
+	virtual void unk01();
+	virtual TESObjectREFR* GetTargetStatsObject(); // slot 2
 };
 
-struct Object_140c76f00
+class ValueModifierEffect
 {
-    Target_140c76f00* FUN_140c76f00();
-    void              FUN_140c8ade0(); // refreshes the state
-
-    uint8_t             unk00[0x58];
-    Provider_140c76f00* provider; // 0x58
-    uint8_t             unk60[0x20];
-    float               scale;    // 0x80
+protected:
+	virtual void Start();
+public:
+	char pad08[0x50];
+	MagicTarget* pTarget;	// 0x58
+	char pad60[0x20];	// 0x60
+	float fMagnitude;	// 0x80
 };
 
-// Resets the scale, refreshes, and returns the provider's target.
-Target_140c76f00* Object_140c76f00::FUN_140c76f00()
+class NightEyeEffect : public ValueModifierEffect
 {
-    scale = 1.0f;
-    FUN_140c8ade0();
-    if (provider->GetTarget())
-    {
-        return provider->GetTarget();
-    }
-    return NULL;
+protected:
+	// src: PC_PDB_2019 0x140c76f00
+	virtual void Start();
+};
+
+// Resets the magnitude, then runs the base start and touches the target stats object.
+void NightEyeEffect::Start()
+{
+	fMagnitude = 1.0f;
+	ValueModifierEffect::Start();
+	if (pTarget->GetTargetStatsObject())
+	{
+		pTarget->GetTargetStatsObject();
+	}
 }
 }   // namespace f4m_140c76f00
 
 // @f4 0x140c76f50
 namespace f4m_140c76f50 {
-void FUN_140c8b0d0();
+class TESObjectREFR;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c76f50(char* arg0)
+class MagicTarget
 {
-    FUN_140c8b0d0();
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x58));
-    char* value3 = *reinterpret_cast<char**>(value2);
-    char* result4 = (*reinterpret_cast<char* (***)(char*)>(value2))[2](value2);
-    if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x58));
-        char* value6 = *reinterpret_cast<char**>(value5);
-        (*reinterpret_cast<void (***)(char*)>(value5))[2](value5);
-    }
+public:
+	virtual void unk00();
+	virtual void unk01();
+	virtual TESObjectREFR* GetTargetStatsObject(); // slot 2
+};
+
+class ValueModifierEffect
+{
+protected:
+	virtual void Finish();
+public:
+	char pad08[0x50];
+	MagicTarget* pTarget;	// 0x58
+};
+
+class NightEyeEffect : public ValueModifierEffect
+{
+protected:
+	// src: PC_PDB_2019 0x140c76f50
+	virtual void Finish();
+};
+
+// src: PC_PDB_2019 0x140c76f50
+void NightEyeEffect::Finish()
+{
+	ValueModifierEffect::Finish();
+	if (pTarget->GetTargetStatsObject())
+	{
+		pTarget->GetTargetStatsObject();
+	}
 }
 }   // namespace f4m_140c76f50
 

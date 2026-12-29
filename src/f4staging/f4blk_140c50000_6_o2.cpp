@@ -333,46 +333,66 @@ void FUN_140c56410()
 
 // @f4 0x140c56420
 namespace f4m_140c56420 {
-struct Object {
-    uint8_t pad0[0xb8];
-    void* field;
+class NiLight;
+
+class BSLight {
+public:
+    NiLight* GetLight() const;
+
+    char pad00[0xb8];
+    NiLight* spLight;
 };
 
-void* FUN_140c56420(Object* obj)
+// src: PC_PDB_2019 0x140c56420
+NiLight* BSLight::GetLight() const
 {
-    return obj->field;
+    return spLight;
 }
 }   // namespace f4m_140c56420
 
 // @f4 0x140c56430
 namespace f4m_140c56430 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140c56430(char* arg0, uint32_t arg1)
+class ActorMagicCaster {
+public:
+    bool IsFlagSet(unsigned int auiFlag) const;
+
+    char pad00[0xf8];
+    unsigned int uiFlags;
+};
+
+// src: PC_PDB_2019 0x140c56430
+bool ActorMagicCaster::IsFlagSet(unsigned int auiFlag) const
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0xF8));
-    bool value2 = (value1 & arg1) != 0;
-    return value2;
+    return (uiFlags & auiFlag) != 0;
 }
 }   // namespace f4m_140c56430
 
 // @f4 0x140c56440
 namespace f4m_140c56440 {
-struct Node
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-    Node* next;
+class NiRTTI {
+public:
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
 };
 
-bool FUN_140c56440(Node* object, Node* target)
+class BSTempEffect {
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual const NiRTTI* GetRTTI() const;
+
+    bool IsKindOf(const NiRTTI* pkRTTI) const;
+};
+
+// src: PC_PDB_2019 0x140c56440
+bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI) const
 {
-    Node* current = object->unknown010();
-    while (current != NULL)
+    const NiRTTI* pkCurrent = GetRTTI();
+    while (pkCurrent != nullptr)
     {
-        if (current == target)
+        if (pkCurrent == pkRTTI)
             return true;
-        current = current->next;
+        pkCurrent = pkCurrent->m_pkBaseRTTI;
     }
     return false;
 }
@@ -380,27 +400,35 @@ bool FUN_140c56440(Node* object, Node* target)
 
 // @f4 0x140c56480
 namespace f4m_140c56480 {
-struct Node
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-    Node* next;
+class NiRTTI {
+public:
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
 };
 
-bool FUN_140c56480(Node* object, Node* target)
+class BSTempEffect {
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual const NiRTTI* GetRTTI() const;
+
+    static bool IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject);
+};
+
+// src: PC_PDB_2019 0x140c56480
+bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject)
 {
-    if (target != nullptr)
+    if (pkObject != nullptr)
     {
-        Node* current = target->unknown010();
-        if (current != nullptr)
+        const NiRTTI* pkCurrent = pkObject->GetRTTI();
+        if (pkCurrent != nullptr)
         {
             do
             {
-                if (current == object)
+                if (pkCurrent == pkRTTI)
                     return true;
-                current = current->next;
-            } while (current != nullptr);
+                pkCurrent = pkCurrent->m_pkBaseRTTI;
+            } while (pkCurrent != nullptr);
         }
     }
     return false;
@@ -597,34 +625,43 @@ namespace
 
 // @f4 0x140c56920
 namespace f4m_140c56920 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c56920(char* arg0, char* arg1)
+class NiNode;
+
+namespace BSAttachTechniques {
+struct AttachTechniqueInput {
+    void SetRoot(NiNode* apRoot);
+
+    char pad00[0x8];
+    NiNode* spRoot;
+};
+
+// src: PC_PDB_2019 0x140c56920
+void AttachTechniqueInput::SetRoot(NiNode* apRoot)
 {
-    if (arg1 != 0) {
-        long value1 = _InterlockedIncrement(reinterpret_cast<long*>((arg1 + 0x8)));
+    if (apRoot != 0) {
+        long lRefCount = _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<char*>(apRoot) + 0x8));
     }
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    if (value2 != arg1) {
-        if (arg1 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((arg1 + 0x8)));
+    NiNode* pOldRoot = spRoot;
+    if (pOldRoot != apRoot) {
+        if (apRoot != 0) {
+            long lRefCount = _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<char*>(apRoot) + 0x8));
         }
-        *reinterpret_cast<char**>((arg0 + 0x8)) = arg1;
-        if (value2 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
-            if (value4 == 0) {
-                char* value5 = *reinterpret_cast<char**>(value2);
-                (*reinterpret_cast<void (***)(char*)>(value2))[1](value2);
+        spRoot = apRoot;
+        if (pOldRoot != 0) {
+            long lOldRefCount = _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<char*>(pOldRoot) + 0x8));
+            if (lOldRefCount == 0) {
+                (*reinterpret_cast<void (***)(NiNode*)>(pOldRoot))[1](pOldRoot);
             }
         }
     }
-    if (arg1 != 0) {
-        long value10 = _InterlockedDecrement(reinterpret_cast<long*>((arg1 + 0x8)));
-        if (value10 == 0) {
-            char* value11 = *reinterpret_cast<char**>(arg1);
-            (*reinterpret_cast<void (***)(char*)>(arg1))[1](arg1);
+    if (apRoot != 0) {
+        long lRefCount = _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<char*>(apRoot) + 0x8));
+        if (lRefCount == 0) {
+            (*reinterpret_cast<void (***)(NiNode*)>(apRoot))[1](apRoot);
         }
     }
 }
+}   // namespace BSAttachTechniques
 }   // namespace f4m_140c56920
 
 // @f4 0x140c56980
@@ -697,13 +734,128 @@ bool MagicSystem_CastingSourceArraySmall4::SetSize(uint32_t newSize)
 
 // @f4 0x140c56a30
 namespace f4m_140c56a30 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140c56a30(char* arg0)
+namespace MagicSystem {
+enum Delivery : int;
+}   // namespace MagicSystem
+
+class MagicItem {
+public:
+    virtual void VirtualSlot00();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot85();
+    virtual void VirtualSlot86();
+    virtual void VirtualSlot87();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot89();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot91();
+    virtual void VirtualSlot92();
+    virtual void VirtualSlot93();
+    virtual void VirtualSlot94();
+    virtual void VirtualSlot95();
+    virtual void VirtualSlot96();
+    virtual void VirtualSlot97();
+    virtual void VirtualSlot98();
+    virtual void VirtualSlot99();
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot101();
+    virtual void VirtualSlot102();
+    virtual void VirtualSlot103();
+    virtual void VirtualSlot104();
+    virtual void VirtualSlot105();
+    virtual void VirtualSlot106();
+    virtual MagicSystem::Delivery GetDelivery() const;
+
+    bool UsesProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140c56a30
+bool MagicItem::UsesProjectile() const
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(arg0))[107](arg0);
-    bool value3 = result2 == 2;
-    return value3;
+    return static_cast<int>(GetDelivery()) == 2;
 }
 }   // namespace f4m_140c56a30
 

@@ -840,12 +840,18 @@ void Renderer::ApplyConstantGroupVSPS(ConstantGroup* apConstantGroupVS, Constant
 
 // @f4 0x142801c50
 namespace f4m_142801c50 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceEffectParam;
 
-void FUN_142801c50(BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual void BorrowTextures(ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142801c50
+void ImageSpaceEffect::BorrowTextures(ImageSpaceEffectParam* /*apParam*/)
 {
 }
-}   // namespace f4m_142801c50
+} // namespace f4m_142801c50
 
 // @f4 0x142801c60
 namespace f4m_142801c60 {

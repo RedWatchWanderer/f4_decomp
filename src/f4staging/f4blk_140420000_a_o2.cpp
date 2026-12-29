@@ -1510,11 +1510,16 @@ void FUN_14042ad90(Object* apArg1)
 
 // @f4 0x14042ada0
 namespace f4m_14042ada0 {
-class ActorValueOwner;
 class ActorValueInfo;
 
+class ActorValueOwner {
+public:
+    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
+};
+
 // src: RTTI and CommonLibF4, ActorValueOwner::GetActorValue, slot 1.
-extern "C" float FUN_14042ada0(const ActorValueOwner*, const ActorValueInfo&)
+// src: PC_PDB_2019 0x14042ada0
+float ActorValueOwner::GetActorValue(const ActorValueInfo& /*arInfo*/) const
 {
     return 0.0f;
 }

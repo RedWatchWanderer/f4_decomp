@@ -567,18 +567,26 @@ uint64_t ReadSharedQwordSlot120() {
 
 // @f4 0x140c74710
 namespace f4m_140c74710 {
-struct SettingKey;
+class ActorValueInfo;
 
-struct SettingCatalog
-{
-    SettingKey* entries[0x84];
+class ActorValue {
+public:
+    char pad000[0x200];
+    ActorValueInfo* pRIGHT_ITEM_CHARGE; // 0x200
+    char pad208[0x270];
+
+    static const ActorValueInfo& QRIGHT_ITEM_CHARGE();
 };
 
-SettingCatalog* FUN_14006b1f0();
+template<class T>
+struct BSTSingletonImplicit {
+    static T& QInstance();
+};
 
-SettingKey* FUN_140c74710()
+// src: PC_PDB_2019 0x140c74710
+const ActorValueInfo& ActorValue::QRIGHT_ITEM_CHARGE()
 {
-    return FUN_14006b1f0()->entries[64];
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pRIGHT_ITEM_CHARGE;
 }
 }   // namespace f4m_140c74710
 
@@ -624,64 +632,96 @@ bool FUN_140c74840(void* context, ManagedObject* const& object)
 
 // @f4 0x140c74890
 namespace f4m_140c74890 {
-struct Object;
+class BGSArtObject;
+class BGSArtObjectCloneTask;
+class NiAVObject;
+class NiNode;
+class TESObjectREFR;
+class TESRace;
+class bhkWorld;
 
-struct Object
+class ReferenceEffect
 {
+public:
+    ReferenceEffect();
+};
+
+class SimpleAnimationGraphManagerHolder
+{
+public:
+    SimpleAnimationGraphManagerHolder();
+};
+
+class BSFixedString
+{
+public:
+    void* pData;
+};
+
+struct RefAttachTechniqueInput
+{
+    void* vfptr;                   // +0x00
+    NiNode* spRoot;                // +0x08
+    NiAVObject* spAttaching;       // +0x10
+    unsigned int uiAttachPoint;    // +0x18
+    unsigned char pad1c[0x4];
+    TESObjectREFR* pObject;        // +0x20
+    TESRace* pRace;                // +0x28
+    bhkWorld* pHavokWorld;         // +0x30
+    unsigned int uiCollisionGroup; // +0x38
+    unsigned char pad3c[0x4];
+    BSFixedString TechniqueSuffix; // +0x40
+};
+
+class ModelReferenceEffect
+{
+public:
     void* m0; // +0x0
-    uint8_t pad8[0x40];
+    unsigned char pad8[0x40];
     void* m48; // +0x48
-    uint8_t pad50[0x10];
+    unsigned char pad50[0x10];
     void* m60; // +0x60
-    void* m68; // +0x68
-    void* m70; // +0x70
-    void* m78; // +0x78
-    int m80; // +0x80
-    uint8_t pad84[0x4];
-    void* m88; // +0x88
-    void* m90; // +0x90
-    void* m98; // +0x98
-    int ma0; // +0xa0
-    uint8_t pada4[0x4];
-    unsigned char ma8; // +0xa8
-    uint8_t pada9[0x7];
-    void* mb0; // +0xb0
-    void* mb8; // +0xb8
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    int md0; // +0xd0
+    RefAttachTechniqueInput HitEffectArtData; // +0x68
+    void* LoadedDataSubBuffer; // +0xb0
+    BGSArtObject* pArtObject; // +0xb8
+    BGSArtObjectCloneTask* spCloneTask; // +0xc0
+    NiAVObject* spArtObject3D; // +0xc8
+    unsigned int uiFlags; // +0xd0
+
+    ModelReferenceEffect();
 };
 
 extern unsigned char DAT_142d2d638[];
 extern unsigned char DAT_142d306f8[];
 extern unsigned char DAT_142d30928[];
 extern unsigned char DAT_142d30a08[];
-void FUN_1408216e0(void*);
-void FUN_140c7ba00(void*);
-void FUN_141b41ca0(void*);
 
-void* FUN_140c74890(Object* apArg1)
+void ReferenceEffect_ReferenceEffect(ReferenceEffect* self);
+void SimpleAnimationGraphManagerHolder_SimpleAnimationGraphManagerHolder(SimpleAnimationGraphManagerHolder* self);
+void BSFixedString_BSFixedString(BSFixedString* self);
+
+// src: PC_PDB_2019 0x140c74890
+ModelReferenceEffect::ModelReferenceEffect()
 {
-    FUN_140c7ba00(apArg1);
-    FUN_1408216e0(&apArg1->m48);
-    apArg1->m0 = DAT_142d306f8;
-    apArg1->m48 = DAT_142d30928;
-    apArg1->m60 = DAT_142d30a08;
-    (&apArg1->m70)[0] = 0;
-    (&apArg1->m78)[0] = 0;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->ma0 = 0;
-    apArg1->m68 = DAT_142d2d638;
-    FUN_141b41ca0(&apArg1->ma8);
-    apArg1->mb0 = 0;
-    apArg1->mb8 = 0;
-    apArg1->mc0 = 0;
-    apArg1->mc8 = 0;
-    apArg1->md0 = 0;
-    return apArg1;
+    ReferenceEffect_ReferenceEffect((ReferenceEffect*)this);
+    SimpleAnimationGraphManagerHolder_SimpleAnimationGraphManagerHolder((SimpleAnimationGraphManagerHolder*)&this->m48);
+    this->m0 = DAT_142d306f8;
+    this->m48 = DAT_142d30928;
+    this->m60 = DAT_142d30a08;
+    (&this->HitEffectArtData.spRoot)[0] = 0;
+    (&this->HitEffectArtData.spAttaching)[0] = 0;
+    this->HitEffectArtData.uiAttachPoint = 0;
+    this->HitEffectArtData.pObject = 0;
+    this->HitEffectArtData.pRace = 0;
+    this->HitEffectArtData.pHavokWorld = 0;
+    this->HitEffectArtData.uiCollisionGroup = 0;
+    this->HitEffectArtData.vfptr = DAT_142d2d638;
+    BSFixedString_BSFixedString(&this->HitEffectArtData.TechniqueSuffix);
+    this->LoadedDataSubBuffer = 0;
+    this->pArtObject = 0;
+    this->spCloneTask = 0;
+    this->spArtObject3D = 0;
+    this->uiFlags = 0;
 }
 }   // namespace f4m_140c74890
 
@@ -821,12 +861,19 @@ ModelReferenceEffect_140c74950::ModelReferenceEffect_140c74950(ReferenceEffectCo
 
 // @f4 0x140c74ae0
 namespace f4m_140c74ae0 {
-struct Obj {
-    char m_pad_0x0[0xc8];
-    void* m_value;
+class NiAVObject;
+
+class ModelReferenceEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c74ae0
+    virtual NiAVObject* Get3D() const;
+
+    char pad08[0xC0];
+    NiAVObject* spArtObject3D; // 0xC8
 };
 
-void* FUN_140c74ae0(Obj* self) { return self->m_value; }
+NiAVObject* ModelReferenceEffect::Get3D() const { return spArtObject3D; }
 }   // namespace f4m_140c74ae0
 
 // @f4 0x140c74c00

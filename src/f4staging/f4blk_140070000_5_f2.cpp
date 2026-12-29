@@ -5,13 +5,29 @@
 
 // @f4 0x140075ba0
 namespace f4m_140075ba0 {
-struct OutInfo {
-    uint64_t unk00;
-    void* ptr;
-    float val;
+struct EffectItem;
+class ActorValue;
+class ActorValueInfo;
+
+class MagicItem {
+public:
+    struct SkillUsageData {
+        EffectItem* pEffect;               // 0x00
+        const ActorValueInfo* pSkill;      // 0x08
+        float fMagnitude;                  // 0x10
+        bool bCustom;                      // 0x14
+    };
 };
 
-struct Obj {
+class ActorValue
+{
+public:
+    char pad00[0x28];
+    ActorValueInfo* pALCHEMY;  // 0x28
+};
+
+class IngredientItem {
+public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V0A(); virtual void V0B();
@@ -41,31 +57,30 @@ struct Obj {
     virtual void V68(); virtual void V69(); virtual void V6A(); virtual void V6B();
     virtual void V6C(); virtual void V6D(); virtual void V6E(); virtual void V6F();
     virtual void V70();
-    virtual bool IsInvalid();
-    bool FUN_140075ba0(OutInfo* out);
-};
-
-struct SingletonObj {
-    uint64_t u00, u08, u10, u18, u20;
-    void* unk28;
+    virtual bool IsFood() const;
+    virtual void V72();
+    virtual void V73();
+    virtual bool GetSkillUsageData(MagicItem::SkillUsageData& arData) const;
 };
 
 extern "C" {
 extern float DAT_1436cfe20;
 extern float DAT_142c4b1f0;
 extern float DAT_1436cfe60;
-SingletonObj* FUN_14006b1f0();
-float FUN_140078da0(Obj* self, uint32_t arg);
+ActorValue* FUN_14006b1f0();
+float FUN_140078da0(const IngredientItem* self, unsigned int arg);
 }
 
-bool Obj::FUN_140075ba0(OutInfo* out) {
-    if (!IsInvalid()) {
-        out->ptr = FUN_14006b1f0()->unk28;
+// src: PC_PDB_2019 0x140075ba0
+bool IngredientItem::GetSkillUsageData(MagicItem::SkillUsageData& arData) const
+{
+    if (!IsFood()) {
+        arData.pSkill = FUN_14006b1f0()->pALCHEMY;
         float scale = DAT_1436cfe20;
         if (scale == DAT_142c4b1f0) {
             scale = DAT_1436cfe60;
         }
-        out->val = FUN_140078da0(this, 0) * scale;
+        arData.fMagnitude = FUN_140078da0(this, 0) * scale;
         return true;
     }
     return false;

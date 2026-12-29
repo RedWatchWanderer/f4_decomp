@@ -630,47 +630,25 @@ void FUN_140516e20(void* self, uint32_t index)
 
 // @f4 0x140516f50
 namespace f4m_140516f50 {
-// FUN_140516f50: the pointer at +0xF8 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_140516f50 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    void*    value;  // F8
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_140516f50* FUN_14006b1f0();
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0xF8];
+    ActorValueInfo* pIGNORE_CRIPPLED_LIMBS;
 
-void* FUN_140516f50()
+    static const ActorValueInfo& QIGNORE_CRIPPLED_LIMBS();
+};
+
+// src: PC_PDB_2019 0x140516f50
+const ActorValueInfo& ActorValue::QIGNORE_CRIPPLED_LIMBS()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pIGNORE_CRIPPLED_LIMBS;
 }
 }   // namespace f4m_140516f50

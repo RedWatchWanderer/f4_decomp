@@ -6,7 +6,8 @@
 
 // @f4 0x140c86110
 namespace f4m_140c86110 {
-struct NiPoint3 {
+class NiPoint3 {
+public:
     float x, y, z;
     float length() const { return sqrtf(x*x + y*y + z*z); }
     void normalize() {
@@ -23,13 +24,17 @@ struct NiPoint3 {
         }
     }
 };
-extern void FUN_14018a1b0(float* sine, float* cosine, float radians);
+class NiPoint4 {
+public:
+    __m128 m_pt;
+};
+extern void XMScalarSinCos(float* pSin, float* pCos, float Value);
 extern const __m128 DAT_142c5af30, DAT_142c5aed0;
 struct Rotation4 {
     __m128 rows[4];
     static Rotation4 aroundZ(float angle) {
         float sine, cosine;
-        FUN_14018a1b0(&sine, &cosine, angle);
+        XMScalarSinCos(&sine, &cosine, angle);
         __m128 sinRow = _mm_set_ss(sine);
         __m128 cosRow = _mm_set_ss(cosine);
         cosRow = _mm_unpacklo_ps(cosRow, sinRow);
@@ -42,39 +47,48 @@ struct Rotation4 {
         return value;
     }
 };
-struct NiMatrix3 {
-    union { __m128 rows[3]; float m[3][4]; };
+class NiMatrix3 {
+public:
+    NiPoint4 m_pEntry[3];
     void set(const Rotation4& v) {
-        rows[0] = v.rows[0];
-        rows[1] = v.rows[1];
-        rows[2] = v.rows[2];
+        m_pEntry[0].m_pt = v.rows[0];
+        m_pEntry[1].m_pt = v.rows[1];
+        m_pEntry[2].m_pt = v.rows[2];
     }
-    bool FUN_140244840(NiMatrix3& inverse) const;
+    bool Inverse(NiMatrix3& inv) const;
     NiMatrix3 inverse() const {
         NiMatrix3 result;
-        if (!FUN_140244840(result)) {
-            _mm_store_ps(result.m[0], _mm_setzero_ps());
-            _mm_store_ps(result.m[1], _mm_setzero_ps());
-            _mm_store_ps(result.m[2], _mm_setzero_ps());
+        if (!Inverse(result)) {
+            _mm_store_ps(result.m_pEntry[0].m_pt.m128_f32, _mm_setzero_ps());
+            _mm_store_ps(result.m_pEntry[1].m_pt.m128_f32, _mm_setzero_ps());
+            _mm_store_ps(result.m_pEntry[2].m_pt.m128_f32, _mm_setzero_ps());
         }
         return result;
     }
     NiPoint3 transposeMultiply(const NiPoint3& p) const {
-        NiPoint3 v = {m[0][0]*p.x + m[0][1]*p.y + m[0][2]*p.z,
-                      m[1][0]*p.x + m[1][1]*p.y + m[1][2]*p.z,
-                      m[2][0]*p.x + m[2][1]*p.y + m[2][2]*p.z};
+        NiPoint3 v = {m_pEntry[0].m_pt.m128_f32[0]*p.x + m_pEntry[0].m_pt.m128_f32[1]*p.y + m_pEntry[0].m_pt.m128_f32[2]*p.z,
+                      m_pEntry[1].m_pt.m128_f32[0]*p.x + m_pEntry[1].m_pt.m128_f32[1]*p.y + m_pEntry[1].m_pt.m128_f32[2]*p.z,
+                      m_pEntry[2].m_pt.m128_f32[0]*p.x + m_pEntry[2].m_pt.m128_f32[1]*p.y + m_pEntry[2].m_pt.m128_f32[2]*p.z};
         return v;
     }
 };
 extern NiMatrix3 DAT_143848810;
+class Actor;
 struct DirectionalSource {
     char state[0xc8];
     float heading, pitch;
     NiPoint3 position;
 };
-float FUN_140c86110(const DirectionalSource* source, const NiPoint3& sample) {
-    NiPoint3 delta = {sample.x - source->position.x, sample.y - source->position.y,
-                      sample.z - source->position.z};
+class SummonCreatureEffect {
+public:
+    static float computeDesirability(Actor *summoner, const NiPoint3 &aLocation);
+};
+
+// src: PC_PDB_2019 0x140c86110
+float SummonCreatureEffect::computeDesirability(Actor *summoner, const NiPoint3 &aLocation) {
+    const DirectionalSource *source = (const DirectionalSource *)summoner;
+    NiPoint3 delta = {aLocation.x - source->position.x, aLocation.y - source->position.y,
+                      aLocation.z - source->position.z};
     float distance = delta.length();
     float weight;
     if (distance < 250.0f) weight = distance * 0.004f;

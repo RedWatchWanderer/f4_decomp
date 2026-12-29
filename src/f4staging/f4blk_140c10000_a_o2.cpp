@@ -816,24 +816,26 @@ void FUN_140c1ac60(void)
 
 // @f4 0x140c1ac70
 namespace f4m_140c1ac70 {
-// The engine's process-wide singleton. Only the fields this unit touches are named.
-struct EngineSingleton {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-EngineSingleton* FUN_14006b1f0();
+class ActorValue {
+public:
+    char pad00[0x38];
+    ActorValueInfo* pARMOR_PERKS;  // 0x38
 
-// Returns the pointer stored at offset 0x38 of the process-wide singleton.
-void* FUN_140c1ac70()
+    static const ActorValueInfo& QARMOR_PERKS();
+};
+
+// src: PC_PDB_2019 0x140c1ac70
+const ActorValueInfo& ActorValue::QARMOR_PERKS()
 {
-    return FUN_14006b1f0()->unk38;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pARMOR_PERKS;
 }
 }   // namespace f4m_140c1ac70
 

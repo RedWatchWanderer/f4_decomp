@@ -155,50 +155,37 @@ bool BSTerrainEffect::SetupTerrainEffect(char const* apEffectName, RefrHandle ah
 
 // @f4 0x14073b3f0
 namespace f4m_14073b3f0 {
-struct Object;
-struct Result0;
-struct Type2_50;
-struct Localm38;
-class Type4_88;
+class NiNode;
+class NiObjectNET;
 
-struct Member70_Object
+class NiCamera;
+
+struct NiUpdateData
 {
-	char data[0x18];
+	float fTime;
+	char pad04[4];
+	NiCamera* pCamera;
+	unsigned int Flags;
+	unsigned int pad14;
+	unsigned int FadeNodeDepth;
 };
 
-struct Object
+struct NiControllerSequencePtr
 {
-	char pad00[0x20];
-	float f20;
-	unsigned char u24;
-	char pad25[0x4b];
-	Member70_Object k70;
-	Type4_88* p88;
+	unsigned __int64 pObject; // 0x0
 };
 
-struct Result0
+class NiControllerManager
 {
+public:
 	char pad00[0x50];
-	Type2_50* p50;
+	NiControllerSequencePtr* m_pBase; // 0x50 (m_kSequenceArray.m_pBase)
+
+	static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
 };
 
-struct Type2_50
+class NiNode
 {
-	unsigned __int64 u0;
-};
-
-struct Localm38
-{
-	float f0;
-	char pad04[0x4];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-};
-
-class Type4_88
-{
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -243,67 +230,106 @@ public:
 	virtual void V40(void*);
 };
 
-extern float DAT_1458d08b4;
-Result0* FUN_141c0f840(Type4_88*);
-void FUN_14073b830(Object*, void*);
-void FUN_14073b940(Object*);
-
-unsigned int FUN_14073b3f0(Object* apThis, float afArg1)
+class BSTerrainEffect
 {
-	Localm38 kLocalm38;
-	Type4_88* v0 = apThis->p88;
+public:
+	struct BoneAdjustmentArray
+	{
+		char data[0x18];
+	};
+
+	char pad08[0x18]; // 0x08
+	float fAge; // 0x20
+	bool bInitialized; // 0x24
+	char pad25[0x4B];
+	BoneAdjustmentArray DynamicAdjustmentsA; // 0x70
+	NiNode* spModel; // 0x88 (NiPointer<NiNode>::m_pObject)
+
+	// src: PC_PDB_2019 0x14073b3f0
+	virtual bool Update(float afTimeDelta);
+
+	void SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA);
+	void ApplyAdjustments();
+};
+
+extern float DAT_1458d08b4;
+
+// src: PC_PDB_2019 0x14073b3f0
+bool BSTerrainEffect::Update(float afTimeDelta)
+{
+	NiUpdateData updateData;
+	NiNode* v0 = this->spModel;
 	if (v0)
 	{
-	Result0* r0 = FUN_141c0f840(v0);
-	if (r0)
-	{
-	Type2_50* v1 = r0->p50;
-	if (r0->p50->u0)
-	{
-	Type4_88* v2 = apThis->p88;
-	float v3 = afArg1 + apThis->f20;
-	kLocalm38.u10 = 1;
-	kLocalm38.u8 = 0;
-	kLocalm38.u18 = 0;
-	apThis->f20 = v3;
-	float v4 = DAT_1458d08b4;
-	kLocalm38.f0 = v4;
-	v2->V40(&kLocalm38);
-	FUN_14073b830(apThis, &apThis->k70);
-	FUN_14073b940(apThis);
+		NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager((const NiObjectNET*)v0);
+		if (pmanager)
+		{
+			NiControllerSequencePtr* v1 = pmanager->m_pBase;
+			if (pmanager->m_pBase->pObject)
+			{
+				NiNode* v2 = this->spModel;
+				float v3 = afTimeDelta + this->fAge;
+				updateData.Flags = 1;
+				updateData.pad14 = 0;
+				updateData.pCamera = 0;
+				updateData.FadeNodeDepth = 0;
+				this->fAge = v3;
+				float v4 = DAT_1458d08b4;
+				updateData.fTime = v4;
+				v2->V40(&updateData);
+				SampleAdjustments(this->DynamicAdjustmentsA);
+				ApplyAdjustments();
+			}
+		}
 	}
-	}
-	}
-	return apThis->u24;
+	return this->bInitialized;
 }
 }   // namespace f4m_14073b3f0
 
 // @f4 0x14073b800
 namespace f4m_14073b800 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+class BSTerrainEffect
+{
+public:
+    virtual bool GetManagerHandlesSaveLoad() const;
+
+    char pad08[0x1C];
+    bool unk24;
 };
 
-unsigned int FUN_14073b800(UnkObject* self) {
-    return self->unk24;
+// src: PC_PDB_2019 0x14073b800
+bool BSTerrainEffect::GetManagerHandlesSaveLoad() const
+{
+    return this->unk24;
 }
 }   // namespace f4m_14073b800
 
 // @f4 0x14073b810
 namespace f4m_14073b810 {
-uint32_t FUN_14073b810(uint64_t arg1, uint64_t arg2)
+struct PositionPlayerEvent;
+template <class T> class BSTEventSource;
+
+enum BSEventNotifyControl : int
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    Continue = 0,
+    Stop = 1,
+};
+
+class BSTerrainEffect
+{
+public:
+    virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent& arEvent, BSTEventSource<PositionPlayerEvent>* /*__formal*/);
+};
+
+// src: PC_PDB_2019 0x14073b810
+BSEventNotifyControl BSTerrainEffect::ProcessEvent(const PositionPlayerEvent& arEvent, BSTEventSource<PositionPlayerEvent>* /*__formal*/)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(&arEvent);
     if (value1 != 0) {
-        return 0;
+        return Continue;
     }
-    *reinterpret_cast<uint8_t*>(arg1 - 0xc) = static_cast<uint8_t>(0);
-    return 0;
+    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint64_t>(this) - 0xc) = static_cast<uint8_t>(0);
+    return Continue;
 }
 }   // namespace f4m_14073b810
 
@@ -396,96 +422,100 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
 namespace f4m_14073b940 {
 struct Point4_14073b940
 {
-    float x;
-    float y;
-    float z;
-    float w;
+	float x;
+	float y;
+	float z;
+	float w;
 
-    void Set(float ax, float ay, float az, float aw)
-    {
-        x = ax;
-        y = ay;
-        z = az;
-        w = aw;
-    }
-    Point4_14073b940& operator=(const Point4_14073b940& o)
-    {
-        Set(o.x, o.y, o.z, o.w);
-        return *this;
-    }
+	void Set(float ax, float ay, float az, float aw)
+	{
+		x = ax;
+		y = ay;
+		z = az;
+		w = aw;
+	}
+	Point4_14073b940& operator=(const Point4_14073b940& o)
+	{
+		Set(o.x, o.y, o.z, o.w);
+		return *this;
+	}
 };
 
 struct Matrix3_14073b940
 {
-    Point4_14073b940 entry[3];
+	Point4_14073b940 entry[3];
 };
 
 struct Point3_14073b940
 {
-    float x;
-    float y;
-    float z;
+	float x;
+	float y;
+	float z;
 
-    Point3_14073b940() {}
-    Point3_14073b940(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	Point3_14073b940() {}
+	Point3_14073b940(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 
-    Point3_14073b940& operator=(const Point3_14073b940& o)
-    {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
+	Point3_14073b940& operator=(const Point3_14073b940& o)
+	{
+		x = o.x;
+		y = o.y;
+		z = o.z;
+		return *this;
+	}
 };
 
 struct Node_14073b940
 {
-    char pad00[0x30];
-    Matrix3_14073b940 rotate;       // 0x30
-    Point3_14073b940 translate;     // 0x60
+	char pad00[0x30];
+	Matrix3_14073b940 rotate;       // 0x30
+	Point3_14073b940 translate;     // 0x60
 };
 
-struct Placement_14073b940
+struct BoneAdjustment
 {
-    Matrix3_14073b940 rotate;       // 0x00
-    Node_14073b940* node;           // 0x30
-    float zOffset;                  // 0x38
-    char pad3c[4];
+	Matrix3_14073b940 rotate;       // 0x00
+	Node_14073b940* node;           // 0x30
+	float zOffset;                  // 0x38
+	char pad3c[4];
 };
 
-struct PlacementArray_14073b940
+struct BoneAdjustmentArray
 {
-    Placement_14073b940* data;
-    uint32_t capacity;
-    char pad0c[4];
-    uint32_t size;
+	BoneAdjustment* data;
+	uint32_t capacity;
+	char pad0c[4];
+	uint32_t size;
 
-    Placement_14073b940* begin() { return size == 0 ? 0 : data; }
-    Placement_14073b940* end() { return size == 0 ? 0 : data + size; }
+	BoneAdjustment* begin() { return size == 0 ? 0 : data; }
+	BoneAdjustment* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Owner_14073b940
+class BSTerrainEffect
 {
-    char pad00[0x58];
-    PlacementArray_14073b940 first;     // 0x58
-    PlacementArray_14073b940 second;    // 0x70
+public:
+	char pad00[0x58];
+	BoneAdjustmentArray TerrainAdjustmentsA;     // 0x58
+	BoneAdjustmentArray DynamicAdjustmentsA;     // 0x70
 
-    void FUN_14073b940();
+private:
+	// src: PC_PDB_2019 0x14073b940
+	void ApplyAdjustments();
 };
 
-static inline void Apply_14073b940(Placement_14073b940* p)
+static inline void Apply_14073b940(BoneAdjustment* p)
 {
-    Point3_14073b940 pos(p->node->translate.x, p->node->translate.y, p->node->translate.z + p->zOffset);
-    p->node->translate = pos;
-    p->node->rotate = p->rotate;
+	Point3_14073b940 pos(p->node->translate.x, p->node->translate.y, p->node->translate.z + p->zOffset);
+	p->node->translate = pos;
+	p->node->rotate = p->rotate;
 }
 
-void Owner_14073b940::FUN_14073b940()
+// src: PC_PDB_2019 0x14073b940
+void BSTerrainEffect::ApplyAdjustments()
 {
-    for (Placement_14073b940* it = first.begin(), *last = first.end(); it != last; ++it)
-        Apply_14073b940(it);
-    for (Placement_14073b940* it = second.begin(), *last = second.end(); it != last; ++it)
-        Apply_14073b940(it);
+	for (BoneAdjustment* it = TerrainAdjustmentsA.begin(), *last = TerrainAdjustmentsA.end(); it != last; ++it)
+		Apply_14073b940(it);
+	for (BoneAdjustment* it = DynamicAdjustmentsA.begin(), *last = DynamicAdjustmentsA.end(); it != last; ++it)
+		Apply_14073b940(it);
 }
 }   // namespace f4m_14073b940
 

@@ -544,25 +544,32 @@ SpawnHazardEffect::SpawnHazardEffect(Actor* apCaster, MagicItem* apSpell, Effect
 }   // namespace f4m_140d57950
 
 // @f4 0x140d57a50
+// src: PC_PDB_2019 0x140d57a50
 namespace f4m_140d57a50 {
-void FUN_140699cc0(char*);
-void FUN_140c4e550(char*);
+void ActorCause_DecRefCount(void*);
+void ActiveEffect_dtor(void*);
+
 extern char DAT_142d3e028[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140d57a50(char* arg0)
+class SpawnHazardEffect
 {
-    *reinterpret_cast<char**>(arg0) = DAT_142d3e028;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x98));
+public:
+    virtual ~SpawnHazardEffect();
+};
+
+SpawnHazardEffect::~SpawnHazardEffect()
+{
+    *reinterpret_cast<char**>(this) = DAT_142d3e028;
+    char* value1 = *reinterpret_cast<char**>(((char*)this + 0x98));
     if (value1 != 0) {
-        *reinterpret_cast<char**>((arg0 + 0x98)) = 0;
-        FUN_140699cc0(value1);
+        *reinterpret_cast<char**>(((char*)this + 0x98)) = 0;
+        ActorCause_DecRefCount(value1);
     }
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x98));
+    char* value4 = *reinterpret_cast<char**>(((char*)this + 0x98));
     if (value4 != 0) {
-        FUN_140699cc0(value4);
+        ActorCause_DecRefCount(value4);
     }
-    FUN_140c4e550(arg0);
+    ActiveEffect_dtor(this);
 }
 }   // namespace f4m_140d57a50
 
@@ -613,36 +620,29 @@ void* FUN_140d57aa0(Object* apArg1, int apArg2)
 
 // @f4 0x140d57bb0
 namespace f4m_140d57bb0 {
-// Handles a queued start: spawns the hazard unless bit 18 of the effect's flags is set.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect); the flags field is named in our own words, with a bit test of our own
 class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
 
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool IsFlagSet(uint32_t bit) const { return ((uiFlags >> bit) & 1) != 0; }
 
     unsigned char unknown008[0x7C];
-    uint32_t flags;   // 084
+    uint32_t uiFlags;   // 0x84
 };
 
-// src: RTTI (SpawnHazardEffect)
 class SpawnHazardEffect : public ActiveEffect
 {
 public:
-    void FUN_140d57bb0();
-    void FUN_140d57c80();   // spawns the hazard
+    virtual void HandleQueuedStart();
+    void SpawnHazard();
 };
 
-void SpawnHazardEffect::FUN_140d57bb0()
+// src: PC_PDB_2019 0x140d57bb0
+void SpawnHazardEffect::HandleQueuedStart()
 {
     if (!IsFlagSet(18))
-        FUN_140d57c80();
+        SpawnHazard();
 }
 }   // namespace f4m_140d57bb0
 
@@ -1026,50 +1026,71 @@ void SpawnHazardEffect::SpawnHazard() {
 
 // @f4 0x140d57e30
 namespace f4m_140d57e30 {
-struct Object;
-class Type1_58;
-struct Result1;
+class ActiveEffect;
+class EffectSetting;
+class TESForm;
+class TESObjectREFR;
 
-struct Object
+class TaskQueueInterface
 {
-	char pad00[0x58];
-	Type1_58* p58;
+public:
+	void QueueActiveEffectStart(ActiveEffect* apActiveEffect);
 };
 
-class Type1_58
+class MagicTarget
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual unsigned __int64 V2();
+	virtual TESObjectREFR* GetTargetStatsObject();
 };
 
-struct Result1
+class EffectSetting
 {
-	char pad00[0x78];
-	unsigned __int64 u78;
+public:
+	struct EffectSettingData
+	{
+		char pad00[0x8];
+		TESForm* pAssociatedForm;
+	};
+	char pad00[0x70];
+	EffectSettingData data;
 };
 
-extern unsigned __int64 DAT_145ac64f0;
-Result1* FUN_140c4eb80(Object*);
-void FUN_140d591d0(unsigned __int64, Object*);
-void FUN_140c4ede0(Object*, unsigned char);
-
-void FUN_140d57e30(Object* apThis)
+class ActiveEffect
 {
-	unsigned __int64 r0 = apThis->p58->V2();
-	unsigned __int64 v0 = r0;
-	Result1* r1 = FUN_140c4eb80(apThis);
-	if (r1->u78)
+public:
+	virtual void __v0();
+	char pad08[0x50];
+	MagicTarget* pTarget;
+
+	EffectSetting* QEffectSetting() const;
+	void Dispel(bool abForceNow);
+};
+
+class SpawnHazardEffect : public ActiveEffect
+{
+public:
+	virtual void Start();
+};
+
+extern TaskQueueInterface* DAT_145ac64f0;
+
+// src: PC_PDB_2019 0x140d57e30
+void SpawnHazardEffect::Start()
+{
+	TESObjectREFR* r0 = this->pTarget->GetTargetStatsObject();
+	TESObjectREFR* ptargetObject = r0;
+	EffectSetting* r1 = this->QEffectSetting();
+	if (r1->data.pAssociatedForm)
 	{
-	if (v0)
+	if (ptargetObject)
 	{
-	FUN_140d591d0(DAT_145ac64f0, apThis);
+	DAT_145ac64f0->QueueActiveEffectStart(this);
 	return;
 	}
 	}
-	FUN_140c4ede0(apThis, 1);
+	this->Dispel(true);
 }
 }   // namespace f4m_140d57e30
 

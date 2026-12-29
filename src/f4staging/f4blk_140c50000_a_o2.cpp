@@ -39,23 +39,31 @@ bool FUN_140c5a010(void* context, Entry140c5a010** item)
 
 // @f4 0x140c5a060
 namespace f4m_140c5a060 {
-// vftable of DarknessEffect.  src: RTTI
-extern const void* const DAT_142d2e598[];
+class Actor;
+class MagicItem;
+class EffectItem;
 
-struct Effect140c5a060 {
+class ValueModifierEffect
+{
+public:
     const void* const* vftable;
 
-    Effect140c5a060* FUN_140c5a060();
+    ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
-// Base class constructor.
-void FUN_140c8a820(Effect140c5a060* effect);
 
-// src: RTTI - DarknessEffect constructor.
-Effect140c5a060* Effect140c5a060::FUN_140c5a060()
+class DarknessEffect : public ValueModifierEffect
 {
-    FUN_140c8a820(this);
-    vftable = DAT_142d2e598;
-    return this;
+public:
+    DarknessEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+extern const void* const DAT_142d2e598[];
+
+// src: PC_PDB_2019 0x140c5a060
+DarknessEffect::DarknessEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+    this->vftable = DAT_142d2e598;
 }
 }   // namespace f4m_140c5a060
 
@@ -101,60 +109,81 @@ void* CreateEffect_140c5a090(void* a, void* b, void* c) {
 
 // @f4 0x140c5a200
 namespace f4m_140c5a200 {
-struct Menu;
-struct MenuSource;
-struct Movie;
-struct MovieTarget;
-struct MovieProperty;
+// src: PC_PDB_2019 0x140c5a200
 
-struct MovieDispatch {
-    void* movieMethods[140];
-    MovieTarget* (*getTarget)(Movie*);
+class NiAVObject;
+class ActorValueInfo;
+class Actor;
+
+struct ActorDispatch {
+	void* slots[140];
+	NiAVObject* (*Get3D)(Actor* actor);
 };
 
-struct PropertyProvider;
+struct ActorValueOwner;
 
-struct PropertyDispatch {
-    void* destroy;
-    float (*readNumber)(PropertyProvider*, const MovieProperty*);
+struct ActorValueOwnerDispatch {
+	void* destroy;
+	float (*GetActorValue)(ActorValueOwner* self, const ActorValueInfo* apValue);
 };
 
-struct PropertyProvider {
-    const PropertyDispatch* dispatch;
+struct ActorValueOwner {
+	const ActorValueOwnerDispatch* dispatch;
 };
 
-struct Movie {
-    const MovieDispatch* dispatch;
-    std::aligned_storage<0x50, 8>::type movieState;
-    PropertyProvider properties;
+class Actor {
+public:
+	const ActorDispatch* dispatch;
+	std::aligned_storage<0x50, 8>::type pad08;
+	ActorValueOwner valueOwner;
 };
 
-struct Menu {
-    std::aligned_storage<0x58, 8>::type menuState;
-    MenuSource* source;
-    std::aligned_storage<0x38, 8>::type propertyState;
-    const MovieProperty* property;
-};
-
-void FUN_140c8b0d0(Menu*);
-Movie* FUN_140c6cc60(MenuSource*);
-void FUN_1427d7010(MovieTarget*, float);
-
-void FUN_140c5a200(Menu* menu)
+class MagicTarget
 {
-    FUN_140c8b0d0(menu);
-    if (menu->source) {
-        Movie* movie = FUN_140c6cc60(menu->source);
-        if (movie && movie->dispatch->getTarget(movie)) {
-            const float percent = movie->properties.dispatch->readNumber(&movie->properties, menu->property);
-            float opacity = 1.0f - percent * 0.01f;
-            if (!(opacity >= 0.0f))
-                opacity = 0.0f;
-            else if (opacity > 1.0f)
-                opacity = 1.0f;
-            FUN_1427d7010(movie->dispatch->getTarget(movie), opacity);
-        }
-    }
+public:
+	Actor* GetTargetAsActor();
+};
+
+class ValueModifierEffect
+{
+protected:
+	virtual void Finish();
+};
+
+class DarknessEffect : public ValueModifierEffect
+{
+protected:
+	// src: PC_PDB_2019 0x140c5a200
+	virtual void Finish();
+
+public:
+	std::aligned_storage<0x50, 8>::type pad08;
+	MagicTarget* pTarget;   // 58
+	std::aligned_storage<0x38, 8>::type pad60; // 60
+	const ActorValueInfo* pWhichActorValue;     // 98
+};
+
+class BSShaderManager
+{
+public:
+	static void RecursiveSetForcedDarkness(NiAVObject* apObj, float afForcedDarkness);
+};
+
+void DarknessEffect::Finish()
+{
+	ValueModifierEffect::Finish();
+	if (this->pTarget) {
+		Actor* ptargetActor = this->pTarget->GetTargetAsActor();
+		if (ptargetActor && ptargetActor->dispatch->Get3D(ptargetActor)) {
+			const float percent = ptargetActor->valueOwner.dispatch->GetActorValue(&ptargetActor->valueOwner, this->pWhichActorValue);
+			float fnewDarkness = 1.0f - percent * 0.01f;
+			if (!(fnewDarkness >= 0.0f))
+				fnewDarkness = 0.0f;
+			else if (fnewDarkness > 1.0f)
+				fnewDarkness = 1.0f;
+			BSShaderManager::RecursiveSetForcedDarkness(ptargetActor->dispatch->Get3D(ptargetActor), fnewDarkness);
+		}
+	}
 }
 }   // namespace f4m_140c5a200
 
@@ -436,23 +465,29 @@ bool FUN_140c5a850(ManagedObject* const& object)
 
 // @f4 0x140c5a8b0
 namespace f4m_140c5a8b0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of DetectLifeEffect.  src: RTTI
 extern const void* const DAT_142d2e7d8[];
 
-struct CombatInventoryItem {
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class DetectLifeEffect {
+public:
     const void* const* vftable;
 
-    CombatInventoryItem* FUN_140c5a8b0();
+    DetectLifeEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
-// Base class constructor.
-void FUN_140c4e360(CombatInventoryItem* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::FUN_140c5a8b0()
+// Base class constructor.
+// src: PC_PDB_2019 0x140c4e360
+void ActiveEffect(DetectLifeEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+
+// src: PC_PDB_2019 0x140c5a8b0
+DetectLifeEffect::DetectLifeEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    FUN_140c4e360(this);
+    ActiveEffect(this, apCaster, apSpell, apEffect);
     vftable = DAT_142d2e7d8;
-    return this;
 }
 }   // namespace f4m_140c5a8b0
 
@@ -484,51 +519,108 @@ void* ScalarDeletingDestructor(DetectLifeEffect* object, unsigned int flags)
 
 // @f4 0x140c5a950
 namespace f4m_140c5a950 {
-uint64_t FUN_140c6cc60(uint64_t, uint64_t, uint64_t, uint64_t);
+class Actor;
 
-extern uint64_t DAT_1459d6fd0;
+class MagicTarget {
+public:
+    // src: PC_PDB_2019 0x140c6cc60
+    Actor* GetTargetAsActor();
+};
 
-bool FUN_140c5a950(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+class ActiveEffect {
+public:
+    virtual ~ActiveEffect();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void Compare();
+    virtual void HandleEvent();
+    virtual void SwitchAttachedRoot();
+    virtual void HandleQueuedStart();
+    virtual void ShouldDispelOnDeath();
+    virtual void GetAllowMultipleCastingSourceStacking();
+    virtual void ClearTargetImpl();
+    virtual void Start();
+    virtual void Finish();
+    virtual void CanFinish();
+    virtual bool CheckCustomSkillUseConditions() const;
+    char pad08[0x50];
+    MagicTarget* pTarget; // 058
+};
+
+class DetectLifeEffect : public ActiveEffect {
+protected:
+    // src: PC_PDB_2019 0x140c5a950
+    virtual bool CheckCustomSkillUseConditions() const override;
+};
+
+extern const void* const DAT_1459d6fd0;
+
+// src: PC_PDB_2019 0x140c5a950
+bool DetectLifeEffect::CheckCustomSkillUseConditions() const
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t value2 = FUN_140c6cc60(value1, arg2, arg3, arg4);
-    const uint64_t value3 = DAT_1459d6fd0;
-    return value2 != value3;
+    Actor* ptargetActor = pTarget->GetTargetAsActor();
+    const void* const value3 = DAT_1459d6fd0;
+    return (const void*)ptargetActor != value3;
 }
 }   // namespace f4m_140c5a950
 
 // @f4 0x140c5a970
 namespace f4m_140c5a970 {
-struct Object;
+class Actor;
 
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+class MagicTarget {
+public:
+    // src: PC_PDB_2019 0x140c6cc60
+    Actor* GetTargetAsActor();
 };
 
-extern unsigned __int64 DAT_1459d6fd0;
-unsigned __int64 FUN_140c6cc60(unsigned __int64);
+struct ActiveEffectFactory {
+    struct CheckTargetArgs {
+        MagicTarget* pTarget; // 00
+        Actor* pCaster;       // 08
+    };
+};
 
-unsigned char FUN_140c5a970(Object* apThis)
+extern const void* const DAT_1459d6fd0;
+
+class DetectLifeEffect {
+public:
+    // src: PC_PDB_2019 0x140c5a970
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+// src: PC_PDB_2019 0x140c5a970
+bool DetectLifeEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 {
-	unsigned __int64 v0 = apThis->u8;
-	if (v0)
-	{
-	if (v0 == DAT_1459d6fd0)
-	{
-	unsigned __int64 v1 = apThis->u0;
-	if (v1)
-	{
-	unsigned __int64 r0 = FUN_140c6cc60(v1);
-	if (r0)
-	{
-	return 1;
-	}
-	}
-	}
-	}
-	return 0;
+    Actor* v0 = arArgs.pCaster;
+    if (v0)
+    {
+        if ((const void*)v0 == DAT_1459d6fd0)
+        {
+            MagicTarget* v1 = arArgs.pTarget;
+            if (v1)
+            {
+                Actor* r0 = v1->GetTargetAsActor();
+                if (r0)
+                {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 }   // namespace f4m_140c5a970
 
@@ -574,11 +666,19 @@ void* CreateEffect_140c5a9b0(void* a, void* b, void* c) {
 
 // @f4 0x140c5aa70
 namespace f4m_140c5aa70 {
-void FUN_140c50a00();
+class DetectLifeEffect {
+public:
+    // src: PC_PDB_2019 0x140c5aa70
+    virtual void Update(float afSecondsElapsed);
+};
 
-void FUN_140c5aa70(void)
+// src: PC_PDB_2019 0x140c50a00 ActiveEffect::DoStandardCustomSkillUsage
+void DoStandardCustomSkillUsage(DetectLifeEffect* apThis, float afSecondsElapsed);
+
+// src: PC_PDB_2019 0x140c5aa70
+void DetectLifeEffect::Update(float afSecondsElapsed)
 {
-    FUN_140c50a00();
+    DoStandardCustomSkillUsage(this, afSecondsElapsed);
     return;
 }
 }   // namespace f4m_140c5aa70
@@ -860,23 +960,28 @@ bool FUN_140c5aea0(ManagedObject* const& object)
 
 // @f4 0x140c5af00
 namespace f4m_140c5af00 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of DisarmEffect.  src: RTTI
 extern const void* const DAT_142d2e9d8[];
 
-struct CombatInventoryItem {
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class DisarmEffect {
+public:
     const void* const* vftable;
 
-    CombatInventoryItem* FUN_140c5af00();
+    DisarmEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
-// Base class constructor.
-void FUN_140c84180(CombatInventoryItem* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::FUN_140c5af00()
+// src: PC_PDB_2019 0x140c84180
+void StaggerEffect(DisarmEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+
+// src: PC_PDB_2019 0x140c5af00
+DisarmEffect::DisarmEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    FUN_140c84180(this);
+    StaggerEffect(this, apCaster, apSpell, apEffect);
     vftable = DAT_142d2e9d8;
-    return this;
 }
 }   // namespace f4m_140c5af00
 
@@ -908,38 +1013,60 @@ void* ScalarDeletingDestructor(DisarmEffect* object, unsigned int flags)
 
 // @f4 0x140c5afb0
 namespace f4m_140c5afb0 {
-struct Object;
+// src: PC_PDB_2019 0x140c5afb0
 
-struct Object
+class Actor;
+class MagicTarget;
+
+class Actor
 {
-	unsigned __int64 u0;
+public:
+	bool CanBeDisarmed() const;
+	unsigned short GetLevel() const;
 };
 
-unsigned __int64 FUN_140c6cc60(unsigned __int64);
-unsigned char FUN_140d8fc20(unsigned __int64);
-unsigned short FUN_140d79e90(unsigned __int64);
-unsigned char FUN_140c4e230(unsigned int, Object*);
-
-unsigned char FUN_140c5afb0(Object* apThis)
+class MagicTarget
 {
-	unsigned __int64 v0 = apThis->u0;
+public:
+	Actor* GetTargetAsActor();
+};
+
+struct ActiveEffectFactory
+{
+	struct CheckTargetArgs
+	{
+		MagicTarget* pTarget; // 00
+	};
+
+	static bool CheckTargetLevelMagnitude(int aiTargetLevel, CheckTargetArgs& arArgs);
+};
+
+class DisarmEffect
+{
+public:
+	static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+bool DisarmEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
+{
+	MagicTarget* v0 = arArgs.pTarget;
 	if (v0)
 	{
-	unsigned __int64 r0 = FUN_140c6cc60(v0);
-	if (r0)
-	{
-	unsigned char r1 = FUN_140d8fc20(r0);
-	if ((unsigned char)r1)
-	{
-	unsigned short r2 = FUN_140d79e90(r0);
-	unsigned char r3 = FUN_140c4e230((unsigned short)r2, apThis);
-	if ((unsigned char)r3)
-	{
-	return 1;
+		Actor* ptargetActor = v0->GetTargetAsActor();
+		if (ptargetActor)
+		{
+			bool r1 = ptargetActor->CanBeDisarmed();
+			if (r1)
+			{
+				unsigned short r2 = ptargetActor->GetLevel();
+				bool r3 = ActiveEffectFactory::CheckTargetLevelMagnitude((int)(unsigned short)r2, arArgs);
+				if (r3)
+				{
+					return true;
+				}
+			}
+		}
 	}
-	}
-	}
-	}
-	return 0;
+	return false;
 }
 }   // namespace f4m_140c5afb0

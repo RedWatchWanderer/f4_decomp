@@ -5,81 +5,106 @@
 
 // @f4 0x140c8a230
 namespace f4m_140c8a230 {
-struct Object_140c8a230
+class MagicCaster
 {
-    bool FUN_140c8a230() const;
+public:
+    bool GetIsReRelease() const;
 
-    uint8_t unk00[0x40];
-    float   value; // 0x40
+    uint8_t pad00[0x40];
+    float fNextTargetUpdate; // 0x40
 };
 
-// Whether the value is non-zero.
-bool Object_140c8a230::FUN_140c8a230() const
+// src: PC_PDB_2019 0x140c8a230
+bool MagicCaster::GetIsReRelease() const
 {
-    return value != 0.0f;
+    return this->fNextTargetUpdate != 0.0f;
 }
 }   // namespace f4m_140c8a230
 
 // @f4 0x140c8ac70
 namespace f4m_140c8ac70 {
-// src: RTTI (AbsorbEffect, virtual slot 27). True when the effect setting has flag bit 1, or when the target count
-// from FUN_14006d290 is zero and FUN_140c8abe0 does not object. Real name unknown.
 
-struct EffectSetting140c8ac70
-{
-    bool HasFlag1() const { return (flags >> 1) & 1; }
-
-    char unk00[0x70];
-    uint32_t flags;   // 70
-};
-
-int32_t FUN_14006d290(void* target);
-
-class AbsorbEffect
-{
+class EffectItem {
 public:
-    EffectSetting140c8ac70* FUN_140c4eb80();   // base effect setting
-    bool FUN_140c8abe0();
-    bool FUN_140c8ac70();
-
-    char unk00[0x50];
-    void* target;   // 50
+	int GetDuration() const;
 };
 
-bool AbsorbEffect::FUN_140c8ac70()
+class EffectSetting {
+public:
+	struct EffectSettingData {
+		uint32_t iFlags; // 0x00
+	};
+
+	char pad00[0x70];
+	EffectSettingData data; // 0x70
+
+	bool HasFlag1() const { return (data.iFlags >> 1) & 1; }
+};
+
+class ValueModifierEffect {
+public:
+	EffectSetting* QEffectSetting() const;
+	bool IsZeroDurationException() const;
+
+protected:
+	virtual bool ShouldModifyOnStart() const;
+
+public:
+	char pad08[0x50 - 0x8];
+	EffectItem* unk50; // 0x50
+};
+
+// src: PC_PDB_2019 0x140c8ac70
+bool ValueModifierEffect::ShouldModifyOnStart() const
 {
-    if (!FUN_140c4eb80()->HasFlag1()) {
-        if ((float)FUN_14006d290(target) != 0.0f || FUN_140c8abe0())
-            return false;
-    }
-    return true;
+	if (!QEffectSetting()->HasFlag1()) {
+		if ((float)unk50->GetDuration() != 0.0f || IsZeroDurationException())
+			return false;
+	}
+	return true;
 }
 }   // namespace f4m_140c8ac70
 
 // @f4 0x140c8ae20
 namespace f4m_140c8ae20 {
-// Resolves the effect's owner object.  src: traced callee
-extern "C" void* FUN_140c4eb80(void* pSelf);
 
-// Tests the effect's secondary condition.  src: traced callee
-extern "C" bool FUN_140c8abe0(void* pSelf);
+class EffectSetting;
 
-// The absorb effect object.  src: RTTI (AbsorbEffect)
-struct AbsorbEffect {
-    uint8_t m_pad000[0x70];
-    uint32_t m_uField70;   // +0x70
-    uint8_t m_pad074[8];
-    float m_fField7c;      // +0x7c
+struct EffectSettingData
+{
+    unsigned int flags; // 00
 };
 
-// Tests whether the effect should be absorbed.  src: RTTI (AbsorbEffect,
-// virtual slot 29)
-bool FUN_140c8ae20(AbsorbEffect* self)
+class EffectSettingFull
 {
-    AbsorbEffect* pOwner = (AbsorbEffect*)FUN_140c4eb80(self);
+public:
+    unsigned char   pad00[0x70]; // 00
+    EffectSettingData data;      // 70
+};
 
-    uint8_t bit = (uint8_t)(pOwner->m_uField70 >> 1) & 1;
-    if (bit || (self->m_fField7c == 0.0f && !FUN_140c8abe0(self)))
+EffectSetting* QEffectSetting(const void* self); // 0x140c4eb80
+bool IsZeroDurationException(const void* self);  // 0x140c8abe0
+
+class ValueModifierEffect
+{
+public:
+    // vptr at 0x00
+    unsigned char pad08[0x68]; // 08
+    unsigned int  m_uField70;  // 70
+    unsigned char pad74[0x08]; // 74
+    float         m_fField7c;  // 7C
+
+protected:
+    // src: PC_PDB_2019 0x140c8ae20
+    virtual bool ShouldModifyOnUpdate() const;
+};
+
+bool ValueModifierEffect::ShouldModifyOnUpdate() const
+{
+    EffectSettingFull* pOwner = (EffectSettingFull*)QEffectSetting(this);
+
+    unsigned char bit = (unsigned char)(pOwner->data.flags >> 1) & 1;
+    if (bit || (this->m_fField7c == 0.0f && !IsZeroDurationException(this)))
         return false;
 
     return true;

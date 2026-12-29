@@ -238,20 +238,41 @@ void GrenadeProjectile::UpdateImpl(float delta)
 
 // @f4 0x140fb9580
 namespace f4m_140fb9580 {
-// src: reasoned layout from this function: the projectile's data (flags at +0xC0, bit 2; a float at +0xE0)
-struct GrenadeProjectileData {
-    uint8_t unk00[0xc0];
-    uint32_t flags;    // C0
-    uint8_t unkC4[0x1c];
-    float unkE0;       // E0
+struct BGSProjectileData {
+    uint32_t iFlags;              // 00
+    uint8_t pad04[0x1c];
+    float fExplosionProximity;    // 20
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
+    bool TestFlag(uint32_t bit) const throw() { return (iFlags >> bit) & 1; }
+};
+
+class BGSProjectile {
+public:
+    uint8_t pad00[0xc0];
+    BGSProjectileData Data;       // C0
 };
 
 class NiAVObject;
+class TESObjectREFR;
 
-// src: RTTI (.?AVGrenadeProjectile@@, a Projectile); slot 140 gives its 3D node
-class GrenadeProjectileView {
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+struct hknpMotionPropertiesId {
+    enum Preset : int {
+        PRESET_STATIC = 0,
+    };
+};
+
+class bhkWorld {
+public:
+    static bool SetMotion(NiAVObject* apObject, hknpMotionPropertiesId::Preset aeType, bool abRecurse, bool abForce, bool abAllowActivate);
+};
+
+class Projectile {
 public:
     virtual void v000();
     virtual void v001();
@@ -393,27 +414,105 @@ public:
     virtual void v137();
     virtual void v138();
     virtual void v139();
-    virtual NiAVObject* v140();
+    virtual NiAVObject* Get3D();
+    virtual void v141();
+    virtual void v142();
+    virtual void v143();
+    virtual void v144();
+    virtual void v145();
+    virtual void v146();
+    virtual void v147();
+    virtual void v148();
+    virtual void v149();
+    virtual void v150();
+    virtual void v151();
+    virtual void v152();
+    virtual void v153();
+    virtual void v154();
+    virtual void v155();
+    virtual void v156();
+    virtual void v157();
+    virtual void v158();
+    virtual void v159();
+    virtual void v160();
+    virtual void v161();
+    virtual void v162();
+    virtual void v163();
+    virtual void v164();
+    virtual void v165();
+    virtual void v166();
+    virtual void v167();
+    virtual void v168();
+    virtual void v169();
+    virtual void v170();
+    virtual void v171();
+    virtual void v172();
+    virtual void v173();
+    virtual void v174();
+    virtual void v175();
+    virtual void v176();
+    virtual void v177();
+    virtual void v178();
+    virtual void v179();
+    virtual void v180();
+    virtual void v181();
+    virtual void v182();
+    virtual void v183();
+    virtual void v184();
+    virtual void v185();
+    virtual void v186();
+    virtual void v187();
+    virtual void v188();
+    virtual void v189();
+    virtual void v190();
+    virtual void v191();
+    virtual void v192();
+    virtual void v193();
+    virtual void v194();
+    virtual void v195();
+    virtual void v196();
+    virtual void v197();
+    virtual void v198();
+    virtual void v199();
+    virtual void v200();
+    virtual void v201();
+    virtual void v202();
+    virtual void v203();
+    virtual void v204();
+    virtual void v205();
+    virtual void v206();
+    virtual void v207();
+    virtual void v208();
+    virtual void v209();
+    virtual void v210();
+    virtual void v211();
+    virtual void v212();
+    virtual void v213();
 
-    uint8_t unk008[0x170];
-    void* unk178;   // 178
+    BGSProjectile* GetProjectileBase() const;
+    void Kill();
+
+    uint8_t pad008[0x170];
+    NiPointer<TESObjectREFR> spDroppedRefr;  // 178
+
+protected:
+    void DropRef();
 };
 
-GrenadeProjectileData* FUN_140fce280(GrenadeProjectileView* grenade);                       // the projectile's data
-void FUN_141d70e90(NiAVObject* node, uint32_t a, bool b, void* c, bool d);                    // updates the node
-void FUN_140fd3a20(GrenadeProjectileView* grenade);                                         // a step when +0x178 is set
-void FUN_140fcb600(GrenadeProjectileView* grenade);                                         // the next step
+class GrenadeProjectile : public Projectile {
+public:
+    virtual void ReportHavokDeactivation();
+};
 
-// src: RTTI (slot 214 of GrenadeProjectile's vtable); the function's name is not known. Updates the 3D node when
-// the data has bit 2 and a positive +0xE0, then runs the two steps when +0x178 is set.
-void FUN_140fb9580(GrenadeProjectileView* grenade)
+// src: PC_PDB_2019 0x140fb9580
+void GrenadeProjectile::ReportHavokDeactivation()
 {
-    if (FUN_140fce280(grenade)->TestFlag(2) && 0.0f < FUN_140fce280(grenade)->unkE0) {
-        FUN_141d70e90(grenade->v140(), 0, true, 0, true);
+    if (GetProjectileBase()->Data.TestFlag(2) && 0.0f < GetProjectileBase()->Data.fExplosionProximity) {
+        bhkWorld::SetMotion(Get3D(), hknpMotionPropertiesId::PRESET_STATIC, true, false, true);
     }
-    if (grenade->unk178) {
-        FUN_140fd3a20(grenade);
-        FUN_140fcb600(grenade);
+    if (spDroppedRefr.m_pObject) {
+        DropRef();
+        Kill();
     }
 }
 }   // namespace f4m_140fb9580

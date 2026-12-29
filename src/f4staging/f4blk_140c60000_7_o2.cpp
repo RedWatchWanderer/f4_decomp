@@ -68,32 +68,32 @@ bool MagicCaster::TestProjectilePlacement(const EffectItem& effect, const bhkPic
 
 // @f4 0x140c67cd0
 namespace f4m_140c67cd0 {
-// Adjusts an active effect, when there is one, with a value and an option.
+// Adjusts an active effect, when there is one, with an effect strength and a hostile-only flag.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect)
 class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    void FUN_140c4e780(float value, bool option);   // adjusts the effect
+    void Adjust(float afEffectStrength, bool abAdjustOnlyHostileEffectiveness);
 };
 
-// src: RTTI (MagicCaster)
 class MagicCaster
 {
 public:
     virtual ~MagicCaster();
-    void FUN_140c67cd0(ActiveEffect* effect, float value, bool option);
+
+protected:
+    virtual void AdjustActiveEffect(ActiveEffect* apActiveEffect, float afEffectStrength,
+                                    bool abAdjustOnlyHostileEffectiveness);
 };
 
-void MagicCaster::FUN_140c67cd0(ActiveEffect* effect, float value, bool option)
+// src: PC_PDB_2019 0x140c67cd0
+void MagicCaster::AdjustActiveEffect(ActiveEffect* apActiveEffect, float afEffectStrength,
+                                     bool abAdjustOnlyHostileEffectiveness)
 {
-    if (effect)
-        effect->FUN_140c4e780(value, option);
+    if (apActiveEffect)
+        apActiveEffect->Adjust(afEffectStrength, abAdjustOnlyHostileEffectiveness);
 }
 }   // namespace f4m_140c67cd0
 

@@ -9,31 +9,53 @@
 
 // @f4 0x140c50000
 namespace f4m_140c50000 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140c50000(char* arg0)
+class NiPoint3;
+
+class ActiveEffect
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x10)))[30]((arg0 + 0x10));
+public:
+    char pad00[0x10];
+    char HitEffectController[0x20]; // 0x10
+
+    // src: PC_PDB_2019 0x140c50000
+    void SetExplosionLocation(const NiPoint3& arExplosionLocation);
+};
+
+void ActiveEffect::SetExplosionLocation(const NiPoint3& /*arExplosionLocation*/)
+{
+    char* value1 = *reinterpret_cast<char**>(HitEffectController);
+    (*reinterpret_cast<void (***)(char*)>(HitEffectController))[30](HitEffectController);
 }
 }   // namespace f4m_140c50000
 
 // @f4 0x140c50020
 namespace f4m_140c50020 {
-void FUN_140c4e610();
+class ActiveEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c4e610
+    void StopHitEffects();
+
+    char pad00[0x58];
+    void* pTarget; // 0x58
+
+    // src: PC_PDB_2019 0x140c50020
+    void ClearTarget();
+};
+
 extern char* DAT_1458cf080;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c50020(char* arg0)
+void ActiveEffect::ClearTarget()
 {
     char* value1 = DAT_1458cf080;
     uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x100D));
     if (value2 == 0) {
-        FUN_140c4e610();
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x58));
+        StopHitEffects();
+        void* value4 = pTarget;
         if (value4 != 0) {
-            char* value5 = *reinterpret_cast<char**>(arg0);
-            (*reinterpret_cast<void (***)(char*)>(arg0))[21](arg0);
-            *reinterpret_cast<char**>((arg0 + 0x58)) = 0;
+            char* value5 = *reinterpret_cast<char**>(this);
+            (*reinterpret_cast<void (***)(char*)>(this))[21]((char*)this);
+            pTarget = 0;
         }
     }
 }
@@ -41,48 +63,53 @@ void FUN_140c50020(char* arg0)
 
 // @f4 0x140c50070
 namespace f4m_140c50070 {
-class ActiveEffect;
+class ActiveEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c50070
+    virtual void ClearTargetImpl();
+};
 
-// src: RTTI (slot 21 of ActiveEffect's vtable, shared with 16 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c50070(ActiveEffect* object)
+// src: RTTI (slot 21 of ActiveEffect's vtable, shared with 16 other vtables).
+void ActiveEffect::ClearTargetImpl()
 {
 }
 }   // namespace f4m_140c50070
 
 // @f4 0x140c50150
 namespace f4m_140c50150 {
-// Whether the effect may finish: when none of the flag bits 0x60 is set, when bit 15 is set, or when the object at
-// +0x48 passes FUN_1400779a0.
+// Whether the effect may finish: when none of the flag bits 0x60 is set, when bit 15 is set, or when the spell is permanent.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// The object at +0x48 of an active effect (its type is not named by an allowed source)
-class ActiveEffectObject048
+class MagicItem
 {
 public:
-    bool FUN_1400779a0() const;
+    // src: PC_PDB_2019 0x1400779a0
+    bool IsPermanent() const;
 };
 
-// src: RTTI (ActiveEffect); fields are named by their offset
+// src: RTTI (ActiveEffect)
 class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
 
-    bool IsBitClear(uint32_t bit) const { return (~(unknown084 >> bit) & 1) != 0; }
-    bool FUN_140c50150() const;
+    bool IsBitClear(unsigned int bit) const { return (~(uiFlags >> bit) & 1) != 0; }
 
-    unsigned char unknown008[0x40];
-    ActiveEffectObject048* unknown048;   // 048
-    unsigned char unknown050[0x34];
-    uint32_t unknown084;                 // 084 (flags)
+protected:
+    // src: PC_PDB_2019 0x140c50150
+    virtual bool CanFinish() const;
+
+public:
+    unsigned char pad08[0x40];
+    MagicItem* pSpell;   // 0x48
+    unsigned char pad50[0x34];
+    unsigned int uiFlags; // 0x84
 };
 
-bool ActiveEffect::FUN_140c50150() const
+bool ActiveEffect::CanFinish() const
 {
-    if (!(unknown084 & 0x60) || !IsBitClear(15) || unknown048->FUN_1400779a0())
+    if (!(uiFlags & 0x60) || !IsBitClear(15) || pSpell->IsPermanent())
         return true;
     return false;
 }
@@ -164,7 +191,9 @@ void ActiveEffect::StartSound() {
 
 // @f4 0x140c50990
 namespace f4m_140c50990 {
-class EffectHandle {
+class TESObjectREFR;
+
+class ActiveEffectReferenceEffectController {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -178,33 +207,37 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void* GetPrimary();
-    virtual void* GetSecondary();
+    virtual void* GetHitEffectArt();
+    virtual void* GetHitEffectShader();
 };
 
-class Owner {
+class ActiveEffect {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void* GetTarget();
+    virtual TESObjectREFR* GetVisualsTarget();
 
     uint64_t unk08;
-    EffectHandle handle;
+    ActiveEffectReferenceEffectController HitEffectController;
+
+protected:
+    // src: PC_PDB_2019 0x140c50990
+    void StartHitEffects();
 };
 
-bool FUN_140ea3fe0(Owner* owner);
-void FUN_140c7d790(EffectHandle* handle, void* target);
-void FUN_140d59100(void* manager, Owner* owner);
+bool PlayerCharacter__AllowHitEffects(const ActiveEffect& arEffect);
+void ActiveEffectReferenceEffectController__SetTarget(ActiveEffectReferenceEffectController* handle, TESObjectREFR* apTarget);
+void TaskQueueInterface__QueueMHEInstantiateHitEffects(void* manager, ActiveEffect* apTarget);
 extern void* DAT_145ac64f0;
 
-// When the handle holds something and the owner is ready, rebinds the handle to the owner's target and notifies the manager.
-void FUN_140c50990(Owner* owner) {
-    if (owner->handle.GetPrimary() || owner->handle.GetSecondary()) {
-        if (FUN_140ea3fe0(owner)) {
-            FUN_140c7d790(&owner->handle, owner->GetTarget());
-            FUN_140d59100(DAT_145ac64f0, owner);
+void ActiveEffect::StartHitEffects() {
+    if (this->HitEffectController.GetHitEffectArt() || this->HitEffectController.GetHitEffectShader()) {
+        if (PlayerCharacter__AllowHitEffects(*this)) {
+            TESObjectREFR* v2 = this->GetVisualsTarget();
+            ActiveEffectReferenceEffectController__SetTarget(&this->HitEffectController, v2);
+            TaskQueueInterface__QueueMHEInstantiateHitEffects(DAT_145ac64f0, this);
         }
     }
 }
@@ -212,9 +245,14 @@ void FUN_140c50990(Owner* owner) {
 
 // @f4 0x140c50c20
 namespace f4m_140c50c20 {
-class ActiveEffect;
+class ActiveEffect
+{
+protected:
+    // src: PC_PDB_2019 0x140c50c20
+    virtual bool CheckCustomSkillUseConditions() const;
+};
 
-bool FUN_140c50c20(const ActiveEffect*)
+bool ActiveEffect::CheckCustomSkillUseConditions() const
 {
     return true;
 }
@@ -222,7 +260,14 @@ bool FUN_140c50c20(const ActiveEffect*)
 
 // @f4 0x140c50c30
 namespace f4m_140c50c30 {
-float FUN_140c50c30()
+class ActiveEffect {
+public:
+protected:
+    virtual float GetCustomSkillUseMagnitudeMultiplier(float) const;
+};
+
+// src: PC_PDB_2019 0x140c50c30
+float ActiveEffect::GetCustomSkillUseMagnitudeMultiplier(float /*__formal*/) const
 {
     return 1.0f;
 }

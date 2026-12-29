@@ -40,17 +40,28 @@ uint32_t FUN_141083050() {
 namespace f4m_141083090 {
 extern uint32_t DAT_145ad8114, DAT_145ad8110;
 extern const char DAT_142d5d7c8[];
-uint32_t FUN_14108a550(const char* typeName);
 
+class CombatObjectBase {
+public:
+    static unsigned int GenerateClassType(const char* apClassName);
+};
+
+class CombatMagicCasterTargetEffect {
+public:
+    static unsigned int GetClassType();
+};
+
+// src: PC_PDB_2019 0x141083090
 // src: string CombatMagicCasterTargetEffect; caches the registered type ID.
-uint32_t FUN_141083090() {
+unsigned int CombatMagicCasterTargetEffect::GetClassType()
+{
     if (!(DAT_145ad8114 & 1)) {
         DAT_145ad8114 |= 1;
-        return DAT_145ad8110 = FUN_14108a550(DAT_142d5d7c8);
+        return DAT_145ad8110 = CombatObjectBase::GenerateClassType(DAT_142d5d7c8);
     }
     return DAT_145ad8110;
 }
-}   // namespace f4m_141083090
+} // namespace f4m_141083090
 
 // @f4 0x1410830d0
 namespace f4m_1410830d0 {

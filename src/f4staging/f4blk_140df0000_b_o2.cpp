@@ -1483,42 +1483,72 @@ bool FUN_140dfbd00(void* owner, CallerArg* arg) {
 
 // @f4 0x140dfbd70
 namespace f4m_140dfbd70 {
-extern "C" void FUN_140e25ba0(void* self, void* a, float* out);
-extern "C" void FUN_140e25c40(void* self, void* a, float value);
+class ActorValueInfo;
 
-struct Cls_140dfbd70 {
-    void* unk00;
-    void* unk08;
-    float unk10;
+class ActorValueStorage {
+public:
+    bool GetBaseValueAt(const ActorValueInfo& arInfo, float& arResult) const;
+    void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-extern "C" float FUN_140dfbd70(Cls_140dfbd70* self)
+class Actor {
+public:
+    char pad000[0x338];
+    ActorValueStorage AVStorage;
+};
+
+class ModBaseActorValueFunctor {
+public:
+    float operator()();
+
+    Actor* pOwner;
+    const ActorValueInfo* pInfo;
+    float fDelta;
+};
+
+// src: PC_PDB_2019 0x140dfbd70
+float ModBaseActorValueFunctor::operator()()
 {
-    float local = 0.0f;
-    FUN_140e25ba0(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, &local);
-    float value = local + self->unk10;
-    FUN_140e25c40(static_cast<uint8_t*>(self->unk00) + 0x338, self->unk08, value);
-    return value - local;
+    float foldBase = 0.0f;
+    pOwner->AVStorage.GetBaseValueAt(*pInfo, foldBase);
+    float fnewBase = foldBase + fDelta;
+    pOwner->AVStorage.SetBaseActorValue(*pInfo, fnewBase);
+    return fnewBase - foldBase;
 }
 }   // namespace f4m_140dfbd70
 
 // @f4 0x140dfbde0
 namespace f4m_140dfbde0 {
-extern "C" void FUN_140e25ba0(void* self, void* a, float* out);
-extern "C" void FUN_140e25c40(void* self, void* a, float b);
+class ActorValueInfo;
 
-struct Cls_140dfbde0 {
-    void* ptr00;
-    void* ptr08;
-    float f10;
+class ActorValueStorage {
+public:
+    bool GetBaseValueAt(const ActorValueInfo& arInfo, float& arResult) const;
+    void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-extern "C" float FUN_140dfbde0(Cls_140dfbde0* self)
+class Actor {
+public:
+    char pad000[0x338];
+    ActorValueStorage AVStorage;
+};
+
+class SetBaseActorValueFunctor {
+public:
+    float operator()();
+
+    Actor* pOwner;
+    const ActorValueInfo* pInfo;
+    float fNewValue;
+};
+
+// src: PC_PDB_2019 0x140dfbde0
+float SetBaseActorValueFunctor::operator()()
 {
-    float local = 0.0f;
-    FUN_140e25ba0(reinterpret_cast<uint8_t*>(self->ptr00) + 0x338, self->ptr08, &local);
-    FUN_140e25c40(reinterpret_cast<uint8_t*>(self->ptr00) + 0x338, self->ptr08, self->f10);
-    return self->f10 - local;
+    float foldValue = 0.0f;
+    pOwner->AVStorage.GetBaseValueAt(*pInfo, foldValue);
+    pOwner->AVStorage.SetBaseActorValue(*pInfo, fNewValue);
+    return fNewValue - foldValue;
 }
 }   // namespace f4m_140dfbde0
 

@@ -6,35 +6,80 @@
 
 // @f4 0x140fd0840
 namespace f4m_140fd0840 {
-void FUN_140fd0850();
+class MagicCaster;
 
-void FUN_140fd0840(void)
+namespace MagicSystem
 {
-    FUN_140fd0850();
-    return;
+    enum CastingSource : int;
+}
+
+class Projectile
+{
+public:
+    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
+    MagicCaster* DetermineMagicCaster() const;
+};
+
+// src: PC_PDB_2019 0x140fd0840
+MagicCaster* Projectile::GetMagicCaster(MagicSystem::CastingSource)
+{
+    return DetermineMagicCaster();
 }
 }   // namespace f4m_140fd0840
 
 // @f4 0x140fd0a10
 namespace f4m_140fd0a10 {
-extern "C" void* FUN_141d7f660(void* self);
 extern "C" __m128 DAT_145ad6f50;
 
-struct Cls_140fd0a10 {
-    uint8_t unk00[0x170];
-    void* ptr170;
+class NiPoint3A {
+public:
+    float x;
+    float y;
+    float z;
+    float w;
 };
 
-extern "C" void FUN_140fd0a10(Cls_140fd0a10* self, __m128* out)
+class hkTransformf {
+public:
+    uint8_t pad00[0x30];
+    float m_translation[4]; // +0x30
+};
+
+class hknpBody {
+public:
+    hkTransformf m_transform; // +0x0
+};
+
+class bhkNPCollisionObject {
+public:
+    const hknpBody* GetBody() const;
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+class Projectile {
+public:
+    uint8_t pad00[0x170];
+    NiPointer<bhkNPCollisionObject> spCollisionObject; // +0x170
+
+    void GetPosition(NiPoint3A& aptLoc);
+};
+
+// src: PC_PDB_2019 0x140fd0a10
+void Projectile::GetPosition(NiPoint3A& aptLoc)
 {
-    void* p = self->ptr170;
+    bhkNPCollisionObject* p = spCollisionObject.m_pObject;
     if (p != nullptr) {
-        void* r = FUN_141d7f660(p);
+        const hknpBody* r = p->GetBody();
         if (r != nullptr) {
-            void* r2 = FUN_141d7f660(self->ptr170);
-            __m128 v = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(r2) + 0x30));
+            const hknpBody* r2 = spCollisionObject.m_pObject->GetBody();
+            __m128 v = _mm_load_ps(r2->m_transform.m_translation);
             v = _mm_mul_ps(v, DAT_145ad6f50);
-            _mm_store_ps(reinterpret_cast<float*>(out), v);
+            _mm_store_ps(reinterpret_cast<float*>(&aptLoc), v);
         }
     }
 }
@@ -42,18 +87,30 @@ extern "C" void FUN_140fd0a10(Cls_140fd0a10* self, __m128* out)
 
 // @f4 0x140fd0a70
 namespace f4m_140fd0a70 {
-void FUN_14040bf90();
-
-void FUN_140fd0a70(void)
+class TESObjectREFR
 {
-    FUN_14040bf90();
-    return;
+public:
+    void SetAngleOnReferenceZ(float afz);
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+    void SetHeading(float afAngle);
+};
+
+// src: PC_PDB_2019 0x140fd0a70
+void Projectile::SetHeading(float afAngle)
+{
+    SetAngleOnReferenceZ(afAngle);
 }
 }   // namespace f4m_140fd0a70
 
 // @f4 0x140fd0c20
 namespace f4m_140fd0c20 {
-class DispatchInterface140fd0c20_13 {
+class NiAVObject;
+
+class bhkNPCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
     virtual void ReservedSlot1() = 0;
@@ -95,26 +152,54 @@ public:
     virtual void ReservedSlot37() = 0;
     virtual void ReservedSlot38() = 0;
     virtual void ReservedSlot39() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void SetSceneGraphObject() = 0;
 };
-uint64_t FUN_141d71220(uint64_t, uint32_t, uint8_t, uint32_t);
-uint64_t FUN_141d70e90(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
-uint64_t FUN_140fd0c20(uint64_t arg1, uint64_t arg2)
+struct hknpMotionPropertiesId {
+    enum Preset : int {
+        PRESET_KEYFRAMED = 2,
+    };
+};
+
+class bhkWorld {
+public:
+    static bool EnableCollision(NiAVObject* apObject, bool abEnable, bool abRecurse, bool abForce);
+    static bool SetMotion(NiAVObject* apObject, hknpMotionPropertiesId::Preset aeType, bool abRecurse, bool abForce, bool abAllowActivate);
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+class Projectile {
+public:
+    uint8_t pad00[0x170];
+    NiPointer<bhkNPCollisionObject> spCollisionObject; // +0x170
+
+    void HandleNew3D(NiAVObject* ap3D);
+};
+
+// src: PC_PDB_2019 0x140fd0c20
+void Projectile::HandleNew3D(NiAVObject* ap3D)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    reinterpret_cast<DispatchInterface140fd0c20_13*>(value1)->Invoke();
-    FUN_141d71220(arg2, 0, 1, 0);
-    const uint64_t callResult3 = FUN_141d70e90(arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
-    return callResult3;
+    spCollisionObject.m_pObject->SetSceneGraphObject();
+    bhkWorld::EnableCollision(ap3D, false, true, false);
+    bhkWorld::SetMotion(ap3D, hknpMotionPropertiesId::PRESET_KEYFRAMED, true, false, true);
 }
 }   // namespace f4m_140fd0c20
 
 // @f4 0x140fd0c70
 namespace f4m_140fd0c70 {
-class FlameProjectile;
+class Projectile
+{
+public:
+    virtual bool GetKillOnCollision() const;
+};
 
-bool FUN_140fd0c70(const FlameProjectile*)
+// src: PC_PDB_2019 0x140fd0c70
+bool Projectile::GetKillOnCollision() const
 {
     return true;
 }
@@ -122,9 +207,14 @@ bool FUN_140fd0c70(const FlameProjectile*)
 
 // @f4 0x140fd0c80
 namespace f4m_140fd0c80 {
-class BarrierProjectile;
+class Projectile
+{
+public:
+    virtual bool ShouldBeLimited() const;
+};
 
-bool FUN_140fd0c80(const BarrierProjectile*)
+// src: PC_PDB_2019 0x140fd0c80
+bool Projectile::ShouldBeLimited() const
 {
     return false;
 }
@@ -132,9 +222,14 @@ bool FUN_140fd0c80(const BarrierProjectile*)
 
 // @f4 0x140fd0c90
 namespace f4m_140fd0c90 {
-class ArrowProjectile;
+class Projectile
+{
+public:
+    virtual bool TargetsWholeBody() const;
+};
 
-bool FUN_140fd0c90(const ArrowProjectile*)
+// src: PC_PDB_2019 0x140fd0c90
+bool Projectile::TargetsWholeBody() const
 {
     return false;
 }
@@ -142,51 +237,67 @@ bool FUN_140fd0c90(const ArrowProjectile*)
 
 // @f4 0x140fd0ca0
 namespace f4m_140fd0ca0 {
-struct Object;
-
-struct Object
+class Projectile
 {
-	char pad00[0x120];
-	unsigned int u120;
-	char pad124[0x13c];
-	unsigned __int64 u260;
+public:
+    struct ImpactsArray
+    {
+        char pad00[0x10];
+        unsigned int iSize;
+    };
+
+    virtual bool GetAllowMovement() const;
+
+    char pad08[0x108];
+    ImpactsArray ImpactsA;
+    char pad124[0x13c];
+    unsigned __int64 uiFlags;
 };
 
-
-
-unsigned char FUN_140fd0ca0(Object* apThis)
+// src: PC_PDB_2019 0x140fd0ca0
+bool Projectile::GetAllowMovement() const
 {
-	unsigned int v0 = apThis->u120;
-	if (v0)
-	{
-	unsigned __int64 v1 = apThis->u260 >> 0x26;
-	if (!((unsigned char)(v1) & 1) || v0 >= 3)
-	{
-	return 0;
-	}
-	}
-	return 1;
+    unsigned int iSize = ImpactsA.iSize;
+    if (iSize)
+    {
+        unsigned __int64 v1 = uiFlags >> 0x26;
+        if (!((unsigned char)(v1) & 1) || iSize >= 3)
+        {
+            return false;
+        }
+    }
+    return true;
 }
 }   // namespace f4m_140fd0ca0
 
 // @f4 0x140fd0cd0
 namespace f4m_140fd0cd0 {
-struct Object_140fd0cd0
-{
-    bool FUN_140fd0cd0();
+class TESObjectCELL;
 
-    uint8_t  unk000[0xb8];
-    void*    unkB8; // 0xb8
-    uint8_t  unkC0[0x60];
-    uint32_t unk120; // 0x120
-    uint8_t  unk124[0x13c];
-    uint64_t flags; // 0x260
+class Projectile
+{
+public:
+    struct ImpactsArray
+    {
+        uint8_t pad00[0x10];
+        uint32_t iSize;
+    };
+
+    bool ShouldBeRemoved() const;
+
+    uint8_t pad000[0xb8];
+    TESObjectCELL* pParentCell; // 0xb8
+    uint8_t pad0C0[0x50];
+    ImpactsArray ImpactsA;      // 0x110 (iSize at 0x120)
+    uint8_t pad124[0x13c];
+    uint64_t uiFlags;           // 0x260
 };
 
-bool Object_140fd0cd0::FUN_140fd0cd0()
+// src: PC_PDB_2019 0x140fd0cd0
+bool Projectile::ShouldBeRemoved() const
 {
     uint64_t f;
-    return !unkB8 || ((f = flags, (uint8_t)(f >> 25) & 1) && (!unk120 || ((uint8_t)(f >> 22) & 1)));
+    return !pParentCell || ((f = uiFlags, (uint8_t)(f >> 25) & 1) && (!ImpactsA.iSize || ((uint8_t)(f >> 22) & 1)));
 }
 }   // namespace f4m_140fd0cd0
 
@@ -202,41 +313,72 @@ void CopyDword18CTo0And190To4And194To8(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x140fd0d40
 namespace f4m_140fd0d40 {
-extern "C" float FUN_142936c7a(float x);
-extern "C" float FUN_142936c80(float x);
+float cosf(float x);
+float sinf(float x);
 extern "C" const __m128 DAT_142c49190;
 
-struct Cls_140fd0d40 {
-    uint8_t unk00[0xc0];
-    float unk_c0;
-    uint8_t unk_c4[4];
-    float unk_c8;
-    uint8_t unk_cc[0xc0];
-    float unk_18c;
-    float unk_190;
-    float unk_194;
-    uint8_t unk_198[0x84];
-    float unk_21c;
+class NiPoint3 {
+public:
+    float x;
+    float y;
+    float z;
 };
 
-extern "C" void FUN_140fd0d40(Cls_140fd0d40* self)
+struct BGSProjectileData {
+    uint8_t pad00[0x8];
+    float fSpeed; // +0x8
+};
+
+class BGSProjectile {
+public:
+    uint8_t pad00[0xc0];
+    BGSProjectileData Data; // +0xc0
+};
+
+struct OBJ_REFR {
+    NiPoint3 Angle; // +0x0
+    uint8_t pad0c[0x14];
+    BGSProjectile* pObjectReference; // +0x20
+};
+
+class Projectile;
+
+struct ProjectileVtbl {
+    void (*pad00[0xd4])();
+    float (*GetWeaponSpeedMult)(Projectile*);
+};
+
+class Projectile {
+public:
+    ProjectileVtbl* vtbl; // +0x0
+    uint8_t pad08[0xb8];
+    OBJ_REFR data; // +0xc0
+    uint8_t pade8[0xa4];
+    NiPoint3 Velocity; // +0x18c
+    uint8_t pad198[0x84];
+    float fSpeedMult; // +0x21c
+
+    void CalcVelocityVector();
+};
+
+// src: PC_PDB_2019 0x140fd0d40
+void Projectile::CalcVelocityVector()
 {
-    float* p = *reinterpret_cast<float**>(reinterpret_cast<uint8_t*>(self) + 0xe0);
-    float f6 = p[0x32];
-    void** vtbl = *reinterpret_cast<void***>(self);
-    float v = reinterpret_cast<float(*)(void*)>(vtbl[0xd4])(self);
-    __m128 x8 = _mm_load_ss(&self->unk_c0);
+    BGSProjectile* p = data.pObjectReference;
+    float f6 = p->Data.fSpeed;
+    float v = vtbl->GetWeaponSpeedMult(this);
+    __m128 x8 = _mm_load_ss(&data.Angle.x);
     x8 = _mm_xor_ps(x8, DAT_142c49190);
-    float x9 = v * f6;
-    x9 = x9 * self->unk_21c;
-    float c = FUN_142936c7a(_mm_cvtss_f32(x8));
-    float f6b = self->unk_c8;
-    float x7 = c * x9;
-    float s = FUN_142936c80(f6b);
-    self->unk_18c = s * x7;
-    float c2 = FUN_142936c7a(f6b);
-    self->unk_190 = c2 * x7;
-    float s2 = FUN_142936c80(_mm_cvtss_f32(x8));
-    self->unk_194 = s2 * x9;
+    float fspeed = v * f6;
+    fspeed = fspeed * fSpeedMult;
+    float c = cosf(_mm_cvtss_f32(x8));
+    float f6b = data.Angle.z;
+    float fhorizontalVelocity = c * fspeed;
+    float s = sinf(f6b);
+    Velocity.x = s * fhorizontalVelocity;
+    float c2 = cosf(f6b);
+    Velocity.y = c2 * fhorizontalVelocity;
+    float s2 = sinf(_mm_cvtss_f32(x8));
+    Velocity.z = s2 * fspeed;
 }
 }   // namespace f4m_140fd0d40

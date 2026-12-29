@@ -340,11 +340,19 @@ uint32_t BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::AddUninitial
 
 // @f4 0x1405734c0
 namespace f4m_1405734c0 {
-class BGSPerkEntry;
+// src: PC_PDB_2019 0x1405734c0
+class BGSObjectInstance;
+struct ConditionCheckParams;
 
-bool FUN_1405734c0(const BGSPerkEntry*)
+class BGSPerkEntry
 {
-    return false;
+public:
+	virtual bool CheckConditionFilters(unsigned int aiNumFilterForms, BGSObjectInstance** apFilterForms, ConditionCheckParams& arConditionParams);
+};
+
+bool BGSPerkEntry::CheckConditionFilters(unsigned int /*aiNumFilterForms*/, BGSObjectInstance** /*apFilterForms*/, ConditionCheckParams& /*arConditionParams*/)
+{
+	return false;
 }
 }   // namespace f4m_1405734c0
 
@@ -452,8 +460,14 @@ void Container_140573560::FUN_140573560(bool freeMemory)
 
 // @f4 0x1405735d0
 namespace f4m_1405735d0 {
-// Does nothing (an empty override or callback).
-void FUN_1405735d0()
+// src: PC_PDB_2019 0x1405735d0
+class BGSPerkEntry
+{
+public:
+	virtual void ClearData();
+};
+
+void BGSPerkEntry::ClearData()
 {
 }
 }   // namespace f4m_1405735d0
@@ -619,47 +633,78 @@ void* FUN_140573740(UnkObject* self) {
 
 // @f4 0x140573750
 namespace f4m_140573750 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
+// src: PC_PDB_2019 0x140573750
+struct EntryPointPerkEntryData
+{
+	unsigned char cEntryPoint;
+	unsigned char cFunction;
+	unsigned char cNumConditions;
 };
 
-unsigned int FUN_140573750(UnkObject* self) {
-    return self->unk11;
+class BGSEntryPointPerkEntry
+{
+public:
+	virtual unsigned char GetFunction();
+
+	char pad08[0x8];
+	EntryPointPerkEntryData Data;
+};
+
+unsigned char BGSEntryPointPerkEntry::GetFunction()
+{
+	return this->Data.cFunction;
 }
 }   // namespace f4m_140573750
 
 // @f4 0x140573760
 namespace f4m_140573760 {
-class BGSPerkEntry;
-
-bool FUN_140573760(const BGSPerkEntry*)
+// src: PC_PDB_2019 0x140573760
+class BGSPerkEntry
 {
-    return false;
+public:
+	virtual unsigned char GetFunction();
+};
+
+unsigned char BGSPerkEntry::GetFunction()
+{
+	return 0;
 }
 }   // namespace f4m_140573760
 
 // @f4 0x140573770
 namespace f4m_140573770 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+// src: PC_PDB_2019 0x140573770
+class BGSEntryPointFunctionData;
+
+class BGSEntryPointPerkEntry
+{
+public:
+	virtual void* GetFunctionData();
+
+	char pad08[0x10];
+	BGSEntryPointFunctionData* pFunctionData;
 };
 
-void* FUN_140573770(UnkObject* self) {
-    return self->unk18;
+void* BGSEntryPointPerkEntry::GetFunctionData()
+{
+	return this->pFunctionData;
 }
 }   // namespace f4m_140573770
 
 // @f4 0x140573780
 namespace f4m_140573780 {
-class BGSPerkEntry;
+class BGSObjectInstance;
+struct ConditionCheckParams;
 
-int FUN_140573780(const BGSPerkEntry*)
+class BGSPerkEntry {
+public:
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance **, ConditionCheckParams &);
+    virtual unsigned char GetFunction();
+    virtual void *GetFunctionData();
+};
+
+// src: PC_PDB_2019 0x140573780
+void *BGSPerkEntry::GetFunctionData()
 {
     return 0;
 }
@@ -667,45 +712,48 @@ int FUN_140573780(const BGSPerkEntry*)
 
 // @f4 0x140573790
 namespace f4m_140573790 {
-struct ObjectWithByte59 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  void *unk28;
-  void *unk30;
-  void *unk38;
-  void *unk40;
-  void *unk48;
-  void *unk50;
-  uint8_t unk58;
-  uint8_t value59;
+struct PerkData {
+    bool bTrait;
+    char cLevel;
+    unsigned char cNumRanks;
+    bool bPlayable;
+    bool bHidden;
 };
 
-int FUN_140573790(const ObjectWithByte59 *object) { return object->value59; }
+class BGSPerk {
+public:
+    char pad00[0x58];
+    PerkData Data;
+
+    char GetLevel() const;
+};
+
+// src: PC_PDB_2019 0x140573790
+char BGSPerk::GetLevel() const { return this->Data.cLevel; }
 }   // namespace f4m_140573790
 
 // @f4 0x1405737a0
 namespace f4m_1405737a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint16_t unk58;
-    uint8_t unk5A;
+struct PerkData {
+    bool bTrait;
+    char cLevel;
+    unsigned char cNumRanks;
+    bool bPlayable;
+    bool bHidden;
 };
 
-unsigned int FUN_1405737a0(UnkObject* self) {
-    return self->unk5A;
+class BGSPerk {
+public:
+    char pad00[0x58];
+    PerkData Data;
+
+    unsigned char GetNumRanks() const;
+};
+
+// src: PC_PDB_2019 0x1405737a0
+unsigned char BGSPerk::GetNumRanks() const
+{
+    return this->Data.cNumRanks;
 }
 }   // namespace f4m_1405737a0
 
@@ -752,83 +800,181 @@ OBJECT_TYPE GetObjectType(const BGSPerkObjectFactory*)
 
 // @f4 0x1405737e0
 namespace f4m_1405737e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
+class BGSPerkEntry {
+public:
+    void *unk00;
+    unsigned char cRank;
+    unsigned char cPriority;
+
+    unsigned char GetPriority();
 };
 
-unsigned int FUN_1405737e0(UnkObject* self) {
-    return self->unk09;
+// src: PC_PDB_2019 0x1405737e0
+unsigned char BGSPerkEntry::GetPriority()
+{
+    return this->cPriority;
 }
 }   // namespace f4m_1405737e0
 
 // @f4 0x1405737f0
 namespace f4m_1405737f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+class BGSPerkEntry {
+public:
+    void *unk00;
+    unsigned char cRank;
+
+    unsigned char GetRank();
 };
 
-unsigned int FUN_1405737f0(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1405737f0
+unsigned char BGSPerkEntry::GetRank()
+{
+    return this->cRank;
 }
 }   // namespace f4m_1405737f0
 
 // @f4 0x140573800
 namespace f4m_140573800 {
-// src: RTTI .?AVBGSAbilityPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSAbilityPerkEntry {
-public:
-    virtual uint32_t FUN_140573800();  // vtable slot 4
+enum PERK_ENTRY_TYPE : int {
+    PERK_ENTRY_TYPE_QUEST = 0,
+    PERK_ENTRY_TYPE_ABILITY = 1,
+    PERK_ENTRY_TYPE_ENTRY_POINT = 2,
+    PERK_ENTRY_TYPE_COUNT = 3,
 };
 
+class BGSObjectInstance;
+struct ConditionCheckParams;
+class TESForm;
+class TESFile;
+class BGSPerk;
+
+class BGSPerkEntry {
+public:
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance **, ConditionCheckParams &);
+    virtual unsigned char GetFunction();
+    virtual void *GetFunctionData();
+    virtual void * __vecDelDtor(unsigned int);
+    virtual PERK_ENTRY_TYPE GetType() const;
+    virtual void ClearData();
+    virtual void InitItem(TESForm *);
+    virtual bool Load(TESFile *);
+};
+
+class BGSAbilityPerkEntry : public BGSPerkEntry {
+public:
+    virtual PERK_ENTRY_TYPE GetType() const;  // vtable slot 4
+};
+
+// src: PC_PDB_2019 0x140573800
 // Returns the constant 1 for this class.
-uint32_t BGSAbilityPerkEntry::FUN_140573800()
+PERK_ENTRY_TYPE BGSAbilityPerkEntry::GetType() const
 {
-    return 1;
+    return (PERK_ENTRY_TYPE)1;
 }
 }   // namespace f4m_140573800
 
 // @f4 0x140573810
 namespace f4m_140573810 {
-// src: RTTI .?AVBGSEntryPointPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointPerkEntry {
-public:
-    virtual uint32_t FUN_140573810();  // vtable slot 4
+enum PERK_ENTRY_TYPE : int {
+    PERK_ENTRY_TYPE_QUEST = 0,
+    PERK_ENTRY_TYPE_ABILITY = 1,
+    PERK_ENTRY_TYPE_ENTRY_POINT = 2,
+    PERK_ENTRY_TYPE_COUNT = 3,
 };
 
+class BGSObjectInstance;
+struct ConditionCheckParams;
+class TESForm;
+class TESFile;
+class BGSPerk;
+
+class BGSPerkEntry {
+public:
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance **, ConditionCheckParams &);
+    virtual unsigned char GetFunction();
+    virtual void *GetFunctionData();
+    virtual void * __vecDelDtor(unsigned int);
+    virtual PERK_ENTRY_TYPE GetType() const;
+    virtual void ClearData();
+    virtual void InitItem(TESForm *);
+    virtual bool Load(TESFile *);
+};
+
+class BGSEntryPointPerkEntry : public BGSPerkEntry {
+public:
+    virtual PERK_ENTRY_TYPE GetType() const;  // vtable slot 4
+};
+
+// src: PC_PDB_2019 0x140573810
 // Returns the constant 2 for this class.
-uint32_t BGSEntryPointPerkEntry::FUN_140573810()
+PERK_ENTRY_TYPE BGSEntryPointPerkEntry::GetType() const
 {
-    return 2;
+    return (PERK_ENTRY_TYPE)2;
 }
 }   // namespace f4m_140573810
 
 // @f4 0x140573820
 namespace f4m_140573820 {
-class BGSQuestPerkEntry;
+enum PERK_ENTRY_TYPE : int {
+    PERK_ENTRY_TYPE_QUEST = 0,
+    PERK_ENTRY_TYPE_ABILITY = 1,
+    PERK_ENTRY_TYPE_ENTRY_POINT = 2,
+    PERK_ENTRY_TYPE_COUNT = 3,
+};
 
-int FUN_140573820(const BGSQuestPerkEntry*)
+class BGSObjectInstance;
+struct ConditionCheckParams;
+class TESForm;
+class TESFile;
+class BGSPerk;
+
+class BGSPerkEntry {
+public:
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance **, ConditionCheckParams &);
+    virtual unsigned char GetFunction();
+    virtual void *GetFunctionData();
+    virtual void * __vecDelDtor(unsigned int);
+    virtual PERK_ENTRY_TYPE GetType() const;
+    virtual void ClearData();
+    virtual void InitItem(TESForm *);
+    virtual bool Load(TESFile *);
+};
+
+class BGSQuestPerkEntry : public BGSPerkEntry {
+public:
+    virtual PERK_ENTRY_TYPE GetType() const;  // vtable slot 4
+};
+
+// src: PC_PDB_2019 0x140573820
+PERK_ENTRY_TYPE BGSQuestPerkEntry::GetType() const
 {
-    return 0;
+    return (PERK_ENTRY_TYPE)0;
 }
 }   // namespace f4m_140573820
 
 // @f4 0x140573830
 namespace f4m_140573830 {
-// src: RTTI .?AVBGSPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
+class BGSObjectInstance;
+struct ConditionCheckParams;
+class TESForm;
+class TESFile;
+class BGSPerk;
+
 class BGSPerkEntry {
 public:
-    virtual void FUN_140573830();  // vtable slot 6
-    virtual bool FUN_1405738f0();  // vtable slot 7
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance **, ConditionCheckParams &);
+    virtual unsigned char GetFunction();
+    virtual void *GetFunctionData();
+    virtual void * __vecDelDtor(unsigned int);
+    virtual int GetType() const;
+    virtual void ClearData();
+    virtual void InitItem(TESForm *apOwner);  // vtable slot 6
+    virtual bool Load(TESFile *apFile);         // vtable slot 7
 };
 
+// src: PC_PDB_2019 0x140573830
 // Does nothing in this class.
-void BGSPerkEntry::FUN_140573830()
+void BGSPerkEntry::InitItem(TESForm * /*apOwner*/)
 {
 }
 }   // namespace f4m_140573830
@@ -881,16 +1027,27 @@ uint64_t FUN_1405738b0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1405738f0
 namespace f4m_1405738f0 {
-// src: RTTI .?AVBGSPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
+class BGSObjectInstance;
+struct ConditionCheckParams;
+class TESForm;
+class TESFile;
+class BGSPerk;
+
 class BGSPerkEntry {
 public:
-    virtual void FUN_140573830();  // vtable slot 6
-    virtual bool FUN_1405738f0();  // vtable slot 7
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance **, ConditionCheckParams &);
+    virtual unsigned char GetFunction();
+    virtual void *GetFunctionData();
+    virtual void * __vecDelDtor(unsigned int);
+    virtual int GetType() const;
+    virtual void ClearData();
+    virtual void InitItem(TESForm *apOwner);  // vtable slot 6
+    virtual bool Load(TESFile *apFile);         // vtable slot 7
 };
 
+// src: PC_PDB_2019 0x1405738f0
 // Always answers true for this class.
-bool BGSPerkEntry::FUN_1405738f0()
+bool BGSPerkEntry::Load(TESFile * /*apFile*/)
 {
     return true;
 }

@@ -846,34 +846,26 @@ Object* FUN_1402c6b30(Object* apArg1, int apArg2)
 
 // @f4 0x1402c6be0
 namespace f4m_1402c6be0 {
-// FUN_1402c6be0: the pointer at +0x88 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_1402c6be0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    void*    value;  // 88
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_1402c6be0* FUN_14006b1f0();
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char            pad00[0x88];
+    ActorValueInfo* pCHARISMA;
 
-void* FUN_1402c6be0()
+    static const ActorValueInfo& QCHARISMA();
+};
+
+// src: PC_PDB_2019 0x1402c6be0
+const ActorValueInfo& ActorValue::QCHARISMA()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pCHARISMA;
 }
 }   // namespace f4m_1402c6be0
 

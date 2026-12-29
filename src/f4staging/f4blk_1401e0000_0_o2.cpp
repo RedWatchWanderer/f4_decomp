@@ -1217,12 +1217,19 @@ void FUN_1401e0e90(Obj* self, unsigned char v) { self->m_value = v; }
 
 // @f4 0x1401e0ea0
 namespace f4m_1401e0ea0 {
-struct Obj {
-    char m_pad[0xa8];
-    unsigned char m_value;
+class ImageSpaceEffect {
+public:
+    void SetDynamicResolution(bool abUseDynamicResolution);
+
+    char pad00[0xa8];
+    bool bUseDynamicResolution; // 0xa8
 };
 
-void FUN_1401e0ea0(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1401e0ea0
+void ImageSpaceEffect::SetDynamicResolution(bool abUseDynamicResolution)
+{
+    bUseDynamicResolution = abUseDynamicResolution;
+}
 }   // namespace f4m_1401e0ea0
 
 // @f4 0x1401e0eb0

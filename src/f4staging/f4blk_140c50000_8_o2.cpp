@@ -7,15 +7,28 @@
 
 // @f4 0x140c58020
 namespace f4m_140c58020 {
-extern void* DAT_142d2dd58[];
-void FUN_140c50020(void* apThis);
-void FUN_140c4e550(void* apThis);
-
-void FUN_140c58020(void** apThis)
+class ActiveEffect
 {
-	*apThis = DAT_142d2dd58;
-	FUN_140c50020(apThis);
-	FUN_140c4e550(apThis);
+public:
+    void ClearTarget();
+    ~ActiveEffect();
+
+    void** pVtable;
+};
+
+class CommandEffect : public ActiveEffect
+{
+public:
+};
+
+extern void* DAT_142d2dd58[];
+
+// src: PC_PDB_2019 0x140c58020
+void CommandEffect_Dtor(CommandEffect* apThis)
+{
+    apThis->pVtable = DAT_142d2dd58;
+    apThis->ClearTarget();
+    apThis->ActiveEffect::~ActiveEffect();
 }
 }   // namespace f4m_140c58020
 
@@ -92,214 +105,297 @@ void CommandEffect::OnAdd(MagicTarget* apOriginalTarget)
 
 // @f4 0x140c581a0
 namespace f4m_140c581a0 {
-struct Object
+class TESObjectREFR;
+
+class BSHandleRefObject
 {
-    uint8_t unknown000[8];
+public:
+	virtual void unknown000();
+	virtual void unknown008();
+	long iRefCount; // 0x08 (QRefCount)
 };
 
-struct Container
+struct ActorSmartPointer
 {
-    uint8_t unknown000[0x98];
-    Object unknown098;
+	uint8_t unknown000[0x20];
+	BSHandleRefObject handleRefObject; // 0x20
 };
 
-struct Counted
+class CommandEffect
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    long refCount;
+public:
+	uint8_t unknown008[0x90]; // 0x08..0x98
+	ActorSmartPointer hCommandedActor; // 0x98
+
+	// src: PC_PDB_2019 0x140c581a0
+	virtual TESObjectREFR* GetVisualsTarget() const;
 };
 
-struct RefCounted
-{
-    uint8_t unknown000[0x20];
-    Counted counted;
-};
+void FUN_140023870(const ActorSmartPointer* aHandle, ActorSmartPointer** spSmartPointerOut);
 
-void FUN_140023870(Object* object, RefCounted** result);
-
-RefCounted* FUN_140c581a0(Container* container)
+// src: PC_PDB_2019 0x140c581a0
+TESObjectREFR* CommandEffect::GetVisualsTarget() const
 {
-    RefCounted* reference = NULL;
-    FUN_140023870(&container->unknown098, &reference);
-    if (reference != NULL)
-    {
-        Counted* counted = &reference->counted;
-        long newCount = _InterlockedDecrement(&counted->refCount);
-        if ((newCount & 0x3ff) == 0)
-            counted->unknown008();
-    }
-    return reference;
+	ActorSmartPointer* spcommanded = NULL;
+	FUN_140023870(&this->hCommandedActor, &spcommanded);
+	if (spcommanded != NULL)
+	{
+		BSHandleRefObject* counted = &spcommanded->handleRefObject;
+		long newCount = _InterlockedDecrement(&counted->iRefCount);
+		if ((newCount & 0x3ff) == 0)
+			counted->unknown008();
+	}
+	return (TESObjectREFR*)spcommanded;
 }
 }   // namespace f4m_140c581a0
 
 // @f4 0x140c58310
 namespace f4m_140c58310 {
-// src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class CommandHandleRefObject {
-public:
-    virtual ~CommandHandleRefObject();
-    virtual void DeleteThis();
+// src: PC_PDB_2019 0x140c58310
 
-    volatile long handleRefCount;  // 08
-};
+class Actor;
+class TESForm;
+class BGSSaveFormBuffer;
 
-// src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct CommandedReference {
-    uint8_t unk00[0x20];
-    CommandHandleRefObject handleRef;  // 20
-};
-
-// src: modding community (an NiPointer to a reference; released by hand below)
-struct CommandedReferencePointer {
-    CommandedReference* object;
-};
-
-// src: modding community (ObjectRefHandle: a 32-bit handle to a reference)
-struct CommandRefHandle {
-    uint32_t value;
-
-    CommandRefHandle(const CommandRefHandle& other) : value(other.value) {}
-};
-
-class CommandSaveBuffer;
-bool FUN_140023740(const CommandRefHandle& handle, CommandedReferencePointer& reference) throw();  // looks the handle up
-void FUN_140d09aa0(CommandSaveBuffer* buffer, CommandedReference* reference, int unk) throw();      // writes a reference
-
-// src: RTTI (.?AVCommandEffect@@, an ActiveEffect); the commanded reference's handle at +0x98
-struct CommandEffectSaveView {
-    uint8_t unk00[0x98];
-    CommandRefHandle commanded;  // 98
-};
-
-void FUN_140c4f3d0(CommandEffectSaveView* effect, CommandSaveBuffer* buffer);  // ActiveEffect's save
-
-// src: RTTI (slot 11 of CommandEffect's vtable); the function's name is not known. Writes the commanded reference
-// (looked up from its handle), then saves the base effect.
-void FUN_140c58310(CommandEffectSaveView* effect, CommandSaveBuffer* buffer)
+template <class T, class Handle> class BSPointerHandle
 {
-    {
-        CommandedReferencePointer commanded;
-        commanded.object = 0;
-        FUN_140023740(CommandRefHandle(effect->commanded), commanded);
-        CommandedReference* reference = commanded.object;
-        FUN_140d09aa0(buffer, reference, 0);
-        // the NiPointer's release
-        if (reference) {
-            CommandHandleRefObject* ref = &reference->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
-                ref->DeleteThis();
-            }
-        }
-    }
-    FUN_140c4f3d0(effect, buffer);
+public:
+	uint32_t value;
+	BSPointerHandle() : value(0) {}
+	BSPointerHandle(const BSPointerHandle& other) : value(other.value) {}
+};
+
+template <int Low, int High> struct BSUntypedPointerHandle {};
+
+template <class T> class NiPointer
+{
+public:
+	T* object;
+};
+
+class HandleManager;
+
+template <class T, class Manager> class BSPointerHandleManagerInterface
+{
+public:
+	static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+class BSHandleRefObject
+{
+public:
+	virtual ~BSHandleRefObject();
+	virtual void DeleteThis();
+
+	volatile long handleRefCount;  // 08
+};
+
+class TESObjectREFR
+{
+public:
+	uint8_t unk00[0x20];
+	BSHandleRefObject handleRef;  // 20
+};
+
+class BGSSaveGameBuffer
+{
+public:
+	void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+};
+
+class ActiveEffect
+{
+public:
+	virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+};
+
+class CommandEffect : public ActiveEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c58310
+	virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+
+	char pad08[0x90];
+	BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hCommandedActor; // 98
+};
+
+void CommandEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
+{
+	{
+		NiPointer<Actor> commanded;
+		commanded.object = 0;
+		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> handle(this->hCommandedActor);
+		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, commanded);
+		Actor* reference = commanded.object;
+		apSaveGameBuffer->SaveFormID((const TESForm*)reference, 0);
+		if (reference) {
+			BSHandleRefObject* ref = &((TESObjectREFR*)reference)->handleRef;
+			if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+				ref->DeleteThis();
+			}
+		}
+	}
+	ActiveEffect::SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_140c58310
 
 // @f4 0x140c583a0
 namespace f4m_140c583a0 {
-void FUN_14001de60(void*, char*);
-void FUN_140c4f660(char*, void*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140c583a0(char* arg0, void* arg1)
+class Actor;
+template <int N, int M> struct BSUntypedPointerHandle {};
+template <class T, class Handle> struct BSPointerHandle
 {
-    FUN_14001de60(arg1, (arg0 + 0x98));
-    FUN_140c4f660(arg0, arg1);
+    uint32_t value;
+};
+
+class BGSLoadGameBuffer
+{
+public:
+    template <class T, class Handle>
+    bool LoadFormID(BSPointerHandle<T, Handle>& arhHandle);
+};
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
+
+class ActiveEffect
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class CommandEffect : public ActiveEffect
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0x90];
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hCommandedActor;  // 98
+};
+
+// src: PC_PDB_2019 0x140c583a0
+void CommandEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    apLoadGameBuffer->LoadFormID<Actor, BSUntypedPointerHandle<21, 5>>(this->hCommandedActor);
+    this->ActiveEffect::LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140c583a0
 
 // @f4 0x140c583e0
 namespace f4m_140c583e0 {
-struct CommandEffect;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+// src: PC_PDB_2019 0x140c583e0
 
-struct CommandEffect
+class Actor;
+class BGSLoadFormBuffer;
+
+template <class T, class Handle> class BSPointerHandle
 {
-    uint8_t pad0[0x38];
-    int m38; // +0x38
-    uint8_t pad3c[0x5c];
-    unsigned char m98; // +0x98
+public:
+	uint32_t value;
 };
 
-struct Object2
+template <int Low, int High> struct BSUntypedPointerHandle {};
+
+template <class T> class NiPointer
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+	T* object;
 };
 
-struct Object3
+class HandleManager;
+
+template <class T, class Manager> class BSPointerHandleManagerInterface
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+	static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut);
+	static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut);
 };
 
-struct Object4
+class ActiveEffect
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+	virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-struct Object5
+class Actor
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+	void InitCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffect);
 };
 
-
-void* FUN_140023740(void*, void*);
-void* FUN_140023870(void*, void*);
-void* FUN_140c4fa00(void*, void*);
-void* FUN_140e14eb0(void*, void*, void*);
-
-void FUN_140c583e0(CommandEffect* apThis, void* apLoadGameBuffer)
+class BSHandleRefObject
 {
-    void* tmp;
-    void* tmp2;
-    int tmp3;
-    tmp = 0;
-    FUN_140023740(&apThis->m98, &tmp);
-    tmp3 = apThis->m38;
-    tmp2 = 0;
-    FUN_140023870(&tmp3, &tmp2);
-    void* value7 = tmp;
-    Object2* value8 = (Object2*)tmp2;
-    if ((tmp != 0 && tmp2 != 0) && (void*)tmp != (void*)tmp2)
-    {
-        void* value4 = tmp;
-        void* value5 = tmp2;
-        FUN_140e14eb0(tmp, tmp2, apThis);
-        value7 = value4;
-        value8 = (Object2*)value5;
-    }
-    FUN_140c4fa00(apThis, apLoadGameBuffer);
-    Object4* value13 = (Object4*)value7;
-    if (value8 != 0)
-    {
-        Object3* sub = (Object3*)&value8->m20;
-        long result5 = _InterlockedDecrement((long*)&sub->m8);
-        if (((result5) & 0x3ff) == 0)
-        {
-            sub->vf1();
-        }
-        value13 = (Object4*)tmp;
-    }
-    int value17 = -1;
-    if (value13 != 0)
-    {
-        Object5* sub2 = (Object5*)&value13->m20;
-        long result7 = _InterlockedDecrement((long*)&sub2->m8);
-        if (((result7) & 0x3ff) == 0)
-        {
-            sub2->vf1();
-        }
-        value17 = result7;
-    }
+public:
+	virtual void vf0();
+	virtual void vf1();
+	int m8; // +0x8
+};
+
+class TESObjectREFR
+{
+public:
+	uint8_t pad0[0x20];
+	unsigned char m20; // +0x20
+};
+
+class CommandEffect : public ActiveEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c583e0
+	virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+	uint8_t pad08[0x30];
+	BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> caster; // 0x38
+	uint8_t pad3c[0x5c];
+	BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hCommandedActor; // 0x98
+};
+
+void CommandEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+	NiPointer<Actor> spcommanded;
+	NiPointer<Actor> spcaster;
+	BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> tmp3;
+	spcommanded.object = 0;
+	BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(this->hCommandedActor, spcommanded);
+	tmp3 = this->caster;
+	spcaster.object = 0;
+	BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer((const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&)tmp3, spcaster);
+	Actor* value7 = spcommanded.object;
+	Actor* value8 = spcaster.object;
+	if ((spcommanded.object != 0 && spcaster.object != 0) && (void*)spcommanded.object != (void*)spcaster.object)
+	{
+		Actor* value4 = spcommanded.object;
+		Actor* value5 = spcaster.object;
+		value4->InitCommandedActor(value5, this);
+		value7 = value4;
+		value8 = value5;
+	}
+	ActiveEffect::FinishLoadGame(apLoadGameBuffer);
+	TESObjectREFR* value13 = (TESObjectREFR*)value7;
+	if (value8 != 0)
+	{
+		BSHandleRefObject* sub = (BSHandleRefObject*)&((TESObjectREFR*)value8)->m20;
+		long result5 = _InterlockedDecrement((long*)&sub->m8);
+		if (((result5) & 0x3ff) == 0)
+		{
+			sub->vf1();
+		}
+		value13 = (TESObjectREFR*)spcommanded.object;
+	}
+	if (value13 != 0)
+	{
+		BSHandleRefObject* sub2 = (BSHandleRefObject*)&value13->m20;
+		long result7 = _InterlockedDecrement((long*)&sub2->m8);
+		if (((result7) & 0x3ff) == 0)
+		{
+			sub2->vf1();
+		}
+	}
 }
 }   // namespace f4m_140c583e0
 
@@ -479,23 +575,31 @@ bool FUN_140c589c0(void* context, ManagedObject* const& object)
 
 // @f4 0x140c58a10
 namespace f4m_140c58a10 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class ActiveEffect
 {
-    const void* vtable;  // 0x00
+public:
+    const void* vftable;  // 0x00
+
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-// Base constructor of the object.
-void FUN_140c4e360(ConstructedObject* object);
+class CommandSummonedEffect : public ActiveEffect
+{
+public:
+    CommandSummonedEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 
 extern const char DAT_142d2df58;
 
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* FUN_140c58a10(ConstructedObject* object)
+// src: PC_PDB_2019 0x140c58a10
+CommandSummonedEffect::CommandSummonedEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c4e360(object);
-    object->vtable = &DAT_142d2df58;
-    return object;
+    this->vftable = &DAT_142d2df58;
 }
 }   // namespace f4m_140c58a10
 
@@ -541,59 +645,95 @@ void* CreateEffect_140c58a40(void* a, void* b, void* c) {
 
 // @f4 0x140c58b00
 namespace f4m_140c58b00 {
-struct Object;
-struct Object2;
-struct Object3;
+// src: PC_PDB_2019 0x140c58b00
 
-struct Object
+class Actor;
+class MagicTarget;
+
+template <class T, class Handle> class BSPointerHandle
 {
-    uint8_t pad0[0x38];
-    int m38; // +0x38
-    uint8_t pad3c[0x1c];
-    void* m58; // +0x58
-    void FUN_140c58b00();
+public:
+	uint32_t value;
 };
 
-struct Object2
+template <int Low, int High> struct BSUntypedPointerHandle {};
+
+template <class T> class NiPointer
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+	T* object;
 };
 
-struct Object3
+class HandleManager;
+
+template <class T, class Manager> class BSPointerHandleManagerInterface
 {
-    virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+public:
+	static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut);
 };
 
-
-void* FUN_140023870(void*, void*);
-void* FUN_140c6cc60(void*);
-void* FUN_140e15250(void*, void*);
-
-void Object::FUN_140c58b00()
+class Actor
 {
-    Object2* __restrict value4;
-    {
-        void* tmp;
-        int tmp2;
-        tmp = 0;
-        tmp2 = (this->m38);
-        FUN_140023870(&tmp2, &tmp);
-        void* result2 = FUN_140c6cc60(this->m58);
-        value4 = (Object2*)tmp;
-        FUN_140e15250(result2, tmp);
-    }
-    if (value4)
-    {
-        Object3* sub = (Object3*)&value4->m20;
-        if ((((_InterlockedExchangeAdd((long*)&sub->m8, -1)) - 1) & 0x3ff) == 0)
-        {
-            sub->vf1();
-            return;
-        }
-    }
+public:
+	void TransferCommandedActor(Actor* apNewCommander);
+};
+
+class MagicTarget
+{
+public:
+	Actor* GetTargetAsActor();
+};
+
+class BSHandleRefObject
+{
+public:
+	virtual void vf0();
+	virtual void* vf1();
+	int m8; // +0x8
+};
+
+class TESObjectREFR
+{
+public:
+	uint8_t pad0[0x20];
+	unsigned char m20; // +0x20
+};
+
+class CommandSummonedEffect
+{
+protected:
+	// src: PC_PDB_2019 0x140c58b00
+	virtual void Start();
+
+public:
+	uint8_t pad08[0x30];
+	BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> caster; // +0x38
+	uint8_t pad3c[0x1c];
+	MagicTarget* target; // +0x58
+};
+
+void CommandSummonedEffect::Start()
+{
+	TESObjectREFR* __restrict value4;
+	{
+		NiPointer<Actor> spcaster;
+		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> tmp2;
+		spcaster.object = 0;
+		tmp2 = this->caster;
+		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(tmp2, spcaster);
+		Actor* result2 = this->target->GetTargetAsActor();
+		value4 = (TESObjectREFR*)spcaster.object;
+		result2->TransferCommandedActor(spcaster.object);
+	}
+	if (value4)
+	{
+		BSHandleRefObject* sub = (BSHandleRefObject*)&value4->m20;
+		if ((((_InterlockedExchangeAdd((long*)&sub->m8, -1)) - 1) & 0x3ff) == 0)
+		{
+			sub->vf1();
+			return;
+		}
+	}
 }
 }   // namespace f4m_140c58b00
 

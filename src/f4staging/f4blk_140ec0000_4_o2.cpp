@@ -93,20 +93,33 @@ void ClearHighlightedObjects()
 
 // @f4 0x140ec4930
 namespace f4m_140ec4930 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+class TESObjectREFR;
+class TESObjectCELL;
+class HandleManager;
 
-struct Object
+struct NiRefObject
 {
-    uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
+    virtual void vf0();
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
-struct Object2
+struct BSHandleRefObject
 {
+    virtual void vf0();
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
+};
+
+class TESObjectCELL
+{
+public:
+    void RemoveReference(TESObjectREFR* apRef);
+};
+
+class TESObjectREFR
+{
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -243,82 +256,105 @@ struct Object2
     virtual void vf133();
     virtual void vf134();
     virtual void vf135();
-    virtual void* vf136(int, unsigned char);
+    virtual void* Set3D(void*, bool);
+
+    uint8_t pad08[0x18];
+    BSHandleRefObject handleRef; // +0x20
+    uint8_t pad30[0x88];
+    TESObjectCELL* pParentCell;  // +0xb8
 };
 
-struct Object3
+template <int N1, int N2>
+class BSUntypedPointerHandle
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+    int handle;
 };
 
-struct Object4
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+    Handle value;
 };
 
-struct Object5
+template <class T>
+class NiPointer
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+    T* m_pObject;
 };
 
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut);
+};
 
-extern Object3* DAT_145ac7c40;
+template <class Interface>
+class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
+{
+};
+
+namespace DeferredDeleter {
+void Add(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>& ahRef);
+}
+
+extern NiRefObject* DAT_145ac7c40;
 extern int DAT_1436e000c;
-extern int DAT_1438cce04;
-extern int DAT_145ac7c1c;
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> DAT_1438cce04;
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> DAT_145ac7c1c;
 extern int DAT_145ac7c38;
 extern void* DAT_145ac7bb8;
-void* FUN_14000ab60(void*, void*);
-void* FUN_1403b6420(void*, void*);
-void* FUN_140d241c0(void*);
 
-void FUN_140ec4930()
+namespace PerkUtilities {
+void RemoveGrenadeTrajectory();
+}
+
+// src: PC_PDB_2019 0x140ec4930
+void PerkUtilities::RemoveGrenadeTrajectory()
 {
-    Object* tmp;
-    tmp = 0;
-    FUN_14000ab60(&DAT_145ac7c1c, &tmp);
-    void* value7 = tmp;
-    if (tmp != 0)
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> spgrenadeTrajectory;
+    spgrenadeTrajectory.m_pObject = nullptr;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(DAT_145ac7c1c, spgrenadeTrajectory);
+    TESObjectREFR* value7 = spgrenadeTrajectory.m_pObject;
+    if (spgrenadeTrajectory.m_pObject != nullptr)
     {
-        Object2* value4 = (Object2*)tmp;
-        if (tmp->mb8 != 0)
+        TESObjectREFR* value4 = spgrenadeTrajectory.m_pObject;
+        if (spgrenadeTrajectory.m_pObject->pParentCell != nullptr)
         {
-            void* value2 = tmp;
-            FUN_1403b6420(tmp->mb8, tmp);
-            value4 = (Object2*)value2;
+            TESObjectREFR* value2 = spgrenadeTrajectory.m_pObject;
+            spgrenadeTrajectory.m_pObject->pParentCell->RemoveReference(spgrenadeTrajectory.m_pObject);
+            value4 = value2;
         }
-        value4->vf136(0, 1);
-        FUN_140d241c0(&DAT_145ac7c1c);
+        value4->Set3D(nullptr, true);
+        DeferredDeleter::Add(DAT_145ac7c1c);
         value7 = value4;
     }
     DAT_145ac7c1c = DAT_1438cce04;
     DAT_145ac7bb8 = 0;
     DAT_145ac7c38 = DAT_1436e000c;
-    Object4* value10 = (Object4*)value7;
-    if (DAT_145ac7c40 != 0)
+    TESObjectREFR* value10 = value7;
+    if (DAT_145ac7c40 != nullptr)
     {
-        Object3* value8 = DAT_145ac7c40;
-        DAT_145ac7c40 = 0;
-        long count0 = _InterlockedDecrement((long*)&value8->m8);
+        NiRefObject* value8 = DAT_145ac7c40;
+        DAT_145ac7c40 = nullptr;
+        long count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
         if (count0 == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
-        value10 = (Object4*)tmp;
+        value10 = spgrenadeTrajectory.m_pObject;
     }
     int value14 = -1;
-    if (value10 != 0)
+    if (value10 != nullptr)
     {
-        Object5* sub = (Object5*)&value10->m20;
-        long result6 = _InterlockedDecrement((long*)&sub->m8);
-        if (((result6) & 0x3ff) == 0)
+        BSHandleRefObject* sub = &value10->handleRef;
+        long result6 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if ((result6 & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value14 = result6;
     }

@@ -381,14 +381,21 @@ extern "C" bool FUN_140e1a3d0(TargetStruct* self)
 
 // @f4 0x140e1a3f0
 namespace f4m_140e1a3f0 {
-struct FUN_140e1a3f0_Data
+class MagicItem
 {
-    uint32_t unk00;
-    uint32_t flags; // 0x04
+public:
+    struct Data
+    {
+        uint32_t unk00;
+        uint32_t iFlags; // 0x04
+
+        bool IsFlagSet(uint32_t bit) const { return ((iFlags >> bit) & 1) != 0; }
+    };
+
+    bool IsFlagSet(uint32_t bit) const;
 };
 
-// Reasoned: bit 17 of the flags of the data from virtual 0x400.
-class FUN_140e1a3f0_Object
+class SpellItem : public MagicItem
 {
 public:
     virtual void Unk000();
@@ -518,14 +525,16 @@ public:
     virtual void Unk07C();
     virtual void Unk07D();
     virtual void Unk07E();
-    virtual void Unk07F();    virtual FUN_140e1a3f0_Data* GetData(); // 0x400
+    virtual void Unk07F();
+    virtual MagicItem::Data* GetData() const; // 0x400
 
-    uint32_t FUN_140e1a3f0();
+    bool IsPCStartSpell() const;
 };
 
-uint32_t FUN_140e1a3f0_Object::FUN_140e1a3f0()
+// src: PC_PDB_2019 0x140e1a3f0
+bool SpellItem::IsPCStartSpell() const
 {
-    return (GetData()->flags >> 17) & 1;
+    return (this->GetData()->iFlags >> 17) & 1;
 }
 }   // namespace f4m_140e1a3f0
 
@@ -1050,12 +1059,26 @@ void Unknown140e1aab0::FUN_140e1aab0(const UnknownEvent140e1aab0* event)
 
 // @f4 0x140e1adb0
 namespace f4m_140e1adb0 {
-struct Ret {
-    void* m_value;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" void* FUN_14006b1f0();
-void* FUN_140e1adb0() { return *(void**)((char*)FUN_14006b1f0() + 0x0); }
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    ActorValueInfo* pABSORB_CHANCE;  // 00
+
+    static const ActorValueInfo& QABSORB_CHANCE();
+};
+
+// src: PC_PDB_2019 0x140e1adb0
+const ActorValueInfo& ActorValue::QABSORB_CHANCE()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pABSORB_CHANCE;
+}
 }   // namespace f4m_140e1adb0
 
 // @f4 0x140e1add0
@@ -1244,65 +1267,71 @@ bool FUN_140e1aeb0(const Record_140e1aeb0* record, unsigned char mask)
 
 // @f4 0x140e1aec0
 namespace f4m_140e1aec0 {
-// FUN_140e1aec0: returns the 16-bit value at +0x180.
-// src: reasoned (name unknown)
-struct Object_140e1aec0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint16_t value;  // 180
+class IngredientItem
+{
+public:
+    struct GameData
+    {
+        uint16_t usKnownEffectFlags; // 0x0
+    };
 
-    uint16_t FUN_140e1aec0();
+    uint64_t unk00;  // 0x00
+    uint64_t unk08;  // 0x08
+    uint64_t unk10;  // 0x10
+    uint64_t unk18;  // 0x18
+    uint64_t unk20;  // 0x20
+    uint64_t unk28;  // 0x28
+    uint64_t unk30;  // 0x30
+    uint64_t unk38;  // 0x38
+    uint64_t unk40;  // 0x40
+    uint64_t unk48;  // 0x48
+    uint64_t unk50;  // 0x50
+    uint64_t unk58;  // 0x58
+    uint64_t unk60;  // 0x60
+    uint64_t unk68;  // 0x68
+    uint64_t unk70;  // 0x70
+    uint64_t unk78;  // 0x78
+    uint64_t unk80;  // 0x80
+    uint64_t unk88;  // 0x88
+    uint64_t unk90;  // 0x90
+    uint64_t unk98;  // 0x98
+    uint64_t unkA0;  // 0xA0
+    uint64_t unkA8;  // 0xA8
+    uint64_t unkB0;  // 0xB0
+    uint64_t unkB8;  // 0xB8
+    uint64_t unkC0;  // 0xC0
+    uint64_t unkC8;  // 0xC8
+    uint64_t unkD0;  // 0xD0
+    uint64_t unkD8;  // 0xD8
+    uint64_t unkE0;  // 0xE0
+    uint64_t unkE8;  // 0xE8
+    uint64_t unkF0;  // 0xF0
+    uint64_t unkF8;  // 0xF8
+    uint64_t unk100; // 0x100
+    uint64_t unk108; // 0x108
+    uint64_t unk110; // 0x110
+    uint64_t unk118; // 0x118
+    uint64_t unk120; // 0x120
+    uint64_t unk128; // 0x128
+    uint64_t unk130; // 0x130
+    uint64_t unk138; // 0x138
+    uint64_t unk140; // 0x140
+    uint64_t unk148; // 0x148
+    uint64_t unk150; // 0x150
+    uint64_t unk158; // 0x158
+    uint64_t unk160; // 0x160
+    uint64_t unk168; // 0x168
+    uint64_t unk170; // 0x170
+    uint64_t unk178; // 0x178
+    GameData gamedata; // 0x180
+
+    uint16_t QKnownEffectFlags() const;
 };
 
-uint16_t Object_140e1aec0::FUN_140e1aec0()
+// src: PC_PDB_2019 0x140e1aec0
+uint16_t IngredientItem::QKnownEffectFlags() const
 {
-    return value;
+    return this->gamedata.usKnownEffectFlags;
 }
 }   // namespace f4m_140e1aec0
 

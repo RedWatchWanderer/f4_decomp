@@ -1,46 +1,76 @@
 #include "f4_common.h"
 
-class ActiveEffect;
 class EffectSetting;
-uint32_t FUN_140c61aa0(uint8_t *self, uint8_t *a1);
-class ActiveEffect {
+class MagicTarget;
+
+namespace BSContainer {
+enum ForEachResult { Stop, Continue, SkipChildren };
+}
+
+namespace EffectArchetypes {
+enum ArchetypeID { LIGHT = 0xc };
+}
+
+class EffectSetting
+{
 public:
-    ::EffectSetting * QEffectSetting() const;
-    float GetMagnitude() const;
+    uint8_t pad00[0xd0];
+    EffectArchetypes::ArchetypeID eArchetype;   // D0 (data.eArchetype)
 };
 
-extern uint8_t DAT_143786290;
-extern uint8_t DAT_143786f28;
-
-void FUN_140c61d70(uint8_t *);
-uint64_t FUN_142936c62(int64_t, uint64_t, uint8_t * *, uint8_t * *, uint32_t);
-
-inline bool bit_0x12(uint32_t f) { return (f >> 0x12) & 1; }
-
-uint32_t FUN_140c61aa0(uint8_t *self, uint8_t *a1)
+class ActiveEffect
 {
-    uint8_t *v1;
-    uint8_t *this_00;
-    float v2;
-    float v3;
+public:
+    virtual ~ActiveEffect();
 
-    if (*(uint8_t **)a1 != (uint8_t *)0x0) {
-        v1 = ((uint8_t *)(((::ActiveEffect *)(*(uint8_t **)a1))->QEffectSetting()));
-        if ((*(int *)(v1 + 0xd0) == 0xc) && (!bit_0x12(*(uint32_t *)(*(int64_t *)a1 + 0x84)))) {
-            this_00 = (uint8_t *) FUN_142936c62(*(int64_t *)a1,0,(uint8_t **)(&DAT_143786290), (uint8_t **)(&DAT_143786f28),0);
-            if (*(uint8_t **)(self + 8) != (uint8_t *)0x0) {
-                v2 = ((::ActiveEffect *)(*(uint8_t **)(self + 8)))->GetMagnitude();
-                v3 = ((::ActiveEffect *)(this_00))->GetMagnitude();
-                if (v3 <= v2) {
-                    FUN_140c61d70((uint8_t *)this_00);
-                    return 1;
-                }
-            }
-            if (*(uint8_t **)(self + 8) != (uint8_t *)0x0) {
-                FUN_140c61d70(*(uint8_t **)(self + 8));
-            }
-            *(uint8_t **)(self + 8) = this_00;
+    EffectSetting* QEffectSetting() const;
+    float GetMagnitude() const;
+    bool IsFlagSet(uint32_t auiFlag) const { return (uiFlags & auiFlag) != 0; }
+
+    enum ActiveEffectFlags { DONE = 0x40000 };
+
+    uint8_t pad08[0x7c];
+    uint32_t uiFlags;   // 84
+};
+
+template <class T>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;   // 00
+};
+
+class LightEffect : public ActiveEffect
+{
+public:
+    // Keeps the brightest light effect of a target and switches the others off.
+    class AttachBestLightVisitor
+    {
+    public:
+        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& arspEffect);
+
+        MagicTarget* pTarget;        // 00
+        LightEffect* pBestThusFar;   // 08
+    };
+
+    void DetachLight();
+};
+
+// src: PC_PDB_2019 0x140c61aa0
+BSContainer::ForEachResult LightEffect::AttachBestLightVisitor::operator()(const BSTSmartPointer<ActiveEffect>& arspEffect)
+{
+    if (arspEffect.pPtr && arspEffect->QEffectSetting()->eArchetype == EffectArchetypes::LIGHT && !arspEffect->IsFlagSet(ActiveEffect::DONE)) {
+        LightEffect* plightEffect = dynamic_cast<LightEffect*>(arspEffect.pPtr);
+        if (pBestThusFar && pBestThusFar->GetMagnitude() >= plightEffect->GetMagnitude()) {
+            plightEffect->DetachLight();
+            return BSContainer::Continue;
         }
+        if (pBestThusFar) {
+            pBestThusFar->DetachLight();
+        }
+        pBestThusFar = plightEffect;
     }
-    return 1;
+    return BSContainer::Continue;
 }

@@ -619,21 +619,25 @@ bool MagicTarget::Dispel(const MagicItem* apSpell, ActorHandle ahCaster, ActiveE
 
 // @f4 0x140c6b580
 namespace f4m_140c6b580 {
-struct ArgumentRefs {
-    void** second;
-    void** third;
-    void** first;
-    void** fourth;
+class EffectItem;
+class MagicItem;
+class Actor;
+
+struct DispelFunctor {
+    MagicItem** apSpell;    // 0x00
+    Actor** apCaster;       // 0x08
+    EffectItem** apEffect;  // 0x10
+    bool* abFirstOnly;      // 0x18
 };
 
-struct ScopedTarget {
-    uint8_t unk00[0x18];
-    uint8_t depth;
+struct ActiveEffectList {
+    char pad00[0x18];       // 0x00 DataA
+    uint8_t ucIterating;    // 0x18
 };
 
-void FUN_140c70220(ScopedTarget* target, ArgumentRefs* arguments);
+void ForEach_Dispel(ActiveEffectList* list, DispelFunctor* functor);
 
-class TargetSource {
+class MagicTarget {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -642,23 +646,24 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual ScopedTarget* GetTarget();
+    virtual ActiveEffectList* GetActiveEffectList();
 
-    void FUN_140c6b580(void* first, void* second, void* third, void* fourth);
+    // src: PC_PDB_2019 0x140c6b580
+    void Dispel(EffectItem* apEffect, MagicItem* apSpell, Actor* apCaster, bool abFirstOnly);
 };
 
-// Forwards the four arguments by reference to the current target.
-void TargetSource::FUN_140c6b580(void* first, void* second, void* third, void* fourth) {
-    ArgumentRefs arguments;
-    arguments.second = &second;
-    arguments.third = &third;
-    arguments.first = &first;
-    arguments.fourth = &fourth;
-    ScopedTarget* target = GetTarget();
-    if (target) {
-        ++target->depth;
-        FUN_140c70220(target, &arguments);
-        --target->depth;
+// src: PC_PDB_2019 0x140c6b580
+void MagicTarget::Dispel(EffectItem* apEffect, MagicItem* apSpell, Actor* apCaster, bool abFirstOnly) {
+    DispelFunctor functor;
+    functor.apSpell = &apSpell;
+    functor.apCaster = &apCaster;
+    functor.apEffect = &apEffect;
+    functor.abFirstOnly = &abFirstOnly;
+    ActiveEffectList* list = GetActiveEffectList();
+    if (list) {
+        ++list->ucIterating;
+        ForEach_Dispel(list, &functor);
+        --list->ucIterating;
     }
 }
 }   // namespace f4m_140c6b580
@@ -906,57 +911,55 @@ void MagicTarget::Dispel(MagicSystem::SpellType aeSpellType)
 
 // @f4 0x140c6b6f0
 namespace f4m_140c6b6f0 {
-class Object;
-struct Localm28;
-struct Result0;
+class EffectSetting;
+class Actor;
 
-class Object
+class MagicTarget;
+
+struct DispelSettingFunctor {
+    Actor** apCaster;                  // 0x00
+    const EffectSetting** apSetting;   // 0x08
+    MagicTarget* __this;               // 0x10
+    char pad18[0x8];
+};
+
+struct ActiveEffectList {
+    char pad00[0x18];   // 0x00 DataA
+    uint8_t ucIterating; // 0x18
+};
+
+void ForEach_DispelSetting(ActiveEffectList* list, DispelSettingFunctor* functor);
+
+class MagicTarget
 {
-
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual Result0* V7();
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual ActiveEffectList* GetActiveEffectList();
+
+    // src: PC_PDB_2019 0x140c6b6f0
+    void Dispel(const EffectSetting* apSetting, Actor* apCaster);
 };
 
-struct Localm28
+// src: PC_PDB_2019 0x140c6b6f0
+void MagicTarget::Dispel(const EffectSetting* apSetting, Actor* apCaster)
 {
-	void* p0;
-	void* p8;
-	Object* p10;
-	char pad18[0x8];
-};
-
-struct Result0
-{
-	char pad00[0x18];
-	unsigned char u18;
-};
-
-unsigned __int64 FUN_140c70720(Result0*, void*);
-
-unsigned __int64 FUN_140c6b6f0(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Localm28 kLocalm28;
-	kLocalm28.p10 = apThis;
-	kLocalm28.p0 = &auiArg2;
-	kLocalm28.p8 = &auiArg1;
-	Result0* r0 = apThis->V7();
-	unsigned __int64 v0;
-	v0 = (unsigned __int64)r0;
-	if (r0)
-	{
-	++r0->u18;
-	unsigned __int64 r1 = FUN_140c70720(r0, &kLocalm28);
-	--r0->u18;
-	v0 = r1;
-	}
-	return v0;
+    DispelSettingFunctor functor;
+    functor.__this = this;
+    functor.apCaster = &apCaster;
+    functor.apSetting = &apSetting;
+    ActiveEffectList* list = GetActiveEffectList();
+    if (list)
+    {
+        ++list->ucIterating;
+        ForEach_DispelSetting(list, &functor);
+        --list->ucIterating;
+    }
 }
 }   // namespace f4m_140c6b6f0
 
@@ -1055,57 +1058,55 @@ void MagicTarget::Dispel(const EffectSetting* apSetting, MagicItem* apSpellExcep
 
 // @f4 0x140c6b820
 namespace f4m_140c6b820 {
-class Object;
-struct Localm28;
-struct Result0;
+class Actor;
+namespace EffectArchetypes { enum ArchetypeID : int; }
 
-class Object
+class MagicTarget;
+
+struct DispelArchetypeFunctor {
+    Actor** apCaster;                        // 0x00
+    EffectArchetypes::ArchetypeID* aeID;     // 0x08
+    MagicTarget* __this;                     // 0x10
+    char pad18[0x8];
+};
+
+struct ActiveEffectList {
+    char pad00[0x18];    // 0x00 DataA
+    uint8_t ucIterating; // 0x18
+};
+
+void ForEach_DispelArchetype(ActiveEffectList* list, DispelArchetypeFunctor* functor);
+
+class MagicTarget
 {
-
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual Result0* V7();
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual ActiveEffectList* GetActiveEffectList();
+
+    // src: PC_PDB_2019 0x140c6b820
+    void Dispel(EffectArchetypes::ArchetypeID aeID, Actor* apCaster);
 };
 
-struct Localm28
+// src: PC_PDB_2019 0x140c6b820
+void MagicTarget::Dispel(EffectArchetypes::ArchetypeID aeID, Actor* apCaster)
 {
-	void* p0;
-	void* p8;
-	Object* p10;
-	char pad18[0x8];
-};
-
-struct Result0
-{
-	char pad00[0x18];
-	unsigned char u18;
-};
-
-unsigned __int64 FUN_140c70b70(Result0*, void*);
-
-unsigned __int64 FUN_140c6b820(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
-{
-	Localm28 kLocalm28;
-	kLocalm28.p10 = apThis;
-	kLocalm28.p0 = &auiArg2;
-	kLocalm28.p8 = &auiArg1;
-	Result0* r0 = apThis->V7();
-	unsigned __int64 v0;
-	v0 = (unsigned __int64)r0;
-	if (r0)
-	{
-	++r0->u18;
-	unsigned __int64 r1 = FUN_140c70b70(r0, &kLocalm28);
-	--r0->u18;
-	v0 = r1;
-	}
-	return v0;
+    DispelArchetypeFunctor functor;
+    functor.__this = this;
+    functor.apCaster = &apCaster;
+    functor.aeID = &aeID;
+    ActiveEffectList* list = GetActiveEffectList();
+    if (list)
+    {
+        ++list->ucIterating;
+        ForEach_DispelArchetype(list, &functor);
+        --list->ucIterating;
+    }
 }
 }   // namespace f4m_140c6b820
 
@@ -1431,66 +1432,86 @@ bool MagicTarget::IsSpellTarget(MagicItem* apSpell)
 
 // @f4 0x140c6ba60
 namespace f4m_140c6ba60 {
-class DispatchInterface140c6ba60_12 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t FUN_140c71230(uint64_t, uint64_t);
+namespace MagicSystem { enum SpellType : int; }
 
-uint64_t FUN_140c6ba60(uint64_t arg1, uint64_t arg2)
+struct IsSpellTypeTargetFunctor {
+    MagicSystem::SpellType eSpellType; // 0x00
+    bool bFound;                        // 0x04
+};
+
+struct ActiveEffectList {
+    char pad00[0x18];    // 0x00 DataA
+    uint8_t ucIterating; // 0x18
+};
+
+void ForEach_IsSpellTypeTarget(ActiveEffectList* list, IsSpellTypeTargetFunctor* functor);
+
+class MagicTarget {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual ActiveEffectList* GetActiveEffectList();
+
+    // src: PC_PDB_2019 0x140c6ba60
+    bool IsSpellTypeTarget(MagicSystem::SpellType aeSpellType);
+};
+
+// src: PC_PDB_2019 0x140c6ba60
+bool MagicTarget::IsSpellTypeTarget(MagicSystem::SpellType aeSpellType)
 {
-    struct LocalHelperState1 {
-        uint32_t value1;
-        uint8_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    localState1.value1 = static_cast<uint32_t>(arg2);
-    localState1.value2 = 0;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface140c6ba60_12*>(arg1)->Invoke();
-    if (!(callResult1 == 0)) {
-        *reinterpret_cast<uint8_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint8_t*>(callResult1 + 0x18) + 1);
-        FUN_140c71230(callResult1, reinterpret_cast<uintptr_t>(&localState1));
-        *reinterpret_cast<uint8_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint8_t*>(callResult1 + 0x18) - 1);
-        const uint8_t value8 = localState1.value2;
-        return static_cast<uint64_t>(static_cast<uint32_t>(value8));
+    IsSpellTypeTargetFunctor checkSpell;
+    checkSpell.eSpellType = aeSpellType;
+    checkSpell.bFound = false;
+    ActiveEffectList* list = GetActiveEffectList();
+    if (list) {
+        ++list->ucIterating;
+        ForEach_IsSpellTypeTarget(list, &checkSpell);
+        --list->ucIterating;
+        return checkSpell.bFound;
     }
-    return callResult1;
+    return false;
 }
 }   // namespace f4m_140c6ba60
 
 // @f4 0x140c6bab0
 namespace f4m_140c6bab0 {
-// A reference effect; only the reference-setting test is needed here.
-// src: RTTI (Effect)
-class Effect
+class MagicItem;
+class EffectItem
 {
+public:
+    bool IsUsageMonitorEffect();
 };
 
-// The entry that carries the effect.  src: reasoned name
-struct EffectEntry
+class ActiveEffect
 {
-    uint8_t m_auGap00[0x50];  // 0x00
-    Effect* m_pEffect;        // 0x50
+public:
+    char pad00[0x50];
+    EffectItem* pEffect; // 0x50
 };
 
-// A reference-counted hit-manager object returned by the context.  src: reasoned name
-struct RefObject
+struct IsLastEffectFunctor
 {
-    uint8_t m_auGap00[0x18];  // 0x00
-    uint8_t m_uRefCount;      // 0x18
+    MagicItem** apSpell;           // 0x00
+    ActiveEffect** apLastEffect;   // 0x08
+    bool* bislast;                 // 0x10
 };
 
-// The per-object visitor state passed to the hit manager.  src: reasoned name
-struct ApplyContext
+struct ActiveEffectList
 {
+    char pad00[0x18];    // 0x00 DataA
+    uint8_t ucIterating; // 0x18
+};
+
+void ForEach_IsLastEffect(ActiveEffectList* list, IsLastEffectFunctor* functor);
+
+class MagicTarget
+{
+public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -1498,48 +1519,36 @@ struct ApplyContext
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
-    virtual RefObject* GetHitManager();
+    virtual ActiveEffectList* GetActiveEffectList();
 
-    uint8_t m_auGap08[0x20];  // 0x08
+    // src: PC_PDB_2019 0x140c6bab0
+    bool IsLastEffect(MagicItem* apSpell, ActiveEffect* apLastEffect);
 };
 
-// The filter state the hit manager walks with.  src: reasoned name
-struct HitFilter
+// src: PC_PDB_2019 0x140c6bab0
+bool MagicTarget::IsLastEffect(MagicItem* apSpell, ActiveEffect* apLastEffect)
 {
-    void** m_ppTarget;      // 0x00
-    EffectEntry** m_ppEntry; // 0x08
-    bool* m_pResult;        // 0x10
-};
+    bool bislast = false;
 
-extern "C" bool FUN_14006d310(Effect* effect);
-extern "C" void FUN_140c70d30(RefObject* hitManager, void** filter);
+    if (apLastEffect->pEffect->IsUsageMonitorEffect())
+        return bislast;
 
-// Applies the entry's effect through the hit manager unless its settings match.
-// src: reasoned name
-bool FUN_140c6bab0(ApplyContext* self, void* target, EffectEntry* entry)
-{
-    bool result = false;
+    bislast = true;
 
-    if (FUN_14006d310(entry->m_pEffect))
-        return result;
+    IsLastEffectFunctor functor;
+    functor.apSpell = &apSpell;
+    functor.apLastEffect = &apLastEffect;
+    functor.bislast = &bislast;
 
-    result = true;
-
-    HitFilter filter;
-    filter.m_ppTarget = &target;
-    filter.m_ppEntry = &entry;
-    filter.m_pResult = &result;
-
-    RefObject* hitManager = self->GetHitManager();
-
-    if (hitManager != NULL)
+    ActiveEffectList* list = GetActiveEffectList();
+    if (list != nullptr)
     {
-        ++hitManager->m_uRefCount;
-        FUN_140c70d30(hitManager, (void**)&filter);
-        --hitManager->m_uRefCount;
+        ++list->ucIterating;
+        ForEach_IsLastEffect(list, &functor);
+        --list->ucIterating;
     }
 
-    return result;
+    return bislast;
 }
 }   // namespace f4m_140c6bab0
 
@@ -1547,22 +1556,28 @@ bool FUN_140c6bab0(ApplyContext* self, void* target, EffectEntry* entry)
 namespace f4m_140c6bb30 {
 class EnchantmentItem;
 class NiNode;
+class MagicTarget;
+class EffectItem;
+class Actor;
+class TESObjectREFR;
 
-// src: RTTI and the TESForm base of the enchantable object
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
 class TESBoundObject : public TESForm {};
-
-// src: RTTI and the base relationship used by enchantment effects
 class MagicItem : public TESBoundObject {};
 class EnchantmentItem : public MagicItem {};
 
-// src: PC_PDB_2019 GetFormEnchanting and RTTI
 class TESEnchantableForm : public BaseFormComponent
 {
 public:
     EnchantmentItem* pFormEnchanting;
 };
 
-// src: PC_PDB_2019 iterator name and the array traversal
 template <class Item>
 class BSTArrayConstIterator
 {
@@ -1576,7 +1591,6 @@ private:
     const Item* current;
 };
 
-// src: reasoned from the empty-array sentinel and the shared array layout
 template <class Item>
 class EffectArray : public BSTArray<Item*, BSTArrayHeapAllocator>
 {
@@ -1597,7 +1611,6 @@ public:
     }
 };
 
-// src: RTTI and the instance enchantment array returned by the virtual accessor
 class TBO_InstanceData
 {
 public:
@@ -1611,7 +1624,6 @@ public:
     virtual EffectArray<EnchantmentItem>* GetEnchantmentArray() const;
 };
 
-// src: PC_PDB_2019 GetInstanceData and GetEnchantment
 class ExtraDataList
 {
 public:
@@ -1619,71 +1631,71 @@ public:
     EnchantmentItem* GetEnchantment() const;
 };
 
-// src: reasoned from the sound handle, effect controller and caster used by ActiveEffect
 struct BSSoundHandle
 {
-    unsigned int soundID;
-    bool assumeSuccess;
-    unsigned int state;
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
 };
+
+class ActiveEffect;
 
 class ActiveEffectReferenceEffectController
 {
 public:
     virtual ~ActiveEffectReferenceEffectController();
-    ActiveEffect* activeEffect;
-    NiPoint3 explosionLocation;
-    bool useExplosionLocation;
+    ActiveEffect* pEffect;
+    NiPoint3 WindPoint;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
 };
 
 class ActiveEffect : public BSIntrusiveRefCounted
 {
 public:
     virtual ~ActiveEffect();
-    ActiveEffectReferenceEffectController hitEffectController;
-    BSSoundHandle persistentSound;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > caster;
-    NiNode* sourceNode;
+    ActiveEffectReferenceEffectController HitEffectController;
+    BSSoundHandle PersistentSound;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
+    NiPointer<NiNode> spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
     MagicTarget* pTarget;
     TESBoundObject* pSource;
 };
 
-// src: PC_PDB_2019 ActiveEffectList and the iteration counter used during traversal
 class ActiveEffectList
 {
 public:
-    EffectArray<ActiveEffect> effects;
-    unsigned char iterationDepth;
+    EffectArray<ActiveEffect> DataA;
+    unsigned char ucIterating;
 };
 
-// src: MagicTarget virtual layout and the active-effect traversal
-class MagicTargetEffectListSource
+class MagicTarget
 {
 public:
-    virtual ~MagicTargetEffectListSource();
+    virtual ~MagicTarget();
     virtual void AddTarget();
     virtual void GetTargetStatsObject();
     virtual void MagicTargetIsActor();
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
-    virtual void BeforeEffectTraversal();
+    virtual bool CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
+
+    // src: PC_PDB_2019 0x140c6bb30
+    bool IsEnchantmentTarget(TESBoundObject* apEnchantmentSource, ExtraDataList* apExtra);
 };
 
-// src: reasoned from the enchantment callback's captures
 struct EnchantmentVisitor
 {
-    MagicTarget* target;
-    bool* found;
-    TESBoundObject** source;
+    MagicTarget* __this;
+    bool* bfound;
+    TESBoundObject** apEnchantmentSource;
 };
 
-void FUN_140c6e170(const EnchantmentVisitor* visitor, EnchantmentItem* enchantment);
+void CheckEnchantmentActive(const EnchantmentVisitor* visitor, EnchantmentItem* enchantment);
 
 // src: PC_PDB_2019 0x140c6bb30
-bool FUN_140c6bb30(MagicTarget* target, TESBoundObject* apEnchantmentSource, ExtraDataList* apExtra)
+bool MagicTarget::IsEnchantmentTarget(TESBoundObject* apEnchantmentSource, ExtraDataList* apExtra)
 {
     bool bfound = false;
     if (apEnchantmentSource != nullptr)
@@ -1694,16 +1706,16 @@ bool FUN_140c6bb30(MagicTarget* target, TESBoundObject* apEnchantmentSource, Ext
         else
             instanceData = nullptr;
 
-        const EnchantmentVisitor visitor = { target, &bfound, &apEnchantmentSource };
-        auto isEnchantmentActive = [target, &bfound, &apEnchantmentSource](EnchantmentItem* enchantment) {
+        const EnchantmentVisitor visitor = { this, &bfound, &apEnchantmentSource };
+        auto isEnchantmentActive = [this, &bfound, &apEnchantmentSource](EnchantmentItem* enchantment) {
             if (enchantment != nullptr)
             {
-                ActiveEffectList* effectList = reinterpret_cast<MagicTargetEffectListSource*>(target)->GetActiveEffectList();
+                ActiveEffectList* effectList = GetActiveEffectList();
                 if (effectList != nullptr)
                 {
-                    ++effectList->iterationDepth;
-                    auto effect = effectList->effects.begin();
-                    auto last = effectList->effects.end();
+                    ++effectList->ucIterating;
+                    auto effect = effectList->DataA.begin();
+                    auto last = effectList->DataA.end();
                     for (; effect != last; ++effect)
                     {
                         ActiveEffect* activeEffect = *effect;
@@ -1712,7 +1724,7 @@ bool FUN_140c6bb30(MagicTarget* target, TESBoundObject* apEnchantmentSource, Ext
                         if (bfound)
                             break;
                     }
-                    --effectList->iterationDepth;
+                    --effectList->ucIterating;
                 }
             }
             return bfound;
@@ -1731,7 +1743,7 @@ bool FUN_140c6bb30(MagicTarget* target, TESBoundObject* apEnchantmentSource, Ext
             EnchantmentItem* enchantment = form->pFormEnchanting;
             if (enchantment == nullptr && apExtra != nullptr)
                 enchantment = apExtra->GetEnchantment();
-            FUN_140c6e170(&visitor, enchantment);
+            CheckEnchantmentActive(&visitor, enchantment);
         }
     }
     return bfound;

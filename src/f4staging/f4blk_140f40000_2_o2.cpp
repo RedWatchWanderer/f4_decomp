@@ -87,29 +87,63 @@ int FUN_140f422c0(Target** slot)
 
 // @f4 0x140f422e0
 namespace f4m_140f422e0 {
-struct Object;
-struct Owner;
-Owner* FUN_140f45d10(Object* object);
-void FUN_140f4c290(Owner* owner, Object* object);
+template <class T>
+class BSTEventSink;
 
-// Passes the object to the owner the first helper finds for it.
-void FUN_140f422e0(Object* object)
+template <class T>
+class BSTEventSource
 {
-    FUN_140f4c290(FUN_140f45d10(object), object);
+public:
+    void RegisterSink(BSTEventSink<T>* pSink);
+};
+
+namespace SpellAttack
+{
+struct Event;
+
+namespace
+{
+BSTEventSource<Event>& QEventSource(void);
+}
+
+void RegisterSink(BSTEventSink<Event>* apSink);
+}
+
+// src: PC_PDB_2019 0x140f422e0
+void SpellAttack::RegisterSink(BSTEventSink<Event>* apSink)
+{
+    QEventSource().RegisterSink(apSink);
 }
 }   // namespace f4m_140f422e0
 
 // @f4 0x140f42310
 namespace f4m_140f42310 {
-struct Object;
-struct Owner;
-Owner* FUN_140f45d10(Object* object);
-void FUN_140f4cd20(Owner* owner, Object* object);
+template <class T>
+class BSTEventSink;
 
-// Passes the object to the owner the first helper finds for it.
-void FUN_140f42310(Object* object)
+template <class T>
+class BSTEventSource
 {
-    FUN_140f4cd20(FUN_140f45d10(object), object);
+public:
+    void UnregisterSink(BSTEventSink<T>* pSink);
+};
+
+namespace SpellAttack
+{
+struct Event;
+
+namespace
+{
+BSTEventSource<Event>& QEventSource(void);
+}
+
+void UnregisterSink(BSTEventSink<Event>* apSink);
+}
+
+// src: PC_PDB_2019 0x140f42310
+void SpellAttack::UnregisterSink(BSTEventSink<Event>* apSink)
+{
+    QEventSource().UnregisterSink(apSink);
 }
 }   // namespace f4m_140f42310
 

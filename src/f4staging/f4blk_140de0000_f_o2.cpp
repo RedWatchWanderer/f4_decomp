@@ -178,35 +178,77 @@ void ArmorRatingVisitor::FUN_140def1c0(TESObjectARMO* armor)
 
 // @f4 0x140def2e0
 namespace f4m_140def2e0 {
-struct Ret {
-    char m_pad_0x0[0x30];
-    void* m_value;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" void* FUN_14006b1f0();
-void* FUN_140def2e0() { return *(void**)((char*)FUN_14006b1f0() + 0x30); }
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x30];
+    ActorValueInfo* pANIMATION_MULT;  // 30
+
+    static const ActorValueInfo& QANIMATION_MULT();
+};
+
+// src: PC_PDB_2019 0x140def2e0
+const ActorValueInfo& ActorValue::QANIMATION_MULT()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pANIMATION_MULT;
+}
 }   // namespace f4m_140def2e0
 
 // @f4 0x140def4f0
 namespace f4m_140def4f0 {
-struct Ret {
-    char m_pad_0x0[0x50];
-    void* m_value;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" void* FUN_14006b1f0();
-void* FUN_140def4f0() { return *(void**)((char*)FUN_14006b1f0() + 0x50); }
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x50];
+    ActorValueInfo* pBLINDNESS;  // 50
+
+    static const ActorValueInfo& QBLINDNESS();
+};
+
+// src: PC_PDB_2019 0x140def4f0
+const ActorValueInfo& ActorValue::QBLINDNESS()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pBLINDNESS;
+}
 }   // namespace f4m_140def4f0
 
 // @f4 0x140def510
 namespace f4m_140def510 {
-struct Ret {
-    char m_pad_0x0[0x60];
-    void* m_value;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" void* FUN_14006b1f0();
-void* FUN_140def510() { return *(void**)((char*)FUN_14006b1f0() + 0x60); }
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x60];
+    ActorValueInfo* pBLOODY_MESS;  // 60
+
+    static const ActorValueInfo& QBLOODY_MESS();
+};
+
+// src: PC_PDB_2019 0x140def510
+const ActorValueInfo& ActorValue::QBLOODY_MESS()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pBLOODY_MESS;
+}
 }   // namespace f4m_140def510
 
 // @f4 0x140def720

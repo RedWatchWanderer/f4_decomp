@@ -6,43 +6,51 @@
 
 // @f4 0x140fd4e00
 namespace f4m_140fd4e00 {
-// Projectile::CastSpell  // src: PDB 1.10.155
 
+class HitData;
+class AIProcess;
+class MagicCaster;
+class MagicItem;
+class Actor;
+class Projectile;
+class HandleManager;
 
-struct HitData;
-struct AIProcess;
-struct MagicCaster;
-struct MagicItem;
-struct Actor;
-
-// BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >  // src: PDB 1.10.155
-struct RefHandle
+template <unsigned int, unsigned int>
+class BSUntypedPointerHandle
 {
+public:
     unsigned int iBits;
 };
 
-struct BSHandleRefObject  // src: PDB 1.10.155
+template <class T, class HandleT>
+class BSPointerHandle : public HandleT
 {
+};
+
+class BSHandleRefObject  // src: PDB 1.10.155
+{
+public:
     virtual void slot0();
     virtual void DeleteThis();  // src: PDB 1.10.155
     unsigned int m_uiRefCount;  // src: PDB 1.10.155
 
-    void DecRefHandle()  // src: F4SE
+    void DecRefCount()
     {
         if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
             DeleteThis();
     }
 };
 
-struct TESForm  // src: PDB 1.10.155
+class TESForm  // src: PDB 1.10.155
 {
+public:
     virtual void slot0();
     unsigned char pad08[0x12];   // 0x08
     unsigned char cFormType;     // 0x1a
     unsigned char pad1b[5];      // 0x1b
 };
 
-struct TESObjectREFR : TESForm, BSHandleRefObject  // src: PDB 1.10.155
+class TESObjectREFR : public TESForm, public BSHandleRefObject  // src: PDB 1.10.155
 {
 };
 
@@ -52,13 +60,44 @@ struct ActorVtbl
     bool(__fastcall *IsDead)(Actor *, bool);  // 0x600  // src: PDB 1.10.155 Actor::IsDead
 };
 
-struct Actor  // src: PDB 1.10.155
+class Actor  // src: PDB 1.10.155
 {
+public:
     ActorVtbl *vtable;          // 0x00
     unsigned char pad08[0x12];  // 0x08
     unsigned char cFormType;    // 0x1a
     unsigned char pad1b[0x2e5]; // 0x1b
     AIProcess *pCurrentProcess; // 0x300
+
+    bool WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
+                        float &arfWhen, float &arfDamage, bool abIncludeArea);
+
+protected:
+    friend class Projectile;
+    void DoWeaponKillForce(Actor *apAggressor, float afDamage, float afForceMultiplier,
+                           const NiPoint3 &arHitDirection, const NiPoint3 &arHitLocation,
+                           bool abRanged, const HitData *apHitData);
+};
+
+class AIProcess
+{
+public:
+    void SetDeathForce(float afDeathForce);
+    void SetDeathForceDirection(const NiPoint3 &arDirection);
+};
+
+class CombatFormulas
+{
+public:
+    static float GetDeathForce(float afDamage, bool abRanged);
+};
+
+class MagicCaster
+{
+public:
+    void FindTargets(const NiPoint3 &arLocation, Projectile *apProjectile,
+                     TESObjectREFR *apCollidee, float afPowerScale,
+                     float afAreaOverride, bool abAreaOverrideInWorldUnits, bool abApplyAll);
 };
 
 struct MagicItemVtbl
@@ -69,115 +108,118 @@ struct MagicItemVtbl
     int(__fastcall *GetDelivery)(MagicItem *);     // 0x358  // src: PDB 1.10.155 MagicItem::GetDelivery
 };
 
-struct MagicItem  // src: PDB 1.10.155
+class MagicItem  // src: PDB 1.10.155
 {
+public:
     MagicItemVtbl *vtable;  // 0x00
 };
 
-struct BSPointerHandleSmartPointerBase
+struct NiPointerBase
 {
-    BSPointerHandleSmartPointerBase() {}
-    BSPointerHandleSmartPointerBase(const BSPointerHandleSmartPointerBase &) {}
+    NiPointerBase() {}
+    NiPointerBase(const NiPointerBase &) {}
 };
 
-struct BSPointerHandleSmartPointer : BSPointerHandleSmartPointerBase  // src: PDB 1.10.155
+template <class T>
+class NiPointer : public NiPointerBase
 {
-    TESObjectREFR *m_pObject;  // 0x00
+public:
+    T *m_pObject;  // 0x00
 };
 
-struct Projectile  // src: PDB 1.10.155
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
 {
+public:
+    __declspec(noalias) static bool GetSmartPointer(
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+        NiPointer<T> &spSmartPointerOut);
+};
+
+class Projectile  // src: PDB 1.10.155
+{
+public:
     unsigned char pad00[0x180];
-    NiPoint3 MovementDirection;   // 0x180
-    unsigned char pad18c[0x1c];   // 0x18c
-    RefHandle hShooter;           // 0x1a8
-    unsigned char pad1ac[0x1c];   // 0x1ac
-    MagicItem *pSpell;            // 0x1c8
-    unsigned char pad1d0[0x90];   // 0x1d0
-    unsigned __int64 uiFlags;     // 0x260
+    NiPoint3 MovementDirection;                                          // 0x180
+    unsigned char pad18c[0x1c];                                          // 0x18c
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter; // 0x1a8
+    unsigned char pad1ac[0x1c];                                          // 0x1ac
+    MagicItem *pSpell;                                                   // 0x1c8
+    unsigned char pad1d0[0x90];                                          // 0x1d0
+    unsigned __int64 uiFlags;                                            // 0x260
 
-    // Projectile::CastSpell  // src: PDB 1.10.155
-    void FUN_140fd4e00(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLocation,
-                       float afEffectiveness, float afAreaOverride);
+    MagicCaster *DetermineMagicCaster() const;
+
+protected:
+    void CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 &arHitLocation,
+                   float afEffectiveness, float afAreaOverride);
 };
 
 extern const float DAT_142c48d68;
 extern float DAT_143728a90;
 
-MagicCaster *__fastcall FUN_140fd0850(const Projectile *);  // Projectile::DetermineMagicCaster  // src: PDB 1.10.155
- __declspec(noalias) void __fastcall FUN_14000ac90(const RefHandle *, BSPointerHandleSmartPointer *);  // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
-bool __fastcall FUN_140e140f0(Actor *, Actor *, MagicItem *, bool, float *, float *,
-                              bool);  // Actor::WouldSpellKill  // src: PDB 1.10.155
-void __fastcall FUN_140e074f0(Actor *, Actor *, float, float, const NiPoint3 *, const NiPoint3 *,
-                              bool, const HitData *);  // Actor::DoWeaponKillForce  // src: PDB 1.10.155
-float __fastcall FUN_140660850(float, bool);  // CombatFormulas::GetDeathForce  // src: PDB 1.10.155
-void __fastcall FUN_140e45f40(AIProcess *, float);  // AIProcess::SetDeathForce  // src: PDB 1.10.155
-void __fastcall FUN_140e45fb0(AIProcess *, const NiPoint3 *);  // AIProcess::SetDeathForceDirection  // src: PDB 1.10.155
-void __fastcall FUN_140c64a80(MagicCaster *, const NiPoint3 *, Projectile *, TESObjectREFR *, float,
-                              float, bool, bool);  // MagicCaster::FindTargets  // src: PDB 1.10.155
-
-void Projectile::FUN_140fd4e00(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLocation,
-                               float afEffectiveness, float afAreaOverride)
+// src: PC_PDB_2019 0x140fd4e00
+void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 &arHitLocation,
+                           float afEffectiveness, float afAreaOverride)
 {
-    MagicCaster *caster = FUN_140fd0850(this);
+    MagicCaster *pcaster = this->DetermineMagicCaster();
 
-    if (caster != nullptr)
+    if (pcaster != nullptr)
     {
-    if (apTargetRef != nullptr)
-    {
-        Actor *target = apTargetRef->cFormType == 65 ? (Actor *)apTargetRef : nullptr;
+        if (apTargetRef != nullptr)
+        {
+            Actor *ptargetActor = apTargetRef->cFormType == 65 ? (Actor *)apTargetRef : nullptr;
 
-
-            if (target != nullptr && this->pSpell->vtable->GetDelivery(this->pSpell) == 2
+            if (ptargetActor != nullptr && this->pSpell->vtable->GetDelivery(this->pSpell) == 2
                 && this->pSpell->vtable->GetCastingType(this->pSpell) == 1)
             {
-                RefHandle aHandle;
+                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> aHandle;
                 aHandle.iBits = this->hShooter.iBits;
 
-                BSPointerHandleSmartPointer spshooter;
+                NiPointer<TESObjectREFR> spshooter;
                 spshooter.m_pObject = nullptr;
-                FUN_14000ac90(&aHandle, &spshooter);
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aHandle, spshooter);
 
                 TESObjectREFR *m_pObject = spshooter.m_pObject;
-                Actor *shooter = nullptr;
+                Actor *pshooterActor = nullptr;
                 if (m_pObject != nullptr && m_pObject->cFormType == 65)
-                    shooter = (Actor *)m_pObject;
-
+                    pshooterActor = (Actor *)m_pObject;
 
                 float fwhen = DAT_142c48d68;
                 float fdamage = 0.0f;
 
-                bool wouldKill = FUN_140e140f0(target, shooter, this->pSpell,
-                                               (this->uiFlags >> 28) & 1, &fwhen, &fdamage, false);
+                bool bkill = ptargetActor->WouldSpellKill(
+                    pshooterActor, this->pSpell, (this->uiFlags >> 28) & 1, fwhen, fdamage, false);
 
                 if (fwhen == 0.0f)
                 {
-                    if (target->vtable->IsDead(target, false))
+                    if (ptargetActor->vtable->IsDead(ptargetActor, false))
                     {
-                        FUN_140e074f0(target, shooter, fdamage, DAT_143728a90,
-                                      &this->MovementDirection, arHitLocation, true, nullptr);
+                        ptargetActor->DoWeaponKillForce(
+                            pshooterActor, fdamage, DAT_143728a90,
+                            this->MovementDirection, arHitLocation, true, nullptr);
                     }
-                    else if (wouldKill)
+                    else if (bkill)
                     {
-                        AIProcess *process = target->pCurrentProcess;
-                        if (process != nullptr)
+                        AIProcess *pprocess = ptargetActor->pCurrentProcess;
+                        if (pprocess != nullptr)
                         {
                             float forceMult = DAT_143728a90;
-                            float deathForce = FUN_140660850(fdamage, true);
-                            FUN_140e45f40(process, deathForce * forceMult);
+                            float fdeathForce = CombatFormulas::GetDeathForce(fdamage, true);
+                            pprocess->SetDeathForce(fdeathForce * forceMult);
 
-                            FUN_140e45fb0(process, &this->MovementDirection);
+                            pprocess->SetDeathForceDirection(this->MovementDirection);
                         }
                     }
                 }
 
                 if (m_pObject != nullptr)
-                    m_pObject->DecRefHandle();
+                    m_pObject->DecRefCount();
+            }
         }
-    }
 
-    FUN_140c64a80(caster, arHitLocation, this, apTargetRef, afEffectiveness, afAreaOverride,
-                  false, false);
+        pcaster->FindTargets(arHitLocation, this, apTargetRef, afEffectiveness, afAreaOverride,
+                             false, false);
     }
 }
 }   // namespace f4m_140fd4e00

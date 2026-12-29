@@ -5,87 +5,124 @@
 
 // @f4 0x140fcc100
 namespace f4m_140fcc100 {
-class ArrowProjectile;
-
-ArrowProjectile* FUN_140fcc100(ArrowProjectile* self)
+class Projectile
 {
-    return self;
+public:
+	virtual Projectile* IsProjectile();
+};
+
+// src: PC_PDB_2019 0x140fcc100
+Projectile* Projectile::IsProjectile()
+{
+	return this;
 }
 }   // namespace f4m_140fcc100
 
 // @f4 0x140fcc110
 namespace f4m_140fcc110 {
-class ArrowProjectile;
-
-ArrowProjectile* FUN_140fcc110(ArrowProjectile* self)
+class Projectile
 {
-    return self;
+public:
+	virtual const Projectile* IsProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fcc110
+const Projectile* Projectile::IsProjectile() const
+{
+	return this;
 }
 }   // namespace f4m_140fcc110
 
 // @f4 0x140fcc120
 namespace f4m_140fcc120 {
-class ArrowProjectile;
+class TESObjectCELL;
 
-bool FUN_140fcc120(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;
+};
+
+// src: PC_PDB_2019 0x140fcc120
+bool Projectile::OnAddCellPerformQueueReference(TESObjectCELL&) const
+{
+	return false;
 }
 }   // namespace f4m_140fcc120
 
 // @f4 0x140fcc130
 namespace f4m_140fcc130 {
-class ArrowProjectile;
-
-bool FUN_140fcc130(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool GetAllowPromoteToPersistent() const;
+};
+
+// src: PC_PDB_2019 0x140fcc130
+bool Projectile::GetAllowPromoteToPersistent() const
+{
+	return false;
 }
 }   // namespace f4m_140fcc130
 
 // @f4 0x140fcc140
 namespace f4m_140fcc140 {
-struct Interface
+class BGSKeyword;
+class TBO_InstanceData;
+
+class IKeywordFormBase
 {
-    virtual void unknown000();
-    virtual bool unknown008(uint32_t value, void* pointer);
+public:
+	virtual ~IKeywordFormBase();
+	virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-struct Node
+class MagicItem
 {
-    uint8_t unknown000[0x80];
-    Interface unknown080;
+public:
+	uint8_t pad000[0x80];
+	IKeywordFormBase keywordBase;
 };
 
-struct Object
+class Base0
 {
-    uint8_t unknown000[0x178];
-    Node* unknown178;
+public:
+	virtual ~Base0();
+	uint8_t pad008[0x48];
 };
 
-bool FUN_140fcc140(Object* object, uint32_t value)
+class Projectile : public Base0, public IKeywordFormBase
 {
-    Node* node = object->unknown178;
-    if (node != NULL && node->unknown080.unknown008(value, NULL))
-        return true;
-    return false;
+public:
+	virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
+
+	uint8_t pad058[0x170];
+	MagicItem* pSpell;
+};
+
+// src: PC_PDB_2019 0x140fcc140
+bool Projectile::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* /*apData*/) const
+{
+	MagicItem* spell = pSpell;
+	if (spell != NULL && spell->keywordBase.HasKeyword(apKeyword, NULL))
+		return true;
+	return false;
 }
 }   // namespace f4m_140fcc140
 
 // @f4 0x140fcc180
 namespace f4m_140fcc180 {
-struct Object;
-class Type1_178;
+class TESModel;
 
-struct Object
+template <class T>
+class NiPointer
 {
-	char pad00[0x178];
-	Type1_178* p178;
+public:
+	T* m_pObject;
 };
 
-class Type1_178
+class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -231,70 +268,127 @@ public:
 	virtual void V141();
 	virtual void V142();
 	virtual void V143();
-	virtual void V144();
+	virtual TESModel* GetTESModel() const;
 };
 
-void FUN_140408430(Object*);
-
-void FUN_140fcc180(Object* apThis)
+class Projectile : public TESObjectREFR
 {
-	Type1_178* v0 = apThis->p178;
-	if (v0)
+public:
+	virtual TESModel* GetTESModel() const;
+
+	char pad08[0x170];
+	NiPointer<TESObjectREFR> spDroppedRefr;
+};
+
+// src: PC_PDB_2019 0x140fcc180
+TESModel* Projectile::GetTESModel() const
+{
+	TESObjectREFR* m_pObject = spDroppedRefr.m_pObject;
+	if (m_pObject)
 	{
-	v0->V144();
-	return;
+		return m_pObject->GetTESModel();
 	}
-	FUN_140408430(apThis);
+	return TESObjectREFR::GetTESModel();
 }
 }   // namespace f4m_140fcc180
 
 // @f4 0x140fcc1b0
 namespace f4m_140fcc1b0 {
-__int64 FUN_1403b49a0(__int64);
-unsigned char FUN_140debcb0(__int64, int);
-__int64 FUN_141d7f660(__int64);
-__int64 FUN_141d7f7c0(__int64, __int64);
+class hknpBody;
+struct hknpBodyIdBaseDiscriminant;
 
-unsigned char FUN_140fcc1b0(__int64 obj)
+template <class T, unsigned int INVALID, class Discriminant>
+struct hkHandle
 {
-    __int64 value;
-    __int64 value2;
-    __int64 value3;
-    __int64 value4;
-    __int64 value5;
-    __int64 value6;
-    value = *(__int64*)((char*)obj + 0x170);
-    if (value != 0) {
-        if (*(__int64*)((char*)obj + 0xb8) != 0) {
-            FUN_141d7f7c0(value, (__int64)&value2);
-            if ((int)value2 != 2147483647) {
-                value3 = FUN_141d7f660(*(__int64*)((char*)obj + 0x170));
+    T m_value;
+    hkHandle() {}
+};
+
+struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+    hknpBodyId() {}
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+class bhkWorld
+{
+public:
+    bool IsBodyAdded(hknpBodyId bodyId) const;
+};
+
+class TESObjectCELL
+{
+public:
+    bhkWorld* GetbhkWorld() const;
+};
+
+class bhkNPCollisionObject
+{
+public:
+    const hknpBody* GetBody() const;
+    hknpBodyId GetBodyId() const;
+};
+
+class TESObjectREFR
+{
+public:
+    char pad00[0xb8];
+    TESObjectCELL* pParentCell;  // 0xb8
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+    char padc0[0x170 - 0xc0];
+    NiPointer<bhkNPCollisionObject> spCollisionObject;  // 0x170
+
+    bool HavokDetached() const;
+};
+
+// src: PC_PDB_2019 0x140fcc1b0
+bool Projectile::HavokDetached() const
+{
+    bhkNPCollisionObject* colObj = spCollisionObject.m_pObject;
+    if (colObj != 0) {
+        if (pParentCell != 0) {
+            hknpBodyId bodyID = colObj->GetBodyId();
+            const hknpBody* phkBody;
+            if (bodyID.m_value != 2147483647) {
+                phkBody = spCollisionObject.m_pObject->GetBody();
             } else {
-                value3 = 0;
+                phkBody = 0;
             }
-            value4 = FUN_1403b49a0(*(__int64*)((char*)obj + 0xb8));
-            value5 = value4;
-            if (value3 != 0) {
-                if (value4 != 0) {
-                    value4 = FUN_140debcb0(value5, (unsigned int)*(int*)FUN_141d7f7c0(*(__int64*)((char*)obj + 0x170), (__int64)&value6));
-                    if ((unsigned char)value4 == 0) goto done;
+            bhkWorld* pworld = pParentCell->GetbhkWorld();
+            if (phkBody != 0) {
+                if (pworld != 0) {
+                    if (!pworld->IsBodyAdded(spCollisionObject.m_pObject->GetBodyId()))
+                        return true;
                 }
-                return 0;
+                return false;
             }
-            done:
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 }   // namespace f4m_140fcc1b0
 
 // @f4 0x140fcc270
 namespace f4m_140fcc270 {
-class BarrierProjectile;
+class Projectile
+{
+public:
+	virtual void Process3D();
+};
 
-// src: RTTI (slot 205 of BarrierProjectile's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fcc270(BarrierProjectile* object)
+// src: PC_PDB_2019 0x140fcc270
+void Projectile::Process3D()
 {
 }
 }   // namespace f4m_140fcc270

@@ -9,24 +9,42 @@
 
 // @f4 0x140070010
 namespace f4m_140070010 {
-struct Other {
-    char pad[0x68];
-    void* ptr68;
-    char pad2[0x20];
-    unsigned int dword90;
-};
-
-struct Self {
-    char pad[0x120];
-    Other* ptr120;
-};
-
-bool FUN_140070010(Self* self)
+class BGSDualCastData
 {
-    Other* o = self->ptr120;
+public:
+    struct BGSDualCastDataDEF
+    {
+        void* pProjectile;          // 0x00
+        char pad08[0x28 - 0x08];
+        unsigned int uiFlags;       // 0x28
+    };
+
+    char pad00[0x68];
+    BGSDualCastDataDEF Data;
+};
+
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        char pad00[0xb0];
+        BGSDualCastData* pDualCastData;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    bool IsProjectileScaleOverridden() const;
+};
+
+// src: PC_PDB_2019 0x140070010
+bool EffectSetting::IsProjectileScaleOverridden() const
+{
+    BGSDualCastData* o = data.pDualCastData;
     if (o) {
-        if (o->ptr68) {
-            unsigned int bits = o->dword90;
+        if (o->Data.pProjectile) {
+            unsigned int bits = o->Data.uiFlags;
             unsigned char bit = (unsigned char)(bits >> 1);
             if (!(bit & 1))
                 return true;
@@ -38,24 +56,43 @@ bool FUN_140070010(Self* self)
 
 // @f4 0x140070040
 namespace f4m_140070040 {
-struct Other {
-    char pad[0x70];
-    void* ptr70;
-    char pad2[0x18];
-    unsigned int dword90;
-};
-
-struct Self {
-    char pad[0x120];
-    Other* ptr120;
-};
-
-bool FUN_140070040(Self* self)
+class BGSDualCastData
 {
-    Other* o = self->ptr120;
+public:
+    struct BGSDualCastDataDEF
+    {
+        char pad00[0x8];
+        void* pExplosion;           // 0x08
+        char pad10[0x28 - 0x10];
+        unsigned int uiFlags;       // 0x28
+    };
+
+    char pad00[0x68];
+    BGSDualCastDataDEF Data;
+};
+
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        char pad00[0xb0];
+        BGSDualCastData* pDualCastData;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    bool IsExplosionScaleOverridden() const;
+};
+
+// src: PC_PDB_2019 0x140070040
+bool EffectSetting::IsExplosionScaleOverridden() const
+{
+    BGSDualCastData* o = data.pDualCastData;
     if (o) {
-        if (o->ptr70) {
-            unsigned int bits = o->dword90;
+        if (o->Data.pExplosion) {
+            unsigned int bits = o->Data.uiFlags;
             unsigned char bit = (unsigned char)(bits >> 2);
             if (!(bit & 1))
                 return true;
@@ -67,204 +104,359 @@ bool FUN_140070040(Self* self)
 
 // @f4 0x140070070
 namespace f4m_140070070 {
-bool FUN_14006c3c0(int index, int mask);
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+bool IsFlagSet(ArchetypeID, unsigned int);
+}
 
-// Stand-in for the owner class until include/ defines it.
-struct FlagTestOwner {
-    uint8_t unknown0[0xd0];
-    int flagIndex; // selects an entry in the global flag array
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x60];
+        EffectArchetypes::ArchetypeID eArchetype;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    bool RewardsSkillUseWithoutTarget() const;
 };
 
-// Tests whether flag 0x100 is set on the entry this object indexes.
-bool FUN_140070070(FlagTestOwner* self)
+// Tests whether flag 0x100 is set on this effect's archetype.
+// src: PC_PDB_2019 0x140070070
+bool EffectSetting::RewardsSkillUseWithoutTarget() const
 {
-    return FUN_14006c3c0(self->flagIndex, 0x100);
+    return EffectArchetypes::IsFlagSet(data.eArchetype, 0x100);
 }
 }   // namespace f4m_140070070
 
 // @f4 0x140070090
 namespace f4m_140070090 {
-struct Object;
+class TESObjectREFR;
 
-struct Object
-{
-    uint8_t pad0[0x1a8];
-    unsigned char m8; // +0x8
+class TESCondition {
+public:
+    bool IsTrue(TESObjectREFR*, TESObjectREFR*) const;
 };
 
-void FUN_14072af80(void*);
+class EffectSetting {
+public:
+    char pad00[0x1a8];
+    TESCondition Conditions;
 
-void FUN_140070090(Object* apArg1)
+    bool CheckConditions(TESObjectREFR* apEffectTarget, TESObjectREFR* apSpellCaster);
+};
+
+// src: PC_PDB_2019 0x140070090
+bool EffectSetting::CheckConditions(TESObjectREFR* apEffectTarget, TESObjectREFR* apSpellCaster)
 {
-    FUN_14072af80(&apArg1->m8);
+    return Conditions.IsTrue(apEffectTarget, apSpellCaster);
 }
 }   // namespace f4m_140070090
 
 // @f4 0x1400700b0
 namespace f4m_1400700b0 {
-class EffectSetting;
+class EffectSetting {
+public:
+    char pad00[0x1a4];
+    int iAssociatedItemLoadedCount;
 
-uint32_t FUN_1400700b0(const EffectSetting* setting)
+    bool IsAssociatedItemLoaded();
+};
+
+// src: PC_PDB_2019 0x1400700b0
+bool EffectSetting::IsAssociatedItemLoaded()
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a4) > 0;
+    return iAssociatedItemLoadedCount > 0;
 }
 }   // namespace f4m_1400700b0
 
 // @f4 0x1400700d0
 namespace f4m_1400700d0 {
-class EffectSetting;
+class EffectSetting {
+public:
+    char pad00[0x1a4];
+    int iAssociatedItemLoadedCount;
 
-uint32_t FUN_1400700d0(const EffectSetting* setting)
+    bool IsAssociatedItemQueued();
+};
+
+// src: PC_PDB_2019 0x1400700d0
+bool EffectSetting::IsAssociatedItemQueued()
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a4) < 0;
+    return iAssociatedItemLoadedCount < 0;
 }
 }   // namespace f4m_1400700d0
 
 // @f4 0x1400700f0
 namespace f4m_1400700f0 {
-struct S1A4 { char pad[0x1a4]; int v; };
+class EffectSetting {
+public:
+    char pad00[0x1a4];
+    int iAssociatedItemLoadedCount;
 
-int FUN_1400700F0(S1A4* self)
+    int IncAssociatedItemLoadedCount();
+};
+
+// src: PC_PDB_2019 0x1400700f0
+int EffectSetting::IncAssociatedItemLoadedCount()
 {
-    int v = self->v;
-    if (v < 0) { v--; self->v = v; return v; }
-    v++; self->v = v; return v;
+    int v = iAssociatedItemLoadedCount;
+    if (v < 0) {
+        v--;
+        iAssociatedItemLoadedCount = v;
+        return v;
+    }
+    v++;
+    iAssociatedItemLoadedCount = v;
+    return v;
 }
 }   // namespace f4m_1400700f0
 
 // @f4 0x140070120
 namespace f4m_140070120 {
-struct S1A4 { char pad[0x1a4]; int v; };
+class EffectSetting {
+public:
+    char pad00[0x1a4];
+    int iAssociatedItemLoadedCount;
 
-int FUN_140070120(S1A4* self)
+    int DecAssociatedItemLoadedCount();
+};
+
+// src: PC_PDB_2019 0x140070120
+int EffectSetting::DecAssociatedItemLoadedCount()
 {
-    int v = self->v;
-    if (v < 0) { v++; self->v = v; return v; }
-    if (v > 0) { v--; self->v = v; }
+    int v = iAssociatedItemLoadedCount;
+    if (v < 0) {
+        v++;
+        iAssociatedItemLoadedCount = v;
+        return v;
+    }
+    if (v > 0) {
+        v--;
+        iAssociatedItemLoadedCount = v;
+    }
     return v;
 }
 }   // namespace f4m_140070120
 
 // @f4 0x140070150
 namespace f4m_140070150 {
-// Decrements the signed 32-bit counter stored at offset 0x1a4 when it is not positive.
-void FUN_140070150(char* self)
+class EffectSetting {
+public:
+    char pad00[0x1a4];
+    int iAssociatedItemLoadedCount;
+
+    int QueueAssociatedItem();
+};
+
+// Decrements iAssociatedItemLoadedCount when it is not positive and returns it.
+// src: PC_PDB_2019 0x140070150
+int EffectSetting::QueueAssociatedItem()
 {
-    int32_t* counter = reinterpret_cast<int32_t*>(self + 0x1a4);
-    if (*counter <= 0) {
-        --*counter;
+    int v = iAssociatedItemLoadedCount;
+    if (v <= 0) {
+        v--;
+        iAssociatedItemLoadedCount = v;
     }
+    return v;
 }
 }   // namespace f4m_140070150
 
 // @f4 0x140070170
 namespace f4m_140070170 {
-struct S1A4 { char pad[0x1a4]; int v; };
+class EffectSetting {
+public:
+    char pad00[0x1a4];
+    int iAssociatedItemLoadedCount;
 
-int FUN_140070170(S1A4* self)
+    int QueueAssociatedItemFinished();
+};
+
+// src: PC_PDB_2019 0x140070170
+int EffectSetting::QueueAssociatedItemFinished()
 {
-    int v = self->v;
+    int v = iAssociatedItemLoadedCount;
     v = abs(v);
-    self->v = v;
+    iAssociatedItemLoadedCount = v;
     return v;
 }
 }   // namespace f4m_140070170
 
 // @f4 0x140070190
 namespace f4m_140070190 {
-class EffectSetting;
+class EffectSetting {
+public:
+    char pad00[0x1a0];
+    int iEffectLoadedCount;
 
-uint32_t FUN_140070190(const EffectSetting* setting)
+    bool IsEffectLoaded();
+};
+
+// src: PC_PDB_2019 0x140070190
+bool EffectSetting::IsEffectLoaded()
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a0) > 0;
+    return iEffectLoadedCount > 0;
 }
 }   // namespace f4m_140070190
 
 // @f4 0x1400701b0
 namespace f4m_1400701b0 {
-class EffectSetting;
+class EffectSetting {
+public:
+    char pad00[0x1a0];
+    int iEffectLoadedCount;
 
-uint32_t FUN_1400701b0(const EffectSetting* setting)
+    bool IsEffectQueued();
+};
+
+// src: PC_PDB_2019 0x1400701b0
+bool EffectSetting::IsEffectQueued()
 {
-    return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a0) < 0;
+    return iEffectLoadedCount < 0;
 }
 }   // namespace f4m_1400701b0
 
 // @f4 0x1400701d0
 namespace f4m_1400701d0 {
-struct S1A0 { char pad[0x1a0]; int v; };
+class EffectSetting {
+public:
+    char pad00[0x1a0];
+    int iEffectLoadedCount;
 
-int FUN_1400701D0(S1A0* self)
+    int IncEffectLoadedCount();
+};
+
+// src: PC_PDB_2019 0x1400701d0
+int EffectSetting::IncEffectLoadedCount()
 {
-    int v = self->v;
-    if (v < 0) { v--; self->v = v; return v; }
-    v++; self->v = v; return v;
+    int v = iEffectLoadedCount;
+    if (v < 0) {
+        v--;
+        iEffectLoadedCount = v;
+        return v;
+    }
+    v++;
+    iEffectLoadedCount = v;
+    return v;
 }
 }   // namespace f4m_1400701d0
 
 // @f4 0x140070200
 namespace f4m_140070200 {
-struct S1A0 { char pad[0x1a0]; int v; };
+class EffectSetting {
+public:
+    char pad00[0x1a0];
+    int iEffectLoadedCount;
 
-int FUN_140070200(S1A0* self)
+    int DecEffectLoadedCount();
+};
+
+// src: PC_PDB_2019 0x140070200
+int EffectSetting::DecEffectLoadedCount()
 {
-    int v = self->v;
-    if (v < 0) { v++; self->v = v; return v; }
-    if (v > 0) { v--; self->v = v; }
+    int v = iEffectLoadedCount;
+    if (v < 0) {
+        v++;
+        iEffectLoadedCount = v;
+        return v;
+    }
+    if (v > 0) {
+        v--;
+        iEffectLoadedCount = v;
+    }
     return v;
 }
 }   // namespace f4m_140070200
 
 // @f4 0x140070230
 namespace f4m_140070230 {
-struct S1A0 { char pad[0x1a0]; int v; };
+class EffectSetting {
+public:
+    char pad00[0x1a0];
+    int iEffectLoadedCount;
 
-int FUN_140070230(S1A0* self)
+    int QueueEffect();
+};
+
+// src: PC_PDB_2019 0x140070230
+int EffectSetting::QueueEffect()
 {
-    int v = self->v;
-    if (v <= 0) { v--; self->v = v; }
+    int v = iEffectLoadedCount;
+    if (v <= 0) {
+        v--;
+        iEffectLoadedCount = v;
+    }
     return v;
 }
 }   // namespace f4m_140070230
 
 // @f4 0x140070250
 namespace f4m_140070250 {
-struct S1A0 { char pad[0x1a0]; int v; };
+class EffectSetting {
+public:
+    char pad00[0x1a0];
+    int iEffectLoadedCount;
 
-int FUN_140070250(S1A0* self)
+    int QueueEffectFinished();
+};
+
+// src: PC_PDB_2019 0x140070250
+int EffectSetting::QueueEffectFinished()
 {
-    int v = self->v;
+    int v = iEffectLoadedCount;
     v = abs(v);
-    self->v = v;
+    iEffectLoadedCount = v;
     return v;
 }
 }   // namespace f4m_140070250
 
 // @f4 0x140070270
 namespace f4m_140070270 {
-struct Reader { char pad[0x10]; uint8_t* cur; };
+namespace MagicSystem {
+enum SoundID : int;
+}
 
-struct Dest {
-    uint8_t b0, b1, b2, b3;
-    char gap[4];
-    uint64_t q8;
+class BGSSoundDescriptorForm;
+
+namespace BSStreamer {
+class ScrapStreamer {
+public:
+    char pad00[0x10];
+    mutable uint8_t* cur;
+};
+}
+
+union U32 {
+    uint32_t v;
+    uint8_t b[4];
 };
 
-union U32 { uint32_t v; uint8_t b[4]; };
+class EffectSetting {
+public:
+    struct SoundPair {
+        MagicSystem::SoundID eID;
+        BGSSoundDescriptorForm* pSound;
 
-void FUN_140070270(Dest* dst, Reader* r)
+        void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
+    };
+};
+
+// src: PC_PDB_2019 0x140070270
+void EffectSetting::SoundPair::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 {
-    dst->b0 = *r->cur++;
-    dst->b1 = *r->cur++;
-    dst->b2 = *r->cur++;
-    dst->b3 = *r->cur++;
+    uint8_t* idBytes = reinterpret_cast<uint8_t*>(&eID);
+    idBytes[0] = *arStreamer.cur++;
+    idBytes[1] = *arStreamer.cur++;
+    idBytes[2] = *arStreamer.cur++;
+    idBytes[3] = *arStreamer.cur++;
     U32 tmp;
     tmp.v = 0;
-    tmp.b[0] = *r->cur++;
-    tmp.b[1] = *r->cur++;
-    tmp.b[2] = *r->cur++;
-    tmp.b[3] = *r->cur++;
-    dst->q8 = tmp.v;
+    tmp.b[0] = *arStreamer.cur++;
+    tmp.b[1] = *arStreamer.cur++;
+    tmp.b[2] = *arStreamer.cur++;
+    tmp.b[3] = *arStreamer.cur++;
+    pSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<uintptr_t>(tmp.v));
 }
 }   // namespace f4m_140070270
 
@@ -279,223 +471,320 @@ void* ClearValueStorage(void* storage)
 
 // @f4 0x140070320
 namespace f4m_140070320 {
-struct EffectForm {
-    unsigned char formHeader[0x14];
-    unsigned formID;
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+}
+
+namespace MagicSystem {
+enum CastingType : int;
+enum Delivery : int;
+}
+
+enum SOUND_LEVEL : int;
+
+class ActorValueInfo;
+class TESObjectLIGH;
+class TESEffectShader;
+class BGSProjectile;
+class BGSExplosion;
+class BGSArtObject;
+class BGSImpactDataSet;
+class BGSDualCastData;
+class BGSReferenceEffect;
+class SpellItem;
+class TESImageSpaceModifier;
+class BGSPerk;
+
+struct FormHeader {
+    unsigned char pad00[0x14];
+    unsigned int uiFormID;
 };
 
-struct EffectSettingData {
-    unsigned flags;
-    float baseCost;
-    EffectForm* associatedForm;
-    EffectForm* associatedSkill;
-    EffectForm* resistVariable;
-    short numCounterEffects;
-    EffectForm* light;
-    float taperWeight;
-    EffectForm* effectShader;
-    EffectForm* enchantEffect;
-    unsigned minimumSkill;
-    unsigned spellmakingArea;
-    float spellmakingChargeTime;
-    float taperCurve;
-    float taperDuration;
-    float secondaryAVWeight;
-    unsigned archetype;
-    EffectForm* primaryAV;
-    EffectForm* projectileBase;
-    EffectForm* explosion;
-    unsigned castingType;
-    unsigned delivery;
-    EffectForm* secondaryAV;
-    EffectForm* castingArt;
-    EffectForm* hitEffectArt;
-    EffectForm* impactDataSet;
-    float skillUsageMult;
-    EffectForm* dualCastData;
-    float dualCastScale;
-    EffectForm* enchantEffectArt;
-    EffectForm* hitVisuals;
-    EffectForm* enchantVisuals;
-    EffectForm* equipAbility;
-    EffectForm* imageSpaceMod;
-    EffectForm* perk;
-    unsigned castingSoundLevel;
-    float aiScore;
-    float aiDelayTime;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        unsigned int iFlags;
+        float fBaseCost;
+        TESForm* pAssociatedForm;
+        ActorValueInfo* pAssociatedSkill;
+        ActorValueInfo* pResistVariable;
+        short iNumCounterEffects;
+        TESObjectLIGH* pLight;
+        float fTaperWeight;
+        TESEffectShader* pEffectShader;
+        TESEffectShader* pEnchantEffect;
+        int iMinimumSkill;
+        int iSpellmakingArea;
+        float fSpellmakingChargeTime;
+        float fTaperCurve;
+        float fTaperDuration;
+        float fSecondaryAVWeight;
+        EffectArchetypes::ArchetypeID eArchetype;
+        ActorValueInfo* pPrimaryAV;
+        BGSProjectile* pProjectileBase;
+        BGSExplosion* pExplosion;
+        MagicSystem::CastingType eCastingType;
+        MagicSystem::Delivery eDelivery;
+        ActorValueInfo* pSecondaryAV;
+        BGSArtObject* pCastingArt;
+        BGSArtObject* pHitEffectArt;
+        BGSImpactDataSet* pImpactDataSet;
+        float fSkillUsageMult;
+        BGSDualCastData* pDualCastData;
+        float fDualCastScale;
+        BGSArtObject* pEnchantEffectArt;
+        BGSReferenceEffect* pHitVisuals;
+        BGSReferenceEffect* pEnchantVisuals;
+        SpellItem* pEquipAbility;
+        TESImageSpaceModifier* pImageSpaceMod;
+        BGSPerk* pPerk;
+        SOUND_LEVEL eCastingSoundLevel;
+        float fAIScore;
+        float fAIDelayTime;
+    };
 };
 
-struct EffectSettingRecord {
-    unsigned flags;
-    float baseCost;
-    unsigned associatedForm;
-    unsigned associatedSkill;
-    unsigned resistVariable;
-    short numCounterEffects;
-    unsigned light;
-    float taperWeight;
-    unsigned effectShader;
-    unsigned enchantEffect;
-    unsigned minimumSkill;
-    unsigned spellmakingArea;
-    float spellmakingChargeTime;
-    float taperCurve;
-    float taperDuration;
-    float secondaryAVWeight;
-    unsigned archetype;
-    unsigned primaryAV;
-    unsigned projectileBase;
-    unsigned explosion;
-    unsigned castingType;
-    unsigned delivery;
-    unsigned secondaryAV;
-    unsigned castingArt;
-    unsigned hitEffectArt;
-    unsigned impactDataSet;
-    float skillUsageMult;
-    unsigned dualCastData;
-    float dualCastScale;
-    unsigned enchantEffectArt;
-    unsigned hitVisuals;
-    unsigned enchantVisuals;
-    unsigned equipAbility;
-    unsigned imageSpaceMod;
-    unsigned perk;
-    unsigned castingSoundLevel;
-    float aiScore;
-    float aiDelayTime;
+struct EffectSettingDataSaveStruct {
+    unsigned int iFlags;
+    float fBaseCost;
+    unsigned int uiAssociatedForm;
+    unsigned int uiAssociatedSkill;
+    unsigned int uiResistVariable;
+    short iNumCounterEffects;
+    unsigned int uiLight;
+    float fTaperWeight;
+    unsigned int uiEffectShader;
+    unsigned int uiEnchantEffect;
+    int iMinimumSkill;
+    int iSpellmakingArea;
+    float fSpellmakingChargeTime;
+    float fTaperCurve;
+    float fTaperDuration;
+    float fSecondaryAVWeight;
+    EffectArchetypes::ArchetypeID eArchetype;
+    unsigned int uiPrimaryAV;
+    unsigned int uiProjectileBase;
+    unsigned int uiExplosion;
+    MagicSystem::CastingType eCastingType;
+    MagicSystem::Delivery eDelivery;
+    unsigned int uiSecondaryAV;
+    unsigned int uiCastingArt;
+    unsigned int uiHitEffectArt;
+    unsigned int uiImpactDataSet;
+    float fSkillUsageMult;
+    unsigned int uiDualCastData;
+    float fDualCastScale;
+    unsigned int uiEnchantEffectArt;
+    unsigned int uiHitVisuals;
+    unsigned int uiEnchantVisuals;
+    unsigned int uiEquipAbility;
+    unsigned int uiImageSpaceMod;
+    unsigned int uiPerk;
+    SOUND_LEVEL eCastingSoundLevel;
+    float fAIScore;
+    float fAIDelayTime;
+
+    EffectSettingDataSaveStruct(EffectSetting::EffectSettingData* apData);
 };
 
-EffectSettingRecord* FUN_140070320(EffectSettingRecord* record, const EffectSettingData* data)
+// src: PC_PDB_2019 0x140070320
+EffectSettingDataSaveStruct::EffectSettingDataSaveStruct(EffectSetting::EffectSettingData* apData)
 {
-    record->flags = data->flags;
-    record->baseCost = data->baseCost;
-    record->associatedForm = data->associatedForm ? data->associatedForm->formID : 0;
-    record->associatedSkill = data->associatedSkill ? data->associatedSkill->formID : 0;
-    record->resistVariable = data->resistVariable ? data->resistVariable->formID : 0;
-    record->numCounterEffects = data->numCounterEffects;
-    record->light = data->light ? data->light->formID : 0;
-    record->taperWeight = data->taperWeight;
-    record->effectShader = data->effectShader ? data->effectShader->formID : 0;
-    record->enchantEffect = data->enchantEffect ? data->enchantEffect->formID : 0;
-    record->minimumSkill = data->minimumSkill;
-    record->spellmakingArea = data->spellmakingArea;
-    record->spellmakingChargeTime = data->spellmakingChargeTime;
-    record->taperCurve = data->taperCurve;
-    record->taperDuration = data->taperDuration;
-    record->secondaryAVWeight = data->secondaryAVWeight;
-    record->archetype = data->archetype;
-    record->primaryAV = data->primaryAV ? data->primaryAV->formID : 0;
-    record->projectileBase = data->projectileBase ? data->projectileBase->formID : 0;
-    record->explosion = data->explosion ? data->explosion->formID : 0;
-    record->castingType = data->castingType;
-    record->delivery = data->delivery;
-    record->secondaryAV = data->secondaryAV ? data->secondaryAV->formID : 0;
-    record->castingArt = data->castingArt ? data->castingArt->formID : 0;
-    record->hitEffectArt = data->hitEffectArt ? data->hitEffectArt->formID : 0;
-    record->impactDataSet = data->impactDataSet ? data->impactDataSet->formID : 0;
-    record->skillUsageMult = data->skillUsageMult;
-    record->dualCastData = data->dualCastData ? data->dualCastData->formID : 0;
-    record->dualCastScale = data->dualCastScale;
-    record->enchantEffectArt = data->enchantEffectArt ? data->enchantEffectArt->formID : 0;
-    record->hitVisuals = data->hitVisuals ? data->hitVisuals->formID : 0;
-    record->enchantVisuals = data->enchantVisuals ? data->enchantVisuals->formID : 0;
-    record->equipAbility = data->equipAbility ? data->equipAbility->formID : 0;
-    record->imageSpaceMod = data->imageSpaceMod ? data->imageSpaceMod->formID : 0;
-    record->perk = data->perk ? data->perk->formID : 0;
-    record->castingSoundLevel = data->castingSoundLevel;
-    record->aiScore = data->aiScore;
-    record->aiDelayTime = data->aiDelayTime;
-    return record;
+    iFlags = apData->iFlags;
+    fBaseCost = apData->fBaseCost;
+    uiAssociatedForm = apData->pAssociatedForm ? reinterpret_cast<const FormHeader*>(apData->pAssociatedForm)->uiFormID : 0;
+    uiAssociatedSkill = apData->pAssociatedSkill ? reinterpret_cast<const FormHeader*>(apData->pAssociatedSkill)->uiFormID : 0;
+    uiResistVariable = apData->pResistVariable ? reinterpret_cast<const FormHeader*>(apData->pResistVariable)->uiFormID : 0;
+    iNumCounterEffects = apData->iNumCounterEffects;
+    uiLight = apData->pLight ? reinterpret_cast<const FormHeader*>(apData->pLight)->uiFormID : 0;
+    fTaperWeight = apData->fTaperWeight;
+    uiEffectShader = apData->pEffectShader ? reinterpret_cast<const FormHeader*>(apData->pEffectShader)->uiFormID : 0;
+    uiEnchantEffect = apData->pEnchantEffect ? reinterpret_cast<const FormHeader*>(apData->pEnchantEffect)->uiFormID : 0;
+    iMinimumSkill = apData->iMinimumSkill;
+    iSpellmakingArea = apData->iSpellmakingArea;
+    fSpellmakingChargeTime = apData->fSpellmakingChargeTime;
+    fTaperCurve = apData->fTaperCurve;
+    fTaperDuration = apData->fTaperDuration;
+    fSecondaryAVWeight = apData->fSecondaryAVWeight;
+    eArchetype = apData->eArchetype;
+    uiPrimaryAV = apData->pPrimaryAV ? reinterpret_cast<const FormHeader*>(apData->pPrimaryAV)->uiFormID : 0;
+    uiProjectileBase = apData->pProjectileBase ? reinterpret_cast<const FormHeader*>(apData->pProjectileBase)->uiFormID : 0;
+    uiExplosion = apData->pExplosion ? reinterpret_cast<const FormHeader*>(apData->pExplosion)->uiFormID : 0;
+    eCastingType = apData->eCastingType;
+    eDelivery = apData->eDelivery;
+    uiSecondaryAV = apData->pSecondaryAV ? reinterpret_cast<const FormHeader*>(apData->pSecondaryAV)->uiFormID : 0;
+    uiCastingArt = apData->pCastingArt ? reinterpret_cast<const FormHeader*>(apData->pCastingArt)->uiFormID : 0;
+    uiHitEffectArt = apData->pHitEffectArt ? reinterpret_cast<const FormHeader*>(apData->pHitEffectArt)->uiFormID : 0;
+    uiImpactDataSet = apData->pImpactDataSet ? reinterpret_cast<const FormHeader*>(apData->pImpactDataSet)->uiFormID : 0;
+    fSkillUsageMult = apData->fSkillUsageMult;
+    uiDualCastData = apData->pDualCastData ? reinterpret_cast<const FormHeader*>(apData->pDualCastData)->uiFormID : 0;
+    fDualCastScale = apData->fDualCastScale;
+    uiEnchantEffectArt = apData->pEnchantEffectArt ? reinterpret_cast<const FormHeader*>(apData->pEnchantEffectArt)->uiFormID : 0;
+    uiHitVisuals = apData->pHitVisuals ? reinterpret_cast<const FormHeader*>(apData->pHitVisuals)->uiFormID : 0;
+    uiEnchantVisuals = apData->pEnchantVisuals ? reinterpret_cast<const FormHeader*>(apData->pEnchantVisuals)->uiFormID : 0;
+    uiEquipAbility = apData->pEquipAbility ? reinterpret_cast<const FormHeader*>(apData->pEquipAbility)->uiFormID : 0;
+    uiImageSpaceMod = apData->pImageSpaceMod ? reinterpret_cast<const FormHeader*>(apData->pImageSpaceMod)->uiFormID : 0;
+    uiPerk = apData->pPerk ? reinterpret_cast<const FormHeader*>(apData->pPerk)->uiFormID : 0;
+    eCastingSoundLevel = apData->eCastingSoundLevel;
+    fAIScore = apData->fAIScore;
+    fAIDelayTime = apData->fAIDelayTime;
 }
 }   // namespace f4m_140070320
 
 // @f4 0x140070580
 namespace f4m_140070580 {
-void FUN_140070580(uint32_t *argument1,uint32_t *argument2)
+class ActorValueInfo;
+class TESObjectLIGH;
+class TESEffectShader;
+class BGSProjectile;
+class BGSExplosion;
+class BGSArtObject;
+class BGSImpactDataSet;
+class BGSDualCastData;
+class BGSReferenceEffect;
+class SpellItem;
+class TESImageSpaceModifier;
+class BGSPerk;
 
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+}
 
+namespace MagicSystem {
+enum CastingType : int;
+enum Delivery : int;
+}
 
+enum SOUND_LEVEL : int;
+
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        unsigned int iFlags;
+        float fBaseCost;
+        TESForm* pAssociatedForm;
+        ActorValueInfo* pAssociatedSkill;
+        ActorValueInfo* pResistVariable;
+        short iNumCounterEffects;
+        TESObjectLIGH* pLight;
+        float fTaperWeight;
+        TESEffectShader* pEffectShader;
+        TESEffectShader* pEnchantEffect;
+        int iMinimumSkill;
+        int iSpellmakingArea;
+        float fSpellmakingChargeTime;
+        float fTaperCurve;
+        float fTaperDuration;
+        float fSecondaryAVWeight;
+        EffectArchetypes::ArchetypeID eArchetype;
+        ActorValueInfo* pPrimaryAV;
+        BGSProjectile* pProjectileBase;
+        BGSExplosion* pExplosion;
+        MagicSystem::CastingType eCastingType;
+        MagicSystem::Delivery eDelivery;
+        ActorValueInfo* pSecondaryAV;
+        BGSArtObject* pCastingArt;
+        BGSArtObject* pHitEffectArt;
+        BGSImpactDataSet* pImpactDataSet;
+        float fSkillUsageMult;
+        BGSDualCastData* pDualCastData;
+        float fDualCastScale;
+        BGSArtObject* pEnchantEffectArt;
+        BGSReferenceEffect* pHitVisuals;
+        BGSReferenceEffect* pEnchantVisuals;
+        SpellItem* pEquipAbility;
+        TESImageSpaceModifier* pImageSpaceMod;
+        BGSPerk* pPerk;
+        SOUND_LEVEL eCastingSoundLevel;
+        float fAIScore;
+        float fAIDelayTime;
+    };
+};
+
+struct EffectSettingDataSaveStruct {
+    unsigned int iFlags;
+    float fBaseCost;
+    unsigned int uiAssociatedForm;
+    unsigned int uiAssociatedSkill;
+    unsigned int uiResistVariable;
+    short iNumCounterEffects;
+    unsigned int uiLight;
+    float fTaperWeight;
+    unsigned int uiEffectShader;
+    unsigned int uiEnchantEffect;
+    int iMinimumSkill;
+    int iSpellmakingArea;
+    float fSpellmakingChargeTime;
+    float fTaperCurve;
+    float fTaperDuration;
+    float fSecondaryAVWeight;
+    EffectArchetypes::ArchetypeID eArchetype;
+    unsigned int uiPrimaryAV;
+    unsigned int uiProjectileBase;
+    unsigned int uiExplosion;
+    MagicSystem::CastingType eCastingType;
+    MagicSystem::Delivery eDelivery;
+    unsigned int uiSecondaryAV;
+    unsigned int uiCastingArt;
+    unsigned int uiHitEffectArt;
+    unsigned int uiImpactDataSet;
+    float fSkillUsageMult;
+    unsigned int uiDualCastData;
+    float fDualCastScale;
+    unsigned int uiEnchantEffectArt;
+    unsigned int uiHitVisuals;
+    unsigned int uiEnchantVisuals;
+    unsigned int uiEquipAbility;
+    unsigned int uiImageSpaceMod;
+    unsigned int uiPerk;
+    SOUND_LEVEL eCastingSoundLevel;
+    float fAIScore;
+    float fAIDelayTime;
+
+    void CopyTo(EffectSetting::EffectSettingData* apData);
+};
+
+// src: PC_PDB_2019 0x140070580
+void EffectSettingDataSaveStruct::CopyTo(EffectSetting::EffectSettingData* apData)
 {
-
-  *argument2 = *argument1;
-
-  argument2[1] = argument1[1];
-
-  *(uint64_t *)(argument2 + 2) = (uint64_t)(uint32_t)argument1[2];
-
-  *(uint64_t *)(argument2 + 4) = (uint64_t)(uint32_t)argument1[3];
-
-  *(uint64_t *)(argument2 + 6) = (uint64_t)(uint32_t)argument1[4];
-
-  *(uint16_t *)(argument2 + 8) = *(uint16_t *)(argument1 + 5);
-
-  *(uint64_t *)(argument2 + 10) = (uint64_t)(uint32_t)argument1[6];
-
-  argument2[0xc] = argument1[7];
-
-  *(uint64_t *)(argument2 + 0xe) = (uint64_t)(uint32_t)argument1[8];
-
-  *(uint64_t *)(argument2 + 0x10) = (uint64_t)(uint32_t)argument1[9];
-
-  argument2[0x12] = argument1[10];
-
-  argument2[0x13] = argument1[0xb];
-
-  argument2[0x14] = argument1[0xc];
-
-  argument2[0x15] = argument1[0xd];
-
-  argument2[0x16] = argument1[0xe];
-
-  argument2[0x17] = argument1[0xf];
-
-  argument2[0x18] = argument1[0x10];
-
-  *(uint64_t *)(argument2 + 0x1a) = (uint64_t)(uint32_t)argument1[0x11];
-
-  *(uint64_t *)(argument2 + 0x1c) = (uint64_t)(uint32_t)argument1[0x12];
-
-  *(uint64_t *)(argument2 + 0x1e) = (uint64_t)(uint32_t)argument1[0x13];
-
-  argument2[0x20] = argument1[0x14];
-
-  argument2[0x21] = argument1[0x15];
-
-  *(uint64_t *)(argument2 + 0x22) = (uint64_t)(uint32_t)argument1[0x16];
-
-  *(uint64_t *)(argument2 + 0x24) = (uint64_t)(uint32_t)argument1[0x17];
-
-  *(uint64_t *)(argument2 + 0x26) = (uint64_t)(uint32_t)argument1[0x18];
-
-  *(uint64_t *)(argument2 + 0x28) = (uint64_t)(uint32_t)argument1[0x19];
-
-  argument2[0x2a] = argument1[0x1a];
-
-  *(uint64_t *)(argument2 + 0x2c) = (uint64_t)(uint32_t)argument1[0x1b];
-
-  argument2[0x2e] = argument1[0x1c];
-
-  *(uint64_t *)(argument2 + 0x30) = (uint64_t)(uint32_t)argument1[0x1d];
-
-  *(uint64_t *)(argument2 + 0x32) = (uint64_t)(uint32_t)argument1[0x1e];
-
-  *(uint64_t *)(argument2 + 0x34) = (uint64_t)(uint32_t)argument1[0x1f];
-
-  *(uint64_t *)(argument2 + 0x36) = (uint64_t)(uint32_t)argument1[0x20];
-
-  *(uint64_t *)(argument2 + 0x38) = (uint64_t)(uint32_t)argument1[0x21];
-
-  *(uint64_t *)(argument2 + 0x3a) = (uint64_t)(uint32_t)argument1[0x22];
-
-  argument2[0x3c] = argument1[0x23];
-
-  argument2[0x3d] = argument1[0x24];
-
-  argument2[0x3e] = argument1[0x25];
-
-  return;
-
+    apData->iFlags = iFlags;
+    apData->fBaseCost = fBaseCost;
+    apData->pAssociatedForm = reinterpret_cast<TESForm*>(static_cast<uintptr_t>(uiAssociatedForm));
+    apData->pAssociatedSkill = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(uiAssociatedSkill));
+    apData->pResistVariable = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(uiResistVariable));
+    apData->iNumCounterEffects = iNumCounterEffects;
+    apData->pLight = reinterpret_cast<TESObjectLIGH*>(static_cast<uintptr_t>(uiLight));
+    apData->fTaperWeight = fTaperWeight;
+    apData->pEffectShader = reinterpret_cast<TESEffectShader*>(static_cast<uintptr_t>(uiEffectShader));
+    apData->pEnchantEffect = reinterpret_cast<TESEffectShader*>(static_cast<uintptr_t>(uiEnchantEffect));
+    apData->iMinimumSkill = iMinimumSkill;
+    apData->iSpellmakingArea = iSpellmakingArea;
+    apData->fSpellmakingChargeTime = fSpellmakingChargeTime;
+    apData->fTaperCurve = fTaperCurve;
+    apData->fTaperDuration = fTaperDuration;
+    apData->fSecondaryAVWeight = fSecondaryAVWeight;
+    apData->eArchetype = eArchetype;
+    apData->pPrimaryAV = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(uiPrimaryAV));
+    apData->pProjectileBase = reinterpret_cast<BGSProjectile*>(static_cast<uintptr_t>(uiProjectileBase));
+    apData->pExplosion = reinterpret_cast<BGSExplosion*>(static_cast<uintptr_t>(uiExplosion));
+    apData->eCastingType = eCastingType;
+    apData->eDelivery = eDelivery;
+    apData->pSecondaryAV = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(uiSecondaryAV));
+    apData->pCastingArt = reinterpret_cast<BGSArtObject*>(static_cast<uintptr_t>(uiCastingArt));
+    apData->pHitEffectArt = reinterpret_cast<BGSArtObject*>(static_cast<uintptr_t>(uiHitEffectArt));
+    apData->pImpactDataSet = reinterpret_cast<BGSImpactDataSet*>(static_cast<uintptr_t>(uiImpactDataSet));
+    apData->fSkillUsageMult = fSkillUsageMult;
+    apData->pDualCastData = reinterpret_cast<BGSDualCastData*>(static_cast<uintptr_t>(uiDualCastData));
+    apData->fDualCastScale = fDualCastScale;
+    apData->pEnchantEffectArt = reinterpret_cast<BGSArtObject*>(static_cast<uintptr_t>(uiEnchantEffectArt));
+    apData->pHitVisuals = reinterpret_cast<BGSReferenceEffect*>(static_cast<uintptr_t>(uiHitVisuals));
+    apData->pEnchantVisuals = reinterpret_cast<BGSReferenceEffect*>(static_cast<uintptr_t>(uiEnchantVisuals));
+    apData->pEquipAbility = reinterpret_cast<SpellItem*>(static_cast<uintptr_t>(uiEquipAbility));
+    apData->pImageSpaceMod = reinterpret_cast<TESImageSpaceModifier*>(static_cast<uintptr_t>(uiImageSpaceMod));
+    apData->pPerk = reinterpret_cast<BGSPerk*>(static_cast<uintptr_t>(uiPerk));
+    apData->eCastingSoundLevel = eCastingSoundLevel;
+    apData->fAIScore = fAIScore;
+    apData->fAIDelayTime = fAIDelayTime;
 }
 }   // namespace f4m_140070580
 

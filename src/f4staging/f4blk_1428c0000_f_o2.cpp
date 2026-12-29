@@ -130,75 +130,82 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
 
 // @f4 0x1428cf0e0
 namespace f4m_1428cf0e0 {
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
+class MemoryManager {
+public:
+    static void UpdateInitState(char* apInstanceBuffer, uint32_t* apuiInitFence);
+    void* Allocate(uint64_t aSize, uint32_t auiAlignment, bool abAlignmentRequired);
+};
+extern "C" {
+extern MemoryManager DAT_1438cc980;
+extern uint32_t DAT_1438cce00;
+}
 
-void FUN_141b0f450(void* mgr, void* fence);
-void* FUN_141b0efd0(void* mgr, unsigned int size, void* arg, bool zero);
+namespace BSGraphics {
+enum TextureFilterMode : int;
+}
 
-// ImageSpaceEffect::EffectInput  // src: PDB 1.10.155
-struct EffectInput
-{
-    int iTexIndex;   // +0
-    int iFilterMode; // +4
+class ImageSpaceEffect {
+public:
+    struct EffectInput {
+        int iTexIndex;
+        int iFilterMode;
+    };
+
+    struct EffectInputArray {
+        void* vftable;
+        EffectInput** m_pBase;
+        uint16_t m_usMaxSize;
+        uint16_t m_usSize;
+        uint16_t m_usESize;
+        uint16_t m_usGrowBy;
+    };
+
+    char pad00[0x70];
+    EffectInputArray pEffectInputs;
+
+    // src: PC_PDB_2019 0x1428cf0e0
+    void SetEffectInputs(int aiEffectIndex, int aiInput1, int aiInput2, int aiInput3,
+                         int aiInput4, int aiInput5,
+                         BSGraphics::TextureFilterMode aiFilterMode1,
+                         BSGraphics::TextureFilterMode aiFilterMode2,
+                         BSGraphics::TextureFilterMode aiFilterMode3,
+                         BSGraphics::TextureFilterMode aiFilterMode4,
+                         BSGraphics::TextureFilterMode aiFilterMode5);
 };
 
-// NiTArray<EffectInput*> layout  // src: PDB 1.10.155
-struct EffectInputArray
-{
-    void* vftable;              // +0
-    EffectInput** m_pBase;      // +8
-    unsigned short m_usMaxSize; // +0x10
-    unsigned short m_usSize;    // +0x12
-    unsigned short m_usESize;   // +0x14
-    unsigned short m_usGrowBy;  // +0x16
-};
-
-// ImageSpaceEffect  // src: PDB 1.10.155
-struct ImageSpaceEffect
-{
-    void* vftable;                     // +0
-    bool bIsActive;                    // +8
-    bool bParamsChanged;               // +9
-    char pad0[6];                      // +0xA
-    EffectInputArray pEffectList;      // +0x10
-    EffectInputArray pEffectParamList; // +0x28
-    EffectInputArray pTextures;        // +0x40
-    EffectInputArray pVSTextures;      // +0x58
-    EffectInputArray pEffectInputs;    // +0x70
-};
-
-// ImageSpaceEffect::SetEffectInputs  // src: PDB 1.10.155
-void FUN_1428cf0e0(ImageSpaceEffect* effect, unsigned int aiEffectIndex,
-                   int aiInput1, int aiInput2, int aiInput3, int aiInput4, int aiInput5,
-                   int aiFilterMode1, int aiFilterMode2, int aiFilterMode3,
-                   int aiFilterMode4, int aiFilterMode5)
+void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiInput2, int aiInput3,
+                                       int aiInput4, int aiInput5,
+                                       BSGraphics::TextureFilterMode aiFilterMode1,
+                                       BSGraphics::TextureFilterMode aiFilterMode2,
+                                       BSGraphics::TextureFilterMode aiFilterMode3,
+                                       BSGraphics::TextureFilterMode aiFilterMode4,
+                                       BSGraphics::TextureFilterMode aiFilterMode5)
 {
     if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
 
-    EffectInput* inputs = (EffectInput*)FUN_141b0efd0(&DAT_1438cc980, 0x28, nullptr, false);
-    inputs[0].iFilterMode = aiFilterMode1;
-    inputs[1].iFilterMode = aiFilterMode2;
-    inputs[0].iTexIndex = aiInput1;
-    inputs[2].iTexIndex = aiInput3;
-    inputs[1].iTexIndex = aiInput2;
-    inputs[2].iFilterMode = aiFilterMode3;
-    inputs[3].iTexIndex = aiInput4;
-    inputs[3].iFilterMode = aiFilterMode4;
-    inputs[4].iTexIndex = aiInput5;
-    inputs[4].iFilterMode = aiFilterMode5;
+    EffectInput* piinputtex = (EffectInput*)DAT_1438cc980.Allocate(0x28, 0, false);
+    piinputtex[0].iFilterMode = (int)aiFilterMode1;
+    piinputtex[1].iFilterMode = (int)aiFilterMode2;
+    piinputtex[0].iTexIndex = aiInput1;
+    piinputtex[2].iTexIndex = aiInput3;
+    piinputtex[1].iTexIndex = aiInput2;
+    piinputtex[2].iFilterMode = (int)aiFilterMode3;
+    piinputtex[3].iTexIndex = aiInput4;
+    piinputtex[3].iFilterMode = (int)aiFilterMode4;
+    piinputtex[4].iTexIndex = aiInput5;
+    piinputtex[4].iFilterMode = (int)aiFilterMode5;
 
-    if (aiEffectIndex >= effect->pEffectInputs.m_usSize)
+    if ((uint32_t)aiEffectIndex >= this->pEffectInputs.m_usSize)
     {
-        effect->pEffectInputs.m_usSize = static_cast<unsigned short>(aiEffectIndex + 1);
-        ++effect->pEffectInputs.m_usESize;
+        this->pEffectInputs.m_usSize = static_cast<unsigned short>((uint32_t)aiEffectIndex + 1);
+        ++this->pEffectInputs.m_usESize;
     }
-    else if (effect->pEffectInputs.m_pBase[aiEffectIndex] == nullptr)
+    else if (this->pEffectInputs.m_pBase[(uint32_t)aiEffectIndex] == nullptr)
     {
-        ++effect->pEffectInputs.m_usESize;
+        ++this->pEffectInputs.m_usESize;
     }
-    effect->pEffectInputs.m_pBase[aiEffectIndex] = inputs;
+    this->pEffectInputs.m_pBase[(uint32_t)aiEffectIndex] = piinputtex;
 }
 }   // namespace f4m_1428cf0e0
 
@@ -326,84 +333,109 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
 
 // @f4 0x1428cf2d0
 namespace f4m_1428cf2d0 {
-struct SlotTable_1428cf2d0 {
-    uint8_t unk00[0x48];
-    void** slots;        
-    uint16_t unk50;
-    uint16_t highWater;  
-    uint16_t count;      
+namespace BSGraphics {
+enum TextureFilterMode : int;
+}
+
+class ImageSpaceTexture {
+public:
+    void SetFilterMode(BSGraphics::TextureFilterMode aiMode);
 };
 
-void FUN_1428cdab0(void* object, uint32_t index);
+class ImageSpaceEffect {
+public:
+    struct TextureArray {
+        void* vftable;
+        ImageSpaceTexture** m_pBase;
+        uint16_t m_usMaxSize;
+        uint16_t m_usSize;
+        uint16_t m_usESize;
+        uint16_t m_usGrowBy;
+    };
 
-void FUN_1428cf2d0(SlotTable_1428cf2d0* table, uint32_t index, void* object, uint32_t arg)
+    char pad00[0x40];
+    TextureArray pTextures;
+
+    // src: PC_PDB_2019 0x1428cf2d0
+    void SetTexture(int aiIndex, ImageSpaceTexture* apTex, BSGraphics::TextureFilterMode aiFilterMode);
+};
+
+void ImageSpaceEffect::SetTexture(int aiIndex, ImageSpaceTexture* apTex, BSGraphics::TextureFilterMode aiFilterMode)
 {
-    uint16_t highWater = table->highWater;
-    if (index >= highWater) {
-        table->highWater = (uint16_t)(index + 1);
-        if (object != 0)
-            ++table->count;
+    uint16_t highWater = this->pTextures.m_usSize;
+    if ((uint32_t)aiIndex >= highWater) {
+        this->pTextures.m_usSize = (uint16_t)((uint32_t)aiIndex + 1);
+        if (apTex != 0)
+            ++this->pTextures.m_usESize;
     } else {
-        void** slot = &table->slots[index];
-        if (object != 0) {
+        ImageSpaceTexture** slot = &this->pTextures.m_pBase[(uint32_t)aiIndex];
+        if (apTex != 0) {
             if (*slot == 0)
-                ++table->count;
+                ++this->pTextures.m_usESize;
         } else {
             if (*slot != 0)
-                table->count += 0xffff;
+                this->pTextures.m_usESize += 0xffff;
         }
     }
 
-    table->slots[index] = object;
+    this->pTextures.m_pBase[(uint32_t)aiIndex] = apTex;
 
-    if (object != 0)
-        FUN_1428cdab0(object, arg);
+    if (apTex != 0)
+        apTex->SetFilterMode(aiFilterMode);
 }
 }   // namespace f4m_1428cf2d0
 
 // @f4 0x1428cf340
 namespace f4m_1428cf340 {
-struct IndexedEntry;
-void FUN_1428cdab0(IndexedEntry* entry, uint32_t ownerIndex);
+namespace BSGraphics {
+enum TextureFilterMode : int;
+}
 
-struct EntryTable
-{
-    std::aligned_storage<0x60, 8>::type ownerState;
-    IndexedEntry** entries;
-    uint16_t capacity;
-    uint16_t extent;
-    uint16_t occupiedCount;
-
-    void FUN_1428cf340(uint32_t slot, IndexedEntry* entry, uint32_t ownerIndex);
+class ImageSpaceTexture {
+public:
+    void SetFilterMode(BSGraphics::TextureFilterMode aiMode);
 };
 
-void EntryTable::FUN_1428cf340(uint32_t slot, IndexedEntry* entry, uint32_t ownerIndex)
+class ImageSpaceEffect {
+public:
+    struct TextureArray {
+        void* vftable;
+        ImageSpaceTexture** m_pBase;
+        uint16_t m_usMaxSize;
+        uint16_t m_usSize;
+        uint16_t m_usESize;
+        uint16_t m_usGrowBy;
+    };
+
+    char pad00[0x58];
+    TextureArray pVSTextures;
+
+    // src: PC_PDB_2019 0x1428cf340
+    void SetVSTexture(int aiIndex, ImageSpaceTexture* apTex, BSGraphics::TextureFilterMode aiFilterMode);
+};
+
+void ImageSpaceEffect::SetVSTexture(int aiIndex, ImageSpaceTexture* apTex, BSGraphics::TextureFilterMode aiFilterMode)
 {
-    if (slot >= extent)
-    {
-        extent = static_cast<uint16_t>(slot + 1);
-        if (entry)
-        {
-            ++occupiedCount;
+    uint16_t highWater = this->pVSTextures.m_usSize;
+    if ((uint32_t)aiIndex >= highWater) {
+        this->pVSTextures.m_usSize = (uint16_t)((uint32_t)aiIndex + 1);
+        if (apTex != 0)
+            ++this->pVSTextures.m_usESize;
+    } else {
+        ImageSpaceTexture** slot = &this->pVSTextures.m_pBase[(uint32_t)aiIndex];
+        if (apTex != 0) {
+            if (*slot == 0)
+                ++this->pVSTextures.m_usESize;
+        } else {
+            if (*slot != 0)
+                this->pVSTextures.m_usESize += 0xffff;
         }
-    }
-    else if (entry)
-    {
-        if (!entries[slot])
-        {
-            ++occupiedCount;
-        }
-    }
-    else if (entries[slot])
-    {
-        occupiedCount += static_cast<uint16_t>(-1);
     }
 
-    entries[slot] = entry;
-    if (entry)
-    {
-        return FUN_1428cdab0(entry, ownerIndex);
-    }
+    this->pVSTextures.m_pBase[(uint32_t)aiIndex] = apTex;
+
+    if (apTex != 0)
+        apTex->SetFilterMode(aiFilterMode);
 }
 }   // namespace f4m_1428cf340
 

@@ -138,28 +138,32 @@ void SoundOwner140b398d0::FUN_140b398d0(uint32_t formID)
 
 // @f4 0x140b39ae0
 namespace f4m_140b39ae0 {
-struct Task
+namespace Scaleform { namespace GFx { class Value; } }
+
+struct ProcessedPerksA_t
 {
-    uint8_t unknown000[0x10];
-    uint64_t state;
+    uint8_t allocator[0x10];
+    uint64_t base;
 };
 
-struct Object
-{
-    void* unknown000;
-    Task task;
+class PerkAccumulatorFunc {
+public:
+    Scaleform::GFx::Value *rPerkObjArray;
+    ProcessedPerksA_t ProcessedPerksA;
+
+    PerkAccumulatorFunc(Scaleform::GFx::Value &arPerkArray);
 };
 
-void FUN_141b10fd0(Task* task);
-void FUN_141b10d00(uint64_t* state);
+void BSTArrayHeapAllocator_ctor(ProcessedPerksA_t *self);
+void BSTArrayBase_ctor(uint64_t *self);
 
-Object* FUN_140b39ae0(Object* object, void* source)
+// src: PC_PDB_2019 0x140b39ae0
+PerkAccumulatorFunc::PerkAccumulatorFunc(Scaleform::GFx::Value &arPerkArray)
 {
-    Task* task = &object->task;
-    object->unknown000 = source;
-    FUN_141b10fd0(task);
-    FUN_141b10d00(&task->state);
-    return object;
+    ProcessedPerksA_t *processedPerksA = &this->ProcessedPerksA;
+    this->rPerkObjArray = &arPerkArray;
+    BSTArrayHeapAllocator_ctor(processedPerksA);
+    BSTArrayBase_ctor(&processedPerksA->base);
 }
 }   // namespace f4m_140b39ae0
 
@@ -382,125 +386,206 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
 
 // @f4 0x140b39f00
 namespace f4m_140b39f00 {
-struct Object_140b39f00 { const char* text; };
-struct MovieInterface_140b39f00 {void* methods; void* movie;};
-struct MovieValue_140b39f00;
-void FUN_1420d05e0(MovieInterface_140b39f00*, void*, const char*, const MovieValue_140b39f00*, bool);
-void FUN_1420b9c80(MovieInterface_140b39f00*, MovieValue_140b39f00*, void*);
-struct MovieValue_140b39f00 {
-    MovieInterface_140b39f00* objectInterface;
-    enum Type_140b39f00 { Int = 3, Undefined = 0, Boolean = 2, String = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
-    union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } data;
-    void* movieState;
-    MovieValue_140b39f00() : objectInterface(0), type(Undefined) {}
-    explicit MovieValue_140b39f00(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit MovieValue_140b39f00(const char* v) : objectInterface(0), type(String) { data.text = v; }
-    explicit MovieValue_140b39f00(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
-    explicit MovieValue_140b39f00(int32_t v) : objectInterface(0), type(Int) { data.integer = v; }
-    explicit MovieValue_140b39f00(float value) : objectInterface(0), type(Number) { data.floating = value; }
+namespace Scaleform {
+namespace GFx {
+
+class Movie;
+
+class Value {
+public:
+    class ObjectInterface {
+    public:
+        void* methods;
+        void* movie;
+        bool SetMember(void* pdata, const char* name, const Value& value, bool isdobj);
+        void ObjectRelease(Value* val, void* pobj);
+    };
+
+    enum ValueType {
+        VT_Undefined = 0,
+        VT_Boolean = 2,
+        VT_Int = 3,
+        VT_UInt = 4,
+        VT_Number = 5,
+        VT_String = 6,
+        VT_Array = 9,
+        VT_DisplayObject = 10,
+        VT_Mask = 0x8f
+    };
+
+    union ValueUnion {
+        uint32_t IValue;
+        double NValue;
+        void* pData;
+        bool BValue;
+        const char* pString;
+    };
+
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
+    ValueUnion mValue;
+    unsigned __int64 DataAux;
+
+    Value() : pObjectInterface(0), Type(VT_Undefined) {}
+    explicit Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
+    explicit Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
+    explicit Value(uint32_t value) : pObjectInterface(0), Type(VT_UInt) { mValue.IValue = value; }
+    explicit Value(int32_t v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
+    explicit Value(float value) : pObjectInterface(0), Type(VT_Number) { mValue.NValue = value; }
+
     void Release() {
-        if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
-            FUN_1420b9c80(objectInterface, this, data.object);
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(Type) >> 6) & 1) != 0)
+            pObjectInterface->ObjectRelease(this, mValue.pData);
     }
-    void Clear() {
-        if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0) {
-            FUN_1420b9c80(objectInterface, this, data.object);
-            objectInterface = 0;
-        }
-        type = Undefined;
-    }
-    void Set(const char* name, MovieValue_140b39f00& value) {
-        FUN_1420d05e0(objectInterface, data.object, name, &value, (type & Mask) == Display);
+    void Set(const char* name, Value& value) {
+        pObjectInterface->SetMember(mValue.pData, name, value, (Type & VT_Mask) == VT_DisplayObject);
     }
 };
 
+}   // namespace GFx
+}   // namespace Scaleform
 
-struct Object2_140b39f00;
-struct Player_140b39f00 { unsigned char actorState[0xcf1]; bool previewNextRank; };
-extern Player_140b39f00* DAT_145aa4388;
-struct Perk_140b39f00;
-struct PerkMethods_140b39f00 { void* formMethods[58]; const char* (*unk1d0)(Perk_140b39f00*); };
-struct FullName_140b39f00;
-struct NameMethods_140b39f00 { void* methods[8]; const char* (*unk40)(FullName_140b39f00*); };
-struct FullName_140b39f00 { NameMethods_140b39f00* methods; Object_140b39f00 name; };
-struct Conditions_140b39f00 { void* head; };
-struct Perk_140b39f00 {
-    PerkMethods_140b39f00* methods;
+namespace UIUtils {
+void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apDestVal, const char* apInputString);
+}
+
+class TESObjectREFR {};
+
+class Actor : public TESObjectREFR {
+public:
+    unsigned short GetLevel() const;
+};
+
+class PlayerCharacter : public Actor {
+public:
+    unsigned char actorState[0xcf1];
+    unsigned char _PerkCount;
+};
+
+extern PlayerCharacter* DAT_145aa4388;
+
+class DynamicMemoryManagementPol {};
+
+template <class T, int N, class Alloc>
+class BSStringT {
+public:
+    T* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+    uint32_t Size() const { return sLen == 0xffff ? static_cast<uint32_t>(strlen(pString)) : sLen; }
+};
+
+class TESCondition {
+public:
+    void* pHead;
+    bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
+};
+
+struct BGSLocalizedString { const char* StringData; };
+struct TESFullName;
+struct TESFullNameMethods { void* methods[8]; const char* (*unk40)(const TESFullName*); };
+struct TESFullName { TESFullNameMethods* methods; BGSLocalizedString strFullName; };
+
+struct PerkData {
+    char pad00;
+    int8_t cLevel;
+    char pad02[6];
+};
+
+class BGSPerk;
+struct BGSPerkMethods {
+    void* formMethods[58];
+    const char* (*GetFormEditorID)(const BGSPerk*);
+};
+
+class BGSPerk {
+public:
+    BGSPerkMethods* methods;
     void* files;
-    uint32_t flags, formID;
+    uint32_t flags;
+    uint32_t iFormID;
     uint64_t recordType;
-    FullName_140b39f00 name;
-    char perkComponents[0x29];
-    int8_t level;
-    char perkFlags[6];
-    Conditions_140b39f00 conditions;
-    char perkEntries[0x18];
-    Perk_140b39f00* next;
-};
-struct String_140b39f00 {
-    char* data;
-    uint16_t length, capacity;
-    String_140b39f00() : data(0), length(0), capacity(0) {}
-    uint32_t Size() const { return length == 0xffff ? static_cast<uint32_t>(strlen(data)) : length; }
-};
-bool FUN_14072af80(Conditions_140b39f00*, Player_140b39f00*, void*);
-uint16_t FUN_140d79e90(Player_140b39f00*);
-void FUN_140571290(Perk_140b39f00*, String_140b39f00*);
-void FUN_1412c1230(Object2_140b39f00*, MovieValue_140b39f00*, const char*);
+    TESFullName name;
+    char pad30[0x28];
+    PerkData Data;
+    TESCondition PerkConditions;
+    char pad68[0x18];
+    BGSPerk* pNextPerk;
 
-struct Heap_140b39f00;
-extern Heap_140b39f00 DAT_1438cc980;
+    void BuildDescriptionString(BSStringT<char, -1, DynamicMemoryManagementPol>& arOutText) const;
+};
+
+class MemoryManager {
+public:
+    char bInitialized;
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
+    void Deallocate(void* apMem, bool abAlignmentRequired);
+};
+
+extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
-void FUN_141b0f450(Heap_140b39f00*,uint32_t*);
-void FUN_141b0f2e0(Heap_140b39f00*,void*,bool);
-template<class T> inline void SetProperty_140b39f00(MovieValue_140b39f00& object, const char* name, T input) {
-    MovieValue_140b39f00 value(input);
+
+template <class T>
+inline void SetMemberValue(Scaleform::GFx::Value& object, const char* name, T input) {
+    Scaleform::GFx::Value value(input);
     object.Set(name, value);
     value.Release();
 }
-inline void FreeText_140b39f00(char* data) {
+
+inline void FreeString(char* data) {
     if (data) {
-        if (DAT_1438cce00 != 2) FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-        FUN_141b0f2e0(&DAT_1438cc980, data, false);
+        if (DAT_1438cce00 != 2) MemoryManager::UpdateInitState(&DAT_1438cc980.bInitialized, &DAT_1438cce00);
+        DAT_1438cc980.Deallocate(data, false);
     }
 }
 
-void FUN_140b39f00(void* menu, Object2_140b39f00* movie, MovieValue_140b39f00* display, Perk_140b39f00* first, uint32_t rank, uint32_t maxRank, bool owned) {
-    if (!first) return;
-    Perk_140b39f00* shown = first;
-    uint32_t displayRank = rank;
-    if (rank != maxRank && (!rank || DAT_145aa4388->previewNextRank)) ++displayRank;
-    for (uint32_t i=0; rank; ++i) {
-        Perk_140b39f00* next = shown->next;
-        if (!next || next == first || i >= displayRank - 1) break;
-        shown = next;
+class PerkAccumulatorFunc {
+public:
+    Scaleform::GFx::Value& rPerkObjArray;
+    char pad08[0x18];
+
+protected:
+    void PopulateItem(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value& arItemObj, const BGSPerk* apBasePerk, unsigned int auiCurrRank, unsigned int auiMaxRank, bool abPlayerOwned);
+};
+
+// src: PC_PDB_2019 0x140b39f00
+void PerkAccumulatorFunc::PopulateItem(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value& arItemObj, const BGSPerk* apBasePerk, unsigned int auiCurrRank, unsigned int auiMaxRank, bool abPlayerOwned) {
+    if (!apBasePerk) return;
+    const BGSPerk* pperkToShow = apBasePerk;
+    unsigned int uiRankToShow = auiCurrRank;
+    if (auiCurrRank != auiMaxRank && (!auiCurrRank || DAT_145aa4388->_PerkCount)) ++uiRankToShow;
+    for (unsigned int uirankCt = 0; auiCurrRank; ++uirankCt) {
+        BGSPerk* next = pperkToShow->pNextPerk;
+        if (!next || next == apBasePerk || uirankCt >= uiRankToShow - 1) break;
+        pperkToShow = next;
     }
-    SetProperty_140b39f00(*display, "clipName", first->formID);
-    SetProperty_140b39f00(*display, "level", static_cast<uint32_t>(first->level));
-    SetProperty_140b39f00(*display, "hasRequirements", shown->conditions.head != 0);
+    SetMemberValue(arItemObj, "clipName", apBasePerk->iFormID);
+    SetMemberValue(arItemObj, "level", static_cast<uint32_t>(apBasePerk->Data.cLevel));
+    SetMemberValue(arItemObj, "hasRequirements", pperkToShow->PerkConditions.pHead != 0);
     bool available;
-    if (!FUN_14072af80(&shown->conditions, DAT_145aa4388, 0)) available = false;
+    if (!pperkToShow->PerkConditions.IsTrue(DAT_145aa4388, 0)) available = false;
     else {
-        int8_t required = shown->level;
-        available = required <= FUN_140d79e90(DAT_145aa4388) && rank < maxRank;
+        int8_t required = pperkToShow->Data.cLevel;
+        available = required <= DAT_145aa4388->GetLevel() && auiCurrRank < auiMaxRank;
     }
-    SetProperty_140b39f00(*display, "available", available);
-    String_140b39f00 description;
-    FUN_140571290(shown, &description);
-    if (description.Size()) {
-        MovieValue_140b39f00 text;
-        FUN_1412c1230(movie, &text, description.data ? description.data : "");
-        display->Set("description", text);
-        text.Release();
+    SetMemberValue(arItemObj, "available", available);
+    BSStringT<char, -1, DynamicMemoryManagementPol> tmp;
+    pperkToShow->BuildDescriptionString(tmp);
+    if (tmp.Size()) {
+        Scaleform::GFx::Value tempVal;
+        UIUtils::CreateManagedString(arMovie, &tempVal, tmp.pString ? tmp.pString : "");
+        arItemObj.Set("description", tempVal);
+        tempVal.Release();
     }
-    const char* name = shown->name.methods->unk40(&shown->name);
-    if (!name || !*name) name = shown->methods->unk1d0(shown);
-    SetProperty_140b39f00(*display, "text", name);
-    SetProperty_140b39f00(*display, "rank", static_cast<int32_t>(rank));
-    SetProperty_140b39f00(*display, "maxRank", static_cast<int32_t>(maxRank));
-    SetProperty_140b39f00(*display, "displayRank", static_cast<int32_t>(rank));
-    SetProperty_140b39f00(*display, "displayMaxRank", static_cast<int32_t>(maxRank));
-    SetProperty_140b39f00(*display, "owned", owned);
-    FreeText_140b39f00(description.data);
+    const char* strtext = pperkToShow->name.methods->unk40(&pperkToShow->name);
+    if (!strtext || !*strtext) strtext = pperkToShow->methods->GetFormEditorID(pperkToShow);
+    SetMemberValue(arItemObj, "text", strtext);
+    SetMemberValue(arItemObj, "rank", static_cast<int32_t>(auiCurrRank));
+    SetMemberValue(arItemObj, "maxRank", static_cast<int32_t>(auiMaxRank));
+    SetMemberValue(arItemObj, "displayRank", static_cast<int32_t>(auiCurrRank));
+    SetMemberValue(arItemObj, "displayMaxRank", static_cast<int32_t>(auiMaxRank));
+    SetMemberValue(arItemObj, "owned", abPlayerOwned);
+    FreeString(tmp.pString);
 }
 }   // namespace f4m_140b39f00

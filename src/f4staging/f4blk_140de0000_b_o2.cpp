@@ -1752,14 +1752,21 @@ void ResetAndReserveScrapArrayFor8ByteEntries_140debc00(uint8_t* fields, uint32_
 
 // @f4 0x140debe10
 namespace f4m_140debe10 {
-// FUN_140debe10: 20 bytes.
-// Nullary predicate: reports whether the callee returns a non-null result.
+class ActiveEffect;
 
-void* FUN_140c6d1f0();
+struct EffectArchetypes { enum ArchetypeID : int; };
 
-bool FUN_140debe10()
+class MagicTarget
 {
-    return FUN_140c6d1f0() != 0;
+public:
+    ActiveEffect* FindEffect(EffectArchetypes::ArchetypeID aeID, bool abIncludeInactiveSpells);
+    bool IsEffectTarget(EffectArchetypes::ArchetypeID aeID, bool abIncludeInactiveSpells);
+};
+
+// src: PC_PDB_2019 0x140debe10
+bool MagicTarget::IsEffectTarget(EffectArchetypes::ArchetypeID aeID, bool abIncludeInactiveSpells)
+{
+    return this->FindEffect(aeID, abIncludeInactiveSpells) != 0;
 }
 }   // namespace f4m_140debe10
 

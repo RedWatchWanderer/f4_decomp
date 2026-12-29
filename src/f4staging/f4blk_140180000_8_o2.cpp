@@ -251,14 +251,19 @@ void *FUN_1401881f0(const void *object) {
 
 // @f4 0x140188200
 namespace f4m_140188200 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140188200 {
-    uint8_t unknown0[40];
-    int value;
+class BSTempEffect {
+public:
+    unsigned int QEffectID() const;
+
+    char pad00[0x28];
+    unsigned int uiEffectID; // 0x28
 };
 
-// Reads the value through argument 1.
-int FUN_140188200(Owner_140188200* p) { return p->value; }
+// src: PC_PDB_2019 0x140188200
+unsigned int BSTempEffect::QEffectID() const
+{
+    return uiEffectID;
+}
 }   // namespace f4m_140188200
 
 // @f4 0x140188210

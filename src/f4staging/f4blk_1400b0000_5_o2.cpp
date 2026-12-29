@@ -475,9 +475,17 @@ void UpdateCollectionUnderLock(void* owner, void* entry)
 
 // @f4 0x1400b5680
 namespace f4m_1400b5680 {
-extern "C" void FUN_140c66b90(void* self);
+class MagicCaster {
+public:
+    virtual void RequestCastImpl();
+    void StartCharge();
+};
+
 // src: PC_PDB_2019 0x1400b5680
-void FUN_1400b5680(void* self) { FUN_140c66b90(self); }
+void MagicCaster::RequestCastImpl()
+{
+    this->StartCharge();
+}
 }   // namespace f4m_1400b5680
 
 // @f4 0x1400b5690
@@ -931,10 +939,13 @@ void FormIdSet::FUN_1400b5d00(const uint32_t& id, void* insertionContext)
 
 // @f4 0x1400b5df0
 namespace f4m_1400b5df0 {
-class MagicCaster;
+class MagicCaster {
+public:
+    virtual void SetDualCasting(bool abDualCasting);
+};
 
-// src: RTTI and CommonLibF4, MagicCaster::SetDualCasting, slot 0x18.
-extern "C" void FUN_1400b5df0(MagicCaster*, bool)
+// src: PC_PDB_2019 0x1400b5df0
+void MagicCaster::SetDualCasting(bool /*abDualCasting*/)
 {
 }
 }   // namespace f4m_1400b5df0

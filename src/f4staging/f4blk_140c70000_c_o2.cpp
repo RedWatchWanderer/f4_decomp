@@ -11,84 +11,99 @@
 
 // @f4 0x140c7c0f0
 namespace f4m_140c7c0f0 {
-class ModelReferenceEffect;
 
-// src: RTTI (slot 59 of ModelReferenceEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7c0f0(ModelReferenceEffect* object)
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7c0f0
+	virtual void Suspend();
+};
+
+void ReferenceEffect::Suspend()
 {
 }
-}   // namespace f4m_140c7c0f0
+}	// namespace f4m_140c7c0f0
 
 // @f4 0x140c7c100
 namespace f4m_140c7c100 {
-class ModelReferenceEffect;
 
-// src: RTTI (slot 60 of ModelReferenceEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7c100(ModelReferenceEffect* object)
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7c100
+	virtual void Resume();
+};
+
+void ReferenceEffect::Resume()
 {
 }
-}   // namespace f4m_140c7c100
+}	// namespace f4m_140c7c100
 
 // @f4 0x140c7c110
 namespace f4m_140c7c110 {
-class ModelReferenceEffect;
 
-// src: RTTI (slot 61 of ModelReferenceEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7c110(ModelReferenceEffect* object)
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7c110
+	virtual void Update3D();
+};
+
+void ReferenceEffect::Update3D()
 {
 }
-}   // namespace f4m_140c7c110
+}	// namespace f4m_140c7c110
 
 // @f4 0x140c7c120
 namespace f4m_140c7c120 {
 // Clears the effect's target: sets the handle at +0x38 to the null handle.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// Handles after CommonLibF4 BSPointerHandle.h.
 class TESObjectREFR;
 
 class BSUntypedPointerHandle
 {
 public:
-    uint32_t _handle;
+	unsigned int _handle;
 };
 
 template <class T>
 class BSPointerHandle
 {
 public:
-    BSPointerHandle& operator=(BSPointerHandle other)
-    {
-        _handle = other._handle;
-        return *this;
-    }
+	BSPointerHandle& operator=(BSPointerHandle other)
+	{
+		_handle = other._handle;
+		return *this;
+	}
 
-    BSUntypedPointerHandle _handle;
+	BSUntypedPointerHandle _handle;
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-extern ObjectRefHandle DAT_1438cce04;   // the null handle
+extern ObjectRefHandle DAT_1438cce04;
 
-// src: RTTI (NiObject)
-// src: RTTI (ReferenceEffect; base BSTempEffect)
+class NiObject
+{
+public:
+	virtual ~NiObject();
+};
+
 class ReferenceEffect : public NiObject
 {
 public:
-    void FUN_140c7c120();
+	// src: PC_PDB_2019 0x140c7c120
+	virtual void ClearTarget();
 
-    unsigned char unknown010[0x28];
-    ObjectRefHandle unknown038;   // 038
+	unsigned char unknown010[0x30];
+	ObjectRefHandle hTarget;	// 038
 };
 
-void ReferenceEffect::FUN_140c7c120()
+void ReferenceEffect::ClearTarget()
 {
-    unknown038 = DAT_1438cce04;
+	hTarget = DAT_1438cce04;
 }
-}   // namespace f4m_140c7c120
+}	// namespace f4m_140c7c120
 
 // @f4 0x140c7c280
 namespace f4m_140c7c280 {
@@ -575,13 +590,19 @@ void ReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x140c7c700
 namespace f4m_140c7c700 {
-class ReferenceEffect;
 
-bool FUN_140c7c700(const ReferenceEffect*)
+class ReferenceEffect
 {
-    return true;
+public:
+	// src: PC_PDB_2019 0x140c7c700
+	virtual bool GetAttached() const;
+};
+
+bool ReferenceEffect::GetAttached() const
+{
+	return true;
 }
-}   // namespace f4m_140c7c700
+}	// namespace f4m_140c7c700
 
 // @f4 0x140c7c710
 namespace f4m_140c7c710 {
@@ -838,82 +859,108 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
 
 // @f4 0x140c7c7c0
 namespace f4m_140c7c7c0 {
-class ReferenceEffect;
 
-// src: RTTI (slot 67 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7c7c0(ReferenceEffect* object)
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7c7c0
+protected:
+	virtual void DetachImpl();
+};
+
+void ReferenceEffect::DetachImpl()
 {
 }
-}   // namespace f4m_140c7c7c0
+}	// namespace f4m_140c7c7c0
 
 // @f4 0x140c7c7d0
 namespace f4m_140c7c7d0 {
-struct Owner140c7c7d0;
 
-struct Listener140c7c7d0 {
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void OnOwnerChanged(Owner140c7c7d0* owner);
-};
+class ReferenceEffect;
 
-struct Owner140c7c7d0 {
-    uint8_t unk00[0x30];
-    Listener140c7c7d0* listener;
-};
-
-// Tells the owner's listener, if it has one, that the owner changed.
-void FUN_140c7c7d0(Owner140c7c7d0* owner)
+class ReferenceEffectController
 {
-    if (owner->listener)
-        owner->listener->OnOwnerChanged(owner);
+public:
+	virtual void Unk00();
+	virtual void Unk01();
+	virtual void Unk02();
+	virtual void Unk03();
+	virtual void Unk04();
+	virtual void Unk05();
+	virtual void Unk06();
+	virtual void Unk07();
+	virtual void Unk08();
+	virtual void Unk09();
+	virtual void RemoveHitEffect(ReferenceEffect* apEffect);
+};
+
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7c7d0
+protected:
+	virtual void HandleDeferredDeleteImpl();
+
+	unsigned char unk00[0x28];
+	ReferenceEffectController* pController;	// 0x30
+};
+
+void ReferenceEffect::HandleDeferredDeleteImpl()
+{
+	if (pController)
+		pController->RemoveHitEffect(this);
 }
-}   // namespace f4m_140c7c7d0
+}	// namespace f4m_140c7c7d0
 
 // @f4 0x140c7c7f0
 namespace f4m_140c7c7f0 {
-struct FUN_140c7c7f0_Sub {
-    virtual void FUN_140c7c7f0_vt00(int flag);
-    virtual void FUN_140c7c7f0_vt08();
-    virtual void FUN_140c7c7f0_vt10();
-    virtual void FUN_140c7c7f0_vt18();
-    virtual void FUN_140c7c7f0_vt20();
-    virtual void FUN_140c7c7f0_vt28();
-    virtual void FUN_140c7c7f0_vt30();
-    virtual void FUN_140c7c7f0_vt38();
-    virtual void FUN_140c7c7f0_vt40();
-    virtual void FUN_140c7c7f0_vt48();
-    virtual void FUN_140c7c7f0_vt50(void* obj);
-};
 
-struct FUN_140c7c7f0_Struct {
-    uint64_t unk00[6];
-    FUN_140c7c7f0_Sub* unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk41;
-};
+class ReferenceEffect;
 
-extern "C" void FUN_140c7c7f0(FUN_140c7c7f0_Struct* self)
+class ReferenceEffectController
 {
-    FUN_140c7c7f0_Sub* sub = self->unk30;
-    if (sub != nullptr) {
-        sub->FUN_140c7c7f0_vt50(self);
-        if (self->unk41 != 0) {
-            FUN_140c7c7f0_Sub* sub2 = self->unk30;
-            if (sub2 != nullptr) {
-                sub2->FUN_140c7c7f0_vt00(1);
-            }
-        }
-    }
-    self->unk30 = nullptr;
+public:
+	virtual void Unk00(int flag); // slot 0
+	virtual void ReservedSlot1();
+	virtual void ReservedSlot2();
+	virtual void ReservedSlot3();
+	virtual void ReservedSlot4();
+	virtual void ReservedSlot5();
+	virtual void ReservedSlot6();
+	virtual void ReservedSlot7();
+	virtual void ReservedSlot8();
+	virtual void ReservedSlot9();
+	virtual void Unk50(ReferenceEffect* effect); // slot 10
+};
+
+class ReferenceEffect
+{
+public:
+	char pad00[0x30];
+	ReferenceEffectController* pController;	// 0x30
+	uint64_t unk38;
+	uint8_t unk40;
+	bool bOwnController;	// 0x41
+
+protected:
+	// src: PC_PDB_2019 0x140c7c7f0
+	void ClearController();
+};
+
+// src: PC_PDB_2019 0x140c7c7f0
+void ReferenceEffect::ClearController()
+{
+	ReferenceEffectController* controller = this->pController;
+	if (controller != nullptr) {
+		controller->Unk50(this);
+		if (this->bOwnController != 0) {
+			ReferenceEffectController* controller2 = this->pController;
+			if (controller2 != nullptr) {
+				controller2->Unk00(1);
+			}
+		}
+	}
+	this->pController = nullptr;
 }
 }   // namespace f4m_140c7c7f0
 
@@ -1216,76 +1263,92 @@ const NiRTTI* ReferenceEffect::GetRTTI() const
 
 // @f4 0x140c7cdd0
 namespace f4m_140c7cdd0 {
-class ReferenceEffect;
 
-unsigned int FUN_140c7cdd0(const ReferenceEffect*)
+enum TEMP_EFFECT_TYPE : int;
+
+class ReferenceEffect
 {
-    return 0x8u;
+public:
+	// src: PC_PDB_2019 0x140c7cdd0
+	virtual TEMP_EFFECT_TYPE GetType() const;
+};
+
+TEMP_EFFECT_TYPE ReferenceEffect::GetType() const
+{
+	return (TEMP_EFFECT_TYPE)0x8u;
 }
-}   // namespace f4m_140c7cdd0
+}	// namespace f4m_140c7cdd0
 
 // @f4 0x140c7cde0
 namespace f4m_140c7cde0 {
-class ReferenceEffect;
 
-bool FUN_140c7cde0(const ReferenceEffect*)
+class ReferenceEffect
 {
-    return false;
+public:
+	// src: PC_PDB_2019 0x140c7cde0
+	virtual bool Init();
+};
+
+bool ReferenceEffect::Init()
+{
+	return false;
 }
-}   // namespace f4m_140c7cde0
+}	// namespace f4m_140c7cde0
 
 // @f4 0x140c7cdf0
 namespace f4m_140c7cdf0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk41;
+
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7cdf0
+protected:
+	bool QOwnController() const;
+
+	unsigned char unk00[0x41];
+	bool bOwnController;	// 0x41
 };
 
-unsigned int FUN_140c7cdf0(UnkObject* self) {
-    return self->unk41;
+bool ReferenceEffect::QOwnController() const
+{
+	return bOwnController;
 }
-}   // namespace f4m_140c7cdf0
+}	// namespace f4m_140c7cdf0
 
 // @f4 0x140c7ce00
 namespace f4m_140c7ce00 {
-// Stand-in for the object whose flag byte this setter writes.
-struct FlagObject
+
+class ReferenceEffect
 {
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    void *unk18;
-    void *unk20;
-    void *unk28;
-    void *unk30;
-    void *unk38;
-    unsigned char unk40;
-    unsigned char unk41;
+public:
+	// src: PC_PDB_2019 0x140c7ce00
+protected:
+	void SetOwnController(bool abOwn);
+
+	unsigned char unk00[0x41];
+	bool bOwnController;	// 0x41
 };
 
-void FUN_140c7ce00(FlagObject *self, unsigned char value)
+void ReferenceEffect::SetOwnController(bool abOwn)
 {
-    self->unk41 = value;
+	bOwnController = abOwn;
 }
-}   // namespace f4m_140c7ce00
+}	// namespace f4m_140c7ce00
 
 // @f4 0x140c7ce10
 namespace f4m_140c7ce10 {
-class ReferenceEffect;
 
-// src: RTTI (slot 64 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7ce10(ReferenceEffect* object)
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7ce10
+	virtual void UpdatePosition();
+};
+
+void ReferenceEffect::UpdatePosition()
 {
 }
-}   // namespace f4m_140c7ce10
+}	// namespace f4m_140c7ce10
 
 // @f4 0x140c7ce20
 namespace f4m_140c7ce20 {

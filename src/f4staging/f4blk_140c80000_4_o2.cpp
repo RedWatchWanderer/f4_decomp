@@ -73,15 +73,31 @@ bool FUN_140c84130(void* context, ManagedObject* const& object)
 
 // @f4 0x140c84180
 namespace f4m_140c84180 {
-struct DispatchObject140c84180 { const void* dispatch; };
-extern const char DAT_142d326a8[];
-void FUN_140c4e360(DispatchObject140c84180* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c84180* FUN_140c84180(DispatchObject140c84180* self)
+class ActiveEffect
 {
-    FUN_140c4e360(self);
-    self->dispatch = DAT_142d326a8;
-    return self;
+public:
+	ActiveEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	void * __vftable;
+};
+
+class StaggerEffect : public ActiveEffect
+{
+public:
+	StaggerEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const char DAT_142d326a8[];
+
+// src: PC_PDB_2019 0x140c84180
+StaggerEffect::StaggerEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ActiveEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = (void *)DAT_142d326a8;
 }
 }   // namespace f4m_140c84180
 
@@ -126,34 +142,235 @@ void* CreateEffect_140c841b0(void* a, void* b, void* c) {
 }   // namespace f4m_140c841b0
 
 // @f4 0x140c84270
+// src: PC_PDB_2019 0x140c84270
 namespace f4m_140c84270 {
-// FUN_140c84270: tests a holder's object for a blocking state.
+class Actor;
 
-struct Vtbl_140c84270
+class Actor
 {
-    uint8_t pad[0x600];
-    bool (__fastcall *fn)(void *self, int arg);
-};
-
-struct Inner_140c84270
-{
-    Vtbl_140c84270 *table;
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    virtual void vf88();
+    virtual void vf89();
+    virtual void vf90();
+    virtual void vf91();
+    virtual void vf92();
+    virtual void vf93();
+    virtual void vf94();
+    virtual void vf95();
+    virtual void vf96();
+    virtual void vf97();
+    virtual void vf98();
+    virtual void vf99();
+    virtual void vf100();
+    virtual void vf101();
+    virtual void vf102();
+    virtual void vf103();
+    virtual void vf104();
+    virtual void vf105();
+    virtual void vf106();
+    virtual void vf107();
+    virtual void vf108();
+    virtual void vf109();
+    virtual void vf110();
+    virtual void vf111();
+    virtual void vf112();
+    virtual void vf113();
+    virtual void vf114();
+    virtual void vf115();
+    virtual void vf116();
+    virtual void vf117();
+    virtual void vf118();
+    virtual void vf119();
+    virtual void vf120();
+    virtual void vf121();
+    virtual void vf122();
+    virtual void vf123();
+    virtual void vf124();
+    virtual void vf125();
+    virtual void vf126();
+    virtual void vf127();
+    virtual void vf128();
+    virtual void vf129();
+    virtual void vf130();
+    virtual void vf131();
+    virtual void vf132();
+    virtual void vf133();
+    virtual void vf134();
+    virtual void vf135();
+    virtual void vf136();
+    virtual void vf137();
+    virtual void vf138();
+    virtual void vf139();
+    virtual void vf140();
+    virtual void vf141();
+    virtual void vf142();
+    virtual void vf143();
+    virtual void vf144();
+    virtual void vf145();
+    virtual void vf146();
+    virtual void vf147();
+    virtual void vf148();
+    virtual void vf149();
+    virtual void vf150();
+    virtual void vf151();
+    virtual void vf152();
+    virtual void vf153();
+    virtual void vf154();
+    virtual void vf155();
+    virtual void vf156();
+    virtual void vf157();
+    virtual void vf158();
+    virtual void vf159();
+    virtual void vf160();
+    virtual void vf161();
+    virtual void vf162();
+    virtual void vf163();
+    virtual void vf164();
+    virtual void vf165();
+    virtual void vf166();
+    virtual void vf167();
+    virtual void vf168();
+    virtual void vf169();
+    virtual void vf170();
+    virtual void vf171();
+    virtual void vf172();
+    virtual void vf173();
+    virtual void vf174();
+    virtual void vf175();
+    virtual void vf176();
+    virtual void vf177();
+    virtual void vf178();
+    virtual void vf179();
+    virtual void vf180();
+    virtual void vf181();
+    virtual void vf182();
+    virtual void vf183();
+    virtual void vf184();
+    virtual void vf185();
+    virtual void vf186();
+    virtual void vf187();
+    virtual void vf188();
+    virtual void vf189();
+    virtual void vf190();
+    virtual void vf191();
+    virtual bool IsDead(bool abDead);
     uint8_t pad[0x130 - 8];
     uint32_t flags;
 };
 
-struct Holder_140c84270
+class MagicTarget
 {
-    Inner_140c84270 *first;
+public:
+    Actor* GetTargetAsActor();
 };
 
-extern Inner_140c84270 *FUN_140c6cc60(Inner_140c84270 *a);
-
-bool FUN_140c84270(Holder_140c84270 *h)
+struct ActiveEffectFactory
 {
-    Inner_140c84270 *a = h->first;
-    Inner_140c84270 *b = a ? FUN_140c6cc60(a) : nullptr;
-    return b && !b->table->fn(b, 0) && (b->flags & 0x1e0000) != 0x20000;
+    struct CheckTargetArgs
+    {
+        MagicTarget* pTarget;
+    };
+};
+
+class StaggerEffect
+{
+public:
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+bool StaggerEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
+{
+    MagicTarget* pTarget = arArgs.pTarget;
+    Actor* pactor = pTarget ? pTarget->GetTargetAsActor() : nullptr;
+    return pactor && !pactor->IsDead(false) && (pactor->flags & 0x1e0000) != 0x20000;
 }
 }   // namespace f4m_140c84270
 
@@ -668,36 +885,52 @@ void TESDataHandler::FUN_140c84b70(ENUM_FORM_ID aeType, const Lambda_140c84b70& 
 
 // @f4 0x140c84c10
 namespace f4m_140c84c10 {
-struct Object;
-struct Result1;
+class Actor;
+class MagicItem;
+class EffectItem;
 
-struct Object
+class ActorValue
 {
-	void** pVtable;
+public:
+	char pad00[0xD8];
+	unsigned __int64 unkD8; // 0xD8
+};
+
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+	static T & QInstance();
+};
+
+class DualValueModifierEffect
+{
+public:
+	DualValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	void ** __vftable; // 0x00
 	char pad08[0x90];
-	unsigned __int64 u98;
+	unsigned __int64 unk98; // 0x98
 	char pada0[0x18];
-	unsigned char ub8;
+	unsigned char EssentialTeammate; // 0xB8
 };
 
-struct Result1
+class StimpakEffect : public DualValueModifierEffect
 {
-	char pad00[0xd8];
-	unsigned __int64 ud8;
+protected:
+	StimpakEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
 };
 
-extern void* DAT_142d328a8[];
-void FUN_140c5ca40();
-Result1* FUN_14006b1f0();
+extern void * DAT_142d328a8[];
 
-Object* FUN_140c84c10(Object* apThis)
+// src: PC_PDB_2019 0x140c84c10
+StimpakEffect::StimpakEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	DualValueModifierEffect(apCaster, apSpell, apEffect)
 {
-	FUN_140c5ca40();
-	apThis->pVtable = DAT_142d328a8;
-	apThis->ub8 = 0;
-	Result1* r1 = FUN_14006b1f0();
-	apThis->u98 = r1->ud8;
-	return apThis;
+	__vftable = DAT_142d328a8;
+	EssentialTeammate = 0;
+	ActorValue * pActorValue = &BSTSingletonImplicit<ActorValue>::QInstance();
+	unk98 = pActorValue->unkD8;
 }
 }   // namespace f4m_140c84c10
 
@@ -729,20 +962,28 @@ void* ScalarDeletingDestructor(StimpakEffect* object, unsigned int flags)
 
 // @f4 0x140c84cc0
 namespace f4m_140c84cc0 {
-// Reasoned: runs the update only while the flag at 0xb8 is clear.
-struct FUN_140c84cc0_Object
+class ValueModifierEffect
 {
-    void FUN_140c8b0d0();
-    void FUN_140c84cc0();
+public:
+	virtual void Finish();
 
-    uint8_t unk00[0xb8];
-    bool    disabled; // 0xb8
+	char pad08[0xB0];
 };
 
-void FUN_140c84cc0_Object::FUN_140c84cc0()
+class StimpakEffect : public ValueModifierEffect
 {
-    if (!disabled)
-        FUN_140c8b0d0();
+protected:
+	virtual void Finish();
+
+public:
+	bool EssentialTeammate; // 0xB8
+};
+
+// src: PC_PDB_2019 0x140c84cc0
+void StimpakEffect::Finish()
+{
+	if (!EssentialTeammate)
+		ValueModifierEffect::Finish();
 }
 }   // namespace f4m_140c84cc0
 
@@ -757,97 +998,124 @@ uint64_t ReadSharedQwordSlotD8() {
 }   // namespace f4m_140c84cd0
 
 // @f4 0x140c84cf0
+// src: PC_PDB_2019 0x140c84cf0
 namespace f4m_140c84cf0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;   // thread memory context
 extern char DAT_1438cc980;
 extern int DAT_1438cce00;
 
-void FUN_141b0f450(void* manager, int* state) throw();
-
 class MemoryManager
 {
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
 };
+
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActiveEffect;
 
 // Sets the thread's memory context for its scope.
-struct ScopedMemoryContext_140c84cf0
+struct AutoMemContext
 {
-    explicit ScopedMemoryContext_140c84cf0(uint32_t context) throw() : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
-    ~ScopedMemoryContext_140c84cf0() throw() { DAT_146a8c9c0 = saved; }
+    explicit AutoMemContext(uint32_t context) throw() : iOldMemContext(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
+    ~AutoMemContext() throw() { DAT_146a8c9c0 = iOldMemContext; }
 
-    uint32_t saved;
+    uint32_t iOldMemContext;
 };
 
-struct Globals_140c84cf0
-{
-    char pad[0xd8];
-    void* value;        // 0xd8
-};
-
-Globals_140c84cf0* FUN_14006b1f0() throw();
-
-class ActiveEffect_FUN_140c5ca40
+class ActorValue
 {
 public:
-    ActiveEffect_FUN_140c5ca40(void* a, void* b, void* c) throw();
-    virtual ~ActiveEffect_FUN_140c5ca40();
+    char pad[0xd8];
+    void* pHEALTH;        // 0xd8
+};
+
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    static T& QInstance();
+};
+
+class DualValueModifierEffect
+{
+public:
+    DualValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) throw();
+    virtual ~DualValueModifierEffect();
     char pad[0x98 - 8];
-    void* value;        // 0x98
+    void* pWhichActorValue;        // 0x98
     char pad2[0x18];
-    bool flag;          // 0xb8
+    bool EssentialTeammate;          // 0xb8
     char pad3[7];
 };
 
-class StimpakEffect : public ActiveEffect_FUN_140c5ca40
+class StimpakEffect : public DualValueModifierEffect
 {
 public:
-    StimpakEffect(void* a, void* b, void* c) throw() : ActiveEffect_FUN_140c5ca40(a, b, c)
+    StimpakEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) throw() : DualValueModifierEffect(apCaster, apSpell, apEffect)
     {
-        flag = false;
-        value = FUN_14006b1f0()->value;
+        EssentialTeammate = false;
+        pWhichActorValue = BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH;
     }
     virtual ~StimpakEffect();
+
+    static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-StimpakEffect* FUN_140c84cf0(void* a, void* b, void* c)
+ActiveEffect* StimpakEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ScopedMemoryContext_140c84cf0 memoryContext(0x5c);
+    AutoMemContext tempMemContext(0x5c);
     if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager::UpdateInitState(&DAT_1438cc980, (unsigned int*)&DAT_1438cce00);
     void* memory = ((MemoryManager*)&DAT_1438cc980)->Allocate(0xc0, 0, false);
-    StimpakEffect* effect = memory ? new (memory) StimpakEffect(a, b, c) : 0;
-    return effect;
+    StimpakEffect* effect = memory ? new (memory) StimpakEffect(apCaster, apSpell, apEffect) : 0;
+    return (ActiveEffect*)effect;
 }
 }   // namespace f4m_140c84cf0
 
 // @f4 0x140c84dd0
+// src: PC_PDB_2019 0x140c84dd0
 namespace f4m_140c84dd0 {
-void FUN_140c5cc00();
-void FUN_140d06e20(char*, char*, uint32_t, uint32_t);
+class BGSLoadFormBuffer;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c84dd0(char* arg0, char* arg1)
+class StimpakEffect
 {
-    FUN_140c5cc00();
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(arg1))[1](arg1);
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class DualValueModifierEffect
+{
+public:
+    static void LoadGame(StimpakEffect* self, BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BGSLoadGameBuffer
+{
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+};
+
+void StimpakEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    DualValueModifierEffect::LoadGame(this, apLoadGameBuffer);
+    char* value2 = *reinterpret_cast<char**>(apLoadGameBuffer);
+    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(apLoadGameBuffer))[1]((char*)apLoadGameBuffer);
     if (result3 >= 0x1D) {
-        FUN_140d06e20(arg1, (arg0 + 0xB8), 1, 1);
+        ((BGSLoadGameBuffer*)apLoadGameBuffer)->LoadDataEndian((char*)this + 0xB8, 1, 1);
     }
 }
 }   // namespace f4m_140c84dd0
 
 // @f4 0x140c84e20
-namespace f4m_140c84e20 {
-// addr: 0x140c84e20
 // src: PC_PDB_2019 0x140c84e20
-// src: public symbol name, PC_PDB_2019 0x140c84e20
-
+namespace f4m_140c84e20 {
 class Actor;
 class ActorValueInfo;
 
-struct ActorValueInfoArray_140c84e20
+struct ActorValueInfoArray
 {
     const ActorValueInfo** data;     // 0x00
     uint32_t capacity;                         // 0x08
@@ -858,12 +1126,12 @@ struct ActorValueInfoArray_140c84e20
     const ActorValueInfo** end() { return size == 0 ? 0 : data + size; }
 };
 
-struct SingletonTag_140c84e20
+struct SingletonTag
 {
 };
 
 template <class T>
-class BSTSingletonImplicit : public SingletonTag_140c84e20
+class BSTSingletonImplicit : public SingletonTag
 {
 public:
     static T& QInstance();
@@ -873,15 +1141,15 @@ class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
 public:
     char pad000[0xd8];
-    const ActorValueInfo* pHealth;            // 0xd8
+    const ActorValueInfo* pHEALTH;            // 0xd8
     char pad0e0[0x438 - 0xe0];
-    ActorValueInfoArray_140c84e20 SecondaryValues;      // 0x438
+    ActorValueInfoArray ConditionActorValuesA;      // 0x438
 };
 
-class ActiveEffect_140c84e20
+class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect_140c84e20();
+    virtual ~ActiveEffect();
     virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
     virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08();
     virtual void V09(); virtual void V10(); virtual void V11(); virtual void V12();
@@ -892,14 +1160,14 @@ public:
     virtual void V29(); virtual void V30(); virtual void V31(); virtual void V32();
     virtual void V33();
     virtual void V34();
-    virtual float GetSecondaryMagnitude();      // slot 35
+    virtual float GetSecondaryAVWeight();      // slot 35
 
     char pad08[0x90];
     const ActorValueInfo* pWhichActorValue;   // 0x98
     char pad0a0[0xb8 - 0xa0];
 };
 
-class ValueModifierEffect : public ActiveEffect_140c84e20
+class ValueModifierEffect : public ActiveEffect
 {
 protected:
     virtual void ModifyActorValue(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue);   // slot 33
@@ -911,26 +1179,27 @@ protected:
     virtual void ModifyActorValue(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue);
 };
 
-class StimpakEffect_140c84e20 : public DualValueModifierEffect
+class StimpakEffect : public DualValueModifierEffect
 {
 public:
     bool EssentialTeammate;                     // 0xb8
     friend struct ApplySecondary_140c84e20;
-    void FUN_140c84e20(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue);
+protected:
+    virtual void ModifyActorValue(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue);
 };
 
 // Applies the secondary magnitude to one value through the base effect.
 struct ApplySecondary_140c84e20
 {
-    StimpakEffect_140c84e20* pEffect;
+    StimpakEffect* pEffect;
     Actor*& rActor;
     float& rMagnitude;
-    ApplySecondary_140c84e20(StimpakEffect_140c84e20* e, Actor*& a, float& m) : pEffect(e), rActor(a), rMagnitude(m) {}
+    ApplySecondary_140c84e20(StimpakEffect* e, Actor*& a, float& m) : pEffect(e), rActor(a), rMagnitude(m) {}
     void operator()(const ActorValueInfo* av) const { pEffect->ValueModifierEffect::ModifyActorValue(rActor, rMagnitude, av); }
 };
 
 template <class F>
-inline void ForEachValue_140c84e20(ActorValueInfoArray_140c84e20& values, F f)
+inline void ForEachValue_140c84e20(ActorValueInfoArray& values, F f)
 {
     const ActorValueInfo** it = values.begin();
     const ActorValueInfo** last = values.end();
@@ -941,18 +1210,18 @@ inline void ForEachValue_140c84e20(ActorValueInfoArray_140c84e20& values, F f)
     }
 }
 
-// StimpakEffect::ModifyActorValue
-void StimpakEffect_140c84e20::FUN_140c84e20(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue)
+// src: PC_PDB_2019 0x140c84e20
+void StimpakEffect::ModifyActorValue(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue)
 {
     if (!apActor)
         return;
     if (EssentialTeammate)
         return;
-    if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pHealth)
+    if (pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH)
     {
         ValueModifierEffect::ModifyActorValue(apActor, afModifier, 0);
-        float fsecondaryMagnitude = GetSecondaryMagnitude() * afModifier;
-        ForEachValue_140c84e20(BSTSingletonImplicit<ActorValue>::QInstance().SecondaryValues, ApplySecondary_140c84e20(this, apActor, fsecondaryMagnitude));
+        float fsecondaryMagnitude = GetSecondaryAVWeight() * afModifier;
+        ForEachValue_140c84e20(BSTSingletonImplicit<ActorValue>::QInstance().ConditionActorValuesA, ApplySecondary_140c84e20(this, apActor, fsecondaryMagnitude));
     }
     else
     {
@@ -963,30 +1232,49 @@ void StimpakEffect_140c84e20::FUN_140c84e20(Actor* apActor, float afModifier, co
 
 // @f4 0x140c84f10
 namespace f4m_140c84f10 {
-extern "C" void FUN_140c5cba0(void* self);
-extern "C" void FUN_140d0a110(void* self, uint32_t count);
+class BGSSaveFormBuffer;
 
-struct Cls_140c84f10 {
-    uint8_t unk00[0xb8];
-    uint8_t b0b8;
+struct BGSSaveLoadBuffer {
+    uint8_t* pBuffer; // 0x0
 };
 
-struct Vec_140c84f10 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+class BGSSaveGameBuffer {
+public:
+    char pad00[0x8];
+    BGSSaveLoadBuffer Buffer;  // 0x08
+    uint32_t iBufferSize;      // 0x10
+    uint32_t iBufferPosition;  // 0x14
+
+    void ExpandBuffer(unsigned int auiMinSize);
 };
 
-extern "C" void FUN_140c84f10(Cls_140c84f10* self, Vec_140c84f10* vec)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer {
+public:
+};
+
+class DualValueModifierEffect {
+public:
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    char pad08[0xb0];
+};
+
+class StimpakEffect : public DualValueModifierEffect {
+public:
+    bool EssentialTeammate; // 0xb8
+
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+};
+
+// src: PC_PDB_2019 0x140c84f10
+void StimpakEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
 {
-    FUN_140c5cba0(self);
-    uint8_t value = self->b0b8;
-    uint32_t newSize = vec->size + 1;
-    if (newSize > vec->capacity) {
-        FUN_140d0a110(vec, newSize);
+    DualValueModifierEffect::SaveGame(apSaveGameBuffer);
+    bool EssentialTeammate = this->EssentialTeammate;
+    uint32_t v5 = apSaveGameBuffer->iBufferPosition + 1;
+    if (v5 > apSaveGameBuffer->iBufferSize) {
+        apSaveGameBuffer->ExpandBuffer(v5);
     }
-    vec->data[vec->size] = value;
-    vec->size = newSize;
+    apSaveGameBuffer->Buffer.pBuffer[apSaveGameBuffer->iBufferPosition] = EssentialTeammate;
+    apSaveGameBuffer->iBufferPosition = v5;
 }
 }   // namespace f4m_140c84f10

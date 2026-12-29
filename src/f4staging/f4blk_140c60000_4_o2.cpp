@@ -5,24 +5,36 @@
 
 // @f4 0x140c64a20
 namespace f4m_140c64a20 {
-// The target forwards a query to the request handler, supplying the item's
-// extra record and a pair of tuning scalars.  A zero source or item ends it.
-extern "C" void FUN_140c64a80(void* owner, void* extras, void* item, int flags,
-                              float itemValue, float sourceValue,
-                              bool useItemValue, bool useSourceValue);
+class NiPoint3;
+class TESObjectREFR;
+class Projectile;
 
-void FUN_140c64a20(void* owner, const void* source, const void* item)
+class Explosion
 {
-    if (!source || !item)
+public:
+    char pad00[0x53c];
+    float fOuterRadius;
+};
+
+class MagicCaster
+{
+public:
+    void FindTargets(const NiPoint3&, Projectile*, TESObjectREFR*, float, float, bool, bool);
+    void FindTargets(Explosion* apExplosion, Projectile* apProjectile);
+};
+
+// src: PC_PDB_2019 0x140c64a20
+void MagicCaster::FindTargets(Explosion* apExplosion, Projectile* apProjectile)
+{
+    if (!apExplosion || !apProjectile)
         return;
 
-    const char* sourceBytes = static_cast<const char*>(source);
-    const char* itemBytes = static_cast<const char*>(item);
-    float sourceValue = *reinterpret_cast<const float*>(sourceBytes + 0x53c);
-    float itemValue = *reinterpret_cast<const float*>(itemBytes + 0x218);
+    const char* projectileBytes = reinterpret_cast<const char*>(apProjectile);
+    float outerRadius = apExplosion->fOuterRadius;
+    float projectileValue = *reinterpret_cast<const float*>(projectileBytes + 0x218);
 
-    FUN_140c64a80(owner, const_cast<char*>(itemBytes + 0xd0),
-                  const_cast<void*>(item), 0, itemValue, sourceValue,
-                  true, true);
+    FindTargets(*reinterpret_cast<const NiPoint3*>(projectileBytes + 0xd0),
+                apProjectile, nullptr, projectileValue, outerRadius,
+                true, true);
 }
 }   // namespace f4m_140c64a20

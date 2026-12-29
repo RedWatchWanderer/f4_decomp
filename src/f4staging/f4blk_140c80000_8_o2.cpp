@@ -7,60 +7,83 @@
 #include "MemoryManager.h"
 
 // @f4 0x140c880d0
+// src: PC_PDB_2019 0x140c880d0
 namespace f4m_140c880d0 {
-struct Object;
-struct Result0;
-
-struct Object
-{
-	unsigned __int64 u0;
+class Actor;
+class MagicTarget {
+public:
+  Actor *GetTargetAsActor();
 };
 
-struct Result0
-{
-	char pad00[0x130];
-	unsigned int u130;
+class Actor {
+public:
+  char pad00[0x130];
+  unsigned int unk130;
+  unsigned short GetLevel() const;
 };
 
-Result0* FUN_140c6cc60(unsigned __int64);
-unsigned char FUN_140c8aa70(Object*);
-unsigned short FUN_140d79e90(Result0*);
-unsigned char FUN_140c4e230(unsigned int, Object*);
+struct ActiveEffectFactory {
+  struct CheckTargetArgs {
+    MagicTarget *pTarget;
+    Actor *pCaster;
+    float fMagnitude;
+    void *pEffectSetting;
+    void *pSpell;
+    bool bDualCast;
+    int eFailReason;
+  };
+  static bool CheckTargetLevelMagnitude(int aiTargetLevel, CheckTargetArgs &arArgs);
+};
 
-unsigned char FUN_140c880d0(Object* apThis)
+class ValueModifierEffect {
+public:
+  static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &arArgs);
+};
+
+class TargetValueModifierEffect {
+public:
+  static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &arArgs);
+};
+
+bool TargetValueModifierEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs &arArgs)
 {
-	unsigned __int64 v0 = apThis->u0;
-	if (v0)
-	{
-	Result0* r0 = FUN_140c6cc60(v0);
-	if (r0)
-	{
-	unsigned char r1 = FUN_140c8aa70(apThis);
-	if ((unsigned char)r1)
-	{
-	if ((r0->u130 & 0x1e0000) != 0x20000)
-	{
-	unsigned short r2 = FUN_140d79e90(r0);
-	unsigned char r3 = FUN_140c4e230((unsigned short)r2, apThis);
-	if ((unsigned char)r3)
-	{
-	return 1;
-	}
-	}
-	}
-	}
-	}
-	return 0;
+  MagicTarget *pTarget = arArgs.pTarget;
+  if (pTarget)
+  {
+    Actor *ptargetActor = pTarget->GetTargetAsActor();
+    if (ptargetActor)
+    {
+      bool r1 = ValueModifierEffect::CheckTarget(arArgs);
+      if ((unsigned char)r1)
+      {
+        if ((ptargetActor->unk130 & 0x1e0000) != 0x20000)
+        {
+          unsigned short r2 = ptargetActor->GetLevel();
+          bool r3 = ActiveEffectFactory::CheckTargetLevelMagnitude((unsigned short)r2, arArgs);
+          if ((unsigned char)r3)
+          {
+            return 1;
+          }
+        }
+      }
+    }
+  }
+  return 0;
 }
 }   // namespace f4m_140c880d0
 
 // @f4 0x140c88150
 namespace f4m_140c88150 {
-class TargetValueModifierEffect;
-
-bool FUN_140c88150(const TargetValueModifierEffect*)
+class TargetValueModifierEffect
 {
-    return false;
+public:
+	virtual bool GetAllowMultipleCastingSourceStacking() const;
+};
+
+// src: PC_PDB_2019 0x140c88150
+bool TargetValueModifierEffect::GetAllowMultipleCastingSourceStacking() const
+{
+	return false;
 }
 }   // namespace f4m_140c88150
 
@@ -154,20 +177,33 @@ void TargetValueModifierEffect::Start()
 
 // @f4 0x140c88220
 namespace f4m_140c88220 {
+class RallyEffect
+{
+public:
+	virtual float GetTargetValue() const;
+};
+
 extern float DAT_142c4b1b4;
 
-float FUN_140c88220()
+// src: PC_PDB_2019 0x140c88220
+float RallyEffect::GetTargetValue() const
 {
-    return DAT_142c4b1b4;
+	return DAT_142c4b1b4;
 }
 }   // namespace f4m_140c88220
 
 // @f4 0x140c88230
 namespace f4m_140c88230 {
-// No result yet, so the value starts at zero.
-float FUN_140c88230()
+class DemoralizeEffect
 {
-    return 0.0f;
+public:
+	virtual float GetTargetValue() const;
+};
+
+// src: PC_PDB_2019 0x140c88230
+float DemoralizeEffect::GetTargetValue() const
+{
+	return 0.0f;
 }
 }   // namespace f4m_140c88230
 
@@ -201,386 +237,468 @@ bool CheckedThing_Check(CheckedThing* self)
 }   // namespace f4m_140c88240
 
 // @f4 0x140c88290
+// src: PC_PDB_2019 0x140c88290
 namespace f4m_140c88290 {
-extern "C" void* FUN_140c6cc60(void* self);
-extern "C" void* FUN_140e15360(void* self, uint8_t flag);
-extern "C" void FUN_140c88160(void* self);
+class ActiveEffect;
+class Actor;
+class MagicTarget {
+public:
+  Actor *GetTargetAsActor();
+};
 
-extern "C" void FUN_140c88290(void* self)
+class Actor : public MagicTarget {
+public:
+  ActiveEffect *CheckSummonedActor(bool abDispel);
+};
+
+class ActiveEffect {
+public:
+  virtual void v00();
+  char pad08[0x50];
+  MagicTarget *pTarget; // 0x58
+};
+
+class TargetValueModifierEffect : public ActiveEffect {
+public:
+  virtual void Start();
+};
+
+class BanishEffect : public TargetValueModifierEffect {
+protected:
+  virtual void Start();
+};
+
+void BanishEffect::Start()
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* obj = *reinterpret_cast<void**>(p + 0x58);
-    void* result;
-    if (obj != nullptr) {
-        result = FUN_140c6cc60(obj);
-    } else {
-        result = nullptr;
-    }
-    void* found = FUN_140e15360(result, 1);
-    if (found != nullptr) {
-        *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
-        return;
-    }
-    FUN_140c88160(self);
+  Actor *ptargetActor;
+  if (this->pTarget != nullptr) {
+    ptargetActor = this->pTarget->GetTargetAsActor();
+  } else {
+    ptargetActor = nullptr;
+  }
+  ActiveEffect *found = ptargetActor->CheckSummonedActor(true);
+  if (found != nullptr) {
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(this) + 0x80) = 0;
+    return;
+  }
+  TargetValueModifierEffect::Start();
 }
 }   // namespace f4m_140c88290
 
 // @f4 0x140c882e0
 namespace f4m_140c882e0 {
+class CalmEffect
+{
+public:
+	virtual float GetTargetValue() const;
+};
+
 extern float DAT_142c4b1f0;
 
-float FUN_140c882e0()
+// src: PC_PDB_2019 0x140c882e0
+float CalmEffect::GetTargetValue() const
 {
-    return DAT_142c4b1f0;
+	return DAT_142c4b1f0;
 }
 }   // namespace f4m_140c882e0
 
 // @f4 0x140c882f0
+// src: PC_PDB_2019 0x140c882f0
 namespace f4m_140c882f0 {
 class MagicTarget;
-class CombatManagerLike;
+class CombatManager;
 
-// src: reasoned layout from this function: the object FUN_140e72bb0 gives (a kind byte at +0x24; 0x16 is the kind)
-struct CalmPackage {
-    uint8_t unk00[0x24];
-    uint8_t kind;   // 24
+class CombatController;
+
+struct PACKAGE_DATA {
+  uint8_t pad00[0x4];
+  char cPackType; // 0x04
 };
 
-// src: RTTI (.?AVActor@@); fields from this function; slot 256 is called when +0x328 is set
-class CalmTargetActor {
+class TESPackage {
 public:
-    virtual void v000();
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-    virtual void v004();
-    virtual void v005();
-    virtual void v006();
-    virtual void v007();
-    virtual void v008();
-    virtual void v009();
-    virtual void v010();
-    virtual void v011();
-    virtual void v012();
-    virtual void v013();
-    virtual void v014();
-    virtual void v015();
-    virtual void v016();
-    virtual void v017();
-    virtual void v018();
-    virtual void v019();
-    virtual void v020();
-    virtual void v021();
-    virtual void v022();
-    virtual void v023();
-    virtual void v024();
-    virtual void v025();
-    virtual void v026();
-    virtual void v027();
-    virtual void v028();
-    virtual void v029();
-    virtual void v030();
-    virtual void v031();
-    virtual void v032();
-    virtual void v033();
-    virtual void v034();
-    virtual void v035();
-    virtual void v036();
-    virtual void v037();
-    virtual void v038();
-    virtual void v039();
-    virtual void v040();
-    virtual void v041();
-    virtual void v042();
-    virtual void v043();
-    virtual void v044();
-    virtual void v045();
-    virtual void v046();
-    virtual void v047();
-    virtual void v048();
-    virtual void v049();
-    virtual void v050();
-    virtual void v051();
-    virtual void v052();
-    virtual void v053();
-    virtual void v054();
-    virtual void v055();
-    virtual void v056();
-    virtual void v057();
-    virtual void v058();
-    virtual void v059();
-    virtual void v060();
-    virtual void v061();
-    virtual void v062();
-    virtual void v063();
-    virtual void v064();
-    virtual void v065();
-    virtual void v066();
-    virtual void v067();
-    virtual void v068();
-    virtual void v069();
-    virtual void v070();
-    virtual void v071();
-    virtual void v072();
-    virtual void v073();
-    virtual void v074();
-    virtual void v075();
-    virtual void v076();
-    virtual void v077();
-    virtual void v078();
-    virtual void v079();
-    virtual void v080();
-    virtual void v081();
-    virtual void v082();
-    virtual void v083();
-    virtual void v084();
-    virtual void v085();
-    virtual void v086();
-    virtual void v087();
-    virtual void v088();
-    virtual void v089();
-    virtual void v090();
-    virtual void v091();
-    virtual void v092();
-    virtual void v093();
-    virtual void v094();
-    virtual void v095();
-    virtual void v096();
-    virtual void v097();
-    virtual void v098();
-    virtual void v099();
-    virtual void v100();
-    virtual void v101();
-    virtual void v102();
-    virtual void v103();
-    virtual void v104();
-    virtual void v105();
-    virtual void v106();
-    virtual void v107();
-    virtual void v108();
-    virtual void v109();
-    virtual void v110();
-    virtual void v111();
-    virtual void v112();
-    virtual void v113();
-    virtual void v114();
-    virtual void v115();
-    virtual void v116();
-    virtual void v117();
-    virtual void v118();
-    virtual void v119();
-    virtual void v120();
-    virtual void v121();
-    virtual void v122();
-    virtual void v123();
-    virtual void v124();
-    virtual void v125();
-    virtual void v126();
-    virtual void v127();
-    virtual void v128();
-    virtual void v129();
-    virtual void v130();
-    virtual void v131();
-    virtual void v132();
-    virtual void v133();
-    virtual void v134();
-    virtual void v135();
-    virtual void v136();
-    virtual void v137();
-    virtual void v138();
-    virtual void v139();
-    virtual void v140();
-    virtual void v141();
-    virtual void v142();
-    virtual void v143();
-    virtual void v144();
-    virtual void v145();
-    virtual void v146();
-    virtual void v147();
-    virtual void v148();
-    virtual void v149();
-    virtual void v150();
-    virtual void v151();
-    virtual void v152();
-    virtual void v153();
-    virtual void v154();
-    virtual void v155();
-    virtual void v156();
-    virtual void v157();
-    virtual void v158();
-    virtual void v159();
-    virtual void v160();
-    virtual void v161();
-    virtual void v162();
-    virtual void v163();
-    virtual void v164();
-    virtual void v165();
-    virtual void v166();
-    virtual void v167();
-    virtual void v168();
-    virtual void v169();
-    virtual void v170();
-    virtual void v171();
-    virtual void v172();
-    virtual void v173();
-    virtual void v174();
-    virtual void v175();
-    virtual void v176();
-    virtual void v177();
-    virtual void v178();
-    virtual void v179();
-    virtual void v180();
-    virtual void v181();
-    virtual void v182();
-    virtual void v183();
-    virtual void v184();
-    virtual void v185();
-    virtual void v186();
-    virtual void v187();
-    virtual void v188();
-    virtual void v189();
-    virtual void v190();
-    virtual void v191();
-    virtual void v192();
-    virtual void v193();
-    virtual void v194();
-    virtual void v195();
-    virtual void v196();
-    virtual void v197();
-    virtual void v198();
-    virtual void v199();
-    virtual void v200();
-    virtual void v201();
-    virtual void v202();
-    virtual void v203();
-    virtual void v204();
-    virtual void v205();
-    virtual void v206();
-    virtual void v207();
-    virtual void v208();
-    virtual void v209();
-    virtual void v210();
-    virtual void v211();
-    virtual void v212();
-    virtual void v213();
-    virtual void v214();
-    virtual void v215();
-    virtual void v216();
-    virtual void v217();
-    virtual void v218();
-    virtual void v219();
-    virtual void v220();
-    virtual void v221();
-    virtual void v222();
-    virtual void v223();
-    virtual void v224();
-    virtual void v225();
-    virtual void v226();
-    virtual void v227();
-    virtual void v228();
-    virtual void v229();
-    virtual void v230();
-    virtual void v231();
-    virtual void v232();
-    virtual void v233();
-    virtual void v234();
-    virtual void v235();
-    virtual void v236();
-    virtual void v237();
-    virtual void v238();
-    virtual void v239();
-    virtual void v240();
-    virtual void v241();
-    virtual void v242();
-    virtual void v243();
-    virtual void v244();
-    virtual void v245();
-    virtual void v246();
-    virtual void v247();
-    virtual void v248();
-    virtual void v249();
-    virtual void v250();
-    virtual void v251();
-    virtual void v252();
-    virtual void v253();
-    virtual void v254();
-    virtual void v255();
-    virtual void v256();
-
-    uint8_t unk008[0x2f8];
-    void* unk300;   // 300
-    uint8_t unk308[0x20];
-    void* unk328;   // 328
+  uint8_t unk00[0x20];
+  PACKAGE_DATA PackData; // 0x20
 };
 
-// src: RTTI (.?AVCalmEffect@@, an ActiveEffect); fields from this function
-struct CalmEffectView {
-    uint8_t unk00[0x58];
-    MagicTarget* target;   // 58
+class AIProcess {
+public:
+  TESPackage *GetRunOncePackage(void);
 };
 
-extern CombatManagerLike* DAT_1459d9dc8;                                 // the manager told about the actor
-CalmTargetActor* FUN_140c6cc60(MagicTarget* target);                     // the target's actor
-void FUN_141084dc0(CombatManagerLike* manager, CalmTargetActor* actor);  // tells the manager about the actor
-bool FUN_140d97220(CalmTargetActor* actor);                              // a state test
-CalmPackage* FUN_140e72bb0(void* value);                                 // the actor's current package
-void FUN_140d892e0(CalmTargetActor* actor, uint32_t value);              // an actor update
-void FUN_140c88160(CalmEffectView* effect);                              // the base effect's step
+class Actor {
+public:
+  virtual void v000();
+  virtual void v001();
+  virtual void v002();
+  virtual void v003();
+  virtual void v004();
+  virtual void v005();
+  virtual void v006();
+  virtual void v007();
+  virtual void v008();
+  virtual void v009();
+  virtual void v010();
+  virtual void v011();
+  virtual void v012();
+  virtual void v013();
+  virtual void v014();
+  virtual void v015();
+  virtual void v016();
+  virtual void v017();
+  virtual void v018();
+  virtual void v019();
+  virtual void v020();
+  virtual void v021();
+  virtual void v022();
+  virtual void v023();
+  virtual void v024();
+  virtual void v025();
+  virtual void v026();
+  virtual void v027();
+  virtual void v028();
+  virtual void v029();
+  virtual void v030();
+  virtual void v031();
+  virtual void v032();
+  virtual void v033();
+  virtual void v034();
+  virtual void v035();
+  virtual void v036();
+  virtual void v037();
+  virtual void v038();
+  virtual void v039();
+  virtual void v040();
+  virtual void v041();
+  virtual void v042();
+  virtual void v043();
+  virtual void v044();
+  virtual void v045();
+  virtual void v046();
+  virtual void v047();
+  virtual void v048();
+  virtual void v049();
+  virtual void v050();
+  virtual void v051();
+  virtual void v052();
+  virtual void v053();
+  virtual void v054();
+  virtual void v055();
+  virtual void v056();
+  virtual void v057();
+  virtual void v058();
+  virtual void v059();
+  virtual void v060();
+  virtual void v061();
+  virtual void v062();
+  virtual void v063();
+  virtual void v064();
+  virtual void v065();
+  virtual void v066();
+  virtual void v067();
+  virtual void v068();
+  virtual void v069();
+  virtual void v070();
+  virtual void v071();
+  virtual void v072();
+  virtual void v073();
+  virtual void v074();
+  virtual void v075();
+  virtual void v076();
+  virtual void v077();
+  virtual void v078();
+  virtual void v079();
+  virtual void v080();
+  virtual void v081();
+  virtual void v082();
+  virtual void v083();
+  virtual void v084();
+  virtual void v085();
+  virtual void v086();
+  virtual void v087();
+  virtual void v088();
+  virtual void v089();
+  virtual void v090();
+  virtual void v091();
+  virtual void v092();
+  virtual void v093();
+  virtual void v094();
+  virtual void v095();
+  virtual void v096();
+  virtual void v097();
+  virtual void v098();
+  virtual void v099();
+  virtual void v100();
+  virtual void v101();
+  virtual void v102();
+  virtual void v103();
+  virtual void v104();
+  virtual void v105();
+  virtual void v106();
+  virtual void v107();
+  virtual void v108();
+  virtual void v109();
+  virtual void v110();
+  virtual void v111();
+  virtual void v112();
+  virtual void v113();
+  virtual void v114();
+  virtual void v115();
+  virtual void v116();
+  virtual void v117();
+  virtual void v118();
+  virtual void v119();
+  virtual void v120();
+  virtual void v121();
+  virtual void v122();
+  virtual void v123();
+  virtual void v124();
+  virtual void v125();
+  virtual void v126();
+  virtual void v127();
+  virtual void v128();
+  virtual void v129();
+  virtual void v130();
+  virtual void v131();
+  virtual void v132();
+  virtual void v133();
+  virtual void v134();
+  virtual void v135();
+  virtual void v136();
+  virtual void v137();
+  virtual void v138();
+  virtual void v139();
+  virtual void v140();
+  virtual void v141();
+  virtual void v142();
+  virtual void v143();
+  virtual void v144();
+  virtual void v145();
+  virtual void v146();
+  virtual void v147();
+  virtual void v148();
+  virtual void v149();
+  virtual void v150();
+  virtual void v151();
+  virtual void v152();
+  virtual void v153();
+  virtual void v154();
+  virtual void v155();
+  virtual void v156();
+  virtual void v157();
+  virtual void v158();
+  virtual void v159();
+  virtual void v160();
+  virtual void v161();
+  virtual void v162();
+  virtual void v163();
+  virtual void v164();
+  virtual void v165();
+  virtual void v166();
+  virtual void v167();
+  virtual void v168();
+  virtual void v169();
+  virtual void v170();
+  virtual void v171();
+  virtual void v172();
+  virtual void v173();
+  virtual void v174();
+  virtual void v175();
+  virtual void v176();
+  virtual void v177();
+  virtual void v178();
+  virtual void v179();
+  virtual void v180();
+  virtual void v181();
+  virtual void v182();
+  virtual void v183();
+  virtual void v184();
+  virtual void v185();
+  virtual void v186();
+  virtual void v187();
+  virtual void v188();
+  virtual void v189();
+  virtual void v190();
+  virtual void v191();
+  virtual void v192();
+  virtual void v193();
+  virtual void v194();
+  virtual void v195();
+  virtual void v196();
+  virtual void v197();
+  virtual void v198();
+  virtual void v199();
+  virtual void v200();
+  virtual void v201();
+  virtual void v202();
+  virtual void v203();
+  virtual void v204();
+  virtual void v205();
+  virtual void v206();
+  virtual void v207();
+  virtual void v208();
+  virtual void v209();
+  virtual void v210();
+  virtual void v211();
+  virtual void v212();
+  virtual void v213();
+  virtual void v214();
+  virtual void v215();
+  virtual void v216();
+  virtual void v217();
+  virtual void v218();
+  virtual void v219();
+  virtual void v220();
+  virtual void v221();
+  virtual void v222();
+  virtual void v223();
+  virtual void v224();
+  virtual void v225();
+  virtual void v226();
+  virtual void v227();
+  virtual void v228();
+  virtual void v229();
+  virtual void v230();
+  virtual void v231();
+  virtual void v232();
+  virtual void v233();
+  virtual void v234();
+  virtual void v235();
+  virtual void v236();
+  virtual void v237();
+  virtual void v238();
+  virtual void v239();
+  virtual void v240();
+  virtual void v241();
+  virtual void v242();
+  virtual void v243();
+  virtual void v244();
+  virtual void v245();
+  virtual void v246();
+  virtual void v247();
+  virtual void v248();
+  virtual void v249();
+  virtual void v250();
+  virtual void v251();
+  virtual void v252();
+  virtual void v253();
+  virtual void v254();
+  virtual void v255();
+  virtual void StopCombat();
 
-// src: RTTI (slot 22 of CalmEffect's vtable); the function's name is not known. For a target actor with +0x328 set,
-// calls its slot 256 and tells DAT_1459d9dc8; otherwise, with +0x300 set, the state test passing and a kind-0x16
-// package, updates the actor with 0. Then runs the base step.
-void FUN_140c882f0(CalmEffectView* effect)
+  uint8_t unk008[0x2f8];
+  AIProcess *pCurrentProcess;          // 0x300
+  uint8_t unk308[0x20];
+  CombatController *pCombatController; // 0x328
+
+  bool IsFleeing();
+  void EndInterruptPackage(bool bNotRunOnceDialogue);
+};
+
+class MagicTarget {
+public:
+  Actor *GetTargetAsActor();
+};
+
+class CombatManager {
+public:
+  void StopCombatWithActor(Actor *apActor);
+};
+
+class ActiveEffect {
+public:
+  virtual void v00();
+  char pad08[0x50];
+  MagicTarget *pTarget; // 0x58
+};
+
+class TargetValueModifierEffect : public ActiveEffect {
+protected:
+  virtual void Start();
+};
+
+class CalmEffect : public TargetValueModifierEffect {
+protected:
+  virtual void Start();
+};
+
+extern CombatManager *DAT_1459d9dc8;
+
+void CalmEffect::Start()
 {
-    if (effect->target) {
-        CalmTargetActor* actor = FUN_140c6cc60(effect->target);
-        if (actor) {
-            if (actor->unk328) {
-                actor->v256();
-                FUN_141084dc0(DAT_1459d9dc8, actor);
-            } else if (actor->unk300 && FUN_140d97220(actor)) {
-                CalmPackage* package = FUN_140e72bb0(actor->unk300);
-                if (package && package->kind == 0x16) {
-                    FUN_140d892e0(actor, 0);
-                }
-            }
+  if (this->pTarget) {
+    Actor *ptargetActor = this->pTarget->GetTargetAsActor();
+    if (ptargetActor) {
+      if (ptargetActor->pCombatController) {
+        ptargetActor->StopCombat();
+        DAT_1459d9dc8->StopCombatWithActor(ptargetActor);
+      } else if (ptargetActor->pCurrentProcess && ptargetActor->IsFleeing()) {
+        TESPackage *ppack = ptargetActor->pCurrentProcess->GetRunOncePackage();
+        if (ppack && ppack->PackData.cPackType == 0x16) {
+          ptargetActor->EndInterruptPackage(false);
         }
+      }
     }
-    FUN_140c88160(effect);
+  }
+  TargetValueModifierEffect::Start();
 }
 }   // namespace f4m_140c882f0
 
 // @f4 0x140c883a0
 namespace f4m_140c883a0 {
+class FrenzyEffect
+{
+public:
+	virtual float GetTargetValue() const;
+};
+
 extern float DAT_142c4b1b0;
 
-float FUN_140c883a0()
+// src: PC_PDB_2019 0x140c883a0
+float FrenzyEffect::GetTargetValue() const
 {
-    return DAT_142c4b1b0;
+	return DAT_142c4b1b0;
 }
 }   // namespace f4m_140c883a0
 
 // @f4 0x140c883b0
 namespace f4m_140c883b0 {
-extern "C" void* FUN_140c6cc60(void* self);
-extern "C" void FUN_140c88160(void* self);
+class MagicTarget;
+class Actor;
 
-struct Cls_140c883b0 {
-    uint8_t unk00[0x58];
-    void* ptr58;
+class MagicTarget
+{
+public:
+	Actor * GetTargetAsActor();
 };
 
-extern "C" void FUN_140c883b0(Cls_140c883b0* self)
+class TargetValueModifierEffect
 {
-    void* p = self->ptr58;
-    if (p != nullptr) {
-        void* r = FUN_140c6cc60(p);
-        if (r != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x328) != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(r);
-            reinterpret_cast<void(*)(void*)>(vtbl[0x100])(r);
-        }
-    }
-    FUN_140c88160(self);
+public:
+	virtual void Start();
+
+	char pad08[0x50];
+	MagicTarget * pTarget; // 0x58
+};
+
+class FrenzyEffect : public TargetValueModifierEffect
+{
+protected:
+	virtual void Start();
+};
+
+// src: PC_PDB_2019 0x140c883b0
+void FrenzyEffect::Start()
+{
+	MagicTarget * pTarget = this->pTarget;
+	if (pTarget != nullptr) {
+		Actor * ptargetActor = pTarget->GetTargetAsActor();
+		if (ptargetActor != nullptr && *reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(ptargetActor) + 0x328) != nullptr) {
+			void ** vtbl = *reinterpret_cast<void ***>(ptargetActor);
+			reinterpret_cast<void (*)(void *)>(vtbl[0x100])(ptargetActor);
+		}
+	}
+	TargetValueModifierEffect::Start();
 }
 }   // namespace f4m_140c883b0
 
@@ -1267,107 +1385,211 @@ uint32_t FUN_140c889c0(Functor_140c889c0* self, Form_140c889c0** form)
 
 // @f4 0x140c88a80
 namespace f4m_140c88a80 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142d33528[];
+class Actor;
+class MagicItem;
+class EffectItem;
 
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* FUN_140c88a80();
-};
-// Base class constructor.
-void FUN_140c8a820(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::FUN_140c88a80()
+class ValueModifierEffect
 {
-    FUN_140c8a820(this);
-    vftable = DAT_142d33528;
-    return this;
+public:
+	ValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	const void * const * __vftable;
+};
+
+class BanishEffect : public ValueModifierEffect
+{
+public:
+	BanishEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const void * const DAT_142d33528[];
+
+// src: PC_PDB_2019 0x140c88a80
+BanishEffect::BanishEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = DAT_142d33528;
 }
 }   // namespace f4m_140c88a80
 
 // @f4 0x140c88ab0
 namespace f4m_140c88ab0 {
-struct DispatchObject140c88ab0 { const void* dispatch; };
-extern const char DAT_142d33648[];
-void FUN_140c8a820(DispatchObject140c88ab0* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c88ab0* FUN_140c88ab0(DispatchObject140c88ab0* self)
+class ValueModifierEffect
 {
-    FUN_140c8a820(self);
-    self->dispatch = DAT_142d33648;
-    return self;
+public:
+	ValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	const void * __vftable;
+};
+
+class CalmEffect : public ValueModifierEffect
+{
+public:
+	CalmEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const char DAT_142d33648[];
+
+// src: PC_PDB_2019 0x140c88ab0
+CalmEffect::CalmEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = DAT_142d33648;
 }
 }   // namespace f4m_140c88ab0
 
 // @f4 0x140c88ae0
 namespace f4m_140c88ae0 {
-struct DispatchObject140c88ae0 { const void* dispatch; };
-extern const char DAT_142d332e8[];
-void FUN_140c8a820(DispatchObject140c88ae0* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c88ae0* FUN_140c88ae0(DispatchObject140c88ae0* self)
+class ValueModifierEffect
 {
-    FUN_140c8a820(self);
-    self->dispatch = DAT_142d332e8;
-    return self;
+public:
+	ValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	const void * __vftable;
+};
+
+class DemoralizeEffect : public ValueModifierEffect
+{
+public:
+	DemoralizeEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const char DAT_142d332e8[];
+
+// src: PC_PDB_2019 0x140c88ae0
+DemoralizeEffect::DemoralizeEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = DAT_142d332e8;
 }
 }   // namespace f4m_140c88ae0
 
 // @f4 0x140c88b30
 namespace f4m_140c88b30 {
-struct DispatchObject140c88b30 { const void* dispatch; };
-extern const char DAT_142d33768[];
-void FUN_140c8a820(DispatchObject140c88b30* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c88b30* FUN_140c88b30(DispatchObject140c88b30* self)
+class ValueModifierEffect
 {
-    FUN_140c8a820(self);
-    self->dispatch = DAT_142d33768;
-    return self;
+public:
+	ValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	const void * __vftable;
+};
+
+class FrenzyEffect : public ValueModifierEffect
+{
+public:
+	FrenzyEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const char DAT_142d33768[];
+
+// src: PC_PDB_2019 0x140c88b30
+FrenzyEffect::FrenzyEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = DAT_142d33768;
 }
 }   // namespace f4m_140c88b30
 
 // @f4 0x140c88b60
 namespace f4m_140c88b60 {
-struct DispatchObject140c88b60 { const void* dispatch; };
-extern const char DAT_142d331c8[];
-void FUN_140c8a820(DispatchObject140c88b60* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c88b60* FUN_140c88b60(DispatchObject140c88b60* self)
+class ValueModifierEffect
 {
-    FUN_140c8a820(self);
-    self->dispatch = DAT_142d331c8;
-    return self;
+public:
+	ValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	const void * __vftable;
+};
+
+class RallyEffect : public ValueModifierEffect
+{
+public:
+	RallyEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const char DAT_142d331c8[];
+
+// src: PC_PDB_2019 0x140c88b60
+RallyEffect::RallyEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = DAT_142d331c8;
 }
 }   // namespace f4m_140c88b60
 
 // @f4 0x140c88b90
 namespace f4m_140c88b90 {
-struct DispatchObject140c88b90 { const void* dispatch; };
-extern const char DAT_142d330a8[];
-void FUN_140c8a820(DispatchObject140c88b90* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c88b90* FUN_140c88b90(DispatchObject140c88b90* self)
+class ValueModifierEffect
 {
-    FUN_140c8a820(self);
-    self->dispatch = DAT_142d330a8;
-    return self;
+public:
+	ValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	const void * __vftable;
+};
+
+class TargetValueModifierEffect : public ValueModifierEffect
+{
+public:
+	TargetValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const char DAT_142d330a8[];
+
+// src: PC_PDB_2019 0x140c88b90
+TargetValueModifierEffect::TargetValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = DAT_142d330a8;
 }
 }   // namespace f4m_140c88b90
 
 // @f4 0x140c88bc0
 namespace f4m_140c88bc0 {
-struct DispatchObject140c88bc0 { const void* dispatch; };
-extern const char DAT_142d33408[];
-void FUN_140c8a820(DispatchObject140c88bc0* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c88bc0* FUN_140c88bc0(DispatchObject140c88bc0* self)
+class ValueModifierEffect
 {
-    FUN_140c8a820(self);
-    self->dispatch = DAT_142d33408;
-    return self;
+public:
+	ValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+
+	const void * __vftable;
+};
+
+class TurnUndeadEffect : public ValueModifierEffect
+{
+public:
+	TurnUndeadEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+};
+
+extern const char DAT_142d33408[];
+
+// src: PC_PDB_2019 0x140c88bc0
+TurnUndeadEffect::TurnUndeadEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	__vftable = DAT_142d33408;
 }
 }   // namespace f4m_140c88bc0
 

@@ -8,17 +8,26 @@
 
 // @f4 0x140be8050
 namespace f4m_140be8050 {
-// The global object returned by the singleton accessor; its exact type is not modelled by the shared headers.
-struct GlobalService {
-    char reserved[0x268];
-    void* dependent;  // +0x268
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" GlobalService* FUN_14006b1f0();
+class ActorValue {
+public:
+    char pad00[0x268];
+    ActorValueInfo* pVANS_PERK;  // 0x268
 
-// Look up the dependent object held by the global service singleton.
-void* FUN_140be8050() {
-    return FUN_14006b1f0()->dependent;
+    static const ActorValueInfo& QVANS_PERK();
+};
+
+// src: PC_PDB_2019 0x140be8050
+const ActorValueInfo& ActorValue::QVANS_PERK()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pVANS_PERK;
 }
 }   // namespace f4m_140be8050
 

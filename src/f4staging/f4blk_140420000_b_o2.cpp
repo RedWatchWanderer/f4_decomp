@@ -10,8 +10,15 @@
 
 // @f4 0x14042b030
 namespace f4m_14042b030 {
-// Returns a zero distance.
-float FUN_14042b030()
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
+};
+
+// src: PC_PDB_2019 0x14042b030
+float ActorValueOwner::GetBaseActorValue(const ActorValueInfo& /*arInfo*/) const
 {
     return 0.0f;
 }
@@ -666,8 +673,17 @@ uint32_t Flags::FUN_14042b360() const
 
 // @f4 0x14042b370
 namespace f4m_14042b370 {
+enum ACTOR_VALUE_MODIFIER : int;
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual float GetModifier(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo& arInfo) const;
+};
+
 // Always returns zero.
-float FUN_14042b370()
+// src: PC_PDB_2019 0x14042b370
+float ActorValueOwner::GetModifier(ACTOR_VALUE_MODIFIER /*aeModifier*/, const ActorValueInfo& /*arInfo*/) const
 {
     return 0.0f;
 }
@@ -849,11 +865,16 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrAudioUti
 
 // @f4 0x14042b4d0
 namespace f4m_14042b4d0 {
-class ActorValueOwner;
 class ActorValueInfo;
 
+class ActorValueOwner {
+public:
+    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
+};
+
 // src: RTTI and CommonLibF4, ActorValueOwner::GetPermanentActorValue, slot 2.
-extern "C" float FUN_14042b4d0(const ActorValueOwner*, const ActorValueInfo&)
+// src: PC_PDB_2019 0x14042b4d0
+float ActorValueOwner::GetPermanentActorValue(const ActorValueInfo& /*arInfo*/) const
 {
     return 0.0f;
 }
@@ -1846,16 +1867,33 @@ void FUN_14042be40(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x14042be50
 namespace f4m_14042be50 {
-// Does nothing (an empty override or callback).
-void FUN_14042be50()
+enum ACTOR_VALUE_MODIFIER : int;
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual void ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo& arInfo, float afDelta);
+};
+
+// Base virtual method; does nothing.
+// src: PC_PDB_2019 0x14042be50
+void ActorValueOwner::ModActorValue(ACTOR_VALUE_MODIFIER /*aeModifier*/, const ActorValueInfo& /*arInfo*/, float /*afDelta*/)
 {
 }
 }   // namespace f4m_14042be50
 
 // @f4 0x14042be60
 namespace f4m_14042be60 {
-// Does nothing (an empty override or callback).
-void FUN_14042be60()
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual void ModBaseActorValue(const ActorValueInfo& arInfo, float afDelta);
+};
+
+// Base virtual method; does nothing.
+// src: PC_PDB_2019 0x14042be60
+void ActorValueOwner::ModBaseActorValue(const ActorValueInfo& /*arInfo*/, float /*afDelta*/)
 {
 }
 }   // namespace f4m_14042be60

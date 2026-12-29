@@ -536,74 +536,121 @@ bool FUN_1409c8830(void* context, ManagedObject* const& object)
 
 // @f4 0x1409c8880
 namespace f4m_1409c8880 {
+struct PerkRankData;
+class BGSPerk;
+struct ReferenceCountedPerk;
+
+class BSTArrayHeapAllocator
+{
+public:
+    void* pBuffer;                   // +0x00
+    uint32_t iAllocSize;             // +0x08
+
+    void Deallocate() throw();
+
+protected:
+    ~BSTArrayHeapAllocator() throw();
+};
+
+class BSTArrayBase
+{
+public:
+    uint32_t iSize;                  // +0x00
+
+protected:
+    ~BSTArrayBase() throw();
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    ~BSTArray() throw()
+    {
+        if (pBuffer != nullptr)
+        {
+            Deallocate();
+            iSize = 0;
+        }
+    }
+};
+
+class MemoryManager
+{
+    friend class Perks;
+
+public:
+    bool bInitialized;               // +0x00
+
+protected:
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
+    void Deallocate(void* apMem, bool abAlignmentRequired) throw();
+};
+
 extern uint8_t DAT_1438cc980[];
 extern uint32_t DAT_1438cce00;
-void FUN_141b111f0(uint64_t);
-void FUN_141b10fc0(uint64_t);
-void FUN_141b11250(uint64_t);
-void FUN_141b0f450(uint64_t, uint64_t);
-void FUN_141b0f2e0(uint64_t, uint64_t, uint64_t);
 
-void FUN_1409c8880(int64_t *argument1)
-
+class Perks
 {
-  int64_t *value1;
-  
-  value1 = (int64_t *)*argument1;
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
-    FUN_141b111f0((uint64_t)(value1));
-    *(uint32_t *)(value1 + 2) = 0;
-  }
-  value1 = (int64_t *)*argument1;
-  if (value1 != (int64_t *)0x0) {
-    if (*value1 != 0) {
-      FUN_141b111f0((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+public:
+    BSTArray<PerkRankData*>* pPerkRankA;              // +0x00
+    BSTArray<BGSPerk*>* pPermanentPerksA;             // +0x08
+    BSTArray<ReferenceCountedPerk>* pTemporaryPerksA; // +0x10
+
+    ~Perks();
+};
+
+// src: PC_PDB_2019 0x1409c8880
+Perks::~Perks()
+{
+    BSTArray<PerkRankData*>* rankArr = pPerkRankA;
+    if (rankArr != nullptr && rankArr->pBuffer != nullptr)
+    {
+        rankArr->Deallocate();
+        rankArr->iSize = 0;
     }
-    FUN_141b10fc0((uint64_t)(value1 + 2));
-    FUN_141b11250((uint64_t)(value1));
-    if (DAT_1438cce00 != 2) {
-      FUN_141b0f450((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(reinterpret_cast<uintptr_t>(&DAT_1438cce00)));
+    rankArr = pPerkRankA;
+    if (rankArr != nullptr)
+    {
+        rankArr->~BSTArray();
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager::UpdateInitState(reinterpret_cast<char*>(DAT_1438cc980), &DAT_1438cce00);
+        }
+        reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Deallocate(rankArr, false);
     }
-    FUN_141b0f2e0((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(value1),(uint64_t)(0));
-  }
-  value1 = (int64_t *)argument1[2];
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
-    FUN_141b111f0((uint64_t)(value1));
-    *(uint32_t *)(value1 + 2) = 0;
-  }
-  value1 = (int64_t *)argument1[2];
-  if (value1 != (int64_t *)0x0) {
-    if (*value1 != 0) {
-      FUN_141b111f0((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+    BSTArray<ReferenceCountedPerk>* tempArr = pTemporaryPerksA;
+    if (tempArr != nullptr && tempArr->pBuffer != nullptr)
+    {
+        tempArr->Deallocate();
+        tempArr->iSize = 0;
     }
-    FUN_141b10fc0((uint64_t)(value1 + 2));
-    FUN_141b11250((uint64_t)(value1));
-    if (DAT_1438cce00 != 2) {
-      FUN_141b0f450((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(reinterpret_cast<uintptr_t>(&DAT_1438cce00)));
+    tempArr = pTemporaryPerksA;
+    if (tempArr != nullptr)
+    {
+        tempArr->~BSTArray();
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager::UpdateInitState(reinterpret_cast<char*>(DAT_1438cc980), &DAT_1438cce00);
+        }
+        reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Deallocate(tempArr, false);
     }
-    FUN_141b0f2e0((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(value1),(uint64_t)(0));
-  }
-  value1 = (int64_t *)argument1[1];
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
-    FUN_141b111f0((uint64_t)(value1));
-    *(uint32_t *)(value1 + 2) = 0;
-  }
-  value1 = (int64_t *)argument1[1];
-  if (value1 != (int64_t *)0x0) {
-    if (*value1 != 0) {
-      FUN_141b111f0((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+    BSTArray<BGSPerk*>* permArr = pPermanentPerksA;
+    if (permArr != nullptr && permArr->pBuffer != nullptr)
+    {
+        permArr->Deallocate();
+        permArr->iSize = 0;
     }
-    FUN_141b10fc0((uint64_t)(value1 + 2));
-    FUN_141b11250((uint64_t)(value1));
-    if (DAT_1438cce00 != 2) {
-      FUN_141b0f450((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(reinterpret_cast<uintptr_t>(&DAT_1438cce00)));
+    permArr = pPermanentPerksA;
+    if (permArr != nullptr)
+    {
+        permArr->~BSTArray();
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager::UpdateInitState(reinterpret_cast<char*>(DAT_1438cc980), &DAT_1438cce00);
+        }
+        reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Deallocate(permArr, false);
     }
-    FUN_141b0f2e0((uint64_t)(reinterpret_cast<uintptr_t>(DAT_1438cc980)),(uint64_t)(value1),(uint64_t)(0));
-  }
-  return;
 }
 }   // namespace f4m_1409c8880
 
@@ -702,41 +749,51 @@ void Perks::AddPerk(Actor& owner, BGSPerk* perk, unsigned char rank)
 
 // @f4 0x1409c8b30
 namespace f4m_1409c8b30 {
-extern "C" void* DAT_145ac64f0;
-extern "C" void FUN_140d5d960(void* self, void* a2, void* a3, int a4);
+class Actor;
+class BGSPerk;
+struct PerkRankData;
+struct ReferenceCountedPerk;
 
-struct Node_1409c8b30 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+class TaskQueueInterface {
+public:
+    void QueueRemovePerk(Actor* apActor, BGSPerk* apPerk, bool abTemporary);
 };
 
-struct Obj_1409c8b30 {
-    Node_1409c8b30* unk00;
-    Node_1409c8b30* unk08;
-    Node_1409c8b30* unk10;
+extern "C" TaskQueueInterface* DAT_145ac64f0;
+
+template <class T, class Alloc = BSTArrayHeapAllocator>
+struct PerkArray {
+    char pad00[0x10];
+    uint32_t iSize;
 };
 
-extern "C" void FUN_1409c8b30(Obj_1409c8b30* self, void* a2, void* a3)
+class Perks {
+public:
+    PerkArray<PerkRankData*>* pPerkRankA;              // 00
+    PerkArray<BGSPerk*>* pPermanentPerksA;             // 08
+    PerkArray<ReferenceCountedPerk>* pTemporaryPerksA; // 10
+
+    void RemovePerk(Actor& arOwner, BGSPerk* apPerk);
+};
+
+// src: PC_PDB_2019 0x1409c8b30
+void Perks::RemovePerk(Actor& arOwner, BGSPerk* apPerk)
 {
-    if (a3 == nullptr) {
+    if (apPerk == nullptr) {
         return;
     }
-    Node_1409c8b30* n = self->unk00;
-    if (n != nullptr && n->unk10 != 0) {
-        FUN_140d5d960(DAT_145ac64f0, a2, a3, 0);
+    if (pPerkRankA != nullptr && pPerkRankA->iSize != 0) {
+        DAT_145ac64f0->QueueRemovePerk(&arOwner, apPerk, false);
         return;
     }
-    n = self->unk08;
-    if (n != nullptr && n->unk10 != 0) {
-        FUN_140d5d960(DAT_145ac64f0, a2, a3, 0);
+    if (pPermanentPerksA != nullptr && pPermanentPerksA->iSize != 0) {
+        DAT_145ac64f0->QueueRemovePerk(&arOwner, apPerk, false);
         return;
     }
-    n = self->unk10;
-    if (n == nullptr || n->unk10 == 0) {
+    if (pTemporaryPerksA == nullptr || pTemporaryPerksA->iSize == 0) {
         return;
     }
-    FUN_140d5d960(DAT_145ac64f0, a2, a3, 0);
+    DAT_145ac64f0->QueueRemovePerk(&arOwner, apPerk, false);
 }
 }   // namespace f4m_1409c8b30
 
@@ -839,31 +896,56 @@ void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
 
 // @f4 0x1409c8cf0
 namespace f4m_1409c8cf0 {
-class EventSource;
-class EventSink;
-class EventManager;
+class Actor;
+class BGSPerk;
 
-extern EventManager* DAT_145ac64f0;  // the manager singleton
+class TaskQueueInterface {
+public:
+    void QueueRemovePerk(Actor *apActor, BGSPerk *apPerk, bool abTemporary);
+};
 
-void FUN_140d5d960(EventManager* manager, EventSource* source, EventSink* sink, bool flag);
+extern TaskQueueInterface *DAT_145ac64f0;  // the manager singleton
 
-// src: reasoned name. Registers a non-null sink for the source with the manager (flag = true).
-void FUN_1409c8cf0(void* unused, EventSource* source, EventSink* sink)
+class Perks {
+public:
+    void RemoveTemporaryPerk(Actor &arOwner, BGSPerk *apPerk);
+};
+
+// src: PC_PDB_2019 0x1409c8cf0
+void Perks::RemoveTemporaryPerk(Actor &arOwner, BGSPerk *apPerk)
 {
-    if (sink) {
-        FUN_140d5d960(DAT_145ac64f0, source, sink, true);
+    if (apPerk) {
+        DAT_145ac64f0->QueueRemovePerk(&arOwner, apPerk, true);
     }
 }
 }   // namespace f4m_1409c8cf0
 
 // @f4 0x1409c8d10
 namespace f4m_1409c8d10 {
-void FUN_1409c9f10(void* apObject);
+class PerkRankVisitor;
+struct PerkRankData;
+class BSTArrayHeapAllocator;
+namespace BSContainer { enum ForEachResult : int; }
 
-void FUN_1409c8d10(void** apThis)
+template<class T, class A>
+class BSTArray {
+public:
+    template<class Op>
+    BSContainer::ForEachResult ForEach(Op &op);
+};
+
+class Perks {
+public:
+    BSTArray<PerkRankData *, BSTArrayHeapAllocator> *pPerkRankA;
+
+    void ForEachPerk(PerkRankVisitor &arVisitor);
+};
+
+// src: PC_PDB_2019 0x1409c8d10
+void Perks::ForEachPerk(PerkRankVisitor &arVisitor)
 {
-	if (*apThis)
-		FUN_1409c9f10(*apThis);
+    if (pPerkRankA)
+        pPerkRankA->ForEach(arVisitor);
 }
 }   // namespace f4m_1409c8d10
 

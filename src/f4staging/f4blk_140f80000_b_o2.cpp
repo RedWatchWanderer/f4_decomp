@@ -4242,13 +4242,27 @@ BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* BSFixedStringIBS
 
 // @f4 0x140f8bee0
 namespace f4m_140f8bee0 {
-struct Ret {
-    char m_pad_0x0[0x68];
-    void* m_value;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" void* FUN_14006b1f0();
-void* FUN_140f8bee0() { return *(void**)((char*)FUN_14006b1f0() + 0x68); }
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x68];
+    ActorValueInfo* pBOW_SPEED_BONUS;  // 68
+
+    static const ActorValueInfo& QBOW_SPEED_BONUS();
+};
+
+// src: PC_PDB_2019 0x140f8bee0
+const ActorValueInfo& ActorValue::QBOW_SPEED_BONUS()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pBOW_SPEED_BONUS;
+}
 }   // namespace f4m_140f8bee0
 
 // @f4 0x140f8bf70

@@ -10,97 +10,86 @@
 
 // @f4 0x140c52070
 namespace f4m_140c52070 {
-class ActiveEffect;
+class ActiveEffect {
+protected:
+    virtual void Finish();
+};
 
-// src: RTTI (slot 23 of ActiveEffect's vtable, shared with 9 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c52070(ActiveEffect* object)
+// src: PC_PDB_2019 0x140c52070
+void ActiveEffect::Finish()
 {
 }
 }   // namespace f4m_140c52070
 
 // @f4 0x140c52080
 namespace f4m_140c52080 {
-struct Obj {
-    char m_pad_0x0[0x84];
-    unsigned m_value;
+class ActiveEffect {
+public:
+    char pad00[0x84];
+    unsigned int uiFlags; // 0x84
+
+    bool FromWornEnchantment() const;
 };
 
-unsigned FUN_140c52080(Obj* self) { return (self->m_value >> 8) & 1; }
+// src: PC_PDB_2019 0x140c52080
+bool ActiveEffect::FromWornEnchantment() const
+{
+    return (this->uiFlags >> 8) & 1;
+}
 }   // namespace f4m_140c52080
 
 // @f4 0x140c52090
 namespace f4m_140c52090 {
-// FUN_140c52090: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
-// src: reasoned (name unknown)
-struct Object_140c52090 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    void**   data;  // 98
-    uint32_t capacity;  // A0
-    uint32_t unkA4;  // A4
-    uint32_t count;  // A8
 
-    void* FUN_140c52090(uint32_t a_index);
+class EffectItem;
+
+class MagicItem
+{
+public:
+    char pad00[0x98]; // 00
+    struct
+    {
+        EffectItem** data;     // 98
+        unsigned int capacity; // A0
+        unsigned int padA4;    // A4
+        unsigned int iSize;    // A8
+    } listOfEffects;           // 98
+
+    // src: PC_PDB_2019 0x140c52090
+    EffectItem* GetEffect(int ai) const;
 };
 
-void* Object_140c52090::FUN_140c52090(uint32_t a_index)
+EffectItem* MagicItem::GetEffect(int ai) const
 {
-    return a_index < count ? data[a_index] : 0;
+    unsigned int index = (unsigned int)ai;
+    return index < listOfEffects.iSize ? listOfEffects.data[index] : 0;
 }
 }   // namespace f4m_140c52090
 
 // @f4 0x140c520b0
 namespace f4m_140c520b0 {
-// FUN_140c520b0: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
-// src: reasoned (name unknown)
-struct Object_140c520b0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    void**   data;  // 98
-    uint32_t capacity;  // A0
-    uint32_t unkA4;  // A4
-    uint32_t count;  // A8
 
-    void* FUN_140c520b0(uint32_t a_index);
+class EffectItem;
+
+class MagicItem
+{
+public:
+    char pad00[0x98]; // 00
+    struct
+    {
+        EffectItem** data;     // 98
+        unsigned int capacity; // A0
+        unsigned int padA4;    // A4
+        unsigned int iSize;    // A8
+    } listOfEffects;           // 98
+
+    // src: PC_PDB_2019 0x140c520b0
+    EffectItem* GetEffect(unsigned int ai) const;
 };
 
-void* Object_140c520b0::FUN_140c520b0(uint32_t a_index)
+EffectItem* MagicItem::GetEffect(unsigned int ai) const
 {
-    return a_index < count ? data[a_index] : 0;
+    return ai < listOfEffects.iSize ? listOfEffects.data[ai] : 0;
 }
 }   // namespace f4m_140c520b0
 
@@ -179,20 +168,26 @@ void Array_140c52170::FUN_140c52170(uint32_t a_count)
 
 // @f4 0x140c522f0
 namespace f4m_140c522f0 {
-class ActiveEffect;
+class ActiveEffect {
+protected:
+    virtual void Start();
+};
 
-// src: RTTI (slot 22 of ActiveEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c522f0(ActiveEffect* object)
+// src: PC_PDB_2019 0x140c522f0
+void ActiveEffect::Start()
 {
 }
 }   // namespace f4m_140c522f0
 
 // @f4 0x140c52300
 namespace f4m_140c52300 {
-class ActiveEffect;
+class ActiveEffect {
+public:
+    virtual void Update(float);
+};
 
-// src: RTTI (slot 5 of ActiveEffect's vtable, shared with 8 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c52300(ActiveEffect* object)
+// src: PC_PDB_2019 0x140c52300
+void ActiveEffect::Update(float /*__formal*/)
 {
 }
 }   // namespace f4m_140c52300
@@ -292,156 +287,236 @@ bool FUN_140c523d0(void* context, ManagedObject* const& object)
 
 // @f4 0x140c52420
 namespace f4m_140c52420 {
-struct Object;
 
-struct Object
+class Actor;
+class BGSArtObject;
+class BGSArtObjectCloneTask;
+class BSLight;
+class NiNode;
+class TESObjectREFR;
+class TESRace;
+class bhkWorld;
+class WeaponEnchantmentController;
+
+namespace MagicSystem {
+enum CastingSource : int;
+}
+
+struct BSFixedString
 {
-    void* m0; // +0x0
-    uint8_t pad8[0x40];
-    void* m48; // +0x48
-    uint8_t pad50[0x10];
-    void* m60; // +0x60
-    void* m68; // +0x68
-    void* m70; // +0x70
-    void* m78; // +0x78
-    int m80; // +0x80
-    uint8_t pad84[0x4];
-    void* m88; // +0x88
-    void* m90; // +0x90
-    void* m98; // +0x98
-    int ma0; // +0xa0
-    uint8_t pada4[0x4];
-    unsigned char ma8; // +0xa8
-    uint8_t pada9[0x7];
-    void* mb0; // +0xb0
-    void* mb8; // +0xb8
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
-    void* md8; // +0xd8
-    void* me0; // +0xe0
-    void* me8; // +0xe8
-    int mf0; // +0xf0
-    int mf4; // +0xf4
-    int mf8; // +0xf8
+	void* pData; // +0x0
+};
+
+class BGSSaveLoadBuffer
+{
+public:
+	char* pBuffer; // +0x0
+};
+
+class BGSLoadGameSubBuffer
+{
+public:
+	BGSSaveLoadBuffer Buffer; // +0x0
+};
+
+template <class T>
+struct NiPointer
+{
+	T* m_pObject; // +0x0
+};
+
+struct RefAttachTechniqueInput
+{
+	void* vfptr; // +0x0
+	void* spRoot_m_pObject; // +0x8
+	void* spAttaching_m_pObject; // +0x10
+	unsigned int uiAttachPoint; // +0x18
+	char pad1c[0x4];
+	TESObjectREFR* pObject; // +0x20
+	TESRace* pRace; // +0x28
+	bhkWorld* pHavokWorld; // +0x30
+	unsigned int uiCollisionGroup; // +0x38
+	char pad3c[0x4];
+	BSFixedString TechniqueSuffix; // +0x40
+};
+
+class ActorMagicCaster
+{
+public:
+	ActorMagicCaster(Actor* apCasterActor, MagicSystem::CastingSource aeCastingSource);
+
+	void* vfptr; // +0x0
+	char pad08[0x40];
+	void* vfptr_48; // +0x48
+	char pad50[0x10];
+	void* vfptr_60; // +0x60
+	RefAttachTechniqueInput CastingArtData; // +0x68
+	NiPointer<BGSArtObjectCloneTask> spCloneTask; // +0xb0
+	Actor* pCasterActor; // +0xb8
+	NiNode* pMagicNode; // +0xc0
+	NiPointer<BSLight> spLight; // +0xc8
+	void (*pfInterruptHandler)(Actor*); // +0xd0
+	BGSLoadGameSubBuffer LoadGameSubBuffer; // +0xd8
+	BGSArtObject* pWaitingForCastingArt; // +0xe0
+	WeaponEnchantmentController* pWeaponEnchantmentController; // +0xe8
+	float fCostCharged; // +0xf0
+	MagicSystem::CastingSource eCastingSource; // +0xf4
+	unsigned int uiFlags; // +0xf8
 };
 
 extern unsigned char DAT_142d2d638[];
 extern unsigned char DAT_142d2d658[];
 extern unsigned char DAT_142d2d758[];
 extern unsigned char DAT_142d2d838[];
-void FUN_1408216e0(void*);
-void FUN_140c62d90(void*, void*, int);
-void FUN_141b41ca0(void*);
 
-void* FUN_140c52420(Object* apArg1, void* apArg2, int apArg3)
+void MagicCaster_ctor(void* self, void* apArg2, int apArg3); // MagicCaster::MagicCaster
+void SimpleAnimationGraphManagerHolder_ctor(void* self); // SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder
+void BSFixedString_ctor(void* self); // BSFixedString::BSFixedString
+
+// src: PC_PDB_2019 0x140c52420
+ActorMagicCaster::ActorMagicCaster(Actor* apCasterActor, MagicSystem::CastingSource aeCastingSource)
 {
-    FUN_140c62d90(apArg1, apArg2, apArg3);
-    FUN_1408216e0(&apArg1->m48);
-    apArg1->m0 = DAT_142d2d658;
-    apArg1->m48 = DAT_142d2d758;
-    apArg1->m60 = DAT_142d2d838;
-    (&apArg1->m70)[0] = 0;
-    (&apArg1->m78)[0] = 0;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->ma0 = 0;
-    apArg1->m68 = DAT_142d2d638;
-    FUN_141b41ca0(&apArg1->ma8);
-    apArg1->mb0 = 0;
-    apArg1->mb8 = apArg2;
-    apArg1->mc0 = 0;
-    apArg1->mc8 = 0;
-    apArg1->md0 = 0;
-    apArg1->md8 = 0;
-    apArg1->me0 = 0;
-    apArg1->me8 = 0;
-    apArg1->mf0 = 0;
-    apArg1->mf4 = apArg3;
-    apArg1->mf8 = 0;
-    return apArg1;
+	MagicCaster_ctor(this, apCasterActor, (int)aeCastingSource);
+	SimpleAnimationGraphManagerHolder_ctor((char*)this + 0x48);
+	vfptr = DAT_142d2d658;
+	vfptr_48 = DAT_142d2d758;
+	vfptr_60 = DAT_142d2d838;
+	(&CastingArtData.spRoot_m_pObject)[0] = 0;
+	(&CastingArtData.spAttaching_m_pObject)[0] = 0;
+	CastingArtData.uiAttachPoint = 0;
+	CastingArtData.pObject = 0;
+	CastingArtData.pRace = 0;
+	CastingArtData.pHavokWorld = 0;
+	CastingArtData.uiCollisionGroup = 0;
+	CastingArtData.vfptr = DAT_142d2d638;
+	BSFixedString_ctor(&CastingArtData.TechniqueSuffix);
+	spCloneTask.m_pObject = 0;
+	pCasterActor = apCasterActor;
+	pMagicNode = 0;
+	spLight.m_pObject = 0;
+	pfInterruptHandler = 0;
+	LoadGameSubBuffer.Buffer.pBuffer = 0;
+	pWaitingForCastingArt = 0;
+	pWeaponEnchantmentController = 0;
+	fCostCharged = 0.0f;
+	eCastingSource = aeCastingSource;
+	uiFlags = 0;
 }
-}   // namespace f4m_140c52420
+}	// namespace f4m_140c52420
 
 // @f4 0x140c526a0
 namespace f4m_140c526a0 {
-struct Actor;
-struct MagicItem;
+class MagicItem;
 
-enum CannotCastReason // src: PDB 1.10.155
+enum DEFAULT_OBJECT : unsigned int;
+
+namespace MagicSystem
 {
-    CannotCast_None = 0
+enum CastingSource : int
+{
+    LEFT_HAND = 0,
+    RIGHT_HAND = 1,
+    OTHER = 2,
+    INSTANT = 3,
+    CASTING_SOURCE_COUNT = 4,
+};
+
+enum CannotCastReason : int;
+}
+
+class Actor
+{
+public:
+    bool SetWantCasting(unsigned int aeCastingSource, bool abWantCasting);
 };
 
 extern "C" {
 extern unsigned char DAT_143786494[];
-
-void FUN_140c550b0(Actor* actor, unsigned int action);
-void FUN_140c66260(void* self, MagicItem* spell);
-void FUN_140c66750(void* self);
-bool FUN_140db84a0(Actor* actor, int source, bool want);
 }
-
-// Subset of the ActorMagicCaster vtable used here. // src: PDB 1.10.155
-struct ActorMagicCasterVtbl
-{
-    void* pad0[0x58 / 8];
-    bool (__fastcall *CheckCast)(void* self, MagicItem* spell, bool dual, MagicItem* unused, CannotCastReason* reason, bool flag);
-    void* pad1[1];
-    Actor* (__fastcall *GetCasterAsActor)(void* self);
-    void* pad2[9];
-    bool (__fastcall *GetIsDualCasting)(void* self);
-};
-
-// Fields of ActorMagicCaster this function reads. // src: PDB 1.10.155
-struct ActorMagicCaster
-{
-    ActorMagicCasterVtbl* vtable;      // 0x00
-    char pad0[0x20];                   // 0x08
-    MagicItem* pCurrentSpell;          // 0x28
-    char pad1[0x88];                   // 0x30
-    Actor* pCasterActor;               // 0xb8
-    char pad2[0x34];                   // 0xc0
-    int eCastingSource;                // 0xf4
-    unsigned int uiFlags;              // 0xf8
-};
 
 // Action recorded for each casting source. // src: PDB 1.10.155
 struct SourceActionMap
 {
-    unsigned int eInterruptAction;     // 0x00
-    char pad0[0x0c];                   // 0x04
+    DEFAULT_OBJECT eInterruptAction; // 0x00
+    char pad04[0x0c];                // 0x04
+
+    static bool DoAction(Actor* apActor, DEFAULT_OBJECT aeAction);
 };
 
-// ActorMagicCaster::RequestCastImpl // src: PDB 1.10.155
-void FUN_140c526a0(ActorMagicCaster* self)
+class MagicCaster
 {
-    ActorMagicCasterVtbl* vtable = self->vtable;
-    MagicItem* spell = self->pCurrentSpell;
-    CannotCastReason reason = CannotCast_None;
-    bool secondaryFlag = false;
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void RequestCastImpl();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual bool CheckCast(MagicItem* apSpell, bool abDualCast, float* apEffectStrength, MagicSystem::CannotCastReason* apeReason, bool abUseBaseValueForCost);
+    virtual void v12();
+    virtual Actor* GetCasterAsActor() const;
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual bool GetIsDualCasting() const;
 
-    if (!vtable->CheckCast(self, spell, vtable->GetIsDualCasting(self), nullptr, &reason, secondaryFlag))
+    void SetCurrentSpell(MagicItem* apSpell);
+    void FinishCast();
+
+    char pad08[0x20];         // 0x08
+    MagicItem* pCurrentSpell; // 0x28
+    char pad30[0x18];         // 0x30
+};
+
+// Fields of ActorMagicCaster this function reads. // src: PC_PDB_2019
+class ActorMagicCaster : public MagicCaster
+{
+public:
+    virtual void RequestCastImpl();
+
+    char pad48[0x70];                          // 0x48
+    Actor* pCasterActor;                       // 0xb8
+    char padC0[0x34];                          // 0xc0
+    MagicSystem::CastingSource eCastingSource; // 0xf4
+    unsigned int uiFlags;                      // 0xf8
+};
+
+// src: PC_PDB_2019 0x140c526a0
+void ActorMagicCaster::RequestCastImpl()
+{
+    MagicItem* pSpell = pCurrentSpell;
+    MagicSystem::CannotCastReason eReason = static_cast<MagicSystem::CannotCastReason>(0);
+
+    if (!CheckCast(pSpell, GetIsDualCasting(), nullptr, &eReason, false))
     {
-        int source = self->eCastingSource;
-        Actor* caster = self->vtable->GetCasterAsActor(self);
+        MagicSystem::CastingSource source = eCastingSource;
+        Actor* pActor = GetCasterAsActor();
         if ((unsigned int)(source - 3) > 1)
         {
-            SourceActionMap* map = (SourceActionMap*)DAT_143786494;
-            unsigned int action = map[source].eInterruptAction;
-            if (action != 0x18a)
-                FUN_140c550b0(caster, action);
+            SourceActionMap* pMap = (SourceActionMap*)DAT_143786494;
+            DEFAULT_OBJECT eAction = pMap[source].eInterruptAction;
+            if (eAction != static_cast<DEFAULT_OBJECT>(0x18a))
+                SourceActionMap::DoAction(pActor, eAction);
         }
-        FUN_140c66260(self, nullptr);
-        self->uiFlags &= 0xfffffffcu;
+        SetCurrentSpell(nullptr);
+        uiFlags &= 0xfffffffcu;
     }
     else
     {
-        Actor* caster = self->pCasterActor;
-        if (caster == nullptr || !FUN_140db84a0(caster, self->eCastingSource, true))
-            FUN_140c66750(self);
+        Actor* pActor = pCasterActor;
+        if (pActor == nullptr || !pActor->SetWantCasting(eCastingSource, true))
+            FinishCast();
     }
 }
 }   // namespace f4m_140c526a0
@@ -491,8 +566,21 @@ bool ActorMagicCaster::StartChargeImpl(){
 
 // @f4 0x140c52850
 namespace f4m_140c52850 {
-// src: reasoned layout from this function: the caster's actor (slot 105 gives its state)
-class CasterOwnerActor {
+enum DEFAULT_OBJECT : uint32_t;
+
+namespace MagicSystem
+{
+enum CastingSource : int
+{
+    LEFT_HAND = 0,
+    RIGHT_HAND = 1,
+    OTHER = 2,
+    INSTANT = 3,
+    CASTING_SOURCE_COUNT = 4,
+};
+}
+
+class MagicItem {
 public:
     virtual void v000();
     virtual void v001();
@@ -602,91 +690,112 @@ public:
     virtual int32_t v105();
 };
 
-// src: reasoned layout from this function: 16-byte entries indexed by the caster's slot (the first field an ID)
-struct CasterSlotEntry {
-    uint32_t id;
+struct SourceActionMap {
+    DEFAULT_OBJECT eReadyAction;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0C;
+
+    static bool DoAction(Actor* apActor, DEFAULT_OBJECT aeAction);
 };
-extern CasterSlotEntry DAT_14378648c[];   // the per-slot table
+extern SourceActionMap DAT_14378648c[];
 
-class MagicItem;
-
-// src: RTTI (.?AVActorMagicCaster@@, a MagicCaster); fields from this function; slot 13 gives the current spell
-class ActorMagicCasterView {
+class MagicCaster {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12();
-    virtual MagicItem* v13();
+    virtual void v05();
+    virtual void StartReadyImpl();
+    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12();
+    virtual Actor* GetCasterAsActor() const;
 
-    uint8_t unk08[0x20];
-    CasterOwnerActor* actor;   // 28
-    uint8_t unk30[0xc4];
-    int32_t slot;              // F4
+    void FinishCast();
+    void StartCast();
+
+    uint8_t pad08[0x20];
+    MagicItem* pCurrentSpell;                  // 0x28
+    uint8_t pad30[0x18];
 };
 
-void FUN_140c66750(ActorMagicCasterView* caster);   // the step without an actor
-void FUN_140c66c10(ActorMagicCasterView* caster);   // the interrupt step
-bool FUN_140c550b0(MagicItem* spell, uint32_t id);  // whether the spell continues for the slot's ID
+class ActorMagicCaster : public MagicCaster {
+public:
+    virtual void StartReadyImpl();
 
-// src: RTTI (slot 6 of ActorMagicCaster's vtable); the function's name is not known. Without an actor runs
-// FUN_140c66750; for an actor in state 2, for slots 3 and 4, for a slot whose table ID is 0x18A, or when the current
-// spell does not continue, runs FUN_140c66c10.
-void FUN_140c52850(ActorMagicCasterView* caster)
+    uint8_t pad48[0xac];
+    MagicSystem::CastingSource eCastingSource; // 0xf4
+};
+
+// src: PC_PDB_2019 0x140c52850
+void ActorMagicCaster::StartReadyImpl()
 {
-    if (!caster->actor) {
-        FUN_140c66750(caster);
+    if (!pCurrentSpell) {
+        FinishCast();
         return;
     }
-    if (caster->actor->v105() == 2) {
-        FUN_140c66c10(caster);
+    if (pCurrentSpell->v105() == 2) {
+        StartCast();
         return;
     }
-    int32_t slot = caster->slot;
-    MagicItem* spell = caster->v13();
-    uint32_t id;
-    if (static_cast<uint32_t>(slot - 3) <= 1 || (id = DAT_14378648c[slot].id) == 0x18a || !FUN_140c550b0(spell, id)) {
-        FUN_140c66c10(caster);
+    MagicSystem::CastingSource source = eCastingSource;
+    Actor* pActor = GetCasterAsActor();
+    DEFAULT_OBJECT eAction;
+    if (static_cast<uint32_t>(source - 3) <= 1 ||
+        (eAction = DAT_14378648c[source].eReadyAction) == static_cast<DEFAULT_OBJECT>(0x18a) ||
+        !SourceActionMap::DoAction(pActor, eAction)) {
+        StartCast();
     }
 }
 }   // namespace f4m_140c52850
 
 // @f4 0x140c528f0
 namespace f4m_140c528f0 {
-class Target;
-class Subject;
+class MagicItem;
 
-struct StateInfo
+enum DEFAULT_OBJECT : uint32_t;
+
+namespace MagicSystem
+{
+enum CastingSource : int
+{
+    LEFT_HAND = 0,
+    RIGHT_HAND = 1,
+    OTHER = 2,
+    INSTANT = 3,
+    CASTING_SOURCE_COUNT = 4,
+};
+
+enum CannotCastReason : int;
+}
+
+struct SourceActionMap
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t startId;
-    uint32_t stopId;
+    DEFAULT_OBJECT eCastAction;
+    DEFAULT_OBJECT eInterruptAction;
+
+    static bool DoAction(Actor* apActor, DEFAULT_OBJECT aeAction);
 };
 
-extern StateInfo DAT_143786488[];
+extern SourceActionMap DAT_143786488[];
 
-bool FUN_140c550b0(Subject* subject, uint32_t id);
-
-class Controller
+class MagicCaster
 {
 public:
-    virtual ~Controller();
+    virtual ~MagicCaster();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
     virtual void Slot05();
     virtual void Slot06();
-    virtual void Slot07();
+    virtual void StartCastImpl();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
-    virtual bool Start(Target* target, bool flag, void* data, uint32_t* result, bool force);
+    virtual bool CheckCast(MagicItem* apSpell, bool abDualCast, float* apEffectStrength, MagicSystem::CannotCastReason* apeReason, bool abUseBaseValueForCost);
     virtual void Slot12();
-    virtual Subject* GetSubject();
+    virtual Actor* GetCasterAsActor() const;
     virtual void Slot14();
     virtual void Slot15();
     virtual void Slot16();
@@ -696,42 +805,51 @@ public:
     virtual void Slot20();
     virtual void Slot21();
     virtual void Slot22();
-    virtual bool GetStartFlag();
+    virtual bool GetIsDualCasting() const;
 
-    void FUN_140c66750();
-    void FUN_140c63910(bool started);
-    void FUN_140c66260(bool started);
-    void FUN_140c528f0();
+    void FinishCast();
+    void InterruptCast(bool abRefund);
+    void SetCurrentSpell(MagicItem* apSpell);
 
     uint8_t pad08[0x20];
-    Target* target;
-    uint8_t pad30[0xc4];
-    int32_t state;
-    uint32_t flags;
+    MagicItem* pCurrentSpell;
+    uint8_t pad30[0x18];
 };
 
-// Starts the controller on its target; reports the state's start or stop id to the subject and records the result.
-void Controller::FUN_140c528f0()
+class ActorMagicCaster : public MagicCaster
 {
-    Target* current = target;
-    if (!current) {
-        FUN_140c66750();
+public:
+    virtual void StartCastImpl();
+
+    uint8_t pad48[0xac];
+    MagicSystem::CastingSource eCastingSource;
+    uint32_t uiFlags;
+};
+
+// src: PC_PDB_2019 0x140c528f0
+void ActorMagicCaster::StartCastImpl()
+{
+    MagicItem* pSpell = pCurrentSpell;
+    if (!pSpell) {
+        FinishCast();
         return;
     }
-    uint32_t result = 0;
-    bool started = Start(current, GetStartFlag(), 0, &result, false);
-    int32_t currentState = state;
-    if (started) {
-        Subject* subject = GetSubject();
-        if (currentState == 3 || currentState == 4 || DAT_143786488[currentState].startId == 0x18a ||
-            !FUN_140c550b0(subject, DAT_143786488[currentState].startId))
-            FUN_140c63910(true);
+    MagicSystem::CannotCastReason eReason = static_cast<MagicSystem::CannotCastReason>(0);
+    bool bCanCast = CheckCast(pSpell, GetIsDualCasting(), nullptr, &eReason, false);
+    MagicSystem::CastingSource source = eCastingSource;
+    if (bCanCast) {
+        Actor* pActor = GetCasterAsActor();
+        if (source == MagicSystem::INSTANT || source == MagicSystem::CASTING_SOURCE_COUNT ||
+            DAT_143786488[source].eCastAction == static_cast<DEFAULT_OBJECT>(0x18a) ||
+            !SourceActionMap::DoAction(pActor, DAT_143786488[source].eCastAction))
+            InterruptCast(true);
     } else {
-        Subject* subject = GetSubject();
-        if (currentState != 3 && currentState != 4 && DAT_143786488[currentState].stopId != 0x18a)
-            FUN_140c550b0(subject, DAT_143786488[currentState].stopId);
-        FUN_140c66260(false);
-        flags &= ~3u;
+        Actor* pActor = GetCasterAsActor();
+        if (source != MagicSystem::INSTANT && source != MagicSystem::CASTING_SOURCE_COUNT &&
+            DAT_143786488[source].eInterruptAction != static_cast<DEFAULT_OBJECT>(0x18a))
+            SourceActionMap::DoAction(pActor, DAT_143786488[source].eInterruptAction);
+        SetCurrentSpell(nullptr);
+        uiFlags &= ~3u;
     }
 }
 }   // namespace f4m_140c528f0
@@ -739,16 +857,26 @@ void Controller::FUN_140c528f0()
 // @f4 0x140c52b10
 namespace f4m_140c52b10 {
 // Finishes a cast: when the caster has an actor, tells it to stop casting from this caster's source and to stop
-// dual casting; then clears the two low flag bits and the value at +0xF0.
+// dual casting; then clears the two low flag bits and fCostCharged.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
+namespace MagicSystem
+{
+enum CastingSource : int
+{
+    LEFT_HAND = 0,
+    RIGHT_HAND = 1,
+    OTHER = 2,
+    INSTANT = 3,
+    CASTING_SOURCE_COUNT = 4,
+};
+}
 
-// src: RTTI (Actor)
 class Actor
 {
 public:
-    void FUN_140db84a0(uint32_t source, bool casting);   // sets whether the actor casts from a source
-    void FUN_140e139b0(bool dualCasting);                 // sets whether the actor dual casts
+    bool SetWantCasting(unsigned int aeCastingSource, bool abWantCasting);
+    void SetDualCasting(bool abDualCasting);
 };
 
 // src: RTTI (MagicCaster)
@@ -757,61 +885,77 @@ class MagicCaster
 public:
     virtual ~MagicCaster();
 
-    unsigned char unknown008[0x40];
+    unsigned char pad08[0x40];
 };
 
 // src: RTTI (ActorMagicCaster; SimpleAnimationGraphManagerHolder at +0x48, BSTEventSink at +0x60)
 class ActorMagicCaster : public MagicCaster
 {
 public:
-    void FUN_140c52b10();
+    virtual void FinishCastImpl();
 
-    unsigned char unknown048[0x70];
-    Actor* actor;           // 0B8
-    unsigned char unknown0C0[0x30];
-    float unknown0F0;       // 0F0
-    uint32_t source;        // 0F4
-    uint32_t flags;         // 0F8
+    unsigned char pad48[0x70];
+    Actor* pCasterActor;                       // 0xB8
+    unsigned char padC0[0x30];
+    float fCostCharged;                        // 0xF0
+    MagicSystem::CastingSource eCastingSource; // 0xF4
+    unsigned int uiFlags;                      // 0xF8
 };
 
-void ActorMagicCaster::FUN_140c52b10()
+// src: PC_PDB_2019 0x140c52b10
+void ActorMagicCaster::FinishCastImpl()
 {
-    if (actor)
+    if (pCasterActor)
     {
-        actor->FUN_140db84a0(source, false);
-        actor->FUN_140e139b0(false);
+        pCasterActor->SetWantCasting(eCastingSource, false);
+        pCasterActor->SetDualCasting(false);
     }
-    flags &= ~3u;
-    unknown0F0 = 0.0f;
+    uiFlags &= ~3u;
+    fCostCharged = 0.0f;
 }
 }   // namespace f4m_140c52b10
 
 // @f4 0x140c52b60
 namespace f4m_140c52b60 {
-struct Object {
-    uint8_t pad0[0xb8];
-    void* field;
+class ActorMagicCaster
+{
+public:
+    virtual Actor* GetCasterAsActor() const;
+
+    char pad08[0xb0];    // 0x08
+    Actor* pCasterActor; // 0xb8
 };
 
-void* FUN_140c52b60(Object* obj)
+// src: PC_PDB_2019 0x140c52b60
+Actor* ActorMagicCaster::GetCasterAsActor() const
 {
-    return obj->field;
+    return pCasterActor;
 }
 }   // namespace f4m_140c52b60
 
 // @f4 0x140c52b70
 namespace f4m_140c52b70 {
-class BSFixedString;
-const BSFixedString& GetMagicCastingNodeName(uint32_t index);
+namespace MagicSystem {
+enum CastingSource : int;
+const BSFixedString& GetMagicNodeName(CastingSource index);
+}
 
-class NodeLike_140c52b70
+class NiNode;
+
+class NiAVObject
 {
 public:
-    virtual void d0() {}
-    virtual void d1() {}
-    virtual void d2() {}
-    virtual void d3() {}
-    virtual NodeLike_140c52b70* GetNode();
+    virtual ~NiAVObject() {}
+    virtual void DeleteThis() {}
+    virtual void* GetRTTI() { return nullptr; }
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const { return nullptr; }
+};
+
+class BSUtilities
+{
+public:
+    static NiAVObject* GetObjectByName(NiAVObject* a, const BSFixedString& name, bool create, bool recurse);
 };
 
 class Actor_140c52b70
@@ -956,84 +1100,64 @@ public:
     virtual void d136() {}
     virtual void d137() {}
     virtual void d138() {}
-    virtual void* Get458(bool flag);
-    virtual NodeLike_140c52b70* Get460();
+    virtual NiAVObject* Get458(bool flag);
+    virtual NiAVObject* Get460();
     virtual bool Get468();
     virtual bool Get470();
 };
 
 extern Actor_140c52b70* DAT_1459d6fd0;
 
-NodeLike_140c52b70* FUN_141c93980(void* a, const BSFixedString& name, bool create, bool recurse);
-
 // src: RTTI (class name)
-struct ActorMagicCaster
+class ActorMagicCaster
 {
-    void* vtable;
-    char pad[0xb8 - 8];
-    Actor_140c52b70* actor;      // 0xb8
-    NodeLike_140c52b70* node;    // 0xc0
-    char pad2[0xf4 - 0xc8];
-    uint32_t index;              // 0xf4
+public:
+    char pad08[0xb0];
+    Actor_140c52b70* pCasterActor;               // 0xb8
+    NiNode* pMagicNode;                          // 0xc0
+    char padC8[0x2c];
+    MagicSystem::CastingSource eCastingSource;   // 0xf4
 
-    NodeLike_140c52b70* FUN_140c52b70();
+    virtual NiNode* GetMagicNode();
 };
 
-NodeLike_140c52b70* ActorMagicCaster::FUN_140c52b70()
+// src: PC_PDB_2019 0x140c52b70
+NiNode* ActorMagicCaster::GetMagicNode()
 {
-    if (node)
-        return node;
-    if (!actor->Get460())
+    if (pMagicNode)
+        return pMagicNode;
+    if (!pCasterActor->Get460())
         return 0;
     bool flag;
-    if (actor == DAT_1459d6fd0)
-        flag = !actor->Get470();
+    if (pCasterActor == DAT_1459d6fd0)
+        flag = !pCasterActor->Get470();
     else
         flag = false;
-    const BSFixedString& name = GetMagicCastingNodeName(index);
+    const BSFixedString& name = MagicSystem::GetMagicNodeName(eCastingSource);
     bool create = true;
-    NodeLike_140c52b70* found = FUN_141c93980(actor->Get458(flag), name, create, create);
-    node = found ? found->GetNode() : 0;
-    return node;
+    NiAVObject* found = BSUtilities::GetObjectByName(pCasterActor->Get458(flag), name, create, create);
+    pMagicNode = found ? found->IsNode() : 0;
+    return pMagicNode;
 }
 }   // namespace f4m_140c52b70
 
 // @f4 0x140c52c40
 namespace f4m_140c52c40 {
-// FUN_140c52c40: clears the pointer at +0xC0.
-// src: reasoned (name unknown)
-struct Object_140c52c40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    void*    value;  // C0
+class NiNode;
 
-    void FUN_140c52c40();
+class ActorMagicCaster
+{
+public:
+    char pad08[0xb8];
+    NiNode* pMagicNode;   // 0xc0
+
+    virtual void ClearMagicNode();
 };
 
-void Object_140c52c40::FUN_140c52c40()
+// Clears pMagicNode.
+// src: PC_PDB_2019 0x140c52c40
+void ActorMagicCaster::ClearMagicNode()
 {
-    value = 0;
+    pMagicNode = 0;
 }
 }   // namespace f4m_140c52c40

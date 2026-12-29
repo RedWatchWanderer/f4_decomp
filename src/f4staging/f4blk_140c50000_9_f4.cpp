@@ -501,47 +501,58 @@ void DamageEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 
 // @f4 0x140c59e60
 namespace f4m_140c59e60 {
+// src: PC_PDB_2019 0x140c59e60
+
 extern __declspec(thread) int32_t DAT_146a8c9c0;
 
-struct AllocContext
-{
-	AllocContext(int32_t a_context) : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = a_context; }
-	void Restore() { DAT_146a8c9c0 = saved; }
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActorValueInfo;
 
-	int32_t saved;
+struct ActorValue
+{
+	uint8_t unk00[0xD8];
+	ActorValueInfo* unkD8;  // D8
 };
 
-class MemoryManager  // src: RTTI
+template <class T> class BSTSingletonImplicit
 {
 public:
-	void FUN_141b0f450(int32_t* a_state);  // initialize
-	void* Allocate(size_t a_size, uint32_t a_alignment, bool a_aligned);
+	static T* QInstance();
+};
+
+class MemoryManager
+{
+public:
+	void UpdateInitState(int32_t* apuiInitFence);
+	void* Allocate(size_t aSize, uint32_t auiAlignment, bool abAlignmentRequired);
 };
 
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 
-struct GameData
+enum MEM_CONTEXT : int32_t;
+
+struct AutoMemContext
 {
-	uint8_t unk00[0xD8];
-	void*   unkD8;  // D8
+	AutoMemContext(int32_t a_context) : iOldMemContext((MEM_CONTEXT)DAT_146a8c9c0) { DAT_146a8c9c0 = a_context; }
+	void Restore() { DAT_146a8c9c0 = (int32_t)iOldMemContext; }
+
+	MEM_CONTEXT iOldMemContext;
 };
 
-GameData* FUN_14006b1f0();
-
-class __declspec(novtable) ActiveEffectBase
+class __declspec(novtable) ActiveEffect
 {
 public:
-	ActiveEffectBase(void* a_caster, void* a_target, void* a_effect, void* a_source) { FUN_140c8a890(a_caster, a_target, a_effect, a_source); }
-
-	void FUN_140c8a890(void* a_caster, void* a_target, void* a_effect, void* a_source) throw();  // initialize
+	ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, const ActorValueInfo& arActorValue);
 
 	virtual void Unk00();
 
 	static void* operator new(size_t a_size)
 	{
 		if (DAT_1438cce00 != 2)
-			DAT_1438cc980.FUN_141b0f450(&DAT_1438cce00);
+			DAT_1438cc980.UpdateInitState(&DAT_1438cce00);
 		return DAT_1438cc980.Allocate(a_size, 0, false);
 	}
 	static void operator delete(void* a_memory);
@@ -549,19 +560,21 @@ public:
 	uint8_t unk08[0xA0];
 };
 
-class DamageEffect : public ActiveEffectBase  // src: RTTI
+class DamageEffect : public ActiveEffect
 {
 public:
-	DamageEffect(void* a_caster, void* a_target, void* a_effect, void* a_source) : ActiveEffectBase(a_caster, a_target, a_effect, a_source) {}
+	DamageEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, const ActorValueInfo& arActorValue) : ActiveEffect(apCaster, apSpell, apEffect, arActorValue) {}
 
 	virtual void Unk00();
+
+	static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-DamageEffect* FUN_140c59e60(void* a_caster, void* a_target, void* a_effect)
+ActiveEffect* DamageEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	AllocContext context(0x5C);
-	DamageEffect* effect = new DamageEffect(a_caster, a_target, a_effect, FUN_14006b1f0()->unkD8);
-	context.Restore();
+	AutoMemContext tempMemContext32(0x5C);
+	DamageEffect* effect = new DamageEffect(apCaster, apSpell, apEffect, *BSTSingletonImplicit<ActorValue>::QInstance()->unkD8);
+	tempMemContext32.Restore();
 	return effect;
 }
 }   // namespace f4m_140c59e60

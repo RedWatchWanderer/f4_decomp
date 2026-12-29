@@ -67,96 +67,144 @@ bool FUN_140d15980(const unsigned __int64* value, unsigned __int64 expected)
 }   // namespace f4m_140d15980
 
 // @f4 0x140d15990
+// src: PC_PDB_2019 0x140d15990
 namespace f4m_140d15990 {
-struct Object;
-struct Object2;
-struct Object3;
+class TESForm;
+class EffectItem;
+class MagicItem;
 
-struct Object
+struct BGSCreatedObjectManager
 {
-    Object3* m0;
-    uint32_t m8;
-};
-
-struct Object2
-{
-    void* m0;
-    void* m8;
-    uint32_t m10;
-    uint32_t m14;
-};
-
-struct Object3
-{
-    void* m0[19];
-    void** m98;
-    void* ma0;
-    uint32_t ma8;
-};
-
-void FUN_14006d0a0(void*, void*);
-void FUN_140d09aa0(void*, void*, uint32_t);
-void FUN_140d09c70(void*, uint32_t);
-void FUN_140d0a110(void*, uint32_t);
-
-void FUN_140d15990(Object2* apArg1, const Object& apArg2)
-{
-    if (apArg2.m0 != 0)
+    struct CreatedMagicItemData
     {
-        FUN_140d09aa0(apArg1, apArg2.m0, 0);
-        uint32_t value5 = apArg1->m14 + 4;
-        uint32_t value6 = apArg2.m8;
-        if (value5 > apArg1->m10)
+        MagicItem* pCreatedItem;
+        uint32_t uiCount;
+    };
+};
+
+class BGSSaveGameBuffer
+{
+public:
+    void* _vptr;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
+
+    void SaveFormID(const TESForm* apForm, uint32_t aiUnusuedMetaDataArg);
+    void SaveVariableSizedValue(uint32_t aiVariableValue);
+    void ExpandBuffer(uint32_t auiMinSize);
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T& operator[](uint32_t index) { return ((T*)data)[index]; }
+};
+
+class MagicItem
+{
+public:
+    uint8_t pad00[0x98];
+    BSTArray<EffectItem*, BSTArrayHeapAllocator> listOfEffects;
+};
+
+class EffectItem
+{
+public:
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+};
+
+namespace MagicItemCreationHelpers
+{
+void SaveCreatedItem(BGSSaveGameBuffer* apSaveGameBuffer, const BGSCreatedObjectManager::CreatedMagicItemData& arData)
+{
+    if (arData.pCreatedItem != 0)
+    {
+        apSaveGameBuffer->SaveFormID((const TESForm*)arData.pCreatedItem, 0);
+        uint32_t value5 = apSaveGameBuffer->iBufferPosition + 4;
+        uint32_t value6 = arData.uiCount;
+        if (value5 > apSaveGameBuffer->iBufferSize)
         {
-            FUN_140d0a110(apArg1, value5);
+            apSaveGameBuffer->ExpandBuffer(value5);
         }
-        (*(uint32_t*)((uint8_t*)apArg1->m8 + apArg1->m14)) = value6;
-        apArg1->m14 = value5;
-        uint32_t count = apArg2.m0->ma8;
-        FUN_140d09c70(apArg1, count);
-        for (uint32_t i = 0; i < count; ++i)
+        (*(uint32_t*)((uint8_t*)apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition)) = value6;
+        apSaveGameBuffer->iBufferPosition = value5;
+        uint32_t uieffectcount = arData.pCreatedItem->listOfEffects.size;
+        apSaveGameBuffer->SaveVariableSizedValue(uieffectcount);
+        for (uint32_t ieffect = 0; ieffect < uieffectcount; ++ieffect)
         {
-            Object3* obj = apArg2.m0;
-            void* item = (i < obj->ma8) ? obj->m98[i] : 0;
-            if (item != 0)
+            MagicItem* pCreatedItem = arData.pCreatedItem;
+            EffectItem* peffectitem = (ieffect < pCreatedItem->listOfEffects.size) ? pCreatedItem->listOfEffects[ieffect] : 0;
+            if (peffectitem != 0)
             {
-                FUN_14006d0a0(item, apArg1);
+                peffectitem->SaveGame(apSaveGameBuffer);
             }
         }
     }
 }
+}
 }   // namespace f4m_140d15990
 
 // @f4 0x140d15a60
+// src: PC_PDB_2019 0x140d15a60
 namespace f4m_140d15a60 {
+class EffectItem;
+class TESForm;
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray;
+
+struct MemoryManagerAccess : MemoryManager
+{
+    using MemoryManager::UpdateInitState;
+};
+
+class EnchantmentItem
+{
+public:
+    static void* operator new(size_t, void* p) { return p; }
+    EnchantmentItem();
+};
+
+class BGSCreatedObjectManager
+{
+public:
+    static void InitEnchantment(EnchantmentItem& arEnchantment, const BSTArray<EffectItem, BSTArrayHeapAllocator>& arEffectDataA, bool abWeapon);
+};
+
+class TESDataHandler
+{
+public:
+    bool AddFormToDataHandler(TESForm* apForm);
+};
+
 extern unsigned int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
-extern unsigned __int64 DAT_1458cf080;
-void FUN_141b0f450(void*, void*);
-unsigned __int64 FUN_140073440(unsigned __int64);
-void FUN_140d14ea0(unsigned __int64, unsigned __int64, unsigned int);
-void FUN_14010e850(unsigned __int64, unsigned __int64);
+extern TESDataHandler* DAT_1458cf080;
 
-unsigned __int64 FUN_140d15a60(unsigned __int64 auiArg0, unsigned char auiArg1)
+namespace MagicItemCreationHelpers
 {
-	if (DAT_1438cce00 != 2)
-	{
-	FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	unsigned __int64 r1 = (unsigned __int64)DAT_1438cc980.Allocate(0x100, 0, false);
-	unsigned __int64 v0;
-	if (r1)
-	{
-	unsigned __int64 r2 = FUN_140073440(r1);
-	v0 = r2;
-	}
-	else
-	{
-	v0 = 0;
-	}
-	FUN_140d14ea0(v0, auiArg0, (unsigned char)((unsigned char)auiArg1));
-	FUN_14010e850(DAT_1458cf080, v0);
-	return v0;
+EnchantmentItem* CreateNewEnchantment(const BSTArray<EffectItem, BSTArrayHeapAllocator>& arEffectDataA, bool abWeapon)
+{
+    if (DAT_1438cce00 != 2)
+    {
+        MemoryManagerAccess::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
+    }
+    void* r1 = DAT_1438cc980.Allocate(0x100, 0, false);
+    EnchantmentItem* pretench;
+    if (r1)
+    {
+        pretench = new (r1) EnchantmentItem();
+    }
+    else
+    {
+        pretench = 0;
+    }
+    BGSCreatedObjectManager::InitEnchantment(*pretench, arEffectDataA, abWeapon);
+    DAT_1458cf080->AddFormToDataHandler((TESForm*)pretench);
+    return pretench;
+}
 }
 }   // namespace f4m_140d15a60
 
@@ -304,26 +352,38 @@ AlchemyItem *CreateNewPotion(const BSTArray<EffectItem> &arEffectDataA, bool abP
 }   // namespace f4m_140d15b00
 
 // @f4 0x140d15ce0
+// src: PC_PDB_2019 0x140d15ce0
 namespace f4m_140d15ce0 {
-class Object_140d15ce0
+class TESForm;
+
+class MagicItem
 {
 public:
-    virtual ~Object_140d15ce0();
+    virtual ~MagicItem();
 };
 
-struct Entry_140d15ce0
+struct BGSCreatedObjectManager
 {
-    Object_140d15ce0* object;
-    int32_t refCount;
-    int32_t pad0C;
+    struct CreatedMagicItemData
+    {
+        MagicItem* pCreatedItem;
+        int32_t uiCount;
+        int32_t pad0C;
+    };
 };
 
-extern void* DAT_1458cf080;
-void FUN_14010ec30(void* registry, Object_140d15ce0* object);
-
-template <class T>
-struct Array_140d15ce0 : BSTArrayHeapAllocator, BSTArrayBase
+class TESDataHandler
 {
+public:
+    void ReleaseForm(TESForm* apForm);
+};
+
+extern TESDataHandler* DAT_1458cf080;
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
     T& operator[](uint32_t index) { return ((T*)data)[index]; }
     void RemoveAt(uint32_t index)
     {
@@ -333,25 +393,21 @@ struct Array_140d15ce0 : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-struct Owner_140d15ce0
+namespace MagicItemCreationHelpers
 {
-    Array_140d15ce0<Entry_140d15ce0> entries;
-
-    void FUN_140d15ce0(uint32_t index);
-};
-
-void Owner_140d15ce0::FUN_140d15ce0(uint32_t index)
+void DestroyCreatedItem(BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>& arArray, uint32_t auiIndex)
 {
-    if (index < entries.size)
+    if (auiIndex < arArray.size)
     {
-        --entries[index].refCount;
-        if (entries[index].refCount == 0)
+        --arArray[auiIndex].uiCount;
+        if (arArray[auiIndex].uiCount == 0)
         {
-            FUN_14010ec30(DAT_1458cf080, entries[index].object);
-            delete entries[index].object;
-            entries[index].object = 0;
-            entries.RemoveAt(index);
+            DAT_1458cf080->ReleaseForm((TESForm*)arArray[auiIndex].pCreatedItem);
+            delete arArray[auiIndex].pCreatedItem;
+            arArray[auiIndex].pCreatedItem = 0;
+            arArray.RemoveAt(auiIndex);
         }
     }
+}
 }
 }   // namespace f4m_140d15ce0

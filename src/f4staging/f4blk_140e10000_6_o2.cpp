@@ -79,21 +79,29 @@ EventSource* FUN_140e160a0()
 
 // @f4 0x140e16140
 namespace f4m_140e16140 {
-struct Manager;
+template <class T>
+class BSTEventSource
+{
+public:
+    void Notify(const T& arEvent);
+};
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
+namespace SpellsLearned
+{
+struct Event
+{
     void* value;
 };
 
-Manager* FUN_140e160a0();
-void FUN_140e1aab0(Manager* manager, Scratch* scratch);
+namespace { BSTEventSource<Event>& QEventSource(void); }
+void NotifyOfSpellLearned(void);
+}
 
-// Runs the step on the current manager.
-void FUN_140e16140()
+// src: PC_PDB_2019 0x140e16140
+void SpellsLearned::NotifyOfSpellLearned()
 {
-    Scratch scratch;
-    FUN_140e1aab0(FUN_140e160a0(), &scratch);
+    Event arEvent;
+    QEventSource().Notify(arEvent);
 }
 }   // namespace f4m_140e16140
 

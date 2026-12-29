@@ -277,65 +277,81 @@ BGSOverridePackCollection* BGSOverridePackCollection::FUN_140146370(uint32_t des
 
 // @f4 0x1401463e0
 namespace f4m_1401463e0 {
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-};
+struct PerkRankData;
 extern void* DAT_142c58738[];
 
-Object* FUN_1401463e0(Object* apThis)
+class BGSPerkRankArray
 {
-	apThis->pVtable = DAT_142c58738;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
+public:
+	void** pVtable;
+	PerkRankData* pPerksA;
+	unsigned int uiPerkCount;
+
+	BGSPerkRankArray();
+};
+
+// src: PC_PDB_2019 0x1401463e0
+BGSPerkRankArray::BGSPerkRankArray()
+{
+	pVtable = DAT_142c58738;
+	pPerksA = 0;
+	uiPerkCount = 0;
 }
 }   // namespace f4m_1401463e0
 
 // @f4 0x140146400
 namespace f4m_140146400 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140146400
+class BGSPerkRankArray
 {
-	void** pVtable;
+public:
+	virtual ~BGSPerkRankArray();
+
+protected:
+	void ClearPerks(bool abRemoveFormUser);
 };
 
 extern void* DAT_142c58738[];
 extern void* DAT_142c4bf38[];
-void FUN_140146970(Object*, unsigned int);
 
-void FUN_140146400(Object* apThis)
+BGSPerkRankArray::~BGSPerkRankArray()
 {
-	apThis->pVtable = DAT_142c58738;
-	FUN_140146970(apThis, 0);
-	apThis->pVtable = DAT_142c4bf38;
+	*(void***)this = DAT_142c58738;
+	this->ClearPerks(false);
+	*(void***)this = DAT_142c4bf38;
 }
 }   // namespace f4m_140146400
 
 // @f4 0x140146430
 namespace f4m_140146430 {
-// Does nothing (an empty override or callback).
-void FUN_140146430()
+class BGSPerkRankArray
+{
+public:
+	virtual void InitializeDataComponent();
+};
+
+// src: PC_PDB_2019 0x140146430
+// Does nothing (an empty override).
+void BGSPerkRankArray::InitializeDataComponent()
 {
 }
 }   // namespace f4m_140146430
 
 // @f4 0x140146440
 namespace f4m_140146440 {
-// Forwards to FUN_140146970 with a null second argument.
-
-struct Object140146440
+class BGSPerkRankArray
 {
-	void FUN_140146440();
-	void FUN_140146970(void* a_arg);
+public:
+	virtual void ClearDataComponent();
+
+protected:
+	void ClearPerks(bool abRemoveFormUser);
 };
 
-void Object140146440::FUN_140146440()
+// src: PC_PDB_2019 0x140146440
+void BGSPerkRankArray::ClearDataComponent()
 {
-	FUN_140146970(0);
+	ClearPerks(false);
 }
 }   // namespace f4m_140146440
 
@@ -513,36 +529,44 @@ void BGSPerkRankArray::Load(TESFile* apFile)
 
 // @f4 0x1401468f0
 namespace f4m_1401468f0 {
-struct VisitEntry
+namespace BSContainer
 {
-    const void* key;
-    void* value;
+enum ForEachResult : int;
+}
+
+struct PerkRankData
+{
+    const void* unk00;
+    void* unk08;
 };
 
-struct EntryVisitor
+class PerkRankVisitor
 {
-    virtual int Visit(VisitEntry& entry);
+public:
+    virtual BSContainer::ForEachResult operator()(PerkRankData* apPerkRank) = 0;
 };
 
-struct EntryCollection
+class BGSPerkRankArray
 {
-    uintptr_t collectionState;
-    VisitEntry* entries;
-    uint32_t count;
+public:
+    char pad00[0x8];
+    PerkRankData* pPerksA;
+    unsigned int uiPerkCount;
 
-    void FUN_1401468f0(EntryVisitor& visitor);
+    void ForEachPerk(PerkRankVisitor& arVisitor);
 };
 
-void EntryCollection::FUN_1401468f0(EntryVisitor& visitor)
+// src: PC_PDB_2019 0x1401468f0
+void BGSPerkRankArray::ForEachPerk(PerkRankVisitor& arVisitor)
 {
-    if (entries)
+    if (pPerksA)
     {
-        int status = 1;
-        uint32_t index = 0;
-        while (index < count && status == 1)
+        BSContainer::ForEachResult eresult = static_cast<BSContainer::ForEachResult>(1);
+        unsigned int i = 0;
+        while (i < uiPerkCount && static_cast<int>(eresult) == 1)
         {
-            status = visitor.Visit(entries[index]);
-            ++index;
+            eresult = arVisitor(&pPerksA[i]);
+            ++i;
         }
     }
 }

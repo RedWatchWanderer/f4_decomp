@@ -91,49 +91,64 @@ AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(Actor* apCaster
 
 // @f4 0x140c4d180
 namespace f4m_140c4d180 {
-// FUN_140c4d180: 173 bytes.
-// Allocates a 0xb8-byte object through the memory manager, constructs it with
-// the three given arguments, and returns it.  The allocation runs under the
-// engine's 0x5c memory context.
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActiveEffect;
 
 extern __declspec(thread) int DAT_146a8c9c0;
 
-extern MemoryManager DAT_1438cc980;      // MemoryManager singleton
-extern uint32_t DAT_1438cce00;           // MemoryManager::FlagsMemoryManager
-extern void FUN_141b0f450(MemoryManager* manager, uint32_t* flags);
-extern void* FUN_140c4d0d0(void* object, void* owner, void* value, void* extra);
-
-// Allocation context scope: stores the previous tag and restores it on exit.
-struct AllocationTagScope
+class MemoryManager
 {
-    int previous;
-
-    AllocationTagScope(int tag)
-    {
-        previous = DAT_146a8c9c0;
-        DAT_146a8c9c0 = tag;
-    }
-
-    ~AllocationTagScope()
-    {
-        DAT_146a8c9c0 = previous;
-    }
+public:
+	char bInitialized;
+	static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
+	void* Allocate(size_t aSize, uint32_t auiAlignment, bool abAlignmentRequired);
 };
 
-void* FUN_140c4d180(void* owner, void* value, void* extra)
+extern MemoryManager DAT_1438cc980;      // MemoryManager singleton
+extern unsigned int DAT_1438cce00;       // MemoryManager::FlagsMemoryManager
+
+class AccumulatingValueModifierEffect
 {
-    AllocationTagScope scope(0x5c);
+public:
+	static void* operator new(size_t, void* p) { return p; }
+	static void operator delete(void*, void*) {}
+	AccumulatingValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+	static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 
-    if (DAT_1438cce00 != 2) {
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    }
+struct AutoMemContext
+{
+	int iOldMemContext;
 
-    void* memory = DAT_1438cc980.Allocate(0xb8, 0, false);
-    if (memory) {
-        memory = FUN_140c4d0d0(memory, owner, value, extra);
-    }
+	AutoMemContext(int tag)
+	{
+		iOldMemContext = DAT_146a8c9c0;
+		DAT_146a8c9c0 = tag;
+	}
 
-    return memory;
+	~AutoMemContext()
+	{
+		DAT_146a8c9c0 = iOldMemContext;
+	}
+};
+
+// src: PC_PDB_2019 0x140c4d180
+ActiveEffect* AccumulatingValueModifierEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+	AutoMemContext tempMemContext(0x5c);
+
+	if (DAT_1438cce00 != 2) {
+		MemoryManager::UpdateInitState(&DAT_1438cc980.bInitialized, &DAT_1438cce00);
+	}
+
+	void* memory = DAT_1438cc980.Allocate(0xb8, 0, false);
+	if (memory) {
+		memory = new (memory) AccumulatingValueModifierEffect(apCaster, apSpell, apEffect);
+	}
+
+	return (ActiveEffect*)memory;
 }
 }   // namespace f4m_140c4d180
 

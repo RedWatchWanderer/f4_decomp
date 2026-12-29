@@ -9,10 +9,14 @@
 
 // @f4 0x140fd33e0
 namespace f4m_140fd33e0 {
-class BarrierProjectile;
+class Projectile
+{
+protected:
+    virtual void InitializeImpl();
+};
 
-// src: RTTI (slot 226 of BarrierProjectile's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fd33e0(BarrierProjectile* object)
+// src: PC_PDB_2019 0x140fd33e0
+void Projectile::InitializeImpl()
 {
 }
 }   // namespace f4m_140fd33e0
@@ -440,111 +444,137 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
 
 // @f4 0x140fd3a10
 namespace f4m_140fd3a10 {
-class ArrowProjectile;
+class Projectile
+{
+protected:
+    virtual void Relaunch();
+};
 
-// src: RTTI (slot 227 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fd3a10(ArrowProjectile* object)
+// src: PC_PDB_2019 0x140fd3a10
+void Projectile::Relaunch()
 {
 }
 }   // namespace f4m_140fd3a10
 
 // @f4 0x140fd3a20
 namespace f4m_140fd3a20 {
-struct Tag {};
-struct Object_140fd3a20;
-struct Object2_140fd3a20;
-struct Object3_140fd3a20;
-struct Object4_140fd3a20;
-struct Object5_140fd3a20;
+class HandleManager;
 
-struct Object_140fd3a20
+class BSHandleRefObject
 {
-    uint8_t pad0[0xc0];
-    unsigned char mc0; // +0xc0
-    uint8_t padc1[0xf];
-    unsigned char md0; // +0xd0
-    uint8_t padd1[0xa7];
-    Object2_140fd3a20* m178; // +0x178
-    uint8_t pad180[0x28];
-    unsigned char m1a8; // +0x1a8
+public:
+    virtual void unk0();
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
-struct Object2_140fd3a20
+class TESForm
 {
-    uint8_t pad0[0x10];
-    int m10; // +0x10
+public:
+    uint8_t pad00[0x10];
+    int iFormFlags; // +0x10
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
     uint8_t pad14[0xc];
-    unsigned char m20; // +0x20
+    BSHandleRefObject handle; // +0x20
+
+    void Enable(bool aResetInventory);
+    void SetLocationOnReference(const NiPoint3& arPoint);
+    void SetAngleOnReference(const NiPoint3& arPoint);
+    void SetOwner(TESForm* apOwner);
 };
 
-struct Object3_140fd3a20
+template <class T>
+class NiPointer
 {
-    virtual void unk0();
-    virtual void* unk8();
-    int m8; // +0x8
+public:
+    T* m_pObject;
 };
 
-struct Object4_140fd3a20
+template <unsigned int T, unsigned int U>
+class BSUntypedPointerHandle
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+    unsigned int iBits;
 };
 
-struct Object5_140fd3a20
+template <class T, class Handle>
+class BSPointerHandle : public Handle
 {
-    virtual void unk0();
-    virtual void* unk8();
-    int m8; // +0x8
 };
 
+template <class T, class Mgr>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut);
+};
 
-void* FUN_14000ab60(void*, void*);
-void* FUN_14040bd70(void*, void*);
-void* FUN_14040c060(void*, void*);
-void* FUN_14040da90(void*, unsigned char);
-void* FUN_14047f0e0(void*, void*);
+struct OBJ_REFR
+{
+    NiPoint3 Angle; // +0x0
+    uint8_t pad0c[0x4];
+    NiPoint3 Location; // +0x10
+};
+
+class Projectile
+{
+public:
+    uint8_t pad00[0xc0];
+    OBJ_REFR data; // +0xc0
+    uint8_t paddc[0x9c];
+    NiPointer<TESObjectREFR> spDroppedRefr; // +0x178
+    uint8_t pad180[0x28];
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter; // +0x1a8
+
+protected:
+    void DropRef();
+};
 
 // src: PC_PDB_2019 0x140fd3a20
-void FUN_140fd3a20(Object_140fd3a20* apArg1, Tag)
+void Projectile::DropRef()
 {
-    void* tmp;
-    if (apArg1->m178 != 0)
+    NiPointer<TESObjectREFR> spshooter;
+    if (spDroppedRefr.m_pObject != nullptr)
     {
-        FUN_14040da90(apArg1->m178, 1);
-        FUN_14040c060(apArg1->m178, &apArg1->md0);
-        FUN_14040bd70(apArg1->m178, &apArg1->mc0);
-        Object2_140fd3a20* value4 = apArg1->m178;
-        apArg1->m178->m10 |= 0x8000000;
-        tmp = 0;
-        FUN_14000ab60(&apArg1->m1a8, &tmp);
-        void* value8 = tmp;
-        if (tmp != 0)
+        spDroppedRefr.m_pObject->Enable(true);
+        spDroppedRefr.m_pObject->SetLocationOnReference(data.Location);
+        spDroppedRefr.m_pObject->SetAngleOnReference(data.Angle);
+        TESObjectREFR* value4 = spDroppedRefr.m_pObject;
+        spDroppedRefr.m_pObject->iFormFlags |= 0x8000000;
+        spshooter.m_pObject = nullptr;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hShooter, spshooter);
+        TESObjectREFR* value8 = spshooter.m_pObject;
+        if (spshooter.m_pObject != nullptr)
         {
-            void* value6 = tmp;
-            FUN_14047f0e0(apArg1->m178, tmp);
+            TESObjectREFR* value6 = spshooter.m_pObject;
+            spDroppedRefr.m_pObject->SetOwner(spshooter.m_pObject);
             value8 = value6;
         }
-        Object4_140fd3a20* value12 = (Object4_140fd3a20*)value8;
-        Object2_140fd3a20* value9 = apArg1->m178;
-        if (value9 != 0)
+        TESObjectREFR* value12 = value8;
+        TESObjectREFR* value9 = spDroppedRefr.m_pObject;
+        if (value9 != nullptr)
         {
-            apArg1->m178 = 0;
-            Object3_140fd3a20* sub = (Object3_140fd3a20*)((char*)value9 + 0x20);
-            long result6 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+            spDroppedRefr.m_pObject = nullptr;
+            BSHandleRefObject* sub = &value9->handle;
+            long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
             if (((result6 - 1) & 0x3ff) == 0)
             {
-                sub->unk8();
+                sub->DeleteThis();
             }
-            value12 = (Object4_140fd3a20*)tmp;
+            value12 = spshooter.m_pObject;
         }
         int value16 = -1;
-        if (value12 != 0)
+        if (value12 != nullptr)
         {
-            Object5_140fd3a20* sub2 = (Object5_140fd3a20*)&value12->m20;
-            long result8 = _InterlockedDecrement((long*)&sub2->m8);
+            BSHandleRefObject* sub2 = &value12->handle;
+            long result8 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
             if (((result8) & 0x3ff) == 0)
             {
-                sub2->unk8();
+                sub2->DeleteThis();
             }
             value16 = result8;
         }

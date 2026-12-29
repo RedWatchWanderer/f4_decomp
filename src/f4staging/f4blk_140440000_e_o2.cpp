@@ -988,32 +988,53 @@ void FUN_14044eed0(Pair* p) {
 
 // @f4 0x14044ef60
 namespace f4m_14044ef60 {
-struct Ref {
-    virtual ~Ref();
-    virtual void Destroy();
-    volatile long refCount;
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
 };
-struct Sub {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Ref r;
+
+class TESObjectREFR
+{
+public:
+    char pad00[0x20];
+    NiRefObject refObject;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+
+template <class T>
+struct NiPointer
+{
+    T* m_pObject;
 };
-static inline void DecRef(Sub* s) {
-    if (s) {
-        Ref* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
-            r->Destroy();
+
+struct TESPerkEntryRunEvent
+{
+    NiPointer<TESObjectREFR> pTargetRef;
+    NiPointer<TESObjectREFR> pPerkOwner;
+    unsigned int uiPerkFormID;
+    unsigned short usPerkEntryID;
+
+    ~TESPerkEntryRunEvent();
+};
+
+static inline void DecRefCount(TESObjectREFR* apRef)
+{
+    if (apRef)
+    {
+        NiRefObject* ref = &apRef->refObject;
+        if (((_InterlockedExchangeAdd(&ref->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
+        {
+            ref->DeleteThis();
         }
     }
 }
-void FUN_14044ef60(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+
+// src: PC_PDB_2019 0x14044ef60
+TESPerkEntryRunEvent::~TESPerkEntryRunEvent()
+{
+    DecRefCount(pPerkOwner.m_pObject);
+    DecRefCount(pTargetRef.m_pObject);
 }
 }   // namespace f4m_14044ef60

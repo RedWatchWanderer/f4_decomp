@@ -662,85 +662,176 @@ uint32_t EffectArchetypes::MainStatusHandler::ProcessEvent(
 
 // @f4 0x14006c8a0
 namespace f4m_14006c8a0 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006c8a0()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x10];
+    ActorValueInfo* pAGGRESSION;
+
+    static const ActorValueInfo& QAGGRESSION();
+};
+
+// src: PC_PDB_2019 0x14006c8a0
+const ActorValueInfo& ActorValue::QAGGRESSION()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x10);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pAGGRESSION;
 }
 }   // namespace f4m_14006c8a0
 
 // @f4 0x14006c8c0
 namespace f4m_14006c8c0 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006c8c0()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x98];
+    ActorValueInfo* pCONFIDENCE;
+
+    static const ActorValueInfo& QCONFIDENCE();
+};
+
+// src: PC_PDB_2019 0x14006c8c0
+const ActorValueInfo& ActorValue::QCONFIDENCE()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x98);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pCONFIDENCE;
 }
 }   // namespace f4m_14006c8c0
 
 // @f4 0x14006c8e0
 namespace f4m_14006c8e0 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006c8e0()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0xd8];
+    ActorValueInfo* pHEALTH;
+
+    static const ActorValueInfo& QHEALTH();
+};
+
+// src: PC_PDB_2019 0x14006c8e0
+const ActorValueInfo& ActorValue::QHEALTH()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0xd8);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH;
 }
 }   // namespace f4m_14006c8e0
 
 // @f4 0x14006c900
 namespace f4m_14006c900 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006c900()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x108];
+    ActorValueInfo* pINVISIBILITY;
+
+    static const ActorValueInfo& QINVISIBILITY();
+};
+
+// src: PC_PDB_2019 0x14006c900
+const ActorValueInfo& ActorValue::QINVISIBILITY()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x108);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pINVISIBILITY;
 }
 }   // namespace f4m_14006c900
 
 // @f4 0x14006c920
 namespace f4m_14006c920 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006c920()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x168];
+    ActorValueInfo* pNIGHT_EYE_BONUS;
+
+    static const ActorValueInfo& QNIGHT_EYE_BONUS();
+};
+
+// src: PC_PDB_2019 0x14006c920
+const ActorValueInfo& ActorValue::QNIGHT_EYE_BONUS()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x168);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pNIGHT_EYE_BONUS;
 }
 }   // namespace f4m_14006c920
 
 // @f4 0x14006c940
 namespace f4m_14006c940 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006c940()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x320];
+    ActorValueInfo* pPARALYSIS;
+
+    static const ActorValueInfo& QPARALYSIS();
+};
+
+// src: PC_PDB_2019 0x14006c940
+const ActorValueInfo& ActorValue::QPARALYSIS()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x320);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPARALYSIS;
 }
 }   // namespace f4m_14006c940
 
 // @f4 0x14006c970
 namespace f4m_14006c970 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006c970()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x290];
+    ActorValueInfo* pWEAPON_SPEED_MULT;
+
+    static const ActorValueInfo& QWEAPON_SPEED_MULT();
+};
+
+// src: PC_PDB_2019 0x14006c970
+const ActorValueInfo& ActorValue::QWEAPON_SPEED_MULT()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x290);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pWEAPON_SPEED_MULT;
 }
 }   // namespace f4m_14006c970
 
@@ -841,46 +932,52 @@ int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* k
 
 // @f4 0x14006cb60
 namespace f4m_14006cb60 {
-extern "C" void FUN_140d0a110(void* self, uint32_t count);
-
-struct Src_14006cb60 {
-    float f00;
-    uint32_t u04;
-    uint32_t u08;
-};
-
-struct Dst_14006cb60 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void FUN_14006cb60(Src_14006cb60* src, Dst_14006cb60* dst)
+class BGSSaveGameBuffer
 {
-    uint32_t idx = dst->size + 4;
-    float f = src->f00;
-    if (idx > dst->capacity) {
-        FUN_140d0a110(dst, idx);
-    }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+public:
+    char pad00[0x8];
+    uint8_t* Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
 
-    uint32_t v1 = src->u08;
-    idx += 4;
-    if (idx > dst->capacity) {
-        FUN_140d0a110(dst, idx);
-    }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v1;
-    dst->size = idx;
+    void ExpandBuffer(unsigned int auiSize);
+};
 
-    uint32_t v2 = src->u04;
-    idx += 4;
-    if (idx > dst->capacity) {
-        FUN_140d0a110(dst, idx);
+struct EffectItemData
+{
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+};
+
+// src: PC_PDB_2019 0x14006cb60
+void EffectItemData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+{
+    uint32_t idx = apSaveGameBuffer->iBufferPosition + 4;
+    float f = fMagnitude;
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        apSaveGameBuffer->ExpandBuffer(idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v2;
-    dst->size = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
+
+    int v1 = iDuration;
+    idx += 4;
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        apSaveGameBuffer->ExpandBuffer(idx);
+    }
+    *reinterpret_cast<int*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = v1;
+    apSaveGameBuffer->iBufferPosition = idx;
+
+    int v2 = iArea;
+    idx += 4;
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        apSaveGameBuffer->ExpandBuffer(idx);
+    }
+    *reinterpret_cast<int*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = v2;
+    apSaveGameBuffer->iBufferPosition = idx;
 }
 }   // namespace f4m_14006cb60
 
@@ -899,42 +996,56 @@ void SerializeThreeFields(uint32_t* fields, void* stream)
 
 // @f4 0x14006cc70
 namespace f4m_14006cc70 {
-struct BlendDefinition;
-struct BlendController;
+class EffectSetting;
 
-struct BlendState
+struct EffectItemData
 {
-    float blend;
-    int32_t firstIndex;
-    int32_t secondIndex;
-    BlendDefinition* definition;
-    float cachedWeight;
-    BlendController* controller;
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+
+    EffectItemData() : fMagnitude(0.0f), iArea(0), iDuration(0) {}
 };
 
-void FUN_14072aa00(BlendController** controller);
-void FUN_14006d570(BlendState* state);
-void FUN_14006cea0(BlendState* state, const BlendState* source);
-
-BlendState* FUN_14006cc70(BlendState* state, const BlendState* source)
+class TESCondition
 {
-    state->blend = 0.0f;
-    state->firstIndex = 0;
-    state->secondIndex = 0;
-    state->definition = 0;
-    state->cachedWeight = 0.0f;
-    FUN_14072aa00(&state->controller);
+public:
+    void* pHead;
 
-    state->definition = source->definition;
-    FUN_14006d570(state);
+    TESCondition();
+};
 
-    state->firstIndex = 0;
-    state->secondIndex = 0;
-    state->blend = 0.0f;
-    FUN_14006d570(state);
+class EffectItem
+{
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
+    TESCondition Conditions;
 
-    FUN_14006cea0(state, source);
-    return state;
+    EffectItem(const EffectItem* apEffect);
+    void Copy(const EffectItem* apCopy);
+
+private:
+    void RecalculateRawCost();
+};
+
+// src: PC_PDB_2019 0x14006cc70
+EffectItem::EffectItem(const EffectItem* apEffect)
+    : data()
+    , pEffectSetting(0)
+    , fRawCost(0.0f)
+    , Conditions()
+{
+    pEffectSetting = apEffect->pEffectSetting;
+    RecalculateRawCost();
+
+    data.iArea = 0;
+    data.iDuration = 0;
+    data.fMagnitude = 0.0f;
+    RecalculateRawCost();
+
+    Copy(apEffect);
 }
 }   // namespace f4m_14006cc70
 
@@ -1031,72 +1142,86 @@ void DestroyDualBufferContext(DualBufferContext* context)
 
 // @f4 0x14006cdd0
 namespace f4m_14006cdd0 {
-struct PluginFile
+enum CHUNK_ID : unsigned int;
+
+class TESFile
 {
+public:
     uint16_t FormatVersion() const
     {
         const size_t versionOffset = 0x2b0;
         return *reinterpret_cast<const uint16_t*>(reinterpret_cast<const char*>(this) + versionOffset);
     }
+
+    CHUNK_ID GetTESChunk();
+    bool GetChunkData(void* apData, unsigned int auiSize);
 };
 
-struct EffectSetting;
-struct Condition;
-struct EffectParameters
+class EffectSetting;
+
+class TESCondition
 {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
+public:
+    void* pHead;
+
+    void Load(TESFile* apFile);
 };
 
-struct LegacyEffectParameters
+struct EffectItemData
+{
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+};
+
+struct LegacyEffectItemData
 {
     int32_t magnitude;
-    uint32_t area;
-    uint32_t duration;
+    int area;
+    int duration;
 };
 
-struct EffectItem
+class EffectItem
 {
-    EffectParameters parameters;
-    EffectSetting* setting;
-    float cost;
-    Condition* conditions;
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
+    TESCondition Conditions;
 
-    bool FUN_14006cdd0(PluginFile* file);
+    bool Load(TESFile* apFile, const char* apSpellName);
+
+private:
+    void RecalculateRawCost();
 };
 
-uint32_t FUN_1401316e0(PluginFile* file);
-bool FUN_1401317f0(PluginFile* file, void* data, uint32_t size);
-void FUN_14072aa30(Condition** conditions, PluginFile* file);
-void FUN_14006d570(EffectItem* effect);
-
-bool EffectItem::FUN_14006cdd0(PluginFile* file)
+// src: PC_PDB_2019 0x14006cdd0
+bool EffectItem::Load(TESFile* apFile, const char* /*apSpellName*/)
 {
-    const uint32_t tag = FUN_1401316e0(file);
+    const uint32_t tag = apFile->GetTESChunk();
     switch (tag)
     {
     case 0x54494645: // EFIT
     {
-        parameters.magnitude = 0.0f;
-        parameters.area = 0;
-        parameters.duration = 0;
-        if (file->FormatVersion() < 22)
+        data.fMagnitude = 0.0f;
+        data.iArea = 0;
+        data.iDuration = 0;
+        if (apFile->FormatVersion() < 22)
         {
-            LegacyEffectParameters legacy = {};
-            FUN_1401317f0(file, &legacy, sizeof(legacy));
-            parameters.area = legacy.area;
-            parameters.magnitude = static_cast<float>(legacy.magnitude);
-            parameters.duration = legacy.duration;
-            FUN_14006d570(this);
+            LegacyEffectItemData legacy = {};
+            apFile->GetChunkData(&legacy, sizeof(legacy));
+            data.iArea = legacy.area;
+            data.fMagnitude = static_cast<float>(legacy.magnitude);
+            data.iDuration = legacy.duration;
+            RecalculateRawCost();
             return true;
         }
-        FUN_1401317f0(file, &parameters, sizeof(parameters));
-        FUN_14006d570(this);
+        apFile->GetChunkData(&data, sizeof(data));
+        RecalculateRawCost();
         return true;
     }
     case 0x41445443: // CTDA
-        FUN_14072aa30(&conditions, file);
+        Conditions.Load(apFile);
         return true;
     default:
         return false;
@@ -1106,21 +1231,32 @@ bool EffectItem::FUN_14006cdd0(PluginFile* file)
 
 // @f4 0x14006cfc0
 namespace f4m_14006cfc0 {
-extern "C" void FUN_14072aae0(void* a, void* b);
+class TESCondition
+{
+public:
+    void* pHead;
 
-struct B {
-    char pad[0x10];
-    unsigned int flags;
+    void InitItem(TESForm* apForm);
 };
 
-void FUN_14006cfc0(char* a1, B* a2)
+class EffectItem
 {
-    unsigned int f = a2->flags;
+public:
+    char pad00[0x20];
+    TESCondition Conditions;
+
+    void InitItem(TESForm* apForm);
+};
+
+// src: PC_PDB_2019 0x14006cfc0
+void EffectItem::InitItem(TESForm* apForm)
+{
+    unsigned int f = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(apForm) + 0x10); // TESForm::iFormFlags
     unsigned char bit = (unsigned char)(f >> 3);
     if (bit & 1)
         return;
-    char* p = a1 + 0x20;
+    TESCondition* p = &Conditions;
     if (p)
-        FUN_14072aae0(p, a2);
+        p->InitItem(apForm);
 }
 }   // namespace f4m_14006cfc0

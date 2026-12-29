@@ -11,9 +11,22 @@
 
 // @f4 0x140fce280
 namespace f4m_140fce280 {
-// FUN_140fce280: qword field getter at far offset 0xe0.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long FUN_140fce280(void* self) { return *(long long*)((char*)self + 0xe0); }
+class BGSProjectile;
+
+class Projectile
+{
+public:
+	BGSProjectile* GetProjectileBase() const;
+
+	char pad00[0xe0];
+	BGSProjectile* uE0;
+};
+
+// src: PC_PDB_2019 0x140fce280
+BGSProjectile* Projectile::GetProjectileBase() const
+{
+	return uE0;
+}
 }   // namespace f4m_140fce280
 
 // @f4 0x140fce5e0
@@ -184,27 +197,38 @@ float Projectile::GetTotalDamage() const
 
 // @f4 0x140fce7d0
 namespace f4m_140fce7d0 {
-struct ScaleSource_140fce7d0
+class BGSProjectile
 {
-    uint8_t unk00[0xc8];     
-    float scale;             
+public:
+    uint8_t unk00[0xc8];
+    float fSpeed;
 };
 
-struct ScaledObject_140fce7d0
+struct OBJ_REFR
 {
-    void** vtable;           
-    uint8_t unk08[0xe0 - 0x08];  
-    ScaleSource_140fce7d0* source;     
-    uint8_t unkE8[0x21c - 0xe8]; 
-    float multiplier;        
+    uint8_t unk00[0x20];
+    BGSProjectile* pObjectReference;
 };
 
-float FUN_140fce7d0(ScaledObject_140fce7d0* object)
+class Projectile
 {
-    float sourceScale = object->source->scale;
-    typedef float (*GetBaseScaleFn)(ScaledObject_140fce7d0*);
-    float baseScale = ((GetBaseScaleFn)object->vtable[0x6a0 / sizeof(void*)])(object);
-    return baseScale * sourceScale * object->multiplier;
+public:
+    float GetSpeed() const;
+
+    void** vtable;
+    uint8_t pad08[0xc0 - 0x08];
+    OBJ_REFR data;
+    uint8_t padE8[0x21c - 0xe8];
+    float fSpeedMult;
+};
+
+// src: PC_PDB_2019 0x140fce7d0
+float Projectile::GetSpeed() const
+{
+    float baseSpeed = data.pObjectReference->fSpeed;
+    typedef float (*GetWeaponSpeedMultFn)(const Projectile*);
+    float weaponSpeedMult = ((GetWeaponSpeedMultFn)vtable[0x6a0 / sizeof(void*)])(this);
+    return weaponSpeedMult * baseSpeed * fSpeedMult;
 }
 }   // namespace f4m_140fce7d0
 
@@ -216,25 +240,24 @@ namespace f4m_140fce820 {
 
 class MagicItem;
 
-// Private stand-in until include/ has the type; fields after CommonLibF4 Projectiles.h.
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
     virtual ~Projectile();
-    float FUN_140fce820() const;
+    virtual float GetPowerSpeedMult() const;
 
-    unsigned char unknown008[0x1C0];
-    MagicItem* spell;
-    unsigned char unknown1D0[0x48];
-    float power;
+    unsigned char pad008[0x1C0];
+    MagicItem* pSpell;
+    unsigned char pad1D0[0x48];
+    float fPower;
 };
 
-float Projectile::FUN_140fce820() const
+// src: PC_PDB_2019 0x140fce820
+float Projectile::GetPowerSpeedMult() const
 {
-    if (spell)
+    if (pSpell)
         return 1.0f;
-    return power;
+    return fPower;
 }
 }   // namespace f4m_140fce820
 
@@ -242,8 +265,14 @@ float Projectile::FUN_140fce820() const
 namespace f4m_140fce850 {
 extern "C" float DAT_142c48d60;
 
-// src: reasoned - getter for a global float
-float FUN_140fce850()
+class Projectile
+{
+public:
+    virtual float GetWeaponSpeedMult() const;
+};
+
+// src: PC_PDB_2019 0x140fce850
+float Projectile::GetWeaponSpeedMult() const
 {
     return DAT_142c48d60;
 }
@@ -251,39 +280,50 @@ float FUN_140fce850()
 
 // @f4 0x140fce860
 namespace f4m_140fce860 {
-struct RefCountedObject
+template <class T>
+class NiPointer
 {
-    void* vtable;
-    volatile long refCount;
-    uint32_t unk0C;
-    
-    void* unk168;
-    void* next; 
+public:
+    T* m_pObject;
 };
 
-extern "C" void FUN_140fce860_VirtualMethod(RefCountedObject* self);
-
-extern "C" void FUN_140fce860(RefCountedObject* self, RefCountedObject* target)
+class bhkNPCollisionObject
 {
-    RefCountedObject* rax = self;
-    RefCountedObject* current = *(RefCountedObject**)((uint8_t*)self + 0x170);
+public:
+    virtual ~bhkNPCollisionObject();
+    virtual void DeleteThis();
 
-    if (current != target)
+    volatile long m_uiRefCount;
+};
+
+class Projectile
+{
+public:
+    void SetCollisionController(bhkNPCollisionObject* apColObj);
+
+    char pad00[0x170];
+    NiPointer<bhkNPCollisionObject> spCollisionObject;
+};
+
+// src: PC_PDB_2019 0x140fce860
+void Projectile::SetCollisionController(bhkNPCollisionObject* apColObj)
+{
+    bhkNPCollisionObject* ptmp = spCollisionObject.m_pObject;
+
+    if (ptmp != apColObj)
     {
-        if (target != nullptr)
+        if (apColObj != nullptr)
         {
-            _InterlockedIncrement(&target->refCount);
+            _InterlockedIncrement(&apColObj->m_uiRefCount);
         }
 
-        *(RefCountedObject**)((uint8_t*)rax + 0x170) = target;
+        spCollisionObject.m_pObject = apColObj;
 
-        if (current != nullptr)
+        if (ptmp != nullptr)
         {
-            if (_InterlockedDecrement(&current->refCount) == 0)
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
             {
-                void** vtable_ptr = (void**)current->vtable;
-                void* destructor_ptr = vtable_ptr[1];
-                ((void (*)(RefCountedObject*))destructor_ptr)(current);
+                ptmp->DeleteThis();
             }
         }
     }
@@ -292,9 +332,29 @@ extern "C" void FUN_140fce860(RefCountedObject* self, RefCountedObject* target)
 
 // @f4 0x140fce8a0
 namespace f4m_140fce8a0 {
-// FUN_140fce8a0: qword field getter at far offset 0x170.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long FUN_140fce8a0(void* self) { return *(long long*)((char*)self + 0x170); }
+class bhkNPCollisionObject;
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+class Projectile
+{
+public:
+    bhkNPCollisionObject* QCollisionController() const;
+
+    char pad00[0x170];
+    NiPointer<bhkNPCollisionObject> spCollisionObject;
+};
+
+// src: PC_PDB_2019 0x140fce8a0
+bhkNPCollisionObject* Projectile::QCollisionController() const
+{
+    return spCollisionObject.m_pObject;
+}
 }   // namespace f4m_140fce8a0
 
 // @f4 0x140fce8b0
@@ -302,50 +362,72 @@ namespace f4m_140fce8b0 {
 // Sets the projectile's actor cause: takes a reference to the new cause, stores it and releases the old one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
 
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActorCause); the reference count is named in our own words
 class ActorCause
 {
 public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void FUN_140699cc0();   // releases a reference
+    void DecRefCount();
 
-    unsigned char unknown000[0x14];
-    long refCount;   // 014
+    unsigned char pad000[0x14];
+    long iRefCount;   // 014
 };
 
-// src: RTTI (Projectile); actorCause after CommonLibF4 Projectiles.h
 class Projectile
 {
 public:
     virtual ~Projectile();
-    void FUN_140fce8b0(ActorCause* cause);   // Projectile's SetActorCause (src: CommonLibF4 TESObjectREFRs.h, slot 65)
+    virtual void SetActorCause(ActorCause* apActorCause);
 
-    unsigned char unknown008[0x198];
-    ActorCause* actorCause;   // 1A0
+    unsigned char pad008[0x198];
+    NiPointer<ActorCause> spActorCause;   // 1A0
 };
 
-void Projectile::FUN_140fce8b0(ActorCause* cause)
+// src: PC_PDB_2019 0x140fce8b0
+void Projectile::SetActorCause(ActorCause* apActorCause)
 {
-    ActorCause* previous = actorCause;
-    if (previous != cause)
+    ActorCause* ptmp = spActorCause.m_pObject;
+    if (ptmp != apActorCause)
     {
-        if (cause)
-            cause->IncRefCount();
-        actorCause = cause;
-        if (previous)
-            previous->FUN_140699cc0();
+        if (apActorCause)
+            _InterlockedIncrement(&apActorCause->iRefCount);
+        spActorCause.m_pObject = apActorCause;
+        if (ptmp)
+            ptmp->DecRefCount();
     }
 }
 }   // namespace f4m_140fce8b0
 
 // @f4 0x140fce8e0
 namespace f4m_140fce8e0 {
-// FUN_140fce8e0: qword field getter at far offset 0x1a0.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long FUN_140fce8e0(void* self) { return *(long long*)((char*)self + 0x1a0); }
+class ActorCause;
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+class Projectile
+{
+public:
+    virtual ActorCause* GetActorCause() const;
+
+    char pad08[0x198];
+    NiPointer<ActorCause> spActorCause;
+};
+
+// src: PC_PDB_2019 0x140fce8e0
+ActorCause* Projectile::GetActorCause() const
+{
+    return spActorCause.m_pObject;
+}
 }   // namespace f4m_140fce8e0
 
 // @f4 0x140fce8f0
@@ -450,9 +532,14 @@ Projectile::ImpactData* Projectile::GetImpactData(TESObjectREFR* apRef)
 
 // @f4 0x140fce990
 namespace f4m_140fce990 {
-class BarrierProjectile;
+class Projectile
+{
+public:
+    virtual bool GetStopMainSoundAfterImpact() const;
+};
 
-bool FUN_140fce990(const BarrierProjectile*)
+// src: PC_PDB_2019 0x140fce990
+bool Projectile::GetStopMainSoundAfterImpact() const
 {
     return false;
 }
@@ -676,270 +763,99 @@ void Projectile::AttachLight()
 
 // @f4 0x140fceab0
 namespace f4m_140fceab0 {
-uint64_t FUN_14280fd90(uint64_t, uint64_t);
-class DispatchInterface140fceab0_46 {
+class NiLight {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void DeleteThis() = 0;
+    std::atomic<uint32_t> m_uiRefCount; // +0x8
 };
 
-extern uint64_t DAT_146721b70;
+class ShadowSceneNode {
+public:
+    void RemoveLight(NiLight* apLight);
+};
 
-void FUN_140fceab0(uint64_t arg1)
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+class Projectile {
+public:
+    char pad00[0x198];
+    NiPointer<NiLight> spLight; // +0x198
+
+    void DetachLight();
+};
+
+extern ShadowSceneNode* DAT_146721b70;
+
+// src: PC_PDB_2019 0x140fceab0
+void Projectile::DetachLight()
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    if (value1 == 0) {
+    NiLight* m_pObject = spLight.m_pObject;
+    if (m_pObject == nullptr) {
         return;
     }
-    const uint64_t value2 = DAT_146721b70;
-    FUN_14280fd90(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    if (value4 == 0) {
+    ShadowSceneNode* scene = DAT_146721b70;
+    scene->RemoveLight(m_pObject);
+    NiLight* ptmp = spLight.m_pObject;
+    if (ptmp == nullptr) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x198) = 0;
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
-    if (atomicValue6 != 0) {
+    spLight.m_pObject = nullptr;
+    const uint32_t refCount = static_cast<uint32_t>(ptmp->m_uiRefCount.fetch_sub(1) - 1);
+    if (refCount != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface140fceab0_46*>(value4)->Invoke();
+    ptmp->DeleteThis();
     return;
 }
 }   // namespace f4m_140fceab0
 
 // @f4 0x140fceb10
 namespace f4m_140fceb10 {
-// Stand-in for the flag-bearing object with virtual dispatch at slot 0x668.
-class FlagOwner {
+class Projectile {
 public:
-    virtual void vm000();
-    virtual void vm001();
-    virtual void vm002();
-    virtual void vm003();
-    virtual void vm004();
-    virtual void vm005();
-    virtual void vm006();
-    virtual void vm007();
-    virtual void vm008();
-    virtual void vm009();
-    virtual void vm010();
-    virtual void vm011();
-    virtual void vm012();
-    virtual void vm013();
-    virtual void vm014();
-    virtual void vm015();
-    virtual void vm016();
-    virtual void vm017();
-    virtual void vm018();
-    virtual void vm019();
-    virtual void vm020();
-    virtual void vm021();
-    virtual void vm022();
-    virtual void vm023();
-    virtual void vm024();
-    virtual void vm025();
-    virtual void vm026();
-    virtual void vm027();
-    virtual void vm028();
-    virtual void vm029();
-    virtual void vm030();
-    virtual void vm031();
-    virtual void vm032();
-    virtual void vm033();
-    virtual void vm034();
-    virtual void vm035();
-    virtual void vm036();
-    virtual void vm037();
-    virtual void vm038();
-    virtual void vm039();
-    virtual void vm040();
-    virtual void vm041();
-    virtual void vm042();
-    virtual void vm043();
-    virtual void vm044();
-    virtual void vm045();
-    virtual void vm046();
-    virtual void vm047();
-    virtual void vm048();
-    virtual void vm049();
-    virtual void vm050();
-    virtual void vm051();
-    virtual void vm052();
-    virtual void vm053();
-    virtual void vm054();
-    virtual void vm055();
-    virtual void vm056();
-    virtual void vm057();
-    virtual void vm058();
-    virtual void vm059();
-    virtual void vm060();
-    virtual void vm061();
-    virtual void vm062();
-    virtual void vm063();
-    virtual void vm064();
-    virtual void vm065();
-    virtual void vm066();
-    virtual void vm067();
-    virtual void vm068();
-    virtual void vm069();
-    virtual void vm070();
-    virtual void vm071();
-    virtual void vm072();
-    virtual void vm073();
-    virtual void vm074();
-    virtual void vm075();
-    virtual void vm076();
-    virtual void vm077();
-    virtual void vm078();
-    virtual void vm079();
-    virtual void vm080();
-    virtual void vm081();
-    virtual void vm082();
-    virtual void vm083();
-    virtual void vm084();
-    virtual void vm085();
-    virtual void vm086();
-    virtual void vm087();
-    virtual void vm088();
-    virtual void vm089();
-    virtual void vm090();
-    virtual void vm091();
-    virtual void vm092();
-    virtual void vm093();
-    virtual void vm094();
-    virtual void vm095();
-    virtual void vm096();
-    virtual void vm097();
-    virtual void vm098();
-    virtual void vm099();
-    virtual void vm100();
-    virtual void vm101();
-    virtual void vm102();
-    virtual void vm103();
-    virtual void vm104();
-    virtual void vm105();
-    virtual void vm106();
-    virtual void vm107();
-    virtual void vm108();
-    virtual void vm109();
-    virtual void vm110();
-    virtual void vm111();
-    virtual void vm112();
-    virtual void vm113();
-    virtual void vm114();
-    virtual void vm115();
-    virtual void vm116();
-    virtual void vm117();
-    virtual void vm118();
-    virtual void vm119();
-    virtual void vm120();
-    virtual void vm121();
-    virtual void vm122();
-    virtual void vm123();
-    virtual void vm124();
-    virtual void vm125();
-    virtual void vm126();
-    virtual void vm127();
-    virtual void vm128();
-    virtual void vm129();
-    virtual void vm130();
-    virtual void vm131();
-    virtual void vm132();
-    virtual void vm133();
-    virtual void vm134();
-    virtual void vm135();
-    virtual void vm136();
-    virtual void vm137();
-    virtual void vm138();
-    virtual void vm139();
-    virtual void vm140();
-    virtual void vm141();
-    virtual void vm142();
-    virtual void vm143();
-    virtual void vm144();
-    virtual void vm145();
-    virtual void vm146();
-    virtual void vm147();
-    virtual void vm148();
-    virtual void vm149();
-    virtual void vm150();
-    virtual void vm151();
-    virtual void vm152();
-    virtual void vm153();
-    virtual void vm154();
-    virtual void vm155();
-    virtual void vm156();
-    virtual void vm157();
-    virtual void vm158();
-    virtual void vm159();
-    virtual void vm160();
-    virtual void vm161();
-    virtual void vm162();
-    virtual void vm163();
-    virtual void vm164();
-    virtual void vm165();
-    virtual void vm166();
-    virtual void vm167();
-    virtual void vm168();
-    virtual void vm169();
-    virtual void vm170();
-    virtual void vm171();
-    virtual void vm172();
-    virtual void vm173();
-    virtual void vm174();
-    virtual void vm175();
-    virtual void vm176();
-    virtual void vm177();
-    virtual void vm178();
-    virtual void vm179();
-    virtual void vm180();
-    virtual void vm181();
-    virtual void vm182();
-    virtual void vm183();
-    virtual void vm184();
-    virtual void vm185();
-    virtual void vm186();
-    virtual void vm187();
-    virtual void vm188();
-    virtual void vm189();
-    virtual void vm190();
-    virtual void vm191();
-    virtual void vm192();
-    virtual void vm193();
-    virtual void vm194();
-    virtual void vm195();
-    virtual void vm196();
-    virtual void vm197();
-    virtual void vm198();
-    virtual void vm199();
-    virtual void vm200();
-    virtual void vm201();
-    virtual void vm202();
-    virtual void vm203();
-    virtual void vm204();
-    virtual void vm205();
-    unsigned char reserved[600];
-    unsigned long long flags;
+    void TurnOffTracer();
+
+    void** vtable;
+    unsigned char pad008[0x258];
+    unsigned long long uiFlags;
 };
 
-// Clears the flag bit tested by the low-byte nibble and forwards through the virtual slot.
-void FUN_140fceb10(FlagOwner* self)
+// Clears the tracer flag bit and updates 3D processing if it was set.
+// src: PC_PDB_2019 0x140fceb10
+void Projectile::TurnOffTracer()
 {
-    unsigned long long f = self->flags;
+    unsigned long long f = uiFlags;
     unsigned char c = static_cast<unsigned char>(f >> 4);
     if ((c & 1) != 0) {
-        self->flags = f & ~0x10ULL;
-        self->vm205();
+        uiFlags = f & ~0x10ULL;
+        typedef void (*Process3DFn)(Projectile*);
+        ((Process3DFn)vtable[0x668 / sizeof(void*)])(this);
     }
 }
 }   // namespace f4m_140fceb10
 
 // @f4 0x140fceb40
 namespace f4m_140fceb40 {
-struct Inner_140fceb40;
+class NiNode;
 
-struct Outer_140fceb40
+class NiAVObject
 {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual NiNode* IsNode();
+};
+
+class Projectile
+{
+public:
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1080,34 +996,32 @@ struct Outer_140fceb40
     virtual void unk448();
     virtual void unk450();
     virtual void unk458();
-    virtual Inner_140fceb40* unk460(); 
+    virtual NiAVObject* Get3D();
+
+    void TurnOffParticles(bool abDetach);
 };
 
-struct Inner_140fceb40
+class TESObjectREFR
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual Inner_140fceb40* unk20();
+public:
+    static bool HasAddonFlags(NiNode* apNode);
+    static void DetachAddonNodes(NiNode* apNode);
+    static bool RemoveMasterParticleAddonNodes(NiNode* apNode);
 };
 
-bool FUN_1403f6880(Inner_140fceb40* object);
-void FUN_1403f6640(Inner_140fceb40* object);
-void FUN_1403f6440(Inner_140fceb40* object);
-
-void FUN_140fceb40(Outer_140fceb40* owner, bool flag)
+// src: PC_PDB_2019 0x140fceb40
+void Projectile::TurnOffParticles(bool abDetach)
 {
-    Inner_140fceb40* outer = owner->unk460();
-    if (outer)
+    NiAVObject* p3d = Get3D();
+    if (p3d)
     {
-        Inner_140fceb40* inner = outer->unk20();
-        if (inner && FUN_1403f6880(inner))
+        NiNode* pnode = p3d->IsNode();
+        if (pnode && TESObjectREFR::HasAddonFlags(pnode))
         {
-            if (flag)
-                FUN_1403f6640(inner);
+            if (abDetach)
+                TESObjectREFR::DetachAddonNodes(pnode);
             else
-                FUN_1403f6440(inner);
+                TESObjectREFR::RemoveMasterParticleAddonNodes(pnode);
         }
     }
 }
@@ -1115,69 +1029,125 @@ void FUN_140fceb40(Outer_140fceb40* owner, bool flag)
 
 // @f4 0x140fcebb0
 namespace f4m_140fcebb0 {
-class ArrowProjectile;
+class Projectile
+{
+public:
+    virtual void ReportHavokDeactivation();
+};
 
-// src: RTTI (slot 214 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fcebb0(ArrowProjectile* object)
+// src: PC_PDB_2019 0x140fcebb0
+void Projectile::ReportHavokDeactivation()
 {
 }
 }   // namespace f4m_140fcebb0
 
 // @f4 0x140fcebc0
 namespace f4m_140fcebc0 {
-struct Data_140fcebc0 {
-	uint8_t unk00[0xc0];
-	uint32_t flags; // c0
-	uint8_t unkc4[0x4c];
-	void* target;   // 110
+class Actor;
+class BGSSoundDescriptorForm;
+class NiAVObject;
+class TESForm;
+
+class BSSoundHandle {
+public:
+    uint8_t pad00[0x8];
+    bool Stop();
 };
 
-struct Object_140fcebc0 {
-	uint8_t unk000[0xd0];
-	uint8_t unkd0[0x10];
-	Data_140fcebc0* data; // e0
-	uint8_t unke8[0xd0];
-	uint8_t unk1b8[0xa8];
-	uint64_t state;       // 260
+struct BGSProjectileData {
+    uint32_t iFlags; // +0x0
+    uint8_t pad04[0x4c];
+    BGSSoundDescriptorForm* pDeactivateSound; // +0x50
 };
 
-extern void* DAT_1459d6fd0;
+class BGSProjectile {
+public:
+    uint8_t pad00[0xc0];
+    BGSProjectileData Data; // +0xc0
+};
 
-void FUN_141ac8110(void* member);
-void FUN_14082f530(void* target, uint32_t a, void* b, uint32_t c);
-void FUN_14047f0e0(Object_140fcebc0* object, uint32_t arg);
-void FUN_140e966d0();
+struct OBJ_REFR {
+    uint8_t pad00[0x10];
+    NiPoint3 Location; // +0x10
+    uint8_t pad1c[0x4];
+    BGSProjectile* pObjectReference; // +0x20
+};
 
-bool FUN_140fcebc0(Object_140fcebc0* self, void* other, uint8_t skip)
+class TESObjectREFR {
+public:
+    virtual void unk00();
+    uint8_t pad08[0xb8];
+    OBJ_REFR data; // +0xc0
+
+    void SetOwner(TESForm* apOwner);
+};
+
+class Projectile : public TESObjectREFR {
+public:
+    uint8_t pade8[0xd0];
+    BSSoundHandle hSndCountdown; // +0x1b8
+    uint8_t pad1c0[0xa0];
+    uint64_t uiFlags; // +0x260
+
+    virtual bool TurnOff(Actor* apActionActor, bool abSilent);
+};
+
+extern Actor* DAT_1459d6fd0;
+
+namespace BGSAudio {
+void PlayOneShot(const BGSSoundDescriptorForm* apSound, const unsigned int aiOtherFlags, const NiPoint3* apPosition, NiAVObject* apToFollow);
+}
+
+namespace MineDisarmed {
+void NotifyOfMineDisarmed();
+}
+
+// src: PC_PDB_2019 0x140fcebc0
+bool Projectile::TurnOff(Actor* apActionActor, bool abSilent)
 {
-	uint8_t deathBit = (uint8_t)(self->data->flags >> 5);
-	uint8_t stateBit = (uint8_t)(self->state >> 9);
-	if ((deathBit & 1) && !(stateBit & 1)) {
-		FUN_141ac8110(self->unk1b8);
-		if (!skip) {
-			void* target = self->data->target;
-			if (target)
-				FUN_14082f530(target, 0, self->unkd0, 0);
-		}
-		self->state |= 0x200;
-		FUN_14047f0e0(self, 0);
-		if (other && other == DAT_1459d6fd0)
-			FUN_140e966d0();
-		return true;
-	}
-	return false;
+    uint8_t deathBit = (uint8_t)(data.pObjectReference->Data.iFlags >> 5);
+    uint8_t stateBit = (uint8_t)(uiFlags >> 9);
+    if ((deathBit & 1) && !(stateBit & 1)) {
+        hSndCountdown.Stop();
+        if (!abSilent) {
+            BGSSoundDescriptorForm* pdeactivateSound = data.pObjectReference->Data.pDeactivateSound;
+            if (pdeactivateSound)
+                BGSAudio::PlayOneShot(pdeactivateSound, 0, &data.Location, nullptr);
+        }
+        uiFlags |= 0x200;
+        SetOwner(nullptr);
+        if (apActionActor && apActionActor == DAT_1459d6fd0)
+            MineDisarmed::NotifyOfMineDisarmed();
+        return true;
+    }
+    return false;
 }
 }   // namespace f4m_140fcebc0
 
 // @f4 0x140fcec90
 namespace f4m_140fcec90 {
-extern uint64_t DAT_1458cf080;
+class TESDataHandler;
+extern TESDataHandler* DAT_1458cf080;
 
-bool FUN_14011b060(void* registry, int index);
-
-bool FUN_140fcec90(void* object)
+class TESDataHandler
 {
-    return !FUN_14011b060((void*)DAT_1458cf080, *(int*)((uint8_t*)object + 0x14));
+public:
+    bool IsFormIDCreated(unsigned int aiFormID);
+};
+
+class Projectile
+{
+public:
+    bool IsEditorCreated() const;
+
+    char pad00[0x14];
+    unsigned int iFormID;
+};
+
+// src: PC_PDB_2019 0x140fcec90
+bool Projectile::IsEditorCreated() const
+{
+    return !DAT_1458cf080->IsFormIDCreated(iFormID);
 }
 }   // namespace f4m_140fcec90
 
@@ -1186,8 +1156,6 @@ namespace f4m_140fcecc0 {
 // True when the projectile's form ID is not one the data handler hands out for temporary forms.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
 class TESDataHandler;
 extern TESDataHandler* DAT_1458cf080;                  // TESDataHandler::singleton (src: CommonLibF4 TESDataHandler.h, id 711558)
 
@@ -1195,22 +1163,22 @@ class TESDataHandler
 {
 public:
     static TESDataHandler* GetSingleton() { return DAT_1458cf080; }   // src: CommonLibF4 TESDataHandler.h
-    bool FUN_14011b060(uint32_t formID);
+    bool IsFormIDCreated(unsigned int aiFormID);
 };
 
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
-    bool FUN_140fcecc0() const;
+    virtual bool IsPermanent();
 
-    unsigned char unknown000[0x14];
-    uint32_t formID;                     // src: CommonLibF4 TESForms.h
+    unsigned char pad008[0x0C];
+    unsigned int iFormID;
 };
 
-bool Projectile::FUN_140fcecc0() const
+// src: PC_PDB_2019 0x140fcecc0
+bool Projectile::IsPermanent()
 {
-    return !TESDataHandler::GetSingleton()->FUN_14011b060(formID);
+    return !TESDataHandler::GetSingleton()->IsFormIDCreated(iFormID);
 }
 }   // namespace f4m_140fcecc0
 
@@ -1254,85 +1222,88 @@ namespace f4m_140fceec0 {
 // The projectile's gravity: 1 when bit 17 of its base object's flags is set, otherwise the base object's gravity.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// BGSProjectileData after CommonLibF4 TESBoundObjects.h, with a bit test of our own.
 struct BGSProjectileData
 {
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool IsFlagSet(uint32_t bit) const { return ((iFlags >> bit) & 1) != 0; }
 
-    uint32_t flags;   // 00
-    float gravity;    // 04
+    unsigned int iFlags;   // 00
+    float fGravity;        // 04
 };
 
-// src: RTTI (TESBoundObject)
 class TESBoundObject
 {
 public:
     virtual ~TESBoundObject();
 };
 
-// src: RTTI (BGSProjectile); data after CommonLibF4 TESBoundObjects.h
 class BGSProjectile : public TESBoundObject
 {
 public:
-    unsigned char unknown008[0xB8];
-    BGSProjectileData data;   // 0C0
+    unsigned char pad008[0xB8];
+    BGSProjectileData Data;   // 0C0
 };
 
-// src: RTTI (TESObjectREFR); data.objectReference after CommonLibF4 TESObjectREFRs.h (OBJ_REFR at +0xC0)
+struct OBJ_REFR
+{
+    unsigned char pad00[0x20];
+    TESBoundObject* pObjectReference;   // 20
+};
+
 class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR();
 
-    unsigned char unknown008[0xD8];
-    TESBoundObject* objectReference;   // 0E0 (data.objectReference)
+    unsigned char pad008[0xB8];
+    OBJ_REFR data;   // 0C0
 };
 
-// src: RTTI (Projectile)
 class Projectile : public TESObjectREFR
 {
 public:
-    float FUN_140fceec0() const;   // Projectile's GetGravity (src: CommonLibF4 Projectiles.h, slot D9)
+    virtual float GetGravity() const;
 };
 
-float Projectile::FUN_140fceec0() const
+// src: PC_PDB_2019 0x140fceec0
+float Projectile::GetGravity() const
 {
-    BGSProjectile* projectile = static_cast<BGSProjectile*>(objectReference);
-    if (projectile->data.IsFlagSet(17))
+    BGSProjectile* projectile = static_cast<BGSProjectile*>(data.pObjectReference);
+    if (projectile->Data.IsFlagSet(17))
         return 1.0f;
-    return projectile->data.gravity;
+    return projectile->Data.fGravity;
 }
 }   // namespace f4m_140fceec0
 
 // @f4 0x140fceef0
 namespace f4m_140fceef0 {
-struct SceneNode;
+class NiAVObject;
 
-struct VisitContext {
-    bool* force;
-    SceneNode* node;
-    bool* changed;
+class bhkPickData {
+public:
+    void SortAllCollectorHits();
 };
 
-struct NodeList;
-void FUN_140fdc750(NodeList* list, VisitContext* context);
-void FUN_141d72f60(SceneNode* node);
+namespace BSVisit {
+enum BSVisitControl : int;
 
-struct SceneNode {
-    bool FUN_140fceef0(NodeList* list, bool force, bool update);
+template <class T>
+BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAVObject, const T& visitor);
+}
+
+class Projectile {
+public:
+    static bool PickSceneGraph(bhkPickData& arPickData, NiAVObject* apObject, bool abIgnoreHead, bool abSort);
 };
 
-// Visits the list with this node; updates afterwards when asked. Returns whether anything changed.
-bool SceneNode::FUN_140fceef0(NodeList* list, bool force, bool update) {
-    bool changed = false;
-    VisitContext context = { &force, this, &changed };
-    FUN_140fdc750(list, &context);
-    if (update) {
-        FUN_141d72f60(this);
+// src: PC_PDB_2019 0x140fceef0
+// Visits the scene graph with the pick data; sorts collector hits when asked. Returns whether anything hit.
+bool Projectile::PickSceneGraph(bhkPickData& arPickData, NiAVObject* apObject, bool abIgnoreHead, bool abSort)
+{
+    bool bhit = false;
+    BSVisit::TraverseScenegraphNPCollision(apObject, [&abIgnoreHead, &arPickData, &bhit]() {});
+    if (abSort) {
+        arPickData.SortAllCollectorHits();
     }
-    return changed;
+    return bhit;
 }
 }   // namespace f4m_140fceef0

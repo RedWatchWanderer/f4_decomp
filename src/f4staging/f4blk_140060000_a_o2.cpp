@@ -10,23 +10,34 @@
 
 // @f4 0x14006a180
 namespace f4m_14006a180 {
-// FUN_14006a180: AlchemyItem, virtual function slot 125. Copies the potion data and the name
-// string from another form of the same type.
+// src: PC_PDB_2019 0x14006a180
+// AlchemyItem::CopyMagicItemData
+// Copies the potion data and the name string from another form of the same type.
 
-struct NameString
+class MagicItem;
+
+class BSFixedStringCS
 {
-    void* data;
+public:
+    void* pData;
+
+    BSFixedStringCS& operator=(const BSFixedStringCS& aRhs);
 };
 
-void FUN_141b42850(NameString* a_dst, NameString* a_src);
+class BGSLocalizedString
+{
+public:
+    BSFixedStringCS StringData;
+};
 
 struct AlchemyItemData
 {
-    unsigned int value;
-    unsigned int flags;
-    void* addiction;
-    unsigned int addictionChance;
-    void* consumeSound;
+    unsigned int iCostOverride;      // 0x00 (MagicItem::Data)
+    unsigned int iFlags;             // 0x04
+    void* pAddictionItem;            // 0x08
+    unsigned int fAddictionChance;   // 0x10
+    void* pConsumptionSound;         // 0x18
+    BGSLocalizedString strAddictionName; // 0x20
 };
 
 class AlchemyItem
@@ -34,24 +45,25 @@ class AlchemyItem
 public:
     virtual void Unk_00();
 
-    void FUN_14006a180(AlchemyItem* a_other);
+protected:
+    virtual void CopyMagicItemData(MagicItem* apCopy);
 
     unsigned char pad008[0x12];
-    unsigned char formType;
+    unsigned char cFormType;         // 0x1a
     unsigned char pad01b[0x18d];
-    AlchemyItemData data;
-    NameString name;
+    AlchemyItemData data;            // 0x1a8
 };
 
-void AlchemyItem::FUN_14006a180(AlchemyItem* a_other)
+void AlchemyItem::CopyMagicItemData(MagicItem* apCopy)
 {
-    if (a_other && a_other->formType == formType) {
-        data.value = a_other->data.value;
-        data.flags = a_other->data.flags;
-        data.addiction = a_other->data.addiction;
-        data.addictionChance = a_other->data.addictionChance;
-        data.consumeSound = a_other->data.consumeSound;
-        FUN_141b42850(&name, &a_other->name);
+    AlchemyItem* other = (AlchemyItem*)apCopy;
+    if (other && other->cFormType == this->cFormType) {
+        this->data.iCostOverride = other->data.iCostOverride;
+        this->data.iFlags = other->data.iFlags;
+        this->data.pAddictionItem = other->data.pAddictionItem;
+        this->data.fAddictionChance = other->data.fAddictionChance;
+        this->data.pConsumptionSound = other->data.pConsumptionSound;
+        this->data.strAddictionName.StringData = other->data.strAddictionName.StringData;
     }
 }
 }   // namespace f4m_14006a180
@@ -428,27 +440,45 @@ ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::ConcreteObjectFormFactory(con
 
 // @f4 0x14006a7f0
 namespace f4m_14006a7f0 {
-void FUN_1401b2cf0(void*);
-struct Obj {
-    uint32_t f0;
-    uint32_t f4;
-    uint64_t f8;
-    uint32_t f10;
-    char pad14[4];
-    uint64_t f18;
+// src: PC_PDB_2019 0x14006a7f0
+
+struct BGSLocalizedString {
+    char data[8];
 };
-Obj* FUN_14006a7f0(Obj* self)
+
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;            // 0x00
+        unsigned int iFlags;          // 0x04
+    };
+};
+
+class AlchemyItem {
+public:
+    struct Data : MagicItem::Data {
+        void* pAddictionItem;         // 0x08
+        float fAddictionChance;       // 0x10
+        void* pConsumptionSound;      // 0x18
+        BGSLocalizedString strAddictionName; // 0x20
+
+        Data();
+    };
+};
+
+void BGSLocalizedString_BGSLocalizedString(void* self);
+
+AlchemyItem::Data::Data()
 {
-    uint32_t z = 0;
-    self->f0 = 0xffffffff;
-    self->f4 = z;
-    FUN_1401b2cf0((char*)self + 0x20);
-    self->f0 = 0xffffffff;
-    self->f4 = z;
-    self->f8 = z;
-    self->f10 = z;
-    self->f18 = z;
-    return self;
+    unsigned int z = 0;
+    this->iCostOverride = -1;
+    this->iFlags = z;
+    BGSLocalizedString_BGSLocalizedString(&this->strAddictionName);
+    this->iCostOverride = -1;
+    this->iFlags = z;
+    this->pAddictionItem = (void*)z;
+    this->fAddictionChance = 0.0f;
+    this->pConsumptionSound = (void*)z;
 }
 }   // namespace f4m_14006a7f0
 
@@ -521,28 +551,52 @@ InternedStringStorage* FUN_14006a910(InternedStringStorage* target, const Intern
 
 // @f4 0x14006a930
 namespace f4m_14006a930 {
-struct InternedStringStorage {
-    const char* text;
-};
-struct FormRecord {
-    uint32_t type;
-    uint32_t flags;
-    void* primaryObject;
-    uint32_t count;
-    void* secondaryObject;
-    InternedStringStorage name;
-};
-extern void FUN_141b42850(InternedStringStorage* target, const InternedStringStorage* source);
+class SpellItem;
+class BGSSoundDescriptorForm;
 
-FormRecord* FUN_14006a930(FormRecord* target, const FormRecord* source)
+class BSFixedStringCS {
+public:
+    const char* pData;
+
+    BSFixedStringCS& operator=(const BSFixedStringCS& aRhs);
+};
+
+class BGSLocalizedString {
+public:
+    BSFixedStringCS StringData;
+};
+
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+    };
+};
+
+class AlchemyItem {
+public:
+    struct Data : MagicItem::Data {
+        SpellItem* pAddictionItem;
+        float fAddictionChance;
+        BGSSoundDescriptorForm* pConsumptionSound;
+        BGSLocalizedString strAddictionName;
+
+        // src: PC_PDB_2019 0x14006a930
+        Data& operator=(const Data& aCopy);
+    };
+};
+
+// src: PC_PDB_2019 0x14006a930
+AlchemyItem::Data& AlchemyItem::Data::operator=(const AlchemyItem::Data& aCopy)
 {
-    target->type = source->type;
-    target->flags = source->flags;
-    target->primaryObject = source->primaryObject;
-    target->count = source->count;
-    target->secondaryObject = source->secondaryObject;
-    FUN_141b42850(&target->name, &source->name);
-    return target;
+    this->iCostOverride = aCopy.iCostOverride;
+    this->iFlags = aCopy.iFlags;
+    this->pAddictionItem = aCopy.pAddictionItem;
+    this->fAddictionChance = aCopy.fAddictionChance;
+    this->pConsumptionSound = aCopy.pConsumptionSound;
+    this->strAddictionName.StringData = aCopy.strAddictionName.StringData;
+    return *this;
 }
 }   // namespace f4m_14006a930
 
@@ -854,18 +908,33 @@ int FUN_14006ac50()
 
 // @f4 0x14006ac60
 namespace f4m_14006ac60 {
-class AlchemyItem;
+namespace MagicSystem {
+enum CastingType : int;
+}
 
-unsigned int FUN_14006ac60(const AlchemyItem*)
+class AlchemyItem {
+public:
+    // src: PC_PDB_2019 0x14006ac60
+    virtual MagicSystem::CastingType GetCastingType() const;
+};
+
+// src: PC_PDB_2019 0x14006ac60
+MagicSystem::CastingType AlchemyItem::GetCastingType() const
 {
-    return 0x1u;
+    return (MagicSystem::CastingType)0x1u;
 }
 }   // namespace f4m_14006ac60
 
 // @f4 0x14006ac70
 namespace f4m_14006ac70 {
-// Returns a zero-valued option or vector component.
-float FUN_14006ac70()
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x14006ac70
+    virtual float GetChargeTime() const;
+};
+
+// src: PC_PDB_2019 0x14006ac70
+float MagicItem::GetChargeTime() const
 {
     return 0.0f;
 }
@@ -873,11 +942,18 @@ float FUN_14006ac70()
 
 // @f4 0x14006ac80
 namespace f4m_14006ac80 {
-class AlchemyItem;
+enum CHUNK_ID : int;
 
-unsigned int FUN_14006ac80(const AlchemyItem*)
+class AlchemyItem {
+protected:
+    // src: PC_PDB_2019 0x14006ac80
+    virtual CHUNK_ID GetChunkID();
+};
+
+// src: PC_PDB_2019 0x14006ac80
+CHUNK_ID AlchemyItem::GetChunkID()
 {
-    return 0x54494e45u;
+    return (CHUNK_ID)0x54494e45u;
 }
 }   // namespace f4m_14006ac80
 
@@ -906,32 +982,96 @@ bool TESForm::FUN_14006ac90() const
 
 // @f4 0x14006aca0
 namespace f4m_14006aca0 {
-// An object with an embedded member at offset 0x1A8.
-struct Object14006aca0 {
-    uint8_t unk000[0x1A8];
-    uint8_t unk1A8[8];
+class SpellItem;
+class BGSSoundDescriptorForm;
 
-    void* FUN_14006aca0();
+class BGSLocalizedString {
+    char StringData[8];
 };
 
-// Returns the address of the embedded member at 0x1A8.
-void* Object14006aca0::FUN_14006aca0()
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+    };
+};
+
+class AlchemyItem {
+public:
+    struct Data : MagicItem::Data {
+        SpellItem* pAddictionItem;
+        float fAddictionChance;
+        BGSSoundDescriptorForm* pConsumptionSound;
+        BGSLocalizedString strAddictionName;
+    };
+
+    char pad08[0x1A8 - 0x8];
+    Data data; // +0x1A8
+
+protected:
+    // src: PC_PDB_2019 0x14006aca0
+    virtual MagicItem::Data* GetData();
+};
+
+// src: PC_PDB_2019 0x14006aca0
+MagicItem::Data* AlchemyItem::GetData()
 {
-    return unk1A8;
+    return &this->data;
 }
 }   // namespace f4m_14006aca0
 
 // @f4 0x14006acb0
 namespace f4m_14006acb0 {
-struct Obj { char m_pad[1]; };
-Obj* FUN_14006acb0(Obj* self) { return (Obj*)((char*)self + 0x1a8); }
+class SpellItem;
+class BGSSoundDescriptorForm;
+
+class BGSLocalizedString {
+    char StringData[8];
+};
+
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+    };
+};
+
+class AlchemyItem {
+public:
+    struct Data : MagicItem::Data {
+        SpellItem* pAddictionItem;
+        float fAddictionChance;
+        BGSSoundDescriptorForm* pConsumptionSound;
+        BGSLocalizedString strAddictionName;
+    };
+
+    char pad08[0x1A8 - 0x8];
+    Data data; // +0x1A8
+
+protected:
+    // src: PC_PDB_2019 0x14006acb0
+    virtual const MagicItem::Data* GetData() const;
+};
+
+// src: PC_PDB_2019 0x14006acb0
+const MagicItem::Data* AlchemyItem::GetData() const
+{
+    return &this->data;
+}
 }   // namespace f4m_14006acb0
 
 // @f4 0x14006acc0
 namespace f4m_14006acc0 {
-class AlchemyItem;
+class AlchemyItem {
+protected:
+    // src: PC_PDB_2019 0x14006acc0
+    virtual unsigned __int64 GetDataSize() const;
+};
 
-unsigned int FUN_14006acc0(const AlchemyItem*)
+// src: PC_PDB_2019 0x14006acc0
+unsigned __int64 AlchemyItem::GetDataSize() const
 {
     return 0x28u;
 }
@@ -950,10 +1090,20 @@ void* GetIndexedRegistryEntry(int32_t index)
 
 // @f4 0x14006acf0
 namespace f4m_14006acf0 {
-// Returns zero.
-int FUN_14006acf0()
+namespace MagicSystem {
+enum Delivery : int;
+}
+
+class AlchemyItem {
+public:
+    // src: PC_PDB_2019 0x14006acf0
+    virtual MagicSystem::Delivery GetDelivery() const;
+};
+
+// src: PC_PDB_2019 0x14006acf0
+MagicSystem::Delivery AlchemyItem::GetDelivery() const
 {
-    return 0;
+    return (MagicSystem::Delivery)0;
 }
 }   // namespace f4m_14006acf0
 
@@ -1154,8 +1304,14 @@ int FUN_14006adc0()
 
 // @f4 0x14006add0
 namespace f4m_14006add0 {
-// Returns zero.
-int FUN_14006add0()
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x14006add0
+    virtual unsigned int GetMaxEffectCount() const;
+};
+
+// src: PC_PDB_2019 0x14006add0
+unsigned int MagicItem::GetMaxEffectCount() const
 {
     return 0;
 }
@@ -1395,11 +1551,20 @@ unsigned int FUN_14006aeb0(UnkObject* self) {
 
 // @f4 0x14006aec0
 namespace f4m_14006aec0 {
-class AlchemyItem;
+namespace MagicSystem {
+enum SpellType : int;
+}
 
-unsigned int FUN_14006aec0(const AlchemyItem*)
+class AlchemyItem {
+public:
+    // src: PC_PDB_2019 0x14006aec0
+    virtual MagicSystem::SpellType GetSpellType() const;
+};
+
+// src: PC_PDB_2019 0x14006aec0
+MagicSystem::SpellType AlchemyItem::GetSpellType() const
 {
-    return 0x7u;
+    return (MagicSystem::SpellType)0x7u;
 }
 }   // namespace f4m_14006aec0
 
@@ -1454,37 +1619,50 @@ void HandleSlot14006af00::Reset()
 
 // @f4 0x14006af20
 namespace f4m_14006af20 {
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+
+        // src: PC_PDB_2019 0x14006af20
+        void Initialize();
+    };
 };
 
-
-void FUN_14006af20(Object* apThis)
+// src: PC_PDB_2019 0x14006af20
+void MagicItem::Data::Initialize()
 {
-	apThis->u0 = 0xffffffff;
-	apThis->u4 = 0;
+    this->iCostOverride = -1;
+    this->iFlags = 0;
 }
 }   // namespace f4m_14006af20
 
 // @f4 0x14006af30
 namespace f4m_14006af30 {
-// src: PC_PDB_2019 0x14006af30 (declaration types; members are read and written at byte offsets)
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
 
-struct Data14006af30
-{
-    int32_t costOverride;
-    uint32_t flags;
-    bool IsFlagSet(uint32_t bit) const { return bit < 32 && (flags & (1u << bit)) != 0; }
+        bool IsFlagSet(unsigned int aiFlag) const
+        {
+            return aiFlag < 32 && (this->iFlags & (1u << aiFlag)) != 0;
+        }
+    };
+
+    // src: PC_PDB_2019 0x14006af30
+    virtual bool IsAutoCalc() const;
 };
 
-bool FUN_14006af30(uint8_t* self)
+// src: PC_PDB_2019 0x14006af30
+bool MagicItem::IsAutoCalc() const
 {
-    uint64_t t0;
-    Data14006af30* data;
-    t0 = *(uint64_t*)(self);
-    data = ((Data14006af30* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
+    unsigned long long t0;
+    MagicItem::Data* data;
+    t0 = *(unsigned long long*)(this);
+    data = ((MagicItem::Data* (*)(const MagicItem*))*(unsigned char**)((unsigned char*)(unsigned char*)t0 + 0x400))(this);
     return !data->IsFlagSet(0);
 }
 }   // namespace f4m_14006af30
@@ -1509,16 +1687,23 @@ bool FUN_14006af60()
 
 // @f4 0x14006af70
 namespace f4m_14006af70 {
-struct S {
-    char unk00[4];
-    uint32_t flags;
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+
+        // src: PC_PDB_2019 0x14006af70
+        bool IsFlagSet(unsigned int aiFlag) const;
+    };
 };
 
-bool FUN_14006af70(S* self, uint32_t bit)
+// src: PC_PDB_2019 0x14006af70
+bool MagicItem::Data::IsFlagSet(unsigned int aiFlag) const
 {
-    if (bit >= 32)
+    if (aiFlag >= 32)
         goto fail;
-    if ((self->flags & (1u << bit)) == 0)
+    if ((this->iFlags & (1u << aiFlag)) == 0)
         goto fail;
     return true;
 fail:
@@ -1542,15 +1727,20 @@ bool HasIndexedVirtualFlag(void *object, uint32_t index) {
 
 // @f4 0x14006afc0
 namespace f4m_14006afc0 {
-struct S { void* vtbl; };
+class AlchemyItem {
+public:
+    // src: PC_PDB_2019 0x14006afc0
+    virtual bool IsFood() const;
+};
 
-bool FUN_14006afc0(S* self)
+// src: PC_PDB_2019 0x14006afc0
+bool AlchemyItem::IsFood() const
 {
-    void** vt = *(void***)self;
-    void* r = ((void*(*)(void*))vt[0x400/8])(self);
-    if (!(*(uint8_t*)((char*)r + 4) & 2)) goto fail;
-    void** vt2 = *(void***)self;
-    if (((bool(*)(void*))vt2[0x3a8/8])(self)) goto fail;
+    void** vt = *(void***)this;
+    void* r = ((void* (*)(const void*))vt[0x400 / 8])(this);
+    if (!(*(unsigned char*)((char*)r + 4) & 2)) goto fail;
+    void** vt2 = *(void***)this;
+    if (((bool (*)(const void*))vt2[0x3a8 / 8])(this)) goto fail;
     return true;
 fail:
     return false;

@@ -128,24 +128,29 @@ void FUN_14286d8a0()
 
 // @f4 0x14286d8b0
 namespace f4m_14286d8b0 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+
+class ImageSpaceEffect {
+public:
+    struct EffectDesc {
+        /* 0x0000 */ unsigned int StartEffect;
+        /* 0x0004 */ unsigned int LastEffect;
+        /* 0x0008 */ ImageSpaceEffect* pParentEffect;
+        /* 0x0010 */ unsigned __int64 LabelWait;
+        /* 0x0018 */ unsigned __int64* pWriteLabel;
+
+        EffectDesc();
+    };
 };
 
-extern "C" TargetStruct* FUN_14286d8b0(TargetStruct* self)
+// src: PC_PDB_2019 0x14286d8b0
+ImageSpaceEffect::EffectDesc::EffectDesc()
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-
-    return self;
+    *reinterpret_cast<unsigned __int64*>(&this->StartEffect) = 0;
+    this->pParentEffect = nullptr;
+    this->LabelWait = 0;
+    this->pWriteLabel = nullptr;
 }
-}   // namespace f4m_14286d8b0
+} // namespace f4m_14286d8b0
 
 // @f4 0x14286d8d0
 namespace f4m_14286d8d0 {

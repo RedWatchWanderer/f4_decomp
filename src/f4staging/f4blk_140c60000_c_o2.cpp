@@ -81,36 +81,37 @@ float MagicTarget::GetEffectMagnitude(const EffectSetting* apSetting)
 
 // @f4 0x140c6c0c0
 namespace f4m_140c6c0c0 {
-// addr: 0x140c6c0c0
-// src: reasoned; PC_PDB_2019 0x140c6c0c0 (MagicTarget GetUsageMonitorEffectMagnitude, param apSpell)
+class EffectItem;
+class ActiveEffect;
 
-class MagicItem_140c6c0c0;
-
-void* FUN_140079000(void* apSpell);
-
-class ActiveEffect_140c6c0c0 {
+class MagicItem {
 public:
-    float FUN_140c4eb90() const;
+    EffectItem* GetUsageMonitorEffect();
+};
+
+class ActiveEffect {
+public:
+    float GetMagnitude() const;
     uint8_t pad00[0x50];
-    void* pSource;
+    EffectItem* pEffect; // 0x50
 };
 
 template <class T>
-class EffectArray_140c6c0c0 {
+class BSTArray {
 public:
-    T* pData;
-    uint32_t uiCapacity;
-    uint32_t pad0c;
-    uint32_t uiSize;
+    T* pData;        // 0x00
+    uint32_t uiCapacity; // 0x08
+    uint32_t pad0c;      // 0x0C
+    uint32_t uiSize;     // 0x10
 };
 
-class ActiveEffectList_140c6c0c0 {
+class ActiveEffectList {
 public:
-    EffectArray_140c6c0c0<ActiveEffect_140c6c0c0*> effects;
-    uint8_t cIterating;
+    BSTArray<ActiveEffect*> DataA; // 0x00
+    uint8_t ucIterating;           // 0x18
 };
 
-class MagicTarget_140c6c0c0 {
+class MagicTarget {
 public:
     virtual void V00();
     virtual void V01();
@@ -119,61 +120,78 @@ public:
     virtual void V04();
     virtual void V05();
     virtual void V06();
-    virtual ActiveEffectList_140c6c0c0* GetActiveEffectList();
-    bool FUN_140c6b9b0(MagicItem_140c6c0c0* apSpell);
-    float FUN_140c6c0c0(MagicItem_140c6c0c0* apSpell);
+    virtual ActiveEffectList* GetActiveEffectList();
+    bool IsSpellTarget(MagicItem* apSpell);
+
+    // src: PC_PDB_2019 0x140c6c0c0
+    float GetUsageMonitorEffectMagnitude(MagicItem* apSpell);
 };
 
-float MagicTarget_140c6c0c0::FUN_140c6c0c0(MagicItem_140c6c0c0* apSpell)
+// src: PC_PDB_2019 0x140c6c0c0
+float MagicTarget::GetUsageMonitorEffectMagnitude(MagicItem* apSpell)
 {
-    float fMagnitude = 0.0f;
+    float fresult = 0.0f;
     if (apSpell) {
-        void* pIdentity = FUN_140079000(apSpell);
-        if (pIdentity && FUN_140c6b9b0(apSpell)) {
-            ActiveEffectList_140c6c0c0* pList = GetActiveEffectList();
+        EffectItem* pmonitorEffect = apSpell->GetUsageMonitorEffect();
+        if (pmonitorEffect && IsSpellTarget(apSpell)) {
+            ActiveEffectList* pList = GetActiveEffectList();
             if (pList) {
-                ++pList->cIterating;
-                ActiveEffect_140c6c0c0** pIt = pList->effects.uiSize == 0 ? 0 : pList->effects.pData;
-                ActiveEffect_140c6c0c0** pEnd = pList->effects.uiSize == 0 ? 0 : pList->effects.pData + pList->effects.uiSize;
+                ++pList->ucIterating;
+                ActiveEffect** pIt = pList->DataA.uiSize == 0 ? 0 : pList->DataA.pData;
+                ActiveEffect** pEnd = pList->DataA.uiSize == 0 ? 0 : pList->DataA.pData + pList->DataA.uiSize;
                 for (; pIt != pEnd; ++pIt) {
-                    ActiveEffect_140c6c0c0* pEffect = *pIt;
-                    if (pEffect && pEffect->pSource == pIdentity) {
-                        fMagnitude += pEffect->FUN_140c4eb90();
+                    ActiveEffect* pActiveEffect = *pIt;
+                    if (pActiveEffect && pActiveEffect->pEffect == pmonitorEffect) {
+                        fresult += pActiveEffect->GetMagnitude();
                     }
                 }
-                --pList->cIterating;
+                --pList->ucIterating;
             }
         }
     }
-    return fMagnitude;
+    return fresult;
 }
 }   // namespace f4m_140c6c0c0
 
 // @f4 0x140c6c1a0
 namespace f4m_140c6c1a0 {
-// addr: 0x140c6c1a0
-// src: public name MagicTarget::HandleAddActiveEffect, PC_PDB_2019 0x140c6c1a0
 
-struct MagicTarget_140c6c1a0;
+class MagicTarget;
+struct BSTSmartPointerIntrusiveRefCount;
 
-struct ActiveEffect_140c6c1a0 {
+class ActiveEffect {
+public:
     virtual void V00();
     virtual void V01();
-    virtual void SetTarget(MagicTarget_140c6c1a0* apTarget);
+    virtual void OnAdd(MagicTarget* apTarget);
 };
 
-struct ActiveEffectList_140c6c1a0 {
-    ActiveEffect_140c6c1a0** pData;
-    unsigned int uiCapacity;
-    unsigned int uiPad;
-    unsigned int uiSize;
+template <class T, class Ref>
+class BSTSmartPointer {
+public:
+    T* pPtr;
 };
 
-struct ActiveEffectPtr_140c6c1a0 {
-    ActiveEffect_140c6c1a0* p;
+class BSTArrayHeapAllocator;
+
+template <class T, class Alloc>
+class BSTArray {
+public:
+    void* pBuffer;           // 0x00
+    unsigned int iAllocSize; // 0x08
+    unsigned int pad0C;      // 0x0C
+    unsigned int iSize;      // 0x10
 };
 
-struct MagicTarget_140c6c1a0 {
+class ActiveEffectList {
+public:
+    BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DataA; // 0x00
+
+    void Insert(ActiveEffect& arEffect);
+};
+
+class MagicTarget {
+public:
     virtual void V00();
     virtual void V01();
     virtual void V02();
@@ -181,31 +199,32 @@ struct MagicTarget_140c6c1a0 {
     virtual void V04();
     virtual void V05();
     virtual void V06();
-    virtual ActiveEffectList_140c6c1a0* GetActiveEffectList();
+    virtual ActiveEffectList* GetActiveEffectList();
     virtual void V08();
-    virtual void OnEffectAdded(ActiveEffect_140c6c1a0* apEffect);
+    virtual void EffectAdded(ActiveEffect* apEffect);
+
+    // src: PC_PDB_2019 0x140c6c1a0
+    void HandleAddActiveEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect);
 };
 
-// ActiveEffectList::Insert
-extern void FUN_140c6ac60(ActiveEffectList_140c6c1a0* apList, ActiveEffect_140c6c1a0& arEffect);
-
-void FUN_140c6c1a0(MagicTarget_140c6c1a0* self, ActiveEffectPtr_140c6c1a0& arspEffect) {
-    if (arspEffect.p) {
-        arspEffect.p->SetTarget(self);
-        ActiveEffectList_140c6c1a0* pList = self->GetActiveEffectList();
-        if (pList) {
-            ActiveEffect_140c6c1a0* pEffect = arspEffect.p;
+// src: PC_PDB_2019 0x140c6c1a0
+void MagicTarget::HandleAddActiveEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect) {
+    if (arspEffect.pPtr) {
+        arspEffect.pPtr->OnAdd(this);
+        ActiveEffectList* plist = GetActiveEffectList();
+        if (plist) {
+            ActiveEffect* pEffect = arspEffect.pPtr;
             unsigned int uiIndex = 0xFFFFFFFF;
-            for (unsigned int i = 0; i < pList->uiSize && uiIndex == 0xFFFFFFFF; ++i) {
-                if (pList->pData[i] == pEffect) {
+            for (unsigned int i = 0; i < plist->DataA.iSize && uiIndex == 0xFFFFFFFF; ++i) {
+                if (static_cast<ActiveEffect**>(plist->DataA.pBuffer)[i] == pEffect) {
                     uiIndex = i;
                 }
             }
-            if (!(uiIndex < pList->uiSize)) {
-                FUN_140c6ac60(pList, *pEffect);
+            if (!(uiIndex < plist->DataA.iSize)) {
+                plist->Insert(*pEffect);
             }
         }
-        self->OnEffectAdded(arspEffect.p);
+        EffectAdded(arspEffect.pPtr);
     }
 }
 }   // namespace f4m_140c6c1a0
@@ -214,8 +233,8 @@ void FUN_140c6c1a0(MagicTarget_140c6c1a0* self, ActiveEffectPtr_140c6c1a0& arspE
 namespace f4m_140c6c230 {
 struct ActiveEffectList;
 class MagicTarget;
+struct BSTSmartPointerIntrusiveRefCount;
 
-// Active effect: virtual slots through OnRemove (slot 3).  src: PDB 1.10.155
 class ActiveEffect
 {
 public:
@@ -225,7 +244,18 @@ public:
     virtual void OnRemove() = 0;
 };
 
-// Magic target interface; virtual slots through EffectRemoved (slot 10).  src: PDB 1.10.155
+struct ActiveEffectList
+{
+    void Remove(ActiveEffect& arEffect);
+};
+
+template <class T, class Ref>
+class BSTSmartPointer
+{
+public:
+    T* pPtr;
+};
+
 class MagicTarget
 {
 public:
@@ -242,29 +272,23 @@ public:
     virtual float CheckResistance(const void* apSpell, void* apEffect, void* apSource) = 0;
     virtual void EffectAdded(ActiveEffect* apEffect) = 0;
     virtual void EffectRemoved(ActiveEffect* apEffect) = 0;
+
+    // src: PC_PDB_2019 0x140c6c230
+    void HandleRemoveActiveEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect);
 };
 
-// Intrusive smart pointer holding the raw effect pointer.  src: PDB 1.10.155
-struct ActiveEffectSmartPointer
+// src: PC_PDB_2019 0x140c6c230
+void MagicTarget::HandleRemoveActiveEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
 {
-    ActiveEffect* pPtr;
-};
-
-// ActiveEffectList::Remove
-void FUN_140c6ad80(ActiveEffectList* apList, ActiveEffect* apEffect);
-
-// MagicTarget::HandleRemoveActiveEffect  src: PDB 1.10.155
-void FUN_140c6c230(MagicTarget* apTarget, const ActiveEffectSmartPointer* arspEffect)
-{
-    ActiveEffect* pEffect = arspEffect->pPtr;
-    if (pEffect != nullptr)
+    ActiveEffect* pPtr = arspEffect.pPtr;
+    if (pPtr != nullptr)
     {
-        ActiveEffectList* pEffectList = apTarget->GetActiveEffectList();
-        if (pEffectList != nullptr)
+        ActiveEffectList* plist = GetActiveEffectList();
+        if (plist != nullptr)
         {
-            apTarget->EffectRemoved(pEffect);
-            pEffect->OnRemove();
-            FUN_140c6ad80(pEffectList, pEffect);
+            EffectRemoved(pPtr);
+            pPtr->OnRemove();
+            plist->Remove(*pPtr);
         }
     }
 }
@@ -272,36 +296,58 @@ void FUN_140c6c230(MagicTarget* apTarget, const ActiveEffectSmartPointer* arspEf
 
 // @f4 0x140c6c290
 namespace f4m_140c6c290 {
-extern "C" void FUN_140c6ac60(void* self, void* arg);
-extern "C" void FUN_140c6ad80(void* self, void* arg);
+class MagicTarget;
+struct ActiveEffectList;
+struct BSTSmartPointerIntrusiveRefCount;
 
-struct Cls_140c6c290 {
-    void* vtable;
+class ActiveEffect {
+public:
+    uint8_t pad00[0x58];
+    MagicTarget* pTarget; // 0x58
+    uint8_t pad60[0x24];
+    unsigned int uiFlags; // 0x84
 };
 
-struct Cls_140c6c290_b {
-    void* vtable;
+struct ActiveEffectList {
+    char pad00[0x18]; // DataA
+    uint8_t ucIterating;
+
+    void Insert(ActiveEffect& arEffect);
+    void Remove(ActiveEffect& arEffect);
 };
 
-struct Cls_140c6c290_c {
-    uint8_t unk00[0x58];
-    void* unk58;
-    uint8_t unk60[0x24];
-    uint32_t unk84;
+template <class T, class Ref>
+class BSTSmartPointer {
+public:
+    T* pPtr;
 };
 
-extern "C" void FUN_140c6c290(Cls_140c6c290* self, Cls_140c6c290_b** a2, Cls_140c6c290_b* a3)
+class MagicTarget {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual ActiveEffectList* GetActiveEffectList();
+
+    // src: PC_PDB_2019 0x140c6c290
+    void HandleTransferEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect, MagicTarget& arNewTarget);
+};
+
+// src: PC_PDB_2019 0x140c6c290
+void MagicTarget::HandleTransferEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect, MagicTarget& arNewTarget)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* rsi = reinterpret_cast<void*(*)(Cls_140c6c290*)>(vtbl[7])(self);
-    void** vtbl2 = *reinterpret_cast<void***>(a3);
-    void* rax = reinterpret_cast<void*(*)(Cls_140c6c290_b*)>(vtbl2[7])(a3);
-    Cls_140c6c290_c* rbx = *reinterpret_cast<Cls_140c6c290_c**>(a2);
-    if (rsi != nullptr && rax != nullptr && rbx != nullptr) {
-        rbx->unk84 &= 0xbfffffffU;
-        FUN_140c6ac60(rax, rbx);
-        FUN_140c6ad80(rsi, rbx);
-        rbx->unk58 = a3;
+    ActiveEffectList* plistFrom = GetActiveEffectList();
+    ActiveEffectList* plistTo = arNewTarget.GetActiveEffectList();
+    ActiveEffect* peffectToTransfer = arspEffect.pPtr;
+    if (plistFrom != nullptr && plistTo != nullptr && peffectToTransfer != nullptr) {
+        peffectToTransfer->uiFlags &= 0xbfffffffU;
+        plistTo->Insert(*peffectToTransfer);
+        plistFrom->Remove(*peffectToTransfer);
+        peffectToTransfer->pTarget = &arNewTarget;
     }
 }
 }   // namespace f4m_140c6c290
@@ -1259,85 +1305,89 @@ bool MagicTarget::AddTarget(AddTargetData &arData) {
 
 // @f4 0x140c6cc60
 namespace f4m_140c6cc60 {
-class DispatchInterface140c6cc60_c {
+class Actor;
+class MagicTarget {
 public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual void ReservedSlot0();
+    virtual void ReservedSlot1();
+    virtual void ReservedSlot2();
+    virtual bool MagicTargetIsActor();
+    Actor* GetTargetAsActor();
 };
 
-uint64_t FUN_140c6cc60(uint64_t arg1)
+// src: PC_PDB_2019 0x140c6cc60
+Actor* MagicTarget::GetTargetAsActor()
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface140c6cc60_c*>(arg1)->Invoke();
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        return arg1 - 0x110;
+    if (MagicTargetIsActor()) {
+        return reinterpret_cast<Actor*>(reinterpret_cast<char*>(this) - 0x110);
     }
-    return static_cast<uint64_t>(0);
+    return 0;
 }
 }   // namespace f4m_140c6cc60
 
 // @f4 0x140c6cc90
+// src: PC_PDB_2019 0x140c6cc90
 namespace f4m_140c6cc90 {
-// One entry in a notification list. The class interface is only known up to the
-// slot that this unit calls.
-class Entry {
+
+class ActiveEffect {
 public:
-    virtual void Entry00();
-    virtual void Entry01();
-    virtual void Entry02();
-    virtual void Entry03();
-    virtual void Entry04();
-    virtual void Entry05();
-    virtual void Entry06();
+    virtual ~ActiveEffect();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void* GetVisualsTarget() const;
+    virtual void Update();
+    virtual void EvaluateConditions();
     virtual void Slot7(float value, bool visible);
 };
 
-// The list that owns the entries, together with its reentrancy counter.
-struct EntryList {
-    Entry** data;
-    uint32_t capacity;
-    uint32_t unused0C;
-    uint32_t size;
-    uint32_t unused14;
-    uint8_t updating;
+struct ActiveEffectList {
+    struct ArrayData {
+        ActiveEffect** data;
+        uint32_t capacity;
+        uint32_t unused0C;
+        uint32_t size;
+        uint32_t unused14;
+    };
+    ArrayData DataA;
+    uint8_t ucIterating;
 
-    Entry** begin() { return size == 0 ? 0 : data; }
-    Entry** end() { return size == 0 ? 0 : data + size; }
+    ActiveEffect** begin() { return DataA.size == 0 ? 0 : DataA.data; }
+    ActiveEffect** end() { return DataA.size == 0 ? 0 : DataA.data + DataA.size; }
 };
 
-// The object that hands out the list through a virtual slot.
-class ListProvider {
+class MagicTarget {
 public:
-    virtual void Entry00();
-    virtual void Entry01();
-    virtual void Entry02();
-    virtual void Entry03();
-    virtual void Entry04();
-    virtual void Entry05();
-    virtual void Entry06();
-    virtual EntryList* Slot7();
+    virtual ~MagicTarget();
+    virtual bool AddTarget(void*);
+    virtual void* GetTargetStatsObject();
+    virtual bool MagicTargetIsActor();
+    virtual bool IsInvulnerable() const;
+    virtual void InvalidateCommandedActorEffect(ActiveEffect*);
+    virtual bool CanAddActiveEffect() const;
+    virtual ActiveEffectList* GetActiveEffectList();
+
+    void EvaluateSpellConditions();
 };
 
-// Calls a virtual slot with 0.0f and true on every entry of the provider's list while marking the list as updating.
-void FUN_140c6cc90(ListProvider* provider)
+void MagicTarget::EvaluateSpellConditions()
 {
-    EntryList* list = provider->Slot7();
+    ActiveEffectList* list = GetActiveEffectList();
     if (!list)
         return;
 
-    ++list->updating;
+    ++list->ucIterating;
 
-    Entry** it = list->begin();
-    Entry** last = list->end();
+    ActiveEffect** it = list->begin();
+    ActiveEffect** last = list->end();
     for (; it != last; ++it)
     {
-        Entry* entry = *it;
+        ActiveEffect* entry = *it;
         if (entry)
             entry->Slot7(0.0f, true);
     }
 
-    --list->updating;
+    --list->ucIterating;
 }
 }   // namespace f4m_140c6cc90
 

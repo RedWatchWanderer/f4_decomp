@@ -146,157 +146,170 @@ namespace f4m_1409c9190 {
 class BGSPerk : public TESForm {
 };
 
+struct PerkRankData {
+	BGSPerk* pPerk;       // 00
+	uint8_t cCurrentRank; // 08
+};
+
+struct ReferenceCountedPerk {
+	BGSPerk* pPerk;   // 00
+	uint32_t uiCount; // 08
+};
+
 struct PerkArray : BSTArrayHeapAllocator, BSTArrayBase {
+	bool SetSize(uint32_t aiNewSize);
 };
 
-struct PerkRankEntry {
-    BGSPerk* perk;  // 00
-    uint8_t rank;   // 08
+class BGSLoadFormBuffer {
+public:
+	uint32_t LoadVariableSizedValue();
+	bool LoadFormID(uint32_t& aiFormID);
+	void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
 };
 
-struct PerkValueEntry {
-    BGSPerk* perk;   // 00
-    uint32_t value;  // 08
+class Perks {
+public:
+	PerkArray* pPerkRankA;       // 00
+	PerkArray* pPermanentPerksA; // 08
+	PerkArray* pTemporaryPerksA; // 10
+
+	void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-struct PerkLists {
-    PerkArray* rankPerks;   // 00
-    PerkArray* perks;       // 08
-    PerkArray* valuePerks;  // 10
+class MemoryManager {
+public:
+	uint8_t bInitialized; // 00
+	static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
+	void* Allocate(size_t aSize, uint32_t auiAlignment, bool abAlignmentRequired);
 };
 
 extern uint32_t DAT_1438cce00;
 extern uint8_t DAT_1438cc980;
 
-void FUN_141b0f450(void* heap, uint32_t* state);
-void* FUN_141b0efd0(void* heap, size_t size, uint32_t alignment, bool aligned);
-void FUN_141b10fd0(BSTArrayHeapAllocator* allocator);
-void FUN_141b10d00(BSTArrayBase* base);
-void FUN_141b10d50(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, uint32_t count, uint32_t itemSize);
-bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-void FUN_1409caea0(PerkArray* array, uint32_t count);
-uint32_t FUN_140d06dc0(void* stream);
-void FUN_140d06bc0(void* stream, uint32_t* formID);
-void FUN_140d06e20(void* stream, void* dest, uint32_t size, uint32_t count);
-TESForm* FUN_140152c90(uint32_t formID);
+TESForm* TESForm_GetFormByNumericID(uint32_t aiSearchID); // TESForm::GetFormByNumericID
+
+void FUN_141b10fd0(BSTArrayHeapAllocator* self); // BSTArrayHeapAllocator::BSTArrayHeapAllocator
+void FUN_141b10d00(BSTArrayBase* self);            // BSTArrayBase::BSTArrayBase
+bool FUN_141b10d50(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor const& arFunctor, uint32_t auiReserveSize, uint32_t auiElemSize); // BSTArrayBase::InitialReserve
+bool FUN_141b10ff0(BSTArrayHeapAllocator* self, uint32_t aiMinNewSize, uint32_t aiElemSize); // BSTArrayHeapAllocator::Allocate
+bool FUN_141b11070(BSTArrayHeapAllocator* self, uint32_t aiMinNewSizeInItems, uint32_t aiFrontCopyCount, uint32_t aiShiftCount, uint32_t aiBackCopyCount, uint32_t aiElemSize); // BSTArrayHeapAllocator::Reallocate
 
 static inline void* HeapAllocate(size_t size)
 {
-    if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    return FUN_141b0efd0(&DAT_1438cc980, size, 0, false);
+	if (DAT_1438cce00 != 2)
+		MemoryManager::UpdateInitState((char*)&DAT_1438cc980, &DAT_1438cce00);
+	return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
 }
-
 
 static inline void SetSize(PerkArray* array, uint32_t count)
 {
-    bool ok = true;
-    if (count != array->size && count > array->capacity) {
-        if (array->capacity == 0)
-            ok = FUN_141b10ff0(array, count, 8);
-        else
-            ok = FUN_141b11070(array, count, array->size, 0, 0, 8);
-    }
-    if (ok)
-        array->size = count;
+	bool ok = true;
+	if (count != array->size && count > array->capacity) {
+		if (array->capacity == 0)
+			ok = FUN_141b10ff0(array, count, 8);
+		else
+			ok = FUN_141b11070(array, count, array->size, 0, 0, 8);
+	}
+	if (ok)
+		array->size = count;
 }
 
-static inline uint32_t ReadFormID(void* stream)
+static inline uint32_t ReadFormID(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t formID = 0;
-    FUN_140d06bc0(stream, &formID);
-    return formID;
+	uint32_t formID = 0;
+	apLoadGameBuffer->LoadFormID(formID);
+	return formID;
 }
 
-static inline PerkRankEntry* NewEntry()
+static inline PerkRankData* NewPerkRankData()
 {
-    PerkRankEntry* entry = (PerkRankEntry*)HeapAllocate(sizeof(PerkRankEntry));
-    if (entry) {
-        entry->perk = 0;
-        entry->rank = 1;
-    } else
-        entry = 0;
-    return entry;
+	PerkRankData* entry = (PerkRankData*)HeapAllocate(sizeof(PerkRankData));
+	if (entry) {
+		entry->pPerk = 0;
+		entry->cCurrentRank = 1;
+	} else
+		entry = 0;
+	return entry;
 }
 
-void FUN_1409c9190(PerkLists* lists, void* stream)
+// src: PC_PDB_2019 0x1409c9190
+void Perks::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t count = FUN_140d06dc0(stream);
-    if (count) {
-        PerkArray* array = lists->rankPerks;
-        if (!array) {
-            array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
-            if (array) {
-                FUN_141b10fd0(array);
-                FUN_141b10d00(array);
-                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-                FUN_141b10d50(array, &functor, 0, 8);
-            } else {
-                array = 0;
-            }
-        }
-        lists->rankPerks = array;
-        SetSize(array, count);
-        for (uint32_t i = 0; i < count; ++i) {
-            PerkRankEntry** data = (PerkRankEntry**)lists->rankPerks->data;
-            PerkRankEntry*& slot = data[i];
-            PerkRankEntry* entry = NewEntry();
-            slot = entry;
-            uint32_t formID = ReadFormID(stream);
-            entry->perk = dynamic_cast<BGSPerk*>(FUN_140152c90(formID));
-            FUN_140d06e20(stream, &data[i]->rank, 1, 1);
-        }
-    }
+	uint32_t isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+	if (isaveGameCount) {
+		PerkArray* pPerkRankA = this->pPerkRankA;
+		if (!pPerkRankA) {
+			pPerkRankA = (PerkArray*)HeapAllocate(sizeof(PerkArray));
+			if (pPerkRankA) {
+				FUN_141b10fd0(pPerkRankA);
+				FUN_141b10d00(pPerkRankA);
+				BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(pPerkRankA);
+				FUN_141b10d50(pPerkRankA, functor, 0, 8);
+			} else {
+				pPerkRankA = 0;
+			}
+		}
+		this->pPerkRankA = pPerkRankA;
+		SetSize(pPerkRankA, isaveGameCount);
+		for (uint32_t iloop = 0; iloop < isaveGameCount; ++iloop) {
+			PerkRankData** data = (PerkRankData**)this->pPerkRankA->data;
+			PerkRankData*& slot = data[iloop];
+			PerkRankData* entry = NewPerkRankData();
+			slot = entry;
+			uint32_t formID = ReadFormID(apLoadGameBuffer);
+			entry->pPerk = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
+			apLoadGameBuffer->LoadDataEndian(&data[iloop]->cCurrentRank, 1, 1);
+		}
+	}
 
-    count = FUN_140d06dc0(stream);
-    if (count) {
-        PerkArray* array = lists->perks;
-        if (!array) {
-            array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
-            if (array) {
-                FUN_141b10fd0(array);
-                FUN_141b10d00(array);
-                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-                FUN_141b10d50(array, &functor, 0, 8);
-            } else {
-                array = 0;
-            }
-        }
-        lists->perks = array;
-        SetSize(array, count);
-        for (uint32_t i = 0; i < count; ++i) {
-            BGSPerk** data = (BGSPerk**)lists->perks->data;
-            BGSPerk*& slot = data[i];
-            uint32_t formID = ReadFormID(stream);
-            slot = dynamic_cast<BGSPerk*>(FUN_140152c90(formID));
-        }
-    }
+	isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+	if (isaveGameCount) {
+		PerkArray* pPermanentPerksA = this->pPermanentPerksA;
+		if (!pPermanentPerksA) {
+			pPermanentPerksA = (PerkArray*)HeapAllocate(sizeof(PerkArray));
+			if (pPermanentPerksA) {
+				FUN_141b10fd0(pPermanentPerksA);
+				FUN_141b10d00(pPermanentPerksA);
+				BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(pPermanentPerksA);
+				FUN_141b10d50(pPermanentPerksA, functor, 0, 8);
+			} else {
+				pPermanentPerksA = 0;
+			}
+		}
+		this->pPermanentPerksA = pPermanentPerksA;
+		SetSize(pPermanentPerksA, isaveGameCount);
+		for (uint32_t iloop = 0; iloop < isaveGameCount; ++iloop) {
+			BGSPerk** data = (BGSPerk**)this->pPermanentPerksA->data;
+			BGSPerk*& slot = data[iloop];
+			uint32_t formID = ReadFormID(apLoadGameBuffer);
+			slot = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
+		}
+	}
 
-    count = FUN_140d06dc0(stream);
-    if (count) {
-        PerkArray* array = lists->valuePerks;
-        if (!array) {
-            array = (PerkArray*)HeapAllocate(sizeof(PerkArray));
-            if (array) {
-                FUN_141b10fd0(array);
-                FUN_141b10d00(array);
-                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-                FUN_141b10d50(array, &functor, 0, 0x10);
-            } else {
-                array = 0;
-            }
-        }
-        lists->valuePerks = array;
-        FUN_1409caea0(array, count);
-        for (uint32_t i = 0; i < count; ++i) {
-            PerkValueEntry* data = (PerkValueEntry*)lists->valuePerks->data;
-            PerkValueEntry& e = data[i];
-            uint32_t formID = ReadFormID(stream);
-            e.perk = dynamic_cast<BGSPerk*>(FUN_140152c90(formID));
-            FUN_140d06e20(stream, &e.value, 4, 4);
-        }
-    }
+	isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+	if (isaveGameCount) {
+		PerkArray* pTemporaryPerksA = this->pTemporaryPerksA;
+		if (!pTemporaryPerksA) {
+			pTemporaryPerksA = (PerkArray*)HeapAllocate(sizeof(PerkArray));
+			if (pTemporaryPerksA) {
+				FUN_141b10fd0(pTemporaryPerksA);
+				FUN_141b10d00(pTemporaryPerksA);
+				BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(pTemporaryPerksA);
+				FUN_141b10d50(pTemporaryPerksA, functor, 0, 0x10);
+			} else {
+				pTemporaryPerksA = 0;
+			}
+		}
+		this->pTemporaryPerksA = pTemporaryPerksA;
+		pTemporaryPerksA->SetSize(isaveGameCount);
+		for (uint32_t iloop = 0; iloop < isaveGameCount; ++iloop) {
+			ReferenceCountedPerk* data = (ReferenceCountedPerk*)this->pTemporaryPerksA->data;
+			ReferenceCountedPerk& e = data[iloop];
+			uint32_t formID = ReadFormID(apLoadGameBuffer);
+			e.pPerk = dynamic_cast<BGSPerk*>(TESForm_GetFormByNumericID(formID));
+			apLoadGameBuffer->LoadDataEndian(&e.uiCount, 4, 4);
+		}
+	}
 }
 }   // namespace f4m_1409c9190
 

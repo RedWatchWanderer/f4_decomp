@@ -306,25 +306,33 @@ namespace f4m_140c62580 {
 class NiRefObject
 {
 public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
 };
-struct Object
-{
-	char pad00[0x98];
-	NiRefObject* p98;
-};
-void FUN_140c4e550(Object* apThis);
 
-void FUN_140c62580(Object* apThis)
+class LightEffect
 {
-	if (NiRefObject* p98 = apThis->p98)
-	{
-		if (_InterlockedDecrement(&p98->m_uiRefCount) == 0)
-			p98->DeleteThis();
-	}
-	FUN_140c4e550(apThis);
+public:
+    char pad00[0x98];
+    NiRefObject* spPointLight; // 0x98
+
+    // src: PC_PDB_2019 0x140c62580
+    ~LightEffect();
+};
+
+// src: PC_PDB_2019 0x140c4e550
+void ActiveEffect_dtor(LightEffect* apThis);
+
+// src: PC_PDB_2019 0x140c62580
+LightEffect::~LightEffect()
+{
+    if (NiRefObject* pLight = spPointLight)
+    {
+        if (_InterlockedDecrement(&pLight->m_uiRefCount) == 0)
+            pLight->DeleteThis();
+    }
+    ActiveEffect_dtor(this);
 }
 }   // namespace f4m_140c62580
 
@@ -558,23 +566,34 @@ void* FUN_140c62680(void** self, uint32_t flags) {
 
 // @f4 0x140c62790
 namespace f4m_140c62790 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+class Actor;
+class MagicItem;
+class EffectItem;
+
+// vftable of LockEffect.  src: RTTI
 extern const void* const DAT_142d2fed8[];
 
-struct CombatInventoryItem {
+class ActiveEffect
+{
+public:
     const void* const* vftable;
 
-    CombatInventoryItem* FUN_140c62790();
+    // src: PC_PDB_2019 0x140c4e360
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
-// Base class constructor.
-void FUN_140c4e360(CombatInventoryItem* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::FUN_140c62790()
+class LockEffect : public ActiveEffect
 {
-    FUN_140c4e360(this);
+public:
+    // src: PC_PDB_2019 0x140c62790
+    LockEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+// src: PC_PDB_2019 0x140c62790
+LockEffect::LockEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ActiveEffect(apCaster, apSpell, apEffect)
+{
     vftable = DAT_142d2fed8;
-    return this;
 }
 }   // namespace f4m_140c62790
 
@@ -620,7 +639,63 @@ void* CreateEffect_140c627c0(void* a, void* b, void* c) {
 
 // @f4 0x140c62880
 namespace f4m_140c62880 {
-struct Lock{char level;unsigned char field01;unsigned short field02;unsigned field04;void* field08;unsigned char flags;void FUN_1400b7e10(bool);};struct Parent{Lock* FUN_14047fee0();Lock* FUN_14047fd20();void FUN_1403edba0();};struct Target{virtual void v0();virtual void v1();virtual Parent* GetParent();virtual bool IsActor();};struct Effect{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Target* target;void FUN_140c4ede0(bool);float FUN_140c4eb90();void FUN_140c62880();};void Effect::FUN_140c62880(){Parent* parent=target->GetParent();if(!parent || target->IsActor())return;Lock* lock=parent->FUN_14047fee0();if(lock && (!(lock->flags&2)||(lock->flags&1))){FUN_140c4ede0(false);return;}lock=parent->FUN_14047fd20();lock->level=(char)FUN_140c4eb90();lock->field08=0;lock->flags=2;lock->FUN_1400b7e10(true);parent->FUN_1403edba0();}
+
+struct REFR_LOCK {
+	unsigned char cBaseLevel;
+	unsigned char field01;
+	unsigned short field02;
+	unsigned int field04;
+	void* field08;
+	char cFlags;
+
+	void SetLocked(bool abLocked);
+};
+
+class TESObjectREFR {
+public:
+	REFR_LOCK* GetLock();
+	REFR_LOCK* AddLock();
+	void AddLockChange();
+};
+
+class MagicTarget {
+public:
+	virtual void v0();
+	virtual void v1();
+	virtual TESObjectREFR* GetTargetStatsObject();
+	virtual bool MagicTargetIsActor();
+};
+
+class LockEffect {
+protected:
+	// src: PC_PDB_2019 0x140c62880
+	virtual void Start();
+
+public:
+	char pad08[0x50];
+	MagicTarget* target; // 58
+
+	void Dispel(bool abForceNow);
+	float GetMagnitude();
+};
+
+void LockEffect::Start()
+{
+	TESObjectREFR* ptarget = this->target->GetTargetStatsObject();
+	if (!ptarget || this->target->MagicTargetIsActor())
+		return;
+	REFR_LOCK* plock = ptarget->GetLock();
+	if (plock && (!(plock->cFlags & 2) || (plock->cFlags & 1))) {
+		this->Dispel(false);
+		return;
+	}
+	plock = ptarget->AddLock();
+	plock->cBaseLevel = (char)this->GetMagnitude();
+	plock->field08 = 0;
+	plock->cFlags = 2;
+	plock->SetLocked(true);
+	ptarget->AddLockChange();
+}
 }   // namespace f4m_140c62880
 
 // @f4 0x140c62930
@@ -836,79 +911,84 @@ bool FUN_140c62d40(void* context, ManagedObject* const& object)
 
 // @f4 0x140c62d90
 namespace f4m_140c62d90 {
-// addr: 0x140c62d90
-// src: reasoned from PC_PDB_2019 0x140c62d90
-
 // The memory context of the current thread; scopes set it while they run.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // Sets the thread's memory context for the lifetime of the scope.
-class ScopedMemoryContext_140c62d90 {
+class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext_140c62d90(uint32_t auiContext) : uiPrevious(DAT_146a8c9c0) { DAT_146a8c9c0 = auiContext; }
-    ~ScopedMemoryContext_140c62d90() { DAT_146a8c9c0 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(DAT_146a8c9c0) { DAT_146a8c9c0 = auiContext; }
+    ~ScopedMemoryContext() { DAT_146a8c9c0 = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
 };
 
-void FUN_141b10fd0(void* apAllocator) throw();
-void FUN_141b10d00(void* apBase) throw();
-
-class MagicCaster_140c62d90;
+class MagicCaster;
+class MagicItem;
 
 // The virtual function table of MagicCaster.
-extern void (*DAT_142d30108[])(MagicCaster_140c62d90* apCaster) throw();
+extern void (*DAT_142d30108[])(MagicCaster* apCaster) throw();
 
 // Holds the virtual function table pointer, set before the members are built.
-struct MagicCasterBase_140c62d90 {
-    MagicCasterBase_140c62d90() { pVirtuals = DAT_142d30108; }
+struct MagicCasterBase {
+    MagicCasterBase() { pVirtuals = DAT_142d30108; }
 
-    void (**pVirtuals)(MagicCaster_140c62d90* apCaster) throw();
+    void (**pVirtuals)(MagicCaster* apCaster) throw();
 };
 
-struct SoundArrayAllocator_140c62d90 {
-    SoundArrayAllocator_140c62d90() { FUN_141b10fd0(this); }
-
-    BSTArrayHeapAllocator allocator;
+struct BSSoundHandle {
+    char pad00[0x8];
 };
 
-struct SoundArrayBase_140c62d90 {
-    SoundArrayBase_140c62d90() { FUN_141b10d00(this); }
+class BSTArrayHeapAllocator {
+public:
+    BSTArrayHeapAllocator() throw();
 
-    BSTArrayBase base;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-// BSTArray of sound handles.
-struct SoundArray_140c62d90 : SoundArrayAllocator_140c62d90, SoundArrayBase_140c62d90 {};
+class BSTArrayBase {
+public:
+    BSTArrayBase() throw();
 
-bool FUN_140c69ed0(SoundArray_140c62d90* apArray, uint32_t auiSize) throw();
+    uint32_t iSize;
+};
 
-struct ObjectRefHandle_140c62d90 {
-    ObjectRefHandle_140c62d90() : uiHandle(0) {}
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    bool SetSize(unsigned int auiSize) throw();
+};
+
+struct ObjectRefHandle {
+    ObjectRefHandle() : uiHandle(0) {}
 
     uint32_t uiHandle;
 };
 
-class MagicItem_140c62d90;
-
-class MagicCaster_140c62d90 : public MagicCasterBase_140c62d90 {
+class MagicCaster : public MagicCasterBase {
 public:
-    MagicCaster_140c62d90();
+    enum State : int {
+        NO_SPELL = 0,
+    };
+
+    MagicCaster();
 
     void ClearCurrentSpell() throw() {
         pCurrentSpell = 0;
         fNextTargetUpdate = 0.0f;
         fCastingTimer = 0.0f;
         fCurrentSpellCost = 1.0f;
-        eState = 0;
+        eState = NO_SPELL;
         pVirtuals[17](this);
     }
 
-    SoundArray_140c62d90 hSounds;
-    ObjectRefHandle_140c62d90 hDesiredTarget;
-    MagicItem_140c62d90* pCurrentSpell;
-    int eState;
+    BSTArray<BSSoundHandle, BSTArrayHeapAllocator> hSounds;
+    ObjectRefHandle hDesiredTarget;
+    MagicItem* pCurrentSpell;
+    State eState;
     float fCastingTimer;
     float fCurrentSpellCost;
     float fMagnitudeOverride;
@@ -916,65 +996,73 @@ public:
     float fProjectileTimer;
 };
 
-MagicCaster_140c62d90::MagicCaster_140c62d90() : eState(0), fMagnitudeOverride(0.0f), fNextTargetUpdate(0.0f), fProjectileTimer(0.0f) {
-    ScopedMemoryContext_140c62d90 memoryContext(0x5c);
+// src: PC_PDB_2019 0x140c62d90
+MagicCaster::MagicCaster() : eState(NO_SPELL), fMagnitudeOverride(0.0f), fNextTargetUpdate(0.0f), fProjectileTimer(0.0f) {
+    ScopedMemoryContext memoryContext(0x5c);
     ClearCurrentSpell();
     fCurrentSpellCost = 1.0f;
-    FUN_140c69ed0(&hSounds, 5);
+    hSounds.SetSize(5);
 }
 }   // namespace f4m_140c62d90
 
 // @f4 0x140c62e60
 namespace f4m_140c62e60 {
-struct Object;
-struct Object2;
-struct Object3;
+struct BSSoundHandle {
+    bool IsValid() const throw();
+    bool Release(bool) throw();
 
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
+    char pad00[0x8];
 };
 
-struct Object2
-{
-    void* m0; // +0x0
+class BSTArrayHeapAllocator {
+public:
+    ~BSTArrayHeapAllocator() throw();
+    void Deallocate() throw();
+
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct Object3
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
+class BSTArrayBase {
+public:
+    ~BSTArrayBase() throw();
+
+    uint32_t iSize;
 };
 
-extern unsigned char DAT_142d30108[];
-unsigned char FUN_141ac81f0(void*);
-void FUN_141ac88c0(void*, unsigned char);
-void FUN_141b10fc0(void*);
-void FUN_141b111f0(Object3*);
-void FUN_141b11250(Object3*);
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    ~BSTArray() throw() {
+        if (this->pBuffer != nullptr) {
+            this->Deallocate();
+            iSize = 0;
+        }
+    }
 
-void FUN_140c62e60(Object* apArg1)
+    T& operator[](unsigned int auiIndex) {
+        return static_cast<T*>(this->pBuffer)[auiIndex];
+    }
+};
+
+class MagicCaster {
+public:
+    virtual ~MagicCaster();
+
+    BSTArray<BSSoundHandle, BSTArrayHeapAllocator> hSounds;
+};
+
+// src: PC_PDB_2019 0x140c62e60
+MagicCaster::~MagicCaster()
 {
-    apArg1->m0 = DAT_142d30108;
     int cur = 0;
     do
     {
-        Object2* sub = (Object2*)&apArg1->m8;
-        if ((FUN_141ac81f0((uint8_t*)sub->m0 + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
+        if (hSounds[cur].IsValid())
         {
-            FUN_141ac88c0((uint8_t*)sub->m0 + (((unsigned __int64)(unsigned int)cur) * 8), 1);
+            hSounds[cur].Release(true);
         }
         cur = cur + 1;
-    } while ((cur) <= 4);
-    Object3* sub2 = (Object3*)&apArg1->m8;
-    if (sub2->m0 != 0)
-    {
-        FUN_141b111f0(sub2);
-        sub2->m10 = 0;
-    }
-    FUN_141b10fc0(&sub2->m10);
-    FUN_141b11250(sub2);
+    } while (cur <= 4);
 }
 }   // namespace f4m_140c62e60

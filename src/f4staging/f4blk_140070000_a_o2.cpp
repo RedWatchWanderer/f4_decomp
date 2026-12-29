@@ -287,12 +287,22 @@ void FUN_14007a2e0(void* self)
 
 // @f4 0x14007a340
 namespace f4m_14007a340 {
-extern "C" void FUN_141b6d090(void* p);
-extern "C" void FUN_141ca7c70(void* p);
-void FUN_14007a340(void* self)
+class BSQueuedResourceCollectionBase
 {
-    FUN_141b6d090((char*)self + 0x60);
-    FUN_141ca7c70(self);
+public:
+    ~BSQueuedResourceCollectionBase();
+};
+
+// BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify
+extern "C" void FUN_141b6d090(void* p);
+// QueuedFile::~QueuedFile
+extern "C" void FUN_141ca7c70(void* p);
+
+// src: PC_PDB_2019 0x14007a340
+BSQueuedResourceCollectionBase::~BSQueuedResourceCollectionBase()
+{
+    FUN_141b6d090((char*)this + 0x60);
+    FUN_141ca7c70(this);
 }
 }   // namespace f4m_14007a340
 
@@ -503,11 +513,48 @@ NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500_14007a5e0::FUN_14007a5e0()
 
 // @f4 0x14007a6e0
 namespace f4m_14007a6e0 {
-extern void FUN_1400793d0(void*, uint32_t, uint8_t, void*, void*);
-int FUN_14007a6e0(uint8_t* self, void* dest)
+class EffectItem;
+
+struct BSContainer
 {
-    FUN_1400793d0(dest, *(uint32_t*)(self + 0x1c), *(uint8_t*)(self + 0x20), self + 0x10, self + 0x18);
-    return true;
+    enum ForEachResult : int
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2,
+    };
+};
+
+class MagicItemTraversalFunctor
+{
+public:
+    virtual ~MagicItemTraversalFunctor();
+    char pad08[0x8]; // result
+};
+
+class GetCostliestEffectFunctor : public MagicItemTraversalFunctor
+{
+public:
+    EffectItem* pCostliestItem;  // 0x10
+    int iMaxCost;                // 0x18
+    int eDelivery;               // 0x1c (MagicSystem::Delivery)
+    bool bAreaOnly;              // 0x20
+
+    // src: PC_PDB_2019 0x14007a6e0
+    virtual BSContainer::ForEachResult operator()(EffectItem* apItem);
+};
+
+class MagicItem
+{
+public:
+    // 0x1400793d0
+    static void CheckItemCost(EffectItem* apItem, uint32_t aeDelivery, uint8_t abAreaOnly, EffectItem*& arpCostliestItem, int& ariMaxCost);
+};
+
+BSContainer::ForEachResult GetCostliestEffectFunctor::operator()(EffectItem* apItem)
+{
+    MagicItem::CheckItemCost(apItem, (uint32_t)this->eDelivery, (uint8_t)this->bAreaOnly, this->pCostliestItem, this->iMaxCost);
+    return BSContainer::ForEachResult::Continue;
 }
 }   // namespace f4m_14007a6e0
 
@@ -561,16 +608,46 @@ uint32_t LongestDurationFunctor::operator()(const Effect* effect)
 
 // @f4 0x14007a770
 namespace f4m_14007a770 {
-struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t f10; };
-int FUN_14007a770(S* self)
+class EffectItem;
+
+struct BSContainer
 {
-    bool (**vt)(S*) = (bool (**)(S*))*(void***)self;
-    if (vt[2](self)) {
-        self->f8 = self->f10;
-        return false;
+    enum ForEachResult : int
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2,
+    };
+};
+
+class MagicItemTraversalFunctor
+{
+public:
+    virtual ~MagicItemTraversalFunctor();
+    virtual BSContainer::ForEachResult operator()(EffectItem* apItem) = 0;
+
+    int result; // 0x08 (SETTING_VALUE)
+};
+
+class MagicItemFindFunctor : public MagicItemTraversalFunctor
+{
+public:
+    unsigned int uiIndexCount; // 0x10
+
+    // src: PC_PDB_2019 0x14007a770
+    virtual BSContainer::ForEachResult operator()(EffectItem* apItem);
+    virtual bool MatchCondition(EffectItem* apItem) = 0;
+};
+
+BSContainer::ForEachResult MagicItemFindFunctor::operator()(EffectItem* apItem)
+{
+    if (this->MatchCondition(apItem))
+    {
+        this->result = (int)this->uiIndexCount;
+        return BSContainer::ForEachResult::Stop;
     }
-    ++self->f10;
-    return true;
+    ++this->uiIndexCount;
+    return BSContainer::ForEachResult::Continue;
 }
 }   // namespace f4m_14007a770
 

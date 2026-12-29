@@ -7,43 +7,57 @@
 namespace f4m_140562800 {
 extern __declspec(thread) int DAT_146a8c9c0;
 
-void FUN_140044040(void*, void*, int);
-bool FUN_140131a50(void*, char*) throw();
+class DynamicMemoryManagementPol;
 
-struct TESFile_140562800
+template <class CharT, int Size, class Policy>
+class BSStringT
 {
-    uint8_t pad0[0x2b8];
-    uint32_t uiChunkSize;
+public:
+    bool Set(const char* apString, unsigned __int64 auiMaxLen);
 };
 
-struct MemoryContextScope_140562800
+class TESFile
 {
-    int iSaved;
+public:
+    char pad00[0x2b8];
+    unsigned int m_actualChunkSize;
 
-    MemoryContextScope_140562800(int aiContext) throw()
-        : iSaved(DAT_146a8c9c0)
+    bool GetChunkData(char* apData) throw();
+};
+
+class AutoMemContext
+{
+public:
+    int iOldMemContext;
+
+    AutoMemContext(int aiContext) throw()
+        : iOldMemContext(DAT_146a8c9c0)
     {
         DAT_146a8c9c0 = aiContext;
     }
 
-    ~MemoryContextScope_140562800() throw()
+    ~AutoMemContext() throw()
     {
-        DAT_146a8c9c0 = iSaved;
+        DAT_146a8c9c0 = iOldMemContext;
     }
 };
 
-struct BGSEntryPointFunctionDataBooleanGraphVariable_140562800
+class BGSEntryPointFunctionDataBooleanGraphVariable
 {
-    bool FUN_140562800(TESFile_140562800* apFile);
+    char pad08[0x10];
+    BSStringT<char, -1, DynamicMemoryManagementPol> cVariable;
+
+    virtual bool LoadImpl(TESFile* apFile);
 };
 
-bool BGSEntryPointFunctionDataBooleanGraphVariable_140562800::FUN_140562800(TESFile_140562800* apFile)
+// src: PC_PDB_2019 0x140562800
+bool BGSEntryPointFunctionDataBooleanGraphVariable::LoadImpl(TESFile* apFile)
 {
-    MemoryContextScope_140562800 scope(0x62);
-    MemoryManager::AutoScrapBuffer buffer(apFile->uiChunkSize, 8);
-    char* pBuffer = static_cast<char*>(buffer.pPtr);
-    FUN_140131a50(apFile, pBuffer);
-    FUN_140044040((uint8_t*)this + 0x18, pBuffer, 0);
+    AutoMemContext tempMemContext32(0x62);
+    MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+    char* pmessage = static_cast<char*>(buffer.pPtr);
+    apFile->GetChunkData(pmessage);
+    cVariable.Set(pmessage, 0);
     return true;
 }
 }   // namespace f4m_140562800

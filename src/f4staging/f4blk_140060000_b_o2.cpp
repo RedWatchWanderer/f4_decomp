@@ -34,8 +34,14 @@ bool FUN_14006b020()
 
 // @f4 0x14006b030
 namespace f4m_14006b030 {
-// Always true (a trivial override).
-bool FUN_14006b030()
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x14006b030
+    virtual bool IsMagicItem() const;
+};
+
+// src: PC_PDB_2019 0x14006b030
+bool MagicItem::IsMagicItem() const
 {
     return true;
 }
@@ -43,23 +49,22 @@ bool FUN_14006b030()
 
 // @f4 0x14006b040
 namespace f4m_14006b040 {
-// addr: 0x14006b040
-// src: reasoned name
-
-struct Result14006b040 { uint32_t field0; volatile uint32_t flags; };
-
-struct Vtable14006b040 {
-    char pad[0x400];
-    Result14006b040* (*getResult)(void*);
+class AlchemyItem {
+public:
+    // src: PC_PDB_2019 0x14006b040
+    virtual bool IsMedicine() const;
 };
 
-struct Self14006b040 {
-    Vtable14006b040* vtable;
-};
-
-uint32_t FUN_14006b040(Self14006b040* self)
+// src: PC_PDB_2019 0x14006b040
+bool AlchemyItem::IsMedicine() const
 {
-    Result14006b040* result = self->vtable->getResult(self);
+    struct Result { unsigned int field0; volatile unsigned int flags; };
+    struct VTable {
+        char pad[0x400];
+        Result* (*getResult)(const void*);
+    };
+    VTable** vt = (VTable**)this;
+    Result* result = (*vt)->getResult(this);
     return (result->flags >> 16) & 1u;
 }
 }   // namespace f4m_14006b040
@@ -75,143 +80,158 @@ bool FUN_14006b060()
 
 // @f4 0x14006b070
 namespace f4m_14006b070 {
-struct I {
-    virtual void* f0();
-    virtual void* f1();
-    virtual void* f2();
-    virtual void* f3();
-    virtual void* f4();
-    virtual void* f5();
-    virtual void* f6();
-    virtual void* f7();
-    virtual void* f8();
-    virtual void* f9();
-    virtual void* f10();
-    virtual void* f11();
-    virtual void* f12();
-    virtual void* f13();
-    virtual void* f14();
-    virtual void* f15();
-    virtual void* f16();
-    virtual void* f17();
-    virtual void* f18();
-    virtual void* f19();
-    virtual void* f20();
-    virtual void* f21();
-    virtual void* f22();
-    virtual void* f23();
-    virtual void* f24();
-    virtual void* f25();
-    virtual void* f26();
-    virtual void* f27();
-    virtual void* f28();
-    virtual void* f29();
-    virtual void* f30();
-    virtual void* f31();
-    virtual void* f32();
-    virtual void* f33();
-    virtual void* f34();
-    virtual void* f35();
-    virtual void* f36();
-    virtual void* f37();
-    virtual void* f38();
-    virtual void* f39();
-    virtual void* f40();
-    virtual void* f41();
-    virtual void* f42();
-    virtual void* f43();
-    virtual void* f44();
-    virtual void* f45();
-    virtual void* f46();
-    virtual void* f47();
-    virtual void* f48();
-    virtual void* f49();
-    virtual void* f50();
-    virtual void* f51();
-    virtual void* f52();
-    virtual void* f53();
-    virtual void* f54();
-    virtual void* f55();
-    virtual void* f56();
-    virtual void* f57();
-    virtual void* f58();
-    virtual void* f59();
-    virtual void* f60();
-    virtual void* f61();
-    virtual void* f62();
-    virtual void* f63();
-    virtual void* f64();
-    virtual void* f65();
-    virtual void* f66();
-    virtual void* f67();
-    virtual void* f68();
-    virtual void* f69();
-    virtual void* f70();
-    virtual void* f71();
-    virtual void* f72();
-    virtual void* f73();
-    virtual void* f74();
-    virtual void* f75();
-    virtual void* f76();
-    virtual void* f77();
-    virtual void* f78();
-    virtual void* f79();
-    virtual void* f80();
-    virtual void* f81();
-    virtual void* f82();
-    virtual void* f83();
-    virtual void* f84();
-    virtual void* f85();
-    virtual void* f86();
-    virtual void* f87();
-    virtual void* f88();
-    virtual void* f89();
-    virtual void* f90();
-    virtual void* f91();
-    virtual void* f92();
-    virtual void* f93();
-    virtual void* f94();
-    virtual void* f95();
-    virtual void* f96();
-    virtual void* f97();
-    virtual void* f98();
-    virtual void* f99();
-    virtual void* f100();
-    virtual void* f101();
-    virtual void* f102();
-    virtual void* f103();
-    virtual void* f104();
-    virtual void* f105();
-    virtual void* f106();
-    virtual void* f107();
-    virtual void* f108();
-    virtual void* f109();
-    virtual void* f110();
-    virtual void* f111();
-    virtual void* f112();
-    virtual void* f113();
-    virtual void* f114();
-    virtual void* f115();
-    virtual void* f116();
-    virtual void* f117();
-    virtual void* f118();
-    virtual void* f119();
-    virtual void* f120();
-    virtual void* f121();
-    virtual void* f122();
-    virtual void* f123();
-    virtual void* f124();
-    virtual void* f125();
-    virtual void* f126();
-    virtual void* f127();
-    virtual void* f128();
+class TESFile;
+enum CHUNK_ID : int;
+
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+    };
 };
 
-uint32_t FUN_14006b070(I* self)
+class AlchemyItem {
+public:
+    virtual void* __vecDelDtor(unsigned int);
+    virtual void* GetFormComponentType() const;
+    virtual void* InitializeDataComponent();
+    virtual void* ClearDataComponent();
+    virtual void* InitComponent(void*);
+    virtual void* CopyComponent(void*, void*);
+    virtual void* CopyComponent(void*);
+    virtual void* InitializeData();
+    virtual void* ClearData();
+    virtual void* Load(void*);
+    virtual void* LoadPartial(void*);
+    virtual void* LoadEdit(void*);
+    virtual void* CreateDuplicateForm(bool, void*);
+    virtual void* AddChange(int);
+    virtual void* RemoveChange(int);
+    virtual void* FindInFileFast(void*);
+    virtual void* CheckSaveGame(void*) const;
+    virtual void* SaveGame(void*);
+    virtual void* LoadGame(void*);
+    virtual void* InitLoadGame(void*);
+    virtual void* FinishLoadGame(void*);
+    virtual void* Revert(void*);
+    virtual void* InitItemImpl();
+    virtual void* GetRevertFile() const;
+    virtual void* GetDescriptionOwnerFile() const;
+    virtual void* GetSavedFormType() const;
+    virtual void* GetFormDetailedString(char*, unsigned int) const;
+    virtual void* GetKnown() const;
+    virtual void* GetRandomAnim() const;
+    virtual void* GetPlayable(const void*) const;
+    virtual void* IsHeadingMarker() const;
+    virtual void* IsHeadtrackMarker() const;
+    virtual void* GetDangerous() const;
+    virtual void* QHasCurrents() const;
+    virtual void* GetObstacle() const;
+    virtual void* QIsLODLandObject() const;
+    virtual void* GetOnLocalMap() const;
+    virtual void* GetMustUpdate() const;
+    virtual void* SetOnLocalMap(bool);
+    virtual void* GetIgnoredBySandbox() const;
+    virtual void* SetDelete(bool);
+    virtual void* SetAltered(bool);
+    virtual void* SaveObjectBound();
+    virtual void* LoadObjectBound(void*);
+    virtual void* SavePreviewTransform(CHUNK_ID);
+    virtual void* LoadPreviewTransform(void*);
+    virtual void* IsBoundObject() const;
+    virtual void* IsObject() const;
+    virtual void* IsMagicItem() const;
+    virtual void* IsWater() const;
+    virtual void* IsReference() const;
+    virtual void* IsReference();
+    virtual void* GetRefCount() const;
+    virtual void* GetTextForParsedSubTag(const void*) const;
+    virtual void* Copy(void*);
+    virtual void* BelongsInGroup(void*, bool, bool);
+    virtual void* CreateGroupData(void*, void*);
+    virtual void* GetFormEditorIDLength() const;
+    virtual void* GetFormEditorID() const;
+    virtual void* SetFormEditorID(const char*);
+    virtual void* IsParentForm();
+    virtual void* IsParentFormTree();
+    virtual void* IsFormTypeChild(unsigned char);
+    virtual void* LoopingActivate(void*, void*);
+    virtual void* Activate(void*, void*, void*, int);
+    virtual void* SetFormID(unsigned int, bool);
+    virtual void* GetObjectTypeName() const;
+    virtual void* QAvailableInGame() const;
+    virtual void* GetObjectTemplate();
+    virtual void* GetPreviewTransform();
+    virtual void* GetSoundTagComponent();
+    virtual void* GetFilledSlots() const;
+    virtual void* GetFilledSlotsImpl() const;
+    virtual void* GetDesirability(void*, const void*) const;
+    virtual void* IsBoundAnimObject();
+    virtual void* GetWaterType() const;
+    virtual void* IsAutoCalc() const;
+    virtual void* SetAutoCalc(bool);
+    virtual void* Clone3D(void*, void*, bool);
+    virtual void* UnClone3D(void*);
+    virtual void* IsMarker();
+    virtual void* IsOcclusionMarker();
+    virtual void* ReplaceModel();
+    virtual void* IncRef();
+    virtual void* DecRef();
+    virtual void* LoadGraphics(void*);
+    virtual void* CreateInstanceData(const void*) const;
+    virtual void* GetBaseInstanceData() const;
+    virtual void* GetAttachedMarkersVisible();
+    virtual void* SetAttachedMarkersVisible(bool);
+    virtual void* QSupportsCountPerInstance();
+    virtual void* SetObjectVoiceType(void*);
+    virtual void* GetObjectVoiceType();
+    virtual void* GetSoundForTag(void*);
+    virtual void* Clone3D(void*, void*, unsigned int);
+    virtual void* ReplaceModel(bool);
+    virtual void* GetActivateText();
+    virtual void* CalculateDoFavor();
+    virtual void* HandleRemoveItemFromContainer();
+    virtual void* OnRemove3D();
+    virtual void* OnCheckModels();
+    virtual void* OnCopyReference();
+    virtual void* OnFinishScale();
+    virtual void* GetSpellType();
+    virtual void* SetCastingType(int);
+    virtual void* GetCastingType();
+    virtual void* SetDelivery(int);
+    virtual void* GetDelivery();
+    virtual void* IsValidDelivery(int);
+    virtual void* GetFixedCastDuration();
+    virtual void* GetRange();
+    virtual void* IgnoreResistance();
+    virtual void* IgnoreLOS();
+    virtual void* IsFood();
+    virtual void* GetNoAbsorb();
+    virtual void* GetNoDualCastModifications();
+    virtual void* GetSkillUsageData(void*);
+    virtual bool IsPoison() const; // slot 117
+    virtual void* IsMedicine();
+    virtual void* AdjustCost(float&, void*);
+    virtual void* GetChargeTime();
+    virtual void* GetMaxEffectCount() const;
+    virtual void* GetAssociatedSkill() const;
+    virtual void* IsTwoHanded();
+    virtual void* GetChunkID();
+    virtual void* CopyMagicItemData(void*);
+    virtual void* LoadMagicItemChunk(TESFile*, CHUNK_ID);
+    virtual void* LoadChunkDataPostProcess(TESFile*, CHUNK_ID);
+    virtual const MagicItem::Data* GetData() const; // slot 128
+    virtual MagicItem::Data* GetData(); // slot 129
+};
+
+// src: PC_PDB_2019 0x14006b070
+bool AlchemyItem::IsPoison() const
 {
-    void* p = self->f128();
-    uint32_t bits = *(uint32_t*)((char*)p + 4);
-    return (bits >> 0x11) & 1;
+    typedef MagicItem::Data* (*Fn)(const AlchemyItem*);
+    Fn* vtbl = *(Fn**)this;
+    MagicItem::Data* p = vtbl[128](this);
+    return (p->iFlags >> 0x11) & 1;
 }
 }   // namespace f4m_14006b070
 
@@ -244,19 +264,28 @@ bool FUN_14006b0b0()
 
 // @f4 0x14006b0c0
 namespace f4m_14006b0c0 {
-struct Object;
+class TESFile;
 
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+class BGSLocalizedString {
+public:
+    void LoadChunk(TESFile& arFile);
 };
 
-void FUN_1401b30b0(void*);
+class AlchemyItem {
+public:
+    struct Data {
+        char pad00[0x20];
+        BGSLocalizedString strAddictionName; // +0x20
 
-void FUN_14006b0c0(Object* apArg1)
+        // src: PC_PDB_2019 0x14006b0c0
+        void LoadAddictionName(TESFile& arFile);
+    };
+};
+
+// src: PC_PDB_2019 0x14006b0c0
+void AlchemyItem::Data::LoadAddictionName(TESFile& arFile)
 {
-    FUN_1401b30b0(&apArg1->m20);
+    this->strAddictionName.LoadChunk(arFile);
 }
 }   // namespace f4m_14006b0c0
 
@@ -344,13 +373,26 @@ void FUN_14006b150()
 
 // @f4 0x14006b160
 namespace f4m_14006b160 {
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
 
-void* FUN_14006b160()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x28];
+    ActorValueInfo* pALCHEMY;
+
+    static const ActorValueInfo& QALCHEMY();
+};
+
+// src: PC_PDB_2019 0x14006b160
+const ActorValueInfo& ActorValue::QALCHEMY()
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pALCHEMY;
 }
 }   // namespace f4m_14006b160
 
@@ -365,26 +407,61 @@ bool FUN_14006b1a0()
 
 // @f4 0x14006b1b0
 namespace f4m_14006b1b0 {
-struct SharedEffectResources;
+class BGSSoundDescriptorForm;
+class SpellItem;
 
-void* FUN_14006b1b0(const SharedEffectResources* resources)
+class BGSLocalizedString {
+    char StringData[8];
+};
+
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+    };
+};
+
+class AlchemyItem {
+public:
+    struct Data : MagicItem::Data {
+        SpellItem* pAddictionItem;
+        float fAddictionChance;
+        BGSSoundDescriptorForm* pConsumptionSound; // +0x18
+        BGSLocalizedString strAddictionName;
+    };
+
+    char pad00[0x1A8];
+    Data data; // +0x1A8
+
+    // src: PC_PDB_2019 0x14006b1b0
+    BGSSoundDescriptorForm* QConsumptionSound() const;
+};
+
+// src: PC_PDB_2019 0x14006b1b0
+BGSSoundDescriptorForm* AlchemyItem::QConsumptionSound() const
 {
-    return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x1c0);
+    return this->data.pConsumptionSound;
 }
 }   // namespace f4m_14006b1b0
 
 // @f4 0x14006b1c0
 namespace f4m_14006b1c0 {
-struct Object_14006b1c0
-{
-    uint8_t unk00[0x18];
-    uint64_t value; // 0x18
+class BGSSoundDescriptorForm;
+
+struct AlchemyItem {
+    struct Data {
+        char pad00[0x18];
+        BGSSoundDescriptorForm* pConsumptionSound; // 0x18
+
+        BGSSoundDescriptorForm* QConsumptionSound() const;
+    };
 };
 
-// Returns the 64-bit field at offset 0x18.
-uint64_t FUN_14006b1c0(const Object_14006b1c0* object)
+// src: PC_PDB_2019 0x14006b1c0
+BGSSoundDescriptorForm* AlchemyItem::Data::QConsumptionSound() const
 {
-    return object->value;
+    return this->pConsumptionSound;
 }
 }   // namespace f4m_14006b1c0
 
@@ -568,25 +645,42 @@ void FUN_14006b380()
 
 // @f4 0x14006b390
 namespace f4m_14006b390 {
-struct Obj {
-    char m_pad_0x0[0x1b0];
-    void* m_value;
+class SpellItem;
+
+struct AlchemyItem {
+    char pad000[0x1A8];
+    struct Data {
+        char pad00[0x8];
+        SpellItem* pAddictionItem; // 0x08
+    } data; // 0x1A8
+
+    void SetAddictionItem(SpellItem* apObject);
 };
 
-void FUN_14006b390(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14006b390
+void AlchemyItem::SetAddictionItem(SpellItem* apObject)
+{
+    this->data.pAddictionItem = apObject;
+}
 }   // namespace f4m_14006b390
 
 // @f4 0x14006b3a0
 namespace f4m_14006b3a0 {
-struct Object
-{
-    uint64_t unk00;
-    void*    unk08;
+class SpellItem;
+
+struct AlchemyItem {
+    struct Data {
+        char pad00[0x8];
+        SpellItem* pAddictionItem; // 0x08
+
+        void SetAddictionItem(SpellItem* apAddictionItem);
+    };
 };
 
-void FUN_14006b3a0(Object* self, void* value)
+// src: PC_PDB_2019 0x14006b3a0
+void AlchemyItem::Data::SetAddictionItem(SpellItem* apAddictionItem)
 {
-    self->unk08 = value;
+    this->pAddictionItem = apAddictionItem;
 }
 }   // namespace f4m_14006b3a0
 
@@ -619,34 +713,60 @@ void FUN_14006b3c0(Self14006b3c0* self, float v) { self->value = v; }
 
 // @f4 0x14006b3d0
 namespace f4m_14006b3d0 {
-struct Obj {
-    char m_pad_0x0[0x1c0];
-    void* m_value;
+class BGSSoundDescriptorForm;
+
+struct AlchemyItem {
+    char pad000[0x1A8];
+    struct Data {
+        char pad00[0x18];
+        BGSSoundDescriptorForm* pConsumptionSound; // 0x18
+    } data; // 0x1A8
+
+    void SetConsumptionSound(BGSSoundDescriptorForm* apObject);
 };
 
-void FUN_14006b3d0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x14006b3d0
+void AlchemyItem::SetConsumptionSound(BGSSoundDescriptorForm* apObject)
+{
+    this->data.pConsumptionSound = apObject;
+}
 }   // namespace f4m_14006b3d0
 
 // @f4 0x14006b3e0
 namespace f4m_14006b3e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class BGSSoundDescriptorForm;
+
+struct AlchemyItem {
+    struct Data {
+        char pad00[0x18];
+        BGSSoundDescriptorForm* pConsumptionSound; // 0x18
+
+        void SetConsumptionSound(BGSSoundDescriptorForm* apConsumptionSound);
+    };
 };
 
-void FUN_14006b3e0(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x14006b3e0
+void AlchemyItem::Data::SetConsumptionSound(BGSSoundDescriptorForm* apConsumptionSound)
+{
+    this->pConsumptionSound = apConsumptionSound;
 }
 }   // namespace f4m_14006b3e0
 
 // @f4 0x14006b3f0
 namespace f4m_14006b3f0 {
-// Writes a 32-bit value through the given pointer.
-void FUN_14006b3f0(int* target, int value)
+struct MagicItem {
+    struct Data {
+        int iCostOverride; // 0x00
+        unsigned int iFlags; // 0x04
+
+        void SetCostOverride(int aiCostOverride);
+    };
+};
+
+// src: PC_PDB_2019 0x14006b3f0
+void MagicItem::Data::SetCostOverride(int aiCostOverride)
 {
-    *target = value;
+    this->iCostOverride = aiCostOverride;
 }
 }   // namespace f4m_14006b3f0
 
@@ -666,10 +786,19 @@ void FUN_14006b400(ObjectB* self, void* value)
 
 // @f4 0x14006b410
 namespace f4m_14006b410 {
-// Stores a 32-bit value in the field after the first one in the object.
-void FUN_14006b410(int* object, int value)
+struct MagicItem {
+    struct Data {
+        int iCostOverride; // 0x00
+        unsigned int iFlags; // 0x04
+
+        void SetFlags(unsigned int auiFlags);
+    };
+};
+
+// src: PC_PDB_2019 0x14006b410
+void MagicItem::Data::SetFlags(unsigned int auiFlags)
 {
-    object[1] = value;
+    this->iFlags = auiFlags;
 }
 }   // namespace f4m_14006b410
 

@@ -392,10 +392,13 @@ void FUN_1400b3270(void* self, uint32_t cap)
 
 // @f4 0x1400b32d0
 namespace f4m_1400b32d0 {
-class MagicCaster;
+class MagicCaster {
+public:
+    virtual void InterruptCastImpl(bool abDepleteEnergy);
+};
 
-// src: RTTI slot 9. InterruptCastImpl is inferred from the corresponding casting hooks.
-extern "C" void FUN_1400b32d0(MagicCaster*, bool /* depleteEnergy */)
+// src: PC_PDB_2019 0x1400b32d0
+void MagicCaster::InterruptCastImpl(bool /*abDepleteEnergy*/)
 {
 }
 }   // namespace f4m_1400b32d0

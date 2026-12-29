@@ -677,50 +677,73 @@ void JetpackEffect::HandleEvent(ButtonEvent const* apEvent)
 
 // @f4 0x140c60eb0
 namespace f4m_140c60eb0 {
-class JetpackController;
-class JetpackTargetActor;
-class JetpackSinkSource;
+// src: PC_PDB_2019 0x140c60eb0
+
+class Actor;
+class BSInputEventReceiver;
+
+class BSInputEventQueue
+{
+public:
+    void StartInputProcessing(BSInputEventReceiver* arReceiver);
+};
+
+struct hknpCharacterContext {
+    int32_t getState() const;
+};
 
 // src: reasoned layout from this function: the character controller (its state at +0x2A0)
-struct JetpackControllerView {
+struct bhkCharacterController {
     uint8_t unk000[0x2a0];
-    uint8_t state[8];   // 2A0
+    hknpCharacterContext Context;   // 2A0
 };
 
-// src: RTTI (.?AVJetpackEffect@@, an ActiveEffect); fields from this function
-struct JetpackEffectUpdateView {
-    uint8_t unk00[0xa8];
-    uint8_t sinkA8[0x2c];   // A8 (its event-sink base)
-    float unkD4;            // D4 (time left)
-    bool unkD8;             // D8
-};
-
-extern JetpackSinkSource* DAT_145a5fa60;                              // the event source
-JetpackTargetActor* FUN_140c8ac50(JetpackEffectUpdateView* effect);   // the effect's target actor
-JetpackControllerView* FUN_140d73a00(JetpackTargetActor* actor);      // the actor's character controller
-void FUN_141b2d300(JetpackSinkSource* source, void* sink);            // registers the effect's sink
-int32_t FUN_1416a60d0(void* state);                                   // the controller's state
-void FUN_140c61110(JetpackEffectUpdateView* effect, float* time);     // the in-flight update
-void FUN_140c60d10(JetpackEffectUpdateView* effect);                  // the step when +0xD8 is set
-
-// src: RTTI (slot 5 of JetpackEffect's vtable); the function's name is not known. Registers the effect's sink, then
-// runs the in-flight update in controller state 6, or (on the ground, state 0, with time left) ends the boost.
-void FUN_140c60eb0(JetpackEffectUpdateView* effect, float time)
+class JetpackEffect
 {
-    JetpackControllerView* controller = FUN_140c8ac50(effect) ? FUN_140d73a00(FUN_140c8ac50(effect)) : 0;
-    FUN_141b2d300(DAT_145a5fa60, effect ? effect->sinkA8 : 0);
-    if (!controller) {
+public:
+    uint8_t unk08[0xa0];
+    uint8_t sinkA8[0x2c];      // A8
+    float fJetpackActiveTime;  // D4
+    bool bJetpackThrustActive; // D8
+
+protected:
+    virtual void Update(float afSecondsElapsed);
+    void UpdateJetpack(float& afTimeDelta);
+
+public:
+    void JetpackStop();
+};
+
+class ValueModifierEffect
+{
+public:
+    Actor* GetTarget();
+};
+
+class Actor
+{
+public:
+    bhkCharacterController* GetCharController() const;
+};
+
+extern BSInputEventQueue* DAT_145a5fa60;
+
+void JetpackEffect::Update(float afSecondsElapsed)
+{
+    bhkCharacterController* pcon = ((ValueModifierEffect*)this)->GetTarget() ? ((ValueModifierEffect*)this)->GetTarget()->GetCharController() : 0;
+    DAT_145a5fa60->StartInputProcessing(reinterpret_cast<BSInputEventReceiver*>(this ? this->sinkA8 : 0));
+    if (!pcon) {
         return;
     }
-    if (FUN_1416a60d0(controller->state) == 6) {
-        FUN_140c61110(effect, &time);
+    if (pcon->Context.getState() == 6) {
+        this->UpdateJetpack(afSecondsElapsed);
         return;
     }
-    if (FUN_1416a60d0(controller->state) == 0 && 0.0f < effect->unkD4) {
-        if (effect->unkD8) {
-            FUN_140c60d10(effect);
+    if (pcon->Context.getState() == 0 && 0.0f < this->fJetpackActiveTime) {
+        if (this->bJetpackThrustActive) {
+            this->JetpackStop();
         }
-        effect->unkD4 = 0.0f;
+        this->fJetpackActiveTime = 0.0f;
     }
 }
 }   // namespace f4m_140c60eb0

@@ -413,13 +413,19 @@ void FUN_142805680(BSImagespaceShaderVLSSliceStencil*)
 
 // @f4 0x142805690
 namespace f4m_142805690 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceEffectParam;
 
-bool FUN_142805690(const BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual bool RestoreRenderStates(ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142805690
+bool ImageSpaceEffect::RestoreRenderStates(ImageSpaceEffectParam* /*apParam*/)
 {
     return false;
 }
-}   // namespace f4m_142805690
+} // namespace f4m_142805690
 
 // @f4 0x1428056a0
 namespace f4m_1428056a0 {
@@ -852,12 +858,17 @@ void Owner_142805b20::FUN_142805b20()
 
 // @f4 0x142805bf0
 namespace f4m_142805bf0 {
-class BSImagespaceShaderVatsTargetDebug;
 
-void FUN_142805bf0(BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual void ReturnTextures();
+};
+
+// src: PC_PDB_2019 0x142805bf0
+void ImageSpaceEffect::ReturnTextures()
 {
 }
-}   // namespace f4m_142805bf0
+} // namespace f4m_142805bf0
 
 // @f4 0x142805c00
 namespace f4m_142805c00 {
@@ -898,13 +909,19 @@ void Array::FUN_142805c10(uint32_t count)
 
 // @f4 0x142805cf0
 namespace f4m_142805cf0 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceEffectParam;
 
-bool FUN_142805cf0(const BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual bool SetRenderStates(ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142805cf0
+bool ImageSpaceEffect::SetRenderStates(ImageSpaceEffectParam* /*apParam*/)
 {
     return false;
 }
-}   // namespace f4m_142805cf0
+} // namespace f4m_142805cf0
 
 // @f4 0x142805d00
 namespace f4m_142805d00 {
@@ -1001,12 +1018,19 @@ void FUN_142805df0(void* self, unsigned slot, unsigned mode, unsigned filter) {
 
 // @f4 0x142805e90
 namespace f4m_142805e90 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceManager;
+class ImageSpaceEffectParam;
 
-void FUN_142805e90(BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual void Setup(ImageSpaceManager* apManager, ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142805e90
+void ImageSpaceEffect::Setup(ImageSpaceManager* /*apManager*/, ImageSpaceEffectParam* /*apParam*/)
 {
 }
-}   // namespace f4m_142805e90
+} // namespace f4m_142805e90
 
 // @f4 0x142805ea0
 namespace f4m_142805ea0 {

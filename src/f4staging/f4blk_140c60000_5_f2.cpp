@@ -9,7 +9,7 @@
 // @f4 0x140c65ca0
 namespace f4m_140c65ca0 {
 // Applies a hit impulse to the rigid body struck at a Havok contact point, pushing it away
-// from a centre point with a strength derived from the attacker's settings.
+// from a source location with a strength derived from the dominant effect and spell cost.
 
 extern const __m128 DAT_142d2ffe0;
 extern const __m128 DAT_142d2fff0;
@@ -23,8 +23,11 @@ extern const float DAT_142c4b190;
 extern const float DAT_142c48d60;
 extern const float DAT_142c4b1a0;
 
-struct ImpulsePoint
+class NiAVObject;
+
+class NiPoint3
 {
+public:
     float x, y, z;
 
     float Unitize()
@@ -45,37 +48,64 @@ struct ImpulsePoint
     }
 };
 
-union ImpulseVector
+class hkVector4f
 {
-    __m128 quad;
-    struct { float x, y, z, w; };
+public:
+    __m128 m_quad;
 };
 
-struct ContactPoint
+struct hknpBodyId
 {
-    __m128 position;      // 0x00
-    __m128 normal;        // 0x10
-    float distance;       // 0x20
-    uint32_t shapeKey;    // 0x24
-    void* bodyA;          // 0x28
-    void* bodyB;          // 0x30
-    void* collidable;     // 0x38
-    uint64_t bodyKey;     // 0x40
+    uint32_t value;
 };
 
-struct ImpulseBody
+struct hknpCollisionResult
 {
-    void* vtable;         // 0x00
-    void* world;          // 0x08
-    void* owner;          // 0x10
+    struct BodyInfo
+    {
+        hknpBodyId m_bodyId;
+    };
+
+    __m128 m_position;      // 0x00
+    char pad10[0x30];
+    BodyInfo m_hitBodyInfo; // 0x40
 };
 
-int32_t FUN_14006d230(void* settings);
-float FUN_140665e10(int32_t skill, int32_t magnitude, float distance, int32_t mode, int32_t flags);
-ImpulseBody* FUN_141d7f2f0(void* space, const uint64_t* key);
-float FUN_141d803e0(ImpulseBody* body);
-void FUN_141d710f0(void* owner, bool activate, bool force, uint32_t flags);
-void FUN_141d7fe00(ImpulseBody* body, const ImpulseVector* impulse);
+class EffectItem
+{
+public:
+    int GetArea() const;
+};
+
+class MagicFormulas
+{
+public:
+    static float CheckExplosionStrength(int aiSpellCost, int aiArea, float afDistance, int aiMode, int aiFlags);
+};
+
+class bhkWorld
+{
+public:
+    static bool Activate(NiAVObject* apObject, bool abActivate, bool abForce, bool abUnk);
+};
+
+class bhkNPCollisionObject
+{
+public:
+    static bhkNPCollisionObject* Getbhk(const bhkWorld* apWorld, const hknpBodyId& arBodyId);
+    float GetMass() const;
+    bool ApplyLinearImpulse(const hkVector4f& arImpulse);
+
+    char pad00[0x10];
+    NiAVObject* m_pkSceneObject;    // 0x10
+};
+
+class MagicCaster
+{
+public:
+    void ExplodeHitBody(const hknpCollisionResult* apHit, bhkWorld* apWorld, NiPoint3 aSourceLoc,
+                        EffectItem* apDominantEffect, float afSpellCost);
+};
 
 static inline float GetComponent(const __m128& vector, const __m128& mask)
 {
@@ -84,19 +114,20 @@ static inline float GetComponent(const __m128& vector, const __m128& mask)
     return _mm_cvtss_f32(_mm_or_ps(_mm_shuffle_ps(pair, pair, 0xb1), pair));
 }
 
-void FUN_140c65ca0(void* self, ContactPoint* contact, void* space, const ImpulsePoint* center,
-                   void* settings, float skill)
+// src: PC_PDB_2019 0x140c65ca0
+void MagicCaster::ExplodeHitBody(const hknpCollisionResult* apHit, bhkWorld* apWorld, NiPoint3 aSourceLoc,
+                                 EffectItem* apDominantEffect, float afSpellCost)
 {
-    const __m128 position = contact->position;
-    ImpulsePoint direction;
-    direction.x = GetComponent(position, DAT_142d2ffe0) * DAT_143786ff8 - center->x;
-    direction.y = GetComponent(position, DAT_142d2fff0) * DAT_143786ff8 - center->y;
-    direction.z = GetComponent(position, DAT_142d30010) * DAT_143786ff8 - center->z;
+    const __m128 position = apHit->m_position;
+    NiPoint3 direction;
+    direction.x = GetComponent(position, DAT_142d2ffe0) * DAT_143786ff8 - aSourceLoc.x;
+    direction.y = GetComponent(position, DAT_142d2fff0) * DAT_143786ff8 - aSourceLoc.y;
+    direction.z = GetComponent(position, DAT_142d30010) * DAT_143786ff8 - aSourceLoc.z;
     const float distance = direction.Unitize();
 
     const float magnitudeScale = DAT_14372d328;
-    const int32_t magnitude = static_cast<int32_t>(FUN_14006d230(settings) * magnitudeScale);
-    float strength = FUN_140665e10(static_cast<int32_t>(skill), magnitude, distance, 0, 0);
+    const int32_t magnitude = static_cast<int32_t>(apDominantEffect->GetArea() * magnitudeScale);
+    float strength = MagicFormulas::CheckExplosionStrength(static_cast<int32_t>(afSpellCost), magnitude, distance, 0, 0);
     if (strength > 0.0f) {
         if (strength > DAT_14372d538)
             strength = DAT_14372d538;
@@ -108,18 +139,18 @@ void FUN_140c65ca0(void* self, ContactPoint* contact, void* space, const Impulse
         direction.x *= DAT_145a6a510;
         direction.y *= DAT_145a6a510;
         direction.z *= DAT_145a6a510;
-        ImpulseVector impulse;
-        impulse.x = direction.x;
-        impulse.y = direction.y;
-        impulse.z = direction.z;
-        impulse.w = 0.0f;
-        if (space) {
-            ImpulseBody* body = FUN_141d7f2f0(space, &contact->bodyKey);
-            const float scale = FUN_141d803e0(body);
+        hkVector4f impulse;
+        impulse.m_quad.m128_f32[0] = direction.x;
+        impulse.m_quad.m128_f32[1] = direction.y;
+        impulse.m_quad.m128_f32[2] = direction.z;
+        impulse.m_quad.m128_f32[3] = 0.0f;
+        if (apWorld) {
+            bhkNPCollisionObject* body = bhkNPCollisionObject::Getbhk(apWorld, apHit->m_hitBodyInfo.m_bodyId);
+            const float scale = body->GetMass();
             const bool activate = true;
-            impulse.quad = _mm_mul_ps(impulse.quad, _mm_load1_ps(&scale));
-            FUN_141d710f0(body->owner, activate, activate, 0);
-            FUN_141d7fe00(body, &impulse);
+            impulse.m_quad = _mm_mul_ps(impulse.m_quad, _mm_load1_ps(&scale));
+            bhkWorld::Activate(body->m_pkSceneObject, activate, activate, false);
+            body->ApplyLinearImpulse(impulse);
         }
     }
 }

@@ -279,8 +279,13 @@ void PageTree::FUN_1400b2420(bool releasePages)
 
 // @f4 0x1400b24a0
 namespace f4m_1400b24a0 {
-// Does nothing (an empty override or callback).
-void FUN_1400b24a0()
+class MagicCaster {
+public:
+    virtual void ClearMagicNode();
+};
+
+// src: PC_PDB_2019 0x1400b24a0
+void MagicCaster::ClearMagicNode()
 {
 }
 }   // namespace f4m_1400b24a0
@@ -982,10 +987,13 @@ void FUN_1400b2e80(void* self)
 
 // @f4 0x1400b2fd0
 namespace f4m_1400b2fd0 {
-class MagicCaster;
+class MagicCaster {
+public:
+    virtual bool GetIsDualCasting() const;
+};
 
-// src: RTTI and CommonLibF4, MagicCaster::GetIsDualCasting, slot 0x17.
-extern "C" bool FUN_1400b2fd0(const MagicCaster*)
+// src: PC_PDB_2019 0x1400b2fd0
+bool MagicCaster::GetIsDualCasting() const
 {
     return false;
 }

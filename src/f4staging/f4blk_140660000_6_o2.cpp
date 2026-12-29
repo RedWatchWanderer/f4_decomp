@@ -12,75 +12,93 @@
 
 // @f4 0x140666060
 namespace f4m_140666060 {
-// FUN_140666060: power-curve falloff: scales a_value by a_scale * (distance / range)^exponent,
-// with distance clamped at zero. At or beyond the range the value is returned unchanged; a
-// negative exponent at a positive distance yields the largest float of the value's sign.
-
 extern float DAT_142c48d68;
 extern float DAT_142c4b1f4;
 
-float FUN_140666060(float a_value, float a_distance, float a_range, float a_scale, float a_exponent)
+class MagicFormulas {
+public:
+    static float CalcActiveEffectMagnitude(float afEffectMagnitude, float afMeasuredValue, float afTaperThreshold, float afTaperWeight, float afTaperCurve);
+};
+
+// src: PC_PDB_2019 0x140666060
+// Power-curve falloff: scales afEffectMagnitude by afTaperWeight * (afMeasuredValue / afTaperThreshold)^afTaperCurve,
+// with afMeasuredValue clamped at zero. At or beyond afTaperThreshold the magnitude is returned unchanged; a
+// negative afTaperCurve at a positive afMeasuredValue yields the largest float of afEffectMagnitude's sign.
+float MagicFormulas::CalcActiveEffectMagnitude(float afEffectMagnitude, float afMeasuredValue, float afTaperThreshold, float afTaperWeight, float afTaperCurve)
 {
-    if (!(a_distance >= 0.0f)) {
-        a_distance = 0.0f;
+    if (!(afMeasuredValue >= 0.0f)) {
+        afMeasuredValue = 0.0f;
     }
-    if (!(a_distance >= a_range)) {
-        if (a_distance > 0.0f && !(a_exponent >= 0.0f)) {
-            return a_value > 0.0f ? DAT_142c48d68 : DAT_142c4b1f4;
+    if (!(afMeasuredValue >= afTaperThreshold)) {
+        if (afMeasuredValue > 0.0f && !(afTaperCurve >= 0.0f)) {
+            return afEffectMagnitude > 0.0f ? DAT_142c48d68 : DAT_142c4b1f4;
         }
-        a_value *= powf(a_distance / a_range, a_exponent) * a_scale;
+        afEffectMagnitude *= powf(afMeasuredValue / afTaperThreshold, afTaperCurve) * afTaperWeight;
     }
-    return a_value;
+    return afEffectMagnitude;
 }
 }   // namespace f4m_140666060
 
 // @f4 0x140666100
 namespace f4m_140666100 {
+class ActorValueOwner;
+
 extern float DAT_14372e210;
 extern float DAT_14372e1f8;
 
-float FUN_140666100(float input, float value)
+class MagicFormulas {
+public:
+    static float CalcDualCastingTime(ActorValueOwner*, float afSingleCastingTime);
+};
+
+// src: PC_PDB_2019 0x140666100
+float MagicFormulas::CalcDualCastingTime(ActorValueOwner*, float afSingleCastingTime)
 {
-    return DAT_14372e210 * value + DAT_14372e1f8;
+    return DAT_14372e210 * afSingleCastingTime + DAT_14372e1f8;
 }
 }   // namespace f4m_140666100
 
 // @f4 0x140666120
 namespace f4m_140666120 {
+class ActorValueOwner;
+
 extern float DAT_14372e240;
 extern float DAT_14372e228;
 
-float FUN_140666120(float input, float value)
+class MagicFormulas {
+public:
+    static float CalcDualCastingEffectivenessMult(ActorValueOwner*, float afSpellCost);
+};
+
+// src: PC_PDB_2019 0x140666120
+float MagicFormulas::CalcDualCastingEffectivenessMult(ActorValueOwner*, float afSpellCost)
 {
-    return DAT_14372e240 * value + DAT_14372e228;
+    return DAT_14372e240 * afSpellCost + DAT_14372e228;
 }
 }   // namespace f4m_140666120
 
 // @f4 0x140666140
 namespace f4m_140666140 {
+class ActorValueOwner;
+
 extern const float DAT_14372e270;  // scale (1.5)
 extern const float DAT_14372e258;  // offset (0.0)
 
-// Linear curve using the shared scale and offset constants.
-struct LinearCurve
-{
-    float FUN_140666140(float input) const;
+class MagicFormulas {
+public:
+    static float CalcDualCastCost(ActorValueOwner*, float afSpellCost);
 };
 
-// Evaluates the curve at the input.
-float LinearCurve::FUN_140666140(float input) const
+// src: PC_PDB_2019 0x140666140
+float MagicFormulas::CalcDualCastCost(ActorValueOwner*, float afSpellCost)
 {
-    return DAT_14372e270 * input + DAT_14372e258;
+    return DAT_14372e270 * afSpellCost + DAT_14372e258;
 }
 }   // namespace f4m_140666140
 
 // @f4 0x140666160
+// src: PC_PDB_2019 0x140666160
 namespace f4m_140666160 {
-// The soul level for an actor level against the four threshold settings: 5 for a grand soul (or when asked for
-// one), then 4, 3, 2 and 1 down to the lowest threshold.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
-
 // Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 Settings.h (SETTING_VALUE)
@@ -103,11 +121,22 @@ class Setting
 public:
     virtual ~Setting();
 
-    float GetFloat() const { return _value.f; }
-    uint32_t GetUInt() const { return _value.u; }
+    float GetFloat() const { return uValue.f; }
+    uint32_t GetUInt() const { return uValue.u; }
 
-    SETTING_VALUE _value;   // 08
-    const char* _key;       // 10
+    SETTING_VALUE uValue;   // 08
+    const char* pKey;       // 10
+};
+
+enum SOUL_LEVEL : int
+{
+    SOUL_NONE = 0,
+    SOUL_PETTY = 1,
+    SOUL_LESSER = 2,
+    SOUL_COMMON = 3,
+    SOUL_GREATER = 4,
+    SOUL_GRAND = 5,
+    SOUL_LEVEL_COUNT = 6,
 };
 
 extern Setting DAT_14372e0b8;
@@ -115,33 +144,53 @@ extern Setting DAT_14372e0a0;
 extern Setting DAT_14372e088;
 extern Setting DAT_14372e070;
 
-int32_t FUN_140666160(uint32_t actorLevel, bool grandSoul)
+class MagicFormulas
 {
-    if (grandSoul || actorLevel >= DAT_14372e0b8.GetUInt())
-        return 5;
-    if (actorLevel >= DAT_14372e0a0.GetUInt())
-        return 4;
-    if (actorLevel >= DAT_14372e088.GetUInt())
-        return 3;
-    return actorLevel < DAT_14372e070.GetUInt() ? 1 : 2;
+public:
+    static SOUL_LEVEL GetActorSoulLevel(unsigned int auiActorLevel, bool abActorIsNPC);
+};
+
+SOUL_LEVEL MagicFormulas::GetActorSoulLevel(unsigned int auiActorLevel, bool abActorIsNPC)
+{
+    if (abActorIsNPC || auiActorLevel >= DAT_14372e0b8.GetUInt())
+        return SOUL_GRAND;
+    if (auiActorLevel >= DAT_14372e0a0.GetUInt())
+        return SOUL_GREATER;
+    if (auiActorLevel >= DAT_14372e088.GetUInt())
+        return SOUL_COMMON;
+    return auiActorLevel < DAT_14372e070.GetUInt() ? SOUL_PETTY : SOUL_LESSER;
 }
 }   // namespace f4m_140666160
 
 // @f4 0x1406661a0
 namespace f4m_1406661a0 {
-uint64_t FUN_140560d00(uint32_t, uint64_t, uint64_t);
+class Actor;
+
+class BGSEntryPoint
+{
+public:
+    enum ENTRY_POINT : int;
+    static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
+};
 
 extern uint32_t DAT_14372e288;
 extern uint64_t DAT_145aa4388;
 
-uint32_t FUN_1406661a0()
+class MagicFormulas
 {
-    uint32_t outputValue1;
+public:
+    // src: PC_PDB_2019 0x1406661a0
+    static unsigned int CalcMaxPlayerRunes(void);
+};
+
+unsigned int MagicFormulas::CalcMaxPlayerRunes(void)
+{
+    uint32_t imax;
     const uint32_t value1 = DAT_14372e288;
     const uint64_t value2 = DAT_145aa4388;
-    outputValue1 = value1;
-    FUN_140560d00(0x13, value2, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value5 = outputValue1;
+    imax = value1;
+    BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x13, (Actor*)value2, reinterpret_cast<uintptr_t>(&imax));
+    const uint32_t value5 = imax;
     return value5;
 }
 }   // namespace f4m_1406661a0
@@ -278,95 +327,28 @@ bool FUN_1406663e0(ManagedObject* const& object)
 
 // @f4 0x140666440
 namespace f4m_140666440 {
-// FUN_140666440: the pointer at +0x270 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_140666440 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    void*    value;  // 270
+class ActorValueInfo;
+
+class ActorValue
+{
+public:
+    char pad000[0x270];
+    ActorValueInfo* pWARD_POWER; // 0x270
+
+    // src: PC_PDB_2019 0x140666440
+    static const ActorValueInfo& QWARD_POWER(void);
 };
 
-Inner_140666440* FUN_14006b1f0();
-
-void* FUN_140666440()
+template<class T>
+class BSTSingletonImplicit
 {
-    return FUN_14006b1f0()->value;
+public:
+    static T& QInstance();
+};
+
+const ActorValueInfo& ActorValue::QWARD_POWER(void)
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pWARD_POWER;
 }
 }   // namespace f4m_140666440
 

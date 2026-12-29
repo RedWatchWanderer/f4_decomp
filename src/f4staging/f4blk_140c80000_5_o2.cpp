@@ -48,34 +48,63 @@ bool FUN_140c85170(void* context, ManagedObject* const& object)
 
 // @f4 0x140c851c0
 namespace f4m_140c851c0 {
-void FUN_140c4e360(char*);
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class ActiveEffect {
+public:
+    char pad00[0x98];
+    ActiveEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+};
+
+class NiPoint3 {
+public:
+    float x;
+    float y;
+    float z;
+};
+
+class SummonCreatureEffect : public ActiveEffect {
+public:
+    NiPoint3 AppearLocation;      // 0x98
+    NiPoint3 AppearRotation;      // 0xa4
+    uint32_t hSummonedCreature;   // 0xb0
+    uint32_t padB4;               // 0xb4
+    void *spSummonVisual;         // 0xb8
+    bool bPlacement;              // 0xc0
+    bool bSummonStarted;          // 0xc1
+    bool bSummonVisualPlaced;     // 0xc2
+
+    SummonCreatureEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+};
+
 extern char DAT_142d32b38[];
 extern float DAT_145c08da0;
 extern float DAT_145c08da4;
 extern float DAT_145c08da8;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FUN_140c851c0(char* arg0)
+// src: PC_PDB_2019 0x140c851c0
+SummonCreatureEffect::SummonCreatureEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+    : ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c4e360(arg0);
-    *reinterpret_cast<char**>(arg0) = DAT_142d32b38;
-    *reinterpret_cast<uint32_t*>((arg0 + 0xB0)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0xB8)) = 0;
-    *reinterpret_cast<uint16_t*>((arg0 + 0xC0)) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0xC2)) = static_cast<uint8_t>(0);
+    *reinterpret_cast<char**>(this) = DAT_142d32b38;
+    *reinterpret_cast<uint32_t*>(((char *)this + 0xB0)) = 0;
+    *reinterpret_cast<char**>(((char *)this + 0xB8)) = 0;
+    *reinterpret_cast<uint16_t*>(((char *)this + 0xC0)) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint8_t*>(((char *)this + 0xC2)) = static_cast<uint8_t>(0);
     float value2 = DAT_145c08da0;
-    *reinterpret_cast<float*>((arg0 + 0x98)) = value2;
+    *reinterpret_cast<float*>(((char *)this + 0x98)) = value2;
     float value3 = DAT_145c08da4;
-    *reinterpret_cast<float*>((arg0 + 0x9C)) = value3;
+    *reinterpret_cast<float*>(((char *)this + 0x9C)) = value3;
     float value4 = DAT_145c08da8;
-    *reinterpret_cast<float*>((arg0 + 0xA0)) = value4;
+    *reinterpret_cast<float*>(((char *)this + 0xA0)) = value4;
     float value5 = DAT_145c08da0;
-    *reinterpret_cast<float*>((arg0 + 0xA4)) = value5;
+    *reinterpret_cast<float*>(((char *)this + 0xA4)) = value5;
     float value6 = DAT_145c08da4;
-    *reinterpret_cast<float*>((arg0 + 0xA8)) = value6;
+    *reinterpret_cast<float*>(((char *)this + 0xA8)) = value6;
     float value7 = DAT_145c08da8;
-    *reinterpret_cast<float*>((arg0 + 0xAC)) = value7;
-    return arg0;
+    *reinterpret_cast<float*>(((char *)this + 0xAC)) = value7;
 }
 }   // namespace f4m_140c851c0
 
@@ -83,106 +112,134 @@ char* FUN_140c851c0(char* arg0)
 namespace f4m_140c85270 {
 extern const unsigned char DAT_142d32b38[];
 
-// SummonPlacementEffect: reference-counted effect object held by NiPointer.
 struct SummonPlacementEffect
 {
-    virtual void Unk00();      // vtable slot 0
-    virtual void DeleteThis(); // vtable slot 1
-    volatile long m_uiRefCount; // +0x08
+	virtual void Unk00();      // vtable slot 0
+	virtual void DeleteThis(); // vtable slot 1
+	volatile long m_uiRefCount; // +0x08
 };
 
-// ActiveEffect: reference-counted magic effect base class.
-// src: PDB 1.10.155
 struct ActiveEffect
 {
-    void *__vftable;                       // +0x00
-    char m_pad08[0xB0];                    // +0x08
-    SummonPlacementEffect *spSummonVisual; // +0xB8 (NiPointer object pointer)
+	void * __vftable;                       // +0x00
+	char m_pad08[0xB0];                     // +0x08
+	SummonPlacementEffect * spSummonVisual; // +0xB8
+
+	void ClearTarget();
+	void Dtor();
 };
 
-void FUN_140c50020(ActiveEffect *self); // ActiveEffect::ClearTarget
-void FUN_140c4e550(ActiveEffect *self); // ActiveEffect::~ActiveEffect
-
-// src: PDB 1.10.155
-void FUN_140c85270(ActiveEffect *self) // SummonCreatureEffect::~SummonCreatureEffect
+struct SummonCreatureEffect : public ActiveEffect
 {
-    self->__vftable = (void *)DAT_142d32b38;
-    FUN_140c50020(self);
-    SummonPlacementEffect *pObject = self->spSummonVisual;
-    if (pObject != nullptr &&
-        _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-        pObject->DeleteThis();
-    FUN_140c4e550(self);
+	void Dtor();
+};
+
+// src: PC_PDB_2019 0x140c85270
+void SummonCreatureEffect::Dtor()
+{
+	__vftable = (void *)DAT_142d32b38;
+	ClearTarget();
+	SummonPlacementEffect * pObject = spSummonVisual;
+	if (pObject != nullptr && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
+		pObject->DeleteThis();
+	((ActiveEffect *)this)->Dtor();
 }
 }   // namespace f4m_140c85270
 
 // @f4 0x140c852c0
 namespace f4m_140c852c0 {
-void FUN_140c50070(char*);
+class MagicTarget;
+class SummonPlacementEffect;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c852c0(char* arg0)
+class ActiveEffect
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xB8));
-    if (value1 != 0) {
-        *reinterpret_cast<char**>((value1 + 0x30)) = 0;
-    }
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x58));
-    if (value2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(value2);
-        (*reinterpret_cast<void (***)(char*, char*)>(value2))[5](value2, arg0);
-    }
-    FUN_140c50070(arg0);
+public:
+	virtual void ClearTargetImpl();
+	char pad08[0x50];
+	MagicTarget * pTarget; // 0x58
+	char pad60[0x58];
+	SummonPlacementEffect * spSummonVisual; // 0xB8
+};
+
+class SummonCreatureEffect : public ActiveEffect
+{
+public:
+	virtual void ClearTargetImpl();
+};
+
+// src: PC_PDB_2019 0x140c852c0
+void SummonCreatureEffect::ClearTargetImpl()
+{
+	SummonPlacementEffect * value1 = spSummonVisual;
+	if (value1 != 0) {
+		*reinterpret_cast<char **>((char *)value1 + 0x30) = 0;
+	}
+	MagicTarget * value2 = pTarget;
+	if (value2 != 0) {
+		char * value3 = *reinterpret_cast<char **>(value2);
+		(*reinterpret_cast<void (***)(char *, char *)>(value2))[5]((char *)value2, (char *)this);
+	}
+	ActiveEffect::ClearTargetImpl();
 }
 }   // namespace f4m_140c852c0
 
 // @f4 0x140c85310
 namespace f4m_140c85310 {
-// The engine's heap.  src: reasoned name
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActiveEffect;
+class SummonCreatureEffect;
+
 struct MemoryManager {
     char unknown000[1];
 };
 
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
-void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
-void* FUN_141b0efd0(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer, int32_t *apuiInitFence) throw();
+void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, uint32_t auiAlignment, bool abAlignmentRequired) throw();
 
-// The thread's current allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-// Switches the thread's allocation context for a scope.  src: reasoned name
-struct AllocationContextScope {
-    uint32_t saved;
+enum MEM_CONTEXT : int;
 
-    AllocationContextScope(uint32_t context) : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
-    ~AllocationContextScope() { DAT_146a8c9c0 = saved; }
+struct AutoMemContext {
+    MEM_CONTEXT iOldMemContext;
+
+    AutoMemContext(uint32_t context) : iOldMemContext((MEM_CONTEXT)DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
+    ~AutoMemContext() { DAT_146a8c9c0 = (uint32_t)iOldMemContext; }
 };
 
-// src: reasoned name
-struct Owner;
-// src: reasoned name
-struct Source;
-// src: reasoned name
-struct Settings;
-// The created object (0xc8 bytes).  src: reasoned name
-struct Created;
+class SummonCreatureEffect {
+public:
+    SummonCreatureEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) throw();
+    void *operator new(size_t, void *p) throw() { return p; }
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+};
 
-Created* FUN_140c851c0(void* memory, Owner* owner, Source* source, Settings* settings) throw();
-
-// Creates the object in allocation context 0x5c.
-Created* FUN_140c85310(Owner* owner, Source* source, Settings* settings)
+// src: PC_PDB_2019 0x140c85310
+ActiveEffect *SummonCreatureEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
 {
-    AllocationContextScope scope(0x5c);
+    AutoMemContext tempMemContext34(0x5c);
     if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = FUN_141b0efd0(&DAT_1438cc980, 0xc8, 0, false);
-    return memory ? FUN_140c851c0(memory, owner, source, settings) : 0;
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+    void *memory = MemoryManager_Allocate(&DAT_1438cc980, 0xc8, 0, false);
+    return memory ? (ActiveEffect *)new (memory) SummonCreatureEffect(apCaster, apSpell, apEffect) : 0;
 }
 }   // namespace f4m_140c85310
 
 // @f4 0x140c85720
 namespace f4m_140c85720 {
+class Actor;
+class MagicTarget;
+class ActiveEffect;
+class TESObjectREFR;
+class TESForm;
+class BGSDynamicPersistenceManager;
+class TaskQueueInterface;
+class AIProcess;
+
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -228,23 +285,50 @@ struct vc0 {
     virtual void s41();
     virtual void s42();
 };
-struct vc1 {
-    virtual void s0();
-    virtual void* s1();
+
+class NiPoint3 {
+public:
+    float x;
+    float y;
+    float z;
+};
+
+class SummonPlacementEffect;
+template<class T> class NiPointer {
+public:
+    T *m_pObject;
+};
+
+class SummonCreatureEffect {
+public:
+    char pad08[0x50];
+    void *pTarget;                                // 0x58
+    char pad60[0x98 - 0x60];
+    NiPoint3 AppearLocation;                      // 0x98
+    NiPoint3 AppearRotation;                      // 0xa4
+    uint32_t hSummonedCreature;                   // 0xb0
+    uint32_t padB4;                               // 0xb4
+    NiPointer<SummonPlacementEffect> spSummonVisual; // 0xb8
+    bool bPlacement;                              // 0xc0
+    bool bSummonStarted;                          // 0xc1
+    bool bSummonVisualPlaced;                     // 0xc2
+
+    virtual void Finish(void);
 };
 
 extern unsigned char DAT_1458d0888[];
 extern unsigned char DAT_145ac64f0[];
-__int64 FUN_140023870(__int64, __int64);
-__int64 FUN_14018c160(__int64, __int64, __int64, int);
-__int64 FUN_140c6cc60(__int64);
-void FUN_140d5b420(__int64, __int64);
-void FUN_140d78330(__int64, int, float, unsigned char, unsigned char);
-int FUN_140db8920(__int64);
-void FUN_140e151d0(__int64, __int64);
-void FUN_140e44c50(__int64, __int64);
+__int64 BSPointerHandleManagerInterface_GetSmartPointer(__int64, __int64);
+bool BGSDynamicPersistenceManager_DemoteReference(__int64, __int64, __int64, int);
+__int64 MagicTarget_GetTargetAsActor(__int64);
+void TaskQueueInterface_QueueSet3DNull(__int64, __int64);
+void Actor_Kill(__int64, int, float, unsigned char, unsigned char);
+int Actor_GetProcessLevel(__int64);
+void Actor_CleanupCommandedActor(__int64, __int64);
+void AIProcess_FadeAndDelete(__int64, __int64);
 
-void FUN_140c85720(__int64 a0)
+// src: PC_PDB_2019 0x140c85720
+void SummonCreatureEffect::Finish(void)
 {
     __int64 v1004;
     __int64 v1005;
@@ -285,10 +369,10 @@ void FUN_140c85720(__int64 a0)
     __int64 t37;
     unsigned int t39;
     int count;
-    v1004 = (__int64)((__int64)(a0));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 88));
+    v1004 = (__int64)((__int64)(this));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(this)) + 88));
     if (v1005 != (__int64)0) {
-        v1010 = (__int64)FUN_140c6cc60((__int64)(v1005));
+        v1010 = (__int64)MagicTarget_GetTargetAsActor((__int64)(v1005));
         v1019 = (__int64)(v1010);
     } else {
         v1019 = (unsigned int)((unsigned int)0);
@@ -303,7 +387,7 @@ void FUN_140c85720(__int64 a0)
         v1022 = (__int64)((__int64)&v_lh0);
         v_lh0 = (int)(v1020);
         v_lh1 = (__int64)((__int64)0);
-        FUN_140023870((__int64)(v1022), (__int64)(v1021));
+        BSPointerHandleManagerInterface_GetSmartPointer((__int64)(v1022), (__int64)(v1021));
         v1036 = (__int64)(v_lh1);
     }
     if (v1036 != (__int64)0) {
@@ -314,7 +398,7 @@ void FUN_140c85720(__int64 a0)
             if (t7 == (unsigned char)0) {
                 if ((__int64)*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
                     v1039 = (__int64)(v1036);
-                    v1044 = (int)FUN_140db8920((__int64)(v1039));
+                    v1044 = (int)Actor_GetProcessLevel((__int64)(v1039));
                     if (v1044 == (unsigned int)0) {
                         v1053 = (__int64)(*(__int64*)((char*)(v1036)));
                         v1054 = (unsigned int)((unsigned int)0);
@@ -325,34 +409,34 @@ void FUN_140c85720(__int64 a0)
                             v1070 = (unsigned char)((unsigned char)1);
                             v1071 = (unsigned int)((unsigned int)0);
                             v1072 = (__int64)(v1036);
-                            FUN_140d78330((__int64)(v1072), (int)((int)(v1071)), (float)(v1069), (unsigned char)(v1070), (unsigned char)(v1060));
+                            Actor_Kill((__int64)(v1072), (int)((int)(v1071)), (float)(v1069), (unsigned char)(v1070), (unsigned char)(v1060));
                         }
                         v1086 = (__int64)(*(__int64*)((char*)(v1036) + 768));
                         v1087 = (__int64)(v1036);
-                        FUN_140e44c50((__int64)(v1086), (__int64)(v1087));
+                        AIProcess_FadeAndDelete((__int64)(v1086), (__int64)(v1087));
                         v1101 = (__int64)(v1004);
                         v1102 = (__int64)(v1036);
-                        FUN_140e151d0((__int64)(v1102), (__int64)(v1101));
+                        Actor_CleanupCommandedActor((__int64)(v1102), (__int64)(v1101));
                         goto L140c8580f;
                     }
                 }
                 v1116 = (__int64)(v1004);
                 v1117 = (__int64)(v1036);
-                FUN_140e151d0((__int64)(v1117), (__int64)(v1116));
+                Actor_CleanupCommandedActor((__int64)(v1117), (__int64)(v1116));
                 v1131 = (__int64)(*(__int64*)((char*)(v1036)));
                 v1132 = (unsigned char)((unsigned char)1);
                 v1133 = (__int64)(v1036);
                 ((void (*)(__int64, unsigned char))(*(__int64*)((char*)(v1131) + 320)))((__int64)(v1133), (unsigned char)(v1132));
                 v1147 = (__int64)((__int64)(*(__int64*)DAT_145ac64f0));
                 v1148 = (__int64)(v1036);
-                FUN_140d5b420((__int64)(v1147), (__int64)(v1148));
+                TaskQueueInterface_QueueSet3DNull((__int64)(v1147), (__int64)(v1148));
             }
             L140c8580f:;
             v1162 = (__int64)((__int64)(*(__int64*)DAT_1458d0888));
             v1163 = (unsigned int)((unsigned int)0);
             v1164 = (__int64)(v1019);
             v1165 = (__int64)(v1036);
-            FUN_14018c160((__int64)(v1162), (__int64)(v1165), (__int64)(v1164), (int)((int)(v1163)));
+            BGSDynamicPersistenceManager_DemoteReference((__int64)(v1162), (__int64)(v1165), (__int64)(v1164), (int)((int)(v1163)));
         }
     }
     v1178 = (__int64)(*(__int64*)((char*)(v1004) + 184));

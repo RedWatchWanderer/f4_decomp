@@ -1,90 +1,132 @@
-// BGSPerkEntry::CreatePerkEntryOfType  // src: PDB 1.10.155 0x14056f3c0
-// Class names and vtables from the RTTI symbols in the listing.
-
 #include "f4_common.h"
 
-extern int DAT_1438cce00;   // MemoryManager::FlagsMemoryManager
-extern char DAT_1438cc980;  // MemoryManager singleton
+class Actor;
+class BGSEntryPointFunctionData;
+class BGSObjectInstance;
+class BGSPerk;
+class ConditionCheckParams;
+class SpellItem;
+class TESCondition;
+class TESFile;
+class TESForm;
+class TESQuest;
 
-void FUN_141b0f450(char* a_state, int* a_flags);
-void* FUN_141b0efd0(void* a_manager, unsigned __int64 a_size, unsigned int a_alignment, bool a_zero);
-
-void* operator new(size_t a_size)
+class MemoryManager
 {
-    if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    return FUN_141b0efd0(&DAT_1438cc980, a_size, 0, false);
+public:
+    void* Allocate(uint64_t aSize, uint32_t auiAlignment, bool abAlignmentRequired);
+
+protected:
+    static void UpdateInitState(char* apInstanceBuffer, uint32_t* apuiInitFence);
+
+    friend void* operator new(size_t aSize);
+};
+
+// The engine heap and its initialization state (MemoryManager::Instance's cbuffer and uiinitFence).
+extern MemoryManager DAT_1438cc980;
+extern uint32_t DAT_1438cce00;
+
+inline void* operator new(size_t aSize)
+{
+    if (DAT_1438cce00 != 2) {
+        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
+    }
+    return DAT_1438cc980.Allocate(aSize, 0, false);
 }
+
+enum PERK_ENTRY_TYPE {
+    PERK_ENTRY_TYPE_QUEST,
+    PERK_ENTRY_TYPE_ABILITY,
+    PERK_ENTRY_TYPE_ENTRY_POINT,
+    PERK_ENTRY_TYPE_COUNT,
+};
 
 class BGSPerkEntry
 {
 public:
-    BGSPerkEntry() : unk08(0) {}
+    static BGSPerkEntry* CreatePerkEntryOfType(PERK_ENTRY_TYPE aePerkEntryType, BGSPerk* apParent);
 
-    virtual void Unk_00() {}
-    virtual void Unk_01() {}
-    virtual void Unk_02() {}
-    virtual void Unk_03() {}
-    virtual void Unk_04() {}
-    virtual void Unk_05() {}
-    virtual void Unk_06() {}
-    virtual void Unk_07() {}
-    virtual void Unk_08() {}
-    virtual void Initialize(void* a_arg) {}
-    virtual ~BGSPerkEntry() {}
+    BGSPerkEntry() : cRank(0), cPriority(0) {}
 
-    uint16_t unk08;  // 0x08
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance**, ConditionCheckParams&);
+    virtual unsigned char GetFunction();
+    virtual void* GetFunctionData();
+    virtual ~BGSPerkEntry();
+    virtual PERK_ENTRY_TYPE GetType() const;
+    virtual void ClearData();
+    virtual void InitItem(TESForm*);
+    virtual bool Load(TESFile*);
+    virtual void SetConditionParams(ConditionCheckParams&, BGSObjectInstance**);
+    virtual void SetParent(BGSPerk* apParent);
+
+    uint8_t cRank;       // 08
+    uint8_t cPriority;   // 09
+};
+
+struct QuestPerkEntryData {
+    TESQuest* pQuest;        // 00
+    uint16_t uiQuestStage;   // 08
 };
 
 class BGSQuestPerkEntry : public BGSPerkEntry
 {
 public:
-    BGSQuestPerkEntry() : unk18(0) { unk10 = 0; }
+    BGSQuestPerkEntry()
+    {
+        Data.uiQuestStage = 0;
+        Data.pQuest = 0;
+    }
 
-    void* unk10;     // 0x10
-    uint16_t unk18;  // 0x18
+    QuestPerkEntryData Data;   // 10
 };
 
 class BGSAbilityPerkEntry : public BGSPerkEntry
 {
 public:
-    BGSAbilityPerkEntry() { unk10 = 0; }
+    BGSAbilityPerkEntry() { pAbility = 0; }
 
-    void* unk10;  // 0x10
+    SpellItem* pAbility;   // 10
+};
+
+struct EntryPointPerkEntryData {
+    uint8_t cEntryPoint;      // 00
+    uint8_t cFunction;        // 01
+    uint8_t cNumConditions;   // 02
 };
 
 class BGSEntryPointPerkEntry : public BGSPerkEntry
 {
 public:
-    BGSEntryPointPerkEntry() : unk18(0), unk20(0), unk28(0)
+    BGSEntryPointPerkEntry() : pFunctionData(0), pConditionsArray(0), pParent(0)
     {
-        unk10 = 0;
-        unk12 = 0;
+        Data.cEntryPoint = 0;
+        Data.cFunction = 0;
+        Data.cNumConditions = 0;
     }
 
-    uint16_t unk10;  // 0x10
-    uint8_t unk12;   // 0x12
-    void* unk18;     // 0x18
-    void* unk20;     // 0x20
-    void* unk28;     // 0x28
+    EntryPointPerkEntryData Data;               // 10
+    BGSEntryPointFunctionData* pFunctionData;   // 18
+    TESCondition* pConditionsArray;             // 20
+    BGSPerk* pParent;                           // 28
 };
 
-BGSPerkEntry* FUN_14056f3c0(uint32_t a_type, void* a_arg)
+// src: PC_PDB_2019 0x14056f3c0
+BGSPerkEntry* BGSPerkEntry::CreatePerkEntryOfType(PERK_ENTRY_TYPE aePerkEntryType, BGSPerk* apParent)
 {
-    BGSPerkEntry* entry = 0;
-    switch (a_type)
-    {
-    case 0:
-        entry = new BGSQuestPerkEntry;
+    BGSPerkEntry* pretVal = 0;
+    switch (aePerkEntryType) {
+    case PERK_ENTRY_TYPE_QUEST:
+        pretVal = new BGSQuestPerkEntry;
         break;
-    case 1:
-        entry = new BGSAbilityPerkEntry;
+    case PERK_ENTRY_TYPE_ABILITY:
+        pretVal = new BGSAbilityPerkEntry;
         break;
-    case 2:
-        entry = new BGSEntryPointPerkEntry;
+    case PERK_ENTRY_TYPE_ENTRY_POINT:
+        pretVal = new BGSEntryPointPerkEntry;
         break;
     }
-    if (entry)
-        entry->Initialize(a_arg);
-    return entry;
+    if (pretVal) {
+        pretVal->SetParent(apParent);
+    }
+    return pretVal;
 }

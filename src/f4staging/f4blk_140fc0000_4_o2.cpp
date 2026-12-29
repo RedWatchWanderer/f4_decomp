@@ -86,197 +86,336 @@ void MissileProjectile::InitHavok()
 
 // @f4 0x140fc4390
 namespace f4m_140fc4390 {
-void FUN_140fcbea0();
+class NiAVObject;
 
-void FUN_140fc4390(void)
+class Projectile
 {
-    FUN_140fcbea0();
-    return;
+public:
+	virtual bool DetachHavok(NiAVObject* ap3d);
+};
+
+class MissileProjectile : public Projectile
+{
+protected:
+	virtual bool DetachHavok(NiAVObject* ap3d);
+};
+
+// src: PC_PDB_2019 0x140fc4390
+bool MissileProjectile::DetachHavok(NiAVObject* ap3d)
+{
+	return Projectile::DetachHavok(ap3d);
 }
 }   // namespace f4m_140fc4390
 
 // @f4 0x140fc43a0
 namespace f4m_140fc43a0 {
-class ArrowProjectile;
+class MissileProjectile
+{
+protected:
+	virtual void InitializeImpl();
+};
 
-// src: RTTI (slot 226 of ArrowProjectile's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fc43a0(ArrowProjectile* object)
+// src: PC_PDB_2019 0x140fc43a0
+void MissileProjectile::InitializeImpl()
 {
 }
 }   // namespace f4m_140fc43a0
 
 // @f4 0x140fc43b0
 namespace f4m_140fc43b0 {
-struct Object;
-
-struct Object
+enum ImpactResult : int
 {
-	char pad00[0x120];
-	unsigned int u120;
-	char pad124[0x13c];
-	unsigned __int64 u260;
-	char pad268[0x50];
-	unsigned int u2b8;
+	IR_NONE = 0,
+	IR_DESTROY = 1,
+	IR_BOUNCE = 2,
+	IR_IMPALE = 3,
+	IR_STICK = 4,
+	IR_COUNT = 5,
 };
 
-
-
-unsigned char FUN_140fc43b0(Object* apThis)
+class MissileProjectile
 {
-	if (apThis->u2b8 == 1)
+protected:
+	virtual bool GetKillOnCollision() const;
+
+	char pad08[0x118];
+	unsigned int u120;
+	char pad124[0x13c];
+	unsigned __int64 uiFlags;
+	char pad268[0x50];
+	ImpactResult eImpactResult;
+};
+
+// src: PC_PDB_2019 0x140fc43b0
+bool MissileProjectile::GetKillOnCollision() const
+{
+	if (eImpactResult == IR_DESTROY)
 	{
-	unsigned __int64 v0 = apThis->u260 >> 0x26;
-	if (!((unsigned char)(v0) & 1) || apThis->u120 >= 3)
-	{
-	return 1;
+		unsigned __int64 v0 = uiFlags >> 0x26;
+		if (!((unsigned char)(v0) & 1) || u120 >= 3)
+		{
+			return true;
+		}
 	}
-	}
-	return 0;
+	return false;
 }
 }   // namespace f4m_140fc43b0
 
 // @f4 0x140fc43e0
 namespace f4m_140fc43e0 {
-struct Object;
-
-struct Object
+enum ImpactResult : int
 {
-	char pad00[0x2b8];
-	unsigned int u2b8;
+	IR_NONE = 0,
+	IR_DESTROY = 1,
+	IR_BOUNCE = 2,
+	IR_IMPALE = 3,
+	IR_STICK = 4,
+	IR_COUNT = 5,
 };
 
-unsigned char FUN_140fd0ca0();
-
-unsigned char FUN_140fc43e0(Object* apThis)
+class Projectile
 {
-	unsigned char r0 = FUN_140fd0ca0();
-	if (!(unsigned char)r0)
+public:
+	virtual bool GetAllowMovement() const;
+};
+
+class MissileProjectile : public Projectile
+{
+protected:
+	virtual bool GetAllowMovement() const;
+
+	char pad08[0x2b0];
+	ImpactResult eImpactResult;
+};
+
+// src: PC_PDB_2019 0x140fc43e0
+bool MissileProjectile::GetAllowMovement() const
+{
+	bool r0 = Projectile::GetAllowMovement();
+	if (!r0)
 	{
-	if (apThis->u2b8 != 3)
-	{
-	return (unsigned char)r0;
+		if (eImpactResult != IR_IMPALE)
+		{
+			return r0;
+		}
 	}
-	}
-	return 1;
+	return true;
 }
 }   // namespace f4m_140fc43e0
 
 // @f4 0x140fc46c0
 namespace f4m_140fc46c0 {
-uint64_t FUN_140fc46c0(uint64_t arg1)
+class MissileProjectile
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x260);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x260) = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
-    return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+protected:
+	virtual uint64_t Handle3DLoaded();
+
+	char pad08[0x258];
+	unsigned __int64 uiFlags; // 0x260
+};
+
+// src: PC_PDB_2019 0x140fc46c0
+uint64_t MissileProjectile::Handle3DLoaded()
+{
+	const uint64_t value1 = uiFlags;
+	uiFlags = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+	return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
 }
 }   // namespace f4m_140fc46c0
 
 // @f4 0x140fc46f0
 namespace f4m_140fc46f0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
+enum ImpactResult : int
 {
-    uint8_t pad0[0x270];
-    unsigned char m270;
-    uint8_t pad271[0x2f];
-    float m2a0;
-    float m2a4;
-    float m2a8;
-    uint8_t pad2ac[0xc];
-    unsigned char m2b8;
+    IR_NONE = 0,
+    IR_DESTROY = 1,
+    IR_BOUNCE = 2,
+    IR_IMPALE = 3,
+    IR_STICK = 4,
+    IR_COUNT = 5,
 };
 
-struct Object2
+class NiPoint3
 {
-    uint8_t pad0[0x8];
-    void* m8;
-    unsigned int m10;
-    int m14;
+public:
+    float x;
+    float y;
+    float z;
 };
 
-struct Object3
+class NiPoint4
 {
-    float m0;
-    float m4;
-    float m8;
+public:
+    float m_pt[4];
 };
 
-extern "C" void FUN_140fcd580(void*, void*);
-extern "C" void FUN_140d09f30(void*, void*, unsigned int, unsigned int);
-extern "C" void FUN_140d0a110(void*, unsigned int);
-extern "C" void FUN_140d09eb0(void*, void*, unsigned int, unsigned int, unsigned int);
-
-void FUN_140fc46f0(Object* apArg1, Object2* apArg2)
+class NiMatrix3
 {
-    FUN_140fcd580(apArg1, apArg2);
-    FUN_140d09f30(apArg2, &apArg1->m270, 0x30, 0);
-    unsigned int newSize = apArg2->m14 + 0xc;
-    float x = apArg1->m2a0;
-    float y = apArg1->m2a4;
-    float z = apArg1->m2a8;
-    if (newSize > apArg2->m10)
+public:
+    NiPoint4 m_pEntry[3];
+};
+
+struct BGSSaveLoadBuffer
+{
+    char* pBuffer;
+};
+
+class MissileProjectile;
+
+class BGSSaveGameBuffer
+{
+    friend class MissileProjectile;
+
+public:
+    void SaveData(const NiMatrix3* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
+
+protected:
+    void ExpandBuffer(unsigned int auiMinSize);
+
+public:
+    char pad00[0x8];
+    BGSSaveLoadBuffer Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+};
+
+class Projectile
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+};
+
+class MissileProjectile : public Projectile
+{
+protected:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    char pad08[0x268];
+    NiMatrix3 DismemberedLimbRotation;
+    NiPoint3 DismemberedLimbOffset;
+    char pad2ac[0xc];
+    ImpactResult eImpactResult;
+};
+
+// src: PC_PDB_2019 0x140fc46f0
+void MissileProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    Projectile::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(&DismemberedLimbRotation, 0x30, 0);
+    unsigned int newSize = apSaveGameBuffer->iBufferPosition + 0xc;
+    float x = DismemberedLimbOffset.x;
+    float y = DismemberedLimbOffset.y;
+    float z = DismemberedLimbOffset.z;
+    if (newSize > apSaveGameBuffer->iBufferSize)
     {
-        FUN_140d0a110(apArg2, newSize);
+        apSaveGameBuffer->ExpandBuffer(newSize);
     }
-    unsigned int oldSize = apArg2->m14;
-    Object3* dst = (Object3*)((uint8_t*)apArg2->m8 + oldSize);
-    (&dst->m0)[0] = x;
-    (&dst->m4)[0] = y;
-    (&dst->m8)[0] = z;
-    (&apArg2->m14)[0] = newSize;
-    FUN_140d09eb0(apArg2, &apArg1->m2b8, 4, 4, 0);
+    unsigned int oldSize = apSaveGameBuffer->iBufferPosition;
+    NiPoint3* dst = reinterpret_cast<NiPoint3*>(apSaveGameBuffer->Buffer.pBuffer + oldSize);
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+    apSaveGameBuffer->iBufferPosition = newSize;
+    apSaveGameBuffer->SaveDataEndian(&eImpactResult, 4, 4, 0);
 }
 }   // namespace f4m_140fc46f0
 
 // @f4 0x140fc47c0
 namespace f4m_140fc47c0 {
-struct SaveStream;
-struct Projectile;
-
-struct ProjectileLoadState
+enum ImpactResult : int
 {
-    uint8_t stateBlock[48];
-    float position[3];
-    float velocity[3];
-    uint32_t stateFlags;
+    IR_NONE = 0,
+    IR_DESTROY = 1,
+    IR_BOUNCE = 2,
+    IR_IMPALE = 3,
+    IR_STICK = 4,
+    IR_COUNT = 5,
 };
 
-void FUN_140fcdaa0(Projectile* projectile, SaveStream* stream);
-void FUN_140d06e60(SaveStream* stream, void* destination, uint32_t size);
-void FUN_140d06e20(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
-
-struct Projectile
+class NiPoint3
 {
-    ProjectileLoadState& LoadState()
-    {
-        const size_t stateOffset = 0x270;
-        return *reinterpret_cast<ProjectileLoadState*>(reinterpret_cast<char*>(this) + stateOffset);
-    }
-
-    void FUN_140fc47c0(SaveStream* stream);
+public:
+    float x;
+    float y;
+    float z;
 };
 
-void Projectile::FUN_140fc47c0(SaveStream* stream)
+class NiPoint4
 {
-    FUN_140fcdaa0(this, stream);
-    ProjectileLoadState& state = LoadState();
-    FUN_140d06e60(stream, state.stateBlock, sizeof(state.stateBlock));
-    FUN_140d06e20(stream, state.position, sizeof(state.position), sizeof(state.position[0]));
-    FUN_140d06e20(stream, &state.stateFlags, sizeof(state.stateFlags), sizeof(state.stateFlags));
+public:
+    float m_pt[4];
+};
+
+class NiMatrix3
+{
+public:
+    NiPoint4 m_pEntry[3];
+};
+
+class BGSLoadGameBuffer
+{
+public:
+    void LoadData(NiMatrix3* apData, unsigned int auiSize);
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+};
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
+
+class Projectile
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class MissileProjectile : public Projectile
+{
+protected:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0x268];
+    NiMatrix3 DismemberedLimbRotation;
+    NiPoint3 DismemberedLimbOffset;
+    char pad2ac[0xc];
+    ImpactResult eImpactResult;
+};
+
+// src: PC_PDB_2019 0x140fc47c0
+void MissileProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadData(&DismemberedLimbRotation, sizeof(DismemberedLimbRotation));
+    apLoadGameBuffer->LoadDataEndian(&DismemberedLimbOffset, sizeof(DismemberedLimbOffset), sizeof(float));
+    apLoadGameBuffer->LoadDataEndian(&eImpactResult, sizeof(eImpactResult), sizeof(eImpactResult));
 }
 }   // namespace f4m_140fc47c0
 
 // @f4 0x140fc4830
 namespace f4m_140fc4830 {
-void FUN_140fcdf10();
+class BGSLoadFormBuffer;
 
-void FUN_140fc4830(void)
+class Projectile
 {
-    FUN_140fcdf10();
-    return;
+public:
+	virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class MissileProjectile : public Projectile
+{
+protected:
+	virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fc4830
+void MissileProjectile::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+	Projectile::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fc4830
 
@@ -286,244 +425,478 @@ namespace f4m_140fc4840 {
 // marks it as waiting for its 3D.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
 class BGSLoadFormBuffer;
 class NiAVObject;
 
-// src: RTTI (Projectile); slots 0x10-0x458 are not used here and are named by their offsets.
+// src: RTTI (Projectile); slots 0x10-0x458 (except 0xA0) are not used here and are named by their offsets.
 class Projectile
 {
 public:
-    virtual ~Projectile();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8();
-    virtual void unknown1B0();
-    virtual void unknown1B8();
-    virtual void unknown1C0();
-    virtual void unknown1C8();
-    virtual void unknown1D0();
-    virtual void unknown1D8();
-    virtual void unknown1E0();
-    virtual void unknown1E8();
-    virtual void unknown1F0();
-    virtual void unknown1F8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
-    virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
-    virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2A0();
-    virtual void unknown2A8();
-    virtual void unknown2B0();
-    virtual void unknown2B8();
-    virtual void unknown2C0();
-    virtual void unknown2C8();
-    virtual void unknown2D0();
-    virtual void unknown2D8();
-    virtual void unknown2E0();
-    virtual void unknown2E8();
-    virtual void unknown2F0();
-    virtual void unknown2F8();
-    virtual void unknown300();
-    virtual void unknown308();
-    virtual void unknown310();
-    virtual void unknown318();
-    virtual void unknown320();
-    virtual void unknown328();
-    virtual void unknown330();
-    virtual void unknown338();
-    virtual void unknown340();
-    virtual void unknown348();
-    virtual void unknown350();
-    virtual void unknown358();
-    virtual void unknown360();
-    virtual void unknown368();
-    virtual void unknown370();
-    virtual void unknown378();
-    virtual void unknown380();
-    virtual void unknown388();
-    virtual void unknown390();
-    virtual void unknown398();
-    virtual void unknown3A0();
-    virtual void unknown3A8();
-    virtual void unknown3B0();
-    virtual void unknown3B8();
-    virtual void unknown3C0();
-    virtual void unknown3C8();
-    virtual void unknown3D0();
-    virtual void unknown3D8();
-    virtual void unknown3E0();
-    virtual void unknown3E8();
-    virtual void unknown3F0();
-    virtual void unknown3F8();
-    virtual void unknown400();
-    virtual void unknown408();
-    virtual void unknown410();
-    virtual void unknown418();
-    virtual void unknown420();
-    virtual void unknown428();
-    virtual void unknown430();
-    virtual void unknown438();
-    virtual void unknown440();
-    virtual void unknown448();
-    virtual void unknown450();
-    virtual void unknown458();
-    virtual NiAVObject* Get3D() const;                   // src: CommonLibF4 TESObjectREFRs.h, slot 8C
+	virtual ~Projectile();
+	virtual void unknownVirtual008();
+	virtual void unknown010();
+	virtual void unknown018();
+	virtual void unknown020();
+	virtual void unknown028();
+	virtual void unknown030();
+	virtual void unknown038();
+	virtual void unknown040();
+	virtual void unknown048();
+	virtual void unknown050();
+	virtual void unknown058();
+	virtual void unknown060();
+	virtual void unknown068();
+	virtual void unknown070();
+	virtual void unknown078();
+	virtual void unknown080();
+	virtual void unknown088();
+	virtual void unknown090();
+	virtual void unknown098();
+	virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+	virtual void unknown0A8();
+	virtual void unknown0B0();
+	virtual void unknown0B8();
+	virtual void unknown0C0();
+	virtual void unknown0C8();
+	virtual void unknown0D0();
+	virtual void unknown0D8();
+	virtual void unknown0E0();
+	virtual void unknown0E8();
+	virtual void unknown0F0();
+	virtual void unknown0F8();
+	virtual void unknown100();
+	virtual void unknown108();
+	virtual void unknown110();
+	virtual void unknown118();
+	virtual void unknown120();
+	virtual void unknown128();
+	virtual void unknown130();
+	virtual void unknown138();
+	virtual void unknown140();
+	virtual void unknown148();
+	virtual void unknown150();
+	virtual void unknown158();
+	virtual void unknown160();
+	virtual void unknown168();
+	virtual void unknown170();
+	virtual void unknown178();
+	virtual void unknown180();
+	virtual void unknown188();
+	virtual void unknown190();
+	virtual void unknown198();
+	virtual void unknown1A0();
+	virtual void unknown1A8();
+	virtual void unknown1B0();
+	virtual void unknown1B8();
+	virtual void unknown1C0();
+	virtual void unknown1C8();
+	virtual void unknown1D0();
+	virtual void unknown1D8();
+	virtual void unknown1E0();
+	virtual void unknown1E8();
+	virtual void unknown1F0();
+	virtual void unknown1F8();
+	virtual void unknown200();
+	virtual void unknown208();
+	virtual void unknown210();
+	virtual void unknown218();
+	virtual void unknown220();
+	virtual void unknown228();
+	virtual void unknown230();
+	virtual void unknown238();
+	virtual void unknown240();
+	virtual void unknown248();
+	virtual void unknown250();
+	virtual void unknown258();
+	virtual void unknown260();
+	virtual void unknown268();
+	virtual void unknown270();
+	virtual void unknown278();
+	virtual void unknown280();
+	virtual void unknown288();
+	virtual void unknown290();
+	virtual void unknown298();
+	virtual void unknown2A0();
+	virtual void unknown2A8();
+	virtual void unknown2B0();
+	virtual void unknown2B8();
+	virtual void unknown2C0();
+	virtual void unknown2C8();
+	virtual void unknown2D0();
+	virtual void unknown2D8();
+	virtual void unknown2E0();
+	virtual void unknown2E8();
+	virtual void unknown2F0();
+	virtual void unknown2F8();
+	virtual void unknown300();
+	virtual void unknown308();
+	virtual void unknown310();
+	virtual void unknown318();
+	virtual void unknown320();
+	virtual void unknown328();
+	virtual void unknown330();
+	virtual void unknown338();
+	virtual void unknown340();
+	virtual void unknown348();
+	virtual void unknown350();
+	virtual void unknown358();
+	virtual void unknown360();
+	virtual void unknown368();
+	virtual void unknown370();
+	virtual void unknown378();
+	virtual void unknown380();
+	virtual void unknown388();
+	virtual void unknown390();
+	virtual void unknown398();
+	virtual void unknown3A0();
+	virtual void unknown3A8();
+	virtual void unknown3B0();
+	virtual void unknown3B8();
+	virtual void unknown3C0();
+	virtual void unknown3C8();
+	virtual void unknown3D0();
+	virtual void unknown3D8();
+	virtual void unknown3E0();
+	virtual void unknown3E8();
+	virtual void unknown3F0();
+	virtual void unknown3F8();
+	virtual void unknown400();
+	virtual void unknown408();
+	virtual void unknown410();
+	virtual void unknown418();
+	virtual void unknown420();
+	virtual void unknown428();
+	virtual void unknown430();
+	virtual void unknown438();
+	virtual void unknown440();
+	virtual void unknown448();
+	virtual void unknown450();
+	virtual void unknown458();
+	virtual NiAVObject* Get3D() const;                   // src: CommonLibF4 TESObjectREFRs.h, slot 8C
 
-    void FUN_140fcdf70(BGSLoadFormBuffer* buffer);       // Projectile::FinishLoadGame, the base class's own
-
-    unsigned char unknown008[0x2B4];
-    bool waitingToInitialize3D;                          // src: CommonLibF4 Projectiles.h
+	unsigned char pad008[0x268];
 };
 
 // src: RTTI (MissileProjectile)
 class MissileProjectile : public Projectile
 {
-public:
-    void FUN_140fc4840(BGSLoadFormBuffer* buffer);
-    void FUN_140fc4a80();
+protected:
+	virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+	void Initialize3D();
+
+	unsigned char pad270[0x4c];
+	bool bWaitingToInitialize3D;
 };
 
-void MissileProjectile::FUN_140fc4840(BGSLoadFormBuffer* buffer)
+// src: PC_PDB_2019 0x140fc4840
+void MissileProjectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FUN_140fcdf70(buffer);
-    if (Get3D())
-        FUN_140fc4a80();
-    else
-        waitingToInitialize3D = true;
+	Projectile::FinishLoadGame(apLoadGameBuffer);
+	if (Get3D())
+		Initialize3D();
+	else
+		bWaitingToInitialize3D = true;
 }
 }   // namespace f4m_140fc4840
 
 // @f4 0x140fc4880
 namespace f4m_140fc4880 {
-// src: PC_PDB_2019 0x140fc4880 (declaration types; members are read and written at byte offsets)
-
-extern uint8_t DAT_1458d4f78[];
-uint8_t* FUN_141c93980(uint8_t*, uint8_t*, bool, bool);
-void FUN_140fce030(uint8_t*, uint8_t*);
-
-void FUN_140fc4880(uint8_t* self, uint8_t* a1)
+enum ImpactResult : int
 {
-    uint64_t t0;
-    uint64_t r1;
-    uint64_t t2;
-    uint64_t r3;
-    uint8_t* t4;
-    uint64_t t5;
-    uint64_t r6;
-    uint8_t* t7;
-    uint8_t* r8;
-    FUN_140fce030(self, a1);
-    t0 = *(uint64_t*)(self);
-    *(uint32_t*)(self + 0x2b8) = 0;
-    r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x460))(self);
-    if ((r1 != (uint64_t)0)) {
-        t2 = *(uint64_t*)(self);
-        r3 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460))(self);
-        t4 = *(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460);
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)r3);
-        r6 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20))(r3);
-        t7 = *(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20);
-        if ((r6 != (uint64_t)0)) {
-            r8 = FUN_141c93980((uint8_t*)r6, DAT_1458d4f78, true, true);
-            if (((uint64_t)r8 != (uint64_t)0)) {
-                ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r6) + 0x1e8))(r6, r8);
-                return;
-            } else {
-                return;
+    IR_NONE = 0,
+    IR_DESTROY = 1,
+    IR_BOUNCE = 2,
+    IR_IMPALE = 3,
+    IR_STICK = 4,
+    IR_COUNT = 5,
+};
+
+class BGSLoadFormBuffer;
+class BSFixedString;
+class NiNode;
+
+extern const BSFixedString DAT_1458d4f78;
+
+class NiAVObject
+{
+public:
+    virtual void Unknown000();
+    virtual void Unknown001();
+    virtual void Unknown002();
+    virtual void Unknown003();
+    virtual NiNode* IsNode(); // slot 4
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    virtual void Unknown005();
+    virtual void Unknown006();
+    virtual void Unknown007();
+    virtual void Unknown008();
+    virtual void Unknown009();
+    virtual void Unknown010();
+    virtual void Unknown011();
+    virtual void Unknown012();
+    virtual void Unknown013();
+    virtual void Unknown014();
+    virtual void Unknown015();
+    virtual void Unknown016();
+    virtual void Unknown017();
+    virtual void Unknown018();
+    virtual void Unknown019();
+    virtual void Unknown020();
+    virtual void Unknown021();
+    virtual void Unknown022();
+    virtual void Unknown023();
+    virtual void Unknown024();
+    virtual void Unknown025();
+    virtual void Unknown026();
+    virtual void Unknown027();
+    virtual void Unknown028();
+    virtual void Unknown029();
+    virtual void Unknown030();
+    virtual void Unknown031();
+    virtual void Unknown032();
+    virtual void Unknown033();
+    virtual void Unknown034();
+    virtual void Unknown035();
+    virtual void Unknown036();
+    virtual void Unknown037();
+    virtual void Unknown038();
+    virtual void Unknown039();
+    virtual void Unknown040();
+    virtual void Unknown041();
+    virtual void Unknown042();
+    virtual void Unknown043();
+    virtual void Unknown044();
+    virtual void Unknown045();
+    virtual void Unknown046();
+    virtual void Unknown047();
+    virtual void Unknown048();
+    virtual void Unknown049();
+    virtual void Unknown050();
+    virtual void Unknown051();
+    virtual void Unknown052();
+    virtual void Unknown053();
+    virtual void Unknown054();
+    virtual void Unknown055();
+    virtual void Unknown056();
+    virtual void Unknown057();
+    virtual void Unknown058();
+    virtual void Unknown059();
+    virtual void Unknown060();
+    virtual void Unknown061(NiAVObject*); // slot 61
+};
+
+class BSUtilities
+{
+public:
+    static NiAVObject* GetObjectByName(NiAVObject* apScene, const BSFixedString& aName, bool bTestScenegraph, bool abDefer);
+};
+
+class Projectile
+{
+public:
+    virtual void Unknown000();
+    virtual void Unknown001();
+    virtual void Unknown002();
+    virtual void Unknown003();
+    virtual void Unknown004();
+    virtual void Unknown005();
+    virtual void Unknown006();
+    virtual void Unknown007();
+    virtual void Unknown008();
+    virtual void Unknown009();
+    virtual void Unknown010();
+    virtual void Unknown011();
+    virtual void Unknown012();
+    virtual void Unknown013();
+    virtual void Unknown014();
+    virtual void Unknown015();
+    virtual void Unknown016();
+    virtual void Unknown017();
+    virtual void Unknown018();
+    virtual void Unknown019();
+    virtual void Unknown020();
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer); // slot 21
+    virtual void Unknown022();
+    virtual void Unknown023();
+    virtual void Unknown024();
+    virtual void Unknown025();
+    virtual void Unknown026();
+    virtual void Unknown027();
+    virtual void Unknown028();
+    virtual void Unknown029();
+    virtual void Unknown030();
+    virtual void Unknown031();
+    virtual void Unknown032();
+    virtual void Unknown033();
+    virtual void Unknown034();
+    virtual void Unknown035();
+    virtual void Unknown036();
+    virtual void Unknown037();
+    virtual void Unknown038();
+    virtual void Unknown039();
+    virtual void Unknown040();
+    virtual void Unknown041();
+    virtual void Unknown042();
+    virtual void Unknown043();
+    virtual void Unknown044();
+    virtual void Unknown045();
+    virtual void Unknown046();
+    virtual void Unknown047();
+    virtual void Unknown048();
+    virtual void Unknown049();
+    virtual void Unknown050();
+    virtual void Unknown051();
+    virtual void Unknown052();
+    virtual void Unknown053();
+    virtual void Unknown054();
+    virtual void Unknown055();
+    virtual void Unknown056();
+    virtual void Unknown057();
+    virtual void Unknown058();
+    virtual void Unknown059();
+    virtual void Unknown060();
+    virtual void Unknown061();
+    virtual void Unknown062();
+    virtual void Unknown063();
+    virtual void Unknown064();
+    virtual void Unknown065();
+    virtual void Unknown066();
+    virtual void Unknown067();
+    virtual void Unknown068();
+    virtual void Unknown069();
+    virtual void Unknown070();
+    virtual void Unknown071();
+    virtual void Unknown072();
+    virtual void Unknown073();
+    virtual void Unknown074();
+    virtual void Unknown075();
+    virtual void Unknown076();
+    virtual void Unknown077();
+    virtual void Unknown078();
+    virtual void Unknown079();
+    virtual void Unknown080();
+    virtual void Unknown081();
+    virtual void Unknown082();
+    virtual void Unknown083();
+    virtual void Unknown084();
+    virtual void Unknown085();
+    virtual void Unknown086();
+    virtual void Unknown087();
+    virtual void Unknown088();
+    virtual void Unknown089();
+    virtual void Unknown090();
+    virtual void Unknown091();
+    virtual void Unknown092();
+    virtual void Unknown093();
+    virtual void Unknown094();
+    virtual void Unknown095();
+    virtual void Unknown096();
+    virtual void Unknown097();
+    virtual void Unknown098();
+    virtual void Unknown099();
+    virtual void Unknown100();
+    virtual void Unknown101();
+    virtual void Unknown102();
+    virtual void Unknown103();
+    virtual void Unknown104();
+    virtual void Unknown105();
+    virtual void Unknown106();
+    virtual void Unknown107();
+    virtual void Unknown108();
+    virtual void Unknown109();
+    virtual void Unknown110();
+    virtual void Unknown111();
+    virtual void Unknown112();
+    virtual void Unknown113();
+    virtual void Unknown114();
+    virtual void Unknown115();
+    virtual void Unknown116();
+    virtual void Unknown0117();
+    virtual void Unknown118();
+    virtual void Unknown119();
+    virtual void Unknown120();
+    virtual void Unknown121();
+    virtual void Unknown122();
+    virtual void Unknown123();
+    virtual void Unknown124();
+    virtual void Unknown125();
+    virtual void Unknown126();
+    virtual void Unknown127();
+    virtual void Unknown128();
+    virtual void Unknown129();
+    virtual void Unknown130();
+    virtual void Unknown131();
+    virtual void Unknown132();
+    virtual void Unknown133();
+    virtual void Unknown134();
+    virtual void Unknown135();
+    virtual void Unknown136();
+    virtual void Unknown137();
+    virtual void Unknown138();
+    virtual void Unknown139();
+    virtual NiAVObject* Get3D() const; // slot 140
+};
+
+class MissileProjectile : public Projectile
+{
+protected:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0x2b0];
+    ImpactResult eImpactResult;
+};
+
+// src: PC_PDB_2019 0x140fc4880
+void MissileProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::Revert(apLoadGameBuffer);
+    eImpactResult = IR_NONE;
+    if (Get3D())
+    {
+        NiNode* p3D = Get3D()->IsNode();
+        if (p3D)
+        {
+            NiAVObject* pdismemberedLimb = BSUtilities::GetObjectByName(p3D, DAT_1458d4f78, true, true);
+            if (pdismemberedLimb)
+            {
+                p3D->Unknown061(pdismemberedLimb);
             }
-        } else {
-            return;
         }
-    } else {
-        return;
     }
 }
 }   // namespace f4m_140fc4880
 
 // @f4 0x140fc4910
 namespace f4m_140fc4910 {
-// The object reached through the projectile's slot at +0xe0.  src: reasoned name
-struct Node
+class BGSProjectile
 {
-    uint8_t  pad000[0xc0];
-    uint32_t fieldc0;   // +0xc0
+public:
+	uint8_t  pad000[0xc0];
+	uint32_t fieldc0;   // +0xc0
 };
 
-// Returns the object that holds the flags.  src: reasoned name
-extern "C" Node* FUN_140fce280(void* self);
-
-// Tests the flag at bit 13.  src: reasoned name
-bool FUN_140fc4910(void* self)
+class Projectile
 {
-    return ((FUN_140fce280(self)->fieldc0 & 0x2000) >> 13) ? true : false;
+public:
+	virtual ~Projectile();
+	BGSProjectile* GetProjectileBase() const;
+};
+
+class MissileProjectile : public Projectile
+{
+protected:
+	virtual bool ShouldReorient() const;
+};
+
+// Tests the flag at bit 13.
+// src: PC_PDB_2019 0x140fc4910
+bool MissileProjectile::ShouldReorient() const
+{
+	return ((GetProjectileBase()->fieldc0 & 0x2000) >> 13) ? true : false;
 }
 }   // namespace f4m_140fc4910
 

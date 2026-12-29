@@ -4,6 +4,7 @@
 
 
 // @f4 0x140c89a80
+// src: PC_PDB_2019 0x140c89a80
 namespace f4m_140c89a80 {
 extern float DAT_14372d9d0;
 extern float DAT_14372d9e8;
@@ -11,34 +12,36 @@ extern float DAT_14372d868;
 extern float DAT_14372d880;
 extern float DAT_14372d898;
 
-struct State_140c89a80
+class TelekinesisEffect
 {
+public:
     char pad00[0x98];
-    float value;        // 0x98
-    float level;        // 0x9c
-    char padA0[4];
-    uint32_t state;     // 0xa4
-    bool active;        // 0xa8
+    float fMoveVelocity;        // 0x98
+    float fThrowVelocity;       // 0x9c
+    char padA0[4];              // 0xa0
+    uint32_t eState;            // 0xa4
+    bool bThrow;                // 0xa8
 
-    void FUN_140c89a80(float dt);
+protected:
+    void AdjustMoveVelocity(float afSecondsElapsed);
 };
 
-void State_140c89a80::FUN_140c89a80(float dt)
+void TelekinesisEffect::AdjustMoveVelocity(float afSecondsElapsed)
 {
-    switch (state) {
+    switch (eState) {
     case 0:
-        if (value < DAT_14372d868)
-            value = DAT_14372d868;
-        value = DAT_14372d880 * dt + value;
-        if (value > DAT_14372d898)
-            value = DAT_14372d898;
+        if (fMoveVelocity < DAT_14372d868)
+            fMoveVelocity = DAT_14372d868;
+        fMoveVelocity = DAT_14372d880 * afSecondsElapsed + fMoveVelocity;
+        if (fMoveVelocity > DAT_14372d898)
+            fMoveVelocity = DAT_14372d898;
         break;
     case 1: {
-        value = 0.0f;
-        if (level < DAT_14372d9d0) {
-            level = DAT_14372d9e8 * dt + level;
-            if (!active)
-                active = level > 0.0f;
+        fMoveVelocity = 0.0f;
+        if (fThrowVelocity < DAT_14372d9d0) {
+            fThrowVelocity = DAT_14372d9e8 * afSecondsElapsed + fThrowVelocity;
+            if (!bThrow)
+                bThrow = fThrowVelocity > 0.0f;
         }
         break;
     }
@@ -47,43 +50,68 @@ void State_140c89a80::FUN_140c89a80(float dt)
 }   // namespace f4m_140c89a80
 
 // @f4 0x140c89b30
+// src: PC_PDB_2019 0x140c89b30
 namespace f4m_140c89b30 {
+class Actor;
+class MagicItem;
+class EffectItem;
+class PlayerCharacter;
+
 extern "C" void* DAT_1459d6fd0;
 extern "C" void* DAT_145aa4388;
 extern "C" int DAT_143787b78;
-extern "C" int FUN_140c8a250();
-extern "C" int FUN_14007bb40(void* fn);
+extern "C" const char *FUN_140c8a250(); // TelekinesisEffect::GetNoRecastString
+extern "C" unsigned int FUN_14007bb40(const char *(*apNoCastStringFunction)(void)); // MagicSystem::RegisterNoCastReason
 
-struct Cls_140c89b30 {
-    uint8_t unk00[0x40];
-    float unk40;
+class MagicCaster {
+public:
+  virtual void v00();
+  virtual void v01();
+  virtual void v02();
+  virtual void v03();
+  virtual void v04();
+  virtual void v05();
+  virtual void v06();
+  virtual void v07();
+  virtual void v08();
+  virtual void v09();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual Actor *GetCasterAsActor(); // slot 13
+  uint8_t unk08[0x38];
+  float fNextTargetUpdate; // 0x40
 };
 
-extern "C" bool FUN_140c89b30(Cls_140c89b30* self, uint32_t a2, uint32_t a3, int* out)
+class TelekinesisEffect {
+public:
+  static bool CheckCastFunction(MagicCaster *apCaster, MagicItem * /*apSpell*/, EffectItem * /*apEffect*/, unsigned int &auiReason);
+};
+
+bool TelekinesisEffect::CheckCastFunction(MagicCaster *apCaster, MagicItem * /*apSpell*/, EffectItem * /*apEffect*/, unsigned int &auiReason)
 {
-    if (self == nullptr) {
-        return false;
-    }
-    if (self->unk40 != 0.0f) {
-        return true;
-    }
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* rax = reinterpret_cast<void*(*)(Cls_140c89b30*)>(vtbl[0xd])(self);
-    if (rax == nullptr) {
-        return false;
-    }
-    if (rax == DAT_1459d6fd0) {
-        void* p = DAT_145aa4388;
-        if (*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p) + 0xb48) == 0) {
-            return true;
-        }
-    }
-    int eax = DAT_143787b78;
-    if (eax == -1) {
-        eax = FUN_14007bb40(reinterpret_cast<void*>(&FUN_140c8a250));
-        DAT_143787b78 = eax;
-    }
-    *out = eax;
+  if (apCaster == nullptr) {
     return false;
+  }
+  if (apCaster->fNextTargetUpdate != 0.0f) {
+    return true;
+  }
+  Actor *pcasterActor = apCaster->GetCasterAsActor();
+  if (pcasterActor == nullptr) {
+    return false;
+  }
+  if ((void *)pcasterActor == DAT_1459d6fd0) {
+    uint8_t *p = reinterpret_cast<uint8_t *>(DAT_145aa4388);
+    if (*reinterpret_cast<int *>(p + 0xb48) == 0) {
+      return true;
+    }
+  }
+  int eax = DAT_143787b78;
+  if (eax == -1) {
+    eax = (int)FUN_14007bb40(&FUN_140c8a250);
+    DAT_143787b78 = eax;
+  }
+  auiReason = (unsigned int)eax;
+  return false;
 }
 }   // namespace f4m_140c89b30

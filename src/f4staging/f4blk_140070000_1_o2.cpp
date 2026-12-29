@@ -242,83 +242,142 @@ ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::ConcreteObjectFormFactory(c
 
 // @f4 0x140071300
 namespace f4m_140071300 {
-struct S1300 {
-    uint64_t a00, a08, a10, a18;
-    uint16_t a20;
-    char pad22[6];
-    uint64_t a28;
-    uint32_t a30;
-    char pad34[4];
-    uint64_t a38, a40, a48, a50, a58;
-    uint32_t a60;
-    char pad64[4];
-    uint64_t a68, a70, a78;
-    uint32_t a80, a84;
-    uint64_t a88, a90, a98, aA0;
-    uint32_t aA8;
-    char padAC[4];
-    uint64_t aB0;
-    uint32_t aB8;
-    char padBC[4];
-    uint64_t aC0, aC8, aD0, aD8, aE0, aE8;
-    uint64_t aF0;
-    uint32_t aF8;
+class ActorValueInfo;
+class TESObjectLIGH;
+class TESEffectShader;
+class BGSProjectile;
+class BGSExplosion;
+class BGSArtObject;
+class BGSImpactDataSet;
+class BGSDualCastData;
+class BGSReferenceEffect;
+class SpellItem;
+class TESImageSpaceModifier;
+class BGSPerk;
+
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+}
+
+namespace MagicSystem {
+enum CastingType : int;
+enum Delivery : int;
+}
+
+enum SOUND_LEVEL : int;
+
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        unsigned int iFlags;
+        float fBaseCost;
+        TESForm* pAssociatedForm;
+        ActorValueInfo* pAssociatedSkill;
+        ActorValueInfo* pResistVariable;
+        short iNumCounterEffects;
+        TESObjectLIGH* pLight;
+        float fTaperWeight;
+        TESEffectShader* pEffectShader;
+        TESEffectShader* pEnchantEffect;
+        int iMinimumSkill;
+        int iSpellmakingArea;
+        float fSpellmakingChargeTime;
+        float fTaperCurve;
+        float fTaperDuration;
+        float fSecondaryAVWeight;
+        EffectArchetypes::ArchetypeID eArchetype;
+        ActorValueInfo* pPrimaryAV;
+        BGSProjectile* pProjectileBase;
+        BGSExplosion* pExplosion;
+        MagicSystem::CastingType eCastingType;
+        MagicSystem::Delivery eDelivery;
+        ActorValueInfo* pSecondaryAV;
+        BGSArtObject* pCastingArt;
+        BGSArtObject* pHitEffectArt;
+        BGSImpactDataSet* pImpactDataSet;
+        float fSkillUsageMult;
+        BGSDualCastData* pDualCastData;
+        float fDualCastScale;
+        BGSArtObject* pEnchantEffectArt;
+        BGSReferenceEffect* pHitVisuals;
+        BGSReferenceEffect* pEnchantVisuals;
+        SpellItem* pEquipAbility;
+        TESImageSpaceModifier* pImageSpaceMod;
+        BGSPerk* pPerk;
+        SOUND_LEVEL eCastingSoundLevel;
+        float fAIScore;
+        float fAIDelayTime;
+
+        EffectSettingData();
+    };
 };
 
-S1300* FUN_140071300(S1300* self)
+// src: PC_PDB_2019 0x140071300
+EffectSetting::EffectSettingData::EffectSettingData()
+    : iFlags(0)
+    , fBaseCost(0.0f)
+    , pAssociatedForm(nullptr)
+    , pAssociatedSkill(nullptr)
+    , pResistVariable(nullptr)
+    , iNumCounterEffects(0)
+    , pLight(nullptr)
+    , fTaperWeight(0.0f)
+    , pEffectShader(nullptr)
+    , pEnchantEffect(nullptr)
+    , iMinimumSkill(0)
+    , iSpellmakingArea(0)
+    , fSpellmakingChargeTime(0.0f)
+    , fTaperCurve(0.0f)
+    , fTaperDuration(0.0f)
+    , fSecondaryAVWeight(0.0f)
+    , eArchetype(static_cast<EffectArchetypes::ArchetypeID>(0))
+    , pPrimaryAV(nullptr)
+    , pProjectileBase(nullptr)
+    , pExplosion(nullptr)
+    , eCastingType(static_cast<MagicSystem::CastingType>(3))
+    , eDelivery(static_cast<MagicSystem::Delivery>(5))
+    , pSecondaryAV(nullptr)
+    , pCastingArt(nullptr)
+    , pHitEffectArt(nullptr)
+    , pImpactDataSet(nullptr)
+    , fSkillUsageMult(0.0f)
+    , pDualCastData(nullptr)
+    , fDualCastScale(1.0f)
+    , pEnchantEffectArt(nullptr)
+    , pHitVisuals(nullptr)
+    , pEnchantVisuals(nullptr)
+    , pEquipAbility(nullptr)
+    , pImageSpaceMod(nullptr)
+    , pPerk(nullptr)
+    , eCastingSoundLevel(static_cast<SOUND_LEVEL>(1))
+    , fAIScore(0.0f)
+    , fAIDelayTime(0.0f)
 {
-    self->a80 = 3;
-    self->a84 = 5;
-    self->a00 = 0;
-    self->a08 = 0;
-    self->a10 = 0;
-    self->a18 = 0;
-    self->a20 = 0;
-    self->a28 = 0;
-    self->a30 = 0;
-    self->a38 = 0;
-    self->a40 = 0;
-    self->a48 = 0;
-    self->a50 = 0;
-    self->a58 = 0;
-    self->a60 = 0;
-    self->a68 = 0;
-    self->a70 = 0;
-    self->a78 = 0;
-    self->a88 = 0;
-    self->a90 = 0;
-    self->a98 = 0;
-    self->aA0 = 0;
-    self->aA8 = 0;
-    self->aB0 = 0;
-    self->aC0 = 0;
-    self->aC8 = 0;
-    self->aD0 = 0;
-    self->aD8 = 0;
-    self->aE0 = 0;
-    self->aE8 = 0;
-    self->aF8 = 0;
-    self->aB8 = 0x3f800000u;
-    self->aF0 = 1;
-    return self;
 }
 }   // namespace f4m_140071300
 
 // @f4 0x1400713d0
 namespace f4m_1400713d0 {
-// src: reasoned name (stores an id and a pointer into a node and returns it)
-struct TaggedNode
-{
-    int unk00;
-    int unk04;
-    void* unk08;
+namespace MagicSystem {
+enum SoundID : int;
+}
+class BGSSoundDescriptorForm;
+
+class EffectSetting {
+public:
+    struct SoundPair {
+        MagicSystem::SoundID eID;
+        BGSSoundDescriptorForm* pSound;
+
+        SoundPair(MagicSystem::SoundID aeID, BGSSoundDescriptorForm* apSound);
+    };
 };
 
-TaggedNode* FUN_1400713d0(TaggedNode* node, int id, void* payload)
+// src: PC_PDB_2019 0x1400713d0
+EffectSetting::SoundPair::SoundPair(MagicSystem::SoundID aeID, BGSSoundDescriptorForm* apSound)
+    : eID(aeID)
+    , pSound(apSound)
 {
-    node->unk00 = id;
-    node->unk08 = payload;
-    return node;
 }
 }   // namespace f4m_1400713d0
 
@@ -643,8 +702,17 @@ void* EffectSetting::FUN_1400717e0(unsigned int flags)
 
 // @f4 0x140071840
 namespace f4m_140071840 {
-// Always false (a trivial override).
-bool FUN_140071840()
+class TESObjectREFR;
+class TESBoundObject;
+
+class TESForm {
+public:
+    virtual bool Activate(TESObjectREFR*, TESObjectREFR*, TESBoundObject*, int);
+};
+
+// src: PC_PDB_2019 0x140071840
+// Always returns false.
+bool TESForm::Activate(TESObjectREFR*, TESObjectREFR*, TESBoundObject* /*apObjectToGet*/, int /*aiCount*/)
 {
     return false;
 }
@@ -802,14 +870,17 @@ EffectSetting* ConcreteFormFactory<EffectSetting, static_cast<ENUM_FORM_ID>(21)>
 
 // @f4 0x140071a30
 namespace f4m_140071a30 {
-// EffectSetting, virtual function slot 7. src: RTTI
-class EffectSetting {
-public:
-    virtual int FUN_140071a30();
+class BGSKeyword;
+
+class BGSKeywordForm {
+protected:
+    virtual BGSKeyword* GetDefaultKeyword() const;
 };
 
-int EffectSetting::FUN_140071a30() {
-    return 0;
+// src: PC_PDB_2019 0x140071a30
+BGSKeyword* BGSKeywordForm::GetDefaultKeyword() const
+{
+    return nullptr;
 }
 }   // namespace f4m_140071a30
 
@@ -842,12 +913,16 @@ void *FUN_140071a50(Holder *self)
 
 // @f4 0x140071a60
 namespace f4m_140071a60 {
-class EffectSetting;
+class BGSExplosion {
+public:
+    bool GetHandlesMagicFindTargets() const;
+};
 
-uint32_t FUN_140071a60(const EffectSetting* setting)
+// src: PC_PDB_2019 0x140071a60
+bool BGSExplosion::GetHandlesMagicFindTargets() const
 {
-    uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134);
-    return (flags >> 7) & 1;
+    uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x134);
+    return ((flags >> 7) & 1) != 0;
 }
 }   // namespace f4m_140071a60
 
@@ -862,25 +937,38 @@ void* FUN_140071a70(void* object)
 
 // @f4 0x140071a80
 namespace f4m_140071a80 {
-struct HolderB
-{
-    uint64_t unk00;
-    void*    unk08;
+class TESBoundObject;
+
+class BGSMenuDisplayObject {
+public:
+    virtual TESBoundObject* GetMenuDisplayObject() const;
+
+    TESBoundObject* pMenuDispObject;
 };
 
-void* FUN_140071a80(HolderB* self)
+// src: PC_PDB_2019 0x140071a80
+TESBoundObject* BGSMenuDisplayObject::GetMenuDisplayObject() const
 {
-    return self->unk08;
+    return pMenuDispObject;
 }
 }   // namespace f4m_140071a80
 
 // @f4 0x140071a90
 namespace f4m_140071a90 {
-class EffectSetting;
+class BGSProjectile {
+public:
+    enum BGSProjectileFlags : int {
+        MOTIONTYPES = 0x7f0000,
+    };
 
-uint32_t FUN_140071a90(const EffectSetting* setting)
+    BGSProjectileFlags GetMotionType() const;
+};
+
+// src: PC_PDB_2019 0x140071a90
+BGSProjectile::BGSProjectileFlags BGSProjectile::GetMotionType() const
 {
-    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0xc0) & 0x7f0000;
+    return static_cast<BGSProjectileFlags>(
+        *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0xc0) & MOTIONTYPES);
 }
 }   // namespace f4m_140071a90
 
@@ -926,8 +1014,22 @@ void* FUN_140071ac0(HolderD* self)
 
 // @f4 0x140071ad0
 namespace f4m_140071ad0 {
-// Returns zero.
-int FUN_140071ad0() { return 0; }
+namespace BGSMod {
+namespace Template {
+class Items;
+}
+}
+
+class TESForm {
+public:
+    virtual BGSMod::Template::Items* GetObjectTemplate();
+};
+
+// src: PC_PDB_2019 0x140071ad0
+BGSMod::Template::Items* TESForm::GetObjectTemplate()
+{
+    return nullptr;
+}
 }   // namespace f4m_140071ad0
 
 // @f4 0x140071ae0
@@ -944,45 +1046,68 @@ OBJECT_TYPE GetEffectSettingFactoryObjectType(const IFormFactory*)
 
 // @f4 0x140071af0
 namespace f4m_140071af0 {
-// Returns zero.
-int FUN_140071af0() { return 0; }
+class BGSPreviewTransform;
+
+class TESForm {
+public:
+    virtual BGSPreviewTransform* GetPreviewTransform();
+};
+
+// src: PC_PDB_2019 0x140071af0
+BGSPreviewTransform* TESForm::GetPreviewTransform()
+{
+    return nullptr;
+}
 }   // namespace f4m_140071af0
 
 // @f4 0x140071b00
 namespace f4m_140071b00 {
+class TESForm {
+public:
+    virtual unsigned int GetRefCount() const;
+};
+
+// src: PC_PDB_2019 0x140071b00
 // Returns zero.
-int FUN_140071b00() { return 0; }
+unsigned int TESForm::GetRefCount() const
+{
+    return 0;
+}
 }   // namespace f4m_140071b00
 
 // @f4 0x140071b10
 namespace f4m_140071b10 {
-// Object with an optional attachment at 0xf8 and a value at 0xcc that only counts while attached.
-struct AttachedValueOwner
-{
-    uint8_t header[0xcc];
-    float value;       // 0xcc
-    uint8_t padd0[0x28];
-    void* attachment;  // 0xf8
+class EffectSetting {
+public:
+    char pad00[0xcc];
+    float unkCC;
+    char padD0[0x28];
+    void* unkF8;
 
-    float FUN_140071b10() const;
+    float GetSecondaryAVWeight() const;
 };
 
-// Returns the value when something is attached, otherwise zero.
-float AttachedValueOwner::FUN_140071b10() const
+// src: PC_PDB_2019 0x140071b10
+float EffectSetting::GetSecondaryAVWeight() const
 {
-    if (attachment)
-        return value;
+    if (unkF8)
+        return unkCC;
     return 0.0f;
 }
 }   // namespace f4m_140071b10
 
 // @f4 0x140071b30
 namespace f4m_140071b30 {
-class EffectSetting;
 class BGSSoundTagComponent;
 
+class TESForm {
+public:
+    virtual BGSSoundTagComponent* GetSoundTagComponent();
+};
+
+// src: PC_PDB_2019 0x140071b30
 // src: RTTI and CommonLibF4, TESForm::GetSoundTagComponent, slot 0x46.
-extern "C" BGSSoundTagComponent* FUN_140071b30(EffectSetting*)
+BGSSoundTagComponent* TESForm::GetSoundTagComponent()
 {
     return nullptr;
 }
@@ -990,68 +1115,160 @@ extern "C" BGSSoundTagComponent* FUN_140071b30(EffectSetting*)
 
 // @f4 0x140071b40
 namespace f4m_140071b40 {
-struct SB40 { char pad[0x70]; uint32_t f70; char pad2[0xc4 - 0x74]; float fC4; };
-
-float FUN_140071B40(SB40* self)
+class EffectSetting
 {
-    if (!(self->f70 & 0x600)) return self->fC4;
+public:
+    enum EffectFlag : int
+    {
+        NO_DURATION = 0x200,
+        NO_MAGNITUDE = 0x400,
+    };
+
+    struct EffectSettingData
+    {
+        unsigned int iFlags;      // 0x00
+        char pad04[0x54 - 0x04];
+        float fTaperCurve;        // 0x54
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    float GetTaperCurve() const;
+};
+
+// src: PC_PDB_2019 0x140071b40
+float EffectSetting::GetTaperCurve() const
+{
+    if (!(data.iFlags & (NO_DURATION | NO_MAGNITUDE)))
+        return data.fTaperCurve;
     return 0.0f;
 }
 }   // namespace f4m_140071b40
 
 // @f4 0x140071b60
 namespace f4m_140071b60 {
-struct SB60 { char pad[0x70]; uint32_t f70; char pad2[0xc8 - 0x74]; float fC8; };
-
-float FUN_140071B60(SB60* self)
+class EffectSetting
 {
-    if (!(self->f70 & 0x600)) return self->fC8;
+public:
+    enum EffectFlag : int
+    {
+        NO_DURATION = 0x200,
+        NO_MAGNITUDE = 0x400,
+    };
+
+    struct EffectSettingData
+    {
+        unsigned int iFlags;      // 0x00
+        char pad04[0x58 - 0x04];
+        float fTaperDuration;     // 0x58
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    float GetTaperDuration() const;
+};
+
+// src: PC_PDB_2019 0x140071b60
+float EffectSetting::GetTaperDuration() const
+{
+    if (!(data.iFlags & (NO_DURATION | NO_MAGNITUDE)))
+        return data.fTaperDuration;
     return 0.0f;
 }
 }   // namespace f4m_140071b60
 
 // @f4 0x140071b80
 namespace f4m_140071b80 {
-struct SB80 { char pad[0x70]; uint32_t f70; char pad2[0xa0 - 0x74]; float fA0; };
-
-float FUN_140071B80(SB80* self)
+class EffectSetting
 {
-    if (!(self->f70 & 0x600)) return self->fA0;
+public:
+    enum EffectFlag : int
+    {
+        NO_DURATION = 0x200,
+        NO_MAGNITUDE = 0x400,
+    };
+
+    struct EffectSettingData
+    {
+        unsigned int iFlags;      // 0x00
+        char pad04[0x30 - 0x04];
+        float fTaperWeight;       // 0x30
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    float GetTaperWeight() const;
+};
+
+// src: PC_PDB_2019 0x140071b80
+float EffectSetting::GetTaperWeight() const
+{
+    if (!(data.iFlags & (NO_DURATION | NO_MAGNITUDE)))
+        return data.fTaperWeight;
     return 0.0f;
 }
 }   // namespace f4m_140071b80
 
 // @f4 0x140071ba0
 namespace f4m_140071ba0 {
-class EffectSetting;
+class BGSExplosion {
+public:
+    enum EXPLOSION_TYPE : int;
 
-uint32_t FUN_140071ba0(const EffectSetting* setting)
+    EXPLOSION_TYPE GetType() const;
+};
+
+// src: PC_PDB_2019 0x140071ba0
+BGSExplosion::EXPLOSION_TYPE BGSExplosion::GetType() const
 {
-    uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134);
-    return (flags >> 7) & 1;
+    uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x134);
+    return static_cast<EXPLOSION_TYPE>((flags >> 7) & 1);
 }
 }   // namespace f4m_140071ba0
 
 // @f4 0x140071bb0
 namespace f4m_140071bb0 {
-bool FUN_14006c3c0(uint32_t index, uint32_t mask);
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+bool IsFlagSet(ArchetypeID, unsigned int);
+}
 
-struct Object140071bb0 {
-    uint8_t unk000[0xd0];
-    uint32_t typeIndex;
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        char pad00[0x60];
+        EffectArchetypes::ArchetypeID eArchetype; // 0x60
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    bool IsAssociatedActorValueUsed() const;
 };
 
-// Whether the entry this object's type index points at has flag 2 set.
-bool FUN_140071bb0(Object140071bb0* object)
+// src: PC_PDB_2019 0x140071bb0
+// Whether this effect's archetype has flag 2 set.
+bool EffectSetting::IsAssociatedActorValueUsed() const
 {
-    return FUN_14006c3c0(object->typeIndex, 2);
+    return EffectArchetypes::IsFlagSet(data.eArchetype, 2);
 }
 }   // namespace f4m_140071bb0
 
 // @f4 0x140071bc0
 namespace f4m_140071bc0 {
-// Always false (a trivial override).
-bool FUN_140071bc0()
+class TESForm {
+public:
+    virtual bool IsBoundObject() const;
+};
+
+// src: PC_PDB_2019 0x140071bc0
+// Always returns false.
+bool TESForm::IsBoundObject() const
 {
     return false;
 }
@@ -1059,21 +1276,41 @@ bool FUN_140071bc0()
 
 // @f4 0x140071bd0
 namespace f4m_140071bd0 {
-class EffectSetting;
+class BGSDualCastData {
+public:
+    enum Flags : int;
 
-bool FUN_140071bd0(const EffectSetting* setting, uint32_t mask)
+    bool IsFlagSet(Flags aeFlag) const;
+};
+
+// src: PC_PDB_2019 0x140071bd0
+bool BGSDualCastData::IsFlagSet(Flags aeFlag) const
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x90) & mask) != 0;
+    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x90) & aeFlag) != 0;
 }
 }   // namespace f4m_140071bd0
 
 // @f4 0x140071be0
 namespace f4m_140071be0 {
-class EffectSetting;
+struct BGSExplosionData {
+    char pad00[0x5c];
+    unsigned int uiFlags;
+};
 
-bool FUN_140071be0(const EffectSetting* setting, uint32_t mask)
+class BGSExplosion {
+public:
+    enum BGSExplosionFlags : int;
+
+    // src: PC_PDB_2019 0x140071be0
+    bool IsFlagSet(BGSExplosionFlags aeFlag) const;
+
+    char pad00[0xd8];
+    BGSExplosionData Data;
+};
+
+bool BGSExplosion::IsFlagSet(BGSExplosionFlags aeFlag) const
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134) & mask) != 0;
+    return (this->Data.uiFlags & aeFlag) != 0;
 }
 }   // namespace f4m_140071be0
 
@@ -1091,20 +1328,44 @@ bool HasAllEffectFlags(const EffectSetting* setting, uint32_t mask)
 
 // @f4 0x140071c00
 namespace f4m_140071c00 {
-class EffectSetting;
-extern uint32_t FUN_14006c410(uint32_t archetype);
+enum ENUM_FORM_ID : int;
+class EffectArchetypes {
+public:
+    enum ArchetypeID : int;
+    static ENUM_FORM_ID GetAssociatedFormType(ArchetypeID aeID);
+};
 
-bool FUN_140071c00(const EffectSetting* setting)
+struct EffectSettingData {
+    char pad00[0x60];
+    EffectArchetypes::ArchetypeID eArchetype;
+};
+
+class EffectSetting {
+public:
+    // src: PC_PDB_2019 0x140071c00
+    bool IsKeywordUsed() const;
+
+    char pad00[0x70];
+    EffectSettingData data;
+};
+
+bool EffectSetting::IsKeywordUsed() const
 {
-    uint32_t archetype = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0xd0);
-    return FUN_14006c410(archetype) == 4;
+    EffectArchetypes::ArchetypeID archetype = this->data.eArchetype;
+    return EffectArchetypes::GetAssociatedFormType(archetype) == 4;
 }
 }   // namespace f4m_140071c00
 
 // @f4 0x140071c20
 namespace f4m_140071c20 {
+class TESForm {
+public:
+    // src: PC_PDB_2019 0x140071c20
+    virtual bool IsObject() const;
+};
+
 // Always false (a trivial override).
-bool FUN_140071c20()
+bool TESForm::IsObject() const
 {
     return false;
 }
@@ -1112,9 +1373,28 @@ bool FUN_140071c20()
 
 // @f4 0x140071c30
 namespace f4m_140071c30 {
-bool FUN_140071c30(const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint32_t *>(bytes + 0xd0) == 5;
+class EffectArchetypes {
+public:
+    enum ArchetypeID : int;
+};
+
+struct EffectSettingData {
+    char pad00[0x60];
+    EffectArchetypes::ArchetypeID eArchetype;
+};
+
+class EffectSetting {
+public:
+    // src: PC_PDB_2019 0x140071c30
+    bool IsSecondaryActorValueUsed() const;
+
+    char pad00[0x70];
+    EffectSettingData data;
+};
+
+bool EffectSetting::IsSecondaryActorValueUsed() const
+{
+    return this->data.eArchetype == 5;
 }
 }   // namespace f4m_140071c30
 
@@ -1135,16 +1415,30 @@ int FUN_140071C40(Node* p)
 
 // @f4 0x140071c60
 namespace f4m_140071c60 {
+class TESFile;
+class TESForm {
+public:
+    // src: PC_PDB_2019 0x140071c60
+    virtual void LoadObjectBound(TESFile* __formal);
+};
+
 // Does nothing (an empty override or callback).
-void FUN_140071c60()
+void TESForm::LoadObjectBound(TESFile* /*__formal*/)
 {
 }
 }   // namespace f4m_140071c60
 
 // @f4 0x140071c70
 namespace f4m_140071c70 {
+class TESFile;
+class TESForm {
+public:
+    // src: PC_PDB_2019 0x140071c70
+    virtual void LoadPreviewTransform(TESFile* __formal);
+};
+
 // Does nothing (an empty override or callback).
-void FUN_140071c70()
+void TESForm::LoadPreviewTransform(TESFile* /*__formal*/)
 {
 }
 }   // namespace f4m_140071c70

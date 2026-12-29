@@ -5,20 +5,44 @@
 
 // @f4 0x140c53360
 namespace f4m_140c53360 {
+namespace MagicSystem {
+enum CastingSource : int;
+
+enum CannotCastReason : int
+{
+    NOCAST_OK = 0,
+    NOCAST_MAGICKA = 1,
+    NOCAST_POWERUSED = 2,
+    NOCAST_RANGEDUNDERWATER = 3,
+    NOCAST_MULTIPLECAST = 4,
+    NOCAST_ITEM_CHARGE = 5,
+    NOCAST_CASTWHILESHOUTING = 6,
+    NOCAST_SHOUTWHILECASTING = 7,
+    NOCAST_SHOUTWHILERECOVERING = 8,
+    NOCAST_CUSTOMREASON_START = 0x64,
+};
+}
+
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+bool IsFlagSet(ArchetypeID archetype, unsigned int flag);
+}
+
 struct ActorValueInfo;
-struct EntryRecord;
+class SpellItem;
+struct EffectItem;
 
 struct ActorValueOwner
 {
-    float GetValue(ActorValueInfo* value)
+    float GetValue(const ActorValueInfo* value)
     {
-        typedef float (*Getter)(ActorValueOwner*, ActorValueInfo*);
+        typedef float (*Getter)(ActorValueOwner*, const ActorValueInfo*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x8 / sizeof(Getter)](this, value);
     }
-    float GetBaseValue(ActorValueInfo* value)
+    float GetBaseValue(const ActorValueInfo* value)
     {
-        typedef float (*Getter)(ActorValueOwner*, ActorValueInfo*);
+        typedef float (*Getter)(ActorValueOwner*, const ActorValueInfo*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x18 / sizeof(Getter)](this, value);
     }
@@ -29,141 +53,210 @@ struct ActorHeader
     uint8_t data[0x58];
 };
 
-struct Actor : ActorHeader, ActorValueOwner
+class Actor : public ActorHeader, public ActorValueOwner
 {
+public:
+    unsigned char WhoIsCasting();
+    bool IsInCastPowerList(SpellItem* spell) const;
 };
 
-struct ObjectReference
+struct EffectItemList
 {
-    uint8_t header[0x98];
-    EntryRecord** entries;
-    uint64_t unknownA0;
-    uint32_t entryCount;
+    EffectItem** entries;
+    uint64_t unknown08;
+    uint32_t count;
+};
+
+class MagicItem
+{
+public:
+    uint8_t pad00[0x98];
+    EffectItemList listOfEffects;   // 0x98
 
     int32_t State()
     {
-        typedef int32_t (*Getter)(ObjectReference*);
+        typedef int32_t (*Getter)(MagicItem*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x338 / sizeof(Getter)](this);
     }
     int32_t Mode()
     {
-        typedef int32_t (*Getter)(ObjectReference*);
+        typedef int32_t (*Getter)(MagicItem*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x348 / sizeof(Getter)](this);
     }
     bool IsLocked()
     {
-        typedef bool (*Getter)(ObjectReference*);
+        typedef bool (*Getter)(MagicItem*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x388 / sizeof(Getter)](this);
     }
+    float GetCost(Actor* actor) const;
 };
 
-struct EntryTarget
+struct EffectSettingData
 {
-    uint8_t header[0xd0];
-    uint32_t flags;
-    uint8_t unknownD4[0x20];
-    uint32_t ownerIndex;
+    uint8_t pad00[0x60];
+    EffectArchetypes::ArchetypeID eArchetype; // 0x60
+    uint8_t pad64[0x20];
+    uint32_t eDelivery;                        // 0x84
 };
 
-struct EntryRecord
+struct EffectSetting
+{
+    uint8_t pad00[0x70];
+    EffectSettingData data; // 0x70
+};
+
+struct EffectItem
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    EntryTarget* target;
+    EffectSetting* pEffectSetting; // 0x10
 };
 
-struct Settings
+struct ActorValue
 {
-    uint8_t header[0x28];
-    ActorValueInfo* value;
+    uint8_t pad00[0x28];
+    ActorValueInfo* pALCHEMY; // 0x28
 };
 
-struct ActorMagicCaster
+template <typename T>
+class BSTSingletonImplicit
 {
-    void* vtable;
-    uint8_t unknown08[0x20];
-    ObjectReference* defaultReference;
-    int32_t requirementType;
-    uint8_t unknown34[0x84];
-    Actor* actor;
-    uint8_t unknownC0[0x34];
-    uint32_t slot;
-    uint32_t flags;
+public:
+    static T& QInstance();
+};
 
-    bool IsInactive() const { return (flags >> 1) & 1; }
+class MagicCaster
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual bool CheckCast(MagicItem* reference, bool useBonus, float* value, MagicSystem::CannotCastReason* reason, bool useBase);
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual bool GetIsDualCasting() const;
 
-    bool UsesBonus()
+    uint8_t pad08[0x20];
+    MagicItem* pCurrentSpell; // 0x28
+    int32_t eState;           // 0x30
+    uint8_t pad34[0x14];
+};
+
+class ActorMagicCaster : public MagicCaster
+{
+public:
+    enum Flags : int
     {
-        typedef bool (*Getter)(ActorMagicCaster*);
-        Getter** table = reinterpret_cast<Getter**>(this);
-        return (*table)[0xb8 / sizeof(Getter)](this);
-    }
+        DUAL_CAST = 1,
+        SKIP_CHECK_CAST = 2,
+        START_CLONE_TASK = 4,
+        CASTING_ART_ATTACHED = 8,
+        CHECK_DEFERRED_INTERRUPT = 0x10,
+        DEFER_INTERRUPT = 0x20,
+    };
 
-    bool FUN_140c53360(ObjectReference* reference, bool useBonus, float* value, uint32_t* reason, bool useBase);
+    uint8_t pad48[0x70];
+    Actor* pCasterActor;                         // 0xb8
+    uint8_t padC0[0x34];
+    MagicSystem::CastingSource eCastingSource;   // 0xf4
+    unsigned int uiFlags;                        // 0xf8
+
+    bool IsSkipCheckCast() const { return (uiFlags >> 1) & 1; }
+
+    virtual bool CheckCast(MagicItem* reference, bool useBonus, float* value, MagicSystem::CannotCastReason* reason, bool useBase);
+    virtual bool GetIsDualCasting() const;
 };
+
+class PlayerCharacter
+{
+public:
+    static bool IsGodMode();
+};
+
+namespace MagicUtilities {
+const ActorValueInfo* GetAssociatedResource(const MagicItem* item, MagicSystem::CastingSource source);
+bool UsesResourceWhileCasting(const MagicItem* item, MagicSystem::CastingSource source);
+bool UsesResourceOnRelease(const MagicItem* item, MagicSystem::CastingSource source);
+MagicSystem::CannotCastReason GetAssociatedResourceReason(const MagicItem* item, MagicSystem::CastingSource source);
+}
+
+class MagicFormulas
+{
+public:
+    static float CalcDualCastCost(ActorValueOwner* owner, float value);
+    static float GetWortcraftEffectStrength(float value);
+};
+
+namespace ActiveEffectFactory {
+bool CheckCast(MagicCaster* caster, MagicItem* item, EffectItem* effect, unsigned int& reason);
+}
 
 extern Actor* DAT_1459d6fd0;
 
-bool FUN_140ea3ba0();
-ActorValueInfo* FUN_140c73650(ObjectReference* reference, uint32_t slot);
-float FUN_140078da0(ObjectReference* reference, Actor* actor);
-float FUN_140666140(ActorValueOwner* owner, float value);
-bool FUN_140c737e0(ObjectReference* reference, uint32_t slot);
-bool FUN_140c73880(ObjectReference* reference, uint32_t slot);
-bool FUN_140c6b0c0(ActorMagicCaster* caster, ObjectReference* reference, EntryRecord* entry, uint32_t* reason);
-uint8_t FUN_140e137f0(Actor* actor);
-bool FUN_14006c3c0(uint32_t flags, uint32_t mask);
-uint32_t FUN_140c736e0(ObjectReference* reference, uint32_t slot);
-bool FUN_140e11e80(Actor* actor, ObjectReference* reference);
-Settings* FUN_14006b1f0();
-float FUN_140665ef0();
-
-bool ActorMagicCaster::FUN_140c53360(ObjectReference* reference, bool useBonus, float* value, uint32_t* reason, bool useBase)
+// src: PC_PDB_2019 0x140c53360
+bool ActorMagicCaster::CheckCast(MagicItem* reference, bool useBonus, float* value, MagicSystem::CannotCastReason* reason, bool useBase)
 {
     bool result = true;
-    if (!IsInactive()) {
+    if (!IsSkipCheckCast()) {
         if (reason)
-            *reason = 0;
-        if (!reference && !defaultReference) {
+            *reason = MagicSystem::NOCAST_OK;
+        if (!reference && !pCurrentSpell) {
             result = false;
         } else {
-            const bool unrestricted = actor == DAT_1459d6fd0 && FUN_140ea3ba0();
-            ObjectReference* target = reference;
+            const bool unrestricted = pCasterActor == DAT_1459d6fd0 && PlayerCharacter::IsGodMode();
+            MagicItem* target = reference;
             if (!reference) {
-                target = defaultReference;
-                useBonus = UsesBonus();
+                target = pCurrentSpell;
+                useBonus = GetIsDualCasting();
             }
 
             float required = 0.0f;
-            ActorValueInfo* actorValue = FUN_140c73650(target, slot);
+            const ActorValueInfo* actorValue = MagicUtilities::GetAssociatedResource(target, eCastingSource);
             if (actorValue) {
-                required = FUN_140078da0(target, actor);
+                required = target->GetCost(pCasterActor);
                 if (useBonus)
-                    required = FUN_140666140(actor, required);
+                    required = MagicFormulas::CalcDualCastCost(pCasterActor, required);
             }
 
             bool meetsValue = true;
             if (!unrestricted && target) {
-                const int32_t type = requirementType;
-                if (type >= 0) {
+                const int32_t eState = this->eState;
+                if (eState >= 0) {
                     bool applies = false;
-                    switch (type) {
+                    switch (eState) {
                     case 0:
                     case 1:
                         applies = actorValue != 0;
                         break;
                     case 4:
-                        applies = FUN_140c737e0(target, slot);
+                        applies = MagicUtilities::UsesResourceWhileCasting(target, eCastingSource);
                         break;
                     case 5:
-                        applies = FUN_140c73880(target, slot);
+                        applies = MagicUtilities::UsesResourceOnRelease(target, eCastingSource);
                         break;
                     }
                     if (applies && actorValue && required != 0.0f) {
-                        const float current = useBase ? actor->GetBaseValue(actorValue) : actor->GetValue(actorValue);
+                        const float current = useBase ? pCasterActor->GetBaseValue(actorValue) : pCasterActor->GetValue(actorValue);
                         if (target->Mode() == 2)
                             meetsValue = current > 0.0f;
                         else
@@ -176,21 +269,21 @@ bool ActorMagicCaster::FUN_140c53360(ObjectReference* reference, bool useBonus, 
             bool blocked = false;
             bool failed = false;
             if (scan) {
-                uint32_t failure = 0;
-                for (uint32_t i = 0; i < target->entryCount && !blocked; ++i) {
-                    EntryRecord* entry = target->entries[i];
-                    if (!FUN_140c6b0c0(this, reference, entry, &failure)) {
+                unsigned int failure = 0;
+                for (uint32_t i = 0; i < target->listOfEffects.count && !blocked; ++i) {
+                    EffectItem* entry = target->listOfEffects.entries[i];
+                    if (!ActiveEffectFactory::CheckCast(this, reference, entry, failure)) {
                         failed = true;
                         if (reason)
-                            *reason = failure;
+                            *reason = static_cast<MagicSystem::CannotCastReason>(failure);
                         break;
                     }
                     if (entry) {
-                        const uint8_t mask = FUN_140e137f0(actor);
-                        EntryTarget* entryTarget = entry->target;
-                        if (entryTarget->ownerIndex == 0 && FUN_14006c3c0(entryTarget->flags, 0x20))
+                        const uint8_t mask = pCasterActor->WhoIsCasting();
+                        EffectSetting* pEffectSetting = entry->pEffectSetting;
+                        if (pEffectSetting->data.eDelivery == 0 && EffectArchetypes::IsFlagSet(pEffectSetting->data.eArchetype, 0x20))
                         {
-                            const uint8_t bit = static_cast<uint8_t>(1 << slot);
+                            const uint8_t bit = static_cast<uint8_t>(1 << eCastingSource);
                             blocked = (mask & static_cast<uint8_t>(~bit)) != 0;
                         }
                     }
@@ -199,9 +292,9 @@ bool ActorMagicCaster::FUN_140c53360(ObjectReference* reference, bool useBonus, 
 
             if (reason) {
                 if (!meetsValue)
-                    *reason = FUN_140c736e0(target, slot);
+                    *reason = MagicUtilities::GetAssociatedResourceReason(target, eCastingSource);
                 else if (blocked)
-                    *reason = 4;
+                    *reason = MagicSystem::NOCAST_MULTIPLECAST;
             }
 
             if (failed) {
@@ -209,14 +302,14 @@ bool ActorMagicCaster::FUN_140c53360(ObjectReference* reference, bool useBonus, 
             } else {
                 switch (target->State()) {
                 case 2:
-                    if (!unrestricted && FUN_140e11e80(actor, target)) {
+                    if (!unrestricted && pCasterActor->IsInCastPowerList(reinterpret_cast<SpellItem*>(target))) {
                         if (reason)
-                            *reason = 2;
+                            *reason = MagicSystem::NOCAST_POWERUSED;
                         result = false;
                         break;
                     }
                 case 3:
-                    if (!unrestricted && FUN_140e11e80(actor, target)) {
+                    if (!unrestricted && pCasterActor->IsInCastPowerList(reinterpret_cast<SpellItem*>(target))) {
                         result = false;
                         break;
                     }
@@ -234,9 +327,9 @@ bool ActorMagicCaster::FUN_140c53360(ObjectReference* reference, bool useBonus, 
                     if (target->IsLocked()) {
                         *value = 0.0f;
                     } else {
-                        actor->GetValue(FUN_14006b1f0()->value);
+                        const float skill = pCasterActor->GetValue(BSTSingletonImplicit<ActorValue>::QInstance().pALCHEMY);
                         if (value)
-                            *value = FUN_140665ef0();
+                            *value = MagicFormulas::GetWortcraftEffectStrength(skill);
                     }
                     result = true;
                     break;

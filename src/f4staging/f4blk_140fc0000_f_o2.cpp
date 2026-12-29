@@ -130,40 +130,68 @@ extern unsigned DAT_1438cce04;  // BSUntypedPointerHandle::hNull.iBits
 // Thread-local marker at .tls + 0x9c0.  // src: PDB 1.10.155
 extern __declspec(thread) int DAT_146a8c9c0;
 
-void FUN_140fa4060(void* self);  // Projectile::RemoveImpacts  // src: PDB 1.10.155
-void FUN_140699cc0(void* cause);  // ActorCause::DecRefCount  // src: PDB 1.10.155
+class TESObjectREFR;
+
+class ActorCause
+{
+public:
+    void DecRefCount();
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+template <unsigned int T, unsigned int U>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned iBits;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle
+{
+};
 
 // src: PDB 1.10.155
-struct Projectile
+class Projectile
 {
-    char pad0[0x1a0];
-    void* actorCause;       // 0x1a0
-    unsigned shooter;       // 0x1a8
-    unsigned desiredTarget; // 0x1ac
+public:
+    char pad08[0x198];
+    NiPointer<ActorCause> spActorCause;                                             // 0x1a0
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter;         // 0x1a8
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hDesiredTarget;   // 0x1ac
+
+    void RemoveImpacts();
+    virtual void CleanUpPointersOnDisable();
 };
 
 // Saves the thread-local marker on entry; the caller restores it when done.
-struct Marker
+struct AutoMemContext
 {
-    int saved;
-    Marker() : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = 0x6a; }
+    int iOldMemContext;
+    AutoMemContext() : iOldMemContext(DAT_146a8c9c0) { DAT_146a8c9c0 = 0x6a; }
 };
 
-// Projectile::CleanUpPointersOnDisable  // src: PDB 1.10.155
-void FUN_140fcf7e0(Projectile* self)
+// src: PC_PDB_2019 0x140fcf7e0
+void Projectile::CleanUpPointersOnDisable()
 {
-    Marker marker;
+    AutoMemContext tempMemContext59;
 
-    FUN_140fa4060(self);
+    RemoveImpacts();
 
-    void* cause = self->actorCause;
+    ActorCause* cause = spActorCause.m_pObject;
     if (cause)
     {
-        self->actorCause = nullptr;
-        FUN_140699cc0(cause);
+        spActorCause.m_pObject = nullptr;
+        cause->DecRefCount();
     }
 
-    self->desiredTarget = DAT_1438cce04;
-    DAT_146a8c9c0 = marker.saved;
+    hDesiredTarget.iBits = DAT_1438cce04;
+    DAT_146a8c9c0 = tempMemContext59.iOldMemContext;
 }
 }   // namespace f4m_140fcf7e0

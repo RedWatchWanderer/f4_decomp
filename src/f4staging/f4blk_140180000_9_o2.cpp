@@ -30,8 +30,13 @@ void Array::FUN_140189170(uint32_t count)
 
 // @f4 0x140189240
 namespace f4m_140189240 {
-// Does nothing (an empty override or callback).
-void FUN_140189240()
+class BSTempEffect {
+public:
+    virtual void SetInterfaceEffect(bool /*__formal*/);
+};
+
+// src: PC_PDB_2019 0x140189240
+void BSTempEffect::SetInterfaceEffect(bool /*__formal*/)
 {
 }
 }   // namespace f4m_140189240

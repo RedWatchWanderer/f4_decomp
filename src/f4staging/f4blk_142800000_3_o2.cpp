@@ -386,11 +386,28 @@ void* FUN_142803350(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst;
 
 // @f4 0x142803360
 namespace f4m_142803360 {
-struct Obj {
-    char m_pad[1];
+
+namespace BSGraphics {
+struct ShaderMacro {
+    const char* Name;
+    const char* Definition;
 };
-void* FUN_142803360(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
-}   // namespace f4m_142803360
+}
+
+class BSImagespaceShaderModMenuEffect {
+public:
+    virtual BSGraphics::ShaderMacro* GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros);
+};
+
+// src: PC_PDB_2019 0x142803360
+BSGraphics::ShaderMacro* BSImagespaceShaderModMenuEffect::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
+{
+    void** dst = reinterpret_cast<void**>(apMacros);
+    dst[0] = 0;
+    dst[1] = 0;
+    return apMacros;
+}
+} // namespace f4m_142803360
 
 // @f4 0x142803370
 namespace f4m_142803370 {
@@ -1713,15 +1730,19 @@ Result1* FUN_142803d20(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
 
 // @f4 0x142803e60
 namespace f4m_142803e60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+
+class ImageSpaceEffect {
+public:
+    virtual bool IsActive() const;
+    /* 0x0008 */ bool bIsActive;
 };
 
-unsigned int FUN_142803e60(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x142803e60
+bool ImageSpaceEffect::IsActive() const
+{
+    return this->bIsActive;
 }
-}   // namespace f4m_142803e60
+} // namespace f4m_142803e60
 
 // @f4 0x142803e70
 namespace f4m_142803e70 {

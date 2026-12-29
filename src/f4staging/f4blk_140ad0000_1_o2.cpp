@@ -48,18 +48,26 @@ void* FUN_140ad11e0()
 
 // @f4 0x140ad1240
 namespace f4m_140ad1240 {
-// src: reasoned name. What the getter returns: a record whose word at +0x258 is wanted.
-struct GotRecord258 {
-    char unk00[0x258];
-    void* field;  // 258
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord258* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x258];
+    ActorValueInfo* pTELEKINESIS;  // 0x258
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x258 of the source's record.
-void* FUN_140ad1240(void* source)
+    static const ActorValueInfo& QTELEKINESIS();
+};
+
+// src: PC_PDB_2019 0x140ad1240
+const ActorValueInfo& ActorValue::QTELEKINESIS()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pTELEKINESIS;
 }
 }   // namespace f4m_140ad1240
 

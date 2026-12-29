@@ -97,55 +97,74 @@ void VisitArrayElements(FormIDArray* items, void* context)
 
 // @f4 0x140c783d0
 namespace f4m_140c783d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class TESObjectREFR;
+
+class NonActorMagicTarget {
+public:
+    virtual TESObjectREFR* GetTargetStatsObject();
+
+    char pad08[0x10];
+    TESObjectREFR* pTargetObject; // 0x18
 };
 
-void* FUN_140c783d0(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140c783d0
+TESObjectREFR* NonActorMagicTarget::GetTargetStatsObject() {
+    return this->pTargetObject;
 }
 }   // namespace f4m_140c783d0
 
 // @f4 0x140c783e0
 namespace f4m_140c783e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+class TESObjectREFR;
+
+class NonActorMagicTarget {
+public:
+    char pad00[0x30];
+    TESObjectREFR* pTargetObject; // 0x30
+
+    void SetTargetStatsObject(TESObjectREFR* apTarget);
 };
 
-void FUN_140c783e0(UnkObject* self, void* value) {
-    self->unk30 = value;
+// src: PC_PDB_2019 0x140c783e0
+void NonActorMagicTarget::SetTargetStatsObject(TESObjectREFR* apTarget) {
+    this->pTargetObject = apTarget;
 }
 }   // namespace f4m_140c783e0
 
 // @f4 0x140c783f0
 namespace f4m_140c783f0 {
-uint8_t FUN_140c6c5e0(void*);
-void FUN_140c6c7d0(void*, float);
+class MagicTarget {
+public:
+    struct AddTargetData;
+    virtual bool AddTarget(AddTargetData& arData);
+    void UpdateTarget(float afSecondsElapsed);
+};
 
-uint32_t FUN_140c783f0(void* object)
+class NonActorMagicTarget : public MagicTarget {
+public:
+    virtual bool AddTarget(MagicTarget::AddTargetData& arData);
+};
+
+// src: PC_PDB_2019 0x140c783f0
+bool NonActorMagicTarget::AddTarget(MagicTarget::AddTargetData& arData)
 {
-    uint8_t result = FUN_140c6c5e0(object);
-    if (result != 0) {
-        FUN_140c6c7d0(object, 1.0f);
+    bool bresult = MagicTarget::AddTarget(arData);
+    if (bresult != 0) {
+        this->UpdateTarget(1.0f);
     }
-    return result;
+    return bresult;
 }
 }   // namespace f4m_140c783f0
 
 // @f4 0x140c78430
 namespace f4m_140c78430 {
-class NonActorMagicTarget;
+class NonActorMagicTarget {
+public:
+    virtual bool CanAddActiveEffect() const;
+};
 
-bool FUN_140c78430(const NonActorMagicTarget*)
+// src: PC_PDB_2019 0x140c78430
+bool NonActorMagicTarget::CanAddActiveEffect() const
 {
     return true;
 }
@@ -153,16 +172,19 @@ bool FUN_140c78430(const NonActorMagicTarget*)
 
 // @f4 0x140c78440
 namespace f4m_140c78440 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
+class ActiveEffectList;
+
+class NonActorMagicTarget {
+public:
+    virtual ActiveEffectList* GetActiveEffectList();
+
+    char pad08[0x18];
+    char lActiveEffectList; // 0x20
 };
 
-void* FUN_140c78440(UnkObject* self) {
-    return &self->unk20;
+// src: PC_PDB_2019 0x140c78440
+ActiveEffectList* NonActorMagicTarget::GetActiveEffectList() {
+    return (ActiveEffectList*)&this->lActiveEffectList;
 }
 }   // namespace f4m_140c78440
 
@@ -287,64 +309,114 @@ bool FUN_140c78660(EventSink* sink)
 
 // @f4 0x140c78690
 namespace f4m_140c78690 {
-void FUN_141b10d00(char*);
-void FUN_141b10fd0(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FUN_140c78690(char* arg0)
+struct BSTArrayHeapAllocatorStorage { char pad[0x10]; };
+struct BSTArrayBaseStorage { char pad[0x08]; };
+
+void BSTArrayHeapAllocator(BSTArrayHeapAllocatorStorage* self); // 0x141b10fd0
+void BSTArrayBase(BSTArrayBaseStorage* self); // 0x141b10d00
+
+class ActiveEffectList
 {
-    FUN_141b10fd0(arg0);
-    FUN_141b10d00((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = 0x0;
-    return arg0;
+public:
+    struct
+    {
+        BSTArrayHeapAllocatorStorage alloc; // 00
+        BSTArrayBaseStorage          base;  // 10
+    } DataA;                                // 00
+    unsigned char ucIterating;              // 18
+
+    // src: PC_PDB_2019 0x140c78690
+    ActiveEffectList();
+};
+
+ActiveEffectList::ActiveEffectList()
+{
+    BSTArrayHeapAllocator(&this->DataA.alloc);
+    BSTArrayBase(&this->DataA.base);
+    this->ucIterating = 0;
 }
 }   // namespace f4m_140c78690
 
 // @f4 0x140c786e0
 namespace f4m_140c786e0 {
-void FUN_140c6afb0(void*, int);
-void FUN_140c72320(void*);
+class BGSLoadFormBuffer;
 
-void FUN_140c786e0(void* apArg1)
+class ActiveEffectList {
+public:
+    void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+    ~ActiveEffectList();
+};
+
+class ActiveEffect;
+template<class T, class R> class BSTSmartPointer {};
+struct BSTSmartPointerIntrusiveRefCount;
+class BSTArrayHeapAllocator;
+template<class T, class A> class BSTArray {
+public:
+    ~BSTArray();
+};
+
+// src: PC_PDB_2019 0x140c786e0
+ActiveEffectList::~ActiveEffectList()
 {
-    FUN_140c6afb0(apArg1, 0);
-    FUN_140c72320(apArg1);
+    this->Revert(0);
+    ((BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>*)this)->~BSTArray();
 }
 }   // namespace f4m_140c786e0
 
 // @f4 0x140c78700
 namespace f4m_140c78700 {
-struct Object;
-
-struct Member18_Object
-{
-	char data[0x20];
+class BGSLoadFormBuffer;
+class ActiveEffect;
+template<class T, class R> class BSTSmartPointer {};
+struct BSTSmartPointerIntrusiveRefCount;
+class BSTArrayHeapAllocator;
+template<class T, class A> class BSTArray {
+public:
+    ~BSTArray();
 };
 
-struct Member38_Object
-{
-	char data[0x8];
+class MagicTarget {
+public:
+    ~MagicTarget();
 };
 
-struct Object
+class ActiveEffectList {
+public:
+    void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+struct MagicTargetData
 {
-	void** pVtable;
-	char pad08[0x10];
-	Member18_Object k18;
-	Member38_Object k38;
+    char data[0x20];
+};
+
+struct ActiveEffectListData
+{
+    char data[0x8];
+};
+
+class NonActorMagicTarget
+{
+public:
+    void** pVtable;
+    char pad08[0x10];
+    MagicTargetData kMagicTarget;          // 0x18
+    ActiveEffectListData lActiveEffectList; // 0x38
+
+    ~NonActorMagicTarget();
 };
 
 extern void* DAT_142c4bdf0[];
-void FUN_140c6afb0(void*, unsigned int);
-void FUN_140c72320(void*);
-void FUN_140c6b230(void*);
 
-void FUN_140c78700(Object* apThis)
+// src: PC_PDB_2019 0x140c78700
+NonActorMagicTarget::~NonActorMagicTarget()
 {
-	FUN_140c6afb0(&apThis->k38, 0);
-	FUN_140c72320(&apThis->k38);
-	FUN_140c6b230(&apThis->k18);
-	apThis->pVtable = DAT_142c4bdf0;
+    ((ActiveEffectList*)&this->lActiveEffectList)->Revert(0);
+    ((BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>*)&this->lActiveEffectList)->~BSTArray();
+    ((MagicTarget*)&this->kMagicTarget)->~MagicTarget();
+    this->pVtable = DAT_142c4bdf0;
 }
 }   // namespace f4m_140c78700
 
@@ -457,15 +529,31 @@ bool FUN_140c788a0(void* context, ManagedObject* const& object)
 
 // @f4 0x140c788f0
 namespace f4m_140c788f0 {
-struct DispatchObject140c788f0 { const void* dispatch; };
-extern const char DAT_142d30ea8[];
-void FUN_140c4e360(DispatchObject140c788f0* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c788f0* FUN_140c788f0(DispatchObject140c788f0* self)
+class ActiveEffect
 {
-    FUN_140c4e360(self);
-    self->dispatch = DAT_142d30ea8;
-    return self;
+public:
+	ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+	const void* vfptr;
+};
+
+class OpenEffect : public ActiveEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c788f0
+	OpenEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+extern const char DAT_142d30ea8[];
+
+// src: PC_PDB_2019 0x140c788f0
+OpenEffect::OpenEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+	ActiveEffect(apCaster, apSpell, apEffect)
+{
+	vfptr = DAT_142d30ea8;
 }
 }   // namespace f4m_140c788f0
 
@@ -511,42 +599,54 @@ void* CreateEffect_140c78920(void* a, void* b, void* c) {
 
 // @f4 0x140c789e0
 namespace f4m_140c789e0 {
-class OpenEffectReference;
 
-// src: reasoned layout from this function: the effect's magic target (slot 2 its reference, slot 3 a state test)
-class OpenEffectTarget {
+class TESObjectREFR;
+struct REFR_LOCK;
+enum LOCK_LEVEL : int;
+
+class MagicTarget {
 public:
-    virtual void v00();
-    virtual void v01();
-    virtual OpenEffectReference* v02();
-    virtual bool v03();
+	virtual void v00();
+	virtual void v01();
+	virtual TESObjectREFR* v02();
+	virtual bool v03();
 };
 
-// src: RTTI (.?AVOpenEffect@@, an ActiveEffect); fields from this function
-struct OpenEffectView {
-    uint8_t unk00[0x58];
-    OpenEffectTarget* target;   // 58
+struct REFR_LOCK {
+	static LOCK_LEVEL NumericValueToEnum(int aiVal);
 };
 
-void* FUN_14047fee0(OpenEffectReference* reference);       // the reference's lock data
-float FUN_140c4eb90(OpenEffectView* effect);               // the effect's magnitude
-int32_t FUN_1400b7eb0(int32_t level);                      // the lock level's rank
-int32_t FUN_14047ffb0(OpenEffectReference* reference);     // the reference's lock level
-void FUN_14047ffe0(OpenEffectReference* reference);        // unlocks the reference
+class TESObjectREFR {
+public:
+	REFR_LOCK* GetLock() const;
+	int GetLockLevel();
+	void UnLock();
+};
 
-// src: RTTI (slot 22 of OpenEffect's vtable); the function's name is not known. Unlocks the target reference when it
-// is locked and the effect's magnitude ranks at least as high as the lock.
-void FUN_140c789e0(OpenEffectView* effect)
+class OpenEffect {
+public:
+	uint8_t unk08[0x50];
+	MagicTarget* pTarget;   // 0x58
+
+	float GetMagnitude() const;
+
+protected:
+	// src: PC_PDB_2019 0x140c789e0
+	virtual void Start();
+};
+
+// src: PC_PDB_2019 0x140c789e0
+void OpenEffect::Start()
 {
-    OpenEffectReference* reference = effect->target->v02();
-    if (reference && !effect->target->v03()) {
-        void* lock = FUN_14047fee0(reference);
-        int32_t strength = FUN_1400b7eb0(static_cast<int32_t>(FUN_140c4eb90(effect)));
-        int32_t level = FUN_1400b7eb0(FUN_14047ffb0(reference));
-        if (lock && strength >= level) {
-            FUN_14047ffe0(reference);
-        }
-    }
+	TESObjectREFR* ptarget = this->pTarget->v02();
+	if (ptarget && !this->pTarget->v03()) {
+		REFR_LOCK* plock = ptarget->GetLock();
+		LOCK_LEVEL espellLevel = REFR_LOCK::NumericValueToEnum(static_cast<int32_t>(this->GetMagnitude()));
+		LOCK_LEVEL elockLevel = REFR_LOCK::NumericValueToEnum(ptarget->GetLockLevel());
+		if (plock && espellLevel >= elockLevel) {
+			ptarget->UnLock();
+		}
+	}
 }
 }   // namespace f4m_140c789e0
 
@@ -854,14 +954,30 @@ bool FUN_140c78f90(void* context, ManagedObject* const& object)
 
 // @f4 0x140c78fe0
 namespace f4m_140c78fe0 {
-struct DispatchObject140c78fe0 { const void* dispatch; };
-extern const char DAT_142d310a8[];
-void FUN_140c8a820(DispatchObject140c78fe0* self);
+class Actor;
+class MagicItem;
+class EffectItem;
 
-DispatchObject140c78fe0* FUN_140c78fe0(DispatchObject140c78fe0* self)
+class ValueModifierEffect
 {
-    FUN_140c8a820(self);
-    self->dispatch = DAT_142d310a8;
-    return self;
+public:
+	ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+	const void* vfptr;
+};
+
+class ParalysisEffect : public ValueModifierEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c78fe0
+	ParalysisEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+extern const char DAT_142d310a8[];
+
+// src: PC_PDB_2019 0x140c78fe0
+ParalysisEffect::ParalysisEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+	ValueModifierEffect(apCaster, apSpell, apEffect)
+{
+	vfptr = DAT_142d310a8;
 }
 }   // namespace f4m_140c78fe0

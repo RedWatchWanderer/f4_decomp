@@ -8,151 +8,179 @@
 
 // @f4 0x140078040
 namespace f4m_140078040 {
-struct Part_140078040 { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* extra; };
-struct Entry_140078040 { char pad[0x10]; Part_140078040* part; };
-float FUN_14006d3b0(const void* entry, void* context);   // GetAdjustedNonnegativeAmount
 
-class Owner_140078040 {
-public:
-    virtual void d0();
-    virtual void d1();
-    virtual void d2();
-    virtual void d3();
-    virtual void d4();
-    virtual void d5();
-    virtual void d6();
-    virtual void d7();
-    virtual void d8();
-    virtual void d9();
-    virtual void d10();
-    virtual void d11();
-    virtual void d12();
-    virtual void d13();
-    virtual void d14();
-    virtual void d15();
-    virtual void d16();
-    virtual void d17();
-    virtual void d18();
-    virtual void d19();
-    virtual void d20();
-    virtual void d21();
-    virtual void d22();
-    virtual void d23();
-    virtual void d24();
-    virtual void d25();
-    virtual void d26();
-    virtual void d27();
-    virtual void d28();
-    virtual void d29();
-    virtual void d30();
-    virtual void d31();
-    virtual void d32();
-    virtual void d33();
-    virtual void d34();
-    virtual void d35();
-    virtual void d36();
-    virtual void d37();
-    virtual void d38();
-    virtual void d39();
-    virtual void d40();
-    virtual void d41();
-    virtual void d42();
-    virtual void d43();
-    virtual void d44();
-    virtual void d45();
-    virtual void d46();
-    virtual void d47();
-    virtual void d48();
-    virtual void d49();
-    virtual void d50();
-    virtual void d51();
-    virtual void d52();
-    virtual void d53();
-    virtual void d54();
-    virtual void d55();
-    virtual void d56();
-    virtual void d57();
-    virtual void d58();
-    virtual void d59();
-    virtual void d60();
-    virtual void d61();
-    virtual void d62();
-    virtual void d63();
-    virtual void d64();
-    virtual void d65();
-    virtual void d66();
-    virtual void d67();
-    virtual void d68();
-    virtual void d69();
-    virtual void d70();
-    virtual void d71();
-    virtual void d72();
-    virtual void d73();
-    virtual void d74();
-    virtual void d75();
-    virtual void d76();
-    virtual void d77();
-    virtual void d78();
-    virtual void d79();
-    virtual void d80();
-    virtual void d81();
-    virtual void d82();
-    virtual void d83();
-    virtual void d84();
-    virtual void d85();
-    virtual void d86();
-    virtual void d87();
-    virtual void d88();
-    virtual void d89();
-    virtual void d90();
-    virtual void d91();
-    virtual void d92();
-    virtual void d93();
-    virtual void d94();
-    virtual void d95();
-    virtual void d96();
-    virtual void d97();
-    virtual void d98();
-    virtual void d99();
-    virtual void d100();
-    virtual void d101();
-    virtual void d102();
-    virtual void d103();
-    virtual void d104();
-    virtual void d105();
-    virtual void d106();
-    virtual int Mode();
-    char pad[0x98 - 8];
-    Entry_140078040** entries;
-    char pad2[0x8];
-    uint32_t count;
-    char pad3[0xb8 - 0xac];
-    Part_140078040* cached;          // 0xb8
-    Part_140078040* FUN_140078040();
+class EffectSetting { public: char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* pProjectileBase; };
+struct EffectItem { char pad[0x10]; EffectSetting* pEffectSetting; };
+class Actor;
+
+float EffectItem_GetCost(const EffectItem* entry, Actor* apActor); // EffectItem::GetCost
+
+struct EffectItemArray
+{
+    EffectItem** pBuffer; // +0x00
+    uint32_t iAllocSize;  // +0x08
+    uint32_t pad0c;       // +0x0c
+    uint32_t iSize;       // +0x10
+    uint32_t pad14;       // +0x14
 };
 
-// Returns the cached part, first picking the entry with the largest adjusted amount (skipping flagged parts and,
-// in mode 2, parts without extra data).
-Part_140078040* Owner_140078040::FUN_140078040()
+class TESForm
 {
-    if (!cached)
+public:
+    virtual ~TESForm();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
+    virtual void CopyComponent(int);
+    virtual void CopyComponent();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
+    virtual void IsReference() const;
+    virtual void IsReference();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+};
+
+class TESObject : public TESForm
+{
+public:
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
+    virtual void Clone3D();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
+    virtual void ReplaceModel();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
+};
+
+class TESBoundObject : public TESObject
+{
+public:
+    virtual void Clone3D(int);
+    virtual void ReplaceModel(int);
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
+};
+
+class MagicItem : public TESBoundObject
+{
+public:
+    virtual void GetSpellType();
+    virtual void SetCastingType();
+    virtual void GetCastingType();
+    virtual void SetDelivery();
+    virtual int GetDelivery();
+    char pad[0x98 - 8];
+    EffectItemArray listOfEffects;            // 0x98
+    char pad3[0xb8 - 0xb0];
+    EffectSetting* pAVEffectSetting;          // 0xb8
+
+    // src: PC_PDB_2019 0x140078040
+    EffectSetting* GetAVEffect();
+};
+
+// Returns the cached AV effect, first picking the effect with the largest cost (skipping flagged effects and,
+// in aimed delivery mode, effects without a projectile).
+EffectSetting* MagicItem::GetAVEffect()
+{
+    if (!pAVEffectSetting)
     {
-        Entry_140078040* best = 0;
-        int bestAmount = 0x80000000;
-        bool mode2 = Mode() == 2;
-        for (uint32_t i = 0; i < count; ++i)
+        EffectItem* best = 0;
+        int imaxCost = 0x80000000;
+        bool bcheckProjectile = GetDelivery() == 2;
+        for (uint32_t i = 0; i < listOfEffects.iSize; ++i)
         {
-            int amount = (int)FUN_14006d3b0(entries[i], 0);
-            Part_140078040* p = entries[i]->part;
-            if (!(p->flags & 1) && amount > bestAmount && (!mode2 || p->extra != 0))
+            int ithisCost = (int)EffectItem_GetCost(listOfEffects.pBuffer[i], 0);
+            EffectSetting* p = listOfEffects.pBuffer[i]->pEffectSetting;
+            if (!(p->flags & 1) && ithisCost > imaxCost && (!bcheckProjectile || p->pProjectileBase != 0))
             {
-                best = entries[i];
-                bestAmount = amount;
+                best = listOfEffects.pBuffer[i];
+                imaxCost = ithisCost;
             }
         }
-        cached = best ? best->part : 0;
+        pAVEffectSetting = best ? best->pEffectSetting : 0;
     }
-    return cached;
+    return pAVEffectSetting;
 }
 }   // namespace f4m_140078040
 
@@ -295,17 +323,50 @@ void MagicItem::Preload()
 
 // @f4 0x140078300
 namespace f4m_140078300 {
-uint8_t FUN_140078300(void* self) {
-    void* p = *(void**)((char*)self + 0xc8);
-    if (p) return *(int*)((char*)p + 0x34) == 5;
-    return 0;
+
+class QueuedFile {
+public:
+    char pad00[0x34];
+    int eState;
+};
+
+template <class T>
+struct BSTSmartPointer {
+    T* pPtr;
+};
+
+class MagicItem {
+public:
+    char pad00[0xc8];
+    BSTSmartPointer<QueuedFile> spPreloadedItem;
+
+    bool IsLoaded();
+};
+
+// src: PC_PDB_2019 0x140078300
+bool MagicItem::IsLoaded() {
+    bool result = false;
+    QueuedFile* pPtr = spPreloadedItem.pPtr;
+    if (pPtr) result = (pPtr->eState == 5);
+    return result;
 }
 }   // namespace f4m_140078300
 
 // @f4 0x140078320
 namespace f4m_140078320 {
-bool FUN_140078320(void* self) {
-    void* p = *(void**)((char*)self + 0xc8);
+class MagicItem
+{
+public:
+    char pad00[0xc8];
+    void* spPreloadedItem; // 0xc8
+
+    // src: PC_PDB_2019 0x140078320
+    bool IsLoading();
+};
+
+bool MagicItem::IsLoading()
+{
+    void* p = this->spPreloadedItem;
     return p == nullptr ? false : *(int*)((char*)p + 0x34) != 5;
 }
 }   // namespace f4m_140078320
@@ -325,32 +386,36 @@ public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
-uint64_t FUN_141ca3420(uint64_t, uint64_t, uint32_t);
+uint64_t IOManager_CancelTask(uint64_t, uint64_t, uint32_t); // IOManager::CancelTask
 
 extern uint64_t DAT_145fff088;
 
-struct ObservedLayout1 {
+class MagicItem {
+public:
     uint8_t unknown0[192];
-    uint32_t fieldc0;
+    uint32_t uiPreloadCount; // 0xc0
     uint8_t unknownc4[4];
-    uint64_t fieldc8;
+    uint64_t spPreloadedItem; // 0xc8
+
+    // src: PC_PDB_2019 0x140078340
+    void Unload(bool __formal);
 };
 
-void FUN_140078340(ObservedLayout1* typed1)
+void MagicItem::Unload(bool __formal)
 {
-    const uint32_t value61 = typed1->fieldc0;
+    const uint32_t value61 = this->uiPreloadCount;
     if (!(value61 <= 0)) {
-        const uint32_t atomicValue181 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4Atc0*>(reinterpret_cast<uintptr_t>(typed1))->value));
+        const uint32_t atomicValue181 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4Atc0*>(reinterpret_cast<uintptr_t>(this))->value));
         if (!(atomicValue181 != 0)) {
-            const uint64_t value321 = typed1->fieldc8;
+            const uint64_t value321 = this->spPreloadedItem;
             if (!(value321 == 0)) {
                 const uint64_t value441 = DAT_145fff088;
                 if (!(value441 == 0)) {
-                    FUN_141ca3420(value441, value321, 0);
+                    IOManager_CancelTask(value441, value321, 0);
                 }
-                const uint64_t value641 = typed1->fieldc8;
+                const uint64_t value641 = this->spPreloadedItem;
                 if (!(value641 == 0)) {
-                    typed1->fieldc8 = 0;
+                    this->spPreloadedItem = 0;
                     const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value641)->value));
                     if (!(atomicValue871 != 0)) {
                         const uint64_t value931 = *reinterpret_cast<const uint64_t*>(value641);
@@ -365,132 +430,240 @@ void FUN_140078340(ObservedLayout1* typed1)
 
 // @f4 0x1400783c0
 namespace f4m_1400783c0 {
-struct ModelName {
-  const char *text;
-};
-struct TESModel {
-  void *methods;
-  ModelName path;
-};
-struct ArtBase {
-  char formAndKeywords[0x88];
-};
-struct BGSArtObject : ArtBase, TESModel {};
-struct BoundBase {
-  char boundAndName[0x78];
-};
-struct BoundModel : BoundBase, TESModel {};
-struct AssociatedForm {
-  char header[0x1a];
-  unsigned char type;
-  char boundState[0x65];
-  ModelName path;
-};
-struct ReferenceEffect {
-  char form[0x20];
-  BGSArtObject *art;
-};
-struct DualCastData {
-  char form[0x68];
-  BoundModel *projectile;
-  BoundModel *explosion;
-  void *effectShader;
-  BGSArtObject *hitArt;
-};
-struct EffectSetting {
-  char formAndComponents[0x70];
-  unsigned flags;
-  float baseCost;
-  AssociatedForm *associatedForm;
-  char effectParameters[0x50];
-  int archetype;
-  void *primaryAV;
-  BoundModel *projectile;
-  BoundModel *explosion;
-  int casting, delivery;
-  void *secondaryAV;
-  BGSArtObject *castingArt;
-  BGSArtObject *hitArt;
-  void *impact;
-  float skillMultiplier;
-  DualCastData *dualCast;
-  float dualScale;
-  BGSArtObject *enchantArt;
-  ReferenceEffect *hitVisuals;
-  bool usesAssociatedModel() const { return ((flags >> 18) & 1) != 0; }
-  BGSArtObject *visual() const { return hitVisuals ? hitVisuals->art : hitArt; }
-};
-struct EffectItem {
-  float magnitude;
-  int area, duration;
-  EffectSetting *setting;
-};
-struct MagicItem;
-struct MagicMethods {
-  void (*formMethods[0x67])();
-  unsigned (*getSpellType)(MagicItem *);
-  void (*castingMethods[3])();
-  unsigned (*getDelivery)(MagicItem *);
-};
-struct MagicItem {
-  MagicMethods *methods;
-  char formData[0x90];
-  EffectItem **effects;
-  size_t capacity;
-  unsigned count;
-};
-struct ModelVisitor {
-  virtual void visit(TESModel *) = 0;
-  virtual void visitForm(AssociatedForm *) = 0;
-};
-extern EffectSetting *FUN_140078040(MagicItem *);
-extern bool FUN_140078b20(MagicItem *);
-extern unsigned FUN_141b42170(const ModelName *);
-extern int FUN_14006c410(int);
-void FUN_1400783c0(MagicItem *magic, ModelVisitor *visitor) {
-  EffectSetting *main = FUN_140078040(magic);
-  unsigned type = magic->methods->getSpellType(magic);
-  bool restricted = type == 1 || type == 4 || type == 10;
-  bool explosion = FUN_140078b20(magic);
-  bool aimed = magic->methods->getDelivery(magic) == 2;
-  if (main) {
-    if (main->visual() && FUN_141b42170(&main->visual()->path))
-      visitor->visit(main->visual());
-    if (!restricted) {
-      if (main->castingArt && FUN_141b42170(&main->castingArt->path))
-        visitor->visit(main->castingArt);
-      if (aimed && main->projectile)
-        visitor->visit(main->projectile);
-      if (explosion && main->explosion)
-        visitor->visit(main->explosion);
-      if (main->dualCast) {
-        if (aimed && main->dualCast->projectile)
-          visitor->visit(main->dualCast->projectile);
-        if (explosion && main->dualCast->explosion)
-          visitor->visit(main->dualCast->explosion);
-        if (main->dualCast->hitArt &&
-            FUN_141b42170(&main->dualCast->hitArt->path))
-          visitor->visit(main->dualCast->hitArt);
-      }
-    }
-  }
-  if (!restricted)
-    for (unsigned i = 0; i < magic->count; ++i) {
-      EffectSetting *e = magic->effects[i]->setting;
-      if (FUN_14006c410(e->archetype)) {
-        AssociatedForm *form = e->associatedForm;
-        if (form && e->usesAssociatedModel() && form->type == 0x2b &&
-            FUN_141b42170(&form->path))
-          visitor->visitForm(form);
-      }
-    }
+namespace BSStringPool {
+struct Entry;
 }
-}   // namespace f4m_1400783c0
+
+class BSFixedString {
+public:
+    BSStringPool::Entry *pData;
+    unsigned int QLength() const;
+};
+
+struct TESModel {
+    void *methods;
+    BSFixedString cModel;
+};
+
+struct ArtBase {
+    char formAndKeywords[0x88];
+};
+
+class BGSArtObject : public ArtBase, public TESModel {};
+
+struct BoundBase {
+    char boundAndName[0x78];
+};
+
+class BGSProjectile : public BoundBase, public TESModel {};
+class BGSExplosion : public BoundBase, public TESModel {};
+
+class TESForm;
+class ActorValueInfo;
+
+class TESObjectWEAP {
+public:
+    char header[0x1a];
+    unsigned char cFormType;
+    char boundState[0x65];
+    BSFixedString cModel;
+};
+
+class BGSReferenceEffect {
+public:
+    struct Data {
+        BGSArtObject *pArtObject;
+    };
+    char form[0x20];
+    Data tData;
+};
+
+struct BGSDualCastDataDEF {
+    BGSProjectile *pProjectile;
+    BGSExplosion *pExplosion;
+    void *pEffectShader;
+    BGSArtObject *pHitEffectArt;
+};
+
+class BGSDualCastData {
+public:
+    char form[0x68];
+    BGSDualCastDataDEF Data;
+};
+
+enum ENUM_FORM_ID : int;
+
+class EffectArchetypes {
+public:
+    enum ArchetypeID : int;
+    static ENUM_FORM_ID GetAssociatedFormType(ArchetypeID aeID);
+};
+
+class MagicSystem {
+public:
+    enum SpellType : int {
+        SPELL = 0,
+        DISEASE = 1,
+        POWER = 2,
+        LESSER_POWER = 3,
+        ABILITY = 4,
+        POISON = 5,
+        ENCHANTMENT = 6,
+        POTION = 7,
+        WORTCRAFT = 8,
+        LEVELED_SPELL = 9,
+        ADDICTION = 10,
+        VOICE_POWER = 11,
+        STAFF_ENCHANTMENT = 12,
+        SCROLL = 13,
+        SPELL_TYPE_COUNT = 14
+    };
+    enum CastingType : int {
+        CONSTANT_EFFECT = 0,
+        FIRE_AND_FORGET = 1,
+        CONCENTRATION = 2,
+        CASTING_COUNT = 3
+    };
+    enum Delivery : int {
+        SELF = 0,
+        TOUCH = 1,
+        AIMED = 2,
+        TARGET_ACTOR = 3,
+        TARGET_LOCATION = 4,
+        DELIVERY_COUNT = 5
+    };
+};
+
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        unsigned int iFlags;
+        float fBaseCost;
+        TESForm *pAssociatedForm;
+        ActorValueInfo *pAssociatedSkill;
+        char pad18[0x48];
+        EffectArchetypes::ArchetypeID eArchetype;
+        ActorValueInfo *pPrimaryAV;
+        BGSProjectile *pProjectileBase;
+        BGSExplosion *pExplosion;
+        MagicSystem::CastingType eCastingType;
+        MagicSystem::Delivery eDelivery;
+        ActorValueInfo *pSecondaryAV;
+        BGSArtObject *pCastingArt;
+        BGSArtObject *pHitEffectArt;
+        void *pImpactDataSet;
+        float fSkillUsageMult;
+        BGSDualCastData *pDualCastData;
+        float fDualCastScale;
+        BGSArtObject *pEnchantEffectArt;
+        BGSReferenceEffect *pHitVisuals;
+    };
+
+    char formAndComponents[0x70];
+    EffectSettingData data;
+
+    bool IsAssociatedFormUsed() const { return ((data.iFlags >> 18) & 1) != 0; }
+    BGSArtObject *QHitEffectArt() const { return data.pHitVisuals ? data.pHitVisuals->tData.pArtObject : data.pHitEffectArt; }
+};
+
+struct EffectItemData {
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+};
+
+class EffectItem {
+public:
+    EffectItemData data;
+    EffectSetting *pEffectSetting;
+};
+
+class MagicItem;
+
+struct MagicItemVtbl {
+    void (*formMethods[0x67])();
+    MagicSystem::SpellType (*GetSpellType)(MagicItem *);
+    void (*castingMethods[3])();
+    MagicSystem::Delivery (*GetDelivery)(MagicItem *);
+};
+
+struct EffectItemArray {
+    EffectItem **pBuffer;
+    size_t iAllocSize;
+    unsigned int iSize;
+};
+
+class MagicItem {
+public:
+    MagicItemVtbl *vfptr;
+    char formData[0x90];
+    EffectItemArray listOfEffects;
+
+    EffectSetting *GetAVEffect();
+    bool HasAreaEffect();
+
+    class PreloadableVisitor {
+    public:
+        virtual void VisitModel(TESModel *) = 0;
+        virtual void VisitWeapon(TESObjectWEAP *) = 0;
+    };
+
+    void ForAllPreloadables(MagicItem::PreloadableVisitor &arVisitor);
+};
+
+// src: PC_PDB_2019 0x1400783c0
+void MagicItem::ForAllPreloadables(MagicItem::PreloadableVisitor &arVisitor) {
+    EffectSetting *pavEffectSetting = GetAVEffect();
+    MagicSystem::SpellType type = vfptr->GetSpellType(this);
+    bool bpermanent = type == 1 || type == 4 || type == 10;
+    bool bhasArea = HasAreaEffect();
+    bool baimed = vfptr->GetDelivery(this) == 2;
+    if (pavEffectSetting) {
+        if (pavEffectSetting->QHitEffectArt() && pavEffectSetting->QHitEffectArt()->cModel.QLength())
+            arVisitor.VisitModel(pavEffectSetting->QHitEffectArt());
+        if (!bpermanent) {
+            if (pavEffectSetting->data.pCastingArt && pavEffectSetting->data.pCastingArt->cModel.QLength())
+                arVisitor.VisitModel(pavEffectSetting->data.pCastingArt);
+            if (baimed && pavEffectSetting->data.pProjectileBase)
+                arVisitor.VisitModel(pavEffectSetting->data.pProjectileBase);
+            if (bhasArea && pavEffectSetting->data.pExplosion)
+                arVisitor.VisitModel(pavEffectSetting->data.pExplosion);
+            if (pavEffectSetting->data.pDualCastData) {
+                if (baimed && pavEffectSetting->data.pDualCastData->Data.pProjectile)
+                    arVisitor.VisitModel(pavEffectSetting->data.pDualCastData->Data.pProjectile);
+                if (bhasArea && pavEffectSetting->data.pDualCastData->Data.pExplosion)
+                    arVisitor.VisitModel(pavEffectSetting->data.pDualCastData->Data.pExplosion);
+                if (pavEffectSetting->data.pDualCastData->Data.pHitEffectArt &&
+                    pavEffectSetting->data.pDualCastData->Data.pHitEffectArt->cModel.QLength())
+                    arVisitor.VisitModel(pavEffectSetting->data.pDualCastData->Data.pHitEffectArt);
+            }
+        }
+    }
+    if (!bpermanent)
+        for (unsigned int i = 0; i < listOfEffects.iSize; ++i) {
+            EffectSetting *pes = listOfEffects.pBuffer[i]->pEffectSetting;
+            if (EffectArchetypes::GetAssociatedFormType(pes->data.eArchetype)) {
+                TESObjectWEAP *pform = reinterpret_cast<TESObjectWEAP *>(pes->data.pAssociatedForm);
+                if (pform && pes->IsAssociatedFormUsed() && pform->cFormType == 0x2b &&
+                    pform->cModel.QLength())
+                    arVisitor.VisitWeapon(pform);
+            }
+        }
+}
+} // namespace f4m_1400783c0
 
 // @f4 0x140078670
 namespace f4m_140078670 {
-// Always false (a trivial override).
-bool FUN_140078670()
+class MagicItem
+{
+public:
+    struct SkillUsageData;
+
+    // src: PC_PDB_2019 0x140078670
+    virtual bool GetSkillUsageData(SkillUsageData& /*__formal*/) const;
+};
+
+bool MagicItem::GetSkillUsageData(SkillUsageData& /*__formal*/) const
 {
     return false;
 }
@@ -500,8 +673,8 @@ bool FUN_140078670()
 namespace f4m_140078680 {
 class BSTArrayHeapAllocator {  // src: RTTI
 public:
-    void** data;
-    uint32_t capacity;
+    void **pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct BSTArrayBase {  // src: RTTI
@@ -509,24 +682,30 @@ struct BSTArrayBase {  // src: RTTI
         virtual bool Allocate(uint32_t count, uint32_t elemSize) = 0;
     };
 
-    uint32_t size;
+    uint32_t iSize;
+
+    uint32_t AddUninitialized(const IAllocatorFunctor &arFunctor, uint32_t auiAllocSize, uint32_t auiElemSize);
 };
 
 template <typename Allocator>
 struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor {  // src: RTTI
-    Allocator* allocator;
+    Allocator *allocator;
 
-    explicit BSTArrayAllocatorFunctor(Allocator* alloc) : allocator(alloc) {}
+    explicit BSTArrayAllocatorFunctor(Allocator *alloc) : allocator(alloc) {}
 
     virtual bool Allocate(uint32_t, uint32_t) {
         return false;
     }
 };
 
-uint32_t FUN_141b10d80(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t elemSize);
-bool FUN_14006d310(void* item);
-void* FUN_140079000(void* owner);
-bool FUN_14006d2f0(void* item);
+class EffectItem {
+public:
+    char unk00[0x10];
+    void *pEffectSetting;
+
+    bool IsUsageMonitorEffect();
+    bool IsHostile();
+};
 
 struct ItemArray {  // src: reasoned
     BSTArrayHeapAllocator alloc;
@@ -537,55 +716,92 @@ struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
 };
 
-struct OwnerObj {  // src: reasoned
+class MagicItem {
+public:
     Block64 blk00;
     Block64 blk40;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    ItemArray items;
-    uint32_t unkB0;
+    ItemArray listOfEffects;
+    uint32_t iHostileCount;
     uint32_t unkB4;
-    uint64_t unkB8;
+    void *pAVEffectSetting;
 
-    void FUN_140078680(void* item);  // src: reasoned
+    EffectItem *GetUsageMonitorEffect();
+    void AddEffect(EffectItem *apEffect);
 };
 
-void OwnerObj::FUN_140078680(void* item) {
-    if (!item) {
+// src: PC_PDB_2019 0x140078680
+void MagicItem::AddEffect(EffectItem *apEffect) {
+    if (!apEffect) {
         return;
     }
-    if (FUN_14006d310(item) && FUN_140079000(this) != nullptr) {
+    if (apEffect->IsUsageMonitorEffect() && GetUsageMonitorEffect() != nullptr) {
         return;
     }
-    if (items.base.size >= 0xff) {
+    if (listOfEffects.base.iSize >= 0xff) {
         return;
     }
-    ItemArray* arr = &items;
+    ItemArray *arr = &listOfEffects;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&arr->alloc);
-    uint32_t idx = FUN_141b10d80(&arr->base, &functor, arr->alloc.capacity, sizeof(void*));
+    uint32_t idx = arr->base.AddUninitialized(functor, arr->alloc.iAllocSize, sizeof(void *));
     if (idx != static_cast<uint32_t>(-1)) {
-        void** slot = &arr->alloc.data[idx];
+        void **slot = &arr->alloc.pBuffer[idx];
         if (slot) {
-            *slot = item;
+            *slot = apEffect;
         }
     }
-    if (FUN_14006d2f0(item)) {
-        ++unkB0;
+    if (apEffect->IsHostile()) {
+        ++iHostileCount;
     }
-    unkB8 = 0;
+    pAVEffectSetting = nullptr;
 }
-}   // namespace f4m_140078680
+} // namespace f4m_140078680
 
 // @f4 0x140078870
 namespace f4m_140078870 {
-bool FUN_140078870(void* self) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
-    for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
+class EffectSetting
+{
+public:
+    char pad00[0x73];
+    unsigned char flags73;
+};
+
+class EffectItem
+{
+public:
+    char pad00[0x10];
+    EffectSetting* pEffectSetting;
+};
+
+template<typename T>
+struct BSTArray
+{
+    T* pBuffer;         // 0x00
+    char pad08[0x8];
+    unsigned int iSize; // 0x10
+};
+
+class MagicItem
+{
+public:
+    char pad00[0x98];
+    BSTArray<EffectItem*> listOfEffects;
+
+    bool IsDisabled() const;
+};
+
+// src: PC_PDB_2019 0x140078870
+bool MagicItem::IsDisabled() const
+{
+    unsigned int n = listOfEffects.iSize;
+    for (unsigned int i = 0; i < n; i++) {
+        EffectItem* e = listOfEffects.pBuffer[i];
         if (e) {
-            void* obj = *(void**)((char*)e + 0x10);
-            if (*(uint8_t*)((char*)obj + 0x73) & 1) return true;
+            EffectSetting* setting = e->pEffectSetting;
+            if (setting->flags73 & 1)
+                return true;
         }
     }
     return false;
@@ -692,68 +908,153 @@ bool MagicItem::HasEffectItem(EffectItem* effect)
 
 // @f4 0x140078970
 namespace f4m_140078970 {
-struct Obj {
+class EffectSetting {
+public:
     char unk00[0x73];
     uint8_t flags;
 };
 
-struct Entry {
+class EffectItem {
+public:
     char unk00[0x10];
-    Obj* obj;
+    EffectSetting *pEffectSetting;
 };
 
-class Owner {
+template <class T>
+class BSTArray {
+public:
+    T *pBuffer;
+    char pad08[8];
+    uint32_t iSize;
+};
+
+class MagicItem {
 public:
     char unk00[0x98];
-    Entry** entries;
-    char unkA0[8];
-    uint32_t count;
+    BSTArray<EffectItem *> listOfEffects;
 
-    // src: named from layout; searches the array for the given object
-    bool FUN_140078970(Obj* a2);
+    bool HasEffect(const EffectSetting *apSetting) const;
 };
 
-bool Owner::FUN_140078970(Obj* a2) {
-    bool found = false;
-    uint32_t n = count;
-    for (uint32_t i = 0; i < n && !found; ++i) {
-        Entry* e = entries[i];
+// src: PC_PDB_2019 0x140078970
+bool MagicItem::HasEffect(const EffectSetting *apSetting) const {
+    bool bfound = false;
+    uint32_t n = listOfEffects.iSize;
+    for (uint32_t i = 0; i < n && !bfound; ++i) {
+        EffectItem *e = listOfEffects.pBuffer[i];
         if (e) {
-            Obj* o = e->obj;
-            if (o == a2 && !(o->flags & 1))
-                found = true;
+            EffectSetting *o = e->pEffectSetting;
+            if (o == apSetting && !(o->flags & 1))
+                bfound = true;
         }
     }
-    return found;
+    return bfound;
 }
-}   // namespace f4m_140078970
+} // namespace f4m_140078970
 
 // @f4 0x1400789e0
 namespace f4m_1400789e0 {
-bool FUN_1400789e0(void* self, uint32_t mask) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
+class EffectSetting {
+public:
+    enum EffectFlag : uint32_t;
+    struct EffectSettingData {
+        uint32_t iFlags;
+    };
+    char unk00[0x70];
+    EffectSettingData data;
+};
+
+class EffectItem {
+public:
+    char unk00[0x10];
+    EffectSetting *pEffectSetting;
+};
+
+template <class T>
+class BSTArray {
+public:
+    T *pBuffer;
+    char pad08[8];
+    uint32_t iSize;
+};
+
+class MagicItem {
+public:
+    char unk00[0x98];
+    BSTArray<EffectItem *> listOfEffects;
+
+    bool HasEffect(EffectSetting::EffectFlag aeFlag) const;
+};
+
+// src: PC_PDB_2019 0x1400789e0
+bool MagicItem::HasEffect(EffectSetting::EffectFlag aeFlag) const {
+    uint32_t n = listOfEffects.iSize;
     for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
+        EffectItem *e = listOfEffects.pBuffer[i];
         if (e) {
-            void* obj = *(void**)((char*)e + 0x10);
-            uint32_t flags = *(uint32_t*)((char*)obj + 0x70);
+            EffectSetting *obj = e->pEffectSetting;
+            uint32_t flags = obj->data.iFlags;
             uint8_t hi = (uint8_t)(flags >> 24);
-            if ((flags & mask) != 0 && !(hi & 1)) return true;
+            if ((flags & (uint32_t)aeFlag) != 0 && !(hi & 1)) return true;
         }
     }
     return false;
 }
-}   // namespace f4m_1400789e0
+} // namespace f4m_1400789e0
 
 // @f4 0x140078a30
 namespace f4m_140078a30 {
-bool FUN_140078a30(void* self, int id) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
-    for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+}
+
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        char pad00[0x60];
+        EffectArchetypes::ArchetypeID eArchetype; // 0x60
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+};
+
+class EffectItem
+{
+public:
+    char pad00[0x10];
+    EffectSetting* pEffectSetting;
+};
+
+template<typename T>
+struct BSTArray
+{
+    T* pBuffer;         // 0x00
+    char pad08[0x8];
+    unsigned int iSize; // 0x10
+};
+
+class MagicItem
+{
+public:
+    char pad00[0x98];
+    BSTArray<EffectItem*> listOfEffects;
+
+    bool HasEffect(EffectArchetypes::ArchetypeID aeID) const;
+};
+
+// src: PC_PDB_2019 0x140078a30
+bool MagicItem::HasEffect(EffectArchetypes::ArchetypeID aeID) const
+{
+    unsigned int n = listOfEffects.iSize;
+    for (unsigned int i = 0; i < n; i++) {
+        EffectItem* e = listOfEffects.pBuffer[i];
         if (e) {
-            void* obj = *(void**)((char*)e + 0x10);
-            if (*(int*)((char*)obj + 0xd0) == id) return true;
+            EffectSetting* setting = e->pEffectSetting;
+            if (setting->data.eArchetype == aeID)
+                return true;
         }
     }
     return false;
@@ -856,55 +1157,74 @@ bool MagicItem::HasAreaEffect()
 
 // @f4 0x140078bb0
 namespace f4m_140078bb0 {
-extern "C" bool FUN_14006c3c0(uint32_t a, int b);
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+bool IsFlagSet(ArchetypeID aeID, unsigned int aiFlag);
+}
 
-struct Cls_140078bb0 {
-    uint8_t unk00[0x98];
-    void** unk98;
-    uint8_t unk_a0[8];
-    uint32_t unk_a8;
-};
+class ActorValueInfo;
 
-struct Sub_140078bb0 {
-    uint8_t unk00[0x10];
-    uint8_t* unk10;
-};
-
-struct Inner_140078bb0 {
+class EffectSetting {
+public:
     uint8_t unk00[0x73];
-    uint8_t unk73;
-    uint8_t unk74[0x64];
-    void* unk_d8;
-    uint8_t unk_e0[0x18];
-    void* unk_f8;
+    uint8_t flags;
+    uint8_t unk74[0x5c];
+    EffectArchetypes::ArchetypeID eArchetype;
+    uint8_t padD4[4];
+    ActorValueInfo *pPrimaryAV;
+    uint8_t unkE0[0x18];
+    ActorValueInfo *pSecondaryAV;
 };
 
-extern "C" bool FUN_140078bb0(Cls_140078bb0* self, void* target)
+class EffectItem {
+public:
+    uint8_t unk00[0x10];
+    EffectSetting *pEffectSetting;
+};
+
+template <class T>
+class BSTArray {
+public:
+    T *pBuffer;
+    uint8_t pad08[8];
+    uint32_t iSize;
+};
+
+class MagicItem {
+public:
+    uint8_t unk00[0x98];
+    BSTArray<EffectItem *> listOfEffects;
+
+    bool HasActorValueEffect(const ActorValueInfo &arWhichActorValue);
+};
+
+// src: PC_PDB_2019 0x140078bb0
+bool MagicItem::HasActorValueEffect(const ActorValueInfo &arWhichActorValue)
 {
     uint32_t i = 0;
-    if (self->unk_a8 > 0) {
+    if (listOfEffects.iSize > 0) {
         do {
-            void** arr = self->unk98;
-            Sub_140078bb0* sub = static_cast<Sub_140078bb0*>(arr[i]);
+            EffectItem **arr = listOfEffects.pBuffer;
+            EffectItem *sub = arr[i];
             if (sub != nullptr) {
-                Inner_140078bb0* inner = reinterpret_cast<Inner_140078bb0*>(sub->unk10);
-                if (FUN_14006c3c0(*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(inner) + 0xd0), 2)) {
-                    void** arr2 = self->unk98;
-                    Sub_140078bb0* sub2 = static_cast<Sub_140078bb0*>(arr2[i]);
-                    Inner_140078bb0* inner2 = reinterpret_cast<Inner_140078bb0*>(sub2->unk10);
-                    if ((inner2->unk73 & 1) == 0) {
-                        if (target == inner2->unk_d8 || target == inner2->unk_f8) {
+                EffectSetting *inner = sub->pEffectSetting;
+                if (EffectArchetypes::IsFlagSet(inner->eArchetype, 2)) {
+                    EffectItem **arr2 = listOfEffects.pBuffer;
+                    EffectItem *sub2 = arr2[i];
+                    EffectSetting *inner2 = sub2->pEffectSetting;
+                    if ((inner2->flags & 1) == 0) {
+                        if (&arWhichActorValue == inner2->pPrimaryAV || &arWhichActorValue == inner2->pSecondaryAV) {
                             return true;
                         }
                     }
                 }
             }
             ++i;
-        } while (i < self->unk_a8);
+        } while (i < listOfEffects.iSize);
     }
     return false;
 }
-}   // namespace f4m_140078bb0
+} // namespace f4m_140078bb0
 
 // @f4 0x140078c70
 namespace f4m_140078c70 {
@@ -1237,8 +1557,16 @@ float MagicItem::GetCost(Actor* apActor) const
 
 // @f4 0x140078ee0
 namespace f4m_140078ee0 {
-// Does nothing (an empty override or callback).
-void FUN_140078ee0()
+class Actor;
+
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x140078ee0
+    virtual void AdjustCost(float& /*__formal*/, Actor* /*__formal*/) const;
+};
+
+void MagicItem::AdjustCost(float& /*__formal*/, Actor* /*__formal*/) const
 {
 }
 }   // namespace f4m_140078ee0

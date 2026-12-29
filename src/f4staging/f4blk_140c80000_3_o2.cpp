@@ -38,104 +38,128 @@ bool FUN_140c83030(void* context, Entry140c83030** item)
 
 // @f4 0x140c83080
 namespace f4m_140c83080 {
-struct Object;
-struct Object2;
-struct Object3;
+// src: PC_PDB_2019 0x140c83080
 
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0xa0];
-    unsigned char ma8; // +0xa8
-    uint8_t pada9[0x7];
-    unsigned int mb0; // +0xb0
-    uint8_t mb4;
-    uint8_t mb4_hi; // +0xb4
-    uint8_t padb6[0x2];
-    int mb8; // +0xb8
-    unsigned char mbc; // +0xbc
+class Actor;
+class MagicItem;
+class EffectItem;
+
+struct BSSoundHandle {
+	uint32_t iSoundID;
+	bool bAssumeSuccess;
+	uint8_t eState;
 };
 
-struct Object2
-{
-    void* m0; // +0x0
+struct MenuOpenCloseEventSink {
+	void* vtbl;
 };
 
-struct Object3
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+struct UI {
+	uint8_t pad00[0x18];
+	uint8_t unk18;
 };
 
-extern Object3* DAT_1458d0898;
+extern UI* DAT_1458d0898;
 extern unsigned char DAT_142d32258[];
 extern unsigned char DAT_142d32338[];
-void FUN_1405d12a0(void*, Object2*);
-void FUN_140c7eb90(void*);
+void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* apSource, MenuOpenCloseEventSink* apSink);
+void ScriptEffect_Ctor(void* apThis);
 
-void* FUN_140c83080(Object* apArg1)
+class SlowTimeEffect {
+public:
+	void* vtbl;
+	uint8_t pad08[0xa0];
+	MenuOpenCloseEventSink menuOpenCloseSink; // 0xa8
+	BSSoundHandle ActiveSound;                 // 0xb0
+	uint32_t CurrUpdateStatus;                 // 0xb8
+	bool ShouldBlockEffect;                    // 0xbc
+
+	SlowTimeEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+SlowTimeEffect::SlowTimeEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    FUN_140c7eb90(apArg1);
-    apArg1->m0 = DAT_142d32258;
-    Object2* sub = (Object2*)&apArg1->ma8;
-    sub->m0 = DAT_142d32338;
-    apArg1->mb0 = 0xffffffff;
-    apArg1->mb4 = 0x0; apArg1->mb4_hi = 0x0;
-    apArg1->mb8 = 0;
-    apArg1->mbc = 0;
-    FUN_1405d12a0(&DAT_1458d0898->m18, sub);
-    return apArg1;
+	ScriptEffect_Ctor(this);
+	this->vtbl = DAT_142d32258;
+	MenuOpenCloseEventSink* sub = &this->menuOpenCloseSink;
+	sub->vtbl = DAT_142d32338;
+	this->ActiveSound.iSoundID = 0xffffffff;
+	this->ActiveSound.bAssumeSuccess = 0;
+	this->ActiveSound.eState = 0;
+	this->CurrUpdateStatus = 0;
+	this->ShouldBlockEffect = 0;
+	BSTEventSource_MenuOpenCloseEvent_RegisterSink(&DAT_1458d0898->unk18, sub);
 }
-}   // namespace f4m_140c83080
+
+} // namespace f4m_140c83080
 
 // @f4 0x140c830f0
 namespace f4m_140c830f0 {
+// src: PC_PDB_2019 0x140c830f0
+
 extern "C" void* DAT_142d32258;
 extern "C" void* DAT_142d32338;
 extern "C" void* DAT_142cb9d28;
 extern "C" void* DAT_1458d0898;
-extern "C" void* DAT_1458e2a30;
-extern "C" float DAT_142c48d60;
-extern "C" void FUN_1405d3ad0(void* self, void* sink);
-extern "C" void FUN_140fe39f0(void* self, float a, float b);
-extern "C" void FUN_140c7ebe0(void* self);
 
-struct SlowTimeEffect_140c830f0 {
-    void* vtable;
-    uint8_t unk08[0xa0];
-    void* vtableA8;
+class VATS {
+public:
+	void SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult);
 };
 
-extern "C" void FUN_140c830f0(SlowTimeEffect_140c830f0* self)
+extern VATS* DAT_1458e2a30;
+extern "C" float DAT_142c48d60;
+
+void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* apSource, void* apSink);
+void ScriptEffect_Dtor(void* apThis);
+
+class SlowTimeEffect {
+public:
+	uint8_t unk08[0xa0];
+	void* vtableA8;
+
+	virtual ~SlowTimeEffect();
+};
+
+SlowTimeEffect::~SlowTimeEffect()
 {
-    self->vtable = &DAT_142d32258;
-    self->vtableA8 = &DAT_142d32338;
-    FUN_1405d3ad0(static_cast<uint8_t*>(DAT_1458d0898) + 0x18, &self->vtableA8);
-    FUN_140fe39f0(DAT_1458e2a30, 0.0f, DAT_142c48d60);
-    self->vtableA8 = &DAT_142cb9d28;
-    FUN_140c7ebe0(self);
+	*reinterpret_cast<void**>(this) = &DAT_142d32258;
+	this->vtableA8 = &DAT_142d32338;
+	BSTEventSource_MenuOpenCloseEvent_UnregisterSink(static_cast<uint8_t*>(DAT_1458d0898) + 0x18, &this->vtableA8);
+	DAT_1458e2a30->SetMagicTimeSlowdown(0.0f, DAT_142c48d60);
+	this->vtableA8 = &DAT_142cb9d28;
+	ScriptEffect_Dtor(this);
 }
-}   // namespace f4m_140c830f0
+
+} // namespace f4m_140c830f0
 
 // @f4 0x140c83170
 namespace f4m_140c83170 {
-// Base-class handler forwarded to when this override is inactive.
-void FUN_140c4ee40(void* self);
-
-// State used by this override: an activity byte and a cached value.
-struct SlowTimeEffectData {
-    unsigned char pad00[0x88];
-    unsigned int value;
-    unsigned char pad8C[0x30];
-    unsigned char active;
+class ActiveEffect
+{
+public:
+	void EvaluateConditions(float afTimeDelta, bool abForceUpdate);
 };
 
-void FUN_140c83170(SlowTimeEffectData* self) {
-    if (self->active) {
-        self->value = 0;
-        return;
-    }
-    FUN_140c4ee40(self);
+class SlowTimeEffect
+{
+public:
+	virtual void EvaluateConditions(float afTimeDelta, bool abForceUpdate);
+
+	unsigned char pad08[0x80];
+	unsigned int eConditionStatus;
+	unsigned char pad8C[0x30];
+	bool ShouldBlockEffect;
+};
+
+// src: PC_PDB_2019 0x140c83170
+void SlowTimeEffect::EvaluateConditions(float afTimeDelta, bool abForceUpdate)
+{
+	if (this->ShouldBlockEffect) {
+		this->eConditionStatus = 0;
+		return;
+	}
+	((ActiveEffect*)this)->EvaluateConditions(afTimeDelta, abForceUpdate);
 }
 }   // namespace f4m_140c83170
 
@@ -190,33 +214,54 @@ void Update(SlowTimeEffectView* effect, float elapsed)
 
 // @f4 0x140c83340
 namespace f4m_140c83340 {
-struct Event_140c83340
+class BSFixedString
 {
-    void* source; // 0x00
-    bool  flag;   // 0x08
+public:
+	void* pData;
 };
 
-struct Object_140c83340;
-void** FUN_14204c870(Object_140c83340* object, const Event_140c83340* event);
-
-struct Object_140c83340
+class MenuOpenCloseEvent
 {
-    int FUN_140c83340(const Event_140c83340* event);
-
-    uint8_t       unk00[0x10];
-    volatile long state; // 0x10
-    bool          flag;  // 0x14
+public:
+	BSFixedString MenuName;
+	bool bOpening;
 };
 
-int Object_140c83340::FUN_140c83340(const Event_140c83340* event)
+enum BSEventNotifyControl : int
 {
-    if (event->source == *FUN_14204c870(this, event))
-    {
-        bool f = event->flag;
-        flag = f;
-        _InterlockedExchange(&state, f ? 1 : 2);
-    }
-    return 0;
+	kContinue = 0,
+	kStop = 1
+};
+
+template<class T>
+class BSTEventSource;
+
+class InterfaceStrings
+{
+public:
+	static const BSFixedString& QVATSMenu();
+};
+
+class SlowTimeEffect
+{
+public:
+	virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent& arEvent, BSTEventSource<MenuOpenCloseEvent>* apSource);
+
+	void* activeSound_pad; // 0x08 (relative to sink subobject)
+	volatile long CurrUpdateStatus; // 0x10
+	bool          ShouldBlockEffect;  // 0x14
+};
+
+// src: PC_PDB_2019 0x140c83340
+BSEventNotifyControl SlowTimeEffect::ProcessEvent(const MenuOpenCloseEvent& arEvent, BSTEventSource<MenuOpenCloseEvent>* apSource)
+{
+	if (arEvent.MenuName.pData == InterfaceStrings::QVATSMenu().pData)
+	{
+		bool bOpening = arEvent.bOpening;
+		this->ShouldBlockEffect = bOpening;
+		_InterlockedExchange(&this->CurrUpdateStatus, bOpening ? 1 : 2);
+	}
+	return (BSEventNotifyControl)0;
 }
 }   // namespace f4m_140c83340
 
@@ -306,173 +351,201 @@ void SlowTimeEffect::SaveGame(BGSSaveFormBuffer* buffer) const
 
 // @f4 0x140c833f0
 namespace f4m_140c833f0 {
-extern "C" void FUN_140c7ef50(void* self);
-extern "C" void FUN_140d06e20(void* self, void* out, uint32_t a, uint32_t b);
+// src: PC_PDB_2019 0x140c833f0
 
-struct Cls_140c833f0 {
-    uint8_t unk00[0xb8];
-    uint32_t field0b8;
+class BGSLoadFormBuffer;
+
+void ScriptEffect_LoadGame(void* apThis, BGSLoadFormBuffer* apLoadGameBuffer);
+void BGSLoadGameBuffer_LoadDataEndian(void* apThis, void* apData, uint32_t auiSize, uint32_t auiElementSize);
+
+class SlowTimeEffect {
+public:
+	virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+	uint8_t unk08[0xb0];
+	uint32_t CurrUpdateStatus; // 0xb8
 };
 
-extern "C" void FUN_140c833f0(Cls_140c833f0* self, void* obj)
+void SlowTimeEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140c7ef50(self);
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    typedef uint8_t (*Fn)(void*);
-    uint8_t result = reinterpret_cast<Fn>(vtbl[1])(obj);
-    if (result >= 0xc) {
-        uint32_t out = 0;
-        FUN_140d06e20(obj, &out, 4, 4);
-        self->field0b8 = out;
-    }
+	ScriptEffect_LoadGame(this, apLoadGameBuffer);
+	void** vtbl = *reinterpret_cast<void***>(apLoadGameBuffer);
+	typedef uint8_t (*Fn)(void*);
+	uint8_t result = reinterpret_cast<Fn>(vtbl[1])(apLoadGameBuffer);
+	if (result >= 0xc) {
+		uint32_t uistatus = 0;
+		BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uistatus, 4, 4);
+		this->CurrUpdateStatus = uistatus;
+	}
 }
-}   // namespace f4m_140c833f0
+
+} // namespace f4m_140c833f0
 
 // @f4 0x140c83450
 namespace f4m_140c83450 {
-// Same code as 0x140043c10 (matched). Original name unknown.
-
-extern void* DAT_14372da90;
-
-void* FUN_140c83450()
+class SlowTimeEffect
 {
-    return DAT_14372da90;
+public:
+	static const char* GetNoRecastString();
+};
+
+extern const char* DAT_14372da90;
+
+// src: PC_PDB_2019 0x140c83450
+const char* SlowTimeEffect::GetNoRecastString()
+{
+	return DAT_14372da90;
 }
 }   // namespace f4m_140c83450
 
 // @f4 0x140c83460
 namespace f4m_140c83460 {
+// src: PC_PDB_2019 0x140c83460
+
 extern "C" float DAT_143726978;
 extern "C" void* DAT_1458e2a30;
 extern "C" const char DAT_142d32348[];
 
-struct RefCountedHandle_140c83460
+class Actor;
+class MagicTarget;
+class TESForm;
+class TBO_InstanceData;
+
+struct RefCountedHandle
 {
-    virtual void unk00(int flags) = 0;
-    long refCount;                          
+	virtual void unk00(int flags) = 0;
+	long refCount;
 };
 
-struct EffectData_140c83460
+template <class T>
+struct BSTSmartPointer
 {
-    uint64_t unk00;                         
-    RefCountedHandle_140c83460* handle;     
+	T* pPtr;
 };
 
-struct ShoutState_140c83460
+struct BGSObjectInstance
 {
-    uint64_t unk00;                         
-    uint64_t unk08;                         
-    uint64_t unk10;                         
-    uint64_t unk18;                         
-    uint64_t unk20;                         
-    uint64_t unk28;                         
-    uint64_t unk30;                         
-    uint64_t unk38;                         
-    uint64_t unk40;                         
-    void* source;                           
-    uint64_t unk50;                         
-    void* target;                           
-    uint64_t unk60;                         
-    uint64_t unk68;                         
-    uint64_t unk70;                         
-    uint64_t unk78;                         
-    uint64_t unk80;                         
-    uint64_t unk88;                         
-    uint64_t unk90;                         
-    uint64_t unk98;                         
-    uint64_t unkA0;                         
-    uint64_t unkA8;                         
-    uint8_t effect[0x40];                   
+	uint64_t unk00;
+	BSTSmartPointer<RefCountedHandle> spInstanceData;
 };
 
-void FUN_1402f7b50(EffectData_140c83460* data, void* source, int zero);
-void* FUN_140c6cc60(void* target);
-void FUN_140560d00(int id, void* ptr, EffectData_140c83460* data, float* scale);
-float FUN_140c4eb90(ShoutState_140c83460* state);
-void FUN_140fe39f0(void* global, float first, float second);
-void* FUN_141ac9a70();
-void FUN_141aca530(void* source, void* effect, const char* name, float value, uint32_t flags, void* unused);
-void FUN_141ac8040(void* effect);
-void FUN_140c7ed60(ShoutState_140c83460* state);
-
-void FUN_140c83460(ShoutState_140c83460* state)
+struct BSSoundHandle
 {
-    float scale = DAT_143726978;
-    EffectData_140c83460 data;
+	uint32_t iSoundID;
+	bool bAssumeSuccess;
+	uint8_t eState;
+};
 
-    FUN_1402f7b50(&data, state->source, 0);
+class SlowTimeEffect
+{
+public:
+	uint8_t pad08[0x40];
+	TESForm* pSource;     // 0x48
+	uint8_t pad50[0x8];
+	MagicTarget* pTarget; // 0x58
+	uint8_t pad60[0x50];
+	BSSoundHandle ActiveSound; // 0xb0
 
-    void* ptr = FUN_140c6cc60(state->target);
-    FUN_140560d00(0x46, ptr, &data, &scale);
+	float GetMagnitude() const;
+protected:
+	virtual void Start();
+};
 
-    void* global = DAT_1458e2a30;
-    float adjustment = FUN_140c4eb90(state);
-    FUN_140fe39f0(global, adjustment, scale);
+void BGSObjectInstance_ctor(BGSObjectInstance* apThis, TESForm* apObject, TBO_InstanceData* apInstanceData);
+Actor* MagicTarget_GetTargetAsActor(MagicTarget* apTarget);
+void BGSEntryPoint_HandleEntryPoint(int aeEntryPoint, Actor* apPerkOwner, BGSObjectInstance* apInstance, float* apScale);
 
-    void* result = FUN_141ac9a70();
-    FUN_141aca530(result, state->effect, DAT_142d32348, 0.0f, 0x802, 0);
+void VATS_SetMagicTimeSlowdown(void* apVats, float afTimeMult, float afPlayerMult);
+void* BSAudioManager_QInstance();
+void BSAudioManager_GetSoundHandleByName(void* apThis, BSSoundHandle& arHandle, const char* apSoundName, float afDistance, uint32_t auiUsageFlags, void* apData);
+bool BSSoundHandle_Play(BSSoundHandle* apThis);
+void ScriptEffect_Start(SlowTimeEffect* apThis);
 
-    FUN_141ac8040(state->effect);
-    FUN_140c7ed60(state);
+void SlowTimeEffect::Start()
+{
+	float fplayerSlowdown = DAT_143726978;
+	BGSObjectInstance instance;
 
-    RefCountedHandle_140c83460* handle = data.handle;
-    if (handle && _InterlockedDecrement(&handle->refCount) == 0)
-        handle->unk00(1);
+	BGSObjectInstance_ctor(&instance, this->pSource, 0);
+
+	Actor* ptr = MagicTarget_GetTargetAsActor(this->pTarget);
+	BGSEntryPoint_HandleEntryPoint(0x46, ptr, &instance, &fplayerSlowdown);
+
+	void* vats = DAT_1458e2a30;
+	float adjustment = this->GetMagnitude();
+	VATS_SetMagicTimeSlowdown(vats, adjustment, fplayerSlowdown);
+
+	void* audioManager = BSAudioManager_QInstance();
+	BSAudioManager_GetSoundHandleByName(audioManager, this->ActiveSound, DAT_142d32348, 0.0f, 0x802, 0);
+
+	BSSoundHandle_Play(&this->ActiveSound);
+
+	ScriptEffect_Start(this);
+
+	RefCountedHandle* handle = instance.spInstanceData.pPtr;
+	if (handle && _InterlockedDecrement(&handle->refCount) == 0)
+		handle->unk00(1);
 }
-}   // namespace f4m_140c83460
+
+} // namespace f4m_140c83460
 
 // @f4 0x140c83540
 namespace f4m_140c83540 {
+// src: PC_PDB_2019 0x140c83540
+
 extern const float DAT_142c48d60;
 
 struct BSSoundHandle
 {
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
+	unsigned int iSoundID;
+	bool bAssumeSuccess;
+	unsigned char eState;
 
-    BSSoundHandle() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
-    bool FUN_141ac8110();
-    bool FUN_141ac88c0(bool value);
-    bool FUN_141ac8040();
+	BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
+	bool Stop();
+	bool Release(bool abImmediate);
+	bool Play();
 };
 
-struct BSAudioManager
+class BSAudioManager
 {
-    bool FUN_141aca530(BSSoundHandle& handle, const char* editorID, float value, uint32_t flags, void* extra);
+public:
+	bool GetSoundHandleByName(BSSoundHandle& arHandle, const char* apSoundName, float afDistance, uint32_t auiUsageFlags, void* apData);
 };
 
-BSAudioManager* FUN_141ac9a70();
+BSAudioManager* BSAudioManager_QInstance();
 
-struct TimeMultiplier
+class VATS
 {
-    void FUN_140fe39f0(float from, float to);
+public:
+	void SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult);
 };
 
-extern TimeMultiplier* DAT_1458e2a30;
+extern VATS* DAT_1458e2a30;
 
-// Slow-time magic effect.  src: RTTI
 class SlowTimeEffect
 {
 public:
-    uint8_t unk00[0xb0];
-    BSSoundHandle loopSound;
+	uint8_t unk08[0xa8];
+	BSSoundHandle ActiveSound; // 0xb0
 
-    void FUN_140c7edc0();
-    void FUN_140c83540();
+	void ScriptEffect_Finish();
+protected:
+	virtual void Finish();
 };
 
-void SlowTimeEffect::FUN_140c83540()
+void SlowTimeEffect::Finish()
 {
-    loopSound.FUN_141ac8110();
-    loopSound.FUN_141ac88c0(true);
-    DAT_1458e2a30->FUN_140fe39f0(0.0f, DAT_142c48d60);
-    BSSoundHandle sound;
-    FUN_141ac9a70()->FUN_141aca530(sound, "MAGShoutSlowTimeOut", 0.0f, 0x12, 0);
-    sound.FUN_141ac8040();
-    FUN_140c7edc0();
+	this->ActiveSound.Stop();
+	this->ActiveSound.Release(true);
+	DAT_1458e2a30->SetMagicTimeSlowdown(0.0f, DAT_142c48d60);
+	BSSoundHandle finishSound;
+	BSAudioManager_QInstance()->GetSoundHandleByName(finishSound, "MAGShoutSlowTimeOut", 0.0f, 0x12, 0);
+	finishSound.Play();
+	this->ScriptEffect_Finish();
 }
-}   // namespace f4m_140c83540
+
+} // namespace f4m_140c83540
 
 // @f4 0x140c83650
 namespace f4m_140c83650 {
@@ -733,107 +806,130 @@ void* CreateEffect_140c83a70(void* a, void* b, void* c) {
 
 // @f4 0x140c83b30
 namespace f4m_140c83b30 {
-// src: PC_PDB_2019 0x140c83b30 (SoulTrapEffect::CheckTarget); stand-in types are private.
+// src: PC_PDB_2019 0x140c83b30
 
-struct Actor_140c83b30;
-extern Actor_140c83b30* DAT_1459d6fd0;        // the player
+class Actor;
+class Actor;
 
-struct ActorHandle_140c83b30 {
-    ActorHandle_140c83b30() : handle(0) {}
-    ActorHandle_140c83b30(const ActorHandle_140c83b30& other) : handle(other.handle) {}
-    uint32_t handle;
+struct MagicTarget {
+	Actor* GetTargetAsActor();
 };
 
-struct MagicTarget_140c83b30 {
-    uint64_t unk00;
+class BSHandleRefObject {
+public:
+	struct VTable { void* unk00; void (*DeleteThis)(BSHandleRefObject* self); };
+	VTable* vtable;
+	long refCount;
 };
 
-struct HandleRefObject_140c83b30 {
-    struct VTable { void* unk00; void (*DeleteThis)(HandleRefObject_140c83b30* self); };
-    VTable* vtable;
-    long refCount;
+struct ActorHandle {
+	ActorHandle() : handle(0) {}
+	ActorHandle(const ActorHandle& other) : handle(other.handle) {}
+	uint32_t handle;
 };
 
-struct Actor_140c83b30 {
-    bool IsPlayerRef() const { return this == DAT_1459d6fd0; }
-    ActorHandle_140c83b30 FUN_140d89690();   // Actor::GetActorHandle
-    void** vtable;
-    uint64_t unk08, unk10, unk18;
-    HandleRefObject_140c83b30 handleRef;  // +0x20
-    uint64_t unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128;
-    uint32_t flags;                       // +0x130
+struct ActiveEffectFactory {
+	struct CheckTargetArgs {
+		MagicTarget* pTarget;
+		Actor* pCaster;
+	};
 };
 
-struct CheckTargetArgs_140c83b30 {
-    MagicTarget_140c83b30* target;
-    Actor_140c83b30* caster;
+struct NiPointer_Actor {
+	Actor* m_pObject;
+	NiPointer_Actor() : m_pObject(0) {}
+	operator Actor*() const { return m_pObject; }
 };
 
-struct NiPointer_140c83b30 {
-    Actor_140c83b30* m_pObject;
-    NiPointer_140c83b30() : m_pObject(0) {}
-    operator Actor_140c83b30*() const { return m_pObject; }
+extern Actor* DAT_1459d6fd0;
+
+class Actor {
+public:
+	bool IsPlayerRef() const { return this == DAT_1459d6fd0; }
+	ActorHandle GetActorHandle();
+	bool GetEssential(bool abIncludeProtected) const;
+	int GetSoulLevel();
+
+	void** vtable;
+	uint64_t unk08, unk10, unk18;
+	BSHandleRefObject handleRef;  // +0x20
+	uint64_t unk30, unk38;
+	uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+	uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
+	uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8;
+	uint64_t unk100, unk108, unk110, unk118, unk120, unk128;
+	uint32_t flags; // +0x130
 };
 
-typedef bool (*IsDead_140c83b30)(Actor_140c83b30* self, bool arg);
+typedef bool (*IsDying_t)(Actor* self, bool abDead);
 
-extern ActorHandle_140c83b30 DAT_1438cce04;   // the invalid handle
-extern Actor_140c83b30* DAT_1459d6fd0;        // the player
+extern ActorHandle DAT_1438cce04;
+extern Actor* DAT_1459d6fd0;
 
-Actor_140c83b30* FUN_140c6cc60(MagicTarget_140c83b30* target);                 // MagicTarget::GetTargetAsActor
-bool FUN_140023870(const ActorHandle_140c83b30& handle, NiPointer_140c83b30& out); // GetSmartPointer
-bool FUN_140d71fa0(Actor_140c83b30* actor, bool arg);                           // Actor::GetEssential
-int FUN_140e15540(Actor_140c83b30* actor);                                      // Actor::GetSoulLevel
+bool BSPointerHandleManagerInterface_GetSmartPointer(const ActorHandle& aHandle, NiPointer_Actor& spSmartPointerOut);
 
-bool FUN_140c83b30(CheckTargetArgs_140c83b30* args)
+class SoulTrapEffect {
+public:
+	static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+bool SoulTrapEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 {
-    Actor_140c83b30* target = args->target ? FUN_140c6cc60(args->target) : 0;
-    ActorHandle_140c83b30 casterHandle = args->caster ? ActorHandle_140c83b30(args->caster->FUN_140d89690()) : DAT_1438cce04;
+	Actor* ptarget = arArgs.pTarget ? arArgs.pTarget->GetTargetAsActor() : 0;
+	ActorHandle spcaster = arArgs.pCaster ? ActorHandle(arArgs.pCaster->GetActorHandle()) : DAT_1438cce04;
 
-    NiPointer_140c83b30 found;
-    FUN_140023870(casterHandle, found);
-    NiPointer_140c83b30 caster = found;
+	NiPointer_Actor found;
+	BSPointerHandleManagerInterface_GetSmartPointer(spcaster, found);
+	NiPointer_Actor spcasterPtr = found;
 
-    bool result = target != 0
-        && caster != 0
-        && target != DAT_1459d6fd0
-        && !((IsDead_140c83b30)target->vtable[0xc0])(target, false)
-        && (target->flags & 0x1e0000) != 0x20000
-        && !FUN_140d71fa0(target, !caster.m_pObject->IsPlayerRef())
-        && FUN_140e15540(target) != 0;
+	bool result = ptarget != 0
+		&& spcasterPtr != 0
+		&& ptarget != DAT_1459d6fd0
+		&& !((IsDying_t)ptarget->vtable[0xc0])(ptarget, false)
+		&& (ptarget->flags & 0x1e0000) != 0x20000
+		&& !ptarget->GetEssential(!spcasterPtr.m_pObject->IsPlayerRef())
+		&& ptarget->GetSoulLevel() != 0;
 
-    if (caster != 0) {
-        HandleRefObject_140c83b30* ref = &caster.m_pObject->handleRef;
-        if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
-            ref->vtable->DeleteThis(ref);
-    }
+	if (spcasterPtr != 0) {
+		BSHandleRefObject* ref = &spcasterPtr.m_pObject->handleRef;
+		if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
+			ref->vtable->DeleteThis(ref);
+	}
 
-    return result;
+	return result;
 }
-}   // namespace f4m_140c83b30
+
+} // namespace f4m_140c83b30
 
 // @f4 0x140c83c40
+// src: PC_PDB_2019 0x140c83c40
 namespace f4m_140c83c40 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+class Actor;
+class MagicTarget;
 
-struct Object
+class MagicTarget
 {
-    uint8_t pad0[0x38];
-    int m38;
+public:
+    Actor* GetTargetAsActor();
+};
+
+class SoulTrapEffect
+{
+protected:
+    virtual void Update(float delta);
+
+public:
+    uint8_t pad08[0x30];
+    int hCaster;        // 0x38
     uint8_t pad3c[0x1c];
-    void* m58;
+    MagicTarget* pTarget; // 0x58
+
+    void Dispel(bool abForceNow);
 };
 
-struct Object2
+class Actor
 {
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -1026,276 +1122,83 @@ struct Object2
     virtual void vf189();
     virtual void vf190();
     virtual void vf191();
-    virtual unsigned char vf192(int);
+    virtual unsigned char IsDead(int);
 };
 
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
-    virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
-    virtual void vf89();
-    virtual void vf90();
-    virtual void vf91();
-    virtual void vf92();
-    virtual void vf93();
-    virtual void vf94();
-    virtual void vf95();
-    virtual void vf96();
-    virtual void vf97();
-    virtual void vf98();
-    virtual void vf99();
-    virtual void vf100();
-    virtual void vf101();
-    virtual void vf102();
-    virtual void vf103();
-    virtual void vf104();
-    virtual void vf105();
-    virtual void vf106();
-    virtual void vf107();
-    virtual void vf108();
-    virtual void vf109();
-    virtual void vf110();
-    virtual void vf111();
-    virtual void vf112();
-    virtual void vf113();
-    virtual void vf114();
-    virtual void vf115();
-    virtual void vf116();
-    virtual void vf117();
-    virtual void vf118();
-    virtual void vf119();
-    virtual void vf120();
-    virtual void vf121();
-    virtual void vf122();
-    virtual void vf123();
-    virtual void vf124();
-    virtual void vf125();
-    virtual void vf126();
-    virtual void vf127();
-    virtual void vf128();
-    virtual void vf129();
-    virtual void vf130();
-    virtual void vf131();
-    virtual void vf132();
-    virtual void vf133();
-    virtual void vf134();
-    virtual void vf135();
-    virtual void vf136();
-    virtual void vf137();
-    virtual void vf138();
-    virtual void vf139();
-    virtual void vf140();
-    virtual void vf141();
-    virtual void vf142();
-    virtual void vf143();
-    virtual void vf144();
-    virtual void vf145();
-    virtual void vf146();
-    virtual void vf147();
-    virtual void vf148();
-    virtual void vf149();
-    virtual void vf150();
-    virtual void vf151();
-    virtual void vf152();
-    virtual void vf153();
-    virtual void vf154();
-    virtual void vf155();
-    virtual void vf156();
-    virtual void vf157();
-    virtual void vf158();
-    virtual void vf159();
-    virtual void vf160();
-    virtual void vf161();
-    virtual void vf162();
-    virtual void vf163();
-    virtual void vf164();
-    virtual void vf165();
-    virtual void vf166();
-    virtual void vf167();
-    virtual void vf168();
-    virtual void vf169();
-    virtual void vf170();
-    virtual void vf171();
-    virtual void vf172();
-    virtual void vf173();
-    virtual void vf174();
-    virtual void vf175();
-    virtual void vf176();
-    virtual void vf177();
-    virtual void vf178();
-    virtual void vf179();
-    virtual void vf180();
-    virtual void vf181();
-    virtual void vf182();
-    virtual void vf183();
-    virtual void vf184();
-    virtual void vf185();
-    virtual void vf186();
-    virtual void vf187();
-    virtual void vf188();
-    virtual void vf189();
-    virtual void vf190();
-    virtual void vf191();
-    virtual unsigned char vf192(int);
-};
-
-struct Object4
+struct BSHandleRefObject
 {
     uint8_t pad0[0x20];
-    unsigned char m20;
+    unsigned char refObject; // +0x20
 };
 
-struct Object5
+struct BSHandleRefObjectRefCount
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount; // +0x8
 };
 
-void* FUN_140023870(void*, void*);
-void* FUN_140c4ede0(void*, int);
-Object2* FUN_140c6cc60(void*);
+class HandleManager;
 
-void FUN_140c83c40(Object* apArg1, float delta)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static void* GetSmartPointer(const void* aHandle, void* spSmartPointerOut);
+};
+
+void SoulTrapEffect::Update(float delta)
 {
     void* tmp;
     int tmp2;
-    Object4* value10;
-    Object2* result;
+    BSHandleRefObject* value10;
+    Actor* result;
     int value3;
     void* result2;
     void* value8;
-    Object3* value5;
+    Actor* value5;
     unsigned char result3;
     unsigned char result4;
-    void* result5;
-    Object5* sub;
+    BSHandleRefObjectRefCount* sub;
     long result6;
     void* result7;
-    Object2* value2;
-    if (apArg1->m58 != 0)
+    Actor* ptarget;
+    if (this->pTarget != 0)
     {
-        result = (Object2*)FUN_140c6cc60(apArg1->m58);
-        value2 = result;
+        result = this->pTarget->GetTargetAsActor();
+        ptarget = result;
     }
     else
     {
-        value2 = 0;
+        ptarget = 0;
     }
-    tmp2 = apArg1->m38;
-    value3 = apArg1->m38;
+    tmp2 = this->hCaster;
+    value3 = this->hCaster;
     tmp = 0;
-    result2 = FUN_140023870(&tmp2, &tmp);
+    result2 = BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(&tmp2, &tmp);
     value8 = tmp;
-    if (value2 != 0)
+    if (ptarget != 0)
     {
-        value5 = (Object3*)tmp;
-        result3 = value2->vf192(0);
+        value5 = (Actor*)tmp;
+        result3 = ptarget->IsDead(0);
         if (result3 == 0 && value5 != 0)
         {
-            result4 = value5->vf192(0);
+            result4 = value5->IsDead(0);
             if (result4 == 0)
             {
-                value10 = (Object4*)value5;
+                value10 = (BSHandleRefObject*)value5;
                 goto L_83;
             }
         }
         value8 = value5;
     }
-    result5 = FUN_140c4ede0(apArg1, 0);
-    value10 = (Object4*)value8;
+    this->Dispel(false);
+    value10 = (BSHandleRefObject*)value8;
 L_83: ;
     if (value10 != 0)
     {
-        sub = (Object5*)&value10->m20;
-        result6 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        sub = (BSHandleRefObjectRefCount*)&value10->refObject;
+        result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result6 - 1) & 0x3ff) == 0)
         {
             result7 = sub->vf1();
@@ -1305,66 +1208,86 @@ L_83: ;
 }   // namespace f4m_140c83c40
 
 // @f4 0x140c83d00
+// src: PC_PDB_2019 0x140c83d00
 namespace f4m_140c83d00 {
-struct Object;
-struct Object2;
-struct Object3;
+class Actor;
+class MagicTarget;
 
-struct Object
+class MagicTarget
 {
-    uint8_t pad0[0x38];
-    int m38; // +0x38
-    uint8_t pad3c[0x1c];
-    void* m58; // +0x58
+public:
+    Actor* GetTargetAsActor();
 };
 
-struct Object2
+class Actor
+{
+public:
+    bool TrapSoul(Actor* apTarget);
+};
+
+class SoulTrapEffect
+{
+protected:
+    virtual void Finish();
+
+public:
+    uint8_t pad08[0x30];
+    int hCaster;        // +0x38
+    uint8_t pad3c[0x1c];
+    MagicTarget* pTarget; // +0x58
+};
+
+struct BSHandleRefObject
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char refObject; // +0x20
 };
 
-struct Object3
+struct BSHandleRefObjectRefCount
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
+class HandleManager;
 
-void* FUN_140023870(void*, void*);
-void* FUN_140c6cc60(void*);
-void* FUN_140e155a0(void*, void*);
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static void* GetSmartPointer(const void* aHandle, void* spSmartPointerOut);
+};
 
-void FUN_140c83d00(Object* apArg1)
+void SoulTrapEffect::Finish()
 {
     void* tmp;
     int tmp2;
-    void* value2;
-    if (apArg1->m58 != 0)
+    Actor* ptarget;
+    if (this->pTarget != 0)
     {
-        void* result = FUN_140c6cc60(apArg1->m58);
-        value2 = result;
+        Actor* result = this->pTarget->GetTargetAsActor();
+        ptarget = result;
     }
     else
     {
-        value2 = 0;
+        ptarget = 0;
     }
-    tmp2 = apArg1->m38;
+    tmp2 = this->hCaster;
     tmp = 0;
-    FUN_140023870(&tmp2, &tmp);
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(&tmp2, &tmp);
     void* value11 = tmp;
     if (tmp != 0)
     {
-        Object2* value7 = (Object2*)tmp;
-        if (value2 != 0)
+        BSHandleRefObject* value7 = (BSHandleRefObject*)tmp;
+        if (ptarget != 0)
         {
             void* value5 = tmp;
-            FUN_140e155a0(tmp, value2);
-            value7 = (Object2*)value5;
+            ((Actor*)tmp)->TrapSoul(ptarget);
+            value7 = (BSHandleRefObject*)value5;
         }
-        Object3* sub = (Object3*)&value7->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+        BSHandleRefObjectRefCount* sub = (BSHandleRefObjectRefCount*)&value7->refObject;
+        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result4 - 1) & 0x3ff) == 0)
         {
             sub->vf1();
@@ -1485,22 +1408,28 @@ bool FUN_140c83fa0(EventSink* sink)
 
 // @f4 0x140c83fd0
 namespace f4m_140c83fd0 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class ActiveEffect
 {
-    const void* vtable;  // 0x00
+public:
+	ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-// Base constructor of the object.
-void FUN_140c4e360(ConstructedObject* object);
+class SoulTrapEffect : public ActiveEffect
+{
+public:
+	SoulTrapEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 
 extern const char DAT_142d324a8;
 
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* FUN_140c83fd0(ConstructedObject* object)
+// src: PC_PDB_2019 0x140c83fd0
+SoulTrapEffect::SoulTrapEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+	ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c4e360(object);
-    object->vtable = &DAT_142d324a8;
-    return object;
+	*reinterpret_cast<const void**>(this) = &DAT_142d324a8;
 }
 }   // namespace f4m_140c83fd0

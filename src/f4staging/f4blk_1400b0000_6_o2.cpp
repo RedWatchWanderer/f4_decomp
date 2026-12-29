@@ -557,8 +557,13 @@ bool BSTArray_BGSObjectInstance::FUN_1400b6610(uint32_t aiNewSize)
 
 // @f4 0x1400b6800
 namespace f4m_1400b6800 {
-// Does nothing (an empty override or callback).
-void FUN_1400b6800()
+class MagicCaster {
+public:
+    virtual void SetSkipCheckCast();
+};
+
+// src: PC_PDB_2019 0x1400b6800
+void MagicCaster::SetSkipCheckCast()
 {
 }
 }   // namespace f4m_1400b6800
@@ -627,40 +632,65 @@ void FUN_1400b68f0(Object* object, uint32_t first, uint32_t last)
 
 // @f4 0x1400b69c0
 namespace f4m_1400b69c0 {
-// Does nothing (an empty override or callback).
-void FUN_1400b69c0()
+class MagicItem;
+
+class MagicCaster {
+public:
+    virtual void SpellCast(bool abDoCast, unsigned int aiValue, MagicItem *apItem);
+};
+
+// src: PC_PDB_2019 0x1400b69c0
+void MagicCaster::SpellCast(bool /*abDoCast*/, unsigned int /*aiValue*/, MagicItem * /*apItem*/)
 {
 }
 }   // namespace f4m_1400b69c0
 
 // @f4 0x1400b69d0
 namespace f4m_1400b69d0 {
-void FUN_140c63700(void*, int, unsigned char);
+class TESBoundObject;
 
-void FUN_1400b69d0(void* apArg1)
+class MagicCaster {
+public:
+    virtual void StartCastImpl();
+    bool ReleaseCast(TESBoundObject *apSource, bool abPlayReleaseSound);
+};
+
+// src: PC_PDB_2019 0x1400b69d0
+void MagicCaster::StartCastImpl()
 {
-    FUN_140c63700(apArg1, 0, 1);
+    this->ReleaseCast(0, 1);
 }
 }   // namespace f4m_1400b69d0
 
 // @f4 0x1400b69e0
 namespace f4m_1400b69e0 {
-struct Object1400b69e0;
-void FUN_140c66bd0(Object1400b69e0* object);
+class MagicCaster {
+public:
+    virtual bool StartChargeImpl();
+    void StartReady();
+};
 
-// Runs the update on the object and always reports success.
-bool FUN_1400b69e0(Object1400b69e0* object)
+// src: PC_PDB_2019 0x1400b69e0
+bool MagicCaster::StartChargeImpl()
 {
-    FUN_140c66bd0(object);
+    this->StartReady();
     return true;
 }
 }   // namespace f4m_1400b69e0
 
 // @f4 0x1400b69f0
 namespace f4m_1400b69f0 {
-extern "C" void FUN_140c66c10(void* self);
+class MagicCaster {
+public:
+    virtual void StartReadyImpl();
+    void StartCast();
+};
+
 // src: PC_PDB_2019 0x1400b69f0
-void FUN_1400b69f0(void* self) { FUN_140c66c10(self); }
+void MagicCaster::StartReadyImpl()
+{
+    this->StartCast();
+}
 }   // namespace f4m_1400b69f0
 
 // @f4 0x1400b6a00

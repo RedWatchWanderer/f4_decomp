@@ -64,20 +64,44 @@ void FUN_140574250(void* storage, uint32_t first, uint32_t count)
 
 // @f4 0x1405742b0
 namespace f4m_1405742b0 {
-// Does nothing (an empty override or callback).
-void FUN_1405742b0()
+class BGSObjectInstance;
+struct ConditionCheckParams;
+class TESForm;
+class TESFile;
+class BGSPerk;
+
+class BGSPerkEntry {
+public:
+    virtual bool CheckConditionFilters(unsigned int, BGSObjectInstance **, ConditionCheckParams &);
+    virtual unsigned char GetFunction();
+    virtual void *GetFunctionData();
+    virtual void * __vecDelDtor(unsigned int);
+    virtual int GetType() const;
+    virtual void ClearData();
+    virtual void InitItem(TESForm *);
+    virtual bool Load(TESFile *);
+    virtual void SetConditionParams(ConditionCheckParams &arParams, BGSObjectInstance **apFilterForms);  // vtable slot 8
+};
+
+// src: PC_PDB_2019 0x1405742b0
+// Does nothing in this class.
+void BGSPerkEntry::SetConditionParams(ConditionCheckParams & /*arParams*/, BGSObjectInstance ** /*apFilterForms*/)
 {
 }
 }   // namespace f4m_1405742b0
 
 // @f4 0x1405742c0
 namespace f4m_1405742c0 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    void* m_value;
+class BGSPerk {
+public:
+    char pad00[0x80];
+    BGSPerk *pNextPerk;
+
+    void SetNextPerk(BGSPerk *apPerk);
 };
 
-void FUN_1405742c0(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1405742c0
+void BGSPerk::SetNextPerk(BGSPerk *apPerk) { this->pNextPerk = apPerk; }
 }   // namespace f4m_1405742c0
 
 // @f4 0x1405742d0

@@ -68,17 +68,17 @@ const NiRTTI* BSTempEffect::GetRTTI() const
 
 // @f4 0x14072f0a0
 namespace f4m_14072f0a0 {
-// src: RTTI .?AVBSTempEffect@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
+enum TEMP_EFFECT_TYPE : int;
+
 class BSTempEffect {
 public:
-    virtual uint32_t FUN_14072f0a0();  // vtable slot 47
+    virtual TEMP_EFFECT_TYPE GetType() const;
 };
 
-// Returns the constant 7 for this class.
-uint32_t BSTempEffect::FUN_14072f0a0()
+// src: PC_PDB_2019 0x14072f0a0
+TEMP_EFFECT_TYPE BSTempEffect::GetType() const
 {
-    return 7;
+    return (TEMP_EFFECT_TYPE)7;
 }
 }   // namespace f4m_14072f0a0
 

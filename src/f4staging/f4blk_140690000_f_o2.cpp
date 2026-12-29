@@ -7,17 +7,60 @@
 
 // @f4 0x14069f010
 namespace f4m_14069f010 {
-extern "C" void* FUN_14006b1f0();
-extern "C" void FUN_1406a0520(void* self, void* out);
+class ActorValueInfo;
+class BSTArrayHeapAllocator;
 
-extern "C" void FUN_14069f010(void* self)
+template<class T, class Allocator>
+class BSTArray {
+public:
+    char _pad[0x10];
+};
+
+template<class T, class Allocator>
+unsigned int AddUnique(BSTArray<T, Allocator> &arArray, T const &arValue);
+
+template<class T>
+struct BSTSingletonImplicit {
+    static T &QInstance();
+};
+
+class ActorValue {
+public:
+    enum AVType : int {
+        DERIVED_ATTRIBUTE = 0,
+        ATTRIBUTE = 1,
+        SKILL = 2,
+        AI_ATTRIBUTE = 3,
+        RESISTANCE = 4,
+        CONDITION = 5,
+        CHARGE = 6,
+        INT_VALUE = 7,
+        VARIABLE = 8,
+        RESOURCE = 9,
+        TYPE_COUNT = 10,
+    };
+
+    char pad000[0x438];
+    BSTArray<ActorValueInfo *, BSTArrayHeapAllocator> ConditionActorValuesA; // 0x438
+
+    static void AddConditionActorValue(ActorValueInfo *apInfo);
+};
+
+class ActorValueInfo {
+public:
+    char pad000[0x170];
+    ActorValue::AVType eAVType; // 0x170
+};
+
+// src: PC_PDB_2019 0x14069f010
+void ActorValue::AddConditionActorValue(ActorValueInfo *apInfo)
 {
-    if (self == nullptr)
+    if (apInfo == nullptr)
         return;
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x170) != 5)
+    if (apInfo->eAVType != ActorValue::CONDITION)
         return;
-    void* p = FUN_14006b1f0();
-    FUN_1406a0520(reinterpret_cast<uint8_t*>(p) + 0x438, &self);
+    ActorValue *p = &BSTSingletonImplicit<ActorValue>::QInstance();
+    AddUnique(p->ConditionActorValuesA, apInfo);
 }
 }   // namespace f4m_14069f010
 
@@ -156,34 +199,43 @@ ActorValueInfo::~ActorValueInfo()
 
 // @f4 0x14069f5e0
 namespace f4m_14069f5e0 {
-// src: RTTI .?AVActorValueInfo@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
 class ActorValueInfo {
 public:
-    virtual void FUN_14069f5e0();  // vtable slot 8
+    virtual void ClearData();  // vtable slot 8
 };
 
 // Does nothing in this class.
-void ActorValueInfo::FUN_14069f5e0()
+// src: PC_PDB_2019 0x14069f5e0
+void ActorValueInfo::ClearData()
 {
 }
 }   // namespace f4m_14069f5e0
 
 // @f4 0x14069f5f0
 namespace f4m_14069f5f0 {
-void FUN_14069f5f0(uint64_t arg1, uint64_t arg2)
+class ActorValueInfo {
+public:
+    char pad00[0x110];
+    const char* sEnumNames[10];  // 0x110
+    char pad160[0x18];
+    unsigned int uiEnumCount;    // 0x178
+
+    void AddEnumeration(const char* acName);
+};
+
+// src: PC_PDB_2019 0x14069f5f0
+void ActorValueInfo::AddEnumeration(const char* acName)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x178);
-    if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) + 0x1) >= 10)) {
-        *reinterpret_cast<uint64_t*>(arg1 + (static_cast<uint64_t>(value1) * 8) + 0x110) = arg2;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x178) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x178) + 1);
+    if (uiEnumCount + 1 < 10) {
+        sEnumNames[uiEnumCount] = acName;
+        ++uiEnumCount;
     }
 }
 }   // namespace f4m_14069f5f0
 
 // @f4 0x14069f620
 namespace f4m_14069f620 {
-class NameSource {
+class TESFullName {
 public:
     virtual void v00();
     virtual void v01();
@@ -193,10 +245,10 @@ public:
     virtual void v05();
     virtual void v06();
     virtual void v07();
-    virtual const char* GetName();
+    virtual const char* GetFullName() const;
 };
 
-class NamedObject {
+class ActorValueInfo {
 public:
     virtual void v00();
     virtual void v01();
@@ -256,57 +308,62 @@ public:
     virtual void v37();
     virtual void v38();
     virtual void v39();
-    virtual const char* GetDefaultName();
+    virtual const char* GetFormEditorID() const;
 
-    const char* FUN_14069f620();
+    const char* GetActorValueName() const;
 
-    uint8_t unk08[0x18];
-    NameSource name;
+    char pad08[0x18];
+    TESFullName fullName;
 };
 
-// Returns the custom name when set, else the default name.
-const char* NamedObject::FUN_14069f620() {
-    if (name.GetName() && strlen(name.GetName()) != 0) {
-        return name.GetName();
+// src: PC_PDB_2019 0x14069f620
+// Returns the full name when set, else the form editor ID.
+const char* ActorValueInfo::GetActorValueName() const {
+    if (fullName.GetFullName() && strlen(fullName.GetFullName()) != 0) {
+        return fullName.GetFullName();
     }
-    return GetDefaultName();
+    return GetFormEditorID();
 }
 }   // namespace f4m_14069f620
 
 // @f4 0x14069f720
 namespace f4m_14069f720 {
-struct ActorFlags_14069f720
+class ActorValueInfo
 {
-    uint8_t unk000[0x16C];
-    uint32_t flags16C;
-    uint8_t unk170[0x184 - 0x170];
-    uint32_t value184;
+public:
+    bool HasImplicitBaseValue(float& afBaseValue) const;
+
+    char pad000[0x16C];
+    uint32_t uFlags;
+    char pad170[0x184 - 0x170];
+    float fDefaultValue;
 };
 
-bool FUN_14069f720(ActorFlags_14069f720* actor, float* out)
+// src: PC_PDB_2019 0x14069f720
+bool ActorValueInfo::HasImplicitBaseValue(float& afBaseValue) const
 {
-    *out = 0.0f;
+    afBaseValue = 0.0f;
 
-    uint32_t flags = actor->flags16C;
+    uint32_t flags = uFlags;
 
     if ((uint8_t)(flags >> 10) & 1)
     {
-        *out = 0.0f;
+        afBaseValue = 0.0f;
         return true;
     }
     if ((uint8_t)(flags >> 11) & 1)
     {
-        *out = 1.0f;
+        afBaseValue = 1.0f;
         return true;
     }
     if ((uint8_t)(flags >> 12) & 1)
     {
-        *out = 100.0f;
+        afBaseValue = 100.0f;
         return true;
     }
     if ((uint8_t)(flags >> 13) & 1)
     {
-        *(uint32_t*)out = actor->value184;
+        afBaseValue = fDefaultValue;
         return true;
     }
     return false;
@@ -338,19 +395,25 @@ bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryA
 
 // @f4 0x14069f7f0
 namespace f4m_14069f7f0 {
-struct Object;
+class BGSLocalizedString {
+public:
+    char pad00[0x8];
 
-struct Object
-{
-    uint8_t pad0[0x160];
-    unsigned char m8; // +0x8
+    const char* QString() const;
 };
 
-void FUN_1401b2e10(void*);
+class ActorValueInfo {
+public:
+    char pad00[0x160];
+    BGSLocalizedString strAbbreviation;  // 0x160
 
-void FUN_14069f7f0(Object* apArg1)
+    const char* QAbbreviation() const;
+};
+
+// src: PC_PDB_2019 0x14069f7f0
+const char* ActorValueInfo::QAbbreviation() const
 {
-    FUN_1401b2e10(&apArg1->m8);
+    return strAbbreviation.QString();
 }
 }   // namespace f4m_14069f7f0
 
@@ -359,13 +422,25 @@ namespace f4m_14069f810 {
 // src: RTTI (ActorValueInfo, TESTexture). Loads an actor value record from
 // the plugin file: reads every chunk, then fixes old editor IDs.
 
-struct TESFile
+struct FORM
 {
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
+    char pad00[0x14];
+    uint16_t sFormVersion;       // +0x14
+};
+
+class TESFile
+{
+public:
+    char pad000[0x29c];
+    FORM m_currentform;          // +0x29c
+    uint16_t unk2b2;             // +0x2b2
+    uint32_t unk2b4;             // +0x2b4
+    uint32_t m_actualChunkSize;  // +0x2b8
+
+    uint8_t GetTESForm();
+    int32_t GetTESChunk();
+    bool NextChunk();
+    bool GetChunkData(void* apData, uint32_t auiMaxSize);
 };
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -377,175 +452,201 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+class MemoryManager
 {
-    char* data;
+public:
+    class AutoScrapBuffer
+    {
+    public:
+        char* pPtr; // +0x0
+    };
+};
+
+void FUN_141b0ecc0(MemoryManager::AutoScrapBuffer* self, uint64_t auiSize, uint64_t auiAlignment);
+void FUN_141b0ed40(MemoryManager::AutoScrapBuffer* self);
+
+class BGSMod
+{
+public:
+    class Template
+    {
+    public:
+        class Items
+        {
+        public:
+            void Load(TESFile* apFile);
+        };
+    };
 };
 
 class AVFormPart
 {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual bool Load(TESFile* apFile);
     virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
     virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
     virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
     virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
     virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
     virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
-    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadObjectBound(TESFile* apFile); virtual void V44();
+    virtual void LoadPreviewTransform(TESFile* apFile); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
     virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
     virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
     virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
-    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+    virtual void V65(); virtual void V66(); virtual void V67(); virtual BGSMod::Template::Items* GetObjectTemplate();
+
+    void LoadForm(TESFile* apFile);
+    void SetInitialized(bool abInit);
+    void LoadVMData(TESFile* apFile) const;
+    void LoadSoundTagComponent(TESFile* apFile);
 
     uint64_t unk08[3];
 };
 
-class AVFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
+
+    static void LoadFullNameChunk(TESFullName* apFullName, TESFile* apFile);
 };
 
-class AVDescription
+class TESDescription
 {
 public:
     virtual void Unk00();
     uint64_t unk08[3];
+
+    static void LoadDescriptionData(TESDescription* apDesc, TESFile* apFile);
 };
 
 class TESTexture
 {
 public:
     virtual void Unk00();
+
+    static void LoadTextureChunk(TESTexture* apTexture, TESFile* apFile);
 };
 
-class ActorValueInfo : public AVFormPart, public AVFullName, public AVDescription
+class BGSLocalizedString
 {
 public:
-    bool FUN_14069f810(TESFile* file);
-
-    uint64_t unk50[34];
-    uint8_t  unk160[0x0c];       // +0x160
-    uint32_t flags;              // +0x16c
-    uint32_t unk170;             // +0x170
-    uint32_t unk174[4];
-    float    defaultValue;       // +0x184
+    void LoadChunk(TESFile& arFile);
+    char StringData[0x0c];
 };
 
-uint8_t FUN_1401312a0(TESFile* file);
-void    FUN_140154520(ActorValueInfo* form, TESFile* file);
-void    FUN_140153d70(ActorValueInfo* form, uint32_t value);
-int32_t FUN_1401316e0(TESFile* file);
-bool    FUN_140131730(TESFile* file);
-bool    FUN_1401317f0(TESFile* file, void* buffer, uint32_t size);
-void    FUN_14014fc20(AVDescription* description, TESFile* file);
-void    FUN_140154230(ActorValueInfo* form, TESFile* file);
-void    FUN_141b0ecc0(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    FUN_141b0ed40(ScrapBuffer* buffer);
-void    FUN_1401b30b0(void* list, TESFile* file);
-void    FUN_140159870(AVFullName* fullName, TESFile* file);
-void    FUN_140169570(TESTexture* texture, TESFile* file);
-void    FUN_140051400(void* objectTemplate, TESFile* file);
-void    FUN_1401544d0(ActorValueInfo* form, TESFile* file);
-int     FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
+class ActorValueInfo : public AVFormPart, public TESFullName, public TESDescription
+{
+public:
+    virtual bool Load(TESFile* apFile);
+
+    uint64_t unk50[34];
+    BGSLocalizedString strAbbreviation; // +0x160
+    uint32_t uFlags;              // +0x16c
+    uint32_t eAVType;             // +0x170
+    uint32_t unk174[4];
+    float    fDefaultValue;       // +0x184
+};
+
+int BSsprintf(char* apDest, uint64_t auiSize, const char* apFormat, ...);
 extern "C" const char DAT_142cedbcc[];
 extern "C" const char DAT_142c57b00[];
 
-bool ActorValueInfo::FUN_14069f810(TESFile* file)
+// src: PC_PDB_2019 0x14069f810
+bool ActorValueInfo::Load(TESFile* apFile)
 {
-    if (FUN_1401312a0(file) != 0x62)
+    if (apFile->GetTESForm() != 0x62)
         return false;
-    FUN_140154520(this, file);
-    FUN_140153d70(this, 0);
-    int32_t chunk = FUN_1401316e0(file);
+    LoadForm(apFile);
+    SetInitialized(false);
+    int32_t chunk = apFile->GetTESChunk();
     while (chunk) {
         {
             switch (chunk) {
             case 'CSED':
-                FUN_14014fc20(static_cast<AVDescription*>(this), file);
+                TESDescription::LoadDescriptionData(static_cast<TESDescription*>(this), apFile);
                 break;
             case '1MAN':
                 {
                     uint32_t value = 0;
-                    FUN_1401317f0(file, &value, 4);
-                    unk170 = value;
+                    apFile->GetChunkData(&value, 4);
+                    eAVType = value;
                 }
                 break;
             case '0MAN':
-                FUN_1401317f0(file, &defaultValue, 4);
-                if (file->version < 0x51) {
-                    uint32_t f = flags;
+                apFile->GetChunkData(&fDefaultValue, 4);
+                if (apFile->m_currentform.sFormVersion < 0x51) {
+                    uint32_t f = uFlags;
                     if ((bool)((f >> 10) & 1))
-                        defaultValue = 0.0f;
+                        fDefaultValue = 0.0f;
                     else if ((bool)((f >> 11) & 1))
-                        defaultValue = 1.0f;
+                        fDefaultValue = 1.0f;
                     else if ((bool)((f >> 12) & 1))
-                        defaultValue = 100.0f;
+                        fDefaultValue = 100.0f;
                 }
                 break;
             case 'DAMV':
-                FUN_140154230(this, file);
+                LoadVMData(apFile);
                 break;
             case 'LFVA':
                 {
                     uint32_t value = 0;
-                    FUN_1401317f0(file, &value, 4);
-                    if (!(bool)((flags >> 31) & 1))
-                        flags = value;
+                    apFile->GetChunkData(&value, 4);
+                    if (!(bool)((uFlags >> 31) & 1))
+                        uFlags = value;
                 }
                 break;
             case 'DIDE':
                 {
                     ContextSave context(0x62);
-                    ScrapBuffer buffer;
-                    FUN_141b0ecc0(&buffer, file->chunkSize, 8);
-                    char* text = buffer.data;
-                    FUN_1401317f0(file, text, file->chunkSize);
+                    MemoryManager::AutoScrapBuffer buffer;
+                    FUN_141b0ecc0(&buffer, apFile->m_actualChunkSize, 8);
+                    char* text = buffer.pPtr;
+                    apFile->GetChunkData(text, apFile->m_actualChunkSize);
                     SetFormEditorID(text);
                     FUN_141b0ed40(&buffer);
                     context.Restore();
                 }
                 break;
             case 'DNBO':
-                LoadBounds(file);
+                LoadObjectBound(apFile);
                 break;
             case 'ETBO':
             case 'LMBO':
             case 'TLBO':
                 {
-                    void* objectTemplate = GetObjectTemplate();
+                    BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
                     if (objectTemplate)
-                        FUN_140051400(objectTemplate, file);
+                        objectTemplate->Load(apFile);
                 }
                 break;
             case 'MANA':
-                FUN_1401b30b0(unk160, file);
+                strAbbreviation.LoadChunk(*apFile);
                 break;
             case 'LLUF':
-                FUN_140159870(static_cast<AVFullName*>(this), file);
+                TESFullName::LoadFullNameChunk(static_cast<TESFullName*>(this), apFile);
                 break;
             case 'NOCI':
-                FUN_140169570(dynamic_cast<TESTexture*>(this), file);
+                TESTexture::LoadTextureChunk(dynamic_cast<TESTexture*>(this), apFile);
                 break;
             case 'NRTP':
-                LoadPattern(file);
+                LoadPreviewTransform(apFile);
                 break;
             case 'PCTS':
-                FUN_1401544d0(this, file);
+                LoadSoundTagComponent(apFile);
                 break;
             }
         }
-        if (!FUN_140131730(file))
+        if (!apFile->NextChunk())
             break;
-        chunk = FUN_1401316e0(file);
+        chunk = apFile->GetTESChunk();
     }
-    if (file->version < 0x4f && !_strnicmp(GetFormEditorID(), DAT_142cedbcc, 2)) {
+    if (apFile->m_currentform.sFormVersion < 0x4f && !_strnicmp(GetFormEditorID(), DAT_142cedbcc, 2)) {
         char text[0x104];
-        FormatTextBuffer(text, 0x104, DAT_142c57b00, GetFormEditorID() + 2);
+        BSsprintf(text, 0x104, DAT_142c57b00, GetFormEditorID() + 2);
         SetFormEditorID(text);
     }
     return true;
@@ -554,20 +655,23 @@ bool ActorValueInfo::FUN_14069f810(TESFile* file)
 
 // @f4 0x14069fd40
 namespace f4m_14069fd40 {
-struct Owner;
-typedef std::function<void(void*, Owner&, float, float, void*)> Callback;
+class Actor;
+class ActorValueInfo;
+typedef std::function<void(Actor*, const ActorValueInfo&, float, float, Actor*)> ModifiedCallback;
 
-struct Owner {
-    void FUN_14069fd40(void* a, float b, float c, void* d);
+class ActorValueInfo {
+public:
+    void CallModifiedCallback(Actor* apActor, float afOriginalValue, float afDelta, Actor* apActorSource) const;
 
-    uint8_t unk00[0x48];
-    Callback callback;
+    char pad00[0x48];
+    ModifiedCallback pModifiedCallback;
 };
 
+// src: PC_PDB_2019 0x14069fd40
 // Invokes the callback when set.
-void Owner::FUN_14069fd40(void* a, float b, float c, void* d) {
-    if (callback) {
-        callback(a, *this, b, c, d);
+void ActorValueInfo::CallModifiedCallback(Actor* apActor, float afOriginalValue, float afDelta, Actor* apActorSource) const {
+    if (pModifiedCallback) {
+        pModifiedCallback(apActor, *this, afOriginalValue, afDelta, apActorSource);
     }
 }
 }   // namespace f4m_14069fd40

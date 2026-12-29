@@ -288,10 +288,14 @@ void* CreateEffect_140c5d500(void* a, void* b, void* c) {
 
 // @f4 0x140c5d5c0
 namespace f4m_140c5d5c0 {
-class EtherealizationEffect;
+class EtherealizationEffect {
+protected:
+    // src: PC_PDB_2019 0x140c5d5c0
+    virtual void Update(float afSecondsElapsed);
+};
 
-// src: RTTI (slot 5 of EtherealizationEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c5d5c0(EtherealizationEffect* object)
+// src: PC_PDB_2019 0x140c5d5c0
+void EtherealizationEffect::Update(float /*afSecondsElapsed*/)
 {
 }
 }   // namespace f4m_140c5d5c0
@@ -301,47 +305,50 @@ namespace f4m_140c5d5d0 {
 // Starts the effect: when the target is an actor, makes it a ghost.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (Actor)
 class Actor
 {
 public:
-    void FUN_140d74000(bool ghost);   // makes the actor a ghost or not
+    // src: PC_PDB_2019 0x140d74000
+    void SetGhost(bool abflag);
 };
 
 // src: RTTI (MagicTarget; a base of Actor at +0x110)
 class MagicTarget
 {
 public:
-    Actor* FUN_140c6cc60();   // the target as an actor, or null
+    // src: PC_PDB_2019 0x140c6cc60
+    Actor* GetTargetAsActor();
 };
 
-// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
+// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8)
 class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
 
     unsigned char unknown008[0x50];
-    MagicTarget* target;   // 058
+    MagicTarget* pTarget;   // 058
 };
 
 // src: RTTI (EtherealizationEffect)
 class EtherealizationEffect : public ActiveEffect
 {
-public:
-    void FUN_140c5d5d0();
+protected:
+    // src: PC_PDB_2019 0x140c5d5d0
+    virtual void Start();
 };
 
-void EtherealizationEffect::FUN_140c5d5d0()
+// src: PC_PDB_2019 0x140c5d5d0
+void EtherealizationEffect::Start()
 {
-    if (target)
+    if (pTarget)
     {
-        Actor* actor = target->FUN_140c6cc60();
-        if (actor)
-            actor->FUN_140d74000(true);
+        Actor* ptargetActor = pTarget->GetTargetAsActor();
+        if (ptargetActor)
+            ptargetActor->SetGhost(true);
     }
 }
 }   // namespace f4m_140c5d5d0
@@ -351,47 +358,50 @@ namespace f4m_140c5d600 {
 // Finishes the effect: when the target is an actor, makes it no longer a ghost.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (Actor)
 class Actor
 {
 public:
-    void FUN_140d74000(bool ghost);   // makes the actor a ghost or not
+    // src: PC_PDB_2019 0x140d74000
+    void SetGhost(bool abflag);
 };
 
 // src: RTTI (MagicTarget; a base of Actor at +0x110)
 class MagicTarget
 {
 public:
-    Actor* FUN_140c6cc60();   // the target as an actor, or null
+    // src: PC_PDB_2019 0x140c6cc60
+    Actor* GetTargetAsActor();
 };
 
-// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
+// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8)
 class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
 
     unsigned char unknown008[0x50];
-    MagicTarget* target;   // 058
+    MagicTarget* pTarget;   // 058
 };
 
 // src: RTTI (EtherealizationEffect)
 class EtherealizationEffect : public ActiveEffect
 {
-public:
-    void FUN_140c5d600();
+protected:
+    // src: PC_PDB_2019 0x140c5d600
+    virtual void Finish();
 };
 
-void EtherealizationEffect::FUN_140c5d600()
+// src: PC_PDB_2019 0x140c5d600
+void EtherealizationEffect::Finish()
 {
-    if (target)
+    if (pTarget)
     {
-        Actor* actor = target->FUN_140c6cc60();
-        if (actor)
-            actor->FUN_140d74000(false);
+        Actor* ptargetActor = pTarget->GetTargetAsActor();
+        if (ptargetActor)
+            ptargetActor->SetGhost(false);
     }
 }
 }   // namespace f4m_140c5d600

@@ -311,127 +311,144 @@ extern "C" void FUN_14072e4d0(uint8_t index)
 
 // @f4 0x14072e530
 namespace f4m_14072e530 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x8];
-	unsigned int u10;
-	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
-	char pad25[0x3];
-	unsigned int u28;
-};
-extern void* DAT_142cfcf68[];
-void FUN_141b94ee0(Object* apThis);
+class NiObject;
+class TESObjectCELL;
 
-Object* FUN_14072e530(Object* apThis)
+void NiObject_Ctor(NiObject* apThis); // 0x141b94ee0 NiObject::NiObject
+extern void* DAT_142cfcf68[];
+
+class BSTempEffect
 {
-	FUN_141b94ee0(apThis);
-	apThis->pVtable = DAT_142cfcf68;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	apThis->u28 = 0;
-	return apThis;
+public:
+    void** vfptr;            // 0x00
+    char pad08[0x8];         // 0x08
+    float fLifetime;         // 0x10
+    char pad14[0x4];         // 0x14
+    TESObjectCELL* pCell;    // 0x18
+    float fAge;              // 0x20
+    bool bInitialized;       // 0x24
+    char pad25[0x3];         // 0x25
+    unsigned int uiEffectID; // 0x28
+
+    BSTempEffect();
+};
+
+// src: PC_PDB_2019 0x14072e530
+BSTempEffect::BSTempEffect()
+{
+    NiObject_Ctor((NiObject*)this);
+    this->vfptr = DAT_142cfcf68;
+    this->fLifetime = 0.0f;
+    this->pCell = 0;
+    this->fAge = 0.0f;
+    this->bInitialized = false;
+    this->uiEffectID = 0;
 }
 }   // namespace f4m_14072e530
 
 // @f4 0x14072e570
 namespace f4m_14072e570 {
-struct Object;
+class TESObjectCELL;
 
-struct Object
+struct BSTempEffect
 {
 	void** pVtable;
 	char pad08[0x8];
-	float f10;
+	float fLifetime;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	TESObjectCELL* pCell;
+	float fAge;
+	unsigned char bInitialized;
 	char pad25[0x3];
-	unsigned int u28;
+	unsigned int uiEffectID;
+
+	BSTempEffect(TESObjectCELL* apCell, float afLifetime);
 };
 
 extern unsigned int DAT_1437437b8;
 extern void* DAT_142cfcf68[];
-void FUN_141b94ee0();
+// 0x141b94ee0
+void NiObject_NiObject(void* /*this*/);
 
-Object* FUN_14072e570(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+// src: PC_PDB_2019 0x14072e570
+BSTempEffect::BSTempEffect(TESObjectCELL* apCell, float afLifetime)
 {
-	FUN_141b94ee0();
-	apThis->u18 = auiArg1;
-	apThis->f10 = afArg2;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	apThis->pVtable = DAT_142cfcf68;
-	apThis->u28 = DAT_1437437b8;
+	NiObject_NiObject(this);
+	this->pCell = apCell;
+	this->fLifetime = afLifetime;
+	this->fAge = 0.0f;
+	this->bInitialized = 0;
+	this->pVtable = DAT_142cfcf68;
+	this->uiEffectID = DAT_1437437b8;
 	DAT_1437437b8 = (DAT_1437437b8 + 1) == 0xffffffff ? 1 : (DAT_1437437b8 + 1);
-	return apThis;
 }
 }   // namespace f4m_14072e570
 
 // @f4 0x14072e5f0
 namespace f4m_14072e5f0 {
-// src: RTTI
-struct NiRefObject {
-    void* vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-};
-
 extern uint32_t DAT_145c08e70;
 extern void* DAT_142c4cc38;
 
-void FUN_14072e5f0(NiRefObject* object)
+class BSTempEffect
 {
-    object->unk18 = 0;
-    object->unk10 = 0;
-    object->unk20 = 0;
-    object->unk24 = 0;
-    object->vtable = &DAT_142c4cc38;
+public:
+    void* vtable;      // 0x00
+    uint64_t unk08;    // 0x08
+    uint32_t unk10;    // 0x10
+    uint64_t unk18;    // 0x18
+    uint32_t unk20;    // 0x20
+    uint8_t unk24;     // 0x24
+
+    ~BSTempEffect();
+};
+
+// src: PC_PDB_2019 0x14072e5f0
+BSTempEffect::~BSTempEffect()
+{
+    unk18 = 0;
+    unk10 = 0;
+    unk20 = 0;
+    unk24 = 0;
+    vtable = &DAT_142c4cc38;
     _InterlockedDecrement((long*)&DAT_145c08e70);
 }
 }   // namespace f4m_14072e5f0
 
 // @f4 0x14072e620
 namespace f4m_14072e620 {
-// Ages the effect by the elapsed time; whether it is still within its lifetime.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (NiObject)
-// src: RTTI (BSTempEffect); the fields are named in our own words
 class BSTempEffect : public NiObject
 {
 public:
-    bool FUN_14072e620(float elapsed);
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual bool Update(float afTimeDelta);
 
-    float lifetime;   // 010
-    unsigned char unknown014[0xC];
-    float age;        // 020
+    float fLifetime;   // 0x10
+    unsigned char unknown014[0xC]; // 0x14
+    float fAge;        // 0x20
 };
 
-bool BSTempEffect::FUN_14072e620(float elapsed)
+// src: PC_PDB_2019 0x14072e620
+bool BSTempEffect::Update(float afTimeDelta)
 {
-    age += elapsed;
-    return !(age > lifetime);
+    fAge += afTimeDelta;
+    return !(fAge > fLifetime);
 }
 }   // namespace f4m_14072e620
 
 // @f4 0x14072e640
 namespace f4m_14072e640 {
-class BSTempEffect;
+class NiAVObject;
 
-int FUN_14072e640(const BSTempEffect*)
+class BSTempEffect {
+public:
+    virtual NiAVObject* Get3D() const;
+};
+
+// src: PC_PDB_2019 0x14072e640
+NiAVObject* BSTempEffect::Get3D() const
 {
     return 0;
 }
@@ -439,70 +456,76 @@ int FUN_14072e640(const BSTempEffect*)
 
 // @f4 0x14072e650
 namespace f4m_14072e650 {
-struct Object_14072e650
+class BGSSaveGameBuffer;
+
+struct BSTempEffect
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    float    unk10;
-    uint64_t unk14;
-    float    unk20;
-    uint8_t  unk24;
-    uint32_t unk28;
+	uint64_t unk08;
+	float fLifetime;
+	uint64_t unk14;
+	float fAge;
+	uint8_t bInitialized;
+	uint32_t uiEffectID;
+
+	virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
 struct Writer_14072e650
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t used;
+	uint32_t unk00;
+	uint32_t unk04;
+	uint8_t* data;
+	uint32_t capacity;
+	uint32_t used;
 };
 
-void FUN_140d0a110(void* writer, uint32_t size);
+// 0x140d0a110
+void BGSSaveGameBuffer_ExpandBuffer(void* /*this*/ writer, uint32_t auiMinSize);
 
 static inline void WriterFloat_14072e650(Writer_14072e650* writer, float value)
 {
-    uint32_t end = writer->used + 4;
-    if (end > writer->capacity)
-        FUN_140d0a110(writer, end);
+	uint32_t end = writer->used + 4;
+	if (end > writer->capacity)
+		BGSSaveGameBuffer_ExpandBuffer(writer, end);
 
-    *(float*)&writer->data[writer->used] = value;
-    writer->used = end;
+	*(float*)&writer->data[writer->used] = value;
+	writer->used = end;
 }
 
 static inline void WriterByte_14072e650(Writer_14072e650* writer, uint8_t value)
 {
-    uint32_t end = writer->used + 1;
-    if (end > writer->capacity)
-        FUN_140d0a110(writer, end);
+	uint32_t end = writer->used + 1;
+	if (end > writer->capacity)
+		BGSSaveGameBuffer_ExpandBuffer(writer, end);
 
-    writer->data[writer->used] = value;
-    writer->used = end;
+	writer->data[writer->used] = value;
+	writer->used = end;
 }
 
 static inline void WriterUInt32_14072e650(Writer_14072e650* writer, uint32_t value)
 {
-    uint32_t end = writer->used + 4;
-    if (end > writer->capacity)
-        FUN_140d0a110(writer, end);
+	uint32_t end = writer->used + 4;
+	if (end > writer->capacity)
+		BGSSaveGameBuffer_ExpandBuffer(writer, end);
 
-    *(uint32_t*)&writer->data[writer->used] = value;
-    writer->used = end;
+	*(uint32_t*)&writer->data[writer->used] = value;
+	writer->used = end;
 }
 
-void FUN_14072e650(Object_14072e650* location, Writer_14072e650* writer)
+// src: PC_PDB_2019 0x14072e650
+void BSTempEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    WriterFloat_14072e650(writer, location->unk10);
-    WriterFloat_14072e650(writer, location->unk20);
-    WriterByte_14072e650(writer, location->unk24);
-    WriterUInt32_14072e650(writer, location->unk28);
+	Writer_14072e650* writer = reinterpret_cast<Writer_14072e650*>(apSaveGameBuffer);
+	WriterFloat_14072e650(writer, this->fLifetime);
+	WriterFloat_14072e650(writer, this->fAge);
+	WriterByte_14072e650(writer, this->bInitialized);
+	WriterUInt32_14072e650(writer, this->uiEffectID);
 }
 }   // namespace f4m_14072e650
 
 // @f4 0x14072e730
 namespace f4m_14072e730 {
-struct Object;
+class BGSLoadGameBuffer;
 
 struct Member10_Object
 {
@@ -524,74 +547,100 @@ struct Member28_Object
 	char data[0x8];
 };
 
-struct Object
+struct BSTempEffect
 {
-	char pad00[0x10];
-	Member10_Object k10;
-	Member20_Object k20;
-	Member24_Object k24;
-	Member28_Object k28;
+	char pad08[0x8];
+	Member10_Object fLifetime;
+	Member20_Object fAge;
+	Member24_Object bInitialized;
+	Member28_Object uiEffectID;
+
+	virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
+// 0x140d06e20
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* /*this*/ apLoadGameBuffer, void* apData, unsigned int auiSize, unsigned int auiElementSize);
 
-void FUN_14072e730(Object* apThis, unsigned __int64 auiArg1)
+// src: PC_PDB_2019 0x14072e730
+void BSTempEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-	FUN_140d06e20(auiArg1, &apThis->k10, 4, 4);
-	FUN_140d06e20(auiArg1, &apThis->k20, 4, 4);
-	FUN_140d06e20(auiArg1, &apThis->k24, 1, 1);
-	FUN_140d06e20(auiArg1, &apThis->k28, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->fLifetime, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->fAge, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bInitialized, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->uiEffectID, 4, 4);
 }
 }   // namespace f4m_14072e730
 
 // @f4 0x14072e7b0
 namespace f4m_14072e7b0 {
-// Does nothing (an empty override or callback).
-void FUN_14072e7b0()
+class BGSLoadGameBuffer;
+
+class BSTempEffect {
+public:
+    virtual void FinishLoadGame(BGSLoadGameBuffer* /*__formal*/);
+};
+
+// src: PC_PDB_2019 0x14072e7b0
+void BSTempEffect::FinishLoadGame(BGSLoadGameBuffer* /*__formal*/)
 {
 }
 }   // namespace f4m_14072e7b0
 
 // @f4 0x14072e7c0
 namespace f4m_14072e7c0 {
+class BSTempEffect;
+
+enum TEMP_EFFECT_TYPE : int;
+
 class DispatchInterface14072e7c0_4f {
 public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+	virtual void ReservedSlot0() = 0;
+	virtual uint64_t Invoke() = 0;
 };
-uint64_t FUN_142936d38(uint64_t, uint32_t, uint32_t);
+
+// 0x142936d38
+uint64_t memset(uint64_t, uint32_t, uint32_t);
 
 extern uint8_t DAT_145a05dd0;
 extern unsigned char DAT_145a05df0[];
 
-uint64_t FUN_14072e7c0(uint32_t arg1)
+class BSTempEffect
 {
-    const uint8_t value101 = DAT_145a05dd0;
-    if (!(value101 != 0)) {
-        FUN_142936d38(reinterpret_cast<uintptr_t>(DAT_145a05df0), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
-        DAT_145a05dd0 = 1;
-    }
-    if (!(static_cast<uint8_t>(arg1) >= 12)) {
-        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DAT_145a05df0) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))) * 8));
-        if (!(value571 == 0)) {
-            const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value571);
-            return reinterpret_cast<DispatchInterface14072e7c0_4f*>(value571)->Invoke();
-        } else {
-            return static_cast<uint64_t>(0);
-        }
-    } else {
-        return static_cast<uint64_t>(0);
-    }
+public:
+	// src: PC_PDB_2019 0x14072e7c0
+	static BSTempEffect* CreateEffectForLoadGame(TEMP_EFFECT_TYPE aeType);
+};
+
+BSTempEffect* BSTempEffect::CreateEffectForLoadGame(TEMP_EFFECT_TYPE aeType)
+{
+	const uint8_t value101 = DAT_145a05dd0;
+	if (!(value101 != 0)) {
+		memset(reinterpret_cast<uintptr_t>(DAT_145a05df0), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
+		DAT_145a05dd0 = 1;
+	}
+	if (!(static_cast<uint8_t>(aeType) >= 12)) {
+		const uint64_t value571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DAT_145a05df0) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aeType))) * 8));
+		if (!(value571 == 0)) {
+			const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value571);
+			return reinterpret_cast<BSTempEffect*>(reinterpret_cast<DispatchInterface14072e7c0_4f*>(value571)->Invoke());
+		} else {
+			return static_cast<BSTempEffect*>(0);
+		}
+	} else {
+		return static_cast<BSTempEffect*>(0);
+	}
 }
 }   // namespace f4m_14072e7c0
 
 // @f4 0x14072e830
 namespace f4m_14072e830 {
-namespace {
-class BSTempEffectScreenSpaceDecal;
-}
+class BSTempEffect {
+public:
+    virtual bool IsInterfaceEffect() const;
+};
 
-bool FUN_14072e830(const BSTempEffectScreenSpaceDecal*)
+// src: PC_PDB_2019 0x14072e830
+bool BSTempEffect::IsInterfaceEffect() const
 {
     return false;
 }
@@ -599,11 +648,13 @@ bool FUN_14072e830(const BSTempEffectScreenSpaceDecal*)
 
 // @f4 0x14072e840
 namespace f4m_14072e840 {
-namespace {
-class BSTempEffectScreenSpaceDecal;
-}
+class BSTempEffect {
+public:
+    virtual bool GetStackable() const;
+};
 
-bool FUN_14072e840(const BSTempEffectScreenSpaceDecal*)
+// src: PC_PDB_2019 0x14072e840
+bool BSTempEffect::GetStackable() const
 {
     return false;
 }
@@ -611,11 +662,13 @@ bool FUN_14072e840(const BSTempEffectScreenSpaceDecal*)
 
 // @f4 0x14072e850
 namespace f4m_14072e850 {
-namespace {
-class BSTempEffectScreenSpaceDecal;
-}
+class BSTempEffect {
+public:
+    virtual bool GetStackableMatch(BSTempEffect* /*__formal*/) const;
+};
 
-bool FUN_14072e850(const BSTempEffectScreenSpaceDecal*)
+// src: PC_PDB_2019 0x14072e850
+bool BSTempEffect::GetStackableMatch(BSTempEffect* /*__formal*/) const
 {
     return false;
 }
@@ -623,96 +676,107 @@ bool FUN_14072e850(const BSTempEffectScreenSpaceDecal*)
 
 // @f4 0x14072e860
 namespace f4m_14072e860 {
-// Does nothing (an empty override or callback).
-void FUN_14072e860()
+class BSTempEffect {
+public:
+    virtual void Push();
+};
+
+// src: PC_PDB_2019 0x14072e860
+void BSTempEffect::Push()
 {
 }
 }   // namespace f4m_14072e860
 
 // @f4 0x14072e870
 namespace f4m_14072e870 {
-// Does nothing (an empty override or callback).
-void FUN_14072e870()
+class BSTempEffect {
+public:
+    virtual void Pop();
+};
+
+// src: PC_PDB_2019 0x14072e870
+void BSTempEffect::Pop()
 {
 }
 }   // namespace f4m_14072e870
 
 // @f4 0x14072e880
 namespace f4m_14072e880 {
-class Object;
+class TESObjectCELL;
 
-class Object
+class BSTempEffect
 {
-
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	char pad08[0x10];
-	unsigned __int64 u18;
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void V7();
+    virtual void V8();
+    virtual void V9();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40();
+    virtual void V41();
+    virtual void V42();
+    virtual void V43();
+    virtual void V44();
+    virtual void V45();
+    virtual void V46();
+    virtual void V47();
+    virtual void V48();
+    virtual void V49();
+    virtual void V50();
+    virtual void V51();
+    virtual void V52();
+    virtual void V53();
+    virtual void V54();
+    virtual void V55();
+    virtual void V56();
+    virtual void V57();
+
+    char pad08[0x10];      // 0x08
+    TESObjectCELL* pCell;  // 0x18
+
+    void HandleDeferredDelete();
 };
 
-
-
-void FUN_14072e880(Object* apThis)
+// src: PC_PDB_2019 0x14072e880
+void BSTempEffect::HandleDeferredDelete()
 {
-	apThis->u18 = 0;
-	apThis->V57();
+    pCell = 0;
+    V57();
 }
 }   // namespace f4m_14072e880
 

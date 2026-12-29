@@ -5,20 +5,241 @@
 
 // @f4 0x140fcd330
 namespace f4m_140fcd330 {
-struct Vtable_140fcd330 {
-    void* pad0[219];
-    void (*unk6d8)(void* self);
+class Projectile
+{
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14();
+	virtual void V15();
+	virtual void V16();
+	virtual void V17();
+	virtual void V18();
+	virtual void V19();
+	virtual void V20();
+	virtual void V21();
+	virtual void V22();
+	virtual void V23();
+	virtual void V24();
+	virtual void V25();
+	virtual void V26();
+	virtual void V27();
+	virtual void V28();
+	virtual void V29();
+	virtual void V30();
+	virtual void V31();
+	virtual void V32();
+	virtual void V33();
+	virtual void V34();
+	virtual void V35();
+	virtual void V36();
+	virtual void V37();
+	virtual void V38();
+	virtual void V39();
+	virtual void V40();
+	virtual void V41();
+	virtual void V42();
+	virtual void V43();
+	virtual void V44();
+	virtual void V45();
+	virtual void V46();
+	virtual void V47();
+	virtual void V48();
+	virtual void V49();
+	virtual void V50();
+	virtual void V51();
+	virtual void V52();
+	virtual void V53();
+	virtual void V54();
+	virtual void V55();
+	virtual void V56();
+	virtual void V57();
+	virtual void V58();
+	virtual void V59();
+	virtual void V60();
+	virtual void V61();
+	virtual void V62();
+	virtual void V63();
+	virtual void V64();
+	virtual void V65();
+	virtual void V66();
+	virtual void V67();
+	virtual void V68();
+	virtual void V69();
+	virtual void V70();
+	virtual void V71();
+	virtual void V72();
+	virtual void V73();
+	virtual void V74();
+	virtual void V75();
+	virtual void V76();
+	virtual void V77();
+	virtual void V78();
+	virtual void V79();
+	virtual void V80();
+	virtual void V81();
+	virtual void V82();
+	virtual void V83();
+	virtual void V84();
+	virtual void V85();
+	virtual void V86();
+	virtual void V87();
+	virtual void V88();
+	virtual void V89();
+	virtual void V90();
+	virtual void V91();
+	virtual void V92();
+	virtual void V93();
+	virtual void V94();
+	virtual void V95();
+	virtual void V96();
+	virtual void V97();
+	virtual void V98();
+	virtual void V99();
+	virtual void V100();
+	virtual void V101();
+	virtual void V102();
+	virtual void V103();
+	virtual void V104();
+	virtual void V105();
+	virtual void V106();
+	virtual void V107();
+	virtual void V108();
+	virtual void V109();
+	virtual void V110();
+	virtual void V111();
+	virtual void V112();
+	virtual void V113();
+	virtual void V114();
+	virtual void V115();
+	virtual void V116();
+	virtual void V117();
+	virtual void V118();
+	virtual void V119();
+	virtual void V120();
+	virtual void V121();
+	virtual void V122();
+	virtual void V123();
+	virtual void V124();
+	virtual void V125();
+	virtual void V126();
+	virtual void V127();
+	virtual void V128();
+	virtual void V129();
+	virtual void V130();
+	virtual void V131();
+	virtual void V132();
+	virtual void V133();
+	virtual void V134();
+	virtual void V135();
+	virtual void V136();
+	virtual void V137();
+	virtual void V138();
+	virtual void V139();
+	virtual void V140();
+	virtual void V141();
+	virtual void V142();
+	virtual void V143();
+	virtual void V144();
+	virtual void V145();
+	virtual void V146();
+	virtual void V147();
+	virtual void V148();
+	virtual void V149();
+	virtual void V150();
+	virtual void V151();
+	virtual void V152();
+	virtual void V153();
+	virtual void V154();
+	virtual void V155();
+	virtual void V156();
+	virtual void V157();
+	virtual void V158();
+	virtual void V159();
+	virtual void V160();
+	virtual void V161();
+	virtual void V162();
+	virtual void V163();
+	virtual void V164();
+	virtual void V165();
+	virtual void V166();
+	virtual void V167();
+	virtual void V168();
+	virtual void V169();
+	virtual void V170();
+	virtual void V171();
+	virtual void V172();
+	virtual void V173();
+	virtual void V174();
+	virtual void V175();
+	virtual void V176();
+	virtual void V177();
+	virtual void V178();
+	virtual void V179();
+	virtual void V180();
+	virtual void V181();
+	virtual void V182();
+	virtual void V183();
+	virtual void V184();
+	virtual void V185();
+	virtual void V186();
+	virtual void V187();
+	virtual void V188();
+	virtual void V189();
+	virtual void V190();
+	virtual void V191();
+	virtual void V192();
+	virtual void V193();
+	virtual void V194();
+	virtual void V195();
+	virtual void V196();
+	virtual void V197();
+	virtual void V198();
+	virtual void V199();
+	virtual void V200();
+	virtual void V201();
+	virtual void V202();
+	virtual void V203();
+	virtual void V204();
+	virtual void V205();
+	virtual void V206();
+	virtual void V207();
+	virtual void V208();
+	virtual void V209();
+	virtual void V210();
+	virtual void V211();
+	virtual void V212();
+	virtual void V213();
+	virtual void V214();
+	virtual void V215();
+	virtual void V216();
+	virtual void V217();
+	virtual void V218();
+	virtual void V219();
+
+	void UpdateInstant();
+
+	uint8_t pad08[0x258];
+	unsigned __int64 uiFlags;
 };
 
-struct Object_140fcd330 {
-    Vtable_140fcd330* vtable;
-    uint8_t pad1[0x258];
-    uint8_t flag;
-};
-
-void FUN_140fcd330(Object_140fcd330* self) {
-    if (self->flag & 1)
-        self->vtable->unk6d8(self);
+// src: PC_PDB_2019 0x140fcd330
+void Projectile::UpdateInstant()
+{
+	if (uiFlags & 1)
+		V219();
 }
 }   // namespace f4m_140fcd330
 
@@ -151,94 +372,127 @@ void Projectile::Update3D(CELLJobs::AnimatedRefJobData& arData)
 
 // @f4 0x140fcd540
 namespace f4m_140fcd540 {
-struct Obj { uint8_t unknown0[0x230]; uint32_t f230; uint8_t unknown234[0x2c]; uint64_t f260; };
-// Clears the flag bits and resets the limit field.
-void FUN_140fcd540(Obj* self)
+class Projectile
 {
-    self->f260 &= 0xfffffffffdfffdffULL;
-    self->f230 = 0x7f7fffff;
+public:
+	void Reset();
+
+	uint8_t pad00[0x230];
+	float fExplosionTimer;
+	uint8_t pad234[0x2c];
+	unsigned __int64 uiFlags;
+};
+
+// Clears the flag bits and resets the explosion timer.
+// src: PC_PDB_2019 0x140fcd540
+void Projectile::Reset()
+{
+	uiFlags &= 0xfffffffffdfffdffULL;
+	fExplosionTimer = 3.402823466e+38f;
 }
 }   // namespace f4m_140fcd540
 
 // @f4 0x140fcd560
 namespace f4m_140fcd560 {
-class ArrowProjectile;
-
-bool FUN_140fcd560(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool IsMine() const;
+};
+
+// src: PC_PDB_2019 0x140fcd560
+bool Projectile::IsMine() const
+{
+	return false;
 }
 }   // namespace f4m_140fcd560
 
 // @f4 0x140fcd570
 namespace f4m_140fcd570 {
-void FUN_1403ec620();
+class TESFile;
 
-void FUN_140fcd570(void)
+class TESObjectREFR
 {
-    FUN_1403ec620();
-    return;
+public:
+	virtual bool Load(TESFile* apFile);
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+	virtual bool Load(TESFile* apFile);
+};
+
+// src: PC_PDB_2019 0x140fcd570
+bool Projectile::Load(TESFile* apFile)
+{
+	return TESObjectREFR::Load(apFile);
 }
 }   // namespace f4m_140fcd570
 
 // @f4 0x140fcdf10
 namespace f4m_140fcdf10 {
-struct Object;
-struct Type1_f0;
+class BGSLoadFormBuffer;
+class EffectSetting;
 
-struct Object
+class MagicItem
 {
-	char pad00[0xf0];
-	Type1_f0* pf0;
-	char padf8[0xd0];
-	unsigned __int64 u1c8;
-	char pad1d0[0x8];
-	unsigned __int64 u1d8;
+public:
+    EffectSetting* GetAVEffect();
 };
 
-struct Type1_f0
+struct LOADED_REF_DATA
 {
-	char pad00[0x20];
-	unsigned short u20;
+    char pad00[0x20];
+    unsigned short iFlags;  // 0x20
 };
 
-unsigned __int64 FUN_1403ef8a0(Object*);
-unsigned __int64 FUN_140078040(unsigned __int64);
-
-void FUN_140fcdf10(Object* apThis)
+class TESObjectREFR
 {
-	Type1_f0* v0 = apThis->pf0;
-	if (v0)
-	{
-	v0->u20 = v0->u20 & 0xfffe;
-	}
-	unsigned __int64 r0 = FUN_1403ef8a0(apThis);
-	unsigned __int64 v1 = apThis->u1c8;
-	if (v1)
-	{
-	unsigned __int64 r1 = FUN_140078040(v1);
-	unsigned __int64 v2 = r1;
-	apThis->u1d8 = v2;
-	return;
-	}
-	unsigned __int64 v3 = r0;
-	apThis->u1d8 = 0;
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0xf0 - 0x08];
+    LOADED_REF_DATA* pLoadedData;  // 0xf0
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+    char padf8[0x1c8 - 0xf8];
+    MagicItem* pSpell;           // 0x1c8
+    char pad1d0[0x8];
+    EffectSetting* pAVEffect;    // 0x1d8
+
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fcdf10
+void Projectile::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    LOADED_REF_DATA* pLoaded = pLoadedData;
+    if (pLoaded)
+    {
+        pLoaded->iFlags = pLoaded->iFlags & 0xfffe;
+    }
+    TESObjectREFR::InitLoadGame(apLoadGameBuffer);
+    MagicItem* spell = pSpell;
+    if (spell)
+    {
+        pAVEffect = spell->GetAVEffect();
+        return;
+    }
+    pAVEffect = 0;
 }
 }   // namespace f4m_140fcdf10
 
 // @f4 0x140fcdf70
 namespace f4m_140fcdf70 {
-struct Entry_140fcdf70 { char pad[0x60]; };
-struct Manager_140fcdf70;
-
+class BGSLoadFormBuffer;
+class NiAVObject;
 class Projectile;
-void FUN_1403ef9b0(Projectile* self, void* arg);
-void FUN_140fc8800(Entry_140fcdf70* entry, void* arg);
-bool FUN_140fddd10(Manager_140fcdf70* mgr, Projectile* p);
-void FUN_140fc91f0(Manager_140fcdf70* mgr, Projectile* p);
-extern Manager_140fcdf70* DAT_1458d32f0;
 
-class Projectile
+class TESObjectREFR
 {
 public:
     virtual void v00();
@@ -261,7 +515,7 @@ public:
     virtual void v17();
     virtual void v18();
     virtual void v19();
-    virtual void FUN_140fcdf70(void* arg);
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     virtual void v021();
     virtual void v022();
     virtual void v023();
@@ -381,32 +635,62 @@ public:
     virtual void v137();
     virtual void v138();
     virtual void v139();
-    virtual void* Slot140();
-
-    char pad08[0x110 - 0x08];
-    Entry_140fcdf70* entries;   // 0x110
-    char pad118[8];
-    uint32_t count;             // 0x120
-    char pad124[0x260 - 0x124];
-    uint64_t flags;             // 0x260
-    Entry_140fcdf70* begin() const { return count == 0 ? 0 : entries; }
-    Entry_140fcdf70* end() const { return count == 0 ? 0 : entries + count; }
-    bool IsBit16() const { return (flags >> 16) & 1; }
+    virtual NiAVObject* Get3D();
 };
 
-void Projectile::FUN_140fcdf70(void* arg)
+class Projectile : public TESObjectREFR
 {
-    FUN_1403ef9b0(this, arg);
-    Entry_140fcdf70* it = begin();
-    Entry_140fcdf70* last = end();
+public:
+    class ImpactData
+    {
+    public:
+        char pad[0x60];
+        void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    };
+
+    class Manager
+    {
+    public:
+        bool ContainsProjectile(Projectile* apProjectile) const;
+        void Add(Projectile* apProjectile);
+    };
+
+    struct ImpactArray
+    {
+        ImpactData* data;
+        char pad08[8];
+        uint32_t iSize;
+
+        ImpactData* begin() const { return iSize == 0 ? 0 : data; }
+        ImpactData* end() const { return iSize == 0 ? 0 : data + iSize; }
+    };
+
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0x110 - 0x08];
+    ImpactArray ImpactsA;          // 0x110
+    char pad128[0x260 - 0x128];
+    uint64_t uiFlags;              // 0x260
+
+    bool IsBit16() const { return (uiFlags >> 16) & 1; }
+};
+
+extern Projectile::Manager* DAT_1458d32f0;
+
+// src: PC_PDB_2019 0x140fcdf70
+void Projectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESObjectREFR::FinishLoadGame(apLoadGameBuffer);
+    ImpactData* it = ImpactsA.begin();
+    ImpactData* last = ImpactsA.end();
     for (; it != last; ++it)
-        FUN_140fc8800(it, arg);
-    if (!Slot140())
-        flags &= ~0x100ull;
+        it->FinishLoadGame(apLoadGameBuffer);
+    if (!Get3D())
+        uiFlags &= ~0x100ull;
     if (!IsBit16()) {
-        Manager_140fcdf70* mgr = DAT_1458d32f0;
-        if (!FUN_140fddd10(mgr, this))
-            FUN_140fc91f0(mgr, this);
+        Manager* mgr = DAT_1458d32f0;
+        if (!mgr->ContainsProjectile(this))
+            mgr->Add(this);
     }
 }
 }   // namespace f4m_140fcdf70

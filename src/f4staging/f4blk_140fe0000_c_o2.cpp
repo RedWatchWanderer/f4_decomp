@@ -7,30 +7,60 @@
 
 // @f4 0x140fec300
 namespace f4m_140fec300 {
-// Reasoned: the object at 0x110 while the count at 0x120 is nonzero, else NULL.
-struct FUN_140fec300_Object
+class Projectile
 {
-    void* FUN_140fec300() const;
+public:
+    class ImpactData;
 
-    uint8_t  unk000[0x110];
-    void*    object; // 0x110
-    uint8_t  unk118[8];
-    uint32_t count;  // 0x120
+    struct ImpactsArray
+    {
+        ImpactData* pBuffer;
+        uint8_t pad08[8];
+        uint32_t iSize;
+    };
+
+    const ImpactData* GetImpactData() const;
+
+    uint8_t pad000[0x110];
+    ImpactsArray ImpactsA;
 };
 
-void* FUN_140fec300_Object::FUN_140fec300() const
+// src: PC_PDB_2019 0x140fec300
+const Projectile::ImpactData* Projectile::GetImpactData() const
 {
-    if (count == 0)
+    if (ImpactsA.iSize == 0)
         return NULL;
-    return object;
+    return ImpactsA.pBuffer;
 }
 }   // namespace f4m_140fec300
 
 // @f4 0x140fec320
 namespace f4m_140fec320 {
-// FUN_140fec320: returns address 0x110 into self.
-// src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* FUN_140fec320(void* self) { return (char*)self + 0x110; }
+class BSTArrayHeapAllocator;
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray
+{
+public:
+    char pad00[0x18];
+};
+
+class Projectile
+{
+public:
+    class ImpactData;
+
+    const BSTArray<ImpactData, BSTArrayHeapAllocator>& GetImpacts() const;
+
+    char pad00[0x110];
+    BSTArray<ImpactData, BSTArrayHeapAllocator> ImpactsA;
+};
+
+// src: PC_PDB_2019 0x140fec320
+const BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>& Projectile::GetImpacts() const
+{
+    return ImpactsA;
+}
 }   // namespace f4m_140fec320
 
 // @f4 0x140fec330

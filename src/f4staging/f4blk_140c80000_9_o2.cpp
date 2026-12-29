@@ -296,25 +296,48 @@ int FUN_140c895e0(ElementList* list, void* context)
 
 // @f4 0x140c896f0
 namespace f4m_140c896f0 {
-extern "C" void FUN_140c4e360(void* self);
-extern "C" void* DAT_142d339a8;
+class Actor;
+class MagicItem;
+class EffectItem;
 
-struct TelekinesisEffect_140c896f0 {
-    void* vtable;
-    uint8_t unk08[0x90];
-    uint64_t unk98;
-    uint64_t unka0;
-    uint16_t unka8;
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-extern "C" TelekinesisEffect_140c896f0* FUN_140c896f0(TelekinesisEffect_140c896f0* self)
+template<uint32_t, uint32_t>
+struct BSUntypedPointerHandle
 {
-    FUN_140c4e360(self);
-    self->vtable = &DAT_142d339a8;
-    self->unk98 = 0;
-    self->unka0 = 0;
-    self->unka8 = 0;
-    return self;
+    uint32_t iBits;
+};
+
+class TelekinesisEffect : public ActiveEffect
+{
+public:
+    uint8_t pad08[0x90];
+    float fMoveVelocity; // 0x98
+    float fThrowVelocity; // 0x9C
+    BSUntypedPointerHandle<21,5> hTargetRef; // 0xA0
+    uint32_t eState; // 0xA4
+    bool bThrow;         // 0xA8
+    bool bFirstUpdate;   // 0xA9
+
+    TelekinesisEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+extern "C" void* DAT_142d339a8;
+
+// src: PC_PDB_2019 0x140c896f0
+TelekinesisEffect::TelekinesisEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ActiveEffect(apCaster, apSpell, apEffect)
+{
+    *(void**)this = &DAT_142d339a8;
+    *(uint64_t*)&this->fMoveVelocity = 0;
+    *(uint64_t*)&this->hTargetRef.iBits = 0;
+    this->bThrow = 0;
+    this->bFirstUpdate = 0;
 }
 }   // namespace f4m_140c896f0
 

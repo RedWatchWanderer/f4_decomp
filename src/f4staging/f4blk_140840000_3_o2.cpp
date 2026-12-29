@@ -847,18 +847,26 @@ bool ScrapPointerArray140843bf0::FUN_140843bf0(uint32_t capacity)
 
 // @f4 0x140843c30
 namespace f4m_140843c30 {
-// src: reasoned name. What the getter returns: a record whose word at +0x178 is wanted.
-struct GotRecord178 {
-    char unk00[0x178];
-    void* field;  // 178
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord178* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x178];
+    ActorValueInfo* pPERCEPTION_CONDITION;  // 0x178
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x178 of the source's record.
-void* FUN_140843c30(void* source)
+    static const ActorValueInfo& QPERCEPTION_CONDITION();
+};
+
+// src: PC_PDB_2019 0x140843c30
+const ActorValueInfo& ActorValue::QPERCEPTION_CONDITION()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPERCEPTION_CONDITION;
 }
 }   // namespace f4m_140843c30
 

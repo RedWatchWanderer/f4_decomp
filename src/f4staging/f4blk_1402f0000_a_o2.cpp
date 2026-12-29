@@ -7,384 +7,472 @@
 
 // @f4 0x1402fa050
 namespace f4m_1402fa050 {
-struct BSResource_ID;
+namespace BSResource {
+struct ID;
+}
 
-struct BaseFormComponent {
-    void *__vftable;
+class TESObjectLIGH;
+class BGSExplosion;
+class BGSSoundDescriptorForm;
+class TESObjectWEAP;
+class BGSTextureSet;
+class BGSCollisionLayer;
+class BGSProjectile;
+
+class TESModel {
+public:
+    void* __vftable;
+    BSFixedString cModel;            // +0x08
+    BSResource::ID* pTexturesA;      // +0x10
+    BSResource::ID* pMaterialsA;     // +0x18
+    unsigned int* pAddonsA;          // +0x20
+    unsigned char uiNumTextures;     // +0x28
+    unsigned char uiNumTexturesSRGB; // +0x29
+    unsigned char uiNumAddons;       // +0x2a
+    unsigned char NumMaterials;      // +0x2b
+    unsigned char cFlags;            // +0x2c
 };
 
-struct TESModel {
-    void *__vftable;
-    BSFixedString cModel;           // +0x08
-    BSResource_ID *pTexturesA;       // +0x10
-    BSResource_ID *pMaterialsA;      // +0x18
-    unsigned int *pAddonsA;          // +0x20
-    unsigned __int8 uiNumTextures;   // +0x28
-    unsigned __int8 uiNumTexturesSRGB;
-    unsigned __int8 uiNumAddons;
-    unsigned __int8 NumMaterials;
-    unsigned __int8 cFlags;          // +0x2C
-};
-
-typedef void (__fastcall *InitializeDataComponentFunc)(TESModel *);
+typedef void (__fastcall *InitializeDataComponentFunc)(TESModel*);
 
 struct TESModel_vtable {
-    void *reserved1;
-    void *reserved2;
+    void* reserved1;
+    void* reserved2;
     InitializeDataComponentFunc InitializeDataComponent;
 };
 
 struct BGSProjectileData {
-    unsigned int iFlags;             // +0x00
-    float fGravity;                  // +0x04
-    float fSpeed;                    // +0x08
-    float fRange;                    // +0x0C
-    void *pLight;                    // +0x10
-    void *pMuzzleFlashLight;         // +0x18
-    float fExplosionProximity;       // +0x20
-    float fExplosionTimer;           // +0x24
-    void *pExplosionType;            // +0x28
-    void *pActiveSoundLoop;          // +0x30
-    float fMuzzleFlashDuration;      // +0x38
-    float fFadeOutTime;              // +0x3C
-    float fForce;                    // +0x40
-    void *pCountdownSound;           // +0x48
-    void *pDeactivateSound;          // +0x50
-    void *pDefaultWeaponSource;      // +0x58
-    float fConeSpread;               // +0x60
-    float fCollisionRadius;          // +0x64
-    float fLifetime;                 // +0x68
-    float fRelaunchInterval;         // +0x6C
-    void *pDecalData;                // +0x70
-    void *pCollisionLayer;           // +0x78
-    void *pVATSProjectile;           // +0x80
-    unsigned __int8 ucTracerFrequency; // +0x88
+    unsigned int iFlags;                      // +0x00
+    float fGravity;                           // +0x04
+    float fSpeed;                             // +0x08
+    float fRange;                             // +0x0c
+    TESObjectLIGH* pLight;                    // +0x10
+    TESObjectLIGH* pMuzzleFlashLight;         // +0x18
+    float fExplosionProximity;                // +0x20
+    float fExplosionTimer;                    // +0x24
+    BGSExplosion* pExplosionType;             // +0x28
+    BGSSoundDescriptorForm* pActiveSoundLoop; // +0x30
+    float fMuzzleFlashDuration;               // +0x38
+    float fFadeOutTime;                       // +0x3c
+    float fForce;                             // +0x40
+    BGSSoundDescriptorForm* pCountdownSound;  // +0x48
+    BGSSoundDescriptorForm* pDeactivateSound; // +0x50
+    TESObjectWEAP* pDefaultWeaponSource;      // +0x58
+    float fConeSpread;                        // +0x60
+    float fCollisionRadius;                   // +0x64
+    float fLifetime;                          // +0x68
+    float fRelaunchInterval;                  // +0x6c
+    BGSTextureSet* pDecalData;                // +0x70
+    BGSCollisionLayer* pCollisionLayer;       // +0x78
+    BGSProjectile* pVATSProjectile;           // +0x80
+    unsigned char ucTracerFrequency;          // +0x88
 };
 
 enum SOUND_LEVEL : int {
+    SOUND_LEVEL_LOUD = 0,
     SOUND_LEVEL_NORMAL = 1,
+    SOUND_LEVEL_SILENT = 2,
+    SOUND_LEVEL_VERY_LOUD = 3,
+    SOUND_LEVEL_QUIET = 4,
+    SOUND_LEVEL_COUNT = 5,
 };
 
 class BGSProjectile {
 public:
-    char _pad[0xC0];                 // base classes
-    BGSProjectileData Data;          // +0xC0
+    virtual void InitializeData();
+
+    char pad08[0xb8];                // base classes
+    BGSProjectileData Data;          // +0xc0
     TESModel MuzzleFlashModel;       // +0x150
     SOUND_LEVEL eSoundLevel;         // +0x180
 };
 
 extern "C" float DAT_1436e2448;
 
-void __fastcall FUN_1402fa050(BGSProjectile *aThis)  // src: PC_PDB_2019 0x1402fa050
+// src: PC_PDB_2019 0x1402fa050
+void BGSProjectile::InitializeData()
 {
-    *(uint64_t *)&aThis->Data.iFlags = 0x10000;
-    aThis->Data.fSpeed = 1000.0f;
-    aThis->Data.fRange = 4000.0f;
-    *(uint64_t *)&aThis->Data.fCollisionRadius = 0x41200000;
-    *(uint64_t *)&aThis->Data.fExplosionProximity = 0;
-    aThis->Data.pLight = nullptr;
-    aThis->Data.pMuzzleFlashLight = nullptr;
-    aThis->Data.pExplosionType = nullptr;
-    aThis->Data.pActiveSoundLoop = nullptr;
-    *(uint64_t *)&aThis->Data.fMuzzleFlashDuration = 0;
-    aThis->Data.fForce = 0.0f;
-    aThis->Data.pCountdownSound = nullptr;
-    aThis->Data.pDeactivateSound = nullptr;
-    aThis->Data.pDefaultWeaponSource = nullptr;
-    aThis->Data.fConeSpread = 0.0f;
-    TESModel *p_MuzzleFlashModel = &aThis->MuzzleFlashModel;
+    *(uint64_t*)&Data.iFlags = 0x10000;
+    Data.fSpeed = 1000.0f;
+    Data.fRange = 4000.0f;
+    *(uint64_t*)&Data.fCollisionRadius = 0x41200000;
+    *(uint64_t*)&Data.fExplosionProximity = 0;
+    Data.pLight = nullptr;
+    Data.pMuzzleFlashLight = nullptr;
+    Data.pExplosionType = nullptr;
+    Data.pActiveSoundLoop = nullptr;
+    *(uint64_t*)&Data.fMuzzleFlashDuration = 0;
+    Data.fForce = 0.0f;
+    Data.pCountdownSound = nullptr;
+    Data.pDeactivateSound = nullptr;
+    Data.pDefaultWeaponSource = nullptr;
+    Data.fConeSpread = 0.0f;
+    TESModel* p_MuzzleFlashModel = &MuzzleFlashModel;
     float relaunchInterval = DAT_1436e2448;
-    *(void **)((char *)p_MuzzleFlashModel - 0x20) = nullptr;
-    *(void **)((char *)p_MuzzleFlashModel - 0x18) = nullptr;
-    *(float *)((char *)p_MuzzleFlashModel - 0x24) = relaunchInterval;
-    *(void **)((char *)p_MuzzleFlashModel - 0x10) = nullptr;
-    *(unsigned __int8 *)((char *)p_MuzzleFlashModel - 8) = 0;
-    ((TESModel_vtable *)p_MuzzleFlashModel->__vftable)->InitializeDataComponent(p_MuzzleFlashModel);
-    aThis->eSoundLevel = SOUND_LEVEL_NORMAL;
+    *(void**)((char*)p_MuzzleFlashModel - 0x20) = nullptr;
+    *(void**)((char*)p_MuzzleFlashModel - 0x18) = nullptr;
+    *(float*)((char*)p_MuzzleFlashModel - 0x24) = relaunchInterval;
+    *(void**)((char*)p_MuzzleFlashModel - 0x10) = nullptr;
+    *(unsigned char*)((char*)p_MuzzleFlashModel - 8) = 0;
+    ((TESModel_vtable*)p_MuzzleFlashModel->__vftable)->InitializeDataComponent(p_MuzzleFlashModel);
+    eSoundLevel = SOUND_LEVEL_NORMAL;
 }
 }   // namespace f4m_1402fa050
 
 // @f4 0x1402fa110
 namespace f4m_1402fa110 {
-// src: RTTI (BGSProjectile). Loads a projectile record from the plugin file:
+// Loads a projectile record from the plugin file:
 // reads every chunk and converts the old DATA layout.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
+enum ENUM_FORM_ID : int;
+enum CHUNK_ID : int;
+
+enum SOUND_LEVEL : int {
+    SOUND_LEVEL_LOUD = 0,
+    SOUND_LEVEL_NORMAL = 1,
+    SOUND_LEVEL_SILENT = 2,
+    SOUND_LEVEL_VERY_LOUD = 3,
+    SOUND_LEVEL_QUIET = 4,
+    SOUND_LEVEL_COUNT = 5,
 };
+
+class TESObjectLIGH;
+class BGSExplosion;
+class BGSSoundDescriptorForm;
+class TESObjectWEAP;
+class BGSTextureSet;
+class BGSCollisionLayer;
+class BGSProjectile;
+
+struct FORM
+{
+    char pad00[0x14];
+    unsigned short sFormVersion; // +0x14
+    unsigned short pad16;
+};
+
+class TESFile
+{
+public:
+    char pad000[0x29c];
+    FORM m_currentform;             // +0x29c
+    uint32_t m_currentchunkID;      // +0x2b4
+    unsigned int m_actualChunkSize; // +0x2b8
+
+    ENUM_FORM_ID GetTESForm() throw();
+    CHUNK_ID GetTESChunk() throw();
+    bool NextChunk() throw();
+    bool GetChunkData(void* apData, unsigned int auiMaxSize) throw();
+    bool GetChunkData(char* apData) throw();
+};
+
+enum MEM_CONTEXT : int;
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-struct ContextSave
+struct AutoMemContext
 {
-    explicit ContextSave(uint32_t context) : old(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
-    void Restore() { DAT_146a8c9c0 = old; }
-    uint32_t old;
+    explicit AutoMemContext(uint32_t context) throw() : iOldMemContext(static_cast<MEM_CONTEXT>(DAT_146a8c9c0)) { DAT_146a8c9c0 = context; }
+    void Restore() throw() { DAT_146a8c9c0 = static_cast<uint32_t>(iOldMemContext); }
+    MEM_CONTEXT iOldMemContext;
 };
 
-struct ScrapBuffer
+namespace MemoryManager {
+struct AutoScrapBuffer
 {
-    char* data;
-};
+    void* pPtr;
 
-struct ChunkStream
+    AutoScrapBuffer(unsigned __int64 auiSize, unsigned __int64 auiAlignment) throw();
+    ~AutoScrapBuffer() throw();
+};
+}   // namespace MemoryManager
+
+namespace BGSMod {
+namespace Template {
+class Items
 {
-    char*    data;               // +0x00
-    uint32_t size;               // +0x08
+public:
+    void Load(TESFile* apFile);
+};
+}   // namespace Template
+}   // namespace BGSMod
+
+namespace BSStreamer {
+class ScrapAllocator
+{
+public:
+    char* BufferA;               // +0x00
+    unsigned int uiSize;         // +0x08
     uint32_t pad0c;
-    char*    cursor;             // +0x10
-    uint16_t version;            // +0x18
+protected:
+    void Allocate();
+    void Free();
 };
+
+class ScrapStreamer : public ScrapAllocator
+{
+public:
+    char* pLoc;                  // +0x10
+    unsigned short usVersion;    // +0x18
+
+    using ScrapAllocator::Allocate;
+    using ScrapAllocator::Free;
+};
+}   // namespace BSStreamer
 
 // Old (version < 0x2f) DATA layout.
-struct ProjectileDataOld
+struct OldLoadData
 {
-    uint32_t flags;
-    float    f04;
-    float    f08;
-    float    f0c;
-    uint64_t q10;
-    uint64_t q18;
-    float    rate;               // +0x20
-    float    f24;
-    float    f28;
-    uint64_t q30;
-    uint64_t q38;
-    float    f40;
-    float    f44;
-    float    f48;
-    uint64_t q50;
-    uint64_t q58;
-    uint64_t q60;
-    float    f68;
-    float    f6c;
-    float    f70;
-    float    f74;
-    uint64_t q78;
-    uint64_t q80;
+    unsigned int iFlags;
+    float fGravity;
+    float fSpeed;
+    float fRange;
+    TESObjectLIGH* pLight;
+    TESObjectLIGH* pMuzzleFlashLight;
+    float rate;                  // +0x20
+    float fExplosionProximity;
+    float fExplosionTimer;
+    BGSExplosion* pExplosionType;
+    BGSSoundDescriptorForm* pActiveSoundLoop;
+    float fMuzzleFlashDuration;
+    float fFadeOutTime;
+    float fForce;
+    BGSSoundDescriptorForm* pCountdownSound;
+    BGSSoundDescriptorForm* pDeactivateSound;
+    TESObjectWEAP* pDefaultWeaponSource;
+    float fConeSpread;
+    float fCollisionRadius;
+    float fLifetime;
+    float fRelaunchInterval;
+    BGSTextureSet* pDecalData;
+    BGSCollisionLayer* pCollisionLayer;
 };
 
-struct ProjectileData
+struct BGSProjectileData
 {
-    uint32_t flags;              // +0x00
-    float    f04;
-    float    f08;
-    float    f0c;
-    uint64_t q10;
-    uint64_t q18;
-    float    f20;
-    float    f24;
-    uint64_t q28;
-    uint64_t q30;
-    float    f38;
-    float    f3c;
-    float    f40;
-    uint64_t q48;
-    uint64_t q50;
-    uint64_t q58;
-    float    f60;
-    float    f64;
-    float    f68;
-    float    f6c;
-    uint64_t q70;
-    uint64_t q78;
-    uint64_t q80;
-    uint8_t  count;              // +0x88
+    unsigned int iFlags;                      // +0x00
+    float fGravity;                           // +0x04
+    float fSpeed;                             // +0x08
+    float fRange;                             // +0x0c
+    TESObjectLIGH* pLight;                    // +0x10
+    TESObjectLIGH* pMuzzleFlashLight;         // +0x18
+    float fExplosionProximity;                // +0x20
+    float fExplosionTimer;                    // +0x24
+    BGSExplosion* pExplosionType;             // +0x28
+    BGSSoundDescriptorForm* pActiveSoundLoop; // +0x30
+    float fMuzzleFlashDuration;               // +0x38
+    float fFadeOutTime;                       // +0x3c
+    float fForce;                             // +0x40
+    BGSSoundDescriptorForm* pCountdownSound;  // +0x48
+    BGSSoundDescriptorForm* pDeactivateSound; // +0x50
+    TESObjectWEAP* pDefaultWeaponSource;      // +0x58
+    float fConeSpread;                        // +0x60
+    float fCollisionRadius;                   // +0x64
+    float fLifetime;                          // +0x68
+    float fRelaunchInterval;                  // +0x6c
+    BGSTextureSet* pDecalData;                // +0x70
+    BGSCollisionLayer* pCollisionLayer;       // +0x78
+    BGSProjectile* pVATSProjectile;           // +0x80
+    unsigned char ucTracerFrequency;          // +0x88
+
+    void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
 };
 
-class ProjectileModel
+class TESFullName
+{
+public:
+    char pad00[0x10];
+    static void LoadFullNameChunk(TESFullName* apFullName, TESFile* apFile);
+};
+
+class TESModel
 {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void SetModel(const char* path);
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void SetModel(const char* apModel) throw();
+
+    char pad08[0x28];
+
+    static void LoadModelChunk(TESModel* apModel, TESFile* apFile);
+    static void LoadModelChildDataChunk(TESModel* apModel, TESFile* apFile);
 };
 
-class BGSProjectile
+class BGSDestructibleObjectForm
+{
+public:
+    char pad00[0x10];
+    static void LoadChunk(BGSDestructibleObjectForm* apDestruct, TESFile* apFile);
+};
+
+class TESForm
 {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void InitDefaults(); virtual void V09();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void ClearData(); virtual bool Load(TESFile* apFile) throw();
     virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
     virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
     virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
     virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
     virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
     virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
-    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadObjectBound(TESFile* apFile); virtual void V44();
+    virtual void LoadPreviewTransform(TESFile* apFile); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
     virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID() const; virtual bool SetFormEditorID(const char* apID) throw();
     virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
-    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+    virtual void V65(); virtual void V66(); virtual void V67(); virtual BGSMod::Template::Items* GetObjectTemplate();
 
-    bool FUN_1402fa110(TESFile* file);
-
-    uint64_t unk08[12];
-    uint8_t  fullName[0x10];     // +0x68
-    uint8_t  model[0x38];        // +0x78
-    uint8_t  destructible[0x10]; // +0xb0
-    ProjectileData data;         // +0xc0
-    ProjectileModel muzzleFlash; // +0x150
-    uint64_t unk158[5];
-    uint32_t soundLevel;         // +0x180
+    void LoadForm(TESFile* apFile);
+    void SetInitialized(bool abInit);
+    void LoadData(TESFile* apFile, void* apData, unsigned short asSize);
+    void LoadVMData(TESFile* apFile) const;
+    void LoadSoundTagComponent(TESFile* apFile);
 };
 
-uint8_t FUN_1401312a0(TESFile* file);
-void    FUN_140154520(BGSProjectile* form, TESFile* file);
-void    FUN_140153d70(BGSProjectile* form, uint32_t value);
-int32_t FUN_1401316e0(TESFile* file);
-bool    FUN_140131730(TESFile* file);
-bool    FUN_1401317f0(TESFile* file, void* buffer, uint32_t size);
-void    FUN_140131a50(TESFile* file, char* buffer);
-void    FUN_1401523a0(BGSProjectile* form, TESFile* file, void* buffer, uint32_t size);
-void    FUN_140154230(BGSProjectile* form, TESFile* file);
-void    FUN_1401544d0(BGSProjectile* form, TESFile* file);
-void    FUN_141b0ecc0(ScrapBuffer* buffer, uint64_t size, uint32_t align);
-void    FUN_141b0ed40(ScrapBuffer* buffer);
-void    FUN_140159870(void* fullName, TESFile* file);
-void    FUN_1401600f0(void* model, TESFile* file);
-void    FUN_1401601e0(ProjectileModel* model, TESFile* file);
-void    FUN_140139650(void* destructible, TESFile* file);
-void    FUN_140051400(void* objectTemplate, TESFile* file);
-void    FUN_141b47f50(ChunkStream* stream);
-void    FUN_141b47fb0(ChunkStream* stream);
-void    FUN_1402f9850(ProjectileData* data, ChunkStream* stream);
-
-bool BGSProjectile::FUN_1402fa110(TESFile* file)
+class BGSProjectile : public TESForm
 {
-    if (FUN_1401312a0(file) != 0x33)
+public:
+    virtual bool Load(TESFile* apFile) throw();
+
+    uint64_t pad08[12];
+    TESFullName fullName;                    // +0x68
+    TESModel model;                          // +0x78
+    char pad_a8[0x08];                       // +0xa8 (BGSPreloadable)
+    BGSDestructibleObjectForm destructible;  // +0xb0
+    BGSProjectileData Data;                  // +0xc0
+    TESModel MuzzleFlashModel;               // +0x150
+    SOUND_LEVEL eSoundLevel;                 // +0x180
+};
+
+// src: PC_PDB_2019 0x1402fa110
+bool BGSProjectile::Load(TESFile* apFile) throw()
+{
+    if (static_cast<uint8_t>(apFile->GetTESForm()) != 0x33)
         return false;
-    InitDefaults();
-    FUN_140154520(this, file);
-    FUN_140153d70(this, 0);
-    int32_t chunk = FUN_1401316e0(file);
-    while (chunk) {
+    ClearData();
+    LoadForm(apFile);
+    SetInitialized(false);
+    CHUNK_ID echunkid = apFile->GetTESChunk();
+    while (echunkid) {
         {
-            switch (chunk) {
+            switch (static_cast<int32_t>(echunkid)) {
             case 'ATAD':
-                if (file->version < 0x2f) {
-                    ProjectileDataOld old;
-                    FUN_1401523a0(this, file, &old, 0x88);
-                    data.flags = old.flags;
-                    data.f04 = old.f04;
-                    data.f08 = old.f08;
-                    data.f0c = old.f0c;
-                    data.q10 = old.q10;
-                    data.q18 = old.q18;
-                    data.f20 = old.f24;
-                    data.f24 = old.f28;
-                    data.q28 = old.q30;
-                    data.q30 = old.q38;
-                    data.f38 = old.f40;
-                    data.f3c = old.f44;
-                    data.f40 = old.f48;
-                    data.q48 = old.q50;
-                    data.q50 = old.q58;
-                    data.q58 = old.q60;
-                    data.f60 = old.f68;
-                    data.f64 = old.f6c;
-                    data.f68 = old.f70;
-                    data.f6c = old.f74;
-                    data.q70 = old.q78;
-                    data.q78 = old.q80;
-                    data.count = old.rate > 0.0f ? (uint8_t)(1.0f / old.rate) : 0;
-                } else if (file->version < 0x3e) {
-                    FUN_1401523a0(this, file, &data, 0x90);
+                if (apFile->m_currentform.sFormVersion < 0x2f) {
+                    OldLoadData oldData;
+                    LoadData(apFile, &oldData, 0x88);
+                    Data.iFlags = oldData.iFlags;
+                    Data.fGravity = oldData.fGravity;
+                    Data.fSpeed = oldData.fSpeed;
+                    Data.fRange = oldData.fRange;
+                    Data.pLight = oldData.pLight;
+                    Data.pMuzzleFlashLight = oldData.pMuzzleFlashLight;
+                    Data.fExplosionProximity = oldData.fExplosionProximity;
+                    Data.fExplosionTimer = oldData.fExplosionTimer;
+                    Data.pExplosionType = oldData.pExplosionType;
+                    Data.pActiveSoundLoop = oldData.pActiveSoundLoop;
+                    Data.fMuzzleFlashDuration = oldData.fMuzzleFlashDuration;
+                    Data.fFadeOutTime = oldData.fFadeOutTime;
+                    Data.fForce = oldData.fForce;
+                    Data.pCountdownSound = oldData.pCountdownSound;
+                    Data.pDeactivateSound = oldData.pDeactivateSound;
+                    Data.pDefaultWeaponSource = oldData.pDefaultWeaponSource;
+                    Data.fConeSpread = oldData.fConeSpread;
+                    Data.fCollisionRadius = oldData.fCollisionRadius;
+                    Data.fLifetime = oldData.fLifetime;
+                    Data.fRelaunchInterval = oldData.fRelaunchInterval;
+                    Data.pDecalData = oldData.pDecalData;
+                    Data.pCollisionLayer = oldData.pCollisionLayer;
+                    Data.ucTracerFrequency = oldData.rate > 0.0f ? (uint8_t)(1.0f / oldData.rate) : 0;
+                } else if (apFile->m_currentform.sFormVersion < 0x3e) {
+                    LoadData(apFile, &Data, 0x90);
                 } else {
-                    FUN_1401523a0(this, file, 0, 0);
+                    LoadData(apFile, 0, 0);
                 }
                 break;
             case '2MAN':
-                if (file->chunkSize)
-                    FUN_1401601e0(&muzzleFlash, file);
+                if (apFile->m_actualChunkSize)
+                    TESModel::LoadModelChildDataChunk(&MuzzleFlashModel, apFile);
                 break;
             case '1MAN':
                 {
-                    uint32_t size = file->chunkSize;
+                    uint32_t size = apFile->m_actualChunkSize;
                     if (size) {
-                        ScrapBuffer buffer;
-                        FUN_141b0ecc0(&buffer, size, 8);
-                        char* text = buffer.data;
-                        FUN_140131a50(file, text);
-                        muzzleFlash.SetModel(text);
-                        FUN_141b0ed40(&buffer);
+                        MemoryManager::AutoScrapBuffer buffer(size, 8);
+                        char* pfilename = static_cast<char*>(buffer.pPtr);
+                        apFile->GetChunkData(pfilename);
+                        MuzzleFlashModel.SetModel(pfilename);
                     }
                 }
                 break;
             case 'DAMV':
-                FUN_140154230(this, file);
+                LoadVMData(apFile);
                 break;
             case 'DIDE':
                 {
-                    ContextSave context(0x62);
-                    ScrapBuffer buffer;
-                    FUN_141b0ecc0(&buffer, file->chunkSize, 8);
-                    char* text = buffer.data;
-                    FUN_1401317f0(file, text, file->chunkSize);
-                    SetFormEditorID(text);
-                    FUN_141b0ed40(&buffer);
-                    context.Restore();
+                    AutoMemContext tempMemContext34(0x62);
+                    {
+                        MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
+                        char* text = static_cast<char*>(buffer.pPtr);
+                        apFile->GetChunkData(text, apFile->m_actualChunkSize);
+                        SetFormEditorID(text);
+                    }
+                    tempMemContext34.Restore();
                 }
                 break;
             case 'DNBO':
-                LoadBounds(file);
+                LoadObjectBound(apFile);
                 break;
             case 'ETBO':
             case 'LMBO':
             case 'TLBO':
                 {
-                    void* objectTemplate = GetObjectTemplate();
-                    if (objectTemplate)
-                        FUN_140051400(objectTemplate, file);
+                    BGSMod::Template::Items* ptemplate = GetObjectTemplate();
+                    if (ptemplate)
+                        ptemplate->Load(apFile);
                 }
                 break;
             case 'MANV':
                 {
-                    uint32_t value;
-                    FUN_1401317f0(file, &value, 4);
-                    soundLevel = value > 5 ? 1 : value;
+                    unsigned int itemp;
+                    apFile->GetChunkData(&itemp, 4);
+                    eSoundLevel = itemp > SOUND_LEVEL_COUNT ? SOUND_LEVEL_NORMAL : static_cast<SOUND_LEVEL>(itemp);
                 }
                 break;
             case 'MAND':
                 {
-                    ChunkStream stream;
-                    stream.size = file->chunkSize;
-                    FUN_141b47f50(&stream);
-                    stream.cursor = stream.data;
-                    stream.version = file->version;
-                    if (FUN_1401317f0(file, stream.data, stream.size))
-                        FUN_1402f9850(&data, &stream);
-                    FUN_141b47fb0(&stream);
+                    BSStreamer::ScrapStreamer stream;
+                    stream.uiSize = apFile->m_actualChunkSize;
+                    stream.Allocate();
+                    stream.pLoc = stream.BufferA;
+                    stream.usVersion = apFile->m_currentform.sFormVersion;
+                    if (apFile->GetChunkData(stream.BufferA, stream.uiSize))
+                        Data.LoadFrom(stream);
+                    stream.Free();
                 }
                 break;
             case 'LLUF':
-                FUN_140159870(fullName, file);
+                TESFullName::LoadFullNameChunk(&fullName, apFile);
                 break;
             case 'NRTP':
-                LoadPattern(file);
+                LoadPreviewTransform(apFile);
                 break;
             case 'TSED':
             case 'DTSD':
             case 'CMAD':
-                FUN_140139650(destructible, file);
+                BGSDestructibleObjectForm::LoadChunk(&destructible, apFile);
                 break;
             case 'LDOM':
             case 'TDOM':
-                FUN_1401600f0(model, file);
+                TESModel::LoadModelChunk(&model, apFile);
                 break;
             case 'PCTS':
-                FUN_1401544d0(this, file);
+                LoadSoundTagComponent(apFile);
                 break;
             }
         }
-        if (!FUN_140131730(file))
+        if (!apFile->NextChunk())
             break;
-        chunk = FUN_1401316e0(file);
+        echunkid = apFile->GetTESChunk();
     }
     return true;
 }
@@ -475,50 +563,66 @@ void BGSProjectile::InitItemImpl() {
 
 // @f4 0x1402faa10
 namespace f4m_1402faa10 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void target();
-};
-struct Obj {
-    char m_pad_0[0x150];
-    Base m_base;
+class TESModel
+{
+public:
+    virtual ~TESModel();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
 };
 
-void FUN_1402faa10(Obj* self) { self->m_base.target(); }
+class BGSProjectile
+{
+public:
+    virtual void ClearData();
+
+    char     pad08[0x148];
+    TESModel MuzzleFlashModel; // 0x150
+};
+
+// src: PC_PDB_2019 0x1402faa10
+void BGSProjectile::ClearData()
+{
+    MuzzleFlashModel.ClearDataComponent();
+}
 }   // namespace f4m_1402faa10
 
 // @f4 0x1402faa30
 namespace f4m_1402faa30 {
-struct Object;
-struct Object2;
-struct BGSProjectile;
-struct TESObjectREFR;
-struct Object5;
-struct Object6;
+class NiAVObject;
+class BSFadeNode;
+class BGSProjectile;
+class TESObjectREFR;
+class TESDataHandler;
+class BSClonePools;
+struct SaveLoadGameView;
 
-struct Object
+template <class T>
+class NiPointer
 {
-    Object2* m0; // +0x0
+public:
+    T* m_pObject; // +0x0
 };
 
-struct Object2
+class NiAVObject
 {
+public:
     virtual void vf0();
-    virtual void* vf1(void*, Object*, unsigned char);
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual Object6* vf6();
-    int m8; // +0x8
+    virtual BSFadeNode* IsFadeNode();
+    int m_uiRefCount; // +0x8
     uint8_t padc[0xfc];
-    int m108; // +0x108
+    int m_uFlags; // +0x108
 };
 
-struct BGSProjectile
+class BGSProjectile
 {
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -597,18 +701,19 @@ struct BGSProjectile
     virtual void vf75();
     virtual void vf76();
     virtual void vf77();
-    virtual void vf78();
+    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d, bool aDeepCopy);
     virtual void vf79();
     virtual void vf80();
     virtual void vf81();
     virtual void vf82();
     virtual void vf83();
     virtual void vf84();
-    virtual void* vf85(void*);
+    virtual NiAVObject* LoadGraphics(TESObjectREFR*);
 };
 
-struct TESObjectREFR
+class TESObjectREFR
 {
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -809,95 +914,103 @@ struct TESObjectREFR
     virtual void vf197();
     virtual unsigned char vf198(unsigned int);
     uint8_t pad8[0xc];
-    int m14; // +0x14
+    unsigned int iFormID; // +0x14
     uint8_t pad18[0x1b0];
     void* m1c8; // +0x1c8
     uint8_t pad1d0[0x40];
-    void* m210; // +0x210
+    NiAVObject* m210; // +0x210
 };
 
-struct Object5
+struct SaveLoadGameView
 {
     uint8_t pad0[0x360];
     int m360; // +0x360
 };
 
-struct Object6
+class BSFadeNode
 {
+public:
     uint8_t pad0[0x108];
-    __int64 m108; // +0x108
+    __int64 m_uFlags; // +0x108
     uint8_t pad110[0x90];
-    int m1a0; // +0x1a0
+    float fCurrentFade; // +0x1a0
 };
 
-
-extern Object5* DAT_145a73360;
-extern void* DAT_1458cf080;
-extern void* DAT_1458d4bf0;
-unsigned char FUN_14011b060(void*, int);
-void* FUN_1401ca600(void*, void*, Object*);
-void* FUN_140325920(void*, void*, void*, Object*, unsigned char);
-
-void FUN_1402faa30(BGSProjectile* apThis, TESObjectREFR* apRequester, Object* arsp3d, unsigned char aDeepCopy)
+class TESDataHandler
 {
-    Object2* value;
-    void* result;
-    void* result2;
-    unsigned char result3;
+public:
+    bool IsFormIDCreated(unsigned int aiFormID);
+};
+
+class BSClonePools
+{
+public:
+    bool RequestClone(NiAVObject* apKey, NiPointer<NiAVObject>& aspClone);
+};
+
+extern SaveLoadGameView* DAT_145a73360;
+extern TESDataHandler* DAT_1458cf080;
+extern BSClonePools* DAT_1458d4bf0;
+void* FUN_140325920(BGSProjectile*, TESObjectREFR*, NiAVObject*, NiPointer<NiAVObject>&, bool);
+
+// src: PC_PDB_2019 0x1402faa30
+void BGSProjectile::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d, bool aDeepCopy)
+{
+    NiAVObject* ptmp;
+    NiAVObject* ploadedArt;
+    bool created;
     unsigned char result4;
-    void* result5;
-    void* result6;
-    Object6* result7;
-    if (arsp3d->m0 != 0)
+    BSFadeNode* pfn;
+    if (arsp3d.m_pObject != 0)
     {
-        value = arsp3d->m0;
-        arsp3d->m0 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        ptmp = arsp3d.m_pObject;
+        arsp3d.m_pObject = 0;
+        long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
         if (count0 == 0)
         {
-            result = value->vf1(apRequester, arsp3d, aDeepCopy);
+            ptmp->DeleteThis();
         }
     }
     if (apRequester != 0)
     {
-        result2 = apThis->vf85(apRequester);
-        if (result2 != 0)
+        ploadedArt = LoadGraphics(apRequester);
+        if (ploadedArt != 0)
         {
-            result3 = FUN_14011b060(DAT_1458cf080, apRequester->m14);
-            if (result3 != 0)
+            created = DAT_1458cf080->IsFormIDCreated(apRequester->iFormID);
+            if (created)
             {
                 if ((((unsigned int)DAT_145a73360->m360 >> 1) & 1) == 0 && apRequester->m1c8 == 0)
                 {
                     result4 = apRequester->vf198((unsigned int)DAT_145a73360->m360 >> 1);
                     if (result4 == 0)
                     {
-                        result5 = FUN_1401ca600(DAT_1458d4bf0, result2, arsp3d);
-                        if (arsp3d->m0 == 0)
+                        DAT_1458d4bf0->RequestClone(ploadedArt, arsp3d);
+                        if (arsp3d.m_pObject == 0)
                         {
                             goto L_c2;
                         }
-                        apRequester->m210 = result2;
+                        apRequester->m210 = ploadedArt;
                     }
                 }
             }
         }
-        if (arsp3d->m0 != 0)
+        if (arsp3d.m_pObject != 0)
         {
             goto L_e0;
         }
         L_c2: ;
-        result6 = FUN_140325920(apThis, apRequester, result2, arsp3d, aDeepCopy);
+        FUN_140325920(this, apRequester, ploadedArt, arsp3d, aDeepCopy);
     }
-    if (arsp3d->m0 != 0)
+    if (arsp3d.m_pObject != 0)
     {
         L_e0: ;
-        if ((((uint8_t)(((unsigned __int64)arsp3d->m0->m108) >> 14) & 1)) != 0)
+        if ((((uint8_t)(((unsigned __int64)arsp3d.m_pObject->m_uFlags) >> 14) & 1)) != 0)
         {
-            result7 = (Object6*)arsp3d->m0->vf6();
-            if (result7 != 0)
+            pfn = arsp3d.m_pObject->IsFadeNode();
+            if (pfn != 0)
             {
-                result7->m108 |= 0x8000;
-                result7->m1a0 = 0x3f800000;
+                pfn->m_uFlags |= 0x8000;
+                pfn->fCurrentFade = 1.0f;
             }
         }
     }
@@ -906,24 +1019,46 @@ void FUN_1402faa30(BGSProjectile* apThis, TESObjectREFR* apRequester, Object* ar
 
 // @f4 0x1402fab60
 namespace f4m_1402fab60 {
-void FUN_1403235d0(void*, void*);
-void FUN_140323630(void*, void*);
+class TESObjectREFR;
 
-void FUN_1402fab60(void* apArg1, void* apArg2)
+class TESObject
 {
-    FUN_140323630(apArg1, apArg2);
-    if (apArg2 != 0)
+public:
+    void ClearRequesterHandle(TESObjectREFR* apRequester);
+    virtual void UnClone3D(TESObjectREFR* apRequester);
+};
+
+class BGSProjectile : public TESObject
+{
+public:
+    virtual void UnClone3D(TESObjectREFR* apRequester);
+};
+
+// src: PC_PDB_2019 0x1402fab60
+void BGSProjectile::UnClone3D(TESObjectREFR* apRequester)
+{
+    ClearRequesterHandle(apRequester);
+    if (apRequester != nullptr)
     {
-        FUN_1403235d0(apArg1, apArg2);
+        TESObject::UnClone3D(apRequester);
     }
 }
 }   // namespace f4m_1402fab60
 
 // @f4 0x1402faba0
 namespace f4m_1402faba0 {
-extern void* DAT_1458e30d0;
+class BGSSoundDescriptorForm;
 
-void* FUN_1402faba0()
+extern BGSSoundDescriptorForm* DAT_1458e30d0;
+
+class BGSProjectile
+{
+public:
+    BGSSoundDescriptorForm* GetRicochetSound() const;
+};
+
+// src: PC_PDB_2019 0x1402faba0
+BGSSoundDescriptorForm* BGSProjectile::GetRicochetSound() const
 {
     return DAT_1458e30d0;
 }
@@ -933,51 +1068,86 @@ void* FUN_1402faba0()
 namespace f4m_1402fabb0 {
 extern float DAT_1436e2448; // the default value
 
-struct FUN_1402fabb0_Object
+struct BGSProjectileData
 {
-    uint8_t unk000[0x12c];
-    float   value; // 0x12c
+    char  pad00[0x6c];
+    float fRelaunchInterval; // 0x6c
 };
 
-// Reasoned: the object's value, or the default without an object.
-float FUN_1402fabb0(const FUN_1402fabb0_Object* object)
+class BGSProjectile
 {
-    if (object)
-        return object->value;
+public:
+    static float GetRelaunchInterval(const BGSProjectile* apProjectile);
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fabb0
+float BGSProjectile::GetRelaunchInterval(const BGSProjectile* apProjectile)
+{
+    if (apProjectile)
+        return apProjectile->Data.fRelaunchInterval;
     return DAT_1436e2448;
 }
 }   // namespace f4m_1402fabb0
 
 // @f4 0x1402fabd0
 namespace f4m_1402fabd0 {
-struct FUN_1402fabd0_Data
+enum COL_LAYER : int
 {
-    uint8_t  unk00[0x38];
-    uint32_t value; // 0x38
+    L_PROJECTILE = 6,
 };
 
-// Reasoned: the value of the data at 0x138, or 6 without data.
-struct FUN_1402fabd0_Object
+class BGSCollisionLayer
 {
-    uint32_t FUN_1402fabd0() const;
-
-    uint8_t             unk000[0x138];
-    FUN_1402fabd0_Data* data; // 0x138
+public:
+    char      pad00[0x38];
+    COL_LAYER uiCollisionIdx; // 0x38
 };
 
-uint32_t FUN_1402fabd0_Object::FUN_1402fabd0() const
+struct BGSProjectileData
 {
-    if (data)
-        return data->value;
-    return 6;
+    char               pad00[0x78];
+    BGSCollisionLayer* pCollisionLayer; // 0x78
+};
+
+class BGSProjectile
+{
+public:
+    COL_LAYER GetCollisionLayer() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fabd0
+COL_LAYER BGSProjectile::GetCollisionLayer() const
+{
+    if (Data.pCollisionLayer)
+        return Data.pCollisionLayer->uiCollisionIdx;
+    return L_PROJECTILE;
 }
 }   // namespace f4m_1402fabd0
 
 // @f4 0x1402fabf0
 namespace f4m_1402fabf0 {
-// FUN_1402fabf0: returns the constant 6.
-// src: reasoned â€” immediate-return shape.
-int FUN_1402fabf0(void* self) { return 6; }
+enum COL_LAYER : int
+{
+    L_PROJECTILE = 6,
+};
+
+class BGSProjectile
+{
+public:
+    COL_LAYER GetDefaultCollisionLayer() const;
+};
+
+// src: PC_PDB_2019 0x1402fabf0
+COL_LAYER BGSProjectile::GetDefaultCollisionLayer() const
+{
+    return L_PROJECTILE;
+}
 }   // namespace f4m_1402fabf0
 
 // @f4 0x1402fac00
@@ -1008,58 +1178,89 @@ bool BGSProjectile::CollidesWithSmallTransparentLayer() const {
 
 // @f4 0x1402fac40
 namespace f4m_1402fac40 {
-// Reasoned: sets or clears flag bits in the word at 0xc0.
-struct FUN_1402fac40_Object
+struct BGSProjectileData
 {
-    void FUN_1402fac40(uint32_t mask, bool on);
-
-    uint8_t  unk00[0xc0];
-    uint32_t flags; // 0xc0
+    unsigned int iFlags; // 0x00
 };
 
-void FUN_1402fac40_Object::FUN_1402fac40(uint32_t mask, bool on)
+class BGSProjectile
 {
-    if (on)
-        flags |= mask;
+public:
+    enum BGSProjectileFlags : int;
+
+    void SetFlag(BGSProjectileFlags aeFlag, bool abValue);
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fac40
+void BGSProjectile::SetFlag(BGSProjectileFlags aeFlag, bool abValue)
+{
+    if (abValue)
+        Data.iFlags |= aeFlag;
     else
-        flags &= ~mask;
+        Data.iFlags &= ~aeFlag;
 }
 }   // namespace f4m_1402fac40
 
 // @f4 0x1402fac60
 namespace f4m_1402fac60 {
-struct Object_1402fac60
+enum ENUM_FORM_ID : int;
+
+struct BGSProjectileData
 {
-    uint8_t unk00[0xc0];   
-    uint32_t flags;        
+    unsigned int iFlags;
 };
 
-int FUN_1402fac60(Object_1402fac60* object)
+class BGSProjectile
 {
-    int value = object->flags & 0x7f0000;
+public:
+    enum BGSProjectileFlags : int
+    {
+        MOTION_MISSILE = 0x10000,
+        MOTION_GRENADE = 0x20000,
+        MOTION_BEAM = 0x40000,
+        MOTION_FLAMETHROWER = 0x80000,
+        MOTION_CONE = 0x100000,
+        MOTION_BARRIER = 0x200000,
+        MOTION_ARROW = 0x400000,
+        MOTIONTYPES = 0x7f0000,
+    };
+
+    char pad00[0xc0];
+    BGSProjectileData Data;
+
+    ENUM_FORM_ID GetProjectileRefFormType();
+};
+
+// src: PC_PDB_2019 0x1402fac60
+ENUM_FORM_ID BGSProjectile::GetProjectileRefFormType()
+{
+    int value = Data.iFlags & MOTIONTYPES;
     int result;
 
     switch (value)
     {
-    case 0x10000:
+    case MOTION_MISSILE:
         result = 0x42;
         break;
-    case 0x20000:
+    case MOTION_GRENADE:
         result = 0x44;
         break;
-    case 0x40000:
+    case MOTION_BEAM:
         result = 0x45;
         break;
-    case 0x80000:
+    case MOTION_FLAMETHROWER:
         result = 0x46;
         break;
-    case 0x100000:
+    case MOTION_CONE:
         result = 0x47;
         break;
-    case 0x200000:
+    case MOTION_BARRIER:
         result = 0x48;
         break;
-    case 0x400000:
+    case MOTION_ARROW:
         result = 0x43;
         break;
     default:
@@ -1067,45 +1268,58 @@ int FUN_1402fac60(Object_1402fac60* object)
         break;
     }
 
-    return result;
+    return static_cast<ENUM_FORM_ID>(result);
 }
 }   // namespace f4m_1402fac60
 
 // @f4 0x1402face0
 namespace f4m_1402face0 {
-unsigned char FUN_1402face0(unsigned int auiArg0)
+class BGSProjectile
 {
-	if ((unsigned int)auiArg0 != 0x10000)
-	{
-	if ((unsigned int)auiArg0 != 0x20000)
-	{
-	if ((unsigned int)auiArg0 != 0x100000)
-	{
-	if ((unsigned int)auiArg0 != 0x400000)
-	{
-	return 0;
-	}
-	}
-	}
-	}
-	return 1;
+public:
+    enum BGSProjectileFlags : int
+    {
+        MOTION_MISSILE = 0x10000,
+        MOTION_GRENADE = 0x20000,
+        MOTION_CONE = 0x100000,
+        MOTION_ARROW = 0x400000,
+    };
+
+    static bool UsesCollisionRadius(BGSProjectileFlags aeMotionFlag);
+};
+
+// src: PC_PDB_2019 0x1402face0
+bool BGSProjectile::UsesCollisionRadius(BGSProjectileFlags aeMotionFlag)
+{
+    return aeMotionFlag == MOTION_MISSILE ||
+           aeMotionFlag == MOTION_GRENADE ||
+           aeMotionFlag == MOTION_CONE ||
+           aeMotionFlag == MOTION_ARROW;
 }
 }   // namespace f4m_1402face0
 
 // @f4 0x1402fad10
 namespace f4m_1402fad10 {
-struct Object;
+enum SOUND_LEVEL : int;
 
-struct Object
+class AiFormulas
 {
-	char pad00[0x180];
-	unsigned int u180;
+public:
+    static int GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelMult);
 };
 
-void FUN_14065cb60(unsigned int, float);
-
-void FUN_1402fad10(Object* apThis)
+class BGSProjectile
 {
-	FUN_14065cb60(apThis->u180, 1.0f);
+public:
+    int GetSoundLevelValue() const;
+
+    char        pad00[0x180];
+    SOUND_LEVEL eSoundLevel; // 0x180
+};
+
+// src: PC_PDB_2019 0x1402fad10
+int BGSProjectile::GetSoundLevelValue() const
+{
+    return AiFormulas::GetSoundLevelValue(eSoundLevel, 1.0f);
 }
 }   // namespace f4m_1402fad10

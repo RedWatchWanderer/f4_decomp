@@ -5,23 +5,39 @@
 
 // @f4 0x140ec8730
 namespace f4m_140ec8730 {
-extern uint8_t DAT_145ac7c58[];   // handled first and last
-extern uint8_t DAT_143796298[];   // the list taken from
+class MagicItem;
 
-void FUN_141b109b0(void* value);                              // the first step
-void FUN_140eca730(void* list, void** removed, void* extra);  // takes from the list
-void FUN_141b10c00(void* value);                              // the last step
-
-// src: the function's name is not known. Runs FUN_141b109b0 on DAT_145ac7c58, takes from the DAT_143796298 list into a local, then
-// runs FUN_141b10c00 on DAT_145ac7c58.
-void FUN_140ec8730()
+class BSReadWriteLock
 {
-    FUN_141b109b0(DAT_145ac7c58);
+public:
+    void LockForWrite(void);
+    void UnlockWrite(void);
+};
+
+class BSTSmallArrayHeapAllocator32 {};
+
+template <class T, class Alloc>
+class BSTArray
+{
+public:
+    void ConditionalRemove(const void* aFunctor, bool abRemoveFast);
+};
+
+extern BSReadWriteLock DAT_145ac7c58;
+extern BSTArray<MagicItem*, BSTSmallArrayHeapAllocator32> DAT_143796298;
+
+// src: PC_PDB_2019 0x140ec8730
+namespace SpellExpiredFeedback
+{
+void Process()
+{
+    DAT_145ac7c58.LockForWrite();
     {
         void* removed;
-        FUN_140eca730(DAT_143796298, &removed, 0);
+        DAT_143796298.ConditionalRemove(&removed, 0);
     }
-    FUN_141b10c00(DAT_145ac7c58);
+    DAT_145ac7c58.UnlockWrite();
+}
 }
 }   // namespace f4m_140ec8730
 

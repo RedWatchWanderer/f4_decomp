@@ -588,121 +588,175 @@ uint32_t Callback_1402f9710::FUN_1402f9710(void* a_key, Item_1402f9710* a_item)
 
 // @f4 0x1402f9850
 namespace f4m_1402f9850 {
-struct SavedRecordReader {
-    const unsigned char* bufferStart;
-    const unsigned char* bufferEnd;
-    const unsigned char* cursor;
-    uint16_t version;
+class TESObjectLIGH;
+class BGSExplosion;
+class BGSSoundDescriptorForm;
+class TESObjectWEAP;
+class BGSTextureSet;
+class BGSCollisionLayer;
+class BGSProjectile;
 
-    void ReadBytes(void* buffer, uint32_t size) {
+namespace BSStreamer {
+class ScrapStreamer {
+public:
+    unsigned char* BufferA;            // +0x00
+    uint32_t uiSize;                   // +0x08
+    uint32_t pad0c;                    // +0x0c
+    mutable const unsigned char* pLoc; // +0x10
+    uint16_t usVersion;                // +0x18
+
+    void ReadBytes(void* buffer, uint32_t size) const {
         unsigned char* destination = static_cast<unsigned char*>(buffer);
         for (uint32_t index = 0; index < size; ++index) {
-            destination[index] = *cursor;
-            ++cursor;
+            destination[index] = *pLoc;
+            ++pLoc;
         }
     }
 };
+}   // namespace BSStreamer
 
-struct SavedRecord {
-    uint32_t headerWords[4];
-    uint64_t headerForms[2];
-    uint32_t typeWords[2];
-    uint64_t typeForms[2];
-    uint32_t attributeWords[3];
-    uint64_t attributeForms[3];
-    uint32_t stateWords[4];
-    uint64_t stateForms[3];
-    unsigned char flags;
+struct BGSProjectileData {
+    unsigned int iFlags;                        // +0x00
+    float fGravity;                             // +0x04
+    float fSpeed;                               // +0x08
+    float fRange;                               // +0x0c
+    TESObjectLIGH* pLight;                      // +0x10
+    TESObjectLIGH* pMuzzleFlashLight;           // +0x18
+    float fExplosionProximity;                  // +0x20
+    float fExplosionTimer;                      // +0x24
+    BGSExplosion* pExplosionType;               // +0x28
+    BGSSoundDescriptorForm* pActiveSoundLoop;   // +0x30
+    float fMuzzleFlashDuration;                 // +0x38
+    float fFadeOutTime;                         // +0x3c
+    float fForce;                               // +0x40
+    BGSSoundDescriptorForm* pCountdownSound;    // +0x48
+    BGSSoundDescriptorForm* pDeactivateSound;   // +0x50
+    TESObjectWEAP* pDefaultWeaponSource;        // +0x58
+    float fConeSpread;                          // +0x60
+    float fCollisionRadius;                     // +0x64
+    float fLifetime;                            // +0x68
+    float fRelaunchInterval;                    // +0x6c
+    BGSTextureSet* pDecalData;                  // +0x70
+    BGSCollisionLayer* pCollisionLayer;         // +0x78
+    BGSProjectile* pVATSProjectile;             // +0x80
+    unsigned char ucTracerFrequency;            // +0x88
 
-    void FUN_1402f9850(SavedRecordReader* reader);
+    void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
 };
 
-void SavedRecord::FUN_1402f9850(SavedRecordReader* reader) {
-    uint32_t headerFormID1 = 0;
-    uint32_t headerFormID2 = 0;
-    uint32_t typeFormID1 = 0;
-    uint32_t typeFormID2 = 0;
-    uint32_t attributeFormID1 = 0;
-    uint32_t attributeFormID2 = 0;
-    uint32_t attributeFormID3 = 0;
-    uint32_t stateFormID1 = 0;
-    uint32_t stateFormID2 = 0;
-    uint32_t stateFormID3 = 0;
+// src: PC_PDB_2019 0x1402f9850
+void BGSProjectileData::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer) {
+    unsigned int uilight = 0;
+    unsigned int uimuzzleFlashLight = 0;
+    unsigned int uiexplosionType = 0;
+    unsigned int uiactiveSoundLoop = 0;
+    unsigned int uicountdownSound = 0;
+    unsigned int uideactivateSound = 0;
+    unsigned int uidefaultWeaponSource = 0;
+    unsigned int uidecalData = 0;
+    unsigned int uicollisionLayer = 0;
+    unsigned int uivatsProjectile = 0;
 
-    reader->ReadBytes(&headerWords[0], 4);
-    reader->ReadBytes(&headerWords[1], 4);
-    reader->ReadBytes(&headerWords[2], 4);
-    reader->ReadBytes(&headerWords[3], 4);
-    reader->ReadBytes(&headerFormID1, 4);
-    reader->ReadBytes(&headerFormID2, 4);
-    reader->ReadBytes(&typeWords[0], 4);
-    reader->ReadBytes(&typeWords[1], 4);
-    reader->ReadBytes(&typeFormID1, 4);
-    reader->ReadBytes(&typeFormID2, 4);
-    reader->ReadBytes(&attributeWords[0], 4);
-    reader->ReadBytes(&attributeWords[1], 4);
-    reader->ReadBytes(&attributeWords[2], 4);
-    reader->ReadBytes(&attributeFormID1, 4);
-    reader->ReadBytes(&attributeFormID2, 4);
-    reader->ReadBytes(&attributeFormID3, 4);
-    reader->ReadBytes(&stateWords[0], 4);
-    reader->ReadBytes(&stateWords[1], 4);
-    reader->ReadBytes(&stateWords[2], 4);
-    reader->ReadBytes(&stateWords[3], 4);
-    reader->ReadBytes(&stateFormID1, 4);
-    reader->ReadBytes(&stateFormID2, 4);
-    reader->ReadBytes(&flags, 1);
-    if (reader->version >= 64)
-        reader->ReadBytes(&stateFormID3, 4);
+    arStreamer.ReadBytes(&iFlags, 4);
+    arStreamer.ReadBytes(&fGravity, 4);
+    arStreamer.ReadBytes(&fSpeed, 4);
+    arStreamer.ReadBytes(&fRange, 4);
+    arStreamer.ReadBytes(&uilight, 4);
+    arStreamer.ReadBytes(&uimuzzleFlashLight, 4);
+    arStreamer.ReadBytes(&fExplosionProximity, 4);
+    arStreamer.ReadBytes(&fExplosionTimer, 4);
+    arStreamer.ReadBytes(&uiexplosionType, 4);
+    arStreamer.ReadBytes(&uiactiveSoundLoop, 4);
+    arStreamer.ReadBytes(&fMuzzleFlashDuration, 4);
+    arStreamer.ReadBytes(&fFadeOutTime, 4);
+    arStreamer.ReadBytes(&fForce, 4);
+    arStreamer.ReadBytes(&uicountdownSound, 4);
+    arStreamer.ReadBytes(&uideactivateSound, 4);
+    arStreamer.ReadBytes(&uidefaultWeaponSource, 4);
+    arStreamer.ReadBytes(&fConeSpread, 4);
+    arStreamer.ReadBytes(&fCollisionRadius, 4);
+    arStreamer.ReadBytes(&fLifetime, 4);
+    arStreamer.ReadBytes(&fRelaunchInterval, 4);
+    arStreamer.ReadBytes(&uidecalData, 4);
+    arStreamer.ReadBytes(&uicollisionLayer, 4);
+    arStreamer.ReadBytes(&ucTracerFrequency, 1);
+    if (arStreamer.usVersion >= 64)
+        arStreamer.ReadBytes(&uivatsProjectile, 4);
 
-    headerForms[0] = headerFormID1;
-    headerForms[1] = headerFormID2;
-    typeForms[0] = typeFormID1;
-    typeForms[1] = typeFormID2;
-    attributeForms[0] = attributeFormID1;
-    attributeForms[1] = attributeFormID2;
-    attributeForms[2] = attributeFormID3;
-    stateForms[0] = stateFormID1;
-    stateForms[1] = stateFormID2;
-    stateForms[2] = stateFormID3;
+    pLight = reinterpret_cast<TESObjectLIGH*>(static_cast<uintptr_t>(uilight));
+    pMuzzleFlashLight = reinterpret_cast<TESObjectLIGH*>(static_cast<uintptr_t>(uimuzzleFlashLight));
+    pExplosionType = reinterpret_cast<BGSExplosion*>(static_cast<uintptr_t>(uiexplosionType));
+    pActiveSoundLoop = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<uintptr_t>(uiactiveSoundLoop));
+    pCountdownSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<uintptr_t>(uicountdownSound));
+    pDeactivateSound = reinterpret_cast<BGSSoundDescriptorForm*>(static_cast<uintptr_t>(uideactivateSound));
+    pDefaultWeaponSource = reinterpret_cast<TESObjectWEAP*>(static_cast<uintptr_t>(uidefaultWeaponSource));
+    pDecalData = reinterpret_cast<BGSTextureSet*>(static_cast<uintptr_t>(uidecalData));
+    pCollisionLayer = reinterpret_cast<BGSCollisionLayer*>(static_cast<uintptr_t>(uicollisionLayer));
+    pVATSProjectile = reinterpret_cast<BGSProjectile*>(static_cast<uintptr_t>(uivatsProjectile));
 }
 }   // namespace f4m_1402f9850
 
 // @f4 0x1402f9f80
 namespace f4m_1402f9f80 {
-class DispatchInterface1402f9f80_68 {
+class BaseFormComponent {
 public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual ~BaseFormComponent() throw() {}
+    virtual unsigned int GetFormComponentType() const throw() { return 0; }
+    virtual void InitializeDataComponent() throw() {}
+    virtual void ClearDataComponent() throw();
 };
-uint64_t FUN_14015fd60(uint64_t);
-uint64_t FUN_140139580(uint64_t);
-uint64_t FUN_141b427e0(uint64_t);
-uint64_t FUN_140324400(uint64_t);
 
-extern unsigned char DAT_142c72688[];
-extern unsigned char DAT_142c729c8[];
-extern unsigned char DAT_142c72a18[];
-extern unsigned char DAT_142c72a78[];
-extern unsigned char DAT_142c72ac8[];
-extern unsigned char DAT_142c4bf38[];
+class BSFixedStringCS {
+public:
+    const char* pData;
+    ~BSFixedStringCS() throw();
+};
 
-uint64_t FUN_1402f9f80(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0x150) = reinterpret_cast<uintptr_t>(DAT_142c72688);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xe8) = reinterpret_cast<uintptr_t>(DAT_142c729c8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(DAT_142c72a18);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(DAT_142c72a78);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(DAT_142c72ac8);
-    reinterpret_cast<DispatchInterface1402f9f80_68*>((arg1 + 0x150))->Invoke();
-    FUN_14015fd60(arg1 + 0x150);
-    FUN_140139580(arg1 + 0xb0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = reinterpret_cast<uintptr_t>(DAT_142c4bf38);
-    FUN_14015fd60(arg1 + 0x78);
-    FUN_141b427e0(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4bf38);
-    return FUN_140324400(arg1);
+class BGSLocalizedString : public BSFixedStringCS {
+};
+
+class TESBoundObject : public BaseFormComponent {
+public:
+    char pad08[0x60];
+    virtual ~TESBoundObject() throw();
+};
+
+class TESFullName : public BaseFormComponent {
+public:
+    BGSLocalizedString strFullName;
+};
+
+class TESModel : public BaseFormComponent {
+public:
+    char pad08[0x28];
+    virtual ~TESModel() throw();
+};
+
+class BGSPreloadable : public BaseFormComponent {
+};
+
+class BGSDestructibleObjectForm : public BaseFormComponent {
+public:
+    char pad08[0x08];
+    virtual ~BGSDestructibleObjectForm() throw();
+};
+
+class BGSProjectile : public TESBoundObject,
+                      public TESFullName,
+                      public TESModel,
+                      public BGSPreloadable,
+                      public BGSDestructibleObjectForm {
+public:
+    char pad_c0[0x90];
+    TESModel MuzzleFlashModel;       // +0x150
+    int eSoundLevel;                 // +0x180
+
+    virtual ~BGSProjectile() throw();
+};
+
+// src: PC_PDB_2019 0x1402f9f80
+BGSProjectile::~BGSProjectile() throw() {
+    TESModel* pModel = &MuzzleFlashModel;
+    pModel->ClearDataComponent();
 }
 }   // namespace f4m_1402f9f80

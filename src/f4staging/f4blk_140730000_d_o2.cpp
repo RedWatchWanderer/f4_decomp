@@ -200,11 +200,33 @@ BSTerrainEffect* ConcreteTempEffectFactory<BSTerrainEffect, static_cast<TEMP_EFF
 
 // @f4 0x14073d450
 namespace f4m_14073d450 {
-class BSTerrainEffect;
-
-int FUN_14073d450(const BSTerrainEffect*)
+enum TEMP_EFFECT_TYPE : int
 {
-    return 0;
+    TEMP_EFFECT_TERRAIN = 0,
+    TEMP_EFFECT_WEAPON_BLOOD = 1,
+    TEMP_EFFECT_DECAL = 2,
+    TEMP_EFFECT_GEOMETRY_DECAL = 3,
+    TEMP_EFFECT_PARTICLE = 4,
+    TEMP_EFFECT_DEBRIS = 5,
+    TEMP_EFFECT_SPG = 6,
+    TEMP_EFFECT_DEFAULT = 7,
+    REFERENCE_EFFECT_DEFAULT = 8,
+    REFERENCE_EFFECT_MODEL = 9,
+    REFERENCE_EFFECT_SHADER = 10,
+    MAGIC_SUMMON_EFFECT = 11,
+    TEMP_EFFECT_TYPE_COUNT = 12,
+};
+
+class BSTerrainEffect
+{
+public:
+    virtual TEMP_EFFECT_TYPE GetType() const;
+};
+
+// src: PC_PDB_2019 0x14073d450
+TEMP_EFFECT_TYPE BSTerrainEffect::GetType() const
+{
+    return TEMP_EFFECT_TERRAIN;
 }
 }   // namespace f4m_14073d450
 

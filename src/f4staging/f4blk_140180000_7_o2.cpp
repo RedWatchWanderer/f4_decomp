@@ -101,8 +101,13 @@ uint32_t NiPointerBSTempEffectArray::AddUninitialized()
 
 // @f4 0x140187160
 namespace f4m_140187160 {
-// Does nothing (an empty override or callback).
-void FUN_140187160()
+class BSTempEffect {
+public:
+    virtual void Attach();
+};
+
+// src: PC_PDB_2019 0x140187160
+void BSTempEffect::Attach()
 {
 }
 }   // namespace f4m_140187160
@@ -350,10 +355,13 @@ void FUN_1401873e0(RefCounted*** apThis, unsigned int auiStart, unsigned int aui
 
 // @f4 0x140187430
 namespace f4m_140187430 {
-class BSTempEffect;
+class BSTempEffect {
+public:
+    virtual void Detach();
+};
 
-// src: RTTI and CommonLibF4 declaration order, BSTempEffect::Detach, slot 0x2A.
-extern "C" void FUN_140187430(BSTempEffect*)
+// src: PC_PDB_2019 0x140187430
+void BSTempEffect::Detach()
 {
 }
 }   // namespace f4m_140187430
@@ -378,20 +386,18 @@ void FUN_140187440(Object* apArg1)
 
 // @f4 0x140187450
 namespace f4m_140187450 {
-// src: reasoned name (reads a float member). A small object that keeps a float
-// at offset 0x20.
-struct FloatValueAt20 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    float value20;
+class BSTempEffect {
+public:
+    char pad00[0x20];
+    float fAge;
+
+    float GetAge() const;
 };
 
-// Returns the float at offset 0x20.
-float FUN_140187450(FloatValueAt20* self)
+// src: PC_PDB_2019 0x140187450
+float BSTempEffect::GetAge() const
 {
-    return self->value20;
+    return this->fAge;
 }
 }   // namespace f4m_140187450
 
@@ -547,24 +553,32 @@ bool WordAt28HasMaskBits(const uint16_t* fields, uint16_t mask) {
 
 // @f4 0x140187510
 namespace f4m_140187510 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class TESObjectCELL;
+
+class BSTempEffect {
+public:
+    char pad00[0x18];
+    TESObjectCELL *pCell;
+
+    TESObjectCELL *GetCell() const;
 };
 
-void* FUN_140187510(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140187510
+TESObjectCELL *BSTempEffect::GetCell() const
+{
+    return this->pCell;
 }
 }   // namespace f4m_140187510
 
 // @f4 0x140187520
 namespace f4m_140187520 {
-class BSTempEffect;
+class BSTempEffect {
+public:
+    virtual bool GetClearWhenCellIsUnloaded() const;
+};
 
-// src: RTTI and CommonLibF4 declaration order, BSTempEffect::GetClearWhenCellIsUnloaded, slot 0x2E.
-extern "C" bool FUN_140187520(const BSTempEffect*)
+// src: PC_PDB_2019 0x140187520
+bool BSTempEffect::GetClearWhenCellIsUnloaded() const
 {
     return true;
 }
@@ -831,10 +845,13 @@ uint64_t FUN_140187640(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1401876d0
 namespace f4m_1401876d0 {
-class BSTempEffect;
+class BSTempEffect {
+public:
+    virtual bool GetManagerHandlesSaveLoad() const;
+};
 
-// src: RTTI and CommonLibF4 declaration order, BSTempEffect::GetManagerHandlesSaveLoad, slot 0x2D.
-extern "C" bool FUN_1401876d0(const BSTempEffect*)
+// src: PC_PDB_2019 0x1401876d0
+bool BSTempEffect::GetManagerHandlesSaveLoad() const
 {
     return true;
 }
@@ -1106,8 +1123,14 @@ Quad_1401877d0* Quad_1401877d0::FUN_1401877d0(const Quad_1401877d0& a_other)
 
 // @f4 0x1401877e0
 namespace f4m_1401877e0 {
-// Does nothing (an empty override or callback).
-void FUN_1401877e0()
+// src: PC_PDB_2019 0x1401877e0
+class BSTempEffect {
+protected:
+	virtual void HandleDeferredDeleteImpl();
+};
+
+// Does nothing (an empty override).
+void BSTempEffect::HandleDeferredDeleteImpl()
 {
 }
 }   // namespace f4m_1401877e0
@@ -1148,49 +1171,62 @@ bool FUN_140187800(Self140187800* self)
 
 // @f4 0x140187810
 namespace f4m_140187810 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+// src: PC_PDB_2019 0x140187810
+class BSTempEffect {
+public:
+	char pad08[0x1C];
+	bool bInitialized;
+
+	virtual void Initialize();
 };
 
-void FUN_140187810(UnkObject* self) {
-    self->unk24 = 1;
+void BSTempEffect::Initialize() {
+	bInitialized = 1;
 }
 }   // namespace f4m_140187810
 
 // @f4 0x140187820
 namespace f4m_140187820 {
-int FUN_140187820()
+// src: PC_PDB_2019 0x140187820
+class bhkBlendCollisionObject;
+class BSTempEffect {
+public:
+	virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
+};
+
+bhkBlendCollisionObject *BSTempEffect::IsBhkBlendCollisionObject()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187820
 
 // @f4 0x140187830
 namespace f4m_140187830 {
-// src: RTTI - virtual function slot 24 of BSTempEffectScreenSpaceDecal; returns zero.
-int FUN_140187830()
+// src: PC_PDB_2019 0x140187830
+class bhkLimitedHingeConstraint;
+class BSTempEffect {
+public:
+	virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
+};
+
+bhkLimitedHingeConstraint *BSTempEffect::IsBhkLimitedHingeConstraint()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187830
 
 // @f4 0x140187840
 namespace f4m_140187840 {
-// Screen-space decal temporary effect (src: RTTI). Only the virtual this
-// function needs is declared here.
-class BSTempEffectScreenSpaceDecal
+// src: PC_PDB_2019 0x140187840
+class bhkNiCollisionObject;
+class BSTempEffect
 {
 public:
-	virtual int FUN_140187840();
+	virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
 };
 
 // Stub override: returns zero.
-int BSTempEffectScreenSpaceDecal::FUN_140187840()
+bhkNiCollisionObject *BSTempEffect::IsBhkNiCollisionObject()
 {
 	return 0;
 }
@@ -1198,166 +1234,263 @@ int BSTempEffectScreenSpaceDecal::FUN_140187840()
 
 // @f4 0x140187850
 namespace f4m_140187850 {
-// A temporary screen-space decal effect.  src: RTTI (class key)
-class BSTempEffectScreenSpaceDecal {
+// src: PC_PDB_2019 0x140187850
+class bhkRigidBody;
+class BSTempEffect {
 public:
-    // Virtual slot 23, not yet modelled with the rest of the vtable.  src: RTTI (vtable)
-    virtual int FUN_140187850();
+	virtual bhkRigidBody *IsBhkRigidBody() const;
 };
 
-int BSTempEffectScreenSpaceDecal::FUN_140187850() {
-    return 0;
+bhkRigidBody *BSTempEffect::IsBhkRigidBody() const {
+	return 0;
 }
 }   // namespace f4m_140187850
 
 // @f4 0x140187860
 namespace f4m_140187860 {
+// src: PC_PDB_2019 0x140187860
+class BSDynamicTriShape;
+class BSTempEffect {
+public:
+	virtual BSDynamicTriShape *IsDynamicTriShape();
+};
+
 // Reports that the feature is unavailable.
-int FUN_140187860()
+BSDynamicTriShape *BSTempEffect::IsDynamicTriShape()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187860
 
 // @f4 0x140187870
 namespace f4m_140187870 {
-struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool FUN_140187870(const TypeInfo* type); };
-bool Object::FUN_140187870(const TypeInfo* type) { return GetType()==type; }
+// src: PC_PDB_2019 0x140187870
+class NiRTTI;
+class BSTempEffect {
+public:
+	virtual void slot0();
+	virtual void slot1();
+	virtual const NiRTTI *GetRTTI() const;
+	bool IsExactKindOf(const NiRTTI *pkRTTI) const;
+};
+
+bool BSTempEffect::IsExactKindOf(const NiRTTI *pkRTTI) const {
+	return GetRTTI() == pkRTTI;
+}
 }   // namespace f4m_140187870
 
 // @f4 0x140187890
 namespace f4m_140187890 {
-struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
-bool FUN_140187890(const TypeInfo* type,const Object* object) { if(!object) return false; return object->GetType()==type; }
+// src: PC_PDB_2019 0x140187890
+class NiRTTI;
+class BSTempEffect {
+public:
+	virtual void slot0();
+	virtual void slot1();
+	virtual const NiRTTI *GetRTTI() const;
+	static bool IsExactKindOf(const NiRTTI *pkRTTI, const BSTempEffect *pkObject);
+};
+
+bool BSTempEffect::IsExactKindOf(const NiRTTI *pkRTTI, const BSTempEffect *pkObject) {
+	if (!pkObject) {
+		return false;
+	}
+	return pkObject->GetRTTI() == pkRTTI;
+}
 }   // namespace f4m_140187890
 
 // @f4 0x1401878c0
 namespace f4m_1401878c0 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x1401878c0
+class BSFadeNode;
+class BSTempEffect {
+public:
+	virtual BSFadeNode *IsFadeNode();
+};
 
-int FUN_1401878c0(const BSTempEffect*)
+BSFadeNode *BSTempEffect::IsFadeNode()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_1401878c0
 
 // @f4 0x1401878d0
 namespace f4m_1401878d0 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x1401878d0
+class BSGeometry;
+class BSTempEffect {
+public:
+	virtual BSGeometry *IsGeometry();
+};
 
-int FUN_1401878d0(const BSTempEffect*)
+BSGeometry *BSTempEffect::IsGeometry()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_1401878d0
 
 // @f4 0x1401878e0
 namespace f4m_1401878e0 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x1401878e0
+class NiLight;
+class BSTempEffect {
+public:
+	virtual NiLight *IsLight();
+};
 
-int FUN_1401878e0(const BSTempEffect*)
+NiLight *BSTempEffect::IsLight()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_1401878e0
 
 // @f4 0x1401878f0
 namespace f4m_1401878f0 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x1401878f0
+class BSLines;
+class BSTempEffect {
+public:
+	virtual BSLines *IsLinesGeom();
+};
 
-int FUN_1401878f0(const BSTempEffect*)
+BSLines *BSTempEffect::IsLinesGeom()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_1401878f0
 
 // @f4 0x140187900
 namespace f4m_140187900 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187900
+class BSMultiBoundNode;
+class BSTempEffect {
+public:
+	virtual BSMultiBoundNode *IsMultiBoundNode();
+};
 
-int FUN_140187900(const BSTempEffect*)
+BSMultiBoundNode *BSTempEffect::IsMultiBoundNode()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187900
 
 // @f4 0x140187910
 namespace f4m_140187910 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187910
+class NiGeometry;
+class BSTempEffect {
+public:
+	virtual NiGeometry *IsNiGeometry();
+};
 
-int FUN_140187910(const BSTempEffect*)
+NiGeometry *BSTempEffect::IsNiGeometry()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187910
 
 // @f4 0x140187920
 namespace f4m_140187920 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187920
+class NiTriBasedGeom;
+class BSTempEffect {
+public:
+	virtual NiTriBasedGeom *IsNiTriBasedGeom();
+};
 
-int FUN_140187920(const BSTempEffect*)
+NiTriBasedGeom *BSTempEffect::IsNiTriBasedGeom()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187920
 
 // @f4 0x140187930
 namespace f4m_140187930 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187930
+class NiTriShape;
+class BSTempEffect {
+public:
+	virtual NiTriShape *IsNiTriShape();
+};
 
-int FUN_140187930(const BSTempEffect*)
+NiTriShape *BSTempEffect::IsNiTriShape()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187930
 
 // @f4 0x140187940
 namespace f4m_140187940 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187940
+class NiNode;
+class BSTempEffect {
+public:
+	virtual NiNode *IsNode();
+};
 
-int FUN_140187940(const BSTempEffect*)
+NiNode *BSTempEffect::IsNode()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187940
 
 // @f4 0x140187950
 namespace f4m_140187950 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187950
+class NiNode;
+class BSTempEffect {
+public:
+	virtual const NiNode *IsNode() const;
+};
 
-int FUN_140187950(const BSTempEffect*)
+const NiNode *BSTempEffect::IsNode() const
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187950
 
 // @f4 0x140187960
 namespace f4m_140187960 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187960
+class NiParticleSystem;
+class BSTempEffect {
+public:
+	virtual NiParticleSystem *IsParticleSystem();
+};
 
-int FUN_140187960(const BSTempEffect*)
+NiParticleSystem *BSTempEffect::IsParticleSystem()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187960
 
 // @f4 0x140187970
 namespace f4m_140187970 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187970
+class NiParticles;
+class BSTempEffect {
+public:
+	virtual NiParticles *IsParticlesGeom();
+};
 
-int FUN_140187970(const BSTempEffect*)
+NiParticles *BSTempEffect::IsParticlesGeom()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187970
 
 // @f4 0x140187980
 namespace f4m_140187980 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x140187980
+class BSSegmentedTriShape;
+class BSTempEffect {
+public:
+	virtual BSSegmentedTriShape *IsSegmentedTriShape();
+};
 
-int FUN_140187980(const BSTempEffect*)
+BSSegmentedTriShape *BSTempEffect::IsSegmentedTriShape()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140187980
 
@@ -1373,29 +1506,45 @@ unsigned char FUN_140187990(void* self, void* a2)
 
 // @f4 0x1401879a0
 namespace f4m_1401879a0 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x1401879a0
+class BSSubIndexTriShape;
+class BSTempEffect {
+public:
+	virtual BSSubIndexTriShape *IsSubIndexTriShape();
+};
 
-int FUN_1401879a0(const BSTempEffect*)
+BSSubIndexTriShape *BSTempEffect::IsSubIndexTriShape()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_1401879a0
 
 // @f4 0x1401879b0
 namespace f4m_1401879b0 {
-class BSTempEffect;
+// src: PC_PDB_2019 0x1401879b0
+class NiSwitchNode;
+class BSTempEffect {
+public:
+	virtual NiSwitchNode *IsSwitchNode();
+};
 
-int FUN_1401879b0(const BSTempEffect*)
+NiSwitchNode *BSTempEffect::IsSwitchNode()
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_1401879b0
 
 // @f4 0x1401879c0
 namespace f4m_1401879c0 {
-class BSTempEffect;
+class BSTriShape;
 
-int FUN_1401879c0(const BSTempEffect*)
+class BSTempEffect {
+public:
+    virtual BSTriShape* IsTriShape();
+};
+
+// src: PC_PDB_2019 0x1401879c0
+BSTriShape* BSTempEffect::IsTriShape()
 {
     return 0;
 }
@@ -1403,9 +1552,15 @@ int FUN_1401879c0(const BSTempEffect*)
 
 // @f4 0x1401879d0
 namespace f4m_1401879d0 {
-class BSTempEffect;
+class NiTriStrips;
 
-int FUN_1401879d0(const BSTempEffect*)
+class BSTempEffect {
+public:
+    virtual NiTriStrips* IsTriStrips();
+};
+
+// src: PC_PDB_2019 0x1401879d0
+NiTriStrips* BSTempEffect::IsTriStrips()
 {
     return 0;
 }
@@ -1436,9 +1591,15 @@ bool Object_1401879e0::FUN_1401879e0()
 
 // @f4 0x1401879f0
 namespace f4m_1401879f0 {
-class BSTempEffect;
+class bhkNPCollisionObject;
 
-int FUN_1401879f0(const BSTempEffect*)
+class BSTempEffect {
+public:
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
+};
+
+// src: PC_PDB_2019 0x1401879f0
+bhkNPCollisionObject* BSTempEffect::IsbhkNPCollisionObject()
 {
     return 0;
 }

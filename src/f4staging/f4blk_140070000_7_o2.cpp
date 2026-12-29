@@ -5,14 +5,21 @@
 #include "BSTArray.h"
 
 // @f4 0x140077040
+// src: PC_PDB_2019 0x140077040
 namespace f4m_140077040 {
-class IngredientItem;
 
-unsigned int FUN_140077040(const IngredientItem*)
+class IngredientItem
 {
-    return 0x4u;
+public:
+	virtual unsigned int GetMaxEffectCount() const;
+};
+
+unsigned int IngredientItem::GetMaxEffectCount() const
+{
+	return 0x4u;
 }
-}   // namespace f4m_140077040
+
+}	// namespace f4m_140077040
 
 // @f4 0x140077050
 namespace f4m_140077050 {
@@ -129,25 +136,62 @@ uint32_t* FUN_1400770f0(CountSource1c* source, uint32_t* destination)
 }   // namespace f4m_1400770f0
 
 // @f4 0x140077100
+// src: PC_PDB_2019 0x140077100
 namespace f4m_140077100 {
-// src: reasoned name (returns a global float constant)
+
 extern float DAT_142c4b1f0;
 
-float FUN_140077100()
+class IngredientItem
 {
-    return DAT_142c4b1f0;
+public:
+	static const float GetSkillUseModifierUseDefaultValue();
+};
+
+const float IngredientItem::GetSkillUseModifierUseDefaultValue()
+{
+	return DAT_142c4b1f0;
 }
-}   // namespace f4m_140077100
+
+}	// namespace f4m_140077100
 
 // @f4 0x140077110
+// src: PC_PDB_2019 0x140077110
 namespace f4m_140077110 {
-class IngredientItem;
 
-unsigned int FUN_140077110(const IngredientItem*)
+namespace MagicSystem
 {
-    return 0x8u;
+enum SpellType : int
+{
+	SPELL = 0,
+	DISEASE = 1,
+	POWER = 2,
+	LESSER_POWER = 3,
+	ABILITY = 4,
+	POISON = 5,
+	ENCHANTMENT = 6,
+	POTION = 7,
+	WORTCRAFT = 8,
+	LEVELED_SPELL = 9,
+	ADDICTION = 10,
+	VOICE_POWER = 11,
+	STAFF_ENCHANTMENT = 12,
+	SCROLL = 13,
+	SPELL_TYPE_COUNT = 14,
+};
 }
-}   // namespace f4m_140077110
+
+class IngredientItem
+{
+public:
+	virtual MagicSystem::SpellType GetSpellType() const;
+};
+
+MagicSystem::SpellType IngredientItem::GetSpellType() const
+{
+	return MagicSystem::WORTCRAFT;
+}
+
+}	// namespace f4m_140077110
 
 // @f4 0x140077120
 namespace f4m_140077120 {
@@ -161,15 +205,22 @@ uint32_t FUN_140077120(void*, void** p)
 }   // namespace f4m_140077120
 
 // @f4 0x1400771c0
+// src: PC_PDB_2019 0x1400771c0
 namespace f4m_1400771c0 {
-struct FakeVtbl { void* pad[128]; void* (*vf)(void*); };
-struct S { FakeVtbl* vtbl; };
-uint32_t FUN_1400771c0(S* self)
+
+class IngredientItem
 {
-    void* p = self->vtbl->vf(self);
-    return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
+public:
+	virtual bool IsFood() const;
+};
+
+bool IngredientItem::IsFood() const
+{
+	void* p = ((void* (*)(const IngredientItem*))(*(void***)this)[128])(this);
+	return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
 }
-}   // namespace f4m_1400771c0
+
+}	// namespace f4m_1400771c0
 
 // @f4 0x1400771e0
 namespace f4m_1400771e0 {
@@ -466,11 +517,26 @@ bool FUN_140077630(void* context, ManagedObject* const& object)
 
 // @f4 0x140077680
 namespace f4m_140077680 {
-uint64_t FUN_140324310();
-uint64_t FUN_1401b2cf0(uint64_t);
-uint64_t FUN_140140f00(uint64_t);
-uint64_t FUN_141b10fd0(uint64_t);
-uint64_t FUN_141b10d00(uint64_t);
+
+class MagicItem
+{
+public:
+    char pad00[0xb0];
+    int32_t iHostileCount;    // 0xb0
+    char padB4[0x04];
+    void* pAVEffectSetting;   // 0xb8
+    uint32_t uiPreloadCount;  // 0xc0
+    char padC4[0x04];
+    void* spPreloadedItem;    // 0xc8
+
+    MagicItem();
+};
+
+void FUN_140324310();
+uint64_t BGSLocalizedString_ctor(uint64_t); // BGSLocalizedString::BGSLocalizedString
+uint64_t BGSKeywordForm_ctor(uint64_t); // BGSKeywordForm::BGSKeywordForm
+uint64_t BSTArrayHeapAllocator_ctor(uint64_t); // BSTArrayHeapAllocator::BSTArrayHeapAllocator
+uint64_t BSTArrayBase_ctor(uint64_t); // BSTArrayBase::BSTArrayBase
 
 extern unsigned char DAT_142c4c1b8[];
 extern unsigned char DAT_142c4f728[];
@@ -478,53 +544,98 @@ extern unsigned char DAT_142c4fb58[];
 extern unsigned char DAT_142c4fba8[];
 extern unsigned char DAT_142c4fbf0[];
 
-uint64_t FUN_140077680(uint64_t arg1)
+// src: PC_PDB_2019 0x140077680
+MagicItem::MagicItem()
 {
     FUN_140324310();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4c1b8);
-    FUN_1401b2cf0(arg1 + 0x70);
-    FUN_140140f00(arg1 + 0x78);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c4f728);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4fb58);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(DAT_142c4fba8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(DAT_142c4fbf0);
-    FUN_141b10fd0(arg1 + 0x98);
-    FUN_141b10d00(arg1 + 0xa8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uintptr_t>(this) + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4c1b8);
+    BGSLocalizedString_ctor(reinterpret_cast<uintptr_t>(this) + 0x70);
+    BGSKeywordForm_ctor(reinterpret_cast<uintptr_t>(this) + 0x78);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uintptr_t>(this)) = reinterpret_cast<uintptr_t>(DAT_142c4f728);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uintptr_t>(this) + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4fb58);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uintptr_t>(this) + 0x78) = reinterpret_cast<uintptr_t>(DAT_142c4fba8);
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uintptr_t>(this) + 0x80) = reinterpret_cast<uintptr_t>(DAT_142c4fbf0);
+    BSTArrayHeapAllocator_ctor(reinterpret_cast<uintptr_t>(this) + 0x98);
+    BSTArrayBase_ctor(reinterpret_cast<uintptr_t>(this) + 0xa8);
+    this->iHostileCount = 0;
+    this->pAVEffectSetting = 0;
+    this->uiPreloadCount = 0;
+    this->spPreloadedItem = 0;
 }
 }   // namespace f4m_140077680
 
 // @f4 0x140077730
 namespace f4m_140077730 {
-extern "C" void FUN_140152130(void* self);
-// src: PC_PDB_2019 0x140077730
-void FUN_140077730(void* self) { FUN_140152130(self); }
+class TESForm {
+public:
+    virtual void InitializeData();
+};
+
+class MagicItem : public TESForm {
+public:
+    // src: PC_PDB_2019 0x140077730
+    virtual void InitializeData();
+};
+
+void MagicItem::InitializeData()
+{
+    TESForm::InitializeData();
+}
 }   // namespace f4m_140077730
 
 // @f4 0x140077820
 namespace f4m_140077820 {
+class MagicSystem {
+public:
+    enum CastingType : int;
+};
+
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x140077820
+    virtual void SetCastingType(MagicSystem::CastingType aeCastingType);
+};
+
 // Does nothing (an empty override or callback).
-void FUN_140077820()
+void MagicItem::SetCastingType(MagicSystem::CastingType /*aeCastingType*/)
 {
 }
 }   // namespace f4m_140077820
 
 // @f4 0x140077830
 namespace f4m_140077830 {
+class MagicSystem {
+public:
+    enum Delivery : int;
+};
+
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x140077830
+    virtual void SetDelivery(MagicSystem::Delivery aeDelivery);
+};
+
 // Does nothing (an empty override or callback).
-void FUN_140077830()
+void MagicItem::SetDelivery(MagicSystem::Delivery /*aeDelivery*/)
 {
 }
 }   // namespace f4m_140077830
 
 // @f4 0x140077840
 namespace f4m_140077840 {
+class MagicSystem {
+public:
+    enum Delivery : int;
+};
+
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x140077840
+    virtual bool IsValidDelivery(MagicSystem::Delivery __formal);
+};
+
 // Always true (a trivial override).
-bool FUN_140077840()
+bool MagicItem::IsValidDelivery(MagicSystem::Delivery /*__formal*/)
 {
     return true;
 }
@@ -532,8 +643,14 @@ bool FUN_140077840()
 
 // @f4 0x140077850
 namespace f4m_140077850 {
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x140077850
+    virtual float GetFixedCastDuration() const;
+};
+
 // Returns zero.
-float FUN_140077850()
+float MagicItem::GetFixedCastDuration() const
 {
     return 0.0f;
 }
@@ -541,8 +658,14 @@ float FUN_140077850()
 
 // @f4 0x140077860
 namespace f4m_140077860 {
+class MagicItem {
+public:
+    // src: PC_PDB_2019 0x140077860
+    virtual float GetRange() const;
+};
+
 // Returns zero.
-float FUN_140077860()
+float MagicItem::GetRange() const
 {
     return 0.0f;
 }
@@ -621,58 +744,71 @@ bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
 
 // @f4 0x140077930
 namespace f4m_140077930 {
-bool FUN_140077930(void* self)
+class MagicItem
 {
-    void** vt = *(void***)self;
-    int r = ((int(*)(void*))vt[0x358 / 8])(self);
+public:
+    // src: PC_PDB_2019 0x140077930
+    bool IsSelfTargetedOnly();
+};
+
+bool MagicItem::IsSelfTargetedOnly()
+{
+    void** vt = *(void***)this;
+    int r = ((int(*)(void*))vt[0x358 / 8])(this);
     return r == 0;
 }
 }   // namespace f4m_140077930
 
 // @f4 0x140077950
 namespace f4m_140077950 {
-bool FUN_140077950(void* self)
+class MagicItem
 {
-    void** vt = *(void***)self;
-    int r = ((int(*)(void*))vt[0x358 / 8])(self);
+public:
+    // src: PC_PDB_2019 0x140077950
+    bool IsTouchTargetedOnly();
+};
+
+bool MagicItem::IsTouchTargetedOnly()
+{
+    void** vt = *(void***)this;
+    int r = ((int(*)(void*))vt[0x358 / 8])(this);
     return r == 1;
 }
 }   // namespace f4m_140077950
 
 // @f4 0x140077970
 namespace f4m_140077970 {
-// FUN_140077970: 40 bytes.
-// Asks the object through vtable slot 107 and reports whether the
-// answer falls outside the 2..4 range. The class is not in the shared
-// headers yet, so only its vtable pointer is modelled.
+class MagicItem;
 
-struct VTablePredicateObject;
-
-struct VTablePredicateObjectVTable
+struct MagicItemVTable
 {
-    int (*entries[108])(VTablePredicateObject*);
+    int (*entries[108])(const MagicItem*);
 };
 
-struct VTablePredicateObject
+class MagicItem
 {
-    VTablePredicateObjectVTable* vtable;
+public:
+    MagicItemVTable* vtable;
+
+    // src: PC_PDB_2019 0x140077970
+    bool CanCastUnderwater() const;
 };
 
-bool FUN_140077970(VTablePredicateObject* object)
+bool MagicItem::CanCastUnderwater() const
 {
-    bool outside = true;
-    int result = object->vtable->entries[107](object);
+    bool bok = true;
+    int result = this->vtable->entries[107](this);
     if (result >= 2 && result <= 4)
     {
-        outside = false;
+        bok = false;
     }
-    return outside;
+    return bok;
 }
 }   // namespace f4m_140077970
 
 // @f4 0x1400779a0
 namespace f4m_1400779a0 {
-class FUN_1400779a0_Object
+class MagicItem
 {
 public:
     virtual void unknown000() = 0;
@@ -778,12 +914,15 @@ public:
     virtual void unknown320() = 0;
     virtual void unknown328() = 0;
     virtual void unknown330() = 0;
-    virtual uint32_t unknown338() = 0;
+    virtual uint32_t unknown338() const = 0;
+
+    // src: PC_PDB_2019 0x1400779a0
+    bool IsPermanent() const;
 };
 
-bool FUN_1400779a0(FUN_1400779a0_Object* object)
+bool MagicItem::IsPermanent() const
 {
-    uint32_t value = object->unknown338();
+    uint32_t value = this->unknown338();
     if (value == 1 || value == 4 || value == 10)
         return true;
     return false;
@@ -792,8 +931,14 @@ bool FUN_1400779a0(FUN_1400779a0_Object* object)
 
 // @f4 0x1400779d0
 namespace f4m_1400779d0 {
-// Always false (a trivial override).
-bool FUN_1400779d0()
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x1400779d0
+    virtual bool IgnoreResistance() const;
+};
+
+bool MagicItem::IgnoreResistance() const
 {
     return false;
 }
@@ -801,8 +946,14 @@ bool FUN_1400779d0()
 
 // @f4 0x1400779e0
 namespace f4m_1400779e0 {
-// Always false (a trivial override).
-bool FUN_1400779e0()
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x1400779e0
+    virtual bool IgnoreLOS() const;
+};
+
+bool MagicItem::IgnoreLOS() const
 {
     return false;
 }
@@ -810,8 +961,14 @@ bool FUN_1400779e0()
 
 // @f4 0x1400779f0
 namespace f4m_1400779f0 {
-// Always false (a trivial override).
-bool FUN_1400779f0()
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x1400779f0
+    virtual bool IsFood() const;
+};
+
+bool MagicItem::IsFood() const
 {
     return false;
 }
@@ -819,8 +976,14 @@ bool FUN_1400779f0()
 
 // @f4 0x140077a00
 namespace f4m_140077a00 {
-// Always false (a trivial override).
-bool FUN_140077a00()
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x140077a00
+    virtual bool GetNoAbsorb() const;
+};
+
+bool MagicItem::GetNoAbsorb() const
 {
     return false;
 }
@@ -828,8 +991,14 @@ bool FUN_140077a00()
 
 // @f4 0x140077a10
 namespace f4m_140077a10 {
-// Always false (a trivial override).
-bool FUN_140077a10()
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x140077a10
+    virtual bool GetNoDualCastModifications() const;
+};
+
+bool MagicItem::GetNoDualCastModifications() const
 {
     return false;
 }
@@ -1168,176 +1337,108 @@ bool AlchemyItem::Load(TESFile* file)
 
 // @f4 0x140077cb0
 namespace f4m_140077cb0 {
-struct Source_140077cb0 {
-    uint8_t unk00[0x98];
-    void** elements;
-    uint64_t unkA0;
-    uint32_t count;
+
+class MemoryManager
+{
+public:
+    char bInitialized;
+
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
+    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 };
 
-struct Owner_140077cb0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unkA0();
-    virtual void unkA8();
-    virtual void unkB0();
-    virtual void unkB8();
-    virtual void unkC0();
-    virtual void unkC8();
-    virtual void unkD0();
-    virtual void unkD8();
-    virtual void unkE0();
-    virtual void unkE8();
-    virtual void unkF0();
-    virtual void unkF8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1A0();
-    virtual void unk1A8();
-    virtual void unk1B0();
-    virtual void unk1B8();
-    virtual void unk1C0();
-    virtual void unk1C8();
-    virtual void unk1D0();
-    virtual void unk1D8();
-    virtual void unk1E0();
-    virtual void unk1E8();
-    virtual void unk1F0();
-    virtual void unk1F8();
-    virtual void unk200();
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual void unk220();
-    virtual void unk228();
-    virtual void unk230();
-    virtual void unk238();
-    virtual void unk240();
-    virtual void unk248();
-    virtual void unk250();
-    virtual void unk258();
-    virtual void unk260();
-    virtual void unk268();
-    virtual void unk270();
-    virtual void unk278();
-    virtual void unk280();
-    virtual void unk288();
-    virtual void unk290();
-    virtual void unk298();
-    virtual void unk2A0();
-    virtual void unk2A8();
-    virtual void unk2B0();
-    virtual void unk2B8();
-    virtual void unk2C0();
-    virtual void unk2C8();
-    virtual void unk2D0();
-    virtual void unk2D8();
-    virtual void unk2E0();
-    virtual void unk2E8();
-    virtual void unk2F0();
-    virtual void unk2F8();
-    virtual void unk300();
-    virtual void unk308();
-    virtual void unk310();
-    virtual void unk318();
-    virtual void unk320();
-    virtual void unk328();
-    virtual void unk330();
-    virtual void unk338();
-    virtual void unk340();
-    virtual void unk348();
-    virtual void unk350();
-    virtual void unk358();
-    virtual void unk360();
-    virtual void unk368();
-    virtual void unk370();
-    virtual void unk378();
-    virtual void unk380();
-    virtual void unk388();
-    virtual void unk390();
-    virtual void unk398();
-    virtual void unk3A0();
-    virtual void unk3A8();
-    virtual void unk3B0();
-    virtual void unk3B8();
-    virtual void unk3C0();
-    virtual void unk3C8();
-    virtual void unk3D0();
-    virtual void unk3D8();
-    virtual void unk3E0();
-    virtual void unk3E8(void* source);
+extern unsigned int DAT_1438cce00;
+extern MemoryManager DAT_1438cc980;
+
+class EffectItem
+{
+public:
+    static void* operator new(size_t, void* p) { return p; }
+    EffectItem(const EffectItem* apEffect);
 };
 
-extern "C" {
-    extern int DAT_1438cce00;
-    extern uint8_t DAT_1438cc980[];
-    void FUN_141b0f450(void* heap, int* state);
-    void* FUN_141b0efd0(void* heap, size_t size, uint32_t alignment, bool aligned);
-    void FUN_140154610(Owner_140077cb0* owner, Source_140077cb0* source);
-    void FUN_140078cf0(Owner_140077cb0* owner);
-    void* FUN_14006cc70(void* memory, void* element);
-    void FUN_140078680(Owner_140077cb0* owner, void* item);
-}
+struct EffectItemArray
+{
+    EffectItem** pBuffer;
+    uint32_t iAllocSize;
+    uint32_t pad0c;
+    uint32_t iSize;
+};
+
+class MagicItem;
+
+class TESForm
+{
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
+    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
+    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
+    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
+    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
+    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
+    virtual void V45(); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
+    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void Copy(TESForm* apCopy);
+    virtual void V55(); virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59();
+    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
+    virtual void V65(); virtual void V66(); virtual void V67(); virtual void V68(); virtual void V69();
+    virtual void V70(); virtual void V71(); virtual void V72(); virtual void V73(); virtual void V74();
+    virtual void V75(); virtual void V76(); virtual void V77(); virtual void V78(); virtual void V79();
+    virtual void V80(); virtual void V81(); virtual void V82(); virtual void V83(); virtual void V84();
+    virtual void V85(); virtual void V86(); virtual void V87(); virtual void V88(); virtual void V89();
+    virtual void V90(); virtual void V91(); virtual void V92(); virtual void V93(); virtual void V94();
+    virtual void V95(); virtual void V96(); virtual void V97(); virtual void V98(); virtual void V99();
+    virtual void V100(); virtual void V101(); virtual void V102(); virtual void V103(); virtual void V104();
+    virtual void V105(); virtual void V106(); virtual void V107(); virtual void V108(); virtual void V109();
+    virtual void V110(); virtual void V111(); virtual void V112(); virtual void V113(); virtual void V114();
+    virtual void V115(); virtual void V116(); virtual void V117(); virtual void V118(); virtual void V119();
+    virtual void V120(); virtual void V121(); virtual void V122(); virtual void V123(); virtual void V124();
+    virtual void CopyMagicItemData(MagicItem* apCopy);
+
+    void CopyAllComponents(TESForm* apCopy);
+
+    uint8_t pad08[0x08];
+    unsigned int iFormFlags; // +0x10
+    uint8_t pad14[0x0c];
+};
+
+class MagicItem : public TESForm
+{
+public:
+    virtual void Copy(TESForm* apCopy);
+    void RemoveAllEffects();
+    void AddEffect(EffectItem* apEffect);
+
+    uint8_t pad20[0x78];
+    EffectItemArray listOfEffects; // +0x98
+};
 
 // src: PC_PDB_2019 0x140077cb0
-void FUN_140077cb0(Owner_140077cb0* owner, Source_140077cb0* source)
+void MagicItem::Copy(TESForm* apCopy)
 {
-    if (source == 0)
+    if (apCopy == 0)
         return;
 
-    FUN_140154610(owner, source);
-    owner->unk3E8(source);
-    FUN_140078cf0(owner);
+    MagicItem* src = static_cast<MagicItem*>(apCopy);
+    CopyAllComponents(apCopy);
+    CopyMagicItemData(src);
+    RemoveAllEffects();
 
-    uint32_t i = 0;
-    if (source->count > 0) {
+    unsigned int i = 0;
+    if (src->listOfEffects.iSize > 0) {
         do {
             if (DAT_1438cce00 != 2)
-                FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-            void* item = FUN_141b0efd0(&DAT_1438cc980, 0x28, 0, false);
+                MemoryManager::UpdateInitState(&DAT_1438cc980.bInitialized, &DAT_1438cce00);
+            EffectItem* item = static_cast<EffectItem*>(DAT_1438cc980.Allocate(0x28, 0, false));
             if (item) {
-                void* element = source->elements[i];
-                item = FUN_14006cc70(item, element);
+                const EffectItem* element = src->listOfEffects.pBuffer[i];
+                item = new (item) EffectItem(element);
             }
-            FUN_140078680(owner, item);
+            AddEffect(item);
             ++i;
-        } while (i < source->count);
+        } while (i < src->listOfEffects.iSize);
     }
 }
 }   // namespace f4m_140077cb0
@@ -1434,71 +1535,82 @@ void MagicItem::InitItemImpl()
 
 // @f4 0x140077fe0
 namespace f4m_140077fe0 {
-struct I {
-    virtual bool f0();
-    virtual bool f1();
-    virtual bool f2();
-    virtual bool f3();
-    virtual bool f4();
-    virtual bool f5();
-    virtual bool f6();
-    virtual bool f7();
-    virtual bool f8();
-    virtual bool f9();
-    virtual bool f10();
-    virtual bool f11();
-    virtual bool f12();
-    virtual bool f13();
-    virtual bool f14();
-    virtual bool f15();
-    virtual bool f16();
-    virtual bool f17();
-    virtual bool f18();
-    virtual bool f19();
-    virtual bool f20();
-    virtual bool f21();
-    virtual bool f22();
-    virtual bool f23();
-    virtual bool f24();
-    virtual bool f25();
-    virtual bool f26();
-    virtual bool f27();
-    virtual bool f28();
-    virtual bool f29();
-    virtual bool f30();
-    virtual bool f31();
-    virtual bool f32();
-    virtual bool f33();
-    virtual bool f34();
-    virtual bool f35();
-    virtual bool f36();
-    virtual bool f37();
-    virtual bool f38();
-    virtual bool f39();
-    virtual bool f40();
-    virtual bool f41();
-    virtual bool f42();
-    virtual bool f43();
-    virtual bool f44();
-    virtual bool f45();
-    virtual bool f46();
-    virtual bool f47();
-    virtual bool f48();
+
+class MagicItem;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(void*, TESForm*);
+    virtual void CopyComponent(void*);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual bool Load(void*);
+    virtual bool LoadPartial(void*);
+    virtual bool LoadEdit(void*);
+    virtual TESForm* CreateDuplicateForm(bool, void*);
+    virtual bool AddChange(int);
+    virtual void RemoveChange(int);
+    virtual bool FindInFileFast(void*);
+    virtual bool CheckSaveGame(void*) const;
+    virtual void SaveGame(void*);
+    virtual void LoadGame(void*);
+    virtual void InitLoadGame(void*);
+    virtual void FinishLoadGame(void*);
+    virtual void Revert(void*);
+    virtual void InitItemImpl();
+    virtual void* GetRevertFile() const;
+    virtual void* GetDescriptionOwnerFile() const;
+    virtual int GetSavedFormType() const;
+    virtual void GetFormDetailedString(char*, unsigned int) const;
+    virtual bool GetKnown() const;
+    virtual bool GetRandomAnim() const;
+    virtual bool GetPlayable(const void*) const;
+    virtual bool IsHeadingMarker() const;
+    virtual bool IsHeadtrackMarker() const;
+    virtual bool GetDangerous() const;
+    virtual bool QHasCurrents() const;
+    virtual bool GetObstacle() const;
+    virtual bool QIsLODLandObject() const;
+    virtual bool GetOnLocalMap() const;
+    virtual bool GetMustUpdate() const;
+    virtual void SetOnLocalMap(bool);
+    virtual bool GetIgnoredBySandbox() const;
+    virtual void SetDelete(bool);
+    virtual void SetAltered(bool);
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound(void*);
+    virtual void SavePreviewTransform(int);
+    virtual void LoadPreviewTransform(void*);
+    virtual bool IsBoundObject() const;
+    virtual bool IsObject() const;
+    virtual bool IsMagicItem() const; // slot 48
 };
 
-extern void* FUN_140152c90();
+extern TESForm* TESForm_GetFormByNumericID(); // TESForm::GetFormByNumericID
 extern char DAT_1436cec98;
 extern char DAT_1436cb140;
 
-void* FUN_140077fe0()
+class MagicItem
 {
-    void* obj = FUN_140152c90();
-    if (!obj)
+public:
+    // src: PC_PDB_2019 0x140077fe0
+    static MagicItem* GetMagicItemByNumericID(unsigned int /*aiFormID*/);
+};
+
+MagicItem* MagicItem::GetMagicItemByNumericID(unsigned int /*aiFormID*/)
+{
+    TESForm* pform = TESForm_GetFormByNumericID();
+    if (!pform)
         goto done;
-    I* p = (I*)obj;
-    if (!p->f48())
+    if (!pform->IsMagicItem())
         goto done;
-    return __RTDynamicCast(obj, 0, &DAT_1436cb140, &DAT_1436cec98, 0);
+    return (MagicItem*)__RTDynamicCast(pform, 0, &DAT_1436cb140, &DAT_1436cec98, 0);
 done:
     return nullptr;
 }

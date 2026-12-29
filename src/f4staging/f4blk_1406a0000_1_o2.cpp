@@ -676,40 +676,44 @@ ActorValueInfo* FUN_1406a17b0()
 
 // @f4 0x1406a1810
 namespace f4m_1406a1810 {
-extern const char DAT_142c4bb83[]; // ""
+extern const char DAT_142c4bb83[];  // ""
 
-// Reasoned: the name at 0x68, or "" when there is none.
-struct FUN_1406a1810_Object
-{
-    const char* FUN_1406a1810() const;
+class ActorValueInfo {
+public:
+    virtual const char* GetFormEditorID() const;
 
-    uint8_t     unk00[0x68];
-    const char* name; // 0x68
+    char pad08[0x60];
+    struct {
+        const char* data;  // 0x68
+    } cFormEditorID;
 };
 
-const char* FUN_1406a1810_Object::FUN_1406a1810() const
+// src: PC_PDB_2019 0x1406a1810
+const char* ActorValueInfo::GetFormEditorID() const
 {
-    return (uintptr_t)name >= 1 ? name : DAT_142c4bb83;
+    return (uintptr_t)cFormEditorID.data >= 1 ? cFormEditorID.data : DAT_142c4bb83;
 }
 }   // namespace f4m_1406a1810
 
 // @f4 0x1406a1830
 namespace f4m_1406a1830 {
-// Reasoned: the name length (0x70), measured from the text (0x68) when not cached (0xffff).
-struct FUN_1406a1830_Name
-{
-    size_t FUN_1406a1830() const;
+class ActorValueInfo {
+public:
+    virtual unsigned int GetFormEditorIDLength() const;
 
-    uint8_t     unk00[0x68];
-    const char* text;   // 0x68
-    uint16_t    length; // 0x70
+    char pad08[0x60];
+    struct {
+        const char* text;    // 0x68
+        uint16_t    length;  // 0x70
+    } cFormEditorID;
 };
 
-size_t FUN_1406a1830_Name::FUN_1406a1830() const
+// src: PC_PDB_2019 0x1406a1830
+unsigned int ActorValueInfo::GetFormEditorIDLength() const
 {
-    if (length == 0xffff)
-        return strlen(text);
-    return length;
+    if (cFormEditorID.length == 0xffff)
+        return static_cast<unsigned int>(strlen(cFormEditorID.text));
+    return cFormEditorID.length;
 }
 }   // namespace f4m_1406a1830
 
@@ -797,173 +801,126 @@ OBJECT_TYPE GetObjectType(const ActorValueInfoObjectFactory*)
 
 // @f4 0x1406a18b0
 namespace f4m_1406a18b0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    long long unk60;
-    long long unk68;
-    long long unk70;
-    long long unk78;
-    long long unk80;
-    long long unk88;
-    long long unk90;
-    long long unk98;
-    long long unka0;
-    long long unka8;
-    long long unkb0;
-    long long unkb8;
-    long long unkc0;
-    long long unkc8;
-    long long unkd0;
-    long long unkd8;
-    long long unke0;
-    long long unke8;
-    long long unkf0;
-    long long unkf8;
-    long long unk100;
-    long long unk108;
-    long long unk110;
-    long long unk118;
-    long long unk120;
-    long long unk128;
-    long long unk130;
-    long long unk138;
-    long long unk140;
-    long long unk148;
-    long long unk150;
-    long long unk158;
-    long long unk160;
-    long long unk168;
-    long long unk170;
-    unsigned char pad178;
-    unsigned char pad179;
-    unsigned char pad17a;
-    unsigned char pad17b;
-    unsigned int unk17c;
+class ActorValueInfo {
+public:
+    char pad00[0x17c];
+    int iFullCacheIndex;  // 0x17c
+
+    int QFullCacheIndex() const;
 };
 
-unsigned int FUN_1406a18b0(C* self)
+// src: PC_PDB_2019 0x1406a18b0
+int ActorValueInfo::QFullCacheIndex() const
 {
-    return self->unk17c;
+    return iFullCacheIndex;
 }
 }   // namespace f4m_1406a18b0
 
 // @f4 0x1406a18c0
 namespace f4m_1406a18c0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    long long unk60;
-    long long unk68;
-    long long unk70;
-    long long unk78;
-    long long unk80;
-    long long unk88;
-    long long unk90;
-    long long unk98;
-    long long unka0;
-    long long unka8;
-    long long unkb0;
-    long long unkb8;
-    long long unkc0;
-    long long unkc8;
-    long long unkd0;
-    long long unkd8;
-    long long unke0;
-    long long unke8;
-    long long unkf0;
-    long long unkf8;
-    long long unk100;
-    long long unk108;
-    long long unk110;
-    long long unk118;
-    long long unk120;
-    long long unk128;
-    long long unk130;
-    long long unk138;
-    long long unk140;
-    long long unk148;
-    long long unk150;
-    long long unk158;
-    long long unk160;
-    long long unk168;
-    long long unk170;
-    long long unk178;
-    unsigned int unk180;
+class ActorValueInfo {
+public:
+    char pad00[0x180];
+    int iPermanentCacheIndex;  // 0x180
+
+    int QPermanentCacheIndex() const;
 };
 
-unsigned int FUN_1406a18c0(C* self)
+// src: PC_PDB_2019 0x1406a18c0
+int ActorValueInfo::QPermanentCacheIndex() const
 {
-    return self->unk180;
+    return iPermanentCacheIndex;
 }
 }   // namespace f4m_1406a18c0
 
 // @f4 0x1406a18d0
 namespace f4m_1406a18d0 {
-// An object with 32-bit flags at +0x16c.  src: reasoned name
-struct Flags {
-    char unknown000[0x16c];
-    uint32_t bits;
 
-    void FUN_1406a18d0(uint32_t mask, bool on);
+struct ActorValue {
+    enum Flags : int {
+        DEPRECATED = 2,
+        ENUMERATION = 4,
+        NO_SCRIPT_MODAV = 8,
+        CACHE = 0x10,
+        CACHE_PERMANENT = 0x20,
+        ALWAYS_CLAMP = 0x40,
+        IMPLICIT_BASE_0 = 0x400,
+        IMPLICIT_BASE_1 = 0x800,
+        IMPLICIT_BASE_100 = 0x1000,
+        IMPLICIT_USER_DEFINED = 0x2000,
+        AVAILABLE_FLAG = 0x4000,
+        DERIVED_ALWAYS = 0x8000,
+        BASE_USE_AUTOCALCED_VALUE = 0x10000,
+        MIN_ONE = 0x100000,
+        MAX_TEN = 0x200000,
+        MAX_ONE_HUNDRED = 0x400000,
+        SCALE_BY_100 = 0x800000,
+        PERCENTAGE = 0x1000000,
+        DAMAGE_MIN_ZERO = 0x2000000,
+        DAMAGE_IS_POSITIVE = 0x4000000,
+        GOD_MODE_NO_DAMAGE = 0x8000000,
+        DOES_NOT_RECOVER = 0x10000000,
+        HARDCODED = -2147483647 - 1,
+    };
+};
+
+struct ActorValueInfo {
+    char pad000[0x16c];
+    unsigned int uFlags; // 0x16c
+
+    void SetFlag(ActorValue::Flags aiFlag, bool abValue);
 };
 
 // Sets or clears the masked flags.
-void Flags::FUN_1406a18d0(uint32_t mask, bool on)
+// src: PC_PDB_2019 0x1406a18d0
+void ActorValueInfo::SetFlag(ActorValue::Flags aiFlag, bool abValue)
 {
-    if (on)
-        bits |= mask;
+    if (abValue)
+        uFlags |= aiFlag;
     else
-        bits &= ~mask;
+        uFlags &= ~aiFlag;
 }
 }   // namespace f4m_1406a18d0
 
 // @f4 0x1406a18f0
 namespace f4m_1406a18f0 {
-extern "C" void FUN_1406a1320(void* self);
+namespace std {
+template <class T>
+class function {
+public:
+    function& operator=(const function& _Right) throw();
+    ~function() throw() { _Tidy(); }
 
-struct Cls_1406a18f0 {
-    uint8_t unk00[0x18];
-    void* ptr18;
+    void _Tidy() throw() {
+        void* p = _Impl;
+        if (p != nullptr) {
+            void** vt = *reinterpret_cast<void***>(p);
+            bool flag = (p != this);
+            reinterpret_cast<void(*)(void*, bool)>(vt[4])(p, flag);
+            _Impl = nullptr;
+        }
+    }
+
+    char pad00[0x18];
+    void* _Impl;
+};
+}   // namespace std
+
+class Actor;
+
+class ActorValueInfo {
+public:
+    void SetModifiedCallback(std::function<void(Actor*, const ActorValueInfo&, float, float, Actor*)> apFunction);
+
+    char pad00[0x48];
+    std::function<void(Actor*, const ActorValueInfo&, float, float, Actor*)> pModifiedCallback;
 };
 
-extern "C" void FUN_1406a18f0(Cls_1406a18f0* self, Cls_1406a18f0* other)
+// src: PC_PDB_2019 0x1406a18f0
+void ActorValueInfo::SetModifiedCallback(std::function<void(Actor*, const ActorValueInfo&, float, float, Actor*)> apFunction)
 {
-    FUN_1406a1320(reinterpret_cast<uint8_t*>(self) + 0x48);
-    void* p = other->ptr18;
-    if (p != nullptr) {
-        void** vt = *reinterpret_cast<void***>(p);
-        bool flag = (p != other);
-        reinterpret_cast<void(*)(void*, bool)>(vt[4])(p, flag);
-        other->ptr18 = nullptr;
-    }
-    void* q = other->ptr18;
-    if (q != nullptr) {
-        void** vt = *reinterpret_cast<void***>(q);
-        bool flag = (q != other);
-        reinterpret_cast<void(*)(void*, bool)>(vt[4])(q, flag);
-        other->ptr18 = nullptr;
-    }
+    pModifiedCallback = apFunction;
+    apFunction._Tidy();
 }
 }   // namespace f4m_1406a18f0
 
@@ -1526,9 +1483,13 @@ void FUN_1406a1f20(void*, void* block)
 
 // @f4 0x1406a1f60
 namespace f4m_1406a1f60 {
-class ActorValueOwner;
+class ActorValueOwner {
+public:
+    virtual bool GetIsPlayerOwner() const;
+};
 
-bool FUN_1406a1f60(const ActorValueOwner*)
+// src: PC_PDB_2019 0x1406a1f60
+bool ActorValueOwner::GetIsPlayerOwner() const
 {
     return false;
 }
@@ -1536,22 +1497,24 @@ bool FUN_1406a1f60(const ActorValueOwner*)
 
 // @f4 0x1406a1f70
 namespace f4m_1406a1f70 {
-struct FUN_1406a1f70_Target;
-void FUN_14069f6a0(FUN_1406a1f70_Target* target, float value);
-
-// Reasoned: passes this object's value (virtual at 0x08) to the target.
-class FUN_1406a1f70_Object
-{
+class ActorValueInfo {
 public:
-    virtual void  Unk000();
-    virtual float GetValue(); // 0x08
-
-    void FUN_1406a1f70(FUN_1406a1f70_Target* target);
+    float ClampActorValue(float afValue) const;
 };
 
-void FUN_1406a1f70_Object::FUN_1406a1f70(FUN_1406a1f70_Target* target)
+class ActorValueOwner {
+public:
+    virtual void  Unk000();
+    virtual float GetActorValue(const ActorValueInfo& arInfo) const;  // 0x08
+
+    float GetClampedActorValue(const ActorValueInfo& arInfo) const;
+};
+
+// src: PC_PDB_2019 0x1406a1f70
+float ActorValueOwner::GetClampedActorValue(const ActorValueInfo& arInfo) const
 {
-    FUN_14069f6a0(target, GetValue());
+    float fresult = GetActorValue(arInfo);
+    return arInfo.ClampActorValue(fresult);
 }
 }   // namespace f4m_1406a1f70
 

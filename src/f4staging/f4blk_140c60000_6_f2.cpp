@@ -5,17 +5,20 @@
 
 // @f4 0x140c662d0
 namespace f4m_140c662d0 {
-// The cost of the caster's current item: the stored cost, or, while that still holds 1.0 and an item is set, the
-// item's cost calculated for what the caster's slot 13 returns.
+// The cost of the caster's current spell: the stored cost, or, while that still holds 1.0 and a spell is set, the
+// spell's cost calculated for the caster actor.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
+class Actor;
 
-// Private stand-ins until include/ has the types; field names are our own words.
-class MagicItem;   // src: RTTI (the callee calls its slot 0x80, CommonLibF4 MagicItem GetData)
+class MagicItem
+{
+public:
+    float GetCost(Actor* apActor) const;
+};
 
 extern float DAT_142c48d60;   // 1.0, the cost before it is calculated
 
-// src: RTTI (MagicCaster; ActorMagicCaster's slot 1 in its MagicCaster vtable calls this, shared symbol map)
 class MagicCaster
 {
 public:
@@ -32,27 +35,25 @@ public:
     virtual void unknown050();
     virtual void unknown058();
     virtual void unknown060();
-    virtual void* unknown068();
+    virtual Actor* GetCasterAsActor() const;
 
-    float FUN_140c662d0();
+    float GetCurrentSpellCost();
 
-    uint8_t unknown008[0x20];
-    MagicItem* item;            // 28
-    uint8_t unknown030[0x8];
-    float cost;                 // 38
+    char pad08[0x20];
+    MagicItem* pCurrentSpell;   // 0x28
+    char pad30[0x8];
+    float fCurrentSpellCost;    // 0x38
 };
 
-// The item's cost for the object the caster's slot 13 returns.
-float FUN_140078da0(MagicItem* item, void* caster);
-
-float MagicCaster::FUN_140c662d0()
+// src: PC_PDB_2019 0x140c662d0
+float MagicCaster::GetCurrentSpellCost()
 {
-    if (cost == DAT_142c48d60) {
-        MagicItem* current = item;
+    if (fCurrentSpellCost == DAT_142c48d60) {
+        MagicItem* current = pCurrentSpell;
         if (current) {
-            return FUN_140078da0(current, unknown068());
+            return current->GetCost(GetCasterAsActor());
         }
     }
-    return cost;
+    return fCurrentSpellCost;
 }
 }   // namespace f4m_140c662d0

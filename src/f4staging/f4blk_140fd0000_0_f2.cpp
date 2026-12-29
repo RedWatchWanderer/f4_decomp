@@ -7,27 +7,39 @@
 
 // @f4 0x140fd0a80
 namespace f4m_140fd0a80 {
-// The base limit.  src: reasoned name
 extern "C" float DAT_145ad6f00;
-
-// The scale applied to the limit.  src: reasoned name
 extern "C" float DAT_142d46024;
 
-// Applies the clamped value.  src: reasoned name
-extern "C" float FUN_14040be70(void* aSelf, float aValue);
-
-// Clamps the value to the symmetric limit.
-// src: reasoned name
-float FUN_140fd0a80(void* self, float a1)
+class TESObjectREFR
 {
-    float limit = DAT_142d46024 * DAT_145ad6f00;
-    if (a1 < -limit)
-        return FUN_14040be70(self, -limit);
+public:
+    void SetAngleOnReferenceX(float afx);
+};
 
-    if (a1 > limit)
-        return FUN_14040be70(self, limit);
+class Projectile : public TESObjectREFR
+{
+public:
+    void SetLooking(float afAngle);
+};
 
-    return FUN_14040be70(self, a1);
+// Clamps the angle to the symmetric limit and applies it as the X angle.
+// src: PC_PDB_2019 0x140fd0a80
+void Projectile::SetLooking(float afAngle)
+{
+    const float fmaxLookingDown = DAT_142d46024 * DAT_145ad6f00;
+    if (afAngle < -fmaxLookingDown)
+    {
+        SetAngleOnReferenceX(-fmaxLookingDown);
+        return;
+    }
+
+    if (afAngle > fmaxLookingDown)
+    {
+        SetAngleOnReferenceX(fmaxLookingDown);
+        return;
+    }
+
+    SetAngleOnReferenceX(afAngle);
 }
 }   // namespace f4m_140fd0a80
 

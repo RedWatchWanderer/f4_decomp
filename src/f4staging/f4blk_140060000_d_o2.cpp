@@ -10,47 +10,58 @@
 
 // @f4 0x14006d0a0
 namespace f4m_14006d0a0 {
-struct SavedReference;
-struct SaveBuffer;
-
-void FUN_140d0a110(SaveBuffer* buffer, uint32_t size);
-
-// Growable byte buffer the record is written into.
-struct SaveBuffer
+// Growable byte buffer the effect item is written into.
+class BGSSaveGameBuffer
 {
+public:
     void* vtable;
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t position;  // 0x14
+    uint8_t* Buffer;              // 0x08
+    unsigned int iBufferSize;     // 0x10
+    unsigned int iBufferPosition; // 0x14
+
+    void ExpandBuffer(unsigned int auiSize);
+    void SaveFormID(const TESForm* apForm, unsigned int auiOffset);
 
     void WriteFloat(float value)
     {
-        uint32_t end = position + 4;
-        if (end > capacity)
-            FUN_140d0a110(this, end);
-        *reinterpret_cast<float*>(data + position) = value;
-        position = end;
+        unsigned int end = iBufferPosition + 4;
+        if (end > iBufferSize)
+            ExpandBuffer(end);
+        *reinterpret_cast<float*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 };
 
-// Record saved as its reference, its base data and one float.
-struct FloatRecord
+struct EffectItemData
 {
-    void* vtable;
-    uint8_t baseData[0x8];
-    SavedReference* reference;  // 0x10
-    float value;                // 0x18
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
-void FUN_140d09aa0(SaveBuffer* buffer, SavedReference* reference, int flags);
-void FUN_14006cb60(FloatRecord* record, SaveBuffer* buffer);
-
-// Writes the record: its reference, the shared part, then its value.
-void FUN_14006d0a0(FloatRecord* record, SaveBuffer* buffer)
+class EffectSetting : public TESForm
 {
-    FUN_140d09aa0(buffer, record->reference, 0);
-    FUN_14006cb60(record, buffer);
-    buffer->WriteFloat(record->value);
+};
+
+class EffectItem
+{
+public:
+    EffectItemData data;            // 0x00
+    EffectSetting* pEffectSetting;  // 0x10
+    float fRawCost;                 // 0x18
+
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+};
+
+// Writes the effect item: its setting form ID, its data, then its raw cost.
+// src: PC_PDB_2019 0x14006d0a0
+void EffectItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+{
+    apSaveGameBuffer->SaveFormID(pEffectSetting, 0);
+    data.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->WriteFloat(fRawCost);
 }
 }   // namespace f4m_14006d0a0
 
@@ -62,59 +73,89 @@ public:
     virtual ~EffectSetting();
 };
 
-struct Reader;
-
-void FUN_140d06e20(Reader* reader, void* destination, uint32_t size, uint32_t align);
-void FUN_140d06bc0(Reader* reader, uint32_t* value);
-TESForm* FUN_140152c90(uint32_t formID);
-
-inline TESForm* ReadForm(Reader* reader)
+class BGSLoadGameBuffer
 {
-    uint32_t formID = 0;
-    FUN_140d06bc0(reader, &formID);
-    return FUN_140152c90(formID);
-}
-
-struct EffectData_14006d110
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    EffectSetting* effect; 
-    uint32_t unk18;
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
+    bool LoadFormID(unsigned int& arFormID);
 };
 
-void FUN_14006d110(EffectData_14006d110* data, Reader* reader)
+// TESForm::GetFormByNumericID
+TESForm* GetFormByNumericID(unsigned int auiFormID);
+
+inline TESForm* ReadForm(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    data->effect = dynamic_cast<EffectSetting*>(ReadForm(reader));
-    FUN_140d06e20(reader, data, 4, 4);
-    FUN_140d06e20(reader, &data->unk08, 4, 4);
-    FUN_140d06e20(reader, &data->unk04, 4, 4);
-    return FUN_140d06e20(reader, &data->unk18, 4, 4);
+    unsigned int formID = 0;
+    apLoadGameBuffer->LoadFormID(formID);
+    return GetFormByNumericID(formID);
+}
+
+struct EffectItemData
+{
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+};
+
+class EffectItem
+{
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
+
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x14006d110
+void EffectItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    pEffectSetting = dynamic_cast<EffectSetting*>(ReadForm(apLoadGameBuffer));
+    apLoadGameBuffer->LoadDataEndian(&data.fMagnitude, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&data.iDuration, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&data.iArea, 4, 4);
+    return apLoadGameBuffer->LoadDataEndian(&fRawCost, 4, 4);
 }
 }   // namespace f4m_14006d110
 
 // @f4 0x14006d1d0
 namespace f4m_14006d1d0 {
-struct Flags70 {
-    char pad[0x70];
-    unsigned int bits;
-};
-
-struct Self {
-    float value;
-    char pad0[0xc];
-    Flags70* flags;
-};
-
-float FUN_14006d1d0(Self* self)
+class EffectSetting
 {
-    unsigned int bits = self->flags->bits;
+public:
+    struct EffectSettingData
+    {
+        unsigned int iFlags;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+};
+
+struct EffectItemData
+{
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+};
+
+class EffectItem
+{
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+
+    float GetMagnitude() const;
+};
+
+// src: PC_PDB_2019 0x14006d1d0
+float EffectItem::GetMagnitude() const
+{
+    unsigned int bits = pEffectSetting->data.iFlags;
     unsigned char bit = (unsigned char)(bits >> 10);
     if (bit & 1)
         return 0.0f;
-    return self->value;
+    return data.fMagnitude;
 }
 }   // namespace f4m_14006d1d0
 
@@ -157,25 +198,42 @@ bool Effect::SetMagnitude(float magnitude)
 
 // @f4 0x14006d230
 namespace f4m_14006d230 {
-struct Flags70 {
-    char pad[0x70];
-    unsigned int bits;
-};
-
-struct Self {
-    char pad0[4];
-    int value;
-    char pad1[8];
-    Flags70* flags;
-};
-
-int FUN_14006d230(Self* self)
+class EffectSetting
 {
-    unsigned int bits = self->flags->bits;
+public:
+    struct EffectSettingData
+    {
+        unsigned int iFlags;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+};
+
+struct EffectItemData
+{
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+};
+
+class EffectItem
+{
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+
+    int GetArea() const;
+};
+
+// src: PC_PDB_2019 0x14006d230
+int EffectItem::GetArea() const
+{
+    unsigned int bits = pEffectSetting->data.iFlags;
     unsigned char bit = (unsigned char)(bits >> 11);
     if (bit & 1)
         return 0;
-    return self->value;
+    return data.iArea;
 }
 }   // namespace f4m_14006d230
 
@@ -218,25 +276,42 @@ bool Effect::SetArea(int32_t area)
 
 // @f4 0x14006d290
 namespace f4m_14006d290 {
-struct Flags70 {
-    char pad[0x70];
-    unsigned int bits;
-};
-
-struct Self {
-    char pad0[8];
-    int value;
-    char pad1[4];
-    Flags70* flags;
-};
-
-int FUN_14006d290(Self* self)
+class EffectSetting
 {
-    unsigned int bits = self->flags->bits;
+public:
+    struct EffectSettingData
+    {
+        unsigned int iFlags;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+};
+
+struct EffectItemData
+{
+    float fMagnitude;
+    int iArea;
+    int iDuration;
+};
+
+class EffectItem
+{
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+
+    int GetDuration() const;
+};
+
+// src: PC_PDB_2019 0x14006d290
+int EffectItem::GetDuration() const
+{
+    unsigned int bits = pEffectSetting->data.iFlags;
     unsigned char bit = (unsigned char)(bits >> 9);
     if (bit & 1)
         return 0;
-    return self->value;
+    return data.iDuration;
 }
 }   // namespace f4m_14006d290
 
@@ -427,65 +502,86 @@ void SetMemberHandle(void* self, void* handle)
 
 // @f4 0x14006d480
 namespace f4m_14006d480 {
-struct MemoryManager;
-struct LocalizedString;
-struct FormatArgument;
-struct FormatVariable;
+class DynamicMemoryManagementPol;
 
-struct GameString
+template <typename CharT, int N, typename AllocPol>
+class BSStringT
 {
-    char* text;
-    uint16_t length;
-    uint16_t capacity;
+public:
+    CharT* pData;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+
+    bool Set(const CharT* apText, unsigned __int64 auiLen);
 };
 
-struct MessageData
+class BSFixedStringCS
 {
-    void* vtable;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint8_t formType;
-    uint8_t formVersion;
-    uint16_t formState;
-    void* owner;
-    uint8_t messageFields[0x178];
-    LocalizedString* description;
+public:
+    void* pData;
 };
 
-struct Message
+class BGSLocalizedString
 {
-    void* vtable;
-    void* form;
-    MessageData* data;
+public:
+    BSFixedStringCS StringData;
+
+    const char* QString() const;
 };
 
-struct MessageFormatContext
+class EffectSetting
+{
+public:
+    char pad00[0x198];
+    BGSLocalizedString strMagicItemDescription;
+};
+
+class EffectItem
+{
+public:
+    char pad00[0x10];
+    EffectSetting* pEffectSetting;
+
+    void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol>& arBuffer,
+                        const char* apBeginTagFormat, const char* apEndTagFormat,
+                        float aCalcedMagnitude, float aCalcedDuration);
+};
+
+namespace {
+struct EffectItemReplaceTagsFunc
 {
     void* scratch;
     uint32_t scratchCount;
-    Message* message;
-    const FormatArgument* arguments;
-    const FormatVariable* variables;
-    float firstValue;
-    float secondValue;
+    EffectItem* pEffectItem;
+    const char* pBeginTagFormat;
+    const char* pEndTagFormat;
+    float fCalcedMagnitude;
+    float fCalcedDuration;
 
-    MessageFormatContext(Message* source, const FormatArgument* args, const FormatVariable* vars,
-                         float first, float second)
-        : scratch(0), scratchCount(0), message(source), arguments(args), variables(vars),
-          firstValue(first), secondValue(second)
+    EffectItemReplaceTagsFunc(EffectItem* apEffectItem, const char* apBeginTagFormat,
+                              const char* apEndTagFormat, float aCalcedMagnitude,
+                              float aCalcedDuration)
+        : scratch(0), scratchCount(0), pEffectItem(apEffectItem),
+          pBeginTagFormat(apBeginTagFormat), pEndTagFormat(apEndTagFormat),
+          fCalcedMagnitude(aCalcedMagnitude), fCalcedDuration(aCalcedDuration)
     {
     }
+};
+}
+
+class MemoryManager
+{
+public:
+    static void UpdateInitState(char* apInstance, unsigned int* apInitState);
+    void Deallocate(void* apMemory, bool abAligned);
 };
 
 extern __declspec(thread) int32_t DAT_146a8c9c0;
 extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
+extern unsigned int DAT_1438cce00;
 
-const char* FUN_1401b2e10(LocalizedString** description);
-bool FUN_140044040(GameString* result, const char* text, size_t length);
-void FUN_14006da50(GameString* result, MessageFormatContext* context);
-void FUN_141b0f450(MemoryManager* manager, int32_t* state);
-void FUN_141b0f2e0(MemoryManager* manager, void* memory, bool aligned);
+template <typename T>
+void ReplaceTagsWithText(BSStringT<char, -1, DynamicMemoryManagementPol>& arBuffer, T& arFunc);
 
 struct AllocationContextScope
 {
@@ -503,22 +599,23 @@ struct AllocationContextScope
     }
 };
 
-void FUN_14006d480(Message* message, GameString* result, const FormatArgument* arguments,
-                   const FormatVariable* variables, float firstValue, float secondValue)
+// src: PC_PDB_2019 0x14006d480
+void EffectItem::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol>& arBuffer,
+                                const char* apBeginTagFormat, const char* apEndTagFormat,
+                                float aCalcedMagnitude, float aCalcedDuration)
 {
-
     AllocationContextScope scope;
     scope.Enter(0x5c);
-    MessageFormatContext context(message, arguments, variables, firstValue, secondValue);
-    FUN_140044040(result, FUN_1401b2e10(&message->data->description), 0);
-    FUN_14006da50(result, &context);
+    EffectItemReplaceTagsFunc context(this, apBeginTagFormat, apEndTagFormat, aCalcedMagnitude, aCalcedDuration);
+    arBuffer.Set(pEffectSetting->strMagicItemDescription.QString(), 0);
+    ReplaceTagsWithText(arBuffer, context);
     if (void* scratch = context.scratch)
     {
         if (DAT_1438cce00 != 2)
         {
-            FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
         }
-        FUN_141b0f2e0(&DAT_1438cc980, scratch, false);
+        DAT_1438cc980.Deallocate(scratch, false);
     }
     scope.Leave();
 }
@@ -526,72 +623,100 @@ void FUN_14006d480(Message* message, GameString* result, const FormatArgument* a
 
 // @f4 0x14006d570
 namespace f4m_14006d570 {
-struct Settings_14006d570 {
+namespace MagicSystem {
+enum CastingType : int;
+enum Delivery : int;
+}
+
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        unsigned int iFlags;                 // 0x00
+        float fBaseCost;                     // 0x04
+        char pad08[0x80 - 0x08];
+        MagicSystem::CastingType eCastingType; // 0x80
+        MagicSystem::Delivery eDelivery;       // 0x84
+    };
+
     char pad00[0x70];
-    uint32_t flags;             // 0x70
-    float value;                // 0x74
-    char pad78[0xf0 - 0x78];
-    int modeA;                  // 0xf0
-    int modeB;                  // 0xf4
+    EffectSettingData data;
 
-    bool Bit(int n) const { return (flags >> n) & 1; }
-    static int GetModeA(const Settings_14006d570* p) { return p ? p->modeA : 3; }
-    static int GetModeB(const Settings_14006d570* p) { return p ? p->modeB : 5; }
+    bool Bit(int n) const { return (data.iFlags >> n) & 1; }
 };
 
-struct Params_14006d570 {
-    float x;                    // 0x00
-    int y;                      // 0x04
-    int z;                      // 0x08
-    char pad0c[4];
-    Settings_14006d570* settings;   // 0x10
-    float result;               // 0x18
-
-    void FUN_14006d570();
-    int ModeA() const { Settings_14006d570* s = settings; return s ? s->modeA : 3; }
-    int ModeB() const { Settings_14006d570* s = settings; return s ? s->modeB : 5; }
+struct EffectItemData
+{
+    float fMagnitude;           // 0x00
+    int iArea;                  // 0x04
+    int iDuration;              // 0x08
 };
 
-float FUN_140665c90(float value, int y, int z, float x, bool modeB, bool modeA);
+class EffectItem
+{
+public:
+    EffectItemData data;        // 0x00
+    EffectSetting* pEffectSetting; // 0x10
+    float fRawCost;             // 0x18
 
-void Params_14006d570::FUN_14006d570()
+private:
+    void RecalculateRawCost();
+    int ModeA() const { EffectSetting* s = pEffectSetting; return s ? (int)s->data.eCastingType : 3; }
+    int ModeB() const { EffectSetting* s = pEffectSetting; return s ? (int)s->data.eDelivery : 5; }
+};
+
+class MagicFormulas
+{
+public:
+    static float GetMagicEffectCost(float, int, int, float, bool, bool);
+};
+
+// src: PC_PDB_2019 0x14006d570
+void EffectItem::RecalculateRawCost()
 {
     int a = ModeA();
-    Settings_14006d570* p = settings;
+    EffectSetting* p = pEffectSetting;
     int b = ModeB();
-    float fx = p->Bit(10) ? 0.0f : x;
-    int fz = p->Bit(9) ? 0 : z;
-    int fy = p->Bit(11) ? 0 : y;
-    result = FUN_140665c90(p->value, fy, fz, fx, b == 2, a == 2);
+    float fx = p->Bit(10) ? 0.0f : data.fMagnitude;
+    int fz = p->Bit(9) ? 0 : data.iDuration;
+    int fy = p->Bit(11) ? 0 : data.iArea;
+    fRawCost = MagicFormulas::GetMagicEffectCost(p->data.fBaseCost, fy, fz, fx, b == 2, a == 2);
 }
 }   // namespace f4m_14006d570
 
 // @f4 0x14006d610
 namespace f4m_14006d610 {
-struct EffectSetting;
+class EffectSetting;
 
-struct EffectValues
+struct EffectItemData
 {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-    EffectSetting* setting;
-    float cost;
-
-    void FUN_14006d570();
-    void FUN_14006d610(EffectSetting* effect, float newMagnitude,
-                       uint32_t newDuration, uint32_t newArea);
+    float fMagnitude;
+    int iArea;
+    int iDuration;
 };
 
-void EffectValues::FUN_14006d610(EffectSetting* effect, float newMagnitude,
-                                 uint32_t newDuration, uint32_t newArea)
+class EffectItem
 {
-    setting = effect;
-    FUN_14006d570();
-    magnitude = newMagnitude;
-    area = newArea;
-    duration = newDuration;
-    FUN_14006d570();
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
+
+private:
+    void RecalculateRawCost();
+    void Initialize(EffectSetting* apEffectSetting, float afMagnitude, int aiDuration, int aiArea);
+};
+
+// src: PC_PDB_2019 0x14006d610
+void EffectItem::Initialize(EffectSetting* apEffectSetting, float afMagnitude, int aiDuration, int aiArea)
+{
+    pEffectSetting = apEffectSetting;
+    RecalculateRawCost();
+    data.fMagnitude = afMagnitude;
+    data.iArea = aiArea;
+    data.iDuration = aiDuration;
+    RecalculateRawCost();
 }
 }   // namespace f4m_14006d610
 

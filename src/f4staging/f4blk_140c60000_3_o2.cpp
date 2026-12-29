@@ -282,21 +282,18 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
 
 // @f4 0x140c63250
 namespace f4m_140c63250 {
-// addr: 0x140c632f0
+class MagicItem;
+class TESObjectREFR;
 
-class TESObjectREFR_140c632f0;
-class Actor_140c632f0;
+namespace MagicSystem {
+enum SpellType : int;
+}   // namespace MagicSystem
 
-enum SpellType_140c632f0
-{
-    kAddiction = 4
-};
-
-// src: PC_PDB_2019 (MagicItem_140c632f0, reduced): slot 103 returns the spell type
-class MagicItem_140c632f0
+// src: PC_PDB_2019 (MagicItem, reduced): slot 103 returns the spell type
+class MagicItem
 {
 public:
-    virtual ~MagicItem_140c632f0();
+    virtual ~MagicItem();
     virtual void VirtualSlot01();
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
@@ -399,16 +396,17 @@ public:
     virtual void VirtualSlot100();
     virtual void VirtualSlot101();
     virtual void VirtualSlot102();
-    virtual SpellType_140c632f0 GetSpellType() const;
+    virtual MagicSystem::SpellType GetSpellType() const;
 
-    bool FUN_1400779a0() const;
+    bool IsPermanent() const;
 };
 
-// src: PC_PDB_2019 (QuickReleaseParameters_140c632f0)
-struct QuickReleaseParameters_140c632f0
+namespace MagicUtilities {
+// src: PC_PDB_2019 (MagicUtilities::QuickReleaseParameters)
+struct QuickReleaseParameters
 {
-    MagicItem_140c632f0* pSpell;          // 00
-    TESObjectREFR_140c632f0* pTarget;     // 08
+    MagicItem* pSpell;          // 00
+    TESObjectREFR* pTarget;     // 08
     void* pSource;              // 10
     void* pData;                // 18
     uint32_t uiFlags;           // 20
@@ -421,19 +419,20 @@ struct QuickReleaseParameters_140c632f0
     bool bUnk06 : 1;
     bool bUnk07 : 1;
 };
+}   // namespace MagicUtilities
 
-// src: PC_PDB_2019 (TESObjectREFR_140c632f0, reduced)
-class TESObjectREFR_140c632f0
+// src: PC_PDB_2019 (TESObjectREFR, reduced)
+class TESObjectREFR
 {
 public:
-    void FUN_140402270(const QuickReleaseParameters_140c632f0& params);
+    void QuickRelease(const MagicUtilities::QuickReleaseParameters& params);
 };
 
-// src: PC_PDB_2019 (MagicCaster_140c632f0, reduced)
-class MagicCaster_140c632f0
+// src: PC_PDB_2019 (MagicCaster, reduced)
+class MagicCaster
 {
 public:
-    virtual ~MagicCaster_140c632f0();
+    virtual ~MagicCaster();
     virtual void VirtualSlot01();
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
@@ -447,14 +446,13 @@ public:
     virtual void VirtualSlot11();
     virtual void VirtualSlot12();
     virtual void VirtualSlot13();
-    // src: reasoned name: returns the reference doing the casting
-    virtual TESObjectREFR_140c632f0* GetCasterObjectReference(Actor_140c632f0** appActor) const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor** appActor) const;
 
-    void FUN_140c63250(MagicItem_140c632f0* apSpell, bool abLoadCast);
+    void CastAbility(MagicItem* apSpell, bool abLoadCast);
 };
 
 // The cast settings gathered before the spell is checked; only the flag bits are known.
-struct CastFlags_140c632f0
+struct CastFlags
 {
     uint8_t pad00[0x1a];
     bool bLoadCast : 1;         // 1a
@@ -462,21 +460,21 @@ struct CastFlags_140c632f0
     bool bNoProjectile : 1;
 };
 
-// src: PC_PDB_2019 0x140c632f0
-void MagicCaster_140c632f0::FUN_140c63250(MagicItem_140c632f0* apSpell, bool abLoadCast)
+// src: PC_PDB_2019 0x140c63250
+void MagicCaster::CastAbility(MagicItem* apSpell, bool abLoadCast)
 {
-    CastFlags_140c632f0 flags;
+    CastFlags flags;
     flags.bLoadCast = abLoadCast;
     flags.bNoHitEffect = false;
     flags.bNoProjectile = false;
     if (apSpell)
     {
-        if (apSpell->FUN_1400779a0() && apSpell->GetSpellType() == kAddiction)
+        if (apSpell->IsPermanent() && static_cast<int>(apSpell->GetSpellType()) == 4)
         {
-            TESObjectREFR_140c632f0* pCaster = GetCasterObjectReference(0);
+            TESObjectREFR* pCaster = GetCasterObjectReference(0);
             if (pCaster)
             {
-                QuickReleaseParameters_140c632f0 params;
+                MagicUtilities::QuickReleaseParameters params;
                 params.pSpell = apSpell;
                 params.pTarget = 0;
                 params.pSource = 0;
@@ -492,7 +490,7 @@ void MagicCaster_140c632f0::FUN_140c63250(MagicItem_140c632f0* apSpell, bool abL
                 params.bUnk05 = false;
                 params.bUnk06 = false;
                 params.bUnk07 = false;
-                pCaster->FUN_140402270(params);
+                pCaster->QuickRelease(params);
             }
         }
     }
@@ -501,21 +499,20 @@ void MagicCaster_140c632f0::FUN_140c63250(MagicItem_140c632f0* apSpell, bool abL
 
 // @f4 0x140c632f0
 namespace f4m_140c632f0 {
-// addr: 0x140c632f0
 
-class TESObjectREFR_140c632f0;
-class Actor_140c632f0;
+class TESObjectREFR;
+class TESBoundObject;
 
-enum SpellType_140c632f0
+namespace MagicSystem
 {
-    kAddiction = 10
-};
+    enum SpellType : int;
+}
 
-// src: PC_PDB_2019 (MagicItem_140c632f0, reduced): slot 103 returns the spell type
-class MagicItem_140c632f0
+// src: PC_PDB_2019 (MagicItem, reduced): slot 103 returns the spell type
+class MagicItem
 {
 public:
-    virtual ~MagicItem_140c632f0();
+    virtual ~MagicItem();
     virtual void VirtualSlot01();
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
@@ -618,20 +615,22 @@ public:
     virtual void VirtualSlot100();
     virtual void VirtualSlot101();
     virtual void VirtualSlot102();
-    virtual SpellType_140c632f0 GetSpellType() const;
+    virtual MagicSystem::SpellType GetSpellType() const;
 
-    bool FUN_1400779a0() const;
+    bool IsPermanent() const;
 };
 
-// src: PC_PDB_2019 (QuickReleaseParameters_140c632f0)
-struct QuickReleaseParameters_140c632f0
+// src: PC_PDB_2019 (MagicUtilities::QuickReleaseParameters)
+namespace MagicUtilities
 {
-    MagicItem_140c632f0* pSpell;          // 00
-    TESObjectREFR_140c632f0* pTarget;     // 08
-    void* pSource;              // 10
-    void* pData;                // 18
-    uint32_t uiFlags;           // 20
-    bool bLoadCast : 1;         // 24
+struct QuickReleaseParameters
+{
+    MagicItem* pSpell;                                                  // 00
+    TESObjectREFR* pTarget;                                             // 08
+    TESBoundObject* pSource;                                            // 10
+    void (*pSuccessCallback)(MagicItem&, TESObjectREFR*, unsigned int); // 18
+    unsigned int SuccessCallbackPayload;                                // 20
+    bool LoadCast : 1;                                                  // 24
     bool bNoHitEffect : 1;
     bool bNoProjectile : 1;
     bool bUnk03 : 1;
@@ -640,19 +639,20 @@ struct QuickReleaseParameters_140c632f0
     bool bUnk06 : 1;
     bool bUnk07 : 1;
 };
+}
 
-// src: PC_PDB_2019 (TESObjectREFR_140c632f0, reduced)
-class TESObjectREFR_140c632f0
+// src: PC_PDB_2019 (TESObjectREFR, reduced)
+class TESObjectREFR
 {
 public:
-    void FUN_140402270(const QuickReleaseParameters_140c632f0& params);
+    void QuickRelease(const MagicUtilities::QuickReleaseParameters& arParams);
 };
 
-// src: PC_PDB_2019 (MagicCaster_140c632f0, reduced)
-class MagicCaster_140c632f0
+// src: PC_PDB_2019 (MagicCaster, reduced)
+class MagicCaster
 {
 public:
-    virtual ~MagicCaster_140c632f0();
+    virtual ~MagicCaster();
     virtual void VirtualSlot01();
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
@@ -666,10 +666,9 @@ public:
     virtual void VirtualSlot11();
     virtual void VirtualSlot12();
     virtual void VirtualSlot13();
-    // src: reasoned name: returns the reference doing the casting
-    virtual TESObjectREFR_140c632f0* GetCasterObjectReference(Actor_140c632f0** appActor) const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor** appActor) const;
 
-    void FUN_140c632f0(MagicItem_140c632f0* apSpell, bool abLoadCast);
+    void CastAddiction(MagicItem* apSpell, bool abLoadCast);
 };
 
 // The cast settings gathered before the spell is checked; only the flag bits are known.
@@ -682,7 +681,7 @@ struct CastFlags_140c632f0
 };
 
 // src: PC_PDB_2019 0x140c632f0
-void MagicCaster_140c632f0::FUN_140c632f0(MagicItem_140c632f0* apSpell, bool abLoadCast)
+void MagicCaster::CastAddiction(MagicItem* apSpell, bool abLoadCast)
 {
     CastFlags_140c632f0 flags;
     flags.bLoadCast = abLoadCast;
@@ -690,18 +689,18 @@ void MagicCaster_140c632f0::FUN_140c632f0(MagicItem_140c632f0* apSpell, bool abL
     flags.bNoProjectile = false;
     if (apSpell)
     {
-        if (apSpell->FUN_1400779a0() && apSpell->GetSpellType() == kAddiction)
+        if (apSpell->IsPermanent() && static_cast<int>(apSpell->GetSpellType()) == 10)
         {
-            TESObjectREFR_140c632f0* pCaster = GetCasterObjectReference(0);
+            TESObjectREFR* pCaster = GetCasterObjectReference(0);
             if (pCaster)
             {
-                QuickReleaseParameters_140c632f0 params;
+                MagicUtilities::QuickReleaseParameters params;
                 params.pSpell = apSpell;
                 params.pTarget = 0;
                 params.pSource = 0;
-                params.uiFlags = 0;
-                params.pData = 0;
-                params.bLoadCast = flags.bLoadCast;
+                params.SuccessCallbackPayload = 0;
+                params.pSuccessCallback = 0;
+                params.LoadCast = flags.bLoadCast;
                 params.bNoHitEffect = flags.bNoHitEffect;
                 params.bNoProjectile = flags.bNoProjectile;
                 params.bNoHitEffect = false;
@@ -711,7 +710,7 @@ void MagicCaster_140c632f0::FUN_140c632f0(MagicItem_140c632f0* apSpell, bool abL
                 params.bUnk05 = false;
                 params.bUnk06 = false;
                 params.bUnk07 = false;
-                pCaster->FUN_140402270(params);
+                pCaster->QuickRelease(params);
             }
         }
     }
@@ -792,27 +791,69 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
 
 // @f4 0x140c63450
 namespace f4m_140c63450 {
-void FUN_140c63ac0(char*, float, uint32_t*, char*, uint8_t, uint8_t);
+class MagicItem;
+class TESBoundObject;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c63450(char* arg0, char* arg1, char* arg2, uint8_t arg3)
+class MagicCaster
 {
-    uint32_t out1;
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<char**>((arg0 + 0x28)) = arg1;
-        (*reinterpret_cast<void (***)(char*)>(arg0))[21](arg0);
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 0;
-        (*reinterpret_cast<void (***)(char*, char*)>(arg0))[17](arg0, arg1);
-        out1 = 0x0;
-        FUN_140c63ac0(arg0, 0.0f, &out1, arg2, arg3, 0x0);
+public:
+    enum State : int
+    {
+        NO_SPELL = 0
+    };
+
+    virtual ~MagicCaster();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void SetCurrentSpellImpl(MagicItem*);
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void SetCastingTimerForCharge();
+
+    bool FindTargets(float, unsigned int&, TESBoundObject*, bool, bool);
+    void CastWornEnchantment(MagicItem* apSpell, TESBoundObject* apSource, bool abLoadCast);
+
+    char pad08[0x20];
+    MagicItem* pCurrentSpell;
+    State eState;
+};
+
+// src: PC_PDB_2019 0x140c63450
+void MagicCaster::CastWornEnchantment(MagicItem* apSpell, TESBoundObject* apSource, bool abLoadCast)
+{
+    unsigned int uiTargetCount;
+    if (apSpell != nullptr)
+    {
+        pCurrentSpell = apSpell;
+        SetCastingTimerForCharge();
+        eState = NO_SPELL;
+        SetCurrentSpellImpl(apSpell);
+        uiTargetCount = 0;
+        FindTargets(0.0f, uiTargetCount, apSource, abLoadCast, false);
     }
 }
 }   // namespace f4m_140c63450
 
 // @f4 0x140c63700
 namespace f4m_140c63700 {
+class EffectSetting;
+class BGSSoundDescriptorForm;
+
 namespace MagicSystem
 {
     enum CannotCastReason : int
@@ -828,21 +869,156 @@ namespace MagicSystem
         NOCAST_SHOUTWHILERECOVERING = 8,
         NOCAST_CUSTOMREASON_START = 100
     };
+
+    enum SpellType : int;
+
+    float GetMagicCasterTargetUpdateInterval();
+    BGSSoundDescriptorForm* GetMagicFailureSound(SpellType);
+    const char* GetCannotCastString(CannotCastReason);
 }
 
-struct BSSoundHandle;
+namespace SendHUDMessage
+{
+    void ShowHUDMessage(const char*, const char*, bool, bool);
+}
 
-struct Object6;
-struct MagicCaster_140c544a0;
-struct CastCaster;
+class MagicItem
+{
+public:
+    virtual ~MagicItem();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot85();
+    virtual void VirtualSlot86();
+    virtual void VirtualSlot87();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot89();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot91();
+    virtual void VirtualSlot92();
+    virtual void VirtualSlot93();
+    virtual void VirtualSlot94();
+    virtual void VirtualSlot95();
+    virtual void VirtualSlot96();
+    virtual void VirtualSlot97();
+    virtual void VirtualSlot98();
+    virtual void VirtualSlot99();
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot101();
+    virtual void VirtualSlot102();
+    virtual MagicSystem::SpellType GetSpellType() const;
+    virtual void VirtualSlot104();
+    virtual void VirtualSlot105();
+    virtual void VirtualSlot106();
+    virtual void VirtualSlot107();
+    virtual void VirtualSlot108();
+    virtual void VirtualSlot109();
+    virtual void VirtualSlot110();
+    virtual void VirtualSlot111();
+    virtual void VirtualSlot112();
+    virtual bool VirtualSlot113() const;
+
+    EffectSetting* GetAVEffect();
+};
+
+struct BSSoundHandle
+{
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
+
+    bool Stop();
+};
 
 class MagicCaster
 {
 public:
     enum State : int
     {
-        FIND_TARGETS = 6,
-        RELEASE = 5
+        RELEASE = 5,
+        FIND_TARGETS = 6
     };
 
     virtual ~MagicCaster();
@@ -854,11 +1030,11 @@ public:
     virtual void StartReadyImpl();
     virtual void StartCastImpl();
     virtual void FinishCastImpl();
-    virtual void InterruptCastImpl(int8_t);
+    virtual void InterruptCastImpl(bool);
     virtual void SpellCast(bool, unsigned int, MagicItem*);
-    virtual bool CheckCast(MagicItem*, bool, float&, MagicSystem::CannotCastReason&, bool);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
     virtual void GetCasterStatsObject();
-    virtual Actor* GetCasterAsActor();
+    virtual Actor* GetCasterAsActor() const;
     virtual void GetCasterObjectReference();
     virtual void GetMagicNode();
     virtual void ClearMagicNode();
@@ -868,9 +1044,13 @@ public:
     virtual void SetSkipCheckCast();
     virtual void SetCastingTimerForCharge();
     virtual void GetCastingSource();
-    virtual bool GetIsDualCasting();
+    virtual bool GetIsDualCasting() const;
 
-    bool FUN_140c63700(TESBoundObject* apSource, bool abPlayReleaseSound);
+    void FinishCast();
+    bool FindTargets(float, unsigned int&, TESBoundObject*, bool, bool);
+    void PlayReleaseSound(MagicItem*);
+    void InterruptCast(bool);
+    bool ReleaseCast(TESBoundObject* apSource, bool abPlayReleaseSound);
 
     BSTArray<BSSoundHandle, BSTArrayHeapAllocator> hSounds;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDesiredTarget;
@@ -885,77 +1065,62 @@ public:
 
 extern void* DAT_1459d6fd0;
 
-void FUN_140c66750(MagicCaster_140c544a0*);
-void FUN_141ac8110(void*);
-bool FUN_140c63ac0(MagicCaster*, float, unsigned int&, TESBoundObject*, bool, bool);
-void FUN_140c67cf0(MagicCaster*, MagicItem*);
-float FUN_14007ba80(void);
-Object6* FUN_140078040(void*);
-TESForm* FUN_14007b8c0(unsigned int);
-struct BSSoundHandle { unsigned int soundID; bool assumeSuccess; unsigned int state; };
-BSSoundHandle* FUN_140da9650(Actor*, BSSoundHandle*, TESForm*, bool);
-const char* FUN_14007ba90(MagicSystem::CannotCastReason);
-void FUN_140ae1e90(const char*, const char*, bool, bool);
-void FUN_140c63910(CastCaster*, bool);
+// original: BSSoundHandle Actor::PlayASound(const BGSSoundDescriptorForm &, bool)
+BSSoundHandle* PlayASound_Actor(Actor* apActor, BSSoundHandle* apResult, const BGSSoundDescriptorForm& arSound, bool abOneShot);
 
-typedef unsigned int (*MagicItemSpellTypeFunction)(MagicItem*);
-typedef bool (*MagicItemFlagFunction)(MagicItem*);
-
-
-bool MagicCaster::FUN_140c63700(TESBoundObject* apSource, bool abPlayReleaseSound)
+// src: PC_PDB_2019 0x140c63700
+bool MagicCaster::ReleaseCast(TESBoundObject* apSource, bool abPlayReleaseSound)
 {
     bool success = true;
     MagicItem* spell = this->pCurrentSpell;
     if (spell == nullptr)
     {
-        FUN_140c66750(reinterpret_cast<MagicCaster_140c544a0*>(this));
+        FinishCast();
         success = false;
     }
     else
     {
-        FUN_141ac8110(static_cast<uint8_t*>(hSounds.data) + 0x10);
+        reinterpret_cast<BSSoundHandle*>(static_cast<uint8_t*>(hSounds.data) + 0x10)->Stop();
 
         bool release = eState != FIND_TARGETS;
         eState = RELEASE;
         MagicSystem::CannotCastReason ereason = MagicSystem::NOCAST_OK;
         float feffectStrength = 1.0f;
 
-        bool canCast = CheckCast(spell, GetIsDualCasting(), feffectStrength, ereason, false) ||
+        bool canCast = CheckCast(spell, GetIsDualCasting(), &feffectStrength, &ereason, false) ||
             (!release && ereason == MagicSystem::NOCAST_SHOUTWHILERECOVERING);
         union { unsigned int uitargetCount; BSSoundHandle soundHandle; };
         uitargetCount = 0;
-        if (canCast && FUN_140c63ac0(this, feffectStrength, uitargetCount, apSource, false, false))
+        if (canCast && FindTargets(feffectStrength, uitargetCount, apSource, false, false))
         {
             if (release)
             {
                 SpellCast(true, uitargetCount, spell);
                 if (abPlayReleaseSound)
-                    FUN_140c67cf0(this, spell);
+                    PlayReleaseSound(spell);
                 float timer = fCastingTimer;
-                fNextTargetUpdate = timer + FUN_14007ba80();
+                fNextTargetUpdate = timer + MagicSystem::GetMagicCasterTargetUpdateInterval();
             }
         }
         else
         {
             Actor* caster = GetCasterAsActor();
-            Object6* effect = FUN_140078040(spell);
-            uint8_t* vtable = *reinterpret_cast<uint8_t**>(spell);
-            unsigned int spellType = (*reinterpret_cast<MagicItemSpellTypeFunction*>(vtable + 0x338))(spell);
-            bool isShout = spellType == 8;
+            EffectSetting* effect = spell->GetAVEffect();
+            MagicSystem::SpellType spellType = spell->GetSpellType();
+            bool isShout = static_cast<int>(spellType) == 8;
             if (caster && effect && !isShout)
             {
-                TESForm* sound = FUN_14007b8c0(spellType);
+                BGSSoundDescriptorForm* sound = MagicSystem::GetMagicFailureSound(spellType);
                 if (sound)
-                    FUN_140da9650(caster, new (&soundHandle) BSSoundHandle, sound, true);
+                    PlayASound_Actor(caster, new (&soundHandle) BSSoundHandle, *sound, true);
             }
-            const char* message = FUN_14007ba90(ereason);
+            const char* message = MagicSystem::GetCannotCastString(ereason);
             if (caster && caster == DAT_1459d6fd0)
             {
-                if (!isShout || (*reinterpret_cast<MagicItemFlagFunction*>(
-                    *reinterpret_cast<uint8_t**>(spell) + 0x388))(spell))
-                    FUN_140ae1e90(message, nullptr, true, true);
+                if (!isShout || spell->VirtualSlot113())
+                    SendHUDMessage::ShowHUDMessage(message, nullptr, true, true);
             }
-            FUN_140c63910(reinterpret_cast<CastCaster*>(this), true);
+            InterruptCast(true);
             success = false;
         }
     }
@@ -965,26 +1130,55 @@ bool MagicCaster::FUN_140c63700(TESBoundObject* apSource, bool abPlayReleaseSoun
 
 // @f4 0x140c63910
 namespace f4m_140c63910 {
-void FUN_141ac8110(char*);
-void FUN_140c66750(char*);
+class MagicItem;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c63910(char* arg0)
+struct BSSoundHandle
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[9](arg0);
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
-        FUN_141ac8110((value4 + 0x8));
-        char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
-        FUN_141ac8110((value6 + 0x10));
-        char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
-        FUN_141ac8110((value8 + 0x20));
-        char* value10 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 9;
-        (*reinterpret_cast<void (***)(char*, uint32_t, uint32_t, uint32_t)>(arg0))[10](arg0, 0, 0, 0);
-        FUN_140c66750(arg0);
+    char pad00[0x8];
+    bool Stop();
+};
+
+class MagicCaster
+{
+public:
+    enum State : int
+    {
+        ERR_CANNOT_CAST = 9
+    };
+
+    virtual ~MagicCaster();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+
+    void FinishCast();
+    void InterruptCast(bool abRefund);
+
+    BSTArray<BSSoundHandle, BSTArrayHeapAllocator> hSounds;
+    char pad20[0x8];
+    MagicItem* pCurrentSpell;
+    State eState;
+};
+
+// src: PC_PDB_2019 0x140c63910
+void MagicCaster::InterruptCast(bool abRefund)
+{
+    if (pCurrentSpell != nullptr)
+    {
+        InterruptCastImpl(abRefund);
+        reinterpret_cast<BSSoundHandle*>(static_cast<uint8_t*>(hSounds.data) + 0x8)->Stop();
+        reinterpret_cast<BSSoundHandle*>(static_cast<uint8_t*>(hSounds.data) + 0x10)->Stop();
+        reinterpret_cast<BSSoundHandle*>(static_cast<uint8_t*>(hSounds.data) + 0x20)->Stop();
+        eState = ERR_CANNOT_CAST;
+        SpellCast(false, 0, nullptr);
+        FinishCast();
     }
 }
 }   // namespace f4m_140c63910
@@ -992,109 +1186,375 @@ void FUN_140c63910(char* arg0)
 // @f4 0x140c63980
 namespace f4m_140c63980 {
 extern "C" float DAT_142c48d60;
-extern "C" bool FUN_1400779a0(void* target);
-extern "C" void FUN_140c66310(void* self, void* source);
-extern "C" bool FUN_140c6b9b0(void* object, void* target);
-extern "C" bool FUN_140c63ac0(void* self, float scale, int* state, void* data, bool flag, bool preserve);
-extern "C" void FUN_140c63910(void* self, int value);
-extern "C" bool FUN_140c63700(void* self, void* data, int value);
 
-struct SelfState_140c63980
+class TESBoundObject;
+
+class MagicItem
 {
-    void** unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-    uint32_t unk30;
-    uint32_t unk34;
-    float unk38;
-    uint32_t pad3c;
-    uint32_t unk40;
+public:
+    virtual ~MagicItem();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot85();
+    virtual void VirtualSlot86();
+    virtual void VirtualSlot87();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot89();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot91();
+    virtual void VirtualSlot92();
+    virtual void VirtualSlot93();
+    virtual void VirtualSlot94();
+    virtual void VirtualSlot95();
+    virtual void VirtualSlot96();
+    virtual void VirtualSlot97();
+    virtual void VirtualSlot98();
+    virtual void VirtualSlot99();
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot101();
+    virtual void VirtualSlot102();
+    virtual void VirtualSlot103();
+    virtual void VirtualSlot104();
+    virtual void VirtualSlot105();
+    virtual void VirtualSlot106();
+    virtual uint32_t GetDelivery() const;
+
+    bool IsPermanent() const;
 };
 
-struct CallParams_140c63980
+class MagicTarget
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    uint32_t unk20;
-    bool unk24;
+public:
+    bool IsSpellTarget(MagicItem*);
 };
 
-struct VTableObject_140c63980
+class TESObjectREFR
 {
-    void** unk00;
+public:
+    virtual ~TESObjectREFR();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot85();
+    virtual void VirtualSlot86();
+    virtual void VirtualSlot87();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot89();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot91();
+    virtual void VirtualSlot92();
+    virtual void VirtualSlot93();
+    virtual void VirtualSlot94();
+    virtual void VirtualSlot95();
+    virtual void VirtualSlot96();
+    virtual void VirtualSlot97();
+    virtual void VirtualSlot98();
+    virtual void VirtualSlot99();
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot101();
+    virtual void VirtualSlot102();
+    virtual void VirtualSlot103();
+    virtual void VirtualSlot104();
+    virtual void VirtualSlot105();
+    virtual void VirtualSlot106();
+    virtual void VirtualSlot107();
+    virtual void VirtualSlot108();
+    virtual void VirtualSlot109();
+    virtual void VirtualSlot110();
+    virtual void VirtualSlot111();
+    virtual void VirtualSlot112();
+    virtual void VirtualSlot113();
+    virtual void VirtualSlot114();
+    virtual void VirtualSlot115();
+    virtual void VirtualSlot116();
+    virtual void VirtualSlot117();
+    virtual void VirtualSlot118();
+    virtual void VirtualSlot119();
+    virtual void VirtualSlot120();
+    virtual void VirtualSlot121();
+    virtual void VirtualSlot122();
+    virtual void VirtualSlot123();
+    virtual void VirtualSlot124();
+    virtual MagicTarget* GetMagicTarget();
 };
 
-typedef void (__fastcall* SelfCallFn)(SelfState_140c63980* self);
-typedef void (__fastcall* SelfCallArgFn)(SelfState_140c63980* self, void* arg);
-typedef SelfState_140c63980* (__fastcall* SelfFetchFn)(SelfState_140c63980* self);
-typedef uint32_t (__fastcall* TargetCheckFn)(VTableObject_140c63980* target);
-typedef VTableObject_140c63980* (__fastcall* ProviderGetFn)(VTableObject_140c63980* provider);
-typedef void (__fastcall* CompletionFn)(void* target, void* provider, uint32_t arg);
-
-void FUN_140c63980(SelfState_140c63980* self, CallParams_140c63980* params)
+namespace MagicUtilities
 {
-    if (params->unk00 == 0)
+struct QuickReleaseParameters
+{
+    MagicItem* pSpell;                                                  // 00
+    TESObjectREFR* pTarget;                                             // 08
+    TESBoundObject* pSource;                                            // 10
+    void (*pSuccessCallback)(MagicItem&, TESObjectREFR*, unsigned int); // 18
+    unsigned int SuccessCallbackPayload;                                // 20
+    bool LoadCast;                                                      // 24
+};
+}
+
+class MagicCaster
+{
+public:
+    enum State : int
+    {
+        NO_SPELL = 0
+    };
+
+    virtual ~MagicCaster();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void SetCurrentSpellImpl(MagicItem*);
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void SetCastingTimerForCharge();
+
+    void SetDesiredTarget(TESObjectREFR*);
+    bool FindTargets(float, unsigned int&, TESBoundObject*, bool, bool);
+    void InterruptCast(bool);
+    bool ReleaseCast(TESBoundObject*, bool);
+    void ProcessQuickRelease(const MagicUtilities::QuickReleaseParameters& arParams);
+
+    char pad08[0x20];
+    MagicItem* pCurrentSpell;
+    State eState;
+    float fCastingTimer;
+    float fCurrentSpellCost;
+    float fMagnitudeOverride;
+    float fNextTargetUpdate;
+};
+
+// src: PC_PDB_2019 0x140c63980
+void MagicCaster::ProcessQuickRelease(const MagicUtilities::QuickReleaseParameters& arParams)
+{
+    if (arParams.pSpell == nullptr)
         return;
 
-    uint32_t zero = 0;
-    void* spell = params->unk00;
-    self->unk28 = spell;
-    if (spell != 0)
-        ((SelfCallFn)self->unk00[0x15])(self);
-    else {
-        self->unk40 = zero;
-        self->unk34 = zero;
-        self->unk38 = 1.0f;
-    }
-    self->unk30 = zero;
-    ((SelfCallArgFn)self->unk00[0x11])(self, spell);
-    FUN_140c66310(self, params->unk08);
-
-    void* provider = params->unk08;
-    if (FUN_1400779a0(params->unk00))
+    MagicItem* spell = arParams.pSpell;
+    pCurrentSpell = spell;
+    if (spell != nullptr)
+        SetCastingTimerForCharge();
+    else
     {
-        if (provider == 0)
+        fNextTargetUpdate = 0.0f;
+        fCastingTimer = 0.0f;
+        fCurrentSpellCost = 1.0f;
+    }
+    eState = NO_SPELL;
+    SetCurrentSpellImpl(spell);
+    SetDesiredTarget(arParams.pTarget);
+
+    TESObjectREFR* target = arParams.pTarget;
+    if (arParams.pSpell->IsPermanent())
+    {
+        if (target == nullptr)
         {
-            VTableObject_140c63980* targetObject = (VTableObject_140c63980*)params->unk00;
-            if (((TargetCheckFn)targetObject->unk00[0x6b])(targetObject) != 0)
+            if (arParams.pSpell->GetDelivery() != 0)
                 goto failure;
-            provider = ((SelfFetchFn)self->unk00[0xc])(self);
-            if (provider == 0)
+            target = GetCasterStatsObject();
+            if (target == nullptr)
                 goto failure;
         }
-        VTableObject_140c63980* providerObject = (VTableObject_140c63980*)provider;
-        void* candidate = ((ProviderGetFn)providerObject->unk00[0x7d])(providerObject);
-        if (candidate == 0)
+        MagicTarget* magicTarget = target->GetMagicTarget();
+        if (magicTarget == nullptr)
             goto failure;
-        if (FUN_140c6b9b0(candidate, params->unk00))
+        if (magicTarget->IsSpellTarget(arParams.pSpell))
             goto failure;
-        bool flag = params->unk24;
-        void* data = params->unk10;
+        bool loadCast = arParams.LoadCast;
+        TESBoundObject* source = arParams.pSource;
         float scale = DAT_142c48d60;
-        int state = (int)zero;
-        if (FUN_140c63ac0(self, scale, &state, data, flag, zero != 0))
+        unsigned int uiTargetCount = 0;
+        if (FindTargets(scale, uiTargetCount, source, loadCast, false))
             goto accepted;
         goto failure;
     }
     else
     {
-        if (!FUN_140c63700(self, params->unk10, 0))
+        if (!ReleaseCast(arParams.pSource, false))
             goto exit;
     }
 accepted:
-    {
-        CompletionFn completion = (CompletionFn)params->unk18;
-        if (completion != 0)
-            completion(params->unk00, provider, params->unk20);
-    }
+    if (arParams.pSuccessCallback != nullptr)
+        arParams.pSuccessCallback(*arParams.pSpell, target, arParams.SuccessCallbackPayload);
     goto exit;
 failure:
-    FUN_140c63910(self, 0);
+    InterruptCast(false);
 exit:
     ;
 }

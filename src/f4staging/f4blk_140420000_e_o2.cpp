@@ -435,8 +435,16 @@ void* FUN_14042e540(Queue* q) {
 
 // @f4 0x14042e5d0
 namespace f4m_14042e5d0 {
-// Does nothing (an empty override or callback).
-void FUN_14042e5d0()
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual void RestoreActorValue(const ActorValueInfo& arInfo, float afAmount);
+};
+
+// Base virtual method; does nothing.
+// src: PC_PDB_2019 0x14042e5d0
+void ActorValueOwner::RestoreActorValue(const ActorValueInfo& /*arInfo*/, float /*afAmount*/)
 {
 }
 }   // namespace f4m_14042e5d0
@@ -883,10 +891,15 @@ void FUN_14042ecd0(HashMap_14042ecd0* map, const uint32_t* key, void* value)
 // @f4 0x14042ed60
 namespace f4m_14042ed60 {
 class ActorValueInfo;
-class ActorValueOwner;
+
+class ActorValueOwner {
+public:
+    virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
+};
 
 // src: RTTI and CommonLibF4, ActorValueOwner::SetBaseActorValue, slot 0x04.
-extern "C" void FUN_14042ed60(ActorValueOwner*, const ActorValueInfo&, float)
+// src: PC_PDB_2019 0x14042ed60
+void ActorValueOwner::SetBaseActorValue(const ActorValueInfo& /*arInfo*/, float /*afValue*/)
 {
 }
 }   // namespace f4m_14042ed60

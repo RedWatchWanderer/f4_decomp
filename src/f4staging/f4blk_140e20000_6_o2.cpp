@@ -7,22 +7,20 @@
 
 // @f4 0x140e260a0
 namespace f4m_140e260a0 {
-// src: modding community (lock type)
-struct BSReadWriteLock {
+class BSReadWriteLock {
+public:
+    __declspec(nothrow) void LockForWrite();
     __declspec(nothrow) void UnlockWrite();
 
-    uint32_t owningThread;
-    uint32_t lockState;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-__declspec(nothrow) void FUN_141b109b0(BSReadWriteLock* lock);
-
-// src: reasoned name (a scoped write lock)
 class WriteLockGuard {
 public:
     __declspec(nothrow) explicit WriteLockGuard(BSReadWriteLock* lock) : lock(lock)
     {
-        FUN_141b109b0(lock);
+        lock->LockForWrite();
     }
 
     __declspec(nothrow) ~WriteLockGuard()
@@ -36,76 +34,74 @@ private:
     BSReadWriteLock* lock;
 };
 
-// src: reasoned name (the thread's active allocation context)
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-// src: reasoned name (restores the thread's allocation context)
-class ScopedMemoryContext {
+class AutoMemContext {
 public:
-    __declspec(nothrow) explicit ScopedMemoryContext(uint32_t context)
-        : previousContext(DAT_146a8c9c0)
+    __declspec(nothrow) explicit AutoMemContext(uint32_t context)
+        : iOldMemContext(DAT_146a8c9c0)
     {
         DAT_146a8c9c0 = context;
     }
 
-    __declspec(nothrow) ~ScopedMemoryContext()
+    __declspec(nothrow) ~AutoMemContext()
     {
-        DAT_146a8c9c0 = previousContext;
+        DAT_146a8c9c0 = iOldMemContext;
     }
 
 private:
-    uint32_t previousContext;
+    uint32_t iOldMemContext;
 };
 
-// src: modding community (form ID layout)
-struct TESForm {
+class TESForm {
+public:
     void* unk00;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
-// src: reasoned name (a record keyed by form ID)
-struct FormEntry {
-    uint32_t formID;
+class ActorValueInfo : public TESForm {};
+
+struct ModifierTuple {
+    uint32_t First;
     uint32_t unk04;
     void* unk08;
 };
 
-// src: reasoned name (the heap array of form records)
-class FormEntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+class ModifierArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     class Iterator {
     public:
-        __declspec(nothrow) Iterator(FormEntry* entry) : entry(entry) {}
+        __declspec(nothrow) Iterator(ModifierTuple* pCurrent) : pCurrent(pCurrent) {}
         __declspec(nothrow) ~Iterator() {}
 
         __declspec(nothrow) bool operator!=(Iterator other) const
         {
-            return entry != other.entry;
+            return pCurrent != other.pCurrent;
         }
 
-        __declspec(nothrow) FormEntry* operator->() const { return entry; }
-        __declspec(nothrow) void operator++() { ++entry; }
+        __declspec(nothrow) ModifierTuple* operator->() const { return pCurrent; }
+        __declspec(nothrow) void operator++() { ++pCurrent; }
 
-        FormEntry* entry;
+        ModifierTuple* pCurrent;
     };
 
-    __declspec(nothrow) FormEntry* begin(uint32_t& count)
+    __declspec(nothrow) ModifierTuple* begin(uint32_t& count)
     {
         count = size;
         if (!count) {
             return 0;
         }
-        return static_cast<FormEntry*>(data);
+        return static_cast<ModifierTuple*>(data);
     }
 
-    __declspec(nothrow) FormEntry* end(uint32_t count)
+    __declspec(nothrow) ModifierTuple* end(uint32_t count)
     {
         if (!count) {
             return 0;
         }
-        return static_cast<FormEntry*>(data) + count;
+        return static_cast<ModifierTuple*>(data) + count;
     }
 
     __declspec(nothrow) bool hasNext(const Iterator* position, uint32_t count)
@@ -113,9 +109,9 @@ public:
         return position && *position != Iterator(end(count));
     }
 
-    __declspec(nothrow) FormEntry* erase(FormEntry* position, uint32_t& remaining)
+    __declspec(nothrow) ModifierTuple* erase(ModifierTuple* position, uint32_t& remaining)
     {
-        FormEntry* entries = static_cast<FormEntry*>(data);
+        ModifierTuple* entries = static_cast<ModifierTuple*>(data);
         const uint32_t index = static_cast<uint32_t>(position - entries);
         if (remaining == 1) {
             if (entries) {
@@ -124,37 +120,36 @@ public:
                 return 0;
             }
         } else {
-            MoveItems(entries, index, index + 1, remaining - index - 1, sizeof(FormEntry));
+            MoveItems(entries, index, index + 1, remaining - index - 1, sizeof(ModifierTuple));
             --size;
         }
         remaining = size;
         if (!remaining) {
             return 0;
         }
-        return static_cast<FormEntry*>(data) + index;
+        return static_cast<ModifierTuple*>(data) + index;
     }
 };
 
-// src: reasoned name (the write lock protects the record arrays)
-class FormEntryCollection {
+class ActorValueStorage {
 public:
-    void FUN_140e260a0(const TESForm* form);
+    void DeleteModifiers(const ActorValueInfo& arInfo);
 
 private:
-    FormEntryArray otherEntries;
-    FormEntryArray entries;
-    BSReadWriteLock lock;
+    ModifierArray BaseValuesA;
+    ModifierArray ModifiersA;
+    BSReadWriteLock AVLock;
 };
 
-// src: reasoned behavior (erase every entry with the form's ID)
-void FormEntryCollection::FUN_140e260a0(const TESForm* form)
+// src: PC_PDB_2019 0x140e260a0
+void ActorValueStorage::DeleteModifiers(const ActorValueInfo& arInfo)
 {
-    WriteLockGuard guard(&lock);
-    ScopedMemoryContext memoryGuard(101);
+    WriteLockGuard locker(&AVLock);
+    AutoMemContext tempMemContext33(101);
     uint32_t remaining;
-    for (FormEntryArray::Iterator entry(entries.begin(remaining)); entries.hasNext(&entry, remaining);) {
-        if (entry->formID == form->formID) {
-            entry.entry = entries.erase(entry.entry, remaining);
+    for (ModifierArray::Iterator entry(ModifiersA.begin(remaining)); ModifiersA.hasNext(&entry, remaining);) {
+        if (entry->First == arInfo.iFormID) {
+            entry.pCurrent = ModifiersA.erase(entry.pCurrent, remaining);
         } else {
             ++entry;
         }
@@ -164,51 +159,65 @@ void FormEntryCollection::FUN_140e260a0(const TESForm* form)
 
 // @f4 0x140e263a0
 namespace f4m_140e263a0 {
-// The per-thread heap lock flag (TLS offset 0x9c0).  src: reasoned name
 extern "C" __declspec(thread) int32_t DAT_146a8c9c0;
 
-extern "C" void FUN_141b109b0(void* lock);
-extern "C" void FUN_140e27040(void* context, void* object);
-extern "C" void FUN_140e271c0(void* context, void* array);
+class BGSLoadFormBuffer;
 
-// The engine's read/write lock.  src: modding community
-struct BSReadWriteLock
+template <class T1, class T2>
+struct BSTTuple {};
+
+struct Modifiers {};
+
+template <class T, class Alloc = BSTArrayHeapAllocator>
+class BSTArray
 {
-    uint32_t m_uOwningThread;  // 0x00
-    uint32_t m_uLockCount;     // 0x04
-
-    void UnlockWrite();
+public:
+    char pad00[0x18];
 };
 
-// The object the write session touches.  src: reasoned name
-struct CacheObject
+namespace {
+template <class T>
+void LoadActorValueData(BGSLoadFormBuffer* apLoadGameBuffer, BSTArray<BSTTuple<unsigned int, T>, BSTArrayHeapAllocator>& arIntoData) throw();
+}
+
+class BSReadWriteLock
 {
-    uint8_t m_auGap00[0x18];
-    uint64_t m_uField18;       // 0x18
-    uint8_t m_auGap20[0x10];
-    BSReadWriteLock m_kLock;   // 0x30
+public:
+    uint32_t uiWriterThread;  // 0x00
+    uint32_t uiLock;          // 0x04
+
+    void LockForWrite() throw();
+    void UnlockWrite() throw();
 };
 
-// Saves and restores the thread heap flag.  src: reasoned name
-struct ThreadFlagGuard
+class ActorValueStorage
 {
-    int32_t m_uSaved;
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    explicit ThreadFlagGuard(int32_t value) throw() : m_uSaved(DAT_146a8c9c0)
+    BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator> BaseValuesA;     // 0x00
+    BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator> ModifiersA;  // 0x18
+    BSReadWriteLock AVLock;                                                         // 0x30
+};
+
+struct AutoMemContext
+{
+    int32_t iOldMemContext;
+
+    explicit AutoMemContext(int32_t value) throw() : iOldMemContext(DAT_146a8c9c0)
     {
         DAT_146a8c9c0 = value;
     }
-    ~ThreadFlagGuard() throw() { DAT_146a8c9c0 = m_uSaved; }
+    ~AutoMemContext() throw() { DAT_146a8c9c0 = iOldMemContext; }
 };
 
-// Holds the write lock for the scope.  src: reasoned name
 struct WriteLockGuard
 {
     BSReadWriteLock* m_pLock;
 
     explicit WriteLockGuard(BSReadWriteLock* lock) throw() : m_pLock(lock)
     {
-        FUN_141b109b0(lock);
+        lock->LockForWrite();
     }
     ~WriteLockGuard() throw()
     {
@@ -217,25 +226,31 @@ struct WriteLockGuard
     }
 };
 
-// src: reasoned name — rebuilds a cache under the write lock.
-void FUN_140e263a0(CacheObject* self, void* context)
+// src: PC_PDB_2019 0x140e263a0
+void ActorValueStorage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    ThreadFlagGuard flag(0x65);
-    WriteLockGuard lock(&self->m_kLock);
+    AutoMemContext tempMemContext34(0x65);
+    WriteLockGuard locker(&AVLock);
 
-    FUN_140e27040(context, self);
-    FUN_140e271c0(context, &self->m_uField18);
+    LoadActorValueData<float>(apLoadGameBuffer, BaseValuesA);
+    LoadActorValueData<Modifiers>(apLoadGameBuffer, ModifiersA);
 }
 }   // namespace f4m_140e263a0
 
 // @f4 0x140e26440
 namespace f4m_140e26440 {
-void FUN_140e266b0();
+class ActorValueStorage {
+public:
+    void Revert();
 
-void FUN_140e26440(void)
+private:
+    void ClearData();
+};
+
+// src: PC_PDB_2019 0x140e26440
+void ActorValueStorage::Revert()
 {
-    FUN_140e266b0();
-    return;
+    ClearData();
 }
 }   // namespace f4m_140e26440
 

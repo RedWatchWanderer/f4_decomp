@@ -492,7 +492,31 @@ RefPtr& FUN_140c69840(RefPtr* self, RefPtr* source)
 
 // @f4 0x140c698b0
 namespace f4m_140c698b0 {
-class FUN_140c698b0_Target
+namespace BSContainer {
+enum ForEachResult : int
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2,
+};
+}
+
+namespace MagicSystem {
+enum SoundID : int
+{
+    ESSID_DRAWSHEATHE_LPM = 0,
+    ESSID_CHARGE = 1,
+    ESSID_READY_LOOP = 2,
+    ESSID_RELEASE = 3,
+    ESSID_CAST_LOOP = 4,
+    ESSID_HIT = 5,
+    ESSID_COUNT = 6,
+};
+}
+
+class MagicItem;
+
+class MagicCaster
 {
 public:
     virtual void Unk000();
@@ -522,68 +546,140 @@ public:
     virtual void Unk018();
     virtual void Unk019();
     virtual void Unk01A();
-    virtual void Unk01B();    virtual void Apply(void* item, void* data); // 0xe0
+    virtual void Unk01B();
+    virtual void PrepareSound(MagicSystem::SoundID aeID, MagicItem* apSpell); // 0xe0
 };
 
-// Reasoned: functor; applies the item to the target (0x00) with the data (0x08); continues.
-struct FUN_140c698b0_Functor
+class PrepareSoundFunctor
 {
-    int32_t FUN_140c698b0(void* item);
+public:
+    BSContainer::ForEachResult operator()(MagicSystem::SoundID aeID) const;
 
-    FUN_140c698b0_Target* target; // 0x00
-    void*                 data;   // 0x08
+    MagicCaster& rCaster; // 0x00
+    MagicItem* pSpell;    // 0x08
 };
 
-int32_t FUN_140c698b0_Functor::FUN_140c698b0(void* item)
+// src: PC_PDB_2019 0x140c698b0
+BSContainer::ForEachResult PrepareSoundFunctor::operator()(MagicSystem::SoundID aeID) const
 {
-    target->Apply(item, data);
-    return 1;
+    rCaster.PrepareSound(aeID, pSpell);
+    return BSContainer::Continue;
 }
 }   // namespace f4m_140c698b0
 
 // @f4 0x140c698e0
 namespace f4m_140c698e0 {
-extern "C" bool FUN_141ac81f0(void* self);
-extern "C" void FUN_141ac88c0(void* self, uint8_t flag);
-
-struct FUN_140c698e0_Inner {
-    uint64_t unk00;
-    void* items;
-};
-
-struct FUN_140c698e0_Struct {
-    FUN_140c698e0_Inner* inner;
-};
-
-extern "C" int32_t FUN_140c698e0(FUN_140c698e0_Struct* self, uint32_t index)
+namespace BSContainer {
+enum ForEachResult : int
 {
-    FUN_140c698e0_Inner* inner = self->inner;
-    uint8_t* item = reinterpret_cast<uint8_t*>(inner->items) + (static_cast<uint64_t>(index) * 8);
-    if (FUN_141ac81f0(item)) {
-        FUN_141ac88c0(reinterpret_cast<uint8_t*>(inner->items) + (static_cast<uint64_t>(index) * 8), 1);
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2,
+};
+}
+
+namespace MagicSystem {
+enum SoundID : int
+{
+    ESSID_DRAWSHEATHE_LPM = 0,
+    ESSID_CHARGE = 1,
+    ESSID_READY_LOOP = 2,
+    ESSID_RELEASE = 3,
+    ESSID_CAST_LOOP = 4,
+    ESSID_HIT = 5,
+    ESSID_COUNT = 6,
+};
+}
+
+struct BSSoundHandle
+{
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
+
+    bool IsValid() const;
+    bool Release(bool abWait);
+};
+
+class MagicCaster
+{
+public:
+    char pad00[0x8];
+    BSSoundHandle* hSounds; // 0x08 (BSTArray<BSSoundHandle> data)
+};
+
+class ReleaseSoundFunctor
+{
+public:
+    BSContainer::ForEachResult operator()(MagicSystem::SoundID aeID) const;
+
+    MagicCaster& rCaster; // 0x00
+};
+
+// src: PC_PDB_2019 0x140c698e0
+BSContainer::ForEachResult ReleaseSoundFunctor::operator()(MagicSystem::SoundID aeID) const
+{
+    MagicCaster* caster = &rCaster;
+    if (caster->hSounds[static_cast<uint32_t>(aeID)].IsValid()) {
+        caster->hSounds[static_cast<uint32_t>(aeID)].Release(true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace f4m_140c698e0
 
 // @f4 0x140c69930
 namespace f4m_140c69930 {
-struct Item;
-void FUN_141ac8110(Item** slot);
+namespace BSContainer {
+enum ForEachResult : int
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2,
+};
+}
 
-struct ItemTable {
-    uint64_t unk00;
-    Item** items;
+namespace MagicSystem {
+enum SoundID : int
+{
+    ESSID_DRAWSHEATHE_LPM = 0,
+    ESSID_CHARGE = 1,
+    ESSID_READY_LOOP = 2,
+    ESSID_RELEASE = 3,
+    ESSID_CAST_LOOP = 4,
+    ESSID_HIT = 5,
+    ESSID_COUNT = 6,
+};
+}
+
+struct BSSoundHandle
+{
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
+
+    bool Stop();
 };
 
-struct ItemVisitor {
-    ItemTable* table;
+class MagicCaster
+{
+public:
+    char pad00[0x8];
+    BSSoundHandle* hSounds; // 0x08 (BSTArray<BSSoundHandle> data)
 };
 
-// Hands the slot at index to FUN_141ac8110; always continues.
-uint32_t FUN_140c69930(ItemVisitor* visitor, uint32_t index) {
-    FUN_141ac8110(&visitor->table->items[index]);
-    return 1;
+class StopSoundFunctor
+{
+public:
+    BSContainer::ForEachResult operator()(MagicSystem::SoundID aeID) const;
+
+    MagicCaster& rCaster; // 0x00
+};
+
+// src: PC_PDB_2019 0x140c69930
+BSContainer::ForEachResult StopSoundFunctor::operator()(MagicSystem::SoundID aeID) const
+{
+    rCaster.hSounds[static_cast<uint32_t>(aeID)].Stop();
+    return BSContainer::Continue;
 }
 }   // namespace f4m_140c69930
 
@@ -706,15 +802,30 @@ void* FUN_140c69a60(void* apArg1, int apArg2)
 
 // @f4 0x140c69b30
 namespace f4m_140c69b30 {
-char* FUN_141d80640(void*, uint64_t*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t FUN_140c69b30(void* arg0)
+class CFilter
 {
-    uint64_t out1;
-    char* result1 = FUN_141d80640(arg0, &out1);
-    uint16_t value2 = *reinterpret_cast<uint16_t*>((result1 + 0x2));
-    return value2;
+public:
+    CFilter();
+    uint16_t pad00;
+    uint16_t group;
+};
+
+class bhkNPCollisionObject
+{
+public:
+    CFilter GetCollisionFilterInfo() const;
+};
+
+class bhkCharacterController : public bhkNPCollisionObject
+{
+public:
+    unsigned int GetCollisionGroup() const;
+};
+
+// src: PC_PDB_2019 0x140c69b30
+unsigned int bhkCharacterController::GetCollisionGroup() const
+{
+    return GetCollisionFilterInfo().group;
 }
 }   // namespace f4m_140c69b30
 
@@ -863,26 +974,39 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 
 // @f4 0x140c69cd0
 namespace f4m_140c69cd0 {
-extern "C" bool FUN_140d73f50(void* self);
-extern "C" bool FUN_140c66c50(void* self, void* ptr);
+class NiPoint3;
 
-struct Cls_140c69cd0 {
-    uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
-    uint8_t unk18;
+class Actor {
+public:
+    bool GetGhost() const;
 };
 
-extern "C" bool FUN_140c69cd0(Cls_140c69cd0* self, void* ptr)
+class MagicCaster {
+public:
+    static bool RunExplosionLOSPick(const NiPoint3&, Actor*);
+};
+
+class ActorTargetCheck {
+public:
+    virtual ~ActorTargetCheck();
+    virtual bool IsValid(Actor* apActor);
+
+    const NiPoint3& rExplosionLocation;
+    Actor* pCaster;
+    bool bIgnoreLOS;
+};
+
+// src: PC_PDB_2019 0x140c69cd0
+bool ActorTargetCheck::IsValid(Actor* apActor)
 {
-    if (ptr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(ptr);
+    if (apActor != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(apActor);
+        void* rax = reinterpret_cast<void*(*)(Actor*)>(vtbl[0x8c])(apActor);
         if (rax != nullptr) {
-            if (!FUN_140d73f50(ptr)) {
-                if (ptr != self->unk10) {
-                    if (self->unk18 == 0) {
-                        if (!FUN_140c66c50(self->unk08, ptr)) {
+            if (!apActor->GetGhost()) {
+                if (apActor != pCaster) {
+                    if (!bIgnoreLOS) {
+                        if (!MagicCaster::RunExplosionLOSPick(rExplosionLocation, apActor)) {
                             return false;
                         }
                     }

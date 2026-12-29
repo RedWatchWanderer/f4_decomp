@@ -10,73 +10,80 @@
 
 // @f4 0x140fd2230
 namespace f4m_140fd2230 {
-extern "C" uint32_t FUN_1402fabd0(void* self);
+enum COL_LAYER : int;
 
-struct Cls_140fd2230 {
-    uint8_t unk00[0xe0];
-    void* ptr0e0;
+class CFilter {
+public:
+    unsigned int uiFilter;
 };
 
-extern "C" void FUN_140fd2230(Cls_140fd2230* self, uint32_t* out)
+class BGSProjectile {
+public:
+    COL_LAYER GetCollisionLayer() const;
+};
+
+struct OBJ_REFR {
+    uint8_t pad00[0x20];
+    BGSProjectile* pObjectReference; // +0x20
+};
+
+class Projectile;
+
+struct ProjectileVtbl {
+    void (*pad00[0xe0])();
+    uint32_t (*GetCollisionGroup)(const Projectile*);
+};
+
+class Projectile {
+public:
+    ProjectileVtbl* vtbl; // +0x0
+    uint8_t pad08[0xb8];
+    OBJ_REFR data; // +0xc0
+
+    void GetCollisionFilter(CFilter& arFilter) const;
+};
+
+// src: PC_PDB_2019 0x140fd2230
+void Projectile::GetCollisionFilter(CFilter& arFilter) const
 {
-    *out = 0;
-    uint32_t v = FUN_1402fabd0(self->ptr0e0);
-    *out = (*out & 0xffffff80U) | (v & 0x7fU);
-    void** vtable = *reinterpret_cast<void***>(self);
-    typedef uint32_t (__fastcall *Fn)(Cls_140fd2230*);
-    uint32_t r = reinterpret_cast<Fn>(vtable[0xe0])(self);
-    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(out) + 2) = 0;
-    *out |= r << 16;
+    arFilter.uiFilter = 0;
+    uint32_t v = static_cast<uint32_t>(data.pObjectReference->GetCollisionLayer());
+    arFilter.uiFilter = (arFilter.uiFilter & 0xffffff80U) | (v & 0x7fU);
+    uint32_t r = vtbl->GetCollisionGroup(this);
+    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(&arFilter.uiFilter) + 2) = 0;
+    arFilter.uiFilter |= r << 16;
 }
 }   // namespace f4m_140fd2230
 
 // @f4 0x140fd2290
 namespace f4m_140fd2290 {
-// FUN_140fd2290: passes the call on to the object held at +0xE0.
-// src: reasoned (name unknown)
-struct Inner_140fd2290 {
-    uint64_t unk00;  // 00
+enum COL_LAYER : int;
 
-    void FUN_1402fabd0();
-};
-
-struct Object_140fd2290 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    Inner_140fd2290* inner;  // E0
-
-    void FUN_140fd2290();
-};
-
-void Object_140fd2290::FUN_140fd2290()
+class BGSProjectile
 {
-    inner->FUN_1402fabd0();
+public:
+    COL_LAYER GetCollisionLayer() const;
+};
+
+struct OBJ_REFR
+{
+    char pad00[0x20];
+    BGSProjectile* pObjectReference;
+};
+
+class Projectile
+{
+public:
+    COL_LAYER GetCollisionLayer() const;
+
+    char pad00[0xc0];
+    OBJ_REFR data;
+};
+
+// src: PC_PDB_2019 0x140fd2290
+COL_LAYER Projectile::GetCollisionLayer() const
+{
+    return data.pObjectReference->GetCollisionLayer();
 }
 }   // namespace f4m_140fd2290
 
@@ -440,80 +447,115 @@ void Projectile::Move(const NiPoint3& arDeltaMove)
 
 // @f4 0x140fd2f30
 namespace f4m_140fd2f30 {
-struct HandleRefCount
-{
-    virtual ~HandleRefCount();
-    virtual void DeleteThis();
-    volatile long references;
+class HandleManager;
+class TESObjectREFR;
+class Actor;
+class Projectile;
 
-    void Release()
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
+
+    void DecRefCount()
     {
-        if (!(_InterlockedDecrement(&references) & 0x3ff))
+        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
             DeleteThis();
     }
 };
 
-struct Reference;
-struct Event;
-struct Action;
+class BGSEquipIndex
+{
+public:
+    unsigned int uiIndex;
+};
+
+template <unsigned int T, unsigned int U>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t iBits;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle
+{
+};
 
 struct ReferenceDispatch
 {
     void (*referenceOperations[0x7a0 / sizeof(void*)])();
-    bool (*acceptsEvent)(Reference*, Event*);
+    bool (*CheckValidTarget)(Actor*, TESObjectREFR*);
     void (*actorOperations[(0x7f0 - 0x7a8) / sizeof(void*)])();
-    bool (*canPerformAction)(Reference*);
+    bool (*IsInCombat)(Actor*);
 };
 
-struct Reference
+class TESObjectREFR
 {
+public:
     ReferenceDispatch* dispatch;
     uint8_t formState[0x12];
-    uint8_t type;
-    HandleRefCount handle;
+    uint8_t cFormType; // +0x1a
+    BSHandleRefObject handle; // +0x20
 };
 
-struct Actor : Reference {};
-
-struct Action
+class Actor : public TESObjectREFR
 {
-    uint8_t actionState[0x1a8];
-    uint32_t targetHandle;
-    uint8_t eventState[0xa4];
-    uint32_t eventId;
-    uint32_t eventArguments[3];
-    uint64_t flags : 32;
+public:
+    void CombatHit(Actor* apTarget, BGSEquipIndex aEquipIndex, Projectile* apProjectile);
 };
 
-struct ReferencePointer
+class Projectile
 {
-    Reference* object;
+public:
+    uint8_t pad00[0x1a8];
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter; // +0x1a8
+    uint8_t pad1ac[0xa4];
+    BGSEquipIndex EquipIndex; // +0x250
+    uint32_t pad254[3];
+    uint64_t uiFlags : 32; // +0x260
+
+    void CombatHit(Actor* apCollidee);
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
 
     void Release()
     {
-        if (object)
-            object->handle.Release();
+        if (m_pObject)
+            m_pObject->handle.DecRefCount();
     }
 };
 
-void FUN_14000ac90(const uint32_t& handle, Reference*& result);
-void FUN_140e05a30(Actor* actor, Event* event, uint32_t eventId, Action* action);
-
-void FUN_140fd2f30(Action* action, Event* event)
+template <class T, class Mgr>
+class BSPointerHandleManagerInterface
 {
-    uint32_t target = action->targetHandle;
-    ReferencePointer resolved = {0};
-    FUN_14000ac90(target, resolved.object);
-    ReferencePointer reference = resolved;
-    if (reference.object) {
-        Actor* actor = reference.object->type == 0x41 ? static_cast<Actor*>(reference.object) : 0;
-        if (actor && actor->dispatch->acceptsEvent(actor, event) &&
-            (!(static_cast<uint8_t>(action->flags >> 19) & 1) ||
-             actor->dispatch->canPerformAction(actor))) {
-            FUN_140e05a30(actor, event, action->eventId, action);
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// src: PC_PDB_2019 0x140fd2f30
+void Projectile::CombatHit(Actor* apCollidee)
+{
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> target = hShooter;
+    NiPointer<TESObjectREFR> resolved = { 0 };
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(target, resolved);
+    NiPointer<TESObjectREFR> spshooter = resolved;
+    if (spshooter.m_pObject) {
+        Actor* pshooterActor = spshooter.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(spshooter.m_pObject) : 0;
+        if (pshooterActor && pshooterActor->dispatch->CheckValidTarget(pshooterActor, apCollidee) &&
+            (!(static_cast<uint8_t>(uiFlags >> 19) & 1) ||
+             pshooterActor->dispatch->IsInCombat(pshooterActor))) {
+            pshooterActor->CombatHit(apCollidee, EquipIndex, this);
         }
     }
-    reference.Release();
+    spshooter.Release();
 }
 }   // namespace f4m_140fd2f30
 

@@ -1054,120 +1054,176 @@ uint32_t ProcessStateChangeEvent(void* sink, const StateChangeEvent* event)
 
 // @f4 0x1409dce40
 namespace f4m_1409dce40 {
-// src: reasoned name. The object whose pointer at +0x190 is returned.
-struct ProvidedState {
-    char unk000[0x190];
-    void* value;  // 190
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-ProvidedState* FUN_14006b1f0();  // the state object
+class ActorValue {
+public:
+    char pad00[0x190];
+    ActorValueInfo* pPOWER_ARMOR_BATTERY;  // 0x190
 
-// src: reasoned name. Returns the state's value at +0x190.
-void* FUN_1409dce40()
+    static const ActorValueInfo& QPOWER_ARMOR_BATTERY();
+};
+
+// src: PC_PDB_2019 0x1409dce40
+const ActorValueInfo& ActorValue::QPOWER_ARMOR_BATTERY()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
 }
 }   // namespace f4m_1409dce40
 
 // @f4 0x1409dce60
 namespace f4m_1409dce60 {
-// src: reasoned name. What the getter returns: a record whose word at +0x198 is wanted.
-struct GotRecord198 {
-    char unk00[0x198];
-    void* field;  // 198
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord198* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x198];
+    ActorValueInfo* pPOWER_ARMOR_HEAD_CONDITION;  // 0x198
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x198 of the source's record.
-void* FUN_1409dce60(void* source)
+    static const ActorValueInfo& QPOWER_ARMOR_HEAD_CONDITION();
+};
+
+// src: PC_PDB_2019 0x1409dce60
+const ActorValueInfo& ActorValue::QPOWER_ARMOR_HEAD_CONDITION()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_HEAD_CONDITION;
 }
 }   // namespace f4m_1409dce60
 
 // @f4 0x1409dce80
 namespace f4m_1409dce80 {
-// src: reasoned name. What the getter returns: a record whose word at +0x1a8 is wanted.
-struct GotRecord1a8 {
-    char unk00[0x1a8];
-    void* field;  // 1a8
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord1a8* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x1a8];
+    ActorValueInfo* pPOWER_ARMOR_LEFT_ARM_CONDITION;  // 0x1a8
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x1a8 of the source's record.
-void* FUN_1409dce80(void* source)
+    static const ActorValueInfo& QPOWER_ARMOR_LEFT_ARM_CONDITION();
+};
+
+// src: PC_PDB_2019 0x1409dce80
+const ActorValueInfo& ActorValue::QPOWER_ARMOR_LEFT_ARM_CONDITION()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_LEFT_ARM_CONDITION;
 }
 }   // namespace f4m_1409dce80
 
 // @f4 0x1409dcea0
 namespace f4m_1409dcea0 {
-// src: reasoned name. What the getter returns: a record whose word at +0x1b8 is wanted.
-struct GotRecord1b8 {
-    char unk00[0x1b8];
-    void* field;  // 1b8
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord1b8* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x1b8];
+    ActorValueInfo* pPOWER_ARMOR_LEFT_LEG_CONDITION;  // 0x1b8
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x1b8 of the source's record.
-void* FUN_1409dcea0(void* source)
+    static const ActorValueInfo& QPOWER_ARMOR_LEFT_LEG_CONDITION();
+};
+
+// src: PC_PDB_2019 0x1409dcea0
+const ActorValueInfo& ActorValue::QPOWER_ARMOR_LEFT_LEG_CONDITION()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_LEFT_LEG_CONDITION;
 }
 }   // namespace f4m_1409dcea0
 
 // @f4 0x1409dcec0
 namespace f4m_1409dcec0 {
-// src: reasoned name. What the getter returns: a record whose word at +0x1b0 is wanted.
-struct GotRecord1b0 {
-    char unk00[0x1b0];
-    void* field;  // 1b0
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord1b0* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x1b0];
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_ARM_CONDITION;  // 0x1b0
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x1b0 of the source's record.
-void* FUN_1409dcec0(void* source)
+    static const ActorValueInfo& QPOWER_ARMOR_RIGHT_ARM_CONDITION();
+};
+
+// src: PC_PDB_2019 0x1409dcec0
+const ActorValueInfo& ActorValue::QPOWER_ARMOR_RIGHT_ARM_CONDITION()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_RIGHT_ARM_CONDITION;
 }
 }   // namespace f4m_1409dcec0
 
 // @f4 0x1409dcee0
 namespace f4m_1409dcee0 {
-// src: reasoned name. What the getter returns: a record whose word at +0x1c0 is wanted.
-struct GotRecord1c0 {
-    char unk00[0x1c0];
-    void* field;  // 1c0
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord1c0* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x1c0];
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_LEG_CONDITION;  // 0x1c0
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x1c0 of the source's record.
-void* FUN_1409dcee0(void* source)
+    static const ActorValueInfo& QPOWER_ARMOR_RIGHT_LEG_CONDITION();
+};
+
+// src: PC_PDB_2019 0x1409dcee0
+const ActorValueInfo& ActorValue::QPOWER_ARMOR_RIGHT_LEG_CONDITION()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_RIGHT_LEG_CONDITION;
 }
 }   // namespace f4m_1409dcee0
 
 // @f4 0x1409dcf00
 namespace f4m_1409dcf00 {
-// src: reasoned name. What the getter returns: a record whose word at +0x1a0 is wanted.
-struct GotRecord1a0 {
-    char unk00[0x1a0];
-    void* field;  // 1a0
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord1a0* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x1a0];
+    ActorValueInfo* pPOWER_ARMOR_TORSO_CONDITION;  // 0x1a0
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x1a0 of the source's record.
-void* FUN_1409dcf00(void* source)
+    static const ActorValueInfo& QPOWER_ARMOR_TORSO_CONDITION();
+};
+
+// src: PC_PDB_2019 0x1409dcf00
+const ActorValueInfo& ActorValue::QPOWER_ARMOR_TORSO_CONDITION()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_TORSO_CONDITION;
 }
 }   // namespace f4m_1409dcf00
 
