@@ -18,6 +18,7 @@
 #include "TESCameraState.h"
 #include "TESCustomPackageData.h"
 #include "TESObjectWEAP.h"
+#include "VATS.h"
 
 // @f4 0x1404de1a0
 namespace f4m_1404de1a0 {
@@ -347,9 +348,7 @@ BGSKeyword* BGSAttackData::QAttackType() const
 }
 
 // @f4 0x1404de7b0
-namespace f4m_1404de7b0 {
 class BSFixedString;
-
 extern const BSFixedString DAT_1458d4e50;   // FixedStrings::strBip01Spine
 
 namespace FixedStrings {
@@ -359,7 +358,6 @@ const BSFixedString& QBip01Spine()
     return DAT_1458d4e50;
 }
 }
-}   // namespace f4m_1404de7b0
 
 // @f4 0x1404de7c0
 namespace f4m_1404de7c0 {
@@ -1320,23 +1318,11 @@ float GetValue(Source* self) {
 }   // namespace f4m_1404dea00
 
 // @f4 0x1404dea30
-namespace f4m_1404dea30 {
-class VATS
-{
-public:
-    virtual ~VATS();
-    float QPlaybackTimer() const;
-
-    char pad08[0xb8];
-    float fVATSPlaybackTimer;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x1404dea30
 float VATS::QPlaybackTimer() const
 {
     return fVATSPlaybackTimer;
 }
-}   // namespace f4m_1404dea30
 
 // @f4 0x1404dea40
 namespace f4m_1404dea40 {

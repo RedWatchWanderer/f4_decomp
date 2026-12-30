@@ -2,19 +2,20 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "hknpConstraintForceEventCreator.h"
+#include "hknpContactImpulseClippedEventCreator.h"
+#include "hknpContactImpulseEventCreator.h"
+#include "hknpMotionManager.h"
+#include "hknpMxContactSolver.h"
+#include "hknpSoftContactModifier.h"
+#include "hknpTriggerModifier.h"
 #include "havok_base.h"
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <algorithm>
 #include <intrin.h>
 #include <type_traits>
-#include "hknpCollisionTypes.h"
-#include "hknpConstraintForceEventCreator.h"
-#include "hknpContactImpulseClippedEventCreator.h"
-#include "hknpContactImpulseEventCreator.h"
-#include "hknpMotionManager.h"
-#include "hknpSoftContactModifier.h"
-#include "hknpTriggerModifier.h"
 
 // @f4 0x1414d4080
 namespace f4m_1414d4080 {
@@ -93,25 +94,11 @@ hknpConstraintManager::Iterator hknpWorld::getConstraintIterator() const
 }   // namespace f4m_1414d40a0
 
 // @f4 0x1414d40f0
-namespace f4m_1414d40f0 {
-struct hknpContactSolverType
-{
-    enum Enum { STREAM, MX, NUM_TYPES };
-};
-
-class hknpMxContactSolver
-{
-public:
-    virtual ~hknpMxContactSolver();
-    virtual hknpContactSolverType::Enum getContactSolverType();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1414d40f0
 hknpContactSolverType::Enum hknpMxContactSolver::getContactSolverType()
 {
     return hknpContactSolverType::MX;
 }
-}   // namespace f4m_1414d40f0
 
 // @f4 0x1414d4100
 namespace f4m_1414d4100 {

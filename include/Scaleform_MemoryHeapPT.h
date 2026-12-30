@@ -1,6 +1,6 @@
 // Scaleform::MemoryHeapPT
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_MemoryHeap.h"
@@ -31,10 +31,8 @@ public:
     virtual void CreateArena(unsigned __int64, Scaleform::SysAllocPaged*);   // slot 1
     virtual void DestroyArena(unsigned __int64);   // slot 2
     virtual bool ArenaIsEmpty(unsigned __int64);   // slot 3
-    // Scaleform::MemoryHeap * CreateHeap(const char *, const Scaleform::MemoryHeap::HeapDesc &)
-    virtual void slot4();   // slot 4
-    // void SetLimitHandler(Scaleform::MemoryHeap::LimitHandler *)
-    virtual void slot5();   // slot 5
+    virtual Scaleform::MemoryHeap* CreateHeap(const char*, const Scaleform::MemoryHeap::HeapDesc&);   // slot 4
+    virtual void SetLimitHandler(Scaleform::MemoryHeap::LimitHandler*);   // slot 5
     virtual void SetLimit(unsigned __int64);   // slot 6
     virtual void AddRef();   // slot 7
     virtual void Release();   // slot 8
@@ -53,21 +51,18 @@ public:
     virtual unsigned __int64 GetTotalFootprint() const;   // slot 21
     virtual unsigned __int64 GetUsedSpace() const;   // slot 22
     virtual unsigned __int64 GetTotalUsedSpace() const;   // slot 23
-    // void GetRootStats(Scaleform::MemoryHeap::RootStats *)
-    virtual void slot24();   // slot 24
+    virtual void GetRootStats(Scaleform::MemoryHeap::RootStats*);   // slot 24
     virtual void VisitMem(Scaleform::Heap::MemVisitor*, unsigned int);   // slot 25
     virtual void VisitRootSegments(Scaleform::Heap::SegVisitor*);   // slot 26
     virtual void VisitHeapSegments(Scaleform::Heap::SegVisitor*) const;   // slot 27
-    // void SetTracer(Scaleform::MemoryHeap::HeapTracer *)
-    virtual void slot28();   // slot 28
+    virtual void SetTracer(MemoryHeap::HeapTracer* tracer);   // slot 28
 private:
     virtual void destroyItself();   // slot 29
     virtual void ultimateCheck();   // slot 30
     virtual void releaseCachedMem();   // slot 31
     virtual bool dumpMemoryLeaks();   // slot 32
     virtual void checkIntegrity() const;   // slot 33
-    // void getUserDebugStats(Scaleform::MemoryHeap::RootStats *) const
-    virtual void slot34() const;   // slot 34
+    virtual void getUserDebugStats(Scaleform::MemoryHeap::RootStats*) const;   // slot 34
 
     Scaleform::HeapPT::AllocEngine* pEngine;   // 0xC8
     char padD0[0x8];

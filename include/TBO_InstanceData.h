@@ -1,12 +1,17 @@
 // TBO_InstanceData
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 
 class BGSBlockBashData;
 class BGSKeywordForm;
+class BGSMaterialSwap;
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+class EnchantmentItem;
 class NiAVObject;
 class TESBoundObject;
 class TESObjectREFR;
@@ -21,12 +26,10 @@ public:
     virtual BGSBlockBashData* GetBlockBashData() const;   // slot 4
     virtual void DeleteBlockBashData();   // slot 5
     virtual void CreateBlockBashData();   // slot 6
-    // BSTArray<EnchantmentItem *,BSTArrayHeapAllocator> * GetEnchantmentArray(void) const
-    virtual void slot7() const;   // slot 7
+    virtual BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* GetEnchantmentArray() const;   // slot 7
     virtual void DeleteEnchantmentArray();   // slot 8
     virtual void CreateEnchantmentArray();   // slot 9
-    // BSTArray<BGSMaterialSwap *,BSTArrayHeapAllocator> * GetMaterialSwapArray(void) const
-    virtual void slot10() const;   // slot 10
+    virtual BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* GetMaterialSwapArray() const;   // slot 10
     virtual void DeleteMaterialSwapArray();   // slot 11
     virtual void CreateMaterialSwapArray();   // slot 12
     virtual float GetWeight() const;   // slot 13

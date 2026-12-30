@@ -821,15 +821,6 @@ bool FUN_140390930(uint32_t kind)
 }   // namespace f4m_140390930
 
 // @f4 0x140390940
-namespace f4m_140390940 {
-class BGSShaderParticleGeometryData
-{
-public:
-    enum DataID : int;
-
-    static bool IsUIntData(BGSShaderParticleGeometryData::DataID aeID);
-};
-
 // src: PC_PDB_2019 0x140390940
 bool BGSShaderParticleGeometryData::IsUIntData(BGSShaderParticleGeometryData::DataID aeID)
 {
@@ -838,7 +829,6 @@ bool BGSShaderParticleGeometryData::IsUIntData(BGSShaderParticleGeometryData::Da
         result = true;
     return result;
 }
-}   // namespace f4m_140390940
 
 // @f4 0x140390960
 namespace f4m_140390960 {

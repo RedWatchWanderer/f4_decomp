@@ -7,6 +7,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include <float.h>
+#include "CombatAnimatedPath.h"
+#include "CombatPath.h"
 
 // @f4 0x1411e1130
 namespace f4m_1411e1130 {
@@ -495,21 +497,11 @@ void* FUN_1411e16f0(ArrayAllocator*, uint32_t count)
 }   // namespace f4m_1411e16f0
 
 // @f4 0x1411e1740
-namespace f4m_1411e1740 {
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual bool BuildPath();   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x1411e1740
 bool CombatAnimatedPath::BuildPath()
 {
     return false;
 }
-}   // namespace f4m_1411e1740
 
 // @f4 0x1411e1750
 namespace f4m_1411e1750 {
@@ -533,23 +525,11 @@ void BSTTupleBGSWorldLocationFloatArray::Clear(bool freeMemory)
 }   // namespace f4m_1411e1750
 
 // @f4 0x1411e1780
-namespace f4m_1411e1780 {
-class CombatPathingRequest;
-
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual CombatPathingRequest* CloneRequest();   // slot 29 in the game
-};
-
 // src: PC_PDB_2019 0x1411e1780
 CombatPathingRequest* CombatAnimatedPath::CloneRequest()
 {
     return NULL;
 }
-}   // namespace f4m_1411e1780
 
 // @f4 0x1411e1790
 namespace f4m_1411e1790 {
@@ -766,23 +746,11 @@ template CombatObjectBase* BSTDerivedCreator<CombatAnimatedPath, CombatObjectBas
 }   // namespace f4m_1411e1860
 
 // @f4 0x1411e18f0
-namespace f4m_1411e18f0 {
-class CombatPathingRequest;
-
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual CombatPathingRequest* CreateRequest();   // slot 28 in the game
-};
-
 // src: PC_PDB_2019 0x1411e18f0
 CombatPathingRequest* CombatAnimatedPath::CreateRequest()
 {
     return NULL;
 }
-}   // namespace f4m_1411e18f0
 
 // @f4 0x1411e1900
 namespace f4m_1411e1900 {
@@ -1089,38 +1057,18 @@ uint32_t FUN_1411e1b70() {
 }   // namespace f4m_1411e1b70
 
 // @f4 0x1411e1bb0
-namespace f4m_1411e1bb0 {
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual void* GetPathDestination(unsigned int);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1411e1bb0
 void* CombatAnimatedPath::GetPathDestination(unsigned int)
 {
     return NULL;
 }
-}   // namespace f4m_1411e1bb0
 
 // @f4 0x1411e1bc0
-namespace f4m_1411e1bc0 {
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual void* GetPathRequest(unsigned int);   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x1411e1bc0
 void* CombatAnimatedPath::GetPathRequest(unsigned int)
 {
     return NULL;
 }
-}   // namespace f4m_1411e1bc0
 
 // @f4 0x1411e1bd0
 namespace f4m_1411e1bd0 {
@@ -1139,23 +1087,11 @@ uint32_t FUN_1411e1bd0() {
 }   // namespace f4m_1411e1bd0
 
 // @f4 0x1411e1c10
-namespace f4m_1411e1c10 {
-class BSPathingRequest;
-
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual BSPathingRequest* GetPathingRequest() const;   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x1411e1c10
 BSPathingRequest* CombatAnimatedPath::GetPathingRequest() const
 {
     return NULL;
 }
-}   // namespace f4m_1411e1c10
 
 // @f4 0x1411e1c20
 namespace f4m_1411e1c20 {
@@ -1174,23 +1110,11 @@ __int64 FUN_1411e1c30(const __int64* value)
 }   // namespace f4m_1411e1c30
 
 // @f4 0x1411e1c40
-namespace f4m_1411e1c40 {
-class CombatPathingRequest;
-
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual CombatPathingRequest* GetRequest() const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x1411e1c40
 CombatPathingRequest* CombatAnimatedPath::GetRequest() const
 {
     return NULL;
 }
-}   // namespace f4m_1411e1c40
 
 // @f4 0x1411e1c50
 namespace f4m_1411e1c50 {
@@ -1321,25 +1245,11 @@ void* FUN_1411e1eb0(UnkObject* self) {
 }   // namespace f4m_1411e1eb0
 
 // @f4 0x1411e1ec0
-namespace f4m_1411e1ec0 {
-class CombatPath
-{
-public:
-    enum STATE { NONE, BUILDING, FOLLOWING, RETRYING, PAUSED, COMPLETED, FAILED, QUEUED, BUILT, REQUEUING, STATE_COUNT };
-
-    virtual ~CombatPath();
-    bool QRequeuing() const;
-
-    char pad08[0xc];
-    CombatPath::STATE eState;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1411e1ec0
 bool CombatPath::QRequeuing() const
 {
     return eState == CombatPath::REQUEUING;
 }
-}   // namespace f4m_1411e1ec0
 
 // @f4 0x1411e1ed0
 namespace f4m_1411e1ed0 {
@@ -1364,25 +1274,11 @@ bool Unknown1411e1ed0::FUN_1411e1ed0() {
 }   // namespace f4m_1411e1ed0
 
 // @f4 0x1411e1ee0
-namespace f4m_1411e1ee0 {
-class CombatPath
-{
-public:
-    enum STATE { NONE, BUILDING, FOLLOWING, RETRYING, PAUSED, COMPLETED, FAILED, QUEUED, BUILT, REQUEUING, STATE_COUNT };
-
-    virtual ~CombatPath();
-    bool QStarted() const;
-
-    char pad08[0xc];
-    CombatPath::STATE eState;   // 0x14
-};
-
 // src: PC_PDB_2019 0x1411e1ee0
 bool CombatPath::QStarted() const
 {
     return eState != CombatPath::NONE;
 }
-}   // namespace f4m_1411e1ee0
 
 // @f4 0x1411e1ef0
 namespace f4m_1411e1ef0 {
@@ -1425,21 +1321,11 @@ void* FUN_1411e1f10(UnkObject* self) {
 }   // namespace f4m_1411e1f10
 
 // @f4 0x1411e1f20
-namespace f4m_1411e1f20 {
-class CombatAnimatedPath
-{
-public:
-    virtual ~CombatAnimatedPath();
-protected:
-    virtual bool QueueRequest();   // slot 26 in the game
-};
-
 // src: PC_PDB_2019 0x1411e1f20
 bool CombatAnimatedPath::QueueRequest()
 {
     return false;
 }
-}   // namespace f4m_1411e1f20
 
 // @f4 0x1411e1f30
 namespace f4m_1411e1f30 {

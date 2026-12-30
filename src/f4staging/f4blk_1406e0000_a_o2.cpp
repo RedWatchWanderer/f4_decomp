@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "BGSProcedureOrbit.h"
 #include "BGSVisitProceduresInitActorLocation.h"
 #include "LockUtils_FindActorToWarn.h"
 
@@ -655,20 +656,11 @@ void FUN_1406ea4c0(void* param1, void** param2) {
 }   // namespace f4m_1406ea4c0
 
 // @f4 0x1406ea4f0
-namespace f4m_1406ea4f0 {
-class BGSProcedureOrbit
-{
-public:
-    virtual ~BGSProcedureOrbit();
-    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x1406ea4f0
 bool BGSProcedureOrbit::GetContinueWhenDone() const
 {
     return true;
 }
-}   // namespace f4m_1406ea4f0
 
 // @f4 0x1406ea500
 namespace f4m_1406ea500 {

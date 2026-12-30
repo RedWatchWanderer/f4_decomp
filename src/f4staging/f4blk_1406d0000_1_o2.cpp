@@ -847,24 +847,11 @@ void FUN_1406d1920(void* self, float value)
 }   // namespace f4m_1406d1920
 
 // @f4 0x1406d1930
-namespace f4m_1406d1930 {
-class BSPathingActorAttributes
-{
-public:
-    enum ATTRIBUTE : int;
-
-    void SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag);
-
-    char pad00[0x18];
-    unsigned int uiData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1406d1930
 void BSPathingActorAttributes::SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag)
 {
     uiData |= aeFlag;
 }
-}   // namespace f4m_1406d1930
 
 // @f4 0x1406d1960
 namespace f4m_1406d1960 {
@@ -909,24 +896,11 @@ void FUN_1406d19a0(float* target, float value)
 }   // namespace f4m_1406d19a0
 
 // @f4 0x1406d19e0
-namespace f4m_1406d19e0 {
-class BSPathingActorAttributes
-{
-public:
-    enum TRAVERSAL_TYPE : int;
-
-    void SetTraversalFlag(BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag);
-
-    char pad00[0x1c];
-    unsigned char ucTraversalFlags;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x1406d19e0
 void BSPathingActorAttributes::SetTraversalFlag(BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag)
 {
     ucTraversalFlags |= aeFlag;
 }
-}   // namespace f4m_1406d19e0
 
 // @f4 0x1406d19f0
 // src: PC_PDB_2019 0x1406d19f0

@@ -1,5 +1,6 @@
 // Scaleform::Render::ImageScanlineBufferImpl
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 
@@ -15,6 +16,7 @@ class ImageScanlineBufferImpl
 {
 public:
     unsigned char* GetReadBuffer() const;
+    bool IsValid() const;
 
 private:
     Scaleform::Render::ImageFormat ReadFormat;   // 0x0

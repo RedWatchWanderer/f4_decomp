@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "AddCellGrassTask.h"
 #include "Sky.h"
+#include "TES.h"
 
 // @f4 0x140109010
 namespace f4m_140109010 {
@@ -964,25 +965,11 @@ uint16_t FUN_140109f60(WordField* self)
 }   // namespace f4m_140109f60
 
 // @f4 0x140109f70
-namespace f4m_140109f70 {
-class Sky;
-
-class TES
-{
-public:
-    virtual ~TES();
-    Sky* GetSky();
-
-    char pad08[0x90];
-    Sky* pSky;   // 0x98
-};
-
 // src: PC_PDB_2019 0x140109f70
 Sky* TES::GetSky()
 {
     return pSky;
 }
-}   // namespace f4m_140109f70
 
 // @f4 0x140109f80
 namespace f4m_140109f80 {

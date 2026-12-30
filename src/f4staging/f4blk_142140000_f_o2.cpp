@@ -5,6 +5,7 @@
 #include <string.h>
 #include <d3d11.h>
 #include "Scaleform_Render_ProfileModifier.h"
+#include "Scaleform_Render_RenderSync.h"
 
 // @f4 0x14214f0c0
 namespace f4m_14214f0c0 {
@@ -74,24 +75,14 @@ void RenderSync::FUN_14214f0e0(uint64_t handle)
 }   // namespace f4m_14214f0e0
 
 // @f4 0x14214f140
-namespace f4m_14214f140 {
 namespace Scaleform {
 namespace Render {
-class RenderSync
-{
-public:
-    virtual ~RenderSync();
-protected:
-    virtual void ReleaseFence(unsigned __int64 apiHandle);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x14214f140
 void RenderSync::ReleaseFence(unsigned __int64 apiHandle)
 {
 }
 }
 }
-}   // namespace f4m_14214f140
 
 // @f4 0x14214f150
 namespace f4m_14214f150 {

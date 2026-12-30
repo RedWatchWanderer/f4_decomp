@@ -1068,26 +1068,14 @@ void Rasterizer::SweepScanlineThreshold(unsigned int scanline, unsigned char* pR
 }   // namespace f4m_142452a90
 
 // @f4 0x142452c30
-namespace f4m_142452c30 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-
-class Rasterizer
-{
-public:
-    virtual ~Rasterizer();
-    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142452c30
 void Rasterizer::Transform(Matrix2x4<float> const&)
 {
 }
 }
 }
-}   // namespace f4m_142452c30
 
 // @f4 0x142452c40
 namespace f4m_142452c40 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext.h"
 #include "Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext.h"
 
 // @f4 0x142401040
@@ -1304,39 +1305,11 @@ Pickable<Instances::fl_external::ExtensionContext> ExtensionContext::MakeInstanc
 }   // namespace f4m_142401c00
 
 // @f4 0x142401d60
-namespace f4m_142401d60 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-template <class T>
-class SPtr;
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl {
-class Object;
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_external {
-class ExtensionContext
-{
-public:
-    void actionScriptDataGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result);
-};
-
 // src: PC_PDB_2019 0x142401d60
 void ExtensionContext::actionScriptDataGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result)
 {
@@ -1346,7 +1319,6 @@ void ExtensionContext::actionScriptDataGet(Scaleform::GFx::AS3::SPtr<Scaleform::
 }
 }
 }
-}   // namespace f4m_142401d60
 
 // @f4 0x142401d70
 namespace Scaleform {
@@ -1497,47 +1469,15 @@ void ExtensionContext::call(Scaleform::GFx::AS3::Value& result, unsigned int, co
 }
 
 // @f4 0x142401ff0
-namespace f4m_142401ff0 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-template <class T>
-class SPtr;
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl_external {
-class ExtensionContext;
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl_external {
-class ExtensionContext
-{
-public:
-    void createExtensionContext(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext>& result, const Scaleform::GFx::ASString& extensionID, const Scaleform::GFx::ASString& contextType);
-};
-
 // src: PC_PDB_2019 0x142401ff0
-void ExtensionContext::createExtensionContext(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext>& result, const Scaleform::GFx::ASString& extensionID, const Scaleform::GFx::ASString& contextType)
+void ExtensionContext::createExtensionContext(
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext>& result,
+    const Scaleform::GFx::ASString& extensionID, const Scaleform::GFx::ASString& contextType)
 {
 }
 }
@@ -1545,4 +1485,4 @@ void ExtensionContext::createExtensionContext(Scaleform::GFx::AS3::SPtr<Scalefor
 }
 }
 }
-}   // namespace f4m_142401ff0
+

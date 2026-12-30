@@ -1,6 +1,8 @@
 // TESObjectWEAP
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions and further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BGSAttachParentArray.h"
@@ -19,6 +21,8 @@ class Mod;
 class TESObjectWEAP : public TESBoundObject
 {
 public:
+    struct InstanceData;
+
     BGSModelMaterialSwap* Get1stPersonModel() const;
     const BSFixedString& GetFireNodeName() const;
     static bool IsTwoHandedWeapon(WEAPON_TYPE aeType);

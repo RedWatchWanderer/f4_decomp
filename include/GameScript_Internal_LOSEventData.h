@@ -1,7 +1,9 @@
 // GameScript::Internal::LOSEventData
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -21,11 +23,18 @@ namespace Internal {
 class LOSEventData
 {
 public:
+    enum EventType : int;
+    enum DataType : int
+    {
+        DATA_TYPE_DETECTION,
+        DATA_TYPE_DIRECT,
+        DATA_TYPE_COUNT,
+    };
+
     virtual ~LOSEventData();   // slot 0
     // bool Update(bool &, const BSScript::IObjectHandlePolicy &, const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *)> &) = 0
     virtual void slot1() = 0;   // slot 1
-    // GameScript::Internal::LOSEventData::DataType LOSType(void) const = 0
-    virtual void slot2() const = 0;   // slot 2
+    virtual GameScript::Internal::LOSEventData::DataType LOSType() const = 0;   // slot 2
     virtual void PreSave(BSScript::IVMSaveLoadInterface&) const;   // slot 3
     virtual bool Save(BSStorage&, const BSScript::IVMSaveLoadInterface&, const BSScript::IHandleReaderWriter&) const;   // slot 4
     virtual void ConvertToLogMessage(BSFixedString&, const BSScript::IObjectHandlePolicy&) const = 0;   // slot 5
@@ -37,7 +46,8 @@ private:
     char pad08[0x10];
     unsigned __int64 ViewerHandle;   // 0x18
     unsigned __int64 TargetHandle;   // 0x20
-    char pad28[0x8];
+    GameScript::Internal::LOSEventData::EventType eEventType;   // 0x28
+    char pad2C[0x4];
 };
 }
 }

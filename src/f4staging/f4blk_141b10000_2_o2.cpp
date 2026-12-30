@@ -604,7 +604,6 @@ float FUN_141b12ec0() {
 }   // namespace f4m_141b12ec0
 
 // @f4 0x141b12f10
-namespace f4m_141b12f10 {
 extern float DAT_145b5aea0[];   // Float0To1DistA
 
 namespace BSRandom {
@@ -614,7 +613,6 @@ float Float0To1Seed(unsigned int aSeed)
     return DAT_145b5aea0[aSeed & 0x1ff];
 }
 }
-}   // namespace f4m_141b12f10
 
 // @f4 0x141b12f30
 namespace f4m_141b12f30 {

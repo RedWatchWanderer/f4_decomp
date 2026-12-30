@@ -173,7 +173,6 @@ void FUN_140cbd3b0()
 }   // namespace f4m_140cbd3b0
 
 // @f4 0x140cbd3d0
-namespace f4m_140cbd3d0 {
 namespace BreakableFXManager {
 void Update();
 }
@@ -185,7 +184,6 @@ void BreakableFXManager(void*)
     BreakableFXManager::Update();
 }
 }
-}   // namespace f4m_140cbd3d0
 
 // @f4 0x140cbd3e0
 namespace f4m_140cbd3e0 {
@@ -1064,7 +1062,6 @@ void FUN_140cbddc0()
 }   // namespace f4m_140cbddc0
 
 // @f4 0x140cbdde0
-namespace f4m_140cbdde0 {
 namespace BSTextureDB {
 void PurgeUnusedTextures(bool abFullFlush);
 }
@@ -1076,7 +1073,6 @@ void MemCleanup_TexPurge(void*)
     BSTextureDB::PurgeUnusedTextures(false);
 }
 }
-}   // namespace f4m_140cbdde0
 
 // @f4 0x140cbddf0
 namespace f4m_140cbddf0 {
@@ -1130,7 +1126,6 @@ void FUN_140cbde60(void* unused)
 }   // namespace f4m_140cbde60
 
 // @f4 0x140cbdea0
-namespace f4m_140cbdea0 {
 namespace DeferredDeleter {
 void DeleteTempEffects();
 }
@@ -1142,7 +1137,6 @@ void MemCleanup_TempEffects(void*)
     DeferredDeleter::DeleteTempEffects();
 }
 }
-}   // namespace f4m_140cbdea0
 
 // @f4 0x140cbdeb0
 namespace f4m_140cbdeb0 {

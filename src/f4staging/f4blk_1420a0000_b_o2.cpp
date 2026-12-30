@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1420a0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ImageResource.h"
+#include "Scaleform_GFx_Resource.h"
 
 
 // @f4 0x1420ab110
@@ -1129,25 +1131,8 @@ Scaleform::GFx::Resource::ResourceType Scaleform::GFx::Resource::GetResourceType
 }   // namespace f4m_1420abb40
 
 // @f4 0x1420abb60
-namespace f4m_1420abb60 {
 namespace Scaleform {
 namespace GFx {
-class Resource
-{
-public:
-    enum ResourceUse : int;
-};
-
-class ImageResource
-{
-public:
-    virtual ~ImageResource();
-    virtual unsigned int GetResourceTypeCode() const;   // slot 2 in the game
-
-    char pad08[0x58];
-    Resource::ResourceUse UseType;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1420abb60
 unsigned int ImageResource::GetResourceTypeCode() const
 {
@@ -1155,7 +1140,6 @@ unsigned int ImageResource::GetResourceTypeCode() const
 }
 }
 }
-}   // namespace f4m_1420abb60
 
 // @f4 0x1420abb70
 namespace f4m_1420abb70 {

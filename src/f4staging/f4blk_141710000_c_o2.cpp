@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSiStateTaggingGenerator.h"
 #include "BSiStateTaggingStateListener.h"
 
 // @f4 0x14171c1b0
@@ -527,25 +528,11 @@ void* AllocAndConstruct_14171c590(void* arg) {
 }   // namespace f4m_14171c590
 
 // @f4 0x14171c5e0
-namespace f4m_14171c5e0 {
-class hkbGenerator;
-
-class BSiStateTaggingGenerator
-{
-public:
-    virtual ~BSiStateTaggingGenerator();
-    virtual int getMaxNumChildren(int);   // slot 11 in the game
-
-    char pad08[0x88];
-    hkbGenerator* m_pDefaultGenerator;   // 0x90
-};
-
 // src: PC_PDB_2019 0x14171c5e0
 int BSiStateTaggingGenerator::getMaxNumChildren(int)
 {
     return m_pDefaultGenerator != NULL;
 }
-}   // namespace f4m_14171c5e0
 
 // @f4 0x14171c600
 namespace f4m_14171c600 {
@@ -701,20 +688,11 @@ void FUN_14171c720(void*, void*, void** slot, void* value)
 }   // namespace f4m_14171c720
 
 // @f4 0x14171c7d0
-namespace f4m_14171c7d0 {
-class BSiStateTaggingGenerator
-{
-public:
-    virtual ~BSiStateTaggingGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x14171c7d0
 bool BSiStateTaggingGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_14171c7d0
 
 // @f4 0x14171c7e0
 namespace f4m_14171c7e0 {

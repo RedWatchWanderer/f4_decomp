@@ -4,25 +4,14 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hknpVehicleInstance.h"
 
 // @f4 0x141f98340
-namespace f4m_141f98340 {
-class hknpVehicleInstance
-{
-public:
-    virtual ~hknpVehicleInstance();
-    virtual float calcRPM() const;   // slot 12 in the game
-
-    char pad08[0xf4];
-    float m_rpm;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x141f98340
 float hknpVehicleInstance::calcRPM() const
 {
     return m_rpm;
 }
-}   // namespace f4m_141f98340
 
 // @f4 0x141f98350
 #pragma push_macro("hkSse_floatHalf")

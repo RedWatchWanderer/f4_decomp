@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_LoadProcess.h"
+#include "Scaleform_GFx_SpriteDef.h"
+#include "Scaleform_GFx_TimelineSnapshot.h"
 
 // @f4 0x1423150b0
 namespace f4m_1423150b0 {
@@ -1168,25 +1171,8 @@ int64_t FUN_1423157f0(Object* object)
 }   // namespace f4m_1423157f0
 
 // @f4 0x142315890
-namespace f4m_142315890 {
-namespace Scaleform {
-namespace Render {
-template <class T>
-class Point;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class DisplayObjectBase;
-
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual bool DefPointTestLocal(Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x142315890
 bool SpriteDef::DefPointTestLocal(Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const
 {
@@ -1194,25 +1180,10 @@ bool SpriteDef::DefPointTestLocal(Scaleform::Render::Point<float> const& pt, boo
 }
 }
 }
-}   // namespace f4m_142315890
 
 // @f4 0x1423158a0
-namespace f4m_1423158a0 {
 namespace Scaleform {
 namespace GFx {
-class TimelineSnapshot
-{
-public:
-    struct SnapshotElement
-    {
-        char pad00[0x14];
-        int Depth;   // 0x14
-    };
-
-private:
-    static int DepthLess(int depth, const TimelineSnapshot::SnapshotElement* pse);
-};
-
 // src: PC_PDB_2019 0x1423158a0
 int TimelineSnapshot::DepthLess(int depth, const TimelineSnapshot::SnapshotElement* pse)
 {
@@ -1220,7 +1191,6 @@ int TimelineSnapshot::DepthLess(int depth, const TimelineSnapshot::SnapshotEleme
 }
 }
 }
-}   // namespace f4m_1423158a0
 
 // @f4 0x1423158b0
 namespace f4m_1423158b0 {
@@ -1231,25 +1201,8 @@ void FUN_1423158b0()
 }   // namespace f4m_1423158b0
 
 // @f4 0x1423158c0
-namespace f4m_1423158c0 {
 namespace Scaleform {
 namespace GFx {
-class TimelineIODef;
-
-class LoadProcess
-{
-public:
-    enum LoadStateType { LS_LoadingRoot, LS_LoadingSprite, LS_LoadState_Count };
-
-    virtual ~LoadProcess();
-    void EnterSpriteDef(TimelineIODef* psprite);
-
-    char pad08[0x3b0];
-    LoadProcess::LoadStateType LoadState;   // 0x3B8
-    char pad3BC[0x4];
-    TimelineIODef* pTimelineDef;   // 0x3C0
-};
-
 // src: PC_PDB_2019 0x1423158c0
 void LoadProcess::EnterSpriteDef(TimelineIODef* psprite)
 {
@@ -1258,7 +1211,6 @@ void LoadProcess::EnterSpriteDef(TimelineIODef* psprite)
 }
 }
 }
-}   // namespace f4m_1423158c0
 
 // @f4 0x1423158e0
 namespace f4m_1423158e0 {

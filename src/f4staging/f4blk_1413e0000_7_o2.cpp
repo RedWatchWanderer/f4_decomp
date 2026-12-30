@@ -7,9 +7,9 @@
 #include <stddef.h>
 
 // @f4 0x1413e7040
-namespace f4m_1413e7040 {
-template <class T, class U>
+template <class T0, template<class> class T1>
 class BSTSmartPointer;
+template <class T0>
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSScript {
@@ -22,7 +22,9 @@ void CleanupActorBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPoin
 void CleanupTESQuestBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
 void CleanupBGSSoundDescriptorFormBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
 void CleanupDebugBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&);
+}
 
+namespace GameScript {
 // src: PC_PDB_2019 0x1413e7040
 void CleanupAllBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const& apVM)
 {
@@ -33,50 +35,49 @@ void CleanupAllBindings(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointe
     CleanupDebugBindings(apVM);
 }
 }
-}   // namespace f4m_1413e7040
 
 // @f4 0x1413e7080
-namespace f4m_1413e7080 {
 namespace GameScript {
 void ClearTESObjectREFRBindingData();
+}
 
+namespace GameScript {
 // src: PC_PDB_2019 0x1413e7080
 void ClearAllBindingData()
 {
     ClearTESObjectREFRBindingData();
 }
 }
-}   // namespace f4m_1413e7080
 
 // @f4 0x1413e7090
-namespace f4m_1413e7090 {
 class BSStorage;
 
 namespace GameScript {
 bool SaveTESObjectREFRBindingData(BSStorage& arkStorage);
+}
 
+namespace GameScript {
 // src: PC_PDB_2019 0x1413e7090
 bool SaveAllBindingData(BSStorage& arkStorage)
 {
     return SaveTESObjectREFRBindingData(arkStorage);
 }
 }
-}   // namespace f4m_1413e7090
 
 // @f4 0x1413e70a0
-namespace f4m_1413e70a0 {
 class BSStorage;
 
 namespace GameScript {
 bool LoadTESObjectREFRBindingData(const BSStorage& akStorage);
+}
 
+namespace GameScript {
 // src: PC_PDB_2019 0x1413e70a0
 bool LoadAllBindingData(const BSStorage& akStorage)
 {
     return LoadTESObjectREFRBindingData(akStorage);
 }
 }
-}   // namespace f4m_1413e70a0
 
 // @f4 0x1413e70b0
 namespace f4m_1413e70b0 {

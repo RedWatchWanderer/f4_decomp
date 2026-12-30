@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbLuaBase.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
-#include "hkbLuaBase.h"
 
 // @f4 0x1419fb000
 namespace f4m_1419fb000 {
@@ -446,29 +446,11 @@ hkQsTransformf* LuaBase_1419fb380::getLocalPose(hkbInternal::lua_State*, Generat
 }   // namespace f4m_1419fb380
 
 // @f4 0x1419fb3b0
-namespace f4m_1419fb3b0 {
-class hkbGeneratorOutput;
-
-class hkbLuaBase
-{
-public:
-    class LuaOptions
-    {
-    public:
-        char pad00[0x18];
-        hkbGeneratorOutput* m_output;   // 0x18
-    };
-
-private:
-    static bool isGenerating(const hkbLuaBase::LuaOptions* options);
-};
-
 // src: PC_PDB_2019 0x1419fb3b0
 bool hkbLuaBase::isGenerating(const hkbLuaBase::LuaOptions* options)
 {
     return (options->m_output != NULL);
 }
-}   // namespace f4m_1419fb3b0
 
 // @f4 0x1419fb3c0
 namespace f4m_1419fb3c0 {

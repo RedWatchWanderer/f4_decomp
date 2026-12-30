@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <type_traits>
+#include "BGSQueuedTerrainUpgrade.h"
+#include "BGSTerrainUpdateType_Type.h"
 
 // @f4 0x1407ca040
 namespace f4m_1407ca040 {
@@ -1091,24 +1093,11 @@ uint32_t BGSQueuedTerrainInitialLoad::FUN_1407ca910()
 }   // namespace f4m_1407ca910
 
 // @f4 0x1407ca920
-namespace f4m_1407ca920 {
-namespace BGSTerrainUpdateType {
-enum Type { LAND_UPGRADE, LAND_DOWNGRADE, LAND_INITIAL_LOAD, OBJECT_UPGRADE, OBJECT_DOWNGRADE, OBJECT_INITIAL_LOAD };
-}
-
-class BGSQueuedTerrainUpgrade
-{
-public:
-    virtual ~BGSQueuedTerrainUpgrade();
-    virtual BGSTerrainUpdateType::Type QUpdateType();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1407ca920
 BGSTerrainUpdateType::Type BGSQueuedTerrainUpgrade::QUpdateType()
 {
     return BGSTerrainUpdateType::LAND_UPGRADE;
 }
-}   // namespace f4m_1407ca920
 
 // @f4 0x1407ca930
 namespace f4m_1407ca930 {

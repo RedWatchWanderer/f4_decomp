@@ -1,16 +1,23 @@
 // SyncQueueObj
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
 class SyncQueueObj
 {
 public:
+    enum SYNC_STATUS : int
+    {
+        SYNC_OK,
+        SYNC_WAIT,
+        SYNC_FAIL,
+    };
+
     virtual ~SyncQueueObj();   // slot 0
-    // SyncQueueObj::SYNC_STATUS QueuedSync(void) = 0
-    virtual void slot1() = 0;   // slot 1
+    virtual SyncQueueObj::SYNC_STATUS QueuedSync() = 0;   // slot 1
 
 private:
     char pad08[0x8];

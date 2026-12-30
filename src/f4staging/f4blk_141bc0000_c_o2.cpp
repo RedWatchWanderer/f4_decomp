@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "NiObject.h"
 #include "NiSkinData.h"
+#include "NiSkinPartition.h"
 
 // @f4 0x141bcc080
 namespace f4m_141bcc080 {
@@ -439,27 +440,11 @@ void FUN_141bcc720(PtrArray_141bcc720* array, uint32_t index)
 }   // namespace f4m_141bcc720
 
 // @f4 0x141bcc760
-namespace f4m_141bcc760 {
-class NiSkinPartition
-{
-public:
-    class Partition
-    {
-    public:
-        bool QGlobalVB() const;
-
-        char pad00[0x53];
-        bool m_bGlobalVB;   // 0x53
-    };
-
-};
-
 // src: PC_PDB_2019 0x141bcc760
 bool NiSkinPartition::Partition::QGlobalVB() const
 {
     return m_bGlobalVB;
 }
-}   // namespace f4m_141bcc760
 
 // @f4 0x141bcc770
 namespace f4m_141bcc770 {

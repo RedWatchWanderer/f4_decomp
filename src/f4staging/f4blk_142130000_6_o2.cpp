@@ -4,10 +4,16 @@
 #include <stdarg.h>
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_ConstShapeWithStyles.h"
 #include "Scaleform_GFx_ExecuteTag.h"
 #include "Scaleform_GFx_GFxInitImportActions.h"
+#include "Scaleform_GFx_GFxPlaceObjectBase.h"
 #include "Scaleform_GFx_LoadProcess.h"
+#include "Scaleform_GFx_PlaceObject2Tag.h"
+#include "Scaleform_GFx_PlaceObject3Tag.h"
 #include "Scaleform_GFx_RemoveObject2Tag.h"
+#include "Scaleform_Render_JPEG_ExtraData.h"
+#include "Scaleform_Render_JPEG_TablesHeader.h"
 
 // @f4 0x142136000
 namespace f4m_142136000 {
@@ -248,19 +254,8 @@ Scaleform::GFx::Stream* FUN_142136160(Scaleform::GFx::LoadProcess* object)
 }   // namespace f4m_142136160
 
 // @f4 0x142136180
-namespace f4m_142136180 {
 namespace Scaleform {
 namespace GFx {
-class ConstShapeWithStyles
-{
-public:
-    virtual ~ConstShapeWithStyles();
-    virtual unsigned int GetStrokeStyleCount() const;   // slot 3 in the game
-
-    char pad08[0x24];
-    unsigned int StrokeStylesNum;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x142136180
 unsigned int ConstShapeWithStyles::GetStrokeStyleCount() const
 {
@@ -268,7 +263,6 @@ unsigned int ConstShapeWithStyles::GetStrokeStyleCount() const
 }
 }
 }
-}   // namespace f4m_142136180
 
 // @f4 0x142136190
 namespace f4m_142136190 {
@@ -539,16 +533,9 @@ bool RemoveObject2Tag::IsRemoveTag() const
 }
 
 // @f4 0x142136340
-namespace f4m_142136340 {
 namespace Scaleform {
 namespace Render {
 namespace JPEG {
-struct ExtraData
-{
-    virtual ~ExtraData();
-    virtual bool IsTableHeader() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142136340
 bool ExtraData::IsTableHeader() const
 {
@@ -557,19 +544,11 @@ bool ExtraData::IsTableHeader() const
 }
 }
 }
-}   // namespace f4m_142136340
 
 // @f4 0x142136350
-namespace f4m_142136350 {
 namespace Scaleform {
 namespace Render {
 namespace JPEG {
-struct TablesHeader
-{
-    virtual ~TablesHeader();
-    virtual bool IsTableHeader() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142136350
 bool TablesHeader::IsTableHeader() const
 {
@@ -578,7 +557,6 @@ bool TablesHeader::IsTableHeader() const
 }
 }
 }
-}   // namespace f4m_142136350
 
 // @f4 0x142136360
 namespace f4m_142136360 {
@@ -896,60 +874,26 @@ template void LogBase<LoadProcess>::LogWarning(const char* pfmt, ...) const;
 }   // namespace f4m_142136430
 
 // @f4 0x1421364c0
-namespace f4m_1421364c0 {
 namespace Scaleform {
 namespace GFx {
-struct StreamContext;
-
-class GFxPlaceObjectBase
-{
-public:
-    struct UnpackedData;
-};
-
-class PlaceObject2Tag
-{
-public:
-    virtual ~PlaceObject2Tag();
-protected:
-    virtual void ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata, unsigned char version);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1421364c0
-void PlaceObject2Tag::ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata, unsigned char version)
+void PlaceObject2Tag::ProcessEventHandlers(
+    GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata, unsigned char version)
 {
 }
 }
 }
-}   // namespace f4m_1421364c0
 
 // @f4 0x1421364d0
-namespace f4m_1421364d0 {
 namespace Scaleform {
 namespace GFx {
-struct StreamContext;
-
-class GFxPlaceObjectBase
-{
-public:
-    struct UnpackedData;
-};
-
-class PlaceObject3Tag
-{
-public:
-    virtual ~PlaceObject3Tag();
-protected:
-    virtual void ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1421364d0
-void PlaceObject3Tag::ProcessEventHandlers(GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata)
+void PlaceObject3Tag::ProcessEventHandlers(
+    GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata)
 {
 }
 }
 }
-}   // namespace f4m_1421364d0
 
 // @f4 0x1421364e0
 namespace f4m_1421364e0 {

@@ -4,28 +4,13 @@
 #include <intrin.h>
 #include "Scaleform_Render_ImageData.h"
 #include "Scaleform_Render_ImageSwizzler.h"
+#include "Scaleform_Render_ImageUpdate.h"
+#include "Scaleform_Render_RawImage.h"
+#include "Scaleform_Render_SubImage.h"
 
 // @f4 0x14213b320
-namespace f4m_14213b320 {
 namespace Scaleform {
 namespace Render {
-class ImageData
-{
-public:
-    char pad00[0x4];
-    unsigned int Use;   // 0x4
-};
-
-class RawImage
-{
-public:
-    virtual ~RawImage();
-    virtual unsigned int GetUse() const;   // slot 12 in the game
-
-    char pad08[0x20];
-    ImageData Data;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14213b320
 unsigned int RawImage::GetUse() const
 {
@@ -33,7 +18,6 @@ unsigned int RawImage::GetUse() const
 }
 }
 }
-}   // namespace f4m_14213b320
 
 // @f4 0x14213b330
 namespace f4m_14213b330 {
@@ -132,25 +116,14 @@ unsigned long ImageData::GetWidth() const
 }   // namespace f4m_14213b350
 
 // @f4 0x14213b360
-namespace f4m_14213b360 {
 namespace Scaleform {
 namespace Render {
-class TextureManager;
-
-class ImageUpdate
-{
-public:
-    virtual ~ImageUpdate();
-    virtual void HandleUpdate(TextureManager* pmanager);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14213b360
 void ImageUpdate::HandleUpdate(TextureManager* pmanager)
 {
 }
 }
 }
-}   // namespace f4m_14213b360
 
 // @f4 0x14213b370
 namespace f4m_14213b370 {
@@ -660,7 +633,6 @@ bool FUN_14213b740()
 }   // namespace f4m_14213b740
 
 // @f4 0x14213b750
-namespace f4m_14213b750 {
 namespace Scaleform {
 namespace Render {
 template <class T>
@@ -678,10 +650,8 @@ void LogTextureUse(const char*, Scaleform::Render::Size<unsigned long> const&)
 }
 }
 }
-}   // namespace f4m_14213b750
 
 // @f4 0x14213b760
-namespace f4m_14213b760 {
 namespace Scaleform {
 namespace Render {
 class Texture;
@@ -698,7 +668,6 @@ void LogTextureUse(const char*, const Scaleform::Render::Texture&)
 }
 }
 }
-}   // namespace f4m_14213b760
 
 // @f4 0x14213b890
 namespace f4m_14213b890 {
@@ -782,18 +751,8 @@ namespace Scaleform { namespace Render
 }   // namespace f4m_14213b890
 
 // @f4 0x14213b8c0
-namespace f4m_14213b8c0 {
 namespace Scaleform {
 namespace Render {
-class ImageData;
-
-class SubImage
-{
-public:
-    virtual ~SubImage();
-    virtual bool Map(ImageData*, unsigned int, unsigned int);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x14213b8c0
 bool SubImage::Map(ImageData*, unsigned int, unsigned int)
 {
@@ -801,7 +760,6 @@ bool SubImage::Map(ImageData*, unsigned int, unsigned int)
 }
 }
 }
-}   // namespace f4m_14213b8c0
 
 // @f4 0x14213b8d0
 namespace f4m_14213b8d0 {

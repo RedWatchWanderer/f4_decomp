@@ -5,8 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <emmintrin.h>
-#include "havok_base.h"
 #include "hknpVehicleRayCastWheelCollide.h"
+#include "havok_base.h"
 
 // @f4 0x141f9d0f0
 namespace f4m_141f9d0f0 {
@@ -142,12 +142,16 @@ void* FUN_141f9d2e0(Object* apArg1)
 }   // namespace f4m_141f9d2e0
 
 // @f4 0x141f9d300
+class hknpVehicleInstance;
+
 // src: PC_PDB_2019 0x141f9d300
 void hknpVehicleRayCastWheelCollide::init(const hknpVehicleInstance* vehicle)
 {
 }
 
 // @f4 0x141f9d310
+class hknpVehicleInstance;
+
 // src: PC_PDB_2019 0x141f9d310
 void hknpVehicleRayCastWheelCollide::updateBeforeCollisionDetection(const hknpVehicleInstance* vehicle)
 {

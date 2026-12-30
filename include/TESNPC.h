@@ -1,16 +1,27 @@
 // TESNPC
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
+// Not described here yet: some of its overrides and further base classes; InstanceData: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BGSAttachParentArray.h"
 #include "NiPoint3.h"
+#include "TBO_InstanceData.h"
 #include "TESActorBase.h"
 
 class Actor;
 class BGSHeadPart;
+class BGSKeywordForm;
 class BGSListForm;
+class BGSMaterialSwap;
 class BGSOutfit;
+class BGSRelationship;
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+class EnchantmentItem;
+class TESBoundObject;
 class TESClass;
 class TESCombatStyle;
 class TESFaction;
@@ -27,6 +38,24 @@ class Entries;
 class TESNPC : public TESActorBase
 {
 public:
+    struct HeadRelatedData;
+    class InstanceData : public TBO_InstanceData
+    {
+    public:
+        virtual BGSKeywordForm* GetKeywordData() const;   // slot 1
+        virtual BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* GetEnchantmentArray() const;   // slot 7
+        virtual BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* GetMaterialSwapArray() const;   // slot 10
+        virtual float GetColorRemappingIndex() const;   // slot 16
+
+        BSTArray<TESBoundObject*,BSTArrayHeapAllocator>* pForcedInventory;   // 0x10
+        BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* pEnchantments;   // 0x18
+        BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* pMaterialSwapA;   // 0x20
+        BGSKeywordForm* pKeywords;   // 0x28
+        float fColorRemappingIndex;   // 0x30
+        short sXPOffset;   // 0x34
+        char pad36[0x2];
+    };
+
     virtual void UnClone3D(TESObjectREFR* apRequester);   // slot 79
     virtual TESCombatStyle* GetCombatStyle();   // slot 104
 protected:
@@ -46,7 +75,7 @@ protected:
     BGSAttachParentArray AttachParents;   // 0x220
     char pad238[0x8];
     TESClass* pCl;   // 0x240
-    char pad248[0x8];
+    TESNPC::HeadRelatedData* pHeadRelatedData;   // 0x248
     BGSListForm* pGiftFilter;   // 0x250
     TESCombatStyle* pCombatStyle;   // 0x258
     unsigned int iFileOffset;   // 0x260
@@ -65,13 +94,16 @@ private:
     BGSListForm* pDefaultPackList;   // 0x2C0
     TESFaction* pCrimeFaction;   // 0x2C8
     BGSHeadPart** pHeadPartsA;   // 0x2D0
-    char pad2D8[0x10];
+    BSTArray<float,BSTArrayHeapAllocator>* pMorphRegionSliderValuesA;   // 0x2D8
+    char pad2E0[0x8];
     unsigned char uiNumHeadParts;   // 0x2E8
     unsigned char ucSoundLevel;   // 0x2E9
     unsigned char uiBodyTintColorR;   // 0x2EA
     unsigned char uiBodyTintColorG;   // 0x2EB
     unsigned char uiBodyTintColorB;   // 0x2EC
     unsigned char uiBodyTintColorA;   // 0x2ED
-    char pad2EE[0x12];
+    char pad2EE[0x2];
+    BSTArray<BGSRelationship*,BSTArrayHeapAllocator>* pRelationshipA;   // 0x2F0
+    char pad2F8[0x8];
     BGSCharacterTint::Entries* pTintingData;   // 0x300
 };

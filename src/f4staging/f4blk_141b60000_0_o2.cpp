@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "BSTaskJobber.h"
 
 // @f4 0x141b60000
 namespace f4m_141b60000 {
@@ -648,29 +649,11 @@ BSTaskJobber::Task::~Task()
 }   // namespace f4m_141b60b30
 
 // @f4 0x141b60b50
-namespace f4m_141b60b50 {
-class BSTaskJobber
-{
-public:
-    class Task
-    {
-    public:
-        virtual ~Task();
-        void TaskYield();
-
-        char pad08[0x8];
-        BSTaskJobber* pOwner;   // 0x10
-    };
-
-    void YieldTask(BSTaskJobber::Task* apTask);
-};
-
 // src: PC_PDB_2019 0x141b60b50
 void BSTaskJobber::Task::TaskYield()
 {
     pOwner->YieldTask(this);
 }
-}   // namespace f4m_141b60b50
 
 // @f4 0x141b60b70
 namespace f4m_141b60b70 {

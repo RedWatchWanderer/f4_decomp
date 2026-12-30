@@ -1,21 +1,27 @@
 // hknpAction
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
-#include "havok_base.h"
+#include "hkPlanarPrelude.h"
 
 class hkVector4f;
 class hknpActionManager;
 struct hknpBodyId;
+class hknpWorld;
 
 class hknpAction : public hkReferencedObject
 {
 public:
+    enum Result : int
+    {
+        RESULT_OK,
+        RESULT_REMOVE,
+    };
+
     virtual void getBodies(const hknpBodyId*&, int&) const = 0;   // slot 4
     virtual void removeBody(hknpBodyId);   // slot 5
-    // hknpAction::Result applyAction(hknpWorld *, float) = 0
-    virtual void slot6() = 0;   // slot 6
+    virtual hknpAction::Result applyAction(hknpWorld*, float) = 0;   // slot 6
     virtual void onActionAdded(hknpActionManager*);   // slot 7
     virtual void onActionRemoved(hknpActionManager*);   // slot 8
     virtual void onWorldShifted(const hkVector4f&);   // slot 9

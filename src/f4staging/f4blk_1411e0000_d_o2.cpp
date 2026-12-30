@@ -702,26 +702,11 @@ unsigned int CombatPathingRequest::GetBuilderType() const
 }
 
 // @f4 0x1411edd30
-namespace f4m_1411edd30 {
-template <class T, class U>
-class BSTSmartPointer;
-class BSPathingSolution;
-struct BSTSmartPointerIntrusiveRefCount;
-class CombatPathBuilder;
-
-class CombatPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-    virtual CombatPathBuilder* CreateBuilder(BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> const&);   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x1411edd30
 CombatPathBuilder* CombatPathingRequest::CreateBuilder(BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return NULL;
 }
-}   // namespace f4m_1411edd30
 
 // @f4 0x1411edd40
 namespace f4m_1411edd40 {

@@ -1,32 +1,17 @@
 // src/f4staging/f4blk_142120000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_MemoryHeap.h"
 #include "Scaleform_MemoryHeapPT.h"
 
 
 // @f4 0x142121020
-namespace f4m_142121020 {
 namespace Scaleform {
-class MemoryHeap
-{
-public:
-    struct HeapTracer;
-};
-
-class MemoryHeapPT
-{
-public:
-    virtual void SetTracer(MemoryHeap::HeapTracer* tracer);   // slot 28 in the game
-private:
-    virtual ~MemoryHeapPT();
-};
-
 // src: PC_PDB_2019 0x142121020
 void MemoryHeapPT::SetTracer(MemoryHeap::HeapTracer* tracer)
 {
 }
 }
-}   // namespace f4m_142121020
 
 // @f4 0x142121030
 namespace f4m_142121030 {

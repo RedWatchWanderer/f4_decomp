@@ -5,7 +5,6 @@
 #include <DirectXMath.h>
 
 // @f4 0x142850310
-namespace f4m_142850310 {
 extern bool DAT_1438c938c;   // DrawWorld::bShadows
 
 namespace CullingJob {
@@ -19,7 +18,6 @@ bool DoSunShadowLightAccumulate()
     return CullingJob::QBatchEnabled() && DAT_1438c938c;
 }
 }
-}   // namespace f4m_142850310
 
 // @f4 0x142850340
 namespace f4m_142850340 {

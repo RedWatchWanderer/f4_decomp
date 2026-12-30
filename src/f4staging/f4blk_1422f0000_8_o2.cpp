@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422f0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_Clipboard.h"
 
 
 // @f4 0x1422f8e10
@@ -49,20 +50,12 @@ void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMa
 }   // namespace f4m_1422f8e10
 
 // @f4 0x1422f8ec0
-namespace f4m_1422f8ec0 {
 namespace Scaleform {
 namespace GFx {
-class Clipboard
-{
-public:
-    virtual ~Clipboard();
-    virtual void OnTextStore(const wchar_t* ptext, unsigned __int64 len);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1422f8ec0
 void Clipboard::OnTextStore(const wchar_t* ptext, unsigned __int64 len)
 {
 }
 }
 }
-}   // namespace f4m_1422f8ec0
+

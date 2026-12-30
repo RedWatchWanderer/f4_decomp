@@ -1799,40 +1799,11 @@ void XML::setSettings(const Scaleform::GFx::AS3::Value& result, const Scaleform:
 }
 
 // @f4 0x1421a7d50
-namespace f4m_1421a7d50 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-template <class T>
-class SPtr;
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl {
-class Object;
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl {
-class XML
-{
-public:
-    void AS3settings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result);
-    void settings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result);
-};
-
 // src: PC_PDB_2019 0x1421a7d50
 void XML::settings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result)
 {
@@ -1843,7 +1814,6 @@ void XML::settings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl:
 }
 }
 }
-}   // namespace f4m_1421a7d50
 
 // @f4 0x1421a7d60
 namespace f4m_1421a7d60 {

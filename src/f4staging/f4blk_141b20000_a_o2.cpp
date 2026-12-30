@@ -23,42 +23,13 @@ bool NiObject::FUN_141b2a170(const NiObject* other)
 }   // namespace f4m_141b2a170
 
 // @f4 0x141b2a180
-namespace f4m_141b2a180 {
-class ControlMap
-{
-public:
-    struct UserEventMapping
-    {
-        char pad00[0xc];
-        unsigned char byIndexInContext;   // 0xC
-    };
-
-protected:
-    static bool MappingsIndexEqualsFunc(const ControlMap::UserEventMapping& aItem1, unsigned char abyIndex);
-};
-
 // src: PC_PDB_2019 0x141b2a180
 bool ControlMap::MappingsIndexEqualsFunc(const ControlMap::UserEventMapping& aItem1, unsigned char abyIndex)
 {
     return aItem1.byIndexInContext == abyIndex;
 }
-}   // namespace f4m_141b2a180
 
 // @f4 0x141b2a190
-namespace f4m_141b2a190 {
-class ControlMap
-{
-public:
-    struct UserEventMapping
-    {
-        char pad00[0x8];
-        int iInputKey;   // 0x8
-    };
-
-protected:
-    static int MappingsValueCompFunc(const ControlMap::UserEventMapping& aItem1, const ControlMap::UserEventMapping& aItem2);
-};
-
 // src: PC_PDB_2019 0x141b2a190
 int ControlMap::MappingsValueCompFunc(const ControlMap::UserEventMapping& aItem1, const ControlMap::UserEventMapping& aItem2)
 {
@@ -70,7 +41,6 @@ int ControlMap::MappingsValueCompFunc(const ControlMap::UserEventMapping& aItem1
     }
     return result;
 }
-}   // namespace f4m_141b2a190
 
 // @f4 0x141b2a1c0
 // src: PC_PDB_2019 0x141b2a1c0

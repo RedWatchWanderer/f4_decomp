@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbDockingGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x141ed00b0
@@ -120,20 +121,11 @@ void hkbDockingGenerator::updateSync(const hkbContext& context)
 }   // namespace f4m_141ed00b0
 
 // @f4 0x141ed0140
-namespace f4m_141ed0140 {
-class hkbDockingGenerator
-{
-public:
-    virtual ~hkbDockingGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x141ed0140
 bool hkbDockingGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_141ed0140
 
 // @f4 0x141ed0540
 namespace f4m_141ed0540 {

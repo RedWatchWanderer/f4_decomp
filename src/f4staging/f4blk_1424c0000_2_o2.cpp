@@ -10,6 +10,7 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <new>
 #include "BSPathingRequest.h"
+#include "MovementActorAvoidanceParameters.h"
 
 // @f4 0x1424c2110
 namespace f4m_1424c2110 {
@@ -721,62 +722,18 @@ Obj* FUN_1424c28a0(Obj* self) { return (Obj*)((char*)self + 0xe0); }
 }   // namespace f4m_1424c28a0
 
 // @f4 0x1424c28b0
-namespace f4m_1424c28b0 {
-class MovementActorAvoidanceParameters
-{
-public:
-    enum AVOIDANCE_TYPE { AVOID_ALL_ACTORS, AVOID_NO_ACTORS, AVOID_SELECTED, IGNORE_SELECTED, AVOIDANCE_TYPE_MASK = 3 };
-
-    void SetActorAvoidanceType(MovementActorAvoidanceParameters::AVOIDANCE_TYPE aeType);
-
-    char pad00[0x20];
-};
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    void SetActorAvoidanceParametersAllActors();
-
-    char pad08[0xd8];
-    MovementActorAvoidanceParameters ActorAvoidanceParameters;   // 0xE0
-};
-
 // src: PC_PDB_2019 0x1424c28b0
 void BSPathingRequest::SetActorAvoidanceParametersAllActors()
 {
     ActorAvoidanceParameters.SetActorAvoidanceType(MovementActorAvoidanceParameters::AVOID_ALL_ACTORS);
 }
-}   // namespace f4m_1424c28b0
 
 // @f4 0x1424c28d0
-namespace f4m_1424c28d0 {
-class MovementActorAvoidanceParameters
-{
-public:
-    enum AVOIDANCE_TYPE { AVOID_ALL_ACTORS, AVOID_NO_ACTORS, AVOID_SELECTED, IGNORE_SELECTED, AVOIDANCE_TYPE_MASK = 3 };
-
-    void SetActorAvoidanceType(MovementActorAvoidanceParameters::AVOIDANCE_TYPE aeType);
-
-    char pad00[0x20];
-};
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-    void SetActorAvoidanceParametersNoActor();
-
-    char pad08[0xd8];
-    MovementActorAvoidanceParameters ActorAvoidanceParameters;   // 0xE0
-};
-
 // src: PC_PDB_2019 0x1424c28d0
 void BSPathingRequest::SetActorAvoidanceParametersNoActor()
 {
     ActorAvoidanceParameters.SetActorAvoidanceType(MovementActorAvoidanceParameters::AVOID_NO_ACTORS);
 }
-}   // namespace f4m_1424c28d0
 
 // @f4 0x1424c28f0
 namespace f4m_1424c28f0 {

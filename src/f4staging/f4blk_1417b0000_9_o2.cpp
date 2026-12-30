@@ -5,7 +5,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
-#include "havok_base.h"
 #include "hkRefCountedProperties.h"
 
 // @f4 0x1417b9c00
@@ -118,27 +117,13 @@ const hkClass& hkRefCountedProperties::staticClass()
 }
 
 // @f4 0x1417b9da0
-namespace f4m_1417b9da0 {
-class hkClass;
-
 extern const hkClass DAT_145b06eb0;   // hkRefCountedPropertiesEntryClass
-
-class hkRefCountedProperties
-{
-public:
-    struct Entry
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x1417b9da0
 const hkClass& hkRefCountedProperties::Entry::staticClass()
 {
     return DAT_145b06eb0;
 }
-}   // namespace f4m_1417b9da0
 
 // @f4 0x1417b9db0
 namespace f4m_1417b9db0 {

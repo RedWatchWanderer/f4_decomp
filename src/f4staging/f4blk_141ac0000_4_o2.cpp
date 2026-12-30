@@ -2,8 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
 #include "hkTrackerRefPtrLayoutHandler.h"
+#include "havok_base.h"
 
 // @f4 0x141ac4030
 namespace f4m_141ac4030 {

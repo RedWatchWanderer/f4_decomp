@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSCyclicBlendTransitionGenerator.h"
 
 // @f4 0x141f64310
 namespace f4m_141f64310 {
@@ -88,22 +89,11 @@ void* AllocAndConstruct_141f643b0(void* arg) {
 }   // namespace f4m_141f643b0
 
 // @f4 0x141f64400
-namespace f4m_141f64400 {
-class BSCyclicBlendTransitionGenerator
-{
-public:
-    virtual ~BSCyclicBlendTransitionGenerator();
-    virtual int getMaxNumChildren(int);   // slot 11 in the game
-private:
-    int GetCurrentNumberOfChildren() const;
-};
-
 // src: PC_PDB_2019 0x141f64400
 int BSCyclicBlendTransitionGenerator::getMaxNumChildren(int)
 {
     return GetCurrentNumberOfChildren();
 }
-}   // namespace f4m_141f64400
 
 // @f4 0x141f64410
 namespace f4m_141f64410 {
@@ -334,20 +324,11 @@ void FUN_141f646a0(BSCyclicBlendTransitionGenerator* object, void* unused, void*
 }   // namespace f4m_141f646a0
 
 // @f4 0x141f646c0
-namespace f4m_141f646c0 {
-class BSCyclicBlendTransitionGenerator
-{
-public:
-    virtual ~BSCyclicBlendTransitionGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x141f646c0
 bool BSCyclicBlendTransitionGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_141f646c0
 
 // @f4 0x141f646d0
 namespace f4m_141f646d0 {

@@ -291,25 +291,11 @@ const uint32_t* AddressOfSignedIndexDword(const uint32_t* values, int32_t index)
 }   // namespace f4m_141fc0b40
 
 // @f4 0x141fc0b50
-namespace f4m_141fc0b50 {
-class hkaNURBS
-{
-public:
-    class Point
-    {
-    public:
-        static float Dot(const hkaNURBS::Point& P, const hkaNURBS::Point& Q);
-        float mag2() const;
-    };
-
-};
-
 // src: PC_PDB_2019 0x141fc0b50
 float hkaNURBS::Point::mag2() const
 {
     return Dot(*this, *this);
 }
-}   // namespace f4m_141fc0b50
 
 // @f4 0x141fc0b60
 namespace f4m_141fc0b60 {

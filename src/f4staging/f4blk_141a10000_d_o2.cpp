@@ -3,7 +3,6 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
-#include "hkbInternal_hks_BytecodeWriter.h"
 
 // @f4 0x141a1d050
 namespace f4m_141a1d050 {
@@ -467,8 +466,20 @@ int FUN_141a1d510(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_141a1d510
 
 // @f4 0x141a1d580
+namespace f4m_141a1d580 {
 namespace hkbInternal {
 namespace hks {
+struct HashTable;
+
+class BytecodeWriter
+{
+public:
+    HashTable* getGcTable() const;
+
+    char pad00[0x28];
+    HashTable* m_prototypesTable;   // 0x28
+};
+
 // src: PC_PDB_2019 0x141a1d580
 HashTable* BytecodeWriter::getGcTable() const
 {
@@ -476,6 +487,7 @@ HashTable* BytecodeWriter::getGcTable() const
 }
 }
 }
+}   // namespace f4m_141a1d580
 
 // @f4 0x141a1d590
 namespace f4m_141a1d590 {

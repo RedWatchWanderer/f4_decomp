@@ -1,6 +1,8 @@
 // BSPrecomputedVisibility::MultiCellVisibilityData
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSNonReentrantSpinLock.h"
@@ -25,6 +27,8 @@ namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData
 {
 public:
+    enum QueryMode : int;
+
     void Resume();
 
 private:
@@ -40,7 +44,7 @@ private:
     char padE0[0x10];
     Umbra::ShadowCullerExt* pShadowCuller;   // 0xF0
     Umbra::ShadowCullerExt* pRainCuller;   // 0xF8
-    char pad100[0x4];
+    BSPrecomputedVisibility::MultiCellVisibilityData::QueryMode CurrentQueryMode;   // 0x100
     bool bIsPaused;   // 0x104
     bool bNeedsBuild;   // 0x105
     char pad106[0x2];

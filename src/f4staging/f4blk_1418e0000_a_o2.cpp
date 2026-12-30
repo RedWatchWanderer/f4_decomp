@@ -4,8 +4,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
-#include "havok_base.h"
 #include "hkDebugDisplayProcess.h"
+#include "havok_base.h"
 
 // @f4 0x1418ea000
 namespace f4m_1418ea000 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclLocalRangeConstraintSet.h"
 
 // @f4 0x141f85330
 namespace f4m_141f85330 {
@@ -152,20 +153,11 @@ void hclLocalRangeConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker)c
 }   // namespace f4m_141f85400
 
 // @f4 0x141f85490
-namespace f4m_141f85490 {
-class hclLocalRangeConstraintSet
-{
-public:
-    virtual ~hclLocalRangeConstraintSet();
-    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f85490
 unsigned int hclLocalRangeConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f85490
 
 // @f4 0x141f854a0
 namespace f4m_141f854a0 {

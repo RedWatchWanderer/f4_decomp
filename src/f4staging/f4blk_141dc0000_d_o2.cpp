@@ -6,9 +6,12 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <emmintrin.h>
-#include "havok_base.h"
+#include "bhkCharRigidBodyManager.h"
 #include "bhkIWorldStepListener.h"
+#include "hknpBSCharacterRigidBody.h"
+#include "hknpCharacterRigidBody.h"
 #include "hknpCharacterRigidBodyListener.h"
+#include "havok_base.h"
 
 // @f4 0x141dcd070
 namespace f4m_141dcd070 {
@@ -1133,51 +1136,19 @@ Item_141dcd9b0* FUN_141dcd9b0(const Array_141dcd9b0* array)
 }   // namespace f4m_141dcd9b0
 
 // @f4 0x141dcd9c0
-namespace f4m_141dcd9c0 {
-class hknpCharacterRigidBody
-{
-public:
-    struct ContactPointInfo;
-};
-
-class hknpCharacterRigidBodyListener
-{
-public:
-    virtual ~hknpCharacterRigidBodyListener();
-    virtual unsigned int filterContactPoint(hknpCharacterRigidBody* characterRB, hknpCharacterRigidBody::ContactPointInfo& contactInOut);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141dcd9c0
-unsigned int hknpCharacterRigidBodyListener::filterContactPoint(hknpCharacterRigidBody* characterRB, hknpCharacterRigidBody::ContactPointInfo& contactInOut)
+unsigned int hknpCharacterRigidBodyListener::filterContactPoint(
+    hknpCharacterRigidBody* characterRB, hknpCharacterRigidBody::ContactPointInfo& contactInOut)
 {
     return 1;
 }
-}   // namespace f4m_141dcd9c0
 
 // @f4 0x141dcd9d0
-namespace f4m_141dcd9d0 {
-class bhkCharRigidBodyManager
-{
-public:
-    struct ThreadLocalCharRBDeferredCmds;
-};
-
-class hknpBSCharacterRigidBody
-{
-public:
-    virtual ~hknpBSCharacterRigidBody();
-    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* getDeferredCommandsBuffer();
-
-    char pad08[0xa8];
-    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* pDeferredCommands;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x141dcd9d0
 bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* hknpBSCharacterRigidBody::getDeferredCommandsBuffer()
 {
     return pDeferredCommands;
 }
-}   // namespace f4m_141dcd9d0
 
 // @f4 0x141dcd9e0
 namespace f4m_141dcd9e0 {
@@ -1298,32 +1269,16 @@ hkBool32 MemberSlot_141dcda40<bhkCharRigidBodyController, EventMethod_141dcda40>
 }   // namespace f4m_141dcda40
 
 // @f4 0x141dcda80
-namespace f4m_141dcda80 {
-template <class T, class U>
-class hkArray;
-struct hkContainerHeapAllocator;
-class hknpSolverData;
-
-class hknpCharacterRigidBody
-{
-public:
-    struct ContactPointInfo;
-};
-
-class hknpCharacterRigidBodyListener
-{
-public:
-    virtual ~hknpCharacterRigidBodyListener();
-    virtual void onPostCollide(hknpCharacterRigidBody* characterRB, hknpSolverData& solverData, hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator>& newContactPoints);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141dcda80
-void hknpCharacterRigidBodyListener::onPostCollide(hknpCharacterRigidBody* characterRB, hknpSolverData& solverData, hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator>& newContactPoints)
+void hknpCharacterRigidBodyListener::onPostCollide(
+    hknpCharacterRigidBody* characterRB, hknpSolverData& solverData,
+    hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator>& newContactPoints)
 {
 }
-}   // namespace f4m_141dcda80
 
 // @f4 0x141dcda90
+class hknpCharacterRigidBody;
+
 // src: PC_PDB_2019 0x141dcda90
 void hknpCharacterRigidBodyListener::onPostSolve(hknpCharacterRigidBody* characterRB)
 {

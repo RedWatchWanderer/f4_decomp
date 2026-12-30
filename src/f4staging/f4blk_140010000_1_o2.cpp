@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "BGSProcedureBase.h"
+#include "BGSProcedureHeadtrack.h"
 #include "IProcedure.h"
 #include "IProcedureTreeExecState.h"
 
@@ -1283,20 +1284,11 @@ bool BGSProcedureBase::FUN_140011c80()
 }   // namespace f4m_140011c80
 
 // @f4 0x140011c90
-namespace f4m_140011c90 {
-class BGSProcedureHeadtrack
-{
-public:
-    virtual ~BGSProcedureHeadtrack();
-    virtual bool GetMentalOnly() const;   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x140011c90
 bool BGSProcedureHeadtrack::GetMentalOnly() const
 {
     return true;
 }
-}   // namespace f4m_140011c90
 
 // @f4 0x140011ca0
 namespace f4m_140011ca0 {

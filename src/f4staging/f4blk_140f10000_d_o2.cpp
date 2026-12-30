@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "RefrInteraction.h"
+#include "SyncQueueObj.h"
 
 // @f4 0x140f1d210
 namespace f4m_140f1d210 {
@@ -715,24 +716,10 @@ extern "C" bool FUN_140f1dad0(Cls_140f1dad0* self, uint32_t unused, uint8_t flag
 }   // namespace f4m_140f1dad0
 
 // @f4 0x140f1db60
-namespace f4m_140f1db60 {
-template <class T, class U>
-class BSTSmartPointer;
-struct BSTSmartPointerIntrusiveRefCount;
-
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual void AssignInteractionImpl(BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount> const&) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x140f1db60
 void RefrInteraction::AssignInteractionImpl(BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount> const&) const
 {
 }
-}   // namespace f4m_140f1db60
 
 // @f4 0x140f1db70
 // src: PC_PDB_2019 0x140f1db70
@@ -742,32 +729,12 @@ bool RefrInteraction::CanBeginInteractionImpl(Actor*) const
 }
 
 // @f4 0x140f1db80
-namespace f4m_140f1db80 {
-class SyncQueueObj
-{
-public:
-    enum SYNC_STATUS { SYNC_OK, SYNC_WAIT, SYNC_FAIL };
-};
-
-class RefrInteraction
-{
-public:
-    virtual ~RefrInteraction();
-private:
-    virtual SyncQueueObj::SYNC_STATUS SyncImpl();   // slot 9 in the game
-
-public:
-    char pad08[0x10];
-    bool bSynced;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140f1db80
 SyncQueueObj::SYNC_STATUS RefrInteraction::SyncImpl()
 {
     bSynced = true;
     return SyncQueueObj::SYNC_OK;
 }
-}   // namespace f4m_140f1db80
 
 // @f4 0x140f1db90
 // src: PC_PDB_2019 0x140f1db90

@@ -4,7 +4,10 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "TESBoundAnimObject.h"
+#include "TESBoundObject.h"
 #include "TESFurniture.h"
+#include "TESObjectACTI.h"
 
 // @f4 0x1403150f0
 namespace f4m_1403150f0 {
@@ -393,39 +396,11 @@ void TESFurniture::VerifyMarkers(bool abOnModelChanged)
 }
 
 // @f4 0x1403153e0
-namespace f4m_1403153e0 {
-template <class T>
-class NiPointer;
-class NiAVObject;
-class TESObjectREFR;
-
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d);   // slot 94 in the game
-};
-
-class TESBoundAnimObject : public TESBoundObject
-{
-};
-
-class TESObjectACTI : public TESBoundAnimObject
-{
-};
-
-class TESFurniture : public TESObjectACTI
-{
-public:
-    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d);   // slot 94 in the game
-};
-
 // src: PC_PDB_2019 0x1403153e0
 void TESFurniture::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d)
 {
     TESBoundObject::Clone3D(apRequester, arsp3d);
 }
-}   // namespace f4m_1403153e0
 
 // @f4 0x1403153f0
 namespace f4m_1403153f0 {

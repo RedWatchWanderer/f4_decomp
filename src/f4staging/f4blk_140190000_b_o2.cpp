@@ -294,7 +294,6 @@ char* FUN_14019bf60()
 }   // namespace f4m_14019bf60
 
 // @f4 0x14019bf80
-namespace f4m_14019bf80 {
 extern float DAT_1458d4740;   // UprightAngleCosine
 
 namespace InteractionUtils {
@@ -304,7 +303,6 @@ float QUprightAngleCosine()
     return DAT_1458d4740;
 }
 }
-}   // namespace f4m_14019bf80
 
 // @f4 0x14019bf90
 namespace f4m_14019bf90 {
@@ -322,14 +320,12 @@ void InitializeFurnitureAngleAndNames()
 }   // namespace f4m_14019bf90
 
 // @f4 0x14019bfd0
-namespace f4m_14019bfd0 {
 namespace InteractionUtils {
 // src: PC_PDB_2019 0x14019bfd0
 void KillSDM()
 {
 }
 }
-}   // namespace f4m_14019bfd0
 
 // @f4 0x14019bfe0
 namespace f4m_14019bfe0 {

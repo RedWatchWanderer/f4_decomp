@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <new>
+#include "Scaleform_GFx_ZLibFile.h"
 
 // @f4 0x1423ff160
 namespace f4m_1423ff160 {
@@ -807,16 +808,8 @@ extern "C" int32_t FUN_1423ffe50(Cls_1423ffe50* self)
 }   // namespace f4m_1423ffe50
 
 // @f4 0x1423ffeb0
-namespace f4m_1423ffeb0 {
 namespace Scaleform {
 namespace GFx {
-class ZLibFile
-{
-public:
-    virtual ~ZLibFile();
-    virtual bool ChangeSize(int newSize);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x1423ffeb0
 bool ZLibFile::ChangeSize(int newSize)
 {
@@ -824,7 +817,6 @@ bool ZLibFile::ChangeSize(int newSize)
 }
 }
 }
-}   // namespace f4m_1423ffeb0
 
 // @f4 0x1423ffec0
 namespace f4m_1423ffec0 {
@@ -876,20 +868,12 @@ extern "C" bool FUN_1423ffec0(Cls_1423ffec0* self)
 }   // namespace f4m_1423ffec0
 
 // @f4 0x1423fff70
-namespace f4m_1423fff70 {
 namespace Scaleform {
 class File;
 }
 
 namespace Scaleform {
 namespace GFx {
-class ZLibFile
-{
-public:
-    virtual ~ZLibFile();
-    virtual int CopyFromStream(Scaleform::File* pstream, int byteSize);   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x1423fff70
 int ZLibFile::CopyFromStream(Scaleform::File* pstream, int byteSize)
 {
@@ -897,19 +881,10 @@ int ZLibFile::CopyFromStream(Scaleform::File* pstream, int byteSize)
 }
 }
 }
-}   // namespace f4m_1423fff70
 
 // @f4 0x1423fff80
-namespace f4m_1423fff80 {
 namespace Scaleform {
 namespace GFx {
-class ZLibFile
-{
-public:
-    virtual ~ZLibFile();
-    virtual bool Flush();   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1423fff80
 bool ZLibFile::Flush()
 {
@@ -917,7 +892,6 @@ bool ZLibFile::Flush()
 }
 }
 }
-}   // namespace f4m_1423fff80
 
 // @f4 0x1423fff90
 namespace f4m_1423fff90 {

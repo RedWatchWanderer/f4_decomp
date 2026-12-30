@@ -859,7 +859,6 @@ bool FUN_1409e6dc0(void* context, Entry1409e6dc0** item)
 }   // namespace f4m_1409e6dc0
 
 // @f4 0x1409e6e10
-namespace f4m_1409e6e10 {
 extern bool DAT_145a5f8da;   // BuildABot::bEnabled
 
 namespace BuildABot {
@@ -869,4 +868,4 @@ bool QEnabled()
     return DAT_145a5f8da;
 }
 }
-}   // namespace f4m_1409e6e10
+

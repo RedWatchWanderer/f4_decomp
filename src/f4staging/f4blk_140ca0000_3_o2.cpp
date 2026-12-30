@@ -22,23 +22,11 @@ void Object_140ca3080::FUN_140ca3080()
 }   // namespace f4m_140ca3080
 
 // @f4 0x140ca30c0
-namespace f4m_140ca30c0 {
-class MenuTopicManager
-{
-public:
-    virtual ~MenuTopicManager();
-    void SetOutofDialogueMenuTimer(float afTime);
-
-    char pad08[0x24];
-    float fNotInMenuTimer;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x140ca30c0
 void MenuTopicManager::SetOutofDialogueMenuTimer(float afTime)
 {
     fNotInMenuTimer = afTime;
 }
-}   // namespace f4m_140ca30c0
 
 // @f4 0x140ca30d0
 namespace f4m_140ca30d0 {

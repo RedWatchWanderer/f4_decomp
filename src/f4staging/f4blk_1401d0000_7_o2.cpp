@@ -37,7 +37,6 @@ uint32_t FUN_1401d7210(const char* filename, SoundResource* resource)
 }   // namespace f4m_1401d7210
 
 // @f4 0x1401d7330
-namespace f4m_1401d7330 {
 namespace LipSynchAnimDB {
 class LipAudioInterface;
 }
@@ -51,7 +50,6 @@ LipAudioInterface* QLipAudioInterface()
     return &DAT_1436da0e8;
 }
 }
-}   // namespace f4m_1401d7330
 
 // @f4 0x1401d7340
 namespace f4m_1401d7340 {

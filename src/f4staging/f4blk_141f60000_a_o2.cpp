@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSLimbIKModifier.h"
 
 // @f4 0x141f6a1e0
 namespace f4m_141f6a1e0 {
@@ -926,46 +927,18 @@ Self* FUN_141f6ac70(Self* self, IntRef a2)
 }   // namespace f4m_141f6ac70
 
 // @f4 0x141f6acb0
-namespace f4m_141f6acb0 {
-class hkbContext;
-
-class BSLimbIKModifier
-{
-public:
-    virtual ~BSLimbIKModifier();
-    virtual void activate(const hkbContext& arContext);   // slot 7 in the game
-
-    char pad08[0x54];
-    float m_currentAngle;   // 0x5C
-};
-
 // src: PC_PDB_2019 0x141f6acb0
 void BSLimbIKModifier::activate(const hkbContext& arContext)
 {
     m_currentAngle = 0;
 }
-}   // namespace f4m_141f6acb0
 
 // @f4 0x141f6acc0
-namespace f4m_141f6acc0 {
-class hkbContext;
-
-class BSLimbIKModifier
-{
-public:
-    virtual ~BSLimbIKModifier();
-    virtual void deactivate(const hkbContext& arContext);   // slot 10 in the game
-
-    char pad08[0x68];
-    float m_timeStep;   // 0x70
-};
-
 // src: PC_PDB_2019 0x141f6acc0
 void BSLimbIKModifier::deactivate(const hkbContext& arContext)
 {
     m_timeStep = 0;
 }
-}   // namespace f4m_141f6acc0
 
 // @f4 0x141f6acd0
 namespace f4m_141f6acd0 {
@@ -1016,22 +989,9 @@ void* AllocAndConstruct_141f6ad20(void* arg) {
 }   // namespace f4m_141f6ad20
 
 // @f4 0x141f6ad70
-namespace f4m_141f6ad70 {
-class hkbContext;
-
-class BSLimbIKModifier
-{
-public:
-    virtual ~BSLimbIKModifier();
-    virtual void update(const hkbContext&, float timestep);   // slot 8 in the game
-
-    char pad08[0x68];
-    float m_timeStep;   // 0x70
-};
-
 // src: PC_PDB_2019 0x141f6ad70
 void BSLimbIKModifier::update(const hkbContext&, float timestep)
 {
     m_timeStep = timestep;
 }
-}   // namespace f4m_141f6ad70
+

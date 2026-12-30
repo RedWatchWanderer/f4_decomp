@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_142250000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher.h"
 
 
 // @f4 0x14225d0b0
@@ -783,52 +788,11 @@ void FUN_14225ddd0(Object* apArg1, Object8* apArg2)
 }   // namespace f4m_14225ddd0
 
 // @f4 0x14225ded0
-namespace f4m_14225ded0 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl_events {
-class EventDispatcher
-{
-public:
-    void hasEventListener(bool& result, const Scaleform::GFx::ASString& type);
-};
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class DisplayObject : public Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher
-{
-};
-
-class InteractiveObject : public DisplayObject
-{
-};
-
-class DisplayObjectContainer : public InteractiveObject
-{
-};
-
-class Stage : public DisplayObjectContainer
-{
-public:
-    void hasEventListener(bool& result, const Scaleform::GFx::ASString& type);
-};
-
 // src: PC_PDB_2019 0x14225ded0
 void Stage::hasEventListener(bool& result, const Scaleform::GFx::ASString& type)
 {
@@ -839,7 +803,6 @@ void Stage::hasEventListener(bool& result, const Scaleform::GFx::ASString& type)
 }
 }
 }
-}   // namespace f4m_14225ded0
 
 // @f4 0x14225df50
 namespace f4m_14225df50 {

@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
-#include "havok_base.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1414ba040
 namespace f4m_1414ba040 {

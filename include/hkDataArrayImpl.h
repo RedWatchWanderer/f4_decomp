@@ -1,9 +1,9 @@
 // hkDataArrayImpl
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
 #pragma once
 #include "f4_common.h"
 #include "hkDataRefCounted.h"
+#include "hkTypeManager.h"
 
 class hkBool;
 class hkDataClassImpl;
@@ -16,8 +16,7 @@ struct hkStridedBasicArray;
 class hkDataArrayImpl : public hkDataRefCounted
 {
 public:
-    // hkTypeManager::Type * getType(void) const = 0
-    virtual void slot1() const = 0;   // slot 1
+    virtual hkTypeManager::Type* getType() const = 0;   // slot 1
     virtual void clear() = 0;   // slot 2
     virtual void reserve(int) = 0;   // slot 3
     virtual void setSize(int) = 0;   // slot 4

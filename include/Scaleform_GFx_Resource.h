@@ -1,6 +1,8 @@
 // Scaleform::GFx::Resource
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -17,6 +19,8 @@ namespace GFx {
 class Resource
 {
 public:
+    enum ResourceUse : int;
+
     virtual ~Resource();   // slot 0
     virtual Scaleform::GFx::ResourceKey GetKey();   // slot 1
     virtual unsigned int GetResourceTypeCode() const;   // slot 2

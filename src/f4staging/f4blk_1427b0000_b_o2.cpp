@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSRenderPass.h"
 #include "BSShaderProperty.h"
 #include "NiObjectNET.h"
 #include "NiProperty.h"
@@ -737,35 +738,12 @@ void FUN_1427bbad0(void* owner, BSRenderPass* pass)
 }   // namespace f4m_1427bbad0
 
 // @f4 0x1427bbb40
-namespace f4m_1427bbb40 {
-class BSRenderPass;
-
-class BSShaderProperty
-{
-public:
-    class RenderPassArray
-    {
-    public:
-        void AddHead(BSRenderPass* apPass);
-
-        BSRenderPass* pPassList;   // 0x0
-    };
-
-};
-
-class BSRenderPass
-{
-public:
-    void SetNext(BSRenderPass* apPass);
-};
-
 // src: PC_PDB_2019 0x1427bbb40
 void BSShaderProperty::RenderPassArray::AddHead(BSRenderPass* apPass)
 {
     apPass->SetNext(pPassList);
     pPassList = apPass;
 }
-}   // namespace f4m_1427bbb40
 
 // @f4 0x1427bbc80
 namespace f4m_1427bbc80 {
@@ -836,43 +814,17 @@ Node_1427bbd00* FUN_1427bbd00(Node_1427bbd00** head, void** slot)
 }   // namespace f4m_1427bbd00
 
 // @f4 0x1427bbd70
-namespace f4m_1427bbd70 {
-class BSGeometry;
-class BSShaderAccumulator;
-
-class BSShaderProperty
-{
-public:
-    class RenderPassArray;
-
-    virtual ~BSShaderProperty();
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*);   // slot 44 in the game
-};
-
 // src: PC_PDB_2019 0x1427bbd70
-BSShaderProperty::RenderPassArray* BSShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*)
+BSShaderProperty::RenderPassArray* BSShaderProperty::GetRenderPasses_ShadowMapOrMask(
+    BSGeometry*, unsigned int, BSShaderAccumulator*)
 {
     return NULL;
 }
-}   // namespace f4m_1427bbd70
 
 // @f4 0x1427bbd80
-namespace f4m_1427bbd80 {
-class BSGeometry;
-class BSShaderAccumulator;
-
-class BSShaderProperty
-{
-public:
-    class RenderPassArray;
-
-    virtual ~BSShaderProperty();
-    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*);   // slot 45 in the game
-};
-
 // src: PC_PDB_2019 0x1427bbd80
 BSShaderProperty::RenderPassArray* BSShaderProperty::GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*)
 {
     return NULL;
 }
-}   // namespace f4m_1427bbd80
+

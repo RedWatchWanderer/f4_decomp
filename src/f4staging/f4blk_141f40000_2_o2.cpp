@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <windows.h>
+#include "hkbAlignBoneModifier.h"
 
 // @f4 0x141f420e0
 namespace f4m_141f420e0 {
@@ -1022,27 +1023,12 @@ BoneModifier_141f42bb0* FUN_141f42bb0(BoneModifier_141f42bb0* object)
 }   // namespace f4m_141f42bb0
 
 // @f4 0x141f42c30
-namespace f4m_141f42c30 {
-class hkbContext;
-
-class hkbAlignBoneModifier
-{
-public:
-    virtual ~hkbAlignBoneModifier();
-    virtual void activate(const hkbContext& context);   // slot 7 in the game
-
-    char pad08[0x94];
-    float m_time;   // 0x9C
-    float m_timeSinceLastModify;   // 0xA0
-};
-
 // src: PC_PDB_2019 0x141f42c30
 void hkbAlignBoneModifier::activate(const hkbContext& context)
 {
     m_time = 0;
     m_timeSinceLastModify = 0;
 }
-}   // namespace f4m_141f42c30
 
 // @f4 0x141f42c40
 namespace f4m_141f42c40 {

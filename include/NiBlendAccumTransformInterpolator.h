@@ -1,5 +1,8 @@
 // NiBlendAccumTransformInterpolator
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiBlendInterpolator.h"
@@ -16,6 +19,8 @@ class NiStream;
 class NiBlendAccumTransformInterpolator : public NiBlendInterpolator
 {
 public:
+    class AccumArrayItem;
+
     virtual bool GetValue(NiQuatTransform&) const;   // slot 64
     virtual void LinkObject(NiStream& kStream);   // slot 28
     virtual bool RegisterStreamables(NiStream& kStream);   // slot 29
@@ -32,7 +37,8 @@ public:
     static NiObject* CreateObject();
 
 protected:
-    char pad48[0x28];
+    char pad48[0x20];
+    NiBlendAccumTransformInterpolator::AccumArrayItem* m_pkAccumArray;   // 0x68
     bool m_bReset;   // 0x70
     char pad71[0x7];
 };

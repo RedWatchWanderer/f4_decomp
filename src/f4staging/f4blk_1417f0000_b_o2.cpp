@@ -5,8 +5,9 @@
 #include <windows.h>
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
+#include "hkMallocAllocator.h"
 #include "hkStaticClassNameRegistry.h"
+#include "havok_base.h"
 
 // @f4 0x1417fb040
 namespace f4m_1417fb040 {
@@ -183,24 +184,11 @@ int hkMallocAllocator::getAllocatedSize(void const *, int arg1) const
 }   // namespace f4m_1417fb170
 
 // @f4 0x1417fb180
-namespace f4m_1417fb180 {
-class hkMallocAllocator
-{
-public:
-    virtual ~hkMallocAllocator();
-    virtual void resetPeakMemoryStatistics();   // slot 10 in the game
-
-    char pad08[0x4];
-    unsigned int m_currentUsed;   // 0xC
-    unsigned int m_peakUse;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1417fb180
 void hkMallocAllocator::resetPeakMemoryStatistics()
 {
     m_peakUse = m_currentUsed;
 }
-}   // namespace f4m_1417fb180
 
 // @f4 0x1417fb190
 namespace f4m_1417fb190 {

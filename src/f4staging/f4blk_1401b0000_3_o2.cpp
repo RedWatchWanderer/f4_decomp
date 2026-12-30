@@ -261,7 +261,6 @@ uint32_t GetLocalizedTextLength(const BSFixedStringCS& text)
 }   // namespace f4m_1401b38d0
 
 // @f4 0x1401b3ba0
-namespace f4m_1401b3ba0 {
 extern bool DAT_1458d4ad0;   // bDelocalizedSave
 
 namespace BGSLocalizedStrings {
@@ -271,7 +270,6 @@ void InitSDM()
     DAT_1458d4ad0 = false;
 }
 }
-}   // namespace f4m_1401b3ba0
 
 // @f4 0x1401b3bb0
 namespace f4m_1401b3bb0 {

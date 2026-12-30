@@ -10,24 +10,15 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <atomic>
+#include "CombatInventoryItemMagic.h"
+#include "CombatInventoryItemPotion.h"
 
 // @f4 0x141050090
-namespace f4m_141050090 {
-class CombatController;
-
-class CombatInventoryItemMagic
-{
-public:
-    virtual ~CombatInventoryItemMagic();
-    virtual bool CheckShouldEquip(CombatController*) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141050090
 bool CombatInventoryItemMagic::CheckShouldEquip(CombatController*) const
 {
     return true;
 }
-}   // namespace f4m_141050090
 
 // @f4 0x1410501c0
 namespace f4m_1410501c0 {
@@ -1085,22 +1076,11 @@ CombatInventoryItemType GetType(const CombatInventoryItemStaff*)
 }   // namespace f4m_141050910
 
 // @f4 0x141050920
-namespace f4m_141050920 {
-class CombatController;
-
-class CombatInventoryItemPotion
-{
-public:
-    virtual ~CombatInventoryItemPotion();
-    virtual bool CheckBusy(CombatController*) const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x141050920
 bool CombatInventoryItemPotion::CheckBusy(CombatController*) const
 {
     return false;
 }
-}   // namespace f4m_141050920
 
 // @f4 0x141050930
 namespace f4m_141050930 {

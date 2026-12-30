@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BGSStaticCollection.h"
 #include "BSFadeNode.h"
 
 // @f4 0x140304000
@@ -1332,30 +1333,14 @@ Node140cd2190* FUN_140304e90(Node140cd2190* cur, Node140cd2190* end)
 }   // namespace f4m_140304e90
 
 // @f4 0x140304eb0
-namespace f4m_140304eb0 {
 class BGSStaticCollection;
-class NiRTTI;
-
 extern const NiRTTI DAT_1458e3120;   // BGSStaticCollection::RootFacade::ms_RTTI
-
-class BGSStaticCollection
-{
-public:
-    class RootFacade
-    {
-    public:
-        virtual ~RootFacade();
-        virtual const NiRTTI* GetRTTI() const;   // slot 2 in the game
-    };
-
-};
 
 // src: PC_PDB_2019 0x140304eb0
 const NiRTTI* BGSStaticCollection::RootFacade::GetRTTI() const
 {
     return &DAT_1458e3120;
 }
-}   // namespace f4m_140304eb0
 
 // @f4 0x140304ec0
 namespace f4m_140304ec0 {

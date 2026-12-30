@@ -1,12 +1,24 @@
 // TESLeveledList
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+template <class T0, class T1>
+struct BSTTuple;
 struct LEVELED_OBJECT;
+class TESForm;
 class TESGlobal;
 enum ENUM_FORM_ID : int;
+
+namespace BGSTypedFormValuePair {
+union SharedVal;
+}
 
 class TESLeveledList : public BaseFormComponent
 {
@@ -20,6 +32,7 @@ public:
     virtual void ClearDataComponent();   // slot 3
 
     bool GetCalcAllBelow();
+    BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* QKeywordChanceData() const;
     unsigned char QLeveledListSize() const;
     unsigned int QMaxListIndex() const;
     unsigned char QScriptAddedListSize() const;
@@ -27,7 +40,7 @@ public:
 
 protected:
     TESGlobal* pChanceGlobal;   // 0x8
-    char pad10[0x8];
+    BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* pKeywordChanceA;   // 0x10
     LEVELED_OBJECT* pLeveledListA;   // 0x18
     LEVELED_OBJECT** pScriptAddedListA;   // 0x20
     unsigned char ucScriptListCount;   // 0x28

@@ -1,5 +1,6 @@
 // MovementParameters
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "IMovementParameters.h"
@@ -19,6 +20,8 @@ public:
     virtual unsigned int GetType() const;   // slot 6
     virtual void Write(BSPathingStreamWrite&) const;   // slot 7
     virtual void Read(BSPathingStreamRead&);   // slot 8
+
+    static unsigned int GetClassType();
 
     NiPoint3 MaxRotationSpeedMult;   // 0x10
     float fMaxSpeed;   // 0x1C

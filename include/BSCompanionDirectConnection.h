@@ -1,9 +1,16 @@
 // BSCompanionDirectConnection
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSCompanionConnection.h"
+
+template <class T0>
+class BSTEventSink;
+
+namespace OnCompanionDisconnected {
+struct Event;
+}
 
 class BSCompanionDirectConnection : public BSCompanionConnection
 {
@@ -12,10 +19,8 @@ public:
 protected:
     virtual void Disconnect();   // slot 2
 public:
-    // void RegisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event> *)
-    virtual void slot3();   // slot 3
-    // void UnregisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event> *)
-    virtual void slot4();   // slot 4
+    virtual void RegisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event>*);   // slot 3
+    virtual void UnregisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event>*);   // slot 4
 protected:
     virtual void SendCore(const unsigned char*, unsigned __int64);   // slot 5
     virtual void ReceiveCore(unsigned char*, unsigned __int64, unsigned __int64&);   // slot 6

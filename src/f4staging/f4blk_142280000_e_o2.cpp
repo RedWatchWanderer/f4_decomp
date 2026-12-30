@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_Render_Text_DocView.h"
+#include "Scaleform_Render_Text_Highlighter.h"
 
 // @f4 0x14228e0a0
 namespace f4m_14228e0a0 {
@@ -58,37 +60,9 @@ namespace Scaleform
 }   // namespace f4m_14228e0a0
 
 // @f4 0x14228e4f0
-namespace f4m_14228e4f0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct HighlightDesc;
-
-class Highlighter
-{
-public:
-    char pad00[0x30];
-    bool Valid;   // 0x30
-    char HasUnderline;   // 0x31
-};
-
-class DocView
-{
-public:
-    struct HighlightDescLoc
-    {
-        Highlighter HighlightManager;   // 0x0
-    };
-
-    virtual ~DocView();
-    void UpdateHighlight(const HighlightDesc& desc);
-
-    char pad08[0x20];
-    DocView::HighlightDescLoc* pHighlight;   // 0x28
-    char pad30[0x11b];
-    unsigned char RTFlags;   // 0x14B
-};
-
 // src: PC_PDB_2019 0x14228e4f0
 void DocView::UpdateHighlight(const HighlightDesc& desc)
 {
@@ -102,7 +76,6 @@ void DocView::UpdateHighlight(const HighlightDesc& desc)
 }
 }
 }
-}   // namespace f4m_14228e4f0
 
 // @f4 0x14228e510
 namespace f4m_14228e510 {

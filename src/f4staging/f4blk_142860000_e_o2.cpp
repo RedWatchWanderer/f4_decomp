@@ -232,7 +232,6 @@ void FUN_14286e550(char v)
 }   // namespace f4m_14286e550
 
 // @f4 0x14286e560
-namespace f4m_14286e560 {
 extern bool DAT_1467326da;   // BSDynamicObjectQueryManager::Enabled
 
 namespace BSDynamicObjectQueryManager {
@@ -242,10 +241,8 @@ bool QEnabled()
     return DAT_1467326da;
 }
 }
-}   // namespace f4m_14286e560
 
 // @f4 0x14286e570
-namespace f4m_14286e570 {
 extern bool DAT_1467326db;   // BSDynamicObjectQueryManager::Active
 
 namespace BSDynamicObjectQueryManager {
@@ -255,7 +252,6 @@ bool QActive()
     return DAT_1467326db;
 }
 }
-}   // namespace f4m_14286e570
 
 // @f4 0x14286e780
 namespace f4m_14286e780 {

@@ -1136,9 +1136,9 @@ void FUN_1413a4e20(Holder* holder)
 }   // namespace f4m_1413a4e20
 
 // @f4 0x1413a4e40
-namespace f4m_1413a4e40 {
-template <class T, class U>
+template <class T0, template<class> class T1>
 class BSTSmartPointer;
+template <class T0>
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSScript {
@@ -1151,7 +1151,6 @@ void BindActorValueToScript(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPo
 {
 }
 }
-}   // namespace f4m_1413a4e40
 
 // @f4 0x1413a4e50
 namespace f4m_1413a4e50 {

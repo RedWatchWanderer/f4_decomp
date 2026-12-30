@@ -1,17 +1,31 @@
 // bhkCharacterController
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: further base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSBound.h"
 #include "NiPoint3.h"
 #include "bhkNPCollisionObjectUnlinked.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCharacterContext.h"
+#include "hknpCharacterState.h"
 
+template <class T0>
+class BSScrapArray;
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+template <class T0>
+class BSTEventSink;
 struct MoveData;
+template <class T>
+class NiPointer;
 class bhkCharacterControllerCinfo;
 class bhkICharOrientationController;
+class bhkNPCollisionObject;
+class bhkNonSupportContactEvent;
 class bhkWorld;
 class hkTransformf;
 class hknpBody;
@@ -22,6 +36,9 @@ enum SHAPE_TYPES : int;
 
 class bhkCharacterController : public bhkNPCollisionObjectUnlinked
 {
+public:
+    enum CHARACTER_SIZE : int;
+
 private:
     virtual float GetKeepDistanceImpl() const = 0;   // slot 49
     virtual void InitPhysicsSystemImpl(const bhkCharacterControllerCinfo&) = 0;   // slot 50
@@ -34,8 +51,7 @@ private:
     virtual void GetLinearVelocityImpl(hkVector4f&) const = 0;   // slot 57
     virtual void SetLinearVelocityImpl(const hkVector4f&) = 0;   // slot 58
     virtual bool CheckPenetrationImpl() = 0;   // slot 59
-    // bool IntegrateStepImpl(BSTArray<NiPointer<bhkNPCollisionObject>,BSTArrayHeapAllocator> *) = 0
-    virtual void slot60() = 0;   // slot 60
+    virtual bool IntegrateStepImpl(BSTArray<NiPointer<bhkNPCollisionObject>,BSTArrayHeapAllocator>*) = 0;   // slot 60
     virtual void FinishMoveImpl(const MoveData&) = 0;   // slot 61
     virtual void CheckSupportImpl() = 0;   // slot 62
     virtual void SetWorldImpl(bhkWorld*) = 0;   // slot 63
@@ -44,14 +60,12 @@ private:
     virtual const hknpBody* GetBodyImpl() const = 0;   // slot 66
     virtual bool SetShapeImpl(hknpShape*, const hkVector4f&) = 0;   // slot 67
     virtual float GetVDBAlpha() const = 0;   // slot 68
-    // bool GetCurrentCollisionsImpl(BSScrapArray<hknpBody const *> &) = 0
-    virtual void slot69() = 0;   // slot 69
+    virtual bool GetCurrentCollisionsImpl(BSScrapArray<hknpBody const*>&) = 0;   // slot 69
     virtual bool HasPhysicsStepSubscriptionsImpl() const = 0;   // slot 70
     virtual bool AddPhysicsStepSubscriptionsImpl() = 0;   // slot 71
     virtual bool RemovePhysicsStepSubscriptionsImpl() = 0;   // slot 72
     virtual void RotateImpl(const hkTransformf&, bool) = 0;   // slot 73
-    // void SendEventOnNonSupportContactsImpl(BSTEventSink<bhkNonSupportContactEvent> &, bool) = 0
-    virtual void slot74() = 0;   // slot 74
+    virtual void SendEventOnNonSupportContactsImpl(BSTEventSink<bhkNonSupportContactEvent>&, bool) = 0;   // slot 74
     virtual void ApplyMoveImmediately() = 0;   // slot 75
     virtual void ClearCollectorDataImpl() = 0;   // slot 76
 
@@ -70,7 +84,10 @@ public:
     static void SetMoveLimitMass(float afValue);
     static void SetMultipleStepSpeed(float afValue);
     void SetRotationModifier(float afRotationMod, float afTime);
+protected:
+    static bool CheckLayerPenetration(COL_LAYER aeLayer);
 
+public:
     char pad30[0x110];
     hkVector4f ForwardVec;   // 0x140
     char pad150[0x10];
@@ -91,9 +108,10 @@ public:
     NiPoint3 RemainderDeltaWS;   // 0x25C
 protected:
     bhkICharOrientationController* pOrientationCtrl;   // 0x268
-    char pad270[0x90];
+    char pad270[0x30];
+    hknpCharacterContext Context;   // 0x2A0
     unsigned int iFlags;   // 0x300
-    char pad304[0x4];
+    hknpCharacterState::hknpCharacterStateType eWantState;   // 0x304
     float fVelocityTime;   // 0x308
     float fRotMod;   // 0x30C
     float fRotModTime;   // 0x310
@@ -120,7 +138,7 @@ protected:
     float fHeight;   // 0x374
     float fDestRadius;   // 0x378
     float fLODDistance;   // 0x37C
-    char pad380[0x4];
+    bhkCharacterController::CHARACTER_SIZE eSize;   // 0x380
     unsigned int iPriority;   // 0x384
     int iSupportCount;   // 0x388
     char pad38C[0xc];

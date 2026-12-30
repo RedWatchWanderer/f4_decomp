@@ -5,184 +5,172 @@
 #include <stddef.h>
 
 // @f4 0x141a56000
-namespace f4m_141a56000 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isfunction(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56000
 int lua_isfunction(lua_State* s, int index)
 {
     return hksi_lua_isfunction(s, index);
 }
 }
-}   // namespace f4m_141a56000
 
 // @f4 0x141a56010
-namespace f4m_141a56010 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isifunction(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56010
 int lua_isifunction(lua_State* s, int index)
 {
     return hksi_lua_isifunction(s, index);
 }
 }
-}   // namespace f4m_141a56010
 
 // @f4 0x141a56020
-namespace f4m_141a56020 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isnil(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56020
 int lua_isnil(lua_State* s, int index)
 {
     return hksi_lua_isnil(s, index);
 }
 }
-}   // namespace f4m_141a56020
 
 // @f4 0x141a56030
-namespace f4m_141a56030 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isnone(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56030
 int lua_isnone(lua_State* s, int index)
 {
     return hksi_lua_isnone(s, index);
 }
 }
-}   // namespace f4m_141a56030
 
 // @f4 0x141a56040
-namespace f4m_141a56040 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isnumber(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56040
 int lua_isnumber(lua_State* s, int index)
 {
     return hksi_lua_isnumber(s, index);
 }
 }
-}   // namespace f4m_141a56040
 
 // @f4 0x141a56050
-namespace f4m_141a56050 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isstring(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56050
 int lua_isstring(lua_State* s, int index)
 {
     return hksi_lua_isstring(s, index);
 }
 }
-}   // namespace f4m_141a56050
 
 // @f4 0x141a56060
-namespace f4m_141a56060 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_istable(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56060
 int lua_istable(lua_State* s, int index)
 {
     return hksi_lua_istable(s, index);
 }
 }
-}   // namespace f4m_141a56060
 
 // @f4 0x141a56070
-namespace f4m_141a56070 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isthread(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56070
 int lua_isthread(lua_State* s, int index)
 {
     return hksi_lua_isthread(s, index);
 }
 }
-}   // namespace f4m_141a56070
 
 // @f4 0x141a56080
-namespace f4m_141a56080 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_isuserdata(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56080
 int lua_isuserdata(lua_State* s, int index)
 {
     return hksi_lua_isuserdata(s, index);
 }
 }
-}   // namespace f4m_141a56080
 
 // @f4 0x141a56090
-namespace f4m_141a56090 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_lessthan(lua_State* s, int ix1, int ix2);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56090
 int lua_lessthan(lua_State* s, int ix1, int ix2)
 {
     return hksi_lua_lessthan(s, ix1, ix2);
 }
 }
-}   // namespace f4m_141a56090
 
 // @f4 0x141a560a0
-namespace f4m_141a560a0 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_next(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a560a0
 int lua_next(lua_State* s, int index)
 {
     return hksi_lua_next(s, index);
 }
 }
-}   // namespace f4m_141a560a0
 
 // @f4 0x141a560b0
-namespace f4m_141a560b0 {
 namespace hkbInternal {
 struct lua_State;
-
 unsigned __int64 hksi_lua_objlen(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a560b0
 unsigned __int64 lua_objlen(lua_State* s, int index)
 {
     return hksi_lua_objlen(s, index);
 }
 }
-}   // namespace f4m_141a560b0
 
 // @f4 0x141a560c0
 namespace f4m_141a560c0 {
@@ -320,19 +308,18 @@ void FUN_141a56110(int64_t argument1,uint64_t argument2)
 }   // namespace f4m_141a56110
 
 // @f4 0x141a56130
-namespace f4m_141a56130 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_pushlstring(lua_State*, const char*, unsigned __int64);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56130
 void lua_pushlstring(lua_State* s, const char* str, unsigned __int64 l)
 {
     hksi_lua_pushlstring(s, str, l);
 }
 }
-}   // namespace f4m_141a56130
 
 // @f4 0x141a56140
 namespace f4m_141a56140 {
@@ -674,94 +661,88 @@ namespace hkbInternal
 }   // namespace f4m_141a56430
 
 // @f4 0x141a56460
-namespace f4m_141a56460 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_pushvalue(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56460
 void lua_pushvalue(lua_State* s, int index)
 {
     hksi_lua_pushvalue(s, index);
 }
 }
-}   // namespace f4m_141a56460
 
 // @f4 0x141a56470
-namespace f4m_141a56470 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_rawequal(lua_State* s, int ix1, int ix2);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56470
 int lua_rawequal(lua_State* s, int ix1, int ix2)
 {
     return hksi_lua_rawequal(s, ix1, ix2);
 }
 }
-}   // namespace f4m_141a56470
 
 // @f4 0x141a56480
-namespace f4m_141a56480 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_rawget(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56480
 void lua_rawget(lua_State* s, int index)
 {
     hksi_lua_rawget(s, index);
 }
 }
-}   // namespace f4m_141a56480
 
 // @f4 0x141a56490
-namespace f4m_141a56490 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_rawgeti(lua_State* s, int index, int n);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56490
 void lua_rawgeti(lua_State* s, int index, int n)
 {
     hksi_lua_rawgeti(s, index, n);
 }
 }
-}   // namespace f4m_141a56490
 
 // @f4 0x141a564a0
-namespace f4m_141a564a0 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_rawset(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a564a0
 void lua_rawset(lua_State* s, int index)
 {
     hksi_lua_rawset(s, index);
 }
 }
-}   // namespace f4m_141a564a0
 
 // @f4 0x141a564b0
-namespace f4m_141a564b0 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_rawseti(lua_State* s, int index, int n);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a564b0
 void lua_rawseti(lua_State* s, int index, int n)
 {
     hksi_lua_rawseti(s, index, n);
 }
 }
-}   // namespace f4m_141a564b0
 
 // @f4 0x141a564c0
 namespace f4m_141a564c0 {
@@ -841,79 +822,74 @@ void lua_remove(lua_State* s, int index)
 }   // namespace f4m_141a564c0
 
 // @f4 0x141a56530
-namespace f4m_141a56530 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_replace(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56530
 void lua_replace(lua_State* s, int index)
 {
     hksi_lua_replace(s, index);
 }
 }
-}   // namespace f4m_141a56530
 
 // @f4 0x141a56540
-namespace f4m_141a56540 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_setfenv(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56540
 int lua_setfenv(lua_State* s, int index)
 {
     return hksi_lua_setfenv(s, index);
 }
 }
-}   // namespace f4m_141a56540
 
 // @f4 0x141a56550
-namespace f4m_141a56550 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_setfield(lua_State* s, int index, const char* k);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56550
 void lua_setfield(lua_State* s, int index, const char* k)
 {
     hksi_lua_setfield(s, index, k);
 }
 }
-}   // namespace f4m_141a56550
 
 // @f4 0x141a56560
-namespace f4m_141a56560 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_setmetatable(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56560
 int lua_setmetatable(lua_State* s, int index)
 {
     return hksi_lua_setmetatable(s, index);
 }
 }
-}   // namespace f4m_141a56560
 
 // @f4 0x141a56570
-namespace f4m_141a56570 {
 namespace hkbInternal {
 struct lua_State;
-
 void hksi_lua_settable(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56570
 void lua_settable(lua_State* s, int index)
 {
     hksi_lua_settable(s, index);
 }
 }
-}   // namespace f4m_141a56570
 
 // @f4 0x141a56580
 namespace f4m_141a56580 {
@@ -958,139 +934,130 @@ void FUN_141a56580(Container_141a56580* container, int32_t count)
 }   // namespace f4m_141a56580
 
 // @f4 0x141a565c0
-namespace f4m_141a565c0 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_toboolean(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a565c0
 int lua_toboolean(lua_State* s, int index)
 {
     return hksi_lua_toboolean(s, index);
 }
 }
-}   // namespace f4m_141a565c0
 
 // @f4 0x141a565d0
-namespace f4m_141a565d0 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_tointeger(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a565d0
 int lua_tointeger(lua_State* s, int index)
 {
     return hksi_lua_tointeger(s, index);
 }
 }
-}   // namespace f4m_141a565d0
 
 // @f4 0x141a565e0
-namespace f4m_141a565e0 {
 namespace hkbInternal {
 struct lua_State;
-
 const char* hksi_lua_tolstring(lua_State* s, int index, unsigned __int64* len);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a565e0
 const char* lua_tolstring(lua_State* s, int index, unsigned __int64* len)
 {
     return hksi_lua_tolstring(s, index, len);
 }
 }
-}   // namespace f4m_141a565e0
 
 // @f4 0x141a565f0
-namespace f4m_141a565f0 {
 namespace hkbInternal {
 struct lua_State;
-
 float hksi_lua_tonumber(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a565f0
 float lua_tonumber(lua_State* s, int index)
 {
     return hksi_lua_tonumber(s, index);
 }
 }
-}   // namespace f4m_141a565f0
 
 // @f4 0x141a56600
-namespace f4m_141a56600 {
 namespace hkbInternal {
 struct lua_State;
-
 const void* hksi_lua_topointer(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56600
 const void* lua_topointer(lua_State* s, int index)
 {
     return hksi_lua_topointer(s, index);
 }
 }
-}   // namespace f4m_141a56600
 
 // @f4 0x141a56610
-namespace f4m_141a56610 {
 namespace hkbInternal {
 struct lua_State;
-
 const char* hksi_lua_tostring(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56610
 const char* lua_tostring(lua_State* s, int index)
 {
     return hksi_lua_tostring(s, index);
 }
 }
-}   // namespace f4m_141a56610
 
 // @f4 0x141a56620
-namespace f4m_141a56620 {
 namespace hkbInternal {
 struct lua_State;
-
 lua_State* hksi_lua_tothread(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56620
 lua_State* lua_tothread(lua_State* s, int index)
 {
     return hksi_lua_tothread(s, index);
 }
 }
-}   // namespace f4m_141a56620
 
 // @f4 0x141a56630
-namespace f4m_141a56630 {
 namespace hkbInternal {
 struct lua_State;
-
 void* hksi_lua_touserdata(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56630
 void* lua_touserdata(lua_State* s, int index)
 {
     return hksi_lua_touserdata(s, index);
 }
 }
-}   // namespace f4m_141a56630
 
 // @f4 0x141a56640
-namespace f4m_141a56640 {
 namespace hkbInternal {
 struct lua_State;
-
 int hksi_lua_type(lua_State* s, int index);
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a56640
 int lua_type(lua_State* s, int index)
 {
     return hksi_lua_type(s, index);
 }
 }
-}   // namespace f4m_141a56640
 
 // @f4 0x141a56650
 namespace f4m_141a56650 {

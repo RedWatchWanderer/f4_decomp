@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BGSCameraShot.h"
 
 // @f4 0x140fec300
 namespace f4m_140fec300 {
@@ -123,29 +124,11 @@ bool FUN_140fec370(Self140fec370* self)
 }   // namespace f4m_140fec370
 
 // @f4 0x140fec380
-namespace f4m_140fec380 {
-class BGSCameraShot
-{
-public:
-    struct CAMERA_SHOT_DATA
-    {
-        char pad00[0x10];
-        float fPlayerTimeMult;   // 0x10
-    };
-
-    virtual ~BGSCameraShot();
-    float GetPlayerTimeMult() const;
-
-    char pad08[0x58];
-    BGSCameraShot::CAMERA_SHOT_DATA Data;   // 0x60
-};
-
 // src: PC_PDB_2019 0x140fec380
 float BGSCameraShot::GetPlayerTimeMult() const
 {
     return Data.fPlayerTimeMult;
 }
-}   // namespace f4m_140fec380
 
 // @f4 0x140fec390
 namespace f4m_140fec390 {

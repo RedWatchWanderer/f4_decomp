@@ -1,7 +1,10 @@
 // NiRotData
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
+#include "NiAnimationKey.h"
 #include "NiObject.h"
 
 class NiRotKey;
@@ -19,7 +22,7 @@ protected:
     unsigned int m_uiNumKeys;   // 0x10
     char pad14[0x4];
     NiRotKey* m_pkKeys;   // 0x18
-    char pad20[0x4];
+    NiAnimationKey::KeyType m_eType;   // 0x20
     unsigned char m_ucKeySize;   // 0x24
     char pad25[0x3];
 };

@@ -1,6 +1,6 @@
 // Scaleform::GFx::AS3::Tracer
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_FlashUI.h"
@@ -37,8 +37,7 @@ namespace AS3 {
 class Tracer : private Scaleform::GFx::AS3::FlashUI
 {
 public:
-    // void Output(Scaleform::GFx::AS3::FlashUI::OutputMessageType, const char *)
-    virtual void slot1();   // slot 1
+    virtual void Output(Scaleform::GFx::AS3::FlashUI::OutputMessageType, const char*);   // slot 1
     virtual bool OnOpCode(unsigned __int64 offset);   // slot 2
 
 private:

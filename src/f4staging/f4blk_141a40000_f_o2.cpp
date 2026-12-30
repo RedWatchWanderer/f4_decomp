@@ -2,8 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkbInternal_hks_Breakpoint.h"
-#include "hkbInternal_hks_CodeGenerator.h"
-#include "hkbInternal_hks_LookaheadReader.h"
+#include "hkbInternal_hks_Preprocessor.h"
+#include "hkbInternal_hks_SimpleCompilerState.h"
 
 
 // @f4 0x141a4f0e0
@@ -331,8 +331,21 @@ HksObject StructInst::getByString(HksObject key) const
 }   // namespace f4m_141a4f2f0
 
 // @f4 0x141a4f3f0
+namespace f4m_141a4f3f0 {
 namespace hkbInternal {
 namespace hks {
+struct Method;
+
+class CodeGenerator
+{
+public:
+    virtual ~CodeGenerator();
+    virtual Method* getCompiledFunction();   // slot 146 in the game
+
+    char pad08[0x7de8];
+    Method* m_parseResult;   // 0x7DF0
+};
+
 // src: PC_PDB_2019 0x141a4f3f0
 Method* CodeGenerator::getCompiledFunction()
 {
@@ -340,6 +353,7 @@ Method* CodeGenerator::getCompiledFunction()
 }
 }
 }
+}   // namespace f4m_141a4f3f0
 
 // @f4 0x141a4f400
 namespace f4m_141a4f400 {
@@ -423,34 +437,8 @@ AllocationHeader* FUN_141a4f430(const void* apUnused, const ElementArray* apArra
 }   // namespace f4m_141a4f430
 
 // @f4 0x141a4f440
-namespace f4m_141a4f440 {
 namespace hkbInternal {
 namespace hks {
-class Preprocessor
-{
-public:
-    class PreprocessorStateProxy
-    {
-    public:
-        virtual ~PreprocessorStateProxy();
-        virtual unsigned int getCurrentLine();   // slot 3 in the game
-
-        char pad08[0x18];
-        Preprocessor* m_owner;   // 0x20
-    };
-
-    struct Action
-    {
-        char pad00[0x4];
-        unsigned int m_currentLine;   // 0x4
-    };
-
-    virtual ~Preprocessor();
-
-    char pad08[0x50];
-    Preprocessor::Action* m_currentlyDispatchingAction;   // 0x58
-};
-
 // src: PC_PDB_2019 0x141a4f440
 unsigned int Preprocessor::PreprocessorStateProxy::getCurrentLine()
 {
@@ -458,7 +446,6 @@ unsigned int Preprocessor::PreprocessorStateProxy::getCurrentLine()
 }
 }
 }
-}   // namespace f4m_141a4f440
 
 // @f4 0x141a4f450
 namespace f4m_141a4f450 {
@@ -976,34 +963,8 @@ int64_t FUN_141a4f8a0(void)
 }   // namespace f4m_141a4f8a0
 
 // @f4 0x141a4f8c0
-namespace f4m_141a4f8c0 {
 namespace hkbInternal {
 namespace hks {
-class Preprocessor
-{
-public:
-    class PreprocessorStateProxy
-    {
-    public:
-        virtual ~PreprocessorStateProxy();
-        virtual unsigned int getLastLine();   // slot 5 in the game
-
-        char pad08[0x18];
-        Preprocessor* m_owner;   // 0x20
-    };
-
-    struct Action
-    {
-        char pad00[0x8];
-        unsigned int m_lastLine;   // 0x8
-    };
-
-    virtual ~Preprocessor();
-
-    char pad08[0x50];
-    Preprocessor::Action* m_currentlyDispatchingAction;   // 0x58
-};
-
 // src: PC_PDB_2019 0x141a4f8c0
 unsigned int Preprocessor::PreprocessorStateProxy::getLastLine()
 {
@@ -1011,7 +972,6 @@ unsigned int Preprocessor::PreprocessorStateProxy::getLastLine()
 }
 }
 }
-}   // namespace f4m_141a4f8c0
 
 // @f4 0x141a4f8d0
 namespace f4m_141a4f8d0 {
@@ -1081,8 +1041,18 @@ void * Object20::FUN_141a4f8e0()
 }   // namespace f4m_141a4f8e0
 
 // @f4 0x141a4f8f0
+namespace f4m_141a4f8f0 {
 namespace hkbInternal {
 namespace hks {
+class LookaheadReader
+{
+public:
+    unsigned __int64 getLastReadSize() const;
+
+    char pad00[0x28];
+    unsigned __int64 m_lastReadSize;   // 0x28
+};
+
 // src: PC_PDB_2019 0x141a4f8f0
 unsigned __int64 LookaheadReader::getLastReadSize() const
 {
@@ -1090,6 +1060,7 @@ unsigned __int64 LookaheadReader::getLastReadSize() const
 }
 }
 }
+}   // namespace f4m_141a4f8f0
 
 // @f4 0x141a4f900
 namespace f4m_141a4f900 {
@@ -1295,29 +1266,8 @@ namespace hkbInternal
 }   // namespace f4m_141a4fb90
 
 // @f4 0x141a4fe50
-namespace f4m_141a4fe50 {
 namespace hkbInternal {
 namespace hks {
-class InternString;
-
-class SimpleCompilerState
-{
-public:
-    virtual ~SimpleCompilerState();
-    virtual InternString* getSourceName();   // slot 4 in the game
-};
-
-class Preprocessor
-{
-public:
-    class PreprocessorStateProxy : public SimpleCompilerState
-    {
-    public:
-        virtual InternString* getSourceName();   // slot 4 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x141a4fe50
 InternString* Preprocessor::PreprocessorStateProxy::getSourceName()
 {
@@ -1325,7 +1275,6 @@ InternString* Preprocessor::PreprocessorStateProxy::getSourceName()
 }
 }
 }
-}   // namespace f4m_141a4fe50
 
 // @f4 0x141a4fe60
 namespace f4m_141a4fe60 {

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hclBoneSpaceSkinPNTBOperator.h"
 
 // @f4 0x141e743b0
 namespace f4m_141e743b0 {
@@ -282,20 +283,11 @@ void Owner::FUN_141e74900(){vtable=DAT_142e862d8;second.release(1024);first.rele
 }   // namespace f4m_141e74900
 
 // @f4 0x141e749c0
-namespace f4m_141e749c0 {
-class hclBoneSpaceSkinPNTBOperator
-{
-public:
-    virtual ~hclBoneSpaceSkinPNTBOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e749c0
 unsigned int hclBoneSpaceSkinPNTBOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e749c0
 
 // @f4 0x141e749d0
 namespace f4m_141e749d0 {

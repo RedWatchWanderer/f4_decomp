@@ -2,7 +2,6 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
-#include "hkbInternal_hks_CodeGenerator.h"
 
 // @f4 0x141a27000
 namespace f4m_141a27000 {
@@ -318,8 +317,16 @@ int CodeGenerator::appendCode(int type, int operand)
 }   // namespace f4m_141a27220
 
 // @f4 0x141a272b0
+namespace f4m_141a272b0 {
 namespace hkbInternal {
 namespace hks {
+class CodeGenerator
+{
+protected:
+    void signalError(const char* msg);
+    void checkCondition(int test, const char* message);
+};
+
 // src: PC_PDB_2019 0x141a272b0
 void CodeGenerator::checkCondition(int test, const char* message)
 {
@@ -328,6 +335,7 @@ void CodeGenerator::checkCondition(int test, const char* message)
 }
 }
 }
+}   // namespace f4m_141a272b0
 
 // @f4 0x141a272d0
 namespace f4m_141a272d0 {

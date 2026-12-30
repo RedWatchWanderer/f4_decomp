@@ -236,23 +236,6 @@ void FUN_141c7ea50_Ring::FUN_141c7ea50()
 }   // namespace f4m_141c7ea50
 
 // @f4 0x141c7ea70
-namespace f4m_141c7ea70 {
-class BSStripPSysData
-{
-public:
-    class StripData
-    {
-    public:
-        void IncLastIndex();
-
-        char pad00[0x10];
-        int usMaxPointCount;   // 0x10
-        char pad14[0x4];
-        int iLastIndex;   // 0x18
-    };
-
-};
-
 // src: PC_PDB_2019 0x141c7ea70
 void BSStripPSysData::StripData::IncLastIndex()
 {
@@ -262,24 +245,8 @@ void BSStripPSysData::StripData::IncLastIndex()
     }
     iLastIndex = next;
 }
-}   // namespace f4m_141c7ea70
 
 // @f4 0x141c7ea90
-namespace f4m_141c7ea90 {
-class BSStripPSysData
-{
-public:
-    class StripData
-    {
-    public:
-        int PrevIndex(int aiIndex);
-
-        char pad00[0x10];
-        int usMaxPointCount;   // 0x10
-    };
-
-};
-
 // src: PC_PDB_2019 0x141c7ea90
 int BSStripPSysData::StripData::PrevIndex(int aiIndex)
 {
@@ -289,7 +256,6 @@ int BSStripPSysData::StripData::PrevIndex(int aiIndex)
     }
     return previous;
 }
-}   // namespace f4m_141c7ea90
 
 // @f4 0x141c7eba0
 namespace f4m_141c7eba0 {

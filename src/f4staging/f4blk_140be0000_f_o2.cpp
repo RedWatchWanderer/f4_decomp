@@ -1,36 +1,16 @@
 // src/f4staging/f4blk_140be0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Inventory3DManager.h"
 #include "WorkshopMenu.h"
 
 
 // @f4 0x140befce0
-namespace f4m_140befce0 {
-class Inventory3DManager
-{
-public:
-    virtual ~Inventory3DManager();
-    void Display();
-
-    char pad08[0x138];
-};
-
-class WorkshopMenu
-{
-public:
-    virtual ~WorkshopMenu();
-    virtual void PreDisplay();   // slot 5 in the game
-
-    char pad08[0x1a8];
-    Inventory3DManager _3DModelManager;   // 0x1B0
-};
-
 // src: PC_PDB_2019 0x140befce0
 void WorkshopMenu::PreDisplay()
 {
     _3DModelManager.Display();
 }
-}   // namespace f4m_140befce0
 
 // @f4 0x140befe30
 namespace Workshop {

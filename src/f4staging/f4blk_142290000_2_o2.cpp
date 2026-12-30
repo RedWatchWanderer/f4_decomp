@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142290000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_DocView.h"
 
 
 // @f4 0x142292010
@@ -358,24 +359,9 @@ namespace Scaleform
 }   // namespace f4m_142292ab0
 
 // @f4 0x142292b60
-namespace f4m_142292b60 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class EditorKitBase;
-
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual void Editor_OnChanged(EditorKitBase&);   // slot 9 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x142292b60
 void DocView::DocumentListener::Editor_OnChanged(EditorKitBase&)
 {
@@ -383,7 +369,6 @@ void DocView::DocumentListener::Editor_OnChanged(EditorKitBase&)
 }
 }
 }
-}   // namespace f4m_142292b60
 
 // @f4 0x142292b70
 namespace f4m_142292b70 {
@@ -546,24 +531,9 @@ wchar_t DocView::DocumentListener::Editor_OnCharacter(EditorKitBase&, wchar_t sr
 }   // namespace f4m_142292c00
 
 // @f4 0x142292c10
-namespace f4m_142292c10 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class EditorKitBase;
-
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual void Editor_OnCursorBlink(EditorKitBase&, bool cursorState);   // slot 11 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x142292c10
 void DocView::DocumentListener::Editor_OnCursorBlink(EditorKitBase&, bool cursorState)
 {
@@ -571,7 +541,6 @@ void DocView::DocumentListener::Editor_OnCursorBlink(EditorKitBase&, bool cursor
 }
 }
 }
-}   // namespace f4m_142292c10
 
 // @f4 0x142292c20
 namespace f4m_142292c20 {
@@ -596,24 +565,9 @@ void FUN_142292c20(__int64 self, __int64 editor, __int64 third, __int64 fourth)
 }   // namespace f4m_142292c20
 
 // @f4 0x142292c50
-namespace f4m_142292c50 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class EditorKitBase;
-
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual void Editor_OnCursorMoved(EditorKitBase&);   // slot 10 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x142292c50
 void DocView::DocumentListener::Editor_OnCursorMoved(EditorKitBase&)
 {
@@ -621,7 +575,6 @@ void DocView::DocumentListener::Editor_OnCursorMoved(EditorKitBase&)
 }
 }
 }
-}   // namespace f4m_142292c50
 
 // @f4 0x142292c60
 namespace f4m_142292c60 {
@@ -646,24 +599,9 @@ void FUN_142292c60(__int64 self, __int64 editor, __int64 third, __int64 fourth)
 }   // namespace f4m_142292c60
 
 // @f4 0x142292c90
-namespace f4m_142292c90 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class EditorKitBase;
-
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual bool Editor_OnInsertingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len, const wchar_t*);   // slot 12 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x142292c90
 bool DocView::DocumentListener::Editor_OnInsertingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len, const wchar_t*)
 {
@@ -672,7 +610,6 @@ bool DocView::DocumentListener::Editor_OnInsertingText(EditorKitBase&, unsigned 
 }
 }
 }
-}   // namespace f4m_142292c90
 
 // @f4 0x142292ca0
 namespace f4m_142292ca0 {
@@ -781,24 +718,9 @@ unsigned int Scaleform::Render::Text::DocView::DocumentListener::Editor_OnKey(cl
 }   // namespace f4m_142292d10
 
 // @f4 0x142292d20
-namespace f4m_142292d20 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class EditorKitBase;
-
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual bool Editor_OnRemovingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len);   // slot 13 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x142292d20
 bool DocView::DocumentListener::Editor_OnRemovingText(EditorKitBase&, unsigned __int64 pos, unsigned __int64 len)
 {
@@ -807,7 +729,6 @@ bool DocView::DocumentListener::Editor_OnRemovingText(EditorKitBase&, unsigned _
 }
 }
 }
-}   // namespace f4m_142292d20
 
 // @f4 0x142292d30
 namespace f4m_142292d30 {

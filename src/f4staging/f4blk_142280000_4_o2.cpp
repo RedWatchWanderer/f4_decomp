@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142280000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_DocView.h"
 #include "Scaleform_Render_Text_LineBuffer.h"
 
 
@@ -628,22 +629,9 @@ namespace Scaleform
 }   // namespace f4m_1422847a0
 
 // @f4 0x142284870
-namespace f4m_142284870 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    void ClearWordWrap();
-
-    char pad08[0x140];
-    unsigned char Flags;   // 0x148
-    char pad149[0x2];
-    unsigned char RTFlags;   // 0x14B
-};
-
 // src: PC_PDB_2019 0x142284870
 void DocView::ClearWordWrap()
 {
@@ -657,7 +645,6 @@ void DocView::ClearWordWrap()
 }
 }
 }
-}   // namespace f4m_142284870
 
 // @f4 0x142284890
 namespace f4m_142284890 {

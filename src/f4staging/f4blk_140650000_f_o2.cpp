@@ -2,32 +2,16 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "CombatFormulas.h"
+#include "TESObjectWEAP.h"
 
 
 // @f4 0x14065f010
-namespace f4m_14065f010 {
-class TESAmmo;
-class TESForm;
-
-class TESObjectWEAP
-{
-public:
-    struct InstanceData;
-};
-
-class CombatFormulas
-{
-public:
-    static float CalcWeaponDamage(const TESForm*, const TESObjectWEAP::InstanceData*, const TESAmmo*, float, float);
-    static float CalcWeaponDamage(const TESForm* apActorForm, const TESObjectWEAP::InstanceData* apWeapon, float afCondition, float afDamageMultiplier);
-};
-
 // src: PC_PDB_2019 0x14065f010
-float CombatFormulas::CalcWeaponDamage(const TESForm* apActorForm, const TESObjectWEAP::InstanceData* apWeapon, float afCondition, float afDamageMultiplier)
+float CombatFormulas::CalcWeaponDamage(
+    const TESForm* apActorForm, const TESObjectWEAP::InstanceData* apWeapon, float afCondition, float afDamageMultiplier)
 {
     return CombatFormulas::CalcWeaponDamage(apActorForm, apWeapon, NULL, afCondition, afDamageMultiplier);
 }
-}   // namespace f4m_14065f010
 
 // @f4 0x14065f030
 namespace f4m_14065f030 {

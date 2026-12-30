@@ -402,32 +402,11 @@ unsigned short GetEntrySecondValue(const Entry_14061e540* entries, unsigned shor
 }   // namespace f4m_14061e540
 
 // @f4 0x14061e550
-namespace f4m_14061e550 {
-class TESTopic
-{
-public:
-    class InfoTree
-    {
-    public:
-        struct Node
-        {
-            char pad00[0x2];
-            unsigned short usRight;   // 0x2
-        };
-
-        unsigned short QFirstRoot() const;
-
-        TESTopic::InfoTree::Node Roots;   // 0x0
-    };
-
-};
-
 // src: PC_PDB_2019 0x14061e550
 unsigned short TESTopic::InfoTree::QFirstRoot() const
 {
     return Roots.usRight;
 }
-}   // namespace f4m_14061e550
 
 // @f4 0x14061e560
 namespace f4m_14061e560 {
@@ -501,30 +480,11 @@ void* FUN_14061e5b0(void* self) { return self; }
 }   // namespace f4m_14061e5b0
 
 // @f4 0x14061e5c0
-namespace f4m_14061e5c0 {
-class TESTopic
-{
-public:
-    class InfoTree
-    {
-    public:
-        struct Node
-        {
-            unsigned short QLeft() const;
-
-            unsigned short usLeft;   // 0x0
-        };
-
-    };
-
-};
-
 // src: PC_PDB_2019 0x14061e5c0
 unsigned short TESTopic::InfoTree::Node::QLeft() const
 {
     return usLeft;
 }
-}   // namespace f4m_14061e5c0
 
 // @f4 0x14061e5d0
 namespace f4m_14061e5d0 {
@@ -551,31 +511,11 @@ void* FUN_14061e5e0(UnkObject* self) {
 }   // namespace f4m_14061e5e0
 
 // @f4 0x14061e5f0
-namespace f4m_14061e5f0 {
-class TESTopic
-{
-public:
-    class InfoTree
-    {
-    public:
-        struct Node
-        {
-            unsigned short QRight() const;
-
-            char pad00[0x2];
-            unsigned short usRight;   // 0x2
-        };
-
-    };
-
-};
-
 // src: PC_PDB_2019 0x14061e5f0
 unsigned short TESTopic::InfoTree::Node::QRight() const
 {
     return usRight;
 }
-}   // namespace f4m_14061e5f0
 
 // @f4 0x14061e600
 namespace f4m_14061e600 {

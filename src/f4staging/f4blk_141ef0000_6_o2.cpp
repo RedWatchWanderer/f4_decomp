@@ -2,32 +2,19 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkUuid.h"
+#include "hkbTimerModifier.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
-#include "hkUuid.h"
 
 // @f4 0x141ef60e0
-namespace f4m_141ef60e0 {
-class hkbContext;
-
-class hkbTimerModifier
-{
-public:
-    virtual ~hkbTimerModifier();
-    virtual void activate(const hkbContext& context);   // slot 7 in the game
-
-    char pad08[0x68];
-    float m_secondsElapsed;   // 0x70
-};
-
 // src: PC_PDB_2019 0x141ef60e0
 void hkbTimerModifier::activate(const hkbContext& context)
 {
     m_secondsElapsed = 0;
 }
-}   // namespace f4m_141ef60e0
 
 // @f4 0x141ef60f0
 namespace f4m_141ef60f0 {

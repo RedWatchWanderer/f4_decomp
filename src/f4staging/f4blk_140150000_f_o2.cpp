@@ -549,34 +549,11 @@ void* FUN_14015f690(void* self) { return self; }
 }   // namespace f4m_14015f690
 
 // @f4 0x14015f6a0
-namespace f4m_14015f6a0 {
-template <class T, class U>
-class BSTArray;
-template <class T, class U>
-struct BSTTuple;
-class BSTArrayHeapAllocator;
-class TESForm;
-
-namespace BGSTypedFormValuePair {
-union SharedVal;
-}
-
-class TESLeveledList
-{
-public:
-    virtual ~TESLeveledList();
-    BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* QKeywordChanceData() const;
-
-    char pad08[0x8];
-    BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* pKeywordChanceA;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14015f6a0
 BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* TESLeveledList::QKeywordChanceData() const
 {
     return pKeywordChanceA;
 }
-}   // namespace f4m_14015f6a0
 
 // @f4 0x14015f6b0
 // src: PC_PDB_2019 0x14015f6b0

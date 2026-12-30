@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSProcedureTreeProcedure.h"
 
 // @f4 0x140708100
 namespace f4m_140708100 {
@@ -758,20 +759,11 @@ uint32_t FUN_140708d50(KeywordPointerArray* array, Keyword* const& keyword)
 }   // namespace f4m_140708d50
 
 // @f4 0x140708db0
-namespace f4m_140708db0 {
-class BGSProcedureTreeProcedure
-{
-public:
-    virtual ~BGSProcedureTreeProcedure();
-    virtual bool CanHaveFlagOverrides() const;   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x140708db0
 bool BGSProcedureTreeProcedure::CanHaveFlagOverrides() const
 {
     return true;
 }
-}   // namespace f4m_140708db0
 
 // @f4 0x140708dc0
 namespace f4m_140708dc0 {

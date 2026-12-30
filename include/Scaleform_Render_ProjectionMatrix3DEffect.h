@@ -19,7 +19,7 @@ namespace Render {
 class ProjectionMatrix3DEffect : public Scaleform::Render::CacheEffect
 {
 public:
-    virtual Scaleform::Render::StateType GetType() const;   // slot 1
+    virtual StateType GetType() const;   // slot 1
     virtual TreeCacheNode* GetSourceNode() const;   // slot 2
     virtual bool Update(const Scaleform::Render::State*);   // slot 3
     virtual void ChainNext(Scaleform::Render::BundleEntryRange*, Scaleform::Render::BundleEntryRange*);   // slot 4

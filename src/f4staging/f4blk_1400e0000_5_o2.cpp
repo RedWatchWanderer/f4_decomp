@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "ModelLoader.h"
+#include "QueuedReference.h"
+#include "QueuedTree.h"
 
 // @f4 0x1400e51a0
 namespace f4m_1400e51a0 {
@@ -119,27 +121,11 @@ void* InitializeQueuedTree(void* self, const uint32_t* value)
 }   // namespace f4m_1400e5a30
 
 // @f4 0x1400e5bd0
-namespace f4m_1400e5bd0 {
-class QueuedReference
-{
-public:
-    virtual ~QueuedReference();
-protected:
-    virtual bool BackgroundClone();   // slot 27 in the game
-};
-
-class QueuedTree : public QueuedReference
-{
-public:
-    virtual bool BackgroundClone();   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x1400e5bd0
 bool QueuedTree::BackgroundClone()
 {
     return QueuedReference::BackgroundClone();
 }
-}   // namespace f4m_1400e5bd0
 
 // @f4 0x1400e5cc0
 namespace f4m_1400e5cc0 {

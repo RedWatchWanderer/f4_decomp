@@ -1,6 +1,7 @@
 // GameVM
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: further base classes.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSScript_CompiledScriptLoader.h"

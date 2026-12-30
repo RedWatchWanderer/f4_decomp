@@ -4,6 +4,8 @@
 #include "Scaleform_GFx_AS3_Abc_Multiname.h"
 #include "Scaleform_GFx_AS3_Multiname.h"
 #include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_GFx_InteractiveObject.h"
+#include "Scaleform_GFx_MovieImpl.h"
 
 
 // @f4 0x1420b4000
@@ -39,19 +41,8 @@ bool Value::IsMethodInd(KindType k)
 }   // namespace f4m_1420b4000
 
 // @f4 0x1420b4010
-namespace f4m_1420b4010 {
 namespace Scaleform {
 namespace GFx {
-class InteractiveObject
-{
-public:
-    virtual ~InteractiveObject();
-    bool IsMouseDisabledFlagSet() const;
-
-    char pad08[0xb0];
-    unsigned long Flags;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x1420b4010
 bool InteractiveObject::IsMouseDisabledFlagSet() const
 {
@@ -59,7 +50,6 @@ bool InteractiveObject::IsMouseDisabledFlagSet() const
 }
 }
 }
-}   // namespace f4m_1420b4010
 
 // @f4 0x1420b4020
 namespace f4m_1420b4020 {
@@ -156,19 +146,8 @@ bool MouseState::IsMouseMoved() const
 }   // namespace f4m_1420b4030
 
 // @f4 0x1420b4040
-namespace f4m_1420b4040 {
 namespace Scaleform {
 namespace GFx {
-class MovieImpl
-{
-public:
-    virtual ~MovieImpl();
-    bool IsMouseSupportEnabled() const;
-
-    char pad08[0x2218];
-    unsigned int MouseCursorCount;   // 0x2220
-};
-
 // src: PC_PDB_2019 0x1420b4040
 bool MovieImpl::IsMouseSupportEnabled() const
 {
@@ -176,7 +155,6 @@ bool MovieImpl::IsMouseSupportEnabled() const
 }
 }
 }
-}   // namespace f4m_1420b4040
 
 // @f4 0x1420b4050
 namespace f4m_1420b4050 {
@@ -524,7 +502,6 @@ void FUN_1420b4290(Object* apArg1)
 }   // namespace f4m_1420b4290
 
 // @f4 0x1420b42a0
-namespace f4m_1420b42a0 {
 namespace Scaleform {
 namespace GFx {
 namespace NumberUtil {
@@ -540,7 +517,6 @@ bool IsNaN(double v)
 }
 }
 }
-}   // namespace f4m_1420b42a0
 
 // @f4 0x1420b42e0
 namespace f4m_1420b42e0 {
@@ -655,21 +631,9 @@ bool Value::IsNamespace() const
 }
 
 // @f4 0x1420b4370
-namespace f4m_1420b4370 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    enum KindType
-    {
-        kNamespace = 11,
-    };   // only the values used here
-
-    static bool IsNamespace(Value::KindType k);
-};
-
 // src: PC_PDB_2019 0x1420b4370
 bool Value::IsNamespace(Value::KindType k)
 {
@@ -678,7 +642,6 @@ bool Value::IsNamespace(Value::KindType k)
 }
 }
 }
-}   // namespace f4m_1420b4370
 
 // @f4 0x1420b4380
 namespace f4m_1420b4380 {
@@ -785,19 +748,8 @@ bool Scaleform::GFx::MovieImpl::IsNoInvisibleAdvanceFlagSet() const
 }   // namespace f4m_1420b43b0
 
 // @f4 0x1420b43c0
-namespace f4m_1420b43c0 {
 namespace Scaleform {
 namespace GFx {
-class MovieImpl
-{
-public:
-    virtual ~MovieImpl();
-    bool IsNoInvisibleAdvanceFlagSet() const;
-
-    char pad08[0x2f78];
-    unsigned long Flags;   // 0x2F80
-};
-
 // src: PC_PDB_2019 0x1420b43c0
 bool MovieImpl::IsNoInvisibleAdvanceFlagSet() const
 {
@@ -805,7 +757,6 @@ bool MovieImpl::IsNoInvisibleAdvanceFlagSet() const
 }
 }
 }
-}   // namespace f4m_1420b43c0
 
 // @f4 0x1420b43d0
 namespace f4m_1420b43d0 {

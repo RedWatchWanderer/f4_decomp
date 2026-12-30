@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include <d3d11.h>
+#include "Scaleform_Render_D3D1x_ShaderDesc.h"
 #include "Scaleform_Render_D3D1x_ShaderManager.h"
 
 // @f4 0x14233b060
@@ -718,25 +719,9 @@ bool Table_14233b780::FUN_14233b780(void* key, Value_14233b780* out)
 }   // namespace f4m_14233b780
 
 // @f4 0x14233b8d0
-namespace f4m_14233b8d0 {
 namespace Scaleform {
 namespace Render {
 namespace D3D1x {
-struct ShaderDesc
-{
-    enum ShaderVersion : int;
-};
-
-class ShaderManager
-{
-public:
-    virtual ~ShaderManager();
-    virtual ShaderDesc::ShaderVersion GetShaderVersion() const;   // slot 1 in the game
-
-    char pad08[0x37160];
-    ShaderDesc::ShaderVersion ShaderModel;   // 0x37168
-};
-
 // src: PC_PDB_2019 0x14233b8d0
 ShaderDesc::ShaderVersion ShaderManager::GetShaderVersion() const
 {
@@ -745,7 +730,6 @@ ShaderDesc::ShaderVersion ShaderManager::GetShaderVersion() const
 }
 }
 }
-}   // namespace f4m_14233b8d0
 
 // @f4 0x14233b8e0
 namespace f4m_14233b8e0 {

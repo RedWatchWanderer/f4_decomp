@@ -13,6 +13,7 @@
 #include "hkSimplePropertyValue.h"
 #include "hkSphere.h"
 #include "hkSweptTransformf.h"
+#include "hkTraceStream.h"
 #include "hkbAiControlControlData.h"
 #include "hkbAiControlControlDataBlendable.h"
 #include "hkbAiControlControlDataNonBlendable.h"
@@ -1699,27 +1700,13 @@ void FUN_141de8d50() {
 }   // namespace f4m_141de8d50
 
 // @f4 0x141de8d60
-namespace f4m_141de8d60 {
-class hkClass;
-
 extern const hkClass DAT_14656a330;   // hkTraceStreamTitleClass
-
-class hkTraceStream
-{
-public:
-    struct Title
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141de8d60
 const hkClass& hkTraceStream::Title::staticClass()
 {
     return DAT_14656a330;
 }
-}   // namespace f4m_141de8d60
 
 // @f4 0x141de8d70
 namespace f4m_141de8d70 {
@@ -2066,27 +2053,13 @@ const hkClass& hkMemoryResourceHandle::staticClass()
 }
 
 // @f4 0x141de8fe0
-namespace f4m_141de8fe0 {
-class hkClass;
-
 extern const hkClass DAT_14656a570;   // hkMemoryResourceHandleExternalLinkClass
-
-class hkMemoryResourceHandle
-{
-public:
-    struct ExternalLink
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141de8fe0
 const hkClass& hkMemoryResourceHandle::ExternalLink::staticClass()
 {
     return DAT_14656a570;
 }
-}   // namespace f4m_141de8fe0
 
 // @f4 0x141de8ff0
 extern const hkClass DAT_14656a4f0;   // hkMemoryResourceContainerClass

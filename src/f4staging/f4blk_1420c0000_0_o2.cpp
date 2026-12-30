@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
 
 
 // @f4 0x1420c01d0
@@ -69,29 +70,14 @@ bool FUN_1420c01d0(State_1420c01d0* state, Element_1420c01d0** slot, Target_1420
 }   // namespace f4m_1420c01d0
 
 // @f4 0x1420c0260
-namespace f4m_1420c0260 {
-namespace Scaleform {
-template <class T, int U, class V>
-class ArrayPOD;
-struct ArrayDefaultPolicy;
-}
-
 namespace Scaleform {
 namespace GFx {
-class LoadQueueEntry;
-class LoadStates;
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void ProcessLoadBinaryMT(LoadQueueEntry* pentry, LoadStates* pls, Scaleform::ArrayPOD<unsigned char,2,Scaleform::ArrayDefaultPolicy> const& data, unsigned __int64 fileLen, bool succeeded);   // slot 38 in the game
-};
-
 // src: PC_PDB_2019 0x1420c0260
-void ASMovieRootBase::ProcessLoadBinaryMT(LoadQueueEntry* pentry, LoadStates* pls, Scaleform::ArrayPOD<unsigned char,2,Scaleform::ArrayDefaultPolicy> const& data, unsigned __int64 fileLen, bool succeeded)
+void ASMovieRootBase::ProcessLoadBinaryMT(
+    LoadQueueEntry* pentry, LoadStates* pls, Scaleform::ArrayPOD<unsigned char,2,Scaleform::ArrayDefaultPolicy> const& data,
+    unsigned __int64 fileLen, bool succeeded)
 {
 }
 }
 }
-}   // namespace f4m_1420c0260
+

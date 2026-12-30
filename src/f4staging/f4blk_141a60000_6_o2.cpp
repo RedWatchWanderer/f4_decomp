@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbProceduralBlenderGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x141a66030
@@ -824,43 +825,18 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
 }   // namespace f4m_141a66660
 
 // @f4 0x141a66780
-namespace f4m_141a66780 {
-class hkbContext;
-
-class hkbProceduralBlenderGenerator
-{
-public:
-    virtual ~hkbProceduralBlenderGenerator();
-    virtual void preUpdate(const hkbContext& context, float timestep);   // slot 28 in the game
-private:
-    void updateWeights(const hkbContext& context);
-};
-
 // src: PC_PDB_2019 0x141a66780
 void hkbProceduralBlenderGenerator::preUpdate(const hkbContext& context, float timestep)
 {
     updateWeights(context);
 }
-}   // namespace f4m_141a66780
 
 // @f4 0x141a66790
-namespace f4m_141a66790 {
-class hkbProceduralBlenderGenerator
-{
-public:
-    virtual ~hkbProceduralBlenderGenerator();
-protected:
-    virtual void cleanup();   // slot 33 in the game
-private:
-    void destroyBlender();
-};
-
 // src: PC_PDB_2019 0x141a66790
 void hkbProceduralBlenderGenerator::cleanup()
 {
     destroyBlender();
 }
-}   // namespace f4m_141a66790
 
 // @f4 0x141a667a0
 namespace f4m_141a667a0 {

@@ -2,9 +2,6 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
-#include "hkbInternal_hks_CodeGenerator.h"
-#include "hkbInternal_hks_CompilerLexer.h"
-#include "hkbInternal_hks_SimpleCompilerState.h"
 
 // @f4 0x141a2b190
 namespace f4m_141a2b190 {
@@ -673,8 +670,15 @@ void FUN_141a2b970(CodeGenerator* self)
 }   // namespace f4m_141a2b970
 
 // @f4 0x141a2b9f0
+namespace f4m_141a2b9f0 {
 namespace hkbInternal {
 namespace hks {
+class CodeGenerator
+{
+protected:
+    int int2fb(unsigned int x) const;
+};
+
 // src: PC_PDB_2019 0x141a2b9f0
 int CodeGenerator::int2fb(unsigned int x) const
 {
@@ -697,6 +701,7 @@ int CodeGenerator::int2fb(unsigned int x) const
 }
 }
 }
+}   // namespace f4m_141a2b9f0
 
 // @f4 0x141a2ba30
 namespace f4m_141a2ba30 {
@@ -1173,8 +1178,26 @@ InternString* FUN_141a2bea0(SimpleCompilerState* self)
 }   // namespace f4m_141a2bea0
 
 // @f4 0x141a2bf10
+namespace f4m_141a2bf10 {
 namespace hkbInternal {
 namespace hks {
+class CompilerLexer
+{
+public:
+    char pad00[0x5c];
+    unsigned int m_lastLineNumber;   // 0x5C
+};
+
+class SimpleCompilerState
+{
+public:
+    virtual ~SimpleCompilerState();
+    virtual unsigned int getLastLine();   // slot 5 in the game
+
+    char pad08[0x8];
+    CompilerLexer* m_lexer;   // 0x10
+};
+
 // src: PC_PDB_2019 0x141a2bf10
 unsigned int SimpleCompilerState::getLastLine()
 {
@@ -1182,6 +1205,7 @@ unsigned int SimpleCompilerState::getLastLine()
 }
 }
 }
+}   // namespace f4m_141a2bf10
 
 // @f4 0x141a2bf20
 namespace f4m_141a2bf20 {

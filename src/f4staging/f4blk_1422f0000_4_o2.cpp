@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_HeapPT_Granulator.h"
 #include "Scaleform_HeapPT_SysAllocGranulator.h"
+#include "Scaleform_Heap_MemVisitor.h"
 
 
 // @f4 0x1422f4090
@@ -679,38 +680,8 @@ void Scaleform::HeapPT::PageTable::SetStarter(class Scaleform::HeapPT::Starter *
 }   // namespace f4m_1422f4610
 
 // @f4 0x1422f4620
-namespace f4m_1422f4620 {
-namespace Scaleform {
-namespace Heap {
-class MemVisitor
-{
-public:
-    enum Category
-    {
-        Cat_SysAlloc = 0,
-        Cat_SysAllocFree = 1,
-    };   // only the values used here
-};
-}
-}
-
 namespace Scaleform {
 namespace HeapPT {
-class Granulator
-{
-public:
-    void VisitMem(Scaleform::Heap::MemVisitor* visitor, Scaleform::Heap::MemVisitor::Category catSegm, Scaleform::Heap::MemVisitor::Category catFree) const;
-};
-
-class SysAllocGranulator
-{
-public:
-    virtual ~SysAllocGranulator();
-    virtual void VisitMem(Scaleform::Heap::MemVisitor* visitor) const;   // slot 13 in the game
-
-    Granulator* pGranulator;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1422f4620
 void SysAllocGranulator::VisitMem(Scaleform::Heap::MemVisitor* visitor) const
 {
@@ -718,7 +689,6 @@ void SysAllocGranulator::VisitMem(Scaleform::Heap::MemVisitor* visitor) const
 }
 }
 }
-}   // namespace f4m_1422f4620
 
 // @f4 0x1422f4640
 namespace f4m_1422f4640 {

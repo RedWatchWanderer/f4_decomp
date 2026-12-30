@@ -6,6 +6,7 @@
 #include "BGSCharacterMorph_FacialBoneRegion.h"
 #include "BGSCharacterTint_Template_Group.h"
 #include "BGSCharacterTint_Template_Palette.h"
+#include "BGSHeadPart.h"
 
 // @f4 0x140cb9070
 namespace f4m_140cb9070 {
@@ -907,30 +908,13 @@ uint8_t* LargeObject::FUN_140cb9e20()
 }   // namespace f4m_140cb9e20
 
 // @f4 0x140cb9e30
-namespace f4m_140cb9e30 {
-class BGSHeadPart
-{
-public:
-    enum HeadPartType : int;
-};
-
 namespace BGSCharacterMorph {
-class FacialBoneRegion
-{
-public:
-    BGSHeadPart::HeadPartType QAssociatedHeadPartType() const;
-
-    char pad00[0x3c];
-    BGSHeadPart::HeadPartType eAssociatedHeadPartType;   // 0x3C
-};
-
 // src: PC_PDB_2019 0x140cb9e30
 BGSHeadPart::HeadPartType FacialBoneRegion::QAssociatedHeadPartType() const
 {
     return eAssociatedHeadPartType;
 }
 }
-}   // namespace f4m_140cb9e30
 
 // @f4 0x140cb9e40
 namespace f4m_140cb9e40 {

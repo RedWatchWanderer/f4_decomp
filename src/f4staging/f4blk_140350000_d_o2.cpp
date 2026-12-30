@@ -658,14 +658,12 @@ void FUN_14035dd70()
 }   // namespace f4m_14035dd70
 
 // @f4 0x14035de00
-namespace f4m_14035de00 {
 namespace BGSCombinedCellGeometryDB {
 // src: PC_PDB_2019 0x14035de00
 void SetThreadAffinityEnabled(bool aEnabled)
 {
 }
 }
-}   // namespace f4m_14035de00
 
 // @f4 0x14035de10
 namespace f4m_14035de10 {

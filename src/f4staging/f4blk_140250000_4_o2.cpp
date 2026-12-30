@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
+#include "hknpCapsuleShape.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140254010
 namespace f4m_140254010 {
@@ -417,28 +419,11 @@ unsigned short hkRelArray::FUN_140254380() const
 }   // namespace f4m_140254380
 
 // @f4 0x140254400
-namespace f4m_140254400 {
-struct hknpShapeType
-{
-    enum Enum
-    {
-        CAPSULE = 3,
-    };   // only the values used here
-};
-
-class hknpCapsuleShape
-{
-public:
-    virtual ~hknpCapsuleShape();
-    virtual hknpShapeType::Enum getType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140254400
 hknpShapeType::Enum hknpCapsuleShape::getType() const
 {
     return hknpShapeType::CAPSULE;
 }
-}   // namespace f4m_140254400
 
 // @f4 0x140254410
 namespace f4m_140254410 {

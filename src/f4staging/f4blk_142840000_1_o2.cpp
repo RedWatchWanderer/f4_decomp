@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSMaterialObject.h"
+#include "BSMeshCombinerUtility.h"
 #include "MeshOffsetsEntry.h"
 
 // @f4 0x142841060
@@ -167,25 +168,11 @@ uint32_t FUN_1428411b0(Object_1428411b0* object, uint32_t index)
 }   // namespace f4m_1428411b0
 
 // @f4 0x1428411c0
-namespace f4m_1428411c0 {
-class BSMeshCombinerUtility
-{
-public:
-    struct AutoBuffer
-    {
-        void* QPtr();
-
-        void* pBuffer;   // 0x0
-    };
-
-};
-
 // src: PC_PDB_2019 0x1428411c0
 void* BSMeshCombinerUtility::AutoBuffer::QPtr()
 {
     return pBuffer;
 }
-}   // namespace f4m_1428411c0
 
 // @f4 0x1428411d0
 namespace f4m_1428411d0 {

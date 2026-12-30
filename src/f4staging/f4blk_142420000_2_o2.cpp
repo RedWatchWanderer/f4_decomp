@@ -5,26 +5,17 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Scaleform_Render_FileHeaderReaderImpl.h"
+#include "Scaleform_Render_ImageFileFormat.h"
 #include "Scaleform_Render_ImageFileWriter.h"
+#include "Scaleform_Render_PNG_FileReader.h"
+#include "Scaleform_Render_PNG_FileWriter.h"
+#include "Scaleform_Render_PNG_PNGFileImageSource.h"
+#include "Scaleform_Render_SIF_FileReader.h"
 
 // @f4 0x142422080
-namespace f4m_142422080 {
-namespace Scaleform {
-namespace Render {
-enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace PNG {
-class FileReader
-{
-public:
-    virtual ~FileReader();
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142422080
 Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
@@ -33,26 +24,11 @@ Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 }
 }
 }
-}   // namespace f4m_142422080
 
 // @f4 0x142422090
-namespace f4m_142422090 {
-namespace Scaleform {
-namespace Render {
-enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace PNG {
-class FileWriter
-{
-public:
-    virtual ~FileWriter();
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142422090
 Scaleform::Render::ImageFileFormat FileWriter::GetFormat() const
 {
@@ -61,20 +37,11 @@ Scaleform::Render::ImageFileFormat FileWriter::GetFormat() const
 }
 }
 }
-}   // namespace f4m_142422090
 
 // @f4 0x1424220a0
-namespace f4m_1424220a0 {
 namespace Scaleform {
 namespace Render {
 namespace PNG {
-class PNGFileImageSource
-{
-public:
-    virtual ~PNGFileImageSource();
-    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1424220a0
 unsigned int PNGFileImageSource::GetMipmapCount() const
 {
@@ -83,7 +50,6 @@ unsigned int PNGFileImageSource::GetMipmapCount() const
 }
 }
 }
-}   // namespace f4m_1424220a0
 
 // @f4 0x1424220b0
 namespace Scaleform {
@@ -744,23 +710,9 @@ bool SIFFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
 }   // namespace f4m_142422990
 
 // @f4 0x142422c90
-namespace f4m_142422c90 {
-namespace Scaleform {
-namespace Render {
-enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace SIF {
-class FileReader
-{
-public:
-    virtual ~FileReader();
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142422c90
 Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
@@ -769,7 +721,6 @@ Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 }
 }
 }
-}   // namespace f4m_142422c90
 
 // @f4 0x142422ca0
 namespace f4m_142422ca0 {

@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hkJobQueue.h"
+#include "hkbCpuBehaviorJob.h"
 #include "havok_base.h"
 
 // @f4 0x141fae0b0
@@ -528,26 +530,11 @@ extern "C" int FUN_141fae400(void* self, Job_141fae400* job)
 }   // namespace f4m_141fae400
 
 // @f4 0x141fae520
-namespace f4m_141fae520 {
-class hkJobQueue
-{
-public:
-    enum JobStatus { JOB_INVALID = -1, GOT_NEXT_JOB, NO_JOBS_AVAILABLE, ALL_JOBS_FINISHED, JOBS_AVAILABLE_BUT_NOT_FOR_CURRENT_ELF, SPU_QUIT_ELF };
-    struct JobQueueEntry;
-};
-
-class hkbCpuBehaviorJob
-{
-public:
-    static hkJobQueue::JobStatus processGenerateNodesJob(hkJobQueue& jobQueue, hkJobQueue::JobQueueEntry& nextJobOut);
-};
-
 // src: PC_PDB_2019 0x141fae520
 hkJobQueue::JobStatus hkbCpuBehaviorJob::processGenerateNodesJob(hkJobQueue& jobQueue, hkJobQueue::JobQueueEntry& nextJobOut)
 {
     return hkJobQueue::NO_JOBS_AVAILABLE;
 }
-}   // namespace f4m_141fae520
 
 // @f4 0x141fae530
 namespace f4m_141fae530 {

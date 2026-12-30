@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BGSProcedureActivateExecState.h"
 #include "BGSProcessContext.h"
 
 // @f4 0x1406c3000
@@ -1347,31 +1348,9 @@ void FUN_1406c3d20(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg
 }   // namespace f4m_1406c3d20
 
 // @f4 0x1406c3d50
-namespace f4m_1406c3d50 {
-class BGSProcessContext;
-class IAITarget;
-class TESBoundObject;
-
-class BGSProcedureActivateExecState
-{
-public:
-    virtual ~BGSProcedureActivateExecState();
-    void Init(BGSProcessContext& arContext, IAITarget* apActivateItem, int aiNumToActivate, TESBoundObject* apAcquireObject);
-protected:
-    void SetLocationFromTarget(BGSProcessContext& arContext);
-
-public:
-    char pad08[0x28];
-    IAITarget* pActivateItem;   // 0x30
-    TESBoundObject* pActivateObject;   // 0x38
-    char pad40[0x18];
-    int iNumToActivate;   // 0x58
-    float fActivateAnimTimer;   // 0x5C
-    bool bActivateAnim;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1406c3d50
-void BGSProcedureActivateExecState::Init(BGSProcessContext& arContext, IAITarget* apActivateItem, int aiNumToActivate, TESBoundObject* apAcquireObject)
+void BGSProcedureActivateExecState::Init(
+    BGSProcessContext& arContext, IAITarget* apActivateItem, int aiNumToActivate, TESBoundObject* apAcquireObject)
 {
     pActivateItem = apActivateItem;
     iNumToActivate = (unsigned int)aiNumToActivate;
@@ -1380,7 +1359,6 @@ void BGSProcedureActivateExecState::Init(BGSProcessContext& arContext, IAITarget
     pActivateObject = apAcquireObject;
     SetLocationFromTarget(arContext);
 }
-}   // namespace f4m_1406c3d50
 
 // @f4 0x1406c3d80
 namespace f4m_1406c3d80 {
@@ -1562,25 +1540,11 @@ void BGSProcedureActivateExecState::Process(BGSProcessContext& arContext)
 }   // namespace f4m_1406c3f40
 
 // @f4 0x1406c3fd0
-namespace f4m_1406c3fd0 {
-class IAITarget;
-
-class BGSProcedureActivateExecState
-{
-public:
-    virtual ~BGSProcedureActivateExecState();
-    void SetExternalTarget(IAITarget* apTarget);
-
-    char pad08[0x28];
-    IAITarget* pActivateItem;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1406c3fd0
 void BGSProcedureActivateExecState::SetExternalTarget(IAITarget* apTarget)
 {
     pActivateItem = apTarget;
 }
-}   // namespace f4m_1406c3fd0
 
 // @f4 0x1406c3fe0
 namespace f4m_1406c3fe0 {

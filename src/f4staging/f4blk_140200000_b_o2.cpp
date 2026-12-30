@@ -392,7 +392,6 @@ bool ChangeFocusedRowSelection(bool abLeft, const ContextData& arContext)
 }   // namespace f4m_14020b580
 
 // @f4 0x14020b690
-namespace f4m_14020b690 {
 extern uint32_t DAT_1458df96c;   // Workshop::hPlacementItem
 extern uint32_t DAT_1438cce04;   // BSUntypedPointerHandle<21,5>::hNull
 extern bool DAT_1458df5f0;   // Workshop::bActiveEdit
@@ -409,7 +408,6 @@ bool HasActiveEditItem()
     return false;
 }
 }
-}   // namespace f4m_14020b690
 
 // @f4 0x14020b6c0
 namespace f4m_14020b6c0 {

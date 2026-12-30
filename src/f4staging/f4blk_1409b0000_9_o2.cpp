@@ -11,7 +11,9 @@
 #include <float.h>
 #include "TESForm.h"
 #include <type_traits>
+#include "BGSAttractionRule.h"
 #include "CombatController.h"
+#include "CombatSuppressiveFireBehavior.h"
 
 // @f4 0x1409b9000
 namespace f4m_1409b9000 {
@@ -225,29 +227,11 @@ CombatBehaviorController* CombatController::QCombatBehaviorController() const
 }
 
 // @f4 0x1409b9200
-namespace f4m_1409b9200 {
-class BGSAttractionRule
-{
-public:
-    struct ATTRACTION_RULE_DATA
-    {
-        char pad00[0xd];
-        bool bCombatTarget;   // 0xD
-    };
-
-    virtual ~BGSAttractionRule();
-    bool QCombatTarget() const;
-
-    char pad08[0x18];
-    BGSAttractionRule::ATTRACTION_RULE_DATA Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1409b9200
 bool BGSAttractionRule::QCombatTarget() const
 {
     return Data.bCombatTarget;
 }
-}   // namespace f4m_1409b9200
 
 // @f4 0x1409b9210
 namespace f4m_1409b9210 {
@@ -336,25 +320,11 @@ PlacedObject* FUN_1409b9250(PlacedObject* object)
 }   // namespace f4m_1409b9250
 
 // @f4 0x1409b9260
-namespace f4m_1409b9260 {
-class CombatSuppressiveFireBehavior
-{
-public:
-    enum TYPE : int;
-
-    virtual ~CombatSuppressiveFireBehavior();
-    CombatSuppressiveFireBehavior::TYPE QType() const;
-
-    char pad08[0x24];
-    CombatSuppressiveFireBehavior::TYPE eType;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x1409b9260
 CombatSuppressiveFireBehavior::TYPE CombatSuppressiveFireBehavior::QType() const
 {
     return eType;
 }
-}   // namespace f4m_1409b9260
 
 // @f4 0x1409b9270
 namespace f4m_1409b9270 {

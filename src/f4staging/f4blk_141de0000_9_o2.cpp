@@ -1482,50 +1482,22 @@ const hkClass& hkcdPlanarSolid::staticClass()
 }
 
 // @f4 0x141de9b00
-namespace f4m_141de9b00 {
-class hkClass;
-
 extern const hkClass DAT_14656ac90;   // hkcdPlanarSolidNodeStorageClass
-
-class hkcdPlanarSolid
-{
-public:
-    struct NodeStorage
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141de9b00
 const hkClass& hkcdPlanarSolid::NodeStorage::staticClass()
 {
     return DAT_14656ac90;
 }
-}   // namespace f4m_141de9b00
 
 // @f4 0x141de9b10
-namespace f4m_141de9b10 {
-class hkClass;
-
 extern const hkClass DAT_14656ad10;   // hkcdPlanarSolidNodeClass
-
-class hkcdPlanarSolid
-{
-public:
-    struct Node
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141de9b10
 const hkClass& hkcdPlanarSolid::Node::staticClass()
 {
     return DAT_14656ad10;
 }
-}   // namespace f4m_141de9b10
 
 // @f4 0x141de9b20
 namespace f4m_141de9b20 {

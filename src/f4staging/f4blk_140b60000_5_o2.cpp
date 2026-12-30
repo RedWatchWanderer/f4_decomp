@@ -4,12 +4,13 @@
 
 
 // @f4 0x140b65730
-namespace f4m_140b65730 {
 extern unsigned int DAT_145a67a2c;   // ModManager::_QueuedActions
 
 namespace ModManager {
 void ShowSpinnerText(const char* astrText);
+}
 
+namespace ModManager {
 // src: PC_PDB_2019 0x140b65730
 void onLoginSuccess()
 {
@@ -17,15 +18,15 @@ void onLoginSuccess()
     DAT_145a67a2c |= 2;
 }
 }
-}   // namespace f4m_140b65730
 
 // @f4 0x140b65b40
-namespace f4m_140b65b40 {
 extern unsigned int DAT_145a67a2c;   // ModManager::_QueuedActions
 
 namespace ModManager {
 void ShowSpinnerText(const char* astrText);
+}
 
+namespace ModManager {
 // src: PC_PDB_2019 0x140b65b40
 void onInitEULAAccepted()
 {
@@ -33,4 +34,4 @@ void onInitEULAAccepted()
     DAT_145a67a2c |= 2;
 }
 }
-}   // namespace f4m_140b65b40
+

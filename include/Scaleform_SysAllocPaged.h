@@ -1,6 +1,7 @@
 // Scaleform::SysAllocPaged
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_SysAllocBase.h"
@@ -16,8 +17,9 @@ namespace Scaleform {
 class SysAllocPaged : public Scaleform::SysAllocBase
 {
 public:
-    // void GetInfo(Scaleform::SysAllocPaged::Info *) const = 0
-    virtual void slot3() const = 0;   // slot 3
+    struct Info;
+
+    virtual void GetInfo(Scaleform::SysAllocPaged::Info*) const = 0;   // slot 3
     virtual void* Alloc(unsigned __int64, unsigned __int64) = 0;   // slot 4
     virtual bool Free(void*, unsigned __int64, unsigned __int64) = 0;   // slot 5
     virtual bool ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsigned __int64 newSize, unsigned __int64 align);   // slot 6

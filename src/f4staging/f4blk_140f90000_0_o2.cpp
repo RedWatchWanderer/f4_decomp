@@ -183,7 +183,6 @@ __int64 __fastcall FUN_140f90330(const EquippedWeapon* a1, const EquippedWeapon*
 }   // namespace f4m_140f90330
 
 // @f4 0x140f90670
-namespace f4m_140f90670 {
 class BGSSaveGameBuffer;
 
 namespace BGSAnimationSystemUtils {
@@ -193,10 +192,8 @@ bool GlobalSaveGame(BGSSaveGameBuffer*)
     return false;
 }
 }
-}   // namespace f4m_140f90670
 
 // @f4 0x140f90680
-namespace f4m_140f90680 {
 class BGSLoadGameBuffer;
 
 namespace BGSAnimationSystemUtils {
@@ -206,7 +203,6 @@ bool GlobalLoadGame(BGSLoadGameBuffer*)
     return false;
 }
 }
-}   // namespace f4m_140f90680
 
 // @f4 0x140f90850
 namespace f4m_140f90850 {

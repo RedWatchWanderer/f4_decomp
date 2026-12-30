@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "CombatMovementRequest.h"
 
 // @f4 0x140886010
 namespace f4m_140886010 {
@@ -655,19 +656,10 @@ void FUN_140886af0(Owner* owner, Stream* stream)
 }   // namespace f4m_140886af0
 
 // @f4 0x140886c00
-namespace f4m_140886c00 {
-class CombatMovementRequest
-{
-public:
-    virtual ~CombatMovementRequest();
-    virtual void Start();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140886c00
 void CombatMovementRequest::Start()
 {
 }
-}   // namespace f4m_140886c00
 
 // @f4 0x140886c10
 namespace f4m_140886c10 {
@@ -923,19 +915,10 @@ template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForMovementReques
 }   // namespace f4m_140886ce0
 
 // @f4 0x140886d90
-namespace f4m_140886d90 {
-class CombatMovementRequest
-{
-public:
-    virtual ~CombatMovementRequest();
-    virtual void Update();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x140886d90
 void CombatMovementRequest::Update()
 {
 }
-}   // namespace f4m_140886d90
 
 // @f4 0x140886da0
 namespace f4m_140886da0 {

@@ -5,6 +5,7 @@
 #include <new>
 #include "BSSteamSystemUtility.h"
 #include "BSSystemUtility.h"
+#include "MemoryManager.h"
 
 // @f4 0x141481030
 namespace f4m_141481030 {
@@ -1486,27 +1487,11 @@ const void* BGSProcedureRangeExecState::FUN_141481ed0() const
 }   // namespace f4m_141481ed0
 
 // @f4 0x141481ee0
-namespace f4m_141481ee0 {
-class MemoryManager
-{
-public:
-    struct AutoScrapBuffer;
-};
-
-class BSSystemUtility
-{
-public:
-    virtual ~BSSystemUtility();
-private:
-    virtual bool DoGetUserIcon(MemoryManager::AutoScrapBuffer&, int&, int&) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141481ee0
 bool BSSystemUtility::DoGetUserIcon(MemoryManager::AutoScrapBuffer&, int&, int&) const
 {
     return false;
 }
-}   // namespace f4m_141481ee0
 
 // @f4 0x141481ef0
 // src: PC_PDB_2019 0x141481ef0

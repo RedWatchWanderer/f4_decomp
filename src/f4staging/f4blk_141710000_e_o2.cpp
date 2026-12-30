@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "BGSGamebryoSequenceGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x14171e070
@@ -802,20 +803,11 @@ template class hkArrayBase<BGSGamebryoSequenceTrigger>;
 }   // namespace f4m_14171e6b0
 
 // @f4 0x14171e790
-namespace f4m_14171e790 {
-class BGSGamebryoSequenceGenerator
-{
-public:
-    virtual ~BGSGamebryoSequenceGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x14171e790
 bool BGSGamebryoSequenceGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_14171e790
 
 // @f4 0x14171e7a0
 namespace f4m_14171e7a0 {
@@ -1078,25 +1070,11 @@ void hkbGeneratorOutput::clearPoseData()
 }   // namespace f4m_14171e920
 
 // @f4 0x14171ea10
-namespace f4m_14171ea10 {
-class hkbContext;
-
-class BGSGamebryoSequenceGenerator
-{
-public:
-    virtual ~BGSGamebryoSequenceGenerator();
-    virtual void setLocalTime(const hkbContext&, float seconds);   // slot 26 in the game
-
-    char pad08[0xa8];
-    float m_fTime;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x14171ea10
 void BGSGamebryoSequenceGenerator::setLocalTime(const hkbContext&, float seconds)
 {
     m_fTime = seconds;
 }
-}   // namespace f4m_14171ea10
 
 // @f4 0x14171ea20
 namespace f4m_14171ea20 {

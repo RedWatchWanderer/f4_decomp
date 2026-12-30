@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "ModManager_DownloadedTextureData.h"
 
 // @f4 0x140b79040
 namespace f4m_140b79040 {
@@ -714,26 +715,13 @@ int64_t FUN_140b79a00(uintptr_t rcx, uintptr_t rdx)
 }   // namespace f4m_140b79a00
 
 // @f4 0x140b79a10
-namespace f4m_140b79a10 {
 namespace ModManager {
-class DownloadedTextureData
-{
-public:
-    enum USAGE : unsigned int;
-
-    DownloadedTextureData::USAGE GetUsage() const;
-
-    char pad00[0x18];
-    DownloadedTextureData::USAGE _Usage;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140b79a10
 DownloadedTextureData::USAGE DownloadedTextureData::GetUsage() const
 {
     return _Usage;
 }
 }
-}   // namespace f4m_140b79a10
 
 // @f4 0x140b79a20
 namespace f4m_140b79a20 {

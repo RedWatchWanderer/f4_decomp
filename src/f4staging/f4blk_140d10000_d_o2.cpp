@@ -7,6 +7,7 @@
 #include "BGSMoviePlayer.h"
 #include "BSGraphics_Renderer.h"
 #include "Calendar.h"
+#include "Main.h"
 
 // @f4 0x140d1d010
 namespace f4m_140d1d010 {
@@ -356,26 +357,8 @@ void __fastcall FUN_140d1d5d0(void * /*this*/, BINKTEXTURESET *apTextureSet)
 }   // namespace f4m_140d1d5d0
 
 // @f4 0x140d1d600
-namespace f4m_140d1d600 {
 class Main;
-
 extern Main* DAT_145aa4278;   // appMain
-
-class Main
-{
-public:
-    virtual ~Main();
-
-    char pad08[0x38];
-    unsigned int iThreadID;   // 0x40
-};
-
-class BGSMoviePlayer
-{
-public:
-    virtual ~BGSMoviePlayer();
-    virtual unsigned int GetMainThreadID();   // slot 13 in the game
-};
 
 // src: PC_PDB_2019 0x140d1d600
 unsigned int BGSMoviePlayer::GetMainThreadID()
@@ -385,7 +368,6 @@ unsigned int BGSMoviePlayer::GetMainThreadID()
         return state->iThreadID;
     return 0;
 }
-}   // namespace f4m_140d1d600
 
 // @f4 0x140d1d620
 namespace f4m_140d1d620 {

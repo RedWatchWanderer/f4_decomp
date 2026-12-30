@@ -1,9 +1,15 @@
 // Scaleform::HeapPT::SysAllocGranulator
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_SysAllocPaged.h"
+
+namespace Scaleform {
+namespace Heap {
+class MemVisitor;
+}
+}
 
 namespace Scaleform {
 namespace HeapPT {
@@ -16,11 +22,11 @@ namespace HeapPT {
 class SysAllocGranulator : public Scaleform::SysAllocPaged
 {
 public:
-    // void GetInfo(Scaleform::SysAllocPaged::Info *) const
-    virtual void slot3() const;   // slot 3
+    virtual void GetInfo(Scaleform::SysAllocPaged::Info*) const;   // slot 3
     virtual void* Alloc(unsigned __int64, unsigned __int64);   // slot 4
     virtual bool Free(void*, unsigned __int64, unsigned __int64);   // slot 5
     virtual unsigned __int64 GetFootprint() const;   // slot 11
+    virtual void VisitMem(Scaleform::Heap::MemVisitor* visitor) const;   // slot 13
 
 private:
     Scaleform::HeapPT::Granulator* pGranulator;   // 0x8

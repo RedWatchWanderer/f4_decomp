@@ -3,7 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stdarg.h>
+#include "Scaleform_GFx_CharacterDef.h"
 #include "Scaleform_GFx_ImageShapeCharacterDef.h"
+#include "Scaleform_GFx_LoadProcess.h"
 #include "Scaleform_GFx_ShapeBaseCharacterDef.h"
 #include "Scaleform_GFx_ShapeDataBase.h"
 #include "Scaleform_GFx_StrokeStyleSwfReader.h"
@@ -526,21 +528,8 @@ int FUN_14231a9d0(const Record_14231a9d0* record)
 }   // namespace f4m_14231a9d0
 
 // @f4 0x14231a9e0
-namespace f4m_14231a9e0 {
 namespace Scaleform {
 namespace GFx {
-struct TempBindData;
-
-class LoadProcess
-{
-public:
-    virtual ~LoadProcess();
-    TempBindData* GetTempBindData() const;
-
-    char pad08[0x368];
-    TempBindData* pTempBindData;   // 0x370
-};
-
 // src: PC_PDB_2019 0x14231a9e0
 TempBindData* LoadProcess::GetTempBindData() const
 {
@@ -548,25 +537,10 @@ TempBindData* LoadProcess::GetTempBindData() const
 }
 }
 }
-}   // namespace f4m_14231a9e0
 
 // @f4 0x14231a9f0
-namespace f4m_14231a9f0 {
 namespace Scaleform {
 namespace GFx {
-class CharacterDef
-{
-public:
-    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
-};
-
-class ShapeBaseCharacterDef
-{
-public:
-    virtual ~ShapeBaseCharacterDef();
-    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14231a9f0
 CharacterDef::CharacterDefType ShapeBaseCharacterDef::GetType() const
 {
@@ -574,7 +548,6 @@ CharacterDef::CharacterDefType ShapeBaseCharacterDef::GetType() const
 }
 }
 }
-}   // namespace f4m_14231a9f0
 
 // @f4 0x14231aa00
 namespace f4m_14231aa00 {

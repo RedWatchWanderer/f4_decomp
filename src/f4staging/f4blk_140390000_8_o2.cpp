@@ -454,25 +454,11 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::IsForm()
 }
 
 // @f4 0x1403986b0
-namespace f4m_1403986b0 {
-class ImageSpaceModifierInstance
-{
-public:
-    enum FLAGS : int;
-
-    virtual ~ImageSpaceModifierInstance();
-    bool QFlagSet(ImageSpaceModifierInstance::FLAGS aeFlag) const;
-
-    char pad08[0x1c];
-    unsigned int uiFlags;   // 0x24
-};
-
 // src: PC_PDB_2019 0x1403986b0
 bool ImageSpaceModifierInstance::QFlagSet(ImageSpaceModifierInstance::FLAGS aeFlag) const
 {
     return (uiFlags & aeFlag) != 0;
 }
-}   // namespace f4m_1403986b0
 
 // @f4 0x1403986c0
 namespace f4m_1403986c0 {

@@ -1,9 +1,15 @@
 // Scaleform::SysAllocStatic
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_SysAllocPaged.h"
+
+namespace Scaleform {
+namespace Heap {
+class MemVisitor;
+}
+}
 
 namespace Scaleform {
 namespace HeapPT {
@@ -15,11 +21,11 @@ namespace Scaleform {
 class SysAllocStatic : public Scaleform::SysAllocPaged
 {
 public:
-    // void GetInfo(Scaleform::SysAllocPaged::Info *) const
-    virtual void slot3() const;   // slot 3
+    virtual void GetInfo(Scaleform::SysAllocPaged::Info*) const;   // slot 3
     virtual void* Alloc(unsigned __int64, unsigned __int64);   // slot 4
     virtual bool Free(void*, unsigned __int64, unsigned __int64);   // slot 5
     virtual unsigned __int64 GetUsedSpace() const;   // slot 12
+    virtual void VisitMem(Heap::MemVisitor* visitor) const;   // slot 13
 
 private:
     unsigned __int64 MinSize;   // 0x8

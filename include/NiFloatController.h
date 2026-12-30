@@ -1,12 +1,13 @@
 // NiFloatController
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "NiTimeController.h"
 
 class NiObject;
 class NiStream;
-class NiUpdateData;
 
 class NiFloatController : public NiTimeController
 {
@@ -16,7 +17,6 @@ public:
     virtual bool RegisterStreamables(NiStream& stream);   // slot 29
     virtual void SaveBinary(NiStream& stream);   // slot 30
     virtual bool IsEqual(NiObject* pObject);   // slot 31
-    virtual void Update(NiUpdateData&) = 0;   // slot 42
 
 protected:
     unsigned int m_uiLastIdx;   // 0x48

@@ -4,10 +4,10 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
-#include <intrin.h>
 #include "hkgpConvexHull.h"
 #include "hkgpConvexHullImpl.h"
+#include "havok_base.h"
+#include <intrin.h>
 
 // @f4 0x1418110d0
 namespace f4m_1418110d0 {

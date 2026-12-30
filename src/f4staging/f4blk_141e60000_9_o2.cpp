@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hclBoneSpaceSkinPNTOperator.h"
 #include "havok_base.h"
 
 // @f4 0x141e69250
@@ -490,20 +491,11 @@ _141e69c70_Op::_141e69c70_Op() : _141e69c70_Mid(0x14) {
 }   // namespace f4m_141e69c70
 
 // @f4 0x141e69da0
-namespace f4m_141e69da0 {
-class hclBoneSpaceSkinPNTOperator
-{
-public:
-    virtual ~hclBoneSpaceSkinPNTOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e69da0
 unsigned int hclBoneSpaceSkinPNTOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e69da0
 
 // @f4 0x141e69db0
 namespace f4m_141e69db0 {

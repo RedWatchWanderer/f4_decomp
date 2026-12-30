@@ -29,14 +29,12 @@ void KillSDM()
 }
 
 // @f4 0x14283b080
-namespace f4m_14283b080 {
 namespace BSDismemberCompute {
 // src: PC_PDB_2019 0x14283b080
 void CompileShaders()
 {
 }
 }
-}   // namespace f4m_14283b080
 
 // @f4 0x14283b5a0
 namespace f4m_14283b5a0 {

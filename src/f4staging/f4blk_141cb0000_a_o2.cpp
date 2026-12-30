@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSTextureStreamer_LocalHeap.h"
 #include "BSTextureStreamer_TextureRequest.h"
 #include "BSTextureStreamer_TextureRequestAccess.h"
 #include "BSTextureStreamer_zlibStreamDetail.h"
@@ -106,24 +107,7 @@ void zlibStreamDetail::SetAvailableOut(unsigned int aSize)
 }
 
 // @f4 0x141cba100
-namespace f4m_141cba100 {
 namespace BSTextureStreamer {
-class LocalHeap
-{
-public:
-    struct FreeBlock
-    {
-        char pad00[0x38];
-        unsigned __int64 uiParentAndBlack;   // 0x38
-    };
-
-    struct FreeBlockAccess
-    {
-        static void SetBlack(LocalHeap::FreeBlock* apBlock, bool abBlack);
-    };
-
-};
-
 // src: PC_PDB_2019 0x141cba100
 void LocalHeap::FreeBlockAccess::SetBlack(LocalHeap::FreeBlock* apBlock, bool abBlack)
 {
@@ -133,7 +117,6 @@ void LocalHeap::FreeBlockAccess::SetBlack(LocalHeap::FreeBlock* apBlock, bool ab
         apBlock->uiParentAndBlack &= ~1ULL;
 }
 }
-}   // namespace f4m_141cba100
 
 // @f4 0x141cba110
 namespace f4m_141cba110 {

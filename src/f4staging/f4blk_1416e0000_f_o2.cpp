@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "CollectionAnimationSpeedContour.h"
 
 // @f4 0x1416ef3f0
 namespace f4m_1416ef3f0 {
@@ -377,41 +378,18 @@ void FUN_1416efd80(Object* apThis)
 }   // namespace f4m_1416efd80
 
 // @f4 0x1416efdc0
-namespace f4m_1416efdc0 {
-template <class T, class U, int V>
-class BSTObjectArena;
-struct BSTObjectArenaScrapAlloc;
-
-namespace AnimationSpeedInformationTypes {
-struct AnimationStateAdjustment;
-struct GraphSpeedInput;
-struct RequestedSpeed;
-enum GraphSpeedInputResponse : int;
-}
-
-class CollectionAnimationSpeedContour
-{
-public:
-    virtual ~CollectionAnimationSpeedContour();
-private:
-    AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeedC, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const;
-    AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeedC, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const;
-    virtual AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionImpl(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeed, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const;   // slot 1 in the game
-
-public:
-    char pad08[0x68];
-    bool bDirectionCollection;   // 0x70
-};
-
 // src: PC_PDB_2019 0x1416efdc0
-AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionImpl(const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeed, float afDirectionC, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const
+AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionImpl(
+    const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeed, float afDirectionC,
+    BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC,
+    AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput,
+    BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const
 {
     if (bDirectionCollection)
         return GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(arRequestedSpeed, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
 
     return GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(arRequestedSpeed, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
 }
-}   // namespace f4m_1416efdc0
 
 // @f4 0x1416efe00
 namespace f4m_1416efe00 {

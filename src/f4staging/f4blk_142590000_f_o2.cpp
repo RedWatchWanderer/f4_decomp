@@ -21,7 +21,6 @@ int ClampToThreeStates(int value)
 }   // namespace f4m_14259f520
 
 // @f4 0x14259f540
-namespace f4m_14259f540 {
 extern const char* DAT_1438b0988;   // pProductNameC
 
 namespace BSPlatform {
@@ -31,10 +30,8 @@ const char* GetProductName()
     return DAT_1438b0988;
 }
 }
-}   // namespace f4m_14259f540
 
 // @f4 0x14259f550
-namespace f4m_14259f550 {
 extern const char* DAT_1438b0990;   // pCreationCreditsIdC
 
 namespace BSPlatform {
@@ -44,7 +41,6 @@ const char* GetVirtualCurrencyId()
     return DAT_1438b0990;
 }
 }
-}   // namespace f4m_14259f550
 
 // @f4 0x14259f560
 namespace f4m_14259f560 {

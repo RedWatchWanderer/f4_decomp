@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "AimModel.h"
 
 // @f4 0x140842090
 namespace f4m_140842090 {
@@ -142,46 +143,16 @@ AimModel::Component::~Component()
 }   // namespace f4m_1408421f0
 
 // @f4 0x140842210
-namespace f4m_140842210 {
-class AimModel
-{
-public:
-    class Component
-    {
-    public:
-        virtual ~Component();
-        virtual void Update(float);   // slot 1 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x140842210
 void AimModel::Component::Update(float)
 {
 }
-}   // namespace f4m_140842210
 
 // @f4 0x140842220
-namespace f4m_140842220 {
-class NiPoint2;
-
-class AimModel
-{
-public:
-    class Component
-    {
-    public:
-        virtual ~Component();
-        virtual void ApplyAimAdjust(NiPoint2&);   // slot 2 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x140842220
 void AimModel::Component::ApplyAimAdjust(NiPoint2&)
 {
 }
-}   // namespace f4m_140842220
 
 // @f4 0x140842230
 namespace f4m_140842230 {

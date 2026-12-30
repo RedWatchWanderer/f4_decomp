@@ -4,24 +4,16 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "ScaleformFile_DBTraits.h"
+#include "Scaleform_MemoryFile.h"
 
 // @f4 0x1421180c0
-namespace f4m_1421180c0 {
 namespace Scaleform {
-class MemoryFile
-{
-public:
-    virtual ~MemoryFile();
-    virtual bool Flush();   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1421180c0
 bool MemoryFile::Flush()
 {
     return true;
 }
 }
-}   // namespace f4m_1421180c0
 
 // @f4 0x1421180d0
 namespace f4m_1421180d0 {
@@ -443,43 +435,22 @@ unsigned char Obj_142118520::FUN_142118520()
 }   // namespace f4m_142118520
 
 // @f4 0x142118530
-namespace f4m_142118530 {
 namespace Scaleform {
-class MemoryFile
-{
-public:
-    virtual ~MemoryFile();
-    virtual bool IsWritable();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142118530
 bool MemoryFile::IsWritable()
 {
     return false;
 }
 }
-}   // namespace f4m_142118530
 
 // @f4 0x142118540
-namespace f4m_142118540 {
 namespace Scaleform {
-class MemoryFile
-{
-public:
-    virtual ~MemoryFile();
-    virtual __int64 LGetLength();   // slot 7 in the game
-
-    char pad08[0x18];
-    int FileSize;   // 0x20
-};
-
 // src: PC_PDB_2019 0x142118540
 __int64 MemoryFile::LGetLength()
 {
     return FileSize;
 }
 }
-}   // namespace f4m_142118540
 
 // @f4 0x142118550
 namespace f4m_142118550 {

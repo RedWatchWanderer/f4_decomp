@@ -7,59 +7,24 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "bhkCharProxyControllerCinfo.h"
+#include "hknpAction.h"
+#include "hknpBSMouseSpringAction.h"
 
 // @f4 0x141dc2020
-namespace f4m_141dc2020 {
-class hknpWorld;
-
-class hknpAction
-{
-public:
-    enum Result { RESULT_OK, RESULT_REMOVE };
-};
-
-class hknpBSMouseSpringAction
-{
-public:
-    virtual ~hknpBSMouseSpringAction();
-    virtual hknpAction::Result applyAction(hknpWorld* world, float deltaTime);   // slot 6 in the game
-protected:
-    void applyAction(hknpWorld* apWorld, float aDeltaTime, bool aCacheDiff);
-};
-
 // src: PC_PDB_2019 0x141dc2020
 hknpAction::Result hknpBSMouseSpringAction::applyAction(hknpWorld* world, float deltaTime)
 {
     applyAction(world, deltaTime, true);
     return hknpAction::RESULT_OK;
 }
-}   // namespace f4m_141dc2020
 
 // @f4 0x141dc2040
-namespace f4m_141dc2040 {
-class hknpWorld;
-
-class hknpAction
-{
-public:
-    enum Result { RESULT_OK, RESULT_REMOVE };
-};
-
-class hknpBSMouseSpringAction
-{
-public:
-    hknpAction::Result applyActionForPhysicsUpdate(hknpWorld* apWorld, float aDeltaTime);
-protected:
-    void applyAction(hknpWorld* apWorld, float aDeltaTime, bool aCacheDiff);
-};
-
 // src: PC_PDB_2019 0x141dc2040
 hknpAction::Result hknpBSMouseSpringAction::applyActionForPhysicsUpdate(hknpWorld* apWorld, float aDeltaTime)
 {
     applyAction(apWorld, aDeltaTime, false);
     return hknpAction::RESULT_OK;
 }
-}   // namespace f4m_141dc2040
 
 // @f4 0x141dc2060
 namespace f4m_141dc2060 {

@@ -4,6 +4,7 @@
 #include <math.h>
 #include <cmath>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Classes_fl_XML.h"
 #include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a4340
@@ -895,40 +896,11 @@ namespace Scaleform
 }   // namespace f4m_1421a48e0
 
 // @f4 0x1421a4ad0
-namespace f4m_1421a4ad0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-template <class T>
-class SPtr;
-}
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl {
-class Object;
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Classes {
 namespace fl {
-class XML
-{
-public:
-    void AS3defaultSettings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result);
-    void defaultSettings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result);
-};
-
 // src: PC_PDB_2019 0x1421a4ad0
 void XML::defaultSettings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result)
 {
@@ -939,7 +911,6 @@ void XML::defaultSettings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instanc
 }
 }
 }
-}   // namespace f4m_1421a4ad0
 
 // @f4 0x1421a4ae0
 namespace f4m_1421a4ae0 {

@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "GameScript_Internal_LOSDirectEventData.h"
+#include "GameScript_Internal_LOSEventData.h"
 
 // @f4 0x141335050
 namespace f4m_141335050 {
@@ -918,22 +920,8 @@ int GameScript::Internal::LOSDetectionEventData::FUN_141335b80()
 }   // namespace f4m_141335b80
 
 // @f4 0x141335b90
-namespace f4m_141335b90 {
 namespace GameScript {
 namespace Internal {
-class LOSEventData
-{
-public:
-    enum DataType { DATA_TYPE_DETECTION, DATA_TYPE_DIRECT, DATA_TYPE_COUNT };
-};
-
-class LOSDirectEventData
-{
-public:
-    virtual ~LOSDirectEventData();
-    virtual LOSEventData::DataType LOSType() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x141335b90
 LOSEventData::DataType LOSDirectEventData::LOSType() const
 {
@@ -941,7 +929,6 @@ LOSEventData::DataType LOSDirectEventData::LOSType() const
 }
 }
 }
-}   // namespace f4m_141335b90
 
 // @f4 0x141335ba0
 namespace f4m_141335ba0 {

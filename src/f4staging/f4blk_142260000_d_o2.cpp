@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_DisplayObjContainer.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_Sprite.h"
 
 // @f4 0x14226d1a0
 namespace f4m_14226d1a0 {
@@ -1252,29 +1255,8 @@ void Scaleform::GFx::Sprite::SetIMECandidateListFont(FontHandle* pfontHandle) {
 }   // namespace f4m_14226d820
 
 // @f4 0x14226da00
-namespace f4m_14226da00 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjContainer
-{
-public:
-    virtual ~DisplayObjContainer();
-protected:
-    void AssignRootNode(bool importFlag);
-
-public:
-    char pad08[0x108];
-};
-
-class Sprite : public DisplayObjContainer
-{
-public:
-    void SetLoadedSeparately(bool v);
-
-    char pad110[0x28];
-    unsigned char Flags;   // 0x138
-};
-
 // src: PC_PDB_2019 0x14226da00
 void Sprite::SetLoadedSeparately(bool v)
 {
@@ -1290,7 +1272,6 @@ void Sprite::SetLoadedSeparately(bool v)
 }
 }
 }
-}   // namespace f4m_14226da00
 
 // @f4 0x14226da30
 namespace f4m_14226da30 {
@@ -1400,21 +1381,8 @@ void FUN_14226daf0(int64_t argument1,uint32_t argument2,uint32_t argument3)
 }   // namespace f4m_14226daf0
 
 // @f4 0x14226db20
-namespace f4m_14226db20 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjectBase
-{
-public:
-    virtual ~DisplayObjectBase();
-protected:
-    void SetSpriteFlag();
-
-public:
-    char pad08[0x62];
-    unsigned short Flags;   // 0x6A
-};
-
 // src: PC_PDB_2019 0x14226db20
 void DisplayObjectBase::SetSpriteFlag()
 {
@@ -1422,7 +1390,6 @@ void DisplayObjectBase::SetSpriteFlag()
 }
 }
 }
-}   // namespace f4m_14226db20
 
 // @f4 0x14226db30
 namespace f4m_14226db30 {

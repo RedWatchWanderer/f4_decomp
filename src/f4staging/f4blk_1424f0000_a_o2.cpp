@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSNavmeshCoverEdge.h"
+#include "BSNavmeshCoverEdgeBase.h"
 
 // @f4 0x1424fa040
 namespace f4m_1424fa040 {
@@ -68,34 +70,11 @@ void BSNavmeshCoverEdge::SetExtendEdge(bool abExtendLeft, bool abExtendRight)
 }   // namespace f4m_1424fa0c0
 
 // @f4 0x1424fa110
-namespace f4m_1424fa110 {
-class BSNavmeshCoverEdgeBase
-{
-public:
-    struct BitMask
-    {
-        unsigned int uiMask;   // 0x0
-        unsigned int uiPosition;   // 0x4
-    };
-
-};
-
-class BSNavmeshCoverEdge
-{
-protected:
-    void SetData(unsigned int auiData, const BSNavmeshCoverEdgeBase::BitMask& arBitMask);
-
-public:
-    char pad00[0x4];
-    unsigned int uiData;   // 0x4
-};
-
 // src: PC_PDB_2019 0x1424fa110
 void BSNavmeshCoverEdge::SetData(unsigned int auiData, const BSNavmeshCoverEdgeBase::BitMask& arBitMask)
 {
     uiData = (uiData & ~arBitMask.uiMask) | (auiData << arBitMask.uiPosition);
 }
-}   // namespace f4m_1424fa110
 
 // @f4 0x1424fa130
 namespace f4m_1424fa130 {

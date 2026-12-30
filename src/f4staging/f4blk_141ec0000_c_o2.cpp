@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbBlendingTransitionEffect.h"
+#include "hkbTransitionEffect.h"
 
 // @f4 0x141ecc030
 namespace f4m_141ecc030 {
@@ -1036,31 +1038,11 @@ void FUN_141ecc990(uint64_t argument1)
 }   // namespace f4m_141ecc990
 
 // @f4 0x141ecca50
-namespace f4m_141ecca50 {
-class hkbGenerator;
-
-class hkbTransitionEffect
-{
-public:
-    virtual ~hkbTransitionEffect();
-
-    char pad08[0x90];
-    hkbGenerator* m_fromGenerator;   // 0x98
-    hkbGenerator* m_toGenerator;   // 0xA0
-};
-
-class hkbBlendingTransitionEffect : public hkbTransitionEffect
-{
-public:
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x141ecca50
 bool hkbBlendingTransitionEffect::canRecycleOutput() const
 {
     return (m_fromGenerator == m_toGenerator);
 }
-}   // namespace f4m_141ecca50
 
 // @f4 0x141ecca70
 namespace f4m_141ecca70 {
@@ -1073,39 +1055,16 @@ void FUN_141ecca70(void* apArg1, void* apArg2)
 }   // namespace f4m_141ecca70
 
 // @f4 0x141eccad0
-namespace f4m_141eccad0 {
-class hkbBlendingTransitionEffect
-{
-public:
-    virtual ~hkbBlendingTransitionEffect();
-    virtual float getFromGeneratorBlendOutTime();   // slot 31 in the game
-
-    char pad08[0xa0];
-    float m_duration;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x141eccad0
 float hkbBlendingTransitionEffect::getFromGeneratorBlendOutTime()
 {
     return m_duration;
 }
-}   // namespace f4m_141eccad0
 
 // @f4 0x141eccae0
-namespace f4m_141eccae0 {
-class hkbBlendingTransitionEffect
-{
-public:
-    virtual ~hkbBlendingTransitionEffect();
-    virtual float getToGeneratorBlendInTime();   // slot 32 in the game
-
-    char pad08[0xa0];
-    float m_duration;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x141eccae0
 float hkbBlendingTransitionEffect::getToGeneratorBlendInTime()
 {
     return m_duration;
 }
-}   // namespace f4m_141eccae0
+

@@ -10,6 +10,7 @@
 #include "BSGraphics_RendererShadowState.h"
 #include "BSShaderAccumulator.h"
 #include "BSShaderManager.h"
+#include "LocalMapCamera.h"
 #include "NiTexture.h"
 #include "ShadowSceneNode.h"
 #include "TESCameraState.h"
@@ -1413,55 +1414,19 @@ void Object_1401e0f20::FUN_1401e0f20(const Point3_1401e0f20& a_point)
 }   // namespace f4m_1401e0f20
 
 // @f4 0x1401e0f40
-namespace f4m_1401e0f40 {
-class LocalMapCamera
-{
-public:
-    class DefaultState
-    {
-    public:
-        virtual ~DefaultState();
-        void SetMinFrustum(float afWidth, float afHeight);
-
-        char pad08[0x3c];
-        float fMinFrustumHalfWidth;   // 0x44
-        float fMinFrustumHalfHeight;   // 0x48
-    };
-
-};
-
 // src: PC_PDB_2019 0x1401e0f40
 void LocalMapCamera::DefaultState::SetMinFrustum(float afWidth, float afHeight)
 {
     fMinFrustumHalfWidth = afWidth * 0.5f;
     fMinFrustumHalfHeight = afHeight * 0.5f;
 }
-}   // namespace f4m_1401e0f40
 
 // @f4 0x1401e0f60
-namespace f4m_1401e0f60 {
-class BSShaderManager
-{
-public:
-    enum etRenderMode : int;
-};
-
-class BSShaderAccumulator
-{
-public:
-    virtual ~BSShaderAccumulator();
-    void SetRenderMode(BSShaderManager::etRenderMode aeRenderMode);
-
-    char pad08[0x558];
-    BSShaderManager::etRenderMode eRenderMode;   // 0x560
-};
-
 // src: PC_PDB_2019 0x1401e0f60
 void BSShaderAccumulator::SetRenderMode(BSShaderManager::etRenderMode aeRenderMode)
 {
     eRenderMode = aeRenderMode;
 }
-}   // namespace f4m_1401e0f60
 
 // @f4 0x1401e0f70
 // src: PC_PDB_2019 0x1401e0f70

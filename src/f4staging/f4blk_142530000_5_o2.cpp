@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <cstdint>
+#include "BSCRC32_ForceCaseMode.h"
 #include "MovementMessageWarpToLocation.h"
 #include "MovementMessageWarpToMultiple.h"
 
@@ -641,19 +642,7 @@ void FUN_1425357d0(Object* apThis)
 }   // namespace f4m_1425357d0
 
 // @f4 0x142535800
-namespace f4m_142535800 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
 extern uint32_t DAT_146594a78;
-
-class MovementMessageWarpToLocation
-{
-public:
-    virtual ~MovementMessageWarpToLocation();
-    virtual unsigned int GetType() const;   // slot 2 in the game
-};
 
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
@@ -669,7 +658,6 @@ unsigned int MovementMessageWarpToLocation::GetType() const
     }
     return typeId;
 }
-}   // namespace f4m_142535800
 
 // @f4 0x142535840
 namespace f4m_142535840 {

@@ -8,6 +8,7 @@
 #include "BGSLocAlias.h"
 #include "BGSRefAlias.h"
 #include "BGSStoryEvent.h"
+#include "BGSStoryEventMember.h"
 
 // @f4 0x1405f5110
 namespace f4m_1405f5110 {
@@ -725,23 +726,11 @@ int FUN_1405f58e0(Obj* self) { return self->m_type == 4 ? self->m_value : 0; }
 }   // namespace f4m_1405f58e0
 
 // @f4 0x1405f58f0
-namespace f4m_1405f58f0 {
-class BGSStoryEventMember
-{
-public:
-    enum DATA_TYPE : int;
-
-    BGSStoryEventMember::DATA_TYPE QDataType() const;
-
-    BGSStoryEventMember::DATA_TYPE eType;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1405f58f0
 BGSStoryEventMember::DATA_TYPE BGSStoryEventMember::QDataType() const
 {
     return eType;
 }
-}   // namespace f4m_1405f58f0
 
 // @f4 0x1405f5900
 namespace f4m_1405f5900 {

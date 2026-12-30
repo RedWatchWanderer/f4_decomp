@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include "AngleSinCos.h"
+#include "BSPathSmootherPOV.h"
 
 // @f4 0x1424d50f0
 namespace f4m_1424d50f0 {
@@ -781,22 +782,11 @@ void* FUN_1424d5ac0(void* object, unsigned int index)
 }   // namespace f4m_1424d5ac0
 
 // @f4 0x1424d5ad0
-namespace f4m_1424d5ad0 {
-struct BSPathSmootherPOV
-{
-    enum POV_TYPE { POV_TYPE_INVALID = -1, POV_TYPE_LEFT_VERTEX, POV_TYPE_RIGHT_VERTEX, POV_TYPE_START, POV_TYPE_GOAL, POV_TYPE_AVOIDNODE, POV_TYPE_AVOIDNODE_ACTOR, POV_TYPE_NAVMESH_START_EDGE_HELPER, POV_TYPE_NAVMESH_GOAL_EDGE_HELPER, POV_TYPE_AVOIDNODE_START_HELPER, POV_TYPE_AVOIDNODE_GOAL_HELPER };
-
-    bool QLeftVert() const;
-
-    BSPathSmootherPOV::POV_TYPE eType;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1424d5ad0
 bool BSPathSmootherPOV::QLeftVert() const
 {
     return eType == BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX;
 }
-}   // namespace f4m_1424d5ad0
 
 // @f4 0x1424d5ae0
 namespace f4m_1424d5ae0 {

@@ -1,9 +1,14 @@
 // TESFile
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
 class BSFile;
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
 class TESObjectCELL;
 enum CHUNK_ID : int;
 enum TES_RETURN_CODE : int;
@@ -11,6 +16,8 @@ enum TES_RETURN_CODE : int;
 class TESFile
 {
 public:
+    struct InteriorCellOffsetDataStruct;
+
     bool AddAuxBuffer(unsigned int aiMinIndex, unsigned int aiMaxIndex);
     static bool CheckValidIDForSmallFile(unsigned int auiFormID);
     void ClearAuxBuffer();
@@ -69,5 +76,6 @@ private:
     char pad3A4[0x4];
     void* pReservedDecompressionBuffer;   // 0x3A8
     unsigned int iReservedDecompressionBufferSize;   // 0x3B0
-    char pad3B4[0xc];
+    char pad3B4[0x4];
+    BSTArray<TESFile::InteriorCellOffsetDataStruct,BSTArrayHeapAllocator>* pInteriorCellOffsetData;   // 0x3B8
 };

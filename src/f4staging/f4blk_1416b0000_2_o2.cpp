@@ -5,10 +5,11 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
+#include "hknpStreamContactJacobian.h"
+#include "hknpStreamContactJacobianUtil.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
-#include "hknpStreamContactJacobianUtil.h"
 
 // @f4 0x1416b2040
 namespace f4m_1416b2040 {
@@ -736,24 +737,11 @@ void FUN_1416b2ba0(Object* apArg1, float apArg2, float apArg3)
 }   // namespace f4m_1416b2ba0
 
 // @f4 0x1416b2c10
-namespace f4m_1416b2c10 {
-struct hknpStreamContactJacobian
-{
-    char pad00[0x5];
-    unsigned char m_manifoldType;   // 0x5
-};
-
-struct hknpStreamContactJacobianUtil
-{
-    static void disableContact(hknpStreamContactJacobian* jh);
-};
-
 // src: PC_PDB_2019 0x1416b2c10
 void hknpStreamContactJacobianUtil::disableContact(hknpStreamContactJacobian* jh)
 {
     jh->m_manifoldType = 3;
 }
-}   // namespace f4m_1416b2c10
 
 // @f4 0x1416b2c20
 namespace f4m_1416b2c20 {

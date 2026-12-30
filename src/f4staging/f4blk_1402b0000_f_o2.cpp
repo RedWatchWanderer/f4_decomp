@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <cstdint>
+#include "BGSCameraShot.h"
 #include "BSDismembermentLimbExtraData.h"
 
 // @f4 0x1402bf000
@@ -246,30 +247,11 @@ void FUN_1402bf250(const NiMatrix3* matrix, uint32_t column, NiPoint3* out)
 }   // namespace f4m_1402bf250
 
 // @f4 0x1402bf270
-namespace f4m_1402bf270 {
-class BGSCameraShot
-{
-public:
-    enum CAM_OBJECT : int;
-    struct CAMERA_SHOT_DATA
-    {
-        char pad00[0x8];
-        BGSCameraShot::CAM_OBJECT eTarget;   // 0x8
-    };
-
-    virtual ~BGSCameraShot();
-    BGSCameraShot::CAM_OBJECT GetTargetObject() const;
-
-    char pad08[0x58];
-    BGSCameraShot::CAMERA_SHOT_DATA Data;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1402bf270
 BGSCameraShot::CAM_OBJECT BGSCameraShot::GetTargetObject() const
 {
     return Data.eTarget;
 }
-}   // namespace f4m_1402bf270
 
 // @f4 0x1402bf280
 // src: PC_PDB_2019 0x1402bf280

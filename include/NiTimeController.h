@@ -1,5 +1,8 @@
 // NiTimeController
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiObject.h"
@@ -12,6 +15,8 @@ class NiUpdateData;
 class NiTimeController : public NiObject
 {
 public:
+    enum CycleType : int;
+
     virtual void Start(float);   // slot 40
     virtual void Stop();   // slot 41
     virtual void Update(NiUpdateData&) = 0;   // slot 42

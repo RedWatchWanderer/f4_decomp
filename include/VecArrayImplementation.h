@@ -1,9 +1,11 @@
 // VecArrayImplementation
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "hkDataArrayImpl.h"
+#include "hkTypeManager.h"
 
 class hkBool;
 class hkDataClassImpl;
@@ -15,8 +17,7 @@ struct hkStridedBasicArray;
 
 struct VecArrayImplementation : public hkDataArrayImpl
 {
-    // hkTypeManager::Type * getType(void) const
-    virtual void slot1() const;   // slot 1
+    virtual hkTypeManager::Type* getType() const;   // slot 1
     virtual void clear();   // slot 2
     virtual void reserve(int);   // slot 3
     virtual void setSize(int);   // slot 4
@@ -38,5 +39,5 @@ struct VecArrayImplementation : public hkDataArrayImpl
 
     char pad10[0x10];
     hkDataWorldDict* m_world;   // 0x20
-    char pad28[0x8];
+    hkTypeManager::Type* m_type;   // 0x28
 };

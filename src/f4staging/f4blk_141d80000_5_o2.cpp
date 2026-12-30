@@ -204,55 +204,18 @@ bool FUN_141d85dd0(const char* object, void* source)
 }   // namespace f4m_141d85dd0
 
 // @f4 0x141d85e10
-namespace f4m_141d85e10 {
-template <class T>
-class BSScrapArray;
-
-class bhkPhysicsSystem
-{
-public:
-    virtual ~bhkPhysicsSystem();
-    virtual bhkPhysicsSystem* CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA);   // slot 40 in the game
-};
-
-class bhkRagdollSystem : public bhkPhysicsSystem
-{
-public:
-    virtual bhkPhysicsSystem* CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA);   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x141d85e10
 bhkPhysicsSystem* bhkRagdollSystem::CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA)
 {
     return bhkPhysicsSystem::CreateUniqueSystem(arBodyIdxA);
 }
-}   // namespace f4m_141d85e10
 
 // @f4 0x141d85e20
-namespace f4m_141d85e20 {
-template <class T>
-class hkLocalArray;
-struct hknpBodyId;
-
-class bhkPhysicsSystem
-{
-public:
-    virtual ~bhkPhysicsSystem();
-    virtual bool RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA);   // slot 41 in the game
-};
-
-class bhkRagdollSystem : public bhkPhysicsSystem
-{
-public:
-    virtual bool RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA);   // slot 41 in the game
-};
-
 // src: PC_PDB_2019 0x141d85e20
 bool bhkRagdollSystem::RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA)
 {
     return bhkPhysicsSystem::RemoveSubSystemFromWorld(arBodyIdA);
 }
-}   // namespace f4m_141d85e20
 
 // @f4 0x141d85e30
 namespace f4m_141d85e30 {

@@ -7,23 +7,14 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "ArchiveFile.h"
 
 // @f4 0x141b5f040
-namespace f4m_141b5f040 {
-class ArchiveFile
-{
-public:
-    virtual ~ArchiveFile();
-private:
-    virtual unsigned __int64 DoWrite(const void*, unsigned __int64);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141b5f040
 unsigned __int64 ArchiveFile::DoWrite(const void*, unsigned __int64)
 {
     return 0;
 }
-}   // namespace f4m_141b5f040
 
 // @f4 0x141b5f050
 namespace f4m_141b5f050 {

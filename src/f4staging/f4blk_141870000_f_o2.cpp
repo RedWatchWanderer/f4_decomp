@@ -2,27 +2,16 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbCharacter.h"
 #include "havok_base.h"
 #include <cstdint>
 
 // @f4 0x14187f090
-namespace f4m_14187f090 {
-class hkbCharacter
-{
-public:
-    virtual ~hkbCharacter();
-    void* getLuaState() const;
-
-    char pad08[0xb8];
-    void* m_characterLuaState;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x14187f090
 void* hkbCharacter::getLuaState() const
 {
     return m_characterLuaState;
 }
-}   // namespace f4m_14187f090
 
 // @f4 0x14187f0a0
 namespace f4m_14187f0a0 {
@@ -373,29 +362,12 @@ void hkbCharacter::getOutputSetupInternal(hkbGeneratorOutput::OutputSetup& setup
 }   // namespace f4m_14187f5f0
 
 // @f4 0x14187f6e0
-namespace f4m_14187f6e0 {
-class hkbGeneratorOutput;
-
-class hkbCharacter
-{
-public:
-    virtual ~hkbCharacter();
-    void allocateOutput();
-private:
-    void refreshOutput();
-
-public:
-    char pad08[0x28];
-    hkbGeneratorOutput* m_generatorOutput;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14187f6e0
 void hkbCharacter::refreshOutput()
 {
     if (m_generatorOutput != NULL)
         allocateOutput();
 }
-}   // namespace f4m_14187f6e0
 
 // @f4 0x14187f700
 namespace f4m_14187f700 {

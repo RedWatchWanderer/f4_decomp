@@ -1,9 +1,12 @@
 // BSGrassShaderProperty
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSLightingShaderProperty.h"
+#include "BSShaderProperty.h"
 #include "BSShaderPropertyLightData.h"
 
 class BSGeometry;
@@ -37,5 +40,5 @@ protected:
     char padFC[0x4];
     BSRenderPass* pDepthRenderPass;   // 0x100
     BSShaderPropertyLightData kLightData;   // 0x108
-    char pad130[0x8];
+    BSShaderProperty::RenderPassArray kDepthRenderPassList;   // 0x130
 };

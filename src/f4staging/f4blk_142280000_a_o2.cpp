@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142280000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_DocView.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 
 
 // @f4 0x14228a170
@@ -113,23 +115,9 @@ int FUN_14228a1e0(int* self)
 }   // namespace f4m_14228a1e0
 
 // @f4 0x14228a1f0
-namespace f4m_14228a1f0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    struct LineData8
-    {
-        unsigned int GetNumGlyphs() const;
-
-        char pad00[0x18];
-        unsigned char GlyphsCount;   // 0x18
-    };
-
-};
-
 // src: PC_PDB_2019 0x14228a1f0
 unsigned int LineBuffer::LineData8::GetNumGlyphs() const
 {
@@ -138,7 +126,6 @@ unsigned int LineBuffer::LineData8::GetNumGlyphs() const
 }
 }
 }
-}   // namespace f4m_14228a1f0
 
 // @f4 0x14228a200
 namespace f4m_14228a200 {
@@ -180,23 +167,9 @@ int Scaleform::Render::Text::LineBuffer::LineData32::GetOffsetX() const
 }   // namespace f4m_14228a210
 
 // @f4 0x14228a220
-namespace f4m_14228a220 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    struct LineData8
-    {
-        int GetOffsetX() const;
-
-        char pad00[0x8];
-        long OffsetX;   // 0x8
-    };
-
-};
-
 // src: PC_PDB_2019 0x14228a220
 int LineBuffer::LineData8::GetOffsetX() const
 {
@@ -205,7 +178,6 @@ int LineBuffer::LineData8::GetOffsetX() const
 }
 }
 }
-}   // namespace f4m_14228a220
 
 // @f4 0x14228a230
 namespace f4m_14228a230 {
@@ -250,23 +222,9 @@ int Scaleform::Render::Text::LineBuffer::LineData8::GetOffsetY() const
 }   // namespace f4m_14228a240
 
 // @f4 0x14228a250
-namespace f4m_14228a250 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    struct LineData8
-    {
-        int GetOffsetY() const;
-
-        char pad00[0xc];
-        long OffsetY;   // 0xC
-    };
-
-};
-
 // src: PC_PDB_2019 0x14228a250
 int LineBuffer::LineData8::GetOffsetY() const
 {
@@ -275,23 +233,11 @@ int LineBuffer::LineData8::GetOffsetY() const
 }
 }
 }
-}   // namespace f4m_14228a250
 
 // @f4 0x14228a260
-namespace f4m_14228a260 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    float GetOutline() const;
-
-    char pad08[0x13c];
-    float Outline;   // 0x144
-};
-
 // src: PC_PDB_2019 0x14228a260
 float DocView::GetOutline() const
 {
@@ -300,7 +246,6 @@ float DocView::GetOutline() const
 }
 }
 }
-}   // namespace f4m_14228a260
 
 // @f4 0x14228a270
 namespace f4m_14228a270 {

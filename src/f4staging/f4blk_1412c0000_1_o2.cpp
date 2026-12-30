@@ -4,7 +4,6 @@
 #include "BSTArray.h"
 
 // @f4 0x1412c1220
-namespace f4m_1412c1220 {
 class Actor;
 
 namespace UIUtils {
@@ -13,7 +12,6 @@ void ShowTrainingMenu(Actor* apTrainer)
 {
 }
 }
-}   // namespace f4m_1412c1220
 
 // @f4 0x1412c14a0
 namespace f4m_1412c14a0 {
@@ -266,9 +264,7 @@ uint8_t FUN_1412c17d0(uint32_t* a, uint32_t* b) {
 }   // namespace f4m_1412c17d0
 
 // @f4 0x1412c1820
-namespace f4m_1412c1820 {
 class NiAVObject;
-
 extern NiAVObject* DAT_145adc650;   // UIUtils::pScreenTarget
 
 namespace UIUtils {
@@ -278,7 +274,6 @@ void SetScreenGeometry(NiAVObject* apMouseTarget)
     DAT_145adc650 = apMouseTarget;
 }
 }
-}   // namespace f4m_1412c1820
 
 // @f4 0x1412c1ce0
 namespace f4m_1412c1ce0 {

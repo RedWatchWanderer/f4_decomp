@@ -2,7 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_CharacterDef.h"
 #include "Scaleform_GFx_SpriteDef.h"
+#include "Scaleform_GFx_TimelineDef.h"
 
 // @f4 0x1423163b0
 namespace f4m_1423163b0 {
@@ -400,22 +402,8 @@ float SpriteDef::GetHeight() const
 }
 
 // @f4 0x142316750
-namespace f4m_142316750 {
 namespace Scaleform {
 namespace GFx {
-class TimelineDef
-{
-public:
-    struct Frame;
-};
-
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual bool GetInitActions(TimelineDef::Frame* pframe, int frameNumber) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x142316750
 bool SpriteDef::GetInitActions(TimelineDef::Frame* pframe, int frameNumber) const
 {
@@ -423,7 +411,6 @@ bool SpriteDef::GetInitActions(TimelineDef::Frame* pframe, int frameNumber) cons
 }
 }
 }
-}   // namespace f4m_142316750
 
 // @f4 0x142316760
 namespace f4m_142316760 {
@@ -673,22 +660,8 @@ unsigned int SpriteDef::GetTagCount() const
 }
 
 // @f4 0x142316860
-namespace f4m_142316860 {
 namespace Scaleform {
 namespace GFx {
-class CharacterDef
-{
-public:
-    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
-};
-
-class SpriteDef
-{
-public:
-    virtual ~SpriteDef();
-    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x142316860
 CharacterDef::CharacterDefType SpriteDef::GetType() const
 {
@@ -696,7 +669,6 @@ CharacterDef::CharacterDefType SpriteDef::GetType() const
 }
 }
 }
-}   // namespace f4m_142316860
 
 // @f4 0x142316870
 namespace f4m_142316870 {

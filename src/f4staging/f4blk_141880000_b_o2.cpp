@@ -2,8 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
 #include "hkbGeneratorOutputUtils.h"
+#include "havok_base.h"
 
 // @f4 0x14188b200
 // src: PC_PDB_2019 0x14188b200

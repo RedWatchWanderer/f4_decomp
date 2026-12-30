@@ -1130,26 +1130,14 @@ Arg1* FUN_142476d90(void*, Arg1* apArg1)
 }   // namespace f4m_142476d90
 
 // @f4 0x142476db0
-namespace f4m_142476db0 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-
-class GlyphFitter
-{
-public:
-    virtual ~GlyphFitter();
-    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142476db0
 void GlyphFitter::Transform(Matrix2x4<float> const&)
 {
 }
 }
 }
-}   // namespace f4m_142476db0
 
 // @f4 0x142476dc0
 namespace f4m_142476dc0 {

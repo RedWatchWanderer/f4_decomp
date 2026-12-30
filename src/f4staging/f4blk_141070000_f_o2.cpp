@@ -1,7 +1,12 @@
 // src/f4staging/f4blk_141070000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatInventoryItem.h"
 #include "CombatMagicCaster.h"
+#include "CombatMagicCasterDisarm.h"
+#include "CombatMagicCasterLight.h"
+#include "CombatMagicCasterOffensive.h"
+#include "CombatMagicCasterRestore.h"
 
 
 // @f4 0x14107f000
@@ -2057,96 +2062,32 @@ uint32_t FUN_14107fbb0(CombatMagicItemView* item)
 }   // namespace f4m_14107fbb0
 
 // @f4 0x14107fbd0
-namespace f4m_14107fbd0 {
-class CombatInventoryItemMagic;
-
-class CombatInventoryItem
-{
-public:
-    enum CATEGORY { OFFENSIVE, RESTORE, BUFF, DEFENSIVE, TACTICAL, SUPPORT, MISC, CATEGORY_COUNT };
-};
-
-class CombatMagicCasterDisarm
-{
-public:
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic*);
-};
-
 // src: PC_PDB_2019 0x14107fbd0
 CombatInventoryItem::CATEGORY CombatMagicCasterDisarm::GetCategory(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::TACTICAL;
 }
-}   // namespace f4m_14107fbd0
 
 // @f4 0x14107fbe0
-namespace f4m_14107fbe0 {
-class CombatInventoryItemMagic;
-
-class CombatInventoryItem
-{
-public:
-    enum CATEGORY { OFFENSIVE, RESTORE, BUFF, DEFENSIVE, TACTICAL, SUPPORT, MISC, CATEGORY_COUNT };
-};
-
-class CombatMagicCasterLight
-{
-public:
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic*);
-};
-
 // src: PC_PDB_2019 0x14107fbe0
 CombatInventoryItem::CATEGORY CombatMagicCasterLight::GetCategory(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::TACTICAL;
 }
-}   // namespace f4m_14107fbe0
 
 // @f4 0x14107fbf0
-namespace f4m_14107fbf0 {
-class CombatInventoryItemMagic;
-
-class CombatInventoryItem
-{
-public:
-    enum CATEGORY { OFFENSIVE, RESTORE, BUFF, DEFENSIVE, TACTICAL, SUPPORT, MISC, CATEGORY_COUNT };
-};
-
-class CombatMagicCasterOffensive
-{
-public:
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic*);
-};
-
 // src: PC_PDB_2019 0x14107fbf0
 CombatInventoryItem::CATEGORY CombatMagicCasterOffensive::GetCategory(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::OFFENSIVE;
 }
-}   // namespace f4m_14107fbf0
 
 // @f4 0x14107fc00
-namespace f4m_14107fc00 {
-class CombatInventoryItemMagic;
-
-class CombatInventoryItem
-{
-public:
-    enum CATEGORY { OFFENSIVE, RESTORE, BUFF, DEFENSIVE, TACTICAL, SUPPORT, MISC, CATEGORY_COUNT };
-};
-
-class CombatMagicCasterRestore
-{
-public:
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic*);
-};
-
 // src: PC_PDB_2019 0x14107fc00
 CombatInventoryItem::CATEGORY CombatMagicCasterRestore::GetCategory(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::RESTORE;
 }
-}   // namespace f4m_14107fc00
 
 // @f4 0x14107fc10
 namespace f4m_14107fc10 {

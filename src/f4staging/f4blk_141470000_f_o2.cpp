@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <atomic>
 #include <stdint.h>
+#include "GameScript_Internal_BroadcastEventManager.h"
+#include "GameScript_WaitEventHandler.h"
 
 // @f4 0x14147f040
 namespace f4m_14147f040 {
@@ -882,37 +884,13 @@ void FUN_14147f9b0(Object_14147f9b0* object)
 }   // namespace f4m_14147f9b0
 
 // @f4 0x14147f9f0
-namespace f4m_14147f9f0 {
 namespace GameScript {
-namespace Internal {
-class BroadcastEventManager
-{
-public:
-    void DropAllRunningData();
-
-    char pad00[0x20];
-};
-}
-}
-
-namespace GameScript {
-class WaitEventHandler
-{
-public:
-    virtual ~WaitEventHandler();
-    void DropAllRunningData();
-
-    char pad08[0x18];
-    Internal::BroadcastEventManager EventManager;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14147f9f0
 void WaitEventHandler::DropAllRunningData()
 {
     EventManager.DropAllRunningData();
 }
 }
-}   // namespace f4m_14147f9f0
 
 // @f4 0x14147fa00
 namespace f4m_14147fa00 {

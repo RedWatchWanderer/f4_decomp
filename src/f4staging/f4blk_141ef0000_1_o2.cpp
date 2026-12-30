@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "hkbMoveCharacterModifier.h"
 #include "havok_base.h"
 #include <new>
 #include <xmmintrin.h>
@@ -898,46 +899,18 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifie
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ef1750
-namespace f4m_141ef1750 {
-class hkbContext;
-
-class hkbMoveCharacterModifier
-{
-public:
-    virtual ~hkbMoveCharacterModifier();
-    virtual void activate(const hkbContext& context);   // slot 7 in the game
-
-    char pad08[0x68];
-    float m_timeSinceLastModify;   // 0x70
-};
-
 // src: PC_PDB_2019 0x141ef1750
 void hkbMoveCharacterModifier::activate(const hkbContext& context)
 {
     m_timeSinceLastModify = 0;
 }
-}   // namespace f4m_141ef1750
 
 // @f4 0x141ef1760
-namespace f4m_141ef1760 {
-class hkbContext;
-
-class hkbMoveCharacterModifier
-{
-public:
-    virtual ~hkbMoveCharacterModifier();
-    virtual void update(const hkbContext& context, float timestep);   // slot 8 in the game
-
-    char pad08[0x68];
-    float m_timeSinceLastModify;   // 0x70
-};
-
 // src: PC_PDB_2019 0x141ef1760
 void hkbMoveCharacterModifier::update(const hkbContext& context, float timestep)
 {
     m_timeSinceLastModify = timestep;
 }
-}   // namespace f4m_141ef1760
 
 // @f4 0x141ef1770
 namespace f4m_141ef1770 {

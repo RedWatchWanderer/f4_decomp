@@ -1,6 +1,6 @@
 // BSAudio
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 
@@ -8,6 +8,9 @@ class BSAudioListener;
 class BSFixedString;
 class BSGameSound;
 class BSIReverbType;
+template <class T, int U, class V>
+class BSStringT;
+class DynamicMemoryManagementPol;
 
 namespace BSAudioMonitor {
 class Receiver;
@@ -32,8 +35,7 @@ public:
     virtual unsigned int CreateMonitor(float);   // slot 9
     virtual void ReleaseMonitor(unsigned int);   // slot 10
     virtual const BSAudioMonitor::Receiver GetReceiver(unsigned int);   // slot 11
-    // void GetDeviceInfo(BSStringT<char,-1,DynamicMemoryManagementPol> &)
-    virtual void slot12();   // slot 12
+    virtual void GetDeviceInfo(BSStringT<char,-1,DynamicMemoryManagementPol>&);   // slot 12
 
     unsigned int QOutputChannels();
 

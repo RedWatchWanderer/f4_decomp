@@ -1,8 +1,11 @@
 // BSShaderAccumulator
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSBatchRenderer.h"
+#include "BSShaderManager.h"
 #include "NiAlphaAccumulator.h"
 #include "NiColorA.h"
 #include "NiPoint3A.h"
@@ -19,7 +22,9 @@ public:
     virtual void StopGroupingAlphas();   // slot 44
 
     void ClearDebugStats();
+    BSShaderManager::etRenderMode GetRenderMode();
     void SetDepthPassIndex(unsigned int auiIndex);
+    void SetRenderMode(BSShaderManager::etRenderMode aeRenderMode);
     static void SetSimpleWaterMode(bool abEnable);
     void SetZPrePass(bool abZPrePass);
 
@@ -41,7 +46,8 @@ protected:
     bool bcurrentActiveA;   // 0x550
     char pad551[0x7];
     ShadowSceneNode* pActiveShadowSceneNode;   // 0x558
-    char pad560[0x10];
+    BSShaderManager::etRenderMode eRenderMode;   // 0x560
+    char pad564[0xc];
     NiPoint3A kEyePosition;   // 0x570
     unsigned int uiDepthPassIndex;   // 0x580
     char pad584[0xc];

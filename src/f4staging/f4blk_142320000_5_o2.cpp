@@ -570,26 +570,14 @@ Arg1* FUN_142325520(void*, Arg1* apArg1)
 }   // namespace f4m_142325520
 
 // @f4 0x142325540
-namespace f4m_142325540 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-
-class VertexPath
-{
-public:
-    virtual ~VertexPath();
-    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142325540
 void VertexPath::Transform(Matrix2x4<float> const&)
 {
 }
 }
 }
-}   // namespace f4m_142325540
 
 // @f4 0x142325550
 namespace f4m_142325550 {

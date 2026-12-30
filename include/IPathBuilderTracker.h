@@ -1,10 +1,13 @@
 // IPathBuilderTracker
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
 #pragma once
 #include "f4_common.h"
 
+struct BSFastNavmeshEdgeHandle;
+struct BSFastNavmeshTriLocation;
 class BSPathingLocation;
+template <class T0>
+class BSScrapArray;
 
 class IPathBuilderTracker
 {
@@ -13,6 +16,5 @@ public:
 private:
     virtual void TrackMessageWithPathingLocation(const BSPathingLocation&, unsigned int, const char*, char*) = 0;   // slot 1
     virtual void TrackMessage(unsigned int, const char*, char*) = 0;   // slot 2
-    // void TrackNavmeshSearchResult(const BSScrapArray<BSFastNavmeshTriLocation> &, const BSScrapArray<BSFastNavmeshEdgeHandle> &) = 0
-    virtual void slot3() = 0;   // slot 3
+    virtual void TrackNavmeshSearchResult(const BSScrapArray<BSFastNavmeshTriLocation>&, const BSScrapArray<BSFastNavmeshEdgeHandle>&) = 0;   // slot 3
 };

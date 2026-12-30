@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "LOCALNAMESPACE_hkNativeResource.h"
 #include "hkPackfileSectionHeader.h"
+#include "hkPlanarPrelude.h"
 #include "hkRootLevelContainer.h"
 #include "hkbProjectData.h"
 
@@ -765,28 +766,13 @@ const hkClass& hkRootLevelContainer::staticClass()
 }
 
 // @f4 0x14174c650
-namespace f4m_14174c650 {
-class hkClass;
-
 extern const hkClass DAT_145b06a60;   // hkRootLevelContainerNamedVariantClass
-
-class hkRootLevelContainer
-{
-public:
-    class NamedVariant
-    {
-    public:
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x14174c650
 const hkClass& hkRootLevelContainer::NamedVariant::staticClass()
 {
     return DAT_145b06a60;
 }
-}   // namespace f4m_14174c650
 
 // @f4 0x14174c660
 namespace f4m_14174c660 {
@@ -1071,21 +1057,13 @@ void FUN_14174cab0(Receiver_14174cab0* receiver, void** items, uint32_t count, i
 }   // namespace f4m_14174cab0
 
 // @f4 0x14174cb30
-namespace f4m_14174cb30 {
 extern const uint16_t DAT_142dc3b20[];
-
-class hkUFloat8
-{
-protected:
-    static unsigned short getEncodedFloat(unsigned char index);
-};
 
 // src: PC_PDB_2019 0x14174cb30
 unsigned short hkUFloat8::getEncodedFloat(unsigned char index)
 {
     return DAT_142dc3b20[index];
 }
-}   // namespace f4m_14174cb30
 
 // @f4 0x14174cb40
 namespace f4m_14174cb40 {

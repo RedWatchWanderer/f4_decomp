@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
+#include "BGSProcedureKeepAnEyeOn.h"
 
 // @f4 0x1406e8020
 namespace f4m_1406e8020 {
@@ -94,20 +95,11 @@ void FUN_1406e8170(void*, IProcedure* product)
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e8190
-namespace f4m_1406e8190 {
-class BGSProcedureKeepAnEyeOn
-{
-public:
-    virtual ~BGSProcedureKeepAnEyeOn();
-    virtual bool GetMentalOnly() const;   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x1406e8190
 bool BGSProcedureKeepAnEyeOn::GetMentalOnly() const
 {
     return true;
 }
-}   // namespace f4m_1406e8190
 
 // @f4 0x1406e81a0
 namespace f4m_1406e81a0 {

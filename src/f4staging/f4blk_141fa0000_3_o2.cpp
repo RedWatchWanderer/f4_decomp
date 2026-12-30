@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkaLosslessCompressedAnimation.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
@@ -110,23 +111,11 @@ int32_t FUN_141fa3480(uint8_t* self)
 }   // namespace f4m_141fa3480
 
 // @f4 0x141fa34d0
-namespace f4m_141fa34d0 {
-class hkaLosslessCompressedAnimation
-{
-public:
-    virtual ~hkaLosslessCompressedAnimation();
-    virtual int getNumOriginalFrames() const;   // slot 9 in the game
-
-    char pad08[0xd0];
-    int m_numFrames;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x141fa34d0
 int hkaLosslessCompressedAnimation::getNumOriginalFrames() const
 {
     return m_numFrames;
 }
-}   // namespace f4m_141fa34d0
 
 // @f4 0x141fa34e0
 namespace f4m_141fa34e0 {

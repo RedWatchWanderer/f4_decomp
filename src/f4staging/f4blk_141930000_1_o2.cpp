@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkpPointToPathConstraintData.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -245,20 +246,11 @@ void FUN_141931440(Object* apArg1, void* apArg2)
 }   // namespace f4m_141931440
 
 // @f4 0x1419314f0
-namespace f4m_1419314f0 {
-class hkpPointToPathConstraintData
-{
-public:
-    virtual ~hkpPointToPathConstraintData();
-    virtual int getType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1419314f0
 int hkpPointToPathConstraintData::getType() const
 {
     return 3;
 }
-}   // namespace f4m_1419314f0
 
 // @f4 0x141931500
 namespace f4m_141931500 {

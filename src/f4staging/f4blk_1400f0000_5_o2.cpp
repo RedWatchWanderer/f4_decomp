@@ -3,25 +3,9 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "TES.h"
 
 // @f4 0x1400f52e0
-namespace f4m_1400f52e0 {
-class TES
-{
-public:
-    virtual ~TES();
-    void InitVars();
-
-    char pad08[0x40];
-    int iCurrentGridX;   // 0x48
-    int iCurrentGridY;   // 0x4C
-    int iCurrentQueuedX;   // 0x50
-    int iCurrentQueuedY;   // 0x54
-    char pad58[0x20];
-    int iSaveGridX;   // 0x78
-    int iSaveGridY;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x1400f52e0
 void TES::InitVars()
 {
@@ -32,7 +16,6 @@ void TES::InitVars()
     iSaveGridX = 0x7fffffff;
     iSaveGridY = 0x7fffffff;
 }
-}   // namespace f4m_1400f52e0
 
 // @f4 0x1400f5320
 namespace f4m_1400f5320 {

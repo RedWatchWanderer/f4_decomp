@@ -1,15 +1,21 @@
 // GameScript::ObjectBindPolicy
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSScript_ObjectBindPolicy.h"
 #include "BSSpinLock.h"
 
+class BSFixedString;
 class BSStorage;
+template <class T0, class T1>
+class BSTScrapHashMap;
 
 namespace BSScript {
 struct IHandleReaderWriter;
+class MergedBoundScript;
+class Variable;
 }
 
 namespace GameScript {
@@ -31,8 +37,7 @@ protected:
     virtual void slot12();   // slot 12
     // void ResolveProperties(unsigned __int64, const BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount> &, bool)
     virtual void slot13();   // slot 13
-    // void ConvertProperties(unsigned __int64, const BSScript::MergedBoundScript &, bool, BSTScrapHashMap<BSFixedString,BSScript::Variable> &, unsigned int &) const
-    virtual void slot14() const;   // slot 14
+    virtual void ConvertProperties(unsigned __int64, const BSScript::MergedBoundScript&, bool, BSTScrapHashMap<BSFixedString,BSScript::Variable>&, unsigned int&) const;   // slot 14
     // void ConvertProperties(unsigned __int64, const BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount> &, bool, BSTScrapHashMap<BSFixedString,BSScript::Variable> &, unsigned int &) const
     virtual void slot15() const;   // slot 15
 

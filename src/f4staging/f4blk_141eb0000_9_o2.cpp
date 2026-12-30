@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <limits.h>
 #include <intrin.h>
+#include "hclObjectSpaceMeshMeshDeformPNTOperator.h"
 
 // @f4 0x141eb95c0
 namespace f4m_141eb95c0 {
@@ -112,20 +113,11 @@ void MeshDeformPNTOperator::FUN_141eb9630()
 }   // namespace f4m_141eb9630
 
 // @f4 0x141eb96f0
-namespace f4m_141eb96f0 {
-class hclObjectSpaceMeshMeshDeformPNTOperator
-{
-public:
-    virtual ~hclObjectSpaceMeshMeshDeformPNTOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141eb96f0
 unsigned int hclObjectSpaceMeshMeshDeformPNTOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141eb96f0
 
 // @f4 0x141eb9700
 namespace f4m_141eb9700 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSFurnitureMarker.h"
+#include "TESGrass.h"
 
 // @f4 0x14031a000
 namespace f4m_14031a000 {
@@ -1752,29 +1753,11 @@ TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate
 }   // namespace f4m_14031af80
 
 // @f4 0x14031afd0
-namespace f4m_14031afd0 {
-class TESGrass
-{
-public:
-    struct GRASS_DATA
-    {
-        char pad00[0x14];
-        float fColorRange;   // 0x14
-    };
-
-    virtual ~TESGrass();
-    virtual float GetColorRange() const;   // slot 119 in the game
-
-    char pad08[0x90];
-    TESGrass::GRASS_DATA Data;   // 0x98
-};
-
 // src: PC_PDB_2019 0x14031afd0
 float TESGrass::GetColorRange() const
 {
     return Data.fColorRange;
 }
-}   // namespace f4m_14031afd0
 
 // @f4 0x14031afe0
 namespace f4m_14031afe0 {

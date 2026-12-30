@@ -63,7 +63,6 @@ float GamePlayFormulas::GetActorWalkSpeed(ActorValueOwner* apActor, float afEqui
 }   // namespace f4m_140663c30
 
 // @f4 0x140663f00
-namespace f4m_140663f00 {
 extern float DAT_14372b3b8;   // the value of the setting fEnchantmentPointsMult
 extern float DAT_14372b3d0;   // the value of the setting fEnchantmentEffectPointsMult
 
@@ -76,4 +75,4 @@ float CalculateEnchantmentCost(float afBaseCost, float afEnchantpoints, float af
     return DAT_14372b3b8 * afEnchantpoints + afBaseCost + DAT_14372b3d0 * afMagicEffectpoints;
 }
 }
-}   // namespace f4m_140663f00
+

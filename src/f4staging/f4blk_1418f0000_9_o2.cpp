@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpSimulation.h"
 #include "havok_base.h"
 
 // @f4 0x1418f9040
@@ -427,24 +428,12 @@ void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFl
 }   // namespace f4m_1418f9610
 
 // @f4 0x1418f9620
-namespace f4m_1418f9620 {
-template <class T>
-class hkBlockStream;
-struct hknpCollisionCache;
-class hknpCollisionCacheStream;
-class hknpWorld;
-
-class hknpSimulation
-{
-public:
-    static void checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags, hkBlockStream<hknpCollisionCache>& cacheStream, hknpCollisionCacheStream& childCacheStream, bool allowUnsusedData);
-};
-
 // src: PC_PDB_2019 0x1418f9620
-void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFlags, hkBlockStream<hknpCollisionCache>& cacheStream, hknpCollisionCacheStream& childCacheStream, bool allowUnsusedData)
+void hknpSimulation::checkConsistencyOfCacheStream(
+    hknpWorld* world, int checkFlags, hkBlockStream<hknpCollisionCache>& cacheStream,
+    hknpCollisionCacheStream& childCacheStream, bool allowUnsusedData)
 {
 }
-}   // namespace f4m_1418f9620
 
 // @f4 0x1418f9630
 namespace f4m_1418f9630 {

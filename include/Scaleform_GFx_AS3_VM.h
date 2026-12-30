@@ -1,6 +1,8 @@
 // Scaleform::GFx::AS3::VM
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Value.h"
@@ -14,6 +16,7 @@ namespace GFx {
 namespace AS3 {
 class FlashUI;
 class StringManager;
+struct TypeInfo;
 }
 }
 }
@@ -24,12 +27,27 @@ namespace AS3 {
 class VM
 {
 public:
+    class Error;
+
     virtual ~VM();   // slot 0
 
     Scaleform::MemoryHeap* GetMemoryHeap() const;
     bool IsException() const;
+    void ThrowArgumentError(const VM::Error& e);
+    void ThrowError(const VM::Error& e);
+    void ThrowEvalError(const VM::Error& e);
+    void ThrowMemoryError(const VM::Error& e);
+    void ThrowRangeError(const VM::Error& e);
+    void ThrowReferenceError(const VM::Error& e);
+    void ThrowSecurityError(const VM::Error& e);
+    void ThrowSyntaxError(const VM::Error& e);
+    void ThrowTypeError(const VM::Error& e);
+    void ThrowURIError(const VM::Error& e);
+    void ThrowUninitializedError(const VM::Error& e);
+    void ThrowVerifyError(const VM::Error& e);
 private:
     bool IsInInitializer() const;
+    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
 
     bool Initialized;   // 0x8
     bool InDestructor;   // 0x9

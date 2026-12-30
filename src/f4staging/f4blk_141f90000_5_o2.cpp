@@ -3,10 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpVehicleDefaultAerodynamics.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
-#include "hknpVehicleDefaultAerodynamics.h"
 
 // @f4 0x141f95060
 namespace f4m_141f95060 {

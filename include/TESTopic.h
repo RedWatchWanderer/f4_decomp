@@ -1,6 +1,8 @@
 // TESTopic
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -15,6 +17,26 @@ class TESTopicInfo;
 class TESTopic : public TESForm
 {
 public:
+    class InfoTree
+    {
+    public:
+        struct Node
+        {
+            unsigned short QLeft() const;
+            unsigned short QRight() const;
+
+        private:
+            unsigned short usLeft;   // 0x0
+        public:
+            unsigned short usRight;   // 0x2, private in the original
+        };
+
+        unsigned short QFirstRoot() const;
+
+    private:
+        TESTopic::InfoTree::Node Roots;   // 0x0
+    };
+
     virtual bool IsParentForm();   // slot 60
 
     TESQuest* GetOwnerQuest() const;
@@ -30,7 +52,7 @@ private:
     TESQuest* pOwnerQuest;   // 0x40
     BGSKeyword* pSubtypeKeyword;   // 0x48
     TESTopicInfo** pTopicInfosA;   // 0x50
-    char pad58[0x8];
+    TESTopic::InfoTree* pInfoTree;   // 0x58
     unsigned int uiNumTopicInfos;   // 0x60
     unsigned int uiTopicInfoAllocSize;   // 0x64
     unsigned int uiFirstFileOffset;   // 0x68

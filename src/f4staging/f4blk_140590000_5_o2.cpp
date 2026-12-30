@@ -7,6 +7,7 @@
 #include "BGSSceneAction.h"
 #include "BGSSceneActionConversationBase.h"
 #include "BGSScenePhase.h"
+#include "MenuTopicManager.h"
 
 // @f4 0x1405950d0
 namespace f4m_1405950d0 {
@@ -1375,23 +1376,11 @@ void* FUN_140595d30(void* self) { return self; }
 }   // namespace f4m_140595d30
 
 // @f4 0x140595d40
-namespace f4m_140595d40 {
-class MenuTopicManager
-{
-public:
-    virtual ~MenuTopicManager();
-    bool QLeaveOpen();
-
-    char pad08[0x4a];
-    bool bLeaveMenuOpen;   // 0x52
-};
-
 // src: PC_PDB_2019 0x140595d40
 bool MenuTopicManager::QLeaveOpen()
 {
     return bLeaveMenuOpen;
 }
-}   // namespace f4m_140595d40
 
 // @f4 0x140595d50
 namespace f4m_140595d50 {

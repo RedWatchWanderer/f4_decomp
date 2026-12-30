@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclAction.h"
+#include "hclActionSpuDispatchId.h"
+#include "hclStandardLinkConstraintSet.h"
 #include "havok_base.h"
 #include <emmintrin.h>
 #include <stdint.h>
@@ -351,22 +354,11 @@ Object* FUN_141f89d90(Object* apThis)
 }   // namespace f4m_141f89d90
 
 // @f4 0x141f89db0
-namespace f4m_141f89db0 {
-enum hclActionSpuDispatchId { HCL_SPU_ACTION_NOT_IMPLEMENTED, HCL_SPU_ACTION_SIMPLE_WIND, HCL_SPU_ACTION_USER_START = 100 };
-
-class hclAction
-{
-public:
-    virtual ~hclAction();
-    virtual hclActionSpuDispatchId getSpuDispatchId() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141f89db0
 hclActionSpuDispatchId hclAction::getSpuDispatchId() const
 {
     return HCL_SPU_ACTION_NOT_IMPLEMENTED;
 }
-}   // namespace f4m_141f89db0
 
 // @f4 0x141f89dc0
 namespace f4m_141f89dc0 {
@@ -514,20 +506,11 @@ unsigned char* FUN_141f89ea0(const void* context, unsigned char* value)
 }   // namespace f4m_141f89ea0
 
 // @f4 0x141f89eb0
-namespace f4m_141f89eb0 {
-class hclStandardLinkConstraintSet
-{
-public:
-    virtual ~hclStandardLinkConstraintSet();
-    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f89eb0
 unsigned int hclStandardLinkConstraintSet::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141f89eb0
 
 // @f4 0x141f89ec0
 namespace f4m_141f89ec0 {

@@ -665,19 +665,21 @@ void FUN_14212f980() {
 }   // namespace f4m_14212f980
 
 // @f4 0x14212f990
-namespace f4m_14212f990 {
 namespace Scaleform {
 namespace GFx {
 class LoadProcess;
 struct TagInfo;
+}
+}
 
+namespace Scaleform {
+namespace GFx {
 // src: PC_PDB_2019 0x14212f990
 void GFx_NullLoader(LoadProcess* p, const TagInfo& tagInfo)
 {
 }
 }
 }
-}   // namespace f4m_14212f990
 
 // @f4 0x14212f9a0
 namespace f4m_14212f9a0 {

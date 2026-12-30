@@ -1280,7 +1280,6 @@ void FUN_141aedd90(Unk1402cd100* self, uint32_t* value, void* extra)
 }   // namespace f4m_141aedd90
 
 // @f4 0x141aedea0
-namespace f4m_141aedea0 {
 namespace BSAudioUtil {
 // src: PC_PDB_2019 0x141aedea0
 unsigned int SecondsToMilliseconds(float afSeconds)
@@ -1288,10 +1287,8 @@ unsigned int SecondsToMilliseconds(float afSeconds)
     return (int)(afSeconds * 1000.0f);
 }
 }
-}   // namespace f4m_141aedea0
 
 // @f4 0x141aedec0
-namespace f4m_141aedec0 {
 namespace BSAudioUtil {
 // src: PC_PDB_2019 0x141aedec0
 unsigned short ClampFadeTimeMS(unsigned int auiMilliseconds)
@@ -1299,10 +1296,8 @@ unsigned short ClampFadeTimeMS(unsigned int auiMilliseconds)
     return (unsigned short)(auiMilliseconds > 0xffff ? 0xffff : auiMilliseconds);
 }
 }
-}   // namespace f4m_141aedec0
 
 // @f4 0x141aedee0
-namespace f4m_141aedee0 {
 namespace BSAudioUtil {
 // src: PC_PDB_2019 0x141aedee0
 unsigned short ClampFadeTimeSeconds(float afSeconds)
@@ -1311,10 +1306,8 @@ unsigned short ClampFadeTimeSeconds(float afSeconds)
     return v > 0xffff ? 0xffff : v;
 }
 }
-}   // namespace f4m_141aedee0
 
 // @f4 0x141aedf00
-namespace f4m_141aedf00 {
 extern const float DAT_1438423e4;   // fDecibelsPerMillibelC
 
 namespace BSAudioUtil {
@@ -1324,10 +1317,8 @@ float MillibelsToDecibels(const unsigned short& ausrMillibels)
     return (float)ausrMillibels * DAT_1438423e4;
 }
 }
-}   // namespace f4m_141aedf00
 
 // @f4 0x141aedf20
-namespace f4m_141aedf20 {
 namespace BSAudioUtil {
 // src: PC_PDB_2019 0x141aedf20
 unsigned short DecibelsToMillibels(float afDecibels)
@@ -1335,7 +1326,6 @@ unsigned short DecibelsToMillibels(float afDecibels)
     return (unsigned int)(afDecibels * 100.0f);
 }
 }
-}   // namespace f4m_141aedf20
 
 // @f4 0x141aedf40
 namespace f4m_141aedf40 {

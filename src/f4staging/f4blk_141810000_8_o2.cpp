@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkgpConvexHull.h"
+#include "hkgpConvexHullImpl.h"
 
 // @f4 0x141818be0
 namespace f4m_141818be0 {
@@ -197,27 +199,9 @@ uint64_t FUN_141818f50(FUN_14231e9c0_Object *object)
 }   // namespace f4m_141818f50
 
 // @f4 0x141818f60
-namespace f4m_141818f60 {
-class hkgpConvexHullImpl
-{
-public:
-    char pad00[0x1e0];
-    int m_dimensions;   // 0x1E0
-};
-
-class hkgpConvexHull
-{
-public:
-    virtual ~hkgpConvexHull();
-    int getDimensions() const;
-
-    char pad08[0x8];
-    hkgpConvexHullImpl* m_data;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141818f60
 int hkgpConvexHull::getDimensions() const
 {
     return m_data->m_dimensions;
 }
-}   // namespace f4m_141818f60
+

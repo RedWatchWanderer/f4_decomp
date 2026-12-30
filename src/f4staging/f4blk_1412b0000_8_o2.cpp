@@ -7,6 +7,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "ImageSpaceModifierInstanceForm.h"
+#include "UIBlurManager.h"
 
 // @f4 0x1412b8080
 namespace f4m_1412b8080 {
@@ -264,60 +266,15 @@ void FUN_1412b83f0(Self1412b83f0* self)
 }   // namespace f4m_1412b83f0
 
 // @f4 0x1412b8400
-namespace f4m_1412b8400 {
-class NiAVObject;
-class TESImageSpaceModifier;
-
-class UIBlurManager
-{
-public:
-    virtual ~UIBlurManager();
-    void EndSaveGame();
-
-    char pad08[0x10];
-    TESImageSpaceModifier* pBlurEffect;   // 0x18
-    unsigned int uiBlurCount;   // 0x20
-};
-
-class ImageSpaceModifierInstanceForm
-{
-public:
-    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* apMod, float afStrength, NiAVObject* apTarget);
-};
-
 // src: PC_PDB_2019 0x1412b8400
 void UIBlurManager::EndSaveGame()
 {
     if (uiBlurCount > 0)
         ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, 1.0f, NULL);
 }
-}   // namespace f4m_1412b8400
 
 // @f4 0x1412b8430
-namespace f4m_1412b8430 {
-class NiAVObject;
-class TESImageSpaceModifier;
-
 extern float DAT_142c48d60;   // 1.0f
-
-class UIBlurManager
-{
-public:
-    virtual ~UIBlurManager();
-protected:
-    void IncrementBlurCount();
-
-public:
-    char pad08[0x10];
-    TESImageSpaceModifier* pBlurEffect;   // 0x18
-    unsigned int uiBlurCount;   // 0x20
-};
-
-class ImageSpaceModifierInstanceForm
-{
-public:
-    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* apMod, float afStrength, NiAVObject* apTarget);
-};
 
 // src: PC_PDB_2019 0x1412b8430
 void UIBlurManager::IncrementBlurCount()
@@ -328,7 +285,6 @@ void UIBlurManager::IncrementBlurCount()
     }
     uiBlurCount++;
 }
-}   // namespace f4m_1412b8430
 
 // @f4 0x1412b84d0
 namespace f4m_1412b84d0 {

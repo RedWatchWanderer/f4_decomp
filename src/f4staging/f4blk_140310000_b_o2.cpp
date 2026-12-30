@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESGrass.h"
 #include "TESLevCharacter.h"
 #include "TESObjectMISC.h"
 
@@ -48,29 +49,11 @@ void* FUN_14031b020(UnkObject* self) {
 }   // namespace f4m_14031b020
 
 // @f4 0x14031b030
-namespace f4m_14031b030 {
-class TESGrass
-{
-public:
-    struct GRASS_DATA
-    {
-        char pad00[0x10];
-        float fHeightRange;   // 0x10
-    };
-
-    virtual ~TESGrass();
-    virtual float GetHeightRange() const;   // slot 117 in the game
-
-    char pad08[0x90];
-    TESGrass::GRASS_DATA Data;   // 0x98
-};
-
 // src: PC_PDB_2019 0x14031b030
 float TESGrass::GetHeightRange() const
 {
     return Data.fHeightRange;
 }
-}   // namespace f4m_14031b030
 
 // @f4 0x14031b040
 namespace f4m_14031b040 {
@@ -209,55 +192,18 @@ OBJECT_TYPE GetTESGrassFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_14031b0c0
 
 // @f4 0x14031b0d0
-namespace f4m_14031b0d0 {
-class TESGrass
-{
-public:
-    struct GRASS_DATA
-    {
-        char pad00[0xc];
-        float fPositionRange;   // 0xC
-    };
-
-    virtual ~TESGrass();
-    virtual float GetPositionRange() const;   // slot 115 in the game
-
-    char pad08[0x90];
-    TESGrass::GRASS_DATA Data;   // 0x98
-};
-
 // src: PC_PDB_2019 0x14031b0d0
 float TESGrass::GetPositionRange() const
 {
     return Data.fPositionRange;
 }
-}   // namespace f4m_14031b0d0
 
 // @f4 0x14031b0e0
-namespace f4m_14031b0e0 {
-class TESGrass
-{
-public:
-    enum GRASS_WATER_STATE : int;
-    struct GRASS_DATA
-    {
-        char pad00[0x8];
-        TESGrass::GRASS_WATER_STATE eUnderwater;   // 0x8
-    };
-
-    virtual ~TESGrass();
-    virtual TESGrass::GRASS_WATER_STATE GetUnderwaterState() const;   // slot 113 in the game
-
-    char pad08[0x90];
-    TESGrass::GRASS_DATA Data;   // 0x98
-};
-
 // src: PC_PDB_2019 0x14031b0e0
 TESGrass::GRASS_WATER_STATE TESGrass::GetUnderwaterState() const
 {
     return Data.eUnderwater;
 }
-}   // namespace f4m_14031b0e0
 
 // @f4 0x14031b0f0
 namespace f4m_14031b0f0 {
@@ -294,29 +240,11 @@ bool Object_14031b100::FUN_14031b100() const
 }   // namespace f4m_14031b100
 
 // @f4 0x14031b110
-namespace f4m_14031b110 {
-class TESGrass
-{
-public:
-    struct GRASS_DATA
-    {
-        char pad00[0x18];
-        float fWavePeriod;   // 0x18
-    };
-
-    virtual ~TESGrass();
-    virtual float GetWavePeriod() const;   // slot 121 in the game
-
-    char pad08[0x90];
-    TESGrass::GRASS_DATA Data;   // 0x98
-};
-
 // src: PC_PDB_2019 0x14031b110
 float TESGrass::GetWavePeriod() const
 {
     return Data.fWavePeriod;
 }
-}   // namespace f4m_14031b110
 
 // @f4 0x14031b120
 namespace f4m_14031b120 {
@@ -339,30 +267,11 @@ void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
 }   // namespace f4m_14031b130
 
 // @f4 0x14031b150
-namespace f4m_14031b150 {
-class TESGrass
-{
-public:
-    enum GRASS_WATER_STATE : int;
-    struct GRASS_DATA
-    {
-        char pad00[0x8];
-        TESGrass::GRASS_WATER_STATE eUnderwater;   // 0x8
-    };
-
-    virtual ~TESGrass();
-    virtual void SetUnderwaterState(TESGrass::GRASS_WATER_STATE aeUnderwater);   // slot 114 in the game
-
-    char pad08[0x90];
-    TESGrass::GRASS_DATA Data;   // 0x98
-};
-
 // src: PC_PDB_2019 0x14031b150
 void TESGrass::SetUnderwaterState(TESGrass::GRASS_WATER_STATE aeUnderwater)
 {
     Data.eUnderwater = aeUnderwater;
 }
-}   // namespace f4m_14031b150
 
 // @f4 0x14031b160
 namespace f4m_14031b160 {

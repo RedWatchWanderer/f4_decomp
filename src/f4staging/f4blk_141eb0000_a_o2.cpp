@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclObjectSpaceMeshMeshDeformPNTBOperator.h"
 
 // @f4 0x141eba730
 namespace f4m_141eba730 {
@@ -106,20 +107,11 @@ void FUN_141eba7a0(Operator_141eba7a0* self)
 }   // namespace f4m_141eba7a0
 
 // @f4 0x141eba860
-namespace f4m_141eba860 {
-class hclObjectSpaceMeshMeshDeformPNTBOperator
-{
-public:
-    virtual ~hclObjectSpaceMeshMeshDeformPNTBOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141eba860
 unsigned int hclObjectSpaceMeshMeshDeformPNTBOperator::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141eba860
 
 // @f4 0x141eba870
 namespace f4m_141eba870 {

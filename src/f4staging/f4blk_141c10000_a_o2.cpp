@@ -671,27 +671,7 @@ void FUN_141c1ab50(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_141c1ab50
 
 // @f4 0x141c1ab80
-namespace f4m_141c1ab80 {
-class NiAVObject;
-
 extern const unsigned short DAT_142e1cc04;   // NiInterpController::INVALID_INDEX
-
-class BSMultiTargetTreadTransfController
-{
-public:
-    struct LinkAVObj
-    {
-        char pad00[0x8];
-        NiAVObject* pTarget;   // 0x8
-    };
-
-    virtual ~BSMultiTargetTreadTransfController();
-    unsigned short GetInterpolatorTargetIndex(NiAVObject* apTarget);
-
-    char pad08[0x50];
-    BSMultiTargetTreadTransfController::LinkAVObj** pLinksA;   // 0x58
-    unsigned short usNumLinks;   // 0x60
-};
 
 // src: PC_PDB_2019 0x141c1ab80
 unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* apTarget)
@@ -705,7 +685,6 @@ unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(Ni
     }
     return DAT_142e1cc04;
 }
-}   // namespace f4m_141c1ab80
 
 // @f4 0x141c1abc0
 namespace f4m_141c1abc0 {

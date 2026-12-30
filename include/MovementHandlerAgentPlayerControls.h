@@ -1,9 +1,11 @@
 // MovementHandlerAgentPlayerControls
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
+#include "IMovementSetPlayerControls.h"
 #include "MovementHandlerAgent.h"
 
 class BSFixedString;
@@ -25,7 +27,7 @@ private:
     float DisableLargeDeltaTimer;   // 0x54
     IMovementControllerRegisterInterface* pRegisterInterface;   // 0x58
     BSReadWriteLock Lock;   // 0x60
-    char pad68[0x4];
+    IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT eInputType;   // 0x68
     float DelayRunToWalkTime;   // 0x6C
     bool DampenOutput;   // 0x70
     char pad71[0x3];

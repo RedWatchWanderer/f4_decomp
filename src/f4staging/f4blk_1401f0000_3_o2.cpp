@@ -4,7 +4,6 @@
 
 
 // @f4 0x1401f30f0
-namespace f4m_1401f30f0 {
 class TESObjectREFR;
 
 namespace Workshop {
@@ -14,7 +13,6 @@ bool DumpPowerGrids(TESObjectREFR& arRefr)
     return false;
 }
 }
-}   // namespace f4m_1401f30f0
 
 // @f4 0x1401f3b50
 namespace f4m_1401f3b50 {

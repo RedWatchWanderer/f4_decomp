@@ -190,7 +190,6 @@ int FUN_1409ed120(LoadContext *context, FormPair *pair) {
 }   // namespace f4m_1409ed120
 
 // @f4 0x1409ed740
-namespace f4m_1409ed740 {
 namespace BGSMod {
 namespace Attachment {
 class Mod;
@@ -201,7 +200,9 @@ extern bool DAT_145a5f8a5;   // BuildABot::QueueRevertMod
 
 namespace BuildABot {
 void QueuePreviewMod(const BGSMod::Attachment::Mod* apNewMod, const BGSMod::Attachment::Mod* apPrevMod);
+}
 
+namespace BuildABot {
 // src: PC_PDB_2019 0x1409ed740
 void RevertMod()
 {
@@ -209,7 +210,6 @@ void RevertMod()
     DAT_145a5f8a5 = true;
 }
 }
-}   // namespace f4m_1409ed740
 
 // @f4 0x1409ed820
 namespace f4m_1409ed820 {

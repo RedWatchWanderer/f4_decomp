@@ -10,48 +10,24 @@
 #include "CombatBehaviorController.h"
 #include "CombatBehaviorThread.h"
 #include "CombatBehaviorTreeNode.h"
+#include "CombatChargingSearchData.h"
 #include "CombatController.h"
+#include "CombatPath.h"
 #include "IMovementQueryStaticAvoider.h"
 
 // @f4 0x140879000
-namespace f4m_140879000 {
-class CombatPath
-{
-public:
-    enum STATE { NONE, BUILDING, FOLLOWING, RETRYING, PAUSED, COMPLETED, FAILED, QUEUED, BUILT, REQUEUING, STATE_COUNT };
-
-    virtual ~CombatPath();
-    bool QBuilt() const;
-
-    char pad08[0xc];
-    CombatPath::STATE eState;   // 0x14
-};
-
 // src: PC_PDB_2019 0x140879000
 bool CombatPath::QBuilt() const
 {
     return eState == CombatPath::BUILT;
 }
-}   // namespace f4m_140879000
 
 // @f4 0x140879010
-namespace f4m_140879010 {
-class CombatChargingSearchData
-{
-public:
-    virtual ~CombatChargingSearchData();
-    float QChargeDistance() const;
-
-    char pad08[0x48];
-    float fChargeDistance;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140879010
 float CombatChargingSearchData::QChargeDistance() const
 {
     return fChargeDistance;
 }
-}   // namespace f4m_140879010
 
 // @f4 0x140879020
 // src: PC_PDB_2019 0x140879020
@@ -123,23 +99,11 @@ bool FUN_140879090(uint64_t arg1)
 }   // namespace f4m_140879090
 
 // @f4 0x1408790a0
-namespace f4m_1408790a0 {
-class CombatChargingSearchData
-{
-public:
-    virtual ~CombatChargingSearchData();
-    bool QConsiderDirectPath() const;
-
-    char pad08[0x54];
-    bool bConsiderDirectPath;   // 0x5C
-};
-
 // src: PC_PDB_2019 0x1408790a0
 bool CombatChargingSearchData::QConsiderDirectPath() const
 {
     return bConsiderDirectPath;
 }
-}   // namespace f4m_1408790a0
 
 // @f4 0x1408790b0
 namespace f4m_1408790b0 {

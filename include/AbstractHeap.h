@@ -1,5 +1,7 @@
 // AbstractHeap
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "IMemoryHeap.h"
@@ -25,10 +27,7 @@ protected:
     virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);   // slot 6
 public:
     virtual const char* GetName() const;   // slot 7
-    virtual void* Allocate(unsigned __int64, unsigned int) = 0;   // slot 8
-    virtual void Deallocate(void*, unsigned int) = 0;   // slot 9
     virtual bool PointerInHeap(const void*) const;   // slot 10
-    virtual unsigned __int64 TotalSize(const void*) const = 0;   // slot 11
     virtual void GetHeapStats(HeapStats* apStats, bool abFullBlockInfo);   // slot 12
     virtual bool ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext);   // slot 13
     virtual unsigned int GetPageSize() const;   // slot 14

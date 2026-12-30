@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_HeapPT_AllocLite.h"
+#include "Scaleform_Heap_MemVisitor.h"
+#include "Scaleform_MemoryHeap.h"
 #include "Scaleform_MemoryHeapMH.h"
 #include "Scaleform_SysAllocPaged.h"
 #include "Scaleform_SysAllocStatic.h"
@@ -408,28 +410,12 @@ void MemoryHeapMH::SetLimitHandler(LimitHandler* handler)
 }   // namespace f4m_14203a520
 
 // @f4 0x14203a570
-namespace f4m_14203a570 {
 namespace Scaleform {
-class MemoryHeap
-{
-public:
-    struct HeapTracer;
-};
-
-class MemoryHeapMH
-{
-public:
-    virtual void SetTracer(MemoryHeap::HeapTracer* tracer);   // slot 28 in the game
-private:
-    virtual ~MemoryHeapMH();
-};
-
 // src: PC_PDB_2019 0x14203a570
 void MemoryHeapMH::SetTracer(MemoryHeap::HeapTracer* tracer)
 {
 }
 }
-}   // namespace f4m_14203a570
 
 // @f4 0x14203a580
 namespace f4m_14203a580 {
@@ -1361,48 +1347,13 @@ void SysAllocPaged::VisitMem(Heap::MemVisitor*) const
 }
 
 // @f4 0x14203af30
-namespace f4m_14203af30 {
 namespace Scaleform {
-namespace Heap {
-class MemVisitor
-{
-public:
-    enum Category
-    {
-        Cat_SysAllocFree = 1,
-    };   // only the values used here
-};
-}
-}
-
-namespace Scaleform {
-namespace HeapPT {
-class AllocLite
-{
-public:
-    void VisitMem(Scaleform::Heap::MemVisitor* visitor, Scaleform::Heap::MemVisitor::Category cat) const;
-};
-}
-}
-
-namespace Scaleform {
-class SysAllocStatic
-{
-public:
-    virtual ~SysAllocStatic();
-    virtual void VisitMem(Heap::MemVisitor* visitor) const;   // slot 13 in the game
-
-    char pad08[0x10];
-    HeapPT::AllocLite* pAllocator;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14203af30
 void SysAllocStatic::VisitMem(Heap::MemVisitor* visitor) const
 {
     pAllocator->VisitMem(visitor, Heap::MemVisitor::Cat_SysAllocFree);
 }
 }
-}   // namespace f4m_14203af30
 
 // @f4 0x14203af40
 namespace Scaleform {

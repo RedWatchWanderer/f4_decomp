@@ -3,7 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "Scaleform_GFx_DisplayObjectBase.h"
 #include "Scaleform_GFx_MouseState.h"
+#include "Scaleform_Render_Font.h"
 
 // @f4 0x142100000
 namespace f4m_142100000 {
@@ -511,19 +513,8 @@ void* FUN_142100530(void* self, void* a2)
 }   // namespace f4m_142100530
 
 // @f4 0x142100540
-namespace f4m_142100540 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjectBase
-{
-public:
-    virtual ~DisplayObjectBase();
-    int GetDepth() const;
-
-    char pad08[0x24];
-    int Depth;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x142100540
 int DisplayObjectBase::GetDepth() const
 {
@@ -531,7 +522,6 @@ int DisplayObjectBase::GetDepth() const
 }
 }
 }
-}   // namespace f4m_142100540
 
 // @f4 0x142100550
 namespace f4m_142100550 {
@@ -795,19 +785,8 @@ void* FUN_142100790(void* self, void* a2)
 }   // namespace f4m_142100790
 
 // @f4 0x1421007a0
-namespace f4m_1421007a0 {
 namespace Scaleform {
 namespace Render {
-class Font
-{
-public:
-    virtual ~Font();
-    unsigned int GetFontFlags() const;
-
-    char pad08[0x14];
-    unsigned int Flags;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x1421007a0
 unsigned int Font::GetFontFlags() const
 {
@@ -815,7 +794,6 @@ unsigned int Font::GetFontFlags() const
 }
 }
 }
-}   // namespace f4m_1421007a0
 
 // @f4 0x1421007b0
 namespace f4m_1421007b0 {

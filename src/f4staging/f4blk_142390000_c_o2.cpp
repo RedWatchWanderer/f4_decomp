@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_Bundle.h"
 #include "Scaleform_Render_BundleEntry.h"
 #include "Scaleform_Render_BundleEntryRange.h"
 
@@ -870,25 +871,14 @@ void Bundle::UpdateChain(BundleEntry* pnewTop)
 }   // namespace f4m_14239c600
 
 // @f4 0x14239c700
-namespace f4m_14239c700 {
 namespace Scaleform {
 namespace Render {
-class BundleEntry;
-
-class Bundle
-{
-public:
-    virtual ~Bundle();
-    virtual void UpdateMesh(BundleEntry*);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14239c700
 void Bundle::UpdateMesh(BundleEntry*)
 {
 }
 }
 }
-}   // namespace f4m_14239c700
 
 // @f4 0x14239c710
 namespace Scaleform {

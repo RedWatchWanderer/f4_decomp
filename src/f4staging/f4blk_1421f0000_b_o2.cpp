@@ -4,6 +4,8 @@
 #include <math.h>
 #include <string.h>
 #include "Scaleform_GFx_ButtonDef.h"
+#include "Scaleform_GFx_ConstShapeNoStyles.h"
+#include "Scaleform_GFx_MovieDataDef.h"
 #include "Scaleform_GFx_ResourceReport.h"
 
 // @f4 0x1421fb050
@@ -695,29 +697,14 @@ void ResourceReport::GetStats(Scaleform::StatBag* pbag, bool reset)
 }
 
 // @f4 0x1421fb920
-namespace f4m_1421fb920 {
-namespace Scaleform {
-namespace Render {
-struct StrokeStyleType;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class ConstShapeNoStyles
-{
-public:
-    virtual ~ConstShapeNoStyles();
-    virtual void GetStrokeStyle(unsigned int idx, Scaleform::Render::StrokeStyleType* p) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1421fb920
 void ConstShapeNoStyles::GetStrokeStyle(unsigned int idx, Scaleform::Render::StrokeStyleType* p) const
 {
 }
 }
 }
-}   // namespace f4m_1421fb920
 
 // @f4 0x1421fb930
 namespace f4m_1421fb930 {
@@ -875,24 +862,8 @@ float FUN_1421fb9a0(Outer_1421fb9a0* outer)
 }   // namespace f4m_1421fb9a0
 
 // @f4 0x1421fb9d0
-namespace f4m_1421fb9d0 {
 namespace Scaleform {
 namespace GFx {
-class MovieDataDef
-{
-public:
-    class LoadTaskData
-    {
-    public:
-        virtual ~LoadTaskData();
-        bool HasInitActions() const;
-
-        char pad08[0x1e0];
-        int InitActionsCnt;   // 0x1E8
-    };
-
-};
-
 // src: PC_PDB_2019 0x1421fb9d0
 bool MovieDataDef::LoadTaskData::HasInitActions() const
 {
@@ -900,7 +871,6 @@ bool MovieDataDef::LoadTaskData::HasInitActions() const
 }
 }
 }
-}   // namespace f4m_1421fb9d0
 
 // @f4 0x1421fb9e0
 namespace f4m_1421fb9e0 {

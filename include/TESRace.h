@@ -1,6 +1,8 @@
 // TESRace
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions and further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BGSAttachParentArray.h"
@@ -21,12 +23,19 @@ class BGSTextureSet;
 class BGSVoiceType;
 class TESObjectWEAP;
 class TESQuest;
+enum SEX : int;
+enum WEAPON_TYPE : int;
 
 class TESRace : public TESForm
 {
 public:
+    struct BodyMorphData;
+    struct FaceRelatedData;
+
+    static float GetSexFaceOffset(SEX aeSex);
     float QAngleTolerance() const;
     bool QCanUseEquipType(unsigned int auiEquipType) const;
+    bool QCanUseWeaponType(WEAPON_TYPE aeType) const;
     bool QCanUseWeapons() const;
 
 protected:
@@ -62,7 +71,8 @@ private:
     TESQuest* pDialogueQuest;   // 0x610
     char pad618[0x60];
     BGSMovementType* pBaseMoveTypesA[4];   // 0x678
-    char pad698[0x20];
+    TESRace::FaceRelatedData* pFaceRelatedData[2];   // 0x698
+    TESRace::BodyMorphData* pBodyMorphData[2];   // 0x6A8
     TESTexture HairColorLookupTexture;   // 0x6B8
     TESTexture HairColorLookupTextureExt;   // 0x6C8
 };

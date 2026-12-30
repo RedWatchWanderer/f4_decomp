@@ -1208,54 +1208,18 @@ float FUN_140d1cf80(const void* self)
 }   // namespace f4m_140d1cf80
 
 // @f4 0x140d1cf90
-namespace f4m_140d1cf90 {
-class BGSImpactData
-{
-public:
-    struct IMPACT_DATA_DATA
-    {
-        float fEffectDuration;   // 0x0
-    };
-
-    virtual ~BGSImpactData();
-    float GetEffectDuration() const;
-
-    char pad08[0x48];
-    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140d1cf90
 float BGSImpactData::GetEffectDuration() const
 {
     return Data.fEffectDuration;
 }
-}   // namespace f4m_140d1cf90
 
 // @f4 0x140d1cfa0
-namespace f4m_140d1cfa0 {
-class BGSImpactData
-{
-public:
-    enum ORIENTATION : int;
-    struct IMPACT_DATA_DATA
-    {
-        char pad00[0x4];
-        BGSImpactData::ORIENTATION eOrient;   // 0x4
-    };
-
-    virtual ~BGSImpactData();
-    BGSImpactData::ORIENTATION GetImpactOrientation() const;
-
-    char pad08[0x48];
-    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140d1cfa0
 BGSImpactData::ORIENTATION BGSImpactData::GetImpactOrientation() const
 {
     return Data.eOrient;
 }
-}   // namespace f4m_140d1cfa0
 
 // @f4 0x140d1cfb0
 // src: PC_PDB_2019 0x140d1cfb0

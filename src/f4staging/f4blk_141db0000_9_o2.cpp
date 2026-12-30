@@ -632,24 +632,10 @@ void FUN_141db9710(const QueueOptions* options)
 }   // namespace f4m_141db9710
 
 // @f4 0x141db9720
-namespace f4m_141db9720 {
-template <class T>
-class hkArrayBase;
-class hkMemoryAllocator;
-struct hkTimerData;
-
-class bhkThreadPool
-{
-public:
-    virtual ~bhkThreadPool();
-    virtual void appendTimerData(hkArrayBase<hkTimerData>& timerDataOut, hkMemoryAllocator& alloc);   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141db9720
 void bhkThreadPool::appendTimerData(hkArrayBase<hkTimerData>& timerDataOut, hkMemoryAllocator& alloc)
 {
 }
-}   // namespace f4m_141db9720
 
 // @f4 0x141db9730
 // src: PC_PDB_2019 0x141db9730
@@ -870,7 +856,6 @@ __m128i FUN_141db9990(const __m128i* value)
 }   // namespace f4m_141db9990
 
 // @f4 0x141db99b0
-namespace f4m_141db99b0 {
 namespace bhkStream {
 enum SaveBinaryLayout : unsigned int;
 }
@@ -884,10 +869,8 @@ void SetSaveTargetLayout(SaveBinaryLayout aLayout)
     DAT_1465442c0 = aLayout;
 }
 }
-}   // namespace f4m_141db99b0
 
 // @f4 0x141db99c0
-namespace f4m_141db99c0 {
 namespace bhkStream {
 enum SaveBinaryLayout : unsigned int;
 }
@@ -901,7 +884,6 @@ SaveBinaryLayout GetSaveTargetLayout()
     return DAT_1465442c0;
 }
 }
-}   // namespace f4m_141db99c0
 
 // @f4 0x141db99d0
 namespace f4m_141db99d0 {

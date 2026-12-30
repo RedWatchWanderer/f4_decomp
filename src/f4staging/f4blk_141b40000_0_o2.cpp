@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "NiFile.h"
+#include "NiMemStream.h"
 #include "NiStandardAllocator.h"
 
 // @f4 0x141b40050
@@ -315,23 +317,11 @@ void* GetObjectAndMarkAccessed(Record_141b403c0* record)
 }   // namespace f4m_141b403c0
 
 // @f4 0x141b403d0
-namespace f4m_141b403d0 {
-class NiMemStream
-{
-public:
-    virtual ~NiMemStream();
-    void Freeze(bool bFreeze);
-
-    char pad08[0x29];
-    bool m_bFreeze;   // 0x31
-};
-
 // src: PC_PDB_2019 0x141b403d0
 void NiMemStream::Freeze(bool bFreeze)
 {
     m_bFreeze = bFreeze;
 }
-}   // namespace f4m_141b403d0
 
 // @f4 0x141b403e0
 namespace f4m_141b403e0 {
@@ -635,23 +625,11 @@ void* FUN_141b407c0(Target_141b407c0* target, void* value)
 }   // namespace f4m_141b407c0
 
 // @f4 0x141b407e0
-namespace f4m_141b407e0 {
-class NiFile
-{
-public:
-    virtual ~NiFile();
-    char* GetBuffer();
-
-    char pad08[0x28];
-    char* m_pBuffer;   // 0x30
-};
-
 // src: PC_PDB_2019 0x141b407e0
 char* NiFile::GetBuffer()
 {
     return m_pBuffer;
 }
-}   // namespace f4m_141b407e0
 
 // @f4 0x141b407f0
 namespace f4m_141b407f0 {

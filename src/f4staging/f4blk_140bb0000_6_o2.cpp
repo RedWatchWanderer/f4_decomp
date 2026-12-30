@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "RobotModMenu.h"
 
 // @f4 0x140bb6000
 namespace f4m_140bb6000 {
@@ -675,21 +676,11 @@ void FUN_140bb68f0(HashMap_140bb68f0* map, void** key, void** value)
 }   // namespace f4m_140bb68f0
 
 // @f4 0x140bb69e0
-namespace f4m_140bb69e0 {
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual bool ShouldInitToFirstMod();   // slot 66 in the game
-};
-
 // src: PC_PDB_2019 0x140bb69e0
 bool RobotModMenu::ShouldInitToFirstMod()
 {
     return false;
 }
-}   // namespace f4m_140bb69e0
 
 // @f4 0x140bb69f0
 namespace f4m_140bb69f0 {

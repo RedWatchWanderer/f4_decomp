@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_142200000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_DisplayList.h"
+#include "Scaleform_GFx_DisplayObjContainer.h"
+#include "Scaleform_GFx_DisplayObject.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_InteractiveObject.h"
 
 
 // @f4 0x142209000
@@ -1049,48 +1054,8 @@ bool DisplayObjContainer::Has3D()
 }   // namespace f4m_142209cc0
 
 // @f4 0x142209dc0
-namespace f4m_142209dc0 {
 namespace Scaleform {
 namespace GFx {
-class CharPosInfo;
-
-class DisplayObjectBase
-{
-public:
-    virtual ~DisplayObjectBase();
-    void SetDirtyFlag();
-
-    char pad08[0x68];
-};
-
-class DisplayObject : public DisplayObjectBase
-{
-public:
-    char pad70[0x20];
-};
-
-class InteractiveObject : public DisplayObject
-{
-public:
-    char pad90[0x48];
-};
-
-class DisplayList
-{
-public:
-    void MoveDisplayObject(DisplayObjectBase* owner, const CharPosInfo& pos);
-
-    char pad00[0x30];
-};
-
-class DisplayObjContainer : public InteractiveObject
-{
-public:
-    void MoveDisplayObject(const CharPosInfo& pos);
-
-    DisplayList mDisplayList;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x142209dc0
 void DisplayObjContainer::MoveDisplayObject(const CharPosInfo& pos)
 {
@@ -1099,7 +1064,6 @@ void DisplayObjContainer::MoveDisplayObject(const CharPosInfo& pos)
 }
 }
 }
-}   // namespace f4m_142209dc0
 
 // @f4 0x142209df0
 namespace f4m_142209df0 {

@@ -2,23 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclUpdateAllVertexFramesOperator.h"
 
 // @f4 0x141e28060
-namespace f4m_141e28060 {
-class hclTransformSetUsageTracker;
-
-class hclUpdateAllVertexFramesOperator
-{
-public:
-    virtual ~hclUpdateAllVertexFramesOperator();
-    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141e28060
 void hclUpdateAllVertexFramesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141e28060
 
 // @f4 0x141e28070
 namespace f4m_141e28070 {

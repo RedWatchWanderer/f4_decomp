@@ -16,19 +16,6 @@
 #include "BSSysInfoSystemUtility.h"
 
 // @f4 0x14292d030
-namespace f4m_14292d030 {
-class BSSysInfoSystemUtility
-{
-public:
-    enum LANGUAGE
-    {
-        LANGUAGE_ENGLISH = 1,
-        LANGUAGE_JAPANESE = 8,
-    };   // only the values used here
-
-    static BSSysInfoSystemUtility::LANGUAGE GetEFIGSLanguage(BSSysInfoSystemUtility::LANGUAGE aLang);
-};
-
 // src: PC_PDB_2019 0x14292d030
 BSSysInfoSystemUtility::LANGUAGE BSSysInfoSystemUtility::GetEFIGSLanguage(BSSysInfoSystemUtility::LANGUAGE aLang)
 {
@@ -37,7 +24,6 @@ BSSysInfoSystemUtility::LANGUAGE BSSysInfoSystemUtility::GetEFIGSLanguage(BSSysI
     }
     return aLang;
 }
-}   // namespace f4m_14292d030
 
 // @f4 0x14292d050
 namespace f4m_14292d050 {
@@ -811,23 +797,13 @@ void BSMsgDialogSystemUtility::ResetProgressBar(unsigned int)
 }
 
 // @f4 0x14292d8a0
-namespace f4m_14292d8a0 {
-class BSMsgDialogSystemUtility
-{
-public:
-    enum USER_RESPONSE { USER_RESPONSE_NONE, USER_RESPONSE_OK, USER_RESPONSE_YES = 1, USER_RESPONSE_NO, USER_RESPONSE_CANCEL };
-    enum INPUT_STYLE : int;
-
-    virtual ~BSMsgDialogSystemUtility();
-    virtual BSMsgDialogSystemUtility::USER_RESPONSE RunDialog(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int auiNumProgressBars);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14292d8a0
-BSMsgDialogSystemUtility::USER_RESPONSE BSMsgDialogSystemUtility::RunDialog(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int auiNumProgressBars)
+BSMsgDialogSystemUtility::USER_RESPONSE BSMsgDialogSystemUtility::RunDialog(
+    const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE,
+    unsigned int auiNumProgressBars)
 {
     return BSMsgDialogSystemUtility::USER_RESPONSE_NONE;
 }
-}   // namespace f4m_14292d8a0
 
 // @f4 0x14292d8b0
 // src: PC_PDB_2019 0x14292d8b0

@@ -1,6 +1,5 @@
 // IAIWorldLocation
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
 #pragma once
 #include "f4_common.h"
 
@@ -8,6 +7,10 @@ class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BGSWorldLocation;
 class BSFixedString;
+template <class T0, class T1>
+class BSPointerHandle;
+template <int V0, int V1>
+class BSUntypedPointerHandle;
 class NiPoint3;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -34,8 +37,7 @@ public:
     virtual float GetPathingOrientAtEndTolerance() const = 0;   // slot 15
     virtual bool GetWorldLocation(BGSWorldLocation&) const = 0;   // slot 16
     virtual bool IsSpherical() const = 0;   // slot 17
-    // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetAsRef(void) const = 0
-    virtual void slot18() const = 0;   // slot 18
+    virtual BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetAsRef() const = 0;   // slot 18
     virtual bool IsValid() const = 0;   // slot 19
     virtual bool IsAirborne() const = 0;   // slot 20
     virtual float GetHeight() const = 0;   // slot 21

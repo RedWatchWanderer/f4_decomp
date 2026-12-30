@@ -10,6 +10,7 @@
 #include "hkpBallSocketConstraintAtom.h"
 #include "hkpCogWheelConstraintAtom.h"
 #include "hkpConeLimitConstraintAtom.h"
+#include "hkpConstraintData.h"
 #include "hkpConstraintInfo.h"
 #include "hkpDeformableLinConstraintAtom.h"
 #include "hkpLinConstraintAtom.h"
@@ -461,20 +462,11 @@ void Obj_1419c8310::FUN_1419c8310()
 }   // namespace f4m_1419c8310
 
 // @f4 0x1419c8320
-namespace f4m_1419c8320 {
-class hkpConstraintData
-{
-public:
-    virtual ~hkpConstraintData();
-    virtual unsigned char getNotifiedBodyIndex() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1419c8320
 unsigned char hkpConstraintData::getNotifiedBodyIndex() const
 {
     return 0xff;
 }
-}   // namespace f4m_1419c8320
 
 // @f4 0x1419c8330
 namespace f4m_1419c8330 {

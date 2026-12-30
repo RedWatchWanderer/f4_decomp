@@ -1,5 +1,8 @@
 // NiBlendInterpolator
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiInterpolator.h"
@@ -11,6 +14,8 @@ class NiStream;
 class NiBlendInterpolator : public NiInterpolator
 {
 public:
+    struct InterpArrayItem;
+
     virtual unsigned char AddInterpInfo(NiInterpolator*, float, char, float);   // slot 60
     virtual void RemoveInterpInfo(unsigned char);   // slot 61
 protected:
@@ -35,7 +40,8 @@ protected:
     unsigned char m_ucSingleIdx;   // 0x1B
     char m_cHighPriority;   // 0x1C
     char m_cNextHighPriority;   // 0x1D
-    char pad1E[0xa];
+    char pad1E[0x2];
+    NiBlendInterpolator::InterpArrayItem* m_pkInterpArray;   // 0x20
     NiInterpolator* m_pkSingleInterpolator;   // 0x28
     float m_fWeightThreshold;   // 0x30
     float m_fSingleTime;   // 0x34

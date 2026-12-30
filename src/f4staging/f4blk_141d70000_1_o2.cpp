@@ -6,12 +6,12 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "bhkWorld.h"
 #include "havok_base.h"
 #include "BSSpinLock.h"
 #include "BSReadWriteLock.h"
 #include "hkMultiMap.h"
 #include <intrin.h>
-#include "bhkWorld.h"
 
 // @f4 0x141d71050
 namespace f4m_141d71050 {

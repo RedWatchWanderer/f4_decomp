@@ -1,5 +1,7 @@
 // BGSTerrainNode
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -8,6 +10,8 @@ class BGSTerrainManager;
 class BGSTerrainNode
 {
 public:
+    enum CONTENT_TYPE : int;
+
     short GetX() const;
     short GetY() const;
 

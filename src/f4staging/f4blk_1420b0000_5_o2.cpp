@@ -8,6 +8,8 @@
 #include "Scaleform_GFx_AS3_GlobalSlotIndex.h"
 #include "Scaleform_GFx_AS3_SlotIndex.h"
 #include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_Render_Text_DocView.h"
 #include "Scaleform_Render_Text_TextFormat.h"
 #include "Scaleform_String.h"
 #include "Scaleform_StringDH.h"
@@ -277,18 +279,9 @@ namespace Scaleform
 }   // namespace f4m_1420b51e0
 
 // @f4 0x1420b51f0
-namespace f4m_1420b51f0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    enum KindType : int;
-
-    static bool IsRefCounted(Value::KindType k);
-};
-
 // src: PC_PDB_2019 0x1420b51f0
 bool Value::IsRefCounted(Value::KindType k)
 {
@@ -297,7 +290,6 @@ bool Value::IsRefCounted(Value::KindType k)
 }
 }
 }
-}   // namespace f4m_1420b51f0
 
 // @f4 0x1420b5200
 namespace f4m_1420b5200 {
@@ -1713,21 +1705,9 @@ bool FUN_1420b5850(Prefix_1420b5850* arg)
 }   // namespace f4m_1420b5850
 
 // @f4 0x1420b58c0
-namespace f4m_1420b58c0 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class Value
-{
-public:
-    enum KindType
-    {
-        kThunk = 5,
-    };   // only the values used here
-
-    static bool IsThunk(Value::KindType k);
-};
-
 // src: PC_PDB_2019 0x1420b58c0
 bool Value::IsThunk(Value::KindType k)
 {
@@ -1736,7 +1716,6 @@ bool Value::IsThunk(Value::KindType k)
 }
 }
 }
-}   // namespace f4m_1420b58c0
 
 // @f4 0x1420b58d0
 namespace f4m_1420b58d0 {
@@ -2660,21 +2639,8 @@ bool Value::IsValidWeakRef() const
 }   // namespace f4m_1420b5ec0
 
 // @f4 0x1420b5ee0
-namespace f4m_1420b5ee0 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjectBase
-{
-public:
-    virtual ~DisplayObjectBase();
-protected:
-    bool IsVisibleFlagSet() const;
-
-public:
-    char pad08[0x62];
-    unsigned short Flags;   // 0x6A
-};
-
 // src: PC_PDB_2019 0x1420b5ee0
 bool DisplayObjectBase::IsVisibleFlagSet() const
 {
@@ -2682,7 +2648,6 @@ bool DisplayObjectBase::IsVisibleFlagSet() const
 }
 }
 }
-}   // namespace f4m_1420b5ee0
 
 // @f4 0x1420b5ef0
 namespace f4m_1420b5ef0 {
@@ -2710,20 +2675,9 @@ namespace Scaleform
 }   // namespace f4m_1420b5ef0
 
 // @f4 0x1420b5f00
-namespace f4m_1420b5f00 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    bool IsWordWrap() const;
-
-    char pad08[0x140];
-    unsigned char Flags;   // 0x148
-};
-
 // src: PC_PDB_2019 0x1420b5f00
 bool DocView::IsWordWrap() const
 {
@@ -2732,7 +2686,6 @@ bool DocView::IsWordWrap() const
 }
 }
 }
-}   // namespace f4m_1420b5f00
 
 // @f4 0x1420b5f10
 namespace f4m_1420b5f10 {

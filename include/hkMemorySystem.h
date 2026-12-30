@@ -1,6 +1,7 @@
 // hkMemorySystem
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -14,6 +15,8 @@ struct hkResult;
 class hkMemorySystem
 {
 public:
+    struct MemoryStatistics;
+
     virtual ~hkMemorySystem();   // slot 0
     // hkMemoryRouter * mainInit(const hkMemorySystem::FrameInfo &, hkFlags<enum hkMemorySystem::FlagBits,int>) = 0
     virtual void slot1() = 0;   // slot 1
@@ -28,8 +31,7 @@ public:
     virtual bool solverCanAllocSingleBlock(int numBytes);   // slot 7
     virtual bool heapCanAllocTotal(int);   // slot 8
     virtual void printStatistics(hkOstream&) const = 0;   // slot 9
-    // void getMemoryStatistics(hkMemorySystem::MemoryStatistics &) = 0
-    virtual void slot10() = 0;   // slot 10
+    virtual void getMemoryStatistics(hkMemorySystem::MemoryStatistics&) = 0;   // slot 10
     virtual hkMemoryAllocator* getUncachedLockedHeapAllocator() = 0;   // slot 11
     virtual void garbageCollectThread(hkMemoryRouter&);   // slot 12
     virtual void garbageCollectShared();   // slot 13

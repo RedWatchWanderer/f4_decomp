@@ -2,9 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "BSBoneSwitchGenerator.h"
+#include "hkMemoryMeshVertexBuffer.h"
 #include "havok_base.h"
 #include <stddef.h>
-#include "hkMemoryMeshVertexBuffer.h"
 
 // @f4 0x141f5e0b0
 namespace f4m_141f5e0b0 {
@@ -890,20 +891,11 @@ void FUN_141f5ed60(unsigned __int64 auiArg0, void*, Arg2* apArg2, unsigned __int
 }   // namespace f4m_141f5ed60
 
 // @f4 0x141f5edb0
-namespace f4m_141f5edb0 {
-class BSBoneSwitchGenerator
-{
-public:
-    virtual ~BSBoneSwitchGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x141f5edb0
 bool BSBoneSwitchGenerator::canRecycleOutput() const
 {
     return false;
 }
-}   // namespace f4m_141f5edb0
 
 // @f4 0x141f5edc0
 namespace f4m_141f5edc0 {

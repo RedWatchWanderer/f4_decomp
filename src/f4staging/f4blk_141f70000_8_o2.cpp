@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclConstraintSet.h"
 
 // @f4 0x141f78270
 namespace f4m_141f78270 {
@@ -55,23 +56,13 @@ void FUN_141f782c0(Object* apThis)
 }   // namespace f4m_141f782c0
 
 // @f4 0x141f78300
-namespace f4m_141f78300 {
-class hclSimClothInstance;
 class hkReferencedObject;
-
-class hclConstraintSet
-{
-public:
-    virtual ~hclConstraintSet();
-    virtual hkReferencedObject* createInstanceData(const hclSimClothInstance*) const;   // slot 4 in the game
-};
 
 // src: PC_PDB_2019 0x141f78300
 hkReferencedObject* hclConstraintSet::createInstanceData(const hclSimClothInstance*) const
 {
     return NULL;
 }
-}   // namespace f4m_141f78300
 
 // @f4 0x141f78310
 namespace f4m_141f78310 {
@@ -83,54 +74,23 @@ unsigned char* FUN_141f78310(const void* context, unsigned char* value)
 }   // namespace f4m_141f78310
 
 // @f4 0x141f78320
-namespace f4m_141f78320 {
-class hclConstraintSet
-{
-public:
-    virtual ~hclConstraintSet();
-    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f78320
 unsigned int hclConstraintSet::spuElfsSupported() const
 {
     return 0;
 }
-}   // namespace f4m_141f78320
 
 // @f4 0x141f78330
-namespace f4m_141f78330 {
-class hclBufferUsageTracker;
-
-class hclConstraintSet
-{
-public:
-    virtual ~hclConstraintSet();
-    virtual void getBufferUsage(hclBufferUsageTracker& tracker) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141f78330
 void hclConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141f78330
 
 // @f4 0x141f78340
-namespace f4m_141f78340 {
-class hclTransformSetUsageTracker;
-
-class hclConstraintSet
-{
-public:
-    virtual ~hclConstraintSet();
-    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141f78340
 void hclConstraintSet::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141f78340
 
 // @f4 0x141f78350
 namespace f4m_141f78350 {

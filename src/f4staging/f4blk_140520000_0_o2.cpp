@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Main.h"
 #include "Script.h"
 
 // @f4 0x140520060
@@ -291,37 +292,18 @@ bool FUN_1405204c0()
 }   // namespace f4m_1405204c0
 
 // @f4 0x140520530
-namespace f4m_140520530 {
 class Main;
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
 extern Main* DAT_145aa4278;   // appMain
 
-class Main
-{
-public:
-    virtual ~Main();
-
-    char pad08[0x22];
-    bool bFreezeTime;   // 0x2A
-};
-
-class Script
-{
-public:
-    static bool ToggleGamePause(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x140520530
-bool Script::ToggleGamePause(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ToggleGamePause(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     Main* state = DAT_145aa4278;
     state->bFreezeTime = !state->bFreezeTime;
     return true;
 }
-}   // namespace f4m_140520530
 
 // @f4 0x140520550
 namespace f4m_140520550 {

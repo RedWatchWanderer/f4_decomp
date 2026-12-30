@@ -9,7 +9,6 @@
 #include <time.h>
 
 // @f4 0x1402680a0
-namespace f4m_1402680a0 {
 extern bool DAT_1436de368;   // the value of the setting bNVFlexEnable
 extern bool DAT_1458e11dd;   // NVFlex::disabled
 
@@ -25,7 +24,6 @@ bool IsEnabled()
     return false;
 }
 }
-}   // namespace f4m_1402680a0
 
 // @f4 0x1402681b0
 namespace f4m_1402681b0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
+#include "BGSAIWorldLocationPrimitive.h"
 
 // @f4 0x140009230
 namespace f4m_140009230 {
@@ -28,23 +29,14 @@ Handle_140009230 Object_140009230::FUN_140009230()
 }   // namespace f4m_140009230
 
 // @f4 0x140009240
-namespace f4m_140009240 {
 extern const float DAT_1436cb314;   // DEG_TO_RAD
 extern float DAT_14371c308;   // the value of the setting fDefaultAngleTolerance
-
-class BGSAIWorldLocationPrimitive
-{
-public:
-    virtual ~BGSAIWorldLocationPrimitive();
-    virtual float GetPathingOrientAtEndTolerance() const;   // slot 15 in the game
-};
 
 // src: PC_PDB_2019 0x140009240
 float BGSAIWorldLocationPrimitive::GetPathingOrientAtEndTolerance() const
 {
     return (DAT_1436cb314 * DAT_14371c308);
 }
-}   // namespace f4m_140009240
 
 // @f4 0x140009260
 namespace f4m_140009260 {
@@ -226,36 +218,18 @@ bool BGSAIWorldLocationPrimitive::IsValid() const
 }   // namespace f4m_140009330
 
 // @f4 0x1400093c0
-namespace f4m_1400093c0 {
-class BGSAIWorldLocationPrimitive
-{
-public:
-    virtual ~BGSAIWorldLocationPrimitive();
-    virtual bool IsSpherical() const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x1400093c0
 bool BGSAIWorldLocationPrimitive::IsSpherical() const
 {
     return false;
 }
-}   // namespace f4m_1400093c0
 
 // @f4 0x1400093d0
-namespace f4m_1400093d0 {
-class BGSAIWorldLocationPrimitive
-{
-public:
-    virtual ~BGSAIWorldLocationPrimitive();
-    virtual bool GetPreferSoftPathing() const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1400093d0
 bool BGSAIWorldLocationPrimitive::GetPreferSoftPathing() const
 {
     return true;
 }
-}   // namespace f4m_1400093d0
 
 // @f4 0x140009510
 namespace f4m_140009510 {
@@ -272,24 +246,11 @@ void FUN_140009f10_wrapper(uint8_t* self, void* context)
 }   // namespace f4m_140009510
 
 // @f4 0x140009560
-namespace f4m_140009560 {
-class BGSLoadFormBuffer;
-
-class BGSAIWorldLocationPrimitive
-{
-public:
-    virtual ~BGSAIWorldLocationPrimitive();
-    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 26 in the game
-protected:
-    void Setup();
-};
-
 // src: PC_PDB_2019 0x140009560
 void BGSAIWorldLocationPrimitive::InitLoadGame(BGSLoadFormBuffer*)
 {
     Setup();
 }
-}   // namespace f4m_140009560
 
 // @f4 0x140009570
 namespace f4m_140009570 {

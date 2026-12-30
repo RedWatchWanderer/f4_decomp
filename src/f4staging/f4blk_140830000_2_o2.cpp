@@ -265,7 +265,6 @@ void FUN_1408323b0(float fade) {
 }   // namespace f4m_1408323b0
 
 // @f4 0x140832470
-namespace f4m_140832470 {
 extern bool DAT_14374c9f0;   // the value of the setting bAudioRumbleEnabled
 
 namespace BGSAudioMonitors {
@@ -275,10 +274,8 @@ bool QAudioRumbleEnabled()
     return DAT_14374c9f0;
 }
 }
-}   // namespace f4m_140832470
 
 // @f4 0x140832480
-namespace f4m_140832480 {
 extern unsigned int DAT_14374c9a8;   // uiSmallRumbleMonitorID
 
 namespace BGSAudioMonitors {
@@ -288,10 +285,8 @@ unsigned int QSmallRumbleMonitor()
     return DAT_14374c9a8;
 }
 }
-}   // namespace f4m_140832480
 
 // @f4 0x140832490
-namespace f4m_140832490 {
 extern unsigned int DAT_14374c9ac;   // uiBigRumbleMonitorID
 
 namespace BGSAudioMonitors {
@@ -301,10 +296,8 @@ unsigned int QBigRumbleMonitor()
     return DAT_14374c9ac;
 }
 }
-}   // namespace f4m_140832490
 
 // @f4 0x1408324a0
-namespace f4m_1408324a0 {
 extern unsigned int DAT_14374c9b0;   // uiSidechainMonitorID
 
 namespace BGSAudioMonitors {
@@ -314,7 +307,6 @@ unsigned int QSidechainMonitor()
     return DAT_14374c9b0;
 }
 }
-}   // namespace f4m_1408324a0
 
 // @f4 0x1408324b0
 namespace f4m_1408324b0 {

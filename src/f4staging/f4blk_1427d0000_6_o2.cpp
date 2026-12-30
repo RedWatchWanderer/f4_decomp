@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSResource_ErrorCode.h"
 #include "BSShaderManager.h"
 
 // @f4 0x1427d60b0
@@ -122,17 +123,6 @@ void* FUN_1427d61d0(int32_t index)
 }   // namespace f4m_1427d61d0
 
 // @f4 0x1427d6390
-namespace f4m_1427d6390 {
-namespace BSResource {
-enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR, EC_INVALID_TYPE, EC_MEMORY_ERROR, EC_BUSY, EC_INVALID_PARAM, EC_UNSUPPORTED };
-}
-
-class BSShaderManager
-{
-public:
-    static bool ReloadTexture(const char* apFilename);
-};
-
 namespace BSTextureDB {
 BSResource::ErrorCode Reload(const char* apNameText);
 }
@@ -145,7 +135,6 @@ bool BSShaderManager::ReloadTexture(const char* apFilename)
     }
     return true;
 }
-}   // namespace f4m_1427d6390
 
 // @f4 0x1427d63c0
 namespace f4m_1427d63c0 {

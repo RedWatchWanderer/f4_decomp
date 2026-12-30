@@ -3,11 +3,11 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "hkSubString.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
-#include "hkSubString.h"
 
 // @f4 0x141aba010
 // src: PC_PDB_2019 0x141aba010

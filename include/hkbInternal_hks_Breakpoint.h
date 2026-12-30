@@ -1,5 +1,6 @@
 // hkbInternal::hks::Breakpoint
 // Generated from PC_PDB_2019 for the functions of this class.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -18,6 +19,9 @@ namespace hks {
 class Breakpoint
 {
 public:
+    enum bpStates : int;
+    enum expressionTypes : int;
+
     void Destroy(Debugger* parent);
     hkbInternal::lua_State* getCoroutine() const;
     void setNext(Breakpoint* next);
@@ -33,7 +37,8 @@ private:
     int m_hitCount;   // 0x41C
     int m_line;   // 0x420
     int m_refCount;   // 0x424
-    char pad428[0x8];
+    hkbInternal::hks::Breakpoint::bpStates m_bpState;   // 0x428
+    hkbInternal::hks::Breakpoint::expressionTypes m_hitCountExpression;   // 0x42C
 };
 }
 }

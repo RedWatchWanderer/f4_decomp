@@ -1,17 +1,22 @@
 // CachedRaycastData
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "hkbSpatialQueryInterface.h"
 
 class bhkWorld;
+template <typename T, typename A>
+class hkArray;
+struct hkContainerHeapAllocator;
+class hkReferencedObject;
+class hkVector4f;
 
 class CachedRaycastData : public hkbSpatialQueryInterface
 {
 public:
-    // void getNearbyRigidBodies(const hkVector4f &, float, unsigned int, hkArray<hkReferencedObject *,hkContainerHeapAllocator> &) const
-    virtual void slot3() const;   // slot 3
+    virtual void getNearbyRigidBodies(const hkVector4f&, float, unsigned int, hkArray<hkReferencedObject*,hkContainerHeapAllocator>&) const;   // slot 3
     virtual void lock();   // slot 4
     virtual void unlock();   // slot 5
 

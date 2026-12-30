@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbClipGenerator.h"
 #include "havok_base.h"
 #include <stdlib.h>
 
@@ -232,23 +233,11 @@ void hkbClipGenerator::FUN_1418acc70(float localTime)
 }   // namespace f4m_1418acc70
 
 // @f4 0x1418acc80
-namespace f4m_1418acc80 {
-class hkbClipGenerator
-{
-public:
-    virtual ~hkbClipGenerator();
-    float getLocalLocalTime() const;
-
-    char pad08[0x138];
-    float m_localTime;   // 0x140
-};
-
 // src: PC_PDB_2019 0x1418acc80
 float hkbClipGenerator::getLocalLocalTime() const
 {
     return m_localTime;
 }
-}   // namespace f4m_1418acc80
 
 // @f4 0x1418acc90
 namespace f4m_1418acc90 {

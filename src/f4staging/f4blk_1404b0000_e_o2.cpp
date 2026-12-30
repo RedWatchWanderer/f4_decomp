@@ -148,17 +148,17 @@ OBJECT_TYPE GetBGSSoundCategoryFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_1404be150
 
 // @f4 0x1404be160
-namespace f4m_1404be160 {
 namespace BSISoundCategoryUtils {
 enum FadeType : int;
+}
 
+namespace BSISoundCategoryUtils {
 // src: PC_PDB_2019 0x1404be160
 bool IsExclusiveFadeType(FadeType aeType)
 {
     return aeType <= 0x2u;
 }
 }
-}   // namespace f4m_1404be160
 
 // @f4 0x1404be170
 namespace f4m_1404be170 {

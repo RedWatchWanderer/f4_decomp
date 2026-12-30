@@ -352,29 +352,16 @@ float FUN_1421d8210(Holder_1421d8210* holder)
 }   // namespace f4m_1421d8210
 
 // @f4 0x1421d8230
-namespace f4m_1421d8230 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-struct StrokeGenerator;
-struct ToleranceParams;
-
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-    virtual bool HitTestShape(Matrix2x4<float> const& m, float x, float y, float morphRatio, StrokeGenerator* gen, const ToleranceParams* tol) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1421d8230
-bool MeshProvider::HitTestShape(Matrix2x4<float> const& m, float x, float y, float morphRatio, StrokeGenerator* gen, const ToleranceParams* tol) const
+bool MeshProvider::HitTestShape(
+    Matrix2x4<float> const& m, float x, float y, float morphRatio, StrokeGenerator* gen, const ToleranceParams* tol) const
 {
     return false;
 }
 }
 }
-}   // namespace f4m_1421d8230
 
 // @f4 0x1421d8240
 namespace f4m_1421d8240 {

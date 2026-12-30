@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <windows.h>
+#include "Scaleform_Render_ContextImpl_EntryPage.h"
+#include "Scaleform_Render_ContextImpl_EntryPageBase.h"
 #include "Scaleform_Render_ContextImpl_EntryRef.h"
 #include "Scaleform_Render_ContextImpl_RenderNotify.h"
 
@@ -190,27 +192,9 @@ void FUN_14213f610(int64_t argument1)
 }   // namespace f4m_14213f610
 
 // @f4 0x14213f640
-namespace f4m_14213f640 {
-namespace Scaleform {
-namespace Render {
-template <class T, int U>
-class PagedItemBuffer;
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class Context;
-class EntryChange;
-
-class RenderNotify
-{
-public:
-    virtual ~RenderNotify();
-    virtual void EntryChanges(Context&, Scaleform::Render::PagedItemBuffer<EntryChange,63>&, bool);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14213f640
 void RenderNotify::EntryChanges(Context&, Scaleform::Render::PagedItemBuffer<EntryChange,63>&, bool)
 {
@@ -218,7 +202,6 @@ void RenderNotify::EntryChanges(Context&, Scaleform::Render::PagedItemBuffer<Ent
 }
 }
 }
-}   // namespace f4m_14213f640
 
 // @f4 0x14213f650
 namespace Scaleform {
@@ -480,30 +463,9 @@ int FUN_14213f930(Obj_14213f930* p)
 }   // namespace f4m_14213f930
 
 // @f4 0x14213f940
-namespace f4m_14213f940 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-struct SnapshotPage;
-
-struct EntryPageBase
-{
-    char pad00[0x28];
-    SnapshotPage* pDisplaySnapshotPage;   // 0x28
-};
-
-struct EntryPage : public EntryPageBase
-{
-};
-
-class EntryRef
-{
-public:
-    SnapshotPage* GetDisplaySnapshotPage() const;
-
-    EntryPage* pPage;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14213f940
 SnapshotPage* EntryRef::GetDisplaySnapshotPage() const
 {
@@ -512,7 +474,6 @@ SnapshotPage* EntryRef::GetDisplaySnapshotPage() const
 }
 }
 }
-}   // namespace f4m_14213f940
 
 // @f4 0x14213f950
 namespace f4m_14213f950 {
@@ -1078,30 +1039,9 @@ int Obj_14213faf0::FUN_14213faf0()
 }   // namespace f4m_14213faf0
 
 // @f4 0x14213fb00
-namespace f4m_14213fb00 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-class Snapshot;
-
-struct EntryPageBase
-{
-    char pad00[0x18];
-    Snapshot* pSnapshot;   // 0x18
-};
-
-struct EntryPage : public EntryPageBase
-{
-};
-
-class EntryRef
-{
-public:
-    Snapshot* GetSnapshot() const;
-
-    EntryPage* pPage;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14213fb00
 Snapshot* EntryRef::GetSnapshot() const
 {
@@ -1110,33 +1050,11 @@ Snapshot* EntryRef::GetSnapshot() const
 }
 }
 }
-}   // namespace f4m_14213fb00
 
 // @f4 0x14213fb10
-namespace f4m_14213fb10 {
 namespace Scaleform {
 namespace Render {
 namespace ContextImpl {
-struct SnapshotPage;
-
-struct EntryPageBase
-{
-    char pad00[0x20];
-    SnapshotPage* pSnapshotPage;   // 0x20
-};
-
-struct EntryPage : public EntryPageBase
-{
-};
-
-class EntryRef
-{
-public:
-    SnapshotPage* GetSnapshotPage() const;
-
-    EntryPage* pPage;   // 0x0
-};
-
 // src: PC_PDB_2019 0x14213fb10
 SnapshotPage* EntryRef::GetSnapshotPage() const
 {
@@ -1145,7 +1063,6 @@ SnapshotPage* EntryRef::GetSnapshotPage() const
 }
 }
 }
-}   // namespace f4m_14213fb10
 
 // @f4 0x14213fb20
 namespace f4m_14213fb20 {

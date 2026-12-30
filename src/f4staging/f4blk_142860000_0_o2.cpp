@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "BSComputeShader.h"
+#include "BSMTAManager_MODE.h"
 
 // @f4 0x1428600e0
 namespace f4m_1428600e0 {
@@ -180,14 +181,12 @@ void KillSDM()
 }
 
 // @f4 0x1428603b0
-namespace f4m_1428603b0 {
 namespace BSDFDecals_Compute {
 // src: PC_PDB_2019 0x1428603b0
 void CompileShaders()
 {
 }
 }
-}   // namespace f4m_1428603b0
 
 // @f4 0x1428603c0
 namespace f4m_1428603c0 {
@@ -309,14 +308,12 @@ void KillSDM()
 }
 
 // @f4 0x142860560
-namespace f4m_142860560 {
 namespace BSSkinnedDecalCompute {
 // src: PC_PDB_2019 0x142860560
 void CompileShaders()
 {
 }
 }
-}   // namespace f4m_142860560
 
 // @f4 0x142860570
 namespace f4m_142860570 {
@@ -331,7 +328,6 @@ void FUN_142860570(char v)
 }   // namespace f4m_142860570
 
 // @f4 0x142860580
-namespace f4m_142860580 {
 extern bool DAT_146723a40;   // BSMTAManager::Enabled
 
 namespace BSMTAManager {
@@ -341,14 +337,8 @@ bool QEnabled()
     return DAT_146723a40;
 }
 }
-}   // namespace f4m_142860580
 
 // @f4 0x142860590
-namespace f4m_142860590 {
-namespace BSMTAManager {
-enum MODE { MODE_IDLE, MODE_COLLECT, MODE_EXECUTE, MODE_FINISH };
-}
-
 extern BSMTAManager::MODE DAT_146723a44;   // BSMTAManager::Mode
 
 namespace BSMTAManager {
@@ -358,14 +348,8 @@ bool QIsCollecting()
     return DAT_146723a44 == MODE_COLLECT;
 }
 }
-}   // namespace f4m_142860590
 
 // @f4 0x1428605b0
-namespace f4m_1428605b0 {
-namespace BSMTAManager {
-enum MODE { MODE_IDLE, MODE_COLLECT, MODE_EXECUTE, MODE_FINISH };
-}
-
 extern BSMTAManager::MODE DAT_146723a44;   // BSMTAManager::Mode
 
 namespace BSMTAManager {
@@ -375,14 +359,8 @@ bool QIsExecuting()
     return DAT_146723a44 == MODE_EXECUTE;
 }
 }
-}   // namespace f4m_1428605b0
 
 // @f4 0x1428605d0
-namespace f4m_1428605d0 {
-namespace BSMTAManager {
-enum MODE { MODE_IDLE, MODE_COLLECT, MODE_EXECUTE, MODE_FINISH };
-}
-
 extern BSMTAManager::MODE DAT_146723a44;   // BSMTAManager::Mode
 
 namespace BSMTAManager {
@@ -392,7 +370,6 @@ bool QIsIdle()
     return DAT_146723a44 == MODE_IDLE;
 }
 }
-}   // namespace f4m_1428605d0
 
 // @f4 0x1428605f0
 namespace f4m_1428605f0 {

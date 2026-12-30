@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hkDisplayCylinder.h"
 #include "hkMemoryMeshBody.h"
 
 // @f4 0x141aab010
@@ -531,24 +532,12 @@ void FUN_141aabd90(Object4* apArg1)
 }   // namespace f4m_141aabd90
 
 // @f4 0x141aabe30
-namespace f4m_141aabe30 {
-template <class T>
-class hkArrayBase;
-class hkMemoryAllocator;
 class hkVector4f;
-
-class hkDisplayCylinder
-{
-public:
-    virtual ~hkDisplayCylinder();
-    virtual void getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a);   // slot 5 in the game
-};
 
 // src: PC_PDB_2019 0x141aabe30
 void hkDisplayCylinder::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a)
 {
 }
-}   // namespace f4m_141aabe30
 
 // @f4 0x141aabe40
 namespace f4m_141aabe40 {

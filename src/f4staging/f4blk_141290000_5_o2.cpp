@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "Interface3D_Renderer.h"
 #include "Inventory3DManager.h"
+#include "nsInventory3DManager_NewInventoryMenuItemLoadTask.h"
 
 // @f4 0x141295090
 namespace f4m_141295090 {
@@ -553,27 +554,13 @@ bool Inventory3DManager::QActive() const
 }
 
 // @f4 0x1412957d0
-namespace f4m_1412957d0 {
-class TESBoundObject;
-
 namespace nsInventory3DManager {
-class NewInventoryMenuItemLoadTask
-{
-public:
-    virtual ~NewInventoryMenuItemLoadTask();
-    TESBoundObject* QBound() const;
-
-    char pad08[0xd0];
-    TESBoundObject* pBound;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x1412957d0
 TESBoundObject* NewInventoryMenuItemLoadTask::QBound() const
 {
     return pBound;
 }
 }
-}   // namespace f4m_1412957d0
 
 // @f4 0x1412957e0
 namespace f4m_1412957e0 {

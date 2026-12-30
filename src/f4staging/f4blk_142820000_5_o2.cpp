@@ -91,7 +91,6 @@ ShaderDefine* FUN_142825260(unsigned technique, ShaderDefine* defines)
 }   // namespace f4m_142825260
 
 // @f4 0x142825470
-namespace f4m_142825470 {
 namespace BSGrassShaderMacros {
 // src: PC_PDB_2019 0x142825470
 unsigned int GetVertexShaderID(unsigned int auiID)
@@ -99,10 +98,8 @@ unsigned int GetVertexShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_142825470
 
 // @f4 0x142825480
-namespace f4m_142825480 {
 namespace BSGrassShaderMacros {
 // src: PC_PDB_2019 0x142825480
 unsigned int GetPixelShaderID(unsigned int auiID)
@@ -110,7 +107,6 @@ unsigned int GetPixelShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_142825480
 
 // @f4 0x142825490
 namespace f4m_142825490 {

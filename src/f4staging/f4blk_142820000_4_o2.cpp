@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSDFLightShader.h"
+#include "BSShaderAccumulator.h"
+#include "BSShaderManager.h"
 #include "FindBloodDecalGeometryVisitor.h"
 
 // @f4 0x142824090
@@ -1065,29 +1067,11 @@ void* FUN_142824b90(Object_142824b90* object, uint32_t index)
 }   // namespace f4m_142824b90
 
 // @f4 0x142824ba0
-namespace f4m_142824ba0 {
-class BSShaderManager
-{
-public:
-    enum etRenderMode : int;
-};
-
-class BSShaderAccumulator
-{
-public:
-    virtual ~BSShaderAccumulator();
-    BSShaderManager::etRenderMode GetRenderMode();
-
-    char pad08[0x558];
-    BSShaderManager::etRenderMode eRenderMode;   // 0x560
-};
-
 // src: PC_PDB_2019 0x142824ba0
 BSShaderManager::etRenderMode BSShaderAccumulator::GetRenderMode()
 {
     return eRenderMode;
 }
-}   // namespace f4m_142824ba0
 
 // @f4 0x142824bb0
 namespace f4m_142824bb0 {

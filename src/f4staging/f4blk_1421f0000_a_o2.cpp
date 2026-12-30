@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include <windows.h>
+#include "Scaleform_GFx_GFxMovieDefImplKeyInterface.h"
+#include "Scaleform_GFx_ResourceKey.h"
 
 // @f4 0x1421fa3f0
 namespace f4m_1421fa3f0 {
@@ -1189,22 +1191,8 @@ ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const 
 }   // namespace f4m_1421fadc0
 
 // @f4 0x1421fadd0
-namespace f4m_1421fadd0 {
 namespace Scaleform {
 namespace GFx {
-class ResourceKey
-{
-public:
-    enum KeyType { Key_None, Key_Unique, Key_File, Key_Gradient, Key_SubImage };
-};
-
-class GFxMovieDefImplKeyInterface
-{
-public:
-    virtual ~GFxMovieDefImplKeyInterface();
-    virtual ResourceKey::KeyType GetKeyType(void* hdata) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1421fadd0
 ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const
 {
@@ -1212,7 +1200,6 @@ ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const
 }
 }
 }
-}   // namespace f4m_1421fadd0
 
 // @f4 0x1421fae70
 namespace f4m_1421fae70 {

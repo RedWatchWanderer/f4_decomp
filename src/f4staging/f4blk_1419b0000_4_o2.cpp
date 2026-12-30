@@ -101,27 +101,13 @@ const hkClass& hkbFootIkDriverInfo::staticClass()
 }
 
 // @f4 0x1419b4080
-namespace f4m_1419b4080 {
-class hkClass;
-
 extern const hkClass DAT_145b091c0;   // hkbFootIkDriverInfoLegClass
-
-class hkbFootIkDriverInfo
-{
-public:
-    struct Leg
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x1419b4080
 const hkClass& hkbFootIkDriverInfo::Leg::staticClass()
 {
     return DAT_145b091c0;
 }
-}   // namespace f4m_1419b4080
 
 // @f4 0x1419b4090
 namespace f4m_1419b4090 {
@@ -564,27 +550,13 @@ const hkClass& hkbCharacterStringData::staticClass()
 }
 
 // @f4 0x1419b4490
-namespace f4m_1419b4490 {
-class hkClass;
-
 extern const hkClass DAT_145b09310;   // hkbCharacterStringDataFileNameMeshNamePairClass
-
-class hkbCharacterStringData
-{
-public:
-    struct FileNameMeshNamePair
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x1419b4490
 const hkClass& hkbCharacterStringData::FileNameMeshNamePair::staticClass()
 {
     return DAT_145b09310;
 }
-}   // namespace f4m_1419b4490
 
 // @f4 0x1419b44a0
 namespace f4m_1419b44a0 {

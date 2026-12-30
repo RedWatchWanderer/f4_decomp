@@ -1,5 +1,7 @@
 // Sky
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiColorA.h"
@@ -9,11 +11,14 @@ class Atmosphere;
 class BGSArtObject;
 class BGSLightingTemplate;
 class BGSLoadGameBuffer;
+template <class T>
+class BSSimpleList;
 class Clouds;
 class ImageSpaceModifierInstanceForm;
 class Moon;
 class Precipitation;
 class ReferenceEffect;
+class SkySound;
 class Stars;
 class Sun;
 class TESClimate;
@@ -23,6 +28,9 @@ class TESWeather;
 
 class Sky
 {
+public:
+    enum SKY_MODE : int;
+
 private:
     virtual ~Sky();   // slot 0
 
@@ -83,7 +91,8 @@ protected:
     float fCurrentWeatherPct;   // 0x360
     float fLastWindDirection;   // 0x364
     float fLastWindDirectionRange;   // 0x368
-    char pad36C[0xc];
+    Sky::SKY_MODE eMode;   // 0x36C
+    BSSimpleList<SkySound*>* pSkySoundList;   // 0x370
     float fFlash;   // 0x378
     char pad37C[0x4];
     unsigned __int64 uiFlashTime;   // 0x380

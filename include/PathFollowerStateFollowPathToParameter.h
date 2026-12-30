@@ -1,6 +1,6 @@
 // PathFollowerStateFollowPathToParameter
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "IPathFollowerState.h"
@@ -10,13 +10,14 @@ class BSPathingStreamRead;
 class BSPathingStreamWrite;
 struct ICheckEndReachedFunctor;
 struct ICheckEndReachedFunctorMapper;
+class MovementPlannerAgentReturnDataSmallDelta;
+struct MovementTweenerAgentOutputData;
 struct PathFollowerStateUpdateData;
 
 class PathFollowerStateFollowPathToParameter : public IPathFollowerState
 {
 public:
-    // IPathFollowerState::PATH_FOLLOWER_STATE_RESULT Update(const PathFollowerStateUpdateData &, MovementPlannerAgentReturnDataSmallDelta &, MovementTweenerAgentOutputData &)
-    virtual void slot1();   // slot 1
+    virtual IPathFollowerState::PATH_FOLLOWER_STATE_RESULT Update(const PathFollowerStateUpdateData&, MovementPlannerAgentReturnDataSmallDelta&, MovementTweenerAgentOutputData&);   // slot 1
     virtual void SaveGame(BSPathingStreamWrite&, const ICheckEndReachedFunctorMapper&) const;   // slot 2
     virtual void LoadGame(BSPathingStreamRead&, const ICheckEndReachedFunctorMapper&);   // slot 3
 

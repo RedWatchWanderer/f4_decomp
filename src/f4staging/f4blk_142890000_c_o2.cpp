@@ -600,7 +600,6 @@ namespace BSDFCompositeShaderEnvmapAccumulator
 }   // namespace f4m_14289cb60
 
 // @f4 0x14289cc80
-namespace f4m_14289cc80 {
 namespace BSGraphics {
 class Texture;
 }
@@ -614,7 +613,6 @@ BSGraphics::Texture* GetTextureArray()
     return DAT_1467330f0;
 }
 }
-}   // namespace f4m_14289cc80
 
 // @f4 0x14289cc90
 namespace f4m_14289cc90 {

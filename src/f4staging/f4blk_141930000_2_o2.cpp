@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <time.h>
 #include <intrin.h>
+#include "hkVariantDataUtil.h"
 
 // @f4 0x1419322e0
 namespace f4m_1419322e0 {
@@ -352,23 +353,6 @@ void __cdecl hkVariantDataUtil::setInt( hkClassMember::Type type, void* data, hk
 }   // namespace f4m_1419327c0
 
 // @f4 0x141932840
-namespace f4m_141932840 {
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_ENUM = 24,
-        TYPE_FLAGS = 31,
-    };   // only the values used here
-};
-
-struct hkVariantDataUtil
-{
-    static void setInt(hkClassMember::Type, void*, __int64);
-    static void setInt(hkClassMember::Type type, hkClassMember::Type subType, void* data, __int64 value);
-};
-
 // src: PC_PDB_2019 0x141932840
 void hkVariantDataUtil::setInt(hkClassMember::Type type, hkClassMember::Type subType, void* data, __int64 value)
 {
@@ -377,7 +361,6 @@ void hkVariantDataUtil::setInt(hkClassMember::Type type, hkClassMember::Type sub
     else
         hkVariantDataUtil::setInt(type, data, value);
 }
-}   // namespace f4m_141932840
 
 // @f4 0x141932870
 namespace f4m_141932870 {

@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "Scaleform_Render_BlurFilterImpl.h"
+#include "Scaleform_Render_CacheAsBitmapFilter.h"
+#include "Scaleform_Render_ColorMatrixFilter.h"
+#include "Scaleform_Render_DisplacementMapFilter.h"
 
 // @f4 0x1423280a0
 namespace f4m_1423280a0 {
@@ -292,16 +296,8 @@ extern "C" bool FUN_142328340(void* arg1, void* arg2, uint8_t arg3, uint8_t arg4
 }   // namespace f4m_142328340
 
 // @f4 0x142328350
-namespace f4m_142328350 {
 namespace Scaleform {
 namespace Render {
-class BlurFilterImpl
-{
-public:
-    virtual ~BlurFilterImpl();
-    virtual bool CanCacheAcrossTransform(bool deltaTrans, bool deltaRot, bool deltaScale) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142328350
 bool BlurFilterImpl::CanCacheAcrossTransform(bool deltaTrans, bool deltaRot, bool deltaScale) const
 {
@@ -309,19 +305,10 @@ bool BlurFilterImpl::CanCacheAcrossTransform(bool deltaTrans, bool deltaRot, boo
 }
 }
 }
-}   // namespace f4m_142328350
 
 // @f4 0x142328360
-namespace f4m_142328360 {
 namespace Scaleform {
 namespace Render {
-class CacheAsBitmapFilter
-{
-public:
-    virtual ~CacheAsBitmapFilter();
-    virtual bool CanCacheAcrossTransform(bool, bool, bool deltaScale) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142328360
 bool CacheAsBitmapFilter::CanCacheAcrossTransform(bool, bool, bool deltaScale) const
 {
@@ -329,19 +316,10 @@ bool CacheAsBitmapFilter::CanCacheAcrossTransform(bool, bool, bool deltaScale) c
 }
 }
 }
-}   // namespace f4m_142328360
 
 // @f4 0x142328370
-namespace f4m_142328370 {
 namespace Scaleform {
 namespace Render {
-class ColorMatrixFilter
-{
-public:
-    virtual ~ColorMatrixFilter();
-    virtual bool CanCacheAcrossTransform(bool, bool, bool deltaScale) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142328370
 bool ColorMatrixFilter::CanCacheAcrossTransform(bool, bool, bool deltaScale) const
 {
@@ -349,19 +327,10 @@ bool ColorMatrixFilter::CanCacheAcrossTransform(bool, bool, bool deltaScale) con
 }
 }
 }
-}   // namespace f4m_142328370
 
 // @f4 0x142328380
-namespace f4m_142328380 {
 namespace Scaleform {
 namespace Render {
-class DisplacementMapFilter
-{
-public:
-    virtual ~DisplacementMapFilter();
-    virtual bool CanCacheAcrossTransform(bool, bool, bool deltaScale) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142328380
 bool DisplacementMapFilter::CanCacheAcrossTransform(bool, bool, bool deltaScale) const
 {
@@ -369,7 +338,6 @@ bool DisplacementMapFilter::CanCacheAcrossTransform(bool, bool, bool deltaScale)
 }
 }
 }
-}   // namespace f4m_142328380
 
 // @f4 0x142328390
 namespace f4m_142328390 {
@@ -869,16 +837,8 @@ unsigned char FUN_142328d30(Object* apThis)
 }   // namespace f4m_142328d30
 
 // @f4 0x142328d60
-namespace f4m_142328d60 {
 namespace Scaleform {
 namespace Render {
-class CacheAsBitmapFilter
-{
-public:
-    virtual ~CacheAsBitmapFilter();
-    virtual bool IsContributing() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142328d60
 bool CacheAsBitmapFilter::IsContributing() const
 {
@@ -886,7 +846,6 @@ bool CacheAsBitmapFilter::IsContributing() const
 }
 }
 }
-}   // namespace f4m_142328d60
 
 // @f4 0x142328d70
 namespace f4m_142328d70 {
@@ -902,16 +861,8 @@ bool FUN_142328d70(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 }   // namespace f4m_142328d70
 
 // @f4 0x142328da0
-namespace f4m_142328da0 {
 namespace Scaleform {
 namespace Render {
-class DisplacementMapFilter
-{
-public:
-    virtual ~DisplacementMapFilter();
-    virtual bool IsContributing() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142328da0
 bool DisplacementMapFilter::IsContributing() const
 {
@@ -919,7 +870,6 @@ bool DisplacementMapFilter::IsContributing() const
 }
 }
 }
-}   // namespace f4m_142328da0
 
 // @f4 0x142328db0
 namespace f4m_142328db0 {

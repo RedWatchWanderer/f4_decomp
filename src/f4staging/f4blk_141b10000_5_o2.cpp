@@ -884,7 +884,6 @@ void FUN_141b15cd0(Object* object)
 }   // namespace f4m_141b15cd0
 
 // @f4 0x141b15d70
-namespace f4m_141b15d70 {
 enum WARNING_TYPES : int;
 
 namespace BSCoreMessage {
@@ -893,20 +892,16 @@ void DoWarning(WARNING_TYPES aeContext, const char* apMessage, char* const& arLi
 {
 }
 }
-}   // namespace f4m_141b15d70
 
 // @f4 0x141b15d80
-namespace f4m_141b15d80 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15d80
 void Warning(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15d80
 
 // @f4 0x141b15da0
-namespace f4m_141b15da0 {
 enum WARNING_TYPES : int;
 
 namespace BSCoreMessage {
@@ -915,124 +910,101 @@ void Warning(WARNING_TYPES, const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15da0
 
 // @f4 0x141b15dc0
-namespace f4m_141b15dc0 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15dc0
 void Assert(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15dc0
 
 // @f4 0x141b15de0
-namespace f4m_141b15de0 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15de0
 void Assert(const char*, unsigned int, const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15de0
 
 // @f4 0x141b15df0
-namespace f4m_141b15df0 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15df0
 void DoAssert(const char* apFileName, unsigned int aiLineNumber, const char* apMessage, char* const& arList)
 {
 }
 }
-}   // namespace f4m_141b15df0
 
 // @f4 0x141b15e00
-namespace f4m_141b15e00 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15e00
 void Error(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15e00
 
 // @f4 0x141b15e20
-namespace f4m_141b15e20 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15e20
 void MemWarning(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15e20
 
 // @f4 0x141b15e40
-namespace f4m_141b15e40 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15e40
 void ProgramFlow(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15e40
 
 // @f4 0x141b15e60
-namespace f4m_141b15e60 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15e60
 void InitializationFlow(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15e60
 
 // @f4 0x141b15e80
-namespace f4m_141b15e80 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15e80
 void CrashTrace(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15e80
 
 // @f4 0x141b15ea0
-namespace f4m_141b15ea0 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15ea0
 void DebugString(const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15ea0
 
 // @f4 0x141b15ec0
-namespace f4m_141b15ec0 {
 namespace BSCoreMessage {
 enum MessageEventType : int;
+}
 
+namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15ec0
 void Message(MessageEventType, const char*, ...)
 {
 }
 }
-}   // namespace f4m_141b15ec0
 
 // @f4 0x141b15ee0
-namespace f4m_141b15ee0 {
 namespace BSCoreMessage {
 // src: PC_PDB_2019 0x141b15ee0
 void Command(const char* apMessage, unsigned __int64 aParam0, unsigned __int64 aParam1, unsigned __int64 aParam2)
 {
 }
 }
-}   // namespace f4m_141b15ee0
 
 // @f4 0x141b15ef0
-namespace f4m_141b15ef0 {
 enum WARNING_TYPES : int;
-
 extern unsigned char DAT_145b5b720[];   // BSCoreMessage::bWarningDisabledA
 
 namespace BSCoreMessage {
@@ -1042,7 +1014,6 @@ void SetWarningDisabled(WARNING_TYPES aeType, bool abTF)
     DAT_145b5b720[aeType] = abTF;
 }
 }
-}   // namespace f4m_141b15ef0
 
 // @f4 0x141b15f10
 namespace f4m_141b15f10 {
@@ -1057,7 +1028,6 @@ unsigned char FUN_141b15f10(int a_slot)
 }   // namespace f4m_141b15f10
 
 // @f4 0x141b15f30
-namespace f4m_141b15f30 {
 extern bool DAT_145b5b718;   // BSCoreMessage::bConvertMessageNewlines
 
 namespace BSCoreMessage {
@@ -1067,7 +1037,6 @@ void SetConvertNewlineMessages(bool abSet)
     DAT_145b5b718 = abSet;
 }
 }
-}   // namespace f4m_141b15f30
 
 // @f4 0x141b15f40
 namespace f4m_141b15f40 {

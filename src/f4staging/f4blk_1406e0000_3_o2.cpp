@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSProcedureGuardExecState.h"
 #include "GuardUtils_FindActorToWarn.h"
 
 // @f4 0x1406e3010
@@ -1238,25 +1239,11 @@ Actor* FindActorToWarn::QActorToWarn() const
 }
 
 // @f4 0x1406e3c90
-namespace f4m_1406e3c90 {
-class IAIWorldLocation;
-
-class BGSProcedureGuardExecState
-{
-public:
-    virtual ~BGSProcedureGuardExecState();
-    const IAIWorldLocation* QAttackImmediatelyArea() const;
-
-    char pad08[0x10];
-    const IAIWorldLocation* pAttackImmediatelyArea;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1406e3c90
 const IAIWorldLocation* BGSProcedureGuardExecState::QAttackImmediatelyArea() const
 {
     return pAttackImmediatelyArea;
 }
-}   // namespace f4m_1406e3c90
 
 // @f4 0x1406e3ca0
 namespace f4m_1406e3ca0 {
@@ -1472,45 +1459,18 @@ void* FUN_1406e3da0()
 }   // namespace f4m_1406e3da0
 
 // @f4 0x1406e3db0
-namespace f4m_1406e3db0 {
-class IAIWorldLocation;
-
-class BGSProcedureGuardExecState
-{
-public:
-    virtual ~BGSProcedureGuardExecState();
-    const IAIWorldLocation* QWarnAndAttackArea() const;
-
-    char pad08[0x8];
-    const IAIWorldLocation* pWarnAndAttackArea;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406e3db0
 const IAIWorldLocation* BGSProcedureGuardExecState::QWarnAndAttackArea() const
 {
     return pWarnAndAttackArea;
 }
-}   // namespace f4m_1406e3db0
 
 // @f4 0x1406e3dc0
-namespace f4m_1406e3dc0 {
-class IAIWorldLocation;
-
-class BGSProcedureGuardExecState
-{
-public:
-    virtual ~BGSProcedureGuardExecState();
-    const IAIWorldLocation* QWarnOnlyArea() const;
-
-    const IAIWorldLocation* pWarnOnlyArea;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1406e3dc0
 const IAIWorldLocation* BGSProcedureGuardExecState::QWarnOnlyArea() const
 {
     return pWarnOnlyArea;
 }
-}   // namespace f4m_1406e3dc0
 
 // @f4 0x1406e3dd0
 namespace f4m_1406e3dd0 {

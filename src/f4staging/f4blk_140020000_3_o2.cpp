@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSCRC32_ForceCaseMode.h"
 #include "MovementParameters.h"
 
 // @f4 0x140023030
@@ -240,18 +241,7 @@ NiPoint3 BSNavmesh::GetCenter(uint16_t ausTriangle) const
 }   // namespace f4m_1400232b0
 
 // @f4 0x140023350
-namespace f4m_140023350 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
 extern uint32_t DAT_1458ceaf0;
-
-class MovementParameters
-{
-public:
-    static unsigned int GetClassType();
-};
 
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
@@ -266,7 +256,6 @@ unsigned int MovementParameters::GetClassType()
     }
     return DAT_1458ceaf0;
 }
-}   // namespace f4m_140023350
 
 // @f4 0x1400233e0
 namespace f4m_1400233e0 {

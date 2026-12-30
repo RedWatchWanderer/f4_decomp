@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSShapeConstructor.h"
 
 // @f4 0x141d03010
 namespace f4m_141d03010 {
@@ -900,22 +901,9 @@ BSShapeConstructor::~BSShapeConstructor()
 }   // namespace f4m_141d03be0
 
 // @f4 0x141d03c00
-namespace f4m_141d03c00 {
-template <class T>
-class BSScrapArray;
-class NiColorA;
-class NiPoint3;
-
-class BSShapeConstructor
-{
-public:
-    virtual ~BSShapeConstructor();
-    virtual bool CreateTriangleData(BSScrapArray<NiPoint3>&, BSScrapArray<NiColorA>&, BSScrapArray<unsigned short>&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141d03c00
 bool BSShapeConstructor::CreateTriangleData(BSScrapArray<NiPoint3>&, BSScrapArray<NiColorA>&, BSScrapArray<unsigned short>&)
 {
     return false;
 }
-}   // namespace f4m_141d03c00
+

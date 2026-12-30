@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Instances_fl_display_BitmapData.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher.h"
 
 
 // @f4 0x142264080
@@ -1223,52 +1228,11 @@ void Stage::widthSet(const Value&, double)
 }   // namespace f4m_142264ee0
 
 // @f4 0x142264f10
-namespace f4m_142264f10 {
-namespace Scaleform {
-namespace GFx {
-class ASString;
-}
-}
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl_events {
-class EventDispatcher
-{
-public:
-    void willTrigger(bool& result, const Scaleform::GFx::ASString& type);
-};
-}
-}
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class DisplayObject : public Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher
-{
-};
-
-class InteractiveObject : public DisplayObject
-{
-};
-
-class DisplayObjectContainer : public InteractiveObject
-{
-};
-
-class Stage : public DisplayObjectContainer
-{
-public:
-    void willTrigger(bool& result, const Scaleform::GFx::ASString& type);
-};
-
 // src: PC_PDB_2019 0x142264f10
 void Stage::willTrigger(bool& result, const Scaleform::GFx::ASString& type)
 {
@@ -1279,7 +1243,6 @@ void Stage::willTrigger(bool& result, const Scaleform::GFx::ASString& type)
 }
 }
 }
-}   // namespace f4m_142264f10
 
 // @f4 0x142264f20
 namespace f4m_142264f20 {

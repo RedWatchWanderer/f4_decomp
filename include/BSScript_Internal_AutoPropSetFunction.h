@@ -1,6 +1,7 @@
 // BSScript::Internal::AutoPropSetFunction
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -26,8 +27,7 @@ public:
     virtual bool GetIsNative() const;   // slot 8
     virtual bool GetIsStatic() const;   // slot 9
     virtual bool GetIsEmpty() const;   // slot 10
-    // BSScript::IFunction::FunctionType GetFunctionType(void) const
-    virtual void slot11() const;   // slot 11
+    virtual BSScript::IFunction::FunctionType GetFunctionType() const;   // slot 11
     virtual unsigned int GetUserFlags() const;   // slot 12
     virtual const BSFixedString& GetDocString() const;   // slot 13
     virtual void InsertLocals(BSScript::StackFrame&) const;   // slot 14

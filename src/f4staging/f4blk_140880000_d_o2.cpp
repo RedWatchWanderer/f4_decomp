@@ -12,6 +12,7 @@
 #include "CombatGroup.h"
 #include "CombatInventory.h"
 #include "CombatInventoryItemSlot.h"
+#include "CombatProjectileAimController.h"
 
 // @f4 0x14088d010
 namespace f4m_14088d010 {
@@ -757,23 +758,11 @@ void* FUN_14088d900(MemberOwner80* owner)
 }   // namespace f4m_14088d900
 
 // @f4 0x14088d910
-namespace f4m_14088d910 {
-class CombatProjectileAimController
-{
-public:
-    virtual ~CombatProjectileAimController();
-    float QImpactTime() const;
-
-    char pad08[0x9c];
-    float fImpactTime;   // 0xA4
-};
-
 // src: PC_PDB_2019 0x14088d910
 float CombatProjectileAimController::QImpactTime() const
 {
     return fImpactTime;
 }
-}   // namespace f4m_14088d910
 
 // @f4 0x14088d920
 namespace f4m_14088d920 {

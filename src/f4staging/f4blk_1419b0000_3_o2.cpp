@@ -932,50 +932,22 @@ const hkClass& hkaSkeleton::staticClass()
 }
 
 // @f4 0x1419b3bd0
-namespace f4m_1419b3bd0 {
-class hkClass;
-
 extern const hkClass DAT_145b08e90;   // hkaSkeletonLocalFrameOnBoneClass
-
-class hkaSkeleton
-{
-public:
-    struct LocalFrameOnBone
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x1419b3bd0
 const hkClass& hkaSkeleton::LocalFrameOnBone::staticClass()
 {
     return DAT_145b08e90;
 }
-}   // namespace f4m_1419b3bd0
 
 // @f4 0x1419b3be0
-namespace f4m_1419b3be0 {
-class hkClass;
-
 extern const hkClass DAT_145b08ee0;   // hkaSkeletonPartitionClass
-
-class hkaSkeleton
-{
-public:
-    struct Partition
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x1419b3be0
 const hkClass& hkaSkeleton::Partition::staticClass()
 {
     return DAT_145b08ee0;
 }
-}   // namespace f4m_1419b3be0
 
 // @f4 0x1419b3bf0
 namespace f4m_1419b3bf0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSAIWorldLocationRefRadius.h"
 
 // @f4 0x14000c140
 namespace f4m_14000c140 {
@@ -163,23 +164,11 @@ void* FUN_14000c400(void* object, uint32_t flags)
 }   // namespace f4m_14000c400
 
 // @f4 0x14000c470
-namespace f4m_14000c470 {
-class BGSAIWorldLocationRefRadius
-{
-public:
-    virtual ~BGSAIWorldLocationRefRadius();
-    virtual float GetRadius() const;   // slot 11 in the game
-
-    char pad08[0x4];
-    float fRadius;   // 0xC
-};
-
 // src: PC_PDB_2019 0x14000c470
 float BGSAIWorldLocationRefRadius::GetRadius() const
 {
     return fRadius;
 }
-}   // namespace f4m_14000c470
 
 // @f4 0x14000c480
 namespace f4m_14000c480 {

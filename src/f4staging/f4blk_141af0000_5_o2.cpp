@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "BSAudioListener.h"
 #include "BSNullImplAudioListener.h"
+#include "BSXAudio2DataSrc.h"
 #include "NiPoint3.h"
 
 // @f4 0x141af5010
@@ -802,28 +803,11 @@ void FUN_141af5ab0()
 }   // namespace f4m_141af5ab0
 
 // @f4 0x141af5da0
-namespace f4m_141af5da0 {
-class BSXAudio2DataSrc
-{
-public:
-    struct XAud2SoundBuffer
-    {
-        unsigned int uiSize;   // 0x0
-    };
-
-    virtual ~BSXAudio2DataSrc();
-    virtual unsigned int GetStorageSize() const;   // slot 1 in the game
-
-    char pad08[0xc0];
-    BSXAudio2DataSrc::XAud2SoundBuffer LeadBuff;   // 0xC8
-};
-
 // src: PC_PDB_2019 0x141af5da0
 unsigned int BSXAudio2DataSrc::GetStorageSize() const
 {
     return LeadBuff.uiSize;
 }
-}   // namespace f4m_141af5da0
 
 // @f4 0x141af5db0
 namespace f4m_141af5db0 {

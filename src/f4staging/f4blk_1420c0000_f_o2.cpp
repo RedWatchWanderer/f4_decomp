@@ -2,34 +2,16 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "Scaleform_GFx_AS3_AvmButton.h"
 #include "Scaleform_GFx_AS3_AvmDisplayObj.h"
 #include "Scaleform_GFx_AvmSpriteBase.h"
+#include "Scaleform_GFx_Button.h"
+#include "Scaleform_GFx_TextField.h"
 
 // @f4 0x1420cfb10
-namespace f4m_1420cfb10 {
-namespace Scaleform {
-namespace GFx {
-class DisplayObject;
-
-class Button
-{
-public:
-    enum ButtonState { Up, Over, Down, Hit, StatesCount };
-};
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmButton
-{
-public:
-    void SetDownStateObject(Scaleform::GFx::DisplayObject* ch);
-private:
-    void SetStateObject(Scaleform::GFx::Button::ButtonState state, Scaleform::GFx::DisplayObject* ch);
-};
-
 // src: PC_PDB_2019 0x1420cfb10
 void AvmButton::SetDownStateObject(Scaleform::GFx::DisplayObject* ch)
 {
@@ -38,7 +20,6 @@ void AvmButton::SetDownStateObject(Scaleform::GFx::DisplayObject* ch)
 }
 }
 }
-}   // namespace f4m_1420cfb10
 
 // @f4 0x1420cfb20
 namespace f4m_1420cfb20 {
@@ -298,30 +279,9 @@ void AvmSpriteBase::SetHitAreaNotify(Sprite* phitArea)
 }
 
 // @f4 0x1420cfd30
-namespace f4m_1420cfd30 {
-namespace Scaleform {
-namespace GFx {
-class DisplayObject;
-
-class Button
-{
-public:
-    enum ButtonState { Up, Over, Down, Hit, StatesCount };
-};
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmButton
-{
-public:
-    void SetHitStateObject(Scaleform::GFx::DisplayObject* ch);
-private:
-    void SetStateObject(Scaleform::GFx::Button::ButtonState state, Scaleform::GFx::DisplayObject* ch);
-};
-
 // src: PC_PDB_2019 0x1420cfd30
 void AvmButton::SetHitStateObject(Scaleform::GFx::DisplayObject* ch)
 {
@@ -330,22 +290,10 @@ void AvmButton::SetHitStateObject(Scaleform::GFx::DisplayObject* ch)
 }
 }
 }
-}   // namespace f4m_1420cfd30
 
 // @f4 0x1420cfd40
-namespace f4m_1420cfd40 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    void SetHtml(bool v);
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x1420cfd40
 void TextField::SetHtml(bool v)
 {
@@ -356,7 +304,6 @@ void TextField::SetHtml(bool v)
 }
 }
 }
-}   // namespace f4m_1420cfd40
 
 // @f4 0x1420cfd60
 namespace f4m_1420cfd60 {

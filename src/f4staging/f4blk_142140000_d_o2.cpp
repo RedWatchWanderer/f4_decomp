@@ -2,7 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <d3d11.h>
+#include "Scaleform_Render_D3D1x_RenderSync.h"
 #include "Scaleform_Render_ProfileModifier.h"
+#include "Scaleform_Render_RenderTarget.h"
+#include "Scaleform_Render_RenderTargetStatus.h"
 
 // @f4 0x14214d080
 namespace f4m_14214d080 {
@@ -407,18 +410,8 @@ Object2* FUN_14214d250(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_14214d250
 
 // @f4 0x14214d260
-namespace f4m_14214d260 {
 namespace Scaleform {
 namespace Render {
-enum RenderTargetStatus { RTS_InUse, RTS_Available, RTS_Unresolved, RTS_Lost };
-
-class RenderTarget
-{
-public:
-    virtual ~RenderTarget();
-    virtual RenderTargetStatus GetStatus() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14214d260
 RenderTargetStatus RenderTarget::GetStatus() const
 {
@@ -426,7 +419,6 @@ RenderTargetStatus RenderTarget::GetStatus() const
 }
 }
 }
-}   // namespace f4m_14214d260
 
 // @f4 0x14214d270
 namespace f4m_14214d270 {
@@ -1758,23 +1750,9 @@ bool HAL::IsRasterModeSupported(HAL::RasterModeType mode) const
 }   // namespace f4m_14214db00
 
 // @f4 0x14214db10
-namespace f4m_14214db10 {
-namespace Scaleform {
-namespace Render {
-enum FenceType : int;
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace D3D1x {
-class RenderSync
-{
-public:
-    virtual ~RenderSync();
-    virtual void KickOffFences(Scaleform::Render::FenceType waitType);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14214db10
 void RenderSync::KickOffFences(Scaleform::Render::FenceType waitType)
 {
@@ -1782,7 +1760,6 @@ void RenderSync::KickOffFences(Scaleform::Render::FenceType waitType)
 }
 }
 }
-}   // namespace f4m_14214db10
 
 // @f4 0x14214db20
 namespace f4m_14214db20 {

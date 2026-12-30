@@ -1,11 +1,12 @@
 // NiBoolInterpolator
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
+#include "NiAnimationKey.h"
 #include "NiKeyBasedInterpolator.h"
 
-class NiAnimationKey;
 class NiColorA;
 class NiObject;
 class NiObjectNET;
@@ -31,10 +32,8 @@ public:
     virtual NiBoolInterpolator* IsNiBoolInterpolator();   // slot 58
     virtual unsigned short GetKeyChannelCount() const;   // slot 60
     virtual unsigned int GetKeyCount(unsigned short) const;   // slot 61
-    // NiAnimationKey::KeyType GetKeyType(unsigned short) const
-    virtual void slot62() const;   // slot 62
-    // NiAnimationKey::KeyContent GetKeyContent(unsigned short) const
-    virtual void slot63() const;   // slot 63
+    virtual NiAnimationKey::KeyType GetKeyType(unsigned short) const;   // slot 62
+    virtual NiAnimationKey::KeyContent GetKeyContent(unsigned short) const;   // slot 63
     virtual NiAnimationKey* GetKeyArray(unsigned short) const;   // slot 64
     virtual unsigned char GetKeyStride(unsigned short) const;   // slot 65
     virtual bool GetChannelPosed(unsigned short) const;   // slot 66

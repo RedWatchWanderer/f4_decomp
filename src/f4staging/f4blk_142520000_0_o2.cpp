@@ -242,24 +242,11 @@ void NullPathBuilderTracker::TrackMessage(unsigned int, const char*, char*)
 }
 
 // @f4 0x1425205b0
-namespace f4m_1425205b0 {
-template <class T>
-class BSScrapArray;
-struct BSFastNavmeshEdgeHandle;
-struct BSFastNavmeshTriLocation;
-
-class NullPathBuilderTracker
-{
-public:
-    virtual ~NullPathBuilderTracker();
-    virtual void TrackNavmeshSearchResult(BSScrapArray<BSFastNavmeshTriLocation> const&, BSScrapArray<BSFastNavmeshEdgeHandle> const&);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1425205b0
-void NullPathBuilderTracker::TrackNavmeshSearchResult(BSScrapArray<BSFastNavmeshTriLocation> const&, BSScrapArray<BSFastNavmeshEdgeHandle> const&)
+void NullPathBuilderTracker::TrackNavmeshSearchResult(
+    BSScrapArray<BSFastNavmeshTriLocation> const&, BSScrapArray<BSFastNavmeshEdgeHandle> const&)
 {
 }
-}   // namespace f4m_1425205b0
 
 // @f4 0x1425205c0
 namespace f4m_1425205c0 {

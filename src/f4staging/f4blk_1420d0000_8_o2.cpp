@@ -2,7 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_VM.h"
 #include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_Render_Image.h"
 
 // @f4 0x1420d8010
 namespace f4m_1420d8010 {
@@ -125,20 +127,8 @@ void FUN_1420d80b0(Context_1420d80b0* context, int value)
 }   // namespace f4m_1420d80b0
 
 // @f4 0x1420d83a0
-namespace f4m_1420d83a0 {
 namespace Scaleform {
 namespace Render {
-class Image
-{
-public:
-    enum TextureLossReason { TLR_ManagerDestroyed, TLR_DeviceLost, TLR_SwappedOut };
-
-    virtual ~Image();
-    virtual void TextureLost(Image::TextureLossReason reason);   // slot 24 in the game
-protected:
-    void releaseTexture();
-};
-
 // src: PC_PDB_2019 0x1420d83a0
 void Image::TextureLost(Image::TextureLossReason reason)
 {
@@ -147,7 +137,6 @@ void Image::TextureLost(Image::TextureLossReason reason)
 }
 }
 }
-}   // namespace f4m_1420d83a0
 
 // @f4 0x1420d83b0
 namespace f4m_1420d83b0 {
@@ -218,30 +207,11 @@ void FUN_1420d83c0(Object* apArg1)
 }   // namespace f4m_1420d83c0
 
 // @f4 0x1420d83e0
-namespace f4m_1420d83e0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebc770;   // Scaleform::GFx::AS3::fl::ArgumentErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowArgumentError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d83e0
 void VM::ThrowArgumentError(const VM::Error& e)
 {
@@ -250,33 +220,13 @@ void VM::ThrowArgumentError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d83e0
 
 // @f4 0x1420d83f0
-namespace f4m_1420d83f0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdf10;   // Scaleform::GFx::AS3::fl::ErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d83f0
 void VM::ThrowError(const VM::Error& e)
 {
@@ -285,33 +235,13 @@ void VM::ThrowError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d83f0
 
 // @f4 0x1420d8750
-namespace f4m_1420d8750 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebd580;   // Scaleform::GFx::AS3::fl::EvalErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowEvalError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d8750
 void VM::ThrowEvalError(const VM::Error& e)
 {
@@ -320,33 +250,13 @@ void VM::ThrowEvalError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d8750
 
 // @f4 0x1420d8760
-namespace f4m_1420d8760 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ee6470;   // Scaleform::GFx::AS3::fl_errors::MemoryErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowMemoryError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d8760
 void VM::ThrowMemoryError(const VM::Error& e)
 {
@@ -355,7 +265,6 @@ void VM::ThrowMemoryError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d8760
 
 // @f4 0x1420d8770
 namespace f4m_1420d8770 {
@@ -428,30 +337,11 @@ void Tracer::ThrowMergeTypeError(const Traits& to_tr, const Traits& from_tr) con
 }   // namespace f4m_1420d8770
 
 // @f4 0x1420d87c0
-namespace f4m_1420d87c0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebd7c0;   // Scaleform::GFx::AS3::fl::RangeErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowRangeError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d87c0
 void VM::ThrowRangeError(const VM::Error& e)
 {
@@ -460,33 +350,13 @@ void VM::ThrowRangeError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d87c0
 
 // @f4 0x1420d87d0
-namespace f4m_1420d87d0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdb48;   // Scaleform::GFx::AS3::fl::ReferenceErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowReferenceError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d87d0
 void VM::ThrowReferenceError(const VM::Error& e)
 {
@@ -495,33 +365,13 @@ void VM::ThrowReferenceError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d87d0
 
 // @f4 0x1420d87e0
-namespace f4m_1420d87e0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdba8;   // Scaleform::GFx::AS3::fl::SecurityErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowSecurityError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d87e0
 void VM::ThrowSecurityError(const VM::Error& e)
 {
@@ -530,33 +380,13 @@ void VM::ThrowSecurityError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d87e0
 
 // @f4 0x1420d87f0
-namespace f4m_1420d87f0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdd90;   // Scaleform::GFx::AS3::fl::SyntaxErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowSyntaxError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d87f0
 void VM::ThrowSyntaxError(const VM::Error& e)
 {
@@ -565,33 +395,13 @@ void VM::ThrowSyntaxError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d87f0
 
 // @f4 0x1420d8800
-namespace f4m_1420d8800 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdf70;   // Scaleform::GFx::AS3::fl::TypeErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowTypeError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d8800
 void VM::ThrowTypeError(const VM::Error& e)
 {
@@ -600,33 +410,13 @@ void VM::ThrowTypeError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d8800
 
 // @f4 0x1420d8810
-namespace f4m_1420d8810 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebe150;   // Scaleform::GFx::AS3::fl::URIErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowURIError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d8810
 void VM::ThrowURIError(const VM::Error& e)
 {
@@ -635,33 +425,13 @@ void VM::ThrowURIError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d8810
 
 // @f4 0x1420d8820
-namespace f4m_1420d8820 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebc678;   // Scaleform::GFx::AS3::fl::UninitializedErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowUninitializedError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d8820
 void VM::ThrowUninitializedError(const VM::Error& e)
 {
@@ -670,33 +440,13 @@ void VM::ThrowUninitializedError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d8820
 
 // @f4 0x1420d8830
-namespace f4m_1420d8830 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebe2d0;   // Scaleform::GFx::AS3::fl::VerifyErrorTI
 
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class VM
-{
-public:
-    class Error;
-
-    void ThrowVerifyError(const VM::Error& e);
-private:
-    void ThrowErrorInternal(const VM::Error& e, const TypeInfo& ti);
-};
-
 // src: PC_PDB_2019 0x1420d8830
 void VM::ThrowVerifyError(const VM::Error& e)
 {
@@ -705,7 +455,6 @@ void VM::ThrowVerifyError(const VM::Error& e)
 }
 }
 }
-}   // namespace f4m_1420d8830
 
 // @f4 0x1420d8840
 namespace f4m_1420d8840 {

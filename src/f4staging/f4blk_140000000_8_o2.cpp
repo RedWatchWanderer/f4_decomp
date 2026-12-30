@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BGSAIWorldLocationPointRadius.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSWorldLocation.h"
 
@@ -232,21 +233,10 @@ void FUN_1400082d0(CellLoadData* data, Reader* reader)
 }   // namespace f4m_1400082d0
 
 // @f4 0x1400083e0
-namespace f4m_1400083e0 {
-class BGSLoadFormBuffer;
-
-class BGSAIWorldLocationPointRadius
-{
-public:
-    virtual ~BGSAIWorldLocationPointRadius();
-    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 26 in the game
-};
-
 // src: PC_PDB_2019 0x1400083e0
 void BGSAIWorldLocationPointRadius::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_1400083e0
 
 // @f4 0x1400083f0
 namespace f4m_1400083f0 {
@@ -457,23 +447,11 @@ void* FUN_1400087e0(void* object, uint32_t flags)
 }   // namespace f4m_1400087e0
 
 // @f4 0x140008860
-namespace f4m_140008860 {
-class BGSAIWorldLocationPointRadius
-{
-public:
-    virtual ~BGSAIWorldLocationPointRadius();
-    virtual float GetRadius() const;   // slot 11 in the game
-
-    char pad08[0x20];
-    float fRadius;   // 0x28
-};
-
 // src: PC_PDB_2019 0x140008860
 float BGSAIWorldLocationPointRadius::GetRadius() const
 {
     return fRadius;
 }
-}   // namespace f4m_140008860
 
 // @f4 0x140008870
 // src: PC_PDB_2019 0x140008870

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_ImageFileKeyInterface.h"
+#include "Scaleform_GFx_ResourceKey.h"
 
 // @f4 0x1423a1280
 namespace f4m_1423a1280 {
@@ -1178,22 +1180,8 @@ unsigned __int64 FUN_1423a1e50(void*, Arg1* apArg1)
 }   // namespace f4m_1423a1e50
 
 // @f4 0x1423a1ea0
-namespace f4m_1423a1ea0 {
 namespace Scaleform {
 namespace GFx {
-class ResourceKey
-{
-public:
-    enum KeyType { Key_None, Key_Unique, Key_File, Key_Gradient, Key_SubImage };
-};
-
-class ImageFileKeyInterface
-{
-public:
-    virtual ~ImageFileKeyInterface();
-    virtual ResourceKey::KeyType GetKeyType(void* hdata) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1423a1ea0
 ResourceKey::KeyType ImageFileKeyInterface::GetKeyType(void* hdata) const
 {
@@ -1201,7 +1189,6 @@ ResourceKey::KeyType ImageFileKeyInterface::GetKeyType(void* hdata) const
 }
 }
 }
-}   // namespace f4m_1423a1ea0
 
 // @f4 0x1423a1eb0
 namespace f4m_1423a1eb0 {

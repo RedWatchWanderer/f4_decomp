@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
+#include "CombatTargetSelector.h"
 
 // @f4 0x1410a5480
 namespace f4m_1410a5480 {
@@ -1255,25 +1256,11 @@ void* CombatTargetSelectorStandard::FUN_1410a5ca0(uint32_t flags)
 }   // namespace f4m_1410a5ca0
 
 // @f4 0x1410a5d50
-namespace f4m_1410a5d50 {
-class CombatController;
-
-class CombatTargetSelector
-{
-public:
-    virtual ~CombatTargetSelector();
-    virtual void ClearCombatController();   // slot 7 in the game
-
-    char pad08[0x8];
-    CombatController* pCombatController;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1410a5d50
 void CombatTargetSelector::ClearCombatController()
 {
     pCombatController = NULL;
 }
-}   // namespace f4m_1410a5d50
 
 // @f4 0x1410a5d60
 namespace f4m_1410a5d60 {

@@ -1,12 +1,15 @@
 // Scaleform::Render::Rasterizer
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_Render_TessBase.h"
 
 namespace Scaleform {
 namespace Render {
+template <class T>
+class Matrix2x4;
 struct TessMesh;
 struct TessVertex;
 }
@@ -17,16 +20,16 @@ namespace Render {
 class Rasterizer : public Scaleform::Render::TessBase
 {
 public:
+    enum FillRuleType : int;
+
     virtual void Clear();   // slot 1
     virtual float GetLastX() const;   // slot 2
     virtual float GetLastY() const;   // slot 3
     virtual void AddVertex(float x, float y);   // slot 4
     virtual void ClosePath();   // slot 5
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool);   // slot 6
-    // void Transform(const Scaleform::Render::Matrix2x4<float> &)
-    virtual void slot7();   // slot 7
-    // Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float)
-    virtual void slot8();   // slot 8
+    virtual void Transform(Matrix2x4<float> const&);   // slot 7
+    virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);   // slot 8
     virtual unsigned int GetVertexCount() const;   // slot 9
     virtual unsigned int GetMeshCount() const;   // slot 10
     virtual unsigned int GetMeshVertexCount(unsigned int) const;   // slot 11
@@ -41,7 +44,8 @@ public:
     void LineTo(float x, float y);
 
 private:
-    char pad08[0x2c];
+    char pad08[0x28];
+    Scaleform::Render::Rasterizer::FillRuleType FillRule;   // 0x30
     float Gamma1;   // 0x34
     float Gamma2;   // 0x38
     unsigned char GammaLut[2][256];   // 0x3C

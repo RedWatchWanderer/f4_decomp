@@ -4,6 +4,8 @@
 #include <emmintrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "Scaleform_Render_ComplexMeshVertexOutput.h"
+#include "Scaleform_Render_MeshCache.h"
 #include "Scaleform_Render_MeshCacheItem.h"
 
 // @f4 0x14243d010
@@ -836,25 +838,8 @@ int FUN_14243d7e0()
 }   // namespace f4m_14243d7e0
 
 // @f4 0x14243d7f0
-namespace f4m_14243d7f0 {
 namespace Scaleform {
 namespace Render {
-class MeshCache
-{
-public:
-    enum AllocResult : int;
-};
-
-class ComplexMeshVertexOutput
-{
-public:
-    virtual ~ComplexMeshVertexOutput();
-    MeshCache::AllocResult GetResult() const;
-
-    char pad08[0x28];
-    MeshCache::AllocResult AllocState;   // 0x30
-};
-
 // src: PC_PDB_2019 0x14243d7f0
 MeshCache::AllocResult ComplexMeshVertexOutput::GetResult() const
 {
@@ -862,7 +847,6 @@ MeshCache::AllocResult ComplexMeshVertexOutput::GetResult() const
 }
 }
 }
-}   // namespace f4m_14243d7f0
 
 // @f4 0x14243d800
 namespace f4m_14243d800 {

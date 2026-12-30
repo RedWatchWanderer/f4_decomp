@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "Scaleform_Render_BundleEntry.h"
 #include "Scaleform_Render_CacheEffect.h"
+#include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
 
 namespace Scaleform {
 namespace Render {
@@ -19,7 +20,7 @@ namespace Render {
 class BlendModeEffect : public Scaleform::Render::CacheEffect
 {
 public:
-    virtual Scaleform::Render::StateType GetType() const;   // slot 1
+    virtual StateType GetType() const;   // slot 1
     virtual TreeCacheNode* GetSourceNode() const;   // slot 2
     virtual bool Update(const Scaleform::Render::State*);   // slot 3
     virtual void ChainNext(Scaleform::Render::BundleEntryRange*, Scaleform::Render::BundleEntryRange*);   // slot 4
@@ -27,7 +28,7 @@ public:
 
     Scaleform::Render::BundleEntry StartEntry;   // 0x18
     Scaleform::Render::BundleEntry EndEntry;   // 0x58
-    char pad98[0x8];
+    Scaleform::Render::MatrixPoolImpl::HMatrix BoundsMatrix;   // 0x98
 };
 }
 }

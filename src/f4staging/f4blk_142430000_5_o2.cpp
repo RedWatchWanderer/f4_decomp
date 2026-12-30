@@ -7,6 +7,7 @@
 #include <math.h>
 #include "Scaleform_Render_GlyphCache.h"
 #include "Scaleform_Render_GlyphFitter.h"
+#include "Scaleform_Render_GlyphQueue.h"
 #include "Scaleform_Render_ImgBlurWrapperX.h"
 #include "Scaleform_Render_ImgBlurWrapperY.h"
 #include "Scaleform_Render_Rasterizer.h"
@@ -827,27 +828,8 @@ extern "C" void* FUN_142435500(Cls_142435500* self)
 }   // namespace f4m_142435500
 
 // @f4 0x142435560
-namespace f4m_142435560 {
 namespace Scaleform {
 namespace Render {
-class GlyphQueue
-{
-public:
-    void MergeEmptySlots();
-
-    char pad00[0x148];
-};
-
-class GlyphCache
-{
-public:
-    virtual ~GlyphCache();
-    void MergeCacheSlots();
-
-    char pad08[0x1090];
-    GlyphQueue Queue;   // 0x1098
-};
-
 // src: PC_PDB_2019 0x142435560
 void GlyphCache::MergeCacheSlots()
 {
@@ -855,7 +837,6 @@ void GlyphCache::MergeCacheSlots()
 }
 }
 }
-}   // namespace f4m_142435560
 
 // @f4 0x142435570
 namespace f4m_142435570 {
@@ -943,27 +924,8 @@ void GlyphCache::OnEndFrame()
 }
 
 // @f4 0x1424355d0
-namespace f4m_1424355d0 {
 namespace Scaleform {
 namespace Render {
-class GlyphQueue
-{
-public:
-    void PrintMemStats();
-
-    char pad00[0x148];
-};
-
-class GlyphCache
-{
-public:
-    virtual ~GlyphCache();
-    void PrintMemStats();
-
-    char pad08[0x1090];
-    GlyphQueue Queue;   // 0x1098
-};
-
 // src: PC_PDB_2019 0x1424355d0
 void GlyphCache::PrintMemStats()
 {
@@ -971,7 +933,6 @@ void GlyphCache::PrintMemStats()
 }
 }
 }
-}   // namespace f4m_1424355d0
 
 // @f4 0x1424355e0
 namespace f4m_1424355e0 {

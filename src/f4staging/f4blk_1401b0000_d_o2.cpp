@@ -505,7 +505,6 @@ const char* GetBuildVersion()
 }   // namespace f4m_1401bd4c0
 
 // @f4 0x1401bd4d0
-namespace f4m_1401bd4d0 {
 namespace BGSVersion {
 // src: PC_PDB_2019 0x1401bd4d0
 const char* GetTargetFileName()
@@ -513,7 +512,6 @@ const char* GetTargetFileName()
     return "Target File Unknown";
 }
 }
-}   // namespace f4m_1401bd4d0
 
 // @f4 0x1401bd4e0
 namespace f4m_1401bd4e0 {

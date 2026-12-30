@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclInputConvertOperator.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -439,20 +440,11 @@ void FUN_141ec0810(Object* apThis)
 }   // namespace f4m_141ec0810
 
 // @f4 0x141ec0850
-namespace f4m_141ec0850 {
-class hclInputConvertOperator
-{
-public:
-    virtual ~hclInputConvertOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ec0850
 unsigned int hclInputConvertOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141ec0850
 
 // @f4 0x141ec0860
 namespace f4m_141ec0860 {
@@ -502,38 +494,16 @@ hkBool hclInputConvertOperator::FUN_141ec0860() const {
 }   // namespace f4m_141ec0860
 
 // @f4 0x141ec08b0
-namespace f4m_141ec08b0 {
-class hclBufferUsageTracker;
-
-class hclInputConvertOperator
-{
-public:
-    virtual ~hclInputConvertOperator();
-    virtual void getBufferUsage(hclBufferUsageTracker& tracker) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141ec08b0
 void hclInputConvertOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141ec08b0
 
 // @f4 0x141ec08c0
-namespace f4m_141ec08c0 {
-class hclTransformSetUsageTracker;
-
-class hclInputConvertOperator
-{
-public:
-    virtual ~hclInputConvertOperator();
-    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141ec08c0
 void hclInputConvertOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141ec08c0
 
 // @f4 0x141ec08d0
 namespace f4m_141ec08d0 {

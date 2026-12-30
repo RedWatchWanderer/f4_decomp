@@ -25,7 +25,6 @@ float FUN_1424ec270(float first, float second)
 }   // namespace f4m_1424ec270
 
 // @f4 0x1424ec2a0
-namespace f4m_1424ec2a0 {
 namespace MovementUtils {
 // src: PC_PDB_2019 0x1424ec2a0
 float InterpolateValue(float afSource, float afTarget, float afGain)
@@ -33,7 +32,6 @@ float InterpolateValue(float afSource, float afTarget, float afGain)
     return (afTarget - afSource) * afGain + afSource;
 }
 }
-}   // namespace f4m_1424ec2a0
 
 // @f4 0x1424ec2c0
 namespace f4m_1424ec2c0 {

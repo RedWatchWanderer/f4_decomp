@@ -1,6 +1,8 @@
 // BSShaderData
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -16,7 +18,10 @@ enum TextureAddressMode : int;
 class BSShaderData
 {
 public:
-    char pad00[0x8];
+    enum LightingShaderEnum : int;
+
+    char pad00[0x4];
+    BSShaderData::LightingShaderEnum eLightingShader;   // 0x4
     bool bSpecularEnabled;   // 0x8
     char pad09[0xf];
     float fSpecularMult;   // 0x18

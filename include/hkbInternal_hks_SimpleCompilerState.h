@@ -23,9 +23,9 @@ class SimpleCompilerState : public hkbInternal::hks::CompilerStateInterface
 public:
     virtual void pushTokenText(const hkbInternal::hks::CompilerToken&);   // slot 9
     virtual void signalError(const char*);   // slot 1
-    virtual void signalError(const char*, const hkbInternal::hks::CompilerToken&);   // slot 2
+    virtual void signalError(const char* message, const CompilerToken& token);   // slot 2
     virtual unsigned int getCurrentLine();   // slot 3
-    virtual hkbInternal::hks::InternString* getSourceName();   // slot 4
+    virtual InternString* getSourceName();   // slot 4
     virtual unsigned int getLastLine();   // slot 5
     virtual void setLexer(hkbInternal::hks::CompilerLexer*);   // slot 6
     virtual const hkbInternal::hks::CompilerToken& getCurrentToken();   // slot 7

@@ -5,25 +5,14 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <type_traits>
+#include "bhkCharacterPointCollector.h"
 
 // @f4 0x141e1b0d0
-namespace f4m_141e1b0d0 {
-struct hknpCollisionResult;
-
-class bhkCharacterPointCollector
-{
-public:
-    virtual ~bhkCharacterPointCollector();
-    void addHit(const hknpCollisionResult& arEvent, bool abFilterEdgeHitsOnAdd);
-    virtual void addHit(const hknpCollisionResult& arEvent);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x141e1b0d0
 void bhkCharacterPointCollector::addHit(const hknpCollisionResult& arEvent)
 {
     addHit(arEvent, true);
 }
-}   // namespace f4m_141e1b0d0
 
 // @f4 0x141e1b900
 namespace f4m_141e1b900 {

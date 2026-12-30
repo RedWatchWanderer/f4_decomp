@@ -4,6 +4,8 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSAudioManager.h"
+#include "SOUND_MSG.h"
 
 // @f4 0x141acc160
 namespace f4m_141acc160 {
@@ -138,50 +140,18 @@ void* RegisteredOwner::FUN_141acc220()
 }   // namespace f4m_141acc220
 
 // @f4 0x141acc2d0
-namespace f4m_141acc2d0 {
-class NiAVObject;
-class NiPoint3;
-enum SOUND_MSG
-{
-    MSET_POS = 19,
-};   // only the values used here
-
-class BSAudioManager
-{
-public:
-    void ComposeMessage(SOUND_MSG aMsg, unsigned int aID, __int64 aIntData, void* apPointerData, NiAVObject* apAVOjbData, const NiPoint3& arVector);
-    void SetPosition(unsigned int auiSoundID, const NiPoint3& arPos);
-};
-
 // src: PC_PDB_2019 0x141acc2d0
 void BSAudioManager::SetPosition(unsigned int auiSoundID, const NiPoint3& arPos)
 {
     ComposeMessage(MSET_POS, auiSoundID, 0, NULL, NULL, arPos);
 }
-}   // namespace f4m_141acc2d0
 
 // @f4 0x141acc300
-namespace f4m_141acc300 {
-class NiAVObject;
-class NiPoint3;
-enum SOUND_MSG
-{
-    MSET_BEAM_END = 20,
-};   // only the values used here
-
-class BSAudioManager
-{
-public:
-    void ComposeMessage(SOUND_MSG aMsg, unsigned int aID, __int64 aIntData, void* apPointerData, NiAVObject* apAVOjbData, const NiPoint3& arVector);
-    void SetBeamEnd(unsigned int auiSoundID, const NiPoint3& arPos);
-};
-
 // src: PC_PDB_2019 0x141acc300
 void BSAudioManager::SetBeamEnd(unsigned int auiSoundID, const NiPoint3& arPos)
 {
     ComposeMessage(MSET_BEAM_END, auiSoundID, 0, NULL, NULL, arPos);
 }
-}   // namespace f4m_141acc300
 
 // @f4 0x141acc330
 namespace f4m_141acc330 {
@@ -835,27 +805,11 @@ void FUN_141accdc0(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afA
 }   // namespace f4m_141accdc0
 
 // @f4 0x141acce10
-namespace f4m_141acce10 {
-class NiAVObject;
-class NiPoint3;
-enum SOUND_MSG
-{
-    MSET_LISTENER_POSITION = 33,
-};   // only the values used here
-
-class BSAudioManager
-{
-public:
-    void ComposeMessage(SOUND_MSG aMsg, unsigned int aID, __int64 aIntData, void* apPointerData, NiAVObject* apAVOjbData, const NiPoint3& arVector);
-    void PositionListener(const NiPoint3& arNewPosition);
-};
-
 // src: PC_PDB_2019 0x141acce10
 void BSAudioManager::PositionListener(const NiPoint3& arNewPosition)
 {
     ComposeMessage(MSET_LISTENER_POSITION, 0, 0, NULL, NULL, arNewPosition);
 }
-}   // namespace f4m_141acce10
 
 // @f4 0x141acce40
 namespace f4m_141acce40 {

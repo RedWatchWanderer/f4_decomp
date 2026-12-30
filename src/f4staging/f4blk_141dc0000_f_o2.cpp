@@ -793,27 +793,13 @@ void hclWorld::FUN_141dcfae0(float timestep, void* buffer)
 }   // namespace f4m_141dcfae0
 
 // @f4 0x141dcfd70
-namespace f4m_141dcfd70 {
-template <class T, class U>
-class hkArray;
-struct hclFullClothJob;
-struct hkContainerHeapAllocator;
-class hkJobQueue;
-
-class hclWorld
-{
-public:
-    void startStepMultiThreaded(hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer, hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA);
-protected:
-    void addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer, hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA);
-};
-
 // src: PC_PDB_2019 0x141dcfd70
-void hclWorld::startStepMultiThreaded(hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer, hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA)
+void hclWorld::startStepMultiThreaded(
+    hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer,
+    hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA)
 {
     addClothJobs(jobQueue, maxNumThreads, timestep, buffer, apOUTJobA);
 }
-}   // namespace f4m_141dcfd70
 
 // @f4 0x141dcfd80
 // src: PC_PDB_2019 0x141dcfd80

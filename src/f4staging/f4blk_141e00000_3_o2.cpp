@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "hclTaperedCapsuleShape.h"
 
 // @f4 0x141e03000
 namespace f4m_141e03000 {
@@ -1014,43 +1015,26 @@ void FUN_141e039a0(void)
 }   // namespace f4m_141e039a0
 
 // @f4 0x141e039b0
-namespace f4m_141e039b0 {
 class hkVector4f;
 
-class hclTaperedCapsuleShape
-{
-public:
-    virtual ~hclTaperedCapsuleShape();
-    void getClosestPoint4(const hkVector4f* const P, const hkVector4f& particleRadii, const unsigned short* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const;
-    virtual void getClosestPoint4Virtual(const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141e039b0
-void hclTaperedCapsuleShape::getClosestPoint4Virtual(const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const
+void hclTaperedCapsuleShape::getClosestPoint4Virtual(
+    const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices,
+    hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const
 {
     getClosestPoint4(localPos, particleRadii, particleIndices, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141e039b0
 
 // @f4 0x141e039c0
-namespace f4m_141e039c0 {
-class hkSimdFloat32;
 class hkVector4f;
 
-class hclTaperedCapsuleShape
-{
-public:
-    virtual ~hclTaperedCapsuleShape();
-    void getClosestPoint(const hkVector4f& P, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;
-    virtual void getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e039c0
-void hclTaperedCapsuleShape::getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const
+void hclTaperedCapsuleShape::getClosestPointVirtual(
+    const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface,
+    hkVector4f& normal, hkSimdFloat32& signedDistance) const
 {
     getClosestPoint(localPos, particleRadius, particleIndex, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141e039c0
 
 // @f4 0x141e039d0
 namespace f4m_141e039d0 {

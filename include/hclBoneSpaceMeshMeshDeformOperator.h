@@ -1,0 +1,19 @@
+// hclBoneSpaceMeshMeshDeformOperator
+// Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+#pragma once
+#include "f4_common.h"
+#include "hclOperator.h"
+
+class hclTransformSetUsageTracker;
+
+class hclBoneSpaceMeshMeshDeformOperator : public hclOperator
+{
+public:
+    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8
+
+    unsigned int m_inputBufferIdx;   // 0x20
+    unsigned int m_outputBufferIdx;   // 0x24
+    char pad28[0x70];
+};

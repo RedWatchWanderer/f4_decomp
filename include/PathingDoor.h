@@ -1,6 +1,7 @@
 // PathingDoor
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSPathingDoor.h"
@@ -33,6 +34,8 @@ public:
     // bool IsEqual(const BSTSmartPointer<BSPathingDoor const ,BSTSmartPointerIntrusiveRefCount> &) const
     virtual void slot17() const;   // slot 17
     virtual void PrintDebugText(char*, int) const;   // slot 18
+
+    static unsigned int GetClassType();
 
 private:
     unsigned int DoorID;   // 0x10

@@ -12,6 +12,6 @@ namespace BGSCharacterTint {
 class MaskEntry : public BGSCharacterTint::Entry
 {
 public:
-    virtual BGSCharacterTint::EntryType GetType() const;   // slot 5
+    virtual EntryType GetType() const;   // slot 5
 };
 }

@@ -1,5 +1,8 @@
 // BSPSysArrayEmitter
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiPSysVolumeEmitter.h"
@@ -13,6 +16,8 @@ class NiTransform;
 class BSPSysArrayEmitter : public NiPSysVolumeEmitter
 {
 public:
+    enum PARTICLEARRAYTYPE : int;
+
     virtual void LoadBinary(NiStream& arStream);   // slot 27
     virtual void LinkObject(NiStream& arStream);   // slot 28
     virtual bool RegisterStreamables(NiStream& arStream);   // slot 29
@@ -25,6 +30,7 @@ protected:
 public:
     void SetupArray();
 
-private:
-    char pad78[0x20];
+protected:
+    BSPSysArrayEmitter::PARTICLEARRAYTYPE eType;   // 0x78
+    char pad7C[0x1c];
 };

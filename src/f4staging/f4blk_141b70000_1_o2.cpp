@@ -121,7 +121,6 @@ void FUN_141b71520(uint64_t rcx, uint64_t rdx) {
 }   // namespace f4m_141b71520
 
 // @f4 0x141b71540
-namespace f4m_141b71540 {
 namespace BSResource {
 namespace Archive2 {
 class StreamOpenedEvent;
@@ -134,7 +133,6 @@ void NotifyExternalStreamOpened(const Archive2::StreamOpenedEvent& arEvt)
 {
 }
 }
-}   // namespace f4m_141b71540
 
 // @f4 0x141b71550
 namespace f4m_141b71550 {

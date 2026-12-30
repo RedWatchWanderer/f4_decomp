@@ -633,7 +633,6 @@ void FUN_141b25e20()
 }   // namespace f4m_141b25e20
 
 // @f4 0x141b25e40
-namespace f4m_141b25e40 {
 extern unsigned int DAT_145b5bdb8;   // uiCurrentContinuous
 
 namespace Rumble {
@@ -643,7 +642,6 @@ void InitSDM()
     DAT_145b5bdb8 = 0;
 }
 }
-}   // namespace f4m_141b25e40
 
 // @f4 0x141b25e60
 namespace f4m_141b25e60 {

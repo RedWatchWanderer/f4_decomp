@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BGSSceneActionDialogue.h"
+#include "SCENE_ACTION_TYPE.h"
 
 // @f4 0x140598010
 namespace f4m_140598010 {
@@ -790,22 +792,11 @@ void FUN_140598ae0_Object::FUN_140598ae0()
 }   // namespace f4m_140598ae0
 
 // @f4 0x140598b10
-namespace f4m_140598b10 {
-enum SCENE_ACTION_TYPE { SAT_DIALOGUE, SAT_PACKAGE, SAT_TIMER, SAT_PLAYER_DIALOGUE, SAT_START_SCENE, SAT_NPC_RESPONSE_DIALOGUE, SAT_RADIO, SAT_COUNT };
-
-class BGSSceneActionDialogue
-{
-public:
-    virtual ~BGSSceneActionDialogue();
-    virtual SCENE_ACTION_TYPE GetActionType() const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x140598b10
 SCENE_ACTION_TYPE BGSSceneActionDialogue::GetActionType() const
 {
     return SAT_DIALOGUE;
 }
-}   // namespace f4m_140598b10
 
 // @f4 0x140598b20
 namespace f4m_140598b20 {

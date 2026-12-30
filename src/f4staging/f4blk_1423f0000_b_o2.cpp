@@ -4,29 +4,18 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <math.h>
+#include "Scaleform_Render_DICommand_Threshold.h"
+#include "Scaleform_Render_Renderer2D.h"
 
 // @f4 0x1423fb300
-namespace f4m_1423fb300 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-struct DICommandContext;
-class Texture;
-
-struct DICommand_Threshold
-{
-    virtual ~DICommand_Threshold();
-    virtual void ExecuteHWCopyAction(DICommandContext&, Texture**, Matrix2x4<float> const*) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1423fb300
 void DICommand_Threshold::ExecuteHWCopyAction(DICommandContext&, Texture**, Matrix2x4<float> const*) const
 {
 }
 }
 }
-}   // namespace f4m_1423fb300
 
 // @f4 0x1423fb310
 namespace f4m_1423fb310 {
@@ -260,21 +249,8 @@ void DICommand_CopyPixels::ExecuteHWGetImages( DrawableImage** images, Size<floa
 }   // namespace f4m_1423fb360
 
 // @f4 0x1423fb3d0
-namespace f4m_1423fb3d0 {
 namespace Scaleform {
 namespace Render {
-class Renderer2DImpl;
-
-class Renderer2D
-{
-public:
-    virtual ~Renderer2D();
-    Renderer2DImpl* GetImpl() const;
-
-    char pad08[0x8];
-    Renderer2DImpl* pImpl;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1423fb3d0
 Renderer2DImpl* Renderer2D::GetImpl() const
 {
@@ -282,7 +258,6 @@ Renderer2DImpl* Renderer2D::GetImpl() const
 }
 }
 }
-}   // namespace f4m_1423fb3d0
 
 // @f4 0x1423fb3e0
 namespace f4m_1423fb3e0 {

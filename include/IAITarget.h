@@ -1,13 +1,15 @@
 // IAITarget
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
 #pragma once
 #include "f4_common.h"
 #include "IPackageDataAIWorldLocationHandle.h"
 
 class AITargetContext;
-class AIWorldLocationContext;
-class IAIWorldLocation;
+template <class T0, class T1>
+class BSPointerHandle;
+template <int V0, int V1>
+class BSUntypedPointerHandle;
 class ObjectListIterInterface;
 class TESBoundObject;
 class TESObjectREFR;
@@ -15,8 +17,7 @@ class TESObjectREFR;
 class IAITarget : public IPackageDataAIWorldLocationHandle
 {
 public:
-    // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetRefOrContainer(AITargetContext &) const = 0
-    virtual void slot4() const = 0;   // slot 4
+    virtual BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetRefOrContainer(AITargetContext&) const = 0;   // slot 4
     virtual TESBoundObject* GetObjectA(AITargetContext&) const = 0;   // slot 5
     virtual unsigned int GetAcquireType() const = 0;   // slot 6
     virtual bool IsValidTarget(AITargetContext&, const TESObjectREFR&) const = 0;   // slot 7
@@ -24,5 +25,4 @@ public:
     virtual void AdvanceToNextTarget() = 0;   // slot 9
     virtual int GetCount() const = 0;   // slot 10
     virtual ObjectListIterInterface* GetIterInterface();   // slot 11
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext&) const = 0;   // slot 1
 };

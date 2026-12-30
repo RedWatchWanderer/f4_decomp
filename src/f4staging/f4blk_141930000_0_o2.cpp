@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpRagdollConstraintData.h"
 
 // @f4 0x141930100
 namespace f4m_141930100 {
@@ -279,24 +281,11 @@ void FUN_1419301f0(void* apArg1, int apArg2, void* apArg3)
 }   // namespace f4m_1419301f0
 
 // @f4 0x141930290
-namespace f4m_141930290 {
-class hkpConstraintMotor;
-
-class hkpRagdollConstraintData
-{
-public:
-    enum MotorIndex { MOTOR_TWIST, MOTOR_PLANE, MOTOR_CONE };
-
-    void setMotor(hkpRagdollConstraintData::MotorIndex index, hkpConstraintMotor* newMotor);
-    void setTwistMotor(hkpConstraintMotor* motor);
-};
-
 // src: PC_PDB_2019 0x141930290
 void hkpRagdollConstraintData::setTwistMotor(hkpConstraintMotor* motor)
 {
     setMotor(hkpRagdollConstraintData::MOTOR_TWIST, motor);
 }
-}   // namespace f4m_141930290
 
 // @f4 0x1419302a0
 namespace f4m_1419302a0 {
@@ -316,24 +305,11 @@ void* FUN_1419302a0(Object* apArg1)
 }   // namespace f4m_1419302a0
 
 // @f4 0x1419302b0
-namespace f4m_1419302b0 {
-class hkpConstraintMotor;
-
-class hkpRagdollConstraintData
-{
-public:
-    enum MotorIndex { MOTOR_TWIST, MOTOR_PLANE, MOTOR_CONE };
-
-    void setMotor(hkpRagdollConstraintData::MotorIndex index, hkpConstraintMotor* newMotor);
-    void setPlaneMotor(hkpConstraintMotor* motor);
-};
-
 // src: PC_PDB_2019 0x1419302b0
 void hkpRagdollConstraintData::setPlaneMotor(hkpConstraintMotor* motor)
 {
     setMotor(hkpRagdollConstraintData::MOTOR_PLANE, motor);
 }
-}   // namespace f4m_1419302b0
 
 // @f4 0x1419302d0
 namespace f4m_1419302d0 {
@@ -353,24 +329,11 @@ void* FUN_1419302d0(Object* apArg1)
 }   // namespace f4m_1419302d0
 
 // @f4 0x1419302e0
-namespace f4m_1419302e0 {
-class hkpConstraintMotor;
-
-class hkpRagdollConstraintData
-{
-public:
-    enum MotorIndex { MOTOR_TWIST, MOTOR_PLANE, MOTOR_CONE };
-
-    void setMotor(hkpRagdollConstraintData::MotorIndex index, hkpConstraintMotor* newMotor);
-    void setConeMotor(hkpConstraintMotor* motor);
-};
-
 // src: PC_PDB_2019 0x1419302e0
 void hkpRagdollConstraintData::setConeMotor(hkpConstraintMotor* motor)
 {
     setMotor(hkpRagdollConstraintData::MOTOR_CONE, motor);
 }
-}   // namespace f4m_1419302e0
 
 // @f4 0x141930300
 namespace f4m_141930300 {
@@ -550,60 +513,13 @@ void hkpRagdollConstraintData::setBreachImpulse(float value)
 }   // namespace f4m_1419304e0
 
 // @f4 0x1419304f0
-namespace f4m_1419304f0 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x8];
-    float m_breachImpulse;   // 0x8
-};
-
-class hkpRagdollConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0x170];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0x170
-    };
-
-    virtual ~hkpRagdollConstraintData();
-    virtual float getBreachImpulse() const;   // slot 12 in the game
-
-    char pad08[0x18];
-    hkpRagdollConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1419304f0
 float hkpRagdollConstraintData::getBreachImpulse() const
 {
     return m_atoms.m_ballSocket.m_breachImpulse;
 }
-}   // namespace f4m_1419304f0
 
 // @f4 0x141930500
-namespace f4m_141930500 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x3];
-    unsigned char m_bodiesToNotify;   // 0x3
-};
-
-class hkpRagdollConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0x170];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0x170
-    };
-
-    virtual ~hkpRagdollConstraintData();
-    virtual void setBodyToNotify(int bodyIdx);   // slot 13 in the game
-
-    char pad08[0x18];
-    hkpRagdollConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x141930500
 void hkpRagdollConstraintData::setBodyToNotify(int bodyIdx)
 {
@@ -611,38 +527,13 @@ void hkpRagdollConstraintData::setBodyToNotify(int bodyIdx)
     flag <<= bodyIdx;
     m_atoms.m_ballSocket.m_bodiesToNotify = flag;
 }
-}   // namespace f4m_141930500
 
 // @f4 0x141930520
-namespace f4m_141930520 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x3];
-    unsigned char m_bodiesToNotify;   // 0x3
-};
-
-class hkpRagdollConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0x170];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0x170
-    };
-
-    virtual ~hkpRagdollConstraintData();
-    virtual unsigned char getNotifiedBodyIndex() const;   // slot 14 in the game
-
-    char pad08[0x18];
-    hkpRagdollConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x141930520
 unsigned char hkpRagdollConstraintData::getNotifiedBodyIndex() const
 {
     return m_atoms.m_ballSocket.m_bodiesToNotify >> 1;
 }
-}   // namespace f4m_141930520
 
 // @f4 0x141930530
 namespace f4m_141930530 {

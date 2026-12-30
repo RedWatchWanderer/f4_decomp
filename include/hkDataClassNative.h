@@ -1,10 +1,11 @@
 // hkDataClassNative
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
 #pragma once
 #include "f4_common.h"
 #include "hkDataClassImpl.h"
 
+template <typename T>
+class hkArrayBase;
 class hkBool;
 class hkClass;
 class hkClassMember;
@@ -26,8 +27,7 @@ public:
     virtual int getNumMembers() const;   // slot 9
     virtual void getMemberInfo(int, hkDataClass_MemberInfo&) const;   // slot 10
     virtual int getMemberIndexByName(const char*) const;   // slot 11
-    // void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo> &) const
-    virtual void slot12() const;   // slot 12
+    virtual void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo>&) const;   // slot 12
 
     static void _fillMemberInfo(
         const hkDataClassImpl* clsIn, hkDataWorldNative* world, const hkClassMember& mem, hkDataClass_MemberInfo& info);

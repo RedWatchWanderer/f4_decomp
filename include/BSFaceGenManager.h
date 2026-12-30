@@ -1,6 +1,8 @@
 // BSFaceGenManager
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSNonReentrantSpinLock.h"
@@ -12,6 +14,8 @@ class TESNPC;
 class BSFaceGenManager
 {
 public:
+    enum PendingTextureState : int;
+
     void SetUseEmotions(bool abUseEmotions);
     void SetUseProceduralEyeBlinking(bool abUse);
     void UnloadAllCachedFaceGenData();
@@ -30,7 +34,7 @@ private:
     char pad3478[0x20];
     unsigned int uiCurrentPresetPreloading;   // 0x3498
     unsigned int uiPresetPreloadingPivot;   // 0x349C
-    char pad34A0[0x4];
+    BSFaceGenManager::PendingTextureState ePendingState;   // 0x34A0
     bool bEmotions;   // 0x34A4
     char pad34A5[0x3];
     NiCamera* pWorldCamera;   // 0x34A8

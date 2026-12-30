@@ -1,6 +1,7 @@
 // Script
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "TESForm.h"
@@ -34,6 +35,10 @@ public:
         TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
         unsigned int& auiOffset);
     static bool AutoDisplayObjectives(
+        const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+        TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
+        unsigned int& auiOffset);
+    static bool Autosave(
         const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
         TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
         unsigned int& auiOffset);
@@ -199,6 +204,10 @@ public:
         TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
         unsigned int& auiOffset);
     static bool ForceFileCacheFunction(
+        const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+        TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
+        unsigned int& auiOffset);
+    static bool ForceGameReset(
         const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
         TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
         unsigned int& auiOffset);
@@ -613,6 +622,10 @@ public:
         TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
         unsigned int& auiOffset);
     static bool ToggleGUIOverlay(
+        const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+        TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
+        unsigned int& auiOffset);
+    static bool ToggleGamePause(
         const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
         TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
         unsigned int& auiOffset);

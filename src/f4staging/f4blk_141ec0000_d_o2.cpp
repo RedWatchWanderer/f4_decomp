@@ -4,23 +4,14 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "hkbBlendingTransitionEffect.h"
 
 // @f4 0x141ecd830
-namespace f4m_141ecd830 {
-class hkbBlendingTransitionEffect
-{
-public:
-    virtual ~hkbBlendingTransitionEffect();
-protected:
-    virtual bool useFromGeneratorToSyncOnly() const;   // slot 37 in the game
-};
-
 // src: PC_PDB_2019 0x141ecd830
 bool hkbBlendingTransitionEffect::useFromGeneratorToSyncOnly() const
 {
     return false;
 }
-}   // namespace f4m_141ecd830
 
 // @f4 0x141ecd840
 namespace f4m_141ecd840 {
@@ -52,25 +43,11 @@ void* FUN_141ecd840(Context_141ecd840* context, void* graph)
 }   // namespace f4m_141ecd840
 
 // @f4 0x141ecd880
-namespace f4m_141ecd880 {
-class hkbBlendingTransitionEffect
-{
-public:
-    virtual ~hkbBlendingTransitionEffect();
-protected:
-    virtual float getTransitionDuration() const;   // slot 39 in the game
-
-public:
-    char pad08[0xa0];
-    float m_duration;   // 0xA8
-};
-
 // src: PC_PDB_2019 0x141ecd880
 float hkbBlendingTransitionEffect::getTransitionDuration() const
 {
     return m_duration;
 }
-}   // namespace f4m_141ecd880
 
 // @f4 0x141ecd890
 namespace f4m_141ecd890 {

@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BGSZoneTargetListener.h"
+#include "TargetEntry.h"
+#include "ZoneEntry.h"
 
 // @f4 0x140630040
 namespace f4m_140630040 {
@@ -920,25 +922,11 @@ void* FUN_140630900(UnkObject* self) {
 }   // namespace f4m_140630900
 
 // @f4 0x140630910
-namespace f4m_140630910 {
-class TargetEntry;
-
-class ZoneEntry
-{
-public:
-    virtual ~ZoneEntry();
-    TargetEntry* QTargetEntryList();
-
-    char pad08[0x18];
-    TargetEntry* pTargets;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140630910
 TargetEntry* ZoneEntry::QTargetEntryList()
 {
     return pTargets;
 }
-}   // namespace f4m_140630910
 
 // @f4 0x140630920
 // src: PC_PDB_2019 0x140630920
@@ -1105,23 +1093,11 @@ void UpdateFlagMask(Record_140630a30* record, unsigned int mask, bool enabled)
 }   // namespace f4m_140630a30
 
 // @f4 0x140630a40
-namespace f4m_140630a40 {
-class TargetEntry
-{
-public:
-    virtual ~TargetEntry();
-    void SetMaterialAtHit(unsigned int aeMat);
-
-    char pad08[0x38];
-    unsigned int eMaterialAtHit;   // 0x40
-};
-
 // src: PC_PDB_2019 0x140630a40
 void TargetEntry::SetMaterialAtHit(unsigned int aeMat)
 {
     eMaterialAtHit = aeMat;
 }
-}   // namespace f4m_140630a40
 
 // @f4 0x140630a50
 namespace f4m_140630a50 {

@@ -4,7 +4,10 @@
 #include <intrin.h>
 #include <new>
 #include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_MovieDataDef.h"
 #include "Scaleform_GFx_PlaceObject2Tag.h"
+#include "Scaleform_GFx_RemoveObject2Tag.h"
+#include "Scaleform_GFx_ShapeDataBase.h"
 
 // @f4 0x142135030
 namespace f4m_142135030 {
@@ -1356,53 +1359,24 @@ void ExecuteTag::AddToTimelineSnapshot(TimelineSnapshot*, unsigned int)
 }
 
 // @f4 0x142135990
-namespace f4m_142135990 {
 namespace Scaleform {
 namespace GFx {
-class ResourceBinding;
-
-class ShapeDataBase
-{
-public:
-    virtual ~ShapeDataBase();
-    virtual void BindResourcesInStyles(const ResourceBinding&);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x142135990
 void ShapeDataBase::BindResourcesInStyles(const ResourceBinding&)
 {
 }
 }
 }
-}   // namespace f4m_142135990
 
 // @f4 0x1421359a0
-namespace f4m_1421359a0 {
-namespace Scaleform {
-template <class T, int U, class V>
-class ArrayLH;
-struct ArrayDefaultPolicy;
-}
-
 namespace Scaleform {
 namespace GFx {
-class SwfEvent;
-
-class RemoveObject2Tag
-{
-public:
-    virtual ~RemoveObject2Tag();
-protected:
-    virtual void CheckEventHandlers(void** pse, Scaleform::ArrayLH<SwfEvent*,260,Scaleform::ArrayDefaultPolicy>* pevts);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1421359a0
 void RemoveObject2Tag::CheckEventHandlers(void** pse, Scaleform::ArrayLH<SwfEvent*,260,Scaleform::ArrayDefaultPolicy>* pevts)
 {
 }
 }
 }
-}   // namespace f4m_1421359a0
 
 // @f4 0x1421359b0
 namespace f4m_1421359b0 {
@@ -2061,24 +2035,8 @@ int FUN_142135fd0(Object* apArg1)
 }   // namespace f4m_142135fd0
 
 // @f4 0x142135fe0
-namespace f4m_142135fe0 {
 namespace Scaleform {
 namespace GFx {
-class MovieDataDef
-{
-public:
-    class LoadTaskData
-    {
-    public:
-        virtual ~LoadTaskData();
-        unsigned int GetFileAttributesA() const;
-
-        char pad08[0xc8];
-        unsigned int FileAttributes;   // 0xD0
-    };
-
-};
-
 // src: PC_PDB_2019 0x142135fe0
 unsigned int MovieDataDef::LoadTaskData::GetFileAttributesA() const
 {
@@ -2086,7 +2044,6 @@ unsigned int MovieDataDef::LoadTaskData::GetFileAttributesA() const
 }
 }
 }
-}   // namespace f4m_142135fe0
 
 // @f4 0x142135ff0
 namespace f4m_142135ff0 {

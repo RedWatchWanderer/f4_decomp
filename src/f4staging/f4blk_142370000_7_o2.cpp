@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <cstdint>
 #include <math.h>
+#include "Scaleform_Render_Tessellator.h"
 
 // @f4 0x1423770d0
 namespace f4m_1423770d0 {
@@ -247,23 +248,8 @@ void Tessellator::clearHeap1()
 }   // namespace f4m_1423770d0
 
 // @f4 0x1423773e0
-namespace f4m_1423773e0 {
 namespace Scaleform {
 namespace Render {
-class Tessellator
-{
-public:
-    struct MonoChainType
-    {
-        char pad00[0xc];
-        float xb;   // 0xC
-        float xt;   // 0x10
-    };
-
-private:
-    static bool cmpActiveChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b);
-};
-
 // src: PC_PDB_2019 0x1423773e0
 bool Tessellator::cmpActiveChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b)
 {
@@ -273,7 +259,6 @@ bool Tessellator::cmpActiveChains(const Tessellator::MonoChainType* a, const Tes
 }
 }
 }
-}   // namespace f4m_1423773e0
 
 // @f4 0x142377410
 namespace f4m_142377410 {
@@ -314,24 +299,8 @@ bool FloatKey_142377440::FUN_142377440(const FloatKey_142377440& a_other) const
 }   // namespace f4m_142377440
 
 // @f4 0x142377450
-namespace f4m_142377450 {
 namespace Scaleform {
 namespace Render {
-class Tessellator
-{
-public:
-    struct MonoChainType
-    {
-        char pad00[0x8];
-        float ySort;   // 0x8
-        float xb;   // 0xC
-        float xt;   // 0x10
-    };
-
-private:
-    static bool cmpMonoChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b);
-};
-
 // src: PC_PDB_2019 0x142377450
 bool Tessellator::cmpMonoChains(const Tessellator::MonoChainType* a, const Tessellator::MonoChainType* b)
 {
@@ -343,7 +312,6 @@ bool Tessellator::cmpMonoChains(const Tessellator::MonoChainType* a, const Tesse
 }
 }
 }
-}   // namespace f4m_142377450
 
 // @f4 0x142377490
 namespace f4m_142377490 {
@@ -363,22 +331,8 @@ bool FUN_142377490(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_142377490
 
 // @f4 0x1423774b0
-namespace f4m_1423774b0 {
 namespace Scaleform {
 namespace Render {
-class Tessellator
-{
-public:
-    struct StrokerEdgeType
-    {
-        unsigned int node1;   // 0x0
-        unsigned int node2;   // 0x4
-    };
-
-private:
-    static bool cmpStrokerEdges(const Tessellator::StrokerEdgeType& a, const Tessellator::StrokerEdgeType& b);
-};
-
 // src: PC_PDB_2019 0x1423774b0
 bool Tessellator::cmpStrokerEdges(const Tessellator::StrokerEdgeType& a, const Tessellator::StrokerEdgeType& b)
 {
@@ -394,7 +348,6 @@ bool Tessellator::cmpStrokerEdges(const Tessellator::StrokerEdgeType& a, const T
 }
 }
 }
-}   // namespace f4m_1423774b0
 
 // @f4 0x1423774f0
 namespace f4m_1423774f0 {

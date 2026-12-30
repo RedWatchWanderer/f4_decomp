@@ -5,35 +5,14 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1401a8050
-namespace f4m_1401a8050 {
-class BGSInventoryItem
-{
-public:
-    class Stack
-    {
-    public:
-        virtual ~Stack();
-
-        char pad08[0x1c];
-        unsigned short usFlags;   // 0x24
-    };
-
-    class FindEquippedStackFunctor
-    {
-    public:
-        virtual bool CompareData(const BGSInventoryItem::Stack& arStack);   // slot 0 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x1401a8050
 bool BGSInventoryItem::FindEquippedStackFunctor::CompareData(const BGSInventoryItem::Stack& arStack)
 {
     return (arStack.usFlags & 7) != 0;
 }
-}   // namespace f4m_1401a8050
 
 // @f4 0x1401a8060
 namespace f4m_1401a8060 {

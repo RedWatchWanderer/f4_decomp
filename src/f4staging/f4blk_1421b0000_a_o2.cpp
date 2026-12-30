@@ -438,24 +438,12 @@ void Formatter::SetParentPos(unsigned char)
 }
 
 // @f4 0x1421ba410
-namespace f4m_1421ba410 {
 namespace Scaleform {
-class Formatter
-{
-public:
-    enum ParentRef : int;
-
-    virtual ~Formatter();
-protected:
-    virtual void SetParentRef(Formatter::ParentRef);   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1421ba410
 void Formatter::SetParentRef(Formatter::ParentRef)
 {
 }
 }
-}   // namespace f4m_1421ba410
 
 // @f4 0x1421ba420
 namespace f4m_1421ba420 {

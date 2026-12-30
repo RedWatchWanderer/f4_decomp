@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BShkbAnimationGraph.h"
 #include "CachedRaycastData.h"
 
 // @f4 0x14080a010
@@ -581,23 +582,11 @@ void* FUN_14080a710()
 }   // namespace f4m_14080a710
 
 // @f4 0x14080a720
-namespace f4m_14080a720 {
-class BShkbAnimationGraph
-{
-public:
-    virtual ~BShkbAnimationGraph();
-    bool QFootIKEnabled() const;
-
-    char pad08[0x3c1];
-    bool bFootIKEnabled;   // 0x3C9
-};
-
 // src: PC_PDB_2019 0x14080a720
 bool BShkbAnimationGraph::QFootIKEnabled() const
 {
     return bFootIKEnabled;
 }
-}   // namespace f4m_14080a720
 
 // @f4 0x14080a730
 namespace f4m_14080a730 {
@@ -1315,25 +1304,11 @@ namespace
 }   // namespace f4m_14080ad50
 
 // @f4 0x14080ae20
-namespace f4m_14080ae20 {
-template <class T, class U>
-class hkArray;
-struct hkContainerHeapAllocator;
-class hkReferencedObject;
-class hkVector4f;
-
-class CachedRaycastData
-{
-public:
-    virtual ~CachedRaycastData();
-    virtual void getNearbyRigidBodies(const hkVector4f&, float, unsigned int, hkArray<hkReferencedObject*,hkContainerHeapAllocator>&) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14080ae20
-void CachedRaycastData::getNearbyRigidBodies(const hkVector4f&, float, unsigned int, hkArray<hkReferencedObject*,hkContainerHeapAllocator>&) const
+void CachedRaycastData::getNearbyRigidBodies(
+    const hkVector4f&, float, unsigned int, hkArray<hkReferencedObject*,hkContainerHeapAllocator>&) const
 {
 }
-}   // namespace f4m_14080ae20
 
 // @f4 0x14080ae30
 // src: PC_PDB_2019 0x14080ae30

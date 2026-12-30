@@ -6,6 +6,7 @@
 #include <cstring>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbNode.h"
 #include "havok_base.h"
 
 // @f4 0x14171d020
@@ -640,25 +641,11 @@ void hkbNode::handleEvent(const hkbContext& context, const hkbEvent e)
 }   // namespace f4m_14171d590
 
 // @f4 0x14171d5a0
-namespace f4m_14171d5a0 {
-struct hkbNodeInfo;
-
-class hkbNode
-{
-public:
-    virtual ~hkbNode();
-    bool hasNodeInfo() const;
-
-    char pad08[0x40];
-    hkbNodeInfo* m_nodeInfo;   // 0x48
-};
-
 // src: PC_PDB_2019 0x14171d5a0
 bool hkbNode::hasNodeInfo() const
 {
     return (m_nodeInfo != NULL);
 }
-}   // namespace f4m_14171d5a0
 
 // @f4 0x14171d5b0
 namespace f4m_14171d5b0 {

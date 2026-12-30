@@ -3,46 +3,24 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "hkMemoryMeshMaterial.h"
 #include "hkMeshMaterial.h"
 
 // @f4 0x141f5b020
-namespace f4m_141f5b020 {
-class hkClass;
-
 extern const hkClass DAT_14656d750;   // hkMemoryMeshMaterialClass
-
-class hkMemoryMeshMaterial
-{
-public:
-    virtual ~hkMemoryMeshMaterial();
-    virtual const hkClass* getClassType() const;   // slot 2 in the game
-};
 
 // src: PC_PDB_2019 0x141f5b020
 const hkClass* hkMemoryMeshMaterial::getClassType() const
 {
     return &DAT_14656d750;
 }
-}   // namespace f4m_141f5b020
 
 // @f4 0x141f5b030
-namespace f4m_141f5b030 {
-class hkMemoryMeshMaterial
-{
-public:
-    virtual ~hkMemoryMeshMaterial();
-    virtual float getDisplacementAmount() const;   // slot 20 in the game
-
-    char pad08[0x74];
-    float m_displacementAmount;   // 0x7C
-};
-
 // src: PC_PDB_2019 0x141f5b030
 float hkMemoryMeshMaterial::getDisplacementAmount() const
 {
     return m_displacementAmount;
 }
-}   // namespace f4m_141f5b030
 
 // @f4 0x141f5b040
 namespace f4m_141f5b040 {
@@ -73,23 +51,11 @@ int FUN_141f5b050(Obj_141f5b050* p)
 }   // namespace f4m_141f5b050
 
 // @f4 0x141f5b060
-namespace f4m_141f5b060 {
-class hkMemoryMeshMaterial
-{
-public:
-    virtual ~hkMemoryMeshMaterial();
-    virtual float getTesselationFactor() const;   // slot 18 in the game
-
-    char pad08[0x70];
-    float m_tesselationFactor;   // 0x78
-};
-
 // src: PC_PDB_2019 0x141f5b060
 float hkMemoryMeshMaterial::getTesselationFactor() const
 {
     return m_tesselationFactor;
 }
-}   // namespace f4m_141f5b060
 
 // @f4 0x141f5b070
 namespace f4m_141f5b070 {

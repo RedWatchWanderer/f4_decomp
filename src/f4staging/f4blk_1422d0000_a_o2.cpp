@@ -1,6 +1,21 @@
 // src/f4staging/f4blk_1422d0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_DICommandType.h"
+#include "Scaleform_Render_DICommand_ApplyFilter.h"
+#include "Scaleform_Render_DICommand_Clear.h"
+#include "Scaleform_Render_DICommand_ColorTransform.h"
+#include "Scaleform_Render_DICommand_Compare.h"
+#include "Scaleform_Render_DICommand_CopyChannel.h"
+#include "Scaleform_Render_DICommand_CopyPixels.h"
+#include "Scaleform_Render_DICommand_CreateTexture.h"
+#include "Scaleform_Render_DICommand_FloodFill.h"
+#include "Scaleform_Render_DICommand_GetPixels.h"
+#include "Scaleform_Render_DICommand_Histogram.h"
+#include "Scaleform_Render_DICommand_HitTest.h"
+#include "Scaleform_Render_DICommand_Merge.h"
+#include "Scaleform_Render_DICommand_Scroll.h"
+#include "Scaleform_Render_DICommand_Threshold.h"
 
 
 // @f4 0x1422da0d0
@@ -142,15 +157,8 @@ bool FUN_1422da1d0()
 }   // namespace f4m_1422da1d0
 
 // @f4 0x1422da1e0
-namespace f4m_1422da1e0 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_ApplyFilter
-{
-    virtual ~DICommand_ApplyFilter();
-    virtual bool GetRequireSourceRead() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1422da1e0
 bool DICommand_ApplyFilter::GetRequireSourceRead() const
 {
@@ -158,18 +166,10 @@ bool DICommand_ApplyFilter::GetRequireSourceRead() const
 }
 }
 }
-}   // namespace f4m_1422da1e0
 
 // @f4 0x1422da1f0
-namespace f4m_1422da1f0 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_ColorTransform
-{
-    virtual ~DICommand_ColorTransform();
-    virtual bool GetRequireSourceRead() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1422da1f0
 bool DICommand_ColorTransform::GetRequireSourceRead() const
 {
@@ -177,7 +177,6 @@ bool DICommand_ColorTransform::GetRequireSourceRead() const
 }
 }
 }
-}   // namespace f4m_1422da1f0
 
 // @f4 0x1422da200
 namespace f4m_1422da200 {
@@ -239,15 +238,8 @@ bool DICommand_Compare::GetRequireSourceRead() const
 }   // namespace f4m_1422da200
 
 // @f4 0x1422da220
-namespace f4m_1422da220 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_CopyChannel
-{
-    virtual ~DICommand_CopyChannel();
-    virtual bool GetRequireSourceRead() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1422da220
 bool DICommand_CopyChannel::GetRequireSourceRead() const
 {
@@ -255,18 +247,10 @@ bool DICommand_CopyChannel::GetRequireSourceRead() const
 }
 }
 }
-}   // namespace f4m_1422da220
 
 // @f4 0x1422da230
-namespace f4m_1422da230 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_CopyPixels
-{
-    virtual ~DICommand_CopyPixels();
-    virtual bool GetRequireSourceRead() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1422da230
 bool DICommand_CopyPixels::GetRequireSourceRead() const
 {
@@ -274,18 +258,10 @@ bool DICommand_CopyPixels::GetRequireSourceRead() const
 }
 }
 }
-}   // namespace f4m_1422da230
 
 // @f4 0x1422da240
-namespace f4m_1422da240 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Merge
-{
-    virtual ~DICommand_Merge();
-    virtual bool GetRequireSourceRead() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1422da240
 bool DICommand_Merge::GetRequireSourceRead() const
 {
@@ -293,7 +269,6 @@ bool DICommand_Merge::GetRequireSourceRead() const
 }
 }
 }
-}   // namespace f4m_1422da240
 
 // @f4 0x1422da250
 namespace f4m_1422da250 {
@@ -314,15 +289,8 @@ bool FUN_1422da250(Object* apArg1)
 }   // namespace f4m_1422da250
 
 // @f4 0x1422da260
-namespace f4m_1422da260 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Scroll
-{
-    virtual ~DICommand_Scroll();
-    virtual bool GetRequireSourceRead() const;   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1422da260
 bool DICommand_Scroll::GetRequireSourceRead() const
 {
@@ -330,21 +298,10 @@ bool DICommand_Scroll::GetRequireSourceRead() const
 }
 }
 }
-}   // namespace f4m_1422da260
 
 // @f4 0x1422da270
-namespace f4m_1422da270 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Threshold
-{
-    virtual ~DICommand_Threshold();
-    virtual bool GetRequireSourceRead() const;   // slot 11 in the game
-
-    char pad08[0x38];
-    bool CopySource;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1422da270
 bool DICommand_Threshold::GetRequireSourceRead() const
 {
@@ -352,7 +309,6 @@ bool DICommand_Threshold::GetRequireSourceRead() const
 }
 }
 }
-}   // namespace f4m_1422da270
 
 // @f4 0x1422da280
 namespace f4m_1422da280 {
@@ -998,20 +954,8 @@ Scaleform::Render::Texture* FUN_1422da4b0(Scaleform::Render::DrawableImage* obje
 }   // namespace f4m_1422da4b0
 
 // @f4 0x1422da520
-namespace f4m_1422da520 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_ApplyFilter = 4,
-};   // only the values used here
-
-struct DICommand_ApplyFilter
-{
-    virtual ~DICommand_ApplyFilter();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da520
 DICommandType DICommand_ApplyFilter::GetType() const
 {
@@ -1019,23 +963,10 @@ DICommandType DICommand_ApplyFilter::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da520
 
 // @f4 0x1422da530
-namespace f4m_1422da530 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_Clear = 3,
-};   // only the values used here
-
-struct DICommand_Clear
-{
-    virtual ~DICommand_Clear();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da530
 DICommandType DICommand_Clear::GetType() const
 {
@@ -1043,23 +974,10 @@ DICommandType DICommand_Clear::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da530
 
 // @f4 0x1422da540
-namespace f4m_1422da540 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_ColorTransform = 8,
-};   // only the values used here
-
-struct DICommand_ColorTransform
-{
-    virtual ~DICommand_ColorTransform();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da540
 DICommandType DICommand_ColorTransform::GetType() const
 {
@@ -1067,23 +985,10 @@ DICommandType DICommand_ColorTransform::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da540
 
 // @f4 0x1422da550
-namespace f4m_1422da550 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_Compare = 9,
-};   // only the values used here
-
-struct DICommand_Compare
-{
-    virtual ~DICommand_Compare();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da550
 DICommandType DICommand_Compare::GetType() const
 {
@@ -1091,7 +996,6 @@ DICommandType DICommand_Compare::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da550
 
 // @f4 0x1422da560
 namespace f4m_1422da560 {
@@ -1115,20 +1019,8 @@ DICommandType DICommand_CopyPixels::GetType() const { return CopyPixels; }
 }   // namespace f4m_1422da570
 
 // @f4 0x1422da580
-namespace f4m_1422da580 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_CreateTexture = 2,
-};   // only the values used here
-
-struct DICommand_CreateTexture
-{
-    virtual ~DICommand_CreateTexture();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da580
 DICommandType DICommand_CreateTexture::GetType() const
 {
@@ -1136,7 +1028,6 @@ DICommandType DICommand_CreateTexture::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da580
 
 // @f4 0x1422da590
 namespace f4m_1422da590 {
@@ -1187,20 +1078,8 @@ DICommandType DICommand_GetColorBoundsRect::GetType() const
 }   // namespace f4m_1422da5a0
 
 // @f4 0x1422da5b0
-namespace f4m_1422da5b0 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_FloodFill = 11,
-};   // only the values used here
-
-struct DICommand_FloodFill
-{
-    virtual ~DICommand_FloodFill();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da5b0
 DICommandType DICommand_FloodFill::GetType() const
 {
@@ -1208,7 +1087,6 @@ DICommandType DICommand_FloodFill::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da5b0
 
 // @f4 0x1422da5c0
 namespace f4m_1422da5c0 {
@@ -1231,20 +1109,8 @@ DICommandType DICommand_GetPixel32::GetType() const { return GetPixel32; }
 }   // namespace f4m_1422da5d0
 
 // @f4 0x1422da5e0
-namespace f4m_1422da5e0 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_GetPixels = 14,
-};   // only the values used here
-
-struct DICommand_GetPixels
-{
-    virtual ~DICommand_GetPixels();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da5e0
 DICommandType DICommand_GetPixels::GetType() const
 {
@@ -1252,23 +1118,10 @@ DICommandType DICommand_GetPixels::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da5e0
 
 // @f4 0x1422da5f0
-namespace f4m_1422da5f0 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_Histogram = 15,
-};   // only the values used here
-
-struct DICommand_Histogram
-{
-    virtual ~DICommand_Histogram();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da5f0
 DICommandType DICommand_Histogram::GetType() const
 {
@@ -1276,23 +1129,10 @@ DICommandType DICommand_Histogram::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da5f0
 
 // @f4 0x1422da600
-namespace f4m_1422da600 {
 namespace Scaleform {
 namespace Render {
-enum DICommandType
-{
-    DICommandType_HitTest = 16,
-};   // only the values used here
-
-struct DICommand_HitTest
-{
-    virtual ~DICommand_HitTest();
-    virtual DICommandType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422da600
 DICommandType DICommand_HitTest::GetType() const
 {
@@ -1300,7 +1140,6 @@ DICommandType DICommand_HitTest::GetType() const
 }
 }
 }
-}   // namespace f4m_1422da600
 
 // @f4 0x1422da610
 namespace f4m_1422da610 {

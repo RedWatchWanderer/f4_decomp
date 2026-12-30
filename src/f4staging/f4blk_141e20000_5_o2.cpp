@@ -7,6 +7,9 @@
 #include <limits.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclGatherAllVerticesOperator.h"
+#include "hknpCollisionTypes.h"
+#include "hknpExternMeshShape.h"
 
 // @f4 0x141e25090
 namespace f4m_141e25090 {
@@ -958,28 +961,11 @@ void* hknpExternMeshShape::FUN_141e25a70(unsigned int auiFlags)
 }   // namespace f4m_141e25a70
 
 // @f4 0x141e25ad0
-namespace f4m_141e25ad0 {
-struct hknpShapeType
-{
-    enum Enum
-    {
-        EXTERN_MESH = 6,
-    };   // only the values used here
-};
-
-class hknpExternMeshShape
-{
-public:
-    virtual ~hknpExternMeshShape();
-    virtual hknpShapeType::Enum getType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141e25ad0
 hknpShapeType::Enum hknpExternMeshShape::getType() const
 {
     return hknpShapeType::EXTERN_MESH;
 }
-}   // namespace f4m_141e25ad0
 
 // @f4 0x141e25ce0
 namespace f4m_141e25ce0 {
@@ -1065,20 +1051,11 @@ void* FUN_141e25d50(Object* apArg1)
 }   // namespace f4m_141e25d50
 
 // @f4 0x141e25dd0
-namespace f4m_141e25dd0 {
-class hclGatherAllVerticesOperator
-{
-public:
-    virtual ~hclGatherAllVerticesOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e25dd0
 unsigned int hclGatherAllVerticesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e25dd0
 
 // @f4 0x141e25de0
 namespace f4m_141e25de0 {
@@ -1141,21 +1118,10 @@ extern "C" void FUN_141e25df0(Cls_141e25df0* self, void* arg)
 }   // namespace f4m_141e25df0
 
 // @f4 0x141e25eb0
-namespace f4m_141e25eb0 {
-class hclTransformSetUsageTracker;
-
-class hclGatherAllVerticesOperator
-{
-public:
-    virtual ~hclGatherAllVerticesOperator();
-    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141e25eb0
 void hclGatherAllVerticesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141e25eb0
 
 // @f4 0x141e25ec0
 namespace f4m_141e25ec0 {

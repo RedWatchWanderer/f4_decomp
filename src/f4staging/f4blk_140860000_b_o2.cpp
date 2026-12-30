@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x14086b1f0
 namespace f4m_14086b1f0 {
@@ -189,12 +190,11 @@ void FUN_14086baf0(AStarSearch_1407881e0* self) {
 }   // namespace f4m_14086baf0
 
 // @f4 0x14086bf00
-namespace f4m_14086bf00 {
 namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
 
+namespace BSCRC32 {
 // src: PC_PDB_2019 0x14086bf00
 unsigned int CRC(const char* apString)
 {
@@ -203,7 +203,6 @@ unsigned int CRC(const char* apString)
     return id;
 }
 }
-}   // namespace f4m_14086bf00
 
 // @f4 0x14086bf20
 namespace f4m_14086bf20 {

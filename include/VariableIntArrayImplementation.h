@@ -1,10 +1,12 @@
 // VariableIntArrayImplementation
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
 #include "hkDataArrayImpl.h"
+#include "hkPlanarPrelude.h"
+#include "hkTypeManager.h"
 
 class hkDataClassImpl;
 class hkDataWorld;
@@ -15,8 +17,7 @@ struct hkStridedBasicArray;
 struct VariableIntArrayImplementation : public hkDataArrayImpl
 {
     virtual int getIntType();   // slot 39
-    // hkTypeManager::Type * getType(void) const
-    virtual void slot1() const;   // slot 1
+    virtual hkTypeManager::Type* getType() const;   // slot 1
     virtual void clear();   // slot 2
     virtual void reserve(int);   // slot 3
     virtual void setSize(int);   // slot 4

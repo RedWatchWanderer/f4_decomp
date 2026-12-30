@@ -1,16 +1,14 @@
 // hclSimClothInstance
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
-#include "havok_base.h"
+#include "hclSimClothData.h"
 #include "hkPlanarPrelude.h"
 
 class hclCollidable;
 class hclCollisionConvexes;
 class hclCollisionTriangles;
-class hclSimClothData;
 class hkVector4f;
 
 class hclSimClothInstance : public hkReferencedObject
@@ -40,5 +38,6 @@ public:
     char pad1C9[0x7];
     float m_slowMotionFactor;   // 0x1D0
     float m_worldSteppingFactor;   // 0x1D4
-    char pad1D8[0x8];
+protected:
+    hclSimClothData::OverridableSimulationInfo* m_overriddenSimulationInfo;   // 0x1D8
 };

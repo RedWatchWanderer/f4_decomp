@@ -4,26 +4,20 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "hclConvexGeometryShape.h"
+#include "hclConvexHeightFieldShape.h"
+#include "hclConvexPlanesShape.h"
 
 // @f4 0x141dfb0b0
-namespace f4m_141dfb0b0 {
-class hkSimdFloat32;
 class hkVector4f;
 
-class hclConvexGeometryShape
-{
-public:
-    virtual ~hclConvexGeometryShape();
-    void getClosestPoint(const hkVector4f& worldPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;
-    virtual void getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141dfb0b0
-void hclConvexGeometryShape::getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const
+void hclConvexGeometryShape::getClosestPointVirtual(
+    const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface,
+    hkVector4f& normal, hkSimdFloat32& signedDistance) const
 {
     getClosestPoint(localPos, particleRadius, particleIndex, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141dfb0b0
 
 // @f4 0x141dfb0c0
 namespace f4m_141dfb0c0 {
@@ -245,43 +239,26 @@ void FUN_141dfb1f0(void)
 }   // namespace f4m_141dfb1f0
 
 // @f4 0x141dfb200
-namespace f4m_141dfb200 {
 class hkVector4f;
 
-class hclConvexHeightFieldShape
-{
-public:
-    virtual ~hclConvexHeightFieldShape();
-    void getClosestPoint4(const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const;
-    virtual void getClosestPoint4Virtual(const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141dfb200
-void hclConvexHeightFieldShape::getClosestPoint4Virtual(const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const
+void hclConvexHeightFieldShape::getClosestPoint4Virtual(
+    const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices,
+    hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const
 {
     getClosestPoint4(localPos, particleRadii, particleIndices, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141dfb200
 
 // @f4 0x141dfb210
-namespace f4m_141dfb210 {
-class hkSimdFloat32;
 class hkVector4f;
 
-class hclConvexHeightFieldShape
-{
-public:
-    virtual ~hclConvexHeightFieldShape();
-    void getClosestPoint(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;
-    virtual void getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141dfb210
-void hclConvexHeightFieldShape::getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const
+void hclConvexHeightFieldShape::getClosestPointVirtual(
+    const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface,
+    hkVector4f& normal, hkSimdFloat32& signedDistance) const
 {
     getClosestPoint(localPos, particleRadius, particleIndex, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141dfb210
 
 // @f4 0x141dfb220
 namespace f4m_141dfb220 {
@@ -604,24 +581,15 @@ void FUN_141dfb4d0(
 }   // namespace f4m_141dfb4d0
 
 // @f4 0x141dfb640
-namespace f4m_141dfb640 {
-class hkSimdFloat32;
 class hkVector4f;
 
-class hclConvexPlanesShape
-{
-public:
-    virtual ~hclConvexPlanesShape();
-    void getClosestPoint(const hkVector4f& worldPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;
-    virtual void getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141dfb640
-void hclConvexPlanesShape::getClosestPointVirtual(const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface, hkVector4f& normal, hkSimdFloat32& signedDistance) const
+void hclConvexPlanesShape::getClosestPointVirtual(
+    const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface,
+    hkVector4f& normal, hkSimdFloat32& signedDistance) const
 {
     getClosestPoint(localPos, particleRadius, particleIndex, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141dfb640
 
 // @f4 0x141dfb650
 namespace f4m_141dfb650 {

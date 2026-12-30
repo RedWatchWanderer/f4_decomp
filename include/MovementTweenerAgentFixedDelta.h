@@ -1,6 +1,8 @@
 // MovementTweenerAgentFixedDelta
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "MovementTweenerAgent.h"
@@ -12,13 +14,21 @@ class IMovementControllerRegisterInterface;
 class MovementTweenerAgentFixedDelta : public MovementTweenerAgent
 {
 public:
+    struct StateData
+    {
+        void Init();
+
+        float fCurrentTime;   // 0x0
+    };
+
     virtual const BSFixedString& GetAgentType() const;   // slot 1
     virtual unsigned char GetAgentSaveType() const;   // slot 2
 
     static unsigned char QClassAgentSaveType();
 
 private:
-    char pad20[0x14];
+    char pad20[0x10];
+    MovementTweenerAgentFixedDelta::StateData State;   // 0x30
     unsigned int MyID;   // 0x34
     NiPoint3 NormalizedTranslation;   // 0x38
     NiPoint3 StartVelocity;   // 0x44

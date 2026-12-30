@@ -1292,11 +1292,14 @@ namespace ReadBuffer
 }   // namespace f4m_141b8ef10
 
 // @f4 0x141b8efe0
-namespace f4m_141b8efe0 {
 namespace BSResource {
 namespace ReadBuffer {
 void* AllocateAlign(unsigned __int64 aSize, unsigned __int64 aAlignment);
+}
+}
 
+namespace BSResource {
+namespace ReadBuffer {
 // src: PC_PDB_2019 0x141b8efe0
 void* Allocate(unsigned __int64 aSize)
 {
@@ -1304,7 +1307,6 @@ void* Allocate(unsigned __int64 aSize)
 }
 }
 }
-}   // namespace f4m_141b8efe0
 
 // @f4 0x141b8eff0
 namespace f4m_141b8eff0 {

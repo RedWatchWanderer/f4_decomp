@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "hkLocalFrame.h"
 #include "hkLocalFrameGroup.h"
+#include "hkSimpleLocalFrame.h"
 
 // @f4 0x1419be0a0
 namespace f4m_1419be0a0 {
@@ -650,23 +651,13 @@ const hkClass& hkLocalFrameGroup::staticClass()
 }
 
 // @f4 0x1419becc0
-namespace f4m_1419becc0 {
-class hkClass;
-
 extern const hkClass DAT_145b099c0;   // hkSimpleLocalFrameClass
-
-class hkSimpleLocalFrame
-{
-public:
-    static const hkClass& staticClass();
-};
 
 // src: PC_PDB_2019 0x1419becc0
 const hkClass& hkSimpleLocalFrame::staticClass()
 {
     return DAT_145b099c0;
 }
-}   // namespace f4m_1419becc0
 
 // @f4 0x1419becd0
 namespace f4m_1419becd0 {

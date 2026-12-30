@@ -259,7 +259,6 @@ uint32_t FUN_140219cb0(uint64_t arg1)
 }   // namespace f4m_140219cb0
 
 // @f4 0x140219cf0
-namespace f4m_140219cf0 {
 extern bool DAT_1458df5f2;   // Workshop::ExpandActiveEditRequested
 
 namespace Workshop {
@@ -269,4 +268,4 @@ void ExpandActiveEdit()
     DAT_1458df5f2 = true;
 }
 }
-}   // namespace f4m_140219cf0
+

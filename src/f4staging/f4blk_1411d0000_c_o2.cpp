@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "CombatPath.h"
 
 // @f4 0x1411dc0d0
 namespace f4m_1411dc0d0 {
@@ -589,27 +590,11 @@ void CombatPath::SetState(STATE aeState)
 }   // namespace f4m_1411dc520
 
 // @f4 0x1411dc630
-namespace f4m_1411dc630 {
-class CombatPath
-{
-public:
-    enum STATE : int;
-
-    virtual ~CombatPath();
-protected:
-    void SetLastState(CombatPath::STATE aeState);
-
-public:
-    char pad08[0x10];
-    CombatPath::STATE eLastState;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1411dc630
 void CombatPath::SetLastState(CombatPath::STATE aeState)
 {
     eLastState = aeState;
 }
-}   // namespace f4m_1411dc630
 
 // @f4 0x1411dc640
 namespace f4m_1411dc640 {

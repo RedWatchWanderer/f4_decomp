@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_Text_DocView.h"
 
 // @f4 0x142293040
 namespace f4m_142293040 {
@@ -1307,21 +1308,9 @@ namespace Scaleform
 }   // namespace f4m_142293670
 
 // @f4 0x1422936a0
-namespace f4m_1422936a0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    unsigned __int64 GetEndSelection() const;
-
-    char pad08[0x30];
-    unsigned __int64 BeginSelection;   // 0x38
-    unsigned __int64 EndSelection;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1422936a0
 unsigned __int64 DocView::GetEndSelection() const
 {
@@ -1333,7 +1322,6 @@ unsigned __int64 DocView::GetEndSelection() const
 }
 }
 }
-}   // namespace f4m_1422936a0
 
 // @f4 0x1422936b0
 namespace f4m_1422936b0 {

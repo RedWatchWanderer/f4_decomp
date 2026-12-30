@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <d3d11.h>
+#include "Scaleform_Render_D3D1x_IndexBuffer.h"
+#include "Scaleform_Render_D3D1x_MeshBuffer.h"
+#include "Scaleform_Render_D3D1x_VertexBuffer.h"
 #include "Scaleform_Render_PrimitiveBatch.h"
 
 // @f4 0x142338010
@@ -673,23 +676,9 @@ uint64_t FUN_142338600(void* self, uint64_t size, Descriptor* desc, uint64_t fla
 }   // namespace f4m_142338600
 
 // @f4 0x142338650
-namespace f4m_142338650 {
 namespace Scaleform {
 namespace Render {
 namespace D3D1x {
-class MeshBuffer
-{
-public:
-    enum BufferType { Buffer_Vertex, Buffer_Index };
-};
-
-class IndexBuffer
-{
-public:
-    virtual ~IndexBuffer();
-    virtual MeshBuffer::BufferType GetBufferType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x142338650
 MeshBuffer::BufferType IndexBuffer::GetBufferType() const
 {
@@ -698,26 +687,11 @@ MeshBuffer::BufferType IndexBuffer::GetBufferType() const
 }
 }
 }
-}   // namespace f4m_142338650
 
 // @f4 0x142338660
-namespace f4m_142338660 {
 namespace Scaleform {
 namespace Render {
 namespace D3D1x {
-class MeshBuffer
-{
-public:
-    enum BufferType { Buffer_Vertex, Buffer_Index };
-};
-
-class VertexBuffer
-{
-public:
-    virtual ~VertexBuffer();
-    virtual MeshBuffer::BufferType GetBufferType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x142338660
 MeshBuffer::BufferType VertexBuffer::GetBufferType() const
 {
@@ -726,7 +700,6 @@ MeshBuffer::BufferType VertexBuffer::GetBufferType() const
 }
 }
 }
-}   // namespace f4m_142338660
 
 // @f4 0x142338670
 namespace f4m_142338670 {

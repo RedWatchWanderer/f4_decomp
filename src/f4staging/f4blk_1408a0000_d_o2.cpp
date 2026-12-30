@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "CombatCoveredPath.h"
+#include "CombatPath.h"
 #include "CombatPathingRequest.h"
 #include "CombatPathingRequestCovered.h"
 
@@ -59,36 +61,12 @@ bool CombatFilter::FUN_1408ad0f0(Actor* actor) {
 }   // namespace f4m_1408ad0f0
 
 // @f4 0x1408ad580
-namespace f4m_1408ad580 {
-class CombatPath
-{
-public:
-    enum STATE : int;
-
-    virtual ~CombatPath();
-protected:
-    void SetState(CombatPath::STATE aeState);
-
-public:
-    char pad08[0x38];
-};
-
-class CombatCoveredPath : public CombatPath
-{
-protected:
-    void SetStates(CombatPath::STATE aeState, CombatPath::STATE aeInternalState);
-
-public:
-    CombatPath::STATE eInternalState;   // 0x40
-};
-
 // src: PC_PDB_2019 0x1408ad580
 void CombatCoveredPath::SetStates(CombatPath::STATE aeState, CombatPath::STATE aeInternalState)
 {
     SetState(aeState);
     eInternalState = aeInternalState;
 }
-}   // namespace f4m_1408ad580
 
 // @f4 0x1408ad5d0
 namespace f4m_1408ad5d0 {

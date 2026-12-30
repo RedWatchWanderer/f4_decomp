@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141eb0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hclMeshBoneDeformOperator.h"
 
 
 // @f4 0x141ebbc40
@@ -48,20 +49,11 @@ void* FUN_141ebbc40(Object* apArg1)
 }   // namespace f4m_141ebbc40
 
 // @f4 0x141ebbcc0
-namespace f4m_141ebbcc0 {
-class hclMeshBoneDeformOperator
-{
-public:
-    virtual ~hclMeshBoneDeformOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ebbcc0
 unsigned int hclMeshBoneDeformOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141ebbcc0
 
 // @f4 0x141ebbcd0
 namespace f4m_141ebbcd0 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSProcedureEatExecState.h"
 
 // @f4 0x1406cb020
 namespace f4m_1406cb020 {
@@ -1198,41 +1199,13 @@ void FUN_1406cbf40(void* object, Container* const& containerRef)
 }   // namespace f4m_1406cbf40
 
 // @f4 0x1406cbf80
-namespace f4m_1406cbf80 {
-class TESBoundObject;
-
-class BGSProcedureEatExecState
-{
-public:
-    virtual ~BGSProcedureEatExecState();
-    virtual void RecycleChildren();   // slot 2 in the game
-
-    TESBoundObject* pTargetFoodObject;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1406cbf80
 void BGSProcedureEatExecState::RecycleChildren()
 {
     pTargetFoodObject = NULL;
 }
-}   // namespace f4m_1406cbf80
 
 // @f4 0x1406cbf90
-namespace f4m_1406cbf90 {
-class TESBoundObject;
-
-class BGSProcedureEatExecState
-{
-public:
-    virtual ~BGSProcedureEatExecState();
-    void Init(bool abCreateFakeFood);
-
-    TESBoundObject* pTargetFoodObject;   // 0x8
-    unsigned int uiTargetFoodType;   // 0x10
-    bool bAteRealFood;   // 0x14
-    bool bCreateFakeFood;   // 0x15
-};
-
 // src: PC_PDB_2019 0x1406cbf90
 void BGSProcedureEatExecState::Init(bool abCreateFakeFood)
 {
@@ -1241,7 +1214,6 @@ void BGSProcedureEatExecState::Init(bool abCreateFakeFood)
     pTargetFoodObject = NULL;
     uiTargetFoodType = 0xf;
 }
-}   // namespace f4m_1406cbf90
 
 // @f4 0x1406cbfb0
 namespace f4m_1406cbfb0 {

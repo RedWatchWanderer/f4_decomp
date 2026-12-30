@@ -11,7 +11,9 @@
 #include "ExtraCanTalkToPlayer.h"
 #include "MovementMessageSetStaticPath.h"
 #include "bhkCharacterController.h"
+#include "bhkCharacterStateChangeEvent.h"
 #include "bhkWorld.h"
+#include "hknpCharacterState.h"
 
 // @f4 0x140df00d0
 namespace f4m_140df00d0 {
@@ -443,28 +445,11 @@ float FUN_140df03d0(const void* self)
 }   // namespace f4m_140df03d0
 
 // @f4 0x140df03e0
-namespace f4m_140df03e0 {
-class hknpCharacterState
-{
-public:
-    enum hknpCharacterStateType : int;
-};
-
-class bhkCharacterStateChangeEvent
-{
-public:
-    hknpCharacterState::hknpCharacterStateType QTo() const;
-
-    char pad00[0x4];
-    hknpCharacterState::hknpCharacterStateType eToState;   // 0x4
-};
-
 // src: PC_PDB_2019 0x140df03e0
 hknpCharacterState::hknpCharacterStateType bhkCharacterStateChangeEvent::QTo() const
 {
     return eToState;
 }
-}   // namespace f4m_140df03e0
 
 // @f4 0x140df03f0
 // src: PC_PDB_2019 0x140df03f0

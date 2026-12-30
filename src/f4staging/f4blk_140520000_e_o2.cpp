@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
+#include "Main.h"
 #include "Script.h"
 
 // @f4 0x14052e0f0
@@ -609,39 +610,19 @@ bool Script::ClearAchievement(
 }
 
 // @f4 0x14052eb90
-namespace f4m_14052eb90 {
 class Main;
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
 extern Main* DAT_145aa4278;   // appMain
 
-class Main
-{
-public:
-    virtual ~Main();
-
-    char pad08[0x1d];
-    bool bResetGame;   // 0x25
-    bool bFullReset;   // 0x26
-};
-
-class Script
-{
-public:
-    static bool ForceGameReset(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x14052eb90
-bool Script::ForceGameReset(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::ForceGameReset(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     Main* state = DAT_145aa4278;
     state->bResetGame = true;
     state->bFullReset = true;
     return true;
 }
-}   // namespace f4m_14052eb90
 
 // @f4 0x14052ebb0
 namespace f4m_14052ebb0 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141ac0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkTrackerEnumLayoutHandler.h"
+#include "hkTrackerFlagsLayoutHandler.h"
 #include "hkTrackerJobQueueDynamicDataLayoutHandler.h"
 #include "hkTrackerSetLayoutHandler.h"
 
@@ -207,26 +209,12 @@ unsigned __int64 hkTrackerSetLayoutHandler::getSize(const hkTrackerTypeTreeNode*
 }
 
 // @f4 0x141ac6250
-namespace f4m_141ac6250 {
-template <class T, class U>
-class hkArray;
-struct hkContainerTempAllocator;
-struct hkTrackerLayoutBlock;
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerFlagsLayoutHandler
-{
-public:
-    virtual ~hkTrackerFlagsLayoutHandler();
-    virtual void getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141ac6250
-void hkTrackerFlagsLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
+void hkTrackerFlagsLayoutHandler::getReferences(
+    hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType,
+    hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
 {
 }
-}   // namespace f4m_141ac6250
 
 // @f4 0x141ac6260
 namespace f4m_141ac6260 {
@@ -272,26 +260,12 @@ uint64_t hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode* node,
 }   // namespace f4m_141ac6260
 
 // @f4 0x141ac6270
-namespace f4m_141ac6270 {
-template <class T, class U>
-class hkArray;
-struct hkContainerTempAllocator;
-struct hkTrackerLayoutBlock;
-class hkTrackerLayoutCalculator;
-class hkTrackerTypeTreeNode;
-
-class hkTrackerEnumLayoutHandler
-{
-public:
-    virtual ~hkTrackerEnumLayoutHandler();
-    virtual void getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141ac6270
-void hkTrackerEnumLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
+void hkTrackerEnumLayoutHandler::getReferences(
+    hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType,
+    hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
 {
 }
-}   // namespace f4m_141ac6270
 
 // @f4 0x141ac6280
 namespace f4m_141ac6280 {

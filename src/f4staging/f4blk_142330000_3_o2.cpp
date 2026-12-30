@@ -6,6 +6,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "Scaleform_Render_RenderEvent.h"
+#include "Scaleform_Render_RenderQueueItem.h"
 
 // @f4 0x142333010
 namespace f4m_142333010 {
@@ -14,19 +15,8 @@ Obj* FUN_142333010(Obj* self) { return (Obj*)((char*)self + 0x2a0); }
 }   // namespace f4m_142333010
 
 // @f4 0x142333020
-namespace f4m_142333020 {
 namespace Scaleform {
 namespace Render {
-class RenderQueueItem
-{
-public:
-    class Interface;
-
-    RenderQueueItem::Interface* GetInterface() const;
-
-    RenderQueueItem::Interface* pImpl;   // 0x0
-};
-
 // src: PC_PDB_2019 0x142333020
 RenderQueueItem::Interface* RenderQueueItem::GetInterface() const
 {
@@ -34,7 +24,6 @@ RenderQueueItem::Interface* RenderQueueItem::GetInterface() const
 }
 }
 }
-}   // namespace f4m_142333020
 
 // @f4 0x142333030
 namespace Scaleform {

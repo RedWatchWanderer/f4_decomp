@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "CheckForHostileCasterFunctor.h"
+#include "CombatAimController.h"
+#include "CombatInventoryItemMagic.h"
 #include "CombatMagicCaster.h"
 #include "CombatMagicItemData.h"
 #include "CombatState.h"
@@ -949,84 +951,32 @@ void* FUN_141083610(Self141083610* self) { return &self->value80; }
 }   // namespace f4m_141083610
 
 // @f4 0x141083620
-namespace f4m_141083620 {
-class CombatController;
-
-class CombatAimController
-{
-public:
-    virtual ~CombatAimController();
-    CombatController* QCombatController() const;
-
-    char pad08[0x8];
-    CombatController* pCombatController;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141083620
 CombatController* CombatAimController::QCombatController() const
 {
     return pCombatController;
 }
-}   // namespace f4m_141083620
 
 // @f4 0x141083630
-namespace f4m_141083630 {
-class CombatInventoryItemMagic
-{
-public:
-    virtual ~CombatInventoryItemMagic();
-    float QCost() const;
-
-    char pad08[0x40];
-    float fCost;   // 0x48
-};
-
 // src: PC_PDB_2019 0x141083630
 float CombatInventoryItemMagic::QCost() const
 {
     return fCost;
 }
-}   // namespace f4m_141083630
 
 // @f4 0x141083640
-namespace f4m_141083640 {
-class CombatInventoryItemMagic
-{
-public:
-    virtual ~CombatInventoryItemMagic();
-    float QDuration() const;
-
-    char pad08[0x38];
-    float fDuration;   // 0x40
-};
-
 // src: PC_PDB_2019 0x141083640
 float CombatInventoryItemMagic::QDuration() const
 {
     return fDuration;
 }
-}   // namespace f4m_141083640
 
 // @f4 0x141083650
-namespace f4m_141083650 {
-class EffectItem;
-
-class CombatInventoryItemMagic
-{
-public:
-    virtual ~CombatInventoryItemMagic();
-    EffectItem* QEffect() const;
-
-    char pad08[0x30];
-    EffectItem* pEffect;   // 0x38
-};
-
 // src: PC_PDB_2019 0x141083650
 EffectItem* CombatInventoryItemMagic::QEffect() const
 {
     return pEffect;
 }
-}   // namespace f4m_141083650
 
 // @f4 0x141083660
 // src: PC_PDB_2019 0x141083660
@@ -1095,23 +1045,11 @@ const MagicItem* CombatMagicItemData::QMagic() const
 }
 
 // @f4 0x1410836d0
-namespace f4m_1410836d0 {
-class CombatInventoryItemMagic
-{
-public:
-    virtual ~CombatInventoryItemMagic();
-    float QMagnitude() const;
-
-    char pad08[0x3c];
-    float fMagnitude;   // 0x44
-};
-
 // src: PC_PDB_2019 0x1410836d0
 float CombatInventoryItemMagic::QMagnitude() const
 {
     return fMagnitude;
 }
-}   // namespace f4m_1410836d0
 
 // @f4 0x1410836e0
 namespace f4m_1410836e0 {

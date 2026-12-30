@@ -1,19 +1,27 @@
 // IProcedure
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
 #pragma once
 #include "f4_common.h"
 
+class Actor;
 class BGSListForm;
 class BGSPackageDataList;
 class BGSPackageFlagOverrides;
 class BGSProcessContext;
 class BGSVisitProceduresInitActorLocation;
 class BSFixedString;
+template <class T0, class T1>
+class BSPointerHandle;
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+template <int V0, int V1>
+class BSUntypedPointerHandle;
 class IPackageDataTypeCheck;
 class IProcedureTreeExecState;
 class TESFile;
 class TESForm;
+class TESObjectREFR;
 
 class IProcedure
 {
@@ -31,10 +39,8 @@ public:
     virtual void InitActorLocation(BGSProcessContext&, BGSVisitProceduresInitActorLocation&) const = 0;   // slot 10
     virtual void InitActorAnimPose(BGSProcessContext&) const = 0;   // slot 11
     virtual void Process(BGSProcessContext&) const = 0;   // slot 12
-    // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetFollowTarget(BGSProcessContext &) const = 0
-    virtual void slot13() const = 0;   // slot 13
-    // const BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator> * GetEscortTargets(BGSProcessContext &) const = 0
-    virtual void slot14() const = 0;   // slot 14
+    virtual BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetFollowTarget(BGSProcessContext&) const = 0;   // slot 13
+    virtual const BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>* GetEscortTargets(BGSProcessContext&) const = 0;   // slot 14
     virtual bool CheckGuardWarnTargets(BGSProcessContext&, BGSListForm&) const = 0;   // slot 15
     virtual bool GetWarningToLeave(BGSProcessContext&) const = 0;   // slot 16
     virtual unsigned int GetNumParamsExpected() const = 0;   // slot 17

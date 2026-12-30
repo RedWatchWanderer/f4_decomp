@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "PlayerCamera.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <atomic>
-#include "PlayerCamera.h"
 
 // @f4 0x14124d000
 #pragma push_macro("g_vectorfConstants")

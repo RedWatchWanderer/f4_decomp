@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFile.h"
+#include "HavokFileStreambufWriter.h"
 
 // @f4 0x140633030
 namespace f4m_140633030 {
@@ -424,24 +426,20 @@ void FUN_1406333f0()
 }   // namespace f4m_1406333f0
 
 // @f4 0x140633430
-namespace f4m_140633430 {
 namespace HavokSystem {
 // src: PC_PDB_2019 0x140633430
 void SetupEventSinks()
 {
 }
 }
-}   // namespace f4m_140633430
 
 // @f4 0x140633440
-namespace f4m_140633440 {
 namespace HavokSystem {
 // src: PC_PDB_2019 0x140633440
 void ApplyINISettings()
 {
 }
 }
-}   // namespace f4m_140633440
 
 // @f4 0x140633450
 namespace f4m_140633450 {
@@ -966,28 +964,6 @@ int* FUN_140633ae0(ObjectHolder* holder, int* result, int index, int value)
 }   // namespace f4m_140633ae0
 
 // @f4 0x140633b20
-namespace f4m_140633b20 {
-class BSFile
-{
-public:
-    virtual ~BSFile();
-
-    char pad08[0x58];
-    int iAuxTrueFilePos;   // 0x60
-    char pad64[0x11c];
-    unsigned __int64 uiTrueFilePos;   // 0x180
-};
-
-class HavokFileStreambufWriter
-{
-public:
-    virtual ~HavokFileStreambufWriter();
-    virtual int tell() const;   // slot 9 in the game
-
-    char pad08[0x8];
-    BSFile* pFile;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140633b20
 int HavokFileStreambufWriter::tell() const
 {
@@ -1001,7 +977,6 @@ int HavokFileStreambufWriter::tell() const
     }
     return 0;
 }
-}   // namespace f4m_140633b20
 
 // @f4 0x140633b50
 namespace f4m_140633b50 {

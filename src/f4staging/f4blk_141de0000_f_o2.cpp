@@ -638,96 +638,40 @@ const hkClass& hkVariableTweakingHelper::staticClass()
 }
 
 // @f4 0x141def6f0
-namespace f4m_141def6f0 {
-class hkClass;
-
 extern const hkClass DAT_14656d110;   // hkVariableTweakingHelperBoolVariableInfoClass
-
-class hkVariableTweakingHelper
-{
-public:
-    struct BoolVariableInfo
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141def6f0
 const hkClass& hkVariableTweakingHelper::BoolVariableInfo::staticClass()
 {
     return DAT_14656d110;
 }
-}   // namespace f4m_141def6f0
 
 // @f4 0x141def700
-namespace f4m_141def700 {
-class hkClass;
-
 extern const hkClass DAT_14656d160;   // hkVariableTweakingHelperIntVariableInfoClass
-
-class hkVariableTweakingHelper
-{
-public:
-    struct IntVariableInfo
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141def700
 const hkClass& hkVariableTweakingHelper::IntVariableInfo::staticClass()
 {
     return DAT_14656d160;
 }
-}   // namespace f4m_141def700
 
 // @f4 0x141def710
-namespace f4m_141def710 {
-class hkClass;
-
 extern const hkClass DAT_14656d1b0;   // hkVariableTweakingHelperRealVariableInfoClass
-
-class hkVariableTweakingHelper
-{
-public:
-    struct RealVariableInfo
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141def710
 const hkClass& hkVariableTweakingHelper::RealVariableInfo::staticClass()
 {
     return DAT_14656d1b0;
 }
-}   // namespace f4m_141def710
 
 // @f4 0x141def720
-namespace f4m_141def720 {
-class hkClass;
-
 extern const hkClass DAT_14656d200;   // hkVariableTweakingHelperVector4VariableInfoClass
-
-class hkVariableTweakingHelper
-{
-public:
-    struct Vector4VariableInfo
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141def720
 const hkClass& hkVariableTweakingHelper::Vector4VariableInfo::staticClass()
 {
     return DAT_14656d200;
 }
-}   // namespace f4m_141def720
 
 // @f4 0x141def730
 namespace f4m_141def730 {
@@ -1452,73 +1396,31 @@ const hkClass& hkSkinnedMeshShape::staticClass()
 }
 
 // @f4 0x141defd50
-namespace f4m_141defd50 {
-class hkClass;
-
 extern const hkClass DAT_14656d440;   // hkSkinnedMeshShapeBoneSetClass
-
-class hkSkinnedMeshShape
-{
-public:
-    struct BoneSet
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141defd50
 const hkClass& hkSkinnedMeshShape::BoneSet::staticClass()
 {
     return DAT_14656d440;
 }
-}   // namespace f4m_141defd50
 
 // @f4 0x141defd60
-namespace f4m_141defd60 {
-class hkClass;
-
 extern const hkClass DAT_14656d490;   // hkSkinnedMeshShapeBoneSectionClass
-
-class hkSkinnedMeshShape
-{
-public:
-    struct BoneSection
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141defd60
 const hkClass& hkSkinnedMeshShape::BoneSection::staticClass()
 {
     return DAT_14656d490;
 }
-}   // namespace f4m_141defd60
 
 // @f4 0x141defd70
-namespace f4m_141defd70 {
-class hkClass;
-
 extern const hkClass DAT_14656d4e0;   // hkSkinnedMeshShapePartClass
-
-class hkSkinnedMeshShape
-{
-public:
-    struct Part
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141defd70
 const hkClass& hkSkinnedMeshShape::Part::staticClass()
 {
     return DAT_14656d4e0;
 }
-}   // namespace f4m_141defd70
 
 // @f4 0x141defd80
 namespace f4m_141defd80 {

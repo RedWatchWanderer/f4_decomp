@@ -1,8 +1,11 @@
 // Scaleform::Render::TreeCacheMeshBase
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_Render_BundleEntry.h"
+#include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
 #include "Scaleform_Render_TreeCacheNode.h"
 
 namespace Scaleform {
@@ -26,7 +29,8 @@ public:
     virtual void HandleRemoveNode();   // slot 3
 
     Scaleform::Render::BundleEntry SorterShapeNode;   // 0x70
-    char padB0[0x10];
+    Scaleform::Render::MatrixPoolImpl::HMatrix M;   // 0xB0
+    char padB8[0x8];
 };
 }
 }

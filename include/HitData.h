@@ -1,14 +1,25 @@
 // HitData
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+template <class T0, class T1>
+struct BSTTuple;
 class SpellItem;
 class TESAmmo;
+class TESForm;
 enum STAGGER_MAGNITUDE : int;
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM : int;
+}
+
+namespace BGSTypedFormValuePair {
+union SharedVal;
 }
 
 class HitData
@@ -23,7 +34,7 @@ private:
     SpellItem* pHitEffect;   // 0x70
     char pad78[0x8];
     const TESAmmo* pAmmo;   // 0x80
-    char pad88[0x8];
+    BSTArray<BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* pDamageTypesA;   // 0x88
     float fHealthDamage;   // 0x90
     float fTotalDamage;   // 0x94
     float fPhysicalDamage;   // 0x98

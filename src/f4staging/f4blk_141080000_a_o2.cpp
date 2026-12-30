@@ -5,6 +5,8 @@
 #include <string.h>
 #include <new>
 #include "NiRefObject.h"
+#include "BSCRC32_ForceCaseMode.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14108a000
 namespace f4m_14108a000 {
@@ -308,17 +310,6 @@ void FUN_14108a530(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecreme
 }   // namespace f4m_14108a530
 
 // @f4 0x14108a550
-namespace f4m_14108a550 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
-class CombatObjectBase
-{
-public:
-    static unsigned int GenerateClassType(const char* apClassName);
-};
-
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
 }
@@ -330,7 +321,6 @@ unsigned int CombatObjectBase::GenerateClassType(const char* apClassName)
     BSCRC32::GenerateCRC(id, apClassName, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_14108a550
 
 // @f4 0x14108a580
 namespace f4m_14108a580 {

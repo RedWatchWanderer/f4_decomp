@@ -1,6 +1,8 @@
 // BSShaderProperty
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSNonReentrantSpinLock.h"
@@ -11,6 +13,7 @@ class BSFadeNode;
 class BSFixedString;
 class BSGeometry;
 class BSRenderPass;
+class BSShaderAccumulator;
 class BSShaderMaterial;
 class NiCloningProcess;
 class NiObject;
@@ -20,12 +23,20 @@ class NiTexture;
 class BSShaderProperty : public NiShadeProperty
 {
 public:
-    // BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry *, unsigned int, BSShaderAccumulator *) = 0
-    virtual void slot43() = 0;   // slot 43
-    // BSShaderProperty::RenderPassArray * GetRenderPasses_ShadowMapOrMask(BSGeometry *, unsigned int, BSShaderAccumulator *)
-    virtual void slot44();   // slot 44
-    // BSShaderProperty::RenderPassArray * GetRenderPasses_LocalMap(BSGeometry *, unsigned int, BSShaderAccumulator *)
-    virtual void slot45();   // slot 45
+    class ForEachVisitor;
+    enum TextureTypeEnum : int;
+    class RenderPassArray
+    {
+    public:
+        void AddHead(BSRenderPass* apPass);
+
+    private:
+        BSRenderPass* pPassList;   // 0x0
+    };
+
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses(BSGeometry*, unsigned int, BSShaderAccumulator*) = 0;   // slot 43
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*);   // slot 44
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*);   // slot 45
     virtual BSRenderPass* CreateVatsMaskRenderPass(BSGeometry*);   // slot 46
     virtual unsigned short GetNumberofPasses(BSGeometry*);   // slot 47
     virtual BSRenderPass* GetRenderDepthPass(BSGeometry*);   // slot 48
@@ -33,14 +44,12 @@ public:
     virtual void SetMaterialAlpha(float);   // slot 50
     virtual float QMaterialAlpha() const;   // slot 51
     virtual const BSFixedString& GetRootName() const;   // slot 52
-    // int ForEachTexture(BSShaderProperty::ForEachVisitor &)
-    virtual void slot53();   // slot 53
+    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor&);   // slot 53
     virtual int QShader() const;   // slot 54
     virtual void ClearUnusedMaterialValues();   // slot 55
     virtual BSShaderProperty* ClarifyShader(BSGeometry*, bool, bool);   // slot 56
     virtual NiTexture* GetBaseTexture() const;   // slot 57
-    // BSShaderProperty::RenderPassArray * GetWaterFogPassList(BSGeometry *)
-    virtual void slot58();   // slot 58
+    virtual BSShaderProperty::RenderPassArray* GetWaterFogPassList(BSGeometry*);   // slot 58
     virtual bool AcceptsEffectData() const;   // slot 59
     virtual void PrecacheTextures();   // slot 60
 protected:
@@ -64,7 +73,8 @@ public:
     int iLastRenderPassState;   // 0x2C
 protected:
     unsigned __int64 ulFlags;   // 0x30
-    char pad38[0x10];
+    BSShaderProperty::RenderPassArray kRenderPassList;   // 0x38
+    BSShaderProperty::RenderPassArray kDebugRenderPassList;   // 0x40
     BSFadeNode* pFadeNode;   // 0x48
     BSEffectShaderData* pEffectData;   // 0x50
     BSShaderMaterial* pMaterial;   // 0x58

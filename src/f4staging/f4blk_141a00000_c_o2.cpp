@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_StructProto.h"
 
 // @f4 0x141a0c060
@@ -118,23 +119,8 @@ uint64_t FUN_141a0c1b0(uint64_t *argument1,uint64_t argument2)
 }   // namespace f4m_141a0c1b0
 
 // @f4 0x141a0c1e0
-namespace f4m_141a0c1e0 {
-namespace hkbInternal {
-enum HksObjectType { TANY = -2, TNONE, TNIL, TBOOLEAN, TLIGHTUSERDATA, TNUMBER, TSTRING, TTABLE, TFUNCTION, TUSERDATA, TTHREAD, TIFUNCTION, TCFUNCTION, TUI64, TSTRUCT, NUM_TYPE_OBJECTS = 14 };
-}
-
 namespace hkbInternal {
 namespace hks {
-class InternString;
-
-class StructProto
-{
-public:
-    void addSlot(InternString* name);
-protected:
-    unsigned char addSlotImpl(InternString* name, hkbInternal::HksObjectType type, unsigned short protoIndex);
-};
-
 // src: PC_PDB_2019 0x141a0c1e0
 void StructProto::addSlot(InternString* name)
 {
@@ -142,7 +128,6 @@ void StructProto::addSlot(InternString* name)
 }
 }
 }
-}   // namespace f4m_141a0c1e0
 
 // @f4 0x141a0c200
 namespace hkbInternal {

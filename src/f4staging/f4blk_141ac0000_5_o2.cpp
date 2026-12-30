@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkTrackerLayoutCalculator.h"
 #include "hkTrackerPadSpuLayoutHandler.h"
 #include "hkTrackerQueueLayoutHandler.h"
 #include "hkTrackerStringPtrLayoutHandler.h"
+#include "hkTrackerTypeTreeNode.h"
 
 // @f4 0x141ac5340
 namespace f4m_141ac5340 {
@@ -751,38 +753,13 @@ int FUN_141ac5b90(void* apArg1, Object* apArg2)
 }   // namespace f4m_141ac5b90
 
 // @f4 0x141ac5eb0
-namespace f4m_141ac5eb0 {
-template <class T, class U>
-class hkArray;
-struct hkContainerTempAllocator;
-struct hkTrackerLayoutBlock;
-
-class hkTrackerTypeTreeNode
-{
-public:
-    char pad00[0x20];
-    const hkTrackerTypeTreeNode* m_contains;   // 0x20
-};
-
-class hkTrackerLayoutCalculator
-{
-public:
-    void getReferencesRecursive(hkTrackerLayoutBlock*, const void*, const hkTrackerTypeTreeNode*, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&);
-};
-
-class hkTrackerPadSpuLayoutHandler
-{
-public:
-    virtual ~hkTrackerPadSpuLayoutHandler();
-    virtual void getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>& newBlocks);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141ac5eb0
-void hkTrackerPadSpuLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>& newBlocks)
+void hkTrackerPadSpuLayoutHandler::getReferences(
+    hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType,
+    hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>& newBlocks)
 {
     layoutCalc->getReferencesRecursive(curBlock, curData, curType->m_contains, newBlocks);
 }
-}   // namespace f4m_141ac5eb0
 
 // @f4 0x141ac5ed0
 // src: PC_PDB_2019 0x141ac5ed0

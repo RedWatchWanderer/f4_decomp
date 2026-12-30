@@ -1,8 +1,10 @@
 // BSSystemUtility
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 class BSInputDevice;
 enum SYSUTIL_REGION : int;
@@ -19,8 +21,7 @@ private:
     virtual void DoUpdate();   // slot 5
     virtual bool DoGetUserSignedIn() const;   // slot 6
     virtual void DoGetUserName(char* apBuffer, unsigned __int64 auiBufferSize) const;   // slot 7
-    // bool DoGetUserIcon(MemoryManager::AutoScrapBuffer &, int &, int &) const
-    virtual void slot8() const;   // slot 8
+    virtual bool DoGetUserIcon(MemoryManager::AutoScrapBuffer&, int&, int&) const;   // slot 8
     virtual void DoDisplaySelectUserDialog();   // slot 9
     virtual void DoDisplayNoUserWarningDialog();   // slot 10
     // void DoDisplaySelectUserDialogAsync(void (*)(bool))

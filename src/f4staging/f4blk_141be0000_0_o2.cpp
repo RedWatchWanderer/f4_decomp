@@ -1005,23 +1005,10 @@ Node* FUN_141be0f00(void* context, Node* object)
 }   // namespace f4m_141be0f00
 
 // @f4 0x141be0f30
-namespace f4m_141be0f30 {
-class NiAVObject;
-
-class NiCollisionData
-{
-public:
-    enum CollisionMode : int;
-
-protected:
-    static void SetPrecacheAttributes(NiAVObject*, NiCollisionData::CollisionMode);
-};
-
 // src: PC_PDB_2019 0x141be0f30
 void NiCollisionData::SetPrecacheAttributes(NiAVObject*, NiCollisionData::CollisionMode)
 {
 }
-}   // namespace f4m_141be0f30
 
 // @f4 0x141be0f40
 namespace CreateNS_NiCollisionData {

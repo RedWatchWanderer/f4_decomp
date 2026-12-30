@@ -184,27 +184,11 @@ TESRegionDataManager* TESDataHandler::GetRegionDataManager()
 }
 
 // @f4 0x14028c1e0
-namespace f4m_14028c1e0 {
-template <class T>
-class BSSimpleList;
-class TESRegionPointList;
-
-class TESRegion
-{
-public:
-    virtual ~TESRegion();
-    BSSimpleList<TESRegionPointList*>* GetRegionPointLists() const;
-
-    char pad08[0x20];
-    BSSimpleList<TESRegionPointList*>* pPointLists;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14028c1e0
 BSSimpleList<TESRegionPointList*>* TESRegion::GetRegionPointLists() const
 {
     return pPointLists;
 }
-}   // namespace f4m_14028c1e0
 
 // @f4 0x14028c1f0
 namespace f4m_14028c1f0 {

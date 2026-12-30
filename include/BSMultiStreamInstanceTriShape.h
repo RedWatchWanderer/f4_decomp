@@ -1,17 +1,21 @@
 // BSMultiStreamInstanceTriShape
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSInstanceTriShape.h"
+
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
 
 class BSMultiStreamInstanceTriShape : public BSInstanceTriShape
 {
 public:
     virtual void BeginAddingInstances(unsigned int);   // slot 66
     virtual void AddInstances(unsigned int, unsigned short*);   // slot 67
-    // void DoneAddingInstances(BSTArray<unsigned int,BSTArrayHeapAllocator> &)
-    virtual void slot68();   // slot 68
+    virtual void DoneAddingInstances(BSTArray<unsigned int,BSTArrayHeapAllocator>&);   // slot 68
     virtual bool GetIsAddingInstances() const;   // slot 69
     virtual unsigned int AddGroup(unsigned int, unsigned short*, unsigned int, float);   // slot 70
     virtual void RemoveGroup(unsigned int);   // slot 71

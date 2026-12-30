@@ -3,26 +3,15 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkDisplayTaperedCapsule.h"
 
 // @f4 0x141aac060
-namespace f4m_141aac060 {
-template <class T>
-class hkArrayBase;
-class hkMemoryAllocator;
 class hkVector4f;
-
-class hkDisplayTaperedCapsule
-{
-public:
-    virtual ~hkDisplayTaperedCapsule();
-    virtual void getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& alloc);   // slot 5 in the game
-};
 
 // src: PC_PDB_2019 0x141aac060
 void hkDisplayTaperedCapsule::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& alloc)
 {
 }
-}   // namespace f4m_141aac060
 
 // @f4 0x141aac070
 namespace f4m_141aac070 {

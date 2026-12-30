@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142250000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
 #include "Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
 
 
 // @f4 0x142256070
@@ -572,35 +574,11 @@ void* FUN_142256680(void* apArg1, Object* apArg2)
 }   // namespace f4m_142256680
 
 // @f4 0x1422566a0
-namespace f4m_1422566a0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-template <class T>
-class SPtr;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class DisplayObject;
-
-class DisplayObjectContainer
-{
-public:
-    void addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child);
-};
-
-class Stage : public DisplayObjectContainer
-{
-public:
-    void addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child);
-};
-
 // src: PC_PDB_2019 0x1422566a0
 void Stage::addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child)
 {
@@ -611,7 +589,6 @@ void Stage::addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayOb
 }
 }
 }
-}   // namespace f4m_1422566a0
 
 // @f4 0x1422566b0
 namespace f4m_1422566b0 {
@@ -652,35 +629,11 @@ void* FUN_142256850(void* apArg1, Object* apArg2)
 }   // namespace f4m_142256850
 
 // @f4 0x142256870
-namespace f4m_142256870 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-template <class T>
-class SPtr;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class DisplayObject;
-
-class DisplayObjectContainer
-{
-public:
-    void addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child, long index);
-};
-
-class Stage : public DisplayObjectContainer
-{
-public:
-    void addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child, long index);
-};
-
 // src: PC_PDB_2019 0x142256870
 void Stage::addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child, long index)
 {
@@ -691,7 +644,6 @@ void Stage::addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, Display
 }
 }
 }
-}   // namespace f4m_142256870
 
 // @f4 0x142256880
 namespace f4m_142256880 {

@@ -130,7 +130,6 @@ void PerkAccumulatorFunc::MarkPerkChainProcessed(const BGSPerk* apPerk)
 }   // namespace f4m_140b3a440
 
 // @f4 0x140b3a600
-namespace f4m_140b3a600 {
 extern bool DAT_145a67330;   // nsLevelUpMenu::ShouldPlayLevelUpSound
 
 namespace nsLevelUpMenu {
@@ -140,7 +139,6 @@ void TriggerLevelUpSound()
     DAT_145a67330 = true;
 }
 }
-}   // namespace f4m_140b3a600
 
 // @f4 0x140b3a610
 namespace f4m_140b3a610 {
@@ -766,8 +764,8 @@ class BGSPerk;
 typedef const BGSPerk* SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
-    const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
-
+    const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
+
 }   // namespace f4m_140b3ad90
 
 // @f4 0x140b3ae30

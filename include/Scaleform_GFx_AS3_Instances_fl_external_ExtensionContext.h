@@ -7,7 +7,21 @@
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
+template <class T>
+class SPtr;
 class Value;
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+class Object;
+}
+}
 }
 }
 }
@@ -20,6 +34,7 @@ namespace fl_external {
 class ExtensionContext
 {
 public:
+    void actionScriptDataGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result);
     void actionScriptDataSet(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& value);
     void call(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv);
     void dispose(const Scaleform::GFx::AS3::Value& result);

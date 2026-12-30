@@ -3,6 +3,11 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_GlyphTextureImage.h"
+#include "Scaleform_Render_Image.h"
+#include "Scaleform_Render_StrokeScaler.h"
+#include "Scaleform_Render_TextureImage.h"
 
 // @f4 0x142437010
 namespace f4m_142437010 {
@@ -241,45 +246,8 @@ void GlyphCache::TextureLost(unsigned int textureId, unsigned int reason)
 }   // namespace f4m_142437220
 
 // @f4 0x142437310
-namespace f4m_142437310 {
 namespace Scaleform {
 namespace Render {
-class GlyphCache;
-
-class Image
-{
-public:
-    enum TextureLossReason : int;
-
-    virtual ~Image();
-protected:
-    void releaseTexture();
-
-public:
-    char pad08[0x20];
-};
-
-class TextureImage : public Image
-{
-public:
-    char pad28[0x10];
-};
-
-class GlyphTextureImage : public TextureImage
-{
-public:
-    virtual void TextureLost(Image::TextureLossReason reason);   // slot 24 in the game
-
-    GlyphCache* pCache;   // 0x38
-    unsigned int TextureId;   // 0x40
-};
-
-class GlyphCache
-{
-public:
-    void TextureLost(unsigned int textureId, unsigned int reason);
-};
-
 // src: PC_PDB_2019 0x142437310
 void GlyphTextureImage::TextureLost(Image::TextureLossReason reason)
 {
@@ -288,29 +256,16 @@ void GlyphTextureImage::TextureLost(Image::TextureLossReason reason)
 }
 }
 }
-}   // namespace f4m_142437310
 
 // @f4 0x142437340
-namespace f4m_142437340 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-
-class StrokeScaler
-{
-public:
-    virtual ~StrokeScaler();
-    virtual void Transform(Matrix2x4<float> const&);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142437340
 void StrokeScaler::Transform(Matrix2x4<float> const&)
 {
 }
 }
 }
-}   // namespace f4m_142437340
 
 // @f4 0x142437350
 namespace f4m_142437350 {

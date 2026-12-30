@@ -1,13 +1,18 @@
 // bhkThreadPool
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSNonReentrantSpinLock.h"
 #include "hkThreadPool.h"
 
 class BSEventFlag;
+template <typename T>
+class hkArrayBase;
 class hkJobQueue;
+class hkMemoryAllocator;
+struct hkTimerData;
 enum hkJobType : int;
 
 namespace BSJobs {
@@ -24,8 +29,7 @@ public:
     virtual void waitForCompletion();   // slot 7
     virtual int getNumThreads() const;   // slot 8
     virtual void setNumThreads(int numThreads);   // slot 9
-    // void appendTimerData(hkArrayBase<hkTimerData> &, hkMemoryAllocator &)
-    virtual void slot10();   // slot 10
+    virtual void appendTimerData(hkArrayBase<hkTimerData>& timerDataOut, hkMemoryAllocator& alloc);   // slot 10
     virtual void clearTimerData();   // slot 11
     virtual void gcThreadMemoryOnNextCompletion();   // slot 12
 

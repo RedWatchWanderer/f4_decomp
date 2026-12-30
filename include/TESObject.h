@@ -1,11 +1,12 @@
 // TESObject
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
 #pragma once
 #include "f4_common.h"
 #include "TESForm.h"
 
 class NiAVObject;
+template <class T>
+class NiPointer;
 class TESObjectREFR;
 class TESWaterForm;
 
@@ -16,8 +17,7 @@ public:
     virtual TESWaterForm* GetWaterType() const;   // slot 75
     virtual bool IsAutoCalc() const;   // slot 76
     virtual void SetAutoCalc(bool);   // slot 77
-    // void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool)
-    virtual void slot78();   // slot 78
+    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);   // slot 78
     virtual void UnClone3D(TESObjectREFR* apRequester);   // slot 79
     virtual bool IsMarker();   // slot 80
     virtual bool IsOcclusionMarker();   // slot 81

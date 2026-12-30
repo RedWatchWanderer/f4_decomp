@@ -6,6 +6,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "hkbEvaluateHandleModifier.h"
 
 // @f4 0x141ed2130
 namespace f4m_141ed2130 {
@@ -1005,25 +1006,11 @@ void hkbEvaluateHandleModifier::activate(const hkbContext &context) {
 }   // namespace f4m_141ed2cf0
 
 // @f4 0x141ed2da0
-namespace f4m_141ed2da0 {
-class hkbContext;
-
-class hkbEvaluateHandleModifier
-{
-public:
-    virtual ~hkbEvaluateHandleModifier();
-    virtual void update(const hkbContext& context, float timestep);   // slot 8 in the game
-
-    char pad08[0xd8];
-    float m_timeSinceLastModify;   // 0xE0
-};
-
 // src: PC_PDB_2019 0x141ed2da0
 void hkbEvaluateHandleModifier::update(const hkbContext& context, float timestep)
 {
     m_timeSinceLastModify += timestep;
 }
-}   // namespace f4m_141ed2da0
 
 // @f4 0x141ed2dc0
 namespace f4m_141ed2dc0 {

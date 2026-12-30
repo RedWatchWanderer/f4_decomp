@@ -4,27 +4,14 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "bhkThreadMemorySource.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e22450
-namespace f4m_141e22450 {
-class hkMemoryAllocator
-{
-public:
-    struct MemoryStatistics;
-};
-
-class bhkThreadMemorySource
-{
-public:
-    virtual ~bhkThreadMemorySource();
-    virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics&) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141e22450
 void bhkThreadMemorySource::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics&) const
 {
 }
-}   // namespace f4m_141e22450
 
 // @f4 0x141e22460
 namespace f4m_141e22460 {

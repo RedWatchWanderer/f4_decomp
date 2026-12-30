@@ -81,7 +81,6 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
 }   // namespace f4m_141b031a0
 
 // @f4 0x141b032f0
-namespace f4m_141b032f0 {
 namespace RiffFile {
 // src: PC_PDB_2019 0x141b032f0
 unsigned int QRiffChunkHeaderSize()
@@ -89,7 +88,6 @@ unsigned int QRiffChunkHeaderSize()
     return 8;
 }
 }
-}   // namespace f4m_141b032f0
 
 // @f4 0x141b03300
 namespace f4m_141b03300 {

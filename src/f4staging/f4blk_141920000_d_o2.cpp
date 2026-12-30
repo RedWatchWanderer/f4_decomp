@@ -5,6 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "hkpBallAndSocketConstraintData.h"
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpStiffSpringConstraintData.h"
 
 // @f4 0x14192d030
 namespace f4m_14192d030 {
@@ -258,20 +261,11 @@ hkpStiffSpringConstraintData_14192d150* hkpStiffSpringConstraintData_14192d150::
 }   // namespace f4m_14192d150
 
 // @f4 0x14192d1f0
-namespace f4m_14192d1f0 {
-class hkpStiffSpringConstraintData
-{
-public:
-    virtual ~hkpStiffSpringConstraintData();
-    virtual int getType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14192d1f0
 int hkpStiffSpringConstraintData::getType() const
 {
     return 8;
 }
-}   // namespace f4m_14192d1f0
 
 // @f4 0x14192d200
 namespace f4m_14192d200 {
@@ -668,36 +662,12 @@ float Obj_14192d520::FUN_14192d520()
 }   // namespace f4m_14192d520
 
 // @f4 0x14192d530
-namespace f4m_14192d530 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x3];
-    unsigned char m_bodiesToNotify;   // 0x3
-};
-
-class hkpBallAndSocketConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0x40];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0x40
-    };
-
-    virtual ~hkpBallAndSocketConstraintData();
-    virtual void setBodyToNotify(int bodyIdx);   // slot 13 in the game
-
-    char pad08[0x18];
-    hkpBallAndSocketConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192d530
 void hkpBallAndSocketConstraintData::setBodyToNotify(int bodyIdx)
 {
     uint8_t mask = 1;
     m_atoms.m_ballSocket.m_bodiesToNotify = mask << bodyIdx;
 }
-}   // namespace f4m_14192d530
 
 // @f4 0x14192d550
 namespace f4m_14192d550 {

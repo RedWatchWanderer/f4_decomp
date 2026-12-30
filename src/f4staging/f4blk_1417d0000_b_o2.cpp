@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "hkDataArrayNative.h"
+#include "hkPlanarPrelude.h"
+#include "hkVariantDataUtil.h"
 
 // @f4 0x1417db000
 namespace f4m_1417db000 {
@@ -125,42 +128,11 @@ template void hkArray<uint64_t>::FUN_1417db060(const uint64_t& t);
 }   // namespace f4m_1417db060
 
 // @f4 0x1417db0c0
-namespace f4m_1417db0c0 {
-class hkClass;
-
-class hkClassMember
-{
-public:
-    enum Type : int;
-};
-
-class hkDataArrayNative
-{
-public:
-    virtual ~hkDataArrayNative();
-    virtual void reserve(int n);   // slot 3 in the game
-
-    char pad08[0x10];
-    void* m_address;   // 0x18
-    char pad20[0x8];
-    hkClassMember::Type m_nativeType;   // 0x28
-    char pad2C[0x4];
-    const hkClass* m_class;   // 0x30
-    char pad38[0x10];
-    void* m_arrayObject;   // 0x48
-};
-
-struct hkVariantDataUtil
-{
-    static void* reserveArray(void* arrayIn, hkClassMember::Type type, const hkClass* cls, int size);
-};
-
 // src: PC_PDB_2019 0x1417db0c0
 void hkDataArrayNative::reserve(int n)
 {
     m_address = hkVariantDataUtil::reserveArray(m_arrayObject, m_nativeType, m_class, n);
 }
-}   // namespace f4m_1417db0c0
 
 // @f4 0x1417db0f0
 namespace f4m_1417db0f0 {

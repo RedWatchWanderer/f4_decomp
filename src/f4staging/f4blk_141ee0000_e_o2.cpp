@@ -4,6 +4,8 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include "hkbManualSelectorTransitionEffect.h"
+#include "hkbTransitionEffect.h"
 
 // @f4 0x141eee000
 namespace f4m_141eee000 {
@@ -723,26 +725,11 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext& context)
 }   // namespace f4m_141eee7d0
 
 // @f4 0x141eee880
-namespace f4m_141eee880 {
-class hkbContext;
-class hkbTransitionEffect;
-
-class hkbManualSelectorTransitionEffect
-{
-public:
-    virtual ~hkbManualSelectorTransitionEffect();
-    virtual void deactivate(const hkbContext& context);   // slot 10 in the game
-
-    char pad08[0xc8];
-    hkbTransitionEffect* m_currentTransitionEffect;   // 0xD0
-};
-
 // src: PC_PDB_2019 0x141eee880
 void hkbManualSelectorTransitionEffect::deactivate(const hkbContext& context)
 {
     m_currentTransitionEffect = NULL;
 }
-}   // namespace f4m_141eee880
 
 // @f4 0x141eee8a0
 namespace f4m_141eee8a0 {
@@ -1103,26 +1090,12 @@ bool hkbManualSelectorTransitionEffect::isDone()
 }   // namespace f4m_141eeec00
 
 // @f4 0x141eeec20
-namespace f4m_141eeec20 {
-class hkbContext;
-class hkbStateMachine;
-
-class hkbManualSelectorTransitionEffect
-{
-public:
-    virtual ~hkbManualSelectorTransitionEffect();
-    virtual void setParentStateMachine(const hkbContext& context, const hkbStateMachine& parentStateMachine);   // slot 33 in the game
-
-    char pad08[0xd0];
-    const hkbStateMachine* m_parentStateMachine;   // 0xD8
-};
-
 // src: PC_PDB_2019 0x141eeec20
-void hkbManualSelectorTransitionEffect::setParentStateMachine(const hkbContext& context, const hkbStateMachine& parentStateMachine)
+void hkbManualSelectorTransitionEffect::setParentStateMachine(
+    const hkbContext& context, const hkbStateMachine& parentStateMachine)
 {
     m_parentStateMachine = &parentStateMachine;
 }
-}   // namespace f4m_141eeec20
 
 // @f4 0x141eeec30
 namespace f4m_141eeec30 {
@@ -1169,35 +1142,13 @@ float FUN_141eeec50(Object_141eeec50* self) {
 }   // namespace f4m_141eeec50
 
 // @f4 0x141eeec70
-namespace f4m_141eeec70 {
-class hkbBehaviorGraph;
-class hkbContext;
-
-class hkbTransitionEffect
-{
-public:
-    virtual ~hkbTransitionEffect();
-    virtual void computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& referenceBehavior);   // slot 34 in the game
-
-    char pad08[0xa0];
-};
-
-class hkbManualSelectorTransitionEffect : public hkbTransitionEffect
-{
-public:
-    virtual void computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& referenceBehavior);   // slot 34 in the game
-
-    char padA8[0x38];
-    const hkbBehaviorGraph* m_referenceBehavior;   // 0xE0
-};
-
 // src: PC_PDB_2019 0x141eeec70
-void hkbManualSelectorTransitionEffect::computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& referenceBehavior)
+void hkbManualSelectorTransitionEffect::computePatchedBindings(
+    const hkbContext& context, const hkbBehaviorGraph& referenceBehavior)
 {
     hkbTransitionEffect::computePatchedBindings(context, referenceBehavior);
     m_referenceBehavior = &referenceBehavior;
 }
-}   // namespace f4m_141eeec70
 
 // @f4 0x141eeee30
 namespace f4m_141eeee30 {

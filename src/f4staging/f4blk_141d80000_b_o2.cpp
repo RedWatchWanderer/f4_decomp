@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include "hkProductFeatures.h"
+#include "hknpBSCustomCollisionFilter.h"
+#include "hknpCollisionQueryType.h"
 
 // @f4 0x141d8b5b0
 namespace f4m_141d8b5b0 {
@@ -76,25 +78,11 @@ void FUN_141d8b6a0(Object* object, int index, uint64_t value)
 }   // namespace f4m_141d8b6a0
 
 // @f4 0x141d8b840
-namespace f4m_141d8b840 {
-struct hknpCollisionQueryType
-{
-    enum Enum : int;
-};
-
-class hknpBSCustomCollisionFilter
-{
-public:
-    virtual ~hknpBSCustomCollisionFilter();
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141d8b840
 bool hknpBSCustomCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const
 {
     return true;
 }
-}   // namespace f4m_141d8b840
 
 // @f4 0x141d8b850
 namespace f4m_141d8b850 {

@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <stdint.h>
+#include "RobotModMenu.h"
 
 // @f4 0x140bb5020
 namespace f4m_140bb5020 {
@@ -787,21 +788,11 @@ bool FUN_140bb5a80(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
 }   // namespace f4m_140bb5a80
 
 // @f4 0x140bb5b20
-namespace f4m_140bb5b20 {
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual bool GetCurrent3DLoaded() const;   // slot 52 in the game
-};
-
 // src: PC_PDB_2019 0x140bb5b20
 bool RobotModMenu::GetCurrent3DLoaded() const
 {
     return true;
 }
-}   // namespace f4m_140bb5b20
 
 // @f4 0x140bb5b30
 namespace f4m_140bb5b30 {
@@ -1285,21 +1276,11 @@ void FUN_140bb5ee0(Container_140bb5ee0* container)
 }   // namespace f4m_140bb5ee0
 
 // @f4 0x140bb5f80
-namespace f4m_140bb5f80 {
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual bool QIgnoreRank();   // slot 65 in the game
-};
-
 // src: PC_PDB_2019 0x140bb5f80
 bool RobotModMenu::QIgnoreRank()
 {
     return true;
 }
-}   // namespace f4m_140bb5f80
 
 // @f4 0x140bb5f90
 namespace f4m_140bb5f90 {

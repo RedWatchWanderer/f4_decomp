@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "AttackData.h"
 #include "BGSAttackData.h"
+#include "CombatThreat.h"
 
 // @f4 0x1410ad040
 namespace f4m_1410ad040 {
@@ -912,23 +913,11 @@ void FUN_1410ad970()
 }   // namespace f4m_1410ad970
 
 // @f4 0x1410ad980
-namespace f4m_1410ad980 {
-class CombatThreat
-{
-public:
-    virtual ~CombatThreat();
-    float QDamage() const;
-
-    char pad08[0x2c];
-    float fDamage;   // 0x34
-};
-
 // src: PC_PDB_2019 0x1410ad980
 float CombatThreat::QDamage() const
 {
     return fDamage;
 }
-}   // namespace f4m_1410ad980
 
 // @f4 0x1410ad990
 namespace f4m_1410ad990 {
@@ -970,23 +959,11 @@ void* FUN_1410ad9b0(void* value)
 }   // namespace f4m_1410ad9b0
 
 // @f4 0x1410ad9c0
-namespace f4m_1410ad9c0 {
-class CombatThreat
-{
-public:
-    virtual ~CombatThreat();
-    float QRadius() const;
-
-    char pad08[0x28];
-    float fRadius;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1410ad9c0
 float CombatThreat::QRadius() const
 {
     return fRadius;
 }
-}   // namespace f4m_1410ad9c0
 
 // @f4 0x1410ad9d0
 // src: PC_PDB_2019 0x1410ad9d0

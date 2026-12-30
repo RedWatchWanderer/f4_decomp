@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSEventNotifyControl.h"
+#include "GameUIModel.h"
 
 // @f4 0x140a510c0
 namespace f4m_140a510c0 {
@@ -294,28 +296,12 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const SaveLoadMessageTypeEvent& a
 }   // namespace f4m_140a512d0
 
 // @f4 0x140a514c0
-namespace f4m_140a514c0 {
-template <class T>
-class BSTEventSource;
-struct ColorUpdateEvent;
-enum BSEventNotifyControl { Continue, Stop };
-
-class GameUIModel
-{
-public:
-    virtual ~GameUIModel();
-private:
-    void SetGameColors() const;
-    virtual BSEventNotifyControl ProcessEvent(const ColorUpdateEvent&, BSTEventSource<ColorUpdateEvent>*);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140a514c0
 BSEventNotifyControl GameUIModel::ProcessEvent(const ColorUpdateEvent&, BSTEventSource<ColorUpdateEvent>*)
 {
     SetGameColors();
     return Continue;
 }
-}   // namespace f4m_140a514c0
 
 // @f4 0x140a514e0
 namespace f4m_140a514e0 {

@@ -9,6 +9,7 @@
 #include "BSLight.h"
 #include "DialogueItem.h"
 #include "ExtraDismemberedLimbs.h"
+#include "MenuTopicManager.h"
 #include "bhkCharacterController.h"
 #include "bhkPhysicsSystem.h"
 #include "bhkPickData.h"
@@ -959,42 +960,18 @@ void ExtraDismemberedLimbs::SetDeathObject(TESForm* apObject)
 }
 
 // @f4 0x14042edd0
-namespace f4m_14042edd0 {
-class MenuTopicManager
-{
-public:
-    virtual ~MenuTopicManager();
-    void SetDialogueMenuOpen(bool abflag);
-
-    char pad08[0x44];
-    bool bMenuOpen;   // 0x4C
-};
-
 // src: PC_PDB_2019 0x14042edd0
 void MenuTopicManager::SetDialogueMenuOpen(bool abflag)
 {
     bMenuOpen = abflag;
 }
-}   // namespace f4m_14042edd0
 
 // @f4 0x14042ede0
-namespace f4m_14042ede0 {
-class MenuTopicManager
-{
-public:
-    virtual ~MenuTopicManager();
-    void SetDialogueMenuSlow(bool abflag);
-
-    char pad08[0x48];
-    bool bMenuSlow;   // 0x50
-};
-
 // src: PC_PDB_2019 0x14042ede0
 void MenuTopicManager::SetDialogueMenuSlow(bool abflag)
 {
     bMenuSlow = abflag;
 }
-}   // namespace f4m_14042ede0
 
 // @f4 0x14042edf0
 namespace f4m_14042edf0 {

@@ -238,7 +238,6 @@ extern "C" bool FUN_1406648f0(int value)
 }   // namespace f4m_1406648f0
 
 // @f4 0x140664940
-namespace f4m_140664940 {
 enum LOCK_LEVEL : int;
 
 namespace GamePlayFormulas {
@@ -264,7 +263,6 @@ float GetLockXPReward(LOCK_LEVEL aeLockLevel)
     return uResult;
 }
 }
-}   // namespace f4m_140664940
 
 // @f4 0x140664980
 namespace f4m_140664980 {
@@ -368,7 +366,6 @@ void FUN_140664d10(int index, uint32_t* firstOut, uint32_t* secondOut)
 }   // namespace f4m_140664d10
 
 // @f4 0x140664db0
-namespace f4m_140664db0 {
 extern float DAT_14372cd08;   // the value of the setting fXPDeathRewardHealthThreshold
 
 namespace GamePlayFormulas {
@@ -380,10 +377,8 @@ bool ShouldRewardExperienceForKill(float afPCDamage, float afOriginalHealth)
     return afPCDamage >= limit;
 }
 }
-}   // namespace f4m_140664db0
 
 // @f4 0x140664dd0
-namespace f4m_140664dd0 {
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x140664dd0
 float GetLockPickSkillUsage(unsigned int auiLockLevel)
@@ -407,10 +402,8 @@ float GetLockPickSkillUsage(unsigned int auiLockLevel)
     return uResult;
 }
 }
-}   // namespace f4m_140664dd0
 
 // @f4 0x140664e10
-namespace f4m_140664e10 {
 extern float DAT_14372ce70;   // the value of the setting fSkillUsageLockPickBroken
 
 namespace GamePlayFormulas {
@@ -420,7 +413,6 @@ float GetLockPickBrokenSkillUsage()
     return DAT_14372ce70;
 }
 }
-}   // namespace f4m_140664e10
 
 // @f4 0x140664e20
 namespace f4m_140664e20 {
@@ -521,7 +513,6 @@ float FUN_140664f20(float input, int32_t level, float scale)
 }   // namespace f4m_140664f20
 
 // @f4 0x140664f80
-namespace f4m_140664f80 {
 extern int DAT_14372d068;   // the value of the setting iSkillUsageSneakFullDetection
 extern float DAT_14372d080;   // the value of the setting fSkillUsageSneakPerSecond
 
@@ -534,10 +525,8 @@ float GetSneakPerSecondSkillUsage(int aiDetectionLevel)
     return DAT_14372d080;
 }
 }
-}   // namespace f4m_140664f80
 
 // @f4 0x140664fb0
-namespace f4m_140664fb0 {
 extern float DAT_14372d0b0;   // the value of the setting fSkillUsageRechargeMult
 
 namespace GamePlayFormulas {
@@ -548,7 +537,6 @@ float GetRechargeSkillUsage(float afSoulGemAmount)
     return afSoulGemAmount * factor;
 }
 }
-}   // namespace f4m_140664fb0
 
 // @f4 0x140664fd0
 namespace f4m_140664fd0 {

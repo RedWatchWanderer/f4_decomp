@@ -1,6 +1,7 @@
 // Scaleform::Render::TreeCacheText
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_Render_TextMeshProvider.h"

@@ -1,7 +1,9 @@
 // BSScript::IFunction
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -16,6 +18,8 @@ namespace BSScript {
 class IFunction
 {
 public:
+    enum FunctionType : int;
+
     virtual ~IFunction();   // slot 0
     virtual const BSFixedString& GetName() const = 0;   // slot 1
     virtual const BSFixedString& GetObjectTypeName() const = 0;   // slot 2
@@ -27,8 +31,7 @@ public:
     virtual bool GetIsNative() const = 0;   // slot 8
     virtual bool GetIsStatic() const = 0;   // slot 9
     virtual bool GetIsEmpty() const = 0;   // slot 10
-    // BSScript::IFunction::FunctionType GetFunctionType(void) const = 0
-    virtual void slot11() const = 0;   // slot 11
+    virtual BSScript::IFunction::FunctionType GetFunctionType() const = 0;   // slot 11
     virtual unsigned int GetUserFlags() const = 0;   // slot 12
     virtual const BSFixedString& GetDocString() const = 0;   // slot 13
     virtual void InsertLocals(BSScript::StackFrame&) const = 0;   // slot 14

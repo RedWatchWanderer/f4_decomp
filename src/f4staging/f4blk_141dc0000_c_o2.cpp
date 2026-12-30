@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "bhkCharRigidBodyController.h"
+#include "bhkCharacterPointCollector.h"
 
 // @f4 0x141dcc010
 namespace f4m_141dcc010 {
@@ -122,50 +124,17 @@ bool FUN_141dcc040(bhkCharRigidBodyController* object)
 }   // namespace f4m_141dcc040
 
 // @f4 0x141dcc070
-namespace f4m_141dcc070 {
-class bhkCharRigidBodyController
-{
-public:
-    virtual ~bhkCharRigidBodyController();
-private:
-    virtual void ApplyMoveImmediately();   // slot 75 in the game
-};
-
 // src: PC_PDB_2019 0x141dcc070
 void bhkCharRigidBodyController::ApplyMoveImmediately()
 {
 }
-}   // namespace f4m_141dcc070
 
 // @f4 0x141dcc080
-namespace f4m_141dcc080 {
-class bhkCharacterPointCollector
-{
-public:
-    virtual ~bhkCharacterPointCollector();
-    void ClearCollisionData();
-
-    char pad08[0x418];
-};
-
-class bhkCharRigidBodyController
-{
-public:
-    virtual ~bhkCharRigidBodyController();
-private:
-    virtual void ClearCollectorDataImpl();   // slot 76 in the game
-
-public:
-    char pad08[0x478];
-    bhkCharacterPointCollector PointCollector;   // 0x480
-};
-
 // src: PC_PDB_2019 0x141dcc080
 void bhkCharRigidBodyController::ClearCollectorDataImpl()
 {
     PointCollector.ClearCollisionData();
 }
-}   // namespace f4m_141dcc080
 
 // @f4 0x141dcc0a0
 namespace f4m_141dcc0a0 {

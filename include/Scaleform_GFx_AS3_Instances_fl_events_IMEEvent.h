@@ -13,11 +13,33 @@ class ASString;
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
+template <class T>
+class SPtr;
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+class Event;
+}
+}
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
 namespace Instances {
 namespace fl_events {
 class IMEEvent
 {
 public:
+    void clone(Scaleform::GFx::AS3::SPtr<Event>& result);
     void toString(Scaleform::GFx::ASString& result);
 };
 }

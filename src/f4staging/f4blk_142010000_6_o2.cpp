@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "hkaPredictiveCompressedAnimation.h"
 
 // @f4 0x142016290
 namespace f4m_142016290 {
@@ -82,71 +83,32 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams() {
 }   // namespace f4m_1420162d0
 
 // @f4 0x142016990
-namespace f4m_142016990 {
-class hkQsTransformf;
-
-class hkaPredictiveCompressedAnimation
-{
-public:
-    virtual ~hkaPredictiveCompressedAnimation();
-    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x142016990
-void hkaPredictiveCompressedAnimation::sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const
+void hkaPredictiveCompressedAnimation::sampleIndividualTransformTracks(
+    float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const
 {
 }
-}   // namespace f4m_142016990
 
 // @f4 0x1420169a0
-namespace f4m_1420169a0 {
-class hkaPredictiveCompressedAnimation
-{
-public:
-    virtual ~hkaPredictiveCompressedAnimation();
-    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1420169a0
-void hkaPredictiveCompressedAnimation::sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const
+void hkaPredictiveCompressedAnimation::sampleIndividualFloatTracks(
+    float time, const short* tracks, unsigned int numTracks, float* out) const
 {
 }
-}   // namespace f4m_1420169a0
 
 // @f4 0x1420169b0
-namespace f4m_1420169b0 {
-class hkaPredictiveCompressedAnimation
-{
-public:
-    virtual ~hkaPredictiveCompressedAnimation();
-    virtual int getNumOriginalFrames() const;   // slot 9 in the game
-
-    char pad08[0x9c];
-    int m_numFrames;   // 0xA4
-};
-
 // src: PC_PDB_2019 0x1420169b0
 int hkaPredictiveCompressedAnimation::getNumOriginalFrames() const
 {
     return m_numFrames;
 }
-}   // namespace f4m_1420169b0
 
 // @f4 0x1420169c0
-namespace f4m_1420169c0 {
-class hkaPredictiveCompressedAnimation
-{
-public:
-    virtual ~hkaPredictiveCompressedAnimation();
-    virtual int getNumDataChunks(unsigned int frame, float delta) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1420169c0
 int hkaPredictiveCompressedAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 4;
 }
-}   // namespace f4m_1420169c0
 
 // @f4 0x1420169d0
 namespace f4m_1420169d0 {
@@ -298,62 +260,25 @@ int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const
 }   // namespace f4m_142016ab0
 
 // @f4 0x142016b10
-namespace f4m_142016b10 {
-class hkaPredictiveCompressedAnimation
-{
-public:
-    virtual ~hkaPredictiveCompressedAnimation();
-    virtual bool requiresSkeleton() const;   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x142016b10
 bool hkaPredictiveCompressedAnimation::requiresSkeleton() const
 {
     return true;
 }
-}   // namespace f4m_142016b10
 
 // @f4 0x142016b20
-namespace f4m_142016b20 {
-class hkaSkeleton;
-
-class hkaPredictiveCompressedAnimation
-{
-public:
-    virtual ~hkaPredictiveCompressedAnimation();
-    virtual const hkaSkeleton* getSkeleton() const;   // slot 19 in the game
-
-    char pad08[0xa8];
-    const hkaSkeleton* m_skeleton;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x142016b20
 const hkaSkeleton* hkaPredictiveCompressedAnimation::getSkeleton() const
 {
     return m_skeleton;
 }
-}   // namespace f4m_142016b20
 
 // @f4 0x142016b30
-namespace f4m_142016b30 {
-class hkaSkeleton;
-
-class hkaPredictiveCompressedAnimation
-{
-public:
-    virtual ~hkaPredictiveCompressedAnimation();
-    virtual void setSkeleton(const hkaSkeleton* skeleton);   // slot 20 in the game
-
-    char pad08[0xa8];
-    const hkaSkeleton* m_skeleton;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x142016b30
 void hkaPredictiveCompressedAnimation::setSkeleton(const hkaSkeleton* skeleton)
 {
     m_skeleton = skeleton;
 }
-}   // namespace f4m_142016b30
 
 // @f4 0x142016b40
 namespace f4m_142016b40 {

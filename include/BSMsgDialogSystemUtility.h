@@ -1,15 +1,25 @@
 // BSMsgDialogSystemUtility
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
 class BSMsgDialogSystemUtility
 {
 public:
+    enum INPUT_STYLE : int;
+    enum USER_RESPONSE : int
+    {
+        USER_RESPONSE_NONE,
+        USER_RESPONSE_OK,
+        USER_RESPONSE_YES = 1,
+        USER_RESPONSE_NO,
+        USER_RESPONSE_CANCEL,
+    };
+
     virtual ~BSMsgDialogSystemUtility();   // slot 0
-    // BSMsgDialogSystemUtility::USER_RESPONSE RunDialog(const char *, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int)
-    virtual void slot1();   // slot 1
+    virtual BSMsgDialogSystemUtility::USER_RESPONSE RunDialog(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int auiNumProgressBars);   // slot 1
     virtual void DisplayMessage(const char*, unsigned int);   // slot 2
     virtual void SetProgressBarText(unsigned int, const char*);   // slot 3
     virtual void ResetProgressBar(unsigned int);   // slot 4

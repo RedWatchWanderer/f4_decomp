@@ -6,6 +6,7 @@
 #include "BSFadeNode.h"
 #include "BSSceneGraph.h"
 #include "BSSearchPath.h"
+#include "Main.h"
 #include "TESImageSpaceModifier.h"
 
 // @f4 0x140d4d110
@@ -105,23 +106,11 @@ bool TESImageSpaceModifier::GetEnable()
 }
 
 // @f4 0x140d4d1d0
-namespace f4m_140d4d1d0 {
-class Main
-{
-public:
-    virtual ~Main();
-    bool GetFreezeNextFrame();
-
-    char pad08[0x23];
-    bool bFreezeNextFrame;   // 0x2B
-};
-
 // src: PC_PDB_2019 0x140d4d1d0
 bool Main::GetFreezeNextFrame()
 {
     return bFreezeNextFrame;
 }
-}   // namespace f4m_140d4d1d0
 
 // @f4 0x140d4d1e0
 namespace f4m_140d4d1e0 {

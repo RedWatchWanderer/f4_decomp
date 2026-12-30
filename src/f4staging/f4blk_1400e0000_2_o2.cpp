@@ -3,25 +3,14 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "QueuedReference.h"
 
 // @f4 0x1400e25a0
-namespace f4m_1400e25a0 {
-class QueuedReference
-{
-public:
-    virtual ~QueuedReference();
-protected:
-    void DoAttach3D();
-private:
-    virtual void DoAttach();   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x1400e25a0
 void QueuedReference::DoAttach()
 {
     DoAttach3D();
 }
-}   // namespace f4m_1400e25a0
 
 // @f4 0x1400e25b0
 namespace f4m_1400e25b0 {

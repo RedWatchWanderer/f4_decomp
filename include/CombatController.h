@@ -1,6 +1,7 @@
 // CombatController
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "AITimer.h"
@@ -20,11 +21,14 @@ enum COMBAT_STANCE : int;
 class CombatController
 {
 public:
+    void AddAimController(CombatAimController* apAimController);
+    bool IsSearching() const;
     void PauseCombat();
     CombatBehaviorController* QCombatBehaviorController() const;
     CombatBlackboard* QCombatBlackboard() const;
     CombatInventory* QCombatInventory() const;
     float QLowMovementDelta() const;
+    void RemoveAimController(CombatAimController* apAimController);
     void ShutdownCombat();
     static bool ToggleCombatAI();
     void UnPauseCombat();

@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_HeapPT_AllocLite.h"
+#include "Scaleform_HeapPT_DualTNode.h"
 #include "Scaleform_Timer.h"
 
 // @f4 0x1421220b0
@@ -107,25 +109,8 @@ void AllocLite::SizeAccessor::SetChild(DualTNode* n, unsigned __int64 i, DualTNo
 }   // namespace f4m_142122130
 
 // @f4 0x142122140
-namespace f4m_142122140 {
 namespace Scaleform {
 namespace HeapPT {
-struct DualTNode
-{
-    char pad00[0x28];
-    DualTNode* AddrParent;   // 0x28
-};
-
-class AllocLite
-{
-public:
-    struct AddrAccessor
-    {
-        static void SetParent(DualTNode* n, DualTNode* p);
-    };
-
-};
-
 // src: PC_PDB_2019 0x142122140
 void AllocLite::AddrAccessor::SetParent(DualTNode* n, DualTNode* p)
 {
@@ -133,28 +118,10 @@ void AllocLite::AddrAccessor::SetParent(DualTNode* n, DualTNode* p)
 }
 }
 }
-}   // namespace f4m_142122140
 
 // @f4 0x142122150
-namespace f4m_142122150 {
 namespace Scaleform {
 namespace HeapPT {
-struct DualTNode
-{
-    char pad00[0x10];
-    DualTNode* Parent;   // 0x10
-};
-
-class AllocLite
-{
-public:
-    struct SizeAccessor
-    {
-        static void SetParent(DualTNode* n, DualTNode* p);
-    };
-
-};
-
 // src: PC_PDB_2019 0x142122150
 void AllocLite::SizeAccessor::SetParent(DualTNode* n, DualTNode* p)
 {
@@ -162,7 +129,6 @@ void AllocLite::SizeAccessor::SetParent(DualTNode* n, DualTNode* p)
 }
 }
 }
-}   // namespace f4m_142122150
 
 // @f4 0x142122160
 namespace f4m_142122160 {

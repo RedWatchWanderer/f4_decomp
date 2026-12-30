@@ -5,6 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbGeneratorTransitionEffect.h"
 #include "havok_base.h"
 
 // @f4 0x1418d3000
@@ -622,42 +623,18 @@ void hkbGeneratorTransitionEffect::setTransitionGenerator(hkbGenerator* transiti
 }   // namespace f4m_1418d3200
 
 // @f4 0x1418d34e0
-namespace f4m_1418d34e0 {
-class hkbContext;
-
-class hkbGeneratorTransitionEffect
-{
-public:
-    virtual ~hkbGeneratorTransitionEffect();
-    virtual void deactivate(const hkbContext& context);   // slot 10 in the game
-
-    char pad08[0xb4];
-    float m_timeInTransition;   // 0xBC
-    float m_duration;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x1418d34e0
 void hkbGeneratorTransitionEffect::deactivate(const hkbContext& context)
 {
     m_timeInTransition = m_duration;
 }
-}   // namespace f4m_1418d34e0
 
 // @f4 0x1418d3500
-namespace f4m_1418d3500 {
-class hkbGeneratorTransitionEffect
-{
-public:
-    virtual ~hkbGeneratorTransitionEffect();
-    virtual int getMaxNumChildren(int flags);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1418d3500
 int hkbGeneratorTransitionEffect::getMaxNumChildren(int flags)
 {
     return 3;
 }
-}   // namespace f4m_1418d3500
 
 // @f4 0x1418d3510
 namespace f4m_1418d3510 {
@@ -816,42 +793,18 @@ void FUN_1418d38d0(void* apArg1, Object* apArg2)
 }   // namespace f4m_1418d38d0
 
 // @f4 0x1418d3b90
-namespace f4m_1418d3b90 {
-class hkbGeneratorTransitionEffect
-{
-public:
-    virtual ~hkbGeneratorTransitionEffect();
-    virtual float getFromGeneratorBlendOutTime();   // slot 31 in the game
-
-    char pad08[0xbc];
-    float m_effectiveBlendInDuration;   // 0xC4
-};
-
 // src: PC_PDB_2019 0x1418d3b90
 float hkbGeneratorTransitionEffect::getFromGeneratorBlendOutTime()
 {
     return m_effectiveBlendInDuration;
 }
-}   // namespace f4m_1418d3b90
 
 // @f4 0x1418d3ba0
-namespace f4m_1418d3ba0 {
-class hkbGeneratorTransitionEffect
-{
-public:
-    virtual ~hkbGeneratorTransitionEffect();
-    virtual float getToGeneratorBlendInTime();   // slot 32 in the game
-
-    char pad08[0xc0];
-    float m_effectiveBlendOutDuration;   // 0xC8
-};
-
 // src: PC_PDB_2019 0x1418d3ba0
 float hkbGeneratorTransitionEffect::getToGeneratorBlendInTime()
 {
     return m_effectiveBlendOutDuration;
 }
-}   // namespace f4m_1418d3ba0
 
 // @f4 0x1418d3c60
 namespace f4m_1418d3c60 {

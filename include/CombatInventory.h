@@ -1,11 +1,16 @@
 // CombatInventory
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "AITimer.h"
 #include "BSReadWriteLock.h"
 
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
 class CombatController;
+struct EquipSlotData;
 
 class CombatInventory
 {
@@ -15,7 +20,9 @@ public:
 
 protected:
     CombatController* pCombatController;   // 0x0
-    char pad08[0x1a0];
+    char pad08[0xd8];
+    const BSTArray<EquipSlotData,BSTArrayHeapAllocator>* pEquipSlotArray;   // 0xE0
+    char padE8[0xc0];
     AITimer UpdateTimer;   // 0x1A8
     float fMaxRange;   // 0x1B0
     float fOptimalMinRange;   // 0x1B4

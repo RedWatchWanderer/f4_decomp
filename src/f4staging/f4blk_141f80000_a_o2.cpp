@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclStandardLinkConstraintSetMx.h"
 
 // @f4 0x141f8a140
 namespace f4m_141f8a140 {
@@ -62,20 +63,11 @@ unsigned char* FUN_141f8a190(const void* context, unsigned char* value)
 }   // namespace f4m_141f8a190
 
 // @f4 0x141f8a1a0
-namespace f4m_141f8a1a0 {
-class hclStandardLinkConstraintSetMx
-{
-public:
-    virtual ~hclStandardLinkConstraintSetMx();
-    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f8a1a0
 unsigned int hclStandardLinkConstraintSetMx::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f8a1a0
 
 // @f4 0x141f8a1b0
 namespace f4m_141f8a1b0 {

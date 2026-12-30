@@ -1,5 +1,6 @@
 // NiInterpController
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
 #pragma once
 #include "f4_common.h"
 #include "NiTimeController.h"
@@ -10,7 +11,6 @@ class NiCloningProcess;
 class NiInterpolator;
 class NiObject;
 class NiStream;
-class NiUpdateData;
 
 class NiInterpController : public NiTimeController
 {
@@ -35,7 +35,6 @@ public:
     virtual bool RegisterStreamables(NiStream& kStream);   // slot 29
     virtual void SaveBinary(NiStream& kStream);   // slot 30
     virtual bool IsEqual(NiObject* pkObject);   // slot 31
-    virtual void Update(NiUpdateData&) = 0;   // slot 42
 
     void CopyMembers(NiInterpController* pkDest, NiCloningProcess& kCloning);
 };

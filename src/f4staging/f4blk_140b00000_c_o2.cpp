@@ -7,22 +7,13 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "ContainerMenuBase.h"
 
 // @f4 0x140b0c100
-namespace f4m_140b0c100 {
-class ContainerMenuBase
-{
-public:
-    virtual ~ContainerMenuBase();
-protected:
-    virtual void UpdateItemPickpocketInfo(int, bool, int);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x140b0c100
 void ContainerMenuBase::UpdateItemPickpocketInfo(int, bool, int)
 {
 }
-}   // namespace f4m_140b0c100
 
 // @f4 0x140b0c2d0
 namespace f4m_140b0c2d0 {

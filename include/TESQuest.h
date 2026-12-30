@@ -1,7 +1,8 @@
 // TESQuest
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides and further base classes.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BGSStoryManagerTreeForm.h"
@@ -12,6 +13,9 @@
 class BGSBaseAlias;
 class BGSLocation;
 class BGSStoryEvent;
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
 class TESGlobal;
 
 class TESQuest : public BGSStoryManagerTreeForm
@@ -43,7 +47,8 @@ private:
     char padFC[0x94];
     TESCondition objConditions;   // 0x190
     TESCondition StoryManagerConditions;   // 0x198
-    char pad1A0[0x110];
+    char pad1A0[0x108];
+    BSTArray<TESGlobal*,BSTArrayHeapAllocator>* pTextGlobalA;   // 0x2A8
     unsigned int uiTotalRefsAliased;   // 0x2B0
     unsigned short usCurrentStage;   // 0x2B4
     bool bAlreadyRun;   // 0x2B6

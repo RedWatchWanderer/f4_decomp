@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkDataArrayImpl.h"
 #include "havok_base.h"
 #include <new>
 #include <windows.h>
-#include "hkDataArrayImpl.h"
 
 // @f4 0x1417d8030
 namespace f4m_1417d8030 {

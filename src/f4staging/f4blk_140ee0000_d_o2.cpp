@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "HitData.h"
+#include "MenuTopicManager.h"
+#include "PlayerRegionState.h"
+#include "ProcessLists.h"
 #include "TESObjectCELL.h"
 #include "bhkCharacterController.h"
 
@@ -846,29 +849,11 @@ Handle_140eed9c0 Object_140eed9c0::FUN_140eed9c0()
 }   // namespace f4m_140eed9c0
 
 // @f4 0x140eed9d0
-namespace f4m_140eed9d0 {
-class PlayerRegionState
-{
-public:
-    struct Data
-    {
-        char pad00[0x49];
-        bool bLastTestInBorderRegion;   // 0x49
-    };
-
-    virtual ~PlayerRegionState();
-    bool QLastTestInBorderRegion() const;
-
-    char pad08[0x10];
-    PlayerRegionState::Data MyData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140eed9d0
 bool PlayerRegionState::QLastTestInBorderRegion() const
 {
     return MyData.bLastTestInBorderRegion;
 }
-}   // namespace f4m_140eed9d0
 
 // @f4 0x140eed9e0
 namespace f4m_140eed9e0 {
@@ -920,23 +905,11 @@ int32_t FUN_140eeda10(const int32_t* value)
 }   // namespace f4m_140eeda10
 
 // @f4 0x140eeda20
-namespace f4m_140eeda20 {
-class ProcessLists
-{
-public:
-    virtual ~ProcessLists();
-    float QPlayerActionsCommentTimer() const;
-
-    char pad08[0x1f8];
-    float fPlayerActionCommentTimer;   // 0x200
-};
-
 // src: PC_PDB_2019 0x140eeda20
 float ProcessLists::QPlayerActionsCommentTimer() const
 {
     return fPlayerActionCommentTimer;
 }
-}   // namespace f4m_140eeda20
 
 // @f4 0x140eeda30
 namespace f4m_140eeda30 {
@@ -973,23 +946,11 @@ void* FUN_140eeda50(void* self)
 }   // namespace f4m_140eeda50
 
 // @f4 0x140eeda60
-namespace f4m_140eeda60 {
-class MenuTopicManager
-{
-public:
-    virtual ~MenuTopicManager();
-    bool QReady3rdPersonCamera();
-
-    char pad08[0x4e];
-    bool b3rdPersonCameraReady;   // 0x56
-};
-
 // src: PC_PDB_2019 0x140eeda60
 bool MenuTopicManager::QReady3rdPersonCamera()
 {
     return b3rdPersonCameraReady;
 }
-}   // namespace f4m_140eeda60
 
 // @f4 0x140eeda70
 namespace f4m_140eeda70 {

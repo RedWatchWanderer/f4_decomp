@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkaQuantizedAnimation.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -93,41 +94,18 @@ int hkaQuantizedAnimation::getMaxDecompressionTempBytes() const
 }   // namespace f4m_141fad010
 
 // @f4 0x141fad810
-namespace f4m_141fad810 {
-class hkaQuantizedAnimation
-{
-public:
-    virtual ~hkaQuantizedAnimation();
-    virtual bool requiresSkeleton() const;   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x141fad810
 bool hkaQuantizedAnimation::requiresSkeleton() const
 {
     return true;
 }
-}   // namespace f4m_141fad810
 
 // @f4 0x141fad820
-namespace f4m_141fad820 {
-class hkaSkeleton;
-
-class hkaQuantizedAnimation
-{
-public:
-    virtual ~hkaQuantizedAnimation();
-    virtual const hkaSkeleton* getSkeleton() const;   // slot 19 in the game
-
-    char pad08[0x48];
-    const hkaSkeleton* m_skeleton;   // 0x50
-};
-
 // src: PC_PDB_2019 0x141fad820
 const hkaSkeleton* hkaQuantizedAnimation::getSkeleton() const
 {
     return m_skeleton;
 }
-}   // namespace f4m_141fad820
 
 // @f4 0x141fad830
 namespace f4m_141fad830 {

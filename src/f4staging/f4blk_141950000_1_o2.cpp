@@ -3,90 +3,35 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkgpMesh.h"
 
 // @f4 0x141951420
-namespace f4m_141951420 {
-class hkVector4f;
-
-class hkgpMesh
-{
-public:
-    virtual ~hkgpMesh();
-    void reportBadAreaTriangle(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c);
-
-    char pad08[0x80];
-    bool m_hasErrors;   // 0x88
-};
-
 // src: PC_PDB_2019 0x141951420
 void hkgpMesh::reportBadAreaTriangle(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
 {
     m_hasErrors = true;
 }
-}   // namespace f4m_141951420
 
 // @f4 0x141951430
-namespace f4m_141951430 {
-class hkVector4f;
-
-class hkgpMesh
-{
-public:
-    virtual ~hkgpMesh();
-    void reportBadEdgeLength(const hkVector4f& a, const hkVector4f& b);
-
-    char pad08[0x80];
-    bool m_hasErrors;   // 0x88
-};
-
 // src: PC_PDB_2019 0x141951430
 void hkgpMesh::reportBadEdgeLength(const hkVector4f& a, const hkVector4f& b)
 {
     m_hasErrors = true;
 }
-}   // namespace f4m_141951430
 
 // @f4 0x141951440
-namespace f4m_141951440 {
-class hkVector4f;
-
-class hkgpMesh
-{
-public:
-    virtual ~hkgpMesh();
-    void reportDuplicatedEdge(const hkVector4f& a, const hkVector4f& b);
-
-    char pad08[0x80];
-    bool m_hasErrors;   // 0x88
-};
-
 // src: PC_PDB_2019 0x141951440
 void hkgpMesh::reportDuplicatedEdge(const hkVector4f& a, const hkVector4f& b)
 {
     m_hasErrors = true;
 }
-}   // namespace f4m_141951440
 
 // @f4 0x141951450
-namespace f4m_141951450 {
-class hkVector4f;
-
-class hkgpMesh
-{
-public:
-    virtual ~hkgpMesh();
-    void reportInvalidEdgeWinding(const hkVector4f& a, const hkVector4f& b);
-
-    char pad08[0x80];
-    bool m_hasErrors;   // 0x88
-};
-
 // src: PC_PDB_2019 0x141951450
 void hkgpMesh::reportInvalidEdgeWinding(const hkVector4f& a, const hkVector4f& b)
 {
     m_hasErrors = true;
 }
-}   // namespace f4m_141951450
 
 // @f4 0x141951460
 namespace f4m_141951460 {

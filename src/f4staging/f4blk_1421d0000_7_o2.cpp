@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_MeshBase.h"
 #include "Scaleform_Render_MeshProvider.h"
 
 
@@ -198,27 +199,15 @@ void ShapeMeshProvider::GetFillData(FillData* data, unsigned layer, unsigned fil
 }   // namespace f4m_1421d7400
 
 // @f4 0x1421d7570
-namespace f4m_1421d7570 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-class MeshBase;
-
-class MeshProvider
-{
-public:
-    virtual ~MeshProvider();
-    virtual void GetFillMatrix(MeshBase* mesh, Matrix2x4<float>* matrix, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1421d7570
-void MeshProvider::GetFillMatrix(MeshBase* mesh, Matrix2x4<float>* matrix, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags)
+void MeshProvider::GetFillMatrix(
+    MeshBase* mesh, Matrix2x4<float>* matrix, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags)
 {
 }
 }
 }
-}   // namespace f4m_1421d7570
 
 // @f4 0x1421d7920
 namespace f4m_1421d7920 {
@@ -684,19 +673,8 @@ void* FUN_1421d7c00(Obj_1421d7c00* p)
 }   // namespace f4m_1421d7c00
 
 // @f4 0x1421d7c10
-namespace f4m_1421d7c10 {
 namespace Scaleform {
 namespace Render {
-class MeshBase
-{
-public:
-    virtual ~MeshBase();
-    float GetMorphRatio() const;
-
-    char pad08[0x88];
-    float MorphRatio;   // 0x90
-};
-
 // src: PC_PDB_2019 0x1421d7c10
 float MeshBase::GetMorphRatio() const
 {
@@ -704,7 +682,6 @@ float MeshBase::GetMorphRatio() const
 }
 }
 }
-}   // namespace f4m_1421d7c10
 
 // @f4 0x1421d7c20
 namespace f4m_1421d7c20 {
@@ -831,21 +808,8 @@ void* Obj_1421d7c80::FUN_1421d7c80()
 }   // namespace f4m_1421d7c80
 
 // @f4 0x1421d7c90
-namespace f4m_1421d7c90 {
 namespace Scaleform {
 namespace Render {
-class Renderer2DImpl;
-
-class MeshBase
-{
-public:
-    virtual ~MeshBase();
-    Renderer2DImpl* GetRenderer() const;
-
-    char pad08[0x48];
-    Renderer2DImpl* pRenderer2D;   // 0x50
-};
-
 // src: PC_PDB_2019 0x1421d7c90
 Renderer2DImpl* MeshBase::GetRenderer() const
 {
@@ -853,7 +817,6 @@ Renderer2DImpl* MeshBase::GetRenderer() const
 }
 }
 }
-}   // namespace f4m_1421d7c90
 
 // @f4 0x1421d7ca0
 namespace f4m_1421d7ca0 {

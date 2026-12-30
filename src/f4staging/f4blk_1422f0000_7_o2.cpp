@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_CharacterDef.h"
+#include "Scaleform_GFx_Clipboard.h"
 #include "Scaleform_GFx_TextFieldDef.h"
 #include "Scaleform_GFx_TextKeyMap.h"
 
@@ -1185,44 +1187,24 @@ void TextKeyMap::AddKeyEntry(const KeyMapEntry& keyMapEntry) {
 }   // namespace f4m_1422f77d0
 
 // @f4 0x1422f7850
-namespace f4m_1422f7850 {
 namespace Scaleform {
 namespace GFx {
-class Clipboard
-{
-public:
-    virtual ~Clipboard();
-    virtual void Clear();   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1422f7850
 void Clipboard::Clear()
 {
 }
 }
 }
-}   // namespace f4m_1422f7850
 
 // @f4 0x1422f7860
-namespace f4m_1422f7860 {
 namespace Scaleform {
 namespace GFx {
-class Clipboard
-{
-public:
-    enum Formats : int;
-
-    virtual ~Clipboard();
-    virtual void ClearData(Clipboard::Formats format);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1422f7860
 void Clipboard::ClearData(Clipboard::Formats format)
 {
 }
 }
 }
-}   // namespace f4m_1422f7860
 
 // @f4 0x1422f7870
 namespace f4m_1422f7870 {
@@ -1336,27 +1318,8 @@ void FUN_1422f78c0(int64_t argument1,int64_t argument2)
 }   // namespace f4m_1422f78c0
 
 // @f4 0x1422f78e0
-namespace f4m_1422f78e0 {
-namespace Scaleform {
-namespace Render {
-namespace Text {
-class StyledText;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class Clipboard
-{
-public:
-    virtual ~Clipboard();
-    virtual bool ContainsRichText() const;   // slot 6 in the game
-
-    char pad08[0x30];
-    Scaleform::Render::Text::StyledText* pStyledText;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1422f78e0
 bool Clipboard::ContainsRichText() const
 {
@@ -1364,7 +1327,6 @@ bool Clipboard::ContainsRichText() const
 }
 }
 }
-}   // namespace f4m_1422f78e0
 
 // @f4 0x1422f78f0
 namespace f4m_1422f78f0 {
@@ -1566,27 +1528,8 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_1422f7e10()
 }   // namespace f4m_1422f7e10
 
 // @f4 0x1422f7e20
-namespace f4m_1422f7e20 {
-namespace Scaleform {
-namespace Render {
-namespace Text {
-class StyledText;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class Clipboard
-{
-public:
-    virtual ~Clipboard();
-    virtual Scaleform::Render::Text::StyledText* GetStyledText();   // slot 5 in the game
-
-    char pad08[0x30];
-    Scaleform::Render::Text::StyledText* pStyledText;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1422f7e20
 Scaleform::Render::Text::StyledText* Clipboard::GetStyledText()
 {
@@ -1594,7 +1537,6 @@ Scaleform::Render::Text::StyledText* Clipboard::GetStyledText()
 }
 }
 }
-}   // namespace f4m_1422f7e20
 
 // @f4 0x1422f7e30
 namespace f4m_1422f7e30 {
@@ -1625,21 +1567,8 @@ void* Obj_1422f7e40::FUN_1422f7e40()
 }   // namespace f4m_1422f7e40
 
 // @f4 0x1422f7e50
-namespace f4m_1422f7e50 {
 namespace Scaleform {
 namespace GFx {
-class CharacterDef
-{
-public:
-    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
-};
-
-struct TextFieldDef
-{
-    virtual ~TextFieldDef();
-    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1422f7e50
 CharacterDef::CharacterDefType TextFieldDef::GetType() const
 {
@@ -1647,21 +1576,10 @@ CharacterDef::CharacterDefType TextFieldDef::GetType() const
 }
 }
 }
-}   // namespace f4m_1422f7e50
 
 // @f4 0x1422f7e60
-namespace f4m_1422f7e60 {
 namespace Scaleform {
 namespace GFx {
-class Clipboard
-{
-public:
-    enum Formats : int;
-
-    virtual ~Clipboard();
-    virtual bool HasFormat(Clipboard::Formats format);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1422f7e60
 bool Clipboard::HasFormat(Clipboard::Formats format)
 {
@@ -1669,7 +1587,6 @@ bool Clipboard::HasFormat(Clipboard::Formats format)
 }
 }
 }
-}   // namespace f4m_1422f7e60
 
 // @f4 0x1422f7e70
 namespace f4m_1422f7e70 {

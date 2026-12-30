@@ -3,6 +3,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
+#include "Scaleform_Render_BlendState.h"
+#include "Scaleform_Render_FilterState.h"
+#include "Scaleform_Render_MaskNodeState.h"
+#include "Scaleform_Render_OrigNodeBoundsState.h"
+#include "Scaleform_Render_ProjectionMatrix3DState.h"
+#include "Scaleform_Render_StateType.h"
 #include "Scaleform_Render_UserDataState.h"
 
 // @f4 0x1421ce100
@@ -71,17 +77,8 @@ uint32_t FUN_1421ce160(const uint64_t* holder)
 }   // namespace f4m_1421ce160
 
 // @f4 0x1421ce170
-namespace f4m_1421ce170 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class BlendState
-{
-public:
-    static StateType GetType_Static();
-};
-
 // src: PC_PDB_2019 0x1421ce170
 StateType BlendState::GetType_Static()
 {
@@ -89,20 +86,10 @@ StateType BlendState::GetType_Static()
 }
 }
 }
-}   // namespace f4m_1421ce170
 
 // @f4 0x1421ce180
-namespace f4m_1421ce180 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class FilterState
-{
-public:
-    static StateType GetType_Static();
-};
-
 // src: PC_PDB_2019 0x1421ce180
 StateType FilterState::GetType_Static()
 {
@@ -110,20 +97,10 @@ StateType FilterState::GetType_Static()
 }
 }
 }
-}   // namespace f4m_1421ce180
 
 // @f4 0x1421ce190
-namespace f4m_1421ce190 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class MaskNodeState
-{
-public:
-    static StateType GetType_Static();
-};
-
 // src: PC_PDB_2019 0x1421ce190
 StateType MaskNodeState::GetType_Static()
 {
@@ -131,20 +108,10 @@ StateType MaskNodeState::GetType_Static()
 }
 }
 }
-}   // namespace f4m_1421ce190
 
 // @f4 0x1421ce1a0
-namespace f4m_1421ce1a0 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class OrigNodeBoundsState
-{
-public:
-    static StateType GetType_Static();
-};
-
 // src: PC_PDB_2019 0x1421ce1a0
 StateType OrigNodeBoundsState::GetType_Static()
 {
@@ -152,20 +119,10 @@ StateType OrigNodeBoundsState::GetType_Static()
 }
 }
 }
-}   // namespace f4m_1421ce1a0
 
 // @f4 0x1421ce1b0
-namespace f4m_1421ce1b0 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class ProjectionMatrix3DState
-{
-public:
-    static StateType GetType_Static();
-};
-
 // src: PC_PDB_2019 0x1421ce1b0
 StateType ProjectionMatrix3DState::GetType_Static()
 {
@@ -173,7 +130,6 @@ StateType ProjectionMatrix3DState::GetType_Static()
 }
 }
 }
-}   // namespace f4m_1421ce1b0
 
 // @f4 0x1421ce1c0
 namespace f4m_1421ce1c0 {

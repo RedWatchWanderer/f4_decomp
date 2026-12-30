@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "BSCullingProcess.h"
 #include "BSMergeInstancedTriShape.h"
 #include "BSMultiBoundNode.h"
 
@@ -1457,29 +1458,11 @@ const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
 }   // namespace f4m_141cd8fa0
 
 // @f4 0x141cd8fb0
-namespace f4m_141cd8fb0 {
-class BSCullingProcess
-{
-public:
-    enum BSCPCullingType : int;
-};
-
-class BSMultiBoundNode
-{
-public:
-    virtual ~BSMultiBoundNode();
-    BSCullingProcess::BSCPCullingType QCullingMode();
-
-    char pad08[0x140];
-    BSCullingProcess::BSCPCullingType CullingMode;   // 0x148
-};
-
 // src: PC_PDB_2019 0x141cd8fb0
 BSCullingProcess::BSCPCullingType BSMultiBoundNode::QCullingMode()
 {
     return CullingMode;
 }
-}   // namespace f4m_141cd8fb0
 
 // @f4 0x141cd8fc0
 namespace f4m_141cd8fc0 {

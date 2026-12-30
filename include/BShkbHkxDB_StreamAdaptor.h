@@ -1,18 +1,19 @@
 // BShkbHkxDB::StreamAdaptor
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
+#include "hkSeekableStreamReader.h"
 #include "hkStreamReader.h"
 
 class hkBool;
+struct hkResult;
 
 namespace BShkbHkxDB {
 class StreamAdaptor : public hkStreamReader
 {
 public:
-    // hkResult seek(int, hkSeekableStreamReader::SeekWhence)
-    virtual void slot9();   // slot 9
+    virtual hkResult seek(int, hkSeekableStreamReader::SeekWhence);   // slot 9
     virtual int tell() const;   // slot 10
     virtual hkBool seekTellSupported() const;   // slot 11
     virtual int sysGetFileSize();   // slot 12

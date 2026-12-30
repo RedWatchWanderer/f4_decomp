@@ -5,9 +5,9 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
 #include "hknpConstraint.h"
 #include "hkpConstraintData.h"
+#include "havok_base.h"
 
 // @f4 0x141a89060
 namespace f4m_141a89060 {

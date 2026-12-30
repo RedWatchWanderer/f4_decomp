@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_Renderer2D.h"
+#include "Scaleform_Render_Renderer2DImpl.h"
 
 // @f4 0x142142040
 namespace f4m_142142040 {
@@ -238,25 +240,8 @@ void FUN_142142230(Object* apArg1)
 }   // namespace f4m_142142230
 
 // @f4 0x142142240
-namespace f4m_142142240 {
 namespace Scaleform {
 namespace Render {
-class Renderer2DImpl
-{
-public:
-    void EndDisplay();
-};
-
-class Renderer2D
-{
-public:
-    virtual ~Renderer2D();
-    void EndDisplay();
-
-    char pad08[0x8];
-    Renderer2DImpl* pImpl;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142142240
 void Renderer2D::EndDisplay()
 {
@@ -264,28 +249,10 @@ void Renderer2D::EndDisplay()
 }
 }
 }
-}   // namespace f4m_142142240
 
 // @f4 0x142142250
-namespace f4m_142142250 {
 namespace Scaleform {
 namespace Render {
-class Renderer2DImpl
-{
-public:
-    void EndFrame();
-};
-
-class Renderer2D
-{
-public:
-    virtual ~Renderer2D();
-    void EndFrame();
-
-    char pad08[0x8];
-    Renderer2DImpl* pImpl;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142142250
 void Renderer2D::EndFrame()
 {
@@ -293,7 +260,6 @@ void Renderer2D::EndFrame()
 }
 }
 }
-}   // namespace f4m_142142250
 
 // @f4 0x142142260
 namespace f4m_142142260 {
@@ -369,25 +335,8 @@ void FUN_142142270(Object* apArg1)
 }   // namespace f4m_142142270
 
 // @f4 0x142142280
-namespace f4m_142142280 {
 namespace Scaleform {
 namespace Render {
-class Renderer2DImpl
-{
-public:
-    void FinishFrame();
-};
-
-class Renderer2D
-{
-public:
-    virtual ~Renderer2D();
-    void FinishFrame();
-
-    char pad08[0x8];
-    Renderer2DImpl* pImpl;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142142280
 void Renderer2D::FinishFrame()
 {
@@ -395,7 +344,6 @@ void Renderer2D::FinishFrame()
 }
 }
 }
-}   // namespace f4m_142142280
 
 // @f4 0x142142290
 namespace f4m_142142290 {

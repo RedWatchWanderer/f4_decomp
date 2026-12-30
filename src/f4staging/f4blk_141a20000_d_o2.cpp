@@ -1113,17 +1113,17 @@ int hkbInternal::vm_intern_next(hkbInternal::lua_State* s) {
 }   // namespace f4m_141a2dd10
 
 // @f4 0x141a2ddb0
-namespace f4m_141a2ddb0 {
 namespace hkbInternal {
 struct lua_State;
+}
 
+namespace hkbInternal {
 // src: PC_PDB_2019 0x141a2ddb0
 int hks_next_placeholder(lua_State*)
 {
     return 0;
 }
 }
-}   // namespace f4m_141a2ddb0
 
 // @f4 0x141a2ddc0
 namespace f4m_141a2ddc0 {

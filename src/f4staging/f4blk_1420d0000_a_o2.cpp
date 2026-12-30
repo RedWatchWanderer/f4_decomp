@@ -3,18 +3,11 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_Image.h"
 
 // @f4 0x1420da720
-namespace f4m_1420da720 {
 namespace Scaleform {
 namespace Render {
-class Image
-{
-public:
-    virtual ~Image();
-    virtual bool Unmap();   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x1420da720
 bool Image::Unmap()
 {
@@ -22,7 +15,6 @@ bool Image::Unmap()
 }
 }
 }
-}   // namespace f4m_1420da720
 
 // @f4 0x1420da730
 namespace f4m_1420da730 {

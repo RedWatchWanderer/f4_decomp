@@ -1,6 +1,8 @@
 // TESBoundObject
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BGSMod_Template_Items.h"
@@ -13,6 +15,8 @@ class BGSSoundDescriptorForm;
 class BGSVoiceType;
 class BSFixedString;
 class NiAVObject;
+template <class T>
+class NiPointer;
 class TBO_InstanceData;
 class TESObjectREFR;
 enum COMMAND_REFUSAL_TYPE : int;
@@ -28,8 +32,7 @@ public:
     virtual void SetObjectVoiceType(BGSVoiceType*);   // slot 91
     virtual BGSVoiceType* GetObjectVoiceType() const;   // slot 92
     virtual BGSSoundDescriptorForm* GetSoundForTag(const BSFixedString&) const;   // slot 93
-    // void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &)
-    virtual void slot94();   // slot 94
+    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d);   // slot 94
     virtual bool ReplaceModel(const char*);   // slot 95
     // bool GetActivateText(TESObjectREFR *, BSStringT<char,-1,DynamicMemoryManagementPol> &)
     virtual void slot96();   // slot 96

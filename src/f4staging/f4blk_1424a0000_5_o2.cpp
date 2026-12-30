@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPathManager.h"
+#include "PathManagerImpl.h"
 
 // @f4 0x1424a5030
 namespace f4m_1424a5030 {
@@ -48,31 +50,12 @@ void Owner1424a5040::Run(void* argument)
 }   // namespace f4m_1424a5040
 
 // @f4 0x1424a5130
-namespace f4m_1424a5130 {
-class PathManagerImpl
-{
-public:
-    enum PATH_MANAGER_STATE { PATH_MANAGER_STATE_IDLE, PATH_MANAGER_STATE_WAITING_FOR_PAUSE, PATH_MANAGER_STATE_PAUSED, PATH_MANAGER_STATE_WAITING_FOR_RESUME };
-
-    char pad00[0x98];
-    PathManagerImpl::PATH_MANAGER_STATE eState;   // 0x98
-};
-
-class BSPathManager
-{
-public:
-    bool QPaused();
-
-    PathManagerImpl* pImpl;   // 0x0
-};
-
 // src: PC_PDB_2019 0x1424a5130
 bool BSPathManager::QPaused()
 {
     PathManagerImpl* inner = pImpl;
     return inner->eState == PathManagerImpl::PATH_MANAGER_STATE_PAUSED;
 }
-}   // namespace f4m_1424a5130
 
 // @f4 0x1424a51a0
 namespace f4m_1424a51a0 {

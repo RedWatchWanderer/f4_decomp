@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "MenuTopicManager.h"
 
 // @f4 0x1406e1020
 namespace f4m_1406e1020 {
@@ -960,23 +961,11 @@ void* FUN_1406e1a60()
 }   // namespace f4m_1406e1a60
 
 // @f4 0x1406e1a70
-namespace f4m_1406e1a70 {
-class MenuTopicManager
-{
-public:
-    virtual ~MenuTopicManager();
-    void SetForceCameraRotation(bool abFlag);
-
-    char pad08[0x52];
-    bool bForceCameraRotationonStart;   // 0x5A
-};
-
 // src: PC_PDB_2019 0x1406e1a70
 void MenuTopicManager::SetForceCameraRotation(bool abFlag)
 {
     bForceCameraRotationonStart = abFlag;
 }
-}   // namespace f4m_1406e1a70
 
 // @f4 0x1406e1a80
 namespace f4m_1406e1a80 {

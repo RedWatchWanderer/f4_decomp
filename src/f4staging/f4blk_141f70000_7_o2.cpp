@@ -6,6 +6,10 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "DynamicAnimationTaggingGenerator.h"
+#include "hkpRackAndPinionConstraintData.h"
+#include "hkpRotationalConstraintData.h"
+#include "hkpSetLocalRotationsConstraintAtom.h"
 
 // @f4 0x141f77030
 namespace f4m_141f77030 {
@@ -85,23 +89,11 @@ void* FUN_141f77090(void* value)
 }   // namespace f4m_141f77090
 
 // @f4 0x141f770a0
-namespace f4m_141f770a0 {
-class hkpRackAndPinionConstraintData
-{
-public:
-    struct Atoms
-    {
-        int getSizeOfAllAtoms() const;
-    };
-
-};
-
 // src: PC_PDB_2019 0x141f770a0
 int hkpRackAndPinionConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 0xa0;
 }
-}   // namespace f4m_141f770a0
 
 // @f4 0x141f770b0
 namespace f4m_141f770b0 {
@@ -218,25 +210,11 @@ void* AllocAndConstruct_141f77160(void* arg) {
 }   // namespace f4m_141f77160
 
 // @f4 0x141f771b0
-namespace f4m_141f771b0 {
-class hkbGenerator;
-
-class DynamicAnimationTaggingGenerator
-{
-public:
-    virtual ~DynamicAnimationTaggingGenerator();
-    virtual int getMaxNumChildren(int);   // slot 11 in the game
-
-    char pad08[0x88];
-    hkbGenerator* m_pDefaultGenerator;   // 0x90
-};
-
 // src: PC_PDB_2019 0x141f771b0
 int DynamicAnimationTaggingGenerator::getMaxNumChildren(int)
 {
     return m_pDefaultGenerator != NULL;
 }
-}   // namespace f4m_141f771b0
 
 // @f4 0x141f771d0
 namespace f4m_141f771d0 {
@@ -433,20 +411,11 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
 }   // namespace f4m_141f772f0
 
 // @f4 0x141f773a0
-namespace f4m_141f773a0 {
-class DynamicAnimationTaggingGenerator
-{
-public:
-    virtual ~DynamicAnimationTaggingGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x141f773a0
 bool DynamicAnimationTaggingGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_141f773a0
 
 // @f4 0x141f773b0
 namespace f4m_141f773b0 {
@@ -764,63 +733,19 @@ void* DeleteDynamicAnimationTaggingGenerator(void* object, uint32_t flags) {
 }   // namespace f4m_141f77550
 
 // @f4 0x141f77670
-namespace f4m_141f77670 {
-class hkQuaternionf;
-
-class hkRotationf
-{
-public:
-    void set(const hkQuaternionf& qi);
-
-    char pad00[0x30];
-};
-
-struct hkpSetLocalRotationsConstraintAtom
-{
-    char pad00[0x10];
-    hkRotationf m_rotationA;   // 0x10
-    hkRotationf m_rotationB;   // 0x40
-};
-
-class hkpRotationalConstraintData
-{
-public:
-    struct Atoms
-    {
-        hkpSetLocalRotationsConstraintAtom m_rotations;   // 0x0
-        char pad70[0x10];
-    };
-
-    virtual ~hkpRotationalConstraintData();
-    void setInWorldSpace(const hkQuaternionf& bodyARotation, const hkQuaternionf& bodyBRotation);
-
-    char pad08[0x18];
-    hkpRotationalConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x141f77670
 void hkpRotationalConstraintData::setInWorldSpace(const hkQuaternionf& bodyARotation, const hkQuaternionf& bodyBRotation)
 {
     m_atoms.m_rotations.m_rotationA.set(bodyARotation);
     m_atoms.m_rotations.m_rotationB.set(bodyBRotation);
 }
-}   // namespace f4m_141f77670
 
 // @f4 0x141f776b0
-namespace f4m_141f776b0 {
-class hkpRotationalConstraintData
-{
-public:
-    virtual ~hkpRotationalConstraintData();
-    virtual int getType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141f776b0
 int hkpRotationalConstraintData::getType() const
 {
     return 16;
 }
-}   // namespace f4m_141f776b0
 
 // @f4 0x141f776c0
 namespace f4m_141f776c0 {
@@ -949,23 +874,11 @@ void* Obj_141f77790::FUN_141f77790()
 }   // namespace f4m_141f77790
 
 // @f4 0x141f777a0
-namespace f4m_141f777a0 {
-class hkpRotationalConstraintData
-{
-public:
-    struct Atoms
-    {
-        int getSizeOfAllAtoms() const;
-    };
-
-};
-
 // src: PC_PDB_2019 0x141f777a0
 int hkpRotationalConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 128;
 }
-}   // namespace f4m_141f777a0
 
 // @f4 0x141f777b0
 namespace f4m_141f777b0 {

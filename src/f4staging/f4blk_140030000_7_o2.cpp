@@ -675,7 +675,6 @@ bool DynamicIdleDataSingleton::GetRandomFileName(TESObjectREFR& arActor, BSScrap
 }   // namespace f4m_140037840
 
 // @f4 0x140037970
-namespace f4m_140037970 {
 namespace DynamicIdleDataSingleton {
 // src: PC_PDB_2019 0x140037970
 const char QReplaceSymbol()
@@ -683,10 +682,8 @@ const char QReplaceSymbol()
     return 0x24;
 }
 }
-}   // namespace f4m_140037970
 
 // @f4 0x140037980
-namespace f4m_140037980 {
 namespace DynamicIdleDataSingleton {
 // src: PC_PDB_2019 0x140037980
 const char QWildcardSymbol()
@@ -694,12 +691,9 @@ const char QWildcardSymbol()
     return 0x2a;
 }
 }
-}   // namespace f4m_140037980
 
 // @f4 0x140037990
-namespace f4m_140037990 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458cedd8;   // VersionStringSC
 
 namespace DynamicIdleDataSingleton {
@@ -709,12 +703,9 @@ const BSFixedString& QVersionString()
     return DAT_1458cedd8;
 }
 }
-}   // namespace f4m_140037990
 
 // @f4 0x1400379a0
-namespace f4m_1400379a0 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458ced90;   // ArchetypeSymbolSC
 
 namespace DynamicIdleDataSingleton {
@@ -724,12 +715,9 @@ const BSFixedString& QArchetypeString()
     return DAT_1458ced90;
 }
 }
-}   // namespace f4m_1400379a0
 
 // @f4 0x1400379b0
-namespace f4m_1400379b0 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458ceda0;   // SubgraphSymbolSC
 
 namespace DynamicIdleDataSingleton {
@@ -739,12 +727,9 @@ const BSFixedString& QSubgraphString()
     return DAT_1458ceda0;
 }
 }
-}   // namespace f4m_1400379b0
 
 // @f4 0x1400379c0
-namespace f4m_1400379c0 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458ced98;   // FlavorArchetypeSymbolSC
 
 namespace DynamicIdleDataSingleton {
@@ -754,12 +739,9 @@ const BSFixedString& QFlavorString()
     return DAT_1458ced98;
 }
 }
-}   // namespace f4m_1400379c0
 
 // @f4 0x1400379d0
-namespace f4m_1400379d0 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458cedc0;   // DefaultArchetypeNameSC
 
 namespace DynamicIdleDataSingleton {
@@ -769,12 +751,9 @@ const BSFixedString& QDefaultArchetype()
     return DAT_1458cedc0;
 }
 }
-}   // namespace f4m_1400379d0
 
 // @f4 0x1400379e0
-namespace f4m_1400379e0 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458ceda8;   // DefaultArchetypePrefixSC
 
 namespace DynamicIdleDataSingleton {
@@ -784,12 +763,9 @@ const BSFixedString& QArchetypePrefix()
     return DAT_1458ceda8;
 }
 }
-}   // namespace f4m_1400379e0
 
 // @f4 0x1400379f0
-namespace f4m_1400379f0 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458cedb0;   // DefaultArchetypeFacePrefixSC
 
 namespace DynamicIdleDataSingleton {
@@ -799,12 +775,9 @@ const BSFixedString& QFaceArchetypePrefix()
     return DAT_1458cedb0;
 }
 }
-}   // namespace f4m_1400379f0
 
 // @f4 0x140037a00
-namespace f4m_140037a00 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458cedb8;   // DefaultArchetypeFlavorPrefixSC
 
 namespace DynamicIdleDataSingleton {
@@ -814,12 +787,9 @@ const BSFixedString& QFlavorPrefix()
     return DAT_1458cedb8;
 }
 }
-}   // namespace f4m_140037a00
 
 // @f4 0x140037a10
-namespace f4m_140037a10 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458cedd0;   // DefaultFlavorArchetypeNameSC
 
 namespace DynamicIdleDataSingleton {
@@ -829,7 +799,6 @@ const BSFixedString& QDefaultFlavorArchetypeName()
     return DAT_1458cedd0;
 }
 }
-}   // namespace f4m_140037a10
 
 // @f4 0x140037a20
 namespace f4m_140037a20 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "BGSGodRays.h"
 #include "OBJ_LIGH.h"
 #include "TESObject.h"
 #include "TESObjectLIGH.h"
@@ -345,9 +346,7 @@ float NiSinQ(float value)
 }   // namespace f4m_140323350
 
 // @f4 0x140323380
-namespace f4m_140323380 {
 class BSFixedString;
-
 extern const BSFixedString DAT_1458d4f38;   // FixedStrings::strAttachLightOverride
 
 namespace FixedStrings {
@@ -357,7 +356,6 @@ const BSFixedString& QAttachLightOverride()
     return DAT_1458d4f38;
 }
 }
-}   // namespace f4m_140323380
 
 // @f4 0x140323390
 // src: PC_PDB_2019 0x140323390
@@ -374,34 +372,14 @@ BGSGodRays* TESObjectLIGH::QGodRays() const
 }
 
 // @f4 0x1403233b0
-namespace f4m_1403233b0 {
-class BGSGodRays
-{
-public:
-    struct GodRaysData
-    {
-        char pad00[0x24];
-        float Intensity;   // 0x24
-    };
-
-    virtual ~BGSGodRays();
-    float QIntensity() const;
-
-    char pad08[0x18];
-    BGSGodRays::GodRaysData Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1403233b0
 float BGSGodRays::QIntensity() const
 {
     return Data.Intensity;
 }
-}   // namespace f4m_1403233b0
 
 // @f4 0x1403233c0
-namespace f4m_1403233c0 {
 class BSFixedString;
-
 extern const BSFixedString DAT_1458d4f98;   // FixedStrings::strTorchFire
 
 namespace FixedStrings {
@@ -411,7 +389,6 @@ const BSFixedString& QTorchFire()
     return DAT_1458d4f98;
 }
 }
-}   // namespace f4m_1403233c0
 
 // @f4 0x1403233d0
 namespace f4m_1403233d0 {
@@ -966,24 +943,10 @@ unsigned int TESObject::GetModelCount()
 }
 
 // @f4 0x1403235c0
-namespace f4m_1403235c0 {
-template <class T>
-class NiPointer;
-class NiAVObject;
-class TESObjectREFR;
-
-class TESObject
-{
-public:
-    virtual ~TESObject();
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);   // slot 78 in the game
-};
-
 // src: PC_PDB_2019 0x1403235c0
 void TESObject::Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool)
 {
 }
-}   // namespace f4m_1403235c0
 
 // @f4 0x140323630
 namespace f4m_140323630 {

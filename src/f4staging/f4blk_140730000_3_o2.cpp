@@ -887,9 +887,7 @@ uint32_t BSTempEffectGeometryDecal::FUN_140733f50()
 }   // namespace f4m_140733f50
 
 // @f4 0x140733f60
-namespace f4m_140733f60 {
 class BSFixedString;
-
 extern const BSFixedString DAT_1458d4f58;   // FixedStrings::strDecal
 
 namespace FixedStrings {
@@ -899,7 +897,6 @@ const BSFixedString& QDecal()
     return DAT_1458d4f58;
 }
 }
-}   // namespace f4m_140733f60
 
 // @f4 0x140733f70
 namespace f4m_140733f70 {

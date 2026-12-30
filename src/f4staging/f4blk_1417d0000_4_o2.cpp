@@ -3,11 +3,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
-#include "havok_base.h"
 #include "RealArrayView.h"
 #include "StructArrayImplementation.h"
 #include "VariableIntArrayImplementation.h"
+#include "VecArrayImplementation.h"
 #include "hkDataClass.h"
+#include "hkTypeManager.h"
+#include "havok_base.h"
 
 // @f4 0x1417d4030
 namespace f4m_1417d4030 {
@@ -2323,28 +2325,11 @@ void* FUN_1417d4c20(const View_1417d4c20* view)
 }   // namespace f4m_1417d4c20
 
 // @f4 0x1417d4c40
-namespace f4m_1417d4c40 {
-class hkTypeManager
-{
-public:
-    struct Type;
-};
-
-struct StructArrayImplementation
-{
-    virtual ~StructArrayImplementation();
-    virtual hkTypeManager::Type* getType() const;   // slot 1 in the game
-
-    char pad08[0x20];
-    hkTypeManager::Type* m_type;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1417d4c40
 hkTypeManager::Type* StructArrayImplementation::getType() const
 {
     return m_type;
 }
-}   // namespace f4m_1417d4c40
 
 // @f4 0x1417d4c50
 namespace f4m_1417d4c50 {
@@ -2370,28 +2355,11 @@ void* Object_1417d4c50::FUN_1417d4c50() const
 }   // namespace f4m_1417d4c50
 
 // @f4 0x1417d4c60
-namespace f4m_1417d4c60 {
-class hkTypeManager
-{
-public:
-    struct Type;
-};
-
-struct VecArrayImplementation
-{
-    virtual ~VecArrayImplementation();
-    virtual hkTypeManager::Type* getType() const;   // slot 1 in the game
-
-    char pad08[0x20];
-    hkTypeManager::Type* m_type;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1417d4c60
 hkTypeManager::Type* VecArrayImplementation::getType() const
 {
     return m_type;
 }
-}   // namespace f4m_1417d4c60
 
 // @f4 0x1417d4c70
 namespace f4m_1417d4c70 {

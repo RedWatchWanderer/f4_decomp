@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "IMenu.h"
 
 // @f4 0x140b08010
 namespace f4m_140b08010 {
@@ -47,23 +48,11 @@ void FUN_140b08060(void* self)
 }   // namespace f4m_140b08060
 
 // @f4 0x140b08070
-namespace f4m_140b08070 {
-class IMenu
-{
-public:
-    virtual ~IMenu();
-    bool CheckFlags(unsigned int auiFlags) const;
-
-    char pad08[0x50];
-    unsigned int uiMenuFlags;   // 0x58
-};
-
 // src: PC_PDB_2019 0x140b08070
 bool IMenu::CheckFlags(unsigned int auiFlags) const
 {
     return (uiMenuFlags & auiFlags) > 0;
 }
-}   // namespace f4m_140b08070
 
 // @f4 0x140b08080
 namespace f4m_140b08080 {
@@ -574,37 +563,19 @@ void Unknown140b08750::FUN_140b08750(const UnknownEvent140b08750* event)
 }   // namespace f4m_140b08750
 
 // @f4 0x140b08a50
-namespace f4m_140b08a50 {
 class BSFixedString;
-
-class IMenu
-{
-public:
-    virtual ~IMenu();
-    virtual bool OnButtonEventRelease(const BSFixedString&);   // slot 15 in the game
-};
 
 // src: PC_PDB_2019 0x140b08a50
 bool IMenu::OnButtonEventRelease(const BSFixedString&)
 {
     return false;
 }
-}   // namespace f4m_140b08a50
 
 // @f4 0x140b08ad0
-namespace f4m_140b08ad0 {
-class IMenu
-{
-public:
-    virtual ~IMenu();
-    virtual void PreDisplay();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140b08ad0
 void IMenu::PreDisplay()
 {
 }
-}   // namespace f4m_140b08ad0
 
 // @f4 0x140b08ae0
 namespace f4m_140b08ae0 {

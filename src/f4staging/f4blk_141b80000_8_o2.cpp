@@ -8,7 +8,6 @@
 #include "BSResource_CacheDrive.h"
 
 // @f4 0x141b88090
-namespace f4m_141b88090 {
 namespace BSResource {
 // src: PC_PDB_2019 0x141b88090
 unsigned int QPathSeparator()
@@ -16,7 +15,6 @@ unsigned int QPathSeparator()
     return 0x5c;
 }
 }
-}   // namespace f4m_141b88090
 
 // @f4 0x141b880a0
 namespace f4m_141b880a0 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_Render_ImageData.h"
+#include "Scaleform_Render_RawImage.h"
+#include "Scaleform_Render_SubImage.h"
 
 // @f4 0x14213c0d0
 namespace f4m_14213c0d0 {
@@ -796,7 +799,6 @@ unsigned short Scaleform::Alg::ByteUtil::SystemToLE(unsigned short value)
 }   // namespace f4m_14213c930
 
 // @f4 0x14213c940
-namespace f4m_14213c940 {
 namespace Scaleform {
 namespace Alg {
 namespace ByteUtil {
@@ -808,7 +810,6 @@ long SystemToLE(long v)
 }
 }
 }
-}   // namespace f4m_14213c940
 
 // @f4 0x14213c950
 namespace f4m_14213c950 {
@@ -1014,26 +1015,8 @@ void* FUN_14213c9a0(Object* apArg1)
 }   // namespace f4m_14213c9a0
 
 // @f4 0x14213c9c0
-namespace f4m_14213c9c0 {
 namespace Scaleform {
 namespace Render {
-class ImageData
-{
-public:
-    char pad00[0x8];
-    unsigned char Flags;   // 0x8
-};
-
-class RawImage
-{
-public:
-    virtual ~RawImage();
-    virtual bool Unmap();   // slot 18 in the game
-
-    char pad08[0x20];
-    ImageData Data;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14213c9c0
 bool RawImage::Unmap()
 {
@@ -1042,19 +1025,10 @@ bool RawImage::Unmap()
 }
 }
 }
-}   // namespace f4m_14213c9c0
 
 // @f4 0x14213c9d0
-namespace f4m_14213c9d0 {
 namespace Scaleform {
 namespace Render {
-class SubImage
-{
-public:
-    virtual ~SubImage();
-    virtual bool Unmap();   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x14213c9d0
 bool SubImage::Unmap()
 {
@@ -1062,7 +1036,6 @@ bool SubImage::Unmap()
 }
 }
 }
-}   // namespace f4m_14213c9d0
 
 // @f4 0x14213c9e0
 namespace f4m_14213c9e0 {

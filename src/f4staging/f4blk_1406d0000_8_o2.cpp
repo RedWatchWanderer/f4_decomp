@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BGSProcedureFleeExecState.h"
 #include "BSPathingGoal.h"
 #include "BSPathingLocation.h"
 #include "BSPathingRequest.h"
@@ -355,25 +356,11 @@ void FUN_1406d8560(void*, IProcedure* product)
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406d8580
-namespace f4m_1406d8580 {
-class BGSProcedureFleeExecState
-{
-public:
-    virtual ~BGSProcedureFleeExecState();
-protected:
-    bool GetFleeSucceeded();
-
-public:
-    char pad08[0x58];
-    bool bFleeSucceeded;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1406d8580
 bool BGSProcedureFleeExecState::GetFleeSucceeded()
 {
     return bFleeSucceeded;
 }
-}   // namespace f4m_1406d8580
 
 // @f4 0x1406d8590
 namespace f4m_1406d8590 {
@@ -714,25 +701,11 @@ extern "C" void FUN_1406d86f0(void* self, uint8_t r8)
 }   // namespace f4m_1406d86f0
 
 // @f4 0x1406d8710
-namespace f4m_1406d8710 {
-class BGSProcedureFleeExecState
-{
-public:
-    virtual ~BGSProcedureFleeExecState();
-protected:
-    void SetFleeSucceeded(bool abflag);
-
-public:
-    char pad08[0x58];
-    bool bFleeSucceeded;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1406d8710
 void BGSProcedureFleeExecState::SetFleeSucceeded(bool abflag)
 {
     bFleeSucceeded = abflag;
 }
-}   // namespace f4m_1406d8710
 
 // @f4 0x1406d8720
 namespace f4m_1406d8720 {

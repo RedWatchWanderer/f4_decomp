@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
+#include "Scaleform_GFx_ConstShapeNoStyles.h"
 
 // @f4 0x1421f9170
 namespace f4m_1421f9170 {
@@ -2184,29 +2185,14 @@ const char* Scaleform::GFx::MovieDefImpl::GetFileURL() const
 }   // namespace f4m_1421f9dd0
 
 // @f4 0x1421f9df0
-namespace f4m_1421f9df0 {
-namespace Scaleform {
-namespace Render {
-struct FillStyleType;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class ConstShapeNoStyles
-{
-public:
-    virtual ~ConstShapeNoStyles();
-    virtual void GetFillStyle(unsigned int idx, Scaleform::Render::FillStyleType* p) const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1421f9df0
 void ConstShapeNoStyles::GetFillStyle(unsigned int idx, Scaleform::Render::FillStyleType* p) const
 {
 }
 }
 }
-}   // namespace f4m_1421f9df0
 
 // @f4 0x1421f9e00
 namespace f4m_1421f9e00 {

@@ -609,19 +609,19 @@ int32_t ValueOwner::FUN_1401eebd0() {
 }   // namespace f4m_1401eebd0
 
 // @f4 0x1401eec30
-namespace f4m_1401eec30 {
 class TESObjectREFR;
 
 namespace Workshop {
 bool HasEnoughBeds(const TESObjectREFR& arWorkshop);
+}
 
+namespace Workshop {
 // src: PC_PDB_2019 0x1401eec30
 int GetBedsRating(const TESObjectREFR& arWorkshop)
 {
     return HasEnoughBeds(arWorkshop) ? 0 : -1;
 }
 }
-}   // namespace f4m_1401eec30
 
 // @f4 0x1401eec50
 namespace f4m_1401eec50 {
@@ -906,12 +906,13 @@ void Repair(TESObjectREFR &arRepairRef) {
 }   // namespace f4m_1401eed60
 
 // @f4 0x1401eef60
-namespace f4m_1401eef60 {
 extern bool DAT_1458df5e5;   // Workshop::bEnabled
 
 namespace Workshop {
 void ProcessResourceRecalculations();
+}
 
+namespace Workshop {
 // src: PC_PDB_2019 0x1401eef60
 void UpdateOffline()
 {
@@ -921,4 +922,4 @@ void UpdateOffline()
     }
 }
 }
-}   // namespace f4m_1401eef60
+

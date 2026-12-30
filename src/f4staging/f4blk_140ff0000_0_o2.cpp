@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CombatAimController.h"
+#include "CombatController.h"
 
 // @f4 0x140ff01f0
 namespace f4m_140ff01f0 {
@@ -205,25 +207,6 @@ void FUN_140ff0a80(Owner* self)
 }   // namespace f4m_140ff0a80
 
 // @f4 0x140ff0ab0
-namespace f4m_140ff0ab0 {
-class CombatController;
-
-class CombatAimController
-{
-public:
-    virtual ~CombatAimController();
-    void Register();
-
-    char pad08[0x8];
-    CombatController* pCombatController;   // 0x10
-};
-
-class CombatController
-{
-public:
-    void AddAimController(CombatAimController* apAimController);
-};
-
 // src: PC_PDB_2019 0x140ff0ab0
 void CombatAimController::Register()
 {
@@ -231,28 +214,8 @@ void CombatAimController::Register()
         pCombatController->AddAimController(this);
     }
 }
-}   // namespace f4m_140ff0ab0
 
 // @f4 0x140ff0ad0
-namespace f4m_140ff0ad0 {
-class CombatController;
-
-class CombatAimController
-{
-public:
-    virtual ~CombatAimController();
-    void Unregister();
-
-    char pad08[0x8];
-    CombatController* pCombatController;   // 0x10
-};
-
-class CombatController
-{
-public:
-    void RemoveAimController(CombatAimController* apAimController);
-};
-
 // src: PC_PDB_2019 0x140ff0ad0
 void CombatAimController::Unregister()
 {
@@ -260,7 +223,6 @@ void CombatAimController::Unregister()
         pCombatController->RemoveAimController(this);
     }
 }
-}   // namespace f4m_140ff0ad0
 
 // @f4 0x140ff0af0
 namespace f4m_140ff0af0 {
@@ -612,21 +574,10 @@ void Component::FUN_140ff0d40(SaveStream* stream)
 }   // namespace f4m_140ff0d40
 
 // @f4 0x140ff0df0
-namespace f4m_140ff0df0 {
-class BGSLoadGameBuffer;
-
-class CombatAimController
-{
-public:
-    virtual ~CombatAimController();
-    virtual void FinishLoadGame(BGSLoadGameBuffer*);   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x140ff0df0
 void CombatAimController::FinishLoadGame(BGSLoadGameBuffer*)
 {
 }
-}   // namespace f4m_140ff0df0
 
 // @f4 0x140ff0e00
 namespace f4m_140ff0e00 {

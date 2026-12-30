@@ -8,10 +8,11 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141655020
-namespace f4m_141655020 {
 namespace hkString {
 char toLower(char c);
+}
 
+namespace hkString {
 // src: PC_PDB_2019 0x141655020
 char* strLwr(char* s)
 {
@@ -27,13 +28,13 @@ char* strLwr(char* s)
     return original;
 }
 }
-}   // namespace f4m_141655020
 
 // @f4 0x141655060
-namespace f4m_141655060 {
 namespace hkString {
 char toUpper(char c);
+}
 
+namespace hkString {
 // src: PC_PDB_2019 0x141655060
 char* strUpr(char* s)
 {
@@ -49,7 +50,6 @@ char* strUpr(char* s)
     return original;
 }
 }
-}   // namespace f4m_141655060
 
 // @f4 0x1416550a0
 namespace f4m_1416550a0 {

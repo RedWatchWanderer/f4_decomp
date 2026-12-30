@@ -1,6 +1,7 @@
 // ImageSpaceEffect
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -11,10 +12,11 @@ class ImageSpaceManager;
 class ImageSpaceEffect
 {
 public:
+    struct EffectDesc;
+
     virtual ~ImageSpaceEffect();   // slot 0
     virtual void Render(BSTriShape*, ImageSpaceEffectParam*);   // slot 1
-    // void Dispatch(ImageSpaceEffectParam *, bool, unsigned int, ImageSpaceEffect::EffectDesc *)
-    virtual void slot2();   // slot 2
+    virtual void Dispatch(ImageSpaceEffectParam*, bool, unsigned int, ImageSpaceEffect::EffectDesc*);   // slot 2
     virtual void Setup(ImageSpaceManager*, ImageSpaceEffectParam*);   // slot 3
     virtual void Shutdown();   // slot 4
     virtual void BorrowTextures(ImageSpaceEffectParam*);   // slot 5

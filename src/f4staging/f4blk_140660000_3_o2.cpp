@@ -1241,7 +1241,6 @@ float FUN_140663dd0(float scalar)
 }   // namespace f4m_140663dd0
 
 // @f4 0x140663e00
-namespace f4m_140663e00 {
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x140663e00
 float GetActorAmmoDesirability(unsigned short asAmmoDamage)
@@ -1249,10 +1248,8 @@ float GetActorAmmoDesirability(unsigned short asAmmoDamage)
     return _mm_cvtss_f32(_mm_cvtepi32_ps(_mm_cvtsi32_si128(asAmmoDamage)));
 }
 }
-}   // namespace f4m_140663e00
 
 // @f4 0x140663e20
-namespace f4m_140663e20 {
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x140663e20
 float GetActorClothingDesirability(unsigned int aiClothingValue)
@@ -1260,10 +1257,8 @@ float GetActorClothingDesirability(unsigned int aiClothingValue)
     return (float)aiClothingValue;
 }
 }
-}   // namespace f4m_140663e20
 
 // @f4 0x140663e40
-namespace f4m_140663e40 {
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x140663e40
 float GetActorArmorDesirability(float afActorArmorRating, float afHealth)
@@ -1271,7 +1266,6 @@ float GetActorArmorDesirability(float afActorArmorRating, float afHealth)
     return afActorArmorRating + afHealth;
 }
 }
-}   // namespace f4m_140663e40
 
 // @f4 0x140663e50
 namespace f4m_140663e50 {
@@ -1285,7 +1279,6 @@ extern "C" float FUN_140663e50(float a)
 }   // namespace f4m_140663e50
 
 // @f4 0x140663e70
-namespace f4m_140663e70 {
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x140663e70
 float GetActorObjectDesirability(unsigned int aiValue)
@@ -1293,7 +1286,6 @@ float GetActorObjectDesirability(unsigned int aiValue)
     return (float)aiValue;
 }
 }
-}   // namespace f4m_140663e70
 
 // @f4 0x140663e90
 namespace f4m_140663e90 {

@@ -23,7 +23,6 @@ int FUN_1401fc230(int aMode, unsigned int aValue, unsigned int aTest)
 }   // namespace f4m_1401fc230
 
 // @f4 0x1401fc2c0
-namespace f4m_1401fc2c0 {
 namespace PowerUtils {
 // src: PC_PDB_2019 0x1401fc2c0
 bool CheckConnectionType(unsigned int aProposedLinkType, unsigned int aPreviousLinkType)
@@ -33,7 +32,6 @@ bool CheckConnectionType(unsigned int aProposedLinkType, unsigned int aPreviousL
     return true;
 }
 }
-}   // namespace f4m_1401fc2c0
 
 // @f4 0x1401fc2e0
 namespace f4m_1401fc2e0 {

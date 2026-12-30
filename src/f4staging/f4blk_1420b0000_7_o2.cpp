@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_Image.h"
 
 // @f4 0x1420b7040
 namespace f4m_1420b7040 {
@@ -1390,18 +1391,8 @@ Pickable<Instances::fl::XMLList> XMLSupportImpl::MakeXMLList() const
 }   // namespace f4m_1420b7b80
 
 // @f4 0x1420b7bf0
-namespace f4m_1420b7bf0 {
 namespace Scaleform {
 namespace Render {
-class ImageData;
-
-class Image
-{
-public:
-    virtual ~Image();
-    virtual bool Map(ImageData* pdata, unsigned int levelIndex, unsigned int levelCount);   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x1420b7bf0
 bool Image::Map(ImageData* pdata, unsigned int levelIndex, unsigned int levelCount)
 {
@@ -1409,7 +1400,6 @@ bool Image::Map(ImageData* pdata, unsigned int levelIndex, unsigned int levelCou
 }
 }
 }
-}   // namespace f4m_1420b7bf0
 
 // @f4 0x1420b7c00
 namespace f4m_1420b7c00 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclSimpleMeshBoneDeformOperator.h"
 #include "havok_base.h"
 
 // @f4 0x141ebc3e0
@@ -182,20 +183,11 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator(int)
 }   // namespace f4m_141ebc6b0
 
 // @f4 0x141ebc730
-namespace f4m_141ebc730 {
-class hclSimpleMeshBoneDeformOperator
-{
-public:
-    virtual ~hclSimpleMeshBoneDeformOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141ebc730
 unsigned int hclSimpleMeshBoneDeformOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141ebc730
 
 // @f4 0x141ebc740
 namespace f4m_141ebc740 {

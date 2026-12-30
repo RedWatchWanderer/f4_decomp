@@ -5,8 +5,12 @@
 #include "Scaleform_HeapPT_AllocBitSet2.h"
 #include "Scaleform_HeapPT_FreeBin.h"
 #include "Scaleform_Heap_HeapSegment.h"
+#include "Scaleform_Render_ImageFileFormat.h"
 #include "Scaleform_Render_ImageFileHandler.h"
 #include "Scaleform_Render_ImageFileReader.h"
+#include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_Render_ImageScanlineBufferImpl.h"
+#include "Scaleform_Render_TGA_FileReader.h"
 
 // @f4 0x14241f0a0
 namespace f4m_14241f0a0 {
@@ -871,23 +875,9 @@ TgaVTableFn g_pTgaVTable = &ForceTgaVTable;
 }   // namespace f4m_14241fd20
 
 // @f4 0x14241ff60
-namespace f4m_14241ff60 {
-namespace Scaleform {
-namespace Render {
-enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace TGA {
-class FileReader
-{
-public:
-    virtual ~FileReader();
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14241ff60
 Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
@@ -896,21 +886,10 @@ Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 }
 }
 }
-}   // namespace f4m_14241ff60
 
 // @f4 0x14241ff70
-namespace f4m_14241ff70 {
 namespace Scaleform {
 namespace Render {
-enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
-
-class ImageFileHandler
-{
-public:
-    virtual ~ImageFileHandler();
-    virtual ImageFileFormat GetFormat() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14241ff70
 ImageFileFormat ImageFileHandler::GetFormat() const
 {
@@ -918,7 +897,6 @@ ImageFileFormat ImageFileHandler::GetFormat() const
 }
 }
 }
-}   // namespace f4m_14241ff70
 
 // @f4 0x14241ff80
 namespace f4m_14241ff80 {
@@ -953,26 +931,8 @@ bool ImageFileReader::IsReader() const
 }
 
 // @f4 0x14241ffb0
-namespace f4m_14241ffb0 {
 namespace Scaleform {
 namespace Render {
-enum ImageFormat
-{
-    Image_None = 0,
-};   // only the values used here
-
-class ImageScanlineBufferImpl
-{
-public:
-    bool IsValid() const;
-
-    ImageFormat ReadFormat;   // 0x0
-    char pad04[0x4];
-    unsigned int Width;   // 0x8
-    char pad0C[0x4];
-    unsigned char* pReadScanline;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14241ffb0
 bool ImageScanlineBufferImpl::IsValid() const
 {
@@ -982,7 +942,6 @@ bool ImageScanlineBufferImpl::IsValid() const
 }
 }
 }
-}   // namespace f4m_14241ffb0
 
 // @f4 0x14241ffd0
 namespace Scaleform {

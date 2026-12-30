@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdarg.h>
 #include "DebugText.h"
+#include "Scaleform_MemoryFile.h"
 
 // @f4 0x14211a0b0
 namespace f4m_14211a0b0 {
@@ -129,19 +130,7 @@ CacheEntry** EntryCache::FUN_14211a1e0(const ID& arID, const CacheEntry* const a
 }   // namespace f4m_14211a1e0
 
 // @f4 0x14211a2a0
-namespace f4m_14211a2a0 {
 namespace Scaleform {
-class MemoryFile
-{
-public:
-    virtual ~MemoryFile();
-    virtual int Seek(int offset, int origin);   // slot 14 in the game
-
-    char pad08[0x18];
-    int FileSize;   // 0x20
-    int FileIndex;   // 0x24
-};
-
 // src: PC_PDB_2019 0x14211a2a0
 int MemoryFile::Seek(int offset, int origin)
 {
@@ -160,7 +149,6 @@ int MemoryFile::Seek(int offset, int origin)
     return FileIndex;
 }
 }
-}   // namespace f4m_14211a2a0
 
 // @f4 0x14211a2d0
 namespace f4m_14211a2d0 {

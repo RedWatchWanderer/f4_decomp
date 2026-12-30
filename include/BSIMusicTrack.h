@@ -1,12 +1,15 @@
 // BSIMusicTrack
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
 class BSIMusicTrack
 {
 public:
+    enum MUSIC_STATUS : int;
+
     virtual ~BSIMusicTrack();   // slot 0
 protected:
     virtual void DoUpdate() = 0;   // slot 1
@@ -16,11 +19,11 @@ protected:
     virtual float GetDurationImpl() const = 0;   // slot 5
     virtual unsigned int GetType() const = 0;   // slot 6
     virtual bool TestCanPlay() const;   // slot 7
-    // BSIMusicTrack::MUSIC_STATUS GetMusicStatus(void) const
-    virtual void slot8() const;   // slot 8
+    virtual BSIMusicTrack::MUSIC_STATUS GetMusicStatus() const;   // slot 8
     virtual void DoSetDuckingAttenuation(unsigned short ausDucking);   // slot 9
     virtual void DoClearDucking();   // slot 10
 
 private:
-    char pad08[0x8];
+    BSIMusicTrack::MUSIC_STATUS eTrackStatus;   // 0x8
+    char pad0C[0x4];
 };

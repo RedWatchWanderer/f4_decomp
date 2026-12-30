@@ -3,9 +3,9 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
 #include "BSiStateTaggingGenerator.h"
 #include "BSiStateTaggingStateListener.h"
+#include "havok_base.h"
 
 // @f4 0x1418bc550
 namespace f4m_1418bc550 {

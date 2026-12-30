@@ -269,28 +269,11 @@ unsigned int FUN_141cfd390(const BSMultiBoundCapsule*)
 }   // namespace f4m_141cfd390
 
 // @f4 0x141cfd3a0
-namespace f4m_141cfd3a0 {
-class NiBound;
-
-class BSMultiBoundShape
-{
-public:
-    enum BSMBIntersectResult { BS_INTERSECT_NONE, BS_INTERSECT_PARTIAL, BS_INTERSECT_CONTAINSTARGET };
-};
-
-class BSMultiBoundCapsule
-{
-public:
-    virtual ~BSMultiBoundCapsule();
-    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound&) const;   // slot 43 in the game
-};
-
 // src: PC_PDB_2019 0x141cfd3a0
 BSMultiBoundShape::BSMBIntersectResult BSMultiBoundCapsule::CheckBound(const NiBound&) const
 {
     return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
-}   // namespace f4m_141cfd3a0
 
 // @f4 0x141cfd3b0
 namespace f4m_141cfd3b0 {

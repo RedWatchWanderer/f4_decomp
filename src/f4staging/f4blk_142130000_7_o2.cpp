@@ -4,7 +4,9 @@
 #include <new>
 #include <intrin.h>
 #include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_GFxPlaceObjectBase.h"
 #include "Scaleform_GFx_PlaceObject2Tag.h"
+#include "Scaleform_GFx_ShapeDataBase.h"
 
 // @f4 0x142137050
 namespace f4m_142137050 {
@@ -115,30 +117,14 @@ void ConstShapeWithStyles::SetBoundsLocal(const Render::Rect<float>& r)
 }   // namespace f4m_142137100
 
 // @f4 0x142137130
-namespace f4m_142137130 {
-namespace Scaleform {
-namespace Render {
-template <class T>
-class Rect;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class ShapeDataBase
-{
-public:
-    virtual ~ShapeDataBase();
-    virtual void SetBoundsLocal(Scaleform::Render::Rect<float> const&);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x142137130
 void ShapeDataBase::SetBoundsLocal(Scaleform::Render::Rect<float> const&)
 {
 }
 }
 }
-}   // namespace f4m_142137130
 
 // @f4 0x142137140
 namespace f4m_142137140 {
@@ -313,30 +299,14 @@ void GFx::ConstShapeWithStyles::SetRectBoundsLocal(const Render::Rect<float>& r)
 }   // namespace f4m_142137200
 
 // @f4 0x142137230
-namespace f4m_142137230 {
-namespace Scaleform {
-namespace Render {
-template <class T>
-class Rect;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class ShapeDataBase
-{
-public:
-    virtual ~ShapeDataBase();
-    virtual void SetRectBoundsLocal(Scaleform::Render::Rect<float> const&);   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x142137230
 void ShapeDataBase::SetRectBoundsLocal(Scaleform::Render::Rect<float> const&)
 {
 }
 }
 }
-}   // namespace f4m_142137230
 
 // @f4 0x142137240
 namespace f4m_142137240 {
@@ -580,24 +550,8 @@ void FUN_1421373f0(void* apArg1, void* apArg2)
 }   // namespace f4m_1421373f0
 
 // @f4 0x142137400
-namespace f4m_142137400 {
 namespace Scaleform {
 namespace GFx {
-class GFxPlaceObjectBase
-{
-public:
-    struct UnpackedData;
-};
-
-class PlaceObject2Tag
-{
-public:
-    virtual ~PlaceObject2Tag();
-    virtual void Unpack(GFxPlaceObjectBase::UnpackedData& data);   // slot 8 in the game
-protected:
-    void UnpackBase(GFxPlaceObjectBase::UnpackedData& data, unsigned char version);
-};
-
 // src: PC_PDB_2019 0x142137400
 void PlaceObject2Tag::Unpack(GFxPlaceObjectBase::UnpackedData& data)
 {
@@ -605,7 +559,6 @@ void PlaceObject2Tag::Unpack(GFxPlaceObjectBase::UnpackedData& data)
 }
 }
 }
-}   // namespace f4m_142137400
 
 // @f4 0x142137410
 namespace f4m_142137410 {

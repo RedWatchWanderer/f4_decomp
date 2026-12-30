@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
+#include "bhkCollisionFilter.h"
+#include "hknpCollisionQueryType.h"
 
 // @f4 0x141d89040
 namespace f4m_141d89040 {
@@ -236,25 +238,11 @@ int bhkCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBodyIdPair* 
 }   // namespace f4m_141d890b0
 
 // @f4 0x141d891a0
-namespace f4m_141d891a0 {
-struct hknpCollisionQueryType
-{
-    enum Enum : int;
-};
-
-class bhkCollisionFilter
-{
-public:
-    virtual ~bhkCollisionFilter();
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141d891a0
 bool bhkCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const
 {
     return true;
 }
-}   // namespace f4m_141d891a0
 
 // @f4 0x141d891b0
 namespace f4m_141d891b0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclSimClothData.h"
 
 // @f4 0x141ec2230
 namespace f4m_141ec2230 {
@@ -216,21 +217,7 @@ void hclSimClothData::enableLandscapeCollision(
 }   // namespace f4m_141ec2820
 
 // @f4 0x141ec2b70
-namespace f4m_141ec2b70 {
 extern const float DAT_142c48d60;   // 1.0f
-
-class hclSimClothData
-{
-public:
-    struct ParticleData
-    {
-        void setMass(float mass);
-
-        float m_mass;   // 0x0
-        float m_invMass;   // 0x4
-    };
-
-};
 
 // src: PC_PDB_2019 0x141ec2b70
 void hclSimClothData::ParticleData::setMass(float mass)
@@ -238,4 +225,4 @@ void hclSimClothData::ParticleData::setMass(float mass)
     m_mass = mass;
     m_invMass = mass == 0.0f ? 0.0f : DAT_142c48d60 / mass;
 }
-}   // namespace f4m_141ec2b70
+

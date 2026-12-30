@@ -1,5 +1,7 @@
 // ScrapHeap
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "IMemoryStore.h"
@@ -9,6 +11,10 @@ struct MemoryStats;
 class ScrapHeap : public IMemoryStore
 {
 public:
+    struct Block;
+    struct FreeBlock;
+    struct FreeTreeNode;
+
     virtual unsigned __int64 Size(const void*) const;   // slot 1
     virtual void GetMemoryStats(MemoryStats*);   // slot 2
 private:
@@ -25,7 +31,9 @@ public:
 private:
     static unsigned int GetSmallBlockIndex(unsigned __int64 aSize);
 
-    char pad08[0x40];
+    ScrapHeap::FreeBlock* pSmallBlockA[6];   // 0x8
+    ScrapHeap::FreeTreeNode* pFreeList;   // 0x38
+    ScrapHeap::Block* pLastBlock;   // 0x40
     void* pBaseAddress;   // 0x48
     char* pEndAddress;   // 0x50
     char* pCommitEnd;   // 0x58

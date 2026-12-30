@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdarg.h>
 #include <new>
+#include "Scaleform_GFx_MovieImageLoadTask.h"
+#include "Scaleform_GFx_Task.h"
 
 // @f4 0x14212e580
 namespace f4m_14212e580 {
@@ -242,42 +244,24 @@ namespace Scaleform
 }   // namespace f4m_14212e7a0
 
 // @f4 0x14212e7c0
-namespace f4m_14212e7c0 {
 namespace Scaleform {
 namespace GFx {
-class MovieImageLoadTask
-{
-public:
-    virtual ~MovieImageLoadTask();
-    virtual void OnAbandon(bool);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14212e7c0
 void MovieImageLoadTask::OnAbandon(bool)
 {
 }
 }
 }
-}   // namespace f4m_14212e7c0
 
 // @f4 0x14212e7d0
-namespace f4m_14212e7d0 {
 namespace Scaleform {
 namespace GFx {
-class Task
-{
-public:
-    virtual ~Task();
-    virtual void OnAbandon(bool started);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14212e7d0
 void Task::OnAbandon(bool started)
 {
 }
 }
 }
-}   // namespace f4m_14212e7d0
 
 // @f4 0x14212e7e0
 namespace f4m_14212e7e0 {

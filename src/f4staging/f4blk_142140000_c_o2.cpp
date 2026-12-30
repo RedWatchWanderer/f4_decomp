@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "Scaleform_Render_ComplexMesh.h"
 #include "Scaleform_Render_ProfileModifier.h"
 
 // @f4 0x14214c440
@@ -363,21 +364,8 @@ void* Obj_14214c690::FUN_14214c690()
 }   // namespace f4m_14214c690
 
 // @f4 0x14214c6a0
-namespace f4m_14214c6a0 {
 namespace Scaleform {
 namespace Render {
-class MeshCacheItem;
-
-class ComplexMesh
-{
-public:
-    virtual ~ComplexMesh();
-    MeshCacheItem* GetCacheItem() const;
-
-    char pad08[0xb0];
-    MeshCacheItem* pCacheMeshItem;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x14214c6a0
 MeshCacheItem* ComplexMesh::GetCacheItem() const
 {
@@ -385,7 +373,6 @@ MeshCacheItem* ComplexMesh::GetCacheItem() const
 }
 }
 }
-}   // namespace f4m_14214c6a0
 
 // @f4 0x14214c6b0
 namespace f4m_14214c6b0 {

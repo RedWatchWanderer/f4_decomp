@@ -336,26 +336,10 @@ void* FUN_141f5d390(hkReferencedObject* self, unsigned int flags)
 }   // namespace f4m_141f5d390
 
 // @f4 0x141f5d3f0
-namespace f4m_141f5d3f0 {
-class hkVector4f;
-
-class hkMemoryMeshTexture
-{
-public:
-    class Sampler
-    {
-    public:
-        virtual ~Sampler();
-        virtual void sample(const hkVector4f& uvIn, hkVector4f& texelOut) const;   // slot 4 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x141f5d3f0
 void hkMemoryMeshTexture::Sampler::sample(const hkVector4f& uvIn, hkVector4f& texelOut) const
 {
 }
-}   // namespace f4m_141f5d3f0
 
 // @f4 0x141f5d400
 namespace f4m_141f5d400 {

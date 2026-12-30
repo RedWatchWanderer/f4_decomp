@@ -1,6 +1,8 @@
 // BSResource::Archive2::ReaderStream
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -25,6 +27,7 @@ private:
     virtual BSResource::ErrorCode DoSeek(__int64, BSResource::SeekMode, unsigned __int64&) const;   // slot 9
     virtual bool DoGetIsFromArchive() const;   // slot 19
 
+    BSResource::ErrorCode CreatePlatformContext();
     void DestroyPlatformContext();
 
     char pad10[0x10];

@@ -1,13 +1,13 @@
 // hkaMirroredSkeleton
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
-#include "havok_base.h"
+#include "hkPlanarPrelude.h"
+#include "hkaSkeleton.h"
 
 class hkQsTransformf;
 class hkQuaternionf;
-class hkaSkeleton;
 
 class hkaMirroredSkeleton : public hkReferencedObject
 {
@@ -25,7 +25,8 @@ private:
     int m_numBones;   // 0x30
     char pad34[0x4];
     hkQuaternionf* m_boneInvariants;   // 0x38
-    char pad40[0x20];
+    char pad40[0x18];
+    const hkaSkeleton::Partition* m_partitions;   // 0x58
     short m_numPartitions;   // 0x60
     char pad62[0x6];
 };

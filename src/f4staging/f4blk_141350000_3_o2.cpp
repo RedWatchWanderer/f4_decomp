@@ -3,7 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "GameScript_Internal_BroadcastEventManager.h"
 #include "GameScript_SavePatcher.h"
+#include "GameScript_SleepEventHandler.h"
 
 // @f4 0x141353000
 namespace f4m_141353000 {
@@ -689,37 +691,13 @@ void FUN_141353cd0(Object* object)
 }   // namespace f4m_141353cd0
 
 // @f4 0x141353d10
-namespace f4m_141353d10 {
 namespace GameScript {
-namespace Internal {
-class BroadcastEventManager
-{
-public:
-    void DropAllRunningData();
-
-    char pad00[0x20];
-};
-}
-}
-
-namespace GameScript {
-class SleepEventHandler
-{
-public:
-    virtual ~SleepEventHandler();
-    void DropAllRunningData();
-
-    char pad08[0x18];
-    Internal::BroadcastEventManager EventManager;   // 0x20
-};
-
 // src: PC_PDB_2019 0x141353d10
 void SleepEventHandler::DropAllRunningData()
 {
     EventManager.DropAllRunningData();
 }
 }
-}   // namespace f4m_141353d10
 
 // @f4 0x141353d20
 namespace f4m_141353d20 {

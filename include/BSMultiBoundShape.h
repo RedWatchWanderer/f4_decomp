@@ -1,10 +1,13 @@
 // BSMultiBoundShape
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiObject.h"
 
+class BSMultiBound;
 class NiBound;
 class NiFrustumPlanes;
 class NiPoint3;
@@ -14,13 +17,19 @@ class NiTransform;
 class BSMultiBoundShape : public NiObject
 {
 public:
-    // BSMultiBoundShape::BSMBShapeType QType(void) const = 0
-    virtual void slot40() const = 0;   // slot 40
+    enum BSMBCullResult : int;
+    enum BSMBShapeType : int;
+    enum BSMBIntersectResult : int
+    {
+        BS_INTERSECT_NONE,
+        BS_INTERSECT_PARTIAL,
+        BS_INTERSECT_CONTAINSTARGET,
+    };
+
+    virtual BSMultiBoundShape::BSMBShapeType QType() const = 0;   // slot 40
     virtual float QMultiBoundRadius() const = 0;   // slot 41
-    // BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound &) const = 0
-    virtual void slot42() const = 0;   // slot 42
-    // BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound &) const = 0
-    virtual void slot43() const = 0;   // slot 43
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound&) const = 0;   // slot 43
+    virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound&) const = 0;   // slot 42
     virtual bool WithinFrustum(const NiFrustumPlanes&) const = 0;   // slot 44
     virtual bool CompletelyWithinFrustum(const NiFrustumPlanes&) const = 0;   // slot 45
     virtual void GetNiBound(NiBound&) const = 0;   // slot 46
@@ -30,6 +39,7 @@ public:
     virtual void LinkObject(NiStream& arStream);   // slot 28
     virtual bool RegisterStreamables(NiStream& arStream);   // slot 29
 
-private:
-    char pad10[0x8];
+protected:
+    BSMultiBoundShape::BSMBCullResult kCullResult;   // 0x10
+    char pad14[0x4];
 };

@@ -5,6 +5,7 @@
 #include <float.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSGeometrySegmentData.h"
 
 // @f4 0x141b9d0a0
 namespace f4m_141b9d0a0 {
@@ -1386,29 +1387,12 @@ void FUN_141b9ddb0(BSGeometrySegmentData* thisPtr)
 }   // namespace f4m_141b9ddb0
 
 // @f4 0x141b9dea0
-namespace f4m_141b9dea0 {
-class BSGeometrySegmentData
-{
-public:
-    struct DrawData;
-
-    virtual ~BSGeometrySegmentData();
-    void ClearDrawData();
-
-    char pad08[0x18];
-    BSGeometrySegmentData::DrawData* pSegmentDrawData;   // 0x20
-    unsigned int uiNumDraws;   // 0x28
-    char pad2C[0x4];
-    unsigned int uiTotalNumSegments;   // 0x30
-};
-
 // src: PC_PDB_2019 0x141b9dea0
 void BSGeometrySegmentData::ClearDrawData()
 {
     memset(pSegmentDrawData, 0, (unsigned long long)uiTotalNumSegments * 8);
     uiNumDraws = 0;
 }
-}   // namespace f4m_141b9dea0
 
 // @f4 0x141b9ded0
 namespace f4m_141b9ded0 {

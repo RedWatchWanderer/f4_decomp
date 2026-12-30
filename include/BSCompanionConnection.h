@@ -1,10 +1,17 @@
 // BSCompanionConnection
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSPrecisionTimer.h"
 #include "BSSpinLock.h"
+
+template <class T0>
+class BSTEventSink;
+
+namespace OnCompanionDisconnected {
+struct Event;
+}
 
 class BSCompanionConnection
 {
@@ -12,10 +19,8 @@ public:
     virtual ~BSCompanionConnection();   // slot 0
     virtual bool IsConnected() const = 0;   // slot 1
     virtual void Disconnect() = 0;   // slot 2
-    // void RegisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event> *) = 0
-    virtual void slot3() = 0;   // slot 3
-    // void UnregisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event> *) = 0
-    virtual void slot4() = 0;   // slot 4
+    virtual void RegisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event>*) = 0;   // slot 3
+    virtual void UnregisterOnDisconnect(BSTEventSink<OnCompanionDisconnected::Event>*) = 0;   // slot 4
 protected:
     virtual void SendCore(const unsigned char*, unsigned __int64) = 0;   // slot 5
     virtual void ReceiveCore(unsigned char*, unsigned __int64, unsigned __int64&) = 0;   // slot 6

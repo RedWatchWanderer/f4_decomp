@@ -7,9 +7,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "BShkbUtils_GraphInspectionFunctor.h"
 #include "havok_base.h"
 #include <type_traits>
-#include "BShkbUtils_GraphInspectionFunctor.h"
 
 // @f4 0x14172a020
 namespace f4m_14172a020 {

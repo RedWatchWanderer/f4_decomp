@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "TESNPC.h"
 
 // @f4 0x1405b2990
 namespace f4m_1405b2990 {
@@ -55,30 +56,11 @@ void FUN_1405b2990(void* a, Object_1405b2990* obj, Form_1405b2990* form)
 }   // namespace f4m_1405b2990
 
 // @f4 0x1405b2a10
-namespace f4m_1405b2a10 {
-class BGSKeywordForm;
-
-class TESNPC
-{
-public:
-    class InstanceData
-    {
-    public:
-        virtual ~InstanceData();
-        virtual BGSKeywordForm* GetKeywordData() const;   // slot 1 in the game
-
-        char pad08[0x20];
-        BGSKeywordForm* pKeywords;   // 0x28
-    };
-
-};
-
 // src: PC_PDB_2019 0x1405b2a10
 BGSKeywordForm* TESNPC::InstanceData::GetKeywordData() const
 {
     return pKeywords;
 }
-}   // namespace f4m_1405b2a10
 
 // @f4 0x1405b2a20
 namespace f4m_1405b2a20 {
@@ -134,33 +116,11 @@ void ClearNPCInstanceExtra(void *instance) {
 }   // namespace f4m_1405b2a90
 
 // @f4 0x1405b2ac0
-namespace f4m_1405b2ac0 {
-template <class T, class U>
-class BSTArray;
-class BSTArrayHeapAllocator;
-class EnchantmentItem;
-
-class TESNPC
-{
-public:
-    class InstanceData
-    {
-    public:
-        virtual ~InstanceData();
-        virtual BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* GetEnchantmentArray() const;   // slot 7 in the game
-
-        char pad08[0x10];
-        BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* pEnchantments;   // 0x18
-    };
-
-};
-
 // src: PC_PDB_2019 0x1405b2ac0
 BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* TESNPC::InstanceData::GetEnchantmentArray() const
 {
     return pEnchantments;
 }
-}   // namespace f4m_1405b2ac0
 
 // @f4 0x1405b2ad0
 namespace f4m_1405b2ad0 {
@@ -251,33 +211,11 @@ void Holder_1405b2b60::FUN_1405b2b60()
 }   // namespace f4m_1405b2b60
 
 // @f4 0x1405b2c00
-namespace f4m_1405b2c00 {
-template <class T, class U>
-class BSTArray;
-class BGSMaterialSwap;
-class BSTArrayHeapAllocator;
-
-class TESNPC
-{
-public:
-    class InstanceData
-    {
-    public:
-        virtual ~InstanceData();
-        virtual BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* GetMaterialSwapArray() const;   // slot 10 in the game
-
-        char pad08[0x18];
-        BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* pMaterialSwapA;   // 0x20
-    };
-
-};
-
 // src: PC_PDB_2019 0x1405b2c00
 BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* TESNPC::InstanceData::GetMaterialSwapArray() const
 {
     return pMaterialSwapA;
 }
-}   // namespace f4m_1405b2c00
 
 // @f4 0x1405b2c10
 namespace f4m_1405b2c10 {
@@ -357,28 +295,11 @@ void FUN_1405b2ca0(Holder* holder)
 }   // namespace f4m_1405b2ca0
 
 // @f4 0x1405b2d40
-namespace f4m_1405b2d40 {
-class TESNPC
-{
-public:
-    class InstanceData
-    {
-    public:
-        virtual ~InstanceData();
-        virtual float GetColorRemappingIndex() const;   // slot 16 in the game
-
-        char pad08[0x28];
-        float fColorRemappingIndex;   // 0x30
-    };
-
-};
-
 // src: PC_PDB_2019 0x1405b2d40
 float TESNPC::InstanceData::GetColorRemappingIndex() const
 {
     return fColorRemappingIndex;
 }
-}   // namespace f4m_1405b2d40
 
 // @f4 0x1405b2d50
 namespace f4m_1405b2d50 {

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkDisplayCone.h"
 
 // @f4 0x141aa9030
 namespace f4m_141aa9030 {
@@ -864,61 +865,25 @@ hkVector4f hkDisplayCone::getAxis()
 }   // namespace f4m_141aa9ca0
 
 // @f4 0x141aa9cc0
-namespace f4m_141aa9cc0 {
-class hkDisplayCone
-{
-public:
-    virtual ~hkDisplayCone();
-    float getHeight();
-
-    char pad08[0x90];
-    float m_coneHeight;   // 0x98
-};
-
 // src: PC_PDB_2019 0x141aa9cc0
 float hkDisplayCone::getHeight()
 {
     return m_coneHeight;
 }
-}   // namespace f4m_141aa9cc0
 
 // @f4 0x141aa9cd0
-namespace f4m_141aa9cd0 {
-class hkDisplayCone
-{
-public:
-    virtual ~hkDisplayCone();
-    float getAngle();
-
-    char pad08[0x8c];
-    float m_coneAngle;   // 0x94
-};
-
 // src: PC_PDB_2019 0x141aa9cd0
 float hkDisplayCone::getAngle()
 {
     return m_coneAngle;
 }
-}   // namespace f4m_141aa9cd0
 
 // @f4 0x141aa9ce0
-namespace f4m_141aa9ce0 {
-class hkDisplayCone
-{
-public:
-    virtual ~hkDisplayCone();
-    int getNumSegments();
-
-    char pad08[0x88];
-    int m_numSegments;   // 0x90
-};
-
 // src: PC_PDB_2019 0x141aa9ce0
 int hkDisplayCone::getNumSegments()
 {
     return m_numSegments;
 }
-}   // namespace f4m_141aa9ce0
 
 // @f4 0x141aa9ef0
 namespace f4m_141aa9ef0 {

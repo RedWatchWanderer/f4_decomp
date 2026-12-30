@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSNavmeshCoverEdge.h"
+#include "MovementTweenerAgentFixedDelta.h"
 
 
 // @f4 0x1424f9020
@@ -278,25 +279,11 @@ void FUN_1424f92d0(void*, MovementAgent* product)
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424f92f0
-namespace f4m_1424f92f0 {
-class MovementTweenerAgentFixedDelta
-{
-public:
-    struct StateData
-    {
-        void Init();
-
-        float fCurrentTime;   // 0x0
-    };
-
-};
-
 // src: PC_PDB_2019 0x1424f92f0
 void MovementTweenerAgentFixedDelta::StateData::Init()
 {
     fCurrentTime = 0;
 }
-}   // namespace f4m_1424f92f0
 
 // @f4 0x1424f9300
 namespace f4m_1424f9300 {

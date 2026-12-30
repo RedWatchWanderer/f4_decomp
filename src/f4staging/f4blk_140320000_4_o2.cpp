@@ -60,25 +60,11 @@ void TBO_InstanceData::CreateBlockBashData()
 }
 
 // @f4 0x1403241e0
-namespace f4m_1403241e0 {
-template <class T, class U>
-class BSTArray;
-class BSTArrayHeapAllocator;
-class EnchantmentItem;
-
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* GetEnchantmentArray() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1403241e0
 BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* TBO_InstanceData::GetEnchantmentArray() const
 {
     return NULL;
 }
-}   // namespace f4m_1403241e0
 
 // @f4 0x1403241f0
 // src: PC_PDB_2019 0x1403241f0
@@ -93,25 +79,11 @@ void TBO_InstanceData::CreateEnchantmentArray()
 }
 
 // @f4 0x140324210
-namespace f4m_140324210 {
-template <class T, class U>
-class BSTArray;
-class BGSMaterialSwap;
-class BSTArrayHeapAllocator;
-
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* GetMaterialSwapArray() const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x140324210
 BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* TBO_InstanceData::GetMaterialSwapArray() const
 {
     return NULL;
 }
-}   // namespace f4m_140324210
 
 // @f4 0x140324220
 // src: PC_PDB_2019 0x140324220

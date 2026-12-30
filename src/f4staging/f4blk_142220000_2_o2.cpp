@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_Event.h"
 
 
 // @f4 0x142222000
@@ -843,15 +844,6 @@ void* FUN_142222280(Object* apArg1)
 }   // namespace f4m_142222280
 
 // @f4 0x142222290
-namespace f4m_142222290 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct TypeInfo;
-}
-}
-}
-
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ecedd8;   // Scaleform::GFx::AS3::fl_events::EventTI
 
 namespace Scaleform {
@@ -859,12 +851,6 @@ namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_events {
-class Event
-{
-public:
-    static const Scaleform::GFx::AS3::TypeInfo& GetTypeInfo();
-};
-
 // src: PC_PDB_2019 0x142222290
 const Scaleform::GFx::AS3::TypeInfo& Event::GetTypeInfo()
 {
@@ -875,7 +861,6 @@ const Scaleform::GFx::AS3::TypeInfo& Event::GetTypeInfo()
 }
 }
 }
-}   // namespace f4m_142222290
 
 // @f4 0x1422222a0
 extern const Scaleform::GFx::AS3::TypeInfo DAT_142ed5d90;   // Scaleform::GFx::AS3::fl_display::InteractiveObjectTI

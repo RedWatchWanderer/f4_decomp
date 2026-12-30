@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <math.h>
 #include <stdint.h>
+#include "Scaleform_Render_RenderQueueProcessor.h"
 #include "Scaleform_Render_Viewport.h"
 
 // @f4 0x142335090
@@ -631,20 +632,8 @@ void Owner_142335870::FUN_142335870(const Values_142335870* source)
 }   // namespace f4m_142335870
 
 // @f4 0x142335890
-namespace f4m_142335890 {
 namespace Scaleform {
 namespace Render {
-class RenderQueueProcessor
-{
-public:
-    enum QueueProcessFilter : int;
-
-    void SetQueuePrepareFilter(RenderQueueProcessor::QueueProcessFilter qf);
-
-    char pad00[0x2c];
-    RenderQueueProcessor::QueueProcessFilter QueuePrepareFilter;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x142335890
 void RenderQueueProcessor::SetQueuePrepareFilter(RenderQueueProcessor::QueueProcessFilter qf)
 {
@@ -652,7 +641,6 @@ void RenderQueueProcessor::SetQueuePrepareFilter(RenderQueueProcessor::QueueProc
 }
 }
 }
-}   // namespace f4m_142335890
 
 // @f4 0x1423358a0
 namespace Scaleform {

@@ -22,7 +22,6 @@ bool FUN_1414b0010(const Pair_1414b0010* pair)
 }   // namespace f4m_1414b0010
 
 // @f4 0x1414b0030
-namespace f4m_1414b0030 {
 const char* BSstristr(const char* apString1, const char* apString2);
 
 namespace BSSubBehaviorUtils {
@@ -32,7 +31,6 @@ bool DoesBehaviorWrap(const char* apBehaviorNameC)
     return BSstristr(apBehaviorNameC, "Wrapping") != NULL;
 }
 }
-}   // namespace f4m_1414b0030
 
 // @f4 0x1414b0050
 namespace f4m_1414b0050 {

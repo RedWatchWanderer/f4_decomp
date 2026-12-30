@@ -4,24 +4,13 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "CookingMenu.h"
 
 // @f4 0x140b11000
-namespace f4m_140b11000 {
-class TESBoundObject;
-
-class CookingMenu
-{
-public:
-    virtual ~CookingMenu();
-protected:
-    virtual void BuildPossibleModList(TESBoundObject*);   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x140b11000
 void CookingMenu::BuildPossibleModList(TESBoundObject*)
 {
 }
-}   // namespace f4m_140b11000
 
 // @f4 0x140b11010
 namespace f4m_140b11010 {
@@ -92,23 +81,11 @@ void FUN_140b11010(CookingMenuView* menu)
 }   // namespace f4m_140b11010
 
 // @f4 0x140b11080
-namespace f4m_140b11080 {
-class BGSInventoryItem;
-
-class CookingMenu
-{
-public:
-    virtual ~CookingMenu();
-protected:
-    virtual bool GetIsValidInventoryItem(const BGSInventoryItem&, unsigned int) const;   // slot 53 in the game
-};
-
 // src: PC_PDB_2019 0x140b11080
 bool CookingMenu::GetIsValidInventoryItem(const BGSInventoryItem&, unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_140b11080
 
 // @f4 0x140b11090
 namespace f4m_140b11090 {

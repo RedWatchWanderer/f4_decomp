@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclBendStiffnessConstraintSet.h"
+#include "hclBendStiffnessConstraintSetMx.h"
 
 // @f4 0x141f7b190
 namespace f4m_141f7b190 {
@@ -53,20 +55,11 @@ unsigned char* FUN_141f7b1d0(const void* context, unsigned char* value)
 }   // namespace f4m_141f7b1d0
 
 // @f4 0x141f7b1e0
-namespace f4m_141f7b1e0 {
-class hclBendStiffnessConstraintSet
-{
-public:
-    virtual ~hclBendStiffnessConstraintSet();
-    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f7b1e0
 unsigned int hclBendStiffnessConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f7b1e0
 
 // @f4 0x141f7b1f0
 namespace f4m_141f7b1f0 {
@@ -341,20 +334,11 @@ unsigned char* FUN_141f7b8e0(const void* context, unsigned char* value)
 }   // namespace f4m_141f7b8e0
 
 // @f4 0x141f7b8f0
-namespace f4m_141f7b8f0 {
-class hclBendStiffnessConstraintSetMx
-{
-public:
-    virtual ~hclBendStiffnessConstraintSetMx();
-    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f7b8f0
 unsigned int hclBendStiffnessConstraintSetMx::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f7b8f0
 
 // @f4 0x141f7b900
 namespace f4m_141f7b900 {

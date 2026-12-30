@@ -1,11 +1,13 @@
 // BSPathingRequest
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSPathingActorAttributes.h"
 #include "BSPathingGoal.h"
 #include "BSPathingStart.h"
+#include "MovementActorAvoidanceParameters.h"
 
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
@@ -25,6 +27,8 @@ public:
 
     static void InitSDM();
     static void KillSDM();
+    void SetActorAvoidanceParametersAllActors();
+    void SetActorAvoidanceParametersNoActor();
     void SetActorFloatHeight(float afFloatHeight);
     void SetActorHeight(float aHeight);
     void SetNoDestination();
@@ -36,7 +40,8 @@ protected:
     BSPathingGoal Goal;   // 0x48
     char pad98[0x28];
     BSPathingActorAttributes ActorAttributes;   // 0xC0
-    char padE0[0x58];
+    MovementActorAvoidanceParameters ActorAvoidanceParameters;   // 0xE0
+    char pad100[0x38];
     bool bShouldMotionCorrectStartIdle;   // 0x138
     bool bRequiresPathStartIdle;   // 0x139
     bool bDisablePathEndIdle;   // 0x13A

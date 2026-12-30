@@ -81,7 +81,6 @@ unsigned char FUN_140e61140(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_140e61140
 
 // @f4 0x140e613c0
-namespace f4m_140e613c0 {
 extern uint8_t DAT_145ac7520[0x400];   // PendingTrackStaticDataA
 extern unsigned int DAT_145ac74d0;   // uiCurrentNumPending
 
@@ -93,10 +92,8 @@ void InitSDM()
     DAT_145ac74d0 = 0;
 }
 }
-}   // namespace f4m_140e613c0
 
 // @f4 0x140e613f0
-namespace f4m_140e613f0 {
 extern uint8_t DAT_145ac7520[0x400];   // PendingTrackStaticDataA
 extern unsigned int DAT_145ac74d0;   // uiCurrentNumPending
 
@@ -108,7 +105,6 @@ void KillSDM()
     DAT_145ac74d0 = 0;
 }
 }
-}   // namespace f4m_140e613f0
 
 // @f4 0x140e61420
 namespace f4m_140e61420 {

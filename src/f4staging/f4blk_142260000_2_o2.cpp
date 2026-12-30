@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142260000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
 
 
 // @f4 0x142262130
@@ -23,35 +25,11 @@ void* FUN_142262130(void* apArg1, Object* apArg2)
 }   // namespace f4m_142262130
 
 // @f4 0x142262150
-namespace f4m_142262150 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-template <class T>
-class SPtr;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class DisplayObject;
-
-class DisplayObjectContainer
-{
-public:
-    void removeChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, long index);
-};
-
-class Stage : public DisplayObjectContainer
-{
-public:
-    void removeChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, long index);
-};
-
 // src: PC_PDB_2019 0x142262150
 void Stage::removeChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, long index)
 {
@@ -62,7 +40,6 @@ void Stage::removeChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, long
 }
 }
 }
-}   // namespace f4m_142262150
 
 // @f4 0x142262160
 namespace f4m_142262160 {

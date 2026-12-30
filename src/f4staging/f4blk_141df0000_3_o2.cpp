@@ -314,50 +314,22 @@ void * BSLookAtModifierBoneData::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141df3340
 
 // @f4 0x141df3350
-namespace f4m_141df3350 {
-class hkClass;
-
 extern const hkClass DAT_14656fbe0;   // hkpWheelFrictionConstraintDataRuntimeClass
-
-class hkpWheelFrictionConstraintData
-{
-public:
-    struct Runtime
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141df3350
 const hkClass& hkpWheelFrictionConstraintData::Runtime::staticClass()
 {
     return DAT_14656fbe0;
 }
-}   // namespace f4m_141df3350
 
 // @f4 0x141df3360
-namespace f4m_141df3360 {
-class hkClass;
-
 extern const hkClass DAT_14656fb90;   // hkpWheelFrictionConstraintDataAtomsClass
-
-class hkpWheelFrictionConstraintData
-{
-public:
-    struct Atoms
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141df3360
 const hkClass& hkpWheelFrictionConstraintData::Atoms::staticClass()
 {
     return DAT_14656fb90;
 }
-}   // namespace f4m_141df3360
 
 // @f4 0x141df3370
 extern const hkClass DAT_14656fc60;   // hkpWheelFrictionConstraintDataClass

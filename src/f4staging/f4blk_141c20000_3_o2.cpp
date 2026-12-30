@@ -729,25 +729,11 @@ void Object_141c23af0::FUN_141c23af0(bool a_set)
 }   // namespace f4m_141c23af0
 
 // @f4 0x141c23b10
-namespace f4m_141c23b10 {
-class NiPathInterpolator
-{
-public:
-    enum BankDir : int;
-
-    virtual ~NiPathInterpolator();
-    void SetBankDir(NiPathInterpolator::BankDir eDir);
-
-    char pad08[0x4c];
-    NiPathInterpolator::BankDir m_eBankDir;   // 0x54
-};
-
 // src: PC_PDB_2019 0x141c23b10
 void NiPathInterpolator::SetBankDir(NiPathInterpolator::BankDir eDir)
 {
     m_eBankDir = eDir;
 }
-}   // namespace f4m_141c23b10
 
 // @f4 0x141c23b20
 namespace f4m_141c23b20 {

@@ -5,6 +5,8 @@
 #include <math.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_Text_HighlightInfo.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 
 // @f4 0x1423ea7d0
 namespace f4m_1423ea7d0 {
@@ -943,29 +945,9 @@ Value_1423eada0 Object_1423eada0::FUN_1423eada0() const
 }   // namespace f4m_1423eada0
 
 // @f4 0x1423eadb0
-namespace f4m_1423eadb0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct HighlightInfo
-{
-    enum UnderlineStyle : int;
-};
-
-class LineBuffer
-{
-public:
-    class GlyphIterator
-    {
-    public:
-        HighlightInfo::UnderlineStyle GetUnderlineStyle() const;
-
-        char pad00[0x90];
-        HighlightInfo::UnderlineStyle UnderlineStyle;   // 0x90
-    };
-
-};
-
 // src: PC_PDB_2019 0x1423eadb0
 HighlightInfo::UnderlineStyle LineBuffer::GlyphIterator::GetUnderlineStyle() const
 {
@@ -974,7 +956,6 @@ HighlightInfo::UnderlineStyle LineBuffer::GlyphIterator::GetUnderlineStyle() con
 }
 }
 }
-}   // namespace f4m_1423eadb0
 
 // @f4 0x1423eadc0
 namespace f4m_1423eadc0 {

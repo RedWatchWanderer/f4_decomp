@@ -1,5 +1,7 @@
 // BSLight
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -20,6 +22,8 @@ struct XMFLOAT4X4A;
 class BSLight : public NiRefObject
 {
 public:
+    enum eShape : int;
+
     virtual void SetLight(NiLight*);   // slot 2
     virtual bool GetIsShadowLight() const;   // slot 3
     virtual void GetProjection(unsigned int, DirectX::XMFLOAT4X4A&) const;   // slot 4
@@ -60,6 +64,8 @@ protected:
     bool bOccluded;   // 0x17C
     bool bStencilVolume;   // 0x17D
     bool bTemporary;   // 0x17E
-    char pad17F[0x9];
+    char pad17F[0x1];
+    BSLight::eShape kShape;   // 0x180
+    char pad184[0x4];
     BSLensFlareRenderData* pLensFlare;   // 0x188
 };

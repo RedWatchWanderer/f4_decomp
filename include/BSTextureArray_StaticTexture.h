@@ -1,6 +1,6 @@
 // BSTextureArray::StaticTexture
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiTexture.h"
@@ -9,8 +9,9 @@ namespace BSTextureArray {
 class StaticTexture : public NiTexture
 {
 public:
-    // unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc *, unsigned int)
-    virtual void slot41();   // slot 41
+    struct LoadDesc;
+
+    virtual unsigned int StartLoadSlices(BSTextureArray::StaticTexture::LoadDesc*, unsigned int);   // slot 41
 
     bool PollLoadSlices() const;
 

@@ -457,9 +457,7 @@ int FUN_1416547a0(char* buffer, int size, const char* format, ...)
 }   // namespace f4m_1416547a0
 
 // @f4 0x1416547e0
-namespace f4m_1416547e0 {
 struct localeinfo_struct;
-
 extern localeinfo_struct* const DAT_145b02f10;   // cLocale
 
 namespace hkString {
@@ -469,7 +467,6 @@ int vsnprintf(char* buf, int len, const char* fmt, void* hkargs)
     return _vsnprintf_l(buf, len, fmt, (_locale_t)DAT_145b02f10, (va_list)hkargs);
 }
 }
-}   // namespace f4m_1416547e0
 
 // @f4 0x141654810
 namespace f4m_141654810 {
@@ -486,7 +483,6 @@ int FUN_141654810(char* buffer, const char* format, ...)
 }   // namespace f4m_141654810
 
 // @f4 0x141654840
-namespace f4m_141654840 {
 namespace hkString {
 // src: PC_PDB_2019 0x141654840
 int strCmp(const char* a, const char* b)
@@ -494,7 +490,6 @@ int strCmp(const char* a, const char* b)
     return strcmp(a, b);
 }
 }
-}   // namespace f4m_141654840
 
 // @f4 0x141654870
 namespace f4m_141654870 {

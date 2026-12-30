@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include "BGSEncounterZone.h"
+#include "BGSGodRays.h"
 #include "BGSLocation.h"
 #include "ENCOUNTER_ZONE_DATA.h"
 #include "ENCOUNTER_ZONE_GAME_DATA.h"
@@ -875,30 +876,11 @@ bool BGSGodRays::Load(TESFile* file)
 }   // namespace f4m_140373a30
 
 // @f4 0x140373c10
-namespace f4m_140373c10 {
-class BGSGodRays
-{
-public:
-    struct GodRaysData
-    {
-        void Clear();
-
-        char pad00[0x3c];
-    };
-
-    virtual ~BGSGodRays();
-    virtual void ClearData();   // slot 8 in the game
-
-    char pad08[0x18];
-    BGSGodRays::GodRaysData Data;   // 0x20
-};
-
 // src: PC_PDB_2019 0x140373c10
 void BGSGodRays::ClearData()
 {
     Data.Clear();
 }
-}   // namespace f4m_140373c10
 
 // @f4 0x140373c20
 namespace f4m_140373c20 {

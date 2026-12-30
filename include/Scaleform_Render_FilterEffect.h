@@ -1,9 +1,11 @@
 // Scaleform::Render::FilterEffect
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_Render_BundleEntry.h"
 #include "Scaleform_Render_CacheEffect.h"
+#include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
 
 namespace Scaleform {
 namespace Render {
@@ -19,7 +21,7 @@ namespace Render {
 class FilterEffect : public Scaleform::Render::CacheEffect
 {
 public:
-    virtual Scaleform::Render::StateType GetType() const;   // slot 1
+    virtual StateType GetType() const;   // slot 1
     virtual TreeCacheNode* GetSourceNode() const;   // slot 2
     virtual bool Update(const Scaleform::Render::State*);   // slot 3
     virtual void ChainNext(Scaleform::Render::BundleEntryRange*, Scaleform::Render::BundleEntryRange*);   // slot 4
@@ -29,7 +31,7 @@ public:
     char pad19[0x7];
     Scaleform::Render::BundleEntry StartEntry;   // 0x20
     Scaleform::Render::BundleEntry EndEntry;   // 0x60
-    char padA0[0x8];
+    Scaleform::Render::MatrixPoolImpl::HMatrix BoundsMatrix;   // 0xA0
 };
 }
 }

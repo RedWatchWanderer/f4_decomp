@@ -8,6 +8,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "BGSPackageDataBool.h"
+#include "BGSProcedurePlayIdle.h"
 #include "IProcedure.h"
 #include "IProcedureTreeExecState.h"
 
@@ -943,55 +944,23 @@ bool FUN_140012a40(void* context, ManagedObject* const& object)
 }   // namespace f4m_140012a40
 
 // @f4 0x140012a90
-namespace f4m_140012a90 {
-class BGSProcedurePlayIdle
-{
-public:
-    virtual ~BGSProcedurePlayIdle();
-    virtual unsigned int GetNumParamsExpected() const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x140012a90
 unsigned int BGSProcedurePlayIdle::GetNumParamsExpected() const
 {
     return 1;
 }
-}   // namespace f4m_140012a90
 
 // @f4 0x140012aa0
-namespace f4m_140012aa0 {
-class BGSProcessContext;
-
-class BGSProcedurePlayIdle
-{
-public:
-    virtual ~BGSProcedurePlayIdle();
-    virtual void InitExecState(BGSProcessContext& arContext) const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x140012aa0
 void BGSProcedurePlayIdle::InitExecState(BGSProcessContext& arContext) const
 {
 }
-}   // namespace f4m_140012aa0
 
 // @f4 0x140012ab0
-namespace f4m_140012ab0 {
-class BGSProcessContext;
-class BGSVisitProceduresInitActorLocation;
-
-class BGSProcedurePlayIdle
-{
-public:
-    virtual ~BGSProcedurePlayIdle();
-    virtual void InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x140012ab0
 void BGSProcedurePlayIdle::InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const
 {
 }
-}   // namespace f4m_140012ab0
 
 // @f4 0x140012ac0
 namespace f4m_140012ac0 {

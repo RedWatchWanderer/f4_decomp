@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkMeshPrimitiveUtil.h"
+#include "hkMeshSection.h"
 
 // @f4 0x141ffe300
 namespace f4m_141ffe300 {
@@ -23,18 +25,6 @@ int FUN_141ffe300(const hkIntVectorData& left, const hkIntVectorData& right)
 }   // namespace f4m_141ffe300
 
 // @f4 0x141ffe7c0
-namespace f4m_141ffe7c0 {
-struct hkMeshSection
-{
-    enum PrimitiveType : int;
-};
-
-class hkMeshPrimitiveUtil
-{
-public:
-    static int calculateNumIndices(hkMeshSection::PrimitiveType type, int numPrims);
-};
-
 // src: PC_PDB_2019 0x141ffe7c0
 int hkMeshPrimitiveUtil::calculateNumIndices(hkMeshSection::PrimitiveType type, int numPrims)
 {
@@ -52,21 +42,8 @@ int hkMeshPrimitiveUtil::calculateNumIndices(hkMeshSection::PrimitiveType type, 
         return 0;
     }
 }
-}   // namespace f4m_141ffe7c0
 
 // @f4 0x141ffe7f0
-namespace f4m_141ffe7f0 {
-struct hkMeshSection
-{
-    enum PrimitiveType : int;
-};
-
-class hkMeshPrimitiveUtil
-{
-public:
-    static int calculateNumPrimitives(hkMeshSection::PrimitiveType type, int numIndices);
-};
-
 // src: PC_PDB_2019 0x141ffe7f0
 int hkMeshPrimitiveUtil::calculateNumPrimitives(hkMeshSection::PrimitiveType type, int numIndices)
 {
@@ -84,7 +61,6 @@ int hkMeshPrimitiveUtil::calculateNumPrimitives(hkMeshSection::PrimitiveType typ
         return 0;
     }
 }
-}   // namespace f4m_141ffe7f0
 
 // @f4 0x141ffe830
 namespace f4m_141ffe830 {

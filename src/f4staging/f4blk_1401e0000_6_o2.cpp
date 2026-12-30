@@ -260,10 +260,11 @@ uint64_t FUN_1401e6540(uint64_t arg1)
 }   // namespace f4m_1401e6540
 
 // @f4 0x1401e65e0
-namespace f4m_1401e65e0 {
 namespace BSRandom {
 float Float0To1();
+}
 
+namespace BSRandom {
 // src: PC_PDB_2019 0x1401e65e0
 bool Bool(float afPercentTrue)
 {
@@ -271,7 +272,6 @@ bool Bool(float afPercentTrue)
     return afPercentTrue >= result;
 }
 }
-}   // namespace f4m_1401e65e0
 
 // @f4 0x1401e6610
 namespace f4m_1401e6610 {

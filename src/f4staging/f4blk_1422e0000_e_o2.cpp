@@ -3,7 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_AS3Support.h"
 #include "Scaleform_GFx_AS3_DoAbc.h"
+#include "Scaleform_GFx_LoadProcess.h"
 
 // @f4 0x1422ee030
 namespace f4m_1422ee030 {
@@ -662,67 +664,34 @@ void* FUN_1422ee910(void* self, Holder1422ee910_1422ee910* holder)
 }   // namespace f4m_1422ee910
 
 // @f4 0x1422eebe0
-namespace f4m_1422eebe0 {
 namespace Scaleform {
 namespace GFx {
-class LoadProcess;
-struct TagInfo;
-
-class AS3Support
-{
-public:
-    virtual ~AS3Support();
-    virtual void DoActionLoader(LoadProcess*, const TagInfo&);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x1422eebe0
 void AS3Support::DoActionLoader(LoadProcess*, const TagInfo&)
 {
 }
 }
 }
-}   // namespace f4m_1422eebe0
 
 // @f4 0x1422eebf0
-namespace f4m_1422eebf0 {
 namespace Scaleform {
 namespace GFx {
-class AS3Support
-{
-public:
-    virtual ~AS3Support();
-    virtual void DoActions();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1422eebf0
 void AS3Support::DoActions()
 {
 }
 }
 }
-}   // namespace f4m_1422eebf0
 
 // @f4 0x1422eec00
-namespace f4m_1422eec00 {
 namespace Scaleform {
 namespace GFx {
-class LoadProcess;
-struct TagInfo;
-
-class AS3Support
-{
-public:
-    virtual ~AS3Support();
-    virtual void DoInitActionLoader(LoadProcess*, const TagInfo&);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1422eec00
 void AS3Support::DoInitActionLoader(LoadProcess*, const TagInfo&)
 {
 }
 }
 }
-}   // namespace f4m_1422eec00
 
 // @f4 0x1422eecf0
 namespace f4m_1422eecf0 {
@@ -741,19 +710,8 @@ void FUN_1422eecf0(__int64 a0)
 }   // namespace f4m_1422eecf0
 
 // @f4 0x1422eed00
-namespace f4m_1422eed00 {
 namespace Scaleform {
 namespace GFx {
-class LoadProcess
-{
-public:
-    virtual ~LoadProcess();
-    unsigned int GetASInitActionTagsNum() const;
-
-    char pad08[0x408];
-    unsigned int ASInitActionTagsNum;   // 0x410
-};
-
 // src: PC_PDB_2019 0x1422eed00
 unsigned int LoadProcess::GetASInitActionTagsNum() const
 {
@@ -761,19 +719,10 @@ unsigned int LoadProcess::GetASInitActionTagsNum() const
 }
 }
 }
-}   // namespace f4m_1422eed00
 
 // @f4 0x1422eed10
-namespace f4m_1422eed10 {
 namespace Scaleform {
 namespace GFx {
-class AS3Support
-{
-public:
-    virtual ~AS3Support();
-    virtual unsigned char GetAVMVersion() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x1422eed10
 unsigned char AS3Support::GetAVMVersion() const
 {
@@ -781,7 +730,6 @@ unsigned char AS3Support::GetAVMVersion() const
 }
 }
 }
-}   // namespace f4m_1422eed10
 
 // @f4 0x1422eed20
 namespace f4m_1422eed20 {
@@ -825,50 +773,24 @@ bool DoAbc::IsActionTag() const
 }
 
 // @f4 0x1422eed40
-namespace f4m_1422eed40 {
 namespace Scaleform {
 namespace GFx {
-class ButtonDef;
-class LoadProcess;
-enum TagType : int;
-
-class AS3Support
-{
-public:
-    virtual ~AS3Support();
-    virtual void ReadButton2ActionConditions(LoadProcess*, ButtonDef*, TagType);   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x1422eed40
 void AS3Support::ReadButton2ActionConditions(LoadProcess*, ButtonDef*, TagType)
 {
 }
 }
 }
-}   // namespace f4m_1422eed40
 
 // @f4 0x1422eed50
-namespace f4m_1422eed50 {
 namespace Scaleform {
 namespace GFx {
-class ButtonDef;
-class LoadProcess;
-enum TagType : int;
-
-class AS3Support
-{
-public:
-    virtual ~AS3Support();
-    virtual void ReadButtonActions(LoadProcess*, ButtonDef*, TagType);   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x1422eed50
 void AS3Support::ReadButtonActions(LoadProcess*, ButtonDef*, TagType)
 {
 }
 }
 }
-}   // namespace f4m_1422eed50
 
 // @f4 0x1422eef50
 namespace Scaleform {

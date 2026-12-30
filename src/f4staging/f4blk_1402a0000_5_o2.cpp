@@ -6,6 +6,8 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BGSCharacterTint_Entry.h"
+#include "BGSCharacterTint_EntryType.h"
+#include "BGSCharacterTint_MaskEntry.h"
 #include "BGSCharacterTint_Template_Entry.h"
 
 // @f4 0x1402a5030
@@ -569,24 +571,13 @@ void Entry::LoadFromImpl(const BSStreamer::ScrapStreamer& arStreamer)
 }
 
 // @f4 0x1402a58b0
-namespace f4m_1402a58b0 {
 namespace BGSCharacterTint {
-enum EntryType { Type_Mask, Type_Palette, Type_Texture, Type_Unknown };
-
-class MaskEntry
-{
-public:
-    virtual ~MaskEntry();
-    virtual EntryType GetType() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x1402a58b0
 EntryType MaskEntry::GetType() const
 {
     return Type_Mask;
 }
 }
-}   // namespace f4m_1402a58b0
 
 // @f4 0x1402a58c0
 namespace f4m_1402a58c0 {

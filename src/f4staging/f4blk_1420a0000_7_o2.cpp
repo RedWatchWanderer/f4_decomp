@@ -2,6 +2,16 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_ValueDetail.h"
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AS3_IntervalTimer.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
+#include "Scaleform_GFx_DisplayObject.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_ImageResource.h"
+#include "Scaleform_GFx_MovieImpl.h"
+#include "Scaleform_GFx_Resource.h"
+#include "Scaleform_Render_Image.h"
+#include "Scaleform_Render_ImageBase.h"
 
 
 // @f4 0x1420a7000
@@ -40,62 +50,9 @@ unsigned int ASConstString::GetHashFlags() const {
 }   // namespace f4m_1420a7000
 
 // @f4 0x1420a7010
-namespace f4m_1420a7010 {
-namespace Scaleform {
-class MemoryHeap;
-}
-
-namespace Scaleform {
-namespace GFx {
-class ASMovieRootBase;
-class MovieImpl;
-
-class DisplayObjectBase
-{
-public:
-    virtual ~DisplayObjectBase();
-
-    char pad08[0x18];
-    ASMovieRootBase* pASRoot;   // 0x20
-};
-
-class DisplayObject : public DisplayObjectBase
-{
-};
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-
-    char pad08[0x8];
-    MovieImpl* pMovieImpl;   // 0x10
-};
-
-class MovieImpl
-{
-public:
-    virtual ~MovieImpl();
-
-    char pad08[0x38];
-    Scaleform::MemoryHeap* pHeap;   // 0x40
-};
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmDisplayObj
-{
-public:
-    virtual ~AvmDisplayObj();
-    Scaleform::MemoryHeap* GetHeap() const;
-
-    char pad08[0x10];
-    Scaleform::GFx::DisplayObject* pDispObj;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1420a7010
 Scaleform::MemoryHeap* AvmDisplayObj::GetHeap() const
 {
@@ -104,7 +61,6 @@ Scaleform::MemoryHeap* AvmDisplayObj::GetHeap() const
 }
 }
 }
-}   // namespace f4m_1420a7010
 
 // @f4 0x1420a7030
 namespace f4m_1420a7030 {
@@ -753,20 +709,9 @@ Object2* FUN_1420a7200(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_1420a7200
 
 // @f4 0x1420a7210
-namespace f4m_1420a7210 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class IntervalTimer
-{
-public:
-    virtual ~IntervalTimer();
-    virtual int GetId() const;   // slot 8 in the game
-
-    char pad08[0x60];
-    int Id;   // 0x68
-};
-
 // src: PC_PDB_2019 0x1420a7210
 int IntervalTimer::GetId() const
 {
@@ -775,7 +720,6 @@ int IntervalTimer::GetId() const
 }
 }
 }
-}   // namespace f4m_1420a7210
 
 // @f4 0x1420a7220
 namespace f4m_1420a7220 {
@@ -840,22 +784,8 @@ void* FUN_1420a7240(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_1420a7240
 
 // @f4 0x1420a7280
-namespace f4m_1420a7280 {
 namespace Scaleform {
 namespace Render {
-class ImageBase
-{
-public:
-    enum ImageType { Type_ImageBase, Type_Image, Type_RawImage, Type_GradientImage, Type_TextureImage, Type_SubImage, Type_DrawableImage, Type_Other };
-};
-
-class Image
-{
-public:
-    virtual ~Image();
-    virtual ImageBase::ImageType GetImageType() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1420a7280
 ImageBase::ImageType Image::GetImageType() const
 {
@@ -863,7 +793,6 @@ ImageBase::ImageType Image::GetImageType() const
 }
 }
 }
-}   // namespace f4m_1420a7280
 
 // @f4 0x1420a7290
 namespace f4m_1420a7290 {
@@ -905,25 +834,8 @@ void FUN_1420a72a0(Object* apArg1)
 }   // namespace f4m_1420a72a0
 
 // @f4 0x1420a72b0
-namespace f4m_1420a72b0 {
 namespace Scaleform {
 namespace GFx {
-class Resource
-{
-public:
-    enum ResourceUse : int;
-};
-
-class ImageResource
-{
-public:
-    virtual ~ImageResource();
-    virtual Resource::ResourceUse GetImageUse();   // slot 5 in the game
-
-    char pad08[0x58];
-    Resource::ResourceUse UseType;   // 0x60
-};
-
 // src: PC_PDB_2019 0x1420a72b0
 Resource::ResourceUse ImageResource::GetImageUse()
 {
@@ -931,7 +843,6 @@ Resource::ResourceUse ImageResource::GetImageUse()
 }
 }
 }
-}   // namespace f4m_1420a72b0
 
 // @f4 0x1420a72c0
 namespace f4m_1420a72c0 {

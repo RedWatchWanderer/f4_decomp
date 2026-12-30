@@ -7,6 +7,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "PipboyArray.h"
 #include "PipboyValue.h"
 
 // @f4 0x140c04000
@@ -1185,27 +1186,11 @@ void FUN_140c04ea0()
 }   // namespace f4m_140c04ea0
 
 // @f4 0x140c04eb0
-namespace f4m_140c04eb0 {
-class PipboyValue
-{
-public:
-    enum SERIALIZATION_DATA_TYPE : unsigned char { SDT_BOOL, SDT_INT_8, SDT_UINT_8, SDT_INT_32, SDT_UINT_32, SDT_FLOAT, SDT_STRING, SDT_ARRAY, SDT_OBJECT };
-};
-
-class PipboyArray
-{
-public:
-    virtual ~PipboyArray();
-protected:
-    virtual PipboyValue::SERIALIZATION_DATA_TYPE GetType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x140c04eb0
 PipboyValue::SERIALIZATION_DATA_TYPE PipboyArray::GetType() const
 {
     return PipboyValue::SDT_ARRAY;
 }
-}   // namespace f4m_140c04eb0
 
 // @f4 0x140c04ec0
 namespace f4m_140c04ec0 {

@@ -6,26 +6,14 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "hkJobQueue.h"
 
 // @f4 0x1418f0010
-namespace f4m_1418f0010 {
-class hkJobQueue
-{
-public:
-    enum JobStatus : int;
-    struct JobQueueEntry;
-    enum WaitStatus : int;
-
-    hkJobQueue::JobStatus finishJobAndGetNextJob(const hkJobQueue::JobQueueEntry* oldJob, hkJobQueue::JobQueueEntry& jobOut, hkJobQueue::WaitStatus waitStatus);
-    hkJobQueue::JobStatus getNextJob(hkJobQueue::JobQueueEntry& job, hkJobQueue::WaitStatus waitStatus);
-};
-
 // src: PC_PDB_2019 0x1418f0010
 hkJobQueue::JobStatus hkJobQueue::getNextJob(hkJobQueue::JobQueueEntry& job, hkJobQueue::WaitStatus waitStatus)
 {
     return finishJobAndGetNextJob(NULL, job, waitStatus);
 }
-}   // namespace f4m_1418f0010
 
 // @f4 0x1418f0190
 namespace f4m_1418f0190 {

@@ -417,23 +417,10 @@ void BSAudio::PostGameSoundUpdates()
 }
 
 // @f4 0x141aee4a0
-namespace f4m_141aee4a0 {
-template <class T, int U, class V>
-class BSStringT;
-class DynamicMemoryManagementPol;
-
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual void GetDeviceInfo(BSStringT<char,-1,DynamicMemoryManagementPol>&);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141aee4a0
 void BSAudio::GetDeviceInfo(BSStringT<char,-1,DynamicMemoryManagementPol>&)
 {
 }
-}   // namespace f4m_141aee4a0
 
 // @f4 0x141aee4b0
 namespace f4m_141aee4b0 {

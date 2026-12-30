@@ -9,6 +9,7 @@
 #include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
 #include "Scaleform_Render_ProjectionMatrix3DEffect.h"
 #include "Scaleform_Render_SortKey.h"
+#include "Scaleform_Render_StateType.h"
 #include "Scaleform_Render_UserDataEffect.h"
 #include "Scaleform_Render_ViewMatrix3DEffect.h"
 
@@ -1040,18 +1041,8 @@ TreeCacheNode* ViewMatrix3DEffect::GetSourceNode() const
 }
 
 // @f4 0x14244fb00
-namespace f4m_14244fb00 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class BlendModeEffect
-{
-public:
-    virtual ~BlendModeEffect();
-    virtual StateType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14244fb00
 StateType BlendModeEffect::GetType() const
 {
@@ -1059,21 +1050,10 @@ StateType BlendModeEffect::GetType() const
 }
 }
 }
-}   // namespace f4m_14244fb00
 
 // @f4 0x14244fb10
-namespace f4m_14244fb10 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class FilterEffect
-{
-public:
-    virtual ~FilterEffect();
-    virtual StateType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14244fb10
 StateType FilterEffect::GetType() const
 {
@@ -1081,21 +1061,10 @@ StateType FilterEffect::GetType() const
 }
 }
 }
-}   // namespace f4m_14244fb10
 
 // @f4 0x14244fb20
-namespace f4m_14244fb20 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class MaskEffect
-{
-public:
-    virtual ~MaskEffect();
-    virtual StateType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14244fb20
 StateType MaskEffect::GetType() const
 {
@@ -1103,21 +1072,10 @@ StateType MaskEffect::GetType() const
 }
 }
 }
-}   // namespace f4m_14244fb20
 
 // @f4 0x14244fb30
-namespace f4m_14244fb30 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class ProjectionMatrix3DEffect
-{
-public:
-    virtual ~ProjectionMatrix3DEffect();
-    virtual StateType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14244fb30
 StateType ProjectionMatrix3DEffect::GetType() const
 {
@@ -1125,21 +1083,10 @@ StateType ProjectionMatrix3DEffect::GetType() const
 }
 }
 }
-}   // namespace f4m_14244fb30
 
 // @f4 0x14244fb40
-namespace f4m_14244fb40 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class UserDataEffect
-{
-public:
-    virtual ~UserDataEffect();
-    virtual StateType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14244fb40
 StateType UserDataEffect::GetType() const
 {
@@ -1147,21 +1094,10 @@ StateType UserDataEffect::GetType() const
 }
 }
 }
-}   // namespace f4m_14244fb40
 
 // @f4 0x14244fb50
-namespace f4m_14244fb50 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class ViewMatrix3DEffect
-{
-public:
-    virtual ~ViewMatrix3DEffect();
-    virtual StateType GetType() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14244fb50
 StateType ViewMatrix3DEffect::GetType() const
 {
@@ -1169,7 +1105,6 @@ StateType ViewMatrix3DEffect::GetType() const
 }
 }
 }
-}   // namespace f4m_14244fb50
 
 // @f4 0x14244fb60
 namespace f4m_14244fb60 {

@@ -1,9 +1,10 @@
 // hkbNullPhysicsInterface
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
 #pragma once
 #include "f4_common.h"
 #include "hkbPhysicsInterface.h"
+#include "hkbRigidBodySetup.h"
 
 class hkBool;
 class hkQsTransformf;
@@ -40,10 +41,8 @@ protected:
     virtual void getRigidBodyLinearVelocityImpl(hkReferencedObject*, hkVector4f&) const;   // slot 18
     virtual void setRigidBodyAngularVelocityImpl(hkReferencedObject*, const hkVector4f&) const;   // slot 19
     virtual void getRigidBodyAngularVelocityImpl(hkReferencedObject*, hkVector4f&) const;   // slot 20
-    // hkbRigidBodySetup::Type getRigidBodyTypeImpl(hkReferencedObject *) const
-    virtual void slot21() const;   // slot 21
-    // void setRigidBodyTypeImpl(hkReferencedObject *, hkbRigidBodySetup::Type, hkbRagdollInterface *) const
-    virtual void slot22() const;   // slot 22
+    virtual hkbRigidBodySetup::Type getRigidBodyTypeImpl(hkReferencedObject*) const;   // slot 21
+    virtual void setRigidBodyTypeImpl(hkReferencedObject*, hkbRigidBodySetup::Type, hkbRagdollInterface*) const;   // slot 22
     virtual unsigned int getRigidBodyCollisionFilterInfoImpl(hkReferencedObject*) const;   // slot 23
     virtual void setRigidBodyCollisionFilterInfoImpl(hkReferencedObject*, unsigned int) const;   // slot 24
     virtual void disableRigidBodyCollisionImpl(hkReferencedObject*, hkReferencedObject*, int) const;   // slot 25

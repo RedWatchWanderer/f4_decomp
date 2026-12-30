@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142130000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageBase.h"
 #include "Scaleform_Render_ImageData.h"
 #include "Scaleform_Render_ImagePlane.h"
+#include "Scaleform_Render_TextureImage.h"
 
 
 // @f4 0x14213a020
@@ -524,22 +526,8 @@ ImageBase::ImageType SubImage::GetImageType() const
 }   // namespace f4m_14213a5a0
 
 // @f4 0x14213a5b0
-namespace f4m_14213a5b0 {
 namespace Scaleform {
 namespace Render {
-class ImageBase
-{
-public:
-    enum ImageType { Type_ImageBase, Type_Image, Type_RawImage, Type_GradientImage, Type_TextureImage, Type_SubImage, Type_DrawableImage, Type_Other };
-};
-
-class TextureImage
-{
-public:
-    virtual ~TextureImage();
-    virtual ImageBase::ImageType GetImageType() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14213a5b0
 ImageBase::ImageType TextureImage::GetImageType() const
 {
@@ -547,7 +535,6 @@ ImageBase::ImageType TextureImage::GetImageType() const
 }
 }
 }
-}   // namespace f4m_14213a5b0
 
 // @f4 0x14213a5c0
 namespace f4m_14213a5c0 {

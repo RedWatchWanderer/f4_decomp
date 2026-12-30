@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BGSProcedureRange.h"
 #include "MovementParameters.h"
 
 // @f4 0x140022110
@@ -1077,20 +1078,11 @@ float MovementParameters::GetAcceleration() const
 }
 
 // @f4 0x140022f20
-namespace f4m_140022f20 {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-    virtual bool GetAllowPreferredSpeed() const;   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x140022f20
 bool BGSProcedureRange::GetAllowPreferredSpeed() const
 {
     return false;
 }
-}   // namespace f4m_140022f20
 
 // @f4 0x140022f30
 namespace f4m_140022f30 {

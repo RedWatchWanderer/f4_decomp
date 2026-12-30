@@ -6,6 +6,8 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "BGSProcedureSandbox.h"
+#include "BGSProcedureSandboxExecState.h"
 #include "BSPathingStart.h"
 #include "SandBoxRefEvalFilter.h"
 #include "SandBoxTarget.h"
@@ -119,45 +121,18 @@ BGSProcedureSandboxExecState* SandBoxRefEvalFilter::GetSandBoxActorPackageData()
 }
 
 // @f4 0x1406fd1c0
-namespace f4m_1406fd1c0 {
-class BGSProcedureSandbox
-{
-public:
-    virtual ~BGSProcedureSandbox();
-    virtual bool GetSandbox() const;   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x1406fd1c0
 bool BGSProcedureSandbox::GetSandbox() const
 {
     return true;
 }
-}   // namespace f4m_1406fd1c0
 
 // @f4 0x1406fd1d0
-namespace f4m_1406fd1d0 {
-namespace BGSSandbox {
-enum PROCEDURE : int;
-}
-
-class BGSProcedureSandboxExecState
-{
-public:
-    virtual ~BGSProcedureSandboxExecState();
-protected:
-    BGSSandbox::PROCEDURE GetSandboxProcedure() const;
-
-public:
-    char pad08[0x60];
-    BGSSandbox::PROCEDURE eProcedure;   // 0x68
-};
-
 // src: PC_PDB_2019 0x1406fd1d0
 BGSSandbox::PROCEDURE BGSProcedureSandboxExecState::GetSandboxProcedure() const
 {
     return eProcedure;
 }
-}   // namespace f4m_1406fd1d0
 
 // @f4 0x1406fd1e0
 // src: PC_PDB_2019 0x1406fd1e0

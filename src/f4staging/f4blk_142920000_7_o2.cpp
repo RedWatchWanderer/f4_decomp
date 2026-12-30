@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSSystemMonitor.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142927030
 namespace f4m_142927030 {
@@ -173,30 +175,6 @@ void FUN_142927840(BSSystemMonitor *worker) {
 }   // namespace f4m_142927840
 
 // @f4 0x142927c10
-namespace f4m_142927c10 {
-class ScrapHeap
-{
-public:
-    static void SetMaxMemory(unsigned int auiMaxMemory);
-};
-
-class BSSystemMonitor
-{
-public:
-    class SocketThread
-    {
-    public:
-        virtual ~SocketThread();
-        virtual unsigned int ThreadProc();   // slot 1 in the game
-
-        char pad08[0x48];
-        BSSystemMonitor* pMonitor;   // 0x50
-    };
-
-private:
-    void DoSocketThreadProc();
-};
-
 // src: PC_PDB_2019 0x142927c10
 unsigned int BSSystemMonitor::SocketThread::ThreadProc()
 {
@@ -204,7 +182,6 @@ unsigned int BSSystemMonitor::SocketThread::ThreadProc()
     pMonitor->DoSocketThreadProc();
     return 0;
 }
-}   // namespace f4m_142927c10
 
 // @f4 0x142927c40
 namespace f4m_142927c40 {

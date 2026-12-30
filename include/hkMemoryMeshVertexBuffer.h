@@ -1,10 +1,10 @@
 // hkMemoryMeshVertexBuffer
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
 #include "hkMeshVertexBuffer.h"
+#include "hkPlanarPrelude.h"
 
 struct hkVertexFormat;
 
@@ -15,20 +15,13 @@ public:
     virtual bool isSharable();   // slot 5
     virtual void getVertexFormat(hkVertexFormat&);   // slot 6
     virtual int getNumVertices();   // slot 7
-    // hkMeshVertexBuffer::LockResult lock(const hkMeshVertexBuffer::LockInput &, hkMeshVertexBuffer::LockedVertices &)
-    virtual void slot8();   // slot 8
-    // hkMeshVertexBuffer::LockResult partialLock(const hkMeshVertexBuffer::LockInput &, const hkMeshVertexBuffer::PartialLockInput &, hkMeshVertexBuffer::LockedVertices &)
-    virtual void slot9();   // slot 9
-    // void getElementVectorArray(const hkMeshVertexBuffer::LockedVertices &, int, float *)
-    virtual void slot10();   // slot 10
-    // void setElementVectorArray(const hkMeshVertexBuffer::LockedVertices &, int, const float *)
-    virtual void slot11();   // slot 11
-    // void getElementIntArray(const hkMeshVertexBuffer::LockedVertices &, int, int *)
-    virtual void slot12();   // slot 12
-    // void setElementIntArray(const hkMeshVertexBuffer::LockedVertices &, int, const int *)
-    virtual void slot13();   // slot 13
-    // void unlock(const hkMeshVertexBuffer::LockedVertices &)
-    virtual void slot14();   // slot 14
+    virtual hkMeshVertexBuffer::LockResult lock(const hkMeshVertexBuffer::LockInput&, hkMeshVertexBuffer::LockedVertices&);   // slot 8
+    virtual hkMeshVertexBuffer::LockResult partialLock(const hkMeshVertexBuffer::LockInput&, const hkMeshVertexBuffer::PartialLockInput&, hkMeshVertexBuffer::LockedVertices&);   // slot 9
+    virtual void getElementVectorArray(const hkMeshVertexBuffer::LockedVertices&, int, float*);   // slot 10
+    virtual void setElementVectorArray(const hkMeshVertexBuffer::LockedVertices&, int, const float*);   // slot 11
+    virtual void getElementIntArray(const hkMeshVertexBuffer::LockedVertices&, int, int*);   // slot 12
+    virtual void setElementIntArray(const hkMeshVertexBuffer::LockedVertices&, int, const int*);   // slot 13
+    virtual void unlock(const hkMeshVertexBuffer::LockedVertices&);   // slot 14
 
 protected:
     char pad10[0x104];

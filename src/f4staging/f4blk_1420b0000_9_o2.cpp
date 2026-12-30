@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MethodInfo.h"
 #include "Scaleform_GFx_AS3_WeakProxy.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
 #include "Scaleform_GFx_AvmSpriteBase.h"
 
 // @f4 0x1420b9090
@@ -926,25 +927,14 @@ StringDataPtr* Tokenizer_1420b95d0::NextToken() {
 }   // namespace f4m_1420b95d0
 
 // @f4 0x1420b9640
-namespace f4m_1420b9640 {
 namespace Scaleform {
 namespace GFx {
-class EventId;
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void NotifyAccelerometerEvent(const EventId* id, int evtIdAvv);   // slot 25 in the game
-};
-
 // src: PC_PDB_2019 0x1420b9640
 void ASMovieRootBase::NotifyAccelerometerEvent(const EventId* id, int evtIdAvv)
 {
 }
 }
 }
-}   // namespace f4m_1420b9640
 
 // @f4 0x1420b9650
 namespace f4m_1420b9650 {
@@ -1123,25 +1113,14 @@ void FUN_1420b9800(Object* apArg1, void* apArg2)
 }   // namespace f4m_1420b9800
 
 // @f4 0x1420b9850
-namespace f4m_1420b9850 {
 namespace Scaleform {
 namespace GFx {
-class EventId;
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void NotifyGamePadAnalogEvent(const EventId* id);   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x1420b9850
 void ASMovieRootBase::NotifyGamePadAnalogEvent(const EventId* id)
 {
 }
 }
 }
-}   // namespace f4m_1420b9850
 
 // @f4 0x1420b9860
 namespace f4m_1420b9860 {
@@ -1239,25 +1218,14 @@ void FUN_1420b9860(Object* apArg1)
 }   // namespace f4m_1420b9860
 
 // @f4 0x1420b9880
-namespace f4m_1420b9880 {
 namespace Scaleform {
 namespace GFx {
-class EventId;
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void NotifyGeolocationEvent(const EventId* id, int evtIdAvv);   // slot 26 in the game
-};
-
 // src: PC_PDB_2019 0x1420b9880
 void ASMovieRootBase::NotifyGeolocationEvent(const EventId* id, int evtIdAvv)
 {
 }
 }
 }
-}   // namespace f4m_1420b9880
 
 // @f4 0x1420b9890
 namespace f4m_1420b9890 {
@@ -1605,25 +1573,14 @@ void FUN_1420b9a20(Object* apArg1)
 }   // namespace f4m_1420b9a20
 
 // @f4 0x1420b9a30
-namespace f4m_1420b9a30 {
 namespace Scaleform {
 namespace GFx {
-class EventId;
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void NotifyStatusEvent(const EventId* id);   // slot 24 in the game
-};
-
 // src: PC_PDB_2019 0x1420b9a30
 void ASMovieRootBase::NotifyStatusEvent(const EventId* id)
 {
 }
 }
 }
-}   // namespace f4m_1420b9a30
 
 // @f4 0x1420b9c20
 namespace f4m_1420b9c20 {
@@ -1771,46 +1728,24 @@ void Value::ObjectInterface::ObjectRelease(Value* val, void* pobj)
 }   // namespace f4m_1420b9c80
 
 // @f4 0x1420b9ce0
-namespace f4m_1420b9ce0 {
 namespace Scaleform {
 namespace GFx {
-class AccelerometerEvent;
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void OnAccelerometerEvent(const AccelerometerEvent&);   // slot 31 in the game
-};
-
 // src: PC_PDB_2019 0x1420b9ce0
 void ASMovieRootBase::OnAccelerometerEvent(const AccelerometerEvent&)
 {
 }
 }
 }
-}   // namespace f4m_1420b9ce0
 
 // @f4 0x1420b9fd0
-namespace f4m_1420b9fd0 {
 namespace Scaleform {
 namespace GFx {
-class AppLifecycleEvent;
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-    virtual void OnAppLifecycleEvent(const AppLifecycleEvent&);   // slot 30 in the game
-};
-
 // src: PC_PDB_2019 0x1420b9fd0
 void ASMovieRootBase::OnAppLifecycleEvent(const AppLifecycleEvent&)
 {
 }
 }
 }
-}   // namespace f4m_1420b9fd0
 
 // @f4 0x1420b9fe0
 namespace f4m_1420b9fe0 {

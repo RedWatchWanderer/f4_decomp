@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpFixedConstraintData.h"
+#include "hkpSetupStabilizationAtom.h"
 
 // @f4 0x14192b060
 namespace f4m_14192b060 {
@@ -292,66 +295,18 @@ void hkpFixedConstraintData::FUN_14192b770(float maxImpulse)
 }   // namespace f4m_14192b770
 
 // @f4 0x14192b780
-namespace f4m_14192b780 {
-struct hkpSetupStabilizationAtom
-{
-    char pad00[0x4];
-    float m_maxLinImpulse;   // 0x4
-};
-
-class hkpFixedConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0x90];
-        hkpSetupStabilizationAtom m_setupStabilization;   // 0x90
-    };
-
-    virtual ~hkpFixedConstraintData();
-    virtual float getMaximumLinearImpulse() const;   // slot 10 in the game
-
-    char pad08[0x18];
-    hkpFixedConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192b780
 float hkpFixedConstraintData::getMaximumLinearImpulse() const
 {
     return m_atoms.m_setupStabilization.m_maxLinImpulse;
 }
-}   // namespace f4m_14192b780
 
 // @f4 0x14192b790
-namespace f4m_14192b790 {
-struct hkpSetupStabilizationAtom
-{
-    char pad00[0x8];
-    float m_maxAngImpulse;   // 0x8
-};
-
-class hkpFixedConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0x90];
-        hkpSetupStabilizationAtom m_setupStabilization;   // 0x90
-    };
-
-    virtual ~hkpFixedConstraintData();
-    virtual float getMaximumAngularImpulse() const;   // slot 11 in the game
-
-    char pad08[0x18];
-    hkpFixedConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192b790
 float hkpFixedConstraintData::getMaximumAngularImpulse() const
 {
     return m_atoms.m_setupStabilization.m_maxAngImpulse;
 }
-}   // namespace f4m_14192b790
 
 // @f4 0x14192b7a0
 namespace f4m_14192b7a0 {
@@ -390,35 +345,11 @@ void hkpFixedConstraintData::setBodyToNotify(int bodyIdx)
 }   // namespace f4m_14192b7a0
 
 // @f4 0x14192b7c0
-namespace f4m_14192b7c0 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x3];
-    unsigned char m_bodiesToNotify;   // 0x3
-};
-
-class hkpFixedConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0xa0];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0xA0
-    };
-
-    virtual ~hkpFixedConstraintData();
-    virtual unsigned char getNotifiedBodyIndex() const;   // slot 14 in the game
-
-    char pad08[0x18];
-    hkpFixedConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192b7c0
 unsigned char hkpFixedConstraintData::getNotifiedBodyIndex() const
 {
     return m_atoms.m_ballSocket.m_bodiesToNotify >> 1;
 }
-}   // namespace f4m_14192b7c0
 
 // @f4 0x14192b7d0
 namespace f4m_14192b7d0 {

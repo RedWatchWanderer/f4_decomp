@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
+#include "bhkCharRigidBodyController.h"
 
 // @f4 0x141dcb000
 namespace f4m_141dcb000 {
@@ -1175,20 +1176,10 @@ void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<
 }   // namespace f4m_141dcbe20
 
 // @f4 0x141dcbfe0
-namespace f4m_141dcbfe0 {
-class bhkCharRigidBodyController
-{
-public:
-    virtual ~bhkCharRigidBodyController();
-private:
-    virtual void ClearPreviousStepCachedDataImpl();   // slot 54 in the game
-};
-
 // src: PC_PDB_2019 0x141dcbfe0
 void bhkCharRigidBodyController::ClearPreviousStepCachedDataImpl()
 {
 }
-}   // namespace f4m_141dcbfe0
 
 // @f4 0x141dcbff0
 namespace f4m_141dcbff0 {

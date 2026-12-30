@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "BSShaderAccumulator.h"
+#include "LocalMapCamera.h"
 
 // @f4 0x1401e1010
 // src: PC_PDB_2019 0x1401e1010
@@ -17,28 +18,11 @@ void BSShaderAccumulator::SetZPrePass(bool abZPrePass)
 }
 
 // @f4 0x1401e1020
-namespace f4m_1401e1020 {
-class LocalMapCamera
-{
-public:
-    class DefaultState
-    {
-    public:
-        virtual ~DefaultState();
-        void SetZoom(float afZoom);
-
-        char pad08[0x38];
-        float fZoom;   // 0x40
-    };
-
-};
-
 // src: PC_PDB_2019 0x1401e1020
 void LocalMapCamera::DefaultState::SetZoom(float afZoom)
 {
     fZoom = afZoom;
 }
-}   // namespace f4m_1401e1020
 
 // @f4 0x1401e1030
 namespace f4m_1401e1030 {
@@ -161,7 +145,6 @@ bool HolderStub::FUN_1401e10e0(void **item)
 }   // namespace f4m_1401e10e0
 
 // @f4 0x1401e1120
-namespace f4m_1401e1120 {
 extern bool DAT_1458de820;   // bMiscStatsInitialized
 
 namespace MiscStatManager {
@@ -171,7 +154,6 @@ void InitSDM()
     DAT_1458de820 = true;
 }
 }
-}   // namespace f4m_1401e1120
 
 // @f4 0x1401e11e0
 namespace f4m_1401e11e0 {

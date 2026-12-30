@@ -1,6 +1,8 @@
 // TESEffectShader
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "EffectShaderData.h"
@@ -14,12 +16,15 @@ enum _D3DCMPFUNC : int;
 class TESEffectShader : public TESForm
 {
 public:
+    enum Flags : int;
+
     virtual void InitializeData();   // slot 7
 
     float GetFadeInTime() const;
     float GetFullEffectTime() const;
     _D3DBLEND GetTextureBlendModeSource() const;
     _D3DCMPFUNC GetTextureZTestFunction() const;
+    bool IsFlagSet(TESEffectShader::Flags aeFlag) const;
     BGSSoundDescriptorForm* QAmbientSound() const;
 
 private:

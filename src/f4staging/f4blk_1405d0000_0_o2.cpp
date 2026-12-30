@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "SEX.h"
+#include "TESRace.h"
 
 // @f4 0x1405d0040
 namespace f4m_1405d0040 {
@@ -596,15 +598,6 @@ void* Ref_1405d03f0::FUN_1405d03f0() const
 }   // namespace f4m_1405d03f0
 
 // @f4 0x1405d0430
-namespace f4m_1405d0430 {
-enum SEX { SEX_NONE = -1, SEX_MALE, SEX_FEMALE, SEX_COUNT };
-
-class TESRace
-{
-public:
-    static float GetSexFaceOffset(SEX aeSex);
-};
-
 // src: PC_PDB_2019 0x1405d0430
 float TESRace::GetSexFaceOffset(SEX aeSex)
 {
@@ -614,7 +607,6 @@ float TESRace::GetSexFaceOffset(SEX aeSex)
     }
     return 2.0f;
 }
-}   // namespace f4m_1405d0430
 
 // @f4 0x1405d0450
 namespace f4m_1405d0450 {

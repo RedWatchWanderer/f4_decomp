@@ -3,8 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
-#include "havok_base.h"
 #include "hkPseudoRandomGenerator.h"
+#include "havok_base.h"
 
 // @f4 0x1419cf0f0
 namespace f4m_1419cf0f0 {

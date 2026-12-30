@@ -403,14 +403,12 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 }   // namespace f4m_14243e2d0
 
 // @f4 0x14243e410
-namespace f4m_14243e410 {
 namespace Scaleform {
 // src: PC_PDB_2019 0x14243e410
 void Link_RenderStats()
 {
 }
 }
-}   // namespace f4m_14243e410
 
 // @f4 0x14243e420
 namespace f4m_14243e420 {

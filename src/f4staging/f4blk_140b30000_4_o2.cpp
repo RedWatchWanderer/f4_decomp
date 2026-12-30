@@ -6,6 +6,7 @@
 #include "BSGFxShaderFXTarget.h"
 #include "FlashHitIndicator.h"
 #include "HUDComponentBase.h"
+#include "Scaleform_GFx_FunctionHandler.h"
 
 // @f4 0x140b34030
 namespace f4m_140b34030 {
@@ -443,35 +444,11 @@ void FlashHitIndicator::ShowHitIndicator()
 }
 
 // @f4 0x140b34760
-namespace f4m_140b34760 {
-namespace Scaleform {
-namespace GFx {
-class FunctionHandler
-{
-public:
-    struct Params;
-};
-}
-}
-
-class HUDComponentBase
-{
-public:
-    void DisableWidgetDisplay();
-};
-
-class FlashHitIndicator : public HUDComponentBase
-{
-private:
-    void onAnimationComplete(const Scaleform::GFx::FunctionHandler::Params&);
-};
-
 // src: PC_PDB_2019 0x140b34760
 void FlashHitIndicator::onAnimationComplete(const Scaleform::GFx::FunctionHandler::Params&)
 {
     DisableWidgetDisplay();
 }
-}   // namespace f4m_140b34760
 
 // @f4 0x140b34770
 namespace f4m_140b34770 {

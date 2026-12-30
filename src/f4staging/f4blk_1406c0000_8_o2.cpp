@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSPathingGoal.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x1406c8010
 namespace f4m_1406c8010 {
@@ -160,32 +162,12 @@ void FUN_1406c8170(Object* apArg1)
 }   // namespace f4m_1406c8170
 
 // @f4 0x1406c8180
-namespace f4m_1406c8180 {
-class BSPathingLocation
-{
-public:
-    char pad00[0x2b];
-    unsigned char uiClientData;   // 0x2B
-};
-
-class BSPathingGoal
-{
-public:
-    enum GOAL_HEIGHT_TYPE : int;
-
-    void SetHeightType(BSPathingGoal::GOAL_HEIGHT_TYPE aeType);
-
-    char pad00[0x10];
-    BSPathingLocation Location;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406c8180
 void BSPathingGoal::SetHeightType(BSPathingGoal::GOAL_HEIGHT_TYPE aeType)
 {
     Location.uiClientData &= 0xefu;
     Location.uiClientData |= aeType;
 }
-}   // namespace f4m_1406c8180
 
 // @f4 0x1406c8190
 namespace f4m_1406c8190 {
@@ -205,32 +187,12 @@ bool ActorState::SetMoveMode(unsigned short asMoveMode)
 }   // namespace f4m_1406c8190
 
 // @f4 0x1406c81a0
-namespace f4m_1406c81a0 {
-class BSPathingLocation
-{
-public:
-    char pad00[0x2b];
-    unsigned char uiClientData;   // 0x2B
-};
-
-class BSPathingGoal
-{
-public:
-    enum FACE_TARGET_TYPE : int;
-
-    void SetTargetType(BSPathingGoal::FACE_TARGET_TYPE aeType);
-
-    char pad00[0x10];
-    BSPathingLocation Location;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406c81a0
 void BSPathingGoal::SetTargetType(BSPathingGoal::FACE_TARGET_TYPE aeType)
 {
     Location.uiClientData &= 0xf3u;
     Location.uiClientData |= aeType;
 }
-}   // namespace f4m_1406c81a0
 
 // @f4 0x1406c81b0
 namespace f4m_1406c81b0 {

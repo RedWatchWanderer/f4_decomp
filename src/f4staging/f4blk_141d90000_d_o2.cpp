@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "COL_LAYER.h"
+#include "bhkCharacterController.h"
 
 // @f4 0x141d9dcd0
 namespace f4m_141d9dcd0 {
@@ -46,30 +48,6 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* wor
 }   // namespace f4m_141d9dcd0
 
 // @f4 0x141d9dd30
-namespace f4m_141d9dd30 {
-enum COL_LAYER
-{
-    L_CLUTTER = 4,
-    L_WEAPON = 5,
-    L_PROJECTILE = 6,
-    L_SPELL = 7,
-    L_PROPS = 10,
-    L_WATER = 11,
-    L_TRIGGER = 12,
-    L_CLOUDTRAP = 16,
-    L_GROUND = 17,
-    L_ACTORZONE = 22,
-    L_PROJECTILEZONE = 23,
-    L_GASTRAP = 24,
-    L_CLUTTER_LARGE = 29,
-};   // only the values used here
-
-class bhkCharacterController
-{
-protected:
-    static bool CheckLayerPenetration(COL_LAYER aeLayer);
-};
-
 // src: PC_PDB_2019 0x141d9dd30
 bool bhkCharacterController::CheckLayerPenetration(COL_LAYER aeLayer)
 {
@@ -82,7 +60,6 @@ bool bhkCharacterController::CheckLayerPenetration(COL_LAYER aeLayer)
     }
     return true;
 }
-}   // namespace f4m_141d9dd30
 
 // @f4 0x141d9dda0
 namespace f4m_141d9dda0 {

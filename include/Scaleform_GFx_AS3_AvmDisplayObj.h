@@ -1,12 +1,18 @@
 // Scaleform::GFx::AS3::AvmDisplayObj
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: further base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_GFx_AvmDisplayObjBase.h"
 
 namespace Scaleform {
+template <class T, int U, class V>
+class ArrayDH;
+struct ArrayDefaultPolicy;
+class MemoryHeap;
+template <class T>
+class Ptr;
 class String;
 }
 
@@ -56,6 +62,13 @@ class Event;
 }
 
 namespace Scaleform {
+namespace Render {
+template <class T>
+class Point;
+}
+}
+
+namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 class AvmDisplayObj : public Scaleform::GFx::AvmDisplayObjBase
@@ -70,8 +83,7 @@ public:
     virtual void ForceShutdown();   // slot 17
     virtual void PropagateEvent(const Scaleform::GFx::AS3::Instances::fl_events::Event&, bool);   // slot 18
     virtual void OnAdded(bool);   // slot 19
-    // bool GetObjectsUnderPoint(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>,2,Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Point<float> &) const
-    virtual void slot20() const;   // slot 20
+    virtual bool GetObjectsUnderPoint(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>,2,Scaleform::ArrayDefaultPolicy>*, const Scaleform::Render::Point<float>&) const;   // slot 20
     virtual bool DetachChild(Scaleform::GFx::DisplayObjectBase*);   // slot 21
     virtual Scaleform::GFx::AvmInteractiveObjBase* ToAvmInteractiveObjBase();   // slot 1
     virtual Scaleform::GFx::AvmSpriteBase* ToAvmSpriteBase();   // slot 2
@@ -85,6 +97,7 @@ public:
     virtual void OnEventUnload();   // slot 10
     virtual bool OnUnloading(bool);   // slot 11
 
+    Scaleform::MemoryHeap* GetHeap() const;
     bool HasClassName() const;
     bool IsFirstFrameCalledFlagSet() const;
     void SetFirstFrameCalledFlag(bool v);

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_ProfileModifier.h"
+#include "Scaleform_Render_RenderSync.h"
 
 
 // @f4 0x14214a000
@@ -15,17 +16,8 @@ void ProfileModifier::BeginScene()
 }
 
 // @f4 0x14214a010
-namespace f4m_14214a010 {
 namespace Scaleform {
 namespace Render {
-class RenderSync
-{
-public:
-    virtual ~RenderSync();
-protected:
-    virtual bool CheckWraparound(unsigned __int64 handle);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x14214a010
 bool RenderSync::CheckWraparound(unsigned __int64 handle)
 {
@@ -33,7 +25,6 @@ bool RenderSync::CheckWraparound(unsigned __int64 handle)
 }
 }
 }
-}   // namespace f4m_14214a010
 
 // @f4 0x14214a020
 namespace f4m_14214a020 {

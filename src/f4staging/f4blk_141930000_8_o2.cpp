@@ -752,6 +752,8 @@ void hkDataWorld::findObjectsByExactClass(const char* className, hkArray<hkDataO
 }   // namespace f4m_141938790
 
 // @f4 0x1419387a0
+class hkDataClass;
+
 // src: PC_PDB_2019 0x1419387a0
 void hkDataWorld::castObject(hkDataObject& obj, const hkDataClass& objClass)
 {

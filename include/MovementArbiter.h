@@ -1,16 +1,21 @@
 // MovementArbiter
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 
 class BSFixedString;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
+template <class T0, template<class> class T1>
+class BSTSmartPointer;
+template <class T0>
+struct BSTSmartPointerIntrusiveRefCount;
 class IMovementControllerRegisterInterface;
 class IMovementDebugRenderingInterface;
 struct IMovementState;
+class MovementAgent;
 struct MovementUpdateDataLargeDelta;
 struct MovementUpdateDataSmallDelta;
 
@@ -32,10 +37,8 @@ public:
     virtual void UnregisterWithController();   // slot 12
     virtual void SaveGame(BSPathingStreamWrite&) const;   // slot 13
     virtual void LoadGame(BSPathingStreamRead&);   // slot 14
-    // bool AddAgent(const BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> &)
-    virtual void slot15();   // slot 15
-    // bool RemoveAgent(const BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> &)
-    virtual void slot16();   // slot 16
+    virtual bool AddAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&);   // slot 15
+    virtual bool RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&);   // slot 16
     virtual void RemoveAllAgents();   // slot 17
 
 private:

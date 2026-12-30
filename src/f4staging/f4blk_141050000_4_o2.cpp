@@ -9,6 +9,9 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "CombatInventoryItem.h"
+#include "CombatMagicCaster.h"
+#include "CombatMagicCasterOffensive.h"
 #include "CombatMagicItemSkillChecker.h"
 #include "MagicItem.h"
 #include "MagicItemTraversalFunctor.h"
@@ -761,82 +764,36 @@ void DestroyCombatMagicCaster_141054550(CombatMagicCaster* caster)
 }   // namespace f4m_141054550
 
 // @f4 0x141054590
-namespace f4m_141054590 {
-class CombatController;
-
-class CombatMagicCaster
-{
-public:
-    virtual ~CombatMagicCaster();
-    virtual bool CheckStartCast(const CombatController* apCombatController);   // slot 6 in the game
-protected:
-    bool CheckCost(const CombatController* apCombatController) const;
-};
-
 // src: PC_PDB_2019 0x141054590
 bool CombatMagicCaster::CheckStartCast(const CombatController* apCombatController)
 {
     return CheckCost(apCombatController);
 }
-}   // namespace f4m_141054590
 
 // @f4 0x1410545a0
-namespace f4m_1410545a0 {
-class CombatController;
-
-class CombatMagicCaster
-{
-public:
-    virtual ~CombatMagicCaster();
-    virtual bool CheckStopCast(const CombatController*);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1410545a0
 bool CombatMagicCaster::CheckStopCast(const CombatController*)
 {
     return false;
 }
-}   // namespace f4m_1410545a0
 
 // @f4 0x1410545b0
-namespace f4m_1410545b0 {
-class CombatController;
-
 extern float DAT_142c48d60;   // 1.0f
-
-class CombatMagicCaster
-{
-public:
-    virtual ~CombatMagicCaster();
-    virtual float CalcCastMagicChance(const CombatController*) const;   // slot 8 in the game
-};
 
 // src: PC_PDB_2019 0x1410545b0
 float CombatMagicCaster::CalcCastMagicChance(const CombatController*) const
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_1410545b0
 
 // @f4 0x1410545c0
-namespace f4m_1410545c0 {
-class CombatController;
-
 extern float DAT_142c4b198;   // 0.01f
-
-class CombatMagicCaster
-{
-public:
-    virtual ~CombatMagicCaster();
-    virtual float CalcMagicHoldTime(const CombatController*) const;   // slot 9 in the game
-};
 
 // src: PC_PDB_2019 0x1410545c0
 float CombatMagicCaster::CalcMagicHoldTime(const CombatController*) const
 {
     return DAT_142c4b198;
 }
-}   // namespace f4m_1410545c0
 
 // @f4 0x1410545d0
 namespace f4m_1410545d0 {
@@ -858,55 +815,22 @@ unsigned __int64 FUN_1410545d0(Object* apThis, unsigned __int64 auiArg1, unsigne
 }   // namespace f4m_1410545d0
 
 // @f4 0x141054600
-namespace f4m_141054600 {
-class CombatController;
-
-class CombatMagicCaster
-{
-public:
-    virtual ~CombatMagicCaster();
-    virtual void NotifyStartCast(const CombatController*);   // slot 11 in the game
-};
-
 // src: PC_PDB_2019 0x141054600
 void CombatMagicCaster::NotifyStartCast(const CombatController*)
 {
 }
-}   // namespace f4m_141054600
 
 // @f4 0x141054610
-namespace f4m_141054610 {
-class CombatController;
-
-class CombatMagicCaster
-{
-public:
-    virtual ~CombatMagicCaster();
-    virtual void NotifyStopCast(const CombatController*);   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x141054610
 void CombatMagicCaster::NotifyStopCast(const CombatController*)
 {
 }
-}   // namespace f4m_141054610
 
 // @f4 0x141054620
-namespace f4m_141054620 {
-class CombatProjectileAimController;
-
-class CombatMagicCaster
-{
-public:
-    virtual ~CombatMagicCaster();
-    virtual void SetupAimController(CombatProjectileAimController*);   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x141054620
 void CombatMagicCaster::SetupAimController(CombatProjectileAimController*)
 {
 }
-}   // namespace f4m_141054620
 
 // @f4 0x141054630
 namespace f4m_141054630 {
@@ -1474,26 +1398,11 @@ bool CombatMagicCaster::FUN_141054e80(void* context)
 }   // namespace f4m_141054e80
 
 // @f4 0x141054f10
-namespace f4m_141054f10 {
-class CombatInventoryItem
-{
-public:
-    enum CATEGORY { OFFENSIVE, RESTORE, BUFF, DEFENSIVE, TACTICAL, SUPPORT, MISC, CATEGORY_COUNT };
-};
-
-class CombatMagicCasterOffensive
-{
-public:
-    virtual ~CombatMagicCasterOffensive();
-    virtual CombatInventoryItem::CATEGORY GetCategory() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141054f10
 CombatInventoryItem::CATEGORY CombatMagicCasterOffensive::GetCategory() const
 {
     return CombatInventoryItem::OFFENSIVE;
 }
-}   // namespace f4m_141054f10
 
 // @f4 0x141054f20
 namespace f4m_141054f20 {

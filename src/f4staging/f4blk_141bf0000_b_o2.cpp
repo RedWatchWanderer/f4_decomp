@@ -176,25 +176,11 @@ void FUN_141bfbcb0(__int64 a0)
 }   // namespace f4m_141bfbcb0
 
 // @f4 0x141bfbf10
-namespace f4m_141bfbf10 {
-class NiIntersector
-{
-public:
-    enum IntersectionType : int;
-
-    virtual ~NiIntersector();
-    NiIntersector::IntersectionType GetIntersectionType() const;
-
-    char pad08[0x14];
-    NiIntersector::IntersectionType m_eIntersectionType;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x141bfbf10
 NiIntersector::IntersectionType NiIntersector::GetIntersectionType() const
 {
     return m_eIntersectionType;
 }
-}   // namespace f4m_141bfbf10
 
 // @f4 0x141bfbf20
 // src: PC_PDB_2019 0x141bfbf20

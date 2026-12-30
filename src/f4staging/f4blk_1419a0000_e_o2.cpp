@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkaReferencePoseAnimation.h"
 
 // @f4 0x1419ae160
 namespace f4m_1419ae160 {
@@ -441,20 +442,11 @@ void hkaReferencePoseAnimation::sampleIndividualFloatTracks(float time, const in
 }   // namespace f4m_1419ae690
 
 // @f4 0x1419ae7e0
-namespace f4m_1419ae7e0 {
-class hkaReferencePoseAnimation
-{
-public:
-    virtual ~hkaReferencePoseAnimation();
-    virtual int getNumDataChunks(unsigned int frame, float delta) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x1419ae7e0
 int hkaReferencePoseAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 1;
 }
-}   // namespace f4m_1419ae7e0
 
 // @f4 0x1419ae7f0
 namespace f4m_1419ae7f0 {

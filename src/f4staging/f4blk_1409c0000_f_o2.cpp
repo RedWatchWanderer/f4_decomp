@@ -4,20 +4,20 @@
 
 
 // @f4 0x1409cf550
-namespace f4m_1409cf550 {
 class BGSInventoryItem;
 class TESObjectREFR;
 
 namespace PowerArmor {
 void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dUpdate, BGSInventoryItem* apTempItemToAdd, bool abHideCore);
+}
 
+namespace PowerArmor {
 // src: PC_PDB_2019 0x1409cf550
 void HandleFurniture3DLoad(TESObjectREFR& arFurniture)
 {
     SyncFurnitureVisualsToInventory(arFurniture, false, NULL, false);
 }
 }
-}   // namespace f4m_1409cf550
 
 // @f4 0x1409cfa00
 namespace f4m_1409cfa00 {

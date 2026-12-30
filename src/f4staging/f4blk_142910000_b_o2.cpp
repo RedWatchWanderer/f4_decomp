@@ -336,7 +336,6 @@ ShaderDefine* FUN_14291b550(unsigned flags, ShaderDefine* defines)
 }   // namespace f4m_14291b550
 
 // @f4 0x14291b990
-namespace f4m_14291b990 {
 namespace BSUtilityShaderMacros {
 // src: PC_PDB_2019 0x14291b990
 unsigned int GetVertexShaderID(unsigned int auiID)
@@ -344,10 +343,8 @@ unsigned int GetVertexShaderID(unsigned int auiID)
     return auiID & 0xf7a5ffdf;
 }
 }
-}   // namespace f4m_14291b990
 
 // @f4 0x14291b9a0
-namespace f4m_14291b9a0 {
 namespace BSUtilityShaderMacros {
 // src: PC_PDB_2019 0x14291b9a0
 unsigned int GetPixelShaderID(unsigned int auiID)
@@ -365,10 +362,8 @@ unsigned int GetPixelShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_14291b9a0
 
 // @f4 0x14291b9e0
-namespace f4m_14291b9e0 {
 namespace BSUtilityShaderMacros {
 // src: PC_PDB_2019 0x14291b9e0
 unsigned int GetShaderVersion()
@@ -376,7 +371,6 @@ unsigned int GetShaderVersion()
     return 0x25;
 }
 }
-}   // namespace f4m_14291b9e0
 
 // @f4 0x14291b9f0
 namespace f4m_14291b9f0 {
@@ -502,7 +496,6 @@ uint32_t FUN_14291bbd0(uint32_t kind)
 }   // namespace f4m_14291bbd0
 
 // @f4 0x14291bc40
-namespace f4m_14291bc40 {
 namespace BSParticleShaderPixelConstants {
 // src: PC_PDB_2019 0x14291bc40
 const char* GetString(unsigned int auiIndex)
@@ -516,10 +509,8 @@ const char* GetString(unsigned int auiIndex)
     }
 }
 }
-}   // namespace f4m_14291bc40
 
 // @f4 0x14291bc60
-namespace f4m_14291bc60 {
 namespace BSParticleShaderPixelConstants {
 // src: PC_PDB_2019 0x14291bc60
 unsigned int GetSize(unsigned int auiIndex, unsigned int)
@@ -527,10 +518,8 @@ unsigned int GetSize(unsigned int auiIndex, unsigned int)
     return auiIndex == 0;
 }
 }
-}   // namespace f4m_14291bc60
 
 // @f4 0x14291bc70
-namespace f4m_14291bc70 {
 extern const char DAT_14309ead0[];
 
 namespace BSParticleShaderSamplers {
@@ -546,7 +535,6 @@ const char* GetString(unsigned int auiIndex)
     return DAT_14309ead0;
 }
 }
-}   // namespace f4m_14291bc70
 
 // @f4 0x14291bca0
 namespace f4m_14291bca0 {
@@ -599,7 +587,6 @@ ShaderMacro* FUN_14291bca0(unsigned int a_variant, ShaderMacro* a_defines)
 }   // namespace f4m_14291bca0
 
 // @f4 0x14291bdb0
-namespace f4m_14291bdb0 {
 namespace BSParticleShaderMacros {
 // src: PC_PDB_2019 0x14291bdb0
 unsigned int GetVertexShaderID(unsigned int auiID)
@@ -612,10 +599,8 @@ unsigned int GetVertexShaderID(unsigned int auiID)
     return result;
 }
 }
-}   // namespace f4m_14291bdb0
 
 // @f4 0x14291bdd0
-namespace f4m_14291bdd0 {
 namespace BSParticleShaderMacros {
 // src: PC_PDB_2019 0x14291bdd0
 unsigned int GetPixelShaderID(unsigned int auiID)
@@ -623,10 +608,8 @@ unsigned int GetPixelShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_14291bdd0
 
 // @f4 0x14291bde0
-namespace f4m_14291bde0 {
 namespace BSParticleShaderMacros {
 // src: PC_PDB_2019 0x14291bde0
 unsigned int GetShaderVersion()
@@ -634,7 +617,6 @@ unsigned int GetShaderVersion()
     return 7;
 }
 }
-}   // namespace f4m_14291bde0
 
 // @f4 0x14291bdf0
 namespace f4m_14291bdf0 {

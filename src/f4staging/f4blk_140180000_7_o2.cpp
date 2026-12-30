@@ -611,29 +611,11 @@ void FUN_140187530_Vectors::FUN_140187530(uint32_t index, hkVector4_140187530& o
 }   // namespace f4m_140187530
 
 // @f4 0x140187540
-namespace f4m_140187540 {
-class BGSImpactData
-{
-public:
-    struct IMPACT_DATA_DATA
-    {
-        char pad00[0x8];
-        float fAngleThreshold;   // 0x8
-    };
-
-    virtual ~BGSImpactData();
-    float GetDecalAngleThreshold() const;
-
-    char pad08[0x48];
-    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140187540
 float BGSImpactData::GetDecalAngleThreshold() const
 {
     return Data.fAngleThreshold;
 }
-}   // namespace f4m_140187540
 
 // @f4 0x140187550
 // src: PC_PDB_2019 0x140187550
@@ -944,29 +926,11 @@ void* FUN_140187710(UnkObject* self) {
 }   // namespace f4m_140187710
 
 // @f4 0x140187720
-namespace f4m_140187720 {
-class BGSImpactData
-{
-public:
-    struct IMPACT_DATA_DATA
-    {
-        char pad00[0xc];
-        float fPlacementRadius;   // 0xC
-    };
-
-    virtual ~BGSImpactData();
-    float GetPlacementRadius() const;
-
-    char pad08[0x48];
-    BGSImpactData::IMPACT_DATA_DATA Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140187720
 float BGSImpactData::GetPlacementRadius() const
 {
     return Data.fPlacementRadius;
 }
-}   // namespace f4m_140187720
 
 // @f4 0x140187730
 namespace f4m_140187730 {

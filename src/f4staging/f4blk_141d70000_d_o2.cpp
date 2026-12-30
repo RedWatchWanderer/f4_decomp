@@ -3,8 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "havok_base.h"
 #include "hclClothInstance.h"
+#include "havok_base.h"
 
 // @f4 0x141d7d160
 namespace f4m_141d7d160 {

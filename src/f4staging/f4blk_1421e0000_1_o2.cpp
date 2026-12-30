@@ -6,6 +6,8 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "Scaleform_Render_BundleEntry.h"
+#include "Scaleform_Render_OrigScale9ParentState.h"
+#include "Scaleform_Render_StateType.h"
 #include "Scaleform_Render_TreeCacheMeshBase.h"
 #include "Scaleform_Render_TreeCacheNode.h"
 
@@ -327,17 +329,8 @@ extern "C" int FUN_1421e11f0(void* pThis)
 }   // namespace f4m_1421e11f0
 
 // @f4 0x1421e1200
-namespace f4m_1421e1200 {
 namespace Scaleform {
 namespace Render {
-enum StateType { State_None, State_BlendMode, State_Scale9, State_Filter, State_MaskNode, State_ViewMatrix3D, State_ProjectionMatrix3D, State_UserData, State_OrigScale9Parent, State_Internal_MaskOwner, State_OrigNodeBounds, State_Type_Count };
-
-class OrigScale9ParentState
-{
-public:
-    static StateType GetType_Static();
-};
-
 // src: PC_PDB_2019 0x1421e1200
 StateType OrigScale9ParentState::GetType_Static()
 {
@@ -345,7 +338,6 @@ StateType OrigScale9ParentState::GetType_Static()
 }
 }
 }
-}   // namespace f4m_1421e1200
 
 // @f4 0x1421e1400
 namespace f4m_1421e1400 {

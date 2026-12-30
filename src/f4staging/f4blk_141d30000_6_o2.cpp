@@ -569,7 +569,6 @@ void FUN_141d36800(uint32_t* out, const FUN_141d36800_Entry* entries, uint32_t c
 }   // namespace f4m_141d36800
 
 // @f4 0x141d36830
-namespace f4m_141d36830 {
 extern bool DAT_143850d18;   // BSGraphics::bEnableDegrades
 
 namespace BSGraphics {
@@ -587,7 +586,6 @@ bool CanDegrade(unsigned int auiWidth, unsigned int auiHeight, unsigned int auiM
     return false;
 }
 }
-}   // namespace f4m_141d36830
 
 // @f4 0x141d36860
 namespace f4m_141d36860 {

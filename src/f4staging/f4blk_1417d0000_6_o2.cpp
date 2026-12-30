@@ -3,8 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
-#include "havok_base.h"
+#include "ArrayOfTuplesImplementation.h"
 #include "RealArrayView.h"
+#include "havok_base.h"
 
 // @f4 0x1417d6000
 #pragma push_macro("HK_FORCE_INLINE")
@@ -731,22 +732,10 @@ void VecArrayImplementation::reserve(int n)
 }   // namespace f4m_1417d66f0
 
 // @f4 0x1417d6750
-namespace f4m_1417d6750 {
-struct ArrayOfTuplesImplementation
-{
-    struct View
-    {
-        virtual ~View();
-        virtual void reserve(int n);   // slot 3 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x1417d6750
 void ArrayOfTuplesImplementation::View::reserve(int n)
 {
 }
-}   // namespace f4m_1417d6750
 
 // @f4 0x1417d6760
 namespace f4m_1417d6760 {

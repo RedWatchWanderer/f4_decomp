@@ -8,6 +8,7 @@
 #include "ActionInput.h"
 #include "ActionOutput.h"
 #include "BGSActionData.h"
+#include "BGSProcedureRange.h"
 
 // @f4 0x140014020
 namespace f4m_140014020 {
@@ -1294,36 +1295,18 @@ BGSProcedureRange* BGSProcedureRange::FUN_140014bf0()
 }   // namespace f4m_140014bf0
 
 // @f4 0x140014c70
-namespace f4m_140014c70 {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-    virtual unsigned int GetNumParamsExpected() const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x140014c70
 unsigned int BGSProcedureRange::GetNumParamsExpected() const
 {
     return 15;
 }
-}   // namespace f4m_140014c70
 
 // @f4 0x140014c80
-namespace f4m_140014c80 {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-    virtual bool GetCanSucceed() const;   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x140014c80
 bool BGSProcedureRange::GetCanSucceed() const
 {
     return true;
 }
-}   // namespace f4m_140014c80
 
 // @f4 0x140014c90
 namespace f4m_140014c90 {

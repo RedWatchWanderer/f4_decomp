@@ -150,31 +150,11 @@ _D3DCMPFUNC TESEffectShader::GetTextureZTestFunction() const
 }
 
 // @f4 0x140313280
-namespace f4m_140313280 {
-struct EffectShaderData
-{
-    char pad00[0x98];
-    unsigned int uiFlags;   // 0x98
-};
-
-class TESEffectShader
-{
-public:
-    enum Flags : int;
-
-    virtual ~TESEffectShader();
-    bool IsFlagSet(TESEffectShader::Flags aeFlag) const;
-
-    char pad08[0x48];
-    EffectShaderData Data;   // 0x50
-};
-
 // src: PC_PDB_2019 0x140313280
 bool TESEffectShader::IsFlagSet(TESEffectShader::Flags aeFlag) const
 {
     return (aeFlag & Data.uiFlags) != 0;
 }
-}   // namespace f4m_140313280
 
 // @f4 0x140313290
 namespace f4m_140313290 {

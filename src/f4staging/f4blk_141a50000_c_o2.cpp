@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "hkbInternal_hks_ApiStack.h"
 #include "hkbInternal_hks_Breakpoint.h"
+#include "hkbInternal_hks_Preprocessor.h"
+#include "hkbInternal_hks_SimpleCompilerState.h"
 #include "hkbInternal_lua_State.h"
 
 // @f4 0x141a5c000
@@ -2073,29 +2075,8 @@ void FUN_141a5cf10(int64_t *argument1,uint64_t argument2)
 }   // namespace f4m_141a5cf10
 
 // @f4 0x141a5cf40
-namespace f4m_141a5cf40 {
 namespace hkbInternal {
 namespace hks {
-class CompilerToken;
-
-class SimpleCompilerState
-{
-public:
-    virtual ~SimpleCompilerState();
-    virtual void signalError(const char* message, const CompilerToken& token);   // slot 2 in the game
-};
-
-class Preprocessor
-{
-public:
-    class PreprocessorStateProxy : public SimpleCompilerState
-    {
-    public:
-        virtual void signalError(const char* message, const CompilerToken& token);   // slot 2 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x141a5cf40
 void Preprocessor::PreprocessorStateProxy::signalError(const char* message, const CompilerToken& token)
 {
@@ -2103,7 +2084,6 @@ void Preprocessor::PreprocessorStateProxy::signalError(const char* message, cons
 }
 }
 }
-}   // namespace f4m_141a5cf40
 
 // @f4 0x141a5cf50
 namespace f4m_141a5cf50 {

@@ -621,7 +621,6 @@ ShaderMacro* FUN_1428bd7f0(unsigned flags, ShaderMacro* macros)
 }   // namespace f4m_1428bd7f0
 
 // @f4 0x1428bda90
-namespace f4m_1428bda90 {
 namespace BSLightingShaderMacros {
 // src: PC_PDB_2019 0x1428bda90
 unsigned int GetVertexShaderID(unsigned int auiID)
@@ -629,10 +628,8 @@ unsigned int GetVertexShaderID(unsigned int auiID)
     return auiID & 0x3f0f;
 }
 }
-}   // namespace f4m_1428bda90
 
 // @f4 0x1428bdaa0
-namespace f4m_1428bdaa0 {
 namespace BSLightingShaderMacros {
 // src: PC_PDB_2019 0x1428bdaa0
 unsigned int GetHullShaderID(unsigned int auiID)
@@ -640,10 +637,8 @@ unsigned int GetHullShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_1428bdaa0
 
 // @f4 0x1428bdab0
-namespace f4m_1428bdab0 {
 namespace BSLightingShaderMacros {
 // src: PC_PDB_2019 0x1428bdab0
 unsigned int GetDomainShaderID(unsigned int auiID)
@@ -651,10 +646,8 @@ unsigned int GetDomainShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_1428bdab0
 
 // @f4 0x1428bdac0
-namespace f4m_1428bdac0 {
 namespace BSLightingShaderMacros {
 // src: PC_PDB_2019 0x1428bdac0
 unsigned int GetPixelShaderID(unsigned int auiID)
@@ -665,10 +658,8 @@ unsigned int GetPixelShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_1428bdac0
 
 // @f4 0x1428bdae0
-namespace f4m_1428bdae0 {
 namespace BSLightingShaderMacros {
 // src: PC_PDB_2019 0x1428bdae0
 unsigned int GetBaseID(unsigned int auiID)
@@ -676,7 +667,6 @@ unsigned int GetBaseID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_1428bdae0
 
 // @f4 0x1428bdaf0
 namespace f4m_1428bdaf0 {

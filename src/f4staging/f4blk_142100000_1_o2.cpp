@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "Scaleform_GFx_FocusGroupDescr.h"
+#include "Scaleform_GFx_MovieImpl.h"
+#include "Scaleform_GFx_State.h"
 
 // @f4 0x1421011f0
 namespace f4m_1421011f0 {
@@ -255,21 +257,8 @@ void* FUN_142101420(void* self, void* a2)
 }   // namespace f4m_142101420
 
 // @f4 0x142101430
-namespace f4m_142101430 {
 namespace Scaleform {
 namespace GFx {
-class MovieImpl
-{
-public:
-    enum MultitouchInputMode : int;
-
-    virtual ~MovieImpl();
-    MovieImpl::MultitouchInputMode GetMultitouchInputMode() const;
-
-    char pad08[0x3108];
-    MovieImpl::MultitouchInputMode MultitouchMode;   // 0x3110
-};
-
 // src: PC_PDB_2019 0x142101430
 MovieImpl::MultitouchInputMode MovieImpl::GetMultitouchInputMode() const
 {
@@ -277,7 +266,6 @@ MovieImpl::MultitouchInputMode MovieImpl::GetMultitouchInputMode() const
 }
 }
 }
-}   // namespace f4m_142101430
 
 // @f4 0x142101440
 namespace f4m_142101440 {
@@ -864,21 +852,8 @@ Member* Owner::FUN_1421017b0() const
 }   // namespace f4m_1421017b0
 
 // @f4 0x1421017c0
-namespace f4m_1421017c0 {
 namespace Scaleform {
 namespace GFx {
-class State
-{
-public:
-    enum StateType : int;
-
-    virtual ~State();
-    State::StateType GetStateType() const;
-
-    char pad08[0x8];
-    State::StateType SType;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1421017c0
 State::StateType State::GetStateType() const
 {
@@ -886,7 +861,6 @@ State::StateType State::GetStateType() const
 }
 }
 }
-}   // namespace f4m_1421017c0
 
 // @f4 0x142101920
 namespace f4m_142101920 {

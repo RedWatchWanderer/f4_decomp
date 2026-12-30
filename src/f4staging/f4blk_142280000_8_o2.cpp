@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142280000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Font.h"
+#include "Scaleform_Render_Text_ImageDesc.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 
 
 // @f4 0x1422885d0
@@ -298,19 +301,8 @@ void FUN_142288700(Object* apArg1)
 }   // namespace f4m_142288700
 
 // @f4 0x142288710
-namespace f4m_142288710 {
 namespace Scaleform {
 namespace Render {
-class Font
-{
-public:
-    virtual ~Font();
-    float GetAscent() const;
-
-    char pad08[0x8];
-    float Ascent;   // 0x10
-};
-
 // src: PC_PDB_2019 0x142288710
 float Font::GetAscent() const
 {
@@ -318,7 +310,6 @@ float Font::GetAscent() const
 }
 }
 }
-}   // namespace f4m_142288710
 
 // @f4 0x142288720
 namespace f4m_142288720 {
@@ -423,23 +414,9 @@ float FUN_142288790(const ValueState_142288790* state)
 }   // namespace f4m_142288790
 
 // @f4 0x1422887c0
-namespace f4m_1422887c0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    struct LineData32
-    {
-        float GetBaseLineOffset() const;
-
-        char pad00[0x22];
-        unsigned short BaseLineOffset;   // 0x22
-    };
-
-};
-
 // src: PC_PDB_2019 0x1422887c0
 float LineBuffer::LineData32::GetBaseLineOffset() const
 {
@@ -448,26 +425,11 @@ float LineBuffer::LineData32::GetBaseLineOffset() const
 }
 }
 }
-}   // namespace f4m_1422887c0
 
 // @f4 0x1422887d0
-namespace f4m_1422887d0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    struct LineData8
-    {
-        float GetBaseLineOffset() const;
-
-        char pad00[0x16];
-        unsigned short BaseLineOffset;   // 0x16
-    };
-
-};
-
 // src: PC_PDB_2019 0x1422887d0
 float LineBuffer::LineData8::GetBaseLineOffset() const
 {
@@ -476,22 +438,11 @@ float LineBuffer::LineData8::GetBaseLineOffset() const
 }
 }
 }
-}   // namespace f4m_1422887d0
 
 // @f4 0x1422887e0
-namespace f4m_1422887e0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct ImageDesc
-{
-    virtual ~ImageDesc();
-    float GetBaseLineX() const;
-
-    char pad08[0x10];
-    float BaseLineX;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1422887e0
 float ImageDesc::GetBaseLineX() const
 {
@@ -500,7 +451,6 @@ float ImageDesc::GetBaseLineX() const
 }
 }
 }
-}   // namespace f4m_1422887e0
 
 // @f4 0x1422887f0
 namespace f4m_1422887f0 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <cstdint>
+#include "hknpBreakableConstraintData.h"
 
 // @f4 0x1418de020
 namespace f4m_1418de020 {
@@ -694,42 +695,18 @@ void* FUN_1418de700(Object* apArg1)
 }   // namespace f4m_1418de700
 
 // @f4 0x1418de730
-namespace f4m_1418de730 {
-class hknpBreakableConstraintData
-{
-public:
-    virtual ~hknpBreakableConstraintData();
-    float getBreakingThreshold() const;
-
-    char pad08[0x18];
-    float m_threshold;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1418de730
 float hknpBreakableConstraintData::getBreakingThreshold() const
 {
     return m_threshold;
 }
-}   // namespace f4m_1418de730
 
 // @f4 0x1418de740
-namespace f4m_1418de740 {
-class hknpBreakableConstraintData
-{
-public:
-    virtual ~hknpBreakableConstraintData();
-    void setBreakingThreshold(float value);
-
-    char pad08[0x18];
-    float m_threshold;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1418de740
 void hknpBreakableConstraintData::setBreakingThreshold(float value)
 {
     m_threshold = value;
 }
-}   // namespace f4m_1418de740
 
 // @f4 0x1418de750
 namespace f4m_1418de750 {

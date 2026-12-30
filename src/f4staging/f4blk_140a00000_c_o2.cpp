@@ -8,6 +8,8 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "EffectItem.h"
+#include "EffectSetting.h"
 
 // @f4 0x140a0c030
 namespace f4m_140a0c030 {
@@ -615,33 +617,6 @@ void FUN_140a0c690(SlotArrayHeader_140a0c690* header, uint32_t index, uint32_t c
 }   // namespace f4m_140a0c690
 
 // @f4 0x140a0c6f0
-namespace f4m_140a0c6f0 {
-class EffectSetting
-{
-public:
-    struct EffectSettingData
-    {
-        unsigned int iFlags;   // 0x0
-        char pad04[0x54];
-        float fTaperDuration;   // 0x58
-    };
-
-    virtual ~EffectSetting();
-
-    char pad08[0x68];
-    EffectSetting::EffectSettingData data;   // 0x70
-};
-
-class EffectItem
-{
-public:
-    int GetDuration() const;
-    float GetFullDuration() const;
-
-    char pad00[0x10];
-    EffectSetting* pEffectSetting;   // 0x10
-};
-
 // src: PC_PDB_2019 0x140a0c6f0
 float EffectItem::GetFullDuration() const
 {
@@ -654,7 +629,6 @@ float EffectItem::GetFullDuration() const
     }
     return (float)GetDuration() + base;
 }
-}   // namespace f4m_140a0c6f0
 
 // @f4 0x140a0c760
 namespace f4m_140a0c760 {

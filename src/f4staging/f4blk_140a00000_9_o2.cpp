@@ -919,7 +919,6 @@ bool FUN_140a09cc0(void* context, Entry140a09cc0** item)
 }   // namespace f4m_140a09cc0
 
 // @f4 0x140a09d10
-namespace f4m_140a09d10 {
 namespace nsHUDActiveEffects {
 // src: PC_PDB_2019 0x140a09d10
 unsigned int GetDefaultSetting()
@@ -927,10 +926,8 @@ unsigned int GetDefaultSetting()
     return 2;
 }
 }
-}   // namespace f4m_140a09d10
 
 // @f4 0x140a09d20
-namespace f4m_140a09d20 {
 extern unsigned int DAT_14375c9d0;   // the value of the setting nsHUDActiveEffects::uHUDActiveEffectWidget
 
 namespace nsHUDActiveEffects {
@@ -942,10 +939,8 @@ unsigned int GetCurrentSetting()
     return level > limit ? limit : level;
 }
 }
-}   // namespace f4m_140a09d20
 
 // @f4 0x140a09d40
-namespace f4m_140a09d40 {
 extern unsigned int DAT_14375c9d0;   // the value of the setting nsHUDActiveEffects::uHUDActiveEffectWidget
 
 namespace nsHUDActiveEffects {
@@ -956,7 +951,6 @@ void UpdateSetting(unsigned int aNewSetting)
     DAT_14375c9d0 = aNewSetting > limit ? limit : aNewSetting;
 }
 }
-}   // namespace f4m_140a09d40
 
 // @f4 0x140a09d60
 namespace f4m_140a09d60 {

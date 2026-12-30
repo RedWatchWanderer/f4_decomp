@@ -9,6 +9,7 @@
 #include "Scaleform_GFx_AS3_Value.h"
 #include "Scaleform_GFx_CharPosInfo.h"
 #include "Scaleform_GFx_CharPosInfoFlags.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
 #include "Scaleform_GFx_SpriteDef.h"
 
 // @f4 0x1420af0d0
@@ -962,19 +963,8 @@ bool FUN_1420afa30(const AvmDisplayObj* object)
 }   // namespace f4m_1420afa30
 
 // @f4 0x1420afa50
-namespace f4m_1420afa50 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObjectBase
-{
-public:
-    virtual ~DisplayObjectBase();
-    bool HasAvmObject() const;
-
-    char pad08[0x65];
-    unsigned char AvmObjOffset;   // 0x6D
-};
-
 // src: PC_PDB_2019 0x1420afa50
 bool DisplayObjectBase::HasAvmObject() const
 {
@@ -982,7 +972,6 @@ bool DisplayObjectBase::HasAvmObject() const
 }
 }
 }
-}   // namespace f4m_1420afa50
 
 // @f4 0x1420afa60
 namespace Scaleform {

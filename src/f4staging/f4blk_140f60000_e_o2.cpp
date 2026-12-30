@@ -7,6 +7,10 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "AnimatedCameraDeltaStartHandler.h"
+#include "AnimatedCameraStartHandler.h"
+#include "IdleDialogueEnterHandler.h"
+#include "TaskQueueInterface.h"
 
 // @f4 0x140f6e060
 namespace f4m_140f6e060 {
@@ -155,24 +159,11 @@ bool ExecuteHandler(JumpAnimEventHandler* handler, Actor& actor, const BSFixedSt
 }   // namespace f4m_140f6e0d0
 
 // @f4 0x140f6e180
-namespace f4m_140f6e180 {
-class Actor;
-class BSFixedString;
-
-class IdleDialogueEnterHandler
-{
-public:
-    virtual ~IdleDialogueEnterHandler();
-protected:
-    virtual bool executeHandler(Actor&, const BSFixedString&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x140f6e180
 bool IdleDialogueEnterHandler::executeHandler(Actor&, const BSFixedString&)
 {
     return true;
 }
-}   // namespace f4m_140f6e180
 
 // @f4 0x140f6e190
 namespace f4m_140f6e190 {
@@ -268,26 +259,8 @@ bool ActorTask::FUN_140f6e190(Actor* actor, uint32_t taskFlags)
 }   // namespace f4m_140f6e190
 
 // @f4 0x140f6e250
-namespace f4m_140f6e250 {
-class Actor;
-class BSFixedString;
 class TaskQueueInterface;
-
 extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
-
-class TaskQueueInterface
-{
-public:
-    void QueueStartAnimatedCamera(const BSFixedString& arPayload, bool abApplyOffsets);
-};
-
-class AnimatedCameraStartHandler
-{
-public:
-    virtual ~AnimatedCameraStartHandler();
-protected:
-    virtual bool executeHandler(Actor&, const BSFixedString& arPayload);   // slot 1 in the game
-};
 
 // src: PC_PDB_2019 0x140f6e250
 bool AnimatedCameraStartHandler::executeHandler(Actor&, const BSFixedString& arPayload)
@@ -295,29 +268,10 @@ bool AnimatedCameraStartHandler::executeHandler(Actor&, const BSFixedString& arP
     DAT_145ac64f0->QueueStartAnimatedCamera(arPayload, false);
     return true;
 }
-}   // namespace f4m_140f6e250
 
 // @f4 0x140f6e280
-namespace f4m_140f6e280 {
-class Actor;
-class BSFixedString;
 class TaskQueueInterface;
-
 extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
-
-class TaskQueueInterface
-{
-public:
-    void QueueStartAnimatedCamera(const BSFixedString& arPayload, bool abApplyOffsets);
-};
-
-class AnimatedCameraDeltaStartHandler
-{
-public:
-    virtual ~AnimatedCameraDeltaStartHandler();
-protected:
-    virtual bool executeHandler(Actor&, const BSFixedString& arPayload);   // slot 1 in the game
-};
 
 // src: PC_PDB_2019 0x140f6e280
 bool AnimatedCameraDeltaStartHandler::executeHandler(Actor&, const BSFixedString& arPayload)
@@ -325,7 +279,6 @@ bool AnimatedCameraDeltaStartHandler::executeHandler(Actor&, const BSFixedString
     DAT_145ac64f0->QueueStartAnimatedCamera(arPayload, true);
     return true;
 }
-}   // namespace f4m_140f6e280
 
 // @f4 0x140f6e2b0
 namespace f4m_140f6e2b0 {

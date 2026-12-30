@@ -8,6 +8,8 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "hknpCharacterContext.h"
+#include "hknpCharacterState.h"
 
 // @f4 0x1416a6060
 namespace f4m_1416a6060 {
@@ -68,29 +70,11 @@ hknpCharacterContext::~hknpCharacterContext() throw()
 }   // namespace f4m_1416a6060
 
 // @f4 0x1416a60d0
-namespace f4m_1416a60d0 {
-class hknpCharacterState
-{
-public:
-    enum hknpCharacterStateType : int;
-};
-
-class hknpCharacterContext
-{
-public:
-    virtual ~hknpCharacterContext();
-    hknpCharacterState::hknpCharacterStateType getState() const;
-
-    char pad08[0x18];
-    hknpCharacterState::hknpCharacterStateType m_currentState;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1416a60d0
 hknpCharacterState::hknpCharacterStateType hknpCharacterContext::getState() const
 {
     return m_currentState;
 }
-}   // namespace f4m_1416a60d0
 
 // @f4 0x1416a60e0
 namespace f4m_1416a60e0 {

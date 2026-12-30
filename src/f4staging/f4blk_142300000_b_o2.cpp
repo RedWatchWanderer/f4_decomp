@@ -4,7 +4,14 @@
 #include <stdint.h>
 #include <new>
 #include <stdlib.h>
+#include "Scaleform_GFx_FontDataCompactedGfx.h"
+#include "Scaleform_GFx_FontDataCompactedSwf.h"
+#include "Scaleform_GFx_FontPackParams.h"
 #include "Scaleform_GFx_FontResource.h"
+#include "Scaleform_GFx_GFxSystemFontResourceKeyInterface.h"
+#include "Scaleform_GFx_ResourceKey.h"
+#include "Scaleform_GFx_TextureGlyphData.h"
+#include "Scaleform_Render_Font.h"
 
 // @f4 0x14230b020
 namespace f4m_14230b020 {
@@ -320,18 +327,8 @@ void FUN_14230b260(Object* apArg1)
 }   // namespace f4m_14230b260
 
 // @f4 0x14230b270
-namespace f4m_14230b270 {
 namespace Scaleform {
 namespace Render {
-class GlyphRaster;
-
-class Font
-{
-public:
-    virtual ~Font();
-    virtual bool GetGlyphRaster(unsigned int glyphIndex, unsigned int hintedSize, GlyphRaster* raster);   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x14230b270
 bool Font::GetGlyphRaster(unsigned int glyphIndex, unsigned int hintedSize, GlyphRaster* raster)
 {
@@ -339,7 +336,6 @@ bool Font::GetGlyphRaster(unsigned int glyphIndex, unsigned int hintedSize, Glyp
 }
 }
 }
-}   // namespace f4m_14230b270
 
 // @f4 0x14230b280
 namespace f4m_14230b280 {
@@ -371,16 +367,8 @@ void FUN_14230b280(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_14230b280
 
 // @f4 0x14230b3f0
-namespace f4m_14230b3f0 {
 namespace Scaleform {
 namespace Render {
-class Font
-{
-public:
-    virtual ~Font();
-    virtual unsigned int GetGlyphShapeCount() const;   // slot 18 in the game
-};
-
 // src: PC_PDB_2019 0x14230b3f0
 unsigned int Font::GetGlyphShapeCount() const
 {
@@ -388,7 +376,6 @@ unsigned int Font::GetGlyphShapeCount() const
 }
 }
 }
-}   // namespace f4m_14230b3f0
 
 // @f4 0x14230b400
 namespace f4m_14230b400 {
@@ -475,19 +462,8 @@ int FUN_14230b420(const Record_14230b420* record)
 }   // namespace f4m_14230b420
 
 // @f4 0x14230b430
-namespace f4m_14230b430 {
 namespace Scaleform {
 namespace GFx {
-class FontDataCompactedSwf
-{
-public:
-    virtual ~FontDataCompactedSwf();
-    virtual unsigned int GetGlyphShapeCount() const;   // slot 18 in the game
-
-    char pad08[0xb0];
-    unsigned int NumGlyphs;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x14230b430
 unsigned int FontDataCompactedSwf::GetGlyphShapeCount() const
 {
@@ -495,7 +471,6 @@ unsigned int FontDataCompactedSwf::GetGlyphShapeCount() const
 }
 }
 }
-}   // namespace f4m_14230b430
 
 // @f4 0x14230b610
 namespace f4m_14230b610 {
@@ -959,22 +934,8 @@ unsigned __int64 FUN_14230bc50(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_14230bc50
 
 // @f4 0x14230bc70
-namespace f4m_14230bc70 {
 namespace Scaleform {
 namespace GFx {
-class ResourceKey
-{
-public:
-    enum KeyType { Key_None, Key_Unique, Key_File, Key_Gradient, Key_SubImage };
-};
-
-class GFxSystemFontResourceKeyInterface
-{
-public:
-    virtual ~GFxSystemFontResourceKeyInterface();
-    virtual ResourceKey::KeyType GetKeyType(void* hdata) const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14230bc70
 ResourceKey::KeyType GFxSystemFontResourceKeyInterface::GetKeyType(void* hdata) const
 {
@@ -982,7 +943,6 @@ ResourceKey::KeyType GFxSystemFontResourceKeyInterface::GetKeyType(void* hdata) 
 }
 }
 }
-}   // namespace f4m_14230bc70
 
 // @f4 0x14230bc80
 namespace f4m_14230bc80 {
@@ -1183,16 +1143,8 @@ void* FUN_14230bd20(Obj* self) { return self->m_value; }
 }   // namespace f4m_14230bd20
 
 // @f4 0x14230bd30
-namespace f4m_14230bd30 {
 namespace Scaleform {
 namespace Render {
-class Font
-{
-public:
-    virtual ~Font();
-    virtual float GetNominalGlyphHeight() const;   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x14230bd30
 float Font::GetNominalGlyphHeight() const
 {
@@ -1200,7 +1152,6 @@ float Font::GetNominalGlyphHeight() const
 }
 }
 }
-}   // namespace f4m_14230bd30
 
 // @f4 0x14230bd40
 namespace f4m_14230bd40 {
@@ -1238,16 +1189,8 @@ void FUN_14230bd40(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_14230bd40
 
 // @f4 0x14230bd50
-namespace f4m_14230bd50 {
 namespace Scaleform {
 namespace Render {
-class Font
-{
-public:
-    virtual ~Font();
-    virtual float GetNominalGlyphWidth() const;   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x14230bd50
 float Font::GetNominalGlyphWidth() const
 {
@@ -1255,7 +1198,6 @@ float Font::GetNominalGlyphWidth() const
 }
 }
 }
-}   // namespace f4m_14230bd50
 
 // @f4 0x14230bd60
 namespace f4m_14230bd60 {
@@ -1365,29 +1307,8 @@ uint32_t FUN_14230bd90(const Object_14230bd90* object)
 }   // namespace f4m_14230bd90
 
 // @f4 0x14230bda0
-namespace f4m_14230bda0 {
 namespace Scaleform {
 namespace GFx {
-class FontPackParams
-{
-public:
-    struct TextureConfig
-    {
-        int NominalSize;   // 0x0
-    };
-
-};
-
-class TextureGlyphData
-{
-public:
-    virtual ~TextureGlyphData();
-    int GetNominalSize() const;
-
-    char pad08[0x8];
-    FontPackParams::TextureConfig PackTextureConfig;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14230bda0
 int TextureGlyphData::GetNominalSize() const
 {
@@ -1395,7 +1316,6 @@ int TextureGlyphData::GetNominalSize() const
 }
 }
 }
-}   // namespace f4m_14230bda0
 
 // @f4 0x14230bdb0
 namespace f4m_14230bdb0 {
@@ -1498,22 +1418,8 @@ void Object_14230bdf0::FUN_14230bdf0()
 }   // namespace f4m_14230bdf0
 
 // @f4 0x14230be00
-namespace f4m_14230be00 {
-namespace Scaleform {
-namespace Render {
-class ShapeDataInterface;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class FontDataCompactedGfx
-{
-public:
-    virtual ~FontDataCompactedGfx();
-    virtual const Scaleform::Render::ShapeDataInterface* GetPermanentGlyphShape(unsigned int) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x14230be00
 const Scaleform::Render::ShapeDataInterface* FontDataCompactedGfx::GetPermanentGlyphShape(unsigned int) const
 {
@@ -1521,25 +1427,10 @@ const Scaleform::Render::ShapeDataInterface* FontDataCompactedGfx::GetPermanentG
 }
 }
 }
-}   // namespace f4m_14230be00
 
 // @f4 0x14230be10
-namespace f4m_14230be10 {
-namespace Scaleform {
-namespace Render {
-class ShapeDataInterface;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class FontDataCompactedSwf
-{
-public:
-    virtual ~FontDataCompactedSwf();
-    virtual const Scaleform::Render::ShapeDataInterface* GetPermanentGlyphShape(unsigned int) const;   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x14230be10
 const Scaleform::Render::ShapeDataInterface* FontDataCompactedSwf::GetPermanentGlyphShape(unsigned int) const
 {
@@ -1547,7 +1438,6 @@ const Scaleform::Render::ShapeDataInterface* FontDataCompactedSwf::GetPermanentG
 }
 }
 }
-}   // namespace f4m_14230be10
 
 // @f4 0x14230be20
 namespace f4m_14230be20 {
@@ -1752,18 +1642,8 @@ unsigned int FUN_14230bf00(const Record_14230bf00* record)
 }   // namespace f4m_14230bf00
 
 // @f4 0x14230bf10
-namespace f4m_14230bf10 {
 namespace Scaleform {
 namespace Render {
-class GlyphShape;
-
-class Font
-{
-public:
-    virtual ~Font();
-    virtual bool GetTemporaryGlyphShape(unsigned int glyphIndex, unsigned int hintedSize, GlyphShape* shape);   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x14230bf10
 bool Font::GetTemporaryGlyphShape(unsigned int glyphIndex, unsigned int hintedSize, GlyphShape* shape)
 {
@@ -1771,7 +1651,6 @@ bool Font::GetTemporaryGlyphShape(unsigned int glyphIndex, unsigned int hintedSi
 }
 }
 }
-}   // namespace f4m_14230bf10
 
 // @f4 0x14230bf20
 namespace f4m_14230bf20 {
@@ -1837,18 +1716,8 @@ void FUN_14230bf40(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_14230bf40
 
 // @f4 0x14230bf50
-namespace f4m_14230bf50 {
 namespace Scaleform {
 namespace Render {
-struct TextureGlyph;
-
-class Font
-{
-public:
-    virtual ~Font();
-    virtual const TextureGlyph* GetTextureGlyph(unsigned int glyphIndex) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x14230bf50
 const TextureGlyph* Font::GetTextureGlyph(unsigned int glyphIndex) const
 {
@@ -1856,7 +1725,6 @@ const TextureGlyph* Font::GetTextureGlyph(unsigned int glyphIndex) const
 }
 }
 }
-}   // namespace f4m_14230bf50
 
 // @f4 0x14230bf60
 namespace f4m_14230bf60 {

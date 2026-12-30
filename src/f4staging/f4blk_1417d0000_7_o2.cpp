@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "ArrayOfTuplesImplementation.h"
 #include "RealArrayView.h"
 #include "VecArrayImplementation.h"
 
@@ -2039,22 +2040,10 @@ void VecArrayImplementation::setSize(int n)
 }   // namespace f4m_1417d7f10
 
 // @f4 0x1417d7fb0
-namespace f4m_1417d7fb0 {
-struct ArrayOfTuplesImplementation
-{
-    struct View
-    {
-        virtual ~View();
-        virtual void setSize(int n);   // slot 4 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x1417d7fb0
 void ArrayOfTuplesImplementation::View::setSize(int n)
 {
 }
-}   // namespace f4m_1417d7fb0
 
 // @f4 0x1417d7fc0
 namespace f4m_1417d7fc0 {

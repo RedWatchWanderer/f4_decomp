@@ -1,11 +1,14 @@
 // BSEffectShaderProperty
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSShaderProperty.h"
 
+class BSGeometry;
 class BSParticleShaderCubeEmitter;
+class BSShaderAccumulator;
 class NiColor;
 class NiObject;
 class NiStream;
@@ -15,8 +18,7 @@ class BSEffectShaderProperty : public BSShaderProperty
 public:
     virtual bool RegisterStreamables(NiStream& kStream);   // slot 29
     virtual bool IsEqual(NiObject* pkObject);   // slot 31
-    // BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry *, unsigned int, BSShaderAccumulator *)
-    virtual void slot43();   // slot 43
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses(BSGeometry*, unsigned int, BSShaderAccumulator*);   // slot 43
     virtual int QShader() const;   // slot 54
 
     BSParticleShaderCubeEmitter* QEnvCubeEmitter() const;

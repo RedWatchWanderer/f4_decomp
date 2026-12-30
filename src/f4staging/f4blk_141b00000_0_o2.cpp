@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSXAudio2DataSrc.h"
+#include "RiffFile_RiffMetaData.h"
 
 // @f4 0x141b00010
 namespace f4m_141b00010 {
@@ -381,73 +383,25 @@ void* FUN_141b00390(void* rcx)
 }   // namespace f4m_141b00390
 
 // @f4 0x141b003a0
-namespace f4m_141b003a0 {
-class BSXAudio2DataSrc
-{
-public:
-    struct StreamPacket
-    {
-        bool QContainsByte(unsigned int auiQueryByte) const;
-
-        char pad00[0x4];
-        unsigned int uiPlaybackBufferUtilization;   // 0x4
-        unsigned int uiDataOffset;   // 0x8
-    };
-
-};
-
 // src: PC_PDB_2019 0x141b003a0
 bool BSXAudio2DataSrc::StreamPacket::QContainsByte(unsigned int auiQueryByte) const
 {
     return auiQueryByte >= uiDataOffset && auiQueryByte < uiDataOffset + uiPlaybackBufferUtilization;
 }
-}   // namespace f4m_141b003a0
 
 // @f4 0x141b003c0
-namespace f4m_141b003c0 {
-class BSXAudio2DataSrc
-{
-public:
-    virtual ~BSXAudio2DataSrc();
-    const unsigned int* QDPDSPacketArray() const;
-
-    char pad08[0xb8];
-    unsigned int* pDPDSArray;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x141b003c0
 const unsigned int* BSXAudio2DataSrc::QDPDSPacketArray() const
 {
     return pDPDSArray;
 }
-}   // namespace f4m_141b003c0
 
 // @f4 0x141b003d0
-namespace f4m_141b003d0 {
-namespace RiffFile {
-struct RiffMetaData
-{
-    char pad00[0x2c];
-    unsigned int uiDPDSPackets;   // 0x2C
-};
-}
-
-class BSXAudio2DataSrc
-{
-public:
-    virtual ~BSXAudio2DataSrc();
-    unsigned int QDPDSPacketCount() const;
-
-    char pad08[0x50];
-    RiffFile::RiffMetaData RiffData;   // 0x58
-};
-
 // src: PC_PDB_2019 0x141b003d0
 unsigned int BSXAudio2DataSrc::QDPDSPacketCount() const
 {
     return RiffData.uiDPDSPackets;
 }
-}   // namespace f4m_141b003d0
 
 // @f4 0x141b003e0
 namespace f4m_141b003e0 {
@@ -500,26 +454,11 @@ bool FUN_141b00400(const Handle_141b00400* handle)
 }   // namespace f4m_141b00400
 
 // @f4 0x141b00410
-namespace f4m_141b00410 {
-class BSXAudio2DataSrc
-{
-public:
-    struct StreamPacket
-    {
-        bool QLastPacket() const;
-
-        char pad00[0xc];
-        unsigned int uiFlags;   // 0xC
-    };
-
-};
-
 // src: PC_PDB_2019 0x141b00410
 bool BSXAudio2DataSrc::StreamPacket::QLastPacket() const
 {
     return uiFlags & 0x1u;
 }
-}   // namespace f4m_141b00410
 
 // @f4 0x141b00420
 namespace f4m_141b00420 {

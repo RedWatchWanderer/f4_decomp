@@ -1,5 +1,8 @@
 // GuardActorPackageData
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "ActorPackageData.h"
@@ -13,6 +16,8 @@ enum PTYPE : int;
 class GuardActorPackageData : public ActorPackageData
 {
 public:
+    enum GUARD_STATE : int;
+
     virtual PTYPE GetPackageType();   // slot 1
     virtual void SaveGame(BGSSaveFormBuffer*);   // slot 5
     virtual void LoadGame(ActorPackageLoadFormBuffer*);   // slot 6
@@ -20,7 +25,8 @@ public:
     void SetInterruptMode(bool abmode);
 
 private:
-    char pad08[0x8];
+    GuardActorPackageData::GUARD_STATE eState;   // 0x8
+    char pad0C[0x4];
     int iWarningCount;   // 0x10
     float fGuardTimer;   // 0x14
     const IAIWorldLocation* pWarnOnlyArea;   // 0x18

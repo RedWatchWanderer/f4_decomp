@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_Render_DDS_DDSFileImageSource.h"
+#include "Scaleform_Render_DDS_DDSHeaderInfo.h"
+#include "Scaleform_Render_DDS_FileReader.h"
+#include "Scaleform_Render_ImageFileFormat.h"
 
 // @f4 0x142420100
 namespace f4m_142420100 {
@@ -823,23 +827,9 @@ void FUN_142420750(BitWidths_142420750* self)
 }   // namespace f4m_142420750
 
 // @f4 0x142420ae0
-namespace f4m_142420ae0 {
-namespace Scaleform {
-namespace Render {
-enum ImageFileFormat { ImageFile_Unopened, ImageFile_Unknown, ImageFile_JPEG, ImageFile_DDS, ImageFile_PNG, ImageFile_TGA, ImageFile_PVR, ImageFile_KTX, ImageFile_GXT, ImageFile_GTX, ImageFile_GNF, ImageFile_SIF, ImageFile_Other };
-}
-}
-
 namespace Scaleform {
 namespace Render {
 namespace DDS {
-class FileReader
-{
-public:
-    virtual ~FileReader();
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142420ae0
 Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
@@ -848,29 +838,11 @@ Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 }
 }
 }
-}   // namespace f4m_142420ae0
 
 // @f4 0x142420af0
-namespace f4m_142420af0 {
 namespace Scaleform {
 namespace Render {
 namespace DDS {
-struct DDSHeaderInfo
-{
-    char pad00[0x10];
-    unsigned long MipmapCount;   // 0x10
-};
-
-class DDSFileImageSource
-{
-public:
-    virtual ~DDSFileImageSource();
-    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
-
-    char pad08[0x34];
-    DDSHeaderInfo HeaderInfo;   // 0x3C
-};
-
 // src: PC_PDB_2019 0x142420af0
 unsigned int DDSFileImageSource::GetMipmapCount() const
 {
@@ -879,7 +851,6 @@ unsigned int DDSFileImageSource::GetMipmapCount() const
 }
 }
 }
-}   // namespace f4m_142420af0
 
 // @f4 0x142420b00
 namespace f4m_142420b00 {

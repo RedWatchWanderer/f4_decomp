@@ -1,7 +1,6 @@
 // src/f4staging/f4blk_141a20000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
-#include "hkbInternal_hks_CodeGenerator.h"
 
 
 // @f4 0x141a280e0
@@ -654,8 +653,16 @@ void FUN_141a286c0(void* context, Instruction_141a286c0* instruction, uint32_t i
 }   // namespace f4m_141a286c0
 
 // @f4 0x141a28760
+namespace f4m_141a28760 {
 namespace hkbInternal {
 namespace hks {
+class CodeGenerator
+{
+protected:
+    void signalLimitExceeded(unsigned int limit, const char* what);
+    void checkLimit(unsigned int value, unsigned int limit, const char* message);
+};
+
 // src: PC_PDB_2019 0x141a28760
 void CodeGenerator::checkLimit(unsigned int value, unsigned int limit, const char* message)
 {
@@ -664,6 +671,7 @@ void CodeGenerator::checkLimit(unsigned int value, unsigned int limit, const cha
 }
 }
 }
+}   // namespace f4m_141a28760
 
 // @f4 0x141a28780
 namespace f4m_141a28780 {

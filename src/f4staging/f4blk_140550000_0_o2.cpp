@@ -16,6 +16,7 @@
 #include "BSPerformanceTimerManager.h"
 #include "BSTreeManager.h"
 #include "ImageSpaceEffectScalableAmbientObscuranceCS.h"
+#include "Main.h"
 #include "ShadowSceneNode.h"
 
 // @f4 0x140550000
@@ -449,23 +450,11 @@ bool ShadowSceneNode::QWireframe() const
 }
 
 // @f4 0x140550340
-namespace f4m_140550340 {
-class Main
-{
-public:
-    virtual ~Main();
-    void QuitGame();
-
-    char pad08[0x1c];
-    bool bQuitGame;   // 0x24
-};
-
 // src: PC_PDB_2019 0x140550340
 void Main::QuitGame()
 {
     bQuitGame = true;
 }
-}   // namespace f4m_140550340
 
 // @f4 0x140550350
 namespace f4m_140550350 {

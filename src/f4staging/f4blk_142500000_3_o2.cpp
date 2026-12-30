@@ -789,26 +789,12 @@ bool IMovementQueryPathFollowing::GetStoppingPoint(NiPoint3A&, float&) const
 }
 
 // @f4 0x142503b90
-namespace f4m_142503b90 {
-template <class T, class U>
-class BSTSmartPointer;
-class BSPathingLocation;
-struct BSTSmartPointerIntrusiveRefCount;
-class MovementMessage;
-
-class IMovementQueryPathFollowing
-{
-public:
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool GetNextAction(BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>&, float&, BSPathingLocation&) const;   // slot 20 in the game
-};
-
 // src: PC_PDB_2019 0x142503b90
-bool IMovementQueryPathFollowing::GetNextAction(BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>&, float&, BSPathingLocation&) const
+bool IMovementQueryPathFollowing::GetNextAction(
+    BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>&, float&, BSPathingLocation&) const
 {
     return false;
 }
-}   // namespace f4m_142503b90
 
 // @f4 0x142503ba0
 // src: PC_PDB_2019 0x142503ba0
@@ -853,22 +839,11 @@ void FUN_142503be0(void* self)
 }   // namespace f4m_142503be0
 
 // @f4 0x142503c00
-namespace f4m_142503c00 {
-class IMovementQueryPathFollowing
-{
-public:
-    struct INodeVisitor;
-
-    virtual ~IMovementQueryPathFollowing();
-    virtual bool IterateOverNextNodes(IMovementQueryPathFollowing::INodeVisitor&) const;   // slot 25 in the game
-};
-
 // src: PC_PDB_2019 0x142503c00
 bool IMovementQueryPathFollowing::IterateOverNextNodes(IMovementQueryPathFollowing::INodeVisitor&) const
 {
     return false;
 }
-}   // namespace f4m_142503c00
 
 // @f4 0x142503c10
 // src: PC_PDB_2019 0x142503c10
@@ -878,22 +853,11 @@ bool IMovementQueryPathFollowing::GetCurrentPathDirection(NiPoint3A&) const
 }
 
 // @f4 0x142503c20
-namespace f4m_142503c20 {
-class IMovementQueryPathFollowing
-{
-public:
-    enum PATH_FOLLOWER_TURN_IN_PLACE_RESULT { TIPR_NOT_TURNING, TIPR_TURNING_TO_START_PATH, TIPR_TURNING_WHILE_ON_PATH, TIPR_TURNING_TO_END_PATH, TIPR_TURNING_TO_FACE_TARGET };
-
-    virtual ~IMovementQueryPathFollowing();
-    virtual IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const;   // slot 27 in the game
-};
-
 // src: PC_PDB_2019 0x142503c20
 IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT IMovementQueryPathFollowing::IsPathFollowerTurningInPlace() const
 {
     return IMovementQueryPathFollowing::TIPR_NOT_TURNING;
 }
-}   // namespace f4m_142503c20
 
 // @f4 0x142503c30
 namespace f4m_142503c30 {

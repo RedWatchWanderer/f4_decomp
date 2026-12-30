@@ -6,9 +6,7 @@
 #include <new>
 
 // @f4 0x1424871e0
-namespace f4m_1424871e0 {
 class BSIMusicType;
-
 extern BSIMusicType* DAT_146593c70;   // pCurrent
 
 namespace BSMusicManager {
@@ -18,7 +16,6 @@ const BSIMusicType* QCurrentMusic()
     return DAT_146593c70;
 }
 }
-}   // namespace f4m_1424871e0
 
 // @f4 0x1424871f0
 namespace f4m_1424871f0 {

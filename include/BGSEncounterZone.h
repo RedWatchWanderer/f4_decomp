@@ -1,6 +1,6 @@
 // BGSEncounterZone
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions.
+// Not described here yet: some of its overrides.
 #pragma once
 #include "f4_common.h"
 #include "ENCOUNTER_ZONE_DATA.h"

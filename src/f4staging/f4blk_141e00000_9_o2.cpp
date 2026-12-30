@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include "hknpVehicleRayCastWheelCollide.h"
+#include "hknpVehicleWheelCollide.h"
 
 // @f4 0x141e09040
 namespace f4m_141e09040 {
@@ -1560,23 +1561,12 @@ template struct hkArray_141e09ef0<Elem_141e09ef0>;
 }   // namespace f4m_141e09ef0
 
 // @f4 0x141e09f60
-namespace f4m_141e09f60 {
-class hknpVehicleInstance;
-
-class hknpVehicleWheelCollide
-{
-public:
-    struct CollisionDetectionWheelOutput;
-
-    virtual ~hknpVehicleWheelCollide();
-    virtual void wheelCollideCallback(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo);   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141e09f60
-void hknpVehicleWheelCollide::wheelCollideCallback(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo)
+void hknpVehicleWheelCollide::wheelCollideCallback(
+    const hknpVehicleInstance* vehicle, unsigned char wheelIndex,
+    hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo)
 {
 }
-}   // namespace f4m_141e09f60
 
 // @f4 0x141e09f70
 extern const hkClass DAT_1465761b0;   // hknpVehicleRayCastWheelCollideClass

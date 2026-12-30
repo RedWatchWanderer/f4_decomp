@@ -1,8 +1,10 @@
 // Scaleform::HeapPT::Granulator
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_HeapPT_AllocLite.h"
+#include "Scaleform_Heap_MemVisitor.h"
 
 namespace Scaleform {
 class SysAllocPaged;
@@ -12,6 +14,11 @@ namespace Scaleform {
 namespace HeapPT {
 class Granulator
 {
+public:
+    void VisitMem(
+        Scaleform::Heap::MemVisitor* visitor, Scaleform::Heap::MemVisitor::Category catSegm,
+        Scaleform::Heap::MemVisitor::Category catFree) const;
+
 private:
     Scaleform::SysAllocPaged* pSysAlloc;   // 0x0
     unsigned __int64 Granularity;   // 0x8

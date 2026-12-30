@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbBlenderGenerator.h"
 
 // @f4 0x1418cba00
 namespace f4m_1418cba00 {
@@ -171,19 +172,6 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
 }   // namespace f4m_1418cbdc0
 
 // @f4 0x1418cbf40
-namespace f4m_1418cbf40 {
-class hkbBlenderGenerator
-{
-public:
-    virtual ~hkbBlenderGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-
-    char pad08[0x80];
-    float m_referencePoseWeightThreshold;   // 0x88
-    char pad8C[0x48];
-    int m_numActiveChildren;   // 0xD4
-};
-
 // src: PC_PDB_2019 0x1418cbf40
 bool hkbBlenderGenerator::canRecycleOutput() const
 {
@@ -192,4 +180,4 @@ bool hkbBlenderGenerator::canRecycleOutput() const
     }
     return false;
 }
-}   // namespace f4m_1418cbf40
+

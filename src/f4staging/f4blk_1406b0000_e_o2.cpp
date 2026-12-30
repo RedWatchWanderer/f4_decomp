@@ -4,7 +4,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BGSProcedureHoldPositionExecState.h"
 #include "BGSProcedureTreeBranch.h"
+#include "BGSProcedureTreeSimultaneous.h"
 #include "IProcedureTreeItem.h"
 
 // @f4 0x1406be060
@@ -1512,45 +1514,18 @@ const BGSPackageFlagOverrides* BGSProcedureTreeBranch::GetFlagOverrides() const
 }
 
 // @f4 0x1406beb80
-namespace f4m_1406beb80 {
-class BGSPackageFlagOverrides;
-
-class BGSProcedureTreeSimultaneous
-{
-public:
-    virtual ~BGSProcedureTreeSimultaneous();
-    virtual const BGSPackageFlagOverrides* GetFlagOverrides() const;   // slot 14 in the game
-
-    char pad08[0x28];
-    BGSPackageFlagOverrides* pFlagOverrides;   // 0x30
-};
-
 // src: PC_PDB_2019 0x1406beb80
 const BGSPackageFlagOverrides* BGSProcedureTreeSimultaneous::GetFlagOverrides() const
 {
     return pFlagOverrides;
 }
-}   // namespace f4m_1406beb80
 
 // @f4 0x1406beb90
-namespace f4m_1406beb90 {
-class IAIWorldLocation;
-
-class BGSProcedureHoldPositionExecState
-{
-public:
-    virtual ~BGSProcedureHoldPositionExecState();
-    virtual const IAIWorldLocation* GetHoldPositionLocation() const;   // slot 4 in the game
-
-    const IAIWorldLocation* pHoldLocation;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1406beb90
 const IAIWorldLocation* BGSProcedureHoldPositionExecState::GetHoldPositionLocation() const
 {
     return pHoldLocation;
 }
-}   // namespace f4m_1406beb90
 
 // @f4 0x1406beba0
 namespace f4m_1406beba0 {

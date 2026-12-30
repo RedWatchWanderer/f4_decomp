@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbLuaBase.h"
 #include "havok_base.h"
 
 // @f4 0x1419f9080
@@ -1136,23 +1137,6 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
 }   // namespace f4m_1419f9dc0
 
 // @f4 0x1419f9ee0
-namespace f4m_1419f9ee0 {
-namespace hkbInternal {
-struct lua_State;
-}
-
-class hkbLuaBase
-{
-public:
-    class LuaOptions;
-
-private:
-    static void checkNumArgs(hkbInternal::lua_State* L, int numArgsExpected, const char* name);
-    static float accessTimestep(hkbInternal::lua_State* L, const hkbLuaBase::LuaOptions* options);
-    static const hkbLuaBase::LuaOptions* getOptions(hkbInternal::lua_State* L);
-    static int hklua_hkbGetTimestep(hkbInternal::lua_State* L);
-};
-
 namespace hkbInternal {
 void lua_pushnumber(lua_State* s, float n);
 }
@@ -1164,4 +1148,4 @@ int hkbLuaBase::hklua_hkbGetTimestep(hkbInternal::lua_State* L)
     hkbInternal::lua_pushnumber(L, accessTimestep(L, getOptions(L)));
     return 1;
 }
-}   // namespace f4m_1419f9ee0
+

@@ -2,30 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_GFx_ImageCreator.h"
 
 // @f4 0x1422fd360
-namespace f4m_1422fd360 {
-namespace Scaleform {
-class String;
-}
-
-namespace Scaleform {
-namespace Render {
-class Image;
-}
-}
-
 namespace Scaleform {
 namespace GFx {
-class ImageCreateInfo;
-
-class ImageCreator
-{
-public:
-    virtual ~ImageCreator();
-    virtual Scaleform::Render::Image* LoadProtocolImage(const ImageCreateInfo& info, const Scaleform::String& url);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x1422fd360
 Scaleform::Render::Image* ImageCreator::LoadProtocolImage(const ImageCreateInfo& info, const Scaleform::String& url)
 {
@@ -33,7 +14,6 @@ Scaleform::Render::Image* ImageCreator::LoadProtocolImage(const ImageCreateInfo&
 }
 }
 }
-}   // namespace f4m_1422fd360
 
 // @f4 0x1422fd370
 namespace f4m_1422fd370 {

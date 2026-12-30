@@ -623,14 +623,12 @@ void NiSmallObjectAllocator::Deallocate(void* p, unsigned __int64 stNumBytes)
 }   // namespace f4m_141b419a0
 
 // @f4 0x141b41a60
-namespace f4m_141b41a60 {
 namespace BSStringPool {
 // src: PC_PDB_2019 0x141b41a60
 void InitSDM()
 {
 }
 }
-}   // namespace f4m_141b41a60
 
 // @f4 0x141b41a70
 namespace f4m_141b41a70 {

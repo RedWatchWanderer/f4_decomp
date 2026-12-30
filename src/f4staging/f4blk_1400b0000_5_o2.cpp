@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "BGSSaveFormBuffer.h"
 #include "BSExtraData.h"
+#include "ExtraEssentialProtected.h"
 #include "ExtraMissingRefIDs.h"
 #include "ExtraOcclusionPlaneRefData.h"
 #include "ExtraPatrolRefData.h"
@@ -965,25 +966,11 @@ void ExtraMissingRefIDs::SetEnableParentID(unsigned int auiID)
 }
 
 // @f4 0x1400b5e10
-namespace f4m_1400b5e10 {
-class ExtraEssentialProtected
-{
-public:
-    enum Status : char;
-
-    virtual ~ExtraEssentialProtected();
-    void SetEssential(ExtraEssentialProtected::Status aStatus);
-
-    char pad08[0x10];
-    ExtraEssentialProtected::Status Essential;   // 0x18
-};
-
 // src: PC_PDB_2019 0x1400b5e10
 void ExtraEssentialProtected::SetEssential(ExtraEssentialProtected::Status aStatus)
 {
     Essential = aStatus;
 }
-}   // namespace f4m_1400b5e10
 
 // @f4 0x1400b5e20
 // src: PC_PDB_2019 0x1400b5e20

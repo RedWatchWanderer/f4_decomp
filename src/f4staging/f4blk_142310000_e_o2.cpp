@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "Scaleform_GFx_ButtonDef.h"
+#include "Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x14231e1d0
 namespace f4m_14231e1d0 {
@@ -726,22 +727,8 @@ unsigned int ButtonDef::GetResourceTypeCode() const
 }
 
 // @f4 0x14231e9f0
-namespace f4m_14231e9f0 {
 namespace Scaleform {
 namespace GFx {
-class CharacterDef
-{
-public:
-    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
-};
-
-class ButtonDef
-{
-public:
-    virtual ~ButtonDef();
-    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14231e9f0
 CharacterDef::CharacterDefType ButtonDef::GetType() const
 {
@@ -749,7 +736,6 @@ CharacterDef::CharacterDefType ButtonDef::GetType() const
 }
 }
 }
-}   // namespace f4m_14231e9f0
 
 // @f4 0x14231eae0
 namespace f4m_14231eae0 {

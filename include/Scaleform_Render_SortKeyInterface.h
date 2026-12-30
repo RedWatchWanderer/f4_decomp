@@ -22,7 +22,7 @@ struct SortKeyInterface
     virtual ~SortKeyInterface();   // slot 0
     virtual void AddRef(void*);   // slot 1
     virtual void Release(void*);   // slot 2
-    virtual Scaleform::Render::SortKeyTransition GetRangeTransition(void*, const Scaleform::Render::SortKey&);   // slot 3
+    virtual SortKeyTransition GetRangeTransition(void*, const SortKey&);   // slot 3
     virtual bool UpdateBundleEntry(void*, BundleEntry*, TreeCacheRoot*, Renderer2DImpl*, const BundleIterator&);   // slot 4
     virtual void DrawBundleEntry(void*, BundleEntry*, Renderer2DImpl*);   // slot 5
 

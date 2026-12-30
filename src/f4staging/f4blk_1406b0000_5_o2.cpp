@@ -6,7 +6,6 @@
 #include <string.h>
 
 // @f4 0x1406b54b0
-namespace f4m_1406b54b0 {
 extern bool DAT_145a03050;   // bBGSPackagesAndProceduresInitialized
 
 namespace BGSPackageProcedureSDM {
@@ -16,7 +15,6 @@ void KillSDM()
     DAT_145a03050 = false;
 }
 }
-}   // namespace f4m_1406b54b0
 
 // @f4 0x1406b54c0
 namespace f4m_1406b54c0 {

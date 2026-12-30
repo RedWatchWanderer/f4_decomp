@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_Text_DocView.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 #include "Scaleform_Render_Text_RightToLeftIterator.h"
 
 // @f4 0x14228b270
@@ -1184,20 +1186,9 @@ uint32_t FUN_14228bc60(Object_14228bc60* object)
 }   // namespace f4m_14228bc60
 
 // @f4 0x14228bc70
-namespace f4m_14228bc70 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    bool IsAutoSizeX() const;
-
-    char pad08[0x140];
-    unsigned char Flags;   // 0x148
-};
-
 // src: PC_PDB_2019 0x14228bc70
 bool DocView::IsAutoSizeX() const
 {
@@ -1206,23 +1197,11 @@ bool DocView::IsAutoSizeX() const
 }
 }
 }
-}   // namespace f4m_14228bc70
 
 // @f4 0x14228bc80
-namespace f4m_14228bc80 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    bool IsAutoSizeY() const;
-
-    char pad08[0x140];
-    unsigned char Flags;   // 0x148
-};
-
 // src: PC_PDB_2019 0x14228bc80
 bool DocView::IsAutoSizeY() const
 {
@@ -1231,7 +1210,6 @@ bool DocView::IsAutoSizeY() const
 }
 }
 }
-}   // namespace f4m_14228bc80
 
 // @f4 0x14228bc90
 namespace f4m_14228bc90 {
@@ -1262,22 +1240,9 @@ bool FUN_14228bc90(Outer_14228bc90* outer)
 }   // namespace f4m_14228bc90
 
 // @f4 0x14228bcb0
-namespace f4m_14228bcb0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-protected:
-    bool IsBidirectionalTextRTFlagSet() const;
-
-public:
-    char pad08[0x143];
-    unsigned char RTFlags;   // 0x14B
-};
-
 // src: PC_PDB_2019 0x14228bcb0
 bool DocView::IsBidirectionalTextRTFlagSet() const
 {
@@ -1286,7 +1251,6 @@ bool DocView::IsBidirectionalTextRTFlagSet() const
 }
 }
 }
-}   // namespace f4m_14228bcb0
 
 // @f4 0x14228bcc0
 namespace f4m_14228bcc0 {
@@ -1342,22 +1306,9 @@ bool ParagraphFormat::IsCenterAlignment() const {
 }   // namespace f4m_14228bcd0
 
 // @f4 0x14228bcf0
-namespace f4m_14228bcf0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-protected:
-    bool IsCompleteReformatReq() const;
-
-public:
-    char pad08[0x143];
-    unsigned char RTFlags;   // 0x14B
-};
-
 // src: PC_PDB_2019 0x14228bcf0
 bool DocView::IsCompleteReformatReq() const
 {
@@ -1366,7 +1317,6 @@ bool DocView::IsCompleteReformatReq() const
 }
 }
 }
-}   // namespace f4m_14228bcf0
 
 // @f4 0x14228bd00
 namespace f4m_14228bd00 {
@@ -1451,27 +1401,9 @@ bool FUN_14228bd20(Target_14228bd20* target)
 }   // namespace f4m_14228bd20
 
 // @f4 0x14228bd60
-namespace f4m_14228bd60 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    class GlyphEntry;
-    class GlyphInserter
-    {
-    public:
-        bool IsFinished() const;
-
-        LineBuffer::GlyphEntry* pGlyphs;   // 0x0
-        char pad08[0x8];
-        unsigned int GlyphIndex;   // 0x10
-        unsigned int GlyphsCount;   // 0x14
-    };
-
-};
-
 // src: PC_PDB_2019 0x14228bd60
 bool LineBuffer::GlyphInserter::IsFinished() const
 {
@@ -1482,28 +1414,11 @@ bool LineBuffer::GlyphInserter::IsFinished() const
 }
 }
 }
-}   // namespace f4m_14228bd60
 
 // @f4 0x14228bd80
-namespace f4m_14228bd80 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    class GlyphEntry;
-    class GlyphIterator
-    {
-    public:
-        bool IsFinished() const;
-
-        LineBuffer::GlyphEntry* pGlyphs;   // 0x0
-        LineBuffer::GlyphEntry* pEndGlyphs;   // 0x8
-    };
-
-};
-
 // src: PC_PDB_2019 0x14228bd80
 bool LineBuffer::GlyphIterator::IsFinished() const
 {
@@ -1514,7 +1429,6 @@ bool LineBuffer::GlyphIterator::IsFinished() const
 }
 }
 }
-}   // namespace f4m_14228bd80
 
 // @f4 0x14228bda0
 namespace f4m_14228bda0 {

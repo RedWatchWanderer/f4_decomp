@@ -1,6 +1,8 @@
 // BSTreeManager
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -9,7 +11,10 @@
 class BSTreeManager
 {
 public:
+    class IQueryCullingCamera;
+
     bool QTreesEnabled();
+    void SetCullingCamera(BSTreeManager::IQueryCullingCamera* apICamera);
     void SetTreesEnabled(bool abEnableTrees);
 
 protected:
@@ -17,7 +22,8 @@ protected:
     bool bTreesEnabled;   // 0x1
     bool bTreeAnimationsEnabled;   // 0x2
     bool m_bForceFullDetail;   // 0x3
-    char pad04[0xc];
+    char pad04[0x4];
+    BSTreeManager::IQueryCullingCamera* pICamera;   // 0x8
     BSSpinLock kSkinnedLock;   // 0x10
     BSSpinLock kTreeLock;   // 0x18
     char pad20[0x48];

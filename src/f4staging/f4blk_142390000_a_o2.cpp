@@ -3,7 +3,9 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "Scaleform_Render_RenderQueueProcessor.h"
 #include "Scaleform_Render_SortKeyInterface.h"
+#include "Scaleform_Render_SortKeyTransition.h"
 
 // @f4 0x14239a020
 namespace f4m_14239a020 {
@@ -2362,20 +2364,8 @@ void* FUN_14239aac0(UnkObject* self) {
 }   // namespace f4m_14239aac0
 
 // @f4 0x14239aad0
-namespace f4m_14239aad0 {
 namespace Scaleform {
 namespace Render {
-class RenderQueueProcessor
-{
-public:
-    enum QueueProcessFilter : int;
-
-    RenderQueueProcessor::QueueProcessFilter GetQueuePrepareFilter() const;
-
-    char pad00[0x2c];
-    RenderQueueProcessor::QueueProcessFilter QueuePrepareFilter;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x14239aad0
 RenderQueueProcessor::QueueProcessFilter RenderQueueProcessor::GetQueuePrepareFilter() const
 {
@@ -2383,7 +2373,6 @@ RenderQueueProcessor::QueueProcessFilter RenderQueueProcessor::GetQueuePrepareFi
 }
 }
 }
-}   // namespace f4m_14239aad0
 
 // @f4 0x14239aae0
 namespace f4m_14239aae0 {
@@ -2539,18 +2528,8 @@ int32_t FUN_14239ab90_Rule::FUN_14239ab90(void* unused, FUN_14239ab90_Typed* con
 }   // namespace f4m_14239ab90
 
 // @f4 0x14239abb0
-namespace f4m_14239abb0 {
 namespace Scaleform {
 namespace Render {
-class SortKey;
-enum SortKeyTransition { SKT_Skip, SKT_Replace, SKT_End };
-
-struct SortKeyInterface
-{
-    virtual ~SortKeyInterface();
-    virtual SortKeyTransition GetRangeTransition(void*, const SortKey&);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14239abb0
 SortKeyTransition SortKeyInterface::GetRangeTransition(void*, const SortKey&)
 {
@@ -2558,7 +2537,6 @@ SortKeyTransition SortKeyInterface::GetRangeTransition(void*, const SortKey&)
 }
 }
 }
-}   // namespace f4m_14239abb0
 
 // @f4 0x14239abc0
 namespace f4m_14239abc0 {

@@ -455,14 +455,6 @@ void CreationClubMenu::UpdateCreationClub_RenderLock()
 }
 
 // @f4 0x140b46e00
-namespace f4m_140b46e00 {
-class CreationClubMenu
-{
-public:
-    virtual ~CreationClubMenu();
-    virtual void PreDisplay();   // slot 5 in the game
-};
-
 namespace CreationClub {
 void ProcessPendingImageLoads();
 void TryCleanUpTextureData();
@@ -474,7 +466,6 @@ void CreationClubMenu::PreDisplay()
     CreationClub::ProcessPendingImageLoads();
     CreationClub::TryCleanUpTextureData();
 }
-}   // namespace f4m_140b46e00
 
 // @f4 0x140b46f30
 namespace f4m_140b46f30 {

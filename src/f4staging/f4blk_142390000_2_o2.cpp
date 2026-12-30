@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_Hairliner.h"
 
 // @f4 0x142392070
 namespace f4m_142392070 {
@@ -890,24 +891,8 @@ bool FloatKey_142392c10::FUN_142392c10(const FloatKey_142392c10& a_other) const
 }   // namespace f4m_142392c10
 
 // @f4 0x142392c20
-namespace f4m_142392c20 {
 namespace Scaleform {
 namespace Render {
-class Hairliner
-{
-public:
-    struct MonoChainType
-    {
-        char pad00[0x8];
-        float ySort;   // 0x8
-        float xb;   // 0xC
-        float xt;   // 0x10
-    };
-
-private:
-    static bool cmpMonoChains(const Hairliner::MonoChainType* a, const Hairliner::MonoChainType* b);
-};
-
 // src: PC_PDB_2019 0x142392c20
 bool Hairliner::cmpMonoChains(const Hairliner::MonoChainType* a, const Hairliner::MonoChainType* b)
 {
@@ -919,7 +904,6 @@ bool Hairliner::cmpMonoChains(const Hairliner::MonoChainType* a, const Hairliner
 }
 }
 }
-}   // namespace f4m_142392c20
 
 // @f4 0x142392c70
 namespace f4m_142392c70 {

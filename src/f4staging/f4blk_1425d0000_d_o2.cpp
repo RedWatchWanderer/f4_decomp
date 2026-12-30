@@ -5,6 +5,7 @@
 #include <utility>
 #include "MemoryManager.h"
 #include <xmemory>
+#include "bnet_Status_ExtServerStatusResult.h"
 
 // @f4 0x1425dd070
 namespace f4m_1425dd070 {
@@ -560,25 +561,8 @@ Result* FUN_1425dd540(Object* object, Result* result)
 }   // namespace f4m_1425dd540
 
 // @f4 0x1425dd560
-namespace f4m_1425dd560 {
 namespace bnet {
 namespace Status {
-class ExtServerStatusResult
-{
-public:
-    class StatusEntry
-    {
-    public:
-        enum Value : int;
-
-        ExtServerStatusResult::StatusEntry::Value GetValue() const;
-
-        char pad00[0x58];
-        ExtServerStatusResult::StatusEntry::Value m_value;   // 0x58
-    };
-
-};
-
 // src: PC_PDB_2019 0x1425dd560
 ExtServerStatusResult::StatusEntry::Value ExtServerStatusResult::StatusEntry::GetValue() const
 {
@@ -586,7 +570,6 @@ ExtServerStatusResult::StatusEntry::Value ExtServerStatusResult::StatusEntry::Ge
 }
 }
 }
-}   // namespace f4m_1425dd560
 
 // @f4 0x1425dd570
 namespace f4m_1425dd570 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BGSOpenCloseForm.h"
 #include "BGSTalkingActivator.h"
+#include "MenuTopicManager.h"
 #include "TESBoundAnimObject.h"
 #include "TESObjectACTI.h"
 #include "TESTopic.h"
@@ -881,23 +882,11 @@ void BGSTalkingActivator::FUN_140306ca0(BGSVoiceType* voiceType)
 }   // namespace f4m_140306ca0
 
 // @f4 0x140306cb0
-namespace f4m_140306cb0 {
-class MenuTopicManager
-{
-public:
-    virtual ~MenuTopicManager();
-    void SetReady3rdPersonCamera(bool abReady);
-
-    char pad08[0x4e];
-    bool b3rdPersonCameraReady;   // 0x56
-};
-
 // src: PC_PDB_2019 0x140306cb0
 void MenuTopicManager::SetReady3rdPersonCamera(bool abReady)
 {
     b3rdPersonCameraReady = abReady;
 }
-}   // namespace f4m_140306cb0
 
 // @f4 0x140306cc0
 namespace f4m_140306cc0 {

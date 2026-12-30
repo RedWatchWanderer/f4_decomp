@@ -6,6 +6,8 @@
 #include <memory>
 #include "BSGFxObject.h"
 #include "ButtonHintData.h"
+#include "ButtonHintDataWithClone.h"
+#include "Scaleform_GFx_FunctionHandler.h"
 
 // @f4 0x140b05080
 namespace f4m_140b05080 {
@@ -82,44 +84,12 @@ void FlashingWidget::FUN_140b05130(bool a_flashing)
 }   // namespace f4m_140b05130
 
 // @f4 0x140b05390
-namespace f4m_140b05390 {
-namespace Scaleform {
-namespace GFx {
-class FunctionHandler
-{
-public:
-    struct Params;
-};
-}
-}
-
-class ButtonHintData
-{
-public:
-    void ImportValues(const ButtonHintData& arRHS);
-protected:
-    void ReadValues();
-
-public:
-    char pad00[0x98];
-};
-
-class ButtonHintDataWithClone : public ButtonHintData
-{
-private:
-    void onAnnounceDataChange(const Scaleform::GFx::FunctionHandler::Params&);
-
-public:
-    ButtonHintData ClonedButton;   // 0x98
-};
-
 // src: PC_PDB_2019 0x140b05390
 void ButtonHintDataWithClone::onAnnounceDataChange(const Scaleform::GFx::FunctionHandler::Params&)
 {
     ReadValues();
     ClonedButton.ImportValues(*this);
 }
-}   // namespace f4m_140b05390
 
 // @f4 0x140b053c0
 namespace f4m_140b053c0 {

@@ -10,7 +10,6 @@
 #include <string.h>
 
 // @f4 0x1428dc000
-namespace f4m_1428dc000 {
 extern const char DAT_14309ea38[];
 
 namespace BSBloodSplatterShaderTechniques {
@@ -26,10 +25,8 @@ const char* GetString(unsigned int auiIndex)
     return DAT_14309ea38;
 }
 }
-}   // namespace f4m_1428dc000
 
 // @f4 0x1428dc030
-namespace f4m_1428dc030 {
 extern const char DAT_14309be70[];
 
 namespace BSBloodSplatterShaderVertexConstants {
@@ -47,10 +44,8 @@ const char* GetString(unsigned int auiIndex)
     return DAT_14309be70;
 }
 }
-}   // namespace f4m_1428dc030
 
 // @f4 0x1428dc070
-namespace f4m_1428dc070 {
 namespace BSBloodSplatterShaderVertexConstants {
 // src: PC_PDB_2019 0x1428dc070
 unsigned int GetSize(unsigned int auiIndex)
@@ -66,10 +61,8 @@ unsigned int GetSize(unsigned int auiIndex)
     return 0;
 }
 }
-}   // namespace f4m_1428dc070
 
 // @f4 0x1428dc0a0
-namespace f4m_1428dc0a0 {
 namespace BSBloodSplatterShaderPixelConstants {
 // src: PC_PDB_2019 0x1428dc0a0
 const char* GetString(unsigned int auiIndex)
@@ -83,10 +76,8 @@ const char* GetString(unsigned int auiIndex)
     }
 }
 }
-}   // namespace f4m_1428dc0a0
 
 // @f4 0x1428dc0c0
-namespace f4m_1428dc0c0 {
 namespace BSBloodSplatterShaderPixelConstants {
 // src: PC_PDB_2019 0x1428dc0c0
 unsigned int GetSize(unsigned int auiIndex, unsigned int)
@@ -94,10 +85,8 @@ unsigned int GetSize(unsigned int auiIndex, unsigned int)
     return auiIndex == 0;
 }
 }
-}   // namespace f4m_1428dc0c0
 
 // @f4 0x1428dc0d0
-namespace f4m_1428dc0d0 {
 extern const char DAT_14309ead0[];
 
 namespace BSBloodSplatterShaderSamplers {
@@ -117,7 +106,6 @@ const char* GetString(unsigned int auiIndex)
     return DAT_14309ead0;
 }
 }
-}   // namespace f4m_1428dc0d0
 
 // @f4 0x1428dc110
 namespace f4m_1428dc110 {
@@ -156,7 +144,6 @@ Names_1428dc110* FUN_1428dc110(uint32_t index, Names_1428dc110* names)
 }   // namespace f4m_1428dc110
 
 // @f4 0x1428dc170
-namespace f4m_1428dc170 {
 namespace BSBloodSplatterShaderMacros {
 // src: PC_PDB_2019 0x1428dc170
 unsigned int GetVertexShaderID(unsigned int auiID)
@@ -164,10 +151,8 @@ unsigned int GetVertexShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_1428dc170
 
 // @f4 0x1428dc180
-namespace f4m_1428dc180 {
 namespace BSBloodSplatterShaderMacros {
 // src: PC_PDB_2019 0x1428dc180
 unsigned int GetPixelShaderID(unsigned int auiID)
@@ -175,7 +160,6 @@ unsigned int GetPixelShaderID(unsigned int auiID)
     return auiID;
 }
 }
-}   // namespace f4m_1428dc180
 
 // @f4 0x1428dc190
 namespace f4m_1428dc190 {

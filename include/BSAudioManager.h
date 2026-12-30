@@ -1,22 +1,32 @@
 // BSAudioManager
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 
 class BSAudio;
 class BSAudioManagerThread;
+class NiAVObject;
+class NiPoint3;
 class SoundMessageList;
 class SoundMessageStack;
+enum SOUND_MSG : int;
 
 class BSAudioManager
 {
 public:
+    void ComposeMessage(
+        SOUND_MSG aMsg, unsigned int aID, __int64 aIntData, void* apPointerData, NiAVObject* apAVOjbData,
+        const NiPoint3& arVector);
     bool IsAudioRunningDisabled() const;
     static unsigned int OutstandingIOTasks();
+    void PositionListener(const NiPoint3& arNewPosition);
     static bool QInitialized();
     static BSAudioManager& QInstance();
     static BSAudio& QPlatformInstance();
+    void SetBeamEnd(unsigned int auiSoundID, const NiPoint3& arPos);
     void SetCacheEnabled(bool abEnableCache);
+    void SetPosition(unsigned int auiSoundID, const NiPoint3& arPos);
 protected:
     void ClearCache();
 

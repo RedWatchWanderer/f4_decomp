@@ -2,32 +2,19 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Tracer.h"
+#include "Scaleform_GFx_AvmTextFieldBase.h"
+#include "Scaleform_GFx_TextField.h"
 
 
 // @f4 0x1420bc340
-namespace f4m_1420bc340 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    enum LinkEvent : int;
-};
-
-class AvmTextFieldBase
-{
-public:
-    virtual ~AvmTextFieldBase();
-    virtual void OnLinkEventEx(TextField::LinkEvent event, unsigned int pos, unsigned int controllerIndex);   // slot 25 in the game
-};
-
 // src: PC_PDB_2019 0x1420bc340
 void AvmTextFieldBase::OnLinkEventEx(TextField::LinkEvent event, unsigned int pos, unsigned int controllerIndex)
 {
 }
 }
 }
-}   // namespace f4m_1420bc340
 
 // @f4 0x1420bc350
 namespace f4m_1420bc350 {

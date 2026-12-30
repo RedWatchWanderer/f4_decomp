@@ -182,7 +182,6 @@ int FUN_14021ab60(Holder* object, void* source)
 }   // namespace f4m_14021ab60
 
 // @f4 0x14021af60
-namespace f4m_14021af60 {
 extern bool DAT_1436dba81;   // Workshop::bEditMode
 
 namespace Workshop {
@@ -192,7 +191,6 @@ bool QNewItemMode()
     return DAT_1436dba81 == false;
 }
 }
-}   // namespace f4m_14021af60
 
 // @f4 0x14021af80
 namespace f4m_14021af80 {

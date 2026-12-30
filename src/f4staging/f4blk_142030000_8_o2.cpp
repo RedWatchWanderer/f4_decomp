@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkImage.h"
 #include "havok_base.h"
 #include <cstdint>
 #include <new>
@@ -492,15 +493,6 @@ void FUN_1420387e0(uint64_t argument1)
 }   // namespace f4m_1420387e0
 
 // @f4 0x142038830
-namespace f4m_142038830 {
-class hkImage
-{
-public:
-    enum DataType : int;
-
-    static int getSizeOf(hkImage::DataType dataType);
-};
-
 // src: PC_PDB_2019 0x142038830
 int hkImage::getSizeOf(hkImage::DataType dataType)
 {
@@ -513,7 +505,6 @@ int hkImage::getSizeOf(hkImage::DataType dataType)
     default: return -1;
     }
 }
-}   // namespace f4m_142038830
 
 // @f4 0x142038860
 namespace f4m_142038860 {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSResource_Archive2_ReaderStream.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b8c040
 namespace f4m_141b8c040 {
@@ -1031,19 +1032,8 @@ int StreamCursor::Read(uint64_t* size)
 }   // namespace f4m_141b8cd50
 
 // @f4 0x141b8ce70
-namespace f4m_141b8ce70 {
-namespace BSResource {
-enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR, EC_INVALID_TYPE, EC_MEMORY_ERROR, EC_BUSY, EC_INVALID_PARAM, EC_UNSUPPORTED };
-}
-
 namespace BSResource {
 namespace Archive2 {
-class ReaderStream
-{
-private:
-    BSResource::ErrorCode CreatePlatformContext();
-};
-
 // src: PC_PDB_2019 0x141b8ce70
 BSResource::ErrorCode ReaderStream::CreatePlatformContext()
 {
@@ -1051,7 +1041,6 @@ BSResource::ErrorCode ReaderStream::CreatePlatformContext()
 }
 }
 }
-}   // namespace f4m_141b8ce70
 
 // @f4 0x141b8ce80
 namespace f4m_141b8ce80 {

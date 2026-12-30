@@ -4,6 +4,11 @@
 #include "Scaleform_GFx_AS3_Abc_Multiname.h"
 #include "Scaleform_GFx_AS3_Value.h"
 #include "Scaleform_GFx_AS3_WeakProxy.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
+#include "Scaleform_GFx_DisplayObject.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_InteractiveObject.h"
+#include "Scaleform_GFx_TextField.h"
 #include "Scaleform_WeakPtrProxy.h"
 
 
@@ -128,39 +133,8 @@ bool FUN_1420b2c20(Node_1420b2c20* node)
 }   // namespace f4m_1420b2c20
 
 // @f4 0x1420b2c70
-namespace f4m_1420b2c70 {
 namespace Scaleform {
 namespace GFx {
-class ASMovieRootBase;
-
-class DisplayObjectBase
-{
-public:
-    virtual ~DisplayObjectBase();
-
-    char pad08[0x18];
-    ASMovieRootBase* pASRoot;   // 0x20
-};
-
-class DisplayObject : public DisplayObjectBase
-{
-};
-
-class ASMovieRootBase
-{
-public:
-    virtual ~ASMovieRootBase();
-
-    char pad08[0x18];
-    unsigned char AVMVersion;   // 0x20
-};
-
-class InteractiveObject : public DisplayObject
-{
-public:
-    bool IsAVM2() const;
-};
-
 // src: PC_PDB_2019 0x1420b2c70
 bool InteractiveObject::IsAVM2() const
 {
@@ -168,7 +142,6 @@ bool InteractiveObject::IsAVM2() const
 }
 }
 }
-}   // namespace f4m_1420b2c70
 
 // @f4 0x1420b2c80
 namespace f4m_1420b2c80 {
@@ -202,19 +175,8 @@ bool Traits::IsAbcObject() const
 }   // namespace f4m_1420b2c80
 
 // @f4 0x1420b2c90
-namespace f4m_1420b2c90 {
 namespace Scaleform {
 namespace GFx {
-class DisplayObject
-{
-public:
-    virtual ~DisplayObject();
-    bool IsAcceptAnimMovesFlagSet() const;
-
-    char pad08[0x80];
-    unsigned short Flags;   // 0x88
-};
-
 // src: PC_PDB_2019 0x1420b2c90
 bool DisplayObject::IsAcceptAnimMovesFlagSet() const
 {
@@ -222,7 +184,6 @@ bool DisplayObject::IsAcceptAnimMovesFlagSet() const
 }
 }
 }
-}   // namespace f4m_1420b2c90
 
 // @f4 0x1420b2ca0
 namespace f4m_1420b2ca0 {
@@ -269,19 +230,8 @@ uint32_t FUN_1420b2cc0(const UnkObject_1420b2cc0* obj)
 }   // namespace f4m_1420b2cc0
 
 // @f4 0x1420b2cd0
-namespace f4m_1420b2cd0 {
 namespace Scaleform {
 namespace GFx {
-class InteractiveObject
-{
-public:
-    virtual ~InteractiveObject();
-    bool IsAdvanceDisabled() const;
-
-    char pad08[0xb0];
-    unsigned long Flags;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x1420b2cd0
 bool InteractiveObject::IsAdvanceDisabled() const
 {
@@ -289,7 +239,6 @@ bool InteractiveObject::IsAdvanceDisabled() const
 }
 }
 }
-}   // namespace f4m_1420b2cd0
 
 // @f4 0x1420b2ce0
 namespace Scaleform {
@@ -531,19 +480,8 @@ bool FUN_1420b2ed0(FlagsObject_1420b2ed0* obj)
 }   // namespace f4m_1420b2ed0
 
 // @f4 0x1420b2ee0
-namespace f4m_1420b2ee0 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    bool IsAutoSize() const;
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x1420b2ee0
 bool TextField::IsAutoSize() const
 {
@@ -551,7 +489,6 @@ bool TextField::IsAutoSize() const
 }
 }
 }
-}   // namespace f4m_1420b2ee0
 
 // @f4 0x1420b2fb0
 namespace f4m_1420b2fb0 {

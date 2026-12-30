@@ -678,27 +678,13 @@ const hkClass& hkbBehaviorInfo::staticClass()
 }
 
 // @f4 0x141dea590
-namespace f4m_141dea590 {
-class hkClass;
-
 extern const hkClass DAT_14656b600;   // hkbBehaviorInfoIdToNamePairClass
-
-class hkbBehaviorInfo
-{
-public:
-    struct IdToNamePair
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141dea590
 const hkClass& hkbBehaviorInfo::IdToNamePair::staticClass()
 {
     return DAT_14656b600;
 }
-}   // namespace f4m_141dea590
 
 // @f4 0x141dea5a0
 extern const hkClass DAT_14656b500;   // hkbBehaviorEventsInfoClass

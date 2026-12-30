@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_GlyphShape.h"
 #include "Scaleform_Render_ImgBlurWrapperX.h"
 #include "Scaleform_Render_ImgBlurWrapperY.h"
 #include "Scaleform_Render_Rasterizer.h"
@@ -189,29 +190,8 @@ void GlyphCache::Destroy()
 }   // namespace f4m_142434940
 
 // @f4 0x142434ab0
-namespace f4m_142434ab0 {
 namespace Scaleform {
 namespace Render {
-class TextMeshProvider;
-
-class GlyphCache
-{
-public:
-    class EvictNotifier
-    {
-    public:
-        virtual ~EvictNotifier();
-        virtual void Evict(TextMeshProvider* p);   // slot 1 in the game
-    };
-
-};
-
-class TextMeshProvider
-{
-public:
-    void OnEvictSlots();
-};
-
 // src: PC_PDB_2019 0x142434ab0
 void GlyphCache::EvictNotifier::Evict(TextMeshProvider* p)
 {
@@ -219,7 +199,6 @@ void GlyphCache::EvictNotifier::Evict(TextMeshProvider* p)
 }
 }
 }
-}   // namespace f4m_142434ab0
 
 // @f4 0x142434ac0
 namespace Scaleform {
@@ -674,19 +653,8 @@ unsigned int ImgBlurWrapperY::GetHeight() const
 }
 
 // @f4 0x142434f60
-namespace f4m_142434f60 {
 namespace Scaleform {
 namespace Render {
-class GlyphShape
-{
-public:
-    virtual ~GlyphShape();
-    unsigned int GetHintedSize() const;
-
-    char pad08[0x70];
-    unsigned int HintedSize;   // 0x78
-};
-
 // src: PC_PDB_2019 0x142434f60
 unsigned int GlyphShape::GetHintedSize() const
 {
@@ -694,7 +662,6 @@ unsigned int GlyphShape::GetHintedSize() const
 }
 }
 }
-}   // namespace f4m_142434f60
 
 // @f4 0x142434f70
 namespace f4m_142434f70 {

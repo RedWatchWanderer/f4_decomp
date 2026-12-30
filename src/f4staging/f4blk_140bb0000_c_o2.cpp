@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bb0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "StartMenuBase.h"
 
 
 // @f4 0x140bbc050
@@ -79,39 +80,18 @@ void StartMenuBase::FUN_140bbc050()
 }   // namespace f4m_140bbc050
 
 // @f4 0x140bbcd00
-namespace f4m_140bbcd00 {
-class StartMenuBase
-{
-public:
-    virtual ~StartMenuBase();
-    virtual void PreDisplay();   // slot 5 in the game
-protected:
-    void UpdateModManager_RenderLock();
-};
-
 // src: PC_PDB_2019 0x140bbcd00
 void StartMenuBase::PreDisplay()
 {
     UpdateModManager_RenderLock();
 }
-}   // namespace f4m_140bbcd00
 
 // @f4 0x140bbcd10
-namespace f4m_140bbcd10 {
-class StartMenuBase
-{
-public:
-    virtual ~StartMenuBase();
-protected:
-    virtual bool GetIsMenuReady() const;   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x140bbcd10
 bool StartMenuBase::GetIsMenuReady() const
 {
     return true;
 }
-}   // namespace f4m_140bbcd10
 
 // @f4 0x140bbcd20
 namespace f4m_140bbcd20 {

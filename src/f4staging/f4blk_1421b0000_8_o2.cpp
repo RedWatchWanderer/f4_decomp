@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_BoolFormatter.h"
 #include "Scaleform_Formatter.h"
+#include "Scaleform_ResourceFormatter.h"
 #include "Scaleform_StringDataPtr.h"
 
 
@@ -154,31 +155,13 @@ unsigned char Formatter::GetRequirements() const
 }
 
 // @f4 0x1421b8600
-namespace f4m_1421b8600 {
 namespace Scaleform {
-class ResouceProvider;
-
-class ResourceFormatter
-{
-public:
-    class ValueType
-    {
-    public:
-        const ResouceProvider* GetResouceProvider() const;
-
-        char pad00[0x10];
-        const ResouceProvider* RC_Provider;   // 0x10
-    };
-
-};
-
 // src: PC_PDB_2019 0x1421b8600
 const ResouceProvider* ResourceFormatter::ValueType::GetResouceProvider() const
 {
     return RC_Provider;
 }
 }
-}   // namespace f4m_1421b8600
 
 // @f4 0x1421b8610
 namespace f4m_1421b8610 {

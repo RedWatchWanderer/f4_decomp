@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "CombatArea.h"
 
 // @f4 0x1408a8040
 namespace f4m_1408a8040 {
@@ -898,25 +899,11 @@ void SmallArray_1408a8b50::FUN_1408a8b50(bool a_freeMemory)
 }   // namespace f4m_1408a8b50
 
 // @f4 0x1408a8b90
-namespace f4m_1408a8b90 {
-class CombatController;
-
-class CombatArea
-{
-public:
-    virtual ~CombatArea();
-    virtual void ClearCombatController();   // slot 13 in the game
-
-    char pad08[0x8];
-    CombatController* pCombatController;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1408a8b90
 void CombatArea::ClearCombatController()
 {
     pCombatController = NULL;
 }
-}   // namespace f4m_1408a8b90
 
 // @f4 0x1408a8ba0
 namespace f4m_1408a8ba0 {

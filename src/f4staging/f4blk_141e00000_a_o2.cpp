@@ -209,48 +209,22 @@ const hkClass& hclRuntimeConversionInfo::staticClass()
 }
 
 // @f4 0x141e0a170
-namespace f4m_141e0a170 {
-class hkClass;
-
 extern const hkClass DAT_146576300;   // hclRuntimeConversionInfoSlotConversionClass
-
-struct hclRuntimeConversionInfo
-{
-    struct SlotConversion
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141e0a170
 const hkClass& hclRuntimeConversionInfo::SlotConversion::staticClass()
 {
     return DAT_146576300;
 }
-}   // namespace f4m_141e0a170
 
 // @f4 0x141e0a180
-namespace f4m_141e0a180 {
-class hkClass;
-
 extern const hkClass DAT_146576350;   // hclRuntimeConversionInfoElementConversionClass
-
-struct hclRuntimeConversionInfo
-{
-    struct ElementConversion
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141e0a180
 const hkClass& hclRuntimeConversionInfo::ElementConversion::staticClass()
 {
     return DAT_146576350;
 }
-}   // namespace f4m_141e0a180
 
 // @f4 0x141e0a190
 namespace f4m_141e0a190 {
@@ -274,26 +248,13 @@ void FUN_141e0a1b0() {
 }   // namespace f4m_141e0a1b0
 
 // @f4 0x141e0a1c0
-namespace f4m_141e0a1c0 {
-class hkClass;
-
 extern const hkClass DAT_1465763f0;   // hknpMinMaxQuadTreeMinMaxLevelClass
-
-struct hknpMinMaxQuadTree
-{
-    struct MinMaxLevel
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141e0a1c0
 const hkClass& hknpMinMaxQuadTree::MinMaxLevel::staticClass()
 {
     return DAT_1465763f0;
 }
-}   // namespace f4m_141e0a1c0
 
 // @f4 0x141e0a1d0
 extern const hkClass DAT_146576440;   // hknpMinMaxQuadTreeClass
@@ -469,26 +430,13 @@ const hkClass& hclTransformSetUsage::staticClass()
 }
 
 // @f4 0x141e0a370
-namespace f4m_141e0a370 {
-class hkClass;
-
 extern const hkClass DAT_1465764e0;   // hclTransformSetUsageTransformTrackerClass
-
-struct hclTransformSetUsage
-{
-    struct TransformTracker
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141e0a370
 const hkClass& hclTransformSetUsage::TransformTracker::staticClass()
 {
     return DAT_1465764e0;
 }
-}   // namespace f4m_141e0a370
 
 // @f4 0x141e0a380
 namespace f4m_141e0a380 {

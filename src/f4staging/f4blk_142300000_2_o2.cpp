@@ -4,8 +4,11 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_GFx_ZlibImageSource.h"
+#include "Scaleform_Render_FileImageSource.h"
 #include "Scaleform_Render_ImageCreateArgs.h"
 #include "Scaleform_Render_ImageScanlineBufferImpl.h"
+#include "Scaleform_Render_MemoryBufferImage.h"
 
 // @f4 0x1423020a0
 namespace f4m_1423020a0 {
@@ -427,18 +430,8 @@ bool ZlibImageSource::Decode(Render::ImageData* pdest, CopyScanline copyScanline
 }   // namespace f4m_1423025a0
 
 // @f4 0x1423026b0
-namespace f4m_1423026b0 {
 namespace Scaleform {
 namespace Render {
-class Image;
-
-class FileImageSource
-{
-public:
-    virtual ~FileImageSource();
-    virtual Image* GetAsImage();   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1423026b0
 Image* FileImageSource::GetAsImage()
 {
@@ -446,7 +439,6 @@ Image* FileImageSource::GetAsImage()
 }
 }
 }
-}   // namespace f4m_1423026b0
 
 // @f4 0x1423026c0
 namespace f4m_1423026c0 {
@@ -458,16 +450,8 @@ void* FUN_1423026c0(void* object)
 }   // namespace f4m_1423026c0
 
 // @f4 0x1423026d0
-namespace f4m_1423026d0 {
 namespace Scaleform {
 namespace Render {
-class MemoryBufferImage
-{
-public:
-    virtual ~MemoryBufferImage();
-    virtual MemoryBufferImage* GetAsMemoryImage();   // slot 25 in the game
-};
-
 // src: PC_PDB_2019 0x1423026d0
 MemoryBufferImage* MemoryBufferImage::GetAsMemoryImage()
 {
@@ -475,24 +459,10 @@ MemoryBufferImage* MemoryBufferImage::GetAsMemoryImage()
 }
 }
 }
-}   // namespace f4m_1423026d0
 
 // @f4 0x1423026e0
-namespace f4m_1423026e0 {
 namespace Scaleform {
 namespace Render {
-enum ImageFormat : int;
-
-class FileImageSource
-{
-public:
-    virtual ~FileImageSource();
-    virtual ImageFormat GetFormat() const;   // slot 4 in the game
-
-    char pad08[0x8];
-    ImageFormat Format;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1423026e0
 ImageFormat FileImageSource::GetFormat() const
 {
@@ -500,24 +470,10 @@ ImageFormat FileImageSource::GetFormat() const
 }
 }
 }
-}   // namespace f4m_1423026e0
 
 // @f4 0x1423026f0
-namespace f4m_1423026f0 {
 namespace Scaleform {
 namespace Render {
-enum ImageFormat : int;
-
-class MemoryBufferImage
-{
-public:
-    virtual ~MemoryBufferImage();
-    virtual ImageFormat GetFormat() const;   // slot 4 in the game
-
-    char pad08[0x20];
-    ImageFormat Format;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1423026f0
 ImageFormat MemoryBufferImage::GetFormat() const
 {
@@ -525,7 +481,6 @@ ImageFormat MemoryBufferImage::GetFormat() const
 }
 }
 }
-}   // namespace f4m_1423026f0
 
 // @f4 0x142302700
 extern Scaleform::MemoryHeap* DAT_146577eb0;   // Scaleform::Memory::pGlobalHeap
@@ -544,16 +499,8 @@ Scaleform::MemoryHeap* ImageCreateArgs::GetHeap() const
 }
 
 // @f4 0x142302720
-namespace f4m_142302720 {
 namespace Scaleform {
 namespace Render {
-class MemoryBufferImage
-{
-public:
-    virtual ~MemoryBufferImage();
-    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142302720
 unsigned int MemoryBufferImage::GetMipmapCount() const
 {
@@ -561,19 +508,10 @@ unsigned int MemoryBufferImage::GetMipmapCount() const
 }
 }
 }
-}   // namespace f4m_142302720
 
 // @f4 0x142302730
-namespace f4m_142302730 {
 namespace Scaleform {
 namespace GFx {
-class ZlibImageSource
-{
-public:
-    virtual ~ZlibImageSource();
-    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142302730
 unsigned int ZlibImageSource::GetMipmapCount() const
 {
@@ -581,7 +519,6 @@ unsigned int ZlibImageSource::GetMipmapCount() const
 }
 }
 }
-}   // namespace f4m_142302730
 
 // @f4 0x142302740
 namespace Scaleform {
@@ -676,19 +613,8 @@ Arg1* FUN_142302780(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_142302780
 
 // @f4 0x142302790
-namespace f4m_142302790 {
 namespace Scaleform {
 namespace Render {
-class FileImageSource
-{
-public:
-    virtual ~FileImageSource();
-    virtual unsigned int GetUse() const;   // slot 13 in the game
-
-    char pad08[0x14];
-    unsigned int Use;   // 0x1C
-};
-
 // src: PC_PDB_2019 0x142302790
 unsigned int FileImageSource::GetUse() const
 {
@@ -696,22 +622,10 @@ unsigned int FileImageSource::GetUse() const
 }
 }
 }
-}   // namespace f4m_142302790
 
 // @f4 0x1423027a0
-namespace f4m_1423027a0 {
 namespace Scaleform {
 namespace Render {
-class MemoryBufferImage
-{
-public:
-    virtual ~MemoryBufferImage();
-    virtual unsigned int GetUse() const;   // slot 12 in the game
-
-    char pad08[0x2c];
-    unsigned int Use;   // 0x34
-};
-
 // src: PC_PDB_2019 0x1423027a0
 unsigned int MemoryBufferImage::GetUse() const
 {
@@ -719,7 +633,6 @@ unsigned int MemoryBufferImage::GetUse() const
 }
 }
 }
-}   // namespace f4m_1423027a0
 
 // @f4 0x1423027b0
 namespace f4m_1423027b0 {

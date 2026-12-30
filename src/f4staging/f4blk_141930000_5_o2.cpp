@@ -631,28 +631,13 @@ const hkClass& hkClassEnum::staticClass()
 }
 
 // @f4 0x141935790
-namespace f4m_141935790 {
-class hkClass;
-
 extern const hkClass DAT_145b07cd0;   // hkClassEnumItemClass
-
-class hkClassEnum
-{
-public:
-    class Item
-    {
-    public:
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141935790
 const hkClass& hkClassEnum::Item::staticClass()
 {
     return DAT_145b07cd0;
 }
-}   // namespace f4m_141935790
 
 // @f4 0x1419357a0
 namespace f4m_1419357a0 {

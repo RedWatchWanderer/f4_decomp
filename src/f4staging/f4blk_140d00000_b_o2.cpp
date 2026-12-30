@@ -4,11 +4,11 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
-#include "havok_base.h"
-#include <intrin.h>
 #include "BGSLoadGameBuffer.h"
 #include "BGSSaveLoadScrapBuffer.h"
 #include "BGSUnloadedFormBuffer.h"
+#include "havok_base.h"
+#include <intrin.h>
 
 // @f4 0x140d0b070
 namespace f4m_140d0b070 {

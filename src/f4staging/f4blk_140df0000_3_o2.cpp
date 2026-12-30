@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "BSPathingActorAttributes.h"
 #include "BSSimpleScaleController.h"
+#include "CachedValues.h"
 #include "Crime.h"
 #include "EquippedWeaponData.h"
 #include "ExtraDismemberedLimbs.h"
@@ -173,24 +174,11 @@ void SetDwordBitAt20Mask20(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df3270
 
 // @f4 0x140df3280
-namespace f4m_140df3280 {
-class CachedValues
-{
-public:
-    enum Flags : int;
-
-    void SetDirty(CachedValues::Flags aiFlag);
-
-    char pad00[0x2c];
-    unsigned int iFlags;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x140df3280
 void CachedValues::SetDirty(CachedValues::Flags aiFlag)
 {
     iFlags &= ~aiFlag;
 }
-}   // namespace f4m_140df3280
 
 // @f4 0x140df3290
 namespace f4m_140df3290 {

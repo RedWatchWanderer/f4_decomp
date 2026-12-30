@@ -1,7 +1,10 @@
 // NiUVData
 // Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
+#include "NiAnimationKey.h"
 #include "NiObject.h"
 
 class NiFloatKey;
@@ -19,16 +22,16 @@ protected:
     unsigned int m_uiNumUOffsetKeys;   // 0x10
     char pad14[0x4];
     NiFloatKey* m_pkUOffsetKeys;   // 0x18
-    char pad20[0x4];
+    NiAnimationKey::KeyType m_eUOffsetType;   // 0x20
     unsigned int m_uiNumVOffsetKeys;   // 0x24
     NiFloatKey* m_pkVOffsetKeys;   // 0x28
-    char pad30[0x4];
+    NiAnimationKey::KeyType m_eVOffsetType;   // 0x30
     unsigned int m_uiNumUTilingKeys;   // 0x34
     NiFloatKey* m_pkUTilingKeys;   // 0x38
-    char pad40[0x4];
+    NiAnimationKey::KeyType m_eUTilingType;   // 0x40
     unsigned int m_uiNumVTilingKeys;   // 0x44
     NiFloatKey* m_pkVTilingKeys;   // 0x48
-    char pad50[0x4];
+    NiAnimationKey::KeyType m_eVTilingType;   // 0x50
     float m_fLastUOffset;   // 0x54
     float m_fLastVOffset;   // 0x58
     float m_fLastUTiling;   // 0x5C

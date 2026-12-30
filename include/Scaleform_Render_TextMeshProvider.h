@@ -1,8 +1,10 @@
 // Scaleform::Render::TextMeshProvider
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
+#include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
 #include "Scaleform_Render_MeshProvider.h"
 
 namespace Scaleform {
@@ -43,7 +45,7 @@ private:
     float HeightRatio;   // 0xA0
     char padA4[0x3c];
     Scaleform::Render::Renderer2DImpl* pRenderer;   // 0xE0
-    char padE8[0x8];
+    Scaleform::Render::MatrixPoolImpl::HMatrix ClearBounds;   // 0xE8
 };
 }
 }

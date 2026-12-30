@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Range.h"
+#include "Scaleform_Render_Text_StyledText.h"
 
 
 // @f4 0x14227e610
@@ -731,20 +732,9 @@ bool FUN_14227ecc0()
 }   // namespace f4m_14227ecc0
 
 // @f4 0x14227ecd0
-namespace f4m_14227ecd0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class StyledText
-{
-public:
-    virtual ~StyledText();
-    bool IsNewLine0D() const;
-
-    char pad08[0x38];
-    unsigned char RTFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14227ecd0
 bool StyledText::IsNewLine0D() const
 {
@@ -753,7 +743,6 @@ bool StyledText::IsNewLine0D() const
 }
 }
 }
-}   // namespace f4m_14227ecd0
 
 // @f4 0x14227ece0
 namespace f4m_14227ece0 {
@@ -891,20 +880,9 @@ namespace Scaleform
 }   // namespace f4m_14227ed90
 
 // @f4 0x14227eda0
-namespace f4m_14227eda0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class StyledText
-{
-public:
-    virtual ~StyledText();
-    unsigned char NewLineChar() const;
-
-    char pad08[0x38];
-    unsigned char RTFlags;   // 0x40
-};
-
 // src: PC_PDB_2019 0x14227eda0
 unsigned char StyledText::NewLineChar() const
 {
@@ -913,7 +891,6 @@ unsigned char StyledText::NewLineChar() const
 }
 }
 }
-}   // namespace f4m_14227eda0
 
 // @f4 0x14227edc0
 namespace f4m_14227edc0 {
@@ -939,18 +916,9 @@ __int64 Range::FUN_14227edc0() const
 }   // namespace f4m_14227edc0
 
 // @f4 0x14227edd0
-namespace f4m_14227edd0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class StyledText
-{
-public:
-    virtual ~StyledText();
-protected:
-    virtual void OnDocumentChanged();   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x14227edd0
 void StyledText::OnDocumentChanged()
 {
@@ -958,23 +926,11 @@ void StyledText::OnDocumentChanged()
 }
 }
 }
-}   // namespace f4m_14227edd0
 
 // @f4 0x14227ede0
-namespace f4m_14227ede0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class Paragraph;
-
-class StyledText
-{
-public:
-    virtual ~StyledText();
-protected:
-    virtual void OnParagraphRemoving(const Paragraph& para);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14227ede0
 void StyledText::OnParagraphRemoving(const Paragraph& para)
 {
@@ -982,21 +938,11 @@ void StyledText::OnParagraphRemoving(const Paragraph& para)
 }
 }
 }
-}   // namespace f4m_14227ede0
 
 // @f4 0x14227edf0
-namespace f4m_14227edf0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class StyledText
-{
-public:
-    virtual ~StyledText();
-protected:
-    virtual void OnTextInserted(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14227edf0
 void StyledText::OnTextInserted(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt)
 {
@@ -1004,21 +950,11 @@ void StyledText::OnTextInserted(unsigned __int64 startPos, unsigned __int64 leng
 }
 }
 }
-}   // namespace f4m_14227edf0
 
 // @f4 0x14227ee00
-namespace f4m_14227ee00 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class StyledText
-{
-public:
-    virtual ~StyledText();
-protected:
-    virtual void OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const char* ptxt);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14227ee00
 void StyledText::OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const char* ptxt)
 {
@@ -1026,21 +962,11 @@ void StyledText::OnTextInserting(unsigned __int64 startPos, unsigned __int64 len
 }
 }
 }
-}   // namespace f4m_14227ee00
 
 // @f4 0x14227ee10
-namespace f4m_14227ee10 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class StyledText
-{
-public:
-    virtual ~StyledText();
-protected:
-    virtual void OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x14227ee10
 void StyledText::OnTextInserting(unsigned __int64 startPos, unsigned __int64 length, const wchar_t* ptxt)
 {
@@ -1048,21 +974,11 @@ void StyledText::OnTextInserting(unsigned __int64 startPos, unsigned __int64 len
 }
 }
 }
-}   // namespace f4m_14227ee10
 
 // @f4 0x14227ee20
-namespace f4m_14227ee20 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class StyledText
-{
-public:
-    virtual ~StyledText();
-protected:
-    virtual void OnTextRemoving(unsigned __int64 startPos, unsigned __int64 length);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14227ee20
 void StyledText::OnTextRemoving(unsigned __int64 startPos, unsigned __int64 length)
 {
@@ -1070,7 +986,6 @@ void StyledText::OnTextRemoving(unsigned __int64 startPos, unsigned __int64 leng
 }
 }
 }
-}   // namespace f4m_14227ee20
 
 // @f4 0x14227ee30
 namespace f4m_14227ee30 {

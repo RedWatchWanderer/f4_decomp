@@ -183,52 +183,20 @@ void MovementHandlerArbiter::LoadGame(BSPathingStreamRead&)
 }
 
 // @f4 0x1424e8300
-namespace f4m_1424e8300 {
-template <class T, class U>
-class IMovementAgentDataTracker;
-struct IMovementHandlerAgent;
-struct MovementHandlerUpdateDataSmallDelta;
-
-class MovementHandlerArbiter
-{
-public:
-    virtual ~MovementHandlerArbiter();
-    void SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker);
-
-    char pad08[0x68];
-    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>* pInDataTracker;   // 0x70
-};
-
 // src: PC_PDB_2019 0x1424e8300
-void MovementHandlerArbiter::SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker)
+void MovementHandlerArbiter::SetInDataTracker(
+    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker)
 {
     pInDataTracker = &arTracker;
 }
-}   // namespace f4m_1424e8300
 
 // @f4 0x1424e8310
-namespace f4m_1424e8310 {
-template <class T, class U>
-class IMovementAgentDataTracker;
-struct IMovementHandlerAgent;
-struct MovementHandlerOutputDataSmallDelta;
-
-class MovementHandlerArbiter
-{
-public:
-    virtual ~MovementHandlerArbiter();
-    void SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker);
-
-    char pad08[0x70];
-    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>* pOutDataTracker;   // 0x78
-};
-
 // src: PC_PDB_2019 0x1424e8310
-void MovementHandlerArbiter::SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker)
+void MovementHandlerArbiter::SetOutDataTracker(
+    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker)
 {
     pOutDataTracker = &arTracker;
 }
-}   // namespace f4m_1424e8310
 
 // @f4 0x1424e8320
 namespace f4m_1424e8320 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "ICheckEndReachedFunctor.h"
+#include "PathFollowerStatePlayIdle.h"
 
 // @f4 0x142567020
 namespace f4m_142567020 {
@@ -972,30 +973,16 @@ extern "C" void FUN_142567b50(PathFollowerStatePlayIdle_142567b50* self)
 }   // namespace f4m_142567b50
 
 // @f4 0x142567bd0
-namespace f4m_142567bd0 {
-template <class T, class U>
-class BSTSmartPointer;
-struct BSTSmartPointerIntrusiveRefCount;
-class IMovementPlayIdleResult;
-class NiPoint3;
-struct PathFollowerStateUpdateData;
-class PathIdleData;
-
 extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
 
-class PathFollowerStatePlayIdle
-{
-public:
-    void Init(const PathFollowerStateUpdateData& arData, BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData, const NiPoint3& arGoalLocation, float afGoalRadius, BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult);
-    void Init(const PathFollowerStateUpdateData& arData, BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData, BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult);
-};
-
 // src: PC_PDB_2019 0x142567bd0
-void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData& arData, BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData, BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult)
+void PathFollowerStatePlayIdle::Init(
+    const PathFollowerStateUpdateData& arData,
+    BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData,
+    BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult)
 {
     Init(arData, aspIdleData, DAT_145c08da0, 0.0f, aspIdleResult);
 }
-}   // namespace f4m_142567bd0
 
 // @f4 0x142567df0
 namespace f4m_142567df0 {

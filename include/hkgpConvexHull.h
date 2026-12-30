@@ -1,20 +1,23 @@
 // hkgpConvexHull
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
-#include "havok_base.h"
+#include "hkPlanarPrelude.h"
 
 class hkgpConvexHullImpl;
 
 class hkgpConvexHull : public hkReferencedObject
 {
 public:
+    struct IUserObject;
+
     void deleteUserObject();
+    int getDimensions() const;
     void reset();
 
 private:
     hkgpConvexHullImpl* m_data;   // 0x10
     void* m_userData;   // 0x18
-    char pad20[0x8];
+    hkgpConvexHull::IUserObject* m_userObject;   // 0x20
 };

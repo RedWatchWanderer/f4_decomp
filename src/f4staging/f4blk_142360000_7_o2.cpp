@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <math.h>
 #include <windows.h>
+#include "Scaleform_Render_GradientData.h"
+#include "Scaleform_Render_GradientImage.h"
+#include "Scaleform_Render_ImageBase.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142367030
 namespace f4m_142367030 {
@@ -406,19 +410,8 @@ void* FUN_142367cf0(void* value)
 }   // namespace f4m_142367cf0
 
 // @f4 0x142367d00
-namespace f4m_142367d00 {
 namespace Scaleform {
 namespace Render {
-class GradientData
-{
-public:
-    virtual ~GradientData();
-    float GetFocalRatio() const;
-
-    char pad08[0x18];
-    float FocalRatio;   // 0x20
-};
-
 // src: PC_PDB_2019 0x142367d00
 float GradientData::GetFocalRatio() const
 {
@@ -426,24 +419,10 @@ float GradientData::GetFocalRatio() const
 }
 }
 }
-}   // namespace f4m_142367d00
 
 // @f4 0x142367d10
-namespace f4m_142367d10 {
 namespace Scaleform {
 namespace Render {
-enum ImageFormat
-{
-    Image_R8G8B8A8 = 1,
-};   // only the values used here
-
-class GradientImage
-{
-public:
-    virtual ~GradientImage();
-    virtual ImageFormat GetFormat() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x142367d10
 ImageFormat GradientImage::GetFormat() const
 {
@@ -451,7 +430,6 @@ ImageFormat GradientImage::GetFormat() const
 }
 }
 }
-}   // namespace f4m_142367d10
 
 // @f4 0x142367d20
 namespace f4m_142367d20 {
@@ -557,22 +535,8 @@ unsigned int ByteAndValueKey_142367d90::FUN_142367d90() const
 }   // namespace f4m_142367d90
 
 // @f4 0x142367da0
-namespace f4m_142367da0 {
 namespace Scaleform {
 namespace Render {
-class ImageBase
-{
-public:
-    enum ImageType { Type_ImageBase, Type_Image, Type_RawImage, Type_GradientImage, Type_TextureImage, Type_SubImage, Type_DrawableImage, Type_Other };
-};
-
-class GradientImage
-{
-public:
-    virtual ~GradientImage();
-    virtual ImageBase::ImageType GetImageType() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x142367da0
 ImageBase::ImageType GradientImage::GetImageType() const
 {
@@ -580,19 +544,10 @@ ImageBase::ImageType GradientImage::GetImageType() const
 }
 }
 }
-}   // namespace f4m_142367da0
 
 // @f4 0x142367db0
-namespace f4m_142367db0 {
 namespace Scaleform {
 namespace Render {
-class GradientImage
-{
-public:
-    virtual ~GradientImage();
-    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x142367db0
 unsigned int GradientImage::GetMipmapCount() const
 {
@@ -600,7 +555,6 @@ unsigned int GradientImage::GetMipmapCount() const
 }
 }
 }
-}   // namespace f4m_142367db0
 
 // @f4 0x142367dc0
 namespace f4m_142367dc0 {
@@ -611,21 +565,8 @@ void* FUN_142367dc0(void* value)
 }   // namespace f4m_142367dc0
 
 // @f4 0x142367dd0
-namespace f4m_142367dd0 {
 namespace Scaleform {
 namespace Render {
-class GradientRecord;
-
-class GradientData
-{
-public:
-    virtual ~GradientData();
-    const GradientRecord* GetRecords() const;
-
-    char pad08[0x10];
-    GradientRecord* pRecords;   // 0x18
-};
-
 // src: PC_PDB_2019 0x142367dd0
 const GradientRecord* GradientData::GetRecords() const
 {
@@ -633,7 +574,6 @@ const GradientRecord* GradientData::GetRecords() const
 }
 }
 }
-}   // namespace f4m_142367dd0
 
 // @f4 0x142367de0
 namespace f4m_142367de0 {
@@ -1049,16 +989,8 @@ Texture* GradientImage::GetTexture(TextureManager* pmanager)
 }   // namespace f4m_142367df0
 
 // @f4 0x142367eb0
-namespace f4m_142367eb0 {
 namespace Scaleform {
 namespace Render {
-class GradientImage
-{
-public:
-    virtual ~GradientImage();
-    virtual unsigned int GetUse() const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x142367eb0
 unsigned int GradientImage::GetUse() const
 {
@@ -1066,7 +998,6 @@ unsigned int GradientImage::GetUse() const
 }
 }
 }
-}   // namespace f4m_142367eb0
 
 // @f4 0x142367ec0
 namespace f4m_142367ec0 {

@@ -5,7 +5,6 @@
 #include <new>
 
 // @f4 0x141cdc6c0
-namespace f4m_141cdc6c0 {
 namespace BSProceduralGeometry {
 namespace Lightning {
 // src: PC_PDB_2019 0x141cdc6c0
@@ -18,7 +17,6 @@ unsigned short GetBranchSubdivisions(unsigned short ausParentSubdivisions)
 }
 }
 }
-}   // namespace f4m_141cdc6c0
 
 // @f4 0x141cdc6e0
 namespace f4m_141cdc6e0 {

@@ -1,22 +1,26 @@
 // bhkPhysicsSystem
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "NiObject.h"
 
+template <class T0>
+class BSScrapArray;
 class NiStream;
 class bhkWorld;
+template <class T>
+class hkLocalArray;
 class hkTransformf;
+struct hknpBodyId;
 class hknpPhysicsSystem;
 
 class bhkPhysicsSystem : public NiObject
 {
 public:
-    // bhkPhysicsSystem * CreateUniqueSystem(const BSScrapArray<unsigned int> &)
-    virtual void slot40();   // slot 40
-    // bool RemoveSubSystemFromWorld(const hkLocalArray<hknpBodyId> &)
-    virtual void slot41();   // slot 41
+    virtual bhkPhysicsSystem* CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA);   // slot 40
+    virtual bool RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA);   // slot 41
 protected:
     virtual hknpPhysicsSystem* CreateInstanceImpl(bhkWorld&, const hkTransformf&);   // slot 42
 public:

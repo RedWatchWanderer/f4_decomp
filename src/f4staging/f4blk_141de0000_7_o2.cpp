@@ -354,28 +354,13 @@ const hkClass& hkbStateMachine::EventPropertyArray::staticClass()
 }   // namespace f4m_141de7210
 
 // @f4 0x141de7220
-namespace f4m_141de7220 {
-class hkClass;
-
 extern const hkClass DAT_146569520;   // hkbStateMachineStateInfoClass
-
-class hkbStateMachine
-{
-public:
-    class StateInfo
-    {
-    public:
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141de7220
 const hkClass& hkbStateMachine::StateInfo::staticClass()
 {
     return DAT_146569520;
 }
-}   // namespace f4m_141de7220
 
 // @f4 0x141de7230
 namespace f4m_141de7230 {

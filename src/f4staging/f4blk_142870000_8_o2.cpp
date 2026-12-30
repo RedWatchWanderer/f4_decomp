@@ -328,7 +328,6 @@ void FUN_142878560()
 }   // namespace f4m_142878560
 
 // @f4 0x142878580
-namespace f4m_142878580 {
 extern bool DAT_1438c9ef0;   // the value of the setting bNVGodraysEnable
 extern bool DAT_146732958;   // NVGodrays::override_disable
 
@@ -344,7 +343,6 @@ bool IsEnabled()
     return false;
 }
 }
-}   // namespace f4m_142878580
 
 // @f4 0x1428785a0
 namespace f4m_1428785a0 {

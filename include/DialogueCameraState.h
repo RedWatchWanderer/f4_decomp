@@ -1,6 +1,7 @@
 // DialogueCameraState
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -8,6 +9,8 @@
 
 class BGSCameraPath;
 class BGSCameraShot;
+template <class T>
+class BSSimpleList;
 class ImageSpaceModifierInstanceForm;
 
 class DialogueCameraState : public ThirdPersonState
@@ -23,7 +26,7 @@ protected:
 
     float fCameraTimer;   // 0x138
     float fCameraMinTimer;   // 0x13C
-    char pad140[0x8];
+    BSSimpleList<BGSCameraShot*>* pCameraList;   // 0x140
     BGSCameraShot* pCamera;   // 0x148
     BGSCameraShot* pLastCameraA[4];   // 0x150
     ImageSpaceModifierInstanceForm* pImagespaceMod;   // 0x170

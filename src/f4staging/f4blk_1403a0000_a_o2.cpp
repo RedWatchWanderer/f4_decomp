@@ -11,6 +11,7 @@
 #include "BGSTerrainNode.h"
 #include "TESGrass.h"
 #include "TESLandTexture.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403aa0d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -776,25 +777,14 @@ extern "C" bool FUN_1403aa870(TargetStruct* self)
 }   // namespace f4m_1403aa870
 
 // @f4 0x1403aa890
-namespace f4m_1403aa890 {
 class TESObjectCELL;
-
 extern int DAT_1459d6be0;   // TESObjectCELL::iNodeCullFlags
-
-class TESObjectCELL
-{
-public:
-    enum CELL_CULL_NODE { CCN_ACTOR, CCN_MARKER, CCN_LAND, CCN_STATIC, CCN_DYNAMIC, CCN_OCCLUSION_PLANE, CCN_PORTAL, CCN_MULTIBOUND, CCN_COLLISION, CCN_LIGHT_MARKER, CCN_SOUND_MARKER, CCN_WATER, NUM_CCN };
-
-    static bool IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode);
-};
 
 // src: PC_PDB_2019 0x1403aa890
 bool TESObjectCELL::IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode)
 {
     return ((DAT_1459d6be0 & (1 << aiNode)) != TESObjectCELL::CCN_ACTOR) ? true : false;
 }
-}   // namespace f4m_1403aa890
 
 // @f4 0x1403aa8a0
 namespace f4m_1403aa8a0 {

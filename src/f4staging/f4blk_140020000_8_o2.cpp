@@ -4,23 +4,13 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BGSProcedureStayAwayExecState.h"
 
 // @f4 0x140028060
-namespace f4m_140028060 {
-class BGSLoadFormBuffer;
-
-class BGSProcedureStayAwayExecState
-{
-public:
-    virtual ~BGSProcedureStayAwayExecState();
-    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x140028060
 void BGSProcedureStayAwayExecState::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_140028060
 
 // @f4 0x140028260
 namespace f4m_140028260 {

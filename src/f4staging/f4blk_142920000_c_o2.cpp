@@ -7,8 +7,10 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSGameDataSystemUtility.h"
+#include "BSMsgDialogSystemUtility.h"
 #include "BSSaveDataSystemUtility.h"
 #include "BSSystemUtility.h"
+#include "NiFile.h"
 
 // @f4 0x14292c030
 namespace f4m_14292c030 {
@@ -60,26 +62,11 @@ void BSGameDataSystemUtility::DoInitialize()
 }
 
 // @f4 0x14292c0d0
-namespace f4m_14292c0d0 {
-class BSMsgDialogSystemUtility
-{
-public:
-    enum INPUT_STYLE : int;
-    enum USER_RESPONSE : int;
-};
-
-class BSGameDataSystemUtility
-{
-public:
-    virtual ~BSGameDataSystemUtility();
-    virtual void DoMessage(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14292c0d0
-void BSGameDataSystemUtility::DoMessage(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE)
+void BSGameDataSystemUtility::DoMessage(
+    const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE)
 {
 }
-}   // namespace f4m_14292c0d0
 
 // @f4 0x14292c0e0
 // src: PC_PDB_2019 0x14292c0e0
@@ -318,28 +305,11 @@ void FUN_14292c1f0(Object* apArg1)
 }   // namespace f4m_14292c1f0
 
 // @f4 0x14292c200
-namespace f4m_14292c200 {
-class BSSaveDataSystemUtilityFile;
-
-class NiFile
-{
-public:
-    enum OpenMode : int;
-};
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual BSSaveDataSystemUtilityFile* CreateUtilFile(const char*, NiFile::OpenMode);   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x14292c200
 BSSaveDataSystemUtilityFile* BSSaveDataSystemUtility::CreateUtilFile(const char*, NiFile::OpenMode)
 {
     return NULL;
 }
-}   // namespace f4m_14292c200
 
 // @f4 0x14292c210
 namespace f4m_14292c210 {
@@ -578,24 +548,10 @@ bool FUN_14292c3a0(const BSSaveDataSystemUtility*)
 }   // namespace f4m_14292c3a0
 
 // @f4 0x14292c3b0
-namespace f4m_14292c3b0 {
-template <class T, class U, class V>
-class BSTHashMap;
-class BSFixedString;
-struct BSTDefaultScatterTable;
-
-class BSSaveDataSystemUtility
-{
-public:
-    virtual ~BSSaveDataSystemUtility();
-    virtual void FillPlayerIDNameMap(BSTHashMap<unsigned __int64,BSFixedString,BSTDefaultScatterTable>& arMap);   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x14292c3b0
 void BSSaveDataSystemUtility::FillPlayerIDNameMap(BSTHashMap<unsigned __int64,BSFixedString,BSTDefaultScatterTable>& arMap)
 {
 }
-}   // namespace f4m_14292c3b0
 
 // @f4 0x14292c3c0
 // src: PC_PDB_2019 0x14292c3c0
@@ -604,40 +560,18 @@ void BSSaveDataSystemUtility::FormatSaveDataName(char*)
 }
 
 // @f4 0x14292c3d0
-namespace f4m_14292c3d0 {
-class BSSaveDataSystemUtility
-{
-public:
-    class SaveDataEntry;
-
-    virtual ~BSSaveDataSystemUtility();
-    virtual bool GetMostRecentSaveDataEntry(const char*, BSSaveDataSystemUtility::SaveDataEntry&, bool abFiltered);   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x14292c3d0
 bool BSSaveDataSystemUtility::GetMostRecentSaveDataEntry(const char*, BSSaveDataSystemUtility::SaveDataEntry&, bool abFiltered)
 {
     return false;
 }
-}   // namespace f4m_14292c3d0
 
 // @f4 0x14292c3e0
-namespace f4m_14292c3e0 {
-class BSSaveDataSystemUtility
-{
-public:
-    class SaveDataEntry;
-
-    virtual ~BSSaveDataSystemUtility();
-    virtual unsigned int GetSaveDataEntries(const char*, BSSaveDataSystemUtility::SaveDataEntry*, unsigned int);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x14292c3e0
 unsigned int BSSaveDataSystemUtility::GetSaveDataEntries(const char*, BSSaveDataSystemUtility::SaveDataEntry*, unsigned int)
 {
     return 0;
 }
-}   // namespace f4m_14292c3e0
 
 // @f4 0x14292c3f0
 // src: PC_PDB_2019 0x14292c3f0

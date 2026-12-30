@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include "BSReadWriteLock.h"
 #include <new>
+#include "BSEventNotifyControl.h"
+#include "BSStaticTriShapeDB_Index.h"
+#include "BSStaticTriShapeDB_Manager.h"
 
 // @f4 0x141c8b030
 namespace f4m_141c8b030 {
@@ -510,44 +513,15 @@ bool EntryDBBase::FUN_141c8b7a0(unsigned int aPriority, bool abSkipIfBusy)
 }   // namespace f4m_141c8b7a0
 
 // @f4 0x141c8baa0
-namespace f4m_141c8baa0 {
-template <class T>
-class BSTEventSource;
-enum BSEventNotifyControl { Continue, Stop };
-
-namespace BSResource {
-namespace Archive2 {
-struct ClearRegistryEvent;
-}
-}
-
 namespace BSStaticTriShapeDB {
-class Index
-{
-public:
-    void OnClearRegistry();
-
-    char pad00[0x28];
-};
-
-class Manager
-{
-public:
-    virtual ~Manager();
-    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent&, BSTEventSource<BSResource::Archive2::ClearRegistryEvent>*);   // slot 1 in the game
-
-    char pad08[0x8];
-    Index Registry;   // 0x10
-};
-
 // src: PC_PDB_2019 0x141c8baa0
-BSEventNotifyControl Manager::ProcessEvent(const BSResource::Archive2::ClearRegistryEvent&, BSTEventSource<BSResource::Archive2::ClearRegistryEvent>*)
+BSEventNotifyControl Manager::ProcessEvent(
+    const BSResource::Archive2::ClearRegistryEvent&, BSTEventSource<BSResource::Archive2::ClearRegistryEvent>*)
 {
     Registry.OnClearRegistry();
     return Continue;
 }
 }
-}   // namespace f4m_141c8baa0
 
 // @f4 0x141c8bad0
 namespace f4m_141c8bad0 {

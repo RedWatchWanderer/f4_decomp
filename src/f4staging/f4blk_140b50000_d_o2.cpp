@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CreationClubMenu.h"
+#include "CreationClub_DownloadedTextureData.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x140b5d000
 namespace f4m_140b5d000 {
@@ -377,21 +380,11 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 }   // namespace f4m_140b5d510
 
 // @f4 0x140b5d5c0
-namespace f4m_140b5d5c0 {
-enum HUDColorTypes { NO_COLOR_MULTIPLIER, MENU_NO_COLOR_BACKGROUND, GAMEPLAY_HUD_COLOR, PLAYER_SET_COLOR, POWER_ARMOR_COLOR_ONLY, WARNING_COLOR, ALT_WARNING_COLOR, CUSTOM_COLOR };
-
-class CreationClubMenu
-{
-private:
-    HUDColorTypes GetColorType() const;
-};
-
 // src: PC_PDB_2019 0x140b5d5c0
 HUDColorTypes CreationClubMenu::GetColorType() const
 {
     return PLAYER_SET_COLOR;
 }
-}   // namespace f4m_140b5d5c0
 
 // @f4 0x140b5d5d0
 namespace f4m_140b5d5d0 {
@@ -404,26 +397,13 @@ int64_t FUN_140b5d5d0(uintptr_t rcx, uintptr_t rdx)
 }   // namespace f4m_140b5d5d0
 
 // @f4 0x140b5d5e0
-namespace f4m_140b5d5e0 {
 namespace CreationClub {
-class DownloadedTextureData
-{
-public:
-    enum USAGE : unsigned int;
-
-    DownloadedTextureData::USAGE GetUsage() const;
-
-    char pad00[0x18];
-    DownloadedTextureData::USAGE _Usage;   // 0x18
-};
-
 // src: PC_PDB_2019 0x140b5d5e0
 DownloadedTextureData::USAGE DownloadedTextureData::GetUsage() const
 {
     return _Usage;
 }
 }
-}   // namespace f4m_140b5d5e0
 
 // @f4 0x140b5d5f0
 namespace f4m_140b5d5f0 {

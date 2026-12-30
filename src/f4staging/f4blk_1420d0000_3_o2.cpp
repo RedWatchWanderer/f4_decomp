@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1420d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_AvmButton.h"
+#include "Scaleform_GFx_Button.h"
 
 
 // @f4 0x1420d32d0
@@ -789,30 +791,9 @@ void FUN_1420d3b30(Object_1420d3b30* object)
 }   // namespace f4m_1420d3b30
 
 // @f4 0x1420d3be0
-namespace f4m_1420d3be0 {
-namespace Scaleform {
-namespace GFx {
-class DisplayObject;
-
-class Button
-{
-public:
-    enum ButtonState { Up, Over, Down, Hit, StatesCount };
-};
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmButton
-{
-public:
-    void SetUpStateObject(Scaleform::GFx::DisplayObject* ch);
-private:
-    void SetStateObject(Scaleform::GFx::Button::ButtonState state, Scaleform::GFx::DisplayObject* ch);
-};
-
 // src: PC_PDB_2019 0x1420d3be0
 void AvmButton::SetUpStateObject(Scaleform::GFx::DisplayObject* ch)
 {
@@ -821,7 +802,6 @@ void AvmButton::SetUpStateObject(Scaleform::GFx::DisplayObject* ch)
 }
 }
 }
-}   // namespace f4m_1420d3be0
 
 // @f4 0x1420d3bf0
 namespace f4m_1420d3bf0 {

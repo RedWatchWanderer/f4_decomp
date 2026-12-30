@@ -6,6 +6,9 @@
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkDisplaySerializeOStream.h"
+#include "hkGeometry.h"
+#include "hkOArchive.h"
 
 // @f4 0x141a903b0
 namespace f4m_141a903b0 {
@@ -1035,30 +1038,6 @@ void hkDisplaySerializeOStream::writeTransform(hkTransformf const& t)
 }   // namespace f4m_141a90e70
 
 // @f4 0x141a90ef0
-namespace f4m_141a90ef0 {
-struct hkGeometry
-{
-    struct Triangle
-    {
-        int m_a;   // 0x0
-        int m_b;   // 0x4
-        int m_c;   // 0x8
-    };
-
-};
-
-class hkOArchive
-{
-public:
-    void write32(int i);
-};
-
-class hkDisplaySerializeOStream : public hkOArchive
-{
-public:
-    void writeTriangle(const hkGeometry::Triangle& ti);
-};
-
 // src: PC_PDB_2019 0x141a90ef0
 void hkDisplaySerializeOStream::writeTriangle(const hkGeometry::Triangle& ti)
 {
@@ -1066,7 +1045,6 @@ void hkDisplaySerializeOStream::writeTriangle(const hkGeometry::Triangle& ti)
     write32(ti.m_b);
     write32(ti.m_c);
 }
-}   // namespace f4m_141a90ef0
 
 // @f4 0x141a90f30
 namespace f4m_141a90f30 {

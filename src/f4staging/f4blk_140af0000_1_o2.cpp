@@ -267,7 +267,6 @@ unsigned int GetDamageTypePosition(const BGSDamageType* damageType) {
 }   // namespace f4m_140af1610
 
 // @f4 0x140af1660
-namespace f4m_140af1660 {
 namespace InventoryUserUIUtils {
 // src: PC_PDB_2019 0x140af1660
 unsigned int GetNumDamagePositions()
@@ -275,7 +274,6 @@ unsigned int GetNumDamagePositions()
     return 0x6;
 }
 }
-}   // namespace f4m_140af1660
 
 // @f4 0x140af1670
 namespace f4m_140af1670 {

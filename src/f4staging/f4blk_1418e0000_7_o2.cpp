@@ -6,28 +6,14 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkTaskScheduler.h"
 
 // @f4 0x1418e7000
-namespace f4m_1418e7000 {
-class hkTaskScheduler
-{
-public:
-    struct TaskDepth
-    {
-        static bool lessDepthFirst(const hkTaskScheduler::TaskDepth& a, const hkTaskScheduler::TaskDepth& b);
-
-        char pad00[0x4];
-        int m_depth;   // 0x4
-    };
-
-};
-
 // src: PC_PDB_2019 0x1418e7000
 bool hkTaskScheduler::TaskDepth::lessDepthFirst(const hkTaskScheduler::TaskDepth& a, const hkTaskScheduler::TaskDepth& b)
 {
     return b.m_depth < a.m_depth;
 }
-}   // namespace f4m_1418e7000
 
 // @f4 0x1418e7010
 namespace f4m_1418e7010 {

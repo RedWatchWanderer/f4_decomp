@@ -104,27 +104,13 @@ const hkClass& hkxVertexDescription::staticClass()
 }
 
 // @f4 0x141ab4a10
-namespace f4m_141ab4a10 {
-class hkClass;
-
 extern const hkClass DAT_145b0c8d0;   // hkxVertexDescriptionElementDeclClass
-
-class hkxVertexDescription
-{
-public:
-    struct ElementDecl
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141ab4a10
 const hkClass& hkxVertexDescription::ElementDecl::staticClass()
 {
     return DAT_145b0c8d0;
 }
-}   // namespace f4m_141ab4a10
 
 // @f4 0x141ab4a20
 namespace f4m_141ab4a20 {

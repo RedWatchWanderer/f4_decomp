@@ -545,9 +545,9 @@ void FUN_1413b1880(void** owner)
 }   // namespace f4m_1413b1880
 
 // @f4 0x1413b18a0
-namespace f4m_1413b18a0 {
-template <class T, class U>
+template <class T0, template<class> class T1>
 class BSTSmartPointer;
+template <class T0>
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSScript {
@@ -560,7 +560,6 @@ void BindBGSPerkToScript(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPoint
 {
 }
 }
-}   // namespace f4m_1413b18a0
 
 // @f4 0x1413b18b0
 namespace f4m_1413b18b0 {

@@ -376,21 +376,10 @@ uint16_t& FUN_141f59410(void* location, uint16_t& value)
 }   // namespace f4m_141f59410
 
 // @f4 0x141f59420
-namespace f4m_141f59420 {
-class hkSkinnedMeshShape
-{
-public:
-    struct Part;
-
-    virtual ~hkSkinnedMeshShape();
-    virtual void addPart(const hkSkinnedMeshShape::Part& p);   // slot 14 in the game
-};
-
 // src: PC_PDB_2019 0x141f59420
 void hkSkinnedMeshShape::addPart(const hkSkinnedMeshShape::Part& p)
 {
 }
-}   // namespace f4m_141f59420
 
 // @f4 0x141f59430
 namespace f4m_141f59430 {

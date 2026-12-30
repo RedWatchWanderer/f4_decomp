@@ -443,27 +443,13 @@ void * hknpLinearSurfaceVelocity::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141e06410
 
 // @f4 0x141e06420
-namespace f4m_141e06420 {
-class hkClass;
-
 extern const hkClass DAT_146574d40;   // hknpLodShapeLevelOfDetailInfoClass
-
-class hknpLodShape
-{
-public:
-    struct LevelOfDetailInfo
-    {
-        static const hkClass& staticClass();
-    };
-
-};
 
 // src: PC_PDB_2019 0x141e06420
 const hkClass& hknpLodShape::LevelOfDetailInfo::staticClass()
 {
     return DAT_146574d40;
 }
-}   // namespace f4m_141e06420
 
 // @f4 0x141e06430
 extern const hkClass DAT_146574d90;   // hknpLodShapeClass

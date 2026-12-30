@@ -2,111 +2,44 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ExamineMenu.h"
+#include "RobotModMenu.h"
 
 // @f4 0x140bac300
-namespace f4m_140bac300 {
-class ExamineMenu
-{
-public:
-    virtual ~ExamineMenu();
-protected:
-    virtual void PreviousItemPart();   // slot 35 in the game
-};
-
-class RobotModMenu : public ExamineMenu
-{
-protected:
-    void SetCurrentModTreeNode();
-    virtual void PreviousItemPart();   // slot 35 in the game
-};
-
 // src: PC_PDB_2019 0x140bac300
 void RobotModMenu::PreviousItemPart()
 {
     ExamineMenu::PreviousItemPart();
     SetCurrentModTreeNode();
 }
-}   // namespace f4m_140bac300
 
 // @f4 0x140bac330
-namespace f4m_140bac330 {
-class ExamineMenu
-{
-public:
-    virtual ~ExamineMenu();
-protected:
-    virtual void NextItemPart();   // slot 34 in the game
-};
-
-class RobotModMenu : public ExamineMenu
-{
-protected:
-    void SetCurrentModTreeNode();
-    virtual void NextItemPart();   // slot 34 in the game
-};
-
 // src: PC_PDB_2019 0x140bac330
 void RobotModMenu::NextItemPart()
 {
     ExamineMenu::NextItemPart();
     SetCurrentModTreeNode();
 }
-}   // namespace f4m_140bac330
 
 // @f4 0x140bac550
-namespace f4m_140bac550 {
-class BGSObjectInstanceExtra;
-
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual BGSObjectInstanceExtra* GetInitialObjectInstanceExtra();   // slot 37 in the game
-};
-
 // src: PC_PDB_2019 0x140bac550
 BGSObjectInstanceExtra* RobotModMenu::GetInitialObjectInstanceExtra()
 {
     return NULL;
 }
-}   // namespace f4m_140bac550
 
 // @f4 0x140bac600
-namespace f4m_140bac600 {
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual void HighlightWeaponPart();   // slot 40 in the game
-};
-
 // src: PC_PDB_2019 0x140bac600
 void RobotModMenu::HighlightWeaponPart()
 {
 }
-}   // namespace f4m_140bac600
 
 // @f4 0x140bac610
-namespace f4m_140bac610 {
-class BGSKeyword;
-
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    bool ShouldShowModSlot(const BGSKeyword* apKeyword, unsigned char aIndex);
-    virtual bool ShouldShowModSlot(const BGSKeyword* apKeyword);   // slot 69 in the game
-};
-
 // src: PC_PDB_2019 0x140bac610
 bool RobotModMenu::ShouldShowModSlot(const BGSKeyword* apKeyword)
 {
     return ShouldShowModSlot(apKeyword, 0);
 }
-}   // namespace f4m_140bac610
 
 // @f4 0x140bac620
 namespace f4m_140bac620 {
@@ -175,39 +108,19 @@ TESBoundObject* RobotModMenu::GetCurrentObj() {
 }   // namespace f4m_140bac6e0
 
 // @f4 0x140bacae0
-namespace f4m_140bacae0 {
 extern bool DAT_143759a2c;   // BuildABot::inputHandler.bMouseRotation
-
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual void SetMouseRotation(bool aRotation);   // slot 60 in the game
-};
 
 // src: PC_PDB_2019 0x140bacae0
 void RobotModMenu::SetMouseRotation(bool aRotation)
 {
     DAT_143759a2c = aRotation;
 }
-}   // namespace f4m_140bacae0
 
 // @f4 0x140bacaf0
-namespace f4m_140bacaf0 {
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual void UpdateItemCard(bool);   // slot 46 in the game
-};
-
 // src: PC_PDB_2019 0x140bacaf0
 void RobotModMenu::UpdateItemCard(bool)
 {
 }
-}   // namespace f4m_140bacaf0
 
 // @f4 0x140bacb00
 namespace f4m_140bacb00 {

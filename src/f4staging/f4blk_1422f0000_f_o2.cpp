@@ -4,6 +4,7 @@
 #include <float.h>
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_GFx_CharacterDef.h"
 #include "Scaleform_GFx_StaticTextDef.h"
 
 // @f4 0x1422ff0a0
@@ -1262,22 +1263,8 @@ int FUN_1422ffd50()
 }   // namespace f4m_1422ffd50
 
 // @f4 0x1422ffd60
-namespace f4m_1422ffd60 {
 namespace Scaleform {
 namespace GFx {
-class CharacterDef
-{
-public:
-    enum CharacterDefType { Unknown, Shape, MovieData, Sprite, TextField, StaticText, Button, Video, Bitmap, EmptySprite };
-};
-
-class StaticTextDef
-{
-public:
-    virtual ~StaticTextDef();
-    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x1422ffd60
 CharacterDef::CharacterDefType StaticTextDef::GetType() const
 {
@@ -1285,7 +1272,6 @@ CharacterDef::CharacterDefType StaticTextDef::GetType() const
 }
 }
 }
-}   // namespace f4m_1422ffd60
 
 // @f4 0x1422ffd70
 namespace f4m_1422ffd70 {

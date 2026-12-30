@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSCRC32_ForceCaseMode.h"
 #include "PathingDoor.h"
 
 // @f4 0x140777050
@@ -655,17 +656,6 @@ void FUN_1407779a0(Object* apThis)
 }   // namespace f4m_1407779a0
 
 // @f4 0x140777a40
-namespace f4m_140777a40 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
-class PathingDoor
-{
-public:
-    static unsigned int GetClassType();
-};
-
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
 }
@@ -677,7 +667,6 @@ unsigned int PathingDoor::GetClassType()
     BSCRC32::GenerateCRC(hash, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
     return hash;
 }
-}   // namespace f4m_140777a40
 
 // @f4 0x140777a70
 namespace f4m_140777a70 {

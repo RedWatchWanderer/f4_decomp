@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "TES.h"
 
 // @f4 0x1400fd050
 namespace f4m_1400fd050 {
@@ -398,23 +399,11 @@ void FUN_1400fdd90(Owner_1400fdd90* self)
 }   // namespace f4m_1400fdd90
 
 // @f4 0x1400fde60
-namespace f4m_1400fde60 {
-class TES
-{
-public:
-    virtual ~TES();
-    void SetAllowUnusedPurge(bool abAllow);
-
-    char pad08[0xc2];
-    bool bAllowUnusedPurge;   // 0xCA
-};
-
 // src: PC_PDB_2019 0x1400fde60
 void TES::SetAllowUnusedPurge(bool abAllow)
 {
     bAllowUnusedPurge = abAllow;
 }
-}   // namespace f4m_1400fde60
 
 // @f4 0x1400fde70
 namespace f4m_1400fde70 {

@@ -4,6 +4,8 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpLimitedHingeConstraintData.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -852,128 +854,32 @@ void FUN_14192ae20(Object* apArg1, void* apArg2)
 }   // namespace f4m_14192ae20
 
 // @f4 0x14192ae40
-namespace f4m_14192ae40 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x8];
-    float m_breachImpulse;   // 0x8
-};
-
-class hkpLimitedHingeConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0xf8];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0xF8
-    };
-
-    virtual ~hkpLimitedHingeConstraintData();
-    virtual void setBreachImpulse(float breachImpulse);   // slot 9 in the game
-
-    char pad08[0x18];
-    hkpLimitedHingeConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192ae40
 void hkpLimitedHingeConstraintData::setBreachImpulse(float breachImpulse)
 {
     m_atoms.m_ballSocket.m_breachImpulse = breachImpulse;
 }
-}   // namespace f4m_14192ae40
 
 // @f4 0x14192ae50
-namespace f4m_14192ae50 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x8];
-    float m_breachImpulse;   // 0x8
-};
-
-class hkpLimitedHingeConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0xf8];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0xF8
-    };
-
-    virtual ~hkpLimitedHingeConstraintData();
-    virtual float getBreachImpulse() const;   // slot 12 in the game
-
-    char pad08[0x18];
-    hkpLimitedHingeConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192ae50
 float hkpLimitedHingeConstraintData::getBreachImpulse() const
 {
     return m_atoms.m_ballSocket.m_breachImpulse;
 }
-}   // namespace f4m_14192ae50
 
 // @f4 0x14192ae60
-namespace f4m_14192ae60 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x3];
-    unsigned char m_bodiesToNotify;   // 0x3
-};
-
-class hkpLimitedHingeConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0xf8];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0xF8
-    };
-
-    virtual ~hkpLimitedHingeConstraintData();
-    virtual void setBodyToNotify(int bodyIdx);   // slot 13 in the game
-
-    char pad08[0x18];
-    hkpLimitedHingeConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192ae60
 void hkpLimitedHingeConstraintData::setBodyToNotify(int bodyIdx)
 {
     m_atoms.m_ballSocket.m_bodiesToNotify = (uint8_t)(1 << bodyIdx);
 }
-}   // namespace f4m_14192ae60
 
 // @f4 0x14192ae80
-namespace f4m_14192ae80 {
-struct hkpBallSocketConstraintAtom
-{
-    char pad00[0x3];
-    unsigned char m_bodiesToNotify;   // 0x3
-};
-
-class hkpLimitedHingeConstraintData
-{
-public:
-    struct Atoms
-    {
-        char pad00[0xf8];
-        hkpBallSocketConstraintAtom m_ballSocket;   // 0xF8
-    };
-
-    virtual ~hkpLimitedHingeConstraintData();
-    virtual unsigned char getNotifiedBodyIndex() const;   // slot 14 in the game
-
-    char pad08[0x18];
-    hkpLimitedHingeConstraintData::Atoms m_atoms;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14192ae80
 unsigned char hkpLimitedHingeConstraintData::getNotifiedBodyIndex() const
 {
     return m_atoms.m_ballSocket.m_bodiesToNotify >> 1;
 }
-}   // namespace f4m_14192ae80
 
 // @f4 0x14192ae90
 namespace f4m_14192ae90 {

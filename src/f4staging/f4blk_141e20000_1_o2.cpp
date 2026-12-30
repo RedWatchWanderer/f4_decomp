@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "bhkThreadMemorySource.h"
+#include "hkThreadMemory.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -236,18 +238,7 @@ hkThreadMemory1* FUN_141e21270(hkThreadMemory1* self, void* arg)
 }   // namespace f4m_141e21270
 
 // @f4 0x141e212e0
-namespace f4m_141e212e0 {
 class hkMemoryAllocator;
-
-class hkThreadMemory
-{
-public:
-    virtual ~hkThreadMemory();
-    void setMemory(hkMemoryAllocator* memoryInstance, int maxNumElemsOnFreeList);
-
-    hkMemoryAllocator* m_memory;   // 0x8
-    int m_maxNumElemsOnFreeList;   // 0x10
-};
 
 // src: PC_PDB_2019 0x141e212e0
 void hkThreadMemory::setMemory(hkMemoryAllocator* memoryInstance, int maxNumElemsOnFreeList)
@@ -260,7 +251,6 @@ void hkThreadMemory::setMemory(hkMemoryAllocator* memoryInstance, int maxNumElem
     }
     m_memory = NULL;
 }
-}   // namespace f4m_141e212e0
 
 // @f4 0x141e21300
 namespace f4m_141e21300 {
@@ -934,21 +924,11 @@ extern "C" void FUN_141e21cd0(Cls_141e21cd0* self)
 }   // namespace f4m_141e21cd0
 
 // @f4 0x141e21d90
-namespace f4m_141e21d90 {
-class bhkThreadMemorySource
-{
-public:
-    virtual ~bhkThreadMemorySource();
-    virtual void* bufAlloc(int& aiReqNumBytesInOut);   // slot 3 in the game
-    virtual void* blockAlloc(int ainBytes);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x141e21d90
 void* bhkThreadMemorySource::blockAlloc(int ainBytes)
 {
     return bhkThreadMemorySource::bufAlloc(ainBytes);
 }
-}   // namespace f4m_141e21d90
 
 // @f4 0x141e21db0
 namespace f4m_141e21db0 {

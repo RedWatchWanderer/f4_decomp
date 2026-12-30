@@ -10,6 +10,8 @@
 #include "BGSDialogueEvent.h"
 #include "BSGraphics_Renderer.h"
 #include "BSGraphics_Texture.h"
+#include "BSResourceNiBinaryStream.h"
+#include "BSScript_PropertyTypeInfo.h"
 #include "BSShaderManager.h"
 #include "Console.h"
 #include "IUIMessageData.h"
@@ -1381,27 +1383,11 @@ uint64_t FUN_14054fd60(Owner_14054fd60* p) { return p->value; }
 }   // namespace f4m_14054fd60
 
 // @f4 0x14054fd70
-namespace f4m_14054fd70 {
-namespace BSResource {
-enum ErrorCode : int;
-}
-
-class BSResourceNiBinaryStream
-{
-public:
-    virtual ~BSResourceNiBinaryStream();
-    BSResource::ErrorCode QLastError() const;
-
-    char pad08[0x20];
-    BSResource::ErrorCode eLastError;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14054fd70
 BSResource::ErrorCode BSResourceNiBinaryStream::QLastError() const
 {
     return eLastError;
 }
-}   // namespace f4m_14054fd70
 
 // @f4 0x14054fd80
 namespace f4m_14054fd80 {
@@ -1544,26 +1530,13 @@ uint8_t FUN_14054fee0(void* object)
 }   // namespace f4m_14054fee0
 
 // @f4 0x14054fef0
-namespace f4m_14054fef0 {
 namespace BSScript {
-class PropertyTypeInfo
-{
-public:
-    enum Permissions : int;
-
-    PropertyTypeInfo::Permissions QPermissions() const;
-
-    char pad00[0x18];
-    PropertyTypeInfo::Permissions ePermissions;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14054fef0
 PropertyTypeInfo::Permissions PropertyTypeInfo::QPermissions() const
 {
     return ePermissions;
 }
 }
-}   // namespace f4m_14054fef0
 
 // @f4 0x14054ff00
 namespace f4m_14054ff00 {
@@ -1689,9 +1662,7 @@ int FUN_14054ffe0(Owner_14054ffe0* p) { return p->value; }
 }   // namespace f4m_14054ffe0
 
 // @f4 0x14054fff0
-namespace f4m_14054fff0 {
 class BSFixedString;
-
 extern const BSFixedString DAT_1458d4e60;   // FixedStrings::strSpecialIdle_AreaEffect
 
 namespace FixedStrings {
@@ -1701,4 +1672,4 @@ const BSFixedString& QSpecialIdle_AreaEffect()
     return DAT_1458d4e60;
 }
 }
-}   // namespace f4m_14054fff0
+

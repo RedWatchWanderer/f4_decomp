@@ -358,7 +358,6 @@ int hks_obj_getmetatable(lua_State* s, const HksObject* obj, HksObject* ret)
 }   // namespace f4m_141a0b410
 
 // @f4 0x141a0b500
-namespace f4m_141a0b500 {
 namespace hkbInternal {
 struct HksObject;
 struct lua_State;
@@ -378,7 +377,6 @@ int hks_obj_setmetatable(lua_State* s, const HksObject* obj, const HksObject* tb
     return 0;
 }
 }
-}   // namespace f4m_141a0b500
 
 // @f4 0x141a0b520
 namespace f4m_141a0b520 {

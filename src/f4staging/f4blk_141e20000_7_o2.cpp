@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclCopyVerticesOperator.h"
+#include "hclUpdateAllVertexFramesOperator.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 
@@ -31,20 +33,11 @@ uint64_t FUN_141e27230(uint8_t* a0)
 }   // namespace f4m_141e27230
 
 // @f4 0x141e272a0
-namespace f4m_141e272a0 {
-class hclCopyVerticesOperator
-{
-public:
-    virtual ~hclCopyVerticesOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e272a0
 unsigned int hclCopyVerticesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e272a0
 
 // @f4 0x141e272b0
 namespace f4m_141e272b0 {
@@ -88,21 +81,10 @@ void FUN_141e272c0(CopyVerticesOperator* self, void* dest)
 }   // namespace f4m_141e272c0
 
 // @f4 0x141e27360
-namespace f4m_141e27360 {
-class hclTransformSetUsageTracker;
-
-class hclCopyVerticesOperator
-{
-public:
-    virtual ~hclCopyVerticesOperator();
-    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141e27360
 void hclCopyVerticesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141e27360
 
 // @f4 0x141e274a0
 namespace f4m_141e274a0 {
@@ -603,20 +585,11 @@ void* FUN_141e27de0(Object* apArg1)
 }   // namespace f4m_141e27de0
 
 // @f4 0x141e27eb0
-namespace f4m_141e27eb0 {
-class hclUpdateAllVertexFramesOperator
-{
-public:
-    virtual ~hclUpdateAllVertexFramesOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e27eb0
 unsigned int hclUpdateAllVertexFramesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e27eb0
 
 // @f4 0x141e27ec0
 namespace f4m_141e27ec0 {

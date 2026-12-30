@@ -7,6 +7,7 @@
 #include <utility>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BGSProcedurePlayIdleExecState.h"
 
 // @f4 0x140013170
 namespace f4m_140013170 {
@@ -91,19 +92,10 @@ void Caller::FUN_140013220(Outer* arg2)
 }   // namespace f4m_140013220
 
 // @f4 0x140013250
-namespace f4m_140013250 {
-class BGSProcedurePlayIdleExecState
-{
-public:
-    virtual ~BGSProcedurePlayIdleExecState();
-    virtual void RecycleChildren();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x140013250
 void BGSProcedurePlayIdleExecState::RecycleChildren()
 {
 }
-}   // namespace f4m_140013250
 
 // @f4 0x140013260
 namespace f4m_140013260 {
@@ -205,21 +197,10 @@ void FUN_140013370(IdleLoadData_140013370* data, Reader* reader)
 }   // namespace f4m_140013370
 
 // @f4 0x1400133f0
-namespace f4m_1400133f0 {
-class BGSLoadFormBuffer;
-
-class BGSProcedurePlayIdleExecState
-{
-public:
-    virtual ~BGSProcedurePlayIdleExecState();
-    virtual void InitLoadGame(BGSLoadFormBuffer*);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x1400133f0
 void BGSProcedurePlayIdleExecState::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_1400133f0
 
 // @f4 0x140013400
 namespace f4m_140013400 {

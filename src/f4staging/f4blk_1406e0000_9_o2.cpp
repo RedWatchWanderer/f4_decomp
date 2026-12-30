@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BGSProcedureLock.h"
+#include "BGSProcedureUnlock.h"
 #include "LockUtils_FindActorToWarn.h"
 
 // @f4 0x1406e9060
@@ -1094,36 +1096,18 @@ void FUN_1406e9f40(void*, IProcedure* product)
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e9f60
-namespace f4m_1406e9f60 {
-class BGSProcedureLock
-{
-public:
-    virtual ~BGSProcedureLock();
-    virtual bool GetMentalOnly() const;   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x1406e9f60
 bool BGSProcedureLock::GetMentalOnly() const
 {
     return true;
 }
-}   // namespace f4m_1406e9f60
 
 // @f4 0x1406e9f70
-namespace f4m_1406e9f70 {
-class BGSProcedureUnlock
-{
-public:
-    virtual ~BGSProcedureUnlock();
-    virtual bool GetMentalOnly() const;   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x1406e9f70
 bool BGSProcedureUnlock::GetMentalOnly() const
 {
     return true;
 }
-}   // namespace f4m_1406e9f70
 
 // @f4 0x1406e9f80
 namespace f4m_1406e9f80 {

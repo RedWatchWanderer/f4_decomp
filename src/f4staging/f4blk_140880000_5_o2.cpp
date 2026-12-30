@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "CombatBlackboard.h"
 #include "CombatBlackboardFlag.h"
+#include "CombatMovementRequest.h"
 
 // @f4 0x140885030
 namespace f4m_140885030 {
@@ -684,19 +685,10 @@ bool CombatBlackboard::CheckFlag(const CombatBlackboardFlag* apFlag) const
 }
 
 // @f4 0x140885840
-namespace f4m_140885840 {
-class CombatMovementRequest
-{
-public:
-    virtual ~CombatMovementRequest();
-    virtual void Clear();   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x140885840
 void CombatMovementRequest::Clear()
 {
 }
-}   // namespace f4m_140885840
 
 // @f4 0x140885850
 namespace f4m_140885850 {

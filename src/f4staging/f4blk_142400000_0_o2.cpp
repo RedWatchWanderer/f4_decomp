@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_ZLibFile.h"
 
 // @f4 0x142400020
 namespace f4m_142400020 {
@@ -232,16 +233,8 @@ bool Object_1424002d0::FUN_1424002d0() const
 }   // namespace f4m_1424002d0
 
 // @f4 0x1424002e0
-namespace f4m_1424002e0 {
 namespace Scaleform {
 namespace GFx {
-class ZLibFile
-{
-public:
-    virtual ~ZLibFile();
-    virtual bool IsWritable();   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x1424002e0
 bool ZLibFile::IsWritable()
 {
@@ -249,7 +242,6 @@ bool ZLibFile::IsWritable()
 }
 }
 }
-}   // namespace f4m_1424002e0
 
 // @f4 0x1424002f0
 namespace f4m_1424002f0 {
@@ -515,16 +507,8 @@ int Holder_142400570::FUN_142400570()
 }   // namespace f4m_142400570
 
 // @f4 0x142400590
-namespace f4m_142400590 {
 namespace Scaleform {
 namespace GFx {
-class ZLibFile
-{
-public:
-    virtual ~ZLibFile();
-    virtual int Write(const unsigned char* pbuffer, int numBytes);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x142400590
 int ZLibFile::Write(const unsigned char* pbuffer, int numBytes)
 {
@@ -532,7 +516,6 @@ int ZLibFile::Write(const unsigned char* pbuffer, int numBytes)
 }
 }
 }
-}   // namespace f4m_142400590
 
 // @f4 0x1424005a0
 namespace f4m_1424005a0 {

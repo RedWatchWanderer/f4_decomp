@@ -1,12 +1,9 @@
 // hknpCharacterProxy
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: virtual functions.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
-#include "hkPlanarPrelude.h"
-#include "havok_base.h"
-#include "hkPlanarPrelude.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
@@ -16,6 +13,9 @@ class hknpWorld;
 
 class hknpCharacterProxy : public hkReferencedObject
 {
+public:
+    struct Contact;
+
 protected:
     static hknpCharacterProxyInternals* getInternals(hknpCharacterProxy* proxy);
 

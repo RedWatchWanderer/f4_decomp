@@ -1,5 +1,6 @@
 // ButtonHintData
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedStringCS.h"
@@ -8,11 +9,13 @@
 class ButtonHintData : public BSGFxObject
 {
 public:
+    void ImportValues(const ButtonHintData& arRHS);
     void SetButtonDisabled(bool abDisabled);
     void SetButtonVisible(bool abVisible);
     void SetSecondaryButtonDisabled(bool abDisabled);
-
 protected:
+    void ReadValues();
+
     BSFixedStringCS PCKey;   // 0x38
     BSFixedStringCS ButtonText;   // 0x40
     BSFixedStringCS XenonButton;   // 0x48

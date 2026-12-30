@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include <math.h>
 #include <stdint.h>
+#include "hkpLinearClearanceConstraintData.h"
 
 // @f4 0x141f73020
 namespace f4m_141f73020 {
@@ -560,20 +561,11 @@ void FUN_141f73750(Holder_141f73750* self, Shared_1414cec70* incoming)
 }   // namespace f4m_141f73750
 
 // @f4 0x141f73820
-namespace f4m_141f73820 {
-class hkpLinearClearanceConstraintData
-{
-public:
-    virtual ~hkpLinearClearanceConstraintData();
-    virtual int getType() const;   // slot 4 in the game
-};
-
 // src: PC_PDB_2019 0x141f73820
 int hkpLinearClearanceConstraintData::getType() const
 {
     return 0x19;
 }
-}   // namespace f4m_141f73820
 
 // @f4 0x141f73830
 namespace f4m_141f73830 {
@@ -738,23 +730,11 @@ void* FUN_141f739a0(void* object)
 }   // namespace f4m_141f739a0
 
 // @f4 0x141f739b0
-namespace f4m_141f739b0 {
-class hkpLinearClearanceConstraintData
-{
-public:
-    struct Atoms
-    {
-        int getSizeOfAllAtoms() const;
-    };
-
-};
-
 // src: PC_PDB_2019 0x141f739b0
 int hkpLinearClearanceConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 0x118;
 }
-}   // namespace f4m_141f739b0
 
 // @f4 0x141f739c0
 namespace f4m_141f739c0 {

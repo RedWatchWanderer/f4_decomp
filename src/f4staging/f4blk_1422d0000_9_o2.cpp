@@ -2,27 +2,35 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_DICommand.h"
+#include "Scaleform_Render_DICommand_Clear.h"
+#include "Scaleform_Render_DICommand_Compare.h"
+#include "Scaleform_Render_DICommand_CopyChannel.h"
+#include "Scaleform_Render_DICommand_CopyPixels.h"
+#include "Scaleform_Render_DICommand_FillRect.h"
+#include "Scaleform_Render_DICommand_FloodFill.h"
+#include "Scaleform_Render_DICommand_Histogram.h"
+#include "Scaleform_Render_DICommand_HitTest.h"
+#include "Scaleform_Render_DICommand_Merge.h"
+#include "Scaleform_Render_DICommand_Noise.h"
+#include "Scaleform_Render_DICommand_PaletteMap.h"
+#include "Scaleform_Render_DICommand_PerlinNoise.h"
+#include "Scaleform_Render_DICommand_PixelDissolve.h"
+#include "Scaleform_Render_DICommand_Scroll.h"
+#include "Scaleform_Render_DICommand_SetPixel32.h"
+#include "Scaleform_Render_DICommand_SetPixels.h"
+#include "Scaleform_Render_DICommand_Threshold.h"
+#include "Scaleform_Render_DrawableImage.h"
 
 
 // @f4 0x1422d9190
-namespace f4m_1422d9190 {
 namespace Scaleform {
 namespace Render {
-struct DICommandContext;
-
-struct DICommand_CopyPixels
-{
-    virtual ~DICommand_CopyPixels();
-    virtual void Execute(DICommandContext&) const;   // slot 12 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9190
 void DICommand_CopyPixels::Execute(DICommandContext&) const
 {
 }
 }
 }
-}   // namespace f4m_1422d9190
 
 // @f4 0x1422d91a0
 namespace f4m_1422d91a0 {
@@ -1121,15 +1129,8 @@ int BGSActionData::FUN_1422d9a40() {
 }   // namespace f4m_1422d9a40
 
 // @f4 0x1422d9a50
-namespace f4m_1422d9a50 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Clear
-{
-    virtual ~DICommand_Clear();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9a50
 unsigned int DICommand_Clear::GetCPUCaps() const
 {
@@ -1137,7 +1138,6 @@ unsigned int DICommand_Clear::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9a50
 
 // @f4 0x1422d9a60
 namespace f4m_1422d9a60 {
@@ -1166,15 +1166,8 @@ unsigned Scaleform::Render::DICommand_ColorTransform::GetCPUCaps() const {
 }   // namespace f4m_1422d9a60
 
 // @f4 0x1422d9a70
-namespace f4m_1422d9a70 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Compare
-{
-    virtual ~DICommand_Compare();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9a70
 unsigned int DICommand_Compare::GetCPUCaps() const
 {
@@ -1182,18 +1175,10 @@ unsigned int DICommand_Compare::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9a70
 
 // @f4 0x1422d9a80
-namespace f4m_1422d9a80 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_CopyChannel
-{
-    virtual ~DICommand_CopyChannel();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9a80
 unsigned int DICommand_CopyChannel::GetCPUCaps() const
 {
@@ -1201,18 +1186,10 @@ unsigned int DICommand_CopyChannel::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9a80
 
 // @f4 0x1422d9a90
-namespace f4m_1422d9a90 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_CopyPixels
-{
-    virtual ~DICommand_CopyPixels();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9a90
 unsigned int DICommand_CopyPixels::GetCPUCaps() const
 {
@@ -1220,7 +1197,6 @@ unsigned int DICommand_CopyPixels::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9a90
 
 // @f4 0x1422d9aa0
 namespace f4m_1422d9aa0 {
@@ -1249,15 +1225,8 @@ int BGSActionData::FUN_1422d9ab0() {
 }   // namespace f4m_1422d9ab0
 
 // @f4 0x1422d9ac0
-namespace f4m_1422d9ac0 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_FillRect
-{
-    virtual ~DICommand_FillRect();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9ac0
 unsigned int DICommand_FillRect::GetCPUCaps() const
 {
@@ -1265,18 +1234,10 @@ unsigned int DICommand_FillRect::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9ac0
 
 // @f4 0x1422d9ad0
-namespace f4m_1422d9ad0 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_FloodFill
-{
-    virtual ~DICommand_FloodFill();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9ad0
 unsigned int DICommand_FloodFill::GetCPUCaps() const
 {
@@ -1284,7 +1245,6 @@ unsigned int DICommand_FloodFill::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9ad0
 
 // @f4 0x1422d9ae0
 namespace f4m_1422d9ae0 {
@@ -1328,15 +1288,8 @@ unsigned int Scaleform::Render::DICommand_HitTest::GetCPUCaps() const
 }   // namespace f4m_1422d9b00
 
 // @f4 0x1422d9b10
-namespace f4m_1422d9b10 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Histogram
-{
-    virtual ~DICommand_Histogram();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b10
 unsigned int DICommand_Histogram::GetCPUCaps() const
 {
@@ -1344,18 +1297,10 @@ unsigned int DICommand_Histogram::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b10
 
 // @f4 0x1422d9b20
-namespace f4m_1422d9b20 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_HitTest
-{
-    virtual ~DICommand_HitTest();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b20
 unsigned int DICommand_HitTest::GetCPUCaps() const
 {
@@ -1363,18 +1308,10 @@ unsigned int DICommand_HitTest::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b20
 
 // @f4 0x1422d9b30
-namespace f4m_1422d9b30 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Merge
-{
-    virtual ~DICommand_Merge();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b30
 unsigned int DICommand_Merge::GetCPUCaps() const
 {
@@ -1382,18 +1319,10 @@ unsigned int DICommand_Merge::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b30
 
 // @f4 0x1422d9b40
-namespace f4m_1422d9b40 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Noise
-{
-    virtual ~DICommand_Noise();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b40
 unsigned int DICommand_Noise::GetCPUCaps() const
 {
@@ -1401,18 +1330,10 @@ unsigned int DICommand_Noise::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b40
 
 // @f4 0x1422d9b50
-namespace f4m_1422d9b50 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_PaletteMap
-{
-    virtual ~DICommand_PaletteMap();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b50
 unsigned int DICommand_PaletteMap::GetCPUCaps() const
 {
@@ -1420,18 +1341,10 @@ unsigned int DICommand_PaletteMap::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b50
 
 // @f4 0x1422d9b60
-namespace f4m_1422d9b60 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_PerlinNoise
-{
-    virtual ~DICommand_PerlinNoise();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b60
 unsigned int DICommand_PerlinNoise::GetCPUCaps() const
 {
@@ -1439,18 +1352,10 @@ unsigned int DICommand_PerlinNoise::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b60
 
 // @f4 0x1422d9b70
-namespace f4m_1422d9b70 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_PixelDissolve
-{
-    virtual ~DICommand_PixelDissolve();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b70
 unsigned int DICommand_PixelDissolve::GetCPUCaps() const
 {
@@ -1458,18 +1363,10 @@ unsigned int DICommand_PixelDissolve::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b70
 
 // @f4 0x1422d9b80
-namespace f4m_1422d9b80 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Scroll
-{
-    virtual ~DICommand_Scroll();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b80
 unsigned int DICommand_Scroll::GetCPUCaps() const
 {
@@ -1477,18 +1374,10 @@ unsigned int DICommand_Scroll::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b80
 
 // @f4 0x1422d9b90
-namespace f4m_1422d9b90 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_SetPixel32
-{
-    virtual ~DICommand_SetPixel32();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9b90
 unsigned int DICommand_SetPixel32::GetCPUCaps() const
 {
@@ -1496,18 +1385,10 @@ unsigned int DICommand_SetPixel32::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9b90
 
 // @f4 0x1422d9ba0
-namespace f4m_1422d9ba0 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_SetPixels
-{
-    virtual ~DICommand_SetPixels();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9ba0
 unsigned int DICommand_SetPixels::GetCPUCaps() const
 {
@@ -1515,18 +1396,10 @@ unsigned int DICommand_SetPixels::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9ba0
 
 // @f4 0x1422d9bb0
-namespace f4m_1422d9bb0 {
 namespace Scaleform {
 namespace Render {
-struct DICommand_Threshold
-{
-    virtual ~DICommand_Threshold();
-    virtual unsigned int GetCPUCaps() const;   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9bb0
 unsigned int DICommand_Threshold::GetCPUCaps() const
 {
@@ -1534,7 +1407,6 @@ unsigned int DICommand_Threshold::GetCPUCaps() const
 }
 }
 }
-}   // namespace f4m_1422d9bb0
 
 // @f4 0x1422d9bc0
 namespace f4m_1422d9bc0 {
@@ -1555,21 +1427,8 @@ uint64_t FUN_1422d9bc0(FUN_14231e9c0_Object *object)
 }   // namespace f4m_1422d9bc0
 
 // @f4 0x1422d9d40
-namespace f4m_1422d9d40 {
 namespace Scaleform {
 namespace Render {
-enum ImageFormat : int;
-
-class DrawableImage
-{
-public:
-    virtual ~DrawableImage();
-    virtual ImageFormat GetFormat() const;   // slot 4 in the game
-
-    char pad08[0x30];
-    ImageFormat Format;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1422d9d40
 ImageFormat DrawableImage::GetFormat() const
 {
@@ -1577,7 +1436,6 @@ ImageFormat DrawableImage::GetFormat() const
 }
 }
 }
-}   // namespace f4m_1422d9d40
 
 // @f4 0x1422d9d50
 namespace f4m_1422d9d50 {
@@ -1619,16 +1477,8 @@ unsigned int DrawableImage::GetMipmapCount() const
 }   // namespace f4m_1422d9d60
 
 // @f4 0x1422d9d70
-namespace f4m_1422d9d70 {
 namespace Scaleform {
 namespace Render {
-class DrawableImage
-{
-public:
-    virtual ~DrawableImage();
-    virtual unsigned int GetMipmapCount() const;   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x1422d9d70
 unsigned int DrawableImage::GetMipmapCount() const
 {
@@ -1636,7 +1486,6 @@ unsigned int DrawableImage::GetMipmapCount() const
 }
 }
 }
-}   // namespace f4m_1422d9d70
 
 // @f4 0x1422d9ef0
 namespace f4m_1422d9ef0 {

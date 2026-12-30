@@ -1,11 +1,13 @@
 // BSTreadTransfInterpolator
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
+#include "NiAnimationKey.h"
 #include "NiKeyBasedInterpolator.h"
 
-class NiAnimationKey;
 class NiColorA;
 class NiObject;
 class NiObjectNET;
@@ -16,6 +18,8 @@ class NiStream;
 class BSTreadTransfInterpolator : public NiKeyBasedInterpolator
 {
 public:
+    struct LinkInfo;
+
     virtual void LinkObject(NiStream& arStream);   // slot 28
     virtual bool IsEqual(NiObject* apObject);   // slot 31
     virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue);   // slot 41
@@ -26,10 +30,8 @@ public:
     virtual bool IsTransformValueSupported() const;   // slot 51
     virtual unsigned short GetKeyChannelCount() const;   // slot 60
     virtual unsigned int GetKeyCount(unsigned short) const;   // slot 61
-    // NiAnimationKey::KeyType GetKeyType(unsigned short) const
-    virtual void slot62() const;   // slot 62
-    // NiAnimationKey::KeyContent GetKeyContent(unsigned short) const
-    virtual void slot63() const;   // slot 63
+    virtual NiAnimationKey::KeyType GetKeyType(unsigned short) const;   // slot 62
+    virtual NiAnimationKey::KeyContent GetKeyContent(unsigned short) const;   // slot 63
     virtual NiAnimationKey* GetKeyArray(unsigned short) const;   // slot 64
     virtual unsigned char GetKeyStride(unsigned short) const;   // slot 65
     virtual bool GetChannelPosed(unsigned short) const;   // slot 66
@@ -38,7 +40,7 @@ public:
     float QDiffLerp();
 
 protected:
-    char pad18[0x8];
+    BSTreadTransfInterpolator::LinkInfo* Links;   // 0x18
     unsigned int uiNumLinks;   // 0x20
     float fCurrLerp;   // 0x24
     float fDiffLerp;   // 0x28

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
+#include "hclObjectSpaceSkinPNTBOperator.h"
 
 // @f4 0x141e9e380
 namespace f4m_141e9e380 {
@@ -81,20 +82,11 @@ hclObjectSpaceSkinPNTBOperator* FUN_141e9e380(hclObjectSpaceSkinPNTBOperator* ap
 }   // namespace f4m_141e9e380
 
 // @f4 0x141e9e4b0
-namespace f4m_141e9e4b0 {
-class hclObjectSpaceSkinPNTBOperator
-{
-public:
-    virtual ~hclObjectSpaceSkinPNTBOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e9e4b0
 unsigned int hclObjectSpaceSkinPNTBOperator::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141e9e4b0
 
 // @f4 0x141e9e4c0
 namespace f4m_141e9e4c0 {

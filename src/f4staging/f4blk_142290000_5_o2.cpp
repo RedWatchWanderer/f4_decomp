@@ -4,7 +4,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_TextField.h"
 #include "Scaleform_GFx_TextFieldDef.h"
+#include "Scaleform_GFx_Text_StyleManager.h"
 
 // @f4 0x142295050
 namespace f4m_142295050 {
@@ -617,19 +619,8 @@ bool Scaleform::GFx::TextField::IsForceOneTimeAdvance() const
 }   // namespace f4m_1422956c0
 
 // @f4 0x1422956d0
-namespace f4m_1422956d0 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    bool IsHandCursor() const;
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x1422956d0
 bool TextField::IsHandCursor() const
 {
@@ -637,7 +628,6 @@ bool TextField::IsHandCursor() const
 }
 }
 }
-}   // namespace f4m_1422956d0
 
 // @f4 0x1422956e0
 namespace Scaleform {
@@ -679,22 +669,9 @@ namespace Scaleform
 }   // namespace f4m_1422956f0
 
 // @f4 0x142295700
-namespace f4m_142295700 {
 namespace Scaleform {
 namespace GFx {
 namespace Text {
-class StyleManager
-{
-public:
-    enum States { Ready, Loading, LoadingFinished, Error };
-
-    virtual ~StyleManager();
-    bool IsLoading() const;
-
-    char pad08[0x20];
-    StyleManager::States State;   // 0x28
-};
-
 // src: PC_PDB_2019 0x142295700
 bool StyleManager::IsLoading() const
 {
@@ -703,25 +680,11 @@ bool StyleManager::IsLoading() const
 }
 }
 }
-}   // namespace f4m_142295700
 
 // @f4 0x142295710
-namespace f4m_142295710 {
 namespace Scaleform {
 namespace GFx {
 namespace Text {
-class StyleManager
-{
-public:
-    enum States { Ready, Loading, LoadingFinished, Error };
-
-    virtual ~StyleManager();
-    bool IsLoadingFinished() const;
-
-    char pad08[0x20];
-    StyleManager::States State;   // 0x28
-};
-
 // src: PC_PDB_2019 0x142295710
 bool StyleManager::IsLoadingFinished() const
 {
@@ -730,7 +693,6 @@ bool StyleManager::IsLoadingFinished() const
 }
 }
 }
-}   // namespace f4m_142295710
 
 // @f4 0x142295720
 namespace f4m_142295720 {
@@ -758,19 +720,8 @@ bool EditorKit::IsMouseCaptured() const
 }   // namespace f4m_142295720
 
 // @f4 0x142295730
-namespace f4m_142295730 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    bool IsMouseWheelEnabled() const;
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x142295730
 bool TextField::IsMouseWheelEnabled() const
 {
@@ -778,7 +729,6 @@ bool TextField::IsMouseWheelEnabled() const
 }
 }
 }
-}   // namespace f4m_142295730
 
 // @f4 0x142295740
 namespace f4m_142295740 {
@@ -835,19 +785,8 @@ int FUN_142295790(Object* apArg1)
 }   // namespace f4m_142295790
 
 // @f4 0x1422957a0
-namespace f4m_1422957a0 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    bool IsNoAutoSelection() const;
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x1422957a0
 bool TextField::IsNoAutoSelection() const
 {
@@ -855,22 +794,10 @@ bool TextField::IsNoAutoSelection() const
 }
 }
 }
-}   // namespace f4m_1422957a0
 
 // @f4 0x1422957b0
-namespace f4m_1422957b0 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    bool IsNoTranslate() const;
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x1422957b0
 bool TextField::IsNoTranslate() const
 {
@@ -878,22 +805,10 @@ bool TextField::IsNoTranslate() const
 }
 }
 }
-}   // namespace f4m_1422957b0
 
 // @f4 0x1422957c0
-namespace f4m_1422957c0 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    bool IsOriginalHtml() const;
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x1422957c0
 bool TextField::IsOriginalHtml() const
 {
@@ -901,7 +816,6 @@ bool TextField::IsOriginalHtml() const
 }
 }
 }
-}   // namespace f4m_1422957c0
 
 // @f4 0x1422957d0
 namespace f4m_1422957d0 {
@@ -955,19 +869,8 @@ bool FUN_1422957e0(Outer_1422957e0* outer)
 }   // namespace f4m_1422957e0
 
 // @f4 0x142295810
-namespace f4m_142295810 {
 namespace Scaleform {
 namespace GFx {
-class TextField
-{
-public:
-    virtual ~TextField();
-    bool IsPassword() const;
-
-    char pad08[0xf4];
-    unsigned long Flags;   // 0xFC
-};
-
 // src: PC_PDB_2019 0x142295810
 bool TextField::IsPassword() const
 {
@@ -975,7 +878,6 @@ bool TextField::IsPassword() const
 }
 }
 }
-}   // namespace f4m_142295810
 
 // @f4 0x142295820
 namespace Scaleform {

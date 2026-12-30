@@ -3,6 +3,12 @@
 #pragma once
 #include "f4_common.h"
 
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+template <class T>
+class NiPointer;
+class bhkNPCollisionObject;
 struct hkTaskGraph;
 class hknpSolverData;
 
@@ -22,5 +28,6 @@ private:
     virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph*);   // slot 9
     virtual void AfterWholePhysicsUpdate_FinishImpl();   // slot 10
 
-    char pad08[0x8];
+protected:
+    BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>,BSTArrayHeapAllocator>,BSTArrayHeapAllocator>* pDeferredReleaseColObjs;   // 0x8
 };

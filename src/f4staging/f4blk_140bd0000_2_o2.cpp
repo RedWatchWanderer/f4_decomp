@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
+#include "BGSTerminal.h"
 
 // @f4 0x140bd2030
 namespace f4m_140bd2030 {
@@ -827,7 +828,6 @@ void* FUN_140bd2b40(UnkObject* self) {
 }   // namespace f4m_140bd2b40
 
 // @f4 0x140bd2b50
-namespace f4m_140bd2b50 {
 namespace HackingGame {
 // src: PC_PDB_2019 0x140bd2b50
 unsigned int GetNumCharsPerColumn()
@@ -835,10 +835,8 @@ unsigned int GetNumCharsPerColumn()
     return 0xc0;
 }
 }
-}   // namespace f4m_140bd2b50
 
 // @f4 0x140bd2b60
-namespace f4m_140bd2b60 {
 namespace HackingGame {
 // src: PC_PDB_2019 0x140bd2b60
 unsigned int GetNumSelectableChars()
@@ -846,7 +844,6 @@ unsigned int GetNumSelectableChars()
     return 0x180;
 }
 }
-}   // namespace f4m_140bd2b60
 
 // @f4 0x140bd2b70
 namespace f4m_140bd2b70 {
@@ -1158,27 +1155,11 @@ unsigned int FUN_140bd2e50(UnkObject* self) {
 }   // namespace f4m_140bd2e50
 
 // @f4 0x140bd2e60
-namespace f4m_140bd2e60 {
-class BGSTerminal
-{
-public:
-    class MenuItem
-    {
-    public:
-        unsigned short QPapyrusID() const;
-
-        char pad00[0x20];
-        unsigned short usID;   // 0x20
-    };
-
-};
-
 // src: PC_PDB_2019 0x140bd2e60
 unsigned short BGSTerminal::MenuItem::QPapyrusID() const
 {
     return usID;
 }
-}   // namespace f4m_140bd2e60
 
 // @f4 0x140bd2e70
 namespace f4m_140bd2e70 {

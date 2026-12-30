@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbScriptGenerator.h"
 #include "havok_base.h"
 #include <emmintrin.h>
 
@@ -163,32 +164,12 @@ bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* workingData, shor
 }   // namespace f4m_142021170
 
 // @f4 0x142021230
-namespace f4m_142021230 {
-class hkStringPtr
-{
-public:
-    int getLength() const;
-
-    char pad00[0x8];
-};
-
-class hkbScriptGenerator
-{
-public:
-    virtual ~hkbScriptGenerator();
-    float hasGenerateScript();
-
-    char pad08[0x98];
-    hkStringPtr m_onGenerateScript;   // 0xA0
-};
-
 // src: PC_PDB_2019 0x142021230
 float hkbScriptGenerator::hasGenerateScript()
 {
     int result = m_onGenerateScript.getLength();
     return (float)(result != 0);
 }
-}   // namespace f4m_142021230
 
 // @f4 0x1420212e0
 namespace f4m_1420212e0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbCompiledExpressionSet.h"
 #include "havok_base.h"
 #include <cstdint>
 #include <new>
@@ -432,22 +433,6 @@ bool hkbCompiledExpressionSet::isOperatorLeftAssociative(Token::Operator op)
 }   // namespace f4m_141a65750
 
 // @f4 0x141a657c0
-namespace f4m_141a657c0 {
-class hkbCompiledExpressionSet
-{
-public:
-    struct Token
-    {
-        enum Operator
-        {
-            OP_RAND01 = 1,
-        };   // only the values used here
-    };
-
-private:
-    bool isTokenFunction(hkbCompiledExpressionSet::Token::Operator op);
-};
-
 // src: PC_PDB_2019 0x141a657c0
 bool hkbCompiledExpressionSet::isTokenFunction(hkbCompiledExpressionSet::Token::Operator op)
 {
@@ -458,7 +443,6 @@ bool hkbCompiledExpressionSet::isTokenFunction(hkbCompiledExpressionSet::Token::
         return true;
     return false;
 }
-}   // namespace f4m_141a657c0
 
 // @f4 0x141a657f0
 namespace f4m_141a657f0 {

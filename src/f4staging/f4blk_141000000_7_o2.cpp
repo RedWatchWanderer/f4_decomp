@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "CombatCoverEdge.h"
+#include "CombatCoverLocation.h"
+#include "CombatCoverSearch.h"
 #include "CombatCoverSegment.h"
 
 // @f4 0x141007000
@@ -455,30 +457,11 @@ void* FUN_1410076a0(UnkObject* self) {
 }   // namespace f4m_1410076a0
 
 // @f4 0x1410076b0
-namespace f4m_1410076b0 {
-class CombatCoverEdge
-{
-public:
-    char pad00[0x4c];
-    unsigned int uiCoverKey;   // 0x4C
-};
-
-class CombatCoverLocation
-{
-public:
-    virtual ~CombatCoverLocation();
-    unsigned int QCoverKey() const;
-
-    char pad08[0x8];
-    CombatCoverEdge CoverEdge;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1410076b0
 unsigned int CombatCoverLocation::QCoverKey() const
 {
     return CoverEdge.uiCoverKey;
 }
-}   // namespace f4m_1410076b0
 
 // @f4 0x1410076c0
 namespace f4m_1410076c0 {
@@ -489,42 +472,18 @@ __int64 FUN_1410076c0(const __int64* value)
 }   // namespace f4m_1410076c0
 
 // @f4 0x1410076d0
-namespace f4m_1410076d0 {
-class CombatCoverLocation
-{
-public:
-    virtual ~CombatCoverLocation();
-    float QCoverOffset() const;
-
-    char pad08[0xa8];
-    float fCoverOffset;   // 0xB0
-};
-
 // src: PC_PDB_2019 0x1410076d0
 float CombatCoverLocation::QCoverOffset() const
 {
     return fCoverOffset;
 }
-}   // namespace f4m_1410076d0
 
 // @f4 0x1410076e0
-namespace f4m_1410076e0 {
-class CombatCoverSearch
-{
-public:
-    virtual ~CombatCoverSearch();
-    const float QCurrentCoverOffset() const;
-
-    char pad08[0x160];
-    float fCurrentCoverOffset;   // 0x168
-};
-
 // src: PC_PDB_2019 0x1410076e0
 const float CombatCoverSearch::QCurrentCoverOffset() const
 {
     return fCurrentCoverOffset;
 }
-}   // namespace f4m_1410076e0
 
 // @f4 0x1410076f0
 namespace f4m_1410076f0 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSBezierCurve.h"
 #include "BSBoneLODExtraData.h"
 #include "NiExtraData.h"
 
@@ -126,27 +127,11 @@ void FUN_141cf8ac0(BSTArrayHeapAllocator* pArray, uint32_t aiStartIndex, uint32_
 }   // namespace f4m_141cf8ac0
 
 // @f4 0x141cf8b10
-namespace f4m_141cf8b10 {
-class BSBezierCurve
-{
-public:
-    class Sample
-    {
-    public:
-        void SetApproximateDistance(float afApprox);
-
-        char pad00[0xc];
-        float fApproximateDistance;   // 0xC
-    };
-
-};
-
 // src: PC_PDB_2019 0x141cf8b10
 void BSBezierCurve::Sample::SetApproximateDistance(float afApprox)
 {
     fApproximateDistance = afApprox;
 }
-}   // namespace f4m_141cf8b10
 
 // @f4 0x141cf8b20
 namespace f4m_141cf8b20 {

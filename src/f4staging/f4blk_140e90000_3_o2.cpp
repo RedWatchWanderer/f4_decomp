@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "MountInteraction.h"
+#include "RefrInteraction.h"
 
 // @f4 0x140e93100
 namespace f4m_140e93100 {
@@ -398,26 +399,11 @@ void* FUN_140e93990(MountInteraction* self, void* aHandle, void* aOther)
 }   // namespace f4m_140e93990
 
 // @f4 0x140e93a10
-namespace f4m_140e93a10 {
-class RefrInteraction
-{
-public:
-    enum INTERACT_METHOD { MOUNT, PASSENGER_MOUNT, COUNT };
-};
-
-class MountInteraction
-{
-public:
-    virtual ~MountInteraction();
-    virtual RefrInteraction::INTERACT_METHOD QInteractMethod() const;   // slot 3 in the game
-};
-
 // src: PC_PDB_2019 0x140e93a10
 RefrInteraction::INTERACT_METHOD MountInteraction::QInteractMethod() const
 {
     return RefrInteraction::MOUNT;
 }
-}   // namespace f4m_140e93a10
 
 // @f4 0x140e93a20
 // src: PC_PDB_2019 0x140e93a20

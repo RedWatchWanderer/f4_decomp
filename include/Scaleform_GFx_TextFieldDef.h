@@ -1,6 +1,7 @@
 // Scaleform::GFx::TextFieldDef
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_GFx_CharacterDef.h"
@@ -9,9 +10,10 @@ namespace Scaleform {
 namespace GFx {
 struct TextFieldDef : public Scaleform::GFx::CharacterDef
 {
+    enum alignment : int;
+
     virtual unsigned int GetResourceTypeCode() const;   // slot 2
-    // Scaleform::GFx::CharacterDef::CharacterDefType GetType(void) const
-    virtual void slot4() const;   // slot 4
+    virtual CharacterDef::CharacterDefType GetType() const;   // slot 4
 
     bool IsHtml() const;
     bool IsMultiline() const;
@@ -29,7 +31,9 @@ struct TextFieldDef : public Scaleform::GFx::CharacterDef
     float Leading;   // 0x68
     char pad6C[0x14];
     unsigned short Flags;   // 0x80
-    char pad82[0xe];
+    char pad82[0x2];
+    Scaleform::GFx::TextFieldDef::alignment Alignment;   // 0x84
+    char pad88[0x8];
 };
 }
 }

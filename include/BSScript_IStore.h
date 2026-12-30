@@ -20,6 +20,6 @@ public:
     virtual bool GetIsOpen() const = 0;   // slot 9
     virtual bool GetIsGood() const = 0;   // slot 10
     virtual bool GetIsEOS() const = 0;   // slot 11
-    virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char*);   // slot 5
+    virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char* const);   // slot 5
 };
 }

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "CombatController.h"
+#include "CombatMagicCasterLight.h"
 
 // @f4 0x1410573d0
 namespace f4m_1410573d0 {
@@ -404,26 +406,11 @@ bool CheckedObject_141057af0::FUN_141057af0(void* a_target)
 }   // namespace f4m_141057af0
 
 // @f4 0x141057b60
-namespace f4m_141057b60 {
-class CombatController
-{
-public:
-    bool IsSearching() const;
-};
-
-class CombatMagicCasterLight
-{
-public:
-    virtual ~CombatMagicCasterLight();
-    virtual bool CheckStopCast(const CombatController* apCombatController);   // slot 7 in the game
-};
-
 // src: PC_PDB_2019 0x141057b60
 bool CombatMagicCasterLight::CheckStopCast(const CombatController* apCombatController)
 {
     return apCombatController->IsSearching() == false;
 }
-}   // namespace f4m_141057b60
 
 // @f4 0x141057b80
 namespace f4m_141057b80 {

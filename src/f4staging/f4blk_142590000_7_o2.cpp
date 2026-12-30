@@ -5,28 +5,16 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <xutility>
+#include "BSPlatform_BSSearchParams.h"
 
 // @f4 0x1425970d0
-namespace f4m_1425970d0 {
 namespace BSPlatform {
-class BSSearchParams
-{
-public:
-    enum SearchOrder : int;
-
-    BSSearchParams::SearchOrder QSearchOrder() const;
-
-    char pad00[0x8];
-    BSSearchParams::SearchOrder eSearchOrder;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1425970d0
 BSSearchParams::SearchOrder BSSearchParams::QSearchOrder() const
 {
     return eSearchOrder;
 }
 }
-}   // namespace f4m_1425970d0
 
 // @f4 0x142597100
 namespace f4m_142597100 {

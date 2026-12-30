@@ -1,8 +1,10 @@
 // bhkCharacterControllerCinfo
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCharacterState.h"
 
 class NiAVObject;
 class bhkWorld;
@@ -38,7 +40,8 @@ private:
     bhkWorld* pWorld;   // 0x18
     float fAcrobatics;   // 0x20
     float fGravity;   // 0x24
-    char pad28[0x18];
+    hknpCharacterState::hknpCharacterStateType eStartState;   // 0x28
+    char pad2C[0x14];
     float fStepHeight;   // 0x40
     float fScale;   // 0x44
     SHAPE_TYPES eShapeType;   // 0x48

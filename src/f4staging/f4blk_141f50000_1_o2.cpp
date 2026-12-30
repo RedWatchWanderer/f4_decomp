@@ -2,11 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbBlendingTransitionEffect.h"
+#include "hkbHoldFromBlendingTransitionEffect.h"
+#include "hkbNullPhysicsInterface.h"
+#include "hkbRigidBodySetup.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
-#include "hkbNullPhysicsInterface.h"
 
 // @f4 0x141f51130
 namespace f4m_141f51130 {
@@ -114,28 +117,11 @@ void FUN_141f511e0(Object* apArg1)
 }   // namespace f4m_141f511e0
 
 // @f4 0x141f51210
-namespace f4m_141f51210 {
-class hkbContext;
-
-class hkbBlendingTransitionEffect
-{
-public:
-    virtual ~hkbBlendingTransitionEffect();
-    virtual void update(const hkbContext& arContext, float afTimestep);   // slot 8 in the game
-};
-
-class hkbHoldFromBlendingTransitionEffect : public hkbBlendingTransitionEffect
-{
-public:
-    virtual void update(const hkbContext& context, float timestep);   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141f51210
 void hkbHoldFromBlendingTransitionEffect::update(const hkbContext& context, float timestep)
 {
     hkbBlendingTransitionEffect::update(context, timestep);
 }
-}   // namespace f4m_141f51210
 
 // @f4 0x141f51220
 namespace f4m_141f51220 {
@@ -642,28 +628,10 @@ int FUN_141f51a40()
 }   // namespace f4m_141f51a40
 
 // @f4 0x141f51a50
-namespace f4m_141f51a50 {
-class hkReferencedObject;
-class hkbRagdollInterface;
-
-struct hkbRigidBodySetup
-{
-    enum Type : int;
-};
-
-class hkbNullPhysicsInterface
-{
-public:
-    virtual ~hkbNullPhysicsInterface();
-protected:
-    virtual void setRigidBodyTypeImpl(hkReferencedObject*, hkbRigidBodySetup::Type, hkbRagdollInterface*) const;   // slot 22 in the game
-};
-
 // src: PC_PDB_2019 0x141f51a50
 void hkbNullPhysicsInterface::setRigidBodyTypeImpl(hkReferencedObject*, hkbRigidBodySetup::Type, hkbRagdollInterface*) const
 {
 }
-}   // namespace f4m_141f51a50
 
 // @f4 0x141f51a60
 namespace f4m_141f51a60 {

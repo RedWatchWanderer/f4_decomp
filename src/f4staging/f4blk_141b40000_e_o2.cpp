@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "FileFinder.h"
+#include "NiFile.h"
 
 // @f4 0x141b4e000
 namespace f4m_141b4e000 {
@@ -899,23 +901,9 @@ void* FUN_141b4ec90(void* self, void* unused1, void* unused2, bool flag)
 }   // namespace f4m_141b4ec90
 
 // @f4 0x141b4ef00
-namespace f4m_141b4ef00 {
-class NiFile
-{
-public:
-    enum OpenMode : int;
-};
-
-class FileFinder
-{
-public:
-    static NiFile* GetFile(const char* apName, NiFile::OpenMode aeMode, unsigned int aiSize, unsigned int aiArchiveType);
-    static NiFile* GetFile(const char* apName, NiFile::OpenMode aeMode, unsigned int aiSize);
-};
-
 // src: PC_PDB_2019 0x141b4ef00
 NiFile* FileFinder::GetFile(const char* apName, NiFile::OpenMode aeMode, unsigned int aiSize)
 {
     return FileFinder::GetFile(apName, aeMode, aiSize, 0xffff);
 }
-}   // namespace f4m_141b4ef00
+

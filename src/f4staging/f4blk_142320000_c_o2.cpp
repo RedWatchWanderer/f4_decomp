@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "Scaleform_Render_RenderQueueItem.h"
 
 // @f4 0x14232c030
 namespace f4m_14232c030 {
@@ -989,30 +990,14 @@ void FUN_14232ce10(EventBody* event, void* value, Manager* manager)
 }   // namespace f4m_14232ce10
 
 // @f4 0x14232ce60
-namespace f4m_14232ce60 {
 namespace Scaleform {
 namespace Render {
-class RenderQueueProcessor;
-
-class RenderQueueItem
-{
-public:
-    class Interface
-    {
-    public:
-        virtual ~Interface();
-        virtual void EmitToHAL(RenderQueueItem&, RenderQueueProcessor&);   // slot 2 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x14232ce60
 void RenderQueueItem::Interface::EmitToHAL(RenderQueueItem&, RenderQueueProcessor&)
 {
 }
 }
 }
-}   // namespace f4m_14232ce60
 
 // @f4 0x14232ce70
 namespace f4m_14232ce70 {

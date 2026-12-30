@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BGSMessage.h"
+#include "BGSMusicPaletteTrack.h"
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x1404b6000
 namespace f4m_1404b6000 {
@@ -729,18 +731,7 @@ void FUN_1404b6840(ItemList* list, NodeCallback callback, void* context)
 }   // namespace f4m_1404b6840
 
 // @f4 0x1404b68f0
-namespace f4m_1404b68f0 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
 extern unsigned int DAT_1459d9a60;   // uiPaletteClassKey
-
-class BGSMusicPaletteTrack
-{
-public:
-    static unsigned int GetTrackTypeS();
-};
 
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
@@ -755,7 +746,6 @@ unsigned int BGSMusicPaletteTrack::GetTrackTypeS()
     }
     return DAT_1459d9a60;
 }
-}   // namespace f4m_1404b68f0
 
 // @f4 0x1404b6930
 namespace f4m_1404b6930 {

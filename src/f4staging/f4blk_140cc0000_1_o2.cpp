@@ -5,22 +5,20 @@
 #include <emmintrin.h>
 
 // @f4 0x140cc10b0
-namespace f4m_140cc10b0 {
 namespace RadioManager {
 void Reset(bool aShuttingDown);
+}
 
+namespace RadioManager {
 // src: PC_PDB_2019 0x140cc10b0
 void Revert()
 {
     Reset(false);
 }
 }
-}   // namespace f4m_140cc10b0
 
 // @f4 0x140cc10c0
-namespace f4m_140cc10c0 {
 class TESObjectREFR;
-
 void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int auiQuestID, TESObjectREFR* apTransmitterToRepeat, bool aUpdateReceivers);
 
 namespace RadioManager {
@@ -30,10 +28,8 @@ void RegisterRadioTransmitter(TESObjectREFR& arTransmitterRef, unsigned int auiQ
     RegisterRadioTransmitterImpl(arTransmitterRef, auiQuestID, apTransmitterToRepeat, true);
 }
 }
-}   // namespace f4m_140cc10c0
 
 // @f4 0x140cc1860
-namespace f4m_140cc1860 {
 namespace RadioManager {
 // src: PC_PDB_2019 0x140cc1860
 float QInvalidStation()
@@ -41,7 +37,6 @@ float QInvalidStation()
     return 0.0f;
 }
 }
-}   // namespace f4m_140cc1860
 
 // @f4 0x140cc1870
 namespace f4m_140cc1870 {

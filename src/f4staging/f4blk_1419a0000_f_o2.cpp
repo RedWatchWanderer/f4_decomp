@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkaReferencePoseAnimation.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <cstdint>
@@ -796,20 +797,11 @@ void FUN_1419af4d0(Object* apArg1)
 }   // namespace f4m_1419af4d0
 
 // @f4 0x1419af4e0
-namespace f4m_1419af4e0 {
-class hkaReferencePoseAnimation
-{
-public:
-    virtual ~hkaReferencePoseAnimation();
-    virtual int getNumOriginalFrames() const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x1419af4e0
 int hkaReferencePoseAnimation::getNumOriginalFrames() const
 {
     return 1;
 }
-}   // namespace f4m_1419af4e0
 
 // @f4 0x1419af4f0
 namespace f4m_1419af4f0 {

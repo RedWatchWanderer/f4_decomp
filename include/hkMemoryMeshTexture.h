@@ -1,38 +1,42 @@
 // hkMemoryMeshTexture
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
 #include "hkMeshTexture.h"
 #include "hkPlanarPrelude.h"
 
 class hkClass;
+class hkImage;
+class hkVector4f;
 
 class hkMemoryMeshTexture : public hkMeshTexture
 {
 public:
+    class Sampler : public hkMeshTexture::Sampler
+    {
+    public:
+        virtual void sample(const hkVector4f& uvIn, hkVector4f& texelOut) const;   // slot 4
+        virtual hkImage* getImage(int) const;   // slot 5
+
+    protected:
+        hkStringPtr m_imgFilename;   // 0x10
+    };
+
     virtual const hkClass* getClassType() const;   // slot 2
-    // void getData(unsigned char *&, int &, hkMeshTexture::Format &)
-    virtual void slot4();   // slot 4
-    // void setData(unsigned char *, int, hkMeshTexture::Format)
-    virtual void slot5();   // slot 5
-    // hkMeshTexture::Sampler * createSampler(void) const
-    virtual void slot6() const;   // slot 6
-    // hkMeshTexture::Format getFormat(void) const
-    virtual void slot7() const;   // slot 7
+    virtual void getData(unsigned char*&, int&, hkMeshTexture::Format&);   // slot 4
+    virtual void setData(unsigned char*, int, hkMeshTexture::Format);   // slot 5
+    virtual hkMeshTexture::Sampler* createSampler() const;   // slot 6
+    virtual hkMeshTexture::Format getFormat() const;   // slot 7
     virtual const char* getFilename() const;   // slot 8
     virtual void setFilename(const char*);   // slot 9
     virtual bool getHasMipMaps() const;   // slot 10
     virtual void setHasMipMaps(bool);   // slot 11
-    // hkMeshTexture::FilterMode getFilterMode(void) const
-    virtual void slot12() const;   // slot 12
-    // void setFilterMode(hkMeshTexture::FilterMode)
-    virtual void slot13();   // slot 13
-    // hkMeshTexture::TextureUsageType getUsageHint(void) const
-    virtual void slot14() const;   // slot 14
-    // void setUsageHint(hkMeshTexture::TextureUsageType)
-    virtual void slot15();   // slot 15
+    virtual hkMeshTexture::FilterMode getFilterMode() const;   // slot 12
+    virtual void setFilterMode(hkMeshTexture::FilterMode);   // slot 13
+    virtual hkMeshTexture::TextureUsageType getUsageHint() const;   // slot 14
+    virtual void setUsageHint(hkMeshTexture::TextureUsageType);   // slot 15
     virtual int getTextureCoordChannel() const;   // slot 16
     virtual void setTextureCoordChannel(int);   // slot 17
     virtual bool isReadOnly() const;   // slot 18

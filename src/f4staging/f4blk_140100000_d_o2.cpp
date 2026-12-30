@@ -6,8 +6,9 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSPerformanceTimer.h"
-#include "BSPortalGraphEntry.h"
 #include "MainMenu.h"
+#include "TES.h"
+#include "TESObjectCELL.h"
 #include "bhkCharacterController.h"
 #include "bhkWorld.h"
 
@@ -283,41 +284,15 @@ void MainMenu::SetNewGameSelected(bool abFlag)
 }
 
 // @f4 0x14010d5d0
-namespace f4m_14010d5d0 {
-class TES
-{
-public:
-    class ParticleObjectCache
-    {
-    public:
-        void SetNext(TES::ParticleObjectCache* apNext);
-
-        char pad00[0x10];
-        TES::ParticleObjectCache* pNext;   // 0x10
-    };
-
-};
-
 // src: PC_PDB_2019 0x14010d5d0
 void TES::ParticleObjectCache::SetNext(TES::ParticleObjectCache* apNext)
 {
     pNext = apNext;
 }
-}   // namespace f4m_14010d5d0
 
 // @f4 0x14010d5e0
-namespace f4m_14010d5e0 {
 class TESObjectCELL;
-
 extern int DAT_1459d6be0;   // TESObjectCELL::iNodeCullFlags
-
-class TESObjectCELL
-{
-public:
-    enum CELL_CULL_NODE : int;
-
-    static void SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal);
-};
 
 // src: PC_PDB_2019 0x14010d5e0
 void TESObjectCELL::SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal)
@@ -328,7 +303,6 @@ void TESObjectCELL::SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abV
     else
         DAT_1459d6be0 &= ~mask;
 }
-}   // namespace f4m_14010d5e0
 
 // @f4 0x14010d600
 namespace f4m_14010d600 {
@@ -561,11 +535,23 @@ void SetQwordBitAt108Mask40000000(uint64_t* fields, bool enabled) {
 }   // namespace f4m_14010d7e0
 
 // @f4 0x14010d800
+namespace f4m_14010d800 {
+class BSPortalGraphEntry
+{
+public:
+    virtual ~BSPortalGraphEntry();
+    void SetWorldID(unsigned int auiWorldID);
+
+    char pad08[0x138];
+    unsigned int uiWorldID;   // 0x140
+};
+
 // src: PC_PDB_2019 0x14010d800
 void BSPortalGraphEntry::SetWorldID(unsigned int auiWorldID)
 {
     uiWorldID = auiWorldID;
 }
+}   // namespace f4m_14010d800
 
 // @f4 0x14010d810
 // src: PC_PDB_2019 0x14010d810

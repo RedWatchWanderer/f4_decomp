@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "hkTaskScheduler.h"
 
 // @f4 0x1418e65f0
 namespace f4m_1418e65f0 {
@@ -724,23 +725,9 @@ template struct hkArray_1418e6f30<Elem_1418e6f30>;
 }   // namespace f4m_1418e6f30
 
 // @f4 0x1418e6ff0
-namespace f4m_1418e6ff0 {
-class hkTaskScheduler
-{
-public:
-    struct TaskDepth
-    {
-        static bool lessBreadthFirst(const hkTaskScheduler::TaskDepth& a, const hkTaskScheduler::TaskDepth& b);
-
-        char pad00[0x4];
-        int m_depth;   // 0x4
-    };
-
-};
-
 // src: PC_PDB_2019 0x1418e6ff0
 bool hkTaskScheduler::TaskDepth::lessBreadthFirst(const hkTaskScheduler::TaskDepth& a, const hkTaskScheduler::TaskDepth& b)
 {
     return a.m_depth < b.m_depth;
 }
-}   // namespace f4m_1418e6ff0
+

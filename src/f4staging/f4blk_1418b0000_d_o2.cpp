@@ -4,52 +4,23 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkaPose.h"
 
 // @f4 0x1418bd750
-namespace f4m_1418bd750 {
-template <class T, class U>
-class hkArray;
-struct hkContainerHeapAllocator;
-class hkQsTransformf;
-
-class hkaPose
-{
-public:
-    void syncLocalSpace() const;
-    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessUnsyncedPoseLocalSpace();
-    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessSyncedPoseLocalSpace();
-};
-
 // src: PC_PDB_2019 0x1418bd750
 hkArray<hkQsTransformf,hkContainerHeapAllocator>& hkaPose::accessSyncedPoseLocalSpace()
 {
     syncLocalSpace();
     return accessUnsyncedPoseLocalSpace();
 }
-}   // namespace f4m_1418bd750
 
 // @f4 0x1418bd780
-namespace f4m_1418bd780 {
-template <class T, class U>
-class hkArray;
-struct hkContainerHeapAllocator;
-class hkQsTransformf;
-
-class hkaPose
-{
-public:
-    void syncModelSpace() const;
-    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessUnsyncedPoseModelSpace();
-    hkArray<hkQsTransformf,hkContainerHeapAllocator>& accessSyncedPoseModelSpace();
-};
-
 // src: PC_PDB_2019 0x1418bd780
 hkArray<hkQsTransformf,hkContainerHeapAllocator>& hkaPose::accessSyncedPoseModelSpace()
 {
     syncModelSpace();
     return accessUnsyncedPoseModelSpace();
 }
-}   // namespace f4m_1418bd780
 
 // @f4 0x1418bd7b0
 namespace f4m_1418bd7b0 {

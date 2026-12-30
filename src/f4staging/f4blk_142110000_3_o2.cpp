@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "Scaleform_GFx_Translator.h"
 
 // @f4 0x142113000
 namespace f4m_142113000 {
@@ -898,25 +899,14 @@ void FUN_142113900(Object* apArg1, void* apArg2)
 }   // namespace f4m_142113900
 
 // @f4 0x142113910
-namespace f4m_142113910 {
 namespace Scaleform {
 namespace GFx {
-class Translator
-{
-public:
-    class TranslateInfo;
-
-    virtual ~Translator();
-    virtual void Translate(Translator::TranslateInfo* ptranslateInfo);   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142113910
 void Translator::Translate(Translator::TranslateInfo* ptranslateInfo)
 {
 }
 }
 }
-}   // namespace f4m_142113910
 
 // @f4 0x142113920
 namespace f4m_142113920 {

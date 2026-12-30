@@ -5,6 +5,7 @@
 #include <atomic>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "BSTweenerModifier.h"
 
 // @f4 0x141f76040
 namespace f4m_141f76040 {
@@ -384,23 +385,11 @@ __fastcall BSTweenerModifier::BSTweenerModifier(hkFinishLoadedObjectFlag flag) {
 }   // namespace f4m_141f76360
 
 // @f4 0x141f763a0
-namespace f4m_141f763a0 {
-class hkStringPtr;
-class hkbCharacter;
-
-class BSTweenerModifier
-{
-public:
-    virtual ~BSTweenerModifier();
-    virtual bool isValid(const hkbCharacter*, hkStringPtr& errorString) const;   // slot 13 in the game
-};
-
 // src: PC_PDB_2019 0x141f763a0
 bool BSTweenerModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) const
 {
     return true;
 }
-}   // namespace f4m_141f763a0
 
 // @f4 0x141f763b0
 namespace f4m_141f763b0 {
@@ -468,25 +457,11 @@ extern "C" void FUN_141f76400(void* self, FUN_141f76400_Src* src)
 }   // namespace f4m_141f76400
 
 // @f4 0x141f76450
-namespace f4m_141f76450 {
-class hkbContext;
-
-class BSTweenerModifier
-{
-public:
-    virtual ~BSTweenerModifier();
-    virtual void update(const hkbContext& context, float timestep);   // slot 8 in the game
-
-    char pad08[0xb8];
-    float m_time;   // 0xC0
-};
-
 // src: PC_PDB_2019 0x141f76450
 void BSTweenerModifier::update(const hkbContext& context, float timestep)
 {
     m_time = timestep + m_time;
 }
-}   // namespace f4m_141f76450
 
 // @f4 0x141f766f0
 namespace f4m_141f766f0 {

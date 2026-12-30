@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "IMovementPlayIdleResult.h"
+#include "MovementLargeDelta_DesiredState.h"
+#include "MovementLargeDelta_SPEED.h"
+#include "MovementLargeDelta_TO_DIRECTION.h"
 
 // @f4 0x1424f3020
 namespace f4m_1424f3020 {
@@ -233,19 +236,7 @@ extern "C" void FUN_1424f32a0(uint32_t* out, Object_1424f32a0* obj)
 }   // namespace f4m_1424f32a0
 
 // @f4 0x1424f32f0
-namespace f4m_1424f32f0 {
 namespace MovementLargeDelta {
-enum SPEED { STANDING, WALKING, RUNNING, SPEED_COUNT };
-enum TO_DIRECTION { TO_FACING_FORWARD, TO_STRAFING_RIGHT, TO_STRAFING_BACKWARD, TO_STRAFING_LEFT, TO_FACING_RIGHT, TO_FACING_BACKWARD, TO_FACING_LEFT, TO_DIRECTION_COUNT };
-
-struct DesiredState
-{
-    void Clear();
-
-    SPEED eToSpeed;   // 0x0
-    TO_DIRECTION eToDirection;   // 0x4
-};
-
 // src: PC_PDB_2019 0x1424f32f0
 void DesiredState::Clear()
 {
@@ -253,7 +244,6 @@ void DesiredState::Clear()
     eToDirection = TO_FACING_FORWARD;
 }
 }
-}   // namespace f4m_1424f32f0
 
 // @f4 0x1424f3300
 namespace f4m_1424f3300 {

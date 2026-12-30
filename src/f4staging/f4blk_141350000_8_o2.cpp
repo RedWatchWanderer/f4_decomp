@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <memory>
+#include "BSScript_IStore.h"
+#include "BSStorageDefs_ErrorCode.h"
 #include "GameScript_Store.h"
 
 // @f4 0x1413580b0
@@ -627,26 +629,13 @@ void* FUN_141358b90(UnkObject* self) {
 }   // namespace f4m_141358b90
 
 // @f4 0x141358ba0
-namespace f4m_141358ba0 {
-namespace BSStorageDefs {
-enum ErrorCode { NONE, FAILED, NOTSUPPORTED };
-}
-
 namespace BSScript {
-class IStore
-{
-public:
-    virtual ~IStore();
-    virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char* const);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141358ba0
 BSStorageDefs::ErrorCode IStore::Write(unsigned __int64, const unsigned char* const)
 {
     return BSStorageDefs::NOTSUPPORTED;
 }
 }
-}   // namespace f4m_141358ba0
 
 // @f4 0x141358bb0
 namespace f4m_141358bb0 {

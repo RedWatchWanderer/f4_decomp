@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_Font.h"
 
 // @f4 0x14230a060
 namespace f4m_14230a060 {
@@ -795,16 +796,8 @@ void* FUN_14230a740(void* apArg1, void* apArg2)
 }   // namespace f4m_14230a740
 
 // @f4 0x14230a760
-namespace f4m_14230a760 {
 namespace Scaleform {
 namespace Render {
-class Font
-{
-public:
-    virtual ~Font();
-    virtual int GetCharValue(unsigned int glyphIndex) const;   // slot 17 in the game
-};
-
 // src: PC_PDB_2019 0x14230a760
 int Font::GetCharValue(unsigned int glyphIndex) const
 {
@@ -812,7 +805,6 @@ int Font::GetCharValue(unsigned int glyphIndex) const
 }
 }
 }
-}   // namespace f4m_14230a760
 
 // @f4 0x14230a770
 namespace f4m_14230a770 {

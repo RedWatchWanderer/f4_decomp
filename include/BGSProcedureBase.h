@@ -1,17 +1,27 @@
 // BGSProcedureBase
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "IProcedure.h"
 
+class Actor;
 class BGSListForm;
 class BGSPackageDataList;
 class BGSPackageFlagOverrides;
 class BGSProcessContext;
 class BGSVisitProceduresInitActorLocation;
+template <class T0, class T1>
+class BSPointerHandle;
+template <class T0, class T1>
+class BSTArray;
+class BSTArrayHeapAllocator;
+template <int V0, int V1>
+class BSUntypedPointerHandle;
 class IProcedureTreeExecState;
 class TESForm;
+class TESObjectREFR;
 
 class BGSProcedureBase : public IProcedure
 {
@@ -25,11 +35,8 @@ public:
     virtual IProcedureTreeExecState* CreateExecState() const;   // slot 8
     virtual void InitActorLocation(BGSProcessContext&, BGSVisitProceduresInitActorLocation&) const;   // slot 10
     virtual void InitActorAnimPose(BGSProcessContext&) const;   // slot 11
-    virtual void Process(BGSProcessContext&) const = 0;   // slot 12
-    // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetFollowTarget(BGSProcessContext &) const
-    virtual void slot13() const;   // slot 13
-    // const BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator> * GetEscortTargets(BGSProcessContext &) const
-    virtual void slot14() const;   // slot 14
+    virtual BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetFollowTarget(BGSProcessContext&) const;   // slot 13
+    virtual const BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>* GetEscortTargets(BGSProcessContext&) const;   // slot 14
     virtual bool CheckGuardWarnTargets(BGSProcessContext&, BGSListForm&) const;   // slot 15
     virtual bool GetWarningToLeave(BGSProcessContext&) const;   // slot 16
     virtual bool GetCanSucceed() const;   // slot 21

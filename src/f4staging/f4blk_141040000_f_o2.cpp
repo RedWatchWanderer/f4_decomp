@@ -4,6 +4,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "CombatInventoryItem.h"
+#include "CombatInventoryItemOneHandedBlock.h"
+#include "CombatInventoryItemShield.h"
+#include "CombatInventoryItemTorch.h"
 
 // @f4 0x14104f000
 namespace f4m_14104f000 {
@@ -168,65 +172,29 @@ void* FUN_14104f160(Object* apArg1, void* apArg2, float apArg3, float apArg4)
 }   // namespace f4m_14104f160
 
 // @f4 0x14104f1f0
-namespace f4m_14104f1f0 {
-class CombatInventoryItemShield
-{
-public:
-    virtual ~CombatInventoryItemShield();
-    virtual float GetMaxRange() const;   // slot 6 in the game
-
-    char pad08[0x30];
-    float fMaxRange;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14104f1f0
 float CombatInventoryItemShield::GetMaxRange() const
 {
     return fMaxRange;
 }
-}   // namespace f4m_14104f1f0
 
 // @f4 0x14104f200
-namespace f4m_14104f200 {
 extern float DAT_143722af0;   // the value of the setting fCombatInventoryOptimalRangePercent
-
-class CombatInventoryItemShield
-{
-public:
-    virtual ~CombatInventoryItemShield();
-    virtual float GetOptimalRange() const;   // slot 7 in the game
-
-    char pad08[0x30];
-    float fMaxRange;   // 0x38
-};
 
 // src: PC_PDB_2019 0x14104f200
 float CombatInventoryItemShield::GetOptimalRange() const
 {
     return DAT_143722af0 * fMaxRange;
 }
-}   // namespace f4m_14104f200
 
 // @f4 0x14104f220
-namespace f4m_14104f220 {
 extern float DAT_143722a18;   // the value of the setting fCombatInventoryShieldEquipRange
-
-class CombatInventoryItemShield
-{
-public:
-    virtual ~CombatInventoryItemShield();
-    virtual float GetEquipRange() const;   // slot 8 in the game
-
-    char pad08[0x30];
-    float fMaxRange;   // 0x38
-};
 
 // src: PC_PDB_2019 0x14104f220
 float CombatInventoryItemShield::GetEquipRange() const
 {
     return DAT_143722a18 + fMaxRange;
 }
-}   // namespace f4m_14104f220
 
 // @f4 0x14104f240
 namespace f4m_14104f240 {
@@ -775,34 +743,11 @@ void* FUN_14104f6a0(Object* apArg1, void* apArg2, float apArg3, float apArg4)
 }   // namespace f4m_14104f6a0
 
 // @f4 0x14104f760
-namespace f4m_14104f760 {
-class CombatController;
-
-class CombatInventoryItem
-{
-public:
-    virtual ~CombatInventoryItem();
-
-    char pad08[0x18];
-    float fScore;   // 0x20
-};
-
-class CombatInventoryItemShield : public CombatInventoryItem
-{
-};
-
-class CombatInventoryItemOneHandedBlock : public CombatInventoryItemShield
-{
-public:
-    virtual float CalculateScore(CombatController*) const;   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x14104f760
 float CombatInventoryItemOneHandedBlock::CalculateScore(CombatController*) const
 {
     return fScore;
 }
-}   // namespace f4m_14104f760
 
 // @f4 0x14104f770
 namespace f4m_14104f770 {
@@ -922,65 +867,29 @@ uint64_t FUN_14104f9c0(uint64_t arg1, uint64_t arg2, float arg3, float arg4)
 }   // namespace f4m_14104f9c0
 
 // @f4 0x14104fa70
-namespace f4m_14104fa70 {
-class CombatInventoryItemTorch
-{
-public:
-    virtual ~CombatInventoryItemTorch();
-    virtual float GetMaxRange() const;   // slot 6 in the game
-
-    char pad08[0x30];
-    float fMaxRange;   // 0x38
-};
-
 // src: PC_PDB_2019 0x14104fa70
 float CombatInventoryItemTorch::GetMaxRange() const
 {
     return fMaxRange;
 }
-}   // namespace f4m_14104fa70
 
 // @f4 0x14104fa80
-namespace f4m_14104fa80 {
 extern float DAT_143722af0;   // the value of the setting fCombatInventoryOptimalRangePercent
-
-class CombatInventoryItemTorch
-{
-public:
-    virtual ~CombatInventoryItemTorch();
-    virtual float GetOptimalRange() const;   // slot 7 in the game
-
-    char pad08[0x30];
-    float fMaxRange;   // 0x38
-};
 
 // src: PC_PDB_2019 0x14104fa80
 float CombatInventoryItemTorch::GetOptimalRange() const
 {
     return DAT_143722af0 * fMaxRange;
 }
-}   // namespace f4m_14104fa80
 
 // @f4 0x14104faa0
-namespace f4m_14104faa0 {
 extern float DAT_143722a30;   // the value of the setting fCombatInventoryTorchEquipRange
-
-class CombatInventoryItemTorch
-{
-public:
-    virtual ~CombatInventoryItemTorch();
-    virtual float GetEquipRange() const;   // slot 8 in the game
-
-    char pad08[0x30];
-    float fMaxRange;   // 0x38
-};
 
 // src: PC_PDB_2019 0x14104faa0
 float CombatInventoryItemTorch::GetEquipRange() const
 {
     return DAT_143722a30 + fMaxRange;
 }
-}   // namespace f4m_14104faa0
 
 // @f4 0x14104fac0
 namespace f4m_14104fac0 {

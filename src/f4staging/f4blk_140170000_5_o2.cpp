@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiExtraData.h"
 #include <new>
+#include "BGSParticleArrayAttach.h"
 
 // @f4 0x140175060
 namespace f4m_140175060 {
@@ -836,24 +837,10 @@ void BGSParticleArrayAttach::CollectEmitterPolicy::Reset()
 }   // namespace f4m_140175e10
 
 // @f4 0x140175e70
-namespace f4m_140175e70 {
-class BGSParticleArrayAttach
-{
-public:
-    class EmitterPolicy
-    {
-    public:
-        virtual ~EmitterPolicy();
-        virtual void Reset();   // slot 2 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x140175e70
 void BGSParticleArrayAttach::EmitterPolicy::Reset()
 {
 }
-}   // namespace f4m_140175e70
 
 // @f4 0x140175e80
 namespace f4m_140175e80 {

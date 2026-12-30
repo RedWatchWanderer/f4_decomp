@@ -1,5 +1,7 @@
 // NiIntersector
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -7,6 +9,8 @@
 class NiIntersector
 {
 public:
+    enum IntersectionType : int;
+
     virtual ~NiIntersector();   // slot 0
     virtual void Test(const NiPoint3&, const NiPoint3&);   // slot 1
     virtual void Find(const NiPoint3&, const NiPoint3&);   // slot 2
@@ -16,6 +20,7 @@ protected:
 
 public:
     float GetContactTime() const;
+    NiIntersector::IntersectionType GetIntersectionType() const;
 
 protected:
     float m_fMaxTime;   // 0x8
@@ -23,7 +28,7 @@ protected:
     float m_fInvDerivativeTimeStep;   // 0x10
     float m_fPseudodistanceThreshold;   // 0x14
     int m_iMaxIterations;   // 0x18
-    char pad1C[0x4];
+    NiIntersector::IntersectionType m_eIntersectionType;   // 0x1C
     float m_fContactTime;   // 0x20
     NiPoint3 m_kContactPoint;   // 0x24
     NiPoint3 m_kContactNormal;   // 0x30

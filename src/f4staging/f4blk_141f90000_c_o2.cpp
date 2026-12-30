@@ -8,6 +8,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "hknpVehicleLinearCastWheelCollide.h"
+#include "hknpVehicleWheelCollide.h"
 
 // @f4 0x141f9c050
 namespace f4m_141f9c050 {
@@ -49,29 +50,13 @@ void hknpVehicleLinearCastWheelCollide::setCollisionFilterInfo(unsigned int filt
 }
 
 // @f4 0x141f9c0f0
-namespace f4m_141f9c0f0 {
-class hknpVehicleInstance;
-
-class hknpVehicleWheelCollide
-{
-public:
-    struct CollisionDetectionWheelOutput;
-};
-
-class hknpVehicleLinearCastWheelCollide
-{
-public:
-    virtual ~hknpVehicleLinearCastWheelCollide();
-    void centerWheelContactPoint(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo) const;
-    virtual void wheelCollideCallback(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo);   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141f9c0f0
-void hknpVehicleLinearCastWheelCollide::wheelCollideCallback(const hknpVehicleInstance* vehicle, unsigned char wheelIndex, hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo)
+void hknpVehicleLinearCastWheelCollide::wheelCollideCallback(
+    const hknpVehicleInstance* vehicle, unsigned char wheelIndex,
+    hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo)
 {
     centerWheelContactPoint(vehicle, wheelIndex, cdInfo);
 }
-}   // namespace f4m_141f9c0f0
 
 // @f4 0x141f9c100
 namespace f4m_141f9c100 {

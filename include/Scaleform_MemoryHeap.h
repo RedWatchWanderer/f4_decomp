@@ -1,7 +1,8 @@
 // Scaleform::MemoryHeap
 // Generated from PC_PDB_2019 for the functions of this class.
 // Not described here yet: base classes.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
@@ -21,16 +22,30 @@ class SegVisitor;
 namespace Scaleform {
 class MemoryHeap
 {
+public:
+    struct HeapDesc;
+    struct HeapTracer;
+    struct RootStats;
+    struct LimitHandler
+    {
+        virtual ~LimitHandler();   // slot 0
+        virtual bool OnExceedLimit(Scaleform::MemoryHeap*, unsigned __int64) = 0;   // slot 1
+        virtual void OnFreeSegment(Scaleform::MemoryHeap*, unsigned __int64) = 0;   // slot 2
+
+        bool IsInsideAlloc() const;
+
+        int AllocCount;   // 0x8
+        char pad0C[0x4];
+    };
+
 protected:
     virtual ~MemoryHeap();   // slot 0
 public:
     virtual void CreateArena(unsigned __int64, Scaleform::SysAllocPaged*) = 0;   // slot 1
     virtual void DestroyArena(unsigned __int64) = 0;   // slot 2
     virtual bool ArenaIsEmpty(unsigned __int64) = 0;   // slot 3
-    // Scaleform::MemoryHeap * CreateHeap(const char *, const Scaleform::MemoryHeap::HeapDesc &) = 0
-    virtual void slot4() = 0;   // slot 4
-    // void SetLimitHandler(Scaleform::MemoryHeap::LimitHandler *) = 0
-    virtual void slot5() = 0;   // slot 5
+    virtual Scaleform::MemoryHeap* CreateHeap(const char*, const Scaleform::MemoryHeap::HeapDesc&) = 0;   // slot 4
+    virtual void SetLimitHandler(Scaleform::MemoryHeap::LimitHandler*) = 0;   // slot 5
     virtual void SetLimit(unsigned __int64) = 0;   // slot 6
     virtual void AddRef() = 0;   // slot 7
     virtual void Release() = 0;   // slot 8
@@ -49,21 +64,18 @@ public:
     virtual unsigned __int64 GetTotalFootprint() const = 0;   // slot 21
     virtual unsigned __int64 GetUsedSpace() const = 0;   // slot 22
     virtual unsigned __int64 GetTotalUsedSpace() const = 0;   // slot 23
-    // void GetRootStats(Scaleform::MemoryHeap::RootStats *) = 0
-    virtual void slot24() = 0;   // slot 24
+    virtual void GetRootStats(Scaleform::MemoryHeap::RootStats*) = 0;   // slot 24
     virtual void VisitMem(Scaleform::Heap::MemVisitor*, unsigned int) = 0;   // slot 25
     virtual void VisitRootSegments(Scaleform::Heap::SegVisitor*) = 0;   // slot 26
     virtual void VisitHeapSegments(Scaleform::Heap::SegVisitor*) const = 0;   // slot 27
-    // void SetTracer(Scaleform::MemoryHeap::HeapTracer *) = 0
-    virtual void slot28() = 0;   // slot 28
+    virtual void SetTracer(Scaleform::MemoryHeap::HeapTracer*) = 0;   // slot 28
 protected:
     virtual void destroyItself() = 0;   // slot 29
     virtual void ultimateCheck() = 0;   // slot 30
     virtual void releaseCachedMem() = 0;   // slot 31
     virtual bool dumpMemoryLeaks() = 0;   // slot 32
     virtual void checkIntegrity() const = 0;   // slot 33
-    // void getUserDebugStats(Scaleform::MemoryHeap::RootStats *) const = 0
-    virtual void slot34() const = 0;   // slot 34
+    virtual void getUserDebugStats(Scaleform::MemoryHeap::RootStats*) const = 0;   // slot 34
 
     char pad08[0x10];
     unsigned __int64 SelfSize;   // 0x18

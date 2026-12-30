@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <atomic>
+#include "Scaleform_Render_BlurFilterImpl.h"
 
 // @f4 0x1423de1f0
 namespace f4m_1423de1f0 {
@@ -824,19 +825,8 @@ void* FUN_1423de480(UnkObject* self) {
 }   // namespace f4m_1423de480
 
 // @f4 0x1423de490
-namespace f4m_1423de490 {
 namespace Scaleform {
 namespace Render {
-class BlurFilterImpl
-{
-public:
-    virtual ~BlurFilterImpl();
-    float GetDistance() const;
-
-    char pad08[0x34];
-    float Distance;   // 0x3C
-};
-
 // src: PC_PDB_2019 0x1423de490
 float BlurFilterImpl::GetDistance() const
 {
@@ -844,7 +834,6 @@ float BlurFilterImpl::GetDistance() const
 }
 }
 }
-}   // namespace f4m_1423de490
 
 // @f4 0x1423de4a0
 namespace f4m_1423de4a0 {

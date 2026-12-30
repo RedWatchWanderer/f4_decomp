@@ -3,7 +3,7 @@
 // Not described here yet: further base classes.
 #pragma once
 #include "f4_common.h"
-#include "havok_base.h"
+#include "hkPlanarPrelude.h"
 
 class hkClass;
 class hkClassNameRegistry;

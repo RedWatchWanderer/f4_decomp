@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSPathingActorAttributes.h"
 #include "MovementAgentActorAvoider.h"
 
 // @f4 0x142543040
@@ -467,24 +468,11 @@ unsigned FUN_142543b30(Obj* self) { return (self->m_value >> 7) & 1; }
 }   // namespace f4m_142543b30
 
 // @f4 0x142543b40
-namespace f4m_142543b40 {
-class BSPathingActorAttributes
-{
-public:
-    enum ATTRIBUTE : int;
-
-    bool QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const;
-
-    char pad00[0x18];
-    unsigned int uiData;   // 0x18
-};
-
 // src: PC_PDB_2019 0x142543b40
 bool BSPathingActorAttributes::QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const
 {
     return (uiData & aeFlag) != 0;
 }
-}   // namespace f4m_142543b40
 
 // @f4 0x142543b50
 namespace f4m_142543b50 {

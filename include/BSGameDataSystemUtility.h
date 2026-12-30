@@ -1,8 +1,9 @@
 // BSGameDataSystemUtility
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
+#include "BSMsgDialogSystemUtility.h"
 
 enum GAMEDATA_STATUS : int;
 
@@ -14,8 +15,7 @@ class BSGameDataSystemUtility
 {
 public:
     virtual ~BSGameDataSystemUtility();   // slot 0
-    // void DoMessage(const char *, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE)
-    virtual void slot1();   // slot 1
+    virtual void DoMessage(const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE);   // slot 1
     virtual void FindAndRegisterDLC(bool AllowRegisteringDLC);   // slot 2
     virtual void EnumerateDLCPackages(bool aWarnAboutNewDLC);   // slot 3
     virtual void UnregisterDLC(unsigned int aDLCIndex);   // slot 4

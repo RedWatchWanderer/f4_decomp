@@ -1,13 +1,13 @@
 // Scaleform::GFx::AvmSpriteBase
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// slotN(): keeps the place of a virtual function whose declaration cannot be written yet (see the comment above it). Never call it.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_GFx_AvmDisplayObjContainerBase.h"
 
 namespace Scaleform {
 namespace GFx {
-class InteractiveObject;
 class Sprite;
 }
 }
@@ -29,7 +29,6 @@ public:
     virtual bool MustBeInPlaylist() const;   // slot 31
     virtual void SetHitAreaNotify(Sprite* phitArea);   // slot 32
     virtual bool CheckCandidateListLevel(int) const;   // slot 33
-    virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject*) = 0;   // slot 14
 };
 }
 }

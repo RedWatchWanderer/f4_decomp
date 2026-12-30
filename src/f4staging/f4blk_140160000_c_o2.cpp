@@ -176,9 +176,7 @@ void FUN_14016ca60(Actor* actor, ActorActionContext* context, const FixedString*
 }   // namespace f4m_14016ca60
 
 // @f4 0x14016cb20
-namespace f4m_14016cb20 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458d4430;   // PlayTagC
 
 namespace BGSAnimSoundStateManager {
@@ -188,12 +186,9 @@ const BSFixedString& QPlayTag()
     return DAT_1458d4430;
 }
 }
-}   // namespace f4m_14016cb20
 
 // @f4 0x14016cb30
-namespace f4m_14016cb30 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458d4438;   // PlayAtTagC
 
 namespace BGSAnimSoundStateManager {
@@ -203,12 +198,9 @@ const BSFixedString& QPlayAtTag()
     return DAT_1458d4438;
 }
 }
-}   // namespace f4m_14016cb30
 
 // @f4 0x14016cb40
-namespace f4m_14016cb40 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458d4440;   // StopTagC
 
 namespace BGSAnimSoundStateManager {
@@ -218,12 +210,9 @@ const BSFixedString& QStopTag()
     return DAT_1458d4440;
 }
 }
-}   // namespace f4m_14016cb40
 
 // @f4 0x14016cb50
-namespace f4m_14016cb50 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458d4448;   // ReleaseTagC
 
 namespace BGSAnimSoundStateManager {
@@ -233,12 +222,9 @@ const BSFixedString& QReleaseTag()
     return DAT_1458d4448;
 }
 }
-}   // namespace f4m_14016cb50
 
 // @f4 0x14016cb60
-namespace f4m_14016cb60 {
 class BSFixedString;
-
 extern BSFixedString DAT_1458d4450;   // ReleaseAllTagC
 
 namespace BGSAnimSoundStateManager {
@@ -248,7 +234,6 @@ const BSFixedString& QReleaseAllTag()
     return DAT_1458d4450;
 }
 }
-}   // namespace f4m_14016cb60
 
 // @f4 0x14016cb70
 namespace f4m_14016cb70 {

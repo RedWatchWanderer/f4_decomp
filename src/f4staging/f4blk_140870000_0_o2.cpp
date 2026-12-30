@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSCRC32_ForceCaseMode.h"
+#include "CombatPathingGoalPolicy.h"
+#include "CombatPathingRequest.h"
+#include "CombatPathingSearchPolicy.h"
 
 // @f4 0x140870000
 namespace f4m_140870000 {
@@ -602,17 +606,6 @@ void FUN_140870400(void)
 }   // namespace f4m_140870400
 
 // @f4 0x140870410
-namespace f4m_140870410 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
-class CombatPathingGoalPolicy
-{
-protected:
-    static unsigned int GenerateClassType(const char* apString);
-};
-
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
 }
@@ -624,20 +617,8 @@ unsigned int CombatPathingGoalPolicy::GenerateClassType(const char* apString)
     BSCRC32::GenerateCRC(id, apString, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_140870410
 
 // @f4 0x140870440
-namespace f4m_140870440 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
-class CombatPathingRequest
-{
-public:
-    static unsigned int GenerateClassType(const char* apString);
-};
-
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
 }
@@ -649,20 +630,8 @@ unsigned int CombatPathingRequest::GenerateClassType(const char* apString)
     BSCRC32::GenerateCRC(id, apString, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_140870440
 
 // @f4 0x140870470
-namespace f4m_140870470 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
-class CombatPathingSearchPolicy
-{
-protected:
-    static unsigned int GenerateClassType(const char* apString);
-};
-
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
 }
@@ -674,7 +643,6 @@ unsigned int CombatPathingSearchPolicy::GenerateClassType(const char* apString)
     BSCRC32::GenerateCRC(id, apString, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_140870470
 
 // @f4 0x1408704f0
 namespace f4m_1408704f0 {

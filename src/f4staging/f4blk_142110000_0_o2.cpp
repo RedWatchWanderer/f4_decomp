@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142110000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "SWFToCodeFunctionHandler.h"
+#include "Scaleform_GFx_FunctionHandler.h"
 
 
 // @f4 0x142110020
@@ -178,44 +180,16 @@ void FUN_142110220(void* apArg1, Object* apArg2)
 }   // namespace f4m_142110220
 
 // @f4 0x142110370
-namespace f4m_142110370 {
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void MapCodeObjectFunctions();   // slot 2 in the game
-};
-
 // src: PC_PDB_2019 0x142110370
 void SWFToCodeFunctionHandler::MapCodeObjectFunctions()
 {
 }
-}   // namespace f4m_142110370
 
 // @f4 0x142110380
-namespace f4m_142110380 {
-namespace Scaleform {
-namespace GFx {
-class FunctionHandler
-{
-public:
-    struct Params;
-};
-}
-}
-
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params&);   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x142110380
 void SWFToCodeFunctionHandler::Call(const Scaleform::GFx::FunctionHandler::Params&)
 {
 }
-}   // namespace f4m_142110380
 
 // @f4 0x142110390
 namespace f4m_142110390 {

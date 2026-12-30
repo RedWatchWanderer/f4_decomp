@@ -15,7 +15,7 @@ class ImageFileHandler
 {
 public:
     virtual ~ImageFileHandler();   // slot 0
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;   // slot 1
+    virtual ImageFileFormat GetFormat() const;   // slot 1
     virtual bool IsReader() const;   // slot 2
     virtual bool IsWriter() const;   // slot 3
 };

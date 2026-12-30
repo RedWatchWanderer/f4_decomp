@@ -1,12 +1,15 @@
 // Scaleform::GFx::SwfShapeCharacterDef
 // Generated from PC_PDB_2019 for the functions of this class.
-// slotN(): a virtual function whose types are not declared here; the comment above gives its declaration.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
 #pragma once
 #include "f4_common.h"
 #include "Scaleform_GFx_ShapeBaseCharacterDef.h"
 
 namespace Scaleform {
 namespace Render {
+template <class T>
+class Rect;
 class ShapeDataInterface;
 }
 }
@@ -16,12 +19,9 @@ namespace GFx {
 class SwfShapeCharacterDef : public Scaleform::GFx::ShapeBaseCharacterDef
 {
 public:
-    // void SetRectBoundsLocal(const Scaleform::Render::Rect<float> &)
-    virtual void slot15();   // slot 15
-    // Scaleform::Render::Rect<float> GetBoundsLocal(float) const
-    virtual void slot7() const;   // slot 7
-    // Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const
-    virtual void slot8() const;   // slot 8
+    virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float>&);   // slot 15
+    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;   // slot 7
+    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;   // slot 8
     virtual unsigned long ComputeGeometryHash() const;   // slot 10
     virtual bool IsEqualGeometry(const ShapeBaseCharacterDef& cmpWith) const;   // slot 11
     virtual Scaleform::Render::ShapeDataInterface* GetShape();   // slot 12

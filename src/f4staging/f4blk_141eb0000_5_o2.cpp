@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hclBoneSpaceMeshMeshDeformPNTOperator.h"
 
 // @f4 0x141eb5930
 namespace f4m_141eb5930 {
@@ -123,20 +124,11 @@ void FUN_141eb59a0(Operator_141eb59a0* self)
 }   // namespace f4m_141eb59a0
 
 // @f4 0x141eb5a60
-namespace f4m_141eb5a60 {
-class hclBoneSpaceMeshMeshDeformPNTOperator
-{
-public:
-    virtual ~hclBoneSpaceMeshMeshDeformPNTOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141eb5a60
 unsigned int hclBoneSpaceMeshMeshDeformPNTOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141eb5a60
 
 // @f4 0x141eb5a70
 namespace f4m_141eb5a70 {

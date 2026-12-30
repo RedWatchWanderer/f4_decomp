@@ -2,24 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_Text_DocView.h"
 
 // @f4 0x14229b4a0
-namespace f4m_14229b4a0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual void View_OnChanged(DocView&);   // slot 6 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x14229b4a0
 void DocView::DocumentListener::View_OnChanged(DocView&)
 {
@@ -27,7 +15,6 @@ void DocView::DocumentListener::View_OnChanged(DocView&)
 }
 }
 }
-}   // namespace f4m_14229b4a0
 
 // @f4 0x14229b4b0
 namespace f4m_14229b4b0 {
@@ -97,22 +84,9 @@ void Scaleform::GFx::TextField::TextDocumentListener::View_OnChanged(Scaleform::
 }   // namespace f4m_14229b4b0
 
 // @f4 0x14229b4d0
-namespace f4m_14229b4d0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual void View_OnHScroll(DocView&, unsigned int newScroll);   // slot 3 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x14229b4d0
 void DocView::DocumentListener::View_OnHScroll(DocView&, unsigned int newScroll)
 {
@@ -120,7 +94,6 @@ void DocView::DocumentListener::View_OnHScroll(DocView&, unsigned int newScroll)
 }
 }
 }
-}   // namespace f4m_14229b4d0
 
 // @f4 0x14229b4e0
 namespace f4m_14229b4e0 {
@@ -181,23 +154,9 @@ void FUN_14229b4e0(uint8_t* base)
 }   // namespace f4m_14229b4e0
 
 // @f4 0x14229b520
-namespace f4m_14229b520 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    struct LineFormatDesc;
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual bool View_OnLineFormat(DocView&, DocView::LineFormatDesc&);   // slot 1 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x14229b520
 bool DocView::DocumentListener::View_OnLineFormat(DocView&, DocView::LineFormatDesc&)
 {
@@ -206,25 +165,11 @@ bool DocView::DocumentListener::View_OnLineFormat(DocView&, DocView::LineFormatD
 }
 }
 }
-}   // namespace f4m_14229b520
 
 // @f4 0x14229b670
-namespace f4m_14229b670 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual void View_OnMaxScrollChanged(DocView&);   // slot 5 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x14229b670
 void DocView::DocumentListener::View_OnMaxScrollChanged(DocView&)
 {
@@ -232,7 +177,6 @@ void DocView::DocumentListener::View_OnMaxScrollChanged(DocView&)
 }
 }
 }
-}   // namespace f4m_14229b670
 
 // @f4 0x14229b680
 namespace f4m_14229b680 {
@@ -293,22 +237,9 @@ void FUN_14229b680(uint8_t* base)
 }   // namespace f4m_14229b680
 
 // @f4 0x14229b6c0
-namespace f4m_14229b6c0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual void View_OnVScroll(DocView&, unsigned int newScroll);   // slot 4 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x14229b6c0
 void DocView::DocumentListener::View_OnVScroll(DocView&, unsigned int newScroll)
 {
@@ -316,7 +247,6 @@ void DocView::DocumentListener::View_OnVScroll(DocView&, unsigned int newScroll)
 }
 }
 }
-}   // namespace f4m_14229b6c0
 
 // @f4 0x14229b6d0
 namespace f4m_14229b6d0 {
@@ -377,31 +307,19 @@ void FUN_14229b6d0(uint8_t* base)
 }   // namespace f4m_14229b6d0
 
 // @f4 0x14229b710
-namespace f4m_14229b710 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    class DocumentListener
-    {
-    public:
-        virtual ~DocumentListener();
-        virtual bool View_PrepareBidiText(DocView&, const wchar_t* paraText, unsigned __int64 textLen, wchar_t* newParaText, unsigned int* indexMap, bool* mirroredBits);   // slot 2 in the game
-    };
-
-};
-
 // src: PC_PDB_2019 0x14229b710
-bool DocView::DocumentListener::View_PrepareBidiText(DocView&, const wchar_t* paraText, unsigned __int64 textLen, wchar_t* newParaText, unsigned int* indexMap, bool* mirroredBits)
+bool DocView::DocumentListener::View_PrepareBidiText(
+    DocView&, const wchar_t* paraText, unsigned __int64 textLen, wchar_t* newParaText, unsigned int* indexMap,
+    bool* mirroredBits)
 {
     return false;
 }
 }
 }
 }
-}   // namespace f4m_14229b710
 
 // @f4 0x14229bb50
 namespace f4m_14229bb50 {

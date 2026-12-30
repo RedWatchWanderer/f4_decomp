@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <type_traits>
+#include "Inventory3DManager.h"
+#include "WorkbenchMenuBase.h"
 
 // @f4 0x140bea040
 namespace f4m_140bea040 {
@@ -408,22 +410,13 @@ void FUN_140bea9b0(void* object)
 }   // namespace f4m_140bea9b0
 
 // @f4 0x140beaa10
-namespace f4m_140beaa10 {
 extern unsigned int DAT_146541f9c;   // BSGraphics::gState.TaaDisableCounter
-
-class WorkbenchMenuBase
-{
-public:
-    virtual ~WorkbenchMenuBase();
-    virtual void OnHideMenu();   // slot 20 in the game
-};
 
 // src: PC_PDB_2019 0x140beaa10
 void WorkbenchMenuBase::OnHideMenu()
 {
     DAT_146541f9c--;
 }
-}   // namespace f4m_140beaa10
 
 // @f4 0x140beaa20
 namespace f4m_140beaa20 {
@@ -444,32 +437,11 @@ void FUN_140beaa20(void* apArg1)
 }   // namespace f4m_140beaa20
 
 // @f4 0x140beaaf0
-namespace f4m_140beaaf0 {
-class Inventory3DManager
-{
-public:
-    virtual ~Inventory3DManager();
-    void Display();
-
-    char pad08[0x138];
-};
-
-class WorkbenchMenuBase
-{
-public:
-    virtual ~WorkbenchMenuBase();
-    virtual void PreDisplay();   // slot 5 in the game
-
-    char pad08[0x108];
-    Inventory3DManager _3DModelManager;   // 0x110
-};
-
 // src: PC_PDB_2019 0x140beaaf0
 void WorkbenchMenuBase::PreDisplay()
 {
     _3DModelManager.Display();
 }
-}   // namespace f4m_140beaaf0
 
 // @f4 0x140beafb0
 namespace f4m_140beafb0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbRadialSelectorGenerator.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -359,23 +360,11 @@ void hkbRadialSelectorGenerator::generate(const hkbContext& context, const hkbGe
 }   // namespace f4m_141f539c0
 
 // @f4 0x141f53a10
-namespace f4m_141f53a10 {
-class hkbRadialSelectorGenerator
-{
-public:
-    virtual ~hkbRadialSelectorGenerator();
-    virtual bool canRecycleOutput() const;   // slot 24 in the game
-
-    char pad08[0x9c];
-    int m_currentEndpointIndex;   // 0xA4
-};
-
 // src: PC_PDB_2019 0x141f53a10
 bool hkbRadialSelectorGenerator::canRecycleOutput() const
 {
     return (m_currentEndpointIndex != -1);
 }
-}   // namespace f4m_141f53a10
 
 // @f4 0x141f53a30
 namespace f4m_141f53a30 {

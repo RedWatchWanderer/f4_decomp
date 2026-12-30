@@ -2,37 +2,16 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Classes_fl_display_Stage.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
 
 
 // @f4 0x1422630a0
-namespace f4m_1422630a0 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class DisplayObject;
-
-class DisplayObjectContainer
-{
-public:
-    void setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObject* child, long index);
-};
-
-class Stage : public DisplayObjectContainer
-{
-public:
-    void setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObject* child, long index);
-};
-
 // src: PC_PDB_2019 0x1422630a0
 void Stage::setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObject* child, long index)
 {
@@ -43,7 +22,6 @@ void Stage::setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObjec
 }
 }
 }
-}   // namespace f4m_1422630a0
 
 // @f4 0x1422630b0
 namespace f4m_1422630b0 {
@@ -2150,32 +2128,11 @@ void DisplayObjectContainer::swapChildrenAt(const Value& result, long index1, lo
 }   // namespace f4m_142263c70
 
 // @f4 0x142263d20
-namespace f4m_142263d20 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-class Value;
-}
-}
-}
-
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace Instances {
 namespace fl_display {
-class DisplayObjectContainer
-{
-public:
-    void swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1, long index2);
-};
-
-class Stage : public DisplayObjectContainer
-{
-public:
-    void swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1, long index2);
-};
-
 // src: PC_PDB_2019 0x142263d20
 void Stage::swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1, long index2)
 {
@@ -2186,7 +2143,6 @@ void Stage::swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1
 }
 }
 }
-}   // namespace f4m_142263d20
 
 // @f4 0x142263da0
 namespace f4m_142263da0 {

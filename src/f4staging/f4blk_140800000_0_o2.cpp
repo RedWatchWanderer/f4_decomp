@@ -4,24 +4,24 @@
 
 
 // @f4 0x140800120
-namespace f4m_140800120 {
-template <class T>
+template <class T0>
 class BSScrapArray;
 class BSFixedString;
 
 namespace AnimationSystemUtils {
 struct UtilsClipData;
-
 bool GetTimesForClipDataFromEvent(BSScrapArray<UtilsClipData> const& arClipData, const BSFixedString& arEventName, float& arfTime, float& arfCurrentTime, bool abRelativeToCurrent);
+}
 
+namespace AnimationSystemUtils {
 // src: PC_PDB_2019 0x140800120
-bool GetEventTimeFromClipData(BSScrapArray<UtilsClipData> const& arClipData, const BSFixedString& arEventName, float& arfTime, bool abRelativeToCurrent)
+bool GetEventTimeFromClipData(
+    BSScrapArray<UtilsClipData> const& arClipData, const BSFixedString& arEventName, float& arfTime, bool abRelativeToCurrent)
 {
     float unused;
     return GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, unused, abRelativeToCurrent);
 }
 }
-}   // namespace f4m_140800120
 
 // @f4 0x140800520
 namespace f4m_140800520 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BGSStoryTeller.h"
+#include "BSEventNotifyControl.h"
+#include "TESQuestStageItemDoneEvent.h"
 
 // @f4 0x1407f80b0
 namespace f4m_1407f80b0 {
@@ -622,34 +625,13 @@ BGSStoryTeller* FUN_1407f8980(BGSStoryTeller* teller)
 }   // namespace f4m_1407f8980
 
 // @f4 0x1407f8d10
-namespace f4m_1407f8d10 {
-template <class T>
-class BSTEventSource;
-enum BSEventNotifyControl { Continue, Stop };
-
-struct TESQuestStageItemDoneEvent
-{
-    unsigned int uiQuestFormID;   // 0x0
-    unsigned short usStageID;   // 0x4
-    unsigned char ucItemID;   // 0x6
-};
-
-class BGSStoryTeller
-{
-public:
-    virtual ~BGSStoryTeller();
-    virtual BSEventNotifyControl ProcessEvent(const TESQuestStageItemDoneEvent& arEvt, BSTEventSource<TESQuestStageItemDoneEvent>*);   // slot 1 in the game
-protected:
-    void RemoveWaitingStageForQuest(unsigned int auiQuestID, unsigned int auiStageID, unsigned int auiStageItemID);
-};
-
 // src: PC_PDB_2019 0x1407f8d10
-BSEventNotifyControl BGSStoryTeller::ProcessEvent(const TESQuestStageItemDoneEvent& arEvt, BSTEventSource<TESQuestStageItemDoneEvent>*)
+BSEventNotifyControl BGSStoryTeller::ProcessEvent(
+    const TESQuestStageItemDoneEvent& arEvt, BSTEventSource<TESQuestStageItemDoneEvent>*)
 {
     RemoveWaitingStageForQuest(arEvt.uiQuestFormID, arEvt.usStageID, arEvt.ucItemID);
     return Continue;
 }
-}   // namespace f4m_1407f8d10
 
 // @f4 0x1407f8de0
 namespace f4m_1407f8de0 {

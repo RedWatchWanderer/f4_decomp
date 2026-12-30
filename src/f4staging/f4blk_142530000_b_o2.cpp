@@ -241,30 +241,11 @@ void FUN_14253b240(Context_14253b240* context)
 }   // namespace f4m_14253b240
 
 // @f4 0x14253b340
-namespace f4m_14253b340 {
-class BSPathingStreamRead;
-
-class MovementPlannerArbiter
-{
-public:
-    struct StateData
-    {
-        float fTimeSinceLastUnblockedTranslation;   // 0x0
-    };
-
-    virtual ~MovementPlannerArbiter();
-    virtual void Init(BSPathingStreamRead&);   // slot 7 in the game
-
-    char pad08[0x18];
-    MovementPlannerArbiter::StateData State;   // 0x20
-};
-
 // src: PC_PDB_2019 0x14253b340
 void MovementPlannerArbiter::Init(BSPathingStreamRead&)
 {
     State.fTimeSinceLastUnblockedTranslation = 0;
 }
-}   // namespace f4m_14253b340
 
 // @f4 0x14253b350
 namespace f4m_14253b350 {

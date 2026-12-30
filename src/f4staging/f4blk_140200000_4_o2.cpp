@@ -465,16 +465,16 @@ int Visitor_140204b30::FUN_140204b30(const uint32_t* handle)
 }   // namespace f4m_140204b30
 
 // @f4 0x140204d90
-namespace f4m_140204d90 {
 class TESObjectREFR;
-
 extern float DAT_1458df60c;   // Workshop::BuildTimer
 extern float DAT_1436dbe88;   // the value of the setting Workshop::fWorkshopBuildResourceTimer
 extern float DAT_1436dbe70;   // the value of the setting Workshop::fWorkshopBuildBaseTimer
 
 namespace Workshop {
 bool IsResourceObject(TESObjectREFR& arRefr);
+}
 
+namespace Workshop {
 // src: PC_PDB_2019 0x140204d90
 void StartBuildTimer(TESObjectREFR& arBuiltItem)
 {
@@ -485,7 +485,6 @@ void StartBuildTimer(TESObjectREFR& arBuiltItem)
     DAT_1458df60c = DAT_1436dbe70;
 }
 }
-}   // namespace f4m_140204d90
 
 // @f4 0x140204e80
 namespace f4m_140204e80 {

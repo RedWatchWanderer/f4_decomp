@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSMultiBoundShape.h"
 #include "BSNiNode.h"
 #include "BSOcclusionShape.h"
 #include "BSRangeNode.h"
@@ -106,29 +107,11 @@ const NiRTTI* BSOcclusionShape::GetRTTI() const
 }   // namespace f4m_141cbfca0
 
 // @f4 0x141cbfcb0
-namespace f4m_141cbfcb0 {
-class BSMultiBoundShape
-{
-public:
-    enum BSMBCullResult : int;
-};
-
-class BSOcclusionShape
-{
-public:
-    virtual ~BSOcclusionShape();
-    void SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres);
-
-    char pad08[0x48];
-    BSMultiBoundShape::BSMBCullResult kCullResult;   // 0x50
-};
-
 // src: PC_PDB_2019 0x141cbfcb0
 void BSOcclusionShape::SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres)
 {
     kCullResult = kcullres;
 }
-}   // namespace f4m_141cbfcb0
 
 // @f4 0x141cbfcc0
 namespace f4m_141cbfcc0 {

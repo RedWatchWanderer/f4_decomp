@@ -7,8 +7,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "CheckCastMagicCasterVisitor.h"
+#include "EffectSetting.h"
 #include "FindEquippedExtraFunctor.h"
-#include "HasSpellVisitor.h"
 #include "IsCastingMagicCasterVisitor.h"
 
 // @f4 0x140e1a030
@@ -1164,31 +1164,11 @@ unsigned char IsCastingMagicCasterVisitor::QCastersCasting() const
 }
 
 // @f4 0x140e1ae50
-namespace f4m_140e1ae50 {
-class SpellItem;
-
-class EffectSetting
-{
-public:
-    struct EffectSettingData
-    {
-        char pad00[0xd8];
-        SpellItem* pEquipAbility;   // 0xD8
-    };
-
-    virtual ~EffectSetting();
-    SpellItem* QEquipAbility() const;
-
-    char pad08[0x68];
-    EffectSetting::EffectSettingData data;   // 0x70
-};
-
 // src: PC_PDB_2019 0x140e1ae50
 SpellItem* EffectSetting::QEquipAbility() const
 {
     return data.pEquipAbility;
 }
-}   // namespace f4m_140e1ae50
 
 // @f4 0x140e1ae60
 // src: PC_PDB_2019 0x140e1ae60
@@ -1198,11 +1178,23 @@ const ExtraDataList* FindEquippedExtraFunctor::QExtra() const
 }
 
 // @f4 0x140e1ae70
+namespace f4m_140e1ae70 {
+class HasSpellVisitor
+{
+public:
+    virtual ~HasSpellVisitor();
+    bool QFound() const;
+
+    char pad08[0x8];
+    bool bFound;   // 0x10
+};
+
 // src: PC_PDB_2019 0x140e1ae70
 bool HasSpellVisitor::QFound() const
 {
     return bFound;
 }
+}   // namespace f4m_140e1ae70
 
 // @f4 0x140e1ae80
 namespace f4m_140e1ae80 {

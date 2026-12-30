@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSFaceGenDB_FG_DBTraits.h"
 
 // @f4 0x14066c090
 namespace f4m_14066c090 {
@@ -43,24 +44,8 @@ extern "C" void FUN_14066c090(Cls_14066c090* self)
 }   // namespace f4m_14066c090
 
 // @f4 0x14066c100
-namespace f4m_14066c100 {
-template <class T, class U>
-class BSTSmartPointer;
-struct BSTSmartPointerIntrusiveRefCount;
-
-namespace BSResource {
-struct ID;
-}
-
 namespace BSFaceGenDB {
 namespace FG {
-class CoordData;
-
-struct DBTraits
-{
-    static bool IsReleasable(const BSResource::ID&, BSTSmartPointer<CoordData,BSTSmartPointerIntrusiveRefCount> const&);
-};
-
 // src: PC_PDB_2019 0x14066c100
 bool DBTraits::IsReleasable(const BSResource::ID&, BSTSmartPointer<CoordData,BSTSmartPointerIntrusiveRefCount> const&)
 {
@@ -68,7 +53,6 @@ bool DBTraits::IsReleasable(const BSResource::ID&, BSTSmartPointer<CoordData,BST
 }
 }
 }
-}   // namespace f4m_14066c100
 
 // @f4 0x14066c400
 namespace f4m_14066c400 {

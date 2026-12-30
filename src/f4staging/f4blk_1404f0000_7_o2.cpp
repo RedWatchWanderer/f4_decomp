@@ -2,43 +2,24 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSSaveLoadManager.h"
+#include "Script.h"
 
 // @f4 0x1404f7430
-namespace f4m_1404f7430 {
 class BGSSaveLoadManager;
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
-
 extern bool DAT_143789b88;   // the value of the setting bAllowScriptedAutosave
 extern BGSSaveLoadManager* DAT_145a735c8;   // pSaveLoadManager
 
-class BGSSaveLoadManager
-{
-public:
-    enum QUEUED_TASK
-    {
-        QUEUED_AUTO_SAVE = 1,
-    };   // only the values used here
-
-    void QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_TASK aeQueuedTask);
-};
-
-class Script
-{
-public:
-    static bool Autosave(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1404f7430
-bool Script::Autosave(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script::Autosave(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     if (DAT_143789b88) {
         DAT_145a735c8->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_AUTO_SAVE);
     }
     return true;
 }
-}   // namespace f4m_1404f7430
 
 // @f4 0x1404f7460
 namespace f4m_1404f7460 {

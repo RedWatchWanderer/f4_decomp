@@ -1,14 +1,22 @@
 // BSPathingActorAttributes
 // Generated from PC_PDB_2019 for the functions of this class.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 
 class BSPathingActorAttributes
 {
 public:
+    enum ATTRIBUTE : int;
+    enum TRAVERSAL_TYPE : int;
+
+    bool QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const;
     void SetBipedShape(float afRadius, float afHeight);
+    void SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag);
     void SetFloatHeight(float afFloatHeight);
     void SetHeight(float afHeight);
+    void SetTraversalFlag(BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag);
     void SetTraversalFlags(unsigned char aucTraversalFlags);
 
 private:

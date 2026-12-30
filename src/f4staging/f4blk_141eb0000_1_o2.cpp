@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclBuffer.h"
+#include "hclMoveParticlesOperator.h"
+#include "hclVectorBuffer.h"
 
 // @f4 0x141eb1780
 namespace f4m_141eb1780 {
@@ -103,20 +106,11 @@ void* FUN_141eb1ae0(Object* apArg1)
 }   // namespace f4m_141eb1ae0
 
 // @f4 0x141eb1b50
-namespace f4m_141eb1b50 {
-class hclMoveParticlesOperator
-{
-public:
-    virtual ~hclMoveParticlesOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141eb1b50
 unsigned int hclMoveParticlesOperator::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141eb1b50
 
 // @f4 0x141eb1b60
 namespace f4m_141eb1b60 {
@@ -183,50 +177,12 @@ void hclMoveParticlesOperator::FUN_141eb1b90(ClothBufferUsage_141eb1b90* usage)
 }   // namespace f4m_141eb1b90
 
 // @f4 0x141eb1c00
-namespace f4m_141eb1c00 {
-class hclTransformSetUsageTracker;
-
-class hclMoveParticlesOperator
-{
-public:
-    virtual ~hclMoveParticlesOperator();
-    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;   // slot 8 in the game
-};
-
 // src: PC_PDB_2019 0x141eb1c00
 void hclMoveParticlesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141eb1c00
 
 // @f4 0x141eb1c10
-namespace f4m_141eb1c10 {
-class hclSimClothInstance;
-
-struct hclVectorBuffer
-{
-    char pad00[0x10];
-    unsigned int m_flags;   // 0x10
-};
-
-class hclBuffer
-{
-public:
-    virtual ~hclBuffer();
-
-    char pad08[0x8];
-    hclVectorBuffer m_positions;   // 0x10
-};
-
-class hclMoveParticlesOperator
-{
-public:
-    void executeCpu(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const;
-protected:
-    void _execute_simd(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const;
-    void _execute_float(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const;
-};
-
 // src: PC_PDB_2019 0x141eb1c10
 void hclMoveParticlesOperator::executeCpu(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const
 {
@@ -236,7 +192,6 @@ void hclMoveParticlesOperator::executeCpu(hclSimClothInstance* simClothInstance,
         _execute_float(simClothInstance, referenceMesh);
     }
 }
-}   // namespace f4m_141eb1c10
 
 // @f4 0x141eb1e10
 namespace f4m_141eb1e10 {

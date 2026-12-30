@@ -5,6 +5,15 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "AlchemyItem.h"
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "CombatBehaviorContextMagic.h"
+#include "CombatBehaviorContextUsePotion.h"
+#include "MagicItem.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
+#include "TESObject.h"
 
 // @f4 0x1411d7030
 namespace f4m_1411d7030 {
@@ -539,60 +548,12 @@ bool CombatBehaviorContextUsePotion::CheckUsePotion() const
 }   // namespace f4m_1411d7400
 
 // @f4 0x1411d74e0
-namespace f4m_1411d74e0 {
-class TESForm
-{
-};
-
-class TESObject : public TESForm
-{
-};
-
-class TESBoundObject : public TESObject
-{
-};
-
-class MagicItem : public TESBoundObject
-{
-};
-
-class AlchemyItem : public MagicItem
-{
-};
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
-
-class CombatBehaviorContextMagic
-{
-public:
-    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-
-    char pad00[0x20];
-};
-
-class CombatBehaviorContextUsePotion : public CombatBehaviorContextMagic
-{
-public:
-    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-
-    AlchemyItem* pPotion;   // 0x20
-};
-
 // src: PC_PDB_2019 0x1411d74e0
 void CombatBehaviorContextUsePotion::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
     CombatBehaviorContextMagic::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveFormID(pPotion, 0);
 }
-}   // namespace f4m_1411d74e0
 
 // @f4 0x1411d7520
 namespace f4m_1411d7520 {

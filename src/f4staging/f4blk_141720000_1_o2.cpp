@@ -226,9 +226,7 @@ void* hknpCharacterStateManager::FUN_1417211c0(unsigned int flags)
 }   // namespace f4m_1417211c0
 
 // @f4 0x141721220
-namespace f4m_141721220 {
 class BSFixedString;
-
 extern const BSFixedString* DAT_145b067e8;   // AnimationVariableIDNames
 extern unsigned int DAT_145b067f0;   // NumVarIds
 
@@ -240,7 +238,6 @@ void InitSDM(const BSFixedString* aAnimationVariableIDNames, unsigned int aNumVa
     DAT_145b067f0 = aNumVarIds;
 }
 }
-}   // namespace f4m_141721220
 
 // @f4 0x141721240
 namespace f4m_141721240 {

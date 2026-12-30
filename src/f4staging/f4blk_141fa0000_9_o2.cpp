@@ -3,8 +3,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
 #include "hkaQuantizedAnimationBuilder.h"
+#include "havok_base.h"
 
 // @f4 0x141fa9a60
 namespace f4m_141fa9a60 {

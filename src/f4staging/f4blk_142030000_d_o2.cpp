@@ -4,6 +4,9 @@
 #include <new>
 #include <intrin.h>
 #include "Scaleform_AcquireInterface.h"
+#include "Scaleform_Event.h"
+#include "Scaleform_Mutex.h"
+#include "Scaleform_Waitable.h"
 
 // @f4 0x14203d0b0
 namespace f4m_14203d0b0 {
@@ -306,23 +309,7 @@ void ArrayData<Waitable::HandlerStruct, AllocatorGH<Waitable::HandlerStruct, 2>,
 }   // namespace f4m_14203d280
 
 // @f4 0x14203d400
-namespace f4m_14203d400 {
 namespace Scaleform {
-class Waitable
-{
-public:
-    struct HandlerArray
-    {
-        void CallWaitHandlers();
-    };
-
-    virtual ~Waitable();
-    void CallWaitHandlers();
-
-    char pad08[0x8];
-    Waitable::HandlerArray* pHandlers;   // 0x10
-};
-
 // src: PC_PDB_2019 0x14203d400
 void Waitable::CallWaitHandlers()
 {
@@ -331,7 +318,6 @@ void Waitable::CallWaitHandlers()
         target->CallWaitHandlers();
 }
 }
-}   // namespace f4m_14203d400
 
 // @f4 0x14203d410
 namespace Scaleform {
@@ -850,22 +836,13 @@ bool SemaphoreWaitableIncrement::IsSignaled() const
 }   // namespace f4m_14203d7a0
 
 // @f4 0x14203d7d0
-namespace f4m_14203d7d0 {
 namespace Scaleform {
-class Waitable
-{
-public:
-    virtual ~Waitable();
-    virtual bool IsSignaled() const;   // slot 1 in the game
-};
-
 // src: PC_PDB_2019 0x14203d7d0
 bool Waitable::IsSignaled() const
 {
     return true;
 }
 }
-}   // namespace f4m_14203d7d0
 
 // @f4 0x14203d7e0
 namespace f4m_14203d7e0 {
@@ -1372,31 +1349,7 @@ void ArrayDataBase<Scaleform::Waitable::HandlerStruct, AllocatorGH<Scaleform::Wa
 }   // namespace f4m_14203de00
 
 // @f4 0x14203deb0
-namespace f4m_14203deb0 {
 namespace Scaleform {
-class Mutex
-{
-public:
-    virtual ~Mutex();
-    void DoLock();
-    void Unlock();
-
-    char pad08[0x20];
-};
-
-class Event
-{
-public:
-    virtual ~Event();
-    void ResetEvent();
-
-    char pad08[0x18];
-    volatile bool State;   // 0x20
-    volatile bool Temporary;   // 0x21
-    char pad22[0x6];
-    Mutex StateMutex;   // 0x28
-};
-
 // src: PC_PDB_2019 0x14203deb0
 void Event::ResetEvent()
 {
@@ -1406,7 +1359,6 @@ void Event::ResetEvent()
     StateMutex.Unlock();
 }
 }
-}   // namespace f4m_14203deb0
 
 // @f4 0x14203def0
 namespace f4m_14203def0 {

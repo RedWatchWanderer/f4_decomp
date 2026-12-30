@@ -4,7 +4,6 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
-#include "BSCompoundFrustum.h"
 #include "BSOcclusionBox.h"
 
 // @f4 0x141cf3170
@@ -192,11 +191,22 @@ BSMultiBoundShape* BSOcclusionBox::QMBShape() const
 }
 
 // @f4 0x141cf3320
+namespace f4m_141cf3320 {
+class BSCompoundFrustum
+{
+public:
+    int QOpCount();
+
+    char pad00[0xc4];
+    int iFreeOp;   // 0xC4
+};
+
 // src: PC_PDB_2019 0x141cf3320
 int BSCompoundFrustum::QOpCount()
 {
     return iFreeOp;
 }
+}   // namespace f4m_141cf3320
 
 // @f4 0x141cf3330
 namespace f4m_141cf3330 {

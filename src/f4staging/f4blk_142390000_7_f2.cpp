@@ -4,12 +4,17 @@
 #include <math.h>
 
 // @f4 0x142397920
-namespace f4m_142397920 {
 namespace Scaleform {
 namespace Render {
 namespace Math2D {
 float LinePointDistance(float x1, float y1, float x2, float y2, float x, float y);
+}
+}
+}
 
+namespace Scaleform {
+namespace Render {
+namespace Math2D {
 // src: PC_PDB_2019 0x142397920
 float LinePointDistanceAbs(float x1, float y1, float x2, float y2, float x, float y)
 {
@@ -19,4 +24,4 @@ float LinePointDistanceAbs(float x1, float y1, float x2, float y2, float x, floa
 }
 }
 }
-}   // namespace f4m_142397920
+

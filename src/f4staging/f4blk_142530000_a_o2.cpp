@@ -298,46 +298,18 @@ void MovementArbiter::LoadGame(BSPathingStreamRead&)
 }
 
 // @f4 0x14253a3a0
-namespace f4m_14253a3a0 {
-template <class T, class U>
-class BSTSmartPointer;
-struct BSTSmartPointerIntrusiveRefCount;
-class MovementAgent;
-
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual bool AddAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&);   // slot 15 in the game
-};
-
 // src: PC_PDB_2019 0x14253a3a0
 bool MovementArbiter::AddAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return false;
 }
-}   // namespace f4m_14253a3a0
 
 // @f4 0x14253a3b0
-namespace f4m_14253a3b0 {
-template <class T, class U>
-class BSTSmartPointer;
-struct BSTSmartPointerIntrusiveRefCount;
-class MovementAgent;
-
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-    virtual bool RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&);   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x14253a3b0
 bool MovementArbiter::RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return false;
 }
-}   // namespace f4m_14253a3b0
 
 // @f4 0x14253a3c0
 // src: PC_PDB_2019 0x14253a3c0

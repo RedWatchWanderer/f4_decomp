@@ -711,32 +711,9 @@ void* FUN_14227cb40(void* apArg1, void* apArg2)
 }   // namespace f4m_14227cb40
 
 // @f4 0x14227cbf0
-namespace f4m_14227cbf0 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class Paragraph
-{
-public:
-    class TextBuffer
-    {
-    public:
-        wchar_t* pText;   // 0x0
-        unsigned __int64 Size;   // 0x8
-    };
-
-    class CharactersIterator
-    {
-    public:
-        const wchar_t* GetRemainingTextPtr(unsigned __int64* plen) const;
-
-        char pad00[0x30];
-        const Paragraph::TextBuffer* pText;   // 0x30
-        unsigned __int64 CurTextIndex;   // 0x38
-    };
-
-};
-
 // src: PC_PDB_2019 0x14227cbf0
 const wchar_t* Paragraph::CharactersIterator::GetRemainingTextPtr(unsigned __int64* plen) const
 {
@@ -754,7 +731,6 @@ const wchar_t* Paragraph::CharactersIterator::GetRemainingTextPtr(unsigned __int
 }
 }
 }
-}   // namespace f4m_14227cbf0
 
 // @f4 0x14227cc30
 namespace f4m_14227cc30 {

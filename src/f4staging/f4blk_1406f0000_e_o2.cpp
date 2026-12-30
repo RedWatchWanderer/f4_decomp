@@ -3,6 +3,11 @@
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSProcedureSay.h"
+#include "BGSProcedureSayExecState.h"
+#include "BGSProcedureSit.h"
 
 // @f4 0x1406fe100
 namespace f4m_1406fe100 {
@@ -167,34 +172,11 @@ void FUN_1406fe260(BoolSource* source, ByteBufferWriter* buffer)
 }   // namespace f4m_1406fe260
 
 // @f4 0x1406fe2b0
-namespace f4m_1406fe2b0 {
-class CustomActorPackageData;
-
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
-
-class BGSProcedureSayExecState
-{
-public:
-    virtual ~BGSProcedureSayExecState();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData*);   // slot 7 in the game
-
-    bool bBeganSpeaking;   // 0x8
-};
-
 // src: PC_PDB_2019 0x1406fe2b0
 void BGSProcedureSayExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData*)
 {
     apLoadGameBuffer->LoadDataEndian(&bBeganSpeaking, 1, 1);
 }
-}   // namespace f4m_1406fe2b0
 
 // @f4 0x1406fe2d0
 namespace f4m_1406fe2d0 {
@@ -946,20 +928,11 @@ void FUN_1406feb10(void*, IProcedure* product)
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406feb30
-namespace f4m_1406feb30 {
-class BGSProcedureSay
-{
-public:
-    virtual ~BGSProcedureSay();
-    virtual bool GetMentalOnly() const;   // slot 32 in the game
-};
-
 // src: PC_PDB_2019 0x1406feb30
 bool BGSProcedureSay::GetMentalOnly() const
 {
     return true;
 }
-}   // namespace f4m_1406feb30
 
 // @f4 0x1406feb40
 namespace f4m_1406feb40 {
@@ -1285,20 +1258,11 @@ uint32_t BGSProcedureSit::FUN_1406fed00()
 }   // namespace f4m_1406fed00
 
 // @f4 0x1406fed10
-namespace f4m_1406fed10 {
-class BGSProcedureSit
-{
-public:
-    virtual ~BGSProcedureSit();
-    virtual bool GetCanSucceed() const;   // slot 21 in the game
-};
-
 // src: PC_PDB_2019 0x1406fed10
 bool BGSProcedureSit::GetCanSucceed() const
 {
     return true;
 }
-}   // namespace f4m_1406fed10
 
 // @f4 0x1406fed20
 namespace f4m_1406fed20 {

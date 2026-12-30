@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "BSSystemDir.h"
+#include "BSSystemFile.h"
+#include "NiFile.h"
 #include "NiFilename.h"
 #include "NiPath.h"
 
@@ -689,31 +692,11 @@ uint64_t FUN_141b3ed80(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_141b3ed80
 
 // @f4 0x141b3edc0
-namespace f4m_141b3edc0 {
-class BSSystemFile
-{
-public:
-    enum ErrorCode { EC_NONE, EC_INVALID_FILE, EC_NOT_EXIST, EC_ALREADY_EXISTS, EC_INVALID_PATH, EC_NO_PERMISSION, EC_FAILED };
-};
-
-class BSSystemDir
-{
-public:
-    static BSSystemFile::ErrorCode MakeDir(const char* apcPath);
-};
-
-class NiFile
-{
-protected:
-    static bool DefaultCreateDirectoryFunc(const char* pcDirName);
-};
-
 // src: PC_PDB_2019 0x141b3edc0
 bool NiFile::DefaultCreateDirectoryFunc(const char* pcDirName)
 {
     return BSSystemDir::MakeDir(pcDirName) == BSSystemFile::EC_NONE;
 }
-}   // namespace f4m_141b3edc0
 
 // @f4 0x141b3ede0
 namespace f4m_141b3ede0 {

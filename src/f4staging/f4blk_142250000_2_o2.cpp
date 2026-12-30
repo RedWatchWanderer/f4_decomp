@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_InteractiveObject.h"
+#include "Scaleform_Render_DrawableImage.h"
 
 // @f4 0x142252250
 namespace f4m_142252250 {
@@ -487,19 +489,8 @@ bool FUN_142252b50(uint32_t value)
 }   // namespace f4m_142252b50
 
 // @f4 0x142252b60
-namespace f4m_142252b60 {
 namespace Scaleform {
 namespace Render {
-class DrawableImage
-{
-public:
-    virtual ~DrawableImage();
-    bool IsTransparent() const;
-
-    char pad08[0x40];
-    bool Transparent;   // 0x48
-};
-
 // src: PC_PDB_2019 0x142252b60
 bool DrawableImage::IsTransparent() const
 {
@@ -507,22 +498,10 @@ bool DrawableImage::IsTransparent() const
 }
 }
 }
-}   // namespace f4m_142252b60
 
 // @f4 0x142252b70
-namespace f4m_142252b70 {
 namespace Scaleform {
 namespace GFx {
-class InteractiveObject
-{
-public:
-    virtual ~InteractiveObject();
-    bool IsUseHandCursorFlagTrue() const;
-
-    char pad08[0xb0];
-    unsigned long Flags;   // 0xB8
-};
-
 // src: PC_PDB_2019 0x142252b70
 bool InteractiveObject::IsUseHandCursorFlagTrue() const
 {
@@ -530,7 +509,6 @@ bool InteractiveObject::IsUseHandCursorFlagTrue() const
 }
 }
 }
-}   // namespace f4m_142252b70
 
 // @f4 0x142252b90
 namespace f4m_142252b90 {

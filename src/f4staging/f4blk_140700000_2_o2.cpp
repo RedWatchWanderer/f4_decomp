@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
+#include "BGSProcedureTravel.h"
 #include "PathingRequestFlyLand.h"
 
 // @f4 0x140702000
@@ -622,20 +623,11 @@ void BGSProcedureTravel::FUN_140702470(Context_140702470* context)
 }   // namespace f4m_140702470
 
 // @f4 0x140702500
-namespace f4m_140702500 {
-class BGSProcedureTravel
-{
-public:
-    virtual ~BGSProcedureTravel();
-    virtual bool GetContinueWhenDone() const;   // slot 23 in the game
-};
-
 // src: PC_PDB_2019 0x140702500
 bool BGSProcedureTravel::GetContinueWhenDone() const
 {
     return true;
 }
-}   // namespace f4m_140702500
 
 // @f4 0x140702510
 namespace f4m_140702510 {

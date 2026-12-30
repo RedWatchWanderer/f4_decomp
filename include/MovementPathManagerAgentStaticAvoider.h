@@ -1,6 +1,8 @@
 // MovementPathManagerAgentStaticAvoider
 // Generated from PC_PDB_2019 for the functions of this class.
-// Not described here yet: further base classes.
+// Not described here yet: some of its overrides and further base classes.
+// padNN: bytes that are not described; they may hold members.
+// The PDB does not record the access of nested types.
 #pragma once
 #include "f4_common.h"
 #include "MovementErrorTracker.h"
@@ -12,6 +14,8 @@ class IMovementControllerRegisterInterface;
 class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent
 {
 public:
+    enum STATE : int;
+
     virtual const BSFixedString& GetAgentType() const;   // slot 1
     virtual unsigned char GetAgentSaveType() const;   // slot 2
 
@@ -26,5 +30,6 @@ private:
     char pad78[0x40];
     float fErrorDistanceThreshold;   // 0xB8
     float fErrorTimeThreshold;   // 0xBC
-    char padC0[0x8];
+    MovementPathManagerAgentStaticAvoider::STATE eState;   // 0xC0
+    char padC4[0x4];
 };

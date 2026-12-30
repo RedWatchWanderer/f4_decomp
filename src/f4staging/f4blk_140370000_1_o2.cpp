@@ -4,38 +4,13 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BGSCombinedCellGeometryDB_Unpacker.h"
+#include "BSThread.h"
 
 // @f4 0x140371070
-namespace f4m_140371070 {
 extern char DAT_142c82820[];
 
-class BSThread
-{
-public:
-    enum StackSize : int;
-
-    virtual ~BSThread();
-    bool Initialize(BSThread::StackSize aeStackSize, const char* apName);
-    void SetThreadPriority(int aiPriority);
-
-    char pad08[0x48];
-};
-
 namespace BGSCombinedCellGeometryDB {
-class Unpacker
-{
-public:
-    struct ThreadData;
-    class Thread : public BSThread
-    {
-    public:
-        void Start(Unpacker::ThreadData* apData);
-
-        Unpacker::ThreadData* pData;   // 0x50
-    };
-
-};
-
 // src: PC_PDB_2019 0x140371070
 void Unpacker::Thread::Start(Unpacker::ThreadData* apData)
 {
@@ -44,7 +19,6 @@ void Unpacker::Thread::Start(Unpacker::ThreadData* apData)
     SetThreadPriority(0);
 }
 }
-}   // namespace f4m_140371070
 
 // @f4 0x1403710a0
 namespace f4m_1403710a0 {

@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stddef.h>
+#include "BGSProcedureTreeSequenceExecState.h"
+#include "BGSProcedureTreeStackedExecState.h"
 
 // @f4 0x1406bf000
 namespace f4m_1406bf000 {
@@ -482,42 +484,18 @@ extern "C" uint32_t FUN_1406bf330(Lookup* self)
 }   // namespace f4m_1406bf330
 
 // @f4 0x1406bf340
-namespace f4m_1406bf340 {
-class BGSProcedureTreeSequenceExecState
-{
-public:
-    virtual ~BGSProcedureTreeSequenceExecState();
-    virtual unsigned int QNodeIndex() const;   // slot 9 in the game
-
-    char pad08[0x8];
-    unsigned int iNodeIndex;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406bf340
 unsigned int BGSProcedureTreeSequenceExecState::QNodeIndex() const
 {
     return iNodeIndex;
 }
-}   // namespace f4m_1406bf340
 
 // @f4 0x1406bf350
-namespace f4m_1406bf350 {
-class BGSProcedureTreeStackedExecState
-{
-public:
-    virtual ~BGSProcedureTreeStackedExecState();
-    virtual unsigned int QNodeIndex() const;   // slot 9 in the game
-
-    char pad08[0x8];
-    unsigned int iNodeIndex;   // 0x10
-};
-
 // src: PC_PDB_2019 0x1406bf350
 unsigned int BGSProcedureTreeStackedExecState::QNodeIndex() const
 {
     return iNodeIndex;
 }
-}   // namespace f4m_1406bf350
 
 // @f4 0x1406bf360
 namespace f4m_1406bf360 {

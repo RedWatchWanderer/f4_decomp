@@ -1,25 +1,14 @@
 // src/f4staging/f4blk_142280000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_DocView.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 
 
 // @f4 0x14228d020
-namespace f4m_14228d020 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    void SetAutoSizeX();
-
-    char pad08[0x140];
-    unsigned char Flags;   // 0x148
-    char pad149[0x2];
-    unsigned char RTFlags;   // 0x14B
-};
-
 // src: PC_PDB_2019 0x14228d020
 void DocView::SetAutoSizeX()
 {
@@ -33,25 +22,11 @@ void DocView::SetAutoSizeX()
 }
 }
 }
-}   // namespace f4m_14228d020
 
 // @f4 0x14228d040
-namespace f4m_14228d040 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class DocView
-{
-public:
-    virtual ~DocView();
-    void SetAutoSizeY();
-
-    char pad08[0x140];
-    unsigned char Flags;   // 0x148
-    char pad149[0x2];
-    unsigned char RTFlags;   // 0x14B
-};
-
 // src: PC_PDB_2019 0x14228d040
 void DocView::SetAutoSizeY()
 {
@@ -63,7 +38,6 @@ void DocView::SetAutoSizeY()
 }
 }
 }
-}   // namespace f4m_14228d040
 
 // @f4 0x14228d060
 namespace f4m_14228d060 {
@@ -143,23 +117,9 @@ void LineBuffer::Line::SetBaseLineOffset(float baseLine)
 }   // namespace f4m_14228d070
 
 // @f4 0x14228d090
-namespace f4m_14228d090 {
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class LineBuffer
-{
-public:
-    struct LineData32
-    {
-        void SetBaseLineOffset(float baseLine);
-
-        char pad00[0x22];
-        unsigned short BaseLineOffset;   // 0x22
-    };
-
-};
-
 // src: PC_PDB_2019 0x14228d090
 void LineBuffer::LineData32::SetBaseLineOffset(float baseLine)
 {
@@ -168,7 +128,6 @@ void LineBuffer::LineData32::SetBaseLineOffset(float baseLine)
 }
 }
 }
-}   // namespace f4m_14228d090
 
 // @f4 0x14228d0a0
 namespace f4m_14228d0a0 {

@@ -4,6 +4,8 @@
 #include "hkDataArrayNative.h"
 #include "hkDataClassImpl.h"
 #include "hkDataClassNative.h"
+#include "hkPlanarPrelude.h"
+#include "hkTypeManager.h"
 #include "hkVariantDataUtil.h"
 
 
@@ -1328,29 +1330,11 @@ int hkDataArrayNative::getSize() const
 }
 
 // @f4 0x1417dae40
-namespace f4m_1417dae40 {
-class hkTypeManager
-{
-public:
-    struct Type;
-};
-
-class hkDataArrayNative
-{
-public:
-    virtual ~hkDataArrayNative();
-    virtual hkTypeManager::Type* getType() const;   // slot 1 in the game
-
-    char pad08[0x30];
-    hkTypeManager::Type* m_dataType;   // 0x38
-};
-
 // src: PC_PDB_2019 0x1417dae40
 hkTypeManager::Type* hkDataArrayNative::getType() const
 {
     return m_dataType;
 }
-}   // namespace f4m_1417dae40
 
 // @f4 0x1417dae50
 namespace f4m_1417dae50 {
@@ -1368,29 +1352,11 @@ class hkTypeManager & hkDataWorldNative::getTypeManager()
 }   // namespace f4m_1417dae50
 
 // @f4 0x1417dae60
-namespace f4m_1417dae60 {
-class hkClassMember
-{
-public:
-    enum Type : int;
-};
-
-class hkDataArrayNative
-{
-public:
-    virtual ~hkDataArrayNative();
-    virtual int getUnderlyingIntegerSize() const;   // slot 9 in the game
-
-    char pad08[0x20];
-    hkClassMember::Type m_nativeType;   // 0x28
-};
-
 // src: PC_PDB_2019 0x1417dae60
 int hkDataArrayNative::getUnderlyingIntegerSize() const
 {
     return (((unsigned int)(m_nativeType - 9)) > 1 ? 4 : 8);
 }
-}   // namespace f4m_1417dae60
 
 // @f4 0x1417dae80
 namespace f4m_1417dae80 {

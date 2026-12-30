@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
-#include <intrin.h>
 #include "BSLookAtModifierUtils.h"
 #include "hkDebugDisplay.h"
+#include "havok_base.h"
+#include <intrin.h>
 
 // @f4 0x14200b020
 class hkDebugDisplay;

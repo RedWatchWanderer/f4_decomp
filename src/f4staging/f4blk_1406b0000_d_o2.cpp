@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BGSProcedureTreeBranch.h"
+#include "BGSProcedureTreeSimultaneous.h"
 
 // @f4 0x1406bd000
 namespace f4m_1406bd000 {
@@ -164,20 +165,11 @@ bool BGSProcedureTreeBranch::CanHaveFlagOverrides() const
 }
 
 // @f4 0x1406bd1f0
-namespace f4m_1406bd1f0 {
-class BGSProcedureTreeSimultaneous
-{
-public:
-    virtual ~BGSProcedureTreeSimultaneous();
-    virtual bool CanHaveFlagOverrides() const;   // slot 16 in the game
-};
-
 // src: PC_PDB_2019 0x1406bd1f0
 bool BGSProcedureTreeSimultaneous::CanHaveFlagOverrides() const
 {
     return true;
 }
-}   // namespace f4m_1406bd1f0
 
 // @f4 0x1406bd200
 namespace f4m_1406bd200 {

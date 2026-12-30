@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkaSplineCompressedAnimation.h"
 #include "havok_base.h"
 
 // @f4 0x141ec4010
@@ -56,24 +57,12 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 }   // namespace f4m_141ec4010
 
 // @f4 0x141ec4070
-namespace f4m_141ec4070 {
 extern const float DAT_142c865c4;   // 0.0078125f
 extern const float DAT_142e0a4e8;   // 3.0517578e-05f
 
-class hkaSplineCompressedAnimation
-{
-public:
-    struct TrackCompressionParams
-    {
-        enum ScalarQuantization : int;
-
-        static float approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization type);
-    };
-
-};
-
 // src: PC_PDB_2019 0x141ec4070
-float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization type)
+float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizationAccuracy(
+    hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization type)
 {
     switch (type) {
     case 0:
@@ -83,7 +72,6 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
     }
     return 0.0f;
 }
-}   // namespace f4m_141ec4070
 
 // @f4 0x141ec40a0
 namespace f4m_141ec40a0 {
@@ -686,20 +674,11 @@ int hkaSplineCompressedAnimation::getNumOriginalFrames() const
 }   // namespace f4m_141ec4eb0
 
 // @f4 0x141ec4ec0
-namespace f4m_141ec4ec0 {
-class hkaSplineCompressedAnimation
-{
-public:
-    virtual ~hkaSplineCompressedAnimation();
-    virtual int getNumDataChunks(unsigned int frame, float delta) const;   // slot 10 in the game
-};
-
 // src: PC_PDB_2019 0x141ec4ec0
 int hkaSplineCompressedAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 3;
 }
-}   // namespace f4m_141ec4ec0
 
 // @f4 0x141ec4ed0
 #pragma push_macro("HK_NEXT_MULTIPLE_OF")

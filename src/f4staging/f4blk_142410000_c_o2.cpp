@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdint.h>
+#include "Scaleform_FILEFile.h"
 
 // @f4 0x14241c0b0
 namespace f4m_14241c0b0 {
@@ -350,25 +351,13 @@ bool FUN_14241c500(uint64_t arg1)
 }   // namespace f4m_14241c500
 
 // @f4 0x14241c520
-namespace f4m_14241c520 {
 namespace Scaleform {
-class FILEFile
-{
-public:
-    virtual ~FILEFile();
-    virtual int GetErrorCode();   // slot 8 in the game
-
-    char pad08[0x24];
-    int ErrorCode;   // 0x2C
-};
-
 // src: PC_PDB_2019 0x14241c520
 int FILEFile::GetErrorCode()
 {
     return ErrorCode;
 }
 }
-}   // namespace f4m_14241c520
 
 // @f4 0x14241c530
 namespace f4m_14241c530 {
@@ -424,25 +413,13 @@ int FUN_14241c610(Interface_14241c610* self)
 }   // namespace f4m_14241c610
 
 // @f4 0x14241c680
-namespace f4m_14241c680 {
 namespace Scaleform {
-class FILEFile
-{
-public:
-    virtual ~FILEFile();
-    virtual bool IsValid();   // slot 2 in the game
-
-    char pad08[0x10];
-    bool Opened;   // 0x18
-};
-
 // src: PC_PDB_2019 0x14241c680
 bool FILEFile::IsValid()
 {
     return Opened;
 }
 }
-}   // namespace f4m_14241c680
 
 // @f4 0x14241c690
 namespace f4m_14241c690 {

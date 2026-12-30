@@ -4,6 +4,9 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclStretchLinkConstraintSet.h"
+#include "hknpFirstPersonGun.h"
+#include "hknpProjectileGun.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -191,22 +194,10 @@ template struct hkArray_141f8c2f0<Elem_141f8c2f0>;
 }   // namespace f4m_141f8c2f0
 
 // @f4 0x141f8c350
-namespace f4m_141f8c350 {
-class hkTransformf;
-class hknpWorld;
-
-class hknpFirstPersonGun
-{
-public:
-    virtual ~hknpFirstPersonGun();
-    virtual void fireGun(hknpWorld* world, const hkTransformf& viewTransform);   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141f8c350
 void hknpFirstPersonGun::fireGun(hknpWorld* world, const hkTransformf& viewTransform)
 {
 }
-}   // namespace f4m_141f8c350
 
 // @f4 0x141f8c360
 namespace f4m_141f8c360 {
@@ -226,21 +217,10 @@ int FUN_141f8c360(Object* apArg1)
 }   // namespace f4m_141f8c360
 
 // @f4 0x141f8c370
-namespace f4m_141f8c370 {
-class hknpWorld;
-
-class hknpFirstPersonGun
-{
-public:
-    virtual ~hknpFirstPersonGun();
-    virtual void reset(hknpWorld* world);   // slot 9 in the game
-};
-
 // src: PC_PDB_2019 0x141f8c370
 void hknpFirstPersonGun::reset(hknpWorld* world)
 {
 }
-}   // namespace f4m_141f8c370
 
 // @f4 0x141f8c380
 namespace f4m_141f8c380 {
@@ -298,20 +278,11 @@ unsigned char* FUN_141f8c3f0(const void* context, unsigned char* value)
 }   // namespace f4m_141f8c3f0
 
 // @f4 0x141f8c400
-namespace f4m_141f8c400 {
-class hclStretchLinkConstraintSet
-{
-public:
-    virtual ~hclStretchLinkConstraintSet();
-    virtual unsigned int spuElfsSupported() const;   // slot 6 in the game
-};
-
 // src: PC_PDB_2019 0x141f8c400
 unsigned int hclStretchLinkConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f8c400
 
 // @f4 0x141f8c500
 namespace f4m_141f8c500 {
@@ -804,24 +775,11 @@ void FUN_141f8cc70(int64_t *argument1)
 }   // namespace f4m_141f8cc70
 
 // @f4 0x141f8cc90
-namespace f4m_141f8cc90 {
-class hknpWorld;
-
-class hknpProjectileGun
-{
-public:
-    virtual ~hknpProjectileGun();
-    virtual void reset(hknpWorld* world);   // slot 9 in the game
-protected:
-    void clearProjectiles();
-};
-
 // src: PC_PDB_2019 0x141f8cc90
 void hknpProjectileGun::reset(hknpWorld* world)
 {
     clearProjectiles();
 }
-}   // namespace f4m_141f8cc90
 
 // @f4 0x141f8cca0
 namespace f4m_141f8cca0 {

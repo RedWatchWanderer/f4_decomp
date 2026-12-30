@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "BSOffsetAnimationGenerator.h"
 #include "havok_base.h"
 #include <stdint.h>
 #include <windows.h>
@@ -1195,24 +1196,11 @@ OffsetAnimationGenerator* OffsetAnimationGenerator::FUN_141f6fe40(hkFinishLoaded
 }   // namespace f4m_141f6fe40
 
 // @f4 0x141f6fee0
-namespace f4m_141f6fee0 {
-class hkbContext;
-
-class BSOffsetAnimationGenerator
-{
-public:
-    virtual ~BSOffsetAnimationGenerator();
-    virtual void activate(const hkbContext& arContext);   // slot 7 in the game
-private:
-    void SetupOffset(const hkbContext& arContext);
-};
-
 // src: PC_PDB_2019 0x141f6fee0
 void BSOffsetAnimationGenerator::activate(const hkbContext& arContext)
 {
     SetupOffset(arContext);
 }
-}   // namespace f4m_141f6fee0
 
 // @f4 0x141f6fef0
 namespace f4m_141f6fef0 {

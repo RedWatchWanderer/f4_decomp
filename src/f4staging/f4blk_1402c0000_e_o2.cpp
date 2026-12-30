@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
 #include "BGSCompoundSoundDef.h"
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x1402ce030
 namespace f4m_1402ce030 {
@@ -192,18 +193,7 @@ void BGSCompoundSoundDef::Load(TESFile* apFile)
 }   // namespace f4m_1402ce190
 
 // @f4 0x1402ce390
-namespace f4m_1402ce390 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
 extern unsigned int DAT_1458e2e30;   // uiCompoundSoundDefKey
-
-class BGSCompoundSoundDef
-{
-public:
-    static unsigned int GetTypeS();
-};
 
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
@@ -218,7 +208,6 @@ unsigned int BGSCompoundSoundDef::GetTypeS()
     }
     return DAT_1458e2e30;
 }
-}   // namespace f4m_1402ce390
 
 // @f4 0x1402ce3d0
 namespace f4m_1402ce3d0 {
@@ -302,20 +291,7 @@ bool BGSCompoundSoundDef::DoGetIsLoop() const
 }   // namespace f4m_1402ce410
 
 // @f4 0x1402ce460
-namespace f4m_1402ce460 {
-namespace BSCRC32 {
-enum ForceCaseMode { FORCE_CASE_NONE, FORCE_CASE_LOWER, FORCE_CASE_UPPER };
-}
-
 extern unsigned int DAT_1458e2e30;   // uiCompoundSoundDefKey
-
-class BGSCompoundSoundDef
-{
-public:
-    virtual ~BGSCompoundSoundDef();
-protected:
-    virtual unsigned int DoGetType() const;   // slot 7 in the game
-};
 
 namespace BSCRC32 {
 unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
@@ -330,7 +306,6 @@ unsigned int BGSCompoundSoundDef::DoGetType() const
     }
     return DAT_1458e2e30;
 }
-}   // namespace f4m_1402ce460
 
 // @f4 0x1402ce4a0
 namespace f4m_1402ce4a0 {

@@ -2,22 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "RobotModMenu.h"
 
 // @f4 0x140badac0
-namespace f4m_140badac0 {
-class RobotModMenu
-{
-public:
-    virtual ~RobotModMenu();
-protected:
-    virtual void PreDisplay();   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x140badac0
 void RobotModMenu::PreDisplay()
 {
 }
-}   // namespace f4m_140badac0
 
 // @f4 0x140badad0
 namespace f4m_140badad0 {

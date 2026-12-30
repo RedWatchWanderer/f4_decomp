@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESObjectARMO.h"
 
 // @f4 0x140331110
 namespace f4m_140331110 {
@@ -91,29 +92,11 @@ void FUN_140331160(Object* self, Stream* stream)
 }   // namespace f4m_140331160
 
 // @f4 0x140331230
-namespace f4m_140331230 {
-class BGSKeywordForm;
-
-class TESObjectARMO
-{
-public:
-    struct InstanceData
-    {
-        virtual ~InstanceData();
-        virtual BGSKeywordForm* GetKeywordData() const;   // slot 1 in the game
-
-        char pad08[0x20];
-        BGSKeywordForm* pKeywords;   // 0x28
-    };
-
-};
-
 // src: PC_PDB_2019 0x140331230
 BGSKeywordForm* TESObjectARMO::InstanceData::GetKeywordData() const
 {
     return pKeywords;
 }
-}   // namespace f4m_140331230
 
 // @f4 0x140331240
 namespace f4m_140331240 {
@@ -175,29 +158,11 @@ void FUN_1403312b0(Container_1403312b0* container) {
 }   // namespace f4m_1403312b0
 
 // @f4 0x1403312e0
-namespace f4m_1403312e0 {
-class BGSBlockBashData;
-
-class TESObjectARMO
-{
-public:
-    struct InstanceData
-    {
-        virtual ~InstanceData();
-        virtual BGSBlockBashData* GetBlockBashData() const;   // slot 4 in the game
-
-        char pad08[0x18];
-        BGSBlockBashData* pBlockBashData;   // 0x20
-    };
-
-};
-
 // src: PC_PDB_2019 0x1403312e0
 BGSBlockBashData* TESObjectARMO::InstanceData::GetBlockBashData() const
 {
     return pBlockBashData;
 }
-}   // namespace f4m_1403312e0
 
 // @f4 0x1403312f0
 namespace f4m_1403312f0 {
@@ -247,32 +212,11 @@ void ClearArmorInstanceExtra(void *instance) {
 }   // namespace f4m_140331360
 
 // @f4 0x140331390
-namespace f4m_140331390 {
-template <class T, class U>
-class BSTArray;
-class BSTArrayHeapAllocator;
-class EnchantmentItem;
-
-class TESObjectARMO
-{
-public:
-    struct InstanceData
-    {
-        virtual ~InstanceData();
-        virtual BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* GetEnchantmentArray() const;   // slot 7 in the game
-
-        char pad08[0x8];
-        BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* pEnchantments;   // 0x10
-    };
-
-};
-
 // src: PC_PDB_2019 0x140331390
 BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* TESObjectARMO::InstanceData::GetEnchantmentArray() const
 {
     return pEnchantments;
 }
-}   // namespace f4m_140331390
 
 // @f4 0x1403313a0
 namespace f4m_1403313a0 {
@@ -356,32 +300,11 @@ extern "C" void FUN_140331430(FUN_140331430_Struct* self)
 }   // namespace f4m_140331430
 
 // @f4 0x1403314d0
-namespace f4m_1403314d0 {
-template <class T, class U>
-class BSTArray;
-class BGSMaterialSwap;
-class BSTArrayHeapAllocator;
-
-class TESObjectARMO
-{
-public:
-    struct InstanceData
-    {
-        virtual ~InstanceData();
-        virtual BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* GetMaterialSwapArray() const;   // slot 10 in the game
-
-        char pad08[0x10];
-        BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* pMaterialSwapA;   // 0x18
-    };
-
-};
-
 // src: PC_PDB_2019 0x1403314d0
 BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* TESObjectARMO::InstanceData::GetMaterialSwapArray() const
 {
     return pMaterialSwapA;
 }
-}   // namespace f4m_1403314d0
 
 // @f4 0x1403314e0
 namespace f4m_1403314e0 {
@@ -487,50 +410,18 @@ float Unknown140331610::FUN_140331610() const
 }   // namespace f4m_140331610
 
 // @f4 0x140331620
-namespace f4m_140331620 {
-class TESObjectARMO
-{
-public:
-    struct InstanceData
-    {
-        virtual ~InstanceData();
-        virtual int GetValue() const;   // slot 14 in the game
-
-        char pad08[0x40];
-        unsigned int uiValue;   // 0x48
-    };
-
-};
-
 // src: PC_PDB_2019 0x140331620
 int TESObjectARMO::InstanceData::GetValue() const
 {
     return uiValue;
 }
-}   // namespace f4m_140331620
 
 // @f4 0x140331630
-namespace f4m_140331630 {
-class TESObjectARMO
-{
-public:
-    struct InstanceData
-    {
-        virtual ~InstanceData();
-        virtual unsigned int GetHealth() const;   // slot 15 in the game
-
-        char pad08[0x44];
-        unsigned int uiHealth;   // 0x4C
-    };
-
-};
-
 // src: PC_PDB_2019 0x140331630
 unsigned int TESObjectARMO::InstanceData::GetHealth() const
 {
     return uiHealth;
 }
-}   // namespace f4m_140331630
 
 // @f4 0x140331640
 namespace f4m_140331640 {

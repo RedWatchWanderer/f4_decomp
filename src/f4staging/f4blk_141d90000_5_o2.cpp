@@ -5,13 +5,13 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "hkPlanarPrelude.h"
+#include "bhkCharacterState.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <type_traits>
 #include <emmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "bhkCharacterState.h"
 
 // @f4 0x141d95010
 namespace f4m_141d95010 {

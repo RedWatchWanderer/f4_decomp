@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "GameScript_Internal_AnimationCallbacks.h"
 
 // @f4 0x1412d20a0
 namespace f4m_1412d20a0 {
@@ -794,19 +795,8 @@ void* FUN_1412d2d50(UnkObject* self) {
 }   // namespace f4m_1412d2d50
 
 // @f4 0x1412d2d60
-namespace f4m_1412d2d60 {
 namespace GameScript {
 namespace Internal {
-class AnimationCallbacks
-{
-public:
-    virtual ~AnimationCallbacks();
-    unsigned int QFormID() const;
-
-    char pad08[0x4];
-    unsigned int uiFormID;   // 0xC
-};
-
 // src: PC_PDB_2019 0x1412d2d60
 unsigned int AnimationCallbacks::QFormID() const
 {
@@ -814,7 +804,6 @@ unsigned int AnimationCallbacks::QFormID() const
 }
 }
 }
-}   // namespace f4m_1412d2d60
 
 // @f4 0x1412d2d70
 namespace f4m_1412d2d70 {

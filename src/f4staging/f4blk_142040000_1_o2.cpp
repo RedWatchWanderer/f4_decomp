@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include "Scaleform_GFx_StateBag.h"
 #include "Scaleform_GFx_System.h"
+#include "Scaleform_MemoryHeap.h"
+#include "Scaleform_String.h"
 #include "Scaleform_System.h"
 
 // @f4 0x142041010
@@ -339,27 +341,13 @@ void* FUN_142041350(C* self)
 }   // namespace f4m_142041350
 
 // @f4 0x142041360
-namespace f4m_142041360 {
 namespace Scaleform {
-class String
-{
-public:
-    struct DataDesc
-    {
-        unsigned __int64 GetSize() const;
-
-        unsigned __int64 Size;   // 0x0
-    };
-
-};
-
 // src: PC_PDB_2019 0x142041360
 unsigned __int64 String::DataDesc::GetSize() const
 {
     return Size & 0x7fffffffffffffff;
 }
 }
-}   // namespace f4m_142041360
 
 // @f4 0x142041380
 namespace f4m_142041380 {
@@ -471,11 +459,6 @@ void FUN_1420413f0(ReceiverProvider* provider, const EventSource* source,
 }   // namespace f4m_1420413f0
 
 // @f4 0x1420414b0
-namespace f4m_1420414b0 {
-namespace Scaleform {
-class SysAllocBase;
-}
-
 namespace Scaleform {
 namespace GFx {
 class System;
@@ -483,27 +466,7 @@ class System;
 }
 
 namespace Scaleform {
-class MemoryHeap
-{
-public:
-    struct HeapDesc;
-};
-
-class System
-{
-public:
-    static void Init(const MemoryHeap::HeapDesc& rootHeapDesc, SysAllocBase* psysAlloc);
-};
-}
-
-namespace Scaleform {
 namespace GFx {
-class System
-{
-public:
-    static void Init(const Scaleform::MemoryHeap::HeapDesc& rootHeapDesc, Scaleform::SysAllocBase* psysAlloc);
-};
-
 // src: PC_PDB_2019 0x1420414b0
 void System::Init(const Scaleform::MemoryHeap::HeapDesc& rootHeapDesc, Scaleform::SysAllocBase* psysAlloc)
 {
@@ -511,7 +474,6 @@ void System::Init(const Scaleform::MemoryHeap::HeapDesc& rootHeapDesc, Scaleform
 }
 }
 }
-}   // namespace f4m_1420414b0
 
 // @f4 0x1420415e0
 namespace f4m_1420415e0 {

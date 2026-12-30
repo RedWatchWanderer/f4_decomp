@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "AnimationClipDataSingleton.h"
 #include "AttackData.h"
 #include "BGSAttackData.h"
 #include "ClipGeneratorData.h"
@@ -254,28 +255,11 @@ SpellItem* BGSAttackData::QAttackSpell() const
 }
 
 // @f4 0x1406a64d0
-namespace f4m_1406a64d0 {
-class ClipGeneratorData;
-
-class AnimationClipDataSingleton
-{
-public:
-    class AnimationClipData
-    {
-    public:
-        const ClipGeneratorData* QClipData() const;
-
-        const ClipGeneratorData* pClipData;   // 0x0
-    };
-
-};
-
 // src: PC_PDB_2019 0x1406a64d0
 const ClipGeneratorData* AnimationClipDataSingleton::AnimationClipData::QClipData() const
 {
     return pClipData;
 }
-}   // namespace f4m_1406a64d0
 
 // @f4 0x1406a64e0
 // src: PC_PDB_2019 0x1406a64e0
@@ -305,9 +289,7 @@ void* FUN_1406a6500(UnkObject* self) {
 }   // namespace f4m_1406a6500
 
 // @f4 0x1406a6510
-namespace f4m_1406a6510 {
 class BSFixedString;
-
 extern const BSFixedString DAT_1458d50a8;   // FixedStrings::strHitFrame
 
 namespace FixedStrings {
@@ -317,7 +299,6 @@ const BSFixedString& QHitFrame()
     return DAT_1458d50a8;
 }
 }
-}   // namespace f4m_1406a6510
 
 // @f4 0x1406a6520
 namespace f4m_1406a6520 {

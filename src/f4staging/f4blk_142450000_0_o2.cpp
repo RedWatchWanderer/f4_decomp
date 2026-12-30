@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142450000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_MaskEffect.h"
+#include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
 
 
 // @f4 0x142450310
@@ -295,43 +297,8 @@ bool FUN_1424504c0(void* param_rcx)
 }   // namespace f4m_1424504c0
 
 // @f4 0x142450ae0
-namespace f4m_142450ae0 {
 namespace Scaleform {
 namespace Render {
-template <class T>
-class Matrix2x4;
-enum MaskEffectState : int;
-}
-}
-
-namespace Scaleform {
-namespace Render {
-namespace MatrixPoolImpl {
-class HMatrix
-{
-public:
-    void SetMatrix2D(Scaleform::Render::Matrix2x4<float> const& m);
-
-    char pad00[0x8];
-};
-}
-}
-}
-
-namespace Scaleform {
-namespace Render {
-class MaskEffect
-{
-public:
-    virtual ~MaskEffect();
-    bool UpdateMatrix(MaskEffectState mes, Matrix2x4<float> const& areaMatrix);
-
-    char pad08[0xd0];
-    MaskEffectState MES;   // 0xD8
-    char padDC[0x4];
-    MatrixPoolImpl::HMatrix BoundsMatrix;   // 0xE0
-};
-
 // src: PC_PDB_2019 0x142450ae0
 bool MaskEffect::UpdateMatrix(MaskEffectState mes, Matrix2x4<float> const& areaMatrix)
 {
@@ -340,7 +307,6 @@ bool MaskEffect::UpdateMatrix(MaskEffectState mes, Matrix2x4<float> const& areaM
 }
 }
 }
-}   // namespace f4m_142450ae0
 
 // @f4 0x142450b20
 namespace f4m_142450b20 {

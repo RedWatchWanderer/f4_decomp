@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclBoneSpaceSkinPNOperator.h"
 
 // @f4 0x141e63420
 namespace f4m_141e63420 {
@@ -62,20 +63,11 @@ void Owner::FUN_141e63490(){vtable=DAT_142e861d8;second.release(512);first.relea
 }   // namespace f4m_141e63490
 
 // @f4 0x141e63550
-namespace f4m_141e63550 {
-class hclBoneSpaceSkinPNOperator
-{
-public:
-    virtual ~hclBoneSpaceSkinPNOperator();
-    virtual unsigned int spuElfsSupported() const;   // slot 5 in the game
-};
-
 // src: PC_PDB_2019 0x141e63550
 unsigned int hclBoneSpaceSkinPNOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e63550
 
 // @f4 0x141e63560
 namespace f4m_141e63560 {
