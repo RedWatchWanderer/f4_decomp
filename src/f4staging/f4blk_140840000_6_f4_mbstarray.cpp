@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "AITimer.h"
 #include "NiPoint3.h"
@@ -371,15 +372,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pQueuedDispels;  // name inferred from DispelQueuedSpells
-    unsigned char uiUnknown10;  // meaning unknown
 };
 
 class ActorState

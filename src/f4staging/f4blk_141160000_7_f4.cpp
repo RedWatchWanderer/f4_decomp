@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -465,14 +466,6 @@ public:
     void* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
 };
 
 class IMovementState {
@@ -1674,15 +1667,6 @@ public:
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
 };
 
 // The attack state; the enumerator names are guesses.

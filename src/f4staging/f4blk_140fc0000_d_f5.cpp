@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fc0000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "NiTransform.h"
 #include "NiPoint3.h"
@@ -224,15 +225,6 @@ public:
                       BGSDialogueBranch* apBranch, bool abForce, bool abA, bool abB, bool abC);
     bool SetupSpecialIdle(Actor& arActor, DEFAULT_OBJECT aeIdle, TESIdleForm* apIdle, bool abTestConditions,
                           TESObjectREFR* apTarget);
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;         // meaning unknown
-    unsigned char ucUnknown10;    // meaning unknown
 };
 
 class ActorState

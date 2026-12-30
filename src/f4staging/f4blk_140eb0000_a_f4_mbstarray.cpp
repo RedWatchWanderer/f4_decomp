@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -384,16 +385,6 @@ public:
 
 private:
     uint8_t unknown030[0xE0];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (the virtual destructor)

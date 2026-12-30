@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -134,13 +135,6 @@ public:
     bool bPredestroyed;
 };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08; 
-    unsigned char ucUnknown10; 
-};
 class ActorState
 {
 public:

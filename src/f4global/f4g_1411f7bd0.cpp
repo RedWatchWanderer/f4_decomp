@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "MagicTarget.h"
 
 // src: PC_PDB_2019 0x1411f7bd0 (function name, parameter names)
 // src: PC_PDB_2019 0x1411f79d0 (the one-location overload's name and parameter names)
@@ -173,16 +174,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 private:
     uint8_t unknown030[0xE0];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (enumerators)
