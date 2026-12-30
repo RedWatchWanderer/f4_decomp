@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "AITimeStamp.h"
 #include "BSSpinLock.h"
@@ -61,12 +62,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 

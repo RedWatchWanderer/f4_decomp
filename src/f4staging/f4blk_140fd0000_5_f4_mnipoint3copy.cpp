@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "NiBound.h"
@@ -375,12 +376,6 @@ public:
     virtual void EventSuccessfullyProcessed();
     virtual void SetNotifyOnLoad(bool abValue);
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const;
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 

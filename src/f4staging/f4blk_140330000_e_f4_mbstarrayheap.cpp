@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "NiBound.h"
 #include "BSSpinLock.h"
@@ -485,11 +486,6 @@ class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 struct OBJ_REFR {

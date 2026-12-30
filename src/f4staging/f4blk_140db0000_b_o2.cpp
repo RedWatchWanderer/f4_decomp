@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include <intrin.h>
 
@@ -743,12 +744,6 @@ class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
     virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& animGraph) = 0;
-};
-
-// src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // src: PC_PDB_2019 (class name)

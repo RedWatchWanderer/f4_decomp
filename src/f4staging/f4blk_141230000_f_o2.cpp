@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141230000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
@@ -685,7 +686,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR

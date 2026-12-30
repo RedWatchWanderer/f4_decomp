@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
@@ -416,11 +417,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 
     bool LoadAnimationGraphManager(IAnimationStreamRead& arStream);
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 struct ActorValueEventSource {

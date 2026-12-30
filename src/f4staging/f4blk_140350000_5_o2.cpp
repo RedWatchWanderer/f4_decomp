@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140350000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -959,12 +960,6 @@ inline void Unknown140355b10Visit(const Unknown140355b10Lambda& arFunc, const BG
         arFunc.rKeywords.Add(apKeyword);
     }
 }
-
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 BGSKeywordForm
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {

@@ -4,6 +4,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -289,7 +290,6 @@ class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
 class TESRace;
-class IKeywordFormBase;
 
 class ExtraDataList {
 public:
@@ -458,11 +458,6 @@ public:
     virtual void vfunc7();
     virtual void vfunc8();
     virtual void SetActorValue(const ActorValueInfo& arInfo, float afValue);
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class TESForm {

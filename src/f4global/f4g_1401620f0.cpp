@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -212,11 +213,6 @@ class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // Where a reference stands.  src: PC_PDB_2019 (layout), 0x30 bytes

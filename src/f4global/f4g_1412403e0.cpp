@@ -3,6 +3,7 @@
 // BGSObjectInstance); TESForm from the shared TESForm.h; settings from the shared Setting.h and the shared map;
 // callee names from the PC_PDB_2019 symbols.
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSIntrusiveRefCounted.h"
 #include <float.h>
 #include "TESForm.h"
@@ -158,10 +159,6 @@ class BGSBlockBashData : public BaseFormComponent {
 public:
     BGSImpactDataSet* pBlockBashImpactDataSet;   // 0x8
     BGSMaterialType* pAltBlockMaterialType;   // 0x10
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:

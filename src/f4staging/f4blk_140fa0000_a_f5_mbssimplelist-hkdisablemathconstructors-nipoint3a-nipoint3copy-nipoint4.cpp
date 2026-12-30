@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
 #include "NiTransform.h"
@@ -178,11 +179,6 @@ class __declspec(novtable) IAnimationGraphManagerHolder
 {
   public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class __declspec(novtable) IKeywordFormBase
-{
-  public:
-    virtual ~IKeywordFormBase();
 };
 
 extern const DirectX::XMVECTORF32 DAT_142c5aeb0;

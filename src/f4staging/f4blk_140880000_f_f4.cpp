@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140880000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "MagicTarget.h"
 #include "AITimer.h"
 #include "BaseFormComponent.h"
@@ -317,7 +318,6 @@ struct CombatBehaviorThread
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
 class BSFixedString { public: const char* pData; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 class TESObject : public TESForm
 {
