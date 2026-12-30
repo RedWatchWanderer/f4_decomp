@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint2.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -597,12 +598,6 @@ class BSPathingLocation;
 class BGSWorldLocation;
 class BGSSaveGameBuffer;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
-
 namespace CombatMathUtilities
 {
     class LineSegment
@@ -894,7 +889,6 @@ uint32_t FUN_140ffba80()
 namespace f4m_140ffbf50 {
 struct BGSSaveGameBuffer;
 struct TESObjectREFR;
-struct AITimer;
 struct CombatMathUtilitiesShape;
 
 struct BSPointerHandle_TESObjectREFR

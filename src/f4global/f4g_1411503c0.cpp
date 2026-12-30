@@ -16,6 +16,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "AITimer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -835,14 +836,6 @@ template <class TAction>
 class CombatBehaviorTrackedFlightAction
     : public CombatBehaviorContextAction<CombatBehaviorContextFlight>
 {
-};
-
-// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: PC_PDB_2019 CombatBehaviorGroundAttack  (game/ai/combat/combatbehaviorflight.h)

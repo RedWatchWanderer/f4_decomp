@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -328,13 +329,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -939,13 +933,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {

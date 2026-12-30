@@ -19,6 +19,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
+#include "AITimer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -945,14 +946,6 @@ class AITimeStamp
 {
 public:
     float fTime;
-};
-
-// A timer that is started once and finishes when its interval has run out.
-class AITimer
-{
-public:
-    float fStartTime;
-    float fInterval;
 };
 
 // src: PC_PDB_2019 CombatBehaviorContextCloseMovement  (game/ai/combat/combatbehaviorclosemovement.h)

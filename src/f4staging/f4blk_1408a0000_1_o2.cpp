@@ -498,11 +498,6 @@ class CombatEventSource {
     unsigned pendingChanges;
 };
 
-struct AITimer {
-    float startTime;
-    float duration;
-};
-
 enum COMBAT_STANCE : uint32_t;
 
 // src: PC_PDB_2019 0x1408a1930

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -32,13 +33,6 @@ template <class T, class RefCountPolicy> class BSTSmartPointer
 {
 public:
 	T* pObject;
-};
-
-class AITimer
-{
-public:
-	float fStartTime;
-	float fTargetTime;
 };
 
 template <class T> class BSPointerHandle
