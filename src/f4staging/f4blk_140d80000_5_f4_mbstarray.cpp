@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "TESForm.h"
@@ -96,11 +97,6 @@ public:
     T* operator->() const { return m_pObject; }
 private:
     T* m_pObject;
-};
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;

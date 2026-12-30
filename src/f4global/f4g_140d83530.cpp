@@ -4,6 +4,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "NiObject.h"
 #include "TESForm.h"
@@ -130,15 +131,6 @@ class BGSInventoryItem
 {
 public:
     class Stack;
-};
-
-// src: PDB 1.10.155 (IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter)

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "BSTArray.h"
@@ -398,12 +399,6 @@ public:
     BSExtraData* pHead;
     BSExtraData** ppTail;
     unsigned char* pFlags;
-};
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (base, members, the nested child type with its members); a private stand-in until include/ has it
