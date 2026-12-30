@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <float.h>
@@ -44,13 +45,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiFrustum

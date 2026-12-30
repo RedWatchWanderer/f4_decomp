@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401b0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -858,13 +859,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// src: PDB 1.10.155
-class NiBound {
-public:
-    NiPoint3 m_kCenter;                                  // 0x00
-    float m_fRadius;                                     // 0x0C
 };
 
 // src: PDB 1.10.155

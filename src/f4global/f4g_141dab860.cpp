@@ -23,6 +23,7 @@
 #include <new>
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "NiBound.h"
 
 // src: PC_PDB_2019 0x141dab860 (function name, parameters and recorded locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout of the stand-in types)
@@ -351,18 +352,6 @@ public:
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
 {
-};
-
-// src: PC_PDB_2019 NiBound (the members, the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;        // 0x0
-    union
-    {
-        float m_fRadius;       // 0xc
-        int m_iRadiusAsInt;    // 0xc
-    };
 };
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39)

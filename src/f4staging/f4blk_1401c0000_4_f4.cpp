@@ -1,12 +1,12 @@
 // src/f4staging/f4blk_1401c0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiTransform.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include "NiPoint3.h"
 
 // @f4 0x1401c4840
 namespace f4m_1401c4840 {
@@ -292,12 +292,6 @@ public:
     BSFixedString m_name;
     void* m_spControllers;
     void* m_spExtra;
-};
-
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET {

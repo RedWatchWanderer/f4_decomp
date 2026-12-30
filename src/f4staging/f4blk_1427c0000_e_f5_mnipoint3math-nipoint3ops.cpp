@@ -3,9 +3,9 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 
 // @f4 0x1427ce4e0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -45,11 +45,6 @@ class BSShader {
 class BSUtilityShader : public BSShader {
 public:
     void* CreateCommandBuffer(BSRenderPass* apCurrentPass);
-};
-
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiRefObject {

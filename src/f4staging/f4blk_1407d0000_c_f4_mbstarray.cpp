@@ -2,12 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiTransform.h"
 #include "NiPoint2.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
@@ -102,11 +102,6 @@ public:
 
 template <class T>
 class NiTObjectArray : public NiTArray<T> {};
-
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 
 template <class TStorage, class TParent>
 struct NiTFlags {

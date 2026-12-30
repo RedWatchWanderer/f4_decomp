@@ -1,8 +1,8 @@
 // src/f4staging/f4blk_140480000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiTransform.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -91,13 +91,6 @@ public:
     const char* m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraData** m_ppkExtra;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET

@@ -4,6 +4,7 @@
 // TESObjectTREE, TESBoundObject, BGSModelMaterialSwap, TESModel, TESFullName, TESProduceForm, BaseTreeData, OBJ_TREE;
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint2.h"
 #include "NiObject.h"
@@ -79,18 +80,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-// src: PC_PDB_2019 NiBound
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 // src: PC_PDB_2019 NiTFlags<unsigned __int64,NiAVObject>

@@ -23,6 +23,7 @@
 #define g_XMSelect1110 DAT_142c5af40
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "NiBound.h"
 #undef g_XMInfinity
 #undef g_XMQNaN
 #undef g_XMSelect1110
@@ -42,15 +43,6 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 class NiColorA
 {
   public:
