@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSScript_Internal_ScriptFunction.h"
 
 // @f4 0x1427ac010
 namespace f4m_1427ac010 {
@@ -1003,27 +1004,15 @@ bool GetIsNative(const ScriptFunction*)
 }   // namespace f4m_1427acb40
 
 // @f4 0x1427acb50
-namespace f4m_1427acb50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint16_t unk58;
-    uint8_t unk5A;
-};
-
-unsigned int FUN_1427acb50(UnkObject* self) {
-    return self->unk5A;
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x1427acb50
+bool ScriptFunction::GetIsStatic() const
+{
+    return bStatic;
 }
-}   // namespace f4m_1427acb50
+}
+}
 
 // @f4 0x1427acb60
 namespace f4m_1427acb60 {
@@ -1066,23 +1055,15 @@ unsigned short FUN_1427acb70(C* self)
 }   // namespace f4m_1427acb70
 
 // @f4 0x1427acb80
-namespace f4m_1427acb80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    int unk40;
-};
-
-int FUN_1427acb80(UnkObject* self) {
-    return self->unk40;
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x1427acb80
+unsigned int ScriptFunction::GetUserFlags() const
+{
+    return uiUserFlags;
 }
-}   // namespace f4m_1427acb80
+}
+}
 
 // @f4 0x1427acb90
 namespace f4m_1427acb90 {

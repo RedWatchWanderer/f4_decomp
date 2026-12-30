@@ -781,37 +781,56 @@ Obj* FUN_140c82bb0(Obj* self) { return (Obj*)((char*)self + 0xf8); }
 
 // @f4 0x140c82bc0
 namespace f4m_140c82bc0 {
-class ShaderReferenceEffect;
+enum TEMP_EFFECT_TYPE : int;
 
-unsigned int FUN_140c82bc0(const ShaderReferenceEffect*)
+class ShaderReferenceEffect
 {
-    return 0xau;
+public:
+	virtual TEMP_EFFECT_TYPE GetType() const;
+};
+
+// src: PC_PDB_2019 0x140c82bc0
+TEMP_EFFECT_TYPE ShaderReferenceEffect::GetType() const
+{
+	return (TEMP_EFFECT_TYPE)0xau;
 }
 }   // namespace f4m_140c82bc0
 
 // @f4 0x140c82bd0
 namespace f4m_140c82bd0 {
-// Reasoned: a flag word at 0x118 tested by bit index.
-struct FUN_140c82bd0_Object
+class ShaderReferenceEffect
 {
-    bool FUN_140c82bd0(uint32_t bit) const;
+public:
+	enum Flag : int;
 
-    uint8_t  unk000[0x118];
-    uint32_t flags; // 0x118
+	bool IsFlagSet(ShaderReferenceEffect::Flag aeVal) const;
+
+	unsigned char pad00[0x118];
+	uint32_t uiFlags; // 0x118
 };
 
-bool FUN_140c82bd0_Object::FUN_140c82bd0(uint32_t bit) const
+// src: PC_PDB_2019 0x140c82bd0
+bool ShaderReferenceEffect::IsFlagSet(ShaderReferenceEffect::Flag aeVal) const
 {
-    return ((flags & (1 << bit)) != 0) ? true : false;
+	return ((this->uiFlags & (1 << aeVal)) != 0) ? true : false;
 }
 }   // namespace f4m_140c82bd0
 
 // @f4 0x140c82be0
 namespace f4m_140c82be0 {
-// src: reasoned name (a flag test: bit 1 of the uint32_t at offset 0x118; its real name is not known yet).
-uint8_t FUN_140c82be0(const void* object)
+class ShaderReferenceEffect
 {
-    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x118) & 0x2) != 0;
+public:
+	virtual bool IsInterfaceEffect() const;
+
+	unsigned char pad08[0x110];
+	uint32_t uiFlags; // 0x118
+};
+
+// src: PC_PDB_2019 0x140c82be0
+bool ShaderReferenceEffect::IsInterfaceEffect() const
+{
+	return ((this->uiFlags & 0x2) != 0) ? true : false;
 }
 }   // namespace f4m_140c82be0
 

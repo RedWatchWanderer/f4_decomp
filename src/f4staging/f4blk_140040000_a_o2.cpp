@@ -4,14 +4,14 @@
 #include <typeinfo>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BGSInstanceNamingRulesForm.h"
 
 // @f4 0x14004a000
-namespace f4m_14004a000 {
-void FUN_14004a000(void* rcx)
+// src: PC_PDB_2019 0x14004a000
+void BGSInstanceNamingRulesForm::ClearDataComponent()
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    pInstanceNamingRules = NULL;
 }
-}   // namespace f4m_14004a000
 
 // @f4 0x14004a010
 namespace f4m_14004a010 {
@@ -99,14 +99,11 @@ BaseFormComponent* FUN_14004a0d0(BaseFormComponent* object, unsigned int flags)
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14004a120
-namespace f4m_14004a120 {
-class BGSInstanceNamingRulesForm;
-
-unsigned int FUN_14004a120(const BGSInstanceNamingRulesForm*)
+// src: PC_PDB_2019 0x14004a120
+unsigned int BGSInstanceNamingRulesForm::GetFormComponentType() const
 {
     return 0x524e4943u;
 }
-}   // namespace f4m_14004a120
 
 // @f4 0x14004a130
 namespace f4m_14004a130 {

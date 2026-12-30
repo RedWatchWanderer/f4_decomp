@@ -2,16 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "RobotModMenu.h"
 
 // @f4 0x140badac0
-namespace f4m_140badac0 {
-class RobotModMenu;
-
-// src: RTTI (slot 5 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140badac0(RobotModMenu* object)
+// src: PC_PDB_2019 0x140badac0
+void RobotModMenu::PreDisplay()
 {
 }
-}   // namespace f4m_140badac0
 
 // @f4 0x140badad0
 namespace f4m_140badad0 {

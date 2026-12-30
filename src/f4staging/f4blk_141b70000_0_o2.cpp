@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSResource_Archive2_ReaderStream.h"
 
 // @f4 0x141b702e0
 namespace f4m_141b702e0 {
@@ -572,19 +573,15 @@ uint64_t ReaderStream::DoGetKey() const
 }   // namespace f4m_141b70c80
 
 // @f4 0x141b70cb0
-namespace f4m_141b70cb0 {
 namespace BSResource {
-    namespace Archive2 {
-        class ReaderStream;
-    }
-}
-
-// src: RTTI (slot 19 of BSResource::Archive2::ReaderStream's vtable); the function's name is not known. It returns true.
-bool FUN_141b70cb0(BSResource::Archive2::ReaderStream* object)
+namespace Archive2 {
+// src: PC_PDB_2019 0x141b70cb0
+bool ReaderStream::DoGetIsFromArchive() const
 {
     return true;
 }
-}   // namespace f4m_141b70cb0
+}
+}
 
 // @f4 0x141b70ed0
 namespace f4m_141b70ed0 {

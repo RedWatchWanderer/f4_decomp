@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdarg.h>
 #include <new>
+#include "Scaleform_Log.h"
 
 // @f4 0x1421af570
 namespace f4m_1421af570 {
@@ -374,14 +375,19 @@ Log* Log::GetDefaultLog()
 }   // namespace f4m_1421afa50
 
 // @f4 0x1421afab0
-namespace f4m_1421afab0 {
-extern void* DAT_14657e448;
+namespace Scaleform {
+class Log;
+}
 
-void* FUN_1421afab0()
+extern Scaleform::Log* volatile DAT_14657e448;   // Scaleform::SF_GlobalLog
+
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421afab0
+Log* Log::GetGlobalLog()
 {
     return DAT_14657e448;
 }
-}   // namespace f4m_1421afab0
+}
 
 // @f4 0x1421afac0
 namespace f4m_1421afac0 {

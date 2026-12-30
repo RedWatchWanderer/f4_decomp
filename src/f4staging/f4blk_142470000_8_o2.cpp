@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_RQEmitBuffer.h"
+#include "Scaleform_Render_TextEmitBuffer.h"
+#include "Scaleform_Render_TextMeshProvider.h"
 
 // @f4 0x142478010
 namespace f4m_142478010 {
@@ -273,13 +276,15 @@ void Owner::FUN_1424781d0(const void* key, DrawContext* context)
 }   // namespace f4m_1424781d0
 
 // @f4 0x142478210
-namespace f4m_142478210 {
-struct Obj {
-    void* m_value;
-};
-
-void FUN_142478210(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_142478210
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142478210
+void TextEmitBuffer::EndEmitting()
+{
+    pItem = NULL;
+}
+}
+}
 
 // @f4 0x142478220
 namespace f4m_142478220 {
@@ -303,14 +308,15 @@ uint64_t FUN_142478230(uint64_t arg1)
 }   // namespace f4m_142478230
 
 // @f4 0x142478240
-namespace f4m_142478240 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
-};
-
-void* FUN_142478240(Obj* self) { return self->m_value; }
-}   // namespace f4m_142478240
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142478240
+TextPrimitiveBundle* TextMeshProvider::GetBundle() const
+{
+    return pBundle;
+}
+}
+}
 
 // @f4 0x142478250
 namespace f4m_142478250 {
@@ -369,37 +375,15 @@ void FUN_1424782c0(void)
 }   // namespace f4m_1424782c0
 
 // @f4 0x1424782d0
-namespace f4m_1424782d0 {
-// Object whose only known field is the 64-bit counter at 0x88.
-struct Unk1424782d0 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    unsigned __int64 unk88;
-};
-
-static_assert(offsetof(Unk1424782d0, unk88) == 0x88, "counter must sit at 0x88");
-
-// Increments the counter at 0x88.
-void FUN_1424782d0(Unk1424782d0* object)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424782d0
+void TextMeshProvider::Pin()
 {
-    ++object->unk88;
+    ++PinCount;
 }
-}   // namespace f4m_1424782d0
+}
+}
 
 // @f4 0x1424782e0
 namespace f4m_1424782e0 {

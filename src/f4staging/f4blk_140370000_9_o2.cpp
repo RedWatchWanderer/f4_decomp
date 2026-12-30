@@ -7,6 +7,9 @@
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BGSDirectionalAmbientLightingColors.h"
+#include "BGSLightingTemplate.h"
+#include "INTERIOR_DATA.h"
 
 // @f4 0x140379000
 namespace f4m_140379000 {
@@ -64,24 +67,11 @@ float Unknown140379040::FUN_140379040() const
 }   // namespace f4m_140379040
 
 // @f4 0x140379050
-namespace f4m_140379050 {
-// Stand-in for the object whose length field this setter writes.
-struct LengthOwner50
+// src: PC_PDB_2019 0x140379050
+void BGSLightingTemplate::SetDataFogNearPlane(float afVal)
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
-    uint32_t unk28; // 28
-    float length;   // 2C
-};
-
-void FUN_140379050(LengthOwner50* owner, float length)
-{
-    owner->length = length;
+    Data.fFogNear = afVal;
 }
-}   // namespace f4m_140379050
 
 // @f4 0x140379060
 namespace f4m_140379060 {
@@ -107,18 +97,11 @@ float Unknown140379060::FUN_140379060() const
 }   // namespace f4m_140379060
 
 // @f4 0x140379070
-namespace f4m_140379070 {
-struct Self140379070 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x30
-void FUN_140379070(Self140379070* self, float value)
+// src: PC_PDB_2019 0x140379070
+void BGSLightingTemplate::SetDataFogFarPlane(float afVal)
 {
-    self->value = value;
+    Data.fFogFar = afVal;
 }
-}   // namespace f4m_140379070
 
 // @f4 0x140379080
 namespace f4m_140379080 {
@@ -154,18 +137,11 @@ float Unknown140379080::FUN_140379080() const
 }   // namespace f4m_140379080
 
 // @f4 0x140379090
-namespace f4m_140379090 {
-struct Self140379090 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int f078;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x7c
-void FUN_140379090(Self140379090* self, float value)
+// src: PC_PDB_2019 0x140379090
+void BGSLightingTemplate::SetDataFogHeightMid(float afVal)
 {
-    self->value = value;
+    Data.fFogHeightMid = afVal;
 }
-}   // namespace f4m_140379090
 
 // @f4 0x1403790a0
 namespace f4m_1403790a0 {
@@ -242,46 +218,25 @@ float Unknown140379100::FUN_140379100() const
 }   // namespace f4m_140379100
 
 // @f4 0x140379110
-namespace f4m_140379110 {
-struct Self140379110 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int f040;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x44
-void FUN_140379110(Self140379110* self, float value)
+// src: PC_PDB_2019 0x140379110
+void BGSLightingTemplate::SetDataFogPower(float afVal)
 {
-    self->value = value;
+    Data.fFogPower = afVal;
 }
-}   // namespace f4m_140379110
 
 // @f4 0x140379120
-namespace f4m_140379120 {
-struct Self140379120 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int f068;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x6c
-float FUN_140379120(Self140379120* self)
+// src: PC_PDB_2019 0x140379120
+float BGSLightingTemplate::GetDataFogClamp()
 {
-    return self->value;
+    return Data.fFogClamp;
 }
-}   // namespace f4m_140379120
 
 // @f4 0x140379130
-namespace f4m_140379130 {
-struct Self140379130 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int f068;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x6c
-void FUN_140379130(Self140379130* self, float value)
+// src: PC_PDB_2019 0x140379130
+void BGSLightingTemplate::SetDataFogClamp(float afVal)
 {
-    self->value = value;
+    Data.fFogClamp = afVal;
 }
-}   // namespace f4m_140379130
 
 // @f4 0x140379140
 namespace f4m_140379140 {
@@ -302,88 +257,46 @@ void FUN_140379150(void* self, float value)
 }   // namespace f4m_140379150
 
 // @f4 0x140379160
-namespace f4m_140379160 {
-struct Self140379160 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x40
-float FUN_140379160(Self140379160* self)
+// src: PC_PDB_2019 0x140379160
+float BGSLightingTemplate::GetDataClipDist()
 {
-    return self->value;
+    return Data.fClipDist;
 }
-}   // namespace f4m_140379160
 
 // @f4 0x140379170
-namespace f4m_140379170 {
-struct Self140379170 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x40
-void FUN_140379170(Self140379170* self, float value)
+// src: PC_PDB_2019 0x140379170
+void BGSLightingTemplate::SetDataClipDist(float afVal)
 {
-    self->value = value;
+    Data.fClipDist = afVal;
 }
-}   // namespace f4m_140379170
 
 // @f4 0x140379180
-namespace f4m_140379180 {
-struct Self140379180 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x70
-float FUN_140379180(Self140379180* self)
+// src: PC_PDB_2019 0x140379180
+float BGSLightingTemplate::GetDataLightFadeStart()
 {
-    return self->value;
+    return Data.fLightFadeStart;
 }
-}   // namespace f4m_140379180
 
 // @f4 0x140379190
-namespace f4m_140379190 {
-struct Self140379190 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x70
-void FUN_140379190(Self140379190* self, float value)
+// src: PC_PDB_2019 0x140379190
+void BGSLightingTemplate::SetDataLightFadeStart(float afVal)
 {
-    self->value = value;
+    Data.fLightFadeStart = afVal;
 }
-}   // namespace f4m_140379190
 
 // @f4 0x1403791a0
-namespace f4m_1403791a0 {
-struct Self1403791a0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int f070;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x74
-float FUN_1403791a0(Self1403791a0* self)
+// src: PC_PDB_2019 0x1403791a0
+float BGSLightingTemplate::GetDataLightFadeEnd()
 {
-    return self->value;
+    return Data.fLightFadeEnd;
 }
-}   // namespace f4m_1403791a0
 
 // @f4 0x1403791b0
-namespace f4m_1403791b0 {
-struct Self1403791b0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int f070;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x74
-void FUN_1403791b0(Self1403791b0* self, float value)
+// src: PC_PDB_2019 0x1403791b0
+void BGSLightingTemplate::SetDataLightFadeEnd(float afVal)
 {
-    self->value = value;
+    Data.fLightFadeEnd = afVal;
 }
-}   // namespace f4m_1403791b0
 
 // @f4 0x1403791c0
 namespace f4m_1403791c0 {
@@ -844,18 +757,11 @@ int FUN_140379920(const int* elements, int index)
 }   // namespace f4m_140379920
 
 // @f4 0x140379930
-namespace f4m_140379930 {
-struct Self140379930 {
-    void* f000; void* f008; void* f010; int f018;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x1c
-float FUN_140379930(Self140379930* self)
+// src: PC_PDB_2019 0x140379930
+float BGSDirectionalAmbientLightingColors::QFresnel() const
 {
-    return self->value;
+    return fFresnelPower;
 }
-}   // namespace f4m_140379930
 
 // @f4 0x140379940
 namespace f4m_140379940 {

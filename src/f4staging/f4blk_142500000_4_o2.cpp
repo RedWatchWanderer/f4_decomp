@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "MovementAgentPathFollowerStandard.h"
 
 // @f4 0x142504010
 namespace f4m_142504010 {
@@ -843,21 +844,18 @@ void* FUN_1425049a0()
 }   // namespace f4m_1425049a0
 
 // @f4 0x142504a00
-namespace f4m_142504a00 {
-unsigned char FUN_142504a00()
+// src: PC_PDB_2019 0x142504a00
+unsigned char MovementAgentPathFollowerStandard::GetAgentSaveType() const
 {
     return 13;
 }
-}   // namespace f4m_142504a00
 
 // @f4 0x142504a10
-namespace f4m_142504a10 {
-// Returns a small constant tag.
-unsigned char FUN_142504a10()
+// src: PC_PDB_2019 0x142504a10
+unsigned char MovementAgentPathFollowerStandard::QClassAgentSaveType()
 {
     return 0x0D;
 }
-}   // namespace f4m_142504a10
 
 // @f4 0x142504a20
 namespace f4m_142504a20 {

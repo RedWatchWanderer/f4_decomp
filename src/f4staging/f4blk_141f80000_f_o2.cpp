@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
+#include "hclTransitionConstraintSet.h"
 
 // @f4 0x141f8f040
 namespace f4m_141f8f040 {
@@ -629,14 +630,11 @@ unsigned char* FUN_141f8f720(const void* context, unsigned char* value)
 }   // namespace f4m_141f8f720
 
 // @f4 0x141f8f730
-namespace f4m_141f8f730 {
-class hclTransitionConstraintSet;
-
-unsigned int FUN_141f8f730(const hclTransitionConstraintSet*)
+// src: PC_PDB_2019 0x141f8f730
+unsigned int hclTransitionConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f8f730
 
 // @f4 0x141f8f740
 namespace f4m_141f8f740 {

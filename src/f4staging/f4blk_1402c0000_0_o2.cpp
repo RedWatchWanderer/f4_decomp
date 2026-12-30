@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSDismember_BSShaderDismembermentExtraData.h"
+#include "BSDismembermentLimbExtraData.h"
+#include "BSShaderMaterialExtraData.h"
 
 // @f4 0x1402c0060
 namespace f4m_1402c0060 {
@@ -416,40 +419,39 @@ void FUN_1402c07a0(EntrySlots* slots, uint32_t first, uint32_t end)
 }   // namespace f4m_1402c07a0
 
 // @f4 0x1402c0830
-namespace f4m_1402c0830 {
-// src: reasoned name
+class BSDismembermentLimbExtraData;
+extern const BSFixedString DAT_1458e2a00;   // BSDismembermentLimbExtraData::sTag
 
-extern unsigned char DAT_1458e2a00[];
-
-void* FUN_1402c0830()
+// src: PC_PDB_2019 0x1402c0830
+const BSFixedString& BSDismembermentLimbExtraData::Tag()
 {
     return DAT_1458e2a00;
 }
-}   // namespace f4m_1402c0830
 
 // @f4 0x1402c0840
-namespace f4m_1402c0840 {
-// src: reasoned name
+namespace BSDismember {
+class BSShaderDismembermentExtraData;
+}
 
-extern unsigned char DAT_146723118[];
+extern const BSFixedString DAT_146723118;   // BSDismember::BSShaderDismembermentExtraData::sTag
 
-void* FUN_1402c0840()
+namespace BSDismember {
+// src: PC_PDB_2019 0x1402c0840
+const BSFixedString& BSShaderDismembermentExtraData::Tag()
 {
     return DAT_146723118;
 }
-}   // namespace f4m_1402c0840
+}
 
 // @f4 0x1402c0850
-namespace f4m_1402c0850 {
-// src: reasoned name
+class BSShaderMaterialExtraData;
+extern const BSFixedString DAT_146723138;   // BSShaderMaterialExtraData::TagS
 
-extern unsigned char DAT_146723138[];
-
-void* FUN_1402c0850()
+// src: PC_PDB_2019 0x1402c0850
+const BSFixedString& BSShaderMaterialExtraData::Tag()
 {
     return DAT_146723138;
 }
-}   // namespace f4m_1402c0850
 
 // @f4 0x1402c09b0
 namespace f4m_1402c09b0 {

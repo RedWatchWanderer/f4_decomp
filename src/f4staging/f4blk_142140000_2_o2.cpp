@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_Renderer2D.h"
+#include "Scaleform_Render_Renderer2DImpl.h"
 
 // @f4 0x142142040
 namespace f4m_142142040 {
@@ -238,40 +240,26 @@ void FUN_142142230(Object* apArg1)
 }   // namespace f4m_142142230
 
 // @f4 0x142142240
-namespace f4m_142142240 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142142240
+void Renderer2D::EndDisplay()
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void FUN_142324b60(void*);
-
-void FUN_142142240(Object* apArg1)
-{
-    FUN_142324b60(apArg1->m10);
+    pImpl->EndDisplay();
 }
-}   // namespace f4m_142142240
+}
+}
 
 // @f4 0x142142250
-namespace f4m_142142250 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142142250
+void Renderer2D::EndFrame()
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void FUN_142324b90(void*);
-
-void FUN_142142250(Object* apArg1)
-{
-    FUN_142324b90(apArg1->m10);
+    pImpl->EndFrame();
 }
-}   // namespace f4m_142142250
+}
+}
 
 // @f4 0x142142260
 namespace f4m_142142260 {
@@ -347,22 +335,15 @@ void FUN_142142270(Object* apArg1)
 }   // namespace f4m_142142270
 
 // @f4 0x142142280
-namespace f4m_142142280 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142142280
+void Renderer2D::FinishFrame()
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void FUN_142324ee0(void*);
-
-void FUN_142142280(Object* apArg1)
-{
-    FUN_142324ee0(apArg1->m10);
+    pImpl->FinishFrame();
 }
-}   // namespace f4m_142142280
+}
+}
 
 // @f4 0x142142290
 namespace f4m_142142290 {

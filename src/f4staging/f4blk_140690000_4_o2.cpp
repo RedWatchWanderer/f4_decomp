@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSSpinLock.h"
+#include "BSTreeManager.h"
 
 // @f4 0x140694050
 namespace f4m_140694050 {
@@ -639,13 +640,9 @@ BSTreeManager_140694e90::BSTreeManager_140694e90() : pICamera(0)
 }   // namespace f4m_140694e90
 
 // @f4 0x140694ff0
-namespace f4m_140694ff0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void FUN_140694ff0(UnkObject* self, void* value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x140694ff0
+void BSTreeManager::SetCullingCamera(BSTreeManager::IQueryCullingCamera* apICamera)
+{
+    pICamera = apICamera;
 }
-}   // namespace f4m_140694ff0
+

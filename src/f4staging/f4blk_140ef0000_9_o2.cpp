@@ -945,36 +945,67 @@ void FUN_140ef9d60(ObjectLists* lists, ListedObject* object)
 
 // @f4 0x140ef9f00
 namespace f4m_140ef9f00 {
-class PlayerCharacter;
+class bhkCharacterController;
 
-// src: RTTI (slot 210 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140ef9f00(PlayerCharacter* object)
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+protected:
+    virtual void UpdateCharacterControllerSimulationSettings(bhkCharacterController&);   // slot 210 in the game
+};
+
+// src: PC_PDB_2019 0x140ef9f00
+void PlayerCharacter::UpdateCharacterControllerSimulationSettings(bhkCharacterController&)
 {
 }
 }   // namespace f4m_140ef9f00
 
 // @f4 0x140ef9f10
 namespace f4m_140ef9f10 {
-class PlayerCharacter;
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    virtual void UpdateCombat();   // slot 255 in the game
+};
 
-// src: RTTI (slot 255 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140ef9f10(PlayerCharacter* object)
+// src: PC_PDB_2019 0x140ef9f10
+void PlayerCharacter::UpdateCombat()
 {
 }
 }   // namespace f4m_140ef9f10
 
 // @f4 0x140ef9f20
 namespace f4m_140ef9f20 {
-// Does nothing (an empty override or callback).
-void FUN_140ef9f20()
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+protected:
+    virtual void UpdateCombatControllerSettings();   // slot 294 in the game
+};
+
+// src: PC_PDB_2019 0x140ef9f20
+void PlayerCharacter::UpdateCombatControllerSettings()
 {
 }
 }   // namespace f4m_140ef9f20
 
 // @f4 0x140ef9f30
 namespace f4m_140ef9f30 {
-// Does nothing (an empty override or callback).
-void FUN_140ef9f30()
+class bhkCharacterController;
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+protected:
+    virtual void UpdateFadeSettings(bhkCharacterController*);   // slot 295 in the game
+};
+
+// src: PC_PDB_2019 0x140ef9f30
+void PlayerCharacter::UpdateFadeSettings(bhkCharacterController*)
 {
 }
 }   // namespace f4m_140ef9f30

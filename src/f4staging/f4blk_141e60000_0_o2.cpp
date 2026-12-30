@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "hclBoneSpaceSkinPOperator.h"
 
 // @f4 0x141e60060
 namespace f4m_141e60060 {
@@ -51,14 +52,11 @@ _141e60060_Op::_141e60060_Op() : _141e60060_Mid(0x12) {
 }   // namespace f4m_141e60060
 
 // @f4 0x141e60190
-namespace f4m_141e60190 {
-class hclBoneSpaceSkinPOperator;
-
-unsigned int FUN_141e60190(const hclBoneSpaceSkinPOperator*)
+// src: PC_PDB_2019 0x141e60190
+unsigned int hclBoneSpaceSkinPOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e60190
 
 // @f4 0x141e601a0
 namespace f4m_141e601a0 {

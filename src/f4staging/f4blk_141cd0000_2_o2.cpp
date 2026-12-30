@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSCuller.h"
+#include "BSCullingGroup.h"
 
 // @f4 0x141cd2540
 namespace f4m_141cd2540 {
@@ -599,14 +601,11 @@ unsigned char FUN_141cd2bb0(void* self, void* a2)
 }   // namespace f4m_141cd2bb0
 
 // @f4 0x141cd2bc0
-namespace f4m_141cd2bc0 {
-struct Obj {
-    char m_pad_0x0[0x160];
-    void* m_value;
-};
-
-void* FUN_141cd2bc0(Obj* self) { return self->m_value; }
-}   // namespace f4m_141cd2bc0
+// src: PC_PDB_2019 0x141cd2bc0
+const NiCamera* BSCullingGroup::QCamera() const
+{
+    return pCamera;
+}
 
 // @f4 0x141cd2bd0
 namespace f4m_141cd2bd0 {
@@ -900,14 +899,11 @@ int FUN_141cd2d00(const UnknownRecord* record)
 }   // namespace f4m_141cd2d00
 
 // @f4 0x141cd2d10
-namespace f4m_141cd2d10 {
-struct Obj {
-    char m_pad[0x3a68];
-    int m_value;
-};
-
-int FUN_141cd2d10(Obj* self) { return self->m_value; }
-}   // namespace f4m_141cd2d10
+// src: PC_PDB_2019 0x141cd2d10
+unsigned int BSCuller::QSize() const
+{
+    return uiSize;
+}
 
 // @f4 0x141cd2d20
 namespace f4m_141cd2d20 {

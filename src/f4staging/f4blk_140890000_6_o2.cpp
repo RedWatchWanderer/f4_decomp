@@ -962,17 +962,20 @@ void FUN_140896e70(Obj* self, int a) { FUN_142936d38(self->m_arr, 0, a); }
 
 // @f4 0x140896e80
 namespace f4m_140896e80 {
-// src: reasoned name. A pair of floats.
-struct FloatPair {
-    float first;   // 00
-    float second;  // 04
+class AITimer
+{
+public:
+    void Clear();
+
+    float fStartTime;   // 0x0
+    float fTargetTime;   // 0x4
 };
 
-// src: reasoned name. Sets both floats to -FLT_MAX.
-void FUN_140896e80(FloatPair* pair)
+// src: PC_PDB_2019 0x140896e80
+void AITimer::Clear()
 {
-    pair->first = -FLT_MAX;
-    pair->second = -FLT_MAX;
+    fStartTime = -FLT_MAX;
+    fTargetTime = -FLT_MAX;
 }
 }   // namespace f4m_140896e80
 

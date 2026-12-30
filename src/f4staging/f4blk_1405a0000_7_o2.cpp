@@ -7,6 +7,9 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "FACTION_CRIME_DATA.h"
+#include "FACTION_DATA.h"
+#include "TESFaction.h"
 
 // @f4 0x1405a7020
 namespace f4m_1405a7020 {
@@ -995,17 +998,11 @@ uint32_t Object_1405a7c40::FUN_1405a7c40() const
 }   // namespace f4m_1405a7c40
 
 // @f4 0x1405a7c50
-namespace f4m_1405a7c50 {
-struct Object {
-    uint8_t pad0[0x80];
-    void* field;
-};
-
-void* FUN_1405a7c50(Object* obj)
+// src: PC_PDB_2019 0x1405a7c50
+BGSListForm* TESFaction::QCrimeGroup() const
 {
-    return obj->field;
+    return CrimeData.pCrimeGroup;
 }
-}   // namespace f4m_1405a7c50
 
 // @f4 0x1405a7c60
 namespace f4m_1405a7c60 {
@@ -1080,28 +1077,13 @@ unsigned char FUN_1405a7c80(const Record_1405a7c80* record)
 }   // namespace f4m_1405a7c80
 
 // @f4 0x1405a7c90
-namespace f4m_1405a7c90 {
-struct FlagsHolder1405a7c90 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    uint32_t flags;
-};
-
-bool FUN_1405a7c90(const FlagsHolder1405a7c90* self)
+// src: PC_PDB_2019 0x1405a7c90
+bool TESFaction::QIgnoreStealing() const
 {
-    if ((self->flags >> 9) & 1) return true;
+    if ((data.iFlags >> 9) & 1)
+        return true;
     return false;
 }
-}   // namespace f4m_1405a7c90
 
 // @f4 0x1405a7ca0
 namespace f4m_1405a7ca0 {

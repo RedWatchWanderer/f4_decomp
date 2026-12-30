@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "Scaleform_Render_Text_LineBuffer.h"
+#include "Scaleform_Render_Text_LineBufferGeometry.h"
 
 // @f4 0x1423eb0f0
 namespace f4m_1423eb0f0 {
@@ -1322,58 +1324,32 @@ void GArr::FUN_1423eb930(void* alloc, size_t newSize) {
 }   // namespace f4m_1423eb930
 
 // @f4 0x1423ebdc0
-namespace f4m_1423ebdc0 {
-struct ValueObject
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1423ebdc0
+void LineBuffer::SetFirstVisibleLine(unsigned int line)
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t value;      // 0x20
-    uint32_t unk24;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint8_t changed;     // 0x44
-};
-
-// Stores a new value and records that it changed.
-void FUN_1423ebdc0(ValueObject* object, uint32_t value)
-{
-    uint32_t* valueSlot = &object->value;
-    *valueSlot = value;
-    object->changed |= 1;
+    uint32_t* valueSlot = &Geom.FirstVisibleLinePos;
+    *valueSlot = line;
+    Geom.Flags |= 1;
 }
-}   // namespace f4m_1423ebdc0
+}
+}
+}
 
 // @f4 0x1423ebdd0
-namespace f4m_1423ebdd0 {
-struct Record_1423ebdd0
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1423ebdd0
+void LineBuffer::SetHScrollOffset(unsigned int offset)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-};
-void FUN_1423ebdd0(Record_1423ebdd0* record, int value)
-{
-    record->unk40 = value;
+    Geom.HScrollOffset = offset;
 }
-}   // namespace f4m_1423ebdd0
+}
+}
+}
 
 // @f4 0x1423ebde0
 namespace f4m_1423ebde0 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "QueuedReference.h"
 
 // @f4 0x1400e1150
 namespace f4m_1400e1150 {
@@ -204,12 +205,10 @@ void FUN_1400e14e0(Object* apArg1)
 }   // namespace f4m_1400e14e0
 
 // @f4 0x1400e14f0
-namespace f4m_1400e14f0 {
-// Does nothing (an empty override or callback).
-void FUN_1400e14f0()
+// src: PC_PDB_2019 0x1400e14f0
+void QueuedReference::FinishAttach()
 {
 }
-}   // namespace f4m_1400e14f0
 
 // @f4 0x1400e1f90
 namespace f4m_1400e1f90 {

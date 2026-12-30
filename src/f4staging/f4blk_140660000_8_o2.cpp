@@ -424,9 +424,16 @@ void* FUN_140668690()
 
 // @f4 0x140668770
 namespace f4m_140668770 {
-extern float DAT_143733350;
+extern float DAT_143733350;   // the value of the setting fSpeechDelay
 
-float FUN_140668770()
+class BSFaceGenAnimationData
+{
+public:
+    static float GetSpeechDelay();
+};
+
+// src: PC_PDB_2019 0x140668770
+float BSFaceGenAnimationData::GetSpeechDelay()
 {
     return DAT_143733350;
 }

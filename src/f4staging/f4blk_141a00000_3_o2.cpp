@@ -527,15 +527,18 @@ namespace hkbInternal
 }   // namespace f4m_141a033e0
 
 // @f4 0x141a03410
-namespace f4m_141a03410 {
-void FUN_141a03df0();
-
-void FUN_141a03410(void)
-{
-    FUN_141a03df0();
-    return;
+namespace hkbInternal {
+struct lua_State;
+const char* hksi_lua_pushvfstring(lua_State*, const char*, char*);
 }
-}   // namespace f4m_141a03410
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03410
+const char* lua_pushvfstring(lua_State* s, const char* fmt, char* argp)
+{
+    return hksi_lua_pushvfstring(s, fmt, argp);
+}
+}
 
 // @f4 0x141a03420
 namespace f4m_141a03420 {
@@ -672,15 +675,19 @@ void FUN_141a034b0(void)
 }   // namespace f4m_141a034b0
 
 // @f4 0x141a034c0
-namespace f4m_141a034c0 {
-void FUN_141a044f0();
-
-void FUN_141a034c0(void)
-{
-    FUN_141a044f0();
-    return;
+namespace hkbInternal {
+class HksStateSettings;
+struct lua_State;
+lua_State* hksi_hks_newstate(const HksStateSettings& settings);
 }
-}   // namespace f4m_141a034c0
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a034c0
+lua_State* hks_newstate(const HksStateSettings& settings)
+{
+    return hksi_hks_newstate(settings);
+}
+}
 
 // @f4 0x141a034d0
 namespace f4m_141a034d0 {
@@ -713,15 +720,18 @@ namespace hkbInternal
 }   // namespace f4m_141a034e0
 
 // @f4 0x141a034f0
-namespace f4m_141a034f0 {
-void FUN_141a04a10();
-
-void FUN_141a034f0(void)
-{
-    FUN_141a04a10();
-    return;
+namespace hkbInternal {
+struct lua_State;
+void hksi_hks_graphheap(lua_State* s, const char* filename);
 }
-}   // namespace f4m_141a034f0
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a034f0
+void hks_graphheap(lua_State* s, const char* filename)
+{
+    hksi_hks_graphheap(s, filename);
+}
+}
 
 // @f4 0x141a03500
 namespace f4m_141a03500 {
@@ -750,26 +760,32 @@ void FUN_141a03510(void)
 }   // namespace f4m_141a03510
 
 // @f4 0x141a03520
-namespace f4m_141a03520 {
-void FUN_141a04ae0();
-
-void FUN_141a03520(void)
-{
-    FUN_141a04ae0();
-    return;
+namespace hkbInternal {
+struct lua_State;
+int hksi_lua_gethookcount(lua_State* s);
 }
-}   // namespace f4m_141a03520
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03520
+int lua_gethookcount(lua_State* s)
+{
+    return hksi_lua_gethookcount(s);
+}
+}
 
 // @f4 0x141a03530
-namespace f4m_141a03530 {
-void FUN_141a04af0();
-
-void FUN_141a03530(void)
-{
-    FUN_141a04af0();
-    return;
+namespace hkbInternal {
+struct lua_State;
+int hksi_lua_gethookmask(lua_State* s);
 }
-}   // namespace f4m_141a03530
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03530
+int lua_gethookmask(lua_State* s)
+{
+    return hksi_lua_gethookmask(s);
+}
+}
 
 // @f4 0x141a03540
 namespace f4m_141a03540 {
@@ -877,15 +893,19 @@ namespace hkbInternal
 }   // namespace f4m_141a035a0
 
 // @f4 0x141a035b0
-namespace f4m_141a035b0 {
-void FUN_141a05240();
-
-void FUN_141a035b0(void)
-{
-    FUN_141a05240();
-    return;
+namespace hkbInternal {
+struct lua_State;
+enum HksError : int;
+int hksi_hks_error(lua_State* s, HksError errorCode);
 }
-}   // namespace f4m_141a035b0
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a035b0
+int hks_error(lua_State* s, HksError errorCode)
+{
+    return hksi_hks_error(s, errorCode);
+}
+}
 
 // @f4 0x141a035c0
 namespace f4m_141a035c0 {
@@ -899,26 +919,38 @@ void FUN_141a035c0(void)
 }   // namespace f4m_141a035c0
 
 // @f4 0x141a035d0
-namespace f4m_141a035d0 {
-void FUN_141a05350();
-
-void FUN_141a035d0(void)
-{
-    FUN_141a05350();
-    return;
+namespace hkbInternal {
+struct lua_State;
+void hksi_hks_setfname(lua_State* s, const char* name);
 }
-}   // namespace f4m_141a035d0
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a035d0
+void hks_setfname(lua_State* s, const char* name)
+{
+    hksi_hks_setfname(s, name);
+}
+}
 
 // @f4 0x141a035e0
-namespace f4m_141a035e0 {
-void FUN_141a05480();
-
-void FUN_141a035e0(void)
-{
-    FUN_141a05480();
-    return;
+namespace hkbInternal {
+namespace hks {
+struct HksGcWeights;
 }
-}   // namespace f4m_141a035e0
+}
+
+namespace hkbInternal {
+struct lua_State;
+void hksi_hks_setgcweights(lua_State* s, const hks::HksGcWeights& weights);
+}
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a035e0
+void hks_setgcweights(lua_State* s, const hks::HksGcWeights& weights)
+{
+    hksi_hks_setgcweights(s, weights);
+}
+}
 
 // @f4 0x141a035f0
 namespace f4m_141a035f0 {
@@ -932,81 +964,102 @@ void FUN_141a035f0(void)
 }   // namespace f4m_141a035f0
 
 // @f4 0x141a03600
-namespace f4m_141a03600 {
-void FUN_141a05410();
-
-void FUN_141a03600(void)
-{
-    FUN_141a05410();
-    return;
+namespace hkbInternal {
+struct lua_State;
+int hksi_hks_debugprint(lua_State* s, int num);
 }
-}   // namespace f4m_141a03600
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03600
+int hks_debugprint(lua_State* s, int num)
+{
+    return hksi_hks_debugprint(s, num);
+}
+}
 
 // @f4 0x141a03610
-namespace f4m_141a03610 {
-void FUN_141a05470();
-
-void FUN_141a03610(void)
-{
-    FUN_141a05470();
-    return;
+namespace hkbInternal {
+struct lua_State;
+int hksi_hks_debugbreakpoint(lua_State* s, const char* message);
 }
-}   // namespace f4m_141a03610
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03610
+int hks_debugbreakpoint(lua_State* s, const char* message)
+{
+    return hksi_hks_debugbreakpoint(s, message);
+}
+}
 
 // @f4 0x141a03620
-namespace f4m_141a03620 {
-void FUN_141a054b0();
-
-void FUN_141a03620(void)
-{
-    FUN_141a054b0();
-    return;
+namespace hkbInternal {
+struct lua_State;
+const char* hksi_hks_structname(lua_State* s, int index);
 }
-}   // namespace f4m_141a03620
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03620
+const char* hks_structname(lua_State* s, int index)
+{
+    return hksi_hks_structname(s, index);
+}
+}
 
 // @f4 0x141a03630
-namespace f4m_141a03630 {
-void FUN_141a05530();
-
-void FUN_141a03630(void)
-{
-    FUN_141a05530();
-    return;
+namespace hkbInternal {
+struct lua_State;
+int hksi_hks_structid(lua_State* s, int index);
 }
-}   // namespace f4m_141a03630
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03630
+int hks_structid(lua_State* s, int index)
+{
+    return hksi_hks_structid(s, index);
+}
+}
 
 // @f4 0x141a03640
-namespace f4m_141a03640 {
-void FUN_141a05630();
-
-void FUN_141a03640(void)
-{
-    FUN_141a05630();
-    return;
+namespace hkbInternal {
+struct lua_State;
+void hksi_hks_newstruct(lua_State*, const char*, int);
 }
-}   // namespace f4m_141a03640
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03640
+void hks_newstruct(lua_State* s, const char* protoName, int structId)
+{
+    hksi_hks_newstruct(s, protoName, structId);
+}
+}
 
 // @f4 0x141a03650
-namespace f4m_141a03650 {
-void FUN_141a05920();
-
-void FUN_141a03650(void)
-{
-    FUN_141a05920();
-    return;
+namespace hkbInternal {
+struct lua_State;
+void hksi_hksL_checkstruct(lua_State* s, int narg, const char* protoName, int structId);
 }
-}   // namespace f4m_141a03650
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03650
+void hksL_checkstruct(lua_State* s, int narg, const char* protoName, int structId)
+{
+    hksi_hksL_checkstruct(s, narg, protoName, structId);
+}
+}
 
 // @f4 0x141a03660
-namespace f4m_141a03660 {
-void FUN_141a05a90();
-
-void FUN_141a03660(void)
-{
-    FUN_141a05a90();
-    return;
+namespace hkbInternal {
+struct lua_State;
+void hksi_hks_combine(lua_State*, int, const char*);
 }
-}   // namespace f4m_141a03660
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a03660
+void hks_combine(lua_State* s, int numFuncs, const char* source)
+{
+    hksi_hks_combine(s, numFuncs, source);
+}
+}
 
 // @f4 0x141a03670
 namespace f4m_141a03670 {
@@ -1279,14 +1332,19 @@ void FUN_141a038c0(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_141a038c0
 
 // @f4 0x141a038d0
-namespace f4m_141a038d0 {
-void FUN_141a05240(void*, unsigned int);
-
-void FUN_141a038d0(void* apArg1)
-{
-    FUN_141a05240(apArg1, 0xffffff9c);
+namespace hkbInternal {
+struct lua_State;
+enum HksError : int;
+int hksi_hks_error(lua_State* s, HksError errorCode);
 }
-}   // namespace f4m_141a038d0
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a038d0
+int hksi_lua_error(lua_State* s)
+{
+    return hksi_hks_error(s, static_cast<HksError>(0xffffff9c));
+}
+}
 
 // @f4 0x141a038e0
 namespace f4m_141a038e0 {

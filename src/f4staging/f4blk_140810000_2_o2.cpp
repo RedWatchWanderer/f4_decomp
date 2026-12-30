@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "SynchronizedAnimationSingleton.h"
 
 // @f4 0x140812330
 namespace f4m_140812330 {
@@ -349,12 +350,10 @@ void FUN_1408129a0()
 }   // namespace f4m_1408129a0
 
 // @f4 0x1408129e0
-namespace f4m_1408129e0 {
-// Does nothing (an empty override or callback).
-void FUN_1408129e0()
+// src: PC_PDB_2019 0x1408129e0
+void SynchronizedAnimationSingleton::SynchronizedAnimationCallbackImpl(hkbClipGenerator&, const hkbContext&)
 {
 }
-}   // namespace f4m_1408129e0
 
 // @f4 0x1408129f0
 namespace f4m_1408129f0 {

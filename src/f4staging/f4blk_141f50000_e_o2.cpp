@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "BSBoneSwitchGenerator.h"
+#include "hkMemoryMeshVertexBuffer.h"
 #include "havok_base.h"
 #include <stddef.h>
 
@@ -492,70 +494,11 @@ hkObj* target_141f5e580(hkObj* self, uint32_t flags) {
 }   // namespace f4m_141f5e580
 
 // @f4 0x141f5e610
-namespace f4m_141f5e610 {
-struct Record_141f5e610
+// src: PC_PDB_2019 0x141f5e610
+int hkMemoryMeshVertexBuffer::getNumVertices()
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
-    unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned __int64 unk118;
-    unsigned __int64 unk120;
-    unsigned __int64 unk128;
-    unsigned __int64 unk130;
-    unsigned __int64 unk138;
-    unsigned __int64 unk140;
-    unsigned __int64 unk148;
-    unsigned __int64 unk150;
-    unsigned __int64 unk158;
-    unsigned __int64 unk160;
-    unsigned __int64 unk168;
-    unsigned __int64 unk170;
-    unsigned __int64 unk178;
-    unsigned __int64 unk180;
-    unsigned __int64 unk188;
-    unsigned __int64 unk190;
-    unsigned __int64 unk198;
-    unsigned __int64 unk1a0;
-    unsigned __int64 unk1a8;
-    int value;
-};
-int FUN_141f5e610(const Record_141f5e610* record)
-{
-    return record->value;
+    return m_numVertices;
 }
-}   // namespace f4m_141f5e610
 
 // @f4 0x141f5e620
 namespace f4m_141f5e620 {
@@ -577,18 +520,26 @@ void FUN_141f5e620(Object* apArg1, void* apArg2)
 
 // @f4 0x141f5e630
 namespace f4m_141f5e630 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x1b5];
-    unsigned char m1b5; // +0x1b5
+public:
+    char m_bool;   // 0x0
 };
 
-
-bool FUN_141f5e630(Object* apArg1)
+class hkMemoryMeshVertexBuffer
 {
-    return (apArg1->m1b5 != 0);
+public:
+    virtual ~hkMemoryMeshVertexBuffer();
+    virtual bool isSharable();   // slot 5 in the game
+
+    char pad08[0x1ad];
+    hkBool m_isSharable;   // 0x1B5
+};
+
+// src: PC_PDB_2019 0x141f5e630
+bool hkMemoryMeshVertexBuffer::isSharable()
+{
+    return (m_isSharable.m_bool != 0);
 }
 }   // namespace f4m_141f5e630
 
@@ -940,14 +891,11 @@ void FUN_141f5ed60(unsigned __int64 auiArg0, void*, Arg2* apArg2, unsigned __int
 }   // namespace f4m_141f5ed60
 
 // @f4 0x141f5edb0
-namespace f4m_141f5edb0 {
-class BSBoneSwitchGenerator;
-
-bool FUN_141f5edb0(const BSBoneSwitchGenerator*)
+// src: PC_PDB_2019 0x141f5edb0
+bool BSBoneSwitchGenerator::canRecycleOutput() const
 {
     return false;
 }
-}   // namespace f4m_141f5edb0
 
 // @f4 0x141f5edc0
 namespace f4m_141f5edc0 {

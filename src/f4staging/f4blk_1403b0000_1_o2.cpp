@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403b1010
 namespace f4m_1403b1010 {
@@ -523,28 +524,11 @@ Child_1403b1530* Owner_1403b1530::FUN_1403b1530()
 }   // namespace f4m_1403b1530
 
 // @f4 0x1403b1690
-namespace f4m_1403b1690 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
-};
-
-void* FUN_1403b1690(UnkObject* self) {
-    return self->unk68;
+// src: PC_PDB_2019 0x1403b1690
+NavMeshArray* TESObjectCELL::GetNavMeshArray()
+{
+    return pNavMeshes;
 }
-}   // namespace f4m_1403b1690
 
 // @f4 0x1403b16a0
 namespace f4m_1403b16a0 {

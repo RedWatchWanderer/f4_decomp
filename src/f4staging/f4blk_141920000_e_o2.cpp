@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpHingeConstraintData.h"
 
 // @f4 0x14192e490
 namespace f4m_14192e490 {
@@ -467,13 +469,11 @@ void hkpHingeConstraintData::setInWorldSpace(
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x14192ec90
-namespace f4m_14192ec90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_14192ec90()
+// src: PC_PDB_2019 0x14192ec90
+int hkpHingeConstraintData::getType() const
 {
     return 1;
 }
-}   // namespace f4m_14192ec90
 
 // @f4 0x14192eca0
 namespace f4m_14192eca0 {
@@ -588,54 +588,25 @@ void hkpHingeConstraintData::setBreachImpulse(float value)
 }   // namespace f4m_14192ed50
 
 // @f4 0x14192ed60
-namespace f4m_14192ed60 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14192ed60
+float hkpHingeConstraintData::getBreachImpulse() const
 {
-    uint8_t pad0[0xd8];
-    float md8; // +0xd8
-};
-
-
-float FUN_14192ed60(Object* apArg1)
-{
-    return apArg1->md8;
+    return m_atoms.m_ballSocket.m_breachImpulse;
 }
-}   // namespace f4m_14192ed60
 
 // @f4 0x14192ed70
-namespace f4m_14192ed70 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkpHingeConstraintData
+// src: PC_PDB_2019 0x14192ed70
+void hkpHingeConstraintData::setBodyToNotify(int bodyIdx)
 {
-public:
-    uint8_t unknown008[0xcb];
-    uint8_t notifiedBodyIndex;
-
-    virtual void setBodyToNotify(int bodyIdx);
-};
-
-void FUN_14192ed70(hkpHingeConstraintData* object, int bodyIdx)
-{
-    object->notifiedBodyIndex = (uint8_t)(1 << bodyIdx);
+    m_atoms.m_ballSocket.m_bodiesToNotify = (uint8_t)(1 << bodyIdx);
 }
-}   // namespace f4m_14192ed70
 
 // @f4 0x14192ed90
-namespace f4m_14192ed90 {
-struct Object_14192ed90
+// src: PC_PDB_2019 0x14192ed90
+unsigned char hkpHingeConstraintData::getNotifiedBodyIndex() const
 {
-    uint8_t unk00[0xd3];   
-    uint8_t flags;         
-};
-
-uint32_t FUN_14192ed90(Object_14192ed90* obj)
-{
-    return obj->flags >> 1;
+    return m_atoms.m_ballSocket.m_bodiesToNotify >> 1;
 }
-}   // namespace f4m_14192ed90
 
 // @f4 0x14192eda0
 namespace f4m_14192eda0 {

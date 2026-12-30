@@ -7,6 +7,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSAudioManagerThread.h"
+#include "BSSoundInfo.h"
+#include "SoundMessageList.h"
 
 // @f4 0x141ae5100
 namespace f4m_141ae5100 {
@@ -110,19 +113,11 @@ template bool BSTArray<uint32_t, BSScrapArrayAllocator>::Insert(uint32_t aiIndex
 }   // namespace f4m_141ae5400
 
 // @f4 0x141ae5480
-namespace f4m_141ae5480 {
-// src: reasoned; two pointers
-struct Pair_141ae5480 {
-    void* first;   // 00
-    void* second;  // 08
-};
-
-// src: reasoned; true when both pointers are null. Name unknown.
-bool FUN_141ae5480(const Pair_141ae5480* pair)
+// src: PC_PDB_2019 0x141ae5480
+bool SoundMessageList::IsEmpty() const
 {
-    return pair->first == 0 && pair->second == 0;
+    return pHead == NULL && pTail == NULL;
 }
-}   // namespace f4m_141ae5480
 
 // @f4 0x141ae54a0
 namespace f4m_141ae54a0 {
@@ -222,21 +217,11 @@ uint32_t Flags::FUN_141ae5520() const
 }   // namespace f4m_141ae5520
 
 // @f4 0x141ae5530
-namespace f4m_141ae5530 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
-};
-
-unsigned int FUN_141ae5530(UnkObject* self) {
-    return self->unk25;
+// src: PC_PDB_2019 0x141ae5530
+bool BSSoundInfo::IsPaused() const
+{
+    return bIsPaused;
 }
-}   // namespace f4m_141ae5530
 
 // @f4 0x141ae5540
 namespace f4m_141ae5540 {
@@ -273,20 +258,11 @@ uint32_t Flags::FUN_141ae5550() const
 }   // namespace f4m_141ae5550
 
 // @f4 0x141ae5560
-namespace f4m_141ae5560 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-};
-
-unsigned int FUN_141ae5560(UnkObject* self) {
-    return self->unk24;
+// src: PC_PDB_2019 0x141ae5560
+bool BSSoundInfo::IsPlaying() const
+{
+    return bIsPlaying;
 }
-}   // namespace f4m_141ae5560
 
 // @f4 0x141ae5570
 namespace f4m_141ae5570 {
@@ -299,28 +275,11 @@ unsigned FUN_141ae5570(Obj* self) { return (self->m_value >> 10) & 1; }
 }   // namespace f4m_141ae5570
 
 // @f4 0x141ae5580
-namespace f4m_141ae5580 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
-    uint8_t unk61;
-};
-
-unsigned int FUN_141ae5580(UnkObject* self) {
-    return self->unk61;
+// src: PC_PDB_2019 0x141ae5580
+bool BSAudioManagerThread::IsSuspended() const
+{
+    return bSuspended;
 }
-}   // namespace f4m_141ae5580
 
 // @f4 0x141ae5590
 namespace f4m_141ae5590 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "hkProductFeatures.h"
+#include "hknpBSCustomCollisionFilter.h"
+#include "hknpCollisionQueryType.h"
 
 // @f4 0x141d8b5b0
 namespace f4m_141d8b5b0 {
@@ -75,13 +78,11 @@ void FUN_141d8b6a0(Object* object, int index, uint64_t value)
 }   // namespace f4m_141d8b6a0
 
 // @f4 0x141d8b840
-namespace f4m_141d8b840 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141d8b840()
+// src: PC_PDB_2019 0x141d8b840
+bool hknpBSCustomCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const
 {
     return true;
 }
-}   // namespace f4m_141d8b840
 
 // @f4 0x141d8b850
 namespace f4m_141d8b850 {
@@ -455,9 +456,8 @@ void* DeletebhkCollisionFilter(void* object, uint32_t flags) {
 }   // namespace f4m_141d8bae0
 
 // @f4 0x141d8bbc0
-namespace f4m_141d8bbc0 {
-// Does nothing (an empty override or callback).
-void FUN_141d8bbc0()
+// src: PC_PDB_2019 0x141d8bbc0
+void hkProductFeatures::initialize()
 {
 }
-}   // namespace f4m_141d8bbc0
+

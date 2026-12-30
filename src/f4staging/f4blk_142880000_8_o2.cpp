@@ -4,6 +4,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSEffectShader.h"
 
 // @f4 0x1428887a0
 namespace f4m_1428887a0 {
@@ -78,34 +79,29 @@ void FUN_1428887a0(const void* shader, unsigned int flags, char* name, unsigned 
 }   // namespace f4m_1428887a0
 
 // @f4 0x142888af0
-namespace f4m_142888af0 {
-extern float DAT_146732cb0;
-extern float DAT_146732cb4;
+class BSEffectShader;
+extern float DAT_146732cb0;   // BSEffectShader::fFalloffThreshold
+extern float DAT_146732cb4;   // BSEffectShader::fAlphaToRGBScale
 
-void FUN_142888af0(float value, float value2)
+// src: PC_PDB_2019 0x142888af0
+void BSEffectShader::SetBloodParams(float afFalloffThreshold, float afAlphaToRGBScale)
 {
-    DAT_146732cb0 = value;
-    DAT_146732cb4 = value2;
+    DAT_146732cb0 = afFalloffThreshold;
+    DAT_146732cb4 = afAlphaToRGBScale;
 }
-}   // namespace f4m_142888af0
 
 // @f4 0x142888b10
-namespace f4m_142888b10 {
-// Does nothing (an empty override or callback).
-void FUN_142888b10()
+// src: PC_PDB_2019 0x142888b10
+void BSEffectShader::Shutdown()
 {
 }
-}   // namespace f4m_142888b10
 
 // @f4 0x142888b20
-namespace f4m_142888b20 {
-class BSEffectShader;
-
-unsigned int FUN_142888b20(const BSEffectShader*)
+// src: PC_PDB_2019 0x142888b20
+unsigned int BSEffectShader::GetBonesVertexConstant() const
 {
     return 2u;
 }
-}   // namespace f4m_142888b20
 
 // @f4 0x142888b30
 namespace f4m_142888b30 {

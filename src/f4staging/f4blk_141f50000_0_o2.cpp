@@ -6,6 +6,7 @@
 #include <new>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbGravityModifier.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 
@@ -840,18 +841,11 @@ void FUN_141f50ba0(hkbGravityModifier* object, const hkbContext& context)
 }   // namespace f4m_141f50ba0
 
 // @f4 0x141f50bc0
-namespace f4m_141f50bc0 {
-struct Object_141f50bc0
+// src: PC_PDB_2019 0x141f50bc0
+void hkbGravityModifier::update(const hkbContext& context, float timestep)
 {
-    uint8_t unk00[0x90];   
-    float value;           
-};
-
-void FUN_141f50bc0(Object_141f50bc0* object, float unused, float delta)
-{
-    object->value += delta;
+    m_secondsElapsed += timestep;
 }
-}   // namespace f4m_141f50bc0
 
 // @f4 0x141f50be0
 namespace f4m_141f50be0 {

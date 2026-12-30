@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSPSysMultiTargetEmitterCtlr.h"
+#include "BSTextureArray_Texture.h"
+#include "NiPSysEmitter.h"
+#include "NiPSysEmitterCtlr.h"
 
 // @f4 0x141ce5000
 namespace f4m_141ce5000 {
@@ -173,26 +177,19 @@ void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
 }   // namespace f4m_141ce5220
 
 // @f4 0x141ce52a0
-namespace f4m_141ce52a0 {
-void FUN_141c5d120();
-
-void FUN_141ce52a0(void)
+// src: PC_PDB_2019 0x141ce52a0
+void BSPSysMultiTargetEmitterCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c5d120();
-    return;
+    NiPSysEmitterCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141ce52a0
 
 // @f4 0x141ce52b0
-namespace f4m_141ce52b0 {
-unsigned char FUN_141c5d300();
-
-bool FUN_141ce52b0()
+// src: PC_PDB_2019 0x141ce52b0
+bool BSPSysMultiTargetEmitterCtlr::RegisterStreamables(NiStream& kStream)
 {
-    unsigned char result = FUN_141c5d300();
+    unsigned char result = NiPSysEmitterCtlr::RegisterStreamables(kStream);
     return result != 0;
 }
-}   // namespace f4m_141ce52b0
 
 // @f4 0x141ce52d0
 namespace f4m_141ce52d0 {
@@ -563,16 +560,13 @@ Object* FUN_141ce5800(Object* apThis)
 }   // namespace f4m_141ce5800
 
 // @f4 0x141ce5af0
-namespace f4m_141ce5af0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141ce53a0();
-
-void FUN_141ce5af0(void)
+namespace CreateNS_BSPSysMultiTargetEmitterCtlr {
+// src: PC_PDB_2019 0x141ce5af0
+NiObject* Create()
 {
-    FUN_141ce53a0();
-    return;
+    return BSPSysMultiTargetEmitterCtlr::CreateObject();
 }
-}   // namespace f4m_141ce5af0
+}
 
 // @f4 0x141ce5b00
 namespace f4m_141ce5b00 {
@@ -646,14 +640,11 @@ float FUN_141ce5bb0(void* self, void* a2)
 }   // namespace f4m_141ce5bb0
 
 // @f4 0x141ce5bc0
-namespace f4m_141ce5bc0 {
-// movss dword ptr [rcx + 0x6c], xmm1. // src: reasoned name
-
-void FUN_141ce5bc0(void* self, float a1)
+// src: PC_PDB_2019 0x141ce5bc0
+void NiPSysEmitter::SetScale(float fScale)
 {
-    *(float*)((char*)self + 0x6c) = a1;
+    m_fScale = fScale;
 }
-}   // namespace f4m_141ce5bc0
 
 // @f4 0x141ce5bd0
 namespace f4m_141ce5bd0 {
@@ -691,12 +682,13 @@ void FUN_141ce5bd0(Object* apThis)
 }   // namespace f4m_141ce5bd0
 
 // @f4 0x141ce5c50
-namespace f4m_141ce5c50 {
-void* FUN_141ce5c50(void* value)
+namespace BSTextureArray {
+// src: PC_PDB_2019 0x141ce5c50
+Texture* Texture::IsBSTextureArray()
 {
-    return value;
+    return this;
 }
-}   // namespace f4m_141ce5c50
+}
 
 // @f4 0x141ce5c90
 namespace f4m_141ce5c90 {

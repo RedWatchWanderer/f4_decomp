@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <xmmintrin.h>
+#include "FurnitureCameraState.h"
+#include "ThirdPersonState.h"
 
 // @f4 0x141246010
 namespace f4m_141246010 {
@@ -340,37 +342,25 @@ void FUN_141246c50(FurnitureCameraStateView* state)
 }   // namespace f4m_141246c50
 
 // @f4 0x141246cd0
-namespace f4m_141246cd0 {
-void FUN_141252820();
-
-void FUN_141246cd0(void)
+// src: PC_PDB_2019 0x141246cd0
+void FurnitureCameraState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    FUN_141252820();
-    return;
+    ThirdPersonState::SaveGame(apSaveGameBuffer);
 }
-}   // namespace f4m_141246cd0
 
 // @f4 0x141246ce0
-namespace f4m_141246ce0 {
-void FUN_1412529a0();
-
-void FUN_141246ce0(void)
+// src: PC_PDB_2019 0x141246ce0
+void FurnitureCameraState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_1412529a0();
-    return;
+    ThirdPersonState::LoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_141246ce0
 
 // @f4 0x141246cf0
-namespace f4m_141246cf0 {
-void FUN_141252a90();
-
-void FUN_141246cf0(void)
+// src: PC_PDB_2019 0x141246cf0
+void FurnitureCameraState::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_141252a90();
-    return;
+    ThirdPersonState::Revert(apLoadGameBuffer);
 }
-}   // namespace f4m_141246cf0
 
 // @f4 0x141246d00
 namespace f4m_141246d00 {

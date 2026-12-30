@@ -7,6 +7,10 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiAVObjectPalette.h"
+#include "NiDefaultAVObjectPalette.h"
+#include "NiDirectionalLight.h"
+#include "NiLight.h"
 
 // @f4 0x141bc2040
 namespace f4m_141bc2040 {
@@ -81,23 +85,11 @@ const NiRTTI* NiDefaultAVObjectPalette::GetRTTI() const
 }   // namespace f4m_141bc20f0
 
 // @f4 0x141bc2100
-namespace f4m_141bc2100 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void* FUN_141bc2100(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x141bc2100
+NiAVObject* NiDefaultAVObjectPalette::GetScene()
+{
+    return m_pkScene;
 }
-}   // namespace f4m_141bc2100
 
 // @f4 0x141bc2110
 namespace f4m_141bc2110 {
@@ -569,13 +561,10 @@ void Table_141bc2520::FUN_141bc2520(void* const& a_key, void* a_value)
 }   // namespace f4m_141bc2520
 
 // @f4 0x141bc2580
-namespace f4m_141bc2580 {
-class NiAVObjectPalette;
-
-void FUN_141bc2580(NiAVObjectPalette*)
+// src: PC_PDB_2019 0x141bc2580
+void NiAVObjectPalette::ResetAndFillFromScenegraph()
 {
 }
-}   // namespace f4m_141bc2580
 
 // @f4 0x141bc2590
 namespace f4m_141bc2590 {
@@ -876,23 +865,11 @@ void FUN_141bc2a00(HashMap_141bc2a00* map, void** key, void** value)
 }   // namespace f4m_141bc2a00
 
 // @f4 0x141bc2a90
-namespace f4m_141bc2a90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void FUN_141bc2a90(UnkObject* self, void* value) {
-    self->unk40 = value;
+// src: PC_PDB_2019 0x141bc2a90
+void NiDefaultAVObjectPalette::SetScene(NiAVObject* pkScene)
+{
+    m_pkScene = pkScene;
 }
-}   // namespace f4m_141bc2a90
 
 // @f4 0x141bc2aa0
 namespace f4m_141bc2aa0 {
@@ -975,59 +952,39 @@ extern "C" void FUN_141bc2c00(Object_141ba84d0* self, Object_141ba84d0* other)
 }   // namespace f4m_141bc2c00
 
 // @f4 0x141bc2c50
-namespace f4m_141bc2c50 {
-void FUN_141bb58b0();
-
-void FUN_141bc2c50(void)
+// src: PC_PDB_2019 0x141bc2c50
+void NiDirectionalLight::LoadBinary(NiStream& stream)
 {
-    FUN_141bb58b0();
-    return;
+    NiLight::LoadBinary(stream);
 }
-}   // namespace f4m_141bc2c50
 
 // @f4 0x141bc2c60
-namespace f4m_141bc2c60 {
-void FUN_141bb5930();
-
-void FUN_141bc2c60(void)
+// src: PC_PDB_2019 0x141bc2c60
+void NiDirectionalLight::LinkObject(NiStream& stream)
 {
-    FUN_141bb5930();
-    return;
+    NiLight::LinkObject(stream);
 }
-}   // namespace f4m_141bc2c60
 
 // @f4 0x141bc2c70
-namespace f4m_141bc2c70 {
-void FUN_141bb5940();
-
-void FUN_141bc2c70(void)
+// src: PC_PDB_2019 0x141bc2c70
+bool NiDirectionalLight::RegisterStreamables(NiStream& stream)
 {
-    FUN_141bb5940();
-    return;
+    return NiLight::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bc2c70
 
 // @f4 0x141bc2c80
-namespace f4m_141bc2c80 {
-void FUN_141bb5950();
-
-void FUN_141bc2c80(void)
+// src: PC_PDB_2019 0x141bc2c80
+void NiDirectionalLight::SaveBinary(NiStream& stream)
 {
-    FUN_141bb5950();
-    return;
+    NiLight::SaveBinary(stream);
 }
-}   // namespace f4m_141bc2c80
 
 // @f4 0x141bc2c90
-namespace f4m_141bc2c90 {
-void FUN_141bb59d0();
-
-void FUN_141bc2c90(void)
+// src: PC_PDB_2019 0x141bc2c90
+bool NiDirectionalLight::IsEqual(NiObject* pObject)
 {
-    FUN_141bb59d0();
-    return;
+    return NiLight::IsEqual(pObject);
 }
-}   // namespace f4m_141bc2c90
 
 // @f4 0x141bc2d70
 namespace f4m_141bc2d70 {

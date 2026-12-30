@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <atomic>
 #include "BSFixedString.h"
+#include "BGSConveyorBelt_ConveyorBelt.h"
+#include "InitActionI.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140058030
 namespace f4m_140058030 {
@@ -722,34 +725,39 @@ void* Object140058bf0::FUN_140058bf0()
 }   // namespace f4m_140058bf0
 
 // @f4 0x140058c00
-namespace f4m_140058c00 {
-struct Obj_140058c00 {
-    char pad[0x20];
-    uint16_t flags;
-};
-
-bool FUN_140058c00(const Obj_140058c00* self, uint32_t mask)
+// src: PC_PDB_2019 0x140058c00
+bool LOADED_REF_DATA::GetFlag(unsigned int aiFlag)
 {
-    return (mask & self->flags) != 0;
+    return (aiFlag & iFlags) != 0;
 }
-}   // namespace f4m_140058c00
 
 // @f4 0x140058c10
 namespace f4m_140058c10 {
-struct Sub58c10 {
-    char pad[0x20];
-    uint16_t flags;
-};
-struct T58c10 {
-    char pad[0xf0];
-    Sub58c10* sub;
+struct LOADED_REF_DATA
+{
+    char pad00[0x20];
+    unsigned short iFlags;   // 0x20
 };
 
-bool FUN_140058c10(T58c10* self, uint32_t mask) {
-    Sub58c10* s = self->sub;
+class TESObjectREFR
+{
+public:
+    bool GetLoadedDataFlag(unsigned int aiFlag) const;
+protected:
+    virtual ~TESObjectREFR();
+
+public:
+    char pad08[0xe8];
+    LOADED_REF_DATA* pLoadedData;   // 0xF0
+};
+
+// src: PC_PDB_2019 0x140058c10
+bool TESObjectREFR::GetLoadedDataFlag(unsigned int aiFlag) const
+{
+    LOADED_REF_DATA* s = pLoadedData;
     bool result = false;
     if (s)
-        result = (mask & s->flags) != 0;
+        result = (aiFlag & s->iFlags) != 0;
     return result;
 }
 }   // namespace f4m_140058c10
@@ -810,11 +818,13 @@ UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::FUN_1400
 }   // namespace f4m_140058c40
 
 // @f4 0x140058cb0
-namespace f4m_140058cb0 {
-// FUN_140058cb0: returns the constant 2.
-// src: reasoned â€” immediate-return shape.
-int FUN_140058cb0(void* self) { return 2; }
-}   // namespace f4m_140058cb0
+namespace BGSConveyorBelt {
+// src: PC_PDB_2019 0x140058cb0
+unsigned int ConveyorBelt::GetType() const
+{
+    return 2;
+}
+}
 
 // @f4 0x140058cc0
 namespace f4m_140058cc0 {
@@ -953,12 +963,10 @@ void BGSConveyorBelt::ConveyorBelt::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }   // namespace f4m_140058d10
 
 // @f4 0x140058e20
-namespace f4m_140058e20 {
-// Does nothing (an empty override or callback).
-void FUN_140058e20()
+// src: PC_PDB_2019 0x140058e20
+void InitActionI::LoadGame(BGSLoadFormBuffer*, ExtraInitActions&)
 {
 }
-}   // namespace f4m_140058e20
 
 // @f4 0x140058e30
 namespace f4m_140058e30 {

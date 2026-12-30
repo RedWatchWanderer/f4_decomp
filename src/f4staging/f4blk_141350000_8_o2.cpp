@@ -6,6 +6,9 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <memory>
+#include "BSScript_IStore.h"
+#include "BSStorageDefs_ErrorCode.h"
+#include "GameScript_Store.h"
 
 // @f4 0x1413580b0
 namespace f4m_1413580b0 {
@@ -591,41 +594,22 @@ void* FUN_141358b10(void* apArg1, int apArg2)
 }   // namespace f4m_141358b10
 
 // @f4 0x141358b70
-namespace f4m_141358b70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
-    uint8_t unk39;
-};
-
-unsigned int FUN_141358b70(UnkObject* self) {
-    return self->unk39;
+namespace GameScript {
+// src: PC_PDB_2019 0x141358b70
+bool Store::GetIsGood() const
+{
+    return bGood;
 }
-}   // namespace f4m_141358b70
+}
 
 // @f4 0x141358b80
-namespace f4m_141358b80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
-};
-
-unsigned int FUN_141358b80(UnkObject* self) {
-    return self->unk38;
+namespace GameScript {
+// src: PC_PDB_2019 0x141358b80
+bool Store::GetIsOpen() const
+{
+    return bOpen;
 }
-}   // namespace f4m_141358b80
+}
 
 // @f4 0x141358b90
 namespace f4m_141358b90 {
@@ -645,13 +629,13 @@ void* FUN_141358b90(UnkObject* self) {
 }   // namespace f4m_141358b90
 
 // @f4 0x141358ba0
-namespace f4m_141358ba0 {
-// Returns the fixed value 0x2; what the value means is not known yet.
-int FUN_141358ba0()
+namespace BSScript {
+// src: PC_PDB_2019 0x141358ba0
+BSStorageDefs::ErrorCode IStore::Write(unsigned __int64, const unsigned char* const)
 {
-    return 0x2;
+    return BSStorageDefs::NOTSUPPORTED;
 }
-}   // namespace f4m_141358ba0
+}
 
 // @f4 0x141358bb0
 namespace f4m_141358bb0 {

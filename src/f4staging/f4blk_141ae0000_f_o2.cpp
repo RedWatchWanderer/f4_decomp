@@ -7,15 +7,13 @@
 #include "BSSimpleList.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSGameSound.h"
 
 // @f4 0x141aef030
-namespace f4m_141aef030 {
-class BSGameSound;
-
-void FUN_141aef030(BSGameSound*)
+// src: PC_PDB_2019 0x141aef030
+void BSGameSound::OutputModelChangedImpl()
 {
 }
-}   // namespace f4m_141aef030
 
 // @f4 0x141aef0a0
 namespace f4m_141aef0a0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "UIMessage.h"
 
 // @f4 0x1420500c0
 namespace f4m_1420500c0 {
@@ -187,24 +188,18 @@ void* FUN_1420502e0(void** self, uint32_t flags) {
 }   // namespace f4m_1420502e0
 
 // @f4 0x142050350
-namespace f4m_142050350 {
-class UIMessage;
-
-int FUN_142050350(const UIMessage*)
+// src: PC_PDB_2019 0x142050350
+IUIMessageData* UIMessage::QData()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_142050350
 
 // @f4 0x142050360
-namespace f4m_142050360 {
-class UIMessage;
-
-int FUN_142050360(const UIMessage*)
+// src: PC_PDB_2019 0x142050360
+const IUIMessageData* UIMessage::QData() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_142050360
 
 // @f4 0x142050370
 namespace f4m_142050370 {

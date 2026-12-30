@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "ImageSpaceEffectVLS.h"
+#include "ImageSpaceEffectVLSLight.h"
 
 // @f4 0x1428d8190
 namespace f4m_1428d8190 {
@@ -230,14 +232,14 @@ void FUN_1428d8190(LightParameters *out, LightVolume *light) {
 }   // namespace f4m_1428d8190
 
 // @f4 0x1428d8870
-namespace f4m_1428d8870 {
-extern unsigned char DAT_1438cbb7f;
+class ImageSpaceEffectVLSLight;
+extern bool DAT_1438cbb7f;   // ImageSpaceEffectVLSLight::bNewFrame
 
-void FUN_1428d8870()
+// src: PC_PDB_2019 0x1428d8870
+void ImageSpaceEffectVLSLight::SetNewFrame()
 {
-    DAT_1438cbb7f = 1;
+    DAT_1438cbb7f = true;
 }
-}   // namespace f4m_1428d8870
 
 // @f4 0x1428d8880
 namespace f4m_1428d8880 {
@@ -324,14 +326,14 @@ void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS_Object* effect)
 }   // namespace f4m_1428d88c0
 
 // @f4 0x1428d8930
-namespace f4m_1428d8930 {
-extern uint8_t DAT_1467334a8;
+class ImageSpaceEffectVLS;
+extern bool DAT_1467334a8;   // ImageSpaceEffectVLS::bEnable
 
-uint32_t FUN_1428d8930()
+// src: PC_PDB_2019 0x1428d8930
+bool ImageSpaceEffectVLS::IsActive() const
 {
     return DAT_1467334a8;
 }
-}   // namespace f4m_1428d8930
 
 // @f4 0x1428d8940
 namespace f4m_1428d8940 {

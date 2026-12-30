@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "MovementHandlerAgentAnimationDriven.h"
 
 // @f4 0x140280010
 namespace f4m_140280010 {
@@ -663,36 +664,19 @@ void FUN_140280cb0(AnimationMovementHandler* handler)
 }   // namespace f4m_140280cb0
 
 // @f4 0x140280d10
-namespace f4m_140280d10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void FUN_140280d10(UnkObject* self, void* value) {
-    self->unk58 = value;
+// src: PC_PDB_2019 0x140280d10
+void MovementHandlerAgentAnimationDriven::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
+{
+    pRegisterInterface = &arRegisterInterface;
 }
-}   // namespace f4m_140280d10
 
 // @f4 0x140280d20
-namespace f4m_140280d20 {
-struct Obj {
-    char m_pad_0x0[0x58];
-    void* m_value;
-};
-
-void FUN_140280d20(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace f4m_140280d20
+// src: PC_PDB_2019 0x140280d20
+void MovementHandlerAgentAnimationDriven::UnregisterWithController()
+{
+    if (pRegisterInterface)
+        pRegisterInterface = NULL;
+}
 
 // @f4 0x140280d40
 namespace f4m_140280d40 {
@@ -735,16 +719,16 @@ void* FUN_140280da0()
 }   // namespace f4m_140280da0
 
 // @f4 0x140280e00
-namespace f4m_140280e00 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_140280e00() { return 0x82; }
-}   // namespace f4m_140280e00
-
-// @f4 0x140280e10
-namespace f4m_140280e10 {
-// Returns a fixed flag byte.
-unsigned char FUN_140280e10()
+// src: PC_PDB_2019 0x140280e00
+unsigned char MovementHandlerAgentAnimationDriven::GetAgentSaveType() const
 {
     return 0x82;
 }
-}   // namespace f4m_140280e10
+
+// @f4 0x140280e10
+// src: PC_PDB_2019 0x140280e10
+unsigned char MovementHandlerAgentAnimationDriven::QClassAgentSaveType()
+{
+    return 0x82;
+}
+

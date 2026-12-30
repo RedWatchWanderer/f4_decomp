@@ -4,6 +4,9 @@
 #include <xmmintrin.h>
 #include <atomic>
 #include <windows.h>
+#include "hkLocalFrame.h"
+#include "hkLocalFrameGroup.h"
+#include "hkSimpleLocalFrame.h"
 
 // @f4 0x1419be0a0
 namespace f4m_1419be0a0 {
@@ -630,34 +633,31 @@ int FUN_1419bec90::get() const
 }   // namespace f4m_1419bec90
 
 // @f4 0x1419beca0
-namespace f4m_1419beca0 {
-extern unsigned char DAT_145b098f0[];
+extern const hkClass DAT_145b098f0;   // hkLocalFrameClass
 
-void* FUN_1419beca0()
+// src: PC_PDB_2019 0x1419beca0
+const hkClass& hkLocalFrame::staticClass()
 {
     return DAT_145b098f0;
 }
-}   // namespace f4m_1419beca0
 
 // @f4 0x1419becb0
-namespace f4m_1419becb0 {
-extern unsigned char DAT_145b09940[];
+extern const hkClass DAT_145b09940;   // hkLocalFrameGroupClass
 
-void* FUN_1419becb0()
+// src: PC_PDB_2019 0x1419becb0
+const hkClass& hkLocalFrameGroup::staticClass()
 {
     return DAT_145b09940;
 }
-}   // namespace f4m_1419becb0
 
 // @f4 0x1419becc0
-namespace f4m_1419becc0 {
-extern unsigned char DAT_145b099c0[];
+extern const hkClass DAT_145b099c0;   // hkSimpleLocalFrameClass
 
-void* FUN_1419becc0()
+// src: PC_PDB_2019 0x1419becc0
+const hkClass& hkSimpleLocalFrame::staticClass()
 {
     return DAT_145b099c0;
 }
-}   // namespace f4m_1419becc0
 
 // @f4 0x1419becd0
 namespace f4m_1419becd0 {

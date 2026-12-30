@@ -4,6 +4,8 @@
 #include <new>
 #include <string.h>
 #include <d3d11.h>
+#include "Scaleform_Render_D3D1x_ShaderDesc.h"
+#include "Scaleform_Render_D3D1x_ShaderManager.h"
 
 // @f4 0x14233b060
 namespace f4m_14233b060 {
@@ -143,12 +145,16 @@ void FUN_14233b120(ResetOwner* self)
 }   // namespace f4m_14233b120
 
 // @f4 0x14233b1b0
-namespace f4m_14233b1b0 {
-// Does nothing (an empty override or callback).
-void FUN_14233b1b0()
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+// src: PC_PDB_2019 0x14233b1b0
+void ShaderManager::BeginScene()
 {
 }
-}   // namespace f4m_14233b1b0
+}
+}
+}
 
 // @f4 0x14233b1c0
 namespace f4m_14233b1c0 {
@@ -293,12 +299,16 @@ void FUN_14233b270(ListNodeHolder* self)
 }   // namespace f4m_14233b270
 
 // @f4 0x14233b330
-namespace f4m_14233b330 {
-// Does nothing (an empty override or callback).
-void FUN_14233b330()
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+// src: PC_PDB_2019 0x14233b330
+void ShaderManager::EndScene()
 {
 }
-}   // namespace f4m_14233b330
+}
+}
+}
 
 // @f4 0x14233b340
 namespace f4m_14233b340 {
@@ -709,14 +719,17 @@ bool Table_14233b780::FUN_14233b780(void* key, Value_14233b780* out)
 }   // namespace f4m_14233b780
 
 // @f4 0x14233b8d0
-namespace f4m_14233b8d0 {
-struct Obj {
-    char m_pad[0x37168];
-    int m_value;
-};
-
-int FUN_14233b8d0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14233b8d0
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+// src: PC_PDB_2019 0x14233b8d0
+ShaderDesc::ShaderVersion ShaderManager::GetShaderVersion() const
+{
+    return ShaderModel;
+}
+}
+}
+}
 
 // @f4 0x14233b8e0
 namespace f4m_14233b8e0 {

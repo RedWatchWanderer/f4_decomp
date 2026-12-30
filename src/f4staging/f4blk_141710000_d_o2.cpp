@@ -6,6 +6,7 @@
 #include <cstring>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbNode.h"
 #include "havok_base.h"
 
 // @f4 0x14171d020
@@ -640,21 +641,11 @@ void hkbNode::handleEvent(const hkbContext& context, const hkbEvent e)
 }   // namespace f4m_14171d590
 
 // @f4 0x14171d5a0
-namespace f4m_14171d5a0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14171d5a0
+bool hkbNode::hasNodeInfo() const
 {
-    uint8_t pad0[0x48];
-    void* m48; // +0x48
-};
-
-
-bool FUN_14171d5a0(Object* apArg1)
-{
-    return (apArg1->m48 != 0);
+    return (m_nodeInfo != NULL);
 }
-}   // namespace f4m_14171d5a0
 
 // @f4 0x14171d5b0
 namespace f4m_14171d5b0 {
@@ -1200,18 +1191,30 @@ void BGSGamebryoSequenceGenerator::generate(const hkbContext &context, const hkb
 
 // @f4 0x14171dc80
 namespace f4m_14171dc80 {
-// src: reasoned layout: a counter at +0xb0 and a flag at +0xb4
-struct State_14171dc80 {
-    char unk000[0xb0];
-    unsigned int count;  // b0
-    bool dirty;          // b4
+class hkbContext;
+
+class hkBool
+{
+public:
+    char m_bool;   // 0x0
 };
 
-// src: reasoned; clears the counter and marks the state dirty. Name unknown.
-void FUN_14171dc80(State_14171dc80* state)
+class BGSGamebryoSequenceGenerator
 {
-    state->count = 0;
-    state->dirty = true;
+public:
+    virtual ~BGSGamebryoSequenceGenerator();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
+
+    char pad08[0xa8];
+    float m_fTime;   // 0xB0
+    hkBool m_bDelayedActivate;   // 0xB4
+};
+
+// src: PC_PDB_2019 0x14171dc80
+void BGSGamebryoSequenceGenerator::activate(const hkbContext& context)
+{
+    m_fTime = 0;
+    m_bDelayedActivate.m_bool = true;
 }
 }   // namespace f4m_14171dc80
 

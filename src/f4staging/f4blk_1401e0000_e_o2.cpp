@@ -609,15 +609,19 @@ int32_t ValueOwner::FUN_1401eebd0() {
 }   // namespace f4m_1401eebd0
 
 // @f4 0x1401eec30
-namespace f4m_1401eec30 {
-bool FUN_1402101a0();
+class TESObjectREFR;
 
-// 0 on success, -1 on failure.
-int FUN_1401eec30()
-{
-    return FUN_1402101a0() ? 0 : -1;
+namespace Workshop {
+bool HasEnoughBeds(const TESObjectREFR& arWorkshop);
 }
-}   // namespace f4m_1401eec30
+
+namespace Workshop {
+// src: PC_PDB_2019 0x1401eec30
+int GetBedsRating(const TESObjectREFR& arWorkshop)
+{
+    return HasEnoughBeds(arWorkshop) ? 0 : -1;
+}
+}
 
 // @f4 0x1401eec50
 namespace f4m_1401eec50 {
@@ -902,16 +906,20 @@ void Repair(TESObjectREFR &arRepairRef) {
 }   // namespace f4m_1401eed60
 
 // @f4 0x1401eef60
-namespace f4m_1401eef60 {
-// Clear while the work is still pending.
-extern bool DAT_1458df5e5;
-void FUN_14020e390();
+extern bool DAT_1458df5e5;   // Workshop::bEnabled
 
-void FUN_1401eef60()
+namespace Workshop {
+void ProcessResourceRecalculations();
+}
+
+namespace Workshop {
+// src: PC_PDB_2019 0x1401eef60
+void UpdateOffline()
 {
     if (!DAT_1458df5e5)
     {
-        FUN_14020e390();
+        ProcessResourceRecalculations();
     }
 }
-}   // namespace f4m_1401eef60
+}
+

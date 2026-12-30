@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "BSSteamAwardsSystemUtility.h"
 
 // @f4 0x141482010
 namespace f4m_141482010 {
@@ -57,13 +58,10 @@ ConstructedObject* FUN_141482080(ConstructedObject* object)
 }   // namespace f4m_141482080
 
 // @f4 0x1414820b0
-namespace f4m_1414820b0 {
-class BSSteamAwardsSystemUtility;
-
-void FUN_1414820b0(BSSteamAwardsSystemUtility*)
+// src: PC_PDB_2019 0x1414820b0
+void BSSteamAwardsSystemUtility::DoInitialize()
 {
 }
-}   // namespace f4m_1414820b0
 
 // @f4 0x1414820c0
 namespace f4m_1414820c0 {
@@ -107,13 +105,10 @@ void BSSteamAwardsSystemUtility::FUN_1414820c0(uint32_t award)
 }   // namespace f4m_1414820c0
 
 // @f4 0x141482120
-namespace f4m_141482120 {
-class BSSteamAwardsSystemUtility;
-
-void FUN_141482120(BSSteamAwardsSystemUtility*)
+// src: PC_PDB_2019 0x141482120
+void BSSteamAwardsSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_141482120
 
 // @f4 0x141482130
 namespace f4m_141482130 {
@@ -154,14 +149,11 @@ void FUN_141482130(int unused, int achievementIndex)
 }   // namespace f4m_141482130
 
 // @f4 0x141482190
-namespace f4m_141482190 {
-class BSSteamAwardsSystemUtility;
-
-bool FUN_141482190(const BSSteamAwardsSystemUtility*)
+// src: PC_PDB_2019 0x141482190
+bool BSSteamAwardsSystemUtility::DoGetUltimateAwardEarned() const
 {
     return false;
 }
-}   // namespace f4m_141482190
 
 // @f4 0x1414821a0
 namespace f4m_1414821a0 {

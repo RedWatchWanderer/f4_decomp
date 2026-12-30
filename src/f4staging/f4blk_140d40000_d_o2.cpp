@@ -3,6 +3,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFadeNode.h"
+#include "BSSceneGraph.h"
+#include "BSSearchPath.h"
+#include "Main.h"
+#include "TESImageSpaceModifier.h"
 
 // @f4 0x140d4d110
 namespace f4m_140d4d110 {
@@ -84,42 +89,28 @@ void* FUN_140d4d1a0(UnkObject* self) {
 }   // namespace f4m_140d4d1a0
 
 // @f4 0x140d4d1b0
-namespace f4m_140d4d1b0 {
-struct Obj {
-    char m_pad_0x0[0x150];
-    void* m_value;
-};
-
-void* FUN_140d4d1b0(Obj* self) { return self->m_value; }
-}   // namespace f4m_140d4d1b0
+// src: PC_PDB_2019 0x140d4d1b0
+BSCullingProcess* BSSceneGraph::GetCullingProcess()
+{
+    return pCuller;
+}
 
 // @f4 0x140d4d1c0
-namespace f4m_140d4d1c0 {
-extern uint8_t DAT_1436e95e8;
+class TESImageSpaceModifier;
+extern bool DAT_1436e95e8;   // TESImageSpaceModifier::bEnable
 
-uint32_t FUN_140d4d1c0()
+// src: PC_PDB_2019 0x140d4d1c0
+bool TESImageSpaceModifier::GetEnable()
 {
     return DAT_1436e95e8;
 }
-}   // namespace f4m_140d4d1c0
 
 // @f4 0x140d4d1d0
-namespace f4m_140d4d1d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
-    uint8_t unk2A;
-    uint8_t unk2B;
-};
-
-unsigned int FUN_140d4d1d0(UnkObject* self) {
-    return self->unk2B;
+// src: PC_PDB_2019 0x140d4d1d0
+bool Main::GetFreezeNextFrame()
+{
+    return bFreezeNextFrame;
 }
-}   // namespace f4m_140d4d1d0
 
 // @f4 0x140d4d1e0
 namespace f4m_140d4d1e0 {
@@ -206,25 +197,24 @@ void* FUN_140d4d230(UnkObject* self) {
 }   // namespace f4m_140d4d230
 
 // @f4 0x140d4d270
-namespace f4m_140d4d270 {
-extern unsigned int DAT_1438c4e6c;
-void FUN_140d4d270()
+class BSFadeNode;
+extern int DAT_1438c4e6c;   // BSFadeNode::iFadeCounter
+
+// src: PC_PDB_2019 0x140d4d270
+void BSFadeNode::IncFadeCounter()
 {
     ++DAT_1438c4e6c;
 }
-}   // namespace f4m_140d4d270
 
 // @f4 0x140d4d280
-namespace f4m_140d4d280 {
+extern char* DAT_145b673c0;   // NiSearchPath::spSearchPathCreateCallback
 extern char DAT_141b672a0[];
-extern char* DAT_145b673c0;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140d4d280()
+// src: PC_PDB_2019 0x140d4d280
+void BSSearchPath::InitCallback()
 {
     DAT_145b673c0 = DAT_141b672a0;
 }
-}   // namespace f4m_140d4d280
 
 // @f4 0x140d4d290
 namespace f4m_140d4d290 {

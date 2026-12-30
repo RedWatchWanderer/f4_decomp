@@ -6,11 +6,20 @@
 
 // @f4 0x140e310b0
 namespace f4m_140e310b0 {
-void FUN_140e2a800(void*, void*, int);
+class Actor;
 
-void FUN_140e310b0(void* apArg1, void* apArg2)
+class AIProcess
 {
-    FUN_140e2a800(apArg1, apArg2, 1);
+public:
+    void AddToProcedureIndexRunning(Actor* apActor, int ainumb);
+private:
+    void ProcessAvoidArea_Low(Actor* apActor);
+};
+
+// src: PC_PDB_2019 0x140e310b0
+void AIProcess::ProcessAvoidArea_Low(Actor* apActor)
+{
+    AddToProcedureIndexRunning(apActor, 1);
 }
 }   // namespace f4m_140e310b0
 

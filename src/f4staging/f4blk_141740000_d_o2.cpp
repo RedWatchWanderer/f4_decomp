@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdarg.h>
 #include <windows.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14174d000
 namespace f4m_14174d000 {
@@ -692,14 +693,14 @@ void hkOstream::setStreamWriter(hkStreamWriter* newWriter)
 }   // namespace f4m_14174d790
 
 // @f4 0x14174d820
-namespace f4m_14174d820 {
-extern unsigned char DAT_145b06b10[];
+class hkClass;
+extern hkClass DAT_145b06b10;   // hkOstreamClass
 
-void* FUN_14174d820()
+// src: PC_PDB_2019 0x14174d820
+const hkClass* hkOstream::getClassType() const
 {
-    return DAT_145b06b10;
+    return &DAT_145b06b10;
 }
-}   // namespace f4m_14174d820
 
 // @f4 0x14174d830
 namespace f4m_14174d830 {

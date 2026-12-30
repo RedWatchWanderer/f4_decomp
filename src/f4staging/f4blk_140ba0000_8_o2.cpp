@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "IPromptMenuRequest.h"
 
 // @f4 0x140ba8010
 namespace f4m_140ba8010 {
@@ -671,13 +672,9 @@ void FUN_140ba8af0(char* arg0)
 }   // namespace f4m_140ba8af0
 
 // @f4 0x140ba8b30
-namespace f4m_140ba8b30 {
-namespace nsLevelUpMenu {
-class LevelUpPromptRequest;
-}
-
-bool FUN_140ba8b30(const nsLevelUpMenu::LevelUpPromptRequest*)
+// src: PC_PDB_2019 0x140ba8b30
+bool IPromptMenuRequest::Continue()
 {
     return true;
 }
-}   // namespace f4m_140ba8b30
+

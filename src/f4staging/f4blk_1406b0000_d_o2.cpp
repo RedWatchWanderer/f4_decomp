@@ -5,6 +5,8 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BGSProcedureTreeBranch.h"
+#include "BGSProcedureTreeSimultaneous.h"
 
 // @f4 0x1406bd000
 namespace f4m_1406bd000 {
@@ -156,24 +158,18 @@ uint32_t IProcedureTreeItemPtrArray::AddUninitialized()
 }   // namespace f4m_1406bd170
 
 // @f4 0x1406bd1e0
-namespace f4m_1406bd1e0 {
-class BGSProcedureTreeBranch;
-
-bool FUN_1406bd1e0(const BGSProcedureTreeBranch*)
+// src: PC_PDB_2019 0x1406bd1e0
+bool BGSProcedureTreeBranch::CanHaveFlagOverrides() const
 {
     return false;
 }
-}   // namespace f4m_1406bd1e0
 
 // @f4 0x1406bd1f0
-namespace f4m_1406bd1f0 {
-class BGSProcedureTreeSimultaneous;
-
-bool FUN_1406bd1f0(const BGSProcedureTreeSimultaneous*)
+// src: PC_PDB_2019 0x1406bd1f0
+bool BGSProcedureTreeSimultaneous::CanHaveFlagOverrides() const
 {
     return true;
 }
-}   // namespace f4m_1406bd1f0
 
 // @f4 0x1406bd200
 namespace f4m_1406bd200 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <string.h>
+#include "Script.h"
 
 // @f4 0x14051a1b0
 namespace f4m_14051a1b0 {
@@ -514,28 +515,29 @@ bool Cmd_ViewGBuffer_Execute(void* params, void* data, void* subject, void* cont
 }   // namespace f4m_14051a9e0
 
 // @f4 0x14051afd0
-namespace f4m_14051afd0 {
-// Always true (a trivial override).
-bool FUN_14051afd0()
+// src: PC_PDB_2019 0x14051afd0
+bool Script::ToggleCombinedWeapon(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14051afd0
 
 // @f4 0x14051afe0
-namespace f4m_14051afe0 {
-// Always true (a trivial override).
-bool FUN_14051afe0()
+// src: PC_PDB_2019 0x14051afe0
+bool Script::ToggleMeshCombinerGPU(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14051afe0
 
 // @f4 0x14051aff0
-namespace f4m_14051aff0 {
-// Always true (a trivial override).
-bool FUN_14051aff0()
+// src: PC_PDB_2019 0x14051aff0
+bool Script::ToggleWeaponCombination(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14051aff0
+

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_MouseState.h"
 
 // @f4 0x1421080c0
 namespace f4m_1421080c0 {
@@ -154,29 +155,15 @@ void FUN_1421081b0(Object* apArg1)
 }   // namespace f4m_1421081b0
 
 // @f4 0x1421081c0
-namespace f4m_1421081c0 {
-struct Record_1421081c0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421081c0
+void MouseState::ResetPrevButtonsState()
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-};
-void FUN_1421081c0(Record_1421081c0* record)
-{
-    record->unk34 = record->unk30;
+    PrevButtonsState = CurButtonsState;
 }
-}   // namespace f4m_1421081c0
+}
+}
 
 // @f4 0x1421081d0
 namespace f4m_1421081d0 {

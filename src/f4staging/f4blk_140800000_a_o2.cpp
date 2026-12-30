@@ -4,6 +4,8 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BShkbAnimationGraph.h"
+#include "CachedRaycastData.h"
 
 // @f4 0x14080a010
 namespace f4m_14080a010 {
@@ -580,21 +582,11 @@ void* FUN_14080a710()
 }   // namespace f4m_14080a710
 
 // @f4 0x14080a720
-namespace f4m_14080a720 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14080a720
+bool BShkbAnimationGraph::QFootIKEnabled() const
 {
-    uint8_t pad0[0x3c9];
-    unsigned char m3c9; // +0x3c9
-};
-
-
-int FUN_14080a720(Object* apArg1)
-{
-    return apArg1->m3c9;
+    return bFootIKEnabled;
 }
-}   // namespace f4m_14080a720
 
 // @f4 0x14080a730
 namespace f4m_14080a730 {
@@ -610,18 +602,11 @@ bool FUN_14080a730(UnkObject_14080a730* obj)
 }   // namespace f4m_14080a730
 
 // @f4 0x14080a740
-namespace f4m_14080a740 {
-struct Obj_14080a740
+// src: PC_PDB_2019 0x14080a740
+bool CachedRaycastData::QFree() const
 {
-    char pad[29];
-    unsigned char f;
-};
-
-unsigned char FUN_14080a740(Obj_14080a740* p)
-{
-    return p->f;
+    return bFree;
 }
-}   // namespace f4m_14080a740
 
 // @f4 0x14080a750
 namespace f4m_14080a750 {
@@ -1319,28 +1304,23 @@ namespace
 }   // namespace f4m_14080ad50
 
 // @f4 0x14080ae20
-namespace f4m_14080ae20 {
-// Does nothing (an empty override or callback).
-void FUN_14080ae20()
+// src: PC_PDB_2019 0x14080ae20
+void CachedRaycastData::getNearbyRigidBodies(
+    const hkVector4f&, float, unsigned int, hkArray<hkReferencedObject*,hkContainerHeapAllocator>&) const
 {
 }
-}   // namespace f4m_14080ae20
 
 // @f4 0x14080ae30
-namespace f4m_14080ae30 {
-// Does nothing (an empty override or callback).
-void FUN_14080ae30()
+// src: PC_PDB_2019 0x14080ae30
+void CachedRaycastData::lock()
 {
 }
-}   // namespace f4m_14080ae30
 
 // @f4 0x14080ae40
-namespace f4m_14080ae40 {
-// Does nothing (an empty override or callback).
-void FUN_14080ae40()
+// src: PC_PDB_2019 0x14080ae40
+void CachedRaycastData::unlock()
 {
 }
-}   // namespace f4m_14080ae40
 
 // @f4 0x14080ae50
 namespace f4m_14080ae50 {

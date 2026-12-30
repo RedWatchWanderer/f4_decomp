@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSiStateTaggingGenerator.h"
+#include "BSiStateTaggingStateListener.h"
 
 // @f4 0x14171c1b0
 namespace f4m_14171c1b0 {
@@ -526,14 +528,11 @@ void* AllocAndConstruct_14171c590(void* arg) {
 }   // namespace f4m_14171c590
 
 // @f4 0x14171c5e0
-namespace f4m_14171c5e0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
-};
-
-bool FUN_14171c5e0(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_14171c5e0
+// src: PC_PDB_2019 0x14171c5e0
+int BSiStateTaggingGenerator::getMaxNumChildren(int)
+{
+    return m_pDefaultGenerator != NULL;
+}
 
 // @f4 0x14171c600
 namespace f4m_14171c600 {
@@ -689,14 +688,11 @@ void FUN_14171c720(void*, void*, void** slot, void* value)
 }   // namespace f4m_14171c720
 
 // @f4 0x14171c7d0
-namespace f4m_14171c7d0 {
-class BSiStateTaggingGenerator;
-
-bool FUN_14171c7d0(const BSiStateTaggingGenerator*)
+// src: PC_PDB_2019 0x14171c7d0
+bool BSiStateTaggingGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_14171c7d0
 
 // @f4 0x14171c7e0
 namespace f4m_14171c7e0 {
@@ -911,14 +907,13 @@ void FUN_14171c9b0(void)
 }   // namespace f4m_14171c9b0
 
 // @f4 0x14171c9c0
-namespace f4m_14171c9c0 {
-class BSiStateTaggingStateListener;
+class hkbStateListener;
 
-int FUN_14171c9c0(const BSiStateTaggingStateListener*)
+// src: PC_PDB_2019 0x14171c9c0
+hkbStateListener* BSiStateTaggingStateListener::clone()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_14171c9c0
 
 // @f4 0x14171c9d0
 namespace f4m_14171c9d0 {

@@ -5,17 +5,39 @@
 
 // @f4 0x140fcb600
 namespace f4m_140fcb600 {
-struct Node { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
-struct Inner { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
+class NiNode;
 
-void FUN_141ac8770(void* p);
-bool FUN_1403f6880(Node* n);
-void FUN_1403f6440(Node* n);
-bool FUN_14011b060(void* mgr, uint32_t id);
-extern void* DAT_1458cf080;
-
-struct Obj
+class NiAVObject
 {
+public:
+    virtual void V0();
+    virtual void V8();
+    virtual void V10();
+    virtual void V18();
+    virtual NiNode* IsNode();
+};
+
+class BSSoundHandle
+{
+public:
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+
+    void ClearFollowedObject();
+};
+
+class TESDataHandler
+{
+public:
+    bool IsFormIDCreated(unsigned int aiFormID);
+};
+
+extern TESDataHandler* DAT_1458cf080;
+
+class TESObjectREFR
+{
+public:
     virtual void V0();
     virtual void V1();
     virtual void V2();
@@ -56,7 +78,7 @@ struct Obj
     virtual void V37();
     virtual void V38();
     virtual void V39();
-    virtual void Func140(bool b);
+    virtual void SetDelete(bool b);
     virtual void V41();
     virtual void V42();
     virtual void V43();
@@ -156,7 +178,7 @@ struct Obj
     virtual void V137();
     virtual void V138();
     virtual void V139();
-    virtual Inner* Get460();
+    virtual NiAVObject* Get3D();
     virtual void V141();
     virtual void V142();
     virtual void V143();
@@ -192,7 +214,7 @@ struct Obj
     virtual void V173();
     virtual void V174();
     virtual void V175();
-    virtual void V580();
+    virtual void Disable();
     virtual void V177();
     virtual void V178();
     virtual void V179();
@@ -220,139 +242,177 @@ struct Obj
     virtual void V201();
     virtual void V202();
     virtual void V203();
-    virtual void Fin660();
-    char pad[0x14 - 8];
-    uint32_t id;
-    char pad18[0x1b0 - 0x18];
-    char sub[0xb0];
-    uint64_t flags;
+
+    char pad08[0x14 - 8];
+    uint32_t iFormID;  // 0x14
+
+    static bool HasAddonFlags(NiNode* apNode);
+    static bool RemoveMasterParticleAddonNodes(NiNode* apNode);
 };
 
-void FUN_140fcb600(Obj* self)
+class Projectile : public TESObjectREFR
 {
-    bool b = (self->flags >> 25) & 1;
+public:
+    virtual void OnKill();  // slot 204
+
+    char pad18[0x1b0 - 0x18];
+    BSSoundHandle hSndHandle;   // 0x1b0
+    char pad1b8[0x260 - 0x1b8];
+    uint64_t uiFlags;           // 0x260
+
+    void Kill();
+};
+
+// src: PC_PDB_2019 0x140fcb600
+void Projectile::Kill()
+{
+    bool b = (uiFlags >> 25) & 1;
     if (!b)
     {
-        FUN_141ac8770(self->sub);
-        Inner* inner = self->Get460();
-        if (inner)
+        hSndHandle.ClearFollowedObject();
+        NiAVObject* p3d = Get3D();
+        if (p3d)
         {
-            Node* n = inner->Get20();
-            if (n && FUN_1403f6880(n))
-                FUN_1403f6440(n);
+            NiNode* pnode = p3d->IsNode();
+            if (pnode && TESObjectREFR::HasAddonFlags(pnode))
+                TESObjectREFR::RemoveMasterParticleAddonNodes(pnode);
         }
-        self->Func140(true);
-        if (!FUN_14011b060(DAT_1458cf080, self->id))
-            self->V580();
-        self->flags |= 0x2000000;
-        self->Fin660();
+        SetDelete(true);
+        if (!DAT_1458cf080->IsFormIDCreated(iFormID))
+            Disable();
+        uiFlags |= 0x2000000;
+        OnKill();
     }
 }
 }   // namespace f4m_140fcb600
 
 // @f4 0x140fcb6c0
 namespace f4m_140fcb6c0 {
-class ArrowProjectile;
+class Projectile
+{
+public:
+	virtual void OnKill();
+};
 
-// src: RTTI (slot 204 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fcb6c0(ArrowProjectile* object)
+// src: PC_PDB_2019 0x140fcb6c0
+void Projectile::OnKill()
 {
 }
 }   // namespace f4m_140fcb6c0
 
 // @f4 0x140fcbe90
 namespace f4m_140fcbe90 {
-class ArrowProjectile;
+class Projectile
+{
+public:
+	virtual void MoveHavok(bool);
+};
 
-// src: RTTI (slot 171 of ArrowProjectile's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fcbe90(ArrowProjectile* object)
+// src: PC_PDB_2019 0x140fcbe90
+void Projectile::MoveHavok(bool)
 {
 }
 }   // namespace f4m_140fcbe90
 
 // @f4 0x140fcbea0
 namespace f4m_140fcbea0 {
-struct Object;
-class Type1_170;
+class NiAVObject;
+class bhkNPCollisionObject;
 
-struct Object
+template <class T>
+class NiPointer
 {
-	char pad00[0x170];
-	Type1_170* p170;
-	unsigned __int64 u178;
-};
-
-class Type1_170
-{
-
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
+    T* m_pObject;
 };
 
-void FUN_140fd3a20();
-void FUN_140402520(Object*, unsigned __int64);
-
-void FUN_140fcbea0(Object* apThis, unsigned __int64 auiArg1)
+class bhkNPCollisionObject
 {
-	if (apThis->p170)
-	{
-	if (apThis->u178)
-	{
-	FUN_140fd3a20();
-	}
-	}
-	Type1_170* v0 = apThis->p170;
-	if (v0)
-	{
-	v0->V47();
-	}
-	FUN_140402520(apThis, auiArg1);
+public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void V7();
+    virtual void V8();
+    virtual void V9();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40();
+    virtual void V41();
+    virtual void V42();
+    virtual void V43();
+    virtual void V44();
+    virtual void V45();
+    virtual void V46();
+    virtual void RemoveFromWorld();  // slot 47
+};
+
+class TESObjectREFR
+{
+public:
+    virtual bool DetachHavok(NiAVObject* ap3d);
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+    char pad08[0x170 - 0x08];
+    NiPointer<bhkNPCollisionObject> spCollisionObject;  // 0x170
+    NiPointer<TESObjectREFR> spDroppedRefr;             // 0x178
+
+    virtual bool DetachHavok(NiAVObject* ap3d);
+
+protected:
+    void DropRef();
+};
+
+// src: PC_PDB_2019 0x140fcbea0
+bool Projectile::DetachHavok(NiAVObject* ap3d)
+{
+    if (spCollisionObject.m_pObject)
+    {
+        if (spDroppedRefr.m_pObject)
+        {
+            DropRef();
+        }
+    }
+    bhkNPCollisionObject* pCollisionObject = spCollisionObject.m_pObject;
+    if (pCollisionObject)
+    {
+        pCollisionObject->RemoveFromWorld();
+    }
+    return TESObjectREFR::DetachHavok(ap3d);
 }
 }   // namespace f4m_140fcbea0

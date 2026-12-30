@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include <type_traits>
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
+#include "CombatPathingGoalPolicyFindCover.h"
+#include "CombatPathingGoalPolicyFindFlankCover.h"
 
 // @f4 0x1411c4630
 namespace f4m_1411c4630 {
@@ -161,29 +164,12 @@ uint64_t FUN_1411c4800(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_1411c4800
 
 // @f4 0x1411c4860
-namespace f4m_1411c4860 {
-struct Object;
-
-struct Member10_Object
+// src: PC_PDB_2019 0x1411c4860
+void CombatPathingGoalPolicyFindFlankCover::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-};
-
-void FUN_1410122c0();
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_1411c4860(Object* apThis, unsigned __int64 auiArg1)
-{
-	FUN_1410122c0();
-	FUN_140d06e20(auiArg1, &apThis->k10, 4, 4);
+    CombatPathingGoalPolicyFindCover::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&fThreatHeading, 4, 4);
 }
-}   // namespace f4m_1411c4860
 
 // @f4 0x1411c48c0
 namespace f4m_1411c48c0 {

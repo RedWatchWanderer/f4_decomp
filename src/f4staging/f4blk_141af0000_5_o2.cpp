@@ -6,6 +6,10 @@
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "BSAudioListener.h"
+#include "BSNullImplAudioListener.h"
+#include "BSXAudio2DataSrc.h"
+#include "NiPoint3.h"
 
 // @f4 0x141af5010
 namespace f4m_141af5010 {
@@ -40,37 +44,16 @@ void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
 }   // namespace f4m_141af5040
 
 // @f4 0x141af5060
-namespace f4m_141af5060 {
-// A three-component audio vector, stored as 32-bit components.
-struct AudioVec3 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-};
-
-// The state a null audio listener keeps for one emitter.
-struct NullListenerState {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t posX;
-    uint32_t posY;
-    uint32_t posZ;
-    uint32_t dirX;
-    uint32_t dirY;
-    uint32_t dirZ;
-};
-
-void FUN_141af5060(NullListenerState* self, const AudioVec3* position, const AudioVec3* direction)
+// src: PC_PDB_2019 0x141af5060
+void BSNullImplAudioListener::SetOrientation(const NiPoint3& aFront, const NiPoint3& aTop)
 {
-    self->dirX = direction->x;
-    self->dirY = direction->y;
-    self->dirZ = direction->z;
-    self->posX = position->x;
-    self->posY = position->y;
-    self->posZ = position->z;
+    TopOrientation.x = aTop.x;
+    TopOrientation.y = aTop.y;
+    TopOrientation.z = aTop.z;
+    FrontOrientation.x = aFront.x;
+    FrontOrientation.y = aFront.y;
+    FrontOrientation.z = aFront.z;
 }
-}   // namespace f4m_141af5060
 
 // @f4 0x141af5090
 namespace f4m_141af5090 {
@@ -820,14 +803,11 @@ void FUN_141af5ab0()
 }   // namespace f4m_141af5ab0
 
 // @f4 0x141af5da0
-namespace f4m_141af5da0 {
-struct Obj {
-    char m_pad[0xc8];
-    int m_value;
-};
-
-int FUN_141af5da0(Obj* self) { return self->m_value; }
-}   // namespace f4m_141af5da0
+// src: PC_PDB_2019 0x141af5da0
+unsigned int BSXAudio2DataSrc::GetStorageSize() const
+{
+    return LeadBuff.uiSize;
+}
 
 // @f4 0x141af5db0
 namespace f4m_141af5db0 {

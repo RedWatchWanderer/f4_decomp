@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
+#include "CombatAnimation.h"
+#include "CombatMovementAnimation.h"
 
 // @f4 0x140ffa070
 namespace f4m_140ffa070 {
@@ -449,22 +451,11 @@ bool CombatMovementAnimation::FindAnimation(float minDistance, float maxDistance
 }   // namespace f4m_140ffa940
 
 // @f4 0x140ffaa50
-namespace f4m_140ffaa50 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140ffaa50
+bool CombatMovementAnimation::Execute()
 {
-	char pad00[0xa0];
-	float fa0;
-};
-
-void FUN_140ff9960(Object*, float);
-
-void FUN_140ffaa50(Object* apThis)
-{
-	FUN_140ff9960(apThis, apThis->fa0);
+    return ExecuteTween(fMovementDirection);
 }
-}   // namespace f4m_140ffaa50
 
 // @f4 0x140ffaa70
 namespace f4m_140ffaa70 {

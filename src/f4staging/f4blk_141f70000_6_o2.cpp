@@ -5,6 +5,7 @@
 #include <atomic>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "BSTweenerModifier.h"
 
 // @f4 0x141f76040
 namespace f4m_141f76040 {
@@ -384,14 +385,11 @@ __fastcall BSTweenerModifier::BSTweenerModifier(hkFinishLoadedObjectFlag flag) {
 }   // namespace f4m_141f76360
 
 // @f4 0x141f763a0
-namespace f4m_141f763a0 {
-class BSTweenerModifier;
-
-bool FUN_141f763a0(const BSTweenerModifier*)
+// src: PC_PDB_2019 0x141f763a0
+bool BSTweenerModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) const
 {
     return true;
 }
-}   // namespace f4m_141f763a0
 
 // @f4 0x141f763b0
 namespace f4m_141f763b0 {
@@ -459,12 +457,11 @@ extern "C" void FUN_141f76400(void* self, FUN_141f76400_Src* src)
 }   // namespace f4m_141f76400
 
 // @f4 0x141f76450
-namespace f4m_141f76450 {
-// Adds the delta to the float stored at offset 0xC0 of the modifier.
-void FUN_141f76450(uint8_t* self, int unused, float delta) {
-    *(float*)(self + 0xC0) = delta + *(float*)(self + 0xC0);
+// src: PC_PDB_2019 0x141f76450
+void BSTweenerModifier::update(const hkbContext& context, float timestep)
+{
+    m_time = timestep + m_time;
 }
-}   // namespace f4m_141f76450
 
 // @f4 0x141f766f0
 namespace f4m_141f766f0 {

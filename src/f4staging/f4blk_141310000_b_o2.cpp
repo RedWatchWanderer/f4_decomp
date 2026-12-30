@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSLog.h"
+#include "BSScript_ErrorLogger.h"
+#include "GameScript_Logger.h"
 
 // @f4 0x14131b040
 namespace f4m_14131b040 {
@@ -635,18 +638,15 @@ GameScript::Logger::~Logger() throw()
 }   // namespace f4m_14131baf0
 
 // @f4 0x14131bb70
-namespace f4m_14131bb70 {
-struct Obj { uint8_t unknown0[0x28]; uint32_t f28; };
-Obj* FUN_14131bc40();
-void FUN_14131bd70(Obj* p, uint32_t v, bool flag);
-// Resolves the current object and forwards it with its field set.
-void FUN_14131bb70()
+namespace GameScript {
+// src: PC_PDB_2019 0x14131bb70
+void Logger::Flush()
 {
-    Obj* p = FUN_14131bc40();
+    BSLog* p = GetLog();
     if (p)
-        FUN_14131bd70(p, p->f28, true);
+        p->FlushBuffer(p->uiBufferSizeC, true);
 }
-}   // namespace f4m_14131bb70
+}
 
 // @f4 0x14131bba0
 namespace f4m_14131bba0 {
@@ -768,12 +768,12 @@ void* FUN_14131bd10(void* apArg1, int apArg2)
 }   // namespace f4m_14131bd10
 
 // @f4 0x14131be10
-namespace f4m_14131be10 {
-// Does nothing (an empty override or callback).
-void FUN_14131be10()
+namespace BSScript {
+// src: PC_PDB_2019 0x14131be10
+void ErrorLogger::ResetImpl()
 {
 }
-}   // namespace f4m_14131be10
+}
 
 // @f4 0x14131be20
 namespace f4m_14131be20 {

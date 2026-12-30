@@ -3,14 +3,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSSceneFillerSingleton.h"
 
 // @f4 0x14002a000
-namespace f4m_14002a000 {
-// Does nothing (an empty override or callback).
-void FUN_14002a000()
+// src: PC_PDB_2019 0x14002a000
+void BGSSceneFillerSingleton::RegisterSceneFiller(Actor& arActor)
 {
 }
-}   // namespace f4m_14002a000
 
 // @f4 0x14002a010
 namespace f4m_14002a010 {
@@ -517,19 +516,20 @@ void FUN_14002a880()
 
 // @f4 0x14002a890
 namespace f4m_14002a890 {
-struct Object;
+extern float DAT_145ac7a08;   // AITimer::fTimer
 
-struct Object
+class AITimeStamp
 {
-	float f0;
+public:
+    float ElapsedTime() const;
+
+    float fTimeStamp;   // 0x0
 };
 
-extern float DAT_145ac7a08;
-
-float FUN_14002a890(Object* apThis)
+// src: PC_PDB_2019 0x14002a890
+float AITimeStamp::ElapsedTime() const
 {
-
-	return DAT_145ac7a08 - apThis->f0;
+    return DAT_145ac7a08 - fTimeStamp;
 }
 }   // namespace f4m_14002a890
 

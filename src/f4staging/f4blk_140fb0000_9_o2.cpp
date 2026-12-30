@@ -866,8 +866,6 @@ namespace f4m_140fb98b0 {
 // Turns the grenade off as any projectile, then processes its 3D; returns what the turn-off returned.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
 class Actor;
 class NiAVObject;
 
@@ -876,8 +874,7 @@ namespace CELLJobs
     struct AnimatedRefJobData;
 }
 
-// src: RTTI (Projectile; bases TESObjectREFR, TESForm); slots C6-D8 after CommonLibF4 Projectiles.h, the earlier
-// ones by their vtable offset
+// slots C6-D8 after CommonLibF4 Projectiles.h, the earlier ones by their vtable offset
 class Projectile
 {
 public:
@@ -1096,40 +1093,43 @@ public:
     virtual float GetWeaponSpeedMult() const;
     virtual bool GetStopMainSoundAfterImpact() const;
     virtual void ReportHavokDeactivation();
-    virtual bool FUN_140fcebc0(Actor* actionActor, bool silent);   // Projectile's TurnOff (slot D7)
-    virtual bool FUN_140fcecc0();                                  // Projectile's IsPermanent (slot D8)
+    virtual bool TurnOff(Actor* apActionActor, bool abSilent);
+    virtual bool IsPermanent();
 };
 
-// src: RTTI (GrenadeProjectile)
 class GrenadeProjectile : public Projectile
 {
 public:
-    bool FUN_140fb98b0(Actor* actionActor, bool silent);   // GrenadeProjectile's TurnOff (src: CommonLibF4 Projectiles.h, slot D7)
+    virtual bool TurnOff(Actor* apActionActor, bool abSilent);
 };
 
-bool GrenadeProjectile::FUN_140fb98b0(Actor* actionActor, bool silent)
+// src: PC_PDB_2019 0x140fb98b0
+bool GrenadeProjectile::TurnOff(Actor* apActionActor, bool abSilent)
 {
-    bool result = Projectile::FUN_140fcebc0(actionActor, silent);
+    bool bsuccess = Projectile::TurnOff(apActionActor, abSilent);
     Process3D();
-    return result;
+    return bsuccess;
 }
 }   // namespace f4m_140fb98b0
 
 // @f4 0x140fb98f0
 namespace f4m_140fb98f0 {
-struct Point3 {
-    float x;
-    float y;
-    float z;
+// The zero point.
+extern const NiPoint3 DAT_145c08da0;
+
+class NiAVObject;
+
+namespace bhkUtilFunctions {
+void AddVelocity(NiAVObject* apObject, const NiPoint3& aVelocity, bool abReset);
+}
+
+template <int I, int J>
+struct BSUntypedPointerHandle
+{
+    uint32_t iBits;
 };
 
-// The zero point.
-extern const Point3 DAT_145c08da0;
-
-struct Body;
-void FUN_141d8cee0(Body* body, const Point3& value, bool flag);
-
-class Reference {
+class GrenadeProjectile {
 public:
     virtual void Unknown000();
     virtual void Unknown001();
@@ -1271,7 +1271,7 @@ public:
     virtual void Unknown137();
     virtual void Unknown138();
     virtual void Unknown139();
-    virtual Body* GetBody();
+    virtual NiAVObject* Get3D();
     virtual void Unknown141();
     virtual void Unknown142();
     virtual void Unknown143();
@@ -1362,72 +1362,22 @@ public:
     virtual void Unknown228();
     virtual void Unknown229();
     virtual void Unknown230();
-    virtual void UpdateBody();
+    virtual void AddInitialVelocity();
 
-    void FUN_140fb98f0();
+    void HitBackToShooter();
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint32_t unk1A8;
+    char pad08[0x1a0];
+    BSUntypedPointerHandle<21, 5> hShooter;
 };
 
-// When the count at 0x1A8 is non-zero and the reference has a body, sets the body's value to the zero point and
-// refreshes the reference.
-void Reference::FUN_140fb98f0()
+// src: PC_PDB_2019 0x140fb98f0
+// When the grenade has a shooter and 3D, resets its 3D velocity to zero and re-adds initial velocity.
+void GrenadeProjectile::HitBackToShooter()
 {
-    if (unk1A8 != 0 && GetBody()) {
-        FUN_141d8cee0(GetBody(), DAT_145c08da0, true);
-        UpdateBody();
+    if (hShooter.iBits != 0 && Get3D()) {
+        NiAVObject* pav = Get3D();
+        bhkUtilFunctions::AddVelocity(pav, DAT_145c08da0, true);
+        AddInitialVelocity();
     }
 }
 }   // namespace f4m_140fb98f0
@@ -1437,8 +1387,6 @@ namespace f4m_140fb9990 {
 // Whether the grenade is permanent: when it is a mine, or as any projectile.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
 class Actor;
 class NiAVObject;
 
@@ -1447,8 +1395,7 @@ namespace CELLJobs
     struct AnimatedRefJobData;
 }
 
-// src: RTTI (Projectile; bases TESObjectREFR, TESForm); slots C6-D8 after CommonLibF4 Projectiles.h, the earlier
-// ones by their vtable offset
+// slots C6-D8 after CommonLibF4 Projectiles.h, the earlier ones by their vtable offset
 class Projectile
 {
 public:
@@ -1667,20 +1614,20 @@ public:
     virtual float GetWeaponSpeedMult() const;
     virtual bool GetStopMainSoundAfterImpact() const;
     virtual void ReportHavokDeactivation();
-    virtual bool FUN_140fcebc0(Actor* actionActor, bool silent);   // Projectile's TurnOff (slot D7)
-    virtual bool FUN_140fcecc0();                                  // Projectile's IsPermanent (slot D8)
+    virtual bool TurnOff(Actor* apActionActor, bool abSilent);
+    virtual bool IsPermanent();
 };
 
-// src: RTTI (GrenadeProjectile)
 class GrenadeProjectile : public Projectile
 {
 public:
-    bool FUN_140fb9990();   // GrenadeProjectile's IsPermanent (src: CommonLibF4 Projectiles.h, slot D8)
+    virtual bool IsPermanent();
 };
 
-bool GrenadeProjectile::FUN_140fb9990()
+// src: PC_PDB_2019 0x140fb9990
+bool GrenadeProjectile::IsPermanent()
 {
-    return IsMine() || Projectile::FUN_140fcecc0();
+    return IsMine() || Projectile::IsPermanent();
 }
 }   // namespace f4m_140fb9990
 
@@ -1689,115 +1636,138 @@ namespace f4m_140fb99d0 {
 // Saves a grenade projectile for a save game: the projectile's own state, then its decal group.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
+class BGSSaveGameBuffer
+{
+};
 
-// Private stand-ins until include/ has the types.
-class BGSSaveFormBuffer;
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+};
 
-// src: RTTI (BGSDecalGroup)
 class BGSDecalGroup
 {
 public:
-    void FUN_1401838d0(BGSSaveFormBuffer* buffer);
+    void SaveDecalGroup(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
-    void FUN_140fcd580(BGSSaveFormBuffer* buffer);   // Projectile::SaveGame, the base class's own
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 
-    unsigned char unknown000[0x270];
+    char pad08[0x268];
 };
 
-// src: RTTI (GrenadeProjectile); decalGroup after CommonLibF4 Projectiles.h.
 class GrenadeProjectile : public Projectile
 {
 public:
-    void FUN_140fb99d0(BGSSaveFormBuffer* buffer);
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 
-    BGSDecalGroup* decalGroup;
+    BGSDecalGroup* pDecalGroup;
 };
 
-void GrenadeProjectile::FUN_140fb99d0(BGSSaveFormBuffer* buffer)
+// src: PC_PDB_2019 0x140fb99d0
+void GrenadeProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    Projectile::FUN_140fcd580(buffer);
-    decalGroup->FUN_1401838d0(buffer);
+    Projectile::SaveGame(apSaveGameBuffer);
+    pDecalGroup->SaveDecalGroup(apSaveGameBuffer);
 }
 }   // namespace f4m_140fb99d0
 
 // @f4 0x140fb9a10
 namespace f4m_140fb9a10 {
-extern "C" {
-    void FUN_140fcdaa0(void* param);
-    void FUN_1401838e0(void* param1, void* param2);
-}
-
-struct TargetObject {
-    uint8_t unk_000[0x270];
-    void* field_270;
+class BGSLoadGameBuffer
+{
 };
 
-void FUN_140fb9a10(void* param_rcx, void* param_rdx) {
-    void* param_rbx = param_rdx;
-    TargetObject* obj = static_cast<TargetObject*>(param_rcx);
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
 
-    FUN_140fcdaa0(obj);
+class BGSDecalGroup
+{
+public:
+    void LoadDecalGroup(BGSLoadGameBuffer* apLoadGameBuffer);
+};
 
-    void* arg_rcx = obj->field_270;
-    void* arg_rdx = param_rbx;
+class Projectile
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    FUN_1401838e0(arg_rcx, arg_rdx);
+    char pad08[0x268];
+};
+
+class GrenadeProjectile : public Projectile
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    BGSDecalGroup* pDecalGroup;
+};
+
+// src: PC_PDB_2019 0x140fb9a10
+void GrenadeProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::LoadGame(apLoadGameBuffer);
+    pDecalGroup->LoadDecalGroup(apLoadGameBuffer);
 }
 }   // namespace f4m_140fb9a10
 
 // @f4 0x140fb9a50
 namespace f4m_140fb9a50 {
-void FUN_140fcdf10();
+class BGSLoadFormBuffer;
 
-void FUN_140fb9a50(void)
+class Projectile
 {
-    FUN_140fcdf10();
-    return;
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class GrenadeProjectile : public Projectile
+{
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fb9a50
+void GrenadeProjectile::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fb9a50
 
 // @f4 0x140fb9a60
 namespace f4m_140fb9a60 {
-// Finishes loading the projectile as any projectile, then runs the step at 0x140fb9db0 when bit 8 of its flags is set.
+// Finishes loading the projectile as any projectile, then tracks it when bit 8 of uiFlags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
+class BGSLoadFormBuffer;
 
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSLoadGameBuffer)
-class BGSLoadGameBuffer;
-
-// src: RTTI (Projectile); flags after CommonLibF4 Projectiles.h, with a bit test of our own
 class Projectile
 {
 public:
-    virtual ~Projectile();
-    void FUN_140fcdf70(BGSLoadGameBuffer* buffer);   // the projectile's own finish
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool IsFlagSet(uint32_t bit) const { return ((uiFlags >> bit) & 1) != 0; }
 
-    unsigned char unknown008[0x258];
-    uint64_t flags;   // 260
+    char pad08[0x258];
+    unsigned __int64 uiFlags;
 };
 
-// src: RTTI (GrenadeProjectile)
 class GrenadeProjectile : public Projectile
 {
 public:
-    void FUN_140fb9a60(BGSLoadGameBuffer* buffer);
-    void FUN_140fb9db0();
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    void Track();
 };
 
-void GrenadeProjectile::FUN_140fb9a60(BGSLoadGameBuffer* buffer)
+// src: PC_PDB_2019 0x140fb9a60
+void GrenadeProjectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FUN_140fcdf70(buffer);
+    Projectile::FinishLoadGame(apLoadGameBuffer);
     if (IsFlagSet(8))
-        FUN_140fb9db0();
+        Track();
 }
 }   // namespace f4m_140fb9a60
 
@@ -1809,30 +1779,28 @@ namespace f4m_140fb9aa0 {
 class BGSLoadFormBuffer;
 class BGSDecalGroup;
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
-    void FUN_140fce030(BGSLoadFormBuffer* buffer);   // Projectile::Revert, the base class's own
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    unsigned char unknown000[0x270];
+    char pad08[0x268];
 };
 
-// src: RTTI (GrenadeProjectile); fields after CommonLibF4 Projectiles.h.
 class GrenadeProjectile : public Projectile
 {
 public:
-    void FUN_140fb9aa0(BGSLoadFormBuffer* buffer);
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    BGSDecalGroup* decalGroup;
-    bool collisionGroupReset;
+    BGSDecalGroup* pDecalGroup;
+    bool bCollisionGroupReset;
 };
 
-void GrenadeProjectile::FUN_140fb9aa0(BGSLoadFormBuffer* buffer)
+// src: PC_PDB_2019 0x140fb9aa0
+void GrenadeProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FUN_140fce030(buffer);
-    collisionGroupReset = false;
+    Projectile::Revert(apLoadGameBuffer);
+    bCollisionGroupReset = false;
 }
 }   // namespace f4m_140fb9aa0
 
@@ -1874,20 +1842,35 @@ unsigned int GrenadeProjectile::GetCollisionGroup() const {
 
 // @f4 0x140fb9b00
 namespace f4m_140fb9b00 {
-void FUN_14040c4f0();
-
-void FUN_140fb9b00(void)
+class TESObjectREFR
 {
-    FUN_14040c4f0();
-    return;
+public:
+    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
+};
+
+class GrenadeProjectile : public TESObjectREFR
+{
+public:
+    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
+};
+
+// src: PC_PDB_2019 0x140fb9b00
+void GrenadeProjectile::GetLinearVelocity(NiPoint3& arVelocity) const
+{
+    TESObjectREFR::GetLinearVelocity(arVelocity);
 }
 }   // namespace f4m_140fb9b00
 
 // @f4 0x140fb9d50
 namespace f4m_140fb9d50 {
-class GrenadeProjectile;
+class GrenadeProjectile
+{
+public:
+    virtual bool TargetsWholeBody() const;
+};
 
-bool FUN_140fb9d50(const GrenadeProjectile*)
+// src: PC_PDB_2019 0x140fb9d50
+bool GrenadeProjectile::TargetsWholeBody() const
 {
     return true;
 }
@@ -1895,25 +1878,46 @@ bool FUN_140fb9d50(const GrenadeProjectile*)
 
 // @f4 0x140fb9d60
 namespace f4m_140fb9d60 {
-// FUN_140fb9d60: qword field getter at far offset 0x270.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long FUN_140fb9d60(void* self) { return *(long long*)((char*)self + 0x270); }
+class BGSDecalGroup;
+
+class GrenadeProjectile
+{
+public:
+    virtual BGSDecalGroup* GetDecalGroup() const;
+
+    char pad08[0x268];
+    BGSDecalGroup* pDecalGroup;
+};
+
+// src: PC_PDB_2019 0x140fb9d60
+BGSDecalGroup* GrenadeProjectile::GetDecalGroup() const
+{
+    return pDecalGroup;
+}
 }   // namespace f4m_140fb9d60
 
 // @f4 0x140fb9d70
 namespace f4m_140fb9d70 {
-struct Object_140fb9d70 {
-    char pad00[0x270];
-    void* pTarget;
+class BGSDecalGroup
+{
+public:
+    void RemoveAllDecals();
 };
 
-void FUN_140183860(Object_140fb9d70* object);
-
-void FUN_140fb9d70(Object_140fb9d70* object)
+class GrenadeProjectile
 {
-    Object_140fb9d70* target = (Object_140fb9d70*)object->pTarget;
-    if (target != 0)
-        FUN_140183860(target);
+public:
+    void KillDecalGroup();
+
+    char pad00[0x270];
+    BGSDecalGroup* pDecalGroup;
+};
+
+// src: PC_PDB_2019 0x140fb9d70
+void GrenadeProjectile::KillDecalGroup()
+{
+    if (pDecalGroup != nullptr)
+        pDecalGroup->RemoveAllDecals();
 }
 }   // namespace f4m_140fb9d70
 

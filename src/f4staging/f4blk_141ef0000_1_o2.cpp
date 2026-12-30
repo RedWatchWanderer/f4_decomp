@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "hkbMoveCharacterModifier.h"
 #include "havok_base.h"
 #include <new>
 #include <xmmintrin.h>
@@ -898,61 +899,18 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifie
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ef1750
-namespace f4m_141ef1750 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141ef1750
+void hkbMoveCharacterModifier::activate(const hkbContext& context)
 {
-    uint8_t pad0[0x70];
-    int m70; // +0x70
-};
-
-
-void FUN_141ef1750(Object* apArg1)
-{
-    apArg1->m70 = 0;
+    m_timeSinceLastModify = 0;
 }
-}   // namespace f4m_141ef1750
 
 // @f4 0x141ef1760
-namespace f4m_141ef1760 {
-struct Record_141ef1760
+// src: PC_PDB_2019 0x141ef1760
+void hkbMoveCharacterModifier::update(const hkbContext& context, float timestep)
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
-    unsigned int unk40;
-    unsigned int unk44;
-    unsigned int unk48;
-    unsigned int unk4c;
-    unsigned int unk50;
-    unsigned int unk54;
-    unsigned int unk58;
-    unsigned int unk5c;
-    unsigned int unk60;
-    unsigned int unk64;
-    unsigned int unk68;
-    unsigned int unk6c;
-    float value;
-};
-void FUN_141ef1760(Record_141ef1760* record, unsigned int context, float value)
-{
-    record->value = value;
+    m_timeSinceLastModify = timestep;
 }
-}   // namespace f4m_141ef1760
 
 // @f4 0x141ef1770
 namespace f4m_141ef1770 {

@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "BSTEventSink.h"
 #include <windows.h>
+#include "TES.h"
 
 // @f4 0x1400f70a0
 namespace f4m_1400f70a0 {
@@ -334,17 +335,11 @@ void* FUN_1400f74c0(Obj_1400f74c0* self, void* a, void* b, Vec2_1400f74c0* pos, 
 }   // namespace f4m_1400f74c0
 
 // @f4 0x1400f7a80
-namespace f4m_1400f7a80 {
-struct Object {
-    uint8_t pad0[0xd8];
-    void* field;
-};
-
-void* FUN_1400f7a80(Object* obj)
+// src: PC_PDB_2019 0x1400f7a80
+TESWorldSpace* TES::GetWorldSpace() const
 {
-    return obj->field;
+    return pWorldSpace;
 }
-}   // namespace f4m_1400f7a80
 
 // @f4 0x1400f7a90
 namespace f4m_1400f7a90 {

@@ -6,6 +6,7 @@
 #include "NiExtraData.h"
 #include <intrin.h>
 #include <new>
+#include "BSClothExtraData.h"
 
 // @f4 0x141da7920
 namespace f4m_141da7920 {
@@ -355,16 +356,13 @@ int ResourceRegistrar::FUN_141da7b10(SharedResource* resource) {
 }   // namespace f4m_141da7b10
 
 // @f4 0x141da7ec0
-namespace f4m_141da7ec0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141da6240();
-
-void FUN_141da7ec0(void)
+namespace CreateNS_BSClothExtraData {
+// src: PC_PDB_2019 0x141da7ec0
+NiObject* Create()
 {
-    FUN_141da6240();
-    return;
+    return BSClothExtraData::CreateObject();
 }
-}   // namespace f4m_141da7ec0
+}
 
 // @f4 0x141da7ed0
 namespace f4m_141da7ed0 {

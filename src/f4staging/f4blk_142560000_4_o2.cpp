@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "VelocityObstacle_ObstaclePolygon.h"
 
 // @f4 0x142564060
 namespace f4m_142564060 {
@@ -162,12 +163,12 @@ void FUN_142564180(char* object, Stream_142564180* stream)
 }   // namespace f4m_142564180
 
 // @f4 0x1425641c0
-namespace f4m_1425641c0 {
-// Does nothing (an empty override or callback).
-void FUN_1425641c0()
+namespace VelocityObstacle {
+// src: PC_PDB_2019 0x1425641c0
+void ObstaclePolygon::Invariant() const
 {
 }
-}   // namespace f4m_1425641c0
+}
 
 // @f4 0x1425641d0
 namespace f4m_1425641d0 {

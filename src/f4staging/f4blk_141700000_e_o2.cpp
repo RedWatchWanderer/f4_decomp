@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSBoneLODTuple.h"
+#include "BShkbHkxDB_ProjectDBData.h"
+#include "BShkbUtils_CreateStateArrayFunctor.h"
 
 // @f4 0x14170e000
 namespace f4m_14170e000 {
@@ -255,18 +258,11 @@ void* FUN_14170e400(UnkObject* self) {
 }   // namespace f4m_14170e400
 
 // @f4 0x14170e410
-namespace f4m_14170e410 {
-// src: reasoned; the object whose first word this reports.
-struct ValueHolder
+// src: PC_PDB_2019 0x14170e410
+const unsigned int BSBoneLODTuple::QDistance() const
 {
-    int value;              // 0x00
-};
-
-int FUN_14170e410(ValueHolder* object)
-{
-    return object->value;
+    return uiDistance;
 }
-}   // namespace f4m_14170e410
 
 // @f4 0x14170e420
 namespace f4m_14170e420 {
@@ -330,34 +326,13 @@ void* FUN_14170e450(UnkObject* self) {
 }   // namespace f4m_14170e450
 
 // @f4 0x14170e460
-namespace f4m_14170e460 {
-struct UnknownRecord
+namespace BShkbUtils {
+// src: PC_PDB_2019 0x14170e460
+int CreateStateArrayFunctor::QMaxID() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-};
-int FUN_14170e460(const UnknownRecord* record)
-{
-    return record->unk48;
+    return iMaxID;
 }
-}   // namespace f4m_14170e460
+}
 
 // @f4 0x14170e470
 namespace f4m_14170e470 {
@@ -653,14 +628,13 @@ const void* BGSProcedureRangeExecState::FUN_14170e560() const
 }   // namespace f4m_14170e560
 
 // @f4 0x14170e570
-namespace f4m_14170e570 {
-struct Obj {
-    char m_pad_0x0[0x150];
-    void* m_value;
-};
-
-void* FUN_14170e570(Obj* self) { return self->m_value; }
-}   // namespace f4m_14170e570
+namespace BShkbHkxDB {
+// src: PC_PDB_2019 0x14170e570
+hkbProjectData* ProjectDBData::QhkbProjectData()
+{
+    return phkbProjectData;
+}
+}
 
 // @f4 0x14170e580
 namespace f4m_14170e580 {

@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142270000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_TextFormat.h"
+#include "Scaleform_String.h"
+#include "Scaleform_StringDH.h"
 
 
 // @f4 0x142270790
@@ -207,23 +210,20 @@ namespace Scaleform
 }   // namespace f4m_142270840
 
 // @f4 0x142270a40
-namespace f4m_142270a40 {
-void* FUN_142124f30(void* object);
-
-struct FlaggedObject_142270a40
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x142270a40
+bool TextFormat::IsUrlCleared() const
 {
-    uint8_t unk00[0x20];
-    uint8_t sub[0x2a];   
-    uint16_t flags;      
-};
-
-bool FUN_142270a40(FlaggedObject_142270a40* object)
-{
-    if ((object->flags & 0x100) != 0)
+    if ((PresentMask & 0x100) != 0)
     {
-        if (FUN_142124f30(&object->sub) == 0)
+        if (Url.GetLength() == 0)
             return true;
     }
     return false;
 }
-}   // namespace f4m_142270a40
+}
+}
+}
+

@@ -225,11 +225,26 @@ namespace hkbInternal
 
 // @f4 0x141a271f0
 namespace f4m_141a271f0 {
-void FUN_141a26f80(void* arg0, int arg1, int arg2, int arg3, int arg4);
-
-void FUN_141a271f0(void* arg0, int arg1, int arg2)
+namespace hkbInternal {
+namespace hks {
+enum Opcode
 {
-    FUN_141a26f80(arg0, 9, arg1, arg2 + 1, 0);
+    HKS_OPCODE_RETURN = 9,
+};   // only the values used here
+
+class CodeGenerator
+{
+protected:
+    unsigned int appendCodeABC(Opcode op, int a, int b, int c);
+    void appendReturn(unsigned int firstRegister, unsigned int numReturns);
+};
+
+// src: PC_PDB_2019 0x141a271f0
+void CodeGenerator::appendReturn(unsigned int firstRegister, unsigned int numReturns)
+{
+    appendCodeABC(HKS_OPCODE_RETURN, firstRegister, numReturns + 1, 0);
+}
+}
 }
 }   // namespace f4m_141a271f0
 
@@ -303,12 +318,22 @@ int CodeGenerator::appendCode(int type, int operand)
 
 // @f4 0x141a272b0
 namespace f4m_141a272b0 {
-void FUN_141a2ba30(void* self, void* arg);
-
-void FUN_141a272b0(void* self, int mode, void* arg)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    if (mode == 0)
-        FUN_141a2ba30(self, arg);
+protected:
+    void signalError(const char* msg);
+    void checkCondition(int test, const char* message);
+};
+
+// src: PC_PDB_2019 0x141a272b0
+void CodeGenerator::checkCondition(int test, const char* message)
+{
+    if (test == 0)
+        signalError(message);
+}
+}
 }
 }   // namespace f4m_141a272b0
 

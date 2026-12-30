@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSGFxDisplayObject.h"
+#include "BSGFxShaderFXTarget.h"
+#include "FlashHitIndicator.h"
+#include "HUDComponentBase.h"
+#include "Scaleform_GFx_FunctionHandler.h"
 
 // @f4 0x140b34030
 namespace f4m_140b34030 {
@@ -431,28 +436,19 @@ bool FlashHitIndicator::FUN_140b346f0(const UIMessage* message)
 }   // namespace f4m_140b346f0
 
 // @f4 0x140b34730
-namespace f4m_140b34730 {
-void FUN_140a22cc0(void*);
-void FUN_14210d600(void*, const char*);
-
-void FUN_140b34730(void* apArg1)
+// src: PC_PDB_2019 0x140b34730
+void FlashHitIndicator::ShowHitIndicator()
 {
-    FUN_140a22cc0(apArg1);
-    FUN_14210d600(apArg1, "Start");
+    EnableWidgetDisplay();
+    GotoAndPlay("Start");
 }
-}   // namespace f4m_140b34730
 
 // @f4 0x140b34760
-namespace f4m_140b34760 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_140a22ce0();
-
-void FUN_140b34760(void)
+// src: PC_PDB_2019 0x140b34760
+void FlashHitIndicator::onAnimationComplete(const Scaleform::GFx::FunctionHandler::Params&)
 {
-    FUN_140a22ce0();
-    return;
+    DisableWidgetDisplay();
 }
-}   // namespace f4m_140b34760
 
 // @f4 0x140b34770
 namespace f4m_140b34770 {

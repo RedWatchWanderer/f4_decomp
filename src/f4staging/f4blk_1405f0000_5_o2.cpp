@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSLocAlias.h"
+#include "BGSRefAlias.h"
+#include "BGSStoryEvent.h"
+#include "BGSStoryEventMember.h"
 
 // @f4 0x1405f5110
 namespace f4m_1405f5110 {
@@ -389,23 +393,11 @@ uint32_t Flags::FUN_1405f5660() const
 }   // namespace f4m_1405f5660
 
 // @f4 0x1405f5670
-namespace f4m_1405f5670 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void* FUN_1405f5670(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x1405f5670
+TESCondition* BGSRefAlias::QAliasConditions() const
+{
+    return pConditions;
 }
-}   // namespace f4m_1405f5670
 
 // @f4 0x1405f5680
 namespace f4m_1405f5680 {
@@ -553,19 +545,11 @@ void* Cls1405f5710::FUN_1405f5710()
 }   // namespace f4m_1405f5710
 
 // @f4 0x1405f5730
-namespace f4m_1405f5730 {
-struct Object_1405f5730
+// src: PC_PDB_2019 0x1405f5730
+unsigned int BGSLocAlias::QClosestToAlias() const
 {
-    uint8_t unk00[0x58];
-    uint32_t value; // 0x58
-};
-
-// Returns the 32-bit field at offset 0x58.
-uint32_t FUN_1405f5730(const Object_1405f5730* object)
-{
-    return object->value;
+    return uiClosestToAlias;
 }
-}   // namespace f4m_1405f5730
 
 // @f4 0x1405f5740
 namespace f4m_1405f5740 {
@@ -598,23 +582,11 @@ uint16_t* GetOffset28IfWordAt20Equals0_1405f5750(uint16_t* fields) {
 }   // namespace f4m_1405f5750
 
 // @f4 0x1405f5760
-namespace f4m_1405f5760 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void* FUN_1405f5760(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x1405f5760
+TESCondition* BGSLocAlias::QConditions() const
+{
+    return pConditions;
 }
-}   // namespace f4m_1405f5760
 
 // @f4 0x1405f5770
 namespace f4m_1405f5770 {
@@ -754,15 +726,11 @@ int FUN_1405f58e0(Obj* self) { return self->m_type == 4 ? self->m_value : 0; }
 }   // namespace f4m_1405f58e0
 
 // @f4 0x1405f58f0
-namespace f4m_1405f58f0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1405f58f0 {
-    int value;
-};
-
-// Returns the object's value field.
-int FUN_1405f58f0(Owner_1405f58f0* self) { return self->value; }
-}   // namespace f4m_1405f58f0
+// src: PC_PDB_2019 0x1405f58f0
+BGSStoryEventMember::DATA_TYPE BGSStoryEventMember::QDataType() const
+{
+    return eType;
+}
 
 // @f4 0x1405f5900
 namespace f4m_1405f5900 {
@@ -807,16 +775,11 @@ bool NiAVObject::FUN_1405f5920()
 }   // namespace f4m_1405f5920
 
 // @f4 0x1405f5930
-namespace f4m_1405f5930 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1405f5930 {
-    uint8_t unknown0[4];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1405f5930(Owner_1405f5930* p) { return p->value; }
-}   // namespace f4m_1405f5930
+// src: PC_PDB_2019 0x1405f5930
+unsigned int BGSStoryEvent::QEventIndex() const
+{
+    return uiIndex;
+}
 
 // @f4 0x1405f5940
 namespace f4m_1405f5940 {

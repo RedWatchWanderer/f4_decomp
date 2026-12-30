@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include <windows.h>
+#include "Scaleform_GFx_GFxMovieDefImplKeyInterface.h"
+#include "Scaleform_GFx_ResourceKey.h"
 
 // @f4 0x1421fa3f0
 namespace f4m_1421fa3f0 {
@@ -1189,13 +1191,15 @@ ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const 
 }   // namespace f4m_1421fadc0
 
 // @f4 0x1421fadd0
-namespace f4m_1421fadd0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1421fadd0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421fadd0
+ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const
 {
-    return 1;
+    return ResourceKey::Key_Unique;
 }
-}   // namespace f4m_1421fadd0
+}
+}
 
 // @f4 0x1421fae70
 namespace f4m_1421fae70 {

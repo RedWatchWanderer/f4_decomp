@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410c2010
 namespace f4m_1410c2010 {
@@ -872,11 +873,11 @@ void* FUN_1410c2c70(void* value)
 }   // namespace f4m_1410c2c70
 
 // @f4 0x1410c2c80
-namespace f4m_1410c2c80 {
-// FUN_1410c2c80: qword getter at far offset 0x140.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long FUN_1410c2c80(void* self) { return *(long long*)((char*)self + 0x140); }
-}   // namespace f4m_1410c2c80
+// src: PC_PDB_2019 0x1410c2c80
+const CombatBehaviorTreeNode* CombatBehaviorThread::QPreviousNode() const
+{
+    return pPreviousNode;
+}
 
 // @f4 0x1410c2c90
 namespace f4m_1410c2c90 {

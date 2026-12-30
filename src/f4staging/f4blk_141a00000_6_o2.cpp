@@ -4,6 +4,7 @@
 #include <string.h>
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
+#include "hkbInternal_hks_StringTable.h"
 
 // @f4 0x141a06020
 namespace f4m_141a06020 {
@@ -562,14 +563,15 @@ uint32_t FUN_141a06710(int64_t *argument1,uint32_t argument2)
 }   // namespace f4m_141a06710
 
 // @f4 0x141a06740
-namespace f4m_141a06740 {
-void FUN_141a06f10(void* a, void* b, void* c, void* d, void* e, uint32_t f);
-
-void FUN_141a06740(void* a, void* b, void* c, void* d, uint32_t stackArg)
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a06740
+InternString* StringTable::internHashed(hkbInternal::lua_State* s, const char* data, unsigned __int64 length, unsigned int hash)
 {
-    FUN_141a06f10(a, b, 0, c, d, stackArg);
+    return real_intern_inplace(s, NULL, data, length, hash);
 }
-}   // namespace f4m_141a06740
+}
+}
 
 // @f4 0x141a06770
 namespace f4m_141a06770 {

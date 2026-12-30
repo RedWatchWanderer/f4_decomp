@@ -1,122 +1,175 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
-struct FixedString {
-  const char *entry;
-  void FUN_141b41d40(const char *) throw();
-  void FUN_141b41e60();
-  const char *FUN_141b41fe0() const;
-  explicit FixedString(const char *text) { FUN_141b41d40(text); }
-  ~FixedString() { FUN_141b41e60(); }
+
+class TESForm;
+
+class BSFixedString
+{
+public:
+    explicit BSFixedString(const char* apText) throw();
+    ~BSFixedString();
+    const char* QString() const;
+
+    const char* pData;   // 00
 };
-struct BSString {
-  BSString() : text(0), length(0), capacity(0) {}
-  char *text;
-  unsigned short length, capacity;
-  void FUN_140044040(const char *, unsigned);
-  void FUN_14006e150(const char *);
+
+class DynamicMemoryManagementPol;
+
+template <class T, int N, class Policy>
+class BSStringT
+{
+public:
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+    bool Set(const T* apText, uint64_t auiMaxLen);
+    BSStringT& operator+=(const T* apText);
+    const T* QString() const { return pString ? pString : ""; }
+
+    T* pString;         // 00
+    uint16_t sLen;      // 08
+    uint16_t sMaxLen;   // 0A
 };
-extern void FUN_1400431d0(char *, unsigned, const char *, ...);
-extern const char *DAT_143731330;
-extern const char *DAT_1437312d0;
-struct ActorValueInfo {
-  const char *FUN_14069f7f0() const;
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+
+int BSsprintf(char* apBuffer, uint64_t auiSize, const char* apFormat, ...);
+
+extern const char* DAT_143731330;   // the word before the level number
+extern const char* DAT_1437312d0;   // the text before the requirements
+
+class ActorValueInfo
+{
+public:
+    const char* QAbbreviation() const;
 };
-struct ActorValueOwner {
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &) const;
-  virtual float GetPermanentActorValue(const ActorValueInfo &) const;
-  virtual float GetBaseActorValue(const ActorValueInfo &) const;
+
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
 };
-struct Player {
-  unsigned char reference[0x58];
-  ActorValueOwner values;
-  unsigned short FUN_140d79e90() const;
+
+class Actor
+{
+public:
+    uint16_t GetLevel() const;
+
+    uint8_t pad00[0x58];
+    ActorValueOwner ActorValues;   // 58 (its ActorValueOwner base)
 };
-extern Player *DAT_145aa4388;
-struct Condition {
-  Condition *next;
-  unsigned char comparisonAndRunOn[16];
-  unsigned short function;
-  ActorValueInfo *value;
-  void *secondParameter;
-  unsigned char flags;
-  float FUN_14072c440() const;
+
+extern Actor* DAT_145aa4388;   // the player
+
+class TESConditionItem
+{
+public:
+    float GetComparisonValue() const;
+
+    TESConditionItem* pNext;         // 00
+    uint8_t pad08[0x10];
+    uint16_t iFunction;              // 18 (Data.FunctionData)
+    ActorValueInfo* pActorValue;     // 20 (Data.FunctionData, first parameter)
+    void* pSecondParameter;          // 28
+    uint8_t iFlags;                  // 30 (Data.iFlags; the comparison is in the upper three bits)
 };
-struct Description {
-  void FUN_14014faf0(BSString &, void *) const;
+
+class TESDescription
+{
+public:
+    void GetDescription(BSString& arOutText, const TESForm* apParent) const;
 };
-struct BGSPerk {
-  unsigned char form[0x30];
-  Description description;
-  unsigned char perkData[0x28];
-  signed char requiredLevel;
-  Condition *conditions;
-  void FUN_140571290(BSString &) const;
+
+struct PerkData {
+    bool bTrait;        // 00
+    signed char cLevel; // 01
+    uint8_t cNumRanks;  // 02
+    bool bPlayable;     // 03
+    bool bHidden;       // 04
 };
-enum { GetBaseAV = 277, GetPermanentAV = 494 };
+
+struct TESCondition {
+    TESConditionItem* pHead;   // 00
+};
+
+class BGSPerk
+{
+public:
+    void BuildDescriptionString(BSString& arOutText) const;
+
+    uint8_t pad00[0x30];
+    TESDescription Description;    // 30 (its TESDescription base)
+    uint8_t pad31[0x27];
+    PerkData Data;                 // 58
+    TESCondition PerkConditions;   // 60
+};
+
+enum SCRIPT_OUTPUT { GetBaseActorValue = 277, GetPermanentActorValue = 494 };
 
 // src: PC_PDB_2019 0x140571290
-void BGSPerk::FUN_140571290(BSString &out) const {
-  static const FixedString gray("<font color='#888888'>");
-  static const FixedString close("</font>");
-  Condition *condition = conditions;
-  char level[64] = "";
-  char requirement[64] = "";
-  out.FUN_140044040("", 0);
-  signed char needed = requiredLevel;
+void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
+  static const BSFixedString strGreyOutTagStart("<font color='#888888'>");
+  static const BSFixedString strGreyOutTagEnd("</font>");
+  const TESConditionItem *pcurrCondition = PerkConditions.pHead;
+  char strLevelTemp[64] = "";
+  char strReqsTemp[64] = "";
+  arOutText.Set("", 0);
+  signed char needed = Data.cLevel;
   if (needed > 0) {
-    if (needed <= DAT_145aa4388->FUN_140d79e90())
-      FUN_1400431d0(level, sizeof(level), "%s %d", DAT_143731330,
-                    requiredLevel);
+    if (needed <= DAT_145aa4388->GetLevel())
+      BSsprintf(strLevelTemp, sizeof(strLevelTemp), "%s %d", DAT_143731330,
+                    Data.cLevel);
     else {
-      const char *suffix = close.FUN_141b41fe0();
-      signed char displayLevel = requiredLevel;
-      FUN_1400431d0(level, sizeof(level), "%s%s %d%s", gray.FUN_141b41fe0(),
+      const char *suffix = strGreyOutTagEnd.QString();
+      signed char displayLevel = Data.cLevel;
+      BSsprintf(strLevelTemp, sizeof(strLevelTemp), "%s%s %d%s", strGreyOutTagStart.QString(),
                     DAT_143731330, displayLevel, suffix);
     }
   }
-  for (; condition; condition = condition->next) {
-    if (condition->function != GetBaseAV &&
-        condition->function != GetPermanentAV)
+  for (; pcurrCondition; pcurrCondition = pcurrCondition->pNext) {
+    if (pcurrCondition->iFunction != GetBaseActorValue &&
+        pcurrCondition->iFunction != GetPermanentActorValue)
       continue;
-    unsigned char op = condition->flags >> 5;
+    unsigned char op = pcurrCondition->iFlags >> 5;
     if (static_cast<unsigned char>(op - 2) > 1)
       continue;
-    ActorValueInfo *value = condition->value;
-    if (!value)
+    ActorValueInfo *pinfo = pcurrCondition->pActorValue;
+    if (!pinfo)
       continue;
-    const char *name = value->FUN_14069f7f0();
-    if (!name)
+    const char *pname = pinfo->QAbbreviation();
+    if (!pname)
       continue;
-    bool met = (condition->function == GetBaseAV &&
-                DAT_145aa4388->values.GetBaseActorValue(*value) >=
-                    condition->FUN_14072c440()) ||
-               (condition->function == GetPermanentAV &&
-                DAT_145aa4388->values.GetPermanentActorValue(*value) >=
-                    condition->FUN_14072c440());
-    int amount = static_cast<int>(condition->FUN_14072c440());
-    if (met)
-      FUN_1400431d0(requirement, sizeof(requirement), "%s %d", name, amount);
+    bool passesReqs = (pcurrCondition->iFunction == GetBaseActorValue &&
+                DAT_145aa4388->ActorValues.GetBaseActorValue(*pinfo) >=
+                    pcurrCondition->GetComparisonValue()) ||
+               (pcurrCondition->iFunction == GetPermanentActorValue &&
+                DAT_145aa4388->ActorValues.GetPermanentActorValue(*pinfo) >=
+                    pcurrCondition->GetComparisonValue());
+    int compValue = static_cast<int>(pcurrCondition->GetComparisonValue());
+    if (passesReqs)
+      BSsprintf(strReqsTemp, sizeof(strReqsTemp), "%s %d", pname, compValue);
     else
-      FUN_1400431d0(requirement, sizeof(requirement), "%s%s %d%s",
-                    gray.FUN_141b41fe0(), name, amount, close.FUN_141b41fe0());
+      BSsprintf(strReqsTemp, sizeof(strReqsTemp), "%s%s %d%s",
+                    strGreyOutTagStart.QString(), pname, compValue, strGreyOutTagEnd.QString());
   }
-  if (level[0] || requirement[0]) {
-    out.FUN_14006e150(DAT_1437312d0);
-    if (level[0]) {
-      out.FUN_14006e150(level);
-      if (requirement[0])
-        out.FUN_14006e150(", ");
+  if (strLevelTemp[0] || strReqsTemp[0]) {
+    arOutText += DAT_1437312d0;
+    if (strLevelTemp[0]) {
+      arOutText += strLevelTemp;
+      if (strReqsTemp[0])
+        arOutText += ", ";
     }
-    if (requirement[0])
-      out.FUN_14006e150(requirement);
-    out.FUN_14006e150("\n");
+    if (strReqsTemp[0])
+      arOutText += strReqsTemp;
+    arOutText += "\n";
   }
-  BSString body;
-  description.FUN_14014faf0(body, 0);
-  out.FUN_14006e150(body.text ? body.text : "");
-  char *allocation = body.text;
-  if (allocation) {
-    MemoryManager::Instance().Deallocate(allocation, false);
+  BSString tempDesc;
+  Description.GetDescription(tempDesc, 0);
+  arOutText += tempDesc.QString();
+  // tempDesc's destructor, written out: with a destructor in the class the compiler adds exception handling that the
+  // game's function does not have.
+  char *pstring = tempDesc.pString;
+  if (pstring) {
+    MemoryManager::Instance().Deallocate(pstring, false);
   }
 }

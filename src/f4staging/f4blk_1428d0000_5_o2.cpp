@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "ImageSpaceEffectNoise.h"
 
 // @f4 0x1428d5050
 namespace f4m_1428d5050 {
@@ -440,26 +441,15 @@ void ImageSpaceEffectNoise::InitializeUtilityBuffers()
 }   // namespace f4m_1428d5870
 
 // @f4 0x1428d59b0
-namespace f4m_1428d59b0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1428d59b0
+bool ImageSpaceEffectNoise::UpdateParams(ImageSpaceEffectParam*)
 {
-	char pad00[0x370];
-	unsigned char u370;
-};
-
-void FUN_1428d5870();
-
-unsigned char FUN_1428d59b0(Object* apThis)
-{
-	if (!apThis->u370)
-	{
-	FUN_1428d5870();
-	}
-	return 1;
+    if (!bIsLoaded)
+    {
+    InitializeUtilityBuffers();
+    }
+    return true;
 }
-}   // namespace f4m_1428d59b0
 
 // @f4 0x1428d59d0
 namespace f4m_1428d59d0 {

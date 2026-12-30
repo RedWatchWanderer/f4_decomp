@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSSegmentedTriShape.h"
+#include "NiGeometry.h"
+#include "NiTriBasedGeom.h"
+#include "NiTriShape.h"
 
 // @f4 0x141bc5080
 namespace f4m_141bc5080 {
@@ -52,26 +56,18 @@ extern "C" void FUN_141bc50c0(Object_141bc50c0* self, void* arg)
 }   // namespace f4m_141bc50c0
 
 // @f4 0x141bc5100
-namespace f4m_141bc5100 {
-void FUN_141bc9d90();
-
-void FUN_141bc5100(void)
+// src: PC_PDB_2019 0x141bc5100
+void BSSegmentedTriShape::LinkObject(NiStream& kStream)
 {
-    FUN_141bc9d90();
-    return;
+    NiTriShape::LinkObject(kStream);
 }
-}   // namespace f4m_141bc5100
 
 // @f4 0x141bc5110
-namespace f4m_141bc5110 {
-void FUN_141bc9da0();
-
-void FUN_141bc5110(void)
+// src: PC_PDB_2019 0x141bc5110
+bool BSSegmentedTriShape::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bc9da0();
-    return;
+    return NiTriShape::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bc5110
 
 // @f4 0x141bc5120
 namespace f4m_141bc5120 {
@@ -92,15 +88,11 @@ extern "C" void FUN_141bc5120(Cls_141bc5120* self, void* arg)
 }   // namespace f4m_141bc5120
 
 // @f4 0x141bc5160
-namespace f4m_141bc5160 {
-void FUN_141bc9dc0();
-
-void FUN_141bc5160(void)
+// src: PC_PDB_2019 0x141bc5160
+bool BSSegmentedTriShape::IsEqual(NiObject* pkObject)
 {
-    FUN_141bc9dc0();
-    return;
+    return NiTriShape::IsEqual(pkObject);
 }
-}   // namespace f4m_141bc5160
 
 // @f4 0x141bc5170
 namespace f4m_141bc5170 {
@@ -307,75 +299,80 @@ Obj* FUN_141bc54d0(Obj* self) { return (Obj*)((char*)self + 0x150); }
 }   // namespace f4m_141bc54d0
 
 // @f4 0x141bc54e0
-namespace f4m_141bc54e0 {
-class BSSegmentedTriShape;
-
-int FUN_141bc54e0(const BSSegmentedTriShape*)
+// src: PC_PDB_2019 0x141bc54e0
+BSMultiIndexTriShape* NiGeometry::IsMultiIndexTriShape()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141bc54e0
 
 // @f4 0x141bc54f0
-namespace f4m_141bc54f0 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc54f0(BSSegmentedTriShape* self)
+// src: PC_PDB_2019 0x141bc54f0
+NiGeometry* NiGeometry::IsNiGeometry()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bc54f0
 
 // @f4 0x141bc5500
-namespace f4m_141bc5500 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc5500(BSSegmentedTriShape* self)
+// src: PC_PDB_2019 0x141bc5500
+NiTriBasedGeom* NiTriBasedGeom::IsNiTriBasedGeom()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bc5500
 
 // @f4 0x141bc5510
-namespace f4m_141bc5510 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc5510(BSSegmentedTriShape* self)
+// src: PC_PDB_2019 0x141bc5510
+NiTriShape* NiTriShape::IsNiTriShape()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bc5510
 
 // @f4 0x141bc5520
-namespace f4m_141bc5520 {
-class BSSegmentedTriShape;
-
-BSSegmentedTriShape* FUN_141bc5520(BSSegmentedTriShape* self)
+// src: PC_PDB_2019 0x141bc5520
+BSSegmentedTriShape* BSSegmentedTriShape::IsSegmentedTriShape()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bc5520
 
 // @f4 0x141bc5530
 namespace f4m_141bc5530 {
-extern void* DAT_145c0a2f0;
-void* FUN_141b8fa80();
+class NiPoint3;
 
-void FUN_141bc5530()
+extern unsigned int* DAT_145c0a2f0;   // NiPoint3::ms_pSqrtTable
+
+class NiPoint3
 {
-    DAT_145c0a2f0 = FUN_141b8fa80();
+public:
+    static void _SDMInit();
+protected:
+    static unsigned int* InitSqrtTable();
+};
+
+// src: PC_PDB_2019 0x141bc5530
+void NiPoint3::_SDMInit()
+{
+    DAT_145c0a2f0 = InitSqrtTable();
 }
 }   // namespace f4m_141bc5530
 
 // @f4 0x141bc5550
 namespace f4m_141bc5550 {
-extern void* DAT_145c0a2f0;
-void FUN_141b3d920(void*);
+class NiPoint3;
 
-void FUN_141bc5550()
+extern unsigned int* DAT_145c0a2f0;   // NiPoint3::ms_pSqrtTable
+
+class NiPoint3
 {
-    FUN_141b3d920(DAT_145c0a2f0);
-    DAT_145c0a2f0 = 0;
+public:
+    static void _SDMShutdown();
+};
+
+void _NiFree(void* pvMem);
+
+// src: PC_PDB_2019 0x141bc5550
+void NiPoint3::_SDMShutdown()
+{
+    _NiFree(DAT_145c0a2f0);
+    DAT_145c0a2f0 = NULL;
 }
 }   // namespace f4m_141bc5550
 

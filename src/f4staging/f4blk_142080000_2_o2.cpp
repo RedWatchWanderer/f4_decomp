@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142080000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AvmSpriteBase.h"
+#include "Scaleform_GFx_DisplayList.h"
 
 
 // @f4 0x1420823f0
@@ -889,17 +891,23 @@ bool Scaleform::GFx::AS3::MovieRoot::CheckAvm()
 }   // namespace f4m_142082ef0
 
 // @f4 0x142082fe0
-namespace f4m_142082fe0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142082fe0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142082fe0
+bool AvmSpriteBase::CheckCandidateListLevel(int) const
 {
     return false;
 }
-}   // namespace f4m_142082fe0
+}
+}
 
 // @f4 0x142082ff0
-namespace f4m_142082ff0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142082ff0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142082ff0
+void DisplayList::CheckConsistency(DisplayObjectBase*) const
+{
 }
-}   // namespace f4m_142082ff0
+}
+}
+

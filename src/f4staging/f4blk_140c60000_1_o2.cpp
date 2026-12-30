@@ -7,77 +7,126 @@
 
 // @f4 0x140c61050
 namespace f4m_140c61050 {
-extern "C" void* FUN_140c6cc60(void* self);
-extern "C" void FUN_140aa5400(void* self, void* arg);
-extern "C" void* DAT_1459d6fd0;
-extern "C" void* DAT_1458d0898;
+class Actor;
+class MagicTarget;
+class MenuModeChangeEvent;
 
-extern "C" void FUN_140c61050(void* self)
+template<class T>
+class BSTEventSink {
+public:
+	void* vptr;
+};
+
+template<class T>
+class BSTEventSource {
+public:
+	void RegisterSink(BSTEventSink<T>* pSink);
+};
+
+class UI {
+public:
+	char pad00[0x70];
+	BSTEventSource<MenuModeChangeEvent> menuModeChangeEvent; // 70
+};
+
+class JetpackEffect {
+public:
+	char pad00[0x58];
+	MagicTarget* pTarget; // 58
+	char pad60[0x68];
+	BSTEventSink<MenuModeChangeEvent> menuModeChangeEventSink; // C8
+
+private:
+	// src: PC_PDB_2019 0x140c61050
+	void RegisterHandlers();
+};
+
+class MagicTarget {
+public:
+	Actor* GetTargetAsActor();
+};
+
+extern Actor* DAT_1459d6fd0;
+extern UI* DAT_1458d0898;
+
+void JetpackEffect::RegisterHandlers()
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x58);
-    if (p != nullptr) {
-        void* r = FUN_140c6cc60(p);
-        if (r != nullptr && r == DAT_1459d6fd0) {
-            void* base = DAT_1458d0898;
-            FUN_140aa5400(reinterpret_cast<uint8_t*>(base) + 0x70, reinterpret_cast<uint8_t*>(self) + 0xC8);
-        }
-    }
+	if (this->pTarget != nullptr) {
+		Actor* ptargetActor = this->pTarget->GetTargetAsActor();
+		if (ptargetActor != nullptr && ptargetActor == DAT_1459d6fd0) {
+			UI* base = DAT_1458d0898;
+			base->menuModeChangeEvent.RegisterSink(&this->menuModeChangeEventSink);
+		}
+	}
 }
 }   // namespace f4m_140c61050
 
 // @f4 0x140c610a0
 namespace f4m_140c610a0 {
-struct Object;
-struct Type_1458d0898;
+class Actor;
+class MagicTarget;
+class MenuModeChangeEvent;
 
-struct Memberc8_Object
-{
-	char data[0x10];
+template<class T>
+class BSTEventSink {
+public:
+	void* vptr;
 };
 
-struct Object
-{
-	char pad00[0x58];
-	unsigned __int64 u58;
-	char pad60[0x68];
-	Memberc8_Object kc8;
-	unsigned char ud8;
+template<class T>
+class BSTEventSource {
+public:
+	void UnregisterSink(BSTEventSink<T>* pSink);
 };
 
-struct Member70_Type_1458d0898
-{
-	char data[0x8];
-};
-
-struct Type_1458d0898
-{
+class UI {
+public:
 	char pad00[0x70];
-	Member70_Type_1458d0898 k70;
+	BSTEventSource<MenuModeChangeEvent> menuModeChangeEvent; // 70
 };
 
-extern unsigned __int64 DAT_1459d6fd0;
-extern Type_1458d0898* DAT_1458d0898;
-unsigned __int64 FUN_140c6cc60(unsigned __int64);
-void FUN_140c60d10(Object*);
-void FUN_140aa6be0(void*, void*);
+class JetpackEffect {
+public:
+	char pad00[0x58];
+	MagicTarget* target; // 58
+	char pad60[0x68];
+	BSTEventSink<MenuModeChangeEvent> menuModeChangeEventSink; // C8
+	float fVelocityModAccumulated; // D0
+	float fJetpackActiveTime;      // D4
+	bool bJetpackThrustActive;     // D8
 
-void FUN_140c610a0(Object* apThis)
+private:
+	// src: PC_PDB_2019 0x140c610a0
+	void UnregisterHandlers();
+public:
+	void JetpackStop();
+};
+
+class MagicTarget {
+public:
+	Actor* GetTargetAsActor();
+};
+
+extern Actor* DAT_1459d6fd0;
+extern UI* DAT_1458d0898;
+
+void JetpackEffect::UnregisterHandlers()
 {
-	unsigned __int64 v0 = apThis->u58;
-	if (v0)
+	MagicTarget* target = this->target;
+	if (target)
 	{
-	unsigned __int64 r0 = FUN_140c6cc60(v0);
-	if (r0)
-	{
-	if (apThis->ud8)
-	{
-	FUN_140c60d10(apThis);
-	}
-	if (r0 == DAT_1459d6fd0)
-	{
-	FUN_140aa6be0(&DAT_1458d0898->k70, &apThis->kc8);
-	}
-	}
+		Actor* ptargetActor = target->GetTargetAsActor();
+		if (ptargetActor)
+		{
+			if (this->bJetpackThrustActive)
+			{
+				this->JetpackStop();
+			}
+			if (ptargetActor == DAT_1459d6fd0)
+			{
+				DAT_1458d0898->menuModeChangeEvent.UnregisterSink(&this->menuModeChangeEventSink);
+			}
+		}
 	}
 }
 }   // namespace f4m_140c610a0
@@ -270,62 +319,105 @@ bool FUN_140c61880(void* context, Entry140c61880** item)
 
 // @f4 0x140c618d0
 namespace f4m_140c618d0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x90];
-	volatile unsigned __int64 uiValue;
-};
+// vftable of LightEffect.  src: RTTI
 extern void* DAT_142d2fdb8[];
-void FUN_140c4e360(Object* apThis);
 
-Object* FUN_140c618d0(Object* apThis)
+class Actor;
+class MagicItem;
+class EffectItem;
+class NiLight;
+
+template<class T>
+struct NiPointer
 {
-	FUN_140c4e360(apThis);
-	apThis->pVtable = DAT_142d2fdb8;
-	apThis->uiValue = 0;
-	return apThis;
+    T* volatile m_pObject;
+};
+
+class LightEffect {
+public:
+    void** pVtable;
+    char pad08[0x90];
+    NiPointer<NiLight> spPointLight; // 0x98
+
+    // src: PC_PDB_2019 0x140c618d0
+    LightEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+// src: PC_PDB_2019 0x140c4e360
+void ActiveEffect(LightEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+
+// src: PC_PDB_2019 0x140c618d0
+LightEffect::LightEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+    ActiveEffect(this, apCaster, apSpell, apEffect);
+    pVtable = DAT_142d2fdb8;
+    spPointLight.m_pObject = nullptr;
 }
 }   // namespace f4m_140c618d0
 
 // @f4 0x140c61910
 namespace f4m_140c61910 {
-struct MemoryManager {
-    void* Allocate(size_t size, uint32_t align, bool aligned) throw();
+class Actor;
+class MagicItem;
+class EffectItem;
+class NiLight;
+
+template <class T>
+class NiPointer {
+public:
+    T* volatile m_pObject;
 };
 
-struct LightEffect {
+class MemoryManager {
+public:
+    bool bInitialized;
+    void* Allocate(size_t aSize, uint32_t auiAlignment, bool abAlignmentRequired) throw();
+    static void UpdateInitState(char* apInstanceBuffer, uint32_t* apuiInitFence) throw();
+};
+
+class ActiveEffect {
+public:
     void* volatile vtable;
-    uint8_t pad[0x90];
-    void* volatile m98;
+    uint8_t pad08[0x90];
+
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) throw();
+    static void* operator new(size_t, void* p) throw() { return p; }
 };
 
-extern int DAT_1438cce00;
+class LightEffect : public ActiveEffect {
+public:
+    NiPointer<NiLight> spPointLight;
+
+    static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+extern uint32_t DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
 extern char DAT_142d2fdb8[];
 extern __declspec(thread) int DAT_146a8c9c0;
-void FUN_140c4e360(void*, void*, void*, void*) throw();
-void FUN_141b0f450(void*, void*) throw();
 
-struct ContextGuard {
-    int saved;
-    ContextGuard(int value) { saved = DAT_146a8c9c0; DAT_146a8c9c0 = value; }
-    ~ContextGuard() { DAT_146a8c9c0 = saved; }
+enum MEM_CONTEXT : int;
+
+struct AutoMemContext {
+    MEM_CONTEXT iOldMemContext;
+    AutoMemContext(int value) { iOldMemContext = static_cast<MEM_CONTEXT>(DAT_146a8c9c0); DAT_146a8c9c0 = value; }
+    ~AutoMemContext() { DAT_146a8c9c0 = static_cast<int>(iOldMemContext); }
 };
 
-LightEffect* FUN_140c61910(void* apActor, void* apMagicItem, void* apEffectItem)
+// src: PC_PDB_2019 0x140c61910
+ActiveEffect* LightEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ContextGuard guard(0x5c);
+    AutoMemContext tempMemContext32(0x5c);
     if (DAT_1438cce00 != 2)
     {
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980.bInitialized), &DAT_1438cce00);
     }
     LightEffect* obj = (LightEffect*)DAT_1438cc980.Allocate(0xa0, 0, false);
     if (obj)
     {
-        FUN_140c4e360(obj, apActor, apMagicItem, apEffectItem);
+        new (obj) ActiveEffect(apCaster, apSpell, apEffect);
         obj->vtable = (void*)DAT_142d2fdb8;
-        obj->m98 = 0;
+        obj->spPointLight.m_pObject = nullptr;
         return obj;
     }
     return obj;
@@ -334,7 +426,22 @@ LightEffect* FUN_140c61910(void* apActor, void* apMagicItem, void* apEffectItem)
 
 // @f4 0x140c619e0
 namespace f4m_140c619e0 {
-struct TargetNode {
+class Actor;
+
+class NiAVObject {
+};
+
+class NiLight : public NiAVObject {
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+class NiNode {
+public:
     virtual void vf00() throw() {}
     virtual void vf08() throw() {}
     virtual void vf10() throw() {}
@@ -393,7 +500,7 @@ struct TargetNode {
     virtual void vf1b8() throw() {}
     virtual void vf1c0() throw() {}
     virtual void vf1c8() throw() {}
-    virtual void Attach(void* obj, bool flag) throw() {}
+    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail) throw() {}
 };
 
 struct HitEffect {
@@ -401,46 +508,67 @@ struct HitEffect {
     virtual void vf08() throw() {}
     virtual void vf10() throw() {}
     virtual void vf18() throw() {}
-    virtual TargetNode* GetNode() throw() { return nullptr; }
+    virtual NiNode* GetNode() throw() { return nullptr; }
 };
 
-void* FUN_140c6cc60(void* p) throw();
-void FUN_140c4fe80(void* self, void* visitor) throw();
+class MagicTarget {
+public:
+    Actor* GetTargetAsActor() throw();
+};
 
 extern char DAT_142d2fe98[];
 extern char DAT_142d2d348[];
 
-struct AttachLightHitEffectVisitor {
-    void* vftable;
-    void* unk08;
+class ActiveEffect {
+public:
+    class ForEachHitEffectVisitor {
+    public:
+        void* vftable;
+        ForEachHitEffectVisitor(void* v) : vftable(v) {}
+    };
+
+    virtual void SwitchAttachedRoot(NiNode* /* __formal */, NiNode* apToNode);
+    void ForEachHitEffect(ForEachHitEffectVisitor& arVisitor) throw();
+
+    uint8_t pad08[0x50];
+    MagicTarget* pTarget;   // 58
+    uint8_t pad60[0x38];
+};
+
+struct AttachLightHitEffectVisitor : public ActiveEffect::ForEachHitEffectVisitor {
+    NiNode* unk08;
     HitEffect* unk10;
     bool unk18;
 
-    AttachLightHitEffectVisitor(void* a) : vftable(DAT_142d2fe98), unk08(a), unk10(nullptr), unk18(true) {}
+    AttachLightHitEffectVisitor(NiNode* a)
+        : ForEachHitEffectVisitor(DAT_142d2fe98), unk08(a), unk10(nullptr), unk18(true) {}
     ~AttachLightHitEffectVisitor() throw() { vftable = DAT_142d2d348; }
 };
 
-class ActiveEffect {
+class LightEffect : public ActiveEffect {
 public:
-    void FUN_140c619e0(void* unused, void* arg3);
+    NiPointer<NiLight> spPointLight;   // 98
+
+    virtual void SwitchAttachedRoot(NiNode* /* __formal */, NiNode* apToNode);
 };
 
-void ActiveEffect::FUN_140c619e0(void* unused, void* arg3)
+// src: PC_PDB_2019 0x140c619e0
+void LightEffect::SwitchAttachedRoot(NiNode* /* __formal */, NiNode* apToNode)
 {
-    void* p58 = *(void**)((uint8_t*)this + 0x58);
-    if (p58 && FUN_140c6cc60(p58) && *(void**)((uint8_t*)this + 0x98)) {
+    MagicTarget* target = pTarget;
+    if (target && target->GetTargetAsActor() && spPointLight.m_pObject) {
         HitEffect* result = nullptr;
         {
-            AttachLightHitEffectVisitor visitor(arg3);
-            FUN_140c4fe80(this, &visitor);
+            AttachLightHitEffectVisitor visitor(apToNode);
+            ForEachHitEffect(visitor);
             if (visitor.unk18) {
                 result = visitor.unk10;
             }
         }
         if (result) {
-            TargetNode* node = result->GetNode();
-            if (node) {
-                node->Attach(*(void**)((uint8_t*)this + 0x98), true);
+            NiNode* pnode = result->GetNode();
+            if (pnode) {
+                pnode->AttachChild(spPointLight.m_pObject, true);
             }
         }
     }
@@ -449,43 +577,71 @@ void ActiveEffect::FUN_140c619e0(void* unused, void* arg3)
 
 // @f4 0x140c61b70
 namespace f4m_140c61b70 {
-class MagicTarget;
-class LightManager;
+class Actor;
 class BSLight;
-extern LightManager* DAT_146721b70;   // the light manager
-void* FUN_142811700(LightManager* manager, BSLight* light);           // finds the light in the manager
-void FUN_14280f280(LightManager* manager, BSLight* light, bool flag);  // adds the light
-void FUN_140c61e30(void* value);                                       // the actor-side update
+class NiLight;
 
-// src: reasoned layout from this function: the target actor (a member at +0x110)
-struct LightTargetActor {
-    uint8_t unk000[0x110];
-    uint8_t unk110[8];   // 110
-};
-class JetpackActor;
-JetpackActor* FUN_140c6cc60(MagicTarget* target);  // the target's actor (declared as in this unit's other drafts)
-
-// src: RTTI (.?AVLightEffect@@, an ActiveEffect); fields from this function
-struct LightEffectView {
-    uint8_t unk00[0x58];
-    MagicTarget* target;   // 58
-    uint8_t unk60[0x38];
-    BSLight* light;        // 98
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+    operator T*() const { return m_pObject; }
 };
 
-// src: RTTI (slot 5 of LightEffect's vtable); the function's name is not known. With a light, adds it to the light
-// manager when the manager lacks it; without one, updates the target actor's +0x110 member.
-void FUN_140c61b70(LightEffectView* effect)
+class ShadowSceneNode {
+public:
+    BSLight* GetLight(NiLight* apLight);
+    BSLight* AddLight(NiLight* apLight, bool abDynamic);
+};
+
+extern ShadowSceneNode* DAT_146721b70;   // the shadow scene node
+
+class MagicTarget {
+public:
+    uint8_t pad00[8];
+    Actor* GetTargetAsActor();
+};
+
+class TESObjectREFR {
+public:
+    uint8_t pad000[0x110];
+};
+
+class Actor : public TESObjectREFR, public MagicTarget {
+};
+
+class ActiveEffect {
+public:
+    virtual void Update(float /* __formal */);
+    uint8_t pad08[0x50];
+    MagicTarget* pTarget;   // 58
+    uint8_t pad60[0x38];
+};
+
+class LightEffect : public ActiveEffect {
+protected:
+    virtual void Update(float /* __formal */);
+    static void AttachBestLightEffect(MagicTarget* apTarget);
+
+    NiPointer<NiLight> spPointLight;   // 98
+};
+
+// src: PC_PDB_2019 0x140c61b70
+// With a light, adds it to the shadow scene node when absent; without one,
+// attaches the best light effect on the target actor.
+void LightEffect::Update(float /* __formal */)
 {
-    if (effect->light) {
-        LightManager* manager = DAT_146721b70;
-        if (manager && !FUN_142811700(manager, effect->light)) {
-            FUN_14280f280(manager, effect->light, true);
+    if (spPointLight) {
+        ShadowSceneNode* pnode = DAT_146721b70;
+        if (pnode) {
+            if (!pnode->GetLight(spPointLight)) {
+                pnode->AddLight(spPointLight, true);
+            }
         }
-    } else if (effect->target) {
-        LightTargetActor* actor = reinterpret_cast<LightTargetActor*>(FUN_140c6cc60(effect->target));
-        if (actor) {
-            FUN_140c61e30(actor->unk110);
+    } else if (pTarget) {
+        Actor* ptargetActor = pTarget->GetTargetAsActor();
+        if (ptargetActor) {
+            AttachBestLightEffect(ptargetActor);
         }
     }
 }
@@ -493,42 +649,36 @@ void FUN_140c61b70(LightEffectView* effect)
 
 // @f4 0x140c61bf0
 namespace f4m_140c61bf0 {
-class LightEffect;
+class LightEffect {
+protected:
+    // src: PC_PDB_2019 0x140c61bf0
+    virtual void Start();
+};
 
-// src: RTTI (slot 22 of LightEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c61bf0(LightEffect* object)
+// src: PC_PDB_2019 0x140c61bf0
+void LightEffect::Start()
 {
 }
 }   // namespace f4m_140c61bf0
 
 // @f4 0x140c61c00
 namespace f4m_140c61c00 {
-struct Object;
-struct Result1;
-class Type2_48;
+class Actor;
+class MagicTarget;
+class MagicItem;
 
-struct Object
-{
-	char pad00[0x48];
-	Type2_48* p48;
-	char pad50[0x8];
-	unsigned __int64 u58;
+class MagicTarget {
+public:
+	Actor* GetTargetAsActor();
 };
 
-struct Member110_Result1
-{
-	char data[0x8];
+class Actor {
+public:
+	char pad000[0x110];
+	MagicTarget magicTarget; // 110
 };
 
-struct Result1
-{
-	char pad00[0x110];
-	Member110_Result1 k110;
-};
-
-class Type2_48
-{
-
+class MagicItem_vtbl_48 {
 public:
 	virtual void V0();
 	virtual void V1();
@@ -640,30 +790,48 @@ public:
 	virtual unsigned int V107();
 };
 
-extern unsigned __int64 DAT_145aa4388;
-void FUN_140c61d70();
-Result1* FUN_140c6cc60(unsigned __int64);
-void FUN_140c61e30(void*);
-void FUN_140eb3dd0(unsigned __int64, unsigned int);
+class LightEffect {
+protected:
+	// src: PC_PDB_2019 0x140c61c00
+	virtual void Finish();
 
-void FUN_140c61c00(Object* apThis)
+public:
+	char pad08[0x40];
+	MagicItem_vtbl_48* pSpell; // 48
+	char pad50[0x8];
+	MagicTarget* pTarget; // 58
+
+	// src: PC_PDB_2019 0x140c61d70
+	void DetachLight();
+	// src: PC_PDB_2019 0x140c61e30
+	static void AttachBestLightEffect(MagicTarget* apTarget);
+};
+
+class PlayerCharacter {
+public:
+	void SetLightTarget(Actor* apTarget);
+};
+
+extern PlayerCharacter* DAT_145aa4388;
+
+void LightEffect::Finish()
 {
-	FUN_140c61d70();
-	unsigned __int64 v0 = apThis->u58;
-	if (v0)
+	this->DetachLight();
+	MagicTarget* pTarget = this->pTarget;
+	if (pTarget)
 	{
-	Result1* r1 = FUN_140c6cc60(v0);
-	Result1* v1 = r1;
-	if (v1)
-	{
-	FUN_140c61e30(&r1->k110);
+		Actor* ptargetActor = pTarget->GetTargetAsActor();
+		Actor* v1 = ptargetActor;
+		if (v1)
+		{
+			AttachBestLightEffect(&ptargetActor->magicTarget);
+		}
 	}
-	}
-	unsigned int r3 = apThis->p48->V107();
+	unsigned int r3 = this->pSpell->V107();
 	if ((unsigned int)r3)
 	{
-	FUN_140eb3dd0(DAT_145aa4388, 0);
-	return;
+		DAT_145aa4388->SetLightTarget(0);
+		return;
 	}
 }
 }   // namespace f4m_140c61c00
@@ -780,57 +948,88 @@ void LightEffect::AttachLight() {
 
 // @f4 0x140c61d70
 namespace f4m_140c61d70 {
+class Actor;
+class MagicTarget;
+class NiAVObject;
+class NiLight;
+class ShadowSceneNode;
+class TaskQueueInterface;
+
+class MagicTarget {
+public:
+	Actor* GetTargetAsActor();
+};
+
 struct VObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
+	virtual void Unk_00();
+	virtual void Unk_01();
 };
 
 extern unsigned char DAT_145a6a490[];
-extern unsigned char DAT_145ac64f0[];
-extern unsigned char DAT_146721b70[];
-__int64 FUN_140c6cc60(__int64);
-void FUN_140d58ae0(__int64, __int64);
-void FUN_140d5f8f0(__int64, __int64, int, unsigned char);
-void FUN_14280fd90(__int64, __int64);
+extern TaskQueueInterface* DAT_145ac64f0;
+extern ShadowSceneNode* DAT_146721b70;
 
-void FUN_140c61d70(__int64 obj, __int64 unused, __int64 unused2, unsigned char unused3)
+class ShadowSceneNode {
+public:
+	void RemoveLight(NiLight* apLight);
+};
+
+class TaskQueueInterface {
+public:
+	void QueueNodeDetach(NiAVObject* apObject);
+	void QueueAddOrRemoveLight(void* arRef, bool aAdd, bool aMagic);
+};
+
+class LightEffect {
+public:
+	char pad00[0x58];
+	MagicTarget* target; // 58
+	char pad60[0x38];
+	NiLight* spPointLight; // 98
+
+protected:
+	// src: PC_PDB_2019 0x140c61d70
+	void DetachLight();
+};
+
+void LightEffect::DetachLight()
 {
-    __int64 value2;
-    __int64 value4;
-    __int64 ptr;
-    __int64 ptr2;
-    unsigned int value5;
-    int value6;
-    __int64 value = *(__int64*)((char*)obj + 0x58);
-    if (value != 0) {
-        value2 = FUN_140c6cc60(value);
-    } else {
-        value2 = 0;
-    }
-    __int64 value3 = *(__int64*)((char*)obj + 0x98);
-    if (value3 != 0) {
-        value4 = *(__int64*)DAT_146721b70;
-        if (value4 != 0) {
-            FUN_14280fd90(value4, value3);
-        }
-        ptr = *(__int64*)((char*)obj + 0x98);
-        if (*(__int64*)((char*)ptr + 0x28) != 0) {
-            FUN_140d58ae0(*(__int64*)DAT_145ac64f0, ptr);
-        }
-        if (value2 != 0) {
-            FUN_140d5f8f0(*(__int64*)DAT_145ac64f0, value2, 0, 1);
-        }
-        ptr2 = *(__int64*)((char*)obj + 0x98);
-        if (ptr2 != 0) {
-            *(__int64*)((char*)obj + 0x98) = 0;
-            value6 = _InterlockedDecrement((long*)((char*)ptr2 + 8));
-            if (value6 == 0) {
-                ((VObject*)ptr2)->Unk_01();
-            }
-        }
-        value5 = (unsigned int)*(int*)DAT_145a6a490 - 1;
-        *(int*)DAT_145a6a490 = (int)value5 < 0 ? 0 : value5;
-    }
+	__int64 value2;
+	__int64 value4;
+	__int64 ptr;
+	__int64 ptr2;
+	unsigned int value5;
+	int value6;
+	__int64 value = *(__int64*)((char*)this + 0x58);
+	if (value != 0) {
+		value2 = (__int64)((MagicTarget*)value)->GetTargetAsActor();
+	} else {
+		value2 = 0;
+	}
+	__int64 value3 = *(__int64*)((char*)this + 0x98);
+	if (value3 != 0) {
+		value4 = *(__int64*)&DAT_146721b70;
+		if (value4 != 0) {
+			((ShadowSceneNode*)value4)->RemoveLight((NiLight*)value3);
+		}
+		ptr = *(__int64*)((char*)this + 0x98);
+		if (*(__int64*)((char*)ptr + 0x28) != 0) {
+			DAT_145ac64f0->QueueNodeDetach((NiAVObject*)ptr);
+		}
+		if (value2 != 0) {
+			DAT_145ac64f0->QueueAddOrRemoveLight((void*)value2, 0, 1);
+		}
+		ptr2 = *(__int64*)((char*)this + 0x98);
+		if (ptr2 != 0) {
+			*(__int64*)((char*)this + 0x98) = 0;
+			value6 = _InterlockedDecrement((long*)((char*)ptr2 + 8));
+			if (value6 == 0) {
+				((VObject*)ptr2)->Unk_01();
+			}
+		}
+		value5 = (unsigned int)*(int*)DAT_145a6a490 - 1;
+		*(int*)DAT_145a6a490 = (int)value5 < 0 ? 0 : value5;
+	}
 }
 }   // namespace f4m_140c61d70
 
@@ -995,8 +1194,54 @@ namespace f4m_140c61f70 {
 
 class BGSLoadFormBuffer;
 
-// Private stand-ins until include/ has the types; virtual slots that no allowed source names are named by their
-// vtable offset.
+// src: RTTI (ActiveEffect)
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0A0();
+    virtual void unknown0A8();
+    virtual void Start();
+};
+
+// src: RTTI (LightEffect)
+class LightEffect : public ActiveEffect
+{
+protected:
+    // src: PC_PDB_2019 0x140c61f70
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+void LightEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    ActiveEffect::FinishLoadGame(apLoadGameBuffer);
+    Start();
+}
+}   // namespace f4m_140c61f70
+
+// @f4 0x140c61fa0
+namespace f4m_140c61fa0 {
+class BGSLoadFormBuffer;
+
 // src: RTTI (ActiveEffect)
 class ActiveEffect
 {
@@ -1015,42 +1260,25 @@ public:
     virtual void unknown058();
     virtual void unknown060();
     virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-
-    void FUN_140c4fa00(BGSLoadFormBuffer* buffer);   // ActiveEffect's own step of this virtual
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // src: RTTI (LightEffect)
 class LightEffect : public ActiveEffect
 {
+protected:
+    // src: PC_PDB_2019 0x140c61fa0
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+
 public:
-    void FUN_140c61f70(BGSLoadFormBuffer* buffer);
+    // src: PC_PDB_2019 0x140c61d70
+    void DetachLight();
 };
 
-void LightEffect::FUN_140c61f70(BGSLoadFormBuffer* buffer)
+void LightEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    ActiveEffect::FUN_140c4fa00(buffer);
-    unknown0B0();
-}
-}   // namespace f4m_140c61f70
-
-// @f4 0x140c61fa0
-namespace f4m_140c61fa0 {
-void FUN_140c4fa80(void *effect);
-void FUN_140c61d70(void *effect);
-
-void FUN_140c61fa0(void *effect)
-{
-    FUN_140c4fa80(effect);
-    FUN_140c61d70(effect);
+    ActiveEffect::Revert(apLoadGameBuffer);
+    DetachLight();
 }
 }   // namespace f4m_140c61fa0
 

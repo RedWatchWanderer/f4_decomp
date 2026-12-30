@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESCamera.h"
 
 // @f4 0x14082e030
 namespace f4m_14082e030 {
@@ -445,19 +446,11 @@ extern "C" bool FUN_14082e7c0(RefCounted_14082e7c0* self, RefCounted_14082e7c0**
 }   // namespace f4m_14082e7c0
 
 // @f4 0x14082e810
-namespace f4m_14082e810 {
-// src: reasoned name. An object with a uint8_t field at +0x30.
-struct FieldHolder_u8_30 {
-    char unk00[0x30];
-    uint8_t field;  // 30
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void FUN_14082e810(FieldHolder_u8_30* holder, uint8_t value)
+// src: PC_PDB_2019 0x14082e810
+void TESCamera::SetEnabled(bool abEnabled)
 {
-    holder->field = value;
+    bEnabled = abEnabled;
 }
-}   // namespace f4m_14082e810
 
 // @f4 0x14082e930
 namespace f4m_14082e930 {

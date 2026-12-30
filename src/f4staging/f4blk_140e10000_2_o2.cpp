@@ -351,8 +351,20 @@ bool VisitingActor::FUN_140e12500(void* a_target, unsigned int a_value)
 
 // @f4 0x140e12550
 namespace f4m_140e12550 {
-// Does nothing (an empty override or callback).
-void FUN_140e12550()
+class TESBoundObject;
+
+namespace MagicSystem {
+enum CastingSource : int;
+}
+
+class Actor
+{
+public:
+    void RemoveCastScroll(TESBoundObject*, MagicSystem::CastingSource);
+};
+
+// src: PC_PDB_2019 0x140e12550
+void Actor::RemoveCastScroll(TESBoundObject*, MagicSystem::CastingSource)
 {
 }
 }   // namespace f4m_140e12550

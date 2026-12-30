@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <cstdint>
+#include "BGSCameraShot.h"
+#include "BSDismembermentLimbExtraData.h"
 
 // @f4 0x1402bf000
 namespace f4m_1402bf000 {
@@ -245,28 +247,18 @@ void FUN_1402bf250(const NiMatrix3* matrix, uint32_t column, NiPoint3* out)
 }   // namespace f4m_1402bf250
 
 // @f4 0x1402bf270
-namespace f4m_1402bf270 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402bf270 {
-    uint8_t unknown0[104];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1402bf270(Owner_1402bf270* p) { return p->value; }
-}   // namespace f4m_1402bf270
+// src: PC_PDB_2019 0x1402bf270
+BGSCameraShot::CAM_OBJECT BGSCameraShot::GetTargetObject() const
+{
+    return Data.eTarget;
+}
 
 // @f4 0x1402bf280
-namespace f4m_1402bf280 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402bf280 {
-    uint8_t unknown0[24];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1402bf280(Owner_1402bf280* p) { return p->value; }
-}   // namespace f4m_1402bf280
+// src: PC_PDB_2019 0x1402bf280
+int BSDismembermentLimbExtraData::GetValue() const
+{
+    return iValue;
+}
 
 // @f4 0x1402bf290
 namespace f4m_1402bf290 {
@@ -656,14 +648,20 @@ Obj* FUN_1402bf7c0(Obj* self) { return (Obj*)((char*)self + 0x80); }
 
 // @f4 0x1402bf7d0
 namespace f4m_1402bf7d0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402bf7d0 {
-    uint8_t unknown0[8];
-    int value;
+class BSTAlignedHeapArrayAllocatorBase
+{
+public:
+    unsigned int QAllocSize() const;
+
+    char pad00[0x8];
+    unsigned int iAllocSize;   // 0x8
 };
 
-// Reads the value through argument 1.
-int FUN_1402bf7d0(Owner_1402bf7d0* p) { return p->value; }
+// src: PC_PDB_2019 0x1402bf7d0
+unsigned int BSTAlignedHeapArrayAllocatorBase::QAllocSize() const
+{
+    return iAllocSize;
+}
 }   // namespace f4m_1402bf7d0
 
 // @f4 0x1402bf7e0
@@ -681,13 +679,19 @@ void* FUN_1402bf7e0(UnkObject* self) {
 
 // @f4 0x1402bf7f0
 namespace f4m_1402bf7f0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402bf7f0 {
-    uint64_t value;
+class BSTAlignedHeapArrayAllocatorBase
+{
+public:
+    void* QBuffer();
+
+    void* pBuffer;   // 0x0
 };
 
-// Reads the value through argument 1.
-uint64_t FUN_1402bf7f0(Owner_1402bf7f0* p) { return p->value; }
+// src: PC_PDB_2019 0x1402bf7f0
+void* BSTAlignedHeapArrayAllocatorBase::QBuffer()
+{
+    return pBuffer;
+}
 }   // namespace f4m_1402bf7f0
 
 // @f4 0x1402bf800

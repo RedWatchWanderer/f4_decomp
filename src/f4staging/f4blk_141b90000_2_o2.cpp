@@ -204,13 +204,19 @@ void NiMatrix3::TransformVerticesAndNormals(const NiMatrix3& kMat, const NiPoint
 
 // @f4 0x141b92600
 namespace f4m_141b92600 {
-// Rotates an array of 3-component vectors by the three rows of a matrix.
-void FUN_141b923e0(const float* rows, unsigned int count, const float* src, float* dst);
+class NiPoint3;
 
-// 16-bit count variant; widens the count and forwards to the full version.
-void FUN_141b92600(const float* rows, unsigned short count, const float* src, float* dst)
+class NiMatrix3
 {
-    FUN_141b923e0(rows, count, src, dst);
+public:
+    static void TransformNormals(const NiMatrix3& rot, unsigned int uiNormalCount, const NiPoint3* pInNormal, NiPoint3* pOutNormal);
+    void TransformVectors(unsigned short uiVerts, const NiPoint3* pModel, NiPoint3* pWorld) const;
+};
+
+// src: PC_PDB_2019 0x141b92600
+void NiMatrix3::TransformVectors(unsigned short uiVerts, const NiPoint3* pModel, NiPoint3* pWorld) const
+{
+    TransformNormals(*this, uiVerts, pModel, pWorld);
 }
 }   // namespace f4m_141b92600
 

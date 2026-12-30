@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbBlendingTransitionEffect.h"
+#include "hkbTransitionEffect.h"
 
 // @f4 0x141ecc030
 namespace f4m_141ecc030 {
@@ -1036,22 +1038,11 @@ void FUN_141ecc990(uint64_t argument1)
 }   // namespace f4m_141ecc990
 
 // @f4 0x141ecca50
-namespace f4m_141ecca50 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141ecca50
+bool hkbBlendingTransitionEffect::canRecycleOutput() const
 {
-    uint8_t pad0[0x98];
-    void* m98; // +0x98
-    void* ma0; // +0xa0
-};
-
-
-bool FUN_141ecca50(Object* apArg1)
-{
-    return (apArg1->m98 == apArg1->ma0);
+    return (m_fromGenerator == m_toGenerator);
 }
-}   // namespace f4m_141ecca50
 
 // @f4 0x141ecca70
 namespace f4m_141ecca70 {
@@ -1064,35 +1055,16 @@ void FUN_141ecca70(void* apArg1, void* apArg2)
 }   // namespace f4m_141ecca70
 
 // @f4 0x141eccad0
-namespace f4m_141eccad0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141eccad0
+float hkbBlendingTransitionEffect::getFromGeneratorBlendOutTime()
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-};
-
-
-float FUN_141eccad0(Object* apArg1)
-{
-    return apArg1->ma8;
+    return m_duration;
 }
-}   // namespace f4m_141eccad0
 
 // @f4 0x141eccae0
-namespace f4m_141eccae0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141eccae0
+float hkbBlendingTransitionEffect::getToGeneratorBlendInTime()
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-};
-
-
-float FUN_141eccae0(Object* apArg1)
-{
-    return apArg1->ma8;
+    return m_duration;
 }
-}   // namespace f4m_141eccae0
+

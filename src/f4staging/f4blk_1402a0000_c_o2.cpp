@@ -5,6 +5,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <type_traits>
+#include "BGSBaseAlias.h"
 
 // @f4 0x1402ac0e0
 namespace f4m_1402ac0e0 {
@@ -731,19 +732,11 @@ void* FUN_1402aca30(Obj* self) { return self->m_type == 5 ? self->m_value : 0; }
 }   // namespace f4m_1402aca30
 
 // @f4 0x1402aca40
-namespace f4m_1402aca40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
-};
-
-unsigned int FUN_1402aca40(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1402aca40
+unsigned int BGSBaseAlias::QFillType() const
+{
+    return eFillType;
 }
-}   // namespace f4m_1402aca40
 
 // @f4 0x1402aca50
 namespace f4m_1402aca50 {

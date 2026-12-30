@@ -2,15 +2,16 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_AcquireInterface.h"
 
 // @f4 0x14203e0b0
-namespace f4m_14203e0b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203e0b0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203e0b0
+bool AcquireInterface::TryAcquire()
 {
     return true;
 }
-}   // namespace f4m_14203e0b0
+}
 
 // @f4 0x14203e0c0
 namespace f4m_14203e0c0 {
@@ -25,13 +26,13 @@ bool __fastcall FUN_14203e0c0(void* thisPtr)
 }   // namespace f4m_14203e0c0
 
 // @f4 0x14203e1b0
-namespace f4m_14203e1b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203e1b0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203e1b0
+bool AcquireInterface::TryAcquireCancel()
 {
     return true;
 }
-}   // namespace f4m_14203e1b0
+}
 
 // @f4 0x14203e1c0
 namespace f4m_14203e1c0 {
@@ -77,13 +78,13 @@ bool SemaphoreWaitableIncrement::TryAcquireCancel()
 }   // namespace f4m_14203e290
 
 // @f4 0x14203e2b0
-namespace f4m_14203e2b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203e2b0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203e2b0
+bool AcquireInterface::TryAcquireCommit()
 {
     return true;
 }
-}   // namespace f4m_14203e2b0
+}
 
 // @f4 0x14203e2c0
 namespace f4m_14203e2c0 {

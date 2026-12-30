@@ -5,6 +5,15 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "AlchemyItem.h"
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "CombatBehaviorContextMagic.h"
+#include "CombatBehaviorContextUsePotion.h"
+#include "MagicItem.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
+#include "TESObject.h"
 
 // @f4 0x1411d7030
 namespace f4m_1411d7030 {
@@ -539,24 +548,12 @@ bool CombatBehaviorContextUsePotion::CheckUsePotion() const
 }   // namespace f4m_1411d7400
 
 // @f4 0x1411d74e0
-namespace f4m_1411d74e0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1411d74e0
+void CombatBehaviorContextUsePotion::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-	char pad00[0x20];
-	unsigned __int64 u20;
-};
-
-void FUN_14115f890();
-void FUN_140d09aa0(unsigned __int64, unsigned __int64, unsigned int);
-
-void FUN_1411d74e0(Object* apThis, unsigned __int64 auiArg1)
-{
-	FUN_14115f890();
-	FUN_140d09aa0(auiArg1, apThis->u20, 0);
+    CombatBehaviorContextMagic::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(pPotion, 0);
 }
-}   // namespace f4m_1411d74e0
 
 // @f4 0x1411d7520
 namespace f4m_1411d7520 {

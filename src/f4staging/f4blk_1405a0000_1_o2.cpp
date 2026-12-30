@@ -5,14 +5,14 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
+#include "BGSTopicSubtypeUnion.h"
+#include "CreatureSounds.h"
 
 // @f4 0x1405a1010
-namespace f4m_1405a1010 {
-// Does nothing (an empty override or callback).
-void FUN_1405a1010()
+// src: PC_PDB_2019 0x1405a1010
+void BGSTopicSubtypeUnion::InitItem(TESForm* apOwner)
 {
 }
-}   // namespace f4m_1405a1010
 
 // @f4 0x1405a1020
 namespace f4m_1405a1020 {
@@ -908,15 +908,13 @@ const BGSSoundDescriptorForm* CreatureSounds::PickCreatureSound(const BSFixedStr
 }   // namespace f4m_1405a1ae0
 
 // @f4 0x1405a1b40
-namespace f4m_1405a1b40 {
-extern void* DAT_1459dabe0;
+extern BSFixedString DAT_1459dabe0;   // awakeTagC
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459dabe0.
-void* FUN_1405a1b40()
+// src: PC_PDB_2019 0x1405a1b40
+const BSFixedString& CreatureSounds::QAwakeTag()
 {
-    return &DAT_1459dabe0;
+    return DAT_1459dabe0;
 }
-}   // namespace f4m_1405a1b40
 
 // @f4 0x1405a1b50
 namespace f4m_1405a1b50 {

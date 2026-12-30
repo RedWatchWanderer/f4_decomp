@@ -6,6 +6,11 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "hkaAngularReferenceFrame.h"
+#include "hkaParameterizedReferenceFrame.h"
+#include "hknpBSMaterial.h"
+#include "hknpBSMaterialProperties.h"
+#include "hkpLimitedForceConstraintMotor.h"
 
 // @f4 0x141e122e0
 namespace f4m_141e122e0 {
@@ -286,24 +291,22 @@ void FUN_141e12540(int64_t argument1)
 }   // namespace f4m_141e12540
 
 // @f4 0x141e12570
-namespace f4m_141e12570 {
-extern unsigned char DAT_1465769e0[];
+extern const hkClass DAT_1465769e0;   // hknpBSMaterialClass
 
-void* FUN_141e12570()
+// src: PC_PDB_2019 0x141e12570
+const hkClass& hknpBSMaterial::staticClass()
 {
     return DAT_1465769e0;
 }
-}   // namespace f4m_141e12570
 
 // @f4 0x141e12580
-namespace f4m_141e12580 {
-extern unsigned char DAT_146576a60[];
+extern const hkClass DAT_146576a60;   // hknpBSMaterialPropertiesClass
 
-void* FUN_141e12580()
+// src: PC_PDB_2019 0x141e12580
+const hkClass& hknpBSMaterialProperties::staticClass()
 {
     return DAT_146576a60;
 }
-}   // namespace f4m_141e12580
 
 // @f4 0x141e12590
 namespace f4m_141e12590 {
@@ -468,34 +471,31 @@ void* FUN_141e12660(__int64, void* p)
 }   // namespace f4m_141e12660
 
 // @f4 0x141e12670
-namespace f4m_141e12670 {
-extern unsigned char DAT_146576ae0[];
+extern const hkClass DAT_146576ae0;   // hkpLimitedForceConstraintMotorClass
 
-void* FUN_141e12670()
+// src: PC_PDB_2019 0x141e12670
+const hkClass& hkpLimitedForceConstraintMotor::staticClass()
 {
     return DAT_146576ae0;
 }
-}   // namespace f4m_141e12670
 
 // @f4 0x141e12680
-namespace f4m_141e12680 {
-extern unsigned char DAT_146576b30[];
+extern const hkClass DAT_146576b30;   // hkaParameterizedReferenceFrameClass
 
-void* FUN_141e12680()
+// src: PC_PDB_2019 0x141e12680
+const hkClass& hkaParameterizedReferenceFrame::staticClass()
 {
     return DAT_146576b30;
 }
-}   // namespace f4m_141e12680
 
 // @f4 0x141e12690
-namespace f4m_141e12690 {
-extern unsigned char DAT_146576b80[];
+extern const hkClass DAT_146576b80;   // hkaAngularReferenceFrameClass
 
-void* FUN_141e12690()
+// src: PC_PDB_2019 0x141e12690
+const hkClass& hkaAngularReferenceFrame::staticClass()
 {
     return DAT_146576b80;
 }
-}   // namespace f4m_141e12690
 
 // @f4 0x141e126a0
 namespace f4m_141e126a0 {

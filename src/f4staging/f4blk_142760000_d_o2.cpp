@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSScript_Internal_AutoPropGetFunction.h"
+#include "BSScript_Internal_AutoPropSetFunction.h"
 
 // @f4 0x14276d010
 namespace f4m_14276d010 {
@@ -312,17 +314,14 @@ void* FUN_14276d7f0()
 }   // namespace f4m_14276d7f0
 
 // @f4 0x14276d850
-namespace f4m_14276d850 {
 namespace BSScript {
 namespace Internal {
-class AutoPropGetFunction;
-}
-}
-
-void FUN_14276d850(BSScript::Internal::AutoPropGetFunction*)
+// src: PC_PDB_2019 0x14276d850
+void AutoPropGetFunction::InsertLocals(BSScript::StackFrame&) const
 {
 }
-}   // namespace f4m_14276d850
+}
+}
 
 // @f4 0x14276da30
 namespace f4m_14276da30 {
@@ -341,14 +340,16 @@ const void* BGSProcedureRangeExecState::FUN_14276da30() const
 }   // namespace f4m_14276da30
 
 // @f4 0x14276da40
-namespace f4m_14276da40 {
-// Clears the result and returns false.
-bool FUN_14276da40(void* unk1, void* unk2, float* result)
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x14276da40
+bool AutoPropGetFunction::TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const
 {
-    *result = 0.0f;
+    aruiLineNumber = 0.0f;
     return false;
 }
-}   // namespace f4m_14276da40
+}
+}
 
 // @f4 0x14276da50
 namespace f4m_14276da50 {
@@ -389,17 +390,14 @@ bool CanBeCalledFromTasklets(const AutoPropGetFunction*)
 }   // namespace f4m_14276dab0
 
 // @f4 0x14276dac0
-namespace f4m_14276dac0 {
 namespace BSScript {
 namespace Internal {
-class AutoPropGetFunction;
-}
-}
-
-void FUN_14276dac0(BSScript::Internal::AutoPropGetFunction*)
+// src: PC_PDB_2019 0x14276dac0
+void AutoPropGetFunction::SetCallableFromTasklets(bool abTaskletCallable)
 {
 }
-}   // namespace f4m_14276dac0
+}
+}
 
 // @f4 0x14276dad0
 namespace f4m_14276dad0 {
@@ -625,17 +623,14 @@ void* FUN_14276dc40()
 }   // namespace f4m_14276dc40
 
 // @f4 0x14276dca0
-namespace f4m_14276dca0 {
 namespace BSScript {
 namespace Internal {
-class AutoPropSetFunction;
-}
-}
-
-void FUN_14276dca0(BSScript::Internal::AutoPropSetFunction*)
+// src: PC_PDB_2019 0x14276dca0
+void AutoPropSetFunction::InsertLocals(BSScript::StackFrame&) const
 {
 }
-}   // namespace f4m_14276dca0
+}
+}
 
 // @f4 0x14276de90
 namespace f4m_14276de90 {
@@ -654,14 +649,16 @@ const void* BGSProcedureRangeExecState::FUN_14276de90() const
 }   // namespace f4m_14276de90
 
 // @f4 0x14276dea0
-namespace f4m_14276dea0 {
-// Clears the result and returns false.
-bool FUN_14276dea0(void* unk1, void* unk2, float* result)
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x14276dea0
+bool AutoPropSetFunction::TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const
 {
-    *result = 0.0f;
+    aruiLineNumber = 0.0f;
     return false;
 }
-}   // namespace f4m_14276dea0
+}
+}
 
 // @f4 0x14276deb0
 namespace f4m_14276deb0 {
@@ -719,17 +716,14 @@ bool CanBeCalledFromTasklets(const AutoPropSetFunction*)
 }   // namespace f4m_14276df40
 
 // @f4 0x14276df50
-namespace f4m_14276df50 {
 namespace BSScript {
 namespace Internal {
-class AutoPropSetFunction;
-}
-}
-
-void FUN_14276df50(BSScript::Internal::AutoPropSetFunction*)
+// src: PC_PDB_2019 0x14276df50
+void AutoPropSetFunction::SetCallableFromTasklets(bool abTaskletCallable)
 {
 }
-}   // namespace f4m_14276df50
+}
+}
 
 // @f4 0x14276df60
 namespace f4m_14276df60 {

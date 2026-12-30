@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "UISaveLoadManager.h"
 
 // @f4 0x1412bc0e0
 namespace f4m_1412bc0e0 {
@@ -353,12 +354,11 @@ unsigned char FUN_1412bc220(void*, unsigned __int64 auiArg1)
 }   // namespace f4m_1412bc220
 
 // @f4 0x1412bc280
-namespace f4m_1412bc280 {
-int FUN_1412bc280()
+// src: PC_PDB_2019 0x1412bc280
+UISaveLoadManager::UI_SAVE_DEVICE_ERROR UISaveLoadManager::CanSaveOnCurrentDevice()
 {
-    return 0;
+    return UISaveLoadManager::UISD_SUCCESS;
 }
-}   // namespace f4m_1412bc280
 
 // @f4 0x1412bc290
 namespace f4m_1412bc290 {

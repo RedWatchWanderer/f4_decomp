@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "MovementMessage.h"
+#include "MovementMessagePathEvent.h"
 
 // @f4 0x142554060
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
@@ -77,24 +79,17 @@ void FUN_1425540c0(void* self)
 }   // namespace f4m_1425540c0
 
 // @f4 0x1425540e0
-namespace f4m_1425540e0 {
-class MovementMessage;
-
-// src: RTTI (slot 5 of MovementMessage's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_1425540e0(MovementMessage* object)
+// src: PC_PDB_2019 0x1425540e0
+void MovementMessage::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_1425540e0
 
 // @f4 0x1425540f0
-namespace f4m_1425540f0 {
-class MovementMessage;
-
-int FUN_1425540f0(const MovementMessage*)
+// src: PC_PDB_2019 0x1425540f0
+IPathFollowerAction* MovementMessage::GetPathFollowerActionInterface()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1425540f0
 
 // @f4 0x142554100
 namespace f4m_142554100 {
@@ -175,14 +170,10 @@ void FUN_142554170(MovementMessagePathEvent* object, Receiver_142554170* receive
 }   // namespace f4m_142554170
 
 // @f4 0x142554190
-namespace f4m_142554190 {
-class MovementMessageNewPath;
-
-// src: RTTI (slot 5 of MovementMessageNewPath's vtable, shared with 5 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142554190(MovementMessageNewPath* object)
+// src: PC_PDB_2019 0x142554190
+void MovementMessagePathEvent::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_142554190
 
 // @f4 0x1425541a0
 namespace f4m_1425541a0 {

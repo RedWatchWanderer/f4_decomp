@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "BGSFootIkRaycastInterfaceDB.h"
 
 // @f4 0x140807000
 namespace f4m_140807000 {
@@ -768,12 +769,11 @@ bool BGSFootIkRaycastInterfaceDB::GetCastResults(TESObjectREFR& arRefr, bool& ar
 }   // namespace f4m_140807bf0
 
 // @f4 0x140807f00
-namespace f4m_140807f00 {
-extern float DAT_142c48d60;  // a float setting or constant
+extern float DAT_142c48d60;   // 1.0f
 
-// src: reasoned name (one instance of a value getter). Returns the float.
-float FUN_140807f00()
+// src: PC_PDB_2019 0x140807f00
+float BGSFootIkRaycastInterfaceDB::GetPhysicsToAnimConversionImpl() const
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_140807f00
+

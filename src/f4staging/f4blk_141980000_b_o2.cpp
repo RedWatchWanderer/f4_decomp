@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkSimpleLocalFrame.h"
 #include "havok_base.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
@@ -795,18 +796,11 @@ template void hkArrayBase<const hkLocalFrame*>::_pushBack(hkMemoryAllocator& all
 }   // namespace f4m_14198bbe0
 
 // @f4 0x14198bc40
-namespace f4m_14198bc40 {
-struct Obj_14198bc40
+// src: PC_PDB_2019 0x14198bc40
+const hkLocalFrameGroup* hkSimpleLocalFrame::getGroup() const
 {
-    char pad[104];
-    __int64 f;
-};
-
-__int64 FUN_14198bc40(Obj_14198bc40* p)
-{
-    return p->f;
+    return m_group;
 }
-}   // namespace f4m_14198bc40
 
 // @f4 0x14198bc50
 namespace f4m_14198bc50 {

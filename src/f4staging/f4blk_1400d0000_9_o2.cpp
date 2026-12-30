@@ -544,10 +544,13 @@ void SmallArrayArray::DestroyItems(uint32_t index, uint32_t count)
 
 // @f4 0x1400d97d0
 namespace f4m_1400d97d0 {
-class MagicCaster;
+class MagicCaster {
+public:
+    virtual void FinishCastImpl();
+};
 
-// src: RTTI slot 8. FinishCastImpl is inferred from the corresponding casting hooks.
-extern "C" void FUN_1400d97d0(MagicCaster*)
+// src: PC_PDB_2019 0x1400d97d0
+void MagicCaster::FinishCastImpl()
 {
 }
 }   // namespace f4m_1400d97d0
@@ -1221,8 +1224,15 @@ bool ScatterTable::FUN_1400d9d40(const uint64_t& key, void* outValue) const {
 
 // @f4 0x1400d9de0
 namespace f4m_1400d9de0 {
-// Returns zero.
-int FUN_1400d9de0()
+class TESObjectREFR;
+
+class MagicCaster {
+public:
+    virtual TESObjectREFR *GetCasterStatsObject() const;
+};
+
+// src: PC_PDB_2019 0x1400d9de0
+TESObjectREFR *MagicCaster::GetCasterStatsObject() const
 {
     return 0;
 }
@@ -1299,8 +1309,15 @@ unsigned int FUN_1400d9fd0(const Flags* apThis)
 
 // @f4 0x1400d9fe0
 namespace f4m_1400d9fe0 {
-// Returns zero.
-int FUN_1400d9fe0()
+class NiNode;
+
+class MagicCaster {
+public:
+    virtual NiNode *GetMagicNode();
+};
+
+// src: PC_PDB_2019 0x1400d9fe0
+NiNode *MagicCaster::GetMagicNode()
 {
     return 0;
 }

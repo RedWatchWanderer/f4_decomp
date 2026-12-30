@@ -8,6 +8,11 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "CombatBehaviorContextGrenade.h"
+#include "CombatGroup.h"
+#include "CombatInventory.h"
+#include "CombatInventoryItemSlot.h"
+#include "CombatProjectileAimController.h"
 
 // @f4 0x14088d010
 namespace f4m_14088d010 {
@@ -572,19 +577,11 @@ void* FUN_14088d840(MemberOwner8* owner)
 }   // namespace f4m_14088d840
 
 // @f4 0x14088d850
-namespace f4m_14088d850 {
-// src: reasoned name. An object with a void* field at +0x78.
-struct FieldHolder_ptr_78 {
-    char unk00[0x78];
-    void* field;  // 78
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_14088d850(const FieldHolder_ptr_78* holder)
+// src: PC_PDB_2019 0x14088d850
+CombatBlackboard* CombatGroup::QCombatBlackboard() const
 {
-    return holder->field;
+    return pCombatBlackboard;
 }
-}   // namespace f4m_14088d850
 
 // @f4 0x14088d860
 namespace f4m_14088d860 {
@@ -626,19 +623,11 @@ Handle_14088d860 Object_14088d860::FUN_14088d860()
 }   // namespace f4m_14088d860
 
 // @f4 0x14088d870
-namespace f4m_14088d870 {
-// src: reasoned name. An object with a float field at +0x1c4.
-struct FieldHolder_f32_1c4 {
-    char unk00[0x1c4];
-    float field;  // 1c4
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_14088d870(const FieldHolder_f32_1c4* holder)
+// src: PC_PDB_2019 0x14088d870
+float CombatInventory::QEffectiveDistanceMin() const
 {
-    return holder->field;
+    return fEffectiveDistanceMin;
 }
-}   // namespace f4m_14088d870
 
 // @f4 0x14088d880
 namespace f4m_14088d880 {
@@ -682,18 +671,11 @@ Handle_14088d890 Object_14088d890::FUN_14088d890()
 }   // namespace f4m_14088d890
 
 // @f4 0x14088d8a0
-namespace f4m_14088d8a0 {
-// src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
-    void* field;  // 0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_14088d8a0(const FieldHolder_ptr_0* holder)
+// src: PC_PDB_2019 0x14088d8a0
+const BGSEquipSlot* CombatInventoryItemSlot::QEquipSlot() const
 {
-    return holder->field;
+    return pEquipSlot;
 }
-}   // namespace f4m_14088d8a0
 
 // @f4 0x14088d8b0
 namespace f4m_14088d8b0 {
@@ -722,19 +704,11 @@ uint32_t FUN_14088d8c0()
 }   // namespace f4m_14088d8c0
 
 // @f4 0x14088d8d0
-namespace f4m_14088d8d0 {
-// src: reasoned name. An object with a float field at +0x24.
-struct FieldHolder_f32_24 {
-    char unk00[0x24];
-    float field;  // 24
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_14088d8d0(const FieldHolder_f32_24* holder)
+// src: PC_PDB_2019 0x14088d8d0
+float CombatBehaviorContextGrenade::QExplosionRadius() const
 {
-    return holder->field;
+    return fExplosionRadius;
 }
-}   // namespace f4m_14088d8d0
 
 // @f4 0x14088d8e0
 namespace f4m_14088d8e0 {
@@ -784,19 +758,11 @@ void* FUN_14088d900(MemberOwner80* owner)
 }   // namespace f4m_14088d900
 
 // @f4 0x14088d910
-namespace f4m_14088d910 {
-// src: reasoned name. An object with a float field at +0xa4.
-struct FieldHolder_f32_a4 {
-    char unk00[0xa4];
-    float field;  // a4
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_14088d910(const FieldHolder_f32_a4* holder)
+// src: PC_PDB_2019 0x14088d910
+float CombatProjectileAimController::QImpactTime() const
 {
-    return holder->field;
+    return fImpactTime;
 }
-}   // namespace f4m_14088d910
 
 // @f4 0x14088d920
 namespace f4m_14088d920 {

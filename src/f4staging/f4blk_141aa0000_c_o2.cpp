@@ -3,13 +3,15 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkDisplayTaperedCapsule.h"
 
 // @f4 0x141aac060
-namespace f4m_141aac060 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141aac060() {
+class hkVector4f;
+
+// src: PC_PDB_2019 0x141aac060
+void hkDisplayTaperedCapsule::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& alloc)
+{
 }
-}   // namespace f4m_141aac060
 
 // @f4 0x141aac070
 namespace f4m_141aac070 {

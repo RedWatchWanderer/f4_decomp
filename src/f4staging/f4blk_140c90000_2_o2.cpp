@@ -4,6 +4,7 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include <new>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c92000
 namespace f4m_140c92000 {
@@ -561,20 +562,21 @@ void FUN_140c92910(uint16_t first, uint16_t second) {
 }   // namespace f4m_140c92910
 
 // @f4 0x140c92970
-namespace f4m_140c92970 {
-extern uint8_t DAT_145a6b060;
-extern unsigned char DAT_145a6b408[];
+class BSReadWriteLock;
+extern BSReadWriteLock DAT_145a6b408;   // TESAudio::DuckingMgmt::DuckingLock
+extern bool DAT_145a6b060;   // TESAudio::DuckingMgmt::DialogueMenuDuckingQueued
 
-void FUN_141b109b0(void*);
-void FUN_141b10c00(void*);
-
-void FUN_140c92970(uint8_t value)
+namespace TESAudio {
+namespace DuckingMgmt {
+// src: PC_PDB_2019 0x140c92970
+void SetDialogueDuckingQueued(bool aQueued)
 {
-    FUN_141b109b0(DAT_145a6b408);
-    DAT_145a6b060 = value;
-    FUN_141b10c00(DAT_145a6b408);
+    DAT_145a6b408.LockForWrite();
+    DAT_145a6b060 = aQueued;
+    DAT_145a6b408.UnlockWrite();
 }
-}   // namespace f4m_140c92970
+}
+}
 
 // @f4 0x140c92c10
 namespace f4m_140c92c10 {

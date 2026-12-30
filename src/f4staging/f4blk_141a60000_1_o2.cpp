@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "hkaAnimation.h"
 
 // @f4 0x141a61070
 namespace f4m_141a61070 {
@@ -86,13 +87,11 @@ void FUN_141a61310()
 }   // namespace f4m_141a61310
 
 // @f4 0x141a61380
-namespace f4m_141a61380 {
-// FUN_141a61380: reports the maximum temporary buffer needed for decompression.
-int FUN_141a61380()
+// src: PC_PDB_2019 0x141a61380
+int hkaAnimation::getMaxSizeOfCombinedDataChunks() const
 {
     return 0;
 }
-}   // namespace f4m_141a61380
 
 // @f4 0x141a61390
 namespace f4m_141a61390 {
@@ -198,12 +197,11 @@ hkUint32 hkaAnimation::getAnnotations(hkReal startTimeR, hkReal deltaTime, Track
 }   // namespace f4m_141a61460
 
 // @f4 0x141a61650
-namespace f4m_141a61650 {
-bool FUN_141a61650()
+// src: PC_PDB_2019 0x141a61650
+bool hkaAnimation::requiresSkeleton() const
 {
     return false;
 }
-}   // namespace f4m_141a61650
 
 // @f4 0x141a61660
 namespace f4m_141a61660 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "StartMenuBase.h"
 
 // @f4 0x140b60360
 namespace f4m_140b60360 {
@@ -63,18 +64,17 @@ void Menu_140b60360::FUN_140b60360()
 }   // namespace f4m_140b60360
 
 // @f4 0x140b60440
-namespace f4m_140b60440 {
-// src: reasoned name
-
-void FUN_140b6db30();
-void* FUN_140b6dc10();
-
-void* FUN_140b60440()
-{
-    FUN_140b6db30();
-    return FUN_140b6dc10();
+namespace ModManager {
+void ProcessPendingImageLoads();
+void CleanUpTextureData();
 }
-}   // namespace f4m_140b60440
+
+// src: PC_PDB_2019 0x140b60440
+void StartMenuBase::UpdateModManager_RenderLock()
+{
+    ModManager::ProcessPendingImageLoads();
+    ModManager::CleanUpTextureData();
+}
 
 // @f4 0x140b60460
 namespace f4m_140b60460 {
@@ -102,11 +102,13 @@ void FUN_140b60480(char* arg0)
 }   // namespace f4m_140b60480
 
 // @f4 0x140b604a0
-namespace f4m_140b604a0 {
-extern uint8_t DAT_145a67a14;
+extern bool DAT_145a67a14;   // ModManager::_ChangedPluginOrder
 
-int FUN_140b604a0() { return DAT_145a67a14; }
-}   // namespace f4m_140b604a0
+// src: PC_PDB_2019 0x140b604a0
+bool StartMenuBase::HasModPluginOrderChanged()
+{
+    return DAT_145a67a14;
+}
 
 // @f4 0x140b604b0
 namespace f4m_140b604b0 {

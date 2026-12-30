@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "MovementHandlerAgentPlayerControls.h"
 
 // @f4 0x140283050
 namespace f4m_140283050 {
@@ -948,16 +949,16 @@ void* FUN_140283a80()
 }   // namespace f4m_140283a80
 
 // @f4 0x140283ae0
-namespace f4m_140283ae0 {
-// MovementHandlerAgentPlayerControls, virtual slot 2 (RTTI): returns a fixed flag byte.
-unsigned char FUN_140283ae0()
+// src: PC_PDB_2019 0x140283ae0
+unsigned char MovementHandlerAgentPlayerControls::GetAgentSaveType() const
 {
     return 0x80;
 }
-}   // namespace f4m_140283ae0
 
 // @f4 0x140283af0
-namespace f4m_140283af0 {
-// FUN_140283af0: 3 bytes.
-unsigned char FUN_140283af0() { return 0x80; }
-}   // namespace f4m_140283af0
+// src: PC_PDB_2019 0x140283af0
+unsigned char MovementHandlerAgentPlayerControls::QClassAgentSaveType()
+{
+    return 0x80;
+}
+

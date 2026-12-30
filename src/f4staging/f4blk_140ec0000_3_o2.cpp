@@ -978,33 +978,42 @@ EventSource* FUN_140ec3c10()
 
 // @f4 0x140ec3cb0
 namespace f4m_140ec3cb0 {
-// The storage of a small array: inline while the top capacity bit is set, otherwise on the heap.
-struct SmallArrayAllocator140ec3cb0 {
-    uint32_t capacity;
-    union {
-        void* heapData;
-        uint8_t localData[0x20];
-    };
+class MagicItem;
 
-    void* GetData() { return (capacity & 0x80000000) ? localData : heapData; }
+struct BSTArrayBase
+{
+    unsigned int iSize;
 };
 
-struct SmallArray140ec3cb0 {
-    SmallArrayAllocator140ec3cb0 allocator;
+struct BSTSmallArrayHeapAllocatorCore
+{
+    uint32_t capacity;
+    uint32_t pad04;
+    void* pExternal;
+    uint8_t pad10[0x18];
+
+    void* QBuffer() { return (capacity & 0x80000000) ? (void*)&pExternal : pExternal; }
+    void Deallocate();
+};
+
+struct BSTSmallArray
+{
+    BSTSmallArrayHeapAllocatorCore allocator;
     BSTArrayBase count;
 };
 
-void FUN_141b11be0(SmallArrayAllocator140ec3cb0* allocator);
+extern BSTSmallArray DataA; // SpellExpiredFeedback::DataA
 
-extern SmallArray140ec3cb0 DAT_143796298;
-
-// src: reasoned name (frees the global small array's storage and empties it)
-void FUN_140ec3cb0()
+// src: PC_PDB_2019 0x140ec3cb0
+namespace SpellExpiredFeedback
 {
-    if (DAT_143796298.allocator.GetData()) {
-        FUN_141b11be0(&DAT_143796298.allocator);
-        DAT_143796298.count.size = 0;
+void Clear()
+{
+    if (DataA.allocator.QBuffer()) {
+        DataA.allocator.Deallocate();
+        DataA.count.iSize = 0;
     }
+}
 }
 }   // namespace f4m_140ec3cb0
 

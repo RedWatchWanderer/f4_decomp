@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_HeapPT_AllocLite.h"
+#include "Scaleform_HeapPT_DualTNode.h"
+#include "Scaleform_Timer.h"
 
 // @f4 0x1421220b0
 namespace f4m_1421220b0 {
@@ -106,34 +109,26 @@ void AllocLite::SizeAccessor::SetChild(DualTNode* n, unsigned __int64 i, DualTNo
 }   // namespace f4m_142122130
 
 // @f4 0x142122140
-namespace f4m_142122140 {
-struct Obj_142122140
+namespace Scaleform {
+namespace HeapPT {
+// src: PC_PDB_2019 0x142122140
+void AllocLite::AddrAccessor::SetParent(DualTNode* n, DualTNode* p)
 {
-    char pad[40];
-    __int64 f;
-};
-
-void FUN_142122140(Obj_142122140* p, __int64 v)
-{
-    p->f = v;
+    n->AddrParent = p;
 }
-}   // namespace f4m_142122140
+}
+}
 
 // @f4 0x142122150
-namespace f4m_142122150 {
+namespace Scaleform {
+namespace HeapPT {
 // src: PC_PDB_2019 0x142122150
-struct DualTNode
-{
-    void* pPrev;
-    void* pNext;
-    DualTNode* Parent;
-};
-
-void FUN_142122150(DualTNode* n, DualTNode* p)
+void AllocLite::SizeAccessor::SetParent(DualTNode* n, DualTNode* p)
 {
     n->Parent = p;
 }
-}   // namespace f4m_142122150
+}
+}
 
 // @f4 0x142122160
 namespace f4m_142122160 {
@@ -1084,18 +1079,20 @@ double Timer::TicksToSeconds(unsigned __int64 ticks)
 }   // namespace f4m_1421229c0
 
 // @f4 0x1421229e0
-namespace f4m_1421229e0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421229e0() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421229e0
+void Timer::initializeTimerSystem()
+{
 }
-}   // namespace f4m_1421229e0
+}
 
 // @f4 0x1421229f0
-namespace f4m_1421229f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421229f0() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421229f0
+void Timer::shutdownTimerSystem()
+{
 }
-}   // namespace f4m_1421229f0
+}
 
 // @f4 0x142122a00
 namespace f4m_142122a00 {

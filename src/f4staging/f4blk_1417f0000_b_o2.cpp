@@ -5,6 +5,8 @@
 #include <windows.h>
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
+#include "hkMallocAllocator.h"
+#include "hkStaticClassNameRegistry.h"
 #include "havok_base.h"
 
 // @f4 0x1417fb040
@@ -182,20 +184,11 @@ int hkMallocAllocator::getAllocatedSize(void const *, int arg1) const
 }   // namespace f4m_1417fb170
 
 // @f4 0x1417fb180
-namespace f4m_1417fb180 {
-struct Record_1417fb180
+// src: PC_PDB_2019 0x1417fb180
+void hkMallocAllocator::resetPeakMemoryStatistics()
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-};
-void FUN_1417fb180(Record_1417fb180* record)
-{
-    record->unk10 = record->unk0c;
+    m_peakUse = m_currentUsed;
 }
-}   // namespace f4m_1417fb180
 
 // @f4 0x1417fb190
 namespace f4m_1417fb190 {
@@ -386,22 +379,11 @@ Object* FUN_1417fb400(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
 }   // namespace f4m_1417fb400
 
 // @f4 0x1417fb430
-namespace f4m_1417fb430 {
-// FUN_1417fb430: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+// src: PC_PDB_2019 0x1417fb430
+const char* hkStaticClassNameRegistry::getName() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t FUN_1417fb430(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
+    return m_name;
 }
-}   // namespace f4m_1417fb430
 
 // @f4 0x1417fb440
 namespace f4m_1417fb440 {

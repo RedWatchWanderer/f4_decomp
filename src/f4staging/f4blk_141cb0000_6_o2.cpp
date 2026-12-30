@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "BSTextureStreamer_zlibStreamDetail.h"
+#include "z_stream_s.h"
 
 // @f4 0x141cb60b0
 namespace f4m_141cb60b0 {
@@ -614,27 +616,13 @@ namespace BSTextureIndex
 }   // namespace f4m_141cb68b0
 
 // @f4 0x141cb6d00
-namespace f4m_141cb6d00 {
-struct UnknownRecord
+namespace BSTextureStreamer {
+// src: PC_PDB_2019 0x141cb6d00
+unsigned __int64 zlibStreamDetail::GetTotalOut() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-};
-int FUN_141cb6d00(const UnknownRecord* record)
-{
-    return record->unk2c;
+    return zlibStream.total_out;
 }
-}   // namespace f4m_141cb6d00
+}
 
 // @f4 0x141cb6d10
 namespace f4m_141cb6d10 {

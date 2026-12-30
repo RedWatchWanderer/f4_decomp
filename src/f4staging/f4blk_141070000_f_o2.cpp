@@ -1,6 +1,12 @@
 // src/f4staging/f4blk_141070000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatInventoryItem.h"
+#include "CombatMagicCaster.h"
+#include "CombatMagicCasterDisarm.h"
+#include "CombatMagicCasterLight.h"
+#include "CombatMagicCasterOffensive.h"
+#include "CombatMagicCasterRestore.h"
 
 
 // @f4 0x14107f000
@@ -648,12 +654,10 @@ void FUN_14107f2d0(CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMag
 }   // namespace f4m_14107f2d0
 
 // @f4 0x14107f2e0
-namespace f4m_14107f2e0 {
-// Does nothing (an empty override or callback).
-void FUN_14107f2e0()
+// src: PC_PDB_2019 0x14107f2e0
+void CombatMagicCaster::Equip(const CombatController*, const CombatInventoryItemMagic*)
 {
 }
-}   // namespace f4m_14107f2e0
 
 // @f4 0x14107f2f0
 namespace f4m_14107f2f0 {
@@ -2058,38 +2062,32 @@ uint32_t FUN_14107fbb0(CombatMagicItemView* item)
 }   // namespace f4m_14107fbb0
 
 // @f4 0x14107fbd0
-namespace f4m_14107fbd0 {
-// src: reasoned - constant getter
-int FUN_14107fbd0()
+// src: PC_PDB_2019 0x14107fbd0
+CombatInventoryItem::CATEGORY CombatMagicCasterDisarm::GetCategory(const CombatInventoryItemMagic*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
-}   // namespace f4m_14107fbd0
 
 // @f4 0x14107fbe0
-namespace f4m_14107fbe0 {
-int FUN_14107fbe0()
+// src: PC_PDB_2019 0x14107fbe0
+CombatInventoryItem::CATEGORY CombatMagicCasterLight::GetCategory(const CombatInventoryItemMagic*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
-}   // namespace f4m_14107fbe0
 
 // @f4 0x14107fbf0
-namespace f4m_14107fbf0 {
-// FUN_14107fbf0: returns zero.
-int FUN_14107fbf0()
+// src: PC_PDB_2019 0x14107fbf0
+CombatInventoryItem::CATEGORY CombatMagicCasterOffensive::GetCategory(const CombatInventoryItemMagic*)
 {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
-}   // namespace f4m_14107fbf0
 
 // @f4 0x14107fc00
-namespace f4m_14107fc00 {
-int FUN_14107fc00()
+// src: PC_PDB_2019 0x14107fc00
+CombatInventoryItem::CATEGORY CombatMagicCasterRestore::GetCategory(const CombatInventoryItemMagic*)
 {
-    return 1;
+    return CombatInventoryItem::RESTORE;
 }
-}   // namespace f4m_14107fc00
 
 // @f4 0x14107fc10
 namespace f4m_14107fc10 {

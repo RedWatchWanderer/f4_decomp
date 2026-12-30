@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a6020
 namespace f4m_1421a6020 {
@@ -681,16 +682,21 @@ namespace Classes { namespace fl
 }   // namespace f4m_1421a6550
 
 // @f4 0x1421a6690
-namespace f4m_1421a6690 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142175250();
-
-void FUN_1421a6690(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a6690
+void Date::millisecondsGet(double& result)
 {
-    FUN_142175250();
-    return;
+    AS3getMilliseconds(result);
 }
-}   // namespace f4m_1421a6690
+}
+}
+}
+}
+}
 
 // @f4 0x1421a66a0
 namespace f4m_1421a66a0 {
@@ -920,16 +926,21 @@ namespace Scaleform
 }   // namespace f4m_1421a6760
 
 // @f4 0x1421a68a0
-namespace f4m_1421a68a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1421752f0();
-
-void FUN_1421a68a0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a68a0
+void Date::minutesGet(double& result)
 {
-    FUN_1421752f0();
-    return;
+    AS3getMinutes(result);
 }
-}   // namespace f4m_1421a68a0
+}
+}
+}
+}
+}
 
 // @f4 0x1421a68b0
 namespace f4m_1421a68b0 {
@@ -959,16 +970,21 @@ void Scaleform::GFx::AS3::Instances::fl::Date::FUN_1421a68b0(const Value& result
 }   // namespace f4m_1421a68b0
 
 // @f4 0x1421a68f0
-namespace f4m_1421a68f0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142175790();
-
-void FUN_1421a68f0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a68f0
+void Date::minutesUTCGet(double& result)
 {
-    FUN_142175790();
-    return;
+    AS3getUTCMinutes(result);
 }
-}   // namespace f4m_1421a68f0
+}
+}
+}
+}
+}
 
 // @f4 0x1421a6900
 #pragma push_macro("F4_DATE_DECL")
@@ -995,16 +1011,21 @@ void FUN_1421a6900(Scaleform::GFx::AS3::Instances::fl::Date* self, void*, double
 #pragma pop_macro("F4_DATE_DECL")
 
 // @f4 0x1421a6910
-namespace f4m_1421a6910 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1421753a0();
-
-void FUN_1421a6910(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a6910
+void Date::monthGet(double& result)
 {
-    FUN_1421753a0();
-    return;
+    AS3getMonth(result);
 }
-}   // namespace f4m_1421a6910
+}
+}
+}
+}
+}
 
 // @f4 0x1421a6920
 namespace f4m_1421a6920 {

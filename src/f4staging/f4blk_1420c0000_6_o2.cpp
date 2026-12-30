@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_Render_ContextImpl_EntryData.h"
 
 // @f4 0x1420c6020
 namespace f4m_1420c6020 {
@@ -1189,21 +1191,16 @@ void target_1420c6590(const Scaleform::GFx::AS3::RefCountBaseGC<328>** self) {
 }   // namespace f4m_1420c6590
 
 // @f4 0x1420c65c0
-namespace f4m_1420c65c0 {
-struct Counter_1420c65c0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420c65c0
+void ASStringNode::Release()
 {
-    char pad00[0x18];
-    int count;
-};
-
-void FUN_1421aca00(Counter_1420c65c0* self);
-
-void FUN_1420c65c0(Counter_1420c65c0* self)
-{
-    if (--self->count == 0)
-        FUN_1421aca00(self);
+    if (--RefCount == 0)
+        ReleaseNode();
 }
-}   // namespace f4m_1420c65c0
+}
+}
 
 // @f4 0x1420c65d0
 namespace f4m_1420c65d0 {
@@ -1567,11 +1564,16 @@ namespace Scaleform
 }   // namespace f4m_1420c6930
 
 // @f4 0x1420c6940
-namespace f4m_1420c6940 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420c6940() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x1420c6940
+void EntryData::ReleaseNodes() const
+{
 }
-}   // namespace f4m_1420c6940
+}
+}
+}
 
 // @f4 0x1420c6950
 namespace f4m_1420c6950 {

@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "RefrInteraction.h"
+#include "SyncQueueObj.h"
 
 // @f4 0x140f1d210
 namespace f4m_140f1d210 {
@@ -714,111 +716,52 @@ extern "C" bool FUN_140f1dad0(Cls_140f1dad0* self, uint32_t unused, uint8_t flag
 }   // namespace f4m_140f1dad0
 
 // @f4 0x140f1db60
-namespace f4m_140f1db60 {
-class RefrInteraction;
-
-// src: RTTI (slot 7 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1db60(RefrInteraction* object)
+// src: PC_PDB_2019 0x140f1db60
+void RefrInteraction::AssignInteractionImpl(BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount> const&) const
 {
 }
-}   // namespace f4m_140f1db60
 
 // @f4 0x140f1db70
-namespace f4m_140f1db70 {
-class RefrInteraction;
-
-// src: RTTI (slot 8 of RefrInteraction's vtable); the function's name is not known. It returns true.
-bool FUN_140f1db70(RefrInteraction* object)
+// src: PC_PDB_2019 0x140f1db70
+bool RefrInteraction::CanBeginInteractionImpl(Actor*) const
 {
     return true;
 }
-}   // namespace f4m_140f1db70
 
 // @f4 0x140f1db80
-namespace f4m_140f1db80 {
-// src: reasoned name (marks an object as ready and reports success)
-struct UnkObject_140f1db80
+// src: PC_PDB_2019 0x140f1db80
+SyncQueueObj::SYNC_STATUS RefrInteraction::SyncImpl()
 {
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint8_t ready;
-};
-
-int FUN_140f1db80(UnkObject_140f1db80* obj)
-{
-	obj->ready = 1;
-	return 0;
+    bSynced = true;
+    return SyncQueueObj::SYNC_OK;
 }
-}   // namespace f4m_140f1db80
 
 // @f4 0x140f1db90
-namespace f4m_140f1db90 {
-struct Record_140f1db90
+// src: PC_PDB_2019 0x140f1db90
+bool RefrInteraction::DesyncImpl(bool, bool)
 {
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    unsigned char unk12;
-    unsigned char unk13;
-    unsigned char unk14;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned char value;
-};
-bool FUN_140f1db90(Record_140f1db90* record)
-{
-    record->value = 0;
+    bSynced = false;
     return true;
 }
-}   // namespace f4m_140f1db90
 
 // @f4 0x140f1dba0
-namespace f4m_140f1dba0 {
-class PassengerInteraction;
-
-// src: RTTI (slot 11 of PassengerInteraction's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1dba0(PassengerInteraction* object)
+// src: PC_PDB_2019 0x140f1dba0
+void RefrInteraction::SaveGameImpl(BGSSaveFormBuffer*) const
 {
 }
-}   // namespace f4m_140f1dba0
 
 // @f4 0x140f1dbb0
-namespace f4m_140f1dbb0 {
-class PassengerInteraction;
-
-// src: RTTI (slot 12 of PassengerInteraction's vtable, shared with 2 other vtables); the function's name is not known. It returns true.
-bool FUN_140f1dbb0(PassengerInteraction* object)
+// src: PC_PDB_2019 0x140f1dbb0
+bool RefrInteraction::LoadGameImpl(BGSLoadFormBuffer*)
 {
     return true;
 }
-}   // namespace f4m_140f1dbb0
 
 // @f4 0x140f1dbc0
-namespace f4m_140f1dbc0 {
-class RefrInteraction;
-
-// src: RTTI (slot 13 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1dbc0(RefrInteraction* object)
+// src: PC_PDB_2019 0x140f1dbc0
+void RefrInteraction::FinishLoadGameImpl()
 {
 }
-}   // namespace f4m_140f1dbc0
 
 // @f4 0x140f1dbd0
 namespace f4m_140f1dbd0 {
@@ -845,14 +788,10 @@ void FUN_140f1dbd0(__int64 a0)
 }   // namespace f4m_140f1dbd0
 
 // @f4 0x140f1dbe0
-namespace f4m_140f1dbe0 {
-class RefrInteraction;
-
-// src: RTTI (slot 15 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140f1dbe0(RefrInteraction* object)
+// src: PC_PDB_2019 0x140f1dbe0
+void RefrInteraction::EndInteractionFinalizeImpl()
 {
 }
-}   // namespace f4m_140f1dbe0
 
 // @f4 0x140f1dbf0
 namespace f4m_140f1dbf0 {

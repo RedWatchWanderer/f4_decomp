@@ -5,6 +5,7 @@
 #include <float.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSGeometrySegmentData.h"
 
 // @f4 0x141b9d0a0
 namespace f4m_141b9d0a0 {
@@ -1386,24 +1387,12 @@ void FUN_141b9ddb0(BSGeometrySegmentData* thisPtr)
 }   // namespace f4m_141b9ddb0
 
 // @f4 0x141b9dea0
-namespace f4m_141b9dea0 {
-extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
-
-struct Table_141b9dea0 {
-    char unk00[0x20];
-    void** buckets;       // 20
-    unsigned int count;   // 28
-    unsigned int unk2c;   // 2c
-    unsigned int size;    // 30
-};
-
-// src: reasoned; clears every bucket and the element count. Name unknown.
-void FUN_141b9dea0(Table_141b9dea0* table)
+// src: PC_PDB_2019 0x141b9dea0
+void BSGeometrySegmentData::ClearDrawData()
 {
-    memset(table->buckets, 0, (unsigned long long)table->size * 8);
-    table->count = 0;
+    memset(pSegmentDrawData, 0, (unsigned long long)uiTotalNumSegments * 8);
+    uiNumDraws = 0;
 }
-}   // namespace f4m_141b9dea0
 
 // @f4 0x141b9ded0
 namespace f4m_141b9ded0 {

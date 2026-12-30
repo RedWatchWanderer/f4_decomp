@@ -3,13 +3,17 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "Scaleform_Render_RenderTarget.h"
 
 // @f4 0x142151240
-namespace f4m_142151240 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142151240() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142151240
+void RenderTarget::SetInUse(RenderTargetUse inUse)
+{
 }
-}   // namespace f4m_142151240
+}
+}
 
 // @f4 0x142151250
 namespace f4m_142151250 {

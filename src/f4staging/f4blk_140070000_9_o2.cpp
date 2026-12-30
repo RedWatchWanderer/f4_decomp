@@ -168,8 +168,14 @@ bool MagicItem::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* 
 
 // @f4 0x1400793a0
 namespace f4m_1400793a0 {
-// Always false (a trivial override).
-bool FUN_1400793a0()
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x1400793a0
+    virtual bool IsTwoHanded() const;
+};
+
+bool MagicItem::IsTwoHanded() const
 {
     return false;
 }
@@ -177,19 +183,24 @@ bool FUN_1400793a0()
 
 // @f4 0x1400793b0
 namespace f4m_1400793b0 {
-struct Object;
+class MagicItemTraversalFunctor;
 
-struct Object
+class MagicItem
 {
-    uint8_t pad0[0x98];
-    unsigned char m98; // +0x98
+public:
+    char pad00[0x98];
+    unsigned char listOfEffects; // 0x98
+
+    // src: PC_PDB_2019 0x1400793b0
+    void Traverse(MagicItemTraversalFunctor& arFunctor) const;
 };
 
-void FUN_1400798e0(void*);
+// 0x1400798e0: BSTArray<EffectItem *,BSTArrayHeapAllocator>::ForEach<MagicItemTraversalFunctor>
+void FUN_1400798e0(const void* list, MagicItemTraversalFunctor& functor);
 
-void FUN_1400793b0(Object* apArg1)
+void MagicItem::Traverse(MagicItemTraversalFunctor& arFunctor) const
 {
-    FUN_1400798e0(&apArg1->m98);
+    FUN_1400798e0(&this->listOfEffects, arFunctor);
 }
 }   // namespace f4m_1400793b0
 
@@ -243,56 +254,80 @@ void SelectCandidate(CombatCandidate* self, int32_t aMode, bool aCheck, CombatCa
 
 // @f4 0x140079470
 namespace f4m_140079470 {
-struct MagicItem;
+class MagicItem;
 
-enum SpellType : uint32_t
-{
-    Ability = 4,
-    Enchantment = 6,
-    Ingredient = 8,
-    Addiction = 10
-};
-
-struct MagicItemDispatch
-{
-    void* formMethods[103];
-    SpellType (*getSpellType)(const MagicItem* item);
-    void* castingTypeMethod;
-    uint32_t (*getDelivery)(const MagicItem* item);
-    void* effectMethods[5];
-    bool (*hasRestrictedCasting)(const MagicItem* item);
-};
-
-struct MagicItem
-{
-    const MagicItemDispatch* dispatch;
-
-    bool FUN_140079470() const;
-};
-
-bool MagicItem::FUN_140079470() const
-{
-    if (dispatch->hasRestrictedCasting(this))
-        return false;
-
-    switch (dispatch->getSpellType(this))
+class MagicSystem {
+public:
+    enum SpellType : uint32_t
     {
-    case Ability:
-    case Ingredient:
-    case Addiction:
+        SPELL = 0,
+        DISEASE = 1,
+        POWER = 2,
+        LESSER_POWER = 3,
+        ABILITY = 4,
+        POISON = 5,
+        ENCHANTMENT = 6,
+        POTION = 7,
+        WORTCRAFT = 8,
+        LEVELED_SPELL = 9,
+        ADDICTION = 10,
+        VOICE_POWER = 11,
+        STAFF_ENCHANTMENT = 12,
+        SCROLL = 13,
+        SPELL_TYPE_COUNT = 14
+    };
+};
+
+struct MagicItemVtbl
+{
+    void *formMethods[103];
+    MagicSystem::SpellType (*GetSpellType)(const MagicItem *item);
+    void *castingTypeMethod;
+    uint32_t (*GetDelivery)(const MagicItem *item);
+    void *effectMethods[5];
+    bool (*IgnoreResistance)(const MagicItem *item);
+};
+
+class MagicItem
+{
+public:
+    const MagicItemVtbl *vfptr;
+
+    bool ShouldAdjustEffects() const;
+};
+
+// src: PC_PDB_2019 0x140079470
+bool MagicItem::ShouldAdjustEffects() const
+{
+    if (vfptr->IgnoreResistance(this))
         return false;
-    case Enchantment:
-        return dispatch->getDelivery(this) != 0;
+
+    switch (vfptr->GetSpellType(this))
+    {
+    case MagicSystem::SpellType::ABILITY:
+    case MagicSystem::SpellType::WORTCRAFT:
+    case MagicSystem::SpellType::ADDICTION:
+        return false;
+    case MagicSystem::SpellType::ENCHANTMENT:
+        return vfptr->GetDelivery(this) != 0;
     default:
         return true;
     }
 }
-}   // namespace f4m_140079470
+} // namespace f4m_140079470
 
 // @f4 0x1400794e0
 namespace f4m_1400794e0 {
-// Does nothing (an empty override or callback).
-void FUN_1400794e0()
+class TESFile;
+
+class MagicItem
+{
+protected:
+    // src: PC_PDB_2019 0x1400794e0
+    virtual void LoadChunkDataPostProcess(TESFile* /*__formal*/);
+};
+
+void MagicItem::LoadChunkDataPostProcess(TESFile* /*__formal*/)
 {
 }
 }   // namespace f4m_1400794e0
@@ -854,43 +889,52 @@ S* FUN_140079d50(S* self)
 
 // @f4 0x140079f90
 namespace f4m_140079f90 {
-// vftables (src: RTTI): BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> and
-// BSModelDB::QueuedHandles, each with its second vftable at +0x60.
-extern const void* const DAT_142c4f558[];
-extern const void* const DAT_142c4f610[];
-extern const void* const DAT_142c4f638[];
-extern const void* const DAT_142c4f6f0[];
+enum IO_TASK_PRIORITY : int;
+class QueuedFile;
 
-// Stand-in for BSModelDB::QueuedHandles.
-struct QueuedHandles140079f90 {
-    const void* const* vftable;        // 00
+struct BSTArrayBase {
+    uint32_t iSize;
+};
+
+// src: PC_PDB_2019 0x141ca8880
+void BSQueuedResourceCollectionBase_Ctor(void *self, IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abPausable);
+// src: PC_PDB_2019 0x141b10d00
+void BSTArrayBase_Ctor(BSTArrayBase *self);
+
+extern const void *const DAT_142c4f558[];
+extern const void *const DAT_142c4f610[];
+extern const void *const DAT_142c4f638[];
+extern const void *const DAT_142c4f6f0[];
+
+namespace BSModelDB {
+
+class QueuedHandles {
+public:
+    const void *const *vfptr;        // 00
     char pad08[0x58];
-    const void* const* secondVftable;  // 60
+    const void *const *vfptr_96;     // 60
     char pad68[0x20];
     uint32_t queueCapacity;            // 88
     char pad8c[0x34];
-    BSTArrayBase handles;              // C0
+    BSTArrayBase HandlesA;              // C0
     char padC4[4];
-    int32_t current;                   // C8
+    int32_t BusyList;                   // C8
 
-    QueuedHandles140079f90* FUN_140079f90();
+    QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abPausable);
 };
-// Base class constructor.
-void FUN_141ca8880(QueuedHandles140079f90* object);
-// BSTArrayBase constructor.
-void FUN_141b10d00(BSTArrayBase* array);
 
-// src: RTTI - BSModelDB::QueuedHandles constructor.
-QueuedHandles140079f90* QueuedHandles140079f90::FUN_140079f90()
+// src: PC_PDB_2019 0x140079f90
+QueuedHandles::QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abPausable)
 {
-    FUN_141ca8880(this);
-    vftable = DAT_142c4f558;
-    secondVftable = DAT_142c4f610;
+    BSQueuedResourceCollectionBase_Ctor(this, aePriority, apParent, abPausable);
+    vfptr = DAT_142c4f558;
+    vfptr_96 = DAT_142c4f610;
     queueCapacity = 0x80000000;
-    FUN_141b10d00(&handles);
-    current = -1;
-    vftable = DAT_142c4f638;
-    secondVftable = DAT_142c4f6f0;
-    return this;
+    BSTArrayBase_Ctor(&HandlesA);
+    BusyList = -1;
+    vfptr = DAT_142c4f638;
+    vfptr_96 = DAT_142c4f6f0;
 }
-}   // namespace f4m_140079f90
+
+} // namespace BSModelDB
+} // namespace f4m_140079f90

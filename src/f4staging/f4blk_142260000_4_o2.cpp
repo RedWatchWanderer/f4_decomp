@@ -1,6 +1,12 @@
 // src/f4staging/f4blk_142260000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_BitmapData.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher.h"
 
 
 // @f4 0x142264080
@@ -494,13 +500,20 @@ void Loader::unloadAndStop(const Value&, bool collectGarbage)
 }   // namespace f4m_1422649c0
 
 // @f4 0x1422649f0
-namespace f4m_1422649f0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1422649f0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x1422649f0
+void BitmapData::unlock(const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* changeRect)
 {
 }
-}   // namespace f4m_1422649f0
+}
+}
+}
+}
+}
 
 // @f4 0x142264a00
 namespace f4m_142264a00 {
@@ -1215,16 +1228,21 @@ void Stage::widthSet(const Value&, double)
 }   // namespace f4m_142264ee0
 
 // @f4 0x142264f10
-namespace f4m_142264f10 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_14222d200();
-
-void FUN_142264f10(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x142264f10
+void Stage::willTrigger(bool& result, const Scaleform::GFx::ASString& type)
 {
-    FUN_14222d200();
-    return;
+    Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::willTrigger(result, type);
 }
-}   // namespace f4m_142264f10
+}
+}
+}
+}
+}
 
 // @f4 0x142264f20
 namespace f4m_142264f20 {

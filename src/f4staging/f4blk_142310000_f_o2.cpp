@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_MorphCharacterDef.h"
 
 // @f4 0x14231f490
 namespace f4m_14231f490 {
@@ -929,7 +930,13 @@ void* Scaleform_GFx_MorphCharacterDef_ScalarDeletingDestructor(Scaleform_GFx_Mor
 }   // namespace f4m_14231fd90
 
 // @f4 0x14231fee0
-namespace f4m_14231fee0 {
-// Returns zero.
-int FUN_14231fee0() { return 0; }
-}   // namespace f4m_14231fee0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231fee0
+unsigned long MorphCharacterDef::ComputeGeometryHash() const
+{
+    return 0;
+}
+}
+}
+

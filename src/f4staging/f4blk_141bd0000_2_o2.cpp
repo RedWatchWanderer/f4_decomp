@@ -4,6 +4,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiFogProperty.h"
+#include "NiObject.h"
+#include "NiParticlesData.h"
+#include "NiStream.h"
 
 // @f4 0x141bd2030
 namespace f4m_141bd2030 {
@@ -79,15 +83,13 @@ void FUN_141bd20b0()
 }   // namespace f4m_141bd20b0
 
 // @f4 0x141bd20e0
-namespace f4m_141bd20e0 {
-void FUN_141bd1fa0();
-
-void FUN_141bd20e0(void)
+namespace CreateNS_NiFogProperty {
+// src: PC_PDB_2019 0x141bd20e0
+NiObject* Create()
 {
-    FUN_141bd1fa0();
-    return;
+    return NiFogProperty::CreateObject();
 }
-}   // namespace f4m_141bd20e0
+}
 
 // @f4 0x141bd20f0
 namespace f4m_141bd20f0 {
@@ -477,35 +479,25 @@ void FUN_141bd23f0(Object_141bd23f0* object, unsigned short value)
 }   // namespace f4m_141bd23f0
 
 // @f4 0x141bd2410
-namespace f4m_141bd2410 {
-class NiFogProperty;
-
-unsigned int FUN_141bd2410(const NiFogProperty*)
+// src: PC_PDB_2019 0x141bd2410
+int NiFogProperty::Type() const
 {
     return 0x4u;
 }
-}   // namespace f4m_141bd2410
 
 // @f4 0x141bd2b30
-namespace f4m_141bd2b30 {
-extern void FUN_141bba1a0(void* value);
-
-void FUN_141bd2b30(void*, void* value)
+// src: PC_PDB_2019 0x141bd2b30
+void NiParticlesData::LinkObject(NiStream& kStream)
 {
-    FUN_141bba1a0(value);
+    kStream.GetObjectFromLinkID();
 }
-}   // namespace f4m_141bd2b30
 
 // @f4 0x141bd2b40
-namespace f4m_141bd2b40 {
-void FUN_141b94a60();
-
-void FUN_141bd2b40(void)
+// src: PC_PDB_2019 0x141bd2b40
+bool NiParticlesData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd2b40
 
 // @f4 0x141bd2b50
 namespace f4m_141bd2b50 {
@@ -629,14 +621,13 @@ void NiParticlesData::SaveBinary(NiStream& stream)
 }   // namespace f4m_141bd2b50
 
 // @f4 0x141bd2ea0
-namespace f4m_141bd2ea0 {
-class NiParticlesData;
+class NiObject;
 
-bool FUN_141bd2ea0(const NiParticlesData*)
+// src: PC_PDB_2019 0x141bd2ea0
+bool NiParticlesData::IsEqual(NiObject* pkObject)
 {
     return false;
 }
-}   // namespace f4m_141bd2ea0
 
 // @f4 0x141bd2eb0
 namespace f4m_141bd2eb0 {

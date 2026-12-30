@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
+#include "BGSCompoundSoundDef.h"
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x1402ce030
 namespace f4m_1402ce030 {
@@ -191,19 +193,21 @@ void BGSCompoundSoundDef::Load(TESFile* apFile)
 }   // namespace f4m_1402ce190
 
 // @f4 0x1402ce390
-namespace f4m_1402ce390 {
-extern int DAT_1458e2e30;
-void FUN_141b10470(void*, const char*, int, int);
+extern unsigned int DAT_1458e2e30;   // uiCompoundSoundDefKey
 
-int FUN_1402ce390()
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1402ce390
+unsigned int BGSCompoundSoundDef::GetTypeS()
 {
     if (DAT_1458e2e30 == 0)
     {
-        FUN_141b10470(&DAT_1458e2e30, "BGSCompoundSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1458e2e30, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1458e2e30;
 }
-}   // namespace f4m_1402ce390
 
 // @f4 0x1402ce3d0
 namespace f4m_1402ce3d0 {
@@ -287,19 +291,21 @@ bool BGSCompoundSoundDef::DoGetIsLoop() const
 }   // namespace f4m_1402ce410
 
 // @f4 0x1402ce460
-namespace f4m_1402ce460 {
-extern int DAT_1458e2e30;
-void FUN_141b10470(void*, const char*, int, int);
+extern unsigned int DAT_1458e2e30;   // uiCompoundSoundDefKey
 
-int FUN_1402ce460()
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1402ce460
+unsigned int BGSCompoundSoundDef::DoGetType() const
 {
     if (DAT_1458e2e30 == 0)
     {
-        FUN_141b10470(&DAT_1458e2e30, "BGSCompoundSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1458e2e30, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1458e2e30;
 }
-}   // namespace f4m_1402ce460
 
 // @f4 0x1402ce4a0
 namespace f4m_1402ce4a0 {
@@ -600,13 +606,11 @@ bool BGSCompoundSoundDef::DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolu
 }   // namespace f4m_1402ce5c0
 
 // @f4 0x1402ce6a0
-namespace f4m_1402ce6a0 {
-// Always true (a trivial override).
-bool FUN_1402ce6a0()
+// src: PC_PDB_2019 0x1402ce6a0
+bool BGSCompoundSoundDef::DoGetMultiResolves() const
 {
     return true;
 }
-}   // namespace f4m_1402ce6a0
 
 // @f4 0x1402ce6b0
 namespace f4m_1402ce6b0 {

@@ -5,52 +5,66 @@
 
 // @f4 0x140c83230
 namespace f4m_140c83230 {
+// src: PC_PDB_2019 0x140c83230
+
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActiveEffect;
+
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-void FUN_140c7eb90(void* effect, void* caster, void* spell, void* item);
+void ScriptEffect_Ctor(ActiveEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 extern unsigned char DAT_142d32258[];
 extern unsigned char DAT_142d32338[];
 extern char* DAT_1458d0898;
-void* FUN_1405d12a0(void* source, void* sink);
+void MenuOpenCloseEvent_RegisterSink(void* apSource, void* apSink);
 
 struct MenuSink {
-    void* vtbl;
+	void* vtbl;
 };
 
-struct ActiveEffect {
-    void* vtbl;
-    uint8_t pad8[0xa0];
-    MenuSink menuSink;
-    uint32_t activeSound;
-    uint8_t soundLevel;
-    uint8_t soundLevel_hi;
-    uint8_t padb6[0x2];
-    uint32_t updateStatus;
-    bool shouldBlockEffect;
+struct BSSoundHandle {
+	unsigned int iSoundID;
+	bool bAssumeSuccess;
+	unsigned char eState;
 };
 
-struct ContextGuard {
-    uint32_t saved;
-    ContextGuard(uint32_t value) { saved = DAT_146a8c9c0; DAT_146a8c9c0 = value; }
-    ~ContextGuard() { DAT_146a8c9c0 = saved; }
+class SlowTimeEffect {
+public:
+	void* vtbl;
+	uint8_t pad8[0xa0];
+	MenuSink menuSink;            // 0xa8
+	BSSoundHandle ActiveSound;    // 0xb0
+	uint32_t CurrUpdateStatus;    // 0xb8
+	bool ShouldBlockEffect;       // 0xbc
+
+	static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-ActiveEffect* FUN_140c83230(void* apCaster, void* apSpell, void* apEffect)
+struct AutoMemContext {
+	uint32_t iOldMemContext;
+	AutoMemContext(uint32_t value) { iOldMemContext = DAT_146a8c9c0; DAT_146a8c9c0 = value; }
+	~AutoMemContext() { DAT_146a8c9c0 = iOldMemContext; }
+};
+
+ActiveEffect* SlowTimeEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ContextGuard guard(0x5c);
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0xc0, 0, false);
-    if (effect) {
-        FUN_140c7eb90(effect, apCaster, apSpell, apEffect);
-        effect->vtbl = DAT_142d32258;
-        MenuSink* sub = &effect->menuSink;
-        sub->vtbl = DAT_142d32338;
-        effect->activeSound = 0xffffffff;
-        effect->soundLevel = 0;
-        effect->soundLevel_hi = 0;
-        effect->updateStatus = 0;
-        effect->shouldBlockEffect = false;
-        FUN_1405d12a0(DAT_1458d0898 + 0x18, sub);
-    }
-    return effect;
+	AutoMemContext tempMemContext34(0x5c);
+	SlowTimeEffect* effect = (SlowTimeEffect*)MemoryManager::Instance().Allocate(0xc0, 0, false);
+	if (effect) {
+		ScriptEffect_Ctor((ActiveEffect*)effect, apCaster, apSpell, apEffect);
+		effect->vtbl = DAT_142d32258;
+		MenuSink* sub = &effect->menuSink;
+		sub->vtbl = DAT_142d32338;
+		effect->ActiveSound.iSoundID = 0xffffffff;
+		effect->ActiveSound.bAssumeSuccess = false;
+		effect->ActiveSound.eState = 0;
+		effect->CurrUpdateStatus = 0;
+		effect->ShouldBlockEffect = false;
+		MenuOpenCloseEvent_RegisterSink(DAT_1458d0898 + 0x18, sub);
+	}
+	return (ActiveEffect*)effect;
 }
-}   // namespace f4m_140c83230
+
+} // namespace f4m_140c83230

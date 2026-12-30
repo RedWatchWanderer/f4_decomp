@@ -5,60 +5,90 @@
 
 // @f4 0x140fca200
 namespace f4m_140fca200 {
-class BarrierProjectile;
-
-bool FUN_140fca200(const BarrierProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool IsMissileProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fca200
+bool Projectile::IsMissileProjectile() const
+{
+	return false;
 }
 }   // namespace f4m_140fca200
 
 // @f4 0x140fca210
 namespace f4m_140fca210 {
-class ArrowProjectile;
-
-bool FUN_140fca210(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool IsGrenadeProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fca210
+bool Projectile::IsGrenadeProjectile() const
+{
+	return false;
 }
 }   // namespace f4m_140fca210
 
 // @f4 0x140fca220
 namespace f4m_140fca220 {
-class ArrowProjectile;
-
-bool FUN_140fca220(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool IsFlameProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fca220
+bool Projectile::IsFlameProjectile() const
+{
+	return false;
 }
 }   // namespace f4m_140fca220
 
 // @f4 0x140fca230
 namespace f4m_140fca230 {
-class ArrowProjectile;
-
-bool FUN_140fca230(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool IsBeamProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fca230
+bool Projectile::IsBeamProjectile() const
+{
+	return false;
 }
 }   // namespace f4m_140fca230
 
 // @f4 0x140fca240
 namespace f4m_140fca240 {
-class ArrowProjectile;
-
-bool FUN_140fca240(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool IsFogProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fca240
+bool Projectile::IsFogProjectile() const
+{
+	return false;
 }
 }   // namespace f4m_140fca240
 
 // @f4 0x140fca250
 namespace f4m_140fca250 {
-class ArrowProjectile;
-
-bool FUN_140fca250(const ArrowProjectile*)
+class Projectile
 {
-    return false;
+public:
+	virtual bool IsBarrierProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fca250
+bool Projectile::IsBarrierProjectile() const
+{
+	return false;
 }
 }   // namespace f4m_140fca250

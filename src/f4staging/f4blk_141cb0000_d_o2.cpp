@@ -202,22 +202,33 @@ void FUN_141cbd1b0(Object* object, void* value)
 
 // @f4 0x141cbd210
 namespace f4m_141cbd210 {
-struct Item_141cbd210 {
-    char unk00[0xc0];
-    int stamp;  // c0
-};
+class BSPortalGraph;
 
-struct Ref_141cbd210 {
-    char unk000[0x10];
-    Item_141cbd210* item;  // 10
-    char unk018[0x128];
-    int stamp;             // 140
-};
-
-// src: reasoned; true when the reference still points at the item with the same stamp. Name unknown.
-bool FUN_141cbd210(const Item_141cbd210* item, const Ref_141cbd210* ref)
+class BSPortalGraphEntry
 {
-    return item == ref->item && item->stamp == ref->stamp;
+public:
+    virtual ~BSPortalGraphEntry();
+
+    char pad08[0x8];
+    BSPortalGraph* pPortalGraph;   // 0x10
+    char pad18[0x128];
+    unsigned int uiWorldID;   // 0x140
+};
+
+class BSPortalGraph
+{
+public:
+    virtual ~BSPortalGraph();
+    bool IsCompatibleEntry(BSPortalGraphEntry* apEntry);
+
+    char pad08[0xb8];
+    unsigned int uiWorldID;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x141cbd210
+bool BSPortalGraph::IsCompatibleEntry(BSPortalGraphEntry* apEntry)
+{
+    return this == apEntry->pPortalGraph && uiWorldID == apEntry->uiWorldID;
 }
 }   // namespace f4m_141cbd210
 

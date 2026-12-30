@@ -9,58 +9,76 @@
 
 // @f4 0x140c4f010
 namespace f4m_140c4f010 {
-class Listener_140c4f010
+class MagicTarget
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void OnActiveChanged(void* effect);     // 0x58
+    virtual void Unk000();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual void Unk038();
+    virtual void Unk040();
+    virtual void Unk048();
+    virtual void Unk050();
+    virtual void EffectActiveStatusChanged(void* effect); // 0x58
 };
 
-// src: RTTI
-class AbsorbEffect
+class ActiveEffect
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void Update();                          // 0x30
-    virtual void FUN_140c4f010();                   // 0x38
-
-    bool IsActive() const { return (~(flags >> 15)) & 1; }
-    bool IsBit17() const { return (flags >> 17) & 1; }
-    bool IsBit18() const { return (flags >> 18) & 1; }
+    virtual void Unk000();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void EvaluateConditions(float afTimeDelta, bool abForceUpdate);  // 0x30
+    virtual void EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate); // 0x38
 
     char pad08[0x50];
-    Listener_140c4f010* listener;   // 0x58
-    char pad60[0x84 - 0x60];
-    uint32_t flags;                 // 0x84
-    uint32_t count;                 // 0x88
+    MagicTarget* pTarget;   // 0x58
+    char pad60[0x24];
+    unsigned int uiFlags;   // 0x84
+    int eConditionStatus;   // 0x88
+
+    void StopHitEffects();
 };
 
-void FUN_140c4e610(AbsorbEffect* effect);
-
-void AbsorbEffect::FUN_140c4f010()
+static bool IsActiveFlag(const unsigned int& uiFlags)
 {
-    bool wasActive = IsActive();
-    Update();
-    if (count)
+    return (~(uiFlags >> 15)) & 1;
+}
+
+static bool IsBitSet(const unsigned int& auiValue, unsigned int auiBit)
+{
+    return ((auiValue >> auiBit) & 1) != 0;
+}
+
+// src: PC_PDB_2019 0x140c4f010
+void ActiveEffect::EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate)
+{
+    bool bWasActive = IsActiveFlag(this->uiFlags);
+    EvaluateConditions(afTimeDelta, abForceUpdate);
+    if (this->eConditionStatus != 0)
     {
-        if (!IsActive() && IsBit17() && !IsBit18())
-            flags &= 0xfffcffff;
+        if (!IsActiveFlag(this->uiFlags) && IsBitSet(this->uiFlags, 17) && !IsBitSet(this->uiFlags, 18))
+            this->uiFlags &= 0xfffcffff;
     }
-    if (count == 0)
-        flags |= 0x8000;
+    if (this->eConditionStatus == 0)
+        this->uiFlags |= 0x8000;
     else
-        flags &= 0xffff7fff;
-    if (!IsActive() && wasActive)
-        FUN_140c4e610(this);
-    else if (IsActive() && !wasActive)
-        flags &= 0xfffffff1;
-    if (listener)
+        this->uiFlags &= 0xffff7fff;
+    if (!IsActiveFlag(this->uiFlags) && bWasActive)
+        this->StopHitEffects();
+    else if (IsActiveFlag(this->uiFlags) && !bWasActive)
+        this->uiFlags &= 0xfffffff1;
+    if (this->pTarget)
     {
-        if (IsActive() != wasActive)
-            listener->OnActiveChanged(this);
+        if (IsActiveFlag(this->uiFlags) != bWasActive)
+            this->pTarget->EffectActiveStatusChanged(this);
     }
 }
 }   // namespace f4m_140c4f010
@@ -252,36 +270,40 @@ void ActiveEffect::EnableAudioVisuals(bool abOn)
 
 // @f4 0x140c4f380
 namespace f4m_140c4f380 {
-struct Flags_140c4f380 {
-    uint32_t value;
-    void Set(uint32_t mask) { value |= mask; }
-    void Clear(uint32_t mask) { value &= mask; }
-};
-
-struct Cls_140c4f380 {
-    uint8_t unk00[0x84];
-    Flags_140c4f380 flags;
-};
-
-extern "C" void FUN_140c4f380(Cls_140c4f380* self, bool enable)
+class ActiveEffect
 {
-    if (enable) {
-        self->flags.Set(4);
+public:
+    char pad00[0x84];
+    uint32_t uiFlags; // 0x84
+
+    // src: PC_PDB_2019 0x140c4f380
+    void SetLoadCasting(bool abLoadCast);
+};
+
+void ActiveEffect::SetLoadCasting(bool abLoadCast)
+{
+    if (abLoadCast) {
+        uiFlags |= 4;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->flags.Set(0x10);
+        uiFlags |= 0x10;
     } else {
-        self->flags.Clear(0xfffffffb);
+        uiFlags &= 0xfffffffb;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->flags.Clear(0xffffffef);
+        uiFlags &= 0xffffffef;
     }
 }
 }   // namespace f4m_140c4f380
 
 // @f4 0x140c4f3b0
 namespace f4m_140c4f3b0 {
-class ActiveEffect;
+class ActiveEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c4f3b0
+    virtual bool IsCausingHealthDamage();
+};
 
-bool FUN_140c4f3b0(const ActiveEffect*)
+bool ActiveEffect::IsCausingHealthDamage()
 {
     return false;
 }
@@ -289,9 +311,14 @@ bool FUN_140c4f3b0(const ActiveEffect*)
 
 // @f4 0x140c4f3c0
 namespace f4m_140c4f3c0 {
-class ActiveEffect;
+class ActiveEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c4f3c0
+    virtual bool IsCausingRadDamage();
+};
 
-bool FUN_140c4f3c0(const ActiveEffect*)
+bool ActiveEffect::IsCausingRadDamage()
 {
     return false;
 }
@@ -429,109 +456,121 @@ void ActiveEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
 
 // @f4 0x140c4fa00
 namespace f4m_140c4fa00 {
-class Node_140c4fa00;
+class BGSLoadFormBuffer;
+class BSTempEffect;
 
-struct Inner_140c4fa00
-{
-    uint8_t unk00[0x70];
-    uint32_t flags;             
-};
-
-struct Middle_140c4fa00
-{
-    uint8_t unk00[0x10];
-    Inner_140c4fa00* inner;     
-};
-
-struct ListEntry_140c4fa00
-{
-    Node_140c4fa00* node;       
-    ListEntry_140c4fa00* next;  
-};
-
-class Node_140c4fa00
+class EffectSetting
 {
 public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190(void* arg);
-};
-
-struct Root_140c4fa00
-{
-    uint8_t unk00[0x50];
-    Middle_140c4fa00* middle;   
-    uint8_t unk58[0x10];
-    ListEntry_140c4fa00* list;  
-};
-
-extern void* DAT_1458cee98;
-
-void FUN_140c50830(Root_140c4fa00* root, void* arg);
-void FUN_140f0d920(void* manager, Node_140c4fa00* node);
-
-void FUN_140c4fa00(Root_140c4fa00* root, void* arg)
-{
-    Inner_140c4fa00* inner = root->middle->inner;
-    uint32_t flags = inner->flags;
-    if ((uint8_t)(flags >> 0xc) & 1)
-        FUN_140c50830(root, arg);
-
-    for (ListEntry_140c4fa00* entry = root->list; entry != 0; entry = entry->next)
+    struct EffectSettingData
     {
-        Node_140c4fa00* node = entry->node;
-        if (node != 0)
+        unsigned int iFlags; // 0x00
+    };
+
+    char pad00[0x70];
+    EffectSettingData data; // 0x70
+};
+
+class EffectItem
+{
+public:
+    char pad00[0x10];
+    EffectSetting* pEffectSetting; // 0x10
+};
+
+struct BSSimpleList_ReferenceEffect_ptr
+{
+    BSTempEffect* m_item;
+    BSSimpleList_ReferenceEffect_ptr* m_pkNext;
+};
+
+class BSTempEffect
+{
+public:
+    virtual void Unk000();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual void Unk038();
+    virtual void Unk040();
+    virtual void Unk048();
+    virtual void Unk050();
+    virtual void Unk058();
+    virtual void Unk060();
+    virtual void Unk068();
+    virtual void Unk070();
+    virtual void Unk078();
+    virtual void Unk080();
+    virtual void Unk088();
+    virtual void Unk090();
+    virtual void Unk098();
+    virtual void Unk0A0();
+    virtual void Unk0A8();
+    virtual void Unk0B0();
+    virtual void Unk0B8();
+    virtual void Unk0C0();
+    virtual void Unk0C8();
+    virtual void Unk0D0();
+    virtual void Unk0D8();
+    virtual void Unk0E0();
+    virtual void Unk0E8();
+    virtual void Unk0F0();
+    virtual void Unk0F8();
+    virtual void Unk100();
+    virtual void Unk108();
+    virtual void Unk110();
+    virtual void Unk118();
+    virtual void Unk120();
+    virtual void Unk128();
+    virtual void Unk130();
+    virtual void Unk138();
+    virtual void Unk140();
+    virtual void Unk148();
+    virtual void Unk150();
+    virtual void Unk158();
+    virtual void Unk160();
+    virtual void Unk168();
+    virtual void Unk170();
+    virtual void Unk178();
+    virtual void Unk180();
+    virtual void Unk188();
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer); // 0x190 (slot 50)
+};
+
+class ActiveEffect
+{
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0x48];
+    EffectItem* pEffect;                    // 0x50
+    char pad58[0x10];
+    BSSimpleList_ReferenceEffect_ptr* pHitEffects; // 0x68
+
+    void StartSound();
+};
+
+class ProcessLists;
+extern ProcessLists* DAT_1458cee98;
+void ProcessLists_AddTempEffect(ProcessLists* manager, BSTempEffect* apTempEffect);
+
+// src: PC_PDB_2019 0x140c4fa00
+void ActiveEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    unsigned int iFlags = this->pEffect->pEffectSetting->data.iFlags;
+    if ((unsigned char)(iFlags >> 0xc) & 1)
+        this->StartSound();
+
+    for (BSSimpleList_ReferenceEffect_ptr* entry = this->pHitEffects; entry != 0; entry = entry->m_pkNext)
+    {
+        BSTempEffect* m_item = entry->m_item;
+        if (m_item != 0)
         {
-            node->unk190(arg);
-            FUN_140f0d920(DAT_1458cee98, node);
+            m_item->FinishLoadGame(apLoadGameBuffer);
+            ProcessLists_AddTempEffect(DAT_1458cee98, m_item);
         }
     }
 }
@@ -770,7 +809,17 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
 
 // @f4 0x140c4fcb0
 namespace f4m_140c4fcb0 {
-extern "C" void FUN_140023870(void* a, void* b);
+class Actor;
+class HandleManager;
+
+template <class T, class Handle> struct BSPointerHandle { uint32_t iBits; };
+template <int, int> struct BSUntypedPointerHandle {};
+template <class T> struct NiPointer { T* m_pObject; };
+
+template <class Object, class Manager>
+struct BSPointerHandleManagerInterface {
+    static bool GetSmartPointer(const BSPointerHandle<Object, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<Object>& spSmartPointerOut);
+};
 
 struct RefCountBase_140c4fcb0 {
     void** vtable;
@@ -783,14 +832,25 @@ struct RefCounted_140c4fcb0 {
     RefCountBase_140c4fcb0 base;
 };
 
-extern "C" bool FUN_140c4fcb0(void* self, void* other)
+class ActiveEffect {
+public:
+    uint8_t pad00[0x38];
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hCaster;
+
+    // src: PC_PDB_2019 0x140c4fcb0
+    bool IsCaster(const Actor* apActor) const;
+};
+
+bool ActiveEffect::IsCaster(const Actor* apActor) const
 {
-    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
+    uint32_t id = this->hCaster.iBits;
     void* result = nullptr;
     uint32_t key = id;
-    FUN_140023870(&key, &result);
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
+        *reinterpret_cast<const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>*>(&key),
+        *reinterpret_cast<NiPointer<Actor>*>(&result));
     RefCounted_140c4fcb0* obj = static_cast<RefCounted_140c4fcb0*>(result);
-    bool same = (obj == other);
+    bool same = (obj == reinterpret_cast<RefCounted_140c4fcb0*>(const_cast<Actor*>(apActor)));
     if (obj != nullptr) {
         RefCountBase_140c4fcb0* base = &obj->base;
         long prev = _InterlockedExchangeAdd(&base->refCount, -1);
@@ -1109,44 +1169,55 @@ bool ActiveEffect::InRange(Actor* apCasterOverride) const
 
 // @f4 0x140c4ffd0
 namespace f4m_140c4ffd0 {
-// src: reasoned (effect setting data; flag bit 28 at 0x70)
-struct EffectSetting_140c4ffd0
-{
-    bool IsDetrimental() const { return (flags >> 28) & 1; }
 
-    uint8_t  unk00[0x70];
-    uint32_t flags; // 0x70
+struct EffectSettingData
+{
+    unsigned int flags; // 00
 };
 
-// src: reasoned
-struct EffectItem_140c4ffd0
-{
-    uint8_t                  unk00[0x10];
-    EffectSetting_140c4ffd0* setting; // 0x10
-};
-
-// src: RTTI
-class AbsorbEffect
+class EffectSetting
 {
 public:
-    bool FUN_140c4ffd0() const;
+    bool IsDetrimental() const { return (data.flags >> 28) & 1; }
 
-    uint8_t               unk00[0x50];
-    EffectItem_140c4ffd0* effect; // 0x50
+    char             pad00[0x70]; // 00
+    EffectSettingData data;       // 70
 };
 
-// Virtual slot 19: whether the effect is beneficial (setting flag bit 28 clear).
-bool AbsorbEffect::FUN_140c4ffd0() const
+class EffectItem
 {
-    return !effect->setting->IsDetrimental();
+public:
+    char          pad00[0x10];    // 00
+    EffectSetting* pEffectSetting; // 10
+};
+
+class ActiveEffect
+{
+public:
+    // vptr at 0x00
+    char       pad08[0x48]; // 08
+    EffectItem* pEffect; // 50
+
+    // src: PC_PDB_2019 0x140c4ffd0
+    virtual bool ShouldDispelOnDeath() const;
+};
+
+bool ActiveEffect::ShouldDispelOnDeath() const
+{
+    return !pEffect->pEffectSetting->IsDetrimental();
 }
 }   // namespace f4m_140c4ffd0
 
 // @f4 0x140c4fff0
 namespace f4m_140c4fff0 {
-class ActiveEffect;
+class ActiveEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c4fff0
+    virtual bool GetAllowMultipleCastingSourceStacking() const;
+};
 
-bool FUN_140c4fff0(const ActiveEffect*)
+bool ActiveEffect::GetAllowMultipleCastingSourceStacking() const
 {
     return false;
 }

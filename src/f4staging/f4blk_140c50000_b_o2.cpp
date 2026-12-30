@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <type_traits>
+#include "DetectionCollector.h"
+#include "DetectionListener.h"
 
 // @f4 0x140c5b010
 namespace f4m_140c5b010 {
@@ -49,111 +51,128 @@ void* CreateEffect_140c5b010(void* a, void* b, void* c) {
 
 // @f4 0x140c5b0d0
 namespace f4m_140c5b0d0 {
-// Starts the effect: sets flag 0x40, and when the target is an actor that can be disarmed, sets the value at
-// +0x80 to 1, runs the base class's start and sets the value at +0x7C to 10.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+// src: PC_PDB_2019 0x140c5b0d0
 
-
-// src: RTTI (Actor)
 class Actor
 {
 public:
-    bool FUN_140d8fc20();   // whether the actor can be disarmed
+	bool CanBeDisarmed() const;
 };
 
-// src: RTTI (MagicTarget; a base of Actor at +0x110)
 class MagicTarget
 {
 public:
-    Actor* FUN_140c6cc60();   // the target as an actor, or null
+	Actor* GetTargetAsActor();
 };
 
-// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8)
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
+	virtual ~ActiveEffect();
 
-    unsigned char unknown008[0x50];
-    MagicTarget* target;      // 058
-    unsigned char unknown060[0x1C];
-    float unknown07C;         // 07C
-    float unknown080;         // 080
-    uint32_t flags;           // 084
+	unsigned char unknown008[0x50];
+	MagicTarget* pTarget;      // 058
+	unsigned char unknown060[0x1C];
+	float unknown07C;         // 07C
+	float unknown080;         // 080
+	uint32_t uiFlags;         // 084
 };
 
-// src: RTTI (StaggerEffect)
 class StaggerEffect : public ActiveEffect
 {
 public:
-    void FUN_140c842d0();   // the base class's start
+	virtual void Start();
 };
 
-// src: RTTI (DisarmEffect)
 class DisarmEffect : public StaggerEffect
 {
 public:
-    void FUN_140c5b0d0();
+protected:
+	// src: PC_PDB_2019 0x140c5b0d0
+	virtual void Start();
 };
 
-void DisarmEffect::FUN_140c5b0d0()
+void DisarmEffect::Start()
 {
-    flags |= 0x40;
-    Actor* actor = target->FUN_140c6cc60();
-    if (actor && actor->FUN_140d8fc20())
-    {
-        unknown080 = 1.0f;
-        StaggerEffect::FUN_140c842d0();
-        unknown07C = 10.0f;
-    }
+	uiFlags |= 0x40;
+	Actor* ptargetActor = pTarget->GetTargetAsActor();
+	if (ptargetActor && ptargetActor->CanBeDisarmed())
+	{
+		unknown080 = 1.0f;
+		StaggerEffect::Start();
+		unknown07C = 10.0f;
+	}
 }
 }   // namespace f4m_140c5b0d0
 
 // @f4 0x140c5b120
 namespace f4m_140c5b120 {
-struct Object;
-struct Object2;
-
-struct Object
+class Actor;
+class MagicTarget;
+class TaskQueueInterface;
+struct BSPointerHandle_Actor
 {
-    uint8_t pad0[0x38];
-    uint32_t m38;
-    uint8_t pad3c[0x1c];
-    void* m58;
+	uint32_t handle;
 };
 
-struct Object2
+class DisarmEffect
 {
-    uint8_t pad0[0x134];
-    uint32_t m134;
+protected:
+	// src: PC_PDB_2019 0x140c5b120
+	virtual void Update(float afDelta);
+public:
+	void Dispel(bool abForceNow); // 0x140c4ede0
+
+	char pad08[0x30];
+	uint32_t hCaster;      // 0x38
+	char pad3C[0x1C];
+	MagicTarget* pTarget;  // 0x58
 };
 
-extern void* DAT_145ac64f0;
-void FUN_140c4ede0(void*, int);
-Object2* FUN_140c6cc60(void*);
-void FUN_140d5dcf0(void*, void*, void*) throw();
-void* FUN_140d89690(Object2*, void*);
-
-void FUN_140c5b120(Object* apArg1, float apArg2)
+class Actor
 {
-    auto t1 = apArg1->m58;
-    Object2* target = (Object2*)FUN_140c6cc60(t1);
-    uint32_t local;
-    if (target)
-    {
-        uint64_t flags;
-        flags = target->m134;
-        if (((uint8_t)(flags >> 9) & 1) != 0)
-        {
-            uint64_t actorHandle;
-            local = apArg1->m38;
-            void* taskQueue = DAT_145ac64f0;
-            void* handle;
-            handle = FUN_140d89690(target, &actorHandle);
-            FUN_140d5dcf0(taskQueue, handle, &local);
-            FUN_140c4ede0(apArg1, 0);
-        }
-    }
+public:
+	char pad00[0x134];
+	uint32_t actorStateFlags; // 0x134
+
+	void* GetActorHandle(void* apOut); // 0x140d89690
+};
+
+class MagicTarget
+{
+public:
+	Actor* GetTargetAsActor(); // 0x140c6cc60
+};
+
+class TaskQueueInterface
+{
+public:
+	void QueueActorDisarm(void* ahTarget, void* ahAttacker); // 0x140d5dcf0
+};
+
+extern TaskQueueInterface* DAT_145ac64f0;
+
+// src: PC_PDB_2019 0x140c5b120
+void DisarmEffect::Update(float /*afDelta*/)
+{
+	auto t1 = this->pTarget;
+	Actor* ptargetActor = t1->GetTargetAsActor();
+	uint32_t local;
+	if (ptargetActor)
+	{
+		uint64_t flags;
+		flags = ptargetActor->actorStateFlags;
+		if (((uint8_t)(flags >> 9) & 1) != 0)
+		{
+			uint64_t actorHandle;
+			local = this->hCaster;
+			TaskQueueInterface* taskQueue = DAT_145ac64f0;
+			void* handle;
+			handle = ptargetActor->GetActorHandle(&actorHandle);
+			taskQueue->QueueActorDisarm(handle, &local);
+			this->Dispel(false);
+		}
+	}
 }
 }   // namespace f4m_140c5b120
 
@@ -277,14 +296,18 @@ namespace f4m_140c5b330 {
 // Saves the effect as any active effect, then the value at +0x98.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BGSSaveFormBuffer)
-class BGSSaveFormBuffer
+// src: RTTI (BGSSaveGameBuffer)
+class BGSSaveGameBuffer
 {
 public:
-    void FUN_140d09eb0(const void* data, uint32_t size, uint32_t elementSize, uint32_t option);   // writes data
+    // src: PC_PDB_2019 0x140d09eb0
+    void SaveDataEndian(const void* apData, uint32_t auiSize, uint32_t auiElementSize, uint32_t aiUnusuedMetaDataArg);
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
 };
 
 // src: RTTI (ActiveEffect)
@@ -292,97 +315,127 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    void FUN_140c4f3d0(BGSSaveFormBuffer* buffer) const;   // the active effect's own SaveGame
+    // src: PC_PDB_2019 0x140c4f3d0
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
 
-// src: RTTI (DisguiseEffect); the value is named by its offset
+enum DisguiseEffect_State : int;
+
+// src: RTTI (DisguiseEffect)
 class DisguiseEffect : public ActiveEffect
 {
 public:
-    void FUN_140c5b330(BGSSaveFormBuffer* buffer) const;   // SaveGame
+    // src: PC_PDB_2019 0x140c5b330
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 
     unsigned char unknown008[0x90];
-    uint32_t unknown098;   // 098
+    DisguiseEffect_State eState;   // 098
 };
 
-void DisguiseEffect::FUN_140c5b330(BGSSaveFormBuffer* buffer) const
+// src: PC_PDB_2019 0x140c5b330
+void DisguiseEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    ActiveEffect::FUN_140c4f3d0(buffer);
-    buffer->FUN_140d09eb0(&unknown098, 4, 4, 0);
+    ActiveEffect::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveDataEndian(&eState, 4, 4, 0);
 }
 }   // namespace f4m_140c5b330
 
 // @f4 0x140c5b380
 namespace f4m_140c5b380 {
-struct Object;
-
-struct Member98_Object
-{
-	char data[0x8];
+class BGSLoadGameBuffer {
+public:
+    // src: PC_PDB_2019 0x140d06e20
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-struct Object
-{
-	char pad00[0x98];
-	Member98_Object k98;
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {
+public:
 };
 
-void FUN_140c4f660();
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
+class ActiveEffect {
+public:
+    // src: PC_PDB_2019 0x140c4f660
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
 
-void FUN_140c5b380(Object* apThis, unsigned __int64 auiArg1)
+enum DisguiseEffect_State : int;
+
+class DisguiseEffect : public ActiveEffect {
+public:
+    char pad08[0x90];
+    DisguiseEffect_State eState; // 098
+
+    // src: PC_PDB_2019 0x140c5b380
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140c5b380
+void DisguiseEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-	FUN_140c4f660();
-	FUN_140d06e20(auiArg1, &apThis->k98, 4, 4);
+    ActiveEffect::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&eState, 4, 4);
 }
 }   // namespace f4m_140c5b380
 
 // @f4 0x140c5b3c0
 namespace f4m_140c5b3c0 {
-void FUN_140c4fa00();
-void FUN_140c5b3f0(char*);
+class BGSLoadFormBuffer;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c5b3c0(char* arg0)
+class ActiveEffect {
+public:
+    // src: PC_PDB_2019 0x140c4fa00
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+enum DisguiseEffect_State : int;
+
+class DisguiseEffect : public ActiveEffect {
+public:
+    char pad08[0x90];
+    DisguiseEffect_State eState; // 098
+
+    // src: PC_PDB_2019 0x140c5b3c0
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    // src: PC_PDB_2019 0x140c5b3f0
+    void InitiateDetectionCheck();
+};
+
+// src: PC_PDB_2019 0x140c5b3c0
+void DisguiseEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140c4fa00();
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x98));
+    ActiveEffect::FinishLoadGame(apLoadGameBuffer);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(&eState);
     if (value2 <= 1) {
-        FUN_140c5b3f0(arg0);
+        InitiateDetectionCheck();
     }
 }
 }   // namespace f4m_140c5b3c0
 
 // @f4 0x140c5b3f0
 namespace f4m_140c5b3f0 {
-struct Object;
-class Result2;
-struct Local8;
-struct Result5;
+class DetectionCollector;
+class Actor;
+class MagicItem;
+class EffectItem;
+class MagicTarget;
 
-struct Object
+class DisguiseEffect;
+
+struct NiPointer_DetectionChecker
 {
-	char pad00[0x48];
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	char pad58[0x40];
-	unsigned int u98;
+	DetectionCollector* pObject;
 };
 
-class Result2
+class DetectionCollector
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
-	volatile long u8;
+	volatile long uiRefCount; // 0x8
 	char pad0c[0x24];
 	unsigned __int64 u30;
-};
 
-struct Local8
-{
-	unsigned __int64 u0;
+	void Start(); // 0x140f5f710
 };
 
 struct Member110_Result5
@@ -390,61 +443,74 @@ struct Member110_Result5
 	char data[0x8];
 };
 
-struct Result5
+struct PlayerCharacter
 {
 	char pad00[0x110];
 	Member110_Result5 k110;
+};
+
+class DisguiseEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c5b3f0
+	void InitiateDetectionCheck(void);
+
+	char pad00[0x48];
+	unsigned __int64 u48; // caster-related handle/pointer storage
+	unsigned __int64 u50; // spell
+	char pad58[0x40];
+	unsigned int eState;  // 0x98 DisguiseEffect::State
 };
 
 extern unsigned int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
 extern unsigned __int64 DAT_1458cee98;
 extern unsigned __int64 DAT_145aa4388;
-void FUN_141b0f450(void*, void*);
-Result2* FUN_140c5b6b0(unsigned __int64, Object*);
-void FUN_140c5bce0(unsigned __int64, void*);
-void FUN_140f5f710(Result2*);
-Result5* FUN_140eb7bf0(unsigned __int64);
-void FUN_140c6b580(void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
+void MemoryManager_UpdateInitState(void*, void*); // 0x141b0f450
+DetectionCollector* DisguiseEffect_DetectionChecker_ctor(unsigned __int64, DisguiseEffect*); // 0x140c5b6b0
+void ProcessLists_ForHighProcessArray_InitiatePlayerDetectionFunctor(unsigned __int64, void*); // 0x140c5bce0
+PlayerCharacter* PlayerCharacter_GetAssumedIdentity(unsigned __int64); // 0x140eb7bf0
+void MagicTarget_Dispel(void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char); // 0x140c6b580
 
-void FUN_140c5b3f0(Object* apThis)
+// src: PC_PDB_2019 0x140c5b3f0
+void DisguiseEffect::InitiateDetectionCheck(void)
 {
-	Local8 kLocal8;
-	apThis->u98 = 0;
+	NiPointer_DetectionChecker spcollector;
+	this->eState = 0;
 	if (DAT_1438cce00 != 2)
 	{
-	FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
 	}
 	unsigned __int64 r1 = (unsigned __int64)DAT_1438cc980.Allocate(0x40, 0, false);
-	Result2* v0;
+	DetectionCollector* v0;
 	if (r1)
 	{
-	Result2* r2 = FUN_140c5b6b0(r1, apThis);
+	DetectionCollector* r2 = DisguiseEffect_DetectionChecker_ctor(r1, this);
 	if (r2)
 	{
-	_InterlockedIncrement(&r2->u8);
+	_InterlockedIncrement(&r2->uiRefCount);
 	}
-	v0 = (Result2*)r2;
+	v0 = (DetectionCollector*)r2;
 	}
 	else
 	{
 	v0 = 0;
 	}
 	unsigned __int64 v1 = DAT_1458cee98;
-	kLocal8.u0 = (unsigned __int64)v0;
-	FUN_140c5bce0(v1, &kLocal8);
-	FUN_140f5f710(v0);
+	spcollector.pObject = v0;
+	ProcessLists_ForHighProcessArray_InitiatePlayerDetectionFunctor(v1, &spcollector);
+	v0->Start();
 	v0->u30 = 0;
-	Result5* r5 = FUN_140eb7bf0(DAT_145aa4388);
-	if (r5)
+	PlayerCharacter* poldIdentity = PlayerCharacter_GetAssumedIdentity(DAT_145aa4388);
+	if (poldIdentity)
 	{
-	FUN_140c6b580(&r5->k110, apThis->u50, apThis->u48, DAT_145aa4388, 0);
+	MagicTarget_Dispel(&poldIdentity->k110, this->u50, this->u48, DAT_145aa4388, 0);
 	}
-	if (!apThis->u98)
+	if (!this->eState)
 	{
-	apThis->u98 = 1;
+	this->eState = 1;
 	}
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&v0->uiRefCount))
 	{
 	v0->V1();
 	}
@@ -498,327 +564,362 @@ void* CreateEffect_140c5b4f0(void* a, void* b, void* c) {
 
 // @f4 0x140c5b6b0
 namespace f4m_140c5b6b0 {
-extern "C" void FUN_140f5f660(void* self, int a);
-extern "C" void* FUN_140c6cc60(void* self);
-extern "C" void FUN_1400229c0(void* out, void* self);
+class Actor;
+class MagicTarget;
+
+extern "C" void DetectionCollector_ctor(void* self, unsigned int auiFlags); // 0x140f5f660
+extern "C" Actor* MagicTarget_GetTargetAsActor(void* self); // 0x140c6cc60
+extern "C" void BSPointerHandleManagerInterface_CreateHandle(void* out, void* apPtr); // 0x1400229c0
 extern "C" void* DAT_142d2ebd8;
 extern "C" uint32_t DAT_1438cce04;
 
-struct Cls_140c5b6b0 {
-    void* vftable;
-    uint8_t unk08[0x28];
-    void* unk30;
-    uint32_t unk38;
+class DisguiseEffect
+{
+public:
+	class DetectionChecker
+	{
+	public:
+		// src: PC_PDB_2019 0x140c5b6b0
+		DetectionChecker(DisguiseEffect* apEffect);
+
+		void* vftable;
+		uint8_t unk08[0x28];
+		DisguiseEffect* pDisguiseEffect; // 0x30
+		uint32_t hEffectTarget; // 0x38
+	};
 };
 
-extern "C" Cls_140c5b6b0* FUN_140c5b6b0(Cls_140c5b6b0* self, void* arg)
+// src: PC_PDB_2019 0x140c5b6b0
+DisguiseEffect::DetectionChecker::DetectionChecker(DisguiseEffect* apEffect)
 {
-    FUN_140f5f660(self, 8);
-    self->unk30 = arg;
-    self->vftable = &DAT_142d2ebd8;
-    self->unk38 = 0;
-    if (arg != nullptr) {
-        void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x58);
-        if (rcx != nullptr) {
-            void* rax = FUN_140c6cc60(rcx);
-            if (rax != nullptr && (*(reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x28)) & 0x3ff) == 0) {
-                self->unk38 = DAT_1438cce04;
-                return self;
-            }
-            uint32_t out;
-            FUN_1400229c0(&out, rax);
-            self->unk38 = out;
-        }
-    }
-    return self;
+	DetectionCollector_ctor(this, 8);
+	this->pDisguiseEffect = apEffect;
+	this->vftable = &DAT_142d2ebd8;
+	this->hEffectTarget = 0;
+	if (apEffect != nullptr) {
+		void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEffect) + 0x58);
+		if (rcx != nullptr) {
+			Actor* rax = MagicTarget_GetTargetAsActor(rcx);
+			if (rax != nullptr && (*(reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x28)) & 0x3ff) == 0) {
+				this->hEffectTarget = DAT_1438cce04;
+				return;
+			}
+			uint32_t out;
+			BSPointerHandleManagerInterface_CreateHandle(&out, rax);
+			this->hEffectTarget = out;
+		}
+	}
 }
 }   // namespace f4m_140c5b6b0
 
 // @f4 0x140c5b740
 namespace f4m_140c5b740 {
-struct DetectionChecker;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
+class DisguiseEffect;
+class Actor;
+class ActiveEffect;
 
-struct DetectionChecker
+class DisguiseEffect
 {
-    uint8_t pad0[0x2c];
-    unsigned int m2c; // +0x2c
-    Object5* m30; // +0x30
-    unsigned char m38; // +0x38
+public:
+	class DetectionChecker
+	{
+	public:
+		// src: PC_PDB_2019 0x140c5b740
+		virtual void DetectionFinished();
+
+		uint8_t pad08[0x24];
+		unsigned int m2c; // +0x2c
+		DisguiseEffect* pDisguiseEffect; // +0x30
+		unsigned char hEffectTarget; // +0x38 (BSPointerHandle storage)
+	};
+
+	uint8_t pad0[0x48];
+	void* pSpell; // +0x48
+	uint8_t pad50[0x48];
+	int eState; // +0x98
 };
 
-struct Object2
+class Actor
 {
-    uint8_t pad0[0x110];
-    unsigned char m110; // +0x110
+public:
+	uint8_t pad0[0x110];
+	unsigned char kMagicTarget; // +0x110
 };
 
-struct Object3
+class RefCounted
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+public:
+	virtual void vf0();
+	virtual void* vf1();
+	int m8; // +0x8
 };
 
-struct Object4
+class MagicTarget
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+	ActiveEffect* FindEffect(int aeID, unsigned char abIncludeInactiveSpells); // 0x140c6d1f0
 };
 
-struct Object5
+class ActiveEffect
 {
-    uint8_t pad0[0x48];
-    Object6* m48; // +0x48
-    uint8_t pad50[0x48];
-    int m98; // +0x98
+public:
+	void Dispel(bool abForceNow); // 0x140c4ede0
 };
 
-struct Object6
+class BSPointerHandleManagerInterface
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
-    virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
-    virtual void vf89();
-    virtual void vf90();
-    virtual void vf91();
-    virtual void vf92();
-    virtual void vf93();
-    virtual void vf94();
-    virtual void vf95();
-    virtual void vf96();
-    virtual void vf97();
-    virtual void vf98();
-    virtual void vf99();
-    virtual void vf100();
-    virtual void vf101();
-    virtual void vf102();
-    virtual int vf103();
+public:
+	static bool GetSmartPointer(void* aHandle, void** spSmartPointerOut); // 0x140023740
 };
 
+class PlayerCharacter
+{
+public:
+	void PlayMagicFailureSound(int aeSpellType); // 0x140eb0ab0
+};
 
 extern void* DAT_145aa4388;
-void* FUN_140023740(void*, void*);
-void* FUN_140c4ede0(void*, int);
-void* FUN_140c6d1f0(void*, int, unsigned char);
-void FUN_140eb0ab0(void*, int);
 
-void FUN_140c5b740(DetectionChecker* apThis)
+// src: PC_PDB_2019 0x140c5b740
+void DisguiseEffect::DetectionChecker::DetectionFinished()
 {
-    {
-        Object2* tmp;
-        if (apThis->m30 == 0)
-        {
-            tmp = 0;
-            FUN_140023740(&apThis->m38, &tmp);
-            void* value7 = tmp;
-            if (tmp != 0)
-            {
-                Object3* value2 = (Object3*)tmp;
-                void* result2 = FUN_140c6d1f0(&tmp->m110, 0x2c, 1);
-                apThis->m30 = (Object5*)result2;
-                Object4* sub = (Object4*)&value2->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
-                if (((result3 - 1) & 0x3ff) == 0)
-                {
-                    sub->vf1();
-                }
-                value7 = value2;
-            }
-        }
-    }
-    if (apThis->m30 != 0)
-    {
-        if ((((uint8_t)(apThis->m2c >> 2) & 1)) != 0)
-        {
-            if (apThis->m30->m98 == 1)
-            {
-                FUN_140c4ede0(apThis->m30, 0);
-            }
-            apThis->m30->m98 = 3;
-            void* value10 = DAT_145aa4388;
-            int result6 = apThis->m30->m48->vf103();
-            FUN_140eb0ab0(value10, result6);
-            return;
-        }
-        apThis->m30->m98 = 2;
-    }
+	{
+		Actor* tmp;
+		if (this->pDisguiseEffect == 0)
+		{
+			tmp = 0;
+			BSPointerHandleManagerInterface::GetSmartPointer(&this->hEffectTarget, (void**)&tmp);
+			Actor* value7 = tmp;
+			if (tmp != 0)
+			{
+				Actor* value2 = (Actor*)tmp;
+				ActiveEffect* result2 = ((MagicTarget*)&tmp->kMagicTarget)->FindEffect(0x2c, 1);
+				this->pDisguiseEffect = (DisguiseEffect*)result2;
+				RefCounted* sub = (RefCounted*)((uint8_t*)value2 + 0x20);
+				long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+				if (((result3 - 1) & 0x3ff) == 0)
+				{
+					sub->vf1();
+				}
+				value7 = value2;
+			}
+		}
+	}
+	if (this->pDisguiseEffect != 0)
+	{
+		if ((((uint8_t)(this->m2c >> 2) & 1)) != 0)
+		{
+			if (this->pDisguiseEffect->eState == 1)
+			{
+				((ActiveEffect*)this->pDisguiseEffect)->Dispel(false);
+			}
+			this->pDisguiseEffect->eState = 3;
+			void* value10 = DAT_145aa4388;
+			int result6 = ((int (*)(void*))(*(void***)this->pDisguiseEffect->pSpell)[103])(this->pDisguiseEffect->pSpell);
+			((PlayerCharacter*)value10)->PlayMagicFailureSound(result6);
+			return;
+		}
+		this->pDisguiseEffect->eState = 2;
+	}
 }
 }   // namespace f4m_140c5b740
 
 // @f4 0x140c5b820
 namespace f4m_140c5b820 {
-extern "C" void FUN_140023740(void* self, void** out);
-extern "C" void FUN_140daa3a0(void* self, void* a, void* b, int c);
+class Actor;
+class DetectionListener;
+enum DETECTION_PRIORITY : int;
+
+template <unsigned int T1, unsigned int T2>
+class BSUntypedPointerHandle
+{
+public:
+	uint32_t iBits;
+};
+
+template <class T, class HandleT = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle
+{
+public:
+	HandleT handle;
+	BSPointerHandle(const BSPointerHandle&);
+};
+
+class BSPointerHandleManagerInterface
+{
+public:
+	static bool GetSmartPointer(void* aHandle, void** spSmartPointerOut); // 0x140023740
+};
+
+struct RefCounted
+{
+	uint8_t unk00[8];
+	volatile long refCount;
+};
+
+class Actor
+{
+public:
+	bool AddDetectionListener(Actor* apTarget, DetectionListener* apListener, int aePriority); // 0x140daa3a0
+};
+
+class DisguiseEffect
+{
+public:
+	class InitiatePlayerDetectionFunctor
+	{
+	public:
+		DetectionListener* pListener;
+
+		// src: PC_PDB_2019 0x140c5b820
+		bool operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ahActor);
+	};
+};
+
 extern "C" void* DAT_145aa4388;
 
-struct Cls_140c5b820 {
-    void* unk00;
-};
-
-struct RefCounted_140c5b820 {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
-extern "C" bool FUN_140c5b820(Cls_140c5b820* self, void* obj)
+// src: PC_PDB_2019 0x140c5b820
+bool DisguiseEffect::InitiatePlayerDetectionFunctor::operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ahActor)
 {
-    void* result = nullptr;
-    FUN_140023740(obj, &result);
-    void* ptr = result;
-    if (ptr != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        bool r = reinterpret_cast<bool(*)(void*, int)>(vtbl[0xc0])(ptr, 0);
-        if (!r) {
-            FUN_140daa3a0(ptr, DAT_145aa4388, self->unk00, 3);
-        }
-        RefCounted_140c5b820* rc = reinterpret_cast<RefCounted_140c5b820*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
-        long val = old - 1;
-        if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
-        }
-    }
-    return true;
+	void* spactor = nullptr;
+	BSPointerHandleManagerInterface::GetSmartPointer(&ahActor, &spactor);
+	void* ptr = spactor;
+	if (ptr != nullptr) {
+		void** vtbl = *reinterpret_cast<void***>(ptr);
+		bool r = reinterpret_cast<bool(*)(void*, int)>(vtbl[0xc0])(ptr, 0);
+		if (!r) {
+			((Actor*)ptr)->AddDetectionListener((Actor*)DAT_145aa4388, this->pListener, 3);
+		}
+		RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
+		long old = _InterlockedExchangeAdd(&rc->refCount, -1);
+		long val = old - 1;
+		if ((val & 0x3ff) == 0) {
+			void** vtbl2 = *reinterpret_cast<void***>(rc);
+			reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+		}
+	}
+	return true;
 }
 }   // namespace f4m_140c5b820
 
 // @f4 0x140c5b8b0
 namespace f4m_140c5b8b0 {
-extern "C" void* FUN_140c6cc60(void* self);
-extern "C" void FUN_140eb7a80(void* a, void* b);
-extern "C" bool FUN_140dff960(void* self, void* a);
-extern "C" void* DAT_145aa4388;
+class Actor;
+class MagicTarget;
 
-struct Cls_140c5b8b0 {
-    uint8_t unk00[0x58];
-    void* unk58;
+class DisguiseEffect
+{
+public:
+	char pad08[0x50];
+	MagicTarget* pTarget; // 0x58
+
+protected:
+	// src: PC_PDB_2019 0x140c5b8b0
+	virtual void Start();
 };
 
-extern "C" void FUN_140c5b8b0(Cls_140c5b8b0* self)
+class Actor
 {
-    void* rcx = self->unk58;
-    if (rcx == nullptr) {
-        return;
-    }
-    void* rbx = FUN_140c6cc60(rcx);
-    if (rbx == nullptr) {
-        return;
-    }
-    FUN_140eb7a80(DAT_145aa4388, rbx);
-    if (!FUN_140dff960(rbx, DAT_145aa4388)) {
-        return;
-    }
-    void** vtbl = *reinterpret_cast<void***>(rbx);
-    reinterpret_cast<void(*)(void*)>(vtbl[0x100])(rbx);
+public:
+	bool IsInCombatWithActor(Actor* apActor); // 0x140dff960
+};
+
+class MagicTarget
+{
+public:
+	Actor* GetTargetAsActor(); // 0x140c6cc60
+};
+
+class PlayerCharacter
+{
+public:
+	void SetAssumedIdentity(Actor* apAssumedIdentity); // 0x140eb7a80
+};
+
+extern "C" void* DAT_145aa4388;
+
+// src: PC_PDB_2019 0x140c5b8b0
+void DisguiseEffect::Start()
+{
+	MagicTarget* rcx = this->pTarget;
+	if (rcx == nullptr) {
+		return;
+	}
+	Actor* ptargetActor = rcx->GetTargetAsActor();
+	if (ptargetActor == nullptr) {
+		return;
+	}
+	((PlayerCharacter*)DAT_145aa4388)->SetAssumedIdentity(ptargetActor);
+	if (!ptargetActor->IsInCombatWithActor((Actor*)DAT_145aa4388)) {
+		return;
+	}
+	void** vtbl = *reinterpret_cast<void***>(ptargetActor);
+	reinterpret_cast<void(*)(void*)>(vtbl[0x100])(ptargetActor);
 }
 }   // namespace f4m_140c5b8b0
 
 // @f4 0x140c5b920
 namespace f4m_140c5b920 {
-uint64_t FUN_140c6cc60(uint64_t);
-uint64_t FUN_140eb7b40(uint64_t, uint64_t);
+class Actor;
 
-extern uint64_t DAT_145aa4388;
+class MagicTarget {
+public:
+    // src: PC_PDB_2019 0x140c6cc60
+    Actor* GetTargetAsActor();
+};
 
-void FUN_140c5b920(uint64_t arg1)
+class ActiveEffect {
+public:
+    virtual ~ActiveEffect();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void Compare();
+    virtual void HandleEvent();
+    virtual void SwitchAttachedRoot();
+    virtual void HandleQueuedStart();
+    virtual void ShouldDispelOnDeath();
+    virtual void GetAllowMultipleCastingSourceStacking();
+    virtual void ClearTargetImpl();
+    virtual void Start();
+    virtual void Finish();
+    char pad08[0x50];
+    MagicTarget* pTarget; // 058
+};
+
+class DisguiseEffect : public ActiveEffect {
+protected:
+    // src: PC_PDB_2019 0x140c5b920
+    virtual void Finish() override;
+};
+
+class PlayerCharacter {
+public:
+    // src: PC_PDB_2019 0x140eb7b40
+    bool ClearAssumedIdentity(Actor* apActorMatch);
+};
+
+extern PlayerCharacter* DAT_145aa4388;
+
+// src: PC_PDB_2019 0x140c5b920
+void DisguiseEffect::Finish()
 {
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    if (!(value41 == 0)) {
-        const uint64_t value181 = DAT_145aa4388;
-        const uint64_t callResult251 = FUN_140c6cc60(value41);
-        FUN_140eb7b40(value181, callResult251);
+    MagicTarget* pTarget = this->pTarget;
+    if (!(pTarget == 0)) {
+        PlayerCharacter* pPlayer = DAT_145aa4388;
+        Actor* pTargetActor = pTarget->GetTargetAsActor();
+        pPlayer->ClearAssumedIdentity(pTargetActor);
     }
 }
 }   // namespace f4m_140c5b920
@@ -1105,59 +1206,38 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 }   // namespace f4m_140c5bec0
 
 // @f4 0x140c5bf30
-namespace f4m_140c5bf30 {
-class DetectionListener;
-
-// src: RTTI (slot 4 of DetectionListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c5bf30(DetectionListener* object)
+// src: PC_PDB_2019 0x140c5bf30
+void DetectionListener::DetectionListenerRemoved(ActorKnowledge*)
 {
 }
-}   // namespace f4m_140c5bf30
 
 // @f4 0x140c5bf40
 namespace f4m_140c5bf40 {
-// FUN_140c5bf40: clears the pointer at +0x30.
-// src: reasoned (name unknown)
-struct Object_140c5bf40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    void*    value;  // 30
+class DisguiseEffect {
+public:
+    class DetectionChecker {
+    public:
+        char pad00[0x30];
+        DisguiseEffect* pDisguiseEffect; // 30
 
-    void FUN_140c5bf40();
+        // src: PC_PDB_2019 0x140c5bf40
+        void InvalidateStoredEffect();
+    };
 };
 
-void Object_140c5bf40::FUN_140c5bf40()
+// src: PC_PDB_2019 0x140c5bf40
+void DisguiseEffect::DetectionChecker::InvalidateStoredEffect()
 {
-    value = 0;
+    pDisguiseEffect = 0;
 }
 }   // namespace f4m_140c5bf40
 
 // @f4 0x140c5bf50
-namespace f4m_140c5bf50 {
-struct Record_140c5bf50
+// src: PC_PDB_2019 0x140c5bf50
+bool DetectionCollector::QFlag(int auiFlag) const
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
-};
-bool FUN_140c5bf50(const Record_140c5bf50* record, unsigned int mask)
-{
-    return (record->unk2c & mask) != 0;
+    return (uiFlags & auiFlag) != 0;
 }
-}   // namespace f4m_140c5bf50
 
 // @f4 0x140c5bf60
 namespace f4m_140c5bf60 {

@@ -6,6 +6,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "hkbEvaluateHandleModifier.h"
 
 // @f4 0x141ed2130
 namespace f4m_141ed2130 {
@@ -1005,24 +1006,11 @@ void hkbEvaluateHandleModifier::activate(const hkbContext &context) {
 }   // namespace f4m_141ed2cf0
 
 // @f4 0x141ed2da0
-namespace f4m_141ed2da0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkbContext;
-
-class hkbEvaluateHandleModifier
+// src: PC_PDB_2019 0x141ed2da0
+void hkbEvaluateHandleModifier::update(const hkbContext& context, float timestep)
 {
-public:
-    uint8_t unknown008[0xd8];
-    float unknown0e0;
-    virtual void update(const hkbContext& context, float seconds);
-};
-
-void FUN_141ed2da0(hkbEvaluateHandleModifier* object, const hkbContext& context, float seconds)
-{
-    object->unknown0e0 += seconds;
+    m_timeSinceLastModify += timestep;
 }
-}   // namespace f4m_141ed2da0
 
 // @f4 0x141ed2dc0
 namespace f4m_141ed2dc0 {

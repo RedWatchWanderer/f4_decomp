@@ -60,20 +60,25 @@ char* FUN_141daf380(const char* object)
 
 // @f4 0x141daf3b0
 namespace f4m_141daf3b0 {
-// One entry of the object under test.
-struct Object
+extern bool DAT_143853860;   // the value of the setting BSClothUtils::bAnimClothLOD
+
+namespace BSClothUtils {
+class BSTransformSet
 {
-    unsigned char m_pad000[0x198];  // 0x000
-    int m_field198;                 // 0x198
-    int m_field19c;                 // 0x19c
+public:
+    virtual ~BSTransformSet();
+    bool QClothSupportsLOD() const;
+
+    char pad08[0x190];
+    int AnimateStateIndex;   // 0x198
+    int SimulateStateIndex;   // 0x19C
 };
 
-extern "C" unsigned char DAT_143853860;
-
-// True while both tracked handles are set and the feature is enabled.
-bool FUN_141daf3b0(Object* self)
+// src: PC_PDB_2019 0x141daf3b0
+bool BSTransformSet::QClothSupportsLOD() const
 {
-    return self->m_field19c != -1 && self->m_field198 != -1 && DAT_143853860 != 0;
+    return SimulateStateIndex != -1 && AnimateStateIndex != -1 && DAT_143853860 != false;
+}
 }
 }   // namespace f4m_141daf3b0
 

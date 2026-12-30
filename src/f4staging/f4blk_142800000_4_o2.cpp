@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSShadowFrustumLight.h"
 
 // @f4 0x142804030
 namespace f4m_142804030 {
@@ -181,20 +182,12 @@ void* FUN_142804240(void* self) {
 }   // namespace f4m_142804240
 
 // @f4 0x142804250
-namespace f4m_142804250 {
-struct Object_142804250 {
-    char pad00[0x200];
-    uint32_t width;   // 200
-    uint32_t height;  // 204
-};
-
-// Reads the two values at +0x200 and +0x204.
-void FUN_142804250(Object_142804250* object, uint32_t* width, uint32_t* height)
+// src: PC_PDB_2019 0x142804250
+void BSShadowFrustumLight::QNearAndFarClip(float& afNear, float& afFar) const
 {
-    *width = object->width;
-    *height = object->height;
+    afNear = fNearClip;
+    afFar = fFarClip;
 }
-}   // namespace f4m_142804250
 
 // @f4 0x142804270
 namespace f4m_142804270 {

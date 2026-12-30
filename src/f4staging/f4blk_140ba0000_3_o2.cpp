@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "PowerArmorModMenu.h"
 
 // @f4 0x140ba3300
 namespace f4m_140ba3300 {
@@ -530,14 +531,11 @@ void FUN_140ba3580(Arg* arg)
 }   // namespace f4m_140ba3580
 
 // @f4 0x140ba35a0
-namespace f4m_140ba35a0 {
-class PowerArmorModMenu;
-
-bool FUN_140ba35a0(const PowerArmorModMenu*)
+// src: PC_PDB_2019 0x140ba35a0
+bool PowerArmorModMenu::GetWorkbenchHasInventory() const
 {
     return true;
 }
-}   // namespace f4m_140ba35a0
 
 // @f4 0x140ba36c0
 namespace f4m_140ba36c0 {

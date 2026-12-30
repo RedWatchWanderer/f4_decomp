@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_GlyphQueue.h"
+#include "Scaleform_Render_GlyphSlot.h"
 
 // @f4 0x142474080
 namespace f4m_142474080 {
@@ -726,42 +728,25 @@ void GlyphQueue::MergeEmptySlots()
 }   // namespace f4m_1424746a0
 
 // @f4 0x142474870
-namespace f4m_142474870 {
-struct Record_142474870
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142474870
+void GlyphQueue::PinSlot(GlyphSlot* slot)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-};
-void FUN_142474870(Record_142474870* record)
-{
-    ++record->unk48;
+    ++slot->PinCount;
 }
-}   // namespace f4m_142474870
+}
+}
 
 // @f4 0x142474880
-namespace f4m_142474880 {
-// Does nothing (an empty override or callback).
-void FUN_142474880()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142474880
+void GlyphQueue::PrintMemStats()
 {
 }
-}   // namespace f4m_142474880
+}
+}
 
 // @f4 0x142474890
 namespace f4m_142474890 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "PlayerCamera.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <atomic>
@@ -258,27 +259,15 @@ extern "C" float FUN_14124d1e0(void* self)
 }   // namespace f4m_14124d1e0
 
 // @f4 0x14124d230
-namespace f4m_14124d230 {
-// Only the members this function reads are declared here.
-struct Subject {
-    uint8_t pad0000[0x16c];
-    float f016c;
-    float f0170;
-    uint8_t pad0174[0x17c - 0x174];
-    float f017c;
-    uint8_t pad0180[0x1a9 - 0x180];
-    uint8_t f01a9;
-};
-
-float FUN_14124d230(Subject* self)
+// src: PC_PDB_2019 0x14124d230
+float PlayerCamera::GetAdjusted1stPersonFOV() const
 {
-    float result = self->f016c;
-    if (self->f01a9 != 0) {
-        result += self->f017c + self->f0170;
+    float result = f1stPersonFOV;
+    if (bAdjustFOV != false) {
+        result += fFOVAnimatorAdjust + fFOVAdjustCurrent;
     }
     return result;
 }
-}   // namespace f4m_14124d230
 
 // @f4 0x14124d260
 namespace f4m_14124d260 {

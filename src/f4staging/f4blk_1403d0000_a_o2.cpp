@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
+#include "TESWaterSystem.h"
 
 // @f4 0x1403da060
 namespace f4m_1403da060 {
@@ -882,24 +884,18 @@ float FUN_1403dafc0(const void* self)
 }   // namespace f4m_1403dafc0
 
 // @f4 0x1403dafd0
-namespace f4m_1403dafd0 {
-struct Obj {
-    char m_pad_0x0[0x110];
-    void* m_value;
-};
-
-void* FUN_1403dafd0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1403dafd0
+// src: PC_PDB_2019 0x1403dafd0
+TESObjectCELL* TESWaterSystem::GetLastWaterCell()
+{
+    return pLastWaterCell;
+}
 
 // @f4 0x1403dafe0
-namespace f4m_1403dafe0 {
-struct Obj {
-    char m_pad_0x0[0xd0];
-    void* m_value;
-};
-
-void* FUN_1403dafe0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1403dafe0
+// src: PC_PDB_2019 0x1403dafe0
+LOADED_CELL_DATA* TESObjectCELL::GetLoadedData()
+{
+    return pLoadedData;
+}
 
 // @f4 0x1403daff0
 namespace f4m_1403daff0 {

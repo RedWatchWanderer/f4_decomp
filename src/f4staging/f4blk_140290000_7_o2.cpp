@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <float.h>
+#include "TESRegionPointList.h"
 
 // @f4 0x140297000
 namespace f4m_140297000 {
@@ -80,28 +81,18 @@ void BufferOwner::FUN_140297040()
 }   // namespace f4m_140297040
 
 // @f4 0x1402972c0
-namespace f4m_1402972c0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402972c0 {
-    uint8_t unknown0[44];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1402972c0(Owner_1402972c0* p) { return p->value; }
-}   // namespace f4m_1402972c0
+// src: PC_PDB_2019 0x1402972c0
+unsigned int TESRegionPointList::GetDistanceInsideAtMax() const
+{
+    return iDistanceInsideAtMax;
+}
 
 // @f4 0x1402972d0
-namespace f4m_1402972d0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1402972d0 {
-    uint8_t unknown0[44];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_1402972d0(Owner_1402972d0* p, int value) { p->value = value; }
-}   // namespace f4m_1402972d0
+// src: PC_PDB_2019 0x1402972d0
+void TESRegionPointList::SetDistanceInsideAtMax(unsigned int aiDistance)
+{
+    iDistanceInsideAtMax = aiDistance;
+}
 
 // @f4 0x140297670
 namespace f4m_140297670 {

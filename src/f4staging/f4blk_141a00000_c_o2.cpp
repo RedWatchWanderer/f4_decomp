@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_StructProto.h"
 
 // @f4 0x141a0c060
 namespace f4m_141a0c060 {
@@ -117,24 +119,26 @@ uint64_t FUN_141a0c1b0(uint64_t *argument1,uint64_t argument2)
 }   // namespace f4m_141a0c1b0
 
 // @f4 0x141a0c1e0
-namespace f4m_141a0c1e0 {
-void FUN_141a0da20(void*, void*, int, int);
-
-void FUN_141a0c1e0(void* apArg1, void* apArg2)
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a0c1e0
+void StructProto::addSlot(InternString* name)
 {
-    FUN_141a0da20(apArg1, apArg2, 0, 0xffff);
+    addSlotImpl(name, hkbInternal::TNIL, 0xffff);
 }
-}   // namespace f4m_141a0c1e0
+}
+}
 
 // @f4 0x141a0c200
-namespace f4m_141a0c200 {
-void FUN_141a0da20(void*, void*, void*, int);
-
-void FUN_141a0c200(void* apArg1, void* apArg2, void* apArg3)
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a0c200
+void StructProto::addSlot(InternString* name, hkbInternal::HksObjectType type)
 {
-    FUN_141a0da20(apArg1, apArg2, apArg3, 0xffff);
+    addSlotImpl(name, type, 0xffff);
 }
-}   // namespace f4m_141a0c200
+}
+}
 
 // @f4 0x141a0c220
 namespace f4m_141a0c220 {
@@ -155,21 +159,15 @@ void FUN_141a0c220(void* apArg1, void* apArg2, Object* apArg3)
 }   // namespace f4m_141a0c220
 
 // @f4 0x141a0c240
-namespace f4m_141a0c240 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a0c240
+void StructProto::enableBacking()
 {
-    uint8_t pad0[0xc];
-    int mc; // +0xc
-};
-
-
-void FUN_141a0c240(Object* apArg1)
-{
-    apArg1->mc = 1;
+    m_hasBacking = 1;
 }
-}   // namespace f4m_141a0c240
+}
+}
 
 // @f4 0x141a0c250
 namespace f4m_141a0c250 {

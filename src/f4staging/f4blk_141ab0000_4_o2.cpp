@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "hkxVertexDescription.h"
 
 // @f4 0x141ab4370
 namespace f4m_141ab4370 {
@@ -94,24 +95,22 @@ void FUN_141ab49f0() {
 }   // namespace f4m_141ab49f0
 
 // @f4 0x141ab4a00
-namespace f4m_141ab4a00 {
-extern unsigned char DAT_145b0c920[];
+extern const hkClass DAT_145b0c920;   // hkxVertexDescriptionClass
 
-void* FUN_141ab4a00()
+// src: PC_PDB_2019 0x141ab4a00
+const hkClass& hkxVertexDescription::staticClass()
 {
     return DAT_145b0c920;
 }
-}   // namespace f4m_141ab4a00
 
 // @f4 0x141ab4a10
-namespace f4m_141ab4a10 {
-extern unsigned char DAT_145b0c8d0[];
+extern const hkClass DAT_145b0c8d0;   // hkxVertexDescriptionElementDeclClass
 
-void* FUN_141ab4a10()
+// src: PC_PDB_2019 0x141ab4a10
+const hkClass& hkxVertexDescription::ElementDecl::staticClass()
 {
     return DAT_145b0c8d0;
 }
-}   // namespace f4m_141ab4a10
 
 // @f4 0x141ab4a20
 namespace f4m_141ab4a20 {

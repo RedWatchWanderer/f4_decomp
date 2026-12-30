@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
+#include "BSScript_ObjectTypeInfo.h"
 
 // @f4 0x1426f30d0
 namespace f4m_1426f30d0 {
@@ -630,16 +631,13 @@ bool FUN_1426f36e0(Container_1426f36e0* container, Node_1426f36e0* node, void* a
 }   // namespace f4m_1426f36e0
 
 // @f4 0x1426f3790
-namespace f4m_1426f3790 {
-uint32_t FUN_1426f4780(void* object, void* key);
-void FUN_1426f37e0(void* object, uint32_t index, void* value, bool flag);
-
-// Looks up the key's index (FUN_1426f4780) and runs FUN_1426f37e0 with it.
-void FUN_1426f3790(void* object, void* key, void* value, bool flag)
+namespace BSScript {
+// src: PC_PDB_2019 0x1426f3790
+bool ObjectTypeInfo::GetVariableInitialValue(const BSFixedString& asName, Variable& arInitialValue, bool abCheckValid) const
 {
-    FUN_1426f37e0(object, FUN_1426f4780(object, key), value, flag);
+    return GetVariableInitialValue(GetVariableIndex(asName), arInitialValue, abCheckValid);
 }
-}   // namespace f4m_1426f3790
+}
 
 // @f4 0x1426f37e0
 namespace f4m_1426f37e0 {

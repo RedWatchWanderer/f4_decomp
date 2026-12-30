@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <new>
+#include "BSPistonController.h"
 
 // @f4 0x141dce050
 namespace f4m_141dce050 {
@@ -876,28 +877,11 @@ float FUN_141dced40(void* self, void* a2)
 }   // namespace f4m_141dced40
 
 // @f4 0x141dced50
-namespace f4m_141dced50 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x141dced50
+void BSPistonController::SetEnabled(bool abTF)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    unsigned char unk30;
-};
-void FUN_141dced50(UnknownRecord* record, unsigned char value)
-{
-    record->unk30 = value;
+    bEnabled = abTF;
 }
-}   // namespace f4m_141dced50
 
 // @f4 0x141dced60
 namespace f4m_141dced60 {

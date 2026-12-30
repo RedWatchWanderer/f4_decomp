@@ -5,6 +5,7 @@
 #include <stdarg.h>
 #include <new>
 #include <string.h>
+#include "Scaleform_Render_MeshProvider.h"
 
 // @f4 0x1421d80a0
 namespace f4m_1421d80a0 {
@@ -351,13 +352,16 @@ float FUN_1421d8210(Holder_1421d8210* holder)
 }   // namespace f4m_1421d8210
 
 // @f4 0x1421d8230
-namespace f4m_1421d8230 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421d8230()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d8230
+bool MeshProvider::HitTestShape(
+    Matrix2x4<float> const& m, float x, float y, float morphRatio, StrokeGenerator* gen, const ToleranceParams* tol) const
 {
     return false;
 }
-}   // namespace f4m_1421d8230
+}
+}
 
 // @f4 0x1421d8240
 namespace f4m_1421d8240 {
@@ -619,13 +623,15 @@ bool FUN_1421d84a0()
 }   // namespace f4m_1421d84a0
 
 // @f4 0x1421d84b0
-namespace f4m_1421d84b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421d84b0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d84b0
+bool MeshProvider::IsValid() const
 {
     return true;
 }
-}   // namespace f4m_1421d84b0
+}
+}
 
 // @f4 0x1421d84c0
 namespace f4m_1421d84c0 {
@@ -860,11 +866,14 @@ namespace Scaleform
 }   // namespace f4m_1421d85c0
 
 // @f4 0x1421d8680
-namespace f4m_1421d8680 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421d8680() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d8680
+void MeshProvider::OnEvict(MeshBase* mesh)
+{
 }
-}   // namespace f4m_1421d8680
+}
+}
 
 // @f4 0x1421d8690
 namespace f4m_1421d8690 {

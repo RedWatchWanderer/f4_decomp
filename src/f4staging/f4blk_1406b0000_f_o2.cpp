@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stddef.h>
+#include "BGSProcedureTreeSequenceExecState.h"
+#include "BGSProcedureTreeStackedExecState.h"
 
 // @f4 0x1406bf000
 namespace f4m_1406bf000 {
@@ -482,30 +484,18 @@ extern "C" uint32_t FUN_1406bf330(Lookup* self)
 }   // namespace f4m_1406bf330
 
 // @f4 0x1406bf340
-namespace f4m_1406bf340 {
-// Reads the dword the object keeps at offset 0x10; no other part of the type is visible here.
-uint32_t FUN_1406bf340(uint32_t* object)
+// src: PC_PDB_2019 0x1406bf340
+unsigned int BGSProcedureTreeSequenceExecState::QNodeIndex() const
 {
-    return object[4];
+    return iNodeIndex;
 }
-}   // namespace f4m_1406bf340
 
 // @f4 0x1406bf350
-namespace f4m_1406bf350 {
-// An object whose word at 0x10 this getter reads; the words below it are not used here.
-struct ValueHolder
+// src: PC_PDB_2019 0x1406bf350
+unsigned int BGSProcedureTreeStackedExecState::QNodeIndex() const
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t value;   // 0x10
-};
-
-// Reads the object's value word.
-uint32_t FUN_1406bf350(const ValueHolder* object)
-{
-    return object->value;
+    return iNodeIndex;
 }
-}   // namespace f4m_1406bf350
 
 // @f4 0x1406bf360
 namespace f4m_1406bf360 {

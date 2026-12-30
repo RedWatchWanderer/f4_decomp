@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSResource_Archive2_ReaderStream.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b8c040
 namespace f4m_141b8c040 {
@@ -1030,12 +1032,15 @@ int StreamCursor::Read(uint64_t* size)
 }   // namespace f4m_141b8cd50
 
 // @f4 0x141b8ce70
-namespace f4m_141b8ce70 {
-uint32_t FUN_141b8ce70()
+namespace BSResource {
+namespace Archive2 {
+// src: PC_PDB_2019 0x141b8ce70
+BSResource::ErrorCode ReaderStream::CreatePlatformContext()
 {
-    return 8;
+    return BSResource::EC_UNSUPPORTED;
 }
-}   // namespace f4m_141b8ce70
+}
+}
 
 // @f4 0x141b8ce80
 namespace f4m_141b8ce80 {
@@ -1065,12 +1070,14 @@ unsigned int FUN_141b8cea0(void*, void*, Arg2* apArg2)
 }   // namespace f4m_141b8cea0
 
 // @f4 0x141b8cec0
-namespace f4m_141b8cec0 {
-// Does nothing (an empty override or callback).
-void FUN_141b8cec0()
+namespace BSResource {
+namespace Archive2 {
+// src: PC_PDB_2019 0x141b8cec0
+void ReaderStream::DestroyPlatformContext()
 {
 }
-}   // namespace f4m_141b8cec0
+}
+}
 
 // @f4 0x141b8ced0
 namespace f4m_141b8ced0 {

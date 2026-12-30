@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "Umbra_OcclusionBuffer.h"
 
 // @f4 0x1427b60e0
 namespace f4m_1427b60e0 {
@@ -142,15 +143,13 @@ void PackedStateBuffer::FUN_1427b62c0(int32_t count)
 }   // namespace f4m_1427b62c0
 
 // @f4 0x1427b64d0
-namespace f4m_1427b64d0 {
-int32_t FUN_1428b8ba0(void* a, void* b, void* c, void* d, void* e);
-
-// True when FUN_1428b8ba0 with two null trailing arguments returns non-zero.
-bool FUN_1427b64d0(void* a, void* b, void* c)
+namespace Umbra {
+// src: PC_PDB_2019 0x1427b64d0
+bool OcclusionBuffer::isAABBVisible(const Vector3& mn, const Vector3& mx) const
 {
-    return FUN_1428b8ba0(a, b, c, 0, 0) != 0;
+    return testAABBVisibility(mn, mx, 0, NULL) != OcclusionBuffer::OCCLUDED;
 }
-}   // namespace f4m_1427b64d0
+}
 
 // @f4 0x1427b64f0
 namespace f4m_1427b64f0 {

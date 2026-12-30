@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "CombatCoveredPath.h"
+#include "CombatPath.h"
+#include "CombatPathingRequest.h"
+#include "CombatPathingRequestCovered.h"
 
 // @f4 0x1408ad0f0
 namespace f4m_1408ad0f0 {
@@ -57,22 +61,12 @@ bool CombatFilter::FUN_1408ad0f0(Actor* actor) {
 }   // namespace f4m_1408ad0f0
 
 // @f4 0x1408ad580
-namespace f4m_1408ad580 {
-struct ValueRecord
+// src: PC_PDB_2019 0x1408ad580
+void CombatCoveredPath::SetStates(CombatPath::STATE aeState, CombatPath::STATE aeInternalState)
 {
-    uint8_t unk00[0x40];
-    uint32_t value;  // 0x40
-};
-
-void FUN_1411dc520(ValueRecord* record, void* source);
-
-// Fills the record from source, then stores value at 0x40.
-void FUN_1408ad580(ValueRecord* record, void* source, uint32_t value)
-{
-    FUN_1411dc520(record, source);
-    record->value = value;
+    SetState(aeState);
+    eInternalState = aeInternalState;
 }
-}   // namespace f4m_1408ad580
 
 // @f4 0x1408ad5d0
 namespace f4m_1408ad5d0 {
@@ -329,26 +323,18 @@ bool PackageOwner::FUN_1408ada60(PackageData* data) {
 }   // namespace f4m_1408ada60
 
 // @f4 0x1408adaf0
-namespace f4m_1408adaf0 {
-void FUN_1411edad0();
-
-void FUN_1408adaf0(void)
+// src: PC_PDB_2019 0x1408adaf0
+void CombatPathingRequestCovered::FinishedSearch(CombatNavmeshSearch* apSearch)
 {
-    FUN_1411edad0();
-    return;
+    CombatPathingRequest::FinishedSearch(apSearch);
 }
-}   // namespace f4m_1408adaf0
 
 // @f4 0x1408adb00
-namespace f4m_1408adb00 {
-void FUN_1411edae0();
-
-void FUN_1408adb00(void)
+// src: PC_PDB_2019 0x1408adb00
+void CombatPathingRequestCovered::FinishedBuilding(CombatPathBuilder* apPathBuilder)
 {
-    FUN_1411edae0();
-    return;
+    CombatPathingRequest::FinishedBuilding(apPathBuilder);
 }
-}   // namespace f4m_1408adb00
 
 // @f4 0x1408adb10
 namespace f4m_1408adb10 {

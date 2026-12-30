@@ -389,99 +389,51 @@ bool FUN_140665a10(void* object) {
 
 // @f4 0x140665a80
 namespace f4m_140665a80 {
-// FUN_140665a80: the pointer at +0xD0 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_140665a80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    void*    value;  // D0
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_140665a80* FUN_14006b1f0();
+class ActorValue {
+public:
+    char pad00[0xd0];
+    ActorValueInfo* pEXPERIENCE;  // 0xd0
 
-void* FUN_140665a80()
+    static const ActorValueInfo& QEXPERIENCE();
+};
+
+// src: PC_PDB_2019 0x140665a80
+const ActorValueInfo& ActorValue::QEXPERIENCE()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pEXPERIENCE;
 }
 }   // namespace f4m_140665a80
 
 // @f4 0x140665aa0
 namespace f4m_140665aa0 {
-// FUN_140665aa0: the pointer at +0x140 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_140665aa0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    void*    value;  // 140
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_140665aa0* FUN_14006b1f0();
+class ActorValue {
+public:
+    char pad00[0x140];
+    ActorValueInfo* pLUCK;  // 0x140
 
-void* FUN_140665aa0()
+    static const ActorValueInfo& QLUCK();
+};
+
+// src: PC_PDB_2019 0x140665aa0
+const ActorValueInfo& ActorValue::QLUCK()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pLUCK;
 }
 }   // namespace f4m_140665aa0
 
@@ -604,37 +556,43 @@ uint32_t Callback_140665c50::FUN_140665c50(void* a_key, Item_140665c50* a_item)
 
 // @f4 0x140665c90
 namespace f4m_140665c90 {
-extern "C" float FUN_142936d92(float base, float exponent);
+extern "C" float powf(float base, float exponent);
 extern "C" float DAT_142c48d60;
 extern "C" float DAT_14372d340;
 extern "C" float DAT_14372d358;
 extern "C" float DAT_14372de38;
 extern "C" float DAT_14372d370;
 
-extern "C" float FUN_140665c90(float a, int b, int c, float d, bool f, bool e)
+class MagicFormulas {
+public:
+    static float GetMagicEffectCost(float afBaseEffectCost, int aiArea, int aiDuration, float afMagnitude, bool abIsRangeTarget, bool abIsConcentration);
+};
+
+// src: PC_PDB_2019 0x140665c90
+float MagicFormulas::GetMagicEffectCost(float afBaseEffectCost, int aiArea, int aiDuration, float afMagnitude, bool abIsRangeTarget, bool abIsConcentration)
 {
     float one = DAT_142c48d60;
-    float x7 = static_cast<float>(b);
+    float x7 = static_cast<float>(aiArea);
     x7 = x7 * DAT_14372d340;
     if (!(x7 > one)) {
         x7 = one;
     }
-    float x3 = d;
+    float x3 = afMagnitude;
     if (!(x3 > one)) {
         x3 = one;
     }
     float x0;
-    if (!e && c >= 1) {
-        x0 = static_cast<float>(c) * DAT_14372d358;
+    if (!abIsConcentration && aiDuration >= 1) {
+        x0 = static_cast<float>(aiDuration) * DAT_14372d358;
     } else {
         x0 = one;
     }
     float x1 = DAT_14372de38;
-    x0 = FUN_142936d92(x0 * x3, x1);
-    x7 = x7 * a;
+    x0 = powf(x0 * x3, x1);
+    x7 = x7 * afBaseEffectCost;
     x0 = x0 * x7;
     float x6 = one;
-    if (f) {
+    if (abIsRangeTarget) {
         x6 = DAT_14372d370;
     }
     return x6 * x0;
@@ -653,37 +611,43 @@ extern float DAT_14372d3d0;
 extern float DAT_14372de50;
 extern float DAT_14372de68;
 
-struct Node_140665d50
-{
-    virtual void unk00(); 
-    virtual void unk08(); 
-    virtual void unk10(); 
-    virtual void unk18(); 
-    virtual void unk20(); 
-    virtual void unk28(); 
-    virtual void unk30(); 
-    virtual void unk38(); 
-    virtual void unk40(); 
-    virtual void unk48(); 
-    virtual bool unk50(); 
+class ActorValueOwner {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual bool GetIsPlayerOwner() const;
 };
 
-float FUN_140665d50(Node_140665d50* node, float value, int count)
-{
-    int clamped = count > 0 ? count : 0;
-    float scaledCount = (float)clamped;
+class MagicFormulas {
+public:
+    static float AdjustMagicSpellCost(ActorValueOwner* apActor, float afSpellCost, int aiCasterSkill);
+};
 
-    if (node != 0 && node->unk50())
+// src: PC_PDB_2019 0x140665d50
+float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* apActor, float afSpellCost, int aiCasterSkill)
+{
+    int clamped = aiCasterSkill > 0 ? aiCasterSkill : 0;
+    float scaledSkill = (float)clamped;
+
+    if (apActor != 0 && apActor->GetIsPlayerOwner())
     {
-        float probability = powf(DAT_14372d3b8 * scaledCount, DAT_14372de68);
-        float adjustedValue = DAT_14372d3d0 * value;
-        return (DAT_142c48d60 - probability) * adjustedValue;
+        float reduction = powf(DAT_14372d3b8 * scaledSkill, DAT_14372de68);
+        float adjustedCost = DAT_14372d3d0 * afSpellCost;
+        return (DAT_142c48d60 - reduction) * adjustedCost;
     }
     else
     {
-        float probability = powf(DAT_14372d388 * scaledCount, DAT_14372de50);
-        float adjustedValue = DAT_14372d3a0 * value;
-        return (DAT_142c48d60 - probability) * adjustedValue;
+        float reduction = powf(DAT_14372d388 * scaledSkill, DAT_14372de50);
+        float adjustedCost = DAT_14372d3a0 * afSpellCost;
+        return (DAT_142c48d60 - reduction) * adjustedCost;
     }
 }
 }   // namespace f4m_140665d50
@@ -693,13 +657,19 @@ namespace f4m_140665df0 {
 extern "C" float DAT_14372d400;
 extern "C" float DAT_14372d3e8;
 
-float FUN_140665df0(float scalar)
+class MagicFormulas {
+public:
+    static float GetEnchantmentCharge(float afSpellCost);
+};
+
+// src: PC_PDB_2019 0x140665df0
+float MagicFormulas::GetEnchantmentCharge(float afSpellCost)
 {
     float multiplier = DAT_14372d400;
     float offset = DAT_14372d3e8;
-    
-    float result = (scalar * multiplier) + offset;
-    
+
+    float result = (afSpellCost * multiplier) + offset;
+
     return result;
 }
 }   // namespace f4m_140665df0
@@ -711,17 +681,23 @@ extern float DAT_14372d568;
 extern float DAT_14372d550;
 extern float DAT_14372d580;
 
-float FUN_140665e10(int a, int b, float c, int d)
+class MagicFormulas {
+public:
+    static float CheckExplosionStrength(int aiCost, int aiArea, float afDistance, int aiAgility, int);
+};
+
+// src: PC_PDB_2019 0x140665e10
+float MagicFormulas::CheckExplosionStrength(int aiCost, int aiArea, float afDistance, int aiAgility, int)
 {
     float factor = DAT_142c48d60;
-    if (b > 0) {
-        float fb = (float)b;
-        float ratio = c / fb;
+    if (aiArea > 0) {
+        float fArea = (float)aiArea;
+        float ratio = afDistance / fArea;
         factor -= ratio * ratio;
     }
-    float result = DAT_14372d568 * factor * (float)a;
+    float result = DAT_14372d568 * factor * (float)aiCost;
     result += DAT_14372d550;
-    result -= (float)d * DAT_14372d580;
+    result -= (float)aiAgility * DAT_14372d580;
     return result;
 }
 }   // namespace f4m_140665e10
@@ -731,13 +707,19 @@ namespace f4m_140665e70 {
 extern volatile float DAT_142c4b198;
 extern float DAT_14372d718;
 extern float DAT_14372d700;
+
+class MagicFormulas {
+public:
+    static float CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, float afMaxMagicka);
+};
+
 // src: PC_PDB_2019 0x140665e70
-float FUN_140665e70(int aiWillpower, int aiStuntedMagicka, float afMaxMagicka)
+float MagicFormulas::CalcMagickaReturn(int aiWillpower, int aiStuntedMagicka, float afMaxMagicka)
 {
-    if (aiStuntedMagicka > 0) return 0.0f;
+    if (aiStuntedMagicka > 0)
+        return 0.0f;
     float scaled = afMaxMagicka * DAT_142c4b198;
     return (static_cast<float>(aiWillpower) * DAT_14372d718 + DAT_14372d700) * scaled;
-
 }
 }   // namespace f4m_140665e70
 
@@ -746,12 +728,18 @@ namespace f4m_140665eb0 {
 extern float DAT_14372d730;
 extern float DAT_14372d748;
 
-float FUN_140665eb0(int first, int second, int third)
+class MagicFormulas {
+public:
+    static float GetWortcraftChance(int aiAlchemySkill, int aiLuck, int aiIntelligence);
+};
+
+// src: PC_PDB_2019 0x140665eb0
+float MagicFormulas::GetWortcraftChance(int aiAlchemySkill, int aiLuck, int aiIntelligence)
 {
-    float firstValue = (float)first;
-    float secondValue = (float)second;
-    float thirdValue = (float)third;
-    return thirdValue * DAT_14372d730 + firstValue + secondValue * DAT_14372d748;
+    float alchemyValue = (float)aiAlchemySkill;
+    float luckValue = (float)aiLuck;
+    float intelligenceValue = (float)aiIntelligence;
+    return intelligenceValue * DAT_14372d730 + alchemyValue + luckValue * DAT_14372d748;
 }
 }   // namespace f4m_140665eb0
 
@@ -760,23 +748,35 @@ namespace f4m_140665ef0 {
 extern "C" float DAT_14372d790;
 extern "C" float DAT_14372d7a8;
 
-extern "C" float FUN_140665ef0(float scalar)
+class MagicFormulas {
+public:
+    static float GetWortcraftEffectStrength(float afAlchemyLuckModded);
+};
+
+// src: PC_PDB_2019 0x140665ef0
+float MagicFormulas::GetWortcraftEffectStrength(float afAlchemyLuckModded)
 {
     float multiplier = DAT_14372d790;
     float scale = DAT_14372d7a8;
-    
-    float result = (scalar * multiplier) * scale;
-    
+
+    float result = (afAlchemyLuckModded * multiplier) * scale;
+
     return result;
 }
 }   // namespace f4m_140665ef0
 
 // @f4 0x140665f10
 namespace f4m_140665f10 {
+class MagicFormulas {
+public:
+    static int CalcWortcraftDuration(float afEffectStrength);
+};
+
+// src: PC_PDB_2019 0x140665f10
 // truncates a float toward zero
-int FUN_140665f10(float value)
+int MagicFormulas::CalcWortcraftDuration(float afEffectStrength)
 {
-    return (int)value;
+    return (int)afEffectStrength;
 }
 }   // namespace f4m_140665f10
 
@@ -785,13 +785,19 @@ namespace f4m_140665f60 {
 extern "C" float DAT_14372d430;
 extern "C" float DAT_14372d418;
 
-float FUN_140665f60(float scalar)
+class MagicFormulas {
+public:
+    static float CalcConstantEffectEnchantmentDrain(float afSpellCost);
+};
+
+// src: PC_PDB_2019 0x140665f60
+float MagicFormulas::CalcConstantEffectEnchantmentDrain(float afSpellCost)
 {
     float multiplier = DAT_14372d430;
     float offset = DAT_14372d418;
-    
-    float result = (scalar * multiplier) + offset;
-    
+
+    float result = (afSpellCost * multiplier) + offset;
+
     return result;
 }
 }   // namespace f4m_140665f60
@@ -801,30 +807,51 @@ namespace f4m_140665fc0 {
 extern const float DAT_14372db08;
 extern const float DAT_14372daf0;
 
-// Maps a 0-100 rating (clamped at 100) linearly: the lower the rating, the larger the result.
-float FUN_140665fc0(int32_t rating) {
-    int32_t clamped = rating < 100 ? rating : 100;
+class MagicFormulas {
+public:
+    static float CalcDiseaseTransferChance(int aiResistance);
+};
+
+// src: PC_PDB_2019 0x140665fc0
+// Maps a 0-100 resistance (clamped at 100) linearly: the lower the resistance, the larger the result.
+float MagicFormulas::CalcDiseaseTransferChance(int aiResistance)
+{
+    int clamped = aiResistance < 100 ? aiResistance : 100;
     return static_cast<float>(100 - clamped) * DAT_14372db08 + DAT_14372daf0;
 }
 }   // namespace f4m_140665fc0
 
 // @f4 0x140665ff0
 namespace f4m_140665ff0 {
-uint64_t FUN_14006b1f0();
+class ActorValue;
+class ActorValueInfo;
+
+template <typename T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
 
 extern float DAT_14372e1b0;
 extern float DAT_14372e1e0;
 extern float DAT_14372e1c8;
 
-float FUN_140665ff0(uint64_t arg1, float arg2, float arg3)
+class MagicFormulas {
+public:
+    static float CalcAccumulatingModifierEffectRate(const ActorValueInfo& arActorValue, float afMaximum, float afSkillLevel);
+};
+
+// src: PC_PDB_2019 0x140665ff0
+float MagicFormulas::CalcAccumulatingModifierEffectRate(const ActorValueInfo& arActorValue, float afMaximum, float afSkillLevel)
 {
     const float value1 = DAT_14372e1b0;
-    const uint64_t callResult1 = FUN_14006b1f0();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x270);
-    if (!(arg1 != value3)) {
+    const ActorValue& actorValue = BSTSingletonImplicit<ActorValue>::QInstance();
+    const ActorValueInfo* value3 = *reinterpret_cast<const ActorValueInfo* const*>(
+        reinterpret_cast<const uint8_t*>(&actorValue) + 0x270);
+    if (!(&arActorValue != value3)) {
         const float value4 = DAT_14372e1e0;
         const float value5 = DAT_14372e1c8;
-        return (((value4 * arg3) + value5) * arg2);
+        return (((value4 * afSkillLevel) + value5) * afMaximum);
     }
     return value1;
 }

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "Scaleform_Render_ProfileModifier.h"
 
 // @f4 0x142152070
 namespace f4m_142152070 {
@@ -257,38 +258,64 @@ namespace Scaleform
 }   // namespace f4m_142152170
 
 // @f4 0x1421522e0
-namespace f4m_1421522e0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421522e0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421522e0
+bool ProfileModifier::ShouldDrawCachedPrimArea() const
 {
     return false;
 }
-}   // namespace f4m_1421522e0
+}
+}
 
 // @f4 0x1421522f0
 namespace f4m_1421522f0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421522f0()
+namespace Scaleform {
+namespace Render {
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual bool ShouldDrawCachedPrimArea() const;   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x1421522f0
+bool ProfileViews::ShouldDrawCachedPrimArea() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_1421522f0
 
 // @f4 0x142152300
-namespace f4m_142152300 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142152300()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142152300
+bool ProfileModifier::ShouldDrawMaskVisible() const
 {
     return false;
 }
-}   // namespace f4m_142152300
+}
+}
 
 // @f4 0x142152310
 namespace f4m_142152310 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142152310()
+namespace Scaleform {
+namespace Render {
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual bool ShouldDrawMaskVisible() const;   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x142152310
+bool ProfileViews::ShouldDrawMaskVisible() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_142152310
 
@@ -879,8 +906,21 @@ void FUN_142152850(Source_142152850* source)
 
 // @f4 0x142152890
 namespace f4m_142152890 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142152890() {
+namespace Scaleform {
+namespace Render {
+class HAL
+{
+public:
+    virtual ~HAL();
+protected:
+    virtual void applyBlendModeEnableImpl(bool enabled);   // slot 43 in the game
+};
+
+// src: PC_PDB_2019 0x142152890
+void HAL::applyBlendModeEnableImpl(bool enabled)
+{
+}
+}
 }
 }   // namespace f4m_142152890
 

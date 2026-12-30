@@ -4,30 +4,23 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkaPose.h"
 
 // @f4 0x1418bd750
-namespace f4m_1418bd750 {
-void FUN_1418bca10(void*);
-void FUN_1418bd7b0(void*);
-
-void FUN_1418bd750(void* apArg1)
+// src: PC_PDB_2019 0x1418bd750
+hkArray<hkQsTransformf,hkContainerHeapAllocator>& hkaPose::accessSyncedPoseLocalSpace()
 {
-    FUN_1418bca10(apArg1);
-    FUN_1418bd7b0(apArg1);
+    syncLocalSpace();
+    return accessUnsyncedPoseLocalSpace();
 }
-}   // namespace f4m_1418bd750
 
 // @f4 0x1418bd780
-namespace f4m_1418bd780 {
-void FUN_1418bccc0(void*);
-void FUN_1418bd7f0(void*);
-
-void FUN_1418bd780(void* apArg1)
+// src: PC_PDB_2019 0x1418bd780
+hkArray<hkQsTransformf,hkContainerHeapAllocator>& hkaPose::accessSyncedPoseModelSpace()
 {
-    FUN_1418bccc0(apArg1);
-    FUN_1418bd7f0(apArg1);
+    syncModelSpace();
+    return accessUnsyncedPoseModelSpace();
 }
-}   // namespace f4m_1418bd780
 
 // @f4 0x1418bd7b0
 namespace f4m_1418bd7b0 {

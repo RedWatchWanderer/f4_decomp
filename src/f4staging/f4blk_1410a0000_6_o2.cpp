@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "CombatGroup.h"
 
 // @f4 0x1410a6030
 namespace f4m_1410a6030 {
@@ -68,42 +69,20 @@ uint32_t FUN_1410a60f0() {
 }   // namespace f4m_1410a60f0
 
 // @f4 0x1410a6130
-namespace f4m_1410a6130 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1410a6130
+float CombatGroup::GetMemberTotalHealth()
 {
-	char pad00[0x80];
-	float f80;
-};
-
-void FUN_14102e5f0();
-
-float FUN_1410a6130(Object* apThis)
-{
-	FUN_14102e5f0();
-	return apThis->f80;
+    UpdateCombatStrength();
+    return fMemberTotalHealth;
 }
-}   // namespace f4m_1410a6130
 
 // @f4 0x1410a6150
-namespace f4m_1410a6150 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1410a6150
+float CombatGroup::GetTargetWeightedDPS()
 {
-	char pad00[0x90];
-	float f90;
-};
-
-void FUN_14102e5f0();
-
-float FUN_1410a6150(Object* apThis)
-{
-	FUN_14102e5f0();
-	return apThis->f90;
+    UpdateCombatStrength();
+    return fTargetWeightedDPS;
 }
-}   // namespace f4m_1410a6150
 
 // @f4 0x1410a6260
 namespace f4m_1410a6260 {

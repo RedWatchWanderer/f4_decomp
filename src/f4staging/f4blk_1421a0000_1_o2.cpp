@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <math.h>
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a13b0
 namespace f4m_1421a13b0 {
@@ -220,17 +221,24 @@ double FUN_1421a1ea0(double year)
 }   // namespace f4m_1421a1ea0
 
 // @f4 0x1421a1f50
-namespace f4m_1421a1f50 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
+extern double DAT_142ec3ad8;   // 86400000.0
 
-extern double DAT_142ec3ad8;
-extern "C" double fmod(double, double);
-
-double FUN_1421a1f50(double time)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a1f50
+double Date::TimeWithinDay(double time)
 {
     double remainder = fmod(time, DAT_142ec3ad8);
     if (remainder < 0.0)
         remainder += DAT_142ec3ad8;
     return remainder;
 }
-}   // namespace f4m_1421a1f50
+}
+}
+}
+}
+}
+

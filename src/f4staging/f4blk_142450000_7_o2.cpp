@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <windows.h>
+#include "Scaleform_Render_TreeCacheText.h"
 
 // @f4 0x142457020
 namespace f4m_142457020 {
@@ -1007,13 +1008,15 @@ extern "C" Cls_142457470* FUN_142457470(Cls_142457470* self, uint32_t flags)
 }   // namespace f4m_142457470
 
 // @f4 0x142457820
-namespace f4m_142457820 {
-// Returns a null value for this interface slot.
-int FUN_142457820()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142457820
+MeshBase* TreeCacheText::GetMesh()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_142457820
+}
+}
 
 // @f4 0x142457830
 namespace f4m_142457830 {
@@ -1127,12 +1130,14 @@ void FUN_1424578b0(__int64 obj, int value)
 }   // namespace f4m_1424578b0
 
 // @f4 0x1424579b0
-namespace f4m_1424579b0 {
-// Does nothing (an empty override or callback).
-void FUN_1424579b0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424579b0
+void TreeCacheText::RemoveMesh()
 {
 }
-}   // namespace f4m_1424579b0
+}
+}
 
 // @f4 0x1424579c0
 namespace f4m_1424579c0 {

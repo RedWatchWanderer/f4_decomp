@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbPoseMatchingGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x1418d1390
@@ -39,14 +40,13 @@ template class hkArrayBase<hkbBlenderGenerator::ChildInternalState>;
 }   // namespace f4m_1418d1390
 
 // @f4 0x1418d14a0
-namespace f4m_1418d14a0 {
-extern unsigned char DAT_145b07710[];
+extern const hkClass DAT_145b07710;   // hkbPoseMatchingGeneratorClass
 
-void* FUN_1418d14a0()
+// src: PC_PDB_2019 0x1418d14a0
+const hkClass& hkbPoseMatchingGenerator::staticClass()
 {
     return DAT_145b07710;
 }
-}   // namespace f4m_1418d14a0
 
 // @f4 0x1418d14b0
 namespace f4m_1418d14b0 {

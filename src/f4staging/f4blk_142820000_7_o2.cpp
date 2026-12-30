@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "BSLightingShaderMaterial.h"
+#include "BSLightingShaderMaterialBase.h"
+#include "BSLightingShaderMaterialEnvmap.h"
+#include "BSShaderData.h"
 
 // @f4 0x142827270
 namespace f4m_142827270 {
@@ -18,15 +22,11 @@ void* FUN_142827270(void* unused1, void* b, void* a)
 }   // namespace f4m_142827270
 
 // @f4 0x1428272a0
-namespace f4m_1428272a0 {
-void FUN_14282bff0();
-
-void FUN_1428272a0(void)
+// src: PC_PDB_2019 0x1428272a0
+void BSLightingShaderMaterialBase::OnLoadTextureSet(const BSTextureSet* apTextureSet)
 {
-    FUN_14282bff0();
-    return;
+    LoadBaseTextures(apTextureSet);
 }
-}   // namespace f4m_1428272a0
 
 // @f4 0x1428272b0
 namespace f4m_1428272b0 {
@@ -40,13 +40,10 @@ void FUN_1428272b0(void)
 }   // namespace f4m_1428272b0
 
 // @f4 0x1428272c0
-namespace f4m_1428272c0 {
-class BSLightingShaderMaterial;
-
-void FUN_1428272c0(BSLightingShaderMaterial*)
+// src: PC_PDB_2019 0x1428272c0
+void BSLightingShaderMaterialBase::DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData)
 {
 }
-}   // namespace f4m_1428272c0
 
 // @f4 0x1428272d0
 namespace f4m_1428272d0 {
@@ -60,12 +57,11 @@ void FUN_1428272d0(void)
 }   // namespace f4m_1428272d0
 
 // @f4 0x142827390
-namespace f4m_142827390 {
-int FUN_142827390()
+// src: PC_PDB_2019 0x142827390
+unsigned int BSLightingShaderMaterial::GetFeature() const
 {
     return 0;
 }
-}   // namespace f4m_142827390
 
 // @f4 0x1428273a0
 namespace f4m_1428273a0 {
@@ -737,9 +733,11 @@ uint32_t GetTextures(BSLightingShaderMaterialEnvmap* material, NiSourceTexture**
 }   // namespace f4m_142827770
 
 // @f4 0x142827800
-namespace f4m_142827800 {
-int FUN_142827800(void* self) { return 1; }
-}   // namespace f4m_142827800
+// src: PC_PDB_2019 0x142827800
+unsigned int BSLightingShaderMaterialEnvmap::GetFeature() const
+{
+    return 1;
+}
 
 // @f4 0x142827810
 namespace f4m_142827810 {
@@ -1054,24 +1052,13 @@ void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(const BSTextureSet* apText
 }   // namespace f4m_142827a70
 
 // @f4 0x142827b40
-namespace f4m_142827b40 {
-struct Source_142827b40 {
-    char pad00[0x54];
-    bool value;  // 54
-};
-struct Object_142827b40 {
-    char pad00[0xd5];
-    bool value;  // D5
-};
-
-// Takes the source's flag (+0x54) unless the object's flag (+0xd5) is already set.
-void FUN_142827b40(Object_142827b40* object, Source_142827b40* source)
+// src: PC_PDB_2019 0x142827b40
+void BSLightingShaderMaterialEnvmap::DoReceiveValuesFromRootMaterial(const BSShaderData& arRootData)
 {
-    if (!object->value) {
-        object->value = source->value;
+    if (!bWetnessControl_UseScreenSpaceReflections) {
+        bWetnessControl_UseScreenSpaceReflections = arRootData.bWetnessControl_ScreenSpaceReflections;
     }
 }
-}   // namespace f4m_142827b40
 
 // @f4 0x142827b60
 namespace f4m_142827b60 {

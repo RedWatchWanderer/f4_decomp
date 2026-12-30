@@ -463,13 +463,13 @@ HashEntry_1427b56f0* FUN_1427b56f0(HashTable_1427b56f0* table, HashEntry_1427b56
 }   // namespace f4m_1427b56f0
 
 // @f4 0x1427b5740
-namespace f4m_1427b5740 {
-// Keeps the low 24 bits and sets the top seven.
-uint32_t FUN_1427b5740(uint32_t value)
+namespace BSPrecomputedVisibility {
+// src: PC_PDB_2019 0x1427b5740
+unsigned int GetOcclusionObjectID(unsigned int auiID)
 {
-    return (value & 0xFFFFFF) | 0xFE000000;
+    return (auiID & 0xFFFFFF) | 0xFE000000;
 }
-}   // namespace f4m_1427b5740
+}
 
 // @f4 0x1427b5750
 namespace f4m_1427b5750 {

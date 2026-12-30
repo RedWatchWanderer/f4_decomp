@@ -204,12 +204,19 @@ void ActorPackage_140e222a0::FUN_140e222a0(BGSLoadFormBuffer_140e222a0* apLoadGa
 
 // @f4 0x140e223b0
 namespace f4m_140e223b0 {
-void FUN_140e218b0();
+class BGSLoadFormBuffer;
 
-void FUN_140e223b0(void)
+class ActorPackage
 {
-    FUN_140e218b0();
-    return;
+public:
+    void NullOut();
+    void Revert(BGSLoadFormBuffer*);
+};
+
+// src: PC_PDB_2019 0x140e223b0
+void ActorPackage::Revert(BGSLoadFormBuffer*)
+{
+    NullOut();
 }
 }   // namespace f4m_140e223b0
 
@@ -232,36 +239,41 @@ uint64_t FUN_140e223c0(uint64_t arg1)
 
 // @f4 0x140e223f0
 namespace f4m_140e223f0 {
-struct FlagSource_140e223f0
+class BGSPackageFlagOverrides
 {
-    uint32_t flags;      
-    uint32_t mask;       
-    uint16_t flags16;    
-    uint16_t unk0a;      
-    uint8_t value;       
+public:
+    unsigned int iPackageFlagsOverrideToTrue;   // 0x0
+    unsigned int iPackageFlagsOverrideToFalse;   // 0x4
+    unsigned short iInterruptFlagsOverrideToTrue;   // 0x8
+    unsigned short iInterruptFlagsOverrideToFalse;   // 0xA
+    unsigned char ucPreferredSpeed;   // 0xC
 };
 
-struct FlagTarget_140e223f0
+class ActorPackage
 {
-    uint8_t unk00[0x24];
-    uint32_t flags;      
-    uint16_t flags16;    
-    uint8_t unk2a;
-    uint8_t value;       
+public:
+    void ApplyFlagOverrides(const BGSPackageFlagOverrides* apOverrides);
+
+    char pad00[0x24];
+    unsigned int iModifiedPackageFlag;   // 0x24
+    unsigned short iModifiedInterruptFlag;   // 0x28
+    char pad2A[0x1];
+    unsigned char ucPreferredSpeed;   // 0x2B
 };
 
-void FUN_140e223f0(FlagTarget_140e223f0* target, FlagSource_140e223f0* source)
+// src: PC_PDB_2019 0x140e223f0
+void ActorPackage::ApplyFlagOverrides(const BGSPackageFlagOverrides* apOverrides)
 {
-    if (source == 0)
+    if (apOverrides == NULL)
         return;
 
-    target->flags &= ~source->mask;
-    target->flags16 &= (uint16_t)~source->unk0a;
-    target->flags |= source->flags;
-    target->flags16 |= source->flags16;
+    iModifiedPackageFlag &= ~apOverrides->iPackageFlagsOverrideToFalse;
+    iModifiedInterruptFlag &= (uint16_t)~apOverrides->iInterruptFlagsOverrideToFalse;
+    iModifiedPackageFlag |= apOverrides->iPackageFlagsOverrideToTrue;
+    iModifiedInterruptFlag |= apOverrides->iInterruptFlagsOverrideToTrue;
 
-    if (source->flags & 0x2000)
-        target->value = source->value;
+    if (apOverrides->iPackageFlagsOverrideToTrue & 0x2000)
+        ucPreferredSpeed = apOverrides->ucPreferredSpeed;
 }
 }   // namespace f4m_140e223f0
 

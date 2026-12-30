@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "Scaleform_Render_ComplexMesh.h"
+#include "Scaleform_Render_ProfileModifier.h"
 
 // @f4 0x14214c440
 namespace f4m_14214c440 {
@@ -256,13 +258,15 @@ void Scaleform::Render::FenceWrapperList::Free(Scaleform::Render::FenceWrapper* 
 }   // namespace f4m_14214c5a0
 
 // @f4 0x14214c640
-namespace f4m_14214c640 {
-// FUN_14214c640: returns its third 32-bit argument.
-int FUN_14214c640(int a, int b, int c)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214c640
+BlendMode ProfileModifier::GetBlendMode(DrawModeType, BlendMode mode) const
 {
-    return c;
+    return mode;
 }
-}   // namespace f4m_14214c640
+}
+}
 
 // @f4 0x14214c650
 namespace f4m_14214c650 {
@@ -360,21 +364,15 @@ void* Obj_14214c690::FUN_14214c690()
 }   // namespace f4m_14214c690
 
 // @f4 0x14214c6a0
-namespace f4m_14214c6a0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214c6a0
+MeshCacheItem* ComplexMesh::GetCacheItem() const
 {
-    uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
-};
-
-
-void* FUN_14214c6a0(Object* apArg1)
-{
-    return apArg1->mb8;
+    return pCacheMeshItem;
 }
-}   // namespace f4m_14214c6a0
+}
+}
 
 // @f4 0x14214c6b0
 namespace f4m_14214c6b0 {
@@ -875,10 +873,23 @@ DisplayPass HAL::GetDisplayPass() const { return CurrentPass; }
 
 // @f4 0x14214c8a0
 namespace f4m_14214c8a0 {
-// Fixed result: always reports four.
-int FUN_14214c8a0()
+namespace Scaleform {
+namespace Render {
+enum DrawModeType { DrawMode_Fill, DrawMode_Mask, DrawMode_CachedPrim, DrawMode_Clear, DrawMode_Count };
+
+class ProfileViews
 {
-    return 4;
+public:
+    virtual ~ProfileViews();
+    virtual DrawModeType GetDrawMode() const;   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x14214c8a0
+DrawModeType ProfileViews::GetDrawMode() const
+{
+    return DrawMode_Count;
+}
+}
 }
 }   // namespace f4m_14214c8a0
 

@@ -624,103 +624,26 @@ bool PartInfo::FUN_140be7790() const
 
 // @f4 0x140be7a70
 namespace f4m_140be7a70 {
-// FUN_140be7a70: the pointer at +0x2B0 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_140be7a70 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    void*    value;  // 2B0
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_140be7a70* FUN_14006b1f0();
+class ActorValue {
+public:
+    char pad00[0x2b0];
+    ActorValueInfo* pAP_RATE_MULT;  // 0x2b0
 
-void* FUN_140be7a70()
+    static const ActorValueInfo& QAP_RATE_MULT();
+};
+
+// src: PC_PDB_2019 0x140be7a70
+const ActorValueInfo& ActorValue::QAP_RATE_MULT()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pAP_RATE_MULT;
 }
 }   // namespace f4m_140be7a70
 

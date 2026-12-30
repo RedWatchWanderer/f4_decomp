@@ -365,17 +365,30 @@ void Actor::MeleeAttack(BGSEquipIndex equipIndex, bool power)
 
 // @f4 0x140e01440
 namespace f4m_140e01440 {
-// Does nothing (an empty override or callback).
-void FUN_140e01440()
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void StartPowerAttackCoolDown();   // slot 270 in the game
+};
+
+// src: PC_PDB_2019 0x140e01440
+void Actor::StartPowerAttackCoolDown()
 {
 }
 }   // namespace f4m_140e01440
 
 // @f4 0x140e01450
 namespace f4m_140e01450 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual bool IsPowerAttackCoolingDown() const;   // slot 271 in the game
+};
 
-bool FUN_140e01450(const Actor*)
+// src: PC_PDB_2019 0x140e01450
+bool Actor::IsPowerAttackCoolingDown() const
 {
     return false;
 }

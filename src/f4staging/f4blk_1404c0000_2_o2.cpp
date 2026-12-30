@@ -5,6 +5,8 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSSoundDescriptor.h"
+#include "BGSStandardSoundDef.h"
 
 // @f4 0x1404c2020
 namespace f4m_1404c2020 {
@@ -82,14 +84,11 @@ bool FUN_1404c23f0(SoundDef* self, SoundArg* arg, void* a3)
 }   // namespace f4m_1404c23f0
 
 // @f4 0x1404c2440
-namespace f4m_1404c2440 {
-class BGSStandardSoundDef;
-
-bool FUN_1404c2440(const BGSStandardSoundDef*)
+// src: PC_PDB_2019 0x1404c2440
+bool BGSStandardSoundDef::DoGetMultiResolves() const
 {
     return false;
 }
-}   // namespace f4m_1404c2440
 
 // @f4 0x1404c2450
 namespace f4m_1404c2450 {
@@ -683,86 +682,40 @@ float FUN_1404c2c30(Holder* object)
 }   // namespace f4m_1404c2c30
 
 // @f4 0x1404c2c50
-namespace f4m_1404c2c50 {
-struct ObjectState_1404c2c50 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t flags;
-};
-
-bool FUN_1404c2c50(const ObjectState_1404c2c50* state) {
-    return (state->flags & 0x3800) != 0;
+// src: PC_PDB_2019 0x1404c2c50
+bool BGSStandardSoundDef::IsLoop() const
+{
+    return (uiFlags & 0x3800) != 0;
 }
-}   // namespace f4m_1404c2c50
 
 // @f4 0x1404c2c60
-namespace f4m_1404c2c60 {
-struct Object {
-    uint8_t pad0[0x50];
-    uint32_t field;
-};
-
-uint32_t FUN_1404c2c60(Object* obj)
+// src: PC_PDB_2019 0x1404c2c60
+unsigned char BGSStandardSoundDef::QBigRumbleSend() const
 {
-    uint8_t high = (uint8_t)(obj->field >> 28);
+    uint8_t high = (uint8_t)(uiFlags >> 28);
     return high & 0xf;
 }
-}   // namespace f4m_1404c2c60
 
 // @f4 0x1404c2c70
-namespace f4m_1404c2c70 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_1404c2c70(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1404c2c70
+const BGSSoundCategory* BGSSoundDescriptor::QCategory() const
+{
+    return pCategory;
 }
-}   // namespace f4m_1404c2c70
 
 // @f4 0x1404c2c80
-namespace f4m_1404c2c80 {
-struct Object_1404c2c80
+// src: PC_PDB_2019 0x1404c2c80
+unsigned int BGSStandardSoundDef::QFlags() const
 {
-    uint8_t unk00[0x50];
-    uint32_t value; // 0x50
-};
-
-// Returns the 32-bit field at offset 0x50.
-uint32_t FUN_1404c2c80(const Object_1404c2c80* object)
-{
-    return object->value;
+    return uiFlags;
 }
-}   // namespace f4m_1404c2c80
 
 // @f4 0x1404c2c90
-namespace f4m_1404c2c90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
-};
-
-void* FUN_1404c2c90(UnkObject* self) {
-    return self->unk48;
+// src: PC_PDB_2019 0x1404c2c90
+const BGSSoundOutput* BGSStandardSoundDef::QOutputModel() const
+{
+    return pOutputModel;
 }
-}   // namespace f4m_1404c2c90
 
 // @f4 0x1404c2ca0
 namespace f4m_1404c2ca0 {

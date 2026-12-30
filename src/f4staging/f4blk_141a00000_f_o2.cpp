@@ -388,15 +388,19 @@ void hksi_luaL_addvalue(luaL_Buffer* buffer)
 }   // namespace f4m_141a0f2b0
 
 // @f4 0x141a0f440
-namespace f4m_141a0f440 {
-void FUN_141a0f460(void* self, uint32_t index, void* value);
-
-void FUN_141a0f440(void* self, uint32_t index, uint32_t count, void* value)
-{
-    if (index == 0)
-        FUN_141a0f460(self, count, value);
+namespace hkbInternal {
+struct lua_State;
+int luaL_argerror(lua_State* s, int narg, const char* extramsg);
 }
-}   // namespace f4m_141a0f440
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a0f440
+void luaL_argcheck(lua_State* s, int cond, int narg, const char* extramsg)
+{
+    if (cond == 0)
+        luaL_argerror(s, narg, extramsg);
+}
+}
 
 // @f4 0x141a0f460
 namespace f4m_141a0f460 {
@@ -1157,15 +1161,18 @@ void FUN_141a0fe70(Object* apArg1, void* apArg2)
 }   // namespace f4m_141a0fe70
 
 // @f4 0x141a0fe90
-namespace f4m_141a0fe90 {
-void FUN_141a0fea0();
-
-void FUN_141a0fe90(void)
-{
-    FUN_141a0fea0();
-    return;
+namespace hkbInternal {
+struct lua_State;
+int hksi_luaL_loadstring(lua_State* s, const char* str);
 }
-}   // namespace f4m_141a0fe90
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a0fe90
+int luaL_loadstring(lua_State* s, const char* str)
+{
+    return hksi_luaL_loadstring(s, str);
+}
+}
 
 // @f4 0x141a0fea0
 namespace f4m_141a0fea0 {

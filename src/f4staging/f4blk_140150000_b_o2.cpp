@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
+#include "TESLeveledList.h"
 
 // @f4 0x14015b040
 namespace f4m_14015b040 {
@@ -650,32 +651,20 @@ uint8_t TESLeveledList::FUN_14015b770() const
 }   // namespace f4m_14015b770
 
 // @f4 0x14015b790
-namespace f4m_14015b790 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14015b790 {
-    uint8_t unknown0[42];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_14015b790(Owner_14015b790* p, bool value) { p->value = value; }
-}   // namespace f4m_14015b790
+// src: PC_PDB_2019 0x14015b790
+void TESLeveledList::SetChanceNone(unsigned char acChance)
+{
+    cChanceNone = acChance;
+}
 
 // @f4 0x14015b7a0
-namespace f4m_14015b7a0 {
-struct Self14015b7a0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; short f028; char f02a;
-    unsigned char value;
-};
-
-// src: reasoned - low bit of the byte at 0x2b
-bool FUN_14015b7a0(Self14015b7a0* self)
+// src: PC_PDB_2019 0x14015b7a0
+bool TESLeveledList::GetCalcAllBelow()
 {
-    if (self->value & 1)
+    if (cLLFlags & 1)
         return true;
     return false;
 }
-}   // namespace f4m_14015b7a0
 
 // @f4 0x14015b7b0
 namespace f4m_14015b7b0 {

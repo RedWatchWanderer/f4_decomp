@@ -87,8 +87,16 @@ void Owner::FUN_140e154a0()
 
 // @f4 0x140e154c0
 namespace f4m_140e154c0 {
-// Always false (a trivial override).
-bool FUN_140e154c0()
+class TESBoundObject;
+
+class Actor
+{
+public:
+    bool RefreshItemCharge(TESBoundObject*);
+};
+
+// src: PC_PDB_2019 0x140e154c0
+bool Actor::RefreshItemCharge(TESBoundObject*)
 {
     return false;
 }
@@ -148,8 +156,14 @@ extern "C" uint32_t FUN_140e15540(Cls_140e15540* self)
 
 // @f4 0x140e155a0
 namespace f4m_140e155a0 {
-// Always false (a trivial override).
-bool FUN_140e155a0()
+class Actor
+{
+public:
+    bool TrapSoul(Actor* apTarget);
+};
+
+// src: PC_PDB_2019 0x140e155a0
+bool Actor::TrapSoul(Actor* apTarget)
 {
     return false;
 }

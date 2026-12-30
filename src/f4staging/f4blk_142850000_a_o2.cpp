@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSMeshCombinerUtility.h"
 
 // @f4 0x14285a090
 namespace f4m_14285a090 {
@@ -424,20 +425,20 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& data)
 }   // namespace f4m_14285a4d0
 
 // @f4 0x14285a780
-namespace f4m_14285a780 {
-extern uint8_t DAT_1438c94f0;
-extern uint8_t DAT_1438c9500;
+class BSMeshCombinerUtility;
+extern bool DAT_1438c94f0;   // BSMeshCombinerUtility::ComputeShaderEnabledS
+extern bool DAT_1438c9500;   // the value of the setting bDisableComputeShaderOnCombinations
 
-bool FUN_14285a780()
+// src: PC_PDB_2019 0x14285a780
+bool BSMeshCombinerUtility::QComputeShaderEnabledS()
 {
-    if (DAT_1438c94f0 != 0) {
-        if (DAT_1438c9500 == 0) {
+    if (DAT_1438c94f0 != false) {
+        if (DAT_1438c9500 == false) {
             return true;
         }
     }
     return false;
 }
-}   // namespace f4m_14285a780
 
 // @f4 0x14285a7a0
 namespace f4m_14285a7a0 {

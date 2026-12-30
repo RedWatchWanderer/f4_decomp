@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include "NiMatrix3.h"
+#include "BSUtilities.h"
 
 // @f4 0x141c94030
 namespace f4m_141c94030 {
@@ -95,13 +96,11 @@ const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
 }   // namespace f4m_141c94100
 
 // @f4 0x141c944d0
-namespace f4m_141c944d0 {
-// Always false (a trivial override).
-bool FUN_141c944d0()
+// src: PC_PDB_2019 0x141c944d0
+bool BSUtilities::HasMorpherController(NiObjectNET* apObj)
 {
     return false;
 }
-}   // namespace f4m_141c944d0
 
 // @f4 0x141c944e0
 namespace f4m_141c944e0 {
@@ -117,26 +116,30 @@ bool FUN_141c944e0(void* apThis)
 }   // namespace f4m_141c944e0
 
 // @f4 0x141c94510
-namespace f4m_141c94510 {
-void FUN_1403aa990();
-
-void FUN_141c94510(void)
-{
-    FUN_1403aa990();
-    return;
+namespace DirectX {
+namespace PackedVector {
+unsigned short XMConvertFloatToHalf(float Value);
 }
-}   // namespace f4m_141c94510
+}
+
+// src: PC_PDB_2019 0x141c94510
+unsigned short BSUtilities::ConvertFloatToHalf(float afValue)
+{
+    return DirectX::PackedVector::XMConvertFloatToHalf(afValue);
+}
 
 // @f4 0x141c94520
-namespace f4m_141c94520 {
-void FUN_140261cc0();
-
-void FUN_141c94520(void)
-{
-    FUN_140261cc0();
-    return;
+namespace DirectX {
+namespace PackedVector {
+float XMConvertHalfToFloat(unsigned short Value);
 }
-}   // namespace f4m_141c94520
+}
+
+// src: PC_PDB_2019 0x141c94520
+float BSUtilities::ConvertHalfToFloat(unsigned short afValue)
+{
+    return DirectX::PackedVector::XMConvertHalfToFloat(afValue);
+}
 
 // @f4 0x141c94530
 namespace f4m_141c94530 {

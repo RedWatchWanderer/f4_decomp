@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142280000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_DocView.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 
 
 // @f4 0x142284040
@@ -367,11 +369,16 @@ void FUN_1422843a0(Container* object, void* context)
 }   // namespace f4m_1422843a0
 
 // @f4 0x1422843f0
-namespace f4m_1422843f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422843f0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1422843f0
+void LineBuffer::CheckIntegrity() const
+{
 }
-}   // namespace f4m_1422843f0
+}
+}
+}
 
 // @f4 0x142284660
 namespace f4m_142284660 {
@@ -622,27 +629,22 @@ namespace Scaleform
 }   // namespace f4m_1422847a0
 
 // @f4 0x142284870
-namespace f4m_142284870 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct DocViewLayout
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x142284870
+void DocView::ClearWordWrap()
 {
-    uint8_t unknown000[0x148];
-    uint8_t Flags;
-    uint8_t unknown149[2];
-    uint8_t RTFlags;
-};
-
-void FUN_142284870(DocViewLayout* object)
-{
-    uint8_t flags = object->Flags;
+    uint8_t flags = Flags;
     if ((flags & 8) != 0)
     {
-        object->Flags = flags & 0xf7;
-        object->RTFlags |= 2;
+        Flags = flags & 0xf7;
+        RTFlags |= 2;
     }
 }
-}   // namespace f4m_142284870
+}
+}
+}
 
 // @f4 0x142284890
 namespace f4m_142284890 {

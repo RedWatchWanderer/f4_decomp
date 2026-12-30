@@ -5,6 +5,8 @@
 #include <string.h>
 #include <new>
 #include "NiRefObject.h"
+#include "BSCRC32_ForceCaseMode.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14108a000
 namespace f4m_14108a000 {
@@ -308,18 +310,17 @@ void FUN_14108a530(Obj* self) { self->m_vt = &DAT_142c4cc38; _InterlockedDecreme
 }   // namespace f4m_14108a530
 
 // @f4 0x14108a550
-namespace f4m_14108a550 {
-uint32_t* FUN_141b10470(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
 
-// src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
-// there is none).
-uint32_t FUN_14108a550(const char* name)
+// src: PC_PDB_2019 0x14108a550
+unsigned int CombatObjectBase::GenerateClassType(const char* apClassName)
 {
     uint32_t id = 0;
-    FUN_141b10470(&id, name, 0, 0);
+    BSCRC32::GenerateCRC(id, apClassName, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_14108a550
 
 // @f4 0x14108a580
 namespace f4m_14108a580 {

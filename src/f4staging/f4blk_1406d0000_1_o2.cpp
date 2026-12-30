@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSPathingActorAttributes.h"
+#include "BSPathingRequest.h"
 
 // @f4 0x1406d1010
 namespace f4m_1406d1010 {
@@ -845,13 +847,11 @@ void FUN_1406d1920(void* self, float value)
 }   // namespace f4m_1406d1920
 
 // @f4 0x1406d1930
-namespace f4m_1406d1930 {
-// Sets the flags the object keeps at offset 0x18; no other part of the type is visible here.
-void FUN_1406d1930(uint32_t* object, uint32_t flags)
+// src: PC_PDB_2019 0x1406d1930
+void BSPathingActorAttributes::SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag)
 {
-    object[6] |= flags;
+    uiData |= aeFlag;
 }
-}   // namespace f4m_1406d1930
 
 // @f4 0x1406d1960
 namespace f4m_1406d1960 {
@@ -896,32 +896,25 @@ void FUN_1406d19a0(float* target, float value)
 }   // namespace f4m_1406d19a0
 
 // @f4 0x1406d19e0
-namespace f4m_1406d19e0 {
-// Adds the bits the object keeps at offset 0x1c; no other part of the type is visible here.
-void FUN_1406d19e0(uint8_t* object, uint8_t bits)
+// src: PC_PDB_2019 0x1406d19e0
+void BSPathingActorAttributes::SetTraversalFlag(BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag)
 {
-    object[0x1c] |= bits;
+    ucTraversalFlags |= aeFlag;
 }
-}   // namespace f4m_1406d19e0
 
 // @f4 0x1406d19f0
-namespace f4m_1406d19f0 {
-// Stores the byte the object keeps at offset 0x1c; no other part of the type is visible here.
-void FUN_1406d19f0(uint8_t* object, uint8_t value)
+// src: PC_PDB_2019 0x1406d19f0
+void BSPathingActorAttributes::SetTraversalFlags(unsigned char aucTraversalFlags)
 {
-    object[0x1c] = value;
+    ucTraversalFlags = aucTraversalFlags;
 }
-}   // namespace f4m_1406d19f0
 
 // @f4 0x1406d1a00
-namespace f4m_1406d1a00 {
-struct Obj {
-    char m_pad[0xdc];
-    unsigned char m_value;
-};
-
-void FUN_1406d1a00(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1406d1a00
+// src: PC_PDB_2019 0x1406d1a00
+void BSPathingRequest::SetTraversalFlags(unsigned char aucTraversalFlags)
+{
+    ActorAttributes.ucTraversalFlags = aucTraversalFlags;
+}
 
 // @f4 0x1406d1a10
 namespace f4m_1406d1a10 {

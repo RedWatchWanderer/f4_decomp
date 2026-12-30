@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "BGSStoryManagerBranchNode.h"
+#include "BGSStoryManagerEventNode.h"
+#include "BGSStoryManagerNodeBase.h"
 
 // @f4 0x1407f10a0
 namespace f4m_1407f10a0 {
@@ -186,15 +189,11 @@ bool BGSStoryManagerBranchNode::RemoveChild(BGSStoryManagerNodeBase* apChild, bo
 }   // namespace f4m_1407f12a0
 
 // @f4 0x1407f13a0
-namespace f4m_1407f13a0 {
-void FUN_1407f1db0();
-
-void FUN_1407f13a0(void)
+// src: PC_PDB_2019 0x1407f13a0
+void BGSStoryManagerBranchNode::ClearData()
 {
-    FUN_1407f1db0();
-    return;
+    BGSStoryManagerNodeBase::ClearData();
 }
-}   // namespace f4m_1407f13a0
 
 // @f4 0x1407f13b0
 namespace f4m_1407f13b0 {
@@ -604,15 +603,11 @@ void BGSStoryManagerEventNode::FUN_1407f1890()
 }   // namespace f4m_1407f1890
 
 // @f4 0x1407f18c0
-namespace f4m_1407f18c0 {
-void FUN_1407f1db0();
-
-void FUN_1407f18c0(void)
+// src: PC_PDB_2019 0x1407f18c0
+void BGSStoryManagerEventNode::ClearData()
 {
-    FUN_1407f1db0();
-    return;
+    BGSStoryManagerNodeBase::ClearData();
 }
-}   // namespace f4m_1407f18c0
 
 // @f4 0x1407f18d0
 namespace f4m_1407f18d0 {
@@ -1090,27 +1085,11 @@ OBJECT_TYPE GetObjectType(const BGSStoryManagerEventNodeObjectFactory*)
 }   // namespace f4m_1407f1d60
 
 // @f4 0x1407f1d70
-namespace f4m_1407f1d70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
-};
-
-void* FUN_1407f1d70(UnkObject* self) {
-    return self->unk60;
+// src: PC_PDB_2019 0x1407f1d70
+const BGSRegisteredStoryEvent* BGSStoryManagerEventNode::QEvent() const
+{
+    return pEvent;
 }
-}   // namespace f4m_1407f1d70
 
 // @f4 0x1407f1d80
 namespace f4m_1407f1d80 {

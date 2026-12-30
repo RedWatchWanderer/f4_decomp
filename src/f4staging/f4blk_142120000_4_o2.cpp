@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_String.h"
 
 // @f4 0x142124140
 namespace f4m_142124140 {
@@ -786,15 +787,17 @@ void FUN_1421246c0(Scaleform::StringBuffer* pThis)
 }   // namespace f4m_1421246c0
 
 // @f4 0x1421246d0
-namespace f4m_1421246d0 {
-void FUN_14210fda0();
-
-void FUN_1421246d0(void)
-{
-    FUN_14210fda0();
-    return;
+namespace Scaleform {
+int SFstricmp(const char* a, const char* b);
 }
-}   // namespace f4m_1421246d0
+
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421246d0
+int String::CompareNoCase(const char* a, const char* b)
+{
+    return SFstricmp(a, b);
+}
+}
 
 // @f4 0x1421246e0
 namespace f4m_1421246e0 {

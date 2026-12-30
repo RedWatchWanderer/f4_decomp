@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <float.h>
+#include "bhkQuadOrientationController.h"
 
 // @f4 0x141e160c0
 namespace f4m_141e160c0 {
@@ -78,14 +79,10 @@ void* DeletebhkCharacterStateSwimming(void* object, uint32_t flags) {
 }   // namespace f4m_141e16510
 
 // @f4 0x141e168c0
-namespace f4m_141e168c0 {
-class bhkQuadOrientationController;
-
-// src: RTTI (slot 1 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e168c0(bhkQuadOrientationController* object)
+// src: PC_PDB_2019 0x141e168c0
+void bhkQuadOrientationController::SetSizeImpl(bhkCharacterController&, float)
 {
 }
-}   // namespace f4m_141e168c0
 
 // @f4 0x141e168d0
 namespace f4m_141e168d0 {
@@ -198,14 +195,12 @@ int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterContr
 }   // namespace f4m_141e16a50
 
 // @f4 0x141e16b60
-namespace f4m_141e16b60 {
-class bhkQuadOrientationController;
+class hkVector4f;
 
-// src: RTTI (slot 5 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e16b60(bhkQuadOrientationController* object)
+// src: PC_PDB_2019 0x141e16b60
+void bhkQuadOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterController&, const hkVector4f&, float, hkVector4f&)
 {
 }
-}   // namespace f4m_141e16b60
 
 // @f4 0x141e16e70
 namespace f4m_141e16e70 {

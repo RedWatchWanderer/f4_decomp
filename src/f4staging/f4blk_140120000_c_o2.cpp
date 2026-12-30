@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSImagespaceShaderLensFlare.h"
+#include "BSLensFlareRenderData.h"
 
 // @f4 0x14012c0b0
 namespace f4m_14012c0b0 {
@@ -722,22 +724,20 @@ void FUN_14012ce40(PointerArray* array, uint16_t newSize)
 }   // namespace f4m_14012ce40
 
 // @f4 0x14012cf40
-namespace f4m_14012cf40 {
-extern void* DAT_146722bd0;
+class BSImagespaceShaderLensFlare;
+extern BSLensFlareRenderData* DAT_146722bd0;   // BSImagespaceShaderLensFlare::pSolarLensFlare_DO
 
-void FUN_140127a00(void*);
-void FUN_140129a20(void*);
-
-void FUN_14012cf40(void* object)
+// src: PC_PDB_2019 0x14012cf40
+void BSImagespaceShaderLensFlare::SetSolarLensFlareDO(BSLensFlareRenderData* apSolarLensFlare_DO)
 {
-    if (object != DAT_146722bd0) {
-        if (DAT_146722bd0 != 0) {
-            FUN_140127a00(DAT_146722bd0);
+    if (apSolarLensFlare_DO != DAT_146722bd0) {
+        if (DAT_146722bd0 != NULL) {
+            DAT_146722bd0->ClearTextures();
         }
-        DAT_146722bd0 = object;
-        if (object != 0) {
-            FUN_140129a20(object);
+        DAT_146722bd0 = apSolarLensFlare_DO;
+        if (apSolarLensFlare_DO != NULL) {
+            apSolarLensFlare_DO->LoadTextures();
         }
     }
 }
-}   // namespace f4m_14012cf40
+

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <float.h>
+#include "NiControllerManager.h"
 
 // @f4 0x141c11060
 namespace f4m_141c11060 {
@@ -227,12 +228,11 @@ void FUN_141c11210(ArrayObject* obj, void** data)
 }   // namespace f4m_141c11210
 
 // @f4 0x141c11230
-namespace f4m_141c11230 {
-void* FUN_141c11230(void* value)
+// src: PC_PDB_2019 0x141c11230
+NiControllerManager* NiControllerManager::IsNiControllerManager()
 {
-    return value;
+    return this;
 }
-}   // namespace f4m_141c11230
 
 // @f4 0x141c11240
 namespace f4m_141c11240 {
@@ -902,12 +902,10 @@ void FUN_141c11a00(HashMap_141c11a00* map, void** key, void** value)
 }   // namespace f4m_141c11a00
 
 // @f4 0x141c11c70
-namespace f4m_141c11c70 {
-// Does nothing (an empty override or callback).
-void FUN_141c11c70()
+// src: PC_PDB_2019 0x141c11c70
+void NiControllerManager::SetTarget(NiObjectNET*)
 {
 }
-}   // namespace f4m_141c11c70
 
 // @f4 0x141c11c80
 namespace f4m_141c11c80 {
@@ -959,25 +957,20 @@ void FUN_141c11cc0(Object* obj, void** ptr)
 }   // namespace f4m_141c11cc0
 
 // @f4 0x141c11cd0
-namespace f4m_141c11cd0 {
-// Does nothing (an empty override or callback).
-void FUN_141c11cd0()
+// src: PC_PDB_2019 0x141c11cd0
+void NiControllerManager::Start(float)
 {
 }
-}   // namespace f4m_141c11cd0
 
 // @f4 0x141c11ce0
-namespace f4m_141c11ce0 {
-// Does nothing (an empty override or callback).
-void FUN_141c11ce0()
+// src: PC_PDB_2019 0x141c11ce0
+void NiControllerManager::Start()
 {
 }
-}   // namespace f4m_141c11ce0
 
 // @f4 0x141c11cf0
-namespace f4m_141c11cf0 {
-// Does nothing (an empty override or callback).
-void FUN_141c11cf0()
+// src: PC_PDB_2019 0x141c11cf0
+void NiControllerManager::Stop()
 {
 }
-}   // namespace f4m_141c11cf0
+

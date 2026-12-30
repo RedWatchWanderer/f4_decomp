@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <cstdint>
+#include "hclBufferUsage.h"
+#include "hknpTyremarkPoint.h"
+#include "hknpTyremarksInfo.h"
+#include "hknpTyremarksWheel.h"
 
 // @f4 0x141e07000
 namespace f4m_141e07000 {
@@ -162,14 +166,13 @@ void* FUN_141e07140(__int64, void* p)
 }   // namespace f4m_141e07140
 
 // @f4 0x141e07150
-namespace f4m_141e07150 {
-extern unsigned char DAT_146575470[];
+extern const hkClass DAT_146575470;   // hclBufferUsageClass
 
-void* FUN_141e07150()
+// src: PC_PDB_2019 0x141e07150
+const hkClass& hclBufferUsage::staticClass()
 {
     return DAT_146575470;
 }
-}   // namespace f4m_141e07150
 
 // @f4 0x141e07160
 namespace f4m_141e07160 {
@@ -179,34 +182,31 @@ void FUN_141e07160() {
 }   // namespace f4m_141e07160
 
 // @f4 0x141e07170
-namespace f4m_141e07170 {
-extern unsigned char DAT_1465754c0[];
+extern const hkClass DAT_1465754c0;   // hknpTyremarkPointClass
 
-void* FUN_141e07170()
+// src: PC_PDB_2019 0x141e07170
+const hkClass& hknpTyremarkPoint::staticClass()
 {
     return DAT_1465754c0;
 }
-}   // namespace f4m_141e07170
 
 // @f4 0x141e07180
-namespace f4m_141e07180 {
-extern unsigned char DAT_146575590[];
+extern const hkClass DAT_146575590;   // hknpTyremarksWheelClass
 
-void* FUN_141e07180()
+// src: PC_PDB_2019 0x141e07180
+const hkClass& hknpTyremarksWheel::staticClass()
 {
     return DAT_146575590;
 }
-}   // namespace f4m_141e07180
 
 // @f4 0x141e07190
-namespace f4m_141e07190 {
-extern unsigned char DAT_146575510[];
+extern const hkClass DAT_146575510;   // hknpTyremarksInfoClass
 
-void* FUN_141e07190()
+// src: PC_PDB_2019 0x141e07190
+const hkClass& hknpTyremarksInfo::staticClass()
 {
     return DAT_146575510;
 }
-}   // namespace f4m_141e07190
 
 // @f4 0x141e071a0
 namespace f4m_141e071a0 {

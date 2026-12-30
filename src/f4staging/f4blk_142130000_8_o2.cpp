@@ -5,6 +5,7 @@
 #include <new>
 #include <windows.h>
 #include <string.h>
+#include "Scaleform_Render_Texture.h"
 
 // @f4 0x142138050
 namespace f4m_142138050 {
@@ -1521,18 +1522,24 @@ void Texture::ApplyTexture(unsigned int stage, const ImageFillMode& fillMode)
 }   // namespace f4m_142138dd0
 
 // @f4 0x142138e20
-namespace f4m_142138e20 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142138e20() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142138e20
+void Texture::BGS_OnTextureConstructed(const char*)
+{
 }
-}   // namespace f4m_142138e20
+}
+}
 
 // @f4 0x142138e30
-namespace f4m_142138e30 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142138e30() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142138e30
+void Texture::BGS_OnTextureDestructed()
+{
 }
-}   // namespace f4m_142138e30
+}
+}
 
 // @f4 0x142138e40
 namespace f4m_142138e40 {

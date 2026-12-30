@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "GameScript_Internal_LOSDirectEventData.h"
+#include "GameScript_Internal_LOSEventData.h"
 
 // @f4 0x141335050
 namespace f4m_141335050 {
@@ -918,13 +920,15 @@ int GameScript::Internal::LOSDetectionEventData::FUN_141335b80()
 }   // namespace f4m_141335b80
 
 // @f4 0x141335b90
-namespace f4m_141335b90 {
-// src: reasoned - constant getter
-int FUN_141335b90()
+namespace GameScript {
+namespace Internal {
+// src: PC_PDB_2019 0x141335b90
+LOSEventData::DataType LOSDirectEventData::LOSType() const
 {
-    return 1;
+    return LOSEventData::DATA_TYPE_DIRECT;
 }
-}   // namespace f4m_141335b90
+}
+}
 
 // @f4 0x141335ba0
 namespace f4m_141335ba0 {

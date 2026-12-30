@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "hkbInternal_hks_Serializer.h"
 
 // @f4 0x141a34220
 namespace f4m_141a34220 {
@@ -65,19 +66,17 @@ void FUN_141a34220(Context_141a34220* context, Arg_141a34220* arg)
 }   // namespace f4m_141a34220
 
 // @f4 0x141a342e0
-namespace f4m_141a342e0 {
-// addr: 0x141a342e0
-// src: reasoned from disassembly
-
-void FUN_141a32550(void* self, const void* data, unsigned __int64 size);
-
-void FUN_141a342e0(void* self, unsigned __int64 value)
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a342e0
+void Serializer::persistReference(unsigned __int64 reference)
 {
     int tag = 14;
-    FUN_141a32550(self, &tag, 4);
-    FUN_141a32550(self, &value, 8);
+    write(&tag, 4);
+    write(&reference, 8);
 }
-}   // namespace f4m_141a342e0
+}
+}
 
 // @f4 0x141a343d0
 namespace f4m_141a343d0 {

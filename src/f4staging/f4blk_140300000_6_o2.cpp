@@ -2,6 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BGSOpenCloseForm.h"
+#include "BGSTalkingActivator.h"
+#include "MenuTopicManager.h"
+#include "TESBoundAnimObject.h"
+#include "TESObjectACTI.h"
+#include "TESTopic.h"
 
 // @f4 0x140306040
 namespace f4m_140306040 {
@@ -671,14 +677,11 @@ BGSTalkingActivator* ConcreteFormFactory<BGSTalkingActivator, static_cast<ENUM_F
 }   // namespace f4m_140306b20
 
 // @f4 0x140306b70
-namespace f4m_140306b70 {
-class BGSTalkingActivator;
-
-bool FUN_140306b70(const BGSTalkingActivator*)
+// src: PC_PDB_2019 0x140306b70
+bool BGSTalkingActivator::GetDangerous() const
 {
     return false;
 }
-}   // namespace f4m_140306b70
 
 // @f4 0x140306b80
 namespace f4m_140306b80 {
@@ -769,43 +772,25 @@ void *FUN_140306be0(const void *object) {
 }   // namespace f4m_140306be0
 
 // @f4 0x140306bf0
-namespace f4m_140306bf0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void* FUN_140306bf0(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x140306bf0
+TESQuest* TESTopic::GetOwnerQuest() const
+{
+    return pOwnerQuest;
 }
-}   // namespace f4m_140306bf0
 
 // @f4 0x140306c00
-namespace f4m_140306c00 {
-class BGSTalkingActivator;
-
-bool FUN_140306c00(const BGSTalkingActivator*)
+// src: PC_PDB_2019 0x140306c00
+bool TESObjectACTI::GetPlayable(const TBO_InstanceData*) const
 {
     return true;
 }
-}   // namespace f4m_140306c00
 
 // @f4 0x140306c10
-namespace f4m_140306c10 {
-class BGSTalkingActivator;
-
-bool FUN_140306c10(const BGSTalkingActivator*)
+// src: PC_PDB_2019 0x140306c10
+bool BGSTalkingActivator::GetReflectedByAutoWater()
 {
     return false;
 }
-}   // namespace f4m_140306c10
 
 // @f4 0x140306c20
 namespace f4m_140306c20 {
@@ -817,46 +802,35 @@ uintptr_t FUN_140306c20(const void* record)
 }   // namespace f4m_140306c20
 
 // @f4 0x140306c30
-namespace f4m_140306c30 {
-// Does nothing (an empty override or callback).
-void FUN_140306c30()
+// src: PC_PDB_2019 0x140306c30
+void BGSOpenCloseForm::HandleCloseFinish(TESObjectREFR*, TESObjectREFR*)
 {
 }
-}   // namespace f4m_140306c30
 
 // @f4 0x140306c40
-namespace f4m_140306c40 {
-// Does nothing (an empty override or callback).
-void FUN_140306c40()
+// src: PC_PDB_2019 0x140306c40
+void BGSOpenCloseForm::HandleCloseStart(TESObjectREFR*, TESObjectREFR*, bool)
 {
 }
-}   // namespace f4m_140306c40
 
 // @f4 0x140306c50
-namespace f4m_140306c50 {
-// Does nothing (an empty override or callback).
-void FUN_140306c50()
+// src: PC_PDB_2019 0x140306c50
+void BGSOpenCloseForm::HandleOpenFinish(TESObjectREFR*, TESObjectREFR*)
 {
 }
-}   // namespace f4m_140306c50
 
 // @f4 0x140306c60
-namespace f4m_140306c60 {
-// Does nothing (an empty override or callback).
-void FUN_140306c60()
+// src: PC_PDB_2019 0x140306c60
+void BGSOpenCloseForm::HandleOpenStart(TESObjectREFR*, TESObjectREFR*, bool)
 {
 }
-}   // namespace f4m_140306c60
 
 // @f4 0x140306c70
-namespace f4m_140306c70 {
-class BGSTalkingActivator;
-
-bool FUN_140306c70(const BGSTalkingActivator*)
+// src: PC_PDB_2019 0x140306c70
+bool TESBoundAnimObject::IsBoundAnimObject()
 {
     return true;
 }
-}   // namespace f4m_140306c70
 
 // @f4 0x140306c80
 namespace f4m_140306c80 {
@@ -908,16 +882,11 @@ void BGSTalkingActivator::FUN_140306ca0(BGSVoiceType* voiceType)
 }   // namespace f4m_140306ca0
 
 // @f4 0x140306cb0
-namespace f4m_140306cb0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140306cb0 {
-    uint8_t unknown0[86];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140306cb0(Owner_140306cb0* p, bool value) { p->value = value; }
-}   // namespace f4m_140306cb0
+// src: PC_PDB_2019 0x140306cb0
+void MenuTopicManager::SetReady3rdPersonCamera(bool abReady)
+{
+    b3rdPersonCameraReady = abReady;
+}
 
 // @f4 0x140306cc0
 namespace f4m_140306cc0 {

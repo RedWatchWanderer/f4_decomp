@@ -6,16 +6,17 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "NiInterpolator.h"
+#include "NiLookAtInterpolator.h"
+#include "NiMorphData.h"
+#include "NiObject.h"
 
 // @f4 0x141c3f030
-namespace f4m_141c3f030 {
-class NiLookAtInterpolator;
-
-bool FUN_141c3f030(const NiLookAtInterpolator*)
+// src: PC_PDB_2019 0x141c3f030
+bool NiLookAtInterpolator::IsTransformValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c3f030
 
 // @f4 0x141c3f040
 namespace f4m_141c3f040 {
@@ -472,14 +473,11 @@ Object* Object::FUN_141c3f2d0(float start,float end){Object* result=FUN_141c2be8
 }   // namespace f4m_141c3f2d0
 
 // @f4 0x141c3f380
-namespace f4m_141c3f380 {
-class NiLookAtInterpolator;
-
-bool FUN_141c3f380(const NiLookAtInterpolator*)
+// src: PC_PDB_2019 0x141c3f380
+bool NiLookAtInterpolator::AlwaysUpdate() const
 {
     return true;
 }
-}   // namespace f4m_141c3f380
 
 // @f4 0x141c3f390
 namespace f4m_141c3f390 {
@@ -500,16 +498,13 @@ void FUN_141c3f390(Object* apArg1)
 }   // namespace f4m_141c3f390
 
 // @f4 0x141c3f460
-namespace f4m_141c3f460 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c3e4c0();
-
-void FUN_141c3f460(void)
+namespace CreateNS_NiLookAtInterpolator {
+// src: PC_PDB_2019 0x141c3f460
+NiObject* Create()
 {
-    FUN_141c3e4c0();
-    return;
+    return NiLookAtInterpolator::CreateObject();
 }
-}   // namespace f4m_141c3f460
+}
 
 // @f4 0x141c3f470
 namespace f4m_141c3f470 {
@@ -690,70 +685,46 @@ long long FUN_141c3f630(C* self)
 }   // namespace f4m_141c3f630
 
 // @f4 0x141c3f640
-namespace f4m_141c3f640 {
-void FUN_141c2bd50();
-
-void FUN_141c3f640(void)
+// src: PC_PDB_2019 0x141c3f640
+bool NiLookAtInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& kValue)
 {
-    FUN_141c2bd50();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c3f640
 
 // @f4 0x141c3f650
-namespace f4m_141c3f650 {
-void FUN_141c2bd80();
-
-void FUN_141c3f650(void)
+// src: PC_PDB_2019 0x141c3f650
+bool NiLookAtInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
-    FUN_141c2bd80();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c3f650
 
 // @f4 0x141c3f660
-namespace f4m_141c3f660 {
-void FUN_141c2bd70();
-
-void FUN_141c3f660(void)
+// src: PC_PDB_2019 0x141c3f660
+bool NiLookAtInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
-    FUN_141c2bd70();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c3f660
 
 // @f4 0x141c3f670
-namespace f4m_141c3f670 {
-void FUN_141c2bd60();
-
-void FUN_141c3f670(void)
+// src: PC_PDB_2019 0x141c3f670
+bool NiLookAtInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
-    FUN_141c2bd60();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c3f670
 
 // @f4 0x141c3f680
-namespace f4m_141c3f680 {
-void FUN_141c2bd40();
-
-void FUN_141c3f680(void)
+// src: PC_PDB_2019 0x141c3f680
+bool NiLookAtInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
-    FUN_141c2bd40();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c3f680
 
 // @f4 0x141c3f800
-namespace f4m_141c3f800 {
-void FUN_141b94a50();
-
-void FUN_141c3f800(void)
+// src: PC_PDB_2019 0x141c3f800
+void NiMorphData::LinkObject(NiStream& stream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(stream);
 }
-}   // namespace f4m_141c3f800
 
 // @f4 0x141c3f810
 namespace f4m_141c3f810 {

@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BGSSceneActionDialogue.h"
+#include "SCENE_ACTION_TYPE.h"
 
 // @f4 0x140598010
 namespace f4m_140598010 {
@@ -790,14 +792,11 @@ void FUN_140598ae0_Object::FUN_140598ae0()
 }   // namespace f4m_140598ae0
 
 // @f4 0x140598b10
-namespace f4m_140598b10 {
-class BGSSceneActionDialogue;
-
-int FUN_140598b10(const BGSSceneActionDialogue*)
+// src: PC_PDB_2019 0x140598b10
+SCENE_ACTION_TYPE BGSSceneActionDialogue::GetActionType() const
 {
-    return 0;
+    return SAT_DIALOGUE;
 }
-}   // namespace f4m_140598b10
 
 // @f4 0x140598b20
 namespace f4m_140598b20 {

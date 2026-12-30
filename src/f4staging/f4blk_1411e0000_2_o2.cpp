@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "CombatAnimatedPath.h"
 
 // @f4 0x1411e2040
 namespace f4m_1411e2040 {
@@ -403,41 +404,29 @@ bool BSTTupleBGSWorldLocationFloatArray::SetSize(uint32_t newSize)
 }   // namespace f4m_1411e2560
 
 // @f4 0x1411e2640
-namespace f4m_1411e2640 {
-class CombatAnimatedPath;
-
-void FUN_1411e2640(CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2640
+void CombatAnimatedPath::SetupDestination()
 {
 }
-}   // namespace f4m_1411e2640
 
 // @f4 0x1411e2650
-namespace f4m_1411e2650 {
-class CombatAnimatedPath;
-
-void FUN_1411e2650(CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2650
+void CombatAnimatedPath::SetupRequest()
 {
 }
-}   // namespace f4m_1411e2650
 
 // @f4 0x1411e2760
-namespace f4m_1411e2760 {
-class CombatAnimatedPath;
-
-bool FUN_1411e2760(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2760
+bool CombatAnimatedPath::StartRequest()
 {
     return false;
 }
-}   // namespace f4m_1411e2760
 
 // @f4 0x1411e2770
-namespace f4m_1411e2770 {
-class CombatAnimatedPath;
-
-void FUN_1411e2770(CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e2770
+void CombatAnimatedPath::UpdateDestination()
 {
 }
-}   // namespace f4m_1411e2770
 
 // @f4 0x1411e2780
 namespace f4m_1411e2780 {

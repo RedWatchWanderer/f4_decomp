@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "TESDataHandler.h"
+#include "TESRegion.h"
+#include "TESRegionData.h"
+#include "TESRegionDataGrass.h"
 
 // @f4 0x14028c020
 namespace f4m_14028c020 {
@@ -166,45 +170,25 @@ void FUN_14028c1b0(Object* apArg1)
 }   // namespace f4m_14028c1b0
 
 // @f4 0x14028c1c0
-namespace f4m_14028c1c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FUN_14028c1c0(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x14028c1c0
+TESRegionDataList* TESRegion::GetRegionDataList()
+{
+    return pDataList;
 }
-}   // namespace f4m_14028c1c0
 
 // @f4 0x14028c1d0
-namespace f4m_14028c1d0 {
-struct Obj {
-    char m_pad_0x0[0x1018];
-    void* m_value;
-};
-
-void* FUN_14028c1d0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14028c1d0
+// src: PC_PDB_2019 0x14028c1d0
+TESRegionDataManager* TESDataHandler::GetRegionDataManager()
+{
+    return pRegionDataManager;
+}
 
 // @f4 0x14028c1e0
-namespace f4m_14028c1e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void* FUN_14028c1e0(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x14028c1e0
+BSSimpleList<TESRegionPointList*>* TESRegion::GetRegionPointLists() const
+{
+    return pPointLists;
 }
-}   // namespace f4m_14028c1e0
 
 // @f4 0x14028c1f0
 namespace f4m_14028c1f0 {
@@ -225,21 +209,11 @@ void FUN_14028c1f0(Object* apArg1)
 }   // namespace f4m_14028c1f0
 
 // @f4 0x14028c200
-namespace f4m_14028c200 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_14028c200(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x14028c200
+TESWorldSpace* TESRegion::GetWorldSpace() const
+{
+    return pWorldSpace;
 }
-}   // namespace f4m_14028c200
 
 // @f4 0x14028c210
 namespace f4m_14028c210 {
@@ -521,24 +495,17 @@ void* FUN_14028c530(PolymorphicObject* object, uint32_t flags)
 }   // namespace f4m_14028c530
 
 // @f4 0x14028c580
-namespace f4m_14028c580 {
-// Does nothing (an empty override or callback).
-void FUN_14028c580()
+// src: PC_PDB_2019 0x14028c580
+void TESRegionData::Initialize(TESRegion*)
 {
 }
-}   // namespace f4m_14028c580
 
 // @f4 0x14028c590
-namespace f4m_14028c590 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14028c590 {
-    uint8_t unknown0[8];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_14028c590(Owner_14028c590* p, bool value) { p->value = value; }
-}   // namespace f4m_14028c590
+// src: PC_PDB_2019 0x14028c590
+void TESRegionData::SetOverride(bool abNewOverride)
+{
+    bOverride = abNewOverride;
+}
 
 // @f4 0x14028c5a0
 namespace f4m_14028c5a0 {
@@ -741,14 +708,11 @@ Object* FUN_14028c980(Object* object, void* source)
 }   // namespace f4m_14028c980
 
 // @f4 0x14028cba0
-namespace f4m_14028cba0 {
-class TESRegionDataGrass;
-
-bool FUN_14028cba0(const TESRegionDataGrass*)
+// src: PC_PDB_2019 0x14028cba0
+bool TESRegionDataGrass::Validate() const
 {
     return true;
 }
-}   // namespace f4m_14028cba0
 
 // @f4 0x14028cbb0
 namespace f4m_14028cbb0 {
@@ -796,44 +760,25 @@ unsigned int FUN_14028cc30(const TESRegionDataGrass*)
 }   // namespace f4m_14028cc30
 
 // @f4 0x14028cc40
-namespace f4m_14028cc40 {
-struct Object_14028cc40
+// src: PC_PDB_2019 0x14028cc40
+TESRegionGrassObjectList* TESRegionDataGrass::GetObjectList()
 {
-    uint8_t unk00[0x10];
-    uint64_t value; // 0x10
-};
-
-// Returns the 64-bit field at offset 0x10.
-uint64_t FUN_14028cc40(const Object_14028cc40* object)
-{
-    return object->value;
+    return pObjects;
 }
-}   // namespace f4m_14028cc40
 
 // @f4 0x14028cc50
-namespace f4m_14028cc50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int FUN_14028cc50(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x14028cc50
+bool TESRegionData::GetOverride() const
+{
+    return bOverride;
 }
-}   // namespace f4m_14028cc50
 
 // @f4 0x14028cc60
-namespace f4m_14028cc60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
-};
-
-unsigned int FUN_14028cc60(UnkObject* self) {
-    return self->unk0A;
+// src: PC_PDB_2019 0x14028cc60
+unsigned char TESRegionData::GetPriority() const
+{
+    return cPriority;
 }
-}   // namespace f4m_14028cc60
 
 // @f4 0x14028cc70
 namespace f4m_14028cc70 {

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <new>
+#include "BShkbHkxDB_StreamAdaptor.h"
 
 // @f4 0x1414ae0b0
 namespace f4m_1414ae0b0 {
@@ -568,22 +569,13 @@ int32_t BShkbHkxDB::StreamAdaptor::FUN_1414ae7c0()
 }   // namespace f4m_1414ae7c0
 
 // @f4 0x1414ae7d0
-namespace f4m_1414ae7d0 {
-struct UnknownRecord
+namespace BShkbHkxDB {
+// src: PC_PDB_2019 0x1414ae7d0
+int StreamAdaptor::tell() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-int FUN_1414ae7d0(const UnknownRecord* record)
-{
-    return record->unk18;
+    return uiStreamPos;
 }
-}   // namespace f4m_1414ae7d0
+}
 
 // @f4 0x1414ae7e0
 namespace f4m_1414ae7e0 {

@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <intrin.h>
 #include <windows.h>
+#include "hkSkinnedMeshShape.h"
+#include "hkVariableTweakingHelper.h"
 
 // @f4 0x141def000
 namespace f4m_141def000 {
@@ -627,54 +629,49 @@ int BGSActionData::FUN_141def6d0() {
 }   // namespace f4m_141def6d0
 
 // @f4 0x141def6e0
-namespace f4m_141def6e0 {
-extern unsigned char DAT_14656d250[];
+extern const hkClass DAT_14656d250;   // hkVariableTweakingHelperClass
 
-void* FUN_141def6e0()
+// src: PC_PDB_2019 0x141def6e0
+const hkClass& hkVariableTweakingHelper::staticClass()
 {
     return DAT_14656d250;
 }
-}   // namespace f4m_141def6e0
 
 // @f4 0x141def6f0
-namespace f4m_141def6f0 {
-extern unsigned char DAT_14656d110[];
+extern const hkClass DAT_14656d110;   // hkVariableTweakingHelperBoolVariableInfoClass
 
-void* FUN_141def6f0()
+// src: PC_PDB_2019 0x141def6f0
+const hkClass& hkVariableTweakingHelper::BoolVariableInfo::staticClass()
 {
     return DAT_14656d110;
 }
-}   // namespace f4m_141def6f0
 
 // @f4 0x141def700
-namespace f4m_141def700 {
-extern unsigned char DAT_14656d160[];
+extern const hkClass DAT_14656d160;   // hkVariableTweakingHelperIntVariableInfoClass
 
-void* FUN_141def700()
+// src: PC_PDB_2019 0x141def700
+const hkClass& hkVariableTweakingHelper::IntVariableInfo::staticClass()
 {
     return DAT_14656d160;
 }
-}   // namespace f4m_141def700
 
 // @f4 0x141def710
-namespace f4m_141def710 {
-extern unsigned char DAT_14656d1b0[];
+extern const hkClass DAT_14656d1b0;   // hkVariableTweakingHelperRealVariableInfoClass
 
-void* FUN_141def710()
+// src: PC_PDB_2019 0x141def710
+const hkClass& hkVariableTweakingHelper::RealVariableInfo::staticClass()
 {
     return DAT_14656d1b0;
 }
-}   // namespace f4m_141def710
 
 // @f4 0x141def720
-namespace f4m_141def720 {
-extern unsigned char DAT_14656d200[];
+extern const hkClass DAT_14656d200;   // hkVariableTweakingHelperVector4VariableInfoClass
 
-void* FUN_141def720()
+// src: PC_PDB_2019 0x141def720
+const hkClass& hkVariableTweakingHelper::Vector4VariableInfo::staticClass()
 {
     return DAT_14656d200;
 }
-}   // namespace f4m_141def720
 
 // @f4 0x141def730
 namespace f4m_141def730 {
@@ -1390,44 +1387,40 @@ void * hkMeshTexture::RawBufferDescriptor::operator new(unsigned __int64, void *
 }   // namespace f4m_141defd30
 
 // @f4 0x141defd40
-namespace f4m_141defd40 {
-extern unsigned char DAT_14656d530[];
+extern const hkClass DAT_14656d530;   // hkSkinnedMeshShapeClass
 
-void* FUN_141defd40()
+// src: PC_PDB_2019 0x141defd40
+const hkClass& hkSkinnedMeshShape::staticClass()
 {
     return DAT_14656d530;
 }
-}   // namespace f4m_141defd40
 
 // @f4 0x141defd50
-namespace f4m_141defd50 {
-extern unsigned char DAT_14656d440[];
+extern const hkClass DAT_14656d440;   // hkSkinnedMeshShapeBoneSetClass
 
-void* FUN_141defd50()
+// src: PC_PDB_2019 0x141defd50
+const hkClass& hkSkinnedMeshShape::BoneSet::staticClass()
 {
     return DAT_14656d440;
 }
-}   // namespace f4m_141defd50
 
 // @f4 0x141defd60
-namespace f4m_141defd60 {
-extern unsigned char DAT_14656d490[];
+extern const hkClass DAT_14656d490;   // hkSkinnedMeshShapeBoneSectionClass
 
-void* FUN_141defd60()
+// src: PC_PDB_2019 0x141defd60
+const hkClass& hkSkinnedMeshShape::BoneSection::staticClass()
 {
     return DAT_14656d490;
 }
-}   // namespace f4m_141defd60
 
 // @f4 0x141defd70
-namespace f4m_141defd70 {
-extern unsigned char DAT_14656d4e0[];
+extern const hkClass DAT_14656d4e0;   // hkSkinnedMeshShapePartClass
 
-void* FUN_141defd70()
+// src: PC_PDB_2019 0x141defd70
+const hkClass& hkSkinnedMeshShape::Part::staticClass()
 {
     return DAT_14656d4e0;
 }
-}   // namespace f4m_141defd70
 
 // @f4 0x141defd80
 namespace f4m_141defd80 {

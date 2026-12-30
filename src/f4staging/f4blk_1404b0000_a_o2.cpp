@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSIMusicTrack.h"
 
 // @f4 0x1404ba100
 namespace f4m_1404ba100 {
@@ -174,9 +175,21 @@ void Owner::FUN_1404ba280()
 
 // @f4 0x1404ba2a0
 namespace f4m_1404ba2a0 {
-bool FUN_1404ba2a0(void*, uint32_t value2)
+enum CHUNK_ID
 {
-    return value2 == 0x43544943;
+    CITC_ID = 0x43544943,
+};   // only the values used here
+
+class BGSMusicTrack
+{
+public:
+    bool IsConditionChunk(CHUNK_ID aeChunk);
+};
+
+// src: PC_PDB_2019 0x1404ba2a0
+bool BGSMusicTrack::IsConditionChunk(CHUNK_ID aeChunk)
+{
+    return aeChunk == CITC_ID;
 }
 }   // namespace f4m_1404ba2a0
 
@@ -406,14 +419,11 @@ void* FUN_1404ba640(PolymorphicObject* object, uint32_t flags)
 }   // namespace f4m_1404ba640
 
 // @f4 0x1404ba690
-namespace f4m_1404ba690 {
-class BSIMusicTrack;
-
-bool FUN_1404ba690(const BSIMusicTrack*)
+// src: PC_PDB_2019 0x1404ba690
+bool BSIMusicTrack::TestCanPlay() const
 {
     return true;
 }
-}   // namespace f4m_1404ba690
 
 // @f4 0x1404ba6a0
 namespace f4m_1404ba6a0 {

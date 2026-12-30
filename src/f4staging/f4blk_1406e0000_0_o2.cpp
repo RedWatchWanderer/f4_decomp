@@ -757,12 +757,18 @@ FUN_1406e08e0_Id FUN_1406e08e0_Table::FUN_1406e08e0(uint32_t index) const
 
 // @f4 0x1406e0900
 namespace f4m_1406e0900 {
-void FUN_140e23040();
-
-void FUN_1406e0900(void)
+class ActorState
 {
-    FUN_140e23040();
-    return;
+public:
+    unsigned short GetMoveMode() const;
+protected:
+    unsigned short DoGetMoveMode() const;
+};
+
+// src: PC_PDB_2019 0x1406e0900
+unsigned short ActorState::GetMoveMode() const
+{
+    return DoGetMoveMode();
 }
 }   // namespace f4m_1406e0900
 

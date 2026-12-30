@@ -5,13 +5,13 @@
 #include <cstdint>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hknpSolverTask.h"
 
 // @f4 0x1418fe7b0
-namespace f4m_1418fe7b0 {
-void FUN_1418fe7b0()
+// src: PC_PDB_2019 0x1418fe7b0
+void hknpSolverTask::process()
 {
 }
-}   // namespace f4m_1418fe7b0
 
 // @f4 0x1418fe7c0
 namespace f4m_1418fe7c0 {

@@ -8,6 +8,8 @@
 #include <memory>
 #include <type_traits>
 #include <vector>
+#include "bnet_UgcContent.h"
+#include "bnet_VCCS_Price.h"
 
 // @f4 0x142570160
 namespace f4m_142570160 {
@@ -532,14 +534,13 @@ void* FUN_142570800(StandInStruct* obj)
 }   // namespace f4m_142570800
 
 // @f4 0x142570810
-namespace f4m_142570810 {
-struct Obj {
-    char m_pad_0x0[0x8734];
-    int m_value;
-};
-
-int FUN_142570810(Obj* self) { return self->m_value; }
-}   // namespace f4m_142570810
+namespace bnet {
+// src: PC_PDB_2019 0x142570810
+int UgcContent::GetCreationClubCatalogItemId() const
+{
+    return m_cc_catalogItemId;
+}
+}
 
 // @f4 0x142570820
 #pragma push_macro("BNET_ASSERT_MSG")
@@ -879,20 +880,15 @@ uint32_t FUN_142570e80(const void* self)
 }   // namespace f4m_142570e80
 
 // @f4 0x142570e90
-namespace f4m_142570e90 {
-struct FlagByteView142570e90
+namespace bnet {
+namespace VCCS {
+// src: PC_PDB_2019 0x142570e90
+bool Price::IsOnSale() const
 {
-    void *field00;
-    void *field08;
-    void *field10;
-    uint8_t value;
-};
-
-uint8_t FUN_142570e90(const FlagByteView142570e90 *object)
-{
-    return object->value;
+    return m_isOnSale;
 }
-}   // namespace f4m_142570e90
+}
+}
 
 // @f4 0x142570ea0
 namespace f4m_142570ea0 {

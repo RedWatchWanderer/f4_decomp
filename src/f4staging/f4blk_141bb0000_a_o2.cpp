@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <type_traits>
+#include "NiStream.h"
 
 // @f4 0x141bba070
 namespace f4m_141bba070 {
@@ -333,12 +334,10 @@ void FUN_141bba360()
 }   // namespace f4m_141bba360
 
 // @f4 0x141bba380
-namespace f4m_141bba380 {
-// Does nothing (an empty override or callback).
-void FUN_141bba380()
+// src: PC_PDB_2019 0x141bba380
+void NiStream::SetSearchPath(NiSearchPath*)
 {
 }
-}   // namespace f4m_141bba380
 
 // @f4 0x141bba390
 namespace f4m_141bba390 {

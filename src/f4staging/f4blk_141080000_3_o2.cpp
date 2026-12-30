@@ -2,6 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "CheckForHostileCasterFunctor.h"
+#include "CombatAimController.h"
+#include "CombatInventoryItemMagic.h"
+#include "CombatMagicCaster.h"
+#include "CombatMagicItemData.h"
+#include "CombatState.h"
 
 
 // @f4 0x141083010
@@ -40,17 +46,28 @@ uint32_t FUN_141083050() {
 namespace f4m_141083090 {
 extern uint32_t DAT_145ad8114, DAT_145ad8110;
 extern const char DAT_142d5d7c8[];
-uint32_t FUN_14108a550(const char* typeName);
 
+class CombatObjectBase {
+public:
+    static unsigned int GenerateClassType(const char* apClassName);
+};
+
+class CombatMagicCasterTargetEffect {
+public:
+    static unsigned int GetClassType();
+};
+
+// src: PC_PDB_2019 0x141083090
 // src: string CombatMagicCasterTargetEffect; caches the registered type ID.
-uint32_t FUN_141083090() {
+unsigned int CombatMagicCasterTargetEffect::GetClassType()
+{
     if (!(DAT_145ad8114 & 1)) {
         DAT_145ad8114 |= 1;
-        return DAT_145ad8110 = FUN_14108a550(DAT_142d5d7c8);
+        return DAT_145ad8110 = CombatObjectBase::GenerateClassType(DAT_142d5d7c8);
     }
     return DAT_145ad8110;
 }
-}   // namespace f4m_141083090
+} // namespace f4m_141083090
 
 // @f4 0x1410830d0
 namespace f4m_1410830d0 {
@@ -934,72 +951,39 @@ void* FUN_141083610(Self141083610* self) { return &self->value80; }
 }   // namespace f4m_141083610
 
 // @f4 0x141083620
-namespace f4m_141083620 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_141083620(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x141083620
+CombatController* CombatAimController::QCombatController() const
+{
+    return pCombatController;
 }
-}   // namespace f4m_141083620
 
 // @f4 0x141083630
-namespace f4m_141083630 {
-struct Self141083630 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x48
-float FUN_141083630(Self141083630* self)
+// src: PC_PDB_2019 0x141083630
+float CombatInventoryItemMagic::QCost() const
 {
-    return self->value;
+    return fCost;
 }
-}   // namespace f4m_141083630
 
 // @f4 0x141083640
-namespace f4m_141083640 {
-struct Obj {
-    char m_pad[0x40];
-    float m_value;
-};
-
-float FUN_141083640(Obj* self) { return self->m_value; }
-}   // namespace f4m_141083640
+// src: PC_PDB_2019 0x141083640
+float CombatInventoryItemMagic::QDuration() const
+{
+    return fDuration;
+}
 
 // @f4 0x141083650
-namespace f4m_141083650 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-};
-
-void* FUN_141083650(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x141083650
+EffectItem* CombatInventoryItemMagic::QEffect() const
+{
+    return pEffect;
 }
-}   // namespace f4m_141083650
 
 // @f4 0x141083660
-namespace f4m_141083660 {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
-};
-
-unsigned int FUN_141083660(UnkObject* self) {
-    return self->unk05;
+// src: PC_PDB_2019 0x141083660
+bool CheckForHostileCasterFunctor::QHostileCaster() const
+{
+    return bHostileCaster;
 }
-}   // namespace f4m_141083660
 
 // @f4 0x141083670
 namespace f4m_141083670 {
@@ -1054,27 +1038,18 @@ void* FUN_1410836b0(void* value)
 }   // namespace f4m_1410836b0
 
 // @f4 0x1410836c0
-namespace f4m_1410836c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_1410836c0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1410836c0
+const MagicItem* CombatMagicItemData::QMagic() const
+{
+    return pMagic;
 }
-}   // namespace f4m_1410836c0
 
 // @f4 0x1410836d0
-namespace f4m_1410836d0 {
-struct Obj {
-    char m_pad[0x44];
-    float m_value;
-};
-
-float FUN_1410836d0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1410836d0
+// src: PC_PDB_2019 0x1410836d0
+float CombatInventoryItemMagic::QMagnitude() const
+{
+    return fMagnitude;
+}
 
 // @f4 0x1410836e0
 namespace f4m_1410836e0 {
@@ -1093,19 +1068,11 @@ void* FUN_1410836e0(UnkObject* self) {
 }   // namespace f4m_1410836e0
 
 // @f4 0x1410836f0
-namespace f4m_1410836f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-unsigned int FUN_1410836f0(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1410836f0
+bool CombatState::QTargetDetected() const
+{
+    return bTargetDetected;
 }
-}   // namespace f4m_1410836f0
 
 // @f4 0x141083700
 namespace f4m_141083700 {
@@ -2317,12 +2284,10 @@ void FUN_141083fb0()
 }   // namespace f4m_141083fb0
 
 // @f4 0x141083fc0
-namespace f4m_141083fc0 {
-// Does nothing (an empty override or callback).
-void FUN_141083fc0()
+// src: PC_PDB_2019 0x141083fc0
+void CombatMagicCaster::Unequip(const CombatController*, const CombatInventoryItemMagic*)
 {
 }
-}   // namespace f4m_141083fc0
 
 // @f4 0x141083fd0
 namespace f4m_141083fd0 {

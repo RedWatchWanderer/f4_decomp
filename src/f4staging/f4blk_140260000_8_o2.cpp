@@ -9,20 +9,21 @@
 #include <time.h>
 
 // @f4 0x1402680a0
-namespace f4m_1402680a0 {
-extern uint8_t DAT_1436de368;
-extern uint8_t DAT_1458e11dd;
+extern bool DAT_1436de368;   // the value of the setting bNVFlexEnable
+extern bool DAT_1458e11dd;   // NVFlex::disabled
 
-bool FUN_1402680a0()
+namespace NVFlex {
+// src: PC_PDB_2019 0x1402680a0
+bool IsEnabled()
 {
-    if (DAT_1436de368 != 0) {
-        if (DAT_1458e11dd == 0) {
+    if (DAT_1436de368 != false) {
+        if (DAT_1458e11dd == false) {
             return true;
         }
     }
     return false;
 }
-}   // namespace f4m_1402680a0
+}
 
 // @f4 0x1402681b0
 namespace f4m_1402681b0 {

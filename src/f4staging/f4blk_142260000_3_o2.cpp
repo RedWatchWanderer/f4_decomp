@@ -1,19 +1,27 @@
 // src/f4staging/f4blk_142260000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Classes_fl_display_Stage.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
 
 
 // @f4 0x1422630a0
-namespace f4m_1422630a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142262fb0();
-
-void FUN_1422630a0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x1422630a0
+void Stage::setChildIndex(const Scaleform::GFx::AS3::Value& result, DisplayObject* child, long index)
 {
-    FUN_142262fb0();
-    return;
+    DisplayObjectContainer::setChildIndex(result, child, index);
 }
-}   // namespace f4m_1422630a0
+}
+}
+}
+}
+}
 
 // @f4 0x1422630b0
 namespace f4m_1422630b0 {
@@ -1833,14 +1841,22 @@ void Sprite::stopTouchDrag(const Value&, SInt32)
 }   // namespace f4m_142263b80
 
 // @f4 0x142263bb0
-namespace f4m_142263bb0 {
-// FUN_142263bb0: clears the byte pointed to by the second parameter.
-void FUN_142263bb0(int unused, uint8_t* value)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_display {
+// src: PC_PDB_2019 0x142263bb0
+void Stage::supportsOrientationChangeGet(bool& result)
 {
-    (void)unused;
-    *value = 0;
+    (void)this;
+    result = 0;
 }
-}   // namespace f4m_142263bb0
+}
+}
+}
+}
+}
 
 // @f4 0x142263bc0
 namespace f4m_142263bc0 {
@@ -2112,16 +2128,21 @@ void DisplayObjectContainer::swapChildrenAt(const Value& result, long index1, lo
 }   // namespace f4m_142263c70
 
 // @f4 0x142263d20
-namespace f4m_142263d20 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142263c70();
-
-void FUN_142263d20(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x142263d20
+void Stage::swapChildrenAt(const Scaleform::GFx::AS3::Value& result, long index1, long index2)
 {
-    FUN_142263c70();
-    return;
+    DisplayObjectContainer::swapChildrenAt(result, index1, index2);
 }
-}   // namespace f4m_142263d20
+}
+}
+}
+}
+}
 
 // @f4 0x142263da0
 namespace f4m_142263da0 {

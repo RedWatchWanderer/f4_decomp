@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "NiLinFloatKey.h"
 
 // @f4 0x141c4e100
 namespace f4m_141c4e100 {
@@ -538,13 +539,10 @@ void FUN_141c4efb0(void)
 }   // namespace f4m_141c4efb0
 
 // @f4 0x141c4efc0
-namespace f4m_141c4efc0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141c4efc0()
+// src: PC_PDB_2019 0x141c4efc0
+void NiLinFloatKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c4efc0
 
 // @f4 0x141c4efd0
 namespace f4m_141c4efd0 {

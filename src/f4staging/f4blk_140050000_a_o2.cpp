@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BGSMotorAction_FanMotor.h"
 
 // @f4 0x14005a020
 namespace f4m_14005a020 {
@@ -1007,11 +1008,13 @@ bool BGSMotorAction::Action::Detach(hknpBSWorld* apWorld)
 }   // namespace f4m_14005ab50
 
 // @f4 0x14005ac00
-namespace f4m_14005ac00 {
-// FUN_14005ac00: returns the constant 1.
-// src: reasoned â€” immediate-return shape.
-int FUN_14005ac00(void* self) { return 1; }
-}   // namespace f4m_14005ac00
+namespace BGSMotorAction {
+// src: PC_PDB_2019 0x14005ac00
+unsigned int FanMotor::GetType() const
+{
+    return 1;
+}
+}
 
 // @f4 0x14005ac10
 namespace f4m_14005ac10 {

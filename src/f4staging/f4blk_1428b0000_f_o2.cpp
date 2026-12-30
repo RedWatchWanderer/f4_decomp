@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "BSParticleShader.h"
 
 // @f4 0x1428bfc00
 namespace f4m_1428bfc00 {
@@ -131,16 +132,17 @@ void BSParticleShader::FUN_1428bfc00(ParticlePass* pass)
 }   // namespace f4m_1428bfc00
 
 // @f4 0x1428bfd40
-namespace f4m_1428bfd40 {
-const char* FUN_14291ba80(uint32_t kind);
-void FUN_1400431d0(char* buffer, uint32_t size, const char* format, ...);
+int BSsprintf(char*, unsigned __int64, const char*, ...);
 
-// Writes "Particle<name>" for the kind into the buffer.
-void FUN_1428bfd40(void* self, uint32_t kind, char* buffer, uint32_t size)
-{
-    FUN_1400431d0(buffer, size, "Particle%s", FUN_14291ba80(kind));
+namespace BSParticleShaderTechniques {
+const char* GetString(unsigned int);
 }
-}   // namespace f4m_1428bfd40
+
+// src: PC_PDB_2019 0x1428bfd40
+void BSParticleShader::GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer, unsigned int auiBufferSize)
+{
+    BSsprintf(apBuffer, auiBufferSize, "Particle%s", BSParticleShaderTechniques::GetString(auiTechniqueID));
+}
 
 // @f4 0x1428bfd90
 namespace f4m_1428bfd90 {

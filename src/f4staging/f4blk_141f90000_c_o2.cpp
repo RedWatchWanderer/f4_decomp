@@ -7,6 +7,8 @@
 #include "hkcdRay.h"
 #include <string.h>
 #include <intrin.h>
+#include "hknpVehicleLinearCastWheelCollide.h"
+#include "hknpVehicleWheelCollide.h"
 
 // @f4 0x141f9c050
 namespace f4m_141f9c050 {
@@ -30,36 +32,31 @@ void FUN_141f9c050(int64_t argument1,uint64_t argument2)
 }   // namespace f4m_141f9c050
 
 // @f4 0x141f9c0c0
-namespace f4m_141f9c0c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9c0c0() {
+// src: PC_PDB_2019 0x141f9c0c0
+void hknpVehicleLinearCastWheelCollide::addToWorld(hknpWorld* world)
+{
 }
-}   // namespace f4m_141f9c0c0
 
 // @f4 0x141f9c0d0
-namespace f4m_141f9c0d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9c0d0() {
+// src: PC_PDB_2019 0x141f9c0d0
+void hknpVehicleLinearCastWheelCollide::removeFromWorld()
+{
 }
-}   // namespace f4m_141f9c0d0
 
 // @f4 0x141f9c0e0
-namespace f4m_141f9c0e0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9c0e0() {
+// src: PC_PDB_2019 0x141f9c0e0
+void hknpVehicleLinearCastWheelCollide::setCollisionFilterInfo(unsigned int filterInfo)
+{
 }
-}   // namespace f4m_141f9c0e0
 
 // @f4 0x141f9c0f0
-namespace f4m_141f9c0f0 {
-void FUN_141f9c100();
-
-void FUN_141f9c0f0(void)
+// src: PC_PDB_2019 0x141f9c0f0
+void hknpVehicleLinearCastWheelCollide::wheelCollideCallback(
+    const hknpVehicleInstance* vehicle, unsigned char wheelIndex,
+    hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo)
 {
-    FUN_141f9c100();
-    return;
+    centerWheelContactPoint(vehicle, wheelIndex, cdInfo);
 }
-}   // namespace f4m_141f9c0f0
 
 // @f4 0x141f9c100
 namespace f4m_141f9c100 {

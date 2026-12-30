@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "MovementHandlerAgentStandard.h"
 
 // @f4 0x142551040
 namespace f4m_142551040 {
@@ -435,16 +436,18 @@ void* FUN_142551470()
 }   // namespace f4m_142551470
 
 // @f4 0x1425514d0
-namespace f4m_1425514d0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_1425514d0() { return 22; }
-}   // namespace f4m_1425514d0
+// src: PC_PDB_2019 0x1425514d0
+unsigned char MovementHandlerAgentStandard::GetAgentSaveType() const
+{
+    return 22;
+}
 
 // @f4 0x1425514e0
-namespace f4m_1425514e0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_1425514e0() { return 22; }
-}   // namespace f4m_1425514e0
+// src: PC_PDB_2019 0x1425514e0
+unsigned char MovementHandlerAgentStandard::QClassAgentSaveType()
+{
+    return 22;
+}
 
 // @f4 0x1425514f0
 namespace f4m_1425514f0 {
@@ -494,14 +497,11 @@ void FUN_142551510(BSTArray_142551510* self)
 }   // namespace f4m_142551510
 
 // @f4 0x142551530
-namespace f4m_142551530 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    void* m_value;
-};
-
-void FUN_142551530(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_142551530
+// src: PC_PDB_2019 0x142551530
+void MovementHandlerAgentStandard::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
+{
+    pRegisterInterface = &arRegisterInterface;
+}
 
 // @f4 0x142551540
 namespace f4m_142551540 {

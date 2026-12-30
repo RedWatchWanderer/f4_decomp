@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "ISelectIdleFilter.h"
+#include "MovementSelectIdleUtils_SelectClosestIdleToPath.h"
 
 // @f4 0x1424f58f0
 namespace f4m_1424f58f0 {
@@ -503,31 +505,20 @@ bool IMovementQueryPathFollowing::FindPointOnPath(float afDistance, NiPoint3A& a
 }   // namespace f4m_1424f5df0
 
 // @f4 0x1424f5e30
-namespace f4m_1424f5e30 {
-class ISelectIdleFilter;
-
-bool FUN_1424f5e30(const ISelectIdleFilter*)
+// src: PC_PDB_2019 0x1424f5e30
+bool ISelectIdleFilter::QTweenabilityRequired() const
 {
     return true;
 }
-}   // namespace f4m_1424f5e30
 
 // @f4 0x1424f5e40
-namespace f4m_1424f5e40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
-};
-
-unsigned int FUN_1424f5e40(UnkObject* self) {
-    return self->unk25;
+namespace MovementSelectIdleUtils {
+// src: PC_PDB_2019 0x1424f5e40
+bool SelectClosestIdleToPath::QTweenabilityRequired() const
+{
+    return bTweenabilityRequired;
 }
-}   // namespace f4m_1424f5e40
+}
 
 // @f4 0x1424f5e50
 namespace f4m_1424f5e50 {

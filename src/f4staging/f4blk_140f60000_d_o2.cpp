@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "EnableCharacterBumperHandler.h"
+#include "KillMoveStartHandler.h"
+#include "TaskQueueInterface.h"
 
 // @f4 0x140f6d010
 namespace f4m_140f6d010 {
@@ -403,14 +406,11 @@ bool CameraShakeHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 }   // namespace f4m_140f6d250
 
 // @f4 0x140f6d360
-namespace f4m_140f6d360 {
-class KillMoveStartHandler;
-
-bool FUN_140f6d360(const KillMoveStartHandler*)
+// src: PC_PDB_2019 0x140f6d360
+bool KillMoveStartHandler::executeHandler(Actor&, const BSFixedString&)
 {
     return true;
 }
-}   // namespace f4m_140f6d360
 
 // @f4 0x140f6d370
 namespace f4m_140f6d370 {
@@ -795,16 +795,15 @@ bool ExecuteHandler(NPCDetachHandler* handler, Actor& actor, const BSFixedString
 }   // namespace f4m_140f6de80
 
 // @f4 0x140f6dea0
-namespace f4m_140f6dea0 {
-extern void* DAT_145ac64f0;
-void FUN_140d5ab40(void* manager, void* argument, bool flag);
+class TaskQueueInterface;
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
 
-bool FUN_140f6dea0(void* unused, void* argument)
+// src: PC_PDB_2019 0x140f6dea0
+bool EnableCharacterBumperHandler::executeHandler(Actor& arActor, const BSFixedString&)
 {
-    FUN_140d5ab40(DAT_145ac64f0, argument, true);
+    DAT_145ac64f0->QueueCharConBumperState(arActor, true);
     return true;
 }
-}   // namespace f4m_140f6dea0
 
 // @f4 0x140f6dec0
 namespace f4m_140f6dec0 {

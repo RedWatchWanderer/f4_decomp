@@ -159,48 +159,57 @@ void DispelEffect::Start()
 
 // @f4 0x140c5cc80
 namespace f4m_140c5cc80 {
-// FUN_140c5cc80: 173 bytes.
-// Allocates a 0xb8-byte object through the memory manager, constructs it with
-// the three given arguments, and returns it.  The allocation runs under the
-// engine's 0x5c memory context.
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActiveEffect;
 
 extern __declspec(thread) int DAT_146a8c9c0;
 
-extern MemoryManager DAT_1438cc980;      // MemoryManager singleton
-extern uint32_t DAT_1438cce00;           // MemoryManager::FlagsMemoryManager
-extern void FUN_141b0f450(MemoryManager* manager, uint32_t* flags);
-extern void* FUN_140c5ca40(void* object, void* owner, void* value, void* extra);
+extern MemoryManager DAT_1438cc980;
+extern uint32_t DAT_1438cce00;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* flags); // 0x141b0f450
+extern ActiveEffect* DualValueModifierEffect_ctor(void* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect); // 0x140c5ca40
 
-// Allocation context scope: stores the previous tag and restores it on exit.
-struct AllocationTagScope
+enum MEM_CONTEXT : int;
+
+struct AutoMemContext
 {
-    int previous;
+	MEM_CONTEXT iOldMemContext;
 
-    AllocationTagScope(int tag)
-    {
-        previous = DAT_146a8c9c0;
-        DAT_146a8c9c0 = tag;
-    }
+	AutoMemContext(int tag)
+	{
+		iOldMemContext = (MEM_CONTEXT)DAT_146a8c9c0;
+		DAT_146a8c9c0 = tag;
+	}
 
-    ~AllocationTagScope()
-    {
-        DAT_146a8c9c0 = previous;
-    }
+	~AutoMemContext()
+	{
+		DAT_146a8c9c0 = (int)iOldMemContext;
+	}
 };
 
-void* FUN_140c5cc80(void* owner, void* value, void* extra)
+class DualValueModifierEffect
 {
-    AllocationTagScope scope(0x5c);
+public:
+	// src: PC_PDB_2019 0x140c5cc80
+	static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 
-    if (DAT_1438cce00 != 2) {
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    }
+// src: PC_PDB_2019 0x140c5cc80
+ActiveEffect* DualValueModifierEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+	AutoMemContext tempMemContext34(0x5c);
 
-    void* memory = DAT_1438cc980.Allocate(0xb8, 0, false);
-    if (memory) {
-        memory = FUN_140c5ca40(memory, owner, value, extra);
-    }
+	if (DAT_1438cce00 != 2) {
+		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+	}
 
-    return memory;
+	void* memory = DAT_1438cc980.Allocate(0xb8, 0, false);
+	if (memory) {
+		memory = DualValueModifierEffect_ctor(memory, apCaster, apSpell, apEffect);
+	}
+
+	return (ActiveEffect*)memory;
 }
 }   // namespace f4m_140c5cc80

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "hkMemoryMeshTexture.h"
 
 // @f4 0x141df0060
 namespace f4m_141df0060 {
@@ -799,13 +800,11 @@ hkObj* target_141df0940(hkObj* self, uint32_t flags) {
 }   // namespace f4m_141df0940
 
 // @f4 0x141df09a0
-namespace f4m_141df09a0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_141df09a0()
+// src: PC_PDB_2019 0x141df09a0
+bool hkMemoryMeshTexture::isReadOnly() const
 {
     return false;
 }
-}   // namespace f4m_141df09a0
 
 // @f4 0x141df09b0
 namespace f4m_141df09b0 {

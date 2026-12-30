@@ -8,6 +8,9 @@
 #include <windows.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BGSMessage.h"
+#include "BGSMusicPaletteTrack.h"
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x1404b6000
 namespace f4m_1404b6000 {
@@ -557,25 +560,11 @@ size_t BSStringT<char, -1, DynamicMemoryManagementPol>::QByteLengthWithNull() co
 }   // namespace f4m_1404b6600
 
 // @f4 0x1404b6630
-namespace f4m_1404b6630 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
-};
-
-void* FUN_1404b6630(UnkObject* self) {
-    return self->unk50;
+// src: PC_PDB_2019 0x1404b6630
+TESQuest* BGSMessage::QOwnerQuest() const
+{
+    return pOwnerQuest;
 }
-}   // namespace f4m_1404b6630
 
 // @f4 0x1404b6640
 namespace f4m_1404b6640 {
@@ -742,19 +731,21 @@ void FUN_1404b6840(ItemList* list, NodeCallback callback, void* context)
 }   // namespace f4m_1404b6840
 
 // @f4 0x1404b68f0
-namespace f4m_1404b68f0 {
-extern int DAT_1459d9a60;
-void FUN_141b10470(void*, const char*, int, int);
+extern unsigned int DAT_1459d9a60;   // uiPaletteClassKey
 
-int FUN_1404b68f0()
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404b68f0
+unsigned int BGSMusicPaletteTrack::GetTrackTypeS()
 {
     if (DAT_1459d9a60 == 0)
     {
-        FUN_141b10470(&DAT_1459d9a60, "BGSMusicPaletteTrack", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9a60, "BGSMusicPaletteTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9a60;
 }
-}   // namespace f4m_1404b68f0
 
 // @f4 0x1404b6930
 namespace f4m_1404b6930 {

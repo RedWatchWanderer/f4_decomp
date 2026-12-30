@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "Script.h"
 
 // @f4 0x140503000
 namespace f4m_140503000 {
@@ -673,13 +674,13 @@ uintptr_t FUN_1405038b0(void*, void*, const void* input, void*, void*, void*, vo
 }   // namespace f4m_1405038b0
 
 // @f4 0x1405038f0
-namespace f4m_1405038f0 {
-// Always true (a trivial override).
-bool FUN_1405038f0()
+// src: PC_PDB_2019 0x1405038f0
+bool Script::AddAchievement(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405038f0
 
 // @f4 0x140503900
 namespace f4m_140503900 {
@@ -831,13 +832,13 @@ bool FUN_140503ab0(const SCRIPT_PARAMETER* parameters, const char* compiledParam
 }   // namespace f4m_140503ab0
 
 // @f4 0x140503b10
-namespace f4m_140503b10 {
-// Always true (a trivial override).
-bool FUN_140503b10()
+// src: PC_PDB_2019 0x140503b10
+bool Script::BeginTrace(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140503b10
 
 // @f4 0x140503b20
 namespace f4m_140503b20 {

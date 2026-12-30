@@ -6,24 +6,17 @@
 #include <stdint.h>
 #include <float.h>
 #include <string.h>
+#include "NiPSysEmitterCtlr.h"
+#include "NiPSysModifierCtlr.h"
+#include "NiStream.h"
 
 // @f4 0x141c5d0f0
-namespace f4m_141c5d0f0 {
-// NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
-// the link id of the visibility interpolator.
-
-struct NiPSysEmitterCtlr;
-struct NiStream;
-
-void FUN_141c64820(NiPSysEmitterCtlr* self, NiStream* stream);
-void FUN_141bb9fe0(NiStream* stream);
-
-void FUN_141c5d0f0(NiPSysEmitterCtlr* self, NiStream* stream)
+// src: PC_PDB_2019 0x141c5d0f0
+void NiPSysEmitterCtlr::LoadBinary(NiStream& kStream)
 {
-	FUN_141c64820(self, stream);
-	FUN_141bb9fe0(stream);
+    NiPSysModifierCtlr::LoadBinary(kStream);
+    kStream.ReadLinkID();
 }
-}   // namespace f4m_141c5d0f0
 
 // @f4 0x141c5d300
 namespace f4m_141c5d300 {
@@ -479,14 +472,11 @@ void NiPSysEmitterCtlr::ResetTimeExtrema()
 }   // namespace f4m_141c5df00
 
 // @f4 0x141c5df80
-namespace f4m_141c5df80 {
-class NiPSysEmitterCtlr;
-
-unsigned int FUN_141c5df80(const NiPSysEmitterCtlr*)
+// src: PC_PDB_2019 0x141c5df80
+unsigned short NiPSysEmitterCtlr::GetInterpolatorCount() const
 {
     return 0x2u;
 }
-}   // namespace f4m_141c5df80
 
 // @f4 0x141c5df90
 namespace f4m_141c5df90 {

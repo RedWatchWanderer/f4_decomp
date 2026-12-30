@@ -5,45 +5,68 @@
 #include <stdarg.h>
 #include <windows.h>
 #include <math.h>
+#include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_GlyphFitter.h"
+#include "Scaleform_Render_GlyphQueue.h"
+#include "Scaleform_Render_ImgBlurWrapperX.h"
+#include "Scaleform_Render_ImgBlurWrapperY.h"
+#include "Scaleform_Render_Rasterizer.h"
+#include "Scaleform_Render_StrokeScaler.h"
+#include "Scaleform_Render_TextMeshProvider.h"
 
 // @f4 0x142435010
-namespace f4m_142435010 {
-// Does nothing (an empty override or callback).
-void FUN_142435010()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435010
+void StrokeScaler::GetMesh(unsigned int, TessMesh*) const
 {
 }
-}   // namespace f4m_142435010
+}
+}
 
 // @f4 0x142435020
-namespace f4m_142435020 {
-// Returns zero.
-int FUN_142435020() { return 0; }
-}   // namespace f4m_142435020
-
-// @f4 0x142435030
-namespace f4m_142435030 {
-// Returns zero.
-int FUN_142435030() { return 0; }
-}   // namespace f4m_142435030
-
-// @f4 0x142435040
-namespace f4m_142435040 {
-// Stub that always reports zero.
-int FUN_142435040()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435020
+unsigned int StrokeScaler::GetMeshCount() const
 {
     return 0;
 }
-}   // namespace f4m_142435040
+}
+}
+
+// @f4 0x142435030
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435030
+unsigned int StrokeScaler::GetMeshTriangleCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
+
+// @f4 0x142435040
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435040
+unsigned int StrokeScaler::GetMeshVertexCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142435050
-namespace f4m_142435050 {
-struct Obj {
-    char m_pad[0x2a8];
-    int m_value;
-};
-
-int FUN_142435050(Obj* self) { return self->m_value; }
-}   // namespace f4m_142435050
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435050
+int Rasterizer::GetMinX() const
+{
+    return MinX;
+}
+}
+}
 
 // @f4 0x142435060
 namespace f4m_142435060 {
@@ -377,22 +400,25 @@ unsigned int FUN_1424351c0(void* a_unused, const FlaggedWordRef_1424351c0& a_ref
 }   // namespace f4m_1424351c0
 
 // @f4 0x1424351d0
-namespace f4m_1424351d0 {
-// Does nothing (an empty override or callback).
-void FUN_1424351d0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424351d0
+void StrokeScaler::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
-}   // namespace f4m_1424351d0
+}
+}
 
 // @f4 0x1424351e0
-namespace f4m_1424351e0 {
-struct Obj {
-    char m_pad_0x0[0x108];
-    int m_value;
-};
-
-int FUN_1424351e0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1424351e0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424351e0
+int GlyphFitter::GetUnitsPerPixelY() const
+{
+    return UnitsPerPixelY;
+}
+}
+}
 
 // @f4 0x1424351f0
 namespace f4m_1424351f0 {
@@ -418,53 +444,48 @@ int Counter_1424351f0::FUN_1424351f0()
 }   // namespace f4m_1424351f0
 
 // @f4 0x142435250
-namespace f4m_142435250 {
-// Reports that no special handling is requested.
-int FUN_142435250()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435250
+unsigned int StrokeScaler::GetVertexCount() const
 {
     return 0;
 }
-}   // namespace f4m_142435250
+}
+}
 
 // @f4 0x142435260
-namespace f4m_142435260 {
-int FUN_142435260()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435260
+unsigned int StrokeScaler::GetVertices(TessMesh*, TessVertex*, unsigned int) const
 {
     return 0;
 }
-}   // namespace f4m_142435260
+}
+}
 
 // @f4 0x142435270
-namespace f4m_142435270 {
-struct Record_142435270
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435270
+unsigned int ImgBlurWrapperX::GetWidth() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-};
-int FUN_142435270(const Record_142435270* record)
-{
-    return record->unk14;
+    return W;
 }
-}   // namespace f4m_142435270
+}
+}
 
 // @f4 0x142435280
-namespace f4m_142435280 {
-struct Object_142435280
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435280
+unsigned int ImgBlurWrapperY::GetWidth() const
 {
-    uint8_t unk00[0x18];
-    uint32_t value; // 0x18
-};
-
-// Returns the 32-bit field at offset 0x18.
-uint32_t FUN_142435280(const Object_142435280* object)
-{
-    return object->value;
+    return H;
 }
-}   // namespace f4m_142435280
+}
+}
 
 // @f4 0x142435290
 namespace f4m_142435290 {
@@ -675,18 +696,17 @@ bool FUN_1424353d0(const uint64_t* self)
 }   // namespace f4m_1424353d0
 
 // @f4 0x1424353e0
-namespace f4m_1424353e0 {
-extern "C" {
-    int32_t FUN_14246c7b0(void* param_rcx);
-}
-
-bool FUN_1424353e0(void* param_rcx)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424353e0
+bool TextMeshProvider::IsInUse() const
 {
-    int32_t result = FUN_14246c7b0(param_rcx);
+    int32_t result = GetMeshUseStatus();
 
     return (result >= 4);
 }
-}   // namespace f4m_1424353e0
+}
+}
 
 // @f4 0x142435480
 namespace f4m_142435480 {
@@ -808,22 +828,15 @@ extern "C" void* FUN_142435500(Cls_142435500* self)
 }   // namespace f4m_142435500
 
 // @f4 0x142435560
-namespace f4m_142435560 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142435560
+void GlyphCache::MergeCacheSlots()
 {
-    uint8_t pad0[0x1098];
-    unsigned char m1098; // +0x1098
-};
-
-void FUN_1424746a0(void*);
-
-void FUN_142435560(Object* apArg1)
-{
-    FUN_1424746a0(&apArg1->m1098);
+    Queue.MergeEmptySlots();
 }
-}   // namespace f4m_142435560
+}
+}
 
 // @f4 0x142435570
 namespace f4m_142435570 {
@@ -901,30 +914,25 @@ void GlyphCache::OnBeginFrame()
 }   // namespace f4m_142435570
 
 // @f4 0x1424355c0
-namespace f4m_1424355c0 {
-// Does nothing (an empty override or callback).
-void FUN_1424355c0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424355c0
+void GlyphCache::OnEndFrame()
 {
 }
-}   // namespace f4m_1424355c0
+}
+}
 
 // @f4 0x1424355d0
-namespace f4m_1424355d0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424355d0
+void GlyphCache::PrintMemStats()
 {
-    uint8_t pad0[0x1098];
-    unsigned char m1098; // +0x1098
-};
-
-void FUN_142474880(void*);
-
-void FUN_1424355d0(Object* apArg1)
-{
-    FUN_142474880(&apArg1->m1098);
+    Queue.PrintMemStats();
 }
-}   // namespace f4m_1424355d0
+}
+}
 
 // @f4 0x1424355e0
 namespace f4m_1424355e0 {

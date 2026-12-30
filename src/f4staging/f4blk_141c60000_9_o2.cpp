@@ -5,18 +5,18 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPSysAirFieldModifier.h"
+#include "NiPSysAirFieldSpreadCtlr.h"
+#include "NiPSysModifierFloatCtlr.h"
 
 // @f4 0x141c699a0
-namespace f4m_141c699a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c68610();
-
-void FUN_141c699a0(void)
+namespace CreateNS_NiPSysAirFieldModifier {
+// src: PC_PDB_2019 0x141c699a0
+NiObject* Create()
 {
-    FUN_141c68610();
-    return;
+    return NiPSysAirFieldModifier::CreateObject();
 }
-}   // namespace f4m_141c699a0
+}
 
 // @f4 0x141c699d0
 namespace f4m_141c699d0 {
@@ -111,59 +111,39 @@ NiObject* FUN_141c69b00(NiPSysAirFieldSpreadCtlr* self, NiCloningProcess* clonin
 }   // namespace f4m_141c69b00
 
 // @f4 0x141c69be0
-namespace f4m_141c69be0 {
-void FUN_141c7fed0();
-
-void FUN_141c69be0(void)
+// src: PC_PDB_2019 0x141c69be0
+void NiPSysAirFieldSpreadCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c69be0
 
 // @f4 0x141c69bf0
-namespace f4m_141c69bf0 {
-void FUN_141c7ff10();
-
-void FUN_141c69bf0(void)
+// src: PC_PDB_2019 0x141c69bf0
+void NiPSysAirFieldSpreadCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c69bf0
 
 // @f4 0x141c69c00
-namespace f4m_141c69c00 {
-void FUN_141c7ffc0();
-
-void FUN_141c69c00(void)
+// src: PC_PDB_2019 0x141c69c00
+bool NiPSysAirFieldSpreadCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c69c00
 
 // @f4 0x141c69c10
-namespace f4m_141c69c10 {
-void FUN_141c7ffd0();
-
-void FUN_141c69c10(void)
+// src: PC_PDB_2019 0x141c69c10
+void NiPSysAirFieldSpreadCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c69c10
 
 // @f4 0x141c69c20
-namespace f4m_141c69c20 {
-void FUN_141c7ffe0();
-
-void FUN_141c69c20(void)
+// src: PC_PDB_2019 0x141c69c20
+bool NiPSysAirFieldSpreadCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c69c20
 
 // @f4 0x141c69ce0
 namespace f4m_141c69ce0 {
@@ -414,15 +394,13 @@ void NiPSysAirFieldSpreadCtlr::FUN_141c69de0(float& value) const
 }   // namespace f4m_141c69de0
 
 // @f4 0x141c69e40
-namespace f4m_141c69e40 {
-void FUN_141c69c30();
-
-void FUN_141c69e40(void)
+namespace CreateNS_NiPSysAirFieldSpreadCtlr {
+// src: PC_PDB_2019 0x141c69e40
+NiObject* Create()
 {
-    FUN_141c69c30();
-    return;
+    return NiPSysAirFieldSpreadCtlr::CreateObject();
 }
-}   // namespace f4m_141c69e40
+}
 
 // @f4 0x141c69e50
 namespace f4m_141c69e50 {

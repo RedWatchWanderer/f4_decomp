@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiPSysGravityModifier.h"
+#include "NiTimeController.h"
 
 // @f4 0x140736240
 namespace f4m_140736240 {
@@ -563,49 +565,25 @@ void BGSParticleObjectCloneTask::FUN_140736c80()
 }   // namespace f4m_140736c80
 
 // @f4 0x140736c90
-namespace f4m_140736c90 {
-// src: reasoned name - the owner of the float this accessor returns.
-class RateHolder
+// src: PC_PDB_2019 0x140736c90
+float NiTimeController::GetBeginKeyTime() const
 {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    float unk18;
-    float unk1C;
-};
-
-float FUN_140736c90(RateHolder* object)
-{
-    return object->unk1C;
+    return m_fLoKeyTime;
 }
-}   // namespace f4m_140736c90
 
 // @f4 0x140736ca0
-namespace f4m_140736ca0 {
-// Returns the float at offset 0x20 of the object, the ninth float slot.
-float FUN_140736ca0(float* fields)
+// src: PC_PDB_2019 0x140736ca0
+float NiTimeController::GetEndKeyTime() const
 {
-    return fields[8];
+    return m_fHiKeyTime;
 }
-}   // namespace f4m_140736ca0
 
 // @f4 0x140736cb0
-namespace f4m_140736cb0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_140736cb0(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x140736cb0
+NiAVObject* NiPSysGravityModifier::GetGravityObj() const
+{
+    return m_pkGravityObj;
 }
-}   // namespace f4m_140736cb0
 
 // @f4 0x140736cc0
 namespace f4m_140736cc0 {

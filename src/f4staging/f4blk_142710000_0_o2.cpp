@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSScript_Internal_NativeFunctionStub.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x142710070
 namespace f4m_142710070 {
@@ -390,26 +392,15 @@ Value_142710260 Object_142710260::FUN_142710260() const
 }   // namespace f4m_142710260
 
 // @f4 0x142710280
-namespace f4m_142710280 {
-// src: RTTI (the class is BSScript::Internal::NativeFunctionStub). Stand-in for
-// that class, which holds a word-sized value at offset 0x38.
-struct NativeFunctionStub {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-};
-
-// Returns the word-sized value at offset 0x38.
-uint16_t FUN_142710280(NativeFunctionStub* self)
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x142710280
+unsigned int NativeFunctionStub::GetParamCount() const
 {
-    return self->unk38;
+    return kDescTable.usParamCount;
 }
-}   // namespace f4m_142710280
+}
+}
 
 // @f4 0x142710290
 namespace f4m_142710290 {
@@ -481,29 +472,15 @@ bool GetIsNative(const NativeFunctionStub*)
 }   // namespace f4m_1427102b0
 
 // @f4 0x1427102c0
-namespace f4m_1427102c0 {
-// src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
-// for the wider part of that object, which holds a byte at offset 0x40.
-struct NativeFunctionStubBytes {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t unk3a;
-    uint32_t unk3c;
-    uint8_t unk40;
-};
-
-// Returns the byte at offset 0x40.
-uint8_t FUN_1427102c0(NativeFunctionStubBytes* self)
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x1427102c0
+bool NativeFunctionStub::GetIsStatic() const
 {
-    return self->unk40;
+    return bStatic;
 }
-}   // namespace f4m_1427102c0
+}
+}
 
 // @f4 0x1427102d0
 namespace f4m_1427102d0 {
@@ -572,17 +549,14 @@ void* FUN_142710300(UnkObject* self) {
 }   // namespace f4m_142710300
 
 // @f4 0x142710310
-namespace f4m_142710310 {
 namespace BSScript {
 namespace Internal {
-class NativeFunctionStub;
-}
-}
-
-void FUN_142710310(BSScript::Internal::NativeFunctionStub*)
+// src: PC_PDB_2019 0x142710310
+void NativeFunctionStub::InsertLocals(BSScript::StackFrame&) const
 {
 }
-}   // namespace f4m_142710310
+}
+}
 
 // @f4 0x142710320
 namespace f4m_142710320 {
@@ -742,40 +716,27 @@ const void* BGSProcedureRangeExecState::FUN_142710450() const
 }   // namespace f4m_142710450
 
 // @f4 0x142710460
-namespace f4m_142710460 {
-// Clears the result and returns false.
-bool FUN_142710460(void* unk1, void* unk2, float* result)
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x142710460
+bool NativeFunctionStub::TranslateIPToLineNumber(unsigned int, unsigned int& aruiLineNumber) const
 {
-    *result = 0.0f;
+    aruiLineNumber = 0.0f;
     return false;
 }
-}   // namespace f4m_142710460
+}
+}
 
 // @f4 0x142710560
-namespace f4m_142710560 {
-// src: RTTI (these are slots of BSScript::Internal::NativeFunctionStub). Stand-in
-// for the wider part of that object, which holds a flag byte at offset 0x41.
-struct NativeFunctionStubFlags {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-    uint16_t unk3a;
-    uint32_t unk3c;
-    uint8_t unk40;
-    uint8_t flag41;
-};
-
-// Returns the flag byte at offset 0x41.
-uint8_t FUN_142710560(NativeFunctionStubFlags* self)
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x142710560
+bool NativeFunctionStub::CanBeCalledFromTasklets() const
 {
-    return self->flag41;
+    return bCallableFromTasklets;
 }
-}   // namespace f4m_142710560
+}
+}
 
 // @f4 0x142710570
 namespace f4m_142710570 {

@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_Render_DDS_DDSFileImageSource.h"
+#include "Scaleform_Render_DDS_DDSHeaderInfo.h"
+#include "Scaleform_Render_DDS_FileReader.h"
+#include "Scaleform_Render_ImageFileFormat.h"
 
 // @f4 0x142420100
 namespace f4m_142420100 {
@@ -823,44 +827,30 @@ void FUN_142420750(BitWidths_142420750* self)
 }   // namespace f4m_142420750
 
 // @f4 0x142420ae0
-namespace f4m_142420ae0 {
-// Returns the fixed value 0x3; what the value means is not known yet.
-int FUN_142420ae0()
+namespace Scaleform {
+namespace Render {
+namespace DDS {
+// src: PC_PDB_2019 0x142420ae0
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
-    return 0x3;
+    return Scaleform::Render::ImageFile_DDS;
 }
-}   // namespace f4m_142420ae0
+}
+}
+}
 
 // @f4 0x142420af0
-namespace f4m_142420af0 {
-struct Record_142420af0
+namespace Scaleform {
+namespace Render {
+namespace DDS {
+// src: PC_PDB_2019 0x142420af0
+unsigned int DDSFileImageSource::GetMipmapCount() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-};
-int FUN_142420af0(const Record_142420af0* record)
-{
-    return record->unk4c;
+    return HeaderInfo.MipmapCount;
 }
-}   // namespace f4m_142420af0
+}
+}
+}
 
 // @f4 0x142420b00
 namespace f4m_142420b00 {

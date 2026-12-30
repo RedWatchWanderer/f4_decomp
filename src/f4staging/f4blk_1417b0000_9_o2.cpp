@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkRefCountedProperties.h"
 
 // @f4 0x1417b9c00
 namespace f4m_1417b9c00 {
@@ -49,14 +50,14 @@ void cleanupLoadedObjecthkCompressedMassProperties(void* p) {}
 }   // namespace f4m_1417b9d20
 
 // @f4 0x1417b9d30
-namespace f4m_1417b9d30 {
-extern unsigned char DAT_145b06e30[];
+class hkClass;
+extern const hkClass DAT_145b06e30;   // hkReferencedObjectClass
 
-void* FUN_1417b9d30()
+// src: PC_PDB_2019 0x1417b9d30
+const hkClass& hkReferencedObject::staticClass()
 {
     return DAT_145b06e30;
 }
-}   // namespace f4m_1417b9d30
 
 // @f4 0x1417b9d40
 namespace f4m_1417b9d40 {
@@ -107,24 +108,22 @@ void* FUN_1417b9d80(unsigned __int64 size, void* p)
 }   // namespace f4m_1417b9d80
 
 // @f4 0x1417b9d90
-namespace f4m_1417b9d90 {
-extern unsigned char DAT_145b06f00[];
+extern const hkClass DAT_145b06f00;   // hkRefCountedPropertiesClass
 
-void* FUN_1417b9d90()
+// src: PC_PDB_2019 0x1417b9d90
+const hkClass& hkRefCountedProperties::staticClass()
 {
     return DAT_145b06f00;
 }
-}   // namespace f4m_1417b9d90
 
 // @f4 0x1417b9da0
-namespace f4m_1417b9da0 {
-extern unsigned char DAT_145b06eb0[];
+extern const hkClass DAT_145b06eb0;   // hkRefCountedPropertiesEntryClass
 
-void* FUN_1417b9da0()
+// src: PC_PDB_2019 0x1417b9da0
+const hkClass& hkRefCountedProperties::Entry::staticClass()
 {
     return DAT_145b06eb0;
 }
-}   // namespace f4m_1417b9da0
 
 // @f4 0x1417b9db0
 namespace f4m_1417b9db0 {
@@ -229,9 +228,17 @@ void* FUN_1417b9e80(unsigned __int64 size, void* p)
 
 // @f4 0x1417b9e90
 namespace f4m_1417b9e90 {
-extern unsigned char DAT_145b06fa0[];
+class hkClass;
 
-void* FUN_1417b9e90()
+extern const hkClass DAT_145b06fa0;   // hknpShapeTypeClass
+
+struct hknpShapeType
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1417b9e90
+const hkClass& hknpShapeType::staticClass()
 {
     return DAT_145b06fa0;
 }
@@ -239,9 +246,17 @@ void* FUN_1417b9e90()
 
 // @f4 0x1417b9ea0
 namespace f4m_1417b9ea0 {
-extern unsigned char DAT_145b06f50[];
+class hkClass;
 
-void* FUN_1417b9ea0()
+extern const hkClass DAT_145b06f50;   // hknpCollisionDispatchTypeClass
+
+struct hknpCollisionDispatchType
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x1417b9ea0
+const hkClass& hknpCollisionDispatchType::staticClass()
 {
     return DAT_145b06f50;
 }

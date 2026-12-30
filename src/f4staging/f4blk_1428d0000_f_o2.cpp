@@ -27,10 +27,11 @@ const char* FUN_1428df010(uint32_t index)
 }   // namespace f4m_1428df010
 
 // @f4 0x1428df060
-namespace f4m_1428df060 {
-int FUN_1428df060(int type)
+namespace BSFaceCustomizationShaderPixelConstants {
+// src: PC_PDB_2019 0x1428df060
+unsigned int GetSize(unsigned int auiIndex, unsigned int auiTechnique)
 {
-    switch (type) {
+    switch (auiIndex) {
     case 0:
         return 1;
     case 1:
@@ -45,7 +46,7 @@ int FUN_1428df060(int type)
         return 0;
     }
 }
-}   // namespace f4m_1428df060
+}
 
 // @f4 0x1428df080
 namespace f4m_1428df080 {
@@ -80,22 +81,22 @@ void* FUN_1428df0d0(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst;
 }   // namespace f4m_1428df0d0
 
 // @f4 0x1428df0f0
-namespace f4m_1428df0f0 {
-// Returns the value it was given unchanged.
-int FUN_1428df0f0(int value)
+namespace BSFaceCustomizationShaderMacros {
+// src: PC_PDB_2019 0x1428df0f0
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_1428df0f0
+}
 
 // @f4 0x1428df100
-namespace f4m_1428df100 {
-// Returns the value it was given unchanged.
-int FUN_1428df100(int value)
+namespace BSFaceCustomizationShaderMacros {
+// src: PC_PDB_2019 0x1428df100
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_1428df100
+}
 
 // @f4 0x1428df110
 namespace f4m_1428df110 {
@@ -500,22 +501,24 @@ ShaderMacro* FUN_1428df5b0(unsigned flags, ShaderMacro* macros)
 }   // namespace f4m_1428df5b0
 
 // @f4 0x1428df990
-namespace f4m_1428df990 {
-uint32_t FUN_1428df990(uint32_t value)
+namespace BSEffectShaderMacros {
+// src: PC_PDB_2019 0x1428df990
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value & 0xb7ff1fff;
+    return auiID & 0xb7ff1fff;
 }
-}   // namespace f4m_1428df990
+}
 
 // @f4 0x1428df9a0
-namespace f4m_1428df9a0 {
-uint32_t FUN_1428df9a0(uint32_t flags)
+namespace BSEffectShaderMacros {
+// src: PC_PDB_2019 0x1428df9a0
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    if ((flags & 0x200) == 0)
-        flags &= 0xfffffffd;
-    return flags & 0xdffbffff;
+    if ((auiID & 0x200) == 0)
+        auiID &= 0xfffffffd;
+    return auiID & 0xdffbffff;
 }
-}   // namespace f4m_1428df9a0
+}
 
 // @f4 0x1428df9c0
 namespace f4m_1428df9c0 {
@@ -523,13 +526,13 @@ int FUN_1428df9c0(void* self) { return 27; }
 }   // namespace f4m_1428df9c0
 
 // @f4 0x1428df9d0
-namespace f4m_1428df9d0 {
 extern const char DAT_1430a0180[];
 
-// The name of slot index (0 "DistantTreeBlock", 1 "Depth").
-const char* FUN_1428df9d0(uint32_t index)
+namespace BSDistantTreeShaderTechniques {
+// src: PC_PDB_2019 0x1428df9d0
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "DistantTreeBlock";
     case 1:
@@ -537,7 +540,7 @@ const char* FUN_1428df9d0(uint32_t index)
     }
     return DAT_1430a0180;
 }
-}   // namespace f4m_1428df9d0
+}
 
 // @f4 0x1428dfa00
 namespace f4m_1428dfa00 {
@@ -583,13 +586,13 @@ int FUN_1428dfa80(uint32_t type)
 }   // namespace f4m_1428dfa80
 
 // @f4 0x1428dfad0
-namespace f4m_1428dfad0 {
 extern const char DAT_1430a0230[];
 
-// The name of constant index (0 "DiffuseColor", 1 "AmbientColor").
-const char* FUN_1428dfad0(uint32_t index)
+namespace BSDistantTreeShaderPixelConstants {
+// src: PC_PDB_2019 0x1428dfad0
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "DiffuseColor";
     case 1:
@@ -597,14 +600,14 @@ const char* FUN_1428dfad0(uint32_t index)
     }
     return DAT_1430a0230;
 }
-}   // namespace f4m_1428dfad0
+}
 
 // @f4 0x1428dfb00
-namespace f4m_1428dfb00 {
-// 1 for the values 0 and 1, 0 otherwise.
-uint32_t FUN_1428dfb00(uint32_t value)
+namespace BSDistantTreeShaderPixelConstants {
+// src: PC_PDB_2019 0x1428dfb00
+unsigned int GetSize(unsigned int auiIndex, unsigned int)
 {
-    switch (value) {
+    switch (auiIndex) {
     case 0:
         return 1;
     case 1:
@@ -612,7 +615,7 @@ uint32_t FUN_1428dfb00(uint32_t value)
     }
     return 0;
 }
-}   // namespace f4m_1428dfb00
+}
 
 // @f4 0x1428dfb20
 namespace f4m_1428dfb20 {
@@ -659,22 +662,22 @@ ShaderMacro* FUN_1428dfb40(uint32_t mode, ShaderMacro* macros)
 }   // namespace f4m_1428dfb40
 
 // @f4 0x1428dfb80
-namespace f4m_1428dfb80 {
-// Returns the value it was given unchanged.
-int FUN_1428dfb80(int value)
+namespace BSDistantTreeShaderMacros {
+// src: PC_PDB_2019 0x1428dfb80
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_1428dfb80
+}
 
 // @f4 0x1428dfb90
-namespace f4m_1428dfb90 {
-// Returns the value it was given unchanged.
-int FUN_1428dfb90(int value)
+namespace BSDistantTreeShaderMacros {
+// src: PC_PDB_2019 0x1428dfb90
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_1428dfb90
+}
 
 // @f4 0x1428dfba0
 namespace f4m_1428dfba0 {

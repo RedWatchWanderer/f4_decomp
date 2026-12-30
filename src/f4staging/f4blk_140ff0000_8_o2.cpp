@@ -7,6 +7,7 @@
 #include <new>
 #include <float.h>
 #include "NiRefObject.h"
+#include "CombatAimController.h"
 
 // @f4 0x140ff8030
 namespace f4m_140ff8030 {
@@ -1543,18 +1544,11 @@ void BSTTupleNiPoint3NiPoint3Array::Clear(bool freeMemory)
 }   // namespace f4m_140ff8b50
 
 // @f4 0x140ff8b80
-namespace f4m_140ff8b80 {
-struct Self140ff8b80 {
-    void* f0;
-    void* f1;
-    void* value;
-};
-
-void FUN_140ff8b80(Self140ff8b80* self)
+// src: PC_PDB_2019 0x140ff8b80
+void CombatAimController::ClearCombatController()
 {
-    self->value = nullptr;
+    pCombatController = NULL;
 }
-}   // namespace f4m_140ff8b80
 
 // @f4 0x140ff8b90
 namespace f4m_140ff8b90 {

@@ -8,6 +8,8 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "hknpCharacterContext.h"
+#include "hknpCharacterState.h"
 
 // @f4 0x1416a6060
 namespace f4m_1416a6060 {
@@ -68,24 +70,11 @@ hknpCharacterContext::~hknpCharacterContext() throw()
 }   // namespace f4m_1416a6060
 
 // @f4 0x1416a60d0
-namespace f4m_1416a60d0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1416a60d0
+hknpCharacterState::hknpCharacterStateType hknpCharacterContext::getState() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-};
-int FUN_1416a60d0(const UnknownRecord* record)
-{
-    return record->unk20;
+    return m_currentState;
 }
-}   // namespace f4m_1416a60d0
 
 // @f4 0x1416a60e0
 namespace f4m_1416a60e0 {

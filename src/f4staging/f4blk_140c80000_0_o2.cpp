@@ -7,123 +7,127 @@
 
 // @f4 0x140c80250
 namespace f4m_140c80250 {
-struct ShaderReferenceEffect;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+class NiRefObject;
+class ReferenceEffect;
+class ShaderReferenceEffect;
+class BSMagicShaderParticles;
 
-struct ShaderReferenceEffect
+class NiRefObject
 {
-    void* m0; // +0x0
-    uint8_t pad8[0x40];
-    unsigned char m48; // +0x48
-    uint8_t pad49[0x1f];
-    unsigned char m68; // +0x68
-    uint8_t pad69[0xf];
-    unsigned char m78; // +0x78
-    uint8_t pad79[0x7];
-    unsigned char m80; // +0x80
-    uint8_t pad81[0x17];
-    unsigned char m98; // +0x98
-    uint8_t pad99[0xf];
-    unsigned char ma8; // +0xa8
-    uint8_t pada9[0x7];
-    unsigned char mb0; // +0xb0
-    uint8_t padb1[0x1f];
-    Object5* md0; // +0xd0
-    Object4* md8; // +0xd8
-    Object3* me0; // +0xe0
-    uint8_t pade8[0x18];
-    Object2* m100; // +0x100
+public:
+	virtual void vf0();
+	virtual void DeleteThis();
+	int m_uiRefCount; // +0x8
 };
 
-struct Object2
+class ReferenceEffect
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+	virtual ~ReferenceEffect();
+	void Detach();
 };
 
-struct Object3
+class BSTArrayBase
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+	unsigned int iSize;
+	~BSTArrayBase();
 };
 
-struct Object4
+class BSTArrayHeapAllocator
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+	void* pBuffer;
+	unsigned int iAllocSize;
+	~BSTArrayHeapAllocator();
 };
 
-struct Object5
+class ShaderReferenceEffect
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+public:
+	virtual ~ShaderReferenceEffect();
+
+	char pad08[0x40];
+	unsigned char Particles; // +0x48
+	char pad49[0x1f];
+	unsigned char TextureRequestA; // +0x68
+	char pad69[0xf];
+	unsigned char TextureRequestABase; // +0x78
+	char pad79[0x7];
+	unsigned char AddOnObjects; // +0x80
+	char pad81[0x17];
+	unsigned char ModelHandlesA; // +0x98
+	char pad99[0xf];
+	unsigned char ModelHandlesABase; // +0xa8
+	char pada9[0x7];
+	unsigned char TargetArray; // +0xb0
+	char padb1[0x1f];
+	NiRefObject* spTextureShaderTexture; // +0xd0
+	NiRefObject* spTextureBlockOutTexture; // +0xd8
+	NiRefObject* spTexturePaletteTexture; // +0xe0
+	char pade8[0x18];
+	NiRefObject* spLastRootNode; // +0x100
 };
 
+class BSMagicShaderParticles
+{
+public:
+	~BSMagicShaderParticles();
+};
 
 extern unsigned char DAT_142d31ed8[];
-void* FUN_140173900(void*);
-void* FUN_1401cc5b0(void*);
-void* FUN_140304270(void*, unsigned char);
-void FUN_140c7bb40(void*);
-void* FUN_140c7c020(ShaderReferenceEffect*);
-void* FUN_140c829e0(void*, unsigned char);
-void* FUN_141b10fc0(void*);
-void* FUN_141b11250(void*);
+void FUN_140173900(void*); // BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::~BSTArray
+void FUN_140304270(void*, unsigned char); // BSTArray<...RHandleType...NiNode...> clear (abFreeMemory)
+void FUN_140c829e0(void*, unsigned char); // BSTArray<...texture tuple...> clear (abFreeMemory)
 
-void FUN_140c80250(ShaderReferenceEffect* apThis)
+// src: PC_PDB_2019 0x140c80250
+ShaderReferenceEffect::~ShaderReferenceEffect()
 {
-    apThis->m0 = DAT_142d31ed8;
-    FUN_140c7c020(apThis);
-    if (apThis->m100 != 0)
-    {
-        Object2* value2 = apThis->m100;
-        long count0 = _InterlockedDecrement((long*)&apThis->m100->m8);
-        if (count0 == 0)
-        {
-            value2->vf1();
-        }
-    }
-    if (apThis->me0 != 0)
-    {
-        Object3* value4 = apThis->me0;
-        if (_InterlockedDecrement((long*)&apThis->me0->m8) == 0)
-        {
-            value4->vf1();
-        }
-    }
-    if (apThis->md8 != 0)
-    {
-        Object4* value6 = apThis->md8;
-        if (_InterlockedDecrement((long*)&apThis->md8->m8) == 0)
-        {
-            value6->vf1();
-        }
-    }
-    if (apThis->md0 != 0)
-    {
-        Object5* value8 = apThis->md0;
-        if (_InterlockedDecrement((long*)&apThis->md0->m8) == 0)
-        {
-            value8->vf1();
-        }
-    }
-    FUN_140173900(&apThis->mb0);
-    FUN_140304270(&apThis->m98, 1);
-    FUN_141b10fc0(&apThis->ma8);
-    FUN_141b11250(&apThis->m98);
-    FUN_140173900(&apThis->m80);
-    FUN_140c829e0(&apThis->m68, 1);
-    FUN_141b10fc0(&apThis->m78);
-    FUN_141b11250(&apThis->m68);
-    FUN_1401cc5b0(&apThis->m48);
-    FUN_140c7bb40(apThis);
+	*(void**)this = DAT_142d31ed8;
+	reinterpret_cast<ReferenceEffect*>(this)->Detach();
+	if (this->spLastRootNode != 0)
+	{
+		NiRefObject* value2 = this->spLastRootNode;
+		long count0 = _InterlockedDecrement((long*)&this->spLastRootNode->m_uiRefCount);
+		if (count0 == 0)
+		{
+			value2->DeleteThis();
+		}
+	}
+	if (this->spTexturePaletteTexture != 0)
+	{
+		NiRefObject* value4 = this->spTexturePaletteTexture;
+		if (_InterlockedDecrement((long*)&this->spTexturePaletteTexture->m_uiRefCount) == 0)
+		{
+			value4->DeleteThis();
+		}
+	}
+	if (this->spTextureBlockOutTexture != 0)
+	{
+		NiRefObject* value6 = this->spTextureBlockOutTexture;
+		if (_InterlockedDecrement((long*)&this->spTextureBlockOutTexture->m_uiRefCount) == 0)
+		{
+			value6->DeleteThis();
+		}
+	}
+	if (this->spTextureShaderTexture != 0)
+	{
+		NiRefObject* value8 = this->spTextureShaderTexture;
+		if (_InterlockedDecrement((long*)&this->spTextureShaderTexture->m_uiRefCount) == 0)
+		{
+			value8->DeleteThis();
+		}
+	}
+	FUN_140173900(&this->TargetArray);
+	FUN_140304270(&this->ModelHandlesA, 1);
+	((BSTArrayBase*)&this->ModelHandlesABase)->~BSTArrayBase();
+	((BSTArrayHeapAllocator*)&this->ModelHandlesA)->~BSTArrayHeapAllocator();
+	FUN_140173900(&this->AddOnObjects);
+	FUN_140c829e0(&this->TextureRequestA, 1);
+	((BSTArrayBase*)&this->TextureRequestABase)->~BSTArrayBase();
+	((BSTArrayHeapAllocator*)&this->TextureRequestA)->~BSTArrayHeapAllocator();
+	((BSMagicShaderParticles*)&this->Particles)->~BSMagicShaderParticles();
+	reinterpret_cast<ReferenceEffect*>(this)->ReferenceEffect::~ReferenceEffect();
 }
 }   // namespace f4m_140c80250
 
@@ -334,435 +338,445 @@ bool ShaderReferenceEffect::Init() throw() {
 // @f4 0x140c80ae0
 namespace f4m_140c80ae0 {
 struct ShaderReferenceEffect;
-struct Object2;
-struct Object3;
-struct Object4;
+class NiAVObject;
+class BSEffectShaderData;
+
+class BSMagicShaderParticles
+{
+public:
+	char pad00[0x10];
+	bool bHasData; // +0x10
+	char pad11[0xf];
+
+	void Remove();
+};
+
+class TESEffectShader
+{
+public:
+	void StopEffectShader(NiAVObject* apObject, BSEffectShaderData* apEffectShaderData);
+};
+
+class TESObjectREFR;
+
+class NiRefObject
+{
+public:
+	virtual void vf0();
+	virtual void DeleteThis();
+	int m_uiRefCount; // +0x8
+};
 
 struct ShaderReferenceEffect
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void* vf65();
-    uint8_t pad8[0x30];
-    int m38; // +0x38
-    uint8_t pad3c[0xc];
-    unsigned char m48; // +0x48
-    uint8_t pad49[0xf];
-    unsigned char m58; // +0x58
-    uint8_t pad59[0x97];
-    void* pEffectData; // +0xf0
-    void* pEffectShaderData; // +0xf8
-    uint8_t pad100[0x18];
-    unsigned int uiFlags; // +0x118
+	virtual void vf0();
+	virtual void vf1();
+	virtual void vf2();
+	virtual void vf3();
+	virtual void vf4();
+	virtual void vf5();
+	virtual void vf6();
+	virtual void vf7();
+	virtual void vf8();
+	virtual void vf9();
+	virtual void vf10();
+	virtual void vf11();
+	virtual void vf12();
+	virtual void vf13();
+	virtual void vf14();
+	virtual void vf15();
+	virtual void vf16();
+	virtual void vf17();
+	virtual void vf18();
+	virtual void vf19();
+	virtual void vf20();
+	virtual void vf21();
+	virtual void vf22();
+	virtual void vf23();
+	virtual void vf24();
+	virtual void vf25();
+	virtual void vf26();
+	virtual void vf27();
+	virtual void vf28();
+	virtual void vf29();
+	virtual void vf30();
+	virtual void vf31();
+	virtual void vf32();
+	virtual void vf33();
+	virtual void vf34();
+	virtual void vf35();
+	virtual void vf36();
+	virtual void vf37();
+	virtual void vf38();
+	virtual void vf39();
+	virtual void vf40();
+	virtual void vf41();
+	virtual void vf42();
+	virtual void vf43();
+	virtual void vf44();
+	virtual void vf45();
+	virtual void vf46();
+	virtual void vf47();
+	virtual void vf48();
+	virtual void vf49();
+	virtual void vf50();
+	virtual void vf51();
+	virtual void vf52();
+	virtual void vf53();
+	virtual void vf54();
+	virtual void vf55();
+	virtual void vf56();
+	virtual void vf57();
+	virtual void vf58();
+	virtual void Suspend();
+	virtual void vf60();
+	virtual void vf61();
+	virtual void vf62();
+	virtual void vf63();
+	virtual void vf64();
+	virtual NiAVObject* GetAttachRoot();
+	char pad8[0x30];
+	unsigned int hTarget; // +0x38
+	char pad3c[0xc];
+	BSMagicShaderParticles Particles; // +0x48
+	char pad68[0x88];
+	TESEffectShader* pEffectData; // +0xf0
+	BSEffectShaderData* pEffectShaderData; // +0xf8
+	char pad100[0x18];
+	unsigned int uiFlags; // +0x118
 };
 
-struct Object2
+struct BSHandleRefObject
 {
-    uint8_t pad0[0x10];
-    unsigned int m10; // +0x10
+	char pad0[0x8];
+	int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct TESObjectREFR
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+	char pad0[0x10];
+	unsigned int m_uiObjectFlags; // +0x10
+	char pad14[0xc];
+	BSHandleRefObject refObject; // +0x20
 };
 
-struct Object4
+struct BSPointerHandleSmartPointer
 {
-    virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+	TESObjectREFR* ptr;
 };
 
+bool FUN_14000ac90(unsigned int* aHandle, BSPointerHandleSmartPointer& spSmartPointerOut); // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
 
-void* FUN_14000ac90(void*, void*);
-void* FUN_1401cc960(void*);
-void* FUN_140311cc0(void*, void*, void*);
-
-void FUN_140c80ae0(ShaderReferenceEffect* apThis)
+// src: PC_PDB_2019 0x140c80ae0
+void ShaderReferenceEffect::Suspend(void)
 {
-    Object2* tmp;
-    int tmp2;
-    if ((((uint8_t)(apThis->uiFlags >> 5) & 1)) == 0)
-    {
-        apThis->uiFlags = apThis->uiFlags | 0x20;
-        if (apThis->pEffectData != 0 && apThis->pEffectShaderData != 0)
-        {
-            int value2 = apThis->m38;
-            tmp = 0;
-            tmp2 = value2;
-            FUN_14000ac90(&tmp2, &tmp);
-            Object3* value9 = (Object3*)tmp;
-            if (tmp != 0)
-            {
-                void* value8 = tmp;
-                if ((((uint8_t)(tmp->m10 >> 11) & 1)) == 0)
-                {
-                    void* value7 = tmp;
-                    if ((((uint8_t)(tmp->m10 >> 5) & 1)) == 0)
-                    {
-                        void* value4 = tmp;
-                        void* result2 = apThis->vf65();
-                        FUN_140311cc0(apThis->pEffectData, result2, apThis->pEffectShaderData);
-                        value7 = value4;
-                    }
-                    value8 = value7;
-                }
-                value9 = (Object3*)value8;
-            }
-            if (apThis->m58 != 0)
-            {
-                FUN_1401cc960(&apThis->m48);
-            }
-            if (value9 != 0)
-            {
-                Object4* sub = (Object4*)&value9->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
-                {
-                    sub->vf1();
-                }
-            }
-        }
-    }
+	BSPointerHandleSmartPointer sptarget;
+	int handle;
+	if ((((unsigned char)(this->uiFlags >> 5) & 1)) == 0)
+	{
+		this->uiFlags = this->uiFlags | 0x20;
+		if (this->pEffectData != 0 && this->pEffectShaderData != 0)
+		{
+			unsigned int value2 = this->hTarget;
+			sptarget.ptr = 0;
+			handle = value2;
+			FUN_14000ac90((unsigned int*)&handle, sptarget);
+			TESObjectREFR* ref = sptarget.ptr;
+			if (sptarget.ptr != 0)
+			{
+				TESObjectREFR* value8 = sptarget.ptr;
+				if ((((unsigned char)(sptarget.ptr->m_uiObjectFlags >> 11) & 1)) == 0)
+				{
+					TESObjectREFR* value7 = sptarget.ptr;
+					if ((((unsigned char)(sptarget.ptr->m_uiObjectFlags >> 5) & 1)) == 0)
+					{
+						TESObjectREFR* value4 = sptarget.ptr;
+						NiAVObject* root = this->GetAttachRoot();
+						this->pEffectData->StopEffectShader(root, this->pEffectShaderData);
+						value7 = value4;
+					}
+					value8 = value7;
+				}
+				ref = value8;
+			}
+			if (this->Particles.bHasData != 0)
+			{
+				this->Particles.Remove();
+			}
+			if (ref != 0)
+			{
+				BSHandleRefObject* object = &ref->refObject;
+				long result5 = _InterlockedExchangeAdd((long*)&object->m_uiRefCount, -1);
+				if (((result5 - 1) & 0x3ff) == 0)
+				{
+					((NiRefObject*)object)->DeleteThis();
+				}
+			}
+		}
+	}
 }
 }   // namespace f4m_140c80ae0
 
 // @f4 0x140c80bd0
 namespace f4m_140c80bd0 {
-namespace {
-
-class SREBD0_Node;
-class SREBD0_AVObject {
+class NiNode;
+class NiAVObject {
 public:
-    virtual void n0();
-    virtual void n1();
-    virtual void n2();
-    virtual void n3();
-    virtual SREBD0_Node* GetAsSREBD0_Node();
+	virtual ~NiAVObject();
+	virtual void DeleteThis();
+	virtual const void* GetRTTI() const;
+	virtual NiNode* IsNode();
+	virtual const NiNode* IsNode() const;
 };
-class SREBD0_ShaderData;
-class SREBD0_Cell;
+class BSEffectShaderData;
+class TESObjectCELL;
+class TESObjectREFR;
 
-static __forceinline bool SREBD0_TestFlagBit(uint32_t value, uint32_t bit) { return (value >> bit) & 1; }
+static __forceinline bool TestFlagBit(unsigned int value, unsigned int bit) { return (value >> bit) & 1; }
 
-class SREBD0_HandleObj {
+class BSHandleRefObject {
 public:
-    virtual void Reserved0();
-    virtual void DeleteThis();
-    volatile long refCount;
+	virtual void Reserved0();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
 };
 
-class SREBD0_Refr {
+class TESObjectREFR {
 public:
-    char pad0[0x10];
-    uint32_t flags;
-    bool IsDeleted() const { return (flags >> 5) & 1; }
-    bool IsDisabled() const { return (flags >> 11) & 1; }
-    char pad1[0xc];
-    SREBD0_HandleObj refObject;
-    char pad2[0x88];
-    SREBD0_Cell* parentCell;
+	char pad0[0x10];
+	unsigned int uiFlags;
+	bool IsDeleted() const { return (uiFlags >> 5) & 1; }
+	bool IsDisabled() const { return (uiFlags >> 11) & 1; }
+	char pad1[0xc];
+	BSHandleRefObject refObject;
+	char pad2[0x88];
+	TESObjectCELL* pParentCell;
 };
 
-class SREBD0_EffectShader {
+struct EffectShaderData {
+	char pad[0xa4];
+	unsigned char ucBoneDepth;
+};
+
+class TESEffectShader {
 public:
-    char pad[0xf4];
-    uint8_t flagsByte;
-    uint32_t StartEffectShader(SREBD0_AVObject* target, SREBD0_ShaderData* data, bool unused);
+	char pad[0x50];
+	EffectShaderData Data;
 };
 
-class SREBD0_Particles {
+class BSMagicShaderParticles {
 public:
-    char pad[0x10];
-    bool active;
-    char padTail[0xf];
-    void Apply(SREBD0_Node* node, uint32_t flags);
+	char pad[0x10];
+	bool bHasData;
+	char padTail[0xf];
 };
 
-struct SREBD0_SmartRef {
-    SREBD0_Refr* ptr;
+struct BSPointerHandleSmartPointer {
+	TESObjectREFR* ptr;
 };
 
-bool __declspec(noalias) FUN_14000ac90(const uint32_t* handle, SREBD0_SmartRef& out);
-void FUN_1403e0090(SREBD0_Cell* cell, SREBD0_Refr* ref, bool a, bool b);
-void FUN_140311af0(SREBD0_EffectShader* shader, SREBD0_AVObject* target, SREBD0_ShaderData* data, bool unused);
-void FUN_1401cc790(SREBD0_Particles* particles, SREBD0_Node* node, uint32_t flags);
+bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer(const unsigned int* aHandle, BSPointerHandleSmartPointer& spSmartPointerOut); // 0x14000ac90
+void TESObjectCELL_AttachReference3D(TESObjectCELL* cell, TESObjectREFR* apRef, bool abOnTop, bool abQueueAttach); // 0x1403e0090
+void TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* apObject, BSEffectShaderData* apEffectShaderData, bool abBloodGeometry); // 0x140311af0
+void BSMagicShaderParticles_Apply(BSMagicShaderParticles* particles, NiNode* apNode, unsigned int auiBoneDepth); // 0x1401cc790
 
-class SREBD0_Base {
+class ReferenceEffect {
 public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void Resume();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual SREBD0_AVObject* GetRootNode();
+	virtual void vf0();
+	virtual void vf1();
+	virtual void vf2();
+	virtual void vf3();
+	virtual void vf4();
+	virtual void vf5();
+	virtual void vf6();
+	virtual void vf7();
+	virtual void vf8();
+	virtual void vf9();
+	virtual void vf10();
+	virtual void vf11();
+	virtual void vf12();
+	virtual void vf13();
+	virtual void vf14();
+	virtual void vf15();
+	virtual void vf16();
+	virtual void vf17();
+	virtual void vf18();
+	virtual void vf19();
+	virtual void vf20();
+	virtual void vf21();
+	virtual void vf22();
+	virtual void vf23();
+	virtual void vf24();
+	virtual void vf25();
+	virtual void vf26();
+	virtual void vf27();
+	virtual void vf28();
+	virtual void vf29();
+	virtual void vf30();
+	virtual void vf31();
+	virtual void vf32();
+	virtual void vf33();
+	virtual void vf34();
+	virtual void vf35();
+	virtual void vf36();
+	virtual void vf37();
+	virtual void vf38();
+	virtual void vf39();
+	virtual void vf40();
+	virtual void vf41();
+	virtual void vf42();
+	virtual void vf43();
+	virtual void vf44();
+	virtual void vf45();
+	virtual void vf46();
+	virtual void vf47();
+	virtual void vf48();
+	virtual void vf49();
+	virtual void vf50();
+	virtual void vf51();
+	virtual void vf52();
+	virtual void vf53();
+	virtual void vf54();
+	virtual void vf55();
+	virtual void vf56();
+	virtual void vf57();
+	virtual void vf58();
+	virtual void vf59();
+	virtual void Resume();
+	virtual void vf61();
+	virtual void vf62();
+	virtual void vf63();
+	virtual void vf64();
+	virtual NiAVObject* GetAttachRoot();
 
-    char pad0[0x30];
-    uint32_t hTarget;
-    char pad1[0xc];
+	char pad0[0x30];
+	unsigned int hTarget;
+	char pad1[0xc];
 };
 
-struct SREBD0_Owner : SREBD0_Base {
+struct ShaderReferenceEffect : ReferenceEffect {
+	BSMagicShaderParticles Particles;
+	char pad2[0x88];
+	TESEffectShader* pEffectData;
+	BSEffectShaderData* pEffectShaderData;
+	char pad3[0x18];
+	unsigned int uiFlags;
 
-    SREBD0_Particles Particles;
-    char pad2[0x88];
-    SREBD0_EffectShader* pEffectData;
-    SREBD0_ShaderData* pEffectShaderData;
-    char pad3[0x18];
-    uint32_t uiFlags;
+	virtual void Resume();
 };
 
 // src: PC_PDB_2019 0x140c80bd0
-void FUN_140c80bd0(SREBD0_Owner* self)
+void ShaderReferenceEffect::Resume(void)
 {
-    uint32_t flags = self->uiFlags;
-    if (!SREBD0_TestFlagBit(flags, 5))
-        return;
-    flags &= ~0x20u;
-    self->uiFlags = flags;
-    if (!self->pEffectData || !self->pEffectShaderData)
-        return;
+	unsigned int flags = this->uiFlags;
+	if (!TestFlagBit(flags, 5))
+		return;
+	flags &= ~0x20u;
+	this->uiFlags = flags;
+	if (!this->pEffectData || !this->pEffectShaderData)
+		return;
 
-    SREBD0_AVObject* root = self->GetRootNode();
-    SREBD0_SmartRef target = { 0 };
-    uint32_t handle = self->hTarget;
-    FUN_14000ac90(&handle, target);
-    SREBD0_Refr* ref = target.ptr;
-    if (ref && !ref->IsDisabled() && !ref->IsDeleted())
-        FUN_140311af0(self->pEffectData, root, self->pEffectShaderData, false);
+	NiAVObject* pattachRoot = this->GetAttachRoot();
+	BSPointerHandleSmartPointer sptarget = { 0 };
+	unsigned int handle = this->hTarget;
+	BSPointerHandleManagerInterface_GetSmartPointer(&handle, sptarget);
+	TESObjectREFR* ref = sptarget.ptr;
+	if (ref && !ref->IsDisabled() && !ref->IsDeleted())
+		TESEffectShader_StartEffectShader(this->pEffectData, pattachRoot, this->pEffectShaderData, false);
 
-    if (self->Particles.active && root) {
-        uint32_t shaderFlags = self->pEffectData->flagsByte;
-        FUN_1401cc790(&self->Particles, root->GetAsSREBD0_Node(), shaderFlags);
-        if (ref && ref->parentCell)
-            FUN_1403e0090(ref->parentCell, ref, false, true);
-    }
-    if (ref) {
-        SREBD0_HandleObj* object = &ref->refObject;
-        if (((_InterlockedExchangeAdd(&object->refCount, -1) - 1) & 0x3ff) == 0)
-            object->DeleteThis();
-    }
+	if (this->Particles.bHasData && pattachRoot) {
+		unsigned int shaderFlags = this->pEffectData->Data.ucBoneDepth;
+		BSMagicShaderParticles_Apply(&this->Particles, pattachRoot->IsNode(), shaderFlags);
+		if (ref && ref->pParentCell)
+			TESObjectCELL_AttachReference3D(ref->pParentCell, ref, false, true);
+	}
+	if (ref) {
+		BSHandleRefObject* object = &ref->refObject;
+		if (((_InterlockedExchangeAdd(&object->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
+			object->DeleteThis();
+	}
 }
-
-} // namespace
 }   // namespace f4m_140c80bd0
 
 // @f4 0x140c80f70
 namespace f4m_140c80f70 {
-struct Object;
-
-struct Object
+class BSMagicShaderParticles
 {
-    uint8_t pad0[0x48];
-    unsigned char m48; // +0x48
+public:
+	class NiNode* QParticleRoot() const;
 };
 
-void FUN_1401cca70(void*);
+class NiNode;
+class NiAVObject;
 
-void FUN_140c80f70(Object* apArg1)
+class ShaderReferenceEffect
 {
-    FUN_1401cca70(&apArg1->m48);
+public:
+	virtual NiAVObject* Get3D() const;
+
+	char pad08[0x40];
+	BSMagicShaderParticles Particles;
+};
+
+// src: PC_PDB_2019 0x140c80f70
+NiAVObject* ShaderReferenceEffect::Get3D() const
+{
+	return (NiAVObject*)this->Particles.QParticleRoot();
 }
 }   // namespace f4m_140c80f70
 
 // @f4 0x140c80f80
 namespace f4m_140c80f80 {
-class ChildObject {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void* GetTarget();
-};
+class NiAVObject;
+class ReferenceEffect;
 
-struct TargetOwner {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    ChildObject* child;   // 0x30
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unkA0;
-    void* unkA8;
-    void* unkB0;
-    void* unkB8;
-    void* unkC0;
-    void* unkC8;
-    void* unkD0;
-    void* unkD8;
-    void* unkE0;
-    void* unkE8;
-    void* unkF0;
-    void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    uint32_t flags;   // 0x118
-
-    bool IsDetached() const { return (flags >> 6) & 1; }
-
-    void* FUN_140c7c630();
-    void* FUN_140c80f80();
-};
-
-// The child's target if it has one; otherwise the owner's own lookup unless detached.
-void* TargetOwner::FUN_140c80f80()
+class ReferenceEffect
 {
-    void* result = child ? child->GetTarget() : 0;
-    if (!result && !IsDetached())
-        result = FUN_140c7c630();
-    return result;
+public:
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+	virtual void v03();
+	virtual void v04();
+	virtual void v05();
+	virtual void v06();
+	virtual void v07();
+	virtual void v08();
+	virtual void v09();
+	virtual void v10();
+	virtual void v11();
+	virtual void v12();
+	virtual void v13();
+	virtual void v14();
+	virtual NiAVObject* IsNiTriBasedGeom();
+};
+
+class ShaderReferenceEffect
+{
+public:
+	virtual NiAVObject* GetAttachRoot();
+
+	void* unk08;
+	void* unk10;
+	void* unk18;
+	void* unk20;
+	void* unk28;
+	ReferenceEffect* pController;   // 0x30
+	char pad38[0xe0];
+	unsigned int uiFlags;   // 0x118
+
+	bool IsDetached() const { return (uiFlags >> 6) & 1; }
+
+	NiAVObject* ReferenceEffect_GetAttachRoot(); // 0x140c7c630 ReferenceEffect::GetAttachRoot
+};
+
+// src: PC_PDB_2019 0x140c80f80
+NiAVObject* ShaderReferenceEffect::GetAttachRoot()
+{
+	NiAVObject* presult = this->pController ? this->pController->IsNiTriBasedGeom() : 0;
+	if (!presult && !this->IsDetached())
+		presult = this->ReferenceEffect_GetAttachRoot();
+	return presult;
 }
 }   // namespace f4m_140c80f80
 

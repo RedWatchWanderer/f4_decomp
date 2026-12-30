@@ -2,6 +2,25 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "hkMemoryResourceContainer.h"
+#include "hkMemoryResourceHandle.h"
+#include "hkMultiThreadCheck.h"
+#include "hkPlanarPrelude.h"
+#include "hkResourceBase.h"
+#include "hkResourceContainer.h"
+#include "hkResourceHandle.h"
+#include "hkSimpleProperty.h"
+#include "hkSimplePropertyValue.h"
+#include "hkSphere.h"
+#include "hkSweptTransformf.h"
+#include "hkTraceStream.h"
+#include "hkbAiControlControlData.h"
+#include "hkbAiControlControlDataBlendable.h"
+#include "hkbAiControlControlDataNonBlendable.h"
+#include "hkbDefaultMessageLog.h"
+#include "hkbFootIkControlData.h"
+#include "hkbFootIkGains.h"
+#include "hkpVelocityConstraintMotor.h"
 
 // @f4 0x141de8040
 namespace f4m_141de8040 {
@@ -1194,14 +1213,13 @@ void FUN_141de8a30() {
 }   // namespace f4m_141de8a30
 
 // @f4 0x141de8a40
-namespace f4m_141de8a40 {
-extern unsigned char DAT_146569ed0[];
+extern const hkClass DAT_146569ed0;   // hkMultiThreadCheckClass
 
-void* FUN_141de8a40()
+// src: PC_PDB_2019 0x141de8a40
+const hkClass& hkMultiThreadCheck::staticClass()
 {
     return DAT_146569ed0;
 }
-}   // namespace f4m_141de8a40
 
 // @f4 0x141de8a50
 namespace f4m_141de8a50 {
@@ -1211,34 +1229,31 @@ void FUN_141de8a50() {
 }   // namespace f4m_141de8a50
 
 // @f4 0x141de8a60
-namespace f4m_141de8a60 {
-extern unsigned char DAT_146569f70[];
+extern const hkClass DAT_146569f70;   // hkbAiControlControlDataBlendableClass
 
-void* FUN_141de8a60()
+// src: PC_PDB_2019 0x141de8a60
+const hkClass& hkbAiControlControlDataBlendable::staticClass()
 {
     return DAT_146569f70;
 }
-}   // namespace f4m_141de8a60
 
 // @f4 0x141de8a70
-namespace f4m_141de8a70 {
-extern unsigned char DAT_146569fc0[];
+extern const hkClass DAT_146569fc0;   // hkbAiControlControlDataNonBlendableClass
 
-void* FUN_141de8a70()
+// src: PC_PDB_2019 0x141de8a70
+const hkClass& hkbAiControlControlDataNonBlendable::staticClass()
 {
     return DAT_146569fc0;
 }
-}   // namespace f4m_141de8a70
 
 // @f4 0x141de8a80
-namespace f4m_141de8a80 {
-extern unsigned char DAT_146569f20[];
+extern const hkClass DAT_146569f20;   // hkbAiControlControlDataClass
 
-void* FUN_141de8a80()
+// src: PC_PDB_2019 0x141de8a80
+const hkClass& hkbAiControlControlData::staticClass()
 {
     return DAT_146569f20;
 }
-}   // namespace f4m_141de8a80
 
 // @f4 0x141de8a90
 namespace f4m_141de8a90 {
@@ -1359,24 +1374,24 @@ void* FUN_141de8b40(__int64, void* p)
 }   // namespace f4m_141de8b40
 
 // @f4 0x141de8b50
-namespace f4m_141de8b50 {
-extern unsigned char DAT_14656a010[];
+class hkClass;
+extern const hkClass DAT_14656a010;   // hkPackedVector3Class
 
-void* FUN_141de8b50()
+// src: PC_PDB_2019 0x141de8b50
+const hkClass& hkPackedVector3::staticClass()
 {
     return DAT_14656a010;
 }
-}   // namespace f4m_141de8b50
 
 // @f4 0x141de8b60
-namespace f4m_141de8b60 {
-extern unsigned char DAT_14656a060[];
+class hkClass;
+extern const hkClass DAT_14656a060;   // hkPackedVector8_3Class
 
-void* FUN_141de8b60()
+// src: PC_PDB_2019 0x141de8b60
+const hkClass& hkPackedVector8_3::staticClass()
 {
     return DAT_14656a060;
 }
-}   // namespace f4m_141de8b60
 
 // @f4 0x141de8b70
 namespace f4m_141de8b70 {
@@ -1393,14 +1408,14 @@ void FUN_141de8b80() {
 }   // namespace f4m_141de8b80
 
 // @f4 0x141de8b90
-namespace f4m_141de8b90 {
-extern unsigned char DAT_14656a0b0[];
+class hkClass;
+extern const hkClass DAT_14656a0b0;   // hkQTransformClass
 
-void* FUN_141de8b90()
+// src: PC_PDB_2019 0x141de8b90
+const hkClass& hkQTransform::staticClass()
 {
     return DAT_14656a0b0;
 }
-}   // namespace f4m_141de8b90
 
 // @f4 0x141de8ba0
 namespace f4m_141de8ba0 {
@@ -1458,14 +1473,14 @@ void * hkQTransform::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de8be0
 
 // @f4 0x141de8bf0
-namespace f4m_141de8bf0 {
-extern unsigned char DAT_14656a100[];
+class hkClass;
+extern const hkClass DAT_14656a100;   // hkQTransformfClass
 
-void* FUN_141de8bf0()
+// src: PC_PDB_2019 0x141de8bf0
+const hkClass& hkQTransformf::staticClass()
 {
     return DAT_14656a100;
 }
-}   // namespace f4m_141de8bf0
 
 // @f4 0x141de8c00
 namespace f4m_141de8c00 {
@@ -1496,9 +1511,18 @@ void * hkQTransformf::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x141de8c30
 namespace f4m_141de8c30 {
-extern unsigned char DAT_14656a150[];
+class hkClass;
 
-void* FUN_141de8c30()
+extern const hkClass DAT_14656a150;   // hkbContextClass
+
+class hkbContext
+{
+public:
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141de8c30
+const hkClass& hkbContext::staticClass()
 {
     return DAT_14656a150;
 }
@@ -1516,14 +1540,13 @@ void FUN_141de8c40(void)
 }   // namespace f4m_141de8c40
 
 // @f4 0x141de8c50
-namespace f4m_141de8c50 {
-extern unsigned char DAT_14656a1a0[];
+extern const hkClass DAT_14656a1a0;   // hkbDefaultMessageLogClass
 
-void* FUN_141de8c50()
+// src: PC_PDB_2019 0x141de8c50
+const hkClass& hkbDefaultMessageLog::staticClass()
 {
     return DAT_14656a1a0;
 }
-}   // namespace f4m_141de8c50
 
 // @f4 0x141de8c60
 namespace f4m_141de8c60 {
@@ -1567,24 +1590,22 @@ void * hkbDefaultMessageLog::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de8c90
 
 // @f4 0x141de8ca0
-namespace f4m_141de8ca0 {
-extern unsigned char DAT_14656a240[];
+extern const hkClass DAT_14656a240;   // hkSimplePropertyValueClass
 
-void* FUN_141de8ca0()
+// src: PC_PDB_2019 0x141de8ca0
+const hkClass& hkSimplePropertyValue::staticClass()
 {
     return DAT_14656a240;
 }
-}   // namespace f4m_141de8ca0
 
 // @f4 0x141de8cb0
-namespace f4m_141de8cb0 {
-extern unsigned char DAT_14656a1f0[];
+extern const hkClass DAT_14656a1f0;   // hkSimplePropertyClass
 
-void* FUN_141de8cb0()
+// src: PC_PDB_2019 0x141de8cb0
+const hkClass& hkSimpleProperty::staticClass()
 {
     return DAT_14656a1f0;
 }
-}   // namespace f4m_141de8cb0
 
 // @f4 0x141de8cc0
 namespace f4m_141de8cc0 {
@@ -1647,14 +1668,13 @@ void * hkSimpleProperty::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de8d10
 
 // @f4 0x141de8d20
-namespace f4m_141de8d20 {
-extern unsigned char DAT_14656a290[];
+extern const hkClass DAT_14656a290;   // hkSphereClass
 
-void* FUN_141de8d20()
+// src: PC_PDB_2019 0x141de8d20
+const hkClass& hkSphere::staticClass()
 {
     return DAT_14656a290;
 }
-}   // namespace f4m_141de8d20
 
 // @f4 0x141de8d30
 namespace f4m_141de8d30 {
@@ -1664,14 +1684,13 @@ void FUN_141de8d30() {
 }   // namespace f4m_141de8d30
 
 // @f4 0x141de8d40
-namespace f4m_141de8d40 {
-extern unsigned char DAT_14656a2e0[];
+extern const hkClass DAT_14656a2e0;   // hkSweptTransformfClass
 
-void* FUN_141de8d40()
+// src: PC_PDB_2019 0x141de8d40
+const hkClass& hkSweptTransformf::staticClass()
 {
     return DAT_14656a2e0;
 }
-}   // namespace f4m_141de8d40
 
 // @f4 0x141de8d50
 namespace f4m_141de8d50 {
@@ -1681,14 +1700,13 @@ void FUN_141de8d50() {
 }   // namespace f4m_141de8d50
 
 // @f4 0x141de8d60
-namespace f4m_141de8d60 {
-extern unsigned char DAT_14656a330[];
+extern const hkClass DAT_14656a330;   // hkTraceStreamTitleClass
 
-void* FUN_141de8d60()
+// src: PC_PDB_2019 0x141de8d60
+const hkClass& hkTraceStream::Title::staticClass()
 {
     return DAT_14656a330;
 }
-}   // namespace f4m_141de8d60
 
 // @f4 0x141de8d70
 namespace f4m_141de8d70 {
@@ -1698,14 +1716,13 @@ void FUN_141de8d70() {
 }   // namespace f4m_141de8d70
 
 // @f4 0x141de8d80
-namespace f4m_141de8d80 {
-extern unsigned char DAT_14656a380[];
+extern const hkClass DAT_14656a380;   // hkbFootIkControlDataClass
 
-void* FUN_141de8d80()
+// src: PC_PDB_2019 0x141de8d80
+const hkClass& hkbFootIkControlData::staticClass()
 {
     return DAT_14656a380;
 }
-}   // namespace f4m_141de8d80
 
 // @f4 0x141de8d90
 namespace f4m_141de8d90 {
@@ -1763,14 +1780,13 @@ void * hkbFootIkControlData::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de8dd0
 
 // @f4 0x141de8de0
-namespace f4m_141de8de0 {
-extern unsigned char DAT_14656a3d0[];
+extern const hkClass DAT_14656a3d0;   // hkpVelocityConstraintMotorClass
 
-void* FUN_141de8de0()
+// src: PC_PDB_2019 0x141de8de0
+const hkClass& hkpVelocityConstraintMotor::staticClass()
 {
     return DAT_14656a3d0;
 }
-}   // namespace f4m_141de8de0
 
 // @f4 0x141de8df0
 namespace f4m_141de8df0 {
@@ -1965,14 +1981,13 @@ void * hkUuid::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de8f50
 
 // @f4 0x141de8f60
-namespace f4m_141de8f60 {
-extern unsigned char DAT_14656a4a0[];
+extern const hkClass DAT_14656a4a0;   // hkbFootIkGainsClass
 
-void* FUN_141de8f60()
+// src: PC_PDB_2019 0x141de8f60
+const hkClass& hkbFootIkGains::staticClass()
 {
     return DAT_14656a4a0;
 }
-}   // namespace f4m_141de8f60
 
 // @f4 0x141de8f70
 namespace f4m_141de8f70 {
@@ -2002,61 +2017,56 @@ void * hkbFootIkGains::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141de8f90
 
 // @f4 0x141de8fa0
-namespace f4m_141de8fa0 {
-extern unsigned char DAT_14656a640[];
+extern const hkClass DAT_14656a640;   // hkResourceBaseClass
 
-void* FUN_141de8fa0()
+// src: PC_PDB_2019 0x141de8fa0
+const hkClass& hkResourceBase::staticClass()
 {
     return DAT_14656a640;
 }
-}   // namespace f4m_141de8fa0
 
 // @f4 0x141de8fb0
-namespace f4m_141de8fb0 {
-extern unsigned char DAT_14656a6e0[];
+extern const hkClass DAT_14656a6e0;   // hkResourceHandleClass
 
-void* FUN_141de8fb0()
+// src: PC_PDB_2019 0x141de8fb0
+const hkClass& hkResourceHandle::staticClass()
 {
     return DAT_14656a6e0;
 }
-}   // namespace f4m_141de8fb0
 
 // @f4 0x141de8fc0
-namespace f4m_141de8fc0 {
-extern unsigned char DAT_14656a690[];
+extern const hkClass DAT_14656a690;   // hkResourceContainerClass
 
-void* FUN_141de8fc0()
+// src: PC_PDB_2019 0x141de8fc0
+const hkClass& hkResourceContainer::staticClass()
 {
     return DAT_14656a690;
 }
-}   // namespace f4m_141de8fc0
 
 // @f4 0x141de8fd0
-namespace f4m_141de8fd0 {
-extern unsigned char DAT_14656a5c0[];
+extern const hkClass DAT_14656a5c0;   // hkMemoryResourceHandleClass
 
-void* FUN_141de8fd0()
+// src: PC_PDB_2019 0x141de8fd0
+const hkClass& hkMemoryResourceHandle::staticClass()
 {
     return DAT_14656a5c0;
 }
-}   // namespace f4m_141de8fd0
 
 // @f4 0x141de8fe0
-namespace f4m_141de8fe0 {
-extern unsigned char DAT_14656a570[];
+extern const hkClass DAT_14656a570;   // hkMemoryResourceHandleExternalLinkClass
 
-void* FUN_141de8fe0()
+// src: PC_PDB_2019 0x141de8fe0
+const hkClass& hkMemoryResourceHandle::ExternalLink::staticClass()
 {
     return DAT_14656a570;
 }
-}   // namespace f4m_141de8fe0
 
 // @f4 0x141de8ff0
-namespace f4m_141de8ff0 {
-extern unsigned char DAT_14656a4f0[];
+extern const hkClass DAT_14656a4f0;   // hkMemoryResourceContainerClass
 
-void* FUN_141de8ff0()
+// src: PC_PDB_2019 0x141de8ff0
+const hkClass& hkMemoryResourceContainer::staticClass()
 {
     return DAT_14656a4f0;
 }
-}   // namespace f4m_141de8ff0
+

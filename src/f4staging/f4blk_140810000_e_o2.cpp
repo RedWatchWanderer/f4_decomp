@@ -6,16 +6,31 @@
 
 // @f4 0x14081e050
 namespace f4m_14081e050 {
-// Does nothing (an empty override or callback).
-void FUN_14081e050()
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void EventSuccessfullyProcessed();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14081e050
+void IAnimationGraphManagerHolder::EventSuccessfullyProcessed()
 {
 }
 }   // namespace f4m_14081e050
 
 // @f4 0x14081e060
 namespace f4m_14081e060 {
-// Does nothing (an empty override or callback).
-void FUN_14081e060()
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void ModifyInitialAnimationStateImpl(bool);   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14081e060
+void IAnimationGraphManagerHolder::ModifyInitialAnimationStateImpl(bool)
 {
 }
 }   // namespace f4m_14081e060
@@ -90,9 +105,20 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraph(const BSStaticStringT<26
 
 // @f4 0x14081e0f0
 namespace f4m_14081e0f0 {
-class ExtraAnimGraphPreload;
+template <class T>
+class BSScrapArray;
+class NiAVObject;
 
-bool FUN_14081e0f0(const ExtraAnimGraphPreload*)
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>&) const;   // slot 6 in the game
+};
+
+// src: PC_PDB_2019 0x14081e0f0
+bool IAnimationGraphManagerHolder::PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>&) const
 {
     return false;
 }
@@ -100,9 +126,21 @@ bool FUN_14081e0f0(const ExtraAnimGraphPreload*)
 
 // @f4 0x14081e100
 namespace f4m_14081e100 {
-class ExtraAnimGraphPreload;
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+class BShkbAnimationGraph;
 
-bool FUN_14081e100(const ExtraAnimGraphPreload*)
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool InitializeAnimationGraphVariables(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const&) const;   // slot 8 in the game
+};
+
+// src: PC_PDB_2019 0x14081e100
+bool IAnimationGraphManagerHolder::InitializeAnimationGraphVariables(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const&) const
 {
     return true;
 }
@@ -110,9 +148,21 @@ bool FUN_14081e100(const ExtraAnimGraphPreload*)
 
 // @f4 0x14081e110
 namespace f4m_14081e110 {
-class ExtraAnimGraphPreload;
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+class BShkbAnimationGraph;
 
-bool FUN_14081e110(const ExtraAnimGraphPreload*)
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool SetupAnimEventSinks(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const&);   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x14081e110
+bool IAnimationGraphManagerHolder::SetupAnimEventSinks(BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return true;
 }
@@ -120,17 +170,39 @@ bool FUN_14081e110(const ExtraAnimGraphPreload*)
 
 // @f4 0x14081e120
 namespace f4m_14081e120 {
-// Does nothing (an empty override or callback).
-void FUN_14081e120()
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void DoFailedToLoadGraph() const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x14081e120
+void IAnimationGraphManagerHolder::DoFailedToLoadGraph() const
 {
 }
 }   // namespace f4m_14081e120
 
 // @f4 0x14081e130
 namespace f4m_14081e130 {
-class ExtraAnimGraphPreload;
+template <class T>
+class BSScrapArray;
+template <class T, class U>
+class BSTSmartPointer;
+class BSAnimationGraphChannel;
+struct BSTSmartPointerIntrusiveRefCount;
 
-bool FUN_14081e130(const ExtraAnimGraphPreload*)
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount> >&);   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x14081e130
+bool IAnimationGraphManagerHolder::CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount> >&)
 {
     return false;
 }
@@ -160,25 +232,58 @@ bool FUN_14081e140(void* owner, TargetHolder* holder, void* argument)
 
 // @f4 0x14081e160
 namespace f4m_14081e160 {
-// Does nothing (an empty override or callback).
-void FUN_14081e160()
+template <class T, class U>
+class BSTSmartPointer;
+class BSAnimationGraphManager;
+struct BSTSmartPointerIntrusiveRefCount;
+
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>&);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x14081e160
+void IAnimationGraphManagerHolder::PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>&)
 {
 }
 }   // namespace f4m_14081e160
 
 // @f4 0x14081e170
 namespace f4m_14081e170 {
-// Does nothing (an empty override or callback).
-void FUN_14081e170()
+template <class T, class U>
+class BSTSmartPointer;
+class BSAnimationGraphManager;
+struct BSTSmartPointerIntrusiveRefCount;
+
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void PostChangeAnimationManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&, BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x14081e170
+void IAnimationGraphManagerHolder::PostChangeAnimationManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&, BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
 }   // namespace f4m_14081e170
 
 // @f4 0x14081e180
 namespace f4m_14081e180 {
-class ExtraAnimGraphPreload;
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool ShouldUpdateAnimation() const;   // slot 14 in the game
+};
 
-bool FUN_14081e180(const ExtraAnimGraphPreload*)
+// src: PC_PDB_2019 0x14081e180
+bool IAnimationGraphManagerHolder::ShouldUpdateAnimation() const
 {
     return true;
 }
@@ -186,9 +291,16 @@ bool FUN_14081e180(const ExtraAnimGraphPreload*)
 
 // @f4 0x14081e190
 namespace f4m_14081e190 {
-class TESObjectREFR;
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual unsigned int GetGraphVariableCacheSize() const;   // slot 15 in the game
+};
 
-int FUN_14081e190(const TESObjectREFR*)
+// src: PC_PDB_2019 0x14081e190
+unsigned int IAnimationGraphManagerHolder::GetGraphVariableCacheSize() const
 {
     return 0;
 }
@@ -229,9 +341,16 @@ void FUN_14081e1c0(void)
 
 // @f4 0x14081e1d0
 namespace f4m_14081e1d0 {
-class ExtraAnimGraphPreload;
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, int& arOut) const;   // slot 18 in the game
+};
 
-bool FUN_14081e1d0(const ExtraAnimGraphPreload*)
+// src: PC_PDB_2019 0x14081e1d0
+bool IAnimationGraphManagerHolder::GetGraphVariableImpl(unsigned int aGraphVarId, int& arOut) const
 {
     return false;
 }
@@ -239,9 +358,16 @@ bool FUN_14081e1d0(const ExtraAnimGraphPreload*)
 
 // @f4 0x14081e1e0
 namespace f4m_14081e1e0 {
-class ExtraAnimGraphPreload;
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool& arOut) const;   // slot 17 in the game
+};
 
-bool FUN_14081e1e0(const ExtraAnimGraphPreload*)
+// src: PC_PDB_2019 0x14081e1e0
+bool IAnimationGraphManagerHolder::GetGraphVariableImpl(unsigned int aGraphVarId, bool& arOut) const
 {
     return false;
 }
@@ -249,9 +375,16 @@ bool FUN_14081e1e0(const ExtraAnimGraphPreload*)
 
 // @f4 0x14081e1f0
 namespace f4m_14081e1f0 {
-class ExtraAnimGraphPreload;
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, float& arOut) const;   // slot 16 in the game
+};
 
-bool FUN_14081e1f0(const ExtraAnimGraphPreload*)
+// src: PC_PDB_2019 0x14081e1f0
+bool IAnimationGraphManagerHolder::GetGraphVariableImpl(unsigned int aGraphVarId, float& arOut) const
 {
     return false;
 }
@@ -259,32 +392,84 @@ bool FUN_14081e1f0(const ExtraAnimGraphPreload*)
 
 // @f4 0x14081e200
 namespace f4m_14081e200 {
-// Does nothing (an empty override or callback).
-void FUN_14081e200()
+template <class T, class U>
+class BSTSmartPointer;
+class BSAnimationGraphManager;
+struct BSTSmartPointerIntrusiveRefCount;
+
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void PreUpdateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&) const;   // slot 22 in the game
+};
+
+// src: PC_PDB_2019 0x14081e200
+void IAnimationGraphManagerHolder::PreUpdateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&) const
 {
 }
 }   // namespace f4m_14081e200
 
 // @f4 0x14081e210
 namespace f4m_14081e210 {
-// Does nothing (an empty override or callback).
-void FUN_14081e210()
+template <class T, class U>
+class BSTSmartPointer;
+class BSAnimationGraphManager;
+struct BSTSmartPointerIntrusiveRefCount;
+
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void PostUpdateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&) const;   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x14081e210
+void IAnimationGraphManagerHolder::PostUpdateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&) const
 {
 }
 }   // namespace f4m_14081e210
 
 // @f4 0x14081e220
 namespace f4m_14081e220 {
-// Does nothing (an empty override or callback).
-void FUN_14081e220()
+template <class T, class U>
+class BSTSmartPointer;
+class BSAnimationGraphManager;
+struct BSTSmartPointerIntrusiveRefCount;
+
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void PreLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&);   // slot 24 in the game
+};
+
+// src: PC_PDB_2019 0x14081e220
+void IAnimationGraphManagerHolder::PreLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
 }   // namespace f4m_14081e220
 
 // @f4 0x14081e230
 namespace f4m_14081e230 {
-// Does nothing (an empty override or callback).
-void FUN_14081e230()
+template <class T, class U>
+class BSTSmartPointer;
+class BSAnimationGraphManager;
+struct BSTSmartPointerIntrusiveRefCount;
+
+class IAnimationGraphManagerHolder
+{
+protected:
+    virtual ~IAnimationGraphManagerHolder();
+private:
+    virtual void PostLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&);   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x14081e230
+void IAnimationGraphManagerHolder::PostLoadAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
 }   // namespace f4m_14081e230
@@ -731,8 +916,16 @@ void FUN_14081ead0(LockedObject_14081ead0* object)
 
 // @f4 0x14081eb10
 namespace f4m_14081eb10 {
-// Does nothing (an empty override or callback).
-void FUN_14081eb10()
+class IAnimationGraphManagerLoadingTask
+{
+public:
+    virtual ~IAnimationGraphManagerLoadingTask();
+private:
+    virtual void ReportTaskFinished();   // slot 23 in the game
+};
+
+// src: PC_PDB_2019 0x14081eb10
+void IAnimationGraphManagerLoadingTask::ReportTaskFinished()
 {
 }
 }   // namespace f4m_14081eb10

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFaceGenManager.h"
 
 // @f4 0x140678020
 namespace f4m_140678020 {
@@ -549,13 +550,15 @@ void CellLoader::FUN_140678a70() {
 }   // namespace f4m_140678a70
 
 // @f4 0x140678ae0
-namespace f4m_140678ae0 {
-extern void FUN_14066c770(bool flag);
-void FUN_140678ae0()
-{
-    FUN_14066c770(true);
+namespace BSFaceGenDB {
+void FlushReleases(bool abAllBuckets);
 }
-}   // namespace f4m_140678ae0
+
+// src: PC_PDB_2019 0x140678ae0
+void BSFaceGenManager::UnloadAllCachedFaceGenData()
+{
+    BSFaceGenDB::FlushReleases(true);
+}
 
 // @f4 0x140678af0
 namespace f4m_140678af0 {

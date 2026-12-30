@@ -8,6 +8,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "BSComputeShader.h"
+#include "BSMTAManager_MODE.h"
 
 // @f4 0x1428600e0
 namespace f4m_1428600e0 {
@@ -155,34 +157,36 @@ void FUN_142860300(unsigned __int64 auiArg0)
 }   // namespace f4m_142860300
 
 // @f4 0x142860370
-namespace f4m_142860370 {
-extern void* DAT_146723a28;
-void FUN_1428dd060(void*);
+class BSComputeShader;
+extern BSComputeShader* DAT_146723a28;   // BSDFDecals_Compute::pDFDecalCS
 
-void FUN_142860370()
+namespace BSDFDecals_Compute {
+// src: PC_PDB_2019 0x142860370
+void ReloadShaders()
 {
-    FUN_1428dd060(DAT_146723a28);
+    DAT_146723a28->FreeComputeShaders();
 }
-}   // namespace f4m_142860370
+}
 
 // @f4 0x142860390
-namespace f4m_142860390 {
-extern void* DAT_146723a28;
-void FUN_1428dd060(void*);
+class BSComputeShader;
+extern BSComputeShader* DAT_146723a28;   // BSDFDecals_Compute::pDFDecalCS
 
-void FUN_142860390()
+namespace BSDFDecals_Compute {
+// src: PC_PDB_2019 0x142860390
+void KillSDM()
 {
-    FUN_1428dd060(DAT_146723a28);
+    DAT_146723a28->FreeComputeShaders();
 }
-}   // namespace f4m_142860390
+}
 
 // @f4 0x1428603b0
-namespace f4m_1428603b0 {
-// Does nothing (an empty override or callback).
-void FUN_1428603b0()
+namespace BSDFDecals_Compute {
+// src: PC_PDB_2019 0x1428603b0
+void CompileShaders()
 {
 }
-}   // namespace f4m_1428603b0
+}
 
 // @f4 0x1428603c0
 namespace f4m_1428603c0 {
@@ -280,34 +284,36 @@ void FUN_1428604b0(unsigned __int64 auiArg0)
 }   // namespace f4m_1428604b0
 
 // @f4 0x142860520
-namespace f4m_142860520 {
-extern void* DAT_146723a30;
-void FUN_1428dd060(void*);
+class BSComputeShader;
+extern BSComputeShader* DAT_146723a30;   // BSSkinnedDecalCompute::pSkinnedDecalCS
 
-void FUN_142860520()
+namespace BSSkinnedDecalCompute {
+// src: PC_PDB_2019 0x142860520
+void ReloadShaders()
 {
-    FUN_1428dd060(DAT_146723a30);
+    DAT_146723a30->FreeComputeShaders();
 }
-}   // namespace f4m_142860520
+}
 
 // @f4 0x142860540
-namespace f4m_142860540 {
-extern void* DAT_146723a30;
-void FUN_1428dd060(void*);
+class BSComputeShader;
+extern BSComputeShader* DAT_146723a30;   // BSSkinnedDecalCompute::pSkinnedDecalCS
 
-void FUN_142860540()
+namespace BSSkinnedDecalCompute {
+// src: PC_PDB_2019 0x142860540
+void KillSDM()
 {
-    FUN_1428dd060(DAT_146723a30);
+    DAT_146723a30->FreeComputeShaders();
 }
-}   // namespace f4m_142860540
+}
 
 // @f4 0x142860560
-namespace f4m_142860560 {
-// Does nothing (an empty override or callback).
-void FUN_142860560()
+namespace BSSkinnedDecalCompute {
+// src: PC_PDB_2019 0x142860560
+void CompileShaders()
 {
 }
-}   // namespace f4m_142860560
+}
 
 // @f4 0x142860570
 namespace f4m_142860570 {
@@ -322,45 +328,48 @@ void FUN_142860570(char v)
 }   // namespace f4m_142860570
 
 // @f4 0x142860580
-namespace f4m_142860580 {
-extern uint8_t DAT_146723a40;
+extern bool DAT_146723a40;   // BSMTAManager::Enabled
 
-uint32_t FUN_142860580()
+namespace BSMTAManager {
+// src: PC_PDB_2019 0x142860580
+bool QEnabled()
 {
     return DAT_146723a40;
 }
-}   // namespace f4m_142860580
+}
 
 // @f4 0x142860590
-namespace f4m_142860590 {
-extern uint32_t DAT_146723a44;
+extern BSMTAManager::MODE DAT_146723a44;   // BSMTAManager::Mode
 
-bool FUN_142860590()
+namespace BSMTAManager {
+// src: PC_PDB_2019 0x142860590
+bool QIsCollecting()
 {
-    return DAT_146723a44 == 1;
+    return DAT_146723a44 == MODE_COLLECT;
 }
-}   // namespace f4m_142860590
+}
 
 // @f4 0x1428605b0
-namespace f4m_1428605b0 {
-extern uint32_t DAT_146723a44;
+extern BSMTAManager::MODE DAT_146723a44;   // BSMTAManager::Mode
 
-bool FUN_1428605b0()
+namespace BSMTAManager {
+// src: PC_PDB_2019 0x1428605b0
+bool QIsExecuting()
 {
-    return DAT_146723a44 == 2;
+    return DAT_146723a44 == MODE_EXECUTE;
 }
-}   // namespace f4m_1428605b0
+}
 
 // @f4 0x1428605d0
-namespace f4m_1428605d0 {
-extern int32_t DAT_146723a44;
+extern BSMTAManager::MODE DAT_146723a44;   // BSMTAManager::Mode
 
-// True when the global at 0x146723a44 is zero.
-bool FUN_1428605d0()
+namespace BSMTAManager {
+// src: PC_PDB_2019 0x1428605d0
+bool QIsIdle()
 {
-    return DAT_146723a44 == 0;
+    return DAT_146723a44 == MODE_IDLE;
 }
-}   // namespace f4m_1428605d0
+}
 
 // @f4 0x1428605f0
 namespace f4m_1428605f0 {

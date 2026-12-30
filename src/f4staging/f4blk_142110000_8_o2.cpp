@@ -3,15 +3,17 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "ScaleformFile_DBTraits.h"
+#include "Scaleform_MemoryFile.h"
 
 // @f4 0x1421180c0
-namespace f4m_1421180c0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421180c0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421180c0
+bool MemoryFile::Flush()
 {
     return true;
 }
-}   // namespace f4m_1421180c0
+}
 
 // @f4 0x1421180d0
 namespace f4m_1421180d0 {
@@ -409,13 +411,13 @@ void BSTIntrusiveRBTree<
 }   // namespace f4m_142118300
 
 // @f4 0x142118510
-namespace f4m_142118510 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142118510()
+namespace ScaleformFile {
+// src: PC_PDB_2019 0x142118510
+bool DBTraits::IsReleasable(const BSResource::ID&, FileData* const&)
 {
     return true;
 }
-}   // namespace f4m_142118510
+}
 
 // @f4 0x142118520
 namespace f4m_142118520 {
@@ -433,27 +435,22 @@ unsigned char Obj_142118520::FUN_142118520()
 }   // namespace f4m_142118520
 
 // @f4 0x142118530
-namespace f4m_142118530 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142118530()
+namespace Scaleform {
+// src: PC_PDB_2019 0x142118530
+bool MemoryFile::IsWritable()
 {
     return false;
 }
-}   // namespace f4m_142118530
+}
 
 // @f4 0x142118540
-namespace f4m_142118540 {
-struct Obj_142118540
+namespace Scaleform {
+// src: PC_PDB_2019 0x142118540
+__int64 MemoryFile::LGetLength()
 {
-    char pad[32];
-    int f;
-};
-
-__int64 FUN_142118540(Obj_142118540* p)
-{
-    return p->f;
+    return FileSize;
 }
-}   // namespace f4m_142118540
+}
 
 // @f4 0x142118550
 namespace f4m_142118550 {

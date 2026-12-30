@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CombatAimController.h"
+#include "CombatController.h"
 
 // @f4 0x140ff01f0
 namespace f4m_140ff01f0 {
@@ -205,46 +207,22 @@ void FUN_140ff0a80(Owner* self)
 }   // namespace f4m_140ff0a80
 
 // @f4 0x140ff0ab0
-namespace f4m_140ff0ab0 {
-class ForwardTarget;
-
-// src: reasoned layout from this function: the owner (a target at +0x10)
-struct ForwardOwner {
-    uint8_t unk00[0x10];
-    ForwardTarget* target;   // 10
-};
-
-void FUN_1408a00c0(ForwardTarget* target, ForwardOwner* owner);   // the target's handling of the owner
-
-// src: the function's name is not known. Passes the owner to its +0x10 target (FUN_1408a00c0) when it has one.
-void FUN_140ff0ab0(ForwardOwner* owner)
+// src: PC_PDB_2019 0x140ff0ab0
+void CombatAimController::Register()
 {
-    if (owner->target) {
-        FUN_1408a00c0(owner->target, owner);
+    if (pCombatController) {
+        pCombatController->AddAimController(this);
     }
 }
-}   // namespace f4m_140ff0ab0
 
 // @f4 0x140ff0ad0
-namespace f4m_140ff0ad0 {
-class ForwardTarget;
-
-// src: reasoned layout from this function: the owner (a target at +0x10)
-struct ForwardOwner {
-    uint8_t unk00[0x10];
-    ForwardTarget* target;   // 10
-};
-
-void FUN_1408a0170(ForwardTarget* target, ForwardOwner* owner);   // the target's handling of the owner
-
-// src: the function's name is not known. Passes the owner to its +0x10 target (FUN_1408a0170) when it has one.
-void FUN_140ff0ad0(ForwardOwner* owner)
+// src: PC_PDB_2019 0x140ff0ad0
+void CombatAimController::Unregister()
 {
-    if (owner->target) {
-        FUN_1408a0170(owner->target, owner);
+    if (pCombatController) {
+        pCombatController->RemoveAimController(this);
     }
 }
-}   // namespace f4m_140ff0ad0
 
 // @f4 0x140ff0af0
 namespace f4m_140ff0af0 {
@@ -596,14 +574,10 @@ void Component::FUN_140ff0d40(SaveStream* stream)
 }   // namespace f4m_140ff0d40
 
 // @f4 0x140ff0df0
-namespace f4m_140ff0df0 {
-class CombatAimController;
-
-// src: RTTI (slot 16 of CombatAimController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140ff0df0(CombatAimController* object)
+// src: PC_PDB_2019 0x140ff0df0
+void CombatAimController::FinishLoadGame(BGSLoadGameBuffer*)
 {
 }
-}   // namespace f4m_140ff0df0
 
 // @f4 0x140ff0e00
 namespace f4m_140ff0e00 {

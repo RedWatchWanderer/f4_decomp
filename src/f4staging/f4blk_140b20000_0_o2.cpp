@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSMod_Attachment_Mod.h"
+#include "ExamineMenu.h"
 
 // @f4 0x140b200e0
 namespace f4m_140b200e0 {
@@ -32,23 +34,17 @@ void FUN_140b200e0_Owner::FUN_140b200e0(bool on)
 }   // namespace f4m_140b200e0
 
 // @f4 0x140b20100
-namespace f4m_140b20100 {
-class CookingMenu;
-
-// src: RTTI (slot 61 of CookingMenu's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b20100(CookingMenu* object)
+// src: PC_PDB_2019 0x140b20100
+void ExamineMenu::ToggleItemEquipped()
 {
 }
-}   // namespace f4m_140b20100
 
 // @f4 0x140b20a60
-namespace f4m_140b20a60 {
-extern void FUN_1402f2ca0(unsigned int value);
-void FUN_140b20a60(const void* context, unsigned int value)
+// src: PC_PDB_2019 0x140b20a60
+const char* ExamineMenu::GetRankSuffix(unsigned int uirank)
 {
-    FUN_1402f2ca0(value);
+    return BGSMod::Attachment::Mod::GetRankSuffix(uirank);
 }
-}   // namespace f4m_140b20a60
 
 // @f4 0x140b20a70
 namespace f4m_140b20a70 {

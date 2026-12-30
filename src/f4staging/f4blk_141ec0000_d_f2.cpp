@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbBlendingTransitionEffect.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 
@@ -211,17 +212,9 @@ bool hkbBlendingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGraph)
 }   // namespace f4m_141ecd770
 
 // @f4 0x141ecd810
-namespace f4m_141ecd810 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkbBlendingTransitionEffect
+// src: PC_PDB_2019 0x141ecd810
+bool hkbBlendingTransitionEffect::hasToGeneratorBeenActivatedInThisFrame() const
 {
-    uint8_t unknown000[0x134];
-    float timeInTransition;
-};
-
-bool FUN_141ecd810(const hkbBlendingTransitionEffect* object)
-{
-    return object->timeInTransition == 0.0f;
+    return m_timeInTransition == 0.0f;
 }
-}   // namespace f4m_141ecd810
+

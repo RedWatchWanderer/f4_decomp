@@ -303,10 +303,26 @@ unsigned int FUN_141dd03d0(const Record_141dd03d0* record)
 
 // @f4 0x141dd03e0
 namespace f4m_141dd03e0 {
-// Answers whether the flag at offset 0x98 is set.
-bool FUN_141dd03e0(const char* object)
+class hkBool
 {
-    return object[0x98] != 0;
+public:
+    char m_bool;   // 0x0
+};
+
+class hclWorld
+{
+public:
+    virtual ~hclWorld();
+    bool _useLockedCache() const;
+
+    char pad08[0x90];
+    hkBool m_useLockedCache;   // 0x98
+};
+
+// src: PC_PDB_2019 0x141dd03e0
+bool hclWorld::_useLockedCache() const
+{
+    return m_useLockedCache.m_bool != 0;
 }
 }   // namespace f4m_141dd03e0
 

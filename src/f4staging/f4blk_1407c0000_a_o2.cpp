@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <type_traits>
+#include "BGSQueuedTerrainUpgrade.h"
+#include "BGSTerrainUpdateType_Type.h"
 
 // @f4 0x1407ca040
 namespace f4m_1407ca040 {
@@ -1091,14 +1093,11 @@ uint32_t BGSQueuedTerrainInitialLoad::FUN_1407ca910()
 }   // namespace f4m_1407ca910
 
 // @f4 0x1407ca920
-namespace f4m_1407ca920 {
-class BGSQueuedTerrainUpgrade;
-
-int FUN_1407ca920(const BGSQueuedTerrainUpgrade*)
+// src: PC_PDB_2019 0x1407ca920
+BGSTerrainUpdateType::Type BGSQueuedTerrainUpgrade::QUpdateType()
 {
-    return 0;
+    return BGSTerrainUpdateType::LAND_UPGRADE;
 }
-}   // namespace f4m_1407ca920
 
 // @f4 0x1407ca930
 namespace f4m_1407ca930 {

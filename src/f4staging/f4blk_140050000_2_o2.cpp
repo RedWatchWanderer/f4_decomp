@@ -5,6 +5,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "BGSMod_Template_Item.h"
+#include "BGSMod_Template_Items.h"
+#include "BSStreamer_ScrapAllocator.h"
 
 // @f4 0x140052060
 namespace f4m_140052060 {
@@ -595,12 +598,16 @@ void BGSMod_Template_ItemPtrArray::Clear(bool freeMemory)
 }   // namespace f4m_1400528a0
 
 // @f4 0x1400528d0
-namespace f4m_1400528d0 {
-// Does nothing (an empty override or callback).
-void FUN_1400528d0()
+class BaseFormComponent;
+
+namespace BGSMod {
+namespace Template {
+// src: PC_PDB_2019 0x1400528d0
+void Items::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_1400528d0
+}
+}
 
 // @f4 0x1400528e0
 namespace f4m_1400528e0 {
@@ -646,11 +653,15 @@ D* FUN_1400528f0(S* self, D* dst)
 }   // namespace f4m_1400528f0
 
 // @f4 0x140052960
-namespace f4m_140052960 {
-// FUN_140052960: returns the constant 0x544a424f.
-// src: reasoned â€” immediate-return shape.
-int FUN_140052960(void* self) { return 0x544a424f; }
-}   // namespace f4m_140052960
+namespace BGSMod {
+namespace Template {
+// src: PC_PDB_2019 0x140052960
+unsigned int Items::GetFormComponentType() const
+{
+    return 0x544a424f;
+}
+}
+}
 
 // @f4 0x140052970
 namespace f4m_140052970 {
@@ -815,30 +826,24 @@ bool FUN_140052a50(Self140052a50* self)
 }   // namespace f4m_140052a50
 
 // @f4 0x140052a60
-namespace f4m_140052a60 {
-// src: reasoned; reads the 32-bit field at 8.
-uint32_t FUN_140052a60(uint32_t const* self)
+namespace BSStreamer {
+// src: PC_PDB_2019 0x140052a60
+unsigned int ScrapAllocator::QMaxSize() const
 {
-    return self[2];
+    return uiSize;
 }
-}   // namespace f4m_140052a60
+}
 
 // @f4 0x140052a70
-namespace f4m_140052a70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-};
-
-unsigned int FUN_140052a70(UnkObject* self) {
-    return self->unk30;
+namespace BGSMod {
+namespace Template {
+// src: PC_PDB_2019 0x140052a70
+unsigned short Item::QParent() const
+{
+    return usParent;
 }
-}   // namespace f4m_140052a70
+}
+}
 
 // @f4 0x140052a80
 namespace f4m_140052a80 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+#include "CombatRange.h"
 
 // @f4 0x14101c0f0
 namespace f4m_14101c0f0 {
@@ -86,23 +87,17 @@ void* NavSearchNode::FUN_14101c0f0(const NavSrc* src, float arg3) {
 }   // namespace f4m_14101c0f0
 
 // @f4 0x14101c7f0
-namespace f4m_14101c7f0 {
-struct Data
+// src: PC_PDB_2019 0x14101c7f0
+float CombatRange::CalculateDistanceFromRangeSquared(float afDistanceSquared) const
 {
-    float unknown000;
-    float unknown004;
-};
-
-float FUN_14101c7f0(Data* object, float value)
-{
-    float first = object->unknown000;
+    float first = fMinRange;
     float firstSquared = first * first;
-    if (value < firstSquared)
-        return first - sqrtf(value);
-    float second = object->unknown004;
+    if (afDistanceSquared < firstSquared)
+        return first - sqrtf(afDistanceSquared);
+    float second = fMaxRange;
     float secondSquared = second * second;
-    if (value > secondSquared)
-        return sqrtf(value) - second;
+    if (afDistanceSquared > secondSquared)
+        return sqrtf(afDistanceSquared) - second;
     return 0.0f;
 }
-}   // namespace f4m_14101c7f0
+

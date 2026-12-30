@@ -3,15 +3,15 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "RealArrayView.h"
+#include "VariableIntArrayImplementation.h"
+#include "VecArrayImplementation.h"
 
 // @f4 0x1417d3010
-namespace f4m_1417d3010 {
-class RealArrayView;
-
-void FUN_1417d3010(RealArrayView*)
+// src: PC_PDB_2019 0x1417d3010
+void RealArrayView::clear()
 {
 }
-}   // namespace f4m_1417d3010
 
 // @f4 0x1417d3020
 namespace f4m_1417d3020 {
@@ -700,7 +700,18 @@ void Union::clearArray(hkTypeManager::Type* typeIn, Union* u, int n, unsigned in
 
 // @f4 0x1417d35e0
 namespace f4m_1417d35e0 {
-int FUN_1417d35e0()
+struct StructArrayImplementation
+{
+    struct Object
+    {
+        virtual ~Object();
+        virtual unsigned int createdDuringPatching() const;   // slot 27 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d35e0
+unsigned int StructArrayImplementation::Object::createdDuringPatching() const
 {
     return 0;
 }
@@ -724,8 +735,18 @@ int FUN_1417d35f0::get() const
 
 // @f4 0x1417d3600
 namespace f4m_1417d3600 {
-// Does nothing (an empty override or callback).
-void FUN_1417d3600()
+struct StructArrayImplementation
+{
+    struct Object
+    {
+        virtual ~Object();
+        virtual void destroy();   // slot 28 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d3600
+void StructArrayImplementation::Object::destroy()
 {
 }
 }   // namespace f4m_1417d3600
@@ -1062,8 +1083,18 @@ void hkDataObjectDict::destroy()
 
 // @f4 0x1417d3700
 namespace f4m_1417d3700 {
-// Does nothing (an empty override or callback).
-void FUN_1417d3700()
+struct StructArrayImplementation
+{
+    struct Object
+    {
+        virtual ~Object();
+        virtual void destroyMember(const char* member);   // slot 29 in the game
+    };
+
+};
+
+// src: PC_PDB_2019 0x1417d3700
+void StructArrayImplementation::Object::destroyMember(const char* member)
 {
 }
 }   // namespace f4m_1417d3700
@@ -2339,14 +2370,11 @@ void Object_1417d3f90::FUN_1417d3f90()
 }   // namespace f4m_1417d3f90
 
 // @f4 0x1417d3fa0
-namespace f4m_1417d3fa0 {
-class RealArrayView;
-
-int FUN_1417d3fa0(const RealArrayView*)
+// src: PC_PDB_2019 0x1417d3fa0
+const hkDataClassImpl* RealArrayView::getClass() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1417d3fa0
 
 // @f4 0x1417d3fb0
 namespace f4m_1417d3fb0 {
@@ -2364,24 +2392,18 @@ void* FUN_1417d3fb0(UnkObject* self) {
 }   // namespace f4m_1417d3fb0
 
 // @f4 0x1417d3fc0
-namespace f4m_1417d3fc0 {
-class VariableIntArrayImplementation;
-
-int FUN_1417d3fc0(const VariableIntArrayImplementation*)
+// src: PC_PDB_2019 0x1417d3fc0
+const hkDataClassImpl* VariableIntArrayImplementation::getClass() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1417d3fc0
 
 // @f4 0x1417d3fd0
-namespace f4m_1417d3fd0 {
-class VecArrayImplementation;
-
-int FUN_1417d3fd0(const VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d3fd0
+const hkDataClassImpl* VecArrayImplementation::getClass() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1417d3fd0
 
 // @f4 0x1417d3fe0
 namespace f4m_1417d3fe0 {

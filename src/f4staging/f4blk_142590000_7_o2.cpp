@@ -5,16 +5,16 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <xutility>
+#include "BSPlatform_BSSearchParams.h"
 
 // @f4 0x1425970d0
-namespace f4m_1425970d0 {
-// Same code as 0x14014c150 (matched). Original name unknown.
-
-int FUN_1425970d0(int* record)
+namespace BSPlatform {
+// src: PC_PDB_2019 0x1425970d0
+BSSearchParams::SearchOrder BSSearchParams::QSearchOrder() const
 {
-    return record[2];
+    return eSearchOrder;
 }
-}   // namespace f4m_1425970d0
+}
 
 // @f4 0x142597100
 namespace f4m_142597100 {

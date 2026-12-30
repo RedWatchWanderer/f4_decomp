@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NullMovementSelectIdleResult.h"
 
 // @f4 0x142519110
 namespace f4m_142519110 {
@@ -77,13 +78,10 @@ bool Iter_142519260::FUN_142519260(Vec3_142519260* best)
 }   // namespace f4m_142519260
 
 // @f4 0x142519340
-namespace f4m_142519340 {
-class NullMovementSelectIdleResult;
-
-void FUN_142519340(NullMovementSelectIdleResult*)
+// src: PC_PDB_2019 0x142519340
+void NullMovementSelectIdleResult::OnPlayIdleResult(unsigned int, bool)
 {
 }
-}   // namespace f4m_142519340
 
 // @f4 0x142519350
 namespace f4m_142519350 {

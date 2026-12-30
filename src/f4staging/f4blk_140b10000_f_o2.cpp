@@ -1,17 +1,17 @@
 // src/f4staging/f4blk_140b10000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ExamineMenu.h"
 
 
 // @f4 0x140b1f5b0
-namespace f4m_140b1f5b0 {
-extern void* DAT_14377d650;
+extern const char* DAT_14377d650;   // pBuildConfirmButtonLabelC
 
-void* FUN_140b1f5b0()
+// src: PC_PDB_2019 0x140b1f5b0
+const char* ExamineMenu::GetBuildConfirmButtonLabel() const
 {
     return DAT_14377d650;
 }
-}   // namespace f4m_140b1f5b0
 
 // @f4 0x140b1f5c0
 namespace f4m_140b1f5c0 {
@@ -36,14 +36,11 @@ void FUN_140b1f5c0(char* arg0, char* arg1, uint32_t arg2)
 }   // namespace f4m_140b1f5c0
 
 // @f4 0x140b1f630
-namespace f4m_140b1f630 {
-class CookingMenu;
-
-bool FUN_140b1f630(const CookingMenu*)
+// src: PC_PDB_2019 0x140b1f630
+bool ExamineMenu::GetCanRepairSelectedItem()
 {
     return false;
 }
-}   // namespace f4m_140b1f630
 
 // @f4 0x140b1f870
 namespace f4m_140b1f870 {
@@ -158,14 +155,10 @@ void FUN_140b1f940(CookingMenuView* menu)
 }   // namespace f4m_140b1f940
 
 // @f4 0x140b1f9a0
-namespace f4m_140b1f9a0 {
-class CookingMenu;
-
-// src: RTTI (slot 55 of CookingMenu's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b1f9a0(CookingMenu* object)
+// src: PC_PDB_2019 0x140b1f9a0
+void ExamineMenu::OnSwitchBaseItem()
 {
 }
-}   // namespace f4m_140b1f9a0
 
 // @f4 0x140b1f9b0
 namespace f4m_140b1f9b0 {
@@ -182,11 +175,8 @@ void FUN_140b1f9b0(void* p0, char* p1, void* p2, void* p3)
 }   // namespace f4m_140b1f9b0
 
 // @f4 0x140b1fef0
-namespace f4m_140b1fef0 {
-class CookingMenu;
-
-// src: RTTI (slot 58 of CookingMenu's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b1fef0(CookingMenu* object)
+// src: PC_PDB_2019 0x140b1fef0
+void ExamineMenu::RepairSelectedItem()
 {
 }
-}   // namespace f4m_140b1fef0
+

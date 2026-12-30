@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "NiTriBasedGeomData.h"
+#include "NiTriShapeData.h"
+#include "NiTriStripsData.h"
 
 // @f4 0x141bd6060
 namespace f4m_141bd6060 {
@@ -445,15 +448,13 @@ void NiTriShapeData::FUN_141bd64a0(unsigned short& count, void** normals, void**
 }   // namespace f4m_141bd64a0
 
 // @f4 0x141bd64d0
-namespace f4m_141bd64d0 {
-void FUN_141bd5e70();
-
-void FUN_141bd64d0(void)
+namespace CreateNS_NiTriShapeData {
+// src: PC_PDB_2019 0x141bd64d0
+NiObject* Create()
 {
-    FUN_141bd5e70();
-    return;
+    return NiTriShapeData::CreateObject();
 }
-}   // namespace f4m_141bd64d0
+}
 
 // @f4 0x141bd64e0
 namespace f4m_141bd64e0 {
@@ -495,29 +496,11 @@ void* FUN_141bd64e0(Object* apArg1, int apArg2)
 }   // namespace f4m_141bd64e0
 
 // @f4 0x141bd6560
-namespace f4m_141bd6560 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint16_t unk70;
-};
-
-unsigned int FUN_141bd6560(UnkObject* self) {
-    return self->unk70;
+// src: PC_PDB_2019 0x141bd6560
+unsigned short NiTriBasedGeomData::GetActiveTriangleCount() const
+{
+    return m_usTriangles;
 }
-}   // namespace f4m_141bd6560
 
 // @f4 0x141bd6570
 namespace f4m_141bd6570 {
@@ -537,23 +520,17 @@ const NiRTTI* NiTriShapeData::GetRTTI() const
 }   // namespace f4m_141bd6570
 
 // @f4 0x141bd6580
-namespace f4m_141bd6580 {
-class NiTriShapeData;
-
-NiTriShapeData* FUN_141bd6580(NiTriShapeData* self)
+// src: PC_PDB_2019 0x141bd6580
+NiTriShapeData* NiTriShapeData::IsTriShapeData()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bd6580
 
 // @f4 0x141bd6590
-namespace f4m_141bd6590 {
-class NiTriShapeData;
-
-void FUN_141bd6590(NiTriShapeData*)
+// src: PC_PDB_2019 0x141bd6590
+void NiTriBasedGeomData::SetActiveTriangleCount(unsigned short)
 {
 }
-}   // namespace f4m_141bd6590
 
 // @f4 0x141bd65a0
 namespace f4m_141bd65a0 {
@@ -640,26 +617,18 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
 }   // namespace f4m_141bd65a0
 
 // @f4 0x141bd6720
-namespace f4m_141bd6720 {
-void FUN_141bdb030();
-
-void FUN_141bd6720(void)
+// src: PC_PDB_2019 0x141bd6720
+void NiTriStripsData::LinkObject(NiStream& kStream)
 {
-    FUN_141bdb030();
-    return;
+    NiTriBasedGeomData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd6720
 
 // @f4 0x141bd6730
-namespace f4m_141bd6730 {
-void FUN_141bdb040();
-
-void FUN_141bd6730(void)
+// src: PC_PDB_2019 0x141bd6730
+bool NiTriStripsData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bdb040();
-    return;
+    return NiTriBasedGeomData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd6730
 
 // @f4 0x141bd6740
 namespace f4m_141bd6740 {

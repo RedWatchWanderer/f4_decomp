@@ -420,12 +420,20 @@ unsigned char FUN_140e2cc60(void* self, void* a2)
 
 // @f4 0x140e2cc70
 namespace f4m_140e2cc70 {
-struct Obj {
-    char m_pad[0xe2];
-    unsigned char m_value;
+class AIProcess
+{
+public:
+    void SetEndAlarm(bool abFlag);
+
+    char pad00[0xe2];
+    bool bEndAlarmOnActor;   // 0xE2
 };
 
-void FUN_140e2cc70(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140e2cc70
+void AIProcess::SetEndAlarm(bool abFlag)
+{
+    bEndAlarmOnActor = abFlag;
+}
 }   // namespace f4m_140e2cc70
 
 // @f4 0x140e2cc80
@@ -497,11 +505,21 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
 
 // @f4 0x140e2cd40
 namespace f4m_140e2cd40 {
-extern int8_t DAT_145ac73e1;
-extern uint32_t DAT_145ac73e8;
-extern uint32_t DAT_145ac73ec;
+class AIProcess;
+enum CALENDAR_MONTH : int;
 
-uint32_t FUN_140e2cd40()
+extern unsigned int DAT_145ac73ec;   // AIProcess::iCurrentGameYear
+extern CALENDAR_MONTH DAT_145ac73e8;   // AIProcess::eCurrentGameMonth
+extern char DAT_145ac73e1;   // AIProcess::cCurrentGameDay
+
+class AIProcess
+{
+public:
+    static unsigned int GetPackedDate();
+};
+
+// src: PC_PDB_2019 0x140e2cd40
+unsigned int AIProcess::GetPackedDate()
 {
     return (DAT_145ac73ec << 4 | DAT_145ac73e8) << 9 | DAT_145ac73e1;
 }

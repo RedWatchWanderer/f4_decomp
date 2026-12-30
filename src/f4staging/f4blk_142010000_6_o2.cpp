@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "hkaPredictiveCompressedAnimation.h"
 
 // @f4 0x142016290
 namespace f4m_142016290 {
@@ -82,43 +83,32 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams() {
 }   // namespace f4m_1420162d0
 
 // @f4 0x142016990
-namespace f4m_142016990 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142016990() {
+// src: PC_PDB_2019 0x142016990
+void hkaPredictiveCompressedAnimation::sampleIndividualTransformTracks(
+    float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const
+{
 }
-}   // namespace f4m_142016990
 
 // @f4 0x1420169a0
-namespace f4m_1420169a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420169a0() {
+// src: PC_PDB_2019 0x1420169a0
+void hkaPredictiveCompressedAnimation::sampleIndividualFloatTracks(
+    float time, const short* tracks, unsigned int numTracks, float* out) const
+{
 }
-}   // namespace f4m_1420169a0
 
 // @f4 0x1420169b0
-namespace f4m_1420169b0 {
-// hkaPredictiveCompressedAnimation::getNumOriginalFrames - returns the number
-// of original frames stored in m_numFrames at offset 0xa4.
 // src: PC_PDB_2019 0x1420169b0
-struct hkaPredictiveCompressedAnimation {
-    char m_padding[0xa4];
-    int m_numFrames;
-};
-
-int FUN_1420169b0(const hkaPredictiveCompressedAnimation* anim)
+int hkaPredictiveCompressedAnimation::getNumOriginalFrames() const
 {
-    return anim->m_numFrames;
+    return m_numFrames;
 }
-}   // namespace f4m_1420169b0
 
 // @f4 0x1420169c0
-namespace f4m_1420169c0 {
-// Fixed result: always reports four.
-int FUN_1420169c0()
+// src: PC_PDB_2019 0x1420169c0
+int hkaPredictiveCompressedAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 4;
 }
-}   // namespace f4m_1420169c0
 
 // @f4 0x1420169d0
 namespace f4m_1420169d0 {
@@ -270,47 +260,25 @@ int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const
 }   // namespace f4m_142016ab0
 
 // @f4 0x142016b10
-namespace f4m_142016b10 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142016b10()
+// src: PC_PDB_2019 0x142016b10
+bool hkaPredictiveCompressedAnimation::requiresSkeleton() const
 {
     return true;
 }
-}   // namespace f4m_142016b10
 
 // @f4 0x142016b20
-namespace f4m_142016b20 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x142016b20
+const hkaSkeleton* hkaPredictiveCompressedAnimation::getSkeleton() const
 {
-    uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
-};
-
-
-void* FUN_142016b20(Object* apArg1)
-{
-    return apArg1->mb0;
+    return m_skeleton;
 }
-}   // namespace f4m_142016b20
 
 // @f4 0x142016b30
-namespace f4m_142016b30 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x142016b30
+void hkaPredictiveCompressedAnimation::setSkeleton(const hkaSkeleton* skeleton)
 {
-    uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
-};
-
-
-void FUN_142016b30(Object* apArg1, void* apArg2)
-{
-    apArg1->mb0 = apArg2;
+    m_skeleton = skeleton;
 }
-}   // namespace f4m_142016b30
 
 // @f4 0x142016b40
 namespace f4m_142016b40 {

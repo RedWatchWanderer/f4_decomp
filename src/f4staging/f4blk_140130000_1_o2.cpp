@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <errno.h>
 #include "CHUNK_ID.h"
+#include "TESFile.h"
 
 // @f4 0x140131110
 namespace f4m_140131110 {
@@ -842,14 +843,11 @@ bool TESFile::GetChunkData(void* chunkData, uint32_t maxSize)
 }   // namespace f4m_1401317f0
 
 // @f4 0x140131a50
-namespace f4m_140131a50 {
-void FUN_1401317f0(void*, void*, int);
-
-void FUN_140131a50(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x140131a50
+bool TESFile::GetChunkData(char* apData)
 {
-    FUN_1401317f0(apArg1, apArg2, 0);
+    return GetChunkData(apData, 0);
 }
-}   // namespace f4m_140131a50
 
 // @f4 0x140131ae0
 namespace f4m_140131ae0 {

@@ -408,191 +408,227 @@ char FUN_140c73600(void* aHandle, ResourceEntry** aEntries)
 
 // @f4 0x140c73650
 namespace f4m_140c73650 {
-struct Object_140c73650 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
-    virtual void unk1e0();
-    virtual void unk1e8();
-    virtual void unk1f0();
-    virtual void unk1f8();
-    virtual void unk200();
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual void unk220();
-    virtual void unk228();
-    virtual void unk230();
-    virtual void unk238();
-    virtual void unk240();
-    virtual void unk248();
-    virtual void unk250();
-    virtual void unk258();
-    virtual void unk260();
-    virtual void unk268();
-    virtual void unk270();
-    virtual void unk278();
-    virtual void unk280();
-    virtual void unk288();
-    virtual void unk290();
-    virtual void unk298();
-    virtual void unk2a0();
-    virtual void unk2a8();
-    virtual void unk2b0();
-    virtual void unk2b8();
-    virtual void unk2c0();
-    virtual void unk2c8();
-    virtual void unk2d0();
-    virtual void unk2d8();
-    virtual void unk2e0();
-    virtual void unk2e8();
-    virtual void unk2f0();
-    virtual void unk2f8();
-    virtual void unk300();
-    virtual void unk308();
-    virtual void unk310();
-    virtual void unk318();
-    virtual void unk320();
-    virtual void unk328();
-    virtual void unk330();
-    virtual int  unk338();
-    virtual void unk340();
-    virtual int  unk348();
-};
 
-struct Global_140c73650 {
-    uint8_t unk00[0x120];
-    void*   unk120;
-    uint8_t unk128[0xd8];
-    void*   unk200;
-};
+class ActorValueInfo;
+class MagicItem;
 
-Global_140c73650* FUN_14006b1f0();
-
-void* FUN_140c73650(Object_140c73650* object, int index)
+class ActorValue
 {
-    if (object != 0)
-    {
-        int type = object->unk338();
-        if (type != 0)
-        {
-            type -= 3;
-            if (type != 0)
-            {
-                type -= 2;
-                if (type != 0)
-                {
-                    type -= 1;
-                    if (type == 0 || type == 6)
-                    {
-                        if (object->unk348() != 0)
-                        {
-                            Global_140c73650* global = FUN_14006b1f0();
-                            if (index == 0)
-                                return global->unk120;
-                            return global->unk200;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return 0;
+public:
+	uint8_t pad000[0x120];
+	ActorValueInfo* unk120; // +0x120
+	uint8_t pad128[0xd8];
+	ActorValueInfo* unk200; // +0x200
+};
+
+class BSTSingletonImplicit_ActorValue
+{
+public:
+	static ActorValue& QInstance();
+};
+
+class MagicItem
+{
+public:
+	virtual void unk00();
+	virtual void unk08();
+	virtual void unk10();
+	virtual void unk18();
+	virtual void unk20();
+	virtual void unk28();
+	virtual void unk30();
+	virtual void unk38();
+	virtual void unk40();
+	virtual void unk48();
+	virtual void unk50();
+	virtual void unk58();
+	virtual void unk60();
+	virtual void unk68();
+	virtual void unk70();
+	virtual void unk78();
+	virtual void unk80();
+	virtual void unk88();
+	virtual void unk90();
+	virtual void unk98();
+	virtual void unka0();
+	virtual void unka8();
+	virtual void unkb0();
+	virtual void unkb8();
+	virtual void unkc0();
+	virtual void unkc8();
+	virtual void unkd0();
+	virtual void unkd8();
+	virtual void unke0();
+	virtual void unke8();
+	virtual void unkf0();
+	virtual void unkf8();
+	virtual void unk100();
+	virtual void unk108();
+	virtual void unk110();
+	virtual void unk118();
+	virtual void unk120();
+	virtual void unk128();
+	virtual void unk130();
+	virtual void unk138();
+	virtual void unk140();
+	virtual void unk148();
+	virtual void unk150();
+	virtual void unk158();
+	virtual void unk160();
+	virtual void unk168();
+	virtual void unk170();
+	virtual void unk178();
+	virtual void unk180();
+	virtual void unk188();
+	virtual void unk190();
+	virtual void unk198();
+	virtual void unk1a0();
+	virtual void unk1a8();
+	virtual void unk1b0();
+	virtual void unk1b8();
+	virtual void unk1c0();
+	virtual void unk1c8();
+	virtual void unk1d0();
+	virtual void unk1d8();
+	virtual void unk1e0();
+	virtual void unk1e8();
+	virtual void unk1f0();
+	virtual void unk1f8();
+	virtual void unk200();
+	virtual void unk208();
+	virtual void unk210();
+	virtual void unk218();
+	virtual void unk220();
+	virtual void unk228();
+	virtual void unk230();
+	virtual void unk238();
+	virtual void unk240();
+	virtual void unk248();
+	virtual void unk250();
+	virtual void unk258();
+	virtual void unk260();
+	virtual void unk268();
+	virtual void unk270();
+	virtual void unk278();
+	virtual void unk280();
+	virtual void unk288();
+	virtual void unk290();
+	virtual void unk298();
+	virtual void unk2a0();
+	virtual void unk2a8();
+	virtual void unk2b0();
+	virtual void unk2b8();
+	virtual void unk2c0();
+	virtual void unk2c8();
+	virtual void unk2d0();
+	virtual void unk2d8();
+	virtual void unk2e0();
+	virtual void unk2e8();
+	virtual void unk2f0();
+	virtual void unk2f8();
+	virtual void unk300();
+	virtual void unk308();
+	virtual void unk310();
+	virtual void unk318();
+	virtual void unk320();
+	virtual void unk328();
+	virtual void unk330();
+	virtual int GetSpellType() const; // 0x338
+	virtual void unk340();
+	virtual int GetCastingType() const; // 0x348
+};
+
+namespace MagicSystem {
+enum CastingSource : int {
+	LEFT_HAND = 0,
+	RIGHT_HAND = 1,
+	OTHER = 2,
+	INSTANT = 3,
+	CASTING_SOURCE_COUNT = 4,
+};
 }
-}   // namespace f4m_140c73650
+
+namespace MagicUtilities {
+
+// src: PC_PDB_2019 0x140c73650
+const ActorValueInfo* GetAssociatedResource(const MagicItem* apSpell, MagicSystem::CastingSource aeSource)
+{
+	if (apSpell != 0)
+	{
+		int type = apSpell->GetSpellType();
+		if (type != 0)
+		{
+			type -= 3;
+			if (type != 0)
+			{
+				type -= 2;
+				if (type != 0)
+				{
+					type -= 1;
+					if (type == 0 || type == 6)
+					{
+						if (apSpell->GetCastingType() != 0)
+						{
+							ActorValue& global = BSTSingletonImplicit_ActorValue::QInstance();
+							if (aeSource == 0)
+								return global.unk120;
+							return global.unk200;
+						}
+					}
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+} // namespace MagicUtilities
+} // namespace f4m_140c73650
 
 // @f4 0x140c736e0
 namespace f4m_140c736e0 {
-uint64_t FUN_140c73650();
-uint64_t FUN_14006b1f0();
+class MagicItem;
+class ActorValueInfo;
 
-uint64_t FUN_140c736e0(void)
+namespace MagicSystem {
+enum CannotCastReason : int;
+enum CastingSource : int;
+}
 
+class ActorValue {
+public:
+    char pad000[0x120];
+    ActorValueInfo* pLEFT_ITEM_CHARGE;   // 0x120
+    char pad128[0xD8];
+    ActorValueInfo* pRIGHT_ITEM_CHARGE;  // 0x200
+    char pad208[0x270];
+};
 
+template<class T>
+struct BSTSingletonImplicit {
+    static T& QInstance();
+};
 
+namespace MagicUtilities {
+const ActorValueInfo* GetAssociatedResource(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+MagicSystem::CannotCastReason GetAssociatedResourceReason(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+}
+
+// src: PC_PDB_2019 0x140c736e0
+MagicSystem::CannotCastReason MagicUtilities::GetAssociatedResourceReason(const MagicItem* apSpell, MagicSystem::CastingSource aeSource)
 {
+    const ActorValueInfo* pinfo;
+    int64_t value2;
 
-  int64_t value1;
-
-  int64_t value2;
-
-  
-
-  value1 = FUN_140c73650();
-
-  value2 = FUN_14006b1f0();
-
-  if (value1 != *(int64_t *)(value2 + 0x200)) {
-
-    value2 = FUN_14006b1f0();
-
-    if (value1 != *(int64_t *)(value2 + 0x120)) {
-
-      return 0;
-
+    pinfo = MagicUtilities::GetAssociatedResource(apSpell, aeSource);
+    value2 = (int64_t)&BSTSingletonImplicit<ActorValue>::QInstance();
+    if ((int64_t)pinfo != *(int64_t*)(value2 + 0x200)) {
+        value2 = (int64_t)&BSTSingletonImplicit<ActorValue>::QInstance();
+        if ((int64_t)pinfo != *(int64_t*)(value2 + 0x120)) {
+            return (MagicSystem::CannotCastReason)0;
+        }
     }
-
-  }
-
-  return 5;
-
+    return (MagicSystem::CannotCastReason)5;
 }
 }   // namespace f4m_140c736e0
 
@@ -709,70 +745,85 @@ bool MagicUtilities::UsesResourceWhileCasting(const MagicItem* apSpell, MagicSys
 
 // @f4 0x140c73930
 namespace f4m_140c73930 {
+
 struct NiAVObject;
-struct bhkNPCollisionObject;
+class bhkNPCollisionObject;
 
 struct hknpBodyId {
-    uint32_t value;
+	uint32_t value;
 };
 
 struct hknpBody {
-    char unknown00[0x40];
-    uint8_t flags;              // +0x40
-    char unknown41[3];
-    uint32_t collisionFilterInfo; // +0x44, low 7 bits are the collision layer
+	char unknown00[0x40];
+	uint8_t m_flags;              // +0x40
+	char unknown41[3];
+	uint32_t m_collisionFilterInfo; // +0x44
 };
 
 struct TESForm {
-    char unknown00[0x1a];
-    uint8_t formType;           // +0x1a
+	char unknown00[0x1a];
+	uint8_t cFormType;           // +0x1a
 };
 
-struct TESObjectREFR {
-    virtual void Unused000();
+struct OBJ_REFR {
+	char pad00[0x20];
+	TESForm* pObjectReference; // +0x20
+};
 
-    NiAVObject* Get3D() { return ((NiAVObject* (*)(TESObjectREFR*))(*(void***)this)[0x460 / 8])(this); }
+class TESObjectREFR {
+public:
+	virtual void Unused000();
 
-    char unknown08[0xe0 - 8];
-    TESForm* data_objectReference; // +0xe0
+	NiAVObject* Get3D() { return ((NiAVObject* (*)(TESObjectREFR*))(*(void***)this)[0x460 / 8])(this); }
+
+	char unknown08[0xc0 - 8];
+	OBJ_REFR data; // +0xc0
 };
 
 extern "C" TESObjectREFR* DAT_145a6aa80;
 extern "C" bool DAT_145a6aa88;
 
-extern "C" bhkNPCollisionObject* FUN_141d8ce70(NiAVObject* apObject);
-// GetBodyId returns its id through a hidden result pointer.
-extern "C" hknpBodyId* FUN_141d7f7c0(const bhkNPCollisionObject* apThis, hknpBodyId* apResult);
-extern "C" const hknpBody* FUN_141d7f660(const bhkNPCollisionObject* apThis);
+namespace bhkUtilFunctions {
+bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* apObject);
+}
+
+class bhkNPCollisionObject {
+public:
+	hknpBodyId* GetBodyId(hknpBodyId* apResult) const;
+	const hknpBody* GetBody() const;
+};
+
+namespace MagicUtilities {
 
 // src: PC_PDB_2019 0x140c73930
-// MagicUtilities::IsValidTelekinesisRef
-bool FUN_140c73930(TESObjectREFR* apRef)
+bool IsValidTelekinesisRef(TESObjectREFR* apRef)
 {
-    bool bValid = false;
-    if (apRef == DAT_145a6aa80) {
-        return DAT_145a6aa88;
-    }
-    if (apRef) {
-        if (apRef->data_objectReference->formType != 0x1f) {
-            bhkNPCollisionObject* pCollision = FUN_141d8ce70(apRef->Get3D());
-            hknpBodyId bodyId;
-            if (pCollision && FUN_141d7f7c0(pCollision, &bodyId)->value != 0x7fffffff) {
-                const hknpBody* pBody = FUN_141d7f660(pCollision);
-                if (pBody && !(pBody->flags & 5)) {
-                    uint32_t layer = pBody->collisionFilterInfo & 0x7f;
-                    if (layer - 4 <= 1 || layer == 0x1d) {
-                        bValid = true;
-                    }
-                }
-            }
-        }
-        DAT_145a6aa80 = apRef;
-        DAT_145a6aa88 = bValid;
-    }
-    return bValid;
+	bool bValid = false;
+	if (apRef == DAT_145a6aa80) {
+		return DAT_145a6aa88;
+	}
+	if (apRef) {
+		if (apRef->data.pObjectReference->cFormType != 0x1f) {
+			bhkNPCollisionObject* pCollision = bhkUtilFunctions::FindFirstCollisionObject(apRef->Get3D());
+			hknpBodyId bodyId;
+			if (pCollision && pCollision->GetBodyId(&bodyId)->value != 0x7fffffff) {
+				const hknpBody* pBody = pCollision->GetBody();
+				if (pBody && !(pBody->m_flags & 5)) {
+					uint32_t layer = pBody->m_collisionFilterInfo & 0x7f;
+					if (layer - 4 <= 1 || layer == 0x1d) {
+						bValid = true;
+					}
+				}
+			}
+		}
+		DAT_145a6aa80 = apRef;
+		DAT_145a6aa88 = bValid;
+	}
+	return bValid;
 }
-}   // namespace f4m_140c73930
+
+} // namespace MagicUtilities
+} // namespace f4m_140c73930
 
 // @f4 0x140c73a00
 namespace f4m_140c73a00 {
@@ -833,212 +884,215 @@ void CleanupOrphanedModifiers(Actor& actor)
 
 // @f4 0x140c73a80
 namespace f4m_140c73a80 {
+
 class Part
 {
 public:
-    virtual void Unused();
-    virtual void Destroy();
-    uint32_t refCount;
+	virtual void Unused();
+	virtual void Destroy();
+	uint32_t refCount;
 };
 
 struct Target
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Part part;
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	Part part;
 };
 
-struct SmartPtr_14000ac90
+struct BSPointerHandleSmartPointer
 {
-    Target* ptr;
+	Target* ptr;
 };
 
-bool ResolveHandle_14000ac90(const uint32_t* handle, SmartPtr_14000ac90& out);
-void FUN_1404380e0(SmartPtr_14000ac90* target);
+bool ResolveHandle_14000ac90(const uint32_t* handle, BSPointerHandleSmartPointer& out);
+void SendSwitchRaceCompleteEvent(const BSPointerHandleSmartPointer* target);
 
-class Owner
+class Actor
 {
 public:
-    const uint32_t* FUN_140411410(uint32_t* out);
-    void FUN_140c73a80();
+	const uint32_t* GetHandle(uint32_t* out);
 
-    uint64_t unk0;
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t unk2D0;
-    uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
-    uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
-    uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
-    uint64_t unk390;
-    uint64_t unk398;
-    uint64_t unk3A0;
-    uint64_t unk3A8;
-    uint64_t unk3B0;
-    uint64_t unk3B8;
-    uint64_t unk3C0;
-    uint64_t unk3C8;
-    uint64_t unk3D0;
-    uint64_t unk3D8;
-    uint64_t unk3E0;
-    uint64_t unk3E8;
-    uint64_t unk3F0;
-    uint64_t unk3F8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
-    uint64_t unk440;
-    uint64_t unk448;
-    uint64_t unk450;
-    uint64_t unk458;
-    uint64_t unk460;
-    uint64_t unk468;
-    uint64_t unk470;
-    uint64_t unk478;
-    uint64_t unk480;
-    uint8_t flags488;
+	uint64_t unk0;
+	uint64_t unk8;
+	uint64_t unk10;
+	uint64_t unk18;
+	uint64_t unk20;
+	uint64_t unk28;
+	uint64_t unk30;
+	uint64_t unk38;
+	uint64_t unk40;
+	uint64_t unk48;
+	uint64_t unk50;
+	uint64_t unk58;
+	uint64_t unk60;
+	uint64_t unk68;
+	uint64_t unk70;
+	uint64_t unk78;
+	uint64_t unk80;
+	uint64_t unk88;
+	uint64_t unk90;
+	uint64_t unk98;
+	uint64_t unkA0;
+	uint64_t unkA8;
+	uint64_t unkB0;
+	uint64_t unkB8;
+	uint64_t unkC0;
+	uint64_t unkC8;
+	uint64_t unkD0;
+	uint64_t unkD8;
+	uint64_t unkE0;
+	uint64_t unkE8;
+	uint64_t unkF0;
+	uint64_t unkF8;
+	uint64_t unk100;
+	uint64_t unk108;
+	uint64_t unk110;
+	uint64_t unk118;
+	uint64_t unk120;
+	uint64_t unk128;
+	uint64_t unk130;
+	uint64_t unk138;
+	uint64_t unk140;
+	uint64_t unk148;
+	uint64_t unk150;
+	uint64_t unk158;
+	uint64_t unk160;
+	uint64_t unk168;
+	uint64_t unk170;
+	uint64_t unk178;
+	uint64_t unk180;
+	uint64_t unk188;
+	uint64_t unk190;
+	uint64_t unk198;
+	uint64_t unk1A0;
+	uint64_t unk1A8;
+	uint64_t unk1B0;
+	uint64_t unk1B8;
+	uint64_t unk1C0;
+	uint64_t unk1C8;
+	uint64_t unk1D0;
+	uint64_t unk1D8;
+	uint64_t unk1E0;
+	uint64_t unk1E8;
+	uint64_t unk1F0;
+	uint64_t unk1F8;
+	uint64_t unk200;
+	uint64_t unk208;
+	uint64_t unk210;
+	uint64_t unk218;
+	uint64_t unk220;
+	uint64_t unk228;
+	uint64_t unk230;
+	uint64_t unk238;
+	uint64_t unk240;
+	uint64_t unk248;
+	uint64_t unk250;
+	uint64_t unk258;
+	uint64_t unk260;
+	uint64_t unk268;
+	uint64_t unk270;
+	uint64_t unk278;
+	uint64_t unk280;
+	uint64_t unk288;
+	uint64_t unk290;
+	uint64_t unk298;
+	uint64_t unk2A0;
+	uint64_t unk2A8;
+	uint64_t unk2B0;
+	uint64_t unk2B8;
+	uint64_t unk2C0;
+	uint64_t unk2C8;
+	uint64_t unk2D0;
+	uint64_t unk2D8;
+	uint64_t unk2E0;
+	uint64_t unk2E8;
+	uint64_t unk2F0;
+	uint64_t unk2F8;
+	uint64_t unk300;
+	uint64_t unk308;
+	uint64_t unk310;
+	uint64_t unk318;
+	uint64_t unk320;
+	uint64_t unk328;
+	uint64_t unk330;
+	uint64_t unk338;
+	uint64_t unk340;
+	uint64_t unk348;
+	uint64_t unk350;
+	uint64_t unk358;
+	uint64_t unk360;
+	uint64_t unk368;
+	uint64_t unk370;
+	uint64_t unk378;
+	uint64_t unk380;
+	uint64_t unk388;
+	uint64_t unk390;
+	uint64_t unk398;
+	uint64_t unk3A0;
+	uint64_t unk3A8;
+	uint64_t unk3B0;
+	uint64_t unk3B8;
+	uint64_t unk3C0;
+	uint64_t unk3C8;
+	uint64_t unk3D0;
+	uint64_t unk3D8;
+	uint64_t unk3E0;
+	uint64_t unk3E8;
+	uint64_t unk3F0;
+	uint64_t unk3F8;
+	uint64_t unk400;
+	uint64_t unk408;
+	uint64_t unk410;
+	uint64_t unk418;
+	uint64_t unk420;
+	uint64_t unk428;
+	uint64_t unk430;
+	uint64_t unk438;
+	uint64_t unk440;
+	uint64_t unk448;
+	uint64_t unk450;
+	uint64_t unk458;
+	uint64_t unk460;
+	uint64_t unk468;
+	uint64_t unk470;
+	uint64_t unk478;
+	uint64_t unk480;
+	uint8_t flags488;
 };
 
-void Owner::FUN_140c73a80()
+namespace MagicUtilities {
+
+// src: PC_PDB_2019 0x140c73a80
+void SendSwitchRaceComplete(Actor& arActor)
 {
-    if (flags488 & 1) {
-        uint32_t scratch;
-        const uint32_t* handle = FUN_140411410(&scratch);
-        SmartPtr_14000ac90 target;
-        target.ptr = 0;
-        ResolveHandle_14000ac90(handle, target);
-        FUN_1404380e0(&target);
-        flags488 &= 0xfe;
-        if (target.ptr) {
-            Part* part = &target.ptr->part;
-            uint32_t n = (uint32_t)_InterlockedExchangeAdd((long*)&part->refCount, -1) - 1;
-            if ((n & 0x3ff) == 0)
-                part->Destroy();
-        }
-    }
+	if (arActor.flags488 & 1) {
+		uint32_t scratch;
+		const uint32_t* handle = arActor.GetHandle(&scratch);
+		BSPointerHandleSmartPointer target;
+		target.ptr = 0;
+		ResolveHandle_14000ac90(handle, target);
+		SendSwitchRaceCompleteEvent(&target);
+		arActor.flags488 &= 0xfe;
+		if (target.ptr) {
+			Part* part = &target.ptr->part;
+			uint32_t n = (uint32_t)_InterlockedExchangeAdd((long*)&part->refCount, -1) - 1;
+			if ((n & 0x3ff) == 0)
+				part->Destroy();
+		}
+	}
 }
-}   // namespace f4m_140c73a80
+
+} // namespace MagicUtilities
+} // namespace f4m_140c73a80
 
 // @f4 0x140c73be0
 namespace f4m_140c73be0 {
-class Object;
 
-class Object
+class MagicItem
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1143,38 +1197,53 @@ public:
 	virtual void V100();
 	virtual void V101();
 	virtual void V102();
-	virtual unsigned int V103();
+	virtual unsigned int GetSpellType() const; // slot 103
 };
 
-extern unsigned __int64 DAT_1458d0ac0;
-float FUN_140d1dc90(unsigned __int64);
-
-float FUN_140c73be0(Object* apThis)
+class Calendar
 {
-	if (apThis)
+public:
+	float GetTimeScale() const;
+};
+
+extern Calendar* DAT_1458d0ac0;
+
+namespace MagicUtilities {
+
+// src: PC_PDB_2019 0x140c73be0
+float GetCooldownTimer(const MagicItem* apSpell)
+{
+	if (apSpell)
 	{
-	unsigned int r0 = apThis->V103();
-	unsigned int v0 = (unsigned int)r0 - 2;
-	if ((v0))
-	{
-	if ((v0 - 1))
-	{
-	return 0.0f;
-	}
-	return 3.0f;
-	}
-	float r1 = FUN_140d1dc90(DAT_1458d0ac0);
-	return (3600.0f / r1) * 24.0f;
+		unsigned int r0 = apSpell->GetSpellType();
+		unsigned int v0 = (unsigned int)r0 - 2;
+		if ((v0))
+		{
+			if ((v0 - 1))
+			{
+				return 0.0f;
+			}
+			return 3.0f;
+		}
+		float r1 = DAT_1458d0ac0->GetTimeScale();
+		return (3600.0f / r1) * 24.0f;
 	}
 	return 0.0f;
 }
-}   // namespace f4m_140c73be0
+
+} // namespace MagicUtilities
+} // namespace f4m_140c73be0
 
 // @f4 0x140c73c40
 namespace f4m_140c73c40 {
 extern float DAT_142d00278;
 
-float FUN_140c73c40()
+namespace MagicUtilities {
+float GetImmunityThreshold();
+}
+
+// src: PC_PDB_2019 0x140c73c40
+float MagicUtilities::GetImmunityThreshold()
 {
     return DAT_142d00278;
 }
@@ -1182,18 +1251,156 @@ float FUN_140c73c40()
 
 // @f4 0x140c73c50
 namespace f4m_140c73c50 {
-extern "C" void* FUN_14006b1f0();
+class ActorValueInfo;
 
-extern "C" void* FUN_140c73c50(void* self)
+class ActorValue {
+public:
+    char pad000[0x188];
+    ActorValueInfo* pPOISON_RESISTANCE; // 0x188
+    char pad190[0x168];
+    ActorValueInfo* pMAGIC_RESISTANCE;  // 0x2f8
+};
+
+template<class T>
+struct BSTSingletonImplicit {
+    static T& QInstance();
+};
+
+class MagicItem {
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0a0();
+    virtual void unknown0a8();
+    virtual void unknown0b0();
+    virtual void unknown0b8();
+    virtual void unknown0c0();
+    virtual void unknown0c8();
+    virtual void unknown0d0();
+    virtual void unknown0d8();
+    virtual void unknown0e0();
+    virtual void unknown0e8();
+    virtual void unknown0f0();
+    virtual void unknown0f8();
+    virtual void unknown100();
+    virtual void unknown108();
+    virtual void unknown110();
+    virtual void unknown118();
+    virtual void unknown120();
+    virtual void unknown128();
+    virtual void unknown130();
+    virtual void unknown138();
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void unknown168();
+    virtual void unknown170();
+    virtual void unknown178();
+    virtual void unknown180();
+    virtual void unknown188();
+    virtual void unknown190();
+    virtual void unknown198();
+    virtual void unknown1a0();
+    virtual void unknown1a8();
+    virtual void unknown1b0();
+    virtual void unknown1b8();
+    virtual void unknown1c0();
+    virtual void unknown1c8();
+    virtual void unknown1d0();
+    virtual void unknown1d8();
+    virtual void unknown1e0();
+    virtual void unknown1e8();
+    virtual void unknown1f0();
+    virtual void unknown1f8();
+    virtual void unknown200();
+    virtual void unknown208();
+    virtual void unknown210();
+    virtual void unknown218();
+    virtual void unknown220();
+    virtual void unknown228();
+    virtual void unknown230();
+    virtual void unknown238();
+    virtual void unknown240();
+    virtual void unknown248();
+    virtual void unknown250();
+    virtual void unknown258();
+    virtual void unknown260();
+    virtual void unknown268();
+    virtual void unknown270();
+    virtual void unknown278();
+    virtual void unknown280();
+    virtual void unknown288();
+    virtual void unknown290();
+    virtual void unknown298();
+    virtual void unknown2a0();
+    virtual void unknown2a8();
+    virtual void unknown2b0();
+    virtual void unknown2b8();
+    virtual void unknown2c0();
+    virtual void unknown2c8();
+    virtual void unknown2d0();
+    virtual void unknown2d8();
+    virtual void unknown2e0();
+    virtual void unknown2e8();
+    virtual void unknown2f0();
+    virtual void unknown2f8();
+    virtual void unknown300();
+    virtual void unknown308();
+    virtual void unknown310();
+    virtual void unknown318();
+    virtual void unknown320();
+    virtual void unknown328();
+    virtual void unknown330();
+    virtual void unknown338();
+    virtual void unknown340();
+    virtual void unknown348();
+    virtual void unknown350();
+    virtual void unknown358();
+    virtual void unknown360();
+    virtual void unknown368();
+    virtual void unknown370();
+    virtual void unknown378();
+    virtual void unknown380();
+    virtual void unknown388();
+    virtual void unknown390();
+    virtual void unknown398();
+    virtual void unknown3a0();
+    virtual bool unknown3a8();
+};
+
+namespace MagicUtilities {
+const ActorValueInfo* GetSpellResistance(const MagicItem& arSpell);
+}
+
+// src: PC_PDB_2019 0x140c73c50
+const ActorValueInfo* MagicUtilities::GetSpellResistance(const MagicItem& arSpell)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
-    typedef bool (*Fn)(void*);
-    if (reinterpret_cast<Fn>(vtable[0x3a8 / 8])(self)) {
-        uint8_t* p = static_cast<uint8_t*>(FUN_14006b1f0());
-        return *reinterpret_cast<void**>(p + 0x188);
+    if (const_cast<MagicItem&>(arSpell).unknown3a8()) {
+        ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
+        return av.pPOISON_RESISTANCE;
     }
-    uint8_t* p = static_cast<uint8_t*>(FUN_14006b1f0());
-    return *reinterpret_cast<void**>(p + 0x2f8);
+    ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
+    return av.pMAGIC_RESISTANCE;
 }
 }   // namespace f4m_140c73c50
 
@@ -1241,222 +1448,124 @@ MagicItemDataCollector::MagicItemDataCollector(MagicItem& spell)
 
 // @f4 0x140c73d10
 namespace f4m_140c73d10 {
-// src: PC_PDB_2019 0x140c73d10
-struct ThirdObject_140c73d10 {
-    uint64_t unk0;
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint32_t unk1A8;
-    uint32_t type1AC;
+
+namespace BSContainer {
+enum ForEachResult : int {
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2,
+};
+}   // namespace BSContainer
+
+namespace MagicSystem {
+enum Delivery : int;
+}   // namespace MagicSystem
+
+enum RACE_SIZE : int;
+
+class TESRace {
+public:
+    char pad00[0x1AC];
+    struct {
+        RACE_SIZE eRaceSize;
+    } Data;
 };
 
-struct SubObject_140c73d10 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t marker1A;
-    uint8_t unk1B;
-    uint32_t unk1C;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    ThirdObject_140c73d10* linked1B8;
+class TESForm {
+public:
+    char pad00[0x1A];
+    uint8_t cFormType;
+    char pad1B[0x19D];
+    TESRace* linked1B8;
 };
 
-struct EffectData_140c73d10 {
-    uint64_t unk0;
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint32_t flags70;
-    uint32_t unk74;
-    SubObject_140c73d10* sub78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint32_t typeD0;
-    uint32_t unkD4;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint32_t unkF0;
-    uint32_t typeF4;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        uint32_t iFlags;
+        char pad04[0x04];
+        TESForm* pAssociatedForm;
+        char pad10[0x50];
+        uint32_t eArchetype;
+        char pad64[0x0C];
+        void* pProjectileBase;
+        char pad78[0x0C];
+        uint32_t eDelivery;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
 };
 
-struct EffectItem {
-    uint64_t unk00;
-    uint64_t unk08;
-    EffectData_140c73d10* data10;
+class EffectItem {
+public:
+    char pad00[0x10];
+    EffectSetting* pEffectSetting;
+
     int GetArea() const;
 };
 
-struct ArrayBlock_140c73d10 {
+class MagicItem {
+public:
+    static void CheckItemCost(EffectItem* apItem, MagicSystem::Delivery aeDelivery, bool abAreaOnly, EffectItem*& arpCostliestItem, int& ariMaxCost);
+};
+
+struct EffectItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase array;
 };
 
-struct MagicItemDataCollector_140c73d10 {
-    void* vtbl;
-    uint64_t unk08;
-    ArrayBlock_140c73d10 block10;
+class MagicItemDataCollector {
+public:
+    enum Flag : int {
+        DC_SKIP_COST_CHECK = 1,
+        DC_SKIP_PROJECTILE_CHECK = 2,
+        DC_SKIP_AREA_CHECK = 4,
+        DC_FIRST_EFFECT_ONLY = 8,
+    };
+
+    char pad08[0x08];
+    EffectItemArray ProjectileEffectList;
     EffectItem* pCostliestEffect;
     int iHighestCost;
-    uint32_t unk34;
+    uint32_t pad34;
     EffectItem* pLargestAreaEffect;
     float fHighestArea;
-    uint32_t uiFlags;
+    unsigned int uiFlags;
     bool bSummonsExtraLargeCreature;
 
-    bool FUN_140c73d10(EffectItem* apItem);
+    virtual BSContainer::ForEachResult operator()(EffectItem* apItem);
 };
 
-void FUN_1400793d0(EffectItem* item, uint32_t kind, bool flag, EffectItem** cost, int* best);
-int FUN_14006d230(EffectItem* item);
-
-bool MagicItemDataCollector_140c73d10::FUN_140c73d10(EffectItem* apItem)
+// src: PC_PDB_2019 0x140c73d10
+BSContainer::ForEachResult MagicItemDataCollector::operator()(EffectItem* apItem)
 {
     if (apItem) {
-        if (!(uiFlags & 1))
-            FUN_1400793d0(apItem, 5, false, &pCostliestEffect, &iHighestCost);
+        if (!(uiFlags & DC_SKIP_COST_CHECK))
+            MagicItem::CheckItemCost(apItem, static_cast<MagicSystem::Delivery>(5), false, pCostliestEffect, iHighestCost);
 
         uint8_t flag1 = (uint8_t)(uiFlags >> 1);
         if (!(flag1 & 1)) {
-            EffectData_140c73d10* data = apItem->data10;
-            if (data->typeF4 == 4 && data->unkE0 != 0) {
-                ArrayBlock_140c73d10* block = &block10;
-                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&block->allocator);
-                uint32_t index = block->array.AddUninitialized(functor, block->allocator.capacity, 8);
+            EffectSetting* pEffectSetting = apItem->pEffectSetting;
+            if (pEffectSetting->data.eDelivery == 4 && pEffectSetting->data.pProjectileBase != nullptr) {
+                EffectItemArray* list = &ProjectileEffectList;
+                BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&list->allocator);
+                uint32_t index = list->array.AddUninitialized(functor, list->allocator.capacity, 8);
                 if (index != 0xFFFFFFFF) {
-                    EffectItem** slot = static_cast<EffectItem**>(block->allocator.data) + index;
+                    EffectItem** slot = static_cast<EffectItem**>(list->allocator.data) + index;
                     if (slot)
                         *slot = apItem;
                 }
             }
         }
 
-        EffectData_140c73d10* data2 = apItem->data10;
-        if (data2) {
-            if (data2->typeD0 == 0x12) {
-                SubObject_140c73d10* sub = data2->sub78;
-                if (sub && sub->marker1A == 0x2d) {
-                    ThirdObject_140c73d10* third = sub->linked1B8;
-                    if (third && third->type1AC == 3)
+        EffectSetting* pEffectSetting2 = apItem->pEffectSetting;
+        if (pEffectSetting2) {
+            if (pEffectSetting2->data.eArchetype == 0x12) {
+                TESForm* pform = pEffectSetting2->data.pAssociatedForm;
+                if (pform && pform->cFormType == 0x2d) {
+                    TESRace* prace = pform->linked1B8;
+                    if (prace && prace->Data.eRaceSize == static_cast<RACE_SIZE>(3))
                         bSummonsExtraLargeCreature = true;
                 }
             }
@@ -1464,8 +1573,8 @@ bool MagicItemDataCollector_140c73d10::FUN_140c73d10(EffectItem* apItem)
 
         uint8_t flag2 = (uint8_t)(uiFlags >> 2);
         if (!(flag2 & 1)) {
-            if (((uint8_t)~(uint8_t)(apItem->data10->flags70 >> 0x19)) & 1) {
-                float area = (float)FUN_14006d230(apItem);
+            if (((uint8_t)~(uint8_t)(apItem->pEffectSetting->data.iFlags >> 0x19)) & 1) {
+                float area = (float)apItem->GetArea();
                 if (area > fHighestArea) {
                     fHighestArea = area;
                     pLargestAreaEffect = apItem;
@@ -1474,7 +1583,7 @@ bool MagicItemDataCollector_140c73d10::FUN_140c73d10(EffectItem* apItem)
         }
     }
     uint8_t endFlag = (uint8_t)(uiFlags >> 3);
-    return ((uint8_t)~endFlag) & 1;
+    return static_cast<BSContainer::ForEachResult>(((uint8_t)~endFlag) & 1);
 }
 }   // namespace f4m_140c73d10
 

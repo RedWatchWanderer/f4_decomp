@@ -177,9 +177,15 @@ extern float DAT_14372dad8;
 extern float DAT_142c4b1a0;
 extern float DAT_142c48d60;
 
-float FUN_140665f80(float a, float b)
+class MagicFormulas {
+public:
+    static float CalcConstantEffectMagnitude(float afEffectBaseCost, float afConstantEffectEnchantFactor, int);
+};
+
+// src: PC_PDB_2019 0x140665f80
+float MagicFormulas::CalcConstantEffectMagnitude(float afEffectBaseCost, float afConstantEffectEnchantFactor, int)
 {
-    float v = a * b;
+    float v = afEffectBaseCost * afConstantEffectEnchantFactor;
     v = v + DAT_14372dad8;
     v = v + DAT_142c4b1a0;
     int truncated = (int)v;

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
+#include "CombatFollowTargetPathController.h"
+#include "CombatPath.h"
 
 // @f4 0x1411fa240
 namespace f4m_1411fa240 {
@@ -144,14 +146,11 @@ CombatFollowTargetPathController::CombatFollowTargetPathController(BSPointerHand
 }   // namespace f4m_1411fa370
 
 // @f4 0x1411fa9b0
-namespace f4m_1411fa9b0 {
-extern void FUN_1411da9a0(void* value);
-
-void FUN_1411fa9b0(void*, void* value)
+// src: PC_PDB_2019 0x1411fa9b0
+void CombatFollowTargetPathController::Shutdown(CombatPath* apPath)
 {
-    FUN_1411da9a0(value);
+    apPath->ResetSpeed();
 }
-}   // namespace f4m_1411fa9b0
 
 // @f4 0x1411faaa0
 namespace f4m_1411faaa0 {

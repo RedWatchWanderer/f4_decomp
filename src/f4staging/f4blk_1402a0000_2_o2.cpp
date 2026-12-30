@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BGSAttractionRule.h"
+#include "TESForm.h"
 
 // @f4 0x1402a2210
 namespace f4m_1402a2210 {
@@ -440,26 +442,18 @@ uint64_t FUN_1402a2620(uint64_t arg1)
 }   // namespace f4m_1402a2620
 
 // @f4 0x1402a2660
-namespace f4m_1402a2660 {
-void FUN_140152130();
-
-void FUN_1402a2660(void)
+// src: PC_PDB_2019 0x1402a2660
+void BGSAttractionRule::InitializeData()
 {
-    FUN_140152130();
-    return;
+    TESForm::InitializeData();
 }
-}   // namespace f4m_1402a2660
 
 // @f4 0x1402a2670
-namespace f4m_1402a2670 {
-void FUN_140152220();
-
-void FUN_1402a2670(void)
+// src: PC_PDB_2019 0x1402a2670
+void BGSAttractionRule::ClearData()
 {
-    FUN_140152220();
-    return;
+    TESForm::ClearData();
 }
-}   // namespace f4m_1402a2670
 
 // @f4 0x1402a2680
 namespace f4m_1402a2680 {

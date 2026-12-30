@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include "IMovementInterface.h"
 #include <DirectXMath.h>
+#include "MovementStateTweener.h"
 
 // @f4 0x14254d020
 namespace f4m_14254d020 {
@@ -593,33 +594,25 @@ void* FUN_14254d7d0()
 }   // namespace f4m_14254d7d0
 
 // @f4 0x14254d830
-namespace f4m_14254d830 {
-class MovementStateTweener;
-
-bool FUN_14254d830(const MovementStateTweener*)
+// src: PC_PDB_2019 0x14254d830
+unsigned char MovementStateTweener::GetAgentSaveType() const
 {
     return true;
 }
-}   // namespace f4m_14254d830
 
 // @f4 0x14254d840
-namespace f4m_14254d840 {
-// Always true (a trivial override).
-bool FUN_14254d840()
+// src: PC_PDB_2019 0x14254d840
+unsigned char MovementStateTweener::QClassAgentSaveType()
 {
     return true;
 }
-}   // namespace f4m_14254d840
 
 // @f4 0x14254d850
-namespace f4m_14254d850 {
-class MovementStateTweener;
-
-int FUN_14254d850(const MovementStateTweener*)
+// src: PC_PDB_2019 0x14254d850
+IPipelineStageInterface* MovementStateTweener::GetPipelineStageInterface(const BSFixedString&)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_14254d850
 
 // @f4 0x14254d860
 namespace f4m_14254d860 {

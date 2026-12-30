@@ -6,61 +6,45 @@
 #include <string.h>
 #include <stdint.h>
 #include <atomic>
+#include "NiInterpolator.h"
+#include "NiKeyBasedInterpolator.h"
+#include "NiPathInterpolator.h"
+#include "NiTransformInterpolator.h"
 
 // @f4 0x141c21020
-namespace f4m_141c21020 {
-void FUN_141c2bd50();
-
-void FUN_141c21020(void)
+// src: PC_PDB_2019 0x141c21020
+bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
-    FUN_141c2bd50();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
-}   // namespace f4m_141c21020
 
 // @f4 0x141c21030
-namespace f4m_141c21030 {
-void FUN_141c2bd80();
-
-void FUN_141c21030(void)
+// src: PC_PDB_2019 0x141c21030
+bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
-    FUN_141c2bd80();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c21030
 
 // @f4 0x141c21040
-namespace f4m_141c21040 {
-void FUN_141c2bd70();
-
-void FUN_141c21040(void)
+// src: PC_PDB_2019 0x141c21040
+bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
-    FUN_141c2bd70();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c21040
 
 // @f4 0x141c21050
-namespace f4m_141c21050 {
-void FUN_141c2bd60();
-
-void FUN_141c21050(void)
+// src: PC_PDB_2019 0x141c21050
+bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
-    FUN_141c2bd60();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c21050
 
 // @f4 0x141c21060
-namespace f4m_141c21060 {
-void FUN_141c2bd40();
-
-void FUN_141c21060(void)
+// src: PC_PDB_2019 0x141c21060
+bool NiTransformInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
-    FUN_141c2bd40();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c21060
 
 // @f4 0x141c21070
 namespace f4m_141c21070 {
@@ -1015,14 +999,11 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
 }   // namespace f4m_141c21b00
 
 // @f4 0x141c21dd0
-namespace f4m_141c21dd0 {
-class NiPathInterpolator;
-
-bool FUN_141c21dd0(const NiPathInterpolator*)
+// src: PC_PDB_2019 0x141c21dd0
+bool NiPathInterpolator::IsTransformValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c21dd0
 
 // @f4 0x141c21f70
 namespace f4m_141c21f70 {

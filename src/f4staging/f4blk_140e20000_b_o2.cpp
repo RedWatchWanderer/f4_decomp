@@ -649,15 +649,19 @@ float FUN_140e2bac0(const void* record)
 
 // @f4 0x140e2bad0
 namespace f4m_140e2bad0 {
-struct Self140e2bad0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; int f098;
-    float value;
+class AIProcess
+{
+public:
+    void SetDeathTime(float afDeathTime);
+
+    char pad00[0x9c];
+    float fDeathTime;   // 0x9C
 };
 
-// src: reasoned - field accessor at offset 0x9c
-void FUN_140e2bad0(Self140e2bad0* self, float value)
+// src: PC_PDB_2019 0x140e2bad0
+void AIProcess::SetDeathTime(float afDeathTime)
 {
-    self->value = value;
+    fDeathTime = afDeathTime;
 }
 }   // namespace f4m_140e2bad0
 

@@ -7,6 +7,8 @@
 #include <Windows.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSSmallBlockAllocator.h"
+#include "BSThread.h"
 
 // @f4 0x141b1c120
 namespace f4m_141b1c120 {
@@ -219,13 +221,11 @@ bool BSSmallBlockAllocator::GetPoolStats(MemoryPoolStats* apStats, unsigned int 
 }   // namespace f4m_141b1c280
 
 // @f4 0x141b1c370
-namespace f4m_141b1c370 {
-// Returns the fixed value 0x40; what the value means is not known yet.
-int FUN_141b1c370()
+// src: PC_PDB_2019 0x141b1c370
+unsigned int BSSmallBlockAllocator::QTotalPools() const
 {
     return 0x40;
 }
-}   // namespace f4m_141b1c370
 
 // @f4 0x141b1c380
 namespace f4m_141b1c380 {
@@ -248,24 +248,18 @@ extern "C" bool FUN_141b1c380(TargetStruct* self, uint64_t value)
 }   // namespace f4m_141b1c380
 
 // @f4 0x141b1c3f0
-namespace f4m_141b1c3f0 {
-void FUN_141b1c590(void*, void*, void*, unsigned char);
-
-void FUN_141b1c3f0(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x141b1c3f0
+void* BSSmallBlockAllocator::AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
 {
-    FUN_141b1c590(apArg1, apArg2, apArg3, 1);
+    return BaseAllocate(auiSize, auiAlignment, true);
 }
-}   // namespace f4m_141b1c3f0
 
 // @f4 0x141b1c400
-namespace f4m_141b1c400 {
-void FUN_141b1c590(void*, void*, void*, int);
-
-void FUN_141b1c400(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x141b1c400
+void* BSSmallBlockAllocator::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
 {
-    FUN_141b1c590(apArg1, apArg2, apArg3, 0);
+    return BaseAllocate(auiSize, auiAlignment, false);
 }
-}   // namespace f4m_141b1c400
 
 // @f4 0x141b1c410
 namespace f4m_141b1c410 {
@@ -1041,14 +1035,11 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, 
 }   // namespace f4m_141b1cee0
 
 // @f4 0x141b1cfa0
-namespace f4m_141b1cfa0 {
-class BSThread;
-
-int FUN_141b1cfa0(const BSThread*)
+// src: PC_PDB_2019 0x141b1cfa0
+unsigned int BSThread::ThreadProc()
 {
     return 0;
 }
-}   // namespace f4m_141b1cfa0
 
 // @f4 0x141b1cfb0
 namespace f4m_141b1cfb0 {

@@ -362,15 +362,26 @@ void FUN_140204580(TESObjectREFR* target, TESObjectREFR* source)
 
 // @f4 0x1402045d0
 namespace f4m_1402045d0 {
-void* FUN_140204400(void*);
-void FUN_140481020(void*, int, void*);
+class BGSKeyword;
+class TESObjectREFR;
 
-void FUN_1402045d0(void* object)
+class TESObjectREFR
 {
-    void* result = FUN_140204400(object);
-    if (result != 0) {
-        FUN_140481020(object, 0, result);
+public:
+    void SetLinkedRef(TESObjectREFR* apRef, BGSKeyword* apKeyword);
+};
+
+namespace TerminalUtils {
+BGSKeyword* GetTerminalLinkKeyword(const TESObjectREFR& arRefr);
+
+// src: PC_PDB_2019 0x1402045d0
+void UnlinkFromTerminal(TESObjectREFR& arTerminalLink)
+{
+    BGSKeyword* result = GetTerminalLinkKeyword(arTerminalLink);
+    if (result != NULL) {
+        arTerminalLink.SetLinkedRef(NULL, result);
     }
+}
 }
 }   // namespace f4m_1402045d0
 
@@ -454,22 +465,26 @@ int Visitor_140204b30::FUN_140204b30(const uint32_t* handle)
 }   // namespace f4m_140204b30
 
 // @f4 0x140204d90
-namespace f4m_140204d90 {
-extern float DAT_1436dbe70;
-extern float DAT_1436dbe88;
-extern float DAT_1458df60c;
+class TESObjectREFR;
+extern float DAT_1458df60c;   // Workshop::BuildTimer
+extern float DAT_1436dbe88;   // the value of the setting Workshop::fWorkshopBuildResourceTimer
+extern float DAT_1436dbe70;   // the value of the setting Workshop::fWorkshopBuildBaseTimer
 
-uint8_t FUN_1401f3000();
+namespace Workshop {
+bool IsResourceObject(TESObjectREFR& arRefr);
+}
 
-void FUN_140204d90()
+namespace Workshop {
+// src: PC_PDB_2019 0x140204d90
+void StartBuildTimer(TESObjectREFR& arBuiltItem)
 {
-    if (FUN_1401f3000() != 0) {
+    if (IsResourceObject(arBuiltItem) != false) {
         DAT_1458df60c = DAT_1436dbe88;
         return;
     }
     DAT_1458df60c = DAT_1436dbe70;
 }
-}   // namespace f4m_140204d90
+}
 
 // @f4 0x140204e80
 namespace f4m_140204e80 {

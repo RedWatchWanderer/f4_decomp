@@ -10,28 +10,54 @@
 
 // @f4 0x140e8c030
 namespace f4m_140e8c030 {
-uint64_t FUN_141b10fc0(uint64_t);
-uint64_t FUN_141b11250(uint64_t);
-uint64_t FUN_141b111f0(uint64_t);
+class BGSPerkEntry;
 
-void FUN_140e8c030(uint64_t arg1)
+class BSTArrayHeapAllocator
 {
-    uint64_t loopValue1 = arg1 + 0xed0;
-    uint32_t loopValue2 = 0x9d;
-    for (;;) {
-        loopValue1 = (loopValue1 - 0x18);
-        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value361 == static_cast<uint64_t>(0))) {
-            FUN_141b111f0(loopValue1);
-            *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
-        }
-        FUN_141b10fc0(loopValue1 + 0x10);
-        FUN_141b11250(loopValue1);
-        loopValue2 = (loopValue2 - 1);
-        if (!(static_cast<int32_t>(loopValue2) >= 0)) {
-            break;
-        }
-    }
+public:
+	void Deallocate();
+	~BSTArrayHeapAllocator();
+
+	void* pBuffer;
+	uint32_t iAllocSize;
+	uint32_t pad0c;
+};
+
+class BSTArrayBase
+{
+public:
+	~BSTArrayBase();
+
+	uint32_t iSize;
+};
+
+struct AIPerkData {
+	char PerkEntryArrays[0xed0]; // 0x0000 BSTArray<BGSPerkEntry*,BSTArrayHeapAllocator>[158]
+
+	~AIPerkData();
+};
+
+// src: PC_PDB_2019 0x140e8c030
+AIPerkData::~AIPerkData()
+{
+	uint64_t loopValue1 = (uint64_t)this + 0xed0;
+	uint32_t loopValue2 = 0x9d;
+	for (;;) {
+		loopValue1 = (loopValue1 - 0x18);
+		BSTArrayHeapAllocator* alloc = reinterpret_cast<BSTArrayHeapAllocator*>(loopValue1);
+		BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(loopValue1 + 0x10);
+		const uint64_t value361 = *reinterpret_cast<const uint64_t*>(loopValue1);
+		if (!(value361 == static_cast<uint64_t>(0))) {
+			alloc->Deallocate();
+			*reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
+		}
+		base->~BSTArrayBase();
+		alloc->~BSTArrayHeapAllocator();
+		loopValue2 = (loopValue2 - 1);
+		if (!(static_cast<int32_t>(loopValue2) >= 0)) {
+			break;
+		}
+	}
 }
 }   // namespace f4m_140e8c030
 

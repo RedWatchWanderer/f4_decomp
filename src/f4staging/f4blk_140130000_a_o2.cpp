@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BGSDestructibleObjectForm.h"
+#include "DestructibleObjectData.h"
 
 // @f4 0x14013a090
 namespace f4m_14013a090 {
@@ -188,21 +190,15 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
 }   // namespace f4m_14013a1a0
 
 // @f4 0x14013a2f0
-namespace f4m_14013a2f0 {
-struct Data_14013a2f0 { char pad00[4]; uint8_t count; };
-struct Entry_14013a2f0 { char pad00[8]; Data_14013a2f0* data; };
-
-Entry_14013a2f0* FUN_14013a360();
-
-bool FUN_14013a2f0()
+// src: PC_PDB_2019 0x14013a2f0
+bool BGSDestructibleObjectForm::IsDestructible(TESForm* apForm)
 {
-    Entry_14013a2f0* entry = FUN_14013a360();
+    BGSDestructibleObjectForm* entry = GetDestructionForm(apForm);
     if (!entry)
         return false;
-    Data_14013a2f0* data = entry->data;
-    return data && data->count > 0;
+    DestructibleObjectData* data = entry->pData;
+    return data && data->cNumStages > 0;
 }
-}   // namespace f4m_14013a2f0
 
 // @f4 0x14013a330
 namespace f4m_14013a330 {

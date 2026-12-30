@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BGSDistantTreeBlock.h"
 
 // @f4 0x1407b0040
 namespace f4m_1407b0040 {
@@ -57,15 +58,11 @@ void FUN_1407b0040(Object* apThis)
 }   // namespace f4m_1407b0040
 
 // @f4 0x1407b03a0
-namespace f4m_1407b03a0 {
-void FUN_1407afe80();
-
-void FUN_1407b03a0(void)
+// src: PC_PDB_2019 0x1407b03a0
+void BGSDistantTreeBlock::Detach()
 {
-    FUN_1407afe80();
-    return;
+    ClearTrees();
 }
-}   // namespace f4m_1407b03a0
 
 // @f4 0x1407b03b0
 namespace f4m_1407b03b0 {

@@ -5,6 +5,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSInputEventUser.h"
+#include "HeldStateHandler.h"
+#include "PlayerInputHandler.h"
 
 // @f4 0x140f4c040
 namespace f4m_140f4c040 {
@@ -293,56 +296,25 @@ void FUN_140f4c590_Object::FUN_140f4c590(bool on)
 }   // namespace f4m_140f4c590
 
 // @f4 0x140f4c5a0
-namespace f4m_140f4c5a0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x140f4c5a0
+void HeldStateHandler::SetHeldStateActive(bool abFlag)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    unsigned char unk20;
-};
-void FUN_140f4c5a0(UnknownRecord* record, unsigned char value)
-{
-    record->unk20 = value;
+    bHeldStateActive = abFlag;
 }
-}   // namespace f4m_140f4c5a0
 
 // @f4 0x140f4c5b0
-namespace f4m_140f4c5b0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x140f4c5b0
+void PlayerInputHandler::SetInQuickContainer(bool aInQuickContainer)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    unsigned char unk18;
-};
-void FUN_140f4c5b0(UnknownRecord* record, unsigned char value)
-{
-    record->unk18 = value;
+    InQuickContainer = aInQuickContainer;
 }
-}   // namespace f4m_140f4c5b0
 
 // @f4 0x140f4c5c0
-namespace f4m_140f4c5c0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x140f4c5c0
+void BSInputEventUser::SetInputEventHandlingEnabled(bool abEnabled)
 {
-    int unk00;
-    int unk04;
-    unsigned char unk08;
-};
-void FUN_140f4c5c0(UnknownRecord* record, unsigned char value)
-{
-    record->unk08 = value;
+    InputEventHandlingEnabled = abEnabled;
 }
-}   // namespace f4m_140f4c5c0
 
 // @f4 0x140f4c5d0
 namespace f4m_140f4c5d0 {
@@ -354,25 +326,11 @@ void FUN_140f4c5d0(void* self, void* other)
 }   // namespace f4m_140f4c5d0
 
 // @f4 0x140f4c5e0
-namespace f4m_140f4c5e0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x140f4c5e0
+void HeldStateHandler::SetTriggerForceRelease(bool abProcRelease)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    unsigned char unk20;
-    unsigned char unk21;
-};
-void FUN_140f4c5e0(UnknownRecord* record, unsigned char value)
-{
-    record->unk21 = value;
+    bTriggerReleaseEvent = abProcRelease;
 }
-}   // namespace f4m_140f4c5e0
 
 // @f4 0x140f4c5f0
 namespace f4m_140f4c5f0 {

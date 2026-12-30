@@ -7,6 +7,11 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <new>
+#include "BSAttachTechniques_BSAttachTechnique.h"
+#include "BSBlastNode.h"
+#include "BSDamageStage.h"
+#include "BSDebrisNode.h"
+#include "BSRangeNode.h"
 
 // @f4 0x141cc0060
 namespace f4m_141cc0060 {
@@ -296,14 +301,11 @@ uint8_t Object_141cc0310::FUN_141cc0310() const
 }   // namespace f4m_141cc0310
 
 // @f4 0x141cc0320
-namespace f4m_141cc0320 {
-struct Obj {
-    char m_pad[0x143];
-    unsigned char m_value;
-};
-
-void FUN_141cc0320(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_141cc0320
+// src: PC_PDB_2019 0x141cc0320
+void BSRangeNode::SetMax(unsigned char acVal)
+{
+    cMax = acVal;
+}
 
 // @f4 0x141cc0330
 namespace f4m_141cc0330 {
@@ -349,26 +351,18 @@ extern "C" void* FUN_141cc0340(void* self, void* arg)
 }   // namespace f4m_141cc0340
 
 // @f4 0x141cc03e0
-namespace f4m_141cc03e0 {
-void FUN_141cbfde0();
-
-void FUN_141cc03e0(void)
+// src: PC_PDB_2019 0x141cc03e0
+void BSBlastNode::LoadBinary(NiStream& arStream)
 {
-    FUN_141cbfde0();
-    return;
+    BSRangeNode::LoadBinary(arStream);
 }
-}   // namespace f4m_141cc03e0
 
 // @f4 0x141cc03f0
-namespace f4m_141cc03f0 {
-void FUN_141cbfe90();
-
-void FUN_141cc03f0(void)
+// src: PC_PDB_2019 0x141cc03f0
+void BSBlastNode::LinkObject(NiStream& arStream)
 {
-    FUN_141cbfe90();
-    return;
+    BSRangeNode::LinkObject(arStream);
 }
-}   // namespace f4m_141cc03f0
 
 // @f4 0x141cc0400
 namespace f4m_141cc0400 {
@@ -392,26 +386,18 @@ bool BSBlastNode::FUN_141cc0400(NiStream& stream)
 }   // namespace f4m_141cc0400
 
 // @f4 0x141cc0420
-namespace f4m_141cc0420 {
-void FUN_141cbfec0();
-
-void FUN_141cc0420(void)
+// src: PC_PDB_2019 0x141cc0420
+void BSBlastNode::SaveBinary(NiStream& arStream)
 {
-    FUN_141cbfec0();
-    return;
+    BSRangeNode::SaveBinary(arStream);
 }
-}   // namespace f4m_141cc0420
 
 // @f4 0x141cc0430
-namespace f4m_141cc0430 {
-void FUN_141cbff70();
-
-void FUN_141cc0430(void)
+// src: PC_PDB_2019 0x141cc0430
+bool BSBlastNode::IsEqual(NiObject* apObject)
 {
-    FUN_141cbff70();
-    return;
+    return BSRangeNode::IsEqual(apObject);
 }
-}   // namespace f4m_141cc0430
 
 // @f4 0x141cc0440
 namespace f4m_141cc0440 {
@@ -446,16 +432,13 @@ Result1* FUN_141cc0440()
 }   // namespace f4m_141cc0440
 
 // @f4 0x141cc04b0
-namespace f4m_141cc04b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cc0440();
-
-void FUN_141cc04b0(void)
+namespace CreateNS_BSBlastNode {
+// src: PC_PDB_2019 0x141cc04b0
+NiObject* Create()
 {
-    FUN_141cc0440();
-    return;
+    return BSBlastNode::CreateObject();
 }
-}   // namespace f4m_141cc04b0
+}
 
 // @f4 0x141cc04c0
 namespace f4m_141cc04c0 {
@@ -553,59 +536,40 @@ extern "C" void* FUN_141cc0570(void* self, void* arg)
 }   // namespace f4m_141cc0570
 
 // @f4 0x141cc0610
-namespace f4m_141cc0610 {
-void FUN_141cbfde0();
-
-void FUN_141cc0610(void)
+// src: PC_PDB_2019 0x141cc0610
+void BSDebrisNode::LoadBinary(NiStream& arStream)
 {
-    FUN_141cbfde0();
-    return;
+    BSRangeNode::LoadBinary(arStream);
 }
-}   // namespace f4m_141cc0610
 
 // @f4 0x141cc0620
-namespace f4m_141cc0620 {
-void FUN_141cbfe90();
-
-void FUN_141cc0620(void)
+// src: PC_PDB_2019 0x141cc0620
+void BSDebrisNode::LinkObject(NiStream& arStream)
 {
-    FUN_141cbfe90();
-    return;
+    BSRangeNode::LinkObject(arStream);
 }
-}   // namespace f4m_141cc0620
 
 // @f4 0x141cc0630
-namespace f4m_141cc0630 {
-unsigned char FUN_141cbfea0();
-
-bool FUN_141cc0630()
+// src: PC_PDB_2019 0x141cc0630
+bool BSDebrisNode::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141cbfea0();
+    unsigned char result = BSRangeNode::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cc0630
 
 // @f4 0x141cc0650
-namespace f4m_141cc0650 {
-void FUN_141cbfec0();
-
-void FUN_141cc0650(void)
+// src: PC_PDB_2019 0x141cc0650
+void BSDebrisNode::SaveBinary(NiStream& arStream)
 {
-    FUN_141cbfec0();
-    return;
+    BSRangeNode::SaveBinary(arStream);
 }
-}   // namespace f4m_141cc0650
 
 // @f4 0x141cc0660
-namespace f4m_141cc0660 {
-void FUN_141cbff70();
-
-void FUN_141cc0660(void)
+// src: PC_PDB_2019 0x141cc0660
+bool BSDebrisNode::IsEqual(NiObject* apObject)
 {
-    FUN_141cbff70();
-    return;
+    return BSRangeNode::IsEqual(apObject);
 }
-}   // namespace f4m_141cc0660
 
 // @f4 0x141cc0670
 namespace f4m_141cc0670 {
@@ -640,16 +604,13 @@ Result1* FUN_141cc0670()
 }   // namespace f4m_141cc0670
 
 // @f4 0x141cc06e0
-namespace f4m_141cc06e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cc0670();
-
-void FUN_141cc06e0(void)
+namespace CreateNS_BSDebrisNode {
+// src: PC_PDB_2019 0x141cc06e0
+NiObject* Create()
 {
-    FUN_141cc0670();
-    return;
+    return BSDebrisNode::CreateObject();
 }
-}   // namespace f4m_141cc06e0
+}
 
 // @f4 0x141cc06f0
 namespace f4m_141cc06f0 {
@@ -753,59 +714,40 @@ Result1* FUN_141cc07a0(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 }   // namespace f4m_141cc07a0
 
 // @f4 0x141cc0840
-namespace f4m_141cc0840 {
-void FUN_141cbfde0();
-
-void FUN_141cc0840(void)
+// src: PC_PDB_2019 0x141cc0840
+void BSDamageStage::LoadBinary(NiStream& arStream)
 {
-    FUN_141cbfde0();
-    return;
+    BSRangeNode::LoadBinary(arStream);
 }
-}   // namespace f4m_141cc0840
 
 // @f4 0x141cc0850
-namespace f4m_141cc0850 {
-void FUN_141cbfe90();
-
-void FUN_141cc0850(void)
+// src: PC_PDB_2019 0x141cc0850
+void BSDamageStage::LinkObject(NiStream& arStream)
 {
-    FUN_141cbfe90();
-    return;
+    BSRangeNode::LinkObject(arStream);
 }
-}   // namespace f4m_141cc0850
 
 // @f4 0x141cc0860
-namespace f4m_141cc0860 {
-unsigned char FUN_141cbfea0();
-
-bool FUN_141cc0860()
+// src: PC_PDB_2019 0x141cc0860
+bool BSDamageStage::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141cbfea0();
+    unsigned char result = BSRangeNode::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cc0860
 
 // @f4 0x141cc0880
-namespace f4m_141cc0880 {
-void FUN_141cbfec0();
-
-void FUN_141cc0880(void)
+// src: PC_PDB_2019 0x141cc0880
+void BSDamageStage::SaveBinary(NiStream& arStream)
 {
-    FUN_141cbfec0();
-    return;
+    BSRangeNode::SaveBinary(arStream);
 }
-}   // namespace f4m_141cc0880
 
 // @f4 0x141cc0890
-namespace f4m_141cc0890 {
-void FUN_141cbff70();
-
-void FUN_141cc0890(void)
+// src: PC_PDB_2019 0x141cc0890
+bool BSDamageStage::IsEqual(NiObject* apObject)
 {
-    FUN_141cbff70();
-    return;
+    return BSRangeNode::IsEqual(apObject);
 }
-}   // namespace f4m_141cc0890
 
 // @f4 0x141cc08a0
 namespace f4m_141cc08a0 {
@@ -893,15 +835,13 @@ void FUN_141cc0950(Object_141cc0950* object)
 }   // namespace f4m_141cc0950
 
 // @f4 0x141cc0970
-namespace f4m_141cc0970 {
-void FUN_141cc08a0();
-
-void FUN_141cc0970(void)
+namespace CreateNS_BSDamageStage {
+// src: PC_PDB_2019 0x141cc0970
+NiObject* Create()
 {
-    FUN_141cc08a0();
-    return;
+    return BSDamageStage::CreateObject();
 }
-}   // namespace f4m_141cc0970
+}
 
 // @f4 0x141cc0980
 namespace f4m_141cc0980 {
@@ -1065,22 +1005,21 @@ BSAttachTechniques::BSAttachTechnique::~BSAttachTechnique()
 }   // namespace f4m_141cc0af0
 
 // @f4 0x141cc0b10
-namespace f4m_141cc0b10 {
-// Always true (a trivial override).
-bool FUN_141cc0b10()
+namespace BSAttachTechniques {
+// src: PC_PDB_2019 0x141cc0b10
+bool BSAttachTechnique::Detach(const AttachTechniqueInput&)
 {
     return true;
 }
-}   // namespace f4m_141cc0b10
+}
 
 // @f4 0x141cc0b20
-namespace f4m_141cc0b20 {
-class BGSHavokGeometryAttach;
-
-void FUN_141cc0b20(BGSHavokGeometryAttach*)
+namespace BSAttachTechniques {
+// src: PC_PDB_2019 0x141cc0b20
+void BSAttachTechnique::Init()
 {
 }
-}   // namespace f4m_141cc0b20
+}
 
 // @f4 0x141cc0b30
 namespace f4m_141cc0b30 {

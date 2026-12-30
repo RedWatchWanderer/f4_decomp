@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141c20000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBlendInterpolator.h"
+#include "NiBlendTransformInterpolator.h"
 
 
 // @f4 0x141c24250
@@ -177,59 +179,40 @@ void* CreateGuardedProperty_141c24620(void* self, void* arg) {
 }   // namespace f4m_141c24620
 
 // @f4 0x141c24700
-namespace f4m_141c24700 {
-void FUN_141c29a90();
-
-void FUN_141c24700(void)
+// src: PC_PDB_2019 0x141c24700
+void NiBlendTransformInterpolator::LoadBinary(NiStream& kStream)
 {
-    FUN_141c29a90();
-    return;
+    NiBlendInterpolator::LoadBinary(kStream);
 }
-}   // namespace f4m_141c24700
 
 // @f4 0x141c24710
-namespace f4m_141c24710 {
-void FUN_141c29d10();
-
-void FUN_141c24710(void)
+// src: PC_PDB_2019 0x141c24710
+void NiBlendTransformInterpolator::LinkObject(NiStream& kStream)
 {
-    FUN_141c29d10();
-    return;
+    NiBlendInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c24710
 
 // @f4 0x141c24720
-namespace f4m_141c24720 {
-void FUN_141c29d20();
-
-void FUN_141c24720(void)
+// src: PC_PDB_2019 0x141c24720
+bool NiBlendTransformInterpolator::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c29d20();
-    return;
+    return NiBlendInterpolator::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c24720
 
 // @f4 0x141c24730
-namespace f4m_141c24730 {
-void FUN_141c29da0();
-
-void FUN_141c24730(void)
+// src: PC_PDB_2019 0x141c24730
+void NiBlendTransformInterpolator::SaveBinary(NiStream& kStream)
 {
-    FUN_141c29da0();
-    return;
+    NiBlendInterpolator::SaveBinary(kStream);
 }
-}   // namespace f4m_141c24730
 
 // @f4 0x141c24740
-namespace f4m_141c24740 {
-unsigned char FUN_141c29f70();
-
-bool FUN_141c24740()
+// src: PC_PDB_2019 0x141c24740
+bool NiBlendTransformInterpolator::IsEqual(NiObject* pkObject)
 {
-    unsigned char result = FUN_141c29f70();
+    unsigned char result = NiBlendInterpolator::IsEqual(pkObject);
     return result != 0;
 }
-}   // namespace f4m_141c24740
 
 // @f4 0x141c24760
 namespace f4m_141c24760 {
@@ -341,25 +324,18 @@ bool Update(NiBlendTransformInterpolatorUpdateView* interpolator, float time, Ni
 }   // namespace f4m_141c24840
 
 // @f4 0x141c248c0
-namespace f4m_141c248c0 {
-class NiBlendTransformInterpolator;
-
-bool FUN_141c248c0(const NiBlendTransformInterpolator*)
+// src: PC_PDB_2019 0x141c248c0
+bool NiBlendTransformInterpolator::IsTransformValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c248c0
 
 // @f4 0x141c248d0
-namespace f4m_141c248d0 {
-void FUN_141c298c0();
-
-void FUN_141c248d0(void)
+// src: PC_PDB_2019 0x141c248d0
+void NiBlendTransformInterpolator::CreateCloneInPlace(NiBlendTransformInterpolator* pkClone, NiCloningProcess& kCloning)
 {
-    FUN_141c298c0();
-    return;
+    CopyMembers(pkClone, kCloning);
 }
-}   // namespace f4m_141c248d0
 
 // @f4 0x141c248e0
 namespace f4m_141c248e0 {
@@ -456,16 +432,13 @@ void Object_141c24910::FUN_141c24910(Inner_141c24910* a_object)
 }   // namespace f4m_141c24910
 
 // @f4 0x141c24f60
-namespace f4m_141c24f60 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c24760();
-
-void FUN_141c24f60(void)
+namespace CreateNS_NiBlendTransformInterpolator {
+// src: PC_PDB_2019 0x141c24f60
+NiObject* Create()
 {
-    FUN_141c24760();
-    return;
+    return NiBlendTransformInterpolator::CreateObject();
 }
-}   // namespace f4m_141c24f60
+}
 
 // @f4 0x141c24f70
 namespace f4m_141c24f70 {

@@ -5,15 +5,16 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "Script.h"
 
 // @f4 0x140508090
-namespace f4m_140508090 {
-// Always true (a trivial override).
-bool FUN_140508090()
+// src: PC_PDB_2019 0x140508090
+bool Script::GetPlayerName(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140508090
 
 // @f4 0x1405080a0
 namespace f4m_1405080a0 {
@@ -1325,13 +1326,13 @@ uintptr_t FUN_140508990(void*, void*, const void* input, void*, void*, void*, vo
 }   // namespace f4m_140508990
 
 // @f4 0x1405089d0
-namespace f4m_1405089d0 {
-// Always true (a trivial override).
-bool FUN_1405089d0()
+// src: PC_PDB_2019 0x1405089d0
+bool Script::IgnoreCrimeFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405089d0
 
 // @f4 0x1405089e0
 namespace f4m_1405089e0 {

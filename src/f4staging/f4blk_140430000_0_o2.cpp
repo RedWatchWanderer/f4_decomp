@@ -434,9 +434,20 @@ BSEventNotifyControl TESObjectREFR::ProcessEvent(const BSAnimationGraphEvent &ar
 
 // @f4 0x1404307e0
 namespace f4m_1404307e0 {
-class TESObjectREFR;
+template <class T>
+class BSScrapArray;
+class BSFixedString;
 
-bool FUN_1404307e0(const TESObjectREFR*)
+class TESObjectREFR
+{
+public:
+    virtual bool GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const;   // slot 149 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x1404307e0
+bool TESObjectREFR::GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const
 {
     return false;
 }
@@ -444,9 +455,18 @@ bool FUN_1404307e0(const TESObjectREFR*)
 
 // @f4 0x1404307f0
 namespace f4m_1404307f0 {
-class TESObjectREFR;
+class BSFixedString;
 
-bool FUN_1404307f0(const TESObjectREFR*)
+class TESObjectREFR
+{
+public:
+    virtual bool GetBehaviorRootNameReplacement(BSFixedString&) const;   // slot 150 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x1404307f0
+bool TESObjectREFR::GetBehaviorRootNameReplacement(BSFixedString&) const
 {
     return false;
 }
@@ -454,8 +474,16 @@ bool FUN_1404307f0(const TESObjectREFR*)
 
 // @f4 0x140430ad0
 namespace f4m_140430ad0 {
-// Does nothing (an empty override or callback).
-void FUN_140430ad0()
+class TESObjectREFR
+{
+public:
+    virtual void OnHeadInitialized();   // slot 152 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x140430ad0
+void TESObjectREFR::OnHeadInitialized()
 {
 }
 }   // namespace f4m_140430ad0

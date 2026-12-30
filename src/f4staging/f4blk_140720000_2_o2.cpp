@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <new>
+#include "IProcedureTreeVisitor.h"
 
 // @f4 0x140722050
 namespace f4m_140722050 {
@@ -620,12 +621,10 @@ void IProcedureTreeVisitor::FUN_140722740()
 }   // namespace f4m_140722740
 
 // @f4 0x140722750
-namespace f4m_140722750 {
-// Does nothing (an empty override or callback).
-void FUN_140722750()
+// src: PC_PDB_2019 0x140722750
+void IProcedureTreeVisitor::VisitTreeNode(const IProcedureTreeItem*)
 {
 }
-}   // namespace f4m_140722750
 
 // @f4 0x140722760
 namespace f4m_140722760 {

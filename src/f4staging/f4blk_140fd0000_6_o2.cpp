@@ -5,50 +5,112 @@
 
 // @f4 0x140fd60b0
 namespace f4m_140fd60b0 {
-extern "C" bool FUN_14000ac90(const uint32_t* handle, void** out);
-extern "C" bool FUN_140d89d90(void* self);
-extern "C" void FUN_140fc7b50(void* self, void* owner);
 
-struct Cls_140fd60b0 {
-    uint8_t unk00[0x1a8];
-    uint32_t unk_1a8;
-    uint8_t unk_1ac[0x44];
-    void* unk_1f0;
+class NiNode;
+class TESObjectREFR;
+class Actor;
+class Projectile;
+class HandleManager;
+
+template <unsigned int, unsigned int>
+class BSUntypedPointerHandle {
+public:
+    uint32_t iBits;
 };
 
-struct RefCounted_140fd60b0 {
-    uint8_t unk00[8];
-    volatile long refCount;
+template <class T, class HandleT>
+class BSPointerHandle : public HandleT {
 };
 
-extern "C" void FUN_140fd60b0(Cls_140fd60b0* self)
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle,
+        NiPointer<T>& spSmartPointerOut);
+};
+
+class Actor {
+public:
+    bool IsKnockedOut() const;
+};
+
+class MuzzleFlash {
+public:
+    static void SpawnMuzzleFlash(TESObjectREFR* apParentRef, Projectile* apProjectile);
+};
+
+struct BSHandleRefObjectVtbl {
+    void (*slot0)(void*);
+    void (*DeleteThis)(void*);
+};
+
+class BSHandleRefObject {
+public:
+    BSHandleRefObjectVtbl* vtbl;
+    volatile long m_uiRefCount;
+};
+
+struct TESObjectREFRVtbl {
+    void (*slot[0xc0])();
+    bool (*IsDead)(TESObjectREFR*, bool);
+};
+
+class TESObjectREFR {
+public:
+    TESObjectREFRVtbl* vtbl;     // 0x00
+    uint8_t pad08[0x12];         // 0x08
+    uint8_t cFormType;           // 0x1a
+    uint8_t pad1b[5];            // 0x1b
+    BSHandleRefObject handleRef; // 0x20
+};
+
+class Projectile {
+public:
+    uint8_t pad00[0x1a8];
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter; // 0x1a8
+    uint8_t pad1ac[0x44];
+    NiPointer<NiNode> spMuzzleFlashArt; // 0x1f0
+
+protected:
+    void SpawnMuzzleFlash();
+};
+
+// src: PC_PDB_2019 0x140fd60b0
+void Projectile::SpawnMuzzleFlash()
 {
-    if (self->unk_1f0 == nullptr) {
+    if (this->spMuzzleFlashArt.m_pObject == nullptr) {
         return;
     }
 
-    uint32_t handle = self->unk_1a8;
-    void* result = nullptr;
-    FUN_14000ac90(&handle, &result);
-    void* ptr = result;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> handle;
+    handle.iBits = this->hShooter.iBits;
+    NiPointer<TESObjectREFR> spref;
+    spref.m_pObject = nullptr;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
+    TESObjectREFR* ptr = spref.m_pObject;
     if (ptr != nullptr) {
-        void* rdi = nullptr;
-        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x1a) == 0x41) {
-            rdi = ptr;
+        Actor* pactor = nullptr;
+        if (ptr->cFormType == 0x41) {
+            pactor = reinterpret_cast<Actor*>(ptr);
         }
-        void** vtbl = *reinterpret_cast<void***>(ptr);
-        bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(ptr, 0);
+        bool r = ptr->vtbl->IsDead(ptr, false);
         if (!r) {
-            if (rdi == nullptr || !FUN_140d89d90(rdi)) {
-                FUN_140fc7b50(ptr, self);
+            if (pactor == nullptr || !pactor->IsKnockedOut()) {
+                MuzzleFlash::SpawnMuzzleFlash(ptr, this);
             }
         }
-        RefCounted_140fd60b0* rc = reinterpret_cast<RefCounted_140fd60b0*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
-        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
+        BSHandleRefObject* rc = &ptr->handleRef;
+        long old = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1);
         long val = old - 1;
         if ((val & 0x3ff) == 0) {
-            void** vtbl2 = *reinterpret_cast<void***>(rc);
-            reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+            rc->vtbl->DeleteThis(rc);
         }
     }
 }

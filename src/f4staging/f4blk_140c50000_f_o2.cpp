@@ -402,10 +402,14 @@ bool __fastcall Array_140c5f4c0::Resize(uint32_t a_newSize) {
 
 // @f4 0x140c5f780
 namespace f4m_140c5f780 {
-class GuideEffect;
+class GuideEffect {
+protected:
+    // src: PC_PDB_2019 0x140c5f780
+    virtual void Update(float /*afSecondsElapsed*/);
+};
 
-// src: RTTI (slot 5 of GuideEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c5f780(GuideEffect* object)
+// src: PC_PDB_2019 0x140c5f780
+void GuideEffect::Update(float /*afSecondsElapsed*/)
 {
 }
 }   // namespace f4m_140c5f780
@@ -695,25 +699,46 @@ bool FUN_140c5fbb0(ManagedObject* const& object)
 
 // @f4 0x140c5fc10
 namespace f4m_140c5fc10 {
-void FUN_140c8a820();
-char* FUN_140c4eb80(char*);
+// src: PC_PDB_2019 0x140c5fc10
+
+class Actor;
+class MagicItem;
+class EffectItem;
+class EffectSetting;
+
+class ActiveEffect
+{
+public:
+    EffectSetting* QEffectSetting() const;
+};
+
+class ValueModifierEffect : public ActiveEffect
+{
+public:
+    ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+class ImmunityEffect : public ValueModifierEffect
+{
+public:
+    ImmunityEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
 extern char DAT_142d2f668[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* FUN_140c5fc10(char* arg0)
+ImmunityEffect::ImmunityEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ValueModifierEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c8a820();
-    *reinterpret_cast<char**>(arg0) = DAT_142d2f668;
-    char* result2 = FUN_140c4eb80(arg0);
+    *reinterpret_cast<char**>(this) = DAT_142d2f668;
+    char* result2 = reinterpret_cast<char*>(this->QEffectSetting());
     char* value3 = *reinterpret_cast<char**>((result2 + 0x78));
     if (value3 != 0) {
         uint8_t value4 = *reinterpret_cast<uint8_t*>((value3 + 0x1A));
         if (value4 == 0xC) {
             char* value5 = *reinterpret_cast<char**>((value3 + 0x20));
-            *reinterpret_cast<char**>((arg0 + 0x98)) = value5;
+            *reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x98) = value5;
         }
     }
-    return arg0;
 }
 }   // namespace f4m_140c5fc10
 
@@ -848,23 +873,34 @@ bool FUN_140c5fe80(void* context, Entry140c5fe80** item)
 
 // @f4 0x140c5fed0
 namespace f4m_140c5fed0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of InvisibilityEffect.  src: RTTI
 extern const void* const DAT_142d2f8a8[];
 
-struct CombatInventoryItem {
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class ValueModifierEffect
+{
+public:
     const void* const* vftable;
 
-    CombatInventoryItem* FUN_140c5fed0();
+    // src: PC_PDB_2019 0x140c8a820
+    ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
-// Base class constructor.
-void FUN_140c8a820(CombatInventoryItem* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::FUN_140c5fed0()
+class InvisibilityEffect : public ValueModifierEffect
 {
-    FUN_140c8a820(this);
+public:
+    // src: PC_PDB_2019 0x140c5fed0
+    InvisibilityEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+// src: PC_PDB_2019 0x140c5fed0
+InvisibilityEffect::InvisibilityEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ValueModifierEffect(apCaster, apSpell, apEffect)
+{
     vftable = DAT_142d2f8a8;
-    return this;
 }
 }   // namespace f4m_140c5fed0
 

@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <d3d11.h>
+#include "Scaleform_Render_D3D1x_IndexBuffer.h"
+#include "Scaleform_Render_D3D1x_MeshBuffer.h"
+#include "Scaleform_Render_D3D1x_VertexBuffer.h"
+#include "Scaleform_Render_PrimitiveBatch.h"
 
 // @f4 0x142338010
 namespace f4m_142338010 {
@@ -672,19 +676,30 @@ uint64_t FUN_142338600(void* self, uint64_t size, Descriptor* desc, uint64_t fla
 }   // namespace f4m_142338600
 
 // @f4 0x142338650
-namespace f4m_142338650 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_142338650()
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+// src: PC_PDB_2019 0x142338650
+MeshBuffer::BufferType IndexBuffer::GetBufferType() const
 {
-    return 0x1;
+    return MeshBuffer::Buffer_Index;
 }
-}   // namespace f4m_142338650
+}
+}
+}
 
 // @f4 0x142338660
-namespace f4m_142338660 {
-// Returns zero.
-int FUN_142338660() { return 0; }
-}   // namespace f4m_142338660
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+// src: PC_PDB_2019 0x142338660
+MeshBuffer::BufferType VertexBuffer::GetBufferType() const
+{
+    return MeshBuffer::Buffer_Vertex;
+}
+}
+}
+}
 
 // @f4 0x142338670
 namespace f4m_142338670 {
@@ -816,23 +831,15 @@ void* FUN_1423386f0(Self1423386f0* self) {
 }   // namespace f4m_1423386f0
 
 // @f4 0x142338700
-namespace f4m_142338700 {
-struct Getter142338700 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* value40;
-};
-
-void* FUN_142338700(Getter142338700* self) {
-    return self->value40;
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142338700
+Primitive* PrimitiveBatch::GetPrimitive() const
+{
+    return pPrimitive;
 }
-}   // namespace f4m_142338700
+}
+}
 
 // @f4 0x142338710
 namespace f4m_142338710 {

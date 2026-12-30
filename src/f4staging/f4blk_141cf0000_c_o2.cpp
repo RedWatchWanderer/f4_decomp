@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSInvMarker.h"
+#include "BSParentVelocityModifier.h"
+#include "BSWArray.h"
+#include "NiExtraData.h"
+#include "NiIntegersExtraData.h"
 
 // @f4 0x141cfc080
 namespace f4m_141cfc080 {
@@ -297,14 +302,11 @@ const NiRTTI* BSParentVelocityModifier::GetRTTI() const
 }   // namespace f4m_141cfc600
 
 // @f4 0x141cfc610
-namespace f4m_141cfc610 {
-// movss dword ptr [rcx + 0x38], xmm1. // src: reasoned name
-
-void FUN_141cfc610(void* self, float a1)
+// src: PC_PDB_2019 0x141cfc610
+void BSParentVelocityModifier::SetPercentage(float afDamping)
 {
-    *(float*)((char*)self + 0x38) = a1;
+    fDamping = afDamping;
 }
-}   // namespace f4m_141cfc610
 
 // @f4 0x141cfc620
 namespace f4m_141cfc620 {
@@ -613,26 +615,18 @@ void FUN_141cfc920(Object_141cfc920* self, Stream_141cfc920* stream)
 }   // namespace f4m_141cfc920
 
 // @f4 0x141cfca10
-namespace f4m_141cfca10 {
-void FUN_141b96440();
-
-void FUN_141cfca10(void)
+// src: PC_PDB_2019 0x141cfca10
+void BSInvMarker::LinkObject(NiStream& arStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141cfca10
 
 // @f4 0x141cfca20
-namespace f4m_141cfca20 {
-void FUN_141b96450();
-
-void FUN_141cfca20(void)
+// src: PC_PDB_2019 0x141cfca20
+bool BSInvMarker::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141cfca20
 
 // @f4 0x141cfca30
 namespace f4m_141cfca30 {
@@ -663,15 +657,11 @@ void Owner::FUN_141cfca30(Arg* arg)
 }   // namespace f4m_141cfca30
 
 // @f4 0x141cfca70
-namespace f4m_141cfca70 {
-void FUN_141b964e0();
-
-void FUN_141cfca70(void)
+// src: PC_PDB_2019 0x141cfca70
+bool BSInvMarker::IsEqual(NiObject* apObject)
 {
-    FUN_141b964e0();
-    return;
+    return NiExtraData::IsEqual(apObject);
 }
-}   // namespace f4m_141cfca70
 
 // @f4 0x141cfca80
 namespace f4m_141cfca80 {
@@ -767,16 +757,13 @@ Object* FUN_141cfcb50(Object* apThis)
 }   // namespace f4m_141cfcb50
 
 // @f4 0x141cfcbe0
-namespace f4m_141cfcbe0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cfca80();
-
-void FUN_141cfcbe0(void)
+namespace CreateNS_BSInvMarker {
+// src: PC_PDB_2019 0x141cfcbe0
+NiObject* Create()
 {
-    FUN_141cfca80();
-    return;
+    return BSInvMarker::CreateObject();
 }
-}   // namespace f4m_141cfcbe0
+}
 
 // @f4 0x141cfcc60
 namespace f4m_141cfcc60 {
@@ -885,70 +872,47 @@ BSWArray* FUN_141cfcd00(BSWArray* self)
 }   // namespace f4m_141cfcd00
 
 // @f4 0x141cfcd10
-namespace f4m_141cfcd10 {
-void FUN_141bc44a0();
-
-void FUN_141cfcd10(void)
+// src: PC_PDB_2019 0x141cfcd10
+void BSWArray::CopyMembers(BSWArray* pDest, NiCloningProcess& arCloneData)
 {
-    FUN_141bc44a0();
-    return;
+    NiIntegersExtraData::CopyMembers(pDest, arCloneData);
 }
-}   // namespace f4m_141cfcd10
 
 // @f4 0x141cfcd20
-namespace f4m_141cfcd20 {
-void FUN_141bc4530();
-
-void FUN_141cfcd20(void)
+// src: PC_PDB_2019 0x141cfcd20
+void BSWArray::LoadBinary(NiStream& arStream)
 {
-    FUN_141bc4530();
-    return;
+    NiIntegersExtraData::LoadBinary(arStream);
 }
-}   // namespace f4m_141cfcd20
 
 // @f4 0x141cfcd30
-namespace f4m_141cfcd30 {
-void FUN_141bc45d0();
-
-void FUN_141cfcd30(void)
+// src: PC_PDB_2019 0x141cfcd30
+void BSWArray::LinkObject(NiStream& arStream)
 {
-    FUN_141bc45d0();
-    return;
+    NiIntegersExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141cfcd30
 
 // @f4 0x141cfcd40
-namespace f4m_141cfcd40 {
-unsigned char FUN_141bc45e0();
-
-bool FUN_141cfcd40()
+// src: PC_PDB_2019 0x141cfcd40
+bool BSWArray::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141bc45e0();
+    unsigned char result = NiIntegersExtraData::RegisterStreamables(arStream);
     return result == 0;
 }
-}   // namespace f4m_141cfcd40
 
 // @f4 0x141cfcd60
-namespace f4m_141cfcd60 {
-void FUN_141bc45f0();
-
-void FUN_141cfcd60(void)
+// src: PC_PDB_2019 0x141cfcd60
+void BSWArray::SaveBinary(NiStream& arStream)
 {
-    FUN_141bc45f0();
-    return;
+    NiIntegersExtraData::SaveBinary(arStream);
 }
-}   // namespace f4m_141cfcd60
 
 // @f4 0x141cfcd70
-namespace f4m_141cfcd70 {
-void FUN_141bc4670();
-
-void FUN_141cfcd70(void)
+// src: PC_PDB_2019 0x141cfcd70
+bool BSWArray::IsEqual(NiObject* apObject)
 {
-    FUN_141bc4670();
-    return;
+    return NiIntegersExtraData::IsEqual(apObject);
 }
-}   // namespace f4m_141cfcd70
 
 // @f4 0x141cfcd80
 namespace f4m_141cfcd80 {
@@ -1145,16 +1109,13 @@ ListOwner* FUN_141cfcf10(NiObjectNET* object)
 }   // namespace f4m_141cfcf10
 
 // @f4 0x141cfcfb0
-namespace f4m_141cfcfb0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cfcd80();
-
-void FUN_141cfcfb0(void)
+namespace CreateNS_BSWArray {
+// src: PC_PDB_2019 0x141cfcfb0
+NiObject* Create()
 {
-    FUN_141cfcd80();
-    return;
+    return BSWArray::CreateObject();
 }
-}   // namespace f4m_141cfcfb0
+}
 
 // @f4 0x141cfcfc0
 namespace f4m_141cfcfc0 {

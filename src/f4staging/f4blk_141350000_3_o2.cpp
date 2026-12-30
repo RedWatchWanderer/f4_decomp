@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "GameScript_Internal_BroadcastEventManager.h"
+#include "GameScript_SavePatcher.h"
+#include "GameScript_SleepEventHandler.h"
 
 // @f4 0x141353000
 namespace f4m_141353000 {
@@ -507,12 +510,12 @@ void FUN_141353a70(DispatchObject141353a70* self)
 }   // namespace f4m_141353a70
 
 // @f4 0x141353a90
-namespace f4m_141353a90 {
-// Does nothing (an empty override or callback).
-void FUN_141353a90()
+namespace GameScript {
+// src: PC_PDB_2019 0x141353a90
+void SavePatcher::PatchStackFrame(BSScript::StackFrame&, BSScript::IVirtualMachine&)
 {
 }
-}   // namespace f4m_141353a90
+}
 
 // @f4 0x141353aa0
 namespace f4m_141353aa0 {
@@ -688,22 +691,13 @@ void FUN_141353cd0(Object* object)
 }   // namespace f4m_141353cd0
 
 // @f4 0x141353d10
-namespace f4m_141353d10 {
-struct Object;
-
-struct Object
+namespace GameScript {
+// src: PC_PDB_2019 0x141353d10
+void SleepEventHandler::DropAllRunningData()
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void FUN_1412e8980(void*);
-
-void FUN_141353d10(Object* apArg1)
-{
-    FUN_1412e8980(&apArg1->m20);
+    EventManager.DropAllRunningData();
 }
-}   // namespace f4m_141353d10
+}
 
 // @f4 0x141353d20
 namespace f4m_141353d20 {

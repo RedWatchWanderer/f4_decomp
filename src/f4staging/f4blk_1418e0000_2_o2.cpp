@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <cstdint>
+#include "hkMemoryTrack.h"
+#include "hkMemoryTrackStreamWriter.h"
 
 // @f4 0x1418e20d0
 namespace f4m_1418e20d0 {
@@ -1209,41 +1211,19 @@ void hkMemoryTrack::read(void* data, int numBytes)
 }   // namespace f4m_1418e2ef0
 
 // @f4 0x1418e2fb0
-namespace f4m_1418e2fb0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1418e2fb0
+void hkMemoryTrackStreamWriter::clear()
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void FUN_1418e2b20(void*);
-
-void FUN_1418e2fb0(Object* apArg1)
-{
-    FUN_1418e2b20(apArg1->m10);
+    m_track->clear();
 }
-}   // namespace f4m_1418e2fb0
 
 // @f4 0x1418e2fc0
-namespace f4m_1418e2fc0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1418e2fc0
+int hkMemoryTrackStreamWriter::write(const void* mem, int size)
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void FUN_1418e2bf0(void*, void*, int);
-
-int FUN_1418e2fc0(Object* apArg1, void* apArg2, int apArg3)
-{
-    FUN_1418e2bf0(apArg1->m10, apArg2, apArg3);
-    return apArg3;
+    m_track->write(mem, size);
+    return size;
 }
-}   // namespace f4m_1418e2fc0
 
 // @f4 0x1418e2fe0
 namespace f4m_1418e2fe0 {

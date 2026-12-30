@@ -5,6 +5,15 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <cstdint>
+#include "hkcdDynamicTree_AnisotropicMetric.h"
+#include "hkcdDynamicTree_BalanceMetric.h"
+#include "hkcdDynamicTree_CentroidMetric.h"
+#include "hkcdStaticTree_Codec3Axis.h"
+#include "hkcdStaticTree_Codec3Axis4.h"
+#include "hkcdStaticTree_Codec3Axis5.h"
+#include "hkcdStaticTree_Codec3Axis6.h"
+#include "hkcdStaticTree_CodecRaw.h"
+#include "hkxIndexBuffer.h"
 
 // @f4 0x141a973f0
 namespace f4m_141a973f0 {
@@ -266,34 +275,37 @@ void* FUN_141a975b0(unsigned __int64 size, void* p)
 }   // namespace f4m_141a975b0
 
 // @f4 0x141a975c0
-namespace f4m_141a975c0 {
-extern unsigned char DAT_145b0c000[];
+extern const hkClass DAT_145b0c000;   // hkcdDynamicTreeCentroidMetricClass
 
-void* FUN_141a975c0()
+namespace hkcdDynamicTree {
+// src: PC_PDB_2019 0x141a975c0
+const hkClass& CentroidMetric::staticClass()
 {
     return DAT_145b0c000;
 }
-}   // namespace f4m_141a975c0
+}
 
 // @f4 0x141a975d0
-namespace f4m_141a975d0 {
-extern unsigned char DAT_145b0bfb0[];
+extern const hkClass DAT_145b0bfb0;   // hkcdDynamicTreeBalanceMetricClass
 
-void* FUN_141a975d0()
+namespace hkcdDynamicTree {
+// src: PC_PDB_2019 0x141a975d0
+const hkClass& BalanceMetric::staticClass()
 {
     return DAT_145b0bfb0;
 }
-}   // namespace f4m_141a975d0
+}
 
 // @f4 0x141a975e0
-namespace f4m_141a975e0 {
-extern unsigned char DAT_145b0bf60[];
+extern const hkClass DAT_145b0bf60;   // hkcdDynamicTreeAnisotropicMetricClass
 
-void* FUN_141a975e0()
+namespace hkcdDynamicTree {
+// src: PC_PDB_2019 0x141a975e0
+const hkClass& AnisotropicMetric::staticClass()
 {
     return DAT_145b0bf60;
 }
-}   // namespace f4m_141a975e0
+}
 
 // @f4 0x141a975f0
 namespace f4m_141a975f0 {
@@ -400,54 +412,59 @@ void* FUN_141a97690(unsigned __int64 size, void* p)
 }   // namespace f4m_141a97690
 
 // @f4 0x141a976a0
-namespace f4m_141a976a0 {
-extern unsigned char DAT_145b0c050[];
+extern const hkClass DAT_145b0c050;   // hkcdStaticTreeCodec3AxisClass
 
-void* FUN_141a976a0()
+namespace hkcdStaticTree {
+// src: PC_PDB_2019 0x141a976a0
+const hkClass& Codec3Axis::staticClass()
 {
     return DAT_145b0c050;
 }
-}   // namespace f4m_141a976a0
+}
 
 // @f4 0x141a976b0
-namespace f4m_141a976b0 {
-extern unsigned char DAT_145b0c0a0[];
+extern const hkClass DAT_145b0c0a0;   // hkcdStaticTreeCodec3Axis4Class
 
-void* FUN_141a976b0()
+namespace hkcdStaticTree {
+// src: PC_PDB_2019 0x141a976b0
+const hkClass& Codec3Axis4::staticClass()
 {
     return DAT_145b0c0a0;
 }
-}   // namespace f4m_141a976b0
+}
 
 // @f4 0x141a976c0
-namespace f4m_141a976c0 {
-extern unsigned char DAT_145b0c0f0[];
+extern const hkClass DAT_145b0c0f0;   // hkcdStaticTreeCodec3Axis5Class
 
-void* FUN_141a976c0()
+namespace hkcdStaticTree {
+// src: PC_PDB_2019 0x141a976c0
+const hkClass& Codec3Axis5::staticClass()
 {
     return DAT_145b0c0f0;
 }
-}   // namespace f4m_141a976c0
+}
 
 // @f4 0x141a976d0
-namespace f4m_141a976d0 {
-extern unsigned char DAT_145b0c140[];
+extern const hkClass DAT_145b0c140;   // hkcdStaticTreeCodec3Axis6Class
 
-void* FUN_141a976d0()
+namespace hkcdStaticTree {
+// src: PC_PDB_2019 0x141a976d0
+const hkClass& Codec3Axis6::staticClass()
 {
     return DAT_145b0c140;
 }
-}   // namespace f4m_141a976d0
+}
 
 // @f4 0x141a976e0
-namespace f4m_141a976e0 {
-extern unsigned char DAT_145b0c190[];
+extern const hkClass DAT_145b0c190;   // hkcdStaticTreeCodecRawClass
 
-void* FUN_141a976e0()
+namespace hkcdStaticTree {
+// src: PC_PDB_2019 0x141a976e0
+const hkClass& CodecRaw::staticClass()
 {
     return DAT_145b0c190;
 }
-}   // namespace f4m_141a976e0
+}
 
 // @f4 0x141a976f0
 namespace f4m_141a976f0 {
@@ -489,14 +506,13 @@ void FUN_141a97730() {
 }   // namespace f4m_141a97730
 
 // @f4 0x141a97740
-namespace f4m_141a97740 {
-extern unsigned char DAT_145b0c1e0[];
+extern const hkClass DAT_145b0c1e0;   // hkxIndexBufferClass
 
-void* FUN_141a97740()
+// src: PC_PDB_2019 0x141a97740
+const hkClass& hkxIndexBuffer::staticClass()
 {
     return DAT_145b0c1e0;
 }
-}   // namespace f4m_141a97740
 
 // @f4 0x141a97750
 namespace f4m_141a97750 {

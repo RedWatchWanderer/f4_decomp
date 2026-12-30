@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hkbLuaBase.h"
 
 // @f4 0x1419f8030
 namespace f4m_1419f8030 {
@@ -298,14 +299,15 @@ void FUN_1419f89b0(void* self, void* arg, void* arg2)
 }   // namespace f4m_1419f89b0
 
 // @f4 0x1419f8a00
-namespace f4m_1419f8a00 {
-void FUN_141a56550(void*, unsigned int, void*);
-
-void FUN_1419f8a00(void* apArg1, void* apArg2)
-{
-    FUN_141a56550(apArg1, 0xffffd8ee, apArg2);
+namespace hkbInternal {
+void lua_setfield(lua_State* s, int index, const char* k);
 }
-}   // namespace f4m_1419f8a00
+
+// src: PC_PDB_2019 0x1419f8a00
+void hkbLuaBase::hklua_setglobal(hkbInternal::lua_State* L, const char* k)
+{
+    hkbInternal::lua_setfield(L, 0xffffd8ee, k);
+}
 
 // @f4 0x1419f8a20
 namespace f4m_1419f8a20 {

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <type_traits>
 #include "BSTArray.h"
+#include "BSPlatform_BSCreationClubManager.h"
 
 // @f4 0x1425c3190
 namespace f4m_1425c3190 {
@@ -828,27 +829,28 @@ void FUN_1425c3fb0(Object* apArg1)
 }   // namespace f4m_1425c3fb0
 
 // @f4 0x1425c3fc0
-namespace f4m_1425c3fc0 {
-// Does nothing (an empty override or callback).
-void FUN_1425c3fc0()
+namespace BSPlatform {
+// src: PC_PDB_2019 0x1425c3fc0
+void BSCreationClubManager::Initialize()
 {
 }
-}   // namespace f4m_1425c3fc0
+}
 
 // @f4 0x1425c3fd0
-namespace f4m_1425c3fd0 {
-void FUN_1425c3fd0()
+namespace BSPlatform {
+// src: PC_PDB_2019 0x1425c3fd0
+void BSCreationClubManager::Shutdown()
 {
 }
-}   // namespace f4m_1425c3fd0
+}
 
 // @f4 0x1425c3fe0
-namespace f4m_1425c3fe0 {
-// Does nothing (an empty override or callback).
-void FUN_1425c3fe0()
+namespace BSPlatform {
+// src: PC_PDB_2019 0x1425c3fe0
+void BSCreationClubManager::Update()
 {
 }
-}   // namespace f4m_1425c3fe0
+}
 
 // @f4 0x1425c3ff0
 namespace f4m_1425c3ff0 {

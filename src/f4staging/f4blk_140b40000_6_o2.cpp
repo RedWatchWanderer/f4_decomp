@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "CreationClubMenu.h"
 
 // @f4 0x140b46030
 namespace f4m_140b46030 {
@@ -441,32 +442,30 @@ void FUN_140b46da0()
 }   // namespace f4m_140b46da0
 
 // @f4 0x140b46de0
-namespace f4m_140b46de0 {
-// src: reasoned name
-
-void FUN_140b4f630();
-void* FUN_140b55800();
-
-void* FUN_140b46de0()
-{
-    FUN_140b4f630();
-    return FUN_140b55800();
+namespace CreationClub {
+void ProcessPendingImageLoads();
+void TryCleanUpTextureData();
 }
-}   // namespace f4m_140b46de0
+
+// src: PC_PDB_2019 0x140b46de0
+void CreationClubMenu::UpdateCreationClub_RenderLock()
+{
+    CreationClub::ProcessPendingImageLoads();
+    CreationClub::TryCleanUpTextureData();
+}
 
 // @f4 0x140b46e00
-namespace f4m_140b46e00 {
-// src: reasoned name
-
-void FUN_140b4f630();
-void* FUN_140b55800();
-
-void* FUN_140b46e00()
-{
-    FUN_140b4f630();
-    return FUN_140b55800();
+namespace CreationClub {
+void ProcessPendingImageLoads();
+void TryCleanUpTextureData();
 }
-}   // namespace f4m_140b46e00
+
+// src: PC_PDB_2019 0x140b46e00
+void CreationClubMenu::PreDisplay()
+{
+    CreationClub::ProcessPendingImageLoads();
+    CreationClub::TryCleanUpTextureData();
+}
 
 // @f4 0x140b46f30
 namespace f4m_140b46f30 {

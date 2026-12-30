@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_ASIMEManager.h"
+#include "Scaleform_GFx_FunctionHandler.h"
+#include "Scaleform_GFx_IMEManagerBase.h"
+#include "Scaleform_GFx_TextField.h"
 
 // @f4 0x1422e3000
 namespace f4m_1422e3000 {
@@ -668,21 +672,26 @@ void* FUN_1422e32a0(Object* apArg1)
 }   // namespace f4m_1422e32a0
 
 // @f4 0x1422e3380
-namespace f4m_1422e3380 {
-const char* FUN_1422e3380()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3380
+const char* IMEManagerBase::GetConversionMode()
 {
     return "UNKNOWN";
 }
-}   // namespace f4m_1422e3380
+}
+}
 
 // @f4 0x1422e3390
-namespace f4m_1422e3390 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1422e3390()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3390
+bool IMEManagerBase::GetEnabled()
 {
     return false;
 }
-}   // namespace f4m_1422e3390
+}
+}
 
 // @f4 0x1422e33a0
 namespace f4m_1422e33a0 {
@@ -828,11 +837,14 @@ void IMEManagerBase::HighlightText(unsigned __int64 pos, unsigned __int64 len, T
 }   // namespace f4m_1422e3600
 
 // @f4 0x1422e3660
-namespace f4m_1422e3660 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e3660() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3660
+void IMEManagerBase::IMECommand(Movie* pmovie, const char* pcommand, const char* pparam)
+{
 }
-}   // namespace f4m_1422e3660
+}
+}
 
 // @f4 0x1422e3670
 namespace f4m_1422e3670 {
@@ -988,17 +1000,15 @@ bool FUN_1422e36d0(Object* apArg1)
 }   // namespace f4m_1422e36d0
 
 // @f4 0x1422e36e0
-namespace f4m_1422e36e0 {
-struct UnkObject_1422e36e0 {
-    uint8_t unk00[0xfc];
-    uint32_t flags;      
-};
-
-uint32_t FUN_1422e36e0(UnkObject_1422e36e0* obj)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e36e0
+bool TextField::IsIMEDisabledFlag() const
 {
-    return (obj->flags >> 11) & 1;
+    return (Flags >> 11) & 1;
 }
-}   // namespace f4m_1422e36e0
+}
+}
 
 // @f4 0x1422e36f0
 namespace f4m_1422e36f0 {
@@ -1052,35 +1062,35 @@ bool Scaleform::GFx::TextField::IsIMEEnabled() const {
 }   // namespace f4m_1422e36f0
 
 // @f4 0x1422e3730
-namespace f4m_1422e3730 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3730
+bool IMEManagerBase::IsMovieActive(Movie* pmovie) const
 {
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-
-bool FUN_1422e3730(Object* apArg1, void* apArg2)
-{
-    return (apArg1->m20 == apArg2);
+    return (pMovie == pmovie);
 }
-}   // namespace f4m_1422e3730
+}
+}
 
 // @f4 0x1422e3740
-namespace f4m_1422e3740 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e3740() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3740
+void IMEManagerBase::OnCandidateListLoaded(const char* pcandidateListPath)
+{
 }
-}   // namespace f4m_1422e3740
+}
+}
 
 // @f4 0x1422e3750
-namespace f4m_1422e3750 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e3750() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3750
+void IMEManagerBase::OnCandidateListStyleChanged(const IMECandidateListStyle& style)
+{
 }
-}   // namespace f4m_1422e3750
+}
+}
 
 // @f4 0x1422e3760
 namespace f4m_1422e3760 {
@@ -1100,18 +1110,24 @@ void FUN_1422e3760(Object_1422e3760* object)
 }   // namespace f4m_1422e3760
 
 // @f4 0x1422e3770
-namespace f4m_1422e3770 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e3770() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3770
+void IMEManagerBase::OnEnableIME(bool enable)
+{
 }
-}   // namespace f4m_1422e3770
+}
+}
 
 // @f4 0x1422e3780
-namespace f4m_1422e3780 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e3780() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3780
+void IMEManagerBase::OnFinalize()
+{
 }
-}   // namespace f4m_1422e3780
+}
+}
 
 // @f4 0x1422e3790
 namespace f4m_1422e3790 {
@@ -1177,25 +1193,34 @@ void FUN_1422e3790(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_1422e3790
 
 // @f4 0x1422e37f0
-namespace f4m_1422e37f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e37f0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e37f0
+void IMEManagerBase::OnMouseUp(Movie* pmovie, int buttonsState, InteractiveObject* pitemUnderMousePtr)
+{
 }
-}   // namespace f4m_1422e37f0
+}
+}
 
 // @f4 0x1422e3800
-namespace f4m_1422e3800 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e3800() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3800
+void IMEManagerBase::OnShutdown()
+{
 }
-}   // namespace f4m_1422e3800
+}
+}
 
 // @f4 0x1422e3810
-namespace f4m_1422e3810 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e3810() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3810
+void IMEManagerBase::ProcessIMEMessage(const FunctionHandler::Params& params)
+{
 }
-}   // namespace f4m_1422e3810
+}
+}
 
 // @f4 0x1422e3820
 namespace f4m_1422e3820 {
@@ -1252,11 +1277,14 @@ int FUN_1422e3840(Object* apArg1)
 }   // namespace f4m_1422e3840
 
 // @f4 0x1422e38a0
-namespace f4m_1422e38a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e38a0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e38a0
+void IMEManagerBase::SendLangBarMessage(DisplayObject* mc, const ASString& command, const ASString& message)
+{
 }
-}   // namespace f4m_1422e38a0
+}
+}
 
 // @f4 0x1422e38b0
 namespace f4m_1422e38b0 {
@@ -1798,13 +1826,15 @@ void IMEManagerBase::SetCompositionPosition()
 }   // namespace f4m_1422e3bc0
 
 // @f4 0x1422e3bf0
-namespace f4m_1422e3bf0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1422e3bf0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3bf0
+bool IMEManagerBase::SetCompositionString(const char* pCompString)
 {
     return false;
 }
-}   // namespace f4m_1422e3bf0
+}
+}
 
 // @f4 0x1422e3c00
 namespace f4m_1422e3c00 {
@@ -1835,13 +1865,15 @@ void IMEManagerBase::SetCompositionText(wchar_t const* pstr, unsigned __int64 le
 }   // namespace f4m_1422e3c00
 
 // @f4 0x1422e3c10
-namespace f4m_1422e3c10 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1422e3c10()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3c10
+bool IMEManagerBase::SetConversionMode(unsigned long convMode)
 {
     return false;
 }
-}   // namespace f4m_1422e3c10
+}
+}
 
 // @f4 0x1422e3c20
 namespace f4m_1422e3c20 {
@@ -1861,30 +1893,26 @@ void FUN_1422e3c20(Object_1422e3c20* object)
 }   // namespace f4m_1422e3c20
 
 // @f4 0x1422e3c30
-namespace f4m_1422e3c30 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1422e3c30()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3c30
+bool IMEManagerBase::SetEnabled(bool enable)
 {
     return false;
 }
-}   // namespace f4m_1422e3c30
+}
+}
 
 // @f4 0x1422e3c40
-namespace f4m_1422e3c40 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e3c40
+void ASIMEManager::SetTextFieldPtr(TextField* ptextfield)
 {
-    uint8_t pad0[0x80];
-    void* m80; // +0x80
-};
-
-
-void FUN_1422e3c40(Object* apArg1, void* apArg2)
-{
-    apArg1->m80 = apArg2;
+    pTextField = ptextfield;
 }
-}   // namespace f4m_1422e3c40
+}
+}
 
 // @f4 0x1422e3c50
 namespace f4m_1422e3c50 {

@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "TESAttackDamageForm.h"
 
 // @f4 0x14014d060
 namespace f4m_14014d060 {
@@ -165,12 +166,10 @@ void FUN_14014d290(Self14014d290* self)
 }   // namespace f4m_14014d290
 
 // @f4 0x14014d2a0
-namespace f4m_14014d2a0 {
-// Does nothing (an empty override or callback).
-void FUN_14014d2a0()
+// src: PC_PDB_2019 0x14014d2a0
+void TESAttackDamageForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_14014d2a0
 
 // @f4 0x14014d2b0
 namespace f4m_14014d2b0 {

@@ -5,8 +5,14 @@
 
 // @f4 0x1414c1f00
 namespace f4m_1414c1f00 {
-// Does nothing (an empty override or callback).
-void FUN_1414c1f00()
+class hknpWorld
+{
+public:
+    void checkConsistency();
+};
+
+// src: PC_PDB_2019 0x1414c1f00
+void hknpWorld::checkConsistency()
 {
 }
 }   // namespace f4m_1414c1f00

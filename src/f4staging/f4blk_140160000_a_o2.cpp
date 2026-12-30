@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
+#include "TESWeightForm.h"
 
 // @f4 0x14016a050
 namespace f4m_14016a050 {
@@ -110,22 +111,17 @@ void ConstructBaseFormComponent_14016a200(BaseFormComponent* object)
 }   // namespace f4m_14016a200
 
 // @f4 0x14016a220
-namespace f4m_14016a220 {
-struct ObjectWithValue8 {
-  void *unk00;
-  uint32_t value08;
-};
-
-void FUN_14016a220(ObjectWithValue8 *object) { object->value08 = 0; }
-}   // namespace f4m_14016a220
+// src: PC_PDB_2019 0x14016a220
+void TESWeightForm::InitializeDataComponent()
+{
+    fWeight = 0;
+}
 
 // @f4 0x14016a230
-namespace f4m_14016a230 {
-// Does nothing (an empty override or callback).
-void FUN_14016a230()
+// src: PC_PDB_2019 0x14016a230
+void TESWeightForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_14016a230
 
 // @f4 0x14016a240
 namespace f4m_14016a240 {

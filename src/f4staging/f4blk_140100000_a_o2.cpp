@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "Sky.h"
 
 // @f4 0x14010a000
 namespace f4m_14010a000 {
@@ -38,24 +39,18 @@ Obj* FUN_14010a020(Obj* self) { return (Obj*)((char*)self + 0x250); }
 }   // namespace f4m_14010a020
 
 // @f4 0x14010a030
-namespace f4m_14010a030 {
-struct Obj {
-    char m_pad_0x0[0x320];
-    float m_value;
-};
-
-float FUN_14010a030(Obj* self) { return self->m_value; }
-}   // namespace f4m_14010a030
+// src: PC_PDB_2019 0x14010a030
+float Sky::GetWindAngle() const
+{
+    return fWindAngle;
+}
 
 // @f4 0x14010a040
-namespace f4m_14010a040 {
-struct Obj {
-    char m_pad_0x0[0x31c];
-    float m_value;
-};
-
-float FUN_14010a040(Obj* self) { return self->m_value; }
-}   // namespace f4m_14010a040
+// src: PC_PDB_2019 0x14010a040
+float Sky::GetWindSpeed() const
+{
+    return fWindSpeed;
+}
 
 // @f4 0x14010a050
 namespace f4m_14010a050 {

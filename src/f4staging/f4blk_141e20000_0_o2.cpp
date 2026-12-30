@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkSolverAllocator.h"
 #include "havok_base.h"
 
 // @f4 0x141e201f0
@@ -555,14 +556,11 @@ void FUN_141e20940(hkSolverAllocator* allocator, void* address, int size)
 }   // namespace f4m_141e20940
 
 // @f4 0x141e20970
-namespace f4m_141e20970 {
-void FUN_141e20c40(void*, void*, int);
-
-void FUN_141e20970(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141e20970
+void* hkSolverAllocator::bufAlloc(int& reqNumInOut)
 {
-    FUN_141e20c40(apArg1, apArg2, 0);
+    return allocate(reqNumInOut, false);
 }
-}   // namespace f4m_141e20970
 
 // @f4 0x141e20980
 namespace f4m_141e20980 {
@@ -701,22 +699,11 @@ void FUN_141e20be0(int64_t argument1,int64_t *argument2)
 }   // namespace f4m_141e20be0
 
 // @f4 0x141e20c20
-namespace f4m_141e20c20 {
-struct BufferState_141e20c20
+// src: PC_PDB_2019 0x141e20c20
+void hkSolverAllocator::resetPeakMemoryStatistics()
 {
-    uint64_t unk00;
-    uint64_t begin;     
-    uint64_t unk10;
-    uint64_t end;       
-    uint64_t unk20;
-    uint64_t length;    
-};
-
-void FUN_141e20c20(BufferState_141e20c20* state)
-{
-    state->length = state->end - state->begin;
+    m_peakUse = m_currentEnd - m_bufferStart;
 }
-}   // namespace f4m_141e20c20
 
 // @f4 0x141e20c40
 namespace f4m_141e20c40 {
@@ -884,12 +871,11 @@ void* FUN_141e20e30(void* apArg1)
 }   // namespace f4m_141e20e30
 
 // @f4 0x141e20ea0
-namespace f4m_141e20ea0 {
-// Returns the third integer argument.
-int FUN_141e20ea0(int a, int b, int c) {
-    return c;
+// src: PC_PDB_2019 0x141e20ea0
+int hkSolverAllocator::getAllocatedSize(const void* obj, int nbytes) const
+{
+    return nbytes;
 }
-}   // namespace f4m_141e20ea0
 
 // @f4 0x141e20eb0
 namespace f4m_141e20eb0 {

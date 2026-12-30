@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "CombatPathingGoalPolicyFlankDistant.h"
 
 // @f4 0x141130030
 namespace f4m_141130030 {
@@ -57,13 +58,11 @@ bool CopyThreeDwordsFromPointerAt28(const uint32_t* const* fields, uint32_t* des
 }   // namespace f4m_141130080
 
 // @f4 0x1411300a0
-namespace f4m_1411300a0 {
-// Always false (a trivial override).
-bool FUN_1411300a0()
+// src: PC_PDB_2019 0x1411300a0
+bool CombatPathingGoalPolicyFlankDistant::GetGoalLocation(NiPoint3&)
 {
     return false;
 }
-}   // namespace f4m_1411300a0
 
 // @f4 0x1411300b0
 namespace f4m_1411300b0 {

@@ -7,188 +7,250 @@
 
 // @f4 0x140562070
 namespace f4m_140562070 {
-uint32_t FUN_1401316e0(void* stream);
-void FUN_1401317f0(void* stream, void* buf, uint32_t size);
+enum CHUNK_ID : int;
 
-struct Rec_140562070
+class TESFile
 {
+public:
+    CHUNK_ID GetTESChunk();
+    bool GetChunkData(void* apData, unsigned int auiMaxSize);
+};
+
+class BGSEntryPointFunctionData
+{
+private:
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual bool Load(void* stream);
+    virtual bool LoadImpl(TESFile* apFile);
 
-    char pad[8];
-    uint16_t data;
+public:
+    char pad08[8];
+    unsigned short ID;
 
-    bool FUN_140562070(void* stream);
+    bool Load(TESFile* apFile);
 };
 
-bool Rec_140562070::FUN_140562070(void* stream)
+// src: PC_PDB_2019 0x140562070
+bool BGSEntryPointFunctionData::Load(TESFile* apFile)
 {
     bool result = true;
-    if (FUN_1401316e0(stream) != 0x42465045)
-        result = Load(stream);
+    if (apFile->GetTESChunk() != static_cast<CHUNK_ID>(0x42465045))
+        result = LoadImpl(apFile);
     else
-        FUN_1401317f0(stream, &data, 2);
+        apFile->GetChunkData(&ID, 2);
     return result;
 }
 }   // namespace f4m_140562070
 
 // @f4 0x1405620d0
 namespace f4m_1405620d0 {
-// src: RTTI .?AVBGSEntryPointFunctionData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
+class TESForm;
+class BGSPerkEntry;
+
 class BGSEntryPointFunctionData {
 public:
-    virtual void FUN_140563910();  // vtable slot 2
-    virtual void FUN_1405620d0();  // vtable slot 3
+	virtual void InitItem(TESForm* apOwner);             // vtable slot 2
+	virtual void ApplyOnAdd(TESForm*, BGSPerkEntry*);    // vtable slot 3
 };
 
+// src: PC_PDB_2019 0x1405620d0
 // Does nothing in this class.
-void BGSEntryPointFunctionData::FUN_1405620d0()
+void BGSEntryPointFunctionData::ApplyOnAdd(TESForm*, BGSPerkEntry*)
 {
 }
 }   // namespace f4m_1405620d0
 
 // @f4 0x1405620e0
 namespace f4m_1405620e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
+class BGSEntryPointFunctionData {
+public:
+	char pad00[0x10];
+	unsigned short ID;
+
+	unsigned short GetID() const;
 };
 
-unsigned int FUN_1405620e0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1405620e0
+unsigned short BGSEntryPointFunctionData::GetID() const {
+	return ID;
 }
 }   // namespace f4m_1405620e0
 
 // @f4 0x1405620f0
 namespace f4m_1405620f0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class BGSPerk;
+
+class BGSEntryPointFunctionData {
+public:
+	char pad00[0x8];
+	BGSPerk* pParent;
+
+	void SetParentPerk(BGSPerk* apParent);
 };
 
-void FUN_1405620f0(UnkObject* self, void* value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x1405620f0
+void BGSEntryPointFunctionData::SetParentPerk(BGSPerk* apParent) {
+	pParent = apParent;
 }
 }   // namespace f4m_1405620f0
 
 // @f4 0x140562100
 namespace f4m_140562100 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class BGSPerk;
+
+class BGSEntryPointFunctionData {
+public:
+	char pad00[0x8];
+	BGSPerk* pParent;
+
+	BGSPerk* GetParentPerk() const;
 };
 
-void* FUN_140562100(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140562100
+BGSPerk* BGSEntryPointFunctionData::GetParentPerk() const {
+	return pParent;
 }
 }   // namespace f4m_140562100
 
 // @f4 0x140562110
 namespace f4m_140562110 {
-struct TESLevItem;
-struct SpellItem;
-struct ActorValueInfo;
-void *AllocateDefaultAlignedBytes(size_t size);
-struct BGSEntryPointFunctionData {
-  void *owner;
-  unsigned short entry;
-  BGSEntryPointFunctionData(void *source, unsigned short index)
-      : owner(source), entry(index) {}
+class BGSPerk;
+class TESLevItem;
+class SpellItem;
+class ActorValueInfo;
+class DynamicMemoryManagementPol;
+
+class BGSLocalizedString {
+public:
+  char pad00[8];
+};
+
+template <class CharT, int Size, class Policy>
+class BSStringT {
+public:
+  CharT *unk00;
+  unsigned unk08;
+  BSStringT() : unk00(0), unk08(0) {}
+};
+
+class BGSEntryPointFunctionData {
+public:
+  enum ENTRY_POINT_FUNCTION_DATA : int {
+    NONE = 0,
+    ONE_VALUE = 1,
+    TWO_VALUE = 2,
+    LEVELED_LIST = 3,
+    ACTIVATE_CHOICE = 4,
+    SPELL = 5,
+    BOOLEAN_GRAPH_VARIABLE = 6,
+    TEXT = 7,
+    AV_AND_VALUE = 8,
+  };
+
+  BGSPerk *pParent;
+  unsigned short ID;
+  BGSEntryPointFunctionData(BGSPerk *apParent, unsigned short ausID)
+      : pParent(apParent), ID(ausID) {}
   virtual ~BGSEntryPointFunctionData();
-  static void *operator new(size_t bytes) {
-    return AllocateDefaultAlignedBytes(bytes);
-  }
+
+  static BGSEntryPointFunctionData *
+  CreateFunctionDataOfType(ENTRY_POINT_FUNCTION_DATA aeFunctionDataType,
+                           BGSPerk *apParent, unsigned short ausID);
 };
-struct BGSEntryPointFunctionDataOneValue : BGSEntryPointFunctionData {
-  float value;
+
+class BGSEntryPointFunctionDataOneValue : public BGSEntryPointFunctionData {
+public:
+  float fValue;
   virtual ~BGSEntryPointFunctionDataOneValue();
-  BGSEntryPointFunctionDataOneValue(void *owner, unsigned short index)
-      : BGSEntryPointFunctionData(owner, index), value(0) {}
+  BGSEntryPointFunctionDataOneValue(BGSPerk *apParent, unsigned short ausID)
+      : BGSEntryPointFunctionData(apParent, ausID), fValue(0) {}
 };
-struct BGSEntryPointFunctionDataTwoValue : BGSEntryPointFunctionData {
-  float first, second;
+
+class BGSEntryPointFunctionDataTwoValue : public BGSEntryPointFunctionData {
+public:
+  float fValue1, fValue2;
   virtual ~BGSEntryPointFunctionDataTwoValue();
-  BGSEntryPointFunctionDataTwoValue(void *owner, unsigned short index)
-      : BGSEntryPointFunctionData(owner, index), first(0), second(0) {}
+  BGSEntryPointFunctionDataTwoValue(BGSPerk *apParent, unsigned short ausID)
+      : BGSEntryPointFunctionData(apParent, ausID), fValue1(0), fValue2(0) {}
 };
-struct BGSEntryPointFunctionDataLeveledList : BGSEntryPointFunctionData {
-  TESLevItem *list;
+
+class BGSEntryPointFunctionDataLeveledList : public BGSEntryPointFunctionData {
+public:
+  TESLevItem *pLeveledList;
   virtual ~BGSEntryPointFunctionDataLeveledList();
-  BGSEntryPointFunctionDataLeveledList(void *owner, unsigned short index)
-      : BGSEntryPointFunctionData(owner, index), list(0) {}
+  BGSEntryPointFunctionDataLeveledList(BGSPerk *apParent, unsigned short ausID)
+      : BGSEntryPointFunctionData(apParent, ausID), pLeveledList(0) {}
 };
-struct BGSEntryPointFunctionDataActivateChoice : BGSEntryPointFunctionData {
-  void *label;
-  void *activation;
-  unsigned short flags;
+
+class BGSEntryPointFunctionDataActivateChoice
+    : public BGSEntryPointFunctionData {
+public:
+  BGSLocalizedString ActivateChoiceLabel;
+  SpellItem *pSpell;
+  unsigned short usFlags;
+  BGSEntryPointFunctionDataActivateChoice(BGSPerk *apParent,
+                                          unsigned short ausID) throw();
   virtual ~BGSEntryPointFunctionDataActivateChoice();
 };
-struct BGSEntryPointFunctionDataSpellItem : BGSEntryPointFunctionData {
-  SpellItem *spell;
+
+class BGSEntryPointFunctionDataSpellItem : public BGSEntryPointFunctionData {
+public:
+  SpellItem *pSpell;
   virtual ~BGSEntryPointFunctionDataSpellItem();
-  BGSEntryPointFunctionDataSpellItem(void *owner, unsigned short index)
-      : BGSEntryPointFunctionData(owner, index), spell(0) {}
+  BGSEntryPointFunctionDataSpellItem(BGSPerk *apParent, unsigned short ausID)
+      : BGSEntryPointFunctionData(apParent, ausID), pSpell(0) {}
 };
-struct BGSEntryPointFunctionDataBooleanGraphVariable
-    : BGSEntryPointFunctionData {
-  const char *variable;
-  unsigned value;
+
+class BGSEntryPointFunctionDataBooleanGraphVariable
+    : public BGSEntryPointFunctionData {
+public:
+  BSStringT<char, -1, DynamicMemoryManagementPol> cVariable;
   virtual ~BGSEntryPointFunctionDataBooleanGraphVariable();
-  BGSEntryPointFunctionDataBooleanGraphVariable(void *owner,
-                                                unsigned short index)
-      : BGSEntryPointFunctionData(owner, index), variable(0), value(0) {}
+  BGSEntryPointFunctionDataBooleanGraphVariable(BGSPerk *apParent,
+                                                unsigned short ausID)
+      : BGSEntryPointFunctionData(apParent, ausID), cVariable() {}
 };
-struct BGSEntryPointFunctionDataText : BGSEntryPointFunctionData {
-  const char *text;
+
+class BGSEntryPointFunctionDataText : public BGSEntryPointFunctionData {
+public:
+  BGSLocalizedString cText;
+  BGSEntryPointFunctionDataText(BGSPerk *apParent, unsigned short ausID) throw();
   virtual ~BGSEntryPointFunctionDataText();
 };
-struct BGSEntryPointFunctionDataAVAndValue : BGSEntryPointFunctionData {
-  ActorValueInfo *actorValue;
-  float value;
-  virtual ~BGSEntryPointFunctionDataAVAndValue();
-  BGSEntryPointFunctionDataAVAndValue(void *owner, unsigned short index)
-      : BGSEntryPointFunctionData(owner, index), actorValue(0), value(0) {}
-};
-extern BGSEntryPointFunctionDataActivateChoice *
-FUN_1405631a0(BGSEntryPointFunctionDataActivateChoice *, void *,
-              unsigned short);
-extern BGSEntryPointFunctionDataText *
-FUN_140563270(BGSEntryPointFunctionDataText *, void *, unsigned short);
 
-BGSEntryPointFunctionData *FUN_140562110(int type, void *owner,
-                                         unsigned short index) {
-  switch (type) {
-  case 1:
-    return new BGSEntryPointFunctionDataOneValue(owner, index);
-  case 2:
-    return new BGSEntryPointFunctionDataTwoValue(owner, index);
-  case 3:
-    return new BGSEntryPointFunctionDataLeveledList(owner, index);
-  case 4: {
-    BGSEntryPointFunctionDataActivateChoice *data =
-        static_cast<BGSEntryPointFunctionDataActivateChoice *>(
-            AllocateDefaultAlignedBytes(
-                sizeof(BGSEntryPointFunctionDataActivateChoice)));
-    return data ? FUN_1405631a0(data, owner, index) : 0;
-  }
-  case 5:
-    return new BGSEntryPointFunctionDataSpellItem(owner, index);
-  case 6:
-    return new BGSEntryPointFunctionDataBooleanGraphVariable(owner, index);
-  case 7: {
-    BGSEntryPointFunctionDataText *data =
-        static_cast<BGSEntryPointFunctionDataText *>(
-            AllocateDefaultAlignedBytes(sizeof(BGSEntryPointFunctionDataText)));
-    return data ? FUN_140563270(data, owner, index) : 0;
-  }
-  case 8:
-    return new BGSEntryPointFunctionDataAVAndValue(owner, index);
+class BGSEntryPointFunctionDataAVAndValue : public BGSEntryPointFunctionData {
+public:
+  ActorValueInfo *pActorValue;
+  float fValue;
+  virtual ~BGSEntryPointFunctionDataAVAndValue();
+  BGSEntryPointFunctionDataAVAndValue(BGSPerk *apParent, unsigned short ausID)
+      : BGSEntryPointFunctionData(apParent, ausID), pActorValue(0), fValue(0) {}
+};
+
+// src: PC_PDB_2019 0x140562110
+BGSEntryPointFunctionData *BGSEntryPointFunctionData::CreateFunctionDataOfType(
+    ENTRY_POINT_FUNCTION_DATA aeFunctionDataType, BGSPerk *apParent,
+    unsigned short ausID) {
+  switch (aeFunctionDataType) {
+  case ONE_VALUE:
+    return new BGSEntryPointFunctionDataOneValue(apParent, ausID);
+  case TWO_VALUE:
+    return new BGSEntryPointFunctionDataTwoValue(apParent, ausID);
+  case LEVELED_LIST:
+    return new BGSEntryPointFunctionDataLeveledList(apParent, ausID);
+  case ACTIVATE_CHOICE:
+    return new BGSEntryPointFunctionDataActivateChoice(apParent, ausID);
+  case SPELL:
+    return new BGSEntryPointFunctionDataSpellItem(apParent, ausID);
+  case BOOLEAN_GRAPH_VARIABLE:
+    return new BGSEntryPointFunctionDataBooleanGraphVariable(apParent, ausID);
+  case TEXT:
+    return new BGSEntryPointFunctionDataText(apParent, ausID);
+  case AV_AND_VALUE:
+    return new BGSEntryPointFunctionDataAVAndValue(apParent, ausID);
   }
   return 0;
 }
@@ -196,26 +258,30 @@ BGSEntryPointFunctionData *FUN_140562110(int type, void *owner,
 
 // @f4 0x140562380
 namespace f4m_140562380 {
-struct Source_140562380
+class TESFile
 {
-    char unk000[0x2B8];
-    uint32_t mode;
+public:
+	char pad00[0x2B8];
+	unsigned int m_actualChunkSize;
+
+	bool GetChunkData(void* apData, unsigned int auiMaxSize);
 };
 
-struct Target_140562380
+class BGSEntryPointFunctionDataOneValue
 {
-    char unk00[0x18];
-    uint32_t value;
+	char pad08[0x10];
+	float fValue;
+
+	virtual bool LoadImpl(TESFile* apFile);
 };
 
-bool FUN_1401317f0(Source_140562380* source, void* destination, uint32_t size);
-
-bool FUN_140562380(Target_140562380* target, Source_140562380* source)
+// src: PC_PDB_2019 0x140562380
+bool BGSEntryPointFunctionDataOneValue::LoadImpl(TESFile* apFile)
 {
-    bool matched = source->mode == 4;
-    if (matched)
-        FUN_1401317f0(source, &target->value, 4);
-    return matched;
+	bool retVal = apFile->m_actualChunkSize == 4;
+	if (retVal)
+		apFile->GetChunkData(&fValue, 4);
+	return retVal;
 }
 }   // namespace f4m_140562380
 
@@ -303,192 +369,227 @@ BGSEntryPointFunctionData* BGSEntryPointFunctionDataTwoValue::CheckConvert(unsig
 
 // @f4 0x140562490
 namespace f4m_140562490 {
-extern "C" bool FUN_1401317f0(void* source, void* destination, uint32_t size);
+class TESFile {
+public:
+    char pad00[0x2b8];
+    unsigned int m_actualChunkSize;
 
-struct ConvertibleNode_140562490 {
-    uint8_t unk00[0x2b8];
-    uint32_t kind;
+    bool GetChunkData(void* apData, unsigned int auiMaxSize);
 };
 
-struct NodeOutput_140562490 {
-    uint8_t unk00[0x18];
-    float x;
-    float y;
+class BGSEntryPoint {
+public:
+    struct TwoValues {
+        float fValue1;
+        float fValue2;
+    };
 };
 
-struct PointPair_140562490 {
-    float x;
-    float y;
+class BGSEntryPointFunctionDataTwoValue {
+    char pad08[0x10];
+    float fValue1;
+    float fValue2;
+
+    virtual bool LoadImpl(TESFile* apFile);
 };
 
-bool FUN_140562490(NodeOutput_140562490* output, ConvertibleNode_140562490* node)
+// src: PC_PDB_2019 0x140562490
+bool BGSEntryPointFunctionDataTwoValue::LoadImpl(TESFile* apFile)
 {
-    bool matches = node->kind == 8;
-    if (matches) {
-        PointPair_140562490 point;
-        FUN_1401317f0(node, &point, 8);
-        output->x = point.x;
-        output->y = point.y;
+    bool retVal = apFile->m_actualChunkSize == 8;
+    if (retVal) {
+        BGSEntryPoint::TwoValues saveData;
+        apFile->GetChunkData(&saveData, 8);
+        fValue1 = saveData.fValue1;
+        fValue2 = saveData.fValue2;
     }
-    return matches;
+    return retVal;
 }
 }   // namespace f4m_140562490
 
 // @f4 0x1405624f0
 namespace f4m_1405624f0 {
-uint64_t FUN_140153690(uint64_t, uint32_t);
-uint64_t FUN_1401549f0(uint64_t, uint64_t);
-uint64_t FUN_140152c90(uint32_t);
-uint64_t FUN_142936c62(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
+class ActorValueInfo;
+class TESFile;
 
+class TESForm {
+public:
+    TESFile* GetFile(int aiIndex) const;
+    static void AddCompileIndex(unsigned int& aiID, TESFile* apFile);
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
+};
+
+extern "C" void* __RTDynamicCast(void* inptr, long vfdelta, const void* srcType, const void* targetType, int isReference);
 extern unsigned char DAT_1436cfbd0[];
 extern unsigned char DAT_1436cb140[];
 
-void FUN_1405624f0(uint64_t arg1, uint64_t arg2)
+class BGSEntryPointFunctionDataAVAndValue {
+public:
+    virtual void InitItem(TESForm* apOwner);
+
+    char pad08[0x10];
+    ActorValueInfo* pActorValue;
+};
+
+// src: PC_PDB_2019 0x1405624f0
+void BGSEntryPointFunctionDataAVAndValue::InitItem(TESForm* apOwner)
 {
-    uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(arg2 == 0)) {
-            const uint64_t callResult341 = FUN_140153690(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
-            FUN_1401549f0(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
-            const uint32_t value521 = outputValue1;
-            const uint64_t callResult561 = FUN_140152c90(value521);
-            const uint64_t callResult881 = FUN_142936c62(callResult561, 0, reinterpret_cast<uintptr_t>(DAT_1436cb140), reinterpret_cast<uintptr_t>(DAT_1436cfbd0), 0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult881;
-        }
+    unsigned int uiid = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pActorValue));
+    if (uiid != 0 && apOwner != nullptr) {
+        TESFile* file = apOwner->GetFile(-1);
+        TESForm::AddCompileIndex(uiid, file);
+        TESForm* form = TESForm::GetFormByNumericID(uiid);
+        pActorValue = static_cast<ActorValueInfo*>(__RTDynamicCast(form, 0, DAT_1436cb140, DAT_1436cfbd0, 0));
     }
 }
 }   // namespace f4m_1405624f0
 
 // @f4 0x140562560
 namespace f4m_140562560 {
-extern "C" void FUN_1401317f0(void* self, void* out, uint32_t count);
+class ActorValueInfo;
 
-struct Cls_140562560 {
-    uint8_t unk00[0x18];
-    uint64_t unk18;
-    float unk20;
+class TESFile {
+public:
+    char pad00[0x2b8];
+    unsigned int m_actualChunkSize;
+
+    bool GetChunkData(void* apData, unsigned int auiMaxSize);
 };
 
-extern "C" bool FUN_140562560(Cls_140562560* self, void* other)
+class BGSEntryPoint {
+public:
+    struct TwoValues {
+        uint32_t uiActorValueID;
+        float fValue;
+    };
+};
+
+class BGSEntryPointFunctionDataAVAndValue {
+    char pad08[0x10];
+    ActorValueInfo* pActorValue;
+    float fValue;
+
+    virtual bool LoadImpl(TESFile* apFile);
+};
+
+// src: PC_PDB_2019 0x140562560
+bool BGSEntryPointFunctionDataAVAndValue::LoadImpl(TESFile* apFile)
 {
-    bool bl = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(other) + 0x2b8) == 8;
-    if (bl) {
-        struct { uint32_t a; float b; } out;
-        FUN_1401317f0(other, &out, 8);
-        self->unk18 = static_cast<uint64_t>(out.a);
-        self->unk20 = out.b;
+    bool retVal = apFile->m_actualChunkSize == 8;
+    if (retVal) {
+        BGSEntryPoint::TwoValues saveData;
+        apFile->GetChunkData(&saveData, 8);
+        pActorValue = reinterpret_cast<ActorValueInfo*>(static_cast<uintptr_t>(saveData.uiActorValueID));
+        fValue = saveData.fValue;
     }
-    return bl;
+    return retVal;
 }
 }   // namespace f4m_140562560
 
 // @f4 0x1405625c0
 namespace f4m_1405625c0 {
 class TESFile;
+class TESLevItem;
 
 // The engine form the reference is resolved against. Only GetFile, the static compile-index
-// fixup and the vtable slot at +0x1c8 are used; the placeholders above it only advance the table.
-struct TESForm
+// fixup, GetFormByNumericID and GetFormEditorIDLength at +0x1c8 are used; the placeholders
+// above it only advance the table.
+class TESForm
 {
-    virtual void vt000();
-    virtual void vt008();
-    virtual void vt010();
-    virtual void vt018();
-    virtual void vt020();
-    virtual void vt028();
-    virtual void vt030();
-    virtual void vt038();
-    virtual void vt040();
-    virtual void vt048();
-    virtual void vt050();
-    virtual void vt058();
-    virtual void vt060();
-    virtual void vt068();
-    virtual void vt070();
-    virtual void vt078();
-    virtual void vt080();
-    virtual void vt088();
-    virtual void vt090();
-    virtual void vt098();
-    virtual void vt0a0();
-    virtual void vt0a8();
-    virtual void vt0b0();
-    virtual void vt0b8();
-    virtual void vt0c0();
-    virtual void vt0c8();
-    virtual void vt0d0();
-    virtual void vt0d8();
-    virtual void vt0e0();
-    virtual void vt0e8();
-    virtual void vt0f0();
-    virtual void vt0f8();
-    virtual void vt100();
-    virtual void vt108();
-    virtual void vt110();
-    virtual void vt118();
-    virtual void vt120();
-    virtual void vt128();
-    virtual void vt130();
-    virtual void vt138();
-    virtual void vt140();
-    virtual void vt148();
-    virtual void vt150();
-    virtual void vt158();
-    virtual void vt160();
-    virtual void vt168();
-    virtual void vt170();
-    virtual void vt178();
-    virtual void vt180();
-    virtual void vt188();
-    virtual void vt190();
-    virtual void vt198();
-    virtual void vt1a0();
-    virtual void vt1a8();
-    virtual void vt1b0();
-    virtual void vt1b8();
-    virtual void vt1c0();
-    virtual void vt1c8();
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual unsigned int GetFormEditorIDLength();
 
-    TESFile* GetFile(int a_index);
-    static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
-};
-
-// The slot holds a compiled-form id until it is resolved, and the object afterwards.
-union CompiledRef_1405625c0
-{
-    void* item;
-    unsigned int id;
-};
-
-struct Holder_1405625c0
-{
-    char unk00[0x18];
-    CompiledRef_1405625c0 ref;
+    TESFile* GetFile(int aiIndex) const;
+    static void AddCompileIndex(unsigned int& aiID, TESFile* apFile);
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
 };
 
 // The game's own type descriptors: TESForm (the source type) and TESLevItem (the target).
 extern "C" const unsigned char DAT_1436cb140[];
 extern "C" const unsigned char DAT_1436d64d0[];
 // __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
-extern "C" void* FUN_142936c62(void* source, long vfdelta, const void* from,
-                               const void* to, int flags);
-extern "C" TESForm* FUN_140152c90(unsigned int a_id);
+extern "C" void* __RTDynamicCast(void* source, long vfdelta, const void* from,
+                                 const void* to, int flags);
 
-// Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void FUN_1405625c0(Holder_1405625c0* a_self, TESForm* a_form)
+class BGSEntryPointFunctionDataLeveledList
 {
-    if (a_self->ref.item != nullptr) {
-        unsigned int id = a_self->ref.id;
-        TESFile* file = a_form->GetFile(-1);
-        TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = (void*)FUN_142936c62(FUN_140152c90(id), 0,
-                                               (const void*)DAT_1436cb140,
-                                               (const void*)DAT_1436d64d0, 0);
-        if (a_self->ref.item == nullptr) {
-            a_form->vt1c8();
+public:
+    virtual void InitItem(TESForm* apOwner);
+
+    char pad08[0x10];
+    TESLevItem* pLeveledList;
+};
+
+// Resolves the compiled leveled-list reference; if it does not resolve, queries the owner's editor ID length.
+// src: PC_PDB_2019 0x1405625c0
+void BGSEntryPointFunctionDataLeveledList::InitItem(TESForm* apOwner)
+{
+    if (pLeveledList != nullptr) {
+        unsigned int itempint = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pLeveledList));
+        TESFile* file = apOwner->GetFile(-1);
+        TESForm::AddCompileIndex(itempint, file);
+        pLeveledList = static_cast<TESLevItem*>(__RTDynamicCast(TESForm::GetFormByNumericID(itempint), 0,
+                                                                (const void*)DAT_1436cb140,
+                                                                (const void*)DAT_1436d64d0, 0));
+        if (pLeveledList == nullptr) {
+            apOwner->GetFormEditorIDLength();
         }
     }
 }
@@ -496,161 +597,212 @@ void FUN_1405625c0(Holder_1405625c0* a_self, TESForm* a_form)
 
 // @f4 0x140562650
 namespace f4m_140562650 {
-struct Object {
-    uint8_t unknown000[0x18];
-    uint64_t unknown018;
-    uint8_t unknown020[0x298];
-    uint32_t unknown2b8;
+class TESLevItem;
+
+class TESFile
+{
+public:
+    char pad00[0x2b8];
+    unsigned int m_actualChunkSize;
+
+    bool GetChunkData(void* apData, unsigned int auiMaxSize);
 };
 
-void FUN_1401317f0(Object* object, uint32_t* value, uint32_t count);
-
-uint8_t FUN_140562650(Object* object, Object* source)
+class BGSEntryPointFunctionDataLeveledList
 {
-    bool equal = (source->unknown2b8 == 4);
-    uint8_t result = equal;
-    if (equal)
+    char pad08[0x10];
+    TESLevItem* pLeveledList;
+
+    virtual bool LoadImpl(TESFile* apFile);
+};
+
+// src: PC_PDB_2019 0x140562650
+bool BGSEntryPointFunctionDataLeveledList::LoadImpl(TESFile* apFile)
+{
+    bool retVal = (apFile->m_actualChunkSize == 4);
+    if (retVal)
     {
-        uint32_t value = 0;
-        FUN_1401317f0(source, &value, 4);
-        object->unknown018 = value;
+        unsigned int ileveledListID = 0;
+        apFile->GetChunkData(&ileveledListID, 4);
+        pLeveledList = reinterpret_cast<TESLevItem*>(static_cast<uintptr_t>(ileveledListID));
     }
-    return result;
+    return retVal;
 }
 }   // namespace f4m_140562650
 
 // @f4 0x1405626b0
 namespace f4m_1405626b0 {
-uint64_t FUN_140153690(uint64_t, uint32_t);
-uint64_t FUN_1401549f0(uint64_t, uint64_t);
-uint64_t FUN_140152c90(uint32_t);
-uint64_t FUN_142936c62(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
+class SpellItem;
+class TESFile;
 
+class TESForm {
+public:
+    TESFile* GetFile(int aiIndex) const;
+    static void AddCompileIndex(unsigned int& aiID, TESFile* apFile);
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
+};
+
+extern "C" void* __RTDynamicCast(void* inptr, long vfdelta, const void* srcType, const void* targetType, int isReference);
 extern unsigned char DAT_1436cec50[];
 extern unsigned char DAT_1436cb140[];
 
-void FUN_1405626b0(uint64_t arg1, uint64_t arg2)
+class BGSEntryPointFunctionDataSpellItem {
+public:
+    virtual void InitItem(TESForm* apOwner);
+
+    char pad08[0x10];
+    SpellItem* pSpell;
+};
+
+// src: PC_PDB_2019 0x1405626b0
+void BGSEntryPointFunctionDataSpellItem::InitItem(TESForm* apOwner)
 {
-    uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(arg2 == 0)) {
-            const uint64_t callResult341 = FUN_140153690(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
-            FUN_1401549f0(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
-            const uint32_t value521 = outputValue1;
-            const uint64_t callResult561 = FUN_140152c90(value521);
-            const uint64_t callResult881 = FUN_142936c62(callResult561, 0, reinterpret_cast<uintptr_t>(DAT_1436cb140), reinterpret_cast<uintptr_t>(DAT_1436cec50), 0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult881;
-        }
+    unsigned int itempInt = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pSpell));
+    if (itempInt != 0 && apOwner != nullptr) {
+        TESFile* file = apOwner->GetFile(-1);
+        TESForm::AddCompileIndex(itempInt, file);
+        TESForm* form = TESForm::GetFormByNumericID(itempInt);
+        pSpell = static_cast<SpellItem*>(__RTDynamicCast(form, 0, DAT_1436cb140, DAT_1436cec50, 0));
     }
 }
 }   // namespace f4m_1405626b0
 
 // @f4 0x140562720
 namespace f4m_140562720 {
-struct Object {
-    uint8_t unknown000[0x18];
-    uint64_t unknown018;
-    uint8_t unknown020[0x298];
-    uint32_t unknown2b8;
+class SpellItem;
+
+class TESFile
+{
+public:
+    char pad00[0x2b8];
+    unsigned int m_actualChunkSize;
+
+    bool GetChunkData(void* apData, unsigned int auiMaxSize);
 };
 
-void FUN_1401317f0(Object* object, uint32_t* value, uint32_t count);
-
-uint8_t FUN_140562720(Object* object, Object* source)
+class BGSEntryPointFunctionDataSpellItem
 {
-    bool equal = (source->unknown2b8 == 4);
-    uint8_t result = equal;
-    if (equal)
+    char pad08[0x10];
+    SpellItem* pSpell;
+
+    virtual bool LoadImpl(TESFile* apFile);
+};
+
+// src: PC_PDB_2019 0x140562720
+bool BGSEntryPointFunctionDataSpellItem::LoadImpl(TESFile* apFile)
+{
+    bool retVal = (apFile->m_actualChunkSize == 4);
+    if (retVal)
     {
-        uint32_t value = 0;
-        FUN_1401317f0(source, &value, 4);
-        object->unknown018 = value;
+        unsigned int ispellID = 0;
+        apFile->GetChunkData(&ispellID, 4);
+        pSpell = reinterpret_cast<SpellItem*>(static_cast<uintptr_t>(ispellID));
     }
-    return result;
+    return retVal;
 }
 }   // namespace f4m_140562720
 
 // @f4 0x140562780
 namespace f4m_140562780 {
-// src: modding community (NiRefObject: reference count at 0x08)
-struct NiRefObject_140562780
+class Actor;
+
+namespace {
+class ApplyOnAddAnimationGraphVisitor
 {
+public:
+    Actor*   pOwner;      // 0x00
+    uint32_t eEntryPoint; // 0x08
+};
+}
+
+// src: modding community (NiRefObject: reference count at 0x08)
+class BSAnimationGraphManager
+{
+public:
     virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
 
     volatile long refCount; // 0x08
+
+    template <class T>
+    void ForEachAnimationGraph(T& arFunctor) throw();
 };
 
 // src: modding community (NiPointer)
-struct NiPointer_140562780
+struct BSAnimationGraphManagerPtr
 {
-    NiPointer_140562780() : object(NULL) {}
+    BSAnimationGraphManagerPtr() : object(NULL) {}
 
     // Drops the reference (written out by hand at the end of the scope).
     void Release()
     {
-        NiRefObject_140562780* released = object;
+        BSAnimationGraphManager* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0)
         {
             released->DeleteThis(1);
         }
     }
 
-    NiRefObject_140562780* object;
+    BSAnimationGraphManager* object;
 };
 
-struct Actor_140562780;
-
-// The arguments handed to the handler.
-struct Arguments_140562780
+class IAnimationGraphManagerHolder
 {
-    Actor_140562780* actor; // 0x00
-    uint32_t         value; // 0x08
+public:
+    virtual void unk00();
+    virtual void unk01();
+    virtual void unk02();
+    virtual void unk03();
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManagerPtr* result) throw(); // slot 4
 };
 
-void FUN_140563000(NiRefObject_140562780* object, const Arguments_140562780* arguments) throw();
-
-struct Lookup_140562780
+class TESForm
 {
-    virtual void unk00(); virtual void unk01(); virtual void unk02(); virtual void unk03();
-    virtual bool Find(NiPointer_140562780* result) throw(); // slot 4
+public:
+    char pad00[0x1A];
+    unsigned char cFormType; // 0x1A
 };
 
-struct Actor_140562780
+class Actor : public TESForm
 {
-    uint8_t          unk00[0x1A];
-    uint8_t          formType; // 0x1A
-    uint8_t          unk1B[0x2D];
-    Lookup_140562780 lookup;   // 0x48
+public:
+    char pad1B[0x2D];
+    IAnimationGraphManagerHolder animGraphHolder; // 0x48
 };
 
-struct Data_140562780
+class BGSPerkEntry
 {
-    uint8_t unk00[0x10];
-    uint8_t value; // 0x10
+public:
+    char pad00[0x10];
 };
 
-struct Handler_140562780
+class BGSEntryPointPerkEntry : public BGSPerkEntry
 {
-    void FUN_140562780(Actor_140562780* reference, const Data_140562780* data);
+public:
+    uint8_t Data; // 0x10
 };
 
-// For an actor with data: finds its object and hands it the actor and the value.
-void Handler_140562780::FUN_140562780(Actor_140562780* reference, const Data_140562780* data)
+class BGSEntryPointFunctionDataBooleanGraphVariable
 {
-    if (reference)
+public:
+    virtual void ApplyOnAdd(TESForm* apOwner, BGSPerkEntry* apPerkEntry);
+};
+
+// For an actor with a perk entry: gets its animation graph manager and runs the visitor on each graph.
+// src: PC_PDB_2019 0x140562780
+void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(TESForm* apOwner, BGSPerkEntry* apPerkEntry)
+{
+    if (apOwner)
     {
-        Actor_140562780* actor = reference->formType == 0x41 ? reference : NULL;
-        if (actor && data)
+        Actor* pactor = apOwner->cFormType == 0x41 ? static_cast<Actor*>(apOwner) : NULL;
+        if (pactor && apPerkEntry)
         {
-            Arguments_140562780 arguments;
-            arguments.actor = actor;
-            arguments.value = data->value;
-            NiPointer_140562780 found;
-            if (actor->lookup.Find(&found))
+            ApplyOnAddAnimationGraphVisitor visitor;
+            visitor.pOwner = pactor;
+            visitor.eEntryPoint = static_cast<const BGSEntryPointPerkEntry*>(apPerkEntry)->Data;
+            BSAnimationGraphManagerPtr found;
+            if (pactor->animGraphHolder.GetAnimationGraphManagerImpl(&found))
             {
-                FUN_140563000(found.object, &arguments);
+                found.object->ForEachAnimationGraph(visitor);
             }
             found.Release();
         }
@@ -663,20 +815,31 @@ namespace f4m_1405628a0 {
 // The thread-local form type.  src: reasoned name (TLS offset 0x9c0)
 extern "C" __declspec(thread) int DAT_146a8c9c0;
 
-// The entry-point text builder.  src: traced callee
-extern "C" void FUN_1401b30b0(void* p, void* a2);
+class TESFile;
 
-// The entry-point function data.  src: RTTI (BGSEntryPointFunctionDataText)
-struct EntryPointData {
-    uint8_t m_pad000[0x18];
+class BGSLocalizedString
+{
+public:
+    void LoadChunk(TESFile& arFile);
+
+    const void* StringData;
 };
 
-// Builds the text with the thread-local form type overridden.  src: reasoned name
-bool FUN_1405628a0(EntryPointData* self, void* a2)
+class BGSEntryPointFunctionDataText
+{
+private:
+    virtual bool LoadImpl(TESFile* apFile);
+
+    char pad08[0x10];
+    BGSLocalizedString cText;   // 0x18
+};
+
+// src: PC_PDB_2019 0x1405628a0
+bool BGSEntryPointFunctionDataText::LoadImpl(TESFile* apFile)
 {
     int saved = DAT_146a8c9c0;
     DAT_146a8c9c0 = 0x62;
-    FUN_1401b30b0((char*)self + 0x18, a2);
+    cText.LoadChunk(*apFile);
     DAT_146a8c9c0 = saved;
     return true;
 }

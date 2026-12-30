@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "OldScreenEffectControl.h"
 
 // @f4 0x1401ed020
 namespace f4m_1401ed020 {
@@ -317,16 +318,11 @@ Obj* FUN_1401ed410(Obj* self) { return (Obj*)((char*)self + 0xc8); }
 }   // namespace f4m_1401ed410
 
 // @f4 0x1401ed420
-namespace f4m_1401ed420 {
-// FUN_1401ed420: float getter at offset 0xc.
-// src: reasoned â€” movss getter shape.
-struct Self1401ed420 {
-    void* f00;
-    int f08;
-    float value;
-};
-float FUN_1401ed420(Self1401ed420* self) { return self->value; }
-}   // namespace f4m_1401ed420
+// src: PC_PDB_2019 0x1401ed420
+const float OldScreenEffectControl::QBrightness()
+{
+    return fBrightness;
+}
 
 // @f4 0x1401ed430
 namespace f4m_1401ed430 {
@@ -350,15 +346,11 @@ void* Cls1401ed430::FUN_1401ed430()
 }   // namespace f4m_1401ed430
 
 // @f4 0x1401ed450
-namespace f4m_1401ed450 {
-// FUN_1401ed450: float getter at offset 8.
-// src: reasoned â€” movss getter shape.
-struct Self1401ed450 {
-    void* f00;
-    float value;
-};
-float FUN_1401ed450(Self1401ed450* self) { return self->value; }
-}   // namespace f4m_1401ed450
+// src: PC_PDB_2019 0x1401ed450
+const float OldScreenEffectControl::QBurstAmount()
+{
+    return fBurstAmount;
+}
 
 // @f4 0x1401ed460
 namespace f4m_1401ed460 {

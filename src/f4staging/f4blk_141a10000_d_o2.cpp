@@ -467,20 +467,25 @@ int FUN_141a1d510(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141a1d580
 namespace f4m_141a1d580 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace hkbInternal {
+namespace hks {
+struct HashTable;
+
+class BytecodeWriter
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+public:
+    HashTable* getGcTable() const;
+
+    char pad00[0x28];
+    HashTable* m_prototypesTable;   // 0x28
 };
 
-uint64_t FUN_141a1d580(Word28Holder* object)
+// src: PC_PDB_2019 0x141a1d580
+HashTable* BytecodeWriter::getGcTable() const
 {
-    return object->unk28;
+    return m_prototypesTable;
+}
+}
 }
 }   // namespace f4m_141a1d580
 

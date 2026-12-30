@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "Scaleform_GFx_Stream.h"
+#include "Scaleform_GFx_StreamContext.h"
 
 // @f4 0x1422fb110
 namespace f4m_1422fb110 {
@@ -383,32 +385,34 @@ long Scaleform::GFx::Stream::ReadS32()
 }   // namespace f4m_1422fb540
 
 // @f4 0x1422fb5b0
-namespace f4m_1422fb5b0 {
-uint32_t FUN_1422fbc20();
-
-uint32_t FUN_1422fb5b0(uint32_t unused, uint32_t bit)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422fb5b0
+int Stream::ReadSInt(unsigned int bitcount)
 {
-    uint32_t mask = FUN_1422fbc20();
-    uint8_t index = (uint8_t)(bit - 1);
+    uint32_t mask = ReadUInt(bitcount);
+    uint8_t index = (uint8_t)(bitcount - 1);
     if (mask & (1u << index))
-        mask |= 0xFFFFFFFFu << bit;
+        mask |= 0xFFFFFFFFu << bitcount;
     return mask;
 }
-}   // namespace f4m_1422fb5b0
+}
+}
 
 // @f4 0x1422fb5e0
-namespace f4m_1422fb5e0 {
-uint32_t FUN_1422fbd00();
-
-uint32_t FUN_1422fb5e0(uint32_t unused, uint32_t bit)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422fb5e0
+int StreamContext::ReadSInt(unsigned int bitcount)
 {
-    uint32_t mask = FUN_1422fbd00();
-    uint8_t index = (uint8_t)(bit - 1);
+    uint32_t mask = ReadUInt(bitcount);
+    uint8_t index = (uint8_t)(bitcount - 1);
     if (mask & (1u << index))
-        mask |= 0xFFFFFFFFu << bit;
+        mask |= 0xFFFFFFFFu << bitcount;
     return mask;
 }
-}   // namespace f4m_1422fb5e0
+}
+}
 
 // @f4 0x1422fb900
 namespace f4m_1422fb900 {

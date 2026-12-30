@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "QuickContainerStateData.h"
 
 // @f4 0x140a8f060
 namespace f4m_140a8f060 {
@@ -596,23 +597,15 @@ bool Object_140a8fcd0::FUN_140a8fcd0()
 }   // namespace f4m_140a8fcd0
 
 // @f4 0x140a8fcf0
-namespace f4m_140a8fcf0 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a8fcf0 {
-    char unk0[0xac];
-    uint32_t kind;  // ac
-};
-
-// src: reasoned name. Whether the kind is 6 or 0.
-bool FUN_140a8fcf0(const Record_140a8fcf0* record)
+// src: PC_PDB_2019 0x140a8fcf0
+bool QuickContainerStateData::IsBasicContainer() const
 {
-    uint32_t kind = record->kind;
+    uint32_t kind = eMode;
     if (kind == 6 || kind == 0) {
         return true;
     }
     return false;
 }
-}   // namespace f4m_140a8fcf0
 
 // @f4 0x140a8fd10
 namespace f4m_140a8fd10 {

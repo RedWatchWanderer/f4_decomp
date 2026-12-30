@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "BGSProcessParams.h"
 
 // @f4 0x1406c1060
 namespace f4m_1406c1060 {
@@ -776,24 +777,11 @@ void FUN_1406c18e0(Record_1406c18e0* record, unsigned char value)
 }   // namespace f4m_1406c18e0
 
 // @f4 0x1406c18f0
-namespace f4m_1406c18f0 {
-// An object with a byte flag at 0x30.  src: reasoned from the field write
-struct Target
+// src: PC_PDB_2019 0x1406c18f0
+void BGSProcessParams::SetPackageDone(bool abDone)
 {
-    uint64_t unk00;   // 00
-    uint64_t unk08;   // 08
-    uint64_t unk10;   // 10
-    uint64_t unk18;   // 18
-    uint64_t unk20;   // 20
-    uint64_t unk28;   // 28
-    uint8_t flag30;   // 30
-};
-
-void FUN_1406c18f0(Target* target, uint8_t value)
-{
-    target->flag30 = value;
+    bPackageDone = abDone;
 }
-}   // namespace f4m_1406c18f0
 
 // @f4 0x1406c1900
 namespace f4m_1406c1900 {

@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+#include "BSPCVirtualKeyboardDevice.h"
 
 // @f4 0x141b310b0
 namespace f4m_141b310b0 {
@@ -529,13 +530,10 @@ void FUN_141b319c0(void** apThis)
 }   // namespace f4m_141b319c0
 
 // @f4 0x141b31a00
-namespace f4m_141b31a00 {
-class BSPCVirtualKeyboardDevice;
-
-void FUN_141b31a00(BSPCVirtualKeyboardDevice*)
+// src: PC_PDB_2019 0x141b31a00
+void BSPCVirtualKeyboardDevice::Initialize()
 {
 }
-}   // namespace f4m_141b31a00
 
 // @f4 0x141b31a10
 namespace f4m_141b31a10 {

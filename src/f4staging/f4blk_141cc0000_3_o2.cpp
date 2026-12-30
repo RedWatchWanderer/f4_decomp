@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSMultiStreamInstanceTriShape.h"
 
 // @f4 0x141cc3380
 namespace f4m_141cc3380 {
@@ -168,11 +169,9 @@ void AddInstances(BSMultiStreamInstanceTriShape* shape, uint32_t count, const vo
 }   // namespace f4m_141cc3430
 
 // @f4 0x141cc3650
-namespace f4m_141cc3650 {
-struct Obj {
-    char m_pad_0x0[0x198];
-    void* m_value;
-};
+// src: PC_PDB_2019 0x141cc3650
+bool BSMultiStreamInstanceTriShape::GetIsAddingInstances() const
+{
+    return pfInstanceDataBuffer != NULL;
+}
 
-bool FUN_141cc3650(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_141cc3650

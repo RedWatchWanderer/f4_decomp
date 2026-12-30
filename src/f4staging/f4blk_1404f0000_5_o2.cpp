@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
+#include "Script.h"
 
 // @f4 0x1404f5080
 namespace f4m_1404f5080 {
@@ -351,10 +352,11 @@ bool FUN_1404f5590(void* object, void* parent, void* source, void* entry, void* 
 }   // namespace f4m_1404f5590
 
 // @f4 0x1404f56c0
-namespace f4m_1404f56c0 {
-// Always true (a trivial override).
-bool FUN_1404f56c0()
+// src: PC_PDB_2019 0x1404f56c0
+bool Script::CalcPathToPointFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1404f56c0
+

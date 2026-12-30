@@ -7,23 +7,39 @@
 
 // @f4 0x140872870
 namespace f4m_140872870 {
-// src: reasoned name. A position at +0x18 (this side) or +0x10 (the other side).
-struct PositionedA {
-    char unk00[0x18];
-    float x, y, z;  // 18
-};
-
-struct PositionedB {
-    char unk00[0x10];
-    float x, y, z;  // 10
-};
-
-// src: reasoned name. The distance between the two positions.
-float FUN_140872870(const PositionedA* a, const PositionedB* b)
+class NiPoint3
 {
-    float dx = b->x - a->x;
-    float dy = b->y - a->y;
-    float dz = b->z - a->z;
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
+};
+
+struct BSFastNavmeshTriLocation
+{
+    char pad00[0x10];
+    NiPoint3 Location;   // 0x10
+};
+
+class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
+{
+};
+
+class CombatPathingGoalPolicyLocation
+{
+public:
+    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
+
+    char pad00[0x8];
+    BSFastNavmeshTriLocation Goal;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140872870
+float CombatPathingGoalPolicyLocation::GetHeuristic(const CombatNavmeshSearchNode& arNode) const
+{
+    float dx = arNode.Location.x - Goal.Location.x;
+    float dy = arNode.Location.y - Goal.Location.y;
+    float dz = arNode.Location.z - Goal.Location.z;
     return sqrtf(dy * dy + dx * dx + dz * dz);
 }
 }   // namespace f4m_140872870

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hkPseudoRandomGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x1419cf0f0
@@ -96,15 +97,12 @@ unsigned int hkColor::getRandomColor(hkPseudoRandomGenerator& rand)
 }   // namespace f4m_1419cf220
 
 // @f4 0x1419cf560
-namespace f4m_1419cf560 {
-float FUN_141891cc0();
-
-float FUN_1419cf560(float a, float b, float c)
+// src: PC_PDB_2019 0x1419cf560
+float hkPseudoRandomGenerator::getRandRange(float min, float max)
 {
-    float t = FUN_141891cc0();
-    return b + t * (c - b);
+    float t = getRandReal01();
+    return min + t * (max - min);
 }
-}   // namespace f4m_1419cf560
 
 // @f4 0x1419cf680
 namespace f4m_1419cf680 {

@@ -17,17 +17,19 @@ struct Array_14069efc0
     BSTArrayBase          base;
 };
 
-struct Object_14069efc0
+class ActorValue
 {
-    void FUN_14069efc0(); // clear
+public:
+    void FreeActorValues();
 
-    uint8_t         unk000[0x420];
-    Array_14069efc0 array; // 0x420
+    char            pad000[0x420];
+    Array_14069efc0 kHardcodedActorValuesA; // 0x420
 };
 
-void Object_14069efc0::FUN_14069efc0()
+// src: PC_PDB_2019 0x14069efc0
+void ActorValue::FreeActorValues()
 {
-    array.Free();
+    kHardcodedActorValuesA.Free();
     DAT_145a01634 = 0;
     DAT_145a01638 = 0;
     DAT_145a01630 = false;

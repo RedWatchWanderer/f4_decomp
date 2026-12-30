@@ -7,6 +7,9 @@
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPSysAirFieldInheritVelocityCtlr.h"
+#include "NiPSysAirFieldModifier.h"
+#include "NiPSysFieldModifier.h"
 
 // @f4 0x141c68020
 namespace f4m_141c68020 {
@@ -287,15 +290,13 @@ void NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue(float fValue)
 }   // namespace f4m_141c68130
 
 // @f4 0x141c68160
-namespace f4m_141c68160 {
-void FUN_141c67f70();
-
-void FUN_141c68160(void)
+namespace CreateNS_NiPSysAirFieldInheritVelocityCtlr {
+// src: PC_PDB_2019 0x141c68160
+NiObject* Create()
 {
-    FUN_141c67f70();
-    return;
+    return NiPSysAirFieldInheritVelocityCtlr::CreateObject();
 }
-}   // namespace f4m_141c68160
+}
 
 // @f4 0x141c68170
 namespace f4m_141c68170 {
@@ -534,26 +535,18 @@ void FUN_141c68340(NiPSysAirFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c68340
 
 // @f4 0x141c68470
-namespace f4m_141c68470 {
-void FUN_141c80410();
-
-void FUN_141c68470(void)
+// src: PC_PDB_2019 0x141c68470
+void NiPSysAirFieldModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c80410();
-    return;
+    NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c68470
 
 // @f4 0x141c68480
-namespace f4m_141c68480 {
-void FUN_141c80450();
-
-void FUN_141c68480(void)
+// src: PC_PDB_2019 0x141c68480
+bool NiPSysAirFieldModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c80450();
-    return;
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c68480
 
 // @f4 0x141c68490
 namespace f4m_141c68490 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESResponse.h"
+#include "TESTopicInfo.h"
 
 // @f4 0x140617200
 namespace f4m_140617200 {
@@ -45,21 +47,11 @@ void FUN_140617240()
 }   // namespace f4m_140617240
 
 // @f4 0x140617250
-namespace f4m_140617250 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_140617250(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x140617250
+TESTopicInfo* TESTopicInfo::QDataInfo() const
+{
+    return pDataInfo;
 }
-}   // namespace f4m_140617250
 
 // @f4 0x140617260
 namespace f4m_140617260 {
@@ -122,16 +114,11 @@ void* FUN_1406172f0(void* self) { return self; }
 }   // namespace f4m_1406172f0
 
 // @f4 0x140617300
-namespace f4m_140617300 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_140617300(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140617300
+TESResponse* TESResponse::QNext() const
+{
+    return pNext;
 }
-}   // namespace f4m_140617300
 
 // @f4 0x140617310
 namespace f4m_140617310 {

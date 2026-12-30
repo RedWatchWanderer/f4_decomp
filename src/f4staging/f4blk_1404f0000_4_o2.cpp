@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "Script.h"
 
 // @f4 0x1404f41a0
 namespace f4m_1404f41a0 {
@@ -33,13 +34,13 @@ bool Cmd_LoopGroup_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
 }   // namespace f4m_1404f41a0
 
 // @f4 0x1404f4210
-namespace f4m_1404f4210 {
-// Always true (a trivial override).
-bool FUN_1404f4210()
+// src: PC_PDB_2019 0x1404f4210
+bool Script::SkipAnimFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1404f4210
 
 // @f4 0x1404f4220
 namespace f4m_1404f4220 {

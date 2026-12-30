@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "CollectionAnimationSpeedContour.h"
 
 // @f4 0x1416ef3f0
 namespace f4m_1416ef3f0 {
@@ -377,24 +378,18 @@ void FUN_1416efd80(Object* apThis)
 }   // namespace f4m_1416efd80
 
 // @f4 0x1416efdc0
-namespace f4m_1416efdc0 {
-struct SpeedContour {
-    char base[0x70];
-    bool useAlternateContour;
-};
-
-extern void* FUN_1416f04c0(SpeedContour*, void*, void*, void*, void*, void*);
-extern void* FUN_1416f0340(SpeedContour*, void*, void*, void*, void*, void*);
-
-void* FUN_1416efdc0(SpeedContour* contour, void* context, void* input,
-                    void* output, void* state, void* extraData)
+// src: PC_PDB_2019 0x1416efdc0
+AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionImpl(
+    const AnimationSpeedInformationTypes::RequestedSpeed& arRequestedSpeed, float afDirectionC,
+    BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16> const& arLastStateAdjustementMadeAC,
+    AnimationSpeedInformationTypes::GraphSpeedInput& arGraphSpeedInput,
+    BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,BSTObjectArenaScrapAlloc,16>& arStateAdjustementToMakeA) const
 {
-    if (contour->useAlternateContour)
-        return FUN_1416f04c0(contour, context, input, output, state, extraData);
+    if (bDirectionCollection)
+        return GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(arRequestedSpeed, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
 
-    return FUN_1416f0340(contour, context, input, output, state, extraData);
+    return GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(arRequestedSpeed, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
 }
-}   // namespace f4m_1416efdc0
 
 // @f4 0x1416efe00
 namespace f4m_1416efe00 {

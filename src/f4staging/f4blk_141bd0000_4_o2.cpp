@@ -6,6 +6,12 @@
 #include <emmintrin.h>
 #include <new>
 #include <string.h>
+#include "NiExtraData.h"
+#include "NiParticleMeshes.h"
+#include "NiParticles.h"
+#include "NiPointLight.h"
+#include "NiSpotLight.h"
+#include "NiStringsExtraData.h"
 
 // @f4 0x141bd40a0
 namespace f4m_141bd40a0 {
@@ -107,59 +113,39 @@ NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
 }   // namespace f4m_141bd40b0
 
 // @f4 0x141bd41a0
-namespace f4m_141bd41a0 {
-void FUN_141bb6ac0();
-
-void FUN_141bd41a0(void)
+// src: PC_PDB_2019 0x141bd41a0
+void NiParticleMeshes::LoadBinary(NiStream& kStream)
 {
-    FUN_141bb6ac0();
-    return;
+    NiParticles::LoadBinary(kStream);
 }
-}   // namespace f4m_141bd41a0
 
 // @f4 0x141bd41b0
-namespace f4m_141bd41b0 {
-void FUN_141bb6c50();
-
-void FUN_141bd41b0(void)
+// src: PC_PDB_2019 0x141bd41b0
+void NiParticleMeshes::LinkObject(NiStream& kStream)
 {
-    FUN_141bb6c50();
-    return;
+    NiParticles::LinkObject(kStream);
 }
-}   // namespace f4m_141bd41b0
 
 // @f4 0x141bd41c0
-namespace f4m_141bd41c0 {
-void FUN_141bb6d40();
-
-void FUN_141bd41c0(void)
+// src: PC_PDB_2019 0x141bd41c0
+bool NiParticleMeshes::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bb6d40();
-    return;
+    return NiParticles::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd41c0
 
 // @f4 0x141bd41d0
-namespace f4m_141bd41d0 {
-void FUN_141bb6d80();
-
-void FUN_141bd41d0(void)
+// src: PC_PDB_2019 0x141bd41d0
+void NiParticleMeshes::SaveBinary(NiStream& kStream)
 {
-    FUN_141bb6d80();
-    return;
+    NiParticles::SaveBinary(kStream);
 }
-}   // namespace f4m_141bd41d0
 
 // @f4 0x141bd41e0
-namespace f4m_141bd41e0 {
-void FUN_141bb6e50();
-
-void FUN_141bd41e0(void)
+// src: PC_PDB_2019 0x141bd41e0
+bool NiParticleMeshes::IsEqual(NiObject* pkObject)
 {
-    FUN_141bb6e50();
-    return;
+    return NiParticles::IsEqual(pkObject);
 }
-}   // namespace f4m_141bd41e0
 
 // @f4 0x141bd42b0
 namespace f4m_141bd42b0 {
@@ -782,26 +768,18 @@ void LoadBinary(NiSpotLightStreamView* object, PairStream& stream)
 }   // namespace f4m_141bd4770
 
 // @f4 0x141bd4810
-namespace f4m_141bd4810 {
-void FUN_141ba85c0();
-
-void FUN_141bd4810(void)
+// src: PC_PDB_2019 0x141bd4810
+void NiSpotLight::LinkObject(NiStream& stream)
 {
-    FUN_141ba85c0();
-    return;
+    NiPointLight::LinkObject(stream);
 }
-}   // namespace f4m_141bd4810
 
 // @f4 0x141bd4820
-namespace f4m_141bd4820 {
-void FUN_141ba85d0();
-
-void FUN_141bd4820(void)
+// src: PC_PDB_2019 0x141bd4820
+bool NiSpotLight::RegisterStreamables(NiStream& stream)
 {
-    FUN_141ba85d0();
-    return;
+    return NiPointLight::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bd4820
 
 // @f4 0x141bd4830
 namespace f4m_141bd4830 {
@@ -1233,26 +1211,18 @@ void Data::FUN_141bd4cf0(Stream& stream){FUN_141b96400(stream);Load(stream.under
 }   // namespace f4m_141bd4cf0
 
 // @f4 0x141bd4db0
-namespace f4m_141bd4db0 {
-void FUN_141b96440();
-
-void FUN_141bd4db0(void)
+// src: PC_PDB_2019 0x141bd4db0
+void NiStringsExtraData::LinkObject(NiStream& kStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd4db0
 
 // @f4 0x141bd4dc0
-namespace f4m_141bd4dc0 {
-void FUN_141b96450();
-
-void FUN_141bd4dc0(void)
+// src: PC_PDB_2019 0x141bd4dc0
+bool NiStringsExtraData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd4dc0
 
 // @f4 0x141bd4dd0
 namespace f4m_141bd4dd0 {

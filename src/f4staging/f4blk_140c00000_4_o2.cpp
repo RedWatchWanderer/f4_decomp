@@ -7,6 +7,8 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "PipboyArray.h"
+#include "PipboyValue.h"
 
 // @f4 0x140c04000
 namespace f4m_140c04000 {
@@ -1169,17 +1171,11 @@ void PipboyValuePtrArray::Clear(bool freeMemory)
 }   // namespace f4m_140c04e50
 
 // @f4 0x140c04e90
-namespace f4m_140c04e90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0C;
-};
-
-void FUN_140c04e90(UnkObject* self) {
-    self->unk0C = 0;
+// src: PC_PDB_2019 0x140c04e90
+void PipboyValue::ClearDirtyToGame()
+{
+    IsDirtyToGame = false;
 }
-}   // namespace f4m_140c04e90
 
 // @f4 0x140c04ea0
 namespace f4m_140c04ea0 {
@@ -1190,13 +1186,11 @@ void FUN_140c04ea0()
 }   // namespace f4m_140c04ea0
 
 // @f4 0x140c04eb0
-namespace f4m_140c04eb0 {
-// Returns the constant byte value.
-uint8_t FUN_140c04eb0()
+// src: PC_PDB_2019 0x140c04eb0
+PipboyValue::SERIALIZATION_DATA_TYPE PipboyArray::GetType() const
 {
-    return 7;
+    return PipboyValue::SDT_ARRAY;
 }
-}   // namespace f4m_140c04eb0
 
 // @f4 0x140c04ec0
 namespace f4m_140c04ec0 {

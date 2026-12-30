@@ -6,6 +6,9 @@
 #include <stdio.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "ModelLoader.h"
+#include "QueuedReference.h"
+#include "QueuedTree.h"
 
 // @f4 0x1400e51a0
 namespace f4m_1400e51a0 {
@@ -53,12 +56,10 @@ void FUN_1400e5630(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_1400e5630
 
 // @f4 0x1400e57f0
-namespace f4m_1400e57f0 {
-// Does nothing (an empty override or callback).
-void FUN_1400e57f0()
+// src: PC_PDB_2019 0x1400e57f0
+void ModelLoader::SetThreadAffinityEnabled(bool aEnabled)
 {
 }
-}   // namespace f4m_1400e57f0
 
 // @f4 0x1400e5800
 namespace f4m_1400e5800 {
@@ -120,11 +121,11 @@ void* InitializeQueuedTree(void* self, const uint32_t* value)
 }   // namespace f4m_1400e5a30
 
 // @f4 0x1400e5bd0
-namespace f4m_1400e5bd0 {
-extern "C" bool FUN_1400e16d0(void* self);
 // src: PC_PDB_2019 0x1400e5bd0
-bool FUN_1400e5bd0(void* self) { return FUN_1400e16d0(self); }
-}   // namespace f4m_1400e5bd0
+bool QueuedTree::BackgroundClone()
+{
+    return QueuedReference::BackgroundClone();
+}
 
 // @f4 0x1400e5cc0
 namespace f4m_1400e5cc0 {

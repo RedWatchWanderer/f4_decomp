@@ -85,49 +85,101 @@ Obj* FUN_140c720e0(Obj* self)
 
 // @f4 0x140c72190
 namespace f4m_140c72190 {
-void FUN_141b10fd0(void* alloc);
-void FUN_141b10d00(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* FUN_140c72190(Obj* self)
+
+struct BSTArrayHeapAllocatorStorage { char pad[0x10]; };
+struct BSTArrayBaseStorage { char pad[0x08]; };
+
+void BSTArrayHeapAllocator(BSTArrayHeapAllocatorStorage* self); // 0x141b10fd0
+void BSTArrayBase(BSTArrayBaseStorage* self); // 0x141b10d00
+
+namespace StartSpellHelpers
 {
-    FUN_141b10fd0(self);
-    FUN_141b10d00(&self->base);
-    return self;
+    class EffectGatherFunctor
+    {
+    public:
+        BSTArrayHeapAllocatorStorage alloc; // 00
+        BSTArrayBaseStorage          base;  // 10
+    };
+
+    class DoneEffectGatherFunctor : public EffectGatherFunctor
+    {
+    public:
+        // src: PC_PDB_2019 0x140c72190
+        DoneEffectGatherFunctor();
+    };
+}
+
+StartSpellHelpers::DoneEffectGatherFunctor::DoneEffectGatherFunctor()
+{
+    BSTArrayHeapAllocator(&this->alloc);
+    BSTArrayBase(&this->base);
 }
 }   // namespace f4m_140c72190
 
 // @f4 0x140c721b0
 namespace f4m_140c721b0 {
-void FUN_141b10fd0(void* alloc);
-void FUN_141b10d00(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* FUN_140c721b0(Obj* self)
+
+struct BSTArrayHeapAllocatorStorage { char pad[0x10]; };
+struct BSTArrayBaseStorage { char pad[0x08]; };
+
+void BSTArrayHeapAllocator(BSTArrayHeapAllocatorStorage* self); // 0x141b10fd0
+void BSTArrayBase(BSTArrayBaseStorage* self); // 0x141b10d00
+
+namespace StartSpellHelpers
 {
-    FUN_141b10fd0(self);
-    FUN_141b10d00(&self->base);
-    return self;
+    class EffectGatherFunctor
+    {
+    public:
+        BSTArrayHeapAllocatorStorage alloc; // 00
+        BSTArrayBaseStorage          base;  // 10
+
+        // src: PC_PDB_2019 0x140c721b0
+        EffectGatherFunctor();
+    };
+}
+
+StartSpellHelpers::EffectGatherFunctor::EffectGatherFunctor()
+{
+    BSTArrayHeapAllocator(&this->alloc);
+    BSTArrayBase(&this->base);
 }
 }   // namespace f4m_140c721b0
 
 // @f4 0x140c72290
 namespace f4m_140c72290 {
-void FUN_141b10fd0(void* alloc);
-void FUN_141b10d00(void* base);
-struct Obj {
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-    uint8_t unknown14[4];
-    void* f18;
-};
-// Constructs the array and stores the associated pointer.
-Obj* FUN_140c72290(Obj* self, void* a)
+
+class MagicItem;
+
+struct BSTArrayHeapAllocatorStorage { char pad[0x10]; };
+struct BSTArrayBaseStorage { char pad[0x08]; };
+
+void BSTArrayHeapAllocator(BSTArrayHeapAllocatorStorage* self); // 0x141b10fd0
+void BSTArrayBase(BSTArrayBaseStorage* self); // 0x141b10d00
+
+namespace StartSpellHelpers
 {
-    FUN_141b10fd0(self);
-    FUN_141b10d00(&self->base);
-    self->f18 = a;
-    return self;
+    class EffectGatherFunctor
+    {
+    public:
+        BSTArrayHeapAllocatorStorage alloc; // 00
+        BSTArrayBaseStorage          base;  // 10
+    };
+
+    class SpellEffectGatherFunctor : public EffectGatherFunctor
+    {
+    public:
+        MagicItem* pSpell; // 18
+
+        // src: PC_PDB_2019 0x140c72290
+        SpellEffectGatherFunctor(MagicItem* apSpell);
+    };
+}
+
+StartSpellHelpers::SpellEffectGatherFunctor::SpellEffectGatherFunctor(MagicItem* apSpell)
+{
+    BSTArrayHeapAllocator(&this->alloc);
+    BSTArrayBase(&this->base);
+    this->pSpell = apSpell;
 }
 }   // namespace f4m_140c72290
 
@@ -339,82 +391,125 @@ int FUN_140c72580(DispelEffectFunctor* apThis, Object* arspEffect)
 
 // @f4 0x140c725d0
 namespace f4m_140c725d0 {
-uint64_t FUN_140c72b60();
 
-uint32_t FUN_140c725d0(uint64_t arg1, uint64_t arg2)
+class ActiveEffect;
+
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Ref>
+class BSTSmartPointer
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+public:
+    T* pPtr; // 0
+};
+
+namespace BSContainer {
+    enum ForEachResult : int {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2
+    };
+}
+
+unsigned int Add(void* list, const void* value); // 0x140c72b60
+
+namespace StartSpellHelpers
+{
+    class EffectGatherFunctor
+    {
+    public:
+        char pad00[0x18];
+    };
+
+    class DoneEffectGatherFunctor : public EffectGatherFunctor
+    {
+    public:
+        // src: PC_PDB_2019 0x140c725d0
+        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect);
+    };
+}
+
+BSContainer::ForEachResult StartSpellHelpers::DoneEffectGatherFunctor::operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
+{
+    ActiveEffect* value1 = arspEffect.pPtr;
     if (value1 == 0) {
-        return 1;
+        return (BSContainer::ForEachResult)1;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
-    if ((static_cast<uint8_t>((value2 >> 0x12)) & 1) == 0) {
-        return 1;
+    const unsigned int value2 = *reinterpret_cast<const unsigned int*>((char*)value1 + 0x84);
+    if ((static_cast<unsigned char>((value2 >> 0x12)) & 1) == 0) {
+        return (BSContainer::ForEachResult)1;
     }
-    FUN_140c72b60();
-    return 1;
+    Add(this, &arspEffect);
+    return (BSContainer::ForEachResult)1;
 }
 }   // namespace f4m_140c725d0
 
 // @f4 0x140c72600
+// src: PC_PDB_2019 0x140c72600
 namespace f4m_140c72600 {
-// addr: 0x140c72600
-// src: reasoned; PC_PDB_2019 0x140c72600 (FindEffectKeywordOnTargetFunctor::operator())
 
-struct EffectSetting_140c72600;
-struct MagicItem_140c72600;
+struct EffectSetting;
+struct MagicItem;
 
-struct ActiveEffect_140c72600 {
+class ActiveEffect {
+public:
     uint8_t pad00[0x48];
-    MagicItem_140c72600* spell;
-    EffectSetting_140c72600* effect;
+    MagicItem* pSpell;
+    EffectSetting* pEffect;
 };
 
-struct ActiveEffectPtr_140c72600 {
-    ActiveEffect_140c72600* ptr;
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class Ref>
+class BSTSmartPointer {
+public:
+    T* pPtr;
 };
 
-enum ForEachResult_140c72600 {
-    kStop_140c72600 = 0,
-    kContinue_140c72600 = 1
-};
+namespace BSContainer {
+    enum ForEachResult : int {
+        kStop = 0,
+        kContinue = 1
+    };
+}
 
-struct FindEffectFunctor_140c72600 {
-    virtual ~FindEffectFunctor_140c72600();
+class MagicItemFindFunctor {
+public:
+    virtual ~MagicItemFindFunctor();
     virtual void Unk01();
-    virtual bool Match(EffectSetting_140c72600* apEffect);
+    virtual bool MatchCondition(EffectSetting* apEffect);
 
     uint32_t foundIndex;
     uint32_t pad0C;
-    uint32_t index;
+    uint32_t uiIndexCount;
     uint32_t pad14;
     uint64_t pad18;
 
-    ForEachResult_140c72600 Visit(EffectSetting_140c72600* apEffect)
+    BSContainer::ForEachResult Visit(EffectSetting* apEffect)
     {
-        ForEachResult_140c72600 result = kContinue_140c72600;
-        if (Match(apEffect)) {
-            foundIndex = index;
-            result = kStop_140c72600;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        if (MatchCondition(apEffect)) {
+            foundIndex = uiIndexCount;
+            result = BSContainer::kStop;
         } else {
-            ++index;
+            ++uiIndexCount;
         }
         return result;
     }
 };
 
-struct FindEffectKeywordOnTargetFunctor_140c72600 : FindEffectFunctor_140c72600 {
-    MagicItem_140c72600* pSpell;
-    ForEachResult_140c72600 FUN_140c72600(ActiveEffectPtr_140c72600& arspEffect);
+struct FindEffectKeywordOnTargetFunctor : MagicItemFindFunctor {
+    MagicItem* pSpell;
+
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect);
 };
 
-ForEachResult_140c72600 FindEffectKeywordOnTargetFunctor_140c72600::FUN_140c72600(ActiveEffectPtr_140c72600& arspEffect)
+BSContainer::ForEachResult FindEffectKeywordOnTargetFunctor::operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
 {
-    ForEachResult_140c72600 result = kContinue_140c72600;
-    if (arspEffect.ptr) {
-        result = Visit(arspEffect.ptr->effect);
-        if (result == kStop_140c72600) {
-            pSpell = arspEffect.ptr->spell;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    if (arspEffect.pPtr) {
+        result = Visit(arspEffect.pPtr->pEffect);
+        if (result == BSContainer::kStop) {
+            pSpell = arspEffect.pPtr->pSpell;
         }
     }
     return result;
@@ -669,69 +764,163 @@ BSContainer::ForEachResult IsSpellTypeTargetFunctor::operator()(const BSTSmartPo
 }   // namespace f4m_140c72710
 
 // @f4 0x140c72780
+// src: PC_PDB_2019 0x140c72780
 namespace f4m_140c72780 {
-extern "C" void* FUN_140c4eb80(void* self);
-extern "C" void FUN_140c4ede0(void* self, bool flag);
 
-struct Cls_140c72780 {
-    void* unk00;
-    void* unk08;
+class EffectSetting;
+class BGSKeyword;
+class ActiveEffect;
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class Ref>
+class BSTSmartPointer {
+public:
+    T* pPtr;
 };
 
-extern "C" int FUN_140c72780(Cls_140c72780* self, void** other)
+namespace BSContainer {
+    enum ForEachResult : int {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+class ActiveEffect {
+public:
+    char pad00[0x48];
+    void* pSpell; // 0x48
+};
+
+EffectSetting* QEffectSetting(ActiveEffect* self);
+void Dispel(ActiveEffect* self, bool abForceNow);
+
+struct KeywordDispelFunctor {
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spThisEffect;
+    BGSKeyword* pCurrentKeyword;
+
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspActiveEffect);
+};
+
+BSContainer::ForEachResult KeywordDispelFunctor::operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspActiveEffect)
 {
+    KeywordDispelFunctor* self = this;
+    void** other = (void**)&arspActiveEffect;
     void* rcx = *other;
     if (rcx != nullptr) {
-        void* rax = self->unk00;
+        void* rax = self->spThisEffect.pPtr;
         void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x48);
         if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + 0x48) != r8) {
-            void* rax2 = FUN_140c4eb80(rcx);
+            void* rax2 = QEffectSetting((ActiveEffect*)rcx);
             if (rax2 != nullptr) {
                 void* rcx2 = *other;
-                void* rax3 = FUN_140c4eb80(rcx2);
-                void* rdx = self->unk08;
+                void* rax3 = QEffectSetting((ActiveEffect*)rcx2);
+                void* rdx = self->pCurrentKeyword;
                 void* rax4 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax3) + 0x48);
                 bool al = reinterpret_cast<bool(*)(void*, void*, int)>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax4) + 8))(reinterpret_cast<uint8_t*>(rax3) + 0x48, rdx, 0);
                 if (al) {
                     void* rcx3 = *other;
-                    FUN_140c4ede0(rcx3, true);
+                    Dispel((ActiveEffect*)rcx3, true);
                 }
             }
         }
     }
-    return 1;
+    return (BSContainer::ForEachResult)1;
 }
 }   // namespace f4m_140c72780
 
 // @f4 0x140c727f0
 namespace f4m_140c727f0 {
-uint8_t FUN_140568cd0(char*, uint32_t);
-void FUN_140c71300(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FUN_140c727f0(char* arg0, char* arg1)
-{
-    if (arg1 != 0) {
-        uint8_t result1 = FUN_140568cd0(arg1, 0x12);
-        if (result1 != 0) {
-            char* value2 = *reinterpret_cast<char**>(arg0);
-            char* value3 = *reinterpret_cast<char**>((value2 + 0x58));
-            if (value3 != 0) {
-                *reinterpret_cast<char**>((arg0 + 0x8)) = arg1;
-                char* value4 = *reinterpret_cast<char**>((value2 + 0x58));
-                char* value5 = *reinterpret_cast<char**>(value4);
-                char* result6 = (*reinterpret_cast<char* (***)(char*)>(value4))[7](value4);
-                if (result6 != 0) {
-                    *reinterpret_cast<uint8_t*>((result6 + 0x18)) += 1;
-                    FUN_140c71300(result6, arg0);
-                    *reinterpret_cast<uint8_t*>((result6 + 0x18)) -= 1;
-                }
-            }
-        }
-    }
-    return 1;
+namespace BSContainer {
+enum ForEachResult : int {
+	Continue = 1,
+};
 }
-}   // namespace f4m_140c727f0
+
+class ActiveEffect;
+class ActiveEffectList;
+class KeywordDispelFunctor;
+
+class BGSKeyword
+{
+public:
+	enum KeywordType : int {
+		DispelEffect = 0x12,
+	};
+
+	bool IsType(KeywordType aeType) const;
+};
+
+template <class T, class Ref>
+struct BSTSmartPointer
+{
+	T* pPtr; // +0x0
+};
+
+class MagicTarget
+{
+public:
+	virtual void unk00();
+	virtual void unk08();
+	virtual void unk10();
+	virtual void unk18();
+	virtual void unk20();
+	virtual void unk28();
+	virtual void unk30();
+	virtual ActiveEffectList* GetActiveEffectList(); // slot 7
+};
+
+class ActiveEffect
+{
+public:
+	char pad00[0x58];
+	MagicTarget* pTarget; // +0x58
+};
+
+class ActiveEffectList
+{
+public:
+	char pad00[0x18];
+	uint8_t ucIterating; // +0x18
+
+	BSContainer::ForEachResult ForEach(KeywordDispelFunctor& functor);
+};
+
+class KeywordDispelFunctor
+{
+public:
+	BSTSmartPointer<ActiveEffect, void> spThisEffect; // +0x0
+	BGSKeyword* pCurrentKeyword;                       // +0x8
+
+	BSContainer::ForEachResult operator()(BGSKeyword* apKeyword);
+};
+
+// src: PC_PDB_2019 0x140c727f0
+BSContainer::ForEachResult KeywordDispelFunctor::operator()(BGSKeyword* apKeyword)
+{
+	if (apKeyword != 0) {
+		uint8_t result1 = apKeyword->IsType(BGSKeyword::KeywordType::DispelEffect);
+		if (result1 != 0) {
+			ActiveEffect* value2 = this->spThisEffect.pPtr;
+			MagicTarget* value3 = value2->pTarget;
+			if (value3 != 0) {
+				this->pCurrentKeyword = apKeyword;
+				MagicTarget* value4 = value2->pTarget;
+				char* value5 = *reinterpret_cast<char**>(value4);
+				ActiveEffectList* result6 = (*reinterpret_cast<ActiveEffectList* (***)(MagicTarget*)>(value4))[7](value4);
+				if (result6 != 0) {
+					result6->ucIterating += 1;
+					result6->ForEach(*this);
+					result6->ucIterating -= 1;
+				}
+			}
+		}
+	}
+	return BSContainer::ForEachResult::Continue;
+}
+
+} // namespace f4m_140c727f0
 
 // @f4 0x140c72860
 namespace f4m_140c72860 {
@@ -843,23 +1032,59 @@ int ResetElapsedTimeMatchingEffects::FUN_140c72860(const BSTSmartPointer<ActiveE
 
 // @f4 0x140c72940
 namespace f4m_140c72940 {
-void FUN_140c72b60(char*, char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FUN_140c72940(char* arg0, char* arg1)
+class ActiveEffect;
+class MagicItem;
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class Ref>
+class BSTSmartPointer
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x18));
-        char* value3 = *reinterpret_cast<char**>((value1 + 0x48));
+public:
+    T* pPtr; // 0
+};
+
+namespace BSContainer {
+enum ForEachResult : int
+{
+    kContinue = 1,
+};
+}
+
+unsigned int Add(void* list, const void* value); // 0x140c72b60
+
+namespace StartSpellHelpers
+{
+    class EffectGatherFunctor
+    {
+    public:
+        char pad00[0x18];
+    };
+
+    class SpellEffectGatherFunctor : public EffectGatherFunctor
+    {
+    public:
+        MagicItem* pSpell; // 18
+
+        // src: PC_PDB_2019 0x140c72940
+        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect);
+    };
+}
+
+BSContainer::ForEachResult StartSpellHelpers::SpellEffectGatherFunctor::operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
+{
+    ActiveEffect* pPtr = arspEffect.pPtr;
+    if (pPtr != 0) {
+        MagicItem* value2 = this->pSpell;
+        MagicItem* value3 = *reinterpret_cast<MagicItem**>((char*)pPtr + 0x48);
         if (value3 == value2) {
-            uint8_t value4 = *reinterpret_cast<uint8_t*>((value1 + 0x86));
+            unsigned char value4 = *reinterpret_cast<unsigned char*>((char*)pPtr + 0x86);
             if ((value4 & 1) == 0) {
-                FUN_140c72b60(arg0, arg1, value1);
+                Add(this, &arspEffect);
             }
         }
     }
-    return 1;
+    return (BSContainer::ForEachResult)1;
 }
 }   // namespace f4m_140c72940
 
@@ -1225,9 +1450,14 @@ void RefPointerArray::FUN_140c72d60(uint32_t first, uint32_t count)
 
 // @f4 0x140c72dc0
 namespace f4m_140c72dc0 {
-class MagicTarget;
+class TESObjectREFR;
+class MagicTarget {
+public:
+    virtual TESObjectREFR* GetTargetStatsObject();
+};
 
-int FUN_140c72dc0(const MagicTarget*)
+// src: PC_PDB_2019 0x140c72dc0
+TESObjectREFR* MagicTarget::GetTargetStatsObject()
 {
     return 0;
 }
@@ -1235,12 +1465,23 @@ int FUN_140c72dc0(const MagicTarget*)
 
 // @f4 0x140c72dd0
 namespace f4m_140c72dd0 {
-struct Obj {
-    char m_pad_0x0[0x1a8];
-    void* m_value;
+struct TESCondition {
+    void* pHead;
 };
 
-bool FUN_140c72dd0(Obj* self) { return self->m_value != 0; }
+class EffectSetting {
+public:
+    char pad00[0x1a8];
+    TESCondition Conditions;
+
+    bool HasConditions() const;
+};
+
+// src: PC_PDB_2019 0x140c72dd0
+bool EffectSetting::HasConditions() const
+{
+    return this->Conditions.pHead != 0;
+}
 }   // namespace f4m_140c72dd0
 
 // @f4 0x140c72de0
@@ -1332,48 +1573,75 @@ void Array::FUN_140c72ea0(uint32_t count)
 
 // @f4 0x140c72ee0
 namespace f4m_140c72ee0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FUN_140c72ee0(char* arg0)
+class EnchantmentItem {
+public:
+    bool IsExtendDuration() const;
+};
+
+// src: PC_PDB_2019 0x140c72ee0
+bool EnchantmentItem::IsExtendDuration() const
 {
     struct Bits2 {
         uint8_t below : 2;
         uint8_t flag : 1;
     };
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[128](arg0);
+    char* self = (char*)this;
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[128](self);
     uint8_t value3 = *reinterpret_cast<uint8_t*>((result2 + 0x4));
-    uint32_t value4 = reinterpret_cast<const Bits2*>((result2 + 0x4))->flag & 1;
+    bool value4 = (reinterpret_cast<const Bits2*>((result2 + 0x4))->flag & 1) != 0;
     return value4;
 }
 }   // namespace f4m_140c72ee0
 
 // @f4 0x140c72f00
 namespace f4m_140c72f00 {
-struct FUN_140c72f00_Struct {
-    uint64_t* data;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t count;
+
+class ActiveEffect;
+
+struct BSTSmartPointerActiveEffect
+{
+	ActiveEffect* pPtr; // +0x0
 };
 
-extern "C" bool FUN_140c72f00(FUN_140c72f00_Struct* self, uint64_t value)
+class ActiveEffectList
 {
-    uint32_t count = self->count;
-    uint32_t index = 0xFFFFFFFF;
-    for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
-        if (self->data[i] == value) {
-            index = i;
-        }
-    }
-    return index < count;
+public:
+	struct DataA_t
+	{
+		BSTSmartPointerActiveEffect* data; // +0x0
+		uint32_t unk08;
+		uint32_t unk0c;
+		uint32_t iSize; // +0x10
+	} DataA; // +0x0
+
+	bool IsInList(ActiveEffect* apEffect) const;
+};
+
+// src: PC_PDB_2019 0x140c72f00
+bool ActiveEffectList::IsInList(ActiveEffect* apEffect) const
+{
+	uint32_t count = this->DataA.iSize;
+	uint32_t index = 0xFFFFFFFF;
+	for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
+		if (this->DataA.data[i].pPtr == apEffect) {
+			index = i;
+		}
+	}
+	return index < count;
 }
-}   // namespace f4m_140c72f00
+
+} // namespace f4m_140c72f00
 
 // @f4 0x140c72f50
 namespace f4m_140c72f50 {
-class MagicTarget;
+class MagicTarget {
+public:
+    virtual bool IsInvulnerable() const;
+};
 
-bool FUN_140c72f50(const MagicTarget*)
+// src: PC_PDB_2019 0x140c72f50
+bool MagicTarget::IsInvulnerable() const
 {
     return false;
 }
@@ -1381,9 +1649,13 @@ bool FUN_140c72f50(const MagicTarget*)
 
 // @f4 0x140c72f60
 namespace f4m_140c72f60 {
-class MagicTarget;
+class MagicTarget {
+public:
+    virtual bool MagicTargetIsActor();
+};
 
-bool FUN_140c72f60(const MagicTarget*)
+// src: PC_PDB_2019 0x140c72f60
+bool MagicTarget::MagicTargetIsActor()
 {
     return false;
 }

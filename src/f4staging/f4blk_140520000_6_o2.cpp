@@ -4,24 +4,26 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "ScreenSplatter.h"
+#include "Script.h"
 
 // @f4 0x140526260
-namespace f4m_140526260 {
-// Always true (a trivial override).
-bool FUN_140526260()
+// src: PC_PDB_2019 0x140526260
+bool Script::ResetPerformanceTimers(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140526260
 
 // @f4 0x140526270
-namespace f4m_140526270 {
-// Always true (a trivial override).
-bool FUN_140526270()
+// src: PC_PDB_2019 0x140526270
+bool Script::ToggleDecalDebug(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140526270
 
 // @f4 0x140526280
 namespace f4m_140526280 {
@@ -107,26 +109,23 @@ bool FUN_1405262e0(void* a, void* b, void* c, void* d, void* e, void* f, void* g
 }   // namespace f4m_1405262e0
 
 // @f4 0x140526370
-namespace f4m_140526370 {
-// Always true (a trivial override).
-bool FUN_140526370()
+// src: PC_PDB_2019 0x140526370
+bool Script::TogglePrimitivesFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140526370
 
 // @f4 0x140526380
-namespace f4m_140526380 {
-// src: reasoned name
-
-void FUN_1401e4ee0();
-
-bool FUN_140526380()
+// src: PC_PDB_2019 0x140526380
+bool Script::ClearScreenBlood(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    FUN_1401e4ee0();
-    return 1;
+    ScreenSplatter::Clear();
+    return true;
 }
-}   // namespace f4m_140526380
 
 // @f4 0x1405263a0
 namespace f4m_1405263a0 {
@@ -286,13 +285,13 @@ bool Cmd_SetRace_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
 }   // namespace f4m_140526430
 
 // @f4 0x1405265b0
-namespace f4m_1405265b0 {
-// Always true (a trivial override).
-bool FUN_1405265b0()
+// src: PC_PDB_2019 0x1405265b0
+bool Script::ToggleActorMover(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405265b0
 
 // @f4 0x1405265c0
 namespace f4m_1405265c0 {
@@ -354,40 +353,40 @@ bool FUN_140526630(const SCRIPT_PARAMETER* parameters, const char* compiledParam
 }   // namespace f4m_140526630
 
 // @f4 0x140526680
-namespace f4m_140526680 {
-// Always true (a trivial override).
-bool FUN_140526680()
+// src: PC_PDB_2019 0x140526680
+bool Script::ToggleSPURenderBatchFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140526680
 
 // @f4 0x140526690
-namespace f4m_140526690 {
-// Always true (a trivial override).
-bool FUN_140526690()
+// src: PC_PDB_2019 0x140526690
+bool Script::ToggleSPUTransformUpdateFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140526690
 
 // @f4 0x1405266a0
-namespace f4m_1405266a0 {
-// Always true (a trivial override).
-bool FUN_1405266a0()
+// src: PC_PDB_2019 0x1405266a0
+bool Script::ToggleSPUCullingFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405266a0
 
 // @f4 0x1405266b0
-namespace f4m_1405266b0 {
-// Always true (a trivial override).
-bool FUN_1405266b0()
+// src: PC_PDB_2019 0x1405266b0
+bool Script::ForceRSXCrashFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405266b0
 
 // @f4 0x1405269a0
 namespace f4m_1405269a0 {
@@ -528,22 +527,22 @@ bool Cmd_SetTaskThreadUpdateSleep_Execute(const SCRIPT_PARAMETER* parameters, co
 }   // namespace f4m_140526b00
 
 // @f4 0x140526b80
-namespace f4m_140526b80 {
-// Always true (a trivial override).
-bool FUN_140526b80()
+// src: PC_PDB_2019 0x140526b80
+bool Script::CreateSaveDataFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140526b80
 
 // @f4 0x140526b90
-namespace f4m_140526b90 {
-// Always true (a trivial override).
-bool FUN_140526b90()
+// src: PC_PDB_2019 0x140526b90
+bool Script::CreateGameDataFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140526b90
 
 // @f4 0x140526ba0
 namespace f4m_140526ba0 {

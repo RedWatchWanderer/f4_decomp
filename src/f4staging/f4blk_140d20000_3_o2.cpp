@@ -680,24 +680,39 @@ int FUN_140d23760(Rel140d23760* self, void* p2)
 
 // @f4 0x140d23810
 namespace f4m_140d23810 {
-struct Object
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class DualValueModifierEffect
 {
-	void** pVtable;
-	char pad08[0xb0];
-	void** pVtableb8;
-	unsigned __int64 uc0;
+public:
+    virtual ~DualValueModifierEffect();
+    DualValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
+
+class ActorValueInfo;
+
+class EnhanceWeaponEffect : public DualValueModifierEffect
+{
+public:
+    char pad08[0xb0];
+    void** pVtableb8; // 0xB8
+    const ActorValueInfo* pSecondaryActorValue; // 0xC0
+
+    EnhanceWeaponEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
 extern void* DAT_142d3b158[];
-void FUN_140c5ca40(Object* apThis);
 extern void* DAT_142d3b280[];
 
-Object* FUN_140d23810(Object* apThis)
+// src: PC_PDB_2019 0x140d23810
+EnhanceWeaponEffect::EnhanceWeaponEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    DualValueModifierEffect(apCaster, apSpell, apEffect)
 {
-	FUN_140c5ca40(apThis);
-	apThis->pVtable = DAT_142d3b158;
-	apThis->uc0 = 0;
-	apThis->pVtableb8 = DAT_142d3b280;
-	return apThis;
+    *(void**)this = DAT_142d3b158;
+    this->pSecondaryActorValue = 0;
+    this->pVtableb8 = DAT_142d3b280;
 }
 }   // namespace f4m_140d23810
 
@@ -763,16 +778,18 @@ Object* FUN_140d238d0(Object* apThis, unsigned int auiFlags)
 }   // namespace f4m_140d238d0
 
 // @f4 0x140d23940
-namespace f4m_140d23940 {
-// addr: 0x140d23940
 // src: PC_PDB_2019 0x140d23940
-// src: reasoned from the PDB name EnhanceWeaponEffect::CheckCast, field layout reasoned from use
+namespace f4m_140d23940 {
+namespace BSContainer { enum ForEachResult : int; }
+class Actor;
+class MagicItem;
+class EffectItem;
 
 unsigned int AppendPointerAndGetId(void* apPointer);
 
-struct Actor_140d23940;
-struct MagicCaster_140d23940
+class MagicCaster
 {
+public:
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -786,40 +803,50 @@ struct MagicCaster_140d23940
     virtual void v0a();
     virtual void v0b();
     virtual void v0c();
-    virtual Actor_140d23940* GetCasterAsActor();
+    virtual Actor* GetCasterAsActor();
 };
 
 struct EnchantFunctor_140d23940
 {
     bool* pAllEnchanted;
-    Actor_140d23940** ppActor;
+    Actor** ppActor;
     bool* pFound;
 };
 
-struct InventoryList_140d23940;
-void FUN_140d23760(InventoryList_140d23940* apList, EnchantFunctor_140d23940* apFunctor);
-
-struct Actor_140d23940
+class AIProcess
 {
+public:
+    template <class T>
+    BSContainer::ForEachResult ForEachEquippedWeapon(const T& arFunctor) const;
+};
+
+class Actor
+{
+public:
     char pad0[0x134];
     unsigned int bFlag0 : 1;
     unsigned int uiState : 3;
     char pad1[0x300 - 0x138];
-    InventoryList_140d23940* pInventory;
+    AIProcess* pCurrentProcess;
 };
-
-const char* FUN_140d23cc0();
-const char* DAT_140d23ca0();
 
 extern unsigned int DAT_14378aab4;
 extern unsigned int DAT_14378aab0;
 
-bool FUN_140d23940(MagicCaster_140d23940* apCaster, void* apItem, void* apEffect, unsigned int& auiReason)
+class EnhanceWeaponEffect
+{
+public:
+    static bool CheckCast(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect, unsigned int& auiReason);
+    static const char* GetWeaponEnchantedString();
+    static const char* GetNoWeaponString();
+};
+
+bool EnhanceWeaponEffect::CheckCast(MagicCaster* apCaster, MagicItem* /*apItem*/, EffectItem* /*apEffect*/, unsigned int& auiReason)
 {
     if (apCaster)
     {
-        Actor_140d23940* pcasterActor = apCaster->GetCasterAsActor();
-        if (pcasterActor && pcasterActor->pInventory)
+        Actor* pcasterActor = apCaster->GetCasterAsActor();
+        if (pcasterActor && pcasterActor->pCurrentProcess)
         {
             bool bfound = false;
             bool ballEnchanted = true;
@@ -827,20 +854,20 @@ bool FUN_140d23940(MagicCaster_140d23940* apCaster, void* apItem, void* apEffect
             functor.pAllEnchanted = &ballEnchanted;
             functor.ppActor = &pcasterActor;
             functor.pFound = &bfound;
-            FUN_140d23760(pcasterActor->pInventory, &functor);
+            pcasterActor->pCurrentProcess->ForEachEquippedWeapon(functor);
             if (bfound && (int)pcasterActor->uiState >= 3)
             {
                 if (ballEnchanted)
                 {
                     if (DAT_14378aab4 == 0xFFFFFFFF)
-                        DAT_14378aab4 = AppendPointerAndGetId((void*)&FUN_140d23cc0);
+                        DAT_14378aab4 = AppendPointerAndGetId((void*)&EnhanceWeaponEffect::GetWeaponEnchantedString);
                     auiReason = DAT_14378aab4;
                     return false;
                 }
                 return true;
             }
             if (DAT_14378aab0 == 0xFFFFFFFF)
-                DAT_14378aab0 = AppendPointerAndGetId((void*)&DAT_140d23ca0);
+                DAT_14378aab0 = AppendPointerAndGetId((void*)&EnhanceWeaponEffect::GetNoWeaponString);
             auiReason = DAT_14378aab0;
         }
     }
@@ -927,76 +954,98 @@ void EnhanceWeaponEffect::ClearTargetImpl()
 }   // namespace f4m_140d23a30
 
 // @f4 0x140d23a80
+// src: PC_PDB_2019 0x140d23a80
 namespace f4m_140d23a80 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+namespace BSContainer { enum ForEachResult : int; }
 
-struct Object
+class TESForm
 {
-    uint8_t pad0[0x78];
-    Object2* m78;
-};
-
-struct Object2
-{
+public:
     uint8_t pad0[0x1a];
-    unsigned char m1a;
+    unsigned char cFormType;
 };
 
-struct Object3
+class EffectSetting
 {
-    uint8_t pad0[0x58];
-    void* m58;
-    void FUN_140d23a80();
+public:
+    struct EffectSettingData
+    {
+        uint8_t pad0[0x8];
+        TESForm* pAssociatedForm;
+    };
+    uint8_t pad0[0x70];
+    EffectSettingData data;
 };
 
-struct Object4
+class AIProcess
 {
+public:
+    template <class T>
+    BSContainer::ForEachResult ForEachEquippedWeapon(const T& arFunctor) const;
+};
+
+class Actor
+{
+public:
     uint8_t pad0[0x300];
-    void* m300;
+    AIProcess* pCurrentProcess;
+};
+
+class MagicTarget
+{
+public:
+    Actor* GetTargetAsActor();
 };
 
 struct StackObj20
 {
-    void* m0;
-    void* __restrict m8;
+    Actor** ptargetActor;
+    TESForm** __restrict penchantment;
 };
 
-Object* FUN_140c4eb80(void*);
-Object4* FUN_140c6cc60(void*);
-void* FUN_140d236c0(void*, void*);
-
-void Object3::FUN_140d23a80()
+class ActiveEffect
 {
-    void* tmp2;
-    void* tmp;
+public:
+    uint8_t pad0[0x58];
+    MagicTarget* pTarget;
+    EffectSetting* QEffectSetting() const;
+};
+
+class EnhanceWeaponEffect : public ActiveEffect
+{
+private:
+    void ClearWeaponEnchantment();
+};
+
+void EnhanceWeaponEffect::ClearWeaponEnchantment()
+{
+    Actor* ptargetActor;
+    TESForm* penchantment;
     StackObj20 tmp3;
-    void* value5 = 0;
-    if (((Object*)FUN_140c4eb80(this))->m78 != 0)
+    TESForm* value5 = 0;
+    if (this->QEffectSetting()->data.pAssociatedForm != 0)
     {
-        void* value4 = 0;
-        if (((Object*)FUN_140c4eb80(this))->m78->m1a == 0x18)
+        TESForm* value4 = 0;
+        if (this->QEffectSetting()->data.pAssociatedForm->cFormType == 0x18)
         {
-            Object* result3;
-            result3 = (Object*)FUN_140c4eb80(this);
-            value4 = result3->m78;
+            EffectSetting* result3;
+            result3 = this->QEffectSetting();
+            value4 = result3->data.pAssociatedForm;
             value5 = value4;
         }
     }
-    void* value6;
-    value6 = this->m58;
-    tmp = value5;
+    MagicTarget* value6;
+    value6 = this->pTarget;
+    penchantment = value5;
     if (value6 && value5 != 0)
     {
-        Object4* result4 = (Object4*)FUN_140c6cc60(value6);
-        tmp2 = result4;
+        Actor* result4 = value6->GetTargetAsActor();
+        ptargetActor = result4;
         if (result4 != 0)
         {
-            tmp3.m0 = &tmp2;
-            tmp3.m8 = &tmp;
-            FUN_140d236c0(result4->m300, &tmp3);
+            tmp3.ptargetActor = &ptargetActor;
+            tmp3.penchantment = &penchantment;
+            result4->pCurrentProcess->ForEachEquippedWeapon(tmp3);
         }
     }
 }
@@ -1128,82 +1177,136 @@ void EnhanceWeaponEffect::Finish()
 }   // namespace f4m_140d23b10
 
 // @f4 0x140d23be0
+// src: PC_PDB_2019 0x140d23be0
 namespace f4m_140d23be0 {
-extern "C" bool FUN_140d23f40(void* self);
-extern "C" void FUN_140c4ede0(void* self, bool flag);
-extern "C" void FUN_140c4fa00(void* self, void* arg);
+class BGSLoadFormBuffer;
 
-struct Cls_140d23be0 {
-    uint8_t unk00[0x84];
-    uint32_t flags84;
+class ActiveEffect
+{
+public:
+    void Dispel(bool abForceNow);
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    uint8_t unk08[0x7c];
+    uint32_t uiFlags; // 0x84
 };
 
-extern "C" void FUN_140d23be0(Cls_140d23be0* self, void* arg)
+class EnhanceWeaponEffect : public ActiveEffect
 {
-    uint8_t v = static_cast<uint8_t>(self->flags84 >> 0xf);
+public:
+    bool SetWeaponEnchantment();
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+void EnhanceWeaponEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    uint8_t v = static_cast<uint8_t>(this->uiFlags >> 0xf);
     uint8_t n = static_cast<uint8_t>(~v);
     if ((n & 1) != 0) {
-        if (!FUN_140d23f40(self)) {
-            FUN_140c4ede0(self, true);
+        if (!this->SetWeaponEnchantment()) {
+            this->Dispel(true);
             return;
         }
     }
-    FUN_140c4fa00(self, arg);
+    this->ActiveEffect::FinishLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140d23be0
 
 // @f4 0x140d23c40
 namespace f4m_140d23c40 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
+class ActorValueInfo;
+
+class EnhanceWeaponEffect
+{
+public:
+    virtual const ActorValueInfo* GetAdditionalActorValue() const;
+
+    char pad08[0xB8];
+    const ActorValueInfo* pSecondaryActorValue; // 0xC0
 };
 
-void* FUN_140d23c40(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140d23c40
+const ActorValueInfo* EnhanceWeaponEffect::GetAdditionalActorValue() const
+{
+    return this->pSecondaryActorValue;
+}
 }   // namespace f4m_140d23c40
 
 // @f4 0x140d23c50
+// src: PC_PDB_2019 0x140d23c50
 namespace f4m_140d23c50 {
-uint64_t FUN_140c4eb80(uint64_t);
+class EffectSetting;
+class EnchantmentItem;
 
-uint64_t FUN_140d23c50(uint64_t arg1)
+class ActiveEffect
 {
-    const uint64_t callResult91 = FUN_140c4eb80(arg1);
+public:
+    EffectSetting* QEffectSetting() const;
+};
+
+struct EffectSetting
+{
+    uint8_t pad0[0x1a];
+    unsigned char cFormType;
+};
+
+class EnhanceWeaponEffect : public ActiveEffect
+{
+public:
+private:
+    EnchantmentItem* GetAssociatedEnchantment();
+};
+
+EnchantmentItem* EnhanceWeaponEffect::GetAssociatedEnchantment()
+{
+    const uint64_t callResult91 = (uint64_t)this->QEffectSetting();
     const uint64_t value141 = *reinterpret_cast<const uint64_t*>(callResult91 + 0x78);
     if (!(value141 == 0)) {
-        const uint64_t callResult241 = FUN_140c4eb80(arg1);
+        const uint64_t callResult241 = (uint64_t)this->QEffectSetting();
         const uint64_t value291 = *reinterpret_cast<const uint64_t*>(callResult241 + 0x78);
         const uint8_t value331 = *reinterpret_cast<const uint8_t*>(value291 + 0x1a);
         if (!(value331 != 0x18)) {
-            const uint64_t callResult421 = FUN_140c4eb80(arg1);
+            const uint64_t callResult421 = (uint64_t)this->QEffectSetting();
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x78);
-            return value471;
+            return (EnchantmentItem*)value471;
         } else {
-            return static_cast<uint64_t>(0);
+            return (EnchantmentItem*)static_cast<uint64_t>(0);
         }
     } else {
-        return static_cast<uint64_t>(0);
+        return (EnchantmentItem*)static_cast<uint64_t>(0);
     }
 }
 }   // namespace f4m_140d23c50
 
 // @f4 0x140d23ca0
 namespace f4m_140d23ca0 {
-// Same code as 0x140043c10 (matched). Original name unknown.
+class EnhanceWeaponEffect
+{
+public:
+    static const char* GetNoWeaponString(void);
+};
 
 extern void* DAT_143732188;
 
-void* FUN_140d23ca0()
+// src: PC_PDB_2019 0x140d23ca0
+const char* EnhanceWeaponEffect::GetNoWeaponString()
 {
-    return DAT_143732188;
+    return (const char*)DAT_143732188;
 }
 }   // namespace f4m_140d23ca0
 
 // @f4 0x140d23cb0
 namespace f4m_140d23cb0 {
+class EnhanceWeaponEffect
+{
+public:
+    virtual float GetSecondaryAVWeight() const;
+};
+
 extern float DAT_142c48d60;
 
-float FUN_140d23cb0()
+// src: PC_PDB_2019 0x140d23cb0
+float EnhanceWeaponEffect::GetSecondaryAVWeight() const
 {
     return DAT_142c48d60;
 }
@@ -1211,127 +1314,163 @@ float FUN_140d23cb0()
 
 // @f4 0x140d23cc0
 namespace f4m_140d23cc0 {
+class EnhanceWeaponEffect
+{
+public:
+    static const char* GetWeaponEnchantedString(void);
+};
+
 extern void* DAT_1437321a0;
 
-void* FUN_140d23cc0()
+// src: PC_PDB_2019 0x140d23cc0
+const char* EnhanceWeaponEffect::GetWeaponEnchantedString()
 {
-    return DAT_1437321a0;
+    return (const char*)DAT_1437321a0;
 }
 }   // namespace f4m_140d23cc0
 
 // @f4 0x140d23db0
+// src: PC_PDB_2019 0x140d23db0
 namespace f4m_140d23db0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
-
-struct Object
+namespace MagicSystem { enum CastingSource : int; }
+class ActorValueInfo;
+class MagicItem;
+class EnchantmentItem;
+class BGSEquipSlot;
+class AIProcess;
+struct ActorInventoryEvent
 {
-    uint8_t pad0[0x40];
-    void* m40;
-    uint8_t pad48[0x70];
-    void* mb8;
-    uint8_t padc0[0x60];
-    void* m120;
+    int eEvent;
 };
+template <class T>
+class BSTEventSource;
 
-struct Object2
+class ActorValue
 {
-    int m0;
-};
-
-struct Object3
-{
+public:
     uint8_t pad0[0x130];
-    void* m130;
+    ActorValueInfo* pLEFT_WEAPON_SPEED_MULT;
 };
 
-struct Object4
+template <class T>
+class BSTSingletonImplicit
 {
-    void* m0;
+public:
+    static T& QInstance();
+};
+
+class BGSEquipIndex
+{
+public:
+    uint32_t uiIndex;
+};
+
+class TESObjectREFR
+{
+public:
+    BGSEquipIndex* GetEquipIndex(BGSEquipIndex* apOut, const BGSEquipSlot* apSlot) const;
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    uint8_t pad0[0x300];
+    AIProcess* pCurrentProcess;
+
+    void SetSelectedSpell(MagicSystem::CastingSource aeWhichHand, MagicItem* apSelectedSpell);
+    const BGSEquipSlot* GetMagicEquipSlot(MagicSystem::CastingSource aeWhichHand);
+    void SetCurrentWeaponEnchantment(EnchantmentItem* apEnchantment, BGSEquipIndex aEquipIndex);
+};
+
+class MagicTarget
+{
+public:
+    Actor* GetTargetAsActor();
+};
+
+class ActiveEffect
+{
+public:
+    void* vptr;
     uint8_t pad8[0x108];
     void* m110;
+
+    void Dispel(bool abForceNow);
 };
 
-struct Object5
+enum BSEventNotifyControl : int
 {
-    uint32_t m0;
+    Continue = 0,
+    Stop = 1,
 };
 
-struct Object6
+class EnhanceWeaponEffect
 {
-    uint8_t pad0[0x300];
-    void* m300;
+public:
+    virtual BSEventNotifyControl ProcessEvent(const ActorInventoryEvent& arEvt, BSTEventSource<ActorInventoryEvent>* aSource);
 };
 
-extern "C" uint64_t FUN_140e11710(uint64_t, uint64_t);
-extern "C" uint64_t FUN_1403fe540(uint64_t, uint64_t, uint64_t);
-void* FUN_14006b1f0();
-void FUN_140c4ede0(uint64_t, uint8_t);
-Object6* FUN_140c6cc60(void*);
-void FUN_140e10ea0(int64_t, uint64_t, uint32_t);
-void FUN_140e13c90(int64_t, uint32_t, uint64_t);
-
-int FUN_140d23db0(Object* apThis, Object2* apEvent, void* apSource)
+BSEventNotifyControl EnhanceWeaponEffect::ProcessEvent(const ActorInventoryEvent& arEvt, BSTEventSource<ActorInventoryEvent>* /*aSource*/)
 {
-    Object6* actor;
-    Object4* sink;
-    void* spell;
-    Object3* instance;
-    bool sameActorValue;
-    uint64_t equipSlot;
-    Object5* equipIndex;
-    uint32_t equipIndexValue;
-    uint64_t equipSlot2;
-    Object5* equipIndex2;
-    uint32_t equipIndexValue2;
+    Actor* pactor;
+    ActiveEffect* sink;
+    MagicItem* spell;
+    ActorValue* instance;
+    bool bleft;
+    const BGSEquipSlot* equipSlot;
+    BGSEquipIndex* equipIndex;
+    BGSEquipIndex equipIndexValue;
+    const BGSEquipSlot* equipSlot2;
+    BGSEquipIndex* equipIndex2;
+    BGSEquipIndex equipIndexValue2;
 
-    actor = (Object6*)FUN_140c6cc60(*(void**)((uint8_t*)apThis - 0x60));
-    uint8_t* base = (uint8_t*)apThis;
-    sink = (Object4*)(base - 0xb8);
+    pactor = (*(MagicTarget**)((uint8_t*)this - 0x60))->GetTargetAsActor();
+    uint8_t* base = (uint8_t*)this;
+    sink = (ActiveEffect*)(base - 0xb8);
     void* vtable = *(void**)sink;
-    spell = ((void* (*)(void*))(*(void**)((uint8_t*)vtable + 0x110)))(sink);
-    instance = (Object3*)FUN_14006b1f0();
-    if ((*(void**)(base - 0x20) == instance->m130) ||
-        ((spell != 0) && ((instance = (Object3*)FUN_14006b1f0(), spell == instance->m130))))
+    spell = ((MagicItem* (*)(void*))(*(void**)((uint8_t*)vtable + 0x110)))(sink);
+    instance = &BSTSingletonImplicit<ActorValue>::QInstance();
+    if ((*(void**)(base - 0x20) == instance->pLEFT_WEAPON_SPEED_MULT) ||
+        ((spell != 0) && ((instance = &BSTSingletonImplicit<ActorValue>::QInstance(), (void*)spell == instance->pLEFT_WEAPON_SPEED_MULT))))
     {
-        sameActorValue = true;
+        bleft = true;
     }
     else
     {
-        sameActorValue = false;
+        bleft = false;
     }
 
-    if (apEvent->m0)
+    if (arEvt.eEvent)
     {
-        if (apEvent->m0 != 2)
+        if (arEvt.eEvent != 2)
         {
-            return 0;
+            return Continue;
         }
-        if ((0 != actor) && (actor->m300 != 0))
+        if ((0 != pactor) && (pactor->pCurrentProcess != 0))
         {
-            uint32_t source0 = 0;
-            uint32_t source1 = sameActorValue == 0 ? 1 : 0;
-            FUN_140e13c90((int64_t)actor, source1, source0);
-            equipSlot = FUN_140e11710((uint64_t)actor, source1);
-            equipIndex = (Object5*)FUN_1403fe540((uint64_t)actor, (uint64_t)&equipIndexValue, equipSlot);
-            FUN_140e10ea0((int64_t)actor, 0, equipIndex->m0);
+            MagicItem* source0 = 0;
+            MagicSystem::CastingSource esource = (MagicSystem::CastingSource)(bleft == 0 ? 1 : 0);
+            pactor->SetSelectedSpell(esource, source0);
+            equipSlot = pactor->GetMagicEquipSlot(esource);
+            equipIndex = pactor->GetEquipIndex(&equipIndexValue, equipSlot);
+            BGSEquipIndex idx;
+            idx.uiIndex = equipIndex->uiIndex;
+            pactor->SetCurrentWeaponEnchantment(0, idx);
 
             if (spell != 0)
             {
-                uint32_t source2 = sameActorValue != 0 ? 1 : 0;
-                FUN_140e13c90((int64_t)actor, source2, 0);
-                equipSlot2 = FUN_140e11710((uint64_t)actor, source2);
-                equipIndex2 = (Object5*)FUN_1403fe540((uint64_t)actor, (uint64_t)&equipIndexValue2, equipSlot2);
-                FUN_140e10ea0((int64_t)actor, 0, equipIndex2->m0);
+                MagicSystem::CastingSource esource2 = (MagicSystem::CastingSource)(bleft != 0 ? 1 : 0);
+                pactor->SetSelectedSpell(esource2, 0);
+                equipSlot2 = pactor->GetMagicEquipSlot(esource2);
+                equipIndex2 = pactor->GetEquipIndex(&equipIndexValue2, equipSlot2);
+                BGSEquipIndex idx2;
+                idx2.uiIndex = equipIndex2->uiIndex;
+                pactor->SetCurrentWeaponEnchantment(0, idx2);
             }
         }
     }
-    FUN_140c4ede0((uint64_t)sink, 1);
-    return 0;
+    sink->Dispel(true);
+    return Continue;
 }
 }   // namespace f4m_140d23db0
 
@@ -1417,120 +1556,152 @@ void EnhanceWeaponEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace f4m_140d23ee0
 
 // @f4 0x140d23f40
+// src: PC_PDB_2019 0x140d23f40
 namespace f4m_140d23f40 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+namespace BSContainer { enum ForEachResult : int; }
+class ActorValueInfo;
 
-struct Object
+class TESForm
 {
-    uint8_t pad0[0x78];
-    Object2* m78; // +0x78
-};
-
-struct Object2
-{
+public:
     uint8_t pad0[0x1a];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType;
 };
 
-struct Object3
+class EffectSetting
 {
-    uint8_t pad0[0x58];
-    void* m58; // +0x58
-    uint8_t pad60[0x38];
-    void* m98; // +0x98
-    uint8_t pada0[0x20];
-    void* mc0; // +0xc0
+public:
+    struct EffectSettingData
+    {
+        uint8_t pad0[0x8];
+        TESForm* pAssociatedForm;
+    };
+    uint8_t pad0[0x70];
+    EffectSettingData data;
 };
 
-struct Object4
+class AIProcess
 {
+public:
+    template <class T>
+    BSContainer::ForEachResult ForEachEquippedItem(unsigned char aeFormType, const T& arFunctor) const;
+};
+
+class Actor
+{
+public:
     uint8_t pad0[0x300];
-    void* m300; // +0x300
+    AIProcess* pCurrentProcess;
 };
 
-struct Object5
+class MagicTarget
 {
+public:
+    Actor* GetTargetAsActor();
+};
+
+class ActorValue
+{
+public:
     uint8_t pad0[0x130];
-    void* m130; // +0x130
+    ActorValueInfo* pLEFT_WEAPON_SPEED_MULT;
     uint8_t pad138[0x158];
-    void* m290; // +0x290
+    ActorValueInfo* pWEAPON_SPEED_MULT;
+};
+
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    static T& QInstance();
 };
 
 struct StackObj20
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    Actor** ptargetActor;
+    TESForm** penchantment;
+    int* uiequipMask;
 };
 
-Object5* FUN_14006b1f0();
-Object* FUN_140c4eb80(void*);
-Object4* FUN_140c6cc60(void*);
-void* FUN_140d23300(void*, unsigned char, void*);
-
-uint8_t FUN_140d23f40(Object3* apArg1)
+class ActiveEffect
 {
-    void* tmp;
-    void* tmp2;
+public:
+    uint8_t pad0[0x58];
+    MagicTarget* pTarget;
+    EffectSetting* QEffectSetting() const;
+};
+
+class EnhanceWeaponEffect : public ActiveEffect
+{
+public:
+    uint8_t pad60[0x38];
+    const ActorValueInfo* pActorValue;
+    uint8_t pada0[0x20];
+    const ActorValueInfo* pSecondaryActorValue;
+
+private:
+    bool SetWeaponEnchantment();
+};
+
+bool EnhanceWeaponEffect::SetWeaponEnchantment()
+{
+    TESForm* tmp;
+    Actor* tmp2;
     int tmp3;
-    void* tmp4;
+    StackObj20* tmp4;
     StackObj20 tmp5;
-    void* value5 = 0;
-    Object* result = (Object*)FUN_140c4eb80(apArg1);
-    if ((&result->m78)[0] != 0)
+    TESForm* value5 = 0;
+    EffectSetting* result = this->QEffectSetting();
+    if ((&result->data.pAssociatedForm)[0] != 0)
     {
-        Object* result2 = (Object*)FUN_140c4eb80(apArg1);
-        void* value4 = 0;
-        if (result2->m78->m1a == 0x18)
+        EffectSetting* result2 = this->QEffectSetting();
+        TESForm* value4 = 0;
+        if (result2->data.pAssociatedForm->cFormType == 0x18)
         {
-            Object* result3 = (Object*)FUN_140c4eb80(apArg1);
-            value4 = result3->m78;
+            EffectSetting* result3 = this->QEffectSetting();
+            value4 = result3->data.pAssociatedForm;
             value5 = value4;
         }
     }
-    void* value6 = apArg1->m58;
+    MagicTarget* value6 = this->pTarget;
     tmp = value5;
     if (value6 != 0 && value5)
     {
-        Object4* result4 = (Object4*)FUN_140c6cc60(value6);
+        Actor* result4 = value6->GetTargetAsActor();
         tmp2 = result4;
         if (result4 != 0)
         {
             tmp3 = 0;
-            tmp5.m0 = &tmp2;
-            tmp5.m8 = &tmp;
-            tmp5.m10 = &tmp3;
+            tmp5.ptargetActor = &tmp2;
+            tmp5.penchantment = &tmp;
+            tmp5.uiequipMask = &tmp3;
             tmp4 = &tmp5;
-            FUN_140d23300((&result4->m300)[0], 0x2b, &tmp4);
+            (&result4->pCurrentProcess)[0]->ForEachEquippedItem(0x2b, tmp4);
             if ((unsigned int)tmp3 > 1)
             {
                 if ((tmp3 & 1) == 0)
                 {
-                    Object5* result6 = (Object5*)FUN_14006b1f0();
-                    void* value10 = (&result6->m130)[0];
-                    (&apArg1->mc0)[0] = 0;
-                    apArg1->m98 = value10;
+                    ActorValue* result6 = &BSTSingletonImplicit<ActorValue>::QInstance();
+                    ActorValueInfo* value10 = (&result6->pLEFT_WEAPON_SPEED_MULT)[0];
+                    (&this->pSecondaryActorValue)[0] = 0;
+                    this->pActorValue = value10;
                     return true;
                 }
             }
             if (1 == tmp3)
             {
-                Object5* result7 = (Object5*)FUN_14006b1f0();
-                void* value12 = result7->m290;
-                apArg1->mc0 = 0;
-                apArg1->m98 = value12;
+                ActorValue* result7 = &BSTSingletonImplicit<ActorValue>::QInstance();
+                ActorValueInfo* value12 = result7->pWEAPON_SPEED_MULT;
+                this->pSecondaryActorValue = 0;
+                this->pActorValue = value12;
                 return true;
             }
-            Object5* result8 = (Object5*)FUN_14006b1f0();
-            void* value14 = (&result8->m130)[0];
-            Object5* result9 = (Object5*)FUN_14006b1f0();
-            void* value16 = result9->m290;
-            apArg1->mc0 = value14;
-            (&apArg1->m98)[0] = value16;
+            ActorValue* result8 = &BSTSingletonImplicit<ActorValue>::QInstance();
+            ActorValueInfo* value14 = (&result8->pLEFT_WEAPON_SPEED_MULT)[0];
+            ActorValue* result9 = &BSTSingletonImplicit<ActorValue>::QInstance();
+            ActorValueInfo* value16 = result9->pWEAPON_SPEED_MULT;
+            this->pSecondaryActorValue = value14;
+            (&this->pActorValue)[0] = value16;
             return true;
         }
     }

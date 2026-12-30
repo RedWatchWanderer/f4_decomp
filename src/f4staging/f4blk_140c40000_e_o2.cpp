@@ -303,127 +303,134 @@ ActiveEffect::~ActiveEffect() throw()
 
 // @f4 0x140c4e610
 namespace f4m_140c4e610 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void FUN_141b0f450(MemoryManager* manager, int* state);
-
-class Unknown140c4e610Item;
-
-// One node of a singly linked list; the head node is allocated too.
-struct Unknown140c4e610Node {
-    Unknown140c4e610Item* item;
-    Unknown140c4e610Node* next;
+struct MemoryManager
+{
+    void Deallocate(void* block, bool aligned);
 };
 
-void FUN_140656d60(Unknown140c4e610Node* node);
+extern MemoryManager DAT_1438cc980;
+extern int DAT_1438cce00;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+
+class ReferenceEffect;
+
+struct BSSimpleList_ReferenceEffect_ptr
+{
+    ReferenceEffect* m_item;
+    BSSimpleList_ReferenceEffect_ptr* m_pkNext;
+};
+
+void BSSimpleList_ReferenceEffect_ptr_dtor(BSSimpleList_ReferenceEffect_ptr* node);
 
 inline void Unknown140c4e610Free(void* block)
 {
     if (DAT_1438cce00 != 2) {
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
     }
     DAT_1438cc980.Deallocate(block, false);
 }
 
-inline void Unknown140c4e610Delete(Unknown140c4e610Node* node)
+inline void Unknown140c4e610Delete(BSSimpleList_ReferenceEffect_ptr* node)
 {
-    FUN_140656d60(node);
+    BSSimpleList_ReferenceEffect_ptr_dtor(node);
     Unknown140c4e610Free(node);
 }
 
-// Visits the items of a list.  src: RTTI (StopHitEffectsVisitor)
-// The class lives in an anonymous namespace, so its vtable is referenced by address.
-struct StopHitEffectsVisitor {
-    typedef int (*VisitFunction)(StopHitEffectsVisitor* visitor, Unknown140c4e610Item* item);
+struct StopHitEffectsVisitor
+{
+    typedef int (*VisitFunction)(StopHitEffectsVisitor* visitor, ReferenceEffect* item);
 
     const void* const* vtable;
 };
 
-// StopHitEffectsVisitor vtable.
 extern const void* DAT_142d2d4d0[];
 
-inline void Unknown140c4e610Visit(Unknown140c4e610Node* node, StopHitEffectsVisitor& visitor)
+inline void ForEachHitEffect(BSSimpleList_ReferenceEffect_ptr* node, StopHitEffectsVisitor& visitor)
 {
     int result = 1;
-    while (node && (node->next || node->item) && result == 1) {
-        result = reinterpret_cast<StopHitEffectsVisitor::VisitFunction>(visitor.vtable[1])(&visitor, node->item);
-        node = node->next;
+    while (node && (node->m_pkNext || node->m_item) && result == 1) {
+        result = reinterpret_cast<StopHitEffectsVisitor::VisitFunction>(visitor.vtable[1])(&visitor, node->m_item);
+        node = node->m_pkNext;
     }
 }
 
-class Unknown140c4e610 {
+class ActiveEffect
+{
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    Unknown140c4e610Node* unk68;
+    char pad00[0x68];
+    BSSimpleList_ReferenceEffect_ptr* pHitEffects; // 0x68
 
-    void FUN_140c4e610();
+    void StopHitEffects();
 };
 
-// Stops the hit effects of every item in the list at 0x68, then frees the list.
-void Unknown140c4e610::FUN_140c4e610()
+// src: PC_PDB_2019 0x140c4e610
+void ActiveEffect::StopHitEffects()
 {
     StopHitEffectsVisitor visitor;
     visitor.vtable = DAT_142d2d4d0;
-    Unknown140c4e610Visit(unk68, visitor);
-    Unknown140c4e610Node* list = unk68;
+    ForEachHitEffect(this->pHitEffects, visitor);
+    BSSimpleList_ReferenceEffect_ptr* list = this->pHitEffects;
     if (list) {
-        if (list->next) {
-            Unknown140c4e610Node* next;
+        if (list->m_pkNext) {
+            BSSimpleList_ReferenceEffect_ptr* next;
             do {
-                Unknown140c4e610Node* node = list->next;
-                next = node->next;
-                node->next = nullptr;
-                if (list->next) {
-                    Unknown140c4e610Delete(list->next);
+                BSSimpleList_ReferenceEffect_ptr* node = list->m_pkNext;
+                next = node->m_pkNext;
+                node->m_pkNext = 0;
+                if (list->m_pkNext) {
+                    Unknown140c4e610Delete(list->m_pkNext);
                 }
-                list->next = next;
+                list->m_pkNext = next;
             } while (next);
         }
-        list->item = nullptr;
-        if (unk68) {
-            Unknown140c4e610Delete(unk68);
+        list->m_item = 0;
+        if (this->pHitEffects) {
+            Unknown140c4e610Delete(this->pHitEffects);
         }
-        unk68 = nullptr;
+        this->pHitEffects = 0;
     }
 }
 }   // namespace f4m_140c4e610
 
 // @f4 0x140c4e750
 namespace f4m_140c4e750 {
-struct Object;
+class Actor;
 
-struct Object
+class MagicTarget
 {
-	unsigned __int64 u0;
+public:
+    // src: PC_PDB_2019 0x140c6cc60
+    Actor* GetTargetAsActor();
 };
 
-unsigned __int64 FUN_140c6cc60(unsigned __int64);
-
-unsigned char FUN_140c4e750(Object* apThis)
+struct ActiveEffectFactory
 {
-	unsigned __int64 v0 = apThis->u0;
-	if (v0)
-	{
-	unsigned __int64 r0 = FUN_140c6cc60(v0);
-	unsigned __int64 v1 = r0;
-	if (v1)
-	{
-	return 1;
-	}
-	}
-	return 0;
+    struct CheckTargetArgs
+    {
+        MagicTarget* pTarget; // 0x00
+    };
+};
+
+class ActiveEffect
+{
+public:
+    // src: PC_PDB_2019 0x140c4e750
+    static bool CheckTargetActorsOnly(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+bool ActiveEffect::CheckTargetActorsOnly(ActiveEffectFactory::CheckTargetArgs& arArgs)
+{
+    MagicTarget* v0 = arArgs.pTarget;
+    if (v0)
+    {
+        Actor* r0 = v0->GetTargetAsActor();
+        Actor* v1 = r0;
+        if (v1)
+        {
+            return 1;
+        }
+    }
+    return 0;
 }
 }   // namespace f4m_140c4e750
 
@@ -528,57 +535,56 @@ void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 
 // @f4 0x140c4eb60
 namespace f4m_140c4eb60 {
-// Hands out a value.  src: reasoned name
-struct Part {
+class TESObjectREFR;
+
+class MagicTarget
+{
+public:
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void* Get() = 0;  // vtable +0x10
+    virtual TESObjectREFR* Unknown02(); // vtable +0x10 (slot 2)
 };
 
-// An object with an optional part at +0x58.  src: reasoned name
-struct Owner {
-    char unknown000[0x58];
-    Part* part;
-
-    void* FUN_140c4eb60();
-};
-
-// The part's value, or null when there is no part.
-void* Owner::FUN_140c4eb60()
+class ActiveEffect
 {
-    return part ? part->Get() : 0;
+public:
+    char pad08[0x50];      // 0x08 (vptr at 0x00)
+    MagicTarget* pTarget;  // 0x58
+
+    // src: PC_PDB_2019 0x140c4eb60
+    virtual TESObjectREFR* GetVisualsTarget() const;
+};
+
+TESObjectREFR* ActiveEffect::GetVisualsTarget() const
+{
+    return pTarget ? pTarget->Unknown02() : 0;
 }
 }   // namespace f4m_140c4eb60
 
 // @f4 0x140c4eb80
 namespace f4m_140c4eb80 {
-// FUN_140c4eb80: returns the pointer at +0x10 of the object held at +0x50.
-// src: reasoned (name unknown)
-struct Inner_140c4eb80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void*    value;  // 10
-};
 
-struct Object_140c4eb80 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    Inner_140c4eb80* inner;  // 50
-
-    void* FUN_140c4eb80();
-};
-
-void* Object_140c4eb80::FUN_140c4eb80()
+class EffectSetting;
+class EffectItem
 {
-    return inner->value;
+public:
+    char          pad00[0x10];    // 00
+    EffectSetting* pEffectSetting; // 10
+};
+
+class ActiveEffect
+{
+public:
+    char       pad00[0x50]; // 00
+    EffectItem* pEffect; // 50
+
+    // src: PC_PDB_2019 0x140c4eb80
+    EffectSetting* QEffectSetting() const;
+};
+
+EffectSetting* ActiveEffect::QEffectSetting() const
+{
+    return pEffect->pEffectSetting;
 }
 }   // namespace f4m_140c4eb80
 
@@ -626,73 +632,98 @@ float ActiveEffect::GetMagnitude() const {
 
 // @f4 0x140c4ed30
 namespace f4m_140c4ed30 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c4ed30(char* arg0, char* arg1, uint8_t arg2)
+class TESBoundObject;
+
+class ActiveEffect
 {
-    *reinterpret_cast<char**>((arg0 + 0x60)) = arg1;
-    if (arg2 != 0) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0x84)) |= 0x100;
+public:
+    char pad00[0x60];
+    TESBoundObject* pSource; // 0x60
+    char pad68[0x1C];
+    unsigned int uiFlags; // 0x84
+
+    // src: PC_PDB_2019 0x140c4ed30
+    void SetEnchantmentSource(TESBoundObject* apSource, bool abWornEnchantment);
+};
+
+void ActiveEffect::SetEnchantmentSource(TESBoundObject* apSource, bool abWornEnchantment)
+{
+    pSource = apSource;
+    if (abWornEnchantment != 0) {
+        uiFlags |= 0x100;
         return;
     }
-    *reinterpret_cast<uint32_t*>((arg0 + 0x84)) &= 0xFFFFFEFF;
+    uiFlags &= 0xFFFFFEFF;
 }
 }   // namespace f4m_140c4ed30
 
 // @f4 0x140c4ed60
 namespace f4m_140c4ed60 {
-struct Result_140c4ed60 {
-    uint8_t unk00[0x18];    
-    uint8_t counter;        
-};
-
-struct Node_140c4ed60 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual Result_140c4ed60* unk38() = 0;
-};
-
-struct Owner_140c4ed60 {
-    uint8_t unk00[0x48];        
-    void* unk48;                
-    uint8_t unk50[0x8];         
-    Node_140c4ed60* unk58;      
-    uint8_t unk60[0x10];        
-    void* unk70;                
-};
-
-struct Local_140c4ed60 {
-    void* unk00;    
-    void* unk08;    
-    bool unk10;     
-};
-
-void FUN_140c51200(Result_140c4ed60* result, Local_140c4ed60* local);
-
-bool FUN_140c4ed60(Owner_140c4ed60* owner)
+struct ActiveEffectList
 {
-    Node_140c4ed60* node = owner->unk58;
-    if (node)
-    {
-        Local_140c4ed60 local;
-        local.unk00 = owner->unk70;
-        local.unk08 = owner->unk48;
-        bool flag = false;
-        local.unk10 = flag;
+    char pad00[0x18];
+    unsigned char ucIterating; // 0x18
+};
 
-        Result_140c4ed60* result = node->unk38();
-        if (result)
+class ActiveEffect;
+
+struct FindAppropriateDisplaceEffect
+{
+    void* pDisplacementSpell; // 0x00
+    void* pSpell;             // 0x08
+    bool bFound;              // 0x10
+};
+
+class MagicTarget
+{
+public:
+    virtual void Unk000();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual ActiveEffectList* GetActiveEffectList(); // 0x38
+};
+
+class ActiveEffect
+{
+public:
+    char pad00[0x48];
+    void* pSpell;             // 0x48
+    char pad50[0x8];
+    MagicTarget* pTarget;     // 0x58
+    char pad60[0x10];
+    void* pDisplacementSpell; // 0x70
+
+    bool CheckDisplacementSpellOnTarget();
+};
+
+enum BSContainer__ForEachResult : int;
+BSContainer__ForEachResult BSTArray_ForEach_ActiveEffect(ActiveEffectList* list, FindAppropriateDisplaceEffect& functor);
+
+// src: PC_PDB_2019 0x140c4ed60
+bool ActiveEffect::CheckDisplacementSpellOnTarget()
+{
+    MagicTarget* pTarget = this->pTarget;
+    if (pTarget)
+    {
+        FindAppropriateDisplaceEffect visitor;
+        visitor.pDisplacementSpell = this->pDisplacementSpell;
+        visitor.pSpell = this->pSpell;
+        bool bresult = false;
+        visitor.bFound = false;
+
+        ActiveEffectList* list = pTarget->GetActiveEffectList();
+        if (list)
         {
-            ++result->counter;
-            FUN_140c51200(result, &local);
-            --result->counter;
-            flag = local.unk10;
+            ++list->ucIterating;
+            BSTArray_ForEach_ActiveEffect(list, visitor);
+            --list->ucIterating;
+            bresult = visitor.bFound;
         }
-        return flag;
+        return bresult;
     }
     return false;
 }
@@ -700,33 +731,37 @@ bool FUN_140c4ed60(Owner_140c4ed60* owner)
 
 // @f4 0x140c4ede0
 namespace f4m_140c4ede0 {
-struct ActiveEffect; // src: PDB 1.10.155
+class ActiveEffect;
 
 extern "C" {
-char FUN_140c4f0f0(ActiveEffect *pEffect); // src: PDB 1.10.155 (ShouldUpdate)
-void FUN_140c50190(ActiveEffect *pEffect, float afValue); // reasoned (UpdateEffect)
+bool ActiveEffect_ShouldUpdate(ActiveEffect* pEffect); // src: PDB 1.10.155 (ShouldUpdate)
+void ActiveEffect_UpdateEffect(ActiveEffect* pEffect, float afSecondsElapsed);
 extern unsigned __int64 DAT_1458d0898;
 }
 
-struct ActiveEffect // src: PDB 1.10.155
+class ActiveEffect // src: PDB 1.10.155
 {
-    void *vtable;
-    char pad8[0x7C];
-    unsigned int uiFlags; // offset 0x84
+public:
+    void* vtable;
+    char pad08[0x7c];
+    unsigned int uiFlags; // 0x84
+
+    void Dispel(bool abForceNow);
 };
 
-void FUN_140c4ede0(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.10.155 (Dispel)
+// src: PC_PDB_2019 0x140c4ede0
+void ActiveEffect::Dispel(bool abForceNow) // src: PDB 1.10.155 (Dispel)
 {
-    unsigned int uiFlags = pEffect->uiFlags;
+    unsigned int uiFlags = this->uiFlags;
     if (((unsigned char)((unsigned int)uiFlags >> 0x12) & 1) == 0)
     {
         uiFlags |= 0x40000;
-        pEffect->uiFlags = uiFlags;
+        this->uiFlags = uiFlags;
         if (abForceNow
-            || *(unsigned int *)((unsigned __int64)DAT_1458d0898 + 0x1E0) > 0
-            || !FUN_140c4f0f0(pEffect))
+            || *(unsigned int*)((unsigned __int64)DAT_1458d0898 + 0x1E0) > 0
+            || !ActiveEffect_ShouldUpdate(this))
         {
-            FUN_140c50190(pEffect, 0.0f);
+            ActiveEffect_UpdateEffect(this, 0.0f);
         }
     }
 }

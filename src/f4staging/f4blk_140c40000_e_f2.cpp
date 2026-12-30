@@ -485,9 +485,7 @@ void ActiveEffect::Adjust(float multiplier, bool hostileOnly)
 
 // @f4 0x140c4ea50
 namespace f4m_140c4ea50 {
-// Stand-in for the object an active effect keeps at offset 0x48: the slots this function
-// uses are the ones at table offsets 0x338, 0x348 and 0x358.
-class EffectCondition
+class MagicItem
 {
 public:
     virtual void Unk000();
@@ -593,112 +591,87 @@ public:
     virtual void Unk320();
     virtual void Unk328();
     virtual void Unk330();
-    virtual unsigned int Unk338();
+    virtual unsigned int GetSpellType(); // 0x338 (slot 103)
     virtual void Unk340();
-    virtual int Unk348();
+    virtual int GetCastingType();        // 0x348 (slot 105)
     virtual void Unk350();
-    virtual int Unk358();
+    virtual int GetDelivery();           // 0x358 (slot 107)
 };
 
-// The innermost object reached through the effect's offset 0x50; only its flag word matters.
-class EffectFlagWord
+class EffectSetting
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint32_t unk70;
+    struct EffectSettingData
+    {
+        unsigned int iFlags; // 0x00
+    };
+
+    char pad00[0x70];
+    EffectSettingData data; // 0x70
 };
 
-class EffectFlagSource
+class EffectItem
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    EffectFlagWord* unk10;
+    char pad00[0x10];
+    EffectSetting* pEffectSetting; // 0x10
 };
 
-// src: RTTI - ActiveEffect.
+class MagicTarget;
+
 class ActiveEffect
 {
 public:
     virtual void Unk000();
     virtual void Unk008();
-    virtual void Unk010();
+    virtual void OnAdd(MagicTarget* target);
     virtual void Unk018();
     virtual void Unk020();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038(float scale, bool flag);
+    virtual void EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate);
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    EffectCondition* unk48;
-    EffectFlagSource* unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint32_t unk78;
-    float unk7C;
-    uint32_t unk80;
-    uint32_t unk84;
-
-    bool FUN_140c4ea50();
+    char pad08[0x40];
+    MagicItem* pSpell;      // 0x48
+    EffectItem* pEffect;    // 0x50
+    char pad58[0x24];
+    float fDuration;        // 0x7c
+    char pad80[0x4];
+    unsigned int uiFlags;   // 0x84
 };
 
-// Evaluates whether the effect still applies to its source and records the result in the
-// effect's flag word.
-bool ActiveEffect::FUN_140c4ea50()
+// src: PC_PDB_2019 0x140c4ea50
+void ActiveEffect::OnAdd(MagicTarget* /*target*/)
 {
-    Unk038(0.0f, true);
+    EvaluateActiveStatus(0.0f, true);
 
-    bool sameSource;
-    if (unk48->Unk348() == 2)
+    bool bCasterMaintained;
+    if (this->pSpell->GetCastingType() == 2)
     {
-        if (unk48->Unk358() == 0 || unk48->Unk358() == 4)
-            sameSource = true;
+        if (this->pSpell->GetDelivery() == 0 || this->pSpell->GetDelivery() == 4)
+            bCasterMaintained = true;
         else
-            sameSource = false;
+            bCasterMaintained = false;
     }
     else
     {
-        sameSource = false;
+        bCasterMaintained = false;
     }
 
-    unsigned int kind = unk48->Unk338();
-    bool applies = (kind == 1 || kind == 4 || kind == 10)
-        || (sameSource && (unk48->Unk358() != 0 || 0.0f == unk7C))
-        || (((unsigned char)(unk50->unk10->unk70 >> 0x19) & 1) != 0);
+    unsigned int kind = this->pSpell->GetSpellType();
+    bool bPermanent = (kind == 1 || kind == 4 || kind == 10)
+        || (bCasterMaintained && (this->pSpell->GetDelivery() != 0 || 0.0f == this->fDuration))
+        || (((unsigned char)(this->pEffect->pEffectSetting->data.iFlags >> 0x19) & 1) != 0);
 
-    if (sameSource)
-        unk84 |= 0x2000;
+    if (bCasterMaintained)
+        this->uiFlags |= 0x2000;
     else
-        unk84 &= ~0x2000;
+        this->uiFlags &= ~0x2000;
 
-    if (applies)
-        unk84 |= 0x4000;
+    if (bPermanent)
+        this->uiFlags |= 0x4000;
     else
-        unk84 &= ~0x4000;
-
-    return applies;
+        this->uiFlags &= ~0x4000;
 }
 }   // namespace f4m_140c4ea50
 

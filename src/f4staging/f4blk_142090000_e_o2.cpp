@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142090000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
 
 
 // @f4 0x14209e040
@@ -1436,8 +1437,14 @@ void FUN_14209ecd0(Object* apArg1, void* apArg2)
 }   // namespace f4m_14209ecd0
 
 // @f4 0x14209ef80
-namespace f4m_14209ef80 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14209ef80() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14209ef80
+void ASMovieRootBase::GenerateGestureEvents(
+    InteractiveObject*, unsigned int, Scaleform::Render::Point<float> const&, Scaleform::Render::Point<float> const&,
+    Scaleform::Render::Point<float> const&, float, unsigned int)
+{
 }
-}   // namespace f4m_14209ef80
+}
+}
+

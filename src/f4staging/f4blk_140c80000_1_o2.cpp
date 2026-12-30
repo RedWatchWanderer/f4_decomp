@@ -14,73 +14,192 @@
 
 // @f4 0x140c81140
 namespace f4m_140c81140 {
-// src: checked FO4 Buffer serialization reference; target fields, calls and TESForm downcasts reconstructed from assembly and RTTI.
-struct Buffer{void FUN_140d06e20(void*,unsigned,unsigned);void FUN_140d06bc0(unsigned*);};
-class TESBoundObject:public TESForm{};class TESEffectShader:public TESForm{};TESForm* FUN_140152c90(unsigned);
-struct Object{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;void* unkc8;void* unkd0;void* unkd8;void* unke0;TESBoundObject* fieldE8;TESEffectShader* fieldF0;void* unkF8;void* unk100;unsigned field108,field10c,field110,field114,field118,field11c;void FUN_140c81710();void FUN_140c7c390(Buffer*);void FUN_140c81140(Buffer*);};
-void Object::FUN_140c81140(Buffer* buffer){FUN_140c81710();FUN_140c7c390(buffer);buffer->FUN_140d06e20(&field108,4,4);buffer->FUN_140d06e20(&field10c,4,4);buffer->FUN_140d06e20(&field110,4,4);buffer->FUN_140d06e20(&field114,4,4);buffer->FUN_140d06e20(&field118,4,4);field118&=~0x18u;{unsigned id=0;buffer->FUN_140d06bc0(&id);fieldE8=dynamic_cast<TESBoundObject*>(FUN_140152c90(id));id=0;buffer->FUN_140d06bc0(&id);fieldF0=dynamic_cast<TESEffectShader*>(FUN_140152c90(id));}buffer->FUN_140d06e20(&field11c,4,4);}
+// src: PC_PDB_2019 0x140c81140
+class BGSLoadGameBuffer {
+public:
+	void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+	bool LoadFormID(unsigned int& aiFormID);
+};
+
+class TESForm
+{
+public:
+	virtual void vf0();
+	static TESForm* GetFormByNumericID(unsigned int aiSearchID); // 0x140152c90
+};
+class TESBoundObject : public TESForm {};
+class TESEffectShader : public TESForm {};
+
+class ReferenceEffect {
+public:
+	virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+class ShaderReferenceEffect : public ReferenceEffect {
+public:
+	void* unk08;
+	void* unk10;
+	void* unk18;
+	void* unk20;
+	void* unk28;
+	void* unk30;
+	void* unk38;
+	void* unk40;
+	void* unk48;
+	void* unk50;
+	void* unk58;
+	void* unk60;
+	void* unk68;
+	void* unk70;
+	void* unk78;
+	void* unk80;
+	void* unk88;
+	void* unk90;
+	void* unk98;
+	void* unka0;
+	void* unka8;
+	void* unkb0;
+	void* unkb8;
+	void* unkc0;
+	void* unkc8;
+	void* unkd0;
+	void* unkd8;
+	void* unke0;
+	TESBoundObject* pWornObject;  // +0xe8
+	TESEffectShader* pEffectData; // +0xf0
+	void* unkF8;
+	void* unk100;
+	float fAlphaTimer;            // +0x108
+	float fAddonAlpha;            // +0x10c
+	float fAddonScale;            // +0x110
+	float fEffectShaderAge;       // +0x114
+	unsigned int uiFlags;         // +0x118
+	unsigned int uiPushCount;     // +0x11c
+
+	void ClearTextureRequests();
+	virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+void ShaderReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+	this->ClearTextureRequests();
+	this->ReferenceEffect::LoadGame(apLoadGameBuffer);
+	apLoadGameBuffer->LoadDataEndian(&this->fAlphaTimer, 4, 4);
+	apLoadGameBuffer->LoadDataEndian(&this->fAddonAlpha, 4, 4);
+	apLoadGameBuffer->LoadDataEndian(&this->fAddonScale, 4, 4);
+	apLoadGameBuffer->LoadDataEndian(&this->fEffectShaderAge, 4, 4);
+	apLoadGameBuffer->LoadDataEndian(&this->uiFlags, 4, 4);
+	this->uiFlags &= ~0x18u;
+	{
+		unsigned int id = 0;
+		apLoadGameBuffer->LoadFormID(id);
+		this->pWornObject = dynamic_cast<TESBoundObject*>(TESForm::GetFormByNumericID(id));
+		id = 0;
+		apLoadGameBuffer->LoadFormID(id);
+		this->pEffectData = dynamic_cast<TESEffectShader*>(TESForm::GetFormByNumericID(id));
+	}
+	apLoadGameBuffer->LoadDataEndian(&this->uiPushCount, 4, 4);
+}
 }   // namespace f4m_140c81140
 
 // @f4 0x140c81290
 namespace f4m_140c81290 {
-void FUN_140c7c490();
+class BGSLoadGameBuffer;
 
-void FUN_140c81290(void)
+class ReferenceEffect
 {
-    FUN_140c7c490();
-    return;
+public:
+	virtual void FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+class ShaderReferenceEffect : public ReferenceEffect
+{
+public:
+	virtual void FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140c81290
+void ShaderReferenceEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+	this->ReferenceEffect::FinishLoadGame(apLoadGameBuffer);
+	return;
 }
 }   // namespace f4m_140c81290
 
 // @f4 0x140c812a0
 namespace f4m_140c812a0 {
-void FUN_140c81cf0(uint32_t*, char*, char*, char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140c812a0(char* arg0)
+class TESObjectREFR;
+template<int, int> struct BSUntypedPointerHandle;
+template<class T, class Handle> class BSPointerHandle
 {
-    uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x20));
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x18));
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
-    out1 = value1;
-    FUN_140c81cf0(&out1, value4, value3, value2);
+public:
+	unsigned int uiHandle;
+};
+class BSEffectShaderData;
+class TESEffectShader;
+class NiAVObject;
+
+class ShaderReferenceEffect
+{
+public:
+	static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* ahTarget, BSEffectShaderData* apData, TESEffectShader* apShader, NiAVObject* apAttachRoot);
+	static void QueuedClear(const struct BSPackedTask& arTask);
+};
+
+struct BSPackedTask
+{
+	char pad00[0x8];
+	BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+	char pad0C[0x4];
+	BSEffectShaderData* pData;
+	TESEffectShader* pShader;
+	NiAVObject* pAttachRoot;
+};
+
+// src: PC_PDB_2019 0x140c812a0
+void ShaderReferenceEffect::QueuedClear(const BSPackedTask& arTask)
+{
+	BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > out1;
+	BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > value1 = arTask.hTarget;
+	BSEffectShaderData* value2 = arTask.pData;
+	TESEffectShader* value3 = arTask.pShader;
+	NiAVObject* value4 = arTask.pAttachRoot;
+	out1 = value1;
+	ClearEffectShaderData(&out1, value2, value3, value4);
 }
 }   // namespace f4m_140c812a0
 
 // @f4 0x140c812d0
 namespace f4m_140c812d0 {
-// Pushes the effect once more (the count at +0x11C) when it has the data at +0xF8.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+class BSEffectShaderData;
 
-
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (ShaderReferenceEffect; bases ReferenceEffect, BSTempEffect)
-class ShaderReferenceEffect : public NiObject
+class ShaderReferenceEffect
 {
 public:
-    void FUN_140c812d0();
+	virtual void Push();
 
-    unsigned char unknown010[0xE8];
-    void* unknown0F8;   // 0F8
-    unsigned char unknown100[0x1C];
-    uint32_t unknown11C;   // 11C
+	char pad08[0xF0];
+	BSEffectShaderData* pEffectShaderData;   // 0xF8
+	char pad100[0x1C];
+	uint32_t uiPushCount;   // 0x11C
 };
 
-void ShaderReferenceEffect::FUN_140c812d0()
+// src: PC_PDB_2019 0x140c812d0
+void ShaderReferenceEffect::Push()
 {
-    if (unknown0F8)
-        ++unknown11C;
+	if (this->pEffectShaderData)
+		++this->uiPushCount;
 }
 }   // namespace f4m_140c812d0
 
 // @f4 0x140c812f0
 namespace f4m_140c812f0 {
-class Object;
+class NiAVObject;
+class NiTexture;
+class BSEffectShaderData;
+class TESEffectShader;
 
-class Object
+class ShaderReferenceEffect
 {
 
 public:
@@ -140,7 +259,7 @@ public:
 	virtual void V53();
 	virtual void V54();
 	virtual void V55();
-	virtual void V56();
+	virtual void Pop();
 	virtual void V57();
 	virtual void V58();
 	virtual void V59();
@@ -149,61 +268,67 @@ public:
 	virtual void V62();
 	virtual void V63();
 	virtual void V64();
-	virtual unsigned __int64 V65();
+	virtual NiAVObject* GetAttachRoot();
 	char pad08[0xc8];
-	unsigned __int64 ud0;
-	unsigned __int64 ud8;
-	unsigned __int64 ue0;
+	NiTexture* spTextureShaderTexture; // +0xd0
+	NiTexture* spTextureBlockOutTexture; // +0xd8
+	NiTexture* spTexturePaletteTexture; // +0xe0
 	char pade8[0x8];
-	unsigned __int64 uf0;
-	unsigned __int64 uf8;
+	TESEffectShader* pEffectData; // +0xf0
+	BSEffectShaderData* pEffectShaderData; // +0xf8
 	char pad100[0x14];
-	unsigned int u114;
-	unsigned int u118;
-	unsigned int u11c;
+	float fEffectShaderAge; // +0x114
+	unsigned int uiFlags; // +0x118
+	unsigned int uiPushCount; // +0x11c
 };
 
-void FUN_1403116d0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-void FUN_140311af0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
+void TESEffectShader_ResetEffectShaderData(TESEffectShader* effectShader, BSEffectShaderData& arData, NiAVObject* apObject, NiTexture* apTex, NiTexture* apBlockOutTex, NiTexture* apPaletteTex); // 0x1403116d0
+void TESEffectShader_StartEffectShader(TESEffectShader* effectShader, NiAVObject* apObject, BSEffectShaderData* apEffectShaderData, bool abBloodGeometry); // 0x140311af0
 
-void FUN_140c812f0(Object* apThis)
+// src: PC_PDB_2019 0x140c812f0
+void ShaderReferenceEffect::Pop(void)
 {
-	unsigned int v0 = apThis->u11c;
+	unsigned int v0 = this->uiPushCount;
 	if (v0)
 	{
-	apThis->u11c = v0 - 1;
-	if (!(v0 - 1))
-	{
-	if (apThis->uf8)
-	{
-	unsigned __int64 r0 = apThis->V65();
-	if (r0)
-	{
-	if (!((unsigned char)(apThis->u118 >> 5) & 1))
-	{
-	unsigned __int64 v2 = apThis->ud0;
-	unsigned __int64 v1 = apThis->ue0;
-	unsigned __int64 v3 = apThis->ud8;
-	apThis->u114 = 0;
-	unsigned __int64 r1 = apThis->V65();
-	FUN_1403116d0(apThis->uf0, apThis->uf8, r1, v2, v3, v1);
-	unsigned __int64 r3 = apThis->V65();
-	FUN_140311af0(apThis->uf0, r3, apThis->uf8, 0);
-	}
-	}
-	}
-	}
+		this->uiPushCount = v0 - 1;
+		if (!(v0 - 1))
+		{
+			if (this->pEffectShaderData)
+			{
+				NiAVObject* r0 = this->GetAttachRoot();
+				if (r0)
+				{
+					if (!((unsigned char)(this->uiFlags >> 5) & 1))
+					{
+						NiTexture* v2 = this->spTextureShaderTexture;
+						NiTexture* v1 = this->spTexturePaletteTexture;
+						NiTexture* v3 = this->spTextureBlockOutTexture;
+						this->fEffectShaderAge = 0.0f;
+						NiAVObject* r1 = this->GetAttachRoot();
+						TESEffectShader_ResetEffectShaderData(this->pEffectData, *(BSEffectShaderData*)this->pEffectShaderData, r1, v2, v3, v1);
+						NiAVObject* r3 = this->GetAttachRoot();
+						TESEffectShader_StartEffectShader(this->pEffectData, r3, this->pEffectShaderData, false);
+					}
+				}
+			}
+		}
 	}
 }
 }   // namespace f4m_140c812f0
 
 // @f4 0x140c813f0
 namespace f4m_140c813f0 {
-class ShaderReferenceEffect;
-
-bool FUN_140c813f0(const ShaderReferenceEffect*)
+class ShaderReferenceEffect
 {
-    return true;
+public:
+	virtual bool GetStackable() const;
+};
+
+// src: PC_PDB_2019 0x140c813f0
+bool ShaderReferenceEffect::GetStackable() const
+{
+	return true;
 }
 }   // namespace f4m_140c813f0
 
@@ -401,95 +526,82 @@ void ShaderReferenceEffect::ClearTextureRequests()
 
 // @f4 0x140c81830
 namespace f4m_140c81830 {
-// src: PDB 1.10.155
-class SRE1830_Texture {};
+// src: PC_PDB_2019 0x140c81830
 
-// src: PDB 1.10.155
+class NiTexture;
+
 template <class T>
-class SRE1830_Pointer {
+class NiPointer {
 public:
 	T* m_pObject;
 };
 
-namespace {
-
-
-// src: PDB 1.10.155
-class SRE1830_BaseForm {
+class TESTexture {
 public:
-	virtual ~SRE1830_BaseForm();
-};
-
-// src: PDB 1.10.155
-class SRE1830_TexForm : public SRE1830_BaseForm {
-public:
+	virtual ~TESTexture();
 	BSFixedString TextureName;
 };
 
-// An entry of the texture database (BSResource::Entry holding a SRE1830_Pointer<SRE1830_Texture>).  src: PDB 1.10.155
-struct SRE1830_DbEntry;
+namespace BSResource {
+struct EntryBase;
 
-// One entry of SRE1830_Owner::SRE1830_RequestA: the texture DB entry plus the handle the caller asked for.
-// src: PDB 1.10.155
-struct SRE1830_Request {
-	SRE1830_DbEntry* pEntry;
-	SRE1830_Pointer<SRE1830_Texture>* spTexture;
+class EntryDBBaseUtil {
+public:
+	static bool ReleaseEntryAction(EntryBase* apEntry);
+};
+}
+
+struct TextureRequest {
+	BSResource::EntryBase* pEntry;
+	NiPointer<NiTexture>* spTexture;
 };
 
-// SRE1830_Owner::SRE1830_RequestA (BSTArray<SRE1830_Request, BSTArrayHeapAllocator>).  src: PDB 1.10.155
-struct SRE1830_RequestArray {
+struct TextureRequestArray {
 	BSTArrayHeapAllocator Allocator;
 	BSTArrayBase Base;
 };
 
-// One bucket of the texture DB's release queue.  src: PDB 1.10.155
-struct SRE1830_Bucket {
-	BSSpinLock Lock;             // 0x00
-	uint32_t uiPad08;            // 0x08
-	uint32_t uiPad0C;            // 0x0C
-	SRE1830_DbEntry* pWrite;      // 0x10
+struct EntryQueue {
+	BSSpinLock Lock;
+	uint32_t uiPad08;
+	uint32_t uiPad0C;
+	BSResource::EntryBase* pWrite;
+
+	void Push(BSResource::EntryBase* apEntry);
 };
 
-// The DB's release queue: 64 buckets taken round robin, uiStep is the bucket the next release goes to.
-// src: PDB 1.10.155
-struct SRE1830_Queue {
-	SRE1830_Bucket Buckets[64];
+struct ReleaseQueue {
+	EntryQueue Buckets[64];
 	volatile uint32_t uiStep;
 };
 
-// BSTextureDB's singleton object; the release queue starts at +0x22700.  src: PDB 1.10.155
-struct SRE1830_EntryDB {
+struct BSTextureDB_DB {
 	uint8_t m_entryTables[0x22700];
-	SRE1830_Queue ReleaseQueue;
+	ReleaseQueue ReleaseQueue;
 };
 
-extern SRE1830_EntryDB* DAT_1458d0800;
+extern BSTextureDB_DB* DAT_1458d0800;
 
-// A handle on a texture DB entry.  src: PDB 1.10.155
-struct SRE1830_Handle {
-	SRE1830_Handle() : pEntry(nullptr) {}
-
-	SRE1830_DbEntry* pEntry;
+struct RHandleType {
+	RHandleType() : pEntry(nullptr) {}
+	BSResource::EntryBase* pEntry;
 };
 
-// src: PC_PDB_2019 0x141b6e100 (BSResource::EntryDBBaseUtil::ReleaseEntryAction)
-bool FUN_141b6e100(SRE1830_DbEntry* apEntry);
-// src: PC_PDB_2019 0x1400f06c0 (BSResource::EntryQueue::Push)
-void FUN_1400f06c0(SRE1830_Bucket* apBucket, SRE1830_DbEntry* apEntry);
-// src: PC_PDB_2019 0x141c96040 (BSTextureDB::Request)
-void FUN_141c96040(const char* apPath, SRE1830_Handle* apHandle, bool abArg3, bool abArg4, uint32_t auiArg5,
-                   uint32_t auiArg6, bool abArg7, bool abSRGB, bool abArg9);
+namespace BSTextureDB {
+enum ErrorCode : int;
+ErrorCode Request(const char* apNameText, RHandleType* aResult, bool abAllowSeamless, bool, uint32_t, uint32_t, bool, bool abSRGB, bool);
+}
 
-// src: PDB 1.10.155
-struct SRE1830_Owner {
+class ShaderReferenceEffect {
+public:
+	uint8_t pad00[0x68];
+	TextureRequestArray TextureRequestA;
 
-	// The ReferenceEffect base and BSMagicShaderParticles Particles take the first 0x68 bytes.
-	uint8_t m_unknown00[0x68];
-	SRE1830_RequestArray SRE1830_RequestA;
+private:
+	void RequestTexture(TESTexture* apTexture, NiPointer<NiTexture>* aspTexture, bool abSRGB);
 };
 
-// src: PC_PDB_2019 0x140c81830
-void FUN_140c81830(SRE1830_Owner* self, SRE1830_TexForm* apTexture, SRE1830_Pointer<SRE1830_Texture>* aspTexture, bool abSRGB)
+void ShaderReferenceEffect::RequestTexture(TESTexture* apTexture, NiPointer<NiTexture>* aspTexture, bool abSRGB)
 {
 	if (!apTexture)
 		return;
@@ -497,19 +609,19 @@ void FUN_140c81830(SRE1830_Owner* self, SRE1830_TexForm* apTexture, SRE1830_Poin
 	if (apTexture->TextureName.QLength() == 0)
 		return;
 
-	SRE1830_Handle hhandle;
-	FUN_141c96040(apTexture->TextureName.QString(), &hhandle, true, false, 0, 0, false, abSRGB, true);
+	RHandleType hhandle;
+	BSTextureDB::Request(apTexture->TextureName.QString(), &hhandle, true, false, 0, 0, false, abSRGB, true);
 
 	if (hhandle.pEntry != nullptr)
 	{
-		SRE1830_DbEntry* pEntry = hhandle.pEntry;
+		BSResource::EntryBase* pEntry = hhandle.pEntry;
 		hhandle.pEntry = nullptr;
 
-		SRE1830_RequestArray& kRequests = self->SRE1830_RequestA;
+		TextureRequestArray& kRequests = this->TextureRequestA;
 		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(&kRequests.Allocator);
 		uint32_t uiIndex = kRequests.Base.AddUninitialized(kFunctor, kRequests.Allocator.capacity,
-		                                                  sizeof(SRE1830_Request));
-		SRE1830_Request* pRequest = static_cast<SRE1830_Request*>(kRequests.Allocator.data) + uiIndex;
+		                                                  sizeof(TextureRequest));
+		TextureRequest* pRequest = static_cast<TextureRequest*>(kRequests.Allocator.data) + uiIndex;
 		if (pRequest)
 		{
 			pRequest->pEntry = pEntry;
@@ -517,113 +629,181 @@ void FUN_140c81830(SRE1830_Owner* self, SRE1830_TexForm* apTexture, SRE1830_Poin
 		}
 		else if (pEntry)
 		{
-			// The array did not take the entry, so it goes back to the database.
-			SRE1830_EntryDB* pDB = DAT_1458d0800;
-			if (FUN_141b6e100(pEntry))
+			BSTextureDB_DB* pDB = DAT_1458d0800;
+			if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pEntry))
 			{
 				uint32_t uiBucket = pDB->ReleaseQueue.uiStep + 63;
 				uiBucket &= 0x3F;
-				FUN_1400f06c0(&pDB->ReleaseQueue.Buckets[uiBucket], pEntry);
+				pDB->ReleaseQueue.Buckets[uiBucket].Push(pEntry);
 			}
 		}
 	}
 
-	SRE1830_DbEntry* pUnqueuedEntry = hhandle.pEntry;
+	BSResource::EntryBase* pUnqueuedEntry = hhandle.pEntry;
 	if (pUnqueuedEntry)
 	{
-		SRE1830_EntryDB* pDB = DAT_1458d0800;
-		if (FUN_141b6e100(pUnqueuedEntry))
+		BSTextureDB_DB* pDB = DAT_1458d0800;
+		if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pUnqueuedEntry))
 		{
 			uint32_t uiBucket = pDB->ReleaseQueue.uiStep + 63;
 			uiBucket &= 0x3F;
-			FUN_1400f06c0(&pDB->ReleaseQueue.Buckets[uiBucket], pUnqueuedEntry);
+			pDB->ReleaseQueue.Buckets[uiBucket].Push(pUnqueuedEntry);
 		}
 	}
 }
 
-} // namespace
-}   // namespace f4m_140c81830
+} // namespace f4m_140c81830
 
 // @f4 0x140c819b0
 namespace f4m_140c819b0 {
-extern "C" void FUN_140c81830(void* self, void* a, void* b, uint8_t flag);
+// src: PC_PDB_2019 0x140c819b0
 
-struct Cls_140c819b0 {
-    uint8_t unk00[0xd0];
-    uint8_t unk_d0[8];
-    uint8_t unk_d8[8];
-    uint8_t unk_e0[0x10];
-    void* unk_f0;
+class NiTexture;
+
+template <class T>
+class NiPointer {
+public:
+	T* m_pObject;
 };
 
-extern "C" void FUN_140c819b0(Cls_140c819b0* self)
+class TESTexture {
+public:
+	virtual ~TESTexture();
+	BSFixedString TextureName;
+};
+
+struct EffectShaderData {
+	uint8_t pad00[0x98];
+	unsigned int uiFlags;
+};
+
+class TESEffectShader {
+public:
+	uint8_t pad00[0x50];
+	EffectShaderData Data;            // 0x50
+	uint8_t padEC[0x0c];
+	TESTexture TextureShaderTexture;  // 0xf8
+	TESTexture BlockOutTexture;        // 0x108
+	TESTexture PaletteTexture;         // 0x118
+};
+
+class TESBoundObject;
+
+class ShaderReferenceEffect {
+public:
+	uint8_t pad00[0xd0];
+	NiPointer<NiTexture> spTextureShaderTexture;   // 0xd0
+	NiPointer<NiTexture> spTextureBlockOutTexture;  // 0xd8
+	NiPointer<NiTexture> spTexturePaletteTexture;   // 0xe0
+	TESBoundObject* pWornObject;                     // 0xe8
+	TESEffectShader* pEffectData;                    // 0xf0
+
+private:
+	void RequestTexture(TESTexture* apTexture, NiPointer<NiTexture>* aspTexture, bool abSRGB);
+	void RequestTextures();
+};
+
+void ShaderReferenceEffect::RequestTextures()
 {
-    void* rdx = self->unk_f0;
-    if ((*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rdx) + 0xe8) & 1) != 0) {
-        return;
-    }
-    FUN_140c81830(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->unk_d0, 1);
-    rdx = self->unk_f0;
-    FUN_140c81830(self, reinterpret_cast<uint8_t*>(rdx) + 0x108, self->unk_d8, 0);
-    rdx = self->unk_f0;
-    FUN_140c81830(self, reinterpret_cast<uint8_t*>(rdx) + 0x118, self->unk_e0, 1);
+	TESEffectShader* pEffectData = this->pEffectData;
+	if ((pEffectData->Data.uiFlags & 1) != 0) {
+		return;
+	}
+	this->RequestTexture(&pEffectData->TextureShaderTexture, &this->spTextureShaderTexture, true);
+	pEffectData = this->pEffectData;
+	this->RequestTexture(&pEffectData->BlockOutTexture, &this->spTextureBlockOutTexture, false);
+	pEffectData = this->pEffectData;
+	this->RequestTexture(&pEffectData->PaletteTexture, &this->spTexturePaletteTexture, true);
 }
-}   // namespace f4m_140c819b0
+
+} // namespace f4m_140c819b0
 
 // @f4 0x140c81a30
 namespace f4m_140c81a30 {
-extern bool FUN_1401cc6c0(void* arg);
-extern void FUN_140c81710(void* self);
-extern void FUN_140c81af0(void* self);
-extern void FUN_140c82330(void* arg1, uint32_t** arg2, uint32_t arg3);
+// src: PC_PDB_2019 0x140c81a30
 
-bool FUN_140c81a30(void* self)
+class BSMagicShaderParticles {
+public:
+	uint8_t pad00[0x10];
+	bool bHasData;
+	bool bAttached;
+	bool bStopped;
+	bool bUseSizeAdjustments;
+	uint8_t pad14[0xc];
+
+	bool QReady() const;
+};
+
+struct TextureRequestArray {
+	uint8_t pad00[0x10];
+	uint32_t size;       // 0x10
+	uint32_t pad14;
+};
+
+class ShaderReferenceEffect {
+public:
+	uint8_t pad00[0x48];
+	BSMagicShaderParticles Particles;    // 0x48
+	TextureRequestArray TextureRequestA; // 0x68
+	uint8_t pad80[0x98];
+	uint32_t uiFlags;                    // 0x118
+
+private:
+	void ClearTextureRequests();
+	void StartParticleShaders();
+	bool CheckTextures();
+};
+
+void TextureRequests_ForEach(TextureRequestArray* apRequests, uint32_t** apCounter, uint32_t auiMode);
+
+bool ShaderReferenceEffect::CheckTextures()
 {
-    uint32_t flags = *(uint32_t*)((uint8_t*)self + 0x118);
-    uint32_t shifted = flags >> 3;
-    uint32_t* pShifted = &shifted;
-    if ((*pShifted & 1) != 0 && FUN_1401cc6c0((uint8_t*)self + 0x48)) {
-        void* result = ((void* (*)(void*))(*(void***)self)[65])(self);
-        if (result == 0) {
-            goto done;
-        }
-        {
-            uint32_t flags2 = *(uint32_t*)((uint8_t*)self + 0x118);
-            uint32_t shifted2 = flags2 >> 4;
-            uint32_t* pShifted2 = &shifted2;
-            if ((*pShifted2 & 1) != 0) {
-                goto done;
-            }
-        }
-        FUN_140c81af0(self);
-        FUN_140c81710(self);
-        *(uint32_t*)((uint8_t*)self + 0x118) |= 0x10;
-        {
-            uint32_t outFlags = *(uint32_t*)((uint8_t*)self + 0x118);
-            uint8_t b = (uint8_t)(outFlags >> 4);
-            b &= 1;
-            return b ? true : false;
-        }
-    }
+	uint32_t flags = this->uiFlags;
+	uint32_t shifted = flags >> 3;
+	uint32_t* pShifted = &shifted;
+	if ((*pShifted & 1) != 0 && this->Particles.QReady()) {
+		void* pAttachRoot = ((void* (*)(ShaderReferenceEffect*))(*(void***)this)[65])(this);
+		if (pAttachRoot == 0) {
+			goto done;
+		}
+		{
+			uint32_t flags2 = this->uiFlags;
+			uint32_t shifted2 = flags2 >> 4;
+			uint32_t* pShifted2 = &shifted2;
+			if ((*pShifted2 & 1) != 0) {
+				goto done;
+			}
+		}
+		this->StartParticleShaders();
+		this->ClearTextureRequests();
+		this->uiFlags |= 0x10;
+		{
+			uint32_t outFlags = this->uiFlags;
+			uint8_t b = (uint8_t)(outFlags >> 4);
+			b &= 1;
+			return b ? true : false;
+		}
+	}
 
-    if (*(uint32_t*)((uint8_t*)self + 0x78) != 0) {
-        uint32_t counter = 0;
-        uint32_t* counterPtr = &counter;
-        FUN_140c82330((uint8_t*)self + 0x68, &counterPtr, 0);
-        if (counter == *(uint32_t*)((uint8_t*)self + 0x78)) {
-            *(uint32_t*)((uint8_t*)self + 0x118) |= 8;
-        }
-    }
+	if (this->TextureRequestA.size != 0) {
+		uint32_t counter = 0;
+		uint32_t* counterPtr = &counter;
+		TextureRequests_ForEach(&this->TextureRequestA, &counterPtr, 0);
+		if (counter == this->TextureRequestA.size) {
+			this->uiFlags |= 8;
+		}
+	}
 
 done:
-    {
-        uint32_t outFlags = *(uint32_t*)((uint8_t*)self + 0x118);
-        uint8_t b = (uint8_t)(outFlags >> 4);
-        b &= 1;
-        return b ? true : false;
-    }
+	{
+		uint32_t outFlags = this->uiFlags;
+		uint8_t b = (uint8_t)(outFlags >> 4);
+		b &= 1;
+		return b ? true : false;
+	}
 }
-}   // namespace f4m_140c81a30
+
+} // namespace f4m_140c81a30
 
 // @f4 0x140c81af0
 namespace f4m_140c81af0 {

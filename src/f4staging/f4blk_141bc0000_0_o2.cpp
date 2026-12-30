@@ -4,17 +4,15 @@
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
+#include "NiAVObjectPalette.h"
+#include "NiDefaultAVObjectPalette.h"
 
 // @f4 0x141bc02c0
-namespace f4m_141bc02c0 {
-void FUN_141bc9aa0();
-
-void FUN_141bc02c0(void)
+// src: PC_PDB_2019 0x141bc02c0
+bool NiDefaultAVObjectPalette::RegisterStreamables(NiStream& stream)
 {
-    FUN_141bc9aa0();
-    return;
+    return NiAVObjectPalette::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bc02c0
 
 // @f4 0x141bc0520
 namespace f4m_141bc0520 {
@@ -242,15 +240,13 @@ int FUN_141bc0930(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace f4m_141bc0930
 
 // @f4 0x141bc0940
-namespace f4m_141bc0940 {
-void FUN_141bc0520();
-
-void FUN_141bc0940(void)
+namespace CreateNS_NiDefaultAVObjectPalette {
+// src: PC_PDB_2019 0x141bc0940
+NiObject* Create()
 {
-    FUN_141bc0520();
-    return;
+    return NiDefaultAVObjectPalette::CreateObject();
 }
-}   // namespace f4m_141bc0940
+}
 
 // @f4 0x141bc0950
 namespace f4m_141bc0950 {

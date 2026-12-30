@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hkgpMesh.h"
 
 // @f4 0x14194aa10
 namespace f4m_14194aa10 {
@@ -64,21 +65,11 @@ hkSimdFloat32 hkgpMesh::squaredDistanceToPoint(const hkVector4f& x, hkVector4f& 
 }   // namespace f4m_14194aa10
 
 // @f4 0x14194ab00
-namespace f4m_14194ab00 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14194ab00
+hkgpConvexHull* hkgpMesh::getConvexHull() const
 {
-    uint8_t pad0[0x80];
-    void* m80; // +0x80
-};
-
-
-void* FUN_14194ab00(Object* apArg1)
-{
-    return apArg1->m80;
+    return m_convexHull;
 }
-}   // namespace f4m_14194ab00
 
 // @f4 0x14194ab10
 namespace f4m_14194ab10 {

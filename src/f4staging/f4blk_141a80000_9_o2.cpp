@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpConstraint.h"
+#include "hkpConstraintData.h"
 #include "havok_base.h"
 
 // @f4 0x141a89060
@@ -439,9 +441,17 @@ void* FUN_141a89500(unsigned __int64 size, void* p)
 
 // @f4 0x141a89510
 namespace f4m_141a89510 {
-extern unsigned char DAT_145b0ba80[];
+class hkClass;
 
-void* FUN_141a89510()
+extern const hkClass DAT_145b0ba80;   // hkAabb16Class
+
+struct hkAabb16
+{
+    static const hkClass& staticClass();
+};
+
+// src: PC_PDB_2019 0x141a89510
+const hkClass& hkAabb16::staticClass()
 {
     return DAT_145b0ba80;
 }
@@ -455,24 +465,22 @@ void FUN_141a89520()
 }   // namespace f4m_141a89520
 
 // @f4 0x141a89530
-namespace f4m_141a89530 {
-extern unsigned char DAT_145b0bad0[];
+extern const hkClass DAT_145b0bad0;   // hkpConstraintDataClass
 
-void* FUN_141a89530()
+// src: PC_PDB_2019 0x141a89530
+const hkClass& hkpConstraintData::staticClass()
 {
     return DAT_145b0bad0;
 }
-}   // namespace f4m_141a89530
 
 // @f4 0x141a89540
-namespace f4m_141a89540 {
-extern unsigned char DAT_145b0bb20[];
+extern const hkClass DAT_145b0bb20;   // hknpConstraintClass
 
-void* FUN_141a89540()
+// src: PC_PDB_2019 0x141a89540
+const hkClass& hknpConstraint::staticClass()
 {
     return DAT_145b0bb20;
 }
-}   // namespace f4m_141a89540
 
 // @f4 0x141a89550
 namespace f4m_141a89550 {

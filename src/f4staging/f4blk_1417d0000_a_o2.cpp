@@ -1,6 +1,12 @@
 // src/f4staging/f4blk_1417d0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkDataArrayNative.h"
+#include "hkDataClassImpl.h"
+#include "hkDataClassNative.h"
+#include "hkPlanarPrelude.h"
+#include "hkTypeManager.h"
+#include "hkVariantDataUtil.h"
 
 
 // @f4 0x1417da270
@@ -816,22 +822,11 @@ void Obj_1417da9e0::FUN_1417da9e0()
 }   // namespace f4m_1417da9e0
 
 // @f4 0x1417da9f0
-namespace f4m_1417da9f0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1417da9f0
+void hkDataClassNative::fillMemberInfo(const hkClassMember& mem, hkDataClass_MemberInfo& info) const
 {
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-void FUN_1417d9ad0(Object*, void*, void*, void*);
-
-void FUN_1417da9f0(Object* apArg1, void* apArg2, void* apArg3)
-{
-    FUN_1417d9ad0(apArg1, apArg1->m18, apArg2, apArg3);
+    _fillMemberInfo(this, m_world, mem, info);
 }
-}   // namespace f4m_1417da9f0
 
 // @f4 0x1417daa00
 namespace f4m_1417daa00 {
@@ -1325,46 +1320,21 @@ void* FUN_1417dadc0(Object* apArg1)
 }   // namespace f4m_1417dadc0
 
 // @f4 0x1417dae20
-namespace f4m_1417dae20 {
-struct Object_1417dae20
+// src: PC_PDB_2019 0x1417dae20
+int hkDataArrayNative::getSize() const
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
-};
-
-uint32_t FUN_141932fa0(void* obj);
-
-uint32_t FUN_1417dae20(Object_1417dae20* obj)
-{
-    void* other = obj->unk48;
+    void* other = m_arrayObject;
     if (other != 0)
-        return FUN_141932fa0(other);
-    return obj->unk20;
+        return hkVariantDataUtil::getArraySize(other);
+    return m_arraySize;
 }
-}   // namespace f4m_1417dae20
 
 // @f4 0x1417dae40
-namespace f4m_1417dae40 {
-struct Obj_1417dae40
+// src: PC_PDB_2019 0x1417dae40
+hkTypeManager::Type* hkDataArrayNative::getType() const
 {
-    char pad[56];
-    __int64 f;
-};
-
-__int64 FUN_1417dae40(Obj_1417dae40* p)
-{
-    return p->f;
+    return m_dataType;
 }
-}   // namespace f4m_1417dae40
 
 // @f4 0x1417dae50
 namespace f4m_1417dae50 {
@@ -1382,21 +1352,11 @@ class hkTypeManager & hkDataWorldNative::getTypeManager()
 }   // namespace f4m_1417dae50
 
 // @f4 0x1417dae60
-namespace f4m_1417dae60 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1417dae60
+int hkDataArrayNative::getUnderlyingIntegerSize() const
 {
-    uint8_t pad0[0x28];
-    int m28; // +0x28
-};
-
-
-int FUN_1417dae60(Object* apArg1)
-{
-    return (((unsigned int)(apArg1->m28 - 9)) > 1 ? 4 : 8);
+    return (((unsigned int)(m_nativeType - 9)) > 1 ? 4 : 8);
 }
-}   // namespace f4m_1417dae60
 
 // @f4 0x1417dae80
 namespace f4m_1417dae80 {

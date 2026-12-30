@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142360000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_TreeCacheNode.h"
 
 
 // @f4 0x142364920
@@ -49,12 +50,14 @@ void FUN_142364920(Object* object)
 }   // namespace f4m_142364920
 
 // @f4 0x142364960
-namespace f4m_142364960 {
-// Does nothing (an empty override or callback).
-void FUN_142364960()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142364960
+void TreeCacheNode::forceUpdateImages()
 {
 }
-}   // namespace f4m_142364960
+}
+}
 
 // @f4 0x142364970
 namespace f4m_142364970 {
@@ -246,12 +249,14 @@ void Owner_142364ad0::FUN_142364ad0(uint32_t mask)
 }   // namespace f4m_142364ad0
 
 // @f4 0x142364b40
-namespace f4m_142364b40 {
-// Does nothing (an empty override or callback).
-void FUN_142364b40()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142364b40
+void TreeCacheNode::propagate3DFlag(unsigned int parent3D)
 {
 }
-}   // namespace f4m_142364b40
+}
+}
 
 // @f4 0x142364b50
 namespace f4m_142364b50 {
@@ -1150,19 +1155,15 @@ void TreeCacheContainer::propagateMaskFlag(unsigned int partOfMask) // src: PC_P
 }   // namespace f4m_142364ca0
 
 // @f4 0x142364d10
-namespace f4m_142364d10 {
-// The object holding the flags word at +0x4a.  src: reasoned name
-struct FlagsObject {
-    char pad00[0x4a];
-    uint16_t flags;   // +0x4a
-};
-
-// Replaces the low flag bits while keeping the rest.
-void FUN_142364d10(FlagsObject* self, uint16_t value)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142364d10
+void TreeCacheNode::propagateMaskFlag(unsigned int partOfMask)
 {
-    self->flags = (self->flags & 0xffbf) | value;
+    Flags = (Flags & 0xffbf) | partOfMask;
 }
-}   // namespace f4m_142364d10
+}
+}
 
 // @f4 0x142364d20
 namespace f4m_142364d20 {

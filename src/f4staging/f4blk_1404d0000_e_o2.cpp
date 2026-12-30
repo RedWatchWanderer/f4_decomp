@@ -6,6 +6,19 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "AttackData.h"
+#include "BGSAttackData.h"
+#include "BGSMod_Template_Item.h"
+#include "BGSRelationship.h"
+#include "BGSVisitProceduresCheckGuardWarnTarget.h"
+#include "DetectionLevels.h"
+#include "DetectionState.h"
+#include "HitData.h"
+#include "PipboyRadioController.h"
+#include "TESCameraState.h"
+#include "TESCustomPackageData.h"
+#include "TESObjectWEAP.h"
+#include "VATS.h"
 
 // @f4 0x1404de1a0
 namespace f4m_1404de1a0 {
@@ -284,16 +297,14 @@ bool StateOwner::FUN_1404de700()
 }   // namespace f4m_1404de700
 
 // @f4 0x1404de720
-namespace f4m_1404de720 {
-// Reasoned: whether a value is in 5..7.
-bool FUN_1404de720(int32_t value)
+// src: PC_PDB_2019 0x1404de720
+bool TESObjectWEAP::IsTwoHandedWeapon(WEAPON_TYPE aeType)
 {
     bool result = false;
-    if (value >= 5 && value <= 7)
+    if (aeType >= 5 && aeType <= 7)
         result = true;
     return result;
 }
-}   // namespace f4m_1404de720
 
 // @f4 0x1404de740
 namespace f4m_1404de740 {
@@ -323,51 +334,30 @@ void* FUN_1404de780(UnkObject* self) {
 }   // namespace f4m_1404de780
 
 // @f4 0x1404de790
-namespace f4m_1404de790 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_1404de790(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x1404de790
+const BGSAssociationType* BGSRelationship::QAssociationType() const
+{
+    return pAssocType;
 }
-}   // namespace f4m_1404de790
 
 // @f4 0x1404de7a0
-namespace f4m_1404de7a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-};
-
-void* FUN_1404de7a0(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x1404de7a0
+BGSKeyword* BGSAttackData::QAttackType() const
+{
+    return Data.pAttackType;
 }
-}   // namespace f4m_1404de7a0
 
 // @f4 0x1404de7b0
-namespace f4m_1404de7b0 {
-// src: reasoned name
+class BSFixedString;
+extern const BSFixedString DAT_1458d4e50;   // FixedStrings::strBip01Spine
 
-extern unsigned char DAT_1458d4e50[];
-
-void* FUN_1404de7b0()
+namespace FixedStrings {
+// src: PC_PDB_2019 0x1404de7b0
+const BSFixedString& QBip01Spine()
 {
     return DAT_1458d4e50;
 }
-}   // namespace f4m_1404de7b0
+}
 
 // @f4 0x1404de7c0
 namespace f4m_1404de7c0 {
@@ -852,38 +842,57 @@ void* FUN_1404de840()
 
 // @f4 0x1404de860
 namespace f4m_1404de860 {
-struct Obj {
-    char m_pad_0x0[0xd18];
-    void* m_value;
+class EffectSetting;
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    EffectSetting* QCurrentAlchemyEffect() const;
+
+    char pad08[0xd10];
+    EffectSetting* pCurrentAlchemyEffect;   // 0xD18
 };
 
-void* FUN_1404de860(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1404de860
+EffectSetting* PlayerCharacter::QCurrentAlchemyEffect() const
+{
+    return pCurrentAlchemyEffect;
+}
 }   // namespace f4m_1404de860
 
 // @f4 0x1404de870
 namespace f4m_1404de870 {
-struct Flags
+class PlayerCharacter
 {
-	char pad00[0xdff];
-	unsigned char ucLow : 3;
-	unsigned char ucField : 1;
+public:
+    virtual ~PlayerCharacter();
+    bool QCurrentAlchemyIsPoison() const;
+
+    char pad08[0xdf7];
+    bool bTarget3DDistant : 1;   // 0xDFF
+    bool bPlayerInCombat : 1;
+    bool bAttemptedYieldInCurrentCombat : 1;
+    bool bCurrentAlchemyIsPoison : 1;
+    bool bPositioning : 1;
+    bool bCrimeReporting : 1;
+    bool bHealthTutorialShown : 1;
+    bool bMagickaTutorialShown : 1;
 };
 
-bool FUN_1404de870(const Flags* apThis)
+// src: PC_PDB_2019 0x1404de870
+bool PlayerCharacter::QCurrentAlchemyIsPoison() const
 {
-	return apThis->ucField;
+    return bCurrentAlchemyIsPoison;
 }
 }   // namespace f4m_1404de870
 
 // @f4 0x1404de880
-namespace f4m_1404de880 {
-struct Obj {
-    char m_pad[0xd0];
-    int m_value;
-};
-
-int FUN_1404de880(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404de880
+// src: PC_PDB_2019 0x1404de880
+BGSBodyPartDefs::LIMB_ENUM HitData::QDamageLimb() const
+{
+    return eDamageLimb;
+}
 
 // @f4 0x1404de890
 namespace f4m_1404de890 {
@@ -953,16 +962,11 @@ bool FUN_1404de8c0_Object::FUN_1404de8c0(const FUN_1404de8c0_Other* other) const
 }   // namespace f4m_1404de8c0
 
 // @f4 0x1404de8e0
-namespace f4m_1404de8e0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1404de8e0 {
-    uint8_t unknown0[32];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1404de8e0(Owner_1404de8e0* p) { return p->value; }
-}   // namespace f4m_1404de8e0
+// src: PC_PDB_2019 0x1404de8e0
+unsigned int TESCameraState::QID()
+{
+    return uiID;
+}
 
 // @f4 0x1404de8f0
 namespace f4m_1404de8f0 {
@@ -1055,22 +1059,15 @@ bool FUN_1404de970(const unsigned int* value)
 }   // namespace f4m_1404de970
 
 // @f4 0x1404de980
-namespace f4m_1404de980 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint8_t unk34;
-};
-
-unsigned int FUN_1404de980(UnkObject* self) {
-    return self->unk34;
+namespace BGSMod {
+namespace Template {
+// src: PC_PDB_2019 0x1404de980
+unsigned char Item::QKeywordCount() const
+{
+    return cKeywords;
 }
-}   // namespace f4m_1404de980
+}
+}
 
 // @f4 0x1404de990
 namespace f4m_1404de990 {
@@ -1321,14 +1318,11 @@ float GetValue(Source* self) {
 }   // namespace f4m_1404dea00
 
 // @f4 0x1404dea30
-namespace f4m_1404dea30 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    float m_value;
-};
-
-float FUN_1404dea30(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404dea30
+// src: PC_PDB_2019 0x1404dea30
+float VATS::QPlaybackTimer() const
+{
+    return fVATSPlaybackTimer;
+}
 
 // @f4 0x1404dea40
 namespace f4m_1404dea40 {
@@ -1486,28 +1480,18 @@ Obj* FUN_1404dea50(Obj* self) { return (Obj*)((char*)self + 0x1ac); }
 }   // namespace f4m_1404dea50
 
 // @f4 0x1404dea60
-namespace f4m_1404dea60 {
-struct UnkObject {
-    float unk00;
-};
-
-float FUN_1404dea60(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x1404dea60
+float PipboyRadioController::QRadioTargetFreq()
+{
+    return fChaseStation;
 }
-}   // namespace f4m_1404dea60
 
 // @f4 0x1404dea70
-namespace f4m_1404dea70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int FUN_1404dea70(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1404dea70
+const bool BGSVisitProceduresCheckGuardWarnTarget::QResult() const
+{
+    return bResult;
 }
-}   // namespace f4m_1404dea70
 
 // @f4 0x1404dea80
 namespace f4m_1404dea80 {
@@ -1539,55 +1523,25 @@ bool Object_1404dea90::FUN_1404dea90() const
 }   // namespace f4m_1404dea90
 
 // @f4 0x1404deaa0
-namespace f4m_1404deaa0 {
-struct UnkObject {
-    uint16_t unk00;
-    int16_t unk02;
-};
-
-int FUN_1404deaa0(UnkObject* self) {
-    return self->unk02;
+// src: PC_PDB_2019 0x1404deaa0
+int DetectionLevels::QSoundDetectionLevel() const
+{
+    return sSoundLevel;
 }
-}   // namespace f4m_1404deaa0
 
 // @f4 0x1404deab0
-namespace f4m_1404deab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    uint16_t unk4C;
-    int16_t unk4E;
-};
-
-int FUN_1404deab0(UnkObject* self) {
-    return self->unk4E;
+// src: PC_PDB_2019 0x1404deab0
+int DetectionState::QSoundDetectionLevel() const
+{
+    return DetectionLevel.sSoundLevel;
 }
-}   // namespace f4m_1404deab0
 
 // @f4 0x1404deac0
-namespace f4m_1404deac0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_1404deac0(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x1404deac0
+const TESPackage* TESCustomPackageData::QTemplateParent() const
+{
+    return pTemplateParent;
 }
-}   // namespace f4m_1404deac0
 
 // @f4 0x1404dead0
 namespace f4m_1404dead0 {
@@ -1759,39 +1713,18 @@ unsigned char FUN_1404deaf0(const Record_1404deaf0* record)
 }   // namespace f4m_1404deaf0
 
 // @f4 0x1404deb00
-namespace f4m_1404deb00 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1404deb00 {
-    int16_t value;
-};
-
-// Reads the object's signed 16-bit field.
-int FUN_1404deb00(Owner_1404deb00* p)
+// src: PC_PDB_2019 0x1404deb00
+int DetectionLevels::QVisualDetectionLevel() const
 {
-    return p->value;
+    return sVisualLevel;
 }
-}   // namespace f4m_1404deb00
 
 // @f4 0x1404deb10
-namespace f4m_1404deb10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    int16_t unk4C;
-};
-
-int FUN_1404deb10(UnkObject* self) {
-    return self->unk4C;
+// src: PC_PDB_2019 0x1404deb10
+int DetectionState::QVisualDetectionLevel() const
+{
+    return DetectionLevel.sVisualLevel;
 }
-}   // namespace f4m_1404deb10
 
 // @f4 0x1404deb20
 namespace f4m_1404deb20 {
@@ -1803,133 +1736,26 @@ float FUN_1404deb20(const void* self)
 
 // @f4 0x1404deb30
 namespace f4m_1404deb30 {
-// FUN_1404deb30: the pointer at +0x3A0 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_1404deb30 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
-    uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
-    uint64_t unk378;  // 378
-    uint64_t unk380;  // 380
-    uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
-    uint64_t unk398;  // 398
-    void*    value;  // 3A0
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_1404deb30* FUN_14006b1f0();
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x3A0];
+    ActorValueInfo* pWORKSHOP_PLAYER_OWNED;
 
-void* FUN_1404deb30()
+    static const ActorValueInfo& QWORKSHOP_PLAYER_OWNED();
+};
+
+// src: PC_PDB_2019 0x1404deb30
+const ActorValueInfo& ActorValue::QWORKSHOP_PLAYER_OWNED()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pWORKSHOP_PLAYER_OWNED;
 }
 }   // namespace f4m_1404deb30
 

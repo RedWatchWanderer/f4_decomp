@@ -2,18 +2,21 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiPSysGravityFieldModifier.h"
+#include "NiPSysGravityModifier.h"
+#include "NiPSysGravityStrengthCtlr.h"
+#include "NiPSysGrowFadeModifier.h"
+#include "NiPSysModifier.h"
+#include "NiPSysModifierFloatCtlr.h"
 
 // @f4 0x141c733e0
-namespace f4m_141c733e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c72980();
-
-void FUN_141c733e0(void)
+namespace CreateNS_NiPSysGravityFieldModifier {
+// src: PC_PDB_2019 0x141c733e0
+NiObject* Create()
 {
-    FUN_141c72980();
-    return;
+    return NiPSysGravityFieldModifier::CreateObject();
 }
-}   // namespace f4m_141c733e0
+}
 
 // @f4 0x141c73400
 namespace f4m_141c73400 {
@@ -107,59 +110,39 @@ NiObject* FUN_141c73510(NiPSysGravityStrengthCtlr* self, NiCloningProcess* cloni
 }   // namespace f4m_141c73510
 
 // @f4 0x141c735f0
-namespace f4m_141c735f0 {
-void FUN_141c7fed0();
-
-void FUN_141c735f0(void)
+// src: PC_PDB_2019 0x141c735f0
+void NiPSysGravityStrengthCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c735f0
 
 // @f4 0x141c73600
-namespace f4m_141c73600 {
-void FUN_141c7ff10();
-
-void FUN_141c73600(void)
+// src: PC_PDB_2019 0x141c73600
+void NiPSysGravityStrengthCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c73600
 
 // @f4 0x141c73610
-namespace f4m_141c73610 {
-void FUN_141c7ffc0();
-
-void FUN_141c73610(void)
+// src: PC_PDB_2019 0x141c73610
+bool NiPSysGravityStrengthCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c73610
 
 // @f4 0x141c73620
-namespace f4m_141c73620 {
-void FUN_141c7ffd0();
-
-void FUN_141c73620(void)
+// src: PC_PDB_2019 0x141c73620
+void NiPSysGravityStrengthCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c73620
 
 // @f4 0x141c73630
-namespace f4m_141c73630 {
-void FUN_141c7ffe0();
-
-void FUN_141c73630(void)
+// src: PC_PDB_2019 0x141c73630
+bool NiPSysGravityStrengthCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c73630
 
 // @f4 0x141c736f0
 namespace f4m_141c736f0 {
@@ -286,15 +269,13 @@ void FUN_141c73800(void *object, float value) {
 }   // namespace f4m_141c73800
 
 // @f4 0x141c73810
-namespace f4m_141c73810 {
-void FUN_141c73640();
-
-void FUN_141c73810(void)
+namespace CreateNS_NiPSysGravityStrengthCtlr {
+// src: PC_PDB_2019 0x141c73810
+NiObject* Create()
 {
-    FUN_141c73640();
-    return;
+    return NiPSysGravityStrengthCtlr::CreateObject();
 }
-}   // namespace f4m_141c73810
+}
 
 // @f4 0x141c73820
 namespace f4m_141c73820 {
@@ -348,32 +329,18 @@ const NiRTTI* NiPSysGravityStrengthCtlr::GetRTTI() const
 }   // namespace f4m_141c73890
 
 // @f4 0x141c738a0
-namespace f4m_141c738a0 {
-struct Self141c738a0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x48
-float FUN_141c738a0(Self141c738a0* self)
+// src: PC_PDB_2019 0x141c738a0
+float NiPSysGravityModifier::GetStrength() const
 {
-    return self->value;
+    return m_fStrength;
 }
-}   // namespace f4m_141c738a0
 
 // @f4 0x141c738b0
-namespace f4m_141c738b0 {
-struct Self141c738b0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x48
-void FUN_141c738b0(Self141c738b0* self, float value)
+// src: PC_PDB_2019 0x141c738b0
+void NiPSysGravityModifier::SetStrength(float fStrength)
 {
-    self->value = value;
+    m_fStrength = fStrength;
 }
-}   // namespace f4m_141c738b0
 
 // @f4 0x141c739c0
 namespace f4m_141c739c0 {
@@ -474,26 +441,18 @@ void FUN_141c73a10(NiPSysGrowFadeModifier* self, NiStream* stream)
 }   // namespace f4m_141c73a10
 
 // @f4 0x141c73ae0
-namespace f4m_141c73ae0 {
-void FUN_141c64ee0();
-
-void FUN_141c73ae0(void)
+// src: PC_PDB_2019 0x141c73ae0
+void NiPSysGrowFadeModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c73ae0
 
 // @f4 0x141c73af0
-namespace f4m_141c73af0 {
-void FUN_141c64f10();
-
-void FUN_141c73af0(void)
+// src: PC_PDB_2019 0x141c73af0
+bool NiPSysGrowFadeModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c73af0
 
 // @f4 0x141c73b00
 namespace f4m_141c73b00 {
@@ -635,16 +594,13 @@ Object* FUN_141c73e70(Object* apThis)
 }   // namespace f4m_141c73e70
 
 // @f4 0x141c73eb0
-namespace f4m_141c73eb0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c73c40();
-
-void FUN_141c73eb0(void)
+namespace CreateNS_NiPSysGrowFadeModifier {
+// src: PC_PDB_2019 0x141c73eb0
+NiObject* Create()
 {
-    FUN_141c73c40();
-    return;
+    return NiPSysGrowFadeModifier::CreateObject();
 }
-}   // namespace f4m_141c73eb0
+}
 
 // @f4 0x141c73ed0
 namespace f4m_141c73ed0 {

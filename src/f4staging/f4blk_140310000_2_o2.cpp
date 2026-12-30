@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include <stdint.h>
+#include "EffectShaderData.h"
+#include "TESEffectShader.h"
 
 // @f4 0x140312270
 namespace f4m_140312270 {
@@ -115,48 +117,24 @@ float EvaluateSecondarySineWave(const void *object, float phase) {
 }   // namespace f4m_140312490
 
 // @f4 0x1403124c0
-namespace f4m_1403124c0 {
-struct Bounds_1403124c0
+// src: PC_PDB_2019 0x1403124c0
+float TESEffectShader::GetFullEffectTime() const
 {
-    char pad00[0x60];
-    float minX;      
-    float minY;      
-    float minZ;      
-    char pad6c[0x1c];
-    float maxX;      
-    float maxY;      
-    float maxZ;      
-};
-
-float FUN_1403124c0(const Bounds_1403124c0* bounds)
-{
-    float maxSum = bounds->maxY + bounds->maxX + bounds->maxZ;
-    float minSum = bounds->minY + bounds->minX + bounds->minZ;
+    float maxSum = Data.fEdgeAlphaFullTime + Data.fEdgeAlphaFadeInTime + Data.fEdgeAlphaFadeOutTime;
+    float minSum = Data.fFillAlphaFullTime + Data.fFillAlphaFadeInTime + Data.fFillAlphaFadeOutTime;
     if (maxSum > minSum)
         return maxSum;
     return minSum;
 }
-}   // namespace f4m_1403124c0
 
 // @f4 0x140312500
-namespace f4m_140312500 {
-struct Bounds140312500 {
-    uint8_t unk00[0x60];
-    float x60;
-    float y64;
-    uint8_t unk68[0x20];
-    float x88;
-    float y8C;
-};
-
-// The larger of the two sums.
-float FUN_140312500(Bounds140312500* bounds)
+// src: PC_PDB_2019 0x140312500
+float TESEffectShader::GetFadeInTime() const
 {
-    float second = bounds->y8C + bounds->x88;
-    float first = bounds->y64 + bounds->x60;
+    float second = Data.fEdgeAlphaFullTime + Data.fEdgeAlphaFadeInTime;
+    float first = Data.fFillAlphaFullTime + Data.fFillAlphaFadeInTime;
     return second > first ? second : first;
 }
-}   // namespace f4m_140312500
 
 // @f4 0x140312530
 namespace f4m_140312530 {

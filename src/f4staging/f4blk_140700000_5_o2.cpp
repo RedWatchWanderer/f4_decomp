@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BGSVisitProceduresInitActorLocation.h"
+#include "PACKAGE_DATA.h"
+#include "PathingRequestFly.h"
+#include "TESPackage.h"
 
 // @f4 0x140705010
 namespace f4m_140705010 {
@@ -556,22 +560,11 @@ void FUN_1407055e0(void*, IProcedure* product)
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140705600
-namespace f4m_140705600 {
-// Stand-in for the object whose flags word sits at +0x20.
-struct Unk705600 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    unsigned int unk20;
-};
-
-// src: reasoned name - returns bit 1 of the flags word at +0x20.
-bool FUN_140705600(Unk705600* obj)
+// src: PC_PDB_2019 0x140705600
+bool TESPackage::GetMustReachLocation() const
 {
-    return ((obj->unk20 >> 1) & 1) ? true : false;
+    return ((PackData.iPackFlags >> 1) & 1) ? true : false;
 }
-}   // namespace f4m_140705600
 
 // @f4 0x140705610
 namespace f4m_140705610 {
@@ -718,31 +711,18 @@ void FUN_1407056d0(void* self, float value)
 }   // namespace f4m_1407056d0
 
 // @f4 0x1407056e0
-namespace f4m_1407056e0 {
-// Stand-in for the object whose byte field at 0x1d is written.
-struct UnkObject_1407056e0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1c;
-    uint8_t unk1d;
-};
-
-void FUN_1407056e0(UnkObject_1407056e0* self, char value) {
-    self->unk1d = value;
+// src: PC_PDB_2019 0x1407056e0
+void BGSVisitProceduresInitActorLocation::SetRandomizeLocationAtPerimeter(bool abRandomize)
+{
+    bRandomizeLocationAtPerimeter = abRandomize;
 }
-}   // namespace f4m_1407056e0
 
 // @f4 0x1407056f0
-namespace f4m_1407056f0 {
-struct Obj {
-    char m_pad[0x15c];
-    unsigned char m_value;
-};
-
-void FUN_1407056f0(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1407056f0
+// src: PC_PDB_2019 0x1407056f0
+void PathingRequestFly::SetUseHeightOffset(bool abUseOffset)
+{
+    bUseHeightOffset = abUseOffset;
+}
 
 // @f4 0x140705700
 namespace f4m_140705700 {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "bhkBipedOrientationController.h"
 
 // @f4 0x141dd5050
 namespace f4m_141dd5050 {
@@ -900,33 +901,23 @@ void FUN_141dd5d80(Object* apThis)
 }   // namespace f4m_141dd5d80
 
 // @f4 0x141dd5e30
-namespace f4m_141dd5e30 {
-class bhkBipedOrientationController;
-
-// src: RTTI (slot 2 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dd5e30(bhkBipedOrientationController* object)
+// src: PC_PDB_2019 0x141dd5e30
+void bhkBipedOrientationController::UpdateSupportQueryLocationsImpl(bhkCharacterController&)
 {
 }
-}   // namespace f4m_141dd5e30
 
 // @f4 0x141dd5e40
-namespace f4m_141dd5e40 {
-class bhkBipedOrientationController;
-
-// src: RTTI (slot 3 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dd5e40(bhkBipedOrientationController* object)
+// src: PC_PDB_2019 0x141dd5e40
+void bhkBipedOrientationController::AddToClosestSupportImpl(const hkVector4f&)
 {
 }
-}   // namespace f4m_141dd5e40
 
 // @f4 0x141dd5e50
-namespace f4m_141dd5e50 {
-// Always returns -1.
-int32_t FUN_141dd5e50()
+// src: PC_PDB_2019 0x141dd5e50
+int bhkBipedOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterController&, const hkVector4f&, hkVector4f&)
 {
     return -1;
 }
-}   // namespace f4m_141dd5e50
 
 // @f4 0x141dd5e60
 namespace f4m_141dd5e60 {
@@ -1060,21 +1051,16 @@ void bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterCon
 }   // namespace f4m_141dd5e60
 
 // @f4 0x141dd5f30
-namespace f4m_141dd5f30 {
-class bhkBipedOrientationController;
-
-// src: RTTI (slot 6 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dd5f30(bhkBipedOrientationController* object)
+// src: PC_PDB_2019 0x141dd5f30
+void bhkBipedOrientationController::ApplyRotationForBumpedCharacterImpl(
+    bhkCharacterController&, const hkContactPoint&, bhkCharacterController&)
 {
 }
-}   // namespace f4m_141dd5f30
 
 // @f4 0x141dd5f40
-namespace f4m_141dd5f40 {
-class bhkBipedOrientationController;
-
-bool FUN_141dd5f40(const bhkBipedOrientationController*)
+// src: PC_PDB_2019 0x141dd5f40
+bool bhkBipedOrientationController::IsContactPointTooHighImpl(bhkCharacterController&, float, float, int, bool&)
 {
     return true;
 }
-}   // namespace f4m_141dd5f40
+

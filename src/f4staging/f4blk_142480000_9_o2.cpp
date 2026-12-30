@@ -371,17 +371,19 @@ void Record_1424892e0::FUN_1424892e0(const Record_1424892e0* other)
 
 // @f4 0x1424893c0
 namespace f4m_1424893c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
+class BSPathingLocation
+{
+public:
+    void SetTriangleIndex(unsigned short aiTriIndex);
+
+    char pad00[0x28];
+    unsigned short usTriangle;   // 0x28
 };
 
-void FUN_1424893c0(UnkObject* self, uint16_t value) {
-    self->unk28 = value;
+// src: PC_PDB_2019 0x1424893c0
+void BSPathingLocation::SetTriangleIndex(unsigned short aiTriIndex)
+{
+    usTriangle = aiTriIndex;
 }
 }   // namespace f4m_1424893c0
 

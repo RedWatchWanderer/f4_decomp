@@ -261,14 +261,15 @@ uint32_t GetLocalizedTextLength(const BSFixedStringCS& text)
 }   // namespace f4m_1401b38d0
 
 // @f4 0x1401b3ba0
-namespace f4m_1401b3ba0 {
-extern unsigned char DAT_1458d4ad0;
+extern bool DAT_1458d4ad0;   // bDelocalizedSave
 
-void FUN_1401b3ba0()
+namespace BGSLocalizedStrings {
+// src: PC_PDB_2019 0x1401b3ba0
+void InitSDM()
 {
-    DAT_1458d4ad0 = 0;
+    DAT_1458d4ad0 = false;
 }
-}   // namespace f4m_1401b3ba0
+}
 
 // @f4 0x1401b3bb0
 namespace f4m_1401b3bb0 {

@@ -7,31 +7,26 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BGSModelMaterialSwap.h"
+#include "BGSNativeTerminalForm.h"
+#include "BGSPreviewTransform.h"
+#include "BGSPropertySheet.h"
+#include "BSShaderProperty.h"
+#include "NiRTTI.h"
 
 // @f4 0x140054060
-namespace f4m_140054060 {
-class BGSModelMaterialSwap;
-
-BGSModelMaterialSwap* FUN_140054060(BGSModelMaterialSwap* self)
+// src: PC_PDB_2019 0x140054060
+BGSModelMaterialSwap* BGSModelMaterialSwap::GetAsModelMaterialSwap()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_140054060
 
 // @f4 0x140054070
-namespace f4m_140054070 {
-struct Object_140054070
+// src: PC_PDB_2019 0x140054070
+const NiRTTI* NiRTTI::GetBaseRTTI() const
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
-};
-
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140054070(const Object_140054070* object)
-{
-    return object->value;
+    return m_pkBaseRTTI;
 }
-}   // namespace f4m_140054070
 
 // @f4 0x140054080
 namespace f4m_140054080 {
@@ -93,19 +88,11 @@ unsigned char FUN_1400540d0(const Record_1400540d0* record)
 }   // namespace f4m_1400540d0
 
 // @f4 0x1400540e0
-namespace f4m_1400540e0 {
-struct Object_1400540e0
+// src: PC_PDB_2019 0x1400540e0
+BSShaderMaterial* BSShaderProperty::GetWritableMaterial()
 {
-    uint8_t unk00[0x58];
-    uint64_t value; // 0x58
-};
-
-// Returns the 64-bit field at offset 0x58.
-uint64_t FUN_1400540e0(const Object_1400540e0* object)
-{
-    return object->value;
+    return pMaterial;
 }
-}   // namespace f4m_1400540e0
 
 // @f4 0x1400540f0
 namespace f4m_1400540f0 {
@@ -473,12 +460,11 @@ void FUN_1400544f0(__int64 a0)
 }   // namespace f4m_1400544f0
 
 // @f4 0x140054500
-namespace f4m_140054500 {
-void FUN_140054500(void* rcx)
+// src: PC_PDB_2019 0x140054500
+void BGSNativeTerminalForm::ClearDataComponent()
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    pTerminal = NULL;
 }
-}   // namespace f4m_140054500
 
 // @f4 0x140054510
 namespace f4m_140054510 {
@@ -748,14 +734,11 @@ BaseFormComponent* FUN_140054980(BaseFormComponent* object, unsigned int flags)
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1400549d0
-namespace f4m_1400549d0 {
-class BGSNativeTerminalForm;
-
-unsigned int FUN_1400549d0(const BGSNativeTerminalForm*)
+// src: PC_PDB_2019 0x1400549d0
+unsigned int BGSNativeTerminalForm::GetFormComponentType() const
 {
     return 0x52544e43u;
 }
-}   // namespace f4m_1400549d0
 
 // @f4 0x1400549e0
 namespace f4m_1400549e0 {
@@ -776,20 +759,17 @@ BGSPreviewTransform::BGSPreviewTransform()
 }   // namespace f4m_1400549e0
 
 // @f4 0x140054a00
-namespace f4m_140054a00 {
-void FUN_140054a00(void* rcx)
+// src: PC_PDB_2019 0x140054a00
+void BGSPreviewTransform::InitializeDataComponent()
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    pTransform = NULL;
 }
-}   // namespace f4m_140054a00
 
 // @f4 0x140054a10
-namespace f4m_140054a10 {
-// Does nothing (an empty override or callback).
-void FUN_140054a10()
+// src: PC_PDB_2019 0x140054a10
+void BGSPreviewTransform::ClearDataComponent()
 {
 }
-}   // namespace f4m_140054a10
 
 // @f4 0x140054a20
 namespace f4m_140054a20 {
@@ -1003,37 +983,26 @@ BaseFormComponent* FUN_140054cb0(BaseFormComponent* object, unsigned int flags)
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x140054d00
-namespace f4m_140054d00 {
-// Does nothing (an empty override or callback).
-void FUN_140054d00()
+class BaseFormComponent;
+
+// src: PC_PDB_2019 0x140054d00
+void BGSPreviewTransform::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_140054d00
 
 // @f4 0x140054d10
-namespace f4m_140054d10 {
-class BGSPreviewTransform;
-
-unsigned int FUN_140054d10(const BGSPreviewTransform*)
+// src: PC_PDB_2019 0x140054d10
+unsigned int BGSPreviewTransform::GetFormComponentType() const
 {
     return 0x4e525450u;
 }
-}   // namespace f4m_140054d10
 
 // @f4 0x140054d20
-namespace f4m_140054d20 {
-struct Object_140054d20
+// src: PC_PDB_2019 0x140054d20
+BGSTransform* BGSPreviewTransform::QTransform() const
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
-};
-
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140054d20(const Object_140054d20* object)
-{
-    return object->value;
+    return pTransform;
 }
-}   // namespace f4m_140054d20
 
 // @f4 0x140054d30
 namespace f4m_140054d30 {
@@ -1084,12 +1053,10 @@ void FUN_140054d90(Object* apArg1)
 }   // namespace f4m_140054d90
 
 // @f4 0x140054da0
-namespace f4m_140054da0 {
-// Does nothing (an empty override or callback).
-void FUN_140054da0()
+// src: PC_PDB_2019 0x140054da0
+void BGSPropertySheet::InitializeDataComponent()
 {
 }
-}   // namespace f4m_140054da0
 
 // @f4 0x140054db0
 namespace f4m_140054db0 {
@@ -1246,19 +1213,17 @@ BGSPropertySheet* FUN_140054f70(BGSPropertySheet* self, uint32_t flags)
 }   // namespace f4m_140054f70
 
 // @f4 0x140054fe0
-namespace f4m_140054fe0 {
-// Does nothing (an empty override or callback).
-void FUN_140054fe0()
+class BaseFormComponent;
+
+// src: PC_PDB_2019 0x140054fe0
+void BGSPropertySheet::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_140054fe0
 
 // @f4 0x140054ff0
-namespace f4m_140054ff0 {
-class BGSPropertySheet;
-
-unsigned int FUN_140054ff0(const BGSPropertySheet*)
+// src: PC_PDB_2019 0x140054ff0
+unsigned int BGSPropertySheet::GetFormComponentType() const
 {
     return 0x53525043u;
 }
-}   // namespace f4m_140054ff0
+

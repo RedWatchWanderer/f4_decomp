@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "Scaleform_GFx_MovieDefImpl.h"
 
 // @f4 0x1420a2040
 namespace f4m_1420a2040 {
@@ -153,21 +154,15 @@ Object* FUN_1420a2090(void* apArg1, Object* apArg2)
 }   // namespace f4m_1420a2090
 
 // @f4 0x1420a20a0
-namespace f4m_1420a20a0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420a20a0
+unsigned int MovieDefImpl::BindTaskData::GetBindStateFlags() const
 {
-    uint8_t pad0[0xe0];
-    int me0; // +0xe0
-};
-
-
-int FUN_1420a20a0(Object* apArg1)
-{
-    return apArg1->me0 & 0xfffffff0;
+    return BindState & 0xfffffff0;
 }
-}   // namespace f4m_1420a20a0
+}
+}
 
 // @f4 0x1420a20b0
 namespace f4m_1420a20b0 {

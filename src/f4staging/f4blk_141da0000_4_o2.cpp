@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "bhkCharacterController.h"
+#include "bhkCharacterControllerCinfo.h"
 
 // @f4 0x141da4480
 namespace f4m_141da4480 {
@@ -183,67 +185,25 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_141da4ac0()
 }   // namespace f4m_141da4ac0
 
 // @f4 0x141da4ad0
-namespace f4m_141da4ad0 {
-// Unknown class; FUN_141da4ad0 returns the float stored at offset 0x20.  src: placeholder
-struct Unk_140563960
+// src: PC_PDB_2019 0x141da4ad0
+float bhkCharacterControllerCinfo::QAcrobatics() const
 {
-    int   unk00;
-    int   unk04;
-    int   unk08;
-    int   unk0C;
-    int   unk10;
-    int   unk14;
-    int   unk18;
-    int   unk1C;
-    float unk20;
-};
-
-float FUN_141da4ad0(Unk_140563960* object)
-{
-    return object->unk20;
+    return fAcrobatics;
 }
-}   // namespace f4m_141da4ad0
 
 // @f4 0x141da4ae0
-namespace f4m_141da4ae0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141da4ae0
+float bhkCharacterController::QActorHeight() const
 {
-    uint8_t pad0[0x348];
-    float m348; // +0x348
-};
-
-
-float FUN_141da4ae0(Object* apArg1)
-{
-    return apArg1->m348;
+    return fActorHeight;
 }
-}   // namespace f4m_141da4ae0
 
 // @f4 0x141da4af0
-namespace f4m_141da4af0 {
-struct Record_141da4af0
+// src: PC_PDB_2019 0x141da4af0
+float bhkCharacterControllerCinfo::QActorHeight() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    float value;
-};
-float FUN_141da4af0(const Record_141da4af0* record)
-{
-    return record->value;
+    return fActorHeight;
 }
-}   // namespace f4m_141da4af0
 
 // @f4 0x141da4b00
 namespace f4m_141da4b00 {
@@ -266,21 +226,11 @@ void* FUN_141da4b10()
 }   // namespace f4m_141da4b10
 
 // @f4 0x141da4b20
-namespace f4m_141da4b20 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141da4b20
+float bhkCharacterController::QBumpedForce() const
 {
-    uint8_t pad0[0x398];
-    float m398; // +0x398
-};
-
-
-float FUN_141da4b20(Object* apArg1)
-{
-    return apArg1->m398;
+    return fBumpedForce;
 }
-}   // namespace f4m_141da4b20
 
 // @f4 0x141da4b30
 namespace f4m_141da4b30 {
@@ -334,57 +284,28 @@ void * Object20::FUN_141da4b30()
 }   // namespace f4m_141da4b30
 
 // @f4 0x141da4b40
-namespace f4m_141da4b40 {
-extern unsigned int DAT_146543de8;
-unsigned int FUN_141da4b40()
+class bhkCharacterController;
+extern unsigned int DAT_146543de8;   // bhkCharacterController::uiBumperMaterialIDS
+
+// src: PC_PDB_2019 0x141da4b40
+unsigned int bhkCharacterController::QBumperMaterial()
 {
     return DAT_146543de8;
 }
-}   // namespace f4m_141da4b40
 
 // @f4 0x141da4b50
-namespace f4m_141da4b50 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141da4b50
+bool bhkCharacterControllerCinfo::QCalculateRotationCenter() const
 {
-    uint8_t pad0[0x97];
-    unsigned char m97; // +0x97
-};
-
-
-int FUN_141da4b50(Object* apArg1)
-{
-    return apArg1->m97;
+    return bCalculateRotationCenter;
 }
-}   // namespace f4m_141da4b50
 
 // @f4 0x141da4b60
-namespace f4m_141da4b60 {
-// Object whose stored float this getter returns; fields named at their offsets.
-struct Unk42B310 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float unk48;
-    float unk4c;
-    float unk50;
-};
-
-static_assert(offsetof(Unk42B310, unk50) == 0x50, "field offset");
-
-// Returns the float stored at offset 0x50.
-float FUN_141da4b60(const Unk42B310* obj)
+// src: PC_PDB_2019 0x141da4b60
+float bhkCharacterControllerCinfo::QCenter() const
 {
-    return obj->unk50;
+    return fCenter;
 }
-}   // namespace f4m_141da4b60
 
 // @f4 0x141da4b70
 namespace f4m_141da4b70 {

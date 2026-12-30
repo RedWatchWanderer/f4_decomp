@@ -4,19 +4,22 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+#include "Scaleform_Render_StrokePath.h"
+#include "Scaleform_Render_StrokeSorter.h"
+#include "Scaleform_Render_Stroker.h"
 
 // @f4 0x142386150
-namespace f4m_142386150 {
-struct PathBuilder;
-void FUN_142386330(PathBuilder* path, float x, float y, uint32_t command);
-
-void FUN_142386150(PathBuilder* path, float startX, float startY, float endX, float endY)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142386150
+void StrokeSorter::AddQuad(float x2, float y2, float x3, float y3)
 {
     const uint32_t lineCommand = 2;
-    FUN_142386330(path, startX, startY, lineCommand);
-    return FUN_142386330(path, endX, endY, lineCommand);
+    AddVertexNV(x2, y2, lineCommand);
+    AddVertexNV(x3, y3, lineCommand);
 }
-}   // namespace f4m_142386150
+}
+}
 
 // @f4 0x142386190
 namespace f4m_142386190 {
@@ -808,34 +811,26 @@ bool StrokePath::ClosePath()
 }   // namespace f4m_1423868f0
 
 // @f4 0x1423869a0
-namespace f4m_1423869a0 {
-// Does nothing (an empty override or callback).
-void FUN_1423869a0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423869a0
+void StrokeSorter::ClosePath()
 {
 }
-}   // namespace f4m_1423869a0
+}
+}
 
 // @f4 0x1423869b0
-namespace f4m_1423869b0 {
-struct Member10
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423869b0
+void Stroker::ClosePath()
 {
-	char data[0x44];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10 k10;
-	unsigned char u54;
-};
-void FUN_1423868f0(void* apThis);
-
-void FUN_1423869b0(Object* apThis)
-{
-	FUN_1423868f0(&apThis->k10);
-	apThis->u54 = 1;
+    Path.ClosePath();
+    Closed = true;
 }
-}   // namespace f4m_1423869b0
+}
+}
 
 // @f4 0x1423869e0
 namespace f4m_1423869e0 {
@@ -965,9 +960,12 @@ void StrokeSorter::FinalizePath(unsigned closeFlag, unsigned, bool, bool)
 }   // namespace f4m_142386a20
 
 // @f4 0x142386ac0
-namespace f4m_142386ac0 {
-// Does nothing (an empty override or callback).
-void FUN_142386ac0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142386ac0
+void Stroker::FinalizePath(unsigned int, unsigned int, bool, bool)
 {
 }
-}   // namespace f4m_142386ac0
+}
+}
+

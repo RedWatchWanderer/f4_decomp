@@ -6,12 +6,24 @@
 
 // @f4 0x1419996e0
 namespace f4m_1419996e0 {
-void FUN_1419996f0();
+class hknpMotionProperties;
+class hknpSimulationThreadContext;
+struct hknpSolverInfo;
+struct hknpSolverStep;
+class hknpSolverSumVelocity;
+class hknpSolverVelocity;
 
-void FUN_1419996e0(void)
+class hknpSolverIntegrator
 {
-    FUN_1419996f0();
-    return;
+public:
+    static void subIntegrateBatch(const hknpSimulationThreadContext* tl, const hknpSolverStep& solverStep, hknpSolverVelocity* solverVels, hknpSolverSumVelocity* sumVels, int numSolverVel, const hknpSolverInfo& solverInfo, const hknpMotionProperties* motionProperties);
+    static void subIntegrate(const hknpSimulationThreadContext& tl, const hknpSolverStep& solverStep, hknpSolverVelocity* solverVels, hknpSolverSumVelocity* sumVels, int numSolverVel, const hknpSolverInfo& solverInfo, const hknpMotionProperties* motionProperties);
+};
+
+// src: PC_PDB_2019 0x1419996e0
+void hknpSolverIntegrator::subIntegrate(const hknpSimulationThreadContext& tl, const hknpSolverStep& solverStep, hknpSolverVelocity* solverVels, hknpSolverSumVelocity* sumVels, int numSolverVel, const hknpSolverInfo& solverInfo, const hknpMotionProperties* motionProperties)
+{
+    subIntegrateBatch(&tl, solverStep, solverVels, sumVels, numSolverVel, solverInfo, motionProperties);
 }
 }   // namespace f4m_1419996e0
 

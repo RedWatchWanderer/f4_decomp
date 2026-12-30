@@ -430,9 +430,17 @@ HashSlot_141507750* FUN_141507750(HashTable_141507750* table, HashSlot_141507750
 
 // @f4 0x1415077f0
 namespace f4m_1415077f0 {
-int FUN_1415077f0(__int64, __int64, int p)
+class hkLifoAllocator
 {
-    return p;
+public:
+    virtual ~hkLifoAllocator();
+    virtual int getAllocatedSize(const void* obj, int nbytes) const;   // slot 9 in the game
+};
+
+// src: PC_PDB_2019 0x1415077f0
+int hkLifoAllocator::getAllocatedSize(const void* obj, int nbytes) const
+{
+    return nbytes;
 }
 }   // namespace f4m_1415077f0
 

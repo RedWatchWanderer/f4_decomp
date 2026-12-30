@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142800000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_ShaderMacro.h"
+#include "BSImagespaceShaderCopy.h"
+#include "BSImagespaceShaderDepthOfField.h"
 
 
 // @f4 0x142802010
@@ -914,20 +917,13 @@ ShaderMacroTable_1428029d0 BSImagespaceShaderBrightPassHDRBlurY15_270CS::FUN_142
 }   // namespace f4m_1428029d0
 
 // @f4 0x142802a30
-namespace f4m_142802a30 {
-struct Pair142802a30 {
-    void* first;
-    void* second;
-};
-
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142802a30* FUN_142802a30(void* self, Pair142802a30* out)
+// src: PC_PDB_2019 0x142802a30
+BSGraphics::ShaderMacro* BSImagespaceShaderCopy::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
-}   // namespace f4m_142802a30
 
 // @f4 0x142802a40
 namespace f4m_142802a40 {
@@ -1060,20 +1056,13 @@ Descriptor* FUN_142802b00(Describer* describer, Descriptor* out)
 }   // namespace f4m_142802b00
 
 // @f4 0x142802b30
-namespace f4m_142802b30 {
-struct Pair142802b30 {
-    void* first;
-    void* second;
-};
-
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142802b30* FUN_142802b30(void* self, Pair142802b30* out)
+// src: PC_PDB_2019 0x142802b30
+BSGraphics::ShaderMacro* BSImagespaceShaderDepthOfField::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
-}   // namespace f4m_142802b30
 
 // @f4 0x142802b40
 namespace f4m_142802b40 {

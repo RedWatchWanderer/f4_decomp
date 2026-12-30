@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
+#include "BSOcclusionShape.h"
 
 // @f4 0x141cbe190
 namespace f4m_141cbe190 {
@@ -538,12 +539,21 @@ void* FUN_141cbe830(void* self)
 
 // @f4 0x141cbe840
 namespace f4m_141cbe840 {
-struct Obj {
-    char m_pad[0x140];
-    int m_value;
+class BSPortalGraphEntry
+{
+public:
+    virtual ~BSPortalGraphEntry();
+    unsigned int QWorldID() const;
+
+    char pad08[0x138];
+    unsigned int uiWorldID;   // 0x140
 };
 
-int FUN_141cbe840(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x141cbe840
+unsigned int BSPortalGraphEntry::QWorldID() const
+{
+    return uiWorldID;
+}
 }   // namespace f4m_141cbe840
 
 // @f4 0x141cbe850
@@ -919,14 +929,13 @@ void FUN_141cbed30(HashMap_141cbed30* map, void** key, void** value)
 }   // namespace f4m_141cbed30
 
 // @f4 0x141cbee40
-namespace f4m_141cbee40 {
-class BSOcclusionShape;
+class NiObject;
 
-int FUN_141cbee40(const BSOcclusionShape*)
+// src: PC_PDB_2019 0x141cbee40
+NiObject* BSOcclusionShape::CreateClone(NiCloningProcess&)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141cbee40
 
 // @f4 0x141cbee50
 namespace f4m_141cbee50 {

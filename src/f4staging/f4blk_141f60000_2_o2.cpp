@@ -4,70 +4,23 @@
 #include <intrin.h>
 #include <windows.h>
 #include <xmmintrin.h>
+#include "hkMultipleVertexBuffer.h"
 
 // @f4 0x141f62030
-namespace f4m_141f62030 {
-extern unsigned char DAT_14656dd00[];
+extern const hkClass DAT_14656dd00;   // hkMultipleVertexBufferClass
 
-void* FUN_141f62030()
+// src: PC_PDB_2019 0x141f62030
+const hkClass* hkMultipleVertexBuffer::getClassType() const
 {
-    return DAT_14656dd00;
+    return &DAT_14656dd00;
 }
-}   // namespace f4m_141f62030
 
 // @f4 0x141f62040
-namespace f4m_141f62040 {
-struct Record_141f62040
+// src: PC_PDB_2019 0x141f62040
+int hkMultipleVertexBuffer::getNumVertices()
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
-    unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned __int64 unk118;
-    unsigned __int64 unk120;
-    unsigned __int64 unk128;
-    unsigned __int64 unk130;
-    unsigned __int64 unk138;
-    unsigned __int64 unk140;
-    unsigned __int64 unk148;
-    int value;
-};
-int FUN_141f62040(const Record_141f62040* record)
-{
-    return record->value;
+    return m_numVertices;
 }
-}   // namespace f4m_141f62040
 
 // @f4 0x141f62050
 namespace f4m_141f62050 {
@@ -134,18 +87,26 @@ void FUN_141f62080(Object* apArg1, void* apArg2)
 
 // @f4 0x141f62090
 namespace f4m_141f62090 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x15d];
-    unsigned char m15d; // +0x15d
+public:
+    char m_bool;   // 0x0
 };
 
-
-bool FUN_141f62090(Object* apArg1)
+class hkMultipleVertexBuffer
 {
-    return (apArg1->m15d != 0);
+public:
+    virtual ~hkMultipleVertexBuffer();
+    virtual bool isSharable();   // slot 5 in the game
+
+    char pad08[0x155];
+    hkBool m_isSharable;   // 0x15D
+};
+
+// src: PC_PDB_2019 0x141f62090
+bool hkMultipleVertexBuffer::isSharable()
+{
+    return (m_isSharable.m_bool != 0);
 }
 }   // namespace f4m_141f62090
 

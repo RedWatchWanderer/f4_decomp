@@ -6,6 +6,9 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BGSZoneTargetListener.h"
+#include "TargetEntry.h"
+#include "ZoneEntry.h"
 
 // @f4 0x140630040
 namespace f4m_140630040 {
@@ -919,31 +922,18 @@ void* FUN_140630900(UnkObject* self) {
 }   // namespace f4m_140630900
 
 // @f4 0x140630910
-namespace f4m_140630910 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FUN_140630910(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x140630910
+TargetEntry* ZoneEntry::QTargetEntryList()
+{
+    return pTargets;
 }
-}   // namespace f4m_140630910
 
 // @f4 0x140630920
-namespace f4m_140630920 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_140630920(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140630920
+ZoneEntry* BGSZoneTargetListener::QZoneEntryList()
+{
+    return pZones;
 }
-}   // namespace f4m_140630920
 
 // @f4 0x140630930
 namespace f4m_140630930 {
@@ -1103,16 +1093,11 @@ void UpdateFlagMask(Record_140630a30* record, unsigned int mask, bool enabled)
 }   // namespace f4m_140630a30
 
 // @f4 0x140630a40
-namespace f4m_140630a40 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140630a40 {
-    uint8_t unknown0[64];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140630a40(Owner_140630a40* p, int value) { p->value = value; }
-}   // namespace f4m_140630a40
+// src: PC_PDB_2019 0x140630a40
+void TargetEntry::SetMaterialAtHit(unsigned int aeMat)
+{
+    eMaterialAtHit = aeMat;
+}
 
 // @f4 0x140630a50
 namespace f4m_140630a50 {

@@ -8,42 +8,48 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141655020
-namespace f4m_141655020 {
-uint8_t FUN_141654780(uint8_t character);
+namespace hkString {
+char toLower(char c);
+}
 
-char* FUN_141655020(char* text)
+namespace hkString {
+// src: PC_PDB_2019 0x141655020
+char* strLwr(char* s)
 {
-    char* original = text;
-    if (*text != 0)
+    char* original = s;
+    if (*s != NULL)
     {
-        char* current = text;
+        char* current = s;
         while (*current != 0)
         {
-            *current++ = FUN_141654780((uint8_t)*current);
+            *current++ = toLower((uint8_t)*current);
         }
     }
     return original;
 }
-}   // namespace f4m_141655020
+}
 
 // @f4 0x141655060
-namespace f4m_141655060 {
-uint8_t FUN_141654760(uint8_t character);
+namespace hkString {
+char toUpper(char c);
+}
 
-char* FUN_141655060(char* text)
+namespace hkString {
+// src: PC_PDB_2019 0x141655060
+char* strUpr(char* s)
 {
-    char* original = text;
-    if (*text != 0)
+    char* original = s;
+    if (*s != NULL)
     {
-        char* current = text;
+        char* current = s;
         while (*current != 0)
         {
-            *current++ = FUN_141654760((uint8_t)*current);
+            *current++ = toUpper((uint8_t)*current);
         }
     }
     return original;
 }
-}   // namespace f4m_141655060
+}
 
 // @f4 0x1416550a0
 namespace f4m_1416550a0 {

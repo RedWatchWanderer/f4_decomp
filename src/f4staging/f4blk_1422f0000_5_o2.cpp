@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1422f0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_HeapPT_AllocBitSet2.h"
+#include "Scaleform_HeapPT_AllocEngine.h"
+#include "Scaleform_HeapPT_FreeBin.h"
 
 
 // @f4 0x1422f5010
@@ -60,23 +63,15 @@ unsigned long long Measure(Holder* self, unsigned long long key) {
 }   // namespace f4m_1422f5040
 
 // @f4 0x1422f50d0
-namespace f4m_1422f50d0 {
-struct Layout_1422f50d0
+namespace Scaleform {
+namespace HeapPT {
+// src: PC_PDB_2019 0x1422f50d0
+unsigned __int64 AllocEngine::GetUsedSpace() const
 {
-    uint8_t unk00[0x28];       
-    uint64_t shift;            
-    uint8_t unk30[0x650 - 0x30]; 
-    uint64_t base;             
-    uint8_t unk658[0x718 - 0x658]; 
-    uint64_t total;            
-    uint64_t reserved;         
-};
-
-uint64_t FUN_1422f50d0(Layout_1422f50d0* self)
-{
-    return self->total - (self->base << self->shift) - self->reserved;
+    return Footprint - (Allocator.Bin.FreeBlocks << Allocator.MinAlignShift) - TinyFreeSpace;
 }
-}   // namespace f4m_1422f50d0
+}
+}
 
 // @f4 0x1422f5100
 namespace f4m_1422f5100 {

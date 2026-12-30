@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1405c0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESActorBase.h"
+#include "TESNPC.h"
 
 
 // @f4 0x1405cf000
@@ -1159,14 +1161,11 @@ void* FUN_1405cfd80_Object::FUN_1405cfd80(int32_t index) const
 }   // namespace f4m_1405cfd80
 
 // @f4 0x1405cfdb0
-namespace f4m_1405cfdb0 {
-class TESActorBase;
-
-int FUN_1405cfdb0(const TESActorBase*)
+// src: PC_PDB_2019 0x1405cfdb0
+TESCombatStyle* TESActorBase::GetCombatStyle()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1405cfdb0
 
 // @f4 0x1405cfdc0
 namespace f4m_1405cfdc0 {
@@ -1216,14 +1215,11 @@ FUN_1405cfde0_Part* FUN_1405cfde0_Owner::FUN_1405cfde0()
 }   // namespace f4m_1405cfde0
 
 // @f4 0x1405cfdf0
-namespace f4m_1405cfdf0 {
-struct Obj {
-    char m_pad_0x0[0x2a0];
-    void* m_value;
-};
-
-void* FUN_1405cfdf0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1405cfdf0
+// src: PC_PDB_2019 0x1405cfdf0
+TESObjectARMO* TESNPC::GetFarSkin() const
+{
+    return pFarSkin;
+}
 
 // @f4 0x1405cfe00
 namespace f4m_1405cfe00 {
@@ -1272,14 +1268,11 @@ void* FUN_1405cfe20(UnkObject* self) {
 }   // namespace f4m_1405cfe20
 
 // @f4 0x1405cfe30
-namespace f4m_1405cfe30 {
-class TESActorBase;
-
-bool FUN_1405cfe30(const TESActorBase*)
+// src: PC_PDB_2019 0x1405cfe30
+bool TESActorBase::GetHasPLSpecTex() const
 {
     return false;
 }
-}   // namespace f4m_1405cfe30
 
 // @f4 0x1405cfe40
 namespace f4m_1405cfe40 {

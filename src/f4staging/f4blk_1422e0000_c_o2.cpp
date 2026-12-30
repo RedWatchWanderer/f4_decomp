@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1422e0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_DrawTextManager.h"
+#include "Scaleform_GFx_DrawTextManagerImpl.h"
 
 
 // @f4 0x1422ec090
@@ -88,28 +90,15 @@ void FUN_1422ec600(Object* apArg1)
 }   // namespace f4m_1422ec600
 
 // @f4 0x1422ec610
-namespace f4m_1422ec610 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422ec610
+bool DrawTextManager::IsBeginDisplayInvokedFlagSet() const
 {
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
-};
-
-
-int FUN_1422ec610(Object* apArg1)
-{
-    return apArg1->m18->m68 & 1;
+    return pImpl->RTFlags & 1;
 }
-}   // namespace f4m_1422ec610
+}
+}
 
 // @f4 0x1422ec620
 namespace f4m_1422ec620 {

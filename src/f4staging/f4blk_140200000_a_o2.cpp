@@ -347,14 +347,15 @@ void FUN_14020a3a0(TESObjectREFR* workbench) throw()
 }   // namespace f4m_14020a3a0
 
 // @f4 0x14020a7b0
-namespace f4m_14020a7b0 {
+extern bool DAT_1458df5eb;   // Workshop::ExitSignaled
+extern bool DAT_1458df5ec;   // Workshop::AllowReentryOnExit
 
-extern bool DAT_1458df5eb;
-extern uint8_t DAT_1458df5ec;
-
-void FUN_14020a7b0(uint8_t value)
+namespace Workshop {
+// src: PC_PDB_2019 0x14020a7b0
+void RequestExitWorkshop(bool aAllowReentry)
 {
     DAT_1458df5eb = true;
-    DAT_1458df5ec = value;
+    DAT_1458df5ec = aAllowReentry;
 }
-}   // namespace f4m_14020a7b0
+}
+

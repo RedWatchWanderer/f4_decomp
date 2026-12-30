@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <new>
+#include "hkMultipleVertexBuffer.h"
 
 // @f4 0x141f61010
 namespace f4m_141f61010 {
@@ -1090,14 +1091,11 @@ extern "C" hkMultipleVertexBuffer::VertexBufferInfo& FUN_141f61760(hkArrayBase<h
 }   // namespace f4m_141f61760
 
 // @f4 0x141f617d0
-namespace f4m_141f617d0 {
-struct Entry_141f617d0 { unsigned char key, index; };
-
-int FUN_141f617d0(const Entry_141f617d0* left, const Entry_141f617d0* right)
+// src: PC_PDB_2019 0x141f617d0
+bool hkMultipleVertexBuffer::_less(const hkMultipleVertexBuffer::LockedElement& a, const hkMultipleVertexBuffer::LockedElement& b)
 {
-    return left->key != right->key ? left->key < right->key : left->index < right->index;
+    return a.m_vertexBufferIndex != b.m_vertexBufferIndex ? a.m_vertexBufferIndex < b.m_vertexBufferIndex : a.m_elementIndex < b.m_elementIndex;
 }
-}   // namespace f4m_141f617d0
 
 // @f4 0x141f617f0
 namespace f4m_141f617f0 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPathManager.h"
+#include "PathManagerImpl.h"
 
 // @f4 0x1424a5030
 namespace f4m_1424a5030 {
@@ -48,43 +50,12 @@ void Owner1424a5040::Run(void* argument)
 }   // namespace f4m_1424a5040
 
 // @f4 0x1424a5130
-namespace f4m_1424a5130 {
-// The object reached through the owner's first pointer field.
-struct InnerObject {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    uint32_t unk98;
-};
-
-// The owner of that object.
-struct OuterObject {
-    InnerObject* inner;
-};
-
-// True when the inner object's state word equals two.
-bool FUN_1424a5130(OuterObject* self)
+// src: PC_PDB_2019 0x1424a5130
+bool BSPathManager::QPaused()
 {
-    InnerObject* inner = self->inner;
-    return inner->unk98 == 2;
+    PathManagerImpl* inner = pImpl;
+    return inner->eState == PathManagerImpl::PATH_MANAGER_STATE_PAUSED;
 }
-}   // namespace f4m_1424a5130
 
 // @f4 0x1424a51a0
 namespace f4m_1424a51a0 {

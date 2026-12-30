@@ -8,22 +8,42 @@
 
 // @f4 0x140dfc260
 namespace f4m_140dfc260 {
-struct Ret {
-    char m_pad_0x0[0x78];
-    void* m_value;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" void* FUN_14006b1f0();
-void* FUN_140dfc260() { return *(void**)((char*)FUN_14006b1f0() + 0x78); }
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x78];
+    ActorValueInfo* pBRAIN_CONDITION;  // 78
+
+    static const ActorValueInfo& QBRAIN_CONDITION();
+};
+
+// src: PC_PDB_2019 0x140dfc260
+const ActorValueInfo& ActorValue::QBRAIN_CONDITION()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pBRAIN_CONDITION;
+}
 }   // namespace f4m_140dfc260
 
 // @f4 0x140dfc290
 namespace f4m_140dfc290 {
-struct ActorValueInfo;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
 
 // ActorValue  // src: PDB 1.10.155
-struct ActorValue
-{
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
     ActorValueInfo* pABSORB_CHANCE;
     ActorValueInfo* pACTION_POINTS;
     ActorValueInfo* pAGGRESSION;
@@ -43,31 +63,41 @@ struct ActorValue
     ActorValueInfo* pCARRY_WEIGHT;
     ActorValueInfo* pCHARISMA;
     ActorValueInfo* pCOMBAT_HEALTH_REGEN_MULT;
+
+    static const ActorValueInfo& QCOMBAT_HEALTH_REGEN_MULT();
 };
 
-ActorValue* FUN_14006b1f0();  // BSTSingletonImplicit<ActorValue>::QInstance
-
+// src: PC_PDB_2019 0x140dfc290
 // ActorValue::QCOMBAT_HEALTH_REGEN_MULT  // src: PDB 1.10.155
-const ActorValueInfo* FUN_140dfc290()
+const ActorValueInfo& ActorValue::QCOMBAT_HEALTH_REGEN_MULT()
 {
-    return FUN_14006b1f0()->pCOMBAT_HEALTH_REGEN_MULT;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pCOMBAT_HEALTH_REGEN_MULT;
 }
 }   // namespace f4m_140dfc290
 
 // @f4 0x140dfc2b0
 namespace f4m_140dfc2b0 {
-struct ActorValueInfo140dfc2b0;
-// The actor value singletons.
-struct ActorValues140dfc2b0 {
-    char pad000[0x2d8];
-    ActorValueInfo140dfc2b0* value2d8;  // 2D8
-};
-ActorValues140dfc2b0* FUN_14006b1f0();
+class ActorValueInfo;
 
-// The actor value at slot 0x2d8 of the actor value list.
-ActorValueInfo140dfc2b0* FUN_140dfc2b0()
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+// The actor value singletons.
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad000[0x2d8];
+    ActorValueInfo* pCONDITION_RATE_MULT;  // 2D8
+
+    static const ActorValueInfo& QCONDITION_RATE_MULT();
+};
+
+// src: PC_PDB_2019 0x140dfc2b0
+const ActorValueInfo& ActorValue::QCONDITION_RATE_MULT()
 {
-    return FUN_14006b1f0()->value2d8;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pCONDITION_RATE_MULT;
 }
 }   // namespace f4m_140dfc2b0
 
@@ -93,11 +123,17 @@ uint64_t ReadSharedQwordSlot2D0() {
 
 // @f4 0x140dfc350
 namespace f4m_140dfc350 {
-struct ActorValueInfo;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
 
 // ActorValue  // src: PDB 1.10.155
-struct ActorValue
-{
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
     ActorValueInfo* pABSORB_CHANCE;
     ActorValueInfo* pACTION_POINTS;
     ActorValueInfo* pAGGRESSION;
@@ -127,14 +163,15 @@ struct ActorValue
     ActorValueInfo* pEXPERIENCE;
     ActorValueInfo* pHEALTH;
     ActorValueInfo* pHEAL_RATE_MULT;
+
+    static const ActorValueInfo& QHEAL_RATE_MULT();
 };
 
-ActorValue* FUN_14006b1f0();  // BSTSingletonImplicit<ActorValue>::QInstance
-
+// src: PC_PDB_2019 0x140dfc350
 // ActorValue::QHEAL_RATE_MULT  // src: PDB 1.10.155
-const ActorValueInfo* FUN_140dfc350()
+const ActorValueInfo& ActorValue::QHEAL_RATE_MULT()
 {
-    return FUN_14006b1f0()->pHEAL_RATE_MULT;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pHEAL_RATE_MULT;
 }
 }   // namespace f4m_140dfc350
 

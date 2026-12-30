@@ -5,6 +5,8 @@
 #include "Actor.h"
 #include <new>
 #include <intrin.h>
+#include "BGSProcedureSit.h"
+#include "BGSProcedureSleep.h"
 
 // @f4 0x1406ff200
 namespace f4m_1406ff200 {
@@ -103,14 +105,11 @@ void BGSProcedureSit::InitExecState(BGSProcessContext& context) const
 }   // namespace f4m_1406ff200
 
 // @f4 0x1406ff450
-namespace f4m_1406ff450 {
-class BGSProcedureSit;
-
-bool FUN_1406ff450(const BGSProcedureSit*)
+// src: PC_PDB_2019 0x1406ff450
+bool BGSProcedureSit::GetContinueWhenDone() const
 {
     return true;
 }
-}   // namespace f4m_1406ff450
 
 // @f4 0x1406ff460
 namespace f4m_1406ff460 {
@@ -362,14 +361,11 @@ uint32_t BGSProcedureSleep::FUN_1406ff620()
 }   // namespace f4m_1406ff620
 
 // @f4 0x1406ff630
-namespace f4m_1406ff630 {
-class BGSProcedureSleep;
-
-bool FUN_1406ff630(const BGSProcedureSleep*)
+// src: PC_PDB_2019 0x1406ff630
+bool BGSProcedureSleep::GetCanSucceed() const
 {
     return true;
 }
-}   // namespace f4m_1406ff630
 
 // @f4 0x1406ff640
 namespace f4m_1406ff640 {
@@ -585,14 +581,11 @@ extern "C" void FUN_1406ffb80(void* self, void* keyPtr, void* out)
 }   // namespace f4m_1406ffb80
 
 // @f4 0x1406ffbd0
-namespace f4m_1406ffbd0 {
-class BGSProcedureSleep;
-
-bool FUN_1406ffbd0(const BGSProcedureSleep*)
+// src: PC_PDB_2019 0x1406ffbd0
+bool BGSProcedureSleep::GetContinueWhenDone() const
 {
     return true;
 }
-}   // namespace f4m_1406ffbd0
 
 // @f4 0x1406ffbe0
 namespace f4m_1406ffbe0 {

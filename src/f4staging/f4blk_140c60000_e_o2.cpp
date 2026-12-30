@@ -1593,10 +1593,38 @@ unsigned int FUN_140c6ef30(Object* apThis)
 }   // namespace f4m_140c6ef30
 
 // @f4 0x140c6efc0
+// src: PC_PDB_2019 0x140c6efc0
 namespace f4m_140c6efc0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FUN_140c6efc0(char* arg0, char* arg1)
+
+class ActiveEffect;
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class Ref>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+};
+
+namespace BSContainer {
+    enum ForEachResult : int {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+class FindActiveEffectByIDFunctor {
+public:
+    uint16_t usID;
+    char pad02[6];
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spFoundEffect;
+
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect);
+};
+
+BSContainer::ForEachResult FindActiveEffectByIDFunctor::operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
 {
+    char* arg0 = (char*)this;
+    char* arg1 = (char*)&arspEffect;
     char* value1 = *reinterpret_cast<char**>(arg1);
     if (value1 != 0) {
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
@@ -1614,10 +1642,10 @@ uint32_t FUN_140c6efc0(char* arg0, char* arg1)
                     }
                 }
             }
-            return 0;
+            return (BSContainer::ForEachResult)0;
         }
-        return 1;
+        return (BSContainer::ForEachResult)1;
     }
-    return 1;
+    return (BSContainer::ForEachResult)1;
 }
 }   // namespace f4m_140c6efc0

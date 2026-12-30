@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140b00000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ContainerMenuBase.h"
+#include "Inventory3DManager.h"
 
 
 // @f4 0x140b0a090
@@ -161,22 +163,11 @@ void FUN_140b0a090(__int64 obj)
 }   // namespace f4m_140b0a090
 
 // @f4 0x140b0a800
-namespace f4m_140b0a800 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140b0a800
+void ContainerMenuBase::PreDisplay()
 {
-    uint8_t pad0[0x2a0];
-    unsigned char m8; // +0x8
-};
-
-void FUN_14128a520(void*);
-
-void FUN_140b0a800(Object* apArg1)
-{
-    FUN_14128a520(&apArg1->m8);
+    _3DModelManager.Display();
 }
-}   // namespace f4m_140b0a800
 
 // @f4 0x140b0a820
 namespace f4m_140b0a820 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFurnitureMarker.h"
+#include "TESGrass.h"
 
 // @f4 0x14031a000
 namespace f4m_14031a000 {
@@ -84,17 +86,11 @@ void FUN_14031a0e0()
 }   // namespace f4m_14031a0e0
 
 // @f4 0x14031a0f0
-namespace f4m_14031a0f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_14031a0f0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14031a0f0
+BGSKeyword* BSFurnitureMarker::QActorMustHaveKeyword() const
+{
+    return pActorMustHaveKeyword;
 }
-}   // namespace f4m_14031a0f0
 
 // @f4 0x14031a100
 namespace f4m_14031a100 {
@@ -1757,14 +1753,11 @@ TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate
 }   // namespace f4m_14031af80
 
 // @f4 0x14031afd0
-namespace f4m_14031afd0 {
-struct Obj {
-    char m_pad_0x0[0xac];
-    float m_value;
-};
-
-float FUN_14031afd0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14031afd0
+// src: PC_PDB_2019 0x14031afd0
+float TESGrass::GetColorRange() const
+{
+    return Data.fColorRange;
+}
 
 // @f4 0x14031afe0
 namespace f4m_14031afe0 {

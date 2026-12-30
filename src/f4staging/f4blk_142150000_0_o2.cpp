@@ -932,7 +932,19 @@ void Obj_142150760::FUN_142150760(int, unsigned flags) { f = flags; }
 
 // @f4 0x142150770
 namespace f4m_142150770 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142150770() {
+namespace Scaleform {
+namespace Render {
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual void SetFillFlags(unsigned int flags);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x142150770
+void ProfileViews::SetFillFlags(unsigned int flags)
+{
+}
+}
 }
 }   // namespace f4m_142150770

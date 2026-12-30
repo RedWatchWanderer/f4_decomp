@@ -7,6 +7,11 @@
 #include <stdarg.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "Scaleform_GFx_StateBag.h"
+#include "Scaleform_GFx_System.h"
+#include "Scaleform_MemoryHeap.h"
+#include "Scaleform_String.h"
+#include "Scaleform_System.h"
 
 // @f4 0x142041010
 namespace f4m_142041010 {
@@ -203,15 +208,21 @@ extern "C" void FUN_142041150(Cls_142041150* self, Cls_142041150* other)
 }   // namespace f4m_142041150
 
 // @f4 0x142041220
-namespace f4m_142041220 {
-void FUN_142040910();
-
-void FUN_142041220(void)
-{
-    FUN_142040910();
-    return;
+namespace Scaleform {
+namespace GFx {
+class System;
 }
-}   // namespace f4m_142041220
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142041220
+void System::Destroy()
+{
+    Scaleform::System::Destroy();
+}
+}
+}
 
 // @f4 0x142041230
 namespace f4m_142041230 {
@@ -330,22 +341,13 @@ void* FUN_142041350(C* self)
 }   // namespace f4m_142041350
 
 // @f4 0x142041360
-namespace f4m_142041360 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+// src: PC_PDB_2019 0x142041360
+unsigned __int64 String::DataDesc::GetSize() const
 {
-	unsigned __int64 u0;
-};
-
-
-
-unsigned __int64 FUN_142041360(Object* apThis)
-{
-
-	return apThis->u0 & 0x7fffffffffffffff;
+    return Size & 0x7fffffffffffffff;
 }
-}   // namespace f4m_142041360
+}
 
 // @f4 0x142041380
 namespace f4m_142041380 {
@@ -418,13 +420,15 @@ Member* Owner::FUN_1420413d0() const
 }   // namespace f4m_1420413d0
 
 // @f4 0x1420413e0
-namespace f4m_1420413e0 {
-// Returns a null pointer.
-void *FUN_1420413e0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420413e0
+StateBag* StateBag::GetStateBagImpl() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1420413e0
+}
+}
 
 // @f4 0x1420413f0
 namespace f4m_1420413f0 {
@@ -455,15 +459,21 @@ void FUN_1420413f0(ReceiverProvider* provider, const EventSource* source,
 }   // namespace f4m_1420413f0
 
 // @f4 0x1420414b0
-namespace f4m_1420414b0 {
-void FUN_142040960();
-
-void FUN_1420414b0(void)
-{
-    FUN_142040960();
-    return;
+namespace Scaleform {
+namespace GFx {
+class System;
 }
-}   // namespace f4m_1420414b0
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420414b0
+void System::Init(const Scaleform::MemoryHeap::HeapDesc& rootHeapDesc, Scaleform::SysAllocBase* psysAlloc)
+{
+    Scaleform::System::Init(rootHeapDesc, psysAlloc);
+}
+}
+}
 
 // @f4 0x1420415e0
 namespace f4m_1420415e0 {

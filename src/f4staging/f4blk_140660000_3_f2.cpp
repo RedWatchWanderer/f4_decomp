@@ -63,14 +63,16 @@ float GamePlayFormulas::GetActorWalkSpeed(ActorValueOwner* apActor, float afEqui
 }   // namespace f4m_140663c30
 
 // @f4 0x140663f00
-namespace f4m_140663f00 {
-extern float DAT_14372b3b8;
-extern float DAT_14372b3d0;
+extern float DAT_14372b3b8;   // the value of the setting fEnchantmentPointsMult
+extern float DAT_14372b3d0;   // the value of the setting fEnchantmentEffectPointsMult
 
-float FUN_140663f00(float first, float second, float third)
+namespace GamePlayFormulas {
+// src: PC_PDB_2019 0x140663f00
+float CalculateEnchantmentCost(float afBaseCost, float afEnchantpoints, float afMagicEffectpoints)
 {
-    if (first == 0.0f)
+    if (afBaseCost == 0.0f)
         return 0.0f;
-    return DAT_14372b3b8 * second + first + DAT_14372b3d0 * third;
+    return DAT_14372b3b8 * afEnchantpoints + afBaseCost + DAT_14372b3d0 * afMagicEffectpoints;
 }
-}   // namespace f4m_140663f00
+}
+

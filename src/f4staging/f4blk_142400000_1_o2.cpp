@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext.h"
+#include "Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext.h"
 
 // @f4 0x142401040
 namespace f4m_142401040 {
@@ -1303,22 +1305,36 @@ Pickable<Instances::fl_external::ExtensionContext> ExtensionContext::MakeInstanc
 }   // namespace f4m_142401c00
 
 // @f4 0x142401d60
-namespace f4m_142401d60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142401d60()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_external {
+// src: PC_PDB_2019 0x142401d60
+void ExtensionContext::actionScriptDataGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result)
 {
 }
-}   // namespace f4m_142401d60
+}
+}
+}
+}
+}
 
 // @f4 0x142401d70
-namespace f4m_142401d70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142401d70()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_external {
+// src: PC_PDB_2019 0x142401d70
+void ExtensionContext::actionScriptDataSet(const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::AS3::Value& value)
 {
 }
-}   // namespace f4m_142401d70
+}
+}
+}
+}
+}
 
 // @f4 0x142401d80
 namespace f4m_142401d80 {
@@ -1437,19 +1453,36 @@ void ExternalInterface::availableGet(bool& result)
 }   // namespace f4m_142401da0
 
 // @f4 0x142401dd0
-namespace f4m_142401dd0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142401dd0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_external {
+// src: PC_PDB_2019 0x142401dd0
+void ExtensionContext::call(Scaleform::GFx::AS3::Value& result, unsigned int, const Scaleform::GFx::AS3::Value* const)
 {
 }
-}   // namespace f4m_142401dd0
+}
+}
+}
+}
+}
 
 // @f4 0x142401ff0
-namespace f4m_142401ff0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142401ff0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_external {
+// src: PC_PDB_2019 0x142401ff0
+void ExtensionContext::createExtensionContext(
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext>& result,
+    const Scaleform::GFx::ASString& extensionID, const Scaleform::GFx::ASString& contextType)
 {
 }
-}   // namespace f4m_142401ff0
+}
+}
+}
+}
+}
+

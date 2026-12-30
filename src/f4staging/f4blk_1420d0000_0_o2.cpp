@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <new>
 #include <atomic>
+#include "Scaleform_GFx_AS3_AvmButton.h"
+#include "Scaleform_GFx_Button.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
 
 // @f4 0x1420d0040
 namespace f4m_1420d0040 {
@@ -900,18 +903,15 @@ void Obj_1420d0d40::FUN_1420d0d40(__int64 v)
 }   // namespace f4m_1420d0d40
 
 // @f4 0x1420d0d50
-namespace f4m_1420d0d50 {
-struct FlagsObject_1420d0d50
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420d0d50
+void DisplayObjectBase::SetMovieClipFlag()
 {
-    uint8_t unk00[0x6a];
-    uint16_t flags;      
-};
-
-void FUN_1420d0d50(FlagsObject_1420d0d50* object)
-{
-    object->flags |= 0x800;
+    Flags |= 0x800;
 }
-}   // namespace f4m_1420d0d50
+}
+}
 
 // @f4 0x1420d0d60
 namespace f4m_1420d0d60 {
@@ -1212,14 +1212,17 @@ void FUN_1420d0f30(Holder_1420d0f30* self, RefCounted_1420d0f30** source)
 }   // namespace f4m_1420d0f30
 
 // @f4 0x1420d0f70
-namespace f4m_1420d0f70 {
-void FUN_1420d33c0(void*, int, void*);
-
-void FUN_1420d0f70(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d0f70
+void AvmButton::SetOverStateObject(Scaleform::GFx::DisplayObject* ch)
 {
-    FUN_1420d33c0(apArg1, 1, apArg2);
+    SetStateObject(Scaleform::GFx::Button::Over, ch);
 }
-}   // namespace f4m_1420d0f70
+}
+}
+}
 
 // @f4 0x1420d0f80
 namespace f4m_1420d0f80 {

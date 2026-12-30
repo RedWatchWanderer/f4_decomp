@@ -5,6 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbGeneratorTransitionEffect.h"
 #include "havok_base.h"
 
 // @f4 0x1418d3000
@@ -622,32 +623,18 @@ void hkbGeneratorTransitionEffect::setTransitionGenerator(hkbGenerator* transiti
 }   // namespace f4m_1418d3200
 
 // @f4 0x1418d34e0
-namespace f4m_1418d34e0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1418d34e0
+void hkbGeneratorTransitionEffect::deactivate(const hkbContext& context)
 {
-    uint8_t pad0[0xbc];
-    int mbc; // +0xbc
-    int mc0; // +0xc0
-};
-
-
-int FUN_1418d34e0(Object* apArg1)
-{
-    apArg1->mbc = apArg1->mc0;
-    return apArg1->mc0;
+    m_timeInTransition = m_duration;
 }
-}   // namespace f4m_1418d34e0
 
 // @f4 0x1418d3500
-namespace f4m_1418d3500 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_1418d3500()
+// src: PC_PDB_2019 0x1418d3500
+int hkbGeneratorTransitionEffect::getMaxNumChildren(int flags)
 {
     return 3;
 }
-}   // namespace f4m_1418d3500
 
 // @f4 0x1418d3510
 namespace f4m_1418d3510 {
@@ -806,38 +793,18 @@ void FUN_1418d38d0(void* apArg1, Object* apArg2)
 }   // namespace f4m_1418d38d0
 
 // @f4 0x1418d3b90
-namespace f4m_1418d3b90 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1418d3b90
+float hkbGeneratorTransitionEffect::getFromGeneratorBlendOutTime()
 {
-    uint8_t pad0[0xc4];
-    float mc4; // +0xc4
-};
-
-
-float FUN_1418d3b90(Object* apArg1)
-{
-    return apArg1->mc4;
+    return m_effectiveBlendInDuration;
 }
-}   // namespace f4m_1418d3b90
 
 // @f4 0x1418d3ba0
-namespace f4m_1418d3ba0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1418d3ba0
+float hkbGeneratorTransitionEffect::getToGeneratorBlendInTime()
 {
-    uint8_t pad0[0xc8];
-    float mc8; // +0xc8
-};
-
-
-float FUN_1418d3ba0(Object* apArg1)
-{
-    return apArg1->mc8;
+    return m_effectiveBlendOutDuration;
 }
-}   // namespace f4m_1418d3ba0
 
 // @f4 0x1418d3c60
 namespace f4m_1418d3c60 {

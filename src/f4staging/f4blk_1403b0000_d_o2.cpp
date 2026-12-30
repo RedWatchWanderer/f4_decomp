@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1403bd030
 namespace f4m_1403bd030 {
@@ -477,13 +478,11 @@ void TESObjectCELL::FillLootBag(TESObjectREFR* apBagRef)
 }   // namespace f4m_1403bd4b0
 
 // @f4 0x1403bd5e0
-namespace f4m_1403bd5e0 {
-// Always false (a trivial override).
-bool FUN_1403bd5e0()
+// src: PC_PDB_2019 0x1403bd5e0
+bool TESObjectCELL::CheckNeedLootBag()
 {
     return false;
 }
-}   // namespace f4m_1403bd5e0
 
 // @f4 0x1403bd5f0
 namespace f4m_1403bd5f0 {

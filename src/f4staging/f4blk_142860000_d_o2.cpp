@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSComputeShader.h"
+#include "ImageSpaceEffectScalableAmbientObscuranceCS.h"
 
 // @f4 0x14286d3b0
 namespace f4m_14286d3b0 {
@@ -117,35 +119,40 @@ void FUN_14286d3b0(ImageEffect* effect)
 }   // namespace f4m_14286d3b0
 
 // @f4 0x14286d8a0
-namespace f4m_14286d8a0 {
-extern uint8_t DAT_146723be0;
+class ImageSpaceEffectScalableAmbientObscuranceCS;
+extern bool DAT_146723be0;   // ImageSpaceEffectScalableAmbientObscuranceCS::UseAsync
 
-void FUN_14286d8a0()
+// src: PC_PDB_2019 0x14286d8a0
+void ImageSpaceEffectScalableAmbientObscuranceCS::Init()
 {
-    DAT_146723be0 = 0;
+    DAT_146723be0 = false;
 }
-}   // namespace f4m_14286d8a0
 
 // @f4 0x14286d8b0
 namespace f4m_14286d8b0 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+
+class ImageSpaceEffect {
+public:
+    struct EffectDesc {
+        /* 0x0000 */ unsigned int StartEffect;
+        /* 0x0004 */ unsigned int LastEffect;
+        /* 0x0008 */ ImageSpaceEffect* pParentEffect;
+        /* 0x0010 */ unsigned __int64 LabelWait;
+        /* 0x0018 */ unsigned __int64* pWriteLabel;
+
+        EffectDesc();
+    };
 };
 
-extern "C" TargetStruct* FUN_14286d8b0(TargetStruct* self)
+// src: PC_PDB_2019 0x14286d8b0
+ImageSpaceEffect::EffectDesc::EffectDesc()
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-
-    return self;
+    *reinterpret_cast<unsigned __int64*>(&this->StartEffect) = 0;
+    this->pParentEffect = nullptr;
+    this->LabelWait = 0;
+    this->pWriteLabel = nullptr;
 }
-}   // namespace f4m_14286d8b0
+} // namespace f4m_14286d8b0
 
 // @f4 0x14286d8d0
 namespace f4m_14286d8d0 {
@@ -171,15 +178,16 @@ void* FUN_14286d8d0(void* apArg1, int apArg2)
 }   // namespace f4m_14286d8d0
 
 // @f4 0x14286db50
-namespace f4m_14286db50 {
-extern void* DAT_146723bf8;
-void FUN_1428dd060(void*);
+class BSComputeShader;
+extern BSComputeShader* DAT_146723bf8;   // BSShadowDirectionalLight_Compute::pSDSMCS
 
-void FUN_14286db50()
+namespace BSShadowDirectionalLight_Compute {
+// src: PC_PDB_2019 0x14286db50
+void ReloadShaders()
 {
-    FUN_1428dd060(DAT_146723bf8);
+    DAT_146723bf8->FreeComputeShaders();
 }
-}   // namespace f4m_14286db50
+}
 
 // @f4 0x14286db70
 namespace f4m_14286db70 {
@@ -249,15 +257,16 @@ void FUN_14286dbd0(int mode, const Vec3_14286dbd0* a, float value, const Vec3_14
 }   // namespace f4m_14286dbd0
 
 // @f4 0x14286dea0
-namespace f4m_14286dea0 {
-extern void* DAT_146723c28;
-void FUN_1428dd060(void*);
+class BSComputeShader;
+extern BSComputeShader* DAT_146723c28;   // BSDFTiledLighting::pDFTLCS
 
-void FUN_14286dea0()
+namespace BSDFTiledLighting {
+// src: PC_PDB_2019 0x14286dea0
+void ReloadShaders()
 {
-    FUN_1428dd060(DAT_146723c28);
+    DAT_146723c28->FreeComputeShaders();
 }
-}   // namespace f4m_14286dea0
+}
 
 // @f4 0x14286dec0
 namespace f4m_14286dec0 {

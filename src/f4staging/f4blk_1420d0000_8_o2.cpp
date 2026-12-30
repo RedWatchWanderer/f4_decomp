@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_VM.h"
+#include "Scaleform_GFx_AS3_Value.h"
+#include "Scaleform_Render_Image.h"
 
 // @f4 0x1420d8010
 namespace f4m_1420d8010 {
@@ -124,15 +127,16 @@ void FUN_1420d80b0(Context_1420d80b0* context, int value)
 }   // namespace f4m_1420d80b0
 
 // @f4 0x1420d83a0
-namespace f4m_1420d83a0 {
-void FUN_14213ddd0(void* self);
-
-void FUN_1420d83a0(void* self, int flag)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1420d83a0
+void Image::TextureLost(Image::TextureLossReason reason)
 {
-    if (flag == 0)
-        FUN_14213ddd0(self);
+    if (reason == Image::TLR_ManagerDestroyed)
+        releaseTexture();
 }
-}   // namespace f4m_1420d83a0
+}
+}
 
 // @f4 0x1420d83b0
 namespace f4m_1420d83b0 {
@@ -203,48 +207,64 @@ void FUN_1420d83c0(Object* apArg1)
 }   // namespace f4m_1420d83c0
 
 // @f4 0x1420d83e0
-namespace f4m_1420d83e0 {
-extern unsigned char DAT_142ebc770[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebc770;   // Scaleform::GFx::AS3::fl::ArgumentErrorTI
 
-void FUN_1420d83e0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d83e0
+void VM::ThrowArgumentError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebc770);
+    ThrowErrorInternal(e, DAT_142ebc770);
 }
-}   // namespace f4m_1420d83e0
+}
+}
+}
 
 // @f4 0x1420d83f0
-namespace f4m_1420d83f0 {
-extern unsigned char DAT_142ebdf10[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdf10;   // Scaleform::GFx::AS3::fl::ErrorTI
 
-void FUN_1420d83f0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d83f0
+void VM::ThrowError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebdf10);
+    ThrowErrorInternal(e, DAT_142ebdf10);
 }
-}   // namespace f4m_1420d83f0
+}
+}
+}
 
 // @f4 0x1420d8750
-namespace f4m_1420d8750 {
-extern unsigned char DAT_142ebd580[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebd580;   // Scaleform::GFx::AS3::fl::EvalErrorTI
 
-void FUN_1420d8750(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d8750
+void VM::ThrowEvalError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebd580);
+    ThrowErrorInternal(e, DAT_142ebd580);
 }
-}   // namespace f4m_1420d8750
+}
+}
+}
 
 // @f4 0x1420d8760
-namespace f4m_1420d8760 {
-extern unsigned char DAT_142ee6470[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ee6470;   // Scaleform::GFx::AS3::fl_errors::MemoryErrorTI
 
-void FUN_1420d8760(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d8760
+void VM::ThrowMemoryError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ee6470);
+    ThrowErrorInternal(e, DAT_142ee6470);
 }
-}   // namespace f4m_1420d8760
+}
+}
+}
 
 // @f4 0x1420d8770
 namespace f4m_1420d8770 {
@@ -317,92 +337,124 @@ void Tracer::ThrowMergeTypeError(const Traits& to_tr, const Traits& from_tr) con
 }   // namespace f4m_1420d8770
 
 // @f4 0x1420d87c0
-namespace f4m_1420d87c0 {
-extern unsigned char DAT_142ebd7c0[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebd7c0;   // Scaleform::GFx::AS3::fl::RangeErrorTI
 
-void FUN_1420d87c0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d87c0
+void VM::ThrowRangeError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebd7c0);
+    ThrowErrorInternal(e, DAT_142ebd7c0);
 }
-}   // namespace f4m_1420d87c0
+}
+}
+}
 
 // @f4 0x1420d87d0
-namespace f4m_1420d87d0 {
-extern unsigned char DAT_142ebdb48[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdb48;   // Scaleform::GFx::AS3::fl::ReferenceErrorTI
 
-void FUN_1420d87d0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d87d0
+void VM::ThrowReferenceError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebdb48);
+    ThrowErrorInternal(e, DAT_142ebdb48);
 }
-}   // namespace f4m_1420d87d0
+}
+}
+}
 
 // @f4 0x1420d87e0
-namespace f4m_1420d87e0 {
-extern unsigned char DAT_142ebdba8[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdba8;   // Scaleform::GFx::AS3::fl::SecurityErrorTI
 
-void FUN_1420d87e0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d87e0
+void VM::ThrowSecurityError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebdba8);
+    ThrowErrorInternal(e, DAT_142ebdba8);
 }
-}   // namespace f4m_1420d87e0
+}
+}
+}
 
 // @f4 0x1420d87f0
-namespace f4m_1420d87f0 {
-extern unsigned char DAT_142ebdd90[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdd90;   // Scaleform::GFx::AS3::fl::SyntaxErrorTI
 
-void FUN_1420d87f0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d87f0
+void VM::ThrowSyntaxError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebdd90);
+    ThrowErrorInternal(e, DAT_142ebdd90);
 }
-}   // namespace f4m_1420d87f0
+}
+}
+}
 
 // @f4 0x1420d8800
-namespace f4m_1420d8800 {
-extern unsigned char DAT_142ebdf70[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdf70;   // Scaleform::GFx::AS3::fl::TypeErrorTI
 
-void FUN_1420d8800(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d8800
+void VM::ThrowTypeError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebdf70);
+    ThrowErrorInternal(e, DAT_142ebdf70);
 }
-}   // namespace f4m_1420d8800
+}
+}
+}
 
 // @f4 0x1420d8810
-namespace f4m_1420d8810 {
-extern unsigned char DAT_142ebe150[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebe150;   // Scaleform::GFx::AS3::fl::URIErrorTI
 
-void FUN_1420d8810(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d8810
+void VM::ThrowURIError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebe150);
+    ThrowErrorInternal(e, DAT_142ebe150);
 }
-}   // namespace f4m_1420d8810
+}
+}
+}
 
 // @f4 0x1420d8820
-namespace f4m_1420d8820 {
-extern unsigned char DAT_142ebc678[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebc678;   // Scaleform::GFx::AS3::fl::UninitializedErrorTI
 
-void FUN_1420d8820(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d8820
+void VM::ThrowUninitializedError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebc678);
+    ThrowErrorInternal(e, DAT_142ebc678);
 }
-}   // namespace f4m_1420d8820
+}
+}
+}
 
 // @f4 0x1420d8830
-namespace f4m_1420d8830 {
-extern unsigned char DAT_142ebe2d0[];
-void FUN_1420d8400(void*, void*, void*);
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebe2d0;   // Scaleform::GFx::AS3::fl::VerifyErrorTI
 
-void FUN_1420d8830(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d8830
+void VM::ThrowVerifyError(const VM::Error& e)
 {
-    FUN_1420d8400(apArg1, apArg2, DAT_142ebe2d0);
+    ThrowErrorInternal(e, DAT_142ebe2d0);
 }
-}   // namespace f4m_1420d8830
+}
+}
+}
 
 // @f4 0x1420d8840
 namespace f4m_1420d8840 {
@@ -2471,15 +2523,17 @@ template InteractiveBinding<InteractiveObject>::InteractiveBinding(InteractiveOb
 }   // namespace f4m_1420d8cdc
 
 // @f4 0x1420d8d00
-namespace f4m_1420d8d00 {
-unsigned char FUN_142086f10(void*);
-void FUN_1420ce7d0(void*, int);
-
-void FUN_1420d8d00(void* apArg1)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420d8d00
+void Value::ToBooleanValue()
 {
-    FUN_1420ce7d0(apArg1, FUN_142086f10(apArg1));
+    SetBool(Convert2Boolean());
 }
-}   // namespace f4m_1420d8d00
+}
+}
+}
 
 // @f4 0x1420d8d80
 namespace f4m_1420d8d80 {

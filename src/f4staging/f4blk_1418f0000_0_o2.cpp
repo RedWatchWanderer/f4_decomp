@@ -6,16 +6,14 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "hkJobQueue.h"
 
 // @f4 0x1418f0010
-namespace f4m_1418f0010 {
-void FUN_1418f0190(void*, int, void*, int);
-
-void FUN_1418f0010(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1418f0010
+hkJobQueue::JobStatus hkJobQueue::getNextJob(hkJobQueue::JobQueueEntry& job, hkJobQueue::WaitStatus waitStatus)
 {
-    FUN_1418f0190(apArg1, 0, apArg2, apArg3);
+    return finishJobAndGetNextJob(NULL, job, waitStatus);
 }
-}   // namespace f4m_1418f0010
 
 // @f4 0x1418f0190
 namespace f4m_1418f0190 {

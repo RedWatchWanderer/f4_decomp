@@ -11,46 +11,59 @@
 
 // @f4 0x140c77730
 namespace f4m_140c77730 {
-extern __declspec(thread) uint32_t DAT_146a8c9c0;   // thread memory context
+
+class TESObjectREFR;
+
+extern __declspec(thread) uint32_t DAT_146a8c9c0;	// thread memory context
 extern BSSpinLock DAT_145a6ab30;
 
 struct ScopedMemoryContext_140c77730
 {
-    explicit ScopedMemoryContext_140c77730(uint32_t context) throw() : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
-    ~ScopedMemoryContext_140c77730() throw() { DAT_146a8c9c0 = saved; }
+	explicit ScopedMemoryContext_140c77730(unsigned int context) throw() : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
+	~ScopedMemoryContext_140c77730() throw() { DAT_146a8c9c0 = saved; }
 
-    uint32_t saved;
+	unsigned int saved;
 };
 
-struct Source_140c77730;
-struct Key_140c77730
+struct BSPointerHandle_TESObjectREFR
 {
-    void* value;
+	void* value;
 };
 
-Key_140c77730* FUN_140411410(Source_140c77730* source, Key_140c77730* out) throw();
-void FUN_14021f080(void* table, Key_140c77730* key) throw();
-
-struct Owner_140c77730
+class TESObjectREFR
 {
-    void FUN_140c77730(Source_140c77730* source);
-
-    void* vtable;       // 0x00
-    char table[8];      // 0x08
+public:
+	BSPointerHandle_TESObjectREFR* GetHandle(BSPointerHandle_TESObjectREFR* out) throw();
 };
 
-void Owner_140c77730::FUN_140c77730(Source_140c77730* source)
+void AddUnique(void* listData, BSPointerHandle_TESObjectREFR* key) throw();
+
+class NonActorMagicCaster
 {
-    ScopedMemoryContext_140c77730 scope(0x5c);
-    if (source)
-    {
-        DAT_145a6ab30.Lock();
-        Key_140c77730 key;
-        FUN_14021f080(table, FUN_140411410(source, &key));
-        DAT_145a6ab30.Unlock();
-    }
+public:
+	class Manager
+	{
+	public:
+		void Add(TESObjectREFR* apCaster);
+
+		void* vtable;		// 0x00
+		char listData[8];	// 0x08
+	};
+};
+
+// src: PC_PDB_2019 0x140c77730
+void NonActorMagicCaster::Manager::Add(TESObjectREFR* apCaster)
+{
+	ScopedMemoryContext_140c77730 scope(0x5c);
+	if (apCaster)
+	{
+		DAT_145a6ab30.Lock();
+		BSPointerHandle_TESObjectREFR key;
+		AddUnique(listData, apCaster->GetHandle(&key));
+		DAT_145a6ab30.Unlock();
+	}
 }
-}   // namespace f4m_140c77730
+}	// namespace f4m_140c77730
 
 // @f4 0x140c777e0
 namespace f4m_140c777e0 {

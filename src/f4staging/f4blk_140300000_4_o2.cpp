@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BGSStaticCollection.h"
+#include "BSFadeNode.h"
 
 // @f4 0x140304000
 namespace f4m_140304000 {
@@ -1331,25 +1333,39 @@ Node140cd2190* FUN_140304e90(Node140cd2190* cur, Node140cd2190* end)
 }   // namespace f4m_140304e90
 
 // @f4 0x140304eb0
-namespace f4m_140304eb0 {
-// src: reasoned name
+class BGSStaticCollection;
+extern const NiRTTI DAT_1458e3120;   // BGSStaticCollection::RootFacade::ms_RTTI
 
-extern unsigned char DAT_1458e3120[];
-
-void* FUN_140304eb0()
+// src: PC_PDB_2019 0x140304eb0
+const NiRTTI* BGSStaticCollection::RootFacade::GetRTTI() const
 {
-    return DAT_1458e3120;
+    return &DAT_1458e3120;
 }
-}   // namespace f4m_140304eb0
 
 // @f4 0x140304ec0
 namespace f4m_140304ec0 {
-struct Obj {
-    char m_pad_0x0[0xac];
-    float m_value;
+class NiTransform
+{
+public:
+    char pad00[0x3c];
+    float m_fScale;   // 0x3C
 };
 
-float FUN_140304ec0(Obj* self) { return self->m_value; }
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+    float GetWorldScale() const;
+
+    char pad08[0x68];
+    NiTransform m_kWorld;   // 0x70
+};
+
+// src: PC_PDB_2019 0x140304ec0
+float NiAVObject::GetWorldScale() const
+{
+    return m_kWorld.m_fScale;
+}
 }   // namespace f4m_140304ec0
 
 // @f4 0x140304ed0
@@ -1387,47 +1403,32 @@ void FUN_140304f40(void* self, uint32_t index)
 }   // namespace f4m_140304f40
 
 // @f4 0x140304fa0
-namespace f4m_140304fa0 {
-class BGSStaticCollection
+// src: PC_PDB_2019 0x140304fa0
+BSFadeNode* BSFadeNode::IsFadeNode()
 {
-public:
-    class RootFacade;
-};
-
-BGSStaticCollection::RootFacade* FUN_140304fa0(BGSStaticCollection::RootFacade* self)
-{
-    return self;
+    return this;
 }
-}   // namespace f4m_140304fa0
 
 // @f4 0x140304fb0
-namespace f4m_140304fb0 {
-// Virtual slot 68 of BGSStaticCollection::RootFacade: always reports zero.
-int FUN_140304fb0()
+// src: PC_PDB_2019 0x140304fb0
+BSLeafAnimNode* BSFadeNode::IsLeafAnimNode()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140304fb0
 
 // @f4 0x140304fc0
-namespace f4m_140304fc0 {
-// Virtual slot 69 of BGSStaticCollection::RootFacade: a no-op that returns 0.
-int FUN_140304fc0() { return 0; }
-}   // namespace f4m_140304fc0
+// src: PC_PDB_2019 0x140304fc0
+const BSLeafAnimNode* BSFadeNode::IsLeafAnimNode() const
+{
+    return NULL;
+}
 
 // @f4 0x140304fd0
-namespace f4m_140304fd0 {
-class BGSStaticCollection
+// src: PC_PDB_2019 0x140304fd0
+BSTreeNode* BSFadeNode::IsTreeNode()
 {
-public:
-    class RootFacade;
-};
-
-int FUN_140304fd0(const BGSStaticCollection::RootFacade*)
-{
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140304fd0
 
 // @f4 0x140304fe0
 namespace f4m_140304fe0 {

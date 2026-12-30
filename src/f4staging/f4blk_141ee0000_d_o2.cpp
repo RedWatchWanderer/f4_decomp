@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbManualSelectorGenerator.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -476,13 +477,11 @@ void FUN_141eedcf0(void* unused1, void* unused2, void** slot, void* value)
 }   // namespace f4m_141eedcf0
 
 // @f4 0x141eedd10
-namespace f4m_141eedd10 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141eedd10()
+// src: PC_PDB_2019 0x141eedd10
+bool hkbManualSelectorGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_141eedd10
 
 // @f4 0x141eedd20
 namespace f4m_141eedd20 {

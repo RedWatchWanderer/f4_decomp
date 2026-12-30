@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "Script.h"
 
 // @f4 0x140500010
 namespace f4m_140500010 {
@@ -267,13 +268,13 @@ bool Cmd_SetOpenState_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 }   // namespace f4m_1405002d0
 
 // @f4 0x1405003d0
-namespace f4m_1405003d0 {
-// Always true (a trivial override).
-bool FUN_1405003d0()
+// src: PC_PDB_2019 0x1405003d0
+bool Script::ShowClassMenu(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405003d0
 
 // @f4 0x1405003e0
 namespace f4m_1405003e0 {
@@ -311,13 +312,13 @@ bool FUN_1405003e0(const ScriptParameter* parameters, const uint8_t* bytecode, T
 }   // namespace f4m_1405003e0
 
 // @f4 0x140500480
-namespace f4m_140500480 {
-// Always true (a trivial override).
-bool FUN_140500480()
+// src: PC_PDB_2019 0x140500480
+bool Script::ShowNameMenu(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140500480
 
 // @f4 0x140500490
 namespace f4m_140500490 {
@@ -368,13 +369,13 @@ bool FUN_140500490(const ParameterInfo* parameters, const void* scriptData,
 }   // namespace f4m_140500490
 
 // @f4 0x140500540
-namespace f4m_140500540 {
-// Always true (a trivial override).
-bool FUN_140500540()
+// src: PC_PDB_2019 0x140500540
+bool Script::ShowRepairMenuFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140500540
 
 // @f4 0x140500550
 namespace f4m_140500550 {
@@ -497,31 +498,31 @@ uintptr_t FUN_140500740(void*, void*, const void* input, void*, void*, void*, vo
 }   // namespace f4m_140500740
 
 // @f4 0x140500780
-namespace f4m_140500780 {
-// Always true (a trivial override).
-bool FUN_140500780()
+// src: PC_PDB_2019 0x140500780
+bool Script::GetIsClassDefaultFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140500780
 
 // @f4 0x140500790
-namespace f4m_140500790 {
-// Always true (a trivial override).
-bool FUN_140500790()
+// src: PC_PDB_2019 0x140500790
+bool Script::GetIsMyClassDefaultFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140500790
 
 // @f4 0x1405007a0
-namespace f4m_1405007a0 {
-// Always true (a trivial override).
-bool FUN_1405007a0()
+// src: PC_PDB_2019 0x1405007a0
+bool Script::ShowSpellmakingMenu(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405007a0
 
 // @f4 0x1405007b0
 namespace f4m_1405007b0 {

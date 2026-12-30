@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkTrackerRefPtrLayoutHandler.h"
 #include "havok_base.h"
 
 // @f4 0x141ac4030
@@ -1558,11 +1559,9 @@ void FUN_141ac4f90(Owner_141ac4f90* unused, Owner_141ac4f90* owner, uint64_t* so
 }   // namespace f4m_141ac4f90
 
 // @f4 0x141ac4ff0
-namespace f4m_141ac4ff0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_141ac4ff0()
+// src: PC_PDB_2019 0x141ac4ff0
+unsigned __int64 hkTrackerRefPtrLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }
-}   // namespace f4m_141ac4ff0
+

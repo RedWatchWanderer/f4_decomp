@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
+#include "TESQuest.h"
 
 // @f4 0x1405d7050
 namespace f4m_1405d7050 {
@@ -517,16 +518,12 @@ void TESQuest::StopAllScenes()
 }   // namespace f4m_1405d7a90
 
 // @f4 0x1405d7af0
-namespace f4m_1405d7af0 {
-void FUN_1405d7d30(void*);
-void FUN_1405d7db0(void*);
-
-void FUN_1405d7af0(void* apArg1)
+// src: PC_PDB_2019 0x1405d7af0
+void TESQuest::UpdateQuest()
 {
-    FUN_1405d7d30(apArg1);
-    FUN_1405d7db0(apArg1);
+    StartOrEndScenes();
+    RunActiveScenes();
 }
-}   // namespace f4m_1405d7af0
 
 // @f4 0x1405d7b20
 namespace f4m_1405d7b20 {

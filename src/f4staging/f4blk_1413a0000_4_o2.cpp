@@ -1136,12 +1136,21 @@ void FUN_1413a4e20(Holder* holder)
 }   // namespace f4m_1413a4e20
 
 // @f4 0x1413a4e40
-namespace f4m_1413a4e40 {
-// Does nothing (an empty override or callback).
-void FUN_1413a4e40()
+template <class T0, template<class> class T1>
+class BSTSmartPointer;
+template <class T0>
+struct BSTSmartPointerIntrusiveRefCount;
+
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+// src: PC_PDB_2019 0x1413a4e40
+void BindActorValueToScript(BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount> const&)
 {
 }
-}   // namespace f4m_1413a4e40
+}
 
 // @f4 0x1413a4e50
 namespace f4m_1413a4e50 {

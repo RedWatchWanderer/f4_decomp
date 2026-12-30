@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_DrawingContext.h"
 
 // @f4 0x142265020
 namespace f4m_142265020 {
@@ -948,22 +949,17 @@ uint32_t FUN_1422659d0(int64_t argument1,uint64_t argument2)
 }   // namespace f4m_1422659d0
 
 // @f4 0x142265dd0
-namespace f4m_142265dd0 {
-struct Flags142265dd0_142265dd0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142265dd0
+void DrawingContext::BeginFill()
 {
-    char unk00[0xcc];
-    uint8_t flags;
-};
-
-void FUN_142266990(Flags142265dd0_142265dd0* actor);
-
-void FUN_142265dd0(Flags142265dd0_142265dd0* actor)
-{
-    if ((actor->flags & 0x10) != 0)
-        FUN_142266990(actor);
-    actor->flags |= 0x14;
+    if ((States & 0x10) != 0)
+        EndFill();
+    States |= 0x14;
 }
-}   // namespace f4m_142265dd0
+}
+}
 
 // @f4 0x142265e10
 namespace f4m_142265e10 {

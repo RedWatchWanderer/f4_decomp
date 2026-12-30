@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stdarg.h>
+#include "DebugText.h"
+#include "Scaleform_MemoryFile.h"
 
 // @f4 0x14211a0b0
 namespace f4m_14211a0b0 {
@@ -128,33 +130,25 @@ CacheEntry** EntryCache::FUN_14211a1e0(const ID& arID, const CacheEntry* const a
 }   // namespace f4m_14211a1e0
 
 // @f4 0x14211a2a0
-namespace f4m_14211a2a0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct MemoryFile
-{
-    uint8_t unknown000[0x20];
-    int currentPosition;
-    int seekPosition;
-};
-
-int FUN_14211a2a0(MemoryFile* object, int offset, int origin)
+namespace Scaleform {
+// src: PC_PDB_2019 0x14211a2a0
+int MemoryFile::Seek(int offset, int origin)
 {
     switch (origin)
     {
     case 0:
-        object->seekPosition = offset;
+        FileIndex = offset;
         return offset;
     case 1:
-        object->seekPosition += offset;
+        FileIndex += offset;
         break;
     case 2:
-        object->seekPosition = object->currentPosition - offset;
-        return object->seekPosition;
+        FileIndex = FileSize - offset;
+        return FileIndex;
     }
-    return object->seekPosition;
+    return FileIndex;
 }
-}   // namespace f4m_14211a2a0
+}
 
 // @f4 0x14211a2d0
 namespace f4m_14211a2d0 {
@@ -1038,19 +1032,11 @@ uint32_t Object_14211af60::FUN_14211af60(int32_t index) const
 }   // namespace f4m_14211af60
 
 // @f4 0x14211af70
-namespace f4m_14211af70 {
-struct Object_14211af70
+// src: PC_PDB_2019 0x14211af70
+int DebugText::GetLineHeight() const
 {
-    uint8_t unk00[0x40];
-    uint32_t value; // 0x40
-};
-
-// Returns the 32-bit field at offset 0x40.
-uint32_t FUN_14211af70(const Object_14211af70* object)
-{
-    return object->value;
+    return iFontHeight;
 }
-}   // namespace f4m_14211af70
 
 // @f4 0x14211af80
 namespace f4m_14211af80 {

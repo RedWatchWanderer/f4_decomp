@@ -758,20 +758,40 @@ char* FUN_140c518f0(char* arg0)
 namespace f4m_140c519a0 {
 extern int DAT_1438cce00;
 extern unsigned char DAT_1438cc980[];
-void FUN_141b0f2e0(void*, void*, int);
-void FUN_141b0f450(void*, void*);
 
-void FUN_140c519a0(void* apArg1)
+void MemoryManager__Deallocate(void* apManager, void* apMem, int abAlignmentRequired);
+void MemoryManager__UpdateInitState(void* apInstanceBuffer, void* apuiInitFence);
+
+class DynamicMemoryManagementPol;
+
+template <class CharT, int Capacity, class Policy>
+class BSStringT
 {
-    void* obj = *(void**)apArg1;
-    if (obj != nullptr)
+public:
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+};
+
+class ActiveEffectReplaceTagsFunc {
+public:
+    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;
+
+    // src: PC_PDB_2019 0x140c519a0
+    ~ActiveEffectReplaceTagsFunc();
+};
+
+ActiveEffectReplaceTagsFunc::~ActiveEffectReplaceTagsFunc()
+{
+    char* pString = this->cBuffer.pString;
+    if (pString != nullptr)
     {
         if (DAT_1438cce00 != 2)
         {
-            FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+            MemoryManager__UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
         }
-        FUN_141b0f2e0(DAT_1438cc980, obj, 0);
-        *(void**)apArg1 = nullptr;
+        MemoryManager__Deallocate(DAT_1438cc980, pString, 0);
+        this->cBuffer.pString = nullptr;
     }
 }
 }   // namespace f4m_140c519a0
@@ -794,12 +814,7 @@ void FUN_140c51a00(void* array) {
 
 // @f4 0x140c51a50
 namespace f4m_140c51a50 {
-// Replaces one tag of an active effect's description text: the magnitude
-// (adjusted for negation, percentage display and difficulty), the duration
-// (rounded), the area, or the value of a named global; any other tag is kept
-// as it is. The result is written between the prefix and suffix and returned.
-
-class DynamicMemoryManagementPol;
+class Actor;
 
 extern char DAT_142c4bb83[];
 
@@ -807,44 +822,51 @@ template <class CharT, int Capacity, class Policy>
 class BSStringT
 {
 public:
-    bool Set(const CharT* text, size_t length);
+    bool Set(const CharT* apString, size_t auiMaxLen);
 
-    const CharT* c_str() const { return data ? data : DAT_142c4bb83; }
+    const CharT* c_str() const { return pString ? pString : DAT_142c4bb83; }
 
-    CharT*   data;
-    uint16_t size;
-    uint16_t capacity;
+    CharT*   pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
+
+class DynamicMemoryManagementPol;
 
 class BSString : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
 };
 
-int FormatBSString(BSString* out, const char* format, ...);
+int BSStringT_char__SPrintF(BSString* out, const char* apFormat, ...);
 
 class ActorValueInfo
 {
 public:
     uint8_t  pad000[0x16c];
-    uint32_t flags;
+    uint32_t uFlags;
 
-    bool IsPercentage() const { return ((flags >> 23) & 1) != 0; }
+    bool IsPercentage() const { return ((uFlags >> 23) & 1) != 0; }
 };
 
 class EffectSetting
 {
 public:
-    bool ShouldNegateMagnitude(const ActorValueInfo& actorValue);
+    struct EffectSettingData
+    {
+        uint32_t        iFlags;
+        uint8_t         pad004[0x64];
+        ActorValueInfo* pPrimaryAV;
+    };
 
-    uint8_t         pad000[0x70];
-    uint32_t        flags;
-    uint8_t         pad074[0x64];
-    ActorValueInfo* primaryActorValue;
+    bool ShouldNegateMagnitude(const ActorValueInfo& arActorValue);
 
-    bool IsDetrimental() const { return ((flags >> 1) & 1) != 0; }
-    bool HidesDuration() const { return ((flags >> 9) & 1) != 0; }
-    bool HidesMagnitude() const { return ((flags >> 10) & 1) != 0; }
-    bool HidesArea() const { return ((flags >> 11) & 1) != 0; }
+    uint8_t           pad000[0x70];
+    EffectSettingData data;
+
+    bool IsDetrimental() const { return ((data.iFlags >> 1) & 1) != 0; }
+    bool HidesDuration() const { return ((data.iFlags >> 9) & 1) != 0; }
+    bool HidesMagnitude() const { return ((data.iFlags >> 10) & 1) != 0; }
+    bool HidesArea() const { return ((data.iFlags >> 11) & 1) != 0; }
 };
 
 class Effect
@@ -860,7 +882,7 @@ public:
     int GetArea() const;
 
     uint8_t        pad000[0x10];
-    EffectSetting* setting;
+    EffectSetting* pEffectSetting;
 };
 
 class ActiveEffect
@@ -869,9 +891,9 @@ public:
     float GetMagnitude() const;
 
     uint8_t     pad000[0x50];
-    EffectItem* effect;
+    EffectItem* pEffect;
     uint8_t     pad058[0x24];
-    float       duration;
+    float       fDuration;
 };
 
 template <class T>
@@ -885,25 +907,25 @@ class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
 public:
     uint8_t         pad000[0xd8];
-    ActorValueInfo* health;
+    ActorValueInfo* pHEALTH;
 };
 
 class Actor
 {
 public:
-    float DifficultyLevelAdjustHealthModifier(float value);
+    float DifficultyLevelAdjustHealthModifier(float afValue);
 };
 
 struct TESForm
 {
     uint8_t pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct TESGlobal : TESForm
 {
     uint8_t pad1b[0x15];
-    float   value;
+    float   fValue;
 };
 
 extern Actor* DAT_145aa4388;
@@ -912,7 +934,7 @@ extern char DAT_142c4e2dc[];
 extern const float DAT_142c4b7a8;
 extern const float DAT_142c4b1a0;
 
-TESForm* FUN_140152eb0(const char* editorID);
+TESForm* TESForm__GetFormByEditorID(const char* apSearchID);
 
 inline float RoundToNearest(float value)
 {
@@ -922,60 +944,61 @@ inline float RoundToNearest(float value)
 
 struct ActiveEffectReplaceTagsFunc
 {
-    BSString      text;
-    ActiveEffect* activeEffect;
-    const char*   prefix;
-    const char*   suffix;
+    BSString      cBuffer;
+    ActiveEffect* pEffect;
+    const char*   pBeginTagFormat;
+    const char*   pEndTagFormat;
 
-    const char* FUN_140c51a50(const char* tag, const char* unused, const char* label);
+    // src: PC_PDB_2019 0x140c51a50
+    const char* operator()(const char* apTag, const char* /*unused*/, const char* apLabel);
 };
 
-const char* ActiveEffectReplaceTagsFunc::FUN_140c51a50(const char* tag, const char* unused, const char* label)
+const char* ActiveEffectReplaceTagsFunc::operator()(const char* apTag, const char* /*unused*/, const char* apLabel)
 {
-    text.Set(DAT_142c4bb83, 0);
-    if (activeEffect)
+    cBuffer.Set(DAT_142c4bb83, 0);
+    if (pEffect)
     {
-        if (!_stricmp(tag, DAT_142c4e2d0))
+        if (!_stricmp(apTag, DAT_142c4e2d0))
         {
-            if (!activeEffect->effect->setting->HidesMagnitude())
+            if (!pEffect->pEffect->pEffectSetting->HidesMagnitude())
             {
-                float magnitude = activeEffect->GetMagnitude();
-                ActorValueInfo* actorValue = activeEffect->effect->setting->primaryActorValue;
-                if (actorValue)
+                float fmagnitude = pEffect->GetMagnitude();
+                ActorValueInfo* pinfo = pEffect->pEffect->pEffectSetting->data.pPrimaryAV;
+                if (pinfo)
                 {
-                    if (activeEffect->effect->setting->ShouldNegateMagnitude(*actorValue))
-                        magnitude = -magnitude;
-                    if (actorValue->IsPercentage())
-                        magnitude *= DAT_142c4b7a8;
+                    if (pEffect->pEffect->pEffectSetting->ShouldNegateMagnitude(*pinfo))
+                        fmagnitude = -fmagnitude;
+                    if (pinfo->IsPercentage())
+                        fmagnitude *= DAT_142c4b7a8;
                 }
-                if (ActorValue::QInstance().health == actorValue && activeEffect->effect->IsHostile() &&
-                    !activeEffect->effect->setting->IsDetrimental())
-                    magnitude = DAT_145aa4388->DifficultyLevelAdjustHealthModifier(magnitude);
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(magnitude), suffix);
+                if (ActorValue::QInstance().pHEALTH == pinfo && pEffect->pEffect->IsHostile() &&
+                    !pEffect->pEffect->pEffectSetting->IsDetrimental())
+                    fmagnitude = DAT_145aa4388->DifficultyLevelAdjustHealthModifier(fmagnitude);
+                BSStringT_char__SPrintF(&cBuffer, "%s%u%s", pBeginTagFormat, static_cast<uint32_t>(fmagnitude), pEndTagFormat);
             }
         }
-        else if (!_stricmp(tag, DAT_142c4e2dc))
+        else if (!_stricmp(apTag, DAT_142c4e2dc))
         {
-            if (!activeEffect->effect->setting->HidesDuration())
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(RoundToNearest(activeEffect->duration)), suffix);
+            if (!pEffect->pEffect->pEffectSetting->HidesDuration())
+                BSStringT_char__SPrintF(&cBuffer, "%s%u%s", pBeginTagFormat, static_cast<uint32_t>(RoundToNearest(pEffect->fDuration)), pEndTagFormat);
         }
-        else if (!_stricmp(tag, "AREA"))
+        else if (!_stricmp(apTag, "AREA"))
         {
-            if (!activeEffect->effect->setting->HidesArea())
-                FormatBSString(&text, "%s%d%s", prefix, activeEffect->effect->GetArea(), suffix);
+            if (!pEffect->pEffect->pEffectSetting->HidesArea())
+                BSStringT_char__SPrintF(&cBuffer, "%s%d%s", pBeginTagFormat, pEffect->pEffect->GetArea(), pEndTagFormat);
         }
-        else if (!_stricmp(tag, "GLOBAL"))
+        else if (!_stricmp(apTag, "GLOBAL"))
         {
-            TESForm* form = FUN_140152eb0(label);
-            if (form && form->formType == 0xb)
-                FormatBSString(&text, "%s%u%s", prefix, static_cast<uint32_t>(static_cast<TESGlobal*>(form)->value), suffix);
+            TESForm* pform = TESForm__GetFormByEditorID(apLabel);
+            if (pform && pform->cFormType == 0xb)
+                BSStringT_char__SPrintF(&cBuffer, "%s%u%s", pBeginTagFormat, static_cast<uint32_t>(static_cast<TESGlobal*>(pform)->fValue), pEndTagFormat);
         }
         else
         {
-            FormatBSString(&text, "%s%s%s", prefix, tag, suffix);
+            BSStringT_char__SPrintF(&cBuffer, "%s%s%s", pBeginTagFormat, apTag, pEndTagFormat);
         }
     }
-    return text.c_str();
+    return cBuffer.c_str();
 }
 }   // namespace f4m_140c51a50
 

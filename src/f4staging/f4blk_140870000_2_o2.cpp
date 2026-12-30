@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140870000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatPathBuilder.h"
+#include "CombatPathingGoalPolicy.h"
+#include "CombatPathingGoalPolicyWithdraw.h"
 
 
 // @f4 0x140872020
@@ -425,13 +428,11 @@ float FUN_140872630()
 }   // namespace f4m_140872630
 
 // @f4 0x140872640
-namespace f4m_140872640 {
-// Always false (a trivial override).
-bool FUN_140872640()
+// src: PC_PDB_2019 0x140872640
+bool CombatPathingGoalPolicyWithdraw::GetGoalLocation(NiPoint3&)
 {
     return false;
 }
-}   // namespace f4m_140872640
 
 // @f4 0x140872650
 namespace f4m_140872650 {
@@ -562,24 +563,18 @@ void* FUN_1408727d0(TypedPartOwner1d0* object, uint32_t id)
 }   // namespace f4m_1408727d0
 
 // @f4 0x140872850
-namespace f4m_140872850 {
-void FUN_1411e50e0();
-
-void FUN_140872850(void)
+// src: PC_PDB_2019 0x140872850
+float CombatPathBuilder::GetGoalRadius() const
 {
-    FUN_1411e50e0();
-    return;
+    return GetTargetRadius();
 }
-}   // namespace f4m_140872850
 
 // @f4 0x140872860
-namespace f4m_140872860 {
-// Zero value for callers that query this entry.
-float FUN_140872860()
+// src: PC_PDB_2019 0x140872860
+float CombatPathingGoalPolicy::GetHeuristic(const CombatNavmeshSearchNode&) const
 {
     return 0.0f;
 }
-}   // namespace f4m_140872860
 
 // @f4 0x1408728b0
 namespace f4m_1408728b0 {

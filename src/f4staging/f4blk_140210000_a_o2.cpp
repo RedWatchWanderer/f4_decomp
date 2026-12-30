@@ -182,11 +182,15 @@ int FUN_14021ab60(Holder* object, void* source)
 }   // namespace f4m_14021ab60
 
 // @f4 0x14021af60
-namespace f4m_14021af60 {
-extern uint8_t DAT_1436dba81;
+extern bool DAT_1436dba81;   // Workshop::bEditMode
 
-bool FUN_14021af60() { return DAT_1436dba81 == 0; }
-}   // namespace f4m_14021af60
+namespace Workshop {
+// src: PC_PDB_2019 0x14021af60
+bool QNewItemMode()
+{
+    return DAT_1436dba81 == false;
+}
+}
 
 // @f4 0x14021af80
 namespace f4m_14021af80 {

@@ -1625,23 +1625,33 @@ void FUN_141a50de0(void)
 }   // namespace f4m_141a50de0
 
 // @f4 0x141a50df0
-namespace f4m_141a50df0 {
-void FUN_141a05a60();
-
-void FUN_141a50df0(void)
-{
-    FUN_141a05a60();
-    return;
+namespace hkbInternal {
+namespace hks {
+class StructProto;
 }
-}   // namespace f4m_141a50df0
+}
+
+namespace hkbInternal {
+struct lua_State;
+void hksi_hks_createstruct(lua_State* s, const hks::StructProto* proto);
+}
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a50df0
+void hks_createstruct(lua_State* s, const hks::StructProto* proto)
+{
+    hksi_hks_createstruct(s, proto);
+}
+}
 
 // @f4 0x141a50e00
-namespace f4m_141a50e00 {
-uint64_t FUN_141a50e00(void)
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a50e00
+unsigned __int64 hks_getCycles()
 {
     return __rdtsc();
 }
-}   // namespace f4m_141a50e00
+}
 
 // @f4 0x141a50e10
 namespace f4m_141a50e10 {

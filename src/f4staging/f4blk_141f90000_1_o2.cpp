@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclVolumeConstraintMx.h"
 
 // @f4 0x141f910a0
 namespace f4m_141f910a0 {
@@ -276,14 +277,11 @@ Result_141f91410 Object_141f91410::FUN_141f91410()
 }   // namespace f4m_141f91410
 
 // @f4 0x141f91420
-namespace f4m_141f91420 {
-class hclVolumeConstraintMx;
-
-unsigned int FUN_141f91420(const hclVolumeConstraintMx*)
+// src: PC_PDB_2019 0x141f91420
+unsigned int hclVolumeConstraintMx::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f91420
 
 // @f4 0x141f91430
 namespace f4m_141f91430 {

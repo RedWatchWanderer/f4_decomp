@@ -3,13 +3,14 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "QueuedReference.h"
 
 // @f4 0x1400e25a0
-namespace f4m_1400e25a0 {
-extern "C" void FUN_1400e20c0(void* self);
 // src: PC_PDB_2019 0x1400e25a0
-void FUN_1400e25a0(void* self) { FUN_1400e20c0(self); }
-}   // namespace f4m_1400e25a0
+void QueuedReference::DoAttach()
+{
+    DoAttach3D();
+}
 
 // @f4 0x1400e25b0
 namespace f4m_1400e25b0 {

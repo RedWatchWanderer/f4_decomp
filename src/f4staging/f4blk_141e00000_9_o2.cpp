@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "hknpVehicleRayCastWheelCollide.h"
+#include "hknpVehicleWheelCollide.h"
 
 // @f4 0x141e09040
 namespace f4m_141e09040 {
@@ -1559,21 +1561,21 @@ template struct hkArray_141e09ef0<Elem_141e09ef0>;
 }   // namespace f4m_141e09ef0
 
 // @f4 0x141e09f60
-namespace f4m_141e09f60 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141e09f60() {
+// src: PC_PDB_2019 0x141e09f60
+void hknpVehicleWheelCollide::wheelCollideCallback(
+    const hknpVehicleInstance* vehicle, unsigned char wheelIndex,
+    hknpVehicleWheelCollide::CollisionDetectionWheelOutput& cdInfo)
+{
 }
-}   // namespace f4m_141e09f60
 
 // @f4 0x141e09f70
-namespace f4m_141e09f70 {
-extern unsigned char DAT_1465761b0[];
+extern const hkClass DAT_1465761b0;   // hknpVehicleRayCastWheelCollideClass
 
-void* FUN_141e09f70()
+// src: PC_PDB_2019 0x141e09f70
+const hkClass& hknpVehicleRayCastWheelCollide::staticClass()
 {
     return DAT_1465761b0;
 }
-}   // namespace f4m_141e09f70
 
 // @f4 0x141e09f80
 namespace f4m_141e09f80 {

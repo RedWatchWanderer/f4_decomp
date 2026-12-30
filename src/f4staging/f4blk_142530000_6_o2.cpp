@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "MovementMessageBlocked.h"
 
 // @f4 0x142536020
 namespace f4m_142536020 {
@@ -766,31 +767,22 @@ int FUN_1425368e0()
 }   // namespace f4m_1425368e0
 
 // @f4 0x142536920
-namespace f4m_142536920 {
-class MovementMessageBlocked;
-
-void FUN_142536920(MovementMessageBlocked*)
+// src: PC_PDB_2019 0x142536920
+void MovementMessageBlocked::Write(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_142536920
 
 // @f4 0x142536930
-namespace f4m_142536930 {
-class MovementMessageBlocked;
-
-void FUN_142536930(MovementMessageBlocked*)
+// src: PC_PDB_2019 0x142536930
+void MovementMessageBlocked::Read(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_142536930
 
 // @f4 0x142536940
-namespace f4m_142536940 {
-class MovementMessageBlocked;
-
-void FUN_142536940(MovementMessageBlocked*)
+// src: PC_PDB_2019 0x142536940
+void MovementMessageBlocked::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_142536940
 
 // @f4 0x142536950
 namespace f4m_142536950 {

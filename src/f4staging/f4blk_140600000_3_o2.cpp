@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "TESRace.h"
+#include "WEAPON_TYPE.h"
 
 // @f4 0x1406030a0
 namespace f4m_1406030a0 {
@@ -1275,32 +1277,18 @@ void TESRace::AddEquipSlot(BGSEquipSlot* slot)
 }   // namespace f4m_140603eb0
 
 // @f4 0x140603f90
-namespace f4m_140603f90 {
-struct FlagsHolder_140603f90 {
-    uint8_t unk00[0x5f0];
-    int flags;
-};
-
-bool FUN_140603f90(const FlagsHolder_140603f90* holder, int bit)
+// src: PC_PDB_2019 0x140603f90
+bool TESRace::QCanUseWeaponType(WEAPON_TYPE aeType) const
 {
-    return (holder->flags & (1 << bit)) != 0;
+    return (uiValidEquipTypes & (1 << aeType)) != WEAPON_HAND_TO_HAND;
 }
-}   // namespace f4m_140603f90
 
 // @f4 0x140603fb0
-namespace f4m_140603fb0 {
-// The object holding the flag word tested here.  src: reasoned name
-struct FlagHolder {
-    char pad00[0x5f0];
-    uint32_t flags;     // +0x5f0
-};
-
-// Tells whether any of the low selection bits is set.  src: reasoned name
-bool FUN_140603fb0(FlagHolder* self)
+// src: PC_PDB_2019 0x140603fb0
+bool TESRace::QCanUseWeapons() const
 {
-    return (self->flags & 0x1fe) > 0;
+    return (uiValidEquipTypes & 0x1fe) > 0;
 }
-}   // namespace f4m_140603fb0
 
 // @f4 0x140603fd0
 namespace f4m_140603fd0 {

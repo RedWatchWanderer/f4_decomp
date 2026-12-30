@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "ImageSpaceData.h"
+#include "ImageSpaceManager.h"
 
 // @f4 0x1427da0a0
 namespace f4m_1427da0a0 {
@@ -229,53 +231,18 @@ void FUN_1427daa70(Self1427daa70* self, long long value) {
 }   // namespace f4m_1427daa70
 
 // @f4 0x1427daa80
-namespace f4m_1427daa80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
-};
-
-void FUN_1427daa80(UnkObject* self, void* value) {
-    self->unk68 = value;
+// src: PC_PDB_2019 0x1427daa80
+void ImageSpaceManager::SetOverrideBaseData(const ImageSpaceBaseData* apBaseData)
+{
+    pOverRideBaseData = apBaseData;
 }
-}   // namespace f4m_1427daa80
 
 // @f4 0x1427daa90
-namespace f4m_1427daa90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void FUN_1427daa90(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x1427daa90
+void ImageSpaceManager::SetUnderwaterBaseData(const ImageSpaceBaseData* apBaseData)
+{
+    pUnderwaterBaseData = apBaseData;
 }
-}   // namespace f4m_1427daa90
 
 // @f4 0x1427dabe0
 namespace f4m_1427dabe0 {
@@ -361,22 +328,11 @@ void FUN_1427dad50(Object* apArg1)
 }   // namespace f4m_1427dad50
 
 // @f4 0x1427dad60
-namespace f4m_1427dad60 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1427dad60
+void ImageSpaceManager::FinishApplyModifiers()
 {
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-void FUN_14284cc30(void*);
-
-void FUN_1427dad60(Object* apArg1)
-{
-    FUN_14284cc30(&apArg1->m80);
+    kCurrentEOFData.NormalizeColors();
 }
-}   // namespace f4m_1427dad60
 
 // @f4 0x1427dad70
 namespace f4m_1427dad70 {

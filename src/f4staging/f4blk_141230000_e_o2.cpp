@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include <emmintrin.h>
+#include "CombatAIFormulas.h"
 
 // @f4 0x14123e160
 namespace f4m_14123e160 {
@@ -311,19 +312,15 @@ extern "C" float FUN_14123e550(void* self, void* other)
 }   // namespace f4m_14123e550
 
 // @f4 0x14123e5c0
-namespace f4m_14123e5c0 {
-extern float DAT_14371d798;
-extern float DAT_14371d7b0;
-extern float DAT_14371d7c8;
+extern float DAT_14371d798;   // the value of the setting fCombatBlockTimeMin
+extern float DAT_14371d7b0;   // the value of the setting fCombatBlockTimeMid
+extern float DAT_14371d7c8;   // the value of the setting fCombatBlockTimeMax
 
-float FUN_14123b710();
-void FUN_14123ba90(float, float, float, float);
-
-void FUN_14123e5c0()
+// src: PC_PDB_2019 0x14123e5c0
+float CombatAIFormulas::CalcBlockTime(Actor* apActor)
 {
-    FUN_14123ba90(FUN_14123b710() * 2.0f - 1.0f, DAT_14371d798, DAT_14371d7b0, DAT_14371d7c8);
+    return Interpolate(CalcDefensiveMult(apActor) * 2.0f - 1.0f, DAT_14371d798, DAT_14371d7b0, DAT_14371d7c8);
 }
-}   // namespace f4m_14123e5c0
 
 // @f4 0x14123e600
 namespace f4m_14123e600 {
@@ -663,16 +660,13 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
 #pragma pop_macro("VPAD50")
 
 // @f4 0x14123eeb0
-namespace f4m_14123eeb0 {
-extern "C" float FUN_14123b770();
-extern "C" void FUN_14123ba90(float, float, float, float);
+extern float DAT_143722aa8;   // the value of the setting fCombatInventoryDesiredRangeScoreMultMin
+extern float DAT_143722ac0;   // the value of the setting fCombatInventoryDesiredRangeScoreMultMid
+extern float DAT_143722ad8;   // the value of the setting fCombatInventoryDesiredRangeScoreMultMax
 
-extern float DAT_143722aa8;
-extern float DAT_143722ac0;
-extern float DAT_143722ad8;
-
-void FUN_14123eeb0()
+// src: PC_PDB_2019 0x14123eeb0
+float CombatAIFormulas::CalcDesiredRangeScoreMult(Actor* apActor)
 {
-    FUN_14123ba90(FUN_14123b770(), DAT_143722aa8, DAT_143722ac0, DAT_143722ad8);
+    return Interpolate(CalcDefensiveMultOffset(apActor), DAT_143722aa8, DAT_143722ac0, DAT_143722ad8);
 }
-}   // namespace f4m_14123eeb0
+

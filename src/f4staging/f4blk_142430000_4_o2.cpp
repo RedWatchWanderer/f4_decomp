@@ -3,6 +3,13 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_GlyphShape.h"
+#include "Scaleform_Render_ImgBlurWrapperX.h"
+#include "Scaleform_Render_ImgBlurWrapperY.h"
+#include "Scaleform_Render_Rasterizer.h"
+#include "Scaleform_Render_StrokeScaler.h"
+#include "Scaleform_Render_TextMeshProvider.h"
 
 // @f4 0x142434940
 namespace f4m_142434940 {
@@ -183,24 +190,26 @@ void GlyphCache::Destroy()
 }   // namespace f4m_142434940
 
 // @f4 0x142434ab0
-namespace f4m_142434ab0 {
-extern void FUN_14246ca30(void* value);
-
-void FUN_142434ab0(void*, void* value)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434ab0
+void GlyphCache::EvictNotifier::Evict(TextMeshProvider* p)
 {
-    FUN_14246ca30(value);
+    p->OnEvictSlots();
 }
-}   // namespace f4m_142434ab0
+}
+}
 
 // @f4 0x142434ac0
-namespace f4m_142434ac0 {
-extern void FUN_14246ca30(void* value);
-
-void FUN_142434ac0(void*, void* value)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434ac0
+void GlyphCache::EvictText(TextMeshProvider* tm)
 {
-    FUN_14246ca30(value);
+    tm->OnEvictSlots();
 }
-}   // namespace f4m_142434ac0
+}
+}
 
 // @f4 0x142434ad0
 namespace f4m_142434ad0 {
@@ -222,12 +231,14 @@ uint32_t FUN_142434ad0(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_142434ad0
 
 // @f4 0x142434b10
-namespace f4m_142434b10 {
-// Does nothing (an empty override or callback).
-void FUN_142434b10()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434b10
+void StrokeScaler::FinalizePath(unsigned int, unsigned int, bool, bool)
 {
 }
-}   // namespace f4m_142434b10
+}
+}
 
 // @f4 0x142434b20
 namespace f4m_142434b20 {
@@ -572,29 +583,26 @@ float FUN_142434ec0(uint8_t* obj)
 }   // namespace f4m_142434ec0
 
 // @f4 0x142434ee0
-namespace f4m_142434ee0 {
-// Scaleform::Render::Rasterizer::GetGamma1 // src: PDB 1.10.155
-// Returns the rasterizer's Gamma1 correction factor, stored at offset 0x34.
-struct Rasterizer {
-    unsigned char pad00[0x34]; // fields before Gamma1 are unused here
-    float Gamma1;              // src: PDB 1.10.155
-};
-
-float FUN_142434ee0(Rasterizer* rasterizer)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434ee0
+float Rasterizer::GetGamma1() const
 {
-    return rasterizer->Gamma1;
+    return Gamma1;
 }
-}   // namespace f4m_142434ee0
+}
+}
 
 // @f4 0x142434ef0
-namespace f4m_142434ef0 {
-struct Obj {
-    char m_pad[0x38];
-    float m_value;
-};
-
-float FUN_142434ef0(Obj* self) { return self->m_value; }
-}   // namespace f4m_142434ef0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434ef0
+float Rasterizer::GetGamma2() const
+{
+    return Gamma2;
+}
+}
+}
 
 // @f4 0x142434f00
 namespace f4m_142434f00 {
@@ -623,81 +631,37 @@ uint64_t FUN_142434f00(const HashKey_142434f00* key)
 }   // namespace f4m_142434f00
 
 // @f4 0x142434f40
-namespace f4m_142434f40 {
-struct Record_142434f40
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434f40
+unsigned int ImgBlurWrapperX::GetHeight() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-int FUN_142434f40(const Record_142434f40* record)
-{
-    return record->unk18;
+    return H;
 }
-}   // namespace f4m_142434f40
+}
+}
 
 // @f4 0x142434f50
-namespace f4m_142434f50 {
-struct Record_142434f50
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434f50
+unsigned int ImgBlurWrapperY::GetHeight() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-};
-int FUN_142434f50(const Record_142434f50* record)
-{
-    return record->unk14;
+    return W;
 }
-}   // namespace f4m_142434f50
+}
+}
 
 // @f4 0x142434f60
-namespace f4m_142434f60 {
-struct Record_142434f60
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434f60
+unsigned int GlyphShape::GetHintedSize() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
-    int unk74;
-    int unk78;
-};
-int FUN_142434f60(const Record_142434f60* record)
-{
-    return record->unk78;
+    return HintedSize;
 }
-}   // namespace f4m_142434f60
+}
+}
 
 // @f4 0x142434f70
 namespace f4m_142434f70 {
@@ -741,24 +705,26 @@ void* FUN_142434fa0_Object::FUN_142434fa0() const
 }   // namespace f4m_142434fa0
 
 // @f4 0x142434fb0
-namespace f4m_142434fb0 {
-struct Obj {
-    char m_pad[0x18];
-    float m_value;
-};
-
-float FUN_142434fb0(Obj* self) { return self->m_value; }
-}   // namespace f4m_142434fb0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434fb0
+float StrokeScaler::GetLastX() const
+{
+    return LastX;
+}
+}
+}
 
 // @f4 0x142434fc0
-namespace f4m_142434fc0 {
-struct Obj {
-    char m_pad[0x1c];
-    float m_value;
-};
-
-float FUN_142434fc0(Obj* self) { return self->m_value; }
-}   // namespace f4m_142434fc0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142434fc0
+float StrokeScaler::GetLastY() const
+{
+    return LastY;
+}
+}
+}
 
 // @f4 0x142434fd0
 namespace f4m_142434fd0 {

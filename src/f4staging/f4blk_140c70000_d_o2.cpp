@@ -5,55 +5,45 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "OwnedCameraEffectController.h"
+#include "OwnedController.h"
+#include "ReferenceEffectController.h"
+#include "WeaponEnchantmentController.h"
 
 // @f4 0x140c7d020
-namespace f4m_140c7d020 {
-// Returns a zero value.
-float FUN_140c7d020()
+// src: PC_PDB_2019 0x140c7d020
+float ReferenceEffectController::GetParticleAttachExtent()
 {
     return 0.0f;
 }
-}   // namespace f4m_140c7d020
 
 // @f4 0x140c7d030
-namespace f4m_140c7d030 {
-class ReferenceEffectController;
-
-bool FUN_140c7d030(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d030
+bool ReferenceEffectController::GetUseParticleAttachExtent() const
 {
     return false;
 }
-}   // namespace f4m_140c7d030
 
 // @f4 0x140c7d040
-namespace f4m_140c7d040 {
-class ReferenceEffectController;
-
-bool FUN_140c7d040(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d040
+bool ReferenceEffectController::GetDoParticles() const
 {
     return true;
 }
-}   // namespace f4m_140c7d040
 
 // @f4 0x140c7d050
-namespace f4m_140c7d050 {
-class ReferenceEffectController;
-
-bool FUN_140c7d050(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d050
+bool ReferenceEffectController::GetParticlesUseLocalSpace() const
 {
     return false;
 }
-}   // namespace f4m_140c7d050
 
 // @f4 0x140c7d060
-namespace f4m_140c7d060 {
-class ReferenceEffectController;
-
-bool FUN_140c7d060(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d060
+bool ReferenceEffectController::GetUseRootWorldRotate() const
 {
     return false;
 }
-}   // namespace f4m_140c7d060
 
 // @f4 0x140c7d070
 namespace f4m_140c7d070 {
@@ -123,94 +113,66 @@ bool ReferenceEffectController::FUN_140c7d070()
 }   // namespace f4m_140c7d070
 
 // @f4 0x140c7d0b0
-namespace f4m_140c7d0b0 {
-class ReferenceEffectController;
-
-bool FUN_140c7d0b0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d0b0
+bool ReferenceEffectController::GetClearWhenCellIsUnloaded() const
 {
     return false;
 }
-}   // namespace f4m_140c7d0b0
 
 // @f4 0x140c7d0c0
-namespace f4m_140c7d0c0 {
-class ReferenceEffectController;
-
-bool FUN_140c7d0c0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d0c0
+bool ReferenceEffectController::EffectShouldFaceTarget() const
 {
     return false;
 }
-}   // namespace f4m_140c7d0c0
 
 // @f4 0x140c7d0d0
-namespace f4m_140c7d0d0 {
-class ReferenceEffectController;
-
-int FUN_140c7d0d0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d0d0
+TESObjectREFR* ReferenceEffectController::GetFacingTarget() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140c7d0d0
 
 // @f4 0x140c7d0e0
-namespace f4m_140c7d0e0 {
-class ReferenceEffectController;
-
-bool FUN_140c7d0e0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d0e0
+bool ReferenceEffectController::GetShaderUseParentCell() const
 {
     return true;
 }
-}   // namespace f4m_140c7d0e0
 
 // @f4 0x140c7d0f0
-namespace f4m_140c7d0f0 {
-class ReferenceEffectController;
-
-bool FUN_140c7d0f0(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d0f0
+bool ReferenceEffectController::EffectAttachesToCamera() const
 {
     return false;
 }
-}   // namespace f4m_140c7d0f0
 
 // @f4 0x140c7d100
-namespace f4m_140c7d100 {
-class ReferenceEffectController;
-
-bool FUN_140c7d100(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d100
+bool ReferenceEffectController::EffectRotatesWithCamera() const
 {
     return false;
 }
-}   // namespace f4m_140c7d100
 
 // @f4 0x140c7d110
-namespace f4m_140c7d110 {
-class ReferenceEffectController;
-
-bool FUN_140c7d110(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d110
+bool ReferenceEffectController::GetAllowTargetRoot() const
 {
     return true;
 }
-}   // namespace f4m_140c7d110
 
 // @f4 0x140c7d120
-namespace f4m_140c7d120 {
-class ReferenceEffectController;
-
-bool FUN_140c7d120(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d120
+bool ReferenceEffectController::IsReadyForAttach() const
 {
     return true;
 }
-}   // namespace f4m_140c7d120
 
 // @f4 0x140c7d130
-namespace f4m_140c7d130 {
-class ReferenceEffectController;
-
-// src: RTTI (slot 30 of ReferenceEffectController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7d130(ReferenceEffectController* object)
+// src: PC_PDB_2019 0x140c7d130
+void ReferenceEffectController::SetWindPoint(const NiPoint3&)
 {
 }
-}   // namespace f4m_140c7d130
 
 // @f4 0x140c7d140
 namespace f4m_140c7d140 {
@@ -229,34 +191,23 @@ const void* BGSProcedureRangeExecState::FUN_140c7d140() const
 }   // namespace f4m_140c7d140
 
 // @f4 0x140c7d150
-namespace f4m_140c7d150 {
-class ReferenceEffectController;
-
-bool FUN_140c7d150(const ReferenceEffectController*)
+// src: PC_PDB_2019 0x140c7d150
+bool ReferenceEffectController::GetAllowNo3D() const
 {
     return false;
 }
-}   // namespace f4m_140c7d150
 
 // @f4 0x140c7d160
-namespace f4m_140c7d160 {
-class ReferenceEffectController;
-
-// src: RTTI (slot 33 of ReferenceEffectController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7d160(ReferenceEffectController* object)
+// src: PC_PDB_2019 0x140c7d160
+void ReferenceEffectController::SaveGame(BGSSaveGameBuffer*) const
 {
 }
-}   // namespace f4m_140c7d160
 
 // @f4 0x140c7d170
-namespace f4m_140c7d170 {
-class ReferenceEffectController;
-
-// src: RTTI (slot 34 of ReferenceEffectController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c7d170(ReferenceEffectController* object)
+// src: PC_PDB_2019 0x140c7d170
+void ReferenceEffectController::LoadGame(BGSLoadGameBuffer*)
 {
 }
-}   // namespace f4m_140c7d170
 
 // @f4 0x140c7d180
 namespace f4m_140c7d180 {
@@ -295,29 +246,18 @@ CameraTarget* FUN_140c7d180(CameraEffectController* controller)
 }   // namespace f4m_140c7d180
 
 // @f4 0x140c7d1d0
-namespace f4m_140c7d1d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_140c7d1d0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x140c7d1d0
+BGSArtObject* OwnedController::GetHitEffectArt() const
+{
+    return pArt;
 }
-}   // namespace f4m_140c7d1d0
 
 // @f4 0x140c7d1e0
-namespace f4m_140c7d1e0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_140c7d1e0(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140c7d1e0
+TESEffectShader* OwnedController::GetHitEffectShader() const
+{
+    return pShader;
 }
-}   // namespace f4m_140c7d1e0
 
 // @f4 0x140c7d1f0
 namespace f4m_140c7d1f0 {
@@ -361,14 +301,11 @@ extern "C" void* FUN_140c7d210(void* self)
 }   // namespace f4m_140c7d210
 
 // @f4 0x140c7d260
-namespace f4m_140c7d260 {
-class OwnedController;
-
-bool FUN_140c7d260(const OwnedController*)
+// src: PC_PDB_2019 0x140c7d260
+bool OwnedController::GetManagerHandlesSaveLoad() const
 {
     return true;
 }
-}   // namespace f4m_140c7d260
 
 // @f4 0x140c7d270
 namespace f4m_140c7d270 {
@@ -551,40 +488,25 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
 }   // namespace f4m_140c7d5a0
 
 // @f4 0x140c7d660
-namespace f4m_140c7d660 {
-class OwnedCameraEffectController;
-
-bool FUN_140c7d660(const OwnedCameraEffectController*)
+// src: PC_PDB_2019 0x140c7d660
+bool OwnedCameraEffectController::EffectAttachesToCamera() const
 {
     return true;
 }
-}   // namespace f4m_140c7d660
 
 // @f4 0x140c7d670
-namespace f4m_140c7d670 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
-};
-
-unsigned int FUN_140c7d670(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x140c7d670
+bool OwnedCameraEffectController::EffectRotatesWithCamera() const
+{
+    return bInheritRotation;
 }
-}   // namespace f4m_140c7d670
 
 // @f4 0x140c7d680
-namespace f4m_140c7d680 {
-class OwnedCameraEffectController;
-
-bool FUN_140c7d680(const OwnedCameraEffectController*)
+// src: PC_PDB_2019 0x140c7d680
+bool OwnedCameraEffectController::GetClearWhenCellIsUnloaded() const
 {
     return true;
 }
-}   // namespace f4m_140c7d680
 
 // @f4 0x140c7d690
 namespace f4m_140c7d690 {
@@ -647,627 +569,751 @@ void FUN_140c7d700(char* arg0, char* arg1)
 
 // @f4 0x140c7d770
 namespace f4m_140c7d770 {
-// src: RTTI
+
 class ReferenceEffectController
 {
 public:
-    ReferenceEffectController() {}
-    virtual ~ReferenceEffectController();
-
-    void FUN_140c7d770();
+	ReferenceEffectController() {}
+	virtual ~ReferenceEffectController();
 };
 
-// Installs the class vtable (the body of an empty constructor or destructor).
-void ReferenceEffectController::FUN_140c7d770()
+class ActiveEffectReferenceEffectController : public ReferenceEffectController
 {
-    this->ReferenceEffectController::ReferenceEffectController();
+public:
+	// src: PC_PDB_2019 0x140c7d770
+	void Destructor();
+};
+
+void ActiveEffectReferenceEffectController::Destructor()
+{
+	this->ReferenceEffectController::ReferenceEffectController();
 }
-}   // namespace f4m_140c7d770
+}	// namespace f4m_140c7d770
 
 // @f4 0x140c7d790
 namespace f4m_140c7d790 {
-// A 32-bit object handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
 
-// An object with flag bits at +0x28.  src: reasoned name
-struct Target {
-    char unknown000[0x28];
-    uint32_t flags;
-};
+class TESObjectREFR;
 
-extern Handle DAT_1438cce04;
-void FUN_14000a8a0(Handle* handle, Target* target);
-
-// An object holding a handle at +0x1c.  src: reasoned name
-struct HandleHolder {
-    char unknown000[0x1c];
-    Handle handle;
-
-    void FUN_140c7d790(Target* target);
-};
-
-// Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void HandleHolder::FUN_140c7d790(Target* target)
+class BSUntypedPointerHandle
 {
-    HandleHolder* self = this;
-    if (target && !(target->flags & 0x3ff)) {
-        self->handle = DAT_1438cce04;
-    } else {
-        Handle made;
-        FUN_14000a8a0(&made, target);
-        self->handle = made;
-    }
+public:
+	unsigned int _handle;
+};
+
+template <class T, class U>
+class BSPointerHandle
+{
+public:
+	BSUntypedPointerHandle _handle;
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle> ObjectRefHandle;
+
+extern ObjectRefHandle DAT_1438cce04;
+
+class HandleManager;
+
+template<class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+	static void CreateHandle(BSPointerHandle<T, BSUntypedPointerHandle>* apOut, T* apPtr);
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	// src: PC_PDB_2019 0x140c7d790
+	void SetTarget(TESObjectREFR* apTarget);
+
+	unsigned char unk00[0x1c];
+	ObjectRefHandle hTarget;	// 0x1c
+};
+
+void ActiveEffectReferenceEffectController::SetTarget(TESObjectREFR* apTarget)
+{
+	ActiveEffectReferenceEffectController* self = this;
+	if (apTarget && !(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apTarget) + 0x28) & 0x3ff)) {
+		self->hTarget = DAT_1438cce04;
+	} else {
+		ObjectRefHandle made;
+		BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(&made, apTarget);
+		self->hTarget = made;
+	}
 }
-}   // namespace f4m_140c7d790
+}	// namespace f4m_140c7d790
 
 // @f4 0x140c7d7e0
 namespace f4m_140c7d7e0 {
-// FUN_140c7d7e0: calls virtual function 16 of the object held at +0x08.
-// src: reasoned (name unknown)
-class Inner_140c7d7e0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();  // 80
-};
 
-struct Object_140c7d7e0 {
-    uint64_t unk00;  // 00
-    Inner_140c7d7e0* inner;  // 08
+class BSFixedString;
 
-    void FUN_140c7d7e0();
-};
-
-void Object_140c7d7e0::FUN_140c7d7e0()
+class ActiveEffect
 {
-    inner->Unk10();
+public:
+	virtual void Unk00();
+	virtual void Unk01();
+	virtual void Unk02();
+	virtual void Unk03();
+	virtual void Unk04();
+	virtual void Unk05();
+	virtual void Unk06();
+	virtual void Unk07();
+	virtual void Unk08();
+	virtual void Unk09();
+	virtual void Unk0A();
+	virtual void Unk0B();
+	virtual void Unk0C();
+	virtual void Unk0D();
+	virtual void Unk0E();
+	virtual void Unk0F();
+	virtual void Unk10();	// 80
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	// src: PC_PDB_2019 0x140c7d7e0
+	virtual void HandleEvent(const BSFixedString& arEvent);
+
+	ActiveEffect* pEffect;	// 08
+};
+
+void ActiveEffectReferenceEffectController::HandleEvent(const BSFixedString& /*arEvent*/)
+{
+	pEffect->Unk10();
 }
-}   // namespace f4m_140c7d7e0
+}	// namespace f4m_140c7d7e0
 
 // @f4 0x140c7d800
 namespace f4m_140c7d800 {
-struct Inner_140c7d800
+
+class ActiveEffect
 {
-    uint8_t unk00[0x78];
-    float value; // 0x78
+public:
+	unsigned char unk00[0x78];
+float fElapsedSeconds;	// 0x78
 };
 
-struct Object_140c7d800
+class ActiveEffectReferenceEffectController
 {
-    float FUN_140c7d800() const;
+public:
+	// src: PC_PDB_2019 0x140c7d800
+	virtual float GetElapsedTime() const;
 
-    uint8_t unk00[0x8];
-    Inner_140c7d800* inner; // 0x08
+	ActiveEffect* pEffect;	// 08
 };
 
-// Returns the inner object's value.
-float Object_140c7d800::FUN_140c7d800() const
+float ActiveEffectReferenceEffectController::GetElapsedTime() const
 {
-    return inner->value;
+	return pEffect->fElapsedSeconds;
 }
-}   // namespace f4m_140c7d800
+}	// namespace f4m_140c7d800
 
 // @f4 0x140c7d810
 namespace f4m_140c7d810 {
-uint64_t FUN_140c4eb80(uint64_t);
-uint64_t FUN_14006ffe0(uint64_t);
+
+class EffectSetting
+{
+public:
+	bool IsHitEffectArtScaleOverridden() const;
+};
+
+class ActiveEffect
+{
+public:
+	EffectSetting* QEffectSetting() const;
+
+	char pad00[0x84];
+	uint32_t uiFlags;	// 0x84
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	virtual float GetScale() const;
+
+	ActiveEffect* pEffect; // 0x08
+};
 
 extern float DAT_142c48d60;
 
-float FUN_140c7d810(uint64_t arg1)
+// src: PC_PDB_2019 0x140c7d810
+float ActiveEffectReferenceEffectController::GetScale() const
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
-    if (!((static_cast<uint8_t>((value2 >> 12)) & 1) == 0)) {
-        const uint64_t callResult1 = FUN_140c4eb80(value1);
-        const uint64_t callResult2 = FUN_14006ffe0(callResult1);
-        if (!(static_cast<uint8_t>(callResult2) != 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-            const uint64_t callResult3 = FUN_140c4eb80(value5);
-            const float value7 = *reinterpret_cast<const float*>(callResult3 + 0x128);
-            return value7;
-        }
-        const float value5 = DAT_142c48d60;
-        return value5;
-    }
-    const float value3 = DAT_142c48d60;
-    return value3;
+	ActiveEffect* effect = this->pEffect;
+	const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(effect) + 0x84);
+	if (!((static_cast<uint8_t>((value2 >> 12)) & 1) == 0)) {
+		EffectSetting* callResult1 = effect->QEffectSetting();
+		const uint8_t callResult2 = callResult1->IsHitEffectArtScaleOverridden();
+		if (!(callResult2 != 0)) {
+			ActiveEffect* effect2 = this->pEffect;
+			EffectSetting* callResult3 = effect2->QEffectSetting();
+			const float value7 = *reinterpret_cast<const float*>(reinterpret_cast<uintptr_t>(callResult3) + 0x128);
+			return value7;
+		}
+		const float value5 = DAT_142c48d60;
+		return value5;
+	}
+	const float value3 = DAT_142c48d60;
+	return value3;
 }
 }   // namespace f4m_140c7d810
 
 // @f4 0x140c7d870
 namespace f4m_140c7d870 {
-// FUN_140c7d870: calls virtual function 17 of the object held at +0x08.
-// src: reasoned (name unknown)
-class Inner_140c7d870 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();  // 88
-};
 
-struct Object_140c7d870 {
-    uint64_t unk00;  // 00
-    Inner_140c7d870* inner;  // 08
+class NiNode;
 
-    void FUN_140c7d870();
-};
-
-void Object_140c7d870::FUN_140c7d870()
+class ActiveEffect
 {
-    inner->Unk11();
+public:
+	virtual void Unk00();
+	virtual void Unk01();
+	virtual void Unk02();
+	virtual void Unk03();
+	virtual void Unk04();
+	virtual void Unk05();
+	virtual void Unk06();
+	virtual void Unk07();
+	virtual void Unk08();
+	virtual void Unk09();
+	virtual void Unk0A();
+	virtual void Unk0B();
+	virtual void Unk0C();
+	virtual void Unk0D();
+	virtual void Unk0E();
+	virtual void Unk0F();
+	virtual void Unk10();
+	virtual void Unk11();	// 88
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	// src: PC_PDB_2019 0x140c7d870
+	virtual void SwitchAttachedRoot(NiNode* apFromNode, NiNode* apToNode);
+
+	ActiveEffect* pEffect;	// 08
+};
+
+void ActiveEffectReferenceEffectController::SwitchAttachedRoot(NiNode* /*apFromNode*/, NiNode* /*apToNode*/)
+{
+	pEffect->Unk11();
 }
-}   // namespace f4m_140c7d870
+}	// namespace f4m_140c7d870
 
 // @f4 0x140c7d890
 namespace f4m_140c7d890 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FUN_140c7d890(char* arg0)
+
+class NiPoint3;
+
+class NiAVObject
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0x40));
-    return (value2 + 0xA0);
+public:
+	const NiPoint3& GetWorldTranslate() const;
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	// src: PC_PDB_2019 0x140c7d890
+	virtual const NiPoint3& GetSourcePosition() const;
+
+	NiAVObject* unk08;	// 08
+};
+
+const NiPoint3& ActiveEffectReferenceEffectController::GetSourcePosition() const
+{
+	NiAVObject* value1 = unk08;
+	NiAVObject* value2 = *reinterpret_cast<NiAVObject**>(reinterpret_cast<char*>(value1) + 0x40);
+	return *reinterpret_cast<const NiPoint3*>(reinterpret_cast<char*>(value2) + 0xA0);
 }
-}   // namespace f4m_140c7d890
+}	// namespace f4m_140c7d890
 
 // @f4 0x140c7d8b0
 namespace f4m_140c7d8b0 {
+class Actor;
+class NiNode;
+
+template <class T>
+class NiPointer
+{
+public:
+	T* m_pObject;
+};
+
 class TESForm
 {
 public:
-    char pad00[0x1A];
-    uint8_t formType;           // 0x1A
+	char pad00[0x1A];
+	unsigned char cFormType;    // 0x1A
 };
 
-class Actor_140c7d8b0
+class TESObjectREFR : public TESForm
 {
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
-    virtual void Unk01D();
-    virtual void Unk01E();
-    virtual void Unk01F();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk02A();
-    virtual void Unk02B();
-    virtual void Unk02C();
-    virtual void Unk02D();
-    virtual void Unk02E();
-    virtual void Unk02F();
-    virtual void Unk030();
-    virtual void Unk031();
-    virtual void Unk032();
-    virtual void Unk033();
-    virtual void Unk034();
-    virtual void Unk035();
-    virtual void Unk036();
-    virtual void Unk037();
-    virtual void Unk038();
-    virtual void Unk039();
-    virtual void Unk03A();
-    virtual void Unk03B();
-    virtual void Unk03C();
-    virtual void Unk03D();
-    virtual void Unk03E();
-    virtual void Unk03F();
-    virtual void Unk040();
-    virtual void Unk041();
-    virtual void Unk042();
-    virtual void Unk043();
-    virtual void Unk044();
-    virtual void Unk045();
-    virtual void Unk046();
-    virtual void Unk047();
-    virtual void Unk048();
-    virtual void Unk049();
-    virtual void Unk04A();
-    virtual void Unk04B();
-    virtual void Unk04C();
-    virtual void Unk04D();
-    virtual void Unk04E();
-    virtual void Unk04F();
-    virtual void Unk050();
-    virtual void Unk051();
-    virtual void Unk052();
-    virtual void Unk053();
-    virtual void Unk054();
-    virtual void Unk055();
-    virtual void Unk056();
-    virtual void Unk057();
-    virtual void Unk058();
-    virtual void Unk059();
-    virtual void Unk05A();
-    virtual void Unk05B();
-    virtual void Unk05C();
-    virtual void Unk05D();
-    virtual void Unk05E();
-    virtual void Unk05F();
-    virtual void Unk060();
-    virtual void Unk061();
-    virtual void Unk062();
-    virtual void Unk063();
-    virtual void Unk064();
-    virtual void Unk065();
-    virtual void Unk066();
-    virtual void Unk067();
-    virtual void Unk068();
-    virtual uint32_t GetState();       // 0x348
 };
 
-class ActiveEffect_140c7d8b0
+class MagicItem
 {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual TESForm* GetBaseObject();   // 0x20
+	virtual void Unk000();
+	virtual void Unk001();
+	virtual void Unk002();
+	virtual void Unk003();
+	virtual void Unk004();
+	virtual void Unk005();
+	virtual void Unk006();
+	virtual void Unk007();
+	virtual void Unk008();
+	virtual void Unk009();
+	virtual void Unk00A();
+	virtual void Unk00B();
+	virtual void Unk00C();
+	virtual void Unk00D();
+	virtual void Unk00E();
+	virtual void Unk00F();
+	virtual void Unk010();
+	virtual void Unk011();
+	virtual void Unk012();
+	virtual void Unk013();
+	virtual void Unk014();
+	virtual void Unk015();
+	virtual void Unk016();
+	virtual void Unk017();
+	virtual void Unk018();
+	virtual void Unk019();
+	virtual void Unk01A();
+	virtual void Unk01B();
+	virtual void Unk01C();
+	virtual void Unk01D();
+	virtual void Unk01E();
+	virtual void Unk01F();
+	virtual void Unk020();
+	virtual void Unk021();
+	virtual void Unk022();
+	virtual void Unk023();
+	virtual void Unk024();
+	virtual void Unk025();
+	virtual void Unk026();
+	virtual void Unk027();
+	virtual void Unk028();
+	virtual void Unk029();
+	virtual void Unk02A();
+	virtual void Unk02B();
+	virtual void Unk02C();
+	virtual void Unk02D();
+	virtual void Unk02E();
+	virtual void Unk02F();
+	virtual void Unk030();
+	virtual void Unk031();
+	virtual void Unk032();
+	virtual void Unk033();
+	virtual void Unk034();
+	virtual void Unk035();
+	virtual void Unk036();
+	virtual void Unk037();
+	virtual void Unk038();
+	virtual void Unk039();
+	virtual void Unk03A();
+	virtual void Unk03B();
+	virtual void Unk03C();
+	virtual void Unk03D();
+	virtual void Unk03E();
+	virtual void Unk03F();
+	virtual void Unk040();
+	virtual void Unk041();
+	virtual void Unk042();
+	virtual void Unk043();
+	virtual void Unk044();
+	virtual void Unk045();
+	virtual void Unk046();
+	virtual void Unk047();
+	virtual void Unk048();
+	virtual void Unk049();
+	virtual void Unk04A();
+	virtual void Unk04B();
+	virtual void Unk04C();
+	virtual void Unk04D();
+	virtual void Unk04E();
+	virtual void Unk04F();
+	virtual void Unk050();
+	virtual void Unk051();
+	virtual void Unk052();
+	virtual void Unk053();
+	virtual void Unk054();
+	virtual void Unk055();
+	virtual void Unk056();
+	virtual void Unk057();
+	virtual void Unk058();
+	virtual void Unk059();
+	virtual void Unk05A();
+	virtual void Unk05B();
+	virtual void Unk05C();
+	virtual void Unk05D();
+	virtual void Unk05E();
+	virtual void Unk05F();
+	virtual void Unk060();
+	virtual void Unk061();
+	virtual void Unk062();
+	virtual void Unk063();
+	virtual void Unk064();
+	virtual void Unk065();
+	virtual void Unk066();
+	virtual void Unk067();
+	virtual void Unk068();
+	virtual uint32_t GetCastingType() const; // 0x348
+};
 
-    bool FUN_140c4fcb0(TESForm* form);
+class ActiveEffect
+{
+public:
+	virtual void Unk00();
+	virtual void Unk01();
+	virtual void Unk02();
+	virtual void Unk03();
+	virtual TESObjectREFR* GetVisualsTarget() const; // 0x20
 
-    char pad08[0x40 - 0x8];
-    void* data;                 // 0x40
-    Actor_140c7d8b0* target;    // 0x48
+	bool IsCaster(const Actor* apActor) const;
+
+	char pad08[0x40 - 0x8];
+	NiPointer<NiNode> spSourceNode; // 0x40
+	MagicItem* pSpell;              // 0x48
 };
 
 // src: RTTI (class name)
 class ActiveEffectReferenceEffectController
 {
 public:
-    bool FUN_140c7d8b0();
+	virtual bool GetUseSourcePosition() const;
 
-    void* vtable;                       // 0x00
-    ActiveEffect_140c7d8b0* effect;     // 0x08
+	ActiveEffect* pEffect;  // 0x08
 };
 
-// Virtual slot 6: the effect is active for its (form type 0x41) base object, its target is in state 2 and it has data.
-bool ActiveEffectReferenceEffectController::FUN_140c7d8b0()
+// src: PC_PDB_2019 0x140c7d8b0
+// Virtual slot 6: the visuals target is the caster (actor), the spell is concentration and it has a source node.
+bool ActiveEffectReferenceEffectController::GetUseSourcePosition() const
 {
-    TESForm* form = effect->GetBaseObject();
-    TESForm* typed = 0;
-    if (form && form->formType == 0x41)
-        typed = form;
-    if (effect->FUN_140c4fcb0(typed) && effect->target->GetState() == 2 && effect->data)
-        return true;
-    return false;
+	TESObjectREFR* pvisualsRef = pEffect->GetVisualsTarget();
+	TESObjectREFR* typed = 0;
+	if (pvisualsRef && pvisualsRef->cFormType == 0x41)
+		typed = pvisualsRef;
+	if (pEffect->IsCaster(reinterpret_cast<const Actor*>(typed)) && pEffect->pSpell->GetCastingType() == 2 && pEffect->spSourceNode.m_pObject)
+		return true;
+	return false;
 }
 }   // namespace f4m_140c7d8b0
 
 // @f4 0x140c7d920
 namespace f4m_140c7d920 {
 // Bit 4 of the owning active effect's flags.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect); the flags field is named in our own words, with a bit test of our own
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
+	virtual ~ActiveEffect();
 
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+	bool IsFlagSet(unsigned int bit) const { return ((uiFlags >> bit) & 1) != 0; }
 
-    unsigned char unknown008[0x7C];
-    uint32_t flags;   // 084
+	unsigned char unknown008[0x7C];
+unsigned int uiFlags;	// 084
 };
 
-// src: RTTI (ReferenceEffectController)
 class ReferenceEffectController
 {
 public:
-    virtual ~ReferenceEffectController();
+	virtual ~ReferenceEffectController();
 };
 
-// src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
 class ActiveEffectReferenceEffectController : public ReferenceEffectController
 {
 public:
-    bool FUN_140c7d920();
+	// src: PC_PDB_2019 0x140c7d920
+	virtual bool GetNoInitialFlare() const;
 
-    ActiveEffect* effect;   // 008
+	ActiveEffect* pEffect;	// 008
 };
 
-bool ActiveEffectReferenceEffectController::FUN_140c7d920()
+bool ActiveEffectReferenceEffectController::GetNoInitialFlare() const
 {
-    return effect->IsFlagSet(4);
+	return pEffect->IsFlagSet(4);
 }
-}   // namespace f4m_140c7d920
+}	// namespace f4m_140c7d920
 
 // @f4 0x140c7d940
 namespace f4m_140c7d940 {
-struct Object;
-struct Result0;
+class EffectSetting;
 
-struct Object
+class ActiveEffect
 {
-	char pad00[0x8];
-	unsigned __int64 u8;
+public:
+	EffectSetting* QEffectSetting() const;
 };
 
-struct Result0
+class EffectSetting
 {
+public:
 	char pad00[0x70];
-	unsigned int u70;
+	unsigned int data;	// 0x70 (EffectSettingData)
 };
 
-Result0* FUN_140c4eb80(unsigned __int64);
-
-unsigned int FUN_140c7d940(Object* apThis)
+class ActiveEffectReferenceEffectController
 {
-	Result0* r0 = FUN_140c4eb80(apThis->u8);
-	return (r0->u70 >> 0xc) & 1;
+public:
+	virtual bool GetEffectPersists() const;
+
+	ActiveEffect* pEffect;
+};
+
+// src: PC_PDB_2019 0x140c7d940
+bool ActiveEffectReferenceEffectController::GetEffectPersists() const
+{
+	EffectSetting* r0 = this->pEffect->QEffectSetting();
+	return (r0->data >> 0xc) & 1;
 }
 }   // namespace f4m_140c7d940
 
 // @f4 0x140c7d970
 namespace f4m_140c7d970 {
-struct Object;
-struct Result0;
+class EffectSetting;
 
-struct Object
+class ActiveEffect
 {
-	char pad00[0x8];
-	unsigned __int64 u8;
+public:
+	EffectSetting* QEffectSetting() const;
 };
 
-struct Result0
+class EffectSetting
 {
+public:
 	char pad00[0x70];
-	unsigned int u70;
+	unsigned int data;	// 0x70 (EffectSettingData)
 };
 
-Result0* FUN_140c4eb80(unsigned __int64);
-
-unsigned int FUN_140c7d970(Object* apThis)
+class ActiveEffectReferenceEffectController
 {
-	Result0* r0 = FUN_140c4eb80(apThis->u8);
-	return (r0->u70 >> 0xe) & 1;
+public:
+	virtual bool GetGoryVisuals() const;
+
+	ActiveEffect* pEffect;
+};
+
+// src: PC_PDB_2019 0x140c7d970
+bool ActiveEffectReferenceEffectController::GetGoryVisuals() const
+{
+	EffectSetting* r0 = this->pEffect->QEffectSetting();
+	return (r0->data >> 0xe) & 1;
 }
 }   // namespace f4m_140c7d970
 
 // @f4 0x140c7d9a0
 namespace f4m_140c7d9a0 {
-void FUN_140c7e8f0(char*, uint64_t*, uint32_t, uint32_t);
+class ReferenceEffect;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c7d9a0(char* arg0, uint64_t arg1)
+template<class T>
+class BSSimpleList
 {
-    uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1 = arg1;
-    char* value2 = *reinterpret_cast<char**>((value1 + 0x68));
-    if (value2 != 0) {
-        FUN_140c7e8f0(value2, &out1, 0, 0);
-    }
+public:
+	void Remove(const T& item, void (__cdecl* apDeallocateFn)(BSSimpleList<T>*, void*), void* apArg);
+};
+
+class ActiveEffect
+{
+public:
+	char pad00[0x68];
+	BSSimpleList<ReferenceEffect*>* pHitEffects;
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	virtual void RemoveHitEffect(ReferenceEffect* apHitEffect);
+
+	ActiveEffect* pEffect;
+};
+
+// src: PC_PDB_2019 0x140c7d9a0
+void ActiveEffectReferenceEffectController::RemoveHitEffect(ReferenceEffect* apHitEffect)
+{
+	ReferenceEffect* out1;
+	ActiveEffect* value1 = this->pEffect;
+	out1 = apHitEffect;
+	BSSimpleList<ReferenceEffect*>* value2 = value1->pHitEffects;
+	if (value2 != 0) {
+		value2->Remove(out1, 0, 0);
+	}
 }
 }   // namespace f4m_140c7d9a0
 
 // @f4 0x140c7d9e0
 namespace f4m_140c7d9e0 {
-extern "C" void FUN_14000ac90(void* self, void** out);
 
-struct RefCounted_140c7d9e0 {
-    void* vtable;
-    volatile long refCount;
+class TESObjectREFR;
+
+struct BSPointerHandle
+{
+	uint32_t value;
 };
 
-extern "C" void* FUN_140c7d9e0(void* self)
+struct NiPointer
 {
-    void* result = nullptr;
-    FUN_14000ac90(static_cast<uint8_t*>(self) + 0x1c, &result);
-    if (result != nullptr) {
-        RefCounted_140c7d9e0* obj = reinterpret_cast<RefCounted_140c7d9e0*>(static_cast<uint8_t*>(result) + 0x20);
-        long prev = _InterlockedExchangeAdd(&obj->refCount, -1);
-        if ((prev - 1) & 0x3ff) {
-        } else {
-            void** vt = static_cast<void**>(obj->vtable);
-            typedef void (*Fn)(void*);
-            Fn fn = reinterpret_cast<Fn>(vt[1]);
-            fn(obj);
-        }
-    }
-    return result;
+	TESObjectREFR* object;
+};
+
+class BSPointerHandleManagerInterface
+{
+public:
+	static bool GetSmartPointer(const BSPointerHandle& aHandle, NiPointer& spSmartPointerOut);
+};
+
+struct RefCounted
+{
+	void* vtable;
+	volatile long refCount;
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	virtual TESObjectREFR* GetTargetReference() const;
+
+	char pad08[0x14];
+	BSPointerHandle hTarget; // 0x1C
+};
+
+// src: PC_PDB_2019 0x140c7d9e0
+TESObjectREFR* ActiveEffectReferenceEffectController::GetTargetReference() const
+{
+	TESObjectREFR* result = nullptr;
+	BSPointerHandleManagerInterface::GetSmartPointer(this->hTarget, *reinterpret_cast<NiPointer*>(&result));
+	if (result != nullptr) {
+		RefCounted* obj = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(result) + 0x20);
+		long prev = _InterlockedExchangeAdd(&obj->refCount, -1);
+		if ((prev - 1) & 0x3ff) {
+		} else {
+			void** vt = static_cast<void**>(obj->vtable);
+			typedef void (*Fn)(void*);
+			Fn fn = reinterpret_cast<Fn>(vt[1]);
+			fn(obj);
+		}
+	}
+	return result;
 }
 }   // namespace f4m_140c7d9e0
 
 // @f4 0x140c7da30
 namespace f4m_140c7da30 {
-// The hit effect art: none when flag bit 2 is set, otherwise the base effect's art, chosen with flag bit 12.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSArtObject)
 class BGSArtObject;
 
-// src: RTTI (EffectSetting)
 class EffectSetting
 {
 public:
-    BGSArtObject* FUN_14006ff40(bool option) const;   // the effect's art for a reference
+	BGSArtObject* GetHitEffectArt(bool abDualCasting) const;
 };
 
-// A bit of a flag word.
 inline bool IsBitSet(uint32_t flags, uint32_t bit)
 {
-    return static_cast<bool>((flags >> bit) & 1);
+	return static_cast<bool>((flags >> bit) & 1);
 }
 
-// src: RTTI (ActiveEffect); the flags field is named in our own words
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
-    EffectSetting* FUN_140c4eb80() const;   // the effect's base object
+	virtual ~ActiveEffect();
+	EffectSetting* QEffectSetting() const;
 
-    unsigned char unknown008[0x7C];
-    uint32_t flags;   // 084
+	unsigned char pad08[0x7C];
+	uint32_t uiFlags;   // 0x84
 };
 
-// src: RTTI (ReferenceEffectController)
 class ReferenceEffectController
 {
 public:
-    virtual ~ReferenceEffectController();
+	virtual ~ReferenceEffectController();
 };
 
-// src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
 class ActiveEffectReferenceEffectController : public ReferenceEffectController
 {
 public:
-    BGSArtObject* FUN_140c7da30();
+	virtual BGSArtObject* GetHitEffectArt() const;
 
-    ActiveEffect* effect;   // 008
+	ActiveEffect* pEffect;   // 0x08
 };
 
-BGSArtObject* ActiveEffectReferenceEffectController::FUN_140c7da30()
+// src: PC_PDB_2019 0x140c7da30
+BGSArtObject* ActiveEffectReferenceEffectController::GetHitEffectArt() const
 {
-    ActiveEffect* owner = effect;
-    uint32_t flags = owner->flags;
-    if (!IsBitSet(flags, 2))
-        return owner->FUN_140c4eb80()->FUN_14006ff40(IsBitSet(flags, 12));
-    return NULL;
+	ActiveEffect* owner = this->pEffect;
+	uint32_t flags = owner->uiFlags;
+	if (!IsBitSet(flags, 2))
+		return owner->QEffectSetting()->GetHitEffectArt(IsBitSet(flags, 12));
+	return NULL;
 }
 }   // namespace f4m_140c7da30
 
 // @f4 0x140c7da80
 namespace f4m_140c7da80 {
-// The hit effect shader: none when flag bit 1 is set, otherwise the base effect's shader, chosen with flag bit 12.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (TESEffectShader)
 class TESEffectShader;
 
-// src: RTTI (EffectSetting)
 class EffectSetting
 {
 public:
-    TESEffectShader* FUN_14006ff00(bool option) const;   // the effect's shader for a reference
+	TESEffectShader* GetEffectShader(bool abDualCasting) const;
 };
 
-// A bit of a flag word.
 inline bool IsBitSet(uint32_t flags, uint32_t bit)
 {
-    return static_cast<bool>((flags >> bit) & 1);
+	return static_cast<bool>((flags >> bit) & 1);
 }
 
-// src: RTTI (ActiveEffect); the flags field is named in our own words
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
-    EffectSetting* FUN_140c4eb80() const;   // the effect's base object
+	virtual ~ActiveEffect();
+	EffectSetting* QEffectSetting() const;
 
-    unsigned char unknown008[0x7C];
-    uint32_t flags;   // 084
+	unsigned char pad08[0x7C];
+	uint32_t uiFlags;   // 0x84
 };
 
-// src: RTTI (ReferenceEffectController)
 class ReferenceEffectController
 {
 public:
-    virtual ~ReferenceEffectController();
+	virtual ~ReferenceEffectController();
 };
 
-// src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
 class ActiveEffectReferenceEffectController : public ReferenceEffectController
 {
 public:
-    TESEffectShader* FUN_140c7da80();
+	virtual TESEffectShader* GetHitEffectShader() const;
 
-    ActiveEffect* effect;   // 008
+	ActiveEffect* pEffect;   // 0x08
 };
 
-TESEffectShader* ActiveEffectReferenceEffectController::FUN_140c7da80()
+// src: PC_PDB_2019 0x140c7da80
+TESEffectShader* ActiveEffectReferenceEffectController::GetHitEffectShader() const
 {
-    ActiveEffect* owner = effect;
-    uint32_t flags = owner->flags;
-    if (!IsBitSet(flags, 1))
-        return owner->FUN_140c4eb80()->FUN_14006ff00(IsBitSet(flags, 12));
-    return NULL;
+	ActiveEffect* owner = this->pEffect;
+	uint32_t flags = owner->uiFlags;
+	if (!IsBitSet(flags, 1))
+		return owner->QEffectSetting()->GetEffectShader(IsBitSet(flags, 12));
+	return NULL;
 }
 }   // namespace f4m_140c7da80
 
 // @f4 0x140c7dad0
 namespace f4m_140c7dad0 {
-class ActiveEffectReferenceEffectController;
-
-bool FUN_140c7dad0(const ActiveEffectReferenceEffectController*)
+class ActiveEffectReferenceEffectController
 {
-    return false;
+public:
+	virtual bool GetManagerHandlesSaveLoad() const;
+};
+
+// src: PC_PDB_2019 0x140c7dad0
+bool ActiveEffectReferenceEffectController::GetManagerHandlesSaveLoad() const
+{
+	return false;
 }
 }   // namespace f4m_140c7dad0
 
@@ -1326,113 +1372,138 @@ bool ActiveEffectReferenceEffectController::EffectShouldFaceTarget()
 
 // @f4 0x140c7db40
 namespace f4m_140c7db40 {
-class ActiveEffectReferenceEffectController;
+class TESObjectREFR;
+class ActiveEffect;
 
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class EffectHandleRefObject {
+class BSHandleRefObject
+{
 public:
-    virtual ~EffectHandleRefObject();
-    virtual void DeleteThis();
+	virtual ~BSHandleRefObject();
+	virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+	volatile long handleRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct EffectTargetReference {
-    uint8_t unk00[0x20];
-    EffectHandleRefObject handleRef;  // 20
+struct EffectTargetReference
+{
+	uint8_t unk00[0x20];
+	BSHandleRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct EffectTargetPointer {
-    EffectTargetReference* object;
+struct NiPointer
+{
+	EffectTargetReference* object;
 
-    // src: modding community (the reference's handle reference released without clearing the pointer)
-    void Release()
-    {
-        if (object) {
-            EffectHandleRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
-                ref->DeleteThis();
-            }
-        }
-    }
+	// src: modding community (the reference's handle reference released without clearing the pointer)
+	void Release()
+	{
+		if (object) {
+			BSHandleRefObject* ref = &object->handleRef;
+			if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+				ref->DeleteThis();
+			}
+		}
+	}
 };
 
 // src: modding community (ObjectRefHandle: a 32-bit handle to a reference)
-struct EffectRefHandle {
-    uint32_t value;
+struct BSPointerHandle
+{
+	uint32_t value;
 
-    EffectRefHandle(uint32_t handle) : value(handle) {}
-    EffectRefHandle(const EffectRefHandle& other) : value(other.value) {}
+	BSPointerHandle(uint32_t handle) : value(handle) {}
+	BSPointerHandle(const BSPointerHandle& other) : value(other.value) {}
+};
+
+class BSPointerHandleManagerInterface
+{
+public:
+	static bool GetSmartPointer(const BSPointerHandle& aHandle, NiPointer& spSmartPointerOut) throw();
 };
 
 // src: reasoned layout from this function: the active effect, its target's handle at +0x38
-struct ControllerActiveEffectView {
-    uint8_t unk00[0x38];
-    uint32_t targetHandle;  // 38
-};
-
-// src: RTTI (.?AVActiveEffectReferenceEffectController@@); fields from this function
-struct ActiveEffectControllerView {
-    void* vtable;
-    ControllerActiveEffectView* effect;  // 08
-};
-
-extern uint32_t DAT_1438cce04;  // the null reference handle
-bool FUN_140023870(const EffectRefHandle& handle, EffectTargetPointer& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
-
-// src: RTTI (slot 24 of ActiveEffectReferenceEffectController's vtable); the function's name is not known. Returns
-// the reference the effect is on, looked up from the effect's target handle (the null handle without an effect).
-EffectTargetReference* FUN_140c7db40(ActiveEffectControllerView* controller)
+struct ActiveEffectView
 {
-    EffectRefHandle handle = controller->effect ? EffectRefHandle(controller->effect->targetHandle) : EffectRefHandle(DAT_1438cce04);
-    EffectTargetPointer reference;
-    reference.object = 0;
-    FUN_140023870(handle, reference);
-    reference.Release();
-    return reference.object;
+	uint8_t unk00[0x38];
+	uint32_t targetHandle;  // 38
+};
+
+// src: RTTI (.?AVActiveEffectReferenceEffectController@@)
+class ActiveEffectReferenceEffectController
+{
+public:
+	virtual TESObjectREFR* GetFacingTarget() const;
+
+	ActiveEffectView* pEffect;  // 08
+};
+
+extern uint32_t DAT_1438cce04;
+
+// src: PC_PDB_2019 0x140c7db40
+// Returns the reference the effect is on, looked up from the effect's target handle (the null handle without an effect).
+TESObjectREFR* ActiveEffectReferenceEffectController::GetFacingTarget() const
+{
+	BSPointerHandle handle = this->pEffect ? BSPointerHandle(this->pEffect->targetHandle) : BSPointerHandle(DAT_1438cce04);
+	NiPointer reference;
+	reference.object = 0;
+	BSPointerHandleManagerInterface::GetSmartPointer(handle, reference);
+	reference.Release();
+	return reinterpret_cast<TESObjectREFR*>(reference.object);
 }
 }   // namespace f4m_140c7db40
 
 // @f4 0x140c7dbc0
 namespace f4m_140c7dbc0 {
-struct TargetStruct
+class NiPoint3
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+public:
+	float x;
+	float y;
+	float z;
 };
 
-struct SourceStruct
+class ActiveEffectReferenceEffectController
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+public:
+	virtual void SetWindPoint(const NiPoint3& aPoint);
+
+	char pad08[0x8];
+	NiPoint3 WindPoint;
 };
 
-extern "C" void FUN_140c7dbc0(TargetStruct* dest, SourceStruct* src)
+// src: PC_PDB_2019 0x140c7dbc0
+void ActiveEffectReferenceEffectController::SetWindPoint(const NiPoint3& aPoint)
 {
-    dest->unk10 = src->unk00;
-    dest->unk14 = src->unk04;
-    dest->unk18 = src->unk08;
+	this->WindPoint = aPoint;
 }
 }   // namespace f4m_140c7dbc0
 
 // @f4 0x140c7dbe0
 namespace f4m_140c7dbe0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+class NiPoint3
+{
+public:
+	float x;
+	float y;
+	float z;
 };
 
-void* FUN_140c7dbe0(UnkObject* self) {
-    return &self->unk10;
+class ActiveEffectReferenceEffectController
+{
+public:
+	virtual const NiPoint3& GetWindPoint() const;
+
+	char pad08[0x8];
+	NiPoint3 WindPoint;
+};
+
+// src: PC_PDB_2019 0x140c7dbe0
+const NiPoint3& ActiveEffectReferenceEffectController::GetWindPoint() const
+{
+	return this->WindPoint;
 }
 }   // namespace f4m_140c7dbe0
 
@@ -1525,20 +1596,36 @@ bool ActiveEffectReferenceEffectController::GetAllowNo3D() const
 
 // @f4 0x140c7dcb0
 namespace f4m_140c7dcb0 {
-void FUN_140009f10(void* arg, uint32_t* handle);
-
-// src: RTTI (ActiveEffectReferenceEffectController, virtual function slot 34)
-struct ActiveEffectReferenceEffectController {
-    virtual void FUN_140c7dcb0(void* arg);
-
-    uint8_t pad08[0x14];
-    uint32_t targetHandle;
+class TESObjectREFR;
+template<int, int> struct BSUntypedPointerHandle;
+template<class T, class Handle> class BSPointerHandle
+{
+public:
+	unsigned int uiHandle;
 };
 
-// Passes the argument and this controller's reference handle on to the shared handler.
-void ActiveEffectReferenceEffectController::FUN_140c7dcb0(void* arg)
+class BGSLoadGameBuffer
 {
-    FUN_140009f10(arg, &targetHandle);
+public:
+	template<class T, class Handle>
+	bool LoadFormID(BSPointerHandle<T, Handle>& arhHandle);
+};
+
+class ActiveEffectReferenceEffectController
+{
+public:
+	char pad08[0x14];
+	BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+
+protected:
+	// src: PC_PDB_2019 0x140c7dcb0
+	virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140c7dcb0
+void ActiveEffectReferenceEffectController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+	apLoadGameBuffer->LoadFormID<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(this->hTarget);
 }
 }   // namespace f4m_140c7dcb0
 
@@ -1752,43 +1839,25 @@ void* FUN_140c7ddc0(UnkObject* self) {
 }   // namespace f4m_140c7ddc0
 
 // @f4 0x140c7ddd0
-namespace f4m_140c7ddd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FUN_140c7ddd0(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x140c7ddd0
+BGSArtObject* WeaponEnchantmentController::GetHitEffectArt() const
+{
+    return pArt;
 }
-}   // namespace f4m_140c7ddd0
 
 // @f4 0x140c7dde0
-namespace f4m_140c7dde0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* FUN_140c7dde0(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140c7dde0
+TESEffectShader* WeaponEnchantmentController::GetHitEffectShader() const
+{
+    return pShader;
 }
-}   // namespace f4m_140c7dde0
 
 // @f4 0x140c7ddf0
-namespace f4m_140c7ddf0 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7ddf0(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7ddf0
+bool WeaponEnchantmentController::GetManagerHandlesSaveLoad() const
 {
     return false;
 }
-}   // namespace f4m_140c7ddf0
 
 // @f4 0x140c7de00
 namespace f4m_140c7de00 {

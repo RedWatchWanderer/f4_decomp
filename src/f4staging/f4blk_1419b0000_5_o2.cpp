@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <xmmintrin.h>
+#include "hknpPhysicsSystemData.h"
 
 // @f4 0x1419b54e0
 namespace f4m_1419b54e0 {
@@ -1129,14 +1130,13 @@ hkObj* target_1419b5ed0(hkObj* self, uint32_t flags) {
 }   // namespace f4m_1419b5ed0
 
 // @f4 0x1419b5f30
-namespace f4m_1419b5f30 {
-extern unsigned char DAT_145b096d0[];
+extern const hkClass DAT_145b096d0;   // hknpPhysicsSystemDataClass
 
-void* FUN_1419b5f30()
+// src: PC_PDB_2019 0x1419b5f30
+const hkClass& hknpPhysicsSystemData::staticClass()
 {
     return DAT_145b096d0;
 }
-}   // namespace f4m_1419b5f30
 
 // @f4 0x1419b5f40
 namespace f4m_1419b5f40 {

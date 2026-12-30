@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "ControlMap.h"
 
 // @f4 0x141b2a170
 namespace f4m_141b2a170 {
@@ -22,57 +23,30 @@ bool NiObject::FUN_141b2a170(const NiObject* other)
 }   // namespace f4m_141b2a170
 
 // @f4 0x141b2a180
-namespace f4m_141b2a180 {
-struct Record_141b2a180
+// src: PC_PDB_2019 0x141b2a180
+bool ControlMap::MappingsIndexEqualsFunc(const ControlMap::UserEventMapping& aItem1, unsigned char abyIndex)
 {
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-};
-bool FUN_141b2a180(const Record_141b2a180* record, unsigned char expected)
-{
-    return record->unk0c == expected;
+    return aItem1.byIndexInContext == abyIndex;
 }
-}   // namespace f4m_141b2a180
 
 // @f4 0x141b2a190
-namespace f4m_141b2a190 {
-// src: reasoned layout: an ordering key at +8
-struct Item_141b2a190 {
-    void* unk00;  // 00
-    int key;      // 08
-};
-
-// src: reasoned; three-way comparison of the two keys (-1, 0, 1). Name unknown.
-int FUN_141b2a190(const Item_141b2a190* a, const Item_141b2a190* b)
+// src: PC_PDB_2019 0x141b2a190
+int ControlMap::MappingsValueCompFunc(const ControlMap::UserEventMapping& aItem1, const ControlMap::UserEventMapping& aItem2)
 {
     int result = 0;
-    if (a->key < b->key) {
+    if (aItem1.iInputKey < aItem2.iInputKey) {
         result = -1;
-    } else if (a->key > b->key) {
+    } else if (aItem1.iInputKey > aItem2.iInputKey) {
         result = 1;
     }
     return result;
 }
-}   // namespace f4m_141b2a190
 
 // @f4 0x141b2a1c0
-namespace f4m_141b2a1c0 {
-// Does nothing (an empty override or callback).
-void FUN_141b2a1c0()
+// src: PC_PDB_2019 0x141b2a1c0
+void ControlMap::DoPS3AcceptButtonSwap(int& arInputKey) const
 {
 }
-}   // namespace f4m_141b2a1c0
 
 // @f4 0x141b2a730
 namespace f4m_141b2a730 {

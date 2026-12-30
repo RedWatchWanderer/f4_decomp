@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSSkin_BoneData.h"
+#include "BSSkin_Instance.h"
+#include "NiObject.h"
 
 // @f4 0x141bb2520
 namespace f4m_141bb2520 {
@@ -295,26 +298,22 @@ void BSSkin::BoneData::LoadBinary(NiStream& arStream) {
 }   // namespace f4m_141bb25f0
 
 // @f4 0x141bb26a0
-namespace f4m_141bb26a0 {
-void FUN_141b94a50();
-
-void FUN_141bb26a0(void)
+namespace BSSkin {
+// src: PC_PDB_2019 0x141bb26a0
+void BoneData::LinkObject(NiStream& arStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(arStream);
 }
-}   // namespace f4m_141bb26a0
+}
 
 // @f4 0x141bb26b0
-namespace f4m_141bb26b0 {
-void FUN_141b94a60();
-
-void FUN_141bb26b0(void)
+namespace BSSkin {
+// src: PC_PDB_2019 0x141bb26b0
+bool BoneData::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141bb26b0
+}
 
 // @f4 0x141bb26c0
 namespace f4m_141bb26c0 {
@@ -554,15 +553,13 @@ void BoneData::SaveBinary(NiStream& stream)
 }   // namespace f4m_141bb26c0
 
 // @f4 0x141bb2760
-namespace f4m_141bb2760 {
-void FUN_141b94a90();
-
-void FUN_141bb2760(void)
+namespace BSSkin {
+// src: PC_PDB_2019 0x141bb2760
+bool BoneData::IsEqual(NiObject* apObject)
 {
-    FUN_141b94a90();
-    return;
+    return NiObject::IsEqual(apObject);
 }
-}   // namespace f4m_141bb2760
+}
 
 // @f4 0x141bb2770
 namespace f4m_141bb2770 {
@@ -1367,15 +1364,13 @@ void FUN_141bb2d00(SaveNode* node, Saver* saver)
 }   // namespace f4m_141bb2d00
 
 // @f4 0x141bb2e10
-namespace f4m_141bb2e10 {
-void FUN_141b94a90();
-
-void FUN_141bb2e10(void)
+namespace BSSkin {
+// src: PC_PDB_2019 0x141bb2e10
+bool Instance::IsEqual(NiObject* apObject)
 {
-    FUN_141b94a90();
-    return;
+    return NiObject::IsEqual(apObject);
 }
-}   // namespace f4m_141bb2e10
+}
 
 // @f4 0x141bb2f80
 namespace f4m_141bb2f80 {

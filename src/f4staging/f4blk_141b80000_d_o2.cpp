@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <new>
+#include "BSResource_MemoryFileLocation.h"
 
 // @f4 0x141b8d3f0
 namespace f4m_141b8d3f0 {
@@ -120,12 +121,13 @@ ErrorCode FUN_141b8d4c0(MemoryFileLocation*, const char*)
 }   // namespace f4m_141b8d4c0
 
 // @f4 0x141b8d4d0
-namespace f4m_141b8d4d0 {
-int FUN_141b8d4d0()
+namespace BSResource {
+// src: PC_PDB_2019 0x141b8d4d0
+const char* MemoryFileLocation::DoGetName() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141b8d4d0
+}
 
 // @f4 0x141b8d4e0
 namespace f4m_141b8d4e0 {

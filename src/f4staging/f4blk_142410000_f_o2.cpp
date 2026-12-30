@@ -2,6 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_HeapPT_AllocBitSet2.h"
+#include "Scaleform_HeapPT_FreeBin.h"
+#include "Scaleform_Heap_HeapSegment.h"
+#include "Scaleform_Render_ImageFileFormat.h"
+#include "Scaleform_Render_ImageFileHandler.h"
+#include "Scaleform_Render_ImageFileReader.h"
+#include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_Render_ImageScanlineBufferImpl.h"
+#include "Scaleform_Render_TGA_FileReader.h"
 
 // @f4 0x14241f0a0
 namespace f4m_14241f0a0 {
@@ -548,22 +557,15 @@ void* AllocBitSet2::ReallocInPlace(HeapSegment* seg, void* oldPtr,
 }   // namespace f4m_14241f790
 
 // @f4 0x14241fac0
-namespace f4m_14241fac0 {
-struct Arg1;
-
-struct Arg1
+namespace Scaleform {
+namespace HeapPT {
+// src: PC_PDB_2019 0x14241fac0
+void AllocBitSet2::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
 {
-	char pad00[0x38];
-	unsigned __int64 u38;
-};
-
-void FUN_1422f2770(unsigned __int64, unsigned __int64);
-
-void FUN_14241fac0(unsigned __int64 auiArg0, Arg1* apArg1)
-{
-	FUN_1422f2770(auiArg0 + 0x10, apArg1->u38);
+    Bin.Pull(seg->pData);
 }
-}   // namespace f4m_14241fac0
+}
+}
 
 // @f4 0x14241fad0
 namespace f4m_14241fad0 {
@@ -873,22 +875,28 @@ TgaVTableFn g_pTgaVTable = &ForceTgaVTable;
 }   // namespace f4m_14241fd20
 
 // @f4 0x14241ff60
-namespace f4m_14241ff60 {
-// Returns the fixed value 0x5; what the value means is not known yet.
-int FUN_14241ff60()
+namespace Scaleform {
+namespace Render {
+namespace TGA {
+// src: PC_PDB_2019 0x14241ff60
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
-    return 0x5;
+    return Scaleform::Render::ImageFile_TGA;
 }
-}   // namespace f4m_14241ff60
+}
+}
+}
 
 // @f4 0x14241ff70
-namespace f4m_14241ff70 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_14241ff70()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14241ff70
+ImageFileFormat ImageFileHandler::GetFormat() const
 {
-    return 0x1;
+    return ImageFile_Unknown;
 }
-}   // namespace f4m_14241ff70
+}
+}
 
 // @f4 0x14241ff80
 namespace f4m_14241ff80 {
@@ -901,47 +909,48 @@ int AlwaysTrue()
 }   // namespace f4m_14241ff80
 
 // @f4 0x14241ff90
-namespace f4m_14241ff90 {
-// Always false (a trivial override).
-bool FUN_14241ff90()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14241ff90
+bool ImageFileHandler::IsReader() const
 {
     return false;
 }
-}   // namespace f4m_14241ff90
+}
+}
 
 // @f4 0x14241ffa0
-namespace f4m_14241ffa0 {
-// Always true (a trivial override).
-bool FUN_14241ffa0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14241ffa0
+bool ImageFileReader::IsReader() const
 {
     return true;
 }
-}   // namespace f4m_14241ffa0
+}
+}
 
 // @f4 0x14241ffb0
-namespace f4m_14241ffb0 {
-struct UnknownData
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14241ffb0
+bool ImageScanlineBufferImpl::IsValid() const
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    void* unknown010;
-};
-
-bool FUN_14241ffb0(const UnknownData* object)
-{
-    if (object->unknown000 != 0 && object->unknown008 != 0 && object->unknown010 != NULL)
+    if (ReadFormat != Image_None && Width != 0 && pReadScanline != NULL)
         return true;
     return false;
 }
-}   // namespace f4m_14241ffb0
+}
+}
 
 // @f4 0x14241ffd0
-namespace f4m_14241ffd0 {
-// Always false (a trivial override).
-bool FUN_14241ffd0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14241ffd0
+bool ImageFileHandler::IsWriter() const
 {
     return false;
 }
-}   // namespace f4m_14241ffd0
+}
+}
+

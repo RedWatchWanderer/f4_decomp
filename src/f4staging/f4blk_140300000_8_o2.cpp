@@ -6,6 +6,12 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSTerminal.h"
+#include "TESBoundAnimObject.h"
+#include "TESBoundObject.h"
+#include "TESFurniture.h"
+#include "TESObject.h"
+#include "TESObjectACTI.h"
 
 // @f4 0x140308050
 namespace f4m_140308050 {
@@ -399,33 +405,25 @@ bool FUN_140308580(Object_140308580* reference)
 }   // namespace f4m_140308580
 
 // @f4 0x140308600
-namespace f4m_140308600 {
-extern "C" void FUN_1403292b0(void* self, void* buffer);
 // src: PC_PDB_2019 0x140308600
-void FUN_140308600(void* self, void* buffer) { FUN_1403292b0(self, buffer); }
-}   // namespace f4m_140308600
+void BGSTerminal::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    TESObjectACTI::SaveGame(apSaveGameBuffer);
+}
 
 // @f4 0x140308610
-namespace f4m_140308610 {
-void FUN_140329300();
-
-void FUN_140308610(void)
+// src: PC_PDB_2019 0x140308610
+void BGSTerminal::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140329300();
-    return;
+    TESObjectACTI::LoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_140308610
 
 // @f4 0x140308620
-namespace f4m_140308620 {
-void FUN_140152bb0();
-
-void FUN_140308620(void)
+// src: PC_PDB_2019 0x140308620
+void BGSTerminal::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140152bb0();
-    return;
+    TESForm::Revert(apLoadGameBuffer);
 }
-}   // namespace f4m_140308620
 
 // @f4 0x140308630
 namespace f4m_140308630 {

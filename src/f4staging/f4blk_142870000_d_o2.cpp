@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSRenderPass.h"
 
 // @f4 0x14287d040
 namespace f4m_14287d040 {
@@ -304,38 +305,21 @@ void FUN_14287d350(uint8_t* a0)
 }   // namespace f4m_14287d350
 
 // @f4 0x14287d430
-namespace f4m_14287d430 {
-class BSLight;
-
-struct BSRenderPass
+// src: PC_PDB_2019 0x14287d430
+void BSRenderPass::Set(
+    BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, unsigned int auiPassEnum,
+    unsigned char ausNumLights, BSLight** appSceneLights)
 {
-    uint8_t unknown000[0x08];
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
-    uint8_t unknown020[0x28];
-    uint32_t unknown048;
-    uint8_t unknown04c;
-    uint8_t unknown04d;
-    uint8_t unknown04e;
-    uint8_t unknown04f;
-};
-
-void FUN_14287d480(BSRenderPass* object, uint8_t count, BSLight** lights);
-
-void FUN_14287d430(BSRenderPass* object, uint64_t source, uint64_t value, uint64_t data, uint32_t flags, uint8_t count, BSLight** lights)
-{
-    object->unknown008 = source;
-    object->unknown010 = value;
-    object->unknown048 = flags;
-    object->unknown018 = data;
-    object->unknown04c = 0;
-    FUN_14287d480(object, count, lights);
-    object->unknown04d = 0;
-    object->unknown04e = 3;
-    object->unknown04f = 0;
+    pShader = apShader;
+    pShaderProperty = apShaderProperty;
+    uiPassEnum = auiPassEnum;
+    pGeometry = apGeometry;
+    eAccumulationHint = 0;
+    SetLights(ausNumLights, appSceneLights);
+    ucExtraParam = 0;
+    ucLODMode = 3;
+    bFirstPerson = false;
 }
-}   // namespace f4m_14287d430
 
 // @f4 0x14287d480
 namespace f4m_14287d480 {
@@ -413,22 +397,15 @@ RenderResource* RenderContext::FUN_14287d570() const
 }   // namespace f4m_14287d570
 
 // @f4 0x14287d590
-namespace f4m_14287d590 {
-struct Node
+// src: PC_PDB_2019 0x14287d590
+void BSRenderPass::SetNext(BSRenderPass* apPass)
 {
-    uint8_t unknown000[0x38];
-    Node* next;
-};
-
-void FUN_14287d590(Node* object, Node* next)
-{
-    if (next != nullptr)
+    if (apPass != NULL)
     {
-        next->next = object->next;
+        apPass->pNext = pNext;
     }
-    object->next = next;
+    pNext = apPass;
 }
-}   // namespace f4m_14287d590
 
 // @f4 0x14287d5b0
 namespace f4m_14287d5b0 {

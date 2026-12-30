@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
+#include "hknpCapsuleShape.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140254010
 namespace f4m_140254010 {
@@ -260,14 +262,22 @@ void* FUN_1402542c0(Table_1402542c0* table, int index)
 
 // @f4 0x1402542d0
 namespace f4m_1402542d0 {
-// Object whose +0x40 slot holds the 64-bit value this accessor returns.
-struct SettingsStorage {
-    uint64_t reserved[8];   // +0x00 .. +0x3f
-    uint64_t value;         // +0x40
+struct hknpShapeKeyMask;
+
+class hknpMaskedShape
+{
+public:
+    virtual ~hknpMaskedShape();
+    const hknpShapeKeyMask* getMask() const;
+
+    char pad08[0x38];
+    hknpShapeKeyMask* m_mask;   // 0x40
 };
 
-uint64_t FUN_1402542d0(const SettingsStorage* self) {
-    return self->value;
+// src: PC_PDB_2019 0x1402542d0
+const hknpShapeKeyMask* hknpMaskedShape::getMask() const
+{
+    return m_mask;
 }
 }   // namespace f4m_1402542d0
 
@@ -409,20 +419,33 @@ unsigned short hkRelArray::FUN_140254380() const
 }   // namespace f4m_140254380
 
 // @f4 0x140254400
-namespace f4m_140254400 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_140254400()
+// src: PC_PDB_2019 0x140254400
+hknpShapeType::Enum hknpCapsuleShape::getType() const
 {
-    return 3;
+    return hknpShapeType::CAPSULE;
 }
-}   // namespace f4m_140254400
 
 // @f4 0x140254410
 namespace f4m_140254410 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_140254410()
+struct hknpShapeType
 {
-    return 1;
+    enum Enum
+    {
+        CONVEX_POLYTOPE = 1,
+    };   // only the values used here
+};
+
+class hknpConvexPolytopeShape
+{
+public:
+    virtual ~hknpConvexPolytopeShape();
+    virtual hknpShapeType::Enum getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x140254410
+hknpShapeType::Enum hknpConvexPolytopeShape::getType() const
+{
+    return hknpShapeType::CONVEX_POLYTOPE;
 }
 }   // namespace f4m_140254410
 

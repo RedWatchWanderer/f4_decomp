@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSDFCompositeShader.h"
 
 // @f4 0x142878120
 namespace f4m_142878120 {
@@ -84,12 +85,11 @@ void BSDFCompositeShader::FUN_142878120()
 }   // namespace f4m_142878120
 
 // @f4 0x1428781b0
-namespace f4m_1428781b0 {
-unsigned int FUN_1428781b0(const void* context, unsigned int value)
+// src: PC_PDB_2019 0x1428781b0
+unsigned int BSDFCompositeShader::GetShaderDeclFromID(unsigned int auiID)
 {
-    return value & 0x7u;
+    return auiID & 0x7u;
 }
-}   // namespace f4m_1428781b0
 
 // @f4 0x1428781c0
 namespace f4m_1428781c0 {
@@ -131,14 +131,11 @@ void BSDFCompositeShader::GetTechniqueName(unsigned int auiTechniqueID, char* ap
 }   // namespace f4m_1428781c0
 
 // @f4 0x1428782f0
-namespace f4m_1428782f0 {
-class BSDFCompositeShader;
-
-unsigned int FUN_1428782f0(const BSDFCompositeShader*)
+// src: PC_PDB_2019 0x1428782f0
+unsigned int BSDFCompositeShader::GetBonesVertexConstant() const
 {
     return 3u;
 }
-}   // namespace f4m_1428782f0
 
 // @f4 0x142878300
 namespace f4m_142878300 {
@@ -331,20 +328,21 @@ void FUN_142878560()
 }   // namespace f4m_142878560
 
 // @f4 0x142878580
-namespace f4m_142878580 {
-extern uint8_t DAT_1438c9ef0;
-extern uint8_t DAT_146732958;
+extern bool DAT_1438c9ef0;   // the value of the setting bNVGodraysEnable
+extern bool DAT_146732958;   // NVGodrays::override_disable
 
-bool FUN_142878580()
+namespace NVGodrays {
+// src: PC_PDB_2019 0x142878580
+bool IsEnabled()
 {
-    if (DAT_1438c9ef0 != 0) {
-        if (DAT_146732958 == 0) {
+    if (DAT_1438c9ef0 != false) {
+        if (DAT_146732958 == false) {
             return true;
         }
     }
     return false;
 }
-}   // namespace f4m_142878580
+}
 
 // @f4 0x1428785a0
 namespace f4m_1428785a0 {

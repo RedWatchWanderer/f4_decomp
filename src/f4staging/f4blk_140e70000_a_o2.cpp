@@ -233,13 +233,27 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140e7a7b0
 namespace f4m_140e7a7b0 {
-void FUN_140e85020(void* object, void* argument);
+template <class T>
+class BSScrapArray;
+class Actor;
+class IKeywordFormBase;
 
-void FUN_140e7a7b0(void* unused, void* object, void* argument)
+class AIProcess
 {
-    if (object != NULL)
+public:
+    void GetCurrentEquipmentArray(const Actor* apActor, BSScrapArray<IKeywordFormBase const*>& arEquipmentArray) const;
+};
+
+namespace MiddleHighUtil {
+void AddActorWeaponsToTargetKeywords(const Actor& arActor, BSScrapArray<IKeywordFormBase const*>& arKeywordBaseA);
+}
+
+// src: PC_PDB_2019 0x140e7a7b0
+void AIProcess::GetCurrentEquipmentArray(const Actor* apActor, BSScrapArray<IKeywordFormBase const*>& arEquipmentArray) const
+{
+    if (apActor != NULL)
     {
-        FUN_140e85020(object, argument);
+        MiddleHighUtil::AddActorWeaponsToTargetKeywords(*apActor, arEquipmentArray);
     }
 }
 }   // namespace f4m_140e7a7b0

@@ -1,83 +1,59 @@
 // src/f4staging/f4blk_140720000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "PACK_SCHED_DATA.h"
+#include "PackageSchedule.h"
+#include "PackageTarget.h"
 
 
 // @f4 0x140729020
-namespace f4m_140729020 {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-};
-
-unsigned int FUN_140729020(UnkObject* self) {
-    return self->unk04;
+// src: PC_PDB_2019 0x140729020
+char PackageSchedule::QStartMins()
+{
+    return PSData.cMin;
 }
-}   // namespace f4m_140729020
 
 // @f4 0x140729030
-namespace f4m_140729030 {
-// Stores a 32-bit value at offset 8 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729030(int* object, int value)
+// src: PC_PDB_2019 0x140729030
+void PackageSchedule::SetDuration(int aiDur)
 {
-    object[2] = value;
+    PSData.iDuration = aiDur;
 }
-}   // namespace f4m_140729030
 
 // @f4 0x140729040
-namespace f4m_140729040 {
-// Stores a byte at offset 2 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729040(unsigned char* object, unsigned char value)
+// src: PC_PDB_2019 0x140729040
+void PackageSchedule::SetStartDate(char acDate)
 {
-    object[2] = value;
+    PSData.cDate = acDate;
 }
-}   // namespace f4m_140729040
 
 // @f4 0x140729050
-namespace f4m_140729050 {
-// Stores a byte at offset 1 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729050(unsigned char* object, unsigned char value)
+// src: PC_PDB_2019 0x140729050
+void PackageSchedule::SetStartDayOfWeek(PSDAYOFWEEK aeWeekday)
 {
-    object[1] = value;
+    PSData.eDayOfWeek = aeWeekday;
 }
-}   // namespace f4m_140729050
 
 // @f4 0x140729060
-namespace f4m_140729060 {
-// Stores a byte at offset 3 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729060(unsigned char* object, unsigned char value)
+// src: PC_PDB_2019 0x140729060
+void PackageSchedule::SetStartHour(char acHour)
 {
-    object[3] = value;
+    PSData.cHour = acHour;
 }
-}   // namespace f4m_140729060
 
 // @f4 0x140729070
-namespace f4m_140729070 {
-// Stores a byte at offset 4 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140729070(unsigned char* object, unsigned char value)
+// src: PC_PDB_2019 0x140729070
+void PackageSchedule::SetStartMins(char acMin)
 {
-    object[4] = value;
+    PSData.cMin = acMin;
 }
-}   // namespace f4m_140729070
 
 // @f4 0x140729080
-namespace f4m_140729080 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140729080 {
-    bool flag;
-};
-
-// Stores the incoming flag into the object's leading byte.
-void FUN_140729080(Owner_140729080* self, bool value)
+// src: PC_PDB_2019 0x140729080
+void PackageSchedule::SetStartMonth(PSMONTH aeMonth)
 {
-    self->flag = value;
+    PSData.eMonth = aeMonth;
 }
-}   // namespace f4m_140729080
 
 // @f4 0x140729090
 namespace f4m_140729090 {
@@ -614,21 +590,11 @@ int32_t FUN_1407295b0_Value::FUN_1407295b0() const
 }   // namespace f4m_1407295b0
 
 // @f4 0x1407295d0
-namespace f4m_1407295d0 {
-// The object whose value this accessor returns.
-struct Holder_1407295d0
+// src: PC_PDB_2019 0x1407295d0
+int PackageTarget::GetTargValue() const
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint32_t value; // 10
-};
-
-// Returns the object's value.
-uint32_t FUN_1407295d0(Holder_1407295d0* self)
-{
-    return self->value;
+    return iValue;
 }
-}   // namespace f4m_1407295d0
 
 // @f4 0x1407295e0
 namespace f4m_1407295e0 {
@@ -868,19 +834,11 @@ void TaggedValue_140729770::FUN_140729770(int a_value)
 }   // namespace f4m_140729770
 
 // @f4 0x140729780
-namespace f4m_140729780 {
-// Stand-in for the object whose int field at 0x10 is written.
-struct UnkObject_140729780 {
-    uint64_t unk00;
-    uint64_t unk08;
-    int unk10;
-};
-
-void FUN_140729780(UnkObject_140729780* self, int value)
+// src: PC_PDB_2019 0x140729780
+void PackageTarget::SetTargValue(int aiValue)
 {
-    self->unk10 = value;
+    iValue = aiValue;
 }
-}   // namespace f4m_140729780
 
 // @f4 0x140729790
 namespace f4m_140729790 {

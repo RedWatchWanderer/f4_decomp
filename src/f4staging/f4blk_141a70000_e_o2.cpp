@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "hkMemorySystem.h"
 
 // @f4 0x141a7e0a0
 namespace f4m_141a7e0a0 {
@@ -243,21 +244,18 @@ Object* FUN_141a7ea30(void* apArg1, Object* apArg2)
 }   // namespace f4m_141a7ea30
 
 // @f4 0x141a7ea40
-namespace f4m_141a7ea40 {
-// src: PC_PDB_2019 0x141a7ea40  virtual int hkMemorySystem::getHeapSoftLimit() const
-int FUN_141a7ea40()
+// src: PC_PDB_2019 0x141a7ea40
+int hkMemorySystem::getHeapSoftLimit() const
 {
     return -1;
 }
-}   // namespace f4m_141a7ea40
 
 // @f4 0x141a7ea50
-namespace f4m_141a7ea50 {
-bool FUN_141a7ea50()
+// src: PC_PDB_2019 0x141a7ea50
+bool hkMemorySystem::solverCanAllocSingleBlock(int numBytes)
 {
     return true;
 }
-}   // namespace f4m_141a7ea50
 
 // @f4 0x141a7ea60
 namespace f4m_141a7ea60 {
@@ -334,34 +332,34 @@ void FUN_141a7ea90(DispatchObject_141a7ea90* self)
 }   // namespace f4m_141a7ea90
 
 // @f4 0x141a7ead0
-namespace f4m_141a7ead0 {
-extern void* DAT_145b0b280;
+class hkMemorySystem;
+extern hkMemorySystem* DAT_145b0b280;   // hkMemorySystem::s_instance
 
-void FUN_141a7ead0(void* apArg1)
+// src: PC_PDB_2019 0x141a7ead0
+void hkMemorySystem::replaceInstance(hkMemorySystem* m)
 {
-    DAT_145b0b280 = apArg1;
+    DAT_145b0b280 = m;
 }
-}   // namespace f4m_141a7ead0
 
 // @f4 0x141a7eae0
-namespace f4m_141a7eae0 {
-extern void* DAT_145b0b280;
+class hkMemorySystem;
+extern hkMemorySystem* DAT_145b0b280;   // hkMemorySystem::s_instance
 
-void* FUN_141a7eae0()
+// src: PC_PDB_2019 0x141a7eae0
+hkMemorySystem& hkMemorySystem::getInstance()
 {
-    return DAT_145b0b280;
+    return *DAT_145b0b280;
 }
-}   // namespace f4m_141a7eae0
 
 // @f4 0x141a7eaf0
-namespace f4m_141a7eaf0 {
-extern void* DAT_145b0b280;
+class hkMemorySystem;
+extern hkMemorySystem* DAT_145b0b280;   // hkMemorySystem::s_instance
 
-void* FUN_141a7eaf0()
+// src: PC_PDB_2019 0x141a7eaf0
+hkMemorySystem* hkMemorySystem::getInstancePtr()
 {
     return DAT_145b0b280;
 }
-}   // namespace f4m_141a7eaf0
 
 // @f4 0x141a7eb00
 namespace f4m_141a7eb00 {
@@ -387,11 +385,10 @@ void* FUN_141a7eb10(void* apArg1)
 }   // namespace f4m_141a7eb10
 
 // @f4 0x141a7eb30
-namespace f4m_141a7eb30 {
-void FUN_141a7eb30()
+// src: PC_PDB_2019 0x141a7eb30
+void hkMemorySystem::advanceFrame()
 {
 }
-}   // namespace f4m_141a7eb30
 
 // @f4 0x141a7eb40
 namespace f4m_141a7eb40 {
@@ -411,13 +408,11 @@ Object* FUN_141a7eb40(void* apArg1, Object* apArg2)
 }   // namespace f4m_141a7eb40
 
 // @f4 0x141a7eb50
-namespace f4m_141a7eb50 {
-// hkMemorySystem virtual function 16.
-int FUN_141a7eb50()
+// src: PC_PDB_2019 0x141a7eb50
+hkDebugMemorySystem* hkMemorySystem::getDebugInterface()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141a7eb50
 
 // @f4 0x141a7eb60
 namespace f4m_141a7eb60 {
@@ -437,13 +432,11 @@ Object* FUN_141a7eb60(void* apArg1, Object* apArg2)
 }   // namespace f4m_141a7eb60
 
 // @f4 0x141a7eb70
-namespace f4m_141a7eb70 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_141a7eb70()
+// src: PC_PDB_2019 0x141a7eb70
+unsigned int hkMemorySystem::isOk() const
 {
     return 1;
 }
-}   // namespace f4m_141a7eb70
 
 // @f4 0x141a7eb80
 namespace f4m_141a7eb80 {

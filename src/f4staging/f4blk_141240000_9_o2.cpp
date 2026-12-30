@@ -6,17 +6,15 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "PlayerCamera.h"
+#include "TESCamera.h"
 
 // @f4 0x141249a10
-namespace f4m_141249a10 {
-void FUN_14082e820();
-
-void FUN_141249a10(void)
+// src: PC_PDB_2019 0x141249a10
+void PlayerCamera::UpdateFreeCamera()
 {
-    FUN_14082e820();
-    return;
+    TESCamera::Update();
 }
-}   // namespace f4m_141249a10
 
 // @f4 0x141249a20
 namespace f4m_141249a20 {

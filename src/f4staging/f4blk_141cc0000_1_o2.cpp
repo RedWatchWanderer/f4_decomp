@@ -6,6 +6,8 @@
 #include <atomic>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSPSysArrayEmitter.h"
+#include "NiPSysVolumeEmitter.h"
 
 // @f4 0x141cc1040
 namespace f4m_141cc1040 {
@@ -366,12 +368,24 @@ PArrayPoint* FUN_141cc1620(PArrayPoint* self)
 
 // @f4 0x141cc1630
 namespace f4m_141cc1630 {
-void FUN_141b963c0();
+class NiCloningProcess;
 
-void FUN_141cc1630(void)
+class NiExtraData
 {
-    FUN_141b963c0();
-    return;
+public:
+    void CopyMembers(NiExtraData* pDest, NiCloningProcess& kCloning);
+};
+
+class PArrayPoint : public NiExtraData
+{
+public:
+    void CopyMembers(PArrayPoint* pDest, NiCloningProcess& arCloneData);
+};
+
+// src: PC_PDB_2019 0x141cc1630
+void PArrayPoint::CopyMembers(PArrayPoint* pDest, NiCloningProcess& arCloneData)
+{
+    NiExtraData::CopyMembers(pDest, arCloneData);
 }
 }   // namespace f4m_141cc1630
 
@@ -593,59 +607,39 @@ void BSPSysArrayEmitter::CopyMembers(BSPSysArrayEmitter* apDest, NiCloningProces
 }   // namespace f4m_141cc17b0
 
 // @f4 0x141cc1830
-namespace f4m_141cc1830 {
-void FUN_141c7f610();
-
-void FUN_141cc1830(void)
+// src: PC_PDB_2019 0x141cc1830
+void BSPSysArrayEmitter::LoadBinary(NiStream& arStream)
 {
-    FUN_141c7f610();
-    return;
+    NiPSysVolumeEmitter::LoadBinary(arStream);
 }
-}   // namespace f4m_141cc1830
 
 // @f4 0x141cc1840
-namespace f4m_141cc1840 {
-void FUN_141c7f640();
-
-void FUN_141cc1840(void)
+// src: PC_PDB_2019 0x141cc1840
+void BSPSysArrayEmitter::LinkObject(NiStream& arStream)
 {
-    FUN_141c7f640();
-    return;
+    NiPSysVolumeEmitter::LinkObject(arStream);
 }
-}   // namespace f4m_141cc1840
 
 // @f4 0x141cc1850
-namespace f4m_141cc1850 {
-void FUN_141c7f680();
-
-void FUN_141cc1850(void)
+// src: PC_PDB_2019 0x141cc1850
+bool BSPSysArrayEmitter::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141c7f680();
-    return;
+    return NiPSysVolumeEmitter::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141cc1850
 
 // @f4 0x141cc1860
-namespace f4m_141cc1860 {
-void FUN_141c7f690();
-
-void FUN_141cc1860(void)
+// src: PC_PDB_2019 0x141cc1860
+void BSPSysArrayEmitter::SaveBinary(NiStream& arStream)
 {
-    FUN_141c7f690();
-    return;
+    NiPSysVolumeEmitter::SaveBinary(arStream);
 }
-}   // namespace f4m_141cc1860
 
 // @f4 0x141cc1870
-namespace f4m_141cc1870 {
-void FUN_141c7f6d0();
-
-void FUN_141cc1870(void)
+// src: PC_PDB_2019 0x141cc1870
+bool BSPSysArrayEmitter::IsEqual(NiObject* apObject)
 {
-    FUN_141c7f6d0();
-    return;
+    return NiPSysVolumeEmitter::IsEqual(apObject);
 }
-}   // namespace f4m_141cc1870
 
 // @f4 0x141cc1880
 namespace f4m_141cc1880 {
@@ -697,20 +691,12 @@ NiObject* BSPSysArrayEmitter::CreateObject()
 }   // namespace f4m_141cc1880
 
 // @f4 0x141cc1a40
-namespace f4m_141cc1a40 {
-struct Record_141cc1a40
+// src: PC_PDB_2019 0x141cc1a40
+void BSPSysArrayEmitter::SetEmitterObj(NiAVObject* apEmitter)
 {
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68;
-    void* object;
-};
-extern void FUN_141cc1c20(Record_141cc1a40* record);
-
-void FUN_141cc1a40(Record_141cc1a40* record, void* object)
-{
-    record->object = object;
-    FUN_141cc1c20(record);
+    m_pkEmitterObj = apEmitter;
+    SetupArray();
 }
-}   // namespace f4m_141cc1a40
 
 // @f4 0x141cc1c20
 namespace f4m_141cc1c20 {

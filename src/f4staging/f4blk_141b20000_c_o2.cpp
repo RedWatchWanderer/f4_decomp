@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSInputDeviceManager.h"
 
 // @f4 0x141b2c000
 namespace f4m_141b2c000 {
@@ -63,25 +64,16 @@ void FUN_141b2c020(Manager_141b2c020* manager)
 }   // namespace f4m_141b2c020
 
 // @f4 0x141b2c060
-namespace f4m_141b2c060 {
-extern unsigned char DAT_143846340;
+extern bool DAT_143846340;   // the value of the setting bGamepadEnable_G
 
-// src: reasoned layout: a pending byte at +0x33 and its flag at +0x34
-struct Object_141b2c060 {
-    char unk00[0x33];
-    unsigned char value;  // 33
-    bool pending;         // 34
-};
-
-// src: reasoned; publishes the pending byte to the global once. Name unknown.
-void FUN_141b2c060(Object_141b2c060* object)
+// src: PC_PDB_2019 0x141b2c060
+void BSInputDeviceManager::ProcessGamepadEnabledChange()
 {
-    if (object->pending) {
-        DAT_143846340 = object->value;
-        object->pending = false;
+    if (bValueQueued) {
+        DAT_143846340 = bQueuedGamepadEnableValue;
+        bValueQueued = false;
     }
 }
-}   // namespace f4m_141b2c060
 
 // @f4 0x141b2c080
 namespace f4m_141b2c080 {

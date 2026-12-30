@@ -4,15 +4,14 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "hkbBlendingTransitionEffect.h"
 
 // @f4 0x141ecd830
-namespace f4m_141ecd830 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_141ecd830()
+// src: PC_PDB_2019 0x141ecd830
+bool hkbBlendingTransitionEffect::useFromGeneratorToSyncOnly() const
 {
     return false;
 }
-}   // namespace f4m_141ecd830
 
 // @f4 0x141ecd840
 namespace f4m_141ecd840 {
@@ -44,21 +43,11 @@ void* FUN_141ecd840(Context_141ecd840* context, void* graph)
 }   // namespace f4m_141ecd840
 
 // @f4 0x141ecd880
-namespace f4m_141ecd880 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141ecd880
+float hkbBlendingTransitionEffect::getTransitionDuration() const
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-};
-
-
-float FUN_141ecd880(Object* apArg1)
-{
-    return apArg1->ma8;
+    return m_duration;
 }
-}   // namespace f4m_141ecd880
 
 // @f4 0x141ecd890
 namespace f4m_141ecd890 {

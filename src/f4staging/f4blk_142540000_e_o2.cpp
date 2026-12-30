@@ -9,6 +9,7 @@
 #include "IMovementInterface.h"
 #include "BSFixedString.h"
 #include <DirectXMath.h>
+#include "MovementStateFollowPath.h"
 
 // @f4 0x14254e0c0
 namespace f4m_14254e0c0 {
@@ -657,33 +658,25 @@ void* FUN_14254e800()
 }   // namespace f4m_14254e800
 
 // @f4 0x14254e860
-namespace f4m_14254e860 {
-class MovementStateFollowPath;
-
-bool FUN_14254e860(const MovementStateFollowPath*)
+// src: PC_PDB_2019 0x14254e860
+unsigned char MovementStateFollowPath::GetAgentSaveType() const
 {
     return false;
 }
-}   // namespace f4m_14254e860
 
 // @f4 0x14254e870
-namespace f4m_14254e870 {
-// Always false (a trivial override).
-bool FUN_14254e870()
+// src: PC_PDB_2019 0x14254e870
+unsigned char MovementStateFollowPath::QClassAgentSaveType()
 {
     return false;
 }
-}   // namespace f4m_14254e870
 
 // @f4 0x14254e880
-namespace f4m_14254e880 {
-class MovementStateFollowPath;
-
-int FUN_14254e880(const MovementStateFollowPath*)
+// src: PC_PDB_2019 0x14254e880
+IPipelineStageInterface* MovementStateFollowPath::GetPipelineStageInterface(const BSFixedString&)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_14254e880
 
 // @f4 0x14254e890
 namespace f4m_14254e890 {

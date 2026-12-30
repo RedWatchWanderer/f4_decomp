@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "ErrorCommandDispatcher.h"
+#include "hknpDefaultBroadPhaseConfig.h"
 
 // @f4 0x141769020
 namespace f4m_141769020 {
@@ -1020,22 +1022,16 @@ hkObj* target_141769b50(hkObj* self, uint32_t flags) {
 }   // namespace f4m_141769b50
 
 // @f4 0x141769bb0
-namespace f4m_141769bb0 {
-class ErrorCommandDispatcher;
-
-void FUN_141769bb0(ErrorCommandDispatcher*)
+// src: PC_PDB_2019 0x141769bb0
+void ErrorCommandDispatcher::exec(const hkCommand& command)
 {
 }
-}   // namespace f4m_141769bb0
 
 // @f4 0x141769bc0
-namespace f4m_141769bc0 {
-class ErrorCommandDispatcher;
-
-void FUN_141769bc0(ErrorCommandDispatcher*)
+// src: PC_PDB_2019 0x141769bc0
+void ErrorCommandDispatcher::print(const hkCommand& command, hkOstream& stream) const
 {
 }
-}   // namespace f4m_141769bc0
 
 // @f4 0x141769bd0
 namespace f4m_141769bd0 {
@@ -1299,13 +1295,11 @@ ConstructedObject* FUN_141769e30(ConstructedObject* object)
 }   // namespace f4m_141769e30
 
 // @f4 0x141769e60
-namespace f4m_141769e60 {
-// Fixed result: always reports four.
-int FUN_141769e60()
+// src: PC_PDB_2019 0x141769e60
+int hknpDefaultBroadPhaseConfig::getNumLayers() const
 {
     return 4;
 }
-}   // namespace f4m_141769e60
 
 // @f4 0x141769e70
 namespace f4m_141769e70 {

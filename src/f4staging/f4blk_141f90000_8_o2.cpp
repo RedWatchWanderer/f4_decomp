@@ -4,23 +4,14 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hknpVehicleInstance.h"
 
 // @f4 0x141f98340
-namespace f4m_141f98340 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141f98340
+float hknpVehicleInstance::calcRPM() const
 {
-    uint8_t pad0[0xfc];
-    float mfc; // +0xfc
-};
-
-
-float FUN_141f98340(Object* apArg1)
-{
-    return apArg1->mfc;
+    return m_rpm;
 }
-}   // namespace f4m_141f98340
 
 // @f4 0x141f98350
 #pragma push_macro("hkSse_floatHalf")

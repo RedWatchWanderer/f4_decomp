@@ -2,24 +2,40 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext.h"
+#include "Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext.h"
 
 // @f4 0x142402000
-namespace f4m_142402000 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142402000()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_external {
+// src: PC_PDB_2019 0x142402000
+void ExtensionContext::dispose(const Scaleform::GFx::AS3::Value& result)
 {
 }
-}   // namespace f4m_142402000
+}
+}
+}
+}
+}
 
 // @f4 0x142402010
-namespace f4m_142402010 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142402010()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_external {
+// src: PC_PDB_2019 0x142402010
+void ExtensionContext::getExtensionDirectory(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& extensionID)
 {
 }
-}   // namespace f4m_142402010
+}
+}
+}
+}
+}
 
 // @f4 0x142402020
 namespace f4m_142402020 {

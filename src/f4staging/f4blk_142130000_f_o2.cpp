@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <string.h>
 #include <windows.h>
+#include "Scaleform_Render_ContextImpl_EntryPage.h"
+#include "Scaleform_Render_ContextImpl_EntryPageBase.h"
+#include "Scaleform_Render_ContextImpl_EntryRef.h"
+#include "Scaleform_Render_ContextImpl_RenderNotify.h"
 
 // @f4 0x14213f3f0
 namespace f4m_14213f3f0 {
@@ -188,25 +192,40 @@ void FUN_14213f610(int64_t argument1)
 }   // namespace f4m_14213f610
 
 // @f4 0x14213f640
-namespace f4m_14213f640 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213f640() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x14213f640
+void RenderNotify::EntryChanges(Context&, Scaleform::Render::PagedItemBuffer<EntryChange,63>&, bool)
+{
 }
-}   // namespace f4m_14213f640
+}
+}
+}
 
 // @f4 0x14213f650
-namespace f4m_14213f650 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213f650() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x14213f650
+void RenderNotify::EntryDestroy(Entry*)
+{
 }
-}   // namespace f4m_14213f650
+}
+}
+}
 
 // @f4 0x14213f660
-namespace f4m_14213f660 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14213f660() {
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x14213f660
+void RenderNotify::EntryFlush(Entry*)
+{
 }
-}   // namespace f4m_14213f660
+}
+}
+}
 
 // @f4 0x14213f670
 namespace f4m_14213f670 {
@@ -444,27 +463,17 @@ int FUN_14213f930(Obj_14213f930* p)
 }   // namespace f4m_14213f930
 
 // @f4 0x14213f940
-namespace f4m_14213f940 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x14213f940
+SnapshotPage* EntryRef::GetDisplaySnapshotPage() const
 {
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x28];
-    void* m28; // +0x28
-};
-
-
-void* FUN_14213f940(Object* apArg1)
-{
-    return apArg1->m0->m28;
+    return pPage->pDisplaySnapshotPage;
 }
-}   // namespace f4m_14213f940
+}
+}
+}
 
 // @f4 0x14213f950
 namespace f4m_14213f950 {
@@ -712,18 +721,17 @@ ContextImpl::Entry* List2::GetLast()
 }   // namespace f4m_14213f9f0
 
 // @f4 0x14213fa00
-namespace f4m_14213fa00 {
-struct Obj_14213fa00
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x14213fa00
+unsigned int EntryRef::GetIndex() const
 {
-    char pad[8];
-    int f;
-};
-
-int FUN_14213fa00(Obj_14213fa00* p)
-{
-    return p->f;
+    return Index;
 }
-}   // namespace f4m_14213fa00
+}
+}
+}
 
 // @f4 0x14213fa10
 namespace f4m_14213fa10 {
@@ -1031,50 +1039,30 @@ int Obj_14213faf0::FUN_14213faf0()
 }   // namespace f4m_14213faf0
 
 // @f4 0x14213fb00
-namespace f4m_14213fb00 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x14213fb00
+Snapshot* EntryRef::GetSnapshot() const
 {
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-
-void* FUN_14213fb00(Object* apArg1)
-{
-    return apArg1->m0->m18;
+    return pPage->pSnapshot;
 }
-}   // namespace f4m_14213fb00
+}
+}
+}
 
 // @f4 0x14213fb10
-namespace f4m_14213fb10 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+// src: PC_PDB_2019 0x14213fb10
+SnapshotPage* EntryRef::GetSnapshotPage() const
 {
-    Object2* m0; // +0x0
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-
-void* FUN_14213fb10(Object* apArg1)
-{
-    return apArg1->m0->m20;
+    return pPage->pSnapshotPage;
 }
-}   // namespace f4m_14213fb10
+}
+}
+}
 
 // @f4 0x14213fb20
 namespace f4m_14213fb20 {

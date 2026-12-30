@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <cstdint>
+#include "BGSSoundCategory.h"
+#include "TESWaterForm.h"
 
 // @f4 0x1407d5170
 namespace f4m_1407d5170 {
@@ -984,20 +986,11 @@ Holder_1407db430* FUN_1407d5df0(Holder_1407db430* self)
 }   // namespace f4m_1407d5df0
 
 // @f4 0x1407d5e00
-namespace f4m_1407d5e00 {
-// Stand-in for the object whose flag word at 0x60 is tested.
-struct FlagWord_1407d5e00
+// src: PC_PDB_2019 0x1407d5e00
+bool BGSSoundCategory::QMuteWhenSubmerged() const
 {
-    uint8_t unk00[0x60];
-    uint32_t unk60;                 // 0x60
-};
-
-// Reports whether the low flag bit is set.
-int32_t FUN_1407d5e00(const FlagWord_1407d5e00* self)
-{
-    return self->unk60 & 1;
+    return uiAppFlags & 1;
 }
-}   // namespace f4m_1407d5e00
 
 // @f4 0x1407d5e10
 namespace f4m_1407d5e10 {
@@ -1036,14 +1029,11 @@ void* FUN_1407d5e30(UnkObject* self) {
 }   // namespace f4m_1407d5e30
 
 // @f4 0x1407d5e40
-namespace f4m_1407d5e40 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
-};
-
-void* FUN_1407d5e40(Obj* self) { return self->m_value; }
-}   // namespace f4m_1407d5e40
+// src: PC_PDB_2019 0x1407d5e40
+BGSSoundDescriptorForm* TESWaterForm::QWaterSound() const
+{
+    return pWaterSound;
+}
 
 // @f4 0x1407d5eb0
 namespace f4m_1407d5eb0 {

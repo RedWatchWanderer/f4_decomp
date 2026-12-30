@@ -4,6 +4,11 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <new>
+#include "BGSEncounterZone.h"
+#include "BGSGodRays.h"
+#include "BGSLocation.h"
+#include "ENCOUNTER_ZONE_DATA.h"
+#include "ENCOUNTER_ZONE_GAME_DATA.h"
 
 // @f4 0x140373130
 namespace f4m_140373130 {
@@ -463,16 +468,11 @@ unsigned int EncounterZoneFormFactory::FUN_1403738e0() const
 }   // namespace f4m_1403738e0
 
 // @f4 0x1403738f0
-namespace f4m_1403738f0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1403738f0 {
-    uint8_t unknown0[56];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1403738f0(Owner_1403738f0* p) { return p->value; }
-}   // namespace f4m_1403738f0
+// src: PC_PDB_2019 0x1403738f0
+unsigned int BGSEncounterZone::QDetachTime() const
+{
+    return GameData.iDetachTime;
+}
 
 // @f4 0x140373900
 namespace f4m_140373900 {
@@ -502,41 +502,18 @@ unsigned char GetSecondFlagBit(const Record_140373910* record)
 }   // namespace f4m_140373910
 
 // @f4 0x140373920
-namespace f4m_140373920 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint8_t unk32;
-    uint8_t unk33;
-};
-
-unsigned int FUN_140373920(UnkObject* self) {
-    return self->unk33;
+// src: PC_PDB_2019 0x140373920
+unsigned char BGSEncounterZone::QMaxLevel() const
+{
+    return Data.cMaxLevel;
 }
-}   // namespace f4m_140373920
 
 // @f4 0x140373930
-namespace f4m_140373930 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-    uint8_t unk31;
-};
-
-unsigned int FUN_140373930(UnkObject* self) {
-    return self->unk31;
+// src: PC_PDB_2019 0x140373930
+unsigned char BGSEncounterZone::QMinLevel() const
+{
+    return Data.cMinLevel;
 }
-}   // namespace f4m_140373930
 
 // @f4 0x140373940
 namespace f4m_140373940 {
@@ -601,28 +578,11 @@ bool FUN_140373940(const Record_140373940* record)
 }   // namespace f4m_140373940
 
 // @f4 0x140373950
-namespace f4m_140373950 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
-};
-
-void FUN_140373950(UnkObject* self, void* value) {
-    self->unk68 = value;
+// src: PC_PDB_2019 0x140373950
+void BGSLocation::SetEncounterZone(BGSEncounterZone* apZone)
+{
+    pZone = apZone;
 }
-}   // namespace f4m_140373950
 
 // @f4 0x140373960
 namespace f4m_140373960 {
@@ -916,22 +876,11 @@ bool BGSGodRays::Load(TESFile* file)
 }   // namespace f4m_140373a30
 
 // @f4 0x140373c10
-namespace f4m_140373c10 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140373c10
+void BGSGodRays::ClearData()
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void FUN_1403742d0(void*);
-
-void FUN_140373c10(Object* apArg1)
-{
-    FUN_1403742d0(&apArg1->m20);
+    Data.Clear();
 }
-}   // namespace f4m_140373c10
 
 // @f4 0x140373c20
 namespace f4m_140373c20 {

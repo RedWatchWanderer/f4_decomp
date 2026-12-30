@@ -1038,31 +1038,38 @@ void ScriptLocals::CopyActionList(ScriptLocals *pCopy) {
 
 // @f4 0x1404e0ef0
 namespace f4m_1404e0ef0 {
-// The first base initialiser.  src: traced callee
-extern "C" void FUN_1404e0a80(void* pObject);
+template <class T>
+class BSSimpleList;
+struct SCRIPT_LOCAL;
+class Script;
 
-// The second base initialiser.  src: traced callee
-extern "C" void FUN_1404e0bb0(void* pObject);
+class ScriptLocals
+{
+public:
+    void ClearActionList();
+    void ClearVariableList();
+    void InitializeData(Script* apScript);
 
-// Resolves the argument to a stored object.  src: traced callee
-extern "C" void* FUN_1404e2410(void* pObject);
-
-// The object being initialised.  src: reasoned name
-struct InitObject {
-    void* m_pField00;   // +0x00
-    uint8_t m_pad008[0x10];
-    void* m_pField18;   // +0x18
+    Script* m_pMasterScript;   // 0x0
+    char pad08[0x10];
+    BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;   // 0x18
 };
 
-// Initialises the object and stores the resolved argument.  src: reasoned name
-void FUN_1404e0ef0(InitObject* self, void* pArg)
+class Script
 {
-    FUN_1404e0a80(self);
-    FUN_1404e0bb0(self);
+public:
+    BSSimpleList<SCRIPT_LOCAL*>* CreateLocalList();
+};
 
-    self->m_pField00 = pArg;
-    if (pArg)
-        self->m_pField18 = FUN_1404e2410(pArg);
+// src: PC_PDB_2019 0x1404e0ef0
+void ScriptLocals::InitializeData(Script* apScript)
+{
+    ClearActionList();
+    ClearVariableList();
+
+    m_pMasterScript = apScript;
+    if (apScript)
+        m_pLocalList = apScript->CreateLocalList();
 }
 }   // namespace f4m_1404e0ef0
 

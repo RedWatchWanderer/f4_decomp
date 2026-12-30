@@ -6,6 +6,9 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPSysCollider.h"
+#include "NiPSysModifierActiveCtlr.h"
+#include "NiPSysPlanarCollider.h"
 
 // @f4 0x141c75010
 namespace f4m_141c75010 {
@@ -252,15 +255,13 @@ void NiPSysModifierActiveCtlr::FUN_141c750d0(uint8_t value)
 }   // namespace f4m_141c750d0
 
 // @f4 0x141c750f0
-namespace f4m_141c750f0 {
-void FUN_141c74f30();
-
-void FUN_141c750f0(void)
+namespace CreateNS_NiPSysModifierActiveCtlr {
+// src: PC_PDB_2019 0x141c750f0
+NiObject* Create()
 {
-    FUN_141c74f30();
-    return;
+    return NiPSysModifierActiveCtlr::CreateObject();
 }
-}   // namespace f4m_141c750f0
+}
 
 // @f4 0x141c75100
 namespace f4m_141c75100 {
@@ -432,15 +433,11 @@ struct Stream{void* FUN_141bba1a0();};struct Controller{void* field0;void* field
 }   // namespace f4m_141c75420
 
 // @f4 0x141c75460
-namespace f4m_141c75460 {
-void FUN_141c80e00();
-
-void FUN_141c75460(void)
+// src: PC_PDB_2019 0x141c75460
+bool NiPSysPlanarCollider::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c80e00();
-    return;
+    return NiPSysCollider::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c75460
 
 // @f4 0x141c75470
 namespace f4m_141c75470 {

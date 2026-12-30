@@ -43,11 +43,32 @@ uint64_t FUN_140c7e320(ActorHandle* actor, void* unused) {
 // @f4 0x140c7ec80
 namespace f4m_140c7ec80 {
 extern __declspec(thread) int DAT_146a8c9c0;
-struct Context { int previous;Context(int value):previous(DAT_146a8c9c0){DAT_146a8c9c0=value;}~Context(){DAT_146a8c9c0=previous;} };
+enum MEM_CONTEXT : int;
+struct AutoMemContext { MEM_CONTEXT iOldMemContext; AutoMemContext(MEM_CONTEXT value) : iOldMemContext(static_cast<MEM_CONTEXT>(DAT_146a8c9c0)) { DAT_146a8c9c0 = static_cast<int>(value); } ~AutoMemContext() { DAT_146a8c9c0 = static_cast<int>(iOldMemContext); } };
 
-extern int DAT_1438cce00;struct Heap{void FUN_141b0f450(int*);void* FUN_141b0efd0(size_t,unsigned,bool);};extern Heap DAT_1438cc980;
-extern void* DAT_142d31bd8[];struct EffectItem{void* FUN_14006d350();};
-struct Base_FUN_140c4e360{void** vtable;char fields[0x90];Base_FUN_140c4e360(void*,void*,EffectItem*);};
-struct Object:Base_FUN_140c4e360{void* item;void* extra;Object(void* a,void*b,EffectItem*c):Base_FUN_140c4e360(a,b,c){vtable=DAT_142d31bd8;item=c->FUN_14006d350();extra=0;}static void* operator new(size_t n){if(DAT_1438cce00!=2)DAT_1438cc980.FUN_141b0f450(&DAT_1438cce00);return DAT_1438cc980.FUN_141b0efd0(n,0,false);}};
-Object* FUN_140c7ec80(void*a,void*b,EffectItem*c){Context context(0x5c);return new Object(a,b,c);}
+extern int DAT_1438cce00;
+struct MemoryManager { void UpdateInitState(int*); void* Allocate(size_t, unsigned, bool); };
+extern MemoryManager DAT_1438cc980;
+extern void* DAT_142d31bd8[];
+class Script;
+class ScriptLocals;
+class Actor;
+class MagicItem;
+class EffectItem { public: Script* GetScript(); };
+class ActiveEffect { public: void** vtable; char fields[0x90]; ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect); };
+class ScriptEffect : public ActiveEffect {
+public:
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+    ScriptEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) : ActiveEffect(apCaster, apSpell, apEffect) { vtable = DAT_142d31bd8; pScript = apEffect->GetScript(); pEffectLocals = 0; }
+    static void* operator new(size_t n) { if (DAT_1438cce00 != 2) DAT_1438cc980.UpdateInitState(&DAT_1438cce00); return DAT_1438cc980.Allocate(n, 0, false); }
+    static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+// src: PC_PDB_2019 0x140c7ec80
+ActiveEffect* ScriptEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+    AutoMemContext tempMemContext34(static_cast<MEM_CONTEXT>(0x5c));
+    return new ScriptEffect(apCaster, apSpell, apEffect);
+}
 }   // namespace f4m_140c7ec80

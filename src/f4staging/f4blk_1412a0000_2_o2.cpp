@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdio.h>
+#include "MainMenu.h"
 
 // @f4 0x1412a2280
 namespace f4m_1412a2280 {
@@ -28,14 +29,13 @@ void FUN_1412a2280(Object* apThis, unsigned int auiArg1)
 }   // namespace f4m_1412a2280
 
 // @f4 0x1412a22d0
-namespace f4m_1412a22d0 {
-extern uint8_t DAT_145adbf97;
+extern bool DAT_145adbf97;   // nsMainMenu::MenuReadyForInput
 
-uint32_t FUN_1412a22d0()
+// src: PC_PDB_2019 0x1412a22d0
+bool MainMenu::GetIsMenuReady() const
 {
     return DAT_145adbf97;
 }
-}   // namespace f4m_1412a22d0
 
 // @f4 0x1412a22e0
 namespace f4m_1412a22e0 {

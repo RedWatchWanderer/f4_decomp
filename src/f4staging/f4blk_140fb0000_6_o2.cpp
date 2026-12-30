@@ -625,9 +625,6 @@ bool FUN_140fb6db0(void* context, ManagedObject* const& object)
 
 // @f4 0x140fb6e00
 namespace f4m_140fb6e00 {
-// addr: 0x140fb6e00
-// src: public symbol name, PC_PDB_2019 0x140fb6e00
-// FlameProjectile::FlameProjectile()
 extern void* DAT_142d55368;
 extern void* DAT_142d55ac0;
 extern void* DAT_142d55ad8;
@@ -636,42 +633,49 @@ extern void* DAT_142d55b08;
 extern void* DAT_142d55b28;
 extern void* DAT_142d55c00;
 extern void* DAT_142d55c28;
-void FUN_140fc99a0(void* self);
 
-struct FlameProjectile_140fb6e00
-{
-    void* vtblTESForm;
+class Projectile {
+public:
+    Projectile();
+
+    void* vtblTESForm;                      // 0x00
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;                // 0x1A
     char pad1b[5];
-    void* vtblHandleRefObject;
+    void* vtblHandleRefObject;              // 0x20
     char pad28[8];
-    void* vtblActiveGraphSink;
-    void* vtblAnimationGraphSink;
-    void* vtblInventoryListSink;
-    void* vtblAnimationGraphManagerHolder;
-    void* vtblKeywordFormBase;
-    void* vtblActorValueOwner;
+    void* vtblActiveGraphSink;              // 0x30
+    void* vtblAnimationGraphSink;           // 0x38
+    void* vtblInventoryListSink;            // 0x40
+    void* vtblAnimationGraphManagerHolder;  // 0x48
+    void* vtblKeywordFormBase;              // 0x50
+    void* vtblActorValueOwner;              // 0x58
     char pad60[0x210];
-    float fExpirationTimer;
-    float fConeAngle;
 };
 
-FlameProjectile_140fb6e00* FUN_140fb6e00(FlameProjectile_140fb6e00* self)
+class FlameProjectile : public Projectile {
+public:
+    FlameProjectile();
+
+    float fExpirationTimer;                 // 0x270
+    float fConeAngle;                       // 0x274
+};
+
+// src: PC_PDB_2019 0x140fb6e00
+FlameProjectile::FlameProjectile()
+    : Projectile()
 {
-    FUN_140fc99a0(self);
-    self->vtblTESForm = &DAT_142d55368;
-    self->vtblHandleRefObject = &DAT_142d55ac0;
-    self->vtblActiveGraphSink = &DAT_142d55ad8;
-    self->vtblAnimationGraphSink = &DAT_142d55af0;
-    self->vtblInventoryListSink = &DAT_142d55b08;
-    self->vtblAnimationGraphManagerHolder = &DAT_142d55b28;
-    self->vtblKeywordFormBase = &DAT_142d55c00;
-    self->vtblActorValueOwner = &DAT_142d55c28;
-    self->formType = 0x46;
-    self->fExpirationTimer = 0.0f;
-    self->fConeAngle = 0.0f;
-    return self;
+    vtblTESForm = &DAT_142d55368;
+    vtblHandleRefObject = &DAT_142d55ac0;
+    vtblActiveGraphSink = &DAT_142d55ad8;
+    vtblAnimationGraphSink = &DAT_142d55af0;
+    vtblInventoryListSink = &DAT_142d55b08;
+    vtblAnimationGraphManagerHolder = &DAT_142d55b28;
+    vtblKeywordFormBase = &DAT_142d55c00;
+    vtblActorValueOwner = &DAT_142d55c28;
+    cFormType = 0x46;
+    fExpirationTimer = 0.0f;
+    fConeAngle = 0.0f;
 }
 }   // namespace f4m_140fb6e00
 

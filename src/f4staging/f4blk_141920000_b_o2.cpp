@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpFixedConstraintData.h"
+#include "hkpSetupStabilizationAtom.h"
 
 // @f4 0x14192b060
 namespace f4m_14192b060 {
@@ -292,38 +295,18 @@ void hkpFixedConstraintData::FUN_14192b770(float maxImpulse)
 }   // namespace f4m_14192b770
 
 // @f4 0x14192b780
-namespace f4m_14192b780 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14192b780
+float hkpFixedConstraintData::getMaximumLinearImpulse() const
 {
-    uint8_t pad0[0xb4];
-    float mb4; // +0xb4
-};
-
-
-float FUN_14192b780(Object* apArg1)
-{
-    return apArg1->mb4;
+    return m_atoms.m_setupStabilization.m_maxLinImpulse;
 }
-}   // namespace f4m_14192b780
 
 // @f4 0x14192b790
-namespace f4m_14192b790 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14192b790
+float hkpFixedConstraintData::getMaximumAngularImpulse() const
 {
-    uint8_t pad0[0xb8];
-    float mb8; // +0xb8
-};
-
-
-float FUN_14192b790(Object* apArg1)
-{
-    return apArg1->mb8;
+    return m_atoms.m_setupStabilization.m_maxAngImpulse;
 }
-}   // namespace f4m_14192b790
 
 // @f4 0x14192b7a0
 namespace f4m_14192b7a0 {
@@ -362,18 +345,11 @@ void hkpFixedConstraintData::setBodyToNotify(int bodyIdx)
 }   // namespace f4m_14192b7a0
 
 // @f4 0x14192b7c0
-namespace f4m_14192b7c0 {
-struct Object_14192b7c0
+// src: PC_PDB_2019 0x14192b7c0
+unsigned char hkpFixedConstraintData::getNotifiedBodyIndex() const
 {
-    uint8_t unk00[0xc3];   
-    uint8_t flags;         
-};
-
-uint32_t FUN_14192b7c0(Object_14192b7c0* obj)
-{
-    return obj->flags >> 1;
+    return m_atoms.m_ballSocket.m_bodiesToNotify >> 1;
 }
-}   // namespace f4m_14192b7c0
 
 // @f4 0x14192b7d0
 namespace f4m_14192b7d0 {

@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
+#include "BGSScenePhase.h"
+#include "MenuTopicManager.h"
 
 // @f4 0x1405950d0
 namespace f4m_1405950d0 {
@@ -850,19 +854,11 @@ void* FUN_140595890()
 }   // namespace f4m_140595890
 
 // @f4 0x1405958a0
-namespace f4m_1405958a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t unk12;
-    uint8_t unk13;
-};
-
-unsigned int FUN_1405958a0(UnkObject* self) {
-    return self->unk13;
+// src: PC_PDB_2019 0x1405958a0
+bool BGSScenePhase::HasScriptRun() const
+{
+    return bScriptEndRun;
 }
-}   // namespace f4m_1405958a0
 
 // @f4 0x1405958b0
 namespace f4m_1405958b0 {
@@ -1041,18 +1037,11 @@ Obj* FUN_140595c00(Obj* self) { return (Obj*)((char*)self + 0x90); }
 }   // namespace f4m_140595c00
 
 // @f4 0x140595c10
-namespace f4m_140595c10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t unk12;
-};
-
-unsigned int FUN_140595c10(UnkObject* self) {
-    return self->unk12;
+// src: PC_PDB_2019 0x140595c10
+bool BGSScenePhase::QActive() const
+{
+    return bActive;
 }
-}   // namespace f4m_140595c10
 
 // @f4 0x140595c20
 namespace f4m_140595c20 {
@@ -1115,14 +1104,11 @@ uint32_t Object_140595c40::FUN_140595c40() const
 }   // namespace f4m_140595c40
 
 // @f4 0x140595c50
-namespace f4m_140595c50 {
-struct Obj {
-    char m_pad_0x0[0x88];
-    void* m_value;
-};
-
-void* FUN_140595c50(Obj* self) { return self->m_value; }
-}   // namespace f4m_140595c50
+// src: PC_PDB_2019 0x140595c50
+TESTopic* BGSSceneActionConversationBase::QCurrentTopic() const
+{
+    return pCurrentTopic;
+}
 
 // @f4 0x140595c60
 namespace f4m_140595c60 {
@@ -1292,18 +1278,11 @@ unsigned char FUN_140595c70(const Record_140595c70* record)
 }   // namespace f4m_140595c70
 
 // @f4 0x140595c80
-namespace f4m_140595c80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-    uint16_t unk0E;
-};
-
-unsigned int FUN_140595c80(UnkObject* self) {
-    return self->unk0E;
+// src: PC_PDB_2019 0x140595c80
+unsigned int BGSSceneAction::QEndPhase() const
+{
+    return iEndPhase;
 }
-}   // namespace f4m_140595c80
 
 // @f4 0x140595c90
 namespace f4m_140595c90 {
@@ -1397,26 +1376,11 @@ void* FUN_140595d30(void* self) { return self; }
 }   // namespace f4m_140595d30
 
 // @f4 0x140595d40
-namespace f4m_140595d40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint16_t unk50;
-    uint8_t unk52;
-};
-
-unsigned int FUN_140595d40(UnkObject* self) {
-    return self->unk52;
+// src: PC_PDB_2019 0x140595d40
+bool MenuTopicManager::QLeaveOpen()
+{
+    return bLeaveMenuOpen;
 }
-}   // namespace f4m_140595d40
 
 // @f4 0x140595d50
 namespace f4m_140595d50 {

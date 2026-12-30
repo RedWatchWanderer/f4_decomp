@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
+#include "hkMemoryMeshBody.h"
 
 // @f4 0x141ac2640
 namespace f4m_141ac2640 {
@@ -725,18 +726,18 @@ template struct hkArray_141ac2f00<Elem_141ac2f00>;
 }   // namespace f4m_141ac2f00
 
 // @f4 0x141ac2f60
-namespace f4m_141ac2f60 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac2f60() {
+class hkMatrix4f;
+
+// src: PC_PDB_2019 0x141ac2f60
+void hkMemoryMeshBody::completeUpdate(const hkMatrix4f& transform)
+{
 }
-}   // namespace f4m_141ac2f60
 
 // @f4 0x141ac2f70
-namespace f4m_141ac2f70 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac2f70() {
+// src: PC_PDB_2019 0x141ac2f70
+void hkMemoryMeshBody::completeUpdate()
+{
 }
-}   // namespace f4m_141ac2f70
 
 // @f4 0x141ac2f80
 namespace f4m_141ac2f80 {

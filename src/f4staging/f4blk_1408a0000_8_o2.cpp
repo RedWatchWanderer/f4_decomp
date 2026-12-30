@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "CombatArea.h"
 
 // @f4 0x1408a8040
 namespace f4m_1408a8040 {
@@ -898,12 +899,11 @@ void SmallArray_1408a8b50::FUN_1408a8b50(bool a_freeMemory)
 }   // namespace f4m_1408a8b50
 
 // @f4 0x1408a8b90
-namespace f4m_1408a8b90 {
-void FUN_1408a8b90(void* rcx)
+// src: PC_PDB_2019 0x1408a8b90
+void CombatArea::ClearCombatController()
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    pCombatController = NULL;
 }
-}   // namespace f4m_1408a8b90
 
 // @f4 0x1408a8ba0
 namespace f4m_1408a8ba0 {

@@ -796,23 +796,38 @@ void FUN_140db4ed0(Self* self)
 
 // @f4 0x140db4f00
 namespace f4m_140db4f00 {
-struct FlagData140db4f00 {
-    char pad[0x1d8];
-    uint32_t flags;
+struct RACE_DATA
+{
+    char pad00[0x58];
+    unsigned int uiFlags2;   // 0x58
 };
 
-struct FlagOwner140db4f00 {
-    char pad[0x418];
-    FlagData140db4f00* data;
+class TESRace
+{
+public:
+    virtual ~TESRace();
+
+    char pad08[0x178];
+    RACE_DATA Data;   // 0x180
 };
 
-// src: reasoned name (tests flag bit 3 of the owner's data)
-bool FUN_140db4f00(FlagOwner140db4f00* owner)
+class Actor
+{
+public:
+    virtual ~Actor();
+    bool QSupportsMountDirectControl() const;
+
+    char pad08[0x410];
+    TESRace* pRace;   // 0x418
+};
+
+// src: PC_PDB_2019 0x140db4f00
+bool Actor::QSupportsMountDirectControl() const
 {
     bool result = false;
-    FlagData140db4f00* data = owner->data;
+    TESRace* data = pRace;
     if (data) {
-        result = ((data->flags >> 3) & 1) != 0;
+        result = ((data->Data.uiFlags2 >> 3) & 1) != 0;
     }
     return result;
 }

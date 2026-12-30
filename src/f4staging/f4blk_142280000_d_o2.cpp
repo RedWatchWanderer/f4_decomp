@@ -1,41 +1,43 @@
 // src/f4staging/f4blk_142280000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Text_DocView.h"
+#include "Scaleform_Render_Text_LineBuffer.h"
 
 
 // @f4 0x14228d020
-namespace f4m_14228d020 {
-// The function-local static of this function, written out as the compiler generates it (guard bit, construction,
-// registration), because the checker binds only placeholders.
-
-void FUN_14228d020(uint8_t* object)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14228d020
+void DocView::SetAutoSizeX()
 {
-    uint8_t flags = object[0x148];
+    uint8_t flags = Flags;
     if ((flags & 1) == 0)
     {
-        object[0x148] = flags | 1;
-        object[0x14b] |= 2;
+        Flags = flags | 1;
+        RTFlags |= 2;
     }
 }
-}   // namespace f4m_14228d020
+}
+}
+}
 
 // @f4 0x14228d040
-namespace f4m_14228d040 {
-struct Object_14228d040 {
-    char pad00[0x148];
-    uint8_t flags148;   
-    char pad149[0x14b - 0x149];
-    uint8_t flags14b;   
-};
-
-void FUN_14228d040(Object_14228d040* object)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14228d040
+void DocView::SetAutoSizeY()
 {
-    if ((object->flags148 & 2) == 0) {
-        object->flags148 |= 2;
-        object->flags14b |= 2;
+    if ((Flags & 2) == 0) {
+        Flags |= 2;
+        RTFlags |= 2;
     }
 }
-}   // namespace f4m_14228d040
+}
+}
+}
 
 // @f4 0x14228d060
 namespace f4m_14228d060 {
@@ -115,29 +117,17 @@ void LineBuffer::Line::SetBaseLineOffset(float baseLine)
 }   // namespace f4m_14228d070
 
 // @f4 0x14228d090
-namespace f4m_14228d090 {
-// Per-line data of a text line rendered with 32-bit glyphs.
-struct LineData32 // src: PDB 1.10.155
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14228d090
+void LineBuffer::LineData32::SetBaseLineOffset(float baseLine)
 {
-    unsigned int GlyphsCount;
-    unsigned int TextPos;
-    int OffsetX;
-    int OffsetY;
-    unsigned int Width;
-    unsigned int Height;
-    unsigned int ParagraphId;
-    unsigned int TextLength;
-    unsigned __int16 ParagraphModId;
-    unsigned __int16 BaseLineOffset;
-    __int16 Leading;
-};
-
-// LineBuffer::LineData32::SetBaseLineOffset
-void FUN_14228d090(LineData32* line, float baseLine) // src: PDB 1.10.155
-{
-    line->BaseLineOffset = (unsigned __int16)(__int64)baseLine;
+    BaseLineOffset = (unsigned __int16)(__int64)baseLine;
 }
-}   // namespace f4m_14228d090
+}
+}
+}
 
 // @f4 0x14228d0a0
 namespace f4m_14228d0a0 {

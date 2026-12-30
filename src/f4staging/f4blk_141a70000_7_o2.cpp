@@ -5,6 +5,12 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "hkDebugDisplayProcess.h"
+#include "hkInspectProcess.h"
+#include "hkMemorySnapshotProcess.h"
+#include "hkProcessRegisterUtil.h"
+#include "hkRemoteObjectProcess.h"
+#include "hkStatisticsProcess.h"
 
 // @f4 0x141a77030
 namespace f4m_141a77030 {
@@ -238,23 +244,39 @@ void hkArray<hknpRagdollKeyFrameHierarchyUtility::Output, hkContainerHeapAllocat
 
 // @f4 0x141a772f0
 namespace f4m_141a772f0 {
-void FUN_141a8d950();
-
-void FUN_141a772f0(void)
+class hkStopwatch
 {
-    FUN_141a8d950();
-    return;
+public:
+    static unsigned __int64 getTickCounter();
+};
+
+namespace hkSystemClock {
+unsigned __int64 getTickCounter();
+}
+
+// src: PC_PDB_2019 0x141a772f0
+unsigned __int64 hkStopwatch::getTickCounter()
+{
+    return f4m_141a772f0::hkSystemClock::getTickCounter();
 }
 }   // namespace f4m_141a772f0
 
 // @f4 0x141a77300
 namespace f4m_141a77300 {
-void FUN_141a8d960();
-
-void FUN_141a77300(void)
+class hkStopwatch
 {
-    FUN_141a8d960();
-    return;
+public:
+    static unsigned __int64 getTicksPerSecond();
+};
+
+namespace hkSystemClock {
+unsigned __int64 getTicksPerSecond();
+}
+
+// src: PC_PDB_2019 0x141a77300
+unsigned __int64 hkStopwatch::getTicksPerSecond()
+{
+    return f4m_141a77300::hkSystemClock::getTicksPerSecond();
 }
 }   // namespace f4m_141a77300
 
@@ -282,23 +304,15 @@ float FUN_141a77340(int64_t argument1,int64_t argument2)
 }   // namespace f4m_141a77340
 
 // @f4 0x141a77360
-namespace f4m_141a77360 {
-extern void FUN_1418e9fd0(void);
-extern void FUN_141a8db10(void);
-extern void FUN_141a8ed70(void);
-extern void FUN_141a8f450(void);
-extern void FUN_141a8f900(void);
-
-void FUN_141a77360(void)
+// src: PC_PDB_2019 0x141a77360
+void hkProcessRegisterUtil::registerAllCommonProcesses()
 {
-  FUN_1418e9fd0();
-  FUN_141a8f900();
-  FUN_141a8db10();
-  FUN_141a8f450();
-  FUN_141a8ed70();
-  return;
+    hkDebugDisplayProcess::registerProcess();
+    hkStatisticsProcess::registerProcess();
+    hkInspectProcess::registerProcess();
+    hkRemoteObjectProcess::registerProcess();
+    hkMemorySnapshotProcess::registerProcess();
 }
-}   // namespace f4m_141a77360
 
 // @f4 0x141a775e0
 namespace f4m_141a775e0 {

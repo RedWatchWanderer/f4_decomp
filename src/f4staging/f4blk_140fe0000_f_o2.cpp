@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
+#include "CombatAimController.h"
 
 // @f4 0x140fef050
 namespace f4m_140fef050 {
@@ -66,24 +67,22 @@ extern "C" void FUN_140fef280(void* self)
 }   // namespace f4m_140fef280
 
 // @f4 0x140fef450
-namespace f4m_140fef450 {
-class CombatAimController;
+class NiPoint3;
 
-bool FUN_140fef450(const CombatAimController*)
+// src: PC_PDB_2019 0x140fef450
+bool CombatAimController::CheckAim(const NiPoint3&)
 {
     return true;
 }
-}   // namespace f4m_140fef450
 
 // @f4 0x140fef460
-namespace f4m_140fef460 {
-class CombatAimController;
+class NiPoint3;
 
-bool FUN_140fef460(const CombatAimController*)
+// src: PC_PDB_2019 0x140fef460
+bool CombatAimController::CheckAim(const NiPoint3&, const NiPoint3&)
 {
     return true;
 }
-}   // namespace f4m_140fef460
 
 // @f4 0x140fef470
 namespace f4m_140fef470 {

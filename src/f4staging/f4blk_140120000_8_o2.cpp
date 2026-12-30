@@ -6,6 +6,9 @@
 #include "BSSpinLock.h"
 #include <memory>
 #include <stdint.h>
+#include "ACTOR_BASE_DATA.h"
+#include "BGSAddonNode.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x140128110
 namespace f4m_140128110 {
@@ -1040,17 +1043,11 @@ unsigned int FUN_140128c00(C* self)
 }   // namespace f4m_140128c00
 
 // @f4 0x140128c10
-namespace f4m_140128c10 {
-// Stand-in for the object whose flags word sits at offset 8.
-struct S140128c10 {
-    int unk00;
-    int unk04;
-    int flags;
-};
-
-// Returns true when any of the given mask bits is set in the flags word.
-bool FUN_140128c10(S140128c10* self, int mask) { return (self->flags & mask) != 0; }
-}   // namespace f4m_140128c10
+// src: PC_PDB_2019 0x140128c10
+bool TESActorBaseData::GetFlagBit(int aiFlag) const
+{
+    return (actorData.iActorBaseFlags & aiFlag) != 0;
+}
 
 // @f4 0x140128c20
 namespace f4m_140128c20 {
@@ -1284,14 +1281,11 @@ unsigned int FUN_140128c50(C* self)
 }   // namespace f4m_140128c50
 
 // @f4 0x140128c60
-namespace f4m_140128c60 {
-struct Obj {
-    char m_pad[0xa8];
-    int m_value;
-};
-
-int FUN_140128c60(Obj* self) { return self->m_value; }
-}   // namespace f4m_140128c60
+// src: PC_PDB_2019 0x140128c60
+unsigned int BGSAddonNode::GetIndex() const
+{
+    return iIndex;
+}
 
 // @f4 0x140128c70
 namespace f4m_140128c70 {

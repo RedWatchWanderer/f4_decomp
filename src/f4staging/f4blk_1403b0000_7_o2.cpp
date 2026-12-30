@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403b7a70
 namespace f4m_1403b7a70 {
@@ -58,10 +59,9 @@ void Container_1403b7a70::FUN_1403b7a70(void* arg) throw()
 }   // namespace f4m_1403b7a70
 
 // @f4 0x1403b7b20
-namespace f4m_1403b7b20 {
-// src: reasoned — constant 0x80000000 (sign bit of a 32-bit mask)
-unsigned int FUN_1403b7b20()
+// src: PC_PDB_2019 0x1403b7b20
+unsigned int TESObjectCELL::QNonOccluderCombinedObjectBit()
 {
     return 0x80000000u;
 }
-}   // namespace f4m_1403b7b20
+

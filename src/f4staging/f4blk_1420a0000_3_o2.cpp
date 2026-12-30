@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_Button.h"
+#include "Scaleform_GFx_ButtonRecord.h"
 
 // @f4 0x1420a3190
 namespace f4m_1420a3190 {
@@ -3034,22 +3036,15 @@ void FUN_1420a3d60(Object* apArg1)
 }   // namespace f4m_1420a3d60
 
 // @f4 0x1420a3d70
-namespace f4m_1420a3d70 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420a3d70
+Button::ButtonState Button::GetCurrentState() const
 {
-    uint8_t pad0[0x168];
-    int m168; // +0x168
-};
-
-void FUN_142273f00(int);
-
-void FUN_1420a3d70(Object* apArg1)
-{
-    FUN_142273f00(apArg1->m168);
+    return GetButtonState(MouseState);
 }
-}   // namespace f4m_1420a3d70
+}
+}
 
 // @f4 0x1420a3d80
 namespace f4m_1420a3d80 {

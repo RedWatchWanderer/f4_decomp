@@ -214,12 +214,35 @@ EventSource* FUN_140f45d10()
 
 // @f4 0x140f45db0
 namespace f4m_140f45db0 {
-void* FUN_140f45d10();
-void FUN_140f4b4f0(void* apThis, void** apValue);
+class MagicItem;
 
-void FUN_140f45db0(void* apValue)
+template <class T>
+class BSTEventSource
 {
-	void* pValue = apValue;
-	FUN_140f4b4f0(FUN_140f45d10(), &pValue);
+public:
+    void Notify(const T& arEvent);
+};
+
+namespace SpellAttack
+{
+struct Event
+{
+    MagicItem* pAttackItem;
+};
+
+namespace
+{
+BSTEventSource<Event>& QEventSource(void);
+}
+
+void NotifyOfSpellAttack(MagicItem* apSpell);
+}
+
+// src: PC_PDB_2019 0x140f45db0
+void SpellAttack::NotifyOfSpellAttack(MagicItem* apSpell)
+{
+    Event arEvent;
+    arEvent.pAttackItem = apSpell;
+    QEventSource().Notify(arEvent);
 }
 }   // namespace f4m_140f45db0

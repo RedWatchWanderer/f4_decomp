@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclWorld.h"
 
 // @f4 0x141dcf0e0
 namespace f4m_141dcf0e0 {
@@ -792,26 +793,20 @@ void hclWorld::FUN_141dcfae0(float timestep, void* buffer)
 }   // namespace f4m_141dcfae0
 
 // @f4 0x141dcfd70
-namespace f4m_141dcfd70 {
-void FUN_141dcf6e0();
-
-void FUN_141dcfd70(void)
+// src: PC_PDB_2019 0x141dcfd70
+void hclWorld::startStepMultiThreaded(
+    hkJobQueue* jobQueue, int maxNumThreads, float timestep, void* buffer,
+    hkArray<hclFullClothJob,hkContainerHeapAllocator>* apOUTJobA)
 {
-    FUN_141dcf6e0();
-    return;
+    addClothJobs(jobQueue, maxNumThreads, timestep, buffer, apOUTJobA);
 }
-}   // namespace f4m_141dcfd70
 
 // @f4 0x141dcfd80
-namespace f4m_141dcfd80 {
-void FUN_141dd0240();
-
-void FUN_141dcfd80(void)
+// src: PC_PDB_2019 0x141dcfd80
+void hclWorld::finishStepMultiThreaded(float timestep)
 {
-    FUN_141dd0240();
-    return;
+    firePostSimulateCallback(timestep);
 }
-}   // namespace f4m_141dcfd80
 
 // @f4 0x141dcfd90
 namespace f4m_141dcfd90 {

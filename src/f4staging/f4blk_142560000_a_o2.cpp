@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "MovementErrorTracker.h"
 
 // @f4 0x14256a1e0
 namespace f4m_14256a1e0 {
@@ -485,18 +486,16 @@ void FUN_14256abb0(int64_t *a1,int64_t *a2)
 }   // namespace f4m_14256abb0
 
 // @f4 0x14256ae30
-namespace f4m_14256ae30 {
-// Advances the 16-bit counter at +0x32; when it reaches the limit at +0x30 it wraps to 0 and sets the flag at +0x34.
-void FUN_14256ae30(char* object)
+// src: PC_PDB_2019 0x14256ae30
+void MovementErrorTracker::IncrementCurrentIndex()
 {
-    uint16_t& counter = *reinterpret_cast<uint16_t*>(object + 0x32);
+    uint16_t& counter = ErrorFrameCurrentIndex;
     ++counter;
-    if (counter >= *reinterpret_cast<uint16_t*>(object + 0x30)) {
-        object[0x34] = 1;
+    if (counter >= ErrorBufferSize) {
+        Buffering = true;
         counter = 0;
     }
 }
-}   // namespace f4m_14256ae30
 
 // @f4 0x14256ae50
 namespace f4m_14256ae50 {

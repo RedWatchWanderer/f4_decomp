@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSSystemMonitor.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142927030
 namespace f4m_142927030 {
@@ -173,22 +175,13 @@ void FUN_142927840(BSSystemMonitor *worker) {
 }   // namespace f4m_142927840
 
 // @f4 0x142927c10
-namespace f4m_142927c10 {
-struct Object_142927c10 {
-    char pad00[0x50];
-    void* worker;  // 50
-};
-void FUN_141b14810(uint32_t size);
-void FUN_142927590(void* worker);
-
-// Reserves 1 MB through FUN_141b14810, then runs FUN_142927590 on the worker at +0x50; answers 0.
-uint32_t FUN_142927c10(Object_142927c10* object)
+// src: PC_PDB_2019 0x142927c10
+unsigned int BSSystemMonitor::SocketThread::ThreadProc()
 {
-    FUN_141b14810(0x100000);
-    FUN_142927590(object->worker);
+    ScrapHeap::SetMaxMemory(0x100000);
+    pMonitor->DoSocketThreadProc();
     return 0;
 }
-}   // namespace f4m_142927c10
 
 // @f4 0x142927c40
 namespace f4m_142927c40 {

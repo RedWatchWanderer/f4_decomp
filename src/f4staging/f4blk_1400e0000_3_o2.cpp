@@ -4,6 +4,8 @@
 #include <new>
 #include <intrin.h>
 #include <Windows.h>
+#include "QueuedAnimationObject.h"
+#include "TaskQueueInterface.h"
 
 // @f4 0x1400e3270
 namespace f4m_1400e3270 {
@@ -143,15 +145,14 @@ void DispatchUnlinkedAnimationTask(void* task)
 }   // namespace f4m_1400e33c0
 
 // @f4 0x1400e33f0
-namespace f4m_1400e33f0 {
-extern void* DAT_145ac64f0;
-void FUN_140d5ae70(void*, void*);
+class TaskQueueInterface;
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
 
-void FUN_1400e33f0(void* apArg1)
+// src: PC_PDB_2019 0x1400e33f0
+void QueuedAnimationObject::DoAttach()
 {
-    FUN_140d5ae70(DAT_145ac64f0, apArg1);
+    DAT_145ac64f0->QueueAttachAnimationObject(this);
 }
-}   // namespace f4m_1400e33f0
 
 // @f4 0x1400e3410
 namespace f4m_1400e3410 {

@@ -7,6 +7,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include <float.h>
+#include "CombatAnimatedPath.h"
+#include "CombatPath.h"
 
 // @f4 0x1411e1130
 namespace f4m_1411e1130 {
@@ -495,14 +497,11 @@ void* FUN_1411e16f0(ArrayAllocator*, uint32_t count)
 }   // namespace f4m_1411e16f0
 
 // @f4 0x1411e1740
-namespace f4m_1411e1740 {
-class CombatAnimatedPath;
-
-bool FUN_1411e1740(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e1740
+bool CombatAnimatedPath::BuildPath()
 {
     return false;
 }
-}   // namespace f4m_1411e1740
 
 // @f4 0x1411e1750
 namespace f4m_1411e1750 {
@@ -526,14 +525,11 @@ void BSTTupleBGSWorldLocationFloatArray::Clear(bool freeMemory)
 }   // namespace f4m_1411e1750
 
 // @f4 0x1411e1780
-namespace f4m_1411e1780 {
-class CombatAnimatedPath;
-
-int FUN_1411e1780(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e1780
+CombatPathingRequest* CombatAnimatedPath::CloneRequest()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1411e1780
 
 // @f4 0x1411e1790
 namespace f4m_1411e1790 {
@@ -750,14 +746,11 @@ template CombatObjectBase* BSTDerivedCreator<CombatAnimatedPath, CombatObjectBas
 }   // namespace f4m_1411e1860
 
 // @f4 0x1411e18f0
-namespace f4m_1411e18f0 {
-class CombatAnimatedPath;
-
-int FUN_1411e18f0(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e18f0
+CombatPathingRequest* CombatAnimatedPath::CreateRequest()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1411e18f0
 
 // @f4 0x1411e1900
 namespace f4m_1411e1900 {
@@ -1064,24 +1057,18 @@ uint32_t FUN_1411e1b70() {
 }   // namespace f4m_1411e1b70
 
 // @f4 0x1411e1bb0
-namespace f4m_1411e1bb0 {
-class CombatAnimatedPath;
-
-int FUN_1411e1bb0(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e1bb0
+void* CombatAnimatedPath::GetPathDestination(unsigned int)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1411e1bb0
 
 // @f4 0x1411e1bc0
-namespace f4m_1411e1bc0 {
-class CombatAnimatedPath;
-
-int FUN_1411e1bc0(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e1bc0
+void* CombatAnimatedPath::GetPathRequest(unsigned int)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1411e1bc0
 
 // @f4 0x1411e1bd0
 namespace f4m_1411e1bd0 {
@@ -1100,14 +1087,11 @@ uint32_t FUN_1411e1bd0() {
 }   // namespace f4m_1411e1bd0
 
 // @f4 0x1411e1c10
-namespace f4m_1411e1c10 {
-class CombatAnimatedPath;
-
-int FUN_1411e1c10(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e1c10
+BSPathingRequest* CombatAnimatedPath::GetPathingRequest() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1411e1c10
 
 // @f4 0x1411e1c20
 namespace f4m_1411e1c20 {
@@ -1126,14 +1110,11 @@ __int64 FUN_1411e1c30(const __int64* value)
 }   // namespace f4m_1411e1c30
 
 // @f4 0x1411e1c40
-namespace f4m_1411e1c40 {
-class CombatAnimatedPath;
-
-int FUN_1411e1c40(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e1c40
+CombatPathingRequest* CombatAnimatedPath::GetRequest() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1411e1c40
 
 // @f4 0x1411e1c50
 namespace f4m_1411e1c50 {
@@ -1264,22 +1245,11 @@ void* FUN_1411e1eb0(UnkObject* self) {
 }   // namespace f4m_1411e1eb0
 
 // @f4 0x1411e1ec0
-namespace f4m_1411e1ec0 {
-// Object whose state value at offset 0x14 is queried; earlier fields are unknown.
-struct Unk1411e1ec0Obj {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-};
-
-// True when the state value at offset 0x14 equals 9.
-bool FUN_1411e1ec0(Unk1411e1ec0Obj* obj) {
-    return obj->unk14 == 9;
+// src: PC_PDB_2019 0x1411e1ec0
+bool CombatPath::QRequeuing() const
+{
+    return eState == CombatPath::REQUEUING;
 }
-}   // namespace f4m_1411e1ec0
 
 // @f4 0x1411e1ed0
 namespace f4m_1411e1ed0 {
@@ -1304,20 +1274,11 @@ bool Unknown1411e1ed0::FUN_1411e1ed0() {
 }   // namespace f4m_1411e1ed0
 
 // @f4 0x1411e1ee0
-namespace f4m_1411e1ee0 {
-struct Self1411e1ee0 {
-    void* f00;
-    void* f08;
-    int f10;
-    int value;
-};
-
-// src: reasoned - true when the dword field at 0x14 is non-zero
-bool FUN_1411e1ee0(Self1411e1ee0* self)
+// src: PC_PDB_2019 0x1411e1ee0
+bool CombatPath::QStarted() const
 {
-    return self->value != 0;
+    return eState != CombatPath::NONE;
 }
-}   // namespace f4m_1411e1ee0
 
 // @f4 0x1411e1ef0
 namespace f4m_1411e1ef0 {
@@ -1360,14 +1321,11 @@ void* FUN_1411e1f10(UnkObject* self) {
 }   // namespace f4m_1411e1f10
 
 // @f4 0x1411e1f20
-namespace f4m_1411e1f20 {
-class CombatAnimatedPath;
-
-bool FUN_1411e1f20(const CombatAnimatedPath*)
+// src: PC_PDB_2019 0x1411e1f20
+bool CombatAnimatedPath::QueueRequest()
 {
     return false;
 }
-}   // namespace f4m_1411e1f20
 
 // @f4 0x1411e1f30
 namespace f4m_1411e1f30 {

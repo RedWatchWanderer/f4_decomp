@@ -709,11 +709,13 @@ BSContainer::ForEachResult BuildABotAddLooseModFunctor::FUN_1409eccf0(const BGSM
 }   // namespace f4m_1409eccf0
 
 // @f4 0x1409ecef0
-namespace f4m_1409ecef0 {
-extern uint8_t DAT_145a5f8a6;
+extern bool DAT_145a5f8a6;   // BuildABot::QueuedPreviewMod
 
-uint32_t FUN_1409ecef0()
+namespace BuildABot {
+// src: PC_PDB_2019 0x1409ecef0
+bool QModPreviewQueued()
 {
     return DAT_145a5f8a6;
 }
-}   // namespace f4m_1409ecef0
+}
+

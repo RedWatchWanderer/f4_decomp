@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "HUDCompassBase.h"
+#include "HUDComponentBase.h"
 
 // @f4 0x140a1b0d0
 namespace f4m_140a1b0d0 {
@@ -323,16 +325,12 @@ bool FUN_140a1b710(void* context, Entry140a1b710** item)
 }   // namespace f4m_140a1b710
 
 // @f4 0x140a1bcf0
-namespace f4m_140a1bcf0 {
-void FUN_140a1be10(void*);
-void FUN_140a22b10(void*);
-
-void FUN_140a1bcf0(void* apArg1)
+// src: PC_PDB_2019 0x140a1bcf0
+void HUDCompassBase::UpdateDisplayObject()
 {
-    FUN_140a1be10(apArg1);
-    FUN_140a22b10(apArg1);
+    ProcessCompassMarkerFunctor();
+    HUDComponentBase::UpdateDisplayObject();
 }
-}   // namespace f4m_140a1bcf0
 
 // @f4 0x140a1bd20
 namespace f4m_140a1bd20 {

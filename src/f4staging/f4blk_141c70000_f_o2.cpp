@@ -6,6 +6,12 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSPSysRecycleBoundModifier.h"
+#include "NiPSysEmitter.h"
+#include "NiPSysModifierCtlr.h"
+#include "NiPSysModifierFloatCtlr.h"
+#include "NiPSysVolumeEmitter.h"
+#include "NiStream.h"
 
 // @f4 0x141c7f450
 namespace f4m_141c7f450 {
@@ -159,16 +165,13 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& process) {
 }   // namespace f4m_141c7f450
 
 // @f4 0x141c7f560
-namespace f4m_141c7f560 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c7edc0();
-
-void FUN_141c7f560(void)
+namespace CreateNS_BSPSysRecycleBoundModifier {
+// src: PC_PDB_2019 0x141c7f560
+NiObject* Create()
 {
-    FUN_141c7edc0();
-    return;
+    return BSPSysRecycleBoundModifier::CreateObject();
 }
-}   // namespace f4m_141c7f560
+}
 
 // @f4 0x141c7f570
 namespace f4m_141c7f570 {
@@ -229,33 +232,19 @@ const NiRTTI* BSPSysRecycleBoundModifier::GetRTTI() const
 }   // namespace f4m_141c7f5f0
 
 // @f4 0x141c7f600
-namespace f4m_141c7f600 {
-void FUN_141c62c90();
-
-void FUN_141c7f600(void)
+// src: PC_PDB_2019 0x141c7f600
+void NiPSysVolumeEmitter::CopyMembers(NiPSysVolumeEmitter* pkDest, NiCloningProcess& kCloning)
 {
-    FUN_141c62c90();
-    return;
+    NiPSysEmitter::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141c7f600
 
 // @f4 0x141c7f610
-namespace f4m_141c7f610 {
-// NiPSysVolumeEmitter::LoadBinary (vtable slot 27): loads the base emitter data, then reads
-// the link id of the emitter object.
-
-struct NiPSysVolumeEmitter;
-struct NiStream;
-
-void FUN_141c62d10(NiPSysVolumeEmitter* self, NiStream* stream);
-void FUN_141bb9fe0(NiStream* stream);
-
-void FUN_141c7f610(NiPSysVolumeEmitter* self, NiStream* stream)
+// src: PC_PDB_2019 0x141c7f610
+void NiPSysVolumeEmitter::LoadBinary(NiStream& kStream)
 {
-	FUN_141c62d10(self, stream);
-	FUN_141bb9fe0(stream);
+    NiPSysEmitter::LoadBinary(kStream);
+    kStream.ReadLinkID();
 }
-}   // namespace f4m_141c7f610
 
 // @f4 0x141c7f640
 namespace f4m_141c7f640 {
@@ -281,15 +270,11 @@ void FUN_141c7f640(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c7f640
 
 // @f4 0x141c7f680
-namespace f4m_141c7f680 {
-void FUN_141c62ea0();
-
-void FUN_141c7f680(void)
+// src: PC_PDB_2019 0x141c7f680
+bool NiPSysVolumeEmitter::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c62ea0();
-    return;
+    return NiPSysEmitter::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c7f680
 
 // @f4 0x141c7f690
 namespace f4m_141c7f690 {
@@ -710,39 +695,20 @@ void FUN_141c7fd90(Record_141c7fd90* record, Stream_141c7fd90* stream)
 }   // namespace f4m_141c7fd90
 
 // @f4 0x141c7fec0
-namespace f4m_141c7fec0 {
-void FUN_141c647e0();
-
-void FUN_141c7fec0(void)
+// src: PC_PDB_2019 0x141c7fec0
+void NiPSysModifierFloatCtlr::CopyMembers(NiPSysModifierFloatCtlr* pkDest, NiCloningProcess& kCloning)
 {
-    FUN_141c647e0();
-    return;
+    NiPSysModifierCtlr::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141c7fec0
 
 // @f4 0x141c7fed0
-namespace f4m_141c7fed0 {
-// NiPSysModifierFloatCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller
-// data; files older than 10.1.0.104 also carry an interpolator link id.
-
-struct NiPSysModifierFloatCtlr;
-
-struct NiStream
+// src: PC_PDB_2019 0x141c7fed0
+void NiPSysModifierFloatCtlr::LoadBinary(NiStream& kStream)
 {
-	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
-};
-
-void FUN_141c64820(NiPSysModifierFloatCtlr* self, NiStream* stream);
-void FUN_141bb9fe0(NiStream* stream);
-
-void FUN_141c7fed0(NiPSysModifierFloatCtlr* self, NiStream* stream)
-{
-	FUN_141c64820(self, stream);
-	if (stream->fileVersion < 0x0A010068)
-		FUN_141bb9fe0(stream);
+    NiPSysModifierCtlr::LoadBinary(kStream);
+    if (kStream.m_uiNifFileVersion < 0x0A010068)
+        kStream.ReadLinkID();
 }
-}   // namespace f4m_141c7fed0
 
 // @f4 0x141c7ff10
 namespace f4m_141c7ff10 {
@@ -751,37 +717,25 @@ struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* FUN_141c1
 }   // namespace f4m_141c7ff10
 
 // @f4 0x141c7ffc0
-namespace f4m_141c7ffc0 {
-void FUN_141c64880();
-
-void FUN_141c7ffc0(void)
+// src: PC_PDB_2019 0x141c7ffc0
+bool NiPSysModifierFloatCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64880();
-    return;
+    return NiPSysModifierCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c7ffc0
 
 // @f4 0x141c7ffd0
-namespace f4m_141c7ffd0 {
-void FUN_141c64890();
-
-void FUN_141c7ffd0(void)
+// src: PC_PDB_2019 0x141c7ffd0
+void NiPSysModifierFloatCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c64890();
-    return;
+    NiPSysModifierCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c7ffd0
 
 // @f4 0x141c7ffe0
-namespace f4m_141c7ffe0 {
-void FUN_141c648d0();
-
-void FUN_141c7ffe0(void)
+// src: PC_PDB_2019 0x141c7ffe0
+bool NiPSysModifierFloatCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c648d0();
-    return;
+    return NiPSysModifierCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c7ffe0
 
 // @f4 0x141c7fff0
 namespace f4m_141c7fff0 {

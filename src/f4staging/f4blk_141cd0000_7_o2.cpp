@@ -5,6 +5,10 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSBound.h"
+#include "BSMergeInstancedTriShape.h"
+#include "BSTriShape.h"
+#include "NiExtraData.h"
 
 // @f4 0x141cd7150
 namespace f4m_141cd7150 {
@@ -588,26 +592,19 @@ void BSBound::FUN_141cd7740(NiStream& stream)
 }   // namespace f4m_141cd7740
 
 // @f4 0x141cd7780
-namespace f4m_141cd7780 {
-void FUN_141b96440();
-
-void FUN_141cd7780(void)
+// src: PC_PDB_2019 0x141cd7780
+void BSBound::LinkObject(NiStream& arStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141cd7780
 
 // @f4 0x141cd7790
-namespace f4m_141cd7790 {
-unsigned char FUN_141b96450();
-
-bool FUN_141cd7790()
+// src: PC_PDB_2019 0x141cd7790
+bool BSBound::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141b96450();
+    unsigned char result = NiExtraData::RegisterStreamables(arStream);
     return result == 0;
 }
-}   // namespace f4m_141cd7790
 
 // @f4 0x141cd77b0
 namespace f4m_141cd77b0 {
@@ -725,16 +722,13 @@ ListOwner* FUN_141cd7920(NiObjectNET* object)
 }   // namespace f4m_141cd7920
 
 // @f4 0x141cd79a0
-namespace f4m_141cd79a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cd7880();
-
-void FUN_141cd79a0(void)
+namespace CreateNS_BSBound {
+// src: PC_PDB_2019 0x141cd79a0
+NiObject* Create()
 {
-    FUN_141cd7880();
-    return;
+    return BSBound::CreateObject();
 }
-}   // namespace f4m_141cd79a0
+}
 
 // @f4 0x141cd79b0
 namespace f4m_141cd79b0 {
@@ -820,14 +814,11 @@ const NiRTTI* BSBound::GetRTTI() const
 }   // namespace f4m_141cd7ac0
 
 // @f4 0x141cd7ad0
-namespace f4m_141cd7ad0 {
-class BSBound;
-
-bool FUN_141cd7ad0(const BSBound*)
+// src: PC_PDB_2019 0x141cd7ad0
+bool BSBound::KeepForExport() const
 {
     return true;
 }
-}   // namespace f4m_141cd7ad0
 
 // @f4 0x141cd7ae0
 namespace f4m_141cd7ae0 {
@@ -906,54 +897,37 @@ uint64_t FUN_141cd7c60(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141cd7c60
 
 // @f4 0x141cd7ce0
-namespace f4m_141cd7ce0 {
-class BSMergeInstancedTriShape;
-
-void FUN_141cd7ce0(BSMergeInstancedTriShape*)
+// src: PC_PDB_2019 0x141cd7ce0
+void BSMergeInstancedTriShape::LoadBinary(NiStream& kStream)
 {
 }
-}   // namespace f4m_141cd7ce0
 
 // @f4 0x141cd7cf0
-namespace f4m_141cd7cf0 {
-void FUN_141bb6340();
-
-void FUN_141cd7cf0(void)
+// src: PC_PDB_2019 0x141cd7cf0
+void BSMergeInstancedTriShape::LinkObject(NiStream& kStream)
 {
-    FUN_141bb6340();
-    return;
+    BSTriShape::LinkObject(kStream);
 }
-}   // namespace f4m_141cd7cf0
 
 // @f4 0x141cd7d00
-namespace f4m_141cd7d00 {
-void FUN_141bb6350();
-
-void FUN_141cd7d00(void)
+// src: PC_PDB_2019 0x141cd7d00
+bool BSMergeInstancedTriShape::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bb6350();
-    return;
+    return BSTriShape::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141cd7d00
 
 // @f4 0x141cd7d10
-namespace f4m_141cd7d10 {
-class BSMergeInstancedTriShape;
-
-void FUN_141cd7d10(BSMergeInstancedTriShape*)
+// src: PC_PDB_2019 0x141cd7d10
+void BSMergeInstancedTriShape::SaveBinary(NiStream& kStream)
 {
 }
-}   // namespace f4m_141cd7d10
 
 // @f4 0x141cd7d20
-namespace f4m_141cd7d20 {
-class BSMergeInstancedTriShape;
-
-bool FUN_141cd7d20(const BSMergeInstancedTriShape*)
+// src: PC_PDB_2019 0x141cd7d20
+bool BSMergeInstancedTriShape::IsEqual(NiObject* pkObject)
 {
     return false;
 }
-}   // namespace f4m_141cd7d20
 
 // @f4 0x141cd7e00
 namespace f4m_141cd7e00 {

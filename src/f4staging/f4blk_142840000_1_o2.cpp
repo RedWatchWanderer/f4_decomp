@@ -5,6 +5,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSMaterialObject.h"
+#include "BSMeshCombinerUtility.h"
+#include "MeshOffsetsEntry.h"
 
 // @f4 0x142841060
 namespace f4m_142841060 {
@@ -110,15 +113,11 @@ void* FUN_142841170(void* self) {
 }   // namespace f4m_142841170
 
 // @f4 0x142841180
-namespace f4m_142841180 {
-struct UnkObject {
-    void* unk00;
-};
-
-void* FUN_142841180(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x142841180
+const void* MeshOffsetsEntry::QKey() const
+{
+    return pKey;
 }
-}   // namespace f4m_142841180
 
 // @f4 0x142841190
 namespace f4m_142841190 {
@@ -169,15 +168,11 @@ uint32_t FUN_1428411b0(Object_1428411b0* object, uint32_t index)
 }   // namespace f4m_1428411b0
 
 // @f4 0x1428411c0
-namespace f4m_1428411c0 {
-struct UnkObject {
-    void* unk00;
-};
-
-void* FUN_1428411c0(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x1428411c0
+void* BSMeshCombinerUtility::AutoBuffer::QPtr()
+{
+    return pBuffer;
 }
-}   // namespace f4m_1428411c0
 
 // @f4 0x1428411d0
 namespace f4m_1428411d0 {
@@ -309,19 +304,11 @@ void* FUN_142841260(void* self) {
 }   // namespace f4m_142841260
 
 // @f4 0x142841270
-namespace f4m_142841270 {
-// Stand-in for the object whose 16-bit field at +0x08 is read.
-struct WordTarget08 {
-    uint32_t unk00;  // +0x00
-    uint32_t unk04;  // +0x04
-    uint16_t word08; // +0x08
-};
-
-uint16_t FUN_142841270(WordTarget08* self)
+// src: PC_PDB_2019 0x142841270
+unsigned short MeshOffsetsEntry::QValue() const
 {
-    return self->word08;
+    return usValue;
 }
-}   // namespace f4m_142841270
 
 // @f4 0x142841280
 namespace f4m_142841280 {
@@ -593,13 +580,10 @@ BSMaterialObject::~BSMaterialObject() throw()
 }   // namespace f4m_142841930
 
 // @f4 0x1428419b0
-namespace f4m_1428419b0 {
-class BSMaterialObject;
-
-void FUN_1428419b0(BSMaterialObject*)
+// src: PC_PDB_2019 0x1428419b0
+void BSMaterialObject::EnsureLoaded()
 {
 }
-}   // namespace f4m_1428419b0
 
 // @f4 0x1428419c0
 namespace f4m_1428419c0 {

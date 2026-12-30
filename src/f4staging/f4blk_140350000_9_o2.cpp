@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <type_traits>
+#include "Main.h"
 
 // @f4 0x140359040
 namespace f4m_140359040 {
@@ -580,9 +581,25 @@ BGSEquipSlot* BGSEquipType::FUN_1403597e0(const void* instanceData) const
 
 // @f4 0x1403597f0
 namespace f4m_1403597f0 {
-float FUN_1403597f0(const void* self)
+struct BGSProjectileData
 {
-    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xe4);
+    char  pad00[0x24];
+    float fExplosionTimer; // 0x24
+};
+
+class BGSProjectile
+{
+public:
+    float GetExplosionTimer() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1403597f0
+float BGSProjectile::GetExplosionTimer() const
+{
+    return Data.fExplosionTimer;
 }
 }   // namespace f4m_1403597f0
 
@@ -718,38 +735,29 @@ const char* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>::F
 
 // @f4 0x1403598a0
 namespace f4m_1403598a0 {
-struct Record_1403598a0
+struct BGSProjectileData
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned int flags;
+    unsigned int iFlags; // 0x00
 };
-unsigned char FUN_1403598a0(const Record_1403598a0* record)
+
+class BGSProjectile
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
-    return static_cast<unsigned char>(bits & 0x1ULL);
+public:
+    enum BGSProjectileFlags : int
+    {
+        EXPLOSION_ALT_TRIGGER = 4,
+    };
+
+    bool GetHasExplosionAltTrigger() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1403598a0
+bool BGSProjectile::GetHasExplosionAltTrigger() const
+{
+    return static_cast<bool>(static_cast<unsigned char>(Data.iFlags >> 2) & 0x1ULL);
 }
 }   // namespace f4m_1403598a0
 
@@ -1337,15 +1345,14 @@ int FUN_140359c20(OuterRecord* self)
 }   // namespace f4m_140359c20
 
 // @f4 0x140359c40
-namespace f4m_140359c40 {
-extern int32_t DAT_145aa4258;
+class Main;
+extern int DAT_145aa4258;   // Main::iSceneIsComplex
 
-// Reasoned: whether the global counter is nonzero.
-bool FUN_140359c40()
+// src: PC_PDB_2019 0x140359c40
+bool Main::GetSceneIsComplex()
 {
     return DAT_145aa4258 != 0;
 }
-}   // namespace f4m_140359c40
 
 // @f4 0x140359c50
 namespace f4m_140359c50 {

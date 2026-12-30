@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "BGSIdleCollection.h"
 
 // @f4 0x14070b030
 namespace f4m_14070b030 {
@@ -628,18 +629,11 @@ void Object_14070b7d0::FUN_14070b7d0(uint32_t a_index)
 }   // namespace f4m_14070b7d0
 
 // @f4 0x14070b7f0
-namespace f4m_14070b7f0 {
-struct Self14070b7f0 {
-    void* f000; void* f008; void* f010;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x18
-float FUN_14070b7f0(Self14070b7f0* self)
+// src: PC_PDB_2019 0x14070b7f0
+float BGSIdleCollection::QTimerCheckForIdle() const
 {
-    return self->value;
+    return fTimerCheckForIdle;
 }
-}   // namespace f4m_14070b7f0
 
 // @f4 0x14070b800
 namespace f4m_14070b800 {

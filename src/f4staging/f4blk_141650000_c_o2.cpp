@@ -925,10 +925,24 @@ hkObj* target_14165ced0(hkObj* self, uint32_t flags) {
 
 // @f4 0x14165cff0
 namespace f4m_14165cff0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_14165cff0()
+struct hknpShapeType
 {
-    return 8;
+    enum Enum
+    {
+        DYNAMIC_COMPOUND = 8,
+    };   // only the values used here
+};
+
+class hknpDynamicCompoundShape
+{
+public:
+    virtual ~hknpDynamicCompoundShape();
+    virtual hknpShapeType::Enum getType() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14165cff0
+hknpShapeType::Enum hknpDynamicCompoundShape::getType() const
+{
+    return hknpShapeType::DYNAMIC_COMPOUND;
 }
 }   // namespace f4m_14165cff0

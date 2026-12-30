@@ -4,6 +4,9 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "BGSProcedureOrbit.h"
+#include "BGSVisitProceduresInitActorLocation.h"
+#include "LockUtils_FindActorToWarn.h"
 
 // @f4 0x1406ea010
 namespace f4m_1406ea010 {
@@ -90,17 +93,13 @@ void Object_1406ea070::FUN_1406ea070(uint32_t a_index)
 }   // namespace f4m_1406ea070
 
 // @f4 0x1406ea090
-namespace f4m_1406ea090 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int FUN_1406ea090(UnkObject* self) {
-    return self->unk10;
+namespace LockUtils {
+// src: PC_PDB_2019 0x1406ea090
+bool FindActorToWarn::QNeedToRepeat() const
+{
+    return bNeedToRepeat;
 }
-}   // namespace f4m_1406ea090
+}
 
 // @f4 0x1406ea0a0
 namespace f4m_1406ea0a0 {
@@ -196,14 +195,11 @@ const char* FUN_1406ea0e0()
 }   // namespace f4m_1406ea0e0
 
 // @f4 0x1406ea0f0
-namespace f4m_1406ea0f0 {
-// Stores a byte into the object at offset 0x1c.
-// src: reasoned name from the stored field offset
-void FUN_1406ea0f0(unsigned char* object, unsigned char value)
+// src: PC_PDB_2019 0x1406ea0f0
+void BGSVisitProceduresInitActorLocation::SetRandomizeLocation(bool abRandomize)
 {
-    object[0x1c] = value;
+    bRandomizeLocationInInterior = abRandomize;
 }
-}   // namespace f4m_1406ea0f0
 
 // @f4 0x1406ea100
 namespace f4m_1406ea100 {
@@ -660,14 +656,11 @@ void FUN_1406ea4c0(void* param1, void** param2) {
 }   // namespace f4m_1406ea4c0
 
 // @f4 0x1406ea4f0
-namespace f4m_1406ea4f0 {
-class BGSProcedureOrbit;
-
-bool FUN_1406ea4f0(const BGSProcedureOrbit*)
+// src: PC_PDB_2019 0x1406ea4f0
+bool BGSProcedureOrbit::GetContinueWhenDone() const
 {
     return true;
 }
-}   // namespace f4m_1406ea4f0
 
 // @f4 0x1406ea500
 namespace f4m_1406ea500 {

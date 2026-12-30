@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "hkPlanarPrelude.h"
+#include "bhkCharacterState.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <type_traits>
@@ -1034,24 +1035,16 @@ float FUN_141d95da0(const float r)
 }   // namespace f4m_141d95da0
 
 // @f4 0x141d95f00
-namespace f4m_141d95f00 {
-class bhkCharacterState;
-
-// src: RTTI (slot 5 of bhkCharacterState's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d95f00(bhkCharacterState* object)
+// src: PC_PDB_2019 0x141d95f00
+void bhkCharacterState::update(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&)
 {
 }
-}   // namespace f4m_141d95f00
 
 // @f4 0x141d95f10
-namespace f4m_141d95f10 {
-class bhkCharacterState;
-
-// src: RTTI (slot 6 of bhkCharacterState's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141d95f10(bhkCharacterState* object)
+// src: PC_PDB_2019 0x141d95f10
+void bhkCharacterState::change(hknpCharacterContext&, const hknpCharacterInput&, hknpCharacterOutput&)
 {
 }
-}   // namespace f4m_141d95f10
 
 // @f4 0x141d95f20
 namespace f4m_141d95f20 {

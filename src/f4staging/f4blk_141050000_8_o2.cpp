@@ -837,31 +837,40 @@ bool CombatMagicCasterTargetEffect::CheckShouldEquip(const CombatController *apC
 
 // @f4 0x141058a00
 namespace f4m_141058a00 {
-class CombatMagicCasterTargetEffect
+class CombatController;
+
+class CombatMagicCaster
 {
 public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual bool FUN_141058a00(void* target);       // slot 6
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual void v4();
+	virtual void v5();
 
-    bool FUN_141054cc0(void* target);
-    bool FUN_141054e80(void* target);
-    bool FUN_141054de0(void* target);
+protected:
+	bool CheckCost(const CombatController* apCombatController) const;
+	bool CheckAlreadyCast(const CombatController* apCombatController) const;
+	bool CheckTargetValid(const CombatController* apCombatController) const;
 };
 
-bool CombatMagicCasterTargetEffect::FUN_141058a00(void* target)
+class CombatMagicCasterTargetEffect : public CombatMagicCaster
 {
-    bool result = false;
-    if (FUN_141054cc0(target) && !FUN_141054e80(target))
-    {
-        if (FUN_141054de0(target))
-            result = true;
-    }
-    return result;
+public:
+	virtual bool CheckStartCast(const CombatController* apCombatController);       // slot 6
+};
+
+// src: PC_PDB_2019 0x141058a00
+bool CombatMagicCasterTargetEffect::CheckStartCast(const CombatController* apCombatController)
+{
+	bool bresult = false;
+	if (this->CheckCost(apCombatController) && !this->CheckAlreadyCast(apCombatController))
+	{
+		if (this->CheckTargetValid(apCombatController))
+			bresult = true;
+	}
+	return bresult;
 }
 }   // namespace f4m_141058a00
 
@@ -869,17 +878,28 @@ bool CombatMagicCasterTargetEffect::FUN_141058a00(void* target)
 namespace f4m_141058a80 {
 extern uint32_t DAT_145ad8114, DAT_145ad8110;
 extern const char DAT_142d5d7c8[];
-uint32_t FUN_14108a550(const char* typeName);
 
+class CombatObjectBase {
+public:
+    static unsigned int GenerateClassType(const char* apClassName);
+};
+
+class CombatMagicCasterTargetEffect {
+public:
+    virtual unsigned int GetObjectType() const;
+};
+
+// src: PC_PDB_2019 0x141058a80
 // src: string CombatMagicCasterTargetEffect; caches the registered type ID.
-uint32_t FUN_141058a80() {
+unsigned int CombatMagicCasterTargetEffect::GetObjectType() const
+{
     if (!(DAT_145ad8114 & 1)) {
         DAT_145ad8114 |= 1;
-        return DAT_145ad8110 = FUN_14108a550(DAT_142d5d7c8);
+        return DAT_145ad8110 = CombatObjectBase::GenerateClassType(DAT_142d5d7c8);
     }
     return DAT_145ad8110;
 }
-}   // namespace f4m_141058a80
+} // namespace f4m_141058a80
 
 // @f4 0x141058b00
 namespace f4m_141058b00 {

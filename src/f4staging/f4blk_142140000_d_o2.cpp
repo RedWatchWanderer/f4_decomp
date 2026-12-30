@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <d3d11.h>
+#include "Scaleform_Render_D3D1x_RenderSync.h"
+#include "Scaleform_Render_ProfileModifier.h"
+#include "Scaleform_Render_RenderTarget.h"
+#include "Scaleform_Render_RenderTargetStatus.h"
 
 // @f4 0x14214d080
 namespace f4m_14214d080 {
@@ -406,13 +410,15 @@ Object2* FUN_14214d250(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_14214d250
 
 // @f4 0x14214d260
-namespace f4m_14214d260 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_14214d260()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214d260
+RenderTargetStatus RenderTarget::GetStatus() const
 {
-    return 3;
+    return RTS_Lost;
 }
-}   // namespace f4m_14214d260
+}
+}
 
 // @f4 0x14214d270
 namespace f4m_14214d270 {
@@ -681,22 +687,24 @@ int64_t FUN_14214d3c0(int64_t *argument1,int argument2)
 
 // @f4 0x14214d3f0
 namespace f4m_14214d3f0 {
-struct Record_14214d3f0
+namespace Scaleform {
+namespace Render {
+class Texture
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned int unk38;
-    unsigned char unk3c;
-    unsigned char value;
+public:
+    virtual ~Texture();
+    unsigned int GetTextureStageCount() const;
+
+    char pad08[0x35];
+    unsigned char TextureCount;   // 0x3D
 };
-unsigned char FUN_14214d3f0(const Record_14214d3f0* record)
+
+// src: PC_PDB_2019 0x14214d3f0
+unsigned int Texture::GetTextureStageCount() const
 {
-    return record->value;
+    return TextureCount;
+}
+}
 }
 }   // namespace f4m_14214d3f0
 
@@ -923,9 +931,21 @@ void* FUN_14214d550(Object* apArg1)
 
 // @f4 0x14214d560
 namespace f4m_14214d560 {
-float FUN_14214d560()
+namespace Scaleform {
+namespace Render {
+class HAL
+{
+public:
+    virtual ~HAL();
+    virtual float GetViewportScaling() const;   // slot 71 in the game
+};
+
+// src: PC_PDB_2019 0x14214d560
+float HAL::GetViewportScaling() const
 {
     return -1.0f;
+}
+}
 }
 }   // namespace f4m_14214d560
 
@@ -1282,10 +1302,21 @@ namespace Scaleform
 
 // @f4 0x14214d960
 namespace f4m_14214d960 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14214d960()
+namespace Scaleform {
+namespace Render {
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual bool IsBlendCachingEnabled() const;   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x14214d960
+bool ProfileViews::IsBlendCachingEnabled() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14214d960
 
@@ -1300,20 +1331,33 @@ uint32_t FUN_14214d970(uint32_t index)
 }   // namespace f4m_14214d970
 
 // @f4 0x14214d990
-namespace f4m_14214d990 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14214d990()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214d990
+bool ProfileModifier::IsCxformChanged(DrawModeType) const
 {
     return true;
 }
-}   // namespace f4m_14214d990
+}
+}
 
 // @f4 0x14214d9a0
 namespace f4m_14214d9a0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14214d9a0()
+namespace Scaleform {
+namespace Render {
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual bool IsCxformChanged() const;   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x14214d9a0
+bool ProfileViews::IsCxformChanged() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14214d9a0
 
@@ -1436,10 +1480,21 @@ namespace Scaleform
 
 // @f4 0x14214da20
 namespace f4m_14214da20 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14214da20()
+namespace Scaleform {
+namespace Render {
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual bool IsFilterCachingEnabled() const;   // slot 3 in the game
+};
+
+// src: PC_PDB_2019 0x14214da20
+bool ProfileViews::IsFilterCachingEnabled() const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14214da20
 
@@ -1613,10 +1668,21 @@ bool FUN_14214da80(RenderSync* object, FenceType type, uint64_t index, const Fen
 
 // @f4 0x14214dae0
 namespace f4m_14214dae0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14214dae0()
+namespace Scaleform {
+namespace Render {
+class HAL
+{
+public:
+    virtual ~HAL();
+    virtual bool IsPrepassRequired() const;   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x14214dae0
+bool HAL::IsPrepassRequired() const
 {
     return false;
+}
+}
 }
 }   // namespace f4m_14214dae0
 
@@ -1663,19 +1729,37 @@ bool HAL::IsRasterModeSupported(Scaleform::Render::HAL::RasterModeType mode) con
 
 // @f4 0x14214db00
 namespace f4m_14214db00 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14214db00()
+namespace Scaleform {
+namespace Render {
+class HAL
+{
+public:
+    enum RasterModeType : int;
+
+    virtual ~HAL();
+    virtual bool IsRasterModeSupported(HAL::RasterModeType mode) const;   // slot 45 in the game
+};
+
+// src: PC_PDB_2019 0x14214db00
+bool HAL::IsRasterModeSupported(HAL::RasterModeType mode) const
 {
     return true;
+}
+}
 }
 }   // namespace f4m_14214db00
 
 // @f4 0x14214db10
-namespace f4m_14214db10 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214db10() {
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+// src: PC_PDB_2019 0x14214db10
+void RenderSync::KickOffFences(Scaleform::Render::FenceType waitType)
+{
 }
-}   // namespace f4m_14214db10
+}
+}
+}
 
 // @f4 0x14214db20
 namespace f4m_14214db20 {

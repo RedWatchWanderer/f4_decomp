@@ -6,6 +6,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "BShkbAnimationGraph.h"
 
 // @f4 0x14160c050
 namespace f4m_14160c050 {
@@ -1028,15 +1029,13 @@ extern "C" void FUN_14160ce60(void* self, uint32_t index, uint32_t count)
 }   // namespace f4m_14160ce60
 
 // @f4 0x14160cea0
-namespace f4m_14160cea0 {
-void FUN_1416268c0();
+class BSFixedString;
 
-void FUN_14160cea0(void)
+// src: PC_PDB_2019 0x14160cea0
+bool BShkbAnimationGraph::Deactivate(BSScrapArray<BSTTuple<BSFixedString,BSFixedString> >* apEventQueue)
 {
-    FUN_1416268c0();
-    return;
+    return DeactivateImpl(apEventQueue);
 }
-}   // namespace f4m_14160cea0
 
 // @f4 0x14160ceb0
 namespace f4m_14160ceb0 {

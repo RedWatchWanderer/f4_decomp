@@ -1,0 +1,11 @@
+// QUEUED_SUB_BUFFER_TYPE
+// Generated from PC_PDB_2019 for the functions of this class.
+#pragma once
+
+enum QUEUED_SUB_BUFFER_TYPE : int
+{
+    QUEUED_SUB_BUFFER_ANIMATION,
+    QUEUED_SUB_BUFFER_CHAR_CONTROLLER,
+    QUEUED_SUB_BUFFER_HAVOK_DATA,
+    QUEUED_SUB_BUFFER_COUNT,
+};

@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "AnimationClipDataSingleton.h"
+#include "AttackData.h"
+#include "BGSAttackData.h"
+#include "ClipGeneratorData.h"
 
 // @f4 0x1406a6010
 namespace f4m_1406a6010 {
@@ -244,68 +248,32 @@ int FUN_1406a64b0(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace f4m_1406a64b0
 
 // @f4 0x1406a64c0
-namespace f4m_1406a64c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FUN_1406a64c0(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1406a64c0
+SpellItem* BGSAttackData::QAttackSpell() const
+{
+    return Data.pAttackSpell;
 }
-}   // namespace f4m_1406a64c0
 
 // @f4 0x1406a64d0
-namespace f4m_1406a64d0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1406a64d0 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t FUN_1406a64d0(Owner_1406a64d0* p) { return p->value; }
-}   // namespace f4m_1406a64d0
+// src: PC_PDB_2019 0x1406a64d0
+const ClipGeneratorData* AnimationClipDataSingleton::AnimationClipData::QClipData() const
+{
+    return pClipData;
+}
 
 // @f4 0x1406a64e0
-namespace f4m_1406a64e0 {
-// The object whose float value this accessor exposes; only the fields before
-// the returned one are named here.
-struct UnkFloatSource_1406a64e0
+// src: PC_PDB_2019 0x1406a64e0
+float ClipGeneratorData::QCropStartTime() const
 {
-    void* vtable;      // 00
-    uint32_t unk08;    // 08
-    float unk0C;       // 0C
-};
-
-float FUN_1406a64e0(UnkFloatSource_1406a64e0* self)
-{
-    return self->unk0C;
+    return CropStartTime;
 }
-}   // namespace f4m_1406a64e0
 
 // @f4 0x1406a64f0
-namespace f4m_1406a64f0 {
-// Object whose float payload sits at offset 0x18.
-struct FloatSource1406a64f0
+// src: PC_PDB_2019 0x1406a64f0
+float BGSAttackData::QDamageMult() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    float unk18;
-};
-
-// Returns the float stored at offset 0x18 of the object.
-float FUN_1406a64f0(FloatSource1406a64f0* self)
-{
-    return self->unk18;
+    return Data.fDamageMult;
 }
-}   // namespace f4m_1406a64f0
 
 // @f4 0x1406a6500
 namespace f4m_1406a6500 {
@@ -321,15 +289,16 @@ void* FUN_1406a6500(UnkObject* self) {
 }   // namespace f4m_1406a6500
 
 // @f4 0x1406a6510
-namespace f4m_1406a6510 {
-extern void* DAT_1458d50a8;
+class BSFixedString;
+extern const BSFixedString DAT_1458d50a8;   // FixedStrings::strHitFrame
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1458d50a8.
-void* FUN_1406a6510()
+namespace FixedStrings {
+// src: PC_PDB_2019 0x1406a6510
+const BSFixedString& QHitFrame()
 {
-    return &DAT_1458d50a8;
+    return DAT_1458d50a8;
 }
-}   // namespace f4m_1406a6510
+}
 
 // @f4 0x1406a6520
 namespace f4m_1406a6520 {
@@ -344,18 +313,11 @@ void* FUN_1406a6530(void* self) { return self; }
 }   // namespace f4m_1406a6530
 
 // @f4 0x1406a6540
-namespace f4m_1406a6540 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
-};
-
-unsigned int FUN_1406a6540(UnkObject* self) {
-    return self->unk11;
+// src: PC_PDB_2019 0x1406a6540
+bool ClipGeneratorData::QMirrored() const
+{
+    return Mirrored;
 }
-}   // namespace f4m_1406a6540
 
 // @f4 0x1406a6550
 namespace f4m_1406a6550 {
@@ -366,26 +328,11 @@ uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 }   // namespace f4m_1406a6550
 
 // @f4 0x1406a6560
-namespace f4m_1406a6560 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* FUN_1406a6560(UnkObject* self) {
-    return self->unk58;
+// src: PC_PDB_2019 0x1406a6560
+BGSEquipSlot* BGSAttackData::QRequiredEquipSlot() const
+{
+    return pRequiredEquipSlot;
 }
-}   // namespace f4m_1406a6560
 
 // @f4 0x1406a6570
 namespace f4m_1406a6570 {
@@ -411,18 +358,11 @@ unsigned int FUN_1406a6580(const Record_1406a6580* record)
 }   // namespace f4m_1406a6580
 
 // @f4 0x1406a6590
-namespace f4m_1406a6590 {
-struct Self1406a6590 {
-    void* f000;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x8
-float FUN_1406a6590(Self1406a6590* self)
+// src: PC_PDB_2019 0x1406a6590
+float ClipGeneratorData::QSpeed() const
 {
-    return self->value;
+    return Speed;
 }
-}   // namespace f4m_1406a6590
 
 // @f4 0x1406a65a0
 namespace f4m_1406a65a0 {
@@ -472,25 +412,11 @@ void* FUN_1406a65d0(UnkObject* self) {
 }   // namespace f4m_1406a65d0
 
 // @f4 0x1406a65e0
-namespace f4m_1406a65e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
-};
-
-void* FUN_1406a65e0(UnkObject* self) {
-    return self->unk50;
+// src: PC_PDB_2019 0x1406a65e0
+BGSEquipSlot* BGSAttackData::QWeaponEquipSlot() const
+{
+    return pWeaponEquipSlot;
 }
-}   // namespace f4m_1406a65e0
 
 // @f4 0x1406a65f0
 namespace f4m_1406a65f0 {

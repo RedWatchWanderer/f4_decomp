@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "NiStepBoolKey.h"
 
 // @f4 0x141c50130
 namespace f4m_141c50130 {
@@ -114,13 +115,10 @@ void FUN_141c50550(void)
 }   // namespace f4m_141c50550
 
 // @f4 0x141c50560
-namespace f4m_141c50560 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141c50560()
+// src: PC_PDB_2019 0x141c50560
+void NiStepBoolKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c50560
 
 // @f4 0x141c50570
 namespace f4m_141c50570 {

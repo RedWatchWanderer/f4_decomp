@@ -6,6 +6,9 @@
 #include "BSFixedString.h"
 #include <stddef.h>
 #include "NiRefObject.h"
+#include "BSGeometry.h"
+#include "BSTriShape.h"
+#include "NiParticles.h"
 
 // @f4 0x141bb6090
 namespace f4m_141bb6090 {
@@ -52,26 +55,18 @@ void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* dst)  // src: reas
 }   // namespace f4m_141bb6090
 
 // @f4 0x141bb6340
-namespace f4m_141bb6340 {
-void FUN_141bb09f0();
-
-void FUN_141bb6340(void)
+// src: PC_PDB_2019 0x141bb6340
+void BSTriShape::LinkObject(NiStream& kStream)
 {
-    FUN_141bb09f0();
-    return;
+    BSGeometry::LinkObject(kStream);
 }
-}   // namespace f4m_141bb6340
 
 // @f4 0x141bb6350
-namespace f4m_141bb6350 {
-void FUN_141bb0aa0();
-
-void FUN_141bb6350(void)
+// src: PC_PDB_2019 0x141bb6350
+bool BSTriShape::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bb0aa0();
-    return;
+    return BSGeometry::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bb6350
 
 // @f4 0x141bb6360
 namespace f4m_141bb6360 {
@@ -208,14 +203,11 @@ void BSTriShape::SaveBinary(NiStream& kStream)
 }   // namespace f4m_141bb6360
 
 // @f4 0x141bb6510
-namespace f4m_141bb6510 {
-class BSTriShape;
-
-bool FUN_141bb6510(const BSTriShape*)
+// src: PC_PDB_2019 0x141bb6510
+bool BSTriShape::IsEqual(NiObject* pkObject)
 {
     return false;
 }
-}   // namespace f4m_141bb6510
 
 // @f4 0x141bb65f0
 namespace f4m_141bb65f0 {
@@ -534,14 +526,11 @@ const NiRTTI* BSTriShape::GetRTTI() const
 }   // namespace f4m_141bb68e0
 
 // @f4 0x141bb68f0
-namespace f4m_141bb68f0 {
-class BSTriShape;
-
-BSTriShape* FUN_141bb68f0(BSTriShape* self)
+// src: PC_PDB_2019 0x141bb68f0
+BSTriShape* BSTriShape::IsTriShape()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bb68f0
 
 // @f4 0x141bb6a10
 namespace f4m_141bb6a10 {
@@ -1126,15 +1115,11 @@ void FUN_141bb6d80(Record_141bb6d80* record, Loader_141bb6d80* loader)
 }   // namespace f4m_141bb6d80
 
 // @f4 0x141bb6e50
-namespace f4m_141bb6e50 {
-void FUN_141bb0bb0();
-
-void FUN_141bb6e50(void)
+// src: PC_PDB_2019 0x141bb6e50
+bool NiParticles::IsEqual(NiObject* pObject)
 {
-    FUN_141bb0bb0();
-    return;
+    return BSGeometry::IsEqual(pObject);
 }
-}   // namespace f4m_141bb6e50
 
 // @f4 0x141bb6e60
 namespace f4m_141bb6e60 {

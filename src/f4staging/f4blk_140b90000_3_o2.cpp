@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Setting.h"
+#include "GameMenuBase.h"
+#include "IMenu.h"
+#include "JobListManager_RUNNING_STATE.h"
+#include "PipboyMenu.h"
 
 // @f4 0x140b93020
 namespace f4m_140b93020 {
@@ -517,20 +521,20 @@ void PipboyMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }   // namespace f4m_140b93c80
 
 // @f4 0x140b93d00
-namespace f4m_140b93d00 {
-uint8_t FUN_140cbce70(uint32_t);
-uint8_t FUN_14210f6a0();
+namespace JobListManager {
+bool CheckState(RUNNING_STATE aeState);
+}
 
-bool FUN_140b93d00()
+// src: PC_PDB_2019 0x140b93d00
+bool PipboyMenu::CanAdvanceMovie(bool abPauseMenuShowing) const
 {
-    if (FUN_14210f6a0() != 0) {
-        if (FUN_140cbce70(1) == 0) {
+    if (IMenu::CanAdvanceMovie(abPauseMenuShowing) != false) {
+        if (JobListManager::CheckState(JobListManager::RS_JOBS) == false) {
             return true;
         }
     }
     return false;
 }
-}   // namespace f4m_140b93d00
 
 // @f4 0x140b93d30
 namespace f4m_140b93d30 {

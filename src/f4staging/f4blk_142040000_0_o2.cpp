@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <windows.h>
 #include <string.h>
+#include "Scaleform_Mutex.h"
+#include "Scaleform_MutexImpl.h"
 
 // @f4 0x142040090
 namespace f4m_142040090 {
@@ -301,22 +303,13 @@ bool Scaleform::MutexImpl::TryLock() {
 }   // namespace f4m_1420402d0
 
 // @f4 0x142040300
-namespace f4m_142040300 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+// src: PC_PDB_2019 0x142040300
+void Mutex::Unlock()
 {
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-void FUN_142040310(void*, void*);
-
-void FUN_142040300(Object* apArg1)
-{
-    FUN_142040310(apArg1->m20, apArg1);
+    pImpl->Unlock(this);
 }
-}   // namespace f4m_142040300
+}
 
 // @f4 0x142040390
 namespace f4m_142040390 {

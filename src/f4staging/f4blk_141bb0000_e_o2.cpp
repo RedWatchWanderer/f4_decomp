@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "ITextureDB.h"
 
 // @f4 0x141bbe040
 namespace f4m_141bbe040 {
@@ -900,14 +901,14 @@ void FUN_141bbe9b0(Object* apArg1)
 }   // namespace f4m_141bbe9b0
 
 // @f4 0x141bbe9c0
-namespace f4m_141bbe9c0 {
-extern void* DAT_145c0a220;
+class ITextureDB;
+extern ITextureDB* DAT_145c0a220;   // ITextureDB::pHandler
 
-void* FUN_141bbe9c0()
+// src: PC_PDB_2019 0x141bbe9c0
+ITextureDB& ITextureDB::QInstance()
 {
-    return DAT_145c0a220;
+    return *DAT_145c0a220;
 }
-}   // namespace f4m_141bbe9c0
 
 // @f4 0x141bbe9d0
 namespace f4m_141bbe9d0 {

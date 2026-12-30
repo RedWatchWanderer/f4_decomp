@@ -9,16 +9,14 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <type_traits>
+#include "bhkQuadOrientationController.h"
 
 // @f4 0x141e17030
-namespace f4m_141e17030 {
-class bhkQuadOrientationController;
-
-bool FUN_141e17030(const bhkQuadOrientationController*)
+// src: PC_PDB_2019 0x141e17030
+bool bhkQuadOrientationController::IsReleasableImpl()
 {
     return true;
 }
-}   // namespace f4m_141e17030
 
 // @f4 0x141e17040
 namespace f4m_141e17040 {

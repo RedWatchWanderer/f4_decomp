@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "EffectSettingCollection.h"
 
 // @f4 0x140072120
 namespace f4m_140072120 {
@@ -454,14 +455,14 @@ void FUN_140072b20(void)
 }   // namespace f4m_140072b20
 
 // @f4 0x140072b60
-namespace f4m_140072b60 {
-extern uint8_t DAT_1458d04b8;
-void* FUN_140072880(void*);
+class EffectSettingCollection;
+extern EffectSettingCollection DAT_1458d04b8;   // EffectSettingCollection::Instance
 
-void* FUN_140072b60(void) {
-    return FUN_140072880(&DAT_1458d04b8);
+// src: PC_PDB_2019 0x140072b60
+void EffectSettingCollection::Reset()
+{
+    DAT_1458d04b8.ClearData();
 }
-}   // namespace f4m_140072b60
 
 // @f4 0x140072b80
 namespace f4m_140072b80 {

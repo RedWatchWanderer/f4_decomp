@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "NiOBBLeaf.h"
 
 // @f4 0x141c07050
 namespace f4m_141c07050 {
@@ -177,14 +178,11 @@ void* FUN_141c07570(void* apArg1, int apArg2)
 }   // namespace f4m_141c07570
 
 // @f4 0x141c07630
-namespace f4m_141c07630 {
-class NiOBBLeaf;
-
-bool FUN_141c07630(const NiOBBLeaf*)
+// src: PC_PDB_2019 0x141c07630
+bool NiOBBLeaf::IsLeaf()
 {
     return true;
 }
-}   // namespace f4m_141c07630
 
 // @f4 0x141c07640
 namespace f4m_141c07640 {

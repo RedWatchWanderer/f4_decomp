@@ -4,6 +4,8 @@
 #include <float.h>
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_GFx_CharacterDef.h"
+#include "Scaleform_GFx_StaticTextDef.h"
 
 // @f4 0x1422ff0a0
 namespace f4m_1422ff0a0 {
@@ -929,13 +931,15 @@ Obj* FUN_1422ff9c0(Obj* self) { return (Obj*)((char*)self + 0xa0); }
 }   // namespace f4m_1422ff9c0
 
 // @f4 0x1422ffa30
-namespace f4m_1422ffa30 {
-// Returns the fixed value 0x8200; what the value means is not known yet.
-int FUN_1422ffa30()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422ffa30
+unsigned int StaticTextDef::GetResourceTypeCode() const
 {
     return 0x8200;
 }
-}   // namespace f4m_1422ffa30
+}
+}
 
 // @f4 0x1422ffa40
 namespace f4m_1422ffa40 {
@@ -1259,13 +1263,15 @@ int FUN_1422ffd50()
 }   // namespace f4m_1422ffd50
 
 // @f4 0x1422ffd60
-namespace f4m_1422ffd60 {
-// Returns the fixed value 0x5; what the value means is not known yet.
-int FUN_1422ffd60()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422ffd60
+CharacterDef::CharacterDefType StaticTextDef::GetType() const
 {
-    return 0x5;
+    return CharacterDef::StaticText;
 }
-}   // namespace f4m_1422ffd60
+}
+}
 
 // @f4 0x1422ffd70
 namespace f4m_1422ffd70 {

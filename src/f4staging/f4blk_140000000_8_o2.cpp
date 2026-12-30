@@ -4,6 +4,9 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BGSAIWorldLocationPointRadius.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1400080c0
 namespace f4m_1400080c0 {
@@ -230,11 +233,10 @@ void FUN_1400082d0(CellLoadData* data, Reader* reader)
 }   // namespace f4m_1400082d0
 
 // @f4 0x1400083e0
-namespace f4m_1400083e0 {
-// BGSAIWorldLocationPointRadius virtual slot 26: empty implementation, returns immediately.
-void FUN_1400083e0() {
+// src: PC_PDB_2019 0x1400083e0
+void BGSAIWorldLocationPointRadius::InitLoadGame(BGSLoadFormBuffer*)
+{
 }
-}   // namespace f4m_1400083e0
 
 // @f4 0x1400083f0
 namespace f4m_1400083f0 {
@@ -445,30 +447,18 @@ void* FUN_1400087e0(void* object, uint32_t flags)
 }   // namespace f4m_1400087e0
 
 // @f4 0x140008860
-namespace f4m_140008860 {
-// FUN_140008860: float getter at offset 0x28.
-// src: reasoned â€” movss getter shape.
-struct Self140008860 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    float value;
-};
-float FUN_140008860(Self140008860* self) { return self->value; }
-}   // namespace f4m_140008860
+// src: PC_PDB_2019 0x140008860
+float BGSAIWorldLocationPointRadius::GetRadius() const
+{
+    return fRadius;
+}
 
 // @f4 0x140008870
-namespace f4m_140008870 {
-struct Object_140008870
+// src: PC_PDB_2019 0x140008870
+TESForm* BGSWorldLocation::GetSpace() const
 {
-    uint8_t unk00[0x10];
-    uint64_t value; // 0x10
-};
-
-// Returns the 64-bit field at offset 0x10.
-uint64_t FUN_140008870(const Object_140008870* object)
-{
-    return object->value;
+    return pSpace;
 }
-}   // namespace f4m_140008870
 
 // @f4 0x140008880
 namespace f4m_140008880 {
@@ -490,14 +480,11 @@ void* FUN_140008880(AIWorldLocation* self)
 }   // namespace f4m_140008880
 
 // @f4 0x1400088a0
-namespace f4m_1400088a0 {
-void FUN_140d06e20(void*, void*, void*, int);
-
-void FUN_1400088a0(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x1400088a0
+void BGSLoadGameBuffer::LoadData(float* apData, unsigned int auiSize)
 {
-    FUN_140d06e20(apArg1, apArg2, apArg3, 4);
+    LoadDataEndian(apData, auiSize, 4);
 }
-}   // namespace f4m_1400088a0
 
 // @f4 0x1400088b0
 namespace f4m_1400088b0 {

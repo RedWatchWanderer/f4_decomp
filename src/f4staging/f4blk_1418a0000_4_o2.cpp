@@ -5,6 +5,7 @@
 #include <new>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "BSBehaviorGraphSwapGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x1418a4080
@@ -384,14 +385,11 @@ void* AllocAndConstruct_1418a48a0(void* arg) {
 }   // namespace f4m_1418a48a0
 
 // @f4 0x1418a48f0
-namespace f4m_1418a48f0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
-};
-
-bool FUN_1418a48f0(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_1418a48f0
+// src: PC_PDB_2019 0x1418a48f0
+int BSBehaviorGraphSwapGenerator::getMaxNumChildren(int)
+{
+    return m_pDefaultGenerator != NULL;
+}
 
 // @f4 0x1418a4910
 namespace f4m_1418a4910 {
@@ -572,14 +570,11 @@ void FUN_1418a49f0(Generator_1418a49f0* generator, void* unused, void** sourceSl
 }   // namespace f4m_1418a49f0
 
 // @f4 0x1418a4b30
-namespace f4m_1418a4b30 {
-class BSBehaviorGraphSwapGenerator;
-
-bool FUN_1418a4b30(const BSBehaviorGraphSwapGenerator*)
+// src: PC_PDB_2019 0x1418a4b30
+bool BSBehaviorGraphSwapGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_1418a4b30
 
 // @f4 0x1418a4b40
 namespace f4m_1418a4b40 {

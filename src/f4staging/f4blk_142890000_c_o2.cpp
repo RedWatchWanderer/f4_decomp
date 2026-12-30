@@ -600,14 +600,19 @@ namespace BSDFCompositeShaderEnvmapAccumulator
 }   // namespace f4m_14289cb60
 
 // @f4 0x14289cc80
-namespace f4m_14289cc80 {
-extern void* DAT_1467330f0;
+namespace BSGraphics {
+class Texture;
+}
 
-void* FUN_14289cc80()
+extern BSGraphics::Texture* DAT_1467330f0;   // BSDFCompositeShaderEnvmapAccumulator::pTextureArray
+
+namespace BSDFCompositeShaderEnvmapAccumulator {
+// src: PC_PDB_2019 0x14289cc80
+BSGraphics::Texture* GetTextureArray()
 {
     return DAT_1467330f0;
 }
-}   // namespace f4m_14289cc80
+}
 
 // @f4 0x14289cc90
 namespace f4m_14289cc90 {

@@ -1177,38 +1177,39 @@ bool Object_1405a9e20::FUN_1405a9e20() const
 
 // @f4 0x1405a9e30
 namespace f4m_1405a9e30 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+class TESIdleForm
+{
+public:
+    virtual ~TESIdleForm();
+    TESIdleForm* GetParentIdle() const;
+
+    char pad08[0x30];
+    TESIdleForm* pParentIdle;   // 0x38
 };
 
-void* FUN_1405a9e30(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x1405a9e30
+TESIdleForm* TESIdleForm::GetParentIdle() const
+{
+    return pParentIdle;
 }
 }   // namespace f4m_1405a9e30
 
 // @f4 0x1405a9e40
 namespace f4m_1405a9e40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+class TESIdleForm
+{
+public:
+    virtual ~TESIdleForm();
+    TESIdleForm* GetPrevIdle();
+
+    char pad08[0x38];
+    TESIdleForm* pPrevIdle;   // 0x40
 };
 
-void* FUN_1405a9e40(UnkObject* self) {
-    return self->unk40;
+// src: PC_PDB_2019 0x1405a9e40
+TESIdleForm* TESIdleForm::GetPrevIdle()
+{
+    return pPrevIdle;
 }
 }   // namespace f4m_1405a9e40
 
@@ -1264,38 +1265,39 @@ void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
 
 // @f4 0x1405a9e80
 namespace f4m_1405a9e80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+class TESIdleForm
+{
+public:
+    virtual ~TESIdleForm();
+    void SetParentIdle(TESIdleForm* apIdle);
+
+    char pad08[0x30];
+    TESIdleForm* pParentIdle;   // 0x38
 };
 
-void FUN_1405a9e80(UnkObject* self, void* value) {
-    self->unk38 = value;
+// src: PC_PDB_2019 0x1405a9e80
+void TESIdleForm::SetParentIdle(TESIdleForm* apIdle)
+{
+    pParentIdle = apIdle;
 }
 }   // namespace f4m_1405a9e80
 
 // @f4 0x1405a9e90
 namespace f4m_1405a9e90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+class TESIdleForm
+{
+public:
+    virtual ~TESIdleForm();
+    void SetPrevIdle(TESIdleForm* apIdle);
+
+    char pad08[0x38];
+    TESIdleForm* pPrevIdle;   // 0x40
 };
 
-void FUN_1405a9e90(UnkObject* self, void* value) {
-    self->unk40 = value;
+// src: PC_PDB_2019 0x1405a9e90
+void TESIdleForm::SetPrevIdle(TESIdleForm* apIdle)
+{
+    pPrevIdle = apIdle;
 }
 }   // namespace f4m_1405a9e90
 

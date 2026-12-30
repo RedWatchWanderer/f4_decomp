@@ -7,6 +7,10 @@
 #include <string.h>
 #include <stdlib.h>
 #include <intrin.h>
+#include "NiCollisionObject.h"
+#include "NiMessageBox.h"
+#include "NiObject.h"
+#include "NiStream.h"
 
 // @f4 0x142971010
 namespace f4m_142971010 {
@@ -417,10 +421,12 @@ void FUN_142971710(uint64_t* items, uint32_t index, uint32_t last)
 }   // namespace f4m_142971710
 
 // @f4 0x142971780
-namespace f4m_142971780 {
-// Reference: saved FNV message-box helper; actual IAT, argument order and MB_TOPMOST value verified against target.
-int FUN_142971780(const char* text,const char* title){MessageBoxA(0,text,title,MB_TOPMOST);return 0;}
-}   // namespace f4m_142971780
+// src: PC_PDB_2019 0x142971780
+unsigned int NiMessageBox::DefaultMessageBox(const char* pcText, const char* pcCaption, void*)
+{
+    MessageBoxA(0,pcText,pcCaption,MB_TOPMOST);
+    return 0;
+}
 
 // @f4 0x1429717a0
 namespace f4m_1429717a0 {
@@ -739,26 +745,34 @@ void FUN_142971bc0(void* object)
 
 // @f4 0x142971c20
 namespace f4m_142971c20 {
-void FUN_141b949a0();
+class NiCloningProcess;
 
-void FUN_142971c20(void)
+class NiObject
 {
-    FUN_141b949a0();
-    return;
+public:
+    void CopyMembers(NiObject* pDest, NiCloningProcess& kCloning);
+};
+
+class NiCollisionObject : public NiObject
+{
+public:
+    void CopyMembers(NiCollisionObject* pDest, NiCloningProcess& kCloning);
+};
+
+// src: PC_PDB_2019 0x142971c20
+void NiCollisionObject::CopyMembers(NiCollisionObject* pDest, NiCloningProcess& kCloning)
+{
+    NiObject::CopyMembers(pDest, kCloning);
 }
 }   // namespace f4m_142971c20
 
 // @f4 0x142971c30
-namespace f4m_142971c30 {
-void FUN_141b94a40(void*, void*);
-void FUN_141bb9fe0(void*);
-
-void FUN_142971c30(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x142971c30
+void NiCollisionObject::LoadBinary(NiStream& kStream)
 {
-    FUN_141b94a40(apArg1, apArg2);
-    FUN_141bb9fe0(apArg2);
+    NiObject::LoadBinary(kStream);
+    kStream.ReadLinkID();
 }
-}   // namespace f4m_142971c30
 
 // @f4 0x142971c60
 namespace f4m_142971c60 {

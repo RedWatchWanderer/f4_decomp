@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BGSSaveLoadQueuedSubBufferMap.h"
+#include "QUEUED_SUB_BUFFER_TYPE.h"
 
 // @f4 0x140d07000
 namespace f4m_140d07000 {
@@ -726,16 +728,13 @@ void FUN_140d07a60(uint8_t *self)
 }   // namespace f4m_140d07a60
 
 // @f4 0x140d07cf0
-namespace f4m_140d07cf0 {
-void FUN_140d07e50(void*, int);
-
-void FUN_140d07cf0(void* apArg1)
+// src: PC_PDB_2019 0x140d07cf0
+void BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers()
 {
-    FUN_140d07e50(apArg1, 0);
-    FUN_140d07e50(apArg1, 1);
-    FUN_140d07e50(apArg1, 2);
+    LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_ANIMATION);
+    LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_CHAR_CONTROLLER);
+    LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_HAVOK_DATA);
 }
-}   // namespace f4m_140d07cf0
 
 // @f4 0x140d07d30
 namespace f4m_140d07d30 {

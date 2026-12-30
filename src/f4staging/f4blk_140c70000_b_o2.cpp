@@ -47,26 +47,37 @@ uint32_t FUN_140c7b030(Functor_140c7b030* self, Form_140c7b030** form)
 
 // @f4 0x140c7b080
 namespace f4m_140c7b080 {
-struct Object;
+class Actor;
+class MagicItem;
+class EffectItem;
 
-struct Object
+class CommandEffect
 {
-	void** pVtable;
+public:
+	CommandEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+	void** vfptr;
 	char pad08[0x98];
-	unsigned char ua0;
-	unsigned char ua1;
+};
+
+class ReanimateEffect : public CommandEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7b080
+	ReanimateEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, bool abPermanent);
+
+	bool bGettingUp;	// 0xA0
+	bool bPermanent;	// 0xA1
 };
 
 extern void* DAT_142d31408[];
-void FUN_140c57fe0();
 
-Object* FUN_140c7b080(Object* apThis, void*, void*, void*, unsigned char auiArg4)
+// src: PC_PDB_2019 0x140c7b080
+ReanimateEffect::ReanimateEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, bool abPermanent) :
+	CommandEffect(apCaster, apSpell, apEffect)
 {
-	FUN_140c57fe0();
-	apThis->pVtable = DAT_142d31408;
-	apThis->ua0 = 1;
-	apThis->ua1 = (unsigned char)((unsigned char)auiArg4);
-	return apThis;
+	vfptr = DAT_142d31408;
+	bGettingUp = true;
+	bPermanent = abPermanent;
 }
 }   // namespace f4m_140c7b080
 
@@ -98,37 +109,72 @@ void* ScalarDeletingDestructor(ReanimateEffect* object, unsigned int flags)
 
 // @f4 0x140c7b130
 namespace f4m_140c7b130 {
-struct Object;
 
-struct Object
+class Actor;
+class EffectSetting;
+class MagicItem;
+class MagicTarget
 {
-	unsigned __int64 u0;
+public:
+	Actor* GetTargetAsActor();
 };
 
-unsigned __int64 FUN_140c6cc60(unsigned __int64);
-unsigned char FUN_140c73b00(unsigned __int64);
-unsigned short FUN_140d79e90(unsigned __int64);
-unsigned char FUN_140c4e230(unsigned int, Object*);
-
-unsigned char FUN_140c7b130(Object* apThis)
+class Actor
 {
-	unsigned __int64 v0 = apThis->u0;
+public:
+	unsigned short GetLevel() const;
+};
+
+class MagicUtilities
+{
+public:
+	static bool CanBeReanimated(Actor& arActor);
+};
+
+struct ActiveEffectFactory
+{
+	struct CheckTargetArgs
+	{
+		enum FailReason : int;
+
+		MagicTarget* pTarget;          // 0x00
+		Actor* pCaster;                // 0x08
+		float fMagnitude;              // 0x10
+		EffectSetting* pEffectSetting; // 0x18
+		MagicItem* pSpell;             // 0x20
+		bool bDualCast;                // 0x28
+		FailReason eFailReason;        // 0x2C
+	};
+
+	static bool CheckTargetLevelMagnitude(int aiTargetLevel, CheckTargetArgs& arArgs);
+};
+
+class ReanimateEffect
+{
+public:
+	static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+// src: PC_PDB_2019 0x140c7b130
+bool ReanimateEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
+{
+	MagicTarget* v0 = arArgs.pTarget;
 	if (v0)
 	{
-	unsigned __int64 r0 = FUN_140c6cc60(v0);
-	if (r0)
-	{
-	unsigned char r1 = FUN_140c73b00(r0);
-	if ((unsigned char)r1)
-	{
-	unsigned short r2 = FUN_140d79e90(r0);
-	unsigned char r3 = FUN_140c4e230((unsigned short)r2, apThis);
-	if ((unsigned char)r3)
-	{
-	return 1;
-	}
-	}
-	}
+		Actor* ptargetActor = v0->GetTargetAsActor();
+		if (ptargetActor)
+		{
+			unsigned char r1 = MagicUtilities::CanBeReanimated(*ptargetActor);
+			if ((unsigned char)r1)
+			{
+				unsigned short r2 = ptargetActor->GetLevel();
+				unsigned char r3 = ActiveEffectFactory::CheckTargetLevelMagnitude((unsigned short)r2, arArgs);
+				if ((unsigned char)r3)
+				{
+					return 1;
+				}
+			}
+		}
 	}
 	return 0;
 }
@@ -432,143 +478,134 @@ ActiveEffect* ReanimateEffect::InstantiatePermanent(Actor* apCaster, MagicItem* 
 // @f4 0x140c7b4b0
 namespace f4m_140c7b4b0 {
 // Loads the effect: reads the byte at +0xA0, then loads as any command effect.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSLoadFormBuffer)
-class BGSLoadFormBuffer
+class BGSLoadGameBuffer
 {
 public:
-    void FUN_140d06e20(void* data, uint32_t size, uint32_t elementSize);   // reads data
+	void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-// src: RTTI (ActiveEffect)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+public:
+};
+
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
+	virtual ~ActiveEffect();
 };
 
-// src: RTTI (CommandEffect)
 class CommandEffect : public ActiveEffect
 {
 public:
-    void FUN_140c583a0(BGSLoadFormBuffer* buffer);   // the command effect's own LoadGame
+	virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-// src: RTTI (ReanimateEffect); the byte is named by its offset
 class ReanimateEffect : public CommandEffect
 {
 public:
-    void FUN_140c7b4b0(BGSLoadFormBuffer* buffer);   // LoadGame
+	// src: PC_PDB_2019 0x140c7b4b0
+	virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
+	unsigned char unknown008[0x98];
+	bool bGettingUp;	// 0A0
 };
 
-void ReanimateEffect::FUN_140c7b4b0(BGSLoadFormBuffer* buffer)
+void ReanimateEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    buffer->FUN_140d06e20(&unknown0A0, 1, 1);
-    CommandEffect::FUN_140c583a0(buffer);
+	apLoadGameBuffer->LoadDataEndian(&bGettingUp, 1, 1);
+	CommandEffect::LoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_140c7b4b0
+}	// namespace f4m_140c7b4b0
 
 // @f4 0x140c7b510
 namespace f4m_140c7b510 {
-// Saves the effect: the byte at +0xA0, then as any command effect.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
+// Saves the effect: the bGettingUp byte, then as any command effect.
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BGSSaveFormBuffer); its data, capacity and position fields are named in our own words
+// src: RTTI (BGSSaveFormBuffer)
 class BGSSaveFormBuffer
 {
 public:
-    void FUN_140d0a110(uint32_t size);   // grows the buffer to hold a size
+	void ExpandBuffer(uint32_t auiMinSize);   // grows the buffer to hold a size
 
-    // Appends a value to the buffer.
-    template <class T>
-    void Write(T value)
-    {
-        uint32_t end = position + sizeof(T);
-        if (end > capacity)
-            FUN_140d0a110(end);
-        *reinterpret_cast<T*>(data + position) = value;
-        position = end;
-    }
+	// Appends a value to the buffer.
+	template <class T>
+	void Write(T value)
+	{
+		uint32_t end = position + sizeof(T);
+		if (end > capacity)
+			ExpandBuffer(end);
+		*reinterpret_cast<T*>(data + position) = value;
+		position = end;
+	}
 
-    unsigned char unknown000[0x8];
-    char* data;          // 008
-    uint32_t capacity;   // 010
-    uint32_t position;   // 014
+	unsigned char unknown000[0x8];
+	char* data;          // 008
+	uint32_t capacity;   // 010
+	uint32_t position;   // 014
 };
 
 // src: RTTI (ActiveEffect)
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
+	virtual ~ActiveEffect();
 };
 
 // src: RTTI (CommandEffect)
 class CommandEffect : public ActiveEffect
 {
 public:
-    void FUN_140c58310(BGSSaveFormBuffer* buffer);   // the command effect's own SaveGame
+	virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
 
-// src: RTTI (ReanimateEffect); the byte is named by its offset
+// src: RTTI (ReanimateEffect)
 class ReanimateEffect : public CommandEffect
 {
 public:
-    void FUN_140c7b510(BGSSaveFormBuffer* buffer);   // SaveGame
+	virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 
-    unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
+	unsigned char unknown008[0x98];
+	bool bGettingUp;   // 0xA0
 };
 
-void ReanimateEffect::FUN_140c7b510(BGSSaveFormBuffer* buffer)
+// src: PC_PDB_2019 0x140c7b510
+void ReanimateEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    buffer->Write(unknown0A0);
-    CommandEffect::FUN_140c58310(buffer);
+	apSaveGameBuffer->Write(bGettingUp);
+	CommandEffect::SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_140c7b510
 
 // @f4 0x140c7b5b0
 namespace f4m_140c7b5b0 {
 // Whether the effect is dispelled when its target dies: not while the byte at +0xA0 is set, otherwise as any active effect.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
-    bool FUN_140c4ffd0() const;   // the active effect's own test
-
+	virtual ~ActiveEffect();
+	virtual bool ShouldDispelOnDeath() const;
 };
 
-// src: RTTI (ReanimateEffect)
 class ReanimateEffect : public ActiveEffect
 {
 public:
-    bool FUN_140c7b5b0() const;
+	// src: PC_PDB_2019 0x140c7b5b0
+	virtual bool ShouldDispelOnDeath() const;
 
-    unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
+	unsigned char unknown008[0x98];
+	bool bGettingUp;	// 0A0
 };
 
-bool ReanimateEffect::FUN_140c7b5b0() const
+bool ReanimateEffect::ShouldDispelOnDeath() const
 {
-    return !unknown0A0 && ActiveEffect::FUN_140c4ffd0();
+	return !bGettingUp && ActiveEffect::ShouldDispelOnDeath();
 }
-}   // namespace f4m_140c7b5b0
+}	// namespace f4m_140c7b5b0
 
 // @f4 0x140c7b960
 namespace f4m_140c7b960 {
@@ -625,137 +662,200 @@ bool FUN_140c7b9b0(const void*, Asset* const& entry)
 
 // @f4 0x140c7ba00
 namespace f4m_140c7ba00 {
-struct Object
+
+class TESObjectCELL;
+class ReferenceEffectController;
+class ReferenceEffect;
+
+void BSTempEffect(ReferenceEffect* apThis, TESObjectCELL* apCell, float afLifetime);
+extern unsigned char DAT_142d31608[];
+
+class ReferenceEffect
 {
-    void* m0;
-    uint8_t pad8[0x8];
-    uint32_t m10;
-    uint8_t pad14[0x1c];
-    void* pController;
-    uint32_t hTarget;
-    uint32_t hAimAtTarget;
-    bool bFinished;
-    bool bOwnController;
+public:
+	// src: PC_PDB_2019 0x140c7ba00
+	ReferenceEffect();
+
+	void* vfptr;					// 0x00
+	unsigned char pad08[0x8];			// 0x08
+	float fLifetime;				// 0x10
+	unsigned char pad14[0x1c];			// 0x14
+	ReferenceEffectController* pController;		// 0x30
+	unsigned int hTarget;				// 0x38
+	unsigned int hAimAtTarget;			// 0x3C
+	bool bFinished;					// 0x40
+	bool bOwnController;				// 0x41
 };
 
-extern unsigned char DAT_142d31608[];
-void FUN_14072e570(void*, void*, float);
-
-void* FUN_140c7ba00(Object* apArg1)
+ReferenceEffect::ReferenceEffect()
 {
-    FUN_14072e570(apArg1, 0, 0.0f);
-    apArg1->m0 = DAT_142d31608;
-    apArg1->pController = 0;
-    (&apArg1->hTarget)[0] = 0;
-    apArg1->hAimAtTarget = 0;
-    apArg1->bFinished = false;
-    apArg1->bOwnController = false;
-    apArg1->m10 = 0x7f7fffff;
-    return apArg1;
+	BSTempEffect(this, 0, 0.0f);
+	vfptr = DAT_142d31608;
+	pController = 0;
+	(&hTarget)[0] = 0;
+	hAimAtTarget = 0;
+	bFinished = false;
+	bOwnController = false;
+	fLifetime = 3.402823466e+38f;
 }
-}   // namespace f4m_140c7ba00
+}	// namespace f4m_140c7ba00
 
 // @f4 0x140c7bb40
 namespace f4m_140c7bb40 {
-uint64_t FUN_14072e5f0(uint64_t);
-class DispatchInterface140c7bb40_34 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface140c7bb40_4e {
-public:
 
-    virtual uint64_t Invoke(uint32_t) = 0;
+class BSTempEffect
+{
+public:
+	virtual ~BSTempEffect();
+};
+
+struct BSUntypedPointerHandle
+{
+	uint32_t iBits;
+};
+
+struct ReferenceEffectController_v10
+{
+	virtual void ReservedSlot0() = 0;
+	virtual void ReservedSlot1() = 0;
+	virtual void ReservedSlot2() = 0;
+	virtual void ReservedSlot3() = 0;
+	virtual void ReservedSlot4() = 0;
+	virtual void ReservedSlot5() = 0;
+	virtual void ReservedSlot6() = 0;
+	virtual void ReservedSlot7() = 0;
+	virtual void ReservedSlot8() = 0;
+	virtual void ReservedSlot9() = 0;
+	virtual uint64_t Invoke(uint64_t) = 0;
+};
+
+struct ReferenceEffectController_v0
+{
+	virtual uint64_t Invoke(uint32_t) = 0;
+};
+
+class ReferenceEffect
+{
+public:
+	virtual ~ReferenceEffect();
+
+	char pad08[0x28];
+	uint64_t pController;               // +0x30
+	BSUntypedPointerHandle hTarget;     // +0x38
+	BSUntypedPointerHandle hAimAtTarget;// +0x3c
+	bool bFinished;                     // +0x40
+	bool bOwnController;                // +0x41
 };
 
 extern unsigned char DAT_142d31608[];
 extern uint32_t DAT_1438cce04;
 
-uint64_t FUN_140c7bb40(uint64_t arg1)
+// src: PC_PDB_2019 0x140c7bb40
+ReferenceEffect::~ReferenceEffect()
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d31608);
-    const uint32_t value2 = DAT_1438cce04;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value2;
-    const uint32_t value4 = DAT_1438cce04;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (value6 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-        return FUN_14072e5f0(arg1);
-    }
-    reinterpret_cast<DispatchInterface140c7bb40_34*>(value6)->Invoke(arg1);
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(arg1 + 0x41);
-    if (value9 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-        return FUN_14072e5f0(arg1);
-    }
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (value10 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-        return FUN_14072e5f0(arg1);
-    }
-    reinterpret_cast<DispatchInterface140c7bb40_4e*>(value10)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-    return FUN_14072e5f0(arg1);
+	*reinterpret_cast<void**>(this) = DAT_142d31608;
+	const uint32_t value2 = DAT_1438cce04;
+	this->hTarget.iBits = value2;
+	const uint32_t value4 = DAT_1438cce04;
+	this->hAimAtTarget.iBits = value4;
+	const uint64_t value6 = this->pController;
+	if (value6 == 0) {
+		this->pController = 0;
+		reinterpret_cast<BSTempEffect*>(this)->BSTempEffect::~BSTempEffect();
+		return;
+	}
+	reinterpret_cast<ReferenceEffectController_v10*>(value6)->Invoke(reinterpret_cast<uint64_t>(this));
+	const uint8_t value9 = this->bOwnController;
+	if (value9 == 0) {
+		this->pController = 0;
+		reinterpret_cast<BSTempEffect*>(this)->BSTempEffect::~BSTempEffect();
+		return;
+	}
+	const uint64_t value10 = this->pController;
+	if (value10 == 0) {
+		this->pController = 0;
+		reinterpret_cast<BSTempEffect*>(this)->BSTempEffect::~BSTempEffect();
+		return;
+	}
+	reinterpret_cast<ReferenceEffectController_v0*>(value10)->Invoke(1);
+	this->pController = 0;
+	reinterpret_cast<BSTempEffect*>(this)->BSTempEffect::~BSTempEffect();
 }
 }   // namespace f4m_140c7bb40
 
 // @f4 0x140c7be70
 namespace f4m_140c7be70 {
-extern "C" void* DAT_1458cee98;
-extern "C" void FUN_140f0d920(void* a, void* b);
 
-struct Cls_140c7be70 {
-    void** vtable;
-    uint8_t unk08[8];
-    float f10;
-    uint8_t unk14[0x2d];
-    uint8_t b41;
+class BSTempEffect;
+class ProcessLists
+{
+public:
+	void AddTempEffect(BSTempEffect* apTempEffect);
 };
 
-extern "C" void FUN_140c7be70(Cls_140c7be70* self, float value, uint8_t flag)
+extern ProcessLists* DAT_1458cee98;
+
+class ReferenceEffect
 {
-    void** vtbl = self->vtable;
-    self->f10 = value;
-    self->b41 = 1;
-    reinterpret_cast<void(__fastcall*)(Cls_140c7be70*, uint8_t)>(vtbl[0x34])(self, flag);
-    vtbl = self->vtable;
-    if (reinterpret_cast<bool(__fastcall*)(Cls_140c7be70*)>(vtbl[0x3a])(self)) {
-        FUN_140f0d920(DAT_1458cee98, self);
-        return;
-    }
-    vtbl = self->vtable;
-    reinterpret_cast<void(__fastcall*)(Cls_140c7be70*, int)>(vtbl[0])(self, 1);
+public:
+	void** vtable;       // 0x00
+	char pad08[0x8];     // 0x08
+	float f10;           // 0x10
+	char pad14[0x2d];    // 0x14
+	bool bOwnController; // 0x41
+
+	static void InitializeTransientHitEffect(ReferenceEffect* apEffect, float afTime, bool abInterfaceEffect);
+};
+
+// src: PC_PDB_2019 0x140c7be70
+void ReferenceEffect::InitializeTransientHitEffect(ReferenceEffect* apEffect, float afTime, bool abInterfaceEffect)
+{
+	void** vtbl = apEffect->vtable;
+	apEffect->f10 = afTime;
+	apEffect->bOwnController = 1;
+	reinterpret_cast<void(__fastcall*)(ReferenceEffect*, uint8_t)>(vtbl[0x34])(apEffect, abInterfaceEffect);
+	vtbl = apEffect->vtable;
+	if (reinterpret_cast<bool(__fastcall*)(ReferenceEffect*)>(vtbl[0x3a])(apEffect)) {
+		DAT_1458cee98->AddTempEffect(reinterpret_cast<BSTempEffect*>(apEffect));
+		return;
+	}
+	vtbl = apEffect->vtable;
+	reinterpret_cast<void(__fastcall*)(ReferenceEffect*, int)>(vtbl[0])(apEffect, 1);
 }
 }   // namespace f4m_140c7be70
 
 // @f4 0x140c7bed0
 namespace f4m_140c7bed0 {
-void FUN_140f0d920(char*, char*);
-extern char* DAT_1458cee98;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140c7bed0(char* arg0)
+class BSTempEffect;
+class ProcessLists
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = 0xBF800000;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x41)) = 1;
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[58](arg0);
-    if (result2 != 0) {
-        char* value3 = DAT_1458cee98;
-        FUN_140f0d920(value3, arg0);
-        return true;
-    }
-    return false;
+public:
+	void AddTempEffect(BSTempEffect* apTempEffect);
+};
+
+class ReferenceEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7bed0
+	static bool InitializeBipedAnimHitEffect(ReferenceEffect* apEffect);
+
+	unsigned char pad00[0x41];
+	bool bOwnController;	// 0x41
+};
+
+extern ProcessLists* DAT_1458cee98;
+
+bool ReferenceEffect::InitializeBipedAnimHitEffect(ReferenceEffect* apEffect)
+{
+	*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(apEffect) + 0x10) = 0xBF800000;
+	apEffect->bOwnController = true;
+	unsigned char result2 = (*reinterpret_cast<unsigned char (***)(char*)>(apEffect))[58](reinterpret_cast<char*>(apEffect));
+	if (result2 != 0) {
+		ProcessLists* processLists = DAT_1458cee98;
+		processLists->AddTempEffect(reinterpret_cast<BSTempEffect*>(apEffect));
+		return true;
+	}
+	return false;
 }
-}   // namespace f4m_140c7bed0
+}	// namespace f4m_140c7bed0

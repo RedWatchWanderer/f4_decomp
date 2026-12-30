@@ -9,6 +9,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "AngleSinCos.h"
+#include "BSPathSmootherPOV.h"
 
 // @f4 0x1424d50f0
 namespace f4m_1424d50f0 {
@@ -268,13 +270,11 @@ void AngleSinCos::DivideBy2()
 }   // namespace f4m_1424d52a0
 
 // @f4 0x1424d5340
-namespace f4m_1424d5340 {
-// src: reasoned - atan2f(self[1], self[0])
-float FUN_1424d5340(float* self)
+// src: PC_PDB_2019 0x1424d5340
+float AngleSinCos::GetAngle() const
 {
-    return atan2f(self[1], self[0]);
+    return atan2f(fSin, fCos);
 }
-}   // namespace f4m_1424d5340
 
 // @f4 0x1424d53f0
 namespace f4m_1424d53f0 {
@@ -782,13 +782,11 @@ void* FUN_1424d5ac0(void* object, unsigned int index)
 }   // namespace f4m_1424d5ac0
 
 // @f4 0x1424d5ad0
-namespace f4m_1424d5ad0 {
-struct Obj {
-    int m_value;
-};
-
-bool FUN_1424d5ad0(Obj* self) { return self->m_value == 0; }
-}   // namespace f4m_1424d5ad0
+// src: PC_PDB_2019 0x1424d5ad0
+bool BSPathSmootherPOV::QLeftVert() const
+{
+    return eType == BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX;
+}
 
 // @f4 0x1424d5ae0
 namespace f4m_1424d5ae0 {

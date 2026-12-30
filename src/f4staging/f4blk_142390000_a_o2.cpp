@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "Scaleform_Render_RenderQueueProcessor.h"
+#include "Scaleform_Render_SortKeyInterface.h"
+#include "Scaleform_Render_SortKeyTransition.h"
 
 // @f4 0x14239a020
 namespace f4m_14239a020 {
@@ -54,12 +57,14 @@ void FUN_14239a050_Owner::FUN_14239a050(FUN_14239a050_Object* object)
 }   // namespace f4m_14239a050
 
 // @f4 0x14239a070
-namespace f4m_14239a070 {
-// Does nothing (an empty override or callback).
-void FUN_14239a070()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14239a070
+void SortKeyInterface::AddRef(void*)
 {
 }
-}   // namespace f4m_14239a070
+}
+}
 
 // @f4 0x14239a080
 namespace f4m_14239a080 {
@@ -1533,12 +1538,14 @@ void FUN_14239a860(void* unused1, void* unused2, OwnerHolder* holder, Context* c
 }   // namespace f4m_14239a860
 
 // @f4 0x14239a8b0
-namespace f4m_14239a8b0 {
-// Does nothing (an empty override or callback).
-void FUN_14239a8b0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14239a8b0
+void SortKeyInterface::DrawBundleEntry(void*, BundleEntry*, Renderer2DImpl*)
 {
 }
-}   // namespace f4m_14239a8b0
+}
+}
 
 // @f4 0x14239a8c0
 namespace f4m_14239a8c0 {
@@ -2357,27 +2364,15 @@ void* FUN_14239aac0(UnkObject* self) {
 }   // namespace f4m_14239aac0
 
 // @f4 0x14239aad0
-namespace f4m_14239aad0 {
-struct Record_14239aad0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14239aad0
+RenderQueueProcessor::QueueProcessFilter RenderQueueProcessor::GetQueuePrepareFilter() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-};
-int FUN_14239aad0(const Record_14239aad0* record)
-{
-    return record->unk2c;
+    return QueuePrepareFilter;
 }
-}   // namespace f4m_14239aad0
+}
+}
 
 // @f4 0x14239aae0
 namespace f4m_14239aae0 {
@@ -2533,10 +2528,15 @@ int32_t FUN_14239ab90_Rule::FUN_14239ab90(void* unused, FUN_14239ab90_Typed* con
 }   // namespace f4m_14239ab90
 
 // @f4 0x14239abb0
-namespace f4m_14239abb0 {
-// Returns zero.
-int FUN_14239abb0() { return 0; }
-}   // namespace f4m_14239abb0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14239abb0
+SortKeyTransition SortKeyInterface::GetRangeTransition(void*, const SortKey&)
+{
+    return SKT_Skip;
+}
+}
+}
 
 // @f4 0x14239abc0
 namespace f4m_14239abc0 {

@@ -7,11 +7,33 @@
 #include <stddef.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BGSAddonNode.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSMovableStatic.h"
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveLoadFormHeader.h"
+#include "BGSTextureSet.h"
+#include "BSAudioManager.h"
+#include "DialogueItem.h"
+#include "DialogueResponse.h"
+#include "ExtraDismemberedLimbs.h"
+#include "FindEquippedObjFunctor.h"
+#include "NiControllerSequence.h"
+#include "TESObjectACTI.h"
+#include "TESObjectLIGH.h"
 
 // @f4 0x14042b030
 namespace f4m_14042b030 {
-// Returns a zero distance.
-float FUN_14042b030()
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
+};
+
+// src: PC_PDB_2019 0x14042b030
+float ActorValueOwner::GetBaseActorValue(const ActorValueInfo& /*arInfo*/) const
 {
     return 0.0f;
 }
@@ -41,28 +63,18 @@ const BSTSmartPointer<BipedAnim>& TESObjectREFR::FUN_14042b040(bool firstPerson)
 }   // namespace f4m_14042b040
 
 // @f4 0x14042b050
-namespace f4m_14042b050 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14042b050 {
-    uint8_t unknown0[20];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_14042b050(Owner_14042b050* p) { return p->value; }
-}   // namespace f4m_14042b050
+// src: PC_PDB_2019 0x14042b050
+unsigned int BGSSaveGameBuffer::GetBufferPosition() const
+{
+    return iBufferPosition;
+}
 
 // @f4 0x14042b080
-namespace f4m_14042b080 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14042b080 {
-    uint8_t unknown0[64];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_14042b080(Owner_14042b080* p) { return p->value; }
-}   // namespace f4m_14042b080
+// src: PC_PDB_2019 0x14042b080
+BGSBodyPartDefs::CAUSE_OF_DEATH ExtraDismemberedLimbs::GetCauseofDeath() const
+{
+    return eCauseofDeath;
+}
 
 // @f4 0x14042b090
 namespace f4m_14042b090 {
@@ -243,26 +255,49 @@ void FUN_14042b0b0(void* apArg1)
 
 // @f4 0x14042b0c0
 namespace f4m_14042b0c0 {
-struct Obj {
-    char m_pad_0x0[0xd28];
-    void* m_value;
+class TESObjectREFR;
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    TESObjectREFR* GetCurrentCommandTarget() const;
+
+    char pad08[0xd20];
+    TESObjectREFR* pCommandTarget;   // 0xD28
 };
 
-void* FUN_14042b0c0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14042b0c0
+TESObjectREFR* PlayerCharacter::GetCurrentCommandTarget() const
+{
+    return pCommandTarget;
+}
 }   // namespace f4m_14042b0c0
 
 // @f4 0x14042b0d0
 namespace f4m_14042b0d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class TESPackage;
+
+class ActorPackage
+{
+public:
+    char pad00[0x8];
+    TESPackage* pPackage;   // 0x8
 };
 
-void* FUN_14042b0d0(UnkObject* self) {
-    return self->unk20;
+class AIProcess
+{
+public:
+    TESPackage* GetCurrentPackage();
+
+    char pad00[0x18];
+    ActorPackage CurrentPackage;   // 0x18
+};
+
+// src: PC_PDB_2019 0x14042b0d0
+TESPackage* AIProcess::GetCurrentPackage()
+{
+    return CurrentPackage.pPackage;
 }
 }   // namespace f4m_14042b0d0
 
@@ -459,11 +494,20 @@ void FUN_14042b270(Object* apArg1)
 
 // @f4 0x14042b280
 namespace f4m_14042b280 {
-class TESObjectREFR;
+class BSFaceGenNiNode;
 
-int FUN_14042b280(const TESObjectREFR*)
+class TESObjectREFR
 {
-    return 0;
+public:
+    virtual BSFaceGenNiNode* GetFaceNodeSkinned();   // slot 129 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042b280
+BSFaceGenNiNode* TESObjectREFR::GetFaceNodeSkinned()
+{
+    return NULL;
 }
 }   // namespace f4m_14042b280
 
@@ -505,17 +549,11 @@ void* FUN_14042b2c0(void* self) { return self; }
 }   // namespace f4m_14042b2c0
 
 // @f4 0x14042b2d0
-namespace f4m_14042b2d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-};
-
-unsigned int FUN_14042b2d0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14042b2d0
+unsigned short DialogueResponse::GetInterruptPercent() const
+{
+    return uiPercent;
 }
-}   // namespace f4m_14042b2d0
 
 // @f4 0x14042b2e0
 namespace f4m_14042b2e0 {
@@ -539,43 +577,18 @@ extern "C" uintptr_t FUN_14042b2e0(TargetStruct* self, uint32_t index)
 }   // namespace f4m_14042b2e0
 
 // @f4 0x14042b300
-namespace f4m_14042b300 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14042b300 {
-    uint8_t unknown0[68];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_14042b300(Owner_14042b300* p) { return p->value; }
-}   // namespace f4m_14042b300
+// src: PC_PDB_2019 0x14042b300
+BGSBodyPartDefs::LIMB_ENUM ExtraDismemberedLimbs::GetLastHitLimb() const
+{
+    return eLastHitLimb;
+}
 
 // @f4 0x14042b310
-namespace f4m_14042b310 {
-// Object whose stored float this getter returns; fields named at their offsets.
-struct Unk42B310 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float unk48;
-    float unk4c;
-    float unk50;
-};
-
-static_assert(offsetof(Unk42B310, unk50) == 0x50, "field offset");
-
-// Returns the float stored at offset 0x50.
-float FUN_14042b310(const Unk42B310* obj)
+// src: PC_PDB_2019 0x14042b310
+float NiControllerSequence::GetLastTime() const
 {
-    return obj->unk50;
+    return m_fLastTime;
 }
-}   // namespace f4m_14042b310
 
 // @f4 0x14042b320
 namespace f4m_14042b320 {
@@ -604,48 +617,25 @@ float FUN_14042b320(C* self)
 }   // namespace f4m_14042b320
 
 // @f4 0x14042b330
-namespace f4m_14042b330 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14042b330
+float NiControllerSequence::GetLength()
 {
-	char pad00[0x44];
-	float f44;
-	float f48;
-	float f4c;
-};
-
-
-
-float FUN_14042b330(Object* apThis)
-{
-
-	return (apThis->f4c - apThis->f48) / apThis->f44;
+    return (m_fEndKeyTime - m_fBeginKeyTime) / m_fFrequency;
 }
-}   // namespace f4m_14042b330
 
 // @f4 0x14042b340
-namespace f4m_14042b340 {
-struct Object {
-    uint8_t pad0[0x118];
-    void* field;
-};
-
-void* FUN_14042b340(Object* obj)
+// src: PC_PDB_2019 0x14042b340
+BGSSoundDescriptorForm* BGSMovableStatic::GetLoopingSound()
 {
-    return obj->field;
+    return pSoundLoop;
 }
-}   // namespace f4m_14042b340
 
 // @f4 0x14042b350
-namespace f4m_14042b350 {
-struct Obj {
-    char m_pad_0x0[0x128];
-    void* m_value;
-};
-
-void* FUN_14042b350(Obj* self) { return self->m_value; }
-}   // namespace f4m_14042b350
+// src: PC_PDB_2019 0x14042b350
+BGSSoundDescriptorForm* TESObjectACTI::GetLoopingSound()
+{
+    return pSoundLoop;
+}
 
 // @f4 0x14042b360
 namespace f4m_14042b360 {
@@ -666,8 +656,17 @@ uint32_t Flags::FUN_14042b360() const
 
 // @f4 0x14042b370
 namespace f4m_14042b370 {
+enum ACTOR_VALUE_MODIFIER : int;
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual float GetModifier(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo& arInfo) const;
+};
+
 // Always returns zero.
-float FUN_14042b370()
+// src: PC_PDB_2019 0x14042b370
+float ActorValueOwner::GetModifier(ACTOR_VALUE_MODIFIER /*aeModifier*/, const ActorValueInfo& /*arInfo*/) const
 {
     return 0.0f;
 }
@@ -849,11 +848,16 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerRefrAudioUti
 
 // @f4 0x14042b4d0
 namespace f4m_14042b4d0 {
-class ActorValueOwner;
 class ActorValueInfo;
 
+class ActorValueOwner {
+public:
+    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
+};
+
 // src: RTTI and CommonLibF4, ActorValueOwner::GetPermanentActorValue, slot 2.
-extern "C" float FUN_14042b4d0(const ActorValueOwner*, const ActorValueInfo&)
+// src: PC_PDB_2019 0x14042b4d0
+float ActorValueOwner::GetPermanentActorValue(const ActorValueInfo& /*arInfo*/) const
 {
     return 0.0f;
 }
@@ -886,20 +890,11 @@ uint64_t FUN_14042b4f0(Owner_14042b4f0* p) { return p->value; }
 }   // namespace f4m_14042b4f0
 
 // @f4 0x14042b500
-namespace f4m_14042b500 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void* FUN_14042b500(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x14042b500
+TESQuest* DialogueItem::GetQuest() const
+{
+    return pQuest;
 }
-}   // namespace f4m_14042b500
 
 // @f4 0x14042b510
 namespace f4m_14042b510 {
@@ -1272,34 +1267,36 @@ int FUN_14042b650(Owner_14042b650* p) { return p->value; }
 }   // namespace f4m_14042b650
 
 // @f4 0x14042b660
-namespace f4m_14042b660 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    void* m_value;
-};
-
-void* FUN_14042b660(Obj* self) { return self->m_value; }
-}   // namespace f4m_14042b660
+// src: PC_PDB_2019 0x14042b660
+BGSSoundDescriptorForm* BGSAddonNode::GetSound() const
+{
+    return pSound;
+}
 
 // @f4 0x14042b670
-namespace f4m_14042b670 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
-};
-
-void* FUN_14042b670(Obj* self) { return self->m_value; }
-}   // namespace f4m_14042b670
+// src: PC_PDB_2019 0x14042b670
+BGSSoundDescriptorForm* TESObjectLIGH::GetSound() const
+{
+    return pSound;
+}
 
 // @f4 0x14042b680
 namespace f4m_14042b680 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class TESPackage;
+
+class ActorPackage
+{
+public:
+    TESPackage* GetTESPackage();
+
+    char pad00[0x8];
+    TESPackage* pPackage;   // 0x8
 };
 
-void* FUN_14042b680(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x14042b680
+TESPackage* ActorPackage::GetTESPackage()
+{
+    return pPackage;
 }
 }   // namespace f4m_14042b680
 
@@ -1391,19 +1388,11 @@ unsigned char FUN_14042b6f0(const Record_14042b6f0* record)
 }   // namespace f4m_14042b6f0
 
 // @f4 0x14042b700
-namespace f4m_14042b700 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-unsigned int FUN_14042b700(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x14042b700
+unsigned char BGSSaveFormBuffer::GetVersion()
+{
+    return Header.cVersion;
 }
-}   // namespace f4m_14042b700
 
 // @f4 0x14042b710
 namespace f4m_14042b710 {
@@ -1420,21 +1409,11 @@ void* FUN_14042b710(UnkObject* self) {
 }   // namespace f4m_14042b710
 
 // @f4 0x14042b720
-namespace f4m_14042b720 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_14042b720(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x14042b720
+BGSSoundDescriptorForm* DialogueResponse::GetVoiceSound() const
+{
+    return pVoiceSound;
 }
-}   // namespace f4m_14042b720
 
 // @f4 0x14042b730
 namespace f4m_14042b730 {
@@ -1503,14 +1482,11 @@ TargetEntry_14042b760* FUN_14042b760(TargetEntry_14042b760* entry, TargetHandle_
 }   // namespace f4m_14042b760
 
 // @f4 0x14042b780
-namespace f4m_14042b780 {
-struct Obj {
-    char m_pad_0x0[0x100];
-    void* m_value;
-};
-
-bool FUN_14042b780(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_14042b780
+// src: PC_PDB_2019 0x14042b780
+bool BGSTextureSet::HasDecalData()
+{
+    return pDecalData != NULL;
+}
 
 // @f4 0x14042b790
 namespace f4m_14042b790 {
@@ -1604,27 +1580,27 @@ void FUN_14042b940(void* self, uint32_t index)
 
 // @f4 0x14042b9c0
 namespace f4m_14042b9c0 {
-class TESObjectREFR;
+class TESObjectREFR
+{
+public:
+    virtual bool Is3rdPersonVisible() const;   // slot 142 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
 
-bool FUN_14042b9c0(const TESObjectREFR*)
+// src: PC_PDB_2019 0x14042b9c0
+bool TESObjectREFR::Is3rdPersonVisible() const
 {
     return true;
 }
 }   // namespace f4m_14042b9c0
 
 // @f4 0x14042b9d0
-namespace f4m_14042b9d0 {
-// Stand-in object: the flags word lives at offset 0x20c.
-struct FlagOwner {
-    char unk00[0x20c];
-    uint32_t flags;
-};
-
-// Returns bit 5 of the flags word.  // src: reasoned name (flag test getter)
-uint32_t FUN_14042b9d0(FlagOwner* self) {
-    return (self->flags >> 5) & 1;
+// src: PC_PDB_2019 0x14042b9d0
+bool BSAudioManager::IsAudioRunningDisabled() const
+{
+    return (uiStateFlags >> 5) & 1;
 }
-}   // namespace f4m_14042b9d0
 
 // @f4 0x14042b9e0
 namespace f4m_14042b9e0 {
@@ -1646,21 +1622,39 @@ bool FUN_14042b9f0(const void *object) {
 
 // @f4 0x14042ba10
 namespace f4m_14042ba10 {
-class TESObjectREFR;
+class Explosion;
 
-int FUN_14042ba10(const TESObjectREFR*)
+class TESObjectREFR
 {
-    return 0;
+public:
+    virtual Explosion* IsExplosion();   // slot 180 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042ba10
+Explosion* TESObjectREFR::IsExplosion()
+{
+    return NULL;
 }
 }   // namespace f4m_14042ba10
 
 // @f4 0x14042ba20
 namespace f4m_14042ba20 {
-class TESObjectREFR;
+class Explosion;
 
-int FUN_14042ba20(const TESObjectREFR*)
+class TESObjectREFR
 {
-    return 0;
+public:
+    virtual const Explosion* IsExplosion() const;   // slot 179 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042ba20
+const Explosion* TESObjectREFR::IsExplosion() const
+{
+    return NULL;
 }
 }   // namespace f4m_14042ba20
 
@@ -1674,41 +1668,73 @@ bool CompareDwordsAt0And0E(const void*, const uint32_t* left, const uint32_t* ri
 
 // @f4 0x14042bb20
 namespace f4m_14042bb20 {
-class TESObjectREFR;
+class Projectile;
 
-int FUN_14042bb20(const TESObjectREFR*)
+class TESObjectREFR
 {
-    return 0;
+public:
+    virtual Projectile* IsProjectile();   // slot 182 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042bb20
+Projectile* TESObjectREFR::IsProjectile()
+{
+    return NULL;
 }
 }   // namespace f4m_14042bb20
 
 // @f4 0x14042bb30
 namespace f4m_14042bb30 {
-class TESObjectREFR;
+class Projectile;
 
-int FUN_14042bb30(const TESObjectREFR*)
+class TESObjectREFR
 {
-    return 0;
+public:
+    virtual const Projectile* IsProjectile() const;   // slot 181 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042bb30
+const Projectile* TESObjectREFR::IsProjectile() const
+{
+    return NULL;
 }
 }   // namespace f4m_14042bb30
 
 // @f4 0x14042bb40
 namespace f4m_14042bb40 {
-class TESObjectREFR;
-
-TESObjectREFR* FUN_14042bb40(TESObjectREFR* self)
+class TESObjectREFR
 {
-    return self;
+public:
+    virtual TESObjectREFR* IsReference();   // slot 51 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042bb40
+TESObjectREFR* TESObjectREFR::IsReference()
+{
+    return this;
 }
 }   // namespace f4m_14042bb40
 
 // @f4 0x14042bb50
 namespace f4m_14042bb50 {
-class TESObjectREFR;
-
-TESObjectREFR* FUN_14042bb50(TESObjectREFR* self)
+class TESObjectREFR
 {
-    return self;
+public:
+    virtual const TESObjectREFR* IsReference() const;   // slot 50 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14042bb50
+const TESObjectREFR* TESObjectREFR::IsReference() const
+{
+    return this;
 }
 }   // namespace f4m_14042bb50
 
@@ -1835,27 +1861,41 @@ uint32_t FUN_14042be30_Table::FUN_14042be30(const uint32_t& key) const
 }   // namespace f4m_14042be30
 
 // @f4 0x14042be40
-namespace f4m_14042be40 {
-void FUN_140d06e20(void*, void*, void*, int);
-
-void FUN_14042be40(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x14042be40
+void BGSLoadGameBuffer::LoadData(NiQuaternion* apData, unsigned int auiSize)
 {
-    FUN_140d06e20(apArg1, apArg2, apArg3, 4);
+    LoadDataEndian(apData, auiSize, 4);
 }
-}   // namespace f4m_14042be40
 
 // @f4 0x14042be50
 namespace f4m_14042be50 {
-// Does nothing (an empty override or callback).
-void FUN_14042be50()
+enum ACTOR_VALUE_MODIFIER : int;
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual void ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo& arInfo, float afDelta);
+};
+
+// Base virtual method; does nothing.
+// src: PC_PDB_2019 0x14042be50
+void ActorValueOwner::ModActorValue(ACTOR_VALUE_MODIFIER /*aeModifier*/, const ActorValueInfo& /*arInfo*/, float /*afDelta*/)
 {
 }
 }   // namespace f4m_14042be50
 
 // @f4 0x14042be60
 namespace f4m_14042be60 {
-// Does nothing (an empty override or callback).
-void FUN_14042be60()
+class ActorValueInfo;
+
+class ActorValueOwner {
+public:
+    virtual void ModBaseActorValue(const ActorValueInfo& arInfo, float afDelta);
+};
+
+// Base virtual method; does nothing.
+// src: PC_PDB_2019 0x14042be60
+void ActorValueOwner::ModBaseActorValue(const ActorValueInfo& /*arInfo*/, float /*afDelta*/)
 {
 }
 }   // namespace f4m_14042be60
@@ -1988,10 +2028,11 @@ void FUN_14042bfa0()
 }   // namespace f4m_14042bfa0
 
 // @f4 0x14042bfb0
-namespace f4m_14042bfb0 {
-// Returns -1 (all bits set).
-int FUN_14042bfb0() { return -1; }
-}   // namespace f4m_14042bfb0
+// src: PC_PDB_2019 0x14042bfb0
+unsigned int FindEquippedObjFunctor::NoStack()
+{
+    return -1;
+}
 
 // @f4 0x14042bfc0
 namespace f4m_14042bfc0 {

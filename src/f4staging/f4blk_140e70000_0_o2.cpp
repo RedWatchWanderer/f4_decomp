@@ -306,24 +306,27 @@ bool HasOptionalByteAt8Offset4A0(const uint8_t* const* fields) {
 
 // @f4 0x140e701c0
 namespace f4m_140e701c0 {
-// Object holding a byte flag at offset 0x4a0.
-struct FlagTarget {
-    uint8_t pad[0x4a0];
-    bool flag;
-};
-
-// Wrapper holding an optional target pointer at offset 8.
-struct FlagTargetHolder {
-    void* vtbl;
-    FlagTarget* target;
-};
-
-// Sets the flag on the held target when there is one.
-void FUN_140e701c0(FlagTargetHolder* holder, bool value)
+struct MiddleHighProcessData
 {
-    FlagTarget* target = holder->target;
+    char pad00[0x4a0];
+    bool bPickPocketed;   // 0x4A0
+};
+
+class AIProcess
+{
+public:
+    void SetPickpocketed(bool abPick);
+
+    char pad00[0x8];
+    MiddleHighProcessData* pMiddleHigh;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140e701c0
+void AIProcess::SetPickpocketed(bool abPick)
+{
+    MiddleHighProcessData* target = pMiddleHigh;
     if (target)
-        target->flag = value;
+        target->bPickPocketed = abPick;
 }
 }   // namespace f4m_140e701c0
 

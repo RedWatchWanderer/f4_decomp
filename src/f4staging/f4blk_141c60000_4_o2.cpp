@@ -9,6 +9,13 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <stddef.h>
+#include "NiObject.h"
+#include "NiPSysData.h"
+#include "NiPSysModifier.h"
+#include "NiPSysModifierCtlr.h"
+#include "NiParticlesData.h"
+#include "NiSingleInterpController.h"
+#include "NiStream.h"
 
 // @f4 0x141c640b0
 namespace f4m_141c640b0 {
@@ -355,16 +362,13 @@ Object* FUN_141c645a0(Object* apThis)
 }   // namespace f4m_141c645a0
 
 // @f4 0x141c645e0
-namespace f4m_141c645e0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c640b0();
-
-void FUN_141c645e0(void)
+namespace CreateNS_NiPSysData {
+// src: PC_PDB_2019 0x141c645e0
+NiObject* Create()
 {
-    FUN_141c640b0();
-    return;
+    return NiPSysData::CreateObject();
 }
-}   // namespace f4m_141c645e0
+}
 
 // @f4 0x141c64640
 namespace f4m_141c64640 {
@@ -504,18 +508,11 @@ unsigned int FUN_141c64730(Object* apThis)
 }   // namespace f4m_141c64730
 
 // @f4 0x141c64740
-namespace f4m_141c64740 {
-struct Self141c64740 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int f078;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x7c
-void FUN_141c64740(Self141c64740* self, float value)
+// src: PC_PDB_2019 0x141c64740
+void NiParticlesData::SetAspectRatio(float afRatio)
 {
-    self->value = value;
+    fAspectRatio = afRatio;
 }
-}   // namespace f4m_141c64740
 
 // @f4 0x141c64750
 namespace f4m_141c64750 {
@@ -808,26 +805,18 @@ void FUN_141c64820(NiPSysModifierCtlr* self, NiStream* stream)
 }   // namespace f4m_141c64820
 
 // @f4 0x141c64870
-namespace f4m_141c64870 {
-void FUN_141c1f8b0();
-
-void FUN_141c64870(void)
+// src: PC_PDB_2019 0x141c64870
+void NiPSysModifierCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c1f8b0();
-    return;
+    NiSingleInterpController::LinkObject(kStream);
 }
-}   // namespace f4m_141c64870
 
 // @f4 0x141c64880
-namespace f4m_141c64880 {
-void FUN_141c1f8c0();
-
-void FUN_141c64880(void)
+// src: PC_PDB_2019 0x141c64880
+bool NiPSysModifierCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c1f8c0();
-    return;
+    return NiSingleInterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c64880
 
 // @f4 0x141c64890
 namespace f4m_141c64890 {
@@ -1076,13 +1065,10 @@ void NiPSysModifierCtlr::SetTarget(NiObjectNET* pkTarget)
 }   // namespace f4m_141c649a0
 
 // @f4 0x141c64a10
-namespace f4m_141c64a10 {
-class NiPSysEmitterCtlr;
-
-void FUN_141c64a10(NiPSysEmitterCtlr*)
+// src: PC_PDB_2019 0x141c64a10
+void NiPSysModifierCtlr::HandleReset()
 {
 }
-}   // namespace f4m_141c64a10
 
 // @f4 0x141c64a20
 namespace f4m_141c64a20 {
@@ -1649,16 +1635,12 @@ void FUN_141c64e40(NiPSysModifier* self, NiStream* stream)
 }   // namespace f4m_141c64e40
 
 // @f4 0x141c64ee0
-namespace f4m_141c64ee0 {
-void FUN_141b94a50(void*, void*);
-void FUN_141bba1a0(void*);
-
-void FUN_141c64ee0(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141c64ee0
+void NiPSysModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50(apArg1, apArg2);
-    FUN_141bba1a0(apArg2);
+    NiObject::LinkObject(kStream);
+    kStream.GetObjectFromLinkID();
 }
-}   // namespace f4m_141c64ee0
 
 // @f4 0x141c64f10
 namespace f4m_141c64f10 {

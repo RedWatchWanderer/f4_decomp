@@ -226,16 +226,18 @@ void* hknpCharacterStateManager::FUN_1417211c0(unsigned int flags)
 }   // namespace f4m_1417211c0
 
 // @f4 0x141721220
-namespace f4m_141721220 {
-extern int DAT_145b067f0;
-extern void* DAT_145b067e8;
+class BSFixedString;
+extern const BSFixedString* DAT_145b067e8;   // AnimationVariableIDNames
+extern unsigned int DAT_145b067f0;   // NumVarIds
 
-void FUN_141721220(void* apArg1, int apArg2)
+namespace BSAnimationGraphVariableCacheNS {
+// src: PC_PDB_2019 0x141721220
+void InitSDM(const BSFixedString* aAnimationVariableIDNames, unsigned int aNumVarIds)
 {
-    DAT_145b067e8 = apArg1;
-    DAT_145b067f0 = apArg2;
+    DAT_145b067e8 = aAnimationVariableIDNames;
+    DAT_145b067f0 = aNumVarIds;
 }
-}   // namespace f4m_141721220
+}
 
 // @f4 0x141721240
 namespace f4m_141721240 {

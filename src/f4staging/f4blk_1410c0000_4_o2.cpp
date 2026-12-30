@@ -5,6 +5,10 @@
 #include "MemoryManager.h"
 #include <type_traits>
 #include <stdint.h>
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
+#include "CombatBehaviorParallel.h"
+#include "CombatBehaviorSpawnParallel.h"
 
 // @f4 0x1410c4040
 namespace f4m_1410c4040 {
@@ -630,29 +634,12 @@ extern "C" void FUN_1410c4960(Cls_1410c4960* self, Buf_1410c4960* buf)
 }   // namespace f4m_1410c4960
 
 // @f4 0x1410c49c0
-namespace f4m_1410c49c0 {
-struct Object;
-
-struct Member20_Object
+// src: PC_PDB_2019 0x1410c49c0
+void CombatBehaviorSpawnParallel::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x20];
-	Member20_Object k20;
-};
-
-void FUN_1410c4750();
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_1410c49c0(Object* apThis, unsigned __int64 auiArg1)
-{
-	FUN_1410c4750();
-	FUN_140d06e20(auiArg1, &apThis->k20, 4, 4);
+    CombatBehaviorParallel::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&uiCount, 4, 4);
 }
-}   // namespace f4m_1410c49c0
 
 // @f4 0x1410c4a00
 namespace f4m_1410c4a00 {

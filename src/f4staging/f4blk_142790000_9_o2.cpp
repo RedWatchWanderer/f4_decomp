@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSScript_LinkerProcessor.h"
 
 // @f4 0x142799000
 namespace f4m_142799000 {
@@ -371,15 +372,11 @@ Object* FUN_142799310(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_142799310
 
 // @f4 0x142799b50
-namespace f4m_142799b50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void FUN_142799b50(UnkObject* self, void* value) {
-    self->unk18 = value;
+namespace BSScript {
+// src: PC_PDB_2019 0x142799b50
+void LinkerProcessor::SetLoader(ILoader* apNewLoader)
+{
+    pLoader = apNewLoader;
 }
-}   // namespace f4m_142799b50
+}
+

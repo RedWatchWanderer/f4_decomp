@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
+#include "NiLinPosKey.h"
 
 // @f4 0x141c4f0c0
 namespace f4m_141c4f0c0 {
@@ -99,13 +100,11 @@ void FUN_141c4f370(void* apArg1)
 }   // namespace f4m_141c4f370
 
 // @f4 0x141c4f5a0
-namespace f4m_141c4f5a0 {
-// Same code as 0x14104dbb0 (matched). Original name unknown.
-float FUN_141c4f5a0()
+// src: PC_PDB_2019 0x141c4f5a0
+float NiLinPosKey::ComputeMaxCurvature(NiAnimationKey*, unsigned int)
 {
     return 0.0f;
 }
-}   // namespace f4m_141c4f5a0
 
 // @f4 0x141c4f690
 namespace f4m_141c4f690 {
@@ -165,13 +164,10 @@ void FUN_141c4f750(void)
 }   // namespace f4m_141c4f750
 
 // @f4 0x141c4f760
-namespace f4m_141c4f760 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141c4f760()
+// src: PC_PDB_2019 0x141c4f760
+void NiLinPosKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c4f760
 
 // @f4 0x141c4f770
 namespace f4m_141c4f770 {

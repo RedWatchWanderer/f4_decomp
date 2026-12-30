@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclConstraintSet.h"
 
 // @f4 0x141f78270
 namespace f4m_141f78270 {
@@ -55,14 +56,13 @@ void FUN_141f782c0(Object* apThis)
 }   // namespace f4m_141f782c0
 
 // @f4 0x141f78300
-namespace f4m_141f78300 {
-class hclConstraintSet;
+class hkReferencedObject;
 
-int FUN_141f78300(const hclConstraintSet*)
+// src: PC_PDB_2019 0x141f78300
+hkReferencedObject* hclConstraintSet::createInstanceData(const hclSimClothInstance*) const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141f78300
 
 // @f4 0x141f78310
 namespace f4m_141f78310 {
@@ -74,34 +74,23 @@ unsigned char* FUN_141f78310(const void* context, unsigned char* value)
 }   // namespace f4m_141f78310
 
 // @f4 0x141f78320
-namespace f4m_141f78320 {
-class hclConstraintSet;
-
-int FUN_141f78320(const hclConstraintSet*)
+// src: PC_PDB_2019 0x141f78320
+unsigned int hclConstraintSet::spuElfsSupported() const
 {
     return 0;
 }
-}   // namespace f4m_141f78320
 
 // @f4 0x141f78330
-namespace f4m_141f78330 {
-class hclConstraintSet;
-
-// src: RTTI (slot 7 of hclConstraintSet's vtable, shared with 13 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141f78330(hclConstraintSet* object)
+// src: PC_PDB_2019 0x141f78330
+void hclConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141f78330
 
 // @f4 0x141f78340
-namespace f4m_141f78340 {
-class hclConstraintSet;
-
-// src: RTTI (slot 8 of hclConstraintSet's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141f78340(hclConstraintSet* object)
+// src: PC_PDB_2019 0x141f78340
+void hclConstraintSet::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141f78340
 
 // @f4 0x141f78350
 namespace f4m_141f78350 {

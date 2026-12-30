@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <utility>
+#include "BSDynamicObjectQueryManager_AddFadeNodeToLightTask.h"
+#include "BSLight.h"
 
 // @f4 0x142870090
 namespace f4m_142870090 {
@@ -482,19 +484,13 @@ void FUN_142870680()
 }   // namespace f4m_142870680
 
 // @f4 0x142870690
-namespace f4m_142870690 {
-struct Object_142870690 {
-    void* first;   // 00
-    void* second;  // 08
-};
-void FUN_14285b6b0(void* first, void* second);
-
-// Calls FUN_14285b6b0 with the object's two pointers.
-void FUN_142870690(Object_142870690* object)
+namespace BSDynamicObjectQueryManager {
+// src: PC_PDB_2019 0x142870690
+void AddFadeNodeToLightTask::Execute()
 {
-    FUN_14285b6b0(object->first, object->second);
+    pLight->AddFadeNode(pFadeNode);
 }
-}   // namespace f4m_142870690
+}
 
 // @f4 0x1428706a0
 namespace f4m_1428706a0 {

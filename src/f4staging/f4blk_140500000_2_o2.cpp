@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140500000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Script.h"
 
 
 // @f4 0x140502090
@@ -1280,22 +1281,22 @@ bool Cmd_IsAnimPlaying_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }   // namespace f4m_140502c00
 
 // @f4 0x140502d80
-namespace f4m_140502d80 {
-// Always true (a trivial override).
-bool FUN_140502d80()
+// src: PC_PDB_2019 0x140502d80
+bool Script::EnableLinkedPathPointsFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140502d80
 
 // @f4 0x140502d90
-namespace f4m_140502d90 {
-// Always true (a trivial override).
-bool FUN_140502d90()
+// src: PC_PDB_2019 0x140502d90
+bool Script::DisableLinkedPathPointsFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140502d90
 
 // @f4 0x140502da0
 namespace f4m_140502da0 {

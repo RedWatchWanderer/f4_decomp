@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_GFx_ASConstString.h"
+#include "Scaleform_GFx_ASString.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_ASStringNodeHolder.h"
 
 // @f4 0x1420810c0
 namespace f4m_1420810c0 {
@@ -551,31 +555,19 @@ void AvmDisplayObj::FUN_142081360(DisplayObject* pas3obj)
 }   // namespace f4m_142081360
 
 // @f4 0x1420813c0
-namespace f4m_1420813c0 {
-struct RefTarget_1420813c0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420813c0
+void ASString::AssignNode(ASStringNode* pnode)
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t refCount;   
-};
-
-struct RefHolder_1420813c0
-{
-    RefTarget_1420813c0* target;   
-};
-
-void FUN_1421aca00(RefTarget_1420813c0* target);
-
-void FUN_1420813c0(RefHolder_1420813c0* holder, RefTarget_1420813c0* incoming)
-{
-    ++incoming->refCount;
-    RefTarget_1420813c0* previous = holder->target;
-    if (--previous->refCount == 0)
-        FUN_1421aca00(previous);
-    holder->target = incoming;
+    ++pnode->RefCount;
+    ASStringNode* previous = pNode;
+    if (--previous->RefCount == 0)
+        previous->ReleaseNode();
+    pNode = pnode;
 }
-}   // namespace f4m_1420813c0
+}
+}
 
 // @f4 0x142081400
 namespace f4m_142081400 {

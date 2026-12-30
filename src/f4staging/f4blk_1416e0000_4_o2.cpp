@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hknpBodyManager.h"
 
 // @f4 0x1416e4330
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1319,12 +1320,10 @@ void World_1416e4d20::FUN_1416e4d20()
 }   // namespace f4m_1416e4d20
 
 // @f4 0x1416e4db0
-namespace f4m_1416e4db0 {
-// Does nothing (an empty override or callback).
-void FUN_1416e4db0()
+// src: PC_PDB_2019 0x1416e4db0
+void hknpBodyManager::checkConsistency() const
 {
 }
-}   // namespace f4m_1416e4db0
 
 // @f4 0x1416e4dc0
 namespace f4m_1416e4dc0 {

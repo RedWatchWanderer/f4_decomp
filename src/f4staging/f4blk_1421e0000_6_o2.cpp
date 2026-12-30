@@ -4,6 +4,8 @@
 #include <wctype.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_ASMovieRootBase.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
 
 // @f4 0x1421e60e0
 namespace f4m_1421e60e0 {
@@ -28,28 +30,15 @@ void FUN_1421e61e0(void)
 }   // namespace f4m_1421e61e0
 
 // @f4 0x1421e61f0
-namespace f4m_1421e61f0 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421e61f0
+MovieImpl* DisplayObjectBase::GetMovieImpl() const
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-
-void* FUN_1421e61f0(Object* apArg1)
-{
-    return apArg1->m20->m10;
+    return pASRoot->pMovieImpl;
 }
-}   // namespace f4m_1421e61f0
+}
+}
 
 // @f4 0x1421e6200
 namespace f4m_1421e6200 {

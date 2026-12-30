@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include "NiCloningProcess.h"
+#include "NiPoint3.h"
 
 // @f4 0x140305000
 namespace f4m_140305000 {
@@ -129,44 +131,11 @@ uint64_t FUN_1403050a0(const Object_1403050a0* object)
 }   // namespace f4m_1403050a0
 
 // @f4 0x1403050b0
-namespace f4m_1403050b0 {
-// A record of 32-bit values; only the field at offset 0x68 is read here.
-struct ScaledRecord {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    float unk20;
-    float unk24;
-    float unk28;
-    float unk2C;
-    float unk30;
-    float unk34;
-    float unk38;
-    float unk3C;
-    float unk40;
-    float unk44;
-    float unk48;
-    float unk4C;
-    float unk50;
-    float unk54;
-    float unk58;
-    float unk5C;
-    float unk60;
-    float unk64;
-    float unk68;
-};
-
-// Returns the record's field at offset 0x68.
-float FUN_1403050b0(ScaledRecord* record)
+// src: PC_PDB_2019 0x1403050b0
+float NiCloningProcess::QScaleU()
 {
-    return record->unk68;
+    return Scale.x;
 }
-}   // namespace f4m_1403050b0
 
 // @f4 0x1403050c0
 namespace f4m_1403050c0 {

@@ -4,6 +4,11 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSRenderPass.h"
+#include "BSShaderProperty.h"
+#include "NiObjectNET.h"
+#include "NiProperty.h"
+#include "NiShadeProperty.h"
 
 // @f4 0x1427bb0a0
 namespace f4m_1427bb0a0 {
@@ -319,14 +324,11 @@ int FUN_1427bb710() { return 0; }
 }   // namespace f4m_1427bb710
 
 // @f4 0x1427bb720
-namespace f4m_1427bb720 {
-class BSShaderProperty;
-
-int FUN_1427bb720(const BSShaderProperty*)
+// src: PC_PDB_2019 0x1427bb720
+NiObject* BSShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1427bb720
 
 // @f4 0x1427bb730
 namespace f4m_1427bb730 {
@@ -395,26 +397,18 @@ void Object_1427bb7b0::FUN_1427bb7b0(void* argument)
 }   // namespace f4m_1427bb7b0
 
 // @f4 0x1427bb7c0
-namespace f4m_1427bb7c0 {
-void FUN_141bcf430();
-
-void FUN_1427bb7c0(void)
+// src: PC_PDB_2019 0x1427bb7c0
+void BSShaderProperty::LinkObject(NiStream& kStream)
 {
-    FUN_141bcf430();
-    return;
+    NiShadeProperty::LinkObject(kStream);
 }
-}   // namespace f4m_1427bb7c0
 
 // @f4 0x1427bb7d0
-namespace f4m_1427bb7d0 {
-void FUN_141bcf440();
-
-void FUN_1427bb7d0(void)
+// src: PC_PDB_2019 0x1427bb7d0
+bool BSShaderProperty::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bcf440();
-    return;
+    return NiShadeProperty::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1427bb7d0
 
 // @f4 0x1427bb7e0
 namespace f4m_1427bb7e0 {
@@ -524,14 +518,11 @@ void BSShaderProperty::FUN_1427bb7e0(NiStream& stream)
 }   // namespace f4m_1427bb7e0
 
 // @f4 0x1427bb850
-namespace f4m_1427bb850 {
-class BSShaderProperty;
-
-bool FUN_1427bb850(const BSShaderProperty*)
+// src: PC_PDB_2019 0x1427bb850
+bool BSShaderProperty::IsEqual(NiObject*)
 {
     return false;
 }
-}   // namespace f4m_1427bb850
 
 // @f4 0x1427bb860
 namespace f4m_1427bb860 {
@@ -613,15 +604,11 @@ void ShaderProperty::FUN_1427bb860(NiStream& stream, ShaderTextureData* data) {
 }   // namespace f4m_1427bb860
 
 // @f4 0x1427bb940
-namespace f4m_1427bb940 {
-void FUN_141b97e60();
-
-void FUN_1427bb940(void)
+// src: PC_PDB_2019 0x1427bb940
+void BSShaderProperty::PostLinkObject(NiStream& kStream)
 {
-    FUN_141b97e60();
-    return;
+    NiObjectNET::PostLinkObject(kStream);
 }
-}   // namespace f4m_1427bb940
 
 // @f4 0x1427bb9d0
 namespace f4m_1427bb9d0 {
@@ -671,14 +658,11 @@ extern "C" void FUN_1427bb9d0(Cls_1427bb9d0* self)
 }   // namespace f4m_1427bb9d0
 
 // @f4 0x1427bba50
-namespace f4m_1427bba50 {
-class BSShaderProperty;
-
-bool FUN_1427bba50(const BSShaderProperty*)
+// src: PC_PDB_2019 0x1427bba50
+bool BSShaderProperty::SetupGeometry(BSGeometry*)
 {
     return true;
 }
-}   // namespace f4m_1427bba50
 
 // @f4 0x1427bba60
 namespace f4m_1427bba60 {
@@ -754,19 +738,12 @@ void FUN_1427bbad0(void* owner, BSRenderPass* pass)
 }   // namespace f4m_1427bbad0
 
 // @f4 0x1427bbb40
-namespace f4m_1427bbb40 {
-struct List_1427bbb40 {
-    void* head;
-};
-void FUN_14287d590(void* node, void* head);
-
-// Links the node in front of the head and makes it the head.
-void FUN_1427bbb40(List_1427bbb40* list, void* node)
+// src: PC_PDB_2019 0x1427bbb40
+void BSShaderProperty::RenderPassArray::AddHead(BSRenderPass* apPass)
 {
-    FUN_14287d590(node, list->head);
-    list->head = node;
+    apPass->SetNext(pPassList);
+    pPassList = apPass;
 }
-}   // namespace f4m_1427bbb40
 
 // @f4 0x1427bbc80
 namespace f4m_1427bbc80 {
@@ -837,21 +814,17 @@ Node_1427bbd00* FUN_1427bbd00(Node_1427bbd00** head, void** slot)
 }   // namespace f4m_1427bbd00
 
 // @f4 0x1427bbd70
-namespace f4m_1427bbd70 {
-class BSShaderProperty;
-
-int FUN_1427bbd70(const BSShaderProperty*)
+// src: PC_PDB_2019 0x1427bbd70
+BSShaderProperty::RenderPassArray* BSShaderProperty::GetRenderPasses_ShadowMapOrMask(
+    BSGeometry*, unsigned int, BSShaderAccumulator*)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1427bbd70
 
 // @f4 0x1427bbd80
-namespace f4m_1427bbd80 {
-class BSShaderProperty;
-
-int FUN_1427bbd80(const BSShaderProperty*)
+// src: PC_PDB_2019 0x1427bbd80
+BSShaderProperty::RenderPassArray* BSShaderProperty::GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1427bbd80
+

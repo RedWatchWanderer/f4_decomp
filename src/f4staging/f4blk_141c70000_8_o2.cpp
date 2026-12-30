@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiPSysModifier.h"
+#include "NiPSysRotationModifier.h"
+#include "NiPSysSpawnModifier.h"
 
 // @f4 0x141c780d0
 namespace f4m_141c780d0 {
@@ -146,26 +149,18 @@ void NiPSysRotationModifier::LoadBinary(NiStream* stream)
 }   // namespace f4m_141c78130
 
 // @f4 0x141c78250
-namespace f4m_141c78250 {
-void FUN_141c64ee0();
-
-void FUN_141c78250(void)
+// src: PC_PDB_2019 0x141c78250
+void NiPSysRotationModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c78250
 
 // @f4 0x141c78260
-namespace f4m_141c78260 {
-void FUN_141c64f10();
-
-void FUN_141c78260(void)
+// src: PC_PDB_2019 0x141c78260
+bool NiPSysRotationModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c78260
 
 // @f4 0x141c78270
 namespace f4m_141c78270 {
@@ -484,16 +479,13 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }   // namespace f4m_141c78bd0
 
 // @f4 0x141c78c30
-namespace f4m_141c78c30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c78420();
-
-void FUN_141c78c30(void)
+namespace CreateNS_NiPSysRotationModifier {
+// src: PC_PDB_2019 0x141c78c30
+NiObject* Create()
 {
-    FUN_141c78420();
-    return;
+    return NiPSysRotationModifier::CreateObject();
 }
-}   // namespace f4m_141c78c30
+}
 
 // @f4 0x141c78c50
 namespace f4m_141c78c50 {
@@ -653,26 +645,18 @@ void FUN_141c78e50(NiPSysSpawnModifier* self, NiStream* stream)
 }   // namespace f4m_141c78e50
 
 // @f4 0x141c78f70
-namespace f4m_141c78f70 {
-void FUN_141c64ee0();
-
-void FUN_141c78f70(void)
+// src: PC_PDB_2019 0x141c78f70
+void NiPSysSpawnModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c78f70
 
 // @f4 0x141c78f80
-namespace f4m_141c78f80 {
-void FUN_141c64f10();
-
-void FUN_141c78f80(void)
+// src: PC_PDB_2019 0x141c78f80
+bool NiPSysSpawnModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c78f80
 
 // @f4 0x141c78f90
 namespace f4m_141c78f90 {

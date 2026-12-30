@@ -4,16 +4,13 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "CookingMenu.h"
 
 // @f4 0x140b11000
-namespace f4m_140b11000 {
-class CookingMenu;
-
-// src: RTTI (slot 32 of CookingMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b11000(CookingMenu* object)
+// src: PC_PDB_2019 0x140b11000
+void CookingMenu::BuildPossibleModList(TESBoundObject*)
 {
 }
-}   // namespace f4m_140b11000
 
 // @f4 0x140b11010
 namespace f4m_140b11010 {
@@ -84,14 +81,11 @@ void FUN_140b11010(CookingMenuView* menu)
 }   // namespace f4m_140b11010
 
 // @f4 0x140b11080
-namespace f4m_140b11080 {
-class CookingMenu;
-
-bool FUN_140b11080(const CookingMenu*)
+// src: PC_PDB_2019 0x140b11080
+bool CookingMenu::GetIsValidInventoryItem(const BGSInventoryItem&, unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_140b11080
 
 // @f4 0x140b11090
 namespace f4m_140b11090 {

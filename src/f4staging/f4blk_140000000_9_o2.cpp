@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
+#include "BGSAIWorldLocationPrimitive.h"
 
 // @f4 0x140009230
 namespace f4m_140009230 {
@@ -28,15 +29,14 @@ Handle_140009230 Object_140009230::FUN_140009230()
 }   // namespace f4m_140009230
 
 // @f4 0x140009240
-namespace f4m_140009240 {
-extern float DAT_14371c308, DAT_1436cb314;
+extern const float DAT_1436cb314;   // DEG_TO_RAD
+extern float DAT_14371c308;   // the value of the setting fDefaultAngleTolerance
 
-// Angle tolerance in radians, from a base value the base class stores in degrees.
-float FUN_140009240()
+// src: PC_PDB_2019 0x140009240
+float BGSAIWorldLocationPrimitive::GetPathingOrientAtEndTolerance() const
 {
     return (DAT_1436cb314 * DAT_14371c308);
 }
-}   // namespace f4m_140009240
 
 // @f4 0x140009260
 namespace f4m_140009260 {
@@ -218,22 +218,18 @@ bool BGSAIWorldLocationPrimitive::IsValid() const
 }   // namespace f4m_140009330
 
 // @f4 0x1400093c0
-namespace f4m_1400093c0 {
-// Always false (a trivial override).
-bool FUN_1400093c0()
+// src: PC_PDB_2019 0x1400093c0
+bool BGSAIWorldLocationPrimitive::IsSpherical() const
 {
     return false;
 }
-}   // namespace f4m_1400093c0
 
 // @f4 0x1400093d0
-namespace f4m_1400093d0 {
-// Always reports true; BGSAIWorldLocationPrimitive virtual slot 14.
-bool FUN_1400093d0()
+// src: PC_PDB_2019 0x1400093d0
+bool BGSAIWorldLocationPrimitive::GetPreferSoftPathing() const
 {
-	return true;
+    return true;
 }
-}   // namespace f4m_1400093d0
 
 // @f4 0x140009510
 namespace f4m_140009510 {
@@ -250,15 +246,11 @@ void FUN_140009f10_wrapper(uint8_t* self, void* context)
 }   // namespace f4m_140009510
 
 // @f4 0x140009560
-namespace f4m_140009560 {
-extern "C" void FUN_1400095c0(void* self);
-
 // src: PC_PDB_2019 0x140009560
-void FUN_140009560(void* self, void* aBuffer)
+void BGSAIWorldLocationPrimitive::InitLoadGame(BGSLoadFormBuffer*)
 {
-    FUN_1400095c0(self);
+    Setup();
 }
-}   // namespace f4m_140009560
 
 // @f4 0x140009570
 namespace f4m_140009570 {

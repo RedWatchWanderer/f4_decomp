@@ -3,20 +3,14 @@
 #include "f4_common.h"
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "hkMultiThreadCheck.h"
 
 // @f4 0x14175b010
-namespace f4m_14175b010 {
-struct UnkObject_14175b010 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint16_t flags;   
-};
-
-void FUN_14175b010(UnkObject_14175b010* obj)
+// src: PC_PDB_2019 0x14175b010
+void hkMultiThreadCheck::reenableChecks()
 {
-    obj->flags &= 0x7fff;
+    m_markCount &= 0x7fff;
 }
-}   // namespace f4m_14175b010
 
 // @f4 0x14175b020
 namespace f4m_14175b020 {

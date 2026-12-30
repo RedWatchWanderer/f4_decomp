@@ -7,6 +7,9 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSSpinLock.h"
+#include "BGSDirectionalAmbientLightingColors.h"
+#include "NiNode.h"
+#include "TESFile.h"
 
 // @f4 0x14018b0d0
 namespace f4m_14018b0d0 {
@@ -170,24 +173,18 @@ unsigned char FUN_14018b380(void* self, void* a2)
 }   // namespace f4m_14018b380
 
 // @f4 0x14018b390
-namespace f4m_14018b390 {
-class BGSDecalNode;
-
-BGSDecalNode* FUN_14018b390(BGSDecalNode* self)
+// src: PC_PDB_2019 0x14018b390
+NiNode* NiNode::IsNode()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_14018b390
 
 // @f4 0x14018b3a0
-namespace f4m_14018b3a0 {
-class BGSDecalNode;
-
-BGSDecalNode* FUN_14018b3a0(BGSDecalNode* self)
+// src: PC_PDB_2019 0x14018b3a0
+const NiNode* NiNode::IsNode() const
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_14018b3a0
 
 // @f4 0x14018b3b0
 namespace f4m_14018b3b0 {
@@ -283,14 +280,11 @@ uint64_t * FUN_14018b4c0(uint64_t *argument1)
 }   // namespace f4m_14018b4c0
 
 // @f4 0x14018b4f0
-namespace f4m_14018b4f0 {
-void FUN_1401317f0(void*, void*, int);
-
-void FUN_14018b4f0(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x14018b4f0
+void BGSDirectionalAmbientLightingColors::Load(TESFile* apFile)
 {
-    FUN_1401317f0(apArg2, apArg1, 0x20);
+    apFile->GetChunkData(this, 0x20);
 }
-}   // namespace f4m_14018b4f0
 
 // @f4 0x14018b510
 namespace f4m_14018b510 {

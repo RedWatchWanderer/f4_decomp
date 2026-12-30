@@ -2,50 +2,32 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
+#include "BGSSceneActionNPCResponseDialogue.h"
 
 // @f4 0x1402c36c0
-namespace f4m_1402c36c0 {
-void FUN_1405977c0();
-
-void FUN_1402c36c0(void)
+// src: PC_PDB_2019 0x1402c36c0
+void BGSSceneActionNPCResponseDialogue::LoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_1405977c0();
-    return;
+    BGSSceneAction::LoadGame(apParentScene, apLoadGameBuffer);
 }
-}   // namespace f4m_1402c36c0
 
 // @f4 0x1402c36d0
-namespace f4m_1402c36d0 {
-void FUN_140597830();
-
-void FUN_1402c36d0(void)
+// src: PC_PDB_2019 0x1402c36d0
+void BGSSceneActionNPCResponseDialogue::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    FUN_140597830();
-    return;
+    BGSSceneAction::SaveGame(apSaveGameBuffer);
 }
-}   // namespace f4m_1402c36d0
 
 // @f4 0x1402c36e0
-namespace f4m_1402c36e0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1402c36e0
+void BGSSceneActionNPCResponseDialogue::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-	char pad00[0x10];
-	unsigned int u10;
-	char pad14[0x74];
-	unsigned __int64 u88;
-};
-
-void FUN_1405978d0();
-
-void FUN_1402c36e0(Object* apThis)
-{
-	apThis->u10 = apThis->u10 & 0xffffbfff;
-	apThis->u88 = 0;
-	FUN_1405978d0();
+    iFlags = iFlags & 0xffffbfff;
+    pCurrentTopic = NULL;
+    BGSSceneAction::Revert(apLoadGameBuffer);
 }
-}   // namespace f4m_1402c36e0
 
 // @f4 0x1402c3ac0
 namespace f4m_1402c3ac0 {

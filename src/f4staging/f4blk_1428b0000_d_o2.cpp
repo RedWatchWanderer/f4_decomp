@@ -2,17 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSMeshLODTriShape.h"
+#include "BSTriShape.h"
 
 // @f4 0x1428bd020
-namespace f4m_1428bd020 {
-void FUN_141bb6510();
-
-void FUN_1428bd020(void)
+// src: PC_PDB_2019 0x1428bd020
+bool BSMeshLODTriShape::IsEqual(NiObject* pkObject)
 {
-    FUN_141bb6510();
-    return;
+    return BSTriShape::IsEqual(pkObject);
 }
-}   // namespace f4m_1428bd020
 
 // @f4 0x1428bd030
 namespace f4m_1428bd030 {
@@ -175,15 +173,11 @@ unsigned int BSMeshLODTriShape::GetStartIndex(unsigned int aLodLevel) const
 }   // namespace f4m_1428bd160
 
 // @f4 0x1428bd1f0
-namespace f4m_1428bd1f0 {
-void FUN_1428bd270();
-
-void FUN_1428bd1f0(void)
+// src: PC_PDB_2019 0x1428bd1f0
+unsigned int BSMeshLODTriShape::GetRenderableTris(unsigned int auiLODMode)
 {
-    FUN_1428bd270();
-    return;
+    return GetNumPrimitivesAtLodMode(auiLODMode);
 }
-}   // namespace f4m_1428bd1f0
 
 // @f4 0x1428bd200
 namespace f4m_1428bd200 {
@@ -228,16 +222,13 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMod
 }   // namespace f4m_1428bd270
 
 // @f4 0x1428bd3d0
-namespace f4m_1428bd3d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1428bd030();
-
-void FUN_1428bd3d0(void)
+namespace CreateNS_BSMeshLODTriShape {
+// src: PC_PDB_2019 0x1428bd3d0
+NiObject* Create()
 {
-    FUN_1428bd030();
-    return;
+    return BSMeshLODTriShape::CreateObject();
 }
-}   // namespace f4m_1428bd3d0
+}
 
 // @f4 0x1428bd3f0
 namespace f4m_1428bd3f0 {
@@ -630,48 +621,52 @@ ShaderMacro* FUN_1428bd7f0(unsigned flags, ShaderMacro* macros)
 }   // namespace f4m_1428bd7f0
 
 // @f4 0x1428bda90
-namespace f4m_1428bda90 {
-uint32_t FUN_1428bda90(uint32_t value)
+namespace BSLightingShaderMacros {
+// src: PC_PDB_2019 0x1428bda90
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value & 0x3f0f;
+    return auiID & 0x3f0f;
 }
-}   // namespace f4m_1428bda90
+}
 
 // @f4 0x1428bdaa0
-namespace f4m_1428bdaa0 {
-uint32_t FUN_1428bdaa0(uint32_t value)
+namespace BSLightingShaderMacros {
+// src: PC_PDB_2019 0x1428bdaa0
+unsigned int GetHullShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_1428bdaa0
+}
 
 // @f4 0x1428bdab0
-namespace f4m_1428bdab0 {
-int FUN_1428bdab0(int value)
+namespace BSLightingShaderMacros {
+// src: PC_PDB_2019 0x1428bdab0
+unsigned int GetDomainShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_1428bdab0
+}
 
 // @f4 0x1428bdac0
-namespace f4m_1428bdac0 {
-// Reasoned: sets flag 1, and clears flag 2 unless flag 4 is set.
-uint32_t FUN_1428bdac0(uint32_t flags)
+namespace BSLightingShaderMacros {
+// src: PC_PDB_2019 0x1428bdac0
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    if (!(flags & 4))
-        flags &= ~2u;
-    flags |= 1;
-    return flags;
+    if (!(auiID & 4))
+        auiID &= ~2u;
+    auiID |= 1;
+    return auiID;
 }
-}   // namespace f4m_1428bdac0
+}
 
 // @f4 0x1428bdae0
-namespace f4m_1428bdae0 {
-uint32_t FUN_1428bdae0(uint32_t value)
+namespace BSLightingShaderMacros {
+// src: PC_PDB_2019 0x1428bdae0
+unsigned int GetBaseID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_1428bdae0
+}
 
 // @f4 0x1428bdaf0
 namespace f4m_1428bdaf0 {

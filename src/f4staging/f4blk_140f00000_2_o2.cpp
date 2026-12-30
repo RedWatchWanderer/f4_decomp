@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "Procedure.h"
 
 // @f4 0x140f023a0
 namespace f4m_140f023a0 {
@@ -464,17 +465,15 @@ bool FUN_140f02ba0(PointerArray_140f02ba0* array, uint32_t count)
 }   // namespace f4m_140f02ba0
 
 // @f4 0x140f02c80
-namespace f4m_140f02c80 {
-extern const int8_t DAT_143797758[]; // a per-kind table (52 entries)
+extern const int8_t DAT_143797758[];   // ProcedureCount
 
-// Reasoned: the table entry for a kind, or -1 out of range.
-int32_t FUN_140f02c80(int32_t kind)
+// src: PC_PDB_2019 0x140f02c80
+int Procedure::GetProcedureCount(PACKAGE_PROCEDURE_TYPE aetype)
 {
-    if ((uint32_t)kind <= 0x33)
-        return DAT_143797758[kind];
+    if ((uint32_t)aetype <= 0x33)
+        return DAT_143797758[aetype];
     return -1;
 }
-}   // namespace f4m_140f02c80
 
 // @f4 0x140f02ca0
 namespace f4m_140f02ca0 {

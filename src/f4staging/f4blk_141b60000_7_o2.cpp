@@ -7,6 +7,9 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "BSListenSocket.h"
+#include "BSSearchPath.h"
+#include "BSSocket.h"
 
 // @f4 0x141b67020
 namespace f4m_141b67020 {
@@ -216,14 +219,11 @@ bool FUN_141b67250(Lookup_141b67250* lookup, char* destination)
 }   // namespace f4m_141b67250
 
 // @f4 0x141b67290
-namespace f4m_141b67290 {
-class BSSearchPath;
-
-bool FUN_141b67290(const BSSearchPath*)
+// src: PC_PDB_2019 0x141b67290
+bool BSSearchPath::Access(char*)
 {
     return true;
 }
-}   // namespace f4m_141b67290
 
 // @f4 0x141b672a0
 namespace f4m_141b672a0 {
@@ -623,18 +623,13 @@ uint64_t FUN_141b67820(uint64_t arg1, uint64_t arg2, uint16_t arg3, uint32_t arg
 }   // namespace f4m_141b67820
 
 // @f4 0x141b678a0
-namespace f4m_141b678a0 {
-void FUN_141b67100(void*);
-void FUN_141b679a0(void*);
-void FUN_141b67140(void*);
-
-void FUN_141b678a0(void* object)
+// src: PC_PDB_2019 0x141b678a0
+void BSListenSocket::Renew()
 {
-    FUN_141b67100(object);
-    FUN_141b67140(object);
-    FUN_141b679a0(object);
+    Disconnect();
+    Close();
+    Initialize();
 }
-}   // namespace f4m_141b678a0
 
 // @f4 0x141b678d0
 namespace f4m_141b678d0 {

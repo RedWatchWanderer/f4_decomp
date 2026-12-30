@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1428c0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPSysLODModifier.h"
+#include "BSPSysSimpleColorModifier.h"
+#include "NiPSysModifier.h"
 
 
 // @f4 0x1428c7080
@@ -385,16 +388,13 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 }   // namespace f4m_1428c7520
 
 // @f4 0x1428c7960
-namespace f4m_1428c7960 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1428c6fb0();
-
-void FUN_1428c7960(void)
+namespace CreateNS_BSPSysSimpleColorModifier {
+// src: PC_PDB_2019 0x1428c7960
+NiObject* Create()
 {
-    FUN_1428c6fb0();
-    return;
+    return BSPSysSimpleColorModifier::CreateObject();
 }
-}   // namespace f4m_1428c7960
+}
 
 // @f4 0x1428c7970
 namespace f4m_1428c7970 {
@@ -664,26 +664,18 @@ void LoadBinary(BSPSysLODModifierLoadView* object, PairStream& stream)
 }   // namespace f4m_1428c7c50
 
 // @f4 0x1428c7d00
-namespace f4m_1428c7d00 {
-void FUN_141c64ee0();
-
-void FUN_1428c7d00(void)
+// src: PC_PDB_2019 0x1428c7d00
+void BSPSysLODModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_1428c7d00
 
 // @f4 0x1428c7d10
-namespace f4m_1428c7d10 {
-void FUN_141c64f10();
-
-void FUN_1428c7d10(void)
+// src: PC_PDB_2019 0x1428c7d10
+bool BSPSysLODModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c7d10
 
 // @f4 0x1428c7d20
 namespace f4m_1428c7d20 {

@@ -162,95 +162,101 @@ int32_t FUN_140ec7530_Functor::FUN_140ec7530(FUN_140ec7530_Target* target)
 
 // @f4 0x140ec76a0
 namespace f4m_140ec76a0 {
-// addr: 0x140ec76a0
-// src: public symbol PC_PDB_2019 0x140ec76a0
-// PerkUtilities::GatherHighlightObjects(arHighlightObjectArena)
-
-struct Actor_140ec76a0;
-struct TESObjectREFR_140ec76a0;
-struct BSTObjectArenaScrapAlloc_140ec76a0;
+class Actor;
+class TESObjectREFR;
+struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Alloc, uint32_t N>
-struct BSTObjectArena_140ec76a0
+class BSTObjectArena
 {
 };
 
-typedef BSTObjectArena_140ec76a0<TESObjectREFR_140ec76a0*, BSTObjectArenaScrapAlloc_140ec76a0, 32> HighlightArena_140ec76a0;
+typedef BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> HighlightArena;
 
-// BGSEntryPoint::HandleEntryPoint
-void FUN_140560d00(uint32_t entryPoint, Actor_140ec76a0* actor, float* outValue) throw();
-
-struct BSReadWriteLock_140ec76a0
+class BGSEntryPoint
 {
-    void FUN_141b10930() throw();   // LockForRead
-    void FUN_141b10bf0() throw();   // UnlockRead
-    uint32_t data[4];
-};
-
-struct BSAutoReadLock_140ec76a0
-{
-    explicit BSAutoReadLock_140ec76a0(BSReadWriteLock_140ec76a0* l) throw() : lock(l) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock_140ec76a0() throw() { if (lock) lock->FUN_141b10bf0(); }
-    BSReadWriteLock_140ec76a0* lock;
-};
-
-struct GatherFunctor_140ec76a0
-{
-    float* pDistance;
-    HighlightArena_140ec76a0* pArena;
-};
-
-struct GatherFunctorRef_140ec76a0
-{
-    GatherFunctor_140ec76a0* pFunctor;
-};
-
-struct HighlightMapA_140ec76a0
-{
-    char pad[0x98];
-};
-
-struct HighlightMapB_140ec76a0
-{
-    char pad[0x98];
-};
-
-void FUN_140ed0610(HighlightMapA_140ec76a0* map, GatherFunctorRef_140ec76a0* functor) throw();
-void FUN_140ed03f0(HighlightMapB_140ec76a0* map, GatherFunctorRef_140ec76a0* functor) throw();
-
-struct LockedMapA_140ec76a0
-{
-    BSReadWriteLock_140ec76a0 lock;
-    HighlightMapA_140ec76a0 map;
-
-    void ForEach(GatherFunctor_140ec76a0& f)
+public:
+    enum ENTRY_POINT : int
     {
-        BSAutoReadLock_140ec76a0 guard(&lock);
-        GatherFunctorRef_140ec76a0 ref = { &f };
+        GET_COMPONENT_RADAR_DISTANCE = 0x84
+    };
+
+    static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...) throw();
+};
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead() throw();
+    void UnlockRead() throw();
+    unsigned int uiWriterThread;
+    uint32_t pad04[3];
+};
+
+struct BSAutoReadLock
+{
+    explicit BSAutoReadLock(BSReadWriteLock* l) throw() : lock(l) { lock->LockForRead(); }
+    ~BSAutoReadLock() throw() { if (lock) lock->UnlockRead(); }
+    BSReadWriteLock* lock;
+};
+
+struct GatherFunctor
+{
+    float* fcomponentRadarDistance;
+    HighlightArena* arHighlightObjectArena;
+};
+
+struct GatherFunctorRef
+{
+    GatherFunctor* pFunctor;
+};
+
+struct HighlightMapA
+{
+    char pad[0x98];
+};
+
+struct HighlightMapB
+{
+    char pad[0x98];
+};
+
+void FUN_140ed0610(HighlightMapA* map, GatherFunctorRef* functor) throw();
+void FUN_140ed03f0(HighlightMapB* map, GatherFunctorRef* functor) throw();
+
+struct LoadedReferenceMapA
+{
+    BSReadWriteLock lock;
+    HighlightMapA map;
+
+    void ForEach(GatherFunctor& f)
+    {
+        BSAutoReadLock guard(&lock);
+        GatherFunctorRef ref = { &f };
         FUN_140ed0610(&map, &ref);
     }
 };
 
-struct LockedMapB_140ec76a0
+struct LoadedReferenceMapB
 {
-    BSReadWriteLock_140ec76a0 lock;
-    HighlightMapB_140ec76a0 map;
+    BSReadWriteLock lock;
+    HighlightMapB map;
 
-    void ForEach(GatherFunctor_140ec76a0& f)
+    void ForEach(GatherFunctor& f)
     {
-        BSAutoReadLock_140ec76a0 guard(&lock);
-        GatherFunctorRef_140ec76a0 ref = { &f };
+        BSAutoReadLock guard(&lock);
+        GatherFunctorRef ref = { &f };
         FUN_140ed03f0(&map, &ref);
     }
 };
 
-struct HighlightManager_140ec76a0
+struct BGSLoadedReferenceCollection
 {
-    LockedMapA_140ec76a0 mapA;
-    LockedMapB_140ec76a0 mapB;
+    LoadedReferenceMapA ItemsMap;
+    LoadedReferenceMapB ContainersMap;
 };
 
-struct BSTHashMapBase_140ec76a0
+struct BSTHashMapBase
 {
     uint32_t pad00;
     uint32_t pad04;
@@ -264,34 +270,35 @@ struct BSTHashMapBase_140ec76a0
     uint32_t size() const { return capacity - freeCount; }
 };
 
-struct PlayerCharacterGlobals_140ec76a0
+struct FavoritesManager
 {
     char pad00[0x180];
-    BSTHashMapBase_140ec76a0 map;
+    BSTHashMapBase FavoritedComponents;
 };
 
-extern Actor_140ec76a0* DAT_145aa4388;
-extern PlayerCharacterGlobals_140ec76a0* DAT_145a5fc90;
-extern HighlightManager_140ec76a0* DAT_1459d64c8;
+extern Actor* DAT_145aa4388;
+extern FavoritesManager* DAT_145a5fc90;
+extern BGSLoadedReferenceCollection* DAT_1459d64c8;
 
-struct PerkUtilities_140ec76a0
+namespace PerkUtilities
 {
-    static void FUN_140ec76a0(HighlightArena_140ec76a0& arHighlightObjectArena);   // GatherHighlightObjects
-};
+void GatherHighlightObjects(HighlightArena& arHighlightObjectArena);
+}
 
-void PerkUtilities_140ec76a0::FUN_140ec76a0(HighlightArena_140ec76a0& arHighlightObjectArena)
+// src: PC_PDB_2019 0x140ec76a0
+void PerkUtilities::GatherHighlightObjects(HighlightArena& arHighlightObjectArena)
 {
     float fcomponentRadarDistance = 0.0f;
-    FUN_140560d00(0x84, DAT_145aa4388, &fcomponentRadarDistance);
-    if (fcomponentRadarDistance > 0.0f && DAT_145a5fc90->map.size() != 0)
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::GET_COMPONENT_RADAR_DISTANCE, DAT_145aa4388, &fcomponentRadarDistance);
+    if (fcomponentRadarDistance > 0.0f && DAT_145a5fc90->FavoritedComponents.size() != 0)
     {
         {
-            GatherFunctor_140ec76a0 f = { &fcomponentRadarDistance, &arHighlightObjectArena };
-            DAT_1459d64c8->mapA.ForEach(f);
+            GatherFunctor f = { &fcomponentRadarDistance, &arHighlightObjectArena };
+            DAT_1459d64c8->ItemsMap.ForEach(f);
         }
         {
-            GatherFunctor_140ec76a0 f = { &fcomponentRadarDistance, &arHighlightObjectArena };
-            DAT_1459d64c8->mapB.ForEach(f);
+            GatherFunctor f = { &fcomponentRadarDistance, &arHighlightObjectArena };
+            DAT_1459d64c8->ContainersMap.ForEach(f);
         }
     }
 }
@@ -435,47 +442,58 @@ int FUN_140ec7930(Holder* a1, void** a2) {
 
 // @f4 0x140ec79f0
 namespace f4m_140ec79f0 {
-extern unsigned __int64 DAT_1458d0898;
-unsigned __int64 FUN_14204c870();
-unsigned char FUN_142042160(unsigned __int64, unsigned __int64);
-unsigned __int64 FUN_14204b130();
-unsigned __int64 FUN_14204abf0();
-unsigned __int64 FUN_14204beb0();
-unsigned char FUN_1401ef270();
 
-unsigned char FUN_140ec79f0()
+class BSFixedString;
+
+class UI
 {
-	unsigned __int64 v0 = DAT_1458d0898;
-	unsigned __int64 r0 = FUN_14204c870();
-	unsigned char r1 = FUN_142042160(v0, r0);
-	if (!(unsigned char)r1)
-	{
-	unsigned __int64 v1 = DAT_1458d0898;
-	unsigned __int64 r2 = FUN_14204b130();
-	unsigned char r3 = FUN_142042160(v1, r2);
-	if (!(unsigned char)r3)
-	{
-	unsigned __int64 v2 = DAT_1458d0898;
-	unsigned __int64 r4 = FUN_14204abf0();
-	unsigned char r5 = FUN_142042160(v2, r4);
-	if (!(unsigned char)r5)
-	{
-	unsigned __int64 v3 = DAT_1458d0898;
-	unsigned __int64 r6 = FUN_14204beb0();
-	unsigned char r7 = FUN_142042160(v3, r6);
-	if (!(unsigned char)r7)
-	{
-	unsigned char r8 = FUN_1401ef270();
-	if (!(unsigned char)r8)
-	{
-	return 1;
-	}
-	}
-	}
-	}
-	}
-	return 0;
+public:
+	bool GetMenuOpen(const BSFixedString& aMenuName);
+};
+
+extern UI* DAT_1458d0898;
+
+namespace InterfaceStrings {
+const BSFixedString& QVATSMenu();
+const BSFixedString& QExamineMenu();
+const BSFixedString& QCookingMenu();
+const BSFixedString& QPowerArmorModMenu();
 }
+
+namespace Workshop {
+bool QEnabled();
+}
+
+namespace PerkUtilities {
+bool CanHighlightObjects();
+}
+
+// src: PC_PDB_2019 0x140ec79f0
+bool PerkUtilities::CanHighlightObjects()
+{
+	UI* ui = DAT_1458d0898;
+	if (!ui->GetMenuOpen(InterfaceStrings::QVATSMenu()))
+	{
+		ui = DAT_1458d0898;
+		if (!ui->GetMenuOpen(InterfaceStrings::QExamineMenu()))
+		{
+			ui = DAT_1458d0898;
+			if (!ui->GetMenuOpen(InterfaceStrings::QCookingMenu()))
+			{
+				ui = DAT_1458d0898;
+				if (!ui->GetMenuOpen(InterfaceStrings::QPowerArmorModMenu()))
+				{
+					if (!Workshop::QEnabled())
+					{
+						return true;
+					}
+				}
+			}
+		}
+	}
+	return false;
+}
+
 }   // namespace f4m_140ec79f0
 
 // @f4 0x140ec7a90

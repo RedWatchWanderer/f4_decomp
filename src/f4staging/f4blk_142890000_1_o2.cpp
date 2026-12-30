@@ -4,16 +4,17 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "BSShader.h"
 
 // @f4 0x1428911d0
-namespace f4m_1428911d0 {
-extern void* DAT_146732e08;
+class NiSkinInstance;
+extern NiSkinInstance* DAT_146732e08;   // pCurrentSkinInstance
 
-void FUN_1428911d0()
+// src: PC_PDB_2019 0x1428911d0
+void BSShader::InvalidateSkinInstance()
 {
-    DAT_146732e08 = 0;
+    DAT_146732e08 = NULL;
 }
-}   // namespace f4m_1428911d0
 
 // @f4 0x1428911f0
 namespace f4m_1428911f0 {
@@ -184,15 +185,11 @@ void *BSShader::BuildCommandBuffer(BuildCommandBufferParam &aParam) {
 }   // namespace f4m_1428911f0
 
 // @f4 0x142891430
-namespace f4m_142891430 {
-void FUN_142891bf0();
-
-void FUN_142891430(void)
+// src: PC_PDB_2019 0x142891430
+void BSShader::ReloadShaders(bool)
 {
-    FUN_142891bf0();
-    return;
+    DeleteShaders();
 }
-}   // namespace f4m_142891430
 
 // @f4 0x142891440
 namespace f4m_142891440 {

@@ -3,66 +3,67 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "hkaMirroredSkeleton.h"
+#include "hkbEventPayloadList.h"
+#include "hkbNamedEventPayload.h"
+#include "hkbNamedIntEventPayload.h"
+#include "hkbNamedRealEventPayload.h"
+#include "hkbNamedStringEventPayload.h"
+#include "hkbStringEventPayload.h"
 
 // @f4 0x141986080
-namespace f4m_141986080 {
-extern unsigned char DAT_145b082b0[];
+extern const hkClass DAT_145b082b0;   // hkbStringEventPayloadClass
 
-void* FUN_141986080()
+// src: PC_PDB_2019 0x141986080
+const hkClass& hkbStringEventPayload::staticClass()
 {
     return DAT_145b082b0;
 }
-}   // namespace f4m_141986080
 
 // @f4 0x141986090
-namespace f4m_141986090 {
-extern unsigned char DAT_145b08030[];
+extern const hkClass DAT_145b08030;   // hkbNamedEventPayloadClass
 
-void* FUN_141986090()
+// src: PC_PDB_2019 0x141986090
+const hkClass& hkbNamedEventPayload::staticClass()
 {
     return DAT_145b08030;
 }
-}   // namespace f4m_141986090
 
 // @f4 0x1419860a0
-namespace f4m_1419860a0 {
-extern unsigned char DAT_145b08130[];
+extern const hkClass DAT_145b08130;   // hkbNamedRealEventPayloadClass
 
-void* FUN_1419860a0()
+// src: PC_PDB_2019 0x1419860a0
+const hkClass& hkbNamedRealEventPayload::staticClass()
 {
     return DAT_145b08130;
 }
-}   // namespace f4m_1419860a0
 
 // @f4 0x1419860b0
-namespace f4m_1419860b0 {
-extern unsigned char DAT_145b080b0[];
+extern const hkClass DAT_145b080b0;   // hkbNamedIntEventPayloadClass
 
-void* FUN_1419860b0()
+// src: PC_PDB_2019 0x1419860b0
+const hkClass& hkbNamedIntEventPayload::staticClass()
 {
     return DAT_145b080b0;
 }
-}   // namespace f4m_1419860b0
 
 // @f4 0x1419860c0
-namespace f4m_1419860c0 {
-extern unsigned char DAT_145b081b0[];
+extern const hkClass DAT_145b081b0;   // hkbNamedStringEventPayloadClass
 
-void* FUN_1419860c0()
+// src: PC_PDB_2019 0x1419860c0
+const hkClass& hkbNamedStringEventPayload::staticClass()
 {
     return DAT_145b081b0;
 }
-}   // namespace f4m_1419860c0
 
 // @f4 0x1419860d0
-namespace f4m_1419860d0 {
-extern unsigned char DAT_145b07f30[];
+extern const hkClass DAT_145b07f30;   // hkbEventPayloadListClass
 
-void* FUN_1419860d0()
+// src: PC_PDB_2019 0x1419860d0
+const hkClass& hkbEventPayloadList::staticClass()
 {
     return DAT_145b07f30;
 }
-}   // namespace f4m_1419860d0
 
 // @f4 0x1419860e0
 namespace f4m_1419860e0 {
@@ -1320,11 +1321,9 @@ void FUN_141986d50(uint64_t *argument1)
 }   // namespace f4m_141986d50
 
 // @f4 0x141986e20
-namespace f4m_141986e20 {
-void FUN_141986e40(void*, void*, int, unsigned char);
-
-void FUN_141986e20(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141986e20
+void hkaMirroredSkeleton::mirrorExtractedMotion(hkQsTransformf& qInOut) const
 {
-    FUN_141986e40(apArg1, apArg2, 0, 1);
+    mirrorPairedBone(qInOut, 0, true);
 }
-}   // namespace f4m_141986e20
+

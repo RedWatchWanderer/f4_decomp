@@ -1,14 +1,36 @@
 // src/f4staging/f4blk_1422d0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_DICommand.h"
+#include "Scaleform_Render_DICommand_Clear.h"
+#include "Scaleform_Render_DICommand_Compare.h"
+#include "Scaleform_Render_DICommand_CopyChannel.h"
+#include "Scaleform_Render_DICommand_CopyPixels.h"
+#include "Scaleform_Render_DICommand_FillRect.h"
+#include "Scaleform_Render_DICommand_FloodFill.h"
+#include "Scaleform_Render_DICommand_Histogram.h"
+#include "Scaleform_Render_DICommand_HitTest.h"
+#include "Scaleform_Render_DICommand_Merge.h"
+#include "Scaleform_Render_DICommand_Noise.h"
+#include "Scaleform_Render_DICommand_PaletteMap.h"
+#include "Scaleform_Render_DICommand_PerlinNoise.h"
+#include "Scaleform_Render_DICommand_PixelDissolve.h"
+#include "Scaleform_Render_DICommand_Scroll.h"
+#include "Scaleform_Render_DICommand_SetPixel32.h"
+#include "Scaleform_Render_DICommand_SetPixels.h"
+#include "Scaleform_Render_DICommand_Threshold.h"
+#include "Scaleform_Render_DrawableImage.h"
 
 
 // @f4 0x1422d9190
-namespace f4m_1422d9190 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d9190() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9190
+void DICommand_CopyPixels::Execute(DICommandContext&) const
+{
 }
-}   // namespace f4m_1422d9190
+}
+}
 
 // @f4 0x1422d91a0
 namespace f4m_1422d91a0 {
@@ -42,18 +64,24 @@ void FUN_1422d91a0(Scaleform::Render::DestroyDrawableImageThreadCommand* object)
 }   // namespace f4m_1422d91a0
 
 // @f4 0x1422d91c0
-namespace f4m_1422d91c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d91c0() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d91c0
+void DICommand::ExecuteDiscard()
+{
 }
-}   // namespace f4m_1422d91c0
+}
+}
 
 // @f4 0x1422d91d0
-namespace f4m_1422d91d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d91d0() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d91d0
+void DICommand::ExecuteHW(DICommandContext&) const
+{
 }
-}   // namespace f4m_1422d91d0
+}
+}
 
 // @f4 0x1422d91e0
 namespace f4m_1422d91e0 {
@@ -1070,11 +1098,14 @@ void FUN_1422d9780(Holder_1422d9780* holder, void* arg)
 }   // namespace f4m_1422d9780
 
 // @f4 0x1422d97a0
-namespace f4m_1422d97a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422d97a0() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d97a0
+void DICommand::ExecuteSW(DICommandContext& context, ImageData& dest, ImageData** psrc) const
+{
 }
-}   // namespace f4m_1422d97a0
+}
+}
 
 // @f4 0x1422d9a30
 namespace f4m_1422d9a30 {
@@ -1098,13 +1129,15 @@ int BGSActionData::FUN_1422d9a40() {
 }   // namespace f4m_1422d9a40
 
 // @f4 0x1422d9a50
-namespace f4m_1422d9a50 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a50()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9a50
+unsigned int DICommand_Clear::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9a50
+}
+}
 
 // @f4 0x1422d9a60
 namespace f4m_1422d9a60 {
@@ -1133,31 +1166,37 @@ unsigned Scaleform::Render::DICommand_ColorTransform::GetCPUCaps() const {
 }   // namespace f4m_1422d9a60
 
 // @f4 0x1422d9a70
-namespace f4m_1422d9a70 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a70()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9a70
+unsigned int DICommand_Compare::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9a70
+}
+}
 
 // @f4 0x1422d9a80
-namespace f4m_1422d9a80 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a80()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9a80
+unsigned int DICommand_CopyChannel::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9a80
+}
+}
 
 // @f4 0x1422d9a90
-namespace f4m_1422d9a90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9a90()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9a90
+unsigned int DICommand_CopyPixels::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9a90
+}
+}
 
 // @f4 0x1422d9aa0
 namespace f4m_1422d9aa0 {
@@ -1186,22 +1225,26 @@ int BGSActionData::FUN_1422d9ab0() {
 }   // namespace f4m_1422d9ab0
 
 // @f4 0x1422d9ac0
-namespace f4m_1422d9ac0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9ac0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9ac0
+unsigned int DICommand_FillRect::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9ac0
+}
+}
 
 // @f4 0x1422d9ad0
-namespace f4m_1422d9ad0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9ad0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9ad0
+unsigned int DICommand_FloodFill::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9ad0
+}
+}
 
 // @f4 0x1422d9ae0
 namespace f4m_1422d9ae0 {
@@ -1245,107 +1288,125 @@ unsigned int Scaleform::Render::DICommand_HitTest::GetCPUCaps() const
 }   // namespace f4m_1422d9b00
 
 // @f4 0x1422d9b10
-namespace f4m_1422d9b10 {
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x1422d9b10
-// Returns the CPU capability mask (constant for this build).
-unsigned int FUN_1422d9b10()
+unsigned int DICommand_Histogram::GetCPUCaps() const
 {
     return 0x31u;
 }
-}   // namespace f4m_1422d9b10
+}
+}
 
 // @f4 0x1422d9b20
-namespace f4m_1422d9b20 {
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x1422d9b20
-// Scaleform::Render::DICommand_Noise::GetCPUCaps() const
-unsigned int FUN_1422d9b20()
+unsigned int DICommand_HitTest::GetCPUCaps() const
 {
     return 0x31u;
 }
-}   // namespace f4m_1422d9b20
+}
+}
 
 // @f4 0x1422d9b30
-namespace f4m_1422d9b30 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b30()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9b30
+unsigned int DICommand_Merge::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9b30
+}
+}
 
 // @f4 0x1422d9b40
-namespace f4m_1422d9b40 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b40()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9b40
+unsigned int DICommand_Noise::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9b40
+}
+}
 
 // @f4 0x1422d9b50
-namespace f4m_1422d9b50 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b50()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9b50
+unsigned int DICommand_PaletteMap::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9b50
+}
+}
 
 // @f4 0x1422d9b60
-namespace f4m_1422d9b60 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b60()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9b60
+unsigned int DICommand_PerlinNoise::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9b60
+}
+}
 
 // @f4 0x1422d9b70
-namespace f4m_1422d9b70 {
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x1422d9b70
-// Returns the CPU capability mask reported by the pixel-dissolve draw command.
-unsigned int FUN_1422d9b70()
+unsigned int DICommand_PixelDissolve::GetCPUCaps() const
 {
     return 0x11u;
 }
-}   // namespace f4m_1422d9b70
+}
+}
 
 // @f4 0x1422d9b80
-namespace f4m_1422d9b80 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b80()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9b80
+unsigned int DICommand_Scroll::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9b80
+}
+}
 
 // @f4 0x1422d9b90
-namespace f4m_1422d9b90 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9b90()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9b90
+unsigned int DICommand_SetPixel32::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9b90
+}
+}
 
 // @f4 0x1422d9ba0
-namespace f4m_1422d9ba0 {
-// Scaleform::Render::DICommand_Threshold::GetCPUCaps
-// Returns the CPU capability mask reported to the Scaleform renderer.
-unsigned int FUN_1422d9ba0() // src: PC_PDB_2019 0x1422d9ba0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9ba0
+unsigned int DICommand_SetPixels::GetCPUCaps() const
 {
     return 0x11;
 }
-}   // namespace f4m_1422d9ba0
+}
+}
 
 // @f4 0x1422d9bb0
-namespace f4m_1422d9bb0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9bb0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9bb0
+unsigned int DICommand_Threshold::GetCPUCaps() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9bb0
+}
+}
 
 // @f4 0x1422d9bc0
 namespace f4m_1422d9bc0 {
@@ -1366,23 +1427,15 @@ uint64_t FUN_1422d9bc0(FUN_14231e9c0_Object *object)
 }   // namespace f4m_1422d9bc0
 
 // @f4 0x1422d9d40
-namespace f4m_1422d9d40 {
-struct Record_1422d9d40
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9d40
+ImageFormat DrawableImage::GetFormat() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    int value;
-};
-int FUN_1422d9d40(const Record_1422d9d40* record)
-{
-    return record->value;
+    return Format;
 }
-}   // namespace f4m_1422d9d40
+}
+}
 
 // @f4 0x1422d9d50
 namespace f4m_1422d9d50 {
@@ -1424,13 +1477,15 @@ unsigned int DrawableImage::GetMipmapCount() const
 }   // namespace f4m_1422d9d60
 
 // @f4 0x1422d9d70
-namespace f4m_1422d9d70 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1422d9d70()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422d9d70
+unsigned int DrawableImage::GetMipmapCount() const
 {
     return 1;
 }
-}   // namespace f4m_1422d9d70
+}
+}
 
 // @f4 0x1422d9ef0
 namespace f4m_1422d9ef0 {

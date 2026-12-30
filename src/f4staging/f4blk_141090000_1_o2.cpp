@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "CombatGroup.h"
 
 // @f4 0x141091040
 namespace f4m_141091040 {
@@ -360,42 +361,20 @@ void FUN_141091600(RefCounted*** apThis, unsigned int auiStart, unsigned int aui
 }   // namespace f4m_141091600
 
 // @f4 0x141091680
-namespace f4m_141091680 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141091680
+float CombatGroup::GetMemberCombatStrength()
 {
-	char pad00[0x88];
-	float f88;
-};
-
-void FUN_14102e5f0();
-
-float FUN_141091680(Object* apThis)
-{
-	FUN_14102e5f0();
-	return apThis->f88;
+    UpdateCombatStrength();
+    return fMemberCombatStrength;
 }
-}   // namespace f4m_141091680
 
 // @f4 0x1410916a0
-namespace f4m_1410916a0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1410916a0
+float CombatGroup::GetTargetCombatStrength()
 {
-	char pad00[0x94];
-	float f94;
-};
-
-void FUN_14102e5f0();
-
-float FUN_1410916a0(Object* apThis)
-{
-	FUN_14102e5f0();
-	return apThis->f94;
+    UpdateCombatStrength();
+    return fTargetCombatStrength;
 }
-}   // namespace f4m_1410916a0
 
 // @f4 0x1410916c0
 namespace f4m_1410916c0 {

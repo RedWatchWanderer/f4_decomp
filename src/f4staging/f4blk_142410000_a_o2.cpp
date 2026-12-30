@@ -2,57 +2,76 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_AS3_IMEManager.h"
+#include "Scaleform_GFx_AS3_NotifyLoadInitCandidateList.h"
+#include "Scaleform_GFx_ASIMEManager.h"
+#include "Scaleform_GFx_IMEManagerBase.h"
 
 // @f4 0x14241a0c0
-namespace f4m_14241a0c0 {
-// Always false (a trivial override).
-bool FUN_14241a0c0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a0c0
+bool ASIMEManager::AcquireCandidateList()
 {
     return false;
 }
-}   // namespace f4m_14241a0c0
+}
+}
 
 // @f4 0x14241a790
-namespace f4m_14241a790 {
-// Does nothing (an empty override or callback).
-void FUN_14241a790()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a790
+void ASIMEManager::BroadcastDisplayStatusWindow(const char* pString)
 {
 }
-}   // namespace f4m_14241a790
+}
+}
 
 // @f4 0x14241a7a0
-namespace f4m_14241a7a0 {
-void FUN_14241a940(void*, void*, const char*, const char*);
-
-void FUN_14241a7a0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x14241a7a0
+void IMEManager::BroadcastDisplayStatusWindow(const char* pString)
 {
-    FUN_14241a940(apArg1, apArg2, "DisplayStatusWindow", "StatusWindow");
+    DispatchEvent(pString, "DisplayStatusWindow", "StatusWindow");
 }
-}   // namespace f4m_14241a7a0
+}
+}
+}
 
 // @f4 0x14241a7c0
-namespace f4m_14241a7c0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a7c0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a7c0
+void ASIMEManager::BroadcastIMEConversion(const wchar_t* pString)
 {
 }
-}   // namespace f4m_14241a7c0
+}
+}
 
 // @f4 0x14241a7d0
-namespace f4m_14241a7d0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a7d0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x14241a7d0
+void IMEManager::BroadcastIMEConversion(const wchar_t* pString)
 {
 }
-}   // namespace f4m_14241a7d0
+}
+}
+}
 
 // @f4 0x14241a7e0
-namespace f4m_14241a7e0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a7e0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a7e0
+void ASIMEManager::BroadcastRemoveStatusWindow(const char* pString)
 {
 }
-}   // namespace f4m_14241a7e0
+}
+}
 
 // @f4 0x14241a7f0
 namespace f4m_14241a7f0 {
@@ -66,12 +85,14 @@ void StatusWindowRemoveStatusWindow(void* first, void* second)
 }   // namespace f4m_14241a7f0
 
 // @f4 0x14241a810
-namespace f4m_14241a810 {
-// Does nothing (an empty override or callback).
-void FUN_14241a810()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a810
+void ASIMEManager::BroadcastSetConversionStatus(const char* pString)
 {
 }
-}   // namespace f4m_14241a810
+}
+}
 
 // @f4 0x14241a820
 namespace f4m_14241a820 {
@@ -85,12 +106,14 @@ void StatusWindowSetConversionStatus(void* first, void* second)
 }   // namespace f4m_14241a820
 
 // @f4 0x14241a840
-namespace f4m_14241a840 {
-// Does nothing (an empty override or callback).
-void FUN_14241a840()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a840
+void ASIMEManager::BroadcastSetCurrentInputLanguage(const char* pString)
 {
 }
-}   // namespace f4m_14241a840
+}
+}
 
 // @f4 0x14241a850
 namespace f4m_14241a850 {
@@ -104,12 +127,14 @@ void LangBarSetCurrentInputLanguage(void* first, void* second)
 }   // namespace f4m_14241a850
 
 // @f4 0x14241a870
-namespace f4m_14241a870 {
-// Does nothing (an empty override or callback).
-void FUN_14241a870()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a870
+void ASIMEManager::BroadcastSetIMEName(const char* pString)
 {
 }
-}   // namespace f4m_14241a870
+}
+}
 
 // @f4 0x14241a880
 namespace f4m_14241a880 {
@@ -123,12 +148,14 @@ void LangBarSetIMEName(void* first, void* second)
 }   // namespace f4m_14241a880
 
 // @f4 0x14241a8a0
-namespace f4m_14241a8a0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a8a0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a8a0
+void ASIMEManager::BroadcastSetSupportedIMEs(const char* pString)
 {
 }
-}   // namespace f4m_14241a8a0
+}
+}
 
 // @f4 0x14241a8b0
 namespace f4m_14241a8b0 {
@@ -142,12 +169,14 @@ void LangBarSetSupportedIMENames(void* first, void* second)
 }   // namespace f4m_14241a8b0
 
 // @f4 0x14241a8d0
-namespace f4m_14241a8d0 {
-// Does nothing (an empty override or callback).
-void FUN_14241a8d0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a8d0
+void ASIMEManager::BroadcastSetSupportedLanguages(const char* pString)
 {
 }
-}   // namespace f4m_14241a8d0
+}
+}
 
 // @f4 0x14241a8e0
 namespace f4m_14241a8e0 {
@@ -161,12 +190,14 @@ void LangBarSetSupportedLanguages(void* first, void* second)
 }   // namespace f4m_14241a8e0
 
 // @f4 0x14241a900
-namespace f4m_14241a900 {
-// Does nothing (an empty override or callback).
-void FUN_14241a900()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a900
+void ASIMEManager::BroadcastSwitchLanguage(const char* pString)
 {
 }
-}   // namespace f4m_14241a900
+}
+}
 
 // @f4 0x14241a910
 namespace f4m_14241a910 {
@@ -180,34 +211,27 @@ void StatusWindowSetCurrentLanguage(void* first, void* second)
 }   // namespace f4m_14241a910
 
 // @f4 0x14241a930
-namespace f4m_14241a930 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint8_t unk58;
-};
-
-unsigned int FUN_14241a930(UnkObject* self) {
-    return self->unk58;
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241a930
+bool IMEManagerBase::CheckCandListExists()
+{
+    return bCheckIMEExists;
 }
-}   // namespace f4m_14241a930
+}
+}
 
 // @f4 0x14241abb0
-namespace f4m_14241abb0 {
-// Does nothing (an empty override or callback).
-void FUN_14241abb0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x14241abb0
+void NotifyLoadInitCandidateList::ErrorEventCallback()
 {
 }
-}   // namespace f4m_14241abb0
+}
+}
+}
 
 // @f4 0x14241ac90
 namespace f4m_14241ac90 {
@@ -243,10 +267,14 @@ uint64_t FUN_14241ace0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_14241ace0
 
 // @f4 0x14241ad00
-namespace f4m_14241ad00 {
-// FUN_14241ad00: unknown purpose; returns 0.
-int FUN_14241ad00()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14241ad00
+InteractiveObject* ASIMEManager::HandleFocus(
+    Movie* pmovie, InteractiveObject* poldFocusedItem, InteractiveObject* pnewFocusingItem, InteractiveObject* ptopMostItem)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_14241ad00
+}
+}
+

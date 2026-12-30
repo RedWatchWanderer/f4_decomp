@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <string.h>
+#include "ModelLoader.h"
 
 // @f4 0x1400e41f0
 namespace f4m_1400e41f0 {
@@ -207,12 +208,10 @@ uint32_t ExchangeThreadStateValue(void *context, uint32_t value) {
 }   // namespace f4m_1400e4b20
 
 // @f4 0x1400e4b50
-namespace f4m_1400e4b50 {
-// Does nothing (an empty override or callback).
-void FUN_1400e4b50()
+// src: PC_PDB_2019 0x1400e4b50
+void ModelLoader::DisplayBackgroundLoadDebugText(int aiFontHeight, int* aiLeftHeight, int* aiRightHeight, bool abShowList)
 {
 }
-}   // namespace f4m_1400e4b50
 
 // @f4 0x1400e4b60
 namespace f4m_1400e4b60 {

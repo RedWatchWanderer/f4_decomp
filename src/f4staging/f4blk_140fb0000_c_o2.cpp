@@ -245,9 +245,17 @@ void FUN_140fbc120(Object* apThis)
 
 // @f4 0x140fbc430
 namespace f4m_140fbc430 {
-class Hazard;
+class TESObjectCELL;
 
-bool FUN_140fbc430(const Hazard*)
+class Hazard
+{
+public:
+    virtual ~Hazard();
+    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;   // slot 183 in the game
+};
+
+// src: PC_PDB_2019 0x140fbc430
+bool Hazard::OnAddCellPerformQueueReference(TESObjectCELL&) const
 {
     return false;
 }

@@ -2,15 +2,18 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_GFx_ImageCreator.h"
 
 // @f4 0x1422fd360
-namespace f4m_1422fd360 {
-// Name unknown; returns zero.
-int FUN_1422fd360()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422fd360
+Scaleform::Render::Image* ImageCreator::LoadProtocolImage(const ImageCreateInfo& info, const Scaleform::String& url)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1422fd360
+}
+}
 
 // @f4 0x1422fd370
 namespace f4m_1422fd370 {

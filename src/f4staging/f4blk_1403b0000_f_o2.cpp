@@ -3,18 +3,14 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1403bf430
-namespace f4m_1403bf430 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1403bf440();
-
-void FUN_1403bf430(void)
+// src: PC_PDB_2019 0x1403bf430
+void TESObjectCELL::DefaultRenderTestCallback(TESObjectCELL::RENDER_FAILURE_DATA* apFailureData, void*)
 {
-    FUN_1403bf440();
-    return;
+    SaveRenderFailureData(apFailureData);
 }
-}   // namespace f4m_1403bf430
 
 // @f4 0x1403bf440
 namespace f4m_1403bf440 {

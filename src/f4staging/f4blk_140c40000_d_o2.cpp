@@ -57,92 +57,101 @@ bool FUN_140c4d080(void* context, ManagedObject* const& object)
 
 // @f4 0x140c4d240
 namespace f4m_140c4d240 {
-// src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct AccumulatingEffectSaveBuffer {
-    void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+class BGSSaveLoadBuffer {
+public:
+	char* pBuffer;      // 00
 };
 
-void FUN_140d0a110(AccumulatingEffectSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
+class BGSSaveGameBuffer {
+public:
+	void* vtable;
+	BGSSaveLoadBuffer Buffer;   // 08
+	uint32_t iBufferSize;       // 10
+	uint32_t iBufferPosition;   // 14
 
-// src: reasoned name: appends one value to the buffer, growing it first when needed
-template <class T>
-inline void AccumulatingEffectWrite(AccumulatingEffectSaveBuffer* buffer, T value)
-{
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
-        FUN_140d0a110(buffer, size);
-    }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
-}
+	template <class T>
+	inline void SaveSimpleData(T value)
+	{
+		uint32_t size = iBufferPosition + sizeof(T);
+		if (size > iBufferSize) {
+			ExpandBuffer(size);
+		}
+		*reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = value;
+		iBufferPosition = size;
+	}
 
-// src: RTTI (.?AVAccumulatingValueModifierEffect@@, a ValueModifierEffect); fields from this function
-struct AccumulatingEffectSaveView {
-    uint8_t unk00[0xa8];
-    float unkA8;  // A8
-    float unkAC;  // AC
-    float unkB0;  // B0
+protected:
+	void ExpandBuffer(unsigned int auiMinSize);
 };
 
-void FUN_140c4f3d0(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* buffer);  // ActiveEffect's save
+class BGSSaveFormBuffer : public BGSSaveGameBuffer {
+};
 
-// src: RTTI (slot 11 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
-// effect, then its three accumulator values.
-void FUN_140c4d240(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* buffer)
+class ActiveEffect
 {
-    FUN_140c4f3d0(effect, buffer);
-    AccumulatingEffectWrite(buffer, effect->unkA8);
-    AccumulatingEffectWrite(buffer, effect->unkAC);
-    AccumulatingEffectWrite(buffer, effect->unkB0);
+public:
+	virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+	uint8_t unk08[0xA0];
+};
+
+class AccumulatingValueModifierEffect : public ActiveEffect
+{
+public:
+	float fAccumulatedMagnitude;  // A8
+	float fMaximumMagnitude;      // AC
+	float fHoldTimer;             // B0
+
+	// src: PC_PDB_2019 0x140c4d240
+	virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+};
+
+// src: PC_PDB_2019 0x140c4d240
+void AccumulatingValueModifierEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
+{
+	ActiveEffect::SaveGame(apSaveGameBuffer);
+	apSaveGameBuffer->SaveSimpleData(this->fAccumulatedMagnitude);
+	apSaveGameBuffer->SaveSimpleData(this->fMaximumMagnitude);
+	apSaveGameBuffer->SaveSimpleData(this->fHoldTimer);
 }
 }   // namespace f4m_140c4d240
 
 // @f4 0x140c4d300
 namespace f4m_140c4d300 {
-class AccumulatingSaveBuffer;
-void FUN_140d06e20(AccumulatingSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
-
-// src: RTTI (.?AVAccumulatingValueModifierEffect@@, a ValueModifierEffect); fields from this function
-struct AccumulatingValueModifierEffectView {
-    void* vtable;
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
-    void* unk030;
-    void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
-    void* unk078;
-    void* unk080;
-    void* unk088;
-    void* unk090;
-    void* unk098;
-    void* unk0A0;
-    float unkA8;  // A8
-    float unkAC;  // AC
-    float unkB0;  // B0
+class BGSLoadGameBuffer
+{
+public:
+	void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-void FUN_140c4f660(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer);  // the base effect's save
-
-// src: RTTI (slot 12 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
-// effect, then its three accumulator values.
-void FUN_140c4d300(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-    FUN_140c4f660(effect, buffer);
-    FUN_140d06e20(buffer, &effect->unkA8, 4, 4);
-    FUN_140d06e20(buffer, &effect->unkAC, 4, 4);
-    FUN_140d06e20(buffer, &effect->unkB0, 4, 4);
+};
+
+class ActiveEffect
+{
+public:
+	virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+	uint8_t unk08[0xA0];
+};
+
+class AccumulatingValueModifierEffect : public ActiveEffect
+{
+public:
+	float fAccumulatedMagnitude;  // A8
+	float fMaximumMagnitude;      // AC
+	float fHoldTimer;             // B0
+
+	// src: PC_PDB_2019 0x140c4d300
+	virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140c4d300
+void AccumulatingValueModifierEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+	ActiveEffect::LoadGame(apLoadGameBuffer);
+	apLoadGameBuffer->LoadDataEndian(&this->fAccumulatedMagnitude, 4, 4);
+	apLoadGameBuffer->LoadDataEndian(&this->fMaximumMagnitude, 4, 4);
+	apLoadGameBuffer->LoadDataEndian(&this->fHoldTimer, 4, 4);
 }
 }   // namespace f4m_140c4d300
 
@@ -150,11 +159,20 @@ void FUN_140c4d300(AccumulatingValueModifierEffectView* effect, AccumulatingSave
 namespace f4m_140c4d370 {
 extern float DAT_14372e198;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140c4d370(char* arg0)
+class AccumulatingValueModifierEffect
+{
+public:
+    void BeginHold();
+
+    char pad00[0xB0];
+    float fHoldTimer;  // B0
+};
+
+// src: PC_PDB_2019 0x140c4d370
+void AccumulatingValueModifierEffect::BeginHold()
 {
     float value1 = DAT_14372e198;
-    *reinterpret_cast<float*>((arg0 + 0xB0)) = value1;
+    this->fHoldTimer = value1;
 }
 }   // namespace f4m_140c4d370
 
@@ -294,7 +312,7 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    EffectSetting* FUN_140c4eb80();   // the effect's base object
+    EffectSetting* QEffectSetting() const;   // the effect's base object
 
     unsigned char unknown008[0x8];
 };
@@ -303,19 +321,21 @@ public:
 class ValueModifierEffect : public ActiveEffect
 {
 public:
-    bool FUN_140c8ac70();   // the value modifier's own test
+    virtual bool ShouldModifyOnStart() const;   // the value modifier's own test
 };
 
 // src: RTTI (AccumulatingValueModifierEffect)
 class AccumulatingValueModifierEffect : public ValueModifierEffect
 {
 public:
-    bool FUN_140c4d6d0();
+protected:
+    virtual bool ShouldModifyOnStart() const;
 };
 
-bool AccumulatingValueModifierEffect::FUN_140c4d6d0()
+// src: PC_PDB_2019 0x140c4d6d0
+bool AccumulatingValueModifierEffect::ShouldModifyOnStart() const
 {
-    return ValueModifierEffect::FUN_140c8ac70() && !FUN_140c4eb80()->data.IsFlagSet(30);
+    return ValueModifierEffect::ShouldModifyOnStart() && !QEffectSetting()->data.IsFlagSet(30);
 }
 }   // namespace f4m_140c4d6d0
 
@@ -346,7 +366,7 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    EffectSetting* FUN_140c4eb80();   // the effect's base object
+    EffectSetting* QEffectSetting() const;   // the effect's base object
 
     unsigned char unknown008[0x8];
 };
@@ -355,173 +375,171 @@ public:
 class ValueModifierEffect : public ActiveEffect
 {
 public:
-    bool FUN_140c8ae20();   // the value modifier's own test
+    virtual bool ShouldModifyOnUpdate() const;   // the value modifier's own test
 };
 
 // src: RTTI (AccumulatingValueModifierEffect)
 class AccumulatingValueModifierEffect : public ValueModifierEffect
 {
 public:
-    bool FUN_140c4d710();
+protected:
+    virtual bool ShouldModifyOnUpdate() const;
 };
 
-bool AccumulatingValueModifierEffect::FUN_140c4d710()
+// src: PC_PDB_2019 0x140c4d710
+bool AccumulatingValueModifierEffect::ShouldModifyOnUpdate() const
 {
-    return ValueModifierEffect::FUN_140c8ae20() || FUN_140c4eb80()->data.IsFlagSet(30);
+    return ValueModifierEffect::ShouldModifyOnUpdate() || QEffectSetting()->data.IsFlagSet(30);
 }
 }   // namespace f4m_140c4d710
 
 // @f4 0x140c4d750
 namespace f4m_140c4d750 {
 class ActorValueInfo;
-class PlayerCharacter;
+class Actor;
 
 class ActorValueOwner
 {
 public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& info);
+	virtual ~ActorValueOwner();
+	virtual float GetActorValue(const ActorValueInfo& info);
 };
 
 class Actor
 {
 public:
-    uint8_t unk00[0x58];
-    ActorValueOwner valueOwner;  // 58
+	uint8_t unk00[0x58];
+	ActorValueOwner valueOwner;  // 58
 
-    float FUN_140e14c70();
+	float GetMaxWardPower() const;
 };
 
 class MagicTarget
 {
 public:
-    Actor* FUN_140c6cc60();
+	Actor* GetTargetAsActor();
 };
 
-struct PlayerSingletonData
+class ActorValue
 {
-    uint8_t unk000[0x270];
-    ActorValueInfo* trackedValue;  // 270
-};
+public:
+	uint8_t unk000[0x270];
+	ActorValueInfo* pWARD_POWER;  // 270
 
-PlayerSingletonData* FUN_14006b1f0();
+	static ActorValue* QInstance(); // 0x14006b1f0
+};
 
 class AccumulatingValueModifierEffect
 {
 public:
-    virtual ~AccumulatingValueModifierEffect();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void Virtual10();
-    virtual void Virtual11();
-    virtual void Virtual12();
-    virtual void Virtual13();
-    virtual void Virtual14();
-    virtual void Virtual15();
-    virtual void Virtual16();
-    virtual void Virtual17();
-    virtual void Virtual18();
-    virtual void Virtual19();
-    virtual void Virtual20();
-    virtual void Virtual21();
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Virtual25();
-    virtual void Virtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void ModifyActorValue(Actor* actor, float value, ActorValueInfo* info);
+	virtual ~AccumulatingValueModifierEffect();
+	virtual void Virtual01();
+	virtual void Virtual02();
+	virtual void Virtual03();
+	virtual void Virtual04();
+	virtual void Virtual05();
+	virtual void Virtual06();
+	virtual void Virtual07();
+	virtual void Virtual08();
+	virtual void Virtual09();
+	virtual void Virtual10();
+	virtual void Virtual11();
+	virtual void Virtual12();
+	virtual void Virtual13();
+	virtual void Virtual14();
+	virtual void Virtual15();
+	virtual void Virtual16();
+	virtual void Virtual17();
+	virtual void Virtual18();
+	virtual void Virtual19();
+	virtual void Virtual20();
+	virtual void Virtual21();
+	virtual void Virtual22();
+	virtual void Virtual23();
+	virtual void Virtual24();
+	virtual void Virtual25();
+	virtual void Virtual26();
+	virtual void Virtual27();
+	virtual void Virtual28();
+	virtual void Virtual29();
+protected:
+	virtual void ModifyOnUpdate(float afSecondsElapsed);
+public:
+	virtual void Virtual31();
+	virtual void Virtual32();
+	virtual void ModifyActorValue(Actor* actor, float value, ActorValueInfo* info);
 
-    float FUN_140c4eb90();
-    void FUN_140c4d750(float delta);
+	float GetMagnitude() const;
 
-    uint8_t unk08[0x50];
-    MagicTarget* target;  // 58
-    uint8_t unk60[0x38];
-    ActorValueInfo* actorValue;  // 98
-    uint8_t unkA0[0x8];
-    float accumulated;   // A8
-    float maximum;       // AC
-    float delayTimer;    // B0
+	uint8_t unk08[0x50];
+	MagicTarget* target;  // 58
+	uint8_t unk60[0x38];
+	ActorValueInfo* actorValue;  // 98
+	uint8_t unkA0[0x8];
+	float fAccumulatedMagnitude;   // A8
+	float fMaximumMagnitude;       // AC
+	float fHoldTimer;              // B0
 };
 
-void AccumulatingValueModifierEffect::FUN_140c4d750(float delta)
+// src: PC_PDB_2019 0x140c4d750
+void AccumulatingValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed)
 {
-    if (delayTimer > 0.0f) {
-        delayTimer -= delta;
-        return;
-    }
-    if (!target)
-        return;
-    Actor* actor = target->FUN_140c6cc60();
-    if (!actor)
-        return;
-    float amount = FUN_140c4eb90() * delta;
-    float limit = maximum;
-    if (actorValue == FUN_14006b1f0()->trackedValue && actor->FUN_140e14c70() > 0.0f)
-        limit = actor->FUN_140e14c70();
-    float current = actor->valueOwner.GetActorValue(*actorValue);
-    if (current + amount > limit)
-        amount = limit - current;
-    ModifyActorValue(actor, amount, 0);
-    accumulated += amount;
+	if (fHoldTimer > 0.0f) {
+		fHoldTimer -= afSecondsElapsed;
+		return;
+	}
+	if (!target)
+		return;
+	Actor* ptargetActor = target->GetTargetAsActor();
+	if (!ptargetActor)
+		return;
+	float fdelta = GetMagnitude() * afSecondsElapsed;
+	float fmaxMagnitude = fMaximumMagnitude;
+	if (actorValue == ActorValue::QInstance()->pWARD_POWER && ptargetActor->GetMaxWardPower() > 0.0f)
+		fmaxMagnitude = ptargetActor->GetMaxWardPower();
+	float fcurrentValue = ptargetActor->valueOwner.GetActorValue(*actorValue);
+	if (fcurrentValue + fdelta > fmaxMagnitude)
+		fdelta = fmaxMagnitude - fcurrentValue;
+	ModifyActorValue(ptargetActor, fdelta, 0);
+	fAccumulatedMagnitude += fdelta;
 }
 }   // namespace f4m_140c4d750
 
 // @f4 0x140c4d870
 namespace f4m_140c4d870 {
-// Finishes modifying: the value at +0x80 takes the accumulated value at +0xA8, then the value modifier finishes with the effect's magnitude.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
 class Actor;
 
-// src: RTTI (ActiveEffect); the fields are named by their offset
 class ActiveEffect
 {
 public:
-    virtual ~ActiveEffect();
-    float FUN_140c4eb90() const;   // the effect's magnitude
+	virtual ~ActiveEffect();
+	float GetMagnitude() const;
 
-    unsigned char unknown008[0x78];
-    float unknown080;   // 080
+	unsigned char unknown008[0x78];
+	float fMagnitude;   // 080
 };
 
-// src: RTTI (ValueModifierEffect)
 class ValueModifierEffect : public ActiveEffect
 {
-public:
-    void FUN_140c8af50(Actor* caster, Actor* target, float value);   // the value modifier's own finish
+protected:
+	virtual void ModifyOnFinish(Actor* apCaster, Actor* apTarget, float afMagnitude);
 };
 
-// src: RTTI (AccumulatingValueModifierEffect)
 class AccumulatingValueModifierEffect : public ValueModifierEffect
 {
-public:
-    void FUN_140c4d870(Actor* caster, Actor* target, float value);
+protected:
+	// src: PC_PDB_2019 0x140c4d870
+	virtual void ModifyOnFinish(Actor* apCaster, Actor* apTarget, float afMagnitude) override;
 
-    unsigned char unknown088[0x20];
-    float unknown0A8;   // 0A8
+	unsigned char unknown088[0x20];
+	float fAccumulatedMagnitude;   // 0A8
 };
 
-void AccumulatingValueModifierEffect::FUN_140c4d870(Actor* caster, Actor* target, float value)
+// src: PC_PDB_2019 0x140c4d870
+void AccumulatingValueModifierEffect::ModifyOnFinish(Actor* apCaster, Actor* apTarget, float /*afMagnitude*/)
 {
-    unknown080 = unknown0A8;
-    ValueModifierEffect::FUN_140c8af50(caster, target, FUN_140c4eb90());
+	fMagnitude = fAccumulatedMagnitude;
+	ValueModifierEffect::ModifyOnFinish(apCaster, apTarget, GetMagnitude());
 }
 }   // namespace f4m_140c4d870
 

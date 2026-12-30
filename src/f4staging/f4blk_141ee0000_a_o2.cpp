@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbLayerGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x141eea350
@@ -281,18 +282,9 @@ void hkbLayerGenerator::generate(const hkbContext& context, const hkbGeneratorOu
 }   // namespace f4m_141eeaf70
 
 // @f4 0x141eeafa0
-namespace f4m_141eeafa0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141eeafa0
+bool hkbLayerGenerator::canRecycleOutput() const
 {
-    uint8_t pad0[0x9c];
-    int m9c; // +0x9c
-};
-
-
-bool FUN_141eeafa0(Object* apArg1)
-{
-    return (apArg1->m9c == 1);
+    return (m_numActiveLayers == 1);
 }
-}   // namespace f4m_141eeafa0
+

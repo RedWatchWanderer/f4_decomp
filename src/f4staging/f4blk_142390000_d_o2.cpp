@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x14239d4d0
 namespace f4m_14239d4d0 {
@@ -117,12 +118,14 @@ extern "C" void FUN_14239d820(Cls_14239d820* self)
 }   // namespace f4m_14239d820
 
 // @f4 0x14239d890
-namespace f4m_14239d890 {
-// Does nothing (an empty override or callback).
-void FUN_14239d890()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14239d890
+void CharacterDef::Display(DisplayContext&, DisplayObjectBase* pinstanceInfo)
 {
 }
-}   // namespace f4m_14239d890
+}
+}
 
 // @f4 0x14239d8a0
 namespace f4m_14239d8a0 {

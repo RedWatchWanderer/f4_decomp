@@ -7,50 +7,36 @@
 #include <string.h>
 #include "NiRefObject.h"
 #include <new>
+#include "BSStream.h"
+#include "NiStream.h"
 
 // @f4 0x141ce01a0
-namespace f4m_141ce01a0 {
-void FUN_141bb9730();
-
-void FUN_141ce01a0(void)
+// src: PC_PDB_2019 0x141ce01a0
+bool BSStream::Load(char* apcBuffer, unsigned __int64 auiBufferSize)
 {
-    FUN_141bb9730();
-    return;
+    return NiStream::Load(apcBuffer, auiBufferSize);
 }
-}   // namespace f4m_141ce01a0
 
 // @f4 0x141ce01b0
-namespace f4m_141ce01b0 {
-void FUN_141bb9770();
-
-void FUN_141ce01b0(void)
+// src: PC_PDB_2019 0x141ce01b0
+bool BSStream::Save(char*& apcBuffer, unsigned __int64& auiBufferSize)
 {
-    FUN_141bb9770();
-    return;
+    return NiStream::Save(apcBuffer, auiBufferSize);
 }
-}   // namespace f4m_141ce01b0
 
 // @f4 0x141ce01c0
-namespace f4m_141ce01c0 {
-void FUN_141bb97e0();
-
-void FUN_141ce01c0(void)
+// src: PC_PDB_2019 0x141ce01c0
+bool BSStream::Load(NiBinaryStream* pkIstr)
 {
-    FUN_141bb97e0();
-    return;
+    return NiStream::Load(pkIstr);
 }
-}   // namespace f4m_141ce01c0
 
 // @f4 0x141ce01d0
-namespace f4m_141ce01d0 {
-void FUN_141bb9830();
-
-void FUN_141ce01d0(void)
+// src: PC_PDB_2019 0x141ce01d0
+bool BSStream::Save(NiBinaryStream* pkOstr)
 {
-    FUN_141bb9830();
-    return;
+    return NiStream::Save(pkOstr);
 }
-}   // namespace f4m_141ce01d0
 
 // @f4 0x141ce01e0
 namespace f4m_141ce01e0 {

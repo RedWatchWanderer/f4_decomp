@@ -143,86 +143,77 @@ Vec16* VecHolder::FUN_141aaa3f0(Vec16* out)
 
 // @f4 0x141aaa410
 namespace f4m_141aaa410 {
-struct Object;
-
-struct Object
+class hkDisplaySemiCircle
 {
-    uint8_t pad0[0xa0];
-    float ma0; // +0xa0
+public:
+    virtual ~hkDisplaySemiCircle();
+    float getThetaMin();
+
+    char pad08[0x98];
+    float m_thetaMin;   // 0xA0
 };
 
-
-float FUN_141aaa410(Object* apArg1)
+// src: PC_PDB_2019 0x141aaa410
+float hkDisplaySemiCircle::getThetaMin()
 {
-    return apArg1->ma0;
+    return m_thetaMin;
 }
 }   // namespace f4m_141aaa410
 
 // @f4 0x141aaa420
 namespace f4m_141aaa420 {
-struct Object;
-
-struct Object
+class hkDisplaySemiCircle
 {
-    uint8_t pad0[0xa4];
-    float ma4; // +0xa4
+public:
+    virtual ~hkDisplaySemiCircle();
+    float getThetaMax();
+
+    char pad08[0x9c];
+    float m_thetaMax;   // 0xA4
 };
 
-
-float FUN_141aaa420(Object* apArg1)
+// src: PC_PDB_2019 0x141aaa420
+float hkDisplaySemiCircle::getThetaMax()
 {
-    return apArg1->ma4;
+    return m_thetaMax;
 }
 }   // namespace f4m_141aaa420
 
 // @f4 0x141aaa430
 namespace f4m_141aaa430 {
-struct Object;
-
-struct Object
+class hkDisplaySemiCircle
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
+public:
+    virtual ~hkDisplaySemiCircle();
+    float getRadius();
+
+    char pad08[0xa0];
+    float m_radius;   // 0xA8
 };
 
-
-float FUN_141aaa430(Object* apArg1)
+// src: PC_PDB_2019 0x141aaa430
+float hkDisplaySemiCircle::getRadius()
 {
-    return apArg1->ma8;
+    return m_radius;
 }
 }   // namespace f4m_141aaa430
 
 // @f4 0x141aaa440
 namespace f4m_141aaa440 {
-struct Record_141aaa440
+class hkDisplaySemiCircle
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned int unka8;
-    int value;
+public:
+    virtual ~hkDisplaySemiCircle();
+    int getNumSegments();
+
+    char pad08[0xa4];
+    int m_numSegments;   // 0xAC
 };
-int FUN_141aaa440(const Record_141aaa440* record)
+
+// src: PC_PDB_2019 0x141aaa440
+int hkDisplaySemiCircle::getNumSegments()
 {
-    return record->value;
+    return m_numSegments;
 }
 }   // namespace f4m_141aaa440
 
@@ -773,15 +764,36 @@ hkDisplayMesh::hkDisplayMesh(hkMeshBody* mesh)
 
 // @f4 0x141aaacf0
 namespace f4m_141aaacf0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141aaacf0() {
+class hkDisplayMesh
+{
+public:
+    virtual ~hkDisplayMesh();
+    virtual void buildGeometry();   // slot 4 in the game
+};
+
+// src: PC_PDB_2019 0x141aaacf0
+void hkDisplayMesh::buildGeometry()
+{
 }
 }   // namespace f4m_141aaacf0
 
 // @f4 0x141aaad00
 namespace f4m_141aaad00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141aaad00() {
+template <class T>
+class hkArrayBase;
+class hkMemoryAllocator;
+class hkVector4f;
+
+class hkDisplayMesh
+{
+public:
+    virtual ~hkDisplayMesh();
+    virtual void getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141aaad00
+void hkDisplayMesh::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a)
+{
 }
 }   // namespace f4m_141aaad00
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbStateMachine.h"
 
 // @f4 0x14189b010
 namespace f4m_14189b010 {
@@ -1794,17 +1795,14 @@ void hkbStateMachine::removeState(int stateId)
 }   // namespace f4m_14189b610
 
 // @f4 0x14189b920
-namespace f4m_14189b920 {
-int FUN_14189bb90(void* collection, int index);
-
-int FUN_14189b920(void* collection)
+// src: PC_PDB_2019 0x14189b920
+int hkbStateMachine::getUnusedStateId() const
 {
     int index = 0;
-    while (FUN_14189bb90(collection, index) != -1)
+    while (getStateIndex(index) != -1)
         ++index;
     return index;
 }
-}   // namespace f4m_14189b920
 
 // @f4 0x14189b970
 namespace f4m_14189b970 {

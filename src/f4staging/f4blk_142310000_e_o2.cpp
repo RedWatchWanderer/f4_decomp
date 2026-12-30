@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_ButtonDef.h"
+#include "Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x14231e1d0
 namespace f4m_14231e1d0 {
@@ -714,14 +716,26 @@ void* FUN_14231e9d0(Unk14231e9d0* obj) {
 }   // namespace f4m_14231e9d0
 
 // @f4 0x14231e9e0
-namespace f4m_14231e9e0 {
-int FUN_14231e9e0(void* self) { return 33024; }
-}   // namespace f4m_14231e9e0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231e9e0
+unsigned int ButtonDef::GetResourceTypeCode() const
+{
+    return 33024;
+}
+}
+}
 
 // @f4 0x14231e9f0
-namespace f4m_14231e9f0 {
-int FUN_14231e9f0(void* self) { return 6; }
-}   // namespace f4m_14231e9f0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231e9f0
+CharacterDef::CharacterDefType ButtonDef::GetType() const
+{
+    return CharacterDef::Button;
+}
+}
+}
 
 // @f4 0x14231eae0
 namespace f4m_14231eae0 {

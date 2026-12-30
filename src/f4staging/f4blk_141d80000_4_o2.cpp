@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "bhkPhysicsSystem.h"
+#include "bhkRagdollSystem.h"
 
 // @f4 0x141d84010
 namespace f4m_141d84010 {
@@ -133,26 +136,18 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
 }   // namespace f4m_141d84f20
 
 // @f4 0x141d84fb0
-namespace f4m_141d84fb0 {
-void FUN_141b94a50();
-
-void FUN_141d84fb0(void)
+// src: PC_PDB_2019 0x141d84fb0
+void bhkRagdollSystem::LinkObject(NiStream& arStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(arStream);
 }
-}   // namespace f4m_141d84fb0
 
 // @f4 0x141d84fc0
-namespace f4m_141d84fc0 {
-void FUN_141b94a60();
-
-void FUN_141d84fc0(void)
+// src: PC_PDB_2019 0x141d84fc0
+bool bhkRagdollSystem::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141d84fc0
 
 // @f4 0x141d84fd0
 namespace f4m_141d84fd0 {

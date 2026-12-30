@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkaSplineCompressedAnimation.h"
 #include "havok_base.h"
 
 // @f4 0x141ec4010
@@ -56,14 +57,14 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 }   // namespace f4m_141ec4010
 
 // @f4 0x141ec4070
-namespace f4m_141ec4070 {
-extern const float DAT_142c865c4;  // the value for kind 0
-extern const float DAT_142e0a4e8;  // the value for kind 1
+extern const float DAT_142c865c4;   // 0.0078125f
+extern const float DAT_142e0a4e8;   // 3.0517578e-05f
 
-// Returns the constant for kind 0 or 1, and 0 for every other kind.
-float FUN_141ec4070(int kind)
+// src: PC_PDB_2019 0x141ec4070
+float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizationAccuracy(
+    hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization type)
 {
-    switch (kind) {
+    switch (type) {
     case 0:
         return DAT_142c865c4;
     case 1:
@@ -71,7 +72,6 @@ float FUN_141ec4070(int kind)
     }
     return 0.0f;
 }
-}   // namespace f4m_141ec4070
 
 // @f4 0x141ec40a0
 namespace f4m_141ec40a0 {
@@ -674,13 +674,11 @@ int hkaSplineCompressedAnimation::getNumOriginalFrames() const
 }   // namespace f4m_141ec4eb0
 
 // @f4 0x141ec4ec0
-namespace f4m_141ec4ec0 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_141ec4ec0()
+// src: PC_PDB_2019 0x141ec4ec0
+int hkaSplineCompressedAnimation::getNumDataChunks(unsigned int frame, float delta) const
 {
     return 3;
 }
-}   // namespace f4m_141ec4ec0
 
 // @f4 0x141ec4ed0
 #pragma push_macro("HK_NEXT_MULTIPLE_OF")

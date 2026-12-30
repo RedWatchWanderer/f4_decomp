@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <atomic>
+#include "hkbInternal_hks_Breakpoint.h"
+#include "hkbInternal_hks_Debugger.h"
 
 // @f4 0x141a10000
 namespace f4m_141a10000 {
@@ -128,15 +130,18 @@ float hkbInternal::luaL_optnumber(hkbInternal::lua_State* s, int narg, float d)
 }   // namespace f4m_141a100f0
 
 // @f4 0x141a10150
-namespace f4m_141a10150 {
-void FUN_141a10160();
-
-void FUN_141a10150(void)
-{
-    FUN_141a10160();
-    return;
+namespace hkbInternal {
+struct luaL_Buffer;
+char* hksi_luaL_prepbuffer(luaL_Buffer* b);
 }
-}   // namespace f4m_141a10150
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a10150
+char* luaL_prepbuffer(luaL_Buffer* b)
+{
+    return hksi_luaL_prepbuffer(b);
+}
+}
 
 // @f4 0x141a10160
 namespace f4m_141a10160 {
@@ -162,15 +167,18 @@ void* FUN_141a10160(Object* apArg1)
 }   // namespace f4m_141a10160
 
 // @f4 0x141a10190
-namespace f4m_141a10190 {
-void FUN_141a101a0();
-
-void FUN_141a10190(void)
-{
-    FUN_141a101a0();
-    return;
+namespace hkbInternal {
+struct luaL_Buffer;
+void hksi_luaL_pushresult(luaL_Buffer* b);
 }
-}   // namespace f4m_141a10190
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a10190
+void luaL_pushresult(luaL_Buffer* b)
+{
+    hksi_luaL_pushresult(b);
+}
+}
 
 // @f4 0x141a101a0
 namespace f4m_141a101a0 {
@@ -375,15 +383,18 @@ void FUN_141a103b0(uint64_t argument1)
 }   // namespace f4m_141a103b0
 
 // @f4 0x141a103e0
-namespace f4m_141a103e0 {
-void FUN_141a103f0();
-
-void FUN_141a103e0(void)
-{
-    FUN_141a103f0();
-    return;
+namespace hkbInternal {
+struct lua_State;
+int hksi_luaL_typerror(lua_State* s, int narg, const char* tname);
 }
-}   // namespace f4m_141a103e0
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a103e0
+int luaL_typerror(lua_State* s, int narg, const char* tname)
+{
+    return hksi_luaL_typerror(s, narg, tname);
+}
+}
 
 // @f4 0x141a103f0
 namespace f4m_141a103f0 {
@@ -508,15 +519,18 @@ void hksi_luaL_where(lua_State* s, int lvl)
 }   // namespace f4m_141a10500
 
 // @f4 0x141a10580
-namespace f4m_141a10580 {
-void FUN_141a10590();
-
-void FUN_141a10580(void)
-{
-    FUN_141a10590();
-    return;
+namespace hkbInternal {
+struct lua_State;
+void hksi_hks_traceback(lua_State* targetstate, lua_State* tracedstate, int startlvl, int maxlevels);
 }
-}   // namespace f4m_141a10580
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a10580
+void hks_traceback(lua_State* targetstate, lua_State* tracedstate, int startlvl, int maxlevels)
+{
+    hksi_hks_traceback(targetstate, tracedstate, startlvl, maxlevels);
+}
+}
 
 // @f4 0x141a10590
 namespace f4m_141a10590 {
@@ -636,15 +650,19 @@ void hksi_hks_traceback(lua_State* targetstate, lua_State* tracedstate, int star
 }   // namespace f4m_141a10590
 
 // @f4 0x141a10790
-namespace f4m_141a10790 {
-void FUN_141a107a0();
-
-void FUN_141a10790(void)
-{
-    FUN_141a107a0();
-    return;
+namespace hkbInternal {
+struct HksCompilerSettings;
+struct lua_State;
+int hksi_hksL_loadbuffer(lua_State* s, const HksCompilerSettings& options, const char* buff, unsigned __int64 sz, const char* name);
 }
-}   // namespace f4m_141a10790
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a10790
+int hksL_loadbuffer(lua_State* s, const HksCompilerSettings& options, const char* buff, unsigned __int64 sz, const char* name)
+{
+    return hksi_hksL_loadbuffer(s, options, buff, sz, name);
+}
+}
 
 // @f4 0x141a107a0
 namespace f4m_141a107a0 {
@@ -1087,15 +1105,18 @@ namespace hkbInternal
 }   // namespace f4m_141a108f0
 
 // @f4 0x141a109f0
-namespace f4m_141a109f0 {
-void FUN_141a10a00();
-
-void FUN_141a109f0(void)
-{
-    FUN_141a10a00();
-    return;
+namespace hkbInternal {
+struct lua_State;
+void hksi_hksL_checktable(lua_State* s, int narg);
 }
-}   // namespace f4m_141a109f0
+
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a109f0
+void hksL_checktable(lua_State* s, int narg)
+{
+    hksi_hksL_checktable(s, narg);
+}
+}
 
 // @f4 0x141a10a00
 namespace f4m_141a10a00 {
@@ -1735,14 +1756,15 @@ Breakpoint* Breakpoint::Create(Debugger* parent, const char* file, int line)
 }   // namespace f4m_141a10e60
 
 // @f4 0x141a10ef0
-namespace f4m_141a10ef0 {
-void FUN_141a12ac0(void*, void*, int, int);
-
-void FUN_141a10ef0(void* apArg1, void* apArg2)
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a10ef0
+void Breakpoint::Destroy(Debugger* parent)
 {
-    FUN_141a12ac0(apArg2, apArg1, 0x430, 0);
+    parent->Allocate(this, 0x430, 0);
 }
-}   // namespace f4m_141a10ef0
+}
+}
 
 // @f4 0x141a10f80
 namespace f4m_141a10f80 {

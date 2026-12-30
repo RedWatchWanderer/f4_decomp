@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
+#include "BGSImpactData.h"
 
 // @f4 0x140d1c040
 namespace f4m_140d1c040 {
@@ -1207,85 +1208,32 @@ float FUN_140d1cf80(const void* self)
 }   // namespace f4m_140d1cf80
 
 // @f4 0x140d1cf90
-namespace f4m_140d1cf90 {
-// Returns the float at offset 0x50 of the object, its twenty-first float slot.
-float FUN_140d1cf90(float* fields)
+// src: PC_PDB_2019 0x140d1cf90
+float BGSImpactData::GetEffectDuration() const
 {
-    return fields[20];
+    return Data.fEffectDuration;
 }
-}   // namespace f4m_140d1cf90
 
 // @f4 0x140d1cfa0
-namespace f4m_140d1cfa0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x140d1cfa0
+BGSImpactData::ORIENTATION BGSImpactData::GetImpactOrientation() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-};
-int FUN_140d1cfa0(const UnknownRecord* record)
-{
-    return record->unk54;
+    return Data.eOrient;
 }
-}   // namespace f4m_140d1cfa0
 
 // @f4 0x140d1cfb0
-namespace f4m_140d1cfb0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
-};
-
-void* FUN_140d1cfb0(UnkObject* self) {
-    return self->unk78;
+// src: PC_PDB_2019 0x140d1cfb0
+BGSSoundDescriptorForm* BGSImpactData::GetSound1() const
+{
+    return pSound1;
 }
-}   // namespace f4m_140d1cfb0
 
 // @f4 0x140d1cfc0
-namespace f4m_140d1cfc0 {
-struct Object {
-    uint8_t pad0[0x80];
-    void* field;
-};
-
-void* FUN_140d1cfc0(Object* obj)
+// src: PC_PDB_2019 0x140d1cfc0
+BGSSoundDescriptorForm* BGSImpactData::GetSound2() const
 {
-    return obj->field;
+    return pSound2;
 }
-}   // namespace f4m_140d1cfc0
 
 // @f4 0x140d1cfd0
 namespace f4m_140d1cfd0 {

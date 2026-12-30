@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <wchar.h>
+#include "IMenu.h"
 
 // @f4 0x14210f0d0
 namespace f4m_14210f0d0 {
@@ -655,14 +656,11 @@ void FUN_14210f6c0_Object::FUN_14210f6c0(bool value)
 }   // namespace f4m_14210f6c0
 
 // @f4 0x14210f6e0
-namespace f4m_14210f6e0 {
-class BarterMenu;
-
-bool FUN_14210f6e0(const BarterMenu*)
+// src: PC_PDB_2019 0x14210f6e0
+bool IMenu::CanHandleWhenDisabled(const ButtonEvent*)
 {
     return false;
 }
-}   // namespace f4m_14210f6e0
 
 // @f4 0x14210f9c0
 namespace f4m_14210f9c0 {
@@ -929,24 +927,17 @@ void *ObjectStub::FUN_14210fb80(unsigned int flag)
 }   // namespace f4m_14210fb80
 
 // @f4 0x14210fbc0
-namespace f4m_14210fbc0 {
-class IMenu;
-
-bool FUN_14210fbc0(const IMenu*)
+// src: PC_PDB_2019 0x14210fbc0
+bool IMenu::CacheShaderFXQuadsForRenderer_Impl()
 {
     return false;
 }
-}   // namespace f4m_14210fbc0
 
 // @f4 0x14210fbd0
-namespace f4m_14210fbd0 {
-class IMenu;
-
-// src: RTTI (slot 10 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fbd0(IMenu* object)
+// src: PC_PDB_2019 0x14210fbd0
+void IMenu::OnMenuDisplayStateChanged()
 {
 }
-}   // namespace f4m_14210fbd0
 
 // @f4 0x14210fbe0
 namespace f4m_14210fbe0 {
@@ -969,34 +960,24 @@ unsigned char FUN_14210fbf0(void* self, void* a2)
 }   // namespace f4m_14210fbf0
 
 // @f4 0x14210fc00
-namespace f4m_14210fc00 {
-class IMenu;
-
-// src: RTTI (slot 8 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fc00(IMenu* object)
+// src: PC_PDB_2019 0x14210fc00
+void IMenu::SetIsTopButtonBar(bool abIsTopButtonBar)
 {
 }
-}   // namespace f4m_14210fc00
 
 // @f4 0x14210fc10
-namespace f4m_14210fc10 {
-class IMenu;
-
-// src: RTTI (slot 18 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fc10(IMenu* object)
+// src: PC_PDB_2019 0x14210fc10
+void IMenu::SetViewportRect(NiRect<float> const& arViewportRect)
 {
 }
-}   // namespace f4m_14210fc10
 
 // @f4 0x14210fc20
-namespace f4m_14210fc20 {
-class IMenu;
+class BSFixedString;
 
-// src: RTTI (slot 17 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_14210fc20(IMenu* object)
+// src: PC_PDB_2019 0x14210fc20
+void IMenu::TransferCachedShaderFXQuadsForRenderer(const BSFixedString& arRendererName)
 {
 }
-}   // namespace f4m_14210fc20
 
 // @f4 0x14210fc30
 namespace f4m_14210fc30 {

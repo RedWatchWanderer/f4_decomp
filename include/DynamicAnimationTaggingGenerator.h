@@ -1,0 +1,22 @@
+// DynamicAnimationTaggingGenerator
+// Generated from PC_PDB_2019 for the functions of this class.
+// Not described here yet: some of its overrides.
+// padNN: bytes that are not described; they may hold members.
+#pragma once
+#include "f4_common.h"
+#include "hkbGenerator.h"
+
+class hkbContext;
+class hkbGeneratorOutput;
+
+class DynamicAnimationTaggingGenerator : public hkbGenerator
+{
+public:
+    virtual int getMaxNumChildren(int);   // slot 11
+    virtual void generate(const hkbContext&, const hkbGeneratorOutput**, hkbGeneratorOutput&, float) const;   // slot 23
+    virtual bool canRecycleOutput() const;   // slot 24
+
+    char pad88[0x8];
+    hkbGenerator* m_pDefaultGenerator;   // 0x90
+    char pad98[0x8];
+};

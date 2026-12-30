@@ -4,6 +4,11 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_GFx_ZlibImageSource.h"
+#include "Scaleform_Render_FileImageSource.h"
+#include "Scaleform_Render_ImageCreateArgs.h"
+#include "Scaleform_Render_ImageScanlineBufferImpl.h"
+#include "Scaleform_Render_MemoryBufferImage.h"
 
 // @f4 0x1423020a0
 namespace f4m_1423020a0 {
@@ -425,10 +430,15 @@ bool ZlibImageSource::Decode(Render::ImageData* pdest, CopyScanline copyScanline
 }   // namespace f4m_1423025a0
 
 // @f4 0x1423026b0
-namespace f4m_1423026b0 {
-// Returns zero.
-int FUN_1423026b0() { return 0; }
-}   // namespace f4m_1423026b0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423026b0
+Image* FileImageSource::GetAsImage()
+{
+    return NULL;
+}
+}
+}
 
 // @f4 0x1423026c0
 namespace f4m_1423026c0 {
@@ -440,87 +450,86 @@ void* FUN_1423026c0(void* object)
 }   // namespace f4m_1423026c0
 
 // @f4 0x1423026d0
-namespace f4m_1423026d0 {
-// Returns its argument unchanged.
-void* FUN_1423026d0(void* object)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423026d0
+MemoryBufferImage* MemoryBufferImage::GetAsMemoryImage()
 {
-    return object;
+    return this;
 }
-}   // namespace f4m_1423026d0
+}
+}
 
 // @f4 0x1423026e0
-namespace f4m_1423026e0 {
-struct Object_1423026e0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423026e0
+ImageFormat FileImageSource::GetFormat() const
 {
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
-};
-
-// Returns the 32-bit field at offset 0x10.
-uint32_t FUN_1423026e0(const Object_1423026e0* object)
-{
-    return object->value;
+    return Format;
 }
-}   // namespace f4m_1423026e0
+}
+}
 
 // @f4 0x1423026f0
-namespace f4m_1423026f0 {
-struct Object_1423026f0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423026f0
+ImageFormat MemoryBufferImage::GetFormat() const
 {
-    uint8_t unk00[0x28];
-    uint32_t value; // 0x28
-};
-
-// Returns the 32-bit field at offset 0x28.
-uint32_t FUN_1423026f0(const Object_1423026f0* object)
-{
-    return object->value;
+    return Format;
 }
-}   // namespace f4m_1423026f0
+}
+}
 
 // @f4 0x142302700
-namespace f4m_142302700 {
-struct Object
-{
-    uint8_t unknown000[8];
-    void* unknown008;
-};
+extern Scaleform::MemoryHeap* DAT_146577eb0;   // Scaleform::Memory::pGlobalHeap
 
-extern void* DAT_146577eb0;
-
-void* FUN_142302700(Object* object)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142302700
+Scaleform::MemoryHeap* ImageCreateArgs::GetHeap() const
 {
-    void* result = DAT_146577eb0;
-    if (object->unknown008 != nullptr)
-        result = object->unknown008;
+    Scaleform::MemoryHeap* result = DAT_146577eb0;
+    if (pHeap != NULL)
+        result = pHeap;
     return result;
 }
-}   // namespace f4m_142302700
+}
+}
 
 // @f4 0x142302720
-namespace f4m_142302720 {
-int FUN_142302720(void* self) { return 1; }
-}   // namespace f4m_142302720
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142302720
+unsigned int MemoryBufferImage::GetMipmapCount() const
+{
+    return 1;
+}
+}
+}
 
 // @f4 0x142302730
-namespace f4m_142302730 {
-int FUN_142302730(void* self) { return 1; }
-}   // namespace f4m_142302730
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142302730
+unsigned int ZlibImageSource::GetMipmapCount() const
+{
+    return 1;
+}
+}
+}
 
 // @f4 0x142302740
-namespace f4m_142302740 {
-// FUN_142302740: returns the pointer field at offset 0x10.
-// src: reasoned name from the field access shape.
-struct Unk142302740 {
-    void* f00;
-    void* f08;
-    void* value10;
-};
-
-void* FUN_142302740(Unk142302740* self) {
-    return self->value10;
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142302740
+unsigned char* ImageScanlineBufferImpl::GetReadBuffer() const
+{
+    return pReadScanline;
 }
-}   // namespace f4m_142302740
+}
+}
 
 // @f4 0x142302750
 namespace f4m_142302750 {
@@ -604,34 +613,26 @@ Arg1* FUN_142302780(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_142302780
 
 // @f4 0x142302790
-namespace f4m_142302790 {
-struct Object_142302790
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142302790
+unsigned int FileImageSource::GetUse() const
 {
-    uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
-};
-
-// Returns the 32-bit field at offset 0x1C.
-uint32_t FUN_142302790(const Object_142302790* object)
-{
-    return object->value;
+    return Use;
 }
-}   // namespace f4m_142302790
+}
+}
 
 // @f4 0x1423027a0
-namespace f4m_1423027a0 {
-struct Object_1423027a0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423027a0
+unsigned int MemoryBufferImage::GetUse() const
 {
-    uint8_t unk00[0x34];
-    uint32_t value; // 0x34
-};
-
-// Returns the 32-bit field at offset 0x34.
-uint32_t FUN_1423027a0(const Object_1423027a0* object)
-{
-    return object->value;
+    return Use;
 }
-}   // namespace f4m_1423027a0
+}
+}
 
 // @f4 0x1423027b0
 namespace f4m_1423027b0 {

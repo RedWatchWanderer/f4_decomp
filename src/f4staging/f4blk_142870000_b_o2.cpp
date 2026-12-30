@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSSkyShader.h"
 
 // @f4 0x14287b130
 namespace f4m_14287b130 {
@@ -472,10 +473,11 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 }   // namespace f4m_14287bc30
 
 // @f4 0x14287bc60
-namespace f4m_14287bc60 {
-// Returns argument 1 unchanged.
-int FUN_14287bc60(int value) { return value; }
-}   // namespace f4m_14287bc60
+// src: PC_PDB_2019 0x14287bc60
+unsigned int BSSkyShader::GetTechniqueID(unsigned int auiPass)
+{
+    return auiPass;
+}
 
 // @f4 0x14287bc70
 namespace f4m_14287bc70 {

@@ -627,13 +627,13 @@ namespace BSResource
 }   // namespace f4m_141b6e600
 
 // @f4 0x141b6e780
-namespace f4m_141b6e780 {
-// Always false (a trivial override).
-bool FUN_141b6e780()
+namespace IEntryDBThreadData {
+// src: PC_PDB_2019 0x141b6e780
+bool DefaultWaitHandleCB()
 {
     return false;
 }
-}   // namespace f4m_141b6e780
+}
 
 // @f4 0x141b6e790
 namespace f4m_141b6e790 {

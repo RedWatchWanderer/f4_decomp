@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "NiOBBNode.h"
 
 // @f4 0x141c05190
 namespace f4m_141c05190 {
@@ -184,24 +185,18 @@ NiOBBNode g_node;
 }   // namespace f4m_141c052d0
 
 // @f4 0x141c053f0
-namespace f4m_141c053f0 {
-class NiOBBNode;
-
-bool FUN_141c053f0(const NiOBBNode*)
+// src: PC_PDB_2019 0x141c053f0
+bool NiOBBNode::IsLeaf()
 {
     return false;
 }
-}   // namespace f4m_141c053f0
 
 // @f4 0x141c05400
-namespace f4m_141c05400 {
-struct Obj {
-    char m_pad[0x98];
-    int m_value;
-};
-
-void FUN_141c05400(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_141c05400
+// src: PC_PDB_2019 0x141c05400
+void NiOBBNode::SetChangeStamp(unsigned int uiChangeStamp)
+{
+    m_uiChangeStamp = uiChangeStamp;
+}
 
 // @f4 0x141c05410
 namespace f4m_141c05410 {

@@ -190,10 +190,23 @@ void TransformOwner::FUN_141dada00(const TransformSource* source)
 
 // @f4 0x141dada50
 namespace f4m_141dada50 {
-// Sets the two flag bytes at +0x1B4 and +0x1B5 of the object.
-void FUN_141dada50(char* object)
+namespace BSClothUtils {
+class BSTransformSet
 {
-    object[0x1B4] = 1;
-    object[0x1B5] = 1;
+public:
+    virtual ~BSTransformSet();
+    void ResetPrediction();
+
+    char pad08[0x1ac];
+    bool bFirstFrame;   // 0x1B4
+    bool bFirstStep;   // 0x1B5
+};
+
+// src: PC_PDB_2019 0x141dada50
+void BSTransformSet::ResetPrediction()
+{
+    bFirstFrame = true;
+    bFirstStep = true;
+}
 }
 }   // namespace f4m_141dada50

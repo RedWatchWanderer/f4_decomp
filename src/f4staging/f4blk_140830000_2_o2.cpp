@@ -265,47 +265,48 @@ void FUN_1408323b0(float fade) {
 }   // namespace f4m_1408323b0
 
 // @f4 0x140832470
-namespace f4m_140832470 {
-extern uint8_t DAT_14374c9f0;
+extern bool DAT_14374c9f0;   // the value of the setting bAudioRumbleEnabled
 
-uint32_t FUN_140832470()
+namespace BGSAudioMonitors {
+// src: PC_PDB_2019 0x140832470
+bool QAudioRumbleEnabled()
 {
     return DAT_14374c9f0;
 }
-}   // namespace f4m_140832470
+}
 
 // @f4 0x140832480
-namespace f4m_140832480 {
-extern uint32_t DAT_14374c9a8;  // a 32-bit setting or counter
+extern unsigned int DAT_14374c9a8;   // uiSmallRumbleMonitorID
 
-// src: reasoned name (one instance of a value getter). Returns the value.
-uint32_t FUN_140832480()
+namespace BGSAudioMonitors {
+// src: PC_PDB_2019 0x140832480
+unsigned int QSmallRumbleMonitor()
 {
     return DAT_14374c9a8;
 }
-}   // namespace f4m_140832480
+}
 
 // @f4 0x140832490
-namespace f4m_140832490 {
-extern uint32_t DAT_14374c9ac;  // a 32-bit setting or counter
+extern unsigned int DAT_14374c9ac;   // uiBigRumbleMonitorID
 
-// src: reasoned name (one instance of a value getter). Returns the value.
-uint32_t FUN_140832490()
+namespace BGSAudioMonitors {
+// src: PC_PDB_2019 0x140832490
+unsigned int QBigRumbleMonitor()
 {
     return DAT_14374c9ac;
 }
-}   // namespace f4m_140832490
+}
 
 // @f4 0x1408324a0
-namespace f4m_1408324a0 {
-extern uint32_t DAT_14374c9b0;  // a 32-bit setting or counter
+extern unsigned int DAT_14374c9b0;   // uiSidechainMonitorID
 
-// src: reasoned name (one instance of a value getter). Returns the value.
-uint32_t FUN_1408324a0()
+namespace BGSAudioMonitors {
+// src: PC_PDB_2019 0x1408324a0
+unsigned int QSidechainMonitor()
 {
     return DAT_14374c9b0;
 }
-}   // namespace f4m_1408324a0
+}
 
 // @f4 0x1408324b0
 namespace f4m_1408324b0 {

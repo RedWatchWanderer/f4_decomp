@@ -4,6 +4,8 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include "hkbManualSelectorTransitionEffect.h"
+#include "hkbTransitionEffect.h"
 
 // @f4 0x141eee000
 namespace f4m_141eee000 {
@@ -723,21 +725,11 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext& context)
 }   // namespace f4m_141eee7d0
 
 // @f4 0x141eee880
-namespace f4m_141eee880 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141eee880
+void hkbManualSelectorTransitionEffect::deactivate(const hkbContext& context)
 {
-    uint8_t pad0[0xd0];
-    void* md0; // +0xd0
-};
-
-
-void FUN_141eee880(Object* apArg1)
-{
-    apArg1->md0 = 0;
+    m_currentTransitionEffect = NULL;
 }
-}   // namespace f4m_141eee880
 
 // @f4 0x141eee8a0
 namespace f4m_141eee8a0 {
@@ -1098,21 +1090,12 @@ bool hkbManualSelectorTransitionEffect::isDone()
 }   // namespace f4m_141eeec00
 
 // @f4 0x141eeec20
-namespace f4m_141eeec20 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141eeec20
+void hkbManualSelectorTransitionEffect::setParentStateMachine(
+    const hkbContext& context, const hkbStateMachine& parentStateMachine)
 {
-    uint8_t pad0[0xd8];
-    void* md8; // +0xd8
-};
-
-
-void FUN_141eeec20(Object* apArg1, void* apArg2, void* apArg3)
-{
-    apArg1->md8 = apArg3;
+    m_parentStateMachine = &parentStateMachine;
 }
-}   // namespace f4m_141eeec20
 
 // @f4 0x141eeec30
 namespace f4m_141eeec30 {
@@ -1159,23 +1142,13 @@ float FUN_141eeec50(Object_141eeec50* self) {
 }   // namespace f4m_141eeec50
 
 // @f4 0x141eeec70
-namespace f4m_141eeec70 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141eeec70
+void hkbManualSelectorTransitionEffect::computePatchedBindings(
+    const hkbContext& context, const hkbBehaviorGraph& referenceBehavior)
 {
-    uint8_t pad0[0xe0];
-    void* me0; // +0xe0
-};
-
-void FUN_1419be0c0(void*, void*, void*);
-
-void FUN_141eeec70(Object* apArg1, void* apArg2, void* apArg3)
-{
-    FUN_1419be0c0(apArg1, apArg2, apArg3);
-    apArg1->me0 = apArg3;
+    hkbTransitionEffect::computePatchedBindings(context, referenceBehavior);
+    m_referenceBehavior = &referenceBehavior;
 }
-}   // namespace f4m_141eeec70
 
 // @f4 0x141eeee30
 namespace f4m_141eeee30 {

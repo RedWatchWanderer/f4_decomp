@@ -8,18 +8,36 @@
 
 // @f4 0x140571050
 namespace f4m_140571050 {
-struct Entry_140571050
+// src: PC_PDB_2019 0x140571050
+class BGSPerkEntry
 {
-    unsigned char unknown[8];
-    unsigned char index, priority;
+public:
+	char pad00[0x8];
+	unsigned char cRank;
+	unsigned char cPriority;
 };
 
-int FUN_140571050(const Entry_140571050* left, const Entry_140571050* right)
+class BGSPerk
 {
-    if (left->priority > right->priority) return -1;
-    if (left->priority < right->priority) return 1;
-    if (left->index < right->index) return -1;
-    return left->index > right->index;
+public:
+	static int PerkEntryPrioritySortFunction(BGSPerkEntry* apPerkEntry1, BGSPerkEntry* apPerkEntry2);
+};
+
+int BGSPerk::PerkEntryPrioritySortFunction(BGSPerkEntry* apPerkEntry1, BGSPerkEntry* apPerkEntry2)
+{
+	if (apPerkEntry1->cPriority > apPerkEntry2->cPriority)
+	{
+		return -1;
+	}
+	if (apPerkEntry1->cPriority < apPerkEntry2->cPriority)
+	{
+		return 1;
+	}
+	if (apPerkEntry1->cRank < apPerkEntry2->cRank)
+	{
+		return -1;
+	}
+	return apPerkEntry1->cRank > apPerkEntry2->cRank;
 }
 }   // namespace f4m_140571050
 
@@ -135,9 +153,12 @@ void BGSPerk::ApplyPerk(Actor* apActor, unsigned char acOldRank, unsigned char a
 
 // @f4 0x140571190
 namespace f4m_140571190 {
-struct Child
+class Actor;
+
+class BGSPerkEntry
 {
-    virtual ~Child();
+public:
+    virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -149,54 +170,44 @@ struct Child
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
-    virtual void Unk0C(void* arg);
+    virtual void RemovePerkEntry(Actor* apActor);
 };
 
-struct ChildArray : BSTArrayHeapAllocator, BSTArrayBase
+struct PerkEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    Child** begin()
+    BGSPerkEntry** begin()
     {
-        Child** first = 0;
+        BGSPerkEntry** first = 0;
         if (size)
-            first = static_cast<Child**>(data);
+            first = static_cast<BGSPerkEntry**>(data);
         return first;
     }
 
-    Child** end()
+    BGSPerkEntry** end()
     {
-        Child** last = 0;
+        BGSPerkEntry** last = 0;
         if (size)
-            last = static_cast<Child**>(data) + size;
+            last = static_cast<BGSPerkEntry**>(data) + size;
         return last;
     }
 };
 
-struct Container
+class BGSPerk
 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    ChildArray children;
+public:
+    char pad00[0x68];
+    PerkEntryArray PerkEntries;      // +0x68
 
-    void FUN_140571190(void* arg);
+    void RemovePerk(Actor* apActor);
 };
 
-// Passes the argument to every child in the array (slot 12), skipping empty entries.
-void Container::FUN_140571190(void* arg)
+// Removes each entry of this perk from the actor, skipping empty entries.
+// src: PC_PDB_2019 0x140571190
+void BGSPerk::RemovePerk(Actor* apActor)
 {
-    for (Child* child : children) {
-        if (child)
-            child->Unk0C(arg);
+    for (BGSPerkEntry* entry : PerkEntries) {
+        if (entry)
+            entry->RemovePerkEntry(apActor);
     }
 }
 }   // namespace f4m_140571190
@@ -326,81 +337,183 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 
 // @f4 0x140571740
 namespace f4m_140571740 {
-uint32_t FUN_140571740(uint64_t arg1, uint64_t arg2)
+// src: PC_PDB_2019 0x140571740
+class BGSPerk;
+
+struct PerkRankData
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-        if (!(value2 != value1)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-            return 0;
-        }
-        return 1;
-    }
-    return 1;
+	BGSPerk* pPerk;
+	unsigned char cCurrentRank;
+};
+
+namespace BSContainer
+{
+enum ForEachResult : int
+{
+	Stop = 0,
+	Continue = 1,
+	SkipChildren = 2,
+};
+}
+
+class BGSPerk
+{
+public:
+	class FindPerkInRanksVisitor
+	{
+	public:
+		virtual BSContainer::ForEachResult operator()(PerkRankData* apPerkRankData);
+
+		BGSPerk* pPerk;
+		PerkRankData* pResult;
+	};
+};
+
+BSContainer::ForEachResult BGSPerk::FindPerkInRanksVisitor::operator()(PerkRankData* apPerkRankData)
+{
+	if (!(apPerkRankData == 0))
+	{
+		BGSPerk* pPerk = this->pPerk;
+		BGSPerk* pOtherPerk = apPerkRankData->pPerk;
+		if (!(pOtherPerk != pPerk))
+		{
+			this->pResult = apPerkRankData;
+			return BSContainer::ForEachResult::Stop;
+		}
+		return BSContainer::ForEachResult::Continue;
+	}
+	return BSContainer::ForEachResult::Continue;
 }
 }   // namespace f4m_140571740
 
 // @f4 0x140571770
 namespace f4m_140571770 {
-struct Manager140571770;
-
-extern Manager140571770* DAT_145ac64f0;
-
-struct Owner140571770 {
-    uint8_t unk00[0x5a];
-    uint8_t maxLevel;
-};
-
-struct Source140571770 {
-    void* unk00;
-    void* target;
-    Owner140571770* owner;
-    uint8_t level;
-    bool changed;
-};
-
-struct Record140571770 {
-    Owner140571770* owner;
-    uint8_t level;
-};
-
-void FUN_140d5da50(Manager140571770* manager, void* target, Owner140571770* owner, uint8_t oldLevel, uint8_t newLevel);
-
-// Moves the record to the source's level when it belongs to the same owner and the level is allowed.
-uint32_t FUN_140571770(Source140571770* source, Record140571770* record)
+namespace BSContainer {
+enum ForEachResult : int
 {
-    if (record && record->owner == source->owner && record->level != source->level &&
-        source->level <= source->owner->maxLevel) {
-        FUN_140d5da50(DAT_145ac64f0, source->target, source->owner, record->level, source->level);
-        record->level = source->level;
-        source->changed = true;
-        return 0;
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2,
+};
+}   // namespace BSContainer
+
+class Actor;
+class BGSPerk;
+
+class TaskQueueInterface
+{
+public:
+    void QueueApplyPerk(Actor* apOwner, BGSPerk* apPerk, unsigned char acOldRank, unsigned char acNewRank);
+};
+
+extern TaskQueueInterface* DAT_145ac64f0;
+
+struct PerkData
+{
+    bool bTrait;
+    unsigned char cLevel;
+    unsigned char cNumRanks;
+    bool bPlayable;
+    bool bHidden;
+};
+
+struct PerkRankData
+{
+    BGSPerk* pPerk;                  // +0x00
+    unsigned char cCurrentRank;      // +0x08
+};
+
+class BGSPerk
+{
+public:
+    class AddPerkVisitor
+    {
+    public:
+        virtual BSContainer::ForEachResult operator()(PerkRankData* apPerkRankData);
+
+        Actor* pOwner;               // +0x08
+        BGSPerk* pPerk;              // +0x10
+        unsigned char cRank;         // +0x18
+        bool bApplied;               // +0x19
+    };
+
+    char pad00[0x58];
+    PerkData Data;                   // +0x58
+};
+
+// Updates the perk rank data when it matches this visitor's perk and the new rank is allowed.
+// src: PC_PDB_2019 0x140571770
+BSContainer::ForEachResult BGSPerk::AddPerkVisitor::operator()(PerkRankData* apPerkRankData)
+{
+    if (apPerkRankData && apPerkRankData->pPerk == pPerk && apPerkRankData->cCurrentRank != cRank &&
+        cRank <= pPerk->Data.cNumRanks) {
+        DAT_145ac64f0->QueueApplyPerk(pOwner, pPerk, apPerkRankData->cCurrentRank, cRank);
+        apPerkRankData->cCurrentRank = cRank;
+        bApplied = true;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace f4m_140571770
 
 // @f4 0x1405717f0
 namespace f4m_1405717f0 {
-uint64_t FUN_140d5da50(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
+// src: PC_PDB_2019 0x1405717f0
+class Actor;
+class BGSPerk;
 
-extern uint64_t DAT_145ac64f0;
-
-uint32_t FUN_1405717f0(uint64_t arg1, uint64_t arg2)
+class TaskQueueInterface
 {
-    if (arg2 == 0) {
-        return 1;
-    }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (value1 == 0) {
-        return 1;
-    }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value4 = DAT_145ac64f0;
-    FUN_140d5da50(value4, value3, value1, 0, static_cast<uint8_t>(static_cast<uint32_t>(value2)));
-    return 1;
+public:
+	void QueueApplyPerk(Actor* apOwner, BGSPerk* apPerk, unsigned char acOldRank, unsigned char acNewRank);
+};
+
+extern TaskQueueInterface* DAT_145ac64f0;
+
+struct PerkRankData
+{
+	BGSPerk* pPerk;
+	unsigned char cCurrentRank;
+};
+
+namespace BSContainer
+{
+enum ForEachResult : int
+{
+	Stop = 0,
+	Continue = 1,
+	SkipChildren = 2,
+};
+}
+
+class BGSPerk
+{
+public:
+	class ApplyPerksVisitor
+	{
+	public:
+		virtual BSContainer::ForEachResult operator()(PerkRankData* apPerkRankData);
+
+		Actor* pOwner;
+	};
+};
+
+BSContainer::ForEachResult BGSPerk::ApplyPerksVisitor::operator()(PerkRankData* apPerkRankData)
+{
+	if (apPerkRankData == 0)
+	{
+		return BSContainer::ForEachResult::Continue;
+	}
+	BGSPerk* pPerk = apPerkRankData->pPerk;
+	if (pPerk == 0)
+	{
+		return BSContainer::ForEachResult::Continue;
+	}
+	unsigned char cCurrentRank = apPerkRankData->cCurrentRank;
+	Actor* pOwner = this->pOwner;
+	TaskQueueInterface* pTaskQueue = DAT_145ac64f0;
+	pTaskQueue->QueueApplyPerk(pOwner, pPerk, 0, static_cast<unsigned char>(static_cast<unsigned int>(cCurrentRank)));
+	return BSContainer::ForEachResult::Continue;
 }
 }   // namespace f4m_1405717f0
 

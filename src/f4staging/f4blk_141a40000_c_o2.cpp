@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_LuaPlus_LuaObject.h"
+#include "hkbInternal_LuaPlus_LuaTableIterator.h"
 
 // @f4 0x141a4c220
 namespace f4m_141a4c220 {
@@ -37,25 +39,16 @@ void* FUN_141a4c220(void* apArg1, Object_141a4c220* apArg2, Object2_141a4c220* a
 }   // namespace f4m_141a4c220
 
 // @f4 0x141a4c2f0
-namespace f4m_141a4c2f0 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace LuaPlus {
+// src: PC_PDB_2019 0x141a4c2f0
+void LuaTableIterator::Reset()
 {
-    void* m0; // +0x0
-    uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
-};
-
-void FUN_141a16480(void*, void*);
-void FUN_141a4be20(void*);
-
-void FUN_141a4c2f0(Object* apArg1)
-{
-    FUN_141a16480(&apArg1->m28, apArg1->m0);
-    FUN_141a4be20(apArg1);
+    m_key.AssignNil(m_table.m_state);
+    Next();
 }
-}   // namespace f4m_141a4c2f0
+}
+}
 
 // @f4 0x141a4c350
 namespace f4m_141a4c350 {

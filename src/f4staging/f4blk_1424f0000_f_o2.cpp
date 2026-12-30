@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "MovementPathManagerArbiter.h"
 
 // @f4 0x1424ff000
 namespace f4m_1424ff000 {
@@ -161,23 +162,18 @@ void* FUN_1424ff1f0()
 }   // namespace f4m_1424ff1f0
 
 // @f4 0x1424ff250
-namespace f4m_1424ff250 {
-class MovementPathManagerArbiter;
-
-bool FUN_1424ff250(const MovementPathManagerArbiter*)
+// src: PC_PDB_2019 0x1424ff250
+unsigned char MovementPathManagerArbiter::GetArbiterSaveType() const
 {
     return true;
 }
-}   // namespace f4m_1424ff250
 
 // @f4 0x1424ff260
-namespace f4m_1424ff260 {
-// Always true (a trivial override).
-bool FUN_1424ff260()
+// src: PC_PDB_2019 0x1424ff260
+unsigned char MovementPathManagerArbiter::QClassArbiterSaveType()
 {
     return true;
 }
-}   // namespace f4m_1424ff260
 
 // @f4 0x1424ff270
 namespace f4m_1424ff270 {

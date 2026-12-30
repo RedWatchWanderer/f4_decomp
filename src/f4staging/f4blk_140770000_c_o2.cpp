@@ -5,54 +5,34 @@
 #include <string.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "PathingStreamMasterFileRead.h"
 
 // @f4 0x14077c020
-namespace f4m_14077c020 {
-struct Stream
+// src: PC_PDB_2019 0x14077c020
+bool PathingStreamMasterFileRead::DoRead(unsigned short& arRetShort)
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
-};
-
-bool FUN_14077c020(Stream* object, void* destination)
-{
-    memcpy_s(destination, 2, object->source, 2);
-    object->source += 2;
+    memcpy_s(&arRetShort, 2, pPointer, 2);
+    pPointer += 2;
     return true;
 }
-}   // namespace f4m_14077c020
 
 // @f4 0x14077c060
-namespace f4m_14077c060 {
-struct Stream
+// src: PC_PDB_2019 0x14077c060
+bool PathingStreamMasterFileRead::DoRead(int& arRetInt)
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
-};
-
-bool FUN_14077c060(Stream* object, void* destination)
-{
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(&arRetInt, 4, pPointer, 4);
+    pPointer += 4;
     return true;
 }
-}   // namespace f4m_14077c060
 
 // @f4 0x14077c0a0
-namespace f4m_14077c0a0 {
-struct Stream
+// src: PC_PDB_2019 0x14077c0a0
+bool PathingStreamMasterFileRead::DoRead(unsigned int& arRetInt)
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
-};
-
-bool FUN_14077c0a0(Stream* object, void* destination)
-{
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(&arRetInt, 4, pPointer, 4);
+    pPointer += 4;
     return true;
 }
-}   // namespace f4m_14077c0a0
 
 // @f4 0x14077c0e0
 namespace f4m_14077c0e0 {
@@ -89,20 +69,13 @@ bool FUN_14077c120(Stream* object, void* destination)
 }   // namespace f4m_14077c120
 
 // @f4 0x14077c160
-namespace f4m_14077c160 {
-struct Stream
+// src: PC_PDB_2019 0x14077c160
+bool PathingStreamMasterFileRead::DoRead(float& arRetFloat)
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
-};
-
-bool FUN_14077c160(Stream* object, void* destination)
-{
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(&arRetFloat, 4, pPointer, 4);
+    pPointer += 4;
     return true;
 }
-}   // namespace f4m_14077c160
 
 // @f4 0x14077c1a0
 namespace f4m_14077c1a0 {

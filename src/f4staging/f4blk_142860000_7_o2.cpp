@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSDFPrePassShader.h"
 
 // @f4 0x142867750
 namespace f4m_142867750 {
@@ -199,26 +200,20 @@ void FUN_142867950(const void* shader, unsigned int flags, char* name, unsigned 
 }   // namespace f4m_142867950
 
 // @f4 0x142867cc0
-namespace f4m_142867cc0 {
-// FUN_142867cc0: stores the given 32-bit value in the global DAT_1438c9560.
-// src: reasoned (name unknown)
-extern uint32_t DAT_1438c9560;
+extern BSGraphics::DepthStencilDepthMode DAT_1438c9560;   // DefaultDepthMode
 
-void FUN_142867cc0(uint32_t a_value)
+// src: PC_PDB_2019 0x142867cc0
+void BSDFPrePassShader::SetDefaultZMode(BSGraphics::DepthStencilDepthMode aMode)
 {
-    DAT_1438c9560 = a_value;
+    DAT_1438c9560 = aMode;
 }
-}   // namespace f4m_142867cc0
 
 // @f4 0x142867cd0
-namespace f4m_142867cd0 {
-class BSDFPrePassShader;
-
-unsigned int FUN_142867cd0(const BSDFPrePassShader*)
+// src: PC_PDB_2019 0x142867cd0
+unsigned int BSDFPrePassShader::GetBonesVertexConstant() const
 {
     return 26u;
 }
-}   // namespace f4m_142867cd0
 
 // @f4 0x142867ce0
 namespace f4m_142867ce0 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkpBallSocketConstraintAtom.h"
+#include "hkpRagdollConstraintData.h"
 
 // @f4 0x141930100
 namespace f4m_141930100 {
@@ -279,14 +281,11 @@ void FUN_1419301f0(void* apArg1, int apArg2, void* apArg3)
 }   // namespace f4m_1419301f0
 
 // @f4 0x141930290
-namespace f4m_141930290 {
-void FUN_1419301f0(void*, int, void*);
-
-void FUN_141930290(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141930290
+void hkpRagdollConstraintData::setTwistMotor(hkpConstraintMotor* motor)
 {
-    FUN_1419301f0(apArg1, 0, apArg2);
+    setMotor(hkpRagdollConstraintData::MOTOR_TWIST, motor);
 }
-}   // namespace f4m_141930290
 
 // @f4 0x1419302a0
 namespace f4m_1419302a0 {
@@ -306,14 +305,11 @@ void* FUN_1419302a0(Object* apArg1)
 }   // namespace f4m_1419302a0
 
 // @f4 0x1419302b0
-namespace f4m_1419302b0 {
-void FUN_1419301f0(void*, int, void*);
-
-void FUN_1419302b0(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x1419302b0
+void hkpRagdollConstraintData::setPlaneMotor(hkpConstraintMotor* motor)
 {
-    FUN_1419301f0(apArg1, 1, apArg2);
+    setMotor(hkpRagdollConstraintData::MOTOR_PLANE, motor);
 }
-}   // namespace f4m_1419302b0
 
 // @f4 0x1419302d0
 namespace f4m_1419302d0 {
@@ -333,14 +329,11 @@ void* FUN_1419302d0(Object* apArg1)
 }   // namespace f4m_1419302d0
 
 // @f4 0x1419302e0
-namespace f4m_1419302e0 {
-void FUN_1419301f0(void*, int, void*);
-
-void FUN_1419302e0(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x1419302e0
+void hkpRagdollConstraintData::setConeMotor(hkpConstraintMotor* motor)
 {
-    FUN_1419301f0(apArg1, 2, apArg2);
+    setMotor(hkpRagdollConstraintData::MOTOR_CONE, motor);
 }
-}   // namespace f4m_1419302e0
 
 // @f4 0x141930300
 namespace f4m_141930300 {
@@ -520,105 +513,27 @@ void hkpRagdollConstraintData::setBreachImpulse(float value)
 }   // namespace f4m_1419304e0
 
 // @f4 0x1419304f0
-namespace f4m_1419304f0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1419304f0
+float hkpRagdollConstraintData::getBreachImpulse() const
 {
-    uint8_t pad0[0x198];
-    float m198; // +0x198
-};
-
-
-float FUN_1419304f0(Object* apArg1)
-{
-    return apArg1->m198;
+    return m_atoms.m_ballSocket.m_breachImpulse;
 }
-}   // namespace f4m_1419304f0
 
 // @f4 0x141930500
-namespace f4m_141930500 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkpRagdollConstraintData
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-
-    uint8_t unknown008data[0x18b];
-    uint8_t bodyToNotify;
-};
-
-void FUN_141930500(hkpRagdollConstraintData* object, int bodyIndex)
+// src: PC_PDB_2019 0x141930500
+void hkpRagdollConstraintData::setBodyToNotify(int bodyIdx)
 {
     uint8_t flag = 1;
-    flag <<= bodyIndex;
-    object->bodyToNotify = flag;
+    flag <<= bodyIdx;
+    m_atoms.m_ballSocket.m_bodiesToNotify = flag;
 }
-}   // namespace f4m_141930500
 
 // @f4 0x141930520
-namespace f4m_141930520 {
-struct Object_141930520
+// src: PC_PDB_2019 0x141930520
+unsigned char hkpRagdollConstraintData::getNotifiedBodyIndex() const
 {
-    uint8_t unk000[0x193];   
-    uint8_t flags;           
-};
-
-uint32_t FUN_141930520(Object_141930520* object)
-{
-    return object->flags >> 1;
+    return m_atoms.m_ballSocket.m_bodiesToNotify >> 1;
 }
-}   // namespace f4m_141930520
 
 // @f4 0x141930530
 namespace f4m_141930530 {

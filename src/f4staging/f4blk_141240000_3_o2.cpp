@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "FirstPersonState.h"
 
 // @f4 0x141243040
 namespace f4m_141243040 {
@@ -501,15 +502,12 @@ void FirstPersonState::Init3D(NiAVObject& ar3DRoot, NiAVObject* apCameraParent)
 }   // namespace f4m_141243c40
 
 // @f4 0x141243de0
-namespace f4m_141243de0 {
-struct Record_141243de0 { unsigned char unknown[0x50]; void* first; void* last; };
-
-void FUN_141243de0(Record_141243de0* self)
+// src: PC_PDB_2019 0x141243de0
+void FirstPersonState::Clear3D()
 {
-    self->first = 0;
-    self->last = 0;
+    p1stPersonCameraObj = NULL;
+    p1stPersonFOVControl = NULL;
 }
-}   // namespace f4m_141243de0
 
 // @f4 0x141243e00
 namespace f4m_141243e00 {

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFaceGenBaseMorphExtraData.h"
+#include "BSFaceGenMorphData.h"
 
 // @f4 0x140684010
 namespace f4m_140684010 {
@@ -329,18 +331,11 @@ void FUN_140684540(Object* apThis)
 }   // namespace f4m_140684540
 
 // @f4 0x1406845b0
-namespace f4m_1406845b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* FUN_1406845b0(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1406845b0
+NiPoint3* BSFaceGenBaseMorphExtraData::AccessBaseVerts(CompactingStore::Accessor& arAccessor) const
+{
+    return pBaseVerts;
 }
-}   // namespace f4m_1406845b0
 
 // @f4 0x1406845c0
 namespace f4m_1406845c0 {
@@ -917,71 +912,51 @@ const NiRTTI* BSFaceGenMorphDataHead::GetRTTI() const
 }   // namespace f4m_140684f80
 
 // @f4 0x140684f90
-namespace f4m_140684f90 {
-class BSFaceGenMorphData;
-
-int FUN_140684f90(const BSFaceGenMorphData*)
+// src: PC_PDB_2019 0x140684f90
+bhkBlendCollisionObject* BSFaceGenMorphData::IsBhkBlendCollisionObject()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140684f90
 
 // @f4 0x140684fa0
-namespace f4m_140684fa0 {
-class BSFaceGenMorphData;
-
-int FUN_140684fa0(const BSFaceGenMorphData*)
+// src: PC_PDB_2019 0x140684fa0
+bhkLimitedHingeConstraint* BSFaceGenMorphData::IsBhkLimitedHingeConstraint()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140684fa0
 
 // @f4 0x140684fb0
-namespace f4m_140684fb0 {
-class BSFaceGenMorphData;
-
-int FUN_140684fb0(const BSFaceGenMorphData*)
+// src: PC_PDB_2019 0x140684fb0
+bhkNiCollisionObject* BSFaceGenMorphData::IsBhkNiCollisionObject()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140684fb0
 
 // @f4 0x140684fc0
-namespace f4m_140684fc0 {
-class BSFaceGenMorphData;
-
-int FUN_140684fc0(const BSFaceGenMorphData*)
+// src: PC_PDB_2019 0x140684fc0
+bhkRigidBody* BSFaceGenMorphData::IsBhkRigidBody() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140684fc0
 
 // @f4 0x140684fd0
-namespace f4m_140684fd0 {
-class BSFaceGenMorphData;
-
-int FUN_140684fd0(const BSFaceGenMorphData*)
+// src: PC_PDB_2019 0x140684fd0
+BSDynamicTriShape* BSFaceGenMorphData::IsDynamicTriShape()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140684fd0
 
 // @f4 0x140684fe0
-namespace f4m_140684fe0 {
-class BSFaceGenMorphData;
-
-int FUN_140684fe0(const BSFaceGenMorphData*)
+// src: PC_PDB_2019 0x140684fe0
+BSFadeNode* BSFaceGenMorphData::IsFadeNode()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140684fe0
 
 // @f4 0x140684ff0
-namespace f4m_140684ff0 {
-class BSFaceGenMorphData;
-
-int FUN_140684ff0(const BSFaceGenMorphData*)
+// src: PC_PDB_2019 0x140684ff0
+BSGeometry* BSFaceGenMorphData::IsGeometry()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140684ff0
+

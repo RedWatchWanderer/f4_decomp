@@ -4,76 +4,58 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "Sky.h"
+#include "SkyEffectController.h"
+#include "WeaponEnchantmentController.h"
 
 // @f4 0x140c7e000
-namespace f4m_140c7e000 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7e000(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e000
+bool WeaponEnchantmentController::GetUseParticleAttachExtent() const
 {
     return true;
 }
-}   // namespace f4m_140c7e000
 
 // @f4 0x140c7e010
-namespace f4m_140c7e010 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7e010(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e010
+bool WeaponEnchantmentController::GetDoParticles() const
 {
     return true;
 }
-}   // namespace f4m_140c7e010
 
 // @f4 0x140c7e020
-namespace f4m_140c7e020 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7e020(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e020
+bool WeaponEnchantmentController::GetParticlesUseLocalSpace() const
 {
     return true;
 }
-}   // namespace f4m_140c7e020
 
 // @f4 0x140c7e030
-namespace f4m_140c7e030 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7e030(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e030
+bool WeaponEnchantmentController::GetUseRootWorldRotate() const
 {
     return true;
 }
-}   // namespace f4m_140c7e030
 
 // @f4 0x140c7e040
-namespace f4m_140c7e040 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7e040(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e040
+bool WeaponEnchantmentController::GetIsRootActor() const
 {
     return false;
 }
-}   // namespace f4m_140c7e040
 
 // @f4 0x140c7e050
-namespace f4m_140c7e050 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7e050(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e050
+bool WeaponEnchantmentController::GetShaderUseParentCell() const
 {
     return false;
 }
-}   // namespace f4m_140c7e050
 
 // @f4 0x140c7e060
-namespace f4m_140c7e060 {
-class WeaponEnchantmentController;
-
-bool FUN_140c7e060(const WeaponEnchantmentController*)
+// src: PC_PDB_2019 0x140c7e060
+bool WeaponEnchantmentController::GetAllowTargetRoot() const
 {
     return false;
 }
-}   // namespace f4m_140c7e060
 
 // @f4 0x140c7e070
 namespace f4m_140c7e070 {
@@ -237,66 +219,46 @@ void* FUN_140c7e240()
 }   // namespace f4m_140c7e240
 
 // @f4 0x140c7e250
-namespace f4m_140c7e250 {
-void FUN_1406555b0();
-
-void FUN_140c7e250(void)
+// src: PC_PDB_2019 0x140c7e250
+BGSArtObject* SkyEffectController::GetHitEffectArt() const
 {
-    FUN_1406555b0();
-    return;
+    return Sky::GetCurrentEffectArt();
 }
-}   // namespace f4m_140c7e250
 
 // @f4 0x140c7e260
-namespace f4m_140c7e260 {
-class SkyEffectController;
-
-int FUN_140c7e260(const SkyEffectController*)
+// src: PC_PDB_2019 0x140c7e260
+TESEffectShader* SkyEffectController::GetHitEffectShader() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140c7e260
 
 // @f4 0x140c7e270
-namespace f4m_140c7e270 {
-class SkyEffectController;
-
-bool FUN_140c7e270(const SkyEffectController*)
+// src: PC_PDB_2019 0x140c7e270
+bool SkyEffectController::GetManagerHandlesSaveLoad() const
 {
     return false;
 }
-}   // namespace f4m_140c7e270
 
 // @f4 0x140c7e280
-namespace f4m_140c7e280 {
-class SkyEffectController;
-
-bool FUN_140c7e280(const SkyEffectController*)
+// src: PC_PDB_2019 0x140c7e280
+bool SkyEffectController::EffectAttachesToCamera() const
 {
     return true;
 }
-}   // namespace f4m_140c7e280
 
 // @f4 0x140c7e290
-namespace f4m_140c7e290 {
-void FUN_1406555e0();
-
-void FUN_140c7e290(void)
+// src: PC_PDB_2019 0x140c7e290
+bool SkyEffectController::EffectRotatesWithCamera() const
 {
-    FUN_1406555e0();
-    return;
+    return Sky::ReferenceEffectRotatesWithCamera();
 }
-}   // namespace f4m_140c7e290
 
 // @f4 0x140c7e2a0
-namespace f4m_140c7e2a0 {
-extern void FUN_140655540(void* value);
-
-void FUN_140c7e2a0(void*, void* value)
+// src: PC_PDB_2019 0x140c7e2a0
+void SkyEffectController::RemoveHitEffect(ReferenceEffect* apHitEffect)
 {
-    FUN_140655540(value);
+    Sky::RemoveReferenceEffect(apHitEffect);
 }
-}   // namespace f4m_140c7e2a0
 
 // @f4 0x140c7e2b0
 namespace f4m_140c7e2b0 {
@@ -716,22 +678,31 @@ void FUN_140c7e8f0(ListNode* list, void** itemPointer, NodeCallback callback, vo
 
 // @f4 0x140c7ea20
 namespace f4m_140c7ea20 {
-struct Object;
+class ReferenceEffect;
 
-struct Object
+template<class T>
+class BSSimpleList
 {
-	char pad00[0x68];
-	unsigned __int64 u68;
+public:
+	void Remove(const T& item, void (__cdecl* apDeallocateFn)(BSSimpleList<T>*, void*), void* apArg);
 };
 
-void FUN_140c7e8f0(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_140c7ea20(Object* apThis, unsigned __int64 auiArg1)
+class ActiveEffect
 {
-	unsigned __int64 v0 = apThis->u68;
+public:
+	void RemoveHitEffect(ReferenceEffect* apHitEffect);
+
+	char pad00[0x68];
+	BSSimpleList<ReferenceEffect*>* pHitEffects;
+};
+
+// src: PC_PDB_2019 0x140c7ea20
+void ActiveEffect::RemoveHitEffect(ReferenceEffect* apHitEffect)
+{
+	BSSimpleList<ReferenceEffect*>* v0 = this->pHitEffects;
 	if (v0)
 	{
-	FUN_140c7e8f0(v0, &auiArg1, 0, 0);
+		v0->Remove(apHitEffect, 0, 0);
 	}
 }
 }   // namespace f4m_140c7ea20
@@ -778,166 +749,249 @@ bool FUN_140c7eb40(void* context, ManagedObject* const& object)
 
 // @f4 0x140c7eb90
 namespace f4m_140c7eb90 {
-extern "C" void FUN_140c4e360(void* self);
-extern "C" void* FUN_14006d350(void* self);
+class Actor;
+class MagicItem;
+class Script;
+class ScriptLocals;
+class EffectItem { public: Script* GetScript(); };
+class ActiveEffect {
+public:
+    void** vfptr;
+    char pad08[0x90];
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 extern "C" void* DAT_142d31bd8;
 
-extern "C" void* FUN_140c7eb90(void* self, void* a2, void* a3, void* a4)
+class ScriptEffect : public ActiveEffect {
+public:
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+    // src: PC_PDB_2019 0x140c7eb90
+    ScriptEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+// src: PC_PDB_2019 0x140c7eb90
+ScriptEffect::ScriptEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) : ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c4e360(self);
-    *(void**)self = &DAT_142d31bd8;
-    void* result = FUN_14006d350(a4);
-    *(void**)((uint8_t*)self + 0x98) = result;
-    *(void**)((uint8_t*)self + 0xA0) = nullptr;
-    return self;
+    *(void**)this = &DAT_142d31bd8;
+    Script* result = apEffect->GetScript();
+    this->pScript = result;
+    this->pEffectLocals = nullptr;
 }
 }   // namespace f4m_140c7eb90
 
 // @f4 0x140c7ebe0
 namespace f4m_140c7ebe0 {
-extern void* DAT_142d31bd8[];
-void FUN_140c50020(void* apThis);
-void FUN_140c4e550(void* apThis);
-
-void FUN_140c7ebe0(void** apThis)
+class ActiveEffect
 {
-	*apThis = DAT_142d31bd8;
-	FUN_140c50020(apThis);
-	FUN_140c4e550(apThis);
+public:
+	void ClearTarget();
+};
+
+class ScriptEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c7ebe0
+	~ScriptEffect();
+};
+
+extern void* DAT_142d31bd8[];
+void ActiveEffect_dtor(ActiveEffect* apThis);
+
+// src: PC_PDB_2019 0x140c7ebe0
+ScriptEffect::~ScriptEffect()
+{
+	*reinterpret_cast<void**>(this) = DAT_142d31bd8;
+	((ActiveEffect*)this)->ClearTarget();
+	ActiveEffect_dtor((ActiveEffect*)this);
 }
 }   // namespace f4m_140c7ebe0
 
 // @f4 0x140c7ec10
 namespace f4m_140c7ec10 {
-void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
+void UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
 extern int DAT_1438cce00;            // its construction state, 2 once constructed
 
-void FUN_1404e0710(char*);
-void FUN_140c50070(char*);
+class ScriptLocals {
+public:
+    ~ScriptLocals();
+};
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c7ec10(char* arg0)
+class ActiveEffect {
+public:
+    virtual void ClearTargetImpl();
+};
+
+class Script;
+class ScriptEffect : public ActiveEffect {
+public:
+    char pad08[0x98 - 0x08];
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+    virtual void ClearTargetImpl();
+};
+
+// src: PC_PDB_2019 0x140c7ec10
+void ScriptEffect::ClearTargetImpl()
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xA0));
+    ScriptLocals* value1 = this->pEffectLocals;
     if (value1 != 0) {
-        FUN_1404e0710(value1);
+        value1->~ScriptLocals();
         int value3 = DAT_1438cce00;
         if (value3 != 2) {
-            FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+            UpdateInitState(&DAT_1438cc980, (unsigned int*)&DAT_1438cce00);
         }
         DAT_1438cc980.Deallocate(value1, false);
     }
-    FUN_140c50070(arg0);
+    ActiveEffect::ClearTargetImpl();
 }
 }   // namespace f4m_140c7ec10
 
 // @f4 0x140c7ed60
 namespace f4m_140c7ed60 {
-extern "C" void* FUN_1404e2350(void* self);
-extern "C" void FUN_1404e2860(void* a, void* b, void* c);
-
-struct Cls_140c7ed60 {
-    uint8_t unk00[0x58];
-    void* ptr58;
-    uint8_t unk60[0x38];
-    void* ptr98;
-    void* ptrA0;
+class ScriptLocals;
+class TESObjectREFR;
+class Script {
+public:
+    ScriptLocals* CloneLocals();
+    void RunScriptEffectStart(TESObjectREFR* apTargetRef, ScriptLocals* apEffectLocals);
 };
 
-extern "C" void FUN_140c7ed60(Cls_140c7ed60* self)
+class ActiveEffect {
+public:
+    virtual void _dtor();
+    uint8_t pad08[0x50];
+    TESObjectREFR* pTarget;	// 0x58
+};
+
+class ScriptEffect : public ActiveEffect {
+public:
+    uint8_t pad60[0x38];
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+
+    virtual void Start();
+};
+
+// src: PC_PDB_2019 0x140c7ed60
+void ScriptEffect::Start()
 {
-    void* p98 = self->ptr98;
+    Script* p98 = this->pScript;
     if (p98 == nullptr) {
         return;
     }
-    if (self->ptr58 == nullptr) {
+    if (this->pTarget == nullptr) {
         return;
     }
-    void* r = FUN_1404e2350(p98);
-    void* p58 = self->ptr58;
-    self->ptrA0 = r;
+    ScriptLocals* r = p98->CloneLocals();
+    TESObjectREFR* p58 = this->pTarget;
+    this->pEffectLocals = r;
     void** vtbl = *reinterpret_cast<void***>(p58);
     typedef void* (*Fn)(void*);
     void* v = reinterpret_cast<Fn>(vtbl[2])(p58);
-    FUN_1404e2860(self->ptr98, v, r);
+    this->pScript->RunScriptEffectStart((TESObjectREFR*)v, r);
 }
 }   // namespace f4m_140c7ed60
 
 // @f4 0x140c7edc0
 namespace f4m_140c7edc0 {
-void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
+void UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
 extern int DAT_1438cce00;            // its construction state, 2 once constructed
 
-void FUN_1404e28d0(char*, char*, char*);
-void FUN_1404e0710(char*);
+class ScriptLocals {
+public:
+    ~ScriptLocals();
+};
+class MagicTarget;
+class TESObjectREFR;
+class Script {
+public:
+    void RunScriptEffectFinish(TESObjectREFR* apTargetRef, ScriptLocals* apEffectLocals);
+};
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c7edc0(char* arg0)
+class ActiveEffect {
+public:
+    virtual void _dtor();
+    char pad08[0x50];
+    MagicTarget* pTarget;
+};
+
+class ScriptEffect : public ActiveEffect {
+public:
+    char pad60[0x38];
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+    virtual void Finish();
+};
+
+// src: PC_PDB_2019 0x140c7edc0
+void ScriptEffect::Finish()
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x98));
+    Script* value1 = this->pScript;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x58));
+        MagicTarget* value2 = this->pTarget;
         if (value2 != 0) {
             char* value3 = *reinterpret_cast<char**>(value2);
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0xA0));
-            char* result5 = (*reinterpret_cast<char* (***)(char*)>(value2))[2](value2);
-            char* value6 = *reinterpret_cast<char**>((arg0 + 0x98));
-            FUN_1404e28d0(value6, result5, value4);
+            ScriptLocals* value4 = this->pEffectLocals;
+            char* result5 = (*reinterpret_cast<char* (***)(char*)>(value2))[2]((char*)value2);
+            Script* value6 = this->pScript;
+            value6->RunScriptEffectFinish((TESObjectREFR*)result5, value4);
         }
     }
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0xA0));
+    ScriptLocals* value8 = this->pEffectLocals;
     if (value8 != 0) {
-        FUN_1404e0710(value8);
+        value8->~ScriptLocals();
         int value10 = DAT_1438cce00;
         if (value10 != 2) {
-            FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+            UpdateInitState(&DAT_1438cc980, (unsigned int*)&DAT_1438cce00);
         }
         DAT_1438cc980.Deallocate(value8, false);
-        *reinterpret_cast<char**>((arg0 + 0xA0)) = 0;
+        this->pEffectLocals = 0;
     }
 }
 }   // namespace f4m_140c7edc0
 
 // @f4 0x140c7ee60
 namespace f4m_140c7ee60 {
-struct Object;
-class Type1_58;
-
-struct Object
-{
-	char pad00[0x58];
-	Type1_58* p58;
-	char pad60[0x38];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-};
-
-class Type1_58
-{
-
+class TESObjectREFR;
+class ScriptLocals;
+class Script {
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual unsigned __int64 V2();
+    void RunScriptEffectUpdate(TESObjectREFR* apTargetRef, ScriptLocals* apEffectLocals, float afSecondsElapsed);
 };
 
-void FUN_1404e2940(unsigned __int64, unsigned __int64, unsigned __int64, float);
+class ActiveEffect {
+public:
+    virtual void _dtor();
+    char pad08[0x50];
+    TESObjectREFR* pTarget;	// 0x58
+};
 
-void FUN_140c7ee60(Object* apThis, float afArg1)
+class ScriptEffect : public ActiveEffect
 {
-	if (apThis->u98)
-	{
-	Type1_58* v0 = apThis->p58;
-	if (v0)
-	{
-	unsigned __int64 r0 = v0->V2();
-	FUN_1404e2940(apThis->u98, r0, apThis->ua0, afArg1);
-	}
-	}
+public:
+    char pad60[0x38];
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+    virtual void Update(float afSecondsElapsed);
+};
+
+// src: PC_PDB_2019 0x140c7ee60
+void ScriptEffect::Update(float afSecondsElapsed)
+{
+    if (this->pScript)
+    {
+        TESObjectREFR* v0 = this->pTarget;
+        if (v0)
+        {
+            unsigned __int64 r0 = (*reinterpret_cast<unsigned __int64 (**)(TESObjectREFR*)>(*reinterpret_cast<void***>(v0) + 2))(v0);
+            this->pScript->RunScriptEffectUpdate((TESObjectREFR*)r0, this->pEffectLocals, afSecondsElapsed);
+        }
+    }
 }
 }   // namespace f4m_140c7ee60
 
@@ -1054,37 +1108,58 @@ void ScriptEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x140c7ef50
 namespace f4m_140c7ef50 {
-extern "C" void FUN_140c4f660(void* self);
-extern "C" void FUN_140d06e20(void* self, void* out, uint32_t a, uint32_t b);
-extern "C" void* FUN_1404e2350(void* self);
-extern "C" void FUN_1404e1320(void* self, void* arg);
-extern "C" void FUN_1404e06f0(void* self);
-extern "C" void FUN_1404e0710(void* self);
-
-struct Cls_140c7ef50 {
-    uint8_t unk00[0x98];
-    void* unk98;
-    void* unk_a0;
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
 };
 
-extern "C" void FUN_140c7ef50(Cls_140c7ef50* self, void* arg)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {
+};
+
+class ScriptLocals {
+public:
+    uint8_t pad00[0x30];
+    ScriptLocals() throw();
+    ~ScriptLocals() throw();
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) throw();
+};
+
+class Script {
+public:
+    ScriptLocals* CloneLocals();
+};
+
+class ActiveEffect {
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    uint8_t pad08[0x90];
+};
+
+class ScriptEffect : public ActiveEffect {
+public:
+    Script* pScript;              // 98
+    ScriptLocals* pEffectLocals;  // a0
+
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140c7ef50
+void ScriptEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140c4f660(self);
-    uint8_t flag = 0;
-    FUN_140d06e20(arg, &flag, 1, 1);
-    if (flag != 0) {
-        if (self->unk_a0 == nullptr) {
-            self->unk_a0 = FUN_1404e2350(self->unk98);
+    ActiveEffect::LoadGame(apLoadGameBuffer);
+    bool bhasLocals = false;
+    apLoadGameBuffer->LoadDataEndian(&bhasLocals, 1, 1);
+    if (bhasLocals) {
+        if (pEffectLocals == nullptr) {
+            pEffectLocals = pScript->CloneLocals();
         }
-        void* p = self->unk_a0;
+        ScriptLocals* p = pEffectLocals;
         if (p != nullptr) {
-            FUN_1404e1320(p, arg);
+            p->LoadGame(apLoadGameBuffer);
             return;
         }
-        uint8_t buf[0x30];
-        FUN_1404e06f0(buf);
-        FUN_1404e1320(buf, arg);
-        FUN_1404e0710(buf);
+        ScriptLocals tempLocals;
+        tempLocals.LoadGame(apLoadGameBuffer);
     }
 }
 }   // namespace f4m_140c7ef50

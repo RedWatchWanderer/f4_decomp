@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142450000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_HeapPT_AllocBitSet1.h"
+#include "Scaleform_HeapPT_FreeBin.h"
+#include "Scaleform_Heap_HeapSegment.h"
 
 
 // @f4 0x142458340
@@ -949,36 +952,15 @@ void AllocBitSet1::InitSegment(HeapSegment* seg)
 }   // namespace f4m_142458880
 
 // @f4 0x142458920
-namespace f4m_142458920 {
-// One allocated block descriptor.  src: reasoned name
-struct Block
+namespace Scaleform {
+namespace HeapPT {
+// src: PC_PDB_2019 0x142458920
+void AllocBitSet1::ReleaseSegment(Scaleform::Heap::HeapSegment* seg)
 {
-    uint8_t m_auGap00[0x38];
-    void* m_pMemory;   // 0x38
-};
-
-// The allocator embedded in the owner at +0x10.  src: reasoned name
-struct Allocator
-{
-    uint8_t m_auData[8];
-};
-
-// The object whose allocator returns the block.  src: reasoned name
-struct Owner
-{
-    uint8_t m_auGap00[0x10];
-    Allocator m_kAllocator;   // 0x10
-};
-
-// Returns the block's memory to the allocator.  src: reasoned name
-extern "C" void FUN_1422f2770(Allocator* allocator, void* memory);
-
-// src: reasoned name — frees the block through the owner's allocator.
-void FUN_142458920(Owner* self, Block* block)
-{
-    FUN_1422f2770(&self->m_kAllocator, block->m_pMemory);
+    Bin.Pull(seg->pData);
 }
-}   // namespace f4m_142458920
+}
+}
 
 // @f4 0x142458930
 namespace f4m_142458930 {

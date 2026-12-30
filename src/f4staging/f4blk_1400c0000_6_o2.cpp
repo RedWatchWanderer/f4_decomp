@@ -780,67 +780,105 @@ void ConstructBSExtraData_1400c6920(BSExtraData* object)
 
 // @f4 0x1400c6940
 namespace f4m_1400c6940 {
-struct Object;
+class BGSSaveFormBuffer;
 
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+class ActorValueStorage {
+public:
+    char pad00[0x38];
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-void FUN_140e261f0(void*);
+class ExtraActorValueStorage {
+public:
+    char pad00[0x18];
+    ActorValueStorage kStorage;
 
-void FUN_1400c6940(Object* apArg1)
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+};
+
+// src: PC_PDB_2019 0x1400c6940
+void ExtraActorValueStorage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    FUN_140e261f0(&apArg1->m18);
+    kStorage.SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_1400c6940
 
 // @f4 0x1400c6950
 namespace f4m_1400c6950 {
-struct Object;
+class BGSLoadFormBuffer;
 
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+class ActorValueStorage {
+public:
+    char pad00[0x38];
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-void FUN_140e263a0(void*);
+class ExtraActorValueStorage {
+public:
+    char pad00[0x18];
+    ActorValueStorage kStorage;
 
-void FUN_1400c6950(Object* apArg1)
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x1400c6950
+void ExtraActorValueStorage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140e263a0(&apArg1->m18);
+    kStorage.LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_1400c6950
 
 // @f4 0x1400c6960
 namespace f4m_1400c6960 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+class ActorValueStorage {
+public:
+    char pad00[0x38];
+    void Revert();
 };
 
-void FUN_140e26440(void*);
+class ExtraActorValueStorage {
+public:
+    char pad00[0x18];
+    ActorValueStorage kStorage;
 
-void FUN_1400c6960(Object* apArg1)
+    void Revert();
+};
+
+// src: PC_PDB_2019 0x1400c6960
+void ExtraActorValueStorage::Revert()
 {
-    FUN_140e26440(&apArg1->m18);
+    kStorage.Revert();
 }
 }   // namespace f4m_1400c6960
 
 // @f4 0x1400c6970
 namespace f4m_1400c6970 {
-// src: reasoned name
+class ActorValueStorage {
+public:
+    char pad00[0x38];
+    bool Compare(const ActorValueStorage& arSource) const;
+};
 
-void* FUN_140e264c0(void*, void*);
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+    BSExtraData* pNext;
+    unsigned short usFlags;
+    unsigned char cEtype;
+};
 
-void* FUN_1400c6970(char* rcx, char* rdx)
+class ExtraActorValueStorage : public BSExtraData {
+public:
+    ActorValueStorage kStorage;
+
+private:
+    virtual bool CompareImpl(const BSExtraData& arCompare) const;
+};
+
+// src: PC_PDB_2019 0x1400c6970
+bool ExtraActorValueStorage::CompareImpl(const BSExtraData& arCompare) const
 {
-    return FUN_140e264c0(rcx + 24, rdx + 24);
+    return kStorage.Compare(static_cast<const ExtraActorValueStorage&>(arCompare).kStorage);
 }
 }   // namespace f4m_1400c6970
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Formatter.h"
 
 // @f4 0x1421ba080
 namespace f4m_1421ba080 {
@@ -409,32 +410,40 @@ void ArrayDataBase<Scaleform::MsgFormat::fmt_record, AllocatorGH_POD<Scaleform::
 }   // namespace f4m_1421ba1c0
 
 // @f4 0x1421ba3e0
-namespace f4m_1421ba3e0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba3e0() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421ba3e0
+void Formatter::SetNextStr(const StringDataPtr&)
+{
 }
-}   // namespace f4m_1421ba3e0
+}
 
 // @f4 0x1421ba3f0
-namespace f4m_1421ba3f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba3f0() {
+namespace Scaleform {
+class FmtResource;
 }
-}   // namespace f4m_1421ba3f0
+
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421ba3f0
+void Formatter::SetParent(const FmtResource&)
+{
+}
+}
 
 // @f4 0x1421ba400
-namespace f4m_1421ba400 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba400() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421ba400
+void Formatter::SetParentPos(unsigned char)
+{
 }
-}   // namespace f4m_1421ba400
+}
 
 // @f4 0x1421ba410
-namespace f4m_1421ba410 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba410() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421ba410
+void Formatter::SetParentRef(Formatter::ParentRef)
+{
 }
-}   // namespace f4m_1421ba410
+}
 
 // @f4 0x1421ba420
 namespace f4m_1421ba420 {
@@ -452,11 +461,12 @@ void FUN_1421ba420(FlagsObject_1421ba420* object, uint8_t value)
 }   // namespace f4m_1421ba420
 
 // @f4 0x1421ba430
-namespace f4m_1421ba430 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ba430() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421ba430
+void Formatter::SetPrevStr(const StringDataPtr&)
+{
 }
-}   // namespace f4m_1421ba430
+}
 
 // @f4 0x1421ba440
 namespace f4m_1421ba440 {

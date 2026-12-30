@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpMultithreadedSimulation.h"
 #include "havok_base.h"
 
 // @f4 0x141779030
@@ -43,14 +44,11 @@ void hknpMultithreadedSimulation::solve(hknpSimulationContext& simulationContext
 }   // namespace f4m_141779030
 
 // @f4 0x1417790b0
-namespace f4m_1417790b0 {
-void FUN_14177bab0(void*, int, int);
-
-void FUN_1417790b0(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1417790b0
+void hknpMultithreadedSimulation::checkConsistency(hknpWorld* world, int checkFlags)
 {
-    FUN_14177bab0(apArg2, apArg3, 0);
+    checkConsistencyOfCollisionCaches(world, checkFlags, false);
 }
-}   // namespace f4m_1417790b0
 
 // @f4 0x141779f70
 namespace f4m_141779f70 {

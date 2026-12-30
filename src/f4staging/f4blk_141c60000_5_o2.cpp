@@ -4,24 +4,21 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPSysMeshUpdateModifier.h"
+#include "NiPSysModifier.h"
+#include "NiStream.h"
 
 // @f4 0x141c65050
-namespace f4m_141c65050 {
-class NiPSysMeshEmitter;
-
-void FUN_141c65050(NiPSysMeshEmitter*)
+// src: PC_PDB_2019 0x141c65050
+void NiPSysModifier::Initialize(NiPSysData*, unsigned short, NiPoint3*)
 {
 }
-}   // namespace f4m_141c65050
 
 // @f4 0x141c65060
-namespace f4m_141c65060 {
-class NiPSysMeshEmitter;
-
-void FUN_141c65060(NiPSysMeshEmitter*)
+// src: PC_PDB_2019 0x141c65060
+void NiPSysModifier::HandleReset()
 {
 }
-}   // namespace f4m_141c65060
 
 // @f4 0x141c65070
 namespace f4m_141c65070 {
@@ -419,28 +416,13 @@ NiPSysMeshUpdateModifier* FUN_141c65330(const NiPSysMeshUpdateModifier* source, 
 }   // namespace f4m_141c65330
 
 // @f4 0x141c654c0
-namespace f4m_141c654c0 {
-// NiPSysMeshUpdateModifier::LoadBinary (vtable slot 27): loads the base
-// modifier data, sets the update order, then reads the mesh link array.
-
-struct NiStream;
-
-struct NiPSysMeshUpdateModifier
+// src: PC_PDB_2019 0x141c654c0
+void NiPSysMeshUpdateModifier::LoadBinary(NiStream& kStream)
 {
-	char pad00[0x18];
-	uint32_t order;  // +0x18
-};
-
-void FUN_141c64e40(NiPSysMeshUpdateModifier* self, NiStream* stream);
-void FUN_141bba070(NiStream* stream);
-
-void FUN_141c654c0(NiPSysMeshUpdateModifier* self, NiStream* stream)
-{
-	FUN_141c64e40(self, stream);
-	self->order = 0x1964;
-	FUN_141bba070(stream);
+    NiPSysModifier::LoadBinary(kStream);
+    m_uiOrder = 0x1964;
+    kStream.ReadMultipleLinkIDs();
 }
-}   // namespace f4m_141c654c0
 
 // @f4 0x141c65640
 namespace f4m_141c65640 {
@@ -923,16 +905,13 @@ NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self
 }   // namespace f4m_141c65de0
 
 // @f4 0x141c65e30
-namespace f4m_141c65e30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c65800();
-
-void FUN_141c65e30(void)
+namespace CreateNS_NiPSysMeshUpdateModifier {
+// src: PC_PDB_2019 0x141c65e30
+NiObject* Create()
 {
-    FUN_141c65800();
-    return;
+    return NiPSysMeshUpdateModifier::CreateObject();
 }
-}   // namespace f4m_141c65e30
+}
 
 // @f4 0x141c65e40
 namespace f4m_141c65e40 {

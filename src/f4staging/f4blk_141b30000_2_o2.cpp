@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSPCGamepadDeviceDelegate.h"
 
 // @f4 0x141b32000
 namespace f4m_141b32000 {
@@ -244,13 +245,10 @@ void FUN_141b322e0(BSPCGamepadDeviceDelegate*)
 }   // namespace f4m_141b322e0
 
 // @f4 0x141b322f0
-namespace f4m_141b322f0 {
-class BSPCGamepadDeviceDelegate;
-
-void FUN_141b322f0(BSPCGamepadDeviceDelegate*)
+// src: PC_PDB_2019 0x141b322f0
+void BSPCGamepadDeviceDelegate::Initialize()
 {
 }
-}   // namespace f4m_141b322f0
 
 // @f4 0x141b32300
 namespace f4m_141b32300 {

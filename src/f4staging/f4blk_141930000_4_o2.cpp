@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkOffsetOnlyStreamWriter.h"
 
 // @f4 0x141934310
 namespace f4m_141934310 {
@@ -280,35 +281,16 @@ unsigned char* FUN_141934800(const void* context, unsigned char* value)
 }   // namespace f4m_141934800
 
 // @f4 0x141934810
-namespace f4m_141934810 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkStreamWriter
+// src: PC_PDB_2019 0x141934810
+int hkOffsetOnlyStreamWriter::write(const void*, int n)
 {
-public:
-    virtual void unknown000();
-    uint8_t unknown008[8];
-};
-
-class hkOffsetOnlyStreamWriter : public hkStreamWriter
-{
-public:
-    int m_offset;
-    int m_eofOffset;
-
-    virtual int write(const void* source, int count);
-};
-
-int FUN_141934810(hkOffsetOnlyStreamWriter* const object, const void* source, int count)
-{
-    int eofOffset = object->m_eofOffset;
-    object->m_offset += count;
-    if (object->m_offset > eofOffset)
-        eofOffset = object->m_offset;
-    object->m_eofOffset = eofOffset;
-    return count;
+    int eofOffset = m_eofOffset;
+    m_offset += n;
+    if (m_offset > eofOffset)
+        eofOffset = m_offset;
+    m_eofOffset = eofOffset;
+    return n;
 }
-}   // namespace f4m_141934810
 
 // @f4 0x141934830
 namespace f4m_141934830 {

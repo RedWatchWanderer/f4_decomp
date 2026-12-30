@@ -2,18 +2,18 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiBlendAccumTransformInterpolator.h"
+#include "NiBlendInterpolator.h"
+#include "NiInterpolator.h"
 
 // @f4 0x141c29680
-namespace f4m_141c29680 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c27bf0();
-
-void FUN_141c29680(void)
+namespace CreateNS_NiBlendAccumTransformInterpolator {
+// src: PC_PDB_2019 0x141c29680
+NiObject* Create()
 {
-    FUN_141c27bf0();
-    return;
+    return NiBlendAccumTransformInterpolator::CreateObject();
 }
-}   // namespace f4m_141c29680
+}
 
 // @f4 0x141c29690
 namespace f4m_141c29690 {
@@ -217,34 +217,56 @@ void FUN_141c29840(LoadTarget* self, Reader* reader)
 
 // @f4 0x141c29880
 namespace f4m_141c29880 {
-extern "C" void FUN_141c1c050(void* object, void* argument);
-extern "C" void FUN_141b92bf0(void* object, void* argument);
+class NiStream;
 
-// The object holding the three sub-objects.  src: reasoned name
-struct Container
+class NiQuatTransform
 {
-    uint8_t m_auData[0x60];
+public:
+    void SaveBinary(NiStream& kStream);
+
+    char pad00[0x20];
 };
 
-// src: reasoned name — initialises the three sub-objects.
-void FUN_141c29880(Container* self, void* argument)
+class NiMatrix3
 {
-    FUN_141c1c050((uint8_t*)self + 4, argument);
-    FUN_141c1c050((uint8_t*)self + 0x24, argument);
-    FUN_141b92bf0((uint8_t*)self + 0x50, argument);
+public:
+    void SaveBinary(NiStream& stream);
+
+    char pad00[0x30];
+};
+
+class NiBlendAccumTransformInterpolator
+{
+public:
+    class AccumArrayItem
+    {
+    public:
+        void SaveBinary(NiStream& kStream);
+
+        char pad00[0x4];
+        NiQuatTransform m_kLastValue;   // 0x4
+        NiQuatTransform m_kDeltaValue;   // 0x24
+        char pad44[0xc];
+        NiMatrix3 m_kRefFrame;   // 0x50
+    };
+
+};
+
+// src: PC_PDB_2019 0x141c29880
+void NiBlendAccumTransformInterpolator::AccumArrayItem::SaveBinary(NiStream& kStream)
+{
+    m_kLastValue.SaveBinary(kStream);
+    m_kDeltaValue.SaveBinary(kStream);
+    m_kRefFrame.SaveBinary(kStream);
 }
 }   // namespace f4m_141c29880
 
 // @f4 0x141c29d10
-namespace f4m_141c29d10 {
-void FUN_141c2bce0();
-
-void FUN_141c29d10(void)
+// src: PC_PDB_2019 0x141c29d10
+void NiBlendInterpolator::LinkObject(NiStream& kStream)
 {
-    FUN_141c2bce0();
-    return;
+    NiInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c29d10
 
 // @f4 0x141c29d20
 namespace f4m_141c29d20 {

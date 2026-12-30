@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "TESAudio_VoiceCategoryMgmt_DuckingModeManager.h"
 
 // @f4 0x140c9f040
 namespace f4m_140c9f040 {
@@ -615,19 +616,15 @@ void FUN_140c9fbd0()
 }   // namespace f4m_140c9fbd0
 
 // @f4 0x140c9fbe0
-namespace f4m_140c9fbe0 {
-// The state the setter stores into.
-struct UnkState_140c9fbe0 {
-    int32_t unk00;  // +0x00
-    int32_t unk04;  // +0x04
-    int32_t unk08;  // +0x08
-};
-
-void FUN_140c9fbe0(UnkState_140c9fbe0 *state, int32_t value)
+namespace TESAudio {
+namespace VoiceCategoryMgmt {
+// src: PC_PDB_2019 0x140c9fbe0
+void DuckingModeManager::SetCooldownMS(unsigned int aMillisecs)
 {
-    state->unk08 = value;
+    CooldownMS = aMillisecs;
 }
-}   // namespace f4m_140c9fbe0
+}
+}
 
 // @f4 0x140c9fbf0
 namespace f4m_140c9fbf0 {

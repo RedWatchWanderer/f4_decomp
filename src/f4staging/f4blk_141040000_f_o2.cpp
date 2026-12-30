@@ -4,6 +4,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "CombatInventoryItem.h"
+#include "CombatInventoryItemOneHandedBlock.h"
+#include "CombatInventoryItemShield.h"
+#include "CombatInventoryItemTorch.h"
 
 // @f4 0x14104f000
 namespace f4m_14104f000 {
@@ -168,45 +172,29 @@ void* FUN_14104f160(Object* apArg1, void* apArg2, float apArg3, float apArg4)
 }   // namespace f4m_14104f160
 
 // @f4 0x14104f1f0
-namespace f4m_14104f1f0 {
-struct Self14104f1f0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x38
-float FUN_14104f1f0(Self14104f1f0* self)
+// src: PC_PDB_2019 0x14104f1f0
+float CombatInventoryItemShield::GetMaxRange() const
 {
-    return self->value;
+    return fMaxRange;
 }
-}   // namespace f4m_14104f1f0
 
 // @f4 0x14104f200
-namespace f4m_14104f200 {
-struct ScaledFloatOwner {
-    uint8_t unk00[0x38];
-    float value;   // 38
-};
+extern float DAT_143722af0;   // the value of the setting fCombatInventoryOptimalRangePercent
 
-extern float DAT_143722af0;   // the scale
-
-// src: the function's name is not known. Returns the +0x38 value times DAT_143722af0.
-float FUN_14104f200(ScaledFloatOwner* owner)
+// src: PC_PDB_2019 0x14104f200
+float CombatInventoryItemShield::GetOptimalRange() const
 {
-    return DAT_143722af0 * owner->value;
+    return DAT_143722af0 * fMaxRange;
 }
-}   // namespace f4m_14104f200
 
 // @f4 0x14104f220
-namespace f4m_14104f220 {
-extern "C" float DAT_143722a18;
-struct Obj {
-    char m_pad_0[0x38];
-    float m_f;
-};
+extern float DAT_143722a18;   // the value of the setting fCombatInventoryShieldEquipRange
 
-float FUN_14104f220(Obj* self) { return DAT_143722a18 + self->m_f; }
-}   // namespace f4m_14104f220
+// src: PC_PDB_2019 0x14104f220
+float CombatInventoryItemShield::GetEquipRange() const
+{
+    return DAT_143722a18 + fMaxRange;
+}
 
 // @f4 0x14104f240
 namespace f4m_14104f240 {
@@ -755,18 +743,11 @@ void* FUN_14104f6a0(Object* apArg1, void* apArg2, float apArg3, float apArg4)
 }   // namespace f4m_14104f6a0
 
 // @f4 0x14104f760
-namespace f4m_14104f760 {
-struct Self14104f760 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x20
-float FUN_14104f760(Self14104f760* self)
+// src: PC_PDB_2019 0x14104f760
+float CombatInventoryItemOneHandedBlock::CalculateScore(CombatController*) const
 {
-    return self->value;
+    return fScore;
 }
-}   // namespace f4m_14104f760
 
 // @f4 0x14104f770
 namespace f4m_14104f770 {
@@ -886,58 +867,29 @@ uint64_t FUN_14104f9c0(uint64_t arg1, uint64_t arg2, float arg3, float arg4)
 }   // namespace f4m_14104f9c0
 
 // @f4 0x14104fa70
-namespace f4m_14104fa70 {
-// CombatInventoryItemTorch; src: RTTI. include/ does not define it yet.
-struct CombatInventoryItemTorch {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    float unk38;
-};
-
-float FUN_14104fa70(CombatInventoryItemTorch* self)
+// src: PC_PDB_2019 0x14104fa70
+float CombatInventoryItemTorch::GetMaxRange() const
 {
-    return self->unk38;
+    return fMaxRange;
 }
-}   // namespace f4m_14104fa70
 
 // @f4 0x14104fa80
-namespace f4m_14104fa80 {
-struct ScaledFloatOwner {
-    uint8_t unk00[0x38];
-    float value;   // 38
-};
+extern float DAT_143722af0;   // the value of the setting fCombatInventoryOptimalRangePercent
 
-extern float DAT_143722af0;   // the scale
-
-// src: the function's name is not known. Returns the +0x38 value times DAT_143722af0.
-float FUN_14104fa80(ScaledFloatOwner* owner)
+// src: PC_PDB_2019 0x14104fa80
+float CombatInventoryItemTorch::GetOptimalRange() const
 {
-    return DAT_143722af0 * owner->value;
+    return DAT_143722af0 * fMaxRange;
 }
-}   // namespace f4m_14104fa80
 
 // @f4 0x14104faa0
-namespace f4m_14104faa0 {
-extern "C" float DAT_143722a30;
-struct Obj {
-    char m_pad_0[0x38];
-    float m_f;
-};
+extern float DAT_143722a30;   // the value of the setting fCombatInventoryTorchEquipRange
 
-float FUN_14104faa0(Obj* self) { return DAT_143722a30 + self->m_f; }
-}   // namespace f4m_14104faa0
+// src: PC_PDB_2019 0x14104faa0
+float CombatInventoryItemTorch::GetEquipRange() const
+{
+    return DAT_143722a30 + fMaxRange;
+}
 
 // @f4 0x14104fac0
 namespace f4m_14104fac0 {

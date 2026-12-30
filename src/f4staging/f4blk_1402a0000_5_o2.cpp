@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "BGSCharacterTint_Entry.h"
+#include "BGSCharacterTint_EntryType.h"
+#include "BGSCharacterTint_MaskEntry.h"
+#include "BGSCharacterTint_Template_Entry.h"
 
 // @f4 0x1402a5030
 namespace f4m_1402a5030 {
@@ -559,21 +563,21 @@ void FUN_1402a5880(Self_1402a5880* self, Stream_1402a5880* st)
 }   // namespace f4m_1402a5880
 
 // @f4 0x1402a58a0
-namespace f4m_1402a58a0 {
-// Does nothing (an empty override or callback).
-void FUN_1402a58a0()
+namespace BGSCharacterTint {
+// src: PC_PDB_2019 0x1402a58a0
+void Entry::LoadFromImpl(const BSStreamer::ScrapStreamer& arStreamer)
 {
 }
-}   // namespace f4m_1402a58a0
+}
 
 // @f4 0x1402a58b0
-namespace f4m_1402a58b0 {
-// src: RTTI - BGSCharacterTint::MaskEntry, virtual function slot 5.
-int FUN_1402a58b0()
+namespace BGSCharacterTint {
+// src: PC_PDB_2019 0x1402a58b0
+EntryType MaskEntry::GetType() const
 {
-	return 0;
+    return Type_Mask;
 }
-}   // namespace f4m_1402a58b0
+}
 
 // @f4 0x1402a58c0
 namespace f4m_1402a58c0 {
@@ -983,10 +987,15 @@ void* FUN_1402a5dd0(int aeSlot, unsigned short ausID)
 }   // namespace f4m_1402a5dd0
 
 // @f4 0x1402a5f50
-namespace f4m_1402a5f50 {
-// Returns zero as a float.
-float FUN_1402a5f50() { return 0.0f; }
-}   // namespace f4m_1402a5f50
+namespace BGSCharacterTint {
+namespace Template {
+// src: PC_PDB_2019 0x1402a5f50
+float Entry::GetDefaultValue() const
+{
+    return 0.0f;
+}
+}
+}
 
 // @f4 0x1402a5f60
 namespace f4m_1402a5f60 {

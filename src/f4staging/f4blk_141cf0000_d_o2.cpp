@@ -7,6 +7,11 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "BSMultiBoundCapsule.h"
+#include "BSMultiBoundShape.h"
+#include "BSPSysStripUpdateModifier.h"
+#include "BSPSysSubTexModifier.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141cfd040
 namespace f4m_141cfd040 {
@@ -158,26 +163,19 @@ extern "C" void FUN_141cfd170(Cls_141cfd170* self, Cls_141cfd170_arg* arg)
 }   // namespace f4m_141cfd170
 
 // @f4 0x141cfd1d0
-namespace f4m_141cfd1d0 {
-void FUN_141cc2bc0();
-
-void FUN_141cfd1d0(void)
+// src: PC_PDB_2019 0x141cfd1d0
+void BSMultiBoundCapsule::LinkObject(NiStream& arStream)
 {
-    FUN_141cc2bc0();
-    return;
+    BSMultiBoundShape::LinkObject(arStream);
 }
-}   // namespace f4m_141cfd1d0
 
 // @f4 0x141cfd1e0
-namespace f4m_141cfd1e0 {
-unsigned char FUN_141cc2bd0();
-
-bool FUN_141cfd1e0()
+// src: PC_PDB_2019 0x141cfd1e0
+bool BSMultiBoundCapsule::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141cc2bd0();
+    unsigned char result = BSMultiBoundShape::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cfd1e0
 
 // @f4 0x141cfd200
 namespace f4m_141cfd200 {
@@ -271,14 +269,11 @@ unsigned int FUN_141cfd390(const BSMultiBoundCapsule*)
 }   // namespace f4m_141cfd390
 
 // @f4 0x141cfd3a0
-namespace f4m_141cfd3a0 {
-class BSMultiBoundCapsule;
-
-int FUN_141cfd3a0(const BSMultiBoundCapsule*)
+// src: PC_PDB_2019 0x141cfd3a0
+BSMultiBoundShape::BSMBIntersectResult BSMultiBoundCapsule::CheckBound(const NiBound&) const
 {
-    return 0;
+    return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
-}   // namespace f4m_141cfd3a0
 
 // @f4 0x141cfd3b0
 namespace f4m_141cfd3b0 {
@@ -341,33 +336,24 @@ int FUN_141cfd3b0(void* unused, const Object_141cfd3b0* object)
 }   // namespace f4m_141cfd3b0
 
 // @f4 0x141cfd3d0
-namespace f4m_141cfd3d0 {
-class BSMultiBoundCapsule;
-
-bool FUN_141cfd3d0(const BSMultiBoundCapsule*)
+// src: PC_PDB_2019 0x141cfd3d0
+bool BSMultiBoundCapsule::WithinFrustum(const NiFrustumPlanes&) const
 {
     return false;
 }
-}   // namespace f4m_141cfd3d0
 
 // @f4 0x141cfd3e0
-namespace f4m_141cfd3e0 {
-class BSMultiBoundCapsule;
-
-bool FUN_141cfd3e0(const BSMultiBoundCapsule*)
+// src: PC_PDB_2019 0x141cfd3e0
+bool BSMultiBoundCapsule::CompletelyWithinFrustum(const NiFrustumPlanes&) const
 {
     return false;
 }
-}   // namespace f4m_141cfd3e0
 
 // @f4 0x141cfd3f0
-namespace f4m_141cfd3f0 {
-class BSMultiBoundCapsule;
-
-void FUN_141cfd3f0(BSMultiBoundCapsule*)
+// src: PC_PDB_2019 0x141cfd3f0
+void BSMultiBoundCapsule::GetNiBound(NiBound&) const
 {
 }
-}   // namespace f4m_141cfd3f0
 
 // @f4 0x141cfd400
 namespace f4m_141cfd400 {
@@ -521,14 +507,11 @@ void FUN_141cfd560(void* self, const void* src)
 }   // namespace f4m_141cfd560
 
 // @f4 0x141cfd580
-namespace f4m_141cfd580 {
-// movss dword ptr [rcx + 0x30], xmm1. // src: reasoned name
-
-void FUN_141cfd580(void* self, float a1)
+// src: PC_PDB_2019 0x141cfd580
+void BSMultiBoundCapsule::SetRadius(float afRadius)
 {
-    *(float*)((char*)self + 0x30) = a1;
+    Radius = afRadius;
 }
-}   // namespace f4m_141cfd580
 
 // @f4 0x141cfd590
 namespace f4m_141cfd590 {
@@ -601,26 +584,18 @@ uint64_t FUN_141cfd670(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141cfd670
 
 // @f4 0x141cfd6c0
-namespace f4m_141cfd6c0 {
-void FUN_141c64ee0();
-
-void FUN_141cfd6c0(void)
+// src: PC_PDB_2019 0x141cfd6c0
+void BSPSysStripUpdateModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141cfd6c0
 
 // @f4 0x141cfd6d0
-namespace f4m_141cfd6d0 {
-void FUN_141c64f10();
-
-void FUN_141cfd6d0(void)
+// src: PC_PDB_2019 0x141cfd6d0
+bool BSPSysStripUpdateModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141cfd6d0
 
 // @f4 0x141cfd6e0
 namespace f4m_141cfd6e0 {
@@ -806,16 +781,13 @@ CombatInventoryItem* CombatInventoryItem::FUN_141cfd970()
 }   // namespace f4m_141cfd970
 
 // @f4 0x141cfd9a0
-namespace f4m_141cfd9a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cfd780();
-
-void FUN_141cfd9a0(void)
+namespace CreateNS_BSPSysStripUpdateModifier {
+// src: PC_PDB_2019 0x141cfd9a0
+NiObject* Create()
 {
-    FUN_141cfd780();
-    return;
+    return BSPSysStripUpdateModifier::CreateObject();
 }
-}   // namespace f4m_141cfd9a0
+}
 
 // @f4 0x141cfd9b0
 namespace f4m_141cfd9b0 {
@@ -949,22 +921,18 @@ extern "C" void FUN_141cfdb70(Cls_141cfdb70* self, Ctx_141cfdb70* ctx)
 }   // namespace f4m_141cfdb70
 
 // @f4 0x141cfdc80
-namespace f4m_141cfdc80 {
-void FUN_141c64ee0();
-
-void FUN_141cfdc80(void)
+// src: PC_PDB_2019 0x141cfdc80
+void BSPSysSubTexModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141cfdc80
 
 // @f4 0x141cfdc90
-namespace f4m_141cfdc90 {
-extern "C" bool FUN_141c64f10(void* self, void* stream);
 // src: PC_PDB_2019 0x141cfdc90
-bool FUN_141cfdc90(void* self, void* stream) { return FUN_141c64f10(self, stream); }
-}   // namespace f4m_141cfdc90
+bool BSPSysSubTexModifier::RegisterStreamables(NiStream& kStream)
+{
+    return NiPSysModifier::RegisterStreamables(kStream);
+}
 
 // @f4 0x141cfdca0
 namespace f4m_141cfdca0 {

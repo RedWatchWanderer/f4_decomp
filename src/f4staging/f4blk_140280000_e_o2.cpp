@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESRegionDataManager.h"
+#include "TESRegionDataMap.h"
 
 // @f4 0x14028e030
 namespace f4m_14028e030 {
@@ -645,16 +647,11 @@ void* FUN_14028e5f0(PolymorphicObject* object, uint32_t flags)
 }   // namespace f4m_14028e5f0
 
 // @f4 0x14028e640
-namespace f4m_14028e640 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_14028e640(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x14028e640
+TESRegion* TESRegionDataManager::GetLastLoadedRegion() const
+{
+    return pLastLoadedRegion;
 }
-}   // namespace f4m_14028e640
 
 // @f4 0x14028e650
 namespace f4m_14028e650 {
@@ -902,14 +899,11 @@ extern "C" FUN_14028c980_Object* FUN_14028e860(FUN_14028c980_Object* self, void*
 }   // namespace f4m_14028e860
 
 // @f4 0x14028ea00
-namespace f4m_14028ea00 {
-class TESRegionDataMap;
-
-bool FUN_14028ea00(const TESRegionDataMap*)
+// src: PC_PDB_2019 0x14028ea00
+bool TESRegionDataMap::Validate() const
 {
     return true;
 }
-}   // namespace f4m_14028ea00
 
 // @f4 0x14028ea10
 namespace f4m_14028ea10 {

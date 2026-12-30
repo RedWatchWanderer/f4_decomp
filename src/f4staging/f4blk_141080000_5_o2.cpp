@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "CombatManager.h"
 
 // @f4 0x141085040
 namespace f4m_141085040 {
@@ -505,81 +506,31 @@ bool CombatManager::GetHostileToActorsTargets(Actor* apActor, Actor* apAttacker)
 }   // namespace f4m_141085440
 
 // @f4 0x141085560
-namespace f4m_141085560 {
-void FUN_141085d30(void*, void*, void*);
-
-void FUN_141085560(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x141085560
+void CombatManager::NotifyCombatGroupAddedTarget(CombatGroup* apGroup, Actor* apTarget)
 {
-    FUN_141085d30(apArg1, apArg3, apArg2);
+    TargetLocalActor(apTarget, apGroup);
 }
-}   // namespace f4m_141085560
 
 // @f4 0x141085580
-namespace f4m_141085580 {
-void FUN_141085eb0(void*, void*, void*);
-
-void FUN_141085580(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x141085580
+void CombatManager::NotifyCombatGroupRemovedTarget(CombatGroup* apGroup, Actor* apTarget)
 {
-    FUN_141085eb0(apArg1, apArg3, apArg2);
+    UntargetLocalActor(apTarget, apGroup);
 }
-}   // namespace f4m_141085580
 
 // @f4 0x1410855a0
-namespace f4m_1410855a0 {
-extern void FUN_141085af0(void* object, void* value);
-
-struct CountedDispatcher {
-    uint64_t field_0x00;
-    uint64_t field_0x08;
-    uint64_t field_0x10;
-    uint64_t field_0x18;
-    uint64_t field_0x20;
-    uint64_t field_0x28;
-    uint64_t field_0x30;
-    uint64_t field_0x38;
-    uint64_t field_0x40;
-    uint64_t field_0x48;
-    uint32_t field_0x50;
-    uint32_t callCount;
-};
-
-// Forwards the value to the dispatch helper, then counts the call on the object.
-void FUN_1410855a0(CountedDispatcher* dispatcher, void* context, void* value)
+// src: PC_PDB_2019 0x1410855a0
+void CombatManager::NotifyCombatGroupAddedMember(CombatGroup*, Actor* apMember)
 {
-    FUN_141085af0(dispatcher, value);
-    ++dispatcher->callCount;
+    AddLocalActor(apMember);
+    ++uiCombatantCount;
 }
-}   // namespace f4m_1410855a0
 
 // @f4 0x1410855c0
-namespace f4m_1410855c0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1410855c0
+void CombatManager::NotifyCombatGroupRemovedMember(CombatGroup*, Actor*)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-};
-void FUN_1410855c0(UnknownRecord* record)
-{
-    --record->unk54;
+    --uiCombatantCount;
 }
-}   // namespace f4m_1410855c0
+

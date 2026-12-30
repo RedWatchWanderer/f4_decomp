@@ -5,61 +5,46 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPSysFieldMagnitudeCtlr.h"
+#include "NiPSysFieldMaxDistanceCtlr.h"
+#include "NiPSysFieldModifier.h"
+#include "NiPSysGravityFieldModifier.h"
+#include "NiPSysModifierFloatCtlr.h"
 
 // @f4 0x141c720d0
-namespace f4m_141c720d0 {
-void FUN_141c7fed0();
-
-void FUN_141c720d0(void)
+// src: PC_PDB_2019 0x141c720d0
+void NiPSysFieldMagnitudeCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c720d0
 
 // @f4 0x141c720e0
-namespace f4m_141c720e0 {
-void FUN_141c7ff10();
-
-void FUN_141c720e0(void)
+// src: PC_PDB_2019 0x141c720e0
+void NiPSysFieldMagnitudeCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c720e0
 
 // @f4 0x141c720f0
-namespace f4m_141c720f0 {
-void FUN_141c7ffc0();
-
-void FUN_141c720f0(void)
+// src: PC_PDB_2019 0x141c720f0
+bool NiPSysFieldMagnitudeCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c720f0
 
 // @f4 0x141c72100
-namespace f4m_141c72100 {
-void FUN_141c7ffd0();
-
-void FUN_141c72100(void)
+// src: PC_PDB_2019 0x141c72100
+void NiPSysFieldMagnitudeCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c72100
 
 // @f4 0x141c72110
-namespace f4m_141c72110 {
-void FUN_141c7ffe0();
-
-void FUN_141c72110(void)
+// src: PC_PDB_2019 0x141c72110
+bool NiPSysFieldMagnitudeCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c72110
 
 // @f4 0x141c721d0
 namespace f4m_141c721d0 {
@@ -215,15 +200,13 @@ void Object_141c722e0::FUN_141c722e0(float a_value)
 }   // namespace f4m_141c722e0
 
 // @f4 0x141c722f0
-namespace f4m_141c722f0 {
-void FUN_141c72120();
-
-void FUN_141c722f0(void)
+namespace CreateNS_NiPSysFieldMagnitudeCtlr {
+// src: PC_PDB_2019 0x141c722f0
+NiObject* Create()
 {
-    FUN_141c72120();
-    return;
+    return NiPSysFieldMagnitudeCtlr::CreateObject();
 }
-}   // namespace f4m_141c722f0
+}
 
 // @f4 0x141c72300
 namespace f4m_141c72300 {
@@ -277,22 +260,11 @@ const NiRTTI* NiPSysFieldMagnitudeCtlr::GetRTTI() const
 }   // namespace f4m_141c72380
 
 // @f4 0x141c72390
-namespace f4m_141c72390 {
-struct ObjectWithFloat38 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  void *unk28;
-  void *unk30;
-  float value38;
-};
-
-void FUN_141c72390(ObjectWithFloat38 *object, float value) {
-  object->value38 = value;
+// src: PC_PDB_2019 0x141c72390
+void NiPSysFieldModifier::SetMagnitude(float fMagnitude)
+{
+    m_fMagnitude = fMagnitude;
 }
-}   // namespace f4m_141c72390
 
 // @f4 0x141c723a0
 namespace f4m_141c723a0 {
@@ -345,59 +317,39 @@ NiObject* FUN_141c723a0(NiPSysFieldMaxDistanceCtlr* self, NiCloningProcess* clon
 }   // namespace f4m_141c723a0
 
 // @f4 0x141c72480
-namespace f4m_141c72480 {
-void FUN_141c7fed0();
-
-void FUN_141c72480(void)
+// src: PC_PDB_2019 0x141c72480
+void NiPSysFieldMaxDistanceCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c72480
 
 // @f4 0x141c72490
-namespace f4m_141c72490 {
-void FUN_141c7ff10();
-
-void FUN_141c72490(void)
+// src: PC_PDB_2019 0x141c72490
+void NiPSysFieldMaxDistanceCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c72490
 
 // @f4 0x141c724a0
-namespace f4m_141c724a0 {
-void FUN_141c7ffc0();
-
-void FUN_141c724a0(void)
+// src: PC_PDB_2019 0x141c724a0
+bool NiPSysFieldMaxDistanceCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c724a0
 
 // @f4 0x141c724b0
-namespace f4m_141c724b0 {
-void FUN_141c7ffd0();
-
-void FUN_141c724b0(void)
+// src: PC_PDB_2019 0x141c724b0
+void NiPSysFieldMaxDistanceCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c724b0
 
 // @f4 0x141c724c0
-namespace f4m_141c724c0 {
-void FUN_141c7ffe0();
-
-void FUN_141c724c0(void)
+// src: PC_PDB_2019 0x141c724c0
+bool NiPSysFieldMaxDistanceCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c724c0
 
 // @f4 0x141c72580
 namespace f4m_141c72580 {
@@ -556,15 +508,13 @@ void NiPSysFieldMaxDistanceCtlr::FUN_141c72690(float value)
 }   // namespace f4m_141c72690
 
 // @f4 0x141c726b0
-namespace f4m_141c726b0 {
-void FUN_141c724d0();
-
-void FUN_141c726b0(void)
+namespace CreateNS_NiPSysFieldMaxDistanceCtlr {
+// src: PC_PDB_2019 0x141c726b0
+NiObject* Create()
 {
-    FUN_141c724d0();
-    return;
+    return NiPSysFieldMaxDistanceCtlr::CreateObject();
 }
-}   // namespace f4m_141c726b0
+}
 
 // @f4 0x141c726c0
 namespace f4m_141c726c0 {
@@ -618,23 +568,12 @@ const NiRTTI* NiPSysFieldMaxDistanceCtlr::GetRTTI() const
 }   // namespace f4m_141c72740
 
 // @f4 0x141c72750
-namespace f4m_141c72750 {
-// Stand-in for the object whose tracked value and its square are cached.
-// src: reasoned from the accessed field offsets (0x44 / 0x48).
-struct ValueCache {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint32_t unk40;   // +0x40
-    float value;      // +0x44: last assigned value
-    float squared;    // +0x48: square of the last value
-};
-
-// Stores the value and caches its square.  src: FUN_141c72750 (address).
-void FUN_141c72750(ValueCache* self, float value)
+// src: PC_PDB_2019 0x141c72750
+void NiPSysFieldModifier::SetMaxDistance(float fMaxDistance)
 {
-    self->value = value;
-    self->squared = value * value;
+    m_fMaxDistance = fMaxDistance;
+    m_fMaxDistanceSqr = fMaxDistance * fMaxDistance;
 }
-}   // namespace f4m_141c72750
 
 // @f4 0x141c72760
 namespace f4m_141c72760 {
@@ -770,26 +709,18 @@ void FUN_141c72870(NiPSysGravityFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c72870
 
 // @f4 0x141c728c0
-namespace f4m_141c728c0 {
-void FUN_141c80410();
-
-void FUN_141c728c0(void)
+// src: PC_PDB_2019 0x141c728c0
+void NiPSysGravityFieldModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c80410();
-    return;
+    NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c728c0
 
 // @f4 0x141c728d0
-namespace f4m_141c728d0 {
-void FUN_141c80450();
-
-void FUN_141c728d0(void)
+// src: PC_PDB_2019 0x141c728d0
+bool NiPSysGravityFieldModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c80450();
-    return;
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c728d0
 
 // @f4 0x141c728e0
 namespace f4m_141c728e0 {

@@ -181,29 +181,43 @@ float Actor::GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) 
 
 // @f4 0x140d87570
 namespace f4m_140d87570 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-struct Target
+struct RACE_DATA
 {
-    uint8_t unknown000[0x1a4];
-    float unknown1a4;
+    char pad00[0x24];
+    float fAccelerate;   // 0x24
 };
 
-struct Object
+class TESRace
 {
-    uint8_t unknown000[0x418];
-    Target* unknown418;
+public:
+    virtual ~TESRace();
+
+    char pad08[0x178];
+    RACE_DATA Data;   // 0x180
 };
 
-float FUN_140d87570(Object* object)
+class Actor
+{
+public:
+    virtual ~Actor();
+    float GetNormalizedAcceleration() const;
+
+    char pad08[0x410];
+    TESRace* pRace;   // 0x418
+};
+
+// src: PC_PDB_2019 0x140d87570
+float Actor::GetNormalizedAcceleration() const
 {
     float result = DAT_142c48d60;
-    Target* target = object->unknown418;
-    if (target != nullptr)
+    TESRace* target = pRace;
+    if (target != NULL)
     {
-        if (target->unknown1a4 != 0.0f)
+        if (target->Data.fAccelerate != 0.0f)
         {
-            result = result / target->unknown1a4;
+            result = result / target->Data.fAccelerate;
         }
     }
     return result;
@@ -212,27 +226,41 @@ float FUN_140d87570(Object* object)
 
 // @f4 0x140d875a0
 namespace f4m_140d875a0 {
-struct Child
+extern float DAT_142c48d60;   // 1.0f
+
+struct RACE_DATA
 {
-    uint8_t unknown000[0x1a8];
-    float unknown1a8;
+    char pad00[0x28];
+    float fDecelerate;   // 0x28
 };
 
-struct Object
+class TESRace
 {
-    uint8_t unknown000[0x418];
-    Child* unknown418;
+public:
+    virtual ~TESRace();
+
+    char pad08[0x178];
+    RACE_DATA Data;   // 0x180
 };
 
-extern float DAT_142c48d60;
+class Actor
+{
+public:
+    virtual ~Actor();
+    float GetNormalizedDeceleration() const;
 
-float FUN_140d875a0(Object* object)
+    char pad08[0x410];
+    TESRace* pRace;   // 0x418
+};
+
+// src: PC_PDB_2019 0x140d875a0
+float Actor::GetNormalizedDeceleration() const
 {
     float result = DAT_142c48d60;
-    Child* child = object->unknown418;
-    if (child != nullptr && child->unknown1a8 != 0.0f)
+    TESRace* child = pRace;
+    if (child != NULL && child->Data.fDecelerate != 0.0f)
     {
-        result /= child->unknown1a8;
+        result /= child->Data.fDecelerate;
     }
     return result;
 }

@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <math.h>
+#include "NiPoint3.h"
 
 // @f4 0x1424e9000
 namespace f4m_1424e9000 {
@@ -757,10 +758,11 @@ void FUN_1424e9ba0(void* object, float* angles)
 }   // namespace f4m_1424e9ba0
 
 // @f4 0x1424e9fa0
-namespace f4m_1424e9fa0 {
-// src: reasoned - atan2f(self[0], self[1])
-float FUN_1424e9fa0(float* self)
+namespace MovementUtils {
+// src: PC_PDB_2019 0x1424e9fa0
+float ComputeHeadingFromVector(const NiPoint3& aVector)
 {
-    return atan2f(self[0], self[1]);
+    return atan2f(aVector.x, aVector.y);
 }
-}   // namespace f4m_1424e9fa0
+}
+

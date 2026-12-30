@@ -4,6 +4,9 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <float.h>
+#include "NiInterpolator.h"
+#include "NiKeyBasedInterpolator.h"
+#include "NiPathInterpolator.h"
 
 // @f4 0x141c232d0
 namespace f4m_141c232d0 {
@@ -39,15 +42,13 @@ void* FUN_141c23490(void* a, float* b, float* c) { return FUN_141c2cc80(a, 1, b,
 }   // namespace f4m_141c23490
 
 // @f4 0x141c234b0
-namespace f4m_141c234b0 {
-void FUN_141c218b0();
-
-void FUN_141c234b0(void)
+namespace CreateNS_NiPathInterpolator {
+// src: PC_PDB_2019 0x141c234b0
+NiObject* Create()
 {
-    FUN_141c218b0();
-    return;
+    return NiPathInterpolator::CreateObject();
 }
-}   // namespace f4m_141c234b0
+}
 
 // @f4 0x141c234c0
 namespace f4m_141c234c0 {
@@ -612,18 +613,11 @@ const NiRTTI* NiPosData::GetRTTI() const
 }   // namespace f4m_141c23a60
 
 // @f4 0x141c23a70
-namespace f4m_141c23a70 {
-struct Self141c23a70 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x48
-float FUN_141c23a70(Self141c23a70* self)
+// src: PC_PDB_2019 0x141c23a70
+float NiPathInterpolator::GetSmoothing() const
 {
-    return self->value;
+    return m_fSmoothing;
 }
-}   // namespace f4m_141c23a70
 
 // @f4 0x141c23a80
 namespace f4m_141c23a80 {
@@ -735,19 +729,11 @@ void Object_141c23af0::FUN_141c23af0(bool a_set)
 }   // namespace f4m_141c23af0
 
 // @f4 0x141c23b10
-namespace f4m_141c23b10 {
-struct Object_141c23b10
+// src: PC_PDB_2019 0x141c23b10
+void NiPathInterpolator::SetBankDir(NiPathInterpolator::BankDir eDir)
 {
-    uint8_t unk00[0x54];
-    uint32_t value; // 0x54
-};
-
-// Sets the 32-bit field at offset 0x54.
-void FUN_141c23b10(Object_141c23b10* object, uint32_t value)
-{
-    object->value = value;
+    m_eBankDir = eDir;
 }
-}   // namespace f4m_141c23b10
 
 // @f4 0x141c23b20
 namespace f4m_141c23b20 {
@@ -832,59 +818,39 @@ void FUN_141c23b80(Self* self, bool a2)
 }   // namespace f4m_141c23b80
 
 // @f4 0x141c23cb0
-namespace f4m_141c23cb0 {
-void FUN_141c2bd50();
-
-void FUN_141c23cb0(void)
+// src: PC_PDB_2019 0x141c23cb0
+bool NiPathInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& kValue)
 {
-    FUN_141c2bd50();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c23cb0
 
 // @f4 0x141c23cc0
-namespace f4m_141c23cc0 {
-void FUN_141c2bd80();
-
-void FUN_141c23cc0(void)
+// src: PC_PDB_2019 0x141c23cc0
+bool NiPathInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
-    FUN_141c2bd80();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c23cc0
 
 // @f4 0x141c23cd0
-namespace f4m_141c23cd0 {
-void FUN_141c2bd70();
-
-void FUN_141c23cd0(void)
+// src: PC_PDB_2019 0x141c23cd0
+bool NiPathInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
-    FUN_141c2bd70();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c23cd0
 
 // @f4 0x141c23ce0
-namespace f4m_141c23ce0 {
-void FUN_141c2bd60();
-
-void FUN_141c23ce0(void)
+// src: PC_PDB_2019 0x141c23ce0
+bool NiPathInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
-    FUN_141c2bd60();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c23ce0
 
 // @f4 0x141c23cf0
-namespace f4m_141c23cf0 {
-void FUN_141c2bd40();
-
-void FUN_141c23cf0(void)
+// src: PC_PDB_2019 0x141c23cf0
+bool NiPathInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
-    FUN_141c2bd40();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c23cf0
 
 // @f4 0x141c23d00
 namespace f4m_141c23d00 {

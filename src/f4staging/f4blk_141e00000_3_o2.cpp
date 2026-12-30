@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "hclTaperedCapsuleShape.h"
 
 // @f4 0x141e03000
 namespace f4m_141e03000 {
@@ -1014,26 +1015,26 @@ void FUN_141e039a0(void)
 }   // namespace f4m_141e039a0
 
 // @f4 0x141e039b0
-namespace f4m_141e039b0 {
-void FUN_141f8e660();
+class hkVector4f;
 
-void FUN_141e039b0(void)
+// src: PC_PDB_2019 0x141e039b0
+void hclTaperedCapsuleShape::getClosestPoint4Virtual(
+    const hkVector4f* const localPos, const hkVector4f& particleRadii, const unsigned short* const particleIndices,
+    hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const
 {
-    FUN_141f8e660();
-    return;
+    getClosestPoint4(localPos, particleRadii, particleIndices, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141e039b0
 
 // @f4 0x141e039c0
-namespace f4m_141e039c0 {
-void FUN_141f8e360();
+class hkVector4f;
 
-void FUN_141e039c0(void)
+// src: PC_PDB_2019 0x141e039c0
+void hclTaperedCapsuleShape::getClosestPointVirtual(
+    const hkVector4f& localPos, const hkSimdFloat32& particleRadius, unsigned short particleIndex, hkVector4f& pointOnSurface,
+    hkVector4f& normal, hkSimdFloat32& signedDistance) const
 {
-    FUN_141f8e360();
-    return;
+    getClosestPoint(localPos, particleRadius, particleIndex, pointOnSurface, normal, signedDistance);
 }
-}   // namespace f4m_141e039c0
 
 // @f4 0x141e039d0
 namespace f4m_141e039d0 {

@@ -191,17 +191,45 @@ void FUN_141c8a200(void* apArg1)
 
 // @f4 0x141c8a210
 namespace f4m_141c8a210 {
-// Does nothing (an empty override or callback).
-void FUN_141c8a210()
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+
+namespace BSResource {
+class Stream;
+}
+
+namespace BSStaticTriShapeDB {
+class CsgStream
 {
+public:
+    virtual ~CsgStream();
+private:
+    virtual void DoClone(BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>&) const;   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141c8a210
+void CsgStream::DoClone(BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>&) const
+{
+}
 }
 }   // namespace f4m_141c8a210
 
 // @f4 0x141c8a220
 namespace f4m_141c8a220 {
-// Does nothing (an empty override or callback).
-void FUN_141c8a220()
+namespace BSStaticTriShapeDB {
+class CsgStream
 {
+public:
+    virtual ~CsgStream();
+private:
+    virtual void DoClose();   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x141c8a220
+void CsgStream::DoClose()
+{
+}
 }
 }   // namespace f4m_141c8a220
 
@@ -364,9 +392,24 @@ void FUN_141c8a320(void* apThis, void* apUnused, int aiValue)
 
 // @f4 0x141c8a340
 namespace f4m_141c8a340 {
-int FUN_141c8a340()
+namespace BSResource {
+enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR, EC_INVALID_TYPE, EC_MEMORY_ERROR, EC_BUSY, EC_INVALID_PARAM, EC_UNSUPPORTED };
+}
+
+namespace BSStaticTriShapeDB {
+class CsgStream
 {
-    return 0;
+public:
+    virtual ~CsgStream();
+private:
+    virtual BSResource::ErrorCode DoOpen();   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x141c8a340
+BSResource::ErrorCode CsgStream::DoOpen()
+{
+    return BSResource::EC_NONE;
+}
 }
 }   // namespace f4m_141c8a340
 

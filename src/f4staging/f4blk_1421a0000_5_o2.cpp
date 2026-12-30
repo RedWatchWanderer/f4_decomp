@@ -2,30 +2,42 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_Classes_fl_String.h"
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a5260
-namespace f4m_1421a5260 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142174ef0();
-
-void FUN_1421a5260(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl {
+// src: PC_PDB_2019 0x1421a5260
+void String::fromCharCode(Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* const argv)
 {
-    FUN_142174ef0();
-    return;
+    AS3fromCharCode(result, argc, argv);
 }
-}   // namespace f4m_1421a5260
+}
+}
+}
+}
+}
 
 // @f4 0x1421a5390
-namespace f4m_1421a5390 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142175120();
-
-void FUN_1421a5390(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a5390
+void Date::fullYearGet(double& result)
 {
-    FUN_142175120();
-    return;
+    AS3getFullYear(result);
 }
-}   // namespace f4m_1421a5390
+}
+}
+}
+}
+}
 
 // @f4 0x1421a53a0
 namespace f4m_1421a53a0 {
@@ -625,16 +637,21 @@ void RegExp::globalGet(bool& result)
 }   // namespace f4m_1421a5870
 
 // @f4 0x1421a58a0
-namespace f4m_1421a58a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1421751a0();
-
-void FUN_1421a58a0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a58a0
+void Date::hoursGet(double& result)
 {
-    FUN_1421751a0();
-    return;
+    AS3getHours(result);
 }
-}   // namespace f4m_1421a58a0
+}
+}
+}
+}
+}
 
 // @f4 0x1421a58b0
 namespace f4m_1421a58b0 {
@@ -649,16 +666,21 @@ void FUN_1421a58b0(void* self, double value, double second)
 }   // namespace f4m_1421a58b0
 
 // @f4 0x1421a58f0
-namespace f4m_1421a58f0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1421756a0();
-
-void FUN_1421a58f0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a58f0
+void Date::hoursUTCGet(double& result)
 {
-    FUN_1421756a0();
-    return;
+    AS3getUTCHours(result);
 }
-}   // namespace f4m_1421a58f0
+}
+}
+}
+}
+}
 
 // @f4 0x1421a5900
 #pragma push_macro("F4_DATE_DECL")

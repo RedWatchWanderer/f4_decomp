@@ -875,11 +875,17 @@ extern "C" void FUN_140fddc50(bst_cdi_140fddc50::Arr* self, uint32_t startIdx, u
 
 // @f4 0x140fddd10
 namespace f4m_140fddd10 {
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void*& operator[](uint32_t index) { return static_cast<void**>(data)[index]; }
+
+class Projectile {
+public:
+    class Manager;
+};
+
+struct ProjectileArray : BSTArrayHeapAllocator, BSTArrayBase {
+    Projectile* operator[](uint32_t index) const { return static_cast<Projectile* const*>(data)[index]; }
 
     // The index of the first element equal to the item, or 0xFFFFFFFF.
-    uint32_t Find(void* const& item)
+    uint32_t Find(Projectile* const& item) const
     {
         uint32_t result = 0xFFFFFFFF;
         uint32_t count = size;
@@ -892,20 +898,22 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// Three lists of the same kind of item.
-struct TripleList {
-    bool FUN_140fddd10(void* item);
+class Projectile::Manager {
+public:
+    bool ContainsProjectile(Projectile* apProjectile) const;
 
-    uint64_t unk00;
-    PointerArray first;
-    PointerArray second;
-    PointerArray third;
+    uint64_t pad00;
+    ProjectileArray UnlimitedA;  // 0x08
+    ProjectileArray LimitedA;    // 0x20
+    ProjectileArray PendingA;    // 0x38
 };
 
-// Whether the item is in any of the three lists.
-bool TripleList::FUN_140fddd10(void* item)
+// src: PC_PDB_2019 0x140fddd10
+bool Projectile::Manager::ContainsProjectile(Projectile* apProjectile) const
 {
-    return first.Find(item) != 0xFFFFFFFF || second.Find(item) != 0xFFFFFFFF || third.Find(item) != 0xFFFFFFFF;
+    return UnlimitedA.Find(apProjectile) != 0xFFFFFFFF
+        || LimitedA.Find(apProjectile) != 0xFFFFFFFF
+        || PendingA.Find(apProjectile) != 0xFFFFFFFF;
 }
 }   // namespace f4m_140fddd10
 

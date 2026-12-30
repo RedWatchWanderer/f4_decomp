@@ -1,23 +1,30 @@
 // src/f4staging/f4blk_142140000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ProfileModifier.h"
+#include "Scaleform_Render_RenderSync.h"
 
 
 // @f4 0x14214a000
-namespace f4m_14214a000 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214a000() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214a000
+void ProfileModifier::BeginScene()
+{
 }
-}   // namespace f4m_14214a000
+}
+}
 
 // @f4 0x14214a010
-namespace f4m_14214a010 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14214a010()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214a010
+bool RenderSync::CheckWraparound(unsigned __int64 handle)
 {
     return false;
 }
-}   // namespace f4m_14214a010
+}
+}
 
 // @f4 0x14214a020
 namespace f4m_14214a020 {

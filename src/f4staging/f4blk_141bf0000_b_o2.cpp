@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiIntersector.h"
 
 // @f4 0x141bfb430
 namespace f4m_141bfb430 {
@@ -175,33 +176,18 @@ void FUN_141bfbcb0(__int64 a0)
 }   // namespace f4m_141bfbcb0
 
 // @f4 0x141bfbf10
-namespace f4m_141bfbf10 {
-struct Object_141bfbf10
+// src: PC_PDB_2019 0x141bfbf10
+NiIntersector::IntersectionType NiIntersector::GetIntersectionType() const
 {
-    uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
-};
-
-// Returns the 32-bit field at offset 0x1C.
-uint32_t FUN_141bfbf10(const Object_141bfbf10* object)
-{
-    return object->value;
+    return m_eIntersectionType;
 }
-}   // namespace f4m_141bfbf10
 
 // @f4 0x141bfbf20
-namespace f4m_141bfbf20 {
-struct Self141bfbf20 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x20
-float FUN_141bfbf20(Self141bfbf20* self)
+// src: PC_PDB_2019 0x141bfbf20
+float NiIntersector::GetContactTime() const
 {
-    return self->value;
+    return m_fContactTime;
 }
-}   // namespace f4m_141bfbf20
 
 // @f4 0x141bfbf30
 namespace f4m_141bfbf30 {

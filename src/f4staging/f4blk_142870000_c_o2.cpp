@@ -5,28 +5,22 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "BSShaderProperty.h"
+#include "BSSkyShaderProperty.h"
 
 // @f4 0x14287c090
-namespace f4m_14287c090 {
-void FUN_1427bb7c0();
-
-void FUN_14287c090(void)
+// src: PC_PDB_2019 0x14287c090
+void BSSkyShaderProperty::LinkObject(NiStream& kStream)
 {
-    FUN_1427bb7c0();
-    return;
+    BSShaderProperty::LinkObject(kStream);
 }
-}   // namespace f4m_14287c090
 
 // @f4 0x14287c0a0
-namespace f4m_14287c0a0 {
-void FUN_1427bb7d0();
-
-void FUN_14287c0a0(void)
+// src: PC_PDB_2019 0x14287c0a0
+bool BSSkyShaderProperty::RegisterStreamables(NiStream& kStream)
 {
-    FUN_1427bb7d0();
-    return;
+    return BSShaderProperty::RegisterStreamables(kStream);
 }
-}   // namespace f4m_14287c0a0
 
 // @f4 0x14287c0b0
 namespace f4m_14287c0b0 {
@@ -70,15 +64,11 @@ void BSSkyShaderProperty::FUN_14287c0b0(SkyPropertyStream_14287c0b0* stream)
 }   // namespace f4m_14287c0b0
 
 // @f4 0x14287c110
-namespace f4m_14287c110 {
-void FUN_1427bb850();
-
-void FUN_14287c110(void)
+// src: PC_PDB_2019 0x14287c110
+bool BSSkyShaderProperty::IsEqual(NiObject* pkObject)
 {
-    FUN_1427bb850();
-    return;
+    return BSShaderProperty::IsEqual(pkObject);
 }
-}   // namespace f4m_14287c110
 
 // @f4 0x14287c120
 namespace f4m_14287c120 {
@@ -305,14 +295,11 @@ void FUN_14287c330(Object* apArg1)
 }   // namespace f4m_14287c330
 
 // @f4 0x14287c3f0
-namespace f4m_14287c3f0 {
-class BSSkyShaderProperty;
-
-unsigned int FUN_14287c3f0(const BSSkyShaderProperty*)
+// src: PC_PDB_2019 0x14287c3f0
+int BSSkyShaderProperty::QShader() const
 {
     return 7u;
 }
-}   // namespace f4m_14287c3f0
 
 // @f4 0x14287c620
 namespace f4m_14287c620 {
@@ -341,16 +328,13 @@ int FUN_14287c620(SkyShaderProperty* property, SkyTextureVisitor* visitor)
 }   // namespace f4m_14287c620
 
 // @f4 0x14287c680
-namespace f4m_14287c680 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_14287c120();
-
-void FUN_14287c680(void)
+namespace CreateNS_BSSkyShaderProperty {
+// src: PC_PDB_2019 0x14287c680
+NiObject* Create()
 {
-    FUN_14287c120();
-    return;
+    return BSSkyShaderProperty::CreateObject();
 }
-}   // namespace f4m_14287c680
+}
 
 // @f4 0x14287c690
 namespace f4m_14287c690 {
@@ -402,18 +386,11 @@ const NiRTTI* BSSkyShaderProperty_GetRTTI(const BSSkyShaderProperty*)
 }   // namespace f4m_14287c700
 
 // @f4 0x14287c710
-namespace f4m_14287c710 {
-struct Object_14287c710 {
-    char pad00[0xa8];
-    uint32_t state;  // A8
-};
-
-// True when the state at +0xa8 is 2 or 4.
-bool FUN_14287c710(Object_14287c710* object)
+// src: PC_PDB_2019 0x14287c710
+bool BSSkyShaderProperty::GetVCOnly() const
 {
-    return ((object->state - 2) & ~2u) == 0;
+    return ((SkyObjectType - 2) & ~2u) == 0;
 }
-}   // namespace f4m_14287c710
 
 // @f4 0x14287c900
 namespace f4m_14287c900 {

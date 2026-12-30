@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSResource_Stream.h"
+#include "BSResource_StreamBase.h"
 
 // @f4 0x141b780c0
 namespace f4m_141b780c0 {
@@ -443,26 +445,22 @@ ErrorCode DoGetInfo(StreamBase*, Info&)
 }   // namespace f4m_141b78530
 
 // @f4 0x141b78540
-namespace f4m_141b78540 {
 namespace BSResource {
-    class Stream;
-}
-
-// src: RTTI (slot 19 of BSResource::Stream's vtable, shared with 4 other vtables); the function's name is not known. It returns false.
-bool FUN_141b78540(BSResource::Stream* object)
+// src: PC_PDB_2019 0x141b78540
+bool Stream::DoGetIsFromArchive() const
 {
     return false;
 }
-}   // namespace f4m_141b78540
+}
 
 // @f4 0x141b78550
-namespace f4m_141b78550 {
-// Returns the constant.
-uint64_t FUN_141b78550()
+namespace BSResource {
+// src: PC_PDB_2019 0x141b78550
+unsigned __int64 StreamBase::DoGetKey() const
 {
     return 0xffffffff00000000ULL;
 }
-}   // namespace f4m_141b78550
+}
 
 // @f4 0x141b78560
 namespace f4m_141b78560 {
@@ -558,17 +556,13 @@ ErrorCode DoPrefetchAt(const Stream*, uint64_t, uint64_t, uint32_t)
 }   // namespace f4m_141b785f0
 
 // @f4 0x141b78600
-namespace f4m_141b78600 {
 namespace BSResource {
-    class Stream;
-}
-
-// src: RTTI (slot 17 of BSResource::Stream's vtable, shared with 4 other vtables); the function's name is not known. It returns false.
-bool FUN_141b78600(BSResource::Stream* object)
+// src: PC_PDB_2019 0x141b78600
+bool Stream::DoQTaggedPrioritizedReadSupported() const
 {
     return false;
 }
-}   // namespace f4m_141b78600
+}
 
 // @f4 0x141b78610
 namespace f4m_141b78610 {

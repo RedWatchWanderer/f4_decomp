@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclUpdateSomeVertexFramesOperator.h"
 
 // @f4 0x141e2f830
 namespace f4m_141e2f830 {
@@ -100,14 +101,11 @@ void* FUN_141e2f830(Object* apArg1)
 }   // namespace f4m_141e2f830
 
 // @f4 0x141e2f940
-namespace f4m_141e2f940 {
-class hclUpdateSomeVertexFramesOperator;
-
-unsigned int FUN_141e2f940(const hclUpdateSomeVertexFramesOperator*)
+// src: PC_PDB_2019 0x141e2f940
+unsigned int hclUpdateSomeVertexFramesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e2f940
 
 // @f4 0x141e2f950
 namespace f4m_141e2f950 {
@@ -263,14 +261,10 @@ void FUN_141e2fa30(Object* apArg1, void* apArg2)
 }   // namespace f4m_141e2fa30
 
 // @f4 0x141e2fbc0
-namespace f4m_141e2fbc0 {
-class hclUpdateSomeVertexFramesOperator;
-
-// src: RTTI (slot 8 of hclUpdateSomeVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e2fbc0(hclUpdateSomeVertexFramesOperator* object)
+// src: PC_PDB_2019 0x141e2fbc0
+void hclUpdateSomeVertexFramesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141e2fbc0
 
 // @f4 0x141e2fbd0
 namespace f4m_141e2fbd0 {

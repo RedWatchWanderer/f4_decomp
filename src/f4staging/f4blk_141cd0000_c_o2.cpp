@@ -5,15 +5,18 @@
 #include <new>
 
 // @f4 0x141cdc6c0
-namespace f4m_141cdc6c0 {
-uint32_t FUN_141cdc6c0(uint16_t value)
+namespace BSProceduralGeometry {
+namespace Lightning {
+// src: PC_PDB_2019 0x141cdc6c0
+unsigned short GetBranchSubdivisions(unsigned short ausParentSubdivisions)
 {
-    if (value > 1) {
-        return value - 1;
+    if (ausParentSubdivisions > 1) {
+        return ausParentSubdivisions - 1;
     }
     return 0;
 }
-}   // namespace f4m_141cdc6c0
+}
+}
 
 // @f4 0x141cdc6e0
 namespace f4m_141cdc6e0 {

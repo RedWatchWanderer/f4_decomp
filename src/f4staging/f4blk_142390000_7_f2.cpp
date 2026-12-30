@@ -4,13 +4,24 @@
 #include <math.h>
 
 // @f4 0x142397920
-namespace f4m_142397920 {
-extern "C" float FUN_1423738b0(float a1, float a2, float a3, float a4, float a5, float a6);
+namespace Scaleform {
+namespace Render {
+namespace Math2D {
+float LinePointDistance(float x1, float y1, float x2, float y2, float x, float y);
+}
+}
+}
 
-// src: reasoned name — forwards the six values and returns the magnitude.
-float FUN_142397920(float a1, float a2, float a3, float a4, float a5, float a6)
+namespace Scaleform {
+namespace Render {
+namespace Math2D {
+// src: PC_PDB_2019 0x142397920
+float LinePointDistanceAbs(float x1, float y1, float x2, float y2, float x, float y)
 {
-    float result = FUN_1423738b0(a1, a2, a3, a4, a5, a6);
+    float result = LinePointDistance(x1, y1, x2, y2, x, y);
     return fabsf(result);
 }
-}   // namespace f4m_142397920
+}
+}
+}
+

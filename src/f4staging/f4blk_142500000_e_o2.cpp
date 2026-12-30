@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "BSNavmeshInfo.h"
 
 // @f4 0x14250e010
 namespace f4m_14250e010 {
@@ -398,33 +399,19 @@ bool FUN_14250edb0(const char* object, Counted_14250edb0** out)
 }   // namespace f4m_14250edb0
 
 // @f4 0x14250ee00
-namespace f4m_14250ee00 {
-// Copies the object's pointer at offset 0x40 into *out and answers whether it is set.
-bool FUN_14250ee00(char* object, void** out)
+// src: PC_PDB_2019 0x14250ee00
+bool BSNavmeshInfo::GetNavMesh(BSNavmesh*& aReturnNavMeshPtr) const
 {
-    *out = *reinterpret_cast<void**>(object + 0x40);
-    return *reinterpret_cast<void**>(object + 0x40) != 0;
+    aReturnNavMeshPtr = pNavMesh;
+    return pNavMesh != NULL;
 }
-}   // namespace f4m_14250ee00
 
 // @f4 0x14250ee20
-namespace f4m_14250ee20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
-};
-
-void FUN_14250ee20(UnkObject* self, void* value) {
-    self->unk40 = value;
+// src: PC_PDB_2019 0x14250ee20
+void BSNavmeshInfo::SetNavMesh(BSNavmesh* apNavMesh)
+{
+    pNavMesh = apNavMesh;
 }
-}   // namespace f4m_14250ee20
 
 // @f4 0x14250ee30
 namespace f4m_14250ee30 {

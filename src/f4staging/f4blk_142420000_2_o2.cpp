@@ -4,47 +4,63 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_FileHeaderReaderImpl.h"
+#include "Scaleform_Render_ImageFileFormat.h"
+#include "Scaleform_Render_ImageFileWriter.h"
+#include "Scaleform_Render_PNG_FileReader.h"
+#include "Scaleform_Render_PNG_FileWriter.h"
+#include "Scaleform_Render_PNG_PNGFileImageSource.h"
+#include "Scaleform_Render_SIF_FileReader.h"
 
 // @f4 0x142422080
-namespace f4m_142422080 {
-// Returns the fixed value 0x4; what the value means is not known yet.
-int FUN_142422080()
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+// src: PC_PDB_2019 0x142422080
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
-    return 0x4;
+    return Scaleform::Render::ImageFile_PNG;
 }
-}   // namespace f4m_142422080
+}
+}
+}
 
 // @f4 0x142422090
-namespace f4m_142422090 {
-// Returns the fixed value 0x4; what the value means is not known yet.
-int FUN_142422090()
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+// src: PC_PDB_2019 0x142422090
+Scaleform::Render::ImageFileFormat FileWriter::GetFormat() const
 {
-    return 0x4;
+    return Scaleform::Render::ImageFile_PNG;
 }
-}   // namespace f4m_142422090
+}
+}
+}
 
 // @f4 0x1424220a0
-namespace f4m_1424220a0 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_1424220a0()
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+// src: PC_PDB_2019 0x1424220a0
+unsigned int PNGFileImageSource::GetMipmapCount() const
 {
     return 0x1;
 }
-}   // namespace f4m_1424220a0
+}
+}
+}
 
 // @f4 0x1424220b0
-namespace f4m_1424220b0 {
-struct Object_1424220b0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424220b0
+unsigned char* FileHeaderReaderImpl::GetPtr() const
 {
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t FUN_1424220b0(const Object_1424220b0* object)
-{
-    return object->value;
+    return pHeader;
 }
-}   // namespace f4m_1424220b0
+}
+}
 
 // @f4 0x1424220c0
 namespace f4m_1424220c0 {
@@ -65,13 +81,15 @@ uint8_t ReadByteAt1A0(const uint8_t* fields) {
 }   // namespace f4m_1424220d0
 
 // @f4 0x1424220e0
-namespace f4m_1424220e0 {
-// Always true (a trivial override).
-bool FUN_1424220e0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1424220e0
+bool ImageFileWriter::IsWriter() const
 {
     return true;
 }
-}   // namespace f4m_1424220e0
+}
+}
 
 // @f4 0x142422160
 namespace f4m_142422160 {
@@ -692,13 +710,17 @@ bool SIFFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
 }   // namespace f4m_142422990
 
 // @f4 0x142422c90
-namespace f4m_142422c90 {
-// Returns the fixed value 0xb; what the value means is not known yet.
-int FUN_142422c90()
+namespace Scaleform {
+namespace Render {
+namespace SIF {
+// src: PC_PDB_2019 0x142422c90
+Scaleform::Render::ImageFileFormat FileReader::GetFormat() const
 {
-    return 0xb;
+    return Scaleform::Render::ImageFile_SIF;
 }
-}   // namespace f4m_142422c90
+}
+}
+}
 
 // @f4 0x142422ca0
 namespace f4m_142422ca0 {

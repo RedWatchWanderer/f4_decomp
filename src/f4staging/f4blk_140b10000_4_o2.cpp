@@ -9,6 +9,8 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include <memory>
+#include "ExamineConfirmMenu.h"
+#include "ExamineMenu.h"
 
 // @f4 0x140b14030
 namespace f4m_140b14030 {
@@ -513,14 +515,11 @@ void Unknown140b14510::FUN_140b14510(const UnknownEvent140b14510* event)
 }   // namespace f4m_140b14510
 
 // @f4 0x140b14820
-namespace f4m_140b14820 {
-class CookingMenu;
-
-bool FUN_140b14820(const CookingMenu*)
+// src: PC_PDB_2019 0x140b14820
+bool ExamineMenu::QIgnoreRank()
 {
     return false;
 }
-}   // namespace f4m_140b14820
 
 // @f4 0x140b14830
 namespace f4m_140b14830 {
@@ -558,14 +557,11 @@ void FUN_140b14850(void* storage, uint32_t first, uint32_t count)
 }   // namespace f4m_140b14850
 
 // @f4 0x140b148e0
-namespace f4m_140b148e0 {
-class CookingMenu;
-
-bool FUN_140b148e0(const CookingMenu*)
+// src: PC_PDB_2019 0x140b148e0
+bool ExamineMenu::ShouldInitToFirstMod()
 {
     return true;
 }
-}   // namespace f4m_140b148e0
 
 // @f4 0x140b148f0
 namespace f4m_140b148f0 {
@@ -862,14 +858,13 @@ extern "C" void FUN_140b14e60(ExamineConfirmMenu_140b14e60* self)
 }   // namespace f4m_140b14e60
 
 // @f4 0x140b14ed0
-namespace f4m_140b14ed0 {
-extern uint8_t DAT_145a67189;
+extern bool DAT_145a67189;   // nsExamineConfirmMenu::LastResult
 
-uint32_t FUN_140b14ed0()
+// src: PC_PDB_2019 0x140b14ed0
+bool ExamineConfirmMenu::QLastResult()
 {
     return DAT_145a67189;
 }
-}   // namespace f4m_140b14ed0
 
 // @f4 0x140b14ee0
 namespace f4m_140b14ee0 {

@@ -153,8 +153,17 @@ void hknpStreamContactSolver::initInjector(hknpCsContactJacInjector* injector, c
 
 // @f4 0x1416b88e0
 namespace f4m_1416b88e0 {
-// The virtual setter has no observable effect in this build; its body is empty.
-void FUN_1416b88e0()
+struct hknpCsContactJacInjector;
+
+class hknpStreamContactSolver
+{
+public:
+    virtual ~hknpStreamContactSolver();
+    virtual void setMergeFriction(hknpCsContactJacInjector* injector, unsigned int mergeFriction);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x1416b88e0
+void hknpStreamContactSolver::setMergeFriction(hknpCsContactJacInjector* injector, unsigned int mergeFriction)
 {
 }
 }   // namespace f4m_1416b88e0

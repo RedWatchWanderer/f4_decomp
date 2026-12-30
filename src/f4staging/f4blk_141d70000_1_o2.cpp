@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "bhkWorld.h"
 #include "havok_base.h"
 #include "BSSpinLock.h"
 #include "BSReadWriteLock.h"
@@ -722,12 +723,10 @@ void FUN_141d71e00(void *object)
 }   // namespace f4m_141d71e00
 
 // @f4 0x141d71e10
-namespace f4m_141d71e10 {
-// Does nothing (an empty override or callback).
-void FUN_141d71e10()
+// src: PC_PDB_2019 0x141d71e10
+void bhkWorld::EnableObject(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&)
 {
 }
-}   // namespace f4m_141d71e10
 
 // @f4 0x141d71e20
 namespace f4m_141d71e20 {

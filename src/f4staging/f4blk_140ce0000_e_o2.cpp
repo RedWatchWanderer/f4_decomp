@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSSaveLoadManager.h"
 
 // @f4 0x140cee250
 namespace f4m_140cee250 {
@@ -72,13 +73,11 @@ void FUN_140cee250(uint8_t *self)
 }   // namespace f4m_140cee250
 
 // @f4 0x140cee3a0
-namespace f4m_140cee3a0 {
-extern "C" void FUN_140ced1d0(void* a, int b, int c, int d, bool e);
-
-void FUN_140cee3a0(void* a) {
-    FUN_140ced1d0(a, 0, -1, 0, true);
+// src: PC_PDB_2019 0x140cee3a0
+void BGSSaveLoadManager::ForceSave()
+{
+    SaveGame(NULL, -1, 0, true);
 }
-}   // namespace f4m_140cee3a0
 
 // @f4 0x140cee3d0
 namespace f4m_140cee3d0 {
@@ -257,13 +256,11 @@ bool FUN_140cee3d0(const BGSSaveLoadManager* self) // src: PC_PDB_2019 0x140cee3
 }   // namespace f4m_140cee3d0
 
 // @f4 0x140cee580
-namespace f4m_140cee580 {
-// Always true (a trivial override).
-bool FUN_140cee580()
+// src: PC_PDB_2019 0x140cee580
+bool BGSSaveLoadManager::CanSave(int aiDeviceID) const
 {
     return true;
 }
-}   // namespace f4m_140cee580
 
 // @f4 0x140cee590
 namespace f4m_140cee590 {
@@ -327,11 +324,13 @@ int FUN_140ceea50(void)
 }   // namespace f4m_140ceea50
 
 // @f4 0x140ceea60
-namespace f4m_140ceea60 {
-extern uint8_t DAT_142d37544;
+extern const unsigned char DAT_142d37544;   // BGSSaveLoadHeader::CURRENT_MINOR_VERSION
 
-int FUN_140ceea60() { return DAT_142d37544; }
-}   // namespace f4m_140ceea60
+// src: PC_PDB_2019 0x140ceea60
+unsigned char BGSSaveLoadManager::GetMinorVersion()
+{
+    return DAT_142d37544;
+}
 
 // @f4 0x140ceea70
 namespace f4m_140ceea70 {

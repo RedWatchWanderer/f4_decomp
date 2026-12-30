@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclMeshMeshDeformOperator.h"
 #include "havok_base.h"
 
 // @f4 0x141eb20a0
@@ -75,14 +76,11 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator(int copyTag) : hclOperator(
 }   // namespace f4m_141eb20a0
 
 // @f4 0x141eb2130
-namespace f4m_141eb2130 {
-class hclMeshMeshDeformOperator;
-
-unsigned int FUN_141eb2130(const hclMeshMeshDeformOperator*)
+// src: PC_PDB_2019 0x141eb2130
+unsigned int hclMeshMeshDeformOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141eb2130
 
 // @f4 0x141eb2140
 namespace f4m_141eb2140 {
@@ -177,14 +175,10 @@ void hclMeshMeshDeformOperator::FUN_141eb2190(Context_141eb2190* context)
 }   // namespace f4m_141eb2190
 
 // @f4 0x141eb2260
-namespace f4m_141eb2260 {
-class hclMeshMeshDeformOperator;
-
-// src: RTTI (slot 8 of hclMeshMeshDeformOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141eb2260(hclMeshMeshDeformOperator* object)
+// src: PC_PDB_2019 0x141eb2260
+void hclMeshMeshDeformOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141eb2260
 
 // @f4 0x141eb2840
 namespace f4m_141eb2840 {

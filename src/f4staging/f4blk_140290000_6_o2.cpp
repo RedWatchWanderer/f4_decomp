@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiPoint2.h"
+#include "TESRegionPoint.h"
 
 // @f4 0x1402960c0
 namespace f4m_1402960c0 {
@@ -805,45 +807,33 @@ IdPair* FUN_140296ab0(const IdPair* source, IdPair* dest)
 }   // namespace f4m_140296ab0
 
 // @f4 0x140296b70
-namespace f4m_140296b70 {
-extern float DAT_142c4b1f0;
+extern float DAT_142c4b1f0;   // -1.0f
 
-struct V2 {
-    float x;
-    float y;
-};
-
-float FUN_140296b70(const V2* a, const V2* b)
+// src: PC_PDB_2019 0x140296b70
+float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
 {
-    if (!b)
+    if (!apOther)
         return DAT_142c4b1f0;
-    float dx = a->x - b->x;
-    float dy = a->y - b->y;
+    float dx = Point.x - apOther->Point.x;
+    float dy = Point.y - apOther->Point.y;
     return dy * dy + dx * dx;
 }
-}   // namespace f4m_140296b70
 
 // @f4 0x140296c10
-namespace f4m_140296c10 {
-struct V2 {
-    float x;
-    float y;
-};
-
-float FUN_140296c10(const V2* a, const V2* b, float t)
+// src: PC_PDB_2019 0x140296c10
+float TESRegionPoint::XIntercept(const TESRegionPoint* apVertex1, const TESRegionPoint* apVertex2, float afTestY)
 {
-    if (!a || !b)
+    if (!apVertex1 || !apVertex2)
         return 0.0f;
-    float bx = b->x;
-    float by = b->y;
-    float ax = a->x;
-    float ay = a->y;
+    float bx = apVertex2->Point.x;
+    float by = apVertex2->Point.y;
+    float ax = apVertex1->Point.x;
+    float ay = apVertex1->Point.y;
     float dx = ax - bx;
     float dy = ay - by;
-    float dt = by - t;
+    float dt = by - afTestY;
     return bx - dx / dy * dt;
 }
-}   // namespace f4m_140296c10
 
 // @f4 0x140296fa0
 namespace f4m_140296fa0 {

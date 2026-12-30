@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a50000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_FrequencyProfiler.h"
 
 
 // @f4 0x141a5b040
@@ -767,22 +768,15 @@ namespace hkbInternal
 }   // namespace f4m_141a5b3b0
 
 // @f4 0x141a5b430
-namespace f4m_141a5b430 {
-// FUN_141a5b430: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a5b430
+unsigned __int64 FrequencyProfiler::opcodeFrequency() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t FUN_141a5b430(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
+    return m_freq;
 }
-}   // namespace f4m_141a5b430
+}
+}
 
 // @f4 0x141a5b440
 namespace f4m_141a5b440 {

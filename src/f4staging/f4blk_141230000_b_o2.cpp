@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include <math.h>
+#include "CombatAIFormulas.h"
 
 // @f4 0x14123b010
 namespace f4m_14123b010 {
@@ -890,20 +891,18 @@ float LerpByFactor(float t, float start, float end)
 }   // namespace f4m_14123ba30
 
 // @f4 0x14123ba90
-namespace f4m_14123ba90 {
-// Blends between the two ranges depending on the factor.  src: reasoned name
-float FUN_14123ba90(float fFactor, float fFrom, float fMiddle, float fTo)
+// src: PC_PDB_2019 0x14123ba90
+float CombatAIFormulas::Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMid, float afOutputRangeMax)
 {
     float fResult;
 
-    if (fFactor > 0.0f)
-        fResult = (fTo - fMiddle) * fFactor + fMiddle;
+    if (afValue > 0.0f)
+        fResult = (afOutputRangeMax - afOutputRangeMid) * afValue + afOutputRangeMid;
     else
-        fResult = (fMiddle - fFrom) * (fFactor + 1.0f) + fFrom;
+        fResult = (afOutputRangeMid - afOutputRangeMin) * (afValue + 1.0f) + afOutputRangeMin;
 
     return fResult;
 }
-}   // namespace f4m_14123ba90
 
 // @f4 0x14123bb50
 namespace f4m_14123bb50 {

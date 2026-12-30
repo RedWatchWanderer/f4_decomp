@@ -7,6 +7,8 @@
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+#include "BSPlatform_BSAsyncRequestBase.h"
+#include "bnet_AsyncOperationProxy.h"
 
 // @f4 0x14257a040
 namespace f4m_14257a040 {
@@ -576,22 +578,13 @@ void Owner::FUN_14257a9c0()
 }   // namespace f4m_14257a9c0
 
 // @f4 0x14257a9e0
-namespace f4m_14257a9e0 {
-struct Object;
-
-struct Object
+namespace BSPlatform {
+// src: PC_PDB_2019 0x14257a9e0
+void BSAsyncRequestBase::CancelRequest()
 {
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void FUN_1425adc40(void*);
-
-void FUN_14257a9e0(Object* apArg1)
-{
-    FUN_1425adc40(&apArg1->m8);
+    asyncProxy.Cancel();
 }
-}   // namespace f4m_14257a9e0
+}
 
 // @f4 0x14257a9f0
 namespace f4m_14257a9f0 {

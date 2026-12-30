@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "Scaleform_GFx_ButtonDef.h"
+#include "Scaleform_GFx_ConstShapeNoStyles.h"
+#include "Scaleform_GFx_MovieDataDef.h"
+#include "Scaleform_GFx_ResourceReport.h"
 
 // @f4 0x1421fb050
 namespace f4m_1421fb050 {
@@ -683,18 +687,24 @@ void FUN_1421fb900() {
 }   // namespace f4m_1421fb900
 
 // @f4 0x1421fb910
-namespace f4m_1421fb910 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421fb910() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421fb910
+void ResourceReport::GetStats(Scaleform::StatBag* pbag, bool reset)
+{
 }
-}   // namespace f4m_1421fb910
+}
+}
 
 // @f4 0x1421fb920
-namespace f4m_1421fb920 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421fb920() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421fb920
+void ConstShapeNoStyles::GetStrokeStyle(unsigned int idx, Scaleform::Render::StrokeStyleType* p) const
+{
 }
-}   // namespace f4m_1421fb920
+}
+}
 
 // @f4 0x1421fb930
 namespace f4m_1421fb930 {
@@ -852,21 +862,15 @@ float FUN_1421fb9a0(Outer_1421fb9a0* outer)
 }   // namespace f4m_1421fb9a0
 
 // @f4 0x1421fb9d0
-namespace f4m_1421fb9d0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421fb9d0
+bool MovieDataDef::LoadTaskData::HasInitActions() const
 {
-    uint8_t pad0[0x1e8];
-    int m1e8; // +0x1e8
-};
-
-
-bool FUN_1421fb9d0(Object* apArg1)
-{
-    return (apArg1->m1e8 > 0);
+    return (InitActionsCnt > 0);
 }
-}   // namespace f4m_1421fb9d0
+}
+}
 
 // @f4 0x1421fb9e0
 namespace f4m_1421fb9e0 {
@@ -933,11 +937,14 @@ void FUN_1421fb9f0(Object* apArg1)
 }   // namespace f4m_1421fb9f0
 
 // @f4 0x1421fba00
-namespace f4m_1421fba00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421fba00() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421fba00
+void ButtonDef::InitEmptyButtonDef()
+{
 }
-}   // namespace f4m_1421fba00
+}
+}
 
 // @f4 0x1421fba10
 namespace f4m_1421fba10 {

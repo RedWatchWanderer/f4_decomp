@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "MountInteraction.h"
+#include "RefrInteraction.h"
 
 // @f4 0x140e93100
 namespace f4m_140e93100 {
@@ -397,25 +399,18 @@ void* FUN_140e93990(MountInteraction* self, void* aHandle, void* aOther)
 }   // namespace f4m_140e93990
 
 // @f4 0x140e93a10
-namespace f4m_140e93a10 {
-class MountInteraction;
-
-int FUN_140e93a10(const MountInteraction*)
+// src: PC_PDB_2019 0x140e93a10
+RefrInteraction::INTERACT_METHOD MountInteraction::QInteractMethod() const
 {
-    return 0;
+    return RefrInteraction::MOUNT;
 }
-}   // namespace f4m_140e93a10
 
 // @f4 0x140e93a20
-namespace f4m_140e93a20 {
-class MountInteraction;
-
-// src: RTTI (slot 4 of MountInteraction's vtable); the function's name is not known. It returns true.
-bool FUN_140e93a20(MountInteraction* object)
+// src: PC_PDB_2019 0x140e93a20
+bool MountInteraction::CanInteractionTeleport() const
 {
     return true;
 }
-}   // namespace f4m_140e93a20
 
 // @f4 0x140e93a30
 namespace f4m_140e93a30 {
@@ -694,15 +689,11 @@ bool FUN_140e93a50(MountInteraction* interaction, void* unused)
 }   // namespace f4m_140e93a50
 
 // @f4 0x140e93e90
-namespace f4m_140e93e90 {
-void FUN_140e949a0();
-
-void FUN_140e93e90(void)
+// src: PC_PDB_2019 0x140e93e90
+void MountInteraction::EndInteractionFinalizeImpl()
 {
-    FUN_140e949a0();
-    return;
+    EndMountState();
 }
-}   // namespace f4m_140e93e90
 
 // @f4 0x140e93ea0
 namespace f4m_140e93ea0 {

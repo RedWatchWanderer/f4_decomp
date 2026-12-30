@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSScaleformExternalTexture.h"
 
 // @f4 0x1422e60b0
 namespace f4m_1422e60b0 {
@@ -1055,19 +1056,11 @@ void* FUN_1422e6cf0(void* object)
 }   // namespace f4m_1422e6cf0
 
 // @f4 0x1422e6d00
-namespace f4m_1422e6d00 {
-struct Object_1422e6d00
+// src: PC_PDB_2019 0x1422e6d00
+unsigned int BSScaleformExternalTexture::QRenderTarget() const
 {
-    uint8_t unk00[0x8];
-    uint32_t value; // 0x08
-};
-
-// Returns the 32-bit field at offset 0x8.
-uint32_t FUN_1422e6d00(const Object_1422e6d00* object)
-{
-    return object->value;
+    return uiRenderTarget;
 }
-}   // namespace f4m_1422e6d00
 
 // @f4 0x1422e6d10
 namespace f4m_1422e6d10 {

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "BSTaskJobber.h"
 
 // @f4 0x141b60000
 namespace f4m_141b60000 {
@@ -648,21 +649,11 @@ BSTaskJobber::Task::~Task()
 }   // namespace f4m_141b60b30
 
 // @f4 0x141b60b50
-namespace f4m_141b60b50 {
-void* FUN_141b60fb0(void* owner, void* task);
-
-struct Task_141b60b50 {
-    void* unk00;   // 00
-    void* unk08;   // 08
-    void* owner;   // 10
-};
-
-// src: reasoned; FUN_141b60fb0 on the task owner with the task. Name unknown.
-void* FUN_141b60b50(Task_141b60b50* task)
+// src: PC_PDB_2019 0x141b60b50
+void BSTaskJobber::Task::TaskYield()
 {
-    return FUN_141b60fb0(task->owner, task);
+    pOwner->YieldTask(this);
 }
-}   // namespace f4m_141b60b50
 
 // @f4 0x141b60b70
 namespace f4m_141b60b70 {

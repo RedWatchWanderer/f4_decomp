@@ -5,6 +5,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BGSProcedureHeadtrack.h"
+#include "BGSProcedureHeadtrackExecState.h"
 
 // @f4 0x14000f080
 namespace f4m_14000f080 {
@@ -231,14 +233,11 @@ bool FUN_14000f460(void* context, ManagedObject* const& object)
 }   // namespace f4m_14000f460
 
 // @f4 0x14000f4b0
-namespace f4m_14000f4b0 {
-class BGSProcedureHeadtrack;
-
-unsigned int FUN_14000f4b0(const BGSProcedureHeadtrack*)
+// src: PC_PDB_2019 0x14000f4b0
+unsigned int BGSProcedureHeadtrack::GetNumParamsExpected() const
 {
     return 0x5u;
 }
-}   // namespace f4m_14000f4b0
 
 // @f4 0x14000f870
 namespace f4m_14000f870 {
@@ -373,12 +372,10 @@ void ConstructIProcedureTreeExecState_14000f9c0(IProcedureTreeExecState* object)
 }   // namespace f4m_14000f9c0
 
 // @f4 0x14000f9e0
-namespace f4m_14000f9e0 {
-// BGSProcedureHeadtrackExecState vtable slot 2 (RTTI): an empty handler that does nothing and returns.
-void FUN_14000f9e0()
+// src: PC_PDB_2019 0x14000f9e0
+void BGSProcedureHeadtrackExecState::RecycleChildren()
 {
 }
-}   // namespace f4m_14000f9e0
 
 // @f4 0x14000f9f0
 namespace f4m_14000f9f0 {
@@ -434,12 +431,10 @@ void FUN_14000fa90(Src_fa90* src, void* arr)
 }   // namespace f4m_14000fa90
 
 // @f4 0x14000fad0
-namespace f4m_14000fad0 {
-// Does nothing (an empty override or callback).
-void FUN_14000fad0()
+// src: PC_PDB_2019 0x14000fad0
+void BGSProcedureHeadtrackExecState::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_14000fad0
 
 // @f4 0x14000fae0
 namespace f4m_14000fae0 {

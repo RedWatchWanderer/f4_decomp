@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSPackedCombinedGeomDataExtra.h"
+#include "NiExtraData.h"
 
 // @f4 0x142843080
 namespace f4m_142843080 {
@@ -19,15 +21,11 @@ void BSPackedCombinedGeomDataExtra::LinkObject(NiStream& stream)
 }   // namespace f4m_142843080
 
 // @f4 0x142843090
-namespace f4m_142843090 {
-void FUN_141b96450();
-
-void FUN_142843090(void)
+// src: PC_PDB_2019 0x142843090
+bool BSPackedCombinedGeomDataExtra::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_142843090
 
 // @f4 0x1428430a0
 namespace f4m_1428430a0 {
@@ -93,14 +91,11 @@ void BSPackedCombinedGeomDataExtra::SaveBinary(NiStream& arStream)
 }   // namespace f4m_1428430a0
 
 // @f4 0x1428431c0
-namespace f4m_1428431c0 {
-class BSPackedCombinedGeomDataExtra;
-
-bool FUN_1428431c0(const BSPackedCombinedGeomDataExtra*)
+// src: PC_PDB_2019 0x1428431c0
+bool BSPackedCombinedGeomDataExtra::IsEqual(NiObject* apObject)
 {
     return false;
 }
-}   // namespace f4m_1428431c0
 
 // @f4 0x1428431d0
 namespace f4m_1428431d0 {

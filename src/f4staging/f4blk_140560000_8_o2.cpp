@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BGSIdleCollection.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140568140
 namespace f4m_140568140 {
@@ -270,23 +272,11 @@ uint32_t BGSIdleMarker::FUN_140568410()
 }   // namespace f4m_140568410
 
 // @f4 0x140568420
-namespace f4m_140568420 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140568420
+bool BGSIdleCollection::GetNoSandboxAllowed() const
 {
-	char pad00[0x8];
-	unsigned char u8;
-};
-
-
-
-unsigned int FUN_140568420(Object* apThis)
-{
-
-	return (apThis->u8 >> 4) & 1;
+    return (cIdleFlags >> 4) & 1;
 }
-}   // namespace f4m_140568420
 
 // @f4 0x140568430
 namespace f4m_140568430 {
@@ -712,15 +702,11 @@ void FUN_1405687d0()
 }   // namespace f4m_1405687d0
 
 // @f4 0x140568820
-namespace f4m_140568820 {
-void FUN_140152130();
-
-void FUN_140568820(void)
+// src: PC_PDB_2019 0x140568820
+void BGSKeyword::InitializeData()
 {
-    FUN_140152130();
-    return;
+    TESForm::InitializeData();
 }
-}   // namespace f4m_140568820
 
 // @f4 0x140568830
 namespace f4m_140568830 {

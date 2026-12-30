@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BGSLocAlias.h"
 
 // @f4 0x14056c020
 namespace f4m_14056c020 {
@@ -18,22 +19,11 @@ void FUN_14056c020(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, u
 }   // namespace f4m_14056c020
 
 // @f4 0x14056c060
-namespace f4m_14056c060 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-};
-
-void* FUN_14056c060(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x14056c060
+TESQuest* BGSLocAlias::QExternalQuest() const
+{
+    return pExternalQuest;
 }
-}   // namespace f4m_14056c060
 
 // @f4 0x14056c070
 namespace f4m_14056c070 {

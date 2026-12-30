@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141e10000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "bhkCharacterStateOnGround.h"
+#include "hknpCharacterState.h"
 
 
 // @f4 0x141e15420
@@ -95,11 +97,9 @@ Object* FUN_141e15860(Object* apThis)
 }   // namespace f4m_141e15860
 
 // @f4 0x141e15880
-namespace f4m_141e15880 {
-class bhkCharacterStateOnGround;
-
-int FUN_141e15880(const bhkCharacterStateOnGround*)
+// src: PC_PDB_2019 0x141e15880
+hknpCharacterState::hknpCharacterStateType bhkCharacterStateOnGround::getType() const
 {
-    return 0;
+    return hknpCharacterState::HK_CHARACTER_ON_GROUND;
 }
-}   // namespace f4m_141e15880
+

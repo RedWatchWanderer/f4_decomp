@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <float.h>
+#include "BGSAIWorldLocationInteriorCell.h"
+#include "BGSAIWorldLocationPointRadius.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140007070
 namespace f4m_140007070 {
@@ -417,13 +420,11 @@ bool AlwaysFalse()
 }   // namespace f4m_140007400
 
 // @f4 0x140007410
-namespace f4m_140007410 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_140007410()
+// src: PC_PDB_2019 0x140007410
+bool BGSAIWorldLocationInteriorCell::GetPreferSoftPathing() const
 {
     return true;
 }
-}   // namespace f4m_140007410
 
 // @f4 0x140007420
 namespace f4m_140007420 {
@@ -488,12 +489,10 @@ void BGSAIWorldLocationInteriorCell::FUN_1400074b0(void* stream)
 }   // namespace f4m_1400074b0
 
 // @f4 0x140007530
-namespace f4m_140007530 {
-// Empty function: does nothing and returns.
-void FUN_140007530()
+// src: PC_PDB_2019 0x140007530
+void BGSAIWorldLocationInteriorCell::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_140007530
 
 // @f4 0x140007540
 namespace f4m_140007540 {
@@ -965,60 +964,46 @@ uint8_t* FUN_140007b50(Object_140007b50* object)
 }   // namespace f4m_140007b50
 
 // @f4 0x140007b60
-namespace f4m_140007b60 {
-float FUN_140007b60()
+// src: PC_PDB_2019 0x140007b60
+float BGSAIWorldLocationInteriorCell::GetOrientation() const
 {
     return 1.0f;
 }
-}   // namespace f4m_140007b60
 
 // @f4 0x140007b70
-namespace f4m_140007b70 {
-struct Object_140007b70
+// src: PC_PDB_2019 0x140007b70
+TESObjectCELL* BGSAIWorldLocationInteriorCell::GetParentCell() const
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
-};
-
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140007b70(const Object_140007b70* object)
-{
-    return object->value;
+    return pCell;
 }
-}   // namespace f4m_140007b70
 
 // @f4 0x140007b80
-namespace f4m_140007b80 {
-float FUN_140007b80()
+// src: PC_PDB_2019 0x140007b80
+float BGSAIWorldLocationInteriorCell::GetPathingOrientAtEndTolerance() const
 {
     return 3.402823466e+38f;
 }
-}   // namespace f4m_140007b80
 
 // @f4 0x140007b90
-namespace f4m_140007b90 {
-// Always answers false.
-bool FUN_140007b90()
+// src: PC_PDB_2019 0x140007b90
+bool BGSAIWorldLocationInteriorCell::GetPathingShouldOrientAtEnd() const
 {
     return false;
 }
-}   // namespace f4m_140007b90
 
 // @f4 0x140007ba0
-namespace f4m_140007ba0 {
-float FUN_140007ba0()
+// src: PC_PDB_2019 0x140007ba0
+float BGSAIWorldLocationInteriorCell::GetRadius() const
 {
     return 2.2e+09f;
 }
-}   // namespace f4m_140007ba0
 
 // @f4 0x140007bb0
-namespace f4m_140007bb0 {
-int FUN_140007bb0()
+// src: PC_PDB_2019 0x140007bb0
+TESWorldSpace* BGSAIWorldLocationInteriorCell::GetWorldSpace() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140007bb0
 
 // @f4 0x140007bc0
 namespace f4m_140007bc0 {
@@ -1051,14 +1036,11 @@ void FUN_140007bd0(WorldLocationThreadState* self)
 }   // namespace f4m_140007bd0
 
 // @f4 0x140007bf0
-namespace f4m_140007bf0 {
-void FUN_140d06e20(void*, void*, void*, int);
-
-void FUN_140007bf0(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x140007bf0
+void BGSLoadGameBuffer::LoadData(NiPoint3* apData, unsigned int auiSize)
 {
-    FUN_140d06e20(apArg1, apArg2, apArg3, 4);
+    LoadDataEndian(apData, auiSize, 4);
 }
-}   // namespace f4m_140007bf0
 
 // @f4 0x140007c00
 namespace f4m_140007c00 {
@@ -1325,71 +1307,42 @@ uint8_t* FUN_140007f20(Object_140007f20* object)
 }   // namespace f4m_140007f20
 
 // @f4 0x140007f30
-namespace f4m_140007f30 {
-struct Object_140007f30
+// src: PC_PDB_2019 0x140007f30
+TESObjectCELL* BGSAIWorldLocationPointRadius::GetParentCell() const
 {
-    uint8_t unk00[0x18];
-    uint64_t value; // 0x18
-};
-
-// Returns the 64-bit field at offset 0x18.
-uint64_t FUN_140007f30(const Object_140007f30* object)
-{
-    return object->value;
+    return pParentCell;
 }
-}   // namespace f4m_140007f30
 
 // @f4 0x140007f40
-namespace f4m_140007f40 {
-struct Object_140007f40
+// src: PC_PDB_2019 0x140007f40
+TESWorldSpace* BGSAIWorldLocationPointRadius::GetWorldSpace() const
 {
-    uint8_t unk00[0x20];
-    uint64_t value; // 0x20
-};
-
-// Returns the 64-bit field at offset 0x20.
-uint64_t FUN_140007f40(const Object_140007f40* object)
-{
-    return object->value;
+    return pWorldSpace;
 }
-}   // namespace f4m_140007f40
 
 // @f4 0x140007f50
-namespace f4m_140007f50 {
-// Always answers false.
-bool FUN_140007f50()
+// src: PC_PDB_2019 0x140007f50
+bool BGSAIWorldLocationPointRadius::IsMobile() const
 {
     return false;
 }
-}   // namespace f4m_140007f50
 
 // @f4 0x140007f60
-namespace f4m_140007f60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-};
-
-unsigned int FUN_140007f60(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x140007f60
+bool BGSAIWorldLocationPointRadius::GetPathingShouldOrientAtEnd() const
+{
+    return bShouldOrient;
 }
-}   // namespace f4m_140007f60
 
 // @f4 0x140007f70
-namespace f4m_140007f70 {
-extern float DAT_14371c308;
-extern const float DAT_1436cb24c;
+extern const float DAT_1436cb24c;   // DEG_TO_RAD
+extern float DAT_14371c308;   // the value of the setting fDefaultAngleTolerance
 
-float FUN_140007f70()
+// src: PC_PDB_2019 0x140007f70
+float BGSAIWorldLocationPointRadius::GetPathingOrientAtEndTolerance() const
 {
     return DAT_1436cb24c * DAT_14371c308;
 }
-}   // namespace f4m_140007f70
 
 // @f4 0x140007f90
 namespace f4m_140007f90 {
@@ -1426,33 +1379,18 @@ bool CopyPointRadiusLocation(const PointRadiusLocation *location,
 }   // namespace f4m_140007f90
 
 // @f4 0x140007fd0
-namespace f4m_140007fd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-    uint8_t unk31;
-};
-
-unsigned int FUN_140007fd0(UnkObject* self) {
-    return self->unk31;
+// src: PC_PDB_2019 0x140007fd0
+bool BGSAIWorldLocationPointRadius::GetPreferSoftPathing() const
+{
+    return bPreferSoftPathing;
 }
-}   // namespace f4m_140007fd0
 
 // @f4 0x140007fe0
-namespace f4m_140007fe0 {
-// FUN_140007fe0: float setter at offset 0x28.
-// src: reasoned â€” movss setter shape.
-struct Self140007fe0 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    float value;
-};
-void FUN_140007fe0(Self140007fe0* self, float v) { self->value = v; }
-}   // namespace f4m_140007fe0
+// src: PC_PDB_2019 0x140007fe0
+void BGSAIWorldLocationPointRadius::SetRadius(float afRadius)
+{
+    fRadius = afRadius;
+}
 
 // @f4 0x140007ff0
 namespace f4m_140007ff0 {

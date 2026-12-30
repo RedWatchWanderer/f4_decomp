@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "NiMemManager.h"
 
 // @f4 0x141b3f180
 namespace f4m_141b3f180 {
@@ -183,12 +184,10 @@ void* ScalarDeletingDestructor(NiBinaryStream* object, unsigned int flags)
 }   // namespace f4m_141b3f2f0
 
 // @f4 0x141b3f3e0
-namespace f4m_141b3f3e0 {
-// Does nothing (an empty override or callback).
-void FUN_141b3f3e0()
+// src: PC_PDB_2019 0x141b3f3e0
+void NiMemManager::_SDMShutdown()
 {
 }
-}   // namespace f4m_141b3f3e0
 
 // @f4 0x141b3f3f0
 namespace f4m_141b3f3f0 {
@@ -244,9 +243,19 @@ void *FUN_141b3f410(void *object) {
 
 // @f4 0x141b3f420
 namespace f4m_141b3f420 {
-extern void* DAT_145b673b8;
+class NiInitOptions;
+class NiStaticDataManager;
 
-void* FUN_141b3f420()
+extern const NiInitOptions* DAT_145b673b8;   // NiStaticDataManager::ms_pkInitOptions
+
+class NiStaticDataManager
+{
+public:
+    static const NiInitOptions* GetInitOptions();
+};
+
+// src: PC_PDB_2019 0x141b3f420
+const NiInitOptions* NiStaticDataManager::GetInitOptions()
 {
     return DAT_145b673b8;
 }
@@ -563,27 +572,45 @@ void* BSNiAllocator::ReallocateExternal(void* pvMemory, unsigned __int64& stSize
 
 // @f4 0x141b3f7b0
 namespace f4m_141b3f7b0 {
-class BSNiAllocator;
+class BSNiAllocator
+{
+public:
+    virtual ~BSNiAllocator();
+    virtual void Initialize();   // slot 7 in the game
+};
 
-void FUN_141b3f7b0(BSNiAllocator*)
+// src: PC_PDB_2019 0x141b3f7b0
+void BSNiAllocator::Initialize()
 {
 }
 }   // namespace f4m_141b3f7b0
 
 // @f4 0x141b3f7c0
 namespace f4m_141b3f7c0 {
-class BSNiAllocator;
+class BSNiAllocator
+{
+public:
+    virtual ~BSNiAllocator();
+    virtual void Shutdown();   // slot 8 in the game
+};
 
-void FUN_141b3f7c0(BSNiAllocator*)
+// src: PC_PDB_2019 0x141b3f7c0
+void BSNiAllocator::Shutdown()
 {
 }
 }   // namespace f4m_141b3f7c0
 
 // @f4 0x141b3f7d0
 namespace f4m_141b3f7d0 {
-class BSNiAllocator;
+class BSNiAllocator
+{
+public:
+    virtual ~BSNiAllocator();
+    virtual bool VerifyAddress(const void*);   // slot 9 in the game
+};
 
-bool FUN_141b3f7d0(const BSNiAllocator*)
+// src: PC_PDB_2019 0x141b3f7d0
+bool BSNiAllocator::VerifyAddress(const void*)
 {
     return true;
 }
@@ -684,11 +711,18 @@ void* ScalarDeletingDestructor(NiAllocator* object, unsigned int flags)
 
 // @f4 0x141b3f8a0
 namespace f4m_141b3f8a0 {
-void FUN_141b0f230(void* first, void* second, void* third, void* fourth, uint8_t fifth);
-
-void FUN_141b3f8a0(void* first, void* second, void* third, void* fourth)
+class MemoryManager
 {
-    FUN_141b0f230(first, second, third, fourth, 1);
+public:
+    void* ReallocateAligned(void* apMem, unsigned __int64 auiSize, unsigned int auiAlignment);
+protected:
+    void* Reallocate(void* apOldMem, unsigned __int64 auiNewSize, unsigned int auiAlignment, bool abAlignmentRequired);
+};
+
+// src: PC_PDB_2019 0x141b3f8a0
+void* MemoryManager::ReallocateAligned(void* apMem, unsigned __int64 auiSize, unsigned int auiAlignment)
+{
+    return Reallocate(apMem, auiSize, auiAlignment, true);
 }
 }   // namespace f4m_141b3f8a0
 

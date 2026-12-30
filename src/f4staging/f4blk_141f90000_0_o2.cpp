@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclVolumeConstraint.h"
 #include "havok_base.h"
 
 // @f4 0x141f90af0
@@ -362,14 +363,11 @@ Bool_141f90de0 hclVolumeConstraint_141f90de0::FUN_141f90de0() const
 }   // namespace f4m_141f90de0
 
 // @f4 0x141f90e00
-namespace f4m_141f90e00 {
-class hclVolumeConstraint;
-
-unsigned int FUN_141f90e00(const hclVolumeConstraint*)
+// src: PC_PDB_2019 0x141f90e00
+unsigned int hclVolumeConstraint::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141f90e00
 
 // @f4 0x141f90e10
 namespace f4m_141f90e10 {

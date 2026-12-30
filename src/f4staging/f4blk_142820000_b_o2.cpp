@@ -3,11 +3,15 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSLightingShaderMaterialEnvmap.h"
+#include "BSLightingShaderMaterialMultiLayerParallax.h"
 
 // @f4 0x14282b050
-namespace f4m_14282b050 {
-int FUN_14282b050(void* self) { return 11; }
-}   // namespace f4m_14282b050
+// src: PC_PDB_2019 0x14282b050
+unsigned int BSLightingShaderMaterialMultiLayerParallax::GetFeature() const
+{
+    return 11;
+}
 
 // @f4 0x14282b060
 namespace f4m_14282b060 {
@@ -1377,11 +1381,11 @@ void* FUN_14282bf30(void* apArg1, int apArg2)
 }   // namespace f4m_14282bf30
 
 // @f4 0x14282bfe0
-namespace f4m_14282bfe0 {
-void* FUN_14282bfe0(void* self) {
-    return self;
+// src: PC_PDB_2019 0x14282bfe0
+const BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap::IsLightingShaderMaterialEnvmap() const
+{
+    return this;
 }
-}   // namespace f4m_14282bfe0
 
 // @f4 0x14282bff0
 namespace f4m_14282bff0 {

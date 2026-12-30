@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "BSSpinLock.h"
+#include "CombatThreat.h"
 
 // @f4 0x1410a73e0
 namespace f4m_1410a73e0 {
@@ -143,14 +144,11 @@ void CombatThreat::Initialize(const CombatThreatData& arThreatData)
 }   // namespace f4m_1410a7480
 
 // @f4 0x1410a75c0
-namespace f4m_1410a75c0 {
-class CombatThreat;
-
-bool FUN_1410a75c0(const CombatThreat*)
+// src: PC_PDB_2019 0x1410a75c0
+bool CombatThreat::CheckExpired()
 {
     return true;
 }
-}   // namespace f4m_1410a75c0
 
 // @f4 0x1410a7670
 namespace f4m_1410a7670 {

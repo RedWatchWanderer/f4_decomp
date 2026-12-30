@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSGrassShaderProperty.h"
+#include "BSLightingShaderProperty.h"
+#include "BSShaderProperty.h"
 
 // @f4 0x142825230
 namespace f4m_142825230 {
@@ -88,20 +91,22 @@ ShaderDefine* FUN_142825260(unsigned technique, ShaderDefine* defines)
 }   // namespace f4m_142825260
 
 // @f4 0x142825470
-namespace f4m_142825470 {
-int FUN_142825470(int value)
+namespace BSGrassShaderMacros {
+// src: PC_PDB_2019 0x142825470
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_142825470
+}
 
 // @f4 0x142825480
-namespace f4m_142825480 {
-int FUN_142825480(int value)
+namespace BSGrassShaderMacros {
+// src: PC_PDB_2019 0x142825480
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    return value;
+    return auiID;
 }
-}   // namespace f4m_142825480
+}
 
 // @f4 0x142825490
 namespace f4m_142825490 {
@@ -139,48 +144,32 @@ void FUN_142825580(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_142825580
 
 // @f4 0x1428255c0
-namespace f4m_1428255c0 {
-void FUN_1427cc390();
-
-void FUN_1428255c0(void)
+// src: PC_PDB_2019 0x1428255c0
+void BSGrassShaderProperty::LoadBinary(NiStream& kStream)
 {
-    FUN_1427cc390();
-    return;
+    BSLightingShaderProperty::LoadBinary(kStream);
 }
-}   // namespace f4m_1428255c0
 
 // @f4 0x1428255d0
-namespace f4m_1428255d0 {
-void FUN_1427bb7c0();
-
-void FUN_1428255d0(void)
+// src: PC_PDB_2019 0x1428255d0
+void BSGrassShaderProperty::LinkObject(NiStream& kStream)
 {
-    FUN_1427bb7c0();
-    return;
+    BSShaderProperty::LinkObject(kStream);
 }
-}   // namespace f4m_1428255d0
 
 // @f4 0x1428255e0
-namespace f4m_1428255e0 {
-void FUN_1427bb7d0();
-
-void FUN_1428255e0(void)
+// src: PC_PDB_2019 0x1428255e0
+bool BSGrassShaderProperty::RegisterStreamables(NiStream& kStream)
 {
-    FUN_1427bb7d0();
-    return;
+    return BSShaderProperty::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428255e0
 
 // @f4 0x1428255f0
-namespace f4m_1428255f0 {
-void FUN_1427bb7e0();
-
-void FUN_1428255f0(void)
+// src: PC_PDB_2019 0x1428255f0
+void BSGrassShaderProperty::SaveBinary(NiStream& kStream)
 {
-    FUN_1427bb7e0();
-    return;
+    BSShaderProperty::SaveBinary(kStream);
 }
-}   // namespace f4m_1428255f0
 
 // @f4 0x142825600
 namespace f4m_142825600 {
@@ -264,9 +253,11 @@ void BSGrassShaderProperty::PostLinkObject(NiStream& kStream)
 }   // namespace f4m_1428256a0
 
 // @f4 0x142825820
-namespace f4m_142825820 {
-int FUN_142825820(void* self) { return 4; }
-}   // namespace f4m_142825820
+// src: PC_PDB_2019 0x142825820
+int BSGrassShaderProperty::QShader() const
+{
+    return 4;
+}
 
 // @f4 0x142825830
 namespace f4m_142825830 {
@@ -290,15 +281,13 @@ void FUN_142825830(float a, float b, float c, float d)
 }   // namespace f4m_142825830
 
 // @f4 0x142825860
-namespace f4m_142825860 {
-void FUN_142825610();
-
-void FUN_142825860(void)
+namespace CreateNS_BSGrassShaderProperty {
+// src: PC_PDB_2019 0x142825860
+NiObject* Create()
 {
-    FUN_142825610();
-    return;
+    return BSGrassShaderProperty::CreateObject();
 }
-}   // namespace f4m_142825860
+}
 
 // @f4 0x142825870
 namespace f4m_142825870 {
@@ -390,14 +379,11 @@ const NiRTTI* BSGrassShaderProperty::GetRTTI() const
 }   // namespace f4m_1428259c0
 
 // @f4 0x1428259d0
-namespace f4m_1428259d0 {
-struct Obj {
-    char m_pad_0x0[0xf0];
-    int m_value;
-};
-
-int FUN_1428259d0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1428259d0
+// src: PC_PDB_2019 0x1428259d0
+BSGraphics::TextureAddressMode BSGrassShaderProperty::QClampMode() const
+{
+    return TextureClampMode;
+}
 
 // @f4 0x1428259e0
 namespace f4m_1428259e0 {
@@ -447,13 +433,11 @@ void BSGrassShaderProperty::FUN_1428259e0(uint32_t value)
 }   // namespace f4m_1428259e0
 
 // @f4 0x1428259f0
-namespace f4m_1428259f0 {
-// Always true (a trivial override).
-bool FUN_1428259f0()
+// src: PC_PDB_2019 0x1428259f0
+bool BSGrassShaderProperty::SetupGeometry(BSGeometry*)
 {
     return true;
 }
-}   // namespace f4m_1428259f0
 
 // @f4 0x142825a00
 namespace f4m_142825a00 {

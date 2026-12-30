@@ -5,6 +5,9 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stdlib.h>
+#include "NiObject.h"
+#include "NiSkinData.h"
+#include "NiSkinPartition.h"
 
 // @f4 0x141bcc080
 namespace f4m_141bcc080 {
@@ -437,27 +440,11 @@ void FUN_141bcc720(PtrArray_141bcc720* array, uint32_t index)
 }   // namespace f4m_141bcc720
 
 // @f4 0x141bcc760
-namespace f4m_141bcc760 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint16_t unk50;
-    uint8_t unk52;
-    uint8_t unk53;
-};
-
-unsigned int FUN_141bcc760(UnkObject* self) {
-    return self->unk53;
+// src: PC_PDB_2019 0x141bcc760
+bool NiSkinPartition::Partition::QGlobalVB() const
+{
+    return m_bGlobalVB;
 }
-}   // namespace f4m_141bcc760
 
 // @f4 0x141bcc770
 namespace f4m_141bcc770 {
@@ -498,26 +485,19 @@ extern "C" void FUN_141bcc770(Cls_141bcc770* self, uint32_t count)
 }   // namespace f4m_141bcc770
 
 // @f4 0x141bccb10
-namespace f4m_141bccb10 {
-void FUN_141b94a50();
-
-void FUN_141bccb10(void)
+// src: PC_PDB_2019 0x141bccb10
+void NiSkinData::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141bccb10
 
 // @f4 0x141bccb20
-namespace f4m_141bccb20 {
-unsigned char FUN_141b94a60();
-
-bool FUN_141bccb20()
+// src: PC_PDB_2019 0x141bccb20
+bool NiSkinData::RegisterStreamables(NiStream& kStream)
 {
-    unsigned char result = FUN_141b94a60();
+    unsigned char result = NiObject::RegisterStreamables(kStream);
     return result != 0;
 }
-}   // namespace f4m_141bccb20
 
 // @f4 0x141bccb40
 namespace f4m_141bccb40 {

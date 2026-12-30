@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <new>
+#include "Scaleform_GFx_AS3_XMLParser.h"
 
 // @f4 0x142184040
 namespace f4m_142184040 {
@@ -1225,13 +1226,16 @@ Pickable<XML> XMLText::DeepCopy(XML* parent)
 }   // namespace f4m_142184d40
 
 // @f4 0x142184e00
-namespace f4m_142184e00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_142184e00()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x142184e00
+void XMLParser::DefaultExpatCallback(void* userData, const char* s, int len)
 {
 }
-}   // namespace f4m_142184e00
+}
+}
+}
 
 // @f4 0x142184e10
 namespace f4m_142184e10 {

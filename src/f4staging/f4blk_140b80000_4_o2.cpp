@@ -5,6 +5,8 @@
 #include "NiObject.h"
 #include <stdint.h>
 #include <new>
+#include "HolotapeMenu.h"
+#include "Scaleform_GFx_FunctionHandler.h"
 
 // @f4 0x140b840e0
 namespace f4m_140b840e0 {
@@ -815,14 +817,10 @@ void FUN_140b84ac0(char* arg0)
 }   // namespace f4m_140b84ac0
 
 // @f4 0x140b84b10
-namespace f4m_140b84b10 {
-class HolotapeMenu;
-
-// src: RTTI (slot 21 of HolotapeMenu's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b84b10(HolotapeMenu* object)
+// src: PC_PDB_2019 0x140b84b10
+void HolotapeMenu::ProcessChatterImpl(const Scaleform::GFx::FunctionHandler::Params&) const
 {
 }
-}   // namespace f4m_140b84b10
 
 // @f4 0x140b84c90
 namespace f4m_140b84c90 {

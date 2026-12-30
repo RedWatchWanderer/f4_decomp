@@ -3,17 +3,15 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiAVObject.h"
+#include "NiCamera.h"
 
 // @f4 0x141bac020
-namespace f4m_141bac020 {
-void FUN_141ba39d0();
-
-void FUN_141bac020(void)
+// src: PC_PDB_2019 0x141bac020
+bool NiCamera::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141ba39d0();
-    return;
+    return NiAVObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bac020
 
 // @f4 0x141bac030
 namespace f4m_141bac030 {

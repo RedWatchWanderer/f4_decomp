@@ -3,35 +3,49 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "bhkCharacterController.h"
 
 // @f4 0x140c8a220
 namespace f4m_140c8a220 {
-void FUN_140c8a370();
-
-void FUN_140c8a220(void)
+class TelekinesisEffect
 {
-    FUN_140c8a370();
+protected:
+    virtual void Finish();
+    void RemoveSpring();
+};
+
+// src: PC_PDB_2019 0x140c8a220
+void TelekinesisEffect::Finish(void)
+{
+    RemoveSpring();
     return;
 }
 }   // namespace f4m_140c8a220
 
 // @f4 0x140c8a240
-namespace f4m_140c8a240 {
-extern float DAT_146543df0;
+class bhkCharacterController;
+extern float DAT_146543df0;   // bhkCharacterController::fMinHurtfulMass
 
-float FUN_140c8a240()
+// src: PC_PDB_2019 0x140c8a240
+float bhkCharacterController::GetMinHurtfulMass()
 {
     return DAT_146543df0;
 }
-}   // namespace f4m_140c8a240
 
 // @f4 0x140c8a250
 namespace f4m_140c8a250 {
+class TelekinesisEffect
+{
+protected:
+    static const char* GetNoRecastString(void);
+};
+
 extern void* DAT_14372da78;
 
-void* FUN_140c8a250()
+// src: PC_PDB_2019 0x140c8a250
+const char* TelekinesisEffect::GetNoRecastString()
 {
-    return DAT_14372da78;
+    return (const char*)DAT_14372da78;
 }
 }   // namespace f4m_140c8a250
 
@@ -413,120 +427,190 @@ bool Object_140c8a260::FUN_140c8a260()
 }   // namespace f4m_140c8a260
 
 // @f4 0x140c8a370
+// src: PC_PDB_2019 0x140c8a370
 namespace f4m_140c8a370 {
 extern void* __restrict DAT_145aa4388;
-uint64_t FUN_140c897b0(int64_t * a1, int64_t * __restrict a2) throw();
-void FUN_140eaff80(void*) throw();
-struct Spring;
 
-struct SpringArray
+namespace BSContainer {
+enum ForEachResult : int {
+    Continue = 0,
+    Stop = 1
+};
+}
+
+class hknpBSMouseSpringAction;
+
+template <class T>
+class hkRefPtr {
+public:
+    T* m_pntr;
+};
+
+class TelekinesisEffect {
+public:
+    class RemoveSpringFunctor {
+    public:
+        TelekinesisEffect* rEffect;
+        RemoveSpringFunctor(TelekinesisEffect* apEffect) : rEffect(apEffect) {}
+        BSContainer::ForEachResult operator()(const hkRefPtr<hknpBSMouseSpringAction>& arSpringAction) const throw();
+    };
+
+protected:
+    void RemoveSpring();
+};
+
+class BSTArrayHeapAllocator;
+
+template <class T, class Alloc = BSTArrayHeapAllocator>
+class BSTArray
 {
-    Spring** __restrict data; // +0x0
+public:
+    T* __restrict data; // +0x0
     uint32_t capacity; // +0x8
     uint32_t reserved; // +0xc
     uint32_t size; // +0x10
     bool empty() const { return !size; }
-    Spring** begin() const { return empty() ? 0 : data; }
-    Spring** end() const { return empty() ? 0 : data + size; }
+    T* begin() const { return empty() ? 0 : data; }
+    T* end() const { return empty() ? 0 : data + size; }
 };
 
-struct Manager
+class PlayerCharacter
 {
+public:
     uint8_t pad0[2872];
-    SpringArray springs; // +0xb38
-    __forceinline Manager(const Manager& rhs_) { springs = (&rhs_.springs)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
-    Manager() {}
+    BSTArray<hkRefPtr<hknpBSMouseSpringAction>, BSTArrayHeapAllocator> GrabSpringA; // +0xb38
+    __forceinline PlayerCharacter(const PlayerCharacter& rhs_) { GrabSpringA = (&rhs_.GrabSpringA)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
+    PlayerCharacter() {}
+    void DestroyMouseSprings() throw();
 };
 
-static __forceinline void Help_1(Spring**& end, Manager*& manager)
+static __forceinline void Help_1(hkRefPtr<hknpBSMouseSpringAction>*& end, PlayerCharacter*& manager)
 {
-    end = (&manager->springs)[0].end();
+    end = (&manager->GrabSpringA)[0].end();
 }
 
-inline char Cond_1(int64_t& self, Spring** current)
+inline char Cond_1(TelekinesisEffect::RemoveSpringFunctor& removeIt, hkRefPtr<hknpBSMouseSpringAction>* current)
 {
-    return (uint32_t)FUN_140c897b0((int64_t*)&self, (((int64_t*)current))) != 1;
+    return (uint32_t)removeIt(*current) != 1;
 }
-__forceinline bool Cond_2(Spring** current, Spring** end)
+
+__forceinline bool Cond_2(hkRefPtr<hknpBSMouseSpringAction>* current, hkRefPtr<hknpBSMouseSpringAction>* end)
 {
     return current != end;
 }
 
-void FUN_140c8a370(uint64_t a1)
+void TelekinesisEffect::RemoveSpring()
 {
     {
-        
-        Spring** end;
-        int64_t self = a1;
-        union { Manager* manager; unsigned char pad_1[4]; }; manager = (Manager*)DAT_145aa4388;
-        
-        
-        
-        
-        Spring** current = (&manager->springs)[0].begin();
-        
-        
+        hkRefPtr<hknpBSMouseSpringAction>* end;
+        RemoveSpringFunctor removeIt(this);
+        union { PlayerCharacter* manager; unsigned char pad_1[4]; }; manager = (PlayerCharacter*)DAT_145aa4388;
+
+        hkRefPtr<hknpBSMouseSpringAction>* current = (&manager->GrabSpringA)[0].begin();
+
         Help_1(end, manager);
-        
+
         if (current != end)
         {
             do
             {
-                if (Cond_1(self, current))
+                if (Cond_1(removeIt, current))
                     break;
                 ++current;
             } while (current != end);
         }
     }
-    return FUN_140eaff80(DAT_145aa4388);
+    return ((PlayerCharacter*)DAT_145aa4388)->DestroyMouseSprings();
 }
 }   // namespace f4m_140c8a370
 
 // @f4 0x140c8a400
+// src: PC_PDB_2019 0x140c8a400
 namespace f4m_140c8a400 {
-class TelekinesisSource;
-class PlayerCharacter;
-extern TelekinesisSource* DAT_1458e2b30;     // the source the handle comes from
-extern PlayerCharacter* DAT_145aa4388;       // the player character (modding community: PlayerCharacter singleton)
+class BGSSoundDescriptorForm;
+class TESObjectREFR;
 
-// src: reasoned layout from this function: the object FUN_14006b2a0 gives (a pointer at +0x728)
-struct TelekinesisState {
-    uint8_t unk000[0x728];
-    void* unk728;   // 728
+template <int A, int B>
+class BSUntypedPointerHandle {
+public:
+    uint32_t iBits;
+    BSUntypedPointerHandle() {}
 };
 
-// src: RTTI (.?AVTelekinesisEffect@@, an ActiveEffect); fields from this function
-struct TelekinesisEffectView {
-    uint8_t unk00[0xa0];
-    uint32_t handle;   // A0
-    uint8_t unkA4[5];
-    bool unkA9;        // A9
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle {
+public:
+    uint32_t iBits;
+    BSPointerHandle() {}
 };
 
-uint32_t* FUN_1409ddeb0(TelekinesisSource* source, uint32_t* handle);                          // gives a handle
-bool FUN_140c89ba0(TelekinesisEffectView* effect);                                            // a state test
-TelekinesisState* FUN_14006b2a0();                                                           // the state object
-void FUN_140da9650(PlayerCharacter* player, uint32_t* handle, void* value, bool flag);       // hands it to the player
-void FUN_140c4ede0(TelekinesisEffectView* effect, uint32_t value);                           // an effect update
+class BSSoundHandle {
+public:
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
+    BSSoundHandle() {}
+};
 
-// src: RTTI (slot 22 of TelekinesisEffect's vtable); the function's name is not known. Takes a handle from
-// DAT_1458e2b30 into +0xA0; when the test passes, hands the state's +0x728 value to the player and clears +0xA9,
-// otherwise updates the effect.
-void FUN_140c8a400(TelekinesisEffectView* effect)
+class ViewCasterBase {
+public:
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTelekinesisPickRef() const;
+};
+
+class Actor {
+public:
+    BSSoundHandle PlayASound(const BGSSoundDescriptorForm& arSound, bool abOneShot);
+};
+
+class PlayerCharacter : public Actor {
+};
+
+class BGSDefaultObjectManager {
+public:
+    uint8_t pad00[0x20];
+    BGSSoundDescriptorForm* pObjectArray[226];
+};
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+extern ViewCasterBase* DAT_1458e2b30;
+extern PlayerCharacter* DAT_145aa4388;
+
+class ActiveEffect {
+public:
+    virtual void v00();
+    uint8_t pad08[0x90];
+    void Dispel(bool abForceNow);
+};
+
+class TelekinesisEffect : public ActiveEffect {
+public:
+    uint8_t pad98[8];
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef; // 0xa0
+    uint8_t padA4[5];
+    bool bFirstUpdate; // 0xa9
+
+protected:
+    virtual void Start();
+    bool CreateSpring();
+};
+
+void TelekinesisEffect::Start()
 {
-    {
-        uint32_t handle;
-        effect->handle = *FUN_1409ddeb0(DAT_1458e2b30, &handle);
-        if (FUN_140c89ba0(effect)) {
-            TelekinesisState* state = FUN_14006b2a0();
-            if (state->unk728) {
-                FUN_140da9650(DAT_145aa4388, &handle, state->unk728, true);
-            }
-            effect->unkA9 = false;
-            return;
+    this->hTargetRef = DAT_1458e2b30->QTelekinesisPickRef();
+    if (this->CreateSpring()) {
+        const BGSSoundDescriptorForm* psoundform = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[225];
+        if (psoundform) {
+            DAT_145aa4388->PlayASound(*psoundform, true);
         }
+        this->bFirstUpdate = false;
+        return;
     }
-    FUN_140c4ede0(effect, 0);
+    this->Dispel(false);
 }
 }   // namespace f4m_140c8a400
 
@@ -572,126 +656,198 @@ bool FUN_140c8a7d0(void* context, ManagedObject* const& object)
 
 // @f4 0x140c8a820
 namespace f4m_140c8a820 {
-uint64_t FUN_140c4e360(uint64_t, uint64_t, uint64_t, uint64_t);
+
+class Actor;
+class MagicItem;
+class ActorValueInfo;
+class EffectSetting;
 
 extern unsigned char DAT_142d33ba8[];
 
-uint64_t FUN_140c8a820(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+class EffectItem {
+public:
+	char pad00[0x10];
+	EffectSetting* pEffectSetting; // 0x10
+};
+
+class EffectSetting {
+public:
+	struct EffectSettingData {
+		uint32_t iFlags;          // 0x00
+		char pad04[0x64];
+		ActorValueInfo* pPrimaryAV; // 0x68
+	};
+
+	char pad00[0x70];
+	EffectSettingData data; // 0x70
+};
+
+class ActiveEffect {
+public:
+	ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+
+	void* vtbl;
+	char pad08[0x78];
+	float fMagnitude; // 0x80
+	char pad84[0x14];
+};
+
+class ValueModifierEffect : public ActiveEffect {
+public:
+	ActorValueInfo* pWhichActorValue; // 0x98
+	float fLastAVDelta;               // 0xA0
+
+	ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+// src: PC_PDB_2019 0x140c8a820
+ValueModifierEffect::ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+	ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c4e360(arg1, arg2, arg3, arg4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d33ba8);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg4 + 0x10);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0xd8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg4 + 0x10);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value7 + 0x70);
-    if ((static_cast<uint8_t>((value8 >> 10)) & 1) == 0) {
-        return arg1;
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x80) = 0x3f800000;
-    return arg1;
+	fLastAVDelta = 0.0f;
+	vtbl = (void*)DAT_142d33ba8;
+	EffectSetting* pEffectSetting = apEffect->pEffectSetting;
+	pWhichActorValue = pEffectSetting->data.pPrimaryAV;
+	EffectSetting* pEffectSetting2 = apEffect->pEffectSetting;
+	uint32_t iFlags = pEffectSetting2->data.iFlags;
+	if (((uint8_t)((iFlags >> 10)) & 1) == 0) {
+		return;
+	}
+	fMagnitude = 1.0f;
 }
 }   // namespace f4m_140c8a820
 
 // @f4 0x140c8a890
 namespace f4m_140c8a890 {
-uint64_t FUN_140c4e360();
+
+class Actor;
+class MagicItem;
+class ActorValueInfo;
+class EffectSetting;
 
 extern unsigned char DAT_142d33ba8[];
 
-uint64_t FUN_140c8a890(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+class EffectItem {
+public:
+	char pad00[0x10];
+	EffectSetting* pEffectSetting; // 0x10
+};
+
+class EffectSetting {
+public:
+	struct EffectSettingData {
+		uint32_t iFlags; // 0x00
+	};
+
+	char pad00[0x70];
+	EffectSettingData data; // 0x70
+};
+
+class ActiveEffect {
+public:
+	ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+
+	void* vtbl;
+	char pad08[0x78];
+	float fMagnitude; // 0x80
+	char pad84[0x14];
+};
+
+class ValueModifierEffect : public ActiveEffect {
+public:
+	ActorValueInfo* pWhichActorValue; // 0x98
+	float fLastAVDelta;               // 0xA0
+
+	ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, const ActorValueInfo& arActorValue);
+};
+
+// src: PC_PDB_2019 0x140c8a890
+ValueModifierEffect::ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, const ActorValueInfo& arActorValue) :
+	ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c4e360();
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d33ba8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = arg5;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg4 + 0x10);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x70);
-    if ((static_cast<uint8_t>((value6 >> 10)) & 1) == 0) {
-        return arg1;
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x80) = 0x3f800000;
-    return arg1;
+	fLastAVDelta = 0.0f;
+	vtbl = (void*)DAT_142d33ba8;
+	pWhichActorValue = const_cast<ActorValueInfo*>(&arActorValue);
+	EffectSetting* pEffectSetting = apEffect->pEffectSetting;
+	uint32_t iFlags = pEffectSetting->data.iFlags;
+	if (((uint8_t)((iFlags >> 10)) & 1) == 0) {
+		return;
+	}
+	fMagnitude = 1.0f;
 }
 }   // namespace f4m_140c8a890
 
 // @f4 0x140c8a900
 namespace f4m_140c8a900 {
-// Stand-in for ActiveEffect (src: RTTI); its slot-21 implementation is FUN_140c50070.
-class ActiveEffect_140c8a900
-{
+
+class ActiveEffect {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Unk17();                  // 0xB8
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual bool Unk1F();                  // 0xF8
+	virtual void Slot00();
+	virtual void Slot01();
+	virtual void Slot02();
+	virtual void Slot03();
+	virtual void Slot04();
+	virtual void Slot05();
+	virtual void Slot06();
+	virtual void Slot07();
+	virtual void Slot08();
+	virtual void Slot09();
+	virtual void Slot0A();
+	virtual void Slot0B();
+	virtual void Slot0C();
+	virtual void Slot0D();
+	virtual void Slot0E();
+	virtual void Slot0F();
+	virtual void Slot10();
+	virtual void Slot11();
+	virtual void Slot12();
+	virtual void Slot13();
+	virtual void Slot14();
+	virtual void ClearTargetImpl();    // 0xA8 (slot 21)
+	virtual void Slot16();
+	virtual void Unk17();               // 0xB8 (slot 23)
+	virtual void Slot18();
+	virtual void Slot19();
+	virtual void Slot1A();
+	virtual void Slot1B();
+	virtual void Slot1C();
+	virtual void Slot1D();
+	virtual void Slot1E();
+	virtual bool Unk1F();               // 0xF8 (slot 31)
 
-    void FUN_140c50070();
+	bool IsFlag16() const { return (uiFlags >> 16) & 1; }
+	bool IsFlag17() const { return (uiFlags >> 17) & 1; }
 
-    bool IsFlag16() const { return (flags >> 16) & 1; }
-    bool IsFlag17() const { return (flags >> 17) & 1; }
-
-    char pad08[0x84 - 0x8];
-    uint32_t flags;             // 0x84
+	char pad08[0x84 - 0x8];
+	uint32_t uiFlags; // 0x84
 };
 
-// src: RTTI (class name)
-class AbsorbEffect : public ActiveEffect_140c8a900
-{
+class ValueModifierEffect : public ActiveEffect {
 public:
-    void FUN_140c8a900();
+	virtual void ClearTargetImpl();
 };
 
-// Virtual slot 21: once (flag 0x20000), runs slot 23 when slot 31 allows it and flag 0x10000 is set; then the base version.
-void AbsorbEffect::FUN_140c8a900()
+// src: PC_PDB_2019 0x140c8a900
+void ValueModifierEffect::ClearTargetImpl()
 {
-    if (Unk1F() && IsFlag16() && !IsFlag17())
-    {
-        Unk17();
-        flags |= 0x20000;
-    }
-    FUN_140c50070();
+	if (Unk1F() && IsFlag16() && !IsFlag17()) {
+		Unk17();
+		uiFlags |= 0x20000;
+	}
+	ActiveEffect::ClearTargetImpl();
 }
 }   // namespace f4m_140c8a900
 
 // @f4 0x140c8aa70
 namespace f4m_140c8aa70 {
-struct Holder
-{
-    void* unknown000;
+class Actor;
+class MagicTarget {
+public:
+    Actor* GetTargetAsActor();
 };
 
-struct Target
-{
+class Actor {
+public:
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
@@ -887,15 +1043,25 @@ struct Target
     virtual bool unknown600(bool value);
 };
 
-extern void* FUN_140c6cc60(void* pointer);
+struct ActiveEffectFactory {
+    struct CheckTargetArgs {
+        MagicTarget* pTarget; // 0x00
+    };
+};
 
-bool FUN_140c8aa70(Holder* holder)
+class ValueModifierEffect {
+public:
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+// src: PC_PDB_2019 0x140c8aa70
+bool ValueModifierEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 {
-    void* pointer = holder->unknown000;
-    if (pointer != 0)
+    MagicTarget* pTarget = arArgs.pTarget;
+    if (pTarget != 0)
     {
-        Target* target = (Target*)FUN_140c6cc60(pointer);
-        if (target != 0 && !target->unknown600(true))
+        Actor* ptargetActor = pTarget->GetTargetAsActor();
+        if (ptargetActor != 0 && !ptargetActor->unknown600(true))
             return true;
     }
     return false;
@@ -980,162 +1146,182 @@ bool ValueModifierEffect::IsCausingHealthDamage()
 
 // @f4 0x140c8ab10
 namespace f4m_140c8ab10 {
-// ValueModifierEffect::IsCausingRadDamage (0x140c8ab10)  // src: PDB 1.10.155
 
 template <class T>
-class BSTSingletonImplicit
-{
+class BSTSingletonImplicit {
 public:
-    static T& QInstance();
+	static T& QInstance();
 };
 
-class ActorValue
-{
+class ActorValueInfo;
+
+class ActorValue {
 public:
-    uint8_t unk_000[0x1D0];   // +0x000
-    void* activeValue;        // +0x1D0
+	char pad000[0x1D0];
+	ActorValueInfo* pRADS; // 0x1D0
 };
 
-class ActiveEffect
-{
+class ActiveEffect {
 public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual bool Unk_29();
+	virtual void Unk_00();
+	virtual void Unk_01();
+	virtual void Unk_02();
+	virtual void Unk_03();
+	virtual void Unk_04();
+	virtual void Unk_05();
+	virtual void Unk_06();
+	virtual void Unk_07();
+	virtual void Unk_08();
+	virtual bool IsCausingRadDamage();
+	virtual void Unk_10();
+	virtual void Unk_11();
+	virtual void Unk_12();
+	virtual void Unk_13();
+	virtual void Unk_14();
+	virtual void Unk_15();
+	virtual void Unk_16();
+	virtual void Unk_17();
+	virtual void Unk_18();
+	virtual void Unk_19();
+	virtual void Unk_20();
+	virtual void Unk_21();
+	virtual void Unk_22();
+	virtual void Unk_23();
+	virtual void Unk_24();
+	virtual void Unk_25();
+	virtual void Unk_26();
+	virtual void Unk_27();
+	virtual void Unk_28();
+	virtual bool ShouldModifyOnUpdate() const;
 
-    float GetMagnitude() const;
+	float GetMagnitude() const;
 
-    uint8_t unk_000[0x90];    // +0x008
-    ActorValue* actorValue;   // +0x098
+	char pad008[0x90];
+	ActorValueInfo* pWhichActorValue; // 0x98
 };
 
-class ValueModifierEffect : public ActiveEffect
-{
+class ValueModifierEffect : public ActiveEffect {
+public:
+	virtual bool IsCausingRadDamage();
 };
 
-bool FUN_140c8ab10(ValueModifierEffect* self)
+// src: PC_PDB_2019 0x140c8ab10
+bool ValueModifierEffect::IsCausingRadDamage()
 {
-    if (self->GetMagnitude() > 0.0f) {
-        void* value = BSTSingletonImplicit<ActorValue>::QInstance().activeValue;
-        if (value == self->actorValue) {
-            if (self->Unk_29()) {
-                return true;
-            }
-        }
-    }
+	if (GetMagnitude() > 0.0f) {
+		ActorValueInfo* value = BSTSingletonImplicit<ActorValue>::QInstance().pRADS;
+		if (value == pWhichActorValue) {
+			if (ShouldModifyOnUpdate()) {
+				return true;
+			}
+		}
+	}
 
-    return false;
+	return false;
 }
 }   // namespace f4m_140c8ab10
 
 // @f4 0x140c8ab70
 namespace f4m_140c8ab70 {
-struct Object;
 
-struct Object
-{
-	char pad00[0x80];
-	float f80;
-	char pad84[0x14];
-	unsigned __int64 u98;
+class ActorValueInfo;
+class MagicTarget;
+
+class EffectSetting {
+public:
+	bool ShouldNegateMagnitude(const ActorValueInfo& arActorValue) const;
 };
 
-unsigned __int64 FUN_140c4eb80();
-unsigned char FUN_14006f8c0(unsigned __int64, unsigned __int64);
-float FUN_140c4eb90(Object*);
-void FUN_140c4ea50(Object*, unsigned __int64);
+class ActiveEffect {
+public:
+	EffectSetting* QEffectSetting() const;
+	float GetMagnitude() const;
+	virtual void OnAdd(MagicTarget* apOriginalTarget);
 
-void FUN_140c8ab70(Object* apThis, unsigned __int64 auiArg1)
+	char pad08[0x78];
+	float fMagnitude; // 0x80
+	char pad84[0x14];
+};
+
+class ValueModifierEffect : public ActiveEffect {
+public:
+	virtual void OnAdd(MagicTarget* apOriginalTarget);
+
+	const ActorValueInfo* pWhichActorValue; // 0x98
+};
+
+// src: PC_PDB_2019 0x140c8ab70
+void ValueModifierEffect::OnAdd(MagicTarget* apOriginalTarget)
 {
-	unsigned __int64 v0 = apThis->u98;
-	unsigned __int64 r0 = FUN_140c4eb80();
-	unsigned char r1 = FUN_14006f8c0(r0, v0);
-	if ((unsigned char)r1)
-	{
-	float r2 = FUN_140c4eb90(apThis);
-	apThis->f80 = -r2;
+	const ActorValueInfo* v0 = pWhichActorValue;
+	EffectSetting* r0 = QEffectSetting();
+	unsigned char r1 = r0->ShouldNegateMagnitude(*v0);
+	if ((unsigned char)r1) {
+		float r2 = GetMagnitude();
+		fMagnitude = -r2;
 	}
-	FUN_140c4ea50(apThis, auiArg1);
+	ActiveEffect::OnAdd(apOriginalTarget);
 }
 }   // namespace f4m_140c8ab70
 
 // @f4 0x140c8abe0
 namespace f4m_140c8abe0 {
-struct Target_140c8abe0;
 
-// src: reasoned (vtable slots 103 and 105 of the target)
-struct TargetVtbl_140c8abe0 {
-    void* slots0[103];                         // src: reasoned
-    int (*GetSlot103)(const Target_140c8abe0*);  // src: reasoned
-    void* slot104;                             // src: reasoned
-    int (*GetSlot105)(const Target_140c8abe0*);  // src: reasoned
+class MagicItem;
+
+// src: reasoned (vtable slots 103 and 105 of the spell)
+struct MagicItemVtbl {
+	void* slots0[103];
+	int (*GetSpellType)(const MagicItem*);  // slot 103
+	void* slot104;
+	int (*GetCastingType)(const MagicItem*); // slot 105
 };
 
-struct Target_140c8abe0 {
-    TargetVtbl_140c8abe0* vtbl;  // src: reasoned
+class MagicItem {
+public:
+	MagicItemVtbl* vtbl;
 };
 
-// src: PC_PDB_2019 0x140c8abe0 (ValueModifierEffect, fields read only)
-struct Effect_140c8abe0 {
-    uint8_t pad00[0x48];        // src: reasoned
-    Target_140c8abe0* pTarget;  // src: reasoned
-    uint8_t pad50[0x34];        // src: reasoned
-    uint32_t uiFlags;           // src: reasoned
-    bool GetFlag8() const { return (uiFlags >> 8) & 1; }  // src: reasoned
-    bool FUN_140c8abe0() const;
+class ValueModifierEffect {
+public:
+	uint8_t pad00[0x48];
+	MagicItem* pSpell;  // 0x48
+	uint8_t pad50[0x34];
+	uint32_t uiFlags;   // 0x84
+
+	bool GetFlag8() const { return (uiFlags >> 8) & 1; }
+	bool IsZeroDurationException() const;
 };
 
-// src: PC_PDB_2019 0x140c8abe0 (ValueModifierEffect::IsZeroDurationException)
-bool Effect_140c8abe0::FUN_140c8abe0() const {
-    bool result = false;
-    if (GetFlag8()) {
-        result = true;
-    } else if (pTarget->vtbl->GetSlot105(pTarget) == 2) {
-        result = true;
-    } else {
-        switch (pTarget->vtbl->GetSlot103(pTarget)) {
-        case 1:
-        case 4:
-            result = true;
-            break;
-        }
-    }
-    return result;
+// src: PC_PDB_2019 0x140c8abe0
+bool ValueModifierEffect::IsZeroDurationException() const
+{
+	bool result = false;
+	if (GetFlag8()) {
+		result = true;
+	} else if (pSpell->vtbl->GetCastingType(pSpell) == 2) {
+		result = true;
+	} else {
+		switch (pSpell->vtbl->GetSpellType(pSpell)) {
+		case 1:
+		case 4:
+			result = true;
+			break;
+		}
+	}
+	return result;
 }
 }   // namespace f4m_140c8abe0
 
 // @f4 0x140c8ac40
 namespace f4m_140c8ac40 {
-class AbsorbEffect;
+class ValueModifierEffect {
+public:
+    virtual bool GetAllowMultipleCastingSourceStacking() const;
+};
 
-bool FUN_140c8ac40(const AbsorbEffect*)
+// src: PC_PDB_2019 0x140c8ac40
+bool ValueModifierEffect::GetAllowMultipleCastingSourceStacking() const
 {
     return true;
 }
@@ -1143,21 +1329,26 @@ bool FUN_140c8ac40(const AbsorbEffect*)
 
 // @f4 0x140c8ac50
 namespace f4m_140c8ac50 {
-struct FUN_140c8ac50_Object;
-uint32_t FUN_140c6cc60(FUN_140c8ac50_Object* object);
 
-// Reasoned: FUN_140c6cc60 of the object at 0x58, or 0.
-struct FUN_140c8ac50_Owner
+class Actor;
+class MagicTarget;
+
+Actor* GetTargetAsActor(MagicTarget* target); // 0x140c6cc60
+
+class ValueModifierEffect
 {
-    uint32_t FUN_140c8ac50() const;
+public:
+    char         pad00[0x58]; // 00
+    MagicTarget* pTarget;     // 58
 
-    uint8_t               unk00[0x58];
-    FUN_140c8ac50_Object* object; // 0x58
+protected:
+    // src: PC_PDB_2019 0x140c8ac50
+    Actor* GetTarget();
 };
 
-uint32_t FUN_140c8ac50_Owner::FUN_140c8ac50() const
+Actor* ValueModifierEffect::GetTarget()
 {
-    return object ? FUN_140c6cc60(object) : 0;
+    return pTarget ? GetTargetAsActor(pTarget) : 0;
 }
 }   // namespace f4m_140c8ac50
 
@@ -1272,191 +1463,183 @@ void AccumulatingValueModifierEffect::ApplyAccumulatedValue()
 
 // @f4 0x140c8ade0
 namespace f4m_140c8ade0 {
-// Starts the effect: runs the virtual at +0xE0 when the virtual at +0xD8 says so.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (ActiveEffect); virtual slots by their vtable offset
-class ActiveEffect
+class ValueModifierEffect
 {
 public:
-    virtual ~ActiveEffect();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual bool unknown0D8();
-    virtual void unknown0E0();
-};
-
-// src: RTTI (ValueModifierEffect)
-class ValueModifierEffect : public ActiveEffect
-{
+    virtual ~ValueModifierEffect();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual void unk50();
+    virtual void unk58();
+    virtual void unk60();
+    virtual void unk68();
+    virtual void unk70();
+    virtual void unk78();
+    virtual void unk80();
+    virtual void unk88();
+    virtual void unk90();
+    virtual void unk98();
+    virtual void unkA0();
+    virtual void unkA8();
+protected:
+    // src: PC_PDB_2019 0x140c8ade0
+    virtual void Start();
 public:
-    void FUN_140c8ade0();
+    virtual void unkB8();
+    virtual void unkC0();
+    virtual void unkC8();
+    virtual void unkD0();
+    virtual bool ShouldModifyOnStart(); // 0xD8
+    virtual void ModifyOnStart();       // 0xE0
 };
 
-void ValueModifierEffect::FUN_140c8ade0()
+void ValueModifierEffect::Start()
 {
-    if (unknown0D8())
-        unknown0E0();
+    if (ShouldModifyOnStart())
+        ModifyOnStart();
 }
 }   // namespace f4m_140c8ade0
 
 // @f4 0x140c8ae70
 namespace f4m_140c8ae70 {
-extern "C" void* FUN_140c6cc60(void* self);
-extern "C" float FUN_140c4eb90(void* self);
 
-struct Cls_140c8ae70 {
-    void* vtable;
-    uint8_t unk08[0x50];
-    void* unk58;
+class Actor;
+class ActorValueInfo;
+
+class MagicTarget {
+public:
+	Actor* GetTargetAsActor();
 };
 
-extern "C" void FUN_140c8ae70(Cls_140c8ae70* self, float scale)
+class ValueModifierEffect {
+public:
+	float GetMagnitude() const;
+
+protected:
+	virtual void ModifyOnUpdate(float afSecondsElapsed);
+
+public:
+	char pad08[0x50];
+	MagicTarget* pTarget; // 0x58
+};
+
+// src: PC_PDB_2019 0x140c8ae70
+void ValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed)
 {
-    void* rsi;
-    if (self->unk58 != nullptr) {
-        rsi = FUN_140c6cc60(self->unk58);
-    } else {
-        rsi = nullptr;
-    }
-    void** vtbl = *reinterpret_cast<void***>(self);
-    float v = FUN_140c4eb90(self) * scale;
-    void (*fn)(void*, void*, float, int) = reinterpret_cast<void (*)(void*, void*, float, int)>(vtbl[0x108 / 8]);
-    fn(self, rsi, v, 0);
+	Actor* targetActor;
+	if (pTarget != nullptr) {
+		targetActor = pTarget->GetTargetAsActor();
+	} else {
+		targetActor = nullptr;
+	}
+	void** vtbl = *reinterpret_cast<void***>(this);
+	float v = GetMagnitude() * afSecondsElapsed;
+	void (*fn)(void*, void*, float, int) = reinterpret_cast<void (*)(void*, void*, float, int)>(vtbl[0x108 / 8]);
+	fn(this, targetActor, v, 0);
 }
 }   // namespace f4m_140c8ae70
 
 // @f4 0x140c8aee0
 namespace f4m_140c8aee0 {
+
 // Updates the effect: when it modifies on update, it does so for the elapsed seconds; then the effect's skill
 // use is counted for them.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-// Private stand-ins until include/ has the types; virtual slots no allowed source names by their offset.
-// src: RTTI (ActiveEffect)
-class ActiveEffect
-{
+class ActiveEffect {
 public:
-    virtual ~ActiveEffect();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual bool unknown0E8();                // whether the effect modifies its value on update
-    virtual void unknown0F0(float seconds);   // modifies the value on update
+	virtual ~ActiveEffect();
+	virtual void unknown008();
+	virtual void unknown010();
+	virtual void unknown018();
+	virtual void unknown020();
+	virtual void Update(float afSecondsElapsed);  // 0x28
+	virtual void unknown030();
+	virtual void unknown038();
+	virtual void unknown040();
+	virtual void unknown048();
+	virtual void unknown050();
+	virtual void unknown058();
+	virtual void unknown060();
+	virtual void unknown068();
+	virtual void unknown070();
+	virtual void unknown078();
+	virtual void unknown080();
+	virtual void unknown088();
+	virtual void unknown090();
+	virtual void unknown098();
+	virtual void unknown0A0();
+	virtual void unknown0A8();
+	virtual void unknown0B0();
+	virtual void unknown0B8();
+	virtual void unknown0C0();
+	virtual void unknown0C8();
+	virtual void unknown0D0();
+	virtual void unknown0D8();
+	virtual void unknown0E0();
+	virtual bool ShouldModifyOnUpdate();                 // 0xE8
+	virtual void ModifyOnUpdate(float afSecondsElapsed); // 0xF0
 
-    void FUN_140c50a00(float seconds);   // counts the effect's skill use
+	void DoStandardCustomSkillUsage(float afSecondsElapsed);
 };
 
-// src: RTTI (ValueModifierEffect)
-class ValueModifierEffect : public ActiveEffect
-{
-public:
-    void FUN_140c8aee0(float seconds);
+class ValueModifierEffect : public ActiveEffect {
+protected:
+	virtual void Update(float afSecondsElapsed);
 };
 
-void ValueModifierEffect::FUN_140c8aee0(float seconds)
+// src: PC_PDB_2019 0x140c8aee0
+void ValueModifierEffect::Update(float afSecondsElapsed)
 {
-    if (unknown0E8())
-        unknown0F0(seconds);
-    FUN_140c50a00(seconds);
+	if (ShouldModifyOnUpdate())
+		ModifyOnUpdate(afSecondsElapsed);
+	DoStandardCustomSkillUsage(afSecondsElapsed);
 }
 }   // namespace f4m_140c8aee0
 
 // @f4 0x140c8af30
 namespace f4m_140c8af30 {
-// Whether the effect modifies its value when it finishes: bit 1 of its base effect's flags.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
+class EffectSetting;
 
-// Private stand-ins until include/ has the types.
-
-// The effect data after CommonLibF4 TESForms.h, with a bit test of our own.
 struct EffectSettingData
 {
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool IsFlagSet(unsigned int bit) const { return ((flags >> bit) & 1) != 0; }
 
-    uint32_t flags;   // 000
+    unsigned int flags; // 00
 };
 
-// src: RTTI (EffectSetting); data after CommonLibF4 TESForms.h
-class EffectSetting
+class EffectSettingFull
 {
 public:
-    unsigned char unknown000[0x70];
-    EffectSettingData data;   // 070
+    unsigned char   pad00[0x70]; // 00
+    EffectSettingData data;      // 70
 };
 
-
-// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
 class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    EffectSetting* FUN_140c4eb80() const;   // the effect's base object
-
+    EffectSetting* QEffectSetting() const; // 0x140c4eb80
 };
 
-// src: RTTI (ValueModifierEffect)
 class ValueModifierEffect : public ActiveEffect
 {
-public:
-    bool FUN_140c8af30() const;
+protected:
+    // src: PC_PDB_2019 0x140c8af30
+    virtual bool ShouldModifyOnFinish() const;
 };
 
-bool ValueModifierEffect::FUN_140c8af30() const
+bool ValueModifierEffect::ShouldModifyOnFinish() const
 {
-    return FUN_140c4eb80()->data.IsFlagSet(1);
+    return ((EffectSettingFull*)QEffectSetting())->data.IsFlagSet(1);
 }
 }   // namespace f4m_140c8af30

@@ -475,33 +475,6 @@ ConeProjectile::ConeProjectile(const ProjectileLaunchData& arLaunchData)
 
 // @f4 0x140fa7890
 namespace f4m_140fa7890 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0;
-    uint8_t pad8[0x18];
-    void* m20;
-    uint8_t pad28[0x8];
-    void* m30;
-    void* m38;
-    void* m40;
-    void* m48;
-    void* m50;
-    void* m58;
-    uint8_t pad60[0x230];
-    void* m290;
-    unsigned char m298;
-};
-
-struct Object2
-{
-    void* m0;
-    uint8_t pad8[0x8];
-    int m10;
-};
-
 extern unsigned char DAT_142d53ee8[];
 extern unsigned char DAT_142d54640[];
 extern unsigned char DAT_142d54658[];
@@ -510,13 +483,36 @@ extern unsigned char DAT_142d54688[];
 extern unsigned char DAT_142d546a8[];
 extern unsigned char DAT_142d54780[];
 extern unsigned char DAT_142d547a8[];
-extern "C" void FUN_1403eb950(Object*);
-extern "C" void FUN_140fc9df0(void*);
-extern "C" void FUN_141b10fc0(void*);
-extern "C" void FUN_141b111f0(Object2*);
-extern "C" void FUN_141b11250(Object2*);
 
-struct HkReferencedObject
+class ConeProjectile;
+
+class BSTArrayHeapAllocator
+{
+public:
+    void Deallocate();
+
+    void*    pBuffer;    // 0x00
+    uint32_t iAllocSize; // 0x08
+    uint32_t pad0C;      // 0x0C
+
+protected:
+    ~BSTArrayHeapAllocator();
+
+    friend class ConeProjectile;
+};
+
+class BSTArrayBase
+{
+public:
+    int iSize; // 0x00
+
+protected:
+    ~BSTArrayBase();
+
+    friend class ConeProjectile;
+};
+
+struct hknpSphereShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -525,9 +521,14 @@ struct HkReferencedObject
     unsigned int m8;
 };
 
-static inline void HkRemoveReference(void* p)
+template <typename T>
+struct hkRefPtr
 {
-    HkReferencedObject* o = (HkReferencedObject*)p;
+    T* m_pntr;
+};
+
+static inline void HkRemoveReference(hknpSphereShape* o)
+{
     if (((o->m8 >> 16) & 0xffff) != 0)
     {
         long* word = (long*)&o->m8;
@@ -544,86 +545,120 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void FUN_140fa7890(Object* apArg1)
+class TESObjectREFR
 {
-    (&apArg1->m0)[0] = DAT_142d53ee8;
-    (&apArg1->m20)[0] = DAT_142d54640;
-    (&apArg1->m30)[0] = DAT_142d54658;
-    (&apArg1->m38)[0] = DAT_142d54670;
-    (&apArg1->m40)[0] = DAT_142d54688;
-    (&apArg1->m48)[0] = DAT_142d546a8;
-    (&apArg1->m50)[0] = DAT_142d54780;
-    (&apArg1->m58)[0] = DAT_142d547a8;
-    FUN_1403eb950(apArg1);
-    Object2* sub = (Object2*)&apArg1->m298;
-    if (sub->m0 != 0)
+public:
+    virtual void Predestroy();
+};
+
+class Projectile
+{
+public:
+    virtual ~Projectile();
+};
+
+class ConeProjectile : public TESObjectREFR
+{
+public:
+    virtual ~ConeProjectile();
+
+    struct CollisionsArray
     {
-        FUN_141b111f0(sub);
-        (&sub->m10)[0] = 0;
-        if (sub->m0 != 0)
+        void*   pBuffer;    // 0x00
+        uint8_t pad08[0x08];
+        int     iSize;      // 0x10
+    };
+
+    uint8_t                   pad008[0x18];
+    void*                     vtable20;         // 0x20
+    uint8_t                   pad028[0x08];
+    void*                     vtable30;         // 0x30
+    void*                     vtable38;         // 0x38
+    void*                     vtable40;         // 0x40
+    void*                     vtable48;         // 0x48
+    void*                     vtable50;         // 0x50
+    void*                     vtable58;         // 0x58
+    uint8_t                   pad060[0x230];
+    hkRefPtr<hknpSphereShape> spCollisionShape; // 0x290
+    CollisionsArray           Collisions;       // 0x298
+};
+
+// src: PC_PDB_2019 0x140fa7890
+ConeProjectile::~ConeProjectile()
+{
+    *reinterpret_cast<void**>(this) = DAT_142d53ee8;
+    vtable20 = DAT_142d54640;
+    vtable30 = DAT_142d54658;
+    vtable38 = DAT_142d54670;
+    vtable40 = DAT_142d54688;
+    vtable48 = DAT_142d546a8;
+    vtable50 = DAT_142d54780;
+    vtable58 = DAT_142d547a8;
+    TESObjectREFR::Predestroy();
+    CollisionsArray* sub = &Collisions;
+    if (sub->pBuffer != nullptr)
+    {
+        reinterpret_cast<BSTArrayHeapAllocator*>(sub)->Deallocate();
+        (&sub->iSize)[0] = 0;
+        if (sub->pBuffer != nullptr)
         {
-            FUN_141b111f0(sub);
-            (&sub->m10)[0] = 0;
+            reinterpret_cast<BSTArrayHeapAllocator*>(sub)->Deallocate();
+            (&sub->iSize)[0] = 0;
         }
     }
-    FUN_141b10fc0(&sub->m10);
-    FUN_141b11250(sub);
-    if (apArg1->m290 != 0)
+    reinterpret_cast<BSTArrayBase*>(&sub->iSize)->~BSTArrayBase();
+    reinterpret_cast<BSTArrayHeapAllocator*>(sub)->~BSTArrayHeapAllocator();
+    if (spCollisionShape.m_pntr != nullptr)
     {
-        HkRemoveReference(apArg1->m290);
+        HkRemoveReference(spCollisionShape.m_pntr);
     }
-    (&apArg1->m290)[0] = 0;
-    FUN_140fc9df0(apArg1);
+    spCollisionShape.m_pntr = nullptr;
+    reinterpret_cast<Projectile*>(this)->Projectile::~Projectile();
 }
 }   // namespace f4m_140fa7890
 
 // @f4 0x140fa79b0
 namespace f4m_140fa79b0 {
-typedef uint64_t (*StoredCallback1)();
-typedef uint64_t (*StoredCallback2)(uint64_t);
-typedef void (*StoredCallback3)(uint64_t, uint64_t);
 extern uint8_t DAT_145c08ec0[];
 
-void FUN_140fa79b0(int64_t *argument1)
+class NiAVObject;
 
-
-
+struct NiRTTI
 {
+    const char*   m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
+};
 
-  int64_t *value1;
+class ConeProjectile
+{
+public:
+    virtual void Process3D();
+};
 
-  int64_t value2;
+// src: PC_PDB_2019 0x140fa79b0
+void ConeProjectile::Process3D()
+{
+    typedef NiAVObject* (*Get3DFn)(ConeProjectile*);
+    typedef const NiRTTI* (*GetRTTIFn)(const NiAVObject*);
+    typedef void (*SetAppCulledFn)(NiAVObject*, bool);
 
-  
-
-  value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x460)))();
-
-  if ((value1 != (int64_t *)0x0) && (value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x10)))((uint64_t)(value1)), value2 != 0)) {
-
-    do {
-
-      if (value2 == reinterpret_cast<uintptr_t>(DAT_145c08ec0)) {
-
-                    
-
-                    
-
-        (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x168)))((uint64_t)(value1), (uint64_t)(0));
-
-        return;
-
-      }
-
-      value2 = *(int64_t *)(value2 + 8);
-
-    } while (value2 != 0);
-
-    return;
-
-  }
-
-  return;
-
+    NiAVObject* pav = reinterpret_cast<Get3DFn>((*reinterpret_cast<void***>(this))[0x460 / 8])(this);
+    if (pav != nullptr)
+    {
+        const NiRTTI* rtti = reinterpret_cast<GetRTTIFn>((*reinterpret_cast<void***>(pav))[0x10 / 8])(pav);
+        if (rtti != nullptr)
+        {
+            do
+            {
+                if (rtti == reinterpret_cast<const NiRTTI*>(DAT_145c08ec0))
+                {
+                    reinterpret_cast<SetAppCulledFn>((*reinterpret_cast<void***>(pav))[0x168 / 8])(pav, false);
+                    return;
+                }
+                rtti = rtti->m_pkBaseRTTI;
+            } while (rtti != nullptr);
+        }
+    }
 }
 }   // namespace f4m_140fa79b0
 
@@ -751,64 +786,97 @@ void ConeProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140fa7e10
 namespace f4m_140fa7e10 {
-class ConeProjectileLoadBuffer;
-void FUN_140d06e20(ConeProjectileLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
-
-// src: RTTI (.?AVConeProjectile@@, a Projectile); fields from this function
-struct ConeProjectileLoadView {
-    uint8_t unk000[0x270];
-    uint32_t unk270;      // 270
-    uint32_t unk274;      // 274
-    uint32_t unk278;      // 278
-    uint32_t unk27C;      // 27C
-    float unk280[3];      // 280 (three floats read as one 12-byte block of 4-byte elements)
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-void FUN_140fcdaa0(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer);  // the base projectile's load
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
-// src: RTTI (slot 18 of ConeProjectile's vtable); the function's name is not known. Loads the base projectile, then
-// four 4-byte fields (+0x270, +0x278, +0x27C, +0x274) and the 12-byte block at +0x280.
-void FUN_140fa7e10(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer)
+class Projectile {
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    uint8_t pad008[0x268];
+};
+
+class ConeProjectile : public Projectile {
+public:
+    enum ImpactResult : int {
+        IR_NONE = 0,
+        IR_DESTROY = 1,
+    };
+
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    ImpactResult eImpactResult;          // 270
+    float fEnvironmentTimer;             // 274
+    float fConeAngleTangent;             // 278
+    float fInitialCollisionSphereRadius; // 27C
+    NiPoint3 Origin;                     // 280
+};
+
+// src: PC_PDB_2019 0x140fa7e10
+void ConeProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140fcdaa0(projectile, buffer);
-    FUN_140d06e20(buffer, &projectile->unk270, 4, 4);
-    FUN_140d06e20(buffer, &projectile->unk278, 4, 4);
-    FUN_140d06e20(buffer, &projectile->unk27C, 4, 4);
-    FUN_140d06e20(buffer, &projectile->unk274, 4, 4);
-    FUN_140d06e20(buffer, projectile->unk280, sizeof(projectile->unk280), 4);
+    Projectile::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&eImpactResult, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fConeAngleTangent, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fInitialCollisionSphereRadius, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fEnvironmentTimer, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&Origin, sizeof(Origin), 4);
 }
 }   // namespace f4m_140fa7e10
 
 // @f4 0x140fa7eb0
 namespace f4m_140fa7eb0 {
-void FUN_140fcdf10();
+class BGSLoadFormBuffer;
 
-void FUN_140fa7eb0(void)
+class Projectile
 {
-    FUN_140fcdf10();
-    return;
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class ConeProjectile : public Projectile
+{
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa7eb0
+void ConeProjectile::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa7eb0
 
 // @f4 0x140fa7ec0
 namespace f4m_140fa7ec0 {
-void FUN_140fcdf70();
+class BGSLoadFormBuffer;
 
-void FUN_140fa7ec0(void)
+class Projectile
 {
-    FUN_140fcdf70();
-    return;
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class ConeProjectile : public Projectile
+{
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa7ec0
+void ConeProjectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::FinishLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa7ec0
 
 // @f4 0x140fa7ed0
 namespace f4m_140fa7ed0 {
-struct BGSLoadFormBuffer;
-
-// Persisted projectile state that a load game restores.  src: PDB 1.10.155
-struct Projectile {
-    unsigned char m_base[0x270];
-};
+class BGSLoadFormBuffer;
 
 // The projectile-form data a cone projectile re-reads on revert.  src: PDB 1.10.155
 struct BGSProjectileData {
@@ -832,9 +900,19 @@ struct BGSProjectileData {
     float fCollisionRadius;         // 0x64
 };
 
-struct BGSProjectile {
-    unsigned char m_base[0xC0];
+class BGSProjectile {
+public:
+    unsigned char pad00[0xC0];
     BGSProjectileData Data;         // 0xC0
+};
+
+// Persisted projectile state that a load game restores.  src: PDB 1.10.155
+class Projectile {
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+    BGSProjectile* GetProjectileBase() const;
+
+    unsigned char pad08[0x268];
 };
 
 // hknpBodyId list of the bodies the cone already touched.
@@ -850,8 +928,16 @@ struct CollisionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A live cone projectile.  src: PDB 1.10.155
-struct ConeProjectile : Projectile {
-    int32_t eImpactResult;                  // 0x270
+class ConeProjectile : public Projectile {
+public:
+    enum ImpactResult : int {
+        IR_NONE = 0,
+        IR_DESTROY = 1,
+    };
+
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    ImpactResult eImpactResult;             // 0x270
     float fEnvironmentTimer;                // 0x274
     float fConeAngleTangent;                // 0x278
     float fInitialCollisionSphereRadius;    // 0x27C
@@ -861,39 +947,41 @@ struct ConeProjectile : Projectile {
 };
 
 extern float DAT_1437b2ad8;
+extern "C" float tanf(float angleInRadians);
 
-void FUN_140fce030(Projectile* projectile, BGSLoadFormBuffer* apLoadGameBuffer);
-BGSProjectile* FUN_140fce280(Projectile* projectile);
-float FUN_142936e34(float angleInDegrees);
-
-// ConeProjectile::Revert  // src: PDB 1.10.155
-void FUN_140fa7ed0(ConeProjectile* this_, BGSLoadFormBuffer* apLoadGameBuffer)
+// src: PC_PDB_2019 0x140fa7ed0
+void ConeProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140fce030(this_, apLoadGameBuffer);
+    Projectile::Revert(apLoadGameBuffer);
 
-    this_->eImpactResult = 0;
-    this_->fEnvironmentTimer = 0.0f;
-    this_->fConeAngleTangent = 0.0f;
-    this_->fInitialCollisionSphereRadius = 0.0f;
+    eImpactResult = IR_NONE;
+    fEnvironmentTimer = 0.0f;
+    fConeAngleTangent = 0.0f;
+    fInitialCollisionSphereRadius = 0.0f;
 
-    this_->Collisions.Release();
+    Collisions.Release();
 
-    BGSProjectile* projectileBase = FUN_140fce280(this_);
+    BGSProjectile* projectileBase = GetProjectileBase();
     float coneAngleTangent = 0.0f;
 
     if (projectileBase->Data.fConeSpread > 0.0f)
-        coneAngleTangent = FUN_142936e34(projectileBase->Data.fConeSpread * DAT_1437b2ad8);
+        coneAngleTangent = tanf(projectileBase->Data.fConeSpread * DAT_1437b2ad8);
 
-    this_->fConeAngleTangent = coneAngleTangent;
-    this_->fInitialCollisionSphereRadius = projectileBase->Data.fCollisionRadius;
+    fConeAngleTangent = coneAngleTangent;
+    fInitialCollisionSphereRadius = projectileBase->Data.fCollisionRadius;
 }
 }   // namespace f4m_140fa7ed0
 
 // @f4 0x140fa7f70
 namespace f4m_140fa7f70 {
-class ConeProjectile;
+class ConeProjectile
+{
+public:
+    virtual bool GetKillOnCollision() const;
+};
 
-bool FUN_140fa7f70(const ConeProjectile*)
+// src: PC_PDB_2019 0x140fa7f70
+bool ConeProjectile::GetKillOnCollision() const
 {
     return false;
 }

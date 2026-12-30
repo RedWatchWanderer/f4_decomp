@@ -835,10 +835,15 @@ void ClearReferences_140ee2760(hkRefPtrArray_140ee2760* array, unsigned int star
 
 // @f4 0x140ee2860
 namespace f4m_140ee2860 {
-class PlayerCharacter;
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    virtual void EndDialogue();   // slot 246 in the game
+};
 
-// src: RTTI (slot 246 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140ee2860(PlayerCharacter* object)
+// src: PC_PDB_2019 0x140ee2860
+void PlayerCharacter::EndDialogue()
 {
 }
 }   // namespace f4m_140ee2860
@@ -1613,9 +1618,21 @@ bool FUN_140ee2f10(HashMap_140ee2f10* map, const uint64_t* key, uint64_t* value)
 
 // @f4 0x140ee2ff0
 namespace f4m_140ee2ff0 {
-// src: reasoned - read qword at offset 0xc78
-long long FUN_140ee2ff0(void* self)
+class CombatGroup;
+
+class PlayerCharacter
 {
-    return *(long long*)((char*)self + 0xc78);
+public:
+    virtual ~PlayerCharacter();
+    virtual CombatGroup* GetCombatGroup() const;   // slot 242 in the game
+
+    char pad08[0xc70];
+    CombatGroup* pCombatGroup;   // 0xC78
+};
+
+// src: PC_PDB_2019 0x140ee2ff0
+CombatGroup* PlayerCharacter::GetCombatGroup() const
+{
+    return pCombatGroup;
 }
 }   // namespace f4m_140ee2ff0

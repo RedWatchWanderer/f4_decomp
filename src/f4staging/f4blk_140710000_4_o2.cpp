@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSProcedureWait.h"
+#include "BGSProcedureWaitExecState.h"
 
 // @f4 0x140714000
 namespace f4m_140714000 {
@@ -313,27 +317,11 @@ void WaitExecState::FUN_140714280(SaveBuffer* buffer)
 }   // namespace f4m_140714280
 
 // @f4 0x1407142e0
-namespace f4m_1407142e0 {
-struct Object;
-
-struct Member8_Object
+// src: PC_PDB_2019 0x1407142e0
+void BGSProcedureWaitExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData*)
 {
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-};
-
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_1407142e0(Object* apThis, unsigned __int64 auiArg1)
-{
-	FUN_140d06e20(auiArg1, &apThis->k8, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fDelayTimer, 4, 4);
 }
-}   // namespace f4m_1407142e0
 
 // @f4 0x140714300
 namespace f4m_140714300 {
@@ -1063,14 +1051,11 @@ void FUN_140714b40(void*, IProcedure* product)
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140714b60
-namespace f4m_140714b60 {
-class BGSProcedureWait;
-
-bool FUN_140714b60(const BGSProcedureWait*)
+// src: PC_PDB_2019 0x140714b60
+bool BGSProcedureWait::GetMentalOnly() const
 {
     return true;
 }
-}   // namespace f4m_140714b60
 
 // @f4 0x140714b70
 namespace f4m_140714b70 {

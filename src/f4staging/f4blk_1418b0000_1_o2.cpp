@@ -919,19 +919,35 @@ void FUN_1418b1db0(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 au
 
 // @f4 0x1418b1de0
 namespace f4m_1418b1de0 {
-// src: reasoned layout: a flag at +0x1ab
-struct Item_1418b1de0 {
-    char unk000[0x1ab];
-    bool active;  // 1ab
+class hkbCharacter;
+
+class hkBool
+{
+public:
+    char m_bool;   // 0x0
 };
 
-void FUN_1418b28e0(Item_1418b1de0* item);
-
-// src: reasoned; FUN_1418b28e0 on the item when it is set and active. Name unknown.
-void FUN_1418b1de0(void* unused, Item_1418b1de0* item)
+class hkbBehaviorGraph
 {
-    if (item && item->active) {
-        FUN_1418b28e0(item);
+public:
+    virtual ~hkbBehaviorGraph();
+
+    char pad08[0x1a3];
+    hkBool m_isLinked;   // 0x1AB
+};
+
+class hkbBehaviorLinkingUtils
+{
+public:
+    static void unlinkBehavior(hkbBehaviorGraph& rootBehavior);
+    static void unlinkCharacterAndBehaviors(hkbCharacter& character, hkbBehaviorGraph* templateBehavior);
+};
+
+// src: PC_PDB_2019 0x1418b1de0
+void hkbBehaviorLinkingUtils::unlinkCharacterAndBehaviors(hkbCharacter& character, hkbBehaviorGraph* templateBehavior)
+{
+    if (templateBehavior && templateBehavior->m_isLinked.m_bool) {
+        unlinkBehavior(*templateBehavior);
     }
 }
 }   // namespace f4m_1418b1de0

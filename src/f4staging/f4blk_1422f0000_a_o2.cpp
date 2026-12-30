@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_Stream.h"
 
 // @f4 0x1422fa020
 namespace f4m_1422fa020 {
@@ -697,14 +698,15 @@ int Stream::OpenTag_1422fa480() {
 }   // namespace f4m_1422fa480
 
 // @f4 0x1422fa580
-namespace f4m_1422fa580 {
-void FUN_1422fa590(void*, int);
-
-void FUN_1422fa580(void* apArg1)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422fa580
+bool Stream::PopulateBuffer1()
 {
-    FUN_1422fa590(apArg1, 1);
+    return PopulateBuffer(1);
 }
-}   // namespace f4m_1422fa580
+}
+}
 
 // @f4 0x1422fa6c0
 namespace f4m_1422fa6c0 {

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "BShkbUtils_GraphInspectionFunctor.h"
 #include "havok_base.h"
 #include <type_traits>
 
@@ -390,12 +391,13 @@ void FUN_14172a9e0()
 }   // namespace f4m_14172a9e0
 
 // @f4 0x14172a9f0
-namespace f4m_14172a9f0 {
-// Does nothing (an empty override or callback).
-void FUN_14172a9f0()
+namespace BShkbUtils {
+// src: PC_PDB_2019 0x14172a9f0
+void GraphInspectionFunctor::ActivateBlenderGeneratorChild(
+    const hkbContext&, hkbBlenderGenerator&, const RecursionParameters&, int, RecursionParameters&)
 {
 }
-}   // namespace f4m_14172a9f0
+}
 
 // @f4 0x14172aa00
 namespace f4m_14172aa00 {

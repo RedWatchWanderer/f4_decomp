@@ -4,6 +4,14 @@
 #include <stdint.h>
 #include <new>
 #include <stdlib.h>
+#include "Scaleform_GFx_FontDataCompactedGfx.h"
+#include "Scaleform_GFx_FontDataCompactedSwf.h"
+#include "Scaleform_GFx_FontPackParams.h"
+#include "Scaleform_GFx_FontResource.h"
+#include "Scaleform_GFx_GFxSystemFontResourceKeyInterface.h"
+#include "Scaleform_GFx_ResourceKey.h"
+#include "Scaleform_GFx_TextureGlyphData.h"
+#include "Scaleform_Render_Font.h"
 
 // @f4 0x14230b020
 namespace f4m_14230b020 {
@@ -319,13 +327,15 @@ void FUN_14230b260(Object* apArg1)
 }   // namespace f4m_14230b260
 
 // @f4 0x14230b270
-namespace f4m_14230b270 {
-// Always false (a trivial override).
-bool FUN_14230b270()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14230b270
+bool Font::GetGlyphRaster(unsigned int glyphIndex, unsigned int hintedSize, GlyphRaster* raster)
 {
     return false;
 }
-}   // namespace f4m_14230b270
+}
+}
 
 // @f4 0x14230b280
 namespace f4m_14230b280 {
@@ -357,13 +367,15 @@ void FUN_14230b280(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_14230b280
 
 // @f4 0x14230b3f0
-namespace f4m_14230b3f0 {
-// Reports that no special handling is requested.
-int FUN_14230b3f0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14230b3f0
+unsigned int Font::GetGlyphShapeCount() const
 {
     return 0;
 }
-}   // namespace f4m_14230b3f0
+}
+}
 
 // @f4 0x14230b400
 namespace f4m_14230b400 {
@@ -450,14 +462,15 @@ int FUN_14230b420(const Record_14230b420* record)
 }   // namespace f4m_14230b420
 
 // @f4 0x14230b430
-namespace f4m_14230b430 {
-struct Obj {
-    char m_pad[0xb8];
-    int m_value;
-};
-
-int FUN_14230b430(Obj* self) { return self->m_value; }
-}   // namespace f4m_14230b430
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14230b430
+unsigned int FontDataCompactedSwf::GetGlyphShapeCount() const
+{
+    return NumGlyphs;
+}
+}
+}
 
 // @f4 0x14230b610
 namespace f4m_14230b610 {
@@ -921,10 +934,15 @@ unsigned __int64 FUN_14230bc50(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_14230bc50
 
 // @f4 0x14230bc70
-namespace f4m_14230bc70 {
-// Returns zero.
-int FUN_14230bc70() { return 0; }
-}   // namespace f4m_14230bc70
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14230bc70
+ResourceKey::KeyType GFxSystemFontResourceKeyInterface::GetKeyType(void* hdata) const
+{
+    return ResourceKey::Key_None;
+}
+}
+}
 
 // @f4 0x14230bc80
 namespace f4m_14230bc80 {
@@ -1125,12 +1143,15 @@ void* FUN_14230bd20(Obj* self) { return self->m_value; }
 }   // namespace f4m_14230bd20
 
 // @f4 0x14230bd30
-namespace f4m_14230bd30 {
-float FUN_14230bd30()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14230bd30
+float Font::GetNominalGlyphHeight() const
 {
     return 1024.0f;
 }
-}   // namespace f4m_14230bd30
+}
+}
 
 // @f4 0x14230bd40
 namespace f4m_14230bd40 {
@@ -1168,12 +1189,15 @@ void FUN_14230bd40(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_14230bd40
 
 // @f4 0x14230bd50
-namespace f4m_14230bd50 {
-float FUN_14230bd50()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14230bd50
+float Font::GetNominalGlyphWidth() const
 {
     return 512.0f;
 }
-}   // namespace f4m_14230bd50
+}
+}
 
 // @f4 0x14230bd60
 namespace f4m_14230bd60 {
@@ -1283,20 +1307,15 @@ uint32_t FUN_14230bd90(const Object_14230bd90* object)
 }   // namespace f4m_14230bd90
 
 // @f4 0x14230bda0
-namespace f4m_14230bda0 {
-struct Record_14230bda0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14230bda0
+int TextureGlyphData::GetNominalSize() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-};
-int FUN_14230bda0(const Record_14230bda0* record)
-{
-    return record->unk10;
+    return PackTextureConfig.NominalSize;
 }
-}   // namespace f4m_14230bda0
+}
+}
 
 // @f4 0x14230bdb0
 namespace f4m_14230bdb0 {
@@ -1399,19 +1418,26 @@ void Object_14230bdf0::FUN_14230bdf0()
 }   // namespace f4m_14230bdf0
 
 // @f4 0x14230be00
-namespace f4m_14230be00 {
-// Reports that no special handling is requested.
-int FUN_14230be00()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14230be00
+const Scaleform::Render::ShapeDataInterface* FontDataCompactedGfx::GetPermanentGlyphShape(unsigned int) const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_14230be00
+}
+}
 
 // @f4 0x14230be10
-namespace f4m_14230be10 {
-// Returns zero.
-int FUN_14230be10() { return 0; }
-}   // namespace f4m_14230be10
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14230be10
+const Scaleform::Render::ShapeDataInterface* FontDataCompactedSwf::GetPermanentGlyphShape(unsigned int) const
+{
+    return NULL;
+}
+}
+}
 
 // @f4 0x14230be20
 namespace f4m_14230be20 {
@@ -1444,9 +1470,15 @@ __int64 FUN_14230be40(const __int64* value)
 }   // namespace f4m_14230be40
 
 // @f4 0x14230be50
-namespace f4m_14230be50 {
-int FUN_14230be50(void* self) { return 512; }
-}   // namespace f4m_14230be50
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14230be50
+unsigned int FontResource::GetResourceTypeCode() const
+{
+    return 512;
+}
+}
+}
 
 // @f4 0x14230be60
 namespace f4m_14230be60 {
@@ -1610,13 +1642,15 @@ unsigned int FUN_14230bf00(const Record_14230bf00* record)
 }   // namespace f4m_14230bf00
 
 // @f4 0x14230bf10
-namespace f4m_14230bf10 {
-// Always false (a trivial override).
-bool FUN_14230bf10()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14230bf10
+bool Font::GetTemporaryGlyphShape(unsigned int glyphIndex, unsigned int hintedSize, GlyphShape* shape)
 {
     return false;
 }
-}   // namespace f4m_14230bf10
+}
+}
 
 // @f4 0x14230bf20
 namespace f4m_14230bf20 {
@@ -1682,10 +1716,15 @@ void FUN_14230bf40(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_14230bf40
 
 // @f4 0x14230bf50
-namespace f4m_14230bf50 {
-// Returns zero.
-int FUN_14230bf50() { return 0; }
-}   // namespace f4m_14230bf50
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14230bf50
+const TextureGlyph* Font::GetTextureGlyph(unsigned int glyphIndex) const
+{
+    return NULL;
+}
+}
+}
 
 // @f4 0x14230bf60
 namespace f4m_14230bf60 {

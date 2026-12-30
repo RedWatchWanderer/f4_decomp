@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_MorphCharacterDef.h"
 
 // @f4 0x142320120
 namespace f4m_142320120 {
@@ -53,13 +54,21 @@ void* Unknown142320140::FUN_142320140()
 }   // namespace f4m_142320140
 
 // @f4 0x142320150
-namespace f4m_142320150 {
-// Always false (a trivial override).
-bool FUN_142320150()
+namespace Scaleform {
+namespace GFx {
+class ShapeBaseCharacterDef;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142320150
+bool MorphCharacterDef::IsEqualGeometry(const ShapeBaseCharacterDef& cmpWith) const
 {
     return false;
 }
-}   // namespace f4m_142320150
+}
+}
 
 // @f4 0x142320160
 namespace f4m_142320160 {

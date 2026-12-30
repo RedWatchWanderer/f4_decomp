@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_Render_ImageData.h"
+#include "Scaleform_Render_RawImage.h"
+#include "Scaleform_Render_SubImage.h"
 
 // @f4 0x14213c0d0
 namespace f4m_14213c0d0 {
@@ -796,13 +799,17 @@ unsigned short Scaleform::Alg::ByteUtil::SystemToLE(unsigned short value)
 }   // namespace f4m_14213c930
 
 // @f4 0x14213c940
-namespace f4m_14213c940 {
-// src: PC_PDB_2019 0x14213c940  long Scaleform::Alg::ByteUtil::SystemToLE(long v)
-int FUN_14213c940(int v)
+namespace Scaleform {
+namespace Alg {
+namespace ByteUtil {
+// src: PC_PDB_2019 0x14213c940
+long SystemToLE(long v)
 {
     return v;
 }
-}   // namespace f4m_14213c940
+}
+}
+}
 
 // @f4 0x14213c950
 namespace f4m_14213c950 {
@@ -1008,47 +1015,27 @@ void* FUN_14213c9a0(Object* apArg1)
 }   // namespace f4m_14213c9a0
 
 // @f4 0x14213c9c0
-namespace f4m_14213c9c0 {
-class ScaleformImage
-{
-public:
-    void* m_pVtable;       // 0x00
-    void* m_pRenderer;     // 0x08
-    void* m_pTexture;      // 0x10
-    unsigned int m_width;  // 0x18
-    unsigned int m_height; // 0x1c
-    unsigned int m_format; // 0x20
-    unsigned int m_flags;  // 0x24
-};
-
-struct ScaleformImageData
-{
-    void* m_pPixels;       // 0x00
-    unsigned char m_flags; // 0x08
-};
-
-class ScaleformRawImage : public ScaleformImage
-{
-public:
-    ScaleformImageData Data; // 0x28
-};
-
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x14213c9c0
-bool FUN_14213c9c0(ScaleformRawImage* apImage)
+bool RawImage::Unmap()
 {
-    apImage->Data.m_flags &= ~0x10;
+    Data.Flags &= ~0x10;
     return true;
 }
-}   // namespace f4m_14213c9c0
+}
+}
 
 // @f4 0x14213c9d0
-namespace f4m_14213c9d0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14213c9d0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14213c9d0
+bool SubImage::Unmap()
 {
     return false;
 }
-}   // namespace f4m_14213c9d0
+}
+}
 
 // @f4 0x14213c9e0
 namespace f4m_14213c9e0 {

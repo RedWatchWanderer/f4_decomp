@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hclBendLinkConstraintSet.h"
+#include "hclBendLinkConstraintSetMx.h"
 
 // @f4 0x141f79300
 namespace f4m_141f79300 {
@@ -432,14 +434,11 @@ unsigned char* FUN_141f798c0(const void* context, unsigned char* value)
 }   // namespace f4m_141f798c0
 
 // @f4 0x141f798d0
-namespace f4m_141f798d0 {
-class hclBendLinkConstraintSet;
-
-unsigned int FUN_141f798d0(const hclBendLinkConstraintSet*)
+// src: PC_PDB_2019 0x141f798d0
+unsigned int hclBendLinkConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f798d0
 
 // @f4 0x141f798e0
 namespace f4m_141f798e0 {
@@ -573,14 +572,11 @@ unsigned char* FUN_141f79c80(const void* context, unsigned char* value)
 }   // namespace f4m_141f79c80
 
 // @f4 0x141f79c90
-namespace f4m_141f79c90 {
-class hclBendLinkConstraintSetMx;
-
-unsigned int FUN_141f79c90(const hclBendLinkConstraintSetMx*)
+// src: PC_PDB_2019 0x141f79c90
+unsigned int hclBendLinkConstraintSetMx::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f79c90
 
 // @f4 0x141f79ca0
 namespace f4m_141f79ca0 {

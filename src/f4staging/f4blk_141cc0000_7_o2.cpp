@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
+#include "BSFurnitureMarkerNode.h"
+#include "BSMultiBoundShape.h"
+#include "BSMultiBoundSphere.h"
 
 // @f4 0x141cc7040
 namespace f4m_141cc7040 {
@@ -165,14 +168,11 @@ const void* BGSProcedureRangeExecState::FUN_141cc71b0() const
 }   // namespace f4m_141cc71b0
 
 // @f4 0x141cc71c0
-namespace f4m_141cc71c0 {
-class BSFurnitureMarkerNode;
-
-bool FUN_141cc71c0(const BSFurnitureMarkerNode*)
+// src: PC_PDB_2019 0x141cc71c0
+bool BSFurnitureMarkerNode::KeepForExport() const
 {
     return true;
 }
-}   // namespace f4m_141cc71c0
 
 // @f4 0x141cc71d0
 namespace f4m_141cc71d0 {
@@ -342,26 +342,19 @@ extern "C" void FUN_141cc7360(Obj_141cc7360* self, void* arg)
 }   // namespace f4m_141cc7360
 
 // @f4 0x141cc73b0
-namespace f4m_141cc73b0 {
-void FUN_141cc2bc0();
-
-void FUN_141cc73b0(void)
+// src: PC_PDB_2019 0x141cc73b0
+void BSMultiBoundSphere::LinkObject(NiStream& arStream)
 {
-    FUN_141cc2bc0();
-    return;
+    BSMultiBoundShape::LinkObject(arStream);
 }
-}   // namespace f4m_141cc73b0
 
 // @f4 0x141cc73c0
-namespace f4m_141cc73c0 {
-unsigned char FUN_141cc2bd0();
-
-bool FUN_141cc73c0()
+// src: PC_PDB_2019 0x141cc73c0
+bool BSMultiBoundSphere::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141cc2bd0();
+    unsigned char result = BSMultiBoundShape::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cc73c0
 
 // @f4 0x141cc73e0
 namespace f4m_141cc73e0 {

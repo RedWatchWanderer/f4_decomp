@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "hkDataArrayNative.h"
+#include "hkPlanarPrelude.h"
+#include "hkVariantDataUtil.h"
 
 // @f4 0x1417db000
 namespace f4m_1417db000 {
@@ -125,28 +128,11 @@ template void hkArray<uint64_t>::FUN_1417db060(const uint64_t& t);
 }   // namespace f4m_1417db060
 
 // @f4 0x1417db0c0
-namespace f4m_1417db0c0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1417db0c0
+void hkDataArrayNative::reserve(int n)
 {
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-    uint8_t pad20[0x8];
-    int m28; // +0x28
-    uint8_t pad2c[0x4];
-    void* m30; // +0x30
-    uint8_t pad38[0x10];
-    void* m48; // +0x48
-};
-
-void* FUN_141932fb0(void*, int, void*, int);
-
-void FUN_1417db0c0(Object* apArg1, int apArg2)
-{
-    apArg1->m18 = FUN_141932fb0(apArg1->m48, apArg1->m28, apArg1->m30, apArg2);
+    m_address = hkVariantDataUtil::reserveArray(m_arrayObject, m_nativeType, m_class, n);
 }
-}   // namespace f4m_1417db0c0
 
 // @f4 0x1417db0f0
 namespace f4m_1417db0f0 {

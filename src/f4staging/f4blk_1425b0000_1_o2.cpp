@@ -5,14 +5,16 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
+#include "BSPlatform_BSBNetEnvironment.h"
+#include "BSPlatform_BSBizIntEventManager.h"
 
 // @f4 0x1425b1060
-namespace f4m_1425b1060 {
-// Does nothing (an empty override or callback).
-void FUN_1425b1060()
+namespace BSPlatform {
+// src: PC_PDB_2019 0x1425b1060
+void BSBizIntEventManager::HandleBNetLogout()
 {
 }
-}   // namespace f4m_1425b1060
+}
 
 // @f4 0x1425b1070
 namespace f4m_1425b1070 {
@@ -748,13 +750,13 @@ void FUN_1425b1d40(ServiceConfiguration *configuration, const char *name,
 }   // namespace f4m_1425b1d40
 
 // @f4 0x1425b1f90
-namespace f4m_1425b1f90 {
-// Returns the fixed value 0x190; what the value means is not known yet.
-int FUN_1425b1f90()
+namespace BSPlatform {
+// src: PC_PDB_2019 0x1425b1f90
+int BSBNetEnvironment::QMinHttpResonseStatusToLog() const
 {
     return 0x190;
 }
-}   // namespace f4m_1425b1f90
+}
 
 // @f4 0x1425b1fa0
 namespace f4m_1425b1fa0 {

@@ -5,33 +5,38 @@
 #include <emmintrin.h>
 
 // @f4 0x140cc10b0
-namespace f4m_140cc10b0 {
-void FUN_140cc0bc0(int value);
-
-void FUN_140cc10b0()
-{
-	FUN_140cc0bc0(0);
+namespace RadioManager {
+void Reset(bool aShuttingDown);
 }
-}   // namespace f4m_140cc10b0
+
+namespace RadioManager {
+// src: PC_PDB_2019 0x140cc10b0
+void Revert()
+{
+    Reset(false);
+}
+}
 
 // @f4 0x140cc10c0
-namespace f4m_140cc10c0 {
-void FUN_140cc7010(void*, void*, void*, unsigned char);
+class TESObjectREFR;
+void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int auiQuestID, TESObjectREFR* apTransmitterToRepeat, bool aUpdateReceivers);
 
-void FUN_140cc10c0(void* apArg1, void* apArg2, void* apArg3)
+namespace RadioManager {
+// src: PC_PDB_2019 0x140cc10c0
+void RegisterRadioTransmitter(TESObjectREFR& arTransmitterRef, unsigned int auiQuestID, TESObjectREFR* apTransmitterToRepeat)
 {
-    FUN_140cc7010(apArg1, apArg2, apArg3, 1);
+    RegisterRadioTransmitterImpl(arTransmitterRef, auiQuestID, apTransmitterToRepeat, true);
 }
-}   // namespace f4m_140cc10c0
+}
 
 // @f4 0x140cc1860
-namespace f4m_140cc1860 {
-// Returns zero.
-float FUN_140cc1860()
+namespace RadioManager {
+// src: PC_PDB_2019 0x140cc1860
+float QInvalidStation()
 {
     return 0.0f;
 }
-}   // namespace f4m_140cc1860
+}
 
 // @f4 0x140cc1870
 namespace f4m_140cc1870 {

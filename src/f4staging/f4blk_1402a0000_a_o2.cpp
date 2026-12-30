@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "BGSCharacterTint_Entry.h"
+#include "BGSCharacterTint_PaletteEntry.h"
+#include "BGSCharacterTint_Template_Entry.h"
 
 // @f4 0x1402aa0e0
 namespace f4m_1402aa0e0 {
@@ -1101,34 +1104,24 @@ void* FUN_1402aaf00(UnkObject* self) {
 }   // namespace f4m_1402aaf00
 
 // @f4 0x1402aaf10
-namespace f4m_1402aaf10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint16_t unk1C;
-};
-
-unsigned int FUN_1402aaf10(UnkObject* self) {
-    return self->unk1C;
+namespace BGSCharacterTint {
+namespace Template {
+// src: PC_PDB_2019 0x1402aaf10
+unsigned short Entry::QID() const
+{
+    return usUniqueID;
 }
-}   // namespace f4m_1402aaf10
+}
+}
 
 // @f4 0x1402aaf20
-namespace f4m_1402aaf20 {
-struct Object_1402aaf20
+namespace BGSCharacterTint {
+// src: PC_PDB_2019 0x1402aaf20
+unsigned short Entry::QIDLink() const
 {
-    uint8_t unk00[0x10];
-    uint16_t value; // 0x10
-};
-
-// Returns the 16-bit field at offset 0x10.
-uint32_t FUN_1402aaf20(const Object_1402aaf20* object)
-{
-    return object->value;
+    return usIDLink;
 }
-}   // namespace f4m_1402aaf20
+}
 
 // @f4 0x1402aaf30
 namespace f4m_1402aaf30 {
@@ -1143,22 +1136,15 @@ void* FUN_1402aaf40(void* self) { return self; }
 }   // namespace f4m_1402aaf40
 
 // @f4 0x1402aaf50
-namespace f4m_1402aaf50 {
-struct Record_1402aaf50
+namespace BGSCharacterTint {
+namespace Template {
+// src: PC_PDB_2019 0x1402aaf50
+bool Entry::QOnOffOnly() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned int unk18;
-    unsigned short unk1c;
-    unsigned char flags;
-};
-
-bool FUN_1402aaf50(const Record_1402aaf50* record)
-{
-    return (record->flags & 1u) > 0u;
+    return (cFlags & 1u) > 0u;
 }
-}   // namespace f4m_1402aaf50
+}
+}
 
 // @f4 0x1402aaf60
 namespace f4m_1402aaf60 {
@@ -1173,16 +1159,15 @@ int FUN_1402aaf60(Owner_1402aaf60* p) { return p->value; }
 }   // namespace f4m_1402aaf60
 
 // @f4 0x1402aaf70
-namespace f4m_1402aaf70 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402aaf70 {
-    uint8_t unknown0[24];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1402aaf70(Owner_1402aaf70* p) { return p->value; }
-}   // namespace f4m_1402aaf70
+namespace BGSCharacterTint {
+namespace Template {
+// src: PC_PDB_2019 0x1402aaf70
+BGSCharacterTint::EntrySlot Entry::QSlot() const
+{
+    return eSlot;
+}
+}
+}
 
 // @f4 0x1402aaf80
 namespace f4m_1402aaf80 {
@@ -1197,16 +1182,13 @@ void* FUN_1402aaf80()
 }   // namespace f4m_1402aaf80
 
 // @f4 0x1402aaf90
-namespace f4m_1402aaf90 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1402aaf90 {
-    uint8_t unknown0[24];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1402aaf90(Owner_1402aaf90* p) { return p->value; }
-}   // namespace f4m_1402aaf90
+namespace BGSCharacterTint {
+// src: PC_PDB_2019 0x1402aaf90
+unsigned int PaletteEntry::QTintingColor() const
+{
+    return uiTintingColor;
+}
+}
 
 // @f4 0x1402aafa0
 namespace f4m_1402aafa0 {

@@ -7,6 +7,9 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <cstdint>
+#include "BSCRC32_ForceCaseMode.h"
+#include "MovementMessageWarpToLocation.h"
+#include "MovementMessageWarpToMultiple.h"
 
 // @f4 0x142535140
 namespace f4m_142535140 {
@@ -639,20 +642,22 @@ void FUN_1425357d0(Object* apThis)
 }   // namespace f4m_1425357d0
 
 // @f4 0x142535800
-namespace f4m_142535800 {
 extern uint32_t DAT_146594a78;
-void FUN_141b10470(uint32_t* typeId, const char* name, uint32_t flags, uint32_t version);
 
-uint32_t FUN_142535800()
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x142535800
+unsigned int MovementMessageWarpToLocation::GetType() const
 {
     uint32_t typeId = DAT_146594a78;
     if (typeId == 0) {
-        FUN_141b10470(&DAT_146594a78, "MovementMessageWarpToLocation", 0, 0);
+        BSCRC32::GenerateCRC(DAT_146594a78, "MovementMessageWarpToLocation", BSCRC32::FORCE_CASE_NONE, 0);
         typeId = DAT_146594a78;
     }
     return typeId;
 }
-}   // namespace f4m_142535800
 
 // @f4 0x142535840
 namespace f4m_142535840 {
@@ -729,13 +734,10 @@ uint64_t FUN_1425358e0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_1425358e0
 
 // @f4 0x142535940
-namespace f4m_142535940 {
-class MovementMessageWarpToLocation;
-
-void FUN_142535940(MovementMessageWarpToLocation*)
+// src: PC_PDB_2019 0x142535940
+void MovementMessageWarpToLocation::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_142535940
 
 // @f4 0x142535950
 namespace f4m_142535950 {
@@ -1303,13 +1305,10 @@ void FUN_142535ee0(Obj* self, unsigned __int64 a) { FUN_142536660(a, self->m_arr
 }   // namespace f4m_142535ee0
 
 // @f4 0x142535f00
-namespace f4m_142535f00 {
-class MovementMessageWarpToMultiple;
-
-void FUN_142535f00(MovementMessageWarpToMultiple*)
+// src: PC_PDB_2019 0x142535f00
+void MovementMessageWarpToMultiple::FixupNumericID(BSPathingNumericIDVisitor&)
 {
 }
-}   // namespace f4m_142535f00
 
 // @f4 0x142535f10
 namespace f4m_142535f10 {

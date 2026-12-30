@@ -272,21 +272,41 @@ TargetObject* FUN_140c7f470(TargetObject* self, void* unk_arg1) {
 
 // @f4 0x140c7f4f0
 namespace f4m_140c7f4f0 {
-void FUN_140c4e360();
-char* FUN_14006d350(char*);
+class Actor;
+class MagicItem;
+class Script;
+class ScriptLocals;
+class EffectItem { public: Script* GetScript(); };
+class ActiveEffect {
+public:
+    void** vtable;
+    char fields[0x90];
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 extern char DAT_142d31bd8[];
 extern char DAT_142d31cb8[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* FUN_140c7f4f0(char* arg0, char* arg1, char* arg2, char* arg3)
+class ScriptEffect : public ActiveEffect {
+public:
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+    ScriptEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+class ScriptedRefEffect : public ActiveEffect {
+public:
+    Script* pScript;
+    ScriptLocals* pEffectLocals;
+    ScriptedRefEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+// src: PC_PDB_2019 0x140c7f4f0
+ScriptedRefEffect::ScriptedRefEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) : ActiveEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c4e360();
-    *reinterpret_cast<char**>(arg0) = DAT_142d31bd8;
-    char* result2 = FUN_14006d350(arg3);
-    *reinterpret_cast<char**>((arg0 + 0x98)) = result2;
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = 0;
-    *reinterpret_cast<char**>(arg0) = DAT_142d31cb8;
-    return arg0;
+    *(char**)this = DAT_142d31bd8;
+    this->pScript = apEffect->GetScript();
+    this->pEffectLocals = 0;
+    *(char**)this = DAT_142d31cb8;
 }
 }   // namespace f4m_140c7f4f0
 
@@ -333,15 +353,18 @@ void FUN_140c7f5d0(Object* object)
 
 // @f4 0x140c7f630
 namespace f4m_140c7f630 {
-extern void* DAT_142d31bd8[];
-void FUN_140c50020(void* apThis);
-void FUN_140c4e550(void* apThis);
+class ScriptedRefEffect;
 
-void FUN_140c7f630(void** apThis)
+extern void* DAT_142d31bd8[];
+void ActiveEffect_ClearTarget(void* apThis);
+void ActiveEffect_Destructor(void* apThis);
+
+// src: PC_PDB_2019 0x140c7f630
+void ScriptedRefEffect_Destructor(ScriptedRefEffect** apThis)
 {
-	*apThis = DAT_142d31bd8;
-	FUN_140c50020(apThis);
-	FUN_140c4e550(apThis);
+	*apThis = (ScriptedRefEffect*)DAT_142d31bd8;
+	ActiveEffect_ClearTarget(apThis);
+	ActiveEffect_Destructor(apThis);
 }
 }   // namespace f4m_140c7f630
 

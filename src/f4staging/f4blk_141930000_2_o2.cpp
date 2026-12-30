@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <time.h>
 #include <intrin.h>
+#include "hkVariantDataUtil.h"
 
 // @f4 0x1419322e0
 namespace f4m_1419322e0 {
@@ -352,17 +353,14 @@ void __cdecl hkVariantDataUtil::setInt( hkClassMember::Type type, void* data, hk
 }   // namespace f4m_1419327c0
 
 // @f4 0x141932840
-namespace f4m_141932840 {
-void FUN_1419327c0(int code, void* arg, void* arg2);
-
-void FUN_141932840(int code, int value, void* arg, void* arg2)
+// src: PC_PDB_2019 0x141932840
+void hkVariantDataUtil::setInt(hkClassMember::Type type, hkClassMember::Type subType, void* data, __int64 value)
 {
-    if (code == 0x18 || code == 0x1f)
-        FUN_1419327c0(value, arg, arg2);
+    if (type == hkClassMember::TYPE_ENUM || type == hkClassMember::TYPE_FLAGS)
+        hkVariantDataUtil::setInt(subType, data, value);
     else
-        FUN_1419327c0(code, arg, arg2);
+        hkVariantDataUtil::setInt(type, data, value);
 }
-}   // namespace f4m_141932840
 
 // @f4 0x141932870
 namespace f4m_141932870 {

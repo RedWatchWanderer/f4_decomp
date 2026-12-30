@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_StrokeSorter.h"
+#include "Scaleform_Render_Stroker.h"
 
 // @f4 0x142387240
 namespace f4m_142387240 {
@@ -309,56 +311,90 @@ float FUN_1423877f0_Deque::FUN_1423877f0() const
 }   // namespace f4m_1423877f0
 
 // @f4 0x142387820
-namespace f4m_142387820 {
-// Does nothing (an empty override or callback).
-void FUN_142387820()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387820
+void StrokeSorter::GetMesh(unsigned int, TessMesh*) const
 {
 }
-}   // namespace f4m_142387820
+}
+}
 
 // @f4 0x142387830
-namespace f4m_142387830 {
-// Does nothing (an empty override or callback).
-void FUN_142387830()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387830
+void Stroker::GetMesh(unsigned int, TessMesh*) const
 {
 }
-}   // namespace f4m_142387830
+}
+}
 
 // @f4 0x142387840
-namespace f4m_142387840 {
-// Returns zero.
-int FUN_142387840() { return 0; }
-}   // namespace f4m_142387840
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387840
+unsigned int StrokeSorter::GetMeshCount() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387850
-namespace f4m_142387850 {
-// Returns zero.
-int FUN_142387850() { return 0; }
-}   // namespace f4m_142387850
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387850
+unsigned int Stroker::GetMeshCount() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387860
-namespace f4m_142387860 {
-// Returns zero.
-int FUN_142387860() { return 0; }
-}   // namespace f4m_142387860
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387860
+unsigned int StrokeSorter::GetMeshTriangleCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387870
-namespace f4m_142387870 {
-// Returns zero.
-int FUN_142387870() { return 0; }
-}   // namespace f4m_142387870
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387870
+unsigned int Stroker::GetMeshTriangleCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387880
-namespace f4m_142387880 {
-// Returns zero.
-int FUN_142387880() { return 0; }
-}   // namespace f4m_142387880
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387880
+unsigned int StrokeSorter::GetMeshVertexCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387890
-namespace f4m_142387890 {
-// Returns zero.
-int FUN_142387890() { return 0; }
-}   // namespace f4m_142387890
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387890
+unsigned int Stroker::GetMeshVertexCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x1423878a0
 namespace f4m_1423878a0 {
@@ -397,20 +433,24 @@ void* FUN_1423878c0(UnkObject* self) {
 }   // namespace f4m_1423878c0
 
 // @f4 0x1423878d0
-namespace f4m_1423878d0 {
-// Does nothing (an empty override or callback).
-void FUN_1423878d0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423878d0
+void StrokeSorter::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
-}   // namespace f4m_1423878d0
+}
+}
 
 // @f4 0x1423878e0
-namespace f4m_1423878e0 {
-// Does nothing (an empty override or callback).
-void FUN_1423878e0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423878e0
+void Stroker::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
-}   // namespace f4m_1423878e0
+}
+}
 
 // @f4 0x1423878f0
 namespace f4m_1423878f0 {
@@ -566,16 +606,26 @@ namespace Scaleform
 }   // namespace f4m_1423878f0
 
 // @f4 0x142387ad0
-namespace f4m_142387ad0 {
-// Returns zero.
-int FUN_142387ad0() { return 0; }
-}   // namespace f4m_142387ad0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387ad0
+unsigned int StrokeSorter::GetVertexCount() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387ae0
-namespace f4m_142387ae0 {
-// Returns zero.
-int FUN_142387ae0() { return 0; }
-}   // namespace f4m_142387ae0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387ae0
+unsigned int Stroker::GetVertexCount() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387af0
 namespace f4m_142387af0 {
@@ -635,16 +685,26 @@ Entry* Object::FUN_142387b20(uint64_t index)
 }   // namespace f4m_142387b20
 
 // @f4 0x142387b50
-namespace f4m_142387b50 {
-// Returns zero.
-int FUN_142387b50() { return 0; }
-}   // namespace f4m_142387b50
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387b50
+unsigned int StrokeSorter::GetVertices(TessMesh*, TessVertex*, unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387b60
-namespace f4m_142387b60 {
-// Returns zero.
-int FUN_142387b60() { return 0; }
-}   // namespace f4m_142387b60
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142387b60
+unsigned int Stroker::GetVertices(TessMesh*, TessVertex*, unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142387b70
 namespace f4m_142387b70 {

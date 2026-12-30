@@ -5,6 +5,11 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSShaderAccumulator.h"
+#include "ImageSpaceShaderParam.h"
+#include "NiAccumulator.h"
+#include "NiAlphaAccumulator.h"
+#include "NiBackToFrontAccumulator.h"
 
 // @f4 0x14282c0c0
 namespace f4m_14282c0c0 {
@@ -258,23 +263,16 @@ void FUN_14282c420(Container* container, int index, const Record* source)
 }   // namespace f4m_14282c420
 
 // @f4 0x14282c460
-namespace f4m_14282c460 {
-struct FUN_14282c460_Object
+// src: PC_PDB_2019 0x14282c460
+void ImageSpaceShaderParam::SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3)
 {
-    uint8_t unknown000[0x40];
-    float* values;
-};
-
-void FUN_14282c460(FUN_14282c460_Object* object, int index, float first, float second, float third, float fourth)
-{
-    int64_t offset = index * 4;
-    float* values = object->values;
-    values[offset] = first;
-    values[offset + 1] = second;
-    values[offset + 2] = third;
-    values[offset + 3] = fourth;
+    int64_t offset = aiIndex * 4;
+    float* values = pfPixelConstantGroup;
+    values[offset] = afVal0;
+    values[offset + 1] = afVal1;
+    values[offset + 2] = afVal2;
+    values[offset + 3] = afVal3;
 }
-}   // namespace f4m_14282c460
 
 // @f4 0x14282c4a0
 namespace f4m_14282c4a0 {
@@ -291,19 +289,13 @@ void FUN_14282c4a0(Object_14282c4a0* object, int32_t row, const void* source, in
 }   // namespace f4m_14282c4a0
 
 // @f4 0x14282c4d0
-namespace f4m_14282c4d0 {
-extern bool DAT_146721acb;
-struct Object_14282c4d0 {
-    char pad00[0xc];
-    bool enabled;  // 0C
-};
+extern bool DAT_146721acb;   // BSShaderManager::bSLIMode
 
-// Copies the global flag at 0x146721acb into the object's flag at +0xc.
-void FUN_14282c4d0(Object_14282c4d0* object)
+// src: PC_PDB_2019 0x14282c4d0
+void ImageSpaceShaderParam::SetBlurClearMode()
 {
-    object->enabled = DAT_146721acb != 0;
+    bClear = DAT_146721acb != false;
 }
-}   // namespace f4m_14282c4d0
 
 // @f4 0x14282c4e0
 namespace f4m_14282c4e0 {
@@ -877,17 +869,11 @@ BSShaderAccumulator::~BSShaderAccumulator() throw()
 }   // namespace f4m_14282cdd0
 
 // @f4 0x14282cec0
-namespace f4m_14282cec0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void FUN_14282cec0(UnkObject* self, void* value) {
-    self->unk10 = value;
+// src: PC_PDB_2019 0x14282cec0
+void BSShaderAccumulator::StartAccumulating(const NiCamera* apCamera)
+{
+    m_pkCamera = apCamera;
 }
-}   // namespace f4m_14282cec0
 
 // @f4 0x14282ced0
 namespace f4m_14282ced0 {

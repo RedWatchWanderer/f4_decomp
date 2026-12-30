@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <dxgiformat.h>
 #include <d3d11.h>
+#include "BSD3DResourceCreator.h"
 
 // @f4 0x141d370b0
 namespace f4m_141d370b0 {
@@ -952,14 +953,14 @@ unsigned char FUN_141d37f60(void* self, void* a2)
 }   // namespace f4m_141d37f60
 
 // @f4 0x141d37f70
-namespace f4m_141d37f70 {
-void FUN_141d37f70(uint64_t *destination, uint64_t first, uint64_t second,
-                   uint64_t third) {
-  destination[0] = first;
-  destination[1] = second;
-  destination[2] = third;
+// src: PC_PDB_2019 0x141d37f70
+void BSD3DResourceCreator::TextureCreationRequest::Setup(
+    BSGraphics::Texture* apTexture, D3D11_SUBRESOURCE_DATA* apSubResourceData, D3D11_TEXTURE2D_DESC* apDesc)
+{
+    pTexture = apTexture;
+    pSubResourceData = apSubResourceData;
+    pDesc = apDesc;
 }
-}   // namespace f4m_141d37f70
 
 // @f4 0x141d37f80
 namespace f4m_141d37f80 {

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hkDebugDisplayProcess.h"
 #include "havok_base.h"
 
 // @f4 0x1418ea000
@@ -1535,12 +1536,11 @@ void* FUN_1418ea8f0()
 }   // namespace f4m_1418ea8f0
 
 // @f4 0x1418ea900
-namespace f4m_1418ea900 {
-const char* FUN_1418ea900()
+// src: PC_PDB_2019 0x1418ea900
+const char* hkDebugDisplayProcess::getName()
 {
     return "Debug Display";
 }
-}   // namespace f4m_1418ea900
 
 // @f4 0x1418ea910
 namespace f4m_1418ea910 {

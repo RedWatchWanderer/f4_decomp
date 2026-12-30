@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Class.h"
+#include "Scaleform_GFx_AS3_Value.h"
 
 // @f4 0x1420ee050
 namespace f4m_1420ee050 {
@@ -580,12 +582,17 @@ ActionEntry const* ActionQueueIterator::getNext() // src: PC_PDB_2019 0x1420ee4c
 }   // namespace f4m_1420ee4c0
 
 // @f4 0x1420ee610
-namespace f4m_1420ee610 {
-void FUN_1420ee610(void*, unsigned* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420ee610
+void Class::lengthGet(long& result)
 {
-    *result = 1;
+    result = 1;
 }
-}   // namespace f4m_1420ee610
+}
+}
+}
 
 // @f4 0x1420ee620
 namespace f4m_1420ee620 {
@@ -610,15 +617,17 @@ void FUN_1420ee620(void* apArg1, int apArg2)
 }   // namespace f4m_1420ee620
 
 // @f4 0x1420ee680
-namespace f4m_1420ee680 {
-void FUN_1420812d0(void*, void*);
-void* FUN_1420aab10();
-
-void FUN_1420ee680(void*, void* object)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420ee680
+void Class::prototypeGet(Value& result)
 {
-    FUN_1420812d0(object, FUN_1420aab10());
+    result.Assign(&GetPrototype());
 }
-}   // namespace f4m_1420ee680
+}
+}
+}
 
 // @f4 0x1420ee870
 namespace f4m_1420ee870 {

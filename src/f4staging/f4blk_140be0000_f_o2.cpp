@@ -1,36 +1,27 @@
 // src/f4staging/f4blk_140be0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Inventory3DManager.h"
+#include "WorkshopMenu.h"
 
 
 // @f4 0x140befce0
-namespace f4m_140befce0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140befce0
+void WorkshopMenu::PreDisplay()
 {
-    uint8_t pad0[0x1b0];
-    unsigned char m8; // +0x8
-};
-
-void FUN_14128a520(void*);
-
-void FUN_140befce0(Object* apArg1)
-{
-    FUN_14128a520(&apArg1->m8);
+    _3DModelManager.Display();
 }
-}   // namespace f4m_140befce0
 
 // @f4 0x140befe30
-namespace f4m_140befe30 {
-void FUN_14020a7b0();
-
-void FUN_140befe30(void)
-{
-    FUN_14020a7b0();
-    return;
+namespace Workshop {
+void RequestExitWorkshop(bool aAllowReentry);
 }
-}   // namespace f4m_140befe30
+
+// src: PC_PDB_2019 0x140befe30
+void WorkshopMenu::CloseWorkshop(bool aAllowReentry)
+{
+    Workshop::RequestExitWorkshop(aAllowReentry);
+}
 
 // @f4 0x140befe40
 namespace f4m_140befe40 {

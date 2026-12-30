@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "AddCellGrassTask.h"
 
 // @f4 0x14010b240
 namespace f4m_14010b240 {
@@ -155,12 +156,10 @@ Entry_14010b270* Streamer_14010b270::PopMatchingEntry(const Entry_14010b270* apE
 }   // namespace f4m_14010b270
 
 // @f4 0x14010b3c0
-namespace f4m_14010b3c0 {
-// Does nothing (an empty override or callback).
-void FUN_14010b3c0()
+// src: PC_PDB_2019 0x14010b3c0
+void AddCellGrassTask::PostProcess()
 {
 }
-}   // namespace f4m_14010b3c0
 
 // @f4 0x14010b3d0
 namespace f4m_14010b3d0 {

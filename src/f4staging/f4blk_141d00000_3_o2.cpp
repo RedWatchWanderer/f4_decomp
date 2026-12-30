@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSShapeConstructor.h"
 
 // @f4 0x141d03010
 namespace f4m_141d03010 {
@@ -900,11 +901,9 @@ BSShapeConstructor::~BSShapeConstructor()
 }   // namespace f4m_141d03be0
 
 // @f4 0x141d03c00
-namespace f4m_141d03c00 {
-class BSShapeConstructor;
-
-bool FUN_141d03c00(const BSShapeConstructor*)
+// src: PC_PDB_2019 0x141d03c00
+bool BSShapeConstructor::CreateTriangleData(BSScrapArray<NiPoint3>&, BSScrapArray<NiColorA>&, BSScrapArray<unsigned short>&)
 {
     return false;
 }
-}   // namespace f4m_141d03c00
+

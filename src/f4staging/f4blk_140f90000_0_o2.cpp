@@ -3,42 +3,24 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "AnimationStreamSaveGame.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140f90050
-namespace f4m_140f90050 {
-extern "C" void FUN_140d09eb0(void* buffer, const void* data, unsigned int size,
-                              unsigned int count, int endianFlag);
-
-struct AnimationStreamSaveGame {
-    void* vtable;
-    void* apSaveGameBuffer;
-};
-
-char FUN_140f90050(AnimationStreamSaveGame* self, const void* arVector)  // AnimationStreamSaveGame::WriteImpl  // src: PDB 1.10.155
+// src: PC_PDB_2019 0x140f90050
+bool AnimationStreamSaveGame::WriteImpl(const hkVector4f& arVector)
 {
-    FUN_140d09eb0(self->apSaveGameBuffer, arVector, 16, 4, 0);
-    return 1;
-}
-}   // namespace f4m_140f90050
-
-// @f4 0x140f90080
-namespace f4m_140f90080 {
-// AnimationStreamSaveGame, virtual function slot 3 (src: RTTI). The real name of
-// this slot is not published, so the address placeholder is kept.
-class AnimationStreamSaveGame {
-public:
-    void* unk00;
-    void* unk08;
-};
-
-extern "C" void FUN_140d09eb0(void* a1, void* a2, unsigned int a3, unsigned int a4, unsigned int a5);
-
-bool FUN_140f90080(AnimationStreamSaveGame* self, void* arg)
-{
-    FUN_140d09eb0(self->unk08, arg, 16u, 4u, 0u);
+    apSaveGameBuffer->SaveDataEndian(&arVector, 16, 4, 0);
     return true;
 }
-}   // namespace f4m_140f90080
+
+// @f4 0x140f90080
+// src: PC_PDB_2019 0x140f90080
+bool AnimationStreamSaveGame::WriteImpl(const hkQuaternionf& arQuaternion)
+{
+    apSaveGameBuffer->SaveDataEndian(&arQuaternion, 16u, 4u, 0u);
+    return true;
+}
 
 // @f4 0x140f900b0
 namespace f4m_140f900b0 {
@@ -103,14 +85,11 @@ uint8_t FUN_140f90120(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_140f90120
 
 // @f4 0x140f90170
-namespace f4m_140f90170 {
-void FUN_140d09eb0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned int);
-
-void FUN_140f90170(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+// src: PC_PDB_2019 0x140f90170
+void BGSSaveGameBuffer::SaveData(const hkQuaternionf* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
 {
-	FUN_140d09eb0(auiArg0, auiArg1, auiArg2, 4, (unsigned int)auiArg3);
+    SaveDataEndian(apData, auiSize, 4, (unsigned int)aiUnusuedMetaDataArg);
 }
-}   // namespace f4m_140f90170
 
 // @f4 0x140f90250
 namespace f4m_140f90250 {
@@ -204,22 +183,26 @@ __int64 __fastcall FUN_140f90330(const EquippedWeapon* a1, const EquippedWeapon*
 }   // namespace f4m_140f90330
 
 // @f4 0x140f90670
-namespace f4m_140f90670 {
-// Always false (a trivial override).
-bool FUN_140f90670()
+class BGSSaveGameBuffer;
+
+namespace BGSAnimationSystemUtils {
+// src: PC_PDB_2019 0x140f90670
+bool GlobalSaveGame(BGSSaveGameBuffer*)
 {
     return false;
 }
-}   // namespace f4m_140f90670
+}
 
 // @f4 0x140f90680
-namespace f4m_140f90680 {
-// Always false (a trivial override).
-bool FUN_140f90680()
+class BGSLoadGameBuffer;
+
+namespace BGSAnimationSystemUtils {
+// src: PC_PDB_2019 0x140f90680
+bool GlobalLoadGame(BGSLoadGameBuffer*)
 {
     return false;
 }
-}   // namespace f4m_140f90680
+}
 
 // @f4 0x140f90850
 namespace f4m_140f90850 {

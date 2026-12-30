@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclBoneSpaceMeshMeshDeformOperator.h"
 #include "havok_base.h"
 
 // @f4 0x141f7f020
@@ -54,14 +55,10 @@ uint8_t* FUN_141f7f020(Object* object, uint8_t* result, Array* array)
 }   // namespace f4m_141f7f020
 
 // @f4 0x141f7f070
-namespace f4m_141f7f070 {
-class hclBoneSpaceMeshMeshDeformOperator;
-
-// src: RTTI (slot 8 of hclBoneSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141f7f070(hclBoneSpaceMeshMeshDeformOperator* object)
+// src: PC_PDB_2019 0x141f7f070
+void hclBoneSpaceMeshMeshDeformOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141f7f070
 
 // @f4 0x141f7f080
 namespace f4m_141f7f080 {

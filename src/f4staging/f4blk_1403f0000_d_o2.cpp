@@ -6,8 +6,18 @@
 
 // @f4 0x1403fd140
 namespace f4m_1403fd140 {
-// Does nothing (an empty override or callback).
-void FUN_1403fd140()
+enum BIPED_OBJECT : int;
+
+class TESObjectREFR
+{
+public:
+    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);   // slot 116 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x1403fd140
+void TESObjectREFR::UnequipArmorFromSlot(BIPED_OBJECT, bool)
 {
 }
 }   // namespace f4m_1403fd140

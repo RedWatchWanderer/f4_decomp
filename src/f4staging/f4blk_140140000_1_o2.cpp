@@ -5,14 +5,13 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "BGSKeywordForm.h"
 
 // @f4 0x1401412d0
-namespace f4m_1401412d0 {
-// Does nothing (an empty override or callback).
-void FUN_1401412d0()
+// src: PC_PDB_2019 0x1401412d0
+void BGSKeywordForm::InitComponent(TESForm* apOwner)
 {
 }
-}   // namespace f4m_1401412d0
 
 // @f4 0x1401412e0
 namespace f4m_1401412e0 {

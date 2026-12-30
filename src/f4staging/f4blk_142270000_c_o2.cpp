@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_Text_Paragraph.h"
 
 // @f4 0x14227c720
 namespace f4m_14227c720 {
@@ -710,37 +711,26 @@ void* FUN_14227cb40(void* apArg1, void* apArg2)
 }   // namespace f4m_14227cb40
 
 // @f4 0x14227cbf0
-namespace f4m_14227cbf0 {
-// src: reasoned (peek: the slice holds data and length; report the remainder and point past the used run.
-//              lengths are the pack's declared unsigned __int64, which is why the guard is jae, not jge)
-
-struct Slice
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14227cbf0
+const wchar_t* Paragraph::CharactersIterator::GetRemainingTextPtr(unsigned __int64* plen) const
 {
-    wchar_t* m_data;     // +0x00
-    uint64_t m_len;      // +0x08
-};
-
-struct Holder
-{
-    uint8_t  pad00[0x30];
-    Slice*   m_slice;    // +0x30
-    uint64_t m_count;    // +0x38
-};
-
-wchar_t const* FUN_14227cbf0(Holder const* self, uint64_t* out)
-{
-    if (self->m_slice == 0 || self->m_count >= self->m_slice->m_len)
+    if (pText == NULL || CurTextIndex >= pText->Size)
     {
-        *out = 0;
-        return 0;
+        *plen = NULL;
+        return NULL;
     }
 
-    if (out)
-        *out = self->m_slice->m_len - self->m_count;
+    if (plen)
+        *plen = pText->Size - CurTextIndex;
 
-    return self->m_slice->m_data + self->m_count;
+    return pText->pText + CurTextIndex;
 }
-}   // namespace f4m_14227cbf0
+}
+}
+}
 
 // @f4 0x14227cc30
 namespace f4m_14227cc30 {
@@ -835,23 +825,17 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::FUN_14227cc60()
 }   // namespace f4m_14227cc60
 
 // @f4 0x14227cc70
-namespace f4m_14227cc70 {
-struct Record_14227cc70
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14227cc70
+unsigned __int64 Paragraph::GetStartIndex() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 value;
-};
-unsigned __int64 FUN_14227cc70(const Record_14227cc70* record)
-{
-    return record->value;
+    return StartIndex;
 }
-}   // namespace f4m_14227cc70
+}
+}
+}
 
 // @f4 0x14227cc80
 namespace f4m_14227cc80 {

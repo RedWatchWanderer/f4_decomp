@@ -3,6 +3,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_MovieDataDef.h"
+#include "Scaleform_GFx_PlaceObject2Tag.h"
+#include "Scaleform_GFx_RemoveObject2Tag.h"
+#include "Scaleform_GFx_ShapeDataBase.h"
 
 // @f4 0x142135030
 namespace f4m_142135030 {
@@ -1344,25 +1349,34 @@ void FUN_1421357f0(Object_1421357f0* array, void* value, uint32_t third, uint32_
 }   // namespace f4m_1421357f0
 
 // @f4 0x1421358b0
-namespace f4m_1421358b0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421358b0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421358b0
+void ExecuteTag::AddToTimelineSnapshot(TimelineSnapshot*, unsigned int)
+{
 }
-}   // namespace f4m_1421358b0
+}
+}
 
 // @f4 0x142135990
-namespace f4m_142135990 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142135990() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142135990
+void ShapeDataBase::BindResourcesInStyles(const ResourceBinding&)
+{
 }
-}   // namespace f4m_142135990
+}
+}
 
 // @f4 0x1421359a0
-namespace f4m_1421359a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421359a0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421359a0
+void RemoveObject2Tag::CheckEventHandlers(void** pse, Scaleform::ArrayLH<SwfEvent*,260,Scaleform::ArrayDefaultPolicy>* pevts)
+{
 }
-}   // namespace f4m_1421359a0
+}
+}
 
 // @f4 0x1421359b0
 namespace f4m_1421359b0 {
@@ -1582,21 +1596,25 @@ void ConstructorMov<Render::TextureGlyph>::DestructArray(Render::TextureGlyph* p
 }   // namespace f4m_142135c30
 
 // @f4 0x142135ca0
-namespace f4m_142135ca0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142135ca0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142135ca0
+void ExecuteTag::Execute(DisplayObjContainer* m)
+{
 }
-}   // namespace f4m_142135ca0
+}
+}
 
 // @f4 0x142135cb0
-namespace f4m_142135cb0 {
-void FUN_142315df0(void*, void*, unsigned char);
-
-void FUN_142135cb0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142135cb0
+void PlaceObject2Tag::Execute(DisplayObjContainer* m)
 {
-    FUN_142315df0(apArg1, apArg2, 6);
+    ExecuteBase(m, 6);
 }
-}   // namespace f4m_142135cb0
+}
+}
 
 // @f4 0x142135cc0
 namespace f4m_142135cc0 {
@@ -2017,14 +2035,15 @@ int FUN_142135fd0(Object* apArg1)
 }   // namespace f4m_142135fd0
 
 // @f4 0x142135fe0
-namespace f4m_142135fe0 {
-// GetFileAttributesA() const: FileAttributes (unsigned int) lives at byte
-// offset 0xd0 of Scaleform::GFx::MovieDataDef::LoadTaskData (PC_PDB_2019).
-unsigned int FUN_142135fe0(const unsigned char *data)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142135fe0
+unsigned int MovieDataDef::LoadTaskData::GetFileAttributesA() const
 {
-    return *reinterpret_cast<const unsigned int *>(data + 0xd0);
+    return FileAttributes;
 }
-}   // namespace f4m_142135fe0
+}
+}
 
 // @f4 0x142135ff0
 namespace f4m_142135ff0 {

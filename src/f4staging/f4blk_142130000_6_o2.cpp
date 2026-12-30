@@ -4,6 +4,16 @@
 #include <stdarg.h>
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_ConstShapeWithStyles.h"
+#include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_GFxInitImportActions.h"
+#include "Scaleform_GFx_GFxPlaceObjectBase.h"
+#include "Scaleform_GFx_LoadProcess.h"
+#include "Scaleform_GFx_PlaceObject2Tag.h"
+#include "Scaleform_GFx_PlaceObject3Tag.h"
+#include "Scaleform_GFx_RemoveObject2Tag.h"
+#include "Scaleform_Render_JPEG_ExtraData.h"
+#include "Scaleform_Render_JPEG_TablesHeader.h"
 
 // @f4 0x142136000
 namespace f4m_142136000 {
@@ -244,18 +254,15 @@ Scaleform::GFx::Stream* FUN_142136160(Scaleform::GFx::LoadProcess* object)
 }   // namespace f4m_142136160
 
 // @f4 0x142136180
-namespace f4m_142136180 {
-struct Obj_142136180
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142136180
+unsigned int ConstShapeWithStyles::GetStrokeStyleCount() const
 {
-    char pad[44];
-    int f;
-};
-
-int FUN_142136180(Obj_142136180* p)
-{
-    return p->f;
+    return StrokeStylesNum;
 }
-}   // namespace f4m_142136180
+}
+}
 
 // @f4 0x142136190
 namespace f4m_142136190 {
@@ -362,13 +369,15 @@ void* FUN_142136200(Object* apArg1)
 }   // namespace f4m_142136200
 
 // @f4 0x142136270
-namespace f4m_142136270 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142136270()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142136270
+bool ExecuteTag::IsActionTag() const
 {
     return false;
 }
-}   // namespace f4m_142136270
+}
+}
 
 // @f4 0x142136280
 namespace f4m_142136280 {
@@ -424,31 +433,37 @@ bool Scaleform::GFx::ResourceHandle::IsIndex() const
 }   // namespace f4m_142136290
 
 // @f4 0x1421362a0
-namespace f4m_1421362a0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421362a0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421362a0
+bool ExecuteTag::IsInitImportActionsTag() const
 {
     return false;
 }
-}   // namespace f4m_1421362a0
+}
+}
 
 // @f4 0x1421362b0
-namespace f4m_1421362b0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421362b0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421362b0
+bool GFxInitImportActions::IsInitImportActionsTag() const
 {
     return true;
 }
-}   // namespace f4m_1421362b0
+}
+}
 
 // @f4 0x1421362c0
-namespace f4m_1421362c0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421362c0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421362c0
+bool LoadProcess::IsLoadingImageData() const
 {
     return true;
 }
-}   // namespace f4m_1421362c0
+}
+}
 
 // @f4 0x1421362d0
 namespace f4m_1421362d0 {
@@ -496,40 +511,52 @@ bool FUN_142136310()
 }   // namespace f4m_142136310
 
 // @f4 0x142136320
-namespace f4m_142136320 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142136320()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142136320
+bool ExecuteTag::IsRemoveTag() const
 {
     return false;
 }
-}   // namespace f4m_142136320
+}
+}
 
 // @f4 0x142136330
-namespace f4m_142136330 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142136330()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142136330
+bool RemoveObject2Tag::IsRemoveTag() const
 {
     return true;
 }
-}   // namespace f4m_142136330
+}
+}
 
 // @f4 0x142136340
-namespace f4m_142136340 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142136340()
+namespace Scaleform {
+namespace Render {
+namespace JPEG {
+// src: PC_PDB_2019 0x142136340
+bool ExtraData::IsTableHeader() const
 {
     return false;
 }
-}   // namespace f4m_142136340
+}
+}
+}
 
 // @f4 0x142136350
-namespace f4m_142136350 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_142136350()
+namespace Scaleform {
+namespace Render {
+namespace JPEG {
+// src: PC_PDB_2019 0x142136350
+bool TablesHeader::IsTableHeader() const
 {
     return true;
 }
-}   // namespace f4m_142136350
+}
+}
+}
 
 // @f4 0x142136360
 namespace f4m_142136360 {
@@ -847,18 +874,26 @@ template void LogBase<LoadProcess>::LogWarning(const char* pfmt, ...) const;
 }   // namespace f4m_142136430
 
 // @f4 0x1421364c0
-namespace f4m_1421364c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421364c0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421364c0
+void PlaceObject2Tag::ProcessEventHandlers(
+    GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata, unsigned char version)
+{
 }
-}   // namespace f4m_1421364c0
+}
+}
 
 // @f4 0x1421364d0
-namespace f4m_1421364d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421364d0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421364d0
+void PlaceObject3Tag::ProcessEventHandlers(
+    GFxPlaceObjectBase::UnpackedData& data, StreamContext& sc, const unsigned char* prawdata)
+{
 }
-}   // namespace f4m_1421364d0
+}
+}
 
 // @f4 0x1421364e0
 namespace f4m_1421364e0 {

@@ -1132,34 +1132,68 @@ unsigned int Scaleform::GFx::IMECandidateListStyle::GetFontSize() const
 
 // @f4 0x142412ac0
 namespace f4m_142412ac0 {
-struct Object;
-struct Type1_2d0;
-struct Type2_10;
+namespace Scaleform {
+class MemoryHeap;
+}
 
-struct Object
+namespace Scaleform {
+namespace GFx {
+class MovieImpl;
+
+class ASMovieRootBase
 {
-	char pad00[0x2d0];
-	Type1_2d0* p2d0;
+public:
+    virtual ~ASMovieRootBase();
+
+    char pad08[0x8];
+    MovieImpl* pMovieImpl;   // 0x10
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class MovieRoot : public Scaleform::GFx::ASMovieRootBase
+{
+};
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class MovieImpl
+{
+public:
+    virtual ~MovieImpl();
+
+    char pad08[0x38];
+    Scaleform::MemoryHeap* pHeap;   // 0x40
+};
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class ASVM
+{
+public:
+    virtual ~ASVM();
+    Scaleform::MemoryHeap* GetHeap() const;
+
+    char pad08[0x2c8];
+    MovieRoot* pMovieRoot;   // 0x2D0
 };
 
-struct Type1_2d0
+// src: PC_PDB_2019 0x142412ac0
+Scaleform::MemoryHeap* ASVM::GetHeap() const
 {
-	char pad00[0x10];
-	Type2_10* p10;
-};
-
-struct Type2_10
-{
-	char pad00[0x40];
-	unsigned __int64 u40;
-};
-
-
-
-unsigned __int64 FUN_142412ac0(Object* apThis)
-{
-
-	return apThis->p2d0->p10->u40;
+    return pMovieRoot->pMovieImpl->pHeap;
+}
+}
+}
 }
 }   // namespace f4m_142412ac0
 
@@ -1175,22 +1209,52 @@ void* FUN_142412ad0(Obj* self) { return self->m_value; }
 
 // @f4 0x142412ae0
 namespace f4m_142412ae0 {
-struct Obj {
-    char m_pad[0x98];
-    int m_value;
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit
+{
+public:
+    virtual ~EditorKit();
+    unsigned long GetInactiveSelectionBackgroundColor() const;
+
+    char pad08[0x90];
+    unsigned long InactiveSelectionBkColor;   // 0x98
 };
 
-int FUN_142412ae0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x142412ae0
+unsigned long EditorKit::GetInactiveSelectionBackgroundColor() const
+{
+    return InactiveSelectionBkColor;
+}
+}
+}
+}
 }   // namespace f4m_142412ae0
 
 // @f4 0x142412af0
 namespace f4m_142412af0 {
-struct Obj {
-    char m_pad[0x9c];
-    int m_value;
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit
+{
+public:
+    virtual ~EditorKit();
+    unsigned long GetInactiveSelectionTextColor() const;
+
+    char pad08[0x94];
+    unsigned long InactiveSelectionTextColor;   // 0x9C
 };
 
-int FUN_142412af0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x142412af0
+unsigned long EditorKit::GetInactiveSelectionTextColor() const
+{
+    return InactiveSelectionTextColor;
+}
+}
+}
+}
 }   // namespace f4m_142412af0
 
 // @f4 0x142412b00

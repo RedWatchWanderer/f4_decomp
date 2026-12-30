@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <algorithm>
+#include "hkOArchive.h"
 
 // @f4 0x1417c5180
 namespace f4m_1417c5180 {
@@ -693,74 +694,53 @@ void FUN_1417c5aa0(void* owner, float value)
 }   // namespace f4m_1417c5aa0
 
 // @f4 0x1417c5ad0
-namespace f4m_1417c5ad0 {
-void FUN_1417c5ca0(void* owner, double* value, int count, int flags);
-
-void FUN_1417c5ad0(void* owner, double value)
+// src: PC_PDB_2019 0x1417c5ad0
+void hkOArchive::writeDouble64(double d)
 {
-    FUN_1417c5ca0(owner, &value, 8, 1);
+    writeArrayGeneric(&d, 8, 1);
 }
-}   // namespace f4m_1417c5ad0
 
 // @f4 0x1417c5b60
-namespace f4m_1417c5b60 {
-void FUN_1417c5ca0(void*, void*, int, int);
-
-void FUN_1417c5b60(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1417c5b60
+void hkOArchive::writeArray16u(const unsigned short* array, int nelem)
 {
-    FUN_1417c5ca0(apArg1, apArg2, 2, apArg3);
+    writeArrayGeneric(array, 2, nelem);
 }
-}   // namespace f4m_1417c5b60
 
 // @f4 0x1417c5b80
-namespace f4m_1417c5b80 {
-void FUN_1417c5ca0(void*, void*, int, int);
-
-void FUN_1417c5b80(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1417c5b80
+void hkOArchive::writeArray32(const int* array, int nelem)
 {
-    FUN_1417c5ca0(apArg1, apArg2, 4, apArg3);
+    writeArrayGeneric(array, 4, nelem);
 }
-}   // namespace f4m_1417c5b80
 
 // @f4 0x1417c5ba0
-namespace f4m_1417c5ba0 {
-void FUN_1417c5ca0(void*, void*, int, int);
-
-void FUN_1417c5ba0(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1417c5ba0
+void hkOArchive::writeArray32u(const unsigned int* array, int nelem)
 {
-    FUN_1417c5ca0(apArg1, apArg2, 4, apArg3);
+    writeArrayGeneric(array, 4, nelem);
 }
-}   // namespace f4m_1417c5ba0
 
 // @f4 0x1417c5bc0
-namespace f4m_1417c5bc0 {
-void FUN_1417c5ca0(void*, void*, int, int);
-
-void FUN_1417c5bc0(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1417c5bc0
+void hkOArchive::writeArray64(const __int64* array, int nelem)
 {
-    FUN_1417c5ca0(apArg1, apArg2, 8, apArg3);
+    writeArrayGeneric(array, 8, nelem);
 }
-}   // namespace f4m_1417c5bc0
 
 // @f4 0x1417c5be0
-namespace f4m_1417c5be0 {
-void FUN_1417c5ca0(void*, void*, int, int);
-
-void FUN_1417c5be0(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1417c5be0
+void hkOArchive::writeArray64u(const unsigned __int64* array, int nelem)
 {
-    FUN_1417c5ca0(apArg1, apArg2, 8, apArg3);
+    writeArrayGeneric(array, 8, nelem);
 }
-}   // namespace f4m_1417c5be0
 
 // @f4 0x1417c5c00
-namespace f4m_1417c5c00 {
-void FUN_1417c5ca0(void*, void*, int, int);
-
-void FUN_1417c5c00(void* apArg1, void* apArg2, int apArg3)
+// src: PC_PDB_2019 0x1417c5c00
+void hkOArchive::writeArrayFloat32(const float* array, int nelem)
 {
-    FUN_1417c5ca0(apArg1, apArg2, 4, apArg3);
+    writeArrayGeneric(array, 4, nelem);
 }
-}   // namespace f4m_1417c5c00
 
 // @f4 0x1417c5c20
 namespace f4m_1417c5c20 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_ArrayBase.h"
 
 // @f4 0x142251010
 namespace f4m_142251010 {
@@ -1104,17 +1105,17 @@ uint64_t FUN_142251c20(const void* self) {
 }   // namespace f4m_142251c20
 
 // @f4 0x142251c30
-namespace f4m_142251c30 {
-struct Record_142251c30
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x142251c30
+bool ArrayBase::GetFixed() const
 {
-    unsigned __int64 unk00;
-    unsigned char value;
-};
-unsigned char FUN_142251c30(const Record_142251c30* record)
-{
-    return record->value;
+    return Fixed;
 }
-}   // namespace f4m_142251c30
+}
+}
+}
 
 // @f4 0x142251c40
 namespace f4m_142251c40 {

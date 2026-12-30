@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSEffectShaderData.h"
+#include "EffectShaderData.h"
+#include "NiColorA.h"
+#include "TESEffectShader.h"
 
 // @f4 0x140313020
 namespace f4m_140313020 {
@@ -132,43 +136,25 @@ unsigned int FUN_140313250(C* self)
 }   // namespace f4m_140313250
 
 // @f4 0x140313260
-namespace f4m_140313260 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140313260 {
-    uint8_t unknown0[80];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140313260(Owner_140313260* p) { return p->value; }
-}   // namespace f4m_140313260
+// src: PC_PDB_2019 0x140313260
+_D3DBLEND TESEffectShader::GetTextureBlendModeSource() const
+{
+    return Data.eTextureBlendModeSource;
+}
 
 // @f4 0x140313270
-namespace f4m_140313270 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140313270 {
-    uint8_t unknown0[88];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140313270(Owner_140313270* p) { return p->value; }
-}   // namespace f4m_140313270
+// src: PC_PDB_2019 0x140313270
+_D3DCMPFUNC TESEffectShader::GetTextureZTestFunction() const
+{
+    return Data.eTextureZTestFunction;
+}
 
 // @f4 0x140313280
-namespace f4m_140313280 {
-// TESEffectShader::IsFlagSet  // src: PDB 1.10.155
-struct TESEffectShader
+// src: PC_PDB_2019 0x140313280
+bool TESEffectShader::IsFlagSet(TESEffectShader::Flags aeFlag) const
 {
-    char pad_0x00[0xE8];
-    unsigned int uiFlags;
-};
-
-bool __fastcall FUN_140313280(TESEffectShader *a_this, unsigned int aeFlag)
-{
-    return (aeFlag & a_this->uiFlags) != 0;
+    return (aeFlag & Data.uiFlags) != 0;
 }
-}   // namespace f4m_140313280
 
 // @f4 0x140313290
 namespace f4m_140313290 {
@@ -180,63 +166,25 @@ float NiMax(float a_first, float a_second)
 }   // namespace f4m_140313290
 
 // @f4 0x1403132b0
-namespace f4m_1403132b0 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
-};
-
-void* FUN_1403132b0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1403132b0
+// src: PC_PDB_2019 0x1403132b0
+BGSSoundDescriptorForm* TESEffectShader::QAmbientSound() const
+{
+    return Data.pAmbientSound;
+}
 
 // @f4 0x1403132c0
-namespace f4m_1403132c0 {
-// Stand-in for the object this getter reads.
-struct ValueHolderC0
+// src: PC_PDB_2019 0x1403132c0
+float BSEffectShaderData::QBaseFillAlpha() const
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
-    uint64_t unk28; // 28
-    uint64_t unk30; // 30
-    uint64_t unk38; // 38
-    uint64_t unk40; // 40
-    uint64_t unk48; // 48
-    float unk50;    // 50
-};
-
-float FUN_1403132c0(ValueHolderC0* holder)
-{
-    return holder->unk50;
+    return fBaseFillAlpha;
 }
-}   // namespace f4m_1403132c0
 
 // @f4 0x1403132d0
-namespace f4m_1403132d0 {
-// Stand-in for the object this getter reads.
-struct ValueHolder
+// src: PC_PDB_2019 0x1403132d0
+float BSEffectShaderData::QBaseRimAlpha() const
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
-    uint64_t unk28; // 28
-    uint64_t unk30; // 30
-    uint64_t unk38; // 38
-    uint64_t unk40; // 40
-    uint64_t unk48; // 48
-    float unk50;    // 50
-    float unk54;    // 54
-};
-
-float FUN_1403132d0(ValueHolder* holder)
-{
-    return holder->unk54;
+    return fBaseRimAlpha;
 }
-}   // namespace f4m_1403132d0
 
 // @f4 0x1403132e0
 namespace f4m_1403132e0 {
@@ -251,66 +199,25 @@ void* FUN_1403132e0(UnkObject* self) {
 }   // namespace f4m_1403132e0
 
 // @f4 0x1403132f0
-namespace f4m_1403132f0 {
-// Stand-in for the object this getter reads.
-struct ValueHolderF0
+// src: PC_PDB_2019 0x1403132f0
+float BSEffectShaderData::QUOffset() const
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
-    uint64_t unk28; // 28
-    uint64_t unk30; // 30
-    uint64_t unk38; // 38
-    uint64_t unk40; // 40
-    uint64_t unk48; // 48
-    float unk50;    // 50
-    float unk54;    // 54
-    float unk58;    // 58
-};
-
-float FUN_1403132f0(ValueHolderF0* holder)
-{
-    return holder->unk58;
+    return fUOffset;
 }
-}   // namespace f4m_1403132f0
 
 // @f4 0x140313300
-namespace f4m_140313300 {
-// Stand-in for the object this getter reads.
-struct ValueHolder00
+// src: PC_PDB_2019 0x140313300
+float BSEffectShaderData::QVOffset() const
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
-    uint64_t unk28; // 28
-    uint64_t unk30; // 30
-    uint64_t unk38; // 38
-    uint64_t unk40; // 40
-    uint64_t unk48; // 48
-    uint64_t unk50; // 50
-    float unk58;    // 58
-    float unk5c;    // 5C
-};
-
-float FUN_140313300(ValueHolder00* holder)
-{
-    return holder->unk5c;
+    return fVOffset;
 }
-}   // namespace f4m_140313300
 
 // @f4 0x140313310
-namespace f4m_140313310 {
-struct Obj {
-    char m_pad[0x83];
-    unsigned char m_value;
-};
-
-void FUN_140313310(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140313310
+// src: PC_PDB_2019 0x140313310
+void BSEffectShaderData::SetAlpha(bool abAlpha)
+{
+    bAlpha = abAlpha;
+}
 
 // @f4 0x140313320
 namespace f4m_140313320 {
@@ -337,87 +244,39 @@ void FUN_140313330(Owner_140313330* p, int value) { p->value = value; }
 }   // namespace f4m_140313330
 
 // @f4 0x140313340
-namespace f4m_140313340 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140313340 {
-    uint8_t unknown0[124];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140313340(Owner_140313340* p, bool value) { p->value = value; }
-}   // namespace f4m_140313340
+// src: PC_PDB_2019 0x140313340
+void BSEffectShaderData::SetAlphaTestRef(unsigned int auiRef)
+{
+    ucAlphaTestRef = auiRef;
+}
 
 // @f4 0x140313350
-namespace f4m_140313350 {
-// FUN_140313350: float setter at offset 0x50.
-// src: reasoned â€” movss setter shape.
-struct Self140313350 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    float value;
-};
-void FUN_140313350(Self140313350* self, float v) { self->value = v; }
-}   // namespace f4m_140313350
+// src: PC_PDB_2019 0x140313350
+void BSEffectShaderData::SetBaseFillAlpha(float afAlpha)
+{
+    fBaseFillAlpha = afAlpha;
+}
 
 // @f4 0x140313360
-namespace f4m_140313360 {
-// FUN_140313360: float setter at offset 0x4c.
-// src: reasoned â€” movss setter shape.
-struct Self140313360 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    int pad48;
-    float value;
-};
-void FUN_140313360(Self140313360* self, float v) { self->value = v; }
-}   // namespace f4m_140313360
+// src: PC_PDB_2019 0x140313360
+void BSEffectShaderData::SetBaseFillScale(float afBaseFillScale)
+{
+    fBaseFillScale = afBaseFillScale;
+}
 
 // @f4 0x140313370
-namespace f4m_140313370 {
-// FUN_140313370: float setter at offset 0x54.
-// src: reasoned â€” movss setter shape.
-struct Self140313370 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    int pad50;
-    float value;
-};
-void FUN_140313370(Self140313370* self, float v) { self->value = v; }
-}   // namespace f4m_140313370
+// src: PC_PDB_2019 0x140313370
+void BSEffectShaderData::SetBaseRimAlpha(float afAlpha)
+{
+    fBaseRimAlpha = afAlpha;
+}
 
 // @f4 0x140313380
-namespace f4m_140313380 {
-struct Obj {
-    char m_pad[0x80];
-    unsigned char m_value;
-};
-
-void FUN_140313380(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140313380
+// src: PC_PDB_2019 0x140313380
+void BSEffectShaderData::SetBaseTextureProjectedUVs(bool abProjected)
+{
+    bBaseTextureProjectedUVs = abProjected;
+}
 
 // @f4 0x140313390
 namespace f4m_140313390 {
@@ -465,124 +324,60 @@ extern "C" void FUN_140313390(RefObject* rcx, RefObject* rdx)
 }   // namespace f4m_140313390
 
 // @f4 0x1403133c0
-namespace f4m_1403133c0 {
-// FUN_1403133c0: float setter at offset 0x6c.
-// src: reasoned â€” movss setter shape.
-struct Self1403133c0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    void* f58;
-    void* f60;
-    int pad68;
-    float value;
-};
-void FUN_1403133c0(Self1403133c0* self, float v) { self->value = v; }
-}   // namespace f4m_1403133c0
+// src: PC_PDB_2019 0x1403133c0
+void BSEffectShaderData::SetBoundDiameter(float afBoundDiameter)
+{
+    fBoundDiameter = afBoundDiameter;
+}
 
 // @f4 0x1403133d0
-namespace f4m_1403133d0 {
-// FUN_1403133d0: float setter at offset 0x68.
-// src: reasoned â€” movss setter shape.
-struct Self1403133d0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    void* f58;
-    void* f60;
-    float value;
-};
-void FUN_1403133d0(Self1403133d0* self, float v) { self->value = v; }
-}   // namespace f4m_1403133d0
+// src: PC_PDB_2019 0x1403133d0
+void BSEffectShaderData::SetEdgeExponent(float afEdgeExponent)
+{
+    fEdgeExponent = afEdgeExponent;
+}
 
 // @f4 0x1403133e0
-namespace f4m_1403133e0 {
-// FUN_1403133e0: float setter at offset 0x38.
-// src: reasoned â€” movss setter shape.
-struct Self1403133e0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    float value;
-};
-void FUN_1403133e0(Self1403133e0* self, float v) { self->value = v; }
-}   // namespace f4m_1403133e0
+// src: PC_PDB_2019 0x1403133e0
+void BSEffectShaderData::SetFillAlpha(float afAlpha)
+{
+    FillColor.a = afAlpha;
+}
 
 // @f4 0x1403133f0
-namespace f4m_1403133f0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1403133f0 {
-    uint8_t unknown0[126];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_1403133f0(Owner_1403133f0* p, bool value) { p->value = value; }
-}   // namespace f4m_1403133f0
+// src: PC_PDB_2019 0x1403133f0
+void BSEffectShaderData::SetGrayscaleToAlpha(bool abGrayscaleToAlpha)
+{
+    bGrayscaleToAlpha = abGrayscaleToAlpha;
+}
 
 // @f4 0x140313400
-namespace f4m_140313400 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140313400 {
-    uint8_t unknown0[125];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140313400(Owner_140313400* p, bool value) { p->value = value; }
-}   // namespace f4m_140313400
+// src: PC_PDB_2019 0x140313400
+void BSEffectShaderData::SetGrayscaleToColor(bool abGrayscaleToColor)
+{
+    bGrayscaleToColor = abGrayscaleToColor;
+}
 
 // @f4 0x140313410
-namespace f4m_140313410 {
-struct Obj {
-    char m_pad[0x81];
-    unsigned char m_value;
-};
-
-void FUN_140313410(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140313410
+// src: PC_PDB_2019 0x140313410
+void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(bool abIgnore)
+{
+    bIgnoreBaseGeomTexAlpha = abIgnore;
+}
 
 // @f4 0x140313420
-namespace f4m_140313420 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140313420 {
-    uint8_t unknown0[127];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140313420(Owner_140313420* p, bool value) { p->value = value; }
-}   // namespace f4m_140313420
+// src: PC_PDB_2019 0x140313420
+void BSEffectShaderData::SetIgnoreTextureAlpha(bool abIgnore)
+{
+    bIgnoreTextureAlpha = abIgnore;
+}
 
 // @f4 0x140313430
-namespace f4m_140313430 {
-struct Obj {
-    char m_pad[0x82];
-    unsigned char m_value;
-};
-
-void FUN_140313430(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140313430
+// src: PC_PDB_2019 0x140313430
+void BSEffectShaderData::SetLighting(bool abLit)
+{
+    bLighting = abLit;
+}
 
 // @f4 0x140313440
 namespace f4m_140313440 {
@@ -616,23 +411,11 @@ void Holder::FUN_140313440(RefObject* other)
 }   // namespace f4m_140313440
 
 // @f4 0x140313470
-namespace f4m_140313470 {
-// FUN_140313470: float setter at offset 0x48.
-// src: reasoned â€” movss setter shape.
-struct Self140313470 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    float value;
-};
-void FUN_140313470(Self140313470* self, float v) { self->value = v; }
-}   // namespace f4m_140313470
+// src: PC_PDB_2019 0x140313470
+void BSEffectShaderData::SetRimAlpha(float afAlpha)
+{
+    RimColor.a = afAlpha;
+}
 
 // @f4 0x140313480
 namespace f4m_140313480 {
@@ -646,105 +429,39 @@ void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src)
 }   // namespace f4m_140313480
 
 // @f4 0x1403134a0
-namespace f4m_1403134a0 {
-// FUN_1403134a0: float setter at offset 0x58.
-// src: reasoned â€” movss setter shape.
-struct Self1403134a0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    float value;
-};
-void FUN_1403134a0(Self1403134a0* self, float v) { self->value = v; }
-}   // namespace f4m_1403134a0
+// src: PC_PDB_2019 0x1403134a0
+void BSEffectShaderData::SetUOffset(float afOffset)
+{
+    fUOffset = afOffset;
+}
 
 // @f4 0x1403134b0
-namespace f4m_1403134b0 {
-// FUN_1403134b0: float setter at offset 0x60.
-// src: reasoned â€” movss setter shape.
-struct Self1403134b0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    void* f58;
-    float value;
-};
-void FUN_1403134b0(Self1403134b0* self, float v) { self->value = v; }
-}   // namespace f4m_1403134b0
+// src: PC_PDB_2019 0x1403134b0
+void BSEffectShaderData::SetUScale(float afScale)
+{
+    fUScale = afScale;
+}
 
 // @f4 0x1403134c0
-namespace f4m_1403134c0 {
-// FUN_1403134c0: float setter at offset 0x5c.
-// src: reasoned â€” movss setter shape.
-struct Self1403134c0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    int pad58;
-    float value;
-};
-void FUN_1403134c0(Self1403134c0* self, float v) { self->value = v; }
-}   // namespace f4m_1403134c0
+// src: PC_PDB_2019 0x1403134c0
+void BSEffectShaderData::SetVOffset(float afOffset)
+{
+    fVOffset = afOffset;
+}
 
 // @f4 0x1403134d0
-namespace f4m_1403134d0 {
-struct ObjectWithFloat64 {
-  void *unk00;
-  void *unk08;
-  void *unk10;
-  void *unk18;
-  void *unk20;
-  void *unk28;
-  void *unk30;
-  void *unk38;
-  void *unk40;
-  void *unk48;
-  void *unk50;
-  void *unk58;
-  uint32_t unk60;
-  float value64;
-};
-
-void FUN_1403134d0(ObjectWithFloat64 *object, float value) {
-  object->value64 = value;
+// src: PC_PDB_2019 0x1403134d0
+void BSEffectShaderData::SetVScale(float afScale)
+{
+    fVScale = afScale;
 }
-}   // namespace f4m_1403134d0
 
 // @f4 0x1403134e0
-namespace f4m_1403134e0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1403134e0 {
-    uint8_t unknown0[120];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_1403134e0(Owner_1403134e0* p, int value) { p->value = value; }
-}   // namespace f4m_1403134e0
+// src: PC_PDB_2019 0x1403134e0
+void BSEffectShaderData::SetZTestFunc(BSGraphics::DepthStencilDepthMode aeTest)
+{
+    eZTestFunc = aeTest;
+}
 
 // @f4 0x1403134f0
 namespace f4m_1403134f0 {

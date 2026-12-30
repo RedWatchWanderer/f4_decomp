@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <cstdint>
+#include "hkSkinnedRefMeshShape.h"
 
 // @f4 0x141f631c0
 namespace f4m_141f631c0 {
@@ -401,18 +402,16 @@ int BGSActionData::FUN_141f638e0() {
 }   // namespace f4m_141f638e0
 
 // @f4 0x141f638f0
-namespace f4m_141f638f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f638f0() {
+// src: PC_PDB_2019 0x141f638f0
+void hkSkinnedRefMeshShape::lockSection(int sectionIndex, unsigned char accessFlags, hkMeshSection& sectionOut) const
+{
 }
-}   // namespace f4m_141f638f0
 
 // @f4 0x141f63900
-namespace f4m_141f63900 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f63900() {
+// src: PC_PDB_2019 0x141f63900
+void hkSkinnedRefMeshShape::unlockSection(const hkMeshSection& section) const
+{
 }
-}   // namespace f4m_141f63900
 
 // @f4 0x141f63910
 namespace f4m_141f63910 {
@@ -463,14 +462,13 @@ void FUN_141f63920(Object* apArg1)
 }   // namespace f4m_141f63920
 
 // @f4 0x141f63930
-namespace f4m_141f63930 {
-extern unsigned char DAT_14656df00[];
+extern const hkClass DAT_14656df00;   // hkSkinnedRefMeshShapeClass
 
-void* FUN_141f63930()
+// src: PC_PDB_2019 0x141f63930
+const hkClass* hkSkinnedRefMeshShape::getClassType() const
 {
-    return DAT_14656df00;
+    return &DAT_14656df00;
 }
-}   // namespace f4m_141f63930
 
 // @f4 0x141f63940
 namespace f4m_141f63940 {

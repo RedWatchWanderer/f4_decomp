@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_MouseState.h"
+#include "Scaleform_Render_Font.h"
 
 // @f4 0x142100000
 namespace f4m_142100000 {
@@ -489,19 +492,15 @@ void* Owner::FUN_142100500()
 }   // namespace f4m_142100500
 
 // @f4 0x142100520
-namespace f4m_142100520 {
-struct Object_142100520
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142100520
+unsigned int MouseState::GetCursorType() const
 {
-    uint8_t unk00[0x44];
-    uint32_t value; // 0x44
-};
-
-// Returns the 32-bit field at offset 0x44.
-uint32_t FUN_142100520(const Object_142100520* object)
-{
-    return object->value;
+    return CursorType;
 }
-}   // namespace f4m_142100520
+}
+}
 
 // @f4 0x142100530
 namespace f4m_142100530 {
@@ -514,19 +513,15 @@ void* FUN_142100530(void* self, void* a2)
 }   // namespace f4m_142100530
 
 // @f4 0x142100540
-namespace f4m_142100540 {
-struct Object_142100540
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142100540
+int DisplayObjectBase::GetDepth() const
 {
-    uint8_t unk00[0x2C];
-    uint32_t value; // 0x2C
-};
-
-// Returns the 32-bit field at offset 0x2C.
-uint32_t FUN_142100540(const Object_142100540* object)
-{
-    return object->value;
+    return Depth;
 }
-}   // namespace f4m_142100540
+}
+}
 
 // @f4 0x142100550
 namespace f4m_142100550 {
@@ -790,19 +785,15 @@ void* FUN_142100790(void* self, void* a2)
 }   // namespace f4m_142100790
 
 // @f4 0x1421007a0
-namespace f4m_1421007a0 {
-struct Object_1421007a0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421007a0
+unsigned int Font::GetFontFlags() const
 {
-    uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
-};
-
-// Returns the 32-bit field at offset 0x1C.
-uint32_t FUN_1421007a0(const Object_1421007a0* object)
-{
-    return object->value;
+    return Flags;
 }
-}   // namespace f4m_1421007a0
+}
+}
 
 // @f4 0x1421007b0
 namespace f4m_1421007b0 {

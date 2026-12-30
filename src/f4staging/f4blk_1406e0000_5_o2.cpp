@@ -6,6 +6,7 @@
 #include <atomic>
 #include <stdint.h>
 #include <new>
+#include "BGSProcedureHover.h"
 
 // @f4 0x1406e5000
 namespace f4m_1406e5000 {
@@ -502,14 +503,11 @@ uint64_t FUN_1406e53c0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_1406e53c0
 
 // @f4 0x1406e5440
-namespace f4m_1406e5440 {
-class BGSProcedureHover;
-
-bool FUN_1406e5440(const BGSProcedureHover*)
+// src: PC_PDB_2019 0x1406e5440
+bool BGSProcedureHover::GetContinueWhenDone() const
 {
     return true;
 }
-}   // namespace f4m_1406e5440
 
 // @f4 0x1406e5450
 namespace f4m_1406e5450 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142450000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_MaskEffect.h"
+#include "Scaleform_Render_MatrixPoolImpl_HMatrix.h"
 
 
 // @f4 0x142450310
@@ -295,26 +297,16 @@ bool FUN_1424504c0(void* param_rcx)
 }   // namespace f4m_1424504c0
 
 // @f4 0x142450ae0
-namespace f4m_142450ae0 {
-struct Sub_142450ae0 {
-    char data[8];
-};
-
-struct Obj_142450ae0 {
-    char pad[0xd8];
-    int value;
-    char pad2[4];
-    Sub_142450ae0 sub;
-};
-
-void FUN_14233faf0(Sub_142450ae0* sub, void* arg);
-
-bool FUN_142450ae0(Obj_142450ae0* self, int expected, void* arg)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142450ae0
+bool MaskEffect::UpdateMatrix(MaskEffectState mes, Matrix2x4<float> const& areaMatrix)
 {
-    FUN_14233faf0(&self->sub, arg);
-    return expected != self->value;
+    BoundsMatrix.SetMatrix2D(areaMatrix);
+    return mes != MES;
 }
-}   // namespace f4m_142450ae0
+}
+}
 
 // @f4 0x142450b20
 namespace f4m_142450b20 {

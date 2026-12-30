@@ -334,42 +334,51 @@ void BSPointerHandleHazardBSUntypedPointerHandle215Array::FUN_140c5e480()
 
 // @f4 0x140c5e4f0
 namespace f4m_140c5e4f0 {
-// The array halves' destructors.  src: BSTArray.h note
-void FUN_141b10fc0(BSTArrayBase* base);
-void FUN_141b11250(BSTArrayHeapAllocator* allocator);
+// src: PC_PDB_2019 0x140c5e4f0
 
-// A BSTArray: the heap block, then the count.  src: modding community (BSTArray layout)
+// src: PC_PDB_2019 0x141b10fc0
+void BSTArrayBase_dtor(BSTArrayBase* apThis);
+// src: PC_PDB_2019 0x141b11250
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apThis);
+
+// A BSTArray: the heap block, then the count.
 struct HeapArray {
     BSTArrayHeapAllocator heap;
     BSTArrayBase base;
 
-    // Frees the block and tears both halves down.
     void Destroy()
     {
         if (heap.data) {
             heap.Deallocate();
             base.size = 0;
         }
-        FUN_141b10fc0(&base);
-        FUN_141b11250(&heap);
+        BSTArrayBase_dtor(&base);
+        BSTArrayHeapAllocator_dtor(&heap);
     }
 };
 
-// An object whose array sits at +0xb0.  src: reasoned name
-struct ArrayOwner {
-    char unknown000[0xb0];
-    HeapArray array;
-
-    void FUN_140c5e4f0();
+// src: RTTI (ActiveEffect)
+class ActiveEffect
+{
+public:
+    ~ActiveEffect();
 };
 
-void FUN_140c4e550(ArrayOwner* owner);
-
-// Tears the array down, then runs the base teardown.
-void ArrayOwner::FUN_140c5e4f0()
+// src: RTTI (GuideEffect)
+class GuideEffect
 {
-    array.Destroy();
-    FUN_140c4e550(this);
+public:
+    ~GuideEffect();
+
+    unsigned char unknown000[0x98];
+    unsigned char unknown098[0x18];
+    HeapArray hazardsA; // 0xB0
+};
+
+GuideEffect::~GuideEffect()
+{
+    hazardsA.Destroy();
+    ((ActiveEffect*)this)->~ActiveEffect();
 }
 }   // namespace f4m_140c5e4f0
 
@@ -533,32 +542,44 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::AddUninitialized()
 
 // @f4 0x140c5e880
 namespace f4m_140c5e880 {
-struct Object;
+class Actor;
 
-struct Object
-{
-	unsigned __int64 u0;
+class MagicTarget {
+public:
+    // src: PC_PDB_2019 0x140c6cc60
+    Actor* GetTargetAsActor();
 };
 
-extern unsigned __int64 DAT_1459d6fd0;
-unsigned __int64 FUN_140c6cc60(unsigned __int64);
+struct ActiveEffectFactory {
+    struct CheckTargetArgs {
+        MagicTarget* pTarget; // 00
+    };
+};
 
-unsigned char FUN_140c5e880(Object* apThis)
+extern const void* const DAT_1459d6fd0;
+
+class GuideEffect {
+public:
+    // src: PC_PDB_2019 0x140c5e880
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs);
+};
+
+// src: PC_PDB_2019 0x140c5e880
+bool GuideEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 {
-	unsigned __int64 v0 = apThis->u0;
-	if (v0)
-	{
-	unsigned __int64 r0 = FUN_140c6cc60(v0);
-	unsigned __int64 v1 = r0;
-	if (v1)
-	{
-	if (v1 == DAT_1459d6fd0)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
+    MagicTarget* v0 = arArgs.pTarget;
+    if (v0)
+    {
+        Actor* ptargetActor = v0->GetTargetAsActor();
+        if (ptargetActor)
+        {
+            if ((const void*)ptargetActor == DAT_1459d6fd0)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 }   // namespace f4m_140c5e880
 

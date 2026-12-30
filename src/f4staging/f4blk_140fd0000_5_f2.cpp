@@ -7,69 +7,105 @@
 
 // @f4 0x140fd53b0
 namespace f4m_140fd53b0 {
-struct ProjectilePoint {
+
+class NiPoint3 {
+public:
     float x, y, z;
-    ProjectilePoint& operator=(const ProjectilePoint& rhs) {
+    NiPoint3& operator=(const NiPoint3& rhs) {
         x = rhs.x; y = rhs.y; z = rhs.z;
         return *this;
     }
 };
-struct __declspec(align(16)) RotationRow {
+
+struct NiPoint4Struct {
     float x, y, z, w;
-    RotationRow() {}
-    RotationRow(const RotationRow& v) { _mm_store_ps(&x, _mm_load_ps(&v.x)); }
-    RotationRow& operator=(const RotationRow& rhs) {
-        x = rhs.x; y = rhs.y; z = rhs.z; w = rhs.w;
+};
+
+class __declspec(align(16)) NiPoint4 {
+public:
+    NiPoint4Struct v;
+    NiPoint4() {}
+    NiPoint4(const NiPoint4& rhs) { _mm_store_ps(&v.x, _mm_load_ps(&rhs.v.x)); }
+    NiPoint4& operator=(const NiPoint4& rhs) {
+        v.x = rhs.v.x; v.y = rhs.v.y; v.z = rhs.v.z; v.w = rhs.v.w;
         return *this;
     }
 };
-struct __declspec(align(16)) ProjectileRotation {
-    RotationRow first, second, third;
-    ProjectileRotation() {}
-    ProjectileRotation(const ProjectileRotation& v) : first(v.first), second(v.second), third(v.third) {}
-    void FUN_141b92840(float yaw, float pitch, float roll);
-    bool FUN_141b926f0(float& yaw, float& pitch, float& roll) const;
+
+class NiMatrix3 {
+public:
+    NiPoint4 m_pEntry[3];
+    NiMatrix3() {}
+    NiMatrix3(const NiMatrix3& v) {
+        _mm_store_ps(&m_pEntry[0].v.x, _mm_load_ps(&v.m_pEntry[0].v.x));
+        _mm_store_ps(&m_pEntry[1].v.x, _mm_load_ps(&v.m_pEntry[1].v.x));
+        _mm_store_ps(&m_pEntry[2].v.x, _mm_load_ps(&v.m_pEntry[2].v.x));
+    }
+    void FromEulerAnglesZXY(float fZAngle, float fXAngle, float fYAngle);
+    bool ToEulerAnglesZXY(float& rfZAngle, float& rfXAngle, float& rfYAngle) const;
 };
-struct ProjectileNode {
-    char objectState[0x30];
-    ProjectileRotation rotation;
-    ProjectilePoint position;
+
+class NiTransform {
+public:
+    NiMatrix3 m_Rotate;    // 0x00
+    NiPoint3 m_Translate;  // 0x30
 };
-struct Projectile;
-struct ProjectileMethods {
-    void (*other[140])();
-    ProjectileNode* (*getNode)(Projectile*);
+
+class NiAVObject {
+public:
+    char pad00[0x30];
+    NiTransform m_kLocal;  // 0x30
 };
-struct Projectile {
-    ProjectileMethods* methods;
-    char formData[0xb8];
-    ProjectilePoint angles;
-    unsigned rotationState;
-    ProjectilePoint position;
-    char flightState[0xa4];
-    ProjectilePoint movementDirection;
-    char impactData[0xd4];
-    unsigned __int64 flags;
-    bool adjustsElevation() const { return ((flags >> 6) & 1) != 0; }
+
+struct OBJ_REFR {
+    NiPoint3 Angle;        // 0x00
+    unsigned pad0c;        // 0x0c
+    NiPoint3 Location;     // 0x10
 };
+
+class Projectile;
+
+struct ProjectileVtbl {
+    void (*slot[140])();
+    NiAVObject* (*Get3D)(Projectile*);
+};
+
+class Projectile {
+public:
+    ProjectileVtbl* vtbl;
+    char pad08[0xb8];
+    OBJ_REFR data;                 // 0xc0
+    char padDC[0xa4];              // 0xdc
+    NiPoint3 MovementDirection;    // 0x180
+    char pad18c[0xd4];             // 0x18c
+    unsigned __int64 uiFlags;      // 0x260
+    bool IsReorient() const { return ((uiFlags >> 6) & 1) != 0; }
+
+protected:
+    void Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientation, NiAVObject* ap3D);
+};
+
 extern const float DAT_1437b2e60;
-void FUN_140fd53b0(Projectile* projectile, bool rotate, bool elevate, ProjectileNode* node) {
-    if (!node) node = projectile->methods->getNode(projectile);
-    if (node) {
-        node->position = projectile->position;
-        if (rotate) {
-            ProjectileRotation rotation;
-            rotation.FUN_141b92840(projectile->angles.z, projectile->angles.x, projectile->angles.y);
-            node->rotation = rotation;
+
+// src: PC_PDB_2019 0x140fd53b0
+void Projectile::Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientation, NiAVObject* ap3D)
+{
+    if (!ap3D) ap3D = vtbl->Get3D(this);
+    if (ap3D) {
+        ap3D->m_kLocal.m_Translate = data.Location;
+        if (abSyncRotation) {
+            NiMatrix3 rot;
+            rot.FromEulerAnglesZXY(data.Angle.z, data.Angle.x, data.Angle.y);
+            ap3D->m_kLocal.m_Rotate = rot;
         }
-        if (elevate && projectile->adjustsElevation()) {
-            ProjectileRotation rotation = node->rotation;
-            float yaw, pitch, roll;
-            rotation.FUN_141b926f0(yaw, pitch, roll);
-            float sine = projectile->movementDirection.z;
-            pitch = -(sine > -1.0f ? (sine < 1.0f ? asinf(sine) : DAT_1437b2e60) : -DAT_1437b2e60);
-            rotation.FUN_141b92840(yaw, pitch, roll);
-            node->rotation = rotation;
+        if (abDoArcReorientation && IsReorient()) {
+            NiMatrix3 rot = ap3D->m_kLocal.m_Rotate;
+            float fz, fx, fy;
+            rot.ToEulerAnglesZXY(fz, fx, fy);
+            float sine = MovementDirection.z;
+            fx = -(sine > -1.0f ? (sine < 1.0f ? asinf(sine) : DAT_1437b2e60) : -DAT_1437b2e60);
+            rot.FromEulerAnglesZXY(fz, fx, fy);
+            ap3D->m_kLocal.m_Rotate = rot;
         }
     }
 }

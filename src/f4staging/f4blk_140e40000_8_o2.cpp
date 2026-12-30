@@ -168,33 +168,43 @@ void Object_140e48380::FUN_140e48380(float a_value)
 
 // @f4 0x140e483a0
 namespace f4m_140e483a0 {
-struct Target
+class NiPoint3
 {
-    uint8_t unknown000[0x520];
-    uint32_t unknown520;
-    uint32_t unknown524;
-    uint32_t unknown528;
-    uint8_t unknown52c[0xc];
-    uint32_t unknown538;
+public:
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
 };
 
-struct Source
+struct HighProcessData
 {
-    uint8_t unknown000[0x10];
-    Target* target;
+    char pad00[0x520];
+    NiPoint3 nipAnimationDelta;   // 0x520
+    char pad52C[0xc];
+    float fAnimationUpdateDeltaTime;   // 0x538
 };
 
-bool FUN_140e483a0(Source* source, uint32_t* valuesOut, uint32_t* extraOut)
+class AIProcess
 {
-    if (source->target != nullptr)
+public:
+    bool GetAnimationGraphDelta(NiPoint3& arAnimDelta, float& arfTimeDelta) const;
+
+    char pad00[0x10];
+    HighProcessData* pHigh;   // 0x10
+};
+
+// src: PC_PDB_2019 0x140e483a0
+bool AIProcess::GetAnimationGraphDelta(NiPoint3& arAnimDelta, float& arfTimeDelta) const
+{
+    if (pHigh != NULL)
     {
-        Target* target = source->target;
-        valuesOut[0] = target->unknown520;
-        valuesOut[1] = target->unknown524;
-        valuesOut[2] = target->unknown528;
-        *extraOut = source->target->unknown538;
+        HighProcessData* target = pHigh;
+        arAnimDelta.x = target->nipAnimationDelta.x;
+        arAnimDelta.y = target->nipAnimationDelta.y;
+        arAnimDelta.z = target->nipAnimationDelta.z;
+        arfTimeDelta = pHigh->fAnimationUpdateDeltaTime;
     }
-    return source->target != nullptr;
+    return pHigh != NULL;
 }
 }   // namespace f4m_140e483a0
 

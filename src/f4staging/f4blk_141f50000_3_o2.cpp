@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbRadialSelectorGenerator.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -74,20 +75,32 @@ void* FUN_141f53110(Object* apArg1)
 
 // @f4 0x141f534e0
 namespace f4m_141f534e0 {
-struct Object;
+class hkbContext;
 
-struct Object
+class hkBool
 {
-    uint8_t pad0[0xac];
-    unsigned char mac; // +0xac
+public:
+    char m_bool;   // 0x0
 };
 
-void FUN_141f53e20(Object*);
-
-void FUN_141f534e0(Object* apArg1)
+class hkbRadialSelectorGenerator
 {
-    apArg1->mac = 0;
-    FUN_141f53e20(apArg1);
+public:
+    virtual ~hkbRadialSelectorGenerator();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
+private:
+    void chooseBestPair();
+
+public:
+    char pad08[0xa4];
+    hkBool m_hasSetLocalTime;   // 0xAC
+};
+
+// src: PC_PDB_2019 0x141f534e0
+void hkbRadialSelectorGenerator::activate(const hkbContext& context)
+{
+    m_hasSetLocalTime.m_bool = 0;
+    chooseBestPair();
 }
 }   // namespace f4m_141f534e0
 
@@ -347,21 +360,11 @@ void hkbRadialSelectorGenerator::generate(const hkbContext& context, const hkbGe
 }   // namespace f4m_141f539c0
 
 // @f4 0x141f53a10
-namespace f4m_141f53a10 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141f53a10
+bool hkbRadialSelectorGenerator::canRecycleOutput() const
 {
-    uint8_t pad0[0xa4];
-    int ma4; // +0xa4
-};
-
-
-bool FUN_141f53a10(Object* apArg1)
-{
-    return (apArg1->ma4 != -1);
+    return (m_currentEndpointIndex != -1);
 }
-}   // namespace f4m_141f53a10
 
 // @f4 0x141f53a30
 namespace f4m_141f53a30 {

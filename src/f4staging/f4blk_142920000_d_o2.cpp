@@ -8,18 +8,22 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
+#include "BSAwardsSystemUtility.h"
+#include "BSCacheDriveSystemUtility.h"
+#include "BSDiscBootSystemUtility.h"
+#include "BSGameStreamUtility.h"
+#include "BSMsgDialogSystemUtility.h"
+#include "BSSysInfoSystemUtility.h"
 
 // @f4 0x14292d030
-namespace f4m_14292d030 {
-// Values up to 5 stay; 8 stays; everything else becomes 1.
-int32_t FUN_14292d030(int32_t value)
+// src: PC_PDB_2019 0x14292d030
+BSSysInfoSystemUtility::LANGUAGE BSSysInfoSystemUtility::GetEFIGSLanguage(BSSysInfoSystemUtility::LANGUAGE aLang)
 {
-    if (value > 5 && value != 8) {
-        value = 1;
+    if (aLang > 5 && aLang != BSSysInfoSystemUtility::LANGUAGE_JAPANESE) {
+        aLang = BSSysInfoSystemUtility::LANGUAGE_ENGLISH;
     }
-    return value;
+    return aLang;
 }
-}   // namespace f4m_14292d030
 
 // @f4 0x14292d050
 namespace f4m_14292d050 {
@@ -69,22 +73,16 @@ void* BSSysInfoSystemUtility::FUN_14292d070(unsigned int flags)
 }   // namespace f4m_14292d070
 
 // @f4 0x14292d0c0
-namespace f4m_14292d0c0 {
-class BSSysInfoSystemUtility;
-
-void FUN_14292d0c0(BSSysInfoSystemUtility*)
+// src: PC_PDB_2019 0x14292d0c0
+void BSSysInfoSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_14292d0c0
 
 // @f4 0x14292d0d0
-namespace f4m_14292d0d0 {
-class BSSysInfoSystemUtility;
-
-void FUN_14292d0d0(BSSysInfoSystemUtility*)
+// src: PC_PDB_2019 0x14292d0d0
+void BSSysInfoSystemUtility::DoInitialize()
 {
 }
-}   // namespace f4m_14292d0d0
 
 // @f4 0x14292d0e0
 namespace f4m_14292d0e0 {
@@ -241,14 +239,11 @@ void BSAwardsSystemUtility::DoUnlockAward(int id)
 }   // namespace f4m_14292d260
 
 // @f4 0x14292d270
-namespace f4m_14292d270 {
-class BSAwardsSystemUtility;
-
-bool FUN_14292d270(const BSAwardsSystemUtility*)
+// src: PC_PDB_2019 0x14292d270
+bool BSAwardsSystemUtility::DoGetUltimateAwardEarned() const
 {
     return false;
 }
-}   // namespace f4m_14292d270
 
 // @f4 0x14292d280
 namespace f4m_14292d280 {
@@ -426,31 +421,22 @@ void* BSCacheDriveSystemUtility::FUN_14292d3f0(unsigned int flags)
 }   // namespace f4m_14292d3f0
 
 // @f4 0x14292d440
-namespace f4m_14292d440 {
-class BSCacheDriveSystemUtility;
-
-void FUN_14292d440(BSCacheDriveSystemUtility*)
+// src: PC_PDB_2019 0x14292d440
+void BSCacheDriveSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_14292d440
 
 // @f4 0x14292d450
-namespace f4m_14292d450 {
-class BSCacheDriveSystemUtility;
-
-void FUN_14292d450(BSCacheDriveSystemUtility*)
+// src: PC_PDB_2019 0x14292d450
+void BSCacheDriveSystemUtility::DoFlush()
 {
 }
-}   // namespace f4m_14292d450
 
 // @f4 0x14292d460
-namespace f4m_14292d460 {
-class BSCacheDriveSystemUtility;
-
-void FUN_14292d460(BSCacheDriveSystemUtility*)
+// src: PC_PDB_2019 0x14292d460
+void BSCacheDriveSystemUtility::DoInitialize()
 {
 }
-}   // namespace f4m_14292d460
 
 // @f4 0x14292d470
 namespace f4m_14292d470 {
@@ -651,14 +637,11 @@ void FUN_14292d730(void* self)
 }   // namespace f4m_14292d730
 
 // @f4 0x14292d750
-namespace f4m_14292d750 {
-class BSGameStreamUtility;
-
-bool FUN_14292d750(const BSGameStreamUtility*)
+// src: PC_PDB_2019 0x14292d750
+bool BSGameStreamUtility::IsChunkInstalled(unsigned int aChunkId)
 {
     return true;
 }
-}   // namespace f4m_14292d750
 
 // @f4 0x14292d760
 namespace f4m_14292d760 {
@@ -688,23 +671,19 @@ void FUN_14292d760(Object* apThis, unsigned char auiArg1, void*, void*, unsigned
 }   // namespace f4m_14292d760
 
 // @f4 0x14292d790
-namespace f4m_14292d790 {
-class BSGameStreamUtility;
-
-void FUN_14292d790(BSGameStreamUtility*)
+// src: PC_PDB_2019 0x14292d790
+void BSGameStreamUtility::doDestroy()
 {
 }
-}   // namespace f4m_14292d790
 
 // @f4 0x14292d7a0
-namespace f4m_14292d7a0 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_14292d7a0()
+// src: PC_PDB_2019 0x14292d7a0
+float BSGameStreamUtility::doGetInstallProgress()
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_14292d7a0
 
 // @f4 0x14292d7b0
 namespace f4m_14292d7b0 {
@@ -800,50 +779,37 @@ void* BSMsgDialogSystemUtility::FUN_14292d820(unsigned int flags)
 }   // namespace f4m_14292d820
 
 // @f4 0x14292d870
-namespace f4m_14292d870 {
-class BSMsgDialogSystemUtility;
-
-void FUN_14292d870(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d870
+void BSMsgDialogSystemUtility::DisplayMessage(const char*, unsigned int)
 {
 }
-}   // namespace f4m_14292d870
 
 // @f4 0x14292d880
-namespace f4m_14292d880 {
-class BSMsgDialogSystemUtility;
-
-void FUN_14292d880(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d880
+void BSMsgDialogSystemUtility::IncrementProgressBar(unsigned int, unsigned int)
 {
 }
-}   // namespace f4m_14292d880
 
 // @f4 0x14292d890
-namespace f4m_14292d890 {
-class BSMsgDialogSystemUtility;
-
-void FUN_14292d890(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d890
+void BSMsgDialogSystemUtility::ResetProgressBar(unsigned int)
 {
 }
-}   // namespace f4m_14292d890
 
 // @f4 0x14292d8a0
-namespace f4m_14292d8a0 {
-class BSMsgDialogSystemUtility;
-
-int FUN_14292d8a0(const BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d8a0
+BSMsgDialogSystemUtility::USER_RESPONSE BSMsgDialogSystemUtility::RunDialog(
+    const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE,
+    unsigned int auiNumProgressBars)
 {
-    return 0;
+    return BSMsgDialogSystemUtility::USER_RESPONSE_NONE;
 }
-}   // namespace f4m_14292d8a0
 
 // @f4 0x14292d8b0
-namespace f4m_14292d8b0 {
-class BSMsgDialogSystemUtility;
-
-void FUN_14292d8b0(BSMsgDialogSystemUtility*)
+// src: PC_PDB_2019 0x14292d8b0
+void BSMsgDialogSystemUtility::SetProgressBarText(unsigned int, const char*)
 {
 }
-}   // namespace f4m_14292d8b0
 
 // @f4 0x14292d8c0
 namespace f4m_14292d8c0 {
@@ -898,13 +864,10 @@ void BSDiscBootSystemUtility::FUN_14292d8e0(const char* apcDefaultTitleID,
 }   // namespace f4m_14292d8e0
 
 // @f4 0x14292d970
-namespace f4m_14292d970 {
-class BSDiscBootSystemUtility;
-
-void FUN_14292d970(BSDiscBootSystemUtility*)
+// src: PC_PDB_2019 0x14292d970
+void BSDiscBootSystemUtility::Destroy()
 {
 }
-}   // namespace f4m_14292d970
 
 // @f4 0x14292d980
 namespace f4m_14292d980 {

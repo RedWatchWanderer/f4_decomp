@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <cstddef>
+#include "hkClass.h"
 
 // @f4 0x1414ff0a0
 namespace f4m_1414ff0a0 {
@@ -226,16 +227,11 @@ bool hkClass::FUN_1414ff3c0(const hkClass* other) const
 }   // namespace f4m_1414ff3c0
 
 // @f4 0x1414ff420
-namespace f4m_1414ff420 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_1414ff420(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1414ff420
+const hkClass* hkClass::getParent() const
+{
+    return m_parent;
 }
-}   // namespace f4m_1414ff420
 
 // @f4 0x1414ff430
 namespace f4m_1414ff430 {
@@ -295,52 +291,30 @@ extern "C" uint8_t* FUN_1414ff470(void* a, uint8_t* out, void* b)
 }   // namespace f4m_1414ff470
 
 // @f4 0x1414ff500
-namespace f4m_1414ff500 {
-// src: reasoned layout: a chain of nodes linked at +8, each counting at +0x14
-struct Node_1414ff500 {
-    void* unk00;            // 00
-    Node_1414ff500* next;   // 08
-    int unk10;              // 10
-    int count;              // 14
-};
-
-// src: reasoned; sums the +0x14 counts of the node and every node after it. Name unknown.
-int FUN_1414ff500(const Node_1414ff500* node)
+// src: PC_PDB_2019 0x1414ff500
+int hkClass::getNumInterfaces() const
 {
-    const Node_1414ff500* n = node->next;
-    int total = node->count;
-    for (; n; n = n->next) {
-        total += n->count;
+    const hkClass* n = m_parent;
+    int total = m_numImplementedInterfaces;
+    for (; n; n = n->m_parent) {
+        total += n->m_numImplementedInterfaces;
     }
     return total;
 }
-}   // namespace f4m_1414ff500
 
 // @f4 0x1414ff530
-namespace f4m_1414ff530 {
-// src: reasoned; a stub that reports no value.
-int FUN_1414ff530()
+// src: PC_PDB_2019 0x1414ff530
+const hkClass* hkClass::getDeclaredInterface(int i) const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1414ff530
 
 // @f4 0x1414ff540
-namespace f4m_1414ff540 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1414ff540
+int hkClass::getNumDeclaredInterfaces() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-};
-int FUN_1414ff540(const UnknownRecord* record)
-{
-    return record->unk14;
+    return m_numImplementedInterfaces;
 }
-}   // namespace f4m_1414ff540
 
 // @f4 0x1414ff550
 namespace f4m_1414ff550 {
@@ -417,27 +391,16 @@ extern "C" void* FUN_1414ff5c0(void* self, void* key)
 }   // namespace f4m_1414ff5c0
 
 // @f4 0x1414ff640
-namespace f4m_1414ff640 {
-// src: reasoned layout: a chain of nodes linked at +8, each counting at +0x20
-struct Node_1414ff640 {
-    void* unk00;            // 00
-    Node_1414ff640* next;   // 08
-    void* unk10;            // 10
-    void* unk18;            // 18
-    int count;              // 20
-};
-
-// src: reasoned; sums the +0x20 counts of the node and every node after it. Name unknown.
-int FUN_1414ff640(const Node_1414ff640* node)
+// src: PC_PDB_2019 0x1414ff640
+int hkClass::getNumEnums() const
 {
-    const Node_1414ff640* n = node->next;
-    int total = node->count;
-    for (; n; n = n->next) {
-        total += n->count;
+    const hkClass* n = m_parent;
+    int total = m_numDeclaredEnums;
+    for (; n; n = n->m_parent) {
+        total += n->m_numDeclaredEnums;
     }
     return total;
 }
-}   // namespace f4m_1414ff640
 
 // @f4 0x1414ff670
 namespace f4m_1414ff670 {
@@ -484,24 +447,11 @@ extern "C" void* FUN_1414ff690(void* self, void* key)
 }   // namespace f4m_1414ff690
 
 // @f4 0x1414ff710
-namespace f4m_1414ff710 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1414ff710
+int hkClass::getNumDeclaredEnums() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-};
-int FUN_1414ff710(const UnknownRecord* record)
-{
-    return record->unk20;
+    return m_numDeclaredEnums;
 }
-}   // namespace f4m_1414ff710
 
 // @f4 0x1414ff720
 namespace f4m_1414ff720 {
@@ -621,29 +571,16 @@ extern "C" int FUN_1414ff8a0(void* self, void* key)
 }   // namespace f4m_1414ff8a0
 
 // @f4 0x1414ff920
-namespace f4m_1414ff920 {
-// src: reasoned layout: a chain of nodes linked at +8, each counting at +0x30
-struct Node_1414ff920 {
-    void* unk00;            // 00
-    Node_1414ff920* next;   // 08
-    void* unk10;            // 10
-    void* unk18;            // 18
-    void* unk20;            // 20
-    void* unk28;            // 28
-    int count;              // 30
-};
-
-// src: reasoned; sums the +0x30 counts of the node and every node after it. Name unknown.
-int FUN_1414ff920(const Node_1414ff920* node)
+// src: PC_PDB_2019 0x1414ff920
+int hkClass::getNumMembers() const
 {
-    const Node_1414ff920* n = node->next;
-    int total = node->count;
-    for (; n; n = n->next) {
-        total += n->count;
+    const hkClass* n = m_parent;
+    int total = m_numDeclaredMembers;
+    for (; n; n = n->m_parent) {
+        total += n->m_numDeclaredMembers;
     }
     return total;
 }
-}   // namespace f4m_1414ff920
 
 // @f4 0x1414ff950
 namespace f4m_1414ff950 {
@@ -715,59 +652,25 @@ extern "C" int FUN_1414ff9f0(void* self, void* key)
 }   // namespace f4m_1414ff9f0
 
 // @f4 0x1414ffa70
-namespace f4m_1414ffa70 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1414ffa70
+int hkClass::getNumDeclaredMembers() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-};
-int FUN_1414ffa70(const UnknownRecord* record)
-{
-    return record->unk30;
+    return m_numDeclaredMembers;
 }
-}   // namespace f4m_1414ffa70
 
 // @f4 0x1414ffa80
-namespace f4m_1414ffa80 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1414ffa80
+int hkClass::getObjectSize() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-};
-int FUN_1414ffa80(const UnknownRecord* record)
-{
-    return record->unk10;
+    return m_objectSize;
 }
-}   // namespace f4m_1414ffa80
 
 // @f4 0x1414ffa90
-namespace f4m_1414ffa90 {
-struct Object_1414ffa90
+// src: PC_PDB_2019 0x1414ffa90
+void hkClass::setObjectSize(int size)
 {
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
-};
-
-// Sets the 32-bit field at offset 0x10.
-void FUN_1414ffa90(Object_1414ffa90* object, uint32_t value)
-{
-    object->value = value;
+    m_objectSize = size;
 }
-}   // namespace f4m_1414ffa90
 
 // @f4 0x1414ffaa0
 namespace f4m_1414ffaa0 {
@@ -1214,32 +1117,9 @@ extern "C" uint32_t FUN_1414fff60(Cls_1414fff60* self, uint32_t flags)
 }   // namespace f4m_1414fff60
 
 // @f4 0x1414fffe0
-namespace f4m_1414fffe0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1414fffe0
+int hkClass::getDescribedVersion() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-};
-int FUN_1414fffe0(const UnknownRecord* record)
-{
-    return record->unk4c;
+    return m_describedVersion;
 }
-}   // namespace f4m_1414fffe0
+

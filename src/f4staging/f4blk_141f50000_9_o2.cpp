@@ -7,6 +7,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hkSkinnedMeshShape.h"
 
 // @f4 0x141f59050
 namespace f4m_141f59050 {
@@ -375,11 +376,10 @@ uint16_t& FUN_141f59410(void* location, uint16_t& value)
 }   // namespace f4m_141f59410
 
 // @f4 0x141f59420
-namespace f4m_141f59420 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f59420() {
+// src: PC_PDB_2019 0x141f59420
+void hkSkinnedMeshShape::addPart(const hkSkinnedMeshShape::Part& p)
+{
 }
-}   // namespace f4m_141f59420
 
 // @f4 0x141f59430
 namespace f4m_141f59430 {
@@ -877,11 +877,10 @@ void hkArray<hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushBack(const
 }   // namespace f4m_141f59860
 
 // @f4 0x141f598d0
-namespace f4m_141f598d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f598d0() {
+// src: PC_PDB_2019 0x141f598d0
+void hkSkinnedMeshShape::setName(const char* name)
+{
 }
-}   // namespace f4m_141f598d0
 
 // @f4 0x141f598e0
 namespace f4m_141f598e0 {
@@ -927,11 +926,10 @@ void hkArray<Elem_141f598e0, Alloc_141f598e0>::setSize(int n) {
 }   // namespace f4m_141f598e0
 
 // @f4 0x141f59940
-namespace f4m_141f59940 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f59940() {
+// src: PC_PDB_2019 0x141f59940
+void hkSkinnedMeshShape::sortParts()
+{
 }
-}   // namespace f4m_141f59940
 
 // @f4 0x141f59950
 namespace f4m_141f59950 {

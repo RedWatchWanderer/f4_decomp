@@ -11,28 +11,57 @@
 
 // @f4 0x140c86750
 namespace f4m_140c86750 {
-struct SummonCreatureEffect;
-struct Object2;
-struct Object3;
+class Actor;
+class MagicTarget;
+class BGSLoadFormBuffer;
+class BGSLoadGameBuffer;
+class AIProcess;
+class ProcessLists;
+class ActiveEffect;
+class SummonPlacementEffect;
+class HandleManager;
 struct Object4;
-struct Object5;
-struct Object6;
-struct Object7;
 
-struct SummonCreatureEffect
+template<class T, class Manager> class BSPointerHandleManagerInterface
 {
-    uint8_t pad0[0x58];
-    void* m58; // +0x58
-    uint8_t pad60[0x50];
-    int mb0; // +0xb0
-    uint8_t padb4[0x4];
-    Object2* mb8; // +0xb8
-    uint8_t padc0[0x2];
-    unsigned char mc2; // +0xc2
+public:
+    static void* GetSmartPointer(void*, void*);
+    static int CreateHandle(void*, Object4*);
 };
 
-struct Object2
+class Actor
 {
+public:
+    void* InitCommandedActor(Object4*, void*);
+};
+
+class MagicTarget
+{
+public:
+    Object4* GetTargetAsActor();
+};
+
+class AIProcess
+{
+public:
+    void* SetCommandingActor(void*, void*, void*);
+};
+
+class ProcessLists
+{
+public:
+    void* AddTempEffect(void*);
+};
+
+class ActiveEffect
+{
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class SummonPlacementEffect
+{
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -83,7 +112,22 @@ struct Object2
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
-    virtual void* vf50(void*);
+    virtual void FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+class SummonCreatureEffect : public ActiveEffect
+{
+public:
+    char pad00[0x50];
+    MagicTarget* target; // +0x58
+    char pad60[0x50];
+    int hSummonedCreature; // +0xb0
+    char padb4[0x4];
+    SummonPlacementEffect* spSummonVisual; // +0xb8
+    char padc0[0x2];
+    bool bSummonVisualPlaced; // +0xc2
+
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 struct Object3
@@ -117,28 +161,20 @@ struct Object7
     int m8; // +0x8
 };
 
-
 extern int DAT_1438cce04;
 extern void* DAT_1458cee98;
-int FUN_1400229c0(void*, Object4*);
-void* FUN_140023870(void*, void*);
-void* FUN_140c4fa00(void*, void*);
-Object4* FUN_140c6cc60(void*);
-void* FUN_140e14eb0(void*, Object4*, void*);
-void* FUN_140e77ba0(void*, void*, void*, void*);
-void* FUN_140f0d920(void*, void*);
 
-void FUN_140c86750(SummonCreatureEffect* apThis, void* apLoadGameBuffer)
+// src: PC_PDB_2019 0x140c86750
+void SummonCreatureEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Object3* tmp;
     int tmp2;
     int tmp3;
     Object6* value18;
     void* result;
-    Object4* result2;
+    Object4* pownerActor;
     int value5;
     void* result3;
-    void* result4;
     void* result5;
     void* value9;
     int result6;
@@ -148,29 +184,29 @@ void FUN_140c86750(SummonCreatureEffect* apThis, void* apLoadGameBuffer)
     Object7* sub;
     long result9;
     void* result10;
-    result = FUN_140c4fa00(apThis, apLoadGameBuffer);
+    this->ActiveEffect::FinishLoadGame(apLoadGameBuffer);
     Object4* value4;
-    if (apThis->m58 != 0)
+    if (this->target != 0)
     {
-        result2 = (Object4*)FUN_140c6cc60(apThis->m58);
-        value4 = result2;
+        pownerActor = (Object4*)this->target->GetTargetAsActor();
+        value4 = pownerActor;
     }
     else
     {
         value4 = 0;
     }
-    tmp2 = apThis->mb0;
-    value5 = apThis->mb0;
+    tmp2 = this->hSummonedCreature;
+    value5 = this->hSummonedCreature;
     tmp = 0;
-    result3 = FUN_140023870(&tmp2, &tmp);
+    result3 = BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(&tmp2, &tmp);
     void* value17;
-    if (apThis->mb8 != 0)
+    if (this->spSummonVisual != 0)
     {
-        result4 = apThis->mb8->vf50(apLoadGameBuffer);
-        result5 = FUN_140f0d920(DAT_1458cee98, apThis->mb8);
+        this->spSummonVisual->FinishLoadGame((BGSLoadGameBuffer*)apLoadGameBuffer);
+        result5 = ((ProcessLists*)DAT_1458cee98)->AddTempEffect(this->spSummonVisual);
         if (value4 != 0)
         {
-            apThis->mc2 = 0;
+            this->bSummonVisualPlaced = 0;
         }
         if (tmp == 0)
         {
@@ -190,10 +226,10 @@ void FUN_140c86750(SummonCreatureEffect* apThis, void* apLoadGameBuffer)
         else
         {
             value9 = tmp;
-            result6 = FUN_1400229c0(&tmp3, value4);
+            result6 = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(&tmp3, value4);
             value12 = (Object5*)value9;
         }
-        result7 = FUN_140e77ba0(value12->m300, &tmp3, value12, apThis);
+        result7 = ((AIProcess*)value12->m300)->SetCommandingActor(&tmp3, value12, this);
         value17 = value12;
     }
     else
@@ -203,7 +239,7 @@ void FUN_140c86750(SummonCreatureEffect* apThis, void* apLoadGameBuffer)
             return;
         }
         value14 = tmp;
-        result8 = FUN_140e14eb0(tmp, value4, apThis);
+        result8 = ((Actor*)tmp)->InitCommandedActor(value4, this);
         value17 = value14;
     }
     value18 = (Object6*)value17;
@@ -220,18 +256,14 @@ void FUN_140c86750(SummonCreatureEffect* apThis, void* apLoadGameBuffer)
 // @f4 0x140c86870
 namespace f4m_140c86870 {
 // Handles an animation event: summons when the event is the one held in a global string.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 BSFixedString.h (RTTI names it as a template argument); compared by its data pointer
 class BSFixedString
 {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+	bool operator==(const BSFixedString & other) const { return pData == other.pData; }
 
-    const char* data;
+	const char * pData;
 };
 
 extern BSFixedString DAT_145a6af38;   // the event that summons
@@ -240,15 +272,16 @@ extern BSFixedString DAT_145a6af38;   // the event that summons
 class SummonCreatureEffect
 {
 public:
-    virtual ~SummonCreatureEffect();
-    void FUN_140c86870(const BSFixedString& event);
-    void FUN_140c85af0();   // summons
+	virtual ~SummonCreatureEffect();
+	virtual void HandleEvent(const BSFixedString & arEvent);
+	void DoSummon();
 };
 
-void SummonCreatureEffect::FUN_140c86870(const BSFixedString& event)
+// src: PC_PDB_2019 0x140c86870
+void SummonCreatureEffect::HandleEvent(const BSFixedString & arEvent)
 {
-    if (event == DAT_145a6af38)
-        FUN_140c85af0();
+	if (arEvent == DAT_145a6af38)
+		DoSummon();
 }
 }   // namespace f4m_140c86870
 
@@ -284,116 +317,174 @@ int FUN_140c868d0(Target** slot)
 
 // @f4 0x140c868f0
 namespace f4m_140c868f0 {
-struct PlacementController;
-struct WorldReference;
+class TESObjectREFR;
+class ActiveEffectReferenceEffectController;
+class ReferenceEffectController;
+class BGSArtObject;
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
+class NiAVObject;
+class BGSArtObjectCloneTask;
+struct BSTSmartPointerIntrusiveRefCount;
 
-struct ControllerDispatch
+template<unsigned int, unsigned int> class BSUntypedPointerHandle
+{
+public:
+    uint32_t iBits;
+};
+
+template<class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
+
+template<class T, class RefCount> class BSTSmartPointer
+{
+public:
+    T* pPointer;
+};
+
+template<class T> class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+class BGSSaveLoadBuffer
+{
+public:
+    char* pBuffer;
+};
+
+class BGSLoadGameSubBuffer
+{
+public:
+    BGSSaveLoadBuffer Buffer;
+};
+
+struct ActiveEffectReferenceEffectControllerDispatch
 {
     void* inheritedMethods[12];
-    WorldReference* (*getReference)(PlacementController*);
+    BGSArtObject* (*GetHitEffectArt)(ActiveEffectReferenceEffectController*);
 };
 
-struct PlacementController
+class ActiveEffectReferenceEffectController
 {
-    const ControllerDispatch* dispatch;
+public:
+    const ActiveEffectReferenceEffectControllerDispatch* dispatch;
 };
 
-struct ReferenceEffect
+class ReferenceEffect
 {
+public:
     const void* dispatch;
     uint8_t effectState[0x28];
-    PlacementController* controller;
-    uint32_t handle;
-    uint32_t allocationId;
-    uint16_t flags;
+    ReferenceEffectController* pController;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAimAtTarget;
+    bool bFinished;
+
+    ReferenceEffect(ReferenceEffectController& arController);
 };
 
-struct AnimationGraphHolder
+class SimpleAnimationGraphManagerHolder
 {
+public:
     const void* dispatch;
-    void* graphManager;
-    void* graphState;
-};
+    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spAnimationGraphManager;
+    NiPointer<SimpleAnimationGraphManagerLoadingTask> spLoadingTask;
 
-ReferenceEffect* FUN_140c7ba50(ReferenceEffect* effect, PlacementController* controller);
-AnimationGraphHolder* FUN_1408216e0(AnimationGraphHolder* holder);
+    SimpleAnimationGraphManagerHolder();
+};
 
 extern const char DAT_142d32c28;
 extern const char DAT_142d32e58;
 extern const char DAT_142d32f38;
 
-struct PlacementPoint
+class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder
 {
-    float x;
-    float y;
-    float z;
-};
-
-struct SummonPlacementEffect
-{
-    ReferenceEffect effect;
-    AnimationGraphHolder animation;
+public:
     const void* listenerDispatch;
-    WorldReference* reference;
-    PlacementPoint position;
-    void* preview;
-    void* placementNode;
-    void* pendingRequest;
-    bool isPlaced;
+    BGSArtObject* pArtObject;
+    NiPoint3 FixedLocation;
+    NiPointer<NiAVObject> spArtObject3D;
+    BGSLoadGameSubBuffer LoadedDataSubBuffer;
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;
+    bool bAnimationComplete;
 
-    __forceinline SummonPlacementEffect(const PlacementPoint& point, PlacementController* controller)
-    {
-        FUN_140c7ba50(&effect, controller);
-        FUN_1408216e0(&animation);
-        effect.dispatch = &DAT_142d32c28;
-        animation.dispatch = &DAT_142d32e58;
-        listenerDispatch = &DAT_142d32f38;
-        position.x = point.x;
-        position.y = point.y;
-        position.z = point.z;
-        preview = 0;
-        placementNode = 0;
-        pendingRequest = 0;
-        isPlaced = false;
-        reference = controller->dispatch->getReference(controller);
-    }
-
-    SummonPlacementEffect* FUN_140c868f0(const PlacementPoint& point, PlacementController* controller);
+    SummonPlacementEffect(NiPoint3& arLocation, ActiveEffectReferenceEffectController& arController);
 };
 
-SummonPlacementEffect* SummonPlacementEffect::FUN_140c868f0(const PlacementPoint& point,
-                                                          PlacementController* controller)
+// src: PC_PDB_2019 0x140c868f0
+SummonPlacementEffect::SummonPlacementEffect(NiPoint3& arLocation, ActiveEffectReferenceEffectController& arController)
+    : ReferenceEffect((ReferenceEffectController&)arController), SimpleAnimationGraphManagerHolder()
 {
-    this->SummonPlacementEffect::SummonPlacementEffect(point, controller);
-    return this;
+    ReferenceEffect::dispatch = &DAT_142d32c28;
+    SimpleAnimationGraphManagerHolder::dispatch = &DAT_142d32e58;
+    listenerDispatch = &DAT_142d32f38;
+    FixedLocation.x = arLocation.x;
+    FixedLocation.y = arLocation.y;
+    FixedLocation.z = arLocation.z;
+    spArtObject3D.m_pObject = 0;
+    LoadedDataSubBuffer.Buffer.pBuffer = 0;
+    spCloneTask.m_pObject = 0;
+    bAnimationComplete = false;
+    pArtObject = arController.dispatch->GetHitEffectArt(&arController);
 }
 }   // namespace f4m_140c868f0
 
 // @f4 0x140c869a0
 namespace f4m_140c869a0 {
-struct SummonPlacementEffect;
-struct Object2;
+class NiAVObject;
+class IOTask;
 struct Object3;
 struct Object4;
 
-struct SummonPlacementEffect
+class IAnimationGraphManagerHolder
 {
+    friend class SummonPlacementEffect;
+public:
     void* m0; // +0x0
+    uint8_t pad8[0x10];
+    void* m18; // +0x18
+protected:
+    void ClearAnimationGraphManager();
+};
+
+class SimpleAnimationGraphManagerHolder
+{
+    friend class SummonPlacementEffect;
+protected:
+    virtual ~SimpleAnimationGraphManagerHolder();
+};
+
+class ReferenceEffect
+{
+public:
+    virtual ~ReferenceEffect();
+};
+
+class TaskQueueInterface
+{
+public:
+    void QueueNodeDetach(NiAVObject* __restrict apObject);
+};
+
+class IOManager
+{
+public:
+    bool TryCancelTask(IOTask* apTask, void* apArg);
+};
+
+class SummonPlacementEffect
+{
+public:
+    virtual ~SummonPlacementEffect();
     uint8_t pad8[0x40];
     unsigned char m48; // +0x48
     uint8_t pad49[0x17];
     void* m60; // +0x60
     uint8_t pad68[0x18];
-    Object3* m80; // +0x80
+    Object3* spArtObject3D; // +0x80
     uint8_t pad88[0x8];
-    Object4* m90; // +0x90
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
+    Object4* spCloneTask; // +0x90
 };
 
 struct Object3
@@ -412,36 +503,31 @@ struct Object4
     int m30; // +0x30
 };
 
-
 extern unsigned char DAT_142c879f0[];
 extern unsigned char DAT_142d32c28[];
 extern unsigned char DAT_142d32e58[];
 extern unsigned char DAT_142d32f38[];
 extern void* DAT_145ac64f0;
 extern void* DAT_145fff088;
-void* FUN_14081ddc0(Object2*);
-void* FUN_140821720(void*);
-void FUN_140c7bb40(void*);
-void* FUN_140d58ae0(void*, void*);
-void* FUN_141ca35a0(void*, void*, int);
 
-void FUN_140c869a0(SummonPlacementEffect* apThis)
+// src: PC_PDB_2019 0x140c869a0
+SummonPlacementEffect::~SummonPlacementEffect()
 {
-    apThis->m0 = DAT_142d32c28;
-    Object2* sub = (Object2*)&apThis->m48;
+    *(void**)this = DAT_142d32c28;
+    IAnimationGraphManagerHolder* sub = (IAnimationGraphManagerHolder*)&this->m48;
     sub->m0 = DAT_142d32e58;
     sub->m18 = DAT_142d32f38;
-    FUN_14081ddc0(sub);
-    if (apThis->m80 != 0)
+    sub->ClearAnimationGraphManager();
+    if (this->spArtObject3D != 0)
     {
-        if (apThis->m80->m28 != 0)
+        if (this->spArtObject3D->m28 != 0)
         {
-            FUN_140d58ae0(DAT_145ac64f0, apThis->m80);
+            ((TaskQueueInterface*)DAT_145ac64f0)->QueueNodeDetach((NiAVObject*)this->spArtObject3D);
         }
-        if (apThis->m80 != 0)
+        if (this->spArtObject3D != 0)
         {
-            Object3* value4 = apThis->m80;
-            apThis->m80 = 0;
+            Object3* value4 = this->spArtObject3D;
+            this->spArtObject3D = 0;
             long count0 = _InterlockedDecrement((long*)&value4->m8);
             if (count0 == 0)
             {
@@ -449,175 +535,225 @@ void FUN_140c869a0(SummonPlacementEffect* apThis)
             }
         }
     }
-    if (apThis->m90 != 0)
+    if (this->spCloneTask != 0)
     {
-        FUN_141ca35a0(DAT_145fff088, apThis->m90, 0);
+        ((IOManager*)DAT_145fff088)->TryCancelTask((IOTask*)this->spCloneTask, 0);
     }
-    if (apThis->m90 != 0)
+    if (this->spCloneTask != 0)
     {
-        Object4* value7 = apThis->m90;
-        apThis->m90 = 0;
+        Object4* value7 = this->spCloneTask;
+        this->spCloneTask = 0;
         if (_InterlockedDecrement((long*)&value7->m30) == 0)
         {
             value7->vf0(1);
         }
     }
-    if (apThis->m90 != 0)
+    if (this->spCloneTask != 0)
     {
-        Object4* value9 = apThis->m90;
-        if (_InterlockedDecrement((long*)&apThis->m90->m30) == 0)
+        Object4* value9 = this->spCloneTask;
+        if (_InterlockedDecrement((long*)&this->spCloneTask->m30) == 0)
         {
             value9->vf0(1);
         }
     }
-    if (apThis->m80 != 0)
+    if (this->spArtObject3D != 0)
     {
-        Object3* value11 = apThis->m80;
-        if (_InterlockedDecrement((long*)&apThis->m80->m8) == 0)
+        Object3* value11 = this->spArtObject3D;
+        if (_InterlockedDecrement((long*)&this->spArtObject3D->m8) == 0)
         {
             value11->vf1();
         }
     }
-    apThis->m60 = DAT_142c879f0;
-    FUN_140821720(&apThis->m48);
-    FUN_140c7bb40(apThis);
+    this->m60 = DAT_142c879f0;
+    ((SimpleAnimationGraphManagerHolder*)&this->m48)->SimpleAnimationGraphManagerHolder::~SimpleAnimationGraphManagerHolder();
+    ((ReferenceEffect*)this)->ReferenceEffect::~ReferenceEffect();
 }
 }   // namespace f4m_140c869a0
 
 // @f4 0x140c86ad0
 namespace f4m_140c86ad0 {
-uint64_t FUN_1402e57f0(uint64_t, uint64_t);
-uint64_t FUN_140c87140(uint64_t);
-class DispatchInterface140c86ad0_15 {
+class BGSArtObject;
+class BGSArtObjectCloneTask;
+
+template <class T>
+class NiPointer {
 public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual float Invoke() = 0;
-};
-class DispatchInterface140c86ad0_24 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual uint64_t Invoke() = 0;
+    T* m_pObject;
 };
 
-uint8_t FUN_140c86ad0(uint64_t arg1)
+class BGSArtObjectCloneTask {
+public:
+    static void Create(NiPointer<BGSArtObjectCloneTask>& arspCloneTask, BGSArtObject* apArtObject);
+};
+
+class ReferenceEffectController {
+public:
+    virtual void v00() = 0;
+    virtual void v01() = 0;
+    virtual float GetElapsedTime() = 0;
+    virtual void v03() = 0;
+    virtual void v04() = 0;
+    virtual void v05() = 0;
+    virtual void v06() = 0;
+    virtual void v07() = 0;
+    virtual bool GetEffectPersists() = 0;
+};
+
+class SummonPlacementEffect {
+public:
+    virtual bool Init();
+
+protected:
+    bool CheckArtReady();
+
+public:
+    char pad08[0x18];
+    float fAge;                                      // 0x20
+    char pad24[0x0c];
+    ReferenceEffectController* pController;          // 0x30
+    char pad38[0x08];
+    bool bFinished;                                  // 0x40
+    char pad41[0x27];
+    BGSArtObject* pArtObject;                        // 0x68
+    char pad70[0x20];
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;    // 0x90
+};
+
+// src: PC_PDB_2019 0x140c86ad0
+bool SummonPlacementEffect::Init()
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        const float callResult1 = reinterpret_cast<DispatchInterface140c86ad0_15*>(value1)->Invoke();
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-        *reinterpret_cast<float*>(arg1 + 0x20) = callResult1;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface140c86ad0_24*>(value4)->Invoke();
-        *reinterpret_cast<uint8_t*>(arg1 + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-        if (!(value9 == 0)) {
-            FUN_1402e57f0(arg1 + 0x90, value9);
-            FUN_140c87140(arg1);
-            return 1;
+    ReferenceEffectController* controller = pController;
+    if (controller != 0) {
+        const float callResult1 = controller->GetElapsedTime();
+        fAge = callResult1;
+        const bool callResult2 = pController->GetEffectPersists();
+        bFinished = !callResult2;
+        BGSArtObject* art = pArtObject;
+        if (art != 0) {
+            BGSArtObjectCloneTask::Create(spCloneTask, art);
+            CheckArtReady();
+            return true;
         }
-        return 0;
+        return false;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    if (!(value2 == 0)) {
-        const uint64_t callResult1 = FUN_1402e57f0(arg1 + 0x90, value2);
-        const uint64_t callResult2 = FUN_140c87140(arg1);
-        return 1;
+    BGSArtObject* art = pArtObject;
+    if (art != 0) {
+        BGSArtObjectCloneTask::Create(spCloneTask, art);
+        CheckArtReady();
+        return true;
     }
-    return 0;
+    return false;
 }
 }   // namespace f4m_140c86ad0
 
 // @f4 0x140c86b40
 namespace f4m_140c86b40 {
-// addr: 0x140c86b40
-// src: Fallout 4 PC_PDB_2019 0x140c86b40 (SummonPlacementEffect::Update)
+class HandleManager;
+class IPostAnimationChannelUpdateFunctor;
+class ReferenceEffectController;
 
-struct BSHandleRefObject_140c86b40 {
+template <int A, int B>
+class BSUntypedPointerHandle {
+public:
+    uint32_t iBits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle {
+public:
+    uint32_t iBits;
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+struct BSHandleRefObject {
     virtual void V00();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
 
-struct TESObjectREFR_140c86b40 {
+class TESObjectREFR {
+public:
     char pad00[0x20];
-    BSHandleRefObject_140c86b40 handleRef;
+    BSHandleRefObject handleRef;
 };
 
-struct BSAnimationUpdateData_140c86b40 {
-    float fTime;
+struct BSAnimationUpdateData {
+    float fDeltaTime;
     char pad04[4];
-    uint32_t uiData0;
-    uint32_t uiData1;
-    uint32_t uiData2;
-    uint32_t uiData3;
-    bool bFlag0;
-    bool bFlag1;
-    bool bFlag2;
-    bool bFlag3;
-    bool bFlag4;
-    bool bFlag5;
+    const NiPoint3* pOptionalEyePosition;
+    IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
+    uint16_t usMinUpdateBones;
+    bool bForceUpdate;
+    bool bCanInterpolate;
+    bool bVisible;
+    bool bEnableFootIK;
 };
 
-struct SummonPlacementEffect_140c86b40 {
-    void* vtbl;
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw();
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    char pad00[0x18];
+    bool UpdateAnimationGraphManager(const BSAnimationUpdateData& arUpdateData) throw();
+};
+
+class SummonPlacementEffect {
+public:
+    virtual bool Update(float afTimeDelta);
+
+protected:
+    bool CheckArtReady() throw();
+
+public:
     char pad08[8];
-    float fLifetime;
+    float fLifetime;                                                   // 0x10
     char pad14[0xc];
-    float fAge;
+    float fAge;                                                        // 0x20
     char pad24[0xc];
-    void* pTargetCell;
-    uint32_t hTarget;
+    ReferenceEffectController* pController;                            // 0x30
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget; // 0x38
     char pad3c[0xc];
-    char animHolder[0x18];
+    IAnimationGraphManagerHolder animHolder;                           // 0x48
 };
 
-// SummonPlacementEffect::CheckArtReady
-bool FUN_140c87140(SummonPlacementEffect_140c86b40* self) throw();
-// BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
-bool FUN_14000ab60(const uint32_t& handle, TESObjectREFR_140c86b40*& out) throw();
-// IAnimationGraphManagerHolder::UpdateAnimationGraphManager
-bool FUN_14081cf50(void* holder, const BSAnimationUpdateData_140c86b40& arUpdateData) throw();
-
-// SummonPlacementEffect::Update
-bool FUN_140c86b40(SummonPlacementEffect_140c86b40* self, float afTimeDelta) {
-    bool result = true;
-    if (FUN_140c87140(self)) {
-        self->fAge += afTimeDelta;
-        TESObjectREFR_140c86b40* sptarget = 0;
-        FUN_14000ab60(self->hTarget, sptarget);
-        BSAnimationUpdateData_140c86b40 updateData;
-        updateData.fTime = afTimeDelta;
-        updateData.uiData0 = 0;
-        updateData.uiData1 = 0;
-        updateData.uiData2 = 0;
-        updateData.uiData3 = 0;
-        updateData.bFlag0 = false;
-        updateData.bFlag1 = false;
-        updateData.bFlag2 = false;
-        updateData.bFlag3 = true;
-        updateData.bFlag4 = true;
-        updateData.bFlag5 = true;
-        FUN_14081cf50(self->animHolder, updateData);
-        if (!self->pTargetCell || !(self->fLifetime + 2.0f >= self->fAge)) {
-            result = false;
+// src: PC_PDB_2019 0x140c86b40
+bool SummonPlacementEffect::Update(float afTimeDelta) {
+    bool bresult = true;
+    if (CheckArtReady()) {
+        fAge += afTimeDelta;
+        NiPointer<TESObjectREFR> sptarget;
+        sptarget.m_pObject = 0;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
+        BSAnimationUpdateData updateData;
+        updateData.fDeltaTime = afTimeDelta;
+        updateData.pOptionalEyePosition = 0;
+        updateData.pUpdateFunctor = 0;
+        updateData.usMinUpdateBones = 0;
+        updateData.bForceUpdate = false;
+        updateData.bCanInterpolate = true;
+        updateData.bVisible = true;
+        updateData.bEnableFootIK = true;
+        animHolder.UpdateAnimationGraphManager(updateData);
+        if (!pController || !(fLifetime + 2.0f >= fAge)) {
+            bresult = false;
         }
-        if (sptarget) {
-            BSHandleRefObject_140c86b40* ref = &sptarget->handleRef;
+        if (sptarget.m_pObject) {
+            BSHandleRefObject* ref = &sptarget.m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
                 ref->DeleteThis();
             }
         }
     }
-    return result;
+    return bresult;
 }
 }   // namespace f4m_140c86b40
 
@@ -1147,46 +1283,109 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
 
 // @f4 0x140c86ee0
 namespace f4m_140c86ee0 {
-struct SummonPlacementEffect;
-struct Object2;
-struct Object3;
+class BGSArtObjectCloneTask;
+class BGSLoadFormBuffer;
+class IAnimationStreamRead;
+class NiControllerManager;
+class SummonPlacementEffect;
+class TESForm;
 
-struct SummonPlacementEffect
-{
-    uint8_t pad0[0x48];
-    unsigned char m48;
-    uint8_t pad49[0x27];
-    int m70;
-    int m74;
-    int m78;
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+class BGSSaveLoadBuffer {
+public:
+    char* pBuffer;
+};
+
+class BGSLoadGameSubBuffer {
+public:
+    BGSSaveLoadBuffer Buffer;
+    void CreateLoadFormData(BGSLoadFormBuffer& arBuffer, TESForm* apForm) throw();
+};
+
+class BGSLoadGameBuffer {
+public:
+    BGSLoadGameBuffer() throw();
+    virtual ~BGSLoadGameBuffer() throw();
+};
+
+class BGSLoadFormData {
+public:
+    BGSLoadFormData() throw();
+};
+
+class AnimationStreamLoadGame {
+public:
+    virtual ~AnimationStreamLoadGame() throw();
+    BGSLoadGameBuffer* apLoadGameBuffer;
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    char pad00[0x18];
+    bool LoadAnimationGraphManager(IAnimationStreamRead& arReadFrom) throw();
+};
+
+class NiObjectNET {
+};
+
+struct NiTransform {
+    uint8_t pad00[0x30];
+    NiPoint3 m_Translate;
+};
+
+class NiAVObject : public NiObjectNET {
+public:
+    uint8_t pad00[0x30];
+    NiTransform m_kLocal;
+};
+
+class NiControllerManager {
+public:
+    static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject) throw();
+};
+
+class TESObjectREFR {
+public:
+    static bool LoadControllerManager(NiControllerManager* apManager, BGSLoadFormBuffer* apLoadGameBuffer, float afTime) throw();
+};
+
+class MemoryManager {
+    friend class SummonPlacementEffect;
+protected:
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
+    void Deallocate(void* apMem, bool abAlignmentRequired) throw();
+};
+
+class ReferenceEffect {
+public:
+    virtual void FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw();
+    uint8_t pad08[0x40];
+};
+
+class SummonPlacementEffect : public ReferenceEffect {
+public:
+    IAnimationGraphManagerHolder animHolder;         // 0x48
+    uint8_t pad60[0x10];
+    NiPoint3 FixedLocation;                          // 0x70
     uint8_t pad7c[0x4];
-    Object3* m80;
-    unsigned char m88;
-    uint8_t pad89[0x7];
-    void* m90;
+    NiPointer<NiAVObject> spArtObject3D;             // 0x80
+    BGSLoadGameSubBuffer LoadedDataSubBuffer;        // 0x88
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;    // 0x90
+
+    virtual void FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
-struct Object2
-{
-    void* m0;
+struct AnimationStreamLoadGameStorage {
+    void* vfptr;
+    BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
-struct Object3
-{
-    uint8_t pad0[0x60];
-    int m60;
-    int m64;
-    int m68;
-};
-
-struct StackObj20
-{
-    void* m0;
-    void* m8;
-};
-
-struct LocalBuffer
-{
+struct BGSLoadFormBufferStorage {
     unsigned char data[0x50];
 };
 
@@ -1196,60 +1395,49 @@ extern unsigned char DAT_142c897f8[];
 extern unsigned char DAT_1438cc980[];
 extern float DAT_142c4b1f0;
 
-void FUN_140c7c490(void*, void*, void*, void*);
-void* FUN_140d06340(void*);
-void* FUN_140d069a0(void*);
-void* FUN_140d069d0(void*);
-void* FUN_140d077f0(Object2*, void*, int);
-unsigned char FUN_14081d120(void*, void*);
-void* FUN_1403f2f60(void*, void*, float);
-void* FUN_140f8f910(void*);
-void* FUN_141c0f840(void*);
-void FUN_141b0f2e0(void*, void*, int);
-void FUN_141b0f450(void*, void*);
-
-void FUN_140c86ee0(SummonPlacementEffect* apThis, void* apLoadGameBuffer, void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x140c86ee0
+void SummonPlacementEffect::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    LocalBuffer lfb;
-    StackObj20 loadStream;
+    BGSLoadFormBufferStorage lfb;
+    AnimationStreamLoadGameStorage loadStream;
 
-    FUN_140c7c490(apThis, apLoadGameBuffer, apArg1, apArg2);
-    if (((Object2*)((uint8_t*)apThis + 0x88))->m0 != 0)
+    ReferenceEffect::FinishLoadGame(apLoadGameBuffer);
+    if (LoadedDataSubBuffer.Buffer.pBuffer != 0)
     {
-        Object2* sub = (Object2*)((uint8_t*)apThis + 0x88);
-        FUN_140d069a0(&lfb);
-        FUN_140d06340((uint8_t*)&lfb + 0x28);
-        ((void**)&lfb)[0] = DAT_142c56c68;
-        FUN_140d077f0(sub, &lfb, 0);
+        BGSLoadGameSubBuffer* sub = &LoadedDataSubBuffer;
+        new (&lfb) BGSLoadGameBuffer();
+        new (reinterpret_cast<uint8_t*>(&lfb) + 0x28) BGSLoadFormData();
+        reinterpret_cast<void**>(&lfb)[0] = DAT_142c56c68;
+        sub->CreateLoadFormData(*reinterpret_cast<BGSLoadFormBuffer*>(&lfb), 0);
 
-        loadStream.m0 = DAT_142c897f8;
-        loadStream.m8 = &lfb;
-        if (!FUN_14081d120((uint8_t*)apThis + 0x48, &loadStream))
+        loadStream.vfptr = DAT_142c897f8;
+        loadStream.apLoadGameBuffer = reinterpret_cast<BGSLoadGameBuffer*>(&lfb);
+        if (!animHolder.LoadAnimationGraphManager(*reinterpret_cast<IAnimationStreamRead*>(&loadStream)))
         {
-            Object3* artObject3D = apThis->m80;
+            NiAVObject* artObject3D = spArtObject3D.m_pObject;
             if (artObject3D != 0)
             {
-                artObject3D->m60 = apThis->m70;
-                artObject3D->m64 = apThis->m74;
-                artObject3D->m68 = apThis->m78;
-                void* controllerManager = FUN_141c0f840(apThis->m80);
-                if (controllerManager != 0)
+                artObject3D->m_kLocal.m_Translate.x = FixedLocation.x;
+                artObject3D->m_kLocal.m_Translate.y = FixedLocation.y;
+                artObject3D->m_kLocal.m_Translate.z = FixedLocation.z;
+                NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(spArtObject3D.m_pObject);
+                if (pmanager != 0)
                 {
-                    FUN_1403f2f60(controllerManager, &lfb, DAT_142c4b1f0);
+                    TESObjectREFR::LoadControllerManager(pmanager, reinterpret_cast<BGSLoadFormBuffer*>(&lfb), DAT_142c4b1f0);
                 }
             }
         }
-        FUN_140f8f910(&loadStream);
-        FUN_140d069d0(&lfb);
+        reinterpret_cast<AnimationStreamLoadGame*>(&loadStream)->AnimationStreamLoadGame::~AnimationStreamLoadGame();
+        reinterpret_cast<BGSLoadGameBuffer*>(&lfb)->BGSLoadGameBuffer::~BGSLoadGameBuffer();
     }
 
-    Object2* sub = (Object2*)((uint8_t*)apThis + 0x88);
-    void* buffer = sub->m0;
+    BGSLoadGameSubBuffer* sub = &LoadedDataSubBuffer;
+    char* buffer = sub->Buffer.pBuffer;
     if (DAT_1438cce00 != 2)
     {
-        FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+        MemoryManager::UpdateInitState(reinterpret_cast<char*>(DAT_1438cc980), reinterpret_cast<unsigned int*>(&DAT_1438cce00));
     }
-    FUN_141b0f2e0(DAT_1438cc980, buffer, 0);
-    sub->m0 = 0;
+    reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Deallocate(buffer, false);
+    sub->Buffer.pBuffer = 0;
 }
 }   // namespace f4m_140c86ee0

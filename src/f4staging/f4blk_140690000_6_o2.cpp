@@ -1,19 +1,15 @@
 // src/f4staging/f4blk_140690000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSTreeManager.h"
 
 
 // @f4 0x140696110
-namespace f4m_140696110 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140696110 {
-    uint8_t unknown0[1];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140696110(Owner_140696110* p, bool value) { p->value = value; }
-}   // namespace f4m_140696110
+// src: PC_PDB_2019 0x140696110
+void BSTreeManager::SetTreesEnabled(bool abEnableTrees)
+{
+    bTreesEnabled = abEnableTrees;
+}
 
 // @f4 0x140696120
 namespace f4m_140696120 {

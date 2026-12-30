@@ -3,6 +3,13 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stdarg.h>
+#include "Scaleform_GFx_CharacterDef.h"
+#include "Scaleform_GFx_ImageShapeCharacterDef.h"
+#include "Scaleform_GFx_LoadProcess.h"
+#include "Scaleform_GFx_ShapeBaseCharacterDef.h"
+#include "Scaleform_GFx_ShapeDataBase.h"
+#include "Scaleform_GFx_StrokeStyleSwfReader.h"
+#include "Scaleform_GFx_SwfShapeCharacterDef.h"
 
 // @f4 0x14231a0b0
 namespace f4m_14231a0b0 {
@@ -171,33 +178,48 @@ uint64_t FUN_14231a190(uint64_t arg1)
 }   // namespace f4m_14231a190
 
 // @f4 0x14231a330
-namespace f4m_14231a330 {
-// Returns zero.
-int FUN_14231a330() { return 0; }
-}   // namespace f4m_14231a330
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231a330
+unsigned long ImageShapeCharacterDef::ComputeGeometryHash() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x14231a340
-namespace f4m_14231a340 {
-// Returns zero.
-int FUN_14231a340() { return 0; }
-}   // namespace f4m_14231a340
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231a340
+unsigned long ShapeDataBase::ComputeGeometryHash() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x14231a350
-namespace f4m_14231a350 {
-// Returns zero.
-int FUN_14231a350() { return 0; }
-}   // namespace f4m_14231a350
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231a350
+unsigned long SwfShapeCharacterDef::ComputeGeometryHash() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x14231a360
-namespace f4m_14231a360 {
-void FUN_14231a370();
-
-void FUN_14231a360(void)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231a360
+unsigned int ConvertSwfLineStyles(unsigned int swfLineStyle)
 {
-    FUN_14231a370();
-    return;
+    return StrokeStyleSwfReader::ConvertSwfLineStyles(swfLineStyle);
 }
-}   // namespace f4m_14231a360
+}
+}
 
 // @f4 0x14231a370
 namespace f4m_14231a370 {
@@ -349,9 +371,15 @@ void* FUN_14231a860(Object_14231a860* object, void* target)
 }   // namespace f4m_14231a860
 
 // @f4 0x14231a950
-namespace f4m_14231a950 {
-int FUN_14231a950(void* self) { return 34048; }
-}   // namespace f4m_14231a950
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231a950
+unsigned int ShapeBaseCharacterDef::GetResourceTypeCode() const
+{
+    return 34048;
+}
+}
+}
 
 // @f4 0x14231a960
 namespace f4m_14231a960 {
@@ -500,19 +528,26 @@ int FUN_14231a9d0(const Record_14231a9d0* record)
 }   // namespace f4m_14231a9d0
 
 // @f4 0x14231a9e0
-namespace f4m_14231a9e0 {
-struct Obj {
-    char m_pad_0x0[0x370];
-    void* m_value;
-};
-
-void* FUN_14231a9e0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14231a9e0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231a9e0
+TempBindData* LoadProcess::GetTempBindData() const
+{
+    return pTempBindData;
+}
+}
+}
 
 // @f4 0x14231a9f0
-namespace f4m_14231a9f0 {
-int FUN_14231a9f0(void* self) { return 1; }
-}   // namespace f4m_14231a9f0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231a9f0
+CharacterDef::CharacterDefType ShapeBaseCharacterDef::GetType() const
+{
+    return CharacterDef::Shape;
+}
+}
+}
 
 // @f4 0x14231aa00
 namespace f4m_14231aa00 {
@@ -619,31 +654,49 @@ bool BitReader_14231aa40::FUN_14231aa40() const
 }   // namespace f4m_14231aa40
 
 // @f4 0x14231aa70
-namespace f4m_14231aa70 {
-// Always false (a trivial override).
-bool FUN_14231aa70()
+namespace Scaleform {
+namespace GFx {
+class ShapeBaseCharacterDef;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231aa70
+bool ImageShapeCharacterDef::IsEqualGeometry(const ShapeBaseCharacterDef&) const
 {
     return false;
 }
-}   // namespace f4m_14231aa70
+}
+}
 
 // @f4 0x14231aa80
-namespace f4m_14231aa80 {
-// Always false (a trivial override).
-bool FUN_14231aa80()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231aa80
+bool ShapeDataBase::IsEqualGeometry(const ShapeBaseCharacterDef& cmpWith) const
 {
     return false;
 }
-}   // namespace f4m_14231aa80
+}
+}
 
 // @f4 0x14231aa90
-namespace f4m_14231aa90 {
-// Always false (a trivial override).
-bool FUN_14231aa90()
+namespace Scaleform {
+namespace GFx {
+class ShapeBaseCharacterDef;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231aa90
+bool SwfShapeCharacterDef::IsEqualGeometry(const ShapeBaseCharacterDef& cmpWith) const
 {
     return false;
 }
-}   // namespace f4m_14231aa90
+}
+}
 
 // @f4 0x14231aaa0
 namespace f4m_14231aaa0 {
@@ -664,13 +717,15 @@ void FUN_14231aab0(void* a, void* b, ...)
 }   // namespace f4m_14231aab0
 
 // @f4 0x14231aaf0
-namespace f4m_14231aaf0 {
-// Always false (a trivial override).
-bool FUN_14231aaf0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14231aaf0
+bool ShapeBaseCharacterDef::NeedsResolving() const
 {
     return false;
 }
-}   // namespace f4m_14231aaf0
+}
+}
 
 // @f4 0x14231ab00
 namespace f4m_14231ab00 {

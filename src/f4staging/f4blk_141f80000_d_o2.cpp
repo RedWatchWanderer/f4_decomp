@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "hclStretchLinkConstraintSetMx.h"
+#include "hknpGunProjectile.h"
+#include "hknpProjectileGun.h"
 
 // @f4 0x141f8d010
 namespace f4m_141f8d010 {
@@ -802,11 +805,10 @@ int FUN_141f8d6b0(void* a, void* b, int c)
 }   // namespace f4m_141f8d6b0
 
 // @f4 0x141f8d6d0
-namespace f4m_141f8d6d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f8d6d0() {
+// src: PC_PDB_2019 0x141f8d6d0
+void hknpProjectileGun::onGunFired(hknpWorld* world, const hkTransformf& viewTransform)
+{
 }
-}   // namespace f4m_141f8d6d0
 
 // @f4 0x141f8d6e0
 namespace f4m_141f8d6e0 {
@@ -815,11 +817,10 @@ void Obj_141f8d6e0::FUN_141f8d6e0(void*, const void*) { f |= 2; }
 }   // namespace f4m_141f8d6e0
 
 // @f4 0x141f8d6f0
-namespace f4m_141f8d6f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f8d6f0() {
+// src: PC_PDB_2019 0x141f8d6f0
+void hknpGunProjectile::onUpdate(hknpWorld* npWorld, float timeStep)
+{
 }
-}   // namespace f4m_141f8d6f0
 
 // @f4 0x141f8d700
 namespace f4m_141f8d700 {
@@ -953,14 +954,11 @@ unsigned char* FUN_141f8d820(const void* context, unsigned char* value)
 }   // namespace f4m_141f8d820
 
 // @f4 0x141f8d830
-namespace f4m_141f8d830 {
-class hclStretchLinkConstraintSetMx;
-
-unsigned int FUN_141f8d830(const hclStretchLinkConstraintSetMx*)
+// src: PC_PDB_2019 0x141f8d830
+unsigned int hclStretchLinkConstraintSetMx::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141f8d830
 
 // @f4 0x141f8d840
 namespace f4m_141f8d840 {

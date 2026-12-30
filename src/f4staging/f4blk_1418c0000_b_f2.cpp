@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbBlenderGenerator.h"
 
 // @f4 0x1418cba00
 namespace f4m_1418cba00 {
@@ -171,12 +172,12 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
 }   // namespace f4m_1418cbdc0
 
 // @f4 0x1418cbf40
-namespace f4m_1418cbf40 {
-uint8_t FUN_1418cbf40(int64_t argument1)
+// src: PC_PDB_2019 0x1418cbf40
+bool hkbBlenderGenerator::canRecycleOutput() const
 {
-  if ((*(int *)(argument1 + 0xd4) == 1) && (*(float *)(argument1 + 0x88) == 0.0)) {
-    return 1;
-  }
-  return 0;
+    if ((m_numActiveChildren == 1) && (m_referencePoseWeightThreshold == 0.0)) {
+      return true;
+    }
+    return false;
 }
-}   // namespace f4m_1418cbf40
+

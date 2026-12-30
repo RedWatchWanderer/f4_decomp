@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "MovementControllerAI.h"
 
 // @f4 0x1424ec270
 namespace f4m_1424ec270 {
@@ -24,13 +25,13 @@ float FUN_1424ec270(float first, float second)
 }   // namespace f4m_1424ec270
 
 // @f4 0x1424ec2a0
-namespace f4m_1424ec2a0 {
-// Linear interpolation from start to end by t.
-float FUN_1424ec2a0(float start, float end, float t)
+namespace MovementUtils {
+// src: PC_PDB_2019 0x1424ec2a0
+float InterpolateValue(float afSource, float afTarget, float afGain)
 {
-    return (end - start) * t + start;
+    return (afTarget - afSource) * afGain + afSource;
 }
-}   // namespace f4m_1424ec2a0
+}
 
 // @f4 0x1424ec2c0
 namespace f4m_1424ec2c0 {
@@ -163,13 +164,10 @@ void* FUN_1424ec560(Self_1424ec560* object)
 }   // namespace f4m_1424ec560
 
 // @f4 0x1424ec590
-namespace f4m_1424ec590 {
-class MovementControllerAI;
-
-void FUN_1424ec590(MovementControllerAI*)
+// src: PC_PDB_2019 0x1424ec590
+void MovementControllerAI::Init()
 {
 }
-}   // namespace f4m_1424ec590
 
 // @f4 0x1424ec8d0
 namespace f4m_1424ec8d0 {

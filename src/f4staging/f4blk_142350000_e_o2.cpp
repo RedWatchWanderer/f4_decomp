@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <xmmintrin.h>
+#include "Scaleform_UnopenedFile.h"
 
 // @f4 0x14235e0f0
 namespace f4m_14235e0f0 {
@@ -237,10 +238,13 @@ void Object_14235e9e0::FUN_14235e9e0()
 }   // namespace f4m_14235e9e0
 
 // @f4 0x14235e9f0
-namespace f4m_14235e9f0 {
-// Returns zero.
-int FUN_14235e9f0() { return 0; }
-}   // namespace f4m_14235e9f0
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235e9f0
+int UnopenedFile::BytesAvailable()
+{
+    return 0;
+}
+}
 
 // @f4 0x14235ea00
 namespace f4m_14235ea00 {
@@ -273,13 +277,13 @@ void FUN_14235ea00(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_14235ea00
 
 // @f4 0x14235ea10
-namespace f4m_14235ea10 {
-// Always false (a trivial override).
-bool FUN_14235ea10()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ea10
+bool UnopenedFile::ChangeSize(int newSize)
 {
     return false;
 }
-}   // namespace f4m_14235ea10
+}
 
 // @f4 0x14235ea20
 namespace f4m_14235ea20 {
@@ -437,22 +441,22 @@ namespace Scaleform
 }   // namespace f4m_14235ea30
 
 // @f4 0x14235eac0
-namespace f4m_14235eac0 {
-// Always false (a trivial override).
-bool FUN_14235eac0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235eac0
+bool UnopenedFile::Close()
 {
     return false;
 }
-}   // namespace f4m_14235eac0
+}
 
 // @f4 0x14235ead0
-namespace f4m_14235ead0 {
-// Always false (a trivial override).
-bool FUN_14235ead0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ead0
+bool UnopenedFile::CloseCancel()
 {
     return false;
 }
-}   // namespace f4m_14235ead0
+}
 
 // @f4 0x14235eae0
 namespace f4m_14235eae0 {
@@ -486,12 +490,17 @@ void FUN_14235eae0(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_14235eae0
 
 // @f4 0x14235eaf0
-namespace f4m_14235eaf0 {
-int FUN_14235eaf0()
+namespace Scaleform {
+class File;
+}
+
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235eaf0
+int UnopenedFile::CopyFromStream(File* pstream, int byteSize)
 {
     return -1;
 }
-}   // namespace f4m_14235eaf0
+}
 
 // @f4 0x14235eb00
 namespace f4m_14235eb00 {
@@ -530,13 +539,13 @@ void Object_14235eb00::FUN_14235eb00()
 }   // namespace f4m_14235eb00
 
 // @f4 0x14235eb10
-namespace f4m_14235eb10 {
-// Always false (a trivial override).
-bool FUN_14235eb10()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235eb10
+bool UnopenedFile::Flush()
 {
     return false;
 }
-}   // namespace f4m_14235eb10
+}
 
 // @f4 0x14235eb20
 namespace f4m_14235eb20 {
@@ -600,13 +609,13 @@ uint32_t FUN_14235eb30(Container* container)
 }   // namespace f4m_14235eb30
 
 // @f4 0x14235eb50
-namespace f4m_14235eb50 {
-// Returns the fixed value 0x1001; what the value means is not known yet.
-int FUN_14235eb50()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235eb50
+int UnopenedFile::GetErrorCode()
 {
     return 0x1001;
 }
-}   // namespace f4m_14235eb50
+}
 
 // @f4 0x14235eb60
 namespace f4m_14235eb60 {
@@ -633,16 +642,22 @@ void Object_14235eb60::FUN_14235eb60()
 }   // namespace f4m_14235eb60
 
 // @f4 0x14235eb70
-namespace f4m_14235eb70 {
-// Returns zero.
-int FUN_14235eb70() { return 0; }
-}   // namespace f4m_14235eb70
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235eb70
+const char* UnopenedFile::GetFilePath()
+{
+    return NULL;
+}
+}
 
 // @f4 0x14235eb80
-namespace f4m_14235eb80 {
-// Returns zero.
-int FUN_14235eb80() { return 0; }
-}   // namespace f4m_14235eb80
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235eb80
+int UnopenedFile::GetLength()
+{
+    return 0;
+}
+}
 
 // @f4 0x14235eb90
 namespace f4m_14235eb90 {
@@ -693,13 +708,13 @@ bool Owner::FUN_14235ebc0() const
 }   // namespace f4m_14235ebc0
 
 // @f4 0x14235ebf0
-namespace f4m_14235ebf0 {
-// Always false (a trivial override).
-bool FUN_14235ebf0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ebf0
+bool UnopenedFile::IsValid()
 {
     return false;
 }
-}   // namespace f4m_14235ebf0
+}
 
 // @f4 0x14235ec00
 namespace f4m_14235ec00 {
@@ -728,19 +743,22 @@ void Object_14235ec00::FUN_14235ec00()
 }   // namespace f4m_14235ec00
 
 // @f4 0x14235ec10
-namespace f4m_14235ec10 {
-// Always false (a trivial override).
-bool FUN_14235ec10()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ec10
+bool UnopenedFile::IsWritable()
 {
     return false;
 }
-}   // namespace f4m_14235ec10
+}
 
 // @f4 0x14235ec20
-namespace f4m_14235ec20 {
-// Returns zero.
-int FUN_14235ec20() { return 0; }
-}   // namespace f4m_14235ec20
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ec20
+__int64 UnopenedFile::LGetLength()
+{
+    return 0;
+}
+}
 
 // @f4 0x14235ec30
 namespace f4m_14235ec30 {
@@ -781,13 +799,13 @@ void Object_14235ec30::FUN_14235ec30()
 }   // namespace f4m_14235ec30
 
 // @f4 0x14235ec40
-namespace f4m_14235ec40 {
-// Returns the not-found marker used by the lookups of this file.
-int64_t FUN_14235ec40(void)
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ec40
+__int64 UnopenedFile::LSeek(__int64 offset, int origin)
 {
     return -1;
 }
-}   // namespace f4m_14235ec40
+}
 
 // @f4 0x14235ec50
 namespace f4m_14235ec50 {
@@ -818,10 +836,13 @@ void Object_14235ec50::FUN_14235ec50()
 }   // namespace f4m_14235ec50
 
 // @f4 0x14235ec60
-namespace f4m_14235ec60 {
-// Returns zero.
-int FUN_14235ec60() { return 0; }
-}   // namespace f4m_14235ec60
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ec60
+__int64 UnopenedFile::LTell()
+{
+    return 0;
+}
+}
 
 // @f4 0x14235ec70
 namespace f4m_14235ec70 {
@@ -904,12 +925,13 @@ bool FUN_14235ec70(Loader* self, void* source, uint32_t flags, int mode)
 }   // namespace f4m_14235ec70
 
 // @f4 0x14235ed80
-namespace f4m_14235ed80 {
-int FUN_14235ed80()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ed80
+int UnopenedFile::Read(unsigned char* pbuffer, int numBytes)
 {
     return -1;
 }
-}   // namespace f4m_14235ed80
+}
 
 // @f4 0x14235ed90
 namespace f4m_14235ed90 {
@@ -949,13 +971,13 @@ void Object_14235ed90::FUN_14235ed90()
 }   // namespace f4m_14235ed90
 
 // @f4 0x14235eda0
-namespace f4m_14235eda0 {
-// Always returns -1.
-int32_t FUN_14235eda0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235eda0
+int UnopenedFile::Seek(int offset, int origin)
 {
     return -1;
 }
-}   // namespace f4m_14235eda0
+}
 
 // @f4 0x14235edb0
 namespace f4m_14235edb0 {
@@ -992,10 +1014,13 @@ void Object_14235edb0::FUN_14235edb0()
 }   // namespace f4m_14235edb0
 
 // @f4 0x14235edc0
-namespace f4m_14235edc0 {
-// Returns zero.
-int FUN_14235edc0() { return 0; }
-}   // namespace f4m_14235edc0
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235edc0
+int UnopenedFile::SkipBytes(int numBytes)
+{
+    return 0;
+}
+}
 
 // @f4 0x14235edd0
 namespace f4m_14235edd0 {
@@ -1025,18 +1050,22 @@ void Object_14235edd0::FUN_14235edd0()
 }   // namespace f4m_14235edd0
 
 // @f4 0x14235ede0
-namespace f4m_14235ede0 {
-// Returns zero.
-int FUN_14235ede0() { return 0; }
-}   // namespace f4m_14235ede0
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235ede0
+int UnopenedFile::Tell()
+{
+    return 0;
+}
+}
 
 // @f4 0x14235edf0
-namespace f4m_14235edf0 {
-int FUN_14235edf0()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14235edf0
+int UnopenedFile::Write(const unsigned char* pbuffer, int numBytes)
 {
     return -1;
 }
-}   // namespace f4m_14235edf0
+}
 
 // @f4 0x14235ee00
 namespace f4m_14235ee00 {

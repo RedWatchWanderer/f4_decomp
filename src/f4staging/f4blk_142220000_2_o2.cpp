@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142220000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_Event.h"
 
 
 // @f4 0x142222000
@@ -842,24 +844,42 @@ void* FUN_142222280(Object* apArg1)
 }   // namespace f4m_142222280
 
 // @f4 0x142222290
-namespace f4m_142222290 {
-extern unsigned char DAT_142ecedd8[];
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ecedd8;   // Scaleform::GFx::AS3::fl_events::EventTI
 
-void* FUN_142222290()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+// src: PC_PDB_2019 0x142222290
+const Scaleform::GFx::AS3::TypeInfo& Event::GetTypeInfo()
 {
     return DAT_142ecedd8;
 }
-}   // namespace f4m_142222290
+}
+}
+}
+}
+}
 
 // @f4 0x1422222a0
-namespace f4m_1422222a0 {
-extern unsigned char DAT_142ed5d90[];
+extern const Scaleform::GFx::AS3::TypeInfo DAT_142ed5d90;   // Scaleform::GFx::AS3::fl_display::InteractiveObjectTI
 
-void* FUN_1422222a0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x1422222a0
+const Scaleform::GFx::AS3::TypeInfo& InteractiveObject::GetTypeInfo()
 {
     return DAT_142ed5d90;
 }
-}   // namespace f4m_1422222a0
+}
+}
+}
+}
+}
 
 // @f4 0x1422222b0
 namespace f4m_1422222b0 {

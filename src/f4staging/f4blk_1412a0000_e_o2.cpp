@@ -2,23 +2,18 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MessageBoxData.h"
 
 // @f4 0x1412ae720
-namespace f4m_1412ae720 {
-struct FUN_1412ae720_Item
+namespace nsMessageBoxMenu {
+// src: PC_PDB_2019 0x1412ae720
+int MessageDataCompare(const MessageBoxData* apMenu1, const MessageBoxData* apMenu2)
 {
-    uint8_t unk00[0x60];
-    int32_t order; // 0x60
-};
-
-// Reasoned: three-way comparison by order (0x60).
-int32_t FUN_1412ae720(const FUN_1412ae720_Item* a, const FUN_1412ae720_Item* b)
-{
-    if (a->order > b->order)
+    if (apMenu1->eMenuDepth > apMenu2->eMenuDepth)
         return 1;
-    return b->order > a->order ? -1 : 0;
+    return apMenu2->eMenuDepth > apMenu1->eMenuDepth ? -1 : 0;
 }
-}   // namespace f4m_1412ae720
+}
 
 // @f4 0x1412ae750
 namespace f4m_1412ae750 {

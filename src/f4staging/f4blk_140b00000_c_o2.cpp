@@ -7,16 +7,13 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "ContainerMenuBase.h"
 
 // @f4 0x140b0c100
-namespace f4m_140b0c100 {
-class BarterMenu;
-
-// src: RTTI (slot 31 of BarterMenu's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140b0c100(BarterMenu* object)
+// src: PC_PDB_2019 0x140b0c100
+void ContainerMenuBase::UpdateItemPickpocketInfo(int, bool, int)
 {
 }
-}   // namespace f4m_140b0c100
 
 // @f4 0x140b0c2d0
 namespace f4m_140b0c2d0 {

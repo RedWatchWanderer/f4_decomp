@@ -11,47 +11,65 @@
 
 // @f4 0x140c50080
 namespace f4m_140c50080 {
-struct ActiveEffect;
-struct Object2;
-struct Object3;
-
-struct ActiveEffect
+template <class CharT, int Capacity, class Policy>
+class BSStringT
 {
-    uint8_t pad0[0x50];
-    Object2* pEffect;
+public:
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+};
+class DynamicMemoryManagementPol;
+
+class BGSLocalizedString {
+public:
+    const char* QString() const;
 };
 
-struct Object2
-{
-    uint8_t pad0[0x10];
-    Object3* m10;
-};
+class EffectSetting;
+class EffectItem;
+class ActiveEffect;
 
-struct Object3
+class EffectSetting
 {
+public:
     uint8_t pad0[0x198];
-    unsigned char m198;
+    BGSLocalizedString strMagicItemDescription;
 };
 
-struct ReplaceTagsFunc
+class EffectItem
 {
-    void* m0;
-    int m8;
-    uint8_t padc[0x4];
-    void* m10;
-    void* m18;
-    void* m20;
+public:
+    uint8_t pad0[0x10];
+    EffectSetting* pEffectSetting;
+};
+
+class ActiveEffect
+{
+public:
+    uint8_t pad0[0x50];
+    EffectItem* pEffect;
+
+    // src: PC_PDB_2019 0x140c50080
+    void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol>& arBuffer, const char* apBeginTagFormat, const char* apEndTagFormat);
+};
+
+struct ActiveEffectReplaceTagsFunc
+{
+    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;
+    ActiveEffect* pEffect;
+    const char* pBeginTagFormat;
+    const char* pEndTagFormat;
 };
 
 extern int DAT_1438cce00;
 extern bool DAT_1438cc980[];
 extern __declspec(thread) int DAT_146a8c9c0;
 
-char* FUN_1401b2e10(void*) throw();
-bool FUN_140044040(void*, char*, uint64_t) throw();
-__declspec(noalias) void FUN_140c51460(void*, ReplaceTagsFunc*) throw();
-__declspec(noalias) void FUN_141b0f450(void*, void*) throw();
-void FUN_141b0f2e0(void*, void*, int);
+bool BSStringT_char__Set(void* arBuffer, const char* apString, uint64_t auiMaxLen) throw();
+__declspec(noalias) void ReplaceTagsWithText_ActiveEffectReplaceTagsFunc(void* aInOutText, ActiveEffectReplaceTagsFunc& arReplaceFunc) throw();
+__declspec(noalias) void MemoryManager__UpdateInitState(void* apInstanceBuffer, void* apuiInitFence) throw();
+void MemoryManager__Deallocate(void* apManager, void* apMem, int abAlignmentRequired);
 
 struct ContextGuard {
     int saved;
@@ -59,32 +77,31 @@ struct ContextGuard {
     ~ContextGuard() { DAT_146a8c9c0 = saved; }
 };
 
-void FUN_140c50080(ActiveEffect* apThis, void* arBuffer, char* apBeginTagFormat, uint8_t* apEndTagFormat)
+void ActiveEffect::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol>& arBuffer, const char* apBeginTagFormat, const char* apEndTagFormat)
 {
-    ReplaceTagsFunc func;
-    ContextGuard guard(0x5c);
+    ActiveEffectReplaceTagsFunc func;
+    ContextGuard tempMemContext36(0x5c);
 
-    
-    func.m0 = 0;
-    func.m8 = 0;
-    func.m10 = apThis;
-    func.m18 = apBeginTagFormat;
-    func.m20 = apEndTagFormat;
+    func.cBuffer.pString = 0;
+    func.cBuffer.sLen = 0;
+    func.cBuffer.sMaxLen = 0;
+    func.pEffect = this;
+    func.pBeginTagFormat = apBeginTagFormat;
+    func.pEndTagFormat = apEndTagFormat;
     {
-
-    char* text = FUN_1401b2e10(&apThis->pEffect->m10->m198);
-    FUN_140044040(arBuffer, text, 0);
+        const char* text = this->pEffect->pEffectSetting->strMagicItemDescription.QString();
+        BSStringT_char__Set(&arBuffer, text, 0);
     }
-    FUN_140c51460(arBuffer, &func);
+    ReplaceTagsWithText_ActiveEffectReplaceTagsFunc(&arBuffer, func);
 
-    void* allocated = func.m0;
+    void* allocated = func.cBuffer.pString;
     if (allocated != 0)
     {
         if (DAT_1438cce00 != 2)
         {
-            FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+            MemoryManager__UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
         }
-        FUN_141b0f2e0(DAT_1438cc980, allocated, 0);
+        MemoryManager__Deallocate(DAT_1438cc980, allocated, 0);
     }
 }
 }   // namespace f4m_140c50080

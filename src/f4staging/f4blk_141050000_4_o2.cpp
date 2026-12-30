@@ -9,6 +9,12 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "CombatInventoryItem.h"
+#include "CombatMagicCaster.h"
+#include "CombatMagicCasterOffensive.h"
+#include "CombatMagicItemSkillChecker.h"
+#include "MagicItem.h"
+#include "MagicItemTraversalFunctor.h"
 
 // @f4 0x141054010
 namespace f4m_141054010 {
@@ -661,24 +667,12 @@ BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* a
 }   // namespace f4m_141054460
 
 // @f4 0x1410544c0
-namespace f4m_1410544c0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1410544c0
+bool CombatMagicItemSkillChecker::CheckValid()
 {
-	char pad00[0x18];
-	unsigned __int64 u18;
-	unsigned char u20;
-};
-
-void FUN_1400793b0(unsigned __int64, Object*);
-
-unsigned int FUN_1410544c0(Object* apThis)
-{
-	FUN_1400793b0(apThis->u18, apThis);
-	return apThis->u20;
+    pMagic->Traverse(*this);
+    return bValid;
 }
-}   // namespace f4m_1410544c0
 
 // @f4 0x1410544f0
 namespace f4m_1410544f0 {
@@ -770,47 +764,36 @@ void DestroyCombatMagicCaster_141054550(CombatMagicCaster* caster)
 }   // namespace f4m_141054550
 
 // @f4 0x141054590
-namespace f4m_141054590 {
-void FUN_141054cc0();
-
-void FUN_141054590(void)
+// src: PC_PDB_2019 0x141054590
+bool CombatMagicCaster::CheckStartCast(const CombatController* apCombatController)
 {
-    FUN_141054cc0();
-    return;
+    return CheckCost(apCombatController);
 }
-}   // namespace f4m_141054590
 
 // @f4 0x1410545a0
-namespace f4m_1410545a0 {
-class CombatMagicCaster;
-
-bool FUN_1410545a0(const CombatMagicCaster*)
+// src: PC_PDB_2019 0x1410545a0
+bool CombatMagicCaster::CheckStopCast(const CombatController*)
 {
     return false;
 }
-}   // namespace f4m_1410545a0
 
 // @f4 0x1410545b0
-namespace f4m_1410545b0 {
-extern "C" float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-// src: reasoned — getter for a global float
-float FUN_1410545b0()
+// src: PC_PDB_2019 0x1410545b0
+float CombatMagicCaster::CalcCastMagicChance(const CombatController*) const
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_1410545b0
 
 // @f4 0x1410545c0
-namespace f4m_1410545c0 {
-extern "C" float DAT_142c4b198;
+extern float DAT_142c4b198;   // 0.01f
 
-// src: reasoned — getter for a global float
-float FUN_1410545c0()
+// src: PC_PDB_2019 0x1410545c0
+float CombatMagicCaster::CalcMagicHoldTime(const CombatController*) const
 {
     return DAT_142c4b198;
 }
-}   // namespace f4m_1410545c0
 
 // @f4 0x1410545d0
 namespace f4m_1410545d0 {
@@ -832,34 +815,22 @@ unsigned __int64 FUN_1410545d0(Object* apThis, unsigned __int64 auiArg1, unsigne
 }   // namespace f4m_1410545d0
 
 // @f4 0x141054600
-namespace f4m_141054600 {
-class CombatMagicCaster;
-
-// src: RTTI (slot 11 of CombatMagicCaster's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141054600(CombatMagicCaster* object)
+// src: PC_PDB_2019 0x141054600
+void CombatMagicCaster::NotifyStartCast(const CombatController*)
 {
 }
-}   // namespace f4m_141054600
 
 // @f4 0x141054610
-namespace f4m_141054610 {
-class CombatMagicCaster;
-
-// src: RTTI (slot 12 of CombatMagicCaster's vtable, shared with 8 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141054610(CombatMagicCaster* object)
+// src: PC_PDB_2019 0x141054610
+void CombatMagicCaster::NotifyStopCast(const CombatController*)
 {
 }
-}   // namespace f4m_141054610
 
 // @f4 0x141054620
-namespace f4m_141054620 {
-class CombatMagicCaster;
-
-// src: RTTI (slot 13 of CombatMagicCaster's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141054620(CombatMagicCaster* object)
+// src: PC_PDB_2019 0x141054620
+void CombatMagicCaster::SetupAimController(CombatProjectileAimController*)
 {
 }
-}   // namespace f4m_141054620
 
 // @f4 0x141054630
 namespace f4m_141054630 {
@@ -1427,14 +1398,11 @@ bool CombatMagicCaster::FUN_141054e80(void* context)
 }   // namespace f4m_141054e80
 
 // @f4 0x141054f10
-namespace f4m_141054f10 {
-class CombatMagicCasterOffensive;
-
-int FUN_141054f10(const CombatMagicCasterOffensive*)
+// src: PC_PDB_2019 0x141054f10
+CombatInventoryItem::CATEGORY CombatMagicCasterOffensive::GetCategory() const
 {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
-}   // namespace f4m_141054f10
 
 // @f4 0x141054f20
 namespace f4m_141054f20 {

@@ -6,6 +6,11 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSGameDataSystemUtility.h"
+#include "BSMsgDialogSystemUtility.h"
+#include "BSSaveDataSystemUtility.h"
+#include "BSSystemUtility.h"
+#include "NiFile.h"
 
 // @f4 0x14292c030
 namespace f4m_14292c030 {
@@ -33,76 +38,53 @@ Object* FUN_14292c030(Object* object, uint32_t flags)
 }   // namespace f4m_14292c030
 
 // @f4 0x14292c090
-namespace f4m_14292c090 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c090(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c090
+void BSGameDataSystemUtility::DoCheckSpace(int)
 {
 }
-}   // namespace f4m_14292c090
 
 // @f4 0x14292c0a0
-namespace f4m_14292c0a0 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c0a0(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c0a0
+void BSGameDataSystemUtility::DoDataInit(int)
 {
 }
-}   // namespace f4m_14292c0a0
 
 // @f4 0x14292c0b0
-namespace f4m_14292c0b0 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c0b0(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c0b0
+void BSGameDataSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_14292c0b0
 
 // @f4 0x14292c0c0
-namespace f4m_14292c0c0 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c0c0(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c0c0
+void BSGameDataSystemUtility::DoInitialize()
 {
 }
-}   // namespace f4m_14292c0c0
 
 // @f4 0x14292c0d0
-namespace f4m_14292c0d0 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c0d0(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c0d0
+void BSGameDataSystemUtility::DoMessage(
+    const char*, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE)
 {
 }
-}   // namespace f4m_14292c0d0
 
 // @f4 0x14292c0e0
-namespace f4m_14292c0e0 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c0e0(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c0e0
+void BSGameDataSystemUtility::EnumerateDLCPackages(bool aWarnAboutNewDLC)
 {
 }
-}   // namespace f4m_14292c0e0
 
 // @f4 0x14292c0f0
-namespace f4m_14292c0f0 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c0f0(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c0f0
+void BSGameDataSystemUtility::FindAndRegisterDLC(bool AllowRegisteringDLC)
 {
 }
-}   // namespace f4m_14292c0f0
 
 // @f4 0x14292c100
-namespace f4m_14292c100 {
-class BSGameDataSystemUtility;
-
-void FUN_14292c100(BSGameDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c100
+void BSGameDataSystemUtility::UnregisterDLC(unsigned int aDLCIndex)
 {
 }
-}   // namespace f4m_14292c100
 
 // @f4 0x14292c110
 namespace f4m_14292c110 {
@@ -323,14 +305,11 @@ void FUN_14292c1f0(Object* apArg1)
 }   // namespace f4m_14292c1f0
 
 // @f4 0x14292c200
-namespace f4m_14292c200 {
-class BSSaveDataSystemUtility;
-
-int FUN_14292c200(const BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c200
+BSSaveDataSystemUtilityFile* BSSaveDataSystemUtility::CreateUtilFile(const char*, NiFile::OpenMode)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_14292c200
 
 // @f4 0x14292c210
 namespace f4m_14292c210 {
@@ -512,82 +491,51 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 }   // namespace f4m_14292c2c0
 
 // @f4 0x14292c330
-namespace f4m_14292c330 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c330(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c330
+void BSSaveDataSystemUtility::AutoLoadData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c330
 
 // @f4 0x14292c340
-namespace f4m_14292c340 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c340(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c340
+void BSSaveDataSystemUtility::AutoSaveData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c340
 
 // @f4 0x14292c350
-namespace f4m_14292c350 {
-class BSSaveDataSystemUtility;
-
-void FUN_14292c350(BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c350
+void BSSaveDataSystemUtility::CallPlatformSpecificUI()
 {
 }
-}   // namespace f4m_14292c350
 
 // @f4 0x14292c360
-namespace f4m_14292c360 {
-class BSSaveDataSystemUtility;
-
-void FUN_14292c360(BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c360
+void BSSaveDataSystemUtility::DeleteData(const char*)
 {
 }
-}   // namespace f4m_14292c360
 
 // @f4 0x14292c370
-namespace f4m_14292c370 {
-class BSSaveDataSystemUtility;
-
-bool FUN_14292c370(const BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c370
+bool BSSaveDataSystemUtility::DoGetCanSave() const
 {
     return true;
 }
-}   // namespace f4m_14292c370
 
 // @f4 0x14292c380
-namespace f4m_14292c380 {
-class BSSaveDataSystemUtility;
-
-int FUN_14292c380(const BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c380
+unsigned __int64 BSSaveDataSystemUtility::DoGetFreeSpaceSize() const
 {
     return 0;
 }
-}   // namespace f4m_14292c380
 
 // @f4 0x14292c390
-namespace f4m_14292c390 {
-class BSSaveDataSystemUtility;
-
-bool FUN_14292c390(const BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c390
+bool BSSaveDataSystemUtility::DoValidateUser()
 {
     return true;
 }
-}   // namespace f4m_14292c390
 
 // @f4 0x14292c3a0
 namespace f4m_14292c3a0 {
@@ -600,132 +548,72 @@ bool FUN_14292c3a0(const BSSaveDataSystemUtility*)
 }   // namespace f4m_14292c3a0
 
 // @f4 0x14292c3b0
-namespace f4m_14292c3b0 {
-class BSSaveDataSystemUtility;
-
-void FUN_14292c3b0(BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c3b0
+void BSSaveDataSystemUtility::FillPlayerIDNameMap(BSTHashMap<unsigned __int64,BSFixedString,BSTDefaultScatterTable>& arMap)
 {
 }
-}   // namespace f4m_14292c3b0
 
 // @f4 0x14292c3c0
-namespace f4m_14292c3c0 {
-class BSSaveDataSystemUtility;
-
-void FUN_14292c3c0(BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c3c0
+void BSSaveDataSystemUtility::FormatSaveDataName(char*)
 {
 }
-}   // namespace f4m_14292c3c0
 
 // @f4 0x14292c3d0
-namespace f4m_14292c3d0 {
-class BSSaveDataSystemUtility;
-
-bool FUN_14292c3d0(const BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c3d0
+bool BSSaveDataSystemUtility::GetMostRecentSaveDataEntry(const char*, BSSaveDataSystemUtility::SaveDataEntry&, bool abFiltered)
 {
     return false;
 }
-}   // namespace f4m_14292c3d0
 
 // @f4 0x14292c3e0
-namespace f4m_14292c3e0 {
-class BSSaveDataSystemUtility;
-
-int FUN_14292c3e0(const BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c3e0
+unsigned int BSSaveDataSystemUtility::GetSaveDataEntries(const char*, BSSaveDataSystemUtility::SaveDataEntry*, unsigned int)
 {
     return 0;
 }
-}   // namespace f4m_14292c3e0
 
 // @f4 0x14292c3f0
-namespace f4m_14292c3f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c3f0(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c3f0
+void BSSaveDataSystemUtility::LoadData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c3f0
 
 // @f4 0x14292c400
-namespace f4m_14292c400 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c400(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c400
+void BSSaveDataSystemUtility::LoadUserData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c400
 
 // @f4 0x14292c410
-namespace f4m_14292c410 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c410(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c410
+void BSSaveDataSystemUtility::QuickLoadData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c410
 
 // @f4 0x14292c420
-namespace f4m_14292c420 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c420(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c420
+void BSSaveDataSystemUtility::QuickSaveData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c420
 
 // @f4 0x14292c430
-namespace f4m_14292c430 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c430(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c430
+void BSSaveDataSystemUtility::SaveData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c430
 
 // @f4 0x14292c440
-namespace f4m_14292c440 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_14292c440(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x14292c440
+void BSSaveDataSystemUtility::SaveUserData(BSSaveDataSystemUtilityFile* apSaveDataFile)
+{
+    pSaveDataFile = apSaveDataFile;
 }
-}   // namespace f4m_14292c440
 
 // @f4 0x14292c450
 namespace f4m_14292c450 {
@@ -737,13 +625,10 @@ void FUN_14292c450(char* buffer, const char* text)
 }   // namespace f4m_14292c450
 
 // @f4 0x14292c460
-namespace f4m_14292c460 {
-class BSSaveDataSystemUtility;
-
-void FUN_14292c460(BSSaveDataSystemUtility*)
+// src: PC_PDB_2019 0x14292c460
+void BSSaveDataSystemUtility::WarnMinimumDiskSpaceNotMet()
 {
 }
-}   // namespace f4m_14292c460
 
 // @f4 0x14292c470
 namespace f4m_14292c470 {
@@ -1582,98 +1467,68 @@ Object* FUN_14292c8f0(Object* apArg1, int apArg2)
 }   // namespace f4m_14292c8f0
 
 // @f4 0x14292c9a0
-namespace f4m_14292c9a0 {
-class BSSystemUtility;
-
-void FUN_14292c9a0(BSSystemUtility*)
+// src: PC_PDB_2019 0x14292c9a0
+void BSSystemUtility::DoAuthenticateUser()
 {
 }
-}   // namespace f4m_14292c9a0
 
 // @f4 0x14292c9b0
-namespace f4m_14292c9b0 {
-class BSSystemUtility;
-
-void FUN_14292c9b0(BSSystemUtility*)
+// src: PC_PDB_2019 0x14292c9b0
+void BSSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_14292c9b0
 
 // @f4 0x14292c9c0
-namespace f4m_14292c9c0 {
-class BSSystemUtility;
-
-void FUN_14292c9c0(BSSystemUtility*)
+// src: PC_PDB_2019 0x14292c9c0
+void BSSystemUtility::DoDisplayMarketplaceDialog(unsigned int)
 {
 }
-}   // namespace f4m_14292c9c0
 
 // @f4 0x14292c9d0
-namespace f4m_14292c9d0 {
-class BSSystemUtility;
-
-bool FUN_14292c9d0(const BSSystemUtility*)
+// src: PC_PDB_2019 0x14292c9d0
+bool BSSystemUtility::DoGetAdditionalContentIsAvailable(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292c9d0
 
 // @f4 0x14292c9e0
-namespace f4m_14292c9e0 {
-class BSSystemUtility;
-
-bool FUN_14292c9e0(const BSSystemUtility*)
+// src: PC_PDB_2019 0x14292c9e0
+bool BSSystemUtility::DoGetAdditionalContentIsDownloaded(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292c9e0
 
 // @f4 0x14292c9f0
-namespace f4m_14292c9f0 {
-class BSSystemUtility;
-
-bool FUN_14292c9f0(const BSSystemUtility*)
+// src: PC_PDB_2019 0x14292c9f0
+bool BSSystemUtility::DoGetAdditionalContentIsInstalled(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292c9f0
 
 // @f4 0x14292ca00
-namespace f4m_14292ca00 {
-class BSSystemUtility;
-
-bool FUN_14292ca00(const BSSystemUtility*)
+// src: PC_PDB_2019 0x14292ca00
+bool BSSystemUtility::DoGetAdditionalContentIsOwned(unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_14292ca00
 
 // @f4 0x14292ca10
-namespace f4m_14292ca10 {
-class BSSystemUtility;
-
-void FUN_14292ca10(BSSystemUtility*)
+// src: PC_PDB_2019 0x14292ca10
+void BSSystemUtility::DoInitialize(const char*, const char*, unsigned int, bool, bool)
 {
 }
-}   // namespace f4m_14292ca10
 
 // @f4 0x14292ca20
-namespace f4m_14292ca20 {
-class BSSystemUtility;
-
-void FUN_14292ca20(BSSystemUtility*)
+// src: PC_PDB_2019 0x14292ca20
+void BSSystemUtility::DoUpdate()
 {
 }
-}   // namespace f4m_14292ca20
 
 // @f4 0x14292ca30
-namespace f4m_14292ca30 {
-class BSSystemUtility;
-
-void FUN_14292ca30(BSSystemUtility*)
+// src: PC_PDB_2019 0x14292ca30
+void BSSystemUtility::GetAuthenticationInfo(char*& astrAuthID, unsigned __int64& aAuthIDSize)
 {
 }
-}   // namespace f4m_14292ca30
 
 // @f4 0x14292ca40
 namespace f4m_14292ca40 {

@@ -118,75 +118,143 @@ IngredientItem::IngredientItem()
 
 // @f4 0x140075330
 namespace f4m_140075330 {
-extern "C" void FUN_140077730(void* self);
+struct MagicItem {
+    void InitializeData();
+};
 
-void FUN_140075330(void* self) {
-    *(int*)((char*)self + 0x178) = -1;
-    *(int*)((char*)self + 0x17c) = 0;
-    FUN_140077730(self);
+struct IngredientItem {
+    virtual void InitializeData();
+
+    char pad008[0x170];
+    struct Data {
+        int iCostOverride; // 0x00
+        unsigned int iFlags; // 0x04
+    } data; // 0x178
+};
+
+// src: PC_PDB_2019 0x140075330
+void IngredientItem::InitializeData()
+{
+    this->data.iCostOverride = -1;
+    this->data.iFlags = 0;
+    ((MagicItem*)this)->InitializeData();
 }
 }   // namespace f4m_140075330
 
 // @f4 0x140075350
 namespace f4m_140075350 {
-void FUN_140078cf0(void*);
-void FUN_140152220(void*);
+struct MagicItem {
+    void RemoveAllEffects();
+};
 
-void FUN_140075350(void* apArg1)
+struct TESForm {
+    void ClearData();
+};
+
+struct IngredientItem {
+    virtual void ClearData();
+};
+
+// src: PC_PDB_2019 0x140075350
+void IngredientItem::ClearData()
 {
-    FUN_140078cf0(apArg1);
-    FUN_140152220(apArg1);
+    ((MagicItem*)this)->RemoveAllEffects();
+    ((TESForm*)this)->ClearData();
 }
 }   // namespace f4m_140075350
 
 // @f4 0x140075380
+// src: PC_PDB_2019 0x140075380
 namespace f4m_140075380 {
-extern "C" void FUN_140077d70(void* self);
 
-void FUN_140075380(void* self) {
-    uint8_t b = (uint8_t)((*(uint32_t*)((char*)self + 0x10)) >> 3);
-    if (!(b & 1)) FUN_140077d70(self);
+class MagicItem
+{
+public:
+	virtual void InitItemImpl();
+};
+
+class IngredientItem : public MagicItem
+{
+public:
+	virtual void InitItemImpl();
+};
+
+void IngredientItem::InitItemImpl()
+{
+	uint8_t b = (uint8_t)((*(uint32_t*)((char*)this + 0x10)) >> 3);
+	if (!(b & 1)) {
+		MagicItem::InitItemImpl();
+	}
 }
-}   // namespace f4m_140075380
+
+}	// namespace f4m_140075380
 
 // @f4 0x1400753a0
+// src: PC_PDB_2019 0x1400753a0
 namespace f4m_1400753a0 {
-struct GlobalData;
 
-GlobalData* FUN_14006b2a0();
+class BGSDefaultObjectManager;
+class BGSKeyword;
+
+template<typename T>
+struct BSTSingletonImplicit
+{
+	static T& QInstance();
+};
 
 class IngredientItem
 {
 public:
-    void* FUN_1400753a0();
+	virtual BGSKeyword* GetDefaultKeyword() const;
 };
 
-// Returns the pointer held at +0x768 of the lazily created global singleton.
-void* IngredientItem::FUN_1400753a0()
+BGSKeyword* IngredientItem::GetDefaultKeyword() const
 {
-    GlobalData* data = FUN_14006b2a0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(data) + 0x768);
+	BGSDefaultObjectManager& data = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
+	return *reinterpret_cast<BGSKeyword**>(reinterpret_cast<unsigned char*>(&data) + 0x768);
 }
-}   // namespace f4m_1400753a0
+
+}	// namespace f4m_1400753a0
 
 // @f4 0x1400753c0
+// src: PC_PDB_2019 0x1400753c0
 namespace f4m_1400753c0 {
-typedef void (*Fn)(void*, int);
 
-void FUN_1400753c0(void* self, int shift) {
-    *(uint16_t*)((char*)self + 0x180) |= (uint16_t)(1u << (shift & 0xff));
-    Fn fn = ((Fn*)*(void***)self)[13];
-    fn(self, (int)0x80000000);
+class IngredientItem
+{
+public:
+	char pad00[0x180];
+	struct GameData
+	{
+		uint16_t usKnownEffectFlags;	// 0x0
+		uint16_t usPlayerUses;		// 0x2
+	};
+	GameData gamedata;	// 0x180
+
+	void SetIngredientEffectLearned(unsigned int aiEffectIndex);
+};
+
+void IngredientItem::SetIngredientEffectLearned(unsigned int aiEffectIndex)
+{
+	gamedata.usKnownEffectFlags |= (uint16_t)(1u << (aiEffectIndex & 0xff));
+	typedef void (*AddChangeFn)(IngredientItem*, int);
+	AddChangeFn addChange = ((AddChangeFn*)*(void***)this)[13];
+	addChange(this, (int)0x80000000);
 }
-}   // namespace f4m_1400753c0
+
+}	// namespace f4m_1400753c0
 
 // @f4 0x1400753f0
 namespace f4m_1400753f0 {
-// A game object whose virtual entry at +0x68 takes a flag mask and whose 16-bit
-// mask at +0x180 collects one bit per step.
-class UnkFlagOwner
+// src: PC_PDB_2019 0x1400753f0
+class IngredientItem
 {
 public:
+    struct GameData {
+        unsigned short usKnownEffectFlags;
+        unsigned short usPlayerUses;
+    };
+
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -200,66 +268,20 @@ public:
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
-    virtual void unk68(uint32_t mask);
+    virtual void AddChange(int aiChangeFlags);
 
-    uint64_t unk008; // 008
-    uint64_t unk010; // 010
-    uint64_t unk018; // 018
-    uint64_t unk020; // 020
-    uint64_t unk028; // 028
-    uint64_t unk030; // 030
-    uint64_t unk038; // 038
-    uint64_t unk040; // 040
-    uint64_t unk048; // 048
-    uint64_t unk050; // 050
-    uint64_t unk058; // 058
-    uint64_t unk060; // 060
-    uint64_t unk068; // 068
-    uint64_t unk070; // 070
-    uint64_t unk078; // 078
-    uint64_t unk080; // 080
-    uint64_t unk088; // 088
-    uint64_t unk090; // 090
-    uint64_t unk098; // 098
-    uint64_t unk0A0; // 0A0
-    uint64_t unk0A8; // 0A8
-    uint64_t unk0B0; // 0B0
-    uint64_t unk0B8; // 0B8
-    uint64_t unk0C0; // 0C0
-    uint64_t unk0C8; // 0C8
-    uint64_t unk0D0; // 0D0
-    uint64_t unk0D8; // 0D8
-    uint64_t unk0E0; // 0E0
-    uint64_t unk0E8; // 0E8
-    uint64_t unk0F0; // 0F0
-    uint64_t unk0F8; // 0F8
-    uint64_t unk100; // 100
-    uint64_t unk108; // 108
-    uint64_t unk110; // 110
-    uint64_t unk118; // 118
-    uint64_t unk120; // 120
-    uint64_t unk128; // 128
-    uint64_t unk130; // 130
-    uint64_t unk138; // 138
-    uint64_t unk140; // 140
-    uint64_t unk148; // 148
-    uint64_t unk150; // 150
-    uint64_t unk158; // 158
-    uint64_t unk160; // 160
-    uint64_t unk168; // 168
-    uint64_t unk170; // 170
-    uint64_t unk178; // 178
+    char pad08[0x180 - 0x8];
+    GameData gamedata; // 0x180
 
-    uint16_t unk180; // 180
+    void LearnAllIngredientEffects();
 };
 
-// Marks the owner's four steps one after another.
-void FUN_1400753f0(UnkFlagOwner* owner)
+void IngredientItem::LearnAllIngredientEffects()
 {
-    for (uint32_t index = 0; index < 4; ++index)
+    for (unsigned int iindex = 0; iindex < 4; ++iindex)
     {
-        owner->unk180 |= (uint16_t)(1 << index);
-        owner->unk68(0x80000000);
+        this->gamedata.usKnownEffectFlags |= (unsigned short)(1 << iindex);
+        this->AddChange(0x80000000);
     }
 }
 }   // namespace f4m_1400753f0
@@ -323,8 +345,22 @@ unsigned int IngredientItem::LearnNextIngredientEffect() {
 
 // @f4 0x1400754b0
 namespace f4m_1400754b0 {
+
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+    };
+};
+
 struct IngredientItem
 {
+    struct GameData {
+        unsigned short usKnownEffectFlags;
+        unsigned short usPlayerUses;
+    };
+
     enum
     {
         kAddChangeSlot = 13,
@@ -340,10 +376,8 @@ struct IngredientItem
     std::aligned_storage<0x10, 8>::type destructibleObject;
     std::aligned_storage<0x18, 8>::type pickupPutdownSounds;
     std::aligned_storage<0x10, 8>::type value;
-    int32_t ingredientValue;
-    uint32_t ingredientFlags;
-    uint16_t knownEffects;
-    uint16_t consumptionProgress;
+    MagicItem::Data data;      // 0x178
+    GameData gamedata;         // 0x180
 
     void MarkEffectsChanged()
     {
@@ -351,24 +385,25 @@ struct IngredientItem
         reinterpret_cast<AddChange>(formDispatch[kAddChangeSlot])(this, 0x80000000);
     }
 
-    int FUN_140075440();
-    int FUN_1400754b0(uint16_t consumed);
+    unsigned int LearnNextIngredientEffect();
+    unsigned int AddIngredientUse(unsigned short asUses);
 };
 
 extern int32_t DAT_1436cfde0;
 
-int IngredientItem::FUN_1400754b0(uint16_t consumed)
+// src: PC_PDB_2019 0x1400754b0
+unsigned int IngredientItem::AddIngredientUse(unsigned short asUses)
 {
-    int learnedEffect = -1;
-    consumptionProgress += consumed;
-    const int32_t remaining = consumptionProgress - DAT_1436cfde0;
-    if (remaining >= 0)
+    int uilearnedEffect = -1;
+    this->gamedata.usPlayerUses += asUses;
+    const int32_t ithresholdExcess = this->gamedata.usPlayerUses - DAT_1436cfde0;
+    if (ithresholdExcess >= 0)
     {
-        learnedEffect = FUN_140075440();
-        consumptionProgress = static_cast<uint16_t>(remaining);
+        uilearnedEffect = LearnNextIngredientEffect();
+        this->gamedata.usPlayerUses = static_cast<uint16_t>(ithresholdExcess);
     }
     MarkEffectsChanged();
-    return learnedEffect;
+    return uilearnedEffect;
 }
 }   // namespace f4m_1400754b0
 
@@ -896,186 +931,181 @@ void IngredientItem::RevertSharedData(BGSLoadGameBuffer* apBuffer)
 
 // @f4 0x140075ac0
 namespace f4m_140075ac0 {
-// IngredientItem virtual function slot 17 (src: RTTI). Serializes the ingredient's
-// packed value into the caller's record when the record accepts embedded data.
+// src: PC_PDB_2019 0x140075ac0
 
-// Record buffer written by the serialize helpers.  src: layout inferred from use.
+class BGSSaveGameBuffer {
+public:
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize, unsigned int aiUnusuedMetaDataArg);
+};
+
 #pragma pack(push, 1)
-struct ItemSaveBuffer {
+class BGSSaveFormBuffer {
+public:
     char padding[0x1b];
-    uint32_t flags;
+    uint32_t iChangeFlags;
 };
 #pragma pack(pop)
 
-struct IngredientItem {
-    char padding[0x180];
-    uint32_t value;
-
-    void FUN_140075ac0(ItemSaveBuffer* buffer);
+class TESForm {
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-void FUN_140152a00(void* item, void* buffer);
-void FUN_140d09eb0(void* buffer, const void* source, uint32_t count, uint32_t flag,
-                   uint32_t reserved);
+class IngredientItem : public TESForm {
+public:
+    struct GameData {
+        unsigned short usKnownEffectFlags;
+        unsigned short usPlayerUses;
+    };
 
-void IngredientItem::FUN_140075ac0(ItemSaveBuffer* buffer) {
-    FUN_140152a00(this, buffer);
-    if (buffer->flags & 0x80000000u) {
-        FUN_140d09eb0(buffer, &this->value, 4, 1, 0);
+    char padding[0x180 - 0x8];
+    GameData gamedata; // 0x180
+
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+};
+
+void IngredientItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
+    TESForm::SaveGame(apSaveGameBuffer);
+    if (apSaveGameBuffer->iChangeFlags & 0x80000000u) {
+        ((BGSSaveGameBuffer*)apSaveGameBuffer)->SaveDataEndian(&this->gamedata, 4, 1, 0);
     }
 }
 }   // namespace f4m_140075ac0
 
 // @f4 0x140075b10
 namespace f4m_140075b10 {
-// Virtual slot 18: runs the base form handler on the buffer, then, when the buffer's change flags have bit 31 set,
-// reads the 4-byte value at 0x180.
+// src: PC_PDB_2019 0x140075b10
 
-struct FormBuffer
-{
-	void FUN_140d06e20(void* a_out, uint32_t a_size, uint32_t a_count);
-
-	uint64_t unk00;        // 00
-	uint64_t unk08;        // 08
-	uint64_t unk10;        // 10
-	uint64_t unk18;        // 18
-	uint64_t unk20;        // 20
-	uint64_t unk28;        // 28
-	uint64_t unk30;        // 30
-	uint64_t unk38;        // 38
-	uint32_t changeFlags;  // 40
-};
-
-class IngredientItem  // src: RTTI
+class BGSLoadGameBuffer
 {
 public:
-	void FUN_140152a90(FormBuffer* a_buffer);
-	void FUN_140075b10(FormBuffer* a_buffer);
-
-	uint64_t unk000;  // 000
-	uint64_t unk008;  // 008
-	uint64_t unk010;  // 010
-	uint64_t unk018;  // 018
-	uint64_t unk020;  // 020
-	uint64_t unk028;  // 028
-	uint64_t unk030;  // 030
-	uint64_t unk038;  // 038
-	uint64_t unk040;  // 040
-	uint64_t unk048;  // 048
-	uint64_t unk050;  // 050
-	uint64_t unk058;  // 058
-	uint64_t unk060;  // 060
-	uint64_t unk068;  // 068
-	uint64_t unk070;  // 070
-	uint64_t unk078;  // 078
-	uint64_t unk080;  // 080
-	uint64_t unk088;  // 088
-	uint64_t unk090;  // 090
-	uint64_t unk098;  // 098
-	uint64_t unk0A0;  // 0A0
-	uint64_t unk0A8;  // 0A8
-	uint64_t unk0B0;  // 0B0
-	uint64_t unk0B8;  // 0B8
-	uint64_t unk0C0;  // 0C0
-	uint64_t unk0C8;  // 0C8
-	uint64_t unk0D0;  // 0D0
-	uint64_t unk0D8;  // 0D8
-	uint64_t unk0E0;  // 0E0
-	uint64_t unk0E8;  // 0E8
-	uint64_t unk0F0;  // 0F0
-	uint64_t unk0F8;  // 0F8
-	uint64_t unk100;  // 100
-	uint64_t unk108;  // 108
-	uint64_t unk110;  // 110
-	uint64_t unk118;  // 118
-	uint64_t unk120;  // 120
-	uint64_t unk128;  // 128
-	uint64_t unk130;  // 130
-	uint64_t unk138;  // 138
-	uint64_t unk140;  // 140
-	uint64_t unk148;  // 148
-	uint64_t unk150;  // 150
-	uint64_t unk158;  // 158
-	uint64_t unk160;  // 160
-	uint64_t unk168;  // 168
-	uint64_t unk170;  // 170
-	uint64_t unk178;  // 178
-	uint32_t unk180;  // 180
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-void IngredientItem::FUN_140075b10(FormBuffer* a_buffer)
+class BGSLoadFormBuffer
 {
-	FUN_140152a90(a_buffer);
-	if (a_buffer->changeFlags & 0x80000000)
-		a_buffer->FUN_140d06e20(&unk180, 4, 1);
+public:
+    uint64_t unk00;        // 00
+    uint64_t unk08;        // 08
+    uint64_t unk10;        // 10
+    uint64_t unk18;        // 18
+    uint64_t unk20;        // 20
+    uint64_t unk28;        // 28
+    uint64_t unk30;        // 30
+    uint64_t unk38;        // 38
+    uint32_t iChangeFlags;  // 40
+};
+
+class TESForm {
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class IngredientItem : public TESForm
+{
+public:
+    struct GameData {
+        unsigned short usKnownEffectFlags;
+        unsigned short usPlayerUses;
+    };
+
+    char pad08[0x180 - 0x8];
+    GameData gamedata;  // 180
+
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+void IngredientItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    TESForm::LoadGame(apLoadGameBuffer);
+    if (apLoadGameBuffer->iChangeFlags & 0x80000000)
+        ((BGSLoadGameBuffer*)apLoadGameBuffer)->LoadDataEndian(&this->gamedata, 4, 1);
 }
 }   // namespace f4m_140075b10
 
 // @f4 0x140075b60
+// src: PC_PDB_2019 0x140075b60
 namespace f4m_140075b60 {
-// Reverts the ingredient as any form; when the use change is reverted, no effect is known and the player has not used it.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
+// Reverts the ingredient; when the ingredient-use change is reverted, the known effects and player-use count are cleared.
 
-// Private stand-ins until include/ has the types.
+struct BGSChangeFlags
+{
+	uint32_t iFlags;	// 0x0
+};
 
-// src: RTTI (BGSLoadFormBuffer); the two change-flag fields are named in our own words
 class BGSLoadFormBuffer
 {
 public:
-    unsigned char unknown000[0x40];
-    uint32_t changeFlags;           // 040: the changes this load restores
-    uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
+	char pad00[0x44];
+	BGSChangeFlags iOldChangeFlags;	// 0x44
 };
 
-// src: RTTI (TESForm)
 class TESForm
 {
 public:
-    virtual ~TESForm();
-    void FUN_140152bb0(BGSLoadFormBuffer* buffer);   // TESForm's Revert (src: CommonLibF4 TESForms.h)
-
-    unsigned char unknown008[0x18];
+	virtual ~TESForm();
+	virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-// src: RTTI (IngredientItem; bases MagicItem ... TESValueForm); gamedata and the change type after CommonLibF4
-// MagicItems.h and TESForms.h
 class IngredientItem : public TESForm
 {
 public:
-    enum
-    {
-        kIngredientUse = 1u << 31   // CHANGE_TYPE
-    };
+	enum
+	{
+		kIngredientUse = 1u << 31
+	};
 
-    struct GameData
-    {
-        uint16_t knownEffectFlags;   // 0
-        uint16_t playerUses;         // 2
-    };
+	struct GameData
+	{
+		uint16_t usKnownEffectFlags;	// 0x0
+		uint16_t usPlayerUses;		// 0x2
+	};
 
-    void FUN_140075b60(BGSLoadFormBuffer* buffer);   // Revert
+	virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    unsigned char unknown020[0x160];
-    GameData gamedata;   // 180
+	char pad08[0x178];
+	GameData gamedata;	// 0x180
 };
 
-void IngredientItem::FUN_140075b60(BGSLoadFormBuffer* buffer)
+void IngredientItem::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESForm::FUN_140152bb0(buffer);
-    if (buffer->revertedChangeFlags & kIngredientUse)
-    {
-        gamedata.knownEffectFlags = 0;
-        gamedata.playerUses = 0;
-    }
+	TESForm::Revert(apLoadGameBuffer);
+	if (apLoadGameBuffer->iOldChangeFlags.iFlags & kIngredientUse)
+	{
+		gamedata.usKnownEffectFlags = 0;
+		gamedata.usPlayerUses = 0;
+	}
 }
-}   // namespace f4m_140075b60
+
+}	// namespace f4m_140075b60
 
 // @f4 0x140075c20
+// src: PC_PDB_2019 0x140075c20
 namespace f4m_140075c20 {
-extern "C" void* FUN_14006b1f0();
-void* FUN_140075c20() { void* p = FUN_14006b1f0(); return *(void**)((char*)p + 0x28); }
-}   // namespace f4m_140075c20
+
+class ActorValue;
+class ActorValueInfo;
+
+template<typename T>
+struct BSTSingletonImplicit
+{
+	static T& QInstance();
+};
+
+class IngredientItem
+{
+public:
+	virtual const ActorValueInfo* GetAssociatedSkill() const;
+};
+
+const ActorValueInfo* IngredientItem::GetAssociatedSkill() const
+{
+	ActorValue& actorValue = BSTSingletonImplicit<ActorValue>::QInstance();
+	return *reinterpret_cast<const ActorValueInfo**>(reinterpret_cast<char*>(&actorValue) + 0x28);
+}
+
+}	// namespace f4m_140075c20
 
 // @f4 0x140075c70
 namespace f4m_140075c70 {
@@ -1204,11 +1234,41 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *file, int type) {
 }   // namespace f4m_140075cd0
 
 // @f4 0x140075fd0
+// src: PC_PDB_2019 0x140075fd0
 namespace f4m_140075fd0 {
-void FUN_140075fd0(void* self, void* other) {
-    if (!other) return;
-    if (*(uint8_t*)((char*)other + 0x1a) != *(uint8_t*)((char*)self + 0x1a)) return;
-    *(int*)((char*)self + 0x178) = *(int*)((char*)other + 0x178);
-    *(int*)((char*)self + 0x17c) = *(int*)((char*)other + 0x17c);
+
+class MagicItem
+{
+public:
+	virtual ~MagicItem();
+
+	char pad08[0x170];
+	struct Data
+	{
+		int iCostOverride;	// 0x0
+		unsigned int iFlags;	// 0x4
+	};
+	Data data;	// 0x178
+};
+
+class IngredientItem : public MagicItem
+{
+protected:
+	virtual void CopyMagicItemData(MagicItem* apCopy);
+};
+
+void IngredientItem::CopyMagicItemData(MagicItem* apCopy)
+{
+	if (!apCopy) {
+		return;
+	}
+
+	if (*(uint8_t*)((char*)apCopy + 0x1a) != *(uint8_t*)((char*)this + 0x1a)) {
+		return;
+	}
+
+	data.iCostOverride = apCopy->data.iCostOverride;
+	data.iFlags = apCopy->data.iFlags;
 }
-}   // namespace f4m_140075fd0
+
+}	// namespace f4m_140075fd0

@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "TESBoundAnimObject.h"
+#include "TESBoundObject.h"
+#include "TESFurniture.h"
+#include "TESObjectACTI.h"
 
 // @f4 0x1403150f0
 namespace f4m_1403150f0 {
@@ -78,23 +82,16 @@ bool TESFurniture::IsSpecial()
 }   // namespace f4m_140315150
 
 // @f4 0x140315170
-namespace f4m_140315170 {
-struct Object140315170 {
-    uint8_t unk000[0x17c];
-    uint32_t mask;
-};
-
-// True when bit 'index' (0..21) of the mask is set.
-bool FUN_140315170(Object140315170* object, uint32_t index)
+// src: PC_PDB_2019 0x140315170
+bool TESFurniture::GetMarkerEnabled(unsigned int aiMarkerIndex) const
 {
     bool result = false;
-    if (index < 22) {
-        if (object->mask & (1 << index))
+    if (aiMarkerIndex < 22) {
+        if (iFurnFlags & (1 << aiMarkerIndex))
             result = true;
     }
     return result;
 }
-}   // namespace f4m_140315170
 
 // @f4 0x1403151a0
 namespace f4m_1403151a0 {
@@ -393,23 +390,17 @@ extern "C" uintptr_t FUN_1403153b0(TargetStruct* self, uint32_t index)
 }   // namespace f4m_1403153b0
 
 // @f4 0x1403153d0
-namespace f4m_1403153d0 {
-// Does nothing (an empty override or callback).
-void FUN_1403153d0()
+// src: PC_PDB_2019 0x1403153d0
+void TESFurniture::VerifyMarkers(bool abOnModelChanged)
 {
 }
-}   // namespace f4m_1403153d0
 
 // @f4 0x1403153e0
-namespace f4m_1403153e0 {
-void FUN_140325540();
-
-void FUN_1403153e0(void)
+// src: PC_PDB_2019 0x1403153e0
+void TESFurniture::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d)
 {
-    FUN_140325540();
-    return;
+    TESBoundObject::Clone3D(apRequester, arsp3d);
 }
-}   // namespace f4m_1403153e0
 
 // @f4 0x1403153f0
 namespace f4m_1403153f0 {

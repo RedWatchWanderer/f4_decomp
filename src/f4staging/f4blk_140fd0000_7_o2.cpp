@@ -7,68 +7,84 @@
 
 // @f4 0x140fd75f0
 namespace f4m_140fd75f0 {
-// Reports whether the object's sound handle is still valid.  src: traced callee
-extern "C" bool FUN_140fd76b0(void* pObject);
-// Reports whether the object may play its sound.  src: traced callee
-extern "C" bool FUN_140fd7790(void* pObject);
-// Reports whether the attached object is ready.  src: traced callee
-extern "C" bool FUN_1401cc6c0(void* pObject);
-// Reports whether the object may start its sound.  src: traced callee
-extern "C" bool FUN_1400f73a0(void* pManager, void* pObject, bool bFlag);
-// Starts the object's sound.  src: traced callee
-extern "C" void FUN_140d60040(void* pManager, void* pObject);
 
-// The sound manager.  src: data in the executable
-extern "C" void* DAT_145aa4288;
-// The sound starter.  src: data in the executable
-extern "C" void* DAT_145ac64f0;
+class TESObjectCELL;
+class TESBoundObject;
+class Projectile;
 
-// The object that owns the sound state.  src: reasoned name
-struct Object {
-    uint8_t m_pad00[0x10];
-    uint32_t m_uFlags10;        // +0x10
-    uint8_t m_pad14[0xa4];
-    void* m_pFieldB8;           // +0xb8
-    uint8_t m_padC0[0x20];
-    void* m_pFieldE0;           // +0xe0
-    uint8_t m_padE8[0x110];
-    void* m_pField1F8;          // +0x1f8
-    uint8_t m_pad200[0x60];
-    uint64_t m_uFlags260;       // +0x260
+class BSMagicShaderParticles {
+public:
+    bool QReady() const;
 };
 
-// Tells whether the object's sound should start now.  src: reasoned name
-bool FUN_140fd75f0(Object* self)
+class TES {
+public:
+    bool IsCellLoaded(TESObjectCELL* apCell, bool abIgnorebuffered);
+};
+
+class TaskQueueInterface {
+public:
+    void QueueProjectile3DLoaded(Projectile* apProjectileRef);
+};
+
+extern "C" TES* DAT_145aa4288;
+extern "C" TaskQueueInterface* DAT_145ac64f0;
+
+struct OBJ_REFR {
+    uint8_t pad00[0x20];
+    TESBoundObject* pObjectReference; // 0x20
+};
+
+class Projectile {
+public:
+    uint8_t pad00[0x10];
+    uint32_t iFormFlags;              // 0x10
+    uint8_t pad14[0xa4];
+    TESObjectCELL* pParentCell;       // 0xb8
+    OBJ_REFR data;                    // 0xc0
+    uint8_t padE8[0x110];
+    BSMagicShaderParticles* pParticles; // 0x1f8
+    uint8_t pad200[0x60];
+    uint64_t uiFlags;                 // 0x260
+
+protected:
+    bool GetProjectileArtReady();
+    bool GetMuzzleFlashReady();
+    bool Check3DLoaded();
+};
+
+// src: PC_PDB_2019 0x140fd75f0
+bool Projectile::Check3DLoaded()
 {
-    uint8_t bit8 = (uint8_t)(self->m_uFlags260 >> 8) & 1;
+    uint8_t bit8 = (uint8_t)(this->uiFlags >> 8) & 1;
     if (bit8 != 0)
         return true;
 
-    uint8_t bit0b = (uint8_t)(self->m_uFlags10 >> 0xb) & 1;
+    uint8_t bit0b = (uint8_t)(this->iFormFlags >> 0xb) & 1;
     if (bit0b != 0)
         return false;
 
-    if (self->m_pFieldE0 == NULL)
+    if (this->data.pObjectReference == NULL)
         return false;
 
-    if (!FUN_140fd76b0(self))
+    if (!this->GetProjectileArtReady())
         return false;
 
-    if (!FUN_140fd7790(self))
+    if (!this->GetMuzzleFlashReady())
         return false;
 
-    if (self->m_pField1F8 != NULL && !FUN_1401cc6c0(self->m_pField1F8))
+    if (this->pParticles != NULL && !this->pParticles->QReady())
         return false;
 
-    if (!FUN_1400f73a0(DAT_145aa4288, self->m_pFieldB8, true))
+    if (!DAT_145aa4288->IsCellLoaded(this->pParentCell, true))
         return false;
 
-    uint8_t bit2a = (uint8_t)(self->m_uFlags260 >> 0x2a) & 1;
+    uint8_t bit2a = (uint8_t)(this->uiFlags >> 0x2a) & 1;
     if (bit2a != 0)
         return false;
 
-    FUN_140d60040(DAT_145ac64f0, self);
-    self->m_uFlags260 |= 0x40000000000;
+    DAT_145ac64f0->QueueProjectile3DLoaded(this);
+    this->uiFlags |= 0x40000000000;
 
     return false;
 }
@@ -252,65 +268,147 @@ bool Projectile::GetProjectileArtReady()
 
 // @f4 0x140fd7750
 namespace f4m_140fd7750 {
-struct Name { int FUN_141b42170(); };
-struct Data { char pad[0xc0]; unsigned int flags; char pad2[0x94]; Name name; };
-struct Obj {
-    char pad[0xe0]; Data* data;
-    bool FUN_140fd7750();
+class BSFixedString
+{
+public:
+    unsigned int QLength() const;
 };
-bool Obj::FUN_140fd7750() {
-    Data* d = data;
-    return (static_cast<unsigned char>(d->flags >> 3) & 1) && d->name.FUN_141b42170() != 0;
+
+struct BGSProjectileData
+{
+    unsigned int iFlags;
+};
+
+struct TESModel
+{
+    BSFixedString cModel;
+};
+
+class BGSProjectile
+{
+public:
+    char pad00[0xc0];
+    BGSProjectileData Data;
+    char padC4[0x94];
+    TESModel MuzzleFlashModel;
+};
+
+struct OBJ_REFR
+{
+    char pad00[0x20];
+    BGSProjectile* pObjectReference;
+};
+
+class Projectile
+{
+protected:
+    bool HasMuzzleFlash() const;
+
+    char pad00[0xc0];
+    OBJ_REFR data;
+};
+
+// src: PC_PDB_2019 0x140fd7750
+bool Projectile::HasMuzzleFlash() const
+{
+    BGSProjectile* proj = data.pObjectReference;
+    return (static_cast<unsigned char>(proj->Data.iFlags >> 3) & 1) && proj->MuzzleFlashModel.cModel.QLength() != 0;
 }
 }   // namespace f4m_140fd7750
 
 // @f4 0x140fd7790
 namespace f4m_140fd7790 {
-// src: PC_PDB_2019 0x140fd7790 (declaration types; members are read and written at byte offsets)
 
-uint32_t FUN_141b42170(uint8_t*);
-uint8_t* FUN_141b94b00(uint8_t*);
-
-struct Vol140fd7790_c_uint32_t
-{
-    uint8_t pad0[0xc];
-    uint32_t volatile f;
+class BSFixedString {
+public:
+    unsigned int QLength() const;
 };
 
-bool FUN_140fd7790(uint8_t* self)
+struct NiRefObjectVtbl {
+    void (*slot0)(void*);
+    void (*DeleteThis)(void*);
+};
+
+class NiObject {
+public:
+    NiRefObjectVtbl* vtbl;  // 0x00
+    long m_uiRefCount;      // 0x08
+
+    NiObject* Clone();
+};
+
+class NiNode : public NiObject {
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+struct MuzzleFlashDBEntry {
+    uint8_t pad00[0xc];
+    volatile uint32_t Ctrl; // 0x0c
+    uint8_t pad10[0x10];
+    NiPointer<NiNode> data; // 0x20
+};
+
+struct MuzzleFlashDBHandle {
+    MuzzleFlashDBEntry* pEntry;
+};
+
+class TESBoundObject {
+public:
+    uint8_t pad00[0xc0];
+    uint32_t unkC0;         // 0xc0
+    uint8_t padC4[0x94];
+    BSFixedString unk158;   // 0x158
+};
+
+struct OBJ_REFR {
+    uint8_t pad00[0x20];
+    TESBoundObject* pObjectReference; // 0x20
+};
+
+class Projectile {
+public:
+    uint8_t pad00[0xc0];
+    OBJ_REFR data;                            // 0xc0
+    uint8_t padE8[0x100];
+    MuzzleFlashDBHandle hMuzzleFlashDBHandle; // 0x1e8
+    NiPointer<NiNode> spMuzzleFlashArt;       // 0x1f0
+
+protected:
+    bool GetMuzzleFlashReady();
+};
+
+// src: PC_PDB_2019 0x140fd7790
+bool Projectile::GetMuzzleFlashReady()
 {
-    uint8_t* v0;
-    uint64_t t0;
-    uint32_t r1;
-    uint64_t t2;
-    uint64_t t3;
-    uint8_t* r4;
-    uint64_t t5;
-    int32_t r6;
-    t0 = *(uint64_t*)(self + 0xe0);
-    if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc0) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
-        r1 = FUN_141b42170((uint8_t*)(t0 + (uint64_t)0x158));
-        if ((r1 != 0)) {
-            if ((*(uint64_t*)(self + 0x1e8) != (uint64_t)0)) {
-                if ((*(uint64_t*)(self + 0x1f0) == (uint64_t)0)) {
-                    uint32_t tt = ((Vol140fd7790_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x1e8)))->f & 0x70000000;
+    TESBoundObject* pObjectReference = this->data.pObjectReference;
+    if (((uint8_t)((uint8_t)(pObjectReference->unkC0 >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
+        if (pObjectReference->unk158.QLength() != 0) {
+            if (this->hMuzzleFlashDBHandle.pEntry != nullptr) {
+                if (this->spMuzzleFlashArt.m_pObject == nullptr) {
+                    uint32_t tt = this->hMuzzleFlashDBHandle.pEntry->Ctrl & 0x70000000;
                     if (((tt - 0x30000000) & 0xefffffff) == 0) {
-                        t2 = *(uint64_t*)(self + 0x1e8);
-                        t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x20);
-                        r4 = FUN_141b94b00((uint8_t*)t3);
-                        t5 = *(uint64_t*)(self + 0x1f0);
-                        if ((t5 != (uint64_t)r4)) {
-                            if (((uint64_t)r4 != (uint64_t)0)) {
-                                _InterlockedIncrement((long*)(r4 + 0x8));
-                                v0 = r4;
+                        MuzzleFlashDBEntry* pEntry = this->hMuzzleFlashDBHandle.pEntry;
+                        NiNode* pData = pEntry->data.m_pObject;
+                        NiNode* cloned = static_cast<NiNode*>(pData->Clone());
+                        NiNode* ptmp = this->spMuzzleFlashArt.m_pObject;
+                        if (ptmp != cloned) {
+                            NiNode* v0;
+                            if (cloned != nullptr) {
+                                _InterlockedIncrement(&cloned->m_uiRefCount);
+                                v0 = cloned;
                             } else {
-                                v0 = 0;
+                                v0 = nullptr;
                             }
-                            *(uint64_t*)(self + 0x1f0) = (uint64_t)v0;
-                            if ((t5 != (uint64_t)0)) {
-                                r6 = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t5 + 0x8), -1);
-                                if ((((uint32_t)r6 - 1) == 0)) {
-                                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5) + 0x8))(t5);
+                            this->spMuzzleFlashArt.m_pObject = v0;
+                            if (ptmp != nullptr) {
+                                int32_t old = _InterlockedExchangeAdd(&ptmp->m_uiRefCount, -1);
+                                if (((uint32_t)old - 1) == 0) {
+                                    ptmp->vtbl->DeleteThis(ptmp);
                                 }
                             }
                         }
@@ -335,9 +433,14 @@ bool FUN_140fd7790(uint8_t* self)
 
 // @f4 0x140fd7840
 namespace f4m_140fd7840 {
-class ArrowProjectile;
+class Projectile
+{
+protected:
+    virtual bool ShouldUseDesiredTarget();
+};
 
-bool FUN_140fd7840(const ArrowProjectile*)
+// src: PC_PDB_2019 0x140fd7840
+bool Projectile::ShouldUseDesiredTarget()
 {
     return false;
 }
@@ -345,12 +448,20 @@ bool FUN_140fd7840(const ArrowProjectile*)
 
 // @f4 0x140fd7ad0
 namespace f4m_140fd7ad0 {
-struct Record_140fd7ad0 { unsigned char unknown[0x269]; bool enabled; };
-
-void FUN_140fd7ad0(Record_140fd7ad0* self)
+class Projectile
 {
-    if (self)
-        self->enabled = true;
+private:
+    static void AnimationsLoadedCallback(void* apProjectile);
+
+    unsigned char pad00[0x269];
+    bool bAnimationsLoaded;
+};
+
+// src: PC_PDB_2019 0x140fd7ad0
+void Projectile::AnimationsLoadedCallback(void* apProjectile)
+{
+    if (apProjectile)
+        static_cast<Projectile*>(apProjectile)->bAnimationsLoaded = true;
 }
 }   // namespace f4m_140fd7ad0
 

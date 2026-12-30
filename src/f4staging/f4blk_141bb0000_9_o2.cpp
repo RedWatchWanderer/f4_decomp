@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "NiStream.h"
 
 // @f4 0x141bb94c0
 namespace f4m_141bb94c0 {
@@ -294,14 +295,11 @@ unsigned int FUN_141bb9890(const char* text)
 }   // namespace f4m_141bb9890
 
 // @f4 0x141bb9910
-namespace f4m_141bb9910 {
-struct Obj {
-    char m_pad[0x4e8];
-    int m_value;
-};
-
-void FUN_141bb9910(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_141bb9910
+// src: PC_PDB_2019 0x141bb9910
+void NiStream::SetLastError(unsigned int error)
+{
+    m_uiLastError = error;
+}
 
 // @f4 0x141bb9920
 namespace f4m_141bb9920 {

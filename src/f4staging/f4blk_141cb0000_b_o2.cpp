@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "BSWindModifier.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141cbb190
 namespace f4m_141cbb190 {
@@ -498,26 +500,18 @@ void Record::FUN_141cbb940(File* file)
 }   // namespace f4m_141cbb940
 
 // @f4 0x141cbb990
-namespace f4m_141cbb990 {
-void FUN_141c64ee0();
-
-void FUN_141cbb990(void)
+// src: PC_PDB_2019 0x141cbb990
+void BSWindModifier::LinkObject(NiStream& arStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(arStream);
 }
-}   // namespace f4m_141cbb990
 
 // @f4 0x141cbb9a0
-namespace f4m_141cbb9a0 {
-void FUN_141c64f10();
-
-void FUN_141cbb9a0(void)
+// src: PC_PDB_2019 0x141cbb9a0
+bool BSWindModifier::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141cbb9a0
 
 // @f4 0x141cbb9b0
 namespace f4m_141cbb9b0 {
@@ -730,15 +724,13 @@ bool Update(BSWindModifier* modifier, float time, ParticleData* data)
 }   // namespace f4m_141cbbba0
 
 // @f4 0x141cbbc30
-namespace f4m_141cbbc30 {
-void FUN_141cbba50();
-
-void FUN_141cbbc30(void)
+namespace CreateNS_BSWindModifier {
+// src: PC_PDB_2019 0x141cbbc30
+NiObject* Create()
 {
-    FUN_141cbba50();
-    return;
+    return BSWindModifier::CreateObject();
 }
-}   // namespace f4m_141cbbc30
+}
 
 // @f4 0x141cbbc40
 namespace f4m_141cbbc40 {
@@ -792,32 +784,18 @@ const NiRTTI* BSWindModifier::GetRTTI() const
 }   // namespace f4m_141cbbcb0
 
 // @f4 0x141cbbcc0
-namespace f4m_141cbbcc0 {
-struct Self141cbbcc0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x30
-float FUN_141cbbcc0(Self141cbbcc0* self)
+// src: PC_PDB_2019 0x141cbbcc0
+float BSWindModifier::QStrength()
 {
-    return self->value;
+    return fStrength;
 }
-}   // namespace f4m_141cbbcc0
 
 // @f4 0x141cbbcd0
-namespace f4m_141cbbcd0 {
-struct Self141cbbcd0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x30
-void FUN_141cbbcd0(Self141cbbcd0* self, float value)
+// src: PC_PDB_2019 0x141cbbcd0
+void BSWindModifier::SetStrength(float afStrength)
 {
-    self->value = value;
+    fStrength = afStrength;
 }
-}   // namespace f4m_141cbbcd0
 
 // @f4 0x141cbbd80
 namespace f4m_141cbbd80 {

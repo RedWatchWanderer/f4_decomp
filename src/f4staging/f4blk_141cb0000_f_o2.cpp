@@ -5,17 +5,22 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSMultiBoundShape.h"
+#include "BSNiNode.h"
+#include "BSOcclusionShape.h"
+#include "BSRangeNode.h"
+#include "NiFrustumPlanes.h"
+#include "NiNode.h"
 
 // @f4 0x141cbfb00
-namespace f4m_141cbfb00 {
-extern unsigned char DAT_146098c20[];
-void FUN_141cbfb70(void*, void*, void*);
+class BSOcclusionShape;
+extern NiFrustumPlanes DAT_146098c20;   // BSOcclusionShape::kAdjustedViewPlanes
 
-void FUN_141cbfb00(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141cbfb00
+void BSOcclusionShape::SetAdjustedViewPlanes(const NiFrustumPlanes& aViewPlanes, const NiPoint3& aViewPos)
 {
-    FUN_141cbfb70(apArg1, DAT_146098c20, apArg2);
+    aViewPlanes.CopyToViewOffset(DAT_146098c20, aViewPos);
 }
-}   // namespace f4m_141cbfb00
 
 // @f4 0x141cbfb10
 namespace f4m_141cbfb10 {
@@ -102,36 +107,11 @@ const NiRTTI* BSOcclusionShape::GetRTTI() const
 }   // namespace f4m_141cbfca0
 
 // @f4 0x141cbfcb0
-namespace f4m_141cbfcb0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x141cbfcb0
+void BSOcclusionShape::SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-};
-void FUN_141cbfcb0(UnknownRecord* record, int value)
-{
-    record->unk50 = value;
+    kCullResult = kcullres;
 }
-}   // namespace f4m_141cbfcb0
 
 // @f4 0x141cbfcc0
 namespace f4m_141cbfcc0 {
@@ -262,26 +242,19 @@ uint64_t FUN_141cbfde0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141cbfde0
 
 // @f4 0x141cbfe90
-namespace f4m_141cbfe90 {
-void FUN_141b985b0();
-
-void FUN_141cbfe90(void)
+// src: PC_PDB_2019 0x141cbfe90
+void BSRangeNode::LinkObject(NiStream& arStream)
 {
-    FUN_141b985b0();
-    return;
+    NiNode::LinkObject(arStream);
 }
-}   // namespace f4m_141cbfe90
 
 // @f4 0x141cbfea0
-namespace f4m_141cbfea0 {
-unsigned char FUN_141b98650();
-
-bool FUN_141cbfea0()
+// src: PC_PDB_2019 0x141cbfea0
+bool BSRangeNode::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141b98650();
+    unsigned char result = NiNode::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cbfea0
 
 // @f4 0x141cbfec0
 namespace f4m_141cbfec0 {

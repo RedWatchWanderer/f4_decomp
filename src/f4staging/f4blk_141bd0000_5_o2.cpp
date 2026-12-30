@@ -5,6 +5,10 @@
 #include <cstring>
 #include <string.h>
 #include <new>
+#include "NiExtraData.h"
+#include "NiSwitchStringExtraData.h"
+#include "NiTriBasedGeomData.h"
+#include "NiTriShapeData.h"
 
 // @f4 0x141bd5000
 namespace f4m_141bd5000 {
@@ -398,26 +402,18 @@ void Data::FUN_141bd55a0(Stream& stream){FUN_141b96400(stream);Load(stream.under
 }   // namespace f4m_141bd55a0
 
 // @f4 0x141bd5660
-namespace f4m_141bd5660 {
-void FUN_141b96440();
-
-void FUN_141bd5660(void)
+// src: PC_PDB_2019 0x141bd5660
+void NiSwitchStringExtraData::LinkObject(NiStream& kStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd5660
 
 // @f4 0x141bd5670
-namespace f4m_141bd5670 {
-void FUN_141b96450();
-
-void FUN_141bd5670(void)
+// src: PC_PDB_2019 0x141bd5670
+bool NiSwitchStringExtraData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd5670
 
 // @f4 0x141bd5680
 namespace f4m_141bd5680 {
@@ -838,26 +834,18 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
 }   // namespace f4m_141bd5be0
 
 // @f4 0x141bd5d10
-namespace f4m_141bd5d10 {
-void FUN_141bdb030();
-
-void FUN_141bd5d10(void)
+// src: PC_PDB_2019 0x141bd5d10
+void NiTriShapeData::LinkObject(NiStream& kStream)
 {
-    FUN_141bdb030();
-    return;
+    NiTriBasedGeomData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd5d10
 
 // @f4 0x141bd5d20
-namespace f4m_141bd5d20 {
-void FUN_141bdb040();
-
-void FUN_141bd5d20(void)
+// src: PC_PDB_2019 0x141bd5d20
+bool NiTriShapeData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bdb040();
-    return;
+    return NiTriBasedGeomData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd5d20
 
 // @f4 0x141bd5d30
 namespace f4m_141bd5d30 {

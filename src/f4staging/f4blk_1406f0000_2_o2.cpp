@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSProcessParams.h"
 
 // @f4 0x1406f2030
 namespace f4m_1406f2030 {
@@ -93,22 +94,11 @@ uint8_t FUN_1406f2090(const Outer1406f2090* self)
 }   // namespace f4m_1406f2090
 
 // @f4 0x1406f20a0
-namespace f4m_1406f20a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint8_t unk34;
-};
-
-unsigned int FUN_1406f20a0(UnkObject* self) {
-    return self->unk34;
+// src: PC_PDB_2019 0x1406f20a0
+bool BGSProcessParams::QLoadIntoFurniture() const
+{
+    return bLoadIntoFurniture;
 }
-}   // namespace f4m_1406f20a0
 
 // @f4 0x1406f20b0
 namespace f4m_1406f20b0 {
@@ -181,19 +171,19 @@ const char* FUN_1406f20e0()
 
 // @f4 0x1406f20f0
 namespace f4m_1406f20f0 {
-struct Self1406f20f0 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint16_t unk28;
-    uint8_t flags;
+class BSPathingLocation
+{
+public:
+    bool QUnused() const;
+
+    char pad00[0x2a];
+    unsigned char uiFlags;   // 0x2A
 };
 
-bool FUN_1406f20f0(const Self1406f20f0* self)
+// src: PC_PDB_2019 0x1406f20f0
+bool BSPathingLocation::QUnused() const
 {
-    return (self->flags & 2) > 0;
+    return (uiFlags & 2) > 0;
 }
 }   // namespace f4m_1406f20f0
 
@@ -211,23 +201,11 @@ char *FUN_1406f2100(PointerAtStart *object) {
 }   // namespace f4m_1406f2100
 
 // @f4 0x1406f2110
-namespace f4m_1406f2110 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint8_t unk32;
-    uint8_t unk33;
-};
-
-void FUN_1406f2110(UnkObject* self) {
-    self->unk33 = 1;
+// src: PC_PDB_2019 0x1406f2110
+void BGSProcessParams::SetProcedureControlsSpeedAtPathEnd()
+{
+    bProcedureControlsSpeedAtPathEnd = true;
 }
-}   // namespace f4m_1406f2110
 
 // @f4 0x1406f2120
 namespace f4m_1406f2120 {

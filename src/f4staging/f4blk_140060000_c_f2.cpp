@@ -6,78 +6,89 @@
 // @f4 0x14006cfe0
 namespace f4m_14006cfe0 {
 // Effect item data: magnitude, area and duration. // src: PDB 1.10.155
-struct EffectItemDataFields
+struct EffectItemData
 {
-	float fMagnitude;
-	int iArea;
-	int iDuration;
+    float fMagnitude;
+    int iArea;
+    int iDuration;
 };
 
-// Effect setting flags live at this offset in the setting data. // src: PDB 1.10.155
-struct EffectSettingFlags
+// Effect setting data. // src: PDB 1.10.155
+class EffectSetting
 {
-	char padding[0x70];
-	unsigned int iFlags;
+public:
+    struct EffectSettingData
+    {
+        unsigned int iFlags;
+    };
 
-	bool ignoresMagnitude() const
-	{
-		return ((iFlags >> 10) & 1) != 0;
-	}
-	bool ignoresArea() const
-	{
-		return ((iFlags >> 11) & 1) != 0;
-	}
-	bool ignoresDuration() const
-	{
-		return ((iFlags >> 9) & 1) != 0;
-	}
+    char pad00[0x70];
+    EffectSettingData data;
+
+    bool ignoresMagnitude() const
+    {
+        return ((data.iFlags >> 10) & 1) != 0;
+    }
+    bool ignoresArea() const
+    {
+        return ((data.iFlags >> 11) & 1) != 0;
+    }
+    bool ignoresDuration() const
+    {
+        return ((data.iFlags >> 9) & 1) != 0;
+    }
 };
 
 // A condition list is a single pointer to its first condition item. // src: PDB 1.10.155
-struct TESConditionList
+class TESCondition
 {
-	void* pHead;
+public:
+    void* pHead;
+
+    bool Compare(const TESCondition* apCompare) const;
 };
 
 // Effect item layout used by Compare. // src: PDB 1.10.155
-struct EffectItemFields
+class EffectItem
 {
-	EffectItemDataFields data;
-	EffectSettingFlags* pEffectSetting;
-	float fRawCost;
-	TESConditionList Conditions;
+public:
+    EffectItemData data;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
+    TESCondition Conditions;
+
+    bool Compare(const EffectItem* apCompare) const;
 };
 
-extern bool FUN_14072acd0(TESConditionList* aCondition, const TESConditionList* aOther);
-
-// EffectItem::Compare // src: PDB 1.10.155
-bool FUN_14006cfe0(EffectItemFields* thisItem, const EffectItemFields* other)
+// src: PDB 1.10.155
+// src: PC_PDB_2019 0x14006cfe0
+bool EffectItem::Compare(const EffectItem* apCompare) const
 {
-	EffectSettingFlags* otherSetting = other->pEffectSetting;
-	EffectSettingFlags* thisSetting = thisItem->pEffectSetting;
-	if (otherSetting == thisSetting)
-	{
-		float otherMagnitude = otherSetting->ignoresMagnitude() ? 0.0f : other->data.fMagnitude;
-		float thisMagnitude = thisSetting->ignoresMagnitude() ? 0.0f : thisItem->data.fMagnitude;
-		if (otherMagnitude != thisMagnitude)
-			goto different;
+    EffectSetting* otherSetting = apCompare->pEffectSetting;
+    EffectSetting* thisSetting = pEffectSetting;
+    if (otherSetting == thisSetting)
+    {
+        float otherMagnitude = otherSetting->ignoresMagnitude() ? 0.0f : apCompare->data.fMagnitude;
+        float thisMagnitude = thisSetting->ignoresMagnitude() ? 0.0f : data.fMagnitude;
+        if (otherMagnitude != thisMagnitude)
+            goto different;
 
-		int otherArea = otherSetting->ignoresArea() ? 0 : other->data.iArea;
-		int thisArea = thisSetting->ignoresArea() ? 0 : thisItem->data.iArea;
-		if (otherArea != thisArea)
-			goto different;
+        int otherArea = otherSetting->ignoresArea() ? 0 : apCompare->data.iArea;
+        int thisArea = thisSetting->ignoresArea() ? 0 : data.iArea;
+        if (otherArea != thisArea)
+            goto different;
 
-		int otherDuration = otherSetting->ignoresDuration() ? 0 : other->data.iDuration;
-		int thisDuration = thisSetting->ignoresDuration() ? 0 : thisItem->data.iDuration;
-		if (otherDuration != thisDuration)
-			goto different;
+        int otherDuration = otherSetting->ignoresDuration() ? 0 : apCompare->data.iDuration;
+        int thisDuration = thisSetting->ignoresDuration() ? 0 : data.iDuration;
+        if (otherDuration != thisDuration)
+            goto different;
 
-		bool result = FUN_14072acd0(&thisItem->Conditions, &other->Conditions);
-		if (result)
-			goto different;
-		return result;
-	}
+        bool result = Conditions.Compare(&apCompare->Conditions);
+        if (result)
+            goto different;
+        return result;
+    }
 different:
-	return true;
+    return true;
 }
 }   // namespace f4m_14006cfe0

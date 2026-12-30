@@ -3,17 +3,17 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "CombatTargetLocationSearch.h"
 
 // @f4 0x141093540
-namespace f4m_141093540 {
-extern const float DAT_1437200a8; // upper factor
-extern const float DAT_143720090; // lower factor
-extern float       DAT_145ad85b0; // scale
+extern const float DAT_145ad85b0;   // DEG_1
+extern float DAT_1437200a8;   // the value of the setting fCombatTargetLocationWidthMax
+extern float DAT_143720090;   // the value of the setting fCombatTargetLocationWidthMin
 
-// The ratio a / b clamped to [lower * scale, upper * scale].
-float FUN_141093540(float a, float b)
+// src: PC_PDB_2019 0x141093540
+float CombatTargetLocationSearch::CalculateActorWidth(float afActorSize, float afDistance)
 {
-    float ratio = a / b;
+    float ratio = afActorSize / afDistance;
     float upper = DAT_145ad85b0 * DAT_1437200a8;
     float lower = DAT_145ad85b0 * DAT_143720090;
     if (ratio > upper)
@@ -26,7 +26,6 @@ float FUN_141093540(float a, float b)
     }
     return ratio;
 }
-}   // namespace f4m_141093540
 
 // @f4 0x141093f40
 namespace f4m_141093f40 {

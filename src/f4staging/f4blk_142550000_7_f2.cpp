@@ -2,20 +2,21 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "BSFastNavmeshEdgeLocation.h"
+#include "BSPathSmootherPOV.h"
+#include "GroundPathRayValidator.h"
+#include "NiPoint3.h"
+#include "Sphere.h"
 
 // @f4 0x142557be0
-namespace f4m_142557be0 {
-struct GroundPathRayValidator;
+extern const float DAT_142c54434;   // 1.8e+02f
 
-extern const float DAT_142c54434;  // the height tolerance
-
-// src: RTTI (slot 2 of GroundPathRayValidator's vtable); the function's name is not known. Accepts the step when the
-// height of the end point (+0x20) differs from the start point's (+0xC) by less than the tolerance DAT_142c54434.
-bool FUN_142557be0(GroundPathRayValidator* object, const char* start, const char* end)
+// src: PC_PDB_2019 0x142557be0
+bool GroundPathRayValidator::ValidateCastResult(
+    const BSPathSmootherPOV& arDestinationPOV, const BSFastNavmeshEdgeLocation& arCastEndLocation)
 {
-    return !(fabsf(*reinterpret_cast<const float*>(end + 0x20) - *reinterpret_cast<const float*>(start + 0xC)) >= DAT_142c54434);
+    return !(fabsf(arCastEndLocation.Location.z - arDestinationPOV.SphereData.Center.z) >= DAT_142c54434);
 }
-}   // namespace f4m_142557be0
 
 // @f4 0x142557f50
 namespace f4m_142557f50 {

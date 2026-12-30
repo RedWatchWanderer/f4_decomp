@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "GameScript_Internal_AnimationCallbacks.h"
 
 // @f4 0x1412d20a0
 namespace f4m_1412d20a0 {
@@ -794,19 +795,15 @@ void* FUN_1412d2d50(UnkObject* self) {
 }   // namespace f4m_1412d2d50
 
 // @f4 0x1412d2d60
-namespace f4m_1412d2d60 {
-// The object whose state word at 0x0C this reads (src: reasoned name).
-struct UnkObject_1412d2d60
+namespace GameScript {
+namespace Internal {
+// src: PC_PDB_2019 0x1412d2d60
+unsigned int AnimationCallbacks::QFormID() const
 {
-    uint8_t unknown00[0x0C];
-    uint32_t state0C;
-};
-
-uint32_t FUN_1412d2d60(UnkObject_1412d2d60* object)
-{
-    return object->state0C;
+    return uiFormID;
 }
-}   // namespace f4m_1412d2d60
+}
+}
 
 // @f4 0x1412d2d70
 namespace f4m_1412d2d70 {

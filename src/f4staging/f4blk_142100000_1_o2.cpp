@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_FocusGroupDescr.h"
+#include "Scaleform_GFx_MovieImpl.h"
+#include "Scaleform_GFx_State.h"
 
 // @f4 0x1421011f0
 namespace f4m_1421011f0 {
@@ -254,14 +257,15 @@ void* FUN_142101420(void* self, void* a2)
 }   // namespace f4m_142101420
 
 // @f4 0x142101430
-namespace f4m_142101430 {
-struct Obj {
-    char m_pad[0x3110];
-    int m_value;
-};
-
-int FUN_142101430(Obj* self) { return self->m_value; }
-}   // namespace f4m_142101430
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142101430
+MovieImpl::MultitouchInputMode MovieImpl::GetMultitouchInputMode() const
+{
+    return MultitouchMode;
+}
+}
+}
 
 // @f4 0x142101440
 namespace f4m_142101440 {
@@ -848,19 +852,15 @@ Member* Owner::FUN_1421017b0() const
 }   // namespace f4m_1421017b0
 
 // @f4 0x1421017c0
-namespace f4m_1421017c0 {
-struct Object_1421017c0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421017c0
+State::StateType State::GetStateType() const
 {
-    uint8_t unk00[0x10];
-    uint32_t value; // 0x10
-};
-
-// Returns the 32-bit field at offset 0x10.
-uint32_t FUN_1421017c0(const Object_1421017c0* object)
-{
-    return object->value;
+    return SType;
 }
-}   // namespace f4m_1421017c0
+}
+}
 
 // @f4 0x142101920
 namespace f4m_142101920 {
@@ -1047,13 +1047,15 @@ void FUN_1421019c0(Obj* self) { self->m_obj->target(); }
 }   // namespace f4m_1421019c0
 
 // @f4 0x1421019d0
-namespace f4m_1421019d0 {
-// Returns its argument unchanged.
-void* FUN_1421019d0(void* object)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421019d0
+FocusGroupDescr* FocusGroupDescr::GetThis()
 {
-    return object;
+    return this;
 }
-}   // namespace f4m_1421019d0
+}
+}
 
 // @f4 0x142101de0
 namespace f4m_142101de0 {

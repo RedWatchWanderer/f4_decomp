@@ -7,6 +7,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "ImageSpaceModifierInstanceForm.h"
+#include "UIBlurManager.h"
 
 // @f4 0x1412b8080
 namespace f4m_1412b8080 {
@@ -264,47 +266,25 @@ void FUN_1412b83f0(Self1412b83f0* self)
 }   // namespace f4m_1412b83f0
 
 // @f4 0x1412b8400
-namespace f4m_1412b8400 {
-struct Source {
-    char prefix[0x18];
-    void* handle;
-    uint32_t count;
-};
-
-struct Node;
-Node* FUN_140396840(void* handle, float scale, void* argument);
-
-void FUN_1412b8400(const Source* source)
+// src: PC_PDB_2019 0x1412b8400
+void UIBlurManager::EndSaveGame()
 {
-    if (source->count > 0)
-        FUN_140396840(source->handle, 1.0f, 0);
+    if (uiBlurCount > 0)
+        ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, 1.0f, NULL);
 }
-}   // namespace f4m_1412b8400
 
 // @f4 0x1412b8430
-namespace f4m_1412b8430 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-void FUN_140396840(void* target, float a, bool b);
-
-struct NestedCounterOwner_1412b8430
+// src: PC_PDB_2019 0x1412b8430
+void UIBlurManager::IncrementBlurCount()
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* target;
-    uint32_t depth;
-};
-
-void FUN_1412b8430(NestedCounterOwner_1412b8430* owner)
-{
-    if (owner->depth == 0)
+    if (uiBlurCount == 0)
     {
-        FUN_140396840(owner->target, DAT_142c48d60, false);
+        ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, DAT_142c48d60, false);
     }
-    owner->depth++;
+    uiBlurCount++;
 }
-}   // namespace f4m_1412b8430
 
 // @f4 0x1412b84d0
 namespace f4m_1412b84d0 {

@@ -6,6 +6,8 @@
 #include <new>
 #include <utility>
 #include <cstdint>
+#include "NavMesh.h"
+#include "TESForm.h"
 
 // @f4 0x14074a340
 namespace f4m_14074a340 {
@@ -36,15 +38,11 @@ extern "C" int FUN_14074a340(Cls_14074a340* self, char* buffer, uint32_t size)
 }   // namespace f4m_14074a340
 
 // @f4 0x14074a3d0
-namespace f4m_14074a3d0 {
-void FUN_140152ba0();
-
-void FUN_14074a3d0(void)
+// src: PC_PDB_2019 0x14074a3d0
+void NavMesh::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140152ba0();
-    return;
+    TESForm::FinishLoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_14074a3d0
 
 // @f4 0x14074a3e0
 namespace f4m_14074a3e0 {

@@ -4,6 +4,8 @@
 #include <stdarg.h>
 #include <math.h>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Abc_Instance.h"
+#include "Scaleform_GFx_AS3_Value.h"
 
 // @f4 0x142196310
 namespace f4m_142196310 {
@@ -195,17 +197,19 @@ bool GlobalObjectScript::IsInitialized() const // src: PC_PDB_2019 0x142196500
 }   // namespace f4m_142196500
 
 // @f4 0x142196510
-namespace f4m_142196510 {
-struct UnkObject_142196510 {
-    uint8_t unk00[0x20];
-    uint8_t flags;                  
-};
-
-uint32_t FUN_142196510(const UnkObject_142196510* obj)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+// src: PC_PDB_2019 0x142196510
+bool Instance::IsInterface() const
 {
-    return (obj->flags >> 2) & 1;
+    return (flags >> 2) & 1;
 }
-}   // namespace f4m_142196510
+}
+}
+}
+}
 
 // @f4 0x142196520
 namespace f4m_142196520 {
@@ -218,20 +222,17 @@ bool IsLeapYear(int aiYear)
 }   // namespace f4m_142196520
 
 // @f4 0x142196580
-namespace f4m_142196580 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x142196580
+bool Value::IsMethodInd() const
 {
-    int m0; // +0x0
-};
-
-
-bool FUN_142196580(Object* apArg1)
-{
-    return ((apArg1->m0 & 0x1f) == 6);
+    return ((Flags & 0x1f) == 6);
 }
-}   // namespace f4m_142196580
+}
+}
+}
 
 // @f4 0x142196590
 namespace f4m_142196590 {
@@ -404,20 +405,17 @@ CheckResult IsNameStartChar(int c)
 }   // namespace f4m_142196740
 
 // @f4 0x142196820
-namespace f4m_142196820 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x142196820
+bool IsNamespaceObject(const Value& v)
 {
-    int m0; // +0x0
-};
-
-
-bool FUN_142196820(Object* apArg1)
-{
-    return ((apArg1->m0 & 0x1f) == 0xb);
+    return ((v.Flags & 0x1f) == 0xb);
 }
-}   // namespace f4m_142196820
+}
+}
+}
 
 // @f4 0x142196830
 namespace f4m_142196830 {
@@ -529,20 +527,17 @@ bool FUN_1421968a0(Object* apArg1)
 }   // namespace f4m_1421968a0
 
 // @f4 0x1421968b0
-namespace f4m_1421968b0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1421968b0
+bool Value::IsThunk() const
 {
-    int m0; // +0x0
-};
-
-
-bool FUN_1421968b0(Object* apArg1)
-{
-    return ((apArg1->m0 & 0x1f) == 5);
+    return ((Flags & 0x1f) == 5);
 }
-}   // namespace f4m_1421968b0
+}
+}
+}
 
 // @f4 0x1421968c0
 namespace f4m_1421968c0 {
@@ -569,20 +564,17 @@ bool FUN_1421968c0(Object* apArg1)
 }   // namespace f4m_1421968c0
 
 // @f4 0x1421968d0
-namespace f4m_1421968d0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1421968d0
+bool Value::IsVTableInd() const
 {
-    int m0; // +0x0
-};
-
-
-bool FUN_1421968d0(Object* apArg1)
-{
-    return ((apArg1->m0 & 0x1f) == 7);
+    return ((Flags & 0x1f) == 7);
 }
-}   // namespace f4m_1421968d0
+}
+}
+}
 
 // @f4 0x1421968e0
 namespace f4m_1421968e0 {

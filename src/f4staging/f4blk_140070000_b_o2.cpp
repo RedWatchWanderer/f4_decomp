@@ -194,68 +194,129 @@ void ResourceEntry::FUN_14007b2a0()
 
 // @f4 0x14007b2f0
 namespace f4m_14007b2f0 {
-// Returns zero.
-int FUN_14007b2f0() { return 0; }
+class ActorValueInfo;
+
+class MagicItem
+{
+public:
+    // src: PC_PDB_2019 0x14007b2f0
+    virtual const ActorValueInfo* GetAssociatedSkill() const;
+};
+
+const ActorValueInfo* MagicItem::GetAssociatedSkill() const
+{
+    return 0;
+}
 }   // namespace f4m_14007b2f0
 
 // @f4 0x14007b300
 namespace f4m_14007b300 {
-struct VirtualObject;
+class MagicItem;
 
-// Virtual table of the object: slot 128 (+0x400) returns a pointer to a dword value.
-struct VirtualObjectVtbl {
-    void* slots[128];
-    uint32_t* (*GetValuePtr)(VirtualObject* self);   // 400
-};
-
-struct VirtualObject {
-    VirtualObjectVtbl* vtbl;
-};
-
-// Reads the dword the object's slot-128 virtual returns a pointer to.
-uint32_t FUN_14007b300(VirtualObject* object)
+struct MagicItemVtbl
 {
-    return *object->vtbl->GetValuePtr(object);
+    void* slots[128];
+    uint32_t* (*GetValuePtr)(const MagicItem* self);   // 0x400
+};
+
+class MagicItem
+{
+public:
+    MagicItemVtbl* vtbl;
+
+    // src: PC_PDB_2019 0x14007b300
+    int GetCostOverride() const;
+};
+
+int MagicItem::GetCostOverride() const
+{
+    return *this->vtbl->GetValuePtr(this);
 }
 }   // namespace f4m_14007b300
 
 // @f4 0x14007b3e0
 namespace f4m_14007b3e0 {
-extern "C" uint32_t FUN_14006c410(uint32_t id);
-struct S { char pad[0xd0]; uint32_t f0d0; };
-bool FUN_14007b3e0(S* self) { return FUN_14006c410(self->f0d0) == 0x2d; }
+extern "C" uint32_t FUN_14006c410(uint32_t id); // 0x14006c410 EffectArchetypes::GetAssociatedFormType
+
+class EffectSetting
+{
+public:
+    char pad00[0xd0];
+    uint32_t eArchetype; // 0xd0 (EffectArchetypes::ArchetypeID)
+
+    // src: PC_PDB_2019 0x14007b3e0
+    bool IsSummonCreatureEffect() const;
+};
+
+bool EffectSetting::IsSummonCreatureEffect() const
+{
+    return FUN_14006c410(this->eArchetype) == 0x2d;
+}
 }   // namespace f4m_14007b3e0
 
 // @f4 0x14007b400
 namespace f4m_14007b400 {
-// src: RTTI (??_7FindEqualsFunctor@@6B@): FindEqualsFunctor, virtual function slot 2
+// src: PC_PDB_2019 0x14007b400
+// RTTI (??_7FindEqualsFunctor@@6B@): FindEqualsFunctor, virtual function slot 2
+class EffectItem;
+
 class FindEqualsFunctor
 {
 public:
     virtual ~FindEqualsFunctor();
-    virtual bool FUN_14007b400(__int64 value);
+    virtual bool MatchCondition(EffectItem* apItem);
 
 private:
-    __int64 unk08;
-    __int64 unk10;
-    __int64 unk18;
+    char pad08[0x10];      // 0x08 (base MagicItemFindFunctor members)
+    EffectItem* pLookFor;  // 0x18
 };
 
-bool FindEqualsFunctor::FUN_14007b400(__int64 value)
+bool FindEqualsFunctor::MatchCondition(EffectItem* apItem)
 {
-    return value == unk18;
+    return apItem == pLookFor;
 }
 }   // namespace f4m_14007b400
 
 // @f4 0x14007b410
 namespace f4m_14007b410 {
-bool FUN_14007b410(void* self, void* other) {
-    if (!other) goto false_ret;
-    void* p = *(void**)((char*)other + 0x10);
-    int v;
-    if (p) v = *(int*)((char*)p + 0xf4);
-    else v = 5;
-    if (v == *(int*)((char*)self + 0x18)) goto false_ret;
+// src: PC_PDB_2019 0x14007b410
+class EffectSetting;
+
+class EffectItem
+{
+public:
+    char pad00[0x10];
+    EffectSetting* pEffectSetting; // 0x10
+};
+
+namespace MagicSystem { enum Delivery : int; }
+
+class EffectSetting
+{
+public:
+    char pad00[0xF4];
+    MagicSystem::Delivery eDelivery; // 0xF4
+};
+
+class FindNonExcludedDeliveryFunctor
+{
+public:
+    virtual ~FindNonExcludedDeliveryFunctor();
+    virtual bool MatchCondition(EffectItem* apItem);
+
+private:
+    char pad08[0x10];                        // 0x08 (base MagicItemFindFunctor members)
+    MagicSystem::Delivery eExcludedDelivery; // 0x18
+};
+
+bool FindNonExcludedDeliveryFunctor::MatchCondition(EffectItem* apItem)
+{
+    if (!apItem) goto false_ret;
+    EffectSetting* pEffectSetting = apItem->pEffectSetting;
+    int delivery;
+    if (pEffectSetting) delivery = (int)pEffectSetting->eDelivery;
+    else delivery = 5;
+    if (delivery == (int)eExcludedDelivery) goto false_ret;
     return true;
 false_ret:
     return false;
@@ -331,18 +392,19 @@ void QueuedModelResourceCollection::FUN_14007b4b0()
 
 // @f4 0x14007b4c0
 namespace f4m_14007b4c0 {
-// An object holding an integer value at offset 8.
-struct ValueHolder
+// src: PC_PDB_2019 0x14007b4c0
+class LargestAreaFunctor
 {
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int value;                       // 0x08
+public:
+    char pad00[0x8]; // 0x00 (vptr)
+    int iArea;       // 0x08 (MagicItemTraversalFunctor::result.i)
+
+    int QArea() const;
 };
 
-// Returns the value stored at offset 8 of the object.
-int FUN_14007b4c0(const ValueHolder* object)
+int LargestAreaFunctor::QArea() const
 {
-    return object->value;
+    return iArea;
 }
 }   // namespace f4m_14007b4c0
 
@@ -369,38 +431,62 @@ void* Cls14007b4d0::FUN_14007b4d0()
 
 // @f4 0x14007b4f0
 namespace f4m_14007b4f0 {
-struct Obj {
-    char m_pad_0x0[0x100];
-    void* m_value;
+// src: PC_PDB_2019 0x14007b4f0
+class BGSArtObject;
+
+class EffectSetting
+{
+public:
+    char pad00[0x100];
+    BGSArtObject* pCastingArt; // 0x100
+
+    BGSArtObject* QCastingArt() const;
 };
 
-void* FUN_14007b4f0(Obj* self) { return self->m_value; }
+BGSArtObject* EffectSetting::QCastingArt() const
+{
+    return pCastingArt;
+}
 }   // namespace f4m_14007b4f0
 
 // @f4 0x14007b500
 namespace f4m_14007b500 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14007b500 {
-    int value;
+// src: PC_PDB_2019 0x14007b500
+class MagicItem
+{
+public:
+    class Data
+    {
+    public:
+        int iCostOverride; // 0x00
+
+        int QCostOverride() const;
+    };
 };
 
-// Returns the object's leading value field.
-int FUN_14007b500(Owner_14007b500* self)
+int MagicItem::Data::QCostOverride() const
 {
-    return self->value;
+    return iCostOverride;
 }
 }   // namespace f4m_14007b500
 
 // @f4 0x14007b510
 namespace f4m_14007b510 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+// src: PC_PDB_2019 0x14007b510
+class EffectItem;
+
+class GetCostliestEffectFunctor
+{
+public:
+    char pad00[0x10];           // 0x00 (base MagicItemTraversalFunctor)
+    EffectItem* pCostliestItem; // 0x10
+
+    EffectItem* QCostliestItem() const;
 };
 
-void* FUN_14007b510(UnkObject* self) {
-    return self->unk10;
+EffectItem* GetCostliestEffectFunctor::QCostliestItem() const
+{
+    return pCostliestItem;
 }
 }   // namespace f4m_14007b510
 
@@ -415,48 +501,39 @@ int FUN_14007b520(int* object)
 
 // @f4 0x14007b530
 namespace f4m_14007b530 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14007b530 {
-    uint8_t unknown0[8];
-    int value;
+// src: PC_PDB_2019 0x14007b530
+class LongestDurationFunctor
+{
+public:
+    char pad00[0x8]; // 0x00 (vptr)
+    int iDuration;   // 0x08 (MagicItemTraversalFunctor::result.i)
+
+    int QDuration() const;
 };
 
-// Reads the value through argument 1.
-int FUN_14007b530(Owner_14007b530* p) { return p->value; }
+int LongestDurationFunctor::QDuration() const
+{
+    return iDuration;
+}
 }   // namespace f4m_14007b530
 
 // @f4 0x14007b540
 namespace f4m_14007b540 {
-// FUN_14007b540: returns entry a_index of the pointer array whose data is at +0x98.
-// src: reasoned (name unknown)
-struct Object_14007b540 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    void**   data;  // 98
+// src: PC_PDB_2019 0x14007b540
+class EffectItem;
 
-    void* FUN_14007b540(uint32_t a_index);
+class MagicItem
+{
+public:
+    char pad00[0x98];
+    EffectItem** listOfEffects; // 0x98 (BSTArray data pointer)
+
+    EffectItem* QEffect(unsigned int ai) const;
 };
 
-void* Object_14007b540::FUN_14007b540(uint32_t a_index)
+EffectItem* MagicItem::QEffect(unsigned int ai) const
 {
-    return data[a_index];
+    return listOfEffects[ai];
 }
 }   // namespace f4m_14007b540
 
@@ -470,38 +547,64 @@ bool DwordAt8BelowWithFFFFFFFF(const uint32_t* fields) {
 
 // @f4 0x14007b560
 namespace f4m_14007b560 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14007b560 {
-    uint8_t unknown0[8];
-    int value;
+// src: PC_PDB_2019 0x14007b560
+class MagicItemFindFunctor
+{
+public:
+    char pad00[0x8];           // 0x00 (vptr)
+    unsigned int uiIndexCount; // 0x08
+
+    unsigned int QFoundIndex() const;
 };
 
-// Reads the value through argument 1.
-int FUN_14007b560(Owner_14007b560* p) { return p->value; }
+unsigned int MagicItemFindFunctor::QFoundIndex() const
+{
+    return uiIndexCount;
+}
 }   // namespace f4m_14007b560
 
 // @f4 0x14007b570
 namespace f4m_14007b570 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14007b570 {
-    uint8_t unknown0[8];
-    int value;
+typedef int SETTING_VALUE;
+
+class MagicItemTraversalFunctor
+{
+public:
+    char pad00[0x8];
+    SETTING_VALUE result;
+
+    int QIntResult() const;
 };
 
-// Reads the value through argument 1.
-int FUN_14007b570(Owner_14007b570* p) { return p->value; }
+// src: PC_PDB_2019 0x14007b570
+int MagicItemTraversalFunctor::QIntResult() const
+{
+    return result;
+}
 }   // namespace f4m_14007b570
 
 // @f4 0x14007b580
+// src: PC_PDB_2019 0x14007b580
 namespace f4m_14007b580 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14007b580 {
-    uint8_t unknown0[8];
-    int value;
+union SETTING_VALUE {
+    const char *str;
+    int i;
+    unsigned int u;
+    float f;
+    bool b;
+    char c;
+    unsigned char h;
 };
 
-// Reads the value through argument 1.
-int FUN_14007b580(Owner_14007b580* p) { return p->value; }
+class MagicItemTraversalFunctor {
+public:
+    virtual ~MagicItemTraversalFunctor();
+    SETTING_VALUE result;
+
+    unsigned int QUIntResult() const;
+};
+
+unsigned int MagicItemTraversalFunctor::QUIntResult() const { return this->result.u; }
 }   // namespace f4m_14007b580
 
 // @f4 0x14007b590
@@ -680,22 +783,27 @@ uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *form) {
 
 // @f4 0x14007b8a0
 namespace f4m_14007b8a0 {
+// src: PC_PDB_2019 0x14007b8a0
 extern "C" char DAT_1458d04e0;
 
-// src: reasoned - stores a byte into a global
-void FUN_14007b8a0(char value)
+namespace MagicSystem {
+void SetShowMagicStats(bool abShow)
 {
-    DAT_1458d04e0 = value;
+    DAT_1458d04e0 = abShow;
+}
 }
 }   // namespace f4m_14007b8a0
 
 // @f4 0x14007b8b0
 namespace f4m_14007b8b0 {
-extern uint8_t DAT_1458d04e0;
+// src: PC_PDB_2019 0x14007b8b0
+extern bool DAT_1458d04e0;
 
-uint32_t FUN_14007b8b0()
+namespace MagicSystem {
+bool GetShowMagicStats()
 {
     return DAT_1458d04e0;
+}
 }
 }   // namespace f4m_14007b8b0
 
@@ -718,41 +826,60 @@ TESForm* SelectDefaultMagicForm(uint32_t category)
 
 // @f4 0x14007b900
 namespace f4m_14007b900 {
+// src: PC_PDB_2019 0x14007b900
 extern float DAT_1436d09d0;
 
-float FUN_14007b900()
+namespace MagicSystem {
+float GetInvisibilityMaxRefraction()
 {
     return DAT_1436d09d0;
+}
 }
 }   // namespace f4m_14007b900
 
 // @f4 0x14007b910
 namespace f4m_14007b910 {
+// src: PC_PDB_2019 0x14007b910
 extern float DAT_1436d09e8;
 
-float FUN_14007b910()
+namespace MagicSystem {
+float GetInvisibilityMinRefraction()
 {
     return DAT_1436d09e8;
+}
 }
 }   // namespace f4m_14007b910
 
 // @f4 0x14007b920
 namespace f4m_14007b920 {
+namespace MagicSystem {
+enum ProjectileType : int {
+    BALL = 0,
+    BOLT = 1,
+    SPRAY = 2,
+    FOG = 3,
+    PROJECTILE_TYPE_COUNT = 4,
+};
+
+void GetProjectileDistance(ProjectileType aeProjectileType, float &afOptimalDistance, float &afMaximumDistance);
+} // namespace MagicSystem
+
 extern "C" float DAT_1436d0898, DAT_1436d08b0, DAT_1436d08c8, DAT_1436d08e0;
 extern "C" float DAT_1436d08f8, DAT_1436d0910, DAT_1436d0928, DAT_1436d0940;
 
-void FUN_14007b920(int mode, float* a, float* b)
+// src: PC_PDB_2019 0x14007b920
+void MagicSystem::GetProjectileDistance(ProjectileType aeProjectileType, float &afOptimalDistance, float &afMaximumDistance)
 {
-    *a = 1000.0f;
-    *b = 2000.0f;
-    switch (mode) {
-    case 1: *a = DAT_1436d08c8; *b = DAT_1436d08e0; break;
-    case 2: *a = DAT_1436d08f8; *b = DAT_1436d0910; break;
-    case 3: *a = DAT_1436d0928; *b = DAT_1436d0940; break;
-    default: *a = DAT_1436d0898; *b = DAT_1436d08b0; break;
+    afOptimalDistance = 1000.0f;
+    afMaximumDistance = 2000.0f;
+    switch (aeProjectileType) {
+    case BOLT: afOptimalDistance = DAT_1436d08c8; afMaximumDistance = DAT_1436d08e0; break;
+    case SPRAY: afOptimalDistance = DAT_1436d08f8; afMaximumDistance = DAT_1436d0910; break;
+    case FOG: afOptimalDistance = DAT_1436d0928; afMaximumDistance = DAT_1436d0940; break;
+    default: afOptimalDistance = DAT_1436d0898; afMaximumDistance = DAT_1436d08b0; break;
     }
 }
-}   // namespace f4m_14007b920
+} // namespace f4m_14007b920
 
 // @f4 0x14007b9b0
 namespace f4m_14007b9b0 {
@@ -802,49 +929,84 @@ const char* GetWardStateName(int state)
 }   // namespace f4m_14007ba10
 
 // @f4 0x14007ba40
+// src: PC_PDB_2019 0x14007ba40
 namespace f4m_14007ba40 {
-struct Inner7040 { char pad[0x70]; unsigned int flags; };
-struct Obj7040 { char pad[0x10]; Inner7040* inner; };
+class EffectSetting {
+public:
+    char pad00[0x70];
+    struct EffectSettingData {
+        unsigned int iFlags;
+    } data;
+};
+
+class EffectItem {
+public:
+    char pad00[0x10];
+    EffectSetting *pEffectSetting;
+};
+
 __inline bool bit18(unsigned int f) { unsigned int s = f >> 18; return (s & 1) != 0; }
-bool FUN_14007ba40(Obj7040* a, Obj7040* b)
+
+namespace MagicSystem {
+bool CheckBoundItemEffects(const EffectItem *apEffectToAdd, const EffectItem *apEffectToCheck)
 {
-    return a && b && bit18(a->inner->flags) && bit18(b->inner->flags);
+    return apEffectToAdd && apEffectToCheck && bit18(apEffectToAdd->pEffectSetting->data.iFlags) && bit18(apEffectToCheck->pEffectSetting->data.iFlags);
+}
 }
 }   // namespace f4m_14007ba40
 
 // @f4 0x14007ba80
 namespace f4m_14007ba80 {
+// src: PC_PDB_2019 0x14007ba80
 extern float DAT_1436d0a00;
 
-float FUN_14007ba80()
+namespace MagicSystem {
+float GetMagicCasterTargetUpdateInterval()
 {
     return DAT_1436d0a00;
+}
 }
 }   // namespace f4m_14007ba80
 
 // @f4 0x14007ba90
 namespace f4m_14007ba90 {
-typedef void* Ptr;
-extern "C" Ptr DAT_1436d0a30, DAT_1436d0a48, DAT_1436d0a60, DAT_1436d0a78;
-extern "C" Ptr DAT_1436d0a90, DAT_1436d0aa8, DAT_1436d0ac0, DAT_1436d0ad8;
+namespace MagicSystem {
+enum CannotCastReason : int {
+    NOCAST_OK = 0,
+    NOCAST_MAGICKA = 1,
+    NOCAST_POWERUSED = 2,
+    NOCAST_RANGEDUNDERWATER = 3,
+    NOCAST_MULTIPLECAST = 4,
+    NOCAST_ITEM_CHARGE = 5,
+    NOCAST_CASTWHILESHOUTING = 6,
+    NOCAST_SHOUTWHILECASTING = 7,
+    NOCAST_SHOUTWHILERECOVERING = 8,
+    NOCAST_CUSTOMREASON_START = 0x64,
+};
+
+const char *GetCannotCastString(CannotCastReason aeReason);
+} // namespace MagicSystem
+
+typedef const char *(*Fn)();
+extern "C" const char *DAT_1436d0a30, *DAT_1436d0a48, *DAT_1436d0a60, *DAT_1436d0a78;
+extern "C" const char *DAT_1436d0a90, *DAT_1436d0aa8, *DAT_1436d0ac0, *DAT_1436d0ad8;
 extern "C" uint32_t DAT_1458d0518;
+extern "C" Fn *DAT_1458d0508;
 
-typedef void* (*Fn)();
-extern "C" Fn* DAT_1458d0508;
-
-void* FUN_14007ba90(int idx)
+// src: PC_PDB_2019 0x14007ba90
+const char *MagicSystem::GetCannotCastString(CannotCastReason aeReason)
 {
-    switch (idx) {
-    case 1: return DAT_1436d0a48;
-    case 2: return DAT_1436d0a60;
-    case 3: return DAT_1436d0a78;
-    case 4: return DAT_1436d0a90;
-    case 5: return DAT_1436d0ad8;
-    case 7: return DAT_1436d0aa8;
-    case 6: return DAT_1436d0ac0;
+    switch (aeReason) {
+    case NOCAST_MAGICKA: return DAT_1436d0a48;
+    case NOCAST_POWERUSED: return DAT_1436d0a60;
+    case NOCAST_RANGEDUNDERWATER: return DAT_1436d0a78;
+    case NOCAST_MULTIPLECAST: return DAT_1436d0a90;
+    case NOCAST_ITEM_CHARGE: return DAT_1436d0ad8;
+    case NOCAST_SHOUTWHILECASTING: return DAT_1436d0aa8;
+    case NOCAST_CASTWHILESHOUTING: return DAT_1436d0ac0;
     }
-    if (idx >= 100) {
-        uint32_t k = (uint32_t)(idx - 100);
+    if ((int)aeReason >= 100) {
+        uint32_t k = (uint32_t)((int)aeReason - 100);
         if (k < DAT_1458d0518) {
             Fn f = DAT_1458d0508[k];
             if (f) return f();
@@ -852,7 +1014,7 @@ void* FUN_14007ba90(int idx)
     }
     return DAT_1436d0a30;
 }
-}   // namespace f4m_14007ba90
+} // namespace f4m_14007ba90
 
 // @f4 0x14007bb40
 namespace f4m_14007bb40 {
@@ -962,67 +1124,107 @@ int FUN_14007bcf0(S* self, void* a, void* b) {
 
 // @f4 0x14007bd40
 namespace f4m_14007bd40 {
-// mov eax, 5. // src: reasoned name
-
-int FUN_14007bd40(void)
+// src: PC_PDB_2019 0x14007bd40
+class ActorValueInfo;
+namespace MagicSystem {
+enum School : int
 {
-    return 5;
+    ALTERATION = 0,
+    CONJURATION = 1,
+    DESTRUCTION = 2,
+    ILLUSION = 3,
+    RESTORATION = 4,
+    SCHOOL_COUNT = 5,
+};
+
+School MagicSkillToSchool(const ActorValueInfo* /*apSkill*/)
+{
+    return SCHOOL_COUNT;
+}
 }
 }   // namespace f4m_14007bd40
 
 // @f4 0x14007bd50
+// src: PC_PDB_2019 0x14007bd50
 namespace f4m_14007bd50 {
-struct MagicItem;
-struct EffectItem;
-struct DescriptionBuffer;
+class MagicItem;
+class EffectItem;
+class DynamicMemoryManagementPol;
+template <class, int, class> class BSStringT;
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSStringT_char;
 
 class MagicItemTraversalFunctor {
 public:
-    MagicItemTraversalFunctor() : traversalStateLow(0), traversalStateHigh(0) {}
+    MagicItemTraversalFunctor() : result(0), _resultPad(0) {}
     virtual ~MagicItemTraversalFunctor() {}
-    virtual unsigned int FUN_14007c480(EffectItem* effect) = 0;
+    virtual unsigned int operator()(EffectItem *apItem) = 0;
 
-private:
-    unsigned int traversalStateLow;
-    unsigned int traversalStateHigh;
+    unsigned int result;
+    unsigned int _resultPad;
 };
 
 class GetMagicItemDescriptionFunctor : public MagicItemTraversalFunctor {
 public:
-    GetMagicItemDescriptionFunctor(DescriptionBuffer* output, void* context, void* options)
-        : description(output), effectContext(context), descriptionOptions(options), hasText(false) {}
-    virtual unsigned int FUN_14007c480(EffectItem* effect);
+    GetMagicItemDescriptionFunctor(BSStringT_char *pBuffer, const char *pBeginTagFormat, const char *pEndTagFormat)
+        : pBuffer(pBuffer), pBeginTagFormat(pBeginTagFormat), pEndTagFormat(pEndTagFormat), bHitDescription(false) {}
+    virtual unsigned int operator()(EffectItem *apItem);
 
-private:
-    DescriptionBuffer* description;
-    void* effectContext;
-    void* descriptionOptions;
-    bool hasText;
+    BSStringT_char *pBuffer;
+    const char *pBeginTagFormat;
+    const char *pEndTagFormat;
+    bool bHitDescription;
 };
 
-extern "C" unsigned int FUN_1400793b0(MagicItem* item, MagicItemTraversalFunctor* visitor);
+extern "C" unsigned int FUN_1400793b0(MagicItem *apMagicItem, MagicItemTraversalFunctor *arFunctor);
 
-extern "C" void FUN_14007bd50(DescriptionBuffer* description, MagicItem* item, void* context, void* options)
+namespace MagicSystem {
+void GetMagicItemDescription(BSStringT_char &arBuffer, MagicItem *apMagicItem, const char *apBeginTagFormat, const char *apEndTagFormat)
 {
-    GetMagicItemDescriptionFunctor visitor(description, context, options);
-    FUN_1400793b0(item, &visitor);
+    GetMagicItemDescriptionFunctor visitor(&arBuffer, apBeginTagFormat, apEndTagFormat);
+    FUN_1400793b0(apMagicItem, &visitor);
+}
 }
 }   // namespace f4m_14007bd50
 
 // @f4 0x14007bdb0
 namespace f4m_14007bdb0 {
-// Returns zero.
-int FUN_14007bdb0()
+// src: PC_PDB_2019 0x14007bdb0
+class EffectSetting;
+namespace MagicSystem {
+enum FlareType : int
 {
-    return 0;
+    FLARE_NONE = 0,
+    FLARE_FIRE = 1,
+    FLARE_FROST = 2,
+    FLARE_SHOCK = 4,
+    FLARE_WEAPON = 8,
+};
+
+FlareType CheckEffectFlares(const EffectSetting* /*__formal*/)
+{
+    return FLARE_NONE;
+}
 }
 }   // namespace f4m_14007bdb0
 
 // @f4 0x14007bdc0
 namespace f4m_14007bdc0 {
-uint32_t FUN_14007bdc0()
+// src: PC_PDB_2019 0x14007bdc0
+class EffectSetting;
+namespace MagicSystem {
+enum FlareType : int
 {
-    return 0;
+    FLARE_NONE = 0,
+    FLARE_FIRE = 1,
+    FLARE_FROST = 2,
+    FLARE_SHOCK = 4,
+    FLARE_WEAPON = 8,
+};
+
+FlareType CheckEffectTriggersFlare(const EffectSetting* /*__formal*/)
+{
+    return FLARE_NONE;
+}
 }
 }   // namespace f4m_14007bdc0
 

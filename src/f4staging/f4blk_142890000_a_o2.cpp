@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSDirectoryMonitor.h"
+#include "BSFogProperty.h"
+#include "BSResourceReloadManager.h"
 
 // @f4 0x14289a420
 namespace f4m_14289a420 {
@@ -262,13 +265,11 @@ void FUN_14289a7b0(Object* apThis, float afArg1)
 }   // namespace f4m_14289a7b0
 
 // @f4 0x14289a7e0
-namespace f4m_14289a7e0 {
-// Always false (a trivial override).
-bool FUN_14289a7e0()
+// src: PC_PDB_2019 0x14289a7e0
+bool BSFogProperty::GetFog() const
 {
     return false;
 }
-}   // namespace f4m_14289a7e0
 
 // @f4 0x14289a7f0
 namespace f4m_14289a7f0 {
@@ -379,39 +380,16 @@ void Mgr::FUN_14289a8b0() {
 }   // namespace f4m_14289a8b0
 
 // @f4 0x14289a9b0
-namespace f4m_14289a9b0 {
-struct Object;
-
-struct Member18_Object
+// src: PC_PDB_2019 0x14289a9b0
+void BSResourceReloadManager::Shutdown()
 {
-	char data[0x8];
-};
-
-struct Member20_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x18];
-	Member18_Object k18;
-	Member20_Object k20;
-};
-
-void FUN_1428e0330(void*);
-
-void FUN_14289a9b0(Object* apThis)
-{
-	FUN_1428e0330(&apThis->k18);
-	FUN_1428e0330(&apThis->k20);
+    TextureDirectoryMonitor.StopMonitoring();
+    MaterialDirectoryMonitor.StopMonitoring();
 }
-}   // namespace f4m_14289a9b0
 
 // @f4 0x14289a9e0
-namespace f4m_14289a9e0 {
-// Does nothing (an empty override or callback).
-void FUN_14289a9e0()
+// src: PC_PDB_2019 0x14289a9e0
+void BSResourceReloadManager::Update(NiAVObject* apWorldRoot)
 {
 }
-}   // namespace f4m_14289a9e0
+

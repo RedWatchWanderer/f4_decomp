@@ -1263,12 +1263,23 @@ void* AllocAndConstruct_141f75f00(void* arg) {
 
 // @f4 0x141f75f50
 namespace f4m_141f75f50 {
-struct Obj {
-    char m_pad_0x0[0x74];
-    int m_value;
+class hkbContext;
+
+class BSTimerModifier
+{
+public:
+    virtual ~BSTimerModifier();
+    virtual void activate(const hkbContext&);   // slot 7 in the game
+
+    char pad08[0x6c];
+    float m_secondsElapsed;   // 0x74
 };
 
-void FUN_141f75f50(Obj* self) { self->m_value = 0; }
+// src: PC_PDB_2019 0x141f75f50
+void BSTimerModifier::activate(const hkbContext&)
+{
+    m_secondsElapsed = 0;
+}
 }   // namespace f4m_141f75f50
 
 // @f4 0x141f75f60

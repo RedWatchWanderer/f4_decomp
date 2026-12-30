@@ -6,23 +6,33 @@
 
 // @f4 0x140dad120
 namespace f4m_140dad120 {
-void FUN_140dac560();
-
-void FUN_140dad120(void)
+class Actor
 {
-    FUN_140dac560();
-    return;
+public:
+    void RequestFlight();
+    void RequestStopHover();
+};
+
+// src: PC_PDB_2019 0x140dad120
+void Actor::RequestStopHover()
+{
+    RequestFlight();
 }
 }   // namespace f4m_140dad120
 
 // @f4 0x140dad130
 namespace f4m_140dad130 {
-void FUN_140dac6c0();
-
-void FUN_140dad130(void)
+class Actor
 {
-    FUN_140dac6c0();
-    return;
+public:
+    bool HasRequestedFlight();
+    bool HasRequestedStopHover();
+};
+
+// src: PC_PDB_2019 0x140dad130
+bool Actor::HasRequestedStopHover()
+{
+    return HasRequestedFlight();
 }
 }   // namespace f4m_140dad130
 
@@ -276,19 +286,35 @@ void FUN_140dadd30(char* arg0)
 
 // @f4 0x140dadd70
 namespace f4m_140dadd70 {
-extern void FUN_140dc5620(void* context, bool flag);
-void FUN_140dadd70(void* context)
+class Actor
 {
-    FUN_140dc5620(context, true);
+public:
+    void ForceMovementControllerToHigh();
+protected:
+    void ForceMovementControllerActive(bool abForceToHigh);
+};
+
+// src: PC_PDB_2019 0x140dadd70
+void Actor::ForceMovementControllerToHigh()
+{
+    ForceMovementControllerActive(true);
 }
 }   // namespace f4m_140dadd70
 
 // @f4 0x140dadd80
 namespace f4m_140dadd80 {
-extern void FUN_140dc5620(void* context, unsigned int value);
-void FUN_140dadd80(void* context)
+class Actor
 {
-    FUN_140dc5620(context, 0);
+public:
+    void ForceMovementControllerToNotHigh();
+protected:
+    void ForceMovementControllerActive(bool abForceToHigh);
+};
+
+// src: PC_PDB_2019 0x140dadd80
+void Actor::ForceMovementControllerToNotHigh()
+{
+    ForceMovementControllerActive(false);
 }
 }   // namespace f4m_140dadd80
 

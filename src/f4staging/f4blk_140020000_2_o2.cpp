@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BGSProcedureRange.h"
+#include "MovementParameters.h"
 
 // @f4 0x140022110
 namespace f4m_140022110 {
@@ -1069,24 +1071,18 @@ bool FUN_140022ed0(void* unused, S* s, void* arg3, void* arg4)
 }   // namespace f4m_140022ed0
 
 // @f4 0x140022f10
-namespace f4m_140022f10 {
-// FUN_140022f10: float getter at offset 0x20.
-// src: reasoned â€” movss getter shape.
-struct Self140022f10 {
-    void* f00; void* f08; void* f10; void* f18;
-    float value;
-};
-float FUN_140022f10(Self140022f10* self) { return self->value; }
-}   // namespace f4m_140022f10
+// src: PC_PDB_2019 0x140022f10
+float MovementParameters::GetAcceleration() const
+{
+    return fAcceleration;
+}
 
 // @f4 0x140022f20
-namespace f4m_140022f20 {
-// Always false (a trivial override).
-bool FUN_140022f20()
+// src: PC_PDB_2019 0x140022f20
+bool BGSProcedureRange::GetAllowPreferredSpeed() const
 {
     return false;
 }
-}   // namespace f4m_140022f20
 
 // @f4 0x140022f30
 namespace f4m_140022f30 {

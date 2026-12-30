@@ -2,60 +2,44 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ExamineMenu.h"
+#include "RobotModMenu.h"
 
 // @f4 0x140bac300
-namespace f4m_140bac300 {
-void FUN_140b1c300(void*);
-void FUN_140baab90(void*);
-
-void FUN_140bac300(void* apArg1)
+// src: PC_PDB_2019 0x140bac300
+void RobotModMenu::PreviousItemPart()
 {
-    FUN_140b1c300(apArg1);
-    FUN_140baab90(apArg1);
+    ExamineMenu::PreviousItemPart();
+    SetCurrentModTreeNode();
 }
-}   // namespace f4m_140bac300
 
 // @f4 0x140bac330
-namespace f4m_140bac330 {
-void FUN_140b1c160(void*);
-void FUN_140baab90(void*);
-
-void FUN_140bac330(void* apArg1)
+// src: PC_PDB_2019 0x140bac330
+void RobotModMenu::NextItemPart()
 {
-    FUN_140b1c160(apArg1);
-    FUN_140baab90(apArg1);
+    ExamineMenu::NextItemPart();
+    SetCurrentModTreeNode();
 }
-}   // namespace f4m_140bac330
 
 // @f4 0x140bac550
-namespace f4m_140bac550 {
-class RobotModMenu;
-
-int FUN_140bac550(const RobotModMenu*)
+// src: PC_PDB_2019 0x140bac550
+BGSObjectInstanceExtra* RobotModMenu::GetInitialObjectInstanceExtra()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140bac550
 
 // @f4 0x140bac600
-namespace f4m_140bac600 {
-class RobotModMenu;
-
-// src: RTTI (slot 40 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140bac600(RobotModMenu* object)
+// src: PC_PDB_2019 0x140bac600
+void RobotModMenu::HighlightWeaponPart()
 {
 }
-}   // namespace f4m_140bac600
 
 // @f4 0x140bac610
-namespace f4m_140bac610 {
-void FUN_140baafc0(void*, void*, int);
-
-void FUN_140bac610(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x140bac610
+bool RobotModMenu::ShouldShowModSlot(const BGSKeyword* apKeyword)
 {
-    FUN_140baafc0(apArg1, apArg2, 0);
+    return ShouldShowModSlot(apKeyword, 0);
 }
-}   // namespace f4m_140bac610
 
 // @f4 0x140bac620
 namespace f4m_140bac620 {
@@ -124,23 +108,19 @@ TESBoundObject* RobotModMenu::GetCurrentObj() {
 }   // namespace f4m_140bac6e0
 
 // @f4 0x140bacae0
-namespace f4m_140bacae0 {
-extern unsigned char DAT_143759a2c;
-void FUN_140bacae0(const void* context, unsigned char value)
+extern bool DAT_143759a2c;   // BuildABot::inputHandler.bMouseRotation
+
+// src: PC_PDB_2019 0x140bacae0
+void RobotModMenu::SetMouseRotation(bool aRotation)
 {
-    DAT_143759a2c = value;
+    DAT_143759a2c = aRotation;
 }
-}   // namespace f4m_140bacae0
 
 // @f4 0x140bacaf0
-namespace f4m_140bacaf0 {
-class RobotModMenu;
-
-// src: RTTI (slot 46 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140bacaf0(RobotModMenu* object)
+// src: PC_PDB_2019 0x140bacaf0
+void RobotModMenu::UpdateItemCard(bool)
 {
 }
-}   // namespace f4m_140bacaf0
 
 // @f4 0x140bacb00
 namespace f4m_140bacb00 {

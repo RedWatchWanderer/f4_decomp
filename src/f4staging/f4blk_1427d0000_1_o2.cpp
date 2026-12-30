@@ -4,6 +4,9 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFadeNode.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1427d12f0
 namespace f4m_1427d12f0 {
@@ -285,14 +288,11 @@ void FUN_1427d1bf0_Object::FUN_1427d1bf0()
 }   // namespace f4m_1427d1bf0
 
 // @f4 0x1427d1d40
-namespace f4m_1427d1d40 {
-struct Obj {
-    char m_pad_0x0[0x11c];
-    unsigned char m_value;
-};
-
-void FUN_1427d1d40(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1427d1d40
+// src: PC_PDB_2019 0x1427d1d40
+void BSFadeNode::SetLODMultType(ENUM_LOD_MULT aeMultType)
+{
+    eMultType = aeMultType;
+}
 
 // @f4 0x1427d1f40
 namespace f4m_1427d1f40 {

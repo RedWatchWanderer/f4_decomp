@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSScript_SimpleAllocMemoryPagePolicy.h"
 
 // @f4 0x141381040
 namespace f4m_141381040 {
@@ -901,25 +902,13 @@ int FUN_141381c70()
 }   // namespace f4m_141381c70
 
 // @f4 0x141381c80
-namespace f4m_141381c80 {
-struct UnknownRecord
+namespace BSScript {
+// src: PC_PDB_2019 0x141381c80
+unsigned int SimpleAllocMemoryPagePolicy::GetCurrentMemorySize() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-};
-int FUN_141381c80(const UnknownRecord* record)
-{
-    return record->unk24;
+    return uiCurrentMemorySize;
 }
-}   // namespace f4m_141381c80
+}
 
 // @f4 0x141381c90
 namespace f4m_141381c90 {

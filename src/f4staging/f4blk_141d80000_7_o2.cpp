@@ -5,30 +5,28 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "bhkPhysicsSystem.h"
+#include "bhkRagdollSystem.h"
 
 // @f4 0x141d87260
-namespace f4m_141d87260 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141d83830();
+class NiObject;
 
-void FUN_141d87260(void)
+namespace CreateNS_bhkPhysicsSystem {
+// src: PC_PDB_2019 0x141d87260
+NiObject* Create()
 {
-    FUN_141d83830();
-    return;
+    return bhkPhysicsSystem::CreateObject();
 }
-}   // namespace f4m_141d87260
+}
 
 // @f4 0x141d87270
-namespace f4m_141d87270 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141d85020();
-
-void FUN_141d87270(void)
+namespace CreateNS_bhkRagdollSystem {
+// src: PC_PDB_2019 0x141d87270
+NiObject* Create()
 {
-    FUN_141d85020();
-    return;
+    return bhkRagdollSystem::CreateObject();
 }
-}   // namespace f4m_141d87270
+}
 
 // @f4 0x141d87310
 namespace f4m_141d87310 {

@@ -175,18 +175,26 @@ hkVector4f const& FUN_14198c4a0(hkbCharacterControllerDriver const* object)
 
 // @f4 0x14198c4c0
 namespace f4m_14198c4c0 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x44];
-    unsigned char m44; // +0x44
+public:
+    char m_bool;   // 0x0
 };
 
-
-bool FUN_14198c4c0(Object* apArg1)
+class hkbCharacterControllerDriver
 {
-    return (apArg1->m44 != 0);
+public:
+    virtual ~hkbCharacterControllerDriver();
+    bool isSupported() const;
+
+    char pad08[0x3c];
+    hkBool m_isSupported;   // 0x44
+};
+
+// src: PC_PDB_2019 0x14198c4c0
+bool hkbCharacterControllerDriver::isSupported() const
+{
+    return (m_isSupported.m_bool != 0);
 }
 }   // namespace f4m_14198c4c0
 
@@ -562,23 +570,30 @@ void hkRefPtr<Obj_14198c880>::setAndDontIncrementRefCount(Obj_14198c880* e) {
 
 // @f4 0x14198c900
 namespace f4m_14198c900 {
-struct Object;
-
-struct Object
+class hkbCharacter
 {
-    uint8_t pad0[0xc0];
-    void* mc0; // +0xc0
+public:
+    virtual ~hkbCharacter();
+    void clearLuaState();
+
+    char pad08[0xb8];
+    void* m_characterLuaState;   // 0xC0
 };
 
-void FUN_1419f7ce0(void*);
-
-void FUN_14198c900(Object* apArg1)
+class hkbLuaBase
 {
-    if (apArg1->mc0 != 0)
+public:
+    static void closeLua(void* L);
+};
+
+// src: PC_PDB_2019 0x14198c900
+void hkbCharacter::clearLuaState()
+{
+    if (m_characterLuaState != NULL)
     {
-        FUN_1419f7ce0(apArg1->mc0);
+        hkbLuaBase::closeLua(m_characterLuaState);
     }
-    apArg1->mc0 = 0;
+    m_characterLuaState = NULL;
 }
 }   // namespace f4m_14198c900
 
@@ -727,18 +742,28 @@ void FUN_14198cce0(Object_14198cce0* object)
 
 // @f4 0x14198cd00
 namespace f4m_14198cd00 {
-struct Object_14198cd00 {
-    char pad00[0xc0];
-    void* pTarget;
+class hkbCharacter
+{
+public:
+    virtual ~hkbCharacter();
+    bool isLuaDebuggerConnected() const;
+
+    char pad08[0xb8];
+    void* m_characterLuaState;   // 0xC0
 };
 
-bool FUN_141a02b80(void* target);
-
-bool FUN_14198cd00(Object_14198cd00* object)
+class hkbLuaBase
 {
-    void* target = object->pTarget;
+public:
+    static bool isLuaDebuggerConnected(void* vL);
+};
+
+// src: PC_PDB_2019 0x14198cd00
+bool hkbCharacter::isLuaDebuggerConnected() const
+{
+    void* target = m_characterLuaState;
     if (target != 0)
-        return FUN_141a02b80(target);
+        return hkbLuaBase::isLuaDebuggerConnected(target);
     return false;
 }
 }   // namespace f4m_14198cd00

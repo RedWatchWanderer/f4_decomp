@@ -8,17 +8,14 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "TESQuest.h"
 
 // @f4 0x1405d9420
-namespace f4m_1405d9420 {
-void FUN_1405d9430();
-
-void FUN_1405d9420(void)
+// src: PC_PDB_2019 0x1405d9420
+void TESQuest::PostLoadGame()
 {
-    FUN_1405d9430();
-    return;
+    ClearUnneededChildData();
 }
-}   // namespace f4m_1405d9420
 
 // @f4 0x1405d9430
 namespace f4m_1405d9430 {

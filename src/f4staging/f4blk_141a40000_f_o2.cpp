@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_141a40000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_Breakpoint.h"
+#include "hkbInternal_hks_Preprocessor.h"
+#include "hkbInternal_hks_SimpleCompilerState.h"
 
 
 // @f4 0x141a4f0e0
@@ -329,18 +332,26 @@ HksObject StructInst::getByString(HksObject key) const
 
 // @f4 0x141a4f3f0
 namespace f4m_141a4f3f0 {
-struct Object;
+namespace hkbInternal {
+namespace hks {
+struct Method;
 
-struct Object
+class CodeGenerator
 {
-    uint8_t pad0[0x7df0];
-    void* m7df0; // +0x7df0
+public:
+    virtual ~CodeGenerator();
+    virtual Method* getCompiledFunction();   // slot 146 in the game
+
+    char pad08[0x7de8];
+    Method* m_parseResult;   // 0x7DF0
 };
 
-
-void* FUN_141a4f3f0(Object* apArg1)
+// src: PC_PDB_2019 0x141a4f3f0
+Method* CodeGenerator::getCompiledFunction()
 {
-    return apArg1->m7df0;
+    return m_parseResult;
+}
+}
 }
 }   // namespace f4m_141a4f3f0
 
@@ -369,21 +380,15 @@ const char* hks::getCompilerTypeName(int t)
 }   // namespace f4m_141a4f400
 
 // @f4 0x141a4f410
-namespace f4m_141a4f410 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a4f410
+hkbInternal::lua_State* Breakpoint::getCoroutine() const
 {
-    uint8_t pad0[0x410];
-    void* m410; // +0x410
-};
-
-
-void* FUN_141a4f410(Object* apArg1)
-{
-    return apArg1->m410;
+    return m_coroutine;
 }
-}   // namespace f4m_141a4f410
+}
+}
 
 // @f4 0x141a4f420
 namespace f4m_141a4f420 {
@@ -432,35 +437,15 @@ AllocationHeader* FUN_141a4f430(const void* apUnused, const ElementArray* apArra
 }   // namespace f4m_141a4f430
 
 // @f4 0x141a4f440
-namespace f4m_141a4f440 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a4f440
+unsigned int Preprocessor::PreprocessorStateProxy::getCurrentLine()
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x58];
-    Object3* m58; // +0x58
-};
-
-struct Object3
-{
-    uint8_t pad0[0x4];
-    int m4; // +0x4
-};
-
-
-int FUN_141a4f440(Object* apArg1)
-{
-    return apArg1->m20->m58->m4;
+    return m_owner->m_currentlyDispatchingAction->m_currentLine;
 }
-}   // namespace f4m_141a4f440
+}
+}
 
 // @f4 0x141a4f450
 namespace f4m_141a4f450 {
@@ -978,35 +963,15 @@ int64_t FUN_141a4f8a0(void)
 }   // namespace f4m_141a4f8a0
 
 // @f4 0x141a4f8c0
-namespace f4m_141a4f8c0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a4f8c0
+unsigned int Preprocessor::PreprocessorStateProxy::getLastLine()
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x58];
-    Object3* m58; // +0x58
-};
-
-struct Object3
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-};
-
-
-int FUN_141a4f8c0(Object* apArg1)
-{
-    return apArg1->m20->m58->m8;
+    return m_owner->m_currentlyDispatchingAction->m_lastLine;
 }
-}   // namespace f4m_141a4f8c0
+}
+}
 
 // @f4 0x141a4f8d0
 namespace f4m_141a4f8d0 {
@@ -1077,20 +1042,23 @@ void * Object20::FUN_141a4f8e0()
 
 // @f4 0x141a4f8f0
 namespace f4m_141a4f8f0 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace hkbInternal {
+namespace hks {
+class LookaheadReader
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+public:
+    unsigned __int64 getLastReadSize() const;
+
+    char pad00[0x28];
+    unsigned __int64 m_lastReadSize;   // 0x28
 };
 
-uint64_t FUN_141a4f8f0(Word28Holder* object)
+// src: PC_PDB_2019 0x141a4f8f0
+unsigned __int64 LookaheadReader::getLastReadSize() const
 {
-    return object->unk28;
+    return m_lastReadSize;
+}
+}
 }
 }   // namespace f4m_141a4f8f0
 
@@ -1298,15 +1266,15 @@ namespace hkbInternal
 }   // namespace f4m_141a4fb90
 
 // @f4 0x141a4fe50
-namespace f4m_141a4fe50 {
-void FUN_141a2bea0();
-
-void FUN_141a4fe50(void)
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a4fe50
+InternString* Preprocessor::PreprocessorStateProxy::getSourceName()
 {
-    FUN_141a2bea0();
-    return;
+    return SimpleCompilerState::getSourceName();
 }
-}   // namespace f4m_141a4fe50
+}
+}
 
 // @f4 0x141a4fe60
 namespace f4m_141a4fe60 {

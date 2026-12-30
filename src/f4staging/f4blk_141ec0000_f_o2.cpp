@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "hkbDockingGenerator.h"
 
 // @f4 0x141ecf090
 namespace f4m_141ecf090 {
@@ -841,13 +842,11 @@ void hkbDockingGenerator::activate(const hkbContext& context)
 }   // namespace f4m_141ecfa20
 
 // @f4 0x141ecfac0
-namespace f4m_141ecfac0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_141ecfac0()
+// src: PC_PDB_2019 0x141ecfac0
+int hkbDockingGenerator::getMaxNumChildren(int flags)
 {
     return 1;
 }
-}   // namespace f4m_141ecfac0
 
 // @f4 0x141ecfad0
 namespace f4m_141ecfad0 {

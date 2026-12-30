@@ -3,15 +3,18 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BGSDestructibleObjectForm.h"
+#include "Script.h"
+#include "TESGlobal.h"
 
 // @f4 0x140507010
-namespace f4m_140507010 {
-// Always true (a trivial override).
-bool FUN_140507010()
+// src: PC_PDB_2019 0x140507010
+bool Script::GetBroadcastState(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140507010
 
 // @f4 0x140507020
 namespace f4m_140507020 {
@@ -42,31 +45,26 @@ bool Cmd_StartRadioConversation_Execute(const SCRIPT_PARAMETER* parameters, cons
 }   // namespace f4m_140507020
 
 // @f4 0x140507080
-namespace f4m_140507080 {
-// Always true (a trivial override).
-bool FUN_140507080()
+// src: PC_PDB_2019 0x140507080
+bool Script::ForceRadioStationUpdateFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140507080
 
 // @f4 0x140507090
-namespace f4m_140507090 {
-struct FUN_140507090_State
-{
-    uint8_t unk00[0x30];
-    float   scale; // 0x30
-};
+class TESGlobal;
+extern TESGlobal* DAT_1458d3060;   // pPlayCredits
 
-extern FUN_140507090_State* DAT_1458d3060;
-
-// Reasoned: a console command that resets the global scale to 1.0.
-bool FUN_140507090()
+// src: PC_PDB_2019 0x140507090
+bool Script::ExitGame(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    DAT_1458d3060->scale = 1.0f;
+    DAT_1458d3060->fValue = 1.0f;
     return true;
 }
-}   // namespace f4m_140507090
 
 // @f4 0x1405070b0
 namespace f4m_1405070b0 {
@@ -571,16 +569,14 @@ uintptr_t FUN_140507c40(void*, void*, const void* input, void*, void*, void*, vo
 }   // namespace f4m_140507c40
 
 // @f4 0x140507c80
-namespace f4m_140507c80 {
-extern "C" {
-    void FUN_14013d230(void* param1);
-}
-
-bool FUN_140507c80(void* param1, void* param2, void* param3) {
-    FUN_14013d230(param3);
+// src: PC_PDB_2019 0x140507c80
+bool Script::ClearDestructionFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    BGSDestructibleObjectForm::ClearDestruction(apRefObject);
     return true;
 }
-}   // namespace f4m_140507c80
 
 // @f4 0x140507ca0
 namespace f4m_140507ca0 {

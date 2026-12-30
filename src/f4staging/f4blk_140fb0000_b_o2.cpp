@@ -615,9 +615,15 @@ void FUN_140fbb980(Hazard* self, float afDelta)
 
 // @f4 0x140fbbab0
 namespace f4m_140fbbab0 {
-class Hazard;
+class Hazard
+{
+public:
+    virtual ~Hazard();
+    virtual bool GetAllowPromoteToPersistent() const;   // slot 89 in the game
+};
 
-bool FUN_140fbbab0(const Hazard*)
+// src: PC_PDB_2019 0x140fbbab0
+bool Hazard::GetAllowPromoteToPersistent() const
 {
     return false;
 }

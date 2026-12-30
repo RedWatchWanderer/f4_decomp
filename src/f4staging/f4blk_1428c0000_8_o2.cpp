@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <d3d11.h>
 #include <type_traits>
+#include "BSImagespaceShader.h"
+#include "BSPSysLODModifier.h"
+#include "BSShader.h"
 
 // @f4 0x1428c8040
 namespace f4m_1428c8040 {
@@ -33,16 +36,13 @@ Object* FUN_1428c8040(Object* apThis)
 }   // namespace f4m_1428c8040
 
 // @f4 0x1428c8090
-namespace f4m_1428c8090 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1428c7e40();
-
-void FUN_1428c8090(void)
+namespace CreateNS_BSPSysLODModifier {
+// src: PC_PDB_2019 0x1428c8090
+NiObject* Create()
 {
-    FUN_1428c7e40();
-    return;
+    return BSPSysLODModifier::CreateObject();
 }
-}   // namespace f4m_1428c8090
+}
 
 // @f4 0x1428c80b0
 namespace f4m_1428c80b0 {
@@ -731,15 +731,11 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
 }   // namespace f4m_1428c8980
 
 // @f4 0x1428c8b00
-namespace f4m_1428c8b00 {
-void FUN_142891430();
-
-void FUN_1428c8b00(void)
+// src: PC_PDB_2019 0x1428c8b00
+void BSImagespaceShader::ReloadShaders(bool abClear)
 {
-    FUN_142891430();
-    return;
+    BSShader::ReloadShaders(abClear);
 }
-}   // namespace f4m_1428c8b00
 
 // @f4 0x1428c8b10
 namespace f4m_1428c8b10 {

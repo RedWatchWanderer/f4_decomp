@@ -3,6 +3,11 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_GlyphCache.h"
+#include "Scaleform_Render_GlyphTextureImage.h"
+#include "Scaleform_Render_Image.h"
+#include "Scaleform_Render_StrokeScaler.h"
+#include "Scaleform_Render_TextureImage.h"
 
 // @f4 0x142437010
 namespace f4m_142437010 {
@@ -241,33 +246,26 @@ void GlyphCache::TextureLost(unsigned int textureId, unsigned int reason)
 }   // namespace f4m_142437220
 
 // @f4 0x142437310
-namespace f4m_142437310 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142437310
+void GlyphTextureImage::TextureLost(Image::TextureLossReason reason)
 {
-	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned int u40;
-};
-
-void FUN_14213ddd0();
-void FUN_142437220(unsigned __int64, unsigned int, unsigned int);
-
-void FUN_142437310(Object* apThis, unsigned int auiArg1)
-{
-	FUN_14213ddd0();
-	FUN_142437220(apThis->u38, apThis->u40, (unsigned int)auiArg1);
+    releaseTexture();
+    pCache->TextureLost(TextureId, (unsigned int)reason);
 }
-}   // namespace f4m_142437310
+}
+}
 
 // @f4 0x142437340
-namespace f4m_142437340 {
-// Does nothing (an empty override or callback).
-void FUN_142437340()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142437340
+void StrokeScaler::Transform(Matrix2x4<float> const&)
 {
 }
-}   // namespace f4m_142437340
+}
+}
 
 // @f4 0x142437350
 namespace f4m_142437350 {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "hclObjectSpaceMeshMeshDeformPOperator.h"
 
 // @f4 0x141eb7d30
 namespace f4m_141eb7d30 {
@@ -104,14 +105,11 @@ void FUN_141eb7da0(Operator_141eb7da0* self)
 }   // namespace f4m_141eb7da0
 
 // @f4 0x141eb7e60
-namespace f4m_141eb7e60 {
-class hclObjectSpaceMeshMeshDeformPOperator;
-
-unsigned int FUN_141eb7e60(const hclObjectSpaceMeshMeshDeformPOperator*)
+// src: PC_PDB_2019 0x141eb7e60
+unsigned int hclObjectSpaceMeshMeshDeformPOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141eb7e60
 
 // @f4 0x141eb7e70
 namespace f4m_141eb7e70 {

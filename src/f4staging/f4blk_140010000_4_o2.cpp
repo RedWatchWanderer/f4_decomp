@@ -5,6 +5,10 @@
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "ActionInput.h"
+#include "ActionOutput.h"
+#include "BGSActionData.h"
+#include "BGSProcedureRange.h"
 
 // @f4 0x140014020
 namespace f4m_140014020 {
@@ -412,13 +416,11 @@ void FUN_140014650()
 }   // namespace f4m_140014650
 
 // @f4 0x140014660
-namespace f4m_140014660 {
-// Always false (a trivial override).
-bool FUN_140014660()
+// src: PC_PDB_2019 0x140014660
+bool BGSActionData::DoIt()
 {
     return false;
 }
-}   // namespace f4m_140014660
 
 // @f4 0x140014670
 namespace f4m_140014670 {
@@ -434,22 +436,18 @@ int BGSActionData::FUN_140014670() {
 }   // namespace f4m_140014670
 
 // @f4 0x140014680
-namespace f4m_140014680 {
-// BGSActionData virtual slot 1: stub that returns zero.
-int FUN_140014680()
+// src: PC_PDB_2019 0x140014680
+ActorState* ActionInput::GetActorState() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140014680
 
 // @f4 0x140014690
-namespace f4m_140014690 {
-// BGSActionData virtual slot 3: stub that returns zero.
-int FUN_140014690()
+// src: PC_PDB_2019 0x140014690
+BGSAnimationSequencer* ActionInput::GetAnimationSequencer() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140014690
 
 // @f4 0x1400146a0
 namespace f4m_1400146a0 {
@@ -947,28 +945,19 @@ unsigned int RandomUnsignedInt(unsigned int aiMax)
 }   // namespace f4m_140014940
 
 // @f4 0x140014950
-namespace f4m_140014950 {
-struct DwordSlot {                    // Q5 debt
-    char pad0000[0x10];
-    unsigned int value;               // 0x10
-};
-
-// Stores the caller's word into the slot.
-void FUN_140014950(DwordSlot* slot, unsigned int value)
+// src: PC_PDB_2019 0x140014950
+void ActionOutput::SetResult(int aiInt)
 {
-    slot->value = value;
+    iResult = aiInt;
 }
-}   // namespace f4m_140014950
 
 // @f4 0x140014960
-namespace f4m_140014960 {
-// Unknown object type: stores two fields, one 64-bit value at 0x18 and one 32-bit value at 0x28.
-void FUN_140014960(void *obj, uint64_t value18, uint32_t value28)
+// src: PC_PDB_2019 0x140014960
+void ActionOutput::SetSequence(TESIdleForm* apSeq, unsigned int auiIndex)
 {
-    *(uint64_t *)((char *)obj + 0x18) = value18;
-    *(uint32_t *)((char *)obj + 0x28) = value28;
+    pSequence = apSeq;
+    uiSequenceIndex = auiIndex;
 }
-}   // namespace f4m_140014960
 
 // @f4 0x140014970
 namespace f4m_140014970 {
@@ -1306,20 +1295,18 @@ BGSProcedureRange* BGSProcedureRange::FUN_140014bf0()
 }   // namespace f4m_140014bf0
 
 // @f4 0x140014c70
-namespace f4m_140014c70 {
-// FUN_140014c70: returns the constant 15.
-// src: reasoned â€” immediate-return shape.
-int FUN_140014c70(void* self) { return 15; }
-}   // namespace f4m_140014c70
+// src: PC_PDB_2019 0x140014c70
+unsigned int BGSProcedureRange::GetNumParamsExpected() const
+{
+    return 15;
+}
 
 // @f4 0x140014c80
-namespace f4m_140014c80 {
-// Always true (a trivial override).
-bool FUN_140014c80()
+// src: PC_PDB_2019 0x140014c80
+bool BGSProcedureRange::GetCanSucceed() const
 {
     return true;
 }
-}   // namespace f4m_140014c80
 
 // @f4 0x140014c90
 namespace f4m_140014c90 {

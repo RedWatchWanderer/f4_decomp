@@ -8,6 +8,8 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "EffectItem.h"
+#include "EffectSetting.h"
 
 // @f4 0x140a0c030
 namespace f4m_140a0c030 {
@@ -615,36 +617,18 @@ void FUN_140a0c690(SlotArrayHeader_140a0c690* header, uint32_t index, uint32_t c
 }   // namespace f4m_140a0c690
 
 // @f4 0x140a0c6f0
-namespace f4m_140a0c6f0 {
-// src: reasoned name. The record: flags at +0x70 and a base value at +0xc8.
-struct BaseValueRecord {
-    char unk00[0x70];
-    uint32_t flags;     // 70
-    char unk74[0x54];
-    float baseValue;    // C8
-};
-
-// src: reasoned name. An object with its record at +0x10.
-struct RecordedObject {
-    char unk00[0x10];
-    BaseValueRecord* record;  // 10
-};
-
-int32_t FUN_14006d290(RecordedObject* object);  // the whole-number part
-
-// src: reasoned name. The whole-number part plus the record's base value (none when flags 0x600 are set).
-float FUN_140a0c6f0(RecordedObject* object)
+// src: PC_PDB_2019 0x140a0c6f0
+float EffectItem::GetFullDuration() const
 {
-    BaseValueRecord* record = object->record;
+    EffectSetting* record = pEffectSetting;
     float base;
-    if (!(record->flags & 0x600)) {
-        base = record->baseValue;
+    if (!(record->data.iFlags & 0x600)) {
+        base = record->data.fTaperDuration;
     } else {
         base = 0.0f;
     }
-    return (float)FUN_14006d290(object) + base;
+    return (float)GetDuration() + base;
 }
-}   // namespace f4m_140a0c6f0
 
 // @f4 0x140a0c760
 namespace f4m_140a0c760 {

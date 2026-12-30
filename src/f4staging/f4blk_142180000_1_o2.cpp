@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Instances_fl_EmptyCallBack.h"
 
 // @f4 0x142181000
 namespace f4m_142181000 {
@@ -451,13 +452,21 @@ bool FUN_142181310(Outer_142181310* obj, uint64_t index)
 }   // namespace f4m_142181310
 
 // @f4 0x142181440
-namespace f4m_142181440 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_142181440()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x142181440
+bool EmptyCallBack::Call(unsigned __int64)
 {
     return false;
 }
-}   // namespace f4m_142181440
+}
+}
+}
+}
+}
 
 // @f4 0x142181450
 namespace f4m_142181450 {

@@ -413,12 +413,23 @@ void hkbInternal::hks::CodeGenerator::FUN_141a25330(unsigned int)
 
 // @f4 0x141a25340
 namespace f4m_141a25340 {
-void FUN_141a29960();
-
-void FUN_141a25340(void)
+namespace hkbInternal {
+namespace hks {
+class CodeGenerator
 {
-    FUN_141a29960();
-    return;
+public:
+    virtual ~CodeGenerator();
+    virtual void onUnaryOperatorEnd(unsigned int op);   // slot 113 in the game
+protected:
+    void emitPrefixCode(unsigned int op);
+};
+
+// src: PC_PDB_2019 0x141a25340
+void CodeGenerator::onUnaryOperatorEnd(unsigned int op)
+{
+    emitPrefixCode(op);
+}
+}
 }
 }   // namespace f4m_141a25340
 

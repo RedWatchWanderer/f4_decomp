@@ -82,20 +82,28 @@ extern "C" bool FUN_140d828a0(OuterStruct* self)
 
 // @f4 0x140d828d0
 namespace f4m_140d828d0 {
-struct Part;
+class AIProcess;
 
-// An object holding an optional part at +0x300.  src: reasoned name
-struct Owner {
-    char unknown000[0x300];
-    Part* part;
+class Actor
+{
+public:
+    virtual ~Actor();
+    void ClearProcessAcquireList();
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
-void FUN_140e2ae10(Part* part);
-
-// Passes the part on when there is one.
-void FUN_140d828d0(Owner* owner)
+class AIProcess
 {
-    if (owner->part)
-        FUN_140e2ae10(owner->part);
+public:
+    void ClearAcquireList();
+};
+
+// src: PC_PDB_2019 0x140d828d0
+void Actor::ClearProcessAcquireList()
+{
+    if (pCurrentProcess)
+        pCurrentProcess->ClearAcquireList();
 }
 }   // namespace f4m_140d828d0

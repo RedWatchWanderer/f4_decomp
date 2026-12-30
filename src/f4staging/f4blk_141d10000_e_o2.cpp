@@ -1187,12 +1187,12 @@ Position PagedBuffer::FUN_141d1eb40() const
 }   // namespace f4m_141d1eb40
 
 // @f4 0x141d1ebb0
-namespace f4m_141d1ebb0 {
-// Does nothing (an empty override or callback).
-void FUN_141d1ebb0()
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d1ebb0
+void CheckCurrentThread()
 {
 }
-}   // namespace f4m_141d1ebb0
+}
 
 // @f4 0x141d1ebc0
 namespace f4m_141d1ebc0 {

@@ -143,8 +143,15 @@ void FUN_140de9150(StateBlock* self)
 
 // @f4 0x140de9220
 namespace f4m_140de9220 {
-// Does nothing (an empty override or callback).
-void FUN_140de9220()
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void CheckTempModifiers();   // slot 283 in the game
+};
+
+// src: PC_PDB_2019 0x140de9220
+void Actor::CheckTempModifiers()
 {
 }
 }   // namespace f4m_140de9220

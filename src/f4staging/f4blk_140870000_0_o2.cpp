@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSCRC32_ForceCaseMode.h"
+#include "CombatPathingGoalPolicy.h"
+#include "CombatPathingRequest.h"
+#include "CombatPathingSearchPolicy.h"
 
 // @f4 0x140870000
 namespace f4m_140870000 {
@@ -602,46 +606,43 @@ void FUN_140870400(void)
 }   // namespace f4m_140870400
 
 // @f4 0x140870410
-namespace f4m_140870410 {
-uint32_t* FUN_141b10470(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
 
-// src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
-// there is none).
-uint32_t FUN_140870410(const char* name)
+// src: PC_PDB_2019 0x140870410
+unsigned int CombatPathingGoalPolicy::GenerateClassType(const char* apString)
 {
     uint32_t id = 0;
-    FUN_141b10470(&id, name, 0, 0);
+    BSCRC32::GenerateCRC(id, apString, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_140870410
 
 // @f4 0x140870440
-namespace f4m_140870440 {
-uint32_t* FUN_141b10470(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
 
-// src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
-// there is none).
-uint32_t FUN_140870440(const char* name)
+// src: PC_PDB_2019 0x140870440
+unsigned int CombatPathingRequest::GenerateClassType(const char* apString)
 {
     uint32_t id = 0;
-    FUN_141b10470(&id, name, 0, 0);
+    BSCRC32::GenerateCRC(id, apString, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_140870440
 
 // @f4 0x140870470
-namespace f4m_140870470 {
-uint32_t* FUN_141b10470(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
 
-// src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
-// there is none).
-uint32_t FUN_140870470(const char* name)
+// src: PC_PDB_2019 0x140870470
+unsigned int CombatPathingSearchPolicy::GenerateClassType(const char* apString)
 {
     uint32_t id = 0;
-    FUN_141b10470(&id, name, 0, 0);
+    BSCRC32::GenerateCRC(id, apString, BSCRC32::FORCE_CASE_NONE, 0);
     return id;
 }
-}   // namespace f4m_140870470
 
 // @f4 0x1408704f0
 namespace f4m_1408704f0 {

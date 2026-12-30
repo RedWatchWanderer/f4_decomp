@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "ObjectListItem.h"
 
 // @f4 0x1406ae000
 namespace f4m_1406ae000 {
@@ -767,16 +768,11 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* a_context)
 }   // namespace f4m_1406ae7f0
 
 // @f4 0x1406ae860
-namespace f4m_1406ae860 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1406ae860 {
-    uint8_t unknown0[36];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1406ae860(Owner_1406ae860* p) { return p->value; }
-}   // namespace f4m_1406ae860
+// src: PC_PDB_2019 0x1406ae860
+unsigned int ObjectListItem::GetAcquireType() const
+{
+    return uiAcquireType;
+}
 
 // @f4 0x1406ae870
 namespace f4m_1406ae870 {
@@ -799,36 +795,24 @@ bool FUN_1406ae870(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_1406ae870
 
 // @f4 0x1406ae8a0
-namespace f4m_1406ae8a0 {
-// Always false (a trivial override).
-bool FUN_1406ae8a0()
+// src: PC_PDB_2019 0x1406ae8a0
+bool ObjectListItem::GetHasFurtherTargets() const
 {
     return false;
 }
-}   // namespace f4m_1406ae8a0
 
 // @f4 0x1406ae8b0
-namespace f4m_1406ae8b0 {
-// Does nothing (an empty override or callback).
-void FUN_1406ae8b0()
+// src: PC_PDB_2019 0x1406ae8b0
+void ObjectListItem::AdvanceToNextTarget()
 {
 }
-}   // namespace f4m_1406ae8b0
 
 // @f4 0x1406ae8c0
-namespace f4m_1406ae8c0 {
-struct Object_1406ae8c0
+// src: PC_PDB_2019 0x1406ae8c0
+int ObjectListItem::GetCount() const
 {
-    uint8_t unk00[0x20];
-    uint32_t value; // 0x20
-};
-
-// Returns the 32-bit field at offset 0x20.
-uint32_t FUN_1406ae8c0(const Object_1406ae8c0* object)
-{
-    return object->value;
+    return iAmount;
 }
-}   // namespace f4m_1406ae8c0
 
 // @f4 0x1406ae8d0
 namespace f4m_1406ae8d0 {

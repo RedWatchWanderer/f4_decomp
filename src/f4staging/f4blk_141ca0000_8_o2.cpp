@@ -8,6 +8,9 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include <emmintrin.h>
+#include "BSQueuedResourceCollectionBase.h"
+#include "QueuedChildren.h"
+#include "QueuedFile.h"
 
 // @f4 0x141ca8080
 namespace f4m_141ca8080 {
@@ -138,53 +141,33 @@ void FUN_141ca8160(Object_141ca8160* object)
 }   // namespace f4m_141ca8160
 
 // @f4 0x141ca8180
-namespace f4m_141ca8180 {
-struct Counter_141ca8180 {
-    unsigned int count;  // 00
-};
-
-struct Object_141ca8180 {
-    char unk00[0x50];
-    Counter_141ca8180* counter;  // 50
-};
-
-// src: reasoned; the counter value, or 0 without a counter. Name unknown.
-unsigned int FUN_141ca8180(const Object_141ca8180* object)
+// src: PC_PDB_2019 0x141ca8180
+unsigned int QueuedFile::GetChildCountFinished() const
 {
-    Counter_141ca8180* counter = object->counter;
+    QueuedChildren* counter = pChildren;
     if (counter) {
-        return counter->count;
+        return counter->iNumChildrenFinished;
     }
     return 0;
 }
-}   // namespace f4m_141ca8180
 
 // @f4 0x141ca81a0
-namespace f4m_141ca81a0 {
-class AddCellGrassTask;
-
-void FUN_141ca81a0(AddCellGrassTask*)
+// src: PC_PDB_2019 0x141ca81a0
+void QueuedFile::DoOnQueueMe()
 {
 }
-}   // namespace f4m_141ca81a0
 
 // @f4 0x141ca81b0
-namespace f4m_141ca81b0 {
-class AddCellGrassTask;
-
-void FUN_141ca81b0(AddCellGrassTask*)
+// src: PC_PDB_2019 0x141ca81b0
+void QueuedFile::DoOnChildrenFinished()
 {
 }
-}   // namespace f4m_141ca81b0
 
 // @f4 0x141ca81c0
-namespace f4m_141ca81c0 {
-class AddCellGrassTask;
-
-void FUN_141ca81c0(AddCellGrassTask*)
+// src: PC_PDB_2019 0x141ca81c0
+void QueuedFile::DoOnTaskFinished()
 {
 }
-}   // namespace f4m_141ca81c0
 
 // @f4 0x141ca81d0
 namespace f4m_141ca81d0 {
@@ -781,15 +764,11 @@ extern "C" void FUN_141ca88f0(Cls_141ca88f0* self, uint32_t a, void* b)
 }   // namespace f4m_141ca88f0
 
 // @f4 0x141ca8960
-namespace f4m_141ca8960 {
-void FUN_141ca7f00();
-
-void FUN_141ca8960(void)
+// src: PC_PDB_2019 0x141ca8960
+void BSQueuedResourceCollectionBase::Requeue(IO_TASK_PRIORITY aeNewPriority)
 {
-    FUN_141ca7f00();
-    return;
+    QueuedFile::Requeue(aeNewPriority);
 }
-}   // namespace f4m_141ca8960
 
 // @f4 0x141ca8970
 namespace f4m_141ca8970 {
@@ -860,13 +839,10 @@ extern "C" void FUN_141ca89a0(FUN_141ca89a0_Struct* self)
 }   // namespace f4m_141ca89a0
 
 // @f4 0x141ca89f0
-namespace f4m_141ca89f0 {
-class BGSArtObjectCloneTask;
-
-void FUN_141ca89f0(BGSArtObjectCloneTask*)
+// src: PC_PDB_2019 0x141ca89f0
+void BSQueuedResourceCollectionBase::DoOnCanceled()
 {
 }
-}   // namespace f4m_141ca89f0
 
 // @f4 0x141ca8a00
 namespace f4m_141ca8a00 {
@@ -1110,22 +1086,16 @@ void FUN_141ca8b80(__int64 a0)
 }   // namespace f4m_141ca8b80
 
 // @f4 0x141ca8b90
-namespace f4m_141ca8b90 {
-class BGSQueuedGrassModelHandles;
-
-void FUN_141ca8b90(BGSQueuedGrassModelHandles*)
+// src: PC_PDB_2019 0x141ca8b90
+void BSQueuedResourceCollectionBase::DoOnCollectionFinished()
 {
 }
-}   // namespace f4m_141ca8b90
 
 // @f4 0x141ca8ba0
-namespace f4m_141ca8ba0 {
-class BGSQueuedGrassModelHandles;
-
-void FUN_141ca8ba0(BGSQueuedGrassModelHandles*)
+// src: PC_PDB_2019 0x141ca8ba0
+void BSQueuedResourceCollectionBase::DoRequestHandles()
 {
 }
-}   // namespace f4m_141ca8ba0
 
 // @f4 0x141ca8bb0
 namespace f4m_141ca8bb0 {

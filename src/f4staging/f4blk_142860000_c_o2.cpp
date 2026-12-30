@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "ImageSpaceEffect.h"
+#include "ImageSpaceEffectScalableAmbientObscuranceCS.h"
 
 // @f4 0x14286c140
 namespace f4m_14286c140 {
@@ -196,27 +198,17 @@ bool ImageSpaceEffectScalableAmbientObscuranceCS::UpdateParams(
 }   // namespace f4m_14286c140
 
 // @f4 0x14286c540
-namespace f4m_14286c540 {
-struct Object_14286c540 {
-    char pad00[8];
-    bool visible;     // 08
-    char pad09[0x117];
-    bool forced;      // 120
-    bool toggled;     // 121
-};
-
-// Flips the toggle and updates visibility (visible when forced or toggled).
-void FUN_14286c540(Object_14286c540* object)
+// src: PC_PDB_2019 0x14286c540
+void ImageSpaceEffectScalableAmbientObscuranceCS::ToggleSAO()
 {
-    bool toggled = !object->toggled;
-    object->toggled = toggled;
-    if (object->forced || toggled) {
-        object->visible = true;
+    bool toggled = !AOEnabled;
+    AOEnabled = toggled;
+    if (DepthBufferRendering || toggled) {
+        bIsActive = true;
     } else {
-        object->visible = toggled;
+        bIsActive = toggled;
     }
 }
-}   // namespace f4m_14286c540
 
 // @f4 0x14286c570
 namespace f4m_14286c570 {

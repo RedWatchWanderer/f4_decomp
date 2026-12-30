@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "hclObjectSpaceSkinPOperator.h"
 
 // @f4 0x141e842a0
 namespace f4m_141e842a0 {
@@ -269,14 +270,11 @@ _141e84770_Op::_141e84770_Op() : _141e84770_Mid(0x16) {
 }   // namespace f4m_141e84770
 
 // @f4 0x141e848a0
-namespace f4m_141e848a0 {
-class hclObjectSpaceSkinPOperator;
-
-unsigned int FUN_141e848a0(const hclObjectSpaceSkinPOperator*)
+// src: PC_PDB_2019 0x141e848a0
+unsigned int hclObjectSpaceSkinPOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e848a0
 
 // @f4 0x141e848b0
 namespace f4m_141e848b0 {

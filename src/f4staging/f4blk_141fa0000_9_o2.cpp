@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkaQuantizedAnimationBuilder.h"
 #include "havok_base.h"
 
 // @f4 0x141fa9a60
@@ -136,13 +137,11 @@ void hkaQuantizedAnimationBuilder::identifyScalarElements(hkUint16 trackElement,
 }   // namespace f4m_141fa9af0
 
 // @f4 0x141fa9ef0
-namespace f4m_141fa9ef0 {
-void FUN_141fa9ef0(uint32_t *argument1,int argument2)
+// src: PC_PDB_2019 0x141fa9ef0
+void hkaQuantizedAnimationBuilder::align(unsigned int& numInOut, int size)
 {
-  *argument1 = argument2 + -1 + *argument1 & ~(argument2 - 1U);
-  return;
+    numInOut = size + -1 + numInOut & ~(size - 1U);
 }
-}   // namespace f4m_141fa9ef0
 
 // @f4 0x141fa9f10
 namespace f4m_141fa9f10 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421e0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_PathAllocator.h"
 
 
 // @f4 0x1421e3230
@@ -274,14 +275,15 @@ UByte* PathAllocator::AllocPath(unsigned edgesDataSize, unsigned pathSize, unsig
 }   // namespace f4m_1421e34c0
 
 // @f4 0x1421e35a0
-namespace f4m_1421e35a0 {
-void FUN_1421e3400(void*, int, int);
-
-void FUN_1421e35a0(void* apArg1, int apArg2)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421e35a0
+unsigned char* PathAllocator::AllocRawPath(unsigned long sizeInBytes)
 {
-    FUN_1421e3400(apArg1, apArg2, apArg2);
+    return AllocMemoryBlock(sizeInBytes, sizeInBytes);
 }
-}   // namespace f4m_1421e35a0
+}
+}
 
 // @f4 0x1421e35b0
 namespace f4m_1421e35b0 {

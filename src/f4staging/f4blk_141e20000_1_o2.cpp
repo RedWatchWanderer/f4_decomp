@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "bhkThreadMemorySource.h"
+#include "hkThreadMemory.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -236,28 +238,19 @@ hkThreadMemory1* FUN_141e21270(hkThreadMemory1* self, void* arg)
 }   // namespace f4m_141e21270
 
 // @f4 0x141e212e0
-namespace f4m_141e212e0 {
-struct Object;
+class hkMemoryAllocator;
 
-struct Object
+// src: PC_PDB_2019 0x141e212e0
+void hkThreadMemory::setMemory(hkMemoryAllocator* memoryInstance, int maxNumElemsOnFreeList)
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-};
-
-
-void FUN_141e212e0(Object* apArg1, void* apArg2, int apArg3)
-{
-    if (apArg2 != 0)
+    if (memoryInstance != NULL)
     {
-        apArg1->m8 = apArg2;
-        apArg1->m10 = apArg3;
+        m_memory = memoryInstance;
+        m_maxNumElemsOnFreeList = maxNumElemsOnFreeList;
         return;
     }
-    apArg1->m8 = 0;
+    m_memory = NULL;
 }
-}   // namespace f4m_141e212e0
 
 // @f4 0x141e21300
 namespace f4m_141e21300 {
@@ -931,18 +924,11 @@ extern "C" void FUN_141e21cd0(Cls_141e21cd0* self)
 }   // namespace f4m_141e21cd0
 
 // @f4 0x141e21d90
-namespace f4m_141e21d90 {
-class bhkThreadMemorySource;
-
-void FUN_141e21e10(bhkThreadMemorySource* object, const uint32_t* value);
-
-// src: RTTI (slot 1 of bhkThreadMemorySource's vtable); the function's name is not known. Hands the 32-bit value it is
-// given, by address, to FUN_141e21e10.
-void FUN_141e21d90(bhkThreadMemorySource* object, uint32_t value)
+// src: PC_PDB_2019 0x141e21d90
+void* bhkThreadMemorySource::blockAlloc(int ainBytes)
 {
-    FUN_141e21e10(object, &value);
+    return bhkThreadMemorySource::bufAlloc(ainBytes);
 }
-}   // namespace f4m_141e21d90
 
 // @f4 0x141e21db0
 namespace f4m_141e21db0 {

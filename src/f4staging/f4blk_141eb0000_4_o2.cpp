@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
+#include "hclBoneSpaceMeshMeshDeformPNOperator.h"
+#include "hclBoneSpaceMeshMeshDeformPOperator.h"
 
 // @f4 0x141eb42e0
 namespace f4m_141eb42e0 {
@@ -105,14 +107,11 @@ void FUN_141eb4350(Operator_141eb4350* self)
 }   // namespace f4m_141eb4350
 
 // @f4 0x141eb4410
-namespace f4m_141eb4410 {
-class hclBoneSpaceMeshMeshDeformPOperator;
-
-unsigned int FUN_141eb4410(const hclBoneSpaceMeshMeshDeformPOperator*)
+// src: PC_PDB_2019 0x141eb4410
+unsigned int hclBoneSpaceMeshMeshDeformPOperator::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141eb4410
 
 // @f4 0x141eb4420
 namespace f4m_141eb4420 {
@@ -408,14 +407,11 @@ void FUN_141eb4cc0(Operator_141eb4cc0* self)
 }   // namespace f4m_141eb4cc0
 
 // @f4 0x141eb4d80
-namespace f4m_141eb4d80 {
-class hclBoneSpaceMeshMeshDeformPNOperator;
-
-unsigned int FUN_141eb4d80(const hclBoneSpaceMeshMeshDeformPNOperator*)
+// src: PC_PDB_2019 0x141eb4d80
+unsigned int hclBoneSpaceMeshMeshDeformPNOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141eb4d80
 
 // @f4 0x141eb4d90
 namespace f4m_141eb4d90 {

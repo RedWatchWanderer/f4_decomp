@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSGraphics_RenderTargetManager.h"
 
 // @f4 0x141d312d0
 namespace f4m_141d312d0 {
@@ -419,13 +420,13 @@ int RenderTargetManager::QCurrentPlatformDepthStencilTarget() const
 }   // namespace f4m_141d31720
 
 // @f4 0x141d31770
-namespace f4m_141d31770 {
-// Returns the fixed value 0x6; what the value means is not known yet.
-int FUN_141d31770()
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d31770
+unsigned int RenderTargetManager::QShadowMapArrayDepthStencil()
 {
     return 0x6;
 }
-}   // namespace f4m_141d31770
+}
 
 // @f4 0x141d31780
 namespace f4m_141d31780 {
@@ -2656,14 +2657,13 @@ void FUN_141d31b20()
 }   // namespace f4m_141d31b20
 
 // @f4 0x141d31b80
-namespace f4m_141d31b80 {
-struct Obj {
-    char m_pad[0xfa7];
-    unsigned char m_value;
-};
-
-void FUN_141d31b80(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_141d31b80
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d31b80
+void RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport(bool aUseDynamicResolutionViewport)
+{
+    bUseDynamicResolutionViewportAsDefaultViewport = aUseDynamicResolutionViewport;
+}
+}
 
 // @f4 0x141d31e20
 namespace f4m_141d31e20 {

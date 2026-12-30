@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <windows.h>
 #include <new>
+#include "hkcdStaticMeshTreeBase.h"
+#include "hkcdStaticMeshTreeDefaultDataRun.h"
 
 // @f4 0x141dee010
 namespace f4m_141dee010 {
@@ -340,74 +342,67 @@ void * hkcdFourAabb::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141dee330
 
 // @f4 0x141dee340
-namespace f4m_141dee340 {
-extern unsigned char DAT_14656c9d0[];
+extern const hkClass DAT_14656c9d0;   // hkcdStaticMeshTreeBaseClass
 
-void* FUN_141dee340()
+// src: PC_PDB_2019 0x141dee340
+const hkClass& hkcdStaticMeshTreeBase::staticClass()
 {
     return DAT_14656c9d0;
 }
-}   // namespace f4m_141dee340
 
 // @f4 0x141dee350
-namespace f4m_141dee350 {
-extern unsigned char DAT_14656c930[];
+extern const hkClass DAT_14656c930;   // hkcdStaticMeshTreeBaseSectionClass
 
-void* FUN_141dee350()
+// src: PC_PDB_2019 0x141dee350
+const hkClass& hkcdStaticMeshTreeBase::Section::staticClass()
 {
     return DAT_14656c930;
 }
-}   // namespace f4m_141dee350
 
 // @f4 0x141dee360
-namespace f4m_141dee360 {
-extern unsigned char DAT_14656c840[];
+extern const hkClass DAT_14656c840;   // hkcdStaticMeshTreeBaseSectionSharedVerticesClass
 
-void* FUN_141dee360()
+// src: PC_PDB_2019 0x141dee360
+const hkClass& hkcdStaticMeshTreeBase::Section::SharedVertices::staticClass()
 {
     return DAT_14656c840;
 }
-}   // namespace f4m_141dee360
 
 // @f4 0x141dee370
-namespace f4m_141dee370 {
-extern unsigned char DAT_14656c890[];
+extern const hkClass DAT_14656c890;   // hkcdStaticMeshTreeBaseSectionPrimitivesClass
 
-void* FUN_141dee370()
+// src: PC_PDB_2019 0x141dee370
+const hkClass& hkcdStaticMeshTreeBase::Section::Primitives::staticClass()
 {
     return DAT_14656c890;
 }
-}   // namespace f4m_141dee370
 
 // @f4 0x141dee380
-namespace f4m_141dee380 {
-extern unsigned char DAT_14656c8e0[];
+extern const hkClass DAT_14656c8e0;   // hkcdStaticMeshTreeBaseSectionDataRunsClass
 
-void* FUN_141dee380()
+// src: PC_PDB_2019 0x141dee380
+const hkClass& hkcdStaticMeshTreeBase::Section::DataRuns::staticClass()
 {
     return DAT_14656c8e0;
 }
-}   // namespace f4m_141dee380
 
 // @f4 0x141dee390
-namespace f4m_141dee390 {
-extern unsigned char DAT_14656c980[];
+extern const hkClass DAT_14656c980;   // hkcdStaticMeshTreeBasePrimitiveClass
 
-void* FUN_141dee390()
+// src: PC_PDB_2019 0x141dee390
+const hkClass& hkcdStaticMeshTreeBase::Primitive::staticClass()
 {
     return DAT_14656c980;
 }
-}   // namespace f4m_141dee390
 
 // @f4 0x141dee3a0
-namespace f4m_141dee3a0 {
-extern unsigned char DAT_14656ca70[];
+extern const hkClass DAT_14656ca70;   // hkcdStaticMeshTreeDefaultDataRunClass
 
-void* FUN_141dee3a0()
+// src: PC_PDB_2019 0x141dee3a0
+const hkClass& hkcdStaticMeshTreeDefaultDataRun::staticClass()
 {
     return DAT_14656ca70;
 }
-}   // namespace f4m_141dee3a0
 
 // @f4 0x141dee3b0
 namespace f4m_141dee3b0 {

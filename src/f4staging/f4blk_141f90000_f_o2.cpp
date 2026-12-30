@@ -2,27 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkaDefaultAnimatedReferenceFrame.h"
 #include "havok_base.h"
 
 // @f4 0x141f9f2b0
-namespace f4m_141f9f2b0 {
-struct Record_141f9f2b0
+// src: PC_PDB_2019 0x141f9f2b0
+float hkaDefaultAnimatedReferenceFrame::getDuration() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    float value;
-};
-float FUN_141f9f2b0(const Record_141f9f2b0* record)
-{
-    return record->value;
+    return m_duration;
 }
-}   // namespace f4m_141f9f2b0
 
 // @f4 0x141f9f7b0
 namespace f4m_141f9f7b0 {

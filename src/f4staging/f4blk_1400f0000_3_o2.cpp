@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400f0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AttachDistant3DTask.h"
 
 
 // @f4 0x1400f3000
@@ -73,12 +74,10 @@ void FUN_1400f3080(Object* apThis, float afArg1)
 }   // namespace f4m_1400f3080
 
 // @f4 0x1400f30c0
-namespace f4m_1400f30c0 {
-// Does nothing (an empty override or callback).
-void FUN_1400f30c0()
+// src: PC_PDB_2019 0x1400f30c0
+void AttachDistant3DTask::Run()
 {
 }
-}   // namespace f4m_1400f30c0
 
 // @f4 0x1400f30d0
 namespace f4m_1400f30d0 {

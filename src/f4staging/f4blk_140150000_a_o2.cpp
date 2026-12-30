@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "TESHealthForm.h"
+#include "TESImageSpaceModifiableForm.h"
 
 // @f4 0x14015a080
 namespace f4m_14015a080 {
@@ -741,12 +743,10 @@ void Object_14015ac40::FUN_14015ac40()
 }   // namespace f4m_14015ac40
 
 // @f4 0x14015ac50
-namespace f4m_14015ac50 {
-// Does nothing (an empty override or callback).
-void FUN_14015ac50()
+// src: PC_PDB_2019 0x14015ac50
+void TESHealthForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_14015ac50
 
 // @f4 0x14015ac60
 namespace f4m_14015ac60 {
@@ -1011,20 +1011,17 @@ void** FUN_14015af70(void** apThis)
 }   // namespace f4m_14015af70
 
 // @f4 0x14015af90
-namespace f4m_14015af90 {
-void FUN_14015af90(void* rcx)
+// src: PC_PDB_2019 0x14015af90
+void TESImageSpaceModifiableForm::InitializeDataComponent()
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    pFormImageSpaceModifying = NULL;
 }
-}   // namespace f4m_14015af90
 
 // @f4 0x14015afa0
-namespace f4m_14015afa0 {
-// Does nothing (an empty override or callback).
-void FUN_14015afa0()
+// src: PC_PDB_2019 0x14015afa0
+void TESImageSpaceModifiableForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_14015afa0
 
 // @f4 0x14015afb0
 namespace f4m_14015afb0 {

@@ -5,6 +5,10 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "EscortActorPackageData.h"
+#include "TESPackage.h"
 
 // @f4 0x140f53000
 namespace f4m_140f53000 {
@@ -487,22 +491,11 @@ void EscortActorPackageData::AddEscortedActor(ActorHandle ahActor)
 }   // namespace f4m_140f534b0
 
 // @f4 0x140f53580
-namespace f4m_140f53580 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140f53580
+void EscortActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-void FUN_140d09aa0(unsigned __int64, unsigned __int64, unsigned int);
-
-void FUN_140f53580(Object* apThis, unsigned __int64 auiArg1)
-{
-	FUN_140d09aa0(auiArg1, apThis->u10, 0);
+    apSaveGameBuffer->SaveFormID(pPackage, 0);
 }
-}   // namespace f4m_140f53580
 
 // @f4 0x140f535a0
 namespace f4m_140f535a0 {

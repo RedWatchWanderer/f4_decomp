@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <math.h>
 #include <windows.h>
+#include "Scaleform_Render_GradientData.h"
+#include "Scaleform_Render_GradientImage.h"
+#include "Scaleform_Render_ImageBase.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142367030
 namespace f4m_142367030 {
@@ -406,23 +410,26 @@ void* FUN_142367cf0(void* value)
 }   // namespace f4m_142367cf0
 
 // @f4 0x142367d00
-namespace f4m_142367d00 {
-struct Obj {
-    char m_pad[0x20];
-    float m_value;
-};
-
-float FUN_142367d00(Obj* self) { return self->m_value; }
-}   // namespace f4m_142367d00
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142367d00
+float GradientData::GetFocalRatio() const
+{
+    return FocalRatio;
+}
+}
+}
 
 // @f4 0x142367d10
-namespace f4m_142367d10 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_142367d10()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142367d10
+ImageFormat GradientImage::GetFormat() const
 {
-    return 0x1;
+    return Image_R8G8B8A8;
 }
-}   // namespace f4m_142367d10
+}
+}
 
 // @f4 0x142367d20
 namespace f4m_142367d20 {
@@ -528,22 +535,26 @@ unsigned int ByteAndValueKey_142367d90::FUN_142367d90() const
 }   // namespace f4m_142367d90
 
 // @f4 0x142367da0
-namespace f4m_142367da0 {
-// Returns the fixed value 0x3; what the value means is not known yet.
-int FUN_142367da0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142367da0
+ImageBase::ImageType GradientImage::GetImageType() const
 {
-    return 0x3;
+    return ImageBase::Type_GradientImage;
 }
-}   // namespace f4m_142367da0
+}
+}
 
 // @f4 0x142367db0
-namespace f4m_142367db0 {
-// Returns the fixed value 0x1; what the value means is not known yet.
-int FUN_142367db0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142367db0
+unsigned int GradientImage::GetMipmapCount() const
 {
     return 0x1;
 }
-}   // namespace f4m_142367db0
+}
+}
 
 // @f4 0x142367dc0
 namespace f4m_142367dc0 {
@@ -554,18 +565,15 @@ void* FUN_142367dc0(void* value)
 }   // namespace f4m_142367dc0
 
 // @f4 0x142367dd0
-namespace f4m_142367dd0 {
-struct Getter142367dd0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* value18;
-};
-
-void* FUN_142367dd0(Getter142367dd0* self) {
-    return self->value18;
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142367dd0
+const GradientRecord* GradientData::GetRecords() const
+{
+    return pRecords;
 }
-}   // namespace f4m_142367dd0
+}
+}
 
 // @f4 0x142367de0
 namespace f4m_142367de0 {
@@ -981,10 +989,15 @@ Texture* GradientImage::GetTexture(TextureManager* pmanager)
 }   // namespace f4m_142367df0
 
 // @f4 0x142367eb0
-namespace f4m_142367eb0 {
-// Returns zero.
-int FUN_142367eb0() { return 0; }
-}   // namespace f4m_142367eb0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142367eb0
+unsigned int GradientImage::GetUse() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142367ec0
 namespace f4m_142367ec0 {

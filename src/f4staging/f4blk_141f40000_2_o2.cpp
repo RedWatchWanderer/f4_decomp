@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <windows.h>
+#include "hkbAlignBoneModifier.h"
 
 // @f4 0x141f420e0
 namespace f4m_141f420e0 {
@@ -1022,20 +1023,12 @@ BoneModifier_141f42bb0* FUN_141f42bb0(BoneModifier_141f42bb0* object)
 }   // namespace f4m_141f42bb0
 
 // @f4 0x141f42c30
-namespace f4m_141f42c30 {
-struct UnkHolder_141f42c30
+// src: PC_PDB_2019 0x141f42c30
+void hkbAlignBoneModifier::activate(const hkbContext& context)
 {
-    uint32_t unk00[0x27];  
-    uint32_t unk9c_lo;     
-    uint32_t unk9c_hi;     
-};
-
-void FUN_141f42c30(UnkHolder_141f42c30* self)
-{
-    self->unk9c_lo = 0;
-    self->unk9c_hi = 0;
+    m_time = 0;
+    m_timeSinceLastModify = 0;
 }
-}   // namespace f4m_141f42c30
 
 // @f4 0x141f42c40
 namespace f4m_141f42c40 {

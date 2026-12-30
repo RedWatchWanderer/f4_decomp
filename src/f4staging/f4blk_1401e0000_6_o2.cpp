@@ -260,15 +260,18 @@ uint64_t FUN_1401e6540(uint64_t arg1)
 }   // namespace f4m_1401e6540
 
 // @f4 0x1401e65e0
-namespace f4m_1401e65e0 {
-float FUN_141b12ec0();
-
-bool FUN_1401e65e0(float value)
-{
-    float result = FUN_141b12ec0();
-    return value >= result;
+namespace BSRandom {
+float Float0To1();
 }
-}   // namespace f4m_1401e65e0
+
+namespace BSRandom {
+// src: PC_PDB_2019 0x1401e65e0
+bool Bool(float afPercentTrue)
+{
+    float result = Float0To1();
+    return afPercentTrue >= result;
+}
+}
 
 // @f4 0x1401e6610
 namespace f4m_1401e6610 {

@@ -4,17 +4,14 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BGSBodyPartData.h"
 
 // @f4 0x14055f130
-namespace f4m_14055f130 {
-void FUN_14055f570();
-
-void FUN_14055f130(void)
+// src: PC_PDB_2019 0x14055f130
+void BGSBodyPartData::ClearData()
 {
-    FUN_14055f570();
-    return;
+    ClearParts();
 }
-}   // namespace f4m_14055f130
 
 // @f4 0x14055f140
 namespace f4m_14055f140 {

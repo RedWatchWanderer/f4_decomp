@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BGSTerminal.h"
+#include "TESFurniture.h"
 
 // @f4 0x140307080
 namespace f4m_140307080 {
@@ -302,15 +304,11 @@ BGSTerminal_140307380* BGSTerminal_140307380::FUN_140307380()
 }   // namespace f4m_140307380
 
 // @f4 0x140307560
-namespace f4m_140307560 {
-void FUN_140314500();
-
-void FUN_140307560(void)
+// src: PC_PDB_2019 0x140307560
+void BGSTerminal::InitializeData()
 {
-    FUN_140314500();
-    return;
+    TESFurniture::InitializeData();
 }
-}   // namespace f4m_140307560
 
 // @f4 0x140307570
 namespace f4m_140307570 {

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSParabolicCullingProcess.h"
 
 // @f4 0x1429770a0
 namespace f4m_1429770a0 {
@@ -1112,11 +1113,14 @@ BSParabolicCullingProcess* BSParabolicCullingProcess::FUN_142977a40(uint32_t fla
 }   // namespace f4m_142977a40
 
 // @f4 0x142977ae0
-namespace f4m_142977ae0 {
-extern char DAT_1467362d0;
+class BSParabolicCullingProcess;
+extern const NiRTTI DAT_1467362d0;   // BSParabolicCullingProcess::ms_RTTI
 
-char *FUN_142977ae0() { return &DAT_1467362d0; }
-}   // namespace f4m_142977ae0
+// src: PC_PDB_2019 0x142977ae0
+const NiRTTI* BSParabolicCullingProcess::GetRTTI() const
+{
+    return &DAT_1467362d0;
+}
 
 // @f4 0x142977b10
 namespace f4m_142977b10 {

@@ -4,6 +4,8 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSEffectShaderMaterial.h"
+#include "BSFaceCustomizationShader.h"
 
 // @f4 0x142884090
 namespace f4m_142884090 {
@@ -197,10 +199,11 @@ void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* currentPass)
 }   // namespace f4m_1428843f0
 
 // @f4 0x142884400
-namespace f4m_142884400 {
-// Returns zero.
-int FUN_142884400() { return 0; }
-}   // namespace f4m_142884400
+// src: PC_PDB_2019 0x142884400
+unsigned int BSFaceCustomizationShader::GetShaderDeclFromID(unsigned int auiID)
+{
+    return 0;
+}
 
 // @f4 0x142884410
 namespace f4m_142884410 {
@@ -214,14 +217,11 @@ void FUN_142884410(void* unused1, void* unused2, void* buffer, uint32_t size)
 }   // namespace f4m_142884410
 
 // @f4 0x142884430
-namespace f4m_142884430 {
-// mov eax, 1. // src: reasoned name
-
-int FUN_142884430(void)
+// src: PC_PDB_2019 0x142884430
+unsigned int BSFaceCustomizationShader::GetTechniqueCount()
 {
     return 1;
 }
-}   // namespace f4m_142884430
 
 // @f4 0x142884440
 namespace f4m_142884440 {
@@ -783,14 +783,11 @@ void* FUN_142884ca0()
 }   // namespace f4m_142884ca0
 
 // @f4 0x142884cb0
-namespace f4m_142884cb0 {
-class BSEffectShaderMaterial;
-
-unsigned int FUN_142884cb0(const BSEffectShaderMaterial*)
+// src: PC_PDB_2019 0x142884cb0
+unsigned int BSEffectShaderMaterial::GetType() const
 {
     return 1u;
 }
-}   // namespace f4m_142884cb0
 
 // @f4 0x142884fd0
 namespace f4m_142884fd0 {

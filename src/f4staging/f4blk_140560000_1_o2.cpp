@@ -206,55 +206,88 @@ bool FUN_1405613a0(void* unused, Record** recordSlot) {
 
 // @f4 0x1405613f0
 namespace f4m_1405613f0 {
-// Dispatches to the handler registered for the given index in a table of 24-byte entries, when there is one.
-// src: reasoned name unknown; kept as the placeholder.
+class TESObjectREFR;
 
-typedef void (*Handler1405613f0)(void* target, uint32_t value, bool flag, void* first, void* second);
+class BGSEntryPointFunction
+{
+public:
+    enum ENTRY_POINT_FUNCTION : int;
+    enum ENTRY_POINT_FUNCTION_TYPE : int;
 
-struct HandlerEntry1405613f0 {
-    Handler1405613f0 handler;
-    void* unk08;
-    void* unk10;
+    typedef void (*FunctionPtr)(TESObjectREFR*, ENTRY_POINT_FUNCTION_TYPE, unsigned char, void**, void*);
+
+    struct EntryPointFunction
+    {
+        FunctionPtr pFunction;
+        void* unk08;
+        void* unk10;
+    };
+
+    static void ExecuteFunction(ENTRY_POINT_FUNCTION aeFunction, TESObjectREFR* apPerkOwner,
+                                ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount,
+                                void** apFunctionArgument, void* apData);
 };
 
-extern HandlerEntry1405613f0 DAT_143713430[];
+extern BGSEntryPointFunction::EntryPointFunction DAT_143713430[];
 
-void FUN_1405613f0(int32_t index, void* target, uint32_t value, bool flag, void* first, void* second)
+// Dispatches to the handler registered for the given entry point function in a table of 24-byte entries, when there is one.
+// src: PC_PDB_2019 0x1405613f0
+void BGSEntryPointFunction::ExecuteFunction(ENTRY_POINT_FUNCTION aeFunction, TESObjectREFR* apPerkOwner,
+                                            ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount,
+                                            void** apFunctionArgument, void* apData)
 {
-    Handler1405613f0 handler = DAT_143713430[index].handler;
+    FunctionPtr handler = DAT_143713430[aeFunction].pFunction;
     if (handler)
-        handler(target, value, flag, first, second);
+        handler(apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData);
 }
 }   // namespace f4m_1405613f0
 
 // @f4 0x140561450
 namespace f4m_140561450 {
-struct InputArgument;
+class TESObjectREFR;
 
-class ValidationRule
+class BGSEntryPointFunctionData
 {
 public:
-    virtual ~ValidationRule();
-    virtual uint32_t Category() const;
+    virtual ~BGSEntryPointFunctionData();
+    virtual uint32_t slot1() const;
+};
+
+class BGSEntryPointFunction
+{
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int;
+
+protected:
+    static bool CheckFunctionArguments(ENTRY_POINT_FUNCTION_TYPE aeExpectedFunctionType,
+                                       unsigned char acExpectedFunctionData, TESObjectREFR* apPerkOwner,
+                                       ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount,
+                                       void** apFunctionArgument, void* apData);
 };
 
 extern uint32_t DAT_1437135a0[];
 
-bool FUN_140561450(int32_t operation, uint8_t category, const void* context, int32_t expectedOperation,
-                   uint8_t count, InputArgument* const* arguments, const ValidationRule* rule)
+// src: PC_PDB_2019 0x140561450
+bool BGSEntryPointFunction::CheckFunctionArguments(ENTRY_POINT_FUNCTION_TYPE aeExpectedFunctionType,
+                                                   unsigned char acExpectedFunctionData,
+                                                   TESObjectREFR* /*apPerkOwner*/,
+                                                   ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                   unsigned char acArgumentCount,
+                                                   void** apFunctionArgument, void* apData)
 {
-    if (operation != expectedOperation)
+    if (aeExpectedFunctionType != aeFunctionType)
         return false;
-    if (DAT_1437135a0[operation] != count)
+    if (DAT_1437135a0[aeExpectedFunctionType] != acArgumentCount)
         return false;
 
-    for (uint32_t index = 0; index < count; ++index) {
-        if (!*arguments)
+    for (unsigned int i = 0; i < acArgumentCount; ++i) {
+        if (!*apFunctionArgument)
             return false;
-        ++arguments;
+        ++apFunctionArgument;
     }
 
-    if (rule && rule->Category() != category)
+    const BGSEntryPointFunctionData* data = static_cast<const BGSEntryPointFunctionData*>(apData);
+    if (data && data->slot1() != acExpectedFunctionData)
         return false;
     return true;
 }
@@ -262,156 +295,238 @@ bool FUN_140561450(int32_t operation, uint8_t category, const void* context, int
 
 // @f4 0x1405614c0
 namespace f4m_1405614c0 {
-class ArgumentHandler {
-public:
-    virtual void Unk00();
-    virtual int32_t GetType();
+class TESObjectREFR;
 
-    uint8_t unk08[0x10];
+class BGSEntryPointFunctionData
+{
+public:
+    virtual void slot0();
+    virtual int32_t slot1();
+
+    char pad08[0x10];
     uint32_t value;
 };
 
-extern uint32_t DAT_1437135a0;
-void FUN_140562b90(ArgumentHandler* handler, void* unused, void* vm);
+class BGSEntryPointFunction
+{
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
+    {
+        VALUE_FUNCTION = 0,
+    };
 
-// Native callback: stores the handler's value into the first argument when all arguments are present.
-void FUN_1405614c0(void* vm, uint32_t stackId, uint8_t argumentCount, void** arguments, ArgumentHandler* handler) {
-    if (stackId) {
+protected:
+    static void SetValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                 unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
+extern uint32_t DAT_1437135a0;
+namespace {
+void SendPerkEntryRun(const BGSEntryPointFunctionData& aFuncData, TESObjectREFR* apTarget, TESObjectREFR* apPerkOwner);
+}
+
+// src: PC_PDB_2019 0x1405614c0
+void BGSEntryPointFunction::SetValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                             unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
+{
+    if (aeFunctionType != VALUE_FUNCTION) {
         return;
     }
-    if (DAT_1437135a0 != argumentCount) {
+    if (DAT_1437135a0 != acArgumentCount) {
         return;
     }
-    for (uint32_t i = 0; i < argumentCount; ++i) {
-        if (!arguments[i]) {
+    for (uint32_t i = 0; i < acArgumentCount; ++i) {
+        if (!apFunctionArgument[i]) {
             return;
         }
     }
-    if (handler && handler->GetType() != 1) {
+    BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+    if (data && data->slot1() != 1) {
         return;
     }
-    *static_cast<uint32_t*>(arguments[0]) = handler->value;
-    FUN_140562b90(handler, 0, vm);
+    *static_cast<uint32_t*>(apFunctionArgument[0]) = data->value;
+    SendPerkEntryRun(*data, nullptr, apPerkOwner);
 }
 }   // namespace f4m_1405614c0
 
 // @f4 0x140561550
 namespace f4m_140561550 {
-extern uint32_t DAT_1437135a0;
+class TESObjectREFR;
 
-struct Obj_140561550
+class BGSEntryPointFunctionData
 {
-    virtual void v0();
-    virtual int GetState();
-    char pad[0x10];
-    float amount;
+public:
+    virtual void slot0();
+    virtual int slot1();
+
+    char pad08[0x10];
+    float value;
 };
 
-void FUN_140562b90(Obj_140561550* obj, uint32_t a, void* b);
-
-void FUN_140561550(void* self, uint32_t a, uint8_t count, float** args, Obj_140561550* obj)
+class BGSEntryPointFunction
 {
-    if (a != 0)
-        return;
-    if (DAT_1437135a0 != count)
-        return;
-    for (uint32_t i = 0; i < count; ++i)
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
     {
-        if (!args[i])
+        VALUE_FUNCTION = 0,
+    };
+
+protected:
+    static void AddValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                 unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
+extern uint32_t DAT_1437135a0;
+namespace {
+void SendPerkEntryRun(const BGSEntryPointFunctionData& aFuncData, TESObjectREFR* apTarget, TESObjectREFR* apPerkOwner);
+}
+
+// src: PC_PDB_2019 0x140561550
+void BGSEntryPointFunction::AddValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                             unsigned char acArgumentCount, void** apFunctionArgument, void* apData)
+{
+    if (aeFunctionType != VALUE_FUNCTION)
+        return;
+    if (DAT_1437135a0 != acArgumentCount)
+        return;
+    for (uint32_t i = 0; i < acArgumentCount; ++i)
+    {
+        if (!apFunctionArgument[i])
             return;
     }
-    if (obj && obj->GetState() != 1)
+    BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+    if (data && data->slot1() != 1)
         return;
-    **args += obj->amount;
-    FUN_140562b90(obj, 0, self);
+    float* pvalue = static_cast<float*>(*apFunctionArgument);
+    *pvalue += data->value;
+    SendPerkEntryRun(*data, nullptr, apPerkOwner);
 }
 }   // namespace f4m_140561550
 
 // @f4 0x1405615f0
 namespace f4m_1405615f0 {
-extern "C" uint32_t DAT_1437135a0;
-extern "C" void FUN_140562b90(void* self, uint32_t a, void* b);
+class TESObjectREFR;
 
-struct Cls_1405615f0 {
-    uint8_t unk00[0x18];
-    float unk18;
+class BGSEntryPointFunctionData
+{
+public:
+    virtual void slot0();
+    virtual int slot1();
+
+    char pad08[0x10];
+    float value;
 };
 
-extern "C" void FUN_1405615f0(void* self, uint32_t count, uint8_t flag, void** items, void* arg5)
+class BGSEntryPointFunction
 {
-    if (count != 0) {
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
+    {
+        VALUE_FUNCTION = 0,
+    };
+
+protected:
+    static void MultiplyValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                      unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
+extern "C" uint32_t DAT_1437135a0;
+namespace {
+void SendPerkEntryRun(const BGSEntryPointFunctionData& aFuncData, TESObjectREFR* apTarget, TESObjectREFR* apPerkOwner);
+}
+
+// src: PC_PDB_2019 0x1405615f0
+void BGSEntryPointFunction::MultiplyValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                  unsigned char acArgumentCount, void** apFunctionArgument,
+                                                  void* apData)
+{
+    if (aeFunctionType != VALUE_FUNCTION) {
         return;
     }
-    uint32_t r8d = flag;
-    void** r9 = items;
-    if (DAT_1437135a0 != r8d) {
+    uint32_t count = acArgumentCount;
+    if (DAT_1437135a0 != count) {
         return;
     }
-    if (r8d != 0) {
-        void** rax = r9;
-        uint32_t edx = count;
-        do {
-            if (*rax == nullptr) {
-                return;
-            }
-            ++edx;
-            ++rax;
-        } while (edx < r8d);
-    }
-    Cls_1405615f0* rbx = static_cast<Cls_1405615f0*>(arg5);
-    if (rbx != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(rbx);
-        int r = reinterpret_cast<int(*)(void*)>(vtbl[1])(rbx);
-        if (r != 1) {
+    for (uint32_t i = 0; i < count; ++i) {
+        if (apFunctionArgument[i] == nullptr) {
             return;
         }
     }
-    float* rax2 = *reinterpret_cast<float**>(r9);
-    float xmm0 = rbx->unk18;
-    xmm0 = xmm0 * *rax2;
-    *rax2 = xmm0;
-    FUN_140562b90(rbx, 0, self);
+    BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+    if (data != nullptr && data->slot1() != 1) {
+        return;
+    }
+    float* pvalue = static_cast<float*>(*apFunctionArgument);
+    *pvalue = data->value * *pvalue;
+    SendPerkEntryRun(*data, nullptr, apPerkOwner);
 }
 }   // namespace f4m_1405615f0
 
 // @f4 0x140561690
 namespace f4m_140561690 {
-extern int DAT_1437135a0;
+class TESObjectREFR;
 
-float FUN_141b12e50(float left, float right);
-void FUN_140562b90(void* object, int unused, void* context);
+namespace BSRandom
+{
+float Float(float aMin, float aMax);
+}
 
-struct SourceObject_140561690 {
-    virtual void unk00();
-    virtual int unk08();
-    uint64_t field08;              
-    uint64_t unk10;              
-    float unk18;                 
-    float unk1c;                 
+class BGSEntryPointFunctionData
+{
+public:
+    virtual void slot0();
+    virtual int slot1();
+
+    char pad08[0x10];
+    float unk18;
+    float unk1c;
 };
 
-void FUN_140561690(void* context, int flag, uint8_t count, float** values, SourceObject_140561690* source)
+class BGSEntryPointFunction
 {
-    if (flag)
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
+    {
+        VALUE_FUNCTION = 0,
+    };
+
+protected:
+    static void AddRangeToValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                        unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
+extern int DAT_1437135a0;
+namespace {
+void SendPerkEntryRun(const BGSEntryPointFunctionData& aFuncData, TESObjectREFR* apTarget, TESObjectREFR* apPerkOwner);
+}
+
+// src: PC_PDB_2019 0x140561690
+void BGSEntryPointFunction::AddRangeToValueFunction(TESObjectREFR* apPerkOwner,
+                                                    ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                    unsigned char acArgumentCount,
+                                                    void** apFunctionArgument, void* apData)
+{
+    if (aeFunctionType != VALUE_FUNCTION)
         return;
 
-    if (DAT_1437135a0 != count)
+    if (DAT_1437135a0 != acArgumentCount)
         return;
 
-    for (uint32_t index = 0; index < count; ++index) {
-        if (values[index] == 0)
+    for (uint32_t i = 0; i < acArgumentCount; ++i) {
+        if (apFunctionArgument[i] == 0)
             return;
     }
 
-    if (source != 0) {
-        if (source->unk08() != 2)
+    BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+    if (data != 0) {
+        if (data->slot1() != 2)
             return;
     }
 
-    float* target = values[0];
-    float sum = FUN_141b12e50(source->unk18, source->unk1c) + *target;
-    *target = sum;
-    FUN_140562b90(source, 0, context);
+    float* pvalue = static_cast<float*>(apFunctionArgument[0]);
+    float sum = BSRandom::Float(data->unk18, data->unk1c) + *pvalue;
+    *pvalue = sum;
+    SendPerkEntryRun(*data, nullptr, apPerkOwner);
 }
 }   // namespace f4m_140561690
 
@@ -488,68 +603,78 @@ void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner
 
 // @f4 0x140561820
 namespace f4m_140561820 {
-extern "C" {
-    extern uint32_t DAT_1437135a0;
-    void FUN_140562b90(void* refObj, void* firstRef, void* secondRef);
-}
+class ActorValueInfo;
 
-// Stand-in interfaces: the second virtual slot is the one the engine calls here.
-struct IScaleQuery {
+class ActorValueOwner
+{
+public:
     virtual float slot0() { return 0.0f; }
-    virtual float slot1(void* guard) { return 0.0f; }
+    virtual float GetActorValue(const ActorValueInfo* apInfo) { return 0.0f; }
 };
 
-struct IStateQuery {
+class TESObjectREFR
+{
+public:
+    char pad00[0x1A];
+    uint8_t cFormType;
+    char pad1B[0x3D];
+    ActorValueOwner actorValueOwner;
+};
+
+class Actor : public TESObjectREFR
+{
+};
+
+class BGSEntryPointFunctionData
+{
+public:
     virtual int slot0() = 0;
     virtual int slot1() = 0;
 };
 
-// Object reached through rcx: a flag byte and a nested interface at +0x58.
-struct SourceObj {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t kind1A;
-    uint8_t unk1B;
-    uint32_t unk1C;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    IScaleQuery scalePart;
-};
-
-// Object passed as the fifth (stack) argument: vtable, guard pointer, scale.
-struct ContextObj : IStateQuery {
-    uint64_t unk08;
-    uint32_t unk10;
-    uint16_t unk14;
-    uint16_t unk16;
-    void* guard18;
-    float scale20;
-};
-
-// src: staging f4blk_140560000_o2 / engine call structure
-void FUN_140561820(SourceObj* source, uint32_t skip, uint8_t countByte, void** slots, ContextObj* context)
+class BGSEntryPointFunctionDataAVAndValue : public BGSEntryPointFunctionData
 {
-    if (skip != 0)
+public:
+    char pad08[0x10];
+    const ActorValueInfo* unk18;
+    float unk20;
+};
+
+class BGSEntryPointFunction
+{
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
+    {
+        VALUE_FUNCTION = 0,
+    };
+
+protected:
+    static void SetToActorValueMultFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                            unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
+extern "C" uint32_t DAT_1437135a0;
+namespace {
+void SendPerkEntryRun(const BGSEntryPointFunctionData& aFuncData, TESObjectREFR* apTarget, TESObjectREFR* apPerkOwner);
+}
+
+// src: PC_PDB_2019 0x140561820
+void BGSEntryPointFunction::SetToActorValueMultFunction(TESObjectREFR* apPerkOwner,
+                                                        ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                        unsigned char acArgumentCount,
+                                                        void** apFunctionArgument, void* apData)
+{
+    if (aeFunctionType != VALUE_FUNCTION)
         return;
 
-    const uint32_t count = countByte;
+    const uint32_t count = acArgumentCount;
     if (DAT_1437135a0 != count)
         return;
 
     uint32_t i = 0;
     if (count != 0)
     {
-        void** cursor = slots;
+        void** cursor = apFunctionArgument;
         do
         {
             if (*cursor == nullptr)
@@ -559,23 +684,24 @@ void FUN_140561820(SourceObj* source, uint32_t skip, uint8_t countByte, void** s
         } while (i < count);
     }
 
-    if (context != nullptr && context->slot1() != 8)
+    BGSEntryPointFunctionDataAVAndValue* data = static_cast<BGSEntryPointFunctionDataAVAndValue*>(apData);
+    if (data != nullptr && data->slot1() != 8)
         return;
 
-    void* first = *slots;
+    float* pvalue = static_cast<float*>(*apFunctionArgument);
 
-    SourceObj* matched = nullptr;
-    if (source != nullptr && source->kind1A == 0x41)
-        matched = source;
+    Actor* pperkOwner = nullptr;
+    if (apPerkOwner != nullptr && apPerkOwner->cFormType == 0x41)
+        pperkOwner = static_cast<Actor*>(apPerkOwner);
 
-    const float scale = context->scale20;
-    void* guard = context->guard18;
+    const float fmult = data->unk20;
+    const ActorValueInfo* pinfo = data->unk18;
 
-    if (matched != nullptr && guard != nullptr)
+    if (pperkOwner != nullptr && pinfo != nullptr)
     {
-        const float value = matched->scalePart.slot1(guard) * scale;
-        *static_cast<float*>(first) = value;
-        FUN_140562b90(context, nullptr, source);
+        const float value = pperkOwner->actorValueOwner.GetActorValue(pinfo) * fmult;
+        *pvalue = value;
+        SendPerkEntryRun(*data, nullptr, apPerkOwner);
     }
 }
 }   // namespace f4m_140561820
@@ -784,21 +910,47 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
 
 // @f4 0x140561b00
 namespace f4m_140561b00 {
+class TESObjectREFR;
+
+class BGSEntryPointFunctionData
+{
+public:
+    virtual void slot0();
+    virtual int slot1();
+};
+
+class BGSEntryPointFunction
+{
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
+    {
+        VALUE_FUNCTION = 0,
+    };
+
+protected:
+    static void AbsoluteValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                      unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
 extern "C" int DAT_1437135a0;
 extern "C" __m128 DAT_142c48f30;
 
-extern "C" void FUN_140561b00(void* self, int mode, uint8_t count, void** items, void* obj)
+// src: PC_PDB_2019 0x140561b00
+void BGSEntryPointFunction::AbsoluteValueFunction(TESObjectREFR* /*apPerkOwner*/,
+                                                  ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                  unsigned char acArgumentCount,
+                                                  void** apFunctionArgument, void* apData)
 {
-    if (mode != 0) {
+    if (aeFunctionType != VALUE_FUNCTION) {
         return;
     }
-    uint32_t n = count;
+    uint32_t n = acArgumentCount;
     if (DAT_1437135a0 != static_cast<int>(n)) {
         return;
     }
     uint32_t i = 0;
-    if (count != 0) {
-        void** p = items;
+    if (acArgumentCount != 0) {
+        void** p = apFunctionArgument;
         do {
             if (*p == nullptr) {
                 return;
@@ -807,58 +959,78 @@ extern "C" void FUN_140561b00(void* self, int mode, uint8_t count, void** items,
             ++p;
         } while (i < n);
     }
-    if (obj != nullptr) {
-        void** vt = *static_cast<void***>(obj);
-        typedef int (*Fn)(void*);
-        if (reinterpret_cast<Fn>(vt[1])(obj) != 0) {
-            return;
-        }
+    BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+    if (data != nullptr && data->slot1() != 0) {
+        return;
     }
-    float* f = static_cast<float*>(items[0]);
-    __m128 v = _mm_load_ss(f);
+    float* pvalue = static_cast<float*>(apFunctionArgument[0]);
+    __m128 v = _mm_load_ss(pvalue);
     v = _mm_and_ps(v, DAT_142c48f30);
-    _mm_store_ss(f, v);
+    _mm_store_ss(pvalue, v);
 }
 }   // namespace f4m_140561b00
 
 // @f4 0x140561b70
 namespace f4m_140561b70 {
+class TESObjectREFR;
+
+class BGSEntryPointFunctionData
+{
+public:
+    virtual void slot0();
+    virtual int slot1();
+};
+
+class BGSEntryPointFunction
+{
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
+    {
+        VALUE_FUNCTION = 0,
+    };
+
+protected:
+    static void NegativeAbsoluteValueFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                              unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
 extern "C" int DAT_1437135a0;
 extern "C" __m128 DAT_142c48f30;
 extern "C" __m128 DAT_142c49190;
 
-extern "C" void FUN_140561b70(int a1, int a2, uint8_t a3, void** a4, void* a5)
+// src: PC_PDB_2019 0x140561b70
+void BGSEntryPointFunction::NegativeAbsoluteValueFunction(TESObjectREFR* /*apPerkOwner*/,
+                                                          ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                          unsigned char acArgumentCount,
+                                                          void** apFunctionArgument, void* apData)
 {
-    if (a2 != 0) {
+    if (aeFunctionType != VALUE_FUNCTION) {
         return;
     }
-    uint32_t edx = a3;
-    if (DAT_1437135a0 != (int)edx) {
+    uint32_t n = acArgumentCount;
+    if (DAT_1437135a0 != static_cast<int>(n)) {
         return;
     }
-    uint32_t ecx = 0;
-    if (a3 != 0) {
-        void** rax = a4;
+    uint32_t i = 0;
+    if (acArgumentCount != 0) {
+        void** p = apFunctionArgument;
         do {
-            if (*rax == nullptr) {
+            if (*p == nullptr) {
                 return;
             }
-            ++ecx;
-            ++rax;
-        } while (ecx < edx);
+            ++i;
+            ++p;
+        } while (i < n);
     }
-    if (a5 != nullptr) {
-        void** vtable = *static_cast<void***>(a5);
-        int result = reinterpret_cast<int(__fastcall*)(void*)>(vtable[1])(a5);
-        if (result != 0) {
-            return;
-        }
+    BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+    if (data != nullptr && data->slot1() != 0) {
+        return;
     }
-    float* rax = static_cast<float*>(*a4);
-    __m128 xmm0 = _mm_load_ss(rax);
-    xmm0 = _mm_and_ps(xmm0, DAT_142c48f30);
-    xmm0 = _mm_xor_ps(xmm0, DAT_142c49190);
-    _mm_store_ss(rax, xmm0);
+    float* pvalue = static_cast<float*>(*apFunctionArgument);
+    __m128 v = _mm_load_ss(pvalue);
+    v = _mm_and_ps(v, DAT_142c48f30);
+    v = _mm_xor_ps(v, DAT_142c49190);
+    _mm_store_ss(pvalue, v);
 }
 }   // namespace f4m_140561b70
 
@@ -949,85 +1121,145 @@ void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner
 
 // @f4 0x140561eb0
 namespace f4m_140561eb0 {
-extern "C" int DAT_1437135b0;
+class TESObjectREFR;
 
-struct Cls_140561eb0 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
+class BGSEntryPointFunctionData
+{
+public:
+    virtual void slot0();
+    virtual int slot1();
+
+    char pad08[0x10];
     void* unk18;
 };
 
-extern "C" void FUN_140561eb0(void* a1, int a2, uint8_t a3, void** a4, Cls_140561eb0* a5)
+class BGSEntryPointFunction
 {
-    if (a2 != 4) {
+public:
+    enum ENTRY_POINT_FUNCTION_TYPE : int
+    {
+        SELECT_SPELL_FUNCTION = 4,
+    };
+
+protected:
+    static void SelectSpellFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                    unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
+};
+
+extern "C" int DAT_1437135b0;
+
+// src: PC_PDB_2019 0x140561eb0
+void BGSEntryPointFunction::SelectSpellFunction(TESObjectREFR* /*apPerkOwner*/,
+                                                ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                unsigned char acArgumentCount,
+                                                void** apFunctionArgument, void* apData)
+{
+    if (aeFunctionType != SELECT_SPELL_FUNCTION) {
         return;
     }
-    uint32_t edx = a3;
-    if (DAT_1437135b0 != static_cast<int>(edx)) {
+    uint32_t n = acArgumentCount;
+    if (DAT_1437135b0 != static_cast<int>(n)) {
         return;
     }
-    uint32_t ecx = 0;
-    if (a3 != 0) {
-        void** rax = a4;
+    uint32_t i = 0;
+    if (acArgumentCount != 0) {
+        void** p = apFunctionArgument;
         do {
-            if (*rax == nullptr) {
+            if (*p == nullptr) {
                 return;
             }
-            ++ecx;
-            ++rax;
-        } while (ecx < edx);
+            ++i;
+            ++p;
+        } while (i < n);
     }
-    if (a5 != nullptr) {
-        int r = reinterpret_cast<int(*)(Cls_140561eb0*)>((*reinterpret_cast<void***>(a5))[1])(a5);
-        if (r != 5) {
-            return;
-        }
+    BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+    if (data != nullptr && data->slot1() != 5) {
+        return;
     }
-    *static_cast<void**>(*a4) = a5->unk18;
+    *static_cast<void**>(*apFunctionArgument) = data->unk18;
 }
 }   // namespace f4m_140561eb0
 
 // @f4 0x140561ff0
 namespace f4m_140561ff0 {
-namespace detail {
-template <class CharT, bool CaseSensitive>
-class BSFixedString;
-}
+class TESObjectREFR;
+class DynamicMemoryManagementPol;
 
-const char* GetTextAfterLocalizationId_1401b2e10(const detail::BSFixedString<char, true>& text);
+template <class CharT, int Size, class Policy>
+class BSStringT {
+public:
+    bool Set(const char* apString, unsigned __int64 auiMaxLen);
+};
 
-struct MessageTarget;
-void FUN_140044040(MessageTarget* target, const char* text, uint32_t flags);
+class BSFixedStringCS {
+public:
+    char pad00[8];
+};
+
+class BGSLocalizedString {
+public:
+    const char* QString() const;
+    BSFixedStringCS StringData;
+};
+
+class BGSEntryPointFunctionData {
+public:
+    enum ENTRY_POINT_FUNCTION_DATA : int {
+        NONE = 0,
+        ONE_VALUE = 1,
+        TWO_VALUE = 2,
+        LEVELED_LIST = 3,
+        ACTIVATE_CHOICE = 4,
+        SPELL = 5,
+        BOOLEAN_GRAPH_VARIABLE = 6,
+        TEXT = 7,
+        AV_AND_VALUE = 8,
+    };
+
+    virtual ~BGSEntryPointFunctionData();
+    virtual ENTRY_POINT_FUNCTION_DATA GetType() const;
+
+    char pad08[0x10];
+};
+
+class BGSEntryPointFunctionDataText : public BGSEntryPointFunctionData {
+public:
+    BGSLocalizedString cText;
+};
 
 extern int32_t DAT_1437135b8;
 
-// A script-visible object carrying a name.
-class NamedSource {
+class BGSEntryPointFunction {
 public:
-    virtual void Unk00();
-    virtual int32_t GetKind();
+    enum ENTRY_POINT_FUNCTION_TYPE : int {
+        VALUE_FUNCTION = 0,
+        LEVELED_LIST_FUNCTION = 1,
+        ACTIVATE_FUNCTION = 2,
+        SPECIAL_FUNCTION = 3,
+        SELECT_SPELL_FUNCTION = 4,
+        SET_BOOLEAN_GRAPH_VARIABLE_FUNCTION = 5,
+        SET_TEXT_FUNCTION = 6,
+        ENTRY_POINT_FUNCTION_TYPE_COUNT = 7,
+    };
 
-    uint64_t unk08;
-    uint64_t unk10;
-    detail::BSFixedString<char, true>* nameStart;
+protected:
+    static void SetTextFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
 };
 
-inline const detail::BSFixedString<char, true>& Name(NamedSource* source) {
-    return *reinterpret_cast<const detail::BSFixedString<char, true>*>(reinterpret_cast<char*>(source) + 0x18);
-}
-
-// Shows source's name on the first argument for kind-6 events whose arguments are all present.
-void FUN_140561ff0(void* handler, int32_t kind, uint8_t argCount, MessageTarget** args, NamedSource* source) {
-    if (kind == 6 && DAT_1437135b8 == argCount) {
-        for (uint32_t i = 0; i < argCount; ++i) {
-            if (!args[i]) {
+// Sets the text argument from the entry point function data for SET_TEXT_FUNCTION when all arguments are present.
+// src: PC_PDB_2019 0x140561ff0
+void BGSEntryPointFunction::SetTextFunction(TESObjectREFR* /*apPerkOwner*/, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData) {
+    if (aeFunctionType == SET_TEXT_FUNCTION && DAT_1437135b8 == acArgumentCount) {
+        for (uint32_t i = 0; i < acArgumentCount; ++i) {
+            if (!apFunctionArgument[i]) {
                 return;
             }
         }
-        if (!source || source->GetKind() == 7) {
-            MessageTarget* target = args[0];
-            FUN_140044040(target, GetTextAfterLocalizationId_1401b2e10(Name(source)), 0);
+        BGSEntryPointFunctionData* data = static_cast<BGSEntryPointFunctionData*>(apData);
+        if (!data || data->GetType() == BGSEntryPointFunctionData::TEXT) {
+            BSStringT<char, -1, DynamicMemoryManagementPol>* pstring =
+                static_cast<BSStringT<char, -1, DynamicMemoryManagementPol>*>(apFunctionArgument[0]);
+            pstring->Set(static_cast<BGSEntryPointFunctionDataText*>(data)->cText.QString(), 0);
         }
     }
 }

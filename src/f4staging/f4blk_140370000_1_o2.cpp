@@ -4,28 +4,21 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BGSCombinedCellGeometryDB_Unpacker.h"
+#include "BSThread.h"
 
 // @f4 0x140371070
-namespace f4m_140371070 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x50];
-	unsigned __int64 u50;
-};
-
 extern char DAT_142c82820[];
-void FUN_141b15a30(Object*, unsigned int, void*);
-void FUN_141b15ba0(Object*, unsigned int);
 
-void FUN_140371070(Object* apThis, unsigned __int64 auiArg1)
+namespace BGSCombinedCellGeometryDB {
+// src: PC_PDB_2019 0x140371070
+void Unpacker::Thread::Start(Unpacker::ThreadData* apData)
 {
-	apThis->u50 = auiArg1;
-	FUN_141b15a30(apThis, 0x10000, DAT_142c82820);
-	FUN_141b15ba0(apThis, 0);
+    pData = apData;
+    Initialize(static_cast<BSThread::StackSize>(0x10000), DAT_142c82820);
+    SetThreadPriority(0);
 }
-}   // namespace f4m_140371070
+}
 
 // @f4 0x1403710a0
 namespace f4m_1403710a0 {

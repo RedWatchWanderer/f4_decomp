@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hknpHBPUpdateTreeTask.h"
 
 // @f4 0x14191c170
 namespace f4m_14191c170 {
@@ -782,22 +783,11 @@ void FUN_14191cad0(void* apArg1, void* apArg2)
 }   // namespace f4m_14191cad0
 
 // @f4 0x14191cae0
-namespace f4m_14191cae0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14191cae0
+void hknpHBPUpdateTreeTask::getName(hkStringBuf& nameOut, hkStringBuf* nodeAttributesOut) const
 {
-    uint8_t pad0[0x18];
-    int m18; // +0x18
-};
-
-void FUN_14175c1a0(void*, const char*, int);
-
-void FUN_14191cae0(Object* apArg1, void* apArg2)
-{
-    FUN_14175c1a0(apArg2, "Broad phase: Update layer %i", apArg1->m18);
+    nameOut.printf("Broad phase: Update layer %i", m_treeIndex);
 }
-}   // namespace f4m_14191cae0
 
 // @f4 0x14191cb00
 namespace f4m_14191cb00 {

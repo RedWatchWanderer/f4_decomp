@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <string.h>
+#include "GameScript_HandlePolicy.h"
 
 // @f4 0x1412e2030
 namespace f4m_1412e2030 {
@@ -313,13 +314,13 @@ bool GameScript::HandlePolicy(uint64_t a2) {
 }   // namespace f4m_1412e2310
 
 // @f4 0x1412e2350
-namespace f4m_1412e2350 {
-// Returns the constant.
-uint64_t FUN_1412e2350()
+namespace GameScript {
+// src: PC_PDB_2019 0x1412e2350
+unsigned __int64 HandlePolicy::EmptyHandle() const
 {
     return 0xffff00000000ULL;
 }
-}   // namespace f4m_1412e2350
+}
 
 // @f4 0x1412e2630
 namespace f4m_1412e2630 {

@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <intrin.h>
+#include "hkbSequence.h"
 
 // @f4 0x1418e1030
 namespace f4m_1418e1030 {
@@ -596,14 +597,13 @@ void* FUN_1418e1e20(unsigned __int64 size, void* p)
 }   // namespace f4m_1418e1e20
 
 // @f4 0x1418e1e30
-namespace f4m_1418e1e30 {
-extern unsigned char DAT_145b07a10[];
+extern const hkClass DAT_145b07a10;   // hkbSequenceClass
 
-void* FUN_1418e1e30()
+// src: PC_PDB_2019 0x1418e1e30
+const hkClass& hkbSequence::staticClass()
 {
     return DAT_145b07a10;
 }
-}   // namespace f4m_1418e1e30
 
 // @f4 0x1418e1e40
 namespace f4m_1418e1e40 {

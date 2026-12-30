@@ -211,23 +211,49 @@ void ChainExplosion::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140d208a0
 namespace f4m_140d208a0 {
-void FUN_140facd20();
+class BGSLoadFormBuffer;
 
-void FUN_140d208a0(void)
+class Explosion
 {
-    FUN_140facd20();
-    return;
+public:
+    virtual ~Explosion();
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 19 in the game
+};
+
+class ChainExplosion : public Explosion
+{
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 19 in the game
+};
+
+// src: PC_PDB_2019 0x140d208a0
+void ChainExplosion::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Explosion::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140d208a0
 
 // @f4 0x140d208b0
 namespace f4m_140d208b0 {
-void FUN_140facd70();
+class BGSLoadFormBuffer;
 
-void FUN_140d208b0(void)
+class Explosion
 {
-    FUN_140facd70();
-    return;
+public:
+    virtual ~Explosion();
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 20 in the game
+};
+
+class ChainExplosion : public Explosion
+{
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);   // slot 20 in the game
+};
+
+// src: PC_PDB_2019 0x140d208b0
+void ChainExplosion::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Explosion::FinishLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140d208b0
 
@@ -306,10 +332,15 @@ void ChainExplosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140d20ab0
 namespace f4m_140d20ab0 {
-class ChainExplosion;
+class ChainExplosion
+{
+public:
+    virtual ~ChainExplosion();
+    virtual void FindTargets();   // slot 200 in the game
+};
 
-// src: RTTI (slot 200 of ChainExplosion's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140d20ab0(ChainExplosion* object)
+// src: PC_PDB_2019 0x140d20ab0
+void ChainExplosion::FindTargets()
 {
 }
 }   // namespace f4m_140d20ab0

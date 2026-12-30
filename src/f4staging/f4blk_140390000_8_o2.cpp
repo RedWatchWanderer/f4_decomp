@@ -6,6 +6,8 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "ImageSpaceModifierInstance.h"
+#include "ImageSpaceModifierInstanceForm.h"
 
 // @f4 0x140398010
 namespace f4m_140398010 {
@@ -431,55 +433,32 @@ extern "C" bool FUN_140398660(TargetStruct* self)
 }   // namespace f4m_140398660
 
 // @f4 0x140398680
-namespace f4m_140398680 {
-class ImageSpaceModifierInstance;
-
-bool FUN_140398680(const ImageSpaceModifierInstance*)
+// src: PC_PDB_2019 0x140398680
+bool ImageSpaceModifierInstance::IsExpired()
 {
     return false;
 }
-}   // namespace f4m_140398680
 
 // @f4 0x140398690
-namespace f4m_140398690 {
-class ImageSpaceModifierInstance;
-
-int FUN_140398690(const ImageSpaceModifierInstance*)
+// src: PC_PDB_2019 0x140398690
+ImageSpaceModifierInstanceForm* ImageSpaceModifierInstance::IsForm()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140398690
 
 // @f4 0x1403986a0
-namespace f4m_1403986a0 {
-class ImageSpaceModifierInstanceForm;
-
-ImageSpaceModifierInstanceForm* FUN_1403986a0(ImageSpaceModifierInstanceForm* self)
+// src: PC_PDB_2019 0x1403986a0
+ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::IsForm()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_1403986a0
 
 // @f4 0x1403986b0
-namespace f4m_1403986b0 {
-struct Record_1403986b0
+// src: PC_PDB_2019 0x1403986b0
+bool ImageSpaceModifierInstance::QFlagSet(ImageSpaceModifierInstance::FLAGS aeFlag) const
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-};
-bool FUN_1403986b0(const Record_1403986b0* record, unsigned int mask)
-{
-    return (record->unk24 & mask) != 0;
+    return (uiFlags & aeFlag) != 0;
 }
-}   // namespace f4m_1403986b0
 
 // @f4 0x1403986c0
 namespace f4m_1403986c0 {

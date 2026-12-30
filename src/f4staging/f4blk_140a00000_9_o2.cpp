@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "HUDComponentBase.h"
 
 // @f4 0x140a09050
 namespace f4m_140a09050 {
@@ -393,14 +394,11 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
 }   // namespace f4m_140a09580
 
 // @f4 0x140a095c0
-namespace f4m_140a095c0 {
-class HUDActiveEffectsDisplay;
-
-bool FUN_140a095c0(const HUDActiveEffectsDisplay*)
+// src: PC_PDB_2019 0x140a095c0
+bool HUDComponentBase::ProcessHUDMessage(const HUDDataBase&)
 {
     return false;
 }
-}   // namespace f4m_140a095c0
 
 // @f4 0x140a095d0
 namespace f4m_140a095d0 {
@@ -921,38 +919,38 @@ bool FUN_140a09cc0(void* context, Entry140a09cc0** item)
 }   // namespace f4m_140a09cc0
 
 // @f4 0x140a09d10
-namespace f4m_140a09d10 {
-// src: reasoned — constant 2
-int FUN_140a09d10()
+namespace nsHUDActiveEffects {
+// src: PC_PDB_2019 0x140a09d10
+unsigned int GetDefaultSetting()
 {
     return 2;
 }
-}   // namespace f4m_140a09d10
+}
 
 // @f4 0x140a09d20
-namespace f4m_140a09d20 {
-extern uint32_t DAT_14375c9d0;  // the stored level
+extern unsigned int DAT_14375c9d0;   // the value of the setting nsHUDActiveEffects::uHUDActiveEffectWidget
 
-// src: reasoned name. Returns the stored level, at most 2.
-uint32_t FUN_140a09d20()
+namespace nsHUDActiveEffects {
+// src: PC_PDB_2019 0x140a09d20
+unsigned int GetCurrentSetting()
 {
     uint32_t level = DAT_14375c9d0;
     uint32_t limit = 2;
     return level > limit ? limit : level;
 }
-}   // namespace f4m_140a09d20
+}
 
 // @f4 0x140a09d40
-namespace f4m_140a09d40 {
-extern uint32_t DAT_14375c9d0;  // the stored level
+extern unsigned int DAT_14375c9d0;   // the value of the setting nsHUDActiveEffects::uHUDActiveEffectWidget
 
-// src: reasoned name. Stores the level, at most 2.
-void FUN_140a09d40(uint32_t level)
+namespace nsHUDActiveEffects {
+// src: PC_PDB_2019 0x140a09d40
+void UpdateSetting(unsigned int aNewSetting)
 {
     uint32_t limit = 2;
-    DAT_14375c9d0 = level > limit ? limit : level;
+    DAT_14375c9d0 = aNewSetting > limit ? limit : aNewSetting;
 }
-}   // namespace f4m_140a09d40
+}
 
 // @f4 0x140a09d60
 namespace f4m_140a09d60 {

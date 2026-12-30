@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSProcedureGuardExecState.h"
+#include "GuardUtils_FindActorToWarn.h"
 
 // @f4 0x1406e3010
 namespace f4m_1406e3010 {
@@ -1228,32 +1230,20 @@ uint8_t FUN_1406e3c60(const void*, uint32_t index)
 }   // namespace f4m_1406e3c60
 
 // @f4 0x1406e3c80
-namespace f4m_1406e3c80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* FUN_1406e3c80(UnkObject* self) {
-    return self->unk18;
+namespace GuardUtils {
+// src: PC_PDB_2019 0x1406e3c80
+Actor* FindActorToWarn::QActorToWarn() const
+{
+    return pActorToWarn;
 }
-}   // namespace f4m_1406e3c80
+}
 
 // @f4 0x1406e3c90
-namespace f4m_1406e3c90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* FUN_1406e3c90(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1406e3c90
+const IAIWorldLocation* BGSProcedureGuardExecState::QAttackImmediatelyArea() const
+{
+    return pAttackImmediatelyArea;
 }
-}   // namespace f4m_1406e3c90
 
 // @f4 0x1406e3ca0
 namespace f4m_1406e3ca0 {
@@ -1469,29 +1459,18 @@ void* FUN_1406e3da0()
 }   // namespace f4m_1406e3da0
 
 // @f4 0x1406e3db0
-namespace f4m_1406e3db0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_1406e3db0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1406e3db0
+const IAIWorldLocation* BGSProcedureGuardExecState::QWarnAndAttackArea() const
+{
+    return pWarnAndAttackArea;
 }
-}   // namespace f4m_1406e3db0
 
 // @f4 0x1406e3dc0
-namespace f4m_1406e3dc0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_1406e3dc0(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1406e3dc0
+const IAIWorldLocation* BGSProcedureGuardExecState::QWarnOnlyArea() const
+{
+    return pWarnOnlyArea;
 }
-}   // namespace f4m_1406e3dc0
 
 // @f4 0x1406e3dd0
 namespace f4m_1406e3dd0 {

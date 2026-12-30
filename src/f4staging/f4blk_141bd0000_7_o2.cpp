@@ -4,6 +4,11 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "NiExtraData.h"
+#include "NiTriBasedGeom.h"
+#include "NiTriStrips.h"
+#include "NiTriStripsData.h"
+#include "NiVectorExtraData.h"
 
 // @f4 0x141bd7040
 namespace f4m_141bd7040 {
@@ -329,14 +334,11 @@ int FUN_141bd7400(const Object_141bd7400* object)
 }   // namespace f4m_141bd7400
 
 // @f4 0x141bd7410
-namespace f4m_141bd7410 {
-class NiTriStripsData;
-
-NiTriStripsData* FUN_141bd7410(NiTriStripsData* self)
+// src: PC_PDB_2019 0x141bd7410
+NiTriStripsData* NiTriStripsData::IsTriStripsData()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bd7410
 
 // @f4 0x141bd7420
 namespace f4m_141bd7420 {
@@ -445,48 +447,32 @@ void NiTriStrips::LoadBinary(NiStream& kStream)
 }   // namespace f4m_141bd7500
 
 // @f4 0x141bd7510
-namespace f4m_141bd7510 {
-void FUN_141bc9b10();
-
-void FUN_141bd7510(void)
+// src: PC_PDB_2019 0x141bd7510
+void NiTriStrips::LinkObject(NiStream& kStream)
 {
-    FUN_141bc9b10();
-    return;
+    NiTriBasedGeom::LinkObject(kStream);
 }
-}   // namespace f4m_141bd7510
 
 // @f4 0x141bd7520
-namespace f4m_141bd7520 {
-void FUN_141bc9b20();
-
-void FUN_141bd7520(void)
+// src: PC_PDB_2019 0x141bd7520
+bool NiTriStrips::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bc9b20();
-    return;
+    return NiTriBasedGeom::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd7520
 
 // @f4 0x141bd7530
-namespace f4m_141bd7530 {
-void FUN_141bc9b30();
-
-void FUN_141bd7530(void)
+// src: PC_PDB_2019 0x141bd7530
+void NiTriStrips::SaveBinary(NiStream& kStream)
 {
-    FUN_141bc9b30();
-    return;
+    NiTriBasedGeom::SaveBinary(kStream);
 }
-}   // namespace f4m_141bd7530
 
 // @f4 0x141bd7540
-namespace f4m_141bd7540 {
-void FUN_141bc9b40();
-
-void FUN_141bd7540(void)
+// src: PC_PDB_2019 0x141bd7540
+bool NiTriStrips::IsEqual(NiObject* pObject)
 {
-    FUN_141bc9b40();
-    return;
+    return NiTriBasedGeom::IsEqual(pObject);
 }
-}   // namespace f4m_141bd7540
 
 // @f4 0x141bd7550
 namespace f4m_141bd7550 {
@@ -939,14 +925,11 @@ const NiRTTI* NiTriStrips::GetRTTI() const
 }   // namespace f4m_141bd7d90
 
 // @f4 0x141bd7da0
-namespace f4m_141bd7da0 {
-class NiTriStrips;
-
-NiTriStrips* FUN_141bd7da0(NiTriStrips* self)
+// src: PC_PDB_2019 0x141bd7da0
+NiTriStrips* NiTriStrips::IsTriStrips()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bd7da0
 
 // @f4 0x141bd7ea0
 namespace f4m_141bd7ea0 {
@@ -1039,26 +1022,18 @@ void Object_141bd7ee0::FUN_141bd7ee0(NiStream* stream)
 }   // namespace f4m_141bd7ee0
 
 // @f4 0x141bd7f90
-namespace f4m_141bd7f90 {
-void FUN_141b96440();
-
-void FUN_141bd7f90(void)
+// src: PC_PDB_2019 0x141bd7f90
+void NiVectorExtraData::LinkObject(NiStream& kStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd7f90
 
 // @f4 0x141bd7fa0
-namespace f4m_141bd7fa0 {
-void FUN_141b96450();
-
-void FUN_141bd7fa0(void)
+// src: PC_PDB_2019 0x141bd7fa0
+bool NiVectorExtraData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd7fa0
 
 // @f4 0x141bd7fb0
 namespace f4m_141bd7fb0 {

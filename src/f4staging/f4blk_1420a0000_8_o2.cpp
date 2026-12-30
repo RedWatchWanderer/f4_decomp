@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_Abc_MethodBodyInfo.h"
+#include "Scaleform_GFx_AS3_VM.h"
 
 // @f4 0x1420a8000
 namespace f4m_1420a8000 {
@@ -100,18 +102,19 @@ unsigned long UserDefinedFunction::GetMaxParamNum() const { return 4095; }
 }   // namespace f4m_1420a8030
 
 // @f4 0x1420a8040
-namespace f4m_1420a8040 {
-struct Obj_1420a8040
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+// src: PC_PDB_2019 0x1420a8040
+long MethodBodyInfo::GetMaxStackSize() const
 {
-    char pad[28];
-    int f;
-};
-
-int FUN_1420a8040(Obj_1420a8040* p)
-{
-    return p->f;
+    return max_stack;
 }
-}   // namespace f4m_1420a8040
+}
+}
+}
+}
 
 // @f4 0x1420a8050
 namespace f4m_1420a8050 {
@@ -154,26 +157,17 @@ uint64_t FUN_1420a8560(AccessorTarget* self) {
 }   // namespace f4m_1420a8560
 
 // @f4 0x1420a8570
-namespace f4m_1420a8570 {
-// Getter returning the qword field at offset 0x30 of the object.
-struct TargetObj {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint64_t unk30;
-};
-
-uint64_t FUN_1420a8570(TargetObj* p) { return p->unk30; }
-}   // namespace f4m_1420a8570
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420a8570
+Scaleform::MemoryHeap* VM::GetMemoryHeap() const
+{
+    return MHeap;
+}
+}
+}
+}
 
 // @f4 0x1420a8580
 namespace f4m_1420a8580 {

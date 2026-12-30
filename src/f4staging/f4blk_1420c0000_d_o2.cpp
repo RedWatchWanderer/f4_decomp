@@ -2,13 +2,17 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdarg.h>
+#include "Scaleform_Render_ShapeDataInterface.h"
 
 // @f4 0x1420cd1f0
-namespace f4m_1420cd1f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420cd1f0() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1420cd1f0
+void ShapeDataInterface::Rewind() const
+{
 }
-}   // namespace f4m_1420cd1f0
+}
+}
 
 // @f4 0x1420cd200
 namespace f4m_1420cd200 {

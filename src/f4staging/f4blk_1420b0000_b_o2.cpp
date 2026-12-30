@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "Scaleform_GFx_ASMovieRootBase.h"
 
 // @f4 0x1420bb310
 namespace f4m_1420bb310 {
@@ -594,11 +595,14 @@ void FUN_1420bbbb0(HeapLimit* self, MemoryHeap* heap, unsigned __int64 freeingSi
 }   // namespace f4m_1420bbbb0
 
 // @f4 0x1420bbbe0
-namespace f4m_1420bbbe0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420bbbe0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420bbbe0
+void ASMovieRootBase::OnGeolocationEvent(const GeolocationEvent&)
+{
 }
-}   // namespace f4m_1420bbbe0
+}
+}
 
 // @f4 0x1420bbbf0
 namespace f4m_1420bbbf0 {

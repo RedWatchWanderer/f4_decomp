@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "Scaleform_Render_D3D1x_ShaderDesc.h"
 
 // @f4 0x142343c30
 namespace f4m_142343c30 {
@@ -15,12 +16,14 @@ int LookupTableValue_142343c30(void* self, int i) { int k = FUN_1423410b0(self);
 }   // namespace f4m_142343c30
 
 // @f4 0x142343cd0
-namespace f4m_142343cd0 {
-// Reasoned: whether a kind is one of 0-3.
-bool FUN_142343cd0(int32_t kind)
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+// src: PC_PDB_2019 0x142343cd0
+bool ShaderDesc::IsShaderVersionSupported(ShaderDesc::ShaderVersion ver)
 {
     bool result = false;
-    switch (kind)
+    switch (ver)
     {
     case 0: result = true; break;
     case 1: result = true; break;
@@ -29,7 +32,9 @@ bool FUN_142343cd0(int32_t kind)
     }
     return result;
 }
-}   // namespace f4m_142343cd0
+}
+}
+}
 
 // @f4 0x142343d50
 namespace f4m_142343d50 {

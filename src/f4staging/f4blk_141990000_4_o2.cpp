@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpShapeSignals.h"
 
 // @f4 0x141994220
 namespace f4m_141994220 {
@@ -568,14 +569,13 @@ void FUN_141994770()
 }   // namespace f4m_141994770
 
 // @f4 0x141994780
-namespace f4m_141994780 {
-extern unsigned char DAT_145b083d0[];
+extern const hkClass DAT_145b083d0;   // hknpShapeSignalsClass
 
-void* FUN_141994780()
+// src: PC_PDB_2019 0x141994780
+const hkClass& hknpShapeSignals::staticClass()
 {
     return DAT_145b083d0;
 }
-}   // namespace f4m_141994780
 
 // @f4 0x141994790
 namespace f4m_141994790 {

@@ -301,121 +301,189 @@ bool FUN_14056f280(void* unused, Record** recordSlot) {
 
 // @f4 0x14056f2d0
 namespace f4m_14056f2d0 {
-struct Object;
-struct Owner;
-Owner* FUN_140571890(Object* object);
-void FUN_140573fe0(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void FUN_14056f2d0(Object* object)
+// src: PC_PDB_2019 0x14056f2d0
+namespace PerkAdded
 {
-    FUN_140573fe0(FUN_140571890(object), object);
+struct Event;
+}
+
+template <class T>
+class BSTEventSink;
+
+template <class T>
+class BSTEventSource
+{
+public:
+	void RegisterSink(BSTEventSink<T>* pSink);
+};
+
+namespace PerkAdded
+{
+BSTEventSource<Event>& QEventSource();
+
+void RegisterSink(BSTEventSink<Event>* apSink)
+{
+	QEventSource().RegisterSink(apSink);
+}
 }
 }   // namespace f4m_14056f2d0
 
 // @f4 0x14056f300
 namespace f4m_14056f300 {
-struct Object;
-struct Owner;
-Owner* FUN_140571890(Object* object);
-void FUN_1405743c0(Owner* owner, Object* object);
-
-// Passes the object to the owner the first helper finds for it.
-void FUN_14056f300(Object* object)
+// src: PC_PDB_2019 0x14056f300
+namespace PerkAdded
 {
-    FUN_1405743c0(FUN_140571890(object), object);
+struct Event;
+}
+
+template <class T>
+class BSTEventSink;
+
+template <class T>
+class BSTEventSource
+{
+public:
+	void UnregisterSink(BSTEventSink<T>* pSink);
+};
+
+namespace PerkAdded
+{
+BSTEventSource<Event>& QEventSource();
+
+void UnregisterSink(BSTEventSink<Event>* apSink)
+{
+	QEventSource().UnregisterSink(apSink);
+}
 }
 }   // namespace f4m_14056f300
 
 // @f4 0x14056f330
 namespace f4m_14056f330 {
-// The lookup key handed to the registry call.  src: reasoned name
-struct RegistryKey {
-    void* owner;    // +0x00
-    void* value;    // +0x08
-    uint8_t kind;   // +0x10
+// src: PC_PDB_2019 0x14056f330
+class Actor;
+class BGSPerk;
+
+namespace PerkAdded
+{
+struct Event
+{
+	const Actor* pAdder;
+	const BGSPerk* pPerk;
+	unsigned char uiRank;
+};
+}
+
+template <class T>
+class BSTEventSource
+{
+public:
+	void Notify(const T& arEvent);
 };
 
-void* FUN_140571890(void);
-void FUN_140573990(void* registry, RegistryKey* key);
-
-// Builds a lookup key and hands it to the registry.  src: reasoned name
-void FUN_14056f330(void* owner, void* value, uint8_t kind)
+namespace PerkAdded
 {
-    RegistryKey key;
-    key.owner = owner;
-    key.value = value;
-    key.kind = kind;
-    FUN_140573990(FUN_140571890(), &key);
+BSTEventSource<Event>& QEventSource();
+
+void NotifyOfAddedPerk(const Actor* apAdder, const BGSPerk* apPerk, unsigned char uiRank)
+{
+	Event event;
+	event.pAdder = apAdder;
+	event.pPerk = apPerk;
+	event.uiRank = uiRank;
+	QEventSource().Notify(event);
+}
 }
 }   // namespace f4m_14056f330
 
 // @f4 0x14056f530
 namespace f4m_14056f530 {
-// Does nothing (an empty override or callback).
-void FUN_14056f530()
+// src: PC_PDB_2019 0x14056f530
+class BGSPerk;
+
+class BGSPerkEntry
+{
+public:
+	virtual void SetParent(BGSPerk* apParent);
+};
+
+void BGSPerkEntry::SetParent(BGSPerk* /*apParent*/)
 {
 }
 }   // namespace f4m_14056f530
 
 // @f4 0x14056f540
 namespace f4m_14056f540 {
-class BGSPerkEntry;
-
-unsigned int FUN_14056f540(const BGSPerkEntry*)
+// src: PC_PDB_2019 0x14056f540
+class BGSPerkEntry
 {
-    return 0xffffu;
+public:
+	virtual unsigned short GetID() const;
+};
+
+unsigned short BGSPerkEntry::GetID() const
+{
+	return 0xFFFFu;
 }
 }   // namespace f4m_14056f540
 
 // @f4 0x14056f550
 namespace f4m_14056f550 {
-struct ByteStream_14056f550 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t* cursor;   
-};
+class TESQuest;
 
-struct ParsedValue_14056f550 {
-    uint64_t value;    
-    uint8_t unk08;     
-    uint8_t unk09;     
-};
-
-void FUN_14056f550(ParsedValue_14056f550* out, ByteStream_14056f550* stream)
+namespace BSStreamer {
+class ScrapStreamer
 {
-    uint8_t* cursor = stream->cursor;
-    ParsedValue_14056f550* result = out;
+public:
+    uint8_t* BufferA;          // 0x00
+    uint32_t uiSize;           // 0x08
+    mutable uint8_t* pLoc;     // 0x10
+};
+}   // namespace BSStreamer
 
-    uint32_t packed = 0;
-    uint8_t* bytes = (uint8_t*)&packed;
+struct QuestPerkEntryData
+{
+    void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
+
+    TESQuest* pQuest;          // 0x00
+    uint16_t uiQuestStage;     // 0x08
+};
+
+// src: PC_PDB_2019 0x14056f550
+void QuestPerkEntryData::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
+{
+    uint8_t* cursor = arStreamer.pLoc;
+    QuestPerkEntryData* result = this;
+
+    unsigned int uiid = 0;
+    uint8_t* bytes = (uint8_t*)&uiid;
 
     bytes[0] = *cursor;
     cursor++;
-    stream->cursor = cursor;
+    arStreamer.pLoc = cursor;
 
     bytes[1] = *cursor;
     cursor++;
-    stream->cursor = cursor;
+    arStreamer.pLoc = cursor;
 
     bytes[2] = *cursor;
     cursor++;
-    stream->cursor = cursor;
+    arStreamer.pLoc = cursor;
 
     bytes[3] = *cursor;
 
     uint8_t* next = cursor + 1;
-    stream->cursor = next;
+    arStreamer.pLoc = next;
 
-    result->unk08 = *next;
-    stream->cursor++;
+    uint8_t* stageBytes = (uint8_t*)&result->uiQuestStage;
+    stageBytes[0] = *next;
+    arStreamer.pLoc++;
 
-    uint8_t* after = stream->cursor;
+    uint8_t* after = arStreamer.pLoc;
     uint8_t byte9 = *after;
-    result->unk09 = byte9;
-    stream->cursor++;
+    stageBytes[1] = byte9;
+    arStreamer.pLoc++;
 
-    result->value = packed;
+    result->pQuest = (TESQuest*)(uintptr_t)uiid;
 }
 }   // namespace f4m_14056f550
 
@@ -452,107 +520,109 @@ BGSQuestPerkEntry::BGSQuestPerkEntry() : quest(NULL), stage(0)
 // @f4 0x14056f600
 namespace f4m_14056f600 {
 class TESFile;
+class TESQuest;
 
 // The engine form the reference is resolved against. Only GetFile, the static compile-index
 // fixup and the vtable slot at +0x1c8 are used; the placeholders above it only advance the table.
-struct TESForm
+class TESForm
 {
-    virtual void vt000();
-    virtual void vt008();
-    virtual void vt010();
-    virtual void vt018();
-    virtual void vt020();
-    virtual void vt028();
-    virtual void vt030();
-    virtual void vt038();
-    virtual void vt040();
-    virtual void vt048();
-    virtual void vt050();
-    virtual void vt058();
-    virtual void vt060();
-    virtual void vt068();
-    virtual void vt070();
-    virtual void vt078();
-    virtual void vt080();
-    virtual void vt088();
-    virtual void vt090();
-    virtual void vt098();
-    virtual void vt0a0();
-    virtual void vt0a8();
-    virtual void vt0b0();
-    virtual void vt0b8();
-    virtual void vt0c0();
-    virtual void vt0c8();
-    virtual void vt0d0();
-    virtual void vt0d8();
-    virtual void vt0e0();
-    virtual void vt0e8();
-    virtual void vt0f0();
-    virtual void vt0f8();
-    virtual void vt100();
-    virtual void vt108();
-    virtual void vt110();
-    virtual void vt118();
-    virtual void vt120();
-    virtual void vt128();
-    virtual void vt130();
-    virtual void vt138();
-    virtual void vt140();
-    virtual void vt148();
-    virtual void vt150();
-    virtual void vt158();
-    virtual void vt160();
-    virtual void vt168();
-    virtual void vt170();
-    virtual void vt178();
-    virtual void vt180();
-    virtual void vt188();
-    virtual void vt190();
-    virtual void vt198();
-    virtual void vt1a0();
-    virtual void vt1a8();
-    virtual void vt1b0();
-    virtual void vt1b8();
-    virtual void vt1c0();
-    virtual void vt1c8();
+public:
+    virtual ~TESForm();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
+    virtual void CopyComponent();
+    virtual void CopyComponent(int);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
+    virtual void IsReference();
+    virtual void IsReference(int);
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
 
-    TESFile* GetFile(int a_index);
-    static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
+    TESFile* GetFile(int aiIndex) const;
+    static void AddCompileIndex(unsigned int& aiID, TESFile* apFile);
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
 };
 
-// The slot holds a compiled-form id until it is resolved, and the object afterwards.
-union CompiledRef_14056f600
+struct QuestPerkEntryData
 {
-    void* item;
-    unsigned int id;
+    TESQuest* pQuest;   // 0x00: form ID until resolved
 };
 
-struct Holder_14056f600
+class BGSQuestPerkEntry
 {
-    char unk00[0x10];
-    CompiledRef_14056f600 ref;
+public:
+    virtual void InitItem(TESForm* apOwner);
+
+    char pad08[0x08];
+    QuestPerkEntryData Data;    // 0x10
 };
 
 // The game's own type descriptors: TESForm (the source type) and TESQuest (the target).
 extern "C" const unsigned char DAT_1436cb140[];
 extern "C" const unsigned char DAT_1436d1598[];
-// __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
-extern "C" void* FUN_142936c62(void* source, long vfdelta, const void* from,
-                               const void* to, int flags);
-extern "C" TESForm* FUN_140152c90(unsigned int a_id);
+extern "C" void* __RTDynamicCast(void* source, long vfdelta, const void* from,
+                                 const void* to, int flags);
 
-// Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void FUN_14056f600(Holder_14056f600* a_self, TESForm* a_form)
+// src: PC_PDB_2019 0x14056f600
+void BGSQuestPerkEntry::InitItem(TESForm* apOwner)
 {
-    if (a_self->ref.item != nullptr) {
-        unsigned int id = a_self->ref.id;
-        TESFile* file = a_form->GetFile(-1);
-        TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = (void*)FUN_142936c62(FUN_140152c90(id), 0,
-                                               (const void*)DAT_1436cb140,
-                                               (const void*)DAT_1436d1598, 0);
-        if (a_self->ref.item == nullptr) {
-            a_form->vt1c8();
+    if (Data.pQuest != nullptr) {
+        unsigned int itempint = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(Data.pQuest));
+        TESFile* file = apOwner->GetFile(-1);
+        TESForm::AddCompileIndex(itempint, file);
+        Data.pQuest = static_cast<TESQuest*>(__RTDynamicCast(TESForm::GetFormByNumericID(itempint), 0,
+                                                             (const void*)DAT_1436cb140,
+                                                             (const void*)DAT_1436d1598, 0));
+        if (Data.pQuest == nullptr) {
+            apOwner->GetFormEditorIDLength();
         }
     }
 }
@@ -560,78 +630,101 @@ void FUN_14056f600(Holder_14056f600* a_self, TESForm* a_form)
 
 // @f4 0x14056f690
 namespace f4m_14056f690 {
-// Scrap buffer holding one record chunk while it is parsed.
-struct ChunkBuffer_14056f690
+enum CHUNK_ID : uint32_t;
+class BGSQuestPerkEntry;
+
+namespace BSStreamer {
+class ScrapAllocator
 {
-    void* ptr;          // 0x00
-    uint32_t count;     // 0x08
-    uint8_t* data;      // 0x10: read cursor
-    uint16_t id;        // 0x18
+    friend class f4m_14056f690::BGSQuestPerkEntry;
+
+protected:
+    void Allocate() throw();
+    void Free() throw();
+
+public:
+    void* BufferA;          // 0x00
+    uint32_t uiSize;        // 0x08
+};
+
+class ScrapStreamer : public ScrapAllocator
+{
+public:
+    uint8_t* pLoc;          // 0x10
+    uint16_t usVersion;     // 0x18
 
     template <class T>
     void Read(T* out)
     {
         for (uint32_t i = 0; i < sizeof(T); ++i)
-            reinterpret_cast<uint8_t*>(out)[i] = *data++;
+            reinterpret_cast<uint8_t*>(out)[i] = *pLoc++;
     }
 };
+}   // namespace BSStreamer
 
-ChunkBuffer_14056f690* FUN_141b47f50(ChunkBuffer_14056f690* self) throw();
-void FUN_141b47fb0(ChunkBuffer_14056f690* self) throw();
+struct FORM
+{
+    char pad00[0x14];
+    uint16_t sFormVersion;  // 0x14
+};
 
 class TESFile
 {
 public:
-    uint32_t FUN_1401316e0() throw();                       // current chunk type
-    bool FUN_140131730() throw();                           // next chunk
-    bool FUN_1401317f0(void* buffer, uint32_t size) throw(); // read chunk data
+    CHUNK_ID GetTESChunk() throw();
+    bool NextChunk() throw();
+    bool GetChunkData(void* apData, unsigned int auiMaxSize) throw();
 
-    char pad00[0x2b0];
-    uint16_t id;            // 0x2b0
-    uint16_t pad2b2[3];
-    uint32_t chunkSize;     // 0x2b8
+    char pad00[0x29c];
+    FORM m_currentform;         // 0x29c
+    char pad2b2[0x06];
+    uint32_t m_actualChunkSize; // 0x2b8
 };
 
 class TESQuest;
 
-class BGSQuestPerkEntry     // src: RTTI (owner of virtual slot 7)
+struct QuestPerkEntryData
 {
-public:
-    bool FUN_14056f690(TESFile* file);
-
-    char pad00[0x10];
-    TESQuest* quest;        // 0x10: form ID until resolved
-    uint8_t stage;          // 0x18
-    uint8_t pad19;          // 0x19
+    TESQuest* pQuest;           // 0x00: form ID until resolved
+    uint16_t uiQuestStage;      // 0x08
 };
 
-bool BGSQuestPerkEntry::FUN_14056f690(TESFile* file)
+class BGSQuestPerkEntry
 {
-    uint32_t type = file->FUN_1401316e0();
-    while (type) {
-        switch (type) {
+public:
+    virtual bool Load(TESFile* apFile);
+
+    char pad08[0x08];
+    QuestPerkEntryData Data;    // 0x10
+};
+
+// src: PC_PDB_2019 0x14056f690
+bool BGSQuestPerkEntry::Load(TESFile* apFile)
+{
+    CHUNK_ID chunkid = apFile->GetTESChunk();
+    while (chunkid) {
+        switch (static_cast<uint32_t>(chunkid)) {
         case 'ATAD': {
-            ChunkBuffer_14056f690 buffer;
-            buffer.count = file->chunkSize;
-            FUN_141b47f50(&buffer);
-            buffer.data = static_cast<uint8_t*>(buffer.ptr);
-            buffer.id = file->id;
-            if (file->FUN_1401317f0(buffer.ptr, buffer.count)) {
+            BSStreamer::ScrapStreamer buffer;
+            buffer.uiSize = apFile->m_actualChunkSize;
+            buffer.Allocate();
+            buffer.pLoc = static_cast<uint8_t*>(buffer.BufferA);
+            buffer.usVersion = apFile->m_currentform.sFormVersion;
+            if (apFile->GetChunkData(buffer.BufferA, buffer.uiSize)) {
                 uint32_t questID = 0;
                 buffer.Read(&questID);
-                buffer.Read(&stage);
-                buffer.Read(&pad19);
-                quest = reinterpret_cast<TESQuest*>(static_cast<uint64_t>(questID));
+                buffer.Read(&Data.uiQuestStage);
+                Data.pQuest = reinterpret_cast<TESQuest*>(static_cast<uint64_t>(questID));
             }
-            FUN_141b47fb0(&buffer);
+            buffer.Free();
             break;
         }
         case 'FKRP':
             return true;
         }
-        if (!file->FUN_140131730())
+        if (!apFile->NextChunk())
             break;
-        type = file->FUN_1401316e0();
+        chunkid = apFile->GetTESChunk();
     }
     return true;
 }
@@ -639,45 +732,90 @@ bool BGSQuestPerkEntry::FUN_14056f690(TESFile* file)
 
 // @f4 0x14056f7b0
 namespace f4m_14056f7b0 {
-struct Quest;
-struct ObjectiveState;
-struct QuestObjective
+class Actor;
+class BGSPerkEntry;
+
+template <int A, int B>
+class BSUntypedPointerHandle
 {
-    void* dispatch;
-    const char* text;
-    Quest* quest;
-    uint16_t objectiveIndex;
+public:
+    uint32_t iBits;
 };
 
-struct QuestUpdate
+template <class T, class Handle>
+class BSPointerHandle : public Handle
 {
-    uint32_t actorHandle;
-    QuestObjective* objective;
 };
 
-struct Actor
+namespace PerkValueEvents {
+struct PerkEntryUpdatedEvent
 {
-    unsigned char referenceAndActorState[0x220];
-    ObjectiveState* objectives;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hOwner;   // 0x00
+    const BGSPerkEntry* pPerkEntry;                                 // 0x08
+};
+}   // namespace PerkValueEvents
+
+template <class T>
+class BSTEventSource
+{
+public:
+    void Notify(const T& arEvent);
+
+    char pad00[0x58];
 };
 
-bool FUN_1405d70c0(Quest* quest, bool* changed, bool activate);
-void FUN_1405d71e0(Quest* quest, uint16_t objectiveIndex);
-uint32_t* FUN_140d89690(Actor* actor, uint32_t* handle);
-void FUN_140573c90(ObjectiveState** objectives, const QuestUpdate* update);
-
-void FUN_14056f7b0(QuestObjective* objective, Actor* actor)
+class TESQuest
 {
-    Quest* quest = objective->quest;
-    if (quest)
+public:
+    bool EnsureQuestStarted(bool& abOutStartDelayed, bool abImmediate);
+    bool SetStage(unsigned short ausIndex);
+};
+
+struct QuestPerkEntryData
+{
+    TESQuest* pQuest;           // 0x00
+    unsigned short uiQuestStage;// 0x08
+};
+
+class BGSPerkEntry
+{
+public:
+    virtual void ApplyPerkEntry(Actor* apActor);
+
+    char pad08[0x08];
+};
+
+class BGSQuestPerkEntry : public BGSPerkEntry
+{
+public:
+    virtual void ApplyPerkEntry(Actor* apActor);
+
+    QuestPerkEntryData Data;    // 0x10
+};
+
+class Actor
+{
+public:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> GetActorHandle();
+
+    unsigned char pad00[0x220];
+    BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> perkEntryUpdatedEventSource; // 0x220
+};
+
+// src: PC_PDB_2019 0x14056f7b0
+void BGSQuestPerkEntry::ApplyPerkEntry(Actor* apActor)
+{
+    TESQuest* pQuest = Data.pQuest;
+    if (pQuest)
     {
-        bool changed = false;
-        if (FUN_1405d70c0(quest, &changed, true))
+        bool bdelayed = false;
+        if (pQuest->EnsureQuestStarted(bdelayed, true))
         {
-            FUN_1405d71e0(objective->quest, objective->objectiveIndex);
-            uint32_t handle;
-            QuestUpdate update = { *FUN_140d89690(actor, &handle), objective };
-            FUN_140573c90(&actor->objectives, &update);
+            Data.pQuest->SetStage(Data.uiQuestStage);
+            PerkValueEvents::PerkEntryUpdatedEvent event;
+            event.hOwner = apActor->GetActorHandle();
+            event.pPerkEntry = this;
+            apActor->perkEntryUpdatedEventSource.Notify(event);
         }
     }
 }
@@ -685,132 +823,172 @@ void FUN_14056f7b0(QuestObjective* objective, Actor* actor)
 
 // @f4 0x14056f830
 namespace f4m_14056f830 {
-extern "C" void* FUN_140d89690(void* self, void* out);
-extern "C" void FUN_140573c90(void* self, void* out, uint32_t value);
+class Actor;
+class BGSPerkEntry;
 
-struct Cls_14056f830 {
-    uint8_t unk00[0x220];
+template <int A, int B>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t iBits;
 };
 
-extern "C" void FUN_14056f830(Cls_14056f830* self, void* arg)
+template <class T, class Handle>
+class BSPointerHandle : public Handle
 {
-    void* out;
-    uint32_t value = *static_cast<uint32_t*>(FUN_140d89690(arg, &out));
-    struct {
-        uint32_t value;
-        uint32_t pad04;
-        void* ptr;
-    } local;
-    local.value = value;
-    local.ptr = self;
-    FUN_140573c90(reinterpret_cast<uint8_t*>(arg) + 0x220, &local, value);
+};
+
+namespace PerkValueEvents {
+struct PerkEntryUpdatedEvent
+{
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hOwner;   // 0x00
+    const BGSPerkEntry* pPerkEntry;                                 // 0x08
+};
+}   // namespace PerkValueEvents
+
+template <class T>
+class BSTEventSource
+{
+public:
+    void Notify(const T& arEvent);
+
+    char pad00[0x58];
+};
+
+class Actor
+{
+public:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> GetActorHandle();
+
+    uint8_t pad00[0x220];
+    BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> perkEntryUpdatedEventSource; // 0x220
+};
+
+class BGSPerkEntry
+{
+public:
+    virtual void RemovePerkEntry(Actor* apActor);
+
+    char pad08[0x08];
+};
+
+class BGSQuestPerkEntry : public BGSPerkEntry
+{
+public:
+    virtual void RemovePerkEntry(Actor* apActor);
+};
+
+// src: PC_PDB_2019 0x14056f830
+void BGSQuestPerkEntry::RemovePerkEntry(Actor* apActor)
+{
+    PerkValueEvents::PerkEntryUpdatedEvent event;
+    event.hOwner = apActor->GetActorHandle();
+    event.pPerkEntry = this;
+    apActor->perkEntryUpdatedEventSource.Notify(event);
 }
 }   // namespace f4m_14056f830
 
 // @f4 0x14056f8b0
 namespace f4m_14056f8b0 {
 class TESFile;
+class SpellItem;
 
 // The engine form the reference is resolved against. Only GetFile, the static compile-index
 // fixup and the vtable slot at +0x1c8 are used; the placeholders above it only advance the table.
-struct TESForm
+class TESForm
 {
-    virtual void vt000();
-    virtual void vt008();
-    virtual void vt010();
-    virtual void vt018();
-    virtual void vt020();
-    virtual void vt028();
-    virtual void vt030();
-    virtual void vt038();
-    virtual void vt040();
-    virtual void vt048();
-    virtual void vt050();
-    virtual void vt058();
-    virtual void vt060();
-    virtual void vt068();
-    virtual void vt070();
-    virtual void vt078();
-    virtual void vt080();
-    virtual void vt088();
-    virtual void vt090();
-    virtual void vt098();
-    virtual void vt0a0();
-    virtual void vt0a8();
-    virtual void vt0b0();
-    virtual void vt0b8();
-    virtual void vt0c0();
-    virtual void vt0c8();
-    virtual void vt0d0();
-    virtual void vt0d8();
-    virtual void vt0e0();
-    virtual void vt0e8();
-    virtual void vt0f0();
-    virtual void vt0f8();
-    virtual void vt100();
-    virtual void vt108();
-    virtual void vt110();
-    virtual void vt118();
-    virtual void vt120();
-    virtual void vt128();
-    virtual void vt130();
-    virtual void vt138();
-    virtual void vt140();
-    virtual void vt148();
-    virtual void vt150();
-    virtual void vt158();
-    virtual void vt160();
-    virtual void vt168();
-    virtual void vt170();
-    virtual void vt178();
-    virtual void vt180();
-    virtual void vt188();
-    virtual void vt190();
-    virtual void vt198();
-    virtual void vt1a0();
-    virtual void vt1a8();
-    virtual void vt1b0();
-    virtual void vt1b8();
-    virtual void vt1c0();
-    virtual void vt1c8();
+public:
+    virtual ~TESForm();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
+    virtual void CopyComponent();
+    virtual void CopyComponent(int);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
+    virtual void IsReference();
+    virtual void IsReference(int);
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
 
-    TESFile* GetFile(int a_index);
-    static void AddCompileIndex(unsigned int& a_id, TESFile* a_file);
+    TESFile* GetFile(int aiIndex) const;
+    static void AddCompileIndex(unsigned int& aiID, TESFile* apFile);
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
 };
 
-// The slot holds a compiled-form id until it is resolved, and the object afterwards.
-union CompiledRef_14056f8b0
+class BGSAbilityPerkEntry
 {
-    void* item;
-    unsigned int id;
-};
+public:
+    virtual void InitItem(TESForm* apOwner);
 
-struct Holder_14056f8b0
-{
-    char unk00[0x10];
-    CompiledRef_14056f8b0 ref;
+    char pad08[0x08];
+    SpellItem* pAbility;    // 0x10: form ID until resolved
 };
 
 // The game's own type descriptors: TESForm (the source type) and SpellItem (the target).
 extern "C" const unsigned char DAT_1436cb140[];
 extern "C" const unsigned char DAT_1436cec50[];
-// __RTDynamicCast(void* source, long vfdelta, TypeDescriptor* from, TypeDescriptor* to, int flags)
-extern "C" void* FUN_142936c62(void* source, long vfdelta, const void* from,
-                               const void* to, int flags);
-extern "C" TESForm* FUN_140152c90(unsigned int a_id);
+extern "C" void* __RTDynamicCast(void* source, long vfdelta, const void* from,
+                                 const void* to, int flags);
 
-// Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void FUN_14056f8b0(Holder_14056f8b0* a_self, TESForm* a_form)
+// src: PC_PDB_2019 0x14056f8b0
+void BGSAbilityPerkEntry::InitItem(TESForm* apOwner)
 {
-    if (a_self->ref.item != nullptr) {
-        unsigned int id = a_self->ref.id;
-        TESFile* file = a_form->GetFile(-1);
-        TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = (void*)FUN_142936c62(FUN_140152c90(id), 0,
-                                               (const void*)DAT_1436cb140,
-                                               (const void*)DAT_1436cec50, 0);
-        if (a_self->ref.item == nullptr) {
-            a_form->vt1c8();
+    if (pAbility != nullptr) {
+        unsigned int itempint = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pAbility));
+        TESFile* file = apOwner->GetFile(-1);
+        TESForm::AddCompileIndex(itempint, file);
+        pAbility = static_cast<SpellItem*>(__RTDynamicCast(TESForm::GetFormByNumericID(itempint), 0,
+                                                           (const void*)DAT_1436cb140,
+                                                           (const void*)DAT_1436cec50, 0));
+        if (pAbility == nullptr) {
+            apOwner->GetFormEditorIDLength();
         }
     }
 }
@@ -922,49 +1100,75 @@ bool BGSAbilityPerkEntry::Load(TESFile* apFile)
 
 // @f4 0x14056f9f0
 namespace f4m_14056f9f0 {
-struct Object_14056f9f0;
-struct Object2_14056f9f0;
-struct Object3_14056f9f0;
+class Actor;
+class BGSPerkEntry;
+class SpellItem;
 
-struct Object_14056f9f0
+template <int A, int B>
+class BSUntypedPointerHandle
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
+public:
+    uint32_t iBits;
 };
 
-struct Object2_14056f9f0
+template <class T, class Handle>
+class BSPointerHandle : public Handle
 {
-    uint8_t pad0[0x220];
-    unsigned char m220; // +0x220
 };
 
-struct Object3_14056f9f0
+namespace PerkValueEvents {
+struct PerkEntryUpdatedEvent
 {
-    int m0; // +0x0
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hOwner;   // 0x00
+    const BGSPerkEntry* pPerkEntry;                                 // 0x08
+};
+}   // namespace PerkValueEvents
+
+template <class T>
+class BSTEventSource
+{
+public:
+    void Notify(const T& arEvent);
+
+    char pad00[0x58];
 };
 
-struct StackObj20_14056f9f0
+class Actor
 {
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
+public:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> GetActorHandle();
+    bool AddSpell(SpellItem* apSpellIn);
+
+    uint8_t pad00[0x220];
+    BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> perkEntryUpdatedEventSource; // 0x220
 };
 
-void FUN_140573c90(void*, void*, int);
-Object3_14056f9f0* FUN_140d89690(void*, void*);
-void FUN_140e10890(void*, void*);
-
-void FUN_14056f9f0(Object_14056f9f0* apArg1, Object2_14056f9f0* apArg2)
+class BGSPerkEntry
 {
-    __int64 tmp;
-    StackObj20_14056f9f0 tmp2;
-    if (apArg1->m10 != 0)
+public:
+    virtual void ApplyPerkEntry(Actor* apActor);
+
+    char pad08[0x08];
+};
+
+class BGSAbilityPerkEntry : public BGSPerkEntry
+{
+public:
+    virtual void ApplyPerkEntry(Actor* apActor);
+
+    SpellItem* pAbility;    // 0x10
+};
+
+// src: PC_PDB_2019 0x14056f9f0
+void BGSAbilityPerkEntry::ApplyPerkEntry(Actor* apActor)
+{
+    if (pAbility != nullptr)
     {
-        FUN_140e10890(apArg2, apArg1->m10);
-        int value = (FUN_140d89690(apArg2, &tmp))->m0;
-        tmp2.m8 = apArg1;
-        tmp2.m0 = value;
-        FUN_140573c90(&apArg2->m220, &tmp2, value);
+        apActor->AddSpell(pAbility);
+        PerkValueEvents::PerkEntryUpdatedEvent event;
+        event.hOwner = apActor->GetActorHandle();
+        event.pPerkEntry = this;
+        apActor->perkEntryUpdatedEventSource.Notify(event);
     }
 }
 }   // namespace f4m_14056f9f0
@@ -1008,15 +1212,22 @@ void BGSAbilityPerkEntry::RemovePerkEntry(Actor* apActor) {
 
 // @f4 0x14056fae0
 namespace f4m_14056fae0 {
+// src: PC_PDB_2019 0x14056fae0
+class BGSEntryPointPerkEntry
+{
+public:
+	virtual ~BGSEntryPointPerkEntry();
+	void ClearData();
+};
+
 extern void* DAT_142cb6258[];
 extern void* DAT_142cb6108[];
-void FUN_14056fe60(void* apThis);
 
-void FUN_14056fae0(void** apThis)
+BGSEntryPointPerkEntry::~BGSEntryPointPerkEntry()
 {
-	*apThis = DAT_142cb6258;
-	FUN_14056fe60(apThis);
-	*apThis = DAT_142cb6108;
+	*(void***)this = DAT_142cb6258;
+	this->ClearData();
+	*(void***)this = DAT_142cb6108;
 }
 }   // namespace f4m_14056fae0
 
@@ -1088,55 +1299,65 @@ void BGSEntryPointPerkEntry::ClearData()
 
 // @f4 0x14056ff20
 namespace f4m_14056ff20 {
-// A perk-entry effect object.  src: reasoned name
-class Effect
+class BGSPerkEntry;
+class TESForm;
+
+class BGSEntryPointFunctionData
 {
 public:
-    virtual void DeleteThis(uint32_t uiFlags);  // 0x00
-    virtual void Unused1();                     // 0x08
-    virtual void Apply(void* pArg);             // 0x10
-    virtual void Unused3();                     // 0x18
-    virtual Effect* Clone(bool bFlag);          // 0x20
+    virtual ~BGSEntryPointFunctionData();                                   // 0x00
+    virtual int GetType() const;                                            // 0x08
+    virtual void InitItem(TESForm* apOwner);                                // 0x10
+    virtual void ApplyOnAdd(TESForm* apOwner, BGSPerkEntry* apEntry);       // 0x18
+    virtual BGSEntryPointFunctionData* CheckConvert(unsigned char) const;   // 0x20
 };
 
-// One per-entry data item.  src: reasoned name
-struct EntryData
+class TESCondition
 {
-    void* m_pValue;  // 0x00
+public:
+    void InitItem(TESForm* apOwner);
+
+    void* pHead;    // 0x00
 };
 
-// The perk entry point.  src: RTTI owner (BGSEntryPointPerkEntry)
+struct EntryPointPerkEntryData
+{
+    unsigned char cEntryPoint;      // 0x00
+    unsigned char cFunction;        // 0x01
+    unsigned char cNumConditions;   // 0x02
+};
+
 class BGSEntryPointPerkEntry
 {
 public:
-    virtual void Unused0();      // 0x00
-    virtual bool ShouldRun();    // 0x08
+    virtual bool CheckConditionFilters();           // 0x00
+    virtual unsigned char GetFunction();            // 0x08
+    virtual void* GetFunctionData();                // 0x10
+    virtual ~BGSEntryPointPerkEntry();              // 0x18
+    virtual int GetType() const;                    // 0x20
+    virtual void ClearData();                       // 0x28
+    virtual void InitItem(TESForm* apOwner);        // 0x30
 
-    uint8_t m_auUnk008[0x0a];    // 0x08
-    uint8_t m_uiCount;           // 0x12
-    uint8_t m_auUnk013[0x05];    // 0x13
-    Effect* m_pEffect;           // 0x18
-    EntryData* m_pData;          // 0x20
+    char pad08[0x08];
+    EntryPointPerkEntryData Data;                   // 0x10
+    BGSEntryPointFunctionData* pFunctionData;       // 0x18
+    TESCondition* pConditionsArray;                 // 0x20
 };
 
-// Applies the per-entry data and runs the effect.  src: reasoned name
-extern "C" void FUN_14072aae0(EntryData* pData, void* pArg);
-
-// Runs the perk entry point.  src: reasoned name
-void FUN_14056ff20(BGSEntryPointPerkEntry* pThis, void* pArg)
+// src: PC_PDB_2019 0x14056ff20
+void BGSEntryPointPerkEntry::InitItem(TESForm* apOwner)
 {
-    for (uint32_t i = 0; i < pThis->m_uiCount; ++i)
-        FUN_14072aae0(&pThis->m_pData[i], pArg);
-    if (pThis->m_pEffect != NULL)
+    for (unsigned int i = 0; i < Data.cNumConditions; ++i)
+        pConditionsArray[i].InitItem(apOwner);
+    if (pFunctionData != NULL)
     {
-        Effect* pNew = pThis->m_pEffect->Clone(pThis->ShouldRun());
-        if (pNew != NULL)
+        BGSEntryPointFunctionData* pconverted = pFunctionData->CheckConvert(GetFunction());
+        if (pconverted != NULL)
         {
-            if (pThis->m_pEffect != NULL)
-                pThis->m_pEffect->DeleteThis(1);
-            pThis->m_pEffect = pNew;
+            delete pFunctionData;
+            pFunctionData = pconverted;
         }
-        pThis->m_pEffect->Apply(pArg);
+        pFunctionData->InitItem(apOwner);
     }
 }
 }   // namespace f4m_14056ff20

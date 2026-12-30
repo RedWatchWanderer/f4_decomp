@@ -7,6 +7,8 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "BSSkin_Instance.h"
+#include "NiBinaryExtraData.h"
 
 // @f4 0x141d30380
 namespace f4m_141d30380 {
@@ -272,25 +274,14 @@ void BSSkin::BoneData::Set(unsigned int auiIndex, const NiBound& arBound, const 
 }   // namespace f4m_141d30590
 
 // @f4 0x141d30680
-namespace f4m_141d30680 {
-struct Object;
-
-struct Object
+namespace BSSkin {
+// src: PC_PDB_2019 0x141d30680
+void Instance::SetBoneMatrixCache(void* apvMatrices, unsigned int auiAllocatedSize)
 {
-	char pad00[0xa0];
-	unsigned __int64 ua0;
-	char pada8[0x10];
-	unsigned int ub8;
-};
-
-
-
-void FUN_141d30680(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
-{
-	apThis->ua0 = auiArg1;
-	apThis->ub8 = (unsigned int)auiArg2;
+    pvBoneMatrices = apvMatrices;
+    uiAllocatedSize = (unsigned int)auiAllocatedSize;
 }
-}   // namespace f4m_141d30680
+}
 
 // @f4 0x141d30690
 namespace f4m_141d30690 {
@@ -313,14 +304,13 @@ void FUN_141d30690(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
 }   // namespace f4m_141d30690
 
 // @f4 0x141d306a0
-namespace f4m_141d306a0 {
-struct Obj {
-    char m_pad[0xbc];
-    int m_value;
-};
-
-void FUN_141d306a0(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_141d306a0
+namespace BSSkin {
+// src: PC_PDB_2019 0x141d306a0
+void Instance::SetFrameID(unsigned int auiID)
+{
+    uiFrameID = auiID;
+}
+}
 
 // @f4 0x141d306b0
 namespace f4m_141d306b0 {
@@ -353,14 +343,13 @@ void FUN_141d306d0(Object_141d306d0* object, unsigned long long height)
 }   // namespace f4m_141d306d0
 
 // @f4 0x141d306f0
-namespace f4m_141d306f0 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
-};
-
-void FUN_141d306f0(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_141d306f0
+namespace BSSkin {
+// src: PC_PDB_2019 0x141d306f0
+void Instance::SetPreviousBoneMatrixCache(void* apvMatrices)
+{
+    pvPrevBoneMatrices = apvMatrices;
+}
+}
 
 // @f4 0x141d30700
 namespace f4m_141d30700 {
@@ -426,14 +415,12 @@ void F4_141d30710::FUN_141d30710(uint16_t value)
 }   // namespace f4m_141d30710
 
 // @f4 0x141d30720
-namespace f4m_141d30720 {
-// Stores a 32-bit value at offset 0x20 and a 64-bit value at offset 0x18 of the object.
-void FUN_141d30720(char *obj, int a, void *b)
+// src: PC_PDB_2019 0x141d30720
+void NiBinaryExtraData::SetValue(unsigned int uiSize, char* pcBinaryData)
 {
-    *(int *)(obj + 0x20) = a;
-    *(void **)(obj + 0x18) = b;
+    m_uiSize = uiSize;
+    m_pcBinaryData = pcBinaryData;
 }
-}   // namespace f4m_141d30720
 
 // @f4 0x141d30730
 namespace f4m_141d30730 {

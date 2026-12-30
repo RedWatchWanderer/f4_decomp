@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "TextureUpdateStage.h"
 
 // @f4 0x140d6c000
 namespace f4m_140d6c000 {
@@ -266,21 +267,29 @@ void FUN_140d6c440(void* storage, uint32_t first, uint32_t count)
 }   // namespace f4m_140d6c440
 
 // @f4 0x140d6c4a0
-namespace f4m_140d6c4a0 {
-extern "C" void* DAT_145ac65c8;
-extern "C" void FUN_141caf050(void* p);
-extern "C" volatile uint32_t DAT_145ac65bc;
-extern "C" uint32_t DAT_145ac65d0;
-extern "C" volatile uint8_t DAT_145ac65b9;
+class TextureUpdateStage;
 
-void FUN_140d6c4a0()
+namespace BSTextureStreamer {
+struct TextureModifyBatch;
+}
+
+extern BSTextureStreamer::TextureModifyBatch* DAT_145ac65c8;   // TextureUpdateStage::pCurTextureBatch
+extern volatile unsigned int DAT_145ac65bc;   // TextureUpdateStage::uiTextureBatchTag
+extern unsigned int DAT_145ac65d0;   // TextureUpdateStage::uiTextureBatchTagValue
+extern bool DAT_145ac65b9;   // TextureUpdateStage::bBatchSubmitted
+
+namespace BSTextureStreamer {
+void ReleaseBatch(TextureModifyBatch& arBatch);
+}
+
+// src: PC_PDB_2019 0x140d6c4a0
+void TextureUpdateStage::ResetBatch()
 {
-    FUN_141caf050(DAT_145ac65c8);
+    BSTextureStreamer::ReleaseBatch(*DAT_145ac65c8);
     DAT_145ac65bc = 0;
     DAT_145ac65d0 = DAT_145ac65bc;
-    DAT_145ac65b9 = 0;
+    DAT_145ac65b9 = false;
 }
-}   // namespace f4m_140d6c4a0
 
 // @f4 0x140d6c4e0
 namespace f4m_140d6c4e0 {

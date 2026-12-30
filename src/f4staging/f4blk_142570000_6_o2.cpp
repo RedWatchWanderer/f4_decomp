@@ -634,23 +634,43 @@ void BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(Logger::ClientModule a
 
 // @f4 0x142576d70
 namespace f4m_142576d70 {
-void FUN_14259f5a0();
+namespace BSPlatform {
+enum BNetResult : int;
 
-void FUN_142576d70(void)
+class BSBethesdaPlatform
 {
-    FUN_14259f5a0();
-    return;
+public:
+    static const char* GetBNetResultString(BNetResult aeResult);
+};
+
+const char* GetBNetResultString(BNetResult aeResult);
+
+// src: PC_PDB_2019 0x142576d70
+const char* BSBethesdaPlatform::GetBNetResultString(BNetResult aeResult)
+{
+    return f4m_142576d70::BSPlatform::GetBNetResultString(aeResult);
+}
 }
 }   // namespace f4m_142576d70
 
 // @f4 0x142576d80
 namespace f4m_142576d80 {
-void FUN_1425a2290();
+namespace BSPlatform {
+enum BNetResult : int;
 
-void FUN_142576d80(void)
+class BSBethesdaPlatform
 {
-    FUN_1425a2290();
-    return;
+public:
+    static const char* GetBNetResultUserMessage(BNetResult aeResult);
+};
+
+const char* GetBNetResultUserMessage(BNetResult aeResult);
+
+// src: PC_PDB_2019 0x142576d80
+const char* BSBethesdaPlatform::GetBNetResultUserMessage(BNetResult aeResult)
+{
+    return f4m_142576d80::BSPlatform::GetBNetResultUserMessage(aeResult);
+}
 }
 }   // namespace f4m_142576d80
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclBlendSomeVerticesOperator.h"
 #include "havok_base.h"
 
 // @f4 0x141eb0060
@@ -43,14 +44,11 @@ void* FUN_141eb0060(Object* apArg1)
 }   // namespace f4m_141eb0060
 
 // @f4 0x141eb00d0
-namespace f4m_141eb00d0 {
-class hclBlendSomeVerticesOperator;
-
-unsigned int FUN_141eb00d0(const hclBlendSomeVerticesOperator*)
+// src: PC_PDB_2019 0x141eb00d0
+unsigned int hclBlendSomeVerticesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141eb00d0
 
 // @f4 0x141eb00e0
 namespace f4m_141eb00e0 {
@@ -95,14 +93,10 @@ void FUN_141eb00f0(Owner_141eb00f0* owner, void* context)
 }   // namespace f4m_141eb00f0
 
 // @f4 0x141eb0190
-namespace f4m_141eb0190 {
-class hclBlendSomeVerticesOperator;
-
-// src: RTTI (slot 8 of hclBlendSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141eb0190(hclBlendSomeVerticesOperator* object)
+// src: PC_PDB_2019 0x141eb0190
+void hclBlendSomeVerticesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141eb0190
 
 // @f4 0x141eb0e50
 namespace f4m_141eb0e50 {

@@ -4,6 +4,8 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkgpConvexHull.h"
+#include "hkgpConvexHullImpl.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -596,24 +598,12 @@ void FUN_141811930(uint64_t *argument1)
 }   // namespace f4m_141811930
 
 // @f4 0x1418119e0
-namespace f4m_1418119e0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1418119e0
+void hkgpConvexHull::reset()
 {
-    uint8_t pad0[0x10];
-    void* m10; // +0x10
-};
-
-void FUN_141811b10(void*);
-void FUN_14182d590(void*, int);
-
-void FUN_1418119e0(Object* apArg1)
-{
-    FUN_14182d590(apArg1->m10, 0);
-    FUN_141811b10(apArg1);
+    m_data->reset(false);
+    deleteUserObject();
 }
-}   // namespace f4m_1418119e0
 
 // @f4 0x141811a10
 namespace f4m_141811a10 {

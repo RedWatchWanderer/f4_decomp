@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_142250000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher.h"
 
 
 // @f4 0x142258110
@@ -1165,16 +1170,21 @@ namespace Scaleform
 }   // namespace f4m_142258c70
 
 // @f4 0x142258da0
-namespace f4m_142258da0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142226f30();
-
-void FUN_142258da0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x142258da0
+void Stage::dispatchEvent(bool& result, Scaleform::GFx::AS3::Instances::fl_events::Event* event)
 {
-    FUN_142226f30();
-    return;
+    Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::dispatchEvent(result, event);
 }
-}   // namespace f4m_142258da0
+}
+}
+}
+}
+}
 
 // @f4 0x142258db0
 namespace f4m_142258db0 {

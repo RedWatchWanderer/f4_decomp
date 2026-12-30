@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include <stddef.h>
+#include "NiExtraData.h"
+#include "NiStringExtraData.h"
 
 // @f4 0x141ba9200
 namespace f4m_141ba9200 {
@@ -705,15 +707,11 @@ void NiStringExtraData::FUN_141ba9f10(NiStream& stream)
 }   // namespace f4m_141ba9f10
 
 // @f4 0x141ba9f50
-namespace f4m_141ba9f50 {
-void FUN_141b96440();
-
-void FUN_141ba9f50(void)
+// src: PC_PDB_2019 0x141ba9f50
+void NiStringExtraData::LinkObject(NiStream& stream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(stream);
 }
-}   // namespace f4m_141ba9f50
 
 // @f4 0x141ba9f60
 namespace f4m_141ba9f60 {

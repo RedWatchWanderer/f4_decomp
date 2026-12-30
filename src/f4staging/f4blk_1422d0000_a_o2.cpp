@@ -1,6 +1,21 @@
 // src/f4staging/f4blk_1422d0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_DICommandType.h"
+#include "Scaleform_Render_DICommand_ApplyFilter.h"
+#include "Scaleform_Render_DICommand_Clear.h"
+#include "Scaleform_Render_DICommand_ColorTransform.h"
+#include "Scaleform_Render_DICommand_Compare.h"
+#include "Scaleform_Render_DICommand_CopyChannel.h"
+#include "Scaleform_Render_DICommand_CopyPixels.h"
+#include "Scaleform_Render_DICommand_CreateTexture.h"
+#include "Scaleform_Render_DICommand_FloodFill.h"
+#include "Scaleform_Render_DICommand_GetPixels.h"
+#include "Scaleform_Render_DICommand_Histogram.h"
+#include "Scaleform_Render_DICommand_HitTest.h"
+#include "Scaleform_Render_DICommand_Merge.h"
+#include "Scaleform_Render_DICommand_Scroll.h"
+#include "Scaleform_Render_DICommand_Threshold.h"
 
 
 // @f4 0x1422da0d0
@@ -142,22 +157,26 @@ bool FUN_1422da1d0()
 }   // namespace f4m_1422da1d0
 
 // @f4 0x1422da1e0
-namespace f4m_1422da1e0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1422da1e0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da1e0
+bool DICommand_ApplyFilter::GetRequireSourceRead() const
 {
     return false;
 }
-}   // namespace f4m_1422da1e0
+}
+}
 
 // @f4 0x1422da1f0
-namespace f4m_1422da1f0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1422da1f0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da1f0
+bool DICommand_ColorTransform::GetRequireSourceRead() const
 {
     return true;
 }
-}   // namespace f4m_1422da1f0
+}
+}
 
 // @f4 0x1422da200
 namespace f4m_1422da200 {
@@ -219,31 +238,37 @@ bool DICommand_Compare::GetRequireSourceRead() const
 }   // namespace f4m_1422da200
 
 // @f4 0x1422da220
-namespace f4m_1422da220 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1422da220()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da220
+bool DICommand_CopyChannel::GetRequireSourceRead() const
 {
     return true;
 }
-}   // namespace f4m_1422da220
+}
+}
 
 // @f4 0x1422da230
-namespace f4m_1422da230 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1422da230()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da230
+bool DICommand_CopyPixels::GetRequireSourceRead() const
 {
     return true;
 }
-}   // namespace f4m_1422da230
+}
+}
 
 // @f4 0x1422da240
-namespace f4m_1422da240 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1422da240()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da240
+bool DICommand_Merge::GetRequireSourceRead() const
 {
     return true;
 }
-}   // namespace f4m_1422da240
+}
+}
 
 // @f4 0x1422da250
 namespace f4m_1422da250 {
@@ -264,27 +289,26 @@ bool FUN_1422da250(Object* apArg1)
 }   // namespace f4m_1422da250
 
 // @f4 0x1422da260
-namespace f4m_1422da260 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1422da260()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da260
+bool DICommand_Scroll::GetRequireSourceRead() const
 {
     return true;
 }
-}   // namespace f4m_1422da260
+}
+}
 
 // @f4 0x1422da270
-namespace f4m_1422da270 {
-struct Obj_1422da270
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da270
+bool DICommand_Threshold::GetRequireSourceRead() const
 {
-    char pad[64];
-    unsigned char f;
-};
-
-unsigned char FUN_1422da270(Obj_1422da270* p)
-{
-    return p->f;
+    return CopySource;
 }
-}   // namespace f4m_1422da270
+}
+}
 
 // @f4 0x1422da280
 namespace f4m_1422da280 {
@@ -930,41 +954,48 @@ Scaleform::Render::Texture* FUN_1422da4b0(Scaleform::Render::DrawableImage* obje
 }   // namespace f4m_1422da4b0
 
 // @f4 0x1422da520
-namespace f4m_1422da520 {
-// Fixed result: always reports four.
-int FUN_1422da520()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da520
+DICommandType DICommand_ApplyFilter::GetType() const
 {
-    return 4;
+    return DICommandType_ApplyFilter;
 }
-}   // namespace f4m_1422da520
+}
+}
 
 // @f4 0x1422da530
-namespace f4m_1422da530 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_1422da530()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da530
+DICommandType DICommand_Clear::GetType() const
 {
-    return 3;
+    return DICommandType_Clear;
 }
-}   // namespace f4m_1422da530
+}
+}
 
 // @f4 0x1422da540
-namespace f4m_1422da540 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_1422da540()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da540
+DICommandType DICommand_ColorTransform::GetType() const
 {
-    return 8;
+    return DICommandType_ColorTransform;
 }
-}   // namespace f4m_1422da540
+}
+}
 
 // @f4 0x1422da550
-namespace f4m_1422da550 {
-// Returns the command type of a compare command.
-int FUN_1422da550()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da550
+DICommandType DICommand_Compare::GetType() const
 {
-    return 9;
+    return DICommandType_Compare;
 }
-}   // namespace f4m_1422da550
+}
+}
 
 // @f4 0x1422da560
 namespace f4m_1422da560 {
@@ -988,15 +1019,15 @@ DICommandType DICommand_CopyPixels::GetType() const { return CopyPixels; }
 }   // namespace f4m_1422da570
 
 // @f4 0x1422da580
-namespace f4m_1422da580 {
-// FUN_1422da580: 6 bytes, original name
-// Scaleform::Render::DICommand_FillRect::GetType (PC_PDB_2019 0x1422da580).
-// Returns the DICommandType enum value for a filled-rectangle command.
-int FUN_1422da580()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da580
+DICommandType DICommand_CreateTexture::GetType() const
 {
-    return 2;
+    return DICommandType_CreateTexture;
 }
-}   // namespace f4m_1422da580
+}
+}
 
 // @f4 0x1422da590
 namespace f4m_1422da590 {
@@ -1047,14 +1078,15 @@ DICommandType DICommand_GetColorBoundsRect::GetType() const
 }   // namespace f4m_1422da5a0
 
 // @f4 0x1422da5b0
-namespace f4m_1422da5b0 {
-// FUN_1422da5b0: virtual getter returning the FloodFill command type constant.
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x1422da5b0
-int FUN_1422da5b0()
+DICommandType DICommand_FloodFill::GetType() const
 {
-    return 0xb;
+    return DICommandType_FloodFill;
 }
-}   // namespace f4m_1422da5b0
+}
+}
 
 // @f4 0x1422da5c0
 namespace f4m_1422da5c0 {
@@ -1077,34 +1109,37 @@ DICommandType DICommand_GetPixel32::GetType() const { return GetPixel32; }
 }   // namespace f4m_1422da5d0
 
 // @f4 0x1422da5e0
-namespace f4m_1422da5e0 {
-// Returns the DICommandType value 14 (DICommand_HitTest's command type).
-int FUN_1422da5e0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da5e0
+DICommandType DICommand_GetPixels::GetType() const
 {
-    return 14;
+    return DICommandType_GetPixels;
 }
-}   // namespace f4m_1422da5e0
+}
+}
 
 // @f4 0x1422da5f0
-namespace f4m_1422da5f0 {
-// Scaleform::Render::DICommand_Histogram::GetType
-// Returns the Histogram command type (DICommandType value 15).
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x1422da5f0
-int FUN_1422da5f0()
+DICommandType DICommand_Histogram::GetType() const
 {
-    return 15;
+    return DICommandType_Histogram;
 }
-}   // namespace f4m_1422da5f0
+}
+}
 
 // @f4 0x1422da600
-namespace f4m_1422da600 {
-// Scaleform::Render::DICommand_Noise::GetType returns the DICommandType
-// constant for the noise draw command (value 0x10).
-int FUN_1422da600()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1422da600
+DICommandType DICommand_HitTest::GetType() const
 {
-    return 0x10;
+    return DICommandType_HitTest;
 }
-}   // namespace f4m_1422da600
+}
+}
 
 // @f4 0x1422da610
 namespace f4m_1422da610 {

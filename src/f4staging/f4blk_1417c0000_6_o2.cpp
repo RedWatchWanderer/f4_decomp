@@ -4,6 +4,7 @@
 #include <string.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "hkPackfileWriter.h"
 
 // @f4 0x1417c6010
 namespace f4m_1417c6010 {
@@ -623,15 +624,11 @@ void FUN_1417c69d0(Object* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_1417c69d0
 
 // @f4 0x1417c69f0
-namespace f4m_1417c69f0 {
-void FUN_1417c7230();
-
-void FUN_1417c69f0(void)
+// src: PC_PDB_2019 0x1417c69f0
+void hkPackfileWriter::addSection(const char* sectionTag)
 {
-    FUN_1417c7230();
-    return;
+    sectionTagToIndex(sectionTag);
 }
-}   // namespace f4m_1417c69f0
 
 // @f4 0x1417c6a00
 namespace f4m_1417c6a00 {

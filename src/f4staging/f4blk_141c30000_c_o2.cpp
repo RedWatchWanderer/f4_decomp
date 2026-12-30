@@ -7,15 +7,18 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NiFloatInterpController.h"
+#include "NiKeyframeManager.h"
+#include "NiLightColorController.h"
+#include "NiLightDimmerController.h"
+#include "NiLightRadiusController.h"
+#include "NiPoint3InterpController.h"
 
 // @f4 0x141c3c110
-namespace f4m_141c3c110 {
-class NiKeyframeManager;
-
-void FUN_141c3c110(NiKeyframeManager*)
+// src: PC_PDB_2019 0x141c3c110
+void NiKeyframeManager::Update(NiUpdateData&)
 {
 }
-}   // namespace f4m_141c3c110
 
 // @f4 0x141c3c200
 namespace f4m_141c3c200 {
@@ -83,26 +86,19 @@ void Record::FUN_141c3c230(File* file)
 }   // namespace f4m_141c3c230
 
 // @f4 0x141c3c280
-namespace f4m_141c3c280 {
-void FUN_141c56160();
-
-void FUN_141c3c280(void)
+// src: PC_PDB_2019 0x141c3c280
+void NiLightColorController::LinkObject(NiStream& kStream)
 {
-    FUN_141c56160();
-    return;
+    NiPoint3InterpController::LinkObject(kStream);
 }
-}   // namespace f4m_141c3c280
 
 // @f4 0x141c3c290
-namespace f4m_141c3c290 {
-unsigned char FUN_141c56170();
-
-bool FUN_141c3c290()
+// src: PC_PDB_2019 0x141c3c290
+bool NiLightColorController::RegisterStreamables(NiStream& kStream)
 {
-    unsigned char result = FUN_141c56170();
+    unsigned char result = NiPoint3InterpController::RegisterStreamables(kStream);
     return result != 0;
 }
-}   // namespace f4m_141c3c290
 
 // @f4 0x141c3c2b0
 namespace f4m_141c3c2b0 {
@@ -429,15 +425,13 @@ void NiLightColorController::GetTargetPoint3Value(NiPoint3& kValue)
 }   // namespace f4m_141c3c680
 
 // @f4 0x141c3c6f0
-namespace f4m_141c3c6f0 {
-void FUN_141c3c340();
-
-void FUN_141c3c6f0(void)
+namespace CreateNS_NiLightColorController {
+// src: PC_PDB_2019 0x141c3c6f0
+NiObject* Create()
 {
-    FUN_141c3c340();
-    return;
+    return NiLightColorController::CreateObject();
 }
-}   // namespace f4m_141c3c6f0
+}
 
 // @f4 0x141c3c700
 namespace f4m_141c3c700 {
@@ -820,59 +814,41 @@ void* CreateGuardedProperty_141c3c920(void* self, void* arg) {
 }   // namespace f4m_141c3c920
 
 // @f4 0x141c3ca00
-namespace f4m_141c3ca00 {
-void FUN_141c56420();
-
-void FUN_141c3ca00(void)
+// src: PC_PDB_2019 0x141c3ca00
+void NiLightDimmerController::LoadBinary(NiStream& kStream)
 {
-    FUN_141c56420();
-    return;
+    NiFloatInterpController::LoadBinary(kStream);
 }
-}   // namespace f4m_141c3ca00
 
 // @f4 0x141c3ca10
-namespace f4m_141c3ca10 {
-void FUN_141c56430();
-
-void FUN_141c3ca10(void)
+// src: PC_PDB_2019 0x141c3ca10
+void NiLightDimmerController::LinkObject(NiStream& kStream)
 {
-    FUN_141c56430();
-    return;
+    NiFloatInterpController::LinkObject(kStream);
 }
-}   // namespace f4m_141c3ca10
 
 // @f4 0x141c3ca20
-namespace f4m_141c3ca20 {
-unsigned char FUN_141c56440();
-
-bool FUN_141c3ca20()
+// src: PC_PDB_2019 0x141c3ca20
+bool NiLightDimmerController::RegisterStreamables(NiStream& kStream)
 {
-    unsigned char result = FUN_141c56440();
+    unsigned char result = NiFloatInterpController::RegisterStreamables(kStream);
     return result != 0;
 }
-}   // namespace f4m_141c3ca20
 
 // @f4 0x141c3ca40
-namespace f4m_141c3ca40 {
-void FUN_141c56450();
-
-void FUN_141c3ca40(void)
+// src: PC_PDB_2019 0x141c3ca40
+void NiLightDimmerController::SaveBinary(NiStream& kStream)
 {
-    FUN_141c56450();
-    return;
+    NiFloatInterpController::SaveBinary(kStream);
 }
-}   // namespace f4m_141c3ca40
 
 // @f4 0x141c3ca50
-namespace f4m_141c3ca50 {
-unsigned char FUN_141c56460();
-
-bool FUN_141c3ca50()
+// src: PC_PDB_2019 0x141c3ca50
+bool NiLightDimmerController::IsEqual(NiObject* pkObject)
 {
-    unsigned char result = FUN_141c56460();
+    unsigned char result = NiFloatInterpController::IsEqual(pkObject);
     return result != 0;
 }
-}   // namespace f4m_141c3ca50
 
 // @f4 0x141c3ca70
 namespace f4m_141c3ca70 {
@@ -1058,15 +1034,13 @@ void NiLightDimmerController::FUN_141c3cc80(float& value) const
 }   // namespace f4m_141c3cc80
 
 // @f4 0x141c3cca0
-namespace f4m_141c3cca0 {
-void FUN_141c3ca70();
-
-void FUN_141c3cca0(void)
+namespace CreateNS_NiLightDimmerController {
+// src: PC_PDB_2019 0x141c3cca0
+NiObject* Create()
 {
-    FUN_141c3ca70();
-    return;
+    return NiLightDimmerController::CreateObject();
 }
-}   // namespace f4m_141c3cca0
+}
 
 // @f4 0x141c3ccb0
 namespace f4m_141c3ccb0 {
@@ -1217,59 +1191,39 @@ void* CreateGuardedProperty_141c3cd70(void* self, void* arg) {
 }   // namespace f4m_141c3cd70
 
 // @f4 0x141c3ce50
-namespace f4m_141c3ce50 {
-void FUN_141c56420();
-
-void FUN_141c3ce50(void)
+// src: PC_PDB_2019 0x141c3ce50
+void NiLightRadiusController::LoadBinary(NiStream& arStream)
 {
-    FUN_141c56420();
-    return;
+    NiFloatInterpController::LoadBinary(arStream);
 }
-}   // namespace f4m_141c3ce50
 
 // @f4 0x141c3ce60
-namespace f4m_141c3ce60 {
-void FUN_141c56430();
-
-void FUN_141c3ce60(void)
+// src: PC_PDB_2019 0x141c3ce60
+void NiLightRadiusController::LinkObject(NiStream& arStream)
 {
-    FUN_141c56430();
-    return;
+    NiFloatInterpController::LinkObject(arStream);
 }
-}   // namespace f4m_141c3ce60
 
 // @f4 0x141c3ce70
-namespace f4m_141c3ce70 {
-void FUN_141c56440();
-
-void FUN_141c3ce70(void)
+// src: PC_PDB_2019 0x141c3ce70
+bool NiLightRadiusController::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141c56440();
-    return;
+    return NiFloatInterpController::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141c3ce70
 
 // @f4 0x141c3ce80
-namespace f4m_141c3ce80 {
-void FUN_141c56450();
-
-void FUN_141c3ce80(void)
+// src: PC_PDB_2019 0x141c3ce80
+void NiLightRadiusController::SaveBinary(NiStream& arStream)
 {
-    FUN_141c56450();
-    return;
+    NiFloatInterpController::SaveBinary(arStream);
 }
-}   // namespace f4m_141c3ce80
 
 // @f4 0x141c3ce90
-namespace f4m_141c3ce90 {
-void FUN_141c56460();
-
-void FUN_141c3ce90(void)
+// src: PC_PDB_2019 0x141c3ce90
+bool NiLightRadiusController::IsEqual(NiObject* apObject)
 {
-    FUN_141c56460();
-    return;
+    return NiFloatInterpController::IsEqual(apObject);
 }
-}   // namespace f4m_141c3ce90
 
 // @f4 0x141c3cea0
 namespace f4m_141c3cea0 {

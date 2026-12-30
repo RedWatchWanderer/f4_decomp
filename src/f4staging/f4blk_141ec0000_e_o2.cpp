@@ -1992,21 +1992,33 @@ void* FUN_141eced10(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141eced60
 namespace f4m_141eced60 {
-struct Object;
+class hkbContext;
 
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x68];
-    int m68; // +0x68
-    unsigned char m6c; // +0x6c
+public:
+    char m_bool;   // 0x0
 };
 
-unsigned char FUN_141ecf050(Object*);
-
-void FUN_141eced60(Object* apArg1)
+class hkbDelayedModifier
 {
-    apArg1->m68 = 0;
-    apArg1->m6c = FUN_141ecf050(apArg1);
+public:
+    virtual ~hkbDelayedModifier();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
+protected:
+    bool isChildActive() const;
+
+public:
+    char pad08[0x60];
+    float m_secondsElapsed;   // 0x68
+    hkBool m_isActive;   // 0x6C
+};
+
+// src: PC_PDB_2019 0x141eced60
+void hkbDelayedModifier::activate(const hkbContext& context)
+{
+    m_secondsElapsed = 0;
+    m_isActive.m_bool = isChildActive();
 }
 }   // namespace f4m_141eced60
 

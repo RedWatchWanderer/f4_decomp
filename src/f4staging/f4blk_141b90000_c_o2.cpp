@@ -5,28 +5,22 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <new>
+#include "BSGeometrySegmentData.h"
+#include "NiObject.h"
 
 // @f4 0x141b9c240
-namespace f4m_141b9c240 {
-void FUN_141b94a50();
-
-void FUN_141b9c240(void)
+// src: PC_PDB_2019 0x141b9c240
+void BSGeometrySegmentData::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141b9c240
 
 // @f4 0x141b9c250
-namespace f4m_141b9c250 {
-void FUN_141b94a60();
-
-void FUN_141b9c250(void)
+// src: PC_PDB_2019 0x141b9c250
+bool BSGeometrySegmentData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141b9c250
 
 // @f4 0x141b9c260
 namespace f4m_141b9c260 {
@@ -136,15 +130,11 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 }   // namespace f4m_141b9c260
 
 // @f4 0x141b9c3d0
-namespace f4m_141b9c3d0 {
-void FUN_141b94a90();
-
-void FUN_141b9c3d0(void)
+// src: PC_PDB_2019 0x141b9c3d0
+bool BSGeometrySegmentData::IsEqual(NiObject* pkObject)
 {
-    FUN_141b94a90();
-    return;
+    return NiObject::IsEqual(pkObject);
 }
-}   // namespace f4m_141b9c3d0
 
 // @f4 0x141b9c4b0
 namespace f4m_141b9c4b0 {

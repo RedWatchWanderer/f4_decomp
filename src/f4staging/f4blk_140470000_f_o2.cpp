@@ -689,12 +689,19 @@ float GetActorWidthOrRefDiameter(const TESObjectREFR* reference)
 
 // @f4 0x14047fb10
 namespace f4m_14047fb10 {
-void FUN_1404083d0();
-
-void FUN_14047fb10(void)
+class TESObjectREFR
 {
-    FUN_1404083d0();
-    return;
+public:
+    float GetModelBoundHeight() const;
+    virtual float GetActorHeightOrRefBound() const;   // slot 104 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14047fb10
+float TESObjectREFR::GetActorHeightOrRefBound() const
+{
+    return GetModelBoundHeight();
 }
 }   // namespace f4m_14047fb10
 

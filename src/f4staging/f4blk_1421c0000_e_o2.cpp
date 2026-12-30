@@ -3,6 +3,13 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
+#include "Scaleform_Render_BlendState.h"
+#include "Scaleform_Render_FilterState.h"
+#include "Scaleform_Render_MaskNodeState.h"
+#include "Scaleform_Render_OrigNodeBoundsState.h"
+#include "Scaleform_Render_ProjectionMatrix3DState.h"
+#include "Scaleform_Render_StateType.h"
+#include "Scaleform_Render_UserDataState.h"
 
 // @f4 0x1421ce100
 namespace f4m_1421ce100 {
@@ -70,50 +77,59 @@ uint32_t FUN_1421ce160(const uint64_t* holder)
 }   // namespace f4m_1421ce160
 
 // @f4 0x1421ce170
-namespace f4m_1421ce170 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1421ce170()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421ce170
+StateType BlendState::GetType_Static()
 {
-    return 1;
+    return State_BlendMode;
 }
-}   // namespace f4m_1421ce170
+}
+}
 
 // @f4 0x1421ce180
-namespace f4m_1421ce180 {
-// src: RTTI, NiColorInterpolator, virtual function slot 63.
-int FUN_1421ce180()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421ce180
+StateType FilterState::GetType_Static()
 {
-    return 3;
+    return State_Filter;
 }
-}   // namespace f4m_1421ce180
+}
+}
 
 // @f4 0x1421ce190
-namespace f4m_1421ce190 {
-// Fixed result: always reports four.
-int FUN_1421ce190()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421ce190
+StateType MaskNodeState::GetType_Static()
 {
-    return 4;
+    return State_MaskNode;
 }
-}   // namespace f4m_1421ce190
+}
+}
 
 // @f4 0x1421ce1a0
-namespace f4m_1421ce1a0 {
-// Returns the immutable state-type discriminator for the scale-9 state.
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x1421ce1a0
-int FUN_1421ce1a0()
+StateType OrigNodeBoundsState::GetType_Static()
 {
-    return 10;
+    return State_OrigNodeBounds;
 }
-}   // namespace f4m_1421ce1a0
+}
+}
 
 // @f4 0x1421ce1b0
-namespace f4m_1421ce1b0 {
-// Returns the static StateType for ProjectionMatrix3DState.
-int FUN_1421ce1b0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421ce1b0
+StateType ProjectionMatrix3DState::GetType_Static()
 {
-    return 6;
+    return State_ProjectionMatrix3D;
 }
-}   // namespace f4m_1421ce1b0
+}
+}
 
 // @f4 0x1421ce1c0
 namespace f4m_1421ce1c0 {
@@ -126,21 +142,15 @@ StateType ViewMatrix3DState::GetType_Static() { return ViewMatrix3D; }
 }   // namespace f4m_1421ce1c0
 
 // @f4 0x1421ce1d0
-namespace f4m_1421ce1d0 {
-// src: PC_PDB_2019 0x1421ce1d0
 namespace Scaleform {
 namespace Render {
-enum StateType {
-    StateType_None = 0
-};
-} // namespace Render
-} // namespace Scaleform
-
-Scaleform::Render::StateType FUN_1421ce1d0()
+// src: PC_PDB_2019 0x1421ce1d0
+StateType UserDataState::GetType_Static()
 {
-    return (Scaleform::Render::StateType)7;
+    return (StateType)7;
 }
-}   // namespace f4m_1421ce1d0
+}
+}
 
 // @f4 0x1421ce1e0
 namespace f4m_1421ce1e0 {

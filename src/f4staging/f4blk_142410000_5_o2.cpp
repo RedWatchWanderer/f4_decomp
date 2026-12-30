@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_AS3_Classes_fl_gfx_Extensions.h"
 
 // @f4 0x142415070
 namespace f4m_142415070 {
@@ -708,12 +709,21 @@ extern "C" void FUN_142415740(void* unused, uint8_t* out, Holder* holder)
 }   // namespace f4m_142415740
 
 // @f4 0x142415760
-namespace f4m_142415760 {
-void FUN_142415760(void*, unsigned char* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_gfx {
+// src: PC_PDB_2019 0x142415760
+void Extensions::isScaleformGet(bool& result)
 {
-    *result = 1;
+    result = 1;
 }
-}   // namespace f4m_142415760
+}
+}
+}
+}
+}
 
 // @f4 0x142415ac0
 namespace f4m_142415ac0 {

@@ -352,9 +352,16 @@ void FUN_140dc44f0(char* arg0)
 
 // @f4 0x140dc47e0
 namespace f4m_140dc47e0 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+protected:
+    virtual bool ShouldSaveAnimationOnUnloading() const;   // slot 156 in the game
+};
 
-bool FUN_140dc47e0(const Actor*)
+// src: PC_PDB_2019 0x140dc47e0
+bool Actor::ShouldSaveAnimationOnUnloading() const
 {
     return false;
 }
@@ -683,8 +690,18 @@ bool FUN_140dc4940(Actor *actor, unsigned char action, void *result)
 
 // @f4 0x140dc49b0
 namespace f4m_140dc49b0 {
-// Does nothing (an empty override or callback).
-void FUN_140dc49b0()
+class MovementMessageNewPath;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+protected:
+    virtual void ValidateNewPath(const MovementMessageNewPath&);   // slot 306 in the game
+};
+
+// src: PC_PDB_2019 0x140dc49b0
+void Actor::ValidateNewPath(const MovementMessageNewPath&)
 {
 }
 }   // namespace f4m_140dc49b0

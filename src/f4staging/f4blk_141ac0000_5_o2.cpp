@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkTrackerLayoutCalculator.h"
+#include "hkTrackerPadSpuLayoutHandler.h"
+#include "hkTrackerQueueLayoutHandler.h"
+#include "hkTrackerStringPtrLayoutHandler.h"
+#include "hkTrackerTypeTreeNode.h"
 
 // @f4 0x141ac5340
 namespace f4m_141ac5340 {
@@ -78,14 +83,11 @@ void* FUN_141ac53a0(void* apArg1, void* apArg2)
 }   // namespace f4m_141ac53a0
 
 // @f4 0x141ac5500
-namespace f4m_141ac5500 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_141ac5500()
+// src: PC_PDB_2019 0x141ac5500
+unsigned __int64 hkTrackerStringPtrLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }
-}   // namespace f4m_141ac5500
 
 // @f4 0x141ac5510
 namespace f4m_141ac5510 {
@@ -166,14 +168,11 @@ void hkTrackerQueueLayoutHandler::getReferences(
 }   // namespace f4m_141ac5510
 
 // @f4 0x141ac56c0
-namespace f4m_141ac56c0 {
 // src: PC_PDB_2019 0x141ac56c0
-// hkTrackerQueueLayoutHandler::getSize(hkTrackerTypeTreeNode const*, hkTrackerLayoutCalculator*)
-unsigned __int64 FUN_141ac56c0(const void* node, void* calc)
+unsigned __int64 hkTrackerQueueLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 24;
 }
-}   // namespace f4m_141ac56c0
 
 // @f4 0x141ac56d0
 namespace f4m_141ac56d0 {
@@ -754,35 +753,20 @@ int FUN_141ac5b90(void* apArg1, Object* apArg2)
 }   // namespace f4m_141ac5b90
 
 // @f4 0x141ac5eb0
-namespace f4m_141ac5eb0 {
-struct HkTrackerTypeTreeNode
-{
-    int m_type;                              // 0x00
-    void* m_nameData;                        // 0x08
-    void* m_nameExtra;                       // 0x10
-    int m_dimension;                         // 0x18
-    int m_unknown1C;                         // 0x1c
-    const HkTrackerTypeTreeNode* m_contains; // 0x20
-};
-
-void FUN_141abd0f0(void* apCalc, void* apBlock, const void* apData, const HkTrackerTypeTreeNode* apType, void* apArray);
-
 // src: PC_PDB_2019 0x141ac5eb0
-void FUN_141ac5eb0(void* apThis, void* apBlock, const void* apData, const HkTrackerTypeTreeNode* apType, void* apCalc, void* apArray)
+void hkTrackerPadSpuLayoutHandler::getReferences(
+    hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType,
+    hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>& newBlocks)
 {
-    FUN_141abd0f0(apCalc, apBlock, apData, apType->m_contains, apArray);
+    layoutCalc->getReferencesRecursive(curBlock, curData, curType->m_contains, newBlocks);
 }
-}   // namespace f4m_141ac5eb0
 
 // @f4 0x141ac5ed0
-namespace f4m_141ac5ed0 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_141ac5ed0()
+// src: PC_PDB_2019 0x141ac5ed0
+unsigned __int64 hkTrackerPadSpuLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 8;
 }
-}   // namespace f4m_141ac5ed0
 
 // @f4 0x141ac5ee0
 namespace f4m_141ac5ee0 {

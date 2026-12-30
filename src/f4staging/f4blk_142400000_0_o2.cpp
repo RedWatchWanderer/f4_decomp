@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_ZLibFile.h"
 
 // @f4 0x142400020
 namespace f4m_142400020 {
@@ -232,13 +233,15 @@ bool Object_1424002d0::FUN_1424002d0() const
 }   // namespace f4m_1424002d0
 
 // @f4 0x1424002e0
-namespace f4m_1424002e0 {
-// Always false (a trivial override).
-bool FUN_1424002e0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1424002e0
+bool ZLibFile::IsWritable()
 {
     return false;
 }
-}   // namespace f4m_1424002e0
+}
+}
 
 // @f4 0x1424002f0
 namespace f4m_1424002f0 {
@@ -504,10 +507,15 @@ int Holder_142400570::FUN_142400570()
 }   // namespace f4m_142400570
 
 // @f4 0x142400590
-namespace f4m_142400590 {
-// Returns zero.
-int FUN_142400590() { return 0; }
-}   // namespace f4m_142400590
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142400590
+int ZLibFile::Write(const unsigned char* pbuffer, int numBytes)
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x1424005a0
 namespace f4m_1424005a0 {

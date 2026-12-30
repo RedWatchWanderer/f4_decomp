@@ -2,27 +2,19 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkUuid.h"
+#include "hkbTimerModifier.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
 
 // @f4 0x141ef60e0
-namespace f4m_141ef60e0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141ef60e0
+void hkbTimerModifier::activate(const hkbContext& context)
 {
-    uint8_t pad0[0x70];
-    int m70; // +0x70
-};
-
-
-void FUN_141ef60e0(Object* apArg1)
-{
-    apArg1->m70 = 0;
+    m_secondsElapsed = 0;
 }
-}   // namespace f4m_141ef60e0
 
 // @f4 0x141ef60f0
 namespace f4m_141ef60f0 {
@@ -462,17 +454,36 @@ void FUN_141ef64f0(uint64_t argument1)
 
 // @f4 0x141ef6540
 namespace f4m_141ef6540 {
-struct Object_141ef6540 {
-    char pad00[0xa3];
-    uint8_t flag;
+class hkbContext;
+class hkbGeneratorOutput;
+
+class hkBool
+{
+public:
+    char m_bool;   // 0x0
 };
 
-void FUN_141fd4560(Object_141ef6540* object);
-
-void FUN_141ef6540(Object_141ef6540* object)
+class hkbTransformVectorModifier
 {
-    if (object->flag != 0)
-        FUN_141fd4560(object);
+public:
+    virtual ~hkbTransformVectorModifier();
+    virtual void modify(const hkbContext& context, hkbGeneratorOutput& inOut);   // slot 23 in the game
+
+    char pad08[0x9b];
+    hkBool m_computeOnModify;   // 0xA3
+};
+
+class hkbTransformVectorModifierUtils
+{
+public:
+    static void modifyInternal(hkbTransformVectorModifier& mod);
+};
+
+// src: PC_PDB_2019 0x141ef6540
+void hkbTransformVectorModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
+{
+    if (m_computeOnModify.m_bool != 0)
+        hkbTransformVectorModifierUtils::modifyInternal(*this);
 }
 }   // namespace f4m_141ef6540
 
@@ -1675,14 +1686,14 @@ hkUuid::hkUuid(class hkFinishLoadedObjectFlag)
 }   // namespace f4m_141ef6eb0
 
 // @f4 0x141ef6ec0
-namespace f4m_141ef6ec0 {
-extern unsigned char DAT_1465773b8[];
+class hkUuid;
+extern hkUuid DAT_1465773b8;   // s_nilUuid
 
-void* FUN_141ef6ec0()
+// src: PC_PDB_2019 0x141ef6ec0
+const hkUuid& hkUuid::getNil()
 {
     return DAT_1465773b8;
 }
-}   // namespace f4m_141ef6ec0
 
 // @f4 0x141ef6ed0
 namespace f4m_141ef6ed0 {

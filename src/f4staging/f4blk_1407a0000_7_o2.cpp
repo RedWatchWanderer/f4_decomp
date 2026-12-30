@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSBtoDB_DBTraits.h"
 
 // @f4 0x1407a7210
 namespace f4m_1407a7210 {
@@ -35,13 +36,13 @@ void FUN_1407a7210(void** self) {
 }   // namespace f4m_1407a7210
 
 // @f4 0x1407a7290
-namespace f4m_1407a7290 {
-// Always true (a trivial override).
-bool FUN_1407a7290()
+namespace BGSBtoDB {
+// src: PC_PDB_2019 0x1407a7290
+bool DBTraits::IsReleasable(const BSResource::ID&, BGSDistantObjectBlock* const&)
 {
     return true;
 }
-}   // namespace f4m_1407a7290
+}
 
 // @f4 0x1407a73e0
 namespace f4m_1407a73e0 {

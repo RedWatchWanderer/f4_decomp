@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSShadowLight.h"
 
 // @f4 0x1428c9000
 namespace f4m_1428c9000 {
@@ -809,14 +810,11 @@ void BSShadowLight::RenderShadowMap(ShadowMapData &aData) {
 }   // namespace f4m_1428c9800
 
 // @f4 0x1428c9a90
-namespace f4m_1428c9a90 {
-struct Obj {
-    char m_pad_0x0[0x1dc];
-    unsigned char m_value;
-};
-
-void FUN_1428c9a90(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1428c9a90
+// src: PC_PDB_2019 0x1428c9a90
+void BSShadowLight::SetGodrayEmitter(bool abIsEmitter)
+{
+    bIsGodrayEmitter = abIsEmitter;
+}
 
 // @f4 0x1428c9aa0
 namespace f4m_1428c9aa0 {
@@ -859,24 +857,18 @@ float FUN_1428c9ae0(const void* self)
 }   // namespace f4m_1428c9ae0
 
 // @f4 0x1428c9af0
-namespace f4m_1428c9af0 {
-struct Obj {
-    char m_pad_0x0[0x1e8];
-    int m_value;
-};
-
-void FUN_1428c9af0(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1428c9af0
+// src: PC_PDB_2019 0x1428c9af0
+void BSShadowLight::SetGodrayGridResolution(unsigned int auiGridResolution)
+{
+    uiGodrayGridResolution = auiGridResolution;
+}
 
 // @f4 0x1428c9b00
-namespace f4m_1428c9b00 {
-struct Obj {
-    char m_pad_0x0[0x1e8];
-    int m_value;
-};
-
-int FUN_1428c9b00(Obj* self) { return self->m_value; }
-}   // namespace f4m_1428c9b00
+// src: PC_PDB_2019 0x1428c9b00
+unsigned int BSShadowLight::QGodrayGridResolution() const
+{
+    return uiGodrayGridResolution;
+}
 
 // @f4 0x1428c9b10
 namespace f4m_1428c9b10 {
@@ -1233,21 +1225,16 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::DestructItem
 }   // namespace f4m_1428c9f70
 
 // @f4 0x1428c9fe0
-namespace f4m_1428c9fe0 {
-class BSShadowLight;
-
-bool FUN_1428c9fe0(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428c9fe0
+bool BSShadowLight::GetIsDirectionalLight() const
 {
     return false;
 }
-}   // namespace f4m_1428c9fe0
 
 // @f4 0x1428c9ff0
-namespace f4m_1428c9ff0 {
-class BSShadowLight;
-
-bool FUN_1428c9ff0(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428c9ff0
+bool BSShadowLight::GetIsDualParabolicLight() const
 {
     return false;
 }
-}   // namespace f4m_1428c9ff0
+

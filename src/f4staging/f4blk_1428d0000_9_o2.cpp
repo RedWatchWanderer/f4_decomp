@@ -5,16 +5,14 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "ImageSpaceEffectUpsampleDynamicResolution.h"
 
 // @f4 0x1428d9030
-namespace f4m_1428d9030 {
-class ImageSpaceEffectUpsampleDynamicResolution;
-
-bool FUN_1428d9030(const ImageSpaceEffectUpsampleDynamicResolution*)
+// src: PC_PDB_2019 0x1428d9030
+bool ImageSpaceEffectUpsampleDynamicResolution::IsActive() const
 {
     return false;
 }
-}   // namespace f4m_1428d9030
 
 // @f4 0x1428d9110
 namespace f4m_1428d9110 {

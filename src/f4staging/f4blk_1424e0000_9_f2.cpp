@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint3.h"
 
 // @f4 0x1424e9a20
 namespace f4m_1424e9a20 {
@@ -37,13 +38,13 @@ float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float 
 }   // namespace f4m_1424e9a20
 
 // @f4 0x1424e9fc0
-namespace f4m_1424e9fc0 {
-// Returns the elevation angle of a direction: atan2 of its z against the length of its x/y part.
-float FUN_1424e9fc0(const float* direction)
+namespace MovementUtils {
+// src: PC_PDB_2019 0x1424e9fc0
+float ComputePitchFromVector(const NiPoint3& aVector)
 {
-    return atan2f(direction[2], sqrtf(direction[0] * direction[0] + direction[1] * direction[1]));
+    return atan2f(aVector.z, sqrtf(aVector.x * aVector.x + aVector.y * aVector.y));
 }
-}   // namespace f4m_1424e9fc0
+}
 
 // @f4 0x1424e9ff0
 namespace f4m_1424e9ff0 {

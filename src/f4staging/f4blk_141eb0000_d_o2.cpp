@@ -2,16 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclSimulateOperator.h"
 
 // @f4 0x141ebd500
-namespace f4m_141ebd500 {
-class hclSimulateOperator;
-
-unsigned int FUN_141ebd500(const hclSimulateOperator*)
+// src: PC_PDB_2019 0x141ebd500
+unsigned int hclSimulateOperator::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141ebd500
 
 // @f4 0x141ebd510
 namespace f4m_141ebd510 {
@@ -356,24 +354,19 @@ void FUN_141ebd790(Selector* self, void* target)
 }   // namespace f4m_141ebd790
 
 // @f4 0x141ebd8d0
-namespace f4m_141ebd8d0 {
-class hclSimulateOperator;
-
-int FUN_141ebd8d0(const hclSimulateOperator*)
+// src: PC_PDB_2019 0x141ebd8d0
+unsigned int hclSimulateOperator::_getStepTempMemorySize(const hclWorld* world, const hclClothInstance* clothInstance) const
 {
     return 0;
 }
-}   // namespace f4m_141ebd8d0
 
 // @f4 0x141ebd8e0
-namespace f4m_141ebd8e0 {
-class hclSimulateOperator;
-
-int FUN_141ebd8e0(const hclSimulateOperator*)
+// src: PC_PDB_2019 0x141ebd8e0
+unsigned int hclSimulateOperator::_prepareStepTempMemory(
+    const hclWorld* world, const hclClothInstance* clothInstance, void* stepBuffer) const
 {
     return 0;
 }
-}   // namespace f4m_141ebd8e0
 
 // @f4 0x141ebd8f0
 namespace f4m_141ebd8f0 {

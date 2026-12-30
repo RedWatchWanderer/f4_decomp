@@ -6,6 +6,10 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "DynamicAnimationTaggingGenerator.h"
+#include "hkpRackAndPinionConstraintData.h"
+#include "hkpRotationalConstraintData.h"
+#include "hkpSetLocalRotationsConstraintAtom.h"
 
 // @f4 0x141f77030
 namespace f4m_141f77030 {
@@ -85,13 +89,11 @@ void* FUN_141f77090(void* value)
 }   // namespace f4m_141f77090
 
 // @f4 0x141f770a0
-namespace f4m_141f770a0 {
-// src: reasoned - constant getter
-int FUN_141f770a0()
+// src: PC_PDB_2019 0x141f770a0
+int hkpRackAndPinionConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 0xa0;
 }
-}   // namespace f4m_141f770a0
 
 // @f4 0x141f770b0
 namespace f4m_141f770b0 {
@@ -208,14 +210,11 @@ void* AllocAndConstruct_141f77160(void* arg) {
 }   // namespace f4m_141f77160
 
 // @f4 0x141f771b0
-namespace f4m_141f771b0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
-};
-
-bool FUN_141f771b0(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_141f771b0
+// src: PC_PDB_2019 0x141f771b0
+int DynamicAnimationTaggingGenerator::getMaxNumChildren(int)
+{
+    return m_pDefaultGenerator != NULL;
+}
 
 // @f4 0x141f771d0
 namespace f4m_141f771d0 {
@@ -412,14 +411,11 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
 }   // namespace f4m_141f772f0
 
 // @f4 0x141f773a0
-namespace f4m_141f773a0 {
-class DynamicAnimationTaggingGenerator;
-
-bool FUN_141f773a0(const DynamicAnimationTaggingGenerator*)
+// src: PC_PDB_2019 0x141f773a0
+bool DynamicAnimationTaggingGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_141f773a0
 
 // @f4 0x141f773b0
 namespace f4m_141f773b0 {
@@ -737,26 +733,19 @@ void* DeleteDynamicAnimationTaggingGenerator(void* object, uint32_t flags) {
 }   // namespace f4m_141f77550
 
 // @f4 0x141f77670
-namespace f4m_141f77670 {
-void FUN_1416a3850(void* member, void* value);
-
-// Hands the first value to the member at +0x30 and the second to the member at +0x60 (FUN_1416a3850 each).
-void FUN_141f77670(char* object, void* first, void* second)
+// src: PC_PDB_2019 0x141f77670
+void hkpRotationalConstraintData::setInWorldSpace(const hkQuaternionf& bodyARotation, const hkQuaternionf& bodyBRotation)
 {
-    FUN_1416a3850(object + 0x30, first);
-    FUN_1416a3850(object + 0x60, second);
+    m_atoms.m_rotations.m_rotationA.set(bodyARotation);
+    m_atoms.m_rotations.m_rotationB.set(bodyBRotation);
 }
-}   // namespace f4m_141f77670
 
 // @f4 0x141f776b0
-namespace f4m_141f776b0 {
-// hkpRotationalConstraintData::getType - virtual function slot 4.
-// Returns the constraint data type identifier.
-int FUN_141f776b0()
+// src: PC_PDB_2019 0x141f776b0
+int hkpRotationalConstraintData::getType() const
 {
     return 16;
 }
-}   // namespace f4m_141f776b0
 
 // @f4 0x141f776c0
 namespace f4m_141f776c0 {
@@ -885,16 +874,11 @@ void* Obj_141f77790::FUN_141f77790()
 }   // namespace f4m_141f77790
 
 // @f4 0x141f777a0
-namespace f4m_141f777a0 {
-// hkpRotationalConstraintData::Atoms occupies 128 bytes: a
-// hkpSetLocalRotationsConstraintAtom (112 bytes) followed by a
-// hkpAngConstraintAtom (16 bytes).  getSizeOfAllAtoms reports that total.
-
-int FUN_141f777a0()
+// src: PC_PDB_2019 0x141f777a0
+int hkpRotationalConstraintData::Atoms::getSizeOfAllAtoms() const
 {
     return 128;
 }
-}   // namespace f4m_141f777a0
 
 // @f4 0x141f777b0
 namespace f4m_141f777b0 {

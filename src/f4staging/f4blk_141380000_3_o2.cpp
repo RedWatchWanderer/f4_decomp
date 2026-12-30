@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "GameScript_ObjectBindPolicy.h"
 
 // @f4 0x141383040
 namespace f4m_141383040 {
@@ -764,12 +765,12 @@ bool BSTCommonMessageQueue<DelayFunctorPtr>::TryPush(const DelayFunctorPtr& aMes
 }   // namespace f4m_141383f50
 
 // @f4 0x141383fc0
-namespace f4m_141383fc0 {
-// Does nothing (an empty override or callback).
-void FUN_141383fc0()
+namespace GameScript {
+// src: PC_PDB_2019 0x141383fc0
+void ObjectBindPolicy::WriteExtraInfo(unsigned __int64, const BSScript::IHandleReaderWriter&, BSStorage&) const
 {
 }
-}   // namespace f4m_141383fc0
+}
 
 // @f4 0x141383fd0
 namespace f4m_141383fd0 {

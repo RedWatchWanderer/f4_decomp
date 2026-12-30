@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSScript_SimpleAllocMemoryPagePolicy.h"
 
 // @f4 0x14271d060
 namespace f4m_14271d060 {
@@ -300,29 +301,22 @@ void FUN_14271d310(void* self)
 }   // namespace f4m_14271d310
 
 // @f4 0x14271d330
-namespace f4m_14271d330 {
-// Returns the signed integer in the fourth slot of the block.
-int FUN_14271d330(int* block)
+namespace BSScript {
+// src: PC_PDB_2019 0x14271d330
+unsigned int SimpleAllocMemoryPagePolicy::MaximumPageSize() const
 {
-    return block[3];
+    return uiMaxPageSizeC;
 }
-}   // namespace f4m_14271d330
+}
 
 // @f4 0x14271d340
-namespace f4m_14271d340 {
-struct Obj
+namespace BSScript {
+// src: PC_PDB_2019 0x14271d340
+unsigned int SimpleAllocMemoryPagePolicy::MaximumStackDepth() const
 {
-    void* unk00;
-    void* unk08;
-    int unk10;
-    int value14;
-};
-
-int FUN_14271d340(const Obj* self)
-{
-    return self->value14;
+    return MaxStackDepthC;
 }
-}   // namespace f4m_14271d340
+}
 
 // @f4 0x14271d5a0
 namespace f4m_14271d5a0 {

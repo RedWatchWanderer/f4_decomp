@@ -7,34 +7,22 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSShaderAccumulator.h"
+#include "LocalMapCamera.h"
 
 // @f4 0x1401e1010
-namespace f4m_1401e1010 {
-struct Obj {
-    char m_pad[0xb1];
-    unsigned char m_value;
-};
-
-void FUN_1401e1010(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1401e1010
+// src: PC_PDB_2019 0x1401e1010
+void BSShaderAccumulator::SetZPrePass(bool abZPrePass)
+{
+    bZPrePass = abZPrePass;
+}
 
 // @f4 0x1401e1020
-namespace f4m_1401e1020 {
-// FUN_1401e1020: float setter at offset 0x40.
-// src: reasoned â€” movss setter shape.
-struct Self1401e1020 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    float value;
-};
-void FUN_1401e1020(Self1401e1020* self, float v) { self->value = v; }
-}   // namespace f4m_1401e1020
+// src: PC_PDB_2019 0x1401e1020
+void LocalMapCamera::DefaultState::SetZoom(float afZoom)
+{
+    fZoom = afZoom;
+}
 
 // @f4 0x1401e1030
 namespace f4m_1401e1030 {
@@ -157,14 +145,15 @@ bool HolderStub::FUN_1401e10e0(void **item)
 }   // namespace f4m_1401e10e0
 
 // @f4 0x1401e1120
-namespace f4m_1401e1120 {
-extern unsigned char DAT_1458de820;
+extern bool DAT_1458de820;   // bMiscStatsInitialized
 
-void FUN_1401e1120()
+namespace MiscStatManager {
+// src: PC_PDB_2019 0x1401e1120
+void InitSDM()
 {
-    DAT_1458de820 = 1;
+    DAT_1458de820 = true;
 }
-}   // namespace f4m_1401e1120
+}
 
 // @f4 0x1401e11e0
 namespace f4m_1401e11e0 {

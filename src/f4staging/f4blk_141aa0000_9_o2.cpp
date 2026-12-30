@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkDisplayCone.h"
 
 // @f4 0x141aa9030
 namespace f4m_141aa9030 {
@@ -864,68 +865,25 @@ hkVector4f hkDisplayCone::getAxis()
 }   // namespace f4m_141aa9ca0
 
 // @f4 0x141aa9cc0
-namespace f4m_141aa9cc0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141aa9cc0
+float hkDisplayCone::getHeight()
 {
-    uint8_t pad0[0x98];
-    float m98; // +0x98
-};
-
-
-float FUN_141aa9cc0(Object* apArg1)
-{
-    return apArg1->m98;
+    return m_coneHeight;
 }
-}   // namespace f4m_141aa9cc0
 
 // @f4 0x141aa9cd0
-namespace f4m_141aa9cd0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141aa9cd0
+float hkDisplayCone::getAngle()
 {
-    uint8_t pad0[0x94];
-    float m94; // +0x94
-};
-
-
-float FUN_141aa9cd0(Object* apArg1)
-{
-    return apArg1->m94;
+    return m_coneAngle;
 }
-}   // namespace f4m_141aa9cd0
 
 // @f4 0x141aa9ce0
-namespace f4m_141aa9ce0 {
-struct Record_141aa9ce0
+// src: PC_PDB_2019 0x141aa9ce0
+int hkDisplayCone::getNumSegments()
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    int value;
-};
-int FUN_141aa9ce0(const Record_141aa9ce0* record)
-{
-    return record->value;
+    return m_numSegments;
 }
-}   // namespace f4m_141aa9ce0
 
 // @f4 0x141aa9ef0
 namespace f4m_141aa9ef0 {

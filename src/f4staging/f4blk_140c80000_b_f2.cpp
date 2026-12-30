@@ -7,10 +7,11 @@
 namespace f4m_140c8b680 {
 // addr: 0x140c8b680
 // src: PC_PDB_2019 0x140c8b680
-// src: public symbol name, PC_PDB_2019 0x140c8b680
 // ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier
 
-class ActiveEffect_140c8b680
+class ActorValueInfo;
+
+class ActiveEffect
 {
 public:
     virtual void v00();
@@ -39,24 +40,26 @@ public:
     virtual void v23();
     virtual void v24();
     virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual bool IsCustomSkillUse();
 
     // ActiveEffect::GetMagnitude
-    float FUN_140c4eb90() const;
+    float GetMagnitude() const;
 
     char pad08[0x90];
 };
 
-class ValueModifierEffect_140c8b680 : public ActiveEffect_140c8b680
+class ValueModifierEffect : public ActiveEffect
 {
 public:
-    const void* pWhichActorValue;
+    const ActorValueInfo *pWhichActorValue;
     float fLastAVDelta;
 
-    float FUN_140c8b680(float afSecondsElapsed);
+protected:
+    virtual float GetCustomSkillUseMagnitudeMultiplier(float afSecondsElapsed) const; // slot 26
+
+public:
+    virtual void v27();
+    virtual void v28();
+    virtual bool ShouldModifyOnUpdate() const; // slot 29
 };
 
 static inline float ClampF(float v, float lo, float hi)
@@ -68,17 +71,18 @@ static inline float ClampF(float v, float lo, float hi)
     return lo;
 }
 
-float ValueModifierEffect_140c8b680::FUN_140c8b680(float afSecondsElapsed)
+// src: PC_PDB_2019 0x140c8b680
+float ValueModifierEffect::GetCustomSkillUseMagnitudeMultiplier(float afSecondsElapsed) const
 {
     float result = 0.0f;
     if (fLastAVDelta != 0.0f)
     {
-        float magnitude = FUN_140c4eb90();
-        if (IsCustomSkillUse())
-            magnitude *= afSecondsElapsed;
+        float fmagnitudeBasis = GetMagnitude();
+        if (ShouldModifyOnUpdate())
+            fmagnitudeBasis *= afSecondsElapsed;
 
-        if (magnitude != 0.0f)
-            result = ClampF(fabsf(fLastAVDelta / magnitude), 0.0f, 1.0f);
+        if (fmagnitudeBasis != 0.0f)
+            result = ClampF(fabsf(fLastAVDelta / fmagnitudeBasis), 0.0f, 1.0f);
         else
             result = 1.0f;
     }

@@ -5,6 +5,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
+#include "hknpStreamContactJacobian.h"
+#include "hknpStreamContactJacobianUtil.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -671,13 +673,11 @@ void* FUN_1416b2b50(char* object, int index)
 }   // namespace f4m_1416b2b50
 
 // @f4 0x1416b2b70
-namespace f4m_1416b2b70 {
-// src: reasoned - constant getter
-int FUN_1416b2b70()
+// src: PC_PDB_2019 0x1416b2b70
+int hknpStreamContactJacobianUtil::getPointEffMassStride()
 {
     return 0x20;
 }
-}   // namespace f4m_1416b2b70
 
 // @f4 0x1416b2b80
 namespace f4m_1416b2b80 {
@@ -737,17 +737,11 @@ void FUN_1416b2ba0(Object* apArg1, float apArg2, float apArg3)
 }   // namespace f4m_1416b2ba0
 
 // @f4 0x1416b2c10
-namespace f4m_1416b2c10 {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
-};
-
-void FUN_1416b2c10(UnkObject* self) {
-    self->unk05 = 3;
+// src: PC_PDB_2019 0x1416b2c10
+void hknpStreamContactJacobianUtil::disableContact(hknpStreamContactJacobian* jh)
+{
+    jh->m_manifoldType = 3;
 }
-}   // namespace f4m_1416b2c10
 
 // @f4 0x1416b2c20
 namespace f4m_1416b2c20 {

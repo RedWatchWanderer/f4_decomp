@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_LoadProcess.h"
+#include "Scaleform_GFx_SpriteDef.h"
+#include "Scaleform_GFx_TimelineSnapshot.h"
 
 // @f4 0x1423150b0
 namespace f4m_1423150b0 {
@@ -1168,25 +1171,26 @@ int64_t FUN_1423157f0(Object* object)
 }   // namespace f4m_1423157f0
 
 // @f4 0x142315890
-namespace f4m_142315890 {
-// Always false (a trivial override).
-bool FUN_142315890()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142315890
+bool SpriteDef::DefPointTestLocal(Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const
 {
     return false;
 }
-}   // namespace f4m_142315890
+}
+}
 
 // @f4 0x1423158a0
-namespace f4m_1423158a0 {
-struct Obj_1423158a0 {
-    char pad[0x14];
-    int value;
-};
-
-int FUN_1423158a0(int x, const Obj_1423158a0* o) {
-    return x < o->value;
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1423158a0
+int TimelineSnapshot::DepthLess(int depth, const TimelineSnapshot::SnapshotElement* pse)
+{
+    return depth < pse->Depth;
 }
-}   // namespace f4m_1423158a0
+}
+}
 
 // @f4 0x1423158b0
 namespace f4m_1423158b0 {
@@ -1197,25 +1201,16 @@ void FUN_1423158b0()
 }   // namespace f4m_1423158b0
 
 // @f4 0x1423158c0
-namespace f4m_1423158c0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1423158c0
+void LoadProcess::EnterSpriteDef(TimelineIODef* psprite)
 {
-	char pad00[0x3b8];
-	unsigned int u3b8;
-	char pad3bc[0x4];
-	unsigned __int64 u3c0;
-};
-
-
-
-void FUN_1423158c0(Object* apThis, unsigned __int64 auiArg1)
-{
-	apThis->u3b8 = 1;
-	apThis->u3c0 = auiArg1;
+    LoadState = LoadProcess::LS_LoadingSprite;
+    pTimelineDef = psprite;
 }
-}   // namespace f4m_1423158c0
+}
+}
 
 // @f4 0x1423158e0
 namespace f4m_1423158e0 {

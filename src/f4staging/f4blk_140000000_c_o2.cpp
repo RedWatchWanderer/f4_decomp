@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSAIWorldLocationRefRadius.h"
 
 // @f4 0x14000c140
 namespace f4m_14000c140 {
@@ -163,16 +164,11 @@ void* FUN_14000c400(void* object, uint32_t flags)
 }   // namespace f4m_14000c400
 
 // @f4 0x14000c470
-namespace f4m_14000c470 {
-// FUN_14000c470: float getter at offset 0xc.
-// src: reasoned â€” movss getter shape.
-struct Self14000c470 {
-    void* f00;
-    int   f08;
-    float value;
-};
-float FUN_14000c470(Self14000c470* self) { return self->value; }
-}   // namespace f4m_14000c470
+// src: PC_PDB_2019 0x14000c470
+float BGSAIWorldLocationRefRadius::GetRadius() const
+{
+    return fRadius;
+}
 
 // @f4 0x14000c480
 namespace f4m_14000c480 {

@@ -10,6 +10,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSDynamicLines.h"
+#include "BSGeometry.h"
+#include "BSLines.h"
 
 // @f4 0x142976030
 namespace f4m_142976030 {
@@ -446,14 +449,11 @@ const NiRTTI* BSLines::GetRTTI() const
 }   // namespace f4m_1429767f0
 
 // @f4 0x142976800
-namespace f4m_142976800 {
-class BSLines;
-
-BSLines* FUN_142976800(BSLines* self)
+// src: PC_PDB_2019 0x142976800
+BSLines* BSLines::IsLinesGeom()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_142976800
 
 // @f4 0x142976910
 namespace f4m_142976910 {
@@ -598,26 +598,18 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 }   // namespace f4m_1429769f0
 
 // @f4 0x142976af0
-namespace f4m_142976af0 {
-void FUN_141bb09f0();
-
-void FUN_142976af0(void)
+// src: PC_PDB_2019 0x142976af0
+void BSDynamicLines::LinkObject(NiStream& kStream)
 {
-    FUN_141bb09f0();
-    return;
+    BSGeometry::LinkObject(kStream);
 }
-}   // namespace f4m_142976af0
 
 // @f4 0x142976b00
-namespace f4m_142976b00 {
-void FUN_141bb0aa0();
-
-void FUN_142976b00(void)
+// src: PC_PDB_2019 0x142976b00
+bool BSDynamicLines::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141bb0aa0();
-    return;
+    return BSGeometry::RegisterStreamables(kStream);
 }
-}   // namespace f4m_142976b00
 
 // @f4 0x142976b10
 namespace f4m_142976b10 {
@@ -665,14 +657,11 @@ void BSDynamicLines::FUN_142976b10(ObjectStream* stream)
 }   // namespace f4m_142976b10
 
 // @f4 0x142976b60
-namespace f4m_142976b60 {
-class BSDynamicLines;
-
-bool FUN_142976b60(const BSDynamicLines*)
+// src: PC_PDB_2019 0x142976b60
+bool BSDynamicLines::IsEqual(NiObject* pkObject)
 {
     return false;
 }
-}   // namespace f4m_142976b60
 
 // @f4 0x142976c50
 namespace f4m_142976c50 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclGatherSomeVerticesOperator.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -303,14 +304,11 @@ void* FUN_141e267b0(Object* apArg1)
 }   // namespace f4m_141e267b0
 
 // @f4 0x141e26830
-namespace f4m_141e26830 {
-class hclGatherSomeVerticesOperator;
-
-unsigned int FUN_141e26830(const hclGatherSomeVerticesOperator*)
+// src: PC_PDB_2019 0x141e26830
+unsigned int hclGatherSomeVerticesOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e26830
 
 // @f4 0x141e26840
 namespace f4m_141e26840 {
@@ -374,14 +372,10 @@ void hclGatherSomeVerticesOperator::FUN_141e26850(hclBufferUsageTracker& tracker
 }   // namespace f4m_141e26850
 
 // @f4 0x141e26910
-namespace f4m_141e26910 {
-class hclGatherSomeVerticesOperator;
-
-// src: RTTI (slot 8 of hclGatherSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e26910(hclGatherSomeVerticesOperator* object)
+// src: PC_PDB_2019 0x141e26910
+void hclGatherSomeVerticesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141e26910
 
 // @f4 0x141e26920
 namespace f4m_141e26920 {

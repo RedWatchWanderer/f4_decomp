@@ -4,14 +4,18 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <math.h>
+#include "Scaleform_Render_DICommand_Threshold.h"
+#include "Scaleform_Render_Renderer2D.h"
 
 // @f4 0x1423fb300
-namespace f4m_1423fb300 {
-// Does nothing (an empty override or callback).
-void FUN_1423fb300()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423fb300
+void DICommand_Threshold::ExecuteHWCopyAction(DICommandContext&, Texture**, Matrix2x4<float> const*) const
 {
 }
-}   // namespace f4m_1423fb300
+}
+}
 
 // @f4 0x1423fb310
 namespace f4m_1423fb310 {
@@ -245,17 +249,15 @@ void DICommand_CopyPixels::ExecuteHWGetImages( DrawableImage** images, Size<floa
 }   // namespace f4m_1423fb360
 
 // @f4 0x1423fb3d0
-namespace f4m_1423fb3d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_1423fb3d0(UnkObject* self) {
-    return self->unk10;
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423fb3d0
+Renderer2DImpl* Renderer2D::GetImpl() const
+{
+    return pImpl;
 }
-}   // namespace f4m_1423fb3d0
+}
+}
 
 // @f4 0x1423fb3e0
 namespace f4m_1423fb3e0 {

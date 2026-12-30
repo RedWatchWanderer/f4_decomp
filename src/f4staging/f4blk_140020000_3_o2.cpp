@@ -4,6 +4,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSCRC32_ForceCaseMode.h"
+#include "MovementParameters.h"
 
 // @f4 0x140023030
 namespace f4m_140023030 {
@@ -239,20 +241,21 @@ NiPoint3 BSNavmesh::GetCenter(uint16_t ausTriangle) const
 }   // namespace f4m_1400232b0
 
 // @f4 0x140023350
-namespace f4m_140023350 {
 extern uint32_t DAT_1458ceaf0;
 
-void FUN_141b10470(uint32_t* value, const char* name, uint32_t flags, uint32_t reserved);
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
 
-uint32_t FUN_140023350()
+// src: PC_PDB_2019 0x140023350
+unsigned int MovementParameters::GetClassType()
 {
     if (DAT_1458ceaf0 == 0)
     {
-        FUN_141b10470(&DAT_1458ceaf0, "MovementParameters", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1458ceaf0, "MovementParameters", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1458ceaf0;
 }
-}   // namespace f4m_140023350
 
 // @f4 0x1400233e0
 namespace f4m_1400233e0 {
@@ -275,16 +278,11 @@ uint32_t* FUN_Unknown(uint32_t* out, const void* object)
 }   // namespace f4m_1400233e0
 
 // @f4 0x140023420
-namespace f4m_140023420 {
-// FUN_140023420: float getter at offset 0x24.
-// src: reasoned â€” movss getter shape.
-struct Self140023420 {
-    void* f00; void* f08; void* f10; void* f18;
-    int   f20;
-    float value;
-};
-float FUN_140023420(Self140023420* self) { return self->value; }
-}   // namespace f4m_140023420
+// src: PC_PDB_2019 0x140023420
+float MovementParameters::GetDeceleration() const
+{
+    return fDeceleration;
+}
 
 // @f4 0x140023430
 namespace f4m_140023430 {
@@ -394,20 +392,20 @@ bool IsBitSet(FlagHolder* self, uint32_t bit)
 
 // @f4 0x1400234c0
 namespace f4m_1400234c0 {
-// Object read by this accessor: the word of interest sits at 0x14.
-struct Source14
+class TESForm
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+public:
+    virtual ~TESForm();
+    unsigned int GetFormID() const;
+
+    char pad08[0xc];
+    unsigned int iFormID;   // 0x14
 };
 
-uint32_t FUN_1400234c0(Source14* self)
+// src: PC_PDB_2019 0x1400234c0
+unsigned int TESForm::GetFormID() const
 {
-    return self->unk14;
+    return iFormID;
 }
 }   // namespace f4m_1400234c0
 

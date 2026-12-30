@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpMalleableConstraintData.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -427,10 +428,11 @@ void* FUN_141f93490(Object* apArg1)
 }   // namespace f4m_141f93490
 
 // @f4 0x141f93510
-namespace f4m_141f93510 {
-struct Record_141f93510 { unsigned int prefix[15]; float value; };
-void FUN_141f93510(Record_141f93510* record, float value) { record->value = value; }
-}   // namespace f4m_141f93510
+// src: PC_PDB_2019 0x141f93510
+void hknpMalleableConstraintData::setStrength(float tau)
+{
+    m_strength = tau;
+}
 
 // @f4 0x141f93520
 namespace f4m_141f93520 {
@@ -459,15 +461,11 @@ float hknpMalleableConstraintData::getStrength() const {
 }   // namespace f4m_141f93520
 
 // @f4 0x141f93530
-namespace f4m_141f93530 {
-// hknpMalleableConstraintData::getType - virtual function slot 4.
-// Returns the constraint data type identifier (hknpConstraintDataTypes enum value).
 // src: PC_PDB_2019 0x141f93530
-int FUN_141f93530()
+int hknpMalleableConstraintData::getType() const
 {
     return 13;
 }
-}   // namespace f4m_141f93530
 
 // @f4 0x141f93540
 namespace f4m_141f93540 {

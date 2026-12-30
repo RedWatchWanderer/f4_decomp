@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpVehicleDefaultAerodynamics.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -436,23 +437,11 @@ float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) co
 }   // namespace f4m_141f959f0
 
 // @f4 0x141f95a30
-namespace f4m_141f95a30 {
 // src: PC_PDB_2019 0x141f95a30
-
-struct RatioSource
+float hknpVehicleDefaultAerodynamics::calcAerodynamicLift(float forwardVelocity) const
 {
-    unsigned char m_state[0x10];
-    float m_a;
-    float m_b;
-    unsigned char m_gap[4];
-    float m_c;
-};
-
-float FUN_141f95a30(const RatioSource* self, float x)
-{
-    return self->m_a * 0.5f * self->m_c * self->m_b * x * x;
+    return m_airDensity * 0.5f * m_liftCoefficient * m_frontalArea * forwardVelocity * forwardVelocity;
 }
-}   // namespace f4m_141f95a30
 
 // @f4 0x141f95a50
 namespace f4m_141f95a50 {

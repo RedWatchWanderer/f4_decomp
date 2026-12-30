@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142220000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_Event.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_IMEEvent.h"
+#include "Scaleform_GFx_AS3_Instances_fl_events_TimerEvent.h"
 
 
 // @f4 0x142226010
@@ -212,13 +215,20 @@ __int64 FUN_142226360(__int64 obj, __int64 value)
 }   // namespace f4m_142226360
 
 // @f4 0x1422264e0
-namespace f4m_1422264e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1422264e0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+// src: PC_PDB_2019 0x1422264e0
+void IMEEvent::clone(Scaleform::GFx::AS3::SPtr<Event>& result)
 {
 }
-}   // namespace f4m_1422264e0
+}
+}
+}
+}
+}
 
 // @f4 0x142226a20
 namespace f4m_142226a20 {
@@ -331,16 +341,21 @@ void* FUN_142226b20(void* apArg1, Object* apArg2)
 }   // namespace f4m_142226b20
 
 // @f4 0x142226b40
-namespace f4m_142226b40 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1422261f0();
-
-void FUN_142226b40(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+// src: PC_PDB_2019 0x142226b40
+void TimerEvent::clone(Scaleform::GFx::AS3::SPtr<Event>& result)
 {
-    FUN_1422261f0();
-    return;
+    Event::clone(result);
 }
-}   // namespace f4m_142226b40
+}
+}
+}
+}
+}
 
 // @f4 0x142226b50
 namespace f4m_142226b50 {

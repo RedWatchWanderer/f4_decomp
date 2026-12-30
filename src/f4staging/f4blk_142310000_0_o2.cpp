@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_Font.h"
 
 // @f4 0x142310270
 namespace f4m_142310270 {
@@ -919,12 +920,14 @@ void Handle_Assign(Handle* destination, Handle* source)
 }   // namespace f4m_142310dc0
 
 // @f4 0x142310e90
-namespace f4m_142310e90 {
-// Does nothing (an empty override or callback).
-void FUN_142310e90()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142310e90
+void Font::SetTextureGlyphData(void*)
 {
 }
-}   // namespace f4m_142310e90
+}
+}
 
 // @f4 0x142310ea0
 namespace f4m_142310ea0 {

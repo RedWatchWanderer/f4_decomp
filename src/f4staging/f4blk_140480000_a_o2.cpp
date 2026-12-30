@@ -243,18 +243,45 @@ void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
 
 // @f4 0x14048a740
 namespace f4m_14048a740 {
-int FUN_141b42170(uint8_t* object);
-
-int FUN_14048a740(uint8_t* object, uint32_t index)
+class BSFixedString
 {
-    switch (index)
+public:
+    unsigned int QLength() const;
+
+    char pad00[0x8];
+};
+
+class TESTexture
+{
+public:
+    virtual ~TESTexture();
+
+    BSFixedString TextureName;   // 0x8
+};
+
+class TESWaterForm
+{
+public:
+    virtual ~TESWaterForm();
+    unsigned int GetNoiseTextureNameLength(unsigned int auiWhich);
+
+    char pad08[0x60];
+    TESTexture NoiseTexture0;   // 0x68
+    TESTexture NoiseTexture1;   // 0x78
+    TESTexture NoiseTexture2;   // 0x88
+};
+
+// src: PC_PDB_2019 0x14048a740
+unsigned int TESWaterForm::GetNoiseTextureNameLength(unsigned int auiWhich)
+{
+    switch (auiWhich)
     {
     case 0:
-        return FUN_141b42170(object + 0x70);
+        return NoiseTexture0.TextureName.QLength();
     case 1:
-        return FUN_141b42170(object + 0x80);
+        return NoiseTexture1.TextureName.QLength();
     case 2:
-        return FUN_141b42170(object + 0x90);
+        return NoiseTexture2.TextureName.QLength();
     }
     return 0;
 }
@@ -262,20 +289,47 @@ int FUN_14048a740(uint8_t* object, uint32_t index)
 
 // @f4 0x14048a780
 namespace f4m_14048a780 {
-int FUN_141b41fe0(uint8_t* object);
-
-int FUN_14048a780(uint8_t* object, uint32_t index)
+class BSFixedString
 {
-    switch (index)
+public:
+    const char* QString() const;
+
+    char pad00[0x8];
+};
+
+class TESTexture
+{
+public:
+    virtual ~TESTexture();
+
+    BSFixedString TextureName;   // 0x8
+};
+
+class TESWaterForm
+{
+public:
+    virtual ~TESWaterForm();
+    const char* GetNoiseTextureName(unsigned int auiWhich);
+
+    char pad08[0x60];
+    TESTexture NoiseTexture0;   // 0x68
+    TESTexture NoiseTexture1;   // 0x78
+    TESTexture NoiseTexture2;   // 0x88
+};
+
+// src: PC_PDB_2019 0x14048a780
+const char* TESWaterForm::GetNoiseTextureName(unsigned int auiWhich)
+{
+    switch (auiWhich)
     {
     case 0:
-        return FUN_141b41fe0(object + 0x70);
+        return NoiseTexture0.TextureName.QString();
     case 1:
-        return FUN_141b41fe0(object + 0x80);
+        return NoiseTexture1.TextureName.QString();
     case 2:
-        return FUN_141b41fe0(object + 0x90);
+        return NoiseTexture2.TextureName.QString();
     }
-    return 0;
+    return NULL;
 }
 }   // namespace f4m_14048a780
 

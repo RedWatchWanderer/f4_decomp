@@ -6,25 +6,22 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "BSGraphics_Renderer.h"
+#include "BSInstanceTriShape.h"
+#include "BSMultiStreamInstanceTriShape.h"
+#include "BSTriShape.h"
 
 // @f4 0x141d0e000
-namespace f4m_141d0e000 {
-struct InstanceBatch;
-struct RenderGeometry
-{
-    uint8_t geometryState[0x160];
-    uint32_t triangleCount;
-    uint16_t vertexCount;
-};
-
-uint32_t FUN_141d0e000(const InstanceBatch*, const RenderGeometry* geometry)
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d0e000
+unsigned int Renderer::UpdateIndexBufferForInstancing(BSMultiStreamInstanceTriShape* apTrishape, unsigned int auiMaxInstances)
 {
     const uint32_t maxIndexCount = UINT16_MAX;
-    const uint32_t indexLimit = maxIndexCount / (geometry->triangleCount * 3);
-    const uint32_t vertexLimit = maxIndexCount / geometry->vertexCount;
+    const uint32_t indexLimit = maxIndexCount / (apTrishape->TriangleCount * 3);
+    const uint32_t vertexLimit = maxIndexCount / apTrishape->VertexCount;
     return vertexLimit < indexLimit ? vertexLimit : indexLimit;
 }
-}   // namespace f4m_141d0e000
+}
 
 // @f4 0x141d0e040
 namespace f4m_141d0e040 {
@@ -1406,12 +1403,12 @@ Node_141d0ec90* Owner_141d0ec90::FUN_141d0ec90(Src_141d0ec90* src, void* unused,
 }   // namespace f4m_141d0ec90
 
 // @f4 0x141d0ed50
-namespace f4m_141d0ed50 {
-// Does nothing (an empty override or callback).
-void FUN_141d0ed50()
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d0ed50
+void Renderer::FinishStreamingTexture(Texture* apTexture)
 {
 }
-}   // namespace f4m_141d0ed50
+}
 
 // @f4 0x141d0ed60
 namespace f4m_141d0ed60 {

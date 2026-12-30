@@ -369,10 +369,27 @@ bool FUN_1400ff360(const void* self, const void* arBaseObjectsA, const NiPoint3*
 
 // @f4 0x1400ff400
 namespace f4m_1400ff400 {
-// Returns zero.
-int FUN_1400ff400()
+template <class T>
+class BSTEventSource;
+enum BSEventNotifyControl { Continue, Stop };
+
+namespace BSResource {
+namespace Archive2 {
+class StreamOpenedEvent;
+}
+}
+
+class TES
 {
-    return 0;
+public:
+    virtual ~TES();
+    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::StreamOpenedEvent& arEvent, BSTEventSource<BSResource::Archive2::StreamOpenedEvent>*);   // slot 1 in the game
+};
+
+// src: PC_PDB_2019 0x1400ff400
+BSEventNotifyControl TES::ProcessEvent(const BSResource::Archive2::StreamOpenedEvent& arEvent, BSTEventSource<BSResource::Archive2::StreamOpenedEvent>*)
+{
+    return Continue;
 }
 }   // namespace f4m_1400ff400
 

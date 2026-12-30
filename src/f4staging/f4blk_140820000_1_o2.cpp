@@ -884,12 +884,18 @@ bool FUN_140821a90(const StateHolder* holder)
 
 // @f4 0x140821ab0
 namespace f4m_140821ab0 {
-void FUN_140821c20();
-
-void FUN_140821ab0(void)
+class SimpleAnimationGraphManagerHolder
 {
-    FUN_140821c20();
-    return;
+protected:
+    void ClearAnimationLoadingTask();
+private:
+    void ClearLoadingTask();
+};
+
+// src: PC_PDB_2019 0x140821ab0
+void SimpleAnimationGraphManagerHolder::ClearAnimationLoadingTask()
+{
+    ClearLoadingTask();
 }
 }   // namespace f4m_140821ab0
 
@@ -1027,8 +1033,16 @@ bool Holder_140821b70::FUN_140821b70(Graph_140821b70** out)
 
 // @f4 0x140821c10
 namespace f4m_140821c10 {
-// Does nothing (an empty override or callback).
-void FUN_140821c10()
+class SimpleAnimationGraphManagerHolder
+{
+protected:
+    virtual ~SimpleAnimationGraphManagerHolder();
+private:
+    virtual void BackgroundTaskFinishedLoading();   // slot 26 in the game
+};
+
+// src: PC_PDB_2019 0x140821c10
+void SimpleAnimationGraphManagerHolder::BackgroundTaskFinishedLoading()
 {
 }
 }   // namespace f4m_140821c10

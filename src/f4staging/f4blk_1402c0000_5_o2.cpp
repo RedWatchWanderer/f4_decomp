@@ -5,6 +5,12 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BGSSaveFormBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
+#include "BGSSceneActionPlayerDialogue.h"
+#include "TESTopic.h"
 
 // @f4 0x1402c5cc0
 namespace f4m_1402c5cc0 {
@@ -102,24 +108,12 @@ void FUN_1402c5d00(TopicLoadData_1402c5d00* data, void* second, Reader* reader)
 }   // namespace f4m_1402c5d00
 
 // @f4 0x1402c5d80
-namespace f4m_1402c5d80 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1402c5d80
+void BGSSceneActionPlayerDialogue::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-	char pad00[0xd8];
-	unsigned __int64 ud8;
-};
-
-void FUN_140d09aa0(unsigned __int64, unsigned __int64, unsigned int);
-void FUN_140597830(Object*, unsigned __int64);
-
-void FUN_1402c5d80(Object* apThis, unsigned __int64 auiArg1)
-{
-	FUN_140d09aa0(auiArg1, apThis->ud8, 0);
-	FUN_140597830(apThis, auiArg1);
+    apSaveGameBuffer->SaveFormID(pTopic, 0);
+    BGSSceneAction::SaveGame(apSaveGameBuffer);
 }
-}   // namespace f4m_1402c5d80
 
 // @f4 0x1402c5dc0
 namespace f4m_1402c5dc0 {

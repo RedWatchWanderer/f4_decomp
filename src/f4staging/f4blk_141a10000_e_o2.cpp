@@ -1158,18 +1158,25 @@ int FUN_141a1e830(Object* apArg1)
 
 // @f4 0x141a1e840
 namespace f4m_141a1e840 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class CompilerReader
 {
-    uint8_t pad0[0x28];
-    int m28; // +0x28
+public:
+    enum StreamState { STREAM_OK, STREAM_END };
+
+    int hasMore() const;
+
+    char pad00[0x28];
+    CompilerReader::StreamState m_streamState;   // 0x28
 };
 
-
-bool FUN_141a1e840(Object* apArg1)
+// src: PC_PDB_2019 0x141a1e840
+int CompilerReader::hasMore() const
 {
-    return (apArg1->m28 == 0);
+    return (m_streamState == CompilerReader::STREAM_OK);
+}
+}
 }
 }   // namespace f4m_141a1e840
 
@@ -1475,18 +1482,23 @@ void* FUN_141a1ecf0(Obj_141a1ecf0* p)
 
 // @f4 0x141a1ed00
 namespace f4m_141a1ed00 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+namespace hks {
+class CompilerLexer
 {
-    uint8_t pad0[0x80];
-    void* m80; // +0x80
+public:
+    const char* getSourceName() const;
+
+    char pad00[0x80];
+    const char* const m_sourceName;   // 0x80
 };
 
-
-void* FUN_141a1ed00(Object* apArg1)
+// src: PC_PDB_2019 0x141a1ed00
+const char* CompilerLexer::getSourceName() const
 {
-    return apArg1->m80;
+    return m_sourceName;
+}
+}
 }
 }   // namespace f4m_141a1ed00
 

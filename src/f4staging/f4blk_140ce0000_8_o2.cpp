@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "ImageSpaceModifierInstance.h"
 
 // @f4 0x140ce8000
 namespace f4m_140ce8000 {
@@ -53,18 +54,11 @@ bool FUN_140ce8000(const Record_140ce8000* record)
 }   // namespace f4m_140ce8000
 
 // @f4 0x140ce8010
-namespace f4m_140ce8010 {
-struct Self140ce8010 {
-    void* f000; void* f008;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x10
-float FUN_140ce8010(Self140ce8010* self)
+// src: PC_PDB_2019 0x140ce8010
+float ImageSpaceModifierInstance::QStrength() const
 {
-    return self->value;
+    return fStrength;
 }
-}   // namespace f4m_140ce8010
 
 // @f4 0x140ce8020
 namespace f4m_140ce8020 {

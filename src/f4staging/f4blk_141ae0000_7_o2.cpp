@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSAudio.h"
 
 // @f4 0x141ae70f0
 namespace f4m_141ae70f0 {
@@ -415,13 +416,10 @@ extern "C" void FUN_141ae7650(RefCounted_14042ddc0* self)
 }   // namespace f4m_141ae7650
 
 // @f4 0x141ae76a0
-namespace f4m_141ae76a0 {
-class BSNullImplAudio;
-
-void FUN_141ae76a0(BSNullImplAudio*)
+// src: PC_PDB_2019 0x141ae76a0
+void BSAudio::ReleaseMonitor(unsigned int)
 {
 }
-}   // namespace f4m_141ae76a0
 
 // @f4 0x141ae76b0
 namespace f4m_141ae76b0 {

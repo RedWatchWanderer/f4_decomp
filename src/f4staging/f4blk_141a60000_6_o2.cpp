@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbProceduralBlenderGenerator.h"
 #include "havok_base.h"
 
 // @f4 0x141a66030
@@ -824,26 +825,18 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
 }   // namespace f4m_141a66660
 
 // @f4 0x141a66780
-namespace f4m_141a66780 {
-void FUN_141a66ba0();
-
-void FUN_141a66780(void)
+// src: PC_PDB_2019 0x141a66780
+void hkbProceduralBlenderGenerator::preUpdate(const hkbContext& context, float timestep)
 {
-    FUN_141a66ba0();
-    return;
+    updateWeights(context);
 }
-}   // namespace f4m_141a66780
 
 // @f4 0x141a66790
-namespace f4m_141a66790 {
-void FUN_141a66b30();
-
-void FUN_141a66790(void)
+// src: PC_PDB_2019 0x141a66790
+void hkbProceduralBlenderGenerator::cleanup()
 {
-    FUN_141a66b30();
-    return;
+    destroyBlender();
 }
-}   // namespace f4m_141a66790
 
 // @f4 0x141a667a0
 namespace f4m_141a667a0 {

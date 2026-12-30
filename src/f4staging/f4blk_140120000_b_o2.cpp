@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSResource_StreamBase.h"
+#include "BSSystemDir.h"
 
 // @f4 0x14012b0f0
 namespace f4m_14012b0f0 {
@@ -35,14 +37,14 @@ bool TESQuest::QRunning() const
 }   // namespace f4m_14012b0f0
 
 // @f4 0x14012b120
-namespace f4m_14012b120 {
-extern uint8_t DAT_142e0f798;
+class BSSystemDir;
+extern const char DAT_142e0f798;   // BSSystemDir::cSep
 
-uint32_t FUN_14012b120()
+// src: PC_PDB_2019 0x14012b120
+char BSSystemDir::QSeparator()
 {
     return DAT_142e0f798;
 }
-}   // namespace f4m_14012b120
 
 // @f4 0x14012b130
 namespace f4m_14012b130 {
@@ -99,16 +101,13 @@ void* FUN_14012b170()
 }   // namespace f4m_14012b170
 
 // @f4 0x14012b180
-namespace f4m_14012b180 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14012b180 {
-    uint8_t unknown0[8];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_14012b180(Owner_14012b180* p) { return p->value; }
-}   // namespace f4m_14012b180
+namespace BSResource {
+// src: PC_PDB_2019 0x14012b180
+unsigned int StreamBase::QTotalSize() const
+{
+    return uiTotalSize;
+}
+}
 
 // @f4 0x14012b190
 namespace f4m_14012b190 {
@@ -277,12 +276,23 @@ void* FUN_14012b280(UnkObject* self) {
 
 // @f4 0x14012b290
 namespace f4m_14012b290 {
-struct Obj {
-    char m_pad_0x0[0x330];
-    void* m_value;
+class TESFaction;
+
+class Actor
+{
+public:
+    virtual ~Actor();
+    TESFaction* QVendorFaction() const;
+
+    char pad08[0x328];
+    TESFaction* pVendorFaction;   // 0x330
 };
 
-void* FUN_14012b290(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14012b290
+TESFaction* Actor::QVendorFaction() const
+{
+    return pVendorFaction;
+}
 }   // namespace f4m_14012b290
 
 // @f4 0x14012b2a0
@@ -313,19 +323,13 @@ uint32_t Flags::FUN_14012b2b0() const
 }   // namespace f4m_14012b2b0
 
 // @f4 0x14012b2c0
-namespace f4m_14012b2c0 {
-struct Record_14012b2c0
+namespace BSResource {
+// src: PC_PDB_2019 0x14012b2c0
+unsigned int StreamBase::QWritable() const
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-};
-unsigned int FUN_14012b2c0(const Record_14012b2c0* record)
-{
-    return record->unk0c & 0x1u;
+    return uiFlags & 0x1u;
 }
-}   // namespace f4m_14012b2c0
+}
 
 // @f4 0x14012b2d0
 namespace f4m_14012b2d0 {

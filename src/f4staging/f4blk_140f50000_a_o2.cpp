@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "SpectatorPackage.h"
 
 // @f4 0x140f5a280
 namespace f4m_140f5a280 {
@@ -328,18 +329,11 @@ uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
 }   // namespace f4m_140f5a570
 
 // @f4 0x140f5a5a0
-namespace f4m_140f5a5a0 {
-struct Self140f5a5a0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0xd8
-float FUN_140f5a5a0(Self140f5a5a0* self)
+// src: PC_PDB_2019 0x140f5a5a0
+float SpectatorPackage::GetEventRadius() const
 {
-    return self->value;
+    return fEventRadius;
 }
-}   // namespace f4m_140f5a5a0
 
 // @f4 0x140f5a5b0
 namespace f4m_140f5a5b0 {

@@ -4,6 +4,10 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSSimpleList.h"
+#include "BSProceduralLightningController.h"
+#include "Main.h"
+#include "Script.h"
+#include "TaskQueueInterface.h"
 
 // @f4 0x140d3a040
 namespace f4m_140d3a040 {
@@ -31,15 +35,11 @@ extern "C" void FUN_140d3a040(void* self)
 }   // namespace f4m_140d3a040
 
 // @f4 0x140d3a090
-namespace f4m_140d3a090 {
-void FUN_141cf62c0();
-
-void FUN_140d3a090(void)
+// src: PC_PDB_2019 0x140d3a090
+void Main::OnIdle_UpdateAnimationsAndEffects()
 {
-    FUN_141cf62c0();
-    return;
+    BSProceduralLightningController::Flush();
 }
-}   // namespace f4m_140d3a090
 
 // @f4 0x140d3a330
 namespace f4m_140d3a330 {
@@ -260,15 +260,14 @@ void Main::OnIdle_UpdateImageSpace(bool abAdvanceTime)
 }   // namespace f4m_140d3a330
 
 // @f4 0x140d3a560
-namespace f4m_140d3a560 {
-extern float DAT_14378e5d0;
-extern void* DAT_145ac64f0;
-void FUN_1404e4d40();
-void FUN_140d57fa0(void*, float, int);
+class TaskQueueInterface;
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+extern float DAT_14378e5d0;   // the value of the setting fTaskQueueBudgetMS
 
-void FUN_140d3a560()
+// src: PC_PDB_2019 0x140d3a560
+void Main::OnIdle_PostThreadsProcess()
 {
-    FUN_1404e4d40();
-    FUN_140d57fa0(DAT_145ac64f0, DAT_14378e5d0 * 0.5f, 8);
+    Script::RunDelayedScriptActionsOnReferences();
+    DAT_145ac64f0->ProcessQueues(DAT_14378e5d0 * 0.5f, 8);
 }
-}   // namespace f4m_140d3a560
+

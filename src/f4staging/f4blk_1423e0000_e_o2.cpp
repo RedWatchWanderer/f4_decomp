@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_Text_Paragraph.h"
 
 // @f4 0x1423ee080
 namespace f4m_1423ee080 {
@@ -967,17 +968,44 @@ void* FUN_1423ee990(Source_1423ee990* source)
 
 // @f4 0x1423ee9f0
 namespace f4m_1423ee9f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+class Paragraph
+{
+public:
+    class TextBuffer
+    {
+    public:
+        wchar_t* pText;   // 0x0
+    };
+
+    Paragraph::TextBuffer Text;   // 0x0
+};
+}
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class CompositionString
+{
+public:
+    virtual ~CompositionString();
+    virtual const wchar_t* GetText() const;   // slot 3 in the game
+
+    char pad08[0x20];
+    Scaleform::Render::Text::Paragraph String;   // 0x28
 };
 
-void* FUN_1423ee9f0(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x1423ee9f0
+const wchar_t* CompositionString::GetText() const
+{
+    return String.Text.pText;
+}
+}
+}
 }
 }   // namespace f4m_1423ee9f0
 
@@ -1467,26 +1495,17 @@ uint32_t Flags::FUN_1423eee60() const
 }   // namespace f4m_1423eee60
 
 // @f4 0x1423eee70
-namespace f4m_1423eee70 {
-// Object whose running count at 0x44 this bumps.
-struct CounterObject {
-    uint64_t unk00;  // 0x00
-    uint64_t unk08;  // 0x08
-    uint64_t unk10;  // 0x10
-    uint64_t unk18;  // 0x18
-    uint64_t unk20;  // 0x20
-    uint64_t unk28;  // 0x28
-    uint64_t unk30;  // 0x30
-    uint64_t unk38;  // 0x38
-    uint32_t unk40;  // 0x40
-    uint16_t count;  // 0x44
-};
-
-void FUN_1423eee70(CounterObject* object)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1423eee70
+void Paragraph::MarkToReformat()
 {
-    object->count++;
+    ModCounter++;
 }
-}   // namespace f4m_1423eee70
+}
+}
+}
 
 // @f4 0x1423eee80
 #pragma push_macro("SF_MAX_UPINT")

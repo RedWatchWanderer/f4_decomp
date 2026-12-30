@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkaMirroredSkeleton.h"
 
 // @f4 0x141987280
 namespace f4m_141987280 {
@@ -59,22 +60,15 @@ void FUN_141987600(hkaMirroredSkeleton_141987600* self, int bone, const hkQuater
 }   // namespace f4m_141987600
 
 // @f4 0x141987620
-namespace f4m_141987620 {
-struct Holder_141987620
-{
-    uint64_t unk00;   
-    uint64_t unk08;   
-    uint64_t unk10;   
-    void* target;     
-};
-
-void FUN_1416550a0(void* target, int index, int count);
-
-void FUN_141987620(Holder_141987620* holder, int index, int count)
-{
-    return FUN_1416550a0(holder->target, index, count + count);
+namespace hkString {
+void memCpy(void* dst, const void* src, int n);
 }
-}   // namespace f4m_141987620
+
+// src: PC_PDB_2019 0x141987620
+void hkaMirroredSkeleton::setPartitionPairMap(const short* partitionPairMap, int numPartitionPairMap)
+{
+    hkString::memCpy(m_partitionPairMap, partitionPairMap, numPartitionPairMap + numPartitionPairMap);
+}
 
 // @f4 0x141987640
 namespace f4m_141987640 {
@@ -95,21 +89,15 @@ void FUN_141987660(int64_t argument1,short argument2,short argument3)
 }   // namespace f4m_141987660
 
 // @f4 0x141987690
-namespace f4m_141987690 {
-struct Holder_141987690
-{
-    uint64_t unk00;   
-    uint64_t unk08;   
-    void* ptr;        
-};
-
-void FUN_1416550a0(void* ptr, int index, int count);
-
-void FUN_141987690(Holder_141987690* holder, int index, int count)
-{
-    FUN_1416550a0(holder->ptr, index, count + count);
+namespace hkString {
+void memCpy(void* dst, const void* src, int n);
 }
-}   // namespace f4m_141987690
+
+// src: PC_PDB_2019 0x141987690
+void hkaMirroredSkeleton::setBonePairMap(const short* bonePairMap, int numBonePairMap)
+{
+    hkString::memCpy(m_bonePairMap, bonePairMap, numBonePairMap + numBonePairMap);
+}
 
 // @f4 0x1419876b0
 namespace f4m_1419876b0 {

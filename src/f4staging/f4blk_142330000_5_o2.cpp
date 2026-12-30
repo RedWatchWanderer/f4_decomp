@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <math.h>
 #include <stdint.h>
+#include "Scaleform_Render_RenderQueueProcessor.h"
+#include "Scaleform_Render_Viewport.h"
 
 // @f4 0x142335090
 namespace f4m_142335090 {
@@ -630,65 +632,46 @@ void Owner_142335870::FUN_142335870(const Values_142335870* source)
 }   // namespace f4m_142335870
 
 // @f4 0x142335890
-namespace f4m_142335890 {
-// Record that stores a 32-bit state word at 0x2c.
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142335890
+void RenderQueueProcessor::SetQueuePrepareFilter(RenderQueueProcessor::QueueProcessFilter qf)
 {
-    void*    unk00;   // 0x00
-    void*    unk08;   // 0x08
-    void*    unk10;   // 0x10
-    void*    unk18;   // 0x18
-    void*    unk20;   // 0x20
-    uint32_t unk28;   // 0x28
-    uint32_t unk2c;   // 0x2c
-};
-
-// Stores the given state word.
-void FUN_142335890(Object* self, uint32_t value)
-{
-    self->unk2c = value;
+    QueuePrepareFilter = qf;
 }
-}   // namespace f4m_142335890
+}
+}
 
 // @f4 0x1423358a0
-namespace f4m_1423358a0 {
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423358a0
+void Viewport::SetStereoViewport(unsigned int display)
 {
-    int32_t unknown000;
-    int32_t unknown004;
-    int32_t unknown008;
-    int32_t unknown00c;
-    int32_t unknown010;
-    int32_t unknown014;
-    uint8_t unknown018[0x10];
-    uint32_t unknown028;
-};
-
-void FUN_1423358a0(Object* object, uint32_t type)
-{
-    switch (object->unknown028 & 0xc0)
+    switch (Flags & 0xc0)
     {
     case 0x40:
-        object->unknown014 >>= 1;
-        object->unknown00c >>= 1;
-        if (type == 2)
+        Height >>= 1;
+        Top >>= 1;
+        if (display == 2)
         {
-            int32_t half = object->unknown004 >> 1;
-            object->unknown00c += half;
+            int32_t half = BufferHeight >> 1;
+            Top += half;
         }
         break;
     case 0x80:
-        object->unknown010 >>= 1;
-        object->unknown008 >>= 1;
-        if (type == 2)
+        Width >>= 1;
+        Left >>= 1;
+        if (display == 2)
         {
-            int32_t half = object->unknown000 >> 1;
-            object->unknown008 += half;
+            int32_t half = BufferWidth >> 1;
+            Left += half;
         }
         break;
     }
 }
-}   // namespace f4m_1423358a0
+}
+}
 
 // @f4 0x1423358e0
 namespace f4m_1423358e0 {
@@ -1139,20 +1122,30 @@ void* FUN_142335c50(Pool_142335c50* self) {
 
 // @f4 0x142335cf0
 namespace f4m_142335cf0 {
-struct Arg1;
+namespace Scaleform {
+namespace Render {
+enum BlendMode : int;
 
-struct Arg1
+class HAL
 {
-	unsigned int u0;
-	unsigned char u4;
-	unsigned char u5;
+public:
+    struct HALBlendState
+    {
+        BlendMode Mode;   // 0x0
+        bool SourceAc;   // 0x4
+        bool ForceAc;   // 0x5
+    };
+
+    void applyBlendMode(BlendMode mode, bool sourceAc, bool forceAc);
+    void applyBlendMode(const HAL::HALBlendState& state);
 };
 
-void FUN_142335d10(unsigned __int64, unsigned int, unsigned int, unsigned int);
-
-void FUN_142335cf0(unsigned __int64 auiArg0, Arg1* apArg1)
+// src: PC_PDB_2019 0x142335cf0
+void HAL::applyBlendMode(const HAL::HALBlendState& state)
 {
-	FUN_142335d10(auiArg0, apArg1->u0, apArg1->u4, apArg1->u5);
+    applyBlendMode(state.Mode, state.SourceAc, state.ForceAc);
+}
+}
 }
 }   // namespace f4m_142335cf0
 

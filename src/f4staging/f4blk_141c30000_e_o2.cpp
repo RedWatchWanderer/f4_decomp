@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "NiInterpolator.h"
+#include "NiLookAtInterpolator.h"
 
 // @f4 0x141c3e0b0
 namespace f4m_141c3e0b0 {
@@ -157,15 +159,11 @@ extern "C" void FUN_141c3e1e0(Cls_141c3e1e0* self, Src_141c3e1e0* src)
 }   // namespace f4m_141c3e1e0
 
 // @f4 0x141c3e2a0
-namespace f4m_141c3e2a0 {
-void FUN_141c2bce0();
-
-void FUN_141c3e2a0(void)
+// src: PC_PDB_2019 0x141c3e2a0
+void NiLookAtInterpolator::LinkObject(NiStream& kStream)
 {
-    FUN_141c2bce0();
-    return;
+    NiInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c3e2a0
 
 // @f4 0x141c3e2b0
 namespace f4m_141c3e2b0 {

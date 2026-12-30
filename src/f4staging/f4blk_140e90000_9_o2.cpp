@@ -108,13 +108,20 @@ extern "C" void FUN_140e99650(Target* owner, int value)
 
 // @f4 0x140e996d0
 namespace f4m_140e996d0 {
-extern unsigned char DAT_145ac7bab;
-void FUN_140e996f0();
+extern bool DAT_145ac7bab;   // bSleepInterruptedS
 
-void FUN_140e996d0()
+class PlayerCharacter
 {
-    DAT_145ac7bab = 1;
-    FUN_140e996f0();
+public:
+    void WakeUp();
+    void InterruptSleep();
+};
+
+// src: PC_PDB_2019 0x140e996d0
+void PlayerCharacter::InterruptSleep()
+{
+    DAT_145ac7bab = true;
+    WakeUp();
 }
 }   // namespace f4m_140e996d0
 

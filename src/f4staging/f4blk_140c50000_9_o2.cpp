@@ -7,116 +7,165 @@
 
 // @f4 0x140c59000
 namespace f4m_140c59000 {
-struct Object;
+class Actor;
+class MagicItem;
+class EffectItem;
 
-struct Object
+namespace MagicSystem { enum SpellType : uint32_t; }
+
+class ActiveEffect
 {
-	void** pVtable;
-	char pad08[0x90];
-	unsigned int u98;
-	unsigned int u9c;
+public:
+    void** pVtable;
+    char pad08[0x90];
+    MagicSystem::SpellType eSpellType;
+    uint32_t eArchetypeID;
+
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+class CureEffect : public ActiveEffect
+{
+public:
+    CureEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, MagicSystem::SpellType aeSpellType);
 };
 
 extern void* DAT_142d2e158[];
-void FUN_140c4e360();
 
-Object* FUN_140c59000(Object* apThis, void*, void*, void*, unsigned int auiArg4)
+// src: PC_PDB_2019 0x140c59000
+CureEffect::CureEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, MagicSystem::SpellType aeSpellType) :
+    ActiveEffect(apCaster, apSpell, apEffect)
 {
-	FUN_140c4e360();
-	apThis->pVtable = DAT_142d2e158;
-	apThis->u9c = 0xffffffff;
-	apThis->u98 = (unsigned int)auiArg4;
-	return apThis;
+    this->pVtable = DAT_142d2e158;
+    this->eArchetypeID = 0xffffffff;
+    this->eSpellType = aeSpellType;
 }
 }   // namespace f4m_140c59000
 
 // @f4 0x140c59040
 namespace f4m_140c59040 {
-struct Object;
+class Actor;
+class MagicItem;
+class EffectItem;
 
-struct Object
+namespace EffectArchetypes { enum ArchetypeID : uint32_t; }
+
+class ActiveEffect
 {
-	void** pVtable;
-	char pad08[0x90];
-	unsigned int u98;
-	unsigned int u9c;
+public:
+    void** pVtable;
+    char pad08[0x90];
+    uint32_t eSpellType;
+    EffectArchetypes::ArchetypeID eArchetypeID;
+
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+class CureEffect : public ActiveEffect
+{
+public:
+    CureEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, EffectArchetypes::ArchetypeID aeArchetype);
 };
 
 extern void* DAT_142d2e158[];
-void FUN_140c4e360();
 
-Object* FUN_140c59040(Object* apThis, void*, void*, void*, unsigned int auiArg4)
+// src: PC_PDB_2019 0x140c59040
+CureEffect::CureEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, EffectArchetypes::ArchetypeID aeArchetype) :
+    ActiveEffect(apCaster, apSpell, apEffect)
 {
-	FUN_140c4e360();
-	apThis->pVtable = DAT_142d2e158;
-	apThis->u98 = 0;
-	apThis->u9c = (unsigned int)auiArg4;
-	return apThis;
+    this->pVtable = DAT_142d2e158;
+    this->eSpellType = 0;
+    this->eArchetypeID = aeArchetype;
 }
 }   // namespace f4m_140c59040
 
 // @f4 0x140c59240
 namespace f4m_140c59240 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
-
-static inline void* HeapAllocate(size_t size) {
-    if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980.Allocate(size, 0, false);
-}
+// src: PC_PDB_2019 0x140c59240
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
-    void Restore() { DAT_146a8c9c0 = old; }
-    uint32_t old;
-};
-
+class Actor;
 class MagicItem;
-class ActiveEffectBase_FUN_140c4e360 {
-public:
-    ActiveEffectBase_FUN_140c4e360(void* caster, void* target, void* effect) throw();
-    virtual void Unk00();
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-};
+class EffectItem;
 
-class CureEffect : public ActiveEffectBase_FUN_140c4e360 {
-public:
-    static void* operator new(size_t size) { return HeapAllocate(size); }
-    static void operator delete(void*) {}
-    CureEffect(void* caster, void* target, void* effect)
-        : ActiveEffectBase_FUN_140c4e360(caster, target, effect), flags98(10), flags9c(0xffffffff) {}
-    virtual ~CureEffect() {}
-    uint32_t flags98;
-    uint32_t flags9c;
-};
-
-CureEffect* FUN_140c59240(void* caster, void* target, void* effect)
+class MemoryManager
 {
-    ContextSave context(0x5c);
-    CureEffect* result = new CureEffect(caster, target, effect);
-    context.Restore();
-    return result;
+public:
+	void UpdateInitState(int32_t* apuiInitFence);
+	void* Allocate(size_t aSize, uint32_t auiAlignment, bool abAlignmentRequired);
+};
+
+extern MemoryManager DAT_1438cc980;
+extern int32_t DAT_1438cce00;
+
+static inline void* HeapAllocate(size_t size) {
+	if (DAT_1438cce00 != 2)
+		DAT_1438cc980.UpdateInitState(&DAT_1438cce00);
+	return DAT_1438cc980.Allocate(size, 0, false);
+}
+
+enum MEM_CONTEXT : int;
+
+struct AutoMemContext {
+	explicit AutoMemContext(uint32_t context) : iOldMemContext((MEM_CONTEXT)DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
+	void Restore() { DAT_146a8c9c0 = (uint32_t)iOldMemContext; }
+	MEM_CONTEXT iOldMemContext;
+};
+
+enum class SpellType : int
+{
+	ADDICTION = 10,
+};
+
+enum class ArchetypeID : int
+{
+	ARCHETYPE_NONE = -1,
+};
+
+class ActiveEffect {
+public:
+	ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) throw();
+	virtual void Unk00();
+	void* unk08;
+	void* unk10;
+	void* unk18;
+	void* unk20;
+	void* unk28;
+	void* unk30;
+	void* unk38;
+	void* unk40;
+	void* unk48;
+	void* unk50;
+	void* unk58;
+	void* unk60;
+	void* unk68;
+	void* unk70;
+	void* unk78;
+	void* unk80;
+	void* unk88;
+	void* unk90;
+};
+
+class CureEffect : public ActiveEffect {
+public:
+	static void* operator new(size_t size) { return HeapAllocate(size); }
+	static void operator delete(void*) {}
+	CureEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+		: ActiveEffect(apCaster, apSpell, apEffect), eSpellType(SpellType::ADDICTION), eArchetypeID(ArchetypeID::ARCHETYPE_NONE) {}
+	virtual ~CureEffect() {}
+	SpellType eSpellType;
+	ArchetypeID eArchetypeID;
+
+	static ActiveEffect* InstantiateCureAddiction(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+ActiveEffect* CureEffect::InstantiateCureAddiction(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+	AutoMemContext tempMemContext34(0x5c);
+	CureEffect* result = new CureEffect(apCaster, apSpell, apEffect);
+	tempMemContext34.Restore();
+	return result;
 }
 }   // namespace f4m_140c59240
 
@@ -128,13 +177,16 @@ namespace f4m_140c59400 {
 
 // Private stand-ins until include/ has the types.
 
+class Actor;
+namespace MagicSystem { enum SpellType : int32_t; }
+namespace EffectArchetypes { enum ArchetypeID : int32_t; }
 
 // src: RTTI (MagicTarget; a base of Actor at +0x110)
 class MagicTarget
 {
 public:
-    void FUN_140c6b5f0(int32_t value);              // dispels by one kind of value
-    void FUN_140c6b820(int32_t value, bool option);   // dispels by another
+    void Dispel(MagicSystem::SpellType aeSpellType);              // dispels by one kind of value
+    void Dispel(EffectArchetypes::ArchetypeID aeID, Actor* apCaster);   // dispels by another
 };
 
 // src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
@@ -144,26 +196,29 @@ public:
     virtual ~ActiveEffect();
 
     unsigned char unknown008[0x50];
-    MagicTarget* target;   // 058
+    MagicTarget* pTarget;   // 058
 };
 
 // src: RTTI (CureEffect)
 class CureEffect : public ActiveEffect
 {
 public:
-    void FUN_140c59400();
+protected:
+    virtual void Start();
 
+public:
     unsigned char unknown060[0x38];
-    int32_t unknown098;   // 098
-    int32_t unknown09C;   // 09C
+    MagicSystem::SpellType eSpellType;   // 098
+    EffectArchetypes::ArchetypeID eArchetypeID;   // 09C
 };
 
-void CureEffect::FUN_140c59400()
+// src: PC_PDB_2019 0x140c59400
+void CureEffect::Start()
 {
-    if (unknown09C == -1)
-        target->FUN_140c6b5f0(unknown098);
+    if (this->eArchetypeID == -1)
+        this->pTarget->Dispel(this->eSpellType);
     else
-        target->FUN_140c6b820(unknown09C, false);
+        this->pTarget->Dispel(this->eArchetypeID, (Actor*)0);
 }
 }   // namespace f4m_140c59400
 
@@ -567,18 +622,43 @@ bool FUN_140c59b00(ManagedObject* const& object)
 
 // @f4 0x140c59b60
 namespace f4m_140c59b60 {
-char* FUN_14006b1f0();
-void FUN_140c8a890(char*, char*, char*, char*, char*);
-extern char DAT_142d2e358[];
+// src: PC_PDB_2019 0x140c59b60
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* FUN_140c59b60(char* arg0, char* arg1, char* arg2, char* arg3)
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActorValueInfo;
+
+struct ActorValue
 {
-    char* result1 = FUN_14006b1f0();
-    char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
-    FUN_140c8a890(arg0, arg1, arg2, arg3, value2);
-    *reinterpret_cast<char**>(arg0) = DAT_142d2e358;
-    return arg0;
+	uint8_t unk00[0xD8];
+	ActorValueInfo* pHEALTH;  // D8
+};
+
+template <class T> class BSTSingletonImplicit
+{
+public:
+	static T* QInstance();
+};
+
+class ValueModifierEffect
+{
+public:
+	ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect, const ActorValueInfo& arActorValue);
+	virtual void Unk00();
+};
+
+class DamageEffect : public ValueModifierEffect
+{
+public:
+	DamageEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+	virtual void Unk00();
+};
+
+// src: PC_PDB_2019 0x140c59b60
+DamageEffect::DamageEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+	: ValueModifierEffect(apCaster, apSpell, apEffect, *BSTSingletonImplicit<ActorValue>::QInstance()->pHEALTH)
+{
 }
 }   // namespace f4m_140c59b60
 

@@ -6,6 +6,10 @@
 #include <xmmintrin.h>
 #include <type_traits>
 #include <stdint.h>
+#include "NiColorExtraDataController.h"
+#include "NiExtraDataController.h"
+#include "NiFloatsExtraDataController.h"
+#include "NiFloatsExtraDataPoint3Controller.h"
 
 // @f4 0x141c3a030
 namespace f4m_141c3a030 {
@@ -212,15 +216,13 @@ void Object_141c3a1c0::FUN_141c3a1c0(Inner_141c3a1c0* a_object)
 }   // namespace f4m_141c3a1c0
 
 // @f4 0x141c3a1e0
-namespace f4m_141c3a1e0 {
-void FUN_141c39ea0();
-
-void FUN_141c3a1e0(void)
+namespace CreateNS_NiColorExtraDataController {
+// src: PC_PDB_2019 0x141c3a1e0
+NiObject* Create()
 {
-    FUN_141c39ea0();
-    return;
+    return NiColorExtraDataController::CreateObject();
 }
-}   // namespace f4m_141c3a1e0
+}
 
 // @f4 0x141c3a1f0
 namespace f4m_141c3a1f0 {
@@ -342,26 +344,18 @@ void Record::FUN_141c3a3a0(File* file)
 }   // namespace f4m_141c3a3a0
 
 // @f4 0x141c3a3f0
-namespace f4m_141c3a3f0 {
-void FUN_141c54f80();
-
-void FUN_141c3a3f0(void)
+// src: PC_PDB_2019 0x141c3a3f0
+void NiFloatsExtraDataController::LinkObject(NiStream& kStream)
 {
-    FUN_141c54f80();
-    return;
+    NiExtraDataController::LinkObject(kStream);
 }
-}   // namespace f4m_141c3a3f0
 
 // @f4 0x141c3a400
-namespace f4m_141c3a400 {
-void FUN_141c54f90();
-
-void FUN_141c3a400(void)
+// src: PC_PDB_2019 0x141c3a400
+bool NiFloatsExtraDataController::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c54f90();
-    return;
+    return NiExtraDataController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c3a400
 
 // @f4 0x141c3a410
 namespace f4m_141c3a410 {
@@ -812,15 +806,13 @@ void Object_141c3a920::FUN_141c3a920(Inner_141c3a920* a_object)
 }   // namespace f4m_141c3a920
 
 // @f4 0x141c3a940
-namespace f4m_141c3a940 {
-void FUN_141c3a4a0();
-
-void FUN_141c3a940(void)
+namespace CreateNS_NiFloatsExtraDataController {
+// src: PC_PDB_2019 0x141c3a940
+NiObject* Create()
 {
-    FUN_141c3a4a0();
-    return;
+    return NiFloatsExtraDataController::CreateObject();
 }
-}   // namespace f4m_141c3a940
+}
 
 // @f4 0x141c3a950
 namespace f4m_141c3a950 {
@@ -955,26 +947,18 @@ void Record::FUN_141c3aaf0(File* file)
 }   // namespace f4m_141c3aaf0
 
 // @f4 0x141c3ab40
-namespace f4m_141c3ab40 {
-void FUN_141c54f80();
-
-void FUN_141c3ab40(void)
+// src: PC_PDB_2019 0x141c3ab40
+void NiFloatsExtraDataPoint3Controller::LinkObject(NiStream& kStream)
 {
-    FUN_141c54f80();
-    return;
+    NiExtraDataController::LinkObject(kStream);
 }
-}   // namespace f4m_141c3ab40
 
 // @f4 0x141c3ab50
-namespace f4m_141c3ab50 {
-void FUN_141c54f90();
-
-void FUN_141c3ab50(void)
+// src: PC_PDB_2019 0x141c3ab50
+bool NiFloatsExtraDataPoint3Controller::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c54f90();
-    return;
+    return NiExtraDataController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c3ab50
 
 // @f4 0x141c3ab60
 namespace f4m_141c3ab60 {

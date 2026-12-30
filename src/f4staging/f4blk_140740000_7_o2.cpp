@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSNavmeshInfo.h"
 
 // @f4 0x140747010
 namespace f4m_140747010 {
@@ -651,22 +652,11 @@ int32_t FUN_140747a40(UnkHolder_140747a40* self) {
 }   // namespace f4m_140747a40
 
 // @f4 0x140747a50
-namespace f4m_140747a50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-};
-
-unsigned int FUN_140747a50(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x140747a50
+unsigned short BSNavmeshInfo::QConnectedDoorCount() const
+{
+    return usConnectedDoorCount;
 }
-}   // namespace f4m_140747a50
 
 // @f4 0x140747a60
 namespace f4m_140747a60 {

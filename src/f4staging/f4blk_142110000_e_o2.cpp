@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <Windows.h>
+#include "Scaleform_HeapMH_AllocEngineMH.h"
 
 // @f4 0x14211e010
 namespace f4m_14211e010 {
@@ -977,13 +978,15 @@ bool FUN_14211e960(SelfLinkedEntry* entry) {
 }   // namespace f4m_14211e960
 
 // @f4 0x14211e970
-namespace f4m_14211e970 {
-// Always true (a trivial override).
-bool FUN_14211e970()
+namespace Scaleform {
+namespace HeapMH {
+// src: PC_PDB_2019 0x14211e970
+bool AllocEngineMH::IsValid() const
 {
     return true;
 }
-}   // namespace f4m_14211e970
+}
+}
 
 // @f4 0x14211e980
 namespace f4m_14211e980 {

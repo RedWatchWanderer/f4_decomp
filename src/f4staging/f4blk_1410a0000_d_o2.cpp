@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "AttackData.h"
+#include "BGSAttackData.h"
+#include "CombatThreat.h"
 
 // @f4 0x1410ad040
 namespace f4m_1410ad040 {
@@ -910,18 +913,11 @@ void FUN_1410ad970()
 }   // namespace f4m_1410ad970
 
 // @f4 0x1410ad980
-namespace f4m_1410ad980 {
-struct Self1410ad980 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; int f030;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x34
-float FUN_1410ad980(Self1410ad980* self)
+// src: PC_PDB_2019 0x1410ad980
+float CombatThreat::QDamage() const
 {
-    return self->value;
+    return fDamage;
 }
-}   // namespace f4m_1410ad980
 
 // @f4 0x1410ad990
 namespace f4m_1410ad990 {
@@ -963,43 +959,18 @@ void* FUN_1410ad9b0(void* value)
 }   // namespace f4m_1410ad9b0
 
 // @f4 0x1410ad9c0
-namespace f4m_1410ad9c0 {
-struct Self1410ad9c0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x30
-float FUN_1410ad9c0(Self1410ad9c0* self)
+// src: PC_PDB_2019 0x1410ad9c0
+float CombatThreat::QRadius() const
 {
-    return self->value;
+    return fRadius;
 }
-}   // namespace f4m_1410ad9c0
 
 // @f4 0x1410ad9d0
-namespace f4m_1410ad9d0 {
-// Stand-in for the object whose float field at 0x30 this getter returns.
-struct FloatAt30 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    float unk30;
-};
-
-float FUN_1410ad9d0(FloatAt30* self)
+// src: PC_PDB_2019 0x1410ad9d0
+float BGSAttackData::QStrikeAngle() const
 {
-    return self->unk30;
+    return Data.fStrikeAngle;
 }
-}   // namespace f4m_1410ad9d0
 
 // @f4 0x1410ad9e0
 namespace f4m_1410ad9e0 {

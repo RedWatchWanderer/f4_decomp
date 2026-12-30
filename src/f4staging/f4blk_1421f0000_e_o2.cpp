@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421f0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_MovieDefImpl.h"
 
 
 // @f4 0x1421fe0a0
@@ -699,23 +700,16 @@ void FUN_1421fe760(Object2* apArg1, Object* apArg2)
 }   // namespace f4m_1421fe760
 
 // @f4 0x1421fe780
-namespace f4m_1421fe780 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421fe780
+void MovieDefImpl::BindTaskData::UpdateBindingFrame(unsigned int frame, unsigned long bytesLoaded)
 {
-    uint8_t pad0[0xf0];
-    int mf0; // +0xf0
-    int mf4; // +0xf4
-};
-
-
-void FUN_1421fe780(Object* apArg1, int apArg2, int apArg3)
-{
-    apArg1->mf4 = apArg3;
-    apArg1->mf0 = apArg2;
+    BytesLoaded = bytesLoaded;
+    BindingFrame = frame;
 }
-}   // namespace f4m_1421fe780
+}
+}
 
 // @f4 0x1421fe790
 namespace f4m_1421fe790 {

@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <type_traits>
+#include "Inventory3DManager.h"
+#include "WorkbenchMenuBase.h"
 
 // @f4 0x140bea040
 namespace f4m_140bea040 {
@@ -408,14 +410,13 @@ void FUN_140bea9b0(void* object)
 }   // namespace f4m_140bea9b0
 
 // @f4 0x140beaa10
-namespace f4m_140beaa10 {
-extern uint32_t DAT_146541f9c;
+extern unsigned int DAT_146541f9c;   // BSGraphics::gState.TaaDisableCounter
 
-void FUN_140beaa10()
+// src: PC_PDB_2019 0x140beaa10
+void WorkbenchMenuBase::OnHideMenu()
 {
     DAT_146541f9c--;
 }
-}   // namespace f4m_140beaa10
 
 // @f4 0x140beaa20
 namespace f4m_140beaa20 {
@@ -436,22 +437,11 @@ void FUN_140beaa20(void* apArg1)
 }   // namespace f4m_140beaa20
 
 // @f4 0x140beaaf0
-namespace f4m_140beaaf0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140beaaf0
+void WorkbenchMenuBase::PreDisplay()
 {
-    uint8_t pad0[0x110];
-    unsigned char m110; // +0x110
-};
-
-void FUN_14128a520(void*);
-
-void FUN_140beaaf0(Object* apArg1)
-{
-    FUN_14128a520(&apArg1->m110);
+    _3DModelManager.Display();
 }
-}   // namespace f4m_140beaaf0
 
 // @f4 0x140beafb0
 namespace f4m_140beafb0 {

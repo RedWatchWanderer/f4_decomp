@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <new>
+#include "hkbRotateCharacterModifier.h"
+#include "hkbScriptGenerator.h"
 
 // @f4 0x141ef2060
 namespace f4m_141ef2060 {
@@ -627,21 +629,11 @@ hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkbRotateCharacterModifie
 }   // namespace f4m_141ef2700
 
 // @f4 0x141ef2760
-namespace f4m_141ef2760 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141ef2760
+void hkbRotateCharacterModifier::activate(const hkbContext& context)
 {
-    uint8_t pad0[0x70];
-    int m70; // +0x70
-};
-
-
-void FUN_141ef2760(Object* apArg1)
-{
-    apArg1->m70 = 0;
+    m_angle = 0;
 }
-}   // namespace f4m_141ef2760
 
 // @f4 0x141ef2770
 #pragma push_macro("HK_FLOAT_DEG_TO_RAD")
@@ -1283,10 +1275,9 @@ void FUN_141ef2ef0(Object3* apArg1, Object* apArg2)
 }   // namespace f4m_141ef2ef0
 
 // @f4 0x141ef2f80
-namespace f4m_141ef2f80 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141ef2f80()
+// src: PC_PDB_2019 0x141ef2f80
+bool hkbScriptGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_141ef2f80
+

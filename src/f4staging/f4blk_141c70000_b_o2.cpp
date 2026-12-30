@@ -5,6 +5,9 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "NiPSysFieldModifier.h"
+#include "NiPSysTurbulenceFieldModifier.h"
+#include "NiPSysVortexFieldModifier.h"
 
 // @f4 0x141c7b090
 namespace f4m_141c7b090 {
@@ -361,16 +364,13 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
 }   // namespace f4m_141c7b6e0
 
 // @f4 0x141c7ba30
-namespace f4m_141c7ba30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c7afd0();
-
-void FUN_141c7ba30(void)
+namespace CreateNS_NiPSysTurbulenceFieldModifier {
+// src: PC_PDB_2019 0x141c7ba30
+NiObject* Create()
 {
-    FUN_141c7afd0();
-    return;
+    return NiPSysTurbulenceFieldModifier::CreateObject();
 }
-}   // namespace f4m_141c7ba30
+}
 
 // @f4 0x141c7ba50
 namespace f4m_141c7ba50 {
@@ -532,26 +532,18 @@ void FUN_141c7bc40(NiPSysVortexFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c7bc40
 
 // @f4 0x141c7bc80
-namespace f4m_141c7bc80 {
-void FUN_141c80410();
-
-void FUN_141c7bc80(void)
+// src: PC_PDB_2019 0x141c7bc80
+void NiPSysVortexFieldModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c80410();
-    return;
+    NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c7bc80
 
 // @f4 0x141c7bc90
-namespace f4m_141c7bc90 {
-void FUN_141c80450();
-
-void FUN_141c7bc90(void)
+// src: PC_PDB_2019 0x141c7bc90
+bool NiPSysVortexFieldModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c80450();
-    return;
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c7bc90
 
 // @f4 0x141c7bca0
 namespace f4m_141c7bca0 {

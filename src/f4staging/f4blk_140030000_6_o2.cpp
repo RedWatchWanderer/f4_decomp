@@ -238,16 +238,19 @@ uint32_t FUN_140036300(WordAt10* self)
 
 // @f4 0x140036310
 namespace f4m_140036310 {
-struct Object_140036310
+class BSScrapArrayAllocator
 {
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+public:
+    const void* QBuffer() const;
+
+    char pad00[0x8];
+    void* pBuffer;   // 0x8
 };
 
-// Returns the 64-bit field at offset 0x8.
-uint64_t FUN_140036310(const Object_140036310* object)
+// src: PC_PDB_2019 0x140036310
+const void* BSScrapArrayAllocator::QBuffer() const
 {
-    return object->value;
+    return pBuffer;
 }
 }   // namespace f4m_140036310
 

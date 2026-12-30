@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "ContainerItemExtra.h"
+#include "TESHealthForm.h"
 
 // @f4 0x14007e010
 namespace f4m_14007e010 {
@@ -479,49 +481,26 @@ SpellItem* ConcreteFormFactory<SpellItem, static_cast<ENUM_FORM_ID>(25)>::FUN_14
 }   // namespace f4m_14007e7a0
 
 // @f4 0x14007e7f0
+// src: PC_PDB_2019 0x14007e7f0
 namespace f4m_14007e7f0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    long long unk60;
-    long long unk68;
-    long long unk70;
-    long long unk78;
-    long long unk80;
-    long long unk88;
-    long long unk90;
-    long long unk98;
-    long long unka0;
-    long long unka8;
-    long long unkb0;
-    long long unkb8;
-    long long unkc0;
-    long long unkc8;
-    long long unkd0;
-    long long unkd8;
-    long long unke0;
-    long long unke8;
-    long long unkf0;
-    long long unkf8;
-    long long unk100;
-    long long unk108;
-    long long unk110;
-    unsigned int unk118;
+namespace MagicSystem { enum CastingType : int; }
+
+class SpellItem {
+public:
+    struct Data {
+        char pad00[0x10];
+        MagicSystem::CastingType eCastingType;
+    };
+
+    virtual MagicSystem::CastingType GetCastingType() const;
+
+    char pad08[0x108 - 8];
+    Data data;
 };
 
-unsigned int FUN_14007e7f0(C* self)
+MagicSystem::CastingType SpellItem::GetCastingType() const
 {
-    return self->unk118;
+    return this->data.eCastingType;
 }
 }   // namespace f4m_14007e7f0
 
@@ -587,211 +566,273 @@ OBJECT_TYPE GetSpellItemFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_14007e840
 
 // @f4 0x14007e850
+// src: PC_PDB_2019 0x14007e850
 namespace f4m_14007e850 {
+namespace MagicSystem { enum SpellType : int; }
+
 class SpellItem
 {
 public:
-    enum class SpellType : int32_t;
-    SpellType FUN_14007e850() const;
+    virtual MagicSystem::SpellType GetSpellType() const;
 
-private:
+    char pad08[0x108 - 8];
     struct Data
     {
-        int32_t costOverride;
-        uint32_t flags;
-        SpellType spellType;
-    };
+        int iCostOverride;
+        unsigned int iFlags;
+        MagicSystem::SpellType eSpellType;
+    } data;
 };
 
-SpellItem::SpellType SpellItem::FUN_14007e850() const
+MagicSystem::SpellType SpellItem::GetSpellType() const
 {
-    const uint8_t* record = reinterpret_cast<const uint8_t*>(this);
-    const Data* data = reinterpret_cast<const Data*>(record + 0x108);
-    return data->spellType;
+    return this->data.eSpellType;
 }
 }   // namespace f4m_14007e850
 
 // @f4 0x14007e860
 namespace f4m_14007e860 {
 #pragma pack(push, 1)
-struct Object
+class SpellItem
 {
-	unsigned int u0;
-	unsigned __int64 u4;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned __int64 u14;
-	unsigned int u1c;
-	unsigned __int64 u20;
+public:
+	struct Data
+	{
+		void Initialize();
+
+		unsigned int u0;
+		unsigned __int64 u4;
+		unsigned int uc;
+		unsigned int u10;
+		unsigned __int64 u14;
+		unsigned int u1c;
+		unsigned __int64 u20;
+	};
 };
 #pragma pack(pop)
 
-void FUN_14007e860(Object* apThis)
+// src: PC_PDB_2019 0x14007e860
+void SpellItem::Data::Initialize()
 {
-	apThis->u0 = 0xffffffff;
-	apThis->u10 = 3;
-	apThis->u4 = 0;
-	apThis->uc = 0;
-	apThis->u1c = 0;
-	apThis->u20 = 0;
-	apThis->u14 = 5;
+	u0 = 0xffffffff;
+	u10 = 3;
+	u4 = 0;
+	uc = 0;
+	u1c = 0;
+	u20 = 0;
+	u14 = 5;
 }
-}   // namespace f4m_14007e860
+} // namespace f4m_14007e860
 
 // @f4 0x14007e890
 namespace f4m_14007e890 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class BGSPerk;
+
+class SpellItem
+{
+public:
+    class Data
+    {
+    public:
+        char pad00[0x20];
+        BGSPerk* pCastingPerk; // 0x20
+
+        // src: PC_PDB_2019 0x14007e890
+        BGSPerk* QCastingPerk() const;
+    };
 };
 
-void* FUN_14007e890(UnkObject* self) {
-    return self->unk20;
+BGSPerk* SpellItem::Data::QCastingPerk() const
+{
+    return pCastingPerk;
 }
 }   // namespace f4m_14007e890
 
 // @f4 0x14007e8a0
 namespace f4m_14007e8a0 {
-// An object holding an integer value at offset 0x10.
-struct ValueHolderB
+namespace MagicSystem
 {
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int unk08;                       // 0x08
-    int unk0c;                       // 0x0c
-    int value;                       // 0x10
+enum CastingType : int;
+}
+
+class SpellItem
+{
+public:
+    class Data
+    {
+    public:
+        char pad00[0x10];
+        MagicSystem::CastingType eCastingType; // 0x10
+
+        // src: PC_PDB_2019 0x14007e8a0
+        MagicSystem::CastingType QCastingType() const;
+    };
 };
 
-// Returns the value stored at offset 0x10 of the object.
-int FUN_14007e8a0(const ValueHolderB* object)
+MagicSystem::CastingType SpellItem::Data::QCastingType() const
 {
-    return object->value;
+    return eCastingType;
 }
 }   // namespace f4m_14007e8a0
 
 // @f4 0x14007e8b0
 namespace f4m_14007e8b0 {
-// src: reasoned name (reads a float member). A small object that keeps a float
-// at offset 0x0c.
-struct FloatValueAt0c {
-    uint64_t unk00;
-    uint32_t unk08;
-    float value0c;
+class SpellItem
+{
+public:
+    class Data
+    {
+    public:
+        char pad00[0x0C];
+        float fChargeTime; // 0x0C
+
+        // src: PC_PDB_2019 0x14007e8b0
+        float QChargeTime() const;
+    };
 };
 
-// Returns the float at offset 0x0c.
-float FUN_14007e8b0(FloatValueAt0c* self)
+float SpellItem::Data::QChargeTime() const
 {
-    return self->value0c;
+    return fChargeTime;
 }
 }   // namespace f4m_14007e8b0
 
 // @f4 0x14007e8c0
 namespace f4m_14007e8c0 {
-// src: reasoned name (reads a float member). A small object that keeps a float
-// at offset 0x1c.
-struct FloatValueAt1c {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    float value1c;
+class SpellItem
+{
+public:
+    class Data
+    {
+    public:
+        char pad00[0x1C];
+        float fRange; // 0x1C
+
+        // src: PC_PDB_2019 0x14007e8c0
+        float QRange() const;
+    };
 };
 
-// Returns the float at offset 0x1c.
-float FUN_14007e8c0(FloatValueAt1c* self)
+float SpellItem::Data::QRange() const
 {
-    return self->value1c;
+    return fRange;
 }
 }   // namespace f4m_14007e8c0
 
 // @f4 0x14007e8d0
 namespace f4m_14007e8d0 {
-// Holds a value a visitor reported.
-struct ValueSlot
+namespace MagicSystem
 {
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int value;                       // 0x08
+enum SpellType : int;
+}
+
+class SpellItem
+{
+public:
+    class Data
+    {
+    public:
+        char pad00[0x08];
+        MagicSystem::SpellType eSpellType; // 0x08
+
+        // src: PC_PDB_2019 0x14007e8d0
+        MagicSystem::SpellType QSpellType() const;
+    };
 };
 
-// Returns the stored value.
-int FUN_14007e8d0(const ValueSlot* slot)
+MagicSystem::SpellType SpellItem::Data::QSpellType() const
 {
-    return slot->value;
+    return eSpellType;
 }
 }   // namespace f4m_14007e8d0
 
 // @f4 0x14007e8e0
 namespace f4m_14007e8e0 {
-// Stand-in for the object whose flag word at 0x38 is tested.
-struct FlagHolder_14007e8e0
+class BGSEquipSlot
 {
-    uint8_t unk00[0x38];
-    uint32_t unk38;                 // 0x38
+public:
+    char pad00[0x38];
+    unsigned int uiFlags; // 0x38
+
+    // src: PC_PDB_2019 0x14007e8e0
+    bool QUseAllParents() const;
 };
 
-// Reports whether the low flag bit is set.
-int32_t FUN_14007e8e0(const FlagHolder_14007e8e0* self)
+bool BGSEquipSlot::QUseAllParents() const
 {
-    return self->unk38 & 1;
+    return uiFlags & 1;
 }
 }   // namespace f4m_14007e8e0
 
 // @f4 0x14007e8f0
 namespace f4m_14007e8f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class BGSPerk;
+
+class SpellItem
+{
+public:
+    class Data
+    {
+    public:
+        char pad00[0x20];
+        BGSPerk* pCastingPerk; // 0x20
+
+        // src: PC_PDB_2019 0x14007e8f0
+        void SetCastingPerk(BGSPerk* apPerk);
+    };
 };
 
-void FUN_14007e8f0(UnkObject* self, void* value) {
-    self->unk20 = value;
+void SpellItem::Data::SetCastingPerk(BGSPerk* apPerk)
+{
+    pCastingPerk = apPerk;
 }
 }   // namespace f4m_14007e8f0
 
 // @f4 0x14007e900
 namespace f4m_14007e900 {
-// A node a visitor walks over.
-struct DepthNode
-{
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int unk08;                       // 0x08
-    int unk0c;                       // 0x0c
-    int depth;                       // 0x10
+namespace MagicSystem {
+enum CastingType : int;
+}
+
+class SpellItem {
+public:
+    class Data {
+    public:
+        char pad00[0x10];
+        MagicSystem::CastingType eCastingType;
+
+        void SetCastingType(MagicSystem::CastingType aeCastingType);
+    };
 };
 
-// Records the depth the walk reached.
-void FUN_14007e900(DepthNode* node, int depth)
+// src: PC_PDB_2019 0x14007e900
+void SpellItem::Data::SetCastingType(MagicSystem::CastingType aeCastingType)
 {
-    node->depth = depth;
+    eCastingType = aeCastingType;
 }
 }   // namespace f4m_14007e900
 
 // @f4 0x14007e910
 namespace f4m_14007e910 {
-// A node a visitor walks over.
-struct VisitNode
-{
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int unk08;                       // 0x08
-    int unk0c;                       // 0x0c
-    int unk10;                       // 0x10
-    int index;                       // 0x14
+namespace MagicSystem {
+enum Delivery : int;
+}
+
+class SpellItem {
+public:
+    class Data {
+    public:
+        char pad00[0x14];
+        MagicSystem::Delivery eDelivery;
+
+        void SetDelivery(MagicSystem::Delivery aeDelivery);
+    };
 };
 
-// Records the index the walk reached.
-void FUN_14007e910(VisitNode* node, int index)
+// src: PC_PDB_2019 0x14007e910
+void SpellItem::Data::SetDelivery(MagicSystem::Delivery aeDelivery)
 {
-    node->index = index;
+    eDelivery = aeDelivery;
 }
 }   // namespace f4m_14007e910
 
@@ -1134,15 +1175,11 @@ void FUN_14007ec40(ObjInt* self, int value)
 }   // namespace f4m_14007ec40
 
 // @f4 0x14007ec60
-namespace f4m_14007ec60 {
-int FUN_14015acb0(void* object, void* filter);
-
-// True when the object is non-null and FUN_14015acb0 reports a non-zero count for it.
-bool FUN_14007ec60(void* object)
+// src: PC_PDB_2019 0x14007ec60
+bool ContainerItemExtra::CanFormHaveHealthData(TESForm* apForm)
 {
-    return object && FUN_14015acb0(object, 0) != 0;
+    return apForm && TESHealthForm::GetFormHealth(apForm, NULL) != 0;
 }
-}   // namespace f4m_14007ec60
 
 // @f4 0x14007ee10
 namespace f4m_14007ee10 {

@@ -1256,22 +1256,32 @@ void FUN_1419c7c00(int64_t *argument1)
 
 // @f4 0x1419c7c40
 namespace f4m_1419c7c40 {
-struct TimeSource_1419c7c40 {
-    uint64_t base;      
-    uint64_t offset;    
-    uint8_t unk10[0x10];
-    uint8_t useExternal; 
+class hkBool
+{
+public:
+    char m_bool;   // 0x0
 };
 
-uint64_t FUN_141a772f0();
-
-uint64_t FUN_1419c7c40(TimeSource_1419c7c40* source)
+class hkStopwatch
 {
-    uint64_t result = source->offset;
-    if (source->useExternal)
+public:
+    static unsigned __int64 getTickCounter();
+    unsigned __int64 getElapsedTicks() const;
+
+    unsigned __int64 m_ticks_at_start;   // 0x0
+    unsigned __int64 m_ticks_total;   // 0x8
+    char pad10[0x10];
+    hkBool m_running_flag;   // 0x20
+};
+
+// src: PC_PDB_2019 0x1419c7c40
+unsigned __int64 hkStopwatch::getElapsedTicks() const
+{
+    uint64_t result = m_ticks_total;
+    if (m_running_flag.m_bool)
     {
-        uint64_t now = FUN_141a772f0();
-        result = now - source->base + result;
+        uint64_t now = getTickCounter();
+        result = now - m_ticks_at_start + result;
     }
     return result;
 }

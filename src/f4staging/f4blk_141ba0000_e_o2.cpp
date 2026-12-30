@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
+#include "NiCamera.h"
 
 // @f4 0x141bae120
 namespace f4m_141bae120 {
@@ -71,15 +72,13 @@ void NiCamera::FUN_141bae150()
 }   // namespace f4m_141bae150
 
 // @f4 0x141bae180
-namespace f4m_141bae180 {
-void FUN_141bac360();
-
-void FUN_141bae180(void)
+namespace CreateNS_NiCamera {
+// src: PC_PDB_2019 0x141bae180
+NiObject* Create()
 {
-    FUN_141bac360();
-    return;
+    return NiCamera::CreateObject();
 }
-}   // namespace f4m_141bae180
+}
 
 // @f4 0x141bae190
 namespace f4m_141bae190 {

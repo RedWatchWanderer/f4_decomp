@@ -6,6 +6,9 @@
 #include "NiObject.h"
 #include <string.h>
 #include <stdlib.h>
+#include "BSNiNode.h"
+#include "BSValueNode.h"
+#include "NiNode.h"
 
 // @f4 0x141cae0b0
 namespace f4m_141cae0b0 {
@@ -227,26 +230,19 @@ void LoadBinary(ValueNodeStreamView* node, PairStream& stream)
 }   // namespace f4m_141cae130
 
 // @f4 0x141cae1b0
-namespace f4m_141cae1b0 {
-void FUN_141b985b0();
-
-void FUN_141cae1b0(void)
+// src: PC_PDB_2019 0x141cae1b0
+void BSValueNode::LinkObject(NiStream& arStream)
 {
-    FUN_141b985b0();
-    return;
+    NiNode::LinkObject(arStream);
 }
-}   // namespace f4m_141cae1b0
 
 // @f4 0x141cae1c0
-namespace f4m_141cae1c0 {
-unsigned char FUN_141b98650();
-
-bool FUN_141cae1c0()
+// src: PC_PDB_2019 0x141cae1c0
+bool BSValueNode::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141b98650();
+    unsigned char result = NiNode::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cae1c0
 
 // @f4 0x141cae1e0
 namespace f4m_141cae1e0 {
@@ -795,16 +791,13 @@ void BSValueNode::UpdateWorldData(NiUpdateData* apData)
 }   // namespace f4m_141cae5c0
 
 // @f4 0x141cae700
-namespace f4m_141cae700 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cae2c0();
-
-void FUN_141cae700(void)
+namespace CreateNS_BSValueNode {
+// src: PC_PDB_2019 0x141cae700
+NiObject* Create()
 {
-    FUN_141cae2c0();
-    return;
+    return BSValueNode::CreateObject();
 }
-}   // namespace f4m_141cae700
+}
 
 // @f4 0x141cae720
 namespace f4m_141cae720 {
@@ -1174,14 +1167,11 @@ void SetByteBitAt140Mask1(uint8_t* fields, bool enabled) {
 }   // namespace f4m_141caeb00
 
 // @f4 0x141caeb20
-namespace f4m_141caeb20 {
-struct Obj {
-    char m_pad[0x144];
-    int m_value;
-};
-
-void FUN_141caeb20(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_141caeb20
+// src: PC_PDB_2019 0x141caeb20
+void BSValueNode::SetValue(int aiVal)
+{
+    iValue = aiVal;
+}
 
 // @f4 0x141caeb30
 namespace f4m_141caeb30 {

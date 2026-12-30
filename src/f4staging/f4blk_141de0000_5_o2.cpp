@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "hkbPoweredRagdollControlsModifier.h"
 
 // @f4 0x141de5060
 namespace f4m_141de5060 {
@@ -1582,14 +1583,13 @@ void * hkbPoseMatchingGeneratorInternalState::operator new(unsigned __int64, voi
 }   // namespace f4m_141de5cd0
 
 // @f4 0x141de5ce0
-namespace f4m_141de5ce0 {
-extern unsigned char DAT_1465687a0[];
+extern const hkClass DAT_1465687a0;   // hkbPoweredRagdollControlsModifierClass
 
-void* FUN_141de5ce0()
+// src: PC_PDB_2019 0x141de5ce0
+const hkClass& hkbPoweredRagdollControlsModifier::staticClass()
 {
     return DAT_1465687a0;
 }
-}   // namespace f4m_141de5ce0
 
 // @f4 0x141de5cf0
 namespace f4m_141de5cf0 {

@@ -5,15 +5,15 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "NiCollisionObject.h"
+#include "NiObject.h"
+#include "bhkPhysicsSystem.h"
 
 // @f4 0x141d83040
-namespace f4m_141d83040 {
-class bhkNPCollisionObjectBase;
-
-void FUN_141d83040(bhkNPCollisionObjectBase*)
+// src: PC_PDB_2019 0x141d83040
+void NiCollisionObject::Convert(unsigned int, void* pkData)
 {
 }
-}   // namespace f4m_141d83040
 
 // @f4 0x141d83050
 namespace f4m_141d83050 {
@@ -161,13 +161,10 @@ uint32_t FUN_141d83190(void* unused, const uint64_t* value)
 }   // namespace f4m_141d83190
 
 // @f4 0x141d831e0
-namespace f4m_141d831e0 {
-class bhkNPCollisionObjectBase;
-
-void FUN_141d831e0(bhkNPCollisionObjectBase*)
+// src: PC_PDB_2019 0x141d831e0
+void NiCollisionObject::Initialize(void*)
 {
 }
-}   // namespace f4m_141d831e0
 
 // @f4 0x141d831f0
 namespace f4m_141d831f0 {
@@ -675,26 +672,18 @@ void FUN_141d83730(bhkPhysicsSystem* apThis, NiStream& arStream)
 }   // namespace f4m_141d83730
 
 // @f4 0x141d837c0
-namespace f4m_141d837c0 {
-void FUN_141b94a50();
-
-void FUN_141d837c0(void)
+// src: PC_PDB_2019 0x141d837c0
+void bhkPhysicsSystem::LinkObject(NiStream& arStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(arStream);
 }
-}   // namespace f4m_141d837c0
 
 // @f4 0x141d837d0
-namespace f4m_141d837d0 {
-void FUN_141b94a60();
-
-void FUN_141d837d0(void)
+// src: PC_PDB_2019 0x141d837d0
+bool bhkPhysicsSystem::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141d837d0
 
 // @f4 0x141d837e0
 namespace f4m_141d837e0 {
@@ -718,15 +707,11 @@ void FUN_141d837e0(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141d837e0
 
 // @f4 0x141d83820
-namespace f4m_141d83820 {
-void FUN_141b94a90();
-
-void FUN_141d83820(void)
+// src: PC_PDB_2019 0x141d83820
+bool bhkPhysicsSystem::IsEqual(NiObject* pObject)
 {
-    FUN_141b94a90();
-    return;
+    return NiObject::IsEqual(pObject);
 }
-}   // namespace f4m_141d83820
 
 // @f4 0x141d83b60
 namespace f4m_141d83b60 {

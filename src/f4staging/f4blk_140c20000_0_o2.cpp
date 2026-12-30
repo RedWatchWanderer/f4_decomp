@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "Interface3D_Renderer.h"
+#include "PipboyManager.h"
 
 // @f4 0x140c20040
 namespace f4m_140c20040 {
@@ -210,24 +212,24 @@ uint64_t FUN_140c203b0(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_140c203b0
 
 // @f4 0x140c205e0
-namespace f4m_140c205e0 {
-void FUN_140ae5bc0(void*, int);
-void FUN_140ae5c10(void*);
-void* FUN_140ae5ca0(void*);
-void* FUN_14204bd30();
+class BSFixedString;
 
-void FUN_140c205e0(void*, uint8_t value2)
+namespace InterfaceStrings {
+const BSFixedString& QPipboyMenu();
+}
+
+// src: PC_PDB_2019 0x140c205e0
+void PipboyManager::EnableRenderer(bool abEnable)
 {
-    void* result = FUN_140ae5ca0(FUN_14204bd30());
-    if (result != 0) {
-        if (value2 != 0) {
-            FUN_140ae5bc0(result, 0);
+    Interface3D::Renderer* result = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
+    if (result != NULL) {
+        if (abEnable != false) {
+            result->Enable(false);
             return;
         }
-        FUN_140ae5c10(result);
+        result->Disable();
     }
 }
-}   // namespace f4m_140c205e0
 
 // @f4 0x140c20630
 namespace f4m_140c20630 {

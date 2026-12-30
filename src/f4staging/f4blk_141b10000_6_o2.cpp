@@ -8,6 +8,7 @@
 #include <Windows.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BSCoreUtils_StackTrace.h"
 
 // @f4 0x141b16060
 namespace f4m_141b16060 {
@@ -612,15 +613,19 @@ void RemoveTrackedPointer(TrackedPointerLists* lists, void* entry)
 }   // namespace f4m_141b167b0
 
 // @f4 0x141b16930
-namespace f4m_141b16930 {
-extern unsigned int DAT_143845970;
-
-// src: reasoned; stores the value, capped at 64. Name unknown.
-void FUN_141b16930(unsigned int value)
-{
-    DAT_143845970 = value < 0x40 ? value : 0x40;
+namespace BSCoreUtils {
+struct StackTrace;
 }
-}   // namespace f4m_141b16930
+
+extern unsigned int DAT_143845970;   // BSCoreUtils::StackTrace::uiFramesS
+
+namespace BSCoreUtils {
+// src: PC_PDB_2019 0x141b16930
+void StackTrace::SetCaptureDepth(unsigned int aDepth)
+{
+    DAT_143845970 = aDepth < 0x40 ? aDepth : 0x40;
+}
+}
 
 // @f4 0x141b16950
 namespace f4m_141b16950 {

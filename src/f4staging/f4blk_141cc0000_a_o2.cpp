@@ -5,6 +5,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSOcclusionPlane.h"
 
 // @f4 0x141cca0f0
 namespace f4m_141cca0f0 {
@@ -334,24 +335,18 @@ extern "C" uint32_t FUN_141ccaf40(FUN_141ccaf40_Struct* self)
 }   // namespace f4m_141ccaf40
 
 // @f4 0x141ccaf80
-namespace f4m_141ccaf80 {
-class BSPortal;
-
-bool FUN_141ccaf80(const BSPortal*)
+// src: PC_PDB_2019 0x141ccaf80
+bool BSOcclusionPlane::GetIsPlane()
 {
     return true;
 }
-}   // namespace f4m_141ccaf80
 
 // @f4 0x141ccaf90
-namespace f4m_141ccaf90 {
-class BSPortal;
-
-bool FUN_141ccaf90(const BSPortal*)
+// src: PC_PDB_2019 0x141ccaf90
+bool BSOcclusionPlane::GetIsBox()
 {
     return false;
 }
-}   // namespace f4m_141ccaf90
 
 // @f4 0x141ccafa0
 namespace f4m_141ccafa0 {

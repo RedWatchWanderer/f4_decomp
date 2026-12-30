@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_CharacterDef.h"
+#include "Scaleform_GFx_SpriteDef.h"
+#include "Scaleform_GFx_TimelineDef.h"
 
 // @f4 0x1423163b0
 namespace f4m_1423163b0 {
@@ -307,28 +310,15 @@ uint16_t* FUN_142316580(Settings* settings, uint16_t* result)
 }   // namespace f4m_142316580
 
 // @f4 0x1423165a0
-namespace f4m_1423165a0 {
-struct Record_1423165a0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1423165a0
+unsigned int SpriteDef::GetFrameCount() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-};
-int FUN_1423165a0(const Record_1423165a0* record)
-{
-    return record->unk30;
+    return FrameCount;
 }
-}   // namespace f4m_1423165a0
+}
+}
 
 // @f4 0x1423165b0
 namespace f4m_1423165b0 {
@@ -401,21 +391,26 @@ Point2_142316720* FUN_142316720(Point2_142316720* point, Point2_142316720* resul
 }   // namespace f4m_142316720
 
 // @f4 0x142316740
-namespace f4m_142316740 {
-float FUN_142316740()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142316740
+float SpriteDef::GetHeight() const
 {
     return 1.0f;
 }
-}   // namespace f4m_142316740
+}
+}
 
 // @f4 0x142316750
-namespace f4m_142316750 {
-// Always false (a trivial override).
-bool FUN_142316750()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142316750
+bool SpriteDef::GetInitActions(TimelineDef::Frame* pframe, int frameNumber) const
 {
     return false;
 }
-}   // namespace f4m_142316750
+}
+}
 
 // @f4 0x142316760
 namespace f4m_142316760 {
@@ -436,29 +431,15 @@ void FUN_142316760(Object* apArg1)
 }   // namespace f4m_142316760
 
 // @f4 0x142316770
-namespace f4m_142316770 {
-struct Record_142316770
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142316770
+unsigned int SpriteDef::GetLoadingFrame() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-};
-int FUN_142316770(const Record_142316770* record)
-{
-    return record->unk34;
+    return LoadingFrame;
 }
-}   // namespace f4m_142316770
+}
+}
 
 // @f4 0x142316780
 namespace f4m_142316780 {
@@ -599,9 +580,15 @@ Entry* FUN_1423167f0(Object* object, Entry* result, int32_t index)
 }   // namespace f4m_1423167f0
 
 // @f4 0x142316810
-namespace f4m_142316810 {
-int FUN_142316810(void* self) { return 33792; }
-}   // namespace f4m_142316810
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142316810
+unsigned int SpriteDef::GetResourceTypeCode() const
+{
+    return 33792;
+}
+}
+}
 
 // @f4 0x142316820
 namespace f4m_142316820 {
@@ -662,15 +649,26 @@ long long FUN_142316840(Self142316840* self)
 }   // namespace f4m_142316840
 
 // @f4 0x142316850
-namespace f4m_142316850 {
-// Returns zero.
-int FUN_142316850() { return 0; }
-}   // namespace f4m_142316850
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142316850
+unsigned int SpriteDef::GetTagCount() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142316860
-namespace f4m_142316860 {
-int FUN_142316860(void* self) { return 3; }
-}   // namespace f4m_142316860
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142316860
+CharacterDef::CharacterDefType SpriteDef::GetType() const
+{
+    return CharacterDef::Sprite;
+}
+}
+}
 
 // @f4 0x142316870
 namespace f4m_142316870 {
@@ -707,12 +705,15 @@ void Object_142316870::FUN_142316870()
 }   // namespace f4m_142316870
 
 // @f4 0x142316880
-namespace f4m_142316880 {
-float FUN_142316880()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142316880
+float SpriteDef::GetWidth() const
 {
     return 1.0f;
 }
-}   // namespace f4m_142316880
+}
+}
 
 // @f4 0x142316890
 namespace f4m_142316890 {

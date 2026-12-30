@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "NiSkinPartition.h"
 
 // @f4 0x141bca000
 namespace f4m_141bca000 {
@@ -294,26 +296,18 @@ const NiRTTI* NiTriShape::GetRTTI() const
 }   // namespace f4m_141bca540
 
 // @f4 0x141bca800
-namespace f4m_141bca800 {
-void FUN_141b94a50();
-
-void FUN_141bca800(void)
+// src: PC_PDB_2019 0x141bca800
+void NiSkinPartition::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141bca800
 
 // @f4 0x141bca810
-namespace f4m_141bca810 {
-void FUN_141b94a60();
-
-void FUN_141bca810(void)
+// src: PC_PDB_2019 0x141bca810
+bool NiSkinPartition::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bca810
 
 // @f4 0x141bca820
 namespace f4m_141bca820 {

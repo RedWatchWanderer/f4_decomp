@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiNode.h"
+#include "NiSwitchNode.h"
 
 // @f4 0x141ba7020
 namespace f4m_141ba7020 {
@@ -254,26 +256,18 @@ uint64_t FUN_141ba7350(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_141ba7350
 
 // @f4 0x141ba73e0
-namespace f4m_141ba73e0 {
-void FUN_141b985b0();
-
-void FUN_141ba73e0(void)
+// src: PC_PDB_2019 0x141ba73e0
+void NiSwitchNode::LinkObject(NiStream& kStream)
 {
-    FUN_141b985b0();
-    return;
+    NiNode::LinkObject(kStream);
 }
-}   // namespace f4m_141ba73e0
 
 // @f4 0x141ba73f0
-namespace f4m_141ba73f0 {
-void FUN_141b98650();
-
-void FUN_141ba73f0(void)
+// src: PC_PDB_2019 0x141ba73f0
+bool NiSwitchNode::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b98650();
-    return;
+    return NiNode::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141ba73f0
 
 // @f4 0x141ba7400
 namespace f4m_141ba7400 {

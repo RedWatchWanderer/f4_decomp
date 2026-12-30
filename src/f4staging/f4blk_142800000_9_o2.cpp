@@ -9,30 +9,51 @@
 
 // @f4 0x142809130
 namespace f4m_142809130 {
-class BSImagespaceShaderVatsTargetDebug;
 
-void FUN_142809130(BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual void UpdateComputeShaderParam(unsigned int);
+};
+
+// src: PC_PDB_2019 0x142809130
+void ImageSpaceEffect::UpdateComputeShaderParam(unsigned int /*__formal*/)
 {
 }
-}   // namespace f4m_142809130
+} // namespace f4m_142809130
 
 // @f4 0x142809140
 namespace f4m_142809140 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceEffectParam;
 
-bool FUN_142809140(const BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual bool UpdateParams(ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142809140
+bool ImageSpaceEffect::UpdateParams(ImageSpaceEffectParam* /*apParam*/)
 {
     return false;
 }
-}   // namespace f4m_142809140
+} // namespace f4m_142809140
 
 // @f4 0x142809150
 namespace f4m_142809150 {
-uint32_t FUN_142809150(const void* self)
+
+class ImageSpaceEffect {
+public:
+    /* 0x0000 */ char pad00[0xa8];
+    /* 0x00a8 */ bool bUseDynamicResolution;
+
+    bool UseDynamicResolution();
+};
+
+// src: PC_PDB_2019 0x142809150
+bool ImageSpaceEffect::UseDynamicResolution()
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xa8);
+    return this->bUseDynamicResolution;
 }
-}   // namespace f4m_142809150
+} // namespace f4m_142809150
 
 // @f4 0x142809160
 namespace f4m_142809160 {

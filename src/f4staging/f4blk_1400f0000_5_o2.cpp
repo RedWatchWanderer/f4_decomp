@@ -3,31 +3,19 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "TES.h"
 
 // @f4 0x1400f52e0
-namespace f4m_1400f52e0 {
-struct Bounds
+// src: PC_PDB_2019 0x1400f52e0
+void TES::InitVars()
 {
-	char pad00[0x48];
-	int i48;
-	int i4c;
-	int i50;
-	int i54;
-	char pad58[0x20];
-	int i78;
-	int i7c;
-};
-
-void FUN_1400f52e0(Bounds* apThis)
-{
-	apThis->i48 = 0x7fffffff;
-	apThis->i4c = 0x7fffffff;
-	apThis->i50 = 0x7fffffff;
-	apThis->i54 = 0x7fffffff;
-	apThis->i78 = 0x7fffffff;
-	apThis->i7c = 0x7fffffff;
+    iCurrentGridX = 0x7fffffff;
+    iCurrentGridY = 0x7fffffff;
+    iCurrentQueuedX = 0x7fffffff;
+    iCurrentQueuedY = 0x7fffffff;
+    iSaveGridX = 0x7fffffff;
+    iSaveGridY = 0x7fffffff;
 }
-}   // namespace f4m_1400f52e0
 
 // @f4 0x1400f5320
 namespace f4m_1400f5320 {

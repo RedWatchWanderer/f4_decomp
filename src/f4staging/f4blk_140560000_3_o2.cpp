@@ -49,162 +49,229 @@ void Object_1405630f0::FUN_1405630f0(void* a_arg)
 
 // @f4 0x1405631a0
 namespace f4m_1405631a0 {
-// BGSLocalizedString::BGSLocalizedString  // src: PDB 1.10.155
-void FUN_1401b2cf0(void* string);
-// BGSLocalizedString::SetString  // src: PDB 1.10.155
-void FUN_1401b2e60(void* string, const char* value);
-
 // `vftable' of BGSEntryPointFunctionDataActivateChoice  // src: PDB 1.10.155
 extern const unsigned char DAT_142cb4498[];
 
-struct BGSPerk;    // src: PDB 1.10.155
-struct SpellItem;  // src: PDB 1.10.155
+class BGSPerk;    // src: PDB 1.10.155
+class SpellItem;  // src: PDB 1.10.155
 
 // BGSLocalizedString  // src: PDB 1.10.155
-struct BGSLocalizedString
+class BGSLocalizedString
 {
+public:
+    BGSLocalizedString();
+    void SetString(const char* apData);
+
     const void* StringData;
 };
 
-// BGSEntryPointFunctionDataActivateChoice : BGSEntryPointFunctionData  // src: PDB 1.10.155
-struct BGSEntryPointFunctionDataActivateChoice
+class BGSEntryPointFunctionData
 {
-    const void* vftable;                        // 0x00
-    BGSPerk* pParent;                           // 0x08
-    unsigned short ID;                          // 0x10
+public:
+    BGSEntryPointFunctionData(BGSPerk* apParent, unsigned short ausID, const void* apVftable)
+    {
+        pParent = apParent;
+        ID = ausID;
+        vftable = apVftable;
+    }
+
+    const void* vftable;        // 0x00
+    BGSPerk* pParent;           // 0x08
+    unsigned short ID;          // 0x10
+};
+
+// BGSEntryPointFunctionDataActivateChoice : BGSEntryPointFunctionData  // src: PDB 1.10.155
+class BGSEntryPointFunctionDataActivateChoice : public BGSEntryPointFunctionData
+{
+public:
+    BGSEntryPointFunctionDataActivateChoice(BGSPerk* apParent, unsigned short ausID);
+
     BGSLocalizedString ActivateChoiceLabel;     // 0x18
     SpellItem* pSpell;                          // 0x20
     unsigned short usFlags;                     // 0x28
 };
 
-// BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice  // src: PDB 1.10.155
-BGSEntryPointFunctionDataActivateChoice* FUN_1405631a0(
-    BGSEntryPointFunctionDataActivateChoice* self,
+// src: PC_PDB_2019 0x1405631a0
+BGSEntryPointFunctionDataActivateChoice::BGSEntryPointFunctionDataActivateChoice(
     BGSPerk* apParent,
     unsigned short ausID)
+    : BGSEntryPointFunctionData(apParent, ausID, DAT_142cb4498)
+    , ActivateChoiceLabel()
+    , pSpell(nullptr)
+    , usFlags(0)
 {
-    self->pParent = apParent;
-    self->ID = ausID;
-    self->vftable = DAT_142cb4498;
-    FUN_1401b2cf0(&self->ActivateChoiceLabel);
-    self->pSpell = nullptr;
-    self->usFlags = 0;
-    FUN_1401b2e60(&self->ActivateChoiceLabel, nullptr);
-    return self;
+    ActivateChoiceLabel.SetString(nullptr);
 }
 }   // namespace f4m_1405631a0
 
 // @f4 0x140563270
 namespace f4m_140563270 {
-struct Object;
-
-struct Member18_Object
+class BGSPerk;
+class BSFixedStringCS
 {
-	char data[0x8];
+public:
+	void* pData;
+	BSFixedStringCS();
 };
-
-struct Object
-{
-	void** pVtable;
-	unsigned __int64 u8;
-	unsigned short u10;
-	char pad12[0x6];
-	Member18_Object k18;
-};
-
 extern void* DAT_142cb4460[];
-void FUN_1401b2cf0(void*);
 
-Object* FUN_140563270(Object* apThis, unsigned __int64 auiArg1, unsigned short auiArg2)
+class BGSLocalizedString
 {
-	apThis->u8 = auiArg1;
-	apThis->u10 = (unsigned short)auiArg2;
-	apThis->pVtable = DAT_142cb4460;
-	FUN_1401b2cf0(&apThis->k18);
-	return apThis;
+public:
+	BSFixedStringCS StringData;
+	BGSLocalizedString();
+};
+
+class BGSEntryPointFunctionData
+{
+public:
+	void** pVtable;
+	BGSPerk* pParent;
+	unsigned short ID;
+
+	BGSEntryPointFunctionData(BGSPerk* apParent, unsigned short ausID)
+		: pParent(apParent), ID(ausID)
+	{
+		pVtable = DAT_142cb4460;
+	}
+};
+
+class BGSEntryPointFunctionDataText : public BGSEntryPointFunctionData
+{
+public:
+	BGSLocalizedString cText;
+
+	BGSEntryPointFunctionDataText(BGSPerk* apParent, unsigned short ausID);
+};
+
+// src: PC_PDB_2019 0x140563270
+BGSEntryPointFunctionDataText::BGSEntryPointFunctionDataText(BGSPerk* apParent, unsigned short ausID)
+	: BGSEntryPointFunctionData(apParent, ausID)
+{
 }
 }   // namespace f4m_140563270
 
 // @f4 0x1405632e0
 namespace f4m_1405632e0 {
-struct Member18
+class BSFixedStringCS
 {
-	char data[0x8];
+public:
+	~BSFixedStringCS();
+
+	void* pData;
 };
 
-struct Object
+class BGSLocalizedString
 {
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
+public:
+	BSFixedStringCS StringData;
 };
+
+class BGSEntryPointFunctionDataActivateChoice
+{
+public:
+	void** vfptr;
+	char pad08[0x10];
+	BGSLocalizedString ActivateChoiceLabel;
+};
+
 extern void* DAT_142cb4498[];
-void FUN_141b427e0(void* apThis);
 extern void* DAT_142cb42d8[];
 
-void FUN_1405632e0(Object* apThis)
+// src: PC_PDB_2019 0x1405632e0
+void BGSEntryPointFunctionDataActivateChoice_dtor(BGSEntryPointFunctionDataActivateChoice* self)
 {
-	apThis->pVtable = DAT_142cb4498;
-	FUN_141b427e0(&apThis->k18);
-	apThis->pVtable = DAT_142cb42d8;
+	self->vfptr = DAT_142cb4498;
+	self->ActivateChoiceLabel.StringData.~BSFixedStringCS();
+	self->vfptr = DAT_142cb42d8;
 }
 }   // namespace f4m_1405632e0
 
 // @f4 0x140563310
 namespace f4m_140563310 {
-// The engine memory manager with its one-time-init state.  src: reasoned name
-extern "C" int32_t DAT_1438cce00;
+extern "C" unsigned int DAT_1438cce00;
 extern "C" uint8_t DAT_1438cc980[];
-extern "C" void FUN_141b0f450(void* manager, int32_t* state);
 
-// The vtable restored when the object is torn down.  src: reasoned name
-extern "C" char DAT_142cb42d8[];
+class MemoryManager
+{
+public:
+	bool bInitialized; // +0x0
 
-// An object owning one pointer that is released during teardown.
-// src: reasoned name
-struct Payload {
-    void*   vtable;    // +0x00
-    uint8_t pad08[0x10];
-    void*   field18;   // +0x18
+	void Deallocate(void* apMemory, bool abAligned);
+	static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
 };
 
-// Releases the owned pointer and restores the vtable.
-// src: reasoned name
-void FUN_140563310(Payload* self)
-{
-    void* owned = self->field18;
-    if (owned != NULL)
-    {
-        if (DAT_1438cce00 != 2)
-            FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)DAT_1438cc980)->Deallocate(owned, false);
-        self->field18 = NULL;
-    }
+extern "C" void* DAT_142cb42d8[];
 
-    self->vtable = DAT_142cb42d8;
+template <class T, int N, class TMemoryManagementPol>
+class BSStringT
+{
+public:
+	T* pString;
+};
+
+class BGSEntryPointFunctionData
+{
+public:
+	void** vfptr;
+	char pad08[0x10];
+};
+
+class BGSEntryPointFunctionDataBooleanGraphVariable : public BGSEntryPointFunctionData
+{
+public:
+	BSStringT<char, -1, void> cVariable;
+
+	~BGSEntryPointFunctionDataBooleanGraphVariable();
+};
+
+// src: PC_PDB_2019 0x140563310
+BGSEntryPointFunctionDataBooleanGraphVariable::~BGSEntryPointFunctionDataBooleanGraphVariable()
+{
+	char* pString = cVariable.pString;
+	if (pString != NULL)
+	{
+		if (DAT_1438cce00 != 2)
+			MemoryManager::UpdateInitState(reinterpret_cast<char*>(DAT_1438cc980), &DAT_1438cce00);
+		reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Deallocate(pString, false);
+		cVariable.pString = NULL;
+	}
+
+	vfptr = DAT_142cb42d8;
 }
 }   // namespace f4m_140563310
 
 // @f4 0x1405633c0
 namespace f4m_1405633c0 {
-struct Member18
+class BSFixedStringCS
 {
-	char data[0x8];
+public:
+	~BSFixedStringCS();
+
+	void* pData;
 };
 
-struct Object
+class BGSLocalizedString
 {
-	void** pVtable;
-	char pad08[0x10];
-	Member18 k18;
+public:
+	BSFixedStringCS StringData;
 };
-void FUN_141b427e0(void* apThis);
+
+class BGSEntryPointFunctionDataText
+{
+public:
+	void** vfptr;
+	char pad08[0x10];
+	BGSLocalizedString cText;
+};
+
 extern void* DAT_142cb42d8[];
 
-void FUN_1405633c0(Object* apThis)
+// src: PC_PDB_2019 0x1405633c0
+void BGSEntryPointFunctionDataText_dtor(BGSEntryPointFunctionDataText* self)
 {
-	FUN_141b427e0(&apThis->k18);
-	apThis->pVtable = DAT_142cb42d8;
+	self->cText.StringData.~BSFixedStringCS();
+	self->vfptr = DAT_142cb42d8;
 }
 }   // namespace f4m_1405633c0
 
@@ -592,398 +659,499 @@ uint32_t PointerArray_1405637d0::FUN_1405637d0()
 
 // @f4 0x140563810
 namespace f4m_140563810 {
-class BGSEntryPointFunctionData;
+class BGSEntryPointFunctionData {
+public:
+	virtual BGSEntryPointFunctionData* CheckConvert(unsigned char /*aucFunction*/) const;
+};
 
-int FUN_140563810(const BGSEntryPointFunctionData*)
+// src: PC_PDB_2019 0x140563810
+BGSEntryPointFunctionData* BGSEntryPointFunctionData::CheckConvert(unsigned char /*aucFunction*/) const
 {
-    return 0;
+	return 0;
 }
 }   // namespace f4m_140563810
 
 // @f4 0x140563820
 namespace f4m_140563820 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct EntryPointPerkEntryData {
+	unsigned char cEntryPoint;
+	unsigned char cFunction;
+	unsigned char cNumConditions;
 };
 
-unsigned int FUN_140563820(UnkObject* self) {
-    return self->unk10;
+class BGSEntryPointPerkEntry {
+public:
+	char pad00[0x10];
+	EntryPointPerkEntryData Data;
+
+	unsigned char GetEntryPoint() const;
+};
+
+// src: PC_PDB_2019 0x140563820
+unsigned char BGSEntryPointPerkEntry::GetEntryPoint() const {
+	return Data.cEntryPoint;
 }
 }   // namespace f4m_140563820
 
 // @f4 0x140563830
 namespace f4m_140563830 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class TESLevItem;
+
+class BGSEntryPointFunctionDataLeveledList {
+public:
+	char pad00[0x18];
+	TESLevItem* pLeveledList;
+
+	TESLevItem* GetLeveledList();
 };
 
-void* FUN_140563830(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140563830
+TESLevItem* BGSEntryPointFunctionDataLeveledList::GetLeveledList() {
+	return pLeveledList;
 }
 }   // namespace f4m_140563830
 
 // @f4 0x140563840
 namespace f4m_140563840 {
-struct Object;
-
-struct Object
+class BGSEntryPointFunctionDataActivateChoice
 {
+public:
 	char pad00[0x28];
-	unsigned short u28;
+	unsigned short usFlags;
+
+	bool GetReplaceDefault() const;
 };
 
-
-
-unsigned int FUN_140563840(Object* apThis)
+// src: PC_PDB_2019 0x140563840
+bool BGSEntryPointFunctionDataActivateChoice::GetReplaceDefault() const
 {
-
-	return (apThis->u28 >> 1) & 1;
+	return ((usFlags >> 1) & 1) != 0;
 }
 }   // namespace f4m_140563840
 
 // @f4 0x140563850
 namespace f4m_140563850 {
-struct Record_140563850
+class BGSEntryPointFunctionDataActivateChoice
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned short flags;
+public:
+	char pad00[0x28];
+	unsigned short usFlags;
+
+	bool GetRunImmediately() const;
 };
-unsigned int FUN_140563850(const Record_140563850* record)
+
+// src: PC_PDB_2019 0x140563850
+bool BGSEntryPointFunctionDataActivateChoice::GetRunImmediately() const
 {
-    return record->flags & 0x1u;
+	return (usFlags & 0x1u) != 0;
 }
 }   // namespace f4m_140563850
 
 // @f4 0x140563860
 namespace f4m_140563860 {
-// src: RTTI .?AVBGSEntryPointFunctionDataAVAndValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataAVAndValue {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_140563860();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		AV_AND_VALUE = 8,
+	};
 };
 
-// Returns the constant 8 for this class.
-uint32_t BGSEntryPointFunctionDataAVAndValue::FUN_140563860()
+class BGSEntryPointFunctionDataAVAndValue : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x140563860
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataAVAndValue::GetType() const
 {
-    return 8;
+	return AV_AND_VALUE;
 }
 }   // namespace f4m_140563860
 
 // @f4 0x140563870
 namespace f4m_140563870 {
-// src: RTTI .?AVBGSEntryPointFunctionDataActivateChoice@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataActivateChoice {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_140563870();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		ACTIVATE_CHOICE = 4,
+	};
 };
 
-// Returns the constant 4 for this class.
-uint32_t BGSEntryPointFunctionDataActivateChoice::FUN_140563870()
+class BGSEntryPointFunctionDataActivateChoice : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x140563870
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataActivateChoice::GetType() const
 {
-    return 4;
+	return ACTIVATE_CHOICE;
 }
 }   // namespace f4m_140563870
 
 // @f4 0x140563880
 namespace f4m_140563880 {
-// src: RTTI .?AVBGSEntryPointFunctionDataBooleanGraphVariable@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataBooleanGraphVariable {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_140563880();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		BOOLEAN_GRAPH_VARIABLE = 6,
+	};
 };
 
-// Returns the constant 6 for this class.
-uint32_t BGSEntryPointFunctionDataBooleanGraphVariable::FUN_140563880()
+class BGSEntryPointFunctionDataBooleanGraphVariable : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x140563880
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataBooleanGraphVariable::GetType() const
 {
-    return 6;
+	return BOOLEAN_GRAPH_VARIABLE;
 }
 }   // namespace f4m_140563880
 
 // @f4 0x140563890
 namespace f4m_140563890 {
-// src: RTTI .?AVBGSEntryPointFunctionDataLeveledList@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataLeveledList {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_140563890();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		LEVELED_LIST = 3,
+	};
 };
 
-// Returns the constant 3 for this class.
-uint32_t BGSEntryPointFunctionDataLeveledList::FUN_140563890()
+class BGSEntryPointFunctionDataLeveledList : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x140563890
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataLeveledList::GetType() const
 {
-    return 3;
+	return LEVELED_LIST;
 }
 }   // namespace f4m_140563890
 
 // @f4 0x1405638a0
 namespace f4m_1405638a0 {
-// src: RTTI .?AVBGSEntryPointFunctionDataOneValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataOneValue {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_1405638a0();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		ONE_VALUE = 1,
+	};
 };
 
-// Returns the constant 1 for this class.
-uint32_t BGSEntryPointFunctionDataOneValue::FUN_1405638a0()
+class BGSEntryPointFunctionDataOneValue : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x1405638a0
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataOneValue::GetType() const
 {
-    return 1;
+	return ONE_VALUE;
 }
 }   // namespace f4m_1405638a0
 
 // @f4 0x1405638b0
 namespace f4m_1405638b0 {
-// src: RTTI .?AVBGSEntryPointFunctionDataSpellItem@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataSpellItem {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_1405638b0();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		SPELL = 5,
+	};
 };
 
-// Returns the constant 5 for this class.
-uint32_t BGSEntryPointFunctionDataSpellItem::FUN_1405638b0()
+class BGSEntryPointFunctionDataSpellItem : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x1405638b0
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataSpellItem::GetType() const
 {
-    return 5;
+	return SPELL;
 }
 }   // namespace f4m_1405638b0
 
 // @f4 0x1405638c0
 namespace f4m_1405638c0 {
-// src: RTTI .?AVBGSEntryPointFunctionDataText@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataText {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_1405638c0();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		TEXT = 7,
+	};
 };
 
-// Returns the constant 7 for this class.
-uint32_t BGSEntryPointFunctionDataText::FUN_1405638c0()
+class BGSEntryPointFunctionDataText : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x1405638c0
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataText::GetType() const
 {
-    return 7;
+	return TEXT;
 }
 }   // namespace f4m_1405638c0
 
 // @f4 0x1405638d0
 namespace f4m_1405638d0 {
-// src: RTTI .?AVBGSEntryPointFunctionDataTwoValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSEntryPointFunctionDataTwoValue {
+class BGSEntryPointFunctionData {
 public:
-    virtual uint32_t FUN_1405638d0();  // vtable slot 1
+	enum ENTRY_POINT_FUNCTION_DATA : int {
+		TWO_VALUE = 2,
+	};
 };
 
-// Returns the constant 2 for this class.
-uint32_t BGSEntryPointFunctionDataTwoValue::FUN_1405638d0()
+class BGSEntryPointFunctionDataTwoValue : public BGSEntryPointFunctionData {
+public:
+	virtual ENTRY_POINT_FUNCTION_DATA GetType() const;  // vtable slot 1
+};
+
+// src: PC_PDB_2019 0x1405638d0
+BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA BGSEntryPointFunctionDataTwoValue::GetType() const
 {
-    return 2;
+	return TWO_VALUE;
 }
 }   // namespace f4m_1405638d0
 
 // @f4 0x1405638e0
 namespace f4m_1405638e0 {
-float FUN_1405638e0(float* param)
+class BGSEntryPointFunctionDataTwoValue {
+public:
+	char pad00[0x18];
+	float fValue1;
+
+	float GetValue1();
+};
+
+// src: PC_PDB_2019 0x1405638e0
+float BGSEntryPointFunctionDataTwoValue::GetValue1()
 {
-	return param[6];
+	return fValue1;
 }
 }   // namespace f4m_1405638e0
 
 // @f4 0x1405638f0
 namespace f4m_1405638f0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    unsigned char pad18;
-    unsigned char pad19;
-    unsigned char pad1a;
-    unsigned char pad1b;
-    float unk1c;
+class BGSEntryPointFunctionDataTwoValue {
+public:
+	char pad00[0x1C];
+	float fValue2;
+
+	float GetValue2();
 };
 
-float FUN_1405638f0(C* self)
+// src: PC_PDB_2019 0x1405638f0
+float BGSEntryPointFunctionDataTwoValue::GetValue2()
 {
-    return self->unk1c;
+	return fValue2;
 }
 }   // namespace f4m_1405638f0
 
 // @f4 0x140563900
 namespace f4m_140563900 {
-// Reads the float stored at offset 0x18 and returns it.
-struct FUN_140563900_Owner
+class BGSEntryPointFunctionDataOneValue
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    float f18;
+public:
+	char pad00[0x18];
+	float fValue;
+
+	float GetValue();
 };
 
-static_assert(offsetof(FUN_140563900_Owner, f18) == 0x18, "");
+static_assert(offsetof(BGSEntryPointFunctionDataOneValue, fValue) == 0x18, "");
 
-float FUN_140563900(FUN_140563900_Owner* a)
+// src: PC_PDB_2019 0x140563900
+float BGSEntryPointFunctionDataOneValue::GetValue()
 {
-    return a->f18;
+	return fValue;
 }
 }   // namespace f4m_140563900
 
 // @f4 0x140563910
 namespace f4m_140563910 {
-// src: RTTI .?AVBGSEntryPointFunctionData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
+class TESForm;
+class BGSPerkEntry;
+
 class BGSEntryPointFunctionData {
 public:
-    virtual void FUN_140563910();  // vtable slot 2
-    virtual void FUN_1405620d0();  // vtable slot 3
+	virtual void InitItem(TESForm* /*apOwner*/);         // vtable slot 2
+	virtual void ApplyOnAdd(TESForm*, BGSPerkEntry*);    // vtable slot 3
 };
 
+// src: PC_PDB_2019 0x140563910
 // Does nothing in this class.
-void BGSEntryPointFunctionData::FUN_140563910()
+void BGSEntryPointFunctionData::InitItem(TESForm* /*apOwner*/)
 {
 }
 }   // namespace f4m_140563910
 
 // @f4 0x140563920
 namespace f4m_140563920 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class ActorValueInfo;
+
+class BGSEntryPointFunctionDataAVAndValue {
+public:
+	char pad00[0x18];
+	ActorValueInfo* pActorValue;
+
+	const ActorValueInfo* QActorValue() const;
 };
 
-void* FUN_140563920(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140563920
+const ActorValueInfo* BGSEntryPointFunctionDataAVAndValue::QActorValue() const {
+	return pActorValue;
 }
 }   // namespace f4m_140563920
 
 // @f4 0x140563930
 namespace f4m_140563930 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+class SpellItem;
+
+class BGSEntryPointFunctionDataActivateChoice {
+public:
+	char pad00[0x20];
+	SpellItem* pSpell;
+
+	SpellItem* QSpell() const;
 };
 
-void* FUN_140563930(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x140563930
+SpellItem* BGSEntryPointFunctionDataActivateChoice::QSpell() const {
+	return pSpell;
 }
 }   // namespace f4m_140563930
 
 // @f4 0x140563940
 namespace f4m_140563940 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class SpellItem;
+
+class BGSEntryPointFunctionDataSpellItem {
+public:
+	char pad00[0x18];
+	SpellItem* pSpell;
+
+	SpellItem* QSpell();
 };
 
-void* FUN_140563940(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x140563940
+SpellItem* BGSEntryPointFunctionDataSpellItem::QSpell() {
+	return pSpell;
 }
 }   // namespace f4m_140563940
 
 // @f4 0x140563950
 namespace f4m_140563950 {
-struct Object;
-
-struct Object
+class BSFixedStringCS
 {
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+public:
+	void* pData;
 };
 
-void FUN_1401b2e10(void*);
-
-void FUN_140563950(Object* apArg1)
+class BGSLocalizedString
 {
-    FUN_1401b2e10(&apArg1->m18);
+public:
+	BSFixedStringCS StringData;
+	const char* QString() const;
+};
+
+class BGSEntryPointFunctionDataText
+{
+public:
+	char pad00[0x18];
+	BGSLocalizedString cText;
+
+	const char* QText();
+};
+
+// src: PC_PDB_2019 0x140563950
+const char* BGSEntryPointFunctionDataText::QText()
+{
+	return cText.QString();
 }
 }   // namespace f4m_140563950
 
 // @f4 0x140563960
 namespace f4m_140563960 {
-// Unknown class; FUN_140563960 returns the float stored at offset 0x20.  src: placeholder
-struct Unk_140563960
+class BGSEntryPointFunctionDataAVAndValue
 {
-    int   unk00;
-    int   unk04;
-    int   unk08;
-    int   unk0C;
-    int   unk10;
-    int   unk14;
-    int   unk18;
-    int   unk1C;
-    float unk20;
+public:
+	char pad00[0x20];
+	float fValue;
+
+	float QValue();
 };
 
-float FUN_140563960(Unk_140563960* object)
+// src: PC_PDB_2019 0x140563960
+float BGSEntryPointFunctionDataAVAndValue::QValue()
 {
-    return object->unk20;
+	return fValue;
 }
 }   // namespace f4m_140563960
 
 // @f4 0x140563970
 namespace f4m_140563970 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+class DynamicMemoryManagementPol;
+
+template <class CharT, int Size, class AllocPol>
+class BSStringT {
+public:
+	char data[0x10];
 };
 
-void* FUN_140563970(UnkObject* self) {
-    return &self->unk18;
+class BGSEntryPointFunctionDataBooleanGraphVariable {
+public:
+	char pad00[0x18];
+	BSStringT<char, -1, DynamicMemoryManagementPol> cVariable;
+
+	const BSStringT<char, -1, DynamicMemoryManagementPol>& QVariable() const;
+};
+
+// src: PC_PDB_2019 0x140563970
+const BSStringT<char, -1, DynamicMemoryManagementPol>& BGSEntryPointFunctionDataBooleanGraphVariable::QVariable() const {
+	return cVariable;
 }
 }   // namespace f4m_140563970
 
 // @f4 0x140563980
 namespace f4m_140563980 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+class ActorValueInfo;
+
+class BGSEntryPointFunctionDataAVAndValue {
+public:
+	char pad00[0x18];
+	ActorValueInfo* pActorValue;
+
+	void SetActorValue(ActorValueInfo* apValue);
 };
 
-void FUN_140563980(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x140563980
+void BGSEntryPointFunctionDataAVAndValue::SetActorValue(ActorValueInfo* apValue) {
+	pActorValue = apValue;
 }
 }   // namespace f4m_140563980
 
 // @f4 0x140563990
 namespace f4m_140563990 {
-// Object touched by this setter; only the field at offset 0x20 is known.
-struct Unk563990 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    float unk20;
+// src: PC_PDB_2019 0x140563990
+class BGSEntryPointFunctionDataAVAndValue
+{
+public:
+	void SetValue(float afValue);
+
+	void* unk00;
+	void* unk08;
+	void* unk10;
+	void* unk18;
+	float fValue;
 };
 
-static_assert(offsetof(Unk563990, unk20) == 0x20, "field offset");
+static_assert(offsetof(BGSEntryPointFunctionDataAVAndValue, fValue) == 0x20, "field offset");
 
-// Stores the float argument into the object's field at offset 0x20.
-void FUN_140563990(Unk563990* obj, float value)
+void BGSEntryPointFunctionDataAVAndValue::SetValue(float afValue)
 {
-    obj->unk20 = value;
+	this->fValue = afValue;
 }
 }   // namespace f4m_140563990
 

@@ -9,6 +9,8 @@
 #include "BSTSingletonImplicit.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <new>
+#include "BSPathingRequest.h"
+#include "MovementActorAvoidanceParameters.h"
 
 // @f4 0x1424c2110
 namespace f4m_1424c2110 {
@@ -122,20 +124,16 @@ BSPathingRequest::~BSPathingRequest()
 }   // namespace f4m_1424c2110
 
 // @f4 0x1424c2210
-namespace f4m_1424c2210 {
-// Does nothing (an empty override or callback).
-void FUN_1424c2210()
+// src: PC_PDB_2019 0x1424c2210
+void BSPathingRequest::InitSDM()
 {
 }
-}   // namespace f4m_1424c2210
 
 // @f4 0x1424c2220
-namespace f4m_1424c2220 {
-// Does nothing (an empty override or callback).
-void FUN_1424c2220()
+// src: PC_PDB_2019 0x1424c2220
+void BSPathingRequest::KillSDM()
 {
 }
-}   // namespace f4m_1424c2220
 
 // @f4 0x1424c2230
 namespace f4m_1424c2230 {
@@ -643,14 +641,10 @@ void FUN_1424c25b0(BSPathingRequest* pThis, BSPathingStreamRead& arStream)
 }   // namespace f4m_1424c25b0
 
 // @f4 0x1424c26c0
-namespace f4m_1424c26c0 {
-class QuestPathingRequest;
-
-// src: RTTI (slot 5 of QuestPathingRequest's vtable, shared with 45 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_1424c26c0(QuestPathingRequest* object)
+// src: PC_PDB_2019 0x1424c26c0
+void BSPathingRequest::CheckValid() const
 {
 }
-}   // namespace f4m_1424c26c0
 
 // @f4 0x1424c26d0
 namespace f4m_1424c26d0 {
@@ -728,26 +722,18 @@ Obj* FUN_1424c28a0(Obj* self) { return (Obj*)((char*)self + 0xe0); }
 }   // namespace f4m_1424c28a0
 
 // @f4 0x1424c28b0
-namespace f4m_1424c28b0 {
-int FUN_1425627e0(void* self, unsigned int value);
-
-// src: reasoned - advances self by 0xe0 and tail-calls FUN_1425627e0 with 0
-int FUN_1424c28b0(void* self)
+// src: PC_PDB_2019 0x1424c28b0
+void BSPathingRequest::SetActorAvoidanceParametersAllActors()
 {
-    return FUN_1425627e0((char*)self + 0xe0, 0);
+    ActorAvoidanceParameters.SetActorAvoidanceType(MovementActorAvoidanceParameters::AVOID_ALL_ACTORS);
 }
-}   // namespace f4m_1424c28b0
 
 // @f4 0x1424c28d0
-namespace f4m_1424c28d0 {
-void FUN_1425627e0(void* member, int mode);
-
-// Calls FUN_1425627e0 on the object's member at offset 0xE0 with mode 1.
-void FUN_1424c28d0(char* object)
+// src: PC_PDB_2019 0x1424c28d0
+void BSPathingRequest::SetActorAvoidanceParametersNoActor()
 {
-    FUN_1425627e0(object + 0xE0, 1);
+    ActorAvoidanceParameters.SetActorAvoidanceType(MovementActorAvoidanceParameters::AVOID_NO_ACTORS);
 }
-}   // namespace f4m_1424c28d0
 
 // @f4 0x1424c28f0
 namespace f4m_1424c28f0 {
@@ -942,12 +928,30 @@ bool BSPathingRequest::IsValid() const
 
 // @f4 0x1424c2ad0
 namespace f4m_1424c2ad0 {
-extern const float DAT_1438a6a28;  // a float setting
+extern float DAT_1438a6a28;   // the value of the setting fPathingLargeActorRadius
 
-// Answers true when flag 0x10 of the byte at +0xDC is set, or when the value at +0xC0 reaches DAT_1438a6a28.
-bool FUN_1424c2ad0(const char* object)
+class BSPathingActorAttributes
 {
-    if ((object[0xDC] & 0x10) || !(DAT_1438a6a28 > *reinterpret_cast<const float*>(object + 0xC0))) {
+public:
+    float fRadius;   // 0x0
+    char pad04[0x18];
+    unsigned char ucTraversalFlags;   // 0x1C
+};
+
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    bool GetLargeCreature() const;
+
+    char pad08[0xb8];
+    BSPathingActorAttributes ActorAttributes;   // 0xC0
+};
+
+// src: PC_PDB_2019 0x1424c2ad0
+bool BSPathingRequest::GetLargeCreature() const
+{
+    if ((ActorAttributes.ucTraversalFlags & 0x10) || !(DAT_1438a6a28 > ActorAttributes.fRadius)) {
         return true;
     }
     return false;
@@ -1013,15 +1017,11 @@ void FUN_1424c2b00(Owner* self, const void* source, bool active, float value, bo
 }   // namespace f4m_1424c2b00
 
 // @f4 0x1424c2be0
-namespace f4m_1424c2be0 {
-class QuestPathingRequest;
-
-// src: RTTI (slot 7 of QuestPathingRequest's vtable, shared with 22 other vtables); the function's name is not known. It returns true.
-bool FUN_1424c2be0(QuestPathingRequest* object)
+// src: PC_PDB_2019 0x1424c2be0
+bool BSPathingRequest::UpdateRequest()
 {
     return true;
 }
-}   // namespace f4m_1424c2be0
 
 // @f4 0x1424c2bf0
 namespace f4m_1424c2bf0 {

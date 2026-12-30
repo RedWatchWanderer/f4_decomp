@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "CombatBehaviorTree.h"
 
 // @f4 0x1410c9020
 namespace f4m_1410c9020 {
@@ -300,13 +301,11 @@ extern "C" void FUN_1410c9550(CombatBehaviorTree_1410c9550* self)
 }   // namespace f4m_1410c9550
 
 // @f4 0x1410c9590
-namespace f4m_1410c9590 {
-// Always true (a trivial override).
-bool FUN_1410c9590()
+// src: PC_PDB_2019 0x1410c9590
+bool CombatBehaviorTree::ValidateTree() const
 {
     return true;
 }
-}   // namespace f4m_1410c9590
 
 // @f4 0x1410c95a0
 namespace f4m_1410c95a0 {

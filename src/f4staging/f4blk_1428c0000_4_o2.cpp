@@ -7,6 +7,9 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSDFLightShader.h"
+#include "BSLightingShaderPropertyFloatController.h"
+#include "NiFloatInterpController.h"
 
 // @f4 0x1428c4290
 namespace f4m_1428c4290 {
@@ -97,12 +100,11 @@ void BSDFLightShader::FUN_1428c4290()
 }   // namespace f4m_1428c4290
 
 // @f4 0x1428c43b0
-namespace f4m_1428c43b0 {
-int FUN_1428c43b0()
+// src: PC_PDB_2019 0x1428c43b0
+unsigned int BSDFLightShader::GetShaderDeclFromID(unsigned int auiID)
 {
     return 0;
 }
-}   // namespace f4m_1428c43b0
 
 // @f4 0x1428c43c0
 namespace f4m_1428c43c0 {
@@ -392,15 +394,11 @@ void FUN_1428c4870(BSLightingShaderPropertyFloatController* controller, NiStream
 }   // namespace f4m_1428c4870
 
 // @f4 0x1428c48c0
-namespace f4m_1428c48c0 {
-void FUN_141c56440();
-
-void FUN_1428c48c0(void)
+// src: PC_PDB_2019 0x1428c48c0
+bool BSLightingShaderPropertyFloatController::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c56440();
-    return;
+    return NiFloatInterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c48c0
 
 // @f4 0x1428c48d0
 namespace f4m_1428c48d0 {
@@ -441,15 +439,11 @@ void FUN_1428c48d0(Source* object, Holder* holder)
 }   // namespace f4m_1428c48d0
 
 // @f4 0x1428c4920
-namespace f4m_1428c4920 {
-void FUN_141c56460();
-
-void FUN_1428c4920(void)
+// src: PC_PDB_2019 0x1428c4920
+bool BSLightingShaderPropertyFloatController::IsEqual(NiObject* pkObject)
 {
-    FUN_141c56460();
-    return;
+    return NiFloatInterpController::IsEqual(pkObject);
 }
-}   // namespace f4m_1428c4920
 
 // @f4 0x1428c4930
 namespace f4m_1428c4930 {
@@ -775,15 +769,13 @@ void BSLightingShaderPropertyFloatController::FUN_1428c4cb0(float& value) const
 }   // namespace f4m_1428c4cb0
 
 // @f4 0x1428c4ce0
-namespace f4m_1428c4ce0 {
-void FUN_1428c4930();
-
-void FUN_1428c4ce0(void)
+namespace CreateNS_BSLightingShaderPropertyFloatController {
+// src: PC_PDB_2019 0x1428c4ce0
+NiObject* Create()
 {
-    FUN_1428c4930();
-    return;
+    return BSLightingShaderPropertyFloatController::CreateObject();
 }
-}   // namespace f4m_1428c4ce0
+}
 
 // @f4 0x1428c4cf0
 namespace f4m_1428c4cf0 {
@@ -1005,59 +997,18 @@ int FUN_1428c4ec0(void)
 }   // namespace f4m_1428c4ec0
 
 // @f4 0x1428c4ed0
-namespace f4m_1428c4ed0 {
-struct Holder
+// src: PC_PDB_2019 0x1428c4ed0
+unsigned int BSLightingShaderPropertyFloatController::QType() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3C;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4C;
-    int unk50;
-};
-
-// Returns the integer held at offset 0x50.
-int FUN_1428c4ed0(Holder* self)
-{
-    return self->unk50;
+    return uiType;
 }
-}   // namespace f4m_1428c4ed0
 
 // @f4 0x1428c4ee0
-namespace f4m_1428c4ee0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-void FUN_1428c4ee0(UnkObject* self, int value) {
-    self->unk50 = value;
+// src: PC_PDB_2019 0x1428c4ee0
+void BSLightingShaderPropertyFloatController::SetType(unsigned int auiType)
+{
+    uiType = auiType;
 }
-}   // namespace f4m_1428c4ee0
 
 // @f4 0x1428c4ef0
 namespace f4m_1428c4ef0 {

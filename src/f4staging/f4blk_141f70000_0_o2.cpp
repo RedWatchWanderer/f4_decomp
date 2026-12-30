@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSOffsetAnimationGenerator.h"
 
 // @f4 0x141f70070
 namespace f4m_141f70070 {
@@ -182,14 +183,11 @@ void FUN_141f70190(Object4* apArg1, void* apArg2, Object3* apArg3, void* apArg4)
 }   // namespace f4m_141f70190
 
 // @f4 0x141f70260
-namespace f4m_141f70260 {
-class BSOffsetAnimationGenerator;
-
-bool FUN_141f70260(const BSOffsetAnimationGenerator*)
+// src: PC_PDB_2019 0x141f70260
+bool BSOffsetAnimationGenerator::canRecycleOutput() const
 {
     return true;
 }
-}   // namespace f4m_141f70260
 
 // @f4 0x141f70270
 namespace f4m_141f70270 {

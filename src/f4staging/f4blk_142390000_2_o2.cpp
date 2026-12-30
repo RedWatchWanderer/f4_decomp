@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_Hairliner.h"
 
 // @f4 0x142392070
 namespace f4m_142392070 {
@@ -890,26 +891,19 @@ bool FloatKey_142392c10::FUN_142392c10(const FloatKey_142392c10& a_other) const
 }   // namespace f4m_142392c10
 
 // @f4 0x142392c20
-namespace f4m_142392c20 {
-// Same code as 0x142377450 (matched). Original name unknown.
-
-struct PositionedItem
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142392c20
+bool Hairliner::cmpMonoChains(const Hairliner::MonoChainType* a, const Hairliner::MonoChainType* b)
 {
-    void* owner;
-    float x;
-    float y;
-    float z;
-};
-
-bool FUN_142392c20(const PositionedItem* first, const PositionedItem* second)
-{
-    if (first->x != second->x)
-        return first->x < second->x;
-    if (first->y != second->y)
-        return first->y < second->y;
-    return first->z < second->z;
+    if (a->ySort != b->ySort)
+        return a->ySort < b->ySort;
+    if (a->xb != b->xb)
+        return a->xb < b->xb;
+    return a->xt < b->xt;
 }
-}   // namespace f4m_142392c20
+}
+}
 
 // @f4 0x142392c70
 namespace f4m_142392c70 {

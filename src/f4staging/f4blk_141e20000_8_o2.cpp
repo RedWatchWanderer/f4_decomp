@@ -2,16 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclUpdateAllVertexFramesOperator.h"
 
 // @f4 0x141e28060
-namespace f4m_141e28060 {
-class hclUpdateAllVertexFramesOperator;
-
-// src: RTTI (slot 8 of hclUpdateAllVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141e28060(hclUpdateAllVertexFramesOperator* object)
+// src: PC_PDB_2019 0x141e28060
+void hclUpdateAllVertexFramesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141e28060
 
 // @f4 0x141e28070
 namespace f4m_141e28070 {

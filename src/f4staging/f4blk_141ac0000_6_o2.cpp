@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_141ac0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkTrackerEnumLayoutHandler.h"
+#include "hkTrackerFlagsLayoutHandler.h"
+#include "hkTrackerJobQueueDynamicDataLayoutHandler.h"
+#include "hkTrackerSetLayoutHandler.h"
 
 
 // @f4 0x141ac6030
@@ -69,13 +73,11 @@ void FUN_141ac6040(uint64_t argument1,uint64_t argument2,int64_t argument3,uint6
 }   // namespace f4m_141ac6040
 
 // @f4 0x141ac6160
-namespace f4m_141ac6160 {
-// hkTrackerJobQueueDynamicDataLayoutHandler::getSize - reports the fixed layout size.
-unsigned __int64 FUN_141ac6160()
+// src: PC_PDB_2019 0x141ac6160
+unsigned __int64 hkTrackerJobQueueDynamicDataLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 0x220;
 }
-}   // namespace f4m_141ac6160
 
 // @f4 0x141ac6170
 namespace f4m_141ac6170 {
@@ -200,20 +202,19 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
 }   // namespace f4m_141ac61a0
 
 // @f4 0x141ac6240
-namespace f4m_141ac6240 {
-// Returns the fixed layout size reported for this handler.
-unsigned int FUN_141ac6240()
+// src: PC_PDB_2019 0x141ac6240
+unsigned __int64 hkTrackerSetLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*)
 {
     return 24u;
 }
-}   // namespace f4m_141ac6240
 
 // @f4 0x141ac6250
-namespace f4m_141ac6250 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac6250() {
+// src: PC_PDB_2019 0x141ac6250
+void hkTrackerFlagsLayoutHandler::getReferences(
+    hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType,
+    hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
+{
 }
-}   // namespace f4m_141ac6250
 
 // @f4 0x141ac6260
 namespace f4m_141ac6260 {
@@ -259,11 +260,12 @@ uint64_t hkTrackerFlagsLayoutHandler::getSize(const hkTrackerTypeTreeNode* node,
 }   // namespace f4m_141ac6260
 
 // @f4 0x141ac6270
-namespace f4m_141ac6270 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141ac6270() {
+// src: PC_PDB_2019 0x141ac6270
+void hkTrackerEnumLayoutHandler::getReferences(
+    hkTrackerLayoutBlock* curBlock, const void* curData, const hkTrackerTypeTreeNode* curType,
+    hkTrackerLayoutCalculator* layoutCalc, hkArray<hkTrackerLayoutBlock const*,hkContainerTempAllocator>&)
+{
 }
-}   // namespace f4m_141ac6270
 
 // @f4 0x141ac6280
 namespace f4m_141ac6280 {

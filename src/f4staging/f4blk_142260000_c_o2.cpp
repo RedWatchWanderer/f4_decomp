@@ -256,32 +256,66 @@ unsigned Scaleform::GFx::Sprite::GetLoadingFrame() const {
 
 // @f4 0x14226c290
 namespace f4m_14226c290 {
-struct Object;
-struct Object2;
-struct Object3;
+namespace Scaleform {
+class MemoryHeap;
+}
 
-struct Object
+namespace Scaleform {
+namespace GFx {
+class ASMovieRootBase;
+class MovieImpl;
+
+class DisplayObjectBase
 {
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+public:
+    virtual ~DisplayObjectBase();
+
+    char pad08[0x18];
+    ASMovieRootBase* pASRoot;   // 0x20
 };
 
-struct Object2
+class DisplayObject : public DisplayObjectBase
 {
-    uint8_t pad0[0x10];
-    Object3* m10; // +0x10
 };
 
-struct Object3
+class InteractiveObject : public DisplayObject
 {
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
 };
 
-
-void* FUN_14226c290(Object* apArg1)
+class DisplayObjContainer : public InteractiveObject
 {
-    return apArg1->m20->m10->m40;
+};
+
+class ASMovieRootBase
+{
+public:
+    virtual ~ASMovieRootBase();
+
+    char pad08[0x8];
+    MovieImpl* pMovieImpl;   // 0x10
+};
+
+class MovieImpl
+{
+public:
+    virtual ~MovieImpl();
+
+    char pad08[0x38];
+    Scaleform::MemoryHeap* pHeap;   // 0x40
+};
+
+class Sprite : public DisplayObjContainer
+{
+public:
+    Scaleform::MemoryHeap* GetMovieHeap() const;
+};
+
+// src: PC_PDB_2019 0x14226c290
+Scaleform::MemoryHeap* Sprite::GetMovieHeap() const
+{
+    return pASRoot->pMovieImpl->pHeap;
+}
+}
 }
 }   // namespace f4m_14226c290
 

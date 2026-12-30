@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <string.h>
+#include "MovementHandlerArbiter.h"
 
 // @f4 0x1424e80e0
 namespace f4m_1424e80e0 {
@@ -170,73 +171,32 @@ void FUN_1424e82c0(MovementHandlerArbiter* object)
 }   // namespace f4m_1424e82c0
 
 // @f4 0x1424e82e0
-namespace f4m_1424e82e0 {
-class MovementHandlerArbiter;
-
-void FUN_1424e82e0(MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x1424e82e0
+void MovementHandlerArbiter::SaveGame(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_1424e82e0
 
 // @f4 0x1424e82f0
-namespace f4m_1424e82f0 {
-class MovementHandlerArbiter;
-
-void FUN_1424e82f0(MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x1424e82f0
+void MovementHandlerArbiter::LoadGame(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_1424e82f0
 
 // @f4 0x1424e8300
-namespace f4m_1424e8300 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void FUN_1424e8300(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x1424e8300
+void MovementHandlerArbiter::SetInDataTracker(
+    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker)
+{
+    pInDataTracker = &arTracker;
 }
-}   // namespace f4m_1424e8300
 
 // @f4 0x1424e8310
-namespace f4m_1424e8310 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
-};
-
-void FUN_1424e8310(UnkObject* self, void* value) {
-    self->unk78 = value;
+// src: PC_PDB_2019 0x1424e8310
+void MovementHandlerArbiter::SetOutDataTracker(
+    IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker)
+{
+    pOutDataTracker = &arTracker;
 }
-}   // namespace f4m_1424e8310
 
 // @f4 0x1424e8320
 namespace f4m_1424e8320 {

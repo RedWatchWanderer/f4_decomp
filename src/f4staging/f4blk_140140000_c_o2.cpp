@@ -6,6 +6,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "ACTOR_BASE_DATA.h"
+#include "PackageList.h"
+#include "TESAIForm.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x14014c030
 namespace f4m_14014c030 {
@@ -251,17 +255,11 @@ void* FUN_14014c200(UnkObject* self) {
 }   // namespace f4m_14014c200
 
 // @f4 0x14014c210
-namespace f4m_14014c210 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-};
-
-unsigned int FUN_14014c210(UnkObject* self) {
-    return self->unk0C;
+// src: PC_PDB_2019 0x14014c210
+short TESActorBaseData::QXPValueOffset() const
+{
+    return actorData.sXPValueOffset;
 }
-}   // namespace f4m_14014c210
 
 // @f4 0x14014c280
 namespace f4m_14014c280 {
@@ -687,22 +685,11 @@ void TESAIForm::FUN_14014c970()
 }   // namespace f4m_14014c970
 
 // @f4 0x14014c990
-namespace f4m_14014c990 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14014c990
+void TESAIForm::ClearDataComponent()
 {
-    uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
-};
-
-void FUN_140725950(void*);
-
-void FUN_14014c990(Object* apArg1)
-{
-    FUN_140725950(&apArg1->m18);
+    AIPackList.FreePackageList();
 }
-}   // namespace f4m_14014c990
 
 // @f4 0x14014c9a0
 namespace f4m_14014c9a0 {

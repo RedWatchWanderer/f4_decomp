@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESObjectCELL.h"
 
 
 // @f4 0x1403ad000
@@ -124,14 +125,13 @@ void TESObjectCELL::ClearData()
 }   // namespace f4m_1403ad000
 
 // @f4 0x1403ad0d0
-namespace f4m_1403ad0d0 {
-class TESObjectCELL;
+class TESForm;
 
-int FUN_1403ad0d0(const TESObjectCELL*)
+// src: PC_PDB_2019 0x1403ad0d0
+TESForm* TESObjectCELL::CreateDuplicateForm(bool, BSTHashMap<TESForm*,TESForm*,BSTDefaultScatterTable>* apCopyMap)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1403ad0d0
 
 // @f4 0x1403add10
 namespace f4m_1403add10 {

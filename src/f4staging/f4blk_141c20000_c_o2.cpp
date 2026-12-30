@@ -2,14 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiAnimationKey.h"
+#include "NiInterpolator.h"
+#include "NiKeyBasedInterpolator.h"
 
 // @f4 0x141c2c060
-namespace f4m_141c2c060 {
-// Does nothing (an empty override or callback).
-void FUN_141c2c060()
+// src: PC_PDB_2019 0x141c2c060
+void NiAnimationKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c2c060
 
 // @f4 0x141c2c610
 namespace f4m_141c2c610 {
@@ -216,26 +217,18 @@ void NiEulerRotKey::Initialize(NiFloatKey* pkX, unsigned int uiNumX, NiAnimation
 }   // namespace f4m_141c2c840
 
 // @f4 0x141c2c970
-namespace f4m_141c2c970 {
-void FUN_141c2bcc0();
-
-void FUN_141c2c970(void)
+// src: PC_PDB_2019 0x141c2c970
+void NiKeyBasedInterpolator::CopyMembers(NiKeyBasedInterpolator* pkDest, NiCloningProcess& kCloning)
 {
-    FUN_141c2bcc0();
-    return;
+    NiInterpolator::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141c2c970
 
 // @f4 0x141c2c980
-namespace f4m_141c2c980 {
-void FUN_141c2bcd0();
-
-void FUN_141c2c980(void)
+// src: PC_PDB_2019 0x141c2c980
+void NiKeyBasedInterpolator::LoadBinary(NiStream& kStream)
 {
-    FUN_141c2bcd0();
-    return;
+    NiInterpolator::LoadBinary(kStream);
 }
-}   // namespace f4m_141c2c980
 
 // @f4 0x141c2c990
 namespace f4m_141c2c990 {
@@ -263,37 +256,25 @@ void NiKeyBasedInterpolator::LinkObject(NiStream& kStream)
 }   // namespace f4m_141c2c990
 
 // @f4 0x141c2c9a0
-namespace f4m_141c2c9a0 {
-void FUN_141c2bcf0();
-
-void FUN_141c2c9a0(void)
+// src: PC_PDB_2019 0x141c2c9a0
+bool NiKeyBasedInterpolator::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c2bcf0();
-    return;
+    return NiInterpolator::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c2c9a0
 
 // @f4 0x141c2c9b0
-namespace f4m_141c2c9b0 {
-void FUN_141c2bd00();
-
-void FUN_141c2c9b0(void)
+// src: PC_PDB_2019 0x141c2c9b0
+void NiKeyBasedInterpolator::SaveBinary(NiStream& kStream)
 {
-    FUN_141c2bd00();
-    return;
+    NiInterpolator::SaveBinary(kStream);
 }
-}   // namespace f4m_141c2c9b0
 
 // @f4 0x141c2c9c0
-namespace f4m_141c2c9c0 {
-void FUN_141c2bd10();
-
-void FUN_141c2c9c0(void)
+// src: PC_PDB_2019 0x141c2c9c0
+bool NiKeyBasedInterpolator::IsEqual(NiObject* pkOther)
 {
-    FUN_141c2bd10();
-    return;
+    return NiInterpolator::IsEqual(pkOther);
 }
-}   // namespace f4m_141c2c9c0
 
 // @f4 0x141c2c9d0
 namespace f4m_141c2c9d0 {

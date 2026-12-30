@@ -2,16 +2,24 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "Scaleform_GFx_AS3_AvmButton.h"
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AvmSpriteBase.h"
+#include "Scaleform_GFx_Button.h"
+#include "Scaleform_GFx_TextField.h"
 
 // @f4 0x1420cfb10
-namespace f4m_1420cfb10 {
-void FUN_1420d33c0(void*, int, void*);
-
-void FUN_1420cfb10(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420cfb10
+void AvmButton::SetDownStateObject(Scaleform::GFx::DisplayObject* ch)
 {
-    FUN_1420d33c0(apArg1, 2, apArg2);
+    SetStateObject(Scaleform::GFx::Button::Down, ch);
 }
-}   // namespace f4m_1420cfb10
+}
+}
+}
 
 // @f4 0x1420cfb20
 namespace f4m_1420cfb20 {
@@ -38,17 +46,36 @@ void FUN_1420cfb20(ObjectState* self, bool value)
 
 // @f4 0x1420cfb40
 namespace f4m_1420cfb40 {
-struct Object
+namespace Scaleform {
+namespace Render {
+enum EdgeAAMode : int;
+}
+}
+
+namespace Scaleform {
+namespace GFx {
+class Value
 {
-    uint8_t unknown000[0xd0];
-    uint32_t field0d0;
-    uint16_t field0d4;
+public:
+    class DisplayInfo
+    {
+    public:
+        void SetEdgeAAMode(Scaleform::Render::EdgeAAMode edgeaaMode);
+
+        char pad00[0xd0];
+        Scaleform::Render::EdgeAAMode EdgeAAMode;   // 0xD0
+        unsigned short VarsSet;   // 0xD4
+    };
+
 };
 
-void FUN_1420cfb40(Object* object, uint32_t value)
+// src: PC_PDB_2019 0x1420cfb40
+void Value::DisplayInfo::SetEdgeAAMode(Scaleform::Render::EdgeAAMode edgeaaMode)
 {
-    object->field0d0 = value;
-    object->field0d4 |= 0x4000;
+    EdgeAAMode = edgeaaMode;
+    VarsSet |= 0x4000;
+}
+}
 }
 }   // namespace f4m_1420cfb40
 
@@ -129,21 +156,20 @@ void Scaleform::GFx::AS3::Traits::FUN_1420cfc30(bool isFinal)
 }   // namespace f4m_1420cfc30
 
 // @f4 0x1420cfc50
-namespace f4m_1420cfc50 {
-struct FlagsObject_1420cfc50
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420cfc50
+void AvmDisplayObj::SetFirstFrameCalledFlag(bool v)
 {
-    uint8_t pad00[0x30];
-    uint8_t flags; 
-};
-
-void FUN_1420cfc50(FlagsObject_1420cfc50* object, bool enable)
-{
-    if (enable)
-        object->flags |= 2;
+    if (v)
+        Flags |= 2;
     else
-        object->flags &= 0xfd;
+        Flags &= 0xfd;
 }
-}   // namespace f4m_1420cfc50
+}
+}
+}
 
 // @f4 0x1420cfc60
 namespace f4m_1420cfc60 {
@@ -243,40 +269,41 @@ void Multiname::SetFromQName(Value const& nameVal) {
 }   // namespace f4m_1420cfcc0
 
 // @f4 0x1420cfd20
-namespace f4m_1420cfd20 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420cfd20() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420cfd20
+void AvmSpriteBase::SetHitAreaNotify(Sprite* phitArea)
+{
 }
-}   // namespace f4m_1420cfd20
+}
+}
 
 // @f4 0x1420cfd30
-namespace f4m_1420cfd30 {
-void FUN_1420d33c0(void*, int, void*);
-
-void FUN_1420cfd30(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420cfd30
+void AvmButton::SetHitStateObject(Scaleform::GFx::DisplayObject* ch)
 {
-    FUN_1420d33c0(apArg1, 3, apArg2);
+    SetStateObject(Scaleform::GFx::Button::Hit, ch);
 }
-}   // namespace f4m_1420cfd30
+}
+}
+}
 
 // @f4 0x1420cfd40
-namespace f4m_1420cfd40 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct TextField
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420cfd40
+void TextField::SetHtml(bool v)
 {
-    uint8_t unknown000[0xfc];
-    uint32_t unknown0fc;
-};
-
-void FUN_1420cfd40(TextField* object, bool enable)
-{
-    if (enable)
-        object->unknown0fc |= 2;
+    if (v)
+        Flags |= 2;
     else
-        object->unknown0fc &= ~2u;
+        Flags &= ~2u;
 }
-}   // namespace f4m_1420cfd40
+}
+}
 
 // @f4 0x1420cfd60
 namespace f4m_1420cfd60 {

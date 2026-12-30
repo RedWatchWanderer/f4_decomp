@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "BSBatchRenderer.h"
+#include "BSShaderAccumulator.h"
 
 // @f4 0x14282e190
 namespace f4m_14282e190 {
@@ -411,12 +413,10 @@ void Owner_14282e6f0::FUN_14282e6f0()
 }   // namespace f4m_14282e6f0
 
 // @f4 0x14282e790
-namespace f4m_14282e790 {
-// Does nothing (an empty override or callback).
-void FUN_14282e790()
+// src: PC_PDB_2019 0x14282e790
+void BSShaderAccumulator::ClearDebugStats()
 {
 }
-}   // namespace f4m_14282e790
 
 // @f4 0x14282e7a0
 namespace f4m_14282e7a0 {
@@ -655,22 +655,11 @@ void* FUN_14282eb00(Object_14282eb00* object, void* a, void* b)
 }   // namespace f4m_14282eb00
 
 // @f4 0x14282eb30
-namespace f4m_14282eb30 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x14282eb30
+void BSShaderAccumulator::StopGroupingAlphas()
 {
-    uint8_t pad0[0xc8];
-    unsigned char mc8; // +0xc8
-};
-
-void FUN_142881290(void*);
-
-void FUN_14282eb30(Object* apArg1)
-{
-    FUN_142881290(&apArg1->mc8);
+    BatchRenderer.StopGroupingAlphas();
 }
-}   // namespace f4m_14282eb30
 
 // @f4 0x14282eb50
 namespace f4m_14282eb50 {

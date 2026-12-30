@@ -1,17 +1,15 @@
 // src/f4staging/f4blk_140af0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BarterMenu.h"
 
 
 // @f4 0x140afbb80
-namespace f4m_140afbb80 {
-class BarterMenu;
-
-bool FUN_140afbb80(const BarterMenu*)
+// src: PC_PDB_2019 0x140afbb80
+bool BarterMenu::GetDisplayBarterValues() const
 {
     return true;
 }
-}   // namespace f4m_140afbb80
 
 // @f4 0x140afbb90
 namespace f4m_140afbb90 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "FindClosestLandingZoneFunctor.h"
+#include "FindClosestPerchFunctor.h"
 
 // @f4 0x14049d010
 namespace f4m_14049d010 {
@@ -260,80 +262,39 @@ void FUN_14049d660()
 }   // namespace f4m_14049d660
 
 // @f4 0x14049d670
-namespace f4m_14049d670 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FUN_14049d670(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x14049d670
+TESObjectREFR* FindClosestLandingZoneFunctor::QClosestCrashMarker() const
+{
+    return pClosestCrashMarker;
 }
-}   // namespace f4m_14049d670
 
 // @f4 0x14049d680
-namespace f4m_14049d680 {
-// src: reasoned name - the owner of the float this accessor returns.
-class FieldHolder
+// src: PC_PDB_2019 0x14049d680
+float FindClosestLandingZoneFunctor::QClosestCrashMarkerDistanceSquared() const
 {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    float unk18;
-};
-
-float FUN_14049d680(FieldHolder* object)
-{
-    return object->unk18;
+    return fClosestCrashMarkerDistanceSquared;
 }
-}   // namespace f4m_14049d680
 
 // @f4 0x14049d690
-namespace f4m_14049d690 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_14049d690(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14049d690
+TESObjectREFR* FindClosestLandingZoneFunctor::QClosestLandMarker() const
+{
+    return pClosestLandMarker;
 }
-}   // namespace f4m_14049d690
 
 // @f4 0x14049d6a0
-namespace f4m_14049d6a0 {
-// src: reasoned name - the owner of the float this accessor returns.
-class TimedValueHolder
+// src: PC_PDB_2019 0x14049d6a0
+float FindClosestLandingZoneFunctor::QClosestLandMarkerDistanceSquared() const
 {
-public:
-    uint64_t unk00;
-    float unk08;
-    float unk0C;
-};
-
-float FUN_14049d6a0(TimedValueHolder* object)
-{
-    return object->unk0C;
+    return fClosestLandMarkerDistanceSquared;
 }
-}   // namespace f4m_14049d6a0
 
 // @f4 0x14049d6b0
-namespace f4m_14049d6b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_14049d6b0(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x14049d6b0
+TESObjectREFR* FindClosestPerchFunctor::QClosestPerch() const
+{
+    return pClosestPerch;
 }
-}   // namespace f4m_14049d6b0
 
 // @f4 0x14049d6c0
 namespace f4m_14049d6c0 {

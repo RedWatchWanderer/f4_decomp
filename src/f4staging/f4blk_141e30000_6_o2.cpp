@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclSkinOperator.h"
 
 // @f4 0x141e36a60
 namespace f4m_141e36a60 {
@@ -41,14 +42,11 @@ uint64_t FUN_141e36a60(uint8_t* a0)
 }   // namespace f4m_141e36a60
 
 // @f4 0x141e36c30
-namespace f4m_141e36c30 {
-class hclSkinOperator;
-
-unsigned int FUN_141e36c30(const hclSkinOperator*)
+// src: PC_PDB_2019 0x141e36c30
+unsigned int hclSkinOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e36c30
 
 // @f4 0x141e36c40
 namespace f4m_141e36c40 {

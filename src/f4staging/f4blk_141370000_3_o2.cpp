@@ -6,6 +6,8 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include "TESObjectREFR.h"
+#include "GameScript_ObjectBindPolicy.h"
+#include "GameVM.h"
 
 // @f4 0x141373230
 namespace f4m_141373230 {
@@ -606,30 +608,14 @@ void FUN_141373930(char* arg0, char* arg1)
 }   // namespace f4m_141373930
 
 // @f4 0x1413739c0
-namespace f4m_1413739c0 {
-struct Member288
+// src: PC_PDB_2019 0x1413739c0
+void GameVM::StartSaveLoad()
 {
-	char data[0x391];
-};
-
-struct Object
-{
-	char pad00[0x288];
-	Member288 k288;
-	unsigned char u619;
-};
-void FUN_1413732a0(Object* apThis);
-void FUN_14131c310(void* apThis);
-void FUN_141376220(Object* apThis);
-
-void FUN_1413739c0(Object* apThis)
-{
-	FUN_1413732a0(apThis);
-	FUN_14131c310(&apThis->k288);
-	apThis->u619 = 1;
-	FUN_141376220(apThis);
+    FreezeAndWait();
+    kObjectBindPolicy.StartSaveLoad();
+    bSaveLoad = true;
+    UnregisterForAllGameEvents();
 }
-}   // namespace f4m_1413739c0
 
 // @f4 0x141373a00
 namespace f4m_141373a00 {

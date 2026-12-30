@@ -2183,10 +2183,15 @@ void FUN_140eb8f80(Object* apThis)
 
 // @f4 0x140eb8ff0
 namespace f4m_140eb8ff0 {
-class PlayerCharacter;
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    virtual bool GetAllowPromoteToPersistent() const;   // slot 89 in the game
+};
 
-// src: RTTI (slot 89 of PlayerCharacter's vtable); the function's name is not known. It returns false.
-bool FUN_140eb8ff0(PlayerCharacter* object)
+// src: PC_PDB_2019 0x140eb8ff0
+bool PlayerCharacter::GetAllowPromoteToPersistent() const
 {
     return false;
 }

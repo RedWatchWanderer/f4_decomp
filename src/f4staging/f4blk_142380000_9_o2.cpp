@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_StrokePath.h"
+#include "Scaleform_Render_StrokerAA.h"
 
 // @f4 0x142389160
 namespace f4m_142389160 {
@@ -696,27 +698,16 @@ void FUN_142389ab0(Object* apThis)
 }   // namespace f4m_142389ab0
 
 // @f4 0x142389b70
-namespace f4m_142389b70 {
-struct Member40
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142389b70
+void StrokerAA::ClosePath()
 {
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x38];
-	unsigned char u38;
-	char pad39[0x7];
-	Member40 k40;
-};
-void FUN_1423868f0(void* apThis);
-
-void FUN_142389b70(Object* apThis)
-{
-	FUN_1423868f0(&apThis->k40);
-	apThis->u38 = 1;
+    Path.ClosePath();
+    Closed = true;
 }
-}   // namespace f4m_142389b70
+}
+}
 
 // @f4 0x142389b90
 namespace f4m_142389b90 {

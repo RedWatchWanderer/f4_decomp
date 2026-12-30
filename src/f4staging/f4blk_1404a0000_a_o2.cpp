@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include "BSTArray.h"
+#include "BGSFootstep.h"
 
 // @f4 0x1404aa020
 namespace f4m_1404aa020 {
@@ -441,20 +442,11 @@ OBJECT_TYPE GetBGSFootstepFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_1404aa6a0
 
 // @f4 0x1404aa6b0
-namespace f4m_1404aa6b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void FUN_1404aa6b0(UnkObject* self, void* value) {
-    self->unk28 = value;
+// src: PC_PDB_2019 0x1404aa6b0
+void BGSFootstep::SetImpactSet(BGSImpactDataSet* apImpactSet)
+{
+    pImpactSet = apImpactSet;
 }
-}   // namespace f4m_1404aa6b0
 
 // @f4 0x1404aa6c0
 namespace f4m_1404aa6c0 {

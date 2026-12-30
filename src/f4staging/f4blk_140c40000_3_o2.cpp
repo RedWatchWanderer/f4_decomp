@@ -618,42 +618,26 @@ bool FUN_140c43940(HashTable_140c43940* table, const uint64_t* key)
 
 // @f4 0x140c439e0
 namespace f4m_140c439e0 {
-// FUN_140c439e0: the pointer at +0xC8 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_140c439e0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    void*    value;  // C8
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_140c439e0* FUN_14006b1f0();
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0xc8];
+    ActorValueInfo* pENDURANCE_CONDITION;  // C8
 
-void* FUN_140c439e0()
+    static const ActorValueInfo& QENDURANCE_CONDITION();
+};
+
+// src: PC_PDB_2019 0x140c439e0
+const ActorValueInfo& ActorValue::QENDURANCE_CONDITION()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pENDURANCE_CONDITION;
 }
 }   // namespace f4m_140c439e0
 

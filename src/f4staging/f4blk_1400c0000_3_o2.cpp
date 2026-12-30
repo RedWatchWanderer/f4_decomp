@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <xmmintrin.h>
+#include "ExtraInteraction.h"
+#include "RefrInteraction.h"
 
 // @f4 0x1400c3780
 namespace f4m_1400c3780 {
@@ -382,11 +384,11 @@ void FUN_1400c3d30(uint64_t arg1)
 }   // namespace f4m_1400c3d30
 
 // @f4 0x1400c3d50
-namespace f4m_1400c3d50 {
-extern "C" void FUN_140f1d3f0(void* buffer);
 // src: PC_PDB_2019 0x1400c3d50
-void FUN_1400c3d50(void* buffer) { FUN_140f1d3f0(buffer); }
-}   // namespace f4m_1400c3d50
+void ExtraInteraction::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    RefrInteraction::LoadGame(apLoadGameBuffer);
+}
 
 // @f4 0x1400c3d60
 namespace f4m_1400c3d60 {

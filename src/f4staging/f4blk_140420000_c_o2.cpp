@@ -607,33 +607,26 @@ void* FUN_14042cd80(void* param1, void* param2) {
 
 // @f4 0x14042ce20
 namespace f4m_14042ce20 {
-// FUN_14042ce20: the pointer at +0x80 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_14042ce20 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    void*    value;  // 80
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_14042ce20* FUN_14006b1f0();
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char            pad00[0x80];
+    ActorValueInfo* pCARRY_WEIGHT;
 
-void* FUN_14042ce20()
+    static const ActorValueInfo& QCARRY_WEIGHT();
+};
+
+// src: PC_PDB_2019 0x14042ce20
+const ActorValueInfo& ActorValue::QCARRY_WEIGHT()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pCARRY_WEIGHT;
 }
 }   // namespace f4m_14042ce20
 
@@ -824,37 +817,25 @@ bool FUN_14042cf20(HashTable* table, const unsigned int* key)
 
 // @f4 0x14042cff0
 namespace f4m_14042cff0 {
-// FUN_14042cff0: the pointer at +0xA8 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_14042cff0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    void*    value;  // A8
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_14042cff0* FUN_14006b1f0();
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char            pad00[0xA8];
+    ActorValueInfo* pDAMAGE_RESISTANCE;
 
-void* FUN_14042cff0()
+    static const ActorValueInfo& QDAMAGE_RESISTANCE();
+};
+
+// src: PC_PDB_2019 0x14042cff0
+const ActorValueInfo& ActorValue::QDAMAGE_RESISTANCE()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pDAMAGE_RESISTANCE;
 }
 }   // namespace f4m_14042cff0

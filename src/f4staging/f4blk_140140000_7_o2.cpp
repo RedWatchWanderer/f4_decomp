@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
+#include "BGSSkinForm.h"
 
 // @f4 0x140147050
 namespace f4m_140147050 {
@@ -301,12 +302,10 @@ void FUN_1401471f0(Self1401471f0* self)
 }   // namespace f4m_1401471f0
 
 // @f4 0x140147200
-namespace f4m_140147200 {
-// Does nothing (an empty override or callback).
-void FUN_140147200()
+// src: PC_PDB_2019 0x140147200
+void BGSSkinForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_140147200
 
 // @f4 0x140147210
 namespace f4m_140147210 {

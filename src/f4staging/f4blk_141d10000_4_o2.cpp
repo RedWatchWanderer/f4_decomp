@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <d3d11.h>
 #include "Setting.h"
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_StructuredBuffer.h"
 
 // @f4 0x141d14410
 namespace f4m_141d14410 {
@@ -1115,23 +1117,13 @@ void fn_141d14d00(FormatDesc_141d14d00* desc, bool srgb) {
 }   // namespace f4m_141d14d00
 
 // @f4 0x141d14e40
-namespace f4m_141d14e40 {
-// An object with a pointer at +0x20.
-struct Holder_141d14e40
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d14e40
+bool Renderer::IsBufferWritePending(StructuredBuffer& arStructuredBuffer)
 {
-	void* unk00;      // 00
-	void* unk08;      // 08
-	void* unk10;      // 10
-	void* unk18;      // 18
-	void* m_pointer;  // 20
-};
-
-// True when the object holds a pointer at +0x20. The first argument is not read.
-bool FUN_141d14e40(void* a_unused, const Holder_141d14e40* a_holder)
-{
-	return a_holder->m_pointer != 0;
+    return arStructuredBuffer.pQuery != NULL;
 }
-}   // namespace f4m_141d14e40
+}
 
 // @f4 0x141d14e50
 namespace f4m_141d14e50 {

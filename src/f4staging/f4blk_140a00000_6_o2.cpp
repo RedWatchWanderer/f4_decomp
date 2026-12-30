@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "HUDComponentBase.h"
+#include "HUDMeter.h"
 
 // @f4 0x140a06010
 namespace f4m_140a06010 {
@@ -279,12 +281,10 @@ void FUN_140a063d0(EventSinkLists* source, void* sink)
 }   // namespace f4m_140a063d0
 
 // @f4 0x140a06580
-namespace f4m_140a06580 {
-// Does nothing (an empty override or callback).
-void FUN_140a06580()
+// src: PC_PDB_2019 0x140a06580
+void HUDComponentBase::Reinitialize()
 {
 }
-}   // namespace f4m_140a06580
 
 // @f4 0x140a06590
 namespace f4m_140a06590 {
@@ -338,19 +338,11 @@ void FUN_140a06650(void* storage, uint32_t first, uint32_t count)
 }   // namespace f4m_140a06650
 
 // @f4 0x140a066b0
-namespace f4m_140a066b0 {
-// src: reasoned name. An object with a uint8_t field at +0x32c.
-struct FieldHolder_u8_32c {
-    char unk00[0x32c];
-    uint8_t field;  // 32c
-};
-
-// src: reasoned name (one instance of a field setter). Stores the value into the field.
-void FUN_140a066b0(FieldHolder_u8_32c* holder, uint8_t value)
+// src: PC_PDB_2019 0x140a066b0
+void HUDMeter::SetForceVisible(bool abForceVisible)
 {
-    holder->field = value;
+    bForceVisible = abForceVisible;
 }
-}   // namespace f4m_140a066b0
 
 // @f4 0x140a066c0
 namespace f4m_140a066c0 {

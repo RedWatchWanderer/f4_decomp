@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "TESRegionDataObjects.h"
+#include "TESRegionDataSound.h"
+#include "TESRegionSound.h"
 
 // @f4 0x14028f1a0
 namespace f4m_14028f1a0 {
@@ -85,14 +88,11 @@ extern "C" FUN_14028c980_Object* FUN_14028f240(FUN_14028c980_Object* self, void*
 }   // namespace f4m_14028f240
 
 // @f4 0x14028f4e0
-namespace f4m_14028f4e0 {
-class TESRegionDataObjects;
-
-bool FUN_14028f4e0(const TESRegionDataObjects*)
+// src: PC_PDB_2019 0x14028f4e0
+bool TESRegionDataObjects::Validate() const
 {
     return true;
 }
-}   // namespace f4m_14028f4e0
 
 // @f4 0x14028f4f0
 namespace f4m_14028f4f0 {
@@ -193,18 +193,11 @@ void* TESRegionDataObjects::ScalarDeletingDestructor(unsigned int flags)  // src
 }   // namespace f4m_14028f5e0
 
 // @f4 0x14028f670
-namespace f4m_14028f670 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-unsigned int FUN_14028f670(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x14028f670
+bool TESRegionDataObjects::GetGeneratedObjects()
+{
+    return bGeneratedObjects;
 }
-}   // namespace f4m_14028f670
 
 // @f4 0x14028f680
 namespace f4m_14028f680 {
@@ -217,31 +210,18 @@ unsigned int FUN_14028f680(const TESRegionDataObjects*)
 }   // namespace f4m_14028f680
 
 // @f4 0x14028f690
-namespace f4m_14028f690 {
-struct Object_14028f690
+// src: PC_PDB_2019 0x14028f690
+TESRegionObjectList* TESRegionDataObjects::GetObjectList()
 {
-    uint8_t unk00[0x10];
-    uint64_t value; // 0x10
-};
-
-// Returns the 64-bit field at offset 0x10.
-uint64_t FUN_14028f690(const Object_14028f690* object)
-{
-    return object->value;
+    return pObjects;
 }
-}   // namespace f4m_14028f690
 
 // @f4 0x14028f6a0
-namespace f4m_14028f6a0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14028f6a0 {
-    uint8_t unknown0[24];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_14028f6a0(Owner_14028f6a0* p, bool value) { p->value = value; }
-}   // namespace f4m_14028f6a0
+// src: PC_PDB_2019 0x14028f6a0
+void TESRegionDataObjects::SetGeneratedObjects(bool abGeneratedObjects)
+{
+    bGeneratedObjects = abGeneratedObjects;
+}
 
 // @f4 0x14028f6b0
 namespace f4m_14028f6b0 {
@@ -277,18 +257,11 @@ FUN_14028f6d0_Obj* FUN_14028f6d0(FUN_14028f6d0_Obj* self, void* storage) {
 }   // namespace f4m_14028f6d0
 
 // @f4 0x14028f6f0
-namespace f4m_14028f6f0 {
-struct FlagRecord
+// src: PC_PDB_2019 0x14028f6f0
+unsigned int TESRegionSound::QWeatherFlags() const
 {
-    uintptr_t header;
-    uint32_t flags;
-};
-
-uint32_t FUN_14028f6f0(const FlagRecord* record)
-{
-    return record->flags & 0xF;
+    return uiFlags & 0xF;
 }
-}   // namespace f4m_14028f6f0
 
 // @f4 0x14028f700
 namespace f4m_14028f700 {
@@ -660,14 +633,11 @@ extern "C" FUN_14028c980_Object* FUN_14028fc10(FUN_14028c980_Object* self, void*
 }   // namespace f4m_14028fc10
 
 // @f4 0x14028fdb0
-namespace f4m_14028fdb0 {
-class TESRegionDataSound;
-
-bool FUN_14028fdb0(const TESRegionDataSound*)
+// src: PC_PDB_2019 0x14028fdb0
+bool TESRegionDataSound::Validate() const
 {
     return true;
 }
-}   // namespace f4m_14028fdb0
 
 // @f4 0x14028ff40
 namespace f4m_14028ff40 {

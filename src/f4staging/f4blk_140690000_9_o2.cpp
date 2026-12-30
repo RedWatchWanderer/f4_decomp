@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <windows.h>
 #include "NiPoint3.h"
+#include "ActionPoints.h"
 
 // @f4 0x1406990c0
 namespace f4m_1406990c0 {
@@ -264,20 +265,18 @@ float GetWeaponAttackActionPoints(Weapon* self, uint8_t vats, uint8_t special)
 }   // namespace f4m_1406992c0
 
 // @f4 0x140699520
-namespace f4m_140699520 {
-bool FUN_140699520(unsigned int value)
+// src: PC_PDB_2019 0x140699520
+bool ActionPoints::IsAttackAction(ActionPoints::Action aeAction)
 {
-    return value <= 0x4u;
+    return aeAction <= 0x4u;
 }
-}   // namespace f4m_140699520
 
 // @f4 0x140699530
-namespace f4m_140699530 {
-bool FUN_140699530(unsigned int value)
+// src: PC_PDB_2019 0x140699530
+bool ActionPoints::IsMeleeAttackAction(ActionPoints::Action aeAction)
 {
-    return value <= 0x2u;
+    return aeAction <= 0x2u;
 }
-}   // namespace f4m_140699530
 
 // @f4 0x140699540
 namespace f4m_140699540 {

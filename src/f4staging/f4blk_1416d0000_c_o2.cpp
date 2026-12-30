@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkStreamReader.h"
 
 // @f4 0x1416dc100
 namespace f4m_1416dc100 {
@@ -1682,12 +1683,11 @@ int FUN_1416dcf50(Stream_1416dcf50* stream, int total)
 }   // namespace f4m_1416dcf50
 
 // @f4 0x1416dcfd0
-namespace f4m_1416dcfd0 {
-int FUN_1416dcfd0()
+// src: PC_PDB_2019 0x1416dcfd0
+int hkStreamReader::peek(void* buf, int nbytes)
 {
     return 0;
 }
-}   // namespace f4m_1416dcfd0
 
 // @f4 0x1416dcfe0
 namespace f4m_1416dcfe0 {

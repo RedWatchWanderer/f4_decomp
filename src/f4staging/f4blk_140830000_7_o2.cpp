@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "CompanionWarpUtil.h"
 
 // @f4 0x140837030
 namespace f4m_140837030 {
@@ -340,67 +341,38 @@ NearestRecord* FUN_140837520(NearestRecord* record)
 }   // namespace f4m_140837520
 
 // @f4 0x140837540
-namespace f4m_140837540 {
-// src: reasoned name. A float and four 16-bit fields.
-struct FloatAndWords {
-    float value;     // 00
-    uint16_t w4;     // 04
-    uint16_t w6;     // 06
-    uint16_t w8;     // 08
-    uint16_t wA;     // 0A
-};
-
-// src: reasoned name. Sets the value and two words; with the flag also copies the last word into +8 and clears +4.
-void FUN_140837540(FloatAndWords* fields, uint16_t w6, float value, uint16_t w, bool both)
+// src: PC_PDB_2019 0x140837540
+void CompanionWarpUtil::Initialize(
+    unsigned int aFailCountThreshold, float aPathToStraightLineRatio, unsigned int aFramesToWaitAfterWarp, bool aClearCount)
 {
-    fields->value = value;
-    fields->w6 = w6;
-    fields->wA = w;
-    if (both) {
-        fields->w8 = w;
-        fields->w4 = 0;
+    PathToStraightLineFailRatio = aPathToStraightLineRatio;
+    FailThreshold = aFailCountThreshold;
+    FramesToWaitAfterWarp = aFramesToWaitAfterWarp;
+    if (aClearCount) {
+        FramesToSkip = aFramesToWaitAfterWarp;
+        FailCount = 0;
     }
 }
-}   // namespace f4m_140837540
 
 // @f4 0x140837570
-namespace f4m_140837570 {
-// src: reasoned name. The fields this function touches.
-struct Record_140837570 {
-    char unk0[0x4];
-    uint16_t used;  // 4
-    char unk6[0x2];
-    uint16_t current;  // 8
-    uint16_t initial;  // a
-};
-
-// src: reasoned name. Clears the used count and resets the current value to the initial one.
-void FUN_140837570(Record_140837570* record)
+// src: PC_PDB_2019 0x140837570
+void CompanionWarpUtil::ClearFailCount()
 {
-    record->used = 0;
-    record->current = record->initial;
+    FailCount = 0;
+    FramesToSkip = FramesToWaitAfterWarp;
 }
-}   // namespace f4m_140837570
 
 // @f4 0x140837590
-namespace f4m_140837590 {
-// src: reasoned name. A 16-bit use count at +8.
-struct HalfWordCounter {
-    char unk00[8];
-    uint16_t count;  // 08
-};
-
-// src: reasoned name. Whether the count was already zero; otherwise takes one off it.
-bool FUN_140837590(HalfWordCounter* counter)
+// src: PC_PDB_2019 0x140837590
+bool CompanionWarpUtil::UpdateTrackerAndCheckIfReadyToRun()
 {
-    uint16_t count = counter->count;
+    uint16_t count = FramesToSkip;
     bool empty = count == 0;
     if (count) {
-        counter->count = count - 1;
+        FramesToSkip = count - 1;
     }
     return empty;
 }
-}   // namespace f4m_140837590
 
 // @f4 0x1408375b0
 namespace f4m_1408375b0 {

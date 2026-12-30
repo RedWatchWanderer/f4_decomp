@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "ActorCause.h"
 
 // @f4 0x14069a080
 namespace f4m_14069a080 {
@@ -733,16 +734,11 @@ int64_t FUN_14069ac40(uintptr_t rcx, uintptr_t rdx)
 }   // namespace f4m_14069ac40
 
 // @f4 0x14069ac50
-namespace f4m_14069ac50 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14069ac50 {
-    uint8_t unknown0[20];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_14069ac50(Owner_14069ac50* p) { return p->value; }
-}   // namespace f4m_14069ac50
+// src: PC_PDB_2019 0x14069ac50
+int ActorCause::GetRefCount()
+{
+    return iRefCount;
+}
 
 // @f4 0x14069ac60
 namespace f4m_14069ac60 {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403c2010
 namespace f4m_1403c2010 {
@@ -962,27 +963,18 @@ Settings1403c2c40* FUN_1403c2c40(Object1403c2c40* object)
 }   // namespace f4m_1403c2c40
 
 // @f4 0x1403c2c70
-namespace f4m_1403c2c70 {
-struct Obj {
-    char m_pad_0x0[0xd8];
-    void* m_value;
-};
-
-void FUN_1403c2c70(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_1403c2c70
+// src: PC_PDB_2019 0x1403c2c70
+void TESObjectCELL::SetLightingTemplate(BGSLightingTemplate* apTemplate)
+{
+    pLightingTemplate = apTemplate;
+}
 
 // @f4 0x1403c2c80
-namespace f4m_1403c2c80 {
-struct Object {
-    uint8_t pad0[0xd8];
-    void* field;
-};
-
-void* FUN_1403c2c80(Object* obj)
+// src: PC_PDB_2019 0x1403c2c80
+BGSLightingTemplate* TESObjectCELL::GetLightingTemplate() const
 {
-    return obj->field;
+    return pLightingTemplate;
 }
-}   // namespace f4m_1403c2c80
 
 // @f4 0x1403c2c90
 namespace f4m_1403c2c90 {

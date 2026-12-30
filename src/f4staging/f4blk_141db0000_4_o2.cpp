@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
 #include <windows.h>
+#include "hclInstantiationUtil.h"
 
 // @f4 0x141db4500
 namespace f4m_141db4500 {
@@ -47,24 +48,16 @@ Arg1* FUN_141db4510(void*, Arg1* apArg1)
 }   // namespace f4m_141db4510
 
 // @f4 0x141db4520
-namespace f4m_141db4520 {
-class hclInstantiationUtil;
-
-// src: RTTI (slot 9 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141db4520(hclInstantiationUtil* object)
+// src: PC_PDB_2019 0x141db4520
+void hclInstantiationUtil::postInstantiate()
 {
 }
-}   // namespace f4m_141db4520
 
 // @f4 0x141db4530
-namespace f4m_141db4530 {
-class hclInstantiationUtil;
-
-// src: RTTI (slot 8 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141db4530(hclInstantiationUtil* object)
+// src: PC_PDB_2019 0x141db4530
+void hclInstantiationUtil::preInstantiate()
 {
 }
-}   // namespace f4m_141db4530
 
 // @f4 0x141db4540
 namespace f4m_141db4540 {

@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSDFLightShader.h"
+#include "BSShaderAccumulator.h"
+#include "BSShaderManager.h"
+#include "FindBloodDecalGeometryVisitor.h"
 
 // @f4 0x142824090
 namespace f4m_142824090 {
@@ -1063,14 +1067,11 @@ void* FUN_142824b90(Object_142824b90* object, uint32_t index)
 }   // namespace f4m_142824b90
 
 // @f4 0x142824ba0
-namespace f4m_142824ba0 {
-struct Obj {
-    char m_pad_0x0[0x560];
-    int m_value;
-};
-
-int FUN_142824ba0(Obj* self) { return self->m_value; }
-}   // namespace f4m_142824ba0
+// src: PC_PDB_2019 0x142824ba0
+BSShaderManager::etRenderMode BSShaderAccumulator::GetRenderMode()
+{
+    return eRenderMode;
+}
 
 // @f4 0x142824bb0
 namespace f4m_142824bb0 {
@@ -1238,13 +1239,14 @@ uint8_t Object_142824d00::FUN_142824d00()
 }   // namespace f4m_142824d00
 
 // @f4 0x142824d10
-namespace f4m_142824d10 {
-extern unsigned int DAT_1438caf9c;
-unsigned int FUN_142824d10()
+class BSDFLightShader;
+extern unsigned int DAT_1438caf9c;   // BSDFLightShader::uiNonOrthoFilter
+
+// src: PC_PDB_2019 0x142824d10
+unsigned int BSDFLightShader::QNonOrthoFilter()
 {
     return DAT_1438caf9c;
 }
-}   // namespace f4m_142824d10
 
 // @f4 0x142824d20
 namespace f4m_142824d20 {
@@ -1314,15 +1316,11 @@ uint8_t Object_142824d20::FUN_142824d20()
 }   // namespace f4m_142824d20
 
 // @f4 0x142824d30
-namespace f4m_142824d30 {
-struct UnkObject {
-    void* unk00;
-};
-
-void* FUN_142824d30(UnkObject* self) {
-    return self->unk00;
+// src: PC_PDB_2019 0x142824d30
+NiAVObject* FindBloodDecalGeometryVisitor::QResult() const
+{
+    return pResult;
 }
-}   // namespace f4m_142824d30
 
 // @f4 0x142824d40
 namespace f4m_142824d40 {

@@ -3,31 +3,24 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "hkMemoryMeshMaterial.h"
+#include "hkMeshMaterial.h"
 
 // @f4 0x141f5b020
-namespace f4m_141f5b020 {
-extern unsigned char DAT_14656d750[];
+extern const hkClass DAT_14656d750;   // hkMemoryMeshMaterialClass
 
-void* FUN_141f5b020()
+// src: PC_PDB_2019 0x141f5b020
+const hkClass* hkMemoryMeshMaterial::getClassType() const
 {
-    return DAT_14656d750;
+    return &DAT_14656d750;
 }
-}   // namespace f4m_141f5b020
 
 // @f4 0x141f5b030
-namespace f4m_141f5b030 {
-struct hkMemoryMeshMaterial {
-    float f00, f04, f08, f0c, f10, f14, f18, f1c;
-    float f20, f24, f28, f2c, f30, f34, f38, f3c;
-    float f40, f44, f48, f4c, f50, f54, f58, f5c;
-    float f60, f64, f68, f6c, f70, f74, f78;
-    float f7c;
-};
-
-float FUN_141f5b030(hkMemoryMeshMaterial* p) {
-    return p->f7c;
+// src: PC_PDB_2019 0x141f5b030
+float hkMemoryMeshMaterial::getDisplacementAmount() const
+{
+    return m_displacementAmount;
 }
-}   // namespace f4m_141f5b030
 
 // @f4 0x141f5b040
 namespace f4m_141f5b040 {
@@ -58,31 +51,11 @@ int FUN_141f5b050(Obj_141f5b050* p)
 }   // namespace f4m_141f5b050
 
 // @f4 0x141f5b060
-namespace f4m_141f5b060 {
-struct Record_141f5b060
+// src: PC_PDB_2019 0x141f5b060
+float hkMemoryMeshMaterial::getTesselationFactor() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    float value;
-};
-float FUN_141f5b060(const Record_141f5b060* record)
-{
-    return record->value;
+    return m_tesselationFactor;
 }
-}   // namespace f4m_141f5b060
 
 // @f4 0x141f5b070
 namespace f4m_141f5b070 {
@@ -143,11 +116,10 @@ void hkMemoryMeshMaterial::setDisplacementAmount(float f) { displacementAmount =
 }   // namespace f4m_141f5b0c0
 
 // @f4 0x141f5b0d0
-namespace f4m_141f5b0d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f5b0d0() {
+// src: PC_PDB_2019 0x141f5b0d0
+void hkMeshMaterial::setDisplacementAmount(float f)
+{
 }
-}   // namespace f4m_141f5b0d0
 
 // @f4 0x141f5b0e0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -326,11 +298,10 @@ void hkMemoryMeshMaterial::setTesselationFactor(float f)
 }   // namespace f4m_141f5b320
 
 // @f4 0x141f5b330
-namespace f4m_141f5b330 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f5b330() {
+// src: PC_PDB_2019 0x141f5b330
+void hkMeshMaterial::setTesselationFactor(float f)
+{
 }
-}   // namespace f4m_141f5b330
 
 // @f4 0x141f5b340
 namespace f4m_141f5b340 {
@@ -346,11 +317,10 @@ void hkMemoryMeshMaterial::setUserData(unsigned __int64 value)
 }   // namespace f4m_141f5b340
 
 // @f4 0x141f5b350
-namespace f4m_141f5b350 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f5b350() {
+// src: PC_PDB_2019 0x141f5b350
+void hkMeshMaterial::setUserData(unsigned __int64 userData)
+{
 }
-}   // namespace f4m_141f5b350
 
 // @f4 0x141f5b360
 namespace f4m_141f5b360 {

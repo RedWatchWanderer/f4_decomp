@@ -21,18 +21,26 @@ uint32_t FUN_140af8010(void* owner, const uint32_t* event)
 
 // @f4 0x140af8060
 namespace f4m_140af8060 {
-// src: reasoned name. What the getter returns: a record whose word at +0x2f8 is wanted.
-struct GotRecord2f8 {
-    char unk00[0x2f8];
-    void* field;  // 2f8
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-GotRecord2f8* FUN_14006b1f0(void* source);  // the record for the source
+class ActorValue {
+public:
+    char pad00[0x2f8];
+    ActorValueInfo* pMAGIC_RESISTANCE;  // 0x2f8
 
-// src: reasoned name (one instance of a getter template). Returns the word at +0x2f8 of the source's record.
-void* FUN_140af8060(void* source)
+    static const ActorValueInfo& QMAGIC_RESISTANCE();
+};
+
+// src: PC_PDB_2019 0x140af8060
+const ActorValueInfo& ActorValue::QMAGIC_RESISTANCE()
 {
-    return FUN_14006b1f0(source)->field;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pMAGIC_RESISTANCE;
 }
 }   // namespace f4m_140af8060
 

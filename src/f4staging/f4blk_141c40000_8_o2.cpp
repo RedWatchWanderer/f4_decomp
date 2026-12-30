@@ -4,6 +4,11 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSAnimNote.h"
+#include "BSAnimNotes.h"
+#include "BSGrabIKNote.h"
+#include "BSLookIKNote.h"
+#include "NiObject.h"
 
 // @f4 0x141c48030
 namespace f4m_141c48030 {
@@ -89,15 +94,11 @@ void SaveBinary(AnimNotesSaveView* notes, AnimNotesStream& stream)
 }   // namespace f4m_141c48030
 
 // @f4 0x141c480c0
-namespace f4m_141c480c0 {
-void FUN_141b94a90();
-
-void FUN_141c480c0(void)
+// src: PC_PDB_2019 0x141c480c0
+bool BSAnimNotes::IsEqual(NiObject* apObject)
 {
-    FUN_141b94a90();
-    return;
+    return NiObject::IsEqual(apObject);
 }
-}   // namespace f4m_141c480c0
 
 // @f4 0x141c480d0
 namespace f4m_141c480d0 {
@@ -266,16 +267,15 @@ BSAnimNotes::~BSAnimNotes() throw()
 }   // namespace f4m_141c481f0
 
 // @f4 0x141c482c0
-namespace f4m_141c482c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c480d0();
+class NiObject;
 
-void FUN_141c482c0(void)
+namespace CreateNS_BSAnimNotes {
+// src: PC_PDB_2019 0x141c482c0
+NiObject* Create()
 {
-    FUN_141c480d0();
-    return;
+    return BSAnimNotes::CreateObject();
 }
-}   // namespace f4m_141c482c0
+}
 
 // @f4 0x141c482d0
 namespace f4m_141c482d0 {
@@ -535,26 +535,19 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
 }   // namespace f4m_141c483f0
 
 // @f4 0x141c48480
-namespace f4m_141c48480 {
-void FUN_141c47cf0();
-
-void FUN_141c48480(void)
+// src: PC_PDB_2019 0x141c48480
+void BSGrabIKNote::LinkObject(NiStream& arStream)
 {
-    FUN_141c47cf0();
-    return;
+    BSAnimNote::LinkObject(arStream);
 }
-}   // namespace f4m_141c48480
 
 // @f4 0x141c48490
-namespace f4m_141c48490 {
-unsigned char FUN_141c47d00();
-
-bool FUN_141c48490()
+// src: PC_PDB_2019 0x141c48490
+bool BSGrabIKNote::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141c47d00();
+    unsigned char result = BSAnimNote::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141c48490
 
 // @f4 0x141c484b0
 namespace f4m_141c484b0 {
@@ -820,16 +813,13 @@ BSGrabIKNote::BSGrabIKNote()
 }   // namespace f4m_141c48810
 
 // @f4 0x141c489b0
-namespace f4m_141c489b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c485a0();
-
-void FUN_141c489b0(void)
+namespace CreateNS_BSGrabIKNote {
+// src: PC_PDB_2019 0x141c489b0
+NiObject* Create()
 {
-    FUN_141c485a0();
-    return;
+    return BSGrabIKNote::CreateObject();
 }
-}   // namespace f4m_141c489b0
+}
 
 // @f4 0x141c489c0
 namespace f4m_141c489c0 {
@@ -1299,26 +1289,19 @@ void LoadBinary(BSLookIKNoteView* object, PairStream& stream)
 }   // namespace f4m_141c48c00
 
 // @f4 0x141c48c70
-namespace f4m_141c48c70 {
-void FUN_141c47cf0();
-
-void FUN_141c48c70(void)
+// src: PC_PDB_2019 0x141c48c70
+void BSLookIKNote::LinkObject(NiStream& arStream)
 {
-    FUN_141c47cf0();
-    return;
+    BSAnimNote::LinkObject(arStream);
 }
-}   // namespace f4m_141c48c70
 
 // @f4 0x141c48c80
-namespace f4m_141c48c80 {
-unsigned char FUN_141c47d00();
-
-bool FUN_141c48c80()
+// src: PC_PDB_2019 0x141c48c80
+bool BSLookIKNote::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141c47d00();
+    unsigned char result = BSAnimNote::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141c48c80
 
 // @f4 0x141c48ca0
 namespace f4m_141c48ca0 {

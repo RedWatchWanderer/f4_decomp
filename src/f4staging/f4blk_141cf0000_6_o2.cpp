@@ -5,15 +5,16 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSProceduralLightningController.h"
+#include "NiInterpController.h"
+#include "NiObject.h"
+#include "NiTimeController.h"
 
 // @f4 0x141cf6000
-namespace f4m_141cf6000 {
-class BSProceduralLightningController;
-
-void FUN_141cf6000(BSProceduralLightningController*)
+// src: PC_PDB_2019 0x141cf6000
+void BSProceduralLightningController::GuaranteeTimeRange(float, float)
 {
 }
-}   // namespace f4m_141cf6000
 
 // @f4 0x141cf6010
 namespace f4m_141cf6010 {
@@ -219,15 +220,11 @@ void FUN_141cf6010(__int64 a0, __int64 a1)
 }   // namespace f4m_141cf6010
 
 // @f4 0x141cf6180
-namespace f4m_141cf6180 {
-void FUN_141b94e70();
-
-void FUN_141cf6180(void)
+// src: PC_PDB_2019 0x141cf6180
+void BSProceduralLightningController::PostLinkObject(NiStream& arStream)
 {
-    FUN_141b94e70();
-    return;
+    NiObject::PostLinkObject(arStream);
 }
-}   // namespace f4m_141cf6180
 
 // @f4 0x141cf6190
 namespace f4m_141cf6190 {
@@ -683,16 +680,13 @@ void BSProceduralLightningController::SetTasklet(BSTasklet* apTasklet)
 }   // namespace f4m_141cf65f0
 
 // @f4 0x141cf6660
-namespace f4m_141cf6660 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cf5670();
-
-void FUN_141cf6660(void)
+namespace CreateNS_BSProceduralLightningController {
+// src: PC_PDB_2019 0x141cf6660
+NiObject* Create()
 {
-    FUN_141cf5670();
-    return;
+    return BSProceduralLightningController::CreateObject();
 }
-}   // namespace f4m_141cf6660
+}
 
 // @f4 0x141cf6680
 namespace f4m_141cf6680 {

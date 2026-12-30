@@ -4,15 +4,16 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "Script.h"
 
 // @f4 0x14051b000
-namespace f4m_14051b000 {
-// Always true (a trivial override).
-bool FUN_14051b000()
+// src: PC_PDB_2019 0x14051b000
+bool Script::ToggleWeaponCombinationBounds(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14051b000
 
 // @f4 0x14051b010
 namespace f4m_14051b010 {
@@ -62,22 +63,22 @@ bool Cmd_SetThreadsNumMeshCombiner_Execute(const SCRIPT_PARAMETER* parameters, c
 }   // namespace f4m_14051b010
 
 // @f4 0x14051b0b0
-namespace f4m_14051b0b0 {
-// Always true (a trivial override).
-bool FUN_14051b0b0()
+// src: PC_PDB_2019 0x14051b0b0
+bool Script::CombineObject(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14051b0b0
 
 // @f4 0x14051b0c0
-namespace f4m_14051b0c0 {
-// Always true (a trivial override).
-bool FUN_14051b0c0()
+// src: PC_PDB_2019 0x14051b0c0
+bool Script::ToggleHandsCulled(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14051b0c0
 
 // @f4 0x14051b0d0
 namespace f4m_14051b0d0 {

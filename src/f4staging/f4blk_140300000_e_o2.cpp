@@ -5,6 +5,15 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <cstdint>
+#include "AMMO_DATA.h"
+#include "CombatStyleCloseRangeData.h"
+#include "CombatStyleCoverData.h"
+#include "CombatStyleFlightData.h"
+#include "CombatStyleGeneralData.h"
+#include "CombatStyleLongRangeData.h"
+#include "CombatStyleMeleeData.h"
+#include "TESAmmo.h"
+#include "TESCombatStyle.h"
 
 // @f4 0x14030e010
 namespace f4m_14030e010 {
@@ -657,14 +666,11 @@ bool TESAmmo::FUN_14030e810(const TBO_InstanceData* instance) const
 }   // namespace f4m_14030e810
 
 // @f4 0x14030e820
-namespace f4m_14030e820 {
-struct Obj {
-    char m_pad_0x0[0x160];
-    void* m_value;
-};
-
-void* FUN_14030e820(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030e820
+// src: PC_PDB_2019 0x14030e820
+BGSProjectile* TESAmmo::GetProjectile() const
+{
+    return data.pProjectile;
+}
 
 // @f4 0x14030e830
 namespace f4m_14030e830 {
@@ -719,14 +725,11 @@ extern "C" bool FUN_14030e8b0(const TESAmmo*)
 }   // namespace f4m_14030e8b0
 
 // @f4 0x14030e8c0
-namespace f4m_14030e8c0 {
-struct Obj {
-    char m_pad_0x0[0x160];
-    void* m_value;
-};
-
-void FUN_14030e8c0(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_14030e8c0
+// src: PC_PDB_2019 0x14030e8c0
+void TESAmmo::SetProjectile(BGSProjectile* apProjectile)
+{
+    data.pProjectile = apProjectile;
+}
 
 // @f4 0x14030e8d0
 namespace f4m_14030e8d0 {
@@ -778,76 +781,60 @@ uint64_t** Object::FUN_14030e8f0(uint64_t** result)
 }   // namespace f4m_14030e8f0
 
 // @f4 0x14030e920
-namespace f4m_14030e920 {
-// Returns the float stored at offset 0x20 of the object.
-float FUN_14030e920(const void* self)
+// src: PC_PDB_2019 0x14030e920
+float TESCombatStyle::QOffensiveMult() const
 {
-    return *(const float*)((const uint8_t*)self + 0x20);
+    return GeneralData.fOffensiveMult;
 }
-}   // namespace f4m_14030e920
 
 // @f4 0x14030e930
-namespace f4m_14030e930 {
-// Returns the float stored at offset 0x24 of the object.
-float FUN_14030e930(const void* self)
+// src: PC_PDB_2019 0x14030e930
+float TESCombatStyle::QDefensiveMult() const
 {
-    return *(const float*)((const uint8_t*)self + 0x24);
+    return GeneralData.fDefensiveMult;
 }
-}   // namespace f4m_14030e930
 
 // @f4 0x14030e940
-namespace f4m_14030e940 {
-// Returns the float stored at offset 0x28 of the object.
-float FUN_14030e940(const void* self)
+// src: PC_PDB_2019 0x14030e940
+float TESCombatStyle::QGroupOffensiveMult() const
 {
-    return *(const float*)((const uint8_t*)self + 0x28);
+    return GeneralData.fGroupOffensiveMult;
 }
-}   // namespace f4m_14030e940
 
 // @f4 0x14030e950
-namespace f4m_14030e950 {
-// Returns the float stored at offset 0x44 of the object.
-float FUN_14030e950(float* self)
+// src: PC_PDB_2019 0x14030e950
+float TESCombatStyle::QAvoidThreatChance() const
 {
-    return self[17];
+    return GeneralData.fAvoidThreatChance;
 }
-}   // namespace f4m_14030e950
 
 // @f4 0x14030e960
-namespace f4m_14030e960 {
-// Returns the float stored at offset 0x48 of the object.
-float FUN_14030e960(float* self)
+// src: PC_PDB_2019 0x14030e960
+float TESCombatStyle::QDodgeThreatChance() const
 {
-    return self[18];
+    return GeneralData.fDodgeThreatChance;
 }
-}   // namespace f4m_14030e960
 
 // @f4 0x14030e970
-namespace f4m_14030e970 {
-// Returns the float stored at offset 0x4c of the object.
-float FUN_14030e970(const void* self)
+// src: PC_PDB_2019 0x14030e970
+float TESCombatStyle::QEvadeThreatChance() const
 {
-    return *(const float*)((const uint8_t*)self + 0x4c);
+    return GeneralData.fEvadeThreatChance;
 }
-}   // namespace f4m_14030e970
 
 // @f4 0x14030e980
-namespace f4m_14030e980 {
-// Returns the float stored at offset 0x2c of the object.
-float FUN_14030e980(const void* self)
+// src: PC_PDB_2019 0x14030e980
+float TESCombatStyle::QMeleeScoreMult() const
 {
-    return *(const float*)((const uint8_t*)self + 0x2c);
+    return GeneralData.fMeleeScoreMult;
 }
-}   // namespace f4m_14030e980
 
 // @f4 0x14030e990
-namespace f4m_14030e990 {
-// Returns the float stored at offset 0x34 of the object.
-float FUN_14030e990(const void* self)
+// src: PC_PDB_2019 0x14030e990
+float TESCombatStyle::QRangedScoreMult() const
 {
-    return *(const float*)((const uint8_t*)self + 0x34);
+    return GeneralData.fRangedScoreMult;
 }
-}   // namespace f4m_14030e990
 
 // @f4 0x14030e9a0
 namespace f4m_14030e9a0 {
@@ -892,13 +879,11 @@ float Unknown14030e9b0::FUN_14030e9b0() const
 }   // namespace f4m_14030e9b0
 
 // @f4 0x14030e9c0
-namespace f4m_14030e9c0 {
-// Returns the float stored at offset 0x3c of the object.
-float FUN_14030e9c0(const void* self)
+// src: PC_PDB_2019 0x14030e9c0
+float TESCombatStyle::QUnarmedScoreMult() const
 {
-    return *(const float*)((const uint8_t*)self + 0x3c);
+    return GeneralData.fUnarmedScoreMult;
 }
-}   // namespace f4m_14030e9c0
 
 // @f4 0x14030e9d0
 namespace f4m_14030e9d0 {
@@ -953,13 +938,11 @@ float Unknown14030e9e0::FUN_14030e9e0() const
 }   // namespace f4m_14030e9e0
 
 // @f4 0x14030e9f0
-namespace f4m_14030e9f0 {
-// Returns the float stored at offset 0x74 of the object.
-float FUN_14030e9f0(const void* self)
+// src: PC_PDB_2019 0x14030e9f0
+float TESCombatStyle::QAttackWhenIncapacitatedMult() const
 {
-    return *(const float*)((const uint8_t*)self + 0x74);
+    return MeleeData.fAttackWhenIncapacitatedMult;
 }
-}   // namespace f4m_14030e9f0
 
 // @f4 0x14030ea00
 namespace f4m_14030ea00 {
@@ -1263,174 +1246,123 @@ float Unknown14030ea90::FUN_14030ea90() const
 }   // namespace f4m_14030ea90
 
 // @f4 0x14030eaa0
-namespace f4m_14030eaa0 {
-struct Obj {
-    char m_pad_0x0[0x80];
-    float m_value;
-};
-
-float FUN_14030eaa0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eaa0
+// src: PC_PDB_2019 0x14030eaa0
+float TESCombatStyle::QFallbackMult() const
+{
+    return CloseRangeData.fFallbackMult;
+}
 
 // @f4 0x14030eab0
-namespace f4m_14030eab0 {
-struct Obj {
-    char m_pad_0x0[0x84];
-    float m_value;
-};
-
-float FUN_14030eab0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eab0
+// src: PC_PDB_2019 0x14030eab0
+float TESCombatStyle::QFlankDistanceMult() const
+{
+    return CloseRangeData.fFlankDistanceMult;
+}
 
 // @f4 0x14030eac0
-namespace f4m_14030eac0 {
-struct Obj {
-    char m_pad_0x0[0xa4];
-    float m_value;
-};
-
-float FUN_14030eac0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eac0
+// src: PC_PDB_2019 0x14030eac0
+float TESCombatStyle::QFlankVarianceMult() const
+{
+    return CloseRangeData.fFlankVarianceMult;
+}
 
 // @f4 0x14030ead0
-namespace f4m_14030ead0 {
-struct Obj {
-    char m_pad_0x0[0x88];
-    float m_value;
-};
-
-float FUN_14030ead0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030ead0
+// src: PC_PDB_2019 0x14030ead0
+float TESCombatStyle::QStalkTimeMult() const
+{
+    return CloseRangeData.fStalkTimeMult;
+}
 
 // @f4 0x14030eae0
-namespace f4m_14030eae0 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    float m_value;
-};
-
-float FUN_14030eae0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eae0
+// src: PC_PDB_2019 0x14030eae0
+float TESCombatStyle::QStrafeMult() const
+{
+    return LongRangeData.fStrafeMult;
+}
 
 // @f4 0x14030eaf0
-namespace f4m_14030eaf0 {
-struct Obj {
-    char m_pad_0x0[0xac];
-    float m_value;
-};
-
-float FUN_14030eaf0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eaf0
+// src: PC_PDB_2019 0x14030eaf0
+float TESCombatStyle::QAdjustRangeMult() const
+{
+    return LongRangeData.fAdjustRangeMult;
+}
 
 // @f4 0x14030eb00
-namespace f4m_14030eb00 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    float m_value;
-};
-
-float FUN_14030eb00(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb00
+// src: PC_PDB_2019 0x14030eb00
+float TESCombatStyle::QCrouchMult() const
+{
+    return LongRangeData.fCrouchMult;
+}
 
 // @f4 0x14030eb10
-namespace f4m_14030eb10 {
-struct Obj {
-    char m_pad_0x0[0xb4];
-    float m_value;
-};
-
-float FUN_14030eb10(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb10
+// src: PC_PDB_2019 0x14030eb10
+float TESCombatStyle::QWaitMult() const
+{
+    return LongRangeData.fWaitMult;
+}
 
 // @f4 0x14030eb20
-namespace f4m_14030eb20 {
-struct Obj {
-    char m_pad_0x0[0xb8];
-    float m_value;
-};
-
-float FUN_14030eb20(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb20
+// src: PC_PDB_2019 0x14030eb20
+float TESCombatStyle::QRangeMult() const
+{
+    return LongRangeData.fRangeMult;
+}
 
 // @f4 0x14030eb30
-namespace f4m_14030eb30 {
-struct Obj {
-    char m_pad_0x0[0xbc];
-    float m_value;
-};
-
-float FUN_14030eb30(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb30
+// src: PC_PDB_2019 0x14030eb30
+float TESCombatStyle::QCoverSearchDistanceMult() const
+{
+    return CoverData.fCoverSearchDistanceMult;
+}
 
 // @f4 0x14030eb40
-namespace f4m_14030eb40 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    float m_value;
-};
-
-float FUN_14030eb40(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb40
+// src: PC_PDB_2019 0x14030eb40
+float TESCombatStyle::QHoverChance() const
+{
+    return FlightData.fHoverChance;
+}
 
 // @f4 0x14030eb50
-namespace f4m_14030eb50 {
-struct Obj {
-    char m_pad_0x0[0xc4];
-    float m_value;
-};
-
-float FUN_14030eb50(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb50
+// src: PC_PDB_2019 0x14030eb50
+float TESCombatStyle::QDiveBombChance() const
+{
+    return FlightData.fDiveBombChance;
+}
 
 // @f4 0x14030eb60
-namespace f4m_14030eb60 {
-struct Obj {
-    char m_pad_0x0[0xc8];
-    float m_value;
-};
-
-float FUN_14030eb60(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb60
+// src: PC_PDB_2019 0x14030eb60
+float TESCombatStyle::QGroundAttackChance() const
+{
+    return FlightData.fGroundAttackChance;
+}
 
 // @f4 0x14030eb70
-namespace f4m_14030eb70 {
-struct Obj {
-    char m_pad_0x0[0xcc];
-    float m_value;
-};
-
-float FUN_14030eb70(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb70
+// src: PC_PDB_2019 0x14030eb70
+float TESCombatStyle::QHoverTimeMult() const
+{
+    return FlightData.fHoverTimeMult;
+}
 
 // @f4 0x14030eb80
-namespace f4m_14030eb80 {
-struct Obj {
-    char m_pad_0x0[0xd0];
-    float m_value;
-};
-
-float FUN_14030eb80(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb80
+// src: PC_PDB_2019 0x14030eb80
+float TESCombatStyle::QGroundAttackTimeMult() const
+{
+    return FlightData.fGroundAttackTimeMult;
+}
 
 // @f4 0x14030eb90
-namespace f4m_14030eb90 {
-struct Obj {
-    char m_pad_0x0[0xd4];
-    float m_value;
-};
-
-float FUN_14030eb90(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eb90
+// src: PC_PDB_2019 0x14030eb90
+float TESCombatStyle::QPerchAttackChance() const
+{
+    return FlightData.fPerchAttackChance;
+}
 
 // @f4 0x14030eba0
-namespace f4m_14030eba0 {
-struct Obj {
-    char m_pad_0x0[0xd8];
-    float m_value;
-};
-
-float FUN_14030eba0(Obj* self) { return self->m_value; }
-}   // namespace f4m_14030eba0
+// src: PC_PDB_2019 0x14030eba0
+float TESCombatStyle::QPerchAttackTimeMult() const
+{
+    return FlightData.fPerchAttackTimeMult;
+}
 
 // @f4 0x14030ebb0
 namespace f4m_14030ebb0 {

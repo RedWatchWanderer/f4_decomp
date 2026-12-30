@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "PipboyCommand.h"
 
 // @f4 0x1409f7030
 namespace f4m_1409f7030 {
@@ -694,12 +695,10 @@ void* FUN_1409f7c40(void* apArg1, int apArg2)
 }   // namespace f4m_1409f7c40
 
 // @f4 0x1409f7ca0
-namespace f4m_1409f7ca0 {
-// Does nothing (an empty override or callback).
-void FUN_1409f7ca0()
+// src: PC_PDB_2019 0x1409f7ca0
+void PipboyCommand::Init(Json::Value&)
 {
 }
-}   // namespace f4m_1409f7ca0
 
 // @f4 0x1409f7cb0
 namespace f4m_1409f7cb0 {

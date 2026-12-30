@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSGraphics_Texture.h"
 
 // @f4 0x141c9b010
 namespace f4m_141c9b010 {
@@ -141,29 +142,13 @@ void FUN_141c9b1e0(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_141c9b1e0
 
 // @f4 0x141c9b1f0
-namespace f4m_141c9b1f0 {
-struct UnknownRecord
+namespace BSTextureDB {
+// src: PC_PDB_2019 0x141c9b1f0
+unsigned int GetTextureRefCount(const BSGraphics::Texture* apTexture)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-};
-int FUN_141c9b1f0(const UnknownRecord* record)
-{
-    return record->unk34;
+    return apTexture->uiRefCount;
 }
-}   // namespace f4m_141c9b1f0
+}
 
 // @f4 0x141c9b200
 namespace f4m_141c9b200 {

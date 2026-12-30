@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "PlayerCamera.h"
+#include "TESCamera.h"
 
 // @f4 0x140e10010
 namespace f4m_140e10010 {
@@ -340,16 +342,12 @@ RefPtr* RefPtr::FUN_140e105b0(RefObject* other)
 }   // namespace f4m_140e105b0
 
 // @f4 0x140e105f0
-namespace f4m_140e105f0 {
-extern "C" void* FUN_14124e930(void* param);
-extern "C" void FUN_14082e930(void* param, void* param2);
-
-void FUN_140e105f0(void* param)
+// src: PC_PDB_2019 0x140e105f0
+void PlayerCamera::ReturnToLastTempState()
 {
-    void* result = FUN_14124e930(param);
-    FUN_14082e930(param, result);
+    TESCameraState* result = PopState();
+    SetState(result);
 }
-}   // namespace f4m_140e105f0
 
 // @f4 0x140e10680
 namespace f4m_140e10680 {
@@ -421,29 +419,53 @@ void FUN_140e10750(Object* object)
 
 // @f4 0x140e10780
 namespace f4m_140e10780 {
-struct Object;
-struct Owner;
-Owner* FUN_140e160a0(Object* object);
-void FUN_140e1b0a0(Owner* owner, Object* object);
+template <class T>
+class BSTEventSink;
 
-// Passes the object to the owner the first helper finds for it.
-void FUN_140e10780(Object* object)
+template <class T>
+class BSTEventSource
 {
-    FUN_140e1b0a0(FUN_140e160a0(object), object);
+public:
+    void RegisterSink(BSTEventSink<T>* pSink);
+};
+
+namespace SpellsLearned
+{
+struct Event;
+namespace { BSTEventSource<Event>& QEventSource(void); }
+void RegisterSink(BSTEventSink<Event>* apSink);
+}
+
+// src: PC_PDB_2019 0x140e10780
+void SpellsLearned::RegisterSink(BSTEventSink<Event>* apSink)
+{
+    QEventSource().RegisterSink(apSink);
 }
 }   // namespace f4m_140e10780
 
 // @f4 0x140e107b0
 namespace f4m_140e107b0 {
-struct Object;
-struct Owner;
-Owner* FUN_140e160a0(Object* object);
-void FUN_140e1b5f0(Owner* owner, Object* object);
+template <class T>
+class BSTEventSink;
 
-// Passes the object to the owner the first helper finds for it.
-void FUN_140e107b0(Object* object)
+template <class T>
+class BSTEventSource
 {
-    FUN_140e1b5f0(FUN_140e160a0(object), object);
+public:
+    void UnregisterSink(BSTEventSink<T>* pSink);
+};
+
+namespace SpellsLearned
+{
+struct Event;
+namespace { BSTEventSource<Event>& QEventSource(void); }
+void UnregisterSink(BSTEventSink<Event>* apSink);
+}
+
+// src: PC_PDB_2019 0x140e107b0
+void SpellsLearned::UnregisterSink(BSTEventSink<Event>* apSink)
+{
+    QEventSource().UnregisterSink(apSink);
 }
 }   // namespace f4m_140e107b0
 
@@ -994,20 +1016,33 @@ void FUN_140e10d40(ActorSelf* self, float value) {
 
 // @f4 0x140e10dd0
 namespace f4m_140e10dd0 {
-extern float DAT_142c48d60;
+class AIProcess;
+enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH, PROCESS_TYPE_MIDDLE_HIGH, PROCESS_TYPE_MIDDLE_LOW, PROCESS_TYPE_LOW, PROCESS_TYPE_COUNT };
 
-int FUN_140db8920(void* self);
-float FUN_140e488d0(void* object);
+extern float DAT_142c48d60;   // 1.0f
 
-struct ObjectWithTarget_140e10dd0 {
-    char unk000[0x300];
-    void* target;
+class Actor
+{
+public:
+    virtual ~Actor();
+    PROCESS_TYPE GetProcessLevel() const;
+    virtual float GetAlpha();   // slot 253 in the game
+
+    char pad08[0x2f8];
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
-float FUN_140e10dd0(ObjectWithTarget_140e10dd0* self)
+class AIProcess
 {
-    if (FUN_140db8920(self) == 0) {
-        return FUN_140e488d0(self->target);
+public:
+    float QMaxAlpha() const;
+};
+
+// src: PC_PDB_2019 0x140e10dd0
+float Actor::GetAlpha()
+{
+    if (GetProcessLevel() == PROCESS_TYPE_HIGH) {
+        return pCurrentProcess->QMaxAlpha();
     }
     return DAT_142c48d60;
 }

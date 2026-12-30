@@ -6,28 +6,25 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "bhkCharProxyControllerCinfo.h"
+#include "hknpAction.h"
+#include "hknpBSMouseSpringAction.h"
 
 // @f4 0x141dc2020
-namespace f4m_141dc2020 {
-void FUN_141dc2100(void*, void*, void*, unsigned char);
-
-int FUN_141dc2020(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x141dc2020
+hknpAction::Result hknpBSMouseSpringAction::applyAction(hknpWorld* world, float deltaTime)
 {
-    FUN_141dc2100(apArg1, apArg2, apArg3, 1);
-    return 0;
+    applyAction(world, deltaTime, true);
+    return hknpAction::RESULT_OK;
 }
-}   // namespace f4m_141dc2020
 
 // @f4 0x141dc2040
-namespace f4m_141dc2040 {
-void FUN_141dc2100(void*, void*, void*, int);
-
-int FUN_141dc2040(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x141dc2040
+hknpAction::Result hknpBSMouseSpringAction::applyActionForPhysicsUpdate(hknpWorld* apWorld, float aDeltaTime)
 {
-    FUN_141dc2100(apArg1, apArg2, apArg3, 0);
-    return 0;
+    applyAction(apWorld, aDeltaTime, false);
+    return hknpAction::RESULT_OK;
 }
-}   // namespace f4m_141dc2040
 
 // @f4 0x141dc2060
 namespace f4m_141dc2060 {
@@ -325,14 +322,13 @@ void FUN_141dc28e0(bhkCharProxyControllerCinfo* object, const __m128* value)
 }   // namespace f4m_141dc28e0
 
 // @f4 0x141dc2900
-namespace f4m_141dc2900 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_141dc2900()
+// src: PC_PDB_2019 0x141dc2900
+float bhkCharProxyControllerCinfo::GetStepHeightMultiplier() const
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_141dc2900
 
 // @f4 0x141dc2910
 namespace f4m_141dc2910 {

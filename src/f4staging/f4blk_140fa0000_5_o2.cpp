@@ -9,25 +9,51 @@
 
 // @f4 0x140fa5210
 namespace f4m_140fa5210 {
-extern "C" void FUN_140fa61e0(void* self, void* arg);
-extern "C" void FUN_140fcc010(void* self, void* arg, uint8_t flag);
+class NiAVObject;
 
-extern "C" void FUN_140fa5210(void* self, void* arg, uint8_t flag)
+namespace BSVisit {
+enum BSVisitControl : int;
+
+template <typename Visitor>
+BSVisitControl TraverseScenegraphNodes(NiAVObject* ap3D, const Visitor& visitor);
+}
+
+class Projectile
 {
-    void* result = reinterpret_cast<void*(*)(void*)>((*reinterpret_cast<void***>(self))[0x460 / 8])(self);
-    if (result != nullptr && result != arg) {
-        void* local = self;
-        FUN_140fa61e0(result, &local);
+public:
+    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
+};
+
+class BeamProjectile : public Projectile
+{
+protected:
+    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
+};
+
+// src: PC_PDB_2019 0x140fa5210
+void BeamProjectile::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
+{
+    typedef NiAVObject* (*Get3DFn)(BeamProjectile*);
+    NiAVObject* pcurrent3D = reinterpret_cast<Get3DFn>((*reinterpret_cast<void***>(this))[0x460 / 8])(this);
+    if (pcurrent3D != nullptr && pcurrent3D != apObject)
+    {
+        auto visitor = [this]() {};
+        BSVisit::TraverseScenegraphNodes(pcurrent3D, visitor);
     }
-    FUN_140fcc010(self, arg, flag);
+    Projectile::Set3D(apObject, abQueue3DTasks);
 }
 }   // namespace f4m_140fa5210
 
 // @f4 0x140fa55a0
 namespace f4m_140fa55a0 {
-class BeamProjectile;
+class BeamProjectile
+{
+protected:
+    virtual bool GetKillOnCollision() const;
+};
 
-bool FUN_140fa55a0(const BeamProjectile*)
+// src: PC_PDB_2019 0x140fa55a0
+bool BeamProjectile::GetKillOnCollision() const
 {
     return false;
 }
@@ -35,273 +61,459 @@ bool FUN_140fa55a0(const BeamProjectile*)
 
 // @f4 0x140fa55b0
 namespace f4m_140fa55b0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
+class NiPoint3
 {
-    float m0;
-    float m4;
-    float m8;
-    uint8_t padc[0x14];
-    void* m20;
-    int m28;
-    int m2c;
-    uint8_t pad30[0x5];
-    unsigned char m35;
+public:
+    float x;
+    float y;
+    float z;
 };
 
-struct Object2
+class TESObjectREFR;
+class Explosion;
+
+class CFilter
 {
-    uint8_t pad0[0xc0];
-    unsigned int mc0;
+public:
+    unsigned int uiFilter;
 };
 
-struct Object3
+struct hknpBodyId
 {
-    uint8_t pad0[0x110];
-    void* m110;
-    uint8_t pad118[0x8];
-    int m120;
-    uint8_t pad124[0x154];
-    unsigned char m278;
-    uint8_t pad279[0x105];
-    unsigned char m37e;
+    int value;
 };
 
-struct StackObj20
+struct BGSProjectileData
 {
-    void* m0;
-    float m8;
-    float mc;
-    float m10;
+    unsigned int iFlags;
+};
+
+class BGSProjectile
+{
+public:
+    uint8_t           pad00[0xC0];
+    BGSProjectileData Data; // 0xC0
+};
+
+class Projectile;
+
+struct BeamProjectileImpactEvent
+{
+    Projectile* pProjectile;  // 0x00
+    NiPoint3    ContactPoint; // 0x08
+};
+
+template <typename T>
+class BSTEventSource
+{
+public:
+    void Notify(const T& arEvent);
+
+    unsigned char mLock; // 0x00
 };
 
 extern "C" int DAT_1438cce04;
-extern "C" void FUN_140fa6e30(void*, void*);
-extern "C" void FUN_140fc8320(void*);
-extern "C" Object2* FUN_140fce280(void*);
-extern "C" unsigned char FUN_140fd3be0(void*, int, void*, int);
-extern "C" int FUN_140fd3e90(void*, Object*);
-extern "C" void FUN_140fd64d0(void*, float);
 
-unsigned int FUN_140fa55b0(Object3* apArg1, Object* apArg2)
+class Projectile
 {
-    StackObj20 tmp;
-    auto t1 = apArg2->m28;
-    unsigned char result = FUN_140fd3be0(apArg2->m20, t1, apArg1, apArg2->m2c);
-    if (result != 0)
+public:
+    struct ImpactCreation
     {
-        Object2* result2 = (Object2*)FUN_140fce280(apArg1);
-        unsigned char flag = (unsigned char)(result2->mc0 >> 0xc);
-        void* value10 = apArg1->m110;
-        if ((1 & flag) != 0 && apArg1->m110 != 0)
+        NiPoint3       ContactPoint;    // 0x00
+        uint8_t        pad0C[0x14];
+        TESObjectREFR* pCollidee;       // 0x20
+        CFilter        CollisionFilter; // 0x28
+        hknpBodyId     CollisionBodyId; // 0x2C
+        uint8_t        pad30[0x5];
+        bool           bBackface;       // 0x35
+    };
+
+    struct ImpactData
+    {
+        uint8_t pad00[0x20];
+        struct
         {
-            void* value9 = apArg1->m110;
-            if (apArg1->m120 != 0)
+            int iBits;
+        } hCollidee; // 0x20
+        uint8_t pad24[0x3C];
+
+        ~ImpactData();
+    };
+
+    struct ImpactArray
+    {
+        ImpactData* pBuffer; // 0x00
+        uint8_t     pad08[0x08];
+        int         iSize;   // 0x10
+    };
+
+    BGSProjectile* GetProjectileBase() const;
+
+protected:
+    static bool IsValidImpact(TESObjectREFR* apCollidee, CFilter aiFilter, Projectile* apProjectile, hknpBodyId aHitBodyId);
+    virtual unsigned int AddImpact(const ImpactCreation& arCData);
+    Explosion* CheckExplosion(float afDelta);
+
+public:
+    uint8_t     pad008[0x108];
+    ImpactArray ImpactsA;      // 0x110
+    uint8_t     pad128[0x148];
+};
+
+class BeamProjectile : public Projectile
+{
+protected:
+    virtual unsigned int AddImpact(const ImpactCreation& arCData);
+
+public:
+    uint8_t                                   pad270[0x08];
+    BSTEventSource<BeamProjectileImpactEvent> eventSource;  // 0x278
+    uint8_t                                   pad279[0x105];
+    bool                                      bDealtDamage; // 0x37E
+};
+
+// src: PC_PDB_2019 0x140fa55b0
+unsigned int BeamProjectile::AddImpact(const ImpactCreation& arCData)
+{
+    BeamProjectileImpactEvent event;
+    CFilter filter = arCData.CollisionFilter;
+    bool valid = Projectile::IsValidImpact(arCData.pCollidee, filter, this, arCData.CollisionBodyId);
+    if (valid)
+    {
+        BGSProjectile* base = GetProjectileBase();
+        unsigned char flag = static_cast<unsigned char>(base->Data.iFlags >> 0xc);
+        ImpactData* value10 = ImpactsA.pBuffer;
+        if ((1 & flag) != 0 && ImpactsA.pBuffer != nullptr)
+        {
+            ImpactData* value9 = ImpactsA.pBuffer;
+            if (ImpactsA.iSize != 0)
             {
-                int value3 = apArg1->m120;
-                void* value5 = apArg1->m110;
-                void* cur = value5;
-                unsigned __int64 cur2 = (unsigned int)value3;
+                int count32 = ImpactsA.iSize;
+                ImpactData* cur = ImpactsA.pBuffer;
+                unsigned __int64 count = static_cast<unsigned int>(count32);
                 do
                 {
-                    FUN_140fc8320(cur);
-                    cur = (uint8_t*)cur + 0x60;
-                    cur2 = cur2 - 1;
-                } while ((cur2) != 0);
+                    cur->~ImpactData();
+                    ++cur;
+                    --count;
+                } while (count != 0);
                 value9 = cur;
             }
-            apArg1->m120 = 0;
+            ImpactsA.iSize = 0;
             value10 = value9;
         }
-        float value11 = apArg2->m0;
-        float value12 = apArg2->m4;
-        tmp.m0 = apArg1;
-        tmp.m8 = value11;
-        float value13 = apArg2->m8;
-        tmp.mc = value12;
-        tmp.m10 = value13;
-        FUN_140fa6e30(&apArg1->m278, &tmp);
-        int rv = FUN_140fd3e90(apArg1, apArg2);
-        unsigned int result5 = (unsigned int)rv;
-        if (rv != -1 && apArg2->m35 == 0)
+        float x = arCData.ContactPoint.x;
+        float y = arCData.ContactPoint.y;
+        event.pProjectile = this;
+        event.ContactPoint.x = x;
+        float z = arCData.ContactPoint.z;
+        event.ContactPoint.y = y;
+        event.ContactPoint.z = z;
+        eventSource.Notify(event);
+        unsigned int uiimpactIndex = Projectile::AddImpact(arCData);
+        if (static_cast<int>(uiimpactIndex) != -1 && !arCData.bBackface)
         {
-            FUN_140fd64d0(apArg1, 0.0f);
+            CheckExplosion(0.0f);
         }
-        Object2* result7 = (Object2*)FUN_140fce280(apArg1);
-        unsigned char flag2 = (unsigned char)(result7->mc0 >> 0xc);
-        if ((flag2 & 1) != 0 && result5 != (unsigned int)-1)
+        BGSProjectile* base2 = GetProjectileBase();
+        unsigned char flag2 = static_cast<unsigned char>(base2->Data.iFlags >> 0xc);
+        if ((flag2 & 1) != 0 && uiimpactIndex != static_cast<unsigned int>(-1))
         {
-            if (apArg1->m37e != 0)
+            if (bDealtDamage)
             {
-                (*(int*)((uint8_t*)apArg1->m110 + ((uint64_t)result5 * 3) * 32 + 0x20)) = DAT_1438cce04;
+                ImpactsA.pBuffer[uiimpactIndex].hCollidee.iBits = DAT_1438cce04;
             }
-            (&apArg1->m37e)[0] = 1;
+            bDealtDamage = true;
         }
-        return result5;
+        return uiimpactIndex;
     }
-    return (unsigned int)-1;
+    return static_cast<unsigned int>(-1);
 }
 }   // namespace f4m_140fa55b0
 
 // @f4 0x140fa5700
 namespace f4m_140fa5700 {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class BeamHandleRefObject {
+class BSHandleRefObject
+{
 public:
-    virtual ~BeamHandleRefObject();
+    virtual ~BSHandleRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount; // 0x08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct BeamShooterReference {
-    uint8_t unk00[0x20];
-    BeamHandleRefObject handleRef;  // 20
+class TESObjectREFR
+{
+public:
+    uint8_t           pad00[0x20];
+    BSHandleRefObject handleRef; // 0x20
 };
 
-// src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct BeamShooterPointer {
-    BeamShooterReference* object;
+class HandleManager;
 
-    BeamShooterPointer() : object(0) {}
-    ~BeamShooterPointer()
+// src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
+template <typename T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+template <>
+class NiPointer<TESObjectREFR>
+{
+public:
+    TESObjectREFR* m_pObject;
+
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
     {
-        if (object) {
-            BeamHandleRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject)
+        {
+            BSHandleRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0)
+            {
                 ref->DeleteThis();
             }
         }
     }
 };
 
-// src: modding community (ObjectRefHandle: a 32-bit handle to a reference)
-struct BeamRefHandle {
-    uint32_t value;
+// src: modding community (BSUntypedPointerHandle: a 32-bit handle to a reference)
+template <unsigned int Bits1, unsigned int Bits2>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t iBits;
 
-    BeamRefHandle(const BeamRefHandle& other) : value(other.value) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
 };
 
-extern BeamShooterReference* DAT_1459d6fd0;  // the player's reference
-
-bool FUN_14000ac90(const BeamRefHandle& handle, BeamShooterPointer& reference) throw();  // LookupREFRByHandle
-
-// src: reasoned layout from this function: a global holding two projectiles while its mode (+0x40) is 1
-struct BeamProjectileTracker {
-    uint8_t unk00[0x40];
-    int mode;           // 40
-    uint8_t unk44[0x14];
-    void* projectileA;  // 58
-    void* projectileB;  // 60
+template <typename T, typename Handle>
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-extern BeamProjectileTracker* DAT_1458e2a30;
+extern TESObjectREFR* DAT_1459d6fd0; // TESObjectREFR::pPlayerRefr
 
-extern uint32_t DAT_1438cce04;  // the null reference handle
+template <typename T, typename Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle,
+        NiPointer<T>& spSmartPointerOut) throw();
+};
 
-// src: RTTI (.?AVBeamProjectile@@, a Projectile); fields from this function
-struct BeamProjectileView {
-    uint8_t unk000[0x1a8];
-    BeamRefHandle shooter;    // 1A8
-    uint32_t unk1AC;          // 1AC (a second handle)
-    uint8_t unk1B0[0x260 - 0x1b0];
-    uint64_t flags260;        // 260
+class Projectile;
+
+struct VATS
+{
+    enum VATS_MODE_ENUM : int;
+
+    uint8_t               pad00[0x40];
+    VATS_MODE_ENUM        eMode;             // 0x40
+    uint8_t               pad44[0x14];
+    NiPointer<Projectile> spFirstProjectile; // 0x58
+    NiPointer<Projectile> spLastProjectile;  // 0x60
+};
+
+extern VATS* DAT_1458e2a30;
+
+extern uint32_t DAT_1438cce04; // BSUntypedPointerHandle<21,5>::hNull
+
+class Projectile
+{
+public:
+    virtual bool ShouldUseDesiredTarget();
+
+    uint8_t pad008[0x1A0];
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter;       // 0x1A8
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hDesiredTarget; // 0x1AC
+    uint8_t  pad1B0[0x260 - 0x1B0];
+    uint64_t uiFlags;                                                             // 0x260
 
     bool IsFlag29() const
     {
-        return (flags260 >> 29) & 1;
+        return (uiFlags >> 29) & 1;
     }
 };
 
-// src: RTTI (slot 233 of BeamProjectile's vtable); the function's name is not known. True when the projectile is
-// flagged (bit 29 of +0x260); otherwise when it has a second handle, the tracker holds it (in mode 1) and its shooter
-// is the player.
-bool FUN_140fa5700(BeamProjectileView* projectile)
+class BeamProjectile : public Projectile
 {
-    bool result = projectile->IsFlag29();
-    if (!result && projectile->unk1AC != DAT_1438cce04) {
-        BeamProjectileTracker* tracker = DAT_1458e2a30;
-        if (tracker->mode == 1 && (projectile == tracker->projectileA || projectile == tracker->projectileB)) {
-            BeamShooterPointer shooter;
-            FUN_14000ac90(BeamRefHandle(projectile->shooter), shooter);
-            result = shooter.object && shooter.object == DAT_1459d6fd0;
+protected:
+    virtual bool ShouldUseDesiredTarget();
+};
+
+// src: PC_PDB_2019 0x140fa5700
+// True when the projectile is flagged (bit 29 of uiFlags); otherwise when it has a desired target, VATS holds it
+// (in mode 1) and its shooter is the player.
+bool BeamProjectile::ShouldUseDesiredTarget()
+{
+    bool bret = IsFlag29();
+    if (!bret && hDesiredTarget.iBits != DAT_1438cce04)
+    {
+        VATS* vats = DAT_1458e2a30;
+        if (static_cast<int>(vats->eMode) == 1
+            && (this == vats->spFirstProjectile.m_pObject || this == vats->spLastProjectile.m_pObject))
+        {
+            NiPointer<TESObjectREFR> spshooter;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
+                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hShooter),
+                spshooter);
+            bret = spshooter.m_pObject && spshooter.m_pObject == DAT_1459d6fd0;
         }
     }
-    return result;
+    return bret;
 }
 }   // namespace f4m_140fa5700
 
 // @f4 0x140fa57c0
 namespace f4m_140fa57c0 {
-void FUN_140fcd580();
+class BGSSaveFormBuffer;
 
-void FUN_140fa57c0(void)
+class Projectile
 {
-    FUN_140fcd580();
-    return;
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+};
+
+class BeamProjectile : public Projectile
+{
+protected:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa57c0
+void BeamProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    Projectile::SaveGame(apSaveGameBuffer);
 }
 }   // namespace f4m_140fa57c0
 
 // @f4 0x140fa57d0
 namespace f4m_140fa57d0 {
-void FUN_140fcdaa0();
+class BGSLoadFormBuffer;
 
-void FUN_140fa57d0(void)
+class Projectile
 {
-    FUN_140fcdaa0();
-    return;
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BeamProjectile : public Projectile
+{
+protected:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa57d0
+void BeamProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::LoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa57d0
 
 // @f4 0x140fa57e0
 namespace f4m_140fa57e0 {
-void FUN_140fcdf10();
+class BGSLoadFormBuffer;
 
-void FUN_140fa57e0(void)
+class Projectile
 {
-    FUN_140fcdf10();
-    return;
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BeamProjectile : public Projectile
+{
+protected:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa57e0
+void BeamProjectile::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa57e0
 
 // @f4 0x140fa57f0
 namespace f4m_140fa57f0 {
-void FUN_140fcdf70();
+class BGSLoadFormBuffer;
 
-void FUN_140fa57f0(void)
+class Projectile
 {
-    FUN_140fcdf70();
-    return;
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BeamProjectile : public Projectile
+{
+protected:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa57f0
+void BeamProjectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::FinishLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa57f0
 
 // @f4 0x140fa5800
 namespace f4m_140fa5800 {
-void FUN_140fce030();
+class BGSLoadFormBuffer;
 
-void FUN_140fa5800(void)
+class Projectile
 {
-    FUN_140fce030();
-    return;
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BeamProjectile : public Projectile
+{
+protected:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fa5800
+void BeamProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::Revert(apLoadGameBuffer);
 }
 }   // namespace f4m_140fa5800
 
 // @f4 0x140fa5810
 namespace f4m_140fa5810 {
-extern "C" float FUN_140fa5860(void* self);
-extern "C" void FUN_140fa5a80(void* self, float value);
+class NiAVObject;
 
-extern "C" void FUN_140fa5810(void* self, void* param)
+namespace ScaleBeamUtil {
+void ScaleYRotation(NiAVObject& arGeometry, float afScale);
+}
+
+class BeamProjectile
 {
-    float result = FUN_140fa5860(self);
-    if (result > 0.0f && param != nullptr) {
-        float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x220);
-        value /= result;
-        FUN_140fa5a80(param, value);
+protected:
+    float FindBeamLength(NiAVObject* ap3D);
+    void  ScaleBeam3D(NiAVObject* ap3D);
+
+public:
+    uint8_t pad000[0x220];
+    float   fRange; // 0x220
+};
+
+// src: PC_PDB_2019 0x140fa5810
+void BeamProjectile::ScaleBeam3D(NiAVObject* ap3D)
+{
+    const float fbaseLength = FindBeamLength(ap3D);
+    if (fbaseLength > 0.0f && ap3D != nullptr)
+    {
+        float value = fRange / fbaseLength;
+        ScaleBeamUtil::ScaleYRotation(*ap3D, value);
     }
 }
 }   // namespace f4m_140fa5810

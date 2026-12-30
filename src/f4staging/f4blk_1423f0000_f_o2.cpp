@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <new>
+#include "Scaleform_GFx_ZLibFile.h"
 
 // @f4 0x1423ff160
 namespace f4m_1423ff160 {
@@ -807,13 +808,15 @@ extern "C" int32_t FUN_1423ffe50(Cls_1423ffe50* self)
 }   // namespace f4m_1423ffe50
 
 // @f4 0x1423ffeb0
-namespace f4m_1423ffeb0 {
-// Always false (a trivial override).
-bool FUN_1423ffeb0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1423ffeb0
+bool ZLibFile::ChangeSize(int newSize)
 {
     return false;
 }
-}   // namespace f4m_1423ffeb0
+}
+}
 
 // @f4 0x1423ffec0
 namespace f4m_1423ffec0 {
@@ -865,19 +868,30 @@ extern "C" bool FUN_1423ffec0(Cls_1423ffec0* self)
 }   // namespace f4m_1423ffec0
 
 // @f4 0x1423fff70
-namespace f4m_1423fff70 {
-// Returns zero.
-int FUN_1423fff70() { return 0; }
-}   // namespace f4m_1423fff70
+namespace Scaleform {
+class File;
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1423fff70
+int ZLibFile::CopyFromStream(Scaleform::File* pstream, int byteSize)
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x1423fff80
-namespace f4m_1423fff80 {
-// Always true (a trivial override).
-bool FUN_1423fff80()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1423fff80
+bool ZLibFile::Flush()
 {
     return true;
 }
-}   // namespace f4m_1423fff80
+}
+}
 
 // @f4 0x1423fff90
 namespace f4m_1423fff90 {

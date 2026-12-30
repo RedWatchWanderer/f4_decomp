@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "REFREventCallbacks_IEventCallback.h"
 
 // @f4 0x140434000
 namespace f4m_140434000 {
@@ -169,13 +170,13 @@ bool IEventCallback_1404340c0::FUN_1404340c0(BSStorage_1404340c0& arkStorage) co
 }   // namespace f4m_1404340c0
 
 // @f4 0x140434350
-namespace f4m_140434350 {
-// Always true (a trivial override).
-bool FUN_140434350()
+namespace REFREventCallbacks {
+// src: PC_PDB_2019 0x140434350
+bool IEventCallback::Load(const BSStorage&)
 {
     return true;
 }
-}   // namespace f4m_140434350
+}
 
 // @f4 0x140434360
 namespace f4m_140434360 {

@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "hclCompressibleLinkConstraintSet.h"
+#include "hclCompressibleLinkConstraintSetMx.h"
 
 // @f4 0x141f81050
 namespace f4m_141f81050 {
@@ -469,14 +471,11 @@ unsigned char* FUN_141f814b0(const void* context, unsigned char* value)
 }   // namespace f4m_141f814b0
 
 // @f4 0x141f814c0
-namespace f4m_141f814c0 {
-class hclCompressibleLinkConstraintSet;
-
-unsigned int FUN_141f814c0(const hclCompressibleLinkConstraintSet*)
+// src: PC_PDB_2019 0x141f814c0
+unsigned int hclCompressibleLinkConstraintSet::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141f814c0
 
 // @f4 0x141f815c0
 namespace f4m_141f815c0 {
@@ -622,14 +621,11 @@ unsigned char* FUN_141f817d0(const void* context, unsigned char* value)
 }   // namespace f4m_141f817d0
 
 // @f4 0x141f817e0
-namespace f4m_141f817e0 {
-class hclCompressibleLinkConstraintSetMx;
-
-unsigned int FUN_141f817e0(const hclCompressibleLinkConstraintSetMx*)
+// src: PC_PDB_2019 0x141f817e0
+unsigned int hclCompressibleLinkConstraintSetMx::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141f817e0
 
 // @f4 0x141f817f0
 namespace f4m_141f817f0 {

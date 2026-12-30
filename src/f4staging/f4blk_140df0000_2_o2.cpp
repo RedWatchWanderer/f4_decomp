@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSPathingActorAttributes.h"
+#include "BSPathingRequest.h"
+#include "bhkCharacterControllerCinfo.h"
 
 // @f4 0x140df2020
 namespace f4m_140df2020 {
@@ -905,41 +908,32 @@ void FUN_140df2a60(Obj* self, unsigned __int64 a) { FUN_140ddc000(a, self->m_arr
 
 // @f4 0x140df2a70
 namespace f4m_140df2a70 {
-class Actor;
+class Actor
+{
+public:
+    virtual ~Actor();
+    virtual void ServePrisonTime();   // slot 219 in the game
+};
 
-// src: RTTI (slot 219 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140df2a70(Actor* object)
+// src: PC_PDB_2019 0x140df2a70
+void Actor::ServePrisonTime()
 {
 }
 }   // namespace f4m_140df2a70
 
 // @f4 0x140df2a80
-namespace f4m_140df2a80 {
-struct Self140df2a80 {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x20
-void FUN_140df2a80(Self140df2a80* self, float value)
+// src: PC_PDB_2019 0x140df2a80
+void bhkCharacterControllerCinfo::SetAcrobatics(float afValue)
 {
-    self->value = value;
+    fAcrobatics = afValue;
 }
-}   // namespace f4m_140df2a80
 
 // @f4 0x140df2a90
-namespace f4m_140df2a90 {
-struct Self140df2a90 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0xc8
-void FUN_140df2a90(Self140df2a90* self, float value)
+// src: PC_PDB_2019 0x140df2a90
+void BSPathingRequest::SetActorFloatHeight(float afFloatHeight)
 {
-    self->value = value;
+    ActorAttributes.fFloatHeight = afFloatHeight;
 }
-}   // namespace f4m_140df2a90
 
 // @f4 0x140df2aa0
 namespace f4m_140df2aa0 {
@@ -954,18 +948,11 @@ void SetDwordBitAt2D0Mask40000000(uint32_t* fields, bool enabled) {
 }   // namespace f4m_140df2aa0
 
 // @f4 0x140df2ac0
-namespace f4m_140df2ac0 {
-struct Self140df2ac0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; int f0c0;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0xc4
-void FUN_140df2ac0(Self140df2ac0* self, float value)
+// src: PC_PDB_2019 0x140df2ac0
+void BSPathingRequest::SetActorHeight(float aHeight)
 {
-    self->value = value;
+    ActorAttributes.fHeight = aHeight;
 }
-}   // namespace f4m_140df2ac0
 
 // @f4 0x140df2ad0
 namespace f4m_140df2ad0 {

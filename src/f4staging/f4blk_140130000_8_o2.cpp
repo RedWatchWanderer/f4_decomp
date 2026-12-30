@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BGSAttackDataForm.h"
+#include "BGSBipedObjectForm.h"
+#include "BGSBlockBashData.h"
 
 // @f4 0x140138050
 namespace f4m_140138050 {
@@ -96,12 +99,10 @@ void FUN_140138110(Object* apThis)
 }   // namespace f4m_140138110
 
 // @f4 0x140138150
-namespace f4m_140138150 {
-// Does nothing (an empty override or callback).
-void FUN_140138150()
+// src: PC_PDB_2019 0x140138150
+void BGSAttackDataForm::InitializeDataComponent()
 {
 }
-}   // namespace f4m_140138150
 
 // @f4 0x140138160
 namespace f4m_140138160 {
@@ -654,20 +655,16 @@ void Object_140138a10::FUN_140138a10()
 }   // namespace f4m_140138a10
 
 // @f4 0x140138a20
-namespace f4m_140138a20 {
-// Does nothing (an empty override or callback).
-void FUN_140138a20()
+// src: PC_PDB_2019 0x140138a20
+void BGSBipedObjectForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_140138a20
 
 // @f4 0x140138a30
-namespace f4m_140138a30 {
-// Does nothing (an empty override or callback).
-void FUN_140138a30()
+// src: PC_PDB_2019 0x140138a30
+void BGSBipedObjectForm::InitComponent(TESForm*)
 {
 }
-}   // namespace f4m_140138a30
 
 // @f4 0x140138a40
 namespace f4m_140138a40 {
@@ -982,12 +979,10 @@ void BGSBlockBashData::FUN_140138e10()
 }   // namespace f4m_140138e10
 
 // @f4 0x140138e30
-namespace f4m_140138e30 {
-// Does nothing (an empty override or callback).
-void FUN_140138e30()
+// src: PC_PDB_2019 0x140138e30
+void BGSBlockBashData::ClearDataComponent()
 {
 }
-}   // namespace f4m_140138e30
 
 // @f4 0x140138e40
 namespace f4m_140138e40 {

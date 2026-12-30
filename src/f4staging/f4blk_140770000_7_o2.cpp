@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSCRC32_ForceCaseMode.h"
+#include "PathingDoor.h"
 
 // @f4 0x140777050
 namespace f4m_140777050 {
@@ -654,16 +656,17 @@ void FUN_1407779a0(Object* apThis)
 }   // namespace f4m_1407779a0
 
 // @f4 0x140777a40
-namespace f4m_140777a40 {
-void FUN_141b10470(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
 
-uint32_t FUN_140777a40()
+// src: PC_PDB_2019 0x140777a40
+unsigned int PathingDoor::GetClassType()
 {
     uint32_t hash;
-    FUN_141b10470(&hash, "PathingDoor", 0, 0);
+    BSCRC32::GenerateCRC(hash, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
     return hash;
 }
-}   // namespace f4m_140777a40
 
 // @f4 0x140777a70
 namespace f4m_140777a70 {
@@ -692,21 +695,11 @@ uint32_t PathingDoor::GetType()
 }   // namespace f4m_140777a70
 
 // @f4 0x140777aa0
-namespace f4m_140777aa0 {
-// An object with a 32-bit field at 0x10; the words below it are not read here.
-struct Word10Holder
+// src: PC_PDB_2019 0x140777aa0
+unsigned int PathingDoor::GetNumericID() const
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t word10;   // 0x10
-};
-
-// Reads the object's 32-bit field at 0x10.
-uint32_t FUN_140777aa0(Word10Holder* target)
-{
-    return target->word10;
+    return DoorID;
 }
-}   // namespace f4m_140777aa0
 
 // @f4 0x140777ab0
 namespace f4m_140777ab0 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdlib.h>
+#include "Main.h"
 
 // @f4 0x140d397e0
 namespace f4m_140d397e0 {
@@ -266,12 +267,10 @@ extern "C" void FUN_140d39b30()
 }   // namespace f4m_140d39b30
 
 // @f4 0x140d39c60
-namespace f4m_140d39c60 {
-// Does nothing (an empty override or callback).
-void FUN_140d39c60()
+// src: PC_PDB_2019 0x140d39c60
+void Main::OnIdle_UpdateMessageBox()
 {
 }
-}   // namespace f4m_140d39c60
 
 // @f4 0x140d39c70
 namespace f4m_140d39c70 {

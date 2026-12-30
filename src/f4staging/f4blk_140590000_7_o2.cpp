@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "BGSScene.h"
+#include "BGSSceneAction.h"
+#include "TESQuest.h"
 
 // @f4 0x1405970e0
 namespace f4m_1405970e0 {
@@ -268,30 +271,14 @@ bool BGSSceneAction::Load(TESFile* file)
 }   // namespace f4m_1405975e0
 
 // @f4 0x140597710
-namespace f4m_140597710 {
-struct IndexedHandle_140597710
+// src: PC_PDB_2019 0x140597710
+void BGSSceneAction::InitItem(BGSScene* apParentScene)
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t index;
-};
-
-struct OwnerWithTable_140597710
-{
-    uint8_t unk00[0xa8];
-    void* table;
-};
-
-void* FUN_1405d98e0(void* table, uint32_t index);
-
-void FUN_140597710(IndexedHandle_140597710* handle, OwnerWithTable_140597710* owner)
-{
-    uint32_t index = handle->index;
-    void* entry = FUN_1405d98e0(owner->table, index);
-    uint32_t result = (entry != 0) ? index : 0xffffffff;
-    handle->index = result;
+    uint32_t index = iActorID;
+    BGSBaseAlias* entry = apParentScene->pParentQuest->GetAlias(index);
+    uint32_t result = (entry != NULL) ? index : 0xffffffff;
+    iActorID = result;
 }
-}   // namespace f4m_140597710
 
 // @f4 0x140597750
 namespace f4m_140597750 {
@@ -347,34 +334,25 @@ void FUN_140597760(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_140597760
 
 // @f4 0x140597790
-namespace f4m_140597790 {
-class BGSSceneAction;
-
-bool FUN_140597790(const BGSSceneAction*)
+// src: PC_PDB_2019 0x140597790
+bool BGSSceneAction::QIsLooping() const
 {
     return false;
 }
-}   // namespace f4m_140597790
 
 // @f4 0x1405977a0
-namespace f4m_1405977a0 {
-class BGSSceneAction;
-
-bool FUN_1405977a0(const BGSSceneAction*)
+// src: PC_PDB_2019 0x1405977a0
+bool BGSSceneAction::QFaceHeadTrackTarget(const BGSScene*) const
 {
     return true;
 }
-}   // namespace f4m_1405977a0
 
 // @f4 0x1405977b0
-namespace f4m_1405977b0 {
-class BGSSceneAction;
-
-bool FUN_1405977b0(const BGSSceneAction*)
+// src: PC_PDB_2019 0x1405977b0
+bool BGSSceneAction::IsPackageActive(BGSScene*, TESPackage*, Actor*) const
 {
     return false;
 }
-}   // namespace f4m_1405977b0
 
 // @f4 0x1405977c0
 namespace f4m_1405977c0 {
@@ -565,28 +543,15 @@ void FUN_1405978f0(Object* apThis)
 }   // namespace f4m_1405978f0
 
 // @f4 0x140597910
-namespace f4m_140597910 {
-// Two sixteen-bit bounds held inside a larger block; the fields ahead of them are not read here.
-struct Bounds
-{
-    uint8_t earlier[0x0c];
-    uint16_t lowest;
-    uint16_t highest;
-};
-
-// FUN_140597910  // src: unknown
-//
-// Whether a value lies between the two bounds, counting both ends. A value below the lower bound
-// answers no without looking at the upper one.
-bool FUN_140597910(const Bounds* bounds, unsigned int value)
+// src: PC_PDB_2019 0x140597910
+bool BGSSceneAction::GetInPhaseRange(unsigned int aiNum)
 {
     bool inside = false;
 
-    if (value >= bounds->lowest && value <= bounds->highest)
+    if (aiNum >= iStartPhase && aiNum <= iEndPhase)
         inside = true;
     return inside;
 }
-}   // namespace f4m_140597910
 
 // @f4 0x140597940
 namespace f4m_140597940 {

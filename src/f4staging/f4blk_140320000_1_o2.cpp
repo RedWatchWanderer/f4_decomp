@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140320000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESObjectLIGH.h"
 
 
 // @f4 0x140321510
@@ -140,12 +141,10 @@ void FUN_1403215c0(NiNode* node)
 }   // namespace f4m_1403215c0
 
 // @f4 0x140321690
-namespace f4m_140321690 {
-// Does nothing (an empty override or callback).
-void FUN_140321690()
+// src: PC_PDB_2019 0x140321690
+void TESObjectLIGH::FixGravity(const NiPoint3&)
 {
 }
-}   // namespace f4m_140321690
 
 // @f4 0x1403216a0
 namespace f4m_1403216a0 {
@@ -255,17 +254,15 @@ void FUN_140321de0()
 }   // namespace f4m_140321de0
 
 // @f4 0x140321df0
-namespace f4m_140321df0 {
-float FUN_140321df0()
+// src: PC_PDB_2019 0x140321df0
+float TESObjectLIGH::GetDesirability(TBO_InstanceData*, const TESForm*) const
 {
     return 1e+02f;
 }
-}   // namespace f4m_140321df0
 
 // @f4 0x140321e00
-namespace f4m_140321e00 {
-// Does nothing (an empty override or callback).
-void FUN_140321e00()
+// src: PC_PDB_2019 0x140321e00
+void TESObjectLIGH::FixGravityRecursive(NiNode*, const NiPoint3&)
 {
 }
-}   // namespace f4m_140321e00
+

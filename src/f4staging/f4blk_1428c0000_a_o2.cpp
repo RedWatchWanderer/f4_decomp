@@ -3,56 +3,43 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
+#include "BSShadowDirectionalLight.h"
+#include "BSShadowLight.h"
 
 // @f4 0x1428ca000
-namespace f4m_1428ca000 {
-class BSShadowLight;
-
-bool FUN_1428ca000(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428ca000
+bool BSShadowLight::GetIsFrustumLight() const
 {
     return false;
 }
-}   // namespace f4m_1428ca000
 
 // @f4 0x1428ca010
-namespace f4m_1428ca010 {
-class BSShadowLight;
-
-bool FUN_1428ca010(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428ca010
+bool BSShadowLight::GetIsParabolicLight() const
 {
     return false;
 }
-}   // namespace f4m_1428ca010
 
 // @f4 0x1428ca020
-namespace f4m_1428ca020 {
-class BSShadowLight;
-
-bool FUN_1428ca020(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428ca020
+bool BSShadowLight::GetIsShadowLight() const
 {
     return true;
 }
-}   // namespace f4m_1428ca020
 
 // @f4 0x1428ca030
-namespace f4m_1428ca030 {
-class BSShadowLight;
-
-bool FUN_1428ca030(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428ca030
+bool BSShadowLight::GetNeedsClipPlanes() const
 {
     return false;
 }
-}   // namespace f4m_1428ca030
 
 // @f4 0x1428ca040
-namespace f4m_1428ca040 {
-class BSShadowLight;
-
-int FUN_1428ca040(const BSShadowLight*)
+// src: PC_PDB_2019 0x1428ca040
+unsigned int BSShadowLight::GetPassExtraParam(unsigned int) const
 {
     return 0;
 }
-}   // namespace f4m_1428ca040
 
 // @f4 0x1428ca050
 namespace f4m_1428ca050 {
@@ -210,13 +197,10 @@ BSShadowDirectionalLight::~BSShadowDirectionalLight() throw()
 }   // namespace f4m_1428ca600
 
 // @f4 0x1428ca700
-namespace f4m_1428ca700 {
-class BSShadowDirectionalLight;
-
-void FUN_1428ca700(BSShadowDirectionalLight*)
+// src: PC_PDB_2019 0x1428ca700
+void BSShadowDirectionalLight::Accumulate(BSCullingGroup*)
 {
 }
-}   // namespace f4m_1428ca700
 
 // @f4 0x1428ca710
 namespace f4m_1428ca710 {
@@ -302,13 +286,12 @@ void FUN_1428ca710(BSShadowDirectionalLightView* light, uint32_t mask)
 }   // namespace f4m_1428ca710
 
 // @f4 0x1428ca780
-namespace f4m_1428ca780 {
-int FUN_1428ca780(int handle, int value)
+// src: PC_PDB_2019 0x1428ca780
+unsigned int BSShadowDirectionalLight::GetPassExtraParam(unsigned int auiAccumFlag) const
 {
-    (void)handle;
-    return value;
+    (void)this;
+    return auiAccumFlag;
 }
-}   // namespace f4m_1428ca780
 
 // @f4 0x1428ca790
 namespace f4m_1428ca790 {

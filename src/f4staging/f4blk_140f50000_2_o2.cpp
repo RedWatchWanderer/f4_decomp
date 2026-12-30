@@ -7,6 +7,10 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "CustomActorPackageData.h"
+#include "DialoguePackage.h"
+#include "TESCustomPackageData.h"
+#include "TESPackage.h"
 
 // @f4 0x140f52210
 namespace f4m_140f52210 {
@@ -139,34 +143,18 @@ void FUN_140f52320(uint64_t arg1, uint64_t arg2)
 }   // namespace f4m_140f52320
 
 // @f4 0x140f52360
-namespace f4m_140f52360 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FUN_140f52360(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x140f52360
+IProcedureTreeExecState* CustomActorPackageData::GetProcedureExecState()
+{
+    return pProcedureExecState;
 }
-}   // namespace f4m_140f52360
 
 // @f4 0x140f52370
-namespace f4m_140f52370 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void FUN_140f52370(UnkObject* self, void* value) {
-    self->unk20 = value;
+// src: PC_PDB_2019 0x140f52370
+void CustomActorPackageData::SetProcedureExecState(IProcedureTreeExecState& apProcedureExecState)
+{
+    pProcedureExecState = &apProcedureExecState;
 }
-}   // namespace f4m_140f52370
 
 // @f4 0x140f52380
 namespace f4m_140f52380 {
@@ -465,22 +453,11 @@ unsigned int FUN_140f52800(const CustomActorPackageData*)
 }   // namespace f4m_140f52800
 
 // @f4 0x140f52810
-namespace f4m_140f52810 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-};
-
-unsigned int FUN_140f52810(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x140f52810
+unsigned int TESCustomPackageData::QVersion() const
+{
+    return iVersion;
 }
-}   // namespace f4m_140f52810
 
 // @f4 0x140f52820
 namespace f4m_140f52820 {
@@ -608,15 +585,11 @@ DialoguePackage::~DialoguePackage() {
 }   // namespace f4m_140f52aa0
 
 // @f4 0x140f52af0
-namespace f4m_140f52af0 {
-void FUN_140154540();
-
-void FUN_140f52af0(void)
+// src: PC_PDB_2019 0x140f52af0
+void DialoguePackage::Copy(TESForm* apCopy)
 {
-    FUN_140154540();
-    return;
+    TESForm::Copy(apCopy);
 }
-}   // namespace f4m_140f52af0
 
 // @f4 0x140f52b00
 namespace f4m_140f52b00 {
@@ -813,15 +786,11 @@ void FUN_140f52c80(DialoguePackageLoadView* package, DialoguePackageLoadBuffer* 
 }   // namespace f4m_140f52c80
 
 // @f4 0x140f52d10
-namespace f4m_140f52d10 {
-void FUN_140152b90();
-
-void FUN_140f52d10(void)
+// src: PC_PDB_2019 0x140f52d10
+void DialoguePackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140152b90();
-    return;
+    TESForm::InitLoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_140f52d10
 
 // @f4 0x140f52d20
 namespace f4m_140f52d20 {

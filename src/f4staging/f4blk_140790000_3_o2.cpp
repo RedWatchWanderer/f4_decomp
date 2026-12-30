@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "PathingRequestFlyAction.h"
 
 // @f4 0x140793010
 namespace f4m_140793010 {
@@ -900,34 +901,25 @@ void FUN_140793c40(void*, BSPathingRequest* product)
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140793c60
-namespace f4m_140793c60 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
-};
-
-void* FUN_140793c60(Obj* self) { return self->m_value; }
-}   // namespace f4m_140793c60
+// src: PC_PDB_2019 0x140793c60
+const TESIdleForm* PathingRequestFlyAction::QActionFailedIdle() const
+{
+    return pFormActionFailed;
+}
 
 // @f4 0x140793c70
-namespace f4m_140793c70 {
-struct Obj {
-    char m_pad_0x0[0x180];
-    void* m_value;
-};
-
-void* FUN_140793c70(Obj* self) { return self->m_value; }
-}   // namespace f4m_140793c70
+// src: PC_PDB_2019 0x140793c70
+const TESIdleForm* PathingRequestFlyAction::QActionIdle() const
+{
+    return pFormAction;
+}
 
 // @f4 0x140793c80
-namespace f4m_140793c80 {
-struct Obj {
-    char m_pad_0x0[0x178];
-    void* m_value;
-};
-
-void* FUN_140793c80(Obj* self) { return self->m_value; }
-}   // namespace f4m_140793c80
+// src: PC_PDB_2019 0x140793c80
+const TESIdleForm* PathingRequestFlyAction::QEntryIdle() const
+{
+    return pFormEntry;
+}
 
 // @f4 0x140793c90
 namespace f4m_140793c90 {

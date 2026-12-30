@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "Scaleform_GFx_ASMovieRootBase.h"
 
 // @f4 0x1420ba050
 namespace f4m_1420ba050 {
@@ -66,11 +67,14 @@ void FUN_1420ba060(Handle_1420ba060* handle)
 }   // namespace f4m_1420ba060
 
 // @f4 0x1420ba0d0
-namespace f4m_1420ba0d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420ba0d0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420ba0d0
+void ASMovieRootBase::OnDeviceOrientationChanged(const OrientationEvent&)
+{
 }
-}   // namespace f4m_1420ba0d0
+}
+}
 
 // @f4 0x1420ba330
 namespace f4m_1420ba330 {

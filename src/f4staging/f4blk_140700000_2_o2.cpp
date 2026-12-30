@@ -4,6 +4,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
+#include "BGSProcedureTravel.h"
+#include "PathingRequestFlyLand.h"
 
 // @f4 0x140702000
 namespace f4m_140702000 {
@@ -39,14 +41,11 @@ void Object_140702020::FUN_140702020(const uint32_t& value)
 }   // namespace f4m_140702020
 
 // @f4 0x140702030
-namespace f4m_140702030 {
-struct Obj {
-    char m_pad[0x170];
-    int m_value;
-};
-
-void FUN_140702030(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_140702030
+// src: PC_PDB_2019 0x140702030
+void PathingRequestFlyLand::SetLandingType(LANDING_TYPE aeLandingType)
+{
+    eLandingType = aeLandingType;
+}
 
 // @f4 0x140702040
 namespace f4m_140702040 {
@@ -624,14 +623,11 @@ void BGSProcedureTravel::FUN_140702470(Context_140702470* context)
 }   // namespace f4m_140702470
 
 // @f4 0x140702500
-namespace f4m_140702500 {
-class BGSProcedureTravel;
-
-bool FUN_140702500(const BGSProcedureTravel*)
+// src: PC_PDB_2019 0x140702500
+bool BGSProcedureTravel::GetContinueWhenDone() const
 {
     return true;
 }
-}   // namespace f4m_140702500
 
 // @f4 0x140702510
 namespace f4m_140702510 {

@@ -3,15 +3,23 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Instances_fl_net_Socket.h"
 
 // @f4 0x1421ca000
-namespace f4m_1421ca000 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421ca000()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421ca000
+void Socket::endianGet(Scaleform::GFx::ASString& result)
 {
 }
-}   // namespace f4m_1421ca000
+}
+}
+}
+}
+}
 
 // @f4 0x1421ca010
 namespace f4m_1421ca010 {
@@ -65,11 +73,20 @@ void FUN_1421ca010(Context_1421ca010* context, void* unused, const char*** nameH
 }   // namespace f4m_1421ca010
 
 // @f4 0x1421ca210
-namespace f4m_1421ca210 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421ca210() {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421ca210
+void Socket::flush(const Scaleform::GFx::AS3::Value& result)
+{
 }
-}   // namespace f4m_1421ca210
+}
+}
+}
+}
+}
 
 // @f4 0x1421ca220
 namespace f4m_1421ca220 {
@@ -313,13 +330,20 @@ void Socket::localAddressGet(ASString&)
 }   // namespace f4m_1421ca870
 
 // @f4 0x1421ca8a0
-namespace f4m_1421ca8a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421ca8a0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421ca8a0
+void Socket::localPortGet(long& result)
 {
 }
-}   // namespace f4m_1421ca8a0
+}
+}
+}
+}
+}
 
 // @f4 0x1421ca8b0
 namespace f4m_1421ca8b0 {
@@ -920,67 +944,118 @@ void NetConnection::proxyTypeSet(const Value&, const ASString&)
 }   // namespace f4m_1421cab00
 
 // @f4 0x1421cab30
-namespace f4m_1421cab30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cab30()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cab30
+void Socket::readBoolean(bool& result)
 {
 }
-}   // namespace f4m_1421cab30
+}
+}
+}
+}
+}
 
 // @f4 0x1421cab40
-namespace f4m_1421cab40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cab40()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cab40
+void Socket::readByte(long& result)
 {
 }
-}   // namespace f4m_1421cab40
+}
+}
+}
+}
+}
 
 // @f4 0x1421cab50
-namespace f4m_1421cab50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cab50()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cab50
+void Socket::readBytes(
+    const Scaleform::GFx::AS3::Value& result, Scaleform::GFx::AS3::Instances::fl_utils::ByteArray* bytes, unsigned long offset,
+    unsigned long length)
 {
 }
-}   // namespace f4m_1421cab50
+}
+}
+}
+}
+}
 
 // @f4 0x1421cab60
-namespace f4m_1421cab60 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cab60()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cab60
+void Socket::readDouble(double& result)
 {
 }
-}   // namespace f4m_1421cab60
+}
+}
+}
+}
+}
 
 // @f4 0x1421cab70
-namespace f4m_1421cab70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cab70()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cab70
+void Socket::readFloat(double& result)
 {
 }
-}   // namespace f4m_1421cab70
+}
+}
+}
+}
+}
 
 // @f4 0x1421cab80
-namespace f4m_1421cab80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cab80()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cab80
+void Socket::readInt(long& result)
 {
 }
-}   // namespace f4m_1421cab80
+}
+}
+}
+}
+}
 
 // @f4 0x1421cab90
-namespace f4m_1421cab90 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cab90()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cab90
+void Socket::readMultiByte(Scaleform::GFx::ASString& result, unsigned long length, const Scaleform::GFx::ASString& charSet)
 {
 }
-}   // namespace f4m_1421cab90
+}
+}
+}
+}
+}
 
 // @f4 0x1421caba0
 namespace f4m_1421caba0 {
@@ -1043,67 +1118,116 @@ void Socket::readObject(Value&)
 }   // namespace f4m_1421caba0
 
 // @f4 0x1421cabd0
-namespace f4m_1421cabd0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cabd0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cabd0
+void Socket::readShort(long& result)
 {
 }
-}   // namespace f4m_1421cabd0
+}
+}
+}
+}
+}
 
 // @f4 0x1421cabe0
-namespace f4m_1421cabe0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cabe0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cabe0
+void Socket::readUTF(Scaleform::GFx::ASString& result)
 {
 }
-}   // namespace f4m_1421cabe0
+}
+}
+}
+}
+}
 
 // @f4 0x1421cabf0
-namespace f4m_1421cabf0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cabf0()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cabf0
+void Socket::readUTFBytes(Scaleform::GFx::ASString& result, unsigned long length)
 {
 }
-}   // namespace f4m_1421cabf0
+}
+}
+}
+}
+}
 
 // @f4 0x1421cac00
-namespace f4m_1421cac00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cac00()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cac00
+void Socket::readUnsignedByte(unsigned long& result)
 {
 }
-}   // namespace f4m_1421cac00
+}
+}
+}
+}
+}
 
 // @f4 0x1421cac10
-namespace f4m_1421cac10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cac10()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cac10
+void Socket::readUnsignedInt(unsigned long& result)
 {
 }
-}   // namespace f4m_1421cac10
+}
+}
+}
+}
+}
 
 // @f4 0x1421cac20
-namespace f4m_1421cac20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cac20()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cac20
+void Socket::readUnsignedShort(unsigned long& result)
 {
 }
-}   // namespace f4m_1421cac20
+}
+}
+}
+}
+}
 
 // @f4 0x1421cac30
-namespace f4m_1421cac30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_1421cac30()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_net {
+// src: PC_PDB_2019 0x1421cac30
+void Socket::remoteAddressGet(Scaleform::GFx::ASString& result)
 {
 }
-}   // namespace f4m_1421cac30
+}
+}
+}
+}
+}
 
 // @f4 0x1421cac40
 namespace f4m_1421cac40 {

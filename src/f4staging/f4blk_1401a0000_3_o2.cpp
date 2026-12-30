@@ -7,6 +7,7 @@
 #include <atomic>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "BGSInventoryInterface.h"
 
 // @f4 0x1401a30d0
 namespace f4m_1401a30d0 {
@@ -448,12 +449,11 @@ void TableId_Lookup(TableId* self)
 }   // namespace f4m_1401a3530
 
 // @f4 0x1401a3730
-namespace f4m_1401a3730 {
-bool FUN_1401a3730(const int* value)
+// src: PC_PDB_2019 0x1401a3730
+bool BGSInventoryInterface::IsValidHandle(const unsigned int& arHandleID)
 {
-    return *value != -1;
+    return arHandleID != -1;
 }
-}   // namespace f4m_1401a3730
 
 // @f4 0x1401a3740
 namespace f4m_1401a3740 {

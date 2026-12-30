@@ -1,0 +1,21 @@
+// WEAPON_TYPE
+// Generated from PC_PDB_2019 for the functions of this class.
+#pragma once
+
+enum WEAPON_TYPE : int
+{
+    WEAPON_NONE = -1,
+    WEAPON_HAND_TO_HAND,
+    WEAPON_ONE_HAND_SWORD,
+    WEAPON_ONE_HAND_DAGGER,
+    WEAPON_ONE_HAND_AXE,
+    WEAPON_ONE_HAND_MACE,
+    WEAPON_TWO_HAND_SWORD,
+    WEAPON_TWO_HAND_AXE,
+    WEAPON_BOW,
+    WEAPON_STAFF,
+    WEAPON_GUN,
+    WEAPON_GRENADE,
+    WEAPON_MINE,
+    WEAPON_TYPE_COUNT,
+};

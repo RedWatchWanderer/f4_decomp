@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <new>
+#include "BGSPackageDataTopic.h"
 
 // @f4 0x1406b2020
 namespace f4m_1406b2020 {
@@ -1153,15 +1154,14 @@ const BSFixedString& BGSPackageDataTopic::GetTypeName() const
 }   // namespace f4m_1406b2d80
 
 // @f4 0x1406b2d90
-namespace f4m_1406b2d90 {
-extern void* DAT_145a03030;
+class BGSPackageDataTopic;
+extern BSFixedString DAT_145a03030;   // BGSPackageDataTopic::Type
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a03030.
-void* FUN_1406b2d90()
+// src: PC_PDB_2019 0x1406b2d90
+const BSFixedString& BGSPackageDataTopic::QTypeS()
 {
-    return &DAT_145a03030;
+    return DAT_145a03030;
 }
-}   // namespace f4m_1406b2d90
 
 // @f4 0x1406b2da0
 namespace f4m_1406b2da0 {

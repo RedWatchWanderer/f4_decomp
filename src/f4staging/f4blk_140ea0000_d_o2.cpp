@@ -5,10 +5,22 @@
 
 // @f4 0x140ead9c0
 namespace f4m_140ead9c0 {
-// src: reasoned - read qword at offset 0xbd8
-long long FUN_140ead9c0(void* self)
+class TESClass;
+
+class PlayerCharacter
 {
-    return *(long long*)((char*)self + 0xbd8);
+public:
+    virtual ~PlayerCharacter();
+    TESClass* CalculateClassCharGen();
+
+    char pad08[0xbd0];
+    TESClass* pDefaultClass;   // 0xBD8
+};
+
+// src: PC_PDB_2019 0x140ead9c0
+TESClass* PlayerCharacter::CalculateClassCharGen()
+{
+    return pDefaultClass;
 }
 }   // namespace f4m_140ead9c0
 
@@ -50,52 +62,29 @@ extern "C" bool FUN_140ead9f0(FUN_140ead9f0_Param* self)
 
 // @f4 0x140eada20
 namespace f4m_140eada20 {
-struct FlaggedObject_140eada20 {
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t unk03;
-    uint8_t unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-    uint8_t unk07;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
-    uint8_t unk0b;
-    uint8_t unk0c;
-    uint8_t unk0d;
-    uint8_t unk0e;
-    uint8_t unk0f;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
-    uint8_t unk13;
-    uint8_t unk14;
-    uint8_t unk15;
-    uint8_t unk16;
-    uint8_t unk17;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t unk1a;
-    uint8_t unk1b;
-    uint8_t unk1c;
-    uint8_t unk1d;
-    uint8_t unk1e;
-    uint8_t unk1f;
-    uint8_t unk20;
-    uint8_t unk21;
-    uint8_t unk22;
-    uint8_t unk23;
-    uint8_t unk24;
-    uint8_t flag; 
+class Main;
+
+extern Main* DAT_145aa4278;   // appMain
+
+class Main
+{
+public:
+    virtual ~Main();
+
+    char pad08[0x1d];
+    bool bResetGame;   // 0x25
 };
 
-extern FlaggedObject_140eada20* DAT_145aa4278;
-
-void FUN_140eada20()
+class PlayerCharacter
 {
-    DAT_145aa4278->flag = 1;
+public:
+    static void ForceRestart();
+};
+
+// src: PC_PDB_2019 0x140eada20
+void PlayerCharacter::ForceRestart()
+{
+    DAT_145aa4278->bResetGame = true;
 }
 }   // namespace f4m_140eada20
 

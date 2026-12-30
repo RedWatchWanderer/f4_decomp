@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "BSInterpValueModifier.h"
+#include "BSIsActiveModifier.h"
 #include "havok_base.h"
 
 // @f4 0x141f68060
@@ -492,14 +494,11 @@ BSInterpValueModifier::BSInterpValueModifier(InterpOptions_141f68850 options)
 }   // namespace f4m_141f68850
 
 // @f4 0x141f68890
-namespace f4m_141f68890 {
-class BSInterpValueModifier;
-
-bool FUN_141f68890(const BSInterpValueModifier*)
+// src: PC_PDB_2019 0x141f68890
+bool BSInterpValueModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) const
 {
     return true;
 }
-}   // namespace f4m_141f68890
 
 // @f4 0x141f688a0
 namespace f4m_141f688a0 {
@@ -1031,14 +1030,11 @@ void* AllocAndConstruct_141f68c00(void* arg) {
 }   // namespace f4m_141f68c00
 
 // @f4 0x141f68c50
-namespace f4m_141f68c50 {
-class BSIsActiveModifier;
-
-bool FUN_141f68c50(const BSIsActiveModifier*)
+// src: PC_PDB_2019 0x141f68c50
+bool BSIsActiveModifier::isValid(const hkbCharacter*, hkStringPtr&) const
 {
     return true;
 }
-}   // namespace f4m_141f68c50
 
 // @f4 0x141f68c60
 namespace f4m_141f68c60 {

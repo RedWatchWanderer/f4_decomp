@@ -5,6 +5,11 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "Scaleform_Render_BundleEntry.h"
+#include "Scaleform_Render_OrigScale9ParentState.h"
+#include "Scaleform_Render_StateType.h"
+#include "Scaleform_Render_TreeCacheMeshBase.h"
+#include "Scaleform_Render_TreeCacheNode.h"
 
 // @f4 0x1421e1050
 namespace f4m_1421e1050 {
@@ -225,19 +230,15 @@ uint64_t FUN_1421e1110(int64_t argument1)
 }   // namespace f4m_1421e1110
 
 // @f4 0x1421e1150
-namespace f4m_1421e1150 {
-struct TargetObject {
-    void* field00;
-    void* field08;
-    void* field10;
-    void* field18;
-    void* field20;
-    void* field28;
-    void* field30;
-};
-
-void* FUN_1421e1150(TargetObject* self) { return self->field30; }
-}   // namespace f4m_1421e1150
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421e1150
+TreeCacheNode* TreeCacheNode::GetParent() const
+{
+    return pParent;
+}
+}
+}
 
 // @f4 0x1421e1160
 namespace f4m_1421e1160 {
@@ -328,14 +329,15 @@ extern "C" int FUN_1421e11f0(void* pThis)
 }   // namespace f4m_1421e11f0
 
 // @f4 0x1421e1200
-namespace f4m_1421e1200 {
-// Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
-// a constant accessor returning 8.
-int FUN_1421e1200()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421e1200
+StateType OrigScale9ParentState::GetType_Static()
 {
-    return 8;
+    return State_OrigScale9Parent;
 }
-}   // namespace f4m_1421e1200
+}
+}
 
 // @f4 0x1421e1400
 namespace f4m_1421e1400 {
@@ -653,32 +655,27 @@ void FUN_1421e1550(Object_1421e1550* obj, uint32_t flags)
 }   // namespace f4m_1421e1550
 
 // @f4 0x1421e1610
-namespace f4m_1421e1610 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421e1610
+void TreeCacheMeshBase::HandleRemoveNode()
 {
-    uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
-};
-
-void FUN_142361b40(void*);
-
-void FUN_1421e1610(Object* apArg1)
-{
-    FUN_142361b40(apArg1);
-    apArg1->ma0 = 1;
+    TreeCacheNode::HandleRemoveNode();
+    SorterShapeNode.Removed = true;
 }
-}   // namespace f4m_1421e1610
+}
+}
 
 // @f4 0x1421e1690
-namespace f4m_1421e1690 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_1421e1690()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421e1690
+bool TreeCacheNode::IsPatternChainValid() const
 {
     return true;
 }
-}   // namespace f4m_1421e1690
+}
+}
 
 // @f4 0x1421e16a0
 namespace f4m_1421e16a0 {

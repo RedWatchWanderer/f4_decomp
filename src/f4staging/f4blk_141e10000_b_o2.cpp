@@ -5,16 +5,14 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <type_traits>
+#include "bhkCharacterPointCollector.h"
 
 // @f4 0x141e1b0d0
-namespace f4m_141e1b0d0 {
-void FUN_141e1b0e0(void*, void*, unsigned char);
-
-void FUN_141e1b0d0(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x141e1b0d0
+void bhkCharacterPointCollector::addHit(const hknpCollisionResult& arEvent)
 {
-    FUN_141e1b0e0(apArg1, apArg2, 1);
+    addHit(arEvent, true);
 }
-}   // namespace f4m_141e1b0d0
 
 // @f4 0x141e1b900
 namespace f4m_141e1b900 {

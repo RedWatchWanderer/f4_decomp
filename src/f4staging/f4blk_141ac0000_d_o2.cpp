@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSAudioManager.h"
 
 // @f4 0x141acd050
 namespace f4m_141acd050 {
@@ -55,26 +56,16 @@ extern "C" void FUN_141acd070(FUN_141acd070_Struct* self, uint32_t value)
 }   // namespace f4m_141acd070
 
 // @f4 0x141acd0d0
-namespace f4m_141acd0d0 {
-// src: reasoned layout: flag word at +0x20c
-struct Object_141acd0d0 {
-    char unk000[0x20c];
-    unsigned int flags;  // 20c
-};
-
-void FUN_141ad2d50(Object_141acd0d0* object);
-
-// src: reasoned; sets flag 8, or clears it and calls FUN_141ad2d50. Name unknown.
-void FUN_141acd0d0(Object_141acd0d0* object, bool set)
+// src: PC_PDB_2019 0x141acd0d0
+void BSAudioManager::SetCacheEnabled(bool abEnableCache)
 {
-    if (set) {
-        object->flags |= 8;
+    if (abEnableCache) {
+        uiStateFlags |= 8;
         return;
     }
-    object->flags &= ~8u;
-    FUN_141ad2d50(object);
+    uiStateFlags &= ~8u;
+    ClearCache();
 }
-}   // namespace f4m_141acd0d0
 
 // @f4 0x141acd0f0
 namespace f4m_141acd0f0 {
@@ -258,13 +249,13 @@ void CommandQueue::FUN_141acd530(float rate)
 }   // namespace f4m_141acd530
 
 // @f4 0x141acd610
-namespace f4m_141acd610 {
-extern unsigned int DAT_145b0d21c;
-unsigned int FUN_141acd610()
+extern unsigned int DAT_145b0d21c;   // AudioLoadTask::uiTaskCount
+
+// src: PC_PDB_2019 0x141acd610
+unsigned int BSAudioManager::OutstandingIOTasks()
 {
     return DAT_145b0d21c;
 }
-}   // namespace f4m_141acd610
 
 // @f4 0x141acd8b0
 namespace f4m_141acd8b0 {

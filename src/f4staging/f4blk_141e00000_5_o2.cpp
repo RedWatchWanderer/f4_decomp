@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "hknpDestructionShapeProperties.h"
+#include "hknpExternMeshShapeGeometry.h"
 
 // @f4 0x141e05020
 namespace f4m_141e05020 {
@@ -1353,23 +1355,20 @@ void FUN_141e05e10(const hknpDefaultExternMeshShapeGeometry* object, int index, 
 }   // namespace f4m_141e05e10
 
 // @f4 0x141e05e70
-namespace f4m_141e05e70 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_141e05e70()
+// src: PC_PDB_2019 0x141e05e70
+bool hknpExternMeshShapeGeometry::isMutable() const
 {
     return false;
 }
-}   // namespace f4m_141e05e70
 
 // @f4 0x141e05e80
-namespace f4m_141e05e80 {
-extern unsigned char DAT_146574630[];
+extern const hkClass DAT_146574630;   // hknpDestructionShapePropertiesClass
 
-void* FUN_141e05e80()
+// src: PC_PDB_2019 0x141e05e80
+const hkClass& hknpDestructionShapeProperties::staticClass()
 {
     return DAT_146574630;
 }
-}   // namespace f4m_141e05e80
 
 // @f4 0x141e05e90
 namespace f4m_141e05e90 {

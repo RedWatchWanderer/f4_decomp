@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "PipboyValue.h"
 
 // @f4 0x140c470b0
 namespace f4m_140c470b0 {
@@ -550,19 +551,11 @@ PipboyValue::~PipboyValue()
 }   // namespace f4m_140c47af0
 
 // @f4 0x140c47b10
-namespace f4m_140c47b10 {
-// Stand-in for the object this accessor reads a counter from.
-struct CounterObject
+// src: PC_PDB_2019 0x140c47b10
+unsigned int PipboyValue::GetId() const
 {
-    void *unk00;
-    int unk08;
-};
-
-int FUN_140c47b10(CounterObject *self)
-{
-    return self->unk08;
+    return uiId;
 }
-}   // namespace f4m_140c47b10
 
 // @f4 0x140c47b20
 namespace f4m_140c47b20 {

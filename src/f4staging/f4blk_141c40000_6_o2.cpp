@@ -5,61 +5,48 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiSequenceStreamHelper.h"
+#include "NiStringPalette.h"
+#include "NiTextKey.h"
+#include "NiTextKeyExtraData.h"
 
 // @f4 0x141c46230
-namespace f4m_141c46230 {
-void FUN_141b974b0();
-
-void FUN_141c46230(void)
+// src: PC_PDB_2019 0x141c46230
+void NiSequenceStreamHelper::LoadBinary(NiStream& stream)
 {
-    FUN_141b974b0();
-    return;
+    NiObjectNET::LoadBinary(stream);
 }
-}   // namespace f4m_141c46230
 
 // @f4 0x141c46240
-namespace f4m_141c46240 {
-void FUN_141b97500();
-
-void FUN_141c46240(void)
+// src: PC_PDB_2019 0x141c46240
+void NiSequenceStreamHelper::LinkObject(NiStream& stream)
 {
-    FUN_141b97500();
-    return;
+    NiObjectNET::LinkObject(stream);
 }
-}   // namespace f4m_141c46240
 
 // @f4 0x141c46250
-namespace f4m_141c46250 {
-void FUN_141b975d0();
-
-void FUN_141c46250(void)
+// src: PC_PDB_2019 0x141c46250
+bool NiSequenceStreamHelper::RegisterStreamables(NiStream& stream)
 {
-    FUN_141b975d0();
-    return;
+    return NiObjectNET::RegisterStreamables(stream);
 }
-}   // namespace f4m_141c46250
 
 // @f4 0x141c46260
-namespace f4m_141c46260 {
-void FUN_141b97640();
-
-void FUN_141c46260(void)
+// src: PC_PDB_2019 0x141c46260
+void NiSequenceStreamHelper::SaveBinary(NiStream& stream)
 {
-    FUN_141b97640();
-    return;
+    NiObjectNET::SaveBinary(stream);
 }
-}   // namespace f4m_141c46260
 
 // @f4 0x141c46270
-namespace f4m_141c46270 {
-void FUN_141b976f0();
-
-void FUN_141c46270(void)
+// src: PC_PDB_2019 0x141c46270
+bool NiSequenceStreamHelper::IsEqual(NiObject* pObject)
 {
-    FUN_141b976f0();
-    return;
+    return NiObjectNET::IsEqual(pObject);
 }
-}   // namespace f4m_141c46270
 
 // @f4 0x141c46280
 namespace f4m_141c46280 {
@@ -109,16 +96,13 @@ void* Create_NiSequenceStreamHelper_141c46280()
 }   // namespace f4m_141c46280
 
 // @f4 0x141c46330
-namespace f4m_141c46330 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c46280();
-
-void FUN_141c46330(void)
+namespace CreateNS_NiSequenceStreamHelper {
+// src: PC_PDB_2019 0x141c46330
+NiObject* Create()
 {
-    FUN_141c46280();
-    return;
+    return NiSequenceStreamHelper::CreateObject();
 }
-}   // namespace f4m_141c46330
+}
 
 // @f4 0x141c46340
 namespace f4m_141c46340 {
@@ -245,26 +229,18 @@ void NiStringPalette::LoadBinary(NiStream* stream)
 }   // namespace f4m_141c463f0
 
 // @f4 0x141c464a0
-namespace f4m_141c464a0 {
-void FUN_141b94a50();
-
-void FUN_141c464a0(void)
+// src: PC_PDB_2019 0x141c464a0
+void NiStringPalette::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141c464a0
 
 // @f4 0x141c464b0
-namespace f4m_141c464b0 {
-void FUN_141b94a60();
-
-void FUN_141c464b0(void)
+// src: PC_PDB_2019 0x141c464b0
+bool NiStringPalette::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c464b0
 
 // @f4 0x141c464c0
 namespace f4m_141c464c0 {
@@ -424,16 +400,15 @@ NiStringPalette* FUN_141c465e0()
 }   // namespace f4m_141c465e0
 
 // @f4 0x141c466a0
-namespace f4m_141c466a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c465e0();
+class NiObject;
 
-void FUN_141c466a0(void)
+namespace CreateNS_NiStringPalette {
+// src: PC_PDB_2019 0x141c466a0
+NiObject* Create()
 {
-    FUN_141c465e0();
-    return;
+    return NiStringPalette::CreateObject();
 }
-}   // namespace f4m_141c466a0
+}
 
 // @f4 0x141c466b0
 namespace f4m_141c466b0 {
@@ -533,15 +508,11 @@ const NiRTTI* NiStringPalette::GetRTTI() const
 }   // namespace f4m_141c467a0
 
 // @f4 0x141c46af0
-namespace f4m_141c46af0 {
-void FUN_141b96440();
-
-void FUN_141c46af0(void)
+// src: PC_PDB_2019 0x141c46af0
+void NiTextKeyExtraData::LinkObject(NiStream& stream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(stream);
 }
-}   // namespace f4m_141c46af0
 
 // @f4 0x141c46b00
 namespace f4m_141c46b00 {
@@ -647,16 +618,13 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
 }   // namespace f4m_141c46b70
 
 // @f4 0x141c46d50
-namespace f4m_141c46d50 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c46c90();
-
-void FUN_141c46d50(void)
+namespace CreateNS_NiTextKeyExtraData {
+// src: PC_PDB_2019 0x141c46d50
+NiObject* Create()
 {
-    FUN_141c46c90();
-    return;
+    return NiTextKeyExtraData::CreateObject();
 }
-}   // namespace f4m_141c46d50
+}
 
 // @f4 0x141c46d60
 namespace f4m_141c46d60 {
@@ -848,14 +816,11 @@ const NiRTTI* NiTextKeyExtraData::GetRTTI() const
 }   // namespace f4m_141c46fc0
 
 // @f4 0x141c46fd0
-namespace f4m_141c46fd0 {
-class NiTextKeyExtraData;
-
-bool FUN_141c46fd0(const NiTextKeyExtraData*)
+// src: PC_PDB_2019 0x141c46fd0
+bool NiTextKeyExtraData::KeepForExporterOnly() const
 {
     return true;
 }
-}   // namespace f4m_141c46fd0
 
 // @f4 0x141c46fe0
 namespace f4m_141c46fe0 {
@@ -876,14 +841,9 @@ void SetRecordValueAndPointer(Record_141c46fe0* record, void* object, unsigned i
 }   // namespace f4m_141c46fe0
 
 // @f4 0x141c46ff0
-namespace f4m_141c46ff0 {
-struct Self141c46ff0 {
-    float value;
-};
-
-// src: reasoned - float field setter at offset 0
-void FUN_141c46ff0(Self141c46ff0* self, float value)
+// src: PC_PDB_2019 0x141c46ff0
+void NiTextKey::SetTime(float fTime)
 {
-    self->value = value;
+    m_fTime = fTime;
 }
-}   // namespace f4m_141c46ff0
+

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "TESTopicInfo.h"
 
 // @f4 0x140621210
 namespace f4m_140621210 {
@@ -1107,15 +1108,10 @@ void TESTopicInfo::SetChallengeLevel(CHARISMA_CHALLENGE_DIFFICULTY aueLevel)
 }   // namespace f4m_140621b00
 
 // @f4 0x140621c80
-namespace f4m_140621c80 {
-// Returns the current state value.  src: reasoned name
-extern "C" int FUN_140621a60(void);
-
-// Reports whether the state value is in the small range.
-// src: reasoned name
-bool FUN_140621c80()
+// src: PC_PDB_2019 0x140621c80
+bool TESTopicInfo::IsRepeatableSpeechChallenge() const
 {
-    int result = FUN_140621a60();
+    int result = GetChallengeLevel();
     bool flag = false;
     switch (result)
     {
@@ -1127,7 +1123,6 @@ bool FUN_140621c80()
     }
     return flag;
 }
-}   // namespace f4m_140621c80
 
 // @f4 0x140621d50
 namespace f4m_140621d50 {

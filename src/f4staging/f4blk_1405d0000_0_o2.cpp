@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "SEX.h"
+#include "TESRace.h"
 
 // @f4 0x1405d0040
 namespace f4m_1405d0040 {
@@ -213,17 +215,22 @@ Entry_1405d01b0* FUN_1405d01b0(Entry_1405d01b0* a_begin, Entry_1405d01b0* a_end)
 
 // @f4 0x1405d01d0
 namespace f4m_1405d01d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+class NiNode;
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+    const NiNode* GetParent() const;
+
+    char pad08[0x20];
+    NiNode* m_pkParent;   // 0x28
 };
 
-void* FUN_1405d01d0(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x1405d01d0
+const NiNode* NiAVObject::GetParent() const
+{
+    return m_pkParent;
 }
 }   // namespace f4m_1405d01d0
 
@@ -591,16 +598,15 @@ void* Ref_1405d03f0::FUN_1405d03f0() const
 }   // namespace f4m_1405d03f0
 
 // @f4 0x1405d0430
-namespace f4m_1405d0430 {
-float FUN_1405d0430(int apArg1)
+// src: PC_PDB_2019 0x1405d0430
+float TESRace::GetSexFaceOffset(SEX aeSex)
 {
-    if (apArg1 == 0)
+    if (aeSex == SEX_MALE)
     {
         return -2.0f;
     }
     return 2.0f;
 }
-}   // namespace f4m_1405d0430
 
 // @f4 0x1405d0450
 namespace f4m_1405d0450 {
@@ -908,13 +914,27 @@ void* FUN_1405d0a90(UnkObject* self) {
 
 // @f4 0x1405d0aa0
 namespace f4m_1405d0aa0 {
-struct Ret {
-    char m_pad_0x0[0x8];
-    void* m_value;
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-extern "C" void* FUN_14006b1f0();
-void* FUN_1405d0aa0() { return *(void**)((char*)FUN_14006b1f0() + 0x8); }
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x8];
+    ActorValueInfo* pACTION_POINTS;
+
+    static const ActorValueInfo& QACTION_POINTS();
+};
+
+// src: PC_PDB_2019 0x1405d0aa0
+const ActorValueInfo& ActorValue::QACTION_POINTS()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS;
+}
 }   // namespace f4m_1405d0aa0
 
 // @f4 0x1405d0b70
@@ -968,87 +988,25 @@ bool KeyTree::Contains(const uint64_t& key) const
 
 // @f4 0x1405d0fc0
 namespace f4m_1405d0fc0 {
-// FUN_1405d0fc0: the pointer at +0x238 of the object FUN_14006b1f0 returns.
-// src: reasoned (name unknown)
-struct Inner_1405d0fc0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    void*    value;  // 238
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
 };
 
-Inner_1405d0fc0* FUN_14006b1f0();
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0x238];
+    ActorValueInfo* pSPEED_MULT;
 
-void* FUN_1405d0fc0()
+    static const ActorValueInfo& QSPEED_MULT();
+};
+
+// src: PC_PDB_2019 0x1405d0fc0
+const ActorValueInfo& ActorValue::QSPEED_MULT()
 {
-    return FUN_14006b1f0()->value;
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pSPEED_MULT;
 }
 }   // namespace f4m_1405d0fc0

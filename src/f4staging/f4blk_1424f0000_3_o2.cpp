@@ -6,6 +6,10 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "IMovementPlayIdleResult.h"
+#include "MovementLargeDelta_DesiredState.h"
+#include "MovementLargeDelta_SPEED.h"
+#include "MovementLargeDelta_TO_DIRECTION.h"
 
 // @f4 0x1424f3020
 namespace f4m_1424f3020 {
@@ -232,20 +236,14 @@ extern "C" void FUN_1424f32a0(uint32_t* out, Object_1424f32a0* obj)
 }   // namespace f4m_1424f32a0
 
 // @f4 0x1424f32f0
-namespace f4m_1424f32f0 {
-// Not a PairOfUInt32: the PDB (PC_PDB_2019) shows MovementLargeDelta::DesiredState here. A plain pair until the real type is written.
-struct PairOfUInt32 {
-    uint32_t first;
-    uint32_t second;
-};
-
-// Clears a spin lock, releasing its owning thread and lock count.
-void FUN_1424f32f0(PairOfUInt32* lock)
+namespace MovementLargeDelta {
+// src: PC_PDB_2019 0x1424f32f0
+void DesiredState::Clear()
 {
-    lock->first = 0;
-    lock->second = 0;
+    eToSpeed = STANDING;
+    eToDirection = TO_FACING_FORWARD;
 }
-}   // namespace f4m_1424f32f0
+}
 
 // @f4 0x1424f3300
 namespace f4m_1424f3300 {
@@ -695,14 +693,11 @@ void StubOwner::FUN_1424f3b60(void* entry, int index)
 }   // namespace f4m_1424f3b60
 
 // @f4 0x1424f3b70
-namespace f4m_1424f3b70 {
-class IMovementPlayIdleResult;
-
-unsigned int FUN_1424f3b70(const IMovementPlayIdleResult*)
+// src: PC_PDB_2019 0x1424f3b70
+unsigned int IMovementPlayIdleResult::SelectIdleResultDecRef()
 {
     return 1u;
 }
-}   // namespace f4m_1424f3b70
 
 // @f4 0x1424f3b80
 namespace f4m_1424f3b80 {

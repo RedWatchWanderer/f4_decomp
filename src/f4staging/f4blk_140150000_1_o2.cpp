@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
+#include "IFormFactory.h"
 
 // @f4 0x1401510c0
 namespace f4m_1401510c0 {
@@ -515,31 +516,25 @@ int IFormFactory::FUN_140151b10()
 }   // namespace f4m_140151b10
 
 // @f4 0x140151b20
-namespace f4m_140151b20 {
-// Number of bytes in this record's serialised form.
-uint32_t FUN_140151b20()
+// src: PC_PDB_2019 0x140151b20
+OBJECT_TYPE IFormFactory::GetObjectType() const
 {
-    return 0x7e;
+    return static_cast<OBJECT_TYPE>(0x7e);
 }
-}   // namespace f4m_140151b20
 
 // @f4 0x140151b30
-namespace f4m_140151b30 {
-// Returns the constant slot count 9.
-int FUN_140151b30()
+// src: PC_PDB_2019 0x140151b30
+OBJECT_CATEGORY_TYPE IFormFactory::GetObjectCategory() const
 {
-    return 9;
+    return static_cast<OBJECT_CATEGORY_TYPE>(9);
 }
-}   // namespace f4m_140151b30
 
 // @f4 0x140151b40
-namespace f4m_140151b40 {
-// IFormFactory virtual slot 7 (src: RTTI): null stub that returns zero.
-int FUN_140151b40()
+// src: PC_PDB_2019 0x140151b40
+const BGSMod::Property::BridgeI* IFormFactory::GetPropertyBridge() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140151b40
 
 // @f4 0x140151b50
 namespace f4m_140151b50 {

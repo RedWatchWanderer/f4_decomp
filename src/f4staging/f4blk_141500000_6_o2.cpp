@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "hkDefaultBuiltinTypeRegistry.h"
+#include "hkDynamicClassNameRegistry.h"
 
 // @f4 0x141506040
 namespace f4m_141506040 {
@@ -218,22 +220,11 @@ void hkVtableClassRegistry::getClasses(hkArray<const hkClass*>& classes) const
 }   // namespace f4m_1415061a0
 
 // @f4 0x141506330
-namespace f4m_141506330 {
-// FUN_141506330: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+// src: PC_PDB_2019 0x141506330
+const char* hkDynamicClassNameRegistry::getName() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t FUN_141506330(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
+    return m_name;
 }
-}   // namespace f4m_141506330
 
 // @f4 0x141506340
 namespace f4m_141506340 {
@@ -335,14 +326,13 @@ int hkArrayBase::FUN_1415063d0() const
 }   // namespace f4m_1415063d0
 
 // @f4 0x1415063e0
-namespace f4m_1415063e0 {
-extern void* DAT_145b070b8;
+extern hkTypeInfoRegistry* DAT_145b070b8;   // hkSingleton<hkTypeInfoRegistry>::s_instance
 
-void* FUN_1415063e0()
+// src: PC_PDB_2019 0x1415063e0
+hkTypeInfoRegistry* hkDefaultBuiltinTypeRegistry::getTypeInfoRegistry()
 {
     return DAT_145b070b8;
 }
-}   // namespace f4m_1415063e0
 
 // @f4 0x1415063f0
 namespace f4m_1415063f0 {
@@ -433,14 +423,13 @@ void * Object20::FUN_141506420()
 }   // namespace f4m_141506420
 
 // @f4 0x141506430
-namespace f4m_141506430 {
-extern void* DAT_145b070a8;
+extern hkVtableClassRegistry* DAT_145b070a8;   // hkSingleton<hkVtableClassRegistry>::s_instance
 
-void* FUN_141506430()
+// src: PC_PDB_2019 0x141506430
+hkVtableClassRegistry* hkDefaultBuiltinTypeRegistry::getVtableClassRegistry()
 {
     return DAT_145b070a8;
 }
-}   // namespace f4m_141506430
 
 // @f4 0x141506440
 namespace f4m_141506440 {

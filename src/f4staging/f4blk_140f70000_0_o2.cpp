@@ -74,185 +74,316 @@ Result_140f70050* FUN_140f70050(Result_140f70050* result, void* context, const c
 
 // @f4 0x140f70120
 namespace f4m_140f70120 {
-class Object;
-struct Arg1;
-struct Result0;
+class TESBoundObject;
+class Actor;
 
-class Object
+class MagicCaster
 {
-
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual void V65();
-	virtual void V66();
-	virtual void V67();
-	virtual void V68();
-	virtual void V69();
-	virtual void V70();
-	virtual void V71();
-	virtual void V72();
-	virtual void V73();
-	virtual void V74();
-	virtual void V75();
-	virtual void V76();
-	virtual void V77();
-	virtual void V78();
-	virtual void V79();
-	virtual void V80();
-	virtual void V81();
-	virtual void V82();
-	virtual void V83();
-	virtual void V84();
-	virtual void V85();
-	virtual void V86();
-	virtual void V87();
-	virtual void V88();
-	virtual void V89();
-	virtual void V90();
-	virtual void V91();
-	virtual void V92();
-	virtual void V93();
-	virtual void V94();
-	virtual void V95();
-	virtual void V96();
-	virtual void V97();
-	virtual void V98();
-	virtual void V99();
-	virtual void V100();
-	virtual void V101();
-	virtual void V102();
-	virtual void V103();
-	virtual void V104();
-	virtual void V105();
-	virtual void V106();
-	virtual void V107();
-	virtual void V108();
-	virtual void V109();
-	virtual void V110();
-	virtual void V111();
-	virtual void V112();
-	virtual void V113();
-	virtual void V114();
-	virtual void V115();
-	virtual void V116();
-	virtual void V117();
-	virtual void V118();
-	virtual void V119();
-	virtual void V120();
-	virtual void V121();
-	virtual void V122();
-	virtual void V123();
-	virtual Result0* V124(unsigned int);
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void V7();
+    virtual void V8();
+    virtual void V9();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40();
+    virtual void V41();
+    virtual void V42();
+    virtual void V43();
+    virtual void V44();
+    virtual void V45();
+    virtual void V46();
+    virtual void V47();
+    virtual void V48();
+    virtual void V49();
+    virtual void V50();
+    virtual void V51();
+    virtual void V52();
+    virtual void V53();
+    virtual void V54();
+    virtual void V55();
+    virtual void V56();
+    virtual void V57();
+    virtual void V58();
+    virtual void V59();
+    virtual void V60();
+    virtual void V61();
+    virtual void V62();
+    virtual void V63();
+    virtual void V64();
+    virtual void V65();
+    virtual void V66();
+    virtual void V67();
+    virtual void V68();
+    virtual void V69();
+    virtual void V70();
+    virtual void V71();
+    virtual void V72();
+    virtual void V73();
+    virtual void V74();
+    virtual void V75();
+    virtual void V76();
+    virtual void V77();
+    virtual void V78();
+    virtual void V79();
+    virtual void V80();
+    virtual void V81();
+    virtual void V82();
+    virtual void V83();
+    virtual void V84();
+    virtual void V85();
+    virtual void V86();
+    virtual void V87();
+    virtual void V88();
+    virtual void V89();
+    virtual void V90();
+    virtual void V91();
+    virtual void V92();
+    virtual void V93();
+    virtual void V94();
+    virtual void V95();
+    virtual void V96();
+    virtual void V97();
+    virtual void V98();
+    virtual void V99();
+    virtual void V100();
+    virtual void V101();
+    virtual void V102();
+    virtual void V103();
+    virtual void V104();
+    virtual void V105();
+    virtual void V106();
+    virtual void V107();
+    virtual void V108();
+    virtual void V109();
+    virtual void V110();
+    virtual void V111();
+    virtual void V112();
+    virtual void V113();
+    virtual void V114();
+    virtual void V115();
+    virtual void V116();
+    virtual void V117();
+    virtual void V118();
+    virtual void V119();
+    virtual void V120();
+    virtual void V121();
+    virtual void V122();
+    virtual void V123();
+    virtual MagicCaster* GetMagicCaster(unsigned int aeSource);
+
+    char pad08[0x20];
+    void* pCurrentSpell; // 0x28
+
+    bool ReleaseCast(TESBoundObject* apSource, bool abPlayReleaseSound);
 };
 
-struct Arg1
+class Actor
 {
-	unsigned int u0;
+public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void V7();
+    virtual void V8();
+    virtual void V9();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40();
+    virtual void V41();
+    virtual void V42();
+    virtual void V43();
+    virtual void V44();
+    virtual void V45();
+    virtual void V46();
+    virtual void V47();
+    virtual void V48();
+    virtual void V49();
+    virtual void V50();
+    virtual void V51();
+    virtual void V52();
+    virtual void V53();
+    virtual void V54();
+    virtual void V55();
+    virtual void V56();
+    virtual void V57();
+    virtual void V58();
+    virtual void V59();
+    virtual void V60();
+    virtual void V61();
+    virtual void V62();
+    virtual void V63();
+    virtual void V64();
+    virtual void V65();
+    virtual void V66();
+    virtual void V67();
+    virtual void V68();
+    virtual void V69();
+    virtual void V70();
+    virtual void V71();
+    virtual void V72();
+    virtual void V73();
+    virtual void V74();
+    virtual void V75();
+    virtual void V76();
+    virtual void V77();
+    virtual void V78();
+    virtual void V79();
+    virtual void V80();
+    virtual void V81();
+    virtual void V82();
+    virtual void V83();
+    virtual void V84();
+    virtual void V85();
+    virtual void V86();
+    virtual void V87();
+    virtual void V88();
+    virtual void V89();
+    virtual void V90();
+    virtual void V91();
+    virtual void V92();
+    virtual void V93();
+    virtual void V94();
+    virtual void V95();
+    virtual void V96();
+    virtual void V97();
+    virtual void V98();
+    virtual void V99();
+    virtual void V100();
+    virtual void V101();
+    virtual void V102();
+    virtual void V103();
+    virtual void V104();
+    virtual void V105();
+    virtual void V106();
+    virtual void V107();
+    virtual void V108();
+    virtual void V109();
+    virtual void V110();
+    virtual void V111();
+    virtual void V112();
+    virtual void V113();
+    virtual void V114();
+    virtual void V115();
+    virtual void V116();
+    virtual void V117();
+    virtual void V118();
+    virtual void V119();
+    virtual void V120();
+    virtual void V121();
+    virtual void V122();
+    virtual void V123();
+    virtual MagicCaster* GetMagicCaster(unsigned int aeSource);
 };
 
-struct Result0
+namespace MagicSystem
 {
-	char pad00[0x28];
-	unsigned __int64 u28;
-};
+enum CastingSource : int;
+}
 
-unsigned char FUN_140c63700(Result0*, unsigned int, unsigned char);
-
-unsigned char FUN_140f70120(Object* apThis, Arg1* apArg1)
+// src: PC_PDB_2019 0x140f70120
+namespace MagicEventHelper
 {
-	Result0* r0 = apThis->V124(apArg1->u0);
-	Result0* v0 = r0;
-	if (v0)
-	{
-	if (v0->u28)
-	{
-	unsigned char r1 = FUN_140c63700(v0, 0, 1);
-	unsigned __int64 v1 = r1;
-	if ((unsigned char)v1)
-	{
-	return 1;
-	}
-	}
-	}
-	return 0;
+bool ReleaseCastForActor(Actor& arActor, const MagicSystem::CastingSource& areSource)
+{
+    MagicCaster* pcaster = arActor.GetMagicCaster((unsigned int)areSource);
+    if (pcaster)
+    {
+        if (pcaster->pCurrentSpell)
+        {
+            unsigned char r1 = pcaster->ReleaseCast((TESBoundObject*)0, 1);
+            unsigned __int64 v1 = r1;
+            if ((unsigned char)v1)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 }
 }   // namespace f4m_140f70120
 
 // @f4 0x140f70160
 namespace f4m_140f70160 {
-struct Obj_140f70160 {
+class MagicCaster
+{
+public:
     char pad00[0x28];
-    void* field28;          // 0x28
-    uint32_t type;          // 0x30
+    void* pCurrentSpell; // 0x28
+    uint32_t eState;     // 0x30
+
+    void StartCharge();
 };
 
-void FUN_140c66b90(Obj_140f70160* obj);
-
-class Owner_140f70160 {
+class Actor
+{
 public:
     virtual void v0();
     virtual void v1();
@@ -378,18 +509,26 @@ public:
     virtual void v121();
     virtual void v122();
     virtual void v123();
-    virtual Obj_140f70160* Lookup(uint32_t id);
-    bool FUN_140f70160(const uint32_t* id);
+    virtual MagicCaster* GetMagicCaster(uint32_t aeSource);
 };
 
-bool Owner_140f70160::FUN_140f70160(const uint32_t* id)
+namespace MagicSystem
 {
-    Obj_140f70160* obj = Lookup(*id);
-    if (obj && obj->type == 1) {
-        FUN_140c66b90(obj);
-        return obj->field28 != 0 ? true : false;
+enum CastingSource : int;
+}
+
+// src: PC_PDB_2019 0x140f70160
+namespace MagicEventHelper
+{
+bool StartCastForActor(Actor& arActor, const MagicSystem::CastingSource& areSource)
+{
+    MagicCaster* pcaster = arActor.GetMagicCaster((uint32_t)areSource);
+    if (pcaster && pcaster->eState == 1) {
+        pcaster->StartCharge();
+        return pcaster->pCurrentSpell != 0 ? true : false;
     }
     return false;
+}
 }
 }   // namespace f4m_140f70160
 

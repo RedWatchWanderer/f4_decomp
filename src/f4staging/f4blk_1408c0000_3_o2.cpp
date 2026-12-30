@@ -6,6 +6,8 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "CombatInventory.h"
+#include "CombatMovementEvent.h"
 
 // @f4 0x1408c3140
 namespace f4m_1408c3140 {
@@ -694,18 +696,11 @@ void FUN_1408c3da0()
 }   // namespace f4m_1408c3da0
 
 // @f4 0x1408c3db0
-namespace f4m_1408c3db0 {
-// src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
-    void* field;  // 0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_1408c3db0(const FieldHolder_ptr_0* holder)
+// src: PC_PDB_2019 0x1408c3db0
+Actor* CombatMovementEvent::QActor() const
 {
-    return holder->field;
+    return pActor;
 }
-}   // namespace f4m_1408c3db0
 
 // @f4 0x1408c3dc0
 namespace f4m_1408c3dc0 {
@@ -852,14 +847,11 @@ char FUN_1408c3e40(HashMap* map, Key* key)
 }   // namespace f4m_1408c3e40
 
 // @f4 0x1408c3f30
-namespace f4m_1408c3f30 {
-struct Record_1408c3f30 { unsigned char unknown[0x1b0]; float first; float unknown2[2]; float second; };
-
-float FUN_1408c3f30(const Record_1408c3f30* self)
+// src: PC_PDB_2019 0x1408c3f30
+float CombatInventory::QRawMaxRange() const
 {
-    return self->first - self->second;
+    return fMaxRange - fActorExtents;
 }
-}   // namespace f4m_1408c3f30
 
 // @f4 0x1408c3fa0
 namespace f4m_1408c3fa0 {

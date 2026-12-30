@@ -4,18 +4,17 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include <new>
+#include "BSPackedCombinedGeomDataExtra.h"
+#include "BSPackedCombinedSharedGeomDataExtra.h"
 
 // @f4 0x1428473d0
-namespace f4m_1428473d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1428431d0();
-
-void FUN_1428473d0(void)
+namespace CreateNS_BSPackedCombinedGeomDataExtra {
+// src: PC_PDB_2019 0x1428473d0
+NiObject* Create()
 {
-    FUN_1428431d0();
-    return;
+    return BSPackedCombinedGeomDataExtra::CreateObject();
 }
-}   // namespace f4m_1428473d0
+}
 
 // @f4 0x1428473f0
 namespace f4m_1428473f0 {
@@ -159,16 +158,13 @@ bool FUN_142847650(Object* object, void* context, const Request* request)
 }   // namespace f4m_142847650
 
 // @f4 0x1428476c0
-namespace f4m_1428476c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142846380();
-
-void FUN_1428476c0(void)
+namespace CreateNS_BSPackedCombinedSharedGeomDataExtra {
+// src: PC_PDB_2019 0x1428476c0
+NiObject* Create()
 {
-    FUN_142846380();
-    return;
+    return BSPackedCombinedSharedGeomDataExtra::CreateObject();
 }
-}   // namespace f4m_1428476c0
+}
 
 // @f4 0x1428476f0
 namespace f4m_1428476f0 {

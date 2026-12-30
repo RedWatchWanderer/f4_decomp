@@ -2,43 +2,29 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "AITimeStamp.h"
+#include "CombatThreat.h"
+#include "TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1410a7580
-namespace f4m_1410a7580 {
-extern float DAT_145ac7a08;
+class TESObjectCELL;
+extern float DAT_145ac7a08;   // AITimer::fTimer
 
-struct Inner
+// src: PC_PDB_2019 0x1410a7580
+bool CombatThreat::CheckValid(TESObjectREFR* apThreat) const
 {
-    uint8_t unknown000[0x44];
-    uint8_t unknown044;
-};
-
-struct Object
-{
-    uint8_t unknown000[0xb8];
-    Inner* unknown0b8;
-};
-
-struct Target
-{
-    uint8_t unknown000[0x4c];
-    float unknown04c;
-};
-
-bool FUN_1410a7580(Target* target, Object* object)
-{
-    if (object != nullptr)
+    if (apThreat != NULL)
     {
-        Inner* inner = object->unknown0b8;
-        if (inner != nullptr && inner->unknown044 == 8)
+        TESObjectCELL* inner = apThreat->pParentCell;
+        if (inner != NULL && inner->cCellState == 8)
         {
-            if (DAT_145ac7a08 < target->unknown04c)
+            if (DAT_145ac7a08 < fEndTimeStamp.fTimeStamp)
                 return true;
         }
     }
     return false;
 }
-}   // namespace f4m_1410a7580
 
 // @f4 0x1410a75d0
 namespace f4m_1410a75d0 {

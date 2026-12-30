@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSHazard.h"
+#include "BGSHazardData.h"
 
 // @f4 0x1402ef040
 namespace f4m_1402ef040 {
@@ -497,14 +499,11 @@ OBJECT_TYPE GetBGSHazardFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_1402ef720
 
 // @f4 0x1402ef730
-namespace f4m_1402ef730 {
-struct Obj {
-    char m_pad_0x0[0xe8];
-    void* m_value;
-};
-
-void* FUN_1402ef730(Obj* self) { return self->m_value; }
-}   // namespace f4m_1402ef730
+// src: PC_PDB_2019 0x1402ef730
+BGSImpactDataSet* BGSHazard::QImpactDataSet() const
+{
+    return Data.pImpactDataSet;
+}
 
 // @f4 0x1402ef740
 namespace f4m_1402ef740 {

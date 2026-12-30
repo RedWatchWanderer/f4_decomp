@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "BGSSaveLoadGame.h"
+#include "BGSSaveLoadReferencesMap.h"
 
 // @f4 0x140cdc660
 namespace f4m_140cdc660 {
@@ -182,15 +184,11 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
 }   // namespace f4m_140cdc6f0
 
 // @f4 0x140cdc9b0
-namespace f4m_140cdc9b0 {
-void FUN_140cfd350(char*, void*, uint32_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140cdc9b0(char* arg0, void* arg1)
+// src: PC_PDB_2019 0x140cdc9b0
+void BGSSaveLoadGame::LoadCreatedReference(unsigned int auiRefID)
 {
-    FUN_140cfd350((arg0 + 0xE0), arg1, 0);
+    ReferencesMap.LoadChangedReference(auiRefID, NULL);
 }
-}   // namespace f4m_140cdc9b0
 
 // @f4 0x140cdccb0
 namespace f4m_140cdccb0 {

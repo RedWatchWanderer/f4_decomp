@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1422f0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_HeapPT_Granulator.h"
+#include "Scaleform_HeapPT_SysAllocGranulator.h"
+#include "Scaleform_Heap_MemVisitor.h"
 
 
 // @f4 0x1422f4090
@@ -325,26 +328,15 @@ void* FUN_1422f4260(Object* apArg1)
 }   // namespace f4m_1422f4260
 
 // @f4 0x1422f4270
-namespace f4m_1422f4270 {
-struct Inner_1422f4270
+namespace Scaleform {
+namespace HeapPT {
+// src: PC_PDB_2019 0x1422f4270
+unsigned __int64 SysAllocGranulator::GetFootprint() const
 {
-    uint8_t unk00[0x90];
-    uint64_t value;              
-};
-
-struct Outer_1422f4270
-{
-    uint64_t unk00;
-    Inner_1422f4270* inner;      
-    uint8_t unk10[0x20];
-    uint64_t offset;             
-};
-
-uint64_t FUN_1422f4270(Outer_1422f4270* self)
-{
-    return self->inner->value + self->offset;
+    return pGranulator->Footprint + SysDirectFootprint;
 }
-}   // namespace f4m_1422f4270
+}
+}
 
 // @f4 0x1422f4280
 namespace f4m_1422f4280 {
@@ -551,27 +543,44 @@ uint8_t * FUN_1422f43e0(uint8_t *self,uint64_t a1)
 
 // @f4 0x1422f44c0
 namespace f4m_1422f44c0 {
-struct Inner_1422f44c0 {
-    uint8_t unk00[0x90];
-    uint64_t unk90;   
-    uint64_t unk98;   
-    uint8_t unkA0[0x20];
-    uint64_t unkC0;   
-};
-
-struct Outer_1422f44c0 {
-    uint64_t unk00;   
-    Inner_1422f44c0* inner;  
-    uint8_t unk10[0x20];
-    uint64_t unk30;   
-};
-
-uint64_t FUN_1422f44c0(Outer_1422f44c0* obj)
+namespace Scaleform {
+namespace HeapPT {
+class AllocLite
 {
-    Inner_1422f44c0* inner = obj->inner;
-    uint64_t shift = inner->unk98;
-    uint64_t scaled = inner->unkC0 << shift;
-    return inner->unk90 - scaled + obj->unk30;
+public:
+    unsigned __int64 MinShift;   // 0x0
+    char pad08[0x20];
+    unsigned __int64 FreeBlocks;   // 0x28
+};
+
+class Granulator
+{
+public:
+    char pad00[0x90];
+    unsigned __int64 Footprint;   // 0x90
+    AllocLite Allocator;   // 0x98
+};
+
+class SysAllocGranulator
+{
+public:
+    virtual ~SysAllocGranulator();
+    virtual unsigned __int64 GetUsedSpace() const;   // slot 12 in the game
+
+    Granulator* pGranulator;   // 0x8
+    char pad10[0x20];
+    unsigned __int64 SysDirectFootprint;   // 0x30
+};
+
+// src: PC_PDB_2019 0x1422f44c0
+unsigned __int64 SysAllocGranulator::GetUsedSpace() const
+{
+    Granulator* inner = pGranulator;
+    uint64_t shift = inner->Allocator.MinShift;
+    uint64_t scaled = inner->Allocator.FreeBlocks << shift;
+    return inner->Footprint - scaled + SysDirectFootprint;
+}
+}
 }
 }   // namespace f4m_1422f44c0
 
@@ -671,22 +680,15 @@ void Scaleform::HeapPT::PageTable::SetStarter(class Scaleform::HeapPT::Starter *
 }   // namespace f4m_1422f4610
 
 // @f4 0x1422f4620
-namespace f4m_1422f4620 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace HeapPT {
+// src: PC_PDB_2019 0x1422f4620
+void SysAllocGranulator::VisitMem(Scaleform::Heap::MemVisitor* visitor) const
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
-void FUN_14241dee0(void*, void*, int, int);
-
-void FUN_1422f4620(Object* apArg1, void* apArg2)
-{
-    FUN_14241dee0(apArg1->m8, apArg2, 0, 1);
+    pGranulator->VisitMem(visitor, Scaleform::Heap::MemVisitor::Cat_SysAlloc, Scaleform::Heap::MemVisitor::Cat_SysAllocFree);
 }
-}   // namespace f4m_1422f4620
+}
+}
 
 // @f4 0x1422f4640
 namespace f4m_1422f4640 {

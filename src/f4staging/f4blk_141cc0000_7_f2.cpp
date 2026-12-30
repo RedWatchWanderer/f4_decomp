@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSMultiBoundSphere.h"
 
 // @f4 0x141cc7430
 namespace f4m_141cc7430 {
@@ -233,30 +234,16 @@ bool CompletelyWithinFrustum(BSMultiBoundSphere* sphere, const NiFrustumPlanes& 
 }   // namespace f4m_141cc7840
 
 // @f4 0x141cc7910
-namespace f4m_141cc7910 {
-struct Point {
-    float x;
-    float y;
-    float z;
-};
-
-struct Sphere {
-    uint8_t pad0[0x18];
-    float center_x;
-    float center_y;
-    float center_z;
-    float radius;
-};
-
-bool FUN_141cc7910(Sphere* sphere, Point* point)
+// src: PC_PDB_2019 0x141cc7910
+bool BSMultiBoundSphere::GetPointWithin(const NiPoint3& aPoint) const
 {
-    float dx = point->x - sphere->center_x;
-    float dy = point->y - sphere->center_y;
-    float dz = point->z - sphere->center_z;
+    float dx = aPoint.x - Center.x;
+    float dy = aPoint.y - Center.y;
+    float dz = aPoint.z - Center.z;
 
     float distance_squared = dx * dx + dy * dy + dz * dz;
     float distance = sqrtf(distance_squared);
 
-    return distance < sphere->radius;
+    return distance < Radius;
 }
-}   // namespace f4m_141cc7910
+

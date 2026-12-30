@@ -2,25 +2,24 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSSaveLoadManager.h"
+#include "Script.h"
 
 // @f4 0x1404f7430
-namespace f4m_1404f7430 {
-struct FUN_1404f7430_Target;
+class BGSSaveLoadManager;
+extern bool DAT_143789b88;   // the value of the setting bAllowScriptedAutosave
+extern BGSSaveLoadManager* DAT_145a735c8;   // pSaveLoadManager
 
-void FUN_140cf1220(FUN_1404f7430_Target* target, int flag);
-
-extern uint8_t DAT_143789b88;
-extern FUN_1404f7430_Target* DAT_145a735c8;
-
-// Notifies the global target when the setting is enabled; always reports success.
-bool FUN_1404f7430()
+// src: PC_PDB_2019 0x1404f7430
+bool Script::Autosave(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     if (DAT_143789b88) {
-        FUN_140cf1220(DAT_145a735c8, 1);
+        DAT_145a735c8->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_AUTO_SAVE);
     }
     return true;
 }
-}   // namespace f4m_1404f7430
 
 // @f4 0x1404f7460
 namespace f4m_1404f7460 {

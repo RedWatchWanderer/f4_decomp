@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BGSPackageDataObjectList.h"
 
 // @f4 0x140029010
 namespace f4m_140029010 {
@@ -897,15 +898,13 @@ void* FUN_140029b80()
 }   // namespace f4m_140029b80
 
 // @f4 0x140029b90
-namespace f4m_140029b90 {
-extern unsigned char DAT_145a03000[];
+extern const BSFixedString DAT_145a03000;   // kPackageDataObjectListTypeName
 
-// Hands out the address of the registry block.
-void* FUN_140029b90()
+// src: PC_PDB_2019 0x140029b90
+const BSFixedString& BGSPackageDataObjectList::QTypeS()
 {
     return DAT_145a03000;
 }
-}   // namespace f4m_140029b90
 
 // @f4 0x140029ba0
 namespace f4m_140029ba0 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
+#include "TESDataHandler.h"
 
 // @f4 0x140158070
 namespace f4m_140158070 {
@@ -59,14 +60,11 @@ void FUN_1401581b0(void *task)
 }   // namespace f4m_1401581b0
 
 // @f4 0x1401581c0
-namespace f4m_1401581c0 {
-struct Obj {
-    char m_pad_0x0[0xfa8];
-    void* m_value;
-};
-
-void* FUN_1401581c0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1401581c0
+// src: PC_PDB_2019 0x1401581c0
+TESFile* TESDataHandler::GetActiveFile()
+{
+    return pActiveFile;
+}
 
 // @f4 0x1401581d0
 namespace f4m_1401581d0 {

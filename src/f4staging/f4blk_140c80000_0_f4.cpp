@@ -601,10 +601,10 @@ class NiAVObject;
 class NiNode;
 class BSEffectShaderData;
 
-struct Handle_140c80d20
+struct BSPointerHandle
 {
-    Handle_140c80d20() : handle(0) {}
-    Handle_140c80d20(const Handle_140c80d20& o) : handle(o.handle) {}
+    BSPointerHandle() : handle(0) {}
+    BSPointerHandle(const BSPointerHandle& o) : handle(o.handle) {}
     const uint32_t* Get() const { return &handle; }
     uint32_t handle;
 };
@@ -799,120 +799,118 @@ struct RefPtr_140c80d20
     TESObjectREFR_140c80d20* operator->() const { return ptr; }
 };
 
-bool FUN_14000ac90(const uint32_t* handle, SmartPtr_140c80d20& smartPtr) throw();
-
+bool GetSmartPointer(const uint32_t* handle, SmartPtr_140c80d20& smartPtr) throw();
 
 class BSMagicShaderParticles_140c80d20
 {
 public:
-    void FUN_1401cc8c0(NiNode& node) throw();
+    char pad00[0x10];
+    bool bHasData;
+    char pad11[0x20 - 0x11];
+    void Update3D(NiNode& node) throw();
 };
 
 class TESEffectShader_140c80d20
 {
 public:
-    uint32_t FUN_140311af0(NiAVObject* target, BSEffectShaderData* data, bool flag) throw();
+    uint32_t StartEffectShader(NiAVObject* target, BSEffectShaderData* data, bool flag) throw();
 };
 
-class ShaderReferenceEffect_140c80d20
+class ShaderReferenceEffect
 {
 public:
-    virtual void e000();
-    virtual void e001();
-    virtual void e002();
-    virtual void e003();
-    virtual void e004();
-    virtual void e005();
-    virtual void e006();
-    virtual void e007();
-    virtual void e008();
-    virtual void e009();
-    virtual void e010();
-    virtual void e011();
-    virtual void e012();
-    virtual void e013();
-    virtual void e014();
-    virtual void e015();
-    virtual void e016();
-    virtual void e017();
-    virtual void e018();
-    virtual void e019();
-    virtual void e020();
-    virtual void e021();
-    virtual void e022();
-    virtual void e023();
-    virtual void e024();
-    virtual void e025();
-    virtual void e026();
-    virtual void e027();
-    virtual void e028();
-    virtual void e029();
-    virtual void e030();
-    virtual void e031();
-    virtual void e032();
-    virtual void e033();
-    virtual void e034();
-    virtual void e035();
-    virtual void e036();
-    virtual void e037();
-    virtual void e038();
-    virtual void e039();
-    virtual void e040();
-    virtual void e041();
-    virtual void e042();
-    virtual void e043();
-    virtual void e044();
-    virtual void e045();
-    virtual void e046();
-    virtual void e047();
-    virtual void e048();
-    virtual void e049();
-    virtual void e050();
-    virtual void e051();
-    virtual void e052();
-    virtual void e053();
-    virtual void e054();
-    virtual void e055();
-    virtual void e056();
-    virtual void e057();
-    virtual void e058();
-    virtual void e059();
-    virtual void e060();
-    virtual void e061();
-    virtual void e062();
-    virtual void e063();
-    virtual void e064();
+    virtual ~ShaderReferenceEffect();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void GetType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void IsInterfaceEffect();
+    virtual void SetInterfaceEffect();
+    virtual void GetStackable();
+    virtual void GetStackableMatch();
+    virtual void Push();
+    virtual void Pop();
+    virtual void HandleDeferredDeleteImpl();
+    virtual void Init();
+    virtual void Suspend();
+    virtual void Resume();
+    virtual void Update3D();
+    virtual void ClearTarget();
+    virtual void UpdateParentCell();
+    virtual void UpdatePosition();
     virtual NiAVObject* GetAttachRoot() throw();
     char pad08[0x38 - 0x08];
-    Handle_140c80d20 target;
+    BSPointerHandle target;
     char pad3C[0x48 - 0x3c];
     BSMagicShaderParticles_140c80d20 Particles;
-    char pad49[0x58 - 0x49];
-    bool bParticles;
-    char pad59[0xf0 - 0x59];
-    TESEffectShader_140c80d20* pEffectShader;
+    char pad68[0xf0 - 0x68];
+    TESEffectShader_140c80d20* pEffectData;
     BSEffectShaderData* pEffectShaderData;
-
-    void FUN_140c80d20();
 };
 
-// src: public symbol name, PC_PDB_2019 0x140c80d20
-void ShaderReferenceEffect_140c80d20::FUN_140c80d20()
+// src: PC_PDB_2019 0x140c80d20
+void ShaderReferenceEffect::Update3D()
 {
-    if (!pEffectShader || !pEffectShaderData)
+    if (!pEffectData || !pEffectShaderData)
         return;
 
     SmartPtr_140c80d20 resolved;
     resolved.ptr = 0;
-    FUN_14000ac90(Handle_140c80d20(target).Get(), resolved);
+    GetSmartPointer(BSPointerHandle(target).Get(), resolved);
     RefPtr_140c80d20 sptarget;
     sptarget.ptr = resolved.ptr;
 
     if (sptarget && !sptarget->IsDeleted() && !sptarget->IsDisabled())
-        pEffectShader->FUN_140311af0(GetAttachRoot(), pEffectShaderData, false);
+        pEffectData->StartEffectShader(GetAttachRoot(), pEffectShaderData, false);
 
-    if (bParticles)
-        Particles.FUN_1401cc8c0(*sptarget->Get3D()->IsNode());
+    if (Particles.bHasData)
+        Particles.Update3D(*sptarget->Get3D()->IsNode());
 }
 }   // namespace f4m_140c80d20
 

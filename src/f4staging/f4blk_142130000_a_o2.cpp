@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_142130000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageBase.h"
+#include "Scaleform_Render_ImageData.h"
+#include "Scaleform_Render_ImagePlane.h"
+#include "Scaleform_Render_TextureImage.h"
 
 
 // @f4 0x14213a020
@@ -43,21 +47,15 @@ void* Obj_14213a040::FUN_14213a040()
 }   // namespace f4m_14213a040
 
 // @f4 0x14213a050
-namespace f4m_14213a050 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14213a050
+unsigned int ImageData::GetBitsPerPixel() const
 {
-    int m0; // +0x0
-};
-
-void FUN_14213a1b0(int, int);
-
-void FUN_14213a050(Object* apArg1)
-{
-    FUN_14213a1b0(apArg1->m0, 0);
+    return GetFormatBitsPerPixel(Format, 0);
 }
-}   // namespace f4m_14213a050
+}
+}
 
 // @f4 0x14213a060
 namespace f4m_14213a060 {
@@ -254,11 +252,10 @@ unsigned long long fn_14213a320(int fmt, unsigned int width) {
 }   // namespace f4m_14213a320
 
 // @f4 0x14213a480
-namespace f4m_14213a480 {
+namespace Scaleform {
+namespace Render {
 // src: PC_PDB_2019 0x14213a480
-// Number of image planes for a Scaleform render format.
-
-unsigned int FUN_14213a480(unsigned int fmt)
+unsigned int ImageData::GetFormatPlaneCount(ImageFormat fmt)
 {
     switch (fmt & 0x0fff)
     {
@@ -272,7 +269,8 @@ unsigned int FUN_14213a480(unsigned int fmt)
         return 1;
     }
 }
-}   // namespace f4m_14213a480
+}
+}
 
 // @f4 0x14213a4b0
 namespace f4m_14213a4b0 {
@@ -385,28 +383,15 @@ int FUN_14213a510()
 }   // namespace f4m_14213a510
 
 // @f4 0x14213a520
-namespace f4m_14213a520 {
-struct Object;
-struct Object2;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14213a520
+unsigned long ImageData::GetHeight() const
 {
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x4];
-    int m4; // +0x4
-};
-
-
-int FUN_14213a520(Object* apArg1)
-{
-    return apArg1->m10->m4;
+    return pPlanes->Height;
 }
-}   // namespace f4m_14213a520
+}
+}
 
 // @f4 0x14213a530
 namespace f4m_14213a530 {
@@ -541,13 +526,15 @@ ImageBase::ImageType SubImage::GetImageType() const
 }   // namespace f4m_14213a5a0
 
 // @f4 0x14213a5b0
-namespace f4m_14213a5b0 {
-// Fixed result: always reports four.
-int FUN_14213a5b0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14213a5b0
+ImageBase::ImageType TextureImage::GetImageType() const
 {
-    return 4;
+    return ImageBase::Type_TextureImage;
 }
-}   // namespace f4m_14213a5b0
+}
+}
 
 // @f4 0x14213a5c0
 namespace f4m_14213a5c0 {
@@ -1427,27 +1414,22 @@ void FUN_14213acf0(const Scaleform::Render::ImageData* image, unsigned int index
 }   // namespace f4m_14213acf0
 
 // @f4 0x14213ad60
-namespace f4m_14213ad60 {
-struct Dims_14213ad60
-{
-    uint64_t unk00;
-    uint8_t flags;   
-    uint8_t count;   
-    uint16_t size;   
-};
-
-int FUN_14213ad60(const Dims_14213ad60* dims)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14213ad60
+unsigned int ImageData::GetPlaneCount() const
 {
     int count;
-    if ((dims->flags & 1) != 0)
-        count = dims->count;
+    if ((Flags & 1) != 0)
+        count = LevelCount;
     else
         count = 1;
 
-    int size = dims->size;
+    int size = RawPlaneCount;
     return size * count;
 }
-}   // namespace f4m_14213ad60
+}
+}
 
 // @f4 0x14213ad80
 namespace f4m_14213ad80 {
@@ -1579,18 +1561,15 @@ int64_t FUN_14213adf0(int64_t argument1,uint32_t argument2)
 }   // namespace f4m_14213adf0
 
 // @f4 0x14213ae10
-namespace f4m_14213ae10 {
-struct Object_14213ae10 {
-    uint64_t unk00;
-    uint64_t stride;
-    uint64_t unk10;
-    uint8_t* base;
-};
-
-uint8_t* FUN_14213ae10(Object_14213ae10* self, uint32_t index) {
-    return self->base + self->stride * index;
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14213ae10
+unsigned char* ImagePlane::GetScanline(unsigned int y)
+{
+    return pData + Pitch * y;
 }
-}   // namespace f4m_14213ae10
+}
+}
 
 // @f4 0x14213ae20
 namespace f4m_14213ae20 {

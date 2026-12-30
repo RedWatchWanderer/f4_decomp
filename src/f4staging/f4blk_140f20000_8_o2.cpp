@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <stdint.h>
+#include "MovementControllerNPC.h"
 
 // @f4 0x140f28070
 namespace f4m_140f28070 {
@@ -712,10 +713,9 @@ bool FUN_140f28d80_Object::FUN_140f28d80() const
 }   // namespace f4m_140f28d80
 
 // @f4 0x140f28da0
-namespace f4m_140f28da0 {
-// src: reasoned - read byte at offset 0x1a1
-unsigned char FUN_140f28da0(void* self)
+// src: PC_PDB_2019 0x140f28da0
+bool MovementControllerNPC::GetControlsDriven() const
 {
-    return *(unsigned char*)((char*)self + 0x1a1);
+    return bControlsDriven;
 }
-}   // namespace f4m_140f28da0
+

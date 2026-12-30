@@ -5,6 +5,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include <float.h>
+#include "NiPSysFieldModifier.h"
+#include "NiPSysSphericalCollider.h"
+#include "NiPSysTurbulenceFieldModifier.h"
 
 // @f4 0x141c7ab10
 namespace f4m_141c7ab10 {
@@ -80,16 +83,13 @@ void FUN_141c7ab10(Owner_141c7ab10* self, NiCloningProcess* cloning)
 }   // namespace f4m_141c7ab10
 
 // @f4 0x141c7ac20
-namespace f4m_141c7ac20 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c79d80();
-
-void FUN_141c7ac20(void)
+namespace CreateNS_NiPSysSphericalCollider {
+// src: PC_PDB_2019 0x141c7ac20
+NiObject* Create()
 {
-    FUN_141c79d80();
-    return;
+    return NiPSysSphericalCollider::CreateObject();
 }
-}   // namespace f4m_141c7ac20
+}
 
 // @f4 0x141c7ac30
 namespace f4m_141c7ac30 {
@@ -197,20 +197,13 @@ const NiRTTI* NiPSysSphericalCollider::GetRTTI() const
 }   // namespace f4m_141c7acf0
 
 // @f4 0x141c7ad00
-namespace f4m_141c7ad00 {
-struct Object_141c7ad00 {
-    char unk00[0x48];
-    float value;  // 48
-};
-
-// src: reasoned; stores the value unless it is negative. Name unknown.
-void FUN_141c7ad00(Object_141c7ad00* object, float value)
+// src: PC_PDB_2019 0x141c7ad00
+void NiPSysSphericalCollider::SetRadius(float fRadius)
 {
-    if (value >= 0.0f) {
-        object->value = value;
+    if (fRadius >= 0.0f) {
+        m_fRadius = fRadius;
     }
 }
-}   // namespace f4m_141c7ad00
 
 // @f4 0x141c7ad10
 namespace f4m_141c7ad10 {
@@ -334,26 +327,18 @@ void FUN_141c7ae80(NiPSysTurbulenceFieldModifier* self, NiStream* stream)
 }   // namespace f4m_141c7ae80
 
 // @f4 0x141c7af10
-namespace f4m_141c7af10 {
-void FUN_141c80410();
-
-void FUN_141c7af10(void)
+// src: PC_PDB_2019 0x141c7af10
+void NiPSysTurbulenceFieldModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c80410();
-    return;
+    NiPSysFieldModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c7af10
 
 // @f4 0x141c7af20
-namespace f4m_141c7af20 {
-void FUN_141c80450();
-
-void FUN_141c7af20(void)
+// src: PC_PDB_2019 0x141c7af20
+bool NiPSysTurbulenceFieldModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c80450();
-    return;
+    return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c7af20
 
 // @f4 0x141c7af30
 namespace f4m_141c7af30 {

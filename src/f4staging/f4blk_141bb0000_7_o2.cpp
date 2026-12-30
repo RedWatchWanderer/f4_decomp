@@ -6,16 +6,16 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "NiBillboardNode.h"
+#include "NiNode.h"
+#include "NiParticles.h"
 
 // @f4 0x141bb7060
-namespace f4m_141bb7060 {
-class NiParticles;
-
-NiParticles* FUN_141bb7060(NiParticles* self)
+// src: PC_PDB_2019 0x141bb7060
+NiParticles* NiParticles::IsParticlesGeom()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bb7060
 
 // @f4 0x141bb7070
 namespace f4m_141bb7070 {
@@ -873,26 +873,18 @@ void NiBillboardNode::FUN_141bb79d0(NiStream& stream)
 }   // namespace f4m_141bb79d0
 
 // @f4 0x141bb7a20
-namespace f4m_141bb7a20 {
-void FUN_141b985b0();
-
-void FUN_141bb7a20(void)
+// src: PC_PDB_2019 0x141bb7a20
+void NiBillboardNode::LinkObject(NiStream& kStream)
 {
-    FUN_141b985b0();
-    return;
+    NiNode::LinkObject(kStream);
 }
-}   // namespace f4m_141bb7a20
 
 // @f4 0x141bb7a30
-namespace f4m_141bb7a30 {
-void FUN_141b98650();
-
-void FUN_141bb7a30(void)
+// src: PC_PDB_2019 0x141bb7a30
+bool NiBillboardNode::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b98650();
-    return;
+    return NiNode::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bb7a30
 
 // @f4 0x141bb7a40
 namespace f4m_141bb7a40 {

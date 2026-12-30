@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "NiPSysMeshEmitter.h"
 
 // @f4 0x141c5ab70
 namespace f4m_141c5ab70 {
@@ -41,16 +42,13 @@ int FUN_141c5ab70(float* values, int count)
 }   // namespace f4m_141c5ab70
 
 // @f4 0x141c5aeb0
-namespace f4m_141c5aeb0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c58de0();
-
-void FUN_141c5aeb0(void)
+namespace CreateNS_NiPSysMeshEmitter {
+// src: PC_PDB_2019 0x141c5aeb0
+NiObject* Create()
 {
-    FUN_141c58de0();
-    return;
+    return NiPSysMeshEmitter::CreateObject();
 }
-}   // namespace f4m_141c5aeb0
+}
 
 // @f4 0x141c5aec0
 namespace f4m_141c5aec0 {

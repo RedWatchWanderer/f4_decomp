@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSBezierCurve.h"
+#include "BSBoneLODExtraData.h"
+#include "NiExtraData.h"
 
 // @f4 0x141cf8980
 namespace f4m_141cf8980 {
@@ -124,14 +127,11 @@ void FUN_141cf8ac0(BSTArrayHeapAllocator* pArray, uint32_t aiStartIndex, uint32_
 }   // namespace f4m_141cf8ac0
 
 // @f4 0x141cf8b10
-namespace f4m_141cf8b10 {
-// movss dword ptr [rcx + 0xc], xmm1. // src: reasoned name
-
-void FUN_141cf8b10(void* self, float a1)
+// src: PC_PDB_2019 0x141cf8b10
+void BSBezierCurve::Sample::SetApproximateDistance(float afApprox)
 {
-    *(float*)((char*)self + 0xc) = a1;
+    fApproximateDistance = afApprox;
 }
-}   // namespace f4m_141cf8b10
 
 // @f4 0x141cf8b20
 namespace f4m_141cf8b20 {
@@ -320,15 +320,11 @@ void EntryList141cf8cd0_CopyTo(EntryList141cf8cd0* list, EntryList141cf8cd0* tar
 }   // namespace f4m_141cf8cd0
 
 // @f4 0x141cf8e40
-namespace f4m_141cf8e40 {
-void FUN_141b96440();
-
-void FUN_141cf8e40(void)
+// src: PC_PDB_2019 0x141cf8e40
+void BSBoneLODExtraData::LinkObject(NiStream& arStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141cf8e40
 
 // @f4 0x141cf8e50
 namespace f4m_141cf8e50 {
@@ -447,12 +443,9 @@ extern "C" void __fastcall FUN_141cf8ed0(BSBoneLODExtraData *self, NiStream *str
 }   // namespace f4m_141cf8ed0
 
 // @f4 0x141cf8f80
-namespace f4m_141cf8f80 {
-void FUN_141b964e0();
-
-void FUN_141cf8f80(void)
+// src: PC_PDB_2019 0x141cf8f80
+bool BSBoneLODExtraData::IsEqual(NiObject* apObject)
 {
-    FUN_141b964e0();
-    return;
+    return NiExtraData::IsEqual(apObject);
 }
-}   // namespace f4m_141cf8f80
+

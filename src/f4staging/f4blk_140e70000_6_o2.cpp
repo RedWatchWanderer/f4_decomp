@@ -175,19 +175,25 @@ void Owner::FUN_140e76840(bool value)
 
 // @f4 0x140e76860
 namespace f4m_140e76860 {
-struct RuntimeEffect {
-    unsigned char effectState[0x444];
-    float magnitude;
-};
-
-struct EffectHandle {
-    const void* dispatch;
-    const RuntimeEffect* effect;
-};
-
-float FUN_140e76860(const EffectHandle* handle)
+struct MiddleHighProcessData
 {
-    return handle->effect ? handle->effect->magnitude : 0.0f;
+    char pad00[0x444];
+    float fTorchEvalTimer;   // 0x444
+};
+
+class AIProcess
+{
+public:
+    float QTorchEvalTimer() const;
+
+    char pad00[0x8];
+    MiddleHighProcessData* pMiddleHigh;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140e76860
+float AIProcess::QTorchEvalTimer() const
+{
+    return pMiddleHigh ? pMiddleHigh->fTorchEvalTimer : 0.0f;
 }
 }   // namespace f4m_140e76860
 

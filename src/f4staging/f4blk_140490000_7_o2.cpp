@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
+#include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1404972a0
 namespace f4m_1404972a0 {
@@ -28,14 +30,11 @@ extern "C" void FUN_1404972a0(Cls_1404972a0* self)
 }   // namespace f4m_1404972a0
 
 // @f4 0x140497300
-namespace f4m_140497300 {
-struct Obj {
-    char m_pad_0x0[0x2c8];
-    void* m_value;
-};
-
-bool FUN_140497300(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_140497300
+// src: PC_PDB_2019 0x140497300
+bool TESWorldSpace::QHasMaxHeightData() const
+{
+    return pMaxHeightData != NULL;
+}
 
 // @f4 0x140497a70
 namespace f4m_140497a70 {
@@ -126,30 +125,23 @@ uint32_t ReferenceRegistry::FUN_140497a70() const
 }   // namespace f4m_140497a70
 
 // @f4 0x140497f90
-namespace f4m_140497f90 {
-class TESWorldSpace;
-
-bool FUN_140497f90(const TESWorldSpace*)
+// src: PC_PDB_2019 0x140497f90
+bool TESWorldSpace::IsParentForm()
 {
     return true;
 }
-}   // namespace f4m_140497f90
 
 // @f4 0x140497fa0
-namespace f4m_140497fa0 {
-bool FUN_1403bcf00(unsigned char character);
-
-// Characters that need no translation are accepted directly; anything else goes to the mapping table.
-bool FUN_140497fa0(void* unused, unsigned char character)
+// src: PC_PDB_2019 0x140497fa0
+bool TESWorldSpace::IsFormTypeChild(unsigned char aeType)
 {
-    (void)unused;
-    if (character == '?')
+    (void)this;
+    if (aeType == '?')
         return true;
-    if (character == 'M')
+    if (aeType == 'M')
         return true;
-    return FUN_1403bcf00(character);
+    return TESObjectCELL::IsFormTypeCellChild(aeType);
 }
-}   // namespace f4m_140497fa0
 
 // @f4 0x140497fc0
 namespace f4m_140497fc0 {

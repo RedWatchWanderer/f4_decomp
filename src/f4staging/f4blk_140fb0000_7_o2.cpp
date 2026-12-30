@@ -5,9 +5,14 @@
 
 // @f4 0x140fb70b0
 namespace f4m_140fb70b0 {
-class FlameProjectile;
+class FlameProjectile
+{
+protected:
+    virtual bool IsFlameProjectile() const;
+};
 
-bool FUN_140fb70b0(const FlameProjectile*)
+// src: PC_PDB_2019 0x140fb70b0
+bool FlameProjectile::IsFlameProjectile() const
 {
     return true;
 }

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NavMeshInfo.h"
 
 // @f4 0x14074c030
 namespace f4m_14074c030 {
@@ -144,9 +145,8 @@ extern "C" void FUN_14074cd50(TargetStruct* self, DataStruct* data)
 }   // namespace f4m_14074cd50
 
 // @f4 0x14074cd70
-namespace f4m_14074cd70 {
-// Does nothing (an empty override or callback).
-void FUN_14074cd70()
+// src: PC_PDB_2019 0x14074cd70
+void NavMeshInfo::SetAltered(bool abAltered)
 {
 }
-}   // namespace f4m_14074cd70
+

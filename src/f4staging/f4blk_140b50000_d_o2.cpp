@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CreationClubMenu.h"
+#include "CreationClub_DownloadedTextureData.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x140b5d000
 namespace f4m_140b5d000 {
@@ -377,13 +380,11 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 }   // namespace f4m_140b5d510
 
 // @f4 0x140b5d5c0
-namespace f4m_140b5d5c0 {
-// Returns the fixed count three.
-int FUN_140b5d5c0()
+// src: PC_PDB_2019 0x140b5d5c0
+HUDColorTypes CreationClubMenu::GetColorType() const
 {
-    return 3;
+    return PLAYER_SET_COLOR;
 }
-}   // namespace f4m_140b5d5c0
 
 // @f4 0x140b5d5d0
 namespace f4m_140b5d5d0 {
@@ -396,14 +397,13 @@ int64_t FUN_140b5d5d0(uintptr_t rcx, uintptr_t rdx)
 }   // namespace f4m_140b5d5d0
 
 // @f4 0x140b5d5e0
-namespace f4m_140b5d5e0 {
-// Reads the word at offset 0x18 of the object.
-// src: reasoned name from the field offset it reads
-int FUN_140b5d5e0(int* object)
+namespace CreationClub {
+// src: PC_PDB_2019 0x140b5d5e0
+DownloadedTextureData::USAGE DownloadedTextureData::GetUsage() const
 {
-    return object[6];
+    return _Usage;
 }
-}   // namespace f4m_140b5d5e0
+}
 
 // @f4 0x140b5d5f0
 namespace f4m_140b5d5f0 {

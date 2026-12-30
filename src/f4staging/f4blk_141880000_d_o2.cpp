@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbGeneratorOutputUtils.h"
 
 // @f4 0x14188d020
 namespace f4m_14188d020 {
@@ -13,12 +14,11 @@ uint64_t FUN_14188d020(uint32_t count)
 }   // namespace f4m_14188d020
 
 // @f4 0x14188d040
-namespace f4m_14188d040 {
-int FUN_14188d040()
+// src: PC_PDB_2019 0x14188d040
+int hkbGeneratorOutputUtils::getSizeOfPartitionInfoBuffer()
 {
     return 0x30;
 }
-}   // namespace f4m_14188d040
 
 // @f4 0x14188d050
 namespace f4m_14188d050 {

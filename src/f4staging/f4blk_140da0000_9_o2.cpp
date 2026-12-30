@@ -67,8 +67,16 @@ extern "C" void FUN_140da95e0(Cls_140da9580* self)
 
 // @f4 0x140da9640
 namespace f4m_140da9640 {
-// Does nothing (an empty override or callback).
-void FUN_140da9640()
+class TESPackage;
+
+class Actor
+{
+public:
+    void AddChangeFlagsForPackage(TESPackage* apPackage);
+};
+
+// src: PC_PDB_2019 0x140da9640
+void Actor::AddChangeFlagsForPackage(TESPackage* apPackage)
 {
 }
 }   // namespace f4m_140da9640

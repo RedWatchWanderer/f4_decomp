@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "hknpVehicleRayCastWheelCollide.h"
 #include "havok_base.h"
 
 // @f4 0x141f9d0f0
@@ -141,32 +142,32 @@ void* FUN_141f9d2e0(Object* apArg1)
 }   // namespace f4m_141f9d2e0
 
 // @f4 0x141f9d300
-namespace f4m_141f9d300 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d300() {
+class hknpVehicleInstance;
+
+// src: PC_PDB_2019 0x141f9d300
+void hknpVehicleRayCastWheelCollide::init(const hknpVehicleInstance* vehicle)
+{
 }
-}   // namespace f4m_141f9d300
 
 // @f4 0x141f9d310
-namespace f4m_141f9d310 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d310() {
+class hknpVehicleInstance;
+
+// src: PC_PDB_2019 0x141f9d310
+void hknpVehicleRayCastWheelCollide::updateBeforeCollisionDetection(const hknpVehicleInstance* vehicle)
+{
 }
-}   // namespace f4m_141f9d310
 
 // @f4 0x141f9d320
-namespace f4m_141f9d320 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d320() {
+// src: PC_PDB_2019 0x141f9d320
+void hknpVehicleRayCastWheelCollide::addToWorld(hknpWorld* world)
+{
 }
-}   // namespace f4m_141f9d320
 
 // @f4 0x141f9d330
-namespace f4m_141f9d330 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f9d330() {
+// src: PC_PDB_2019 0x141f9d330
+void hknpVehicleRayCastWheelCollide::removeFromWorld()
+{
 }
-}   // namespace f4m_141f9d330
 
 // @f4 0x141f9d340
 namespace f4m_141f9d340 {

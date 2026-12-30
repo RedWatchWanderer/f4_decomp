@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_ExecuteTag.h"
+#include "Scaleform_GFx_GFxPlaceObjectBase.h"
+#include "Scaleform_GFx_PlaceObject2Tag.h"
+#include "Scaleform_GFx_ShapeDataBase.h"
 
 // @f4 0x142137050
 namespace f4m_142137050 {
@@ -113,11 +117,14 @@ void ConstShapeWithStyles::SetBoundsLocal(const Render::Rect<float>& r)
 }   // namespace f4m_142137100
 
 // @f4 0x142137130
-namespace f4m_142137130 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142137130() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142137130
+void ShapeDataBase::SetBoundsLocal(Scaleform::Render::Rect<float> const&)
+{
 }
-}   // namespace f4m_142137130
+}
+}
 
 // @f4 0x142137140
 namespace f4m_142137140 {
@@ -292,11 +299,14 @@ void GFx::ConstShapeWithStyles::SetRectBoundsLocal(const Render::Rect<float>& r)
 }   // namespace f4m_142137200
 
 // @f4 0x142137230
-namespace f4m_142137230 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142137230() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142137230
+void ShapeDataBase::SetRectBoundsLocal(Scaleform::Render::Rect<float> const&)
+{
 }
-}   // namespace f4m_142137230
+}
+}
 
 // @f4 0x142137240
 namespace f4m_142137240 {
@@ -509,21 +519,25 @@ void SpriteDef::SetScale9Grid(const Render::Rect<float>& r)
 }   // namespace f4m_1421372f0
 
 // @f4 0x1421373d0
-namespace f4m_1421373d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421373d0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421373d0
+void ExecuteTag::Trace(const char*)
+{
 }
-}   // namespace f4m_1421373d0
+}
+}
 
 // @f4 0x1421373e0
-namespace f4m_1421373e0 {
-void FUN_142317770(void*, void*, unsigned char);
-
-void FUN_1421373e0(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421373e0
+void PlaceObject2Tag::Trace(const char* str)
 {
-    FUN_142317770(apArg1, apArg2, 6);
+    TraceBase(str, 6);
 }
-}   // namespace f4m_1421373e0
+}
+}
 
 // @f4 0x1421373f0
 namespace f4m_1421373f0 {
@@ -536,14 +550,15 @@ void FUN_1421373f0(void* apArg1, void* apArg2)
 }   // namespace f4m_1421373f0
 
 // @f4 0x142137400
-namespace f4m_142137400 {
-void FUN_1423181e0(void*, void*, unsigned char);
-
-void FUN_142137400(void* apArg1, void* apArg2)
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142137400
+void PlaceObject2Tag::Unpack(GFxPlaceObjectBase::UnpackedData& data)
 {
-    FUN_1423181e0(apArg1, apArg2, 6);
+    UnpackBase(data, 6);
 }
-}   // namespace f4m_142137400
+}
+}
 
 // @f4 0x142137410
 namespace f4m_142137410 {

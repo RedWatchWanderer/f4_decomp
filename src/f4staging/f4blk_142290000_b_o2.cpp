@@ -2,13 +2,19 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_Text_DocView.h"
 
 // @f4 0x14229b4a0
-namespace f4m_14229b4a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14229b4a0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14229b4a0
+void DocView::DocumentListener::View_OnChanged(DocView&)
+{
 }
-}   // namespace f4m_14229b4a0
+}
+}
+}
 
 // @f4 0x14229b4b0
 namespace f4m_14229b4b0 {
@@ -78,11 +84,16 @@ void Scaleform::GFx::TextField::TextDocumentListener::View_OnChanged(Scaleform::
 }   // namespace f4m_14229b4b0
 
 // @f4 0x14229b4d0
-namespace f4m_14229b4d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14229b4d0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14229b4d0
+void DocView::DocumentListener::View_OnHScroll(DocView&, unsigned int newScroll)
+{
 }
-}   // namespace f4m_14229b4d0
+}
+}
+}
 
 // @f4 0x14229b4e0
 namespace f4m_14229b4e0 {
@@ -143,20 +154,29 @@ void FUN_14229b4e0(uint8_t* base)
 }   // namespace f4m_14229b4e0
 
 // @f4 0x14229b520
-namespace f4m_14229b520 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14229b520()
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14229b520
+bool DocView::DocumentListener::View_OnLineFormat(DocView&, DocView::LineFormatDesc&)
 {
     return false;
 }
-}   // namespace f4m_14229b520
+}
+}
+}
 
 // @f4 0x14229b670
-namespace f4m_14229b670 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14229b670() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14229b670
+void DocView::DocumentListener::View_OnMaxScrollChanged(DocView&)
+{
 }
-}   // namespace f4m_14229b670
+}
+}
+}
 
 // @f4 0x14229b680
 namespace f4m_14229b680 {
@@ -217,11 +237,16 @@ void FUN_14229b680(uint8_t* base)
 }   // namespace f4m_14229b680
 
 // @f4 0x14229b6c0
-namespace f4m_14229b6c0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14229b6c0() {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14229b6c0
+void DocView::DocumentListener::View_OnVScroll(DocView&, unsigned int newScroll)
+{
 }
-}   // namespace f4m_14229b6c0
+}
+}
+}
 
 // @f4 0x14229b6d0
 namespace f4m_14229b6d0 {
@@ -282,13 +307,19 @@ void FUN_14229b6d0(uint8_t* base)
 }   // namespace f4m_14229b6d0
 
 // @f4 0x14229b710
-namespace f4m_14229b710 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_14229b710()
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14229b710
+bool DocView::DocumentListener::View_PrepareBidiText(
+    DocView&, const wchar_t* paraText, unsigned __int64 textLen, wchar_t* newParaText, unsigned int* indexMap,
+    bool* mirroredBits)
 {
     return false;
 }
-}   // namespace f4m_14229b710
+}
+}
+}
 
 // @f4 0x14229bb50
 namespace f4m_14229bb50 {

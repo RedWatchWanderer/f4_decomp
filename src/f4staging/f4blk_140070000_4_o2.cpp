@@ -624,28 +624,49 @@ EnchantmentItem* ConcreteFormFactory<EnchantmentItem, static_cast<ENUM_FORM_ID>(
 
 // @f4 0x140074ae0
 namespace f4m_140074ae0 {
-class EnchantmentItem {
-public:
-    virtual ~EnchantmentItem();
-    uint32_t FUN_140074ae0() const;
-    uint32_t FUN_140074b30() const;
-    const void* GetEmbeddedData() const;
+struct MagicSystem {
+    enum CastingType : int {
+        CONSTANT_EFFECT = 0,
+        FIRE_AND_FORGET = 1,
+        CONCENTRATION = 2,
+        CASTING_COUNT = 3,
+    };
 };
 
-// src: RTTI for EnchantmentItem; reads the corresponding stored parameter.
-uint32_t EnchantmentItem::FUN_140074ae0() const
+class EnchantmentItem {
+public:
+    virtual MagicSystem::CastingType GetCastingType() const;
+
+    char pad08[0xC8];
+    struct Data {
+        char pad00[0x8];
+        MagicSystem::CastingType eCastingType; // 0x08
+        char pad0C[0x24];
+    }; // 0x30
+    Data data; // 0xD0
+};
+
+// src: PC_PDB_2019 0x140074ae0
+MagicSystem::CastingType EnchantmentItem::GetCastingType() const
 {
-    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0xd8);
+    return this->data.eCastingType;
 }
 }   // namespace f4m_140074ae0
 
 // @f4 0x140074af0
 namespace f4m_140074af0 {
-class EnchantmentItem;
+enum CHUNK_ID : int;
 
-unsigned int FUN_140074af0(const EnchantmentItem*)
+class EnchantmentItem {
+protected:
+    // src: PC_PDB_2019 0x140074af0
+    virtual CHUNK_ID GetChunkID();
+};
+
+// src: PC_PDB_2019 0x140074af0
+CHUNK_ID EnchantmentItem::GetChunkID()
 {
-    return 0x54494e45u;
+    return (CHUNK_ID)0x54494E45u;
 }
 }   // namespace f4m_140074af0
 
@@ -683,9 +704,14 @@ const void* EnchantmentItem::GetEmbeddedData() const
 
 // @f4 0x140074b20
 namespace f4m_140074b20 {
-class EnchantmentItem;
+class EnchantmentItem {
+protected:
+    // src: PC_PDB_2019 0x140074b20
+    virtual unsigned __int64 GetDataSize() const;
+};
 
-unsigned int FUN_140074b20(const EnchantmentItem*)
+// src: PC_PDB_2019 0x140074b20
+unsigned __int64 EnchantmentItem::GetDataSize() const
 {
     return 0x30u;
 }
@@ -693,18 +719,34 @@ unsigned int FUN_140074b20(const EnchantmentItem*)
 
 // @f4 0x140074b30
 namespace f4m_140074b30 {
-class EnchantmentItem {
-public:
-    virtual ~EnchantmentItem();
-    uint32_t FUN_140074ae0() const;
-    uint32_t FUN_140074b30() const;
-    const void* GetEmbeddedData() const;
+struct MagicSystem {
+    enum Delivery : int {
+        SELF = 0,
+        TOUCH = 1,
+        AIMED = 2,
+        TARGET_ACTOR = 3,
+        TARGET_LOCATION = 4,
+        DELIVERY_COUNT = 5,
+    };
 };
 
-// src: RTTI for EnchantmentItem; reads the corresponding stored parameter.
-uint32_t EnchantmentItem::FUN_140074b30() const
+class EnchantmentItem {
+public:
+    virtual MagicSystem::Delivery GetDelivery() const;
+
+    char pad08[0xC8];
+    struct Data {
+        char pad00[0x10];
+        MagicSystem::Delivery eDelivery; // 0x10
+        char pad14[0x1C];
+    }; // 0x30
+    Data data; // 0xD0
+};
+
+// src: PC_PDB_2019 0x140074b30
+MagicSystem::Delivery EnchantmentItem::GetDelivery() const
 {
-    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0xe0);
+    return this->data.eDelivery;
 }
 }   // namespace f4m_140074b30
 
@@ -810,56 +852,118 @@ OBJECT_TYPE GetEnchantmentItemFactoryObjectType(const IFormFactory*)
 
 // @f4 0x140074bb0
 namespace f4m_140074bb0 {
-class EnchantmentItem
-{
-public:
-    enum class SpellType : int32_t;
-    SpellType FUN_140074bb0() const;
-
-private:
-    struct Data
-    {
-        int32_t costOverride;
-        uint32_t flags;
-        int32_t castingType;
-        int32_t chargeOverride;
-        int32_t delivery;
-        SpellType spellType;
+struct MagicSystem {
+    enum SpellType : int {
+        SPELL = 0,
+        DISEASE = 1,
+        POWER = 2,
+        LESSER_POWER = 3,
+        ABILITY = 4,
+        POISON = 5,
+        ENCHANTMENT = 6,
+        POTION = 7,
+        WORTCRAFT = 8,
+        LEVELED_SPELL = 9,
+        ADDICTION = 10,
+        VOICE_POWER = 11,
+        STAFF_ENCHANTMENT = 12,
+        SCROLL = 13,
+        SPELL_TYPE_COUNT = 14,
     };
 };
 
-EnchantmentItem::SpellType EnchantmentItem::FUN_140074bb0() const
+class EnchantmentItem {
+public:
+    virtual MagicSystem::SpellType GetSpellType() const;
+
+    char pad08[0xC8];
+    struct Data {
+        int iCostOverride; // 0x00
+        unsigned int iFlags; // 0x04
+        int eCastingType; // 0x08
+        int iChargeOverride; // 0x0C
+        int eDelivery; // 0x10
+        MagicSystem::SpellType eSpellType; // 0x14
+        char pad18[0x18];
+    }; // 0x30
+    Data data; // 0xD0
+};
+
+// src: PC_PDB_2019 0x140074bb0
+MagicSystem::SpellType EnchantmentItem::GetSpellType() const
 {
-    const uint8_t* record = reinterpret_cast<const uint8_t*>(this);
-    const Data* data = reinterpret_cast<const Data*>(record + 0xD0);
-    return data->spellType;
+    return this->data.eSpellType;
 }
 }   // namespace f4m_140074bb0
 
 // @f4 0x140074bc0
 namespace f4m_140074bc0 {
-struct C {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-    int f10;
-    int f14;
-    int f18;
-    __int64 f20;
-    __int64 f28;
+class EnchantmentItem;
+class BGSListForm;
+
+struct MagicSystem {
+    enum CastingType : int {
+        CONSTANT_EFFECT = 0,
+        FIRE_AND_FORGET = 1,
+        CONCENTRATION = 2,
+        CASTING_COUNT = 3,
+    };
+    enum Delivery : int {
+        SELF = 0,
+        TOUCH = 1,
+        AIMED = 2,
+        TARGET_ACTOR = 3,
+        TARGET_LOCATION = 4,
+        DELIVERY_COUNT = 5,
+    };
+    enum SpellType : int {
+        SPELL = 0,
+        DISEASE = 1,
+        POWER = 2,
+        LESSER_POWER = 3,
+        ABILITY = 4,
+        POISON = 5,
+        ENCHANTMENT = 6,
+        POTION = 7,
+        WORTCRAFT = 8,
+        LEVELED_SPELL = 9,
+        ADDICTION = 10,
+        VOICE_POWER = 11,
+        STAFF_ENCHANTMENT = 12,
+        SCROLL = 13,
+        SPELL_TYPE_COUNT = 14,
+    };
 };
 
-void FUN_140074bc0(C* self) {
-    self->f0 = -1;
-    self->fc = -1;
-    self->f14 = 6;
-    self->f8 = 3;
-    self->f10 = 5;
-    self->f4 = 0;
-    self->f18 = 0;
-    self->f20 = 0;
-    self->f28 = 0;
+struct EnchantmentItem {
+    struct Data {
+        int iCostOverride; // 0x00
+        unsigned int iFlags; // 0x04
+        MagicSystem::CastingType eCastingType; // 0x08
+        int iChargeOverride; // 0x0C
+        MagicSystem::Delivery eDelivery; // 0x10
+        MagicSystem::SpellType eSpellType; // 0x14
+        float fChargeTime; // 0x18
+        char pad1C[0x4];
+        EnchantmentItem* pBaseEnchantment; // 0x20
+        BGSListForm* pWornRestrictions; // 0x28
+
+        void Initialize();
+    };
+};
+
+// src: PC_PDB_2019 0x140074bc0
+void EnchantmentItem::Data::Initialize()
+{
+    this->iCostOverride = -1;
+    this->iChargeOverride = -1;
+    this->eSpellType = MagicSystem::SpellType::ENCHANTMENT;
+    this->eCastingType = MagicSystem::CastingType::CASTING_COUNT;
+    this->eDelivery = MagicSystem::Delivery::DELIVERY_COUNT;
+    this->iFlags = 0;
+    this->fChargeTime = 0.0f;
+    this->pBaseEnchantment = 0;
+    this->pWornRestrictions = 0;
 }
 }   // namespace f4m_140074bc0
 
@@ -878,8 +982,13 @@ bool HasArchetypeCategory(const EffectSetting* setting)
 
 // @f4 0x140074c30
 namespace f4m_140074c30 {
-// Always false (a trivial override).
-bool FUN_140074c30()
+class MagicItem {
+public:
+    virtual bool IsMedicine() const;
+};
+
+// src: PC_PDB_2019 0x140074c30
+bool MagicItem::IsMedicine() const
 {
     return false;
 }
@@ -887,27 +996,18 @@ bool FUN_140074c30()
 
 // @f4 0x140074c40
 namespace f4m_140074c40 {
-// FUN_140074c40: 24 bytes.
-// Read it with `python3 f4check.py --disasm 0x140074c40` (from your own executable),
-// write it below, then check with `python3 f4check.py starter.cpp --pack .`
-
-// The object is an EnchantmentItem (src: RTTI); only its vtable pointer is modelled,
-// the shared headers do not define the class yet.
-struct EnchantmentItem;
-
-struct EnchantmentItemVTable
+class MagicItem
 {
-    int (*entries[104])(EnchantmentItem*);
+public:
+    virtual bool IsPoison() const;
 };
 
-struct EnchantmentItem
+// src: PC_PDB_2019 0x140074c40
+bool MagicItem::IsPoison() const
 {
-    EnchantmentItemVTable* vtable;
-};
-
-bool FUN_140074c40(EnchantmentItem* item)
-{
-    return item->vtable->entries[103](item) == 5;
+    typedef int (*Fn)(const MagicItem*);
+    Fn* vtbl = *(Fn**)this;
+    return vtbl[103](this) == 5;
 }
 }   // namespace f4m_140074c40
 
@@ -1159,8 +1259,17 @@ bool HasZeroMagicItemModes(const MagicItem* item)
 
 // @f4 0x140074ce0
 namespace f4m_140074ce0 {
-// Does nothing (an empty override or callback).
-void FUN_140074ce0()
+class TESFile;
+enum CHUNK_ID : int;
+
+class MagicItem {
+protected:
+    // src: PC_PDB_2019 0x140074ce0
+    virtual void LoadMagicItemChunk(TESFile* /*apFile*/, CHUNK_ID /*aeChunkID*/);
+};
+
+// src: PC_PDB_2019 0x140074ce0
+void MagicItem::LoadMagicItemChunk(TESFile* /*apFile*/, CHUNK_ID /*aeChunkID*/)
 {
 }
 }   // namespace f4m_140074ce0
@@ -1183,8 +1292,27 @@ void EnchantmentItemPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, u
 
 // @f4 0x140074d90
 namespace f4m_140074d90 {
-extern "C" void* FUN_14006b1f0();
-void* FUN_140074d90() { void* p = FUN_14006b1f0(); return *(void**)((char*)p + 0xb8); }
+class ActorValueInfo;
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char pad00[0xb8];
+    ActorValueInfo* pENCHANTING;
+
+    static const ActorValueInfo& QENCHANTING();
+};
+
+// src: PC_PDB_2019 0x140074d90
+const ActorValueInfo& ActorValue::QENCHANTING()
+{
+    return *BSTSingletonImplicit<ActorValue>::QInstance().pENCHANTING;
+}
 }   // namespace f4m_140074d90
 
 // @f4 0x140074e10

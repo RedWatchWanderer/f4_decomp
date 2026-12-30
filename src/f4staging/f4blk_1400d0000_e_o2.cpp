@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "MapMarkerData.h"
+#include "MultiBoundMarkerData.h"
+#include "NiPoint3.h"
 
 // @f4 0x1400de070
 namespace f4m_1400de070 {
@@ -387,20 +390,13 @@ void FUN_1400de9e0(__int64 a0)
 }   // namespace f4m_1400de9e0
 
 // @f4 0x1400dea40
-namespace f4m_1400dea40 {
-struct Self1400dea40 {
-    void* f000; void* f008;
-    unsigned char value;
-};
-
-// src: reasoned - low bit of the byte at 0x10
-bool FUN_1400dea40(Self1400dea40* self)
+// src: PC_PDB_2019 0x1400dea40
+bool MapMarkerData::GetVisible() const
 {
-    if (self->value & 1)
+    if (cFlags & 1)
         return true;
     return false;
 }
-}   // namespace f4m_1400dea40
 
 // @f4 0x1400dea50
 namespace f4m_1400dea50 {
@@ -685,29 +681,20 @@ bool FUN_1400dedc0(void* object, void* object2)
 }   // namespace f4m_1400dedc0
 
 // @f4 0x1400dee50
-namespace f4m_1400dee50 {
-struct Point1400dee50 {
-    float x;
-    float y;
-    float z;
-};
-
-// Copies the point when there is one.
-void FUN_1400dee50(Point1400dee50* destination, const Point1400dee50* source)
+// src: PC_PDB_2019 0x1400dee50
+void MultiBoundMarkerData::Copy(MultiBoundMarkerData* apCopy)
 {
-    if (source) {
-        destination->x = source->x;
-        destination->y = source->y;
-        destination->z = source->z;
+    if (apCopy) {
+        HalfExtents.x = apCopy->HalfExtents.x;
+        HalfExtents.y = apCopy->HalfExtents.y;
+        HalfExtents.z = apCopy->HalfExtents.z;
     }
 }
-}   // namespace f4m_1400dee50
 
 // @f4 0x1400deeb0
-namespace f4m_1400deeb0 {
-// Returns zero.
-int FUN_1400deeb0()
+// src: PC_PDB_2019 0x1400deeb0
+NiNode* MultiBoundMarkerData::DrawMultiBound(MultiBoundMarkerData* apBound)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1400deeb0
+

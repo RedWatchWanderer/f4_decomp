@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_DisplayObjContainer.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_Sprite.h"
 
 // @f4 0x14226d1a0
 namespace f4m_14226d1a0 {
@@ -1252,28 +1255,23 @@ void Scaleform::GFx::Sprite::SetIMECandidateListFont(FontHandle* pfontHandle) {
 }   // namespace f4m_14226d820
 
 // @f4 0x14226da00
-namespace f4m_14226da00 {
-struct Object_14226da00
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14226da00
+void Sprite::SetLoadedSeparately(bool v)
 {
-    uint8_t unk00[0x138];
-    uint8_t flags;
-};
-
-void FUN_142208a60(Object_14226da00* object, uint8_t value);
-
-void FUN_14226da00(Object_14226da00* object, uint8_t enable)
-{
-    uint32_t flags = object->flags;
-    if (enable)
+    uint32_t flags = Flags;
+    if (v)
         flags |= 0x10;
     else
         flags &= 0xffffffef;
-    object->flags = (uint8_t)flags;
+    Flags = (uint8_t)flags;
 
-    if (enable)
-        FUN_142208a60(object, 0);
+    if (v)
+        AssignRootNode(false);
 }
-}   // namespace f4m_14226da00
+}
+}
 
 // @f4 0x14226da30
 namespace f4m_14226da30 {
@@ -1383,18 +1381,15 @@ void FUN_14226daf0(int64_t argument1,uint32_t argument2,uint32_t argument3)
 }   // namespace f4m_14226daf0
 
 // @f4 0x14226db20
-namespace f4m_14226db20 {
-struct FlagsObject_14226db20
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14226db20
+void DisplayObjectBase::SetSpriteFlag()
 {
-    uint8_t unk00[0x6a];
-    uint16_t flags;      
-};
-
-void FUN_14226db20(FlagsObject_14226db20* object)
-{
-    object->flags |= 0x400;
+    Flags |= 0x400;
 }
-}   // namespace f4m_14226db20
+}
+}
 
 // @f4 0x14226db30
 namespace f4m_14226db30 {

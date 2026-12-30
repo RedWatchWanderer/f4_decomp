@@ -4,6 +4,9 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "ArrayOfTuplesImplementation.h"
+#include "RealArrayView.h"
+#include "VecArrayImplementation.h"
 
 // @f4 0x1417d7020
 namespace f4m_1417d7020 {
@@ -52,67 +55,46 @@ void FUN_1417d7020(Object* apArg1)
 }   // namespace f4m_1417d7020
 
 // @f4 0x1417d7030
-namespace f4m_1417d7030 {
-class VecArrayImplementation;
-
-void FUN_1417d7030(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7030
+void VecArrayImplementation::setAll(signed char const*, int n)
 {
 }
-}   // namespace f4m_1417d7030
 
 // @f4 0x1417d7040
-namespace f4m_1417d7040 {
-class VecArrayImplementation;
-
-void FUN_1417d7040(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7040
+void VecArrayImplementation::setAll(const char*, int n)
 {
 }
-}   // namespace f4m_1417d7040
 
 // @f4 0x1417d7050
-namespace f4m_1417d7050 {
-class VecArrayImplementation;
-
-void FUN_1417d7050(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7050
+void VecArrayImplementation::setAll(const unsigned char*, int n)
 {
 }
-}   // namespace f4m_1417d7050
 
 // @f4 0x1417d7060
-namespace f4m_1417d7060 {
-class VecArrayImplementation;
-
-void FUN_1417d7060(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7060
+void VecArrayImplementation::setAll(const short*, int n)
 {
 }
-}   // namespace f4m_1417d7060
 
 // @f4 0x1417d7070
-namespace f4m_1417d7070 {
-class VecArrayImplementation;
-
-void FUN_1417d7070(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7070
+void VecArrayImplementation::setAll(const unsigned short*, int n)
 {
 }
-}   // namespace f4m_1417d7070
 
 // @f4 0x1417d7080
-namespace f4m_1417d7080 {
-class VecArrayImplementation;
-
-void FUN_1417d7080(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7080
+void VecArrayImplementation::setAll(const int*, int n)
 {
 }
-}   // namespace f4m_1417d7080
 
 // @f4 0x1417d7090
-namespace f4m_1417d7090 {
-class VecArrayImplementation;
-
-void FUN_1417d7090(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7090
+void VecArrayImplementation::setAll(const unsigned int*, int n)
 {
 }
-}   // namespace f4m_1417d7090
 
 // @f4 0x1417d70a0
 namespace f4m_1417d70a0 {
@@ -180,40 +162,28 @@ void VecArrayImplementation::setAll(const float* data, int size)
 }   // namespace f4m_1417d70a0
 
 // @f4 0x1417d7150
-namespace f4m_1417d7150 {
-class VecArrayImplementation;
-
-void FUN_1417d7150(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7150
+void VecArrayImplementation::setAll(const hkBool*, int n)
 {
 }
-}   // namespace f4m_1417d7150
 
 // @f4 0x1417d7160
-namespace f4m_1417d7160 {
-class VecArrayImplementation;
-
-void FUN_1417d7160(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7160
+void VecArrayImplementation::setAll(const hkHalf*, int n)
 {
 }
-}   // namespace f4m_1417d7160
 
 // @f4 0x1417d7170
-namespace f4m_1417d7170 {
-class VecArrayImplementation;
-
-void FUN_1417d7170(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7170
+void VecArrayImplementation::setAll(const __int64*, int n)
 {
 }
-}   // namespace f4m_1417d7170
 
 // @f4 0x1417d7180
-namespace f4m_1417d7180 {
-class VecArrayImplementation;
-
-void FUN_1417d7180(VecArrayImplementation*)
+// src: PC_PDB_2019 0x1417d7180
+void VecArrayImplementation::setAll(const unsigned __int64*, int n)
 {
 }
-}   // namespace f4m_1417d7180
 
 // @f4 0x1417d7190
 namespace f4m_1417d7190 {
@@ -1890,13 +1860,10 @@ void* FUN_1417d7d70(const View_1417d7d70* view, int index)
 }   // namespace f4m_1417d7d70
 
 // @f4 0x1417d7d90
-namespace f4m_1417d7d90 {
-class RealArrayView;
-
-void FUN_1417d7d90(RealArrayView*)
+// src: PC_PDB_2019 0x1417d7d90
+void RealArrayView::setSize(int)
 {
 }
-}   // namespace f4m_1417d7d90
 
 // @f4 0x1417d7da0
 namespace f4m_1417d7da0 {
@@ -2073,12 +2040,10 @@ void VecArrayImplementation::setSize(int n)
 }   // namespace f4m_1417d7f10
 
 // @f4 0x1417d7fb0
-namespace f4m_1417d7fb0 {
-// Does nothing (an empty override or callback).
-void FUN_1417d7fb0()
+// src: PC_PDB_2019 0x1417d7fb0
+void ArrayOfTuplesImplementation::View::setSize(int n)
 {
 }
-}   // namespace f4m_1417d7fb0
 
 // @f4 0x1417d7fc0
 namespace f4m_1417d7fc0 {

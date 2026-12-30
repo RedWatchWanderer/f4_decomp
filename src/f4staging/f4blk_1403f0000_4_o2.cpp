@@ -831,14 +831,29 @@ bool TESObjectREFR::GetCanHaveOwner() const
 
 // @f4 0x1403f4c10
 namespace f4m_1403f4c10 {
-class TESFileArray;
-void FUN_1403f4c10(TESForm* form, bool enabled)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    char pad08[0x8];
+    unsigned int iFormFlags;   // 0x10
+};
+
+class TESObjectREFR : public TESForm
+{
+public:
+    void SetTargeted(bool abVal);
+};
+
+// src: PC_PDB_2019 0x1403f4c10
+void TESObjectREFR::SetTargeted(bool abVal)
 {
     const uint32_t mask = 1u << 18;
-    if (enabled)
-        form->iFormFlags |= mask;
+    if (abVal)
+        iFormFlags |= mask;
     else
-        form->iFormFlags &= ~mask;
+        iFormFlags &= ~mask;
 }
 }   // namespace f4m_1403f4c10
 

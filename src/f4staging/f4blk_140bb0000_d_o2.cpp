@@ -2,17 +2,18 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "Main.h"
+#include "StartMenuBase.h"
 
 // @f4 0x140bbd0e0
-namespace f4m_140bbd0e0 {
-extern void* DAT_145aa4278;
-void FUN_140d3b5c0(void*);
+class Main;
+extern Main* DAT_145aa4278;   // appMain
 
-void FUN_140bbd0e0()
+// src: PC_PDB_2019 0x140bbd0e0
+void StartMenuBase::QuitToDesktop()
 {
-    FUN_140d3b5c0(DAT_145aa4278);
+    DAT_145aa4278->RequestQuitGame();
 }
-}   // namespace f4m_140bbd0e0
 
 // @f4 0x140bbd100
 namespace f4m_140bbd100 {

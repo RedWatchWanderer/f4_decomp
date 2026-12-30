@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSGraphics_Renderer.h"
+#include "NiTexture.h"
 
 // @f4 0x141ba5050
 namespace f4m_141ba5050 {
@@ -221,58 +223,45 @@ Texture_141ba5220* FUN_141ba5220(void* source, uint8_t flag)
 }   // namespace f4m_141ba5220
 
 // @f4 0x141ba5300
-namespace f4m_141ba5300 {
-class NiTexture;
-
-int FUN_141ba5300(const NiTexture*)
+// src: PC_PDB_2019 0x141ba5300
+BSTextureArray::Texture* NiTexture::IsBSTextureArray()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141ba5300
 
 // @f4 0x141ba5310
-namespace f4m_141ba5310 {
-extern char DAT_1461e0900;
+namespace BSGraphics {
+class Renderer;
+}
 
-void* FUN_141d0f680(void* table, void* key);
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
 
-struct Object_141ba5310 {
-    char unk00[0x38];
-    void* key;  // 38
-};
-
-// src: reasoned; FUN_141d0f680 in the global table for the object key, or null without a key. Name unknown.
-void* FUN_141ba5310(const Object_141ba5310* object)
+// src: PC_PDB_2019 0x141ba5310
+unsigned int NiTexture::GetMemorySize() const
 {
-    void* key = object->key;
+    BSGraphics::Texture* key = pRendererTexture;
     if (key) {
-        return FUN_141d0f680(&DAT_1461e0900, key);
+        return DAT_1461e0900.GetTextureDataSize(key);
     }
     return 0;
 }
-}   // namespace f4m_141ba5310
 
 // @f4 0x141ba5330
-namespace f4m_141ba5330 {
-extern char DAT_1461e0900;
+namespace BSGraphics {
+class Renderer;
+}
 
-void* FUN_141d0f7e0(void* table, void* key);
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
 
-struct Object_141ba5330 {
-    char unk00[0x38];
-    void* key;  // 38
-};
-
-// src: reasoned; FUN_141d0f7e0 in the global table for the object key, or null without a key. Name unknown.
-void* FUN_141ba5330(const Object_141ba5330* object)
+// src: PC_PDB_2019 0x141ba5330
+unsigned int NiTexture::GetTotalSize() const
 {
-    void* key = object->key;
+    BSGraphics::Texture* key = pRendererTexture;
     if (key) {
-        return FUN_141d0f7e0(&DAT_1461e0900, key);
+        return DAT_1461e0900.GetTextureTotalSize(key);
     }
     return 0;
 }
-}   // namespace f4m_141ba5330
 
 // @f4 0x141ba5350
 namespace f4m_141ba5350 {

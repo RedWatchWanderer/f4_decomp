@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "BSPathingActorAttributes.h"
+#include "PathingCoverLocation.h"
+#include "PathingRequestCover.h"
 
 // @f4 0x140791070
 namespace f4m_140791070 {
@@ -249,31 +252,19 @@ void FUN_1407912f0(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_1407912f0
 
 // @f4 0x140791400
-namespace f4m_140791400 {
-struct FilterParams_140791400
+// src: PC_PDB_2019 0x140791400
+void PathingCoverLocation::SetCoverData(
+    unsigned short aiCoverVal, unsigned short aiStandVal, unsigned short aiCrouchVal, bool abLeftOpen, bool abRightOpen,
+    unsigned char acEdge)
 {
-    uint8_t unk00[0x5c];
-    uint8_t value;          
-    uint8_t atLeastMin;     
-    uint8_t aboveMax;       
-    uint8_t flag5f;          
-    uint8_t flag60;          
-    uint8_t flag61;          
-    uint8_t flag62;          
-};
-
-void FUN_140791400(FilterParams_140791400* params, uint16_t value, uint16_t minValue, uint16_t maxValue,
-                   uint8_t flag5f, uint8_t flag60, uint8_t flag61)
-{
-    params->value = (uint8_t)value;
-    params->flag62 = 0;
-    params->atLeastMin = value >= minValue;
-    params->aboveMax = value > maxValue;
-    params->flag5f = flag5f;
-    params->flag60 = flag60;
-    params->flag61 = flag61;
+    cCoverHeight = (uint8_t)aiCoverVal;
+    cState = 0;
+    bStandCover = aiCoverVal >= aiStandVal;
+    bHigherThanCrouch = aiCoverVal > aiCrouchVal;
+    bLeftEdgeOpen = abLeftOpen;
+    bRightEdgeOpen = abRightOpen;
+    cEdge = acEdge;
 }
-}   // namespace f4m_140791400
 
 // @f4 0x140791440
 namespace f4m_140791440 {
@@ -828,27 +819,14 @@ void FUN_140791dd0(__int64 a0)
 }   // namespace f4m_140791dd0
 
 // @f4 0x140791de0
-namespace f4m_140791de0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140791de0
+void BSPathingActorAttributes::SetBipedShape(float afRadius, float afHeight)
 {
-	float f0;
-	float f4;
-	char pad08[0x10];
-	unsigned int u18;
-};
-
-
-
-void FUN_140791de0(Object* apThis, float afArg1, float afArg2)
-{
-	apThis->u18 = apThis->u18 & 0xfffffffd;
-	apThis->u18 = apThis->u18 | 1;
-	apThis->f0 = afArg1;
-	apThis->f4 = afArg2;
+    uiData = uiData & 0xfffffffd;
+    uiData = uiData | 1;
+    fRadius = afRadius;
+    fHeight = afHeight;
 }
-}   // namespace f4m_140791de0
 
 // @f4 0x140791e00
 namespace f4m_140791e00 {
@@ -869,34 +847,25 @@ void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
 }   // namespace f4m_140791e10
 
 // @f4 0x140791e30
-namespace f4m_140791e30 {
-struct Obj {
-    char m_pad[0x15e];
-    unsigned char m_value;
-};
-
-void FUN_140791e30(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140791e30
+// src: PC_PDB_2019 0x140791e30
+void PathingRequestCover::SetFindBehindTarget(bool abValue)
+{
+    bFindBehindTarget = abValue;
+}
 
 // @f4 0x140791e40
-namespace f4m_140791e40 {
-struct Obj {
-    char m_pad[0x15d];
-    unsigned char m_value;
-};
-
-void FUN_140791e40(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140791e40
+// src: PC_PDB_2019 0x140791e40
+void PathingRequestCover::SetFindBothSides(bool abValue)
+{
+    bFindBothSides = abValue;
+}
 
 // @f4 0x140791e50
-namespace f4m_140791e50 {
-struct Obj {
-    char m_pad[0x161];
-    unsigned char m_value;
-};
-
-void FUN_140791e50(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140791e50
+// src: PC_PDB_2019 0x140791e50
+void PathingRequestCover::SetHideCover(bool abValue)
+{
+    bHideCover = abValue;
+}
 
 // @f4 0x140791e60
 namespace f4m_140791e60 {
@@ -915,34 +884,25 @@ void FUN_140791e70(void* self, float value)
 }   // namespace f4m_140791e70
 
 // @f4 0x140791e80
-namespace f4m_140791e80 {
-struct Obj {
-    char m_pad[0x158];
-    int m_value;
-};
-
-void FUN_140791e80(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_140791e80
+// src: PC_PDB_2019 0x140791e80
+void PathingRequestCover::SetMaxResults(unsigned int aiResults)
+{
+    iMaxResults = aiResults;
+}
 
 // @f4 0x140791e90
-namespace f4m_140791e90 {
-struct Obj {
-    char m_pad[0x160];
-    unsigned char m_value;
-};
-
-void FUN_140791e90(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140791e90
+// src: PC_PDB_2019 0x140791e90
+void PathingRequestCover::SetSortDistanceFromTarget(bool abValue)
+{
+    bSortDistanceFromTarget = abValue;
+}
 
 // @f4 0x140791ea0
-namespace f4m_140791ea0 {
-struct Obj {
-    char m_pad[0x15f];
-    unsigned char m_value;
-};
-
-void FUN_140791ea0(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_140791ea0
+// src: PC_PDB_2019 0x140791ea0
+void PathingRequestCover::SetSortFarthestFirst(bool abValue)
+{
+    bSortFarthestFirst = abValue;
+}
 
 // @f4 0x140791eb0
 namespace f4m_140791eb0 {

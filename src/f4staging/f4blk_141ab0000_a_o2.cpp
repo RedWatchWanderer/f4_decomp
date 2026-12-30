@@ -3,29 +3,19 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "hkSubString.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
 // @f4 0x141aba010
-namespace f4m_141aba010 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141aba010
+void hkSubString::empty()
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-
-int FUN_141aba010(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    return 0;
+    m_start = NULL;
+    m_end = NULL;
 }
-}   // namespace f4m_141aba010
 
 // @f4 0x141aba020
 namespace f4m_141aba020 {

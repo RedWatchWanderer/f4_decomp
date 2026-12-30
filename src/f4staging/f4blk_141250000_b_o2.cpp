@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "Console.h"
 
 // @f4 0x14125b370
 namespace f4m_14125b370 {
@@ -123,14 +124,14 @@ void FUN_14125bb30(const uint32_t* commandId)
 }   // namespace f4m_14125bb30
 
 // @f4 0x14125bc80
-namespace f4m_14125bc80 {
-extern void* DAT_145adb408;
+class Console;
+extern TESQuest* DAT_145adb408;   // Console::pScopeQuest
 
-void FUN_14125bc80(void* rcx)
+// src: PC_PDB_2019 0x14125bc80
+void Console::SetScopeQuest(TESQuest* apQuest)
 {
-    DAT_145adb408 = rcx;
+    DAT_145adb408 = apQuest;
 }
-}   // namespace f4m_14125bc80
 
 // @f4 0x14125bc90
 namespace f4m_14125bc90 {
@@ -240,12 +241,10 @@ extern "C" void FUN_14125bde0()
 }   // namespace f4m_14125bde0
 
 // @f4 0x14125be50
-namespace f4m_14125be50 {
-// Does nothing (an empty override or callback).
-void FUN_14125be50()
+// src: PC_PDB_2019 0x14125be50
+void Console::ToggleOpenConsoleToggles()
 {
 }
-}   // namespace f4m_14125be50
 
 // @f4 0x14125be60
 namespace f4m_14125be60 {

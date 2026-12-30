@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSNavmeshCoverEdge.h"
+#include "MovementTweenerAgentFixedDelta.h"
 
 
 // @f4 0x1424f9020
@@ -277,13 +279,11 @@ void FUN_1424f92d0(void*, MovementAgent* product)
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424f92f0
-namespace f4m_1424f92f0 {
-struct Obj {
-    int m_value;
-};
-
-void FUN_1424f92f0(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_1424f92f0
+// src: PC_PDB_2019 0x1424f92f0
+void MovementTweenerAgentFixedDelta::StateData::Init()
+{
+    fCurrentTime = 0;
+}
 
 // @f4 0x1424f9300
 namespace f4m_1424f9300 {
@@ -1164,15 +1164,13 @@ Pair_1424f9d70* FUN_1424f9d70(Pair_1424f9d70* self, uint16_t l, uint16_t h)
 }   // namespace f4m_1424f9d70
 
 // @f4 0x1424f9e70
-namespace f4m_1424f9e70 {
 extern volatile const float DAT_142c4c1a0;
 
-// src: reasoned - scales input by DAT_142c4c1a0 and truncates to int64
-long long FUN_1424f9e70(float value)
+// src: PC_PDB_2019 0x1424f9e70
+unsigned short BSNavmeshCoverEdge::GetVertexPositionIndex(float afPosition)
 {
-    return (long long)(value * DAT_142c4c1a0);
+    return (long long)(afPosition * DAT_142c4c1a0);
 }
-}   // namespace f4m_1424f9e70
 
 // @f4 0x1424f9e90
 namespace f4m_1424f9e90 {

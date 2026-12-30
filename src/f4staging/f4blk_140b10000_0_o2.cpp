@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "CookingMenu.h"
+#include "ExamineMenu.h"
 
 // @f4 0x140b100c0
 namespace f4m_140b100c0 {
@@ -807,10 +809,9 @@ void CookingMenu::AdvanceMovie(float seconds, uint64_t currentTime) {
 }   // namespace f4m_140b10d60
 
 // @f4 0x140b10db0
-namespace f4m_140b10db0 {
-extern void FUN_140b1c4b0(void* context, unsigned int value);
-void FUN_140b10db0(void* context)
+// src: PC_PDB_2019 0x140b10db0
+void CookingMenu::AttachModToPreview(bool)
 {
-    FUN_140b1c4b0(context, 0);
+    ExamineMenu::AttachModToPreview(false);
 }
-}   // namespace f4m_140b10db0
+

@@ -778,23 +778,31 @@ bool FUN_140c4c840(void* context, ManagedObject* const& object)
 
 // @f4 0x140c4c890
 namespace f4m_140c4c890 {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class ValueModifierEffect
 {
-    const void* vtable;  // 0x00
+public:
+    const void* vftable;  // 0x00
+
+    ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-// Base constructor of the object.
-void FUN_140c8a820(ConstructedObject* object);
+class AbsorbEffect : public ValueModifierEffect
+{
+public:
+    AbsorbEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
 
 extern const char DAT_142d2cd88;
 
-// Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* FUN_140c4c890(ConstructedObject* object)
+// src: PC_PDB_2019 0x140c4c890
+AbsorbEffect::AbsorbEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ValueModifierEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c8a820(object);
-    object->vtable = &DAT_142d2cd88;
-    return object;
+    this->vftable = &DAT_142d2cd88;
 }
 }   // namespace f4m_140c4c890
 
@@ -894,14 +902,26 @@ void AbsorbEffect::ModifyOnStart()
 
 // @f4 0x140c4cad0
 namespace f4m_140c4cad0 {
-extern const uint32_t DAT_142c49190[4];
+class Actor;
 
-void FUN_140c8af50(void* self, void* a, void* b, float c);
-
-void FUN_140c4cad0(void* self, void* a, void* b, float c)
+class ValueModifierEffect
 {
-    FUN_140c8af50(self, a, b, c);
-    FUN_140c8af50(self, b, a, -c);
+protected:
+	virtual void ModifyOnFinish(Actor* apCaster, Actor* apTarget, float afMagnitude);
+};
+
+class AbsorbEffect : public ValueModifierEffect
+{
+protected:
+	// src: PC_PDB_2019 0x140c4cad0
+	virtual void ModifyOnFinish(Actor* apCaster, Actor* apTarget, float afMagnitude) override;
+};
+
+// src: PC_PDB_2019 0x140c4cad0
+void AbsorbEffect::ModifyOnFinish(Actor* apCaster, Actor* apTarget, float afMagnitude)
+{
+	ValueModifierEffect::ModifyOnFinish(apCaster, apTarget, afMagnitude);
+	ValueModifierEffect::ModifyOnFinish(apTarget, apCaster, -afMagnitude);
 }
 }   // namespace f4m_140c4cad0
 
@@ -1109,79 +1129,104 @@ void* ScalarDeletingDestructor(AbsorbEffect* object, unsigned int flags)
 
 // @f4 0x140c4cf60
 namespace f4m_140c4cf60 {
-class AbsorbEffect;
+class BSFixedString;
 
-// src: RTTI (slot 16 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c4cf60(AbsorbEffect* object)
+class ActiveEffect
+{
+public:
+    virtual void HandleEvent(const BSFixedString& /*__formal*/);
+};
+
+// src: PC_PDB_2019 0x140c4cf60
+void ActiveEffect::HandleEvent(const BSFixedString& /*__formal*/)
 {
 }
 }   // namespace f4m_140c4cf60
 
 // @f4 0x140c4cf70
 namespace f4m_140c4cf70 {
-class AbsorbEffect;
+class ActiveEffect
+{
+public:
+    virtual void HandleQueuedStart();
+};
 
-// src: RTTI (slot 18 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c4cf70(AbsorbEffect* object)
+// src: PC_PDB_2019 0x140c4cf70
+void ActiveEffect::HandleQueuedStart()
 {
 }
 }   // namespace f4m_140c4cf70
 
 // @f4 0x140c4cf80
 namespace f4m_140c4cf80 {
-class AbsorbEffect;
+class ActiveEffect
+{
+public:
+    virtual void OnRemove();
+};
 
-// src: RTTI (slot 3 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c4cf80(AbsorbEffect* object)
+// src: PC_PDB_2019 0x140c4cf80
+void ActiveEffect::OnRemove()
 {
 }
 }   // namespace f4m_140c4cf80
 
 // @f4 0x140c4cf90
 namespace f4m_140c4cf90 {
-// FUN_140c4cf90: returns the 32-bit handle at +0x38 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_140c4cf90 {
-    Handle_140c4cf90(uint32_t a_value) : value(a_value) {}
+class Actor;
+template <int N, int M> class BSUntypedPointerHandle {};
+template <class T, class Handle> class BSPointerHandle
+{
+public:
+    BSPointerHandle(uint32_t a_value) : value(a_value) {}
 
     uint32_t value;  // 00
 };
 
-struct Object_140c4cf90 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint32_t handle;  // 38
+class ActiveEffect
+{
+public:
+    char pad00[0x38];
+    uint32_t hCaster;  // 38
 
-    Handle_140c4cf90 FUN_140c4cf90();
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> QCaster() const;
 };
 
-Handle_140c4cf90 Object_140c4cf90::FUN_140c4cf90()
+// src: PC_PDB_2019 0x140c4cf90
+BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActiveEffect::QCaster() const
 {
-    return Handle_140c4cf90(handle);
+    return BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>(this->hCaster);
 }
 }   // namespace f4m_140c4cf90
 
 // @f4 0x140c4cfa0
 namespace f4m_140c4cfa0 {
-class AbsorbEffect;
+class NiPoint3;
 
-// src: RTTI (slot 10 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c4cfa0(AbsorbEffect* object)
+class ActiveEffect
+{
+public:
+    virtual void SetLocation(const NiPoint3& /*__formal*/);
+};
+
+// src: PC_PDB_2019 0x140c4cfa0
+void ActiveEffect::SetLocation(const NiPoint3& /*__formal*/)
 {
 }
 }   // namespace f4m_140c4cfa0
 
 // @f4 0x140c4cfb0
 namespace f4m_140c4cfb0 {
-class AbsorbEffect;
+class NiNode;
 
-// src: RTTI (slot 17 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140c4cfb0(AbsorbEffect* object)
+class ActiveEffect
+{
+public:
+    virtual void SwitchAttachedRoot(NiNode* /*__formal*/, NiNode* /*__formal*/);
+};
+
+// src: PC_PDB_2019 0x140c4cfb0
+void ActiveEffect::SwitchAttachedRoot(NiNode* /*__formal*/, NiNode* /*__formal*/)
 {
 }
 }   // namespace f4m_140c4cfb0

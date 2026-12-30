@@ -5,19 +5,14 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "TESRace.h"
 
 // @f4 0x140604020
-namespace f4m_140604020 {
-struct FlagsHolder_140604020 {
-    uint8_t unk00[0x5f0];
-    int flags;
-};
-
-bool FUN_140604020(const FlagsHolder_140604020* holder, int bit)
+// src: PC_PDB_2019 0x140604020
+bool TESRace::QCanUseEquipType(unsigned int auiEquipType) const
 {
-    return (holder->flags & (1 << bit)) != 0;
+    return (uiValidEquipTypes & (1 << auiEquipType)) != 0;
 }
-}   // namespace f4m_140604020
 
 // @f4 0x140604140
 namespace f4m_140604140 {

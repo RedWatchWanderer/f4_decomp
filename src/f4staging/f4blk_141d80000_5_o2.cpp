@@ -3,17 +3,16 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "bhkPhysicsSystem.h"
+#include "bhkRagdollSystem.h"
 
 // @f4 0x141d85010
-namespace f4m_141d85010 {
-void FUN_141b94a90();
-
-void FUN_141d85010(void)
+// src: PC_PDB_2019 0x141d85010
+bool bhkRagdollSystem::IsEqual(NiObject* pObject)
 {
-    FUN_141b94a90();
-    return;
+    return NiObject::IsEqual(pObject);
 }
-}   // namespace f4m_141d85010
 
 // @f4 0x141d85020
 namespace f4m_141d85020 {
@@ -205,26 +204,18 @@ bool FUN_141d85dd0(const char* object, void* source)
 }   // namespace f4m_141d85dd0
 
 // @f4 0x141d85e10
-namespace f4m_141d85e10 {
-void FUN_141d84090();
-
-void FUN_141d85e10(void)
+// src: PC_PDB_2019 0x141d85e10
+bhkPhysicsSystem* bhkRagdollSystem::CreateUniqueSystem(BSScrapArray<unsigned int> const& arBodyIdxA)
 {
-    FUN_141d84090();
-    return;
+    return bhkPhysicsSystem::CreateUniqueSystem(arBodyIdxA);
 }
-}   // namespace f4m_141d85e10
 
 // @f4 0x141d85e20
-namespace f4m_141d85e20 {
-void FUN_141d84cc0();
-
-void FUN_141d85e20(void)
+// src: PC_PDB_2019 0x141d85e20
+bool bhkRagdollSystem::RemoveSubSystemFromWorld(hkLocalArray<hknpBodyId> const& arBodyIdA)
 {
-    FUN_141d84cc0();
-    return;
+    return bhkPhysicsSystem::RemoveSubSystemFromWorld(arBodyIdA);
 }
-}   // namespace f4m_141d85e20
 
 // @f4 0x141d85e30
 namespace f4m_141d85e30 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410e0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatPathingGoalPolicy.h"
 
 
 // @f4 0x1410ed010
@@ -521,13 +522,11 @@ char* GetThreadScopedEntryAddress_1410ed8d0()
 }   // namespace f4m_1410ed8d0
 
 // @f4 0x1410ed920
-namespace f4m_1410ed920 {
-// Always false (a trivial override).
-bool FUN_1410ed920()
+// src: PC_PDB_2019 0x1410ed920
+bool CombatPathingGoalPolicy::GetGoalLocation(NiPoint3&) const
 {
     return false;
 }
-}   // namespace f4m_1410ed920
 
 // @f4 0x1410ed930
 namespace f4m_1410ed930 {

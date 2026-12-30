@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <string.h>
 #include <d3d11.h>
+#include "Scaleform_Render_ProfileModifier.h"
+#include "Scaleform_Render_RenderSync.h"
 
 // @f4 0x14214f0c0
 namespace f4m_14214f0c0 {
@@ -73,11 +75,14 @@ void RenderSync::FUN_14214f0e0(uint64_t handle)
 }   // namespace f4m_14214f0e0
 
 // @f4 0x14214f140
-namespace f4m_14214f140 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214f140() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214f140
+void RenderSync::ReleaseFence(unsigned __int64 apiHandle)
+{
 }
-}   // namespace f4m_14214f140
+}
+}
 
 // @f4 0x14214f150
 namespace f4m_14214f150 {
@@ -731,30 +736,66 @@ bool FUN_14214f790(Object_14214f790* object)
 }   // namespace f4m_14214f790
 
 // @f4 0x14214f860
-namespace f4m_14214f860 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214f860() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214f860
+void ProfileModifier::SetBatch(DrawModeType, HAL* phal, ComplexMesh* prim, unsigned int index)
+{
 }
-}   // namespace f4m_14214f860
+}
+}
 
 // @f4 0x14214f870
-namespace f4m_14214f870 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214f870() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14214f870
+void ProfileModifier::SetBatch(DrawModeType, HAL* phal, Primitive* prim, unsigned int index)
+{
 }
-}   // namespace f4m_14214f870
+}
+}
 
 // @f4 0x14214f880
 namespace f4m_14214f880 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214f880() {
+namespace Scaleform {
+namespace Render {
+class ComplexMesh;
+class HAL;
+
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual void SetBatch(HAL* phal, ComplexMesh* prim, unsigned int index);   // slot 14 in the game
+};
+
+// src: PC_PDB_2019 0x14214f880
+void ProfileViews::SetBatch(HAL* phal, ComplexMesh* prim, unsigned int index)
+{
+}
+}
 }
 }   // namespace f4m_14214f880
 
 // @f4 0x14214f890
 namespace f4m_14214f890 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214f890() {
+namespace Scaleform {
+namespace Render {
+class HAL;
+class Primitive;
+
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual void SetBatch(HAL* phal, Primitive* prim, unsigned int index);   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x14214f890
+void ProfileViews::SetBatch(HAL* phal, Primitive* prim, unsigned int index)
+{
+}
+}
 }
 }   // namespace f4m_14214f890
 
@@ -1077,8 +1118,22 @@ void Obj_14214fe70::FUN_14214fe70(int v)
 
 // @f4 0x14214fe80
 namespace f4m_14214fe80 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14214fe80() {
+namespace Scaleform {
+namespace Render {
+enum DrawModeType : int;
+
+class ProfileViews
+{
+public:
+    virtual ~ProfileViews();
+    virtual void SetDrawMode(DrawModeType mode);   // slot 2 in the game
+};
+
+// src: PC_PDB_2019 0x14214fe80
+void ProfileViews::SetDrawMode(DrawModeType mode)
+{
+}
+}
 }
 }   // namespace f4m_14214fe80
 

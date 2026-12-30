@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_141c20000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
+#include "NiPosKey.h"
+#include "NiRotKey.h"
+#include "NiTransformData.h"
 
 
 // @f4 0x141c2e340
@@ -89,31 +93,29 @@ void* FUN_141c2e420(void* apArg1)
 }   // namespace f4m_141c2e420
 
 // @f4 0x141c2e440
-namespace f4m_141c2e440 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2e440()
+// src: PC_PDB_2019 0x141c2e440
+void NiRotKey::Copy(NiAnimationKey*, const NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2e440
 
 // @f4 0x141c2e450
-namespace f4m_141c2e450 {
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
-int FUN_141c2e450()
+class NiAnimationKey;
+
+// src: PC_PDB_2019 0x141c2e450
+NiAnimationKey* NiRotKey::CreateArray(unsigned int)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141c2e450
 
 // @f4 0x141c2e460
-namespace f4m_141c2e460 {
-// Same code as 0x140043a30 (matched). Original name unknown.
+class NiAnimationKey;
 
-void FUN_141c2e460()
+// src: PC_PDB_2019 0x141c2e460
+void NiRotKey::DeleteArray(NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2e460
 
 // @f4 0x141c2e480
 namespace f4m_141c2e480 {
@@ -198,13 +200,11 @@ void FUN_141c2e550(unsigned int auiArg0, unsigned int auiArg1)
 }   // namespace f4m_141c2e550
 
 // @f4 0x141c2e5e0
-namespace f4m_141c2e5e0 {
-// Reports that no special handling is requested.
-int FUN_141c2e5e0()
+// src: PC_PDB_2019 0x141c2e5e0
+NiAnimationKey* NiPosKey::CreateFromStream(NiStream&, unsigned int)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141c2e5e0
 
 // @f4 0x141c2e5f0
 namespace f4m_141c2e5f0 {
@@ -232,13 +232,10 @@ void FUN_141c2e5f0(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c2e5f0
 
 // @f4 0x141c2e630
-namespace f4m_141c2e630 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141c2e630()
+// src: PC_PDB_2019 0x141c2e630
+void NiPosKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsigned int uiNumKeys)
 {
 }
-}   // namespace f4m_141c2e630
 
 // @f4 0x141c2e640
 namespace f4m_141c2e640 {
@@ -328,49 +325,36 @@ void* FUN_141c2ecd0(void* apArg1)
 }   // namespace f4m_141c2ecd0
 
 // @f4 0x141c2ecf0
-namespace f4m_141c2ecf0 {
-// Same code as 0x14104dbb0 (matched). Original name unknown.
-float FUN_141c2ecf0()
+// src: PC_PDB_2019 0x141c2ecf0
+float NiPosKey::ComputeMaxCurvature(NiAnimationKey*, unsigned int)
 {
     return 0.0f;
 }
-}   // namespace f4m_141c2ecf0
 
 // @f4 0x141c2ed00
-namespace f4m_141c2ed00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141c2ed00()
+// src: PC_PDB_2019 0x141c2ed00
+void NiPosKey::Copy(NiAnimationKey*, const NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2ed00
 
 // @f4 0x141c2ed10
-namespace f4m_141c2ed10 {
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
-int FUN_141c2ed10()
+// src: PC_PDB_2019 0x141c2ed10
+NiAnimationKey* NiPosKey::CreateArray(unsigned int)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141c2ed10
 
 // @f4 0x141c2ed20
-namespace f4m_141c2ed20 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141c2ed20()
+// src: PC_PDB_2019 0x141c2ed20
+void NiPosKey::DeleteArray(NiAnimationKey*)
 {
 }
-}   // namespace f4m_141c2ed20
 
 // @f4 0x141c2ed30
-namespace f4m_141c2ed30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void FUN_141c2ed30()
+// src: PC_PDB_2019 0x141c2ed30
+void NiPosKey::FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char)
 {
 }
-}   // namespace f4m_141c2ed30
 
 // @f4 0x141c2ee00
 namespace f4m_141c2ee00 {
@@ -484,23 +468,16 @@ void NiTransformData::LoadBinary(NiStream& stream)
 }   // namespace f4m_141c2ee00
 
 // @f4 0x141c2efe0
-namespace f4m_141c2efe0 {
-void FUN_141b94a50();
-
-void FUN_141c2efe0(void)
+// src: PC_PDB_2019 0x141c2efe0
+void NiTransformData::LinkObject(NiStream& stream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(stream);
 }
-}   // namespace f4m_141c2efe0
 
 // @f4 0x141c2eff0
-namespace f4m_141c2eff0 {
-void FUN_141b94a60();
-
-void FUN_141c2eff0(void)
+// src: PC_PDB_2019 0x141c2eff0
+bool NiTransformData::RegisterStreamables(NiStream& stream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(stream);
 }
-}   // namespace f4m_141c2eff0
+

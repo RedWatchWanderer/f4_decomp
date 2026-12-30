@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "BSClothExtraData.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 #include "havok_base.h"
 #include "BSTArray_inst.h"
 #include "NiTransform.h"
@@ -9,37 +12,25 @@
 #include "BSFixedString.h"
 
 // @f4 0x141da6040
-namespace f4m_141da6040 {
-void FUN_141b96440();
-
-void FUN_141da6040(void)
+// src: PC_PDB_2019 0x141da6040
+void BSClothExtraData::LinkObject(NiStream& arStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141da6040
 
 // @f4 0x141da6050
-namespace f4m_141da6050 {
-void FUN_141b96450();
-
-void FUN_141da6050(void)
+// src: PC_PDB_2019 0x141da6050
+bool BSClothExtraData::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141da6050
 
 // @f4 0x141da6230
-namespace f4m_141da6230 {
-void FUN_141b94a90();
-
-void FUN_141da6230(void)
+// src: PC_PDB_2019 0x141da6230
+bool BSClothExtraData::IsEqual(NiObject* pObject)
 {
-    FUN_141b94a90();
-    return;
+    return NiObject::IsEqual(pObject);
 }
-}   // namespace f4m_141da6230
 
 // @f4 0x141da6240
 namespace f4m_141da6240 {
@@ -118,14 +109,11 @@ void* FUN_141da6410(void* self)
 }   // namespace f4m_141da6410
 
 // @f4 0x141da6880
-namespace f4m_141da6880 {
-class BSClothExtraData;
-
-bool FUN_141da6880(const BSClothExtraData*)
+// src: PC_PDB_2019 0x141da6880
+bool BSClothExtraData::KeepForExport() const
 {
     return true;
 }
-}   // namespace f4m_141da6880
 
 // @f4 0x141da6c00
 namespace f4m_141da6c00 {

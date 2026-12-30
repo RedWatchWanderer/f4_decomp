@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdarg.h>
 #include <new>
+#include "Scaleform_Render_Text_ParagraphFormat.h"
+#include "Scaleform_Render_Text_TextFormat.h"
 
 // @f4 0x142271210
 namespace f4m_142271210 {
@@ -192,15 +194,17 @@ void TextFormat::SetFontList(const char* names, size_t length) {
 }   // namespace f4m_1422715c0
 
 // @f4 0x1422717d0
-namespace f4m_1422717d0 {
-void FUN_1422714e0();
-
-void FUN_1422717d0(void)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1422717d0
+void TextFormat::SetFontName(const Scaleform::String& fontName)
 {
-    FUN_1422714e0();
-    return;
+    SetFontList(fontName);
 }
-}   // namespace f4m_1422717d0
+}
+}
+}
 
 // @f4 0x1422717e0
 namespace f4m_1422717e0 {
@@ -269,15 +273,21 @@ void FUN_142271840(Value_142271840* value, float amount)
 }   // namespace f4m_142271840
 
 // @f4 0x142271880
-namespace f4m_142271880 {
+namespace Scaleform {
+namespace Render {
+namespace Text {
 // src: PC_PDB_2019 0x142271880
-void FUN_142271880(void* self, unsigned int value) {
+void TextFormat::SetFontSizeInFixp(unsigned int fontSize)
+{
     unsigned short out = 0xffff;
-    if (value <= 0x10000) out = (unsigned short)value;
-    *(unsigned short*)((char*)self + 0x4a) |= 8;
-    *(unsigned short*)((char*)self + 0x46) = out;
+    if (fontSize <= 0x10000)
+        out = (unsigned short)fontSize;
+    PresentMask |= 8;
+    FontSize = out;
 }
-}   // namespace f4m_142271880
+}
+}
+}
 
 // @f4 0x1422718a0
 namespace f4m_1422718a0 {
@@ -399,47 +409,36 @@ namespace Text
 }   // namespace f4m_1422718f0
 
 // @f4 0x142271970
-namespace f4m_142271970 {
-struct Object_142271970
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x142271970
+void TextFormat::SetKerning(bool kerning)
 {
-    uint8_t unk00[0x48];
-    uint8_t flags48;     
-    uint8_t unk49;
-    uint16_t flags4a;    
-};
-
-void FUN_142271970(Object_142271970* object, bool enabled)
-{
-    if (enabled)
-        object->flags48 |= 8;
+    if (kerning)
+        FormatFlags |= 8;
     else
-        object->flags48 &= 0xf7;
+        FormatFlags &= 0xf7;
 
-    object->flags4a |= 0x80;
+    PresentMask |= 0x80;
 }
-}   // namespace f4m_142271970
+}
+}
+}
 
 // @f4 0x142271990
-namespace f4m_142271990 {
-struct FlagsObject_142271990
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x142271990
+void ParagraphFormat::SetLeading(int value)
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint16_t unk1a;
-    uint16_t value;     
-    uint16_t unk1e;
-    uint16_t unk20;
-    uint16_t flags;     
-};
-
-void FUN_142271990(FlagsObject_142271990* object, uint16_t value)
-{
-    object->flags |= 8;
-    object->value = value;
+    PresentMask |= 8;
+    Leading = value;
 }
-}   // namespace f4m_142271990
+}
+}
+}
 
 // @f4 0x1422719a0
 namespace f4m_1422719a0 {
@@ -478,37 +477,32 @@ void ParagraphFormat::FUN_1422719a0(unsigned short value)
 }   // namespace f4m_1422719a0
 
 // @f4 0x1422719b0
-namespace f4m_1422719b0 {
-struct Object_1422719b0
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1422719b0
+void TextFormat::SetLetterSpacingInFixp(int letterSpacing)
 {
-    uint8_t unk00[0x44];   
-    uint16_t value;        
-    uint8_t unk46[0x04];   
-    uint16_t flags;        
-};
-
-void FUN_1422719b0(Object_1422719b0* object, uint16_t value)
-{
-    object->flags |= 2;
-    object->value = value;
+    PresentMask |= 2;
+    LetterSpacing = letterSpacing;
 }
-}   // namespace f4m_1422719b0
+}
+}
+}
 
 // @f4 0x1422719c0
-namespace f4m_1422719c0 {
-struct FlagsObject_1422719c0
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1422719c0
+void ParagraphFormat::SetRightMargin(unsigned int value)
 {
-    uint8_t unk00[0x20];
-    uint16_t value;     
-    uint16_t flags;     
-};
-
-void FUN_1422719c0(FlagsObject_1422719c0* object, uint16_t value)
-{
-    object->flags |= 0x20;
-    object->value = value;
+    PresentMask |= 0x20;
+    RightMargin = value;
 }
-}   // namespace f4m_1422719c0
+}
+}
+}
 
 // @f4 0x1422719d0
 namespace f4m_1422719d0 {
@@ -681,30 +675,26 @@ void FUN_142271b20(int64_t argument1,uint32_t argument2,uint32_t argument3)
 }   // namespace f4m_142271b20
 
 // @f4 0x142271b40
-namespace f4m_142271b40 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct TextFormat
-{
-    uint8_t unknown000[0x48];
-    uint8_t flags;
-    uint16_t unknown04a;
-};
-
-void FUN_142271b40(TextFormat* object, bool underline)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x142271b40
+void TextFormat::SetUnderline(bool underline)
 {
     if (underline)
     {
-        object->flags |= 4;
-        object->unknown04a |= 0x40;
+        FormatFlags |= 4;
+        PresentMask |= 0x40;
     }
     else
     {
-        object->flags &= 0xfb;
-        object->unknown04a |= 0x40;
+        FormatFlags &= 0xfb;
+        PresentMask |= 0x40;
     }
 }
-}   // namespace f4m_142271b40
+}
+}
+}
 
 // @f4 0x142271b60
 namespace f4m_142271b60 {

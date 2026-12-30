@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSTArray.h"
+#include "NiPSysDragModifier.h"
+#include "NiPSysEmitterCtlrData.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141c6f040
 namespace f4m_141c6f040 {
@@ -127,15 +130,11 @@ void FUN_141c6f130(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c6f130
 
 // @f4 0x141c6f170
-namespace f4m_141c6f170 {
-void FUN_141c64f10();
-
-void FUN_141c6f170(void)
+// src: PC_PDB_2019 0x141c6f170
+bool NiPSysDragModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6f170
 
 // @f4 0x141c6f180
 namespace f4m_141c6f180 {
@@ -374,16 +373,13 @@ NiPSysDragModifier* NiPSysDragModifier::FUN_141c6f9c0()
 }   // namespace f4m_141c6f9c0
 
 // @f4 0x141c6fa30
-namespace f4m_141c6fa30 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6f2f0();
-
-void FUN_141c6fa30(void)
+namespace CreateNS_NiPSysDragModifier {
+// src: PC_PDB_2019 0x141c6fa30
+NiObject* Create()
 {
-    FUN_141c6f2f0();
-    return;
+    return NiPSysDragModifier::CreateObject();
 }
-}   // namespace f4m_141c6fa30
+}
 
 // @f4 0x141c6fa50
 namespace f4m_141c6fa50 {
@@ -501,26 +497,18 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
 }   // namespace f4m_141c6fac0
 
 // @f4 0x141c6fc40
-namespace f4m_141c6fc40 {
-void FUN_141b94a50();
-
-void FUN_141c6fc40(void)
+// src: PC_PDB_2019 0x141c6fc40
+void NiPSysEmitterCtlrData::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141c6fc40
 
 // @f4 0x141c6fc50
-namespace f4m_141c6fc50 {
-void FUN_141b94a60();
-
-void FUN_141c6fc50(void)
+// src: PC_PDB_2019 0x141c6fc50
+bool NiPSysEmitterCtlrData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6fc50
 
 // @f4 0x141c6fc60
 namespace f4m_141c6fc60 {

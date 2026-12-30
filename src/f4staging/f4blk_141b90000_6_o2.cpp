@@ -6,6 +6,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "NiExtraData.h"
+#include "NiExtraDataContainer.h"
 
 // @f4 0x141b96110
 namespace f4m_141b96110 {
@@ -205,13 +207,12 @@ void NiExtraData::LoadBinary(NiStream& stream)
 }   // namespace f4m_141b96400
 
 // @f4 0x141b96440
-namespace f4m_141b96440 {
-class BGSRetargetOnDeleteExtraData;
+class NiStream;
 
-void FUN_141b96440(BGSRetargetOnDeleteExtraData*)
+// src: PC_PDB_2019 0x141b96440
+void NiExtraData::LinkObject(NiStream&)
 {
 }
-}   // namespace f4m_141b96440
 
 // @f4 0x141b96450
 namespace f4m_141b96450 {
@@ -579,34 +580,45 @@ void FUN_141b966c0(Object* apArg1)
 }   // namespace f4m_141b966c0
 
 // @f4 0x141b966d0
-namespace f4m_141b966d0 {
-namespace BSConnectPoint {
-class ChildOrigin;
-}
-
-bool FUN_141b966d0(const BSConnectPoint::ChildOrigin*)
+// src: PC_PDB_2019 0x141b966d0
+bool NiExtraData::IsStreamable() const
 {
     return true;
 }
-}   // namespace f4m_141b966d0
 
 // @f4 0x141b966e0
-namespace f4m_141b966e0 {
-namespace BSConnectPoint {
-class ChildOrigin;
-}
-
-bool FUN_141b966e0(const BSConnectPoint::ChildOrigin*)
+// src: PC_PDB_2019 0x141b966e0
+bool NiExtraData::IsCloneable() const
 {
     return true;
 }
-}   // namespace f4m_141b966e0
 
 // @f4 0x141b966f0
 namespace f4m_141b966f0 {
-void FUN_141b966f0(void* rcx)
+namespace BSStringPool {
+class Entry;
+}
+
+class BSFixedString
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+public:
+    BSStringPool::Entry* pData;   // 0x0
+};
+
+class NiExtraData
+{
+public:
+    virtual ~NiExtraData();
+    void ClearName();
+
+    char pad08[0x8];
+    BSFixedString m_kName;   // 0x10
+};
+
+// src: PC_PDB_2019 0x141b966f0
+void NiExtraData::ClearName()
+{
+    m_kName.pData = NULL;
 }
 }   // namespace f4m_141b966f0
 
@@ -889,20 +901,26 @@ void MessageListenerRegistry::FUN_141b96bd0(void* message) {
 }   // namespace f4m_141b96bd0
 
 // @f4 0x141b96e80
-namespace f4m_141b96e80 {
-// Does nothing (an empty override or callback).
-void FUN_141b96e80()
+// src: PC_PDB_2019 0x141b96e80
+void NiExtraDataContainer::CheckLargeSize() const
 {
 }
-}   // namespace f4m_141b96e80
 
 // @f4 0x141b96e90
 namespace f4m_141b96e90 {
-void FUN_141b96520();
+class NiObject;
 
-void FUN_141b96e90(void)
+class NiExtraData
 {
-    FUN_141b96520();
-    return;
+public:
+    static NiObject* CreateObject();
+};
+
+namespace CreateNS_NiExtraData {
+// src: PC_PDB_2019 0x141b96e90
+NiObject* Create()
+{
+    return NiExtraData::CreateObject();
+}
 }
 }   // namespace f4m_141b96e90

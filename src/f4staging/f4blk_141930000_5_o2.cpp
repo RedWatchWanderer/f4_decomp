@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "hkClass.h"
+#include "hkClassEnum.h"
+#include "hkMemoryStreamReader.h"
 
 // @f4 0x141935140
 namespace f4m_141935140 {
@@ -619,24 +622,22 @@ void FUN_141935770()
 }   // namespace f4m_141935770
 
 // @f4 0x141935780
-namespace f4m_141935780 {
-extern unsigned char DAT_145b07d20[];
+extern const hkClass DAT_145b07d20;   // hkClassEnumClass
 
-void* FUN_141935780()
+// src: PC_PDB_2019 0x141935780
+const hkClass& hkClassEnum::staticClass()
 {
     return DAT_145b07d20;
 }
-}   // namespace f4m_141935780
 
 // @f4 0x141935790
-namespace f4m_141935790 {
-extern unsigned char DAT_145b07cd0[];
+extern const hkClass DAT_145b07cd0;   // hkClassEnumItemClass
 
-void* FUN_141935790()
+// src: PC_PDB_2019 0x141935790
+const hkClass& hkClassEnum::Item::staticClass()
 {
     return DAT_145b07cd0;
 }
-}   // namespace f4m_141935790
 
 // @f4 0x1419357a0
 namespace f4m_1419357a0 {
@@ -652,14 +653,14 @@ void FUN_1419357b0()
 }   // namespace f4m_1419357b0
 
 // @f4 0x1419357c0
-namespace f4m_1419357c0 {
-extern unsigned char DAT_145b07d70[];
+class hkClass;
+extern const hkClass DAT_145b07d70;   // hkClassClass
 
-void* FUN_1419357c0()
+// src: PC_PDB_2019 0x1419357c0
+const hkClass& hkClass::staticClass()
 {
     return DAT_145b07d70;
 }
-}   // namespace f4m_1419357c0
 
 // @f4 0x1419357d0
 namespace f4m_1419357d0 {
@@ -726,23 +727,34 @@ int FUN_1419358f0(int64_t argument1,uint64_t argument2,int argument3)
 
 // @f4 0x141935960
 namespace f4m_141935960 {
-// src: PC_PDB_2019 0x141935960
-struct Buffer
+class hkBool
 {
-    char m_gap0[0x18];
-    int m_pos;
-    int m_end;
-    int m_gap1;
-    unsigned char m_flag;
+public:
+    char m_bool;   // 0x0
 };
 
-int FUN_141935960(Buffer* b, int n)
+class hkMemoryStreamReader
 {
-    int pos = b->m_pos;
-    int space = b->m_end - pos;
-    int take = space < n ? space : n;
-    b->m_pos += take;
-    if (take == 0 && n != 0) b->m_flag = 1;
+public:
+    virtual ~hkMemoryStreamReader();
+    virtual int skip(int nbytes);   // slot 6 in the game
+
+    char pad08[0x10];
+    int m_bufCurrent;   // 0x18
+    int m_bufSize;   // 0x1C
+    char pad20[0x4];
+    hkBool m_hitEof;   // 0x24
+};
+
+// src: PC_PDB_2019 0x141935960
+int hkMemoryStreamReader::skip(int nbytes)
+{
+    int pos = m_bufCurrent;
+    int space = m_bufSize - pos;
+    int take = space < nbytes ? space : nbytes;
+    m_bufCurrent += take;
+    if (take == 0 && nbytes != 0)
+        m_hitEof.m_bool = 1;
     return take;
 }
 }   // namespace f4m_141935960
@@ -772,29 +784,21 @@ Object2* FUN_141935990(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_141935990
 
 // @f4 0x1419359b0
-namespace f4m_1419359b0 {
-struct Stream_1419359b0
-{
-    uint64_t unk00;           
-    uint64_t unk08;           
-    const uint8_t* data;      
-    int32_t position;         
-    int32_t size;             
-};
+namespace hkMemUtil {
+void memCpy(void* dst, const void* src, int nbytes);
+}
 
-void FUN_1417c6070(void* destination, const void* source, int32_t count);
-
-int32_t FUN_1419359b0(Stream_1419359b0* stream, void* destination, int32_t requested)
+// src: PC_PDB_2019 0x1419359b0
+int hkMemoryStreamReader::peek(void* buf, int nbytes)
 {
-    int32_t position = stream->position;
-    int32_t count = requested;
-    int32_t remaining = stream->size - position;
+    int32_t position = m_bufCurrent;
+    int32_t count = nbytes;
+    int32_t remaining = m_bufSize - position;
     if (remaining < count)
         count = remaining;
-    FUN_1417c6070(destination, stream->data + position, count);
+    hkMemUtil::memCpy(buf, m_buf + position, count);
     return count;
 }
-}   // namespace f4m_1419359b0
 
 // @f4 0x1419359f0
 namespace f4m_1419359f0 {

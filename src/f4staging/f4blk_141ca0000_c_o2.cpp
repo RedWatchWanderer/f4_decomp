@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "BSMultiBoundAABB.h"
+#include "BSMultiBoundOBB.h"
 
 // @f4 0x141cac0d0
 namespace f4m_141cac0d0 {
@@ -401,26 +403,19 @@ void Owner::FUN_141cacaf0(Arg* arg)
 }   // namespace f4m_141cacaf0
 
 // @f4 0x141cacb30
-namespace f4m_141cacb30 {
-void FUN_141cabab0();
-
-void FUN_141cacb30(void)
+// src: PC_PDB_2019 0x141cacb30
+void BSMultiBoundOBB::LinkObject(NiStream& arStream)
 {
-    FUN_141cabab0();
-    return;
+    BSMultiBoundAABB::LinkObject(arStream);
 }
-}   // namespace f4m_141cacb30
 
 // @f4 0x141cacb40
-namespace f4m_141cacb40 {
-unsigned char FUN_141cabac0();
-
-bool FUN_141cacb40()
+// src: PC_PDB_2019 0x141cacb40
+bool BSMultiBoundOBB::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141cabac0();
+    unsigned char result = BSMultiBoundAABB::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141cacb40
 
 // @f4 0x141cacb60
 namespace f4m_141cacb60 {

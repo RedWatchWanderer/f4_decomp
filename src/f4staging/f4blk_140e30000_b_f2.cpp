@@ -5,33 +5,37 @@
 
 // @f4 0x140e3bf70
 namespace f4m_140e3bf70 {
-struct Node
+struct HighProcessData
 {
-    uint8_t unknown000[0x378];
-    float unknown378;
-    uint8_t unknown37c[4];
-    float unknown380;
+    char pad00[0x378];
+    float fPackageEvalTimer;   // 0x378
+    char pad37C[0x4];
+    float fProcedureEvalTimer;   // 0x380
 };
 
-struct Container
+class AIProcess
 {
-    uint8_t unknown000[0x10];
-    Node* node;
+public:
+    void DelayPackAndProcEval(float afMinTime);
+
+    char pad00[0x10];
+    HighProcessData* pHigh;   // 0x10
 };
 
-void FUN_140e3bf70(Container* object, float value)
+// src: PC_PDB_2019 0x140e3bf70
+void AIProcess::DelayPackAndProcEval(float afMinTime)
 {
-    Node* node = object->node;
+    HighProcessData* node = pHigh;
     if (node != NULL)
     {
-        float first = node->unknown378;
-        float second = node->unknown380;
-        if (first <= value)
-            first = value;
-        object->node->unknown378 = first;
-        if (second <= value)
-            second = value;
-        object->node->unknown380 = second;
+        float first = node->fPackageEvalTimer;
+        float second = node->fProcedureEvalTimer;
+        if (first <= afMinTime)
+            first = afMinTime;
+        pHigh->fPackageEvalTimer = first;
+        if (second <= afMinTime)
+            second = afMinTime;
+        pHigh->fProcedureEvalTimer = second;
     }
 }
 }   // namespace f4m_140e3bf70

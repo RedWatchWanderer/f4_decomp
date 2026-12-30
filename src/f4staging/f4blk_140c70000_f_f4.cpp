@@ -394,27 +394,32 @@ bool ScriptedRefEffect::CheckTarget(
 namespace f4m_140c7fcf0 {
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
-void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
+void UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence) throw();
 
 static inline void* HeapAllocate(size_t size) {
     if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
+        UpdateInitState(&DAT_1438cc980, (unsigned int*)&DAT_1438cce00);
     return DAT_1438cc980.Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
+enum MEM_CONTEXT : int;
 
-struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
-    void Restore() { DAT_146a8c9c0 = old; }
-    uint32_t old;
+struct AutoMemContext {
+    explicit AutoMemContext(MEM_CONTEXT context) : iOldMemContext(static_cast<MEM_CONTEXT>(DAT_146a8c9c0)) { DAT_146a8c9c0 = static_cast<uint32_t>(context); }
+    void Restore() { DAT_146a8c9c0 = static_cast<uint32_t>(iOldMemContext); }
+    MEM_CONTEXT iOldMemContext;
 };
 
-void* GetLightBaseForm(const void* form);
+class Script;
+class ScriptLocals;
+class Actor;
+class MagicItem;
+class EffectItem { public: Script* GetScript(); };
 
-class ActiveEffectBase_FUN_140c4e360 {
+class ActiveEffect {
 public:
-    ActiveEffectBase_FUN_140c4e360(void* caster, void* target, void* effect) throw();
+    ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) throw();
     virtual void Unk00();
     void* unk08;
     void* unk10;
@@ -436,28 +441,30 @@ public:
     void* unk90;
 };
 
-class ScriptEffect : public ActiveEffectBase_FUN_140c4e360 {
+class ScriptEffect : public ActiveEffect {
 public:
-    ScriptEffect(void* caster, void* target, void* effect)
-        : ActiveEffectBase_FUN_140c4e360(caster, target, effect), lightBase(GetLightBaseForm(effect)), unkA0(0) {}
+    ScriptEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+        : ActiveEffect(apCaster, apSpell, apEffect), pScript(apEffect->GetScript()), pEffectLocals(0) {}
     virtual ~ScriptEffect() {}
-    void* lightBase; // 98
-    void* unkA0;
+    Script* pScript; // 98
+    ScriptLocals* pEffectLocals;
 };
 
 class ScriptedRefEffect : public ScriptEffect {
 public:
     static void* operator new(size_t size) { return HeapAllocate(size); }
     static void operator delete(void*) {}
-    ScriptedRefEffect(void* caster, void* target, void* effect) : ScriptEffect(caster, target, effect) {}
+    ScriptedRefEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) : ScriptEffect(apCaster, apSpell, apEffect) {}
     virtual ~ScriptedRefEffect() {}
+    static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-ScriptedRefEffect* FUN_140c7fcf0(void* caster, void* target, void* effect)
+// src: PC_PDB_2019 0x140c7fcf0
+ActiveEffect* ScriptedRefEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ContextSave context(0x5c);
-    ScriptedRefEffect* result = new ScriptedRefEffect(caster, target, effect);
-    context.Restore();
+    AutoMemContext tempMemContext35(static_cast<MEM_CONTEXT>(0x5c));
+    ScriptedRefEffect* result = new ScriptedRefEffect(apCaster, apSpell, apEffect);
+    tempMemContext35.Restore();
     return result;
 }
 }   // namespace f4m_140c7fcf0

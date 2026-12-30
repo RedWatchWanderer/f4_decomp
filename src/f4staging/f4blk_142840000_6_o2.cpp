@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
+#include "BSPackedCombinedGeomDataExtra.h"
+#include "BSPackedCombinedSharedGeomDataExtra.h"
+#include "NiExtraData.h"
 
 // @f4 0x142846200
 namespace f4m_142846200 {
@@ -20,15 +23,11 @@ void BSPackedCombinedSharedGeomDataExtra::LinkObject(NiStream& stream)
 }   // namespace f4m_142846200
 
 // @f4 0x142846210
-namespace f4m_142846210 {
-void FUN_141b96450();
-
-void FUN_142846210(void)
+// src: PC_PDB_2019 0x142846210
+bool BSPackedCombinedSharedGeomDataExtra::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_142846210
 
 // @f4 0x142846220
 namespace f4m_142846220 {
@@ -81,14 +80,11 @@ void FUN_142846220(int64_t a1, int64_t a2)
 }   // namespace f4m_142846220
 
 // @f4 0x142846370
-namespace f4m_142846370 {
-class BSPackedCombinedSharedGeomDataExtra;
-
-bool FUN_142846370(const BSPackedCombinedSharedGeomDataExtra*)
+// src: PC_PDB_2019 0x142846370
+bool BSPackedCombinedSharedGeomDataExtra::IsEqual(NiObject* apObject)
 {
     return false;
 }
-}   // namespace f4m_142846370
 
 // @f4 0x142846440
 namespace f4m_142846440 {

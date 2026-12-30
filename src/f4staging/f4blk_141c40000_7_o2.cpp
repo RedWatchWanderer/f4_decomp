@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "BSAnimNote.h"
+#include "NiObject.h"
+#include "NiUVData.h"
 
 // @f4 0x141c47000
 namespace f4m_141c47000 {
@@ -119,26 +122,18 @@ void NiUVData::LoadBinary(NiStream& kStream) {
 }   // namespace f4m_141c47000
 
 // @f4 0x141c47280
-namespace f4m_141c47280 {
-void FUN_141b94a50();
-
-void FUN_141c47280(void)
+// src: PC_PDB_2019 0x141c47280
+void NiUVData::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_141c47280
 
 // @f4 0x141c47290
-namespace f4m_141c47290 {
-void FUN_141b94a60();
-
-void FUN_141c47290(void)
+// src: PC_PDB_2019 0x141c47290
+bool NiUVData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c47290
 
 // @f4 0x141c472a0
 namespace f4m_141c472a0 {
@@ -841,16 +836,15 @@ void FUN_141c47af0(ObservedLayout1* typed1, float arg2, float arg3)
 }   // namespace f4m_141c47af0
 
 // @f4 0x141c47c00
-namespace f4m_141c47c00 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c475f0();
+class NiObject;
 
-void FUN_141c47c00(void)
+namespace CreateNS_NiUVData {
+// src: PC_PDB_2019 0x141c47c00
+NiObject* Create()
 {
-    FUN_141c475f0();
-    return;
+    return NiUVData::CreateObject();
 }
-}   // namespace f4m_141c47c00
+}
 
 // @f4 0x141c47c10
 namespace f4m_141c47c10 {
@@ -951,26 +945,19 @@ void LoadBinary(BSAnimNoteView* object, PairStream& stream)
 }   // namespace f4m_141c47c80
 
 // @f4 0x141c47cf0
-namespace f4m_141c47cf0 {
-void FUN_141b94a50();
-
-void FUN_141c47cf0(void)
+// src: PC_PDB_2019 0x141c47cf0
+void BSAnimNote::LinkObject(NiStream& arStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(arStream);
 }
-}   // namespace f4m_141c47cf0
 
 // @f4 0x141c47d00
-namespace f4m_141c47d00 {
-unsigned char FUN_141b94a60();
-
-bool FUN_141c47d00()
+// src: PC_PDB_2019 0x141c47d00
+bool BSAnimNote::RegisterStreamables(NiStream& arStream)
 {
-    unsigned char result = FUN_141b94a60();
+    unsigned char result = NiObject::RegisterStreamables(arStream);
     return result != 0;
 }
-}   // namespace f4m_141c47d00
 
 // @f4 0x141c47d20
 namespace f4m_141c47d20 {

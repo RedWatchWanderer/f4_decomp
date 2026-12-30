@@ -7,16 +7,14 @@
 #include <xmmintrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "bhkNPCollisionObject.h"
 
 // @f4 0x141d7f260
-namespace f4m_141d7f260 {
-class bhkNPCollisionObject;
-
-bhkNPCollisionObject* FUN_141d7f260(bhkNPCollisionObject* self)
+// src: PC_PDB_2019 0x141d7f260
+bhkNPCollisionObject* bhkNPCollisionObject::IsbhkNPCollisionObject()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141d7f260
 
 // @f4 0x141d7f270
 namespace f4m_141d7f270 {
@@ -199,28 +197,22 @@ void Object_141d7f3a0::FUN_141d7f3a0(void* arg)
 }   // namespace f4m_141d7f3a0
 
 // @f4 0x141d7f490
-namespace f4m_141d7f490 {
-// Does nothing (an empty override or callback).
-void FUN_141d7f490()
+// src: PC_PDB_2019 0x141d7f490
+void bhkNPCollisionObject::hktoNiTransform()
 {
 }
-}   // namespace f4m_141d7f490
 
 // @f4 0x141d7f4a0
-namespace f4m_141d7f4a0 {
-// Does nothing (an empty override or callback).
-void FUN_141d7f4a0()
+// src: PC_PDB_2019 0x141d7f4a0
+void bhkNPCollisionObject::NitohkTransform()
 {
 }
-}   // namespace f4m_141d7f4a0
 
 // @f4 0x141d7f4b0
-namespace f4m_141d7f4b0 {
-// Does nothing (an empty override or callback).
-void FUN_141d7f4b0()
+// src: PC_PDB_2019 0x141d7f4b0
+void bhkNPCollisionObject::ClearVelocities()
 {
 }
-}   // namespace f4m_141d7f4b0
 
 // @f4 0x141d7f4c0
 namespace f4m_141d7f4c0 {

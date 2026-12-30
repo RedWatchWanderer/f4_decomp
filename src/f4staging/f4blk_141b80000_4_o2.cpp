@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
+#include "BSResource_LooseFileLocation.h"
 
 // @f4 0x141b84010
 namespace f4m_141b84010 {
@@ -546,22 +547,13 @@ void FUN_141b84900(Object* apArg1)
 }   // namespace f4m_141b84900
 
 // @f4 0x141b84910
-namespace f4m_141b84910 {
-struct UnknownRecord
+namespace BSResource {
+// src: PC_PDB_2019 0x141b84910
+unsigned int LooseFileLocation::DoGetMinimumAsyncPacketSize() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-int FUN_141b84910(const UnknownRecord* record)
-{
-    return record->unk18;
+    return uiMinimumAsyncPacketSize;
 }
-}   // namespace f4m_141b84910
+}
 
 // @f4 0x141b84920
 namespace f4m_141b84920 {

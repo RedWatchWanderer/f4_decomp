@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_142200000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_DisplayList.h"
+#include "Scaleform_GFx_DisplayObjContainer.h"
+#include "Scaleform_GFx_DisplayObject.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_InteractiveObject.h"
 
 
 // @f4 0x142209000
@@ -1049,24 +1054,16 @@ bool DisplayObjContainer::Has3D()
 }   // namespace f4m_142209cc0
 
 // @f4 0x142209dc0
-namespace f4m_142209dc0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142209dc0
+void DisplayObjContainer::MoveDisplayObject(const CharPosInfo& pos)
 {
-    uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
-};
-
-void FUN_1421e84a0(void*);
-void FUN_142206b80(void*, void*, void*);
-
-void FUN_142209dc0(Object* apArg1, void* apArg2)
-{
-    FUN_142206b80(&apArg1->md8, apArg1, apArg2);
-    FUN_1421e84a0(apArg1);
+    mDisplayList.MoveDisplayObject(this, pos);
+    SetDirtyFlag();
 }
-}   // namespace f4m_142209dc0
+}
+}
 
 // @f4 0x142209df0
 namespace f4m_142209df0 {

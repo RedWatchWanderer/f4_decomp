@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <new>
 #include <atomic>
+#include "BGSExplosion.h"
+#include "BGSExplosionData.h"
 
 // @f4 0x14026a040
 namespace f4m_14026a040 {
@@ -543,23 +545,34 @@ void FUN_14026a910()
 }   // namespace f4m_14026a910
 
 // @f4 0x14026a920
-namespace f4m_14026a920 {
-struct Obj {
-    char m_pad_0x0[0x11c];
-    float m_value;
-};
-
-float FUN_14026a920(Obj* self) { return self->m_value; }
-}   // namespace f4m_14026a920
+// src: PC_PDB_2019 0x14026a920
+float BGSExplosion::GetForce() const
+{
+    return Data.fForce;
+}
 
 // @f4 0x14026a930
 namespace f4m_14026a930 {
-struct Obj {
-    char m_pad_0x0[0xc8];
-    float m_value;
+struct BGSProjectileData
+{
+    char  pad00[0x8];
+    float fSpeed; // 0x08
 };
 
-float FUN_14026a930(Obj* self) { return self->m_value; }
+class BGSProjectile
+{
+public:
+    float GetSpeed() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x14026a930
+float BGSProjectile::GetSpeed() const
+{
+    return Data.fSpeed;
+}
 }   // namespace f4m_14026a930
 
 // @f4 0x14026a940

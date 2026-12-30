@@ -217,9 +217,17 @@ void FUN_1406c01f0(Object* obj, void** ptr)
 
 // @f4 0x1406c0200
 namespace f4m_1406c0200 {
-class BGSProcedureTreeBranch;
+class BGSProcessContext;
 
-bool FUN_1406c0200(const BGSProcedureTreeBranch*)
+class BGSProcedureTreeBranch
+{
+public:
+    virtual ~BGSProcedureTreeBranch();
+    virtual bool Validate(BGSProcessContext&) const;   // slot 10 in the game
+};
+
+// src: PC_PDB_2019 0x1406c0200
+bool BGSProcedureTreeBranch::Validate(BGSProcessContext&) const
 {
     return true;
 }
@@ -645,17 +653,33 @@ void BGSProcedureBase::FUN_1406c0600()
 
 // @f4 0x1406c0610
 namespace f4m_1406c0610 {
-// The two dispatch targets reached through the +8 sub-object.  src: reasoned name
-extern "C" void FUN_1406c0af0(void* self, void* arg);
-extern "C" void FUN_1406c0b60(void* self, void* arg);
+class BGSPackageDataList;
 
-// Dispatches to one of the two update routines.  src: reasoned name
-void FUN_1406c0610(void* self, void* arg, bool flag)
+class BGSProcedureBase
 {
-    if (flag)
-        FUN_1406c0af0((char*)self + 8, arg);
+public:
+    class ParameterArray
+    {
+    public:
+        void SetPointerMode(const BGSPackageDataList& aPackageDataList);
+        void SetIndexMode(const BGSPackageDataList& aPackageDataList);
+
+        char pad00[0x20];
+    };
+
+    virtual ~BGSProcedureBase();
+    virtual void SetParameterListToPointerMode(const BGSPackageDataList& aPackageDataList, bool bmode);   // slot 30 in the game
+
+    BGSProcedureBase::ParameterArray Parameters;   // 0x8
+};
+
+// src: PC_PDB_2019 0x1406c0610
+void BGSProcedureBase::SetParameterListToPointerMode(const BGSPackageDataList& aPackageDataList, bool bmode)
+{
+    if (bmode)
+        Parameters.SetPointerMode(aPackageDataList);
     else
-        FUN_1406c0b60((char*)self + 8, arg);
+        Parameters.SetIndexMode(aPackageDataList);
 }
 }   // namespace f4m_1406c0610
 
@@ -1261,9 +1285,15 @@ extern "C" bool FUN_1406c0d00(void** self, bool flag)
 
 // @f4 0x1406c0d50
 namespace f4m_1406c0d50 {
-class BGSProcedureDone;
+class BGSProcedureDone
+{
+public:
+    virtual ~BGSProcedureDone();
+    virtual unsigned int GetNumParamsExpected() const;   // slot 17 in the game
+};
 
-int FUN_1406c0d50(const BGSProcedureDone*)
+// src: PC_PDB_2019 0x1406c0d50
+unsigned int BGSProcedureDone::GetNumParamsExpected() const
 {
     return 0;
 }

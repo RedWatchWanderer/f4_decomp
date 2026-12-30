@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_Codec3Axis6.h"
 
 // @f4 0x141573090
 namespace f4m_141573090 {
@@ -1139,21 +1140,13 @@ int FUN_141573a80::get() const
 }   // namespace f4m_141573a80
 
 // @f4 0x141573a90
-namespace f4m_141573a90 {
-struct Object;
-
-struct Object
+namespace hkcdStaticTree {
+// src: PC_PDB_2019 0x141573a90
+unsigned int Codec3Axis6::isInternal() const
 {
-    uint8_t pad0[0x3];
-    unsigned char m3; // +0x3
-};
-
-
-int FUN_141573a90(Object* apArg1)
-{
-    return apArg1->m3 & 0x80;
+    return m_hiData & 0x80;
 }
-}   // namespace f4m_141573a90
+}
 
 // @f4 0x141573aa0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -257,15 +257,9 @@ void EffectSetting::Copy(TESForm* form)
 
 // @f4 0x14006f870
 namespace f4m_14006f870 {
-// Clears a magic effect form's data: frees its effect sounds, then clears its conditions.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
-// A BSTArray's layout over the shared headers: its heap block, then its element count.
 struct SoundPairArray
 {
-    // Frees the heap block and empties the array.
     void FreeBlock()
     {
         if (allocator.data)
@@ -282,27 +276,27 @@ struct SoundPairArray
 class TESCondition
 {
 public:
-    void FUN_14072aec0();
+    void ClearAllConditionItems();
 
-    void* head;                          // src: CommonLibF4 TESCondition.h
+    void* pHead;                         // +0x00
 };
 
-// src: RTTI (EffectSetting)
 class EffectSetting
 {
 public:
-    void FUN_14006f870();
+    virtual void ClearData();
 
-    unsigned char unknown000[0x180];
-    SoundPairArray effectSounds;
-    unsigned char unknown198[0x10];
-    TESCondition conditions;
+    unsigned char pad08[0x178];
+    SoundPairArray EffectSounds;         // +0x180
+    unsigned char unk198[0x10];
+    TESCondition Conditions;             // +0x1a8
 };
 
-void EffectSetting::FUN_14006f870()
+// src: PC_PDB_2019 0x14006f870
+void EffectSetting::ClearData()
 {
-    effectSounds.FreeBlock();
-    conditions.FUN_14072aec0();
+    EffectSounds.FreeBlock();
+    Conditions.ClearAllConditionItems();
 }
 }   // namespace f4m_14006f870
 
@@ -339,25 +333,34 @@ bool EffectSetting::ShouldNegateMagnitude(const ActorValueInfo& actorValue)
 
 // @f4 0x14006f8f0
 namespace f4m_14006f8f0 {
-struct EffectSetting;
 
-struct EffectSetting
+class EffectSetting
 {
+public:
+    void SetEffectName(const char* apEffectName);
+
     uint8_t pad0[0x28];
-    unsigned char m28; // +0x28
+    unsigned char strFullName; // +0x28
+};
+
+class BGSLocalizedString
+{
+public:
+    void SetString(const char* apData);
+    bool GetEquals(const char* apOtherString) const;
 };
 
 extern __declspec(thread) int DAT_146a8c9c0;
-void FUN_1401b2e60(void*, void*);
-unsigned char FUN_1401b3030(void*, void*);
 
-void FUN_14006f8f0(EffectSetting* apThis, void* apEffectName)
+// src: PC_PDB_2019 0x14006f8f0
+void EffectSetting::SetEffectName(const char* apEffectName)
 {
-    if (FUN_1401b3030(&apThis->m28, apEffectName) == 0)
+    BGSLocalizedString* p_strFullName = (BGSLocalizedString*)&strFullName;
+    if (!p_strFullName->GetEquals(apEffectName))
     {
         int value = DAT_146a8c9c0;
         DAT_146a8c9c0 = 0x62;
-        FUN_1401b2e60(&apThis->m28, apEffectName);
+        p_strFullName->SetString(apEffectName);
         DAT_146a8c9c0 = value;
     }
 }
@@ -365,37 +368,49 @@ void FUN_14006f8f0(EffectSetting* apThis, void* apEffectName)
 
 // @f4 0x14006f970
 namespace f4m_14006f970 {
-// EffectSetting::SetCounterEffects  // src: PDB 1.10.155
-struct BSSimpleList {
-    void* m_item;
-    BSSimpleList* m_pkNext;
+template <class T>
+class BSSimpleList {
+public:
+    T m_item;
+    BSSimpleList<T>* m_pkNext;
+
+    void RemoveAll(void (*)(BSSimpleList<T>*, void*), void*);
 };
 
-struct EffectSetting {
-    char pad0[0x90];
-    volatile unsigned short iNumCounterEffects;
-    char pad1[0xDE];
-    BSSimpleList counterEffects;
-
-    void FUN_14006f970(const BSSimpleList* arCounterEffects);
+class MemoryManager {
+public:
+    void* Allocate(unsigned __int64, unsigned int, bool);
+    void Deallocate(void*, bool);
+    static void UpdateInitState(char*, unsigned int*);
 };
 
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x20];
+        volatile short iNumCounterEffects;
+        char pad22[0xDE];
+    };
 
-void FUN_140071ee0(void*, void*, void*);
-void* FUN_141b0efd0(void*, unsigned int, void*, bool);
-void FUN_141b0f2e0(void*, void*, bool);
-void FUN_141b0f450(void*, void*);
+    char pad00[0x70];
+    EffectSettingData data;
+    BSSimpleList<EffectSetting*> counterEffects;
 
-void EffectSetting::FUN_14006f970(const BSSimpleList* arCounterEffects)
+    void SetCounterEffects(const BSSimpleList<EffectSetting*>& arCounterEffects);
+};
+
+extern unsigned int DAT_1438cce00;
+extern MemoryManager DAT_1438cc980;
+
+// src: PC_PDB_2019 0x14006f970
+void EffectSetting::SetCounterEffects(const BSSimpleList<EffectSetting*>& arCounterEffects)
 {
-    BSSimpleList* node;
-    BSSimpleList* next;
-    void* item;
+    BSSimpleList<EffectSetting*>* node;
+    BSSimpleList<EffectSetting*>* next;
+    EffectSetting* item;
     void* mem;
-    BSSimpleList* newNode;
-    const BSSimpleList* list = arCounterEffects;
+    BSSimpleList<EffectSetting*>* newNode;
+    const BSSimpleList<EffectSetting*>* list = &arCounterEffects;
 
     if (counterEffects.m_pkNext != nullptr) {
         do {
@@ -403,17 +418,17 @@ void EffectSetting::FUN_14006f970(const BSSimpleList* arCounterEffects)
             counterEffects.m_pkNext->m_pkNext = nullptr;
             node = counterEffects.m_pkNext;
             if (node != nullptr) {
-                FUN_140071ee0(node, nullptr, nullptr);
+                node->RemoveAll(nullptr, nullptr);
                 if (DAT_1438cce00 != 2)
-                    FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-                FUN_141b0f2e0(&DAT_1438cc980, node, false);
+                    MemoryManager::UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
+                DAT_1438cc980.Deallocate(node, false);
             }
             counterEffects.m_pkNext = next;
         } while (next != nullptr);
     }
 
     counterEffects.m_item = nullptr;
-    iNumCounterEffects = 0;
+    data.iNumCounterEffects = 0;
 
     for (; list != nullptr; list = list->m_pkNext) {
         item = list->m_item;
@@ -421,11 +436,11 @@ void EffectSetting::FUN_14006f970(const BSSimpleList* arCounterEffects)
             break;
         if (counterEffects.m_item != nullptr) {
             if (DAT_1438cce00 != 2)
-                FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-            mem = FUN_141b0efd0(&DAT_1438cc980, 16, nullptr, false);
+                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
+            mem = DAT_1438cc980.Allocate(16, 0, false);
             if (mem != nullptr) {
-                void* oldTail = counterEffects.m_item;
-                newNode = (BSSimpleList*)mem;
+                EffectSetting* oldTail = counterEffects.m_item;
+                newNode = static_cast<BSSimpleList<EffectSetting*>*>(mem);
                 newNode->m_pkNext = nullptr;
                 newNode->m_item = oldTail;
             } else {
@@ -435,172 +450,181 @@ void EffectSetting::FUN_14006f970(const BSSimpleList* arCounterEffects)
             counterEffects.m_pkNext = newNode;
         }
         counterEffects.m_item = item;
-        ++iNumCounterEffects;
+        ++data.iNumCounterEffects;
     }
 }
 }   // namespace f4m_14006f970
 
 // @f4 0x14006fad0
 namespace f4m_14006fad0 {
-struct Other {
-    char pad[0x20];
-    void* field20;
+class ActorValueInfo;
+
+class TESForm {
+public:
+    char pad00[0x20];
+    const ActorValueInfo* field20;
 };
 
-struct Self {
-    char pad[0x78];
-    Other* ptr78;
-    char pad2[8];
-    void* field88;
-    char pad3[0x40];
-    int fieldD0;
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+}
+
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x08];
+        TESForm* pAssociatedForm;
+        char pad10[0x08];
+        ActorValueInfo* pResistVariable;
+        char pad20[0x40];
+        EffectArchetypes::ArchetypeID eArchetype;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    const ActorValueInfo* GetResistanceVariable() const;
 };
 
-void* FUN_14006fad0(Self* self)
+// src: PC_PDB_2019 0x14006fad0
+const ActorValueInfo* EffectSetting::GetResistanceVariable() const
 {
-    if (self->fieldD0 == 0x2d) {
-        Other* o = self->ptr78;
-        if (o)
-            return o->field20;
-        return 0;
+    if (static_cast<int>(data.eArchetype) == 0x2d) {
+        TESForm* form = data.pAssociatedForm;
+        if (form)
+            return form->field20;
+        return nullptr;
     }
-    return self->field88;
+    return data.pResistVariable;
 }
 }   // namespace f4m_14006fad0
 
 // @f4 0x14006fb00
 namespace f4m_14006fb00 {
-// src: PC_PDB_2019 0x14006fb00 (declaration types; members are read and written at byte offsets)
+class ActorValueInfo;
 
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_1438cce00[];
-uint8_t* FUN_14006e5e0(uint8_t*);
-uint8_t* FUN_141b0efd0(uint8_t*, uint64_t, uint32_t, bool);
-void FUN_141b0f450(uint8_t*, uint8_t*);
+class MemoryManager {
+public:
+    void* Allocate(unsigned __int64, unsigned int, bool);
+    static void UpdateInitState(char*, unsigned int*);
+};
 
-uint8_t* FUN_14006fb00()
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        unsigned int iFlags;
+        char pad04[0x0C];
+        ActorValueInfo* pAssociatedSkill;
+        char pad18[0xE8];
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+    char pad170[0x40];
+
+    EffectSetting();
+    static void* operator new(size_t, void* ptr) { return ptr; }
+    static EffectSetting* CreateFilter();
+};
+
+extern MemoryManager DAT_1438cc980;
+extern unsigned int DAT_1438cce00;
+
+// src: PC_PDB_2019 0x14006fb00
+EffectSetting* EffectSetting::CreateFilter()
 {
-    uint8_t* v0;
-    uint8_t* r0;
-    uint8_t* r1;
-    if ((*(uint32_t*)DAT_1438cce00 != 2)) {
-        FUN_141b0f450(DAT_1438cc980, DAT_1438cce00);
+    EffectSetting* filter;
+    void* mem;
+    if (DAT_1438cce00 != 2) {
+        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
     }
-    r0 = FUN_141b0efd0(DAT_1438cc980, (uint64_t)0x1b0, 0, false);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        r1 = FUN_14006e5e0(r0);
-        v0 = r1;
+    mem = DAT_1438cc980.Allocate(sizeof(EffectSetting), 0, false);
+    if (mem != nullptr) {
+        filter = new (mem) EffectSetting();
     } else {
-        v0 = 0;
+        filter = nullptr;
     }
-    *(uint32_t*)(v0 + 0x70) = 0;
-    *(uint64_t*)(v0 + 0x80) = (uint64_t)0;
-    return v0;
+    filter->data.iFlags = 0;
+    filter->data.pAssociatedSkill = nullptr;
+    return filter;
 }
 }   // namespace f4m_14006fb00
 
 // @f4 0x14006fb70
 namespace f4m_14006fb70 {
-struct EffectSetting;
 
-struct EffectForm
+class ActorValueInfo;
+class TESForm;
+
+struct EffectSettingData
 {
-    const void* methods;
-    const void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    uint32_t iFlags;                // 0x00
+    float fBaseCost;                // 0x04
+    TESForm* pAssociatedForm;       // 0x08
+    ActorValueInfo* pAssociatedSkill; // 0x10
+    char pad18[0x08];               // 0x18
+    uint16_t iNumCounterEffects;    // 0x20
+    char pad22[0x06];               // 0x22
+    void* pLight;                   // 0x28
+    float fTaperWeight;             // 0x30
+    char pad34[0x04];               // 0x34
+    void* pEffectShader;            // 0x38
+    void* pEnchantEffect;           // 0x40
+    int32_t iMinimumSkill;          // 0x48
+    int32_t iSpellmakingArea;       // 0x4c
+    float fSpellmakingChargeTime;   // 0x50
+    float fTaperCurve;              // 0x54
+    float fTaperDuration;           // 0x58
+    float fSecondaryAVWeight;       // 0x5c
+    int32_t eArchetype;             // 0x60
+    char pad64[0x04];               // 0x64
+    ActorValueInfo* pPrimaryAV;     // 0x68
+    void* pProjectileBase;          // 0x70
+    void* pExplosion;               // 0x78
+    int32_t eCastingType;           // 0x80
+    int32_t eDelivery;              // 0x84
 };
 
-struct EffectName
+class EffectSetting
 {
-    const void* methods;
-    const char* text;
+public:
+    char pad00[0x60];               // 0x00
+    bool (*pFilterValidationFunction)(EffectSetting*, void*); // 0x60
+    void* pFilterValidationItem;    // 0x68
+    EffectSettingData data;         // 0x70
+
+    // src: PC_PDB_2019 0x14006fb70
+    uint8_t FilterCompare(EffectSetting* apFilter, bool abAnyFlags, unsigned int aiFlagsNotSet);
 };
 
-struct EffectMenuDisplay
+uint8_t EffectSetting::FilterCompare(EffectSetting* apFilter, bool abAnyFlags, unsigned int aiFlagsNotSet)
 {
-    const void* methods;
-    const void* displayObject;
-};
-
-struct EffectKeywords
-{
-    const void* methods;
-    const void* keywordInterface;
-    const void* keywords;
-    uint32_t count;
-};
-
-struct EffectProperties
-{
-    uint32_t flags;
-    float baseCost;
-    const void* associatedForm;
-    const void* associatedSkill;
-    const void* resistance;
-    uint16_t counterEffectCount;
-    const void* light;
-    float taperWeight;
-    const void* effectShader;
-    const void* enchantmentShader;
-    int32_t minimumSkill;
-    int32_t craftingArea;
-    float craftingChargeTime;
-    float taperCurve;
-    float taperDuration;
-    float secondaryValueWeight;
-    int32_t archetype;
-    const void* primaryActorValue;
-    const void* projectile;
-    const void* explosion;
-    int32_t castingType;
-    int32_t delivery;
-};
-
-struct EffectSetting
-{
-    EffectForm form;
-    EffectName name;
-    EffectMenuDisplay menu;
-    EffectKeywords keywords;
-    bool (*validateFilter)(EffectSetting* candidate, void* context);
-    void* filterContext;
-    EffectProperties properties;
-};
-
-// EffectSetting::FilterCompare (this = the candidate); the low byte of the 0/1 result is returned.
-// src: PC_PDB_2019 0x14006fb70
-uint8_t FUN_14006fb70(EffectSetting* candidate, const EffectSetting* filter,
-                   bool matchAnyFlag, uint32_t excludedFlags)
-{
-    if (!filter)
+    if (!apFilter)
         return true;
 
     uint32_t accepted = 0;
-    if (!filter->validateFilter || filter->validateFilter(candidate, filter->filterContext))
+    if (!apFilter->pFilterValidationFunction || apFilter->pFilterValidationFunction(this, apFilter->pFilterValidationItem))
     {
-        const uint32_t requiredFlags = filter->properties.flags;
+        const uint32_t requiredFlags = apFilter->data.iFlags;
         bool flagsMatch = true;
         if (requiredFlags)
         {
-            if (matchAnyFlag)
-                flagsMatch = (candidate->properties.flags & requiredFlags) != 0;
+            if (abAnyFlags)
+                flagsMatch = (this->data.iFlags & requiredFlags) != 0;
             else
-                flagsMatch = (candidate->properties.flags & requiredFlags) == requiredFlags;
+                flagsMatch = (this->data.iFlags & requiredFlags) == requiredFlags;
         }
 
         if (flagsMatch)
         {
             uint32_t passesExclusion = 1;
-            if (excludedFlags)
-                passesExclusion = (candidate->properties.flags & excludedFlags) != excludedFlags;
+            if (aiFlagsNotSet)
+                passesExclusion = (this->data.iFlags & aiFlagsNotSet) != aiFlagsNotSet;
 
             if (passesExclusion)
-                accepted = candidate->properties.associatedSkill == filter->properties.associatedSkill &&
-                    candidate->properties.castingType == filter->properties.castingType &&
-                    candidate->properties.delivery == filter->properties.delivery;
+                accepted = this->data.pAssociatedSkill == apFilter->data.pAssociatedSkill &&
+                    this->data.eCastingType == apFilter->data.eCastingType &&
+                    this->data.eDelivery == apFilter->data.eDelivery;
         }
     }
     return static_cast<uint8_t>(accepted);
@@ -629,140 +653,219 @@ void SetValueAndApplyFlags(void* object, uint32_t value)
 
 // @f4 0x14006fcd0
 namespace f4m_14006fcd0 {
-extern const char* FUN_14006c380(int32_t archetype);
+namespace EffectArchetypes {
+enum ArchetypeID : int;
+const char* GetArchetypeName(ArchetypeID);
+}
 
-const char* FUN_14006fcd0(const void* effectSetting)
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x60];
+        EffectArchetypes::ArchetypeID eArchetype;
+    };
+
+    char pad08[0x68];
+    EffectSettingData data;
+
+    virtual const char* GetObjectTypeName() const;
+};
+
+// src: PC_PDB_2019 0x14006fcd0
+const char* EffectSetting::GetObjectTypeName() const
 {
-    const char* record = static_cast<const char*>(effectSetting);
-    const int32_t archetype = *reinterpret_cast<const int32_t*>(record + 0xD0);
-    return FUN_14006c380(archetype);
+    return EffectArchetypes::GetArchetypeName(data.eArchetype);
 }
 }   // namespace f4m_14006fcd0
 
 // @f4 0x14006fcf0
 namespace f4m_14006fcf0 {
-extern "C" void* FUN_1404ace70(void* a, unsigned int b);
+class BGSImpactData;
 
-struct Other {
-    char pad[0x88];
-    void* field88;
+class BGSImpactDataSet {
+public:
+    BGSImpactData* GetImpactData(unsigned int);
 };
 
-struct Self {
-    char pad[0x110];
-    void* field110;
-    char pad2[8];
-    Other* ptr120;
+class BGSDualCastData {
+public:
+    char pad00[0x88];
+    BGSImpactDataSet* field88;
 };
 
-void* FUN_14006fcf0(Self* self, bool useAlt, unsigned int c)
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0xA0];
+        BGSImpactDataSet* pImpactDataSet;
+        char padA8[0x08];
+        BGSDualCastData* pDualCastData;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    BGSImpactData* GetImpactData(bool abDualCasting, unsigned int aehkMatType);
+};
+
+// src: PC_PDB_2019 0x14006fcf0
+BGSImpactData* EffectSetting::GetImpactData(bool abDualCasting, unsigned int aehkMatType)
 {
-    void* result = self->field110;
-    if (useAlt) {
-        Other* o = self->ptr120;
-        if (o) {
-            void* alt = o->field88;
+    BGSImpactDataSet* result = data.pImpactDataSet;
+    if (abDualCasting) {
+        BGSDualCastData* dualCast = data.pDualCastData;
+        if (dualCast) {
+            BGSImpactDataSet* alt = dualCast->field88;
             if (alt)
                 result = alt;
         }
     }
     if (result)
-        return FUN_1404ace70(result, c);
-    return 0;
+        return result->GetImpactData(aehkMatType);
+    return nullptr;
 }
 }   // namespace f4m_14006fcf0
 
 // @f4 0x14006fd30
 namespace f4m_14006fd30 {
-struct Other {
-    char pad[0x1a];
-    unsigned char byte1A;
-};
+class BGSKeyword;
 
-struct Self {
-    char pad[0x78];
-    Other* ptr78;
-};
-
-void* FUN_14006fd30(Self* self)
+class TESForm
 {
-    Other* o = self->ptr78;
-    if (o && o->byte1A == 4)
-        return o;
+public:
+    char pad00[0x1a];
+    unsigned char cFormType;
+};
+
+class BGSKeyword : public TESForm
+{
+};
+
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        char pad00[0x8];
+        TESForm* pAssociatedForm;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    BGSKeyword* GetAssociatedKeyword() const;
+};
+
+// src: PC_PDB_2019 0x14006fd30
+BGSKeyword* EffectSetting::GetAssociatedKeyword() const
+{
+    BGSKeyword* result = (BGSKeyword*)data.pAssociatedForm;
+    if (result && result->cFormType == 4)
+        return result;
     return 0;
 }
 }   // namespace f4m_14006fd30
 
 // @f4 0x14006fd50
 namespace f4m_14006fd50 {
-struct PluginFileList;
-struct KeywordQueryContext;
 
-struct Form
+class BGSKeyword;
+class TBO_InstanceData;
+enum ENUM_FORM_ID : uint32_t;
+
+struct TESForm
 {
-    void** dispatch;
-    PluginFileList* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    char pad00[0x1a];
+    uint8_t cFormType; // 0x1a
 };
 
-struct EffectSetting
+class EffectSetting
 {
-    const Form* GetAssociatedForm() const
+public:
+    const TESForm* QAssociatedForm() const
     {
-        const size_t associatedFormOffset = 0x30;
-        return *reinterpret_cast<const Form* const*>(reinterpret_cast<const char*>(this) + associatedFormOffset);
+        return *reinterpret_cast<const TESForm* const*>(reinterpret_cast<const char*>(this) + 0x30);
     }
 
     int32_t GetArchetype() const
     {
-        const size_t archetypeOffset = 0x88;
-        return *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(this) + archetypeOffset);
+        return *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(this) + 0x88);
     }
 
-    bool FUN_14006fd50(const Form* keyword, const KeywordQueryContext* context) const;
+    // src: PC_PDB_2019 0x14006fd50
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-bool FUN_140141320(const EffectSetting* effect, const Form* keyword, const KeywordQueryContext* context);
-uint32_t FUN_14006c410(int32_t archetype);
-
-bool EffectSetting::FUN_14006fd50(const Form* keyword, const KeywordQueryContext* context) const
+class BGSKeywordForm
 {
-    bool hasKeyword = FUN_140141320(this, keyword, context);
-    if (!hasKeyword && FUN_14006c410(GetArchetype()) == 4 && keyword)
+public:
+    static bool HasKeyword(const EffectSetting* self, const BGSKeyword* apKeyword, const TBO_InstanceData* apData);
+};
+
+struct EffectArchetypes
+{
+    static uint32_t GetAssociatedFormType(int32_t aeID);
+};
+
+bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const
+{
+    bool bresult = BGSKeywordForm::HasKeyword(this, apKeyword, apData);
+    if (!bresult && EffectArchetypes::GetAssociatedFormType(GetArchetype()) == 4 && apKeyword)
     {
-        const Form* associated = GetAssociatedForm();
-        if (!associated || associated->type != 4)
-            associated = 0;
-        hasKeyword = keyword == associated;
+        const TESForm* pAssociatedForm = QAssociatedForm();
+        if (!pAssociatedForm || pAssociatedForm->cFormType != 4)
+            pAssociatedForm = 0;
+        bresult = (const TESForm*)apKeyword == pAssociatedForm;
     }
-    return hasKeyword;
+    return bresult;
 }
 }   // namespace f4m_14006fd50
 
 // @f4 0x14006fdd0
 namespace f4m_14006fdd0 {
-struct Cls_14006fdd0 {
-    uint8_t unk00[0x180];
-    uint8_t* unk180;
-    uint8_t unk188[8];
-    uint32_t unk190;
+class BGSSoundDescriptorForm;
+
+namespace MagicSystem {
+enum SoundID : int {
+    ESSID_DRAWSHEATHE_LPM = 0,
+    ESSID_CHARGE = 1,
+    ESSID_READY_LOOP = 2,
+    ESSID_RELEASE = 3,
+    ESSID_CAST_LOOP = 4,
+    ESSID_HIT = 5,
+    ESSID_COUNT = 6,
+};
+}
+
+class EffectSetting {
+public:
+    struct SoundPair {
+        MagicSystem::SoundID eID;
+        BGSSoundDescriptorForm* pSound;
+    };
+
+    char pad00[0x180];
+    struct {
+        SoundPair* data;
+        uint8_t pad08[8];
+        uint32_t size;
+    } EffectSounds;
+
+    BGSSoundDescriptorForm* GetSound(MagicSystem::SoundID aeID) const;
 };
 
-extern "C" void* FUN_14006fdd0(Cls_14006fdd0* self, uint32_t key)
+// src: PC_PDB_2019 0x14006fdd0
+BGSSoundDescriptorForm* EffectSetting::GetSound(MagicSystem::SoundID aeID) const
 {
-    uint32_t count = self->unk190;
-    void* result = nullptr;
+    uint32_t count = EffectSounds.size;
+    BGSSoundDescriptorForm* result = nullptr;
     uint32_t i = 0;
     do {
         if (i >= count) {
             break;
         }
-        uint64_t idx = static_cast<uint64_t>(i) + static_cast<uint64_t>(i);
-        if (*reinterpret_cast<uint32_t*>(self->unk180 + idx * 8) == key) {
-            result = *reinterpret_cast<void**>(self->unk180 + idx * 8 + 8);
+        if (EffectSounds.data[i].eID == aeID) {
+            result = EffectSounds.data[i].pSound;
         }
         ++i;
     } while (result == nullptr);
@@ -835,25 +938,37 @@ void EffectSetting::SetSound(MagicSystem::SoundID aeID, BGSSoundDescriptorForm* 
 
 // @f4 0x14006fea0
 namespace f4m_14006fea0 {
-struct Other {
-    char pad[0x68];
-    void* field68;
+class BGSProjectile;
+
+class BGSDualCastData {
+public:
+    char pad00[0x68];
+    BGSProjectile* field68;
 };
 
-struct Self {
-    char pad[0xe0];
-    void* defaultE0;
-    char pad2[0x38];
-    Other* ptr120;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x70];
+        BGSProjectile* pProjectileBase;
+        char pad78[0x38];
+        BGSDualCastData* pDualCastData;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    BGSProjectile* GetProjectile(bool abDualCasting);
 };
 
-void* FUN_14006fea0(Self* self, bool useAlt)
+// src: PC_PDB_2019 0x14006fea0
+BGSProjectile* EffectSetting::GetProjectile(bool abDualCasting)
 {
-    void* result = self->defaultE0;
-    if (useAlt) {
-        Other* o = self->ptr120;
-        if (o) {
-            void* alt = o->field68;
+    BGSProjectile* result = data.pProjectileBase;
+    if (abDualCasting) {
+        BGSDualCastData* dualCast = data.pDualCastData;
+        if (dualCast) {
+            BGSProjectile* alt = dualCast->field68;
             if (alt)
                 result = alt;
         }
@@ -864,25 +979,37 @@ void* FUN_14006fea0(Self* self, bool useAlt)
 
 // @f4 0x14006fed0
 namespace f4m_14006fed0 {
-struct Other {
-    char pad[0x70];
-    void* field70;
+class BGSExplosion;
+
+class BGSDualCastData {
+public:
+    char pad00[0x70];
+    BGSExplosion* field70;
 };
 
-struct Self {
-    char pad[0xe8];
-    void* defaultE8;
-    char pad2[0x30];
-    Other* ptr120;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x78];
+        BGSExplosion* pExplosion;
+        char pad80[0x30];
+        BGSDualCastData* pDualCastData;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    BGSExplosion* GetExplosion(bool abDualCasting);
 };
 
-void* FUN_14006fed0(Self* self, bool useAlt)
+// src: PC_PDB_2019 0x14006fed0
+BGSExplosion* EffectSetting::GetExplosion(bool abDualCasting)
 {
-    void* result = self->defaultE8;
-    if (useAlt) {
-        Other* o = self->ptr120;
-        if (o) {
-            void* alt = o->field70;
+    BGSExplosion* result = data.pExplosion;
+    if (abDualCasting) {
+        BGSDualCastData* dualCast = data.pDualCastData;
+        if (dualCast) {
+            BGSExplosion* alt = dualCast->field70;
             if (alt)
                 result = alt;
         }
@@ -893,36 +1020,49 @@ void* FUN_14006fed0(Self* self, bool useAlt)
 
 // @f4 0x14006ff00
 namespace f4m_14006ff00 {
-struct Holder {
-    char pad[0x28];
-    void* field28;
+class TESEffectShader;
+
+class BGSReferenceEffect {
+public:
+    char pad00[0x28];
+    TESEffectShader* field28;
 };
 
-struct Other {
-    char pad[0x78];
-    void* field78;
+class BGSDualCastData {
+public:
+    char pad00[0x78];
+    TESEffectShader* field78;
 };
 
-struct Self {
-    char pad[0xa8];
-    void* fieldA8;
-    char pad2[0x70];
-    Other* ptr120;
-    char pad3[0x10];
-    Holder* ptr138;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x38];
+        TESEffectShader* pEffectShader;
+        char pad40[0x70];
+        BGSDualCastData* pDualCastData;
+        char padB8[0x10];
+        BGSReferenceEffect* pHitVisuals;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    TESEffectShader* GetEffectShader(bool abDualCasting);
 };
 
-void* FUN_14006ff00(Self* self, bool useAlt)
+// src: PC_PDB_2019 0x14006ff00
+TESEffectShader* EffectSetting::GetEffectShader(bool abDualCasting)
 {
-    void* result;
-    if (self->ptr138)
-        result = self->ptr138->field28;
+    TESEffectShader* result;
+    if (data.pHitVisuals)
+        result = data.pHitVisuals->field28;
     else
-        result = self->fieldA8;
-    if (useAlt) {
-        Other* o = self->ptr120;
-        if (o) {
-            void* alt = o->field78;
+        result = data.pEffectShader;
+    if (abDualCasting) {
+        BGSDualCastData* dualCast = data.pDualCastData;
+        if (dualCast) {
+            TESEffectShader* alt = dualCast->field78;
             if (alt)
                 result = alt;
         }
@@ -933,36 +1073,49 @@ void* FUN_14006ff00(Self* self, bool useAlt)
 
 // @f4 0x14006ff40
 namespace f4m_14006ff40 {
-struct Holder {
-    char pad[0x20];
-    void* field20;
+class BGSArtObject;
+
+class BGSReferenceEffect {
+public:
+    char pad00[0x20];
+    BGSArtObject* field20;
 };
 
-struct Other {
-    char pad[0x80];
-    void* field80;
+class BGSDualCastData {
+public:
+    char pad00[0x80];
+    BGSArtObject* field80;
 };
 
-struct Self {
-    char pad[0x108];
-    void* field108;
-    char pad2[0x10];
-    Other* ptr120;
-    char pad3[0x10];
-    Holder* ptr138;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0x98];
+        BGSArtObject* pHitEffectArt;
+        char padA0[0x10];
+        BGSDualCastData* pDualCastData;
+        char padB8[0x10];
+        BGSReferenceEffect* pHitVisuals;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    BGSArtObject* GetHitEffectArt(bool abDualCasting);
 };
 
-void* FUN_14006ff40(Self* self, bool useAlt)
+// src: PC_PDB_2019 0x14006ff40
+BGSArtObject* EffectSetting::GetHitEffectArt(bool abDualCasting)
 {
-    void* result;
-    if (self->ptr138)
-        result = self->ptr138->field20;
+    BGSArtObject* result;
+    if (data.pHitVisuals)
+        result = data.pHitVisuals->field20;
     else
-        result = self->field108;
-    if (useAlt) {
-        Other* o = self->ptr120;
-        if (o) {
-            void* alt = o->field80;
+        result = data.pHitEffectArt;
+    if (abDualCasting) {
+        BGSDualCastData* dualCast = data.pDualCastData;
+        if (dualCast) {
+            BGSArtObject* alt = dualCast->field80;
             if (alt)
                 result = alt;
         }
@@ -973,25 +1126,37 @@ void* FUN_14006ff40(Self* self, bool useAlt)
 
 // @f4 0x14006ff80
 namespace f4m_14006ff80 {
-struct Other {
-    char pad[0x88];
-    void* field88;
+class BGSImpactDataSet;
+
+class BGSDualCastData {
+public:
+    char pad00[0x88];
+    BGSImpactDataSet* field88;
 };
 
-struct Self {
-    char pad[0x110];
-    void* field110;
-    char pad2[8];
-    Other* ptr120;
+class EffectSetting {
+public:
+    struct EffectSettingData {
+        char pad00[0xA0];
+        BGSImpactDataSet* pImpactDataSet;
+        char padA8[0x08];
+        BGSDualCastData* pDualCastData;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    BGSImpactDataSet* GetImpactDataSet(bool abDualCasting);
 };
 
-void* FUN_14006ff80(Self* self, bool useAlt)
+// src: PC_PDB_2019 0x14006ff80
+BGSImpactDataSet* EffectSetting::GetImpactDataSet(bool abDualCasting)
 {
-    void* result = self->field110;
-    if (useAlt) {
-        Other* o = self->ptr120;
-        if (o) {
-            void* alt = o->field88;
+    BGSImpactDataSet* result = data.pImpactDataSet;
+    if (abDualCasting) {
+        BGSDualCastData* dualCast = data.pDualCastData;
+        if (dualCast) {
+            BGSImpactDataSet* alt = dualCast->field88;
             if (alt)
                 result = alt;
         }
@@ -1002,21 +1167,40 @@ void* FUN_14006ff80(Self* self, bool useAlt)
 
 // @f4 0x14006ffb0
 namespace f4m_14006ffb0 {
-struct Other {
-    char pad[0x134];
-    unsigned int flags;
-};
-
-struct Self {
-    char pad[0xe8];
-    Other* ptrE8;
-};
-
-bool FUN_14006ffb0(Self* self)
+class BGSExplosion
 {
-    Other* o = self->ptrE8;
+public:
+    struct BGSExplosionData
+    {
+        char pad00[0x5c];
+        unsigned int uiFlags;
+    };
+
+    char pad00[0xd8];
+    BGSExplosionData Data;
+};
+
+class EffectSetting
+{
+public:
+    struct EffectSettingData
+    {
+        char pad00[0x78];
+        BGSExplosion* pExplosion;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    bool DoesExplosionHandleMagicFindTargets() const;
+};
+
+// src: PC_PDB_2019 0x14006ffb0
+bool EffectSetting::DoesExplosionHandleMagicFindTargets() const
+{
+    BGSExplosion* o = data.pExplosion;
     if (o) {
-        unsigned int bits = o->flags;
+        unsigned int bits = o->Data.uiFlags;
         unsigned char bit = (unsigned char)(bits >> 7);
         if (bit & 1)
             return true;
@@ -1027,24 +1211,41 @@ bool FUN_14006ffb0(Self* self)
 
 // @f4 0x14006ffe0
 namespace f4m_14006ffe0 {
-struct ReferenceState
+class BGSDualCastData
 {
-    uint8_t stateHeader[0x80];
-    void* activeObject;
-    void* auxiliaryObject;
-    uint8_t flags;
+public:
+    struct BGSDualCastDataDEF
+    {
+        char pad00[0x18];
+        void* pHitEffectArt; // 0x18
+        char pad20[0x28 - 0x20];
+        unsigned char uiFlags; // 0x28
+    };
+
+    char pad00[0x68];
+    BGSDualCastDataDEF Data;
 };
 
-struct ObjectReference
+class EffectSetting
 {
-    uint8_t referenceHeader[0x120];
-    ReferenceState* state;
+public:
+    struct EffectSettingData
+    {
+        char pad00[0xb0];
+        BGSDualCastData* pDualCastData;
+    };
+
+    char pad00[0x70];
+    EffectSettingData data;
+
+    bool IsHitEffectArtScaleOverridden() const;
 };
 
-bool FUN_14006ffe0(const ObjectReference* reference)
+// src: PC_PDB_2019 0x14006ffe0
+bool EffectSetting::IsHitEffectArtScaleOverridden() const
 {
-    const ReferenceState* state = reference->state;
-    if (state && state->activeObject && !(state->flags & 1))
+    const BGSDualCastData* pDualCastData = data.pDualCastData;
+    if (pDualCastData && pDualCastData->Data.pHitEffectArt && !(pDualCastData->Data.uiFlags & 1))
         return true;
     return false;
 }

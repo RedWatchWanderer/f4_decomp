@@ -4,6 +4,8 @@
 #include <atomic>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "NiBlendAccumTransformInterpolator.h"
+#include "NiBlendInterpolator.h"
 
 // @f4 0x141c27020
 namespace f4m_141c27020 {
@@ -654,26 +656,18 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream& kStream)
 }   // namespace f4m_141c279d0
 
 // @f4 0x141c27af0
-namespace f4m_141c27af0 {
-void FUN_141c29d10();
-
-void FUN_141c27af0(void)
+// src: PC_PDB_2019 0x141c27af0
+void NiBlendAccumTransformInterpolator::LinkObject(NiStream& kStream)
 {
-    FUN_141c29d10();
-    return;
+    NiBlendInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c27af0
 
 // @f4 0x141c27b00
-namespace f4m_141c27b00 {
-void FUN_141c29d20();
-
-void FUN_141c27b00(void)
+// src: PC_PDB_2019 0x141c27b00
+bool NiBlendAccumTransformInterpolator::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c29d20();
-    return;
+    return NiBlendInterpolator::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c27b00
 
 // @f4 0x141c27b10
 namespace f4m_141c27b10 {
@@ -798,11 +792,9 @@ void FUN_141c27c80(Object* apThis)
 }   // namespace f4m_141c27c80
 
 // @f4 0x141c27eb0
-namespace f4m_141c27eb0 {
-class NiBlendAccumTransformInterpolator;
-
-bool FUN_141c27eb0(const NiBlendAccumTransformInterpolator*)
+// src: PC_PDB_2019 0x141c27eb0
+bool NiBlendAccumTransformInterpolator::IsTransformValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c27eb0
+

@@ -2,18 +2,20 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "NiBlendColorInterpolator.h"
+#include "NiBlendInterpolator.h"
+#include "NiBlendPoint3Interpolator.h"
+#include "NiBlendQuaternionInterpolator.h"
+#include "NiInterpolator.h"
 
 // @f4 0x141c32190
-namespace f4m_141c32190 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c31c50();
-
-void FUN_141c32190(void)
+namespace CreateNS_NiBlendColorInterpolator {
+// src: PC_PDB_2019 0x141c32190
+NiObject* Create()
 {
-    FUN_141c31c50();
-    return;
+    return NiBlendColorInterpolator::CreateObject();
 }
-}   // namespace f4m_141c32190
+}
 
 // @f4 0x141c32230
 namespace f4m_141c32230 {
@@ -56,59 +58,39 @@ const NiRTTI* NiBlendColorInterpolator::GetRTTI() const
 }   // namespace f4m_141c32290
 
 // @f4 0x141c322a0
-namespace f4m_141c322a0 {
-void FUN_141c2bd50();
-
-void FUN_141c322a0(void)
+// src: PC_PDB_2019 0x141c322a0
+bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
-    FUN_141c2bd50();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
-}   // namespace f4m_141c322a0
 
 // @f4 0x141c322b0
-namespace f4m_141c322b0 {
-void FUN_141c2bd70();
-
-void FUN_141c322b0(void)
+// src: PC_PDB_2019 0x141c322b0
+bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
-    FUN_141c2bd70();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c322b0
 
 // @f4 0x141c322c0
-namespace f4m_141c322c0 {
-void FUN_141c2bd90();
-
-void FUN_141c322c0(void)
+// src: PC_PDB_2019 0x141c322c0
+bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
-    FUN_141c2bd90();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c322c0
 
 // @f4 0x141c322d0
-namespace f4m_141c322d0 {
-void FUN_141c2bd60();
-
-void FUN_141c322d0(void)
+// src: PC_PDB_2019 0x141c322d0
+bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
-    FUN_141c2bd60();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c322d0
 
 // @f4 0x141c322e0
-namespace f4m_141c322e0 {
-void FUN_141c2bd40();
-
-void FUN_141c322e0(void)
+// src: PC_PDB_2019 0x141c322e0
+bool NiBlendColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
-    FUN_141c2bd40();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c322e0
 
 // @f4 0x141c32400
 namespace f4m_141c32400 {
@@ -147,26 +129,18 @@ void FUN_141c32400(Object* apThis, Arg1* apArg1)
 }   // namespace f4m_141c32400
 
 // @f4 0x141c324b0
-namespace f4m_141c324b0 {
-void FUN_141c29d10();
-
-void FUN_141c324b0(void)
+// src: PC_PDB_2019 0x141c324b0
+void NiBlendPoint3Interpolator::LinkObject(NiStream& kStream)
 {
-    FUN_141c29d10();
-    return;
+    NiBlendInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c324b0
 
 // @f4 0x141c324c0
-namespace f4m_141c324c0 {
-void FUN_141c29d20();
-
-void FUN_141c324c0(void)
+// src: PC_PDB_2019 0x141c324c0
+bool NiBlendPoint3Interpolator::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c29d20();
-    return;
+    return NiBlendInterpolator::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c324c0
 
 // @f4 0x141c324d0
 namespace f4m_141c324d0 {
@@ -261,14 +235,11 @@ bool Update(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObj
 }   // namespace f4m_141c326a0
 
 // @f4 0x141c32720
-namespace f4m_141c32720 {
-class NiBlendPoint3Interpolator;
-
-bool FUN_141c32720(const NiBlendPoint3Interpolator*)
+// src: PC_PDB_2019 0x141c32720
+bool NiBlendPoint3Interpolator::IsPoint3ValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c32720
 
 // @f4 0x141c32730
 namespace f4m_141c32730 {
@@ -382,16 +353,13 @@ void Object_141c32790::FUN_141c32790(Inner_141c32790* a_object)
 }   // namespace f4m_141c32790
 
 // @f4 0x141c32a80
-namespace f4m_141c32a80 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c32570();
-
-void FUN_141c32a80(void)
+namespace CreateNS_NiBlendPoint3Interpolator {
+// src: PC_PDB_2019 0x141c32a80
+NiObject* Create()
 {
-    FUN_141c32570();
-    return;
+    return NiBlendPoint3Interpolator::CreateObject();
 }
-}   // namespace f4m_141c32a80
+}
 
 // @f4 0x141c32aa0
 namespace f4m_141c32aa0 {
@@ -434,59 +402,39 @@ const NiRTTI* NiBlendPoint3Interpolator::GetRTTI() const
 }   // namespace f4m_141c32b00
 
 // @f4 0x141c32b10
-namespace f4m_141c32b10 {
-void FUN_141c2bd50();
-
-void FUN_141c32b10(void)
+// src: PC_PDB_2019 0x141c32b10
+bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
-    FUN_141c2bd50();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
-}   // namespace f4m_141c32b10
 
 // @f4 0x141c32b20
-namespace f4m_141c32b20 {
-void FUN_141c2bd80();
-
-void FUN_141c32b20(void)
+// src: PC_PDB_2019 0x141c32b20
+bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue)
 {
-    FUN_141c2bd80();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c32b20
 
 // @f4 0x141c32b30
-namespace f4m_141c32b30 {
-void FUN_141c2bd90();
-
-void FUN_141c32b30(void)
+// src: PC_PDB_2019 0x141c32b30
+bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
-    FUN_141c2bd90();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c32b30
 
 // @f4 0x141c32b40
-namespace f4m_141c32b40 {
-void FUN_141c2bd60();
-
-void FUN_141c32b40(void)
+// src: PC_PDB_2019 0x141c32b40
+bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
-    FUN_141c2bd60();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c32b40
 
 // @f4 0x141c32b50
-namespace f4m_141c32b50 {
-void FUN_141c2bd40();
-
-void FUN_141c32b50(void)
+// src: PC_PDB_2019 0x141c32b50
+bool NiBlendPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
-    FUN_141c2bd40();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c32b50
 
 // @f4 0x141c32b60
 namespace f4m_141c32b60 {
@@ -587,26 +535,18 @@ void NiBlendQuaternionInterpolator::FUN_141c32cb0(Stream_141c32cb0* stream) thro
 }   // namespace f4m_141c32cb0
 
 // @f4 0x141c32cf0
-namespace f4m_141c32cf0 {
-void FUN_141c29d10();
-
-void FUN_141c32cf0(void)
+// src: PC_PDB_2019 0x141c32cf0
+void NiBlendQuaternionInterpolator::LinkObject(NiStream& kStream)
 {
-    FUN_141c29d10();
-    return;
+    NiBlendInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c32cf0
 
 // @f4 0x141c32d00
-namespace f4m_141c32d00 {
-void FUN_141c29d20();
-
-void FUN_141c32d00(void)
+// src: PC_PDB_2019 0x141c32d00
+bool NiBlendQuaternionInterpolator::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c29d20();
-    return;
+    return NiBlendInterpolator::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c32d00
 
 // @f4 0x141c32d10
 namespace f4m_141c32d10 {
@@ -695,14 +635,11 @@ bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, N
 }   // namespace f4m_141c32ee0
 
 // @f4 0x141c32f60
-namespace f4m_141c32f60 {
-class NiBlendQuaternionInterpolator;
-
-bool FUN_141c32f60(const NiBlendQuaternionInterpolator*)
+// src: PC_PDB_2019 0x141c32f60
+bool NiBlendQuaternionInterpolator::IsQuaternionValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c32f60
 
 // @f4 0x141c32f70
 namespace f4m_141c32f70 {

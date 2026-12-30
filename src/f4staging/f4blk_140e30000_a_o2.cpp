@@ -249,22 +249,27 @@ float Owner::FUN_140e3a420() const
 
 // @f4 0x140e3a450
 namespace f4m_140e3a450 {
-// The object whose field is written; the written float lives at offset 0x254.
-struct TargetObject {
+struct HighProcessData
+{
     char pad00[0x254];
-    float value;
+    float fHeadTrackTargetTimer;   // 0x254
 };
 
-// The receiver: holds the target pointer at offset 0x10.
-struct Container {
+class AIProcess
+{
+public:
+    void SetHeadTrackChangeTimer(float afTimer);
+
     char pad00[0x10];
-    TargetObject* target;
+    HighProcessData* pHigh;   // 0x10
 };
 
-void FUN_140e3a450(Container* self, float value) {
-    TargetObject* target = self->target;
+// src: PC_PDB_2019 0x140e3a450
+void AIProcess::SetHeadTrackChangeTimer(float afTimer)
+{
+    HighProcessData* target = pHigh;
     if (target)
-        target->value = value;
+        target->fHeadTrackTargetTimer = afTimer;
 }
 }   // namespace f4m_140e3a450
 
@@ -652,41 +657,44 @@ bool HasOptionalDwordAt10Offset318(const uint32_t* const* fields) {
 
 // @f4 0x140e3ab30
 namespace f4m_140e3ab30 {
-extern "C" void FUN_140e3a690(void* self);
+class DialogueItem;
+class TESTopic;
 
-// src: reasoned name
-struct Object
+struct HighProcessData
 {
-    uint8_t m_auGap000[0x20];
-    void*   m_pField20;   // 0x20
+    char pad00[0x438];
+    DialogueItem* pGreetTopic;   // 0x438
 };
 
-// src: reasoned name
-struct Node
+class DialogueItem
 {
-    uint8_t m_auGap000[0x438];
-    Object* m_pField438;  // 0x438
+public:
+    char pad00[0x20];
+    TESTopic* pTopic;   // 0x20
 };
 
-// src: reasoned name
-struct Self
+class AIProcess
 {
-    uint8_t m_auGap00[0x10];
-    Node*   m_pField10;   // 0x10
+public:
+    void CleanUpGreetingInfo();
+    DialogueItem* GetGreetingInfo();
+
+    char pad00[0x10];
+    HighProcessData* pHigh;   // 0x10
 };
 
-// src: reasoned name
-Object* FUN_140e3ab30(Self* self)
+// src: PC_PDB_2019 0x140e3ab30
+DialogueItem* AIProcess::GetGreetingInfo()
 {
-    Node* node = self->m_pField10;
+    HighProcessData* node = pHigh;
     if (!node)
         return NULL;
 
-    Object* object = node->m_pField438;
-    if (!object || object->m_pField20)
+    DialogueItem* object = node->pGreetTopic;
+    if (!object || object->pTopic)
         return object;
 
-    FUN_140e3a690(self);
+    CleanUpGreetingInfo();
     return NULL;
 }
 }   // namespace f4m_140e3ab30

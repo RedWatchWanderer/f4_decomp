@@ -6,6 +6,11 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "BSSystemDir.h"
+#include "BSSystemFile.h"
+#include "NiFile.h"
+#include "NiFilename.h"
+#include "NiPath.h"
 
 // @f4 0x141b3e0e0
 namespace f4m_141b3e0e0 {
@@ -199,13 +204,11 @@ void RemoveDotDots(char* pcPath)
 }   // namespace f4m_141b3e3b0
 
 // @f4 0x141b3e530
-namespace f4m_141b3e530 {
-// Always false (a trivial override).
-bool FUN_141b3e530()
+// src: PC_PDB_2019 0x141b3e530
+bool NiPath::Standardize(char* pcPath)
 {
     return false;
 }
-}   // namespace f4m_141b3e530
 
 // @f4 0x141b3e540
 namespace f4m_141b3e540 {
@@ -689,10 +692,11 @@ uint64_t FUN_141b3ed80(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_141b3ed80
 
 // @f4 0x141b3edc0
-namespace f4m_141b3edc0 {
-extern "C" int FUN_141b56bd0();
-bool FUN_141b3edc0() { return FUN_141b56bd0() == 0; }
-}   // namespace f4m_141b3edc0
+// src: PC_PDB_2019 0x141b3edc0
+bool NiFile::DefaultCreateDirectoryFunc(const char* pcDirName)
+{
+    return BSSystemDir::MakeDir(pcDirName) == BSSystemFile::EC_NONE;
+}
 
 // @f4 0x141b3ede0
 namespace f4m_141b3ede0 {
@@ -782,15 +786,11 @@ PathParts::PathParts(const char* path) {
 }   // namespace f4m_141b3eea0
 
 // @f4 0x141b3ef10
-namespace f4m_141b3ef10 {
-void FUN_141b3ef80(void* a, void* b, uint64_t value);
-
-// Forwards with the value widened.
-void FUN_141b3ef10(void* a, void* b, uint32_t value)
+// src: PC_PDB_2019 0x141b3ef10
+bool NiFilename::GetFullPath(char* pcFullPath, unsigned int uiStrLen) const
 {
-    FUN_141b3ef80(a, b, value);
+    return Makepath(pcFullPath, uiStrLen);
 }
-}   // namespace f4m_141b3ef10
 
 // @f4 0x141b3ef20
 namespace f4m_141b3ef20 {

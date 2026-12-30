@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BGSCollisionLayer.h"
+#include "TESForm.h"
 
 // @f4 0x1404a7290
 namespace f4m_1404a7290 {
@@ -47,15 +49,11 @@ void BGSCollisionLayer::FUN_1404a7290()
 }   // namespace f4m_1404a7290
 
 // @f4 0x1404a72c0
-namespace f4m_1404a72c0 {
-void FUN_140153d20();
-
-void FUN_1404a72c0(void)
+// src: PC_PDB_2019 0x1404a72c0
+void BGSCollisionLayer::SetDelete(bool abDeleted)
 {
-    FUN_140153d20();
-    return;
+    TESForm::SetDelete(abDeleted);
 }
-}   // namespace f4m_1404a72c0
 
 // @f4 0x1404a72d0
 namespace f4m_1404a72d0 {

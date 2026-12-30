@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <memory>
+#include "BSGFxObject.h"
+#include "ButtonHintData.h"
+#include "ButtonHintDataWithClone.h"
+#include "Scaleform_GFx_FunctionHandler.h"
 
 // @f4 0x140b05080
 namespace f4m_140b05080 {
@@ -35,40 +39,28 @@ void FUN_140b05080(Object* apThis)
 }   // namespace f4m_140b05080
 
 // @f4 0x140b050d0
-namespace f4m_140b050d0 {
-void FUN_1420f1130(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b050d0(char* p0, uint8_t p1)
+// src: PC_PDB_2019 0x140b050d0
+void ButtonHintData::SetButtonDisabled(bool abDisabled)
 {
-    *reinterpret_cast<uint8_t*>((p0 + 0x91)) = p1;
-    FUN_1420f1130(p0, "ButtonDisabled", p1);
+    bButtonDisabled = abDisabled;
+    SetMemberBool("ButtonDisabled", abDisabled);
 }
-}   // namespace f4m_140b050d0
 
 // @f4 0x140b050f0
-namespace f4m_140b050f0 {
-void FUN_1420f1130(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b050f0(char* p0, uint8_t p1)
+// src: PC_PDB_2019 0x140b050f0
+void ButtonHintData::SetSecondaryButtonDisabled(bool abDisabled)
 {
-    *reinterpret_cast<uint8_t*>((p0 + 0x92)) = p1;
-    FUN_1420f1130(p0, "SecondaryButtonDisabled", p1);
+    bSecondaryButtonDisabled = abDisabled;
+    SetMemberBool("SecondaryButtonDisabled", abDisabled);
 }
-}   // namespace f4m_140b050f0
 
 // @f4 0x140b05110
-namespace f4m_140b05110 {
-void FUN_1420f1130(char*, const char*, uint8_t);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b05110(char* p0, uint8_t p1)
+// src: PC_PDB_2019 0x140b05110
+void ButtonHintData::SetButtonVisible(bool abVisible)
 {
-    *reinterpret_cast<uint8_t*>((p0 + 0x93)) = p1;
-    FUN_1420f1130(p0, "ButtonVisible", p1);
+    bButtonVisible = abVisible;
+    SetMemberBool("ButtonVisible", abVisible);
 }
-}   // namespace f4m_140b05110
 
 // @f4 0x140b05130
 namespace f4m_140b05130 {
@@ -92,17 +84,12 @@ void FlashingWidget::FUN_140b05130(bool a_flashing)
 }   // namespace f4m_140b05130
 
 // @f4 0x140b05390
-namespace f4m_140b05390 {
-void FUN_140b04d90(char*);
-void FUN_140b04fb0(char*, char*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140b05390(char* p0)
+// src: PC_PDB_2019 0x140b05390
+void ButtonHintDataWithClone::onAnnounceDataChange(const Scaleform::GFx::FunctionHandler::Params&)
 {
-    FUN_140b04d90(p0);
-    FUN_140b04fb0((p0 + 0x98), p0);
+    ReadValues();
+    ClonedButton.ImportValues(*this);
 }
-}   // namespace f4m_140b05390
 
 // @f4 0x140b053c0
 namespace f4m_140b053c0 {

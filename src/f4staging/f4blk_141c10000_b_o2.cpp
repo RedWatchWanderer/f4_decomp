@@ -4,6 +4,10 @@
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSBlendTreadTransfInterpolator.h"
+#include "BSMultiTargetTreadTransfController.h"
+#include "NiInterpController.h"
+#include "NiTimeController.h"
 
 // @f4 0x141c1b020
 namespace f4m_141c1b020 {
@@ -73,12 +77,10 @@ Entry_141c1b080* FUN_141c1b080(const EntryTable_141c1b080* table, uint16_t index
 }   // namespace f4m_141c1b080
 
 // @f4 0x141c1b0a0
-namespace f4m_141c1b0a0 {
-// Does nothing (an empty override or callback).
-void FUN_141c1b0a0()
+// src: PC_PDB_2019 0x141c1b0a0
+void BSMultiTargetTreadTransfController::SetInterpolator(NiInterpolator*, unsigned short)
 {
 }
-}   // namespace f4m_141c1b0a0
 
 // @f4 0x141c1b0b0
 namespace f4m_141c1b0b0 {
@@ -208,22 +210,17 @@ Entry_141c1b130* FUN_141c1b130(const EntryTable_141c1b130* table, uint16_t index
 }   // namespace f4m_141c1b130
 
 // @f4 0x141c1b150
-namespace f4m_141c1b150 {
-// Does nothing (an empty override or callback).
-void FUN_141c1b150()
+// src: PC_PDB_2019 0x141c1b150
+void BSMultiTargetTreadTransfController::SynchronizePoseInterpolator(NiInterpolator*, unsigned short)
 {
 }
-}   // namespace f4m_141c1b150
 
 // @f4 0x141c1b160
-namespace f4m_141c1b160 {
-// Virtual slot 58 of BSMultiTargetTreadTransfController: a stub that always
-// reports zero. It reads no state and takes no effective argument.
-int FUN_141c1b160()
+// src: PC_PDB_2019 0x141c1b160
+NiInterpolator* BSMultiTargetTreadTransfController::CreatePoseInterpolator(unsigned short)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141c1b160
 
 // @f4 0x141c1b170
 namespace f4m_141c1b170 {
@@ -391,15 +388,13 @@ void Object_141c1b430::FUN_141c1b430(Inner_141c1b430* a_object)
 }   // namespace f4m_141c1b430
 
 // @f4 0x141c1b450
-namespace f4m_141c1b450 {
-void FUN_141c1a780();
-
-void FUN_141c1b450(void)
+namespace CreateNS_BSMultiTargetTreadTransfController {
+// src: PC_PDB_2019 0x141c1b450
+NiObject* Create()
 {
-    FUN_141c1a780();
-    return;
+    return BSMultiTargetTreadTransfController::CreateObject();
 }
-}   // namespace f4m_141c1b450
+}
 
 // @f4 0x141c1b460
 namespace f4m_141c1b460 {
@@ -505,84 +500,53 @@ const NiRTTI* BSMultiTargetTreadTransfController::GetRTTI() const
 }   // namespace f4m_141c1b5d0
 
 // @f4 0x141c1b5e0
-namespace f4m_141c1b5e0 {
-struct Self141c1b5e0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x48
-float FUN_141c1b5e0(Self141c1b5e0* self)
+// src: PC_PDB_2019 0x141c1b5e0
+float BSBlendTreadTransfInterpolator::QCurrLerp()
 {
-    return self->value;
+    return fCurrLerp;
 }
-}   // namespace f4m_141c1b5e0
 
 // @f4 0x141c1b5f0
-namespace f4m_141c1b5f0 {
-void FUN_141ba6410();
-
-void FUN_141c1b5f0(void)
+// src: PC_PDB_2019 0x141c1b5f0
+void NiInterpController::CopyMembers(NiInterpController* pkDest, NiCloningProcess& kCloning)
 {
-    FUN_141ba6410();
-    return;
+    NiTimeController::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141c1b5f0
 
 // @f4 0x141c1b600
-namespace f4m_141c1b600 {
-void FUN_141ba6580();
-
-void FUN_141c1b600(void)
+// src: PC_PDB_2019 0x141c1b600
+void NiInterpController::LoadBinary(NiStream& kStream)
 {
-    FUN_141ba6580();
-    return;
+    NiTimeController::LoadBinary(kStream);
 }
-}   // namespace f4m_141c1b600
 
 // @f4 0x141c1b610
-namespace f4m_141c1b610 {
-void FUN_141ba6680();
-
-void FUN_141c1b610(void)
+// src: PC_PDB_2019 0x141c1b610
+void NiInterpController::LinkObject(NiStream& kStream)
 {
-    FUN_141ba6680();
-    return;
+    NiTimeController::LinkObject(kStream);
 }
-}   // namespace f4m_141c1b610
 
 // @f4 0x141c1b620
-namespace f4m_141c1b620 {
-void FUN_141ba66e0();
-
-void FUN_141c1b620(void)
+// src: PC_PDB_2019 0x141c1b620
+bool NiInterpController::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141ba66e0();
-    return;
+    return NiTimeController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c1b620
 
 // @f4 0x141c1b630
-namespace f4m_141c1b630 {
-void FUN_141ba6730();
-
-void FUN_141c1b630(void)
+// src: PC_PDB_2019 0x141c1b630
+void NiInterpController::SaveBinary(NiStream& kStream)
 {
-    FUN_141ba6730();
-    return;
+    NiTimeController::SaveBinary(kStream);
 }
-}   // namespace f4m_141c1b630
 
 // @f4 0x141c1b640
-namespace f4m_141c1b640 {
-void FUN_141ba6840();
-
-void FUN_141c1b640(void)
+// src: PC_PDB_2019 0x141c1b640
+bool NiInterpController::IsEqual(NiObject* pkObject)
 {
-    FUN_141ba6840();
-    return;
+    return NiTimeController::IsEqual(pkObject);
 }
-}   // namespace f4m_141c1b640
 
 // @f4 0x141c1b650
 namespace f4m_141c1b650 {

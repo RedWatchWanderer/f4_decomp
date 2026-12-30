@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "BSSteamSystemUtility.h"
+#include "BSSystemUtility.h"
+#include "MemoryManager.h"
 
 // @f4 0x141481030
 namespace f4m_141481030 {
@@ -916,18 +919,11 @@ void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apPara
 }   // namespace f4m_1414817b0
 
 // @f4 0x1414817e0
-namespace f4m_1414817e0 {
-struct Record_1414817e0
+// src: PC_PDB_2019 0x1414817e0
+void BSSteamSystemUtility::OnDLCInstalled(DlcInstalled_t*)
 {
-    unsigned char unknown[0xe5];
-    unsigned char value;
-};
-
-void FUN_1414817e0(Record_1414817e0* self)
-{
-    self->value = 1;
+    DLCNewlyInstalled = true;
 }
-}   // namespace f4m_1414817e0
 
 // @f4 0x1414817f0
 namespace f4m_1414817f0 {
@@ -1013,13 +1009,10 @@ void FUN_1414818a0(SteamWrapperView_1414818a0* wrapper)
 }   // namespace f4m_1414818a0
 
 // @f4 0x1414818d0
-namespace f4m_1414818d0 {
-class BSSteamSystemUtility;
-
-void FUN_1414818d0(BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x1414818d0
+void BSSteamSystemUtility::DoDestroy()
 {
 }
-}   // namespace f4m_1414818d0
 
 // @f4 0x1414818e0
 namespace f4m_1414818e0 {
@@ -1442,32 +1435,23 @@ void* FUN_141481e20(void* apArg1, int apArg2)
 }   // namespace f4m_141481e20
 
 // @f4 0x141481e80
-namespace f4m_141481e80 {
-class BSSteamSystemUtility;
-
-bool FUN_141481e80(const BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481e80
+bool BSSystemUtility::DoDeleteAdditionalContent(unsigned int)
 {
     return false;
 }
-}   // namespace f4m_141481e80
 
 // @f4 0x141481e90
-namespace f4m_141481e90 {
-class BSSteamSystemUtility;
-
-void FUN_141481e90(BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481e90
+void BSSystemUtility::DoDisplayNoUserWarningDialog()
 {
 }
-}   // namespace f4m_141481e90
 
 // @f4 0x141481ea0
-namespace f4m_141481ea0 {
-class BSSteamSystemUtility;
-
-void FUN_141481ea0(BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481ea0
+void BSSystemUtility::DoDisplaySelectUserDialog()
 {
 }
-}   // namespace f4m_141481ea0
 
 // @f4 0x141481eb0
 namespace f4m_141481eb0 {
@@ -1503,73 +1487,53 @@ const void* BGSProcedureRangeExecState::FUN_141481ed0() const
 }   // namespace f4m_141481ed0
 
 // @f4 0x141481ee0
-namespace f4m_141481ee0 {
-class BSSteamSystemUtility;
-
-bool FUN_141481ee0(const BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481ee0
+bool BSSystemUtility::DoGetUserIcon(MemoryManager::AutoScrapBuffer&, int&, int&) const
 {
     return false;
 }
-}   // namespace f4m_141481ee0
 
 // @f4 0x141481ef0
-namespace f4m_141481ef0 {
-// src: reasoned; clears *result when both pointers are given. Name unknown.
-void FUN_141481ef0(void* unused, bool* result, void* other)
+// src: PC_PDB_2019 0x141481ef0
+void BSSystemUtility::DoGetUserName(char* apBuffer, unsigned __int64 auiBufferSize) const
 {
-    if (result && other) {
-        *result = false;
+    if (apBuffer && auiBufferSize) {
+        *apBuffer = false;
     }
 }
-}   // namespace f4m_141481ef0
 
 // @f4 0x141481f00
-namespace f4m_141481f00 {
-class BSSteamSystemUtility;
-
-bool FUN_141481f00(const BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481f00
+bool BSSystemUtility::DoGetUserSignedIn() const
 {
     return true;
 }
-}   // namespace f4m_141481f00
 
 // @f4 0x141481f10
-namespace f4m_141481f10 {
-class BSSteamSystemUtility;
-
-void FUN_141481f10(BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481f10
+void BSSystemUtility::DoRequireMinimumProcessorResources(bool)
 {
 }
-}   // namespace f4m_141481f10
 
 // @f4 0x141481f20
-namespace f4m_141481f20 {
-class BSSteamSystemUtility;
-
-void FUN_141481f20(BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481f20
+void BSSystemUtility::DoResumeDeferredSignOut()
 {
 }
-}   // namespace f4m_141481f20
 
 // @f4 0x141481f30
-namespace f4m_141481f30 {
-class BSSteamSystemUtility;
-
-bool FUN_141481f30(const BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481f30
+bool BSSystemUtility::DoSetUserFromController(BSInputDevice*)
 {
     return false;
 }
-}   // namespace f4m_141481f30
 
 // @f4 0x141481f40
-namespace f4m_141481f40 {
-class BSSteamSystemUtility;
-
-bool FUN_141481f40(const BSSteamSystemUtility*)
+// src: PC_PDB_2019 0x141481f40
+bool BSSystemUtility::QHardwareDipSwitch(unsigned int)
 {
     return false;
 }
-}   // namespace f4m_141481f40
 
 // @f4 0x141481f50
 namespace f4m_141481f50 {

@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "bhkCharRigidBodyController.h"
+#include "bhkCharacterPointCollector.h"
 
 // @f4 0x141dcc010
 namespace f4m_141dcc010 {
@@ -122,32 +124,17 @@ bool FUN_141dcc040(bhkCharRigidBodyController* object)
 }   // namespace f4m_141dcc040
 
 // @f4 0x141dcc070
-namespace f4m_141dcc070 {
-class bhkCharRigidBodyController;
-
-// src: RTTI (slot 75 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dcc070(bhkCharRigidBodyController* object)
+// src: PC_PDB_2019 0x141dcc070
+void bhkCharRigidBodyController::ApplyMoveImmediately()
 {
 }
-}   // namespace f4m_141dcc070
 
 // @f4 0x141dcc080
-namespace f4m_141dcc080 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141dcc080
+void bhkCharRigidBodyController::ClearCollectorDataImpl()
 {
-    uint8_t pad0[0x480];
-    unsigned char m480; // +0x480
-};
-
-void FUN_141e1bb10(void*);
-
-void FUN_141dcc080(Object* apArg1)
-{
-    FUN_141e1bb10(&apArg1->m480);
+    PointCollector.ClearCollisionData();
 }
-}   // namespace f4m_141dcc080
 
 // @f4 0x141dcc0a0
 namespace f4m_141dcc0a0 {

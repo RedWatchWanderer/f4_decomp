@@ -5,24 +5,14 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1401a8050
-namespace f4m_1401a8050 {
-struct Record_1401a8050
+// src: PC_PDB_2019 0x1401a8050
+bool BGSInventoryItem::FindEquippedStackFunctor::CompareData(const BGSInventoryItem::Stack& arStack)
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned int unk20;
-    unsigned char flags;
-};
-
-bool FUN_1401a8050(const void*, const Record_1401a8050* record)
-{
-    return (record->flags & 7) != 0;
+    return (arStack.usFlags & 7) != 0;
 }
-}   // namespace f4m_1401a8050
 
 // @f4 0x1401a8060
 namespace f4m_1401a8060 {

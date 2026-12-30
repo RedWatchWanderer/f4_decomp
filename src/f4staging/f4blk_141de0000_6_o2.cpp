@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <cstdint>
 #include <intrin.h>
+#include "hkBitField.h"
+#include "hkOffsetBitField.h"
+#include "hkbScriptCondition.h"
 
 // @f4 0x141de6040
 namespace f4m_141de6040 {
@@ -558,33 +561,29 @@ void FUN_141de6420(GameObject* object, uint64_t index)
 }   // namespace f4m_141de6420
 
 // @f4 0x141de64e0
-namespace f4m_141de64e0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_141de64e0()
+// src: PC_PDB_2019 0x141de64e0
+bool hkbScriptCondition::requiresLua() const
 {
     return true;
 }
-}   // namespace f4m_141de64e0
 
 // @f4 0x141de64f0
-namespace f4m_141de64f0 {
-extern unsigned char DAT_146568d60[];
+extern const hkClass DAT_146568d60;   // hkBitFieldClass
 
-void* FUN_141de64f0()
+// src: PC_PDB_2019 0x141de64f0
+const hkClass& hkBitField::staticClass()
 {
     return DAT_146568d60;
 }
-}   // namespace f4m_141de64f0
 
 // @f4 0x141de6500
-namespace f4m_141de6500 {
-extern unsigned char DAT_146568ea0[];
+extern const hkClass DAT_146568ea0;   // hkOffsetBitFieldClass
 
-void* FUN_141de6500()
+// src: PC_PDB_2019 0x141de6500
+const hkClass& hkOffsetBitField::staticClass()
 {
     return DAT_146568ea0;
 }
-}   // namespace f4m_141de6500
 
 // @f4 0x141de6510
 namespace f4m_141de6510 {

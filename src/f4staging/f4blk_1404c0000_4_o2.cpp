@@ -6,26 +6,29 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BGSTextureSet.h"
+#include "BSTextureSet.h"
+#include "CExpression.h"
 
 // @f4 0x1404c4100
-namespace f4m_1404c4100 {
-extern void* DAT_1459d9c80;
+class BGSTextureSet;
+extern BGSTextureSet* DAT_1459d9c80;   // BGSTextureSet::pNullTextureSet
 
-void FUN_1404c4100()
+// src: PC_PDB_2019 0x1404c4100
+void BGSTextureSet::ClearNullTextureSet()
 {
-    DAT_1459d9c80 = 0;
+    DAT_1459d9c80 = NULL;
 }
-}   // namespace f4m_1404c4100
 
 // @f4 0x1404c4120
-namespace f4m_1404c4120 {
-extern void* DAT_1459d9c80;
+class BGSTextureSet;
+extern BGSTextureSet* DAT_1459d9c80;   // BGSTextureSet::pNullTextureSet
 
-void* FUN_1404c4120()
+// src: PC_PDB_2019 0x1404c4120
+BGSTextureSet* BGSTextureSet::GetNullTextureSet()
 {
     return DAT_1459d9c80;
 }
-}   // namespace f4m_1404c4120
 
 // @f4 0x1404c4130
 namespace f4m_1404c4130 {
@@ -628,16 +631,14 @@ const NiRTTI* BSShaderTextureSet::GetRTTI() const
 }   // namespace f4m_1404c4880
 
 // @f4 0x1404c4890
-namespace f4m_1404c4890 {
-// src: reasoned name
+class BSTextureSet;
+extern const NiRTTI DAT_1467218b0;   // BSTextureSet::ms_RTTI
 
-extern unsigned char DAT_1467218b0[];
-
-void* FUN_1404c4890()
+// src: PC_PDB_2019 0x1404c4890
+const NiRTTI* BSTextureSet::GetRTTI() const
 {
-    return DAT_1467218b0;
+    return &DAT_1467218b0;
 }
-}   // namespace f4m_1404c4890
 
 // @f4 0x1404c48a0
 namespace f4m_1404c48a0 {
@@ -811,18 +812,11 @@ bool HolderStub::FUN_1404c49a0(void **item)
 }   // namespace f4m_1404c49a0
 
 // @f4 0x1404c49e0
-namespace f4m_1404c49e0 {
-struct IntField
+// src: PC_PDB_2019 0x1404c49e0
+void CExpression::SetError(EXPRESSION_ERROR errorCode)
 {
-    int value;
-};
-
-// Stores a new value in the field this object starts with.
-void FUN_1404c49e0(IntField* self, int value)
-{
-    self->value = value;
+    m_ExpressionError = errorCode;
 }
-}   // namespace f4m_1404c49e0
 
 // @f4 0x1404c49f0
 namespace f4m_1404c49f0 {

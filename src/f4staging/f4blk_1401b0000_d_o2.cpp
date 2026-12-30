@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "Actor.h"
 #include <emmintrin.h>
+#include "BGSPrimitive.h"
 
 // @f4 0x1401bd020
 namespace f4m_1401bd020 {
@@ -415,14 +416,13 @@ const NiRTTI* BSPortal::GetRTTI() const
 }   // namespace f4m_1401bd430
 
 // @f4 0x1401bd440
-namespace f4m_1401bd440 {
-class BGSPrimitive;
+class NiPoint3;
 
-int FUN_1401bd440(const BGSPrimitive*)
+// src: PC_PDB_2019 0x1401bd440
+BSMultiBoundShape* BGSPrimitive::MakeMultiBoundShape(const NiPoint3&) const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1401bd440
 
 // @f4 0x1401bd450
 namespace f4m_1401bd450 {
@@ -505,12 +505,13 @@ const char* GetBuildVersion()
 }   // namespace f4m_1401bd4c0
 
 // @f4 0x1401bd4d0
-namespace f4m_1401bd4d0 {
-const char* FUN_1401bd4d0()
+namespace BGSVersion {
+// src: PC_PDB_2019 0x1401bd4d0
+const char* GetTargetFileName()
 {
     return "Target File Unknown";
 }
-}   // namespace f4m_1401bd4d0
+}
 
 // @f4 0x1401bd4e0
 namespace f4m_1401bd4e0 {

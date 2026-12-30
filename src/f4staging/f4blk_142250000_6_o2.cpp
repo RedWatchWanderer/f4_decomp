@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142250000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo.h"
+#include "Scaleform_GFx_AS3_Instances_fl_display_Stage.h"
 
 
 // @f4 0x142256070
@@ -349,12 +352,21 @@ void DisplayObject::accessibilityPropertiesSet(const Value&, fl_accessibility::A
 }   // namespace f4m_142256520
 
 // @f4 0x142256550
-namespace f4m_142256550 {
-void FUN_142256550(void*, unsigned* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x142256550
+void LoaderInfo::actionScriptVersionGet(unsigned long& result)
 {
-    *result = 3;
+    result = 3;
 }
-}   // namespace f4m_142256550
+}
+}
+}
+}
+}
 
 // @f4 0x142256560
 namespace f4m_142256560 {
@@ -562,16 +574,21 @@ void* FUN_142256680(void* apArg1, Object* apArg2)
 }   // namespace f4m_142256680
 
 // @f4 0x1422566a0
-namespace f4m_1422566a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142256580();
-
-void FUN_1422566a0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x1422566a0
+void Stage::addChild(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child)
 {
-    FUN_142256580();
-    return;
+    DisplayObjectContainer::addChild(result, child);
 }
-}   // namespace f4m_1422566a0
+}
+}
+}
+}
+}
 
 // @f4 0x1422566b0
 namespace f4m_1422566b0 {
@@ -612,16 +629,21 @@ void* FUN_142256850(void* apArg1, Object* apArg2)
 }   // namespace f4m_142256850
 
 // @f4 0x142256870
-namespace f4m_142256870 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1422566d0();
-
-void FUN_142256870(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+// src: PC_PDB_2019 0x142256870
+void Stage::addChildAt(Scaleform::GFx::AS3::SPtr<DisplayObject>& result, DisplayObject* child, long index)
 {
-    FUN_1422566d0();
-    return;
+    DisplayObjectContainer::addChildAt(result, child, index);
 }
-}   // namespace f4m_142256870
+}
+}
+}
+}
+}
 
 // @f4 0x142256880
 namespace f4m_142256880 {

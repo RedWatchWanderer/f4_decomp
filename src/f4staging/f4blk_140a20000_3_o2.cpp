@@ -6,6 +6,10 @@
 #include "BSTArray_inst.h"
 #include <memory>
 #include "MemoryManager.h"
+#include "HUDComponentBase.h"
+#include "HUDCriticalMeter.h"
+#include "HUDMeter.h"
+#include "HUDMeterBase.h"
 
 // @f4 0x140a23020
 namespace f4m_140a23020 {
@@ -157,24 +161,14 @@ bool FUN_140a23240(void* context, Entry140a23240** item)
 }   // namespace f4m_140a23240
 
 // @f4 0x140a233b0
-namespace f4m_140a233b0 {
-// src: reasoned name. An object with a shown flag at +0x32c.
-struct ShownFlagOwner {
-    char unk000[0x32c];
-    bool shown;  // 32C
-};
-
-void FUN_140a22ce0(ShownFlagOwner* owner);  // handles being hidden
-
-// src: reasoned name. Stores the shown flag; when it is cleared, handles being hidden.
-void FUN_140a233b0(ShownFlagOwner* owner, bool shown)
+// src: PC_PDB_2019 0x140a233b0
+void HUDCriticalMeter::SetForceVisible(bool abForceVisible)
 {
-    owner->shown = shown;
-    if (!shown) {
-        FUN_140a22ce0(owner);
+    bForceVisible = abForceVisible;
+    if (!abForceVisible) {
+        DisableWidgetDisplay();
     }
 }
-}   // namespace f4m_140a233b0
 
 // @f4 0x140a233d0
 namespace f4m_140a233d0 {

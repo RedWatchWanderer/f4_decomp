@@ -7,39 +7,68 @@
 
 // @f4 0x140c600b0
 namespace f4m_140c600b0 {
-// The effect context getter.  src: traced callee
-extern "C" void* FUN_140d064c0(void* p);
+// src: PC_PDB_2019 0x140c600b0
 
-// The effect reset.  src: traced callee
-extern "C" void FUN_140c4fa80(void* self, void* a2);
+class Actor;
+class BGSLoadFormBuffer;
 
-// The context's virtual table; slot 232 is the apply.  src: reasoned name
+class BGSLoadFormData
+{
+public:
+    Actor* GetActor();
+};
+
+class ActiveEffect
+{
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class InvisibilityEffect : public ActiveEffect
+{
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// The context's virtual table; slot 232 is the apply.
 struct VTable {
     void* m_pad000[0xe8];
     void (*m_pMethod232)(void* self, bool a2, float a3);   // +0x740
 };
 
-// The context.  src: reasoned name
+// The context.
 struct Result {
     VTable* m_pVTable;   // +0x00
 };
 
-// Resets the effect and applies the context.  src: reasoned name
-void FUN_140c600b0(void* self, void* a2)
+void InvisibilityEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Result* r = (Result*)FUN_140d064c0((char*)a2 + 0x28);
-    FUN_140c4fa80(self, a2);
-    r->m_pVTable->m_pMethod232(r, true, 0.0f);
+    Result* pactor = (Result*)((BGSLoadFormData*)((char*)apLoadGameBuffer + 0x28))->GetActor();
+    ActiveEffect::Revert(apLoadGameBuffer);
+    pactor->m_pVTable->m_pMethod232(pactor, true, 0.0f);
 }
 }   // namespace f4m_140c600b0
 
 // @f4 0x140c60110
 namespace f4m_140c60110 {
-void FUN_140c8aee0();
-
-void FUN_140c60110(void)
+class ValueModifierEffect
 {
-    FUN_140c8aee0();
+protected:
+    // src: PC_PDB_2019 0x140c8aee0
+    virtual void Update(float afSecondsElapsed);
+};
+
+class InvisibilityEffect : public ValueModifierEffect
+{
+protected:
+    // src: PC_PDB_2019 0x140c60110
+    virtual void Update(float afSecondsElapsed);
+};
+
+// src: PC_PDB_2019 0x140c60110
+void InvisibilityEffect::Update(float afSecondsElapsed)
+{
+    ValueModifierEffect::Update(afSecondsElapsed);
     return;
 }
 }   // namespace f4m_140c60110
@@ -334,123 +363,160 @@ bool FUN_140c60690(void* context, ManagedObject* const& object)
 
 // @f4 0x140c606e0
 namespace f4m_140c606e0 {
-struct Object;
+// src: PC_PDB_2019 0x140c606e0
 
-struct SoundHandle
+class Actor;
+class MagicItem;
+class EffectItem;
+
+struct BSSoundHandle
 {
-    uint32_t low; // +0x0
-    uint32_t high; // +0x4
+    uint32_t iSoundID; // +0x0
+    uint32_t unknown4; // +0x4
 };
 
-struct Object
+class ActiveEffect
 {
+public:
+};
+
+class ValueModifierEffect : public ActiveEffect
+{
+public:
+    ValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+class JetpackEffect : public ValueModifierEffect
+{
+public:
+    JetpackEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+
     void* m0; // +0x0
     uint8_t pad8[0xa0];
-    void* __restrict ma8; // +0xa8
+    void* ma8; // +0xa8
     unsigned int mb0; // +0xb0
     uint8_t padb4[4u];
-    void* __restrict mb8; // +0xb8
+    void* mb8; // +0xb8
     uint8_t mc0; // +0xc0
     uint8_t padc1[0x7u];
     void* mc8; // +0xc8
-    uint32_t md0; // +0xd0
-    uint32_t md4; // +0xd4
-    uint8_t md8; // +0xd8
+    uint32_t fVelocityModAccumulated; // +0xd0
+    uint32_t fJetpackActiveTime; // +0xd4
+    uint8_t bJetpackThrustActive; // +0xd8
     uint8_t padd9[0x3u];
-    SoundHandle mdc; // +0xdc
+    BSSoundHandle JetpackThrustSound; // +0xdc
 };
 
 extern uint8_t DAT_142d2faf8[];
 extern char DAT_142d2fc10[];
 extern unsigned char DAT_142d2fc28[];
 extern uint32_t DAT_142d2fc78[];
-extern SoundHandle DAT_143841aa8;
-void FUN_140c8a820(void*) throw();
-void* FUN_140c606e0(Object* apArg1)
+extern BSSoundHandle DAT_143841aa8;
+
+JetpackEffect::JetpackEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) :
+    ValueModifierEffect(apCaster, apSpell, apEffect)
 {
-    FUN_140c8a820(apArg1);
-    apArg1->mb0 = 0xffffffff;
-    (&apArg1->m0)[0] = DAT_142d2faf8;
-    (&apArg1->mc0)[0] = 1;
-    (&apArg1->ma8)[0] = DAT_142d2fc10;
-    (&apArg1->mb8)[0] = DAT_142d2fc28;
-    apArg1->mc8 = DAT_142d2fc78;
-    apArg1->md0 = 0;
-    apArg1->md4 = 0;
-    apArg1->md8 = 0;
-    apArg1->mdc = DAT_143841aa8;
-    return apArg1;
+    this->mb0 = 0xffffffff;
+    (&this->m0)[0] = DAT_142d2faf8;
+    (&this->mc0)[0] = 1;
+    (&this->ma8)[0] = DAT_142d2fc10;
+    (&this->mb8)[0] = DAT_142d2fc28;
+    this->mc8 = DAT_142d2fc78;
+    this->fVelocityModAccumulated = 0;
+    this->fJetpackActiveTime = 0;
+    this->bJetpackThrustActive = 0;
+    this->JetpackThrustSound = DAT_143841aa8;
 }
 }   // namespace f4m_140c606e0
 
 // @f4 0x140c60760
 namespace f4m_140c60760 {
-// The engine's heap.  src: reasoned name
+// src: PC_PDB_2019 0x140c60760
+
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActiveEffect;
+
+// The engine's heap.
 struct MemoryManager {
     char unknown000[1];
+
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
+    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 };
 
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
-void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
-void* FUN_141b0efd0(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
-// The thread's current allocation context id.  src: reasoned name
+// The thread's current allocation context id.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-// Switches the thread's allocation context for a scope.  src: reasoned name
-struct AllocationContextScope {
-    uint32_t saved;
+// Switches the thread's allocation context for a scope.
+struct AutoMemContext {
+    uint32_t iOldMemContext;
 
-    AllocationContextScope(uint32_t context) : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
-    ~AllocationContextScope() { DAT_146a8c9c0 = saved; }
+    AutoMemContext(uint32_t context) : iOldMemContext(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
+    ~AutoMemContext() { DAT_146a8c9c0 = iOldMemContext; }
 };
 
-// src: reasoned name
-struct Owner;
-// src: reasoned name
-struct Source;
-// src: reasoned name
-struct Settings;
-// The created object (0xe8 bytes).  src: reasoned name
-struct Created;
+class ActiveEffect {};
 
-Created* FUN_140c606e0(void* memory, Owner* owner, Source* source, Settings* settings) throw();
-
-// Creates the object in allocation context 0x5c.
-Created* FUN_140c60760(Owner* owner, Source* source, Settings* settings)
+class JetpackEffect : public ActiveEffect
 {
-    AllocationContextScope scope(0x5c);
+public:
+    void* operator new(size_t, void* p) throw() { return p; }
+    JetpackEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect) throw();
+    static ActiveEffect* Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+};
+
+ActiveEffect* JetpackEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+    AutoMemContext tempMemContext34(0x5c);
     if (DAT_1438cce00 != 2)
-        FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = FUN_141b0efd0(&DAT_1438cc980, 0xe8, 0, false);
-    return memory ? FUN_140c606e0(memory, owner, source, settings) : 0;
+        MemoryManager::UpdateInitState((char*)&DAT_1438cc980, (unsigned int*)&DAT_1438cce00);
+    void* memory = DAT_1438cc980.Allocate(0xe8, 0, false);
+    return memory ? new (memory) JetpackEffect(apCaster, apSpell, apEffect) : 0;
 }
 }   // namespace f4m_140c60760
 
 // @f4 0x140c60820
 namespace f4m_140c60820 {
-extern "C" void FUN_140c4fa00(void* self);
-extern "C" void* FUN_140c6cc60(void* self);
+// src: PC_PDB_2019 0x140c60820
+
+class BGSLoadFormBuffer;
+class Actor;
+
+class ActiveEffect
+{
+public:
+    void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class JetpackEffect
+{
+public:
+    uint8_t unk08[0x50];
+    void* ptr58;         // 0x58
+    uint8_t unk60[0x68];
+    uint8_t unkC8;       // 0xC8
+
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+extern "C" Actor* FUN_140c6cc60(void* self);
 extern "C" void FUN_140aa5400(void* self, void* ptr);
 extern "C" void* DAT_1459d6fd0;
 extern "C" void* DAT_1458d0898;
 
-struct Cls_140c60820 {
-    uint8_t unk00[0x58];
-    void* ptr58;
-    uint8_t unk60[0x68];
-    uint8_t unkC8;
-};
-
-extern "C" void FUN_140c60820(Cls_140c60820* self)
+void JetpackEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140c4fa00(self);
-    void* p = self->ptr58;
+    ((ActiveEffect*)this)->FinishLoadGame(apLoadGameBuffer);
+    void* p = this->ptr58;
     if (p != nullptr) {
-        void* r = FUN_140c6cc60(p);
+        Actor* r = FUN_140c6cc60(p);
         if (r != nullptr && r == DAT_1459d6fd0) {
-            FUN_140aa5400(static_cast<uint8_t*>(DAT_1458d0898) + 0x70, &self->unkC8);
+            FUN_140aa5400(static_cast<uint8_t*>(DAT_1458d0898) + 0x70, &this->unkC8);
         }
     }
 }
@@ -458,33 +524,59 @@ extern "C" void FUN_140c60820(Cls_140c60820* self)
 
 // @f4 0x140c60880
 namespace f4m_140c60880 {
-void FUN_140c4fa80(char*);
+class BGSLoadFormBuffer;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void FUN_140c60880(char* arg0)
+class ActiveEffect {
+public:
+    // src: PC_PDB_2019 0x140c4fa80
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class JetpackEffect : public ActiveEffect {
+public:
+    // src: PC_PDB_2019 0x140c60880
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140c60880
+void JetpackEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140c4fa80(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*)>(arg0))[23](arg0);
+    ActiveEffect::Revert(apLoadGameBuffer);
+    (*reinterpret_cast<void (***)(JetpackEffect*)>(this))[23](this);
 }
 }   // namespace f4m_140c60880
 
 // @f4 0x140c608b0
 namespace f4m_140c608b0 {
-uint64_t FUN_140c60d10(uint64_t);
+class MenuModeChangeEvent;
+template <class T> class BSTEventSource;
+enum BSEventNotifyControl : int {
+    Continue = 0,
+    Stop = 1,
+};
 
-uint32_t FUN_140c608b0(uint64_t arg1, uint64_t arg2)
+class JetpackEffect {
+public:
+    // src: PC_PDB_2019 0x140c60d10
+    void JetpackStop();
+
+    // src: PC_PDB_2019 0x140c608b0
+    virtual BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent& arEvt, BSTEventSource<MenuModeChangeEvent>* /*aEventSource*/);
+};
+
+// src: PC_PDB_2019 0x140c608b0
+BSEventNotifyControl JetpackEffect::ProcessEvent(const MenuModeChangeEvent& arEvt, BSTEventSource<MenuModeChangeEvent>* /*aEventSource*/)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-    if (value1 == 0) {
-        return 0;
+    const uint8_t bEnteringMenuMode = *reinterpret_cast<const uint8_t*>(reinterpret_cast<const char*>(&arEvt) + 0x8);
+    if (bEnteringMenuMode == 0) {
+        return (BSEventNotifyControl)0;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0x10);
-    if (value2 == 0) {
-        return 0;
+    const uint8_t bJetpackThrustActive = *reinterpret_cast<const uint8_t*>(reinterpret_cast<const char*>(this) + 0x10);
+    if (bJetpackThrustActive == 0) {
+        return (BSEventNotifyControl)0;
     }
-    FUN_140c60d10((arg1 + 0xffffffffffffff38ULL));
-    return 0;
+    reinterpret_cast<JetpackEffect*>(reinterpret_cast<char*>(this) - 0xC8)->JetpackStop();
+    return (BSEventNotifyControl)0;
 }
 }   // namespace f4m_140c608b0
 
@@ -654,72 +746,119 @@ void JetpackEffect::JetpackStop()
 
 // @f4 0x140c60f80
 namespace f4m_140c60f80 {
-extern "C" void FUN_140c8ade0(void* self);
-extern "C" void* FUN_140c6cc60(void* self);
+// src: PC_PDB_2019 0x140c60f80
+
+class Actor;
+class BSInputEventReceiver;
+class BSInputEventQueue;
+
+class ValueModifierEffect
+{
+public:
+    void Start();
+};
+
+class JetpackEffect
+{
+public:
+    uint8_t unk08[0x50];
+    void* ptr58;         // 0x58
+    uint8_t unk60[0x48]; // 0x60
+    uint8_t unkA8[0x20]; // 0xA8
+    uint8_t unkC8[0x8];  // 0xC8
+
+protected:
+    virtual void Start();
+};
+
+extern "C" Actor* FUN_140c6cc60(void* self);
 extern "C" void FUN_140aa5400(void* self, void* ptr);
 extern "C" void FUN_141b2d3a0(void* self, void* ptr);
 extern "C" void* DAT_1459d6fd0;
 extern "C" void* DAT_1458d0898;
 extern "C" void* DAT_145a5fa60;
 
-struct Cls_140c60f80 {
-    uint8_t unk00[0x58];
-    void* ptr58;
-    uint8_t unk60[0x48];
-    uint8_t unkA8[0x20];
-    uint8_t unkC8[0x8];
-};
-
-extern "C" void FUN_140c60f80(Cls_140c60f80* self)
+void JetpackEffect::Start()
 {
-    FUN_140c8ade0(self);
-    void* p = self->ptr58;
+    ((ValueModifierEffect*)this)->Start();
+    void* p = this->ptr58;
     if (p != nullptr) {
-        void* r = FUN_140c6cc60(p);
+        Actor* r = FUN_140c6cc60(p);
         if (r != nullptr && r == DAT_1459d6fd0) {
-            FUN_140aa5400(static_cast<uint8_t*>(DAT_1458d0898) + 0x70, self->unkC8);
+            FUN_140aa5400(static_cast<uint8_t*>(DAT_1458d0898) + 0x70, this->unkC8);
         }
     }
-    FUN_141b2d3a0(DAT_145a5fa60, self->unkA8);
+    FUN_141b2d3a0(DAT_145a5fa60, this->unkA8);
 }
 }   // namespace f4m_140c60f80
 
 // @f4 0x140c60fe0
 namespace f4m_140c60fe0 {
+class Actor;
 class MagicTarget;
-class JetpackActor;
-extern JetpackActor* DAT_1459d6fd0;   // the player actor
-extern uint8_t* DAT_1458d0898;        // the object whose +0x70 member is updated
+class MenuModeChangeEvent;
 
-// src: RTTI (.?AVJetpackEffect@@, an ActiveEffect); fields from this function
-struct JetpackEffectView {
-    uint8_t unk00[0x58];
-    MagicTarget* target;     // 58
-    uint8_t unk60[0x68];
-    uint8_t unkC8[0x10];     // C8
-    bool unkD8;              // D8
+template<class T>
+class BSTEventSink {
+public:
+	void* vptr;
 };
 
-void FUN_140c8b0d0(JetpackEffectView* effect);                  // the base effect's step
-JetpackActor* FUN_140c6cc60(MagicTarget* target);              // the target's actor
-void FUN_140c60d10(JetpackEffectView* effect);                  // the step when +0xD8 is set
-void FUN_140aa6be0(void* member, void* value);                  // updates the member with the effect's value
+template<class T>
+class BSTEventSource {
+public:
+	void UnregisterSink(BSTEventSink<T>* pSink);
+};
 
-// src: RTTI (slot 23 of JetpackEffect's vtable); the function's name is not known. Runs the base step; for a target
-// actor, runs FUN_140c60d10 when +0xD8 is set and, for the player, updates DAT_1458d0898's +0x70 member with +0xC8.
-void FUN_140c60fe0(JetpackEffectView* effect)
+class UI {
+public:
+	char pad00[0x70];
+	BSTEventSource<MenuModeChangeEvent> menuModeChangeEvent; // 70
+};
+
+class ValueModifierEffect {
+public:
+	void Finish();
+};
+
+class JetpackEffect {
+protected:
+	// src: PC_PDB_2019 0x140c60fe0
+	virtual void Finish();
+
+public:
+	char pad08[0x50];
+	MagicTarget* target; // 58
+	char pad60[0x68];
+	BSTEventSink<MenuModeChangeEvent> menuModeChangeEventSink; // C8
+	float fVelocityModAccumulated; // D0
+	float fJetpackActiveTime;      // D4
+	bool bJetpackThrustActive;     // D8
+
+	void JetpackStop();
+};
+
+class MagicTarget {
+public:
+	Actor* GetTargetAsActor();
+};
+
+extern Actor* DAT_1459d6fd0;
+extern UI* DAT_1458d0898;
+
+void JetpackEffect::Finish()
 {
-    FUN_140c8b0d0(effect);
-    if (effect->target) {
-        JetpackActor* actor = FUN_140c6cc60(effect->target);
-        if (actor) {
-            if (effect->unkD8) {
-                FUN_140c60d10(effect);
-            }
-            if (actor == DAT_1459d6fd0) {
-                FUN_140aa6be0(DAT_1458d0898 + 0x70, effect->unkC8);
-            }
-        }
-    }
+	((ValueModifierEffect*)this)->Finish();
+	if (this->target) {
+		Actor* actor = this->target->GetTargetAsActor();
+		if (actor) {
+			if (this->bJetpackThrustActive) {
+				this->JetpackStop();
+			}
+			if (actor == DAT_1459d6fd0) {
+				DAT_1458d0898->menuModeChangeEvent.UnregisterSink(&this->menuModeChangeEventSink);
+			}
+		}
+	}
 }
 }   // namespace f4m_140c60fe0

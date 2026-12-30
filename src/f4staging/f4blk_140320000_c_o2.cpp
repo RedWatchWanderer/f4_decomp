@@ -734,16 +734,16 @@ void FUN_14032c700()
 }   // namespace f4m_14032c700
 
 // @f4 0x14032c710
-namespace f4m_14032c710 {
-// src: reasoned name
+class BSFixedString;
+extern const BSFixedString DAT_1458d4e68;   // FixedStrings::strAttachSound
 
-extern unsigned char DAT_1458d4e68[];
-
-void* FUN_14032c710()
+namespace FixedStrings {
+// src: PC_PDB_2019 0x14032c710
+const BSFixedString& QAttachSound()
 {
     return DAT_1458d4e68;
 }
-}   // namespace f4m_14032c710
+}
 
 // @f4 0x14032c720
 namespace f4m_14032c720 {

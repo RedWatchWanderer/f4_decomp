@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include "hkPackfileSectionHeader.h"
 
 // @f4 0x141941000
 namespace f4m_141941000 {
@@ -86,14 +87,13 @@ void FUN_1419410d0()
 }   // namespace f4m_1419410d0
 
 // @f4 0x1419410e0
-namespace f4m_1419410e0 {
-extern unsigned char DAT_145b07e10[];
+extern const hkClass DAT_145b07e10;   // hkPackfileSectionHeaderClass
 
-void* FUN_1419410e0()
+// src: PC_PDB_2019 0x1419410e0
+const hkClass& hkPackfileSectionHeader::staticClass()
 {
     return DAT_145b07e10;
 }
-}   // namespace f4m_1419410e0
 
 // @f4 0x1419410f0
 namespace f4m_1419410f0 {

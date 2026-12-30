@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbLuaBase.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -445,21 +446,11 @@ hkQsTransformf* LuaBase_1419fb380::getLocalPose(hkbInternal::lua_State*, Generat
 }   // namespace f4m_1419fb380
 
 // @f4 0x1419fb3b0
-namespace f4m_1419fb3b0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1419fb3b0
+bool hkbLuaBase::isGenerating(const hkbLuaBase::LuaOptions* options)
 {
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-};
-
-
-bool FUN_1419fb3b0(Object* apArg1)
-{
-    return (apArg1->m18 != 0);
+    return (options->m_output != NULL);
 }
-}   // namespace f4m_1419fb3b0
 
 // @f4 0x1419fb3c0
 namespace f4m_1419fb3c0 {
@@ -1030,24 +1021,26 @@ void hkbLuaBase::getBoneModelSpaceInternal(int bone, hkaSkeleton const* skeleton
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1419fbdc0
-namespace f4m_1419fbdc0 {
-int FUN_141a565c0();
-
-bool FUN_1419fbdc0()
-{
-    return (FUN_141a565c0() != 0);
+namespace hkbInternal {
+int lua_toboolean(lua_State* s, int index);
 }
-}   // namespace f4m_1419fbdc0
+
+// src: PC_PDB_2019 0x1419fbdc0
+bool hkbLuaBase::bool_check(hkbInternal::lua_State* L, int i)
+{
+    return (hkbInternal::lua_toboolean(L, i) != 0);
+}
 
 // @f4 0x1419fbde0
-namespace f4m_1419fbde0 {
-void FUN_141a560d0(void*, int);
-
-void FUN_1419fbde0(void* apArg1, unsigned char apArg2)
-{
-    FUN_141a560d0(apArg1, apArg2);
+namespace hkbInternal {
+void lua_pushboolean(lua_State* s, int b);
 }
-}   // namespace f4m_1419fbde0
+
+// src: PC_PDB_2019 0x1419fbde0
+void hkbLuaBase::bool_push(hkbInternal::lua_State* L, bool b)
+{
+    hkbInternal::lua_pushboolean(L, b);
+}
 
 // @f4 0x1419fbdf0
 namespace f4m_1419fbdf0 {
@@ -1064,25 +1057,26 @@ uint64_t FUN_1419fbdf0(uint64_t argument1,uint64_t argument2,uint32_t argument3)
 }   // namespace f4m_1419fbdf0
 
 // @f4 0x1419fbe20
-namespace f4m_1419fbe20 {
-void FUN_141a560d0(void* L, int b);
-
-void FUN_1419fbe20(void* L, int b)
-{
-    FUN_141a560d0(L, b != 0);
+namespace hkbInternal {
+void lua_pushboolean(lua_State* s, int b);
 }
-}   // namespace f4m_1419fbe20
+
+// src: PC_PDB_2019 0x1419fbe20
+void hkbLuaBase::hkBool_push(hkbInternal::lua_State* L, int b)
+{
+    hkbInternal::lua_pushboolean(L, b != 0);
+}
 
 // @f4 0x1419fbe40
-namespace f4m_1419fbe40 {
-int FUN_141a565c0(void* apState, int aiIndex);
+namespace hkbInternal {
+int lua_toboolean(lua_State* s, int index);
+}
 
 // src: PC_PDB_2019 0x1419fbe40
-unsigned int FUN_1419fbe40(void* apState, int aiIndex)
+unsigned int hkbLuaBase::hkBool32_check(hkbInternal::lua_State* L, int i)
 {
-    return FUN_141a565c0(apState, aiIndex) != 0;
+    return hkbInternal::lua_toboolean(L, i) != 0;
 }
-}   // namespace f4m_1419fbe40
 
 // @f4 0x1419fbe60
 namespace f4m_1419fbe60 {
@@ -1124,57 +1118,59 @@ void hkbLuaBase::hkBool_open(hkbInternal::lua_State* L)
 }   // namespace f4m_1419fbe80
 
 // @f4 0x1419fbe90
-namespace f4m_1419fbe90 {
-void FUN_141a0f6e0();
-
-void FUN_1419fbe90(void)
-{
-    FUN_141a0f6e0();
-    return;
+namespace hkbInternal {
+float luaL_checknumber(lua_State* s, int narg);
 }
-}   // namespace f4m_1419fbe90
+
+// src: PC_PDB_2019 0x1419fbe90
+float hkbLuaBase::hkReal_check(hkbInternal::lua_State* L, int i)
+{
+    return hkbInternal::luaL_checknumber(L, i);
+}
 
 // @f4 0x1419fbea0
-namespace f4m_1419fbea0 {
-void FUN_141a563e0();
-
-void FUN_1419fbea0(void)
-{
-    FUN_141a563e0();
-    return;
+namespace hkbInternal {
+void lua_pushnumber(lua_State* s, float n);
 }
-}   // namespace f4m_1419fbea0
+
+// src: PC_PDB_2019 0x1419fbea0
+void hkbLuaBase::hkReal_push(hkbInternal::lua_State* L, float f)
+{
+    hkbInternal::lua_pushnumber(L, f);
+}
 
 // @f4 0x1419fbeb0
-namespace f4m_1419fbeb0 {
-int FUN_141a56040();
-
-bool FUN_1419fbeb0()
-{
-    return (FUN_141a56040() != 0);
+namespace hkbInternal {
+int lua_isnumber(lua_State* s, int index);
 }
-}   // namespace f4m_1419fbeb0
+
+// src: PC_PDB_2019 0x1419fbeb0
+bool hkbLuaBase::hkReal_isType(hkbInternal::lua_State* L, int i)
+{
+    return (hkbInternal::lua_isnumber(L, i) != 0);
+}
 
 // @f4 0x1419fbef0
-namespace f4m_1419fbef0 {
-void FUN_141a560f0();
-
-void FUN_1419fbef0(void)
-{
-    FUN_141a560f0();
-    return;
+namespace hkbInternal {
+void lua_pushinteger(lua_State* s, int n);
 }
-}   // namespace f4m_1419fbef0
+
+// src: PC_PDB_2019 0x1419fbef0
+void hkbLuaBase::int_push(hkbInternal::lua_State* L, int i)
+{
+    hkbInternal::lua_pushinteger(L, i);
+}
 
 // @f4 0x1419fbf00
-namespace f4m_1419fbf00 {
-int FUN_141a56040();
-
-bool FUN_1419fbf00()
-{
-    return (FUN_141a56040() != 0);
+namespace hkbInternal {
+int lua_isnumber(lua_State* s, int index);
 }
-}   // namespace f4m_1419fbf00
+
+// src: PC_PDB_2019 0x1419fbf00
+bool hkbLuaBase::int_isType(hkbInternal::lua_State* L, int i)
+{
+    return (hkbInternal::lua_isnumber(L, i) != 0);
+}
 
 // @f4 0x1419fbf30
 namespace f4m_1419fbf30 {

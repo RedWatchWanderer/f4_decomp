@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142170000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_XML.h"
 
 
 // @f4 0x1421760c0
@@ -416,12 +417,21 @@ void FUN_142176400(XMLList *self, void *first, void *second)
 }   // namespace f4m_142176400
 
 // @f4 0x142176890
-namespace f4m_142176890 {
-void FUN_142176890(void*, unsigned* result)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x142176890
+void XML::AS3length(long& result)
 {
-    *result = 1;
+    result = 1;
 }
-}   // namespace f4m_142176890
+}
+}
+}
+}
+}
 
 // @f4 0x1421768a0
 namespace f4m_1421768a0 {

@@ -9,31 +9,47 @@
 
 // @f4 0x140fa9590
 namespace f4m_140fa9590 {
-extern "C" void* FUN_140fce280(void* self);
-extern "C" float FUN_142936e34(float x);
+extern "C" float tanf(float x);
 extern "C" float DAT_1437b2ad8;
 
-struct Cls_140fa9590 {
-    uint8_t unk00[0x278];
-    float f278;
-    uint32_t u27c;
+struct BGSProjectileData {
+    uint8_t pad00[0x60];
+    float fConeSpread;      // 0x60
+    float fCollisionRadius; // 0x64
 };
 
-struct Cls_140fce280 {
-    uint8_t unk00[0x120];
-    float f120;
-    uint32_t u124;
+class BGSProjectile {
+public:
+    uint8_t pad00[0xC0];
+    BGSProjectileData Data; // 0xC0
 };
 
-extern "C" void FUN_140fa9590(Cls_140fa9590* self)
+class Projectile {
+public:
+    BGSProjectile* GetProjectileBase() const;
+
+    uint8_t pad00[0x270];
+};
+
+class ConeProjectile : public Projectile {
+private:
+    void InitializeCollisionRadiusData();
+
+    uint8_t pad270[0x8];
+    float fConeAngleTangent;             // 0x278
+    float fInitialCollisionSphereRadius; // 0x27C
+};
+
+// src: PC_PDB_2019 0x140fa9590
+void ConeProjectile::InitializeCollisionRadiusData()
 {
-    Cls_140fce280* p = static_cast<Cls_140fce280*>(FUN_140fce280(self));
+    BGSProjectile* pprojectileBase = GetProjectileBase();
     float v = 0.0f;
-    if (p->f120 > 0.0f) {
-        v = FUN_142936e34(p->f120 * DAT_1437b2ad8);
+    if (pprojectileBase->Data.fConeSpread > 0.0f) {
+        v = tanf(pprojectileBase->Data.fConeSpread * DAT_1437b2ad8);
     }
-    self->f278 = v;
-    self->u27c = p->u124;
+    fConeAngleTangent = v;
+    fInitialCollisionSphereRadius = pprojectileBase->Data.fCollisionRadius;
 }
 }   // namespace f4m_140fa9590
 

@@ -10,52 +10,70 @@
 
 // @f4 0x140fa8070
 namespace f4m_140fa8070 {
-struct Object;
-struct FlagsA
-{
-    unsigned char value; // +0x0
-};
-struct Flags16
-{
-    uint16_t value; // +0x0
+class TESObjectREFR;
+
+class CFilter {
+public:
+    unsigned int uiFilter;
 };
 
-extern "C" unsigned char FUN_140fd3be0(void*, int, void*, int);
-extern "C" int FUN_140fd3e90(void*, Object*);
+struct hknpBodyId {
+    uint32_t value;
+};
 
-unsigned int FUN_140fa8070(__int64 a0, __int64 a1)
+struct ImpactsArray {
+    char pad00[0x10];
+    uint32_t iSize;
+    char pad14[4];
+};
+
+class Projectile {
+public:
+    struct ImpactCreation {
+        char pad00[0x20];
+        TESObjectREFR* pCollidee;   // 0x20
+        CFilter CollisionFilter;    // 0x28
+        hknpBodyId CollisionBodyId; // 0x2C
+    };
+
+protected:
+    static bool IsValidImpact(TESObjectREFR* apCollidee, CFilter aiFilter, Projectile* apProjectile, hknpBodyId aHitBodyId);
+    virtual unsigned int AddImpact(const ImpactCreation& arCData);
+
+    char pad008[0x108];
+    ImpactsArray ImpactsA;          // 0x110
+    char pad128[0x138];
+    uint32_t uiFlags;               // 0x260
+    char pad264[0xC];
+};
+
+class ConeProjectile : public Projectile {
+public:
+    enum ImpactResult : int {
+        IR_NONE = 0,
+        IR_DESTROY = 1,
+    };
+
+protected:
+    virtual unsigned int AddImpact(const Projectile::ImpactCreation& arCData);
+
+    ImpactResult eImpactResult;     // 0x270
+};
+
+// src: PC_PDB_2019 0x140fa8070
+unsigned int ConeProjectile::AddImpact(const Projectile::ImpactCreation& arCData)
 {
-    unsigned int v1003;
-    __int64 v1004;
-    unsigned int v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    unsigned int v1028;
-    FlagsA* flags1;
-    Flags16* flags2;
-
-    v1003 = (unsigned int)(*(int*)((char*)((__int64)(a1)) + 44));
-    v1004 = (__int64)((__int64)(a1));
-    v1005 = (unsigned int)(*(int*)((char*)((__int64)(a1)) + 40));
-    v1006 = (__int64)((__int64)(a0));
-    v1007 = (__int64)((__int64)(a0));
-    v1008 = (__int64)(*(__int64*)((char*)(v1004) + 32));
-    if (FUN_140fd3be0((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
-    {
-        v1028 = (unsigned int)FUN_140fd3e90((void*)v1006, (Object*)v1004);
-        if (v1028 == (unsigned int)-1) goto L140fa80df;
-        if (*(int*)((char*)v1006 + 288) == 0) goto L140fa80df;
-        flags1 = (FlagsA*)((char*)v1006 + 608);
-        flags2 = (Flags16*)((char*)v1006 + 608);
-        if ((flags1->value & 1) == 0) goto L140fa80df;
-        if (((unsigned char)(flags2->value >> 1) & 1) != 0) goto L140fa80df;
-        *(int*)((char*)v1006 + 624) = 0;
-        return v1028;
+    if (Projectile::IsValidImpact(arCData.pCollidee, arCData.CollisionFilter, this, arCData.CollisionBodyId)) {
+        unsigned int uiimpactIndex = Projectile::AddImpact(arCData);
+        if (uiimpactIndex != static_cast<unsigned int>(-1) &&
+            ImpactsA.iSize != 0 &&
+            (*reinterpret_cast<const unsigned char*>(&uiFlags) & 1) != 0 &&
+            ((static_cast<unsigned char>(*reinterpret_cast<const uint16_t*>(&uiFlags) >> 1)) & 1) == 0) {
+            eImpactResult = IR_NONE;
+        }
+        return uiimpactIndex;
     }
-    v1028 = (unsigned int)-1;
-L140fa80df:
-    return v1028;
+    return static_cast<unsigned int>(-1);
 }
 }   // namespace f4m_140fa8070
 

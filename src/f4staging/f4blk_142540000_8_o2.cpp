@@ -6,18 +6,23 @@
 #include "NiMatrix3.h"
 #include <DirectXMath.h>
 #include <intrin.h>
+#include "MovementHandlerAgentAnglePassThrough.h"
+#include "MovementHandlerAgentDirectionPassThrough.h"
+#include "MovementHandlerAgentStrafing.h"
 
 // @f4 0x142548030
-namespace f4m_142548030 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142548030() { return 4; }
-}   // namespace f4m_142548030
+// src: PC_PDB_2019 0x142548030
+unsigned char MovementHandlerAgentAnglePassThrough::GetAgentSaveType() const
+{
+    return 4;
+}
 
 // @f4 0x142548040
-namespace f4m_142548040 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142548040() { return 4; }
-}   // namespace f4m_142548040
+// src: PC_PDB_2019 0x142548040
+unsigned char MovementHandlerAgentAnglePassThrough::QClassAgentSaveType()
+{
+    return 4;
+}
 
 // @f4 0x142548050
 namespace f4m_142548050 {
@@ -542,16 +547,18 @@ void* FUN_142548530()
 }   // namespace f4m_142548530
 
 // @f4 0x142548590
-namespace f4m_142548590 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142548590() { return 5; }
-}   // namespace f4m_142548590
+// src: PC_PDB_2019 0x142548590
+unsigned char MovementHandlerAgentDirectionPassThrough::GetAgentSaveType() const
+{
+    return 5;
+}
 
 // @f4 0x1425485a0
-namespace f4m_1425485a0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_1425485a0() { return 5; }
-}   // namespace f4m_1425485a0
+// src: PC_PDB_2019 0x1425485a0
+unsigned char MovementHandlerAgentDirectionPassThrough::QClassAgentSaveType()
+{
+    return 5;
+}
 
 // @f4 0x1425485b0
 namespace f4m_1425485b0 {
@@ -1157,16 +1164,18 @@ void* FUN_142548b70()
 }   // namespace f4m_142548b70
 
 // @f4 0x142548bd0
-namespace f4m_142548bd0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142548bd0() { return 8; }
-}   // namespace f4m_142548bd0
+// src: PC_PDB_2019 0x142548bd0
+unsigned char MovementHandlerAgentStrafing::GetAgentSaveType() const
+{
+    return 8;
+}
 
 // @f4 0x142548be0
-namespace f4m_142548be0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142548be0() { return 8; }
-}   // namespace f4m_142548be0
+// src: PC_PDB_2019 0x142548be0
+unsigned char MovementHandlerAgentStrafing::QClassAgentSaveType()
+{
+    return 8;
+}
 
 // @f4 0x142548bf0
 namespace f4m_142548bf0 {

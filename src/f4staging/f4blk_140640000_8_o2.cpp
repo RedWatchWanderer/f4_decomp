@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSSkyShaderProperty.h"
+#include "Sky.h"
+#include "Stars.h"
+#include "Sun.h"
 
 // @f4 0x1406483a0
 namespace f4m_1406483a0 {
@@ -393,30 +397,11 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 }   // namespace f4m_140648a30
 
 // @f4 0x140648a40
-namespace f4m_140648a40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
-};
-
-void* FUN_140648a40(UnkObject* self) {
-    return self->unk78;
+// src: PC_PDB_2019 0x140648a40
+Stars* Sky::GetStars() const
+{
+    return pStars;
 }
-}   // namespace f4m_140648a40
 
 // @f4 0x140648a50
 namespace f4m_140648a50 {
@@ -556,52 +541,41 @@ uint8_t FUN_140648b90_Object::FUN_140648b90(int32_t index) const
 }   // namespace f4m_140648b90
 
 // @f4 0x140648bb0
-namespace f4m_140648bb0 {
-// The object whose float value this accessor exposes; only the fields before
-// the returned one are named here.
-struct UnkFloatSource_140648bb0
+// src: PC_PDB_2019 0x140648bb0
+float Stars::GetVisibility()
 {
-    void* vtable;      // 00
-    uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    float unk18;       // 18
-};
-
-float FUN_140648bb0(UnkFloatSource_140648bb0* self)
-{
-    return self->unk18;
+    return fAlpha;
 }
-}   // namespace f4m_140648bb0
 
 // @f4 0x140648bc0
-namespace f4m_140648bc0 {
-extern float DAT_1437191f8;
+class Sun;
+extern float DAT_1437191f8;   // the value of the setting Sun::fSunAlphaTransTime
 
-float FUN_140648bc0()
+// src: PC_PDB_2019 0x140648bc0
+float Sun::QSunAlphaTransTime()
 {
     return DAT_1437191f8;
 }
-}   // namespace f4m_140648bc0
 
 // @f4 0x140648bd0
-namespace f4m_140648bd0 {
-extern float DAT_143719210;
+class Sun;
+extern float DAT_143719210;   // the value of the setting Sun::fSunXExtreme
 
-float FUN_140648bd0()
+// src: PC_PDB_2019 0x140648bd0
+float Sun::QSunXExtreme()
 {
     return DAT_143719210;
 }
-}   // namespace f4m_140648bd0
 
 // @f4 0x140648be0
-namespace f4m_140648be0 {
-extern float DAT_143719228;
+class Sun;
+extern float DAT_143719228;   // the value of the setting Sun::fSunYExtreme
 
-float FUN_140648be0()
+// src: PC_PDB_2019 0x140648be0
+float Sun::QSunYExtreme()
 {
     return DAT_143719228;
 }
-}   // namespace f4m_140648be0
 
 // @f4 0x140648bf0
 namespace f4m_140648bf0 {
@@ -719,14 +693,11 @@ void Object_140648ca0::FUN_140648ca0(bool a_set)
 }   // namespace f4m_140648ca0
 
 // @f4 0x140648cc0
-namespace f4m_140648cc0 {
-struct Obj {
-    char m_pad[0xa8];
-    int m_value;
-};
-
-void FUN_140648cc0(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_140648cc0
+// src: PC_PDB_2019 0x140648cc0
+void BSSkyShaderProperty::SetSkyObjectType(int type)
+{
+    SkyObjectType = type;
+}
 
 // @f4 0x140648cd0
 namespace f4m_140648cd0 {

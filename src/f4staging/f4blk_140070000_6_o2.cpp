@@ -1224,14 +1224,32 @@ bool _140076e70_Table::Find_140076e70(const uint64_t* key, uint64_t* out) {
 }   // namespace f4m_140076e70
 
 // @f4 0x140076f00
+// src: PC_PDB_2019 0x140076f00
 namespace f4m_140076f00 {
-class IngredientItem;
 
-unsigned int FUN_140076f00(const IngredientItem*)
+namespace MagicSystem
 {
-    return 0x1u;
+enum CastingType : int
+{
+	CONSTANT_EFFECT = 0,
+	FIRE_AND_FORGET = 1,
+	CONCENTRATION = 2,
+	CASTING_COUNT = 3,
+};
 }
-}   // namespace f4m_140076f00
+
+class IngredientItem
+{
+public:
+	virtual MagicSystem::CastingType GetCastingType() const;
+};
+
+MagicSystem::CastingType IngredientItem::GetCastingType() const
+{
+	return MagicSystem::FIRE_AND_FORGET;
+}
+
+}	// namespace f4m_140076f00
 
 // @f4 0x140076f10
 namespace f4m_140076f10 {
@@ -1268,43 +1286,137 @@ uint32_t* FUN_140076f20(CountSource1b* source, uint32_t* destination)
 }   // namespace f4m_140076f20
 
 // @f4 0x140076f30
+// src: PC_PDB_2019 0x140076f30
 namespace f4m_140076f30 {
-class IngredientItem;
 
-unsigned int FUN_140076f30(const IngredientItem*)
+enum CHUNK_ID : int;
+
+class IngredientItem
 {
-    return 0x54494e45u;
+public:
+protected:
+	virtual CHUNK_ID GetChunkID();
+};
+
+CHUNK_ID IngredientItem::GetChunkID()
+{
+	return (CHUNK_ID)0x54494e45u;
 }
-}   // namespace f4m_140076f30
+
+}	// namespace f4m_140076f30
 
 // @f4 0x140076f40
+// src: PC_PDB_2019 0x140076f40
 namespace f4m_140076f40 {
-struct Obj { char m_pad[1]; };
-Obj* FUN_140076f40(Obj* self) { return (Obj*)((char*)self + 0x178); }
-}   // namespace f4m_140076f40
+
+class MagicItem
+{
+public:
+	class Data
+	{
+	public:
+		int iCostOverride;
+		unsigned int iFlags;
+	};
+};
+
+class IngredientItem
+{
+public:
+	char pad08[0x170];
+	MagicItem::Data data;	// 0x178
+
+protected:
+	// src: PC_PDB_2019 0x140076f40
+	virtual MagicItem::Data* GetData();
+};
+
+MagicItem::Data* IngredientItem::GetData()
+{
+	return &data;
+}
+
+}	// namespace f4m_140076f40
 
 // @f4 0x140076f50
+// src: PC_PDB_2019 0x140076f50
 namespace f4m_140076f50 {
-void *FUN_140076f50(void *object) {
-  return static_cast<char *>(object) + 0x178;
+
+class MagicItem
+{
+public:
+	class Data
+	{
+	public:
+		int iCostOverride;
+		unsigned int iFlags;
+	};
+};
+
+class IngredientItem
+{
+public:
+	char pad08[0x170];
+	MagicItem::Data data;	// 0x178
+
+protected:
+	// src: PC_PDB_2019 0x140076f50
+	virtual const MagicItem::Data* GetData() const;
+};
+
+const MagicItem::Data* IngredientItem::GetData() const
+{
+	return &data;
 }
-}   // namespace f4m_140076f50
+
+}	// namespace f4m_140076f50
 
 // @f4 0x140076f60
+// src: PC_PDB_2019 0x140076f60
 namespace f4m_140076f60 {
-class IngredientItem;
 
-unsigned int FUN_140076f60(const IngredientItem*)
+class IngredientItem
 {
-    return 0x8u;
+protected:
+	virtual unsigned __int64 GetDataSize() const;
+};
+
+unsigned __int64 IngredientItem::GetDataSize() const
+{
+	return 0x8u;
 }
-}   // namespace f4m_140076f60
+
+}	// namespace f4m_140076f60
 
 // @f4 0x140076f70
+// src: PC_PDB_2019 0x140076f70
 namespace f4m_140076f70 {
-// Returns zero.
-int FUN_140076f70() { return 0; }
-}   // namespace f4m_140076f70
+
+namespace MagicSystem
+{
+enum Delivery : int
+{
+	SELF = 0,
+	TOUCH = 1,
+	AIMED = 2,
+	TARGET_ACTOR = 3,
+	TARGET_LOCATION = 4,
+	DELIVERY_COUNT = 5,
+};
+}
+
+class IngredientItem
+{
+public:
+	virtual MagicSystem::Delivery GetDelivery() const;
+};
+
+MagicSystem::Delivery IngredientItem::GetDelivery() const
+{
+	return MagicSystem::SELF;
+}
+
+}	// namespace f4m_140076f70
 
 // @f4 0x140076f80
 namespace f4m_140076f80 {

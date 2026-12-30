@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <windows.h>
 #include <dxgiformat.h>
+#include "BSDynamicTriShape.h"
+#include "BSMergeInstancedTriShape.h"
 
 // @f4 0x141d200f0
 namespace f4m_141d200f0 {
@@ -270,14 +272,11 @@ Obj* FUN_141d204f0(Obj* self) { return (Obj*)((char*)self + 0x190); }
 }   // namespace f4m_141d204f0
 
 // @f4 0x141d20500
-namespace f4m_141d20500 {
-struct Obj {
-    char m_pad[0x170];
-    int m_value;
-};
-
-int FUN_141d20500(Obj* self) { return self->m_value; }
-}   // namespace f4m_141d20500
+// src: PC_PDB_2019 0x141d20500
+unsigned int BSDynamicTriShape::QDynamicDataSize() const
+{
+    return uiDynamicDataSize;
+}
 
 // @f4 0x141d20510
 namespace f4m_141d20510 {
@@ -324,14 +323,11 @@ void* FUN_141d20540(void* value)
 }   // namespace f4m_141d20540
 
 // @f4 0x141d20550
-namespace f4m_141d20550 {
-struct Obj {
-    char m_pad_0x0[0x178];
-    void* m_value;
-};
-
-void* FUN_141d20550(Obj* self) { return self->m_value; }
-}   // namespace f4m_141d20550
+// src: PC_PDB_2019 0x141d20550
+BSGraphics::ByteBuffer* BSMergeInstancedTriShape::QLookupTableBuffer() const
+{
+    return pLookupTableBuffer;
+}
 
 // @f4 0x141d20560
 namespace f4m_141d20560 {

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BGSSaveLoadFileEntry.h"
 
 // @f4 0x140cfa1a0
 namespace f4m_140cfa1a0 {
@@ -386,34 +387,13 @@ void* Object::FUN_140cfa5f0()
 }   // namespace f4m_140cfa5f0
 
 // @f4 0x140cfa620
-namespace f4m_140cfa620 {
-struct LazyIndex {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    int index;
-};
-
-void FUN_140cdad80(LazyIndex* self);
-
-// FUN_140cfa620: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
-int FUN_140cfa620(LazyIndex* self)
+// src: PC_PDB_2019 0x140cfa620
+unsigned int BGSSaveLoadFileEntry::GetSaveGameNumber()
 {
-    if (self->index == -1)
-        FUN_140cdad80(self);
-    return self->index;
+    if (uiSaveGameNumber == -1)
+        LoadData();
+    return uiSaveGameNumber;
 }
-}   // namespace f4m_140cfa620
 
 // @f4 0x140cfa650
 namespace f4m_140cfa650 {

@@ -7,16 +7,14 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "ArchiveFile.h"
 
 // @f4 0x141b5f040
-namespace f4m_141b5f040 {
-class ArchiveFile;
-
-int FUN_141b5f040(const ArchiveFile*)
+// src: PC_PDB_2019 0x141b5f040
+unsigned __int64 ArchiveFile::DoWrite(const void*, unsigned __int64)
 {
     return 0;
 }
-}   // namespace f4m_141b5f040
 
 // @f4 0x141b5f050
 namespace f4m_141b5f050 {
@@ -400,9 +398,20 @@ unsigned __int64 CompressedArchiveFile::StandardReadF(void* apReadBuffer, unsign
 
 // @f4 0x141b5f5e0
 namespace f4m_141b5f5e0 {
-class CompressedArchiveFile;
+template <class T, int U, class V>
+class BSStringT;
+class DynamicMemoryManagementPol;
 
-int FUN_141b5f5e0(const CompressedArchiveFile*)
+class CompressedArchiveFile
+{
+public:
+    virtual ~CompressedArchiveFile();
+protected:
+    virtual unsigned __int64 ReadString(BSStringT<wchar_t,-1,DynamicMemoryManagementPol>&, unsigned __int64);   // slot 13 in the game
+};
+
+// src: PC_PDB_2019 0x141b5f5e0
+unsigned __int64 CompressedArchiveFile::ReadString(BSStringT<wchar_t,-1,DynamicMemoryManagementPol>&, unsigned __int64)
 {
     return 0;
 }
@@ -410,9 +419,20 @@ int FUN_141b5f5e0(const CompressedArchiveFile*)
 
 // @f4 0x141b5f5f0
 namespace f4m_141b5f5f0 {
-class CompressedArchiveFile;
+template <class T, int U, class V>
+class BSStringT;
+class DynamicMemoryManagementPol;
 
-int FUN_141b5f5f0(const CompressedArchiveFile*)
+class CompressedArchiveFile
+{
+public:
+    virtual ~CompressedArchiveFile();
+protected:
+    virtual unsigned __int64 ReadString(BSStringT<char,-1,DynamicMemoryManagementPol>&, unsigned __int64);   // slot 12 in the game
+};
+
+// src: PC_PDB_2019 0x141b5f5f0
+unsigned __int64 CompressedArchiveFile::ReadString(BSStringT<char,-1,DynamicMemoryManagementPol>&, unsigned __int64)
 {
     return 0;
 }
@@ -420,20 +440,35 @@ int FUN_141b5f5f0(const CompressedArchiveFile*)
 
 // @f4 0x141b5f600
 namespace f4m_141b5f600 {
-void FUN_141b5f3f0();
-
-void FUN_141b5f600(void)
+class CompressedArchiveFile
 {
-    FUN_141b5f3f0();
-    return;
+public:
+    virtual ~CompressedArchiveFile();
+protected:
+    unsigned __int64 StandardReadF(void* apReadBuffer, unsigned __int64 auiByteCount);
+private:
+    virtual unsigned __int64 DoRead(void* apReadBuffer, unsigned __int64 auiByteCount);   // slot 5 in the game
+};
+
+// src: PC_PDB_2019 0x141b5f600
+unsigned __int64 CompressedArchiveFile::DoRead(void* apReadBuffer, unsigned __int64 auiByteCount)
+{
+    return StandardReadF(apReadBuffer, auiByteCount);
 }
 }   // namespace f4m_141b5f600
 
 // @f4 0x141b5f610
 namespace f4m_141b5f610 {
-class CompressedArchiveFile;
+class CompressedArchiveFile
+{
+public:
+    virtual ~CompressedArchiveFile();
+private:
+    virtual unsigned __int64 DoWrite(const void*, unsigned __int64);   // slot 6 in the game
+};
 
-int FUN_141b5f610(const CompressedArchiveFile*)
+// src: PC_PDB_2019 0x141b5f610
+unsigned __int64 CompressedArchiveFile::DoWrite(const void*, unsigned __int64)
 {
     return 0;
 }

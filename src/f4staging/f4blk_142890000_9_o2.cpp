@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "ImageSpaceEffectBlur.h"
+#include "ImageSpaceShaderParam.h"
 
 // @f4 0x142899170
 namespace f4m_142899170 {
@@ -267,60 +269,40 @@ void* FUN_142899540(void* apArg1, int apArg2)
 }   // namespace f4m_142899540
 
 // @f4 0x1428995b0
-namespace f4m_1428995b0 {
-struct Obj {
-    char m_pad_0x0[0xb4];
-    unsigned char m_value;
-};
-
-void FUN_1428995b0(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1428995b0
+// src: PC_PDB_2019 0x1428995b0
+void ImageSpaceEffectBlur::SetBrightPass(bool abBrightPass)
+{
+    bBrightPass = abBrightPass;
+}
 
 // @f4 0x1428995c0
-namespace f4m_1428995c0 {
-struct Obj {
-    char m_pad_0x0[0xb6];
-    unsigned char m_value;
-};
-
-void FUN_1428995c0(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1428995c0
+// src: PC_PDB_2019 0x1428995c0
+void ImageSpaceEffectBlur::SetComputeShader(bool abComputeShader)
+{
+    bComputeShader = abComputeShader;
+}
 
 // @f4 0x1428995d0
-namespace f4m_1428995d0 {
-struct Object_1428995d0 {
-    char pad00[0x80];
-    uint32_t width;   // 80
-    uint32_t height;  // 84
-};
-
-// Stores the two values at +0x80 and +0x84.
-void FUN_1428995d0(Object_1428995d0* object, uint32_t width, uint32_t height)
+// src: PC_PDB_2019 0x1428995d0
+void ImageSpaceShaderParam::SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY)
 {
-    object->width = width;
-    object->height = height;
+    uiDispatchX = auiDispatchX;
+    uiDispatchY = auiDispatchY;
 }
-}   // namespace f4m_1428995d0
 
 // @f4 0x1428995e0
-namespace f4m_1428995e0 {
-struct Obj {
-    char m_pad_0x0[0xb5];
-    unsigned char m_value;
-};
-
-void FUN_1428995e0(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1428995e0
+// src: PC_PDB_2019 0x1428995e0
+void ImageSpaceEffectBlur::SetHDRPass(bool abHDRPass)
+{
+    bHDRPass = abHDRPass;
+}
 
 // @f4 0x1428995f0
-namespace f4m_1428995f0 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    int m_value;
-};
-
-void FUN_1428995f0(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1428995f0
+// src: PC_PDB_2019 0x1428995f0
+void ImageSpaceEffectBlur::SetRadius(int aiRadius)
+{
+    iRadius = aiRadius;
+}
 
 // @f4 0x1428996a0
 namespace f4m_1428996a0 {

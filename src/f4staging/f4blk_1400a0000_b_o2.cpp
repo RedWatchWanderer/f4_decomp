@@ -570,12 +570,28 @@ extern "C" void FUN_1400abc20(ExtraActorCause_1400abc20* self)
 
 // @f4 0x1400abc70
 namespace f4m_1400abc70 {
-extern "C" void FUN_140e25a70(void* p);
+class ActorValueStorage {
+public:
+    char pad00[0x38];
+    ~ActorValueStorage();
+};
+
 extern "C" void* DAT_142c4bdf0;
-void FUN_1400abc70(void* self)
+
+class ExtraActorValueStorage {
+public:
+    void* vfptr;
+    char pad08[0x10];
+    char kStorage[0x38];
+
+    ~ExtraActorValueStorage();
+};
+
+// src: PC_PDB_2019 0x1400abc70
+ExtraActorValueStorage::~ExtraActorValueStorage()
 {
-    FUN_140e25a70((char*)self + 0x18);
-    *(void**)self = &DAT_142c4bdf0;
+    reinterpret_cast<ActorValueStorage*>(kStorage)->~ActorValueStorage();
+    vfptr = &DAT_142c4bdf0;
 }
 }   // namespace f4m_1400abc70
 

@@ -2,22 +2,22 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "BSLookAtModifierUtils.h"
+#include "hkDebugDisplay.h"
 #include "havok_base.h"
 #include <intrin.h>
 
 // @f4 0x14200b020
-namespace f4m_14200b020 {
-extern void* DAT_145b07bc8;
-extern int DAT_145b07bd0;
-extern const float DAT_142c52e94;
+class hkDebugDisplay;
+extern hkDebugDisplay* DAT_145b07bc8;   // hkSingleton<hkDebugDisplay>::s_instance
+extern const float DAT_142c52e94;   // 1e+01f
+extern int DAT_145b07bd0;   // hkDebugDisplayProcess::m_tag
 
-void FUN_1418e8660(void* manager, void* arg, float radius, int color, int flags, int extra);
-
-void FUN_14200b020(void* arg)
+// src: PC_PDB_2019 0x14200b020
+void BSLookAtModifierUtils::DrawDebugTargetLocation(const hkVector4f& arTargetLocationWSC)
 {
-    FUN_1418e8660(DAT_145b07bc8, arg, DAT_142c52e94, 0xff4982b8, 0, DAT_145b07bd0);
+    DAT_145b07bc8->displayStar(arTargetLocationWSC, DAT_142c52e94, 0xff4982b8, 0, DAT_145b07bd0);
 }
-}   // namespace f4m_14200b020
 
 // @f4 0x14200b060
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

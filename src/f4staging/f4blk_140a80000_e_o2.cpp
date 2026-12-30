@@ -4,23 +4,15 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedStringCS.h"
+#include "QuickContainerStateData.h"
 
 // @f4 0x140a8e020
-namespace f4m_140a8e020 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a8e020 {
-    char unk0[0xa0];
-    void* part;  // a0
-};
-
-int FUN_141b42a90(void* part);  // a count of the part
-
-// src: reasoned name. Whether the part at +0xa0 reports anything.
-bool FUN_140a8e020(Record_140a8e020* record)
+// src: PC_PDB_2019 0x140a8e020
+bool QuickContainerStateData::HasPerkButton() const
 {
-    return FUN_141b42a90(&record->part) != 0;
+    return PerkButtonText.QLength() != 0;
 }
-}   // namespace f4m_140a8e020
 
 // @f4 0x140a8e040
 namespace f4m_140a8e040 {

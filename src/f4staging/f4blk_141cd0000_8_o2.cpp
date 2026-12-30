@@ -6,6 +6,9 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "BSCullingProcess.h"
+#include "BSMergeInstancedTriShape.h"
+#include "BSMultiBoundNode.h"
 
 // @f4 0x141cd8040
 namespace f4m_141cd8040 {
@@ -222,25 +225,18 @@ const NiRTTI* BSMergeInstancedTriShape_GetRTTI(const BSMergeInstancedTriShape*)
 }   // namespace f4m_141cd83d0
 
 // @f4 0x141cd83e0
-namespace f4m_141cd83e0 {
-void FUN_141cd8040();
-
-void FUN_141cd83e0(void)
+// src: PC_PDB_2019 0x141cd83e0
+unsigned int BSMergeInstancedTriShape::GetRenderableTris(unsigned int auiLODMode)
 {
-    FUN_141cd8040();
-    return;
+    return GetNumPrimitivesAtLodMode(auiLODMode);
 }
-}   // namespace f4m_141cd83e0
 
 // @f4 0x141cd83f0
-namespace f4m_141cd83f0 {
-class BSMergeInstancedTriShape;
-
-BSMergeInstancedTriShape* FUN_141cd83f0(BSMergeInstancedTriShape* self)
+// src: PC_PDB_2019 0x141cd83f0
+BSMergeInstancedTriShape* BSMergeInstancedTriShape::IsBSMergeInstancedTriShape()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141cd83f0
 
 // @f4 0x141cd8400
 namespace f4m_141cd8400 {
@@ -750,14 +746,11 @@ BSMultiBoundNode::~BSMultiBoundNode() throw()
 }   // namespace f4m_141cd8810
 
 // @f4 0x141cd8880
-namespace f4m_141cd8880 {
-class BSMultiBoundRoom;
-
-BSMultiBoundRoom* FUN_141cd8880(BSMultiBoundRoom* self)
+// src: PC_PDB_2019 0x141cd8880
+BSMultiBoundNode* BSMultiBoundNode::IsMultiBoundNode()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141cd8880
 
 // @f4 0x141cd8a20
 namespace f4m_141cd8a20 {
@@ -995,14 +988,11 @@ void BSMultiBoundNode::FUN_141cd8d10(NiUpdateData& data)
 }   // namespace f4m_141cd8d10
 
 // @f4 0x141cd8d40
-namespace f4m_141cd8d40 {
-class BSMultiBoundNode;
-
-int FUN_141cd8d40(const BSMultiBoundNode*)
+// src: PC_PDB_2019 0x141cd8d40
+BSMultiBoundRoom* BSMultiBoundNode::GetMultiBoundRoom()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141cd8d40
 
 // @f4 0x141cd8d50
 namespace f4m_141cd8d50 {
@@ -1246,15 +1236,13 @@ bool BSMultiBoundNode::FUN_141cd8e00(const BSMultiBound& bound)
 }   // namespace f4m_141cd8e00
 
 // @f4 0x141cd8e20
-namespace f4m_141cd8e20 {
-void FUN_141cd8710();
-
-void FUN_141cd8e20(void)
+namespace CreateNS_BSMultiBoundNode {
+// src: PC_PDB_2019 0x141cd8e20
+NiObject* Create()
 {
-    FUN_141cd8710();
-    return;
+    return BSMultiBoundNode::CreateObject();
 }
-}   // namespace f4m_141cd8e20
+}
 
 // @f4 0x141cd8e30
 namespace f4m_141cd8e30 {
@@ -1470,14 +1458,11 @@ const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
 }   // namespace f4m_141cd8fa0
 
 // @f4 0x141cd8fb0
-namespace f4m_141cd8fb0 {
-struct Obj {
-    char m_pad[0x148];
-    int m_value;
-};
-
-int FUN_141cd8fb0(Obj* self) { return self->m_value; }
-}   // namespace f4m_141cd8fb0
+// src: PC_PDB_2019 0x141cd8fb0
+BSCullingProcess::BSCPCullingType BSMultiBoundNode::QCullingMode()
+{
+    return CullingMode;
+}
 
 // @f4 0x141cd8fc0
 namespace f4m_141cd8fc0 {

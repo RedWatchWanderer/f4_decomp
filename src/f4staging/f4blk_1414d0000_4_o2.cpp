@@ -2,6 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "hknpConstraintForceEventCreator.h"
+#include "hknpContactImpulseClippedEventCreator.h"
+#include "hknpContactImpulseEventCreator.h"
+#include "hknpMotionManager.h"
+#include "hknpMxContactSolver.h"
+#include "hknpSoftContactModifier.h"
+#include "hknpTriggerModifier.h"
 #include "havok_base.h"
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -86,13 +94,11 @@ hknpConstraintManager::Iterator hknpWorld::getConstraintIterator() const
 }   // namespace f4m_1414d40a0
 
 // @f4 0x1414d40f0
-namespace f4m_1414d40f0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1414d40f0()
+// src: PC_PDB_2019 0x1414d40f0
+hknpContactSolverType::Enum hknpMxContactSolver::getContactSolverType()
 {
-    return 1;
+    return hknpContactSolverType::MX;
 }
-}   // namespace f4m_1414d40f0
 
 // @f4 0x1414d4100
 namespace f4m_1414d4100 {
@@ -115,13 +121,11 @@ hknpContactSolverType::Enum hknpStreamContactSolver::getContactSolverType()
 }   // namespace f4m_1414d4100
 
 // @f4 0x1414d4110
-namespace f4m_1414d4110 {
-// Returns the bitmask of enabled functions for the event creator.
-int FUN_1414d4110()
+// src: PC_PDB_2019 0x1414d4110
+int hknpConstraintForceEventCreator::getEnabledFunctions()
 {
     return 0x40;
 }
-}   // namespace f4m_1414d4110
 
 // @f4 0x1414d4120
 namespace f4m_1414d4120 {
@@ -139,22 +143,18 @@ int hknpConstraintForceExceededEventCreator::getEnabledFunctions()
 }   // namespace f4m_1414d4120
 
 // @f4 0x1414d4130
-namespace f4m_1414d4130 {
-// Returns the bitmask of enabled event functions.
-int FUN_1414d4130()
+// src: PC_PDB_2019 0x1414d4130
+int hknpContactImpulseClippedEventCreator::getEnabledFunctions()
 {
-	return 33;
+    return 33;
 }
-}   // namespace f4m_1414d4130
 
 // @f4 0x1414d4140
-namespace f4m_1414d4140 {
-// Returns the bitmask of enabled functions for this event creator.
-int FUN_1414d4140()
+// src: PC_PDB_2019 0x1414d4140
+int hknpContactImpulseEventCreator::getEnabledFunctions()
 {
     return 0x11;
 }
-}   // namespace f4m_1414d4140
 
 // @f4 0x1414d4150
 namespace f4m_1414d4150 {
@@ -219,22 +219,18 @@ int hknpTriggerModifier::getEnabledFunctions()
 }   // namespace f4m_1414d4170
 
 // @f4 0x1414d4180
-namespace f4m_1414d4180 {
-// Returns the enabled modifier functions as a bitmask.
-int FUN_1414d4180()
+// src: PC_PDB_2019 0x1414d4180
+int hknpSoftContactModifier::getEnabledFunctions()
 {
     return 15;
 }
-}   // namespace f4m_1414d4180
 
 // @f4 0x1414d4190
-namespace f4m_1414d4190 {
-// hknpTriggerModifier virtual slot 1: returns the enabled-function bitmask.
-int FUN_1414d4190()
+// src: PC_PDB_2019 0x1414d4190
+int hknpTriggerModifier::getEnabledFunctions()
 {
     return 0x17;
 }
-}   // namespace f4m_1414d4190
 
 // @f4 0x1414d41a0
 namespace f4m_1414d41a0 {
@@ -620,10 +616,21 @@ bool* FUN_1414d4440(const Counted_1414d4440* object, bool* result)
 
 // @f4 0x1414d4450
 namespace f4m_1414d4450 {
-// src: reasoned - negated dword field test at 0xc
-bool FUN_1414d4450(void* self)
+namespace hkBlockStreamBase {
+class Range
 {
-    return !(*(int*)((char*)self + 0xc));
+public:
+    bool isEmpty() const;
+
+    char pad00[0xc];
+    int m_numElements;   // 0xC
+};
+
+// src: PC_PDB_2019 0x1414d4450
+bool Range::isEmpty() const
+{
+    return !(m_numElements);
+}
 }
 }   // namespace f4m_1414d4450
 
@@ -823,33 +830,11 @@ void FUN_1414d45f0(uint8_t* flags, uint8_t bits)
 }   // namespace f4m_1414d45f0
 
 // @f4 0x1414d4600
-namespace f4m_1414d4600 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1414d4600
+void hknpMotionManager::overrideCellIndexInternal(hknpMotion& motion, unsigned char newCellIndex)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    unsigned char unk3c;
-    unsigned char unk3d;
-    unsigned char unk3e;
-};
-void FUN_1414d4600(UnknownRecord* record, unsigned char value)
-{
-    record->unk3e = value;
+    motion.m_cellIndex = newCellIndex;
 }
-}   // namespace f4m_1414d4600
 
 // @f4 0x1414d4610
 namespace f4m_1414d4610 {

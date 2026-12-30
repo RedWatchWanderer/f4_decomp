@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_Text_ParagraphFormat.h"
+#include "Scaleform_Render_Text_TextFormat.h"
+#include "Scaleform_String.h"
+#include "Scaleform_StringDH.h"
 
 // @f4 0x14226f100
 namespace f4m_14226f100 {
@@ -395,16 +399,18 @@ void FUN_14226f5c0(Target_14226f5c0* target)
 }   // namespace f4m_14226f5c0
 
 // @f4 0x14226f600
-namespace f4m_14226f600 {
-extern void FUN_142124670(uint64_t);
-
-void FUN_14226f600(int64_t argument1)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14226f600
+void TextFormat::ClearUrl()
 {
-  FUN_142124670((uint64_t)(argument1 + 0x20));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) & 0xfeff;
-  return;
+    Url.Clear();
+    PresentMask = PresentMask & 0xfeff;
 }
-}   // namespace f4m_14226f600
+}
+}
+}
 
 // @f4 0x14226f650
 namespace f4m_14226f650 {
@@ -715,22 +721,17 @@ const unsigned int* ParagraphFormat::GetTabStops(unsigned int* pnum) const
 }   // namespace f4m_14226fc40
 
 // @f4 0x14226fc60
-namespace f4m_14226fc60 {
-// FUN_14226fc60: returns the 64-bit value stored at offset 0x10 of its object.
-struct FUN_14231e9c0_Object
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x14226fc60
+const unsigned int* ParagraphFormat::GetTabStops() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
-uint64_t FUN_14226fc60(FUN_14231e9c0_Object *object)
-{
-    return object->unk10;
+    return pTabStops;
 }
-}   // namespace f4m_14226fc60
+}
+}
+}
 
 // @f4 0x14226fc70
 namespace f4m_14226fc70 {

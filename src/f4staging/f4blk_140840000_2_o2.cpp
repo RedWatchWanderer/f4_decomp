@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "AimModel.h"
 
 // @f4 0x140842090
 namespace f4m_140842090 {
@@ -142,20 +143,16 @@ AimModel::Component::~Component()
 }   // namespace f4m_1408421f0
 
 // @f4 0x140842210
-namespace f4m_140842210 {
-// Does nothing (an empty override or callback).
-void FUN_140842210()
+// src: PC_PDB_2019 0x140842210
+void AimModel::Component::Update(float)
 {
 }
-}   // namespace f4m_140842210
 
 // @f4 0x140842220
-namespace f4m_140842220 {
-// Does nothing (an empty override or callback).
-void FUN_140842220()
+// src: PC_PDB_2019 0x140842220
+void AimModel::Component::ApplyAimAdjust(NiPoint2&)
 {
 }
-}   // namespace f4m_140842220
 
 // @f4 0x140842230
 namespace f4m_140842230 {

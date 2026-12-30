@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <utility>
+#include "BGSSoundOutput.h"
+#include "BGSStandardSoundDef.h"
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x1404c1040
 namespace f4m_1404c1040 {
@@ -611,18 +614,11 @@ unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigne
 }   // namespace f4m_1404c1750
 
 // @f4 0x1404c1760
-namespace f4m_1404c1760 {
-struct Flags
+// src: PC_PDB_2019 0x1404c1760
+bool BGSSoundOutput::QCanRumble() const
 {
-	char pad00[0x40];
-	unsigned int uiFlags;
-};
-
-unsigned int FUN_1404c1760(const Flags* apThis)
-{
-	return (apThis->uiFlags >> 1) & 0x1;
+    return (uiFlags >> 1) & 0x1;
 }
-}   // namespace f4m_1404c1760
 
 // @f4 0x1404c1770
 namespace f4m_1404c1770 {
@@ -642,25 +638,11 @@ bool NiAVObject::FUN_1404c1770()
 }   // namespace f4m_1404c1770
 
 // @f4 0x1404c1780
-namespace f4m_1404c1780 {
-struct Record_1404c1780
+// src: PC_PDB_2019 0x1404c1780
+bool BGSSoundOutput::QHasSpeakerBias() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned int unk40;
-    unsigned int value;
-};
-bool FUN_1404c1780(const Record_1404c1780* record)
-{
-    return record->value == 0x1u;
+    return eMode == 0x1u;
 }
-}   // namespace f4m_1404c1780
 
 // @f4 0x1404c1790
 namespace f4m_1404c1790 {
@@ -717,32 +699,18 @@ int FUN_1404c17b0(Owner_1404c17b0* p) { return p->value; }
 }   // namespace f4m_1404c17b0
 
 // @f4 0x1404c17c0
-namespace f4m_1404c17c0 {
-struct Flags
+// src: PC_PDB_2019 0x1404c17c0
+bool BGSSoundOutput::QUseDoppler() const
 {
-	char pad00[0x40];
-	unsigned int uiFlags;
-};
-
-unsigned int FUN_1404c17c0(const Flags* apThis)
-{
-	return (apThis->uiFlags >> 2) & 0x1;
+    return (uiFlags >> 2) & 0x1;
 }
-}   // namespace f4m_1404c17c0
 
 // @f4 0x1404c17d0
-namespace f4m_1404c17d0 {
-struct Flags
+// src: PC_PDB_2019 0x1404c17d0
+bool BGSSoundOutput::QUseSoSDelay() const
 {
-	char pad00[0x40];
-	unsigned int uiFlags;
-};
-
-unsigned int FUN_1404c17d0(const Flags* apThis)
-{
-	return (apThis->uiFlags >> 3) & 0x1;
+    return (uiFlags >> 3) & 0x1;
 }
-}   // namespace f4m_1404c17d0
 
 // @f4 0x1404c17f0
 namespace f4m_1404c17f0 {
@@ -1010,84 +978,56 @@ void FUN_1404c1b70(int64_t argument1,int64_t argument2)
 }   // namespace f4m_1404c1b70
 
 // @f4 0x1404c1f00
-namespace f4m_1404c1f00 {
-extern int DAT_1459d9c30;
-void FUN_141b10470(void*, const char*, int, int);
+extern unsigned int DAT_1459d9c30;   // uiStandardSoundDefKey
 
-int FUN_1404c1f00()
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404c1f00
+unsigned int BGSStandardSoundDef::GetTypeS()
 {
     if (DAT_1459d9c30 == 0)
     {
-        FUN_141b10470(&DAT_1459d9c30, "BGSStandardSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9c30, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9c30;
 }
-}   // namespace f4m_1404c1f00
 
 // @f4 0x1404c1f40
-namespace f4m_1404c1f40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int FUN_1404c1f40(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1404c1f40
+char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetFrequencyShift() const
+{
+    return Data.cFrequencyShift;
 }
-}   // namespace f4m_1404c1f40
 
 // @f4 0x1404c1f50
-namespace f4m_1404c1f50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
-};
-
-unsigned int FUN_1404c1f50(UnkObject* self) {
-    return self->unk09;
+// src: PC_PDB_2019 0x1404c1f50
+unsigned char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetFrequencyVariance() const
+{
+    return Data.cFrequencyVariance;
 }
-}   // namespace f4m_1404c1f50
 
 // @f4 0x1404c1f60
-namespace f4m_1404c1f60 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
-};
-
-unsigned int FUN_1404c1f60(UnkObject* self) {
-    return self->unk0A;
+// src: PC_PDB_2019 0x1404c1f60
+unsigned char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetPriority() const
+{
+    return Data.ucPriority;
 }
-}   // namespace f4m_1404c1f60
 
 // @f4 0x1404c1f70
-namespace f4m_1404c1f70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint8_t unk0A;
-    uint8_t unk0B;
-};
-
-unsigned int FUN_1404c1f70(UnkObject* self) {
-    return self->unk0B;
+// src: PC_PDB_2019 0x1404c1f70
+unsigned char BGSStandardSoundDef::SoundPlaybackCharacteristics::GetStaticAttenuationVariancedB() const
+{
+    return Data.ucdBStaticAttenuationVariance;
 }
-}   // namespace f4m_1404c1f70
 
 // @f4 0x1404c1f80
-namespace f4m_1404c1f80 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-};
-
-unsigned int FUN_1404c1f80(UnkObject* self) {
-    return self->unk0C;
+// src: PC_PDB_2019 0x1404c1f80
+unsigned short BGSStandardSoundDef::SoundPlaybackCharacteristics::GetStaticAttenuation() const
+{
+    return Data.usmBStaticAttenuation;
 }
-}   // namespace f4m_1404c1f80
 
 // @f4 0x1404c1f90
 namespace f4m_1404c1f90 {
@@ -1128,37 +1068,26 @@ float FUN_1404c1f90(Outer* outer)
 }   // namespace f4m_1404c1f90
 
 // @f4 0x1404c1fc0
-namespace f4m_1404c1fc0 {
-struct ObjectState_1404c1fc0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t flags;
-};
-
-bool FUN_1404c1fc0(const ObjectState_1404c1fc0* state) {
-    return (state->flags & 0x3800) != 0;
+// src: PC_PDB_2019 0x1404c1fc0
+bool BGSStandardSoundDef::DoGetIsLoop() const
+{
+    return (uiFlags & 0x3800) != 0;
 }
-}   // namespace f4m_1404c1fc0
 
 // @f4 0x1404c1fe0
-namespace f4m_1404c1fe0 {
-extern int DAT_1459d9c30;
-void FUN_141b10470(void*, const char*, int, int);
+extern unsigned int DAT_1459d9c30;   // uiStandardSoundDefKey
 
-int FUN_1404c1fe0()
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404c1fe0
+unsigned int BGSStandardSoundDef::DoGetType() const
 {
     if (DAT_1459d9c30 == 0)
     {
-        FUN_141b10470(&DAT_1459d9c30, "BGSStandardSoundDef", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9c30, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9c30;
 }
-}   // namespace f4m_1404c1fe0
+

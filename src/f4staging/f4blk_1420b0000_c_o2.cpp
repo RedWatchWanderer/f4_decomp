@@ -1,14 +1,20 @@
 // src/f4staging/f4blk_1420b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Tracer.h"
+#include "Scaleform_GFx_AvmTextFieldBase.h"
+#include "Scaleform_GFx_TextField.h"
 
 
 // @f4 0x1420bc340
-namespace f4m_1420bc340 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420bc340() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420bc340
+void AvmTextFieldBase::OnLinkEventEx(TextField::LinkEvent event, unsigned int pos, unsigned int controllerIndex)
+{
 }
-}   // namespace f4m_1420bc340
+}
+}
 
 // @f4 0x1420bc350
 namespace f4m_1420bc350 {
@@ -275,13 +281,17 @@ bool FUN_1420bc880()
 }   // namespace f4m_1420bc880
 
 // @f4 0x1420bc890
-namespace f4m_1420bc890 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1420bc890()
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420bc890
+bool Tracer::OnOpCode(unsigned __int64 offset)
 {
     return false;
 }
-}   // namespace f4m_1420bc890
+}
+}
+}
 
 // @f4 0x1420bc8a0
 namespace f4m_1420bc8a0 {

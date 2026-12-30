@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSXAudio2DataSrc.h"
+#include "RiffFile_RiffMetaData.h"
 
 // @f4 0x141b00010
 namespace f4m_141b00010 {
@@ -381,40 +383,25 @@ void* FUN_141b00390(void* rcx)
 }   // namespace f4m_141b00390
 
 // @f4 0x141b003a0
-namespace f4m_141b003a0 {
-// src: reasoned; a range (count at +4, start at +8)
-struct Range_141b003a0 {
-    unsigned int unk00;  // 00
-    unsigned int count;  // 04
-    unsigned int start;  // 08
-};
-
-// src: reasoned; true when the position falls inside the range. Name unknown.
-bool FUN_141b003a0(const Range_141b003a0* range, unsigned int position)
+// src: PC_PDB_2019 0x141b003a0
+bool BSXAudio2DataSrc::StreamPacket::QContainsByte(unsigned int auiQueryByte) const
 {
-    return position >= range->start && position < range->start + range->count;
+    return auiQueryByte >= uiDataOffset && auiQueryByte < uiDataOffset + uiPlaybackBufferUtilization;
 }
-}   // namespace f4m_141b003a0
 
 // @f4 0x141b003c0
-namespace f4m_141b003c0 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
-};
-
-void* FUN_141b003c0(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b003c0
+// src: PC_PDB_2019 0x141b003c0
+const unsigned int* BSXAudio2DataSrc::QDPDSPacketArray() const
+{
+    return pDPDSArray;
+}
 
 // @f4 0x141b003d0
-namespace f4m_141b003d0 {
-struct Obj {
-    char m_pad[0x84];
-    int m_value;
-};
-
-int FUN_141b003d0(Obj* self) { return self->m_value; }
-}   // namespace f4m_141b003d0
+// src: PC_PDB_2019 0x141b003d0
+unsigned int BSXAudio2DataSrc::QDPDSPacketCount() const
+{
+    return RiffData.uiDPDSPackets;
+}
 
 // @f4 0x141b003e0
 namespace f4m_141b003e0 {
@@ -467,19 +454,11 @@ bool FUN_141b00400(const Handle_141b00400* handle)
 }   // namespace f4m_141b00400
 
 // @f4 0x141b00410
-namespace f4m_141b00410 {
-struct Record_141b00410
+// src: PC_PDB_2019 0x141b00410
+bool BSXAudio2DataSrc::StreamPacket::QLastPacket() const
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-};
-unsigned int FUN_141b00410(const Record_141b00410* record)
-{
-    return record->unk0c & 0x1u;
+    return uiFlags & 0x1u;
 }
-}   // namespace f4m_141b00410
 
 // @f4 0x141b00420
 namespace f4m_141b00420 {

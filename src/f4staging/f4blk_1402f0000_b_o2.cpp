@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSCollisionLayer.h"
 
 // @f4 0x1402fb090
 namespace f4m_1402fb090 {
@@ -226,112 +227,145 @@ unsigned int BGSProjectile::GetPreCloneCount(const BGSObjectInstanceT<TESObjectW
 
 // @f4 0x1402fb240
 namespace f4m_1402fb240 {
-struct VirtualTarget_1402fb240 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38(void* argument, uint32_t count, void* tag, uint64_t reserved);
-};
+enum IO_TASK_PRIORITY : int;
+enum ENUM_LOD_MULT : int;
+class QueuedFile;
+class TBO_InstanceData;
+class TESObject;
+class TESModel;
+class BGSExplosion;
 
-struct CallbackHost_1402fb240 {
-    uint64_t unk00;    
-    uint64_t unk08;    
-    uint64_t unk10;    
-    uint64_t unk18;    
-    uint64_t unk20;    
-    uint64_t unk28;    
-    uint64_t unk30;    
-    uint64_t unk38;    
-    uint64_t unk40;    
-    uint64_t unk48;    
-    uint64_t unk50;    
-    uint64_t unk58;    
-    uint64_t unk60;    
-    uint64_t unk68;    
-    uint64_t unk70;    
-    uint64_t unk78;    
-    uint64_t unk80;    
-    uint64_t unk88;    
-    uint64_t unk90;    
-    uint64_t unk98;    
-    uint64_t unka0;    
-    uint64_t unka8;    
-    uint64_t unkb0;    
-    uint64_t unkb8;    
-    VirtualTarget_1402fb240 unkc0;  
-};
-
-struct Node_1402fb240 {
-    uint64_t unk00;    
-    uint64_t unk08;    
-    uint64_t unk10;    
-    uint64_t unk18;    
-    uint64_t unk20;    
-    uint64_t unk28;    
-    uint64_t unk30;    
-    uint64_t unk38;    
-    CallbackHost_1402fb240* unk40;  
-    uint64_t unk48;    
-    uint64_t unk50;    
-    uint64_t unk58;    
-    uint64_t unk60;    
-    uint64_t unk68;    
-    uint64_t unk70;    
-    uint64_t unk78;    
-    uint64_t unk80;    
-    uint64_t unk88;    
-    uint64_t unk90;    
-    uint64_t unk98;    
-    uint64_t unka0;    
-};
-
-struct KeySlot_1402fb240 {
-    uint64_t unk00;    
-    uint64_t unk08;    
-    uint64_t unk10;    
-    uint64_t unk18;    
-    uint64_t unk20;    
-    uint64_t unk28;    
-};
-
-struct CallArg_1402fb240 {
-    uint32_t value;    
-    uint32_t reserved; 
-    uint8_t flags;     
-};
-
-uint32_t FUN_1400fead0(Node_1402fb240* node);
-void** FUN_14007a5e0(void* argument);
-void FUN_1401376b0(void* target, void* key, CallArg_1402fb240* arg);
-
-void FUN_1402fb240(Node_1402fb240* object, void* argument, uint32_t count, void* tag)
+namespace BSModelDB {
+namespace DBTraits {
+struct ArgsType
 {
-    Node_1402fb240* node = object;
-    Node_1402fb240* previous = node - 1;
-    void* key = previous ? (void*)((KeySlot_1402fb240*)node - 1) : 0;
+    ENUM_LOD_MULT eLODFadeMult;
+    uint32_t uiLoadLevel;
+    uint8_t flags;
+};
+}
+}
 
-    CallArg_1402fb240 arg;
-    arg.value = FUN_1400fead0(previous);
-    arg.reserved = 0;
+namespace TESModelDB {
+class TESQueuedHandles
+{
+public:
+    void AddRequest(TESModel* apTESModel, const BSModelDB::DBTraits::ArgsType& arArgs);
+};
+}
+
+namespace AnimationSystemUtils {
+class TESModelAndAnimationHandles : public TESModelDB::TESQueuedHandles
+{
+};
+}
+
+struct BSTSmartPointerGamebryoRefCount;
+
+template <class T, class RefCount>
+class BSTSmartPointer
+{
+public:
+    T* pPointer;
+};
+
+template <class T>
+class BSAutoQueuedResourceCollection
+{
+public:
+    const BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount>& operator->();
+};
+
+class TES
+{
+public:
+    static ENUM_LOD_MULT GetLODMult(TESObject* apObject);
+};
+
+class TESObject
+{
+public:
+    virtual void vf0();
+    char pad08[0x70];
+};
+
+class TESModel
+{
+public:
+    virtual void vf0();
+    char pad08[0x28];
+};
+
+class BGSPreloadable
+{
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void QueueModelsImpl(
+        BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>& arQueued,
+        IO_TASK_PRIORITY aePriority,
+        QueuedFile* apParent,
+        const TBO_InstanceData* apInstanceData);
+};
+
+class BGSExplosion
+{
+public:
+    char pad00[0xc0];
+    BGSPreloadable preloadable;
+};
+
+struct BGSProjectileData
+{
+    char pad00[0x28];
+    BGSExplosion* pExplosionType;
+    char pad30[0x60];
+};
+
+class BGSProjectile : public TESObject, public TESModel, public BGSPreloadable
+{
+    char padB0[0x10];
+    BGSProjectileData Data;
+    TESModel MuzzleFlashModel;
+
+private:
+    virtual void QueueModelsImpl(
+        BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>& arQueued,
+        IO_TASK_PRIORITY aePriority,
+        QueuedFile* apParent,
+        const TBO_InstanceData* /* __formal */);
+};
+
+// src: PC_PDB_2019 0x1402fb240
+void BGSProjectile::QueueModelsImpl(
+    BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>& arQueued,
+    IO_TASK_PRIORITY aePriority,
+    QueuedFile* apParent,
+    const TBO_InstanceData* /* __formal */)
+{
+    TESModel* model = this;
+
+    BSModelDB::DBTraits::ArgsType arg;
+    arg.eLODFadeMult = TES::GetLODMult(this);
+    arg.uiLoadLevel = 0;
     arg.flags = (arg.flags & 0xfd) | 0x3d;
 
-    void** manager = FUN_14007a5e0(argument);
-    FUN_1401376b0(*manager, key, &arg);
+    arQueued.operator->().pPointer->AddRequest(model, arg);
 
-    arg.value = 3;
-    arg.reserved = 0;
+    arg.eLODFadeMult = static_cast<ENUM_LOD_MULT>(3);
+    arg.uiLoadLevel = 0;
     arg.flags = (arg.flags & 0xfd) | 0x3d;
 
-    manager = FUN_14007a5e0(argument);
-    FUN_1401376b0(*manager, node + 1, &arg);
+    arQueued.operator->().pPointer->AddRequest(&MuzzleFlashModel, arg);
 
-    CallbackHost_1402fb240* host = node->unk40;
-    if (host)
-        host->unkc0.unk38(argument, count, tag, 0);
+    BGSExplosion* pExplosionType = Data.pExplosionType;
+    if (pExplosionType)
+        pExplosionType->preloadable.QueueModelsImpl(arQueued, aePriority, apParent, 0);
 }
 }   // namespace f4m_1402fb240
 
@@ -820,225 +854,57 @@ const char* BGSProjectileFactory::FUN_1402fbb20() const
 
 // @f4 0x1402fbb30
 namespace f4m_1402fbb30 {
-// Reasoned: bit 1 of the flags at 0xc0.
-struct FUN_1402fbb30_Object
+struct BGSProjectileData
 {
-    bool FUN_1402fbb30() const;
-    bool IsBit1() const { return bit1 ? true : false; }
-
-    uint8_t  unk00[0xc0];
-    uint32_t bit0 : 1; // 0xc0
-    uint32_t bit1 : 1;
-    uint32_t unkHigh : 30;
+    unsigned int iFlags; // 0x00
 };
 
-bool FUN_1402fbb30_Object::FUN_1402fbb30() const
+class BGSProjectile
 {
-    return IsBit1();
+public:
+    enum BGSProjectileFlags : int
+    {
+        EXPLOSION = 2,
+    };
+
+    bool GetHasExplosion() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fbb30
+bool BGSProjectile::GetHasExplosion() const
+{
+    return static_cast<bool>(static_cast<unsigned char>(Data.iFlags >> 1) & 0x1ULL);
 }
 }   // namespace f4m_1402fbb30
 
 // @f4 0x1402fbb40
 namespace f4m_1402fbb40 {
-struct Record_1402fbb40
+struct BGSProjectileData
 {
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-    unsigned char unk04;
-    unsigned char unk05;
-    unsigned char unk06;
-    unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
-    unsigned char unk0b;
-    unsigned char unk0c;
-    unsigned char unk0d;
-    unsigned char unk0e;
-    unsigned char unk0f;
-    unsigned char unk10;
-    unsigned char unk11;
-    unsigned char unk12;
-    unsigned char unk13;
-    unsigned char unk14;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned char unk18;
-    unsigned char unk19;
-    unsigned char unk1a;
-    unsigned char unk1b;
-    unsigned char unk1c;
-    unsigned char unk1d;
-    unsigned char unk1e;
-    unsigned char unk1f;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-    unsigned char unk23;
-    unsigned char unk24;
-    unsigned char unk25;
-    unsigned char unk26;
-    unsigned char unk27;
-    unsigned char unk28;
-    unsigned char unk29;
-    unsigned char unk2a;
-    unsigned char unk2b;
-    unsigned char unk2c;
-    unsigned char unk2d;
-    unsigned char unk2e;
-    unsigned char unk2f;
-    unsigned char unk30;
-    unsigned char unk31;
-    unsigned char unk32;
-    unsigned char unk33;
-    unsigned char unk34;
-    unsigned char unk35;
-    unsigned char unk36;
-    unsigned char unk37;
-    unsigned char unk38;
-    unsigned char unk39;
-    unsigned char unk3a;
-    unsigned char unk3b;
-    unsigned char unk3c;
-    unsigned char unk3d;
-    unsigned char unk3e;
-    unsigned char unk3f;
-    unsigned char unk40;
-    unsigned char unk41;
-    unsigned char unk42;
-    unsigned char unk43;
-    unsigned char unk44;
-    unsigned char unk45;
-    unsigned char unk46;
-    unsigned char unk47;
-    unsigned char unk48;
-    unsigned char unk49;
-    unsigned char unk4a;
-    unsigned char unk4b;
-    unsigned char unk4c;
-    unsigned char unk4d;
-    unsigned char unk4e;
-    unsigned char unk4f;
-    unsigned char unk50;
-    unsigned char unk51;
-    unsigned char unk52;
-    unsigned char unk53;
-    unsigned char unk54;
-    unsigned char unk55;
-    unsigned char unk56;
-    unsigned char unk57;
-    unsigned char unk58;
-    unsigned char unk59;
-    unsigned char unk5a;
-    unsigned char unk5b;
-    unsigned char unk5c;
-    unsigned char unk5d;
-    unsigned char unk5e;
-    unsigned char unk5f;
-    unsigned char unk60;
-    unsigned char unk61;
-    unsigned char unk62;
-    unsigned char unk63;
-    unsigned char unk64;
-    unsigned char unk65;
-    unsigned char unk66;
-    unsigned char unk67;
-    unsigned char unk68;
-    unsigned char unk69;
-    unsigned char unk6a;
-    unsigned char unk6b;
-    unsigned char unk6c;
-    unsigned char unk6d;
-    unsigned char unk6e;
-    unsigned char unk6f;
-    unsigned char unk70;
-    unsigned char unk71;
-    unsigned char unk72;
-    unsigned char unk73;
-    unsigned char unk74;
-    unsigned char unk75;
-    unsigned char unk76;
-    unsigned char unk77;
-    unsigned char unk78;
-    unsigned char unk79;
-    unsigned char unk7a;
-    unsigned char unk7b;
-    unsigned char unk7c;
-    unsigned char unk7d;
-    unsigned char unk7e;
-    unsigned char unk7f;
-    unsigned char unk80;
-    unsigned char unk81;
-    unsigned char unk82;
-    unsigned char unk83;
-    unsigned char unk84;
-    unsigned char unk85;
-    unsigned char unk86;
-    unsigned char unk87;
-    unsigned char unk88;
-    unsigned char unk89;
-    unsigned char unk8a;
-    unsigned char unk8b;
-    unsigned char unk8c;
-    unsigned char unk8d;
-    unsigned char unk8e;
-    unsigned char unk8f;
-    unsigned char unk90;
-    unsigned char unk91;
-    unsigned char unk92;
-    unsigned char unk93;
-    unsigned char unk94;
-    unsigned char unk95;
-    unsigned char unk96;
-    unsigned char unk97;
-    unsigned char unk98;
-    unsigned char unk99;
-    unsigned char unk9a;
-    unsigned char unk9b;
-    unsigned char unk9c;
-    unsigned char unk9d;
-    unsigned char unk9e;
-    unsigned char unk9f;
-    unsigned char unka0;
-    unsigned char unka1;
-    unsigned char unka2;
-    unsigned char unka3;
-    unsigned char unka4;
-    unsigned char unka5;
-    unsigned char unka6;
-    unsigned char unka7;
-    unsigned char unka8;
-    unsigned char unka9;
-    unsigned char unkaa;
-    unsigned char unkab;
-    unsigned char unkac;
-    unsigned char unkad;
-    unsigned char unkae;
-    unsigned char unkaf;
-    unsigned char unkb0;
-    unsigned char unkb1;
-    unsigned char unkb2;
-    unsigned char unkb3;
-    unsigned char unkb4;
-    unsigned char unkb5;
-    unsigned char unkb6;
-    unsigned char unkb7;
-    unsigned char unkb8;
-    unsigned char unkb9;
-    unsigned char unkba;
-    unsigned char unkbb;
-    unsigned char unkbc;
-    unsigned char unkbd;
-    unsigned char unkbe;
-    unsigned char unkbf;
-    bool flag : 1;
+    unsigned int iFlags; // 0x00
 };
-bool FUN_1402fbb40(const Record_1402fbb40* record)
+
+class BGSProjectile
 {
-    return record->flag;
+public:
+    enum BGSProjectileFlags : int
+    {
+        HITSCAN = 1,
+    };
+
+    bool GetHitScan() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fbb40
+bool BGSProjectile::GetHitScan() const
+{
+    return static_cast<bool>(static_cast<unsigned char>(Data.iFlags) & 0x1ULL);
 }
 }   // namespace f4m_1402fbb40
 
@@ -1131,136 +997,211 @@ extern "C" OBJECT_TYPE FUN_1402fbba0(const IFormFactory*)
 
 // @f4 0x1402fbbb0
 namespace f4m_1402fbbb0 {
-struct Record_1402fbbb0
+struct BGSProjectileData
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned int flags;
+    unsigned int iFlags; // 0x00
 };
-unsigned char FUN_1402fbbb0(const Record_1402fbbb0* record)
+
+class BGSProjectile
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 9);
-    return static_cast<unsigned char>(bits & 0x1ULL);
+public:
+    enum BGSProjectileFlags : int
+    {
+        PASS_SM_TRANSPARENT = 0x200,
+    };
+
+    bool GetPassThroughSmTransp() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fbbb0
+bool BGSProjectile::GetPassThroughSmTransp() const
+{
+    return static_cast<bool>(static_cast<unsigned char>(Data.iFlags >> 9) & 0x1ULL);
 }
 }   // namespace f4m_1402fbbb0
 
 // @f4 0x1402fbbc0
 namespace f4m_1402fbbc0 {
-struct Obj {
-    char m_pad[0x180];
-    int m_value;
+enum SOUND_LEVEL : int;
+
+class BGSProjectile
+{
+public:
+    SOUND_LEVEL GetSoundLevel() const;
+
+    char        pad00[0x180];
+    SOUND_LEVEL eSoundLevel; // 0x180
 };
 
-int FUN_1402fbbc0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1402fbbc0
+SOUND_LEVEL BGSProjectile::GetSoundLevel() const
+{
+    return eSoundLevel;
+}
 }   // namespace f4m_1402fbbc0
 
 // @f4 0x1402fbbd0
 namespace f4m_1402fbbd0 {
-// FUN_1402fbbd0: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
-bool FUN_1402fbbd0(char* self, uint64_t mask)
+class Projectile
 {
-    return (*(uint64_t*)(self + 0x260) & mask) != 0;
+public:
+    bool IsFlagSet(unsigned __int64 aeFlag) const;
+
+    char             pad00[0x260];
+    unsigned __int64 uiFlags; // 0x260
+};
+
+// src: PC_PDB_2019 0x1402fbbd0
+bool Projectile::IsFlagSet(unsigned __int64 aeFlag) const
+{
+    return (uiFlags & aeFlag) != 0;
 }
 }   // namespace f4m_1402fbbd0
 
 // @f4 0x1402fbbe0
 namespace f4m_1402fbbe0 {
-struct Obj {
-    char m_pad_0x0[0x248];
-    void* m_value;
+class TESAmmo;
+
+class Projectile
+{
+public:
+    TESAmmo* QAmmoSource() const;
+
+    char     pad00[0x248];
+    TESAmmo* pAmmoSource; // 0x248
 };
 
-void* FUN_1402fbbe0(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1402fbbe0
+TESAmmo* Projectile::QAmmoSource() const
+{
+    return pAmmoSource;
+}
 }   // namespace f4m_1402fbbe0
 
 // @f4 0x1402fbbf0
-namespace f4m_1402fbbf0 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x1402fbbf0
+unsigned int BGSCollisionLayer::QCollisionIdx() const
 {
-    __int64 unk00;
-    __int64 unk08;
-    __int64 unk10;
-    __int64 unk18;
-    __int64 unk20;
-    __int64 unk28;
-    __int64 unk30;
-    int unk38;
-};
-int FUN_1402fbbf0(const UnknownRecord* record)
-{
-    return record->unk38;
+    return uiCollisionIdx;
 }
-}   // namespace f4m_1402fbbf0
 
 // @f4 0x1402fbc00
 namespace f4m_1402fbc00 {
-uintptr_t FUN_1402fbc00(const void* record)
+class BGSCollisionLayer;
+
+struct BGSProjectileData
 {
-    const char* data = static_cast<const char*>(record);
-    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
+    char               pad00[0x78];
+    BGSCollisionLayer* pCollisionLayer; // 0x78
+};
+
+class BGSProjectile
+{
+public:
+    BGSCollisionLayer* QCollisionLayer() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fbc00
+BGSCollisionLayer* BGSProjectile::QCollisionLayer() const
+{
+    return Data.pCollisionLayer;
 }
 }   // namespace f4m_1402fbc00
 
 // @f4 0x1402fbc10
 namespace f4m_1402fbc10 {
-struct Obj {
-    char m_pad_0x0[0x12c];
-    float m_value;
+struct BGSProjectileData
+{
+    char  pad00[0x6c];
+    float fRelaunchInterval; // 0x6c
 };
 
-float FUN_1402fbc10(Obj* self) { return self->m_value; }
+class BGSProjectile
+{
+public:
+    float QRelaunchInterval() const;
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fbc10
+float BGSProjectile::QRelaunchInterval() const
+{
+    return Data.fRelaunchInterval;
+}
 }   // namespace f4m_1402fbc10
 
 // @f4 0x1402fbc20
 namespace f4m_1402fbc20 {
-struct Obj {
-    char m_pad_0x0[0x1c8];
-    void* m_value;
+class MagicItem;
+
+class Projectile
+{
+public:
+    MagicItem* QSpell() const;
+
+    char       pad00[0x1c8];
+    MagicItem* pSpell; // 0x1c8
 };
 
-void* FUN_1402fbc20(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x1402fbc20
+MagicItem* Projectile::QSpell() const
+{
+    return pSpell;
+}
 }   // namespace f4m_1402fbc20
 
 // @f4 0x1402fbc30
 namespace f4m_1402fbc30 {
-struct Obj {
-    char m_pad_0x0[0x210];
-    void* m_value;
+class NiAVObject;
+
+class Projectile
+{
+public:
+    void SetClonePoolKey(NiAVObject* apKey);
+
+    char        pad00[0x210];
+    NiAVObject* pClonePoolKey; // 0x210
 };
 
-void FUN_1402fbc30(Obj* self, void* v) { self->m_value = v; }
+// src: PC_PDB_2019 0x1402fbc30
+void Projectile::SetClonePoolKey(NiAVObject* apKey)
+{
+    pClonePoolKey = apKey;
+}
 }   // namespace f4m_1402fbc30
 
 // @f4 0x1402fbc40
 namespace f4m_1402fbc40 {
-struct Obj {
-    char m_pad_0x0[0xe8];
-    void* m_value;
+class BGSExplosion;
+
+struct BGSProjectileData
+{
+    char          pad00[0x28];
+    BGSExplosion* pExplosionType; // 0x28
 };
 
-void FUN_1402fbc40(Obj* self, void* v) { self->m_value = v; }
+class BGSProjectile
+{
+public:
+    void SetExplosion(BGSExplosion* apObject);
+
+    char              pad00[0xc0];
+    BGSProjectileData Data; // 0xc0
+};
+
+// src: PC_PDB_2019 0x1402fbc40
+void BGSProjectile::SetExplosion(BGSExplosion* apObject)
+{
+    Data.pExplosionType = apObject;
+}
 }   // namespace f4m_1402fbc40
 
 // @f4 0x1402fbc50

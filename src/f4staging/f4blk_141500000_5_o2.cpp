@@ -327,9 +327,19 @@ void* FUN_141505440(void* apArg1)
 
 // @f4 0x141505470
 namespace f4m_141505470 {
-int FUN_141505470()
+class hkMemoryAllocator
 {
-    return 0;
+public:
+    struct ExtendedInterface;
+
+    virtual ~hkMemoryAllocator();
+    virtual hkMemoryAllocator::ExtendedInterface* getExtendedInterface();   // slot 11 in the game
+};
+
+// src: PC_PDB_2019 0x141505470
+hkMemoryAllocator::ExtendedInterface* hkMemoryAllocator::getExtendedInterface()
+{
+    return NULL;
 }
 }   // namespace f4m_141505470
 

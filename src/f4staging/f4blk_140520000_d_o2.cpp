@@ -5,6 +5,8 @@
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BGSInstanceNamingRules.h"
+#include "Script.h"
 
 // @f4 0x14052d040
 namespace f4m_14052d040 {
@@ -99,13 +101,13 @@ uint8_t FUN_14052d0e0(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4
 }   // namespace f4m_14052d0e0
 
 // @f4 0x14052d150
-namespace f4m_14052d150 {
-// Always true (a trivial override).
-bool FUN_14052d150()
+// src: PC_PDB_2019 0x14052d150
+bool Script::ToggleLookAtDebugFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14052d150
 
 // @f4 0x14052d160
 namespace f4m_14052d160 {
@@ -481,26 +483,23 @@ bool Cmd_StoreInWorkshop_Execute(const SCRIPT_PARAMETER* parameters, const char*
 }   // namespace f4m_14052d3f0
 
 // @f4 0x14052d590
-namespace f4m_14052d590 {
-// src: reasoned name
-
-void FUN_1402d2e30();
-
-bool FUN_14052d590()
+// src: PC_PDB_2019 0x14052d590
+bool Script::ExportInstanceNamingRulesFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    FUN_1402d2e30();
-    return 1;
+    BGSInstanceNamingRules::Export();
+    return true;
 }
-}   // namespace f4m_14052d590
 
 // @f4 0x14052d5b0
-namespace f4m_14052d5b0 {
-// Always true (a trivial override).
-bool FUN_14052d5b0()
+// src: PC_PDB_2019 0x14052d5b0
+bool Script::GetOrbisModInfoFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14052d5b0
 
 // @f4 0x14052d5c0
 namespace f4m_14052d5c0 {
@@ -543,22 +542,22 @@ bool FUN_14052d5c0(const ScriptParameters* parameters, const uint8_t* bytecode,
 }   // namespace f4m_14052d5c0
 
 // @f4 0x14052d6a0
-namespace f4m_14052d6a0 {
-// Always true (a trivial override).
-bool FUN_14052d6a0()
+// src: PC_PDB_2019 0x14052d6a0
+bool Script::ForceFileCacheFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14052d6a0
 
 // @f4 0x14052d6b0
-namespace f4m_14052d6b0 {
-// Always true (a trivial override).
-bool FUN_14052d6b0()
+// src: PC_PDB_2019 0x14052d6b0
+bool Script::DumpNiUpdatesFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14052d6b0
 
 // @f4 0x14052d6c0
 namespace f4m_14052d6c0 {

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BGSMusicSingleTrack.h"
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x1404b9350
 namespace f4m_1404b9350 {
@@ -883,19 +885,21 @@ void FUN_1404b9f20(void*, BSIMusicTrack* product)
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b9f40
-namespace f4m_1404b9f40 {
-extern int DAT_1459d9b80;
-void FUN_141b10470(void*, const char*, int, int);
+extern unsigned int DAT_1459d9b80;   // uiSingleClassKey
 
-int FUN_1404b9f40()
+namespace BSCRC32 {
+unsigned int GenerateCRC(unsigned int& aiCRC, const char* apString, ForceCaseMode eForceCase, unsigned int aInitialValue);
+}
+
+// src: PC_PDB_2019 0x1404b9f40
+unsigned int BGSMusicSingleTrack::GetType() const
 {
     if (DAT_1459d9b80 == 0)
     {
-        FUN_141b10470(&DAT_1459d9b80, "BGSMusicSingleTrack", 0, 0);
+        BSCRC32::GenerateCRC(DAT_1459d9b80, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
     return DAT_1459d9b80;
 }
-}   // namespace f4m_1404b9f40
 
 // @f4 0x1404b9f80
 namespace f4m_1404b9f80 {

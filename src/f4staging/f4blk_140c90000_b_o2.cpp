@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c90000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BGSAcousticSpace.h"
 
 
 // @f4 0x140c9b170
@@ -1240,55 +1241,18 @@ Entry_140c9be70* FUN_140c9be70(Entry_140c9be70* a_begin, Entry_140c9be70* a_end)
 }   // namespace f4m_140c9be70
 
 // @f4 0x140c9be90
-namespace f4m_140c9be90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void* FUN_140c9be90(UnkObject* self) {
-    return self->unk70;
+// src: PC_PDB_2019 0x140c9be90
+TESRegion* BGSAcousticSpace::GetRegion() const
+{
+    return pSoundRegion;
 }
-}   // namespace f4m_140c9be90
 
 // @f4 0x140c9bea0
-namespace f4m_140c9bea0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
-};
-
-void* FUN_140c9bea0(UnkObject* self) {
-    return self->unk78;
+// src: PC_PDB_2019 0x140c9bea0
+BGSReverbParameters* BGSAcousticSpace::GetReverbType() const
+{
+    return pReverbType;
 }
-}   // namespace f4m_140c9bea0
 
 // @f4 0x140c9beb0
 namespace f4m_140c9beb0 {

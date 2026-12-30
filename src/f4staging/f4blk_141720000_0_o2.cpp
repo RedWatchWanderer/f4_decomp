@@ -883,24 +883,42 @@ void hkbContext::sendEventToCharacter(hkbEvent e, hkbCharacter* character, hkbSy
 
 // @f4 0x141720910
 namespace f4m_141720910 {
-// Does nothing (an empty override or callback).
-void FUN_141720910()
+class hkbContext
+{
+public:
+    void markPhysicsForWrite() const;
+};
+
+// src: PC_PDB_2019 0x141720910
+void hkbContext::markPhysicsForWrite() const
 {
 }
 }   // namespace f4m_141720910
 
 // @f4 0x141720920
 namespace f4m_141720920 {
-// Does nothing (an empty override or callback).
-void FUN_141720920()
+class hkbContext
+{
+public:
+    void unmarkPhysicsForWrite() const;
+};
+
+// src: PC_PDB_2019 0x141720920
+void hkbContext::unmarkPhysicsForWrite() const
 {
 }
 }   // namespace f4m_141720920
 
 // @f4 0x141720930
 namespace f4m_141720930 {
-// Does nothing (an empty override or callback).
-void FUN_141720930()
+class hkbContext
+{
+public:
+    void assertNotMultithreading() const;
+};
+
+// src: PC_PDB_2019 0x141720930
+void hkbContext::assertNotMultithreading() const
 {
 }
 }   // namespace f4m_141720930

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkaAnimation.h"
+#include "hkaInterleavedUncompressedAnimation.h"
 #include "havok_base.h"
 
 // @f4 0x141fa1390
@@ -340,10 +342,10 @@ void hkaInterleavedUncompressedAnimation::getDataChunks(unsigned int frame, floa
 }   // namespace f4m_141fa1ce0
 
 // @f4 0x141fa1d60
-namespace f4m_141fa1d60 {
-int FUN_141fa1d60(int64_t argument1)
+// src: PC_PDB_2019 0x141fa1d60
+int hkaInterleavedUncompressedAnimation::getMaxSizeOfCombinedDataChunks() const
 {
-  return (*(int *)(argument1 + 0x1c) * 8 + 0x1fU & 0xfffffff0) + (*(int *)(argument1 + 0x18) + 1) * 0x60
-  ;
+    return (m_numberOfFloatTracks * 8 + 0x1fU & 0xfffffff0) + (m_numberOfTransformTracks + 1) * 0x60
+    ;
 }
-}   // namespace f4m_141fa1d60
+

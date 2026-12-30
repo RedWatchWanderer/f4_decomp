@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSNavmesh.h"
 
 // @f4 0x1424b85a0
 namespace f4m_1424b85a0 {
@@ -352,14 +353,11 @@ void Object_1424b8960::FUN_1424b8960(uint16_t index, int32_t value)
 }   // namespace f4m_1424b8960
 
 // @f4 0x1424b89b0
-namespace f4m_1424b89b0 {
-void FUN_1424b8870(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned int);
-
-void FUN_1424b89b0(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+// src: PC_PDB_2019 0x1424b89b0
+void BSNavmesh::DisablePortal(unsigned short aTriangleIndex, int aEdgeIndex)
 {
-	FUN_1424b8870(auiArg0, auiArg1, auiArg2, 0xffff, 0);
+    SetPortalSwap(aTriangleIndex, aEdgeIndex, 0xffff, 0);
 }
-}   // namespace f4m_1424b89b0
 
 // @f4 0x1424b89e0
 namespace f4m_1424b89e0 {

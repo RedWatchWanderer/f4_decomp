@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "IMovementQueryPathFollowing.h"
+#include "IPathFollowerAction.h"
 
 // @f4 0x142503110
 namespace f4m_142503110 {
@@ -697,14 +699,11 @@ void FUN_142503aa0(void* self)
 }   // namespace f4m_142503aa0
 
 // @f4 0x142503ac0
-namespace f4m_142503ac0 {
-class IPathFollowerAction;
-
-bool FUN_142503ac0(const IPathFollowerAction*)
+// src: PC_PDB_2019 0x142503ac0
+bool IPathFollowerAction::Init(const PathFollowerStateUpdateData&, float, float&)
 {
     return false;
 }
-}   // namespace f4m_142503ac0
 
 // @f4 0x142503ad0
 namespace f4m_142503ad0 {
@@ -720,152 +719,110 @@ void FUN_142503ad0(DispatchObject142503ad0* self)
 }   // namespace f4m_142503ad0
 
 // @f4 0x142503af0
-namespace f4m_142503af0 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503af0(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503af0
+bool IMovementQueryPathFollowing::HasCurrentGoalAngle() const
 {
     return false;
 }
-}   // namespace f4m_142503af0
 
 // @f4 0x142503b00
-namespace f4m_142503b00 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b00(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b00
+bool IMovementQueryPathFollowing::CalculateAnticipatedLocation(float, NiPoint3&) const
 {
     return false;
 }
-}   // namespace f4m_142503b00
 
 // @f4 0x142503b10
-namespace f4m_142503b10 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b10(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b10
+bool IMovementQueryPathFollowing::CalculateAnticipatedLocationAndDirection(float, NiPoint3&, NiPoint3&) const
 {
     return false;
 }
-}   // namespace f4m_142503b10
 
 // @f4 0x142503b20
-namespace f4m_142503b20 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b20(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b20
+bool IMovementQueryPathFollowing::CalculateMaximumSpeedToFollowPath(float, float, float, float, float, float, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b20
 
 // @f4 0x142503b30
-namespace f4m_142503b30 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b30(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b30
+bool IMovementQueryPathFollowing::FindPointOnPath(float, NiPoint3A&) const
 {
     return false;
 }
-}   // namespace f4m_142503b30
 
 // @f4 0x142503b40
-namespace f4m_142503b40 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b40(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b40
+bool IMovementQueryPathFollowing::FindPointOnPath(float, NiPoint3A&, NiPoint3A&, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b40
 
 // @f4 0x142503b50
-namespace f4m_142503b50 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b50(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b50
+bool IMovementQueryPathFollowing::FindClosestPointOnPath(const NiPoint3A&, float&, NiPoint3A&, NiPoint3A&) const
 {
     return false;
 }
-}   // namespace f4m_142503b50
 
 // @f4 0x142503b60
-namespace f4m_142503b60 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b60(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b60
+bool IMovementQueryPathFollowing::GetDistanceToParameter(float, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b60
 
 // @f4 0x142503b70
-namespace f4m_142503b70 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b70(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b70
+bool IMovementQueryPathFollowing::GetDistanceToStoppingPoint(float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b70
 
 // @f4 0x142503b80
-namespace f4m_142503b80 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b80(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b80
+bool IMovementQueryPathFollowing::GetStoppingPoint(NiPoint3A&, float&) const
 {
     return false;
 }
-}   // namespace f4m_142503b80
 
 // @f4 0x142503b90
-namespace f4m_142503b90 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503b90(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503b90
+bool IMovementQueryPathFollowing::GetNextAction(
+    BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>&, float&, BSPathingLocation&) const
 {
     return false;
 }
-}   // namespace f4m_142503b90
 
 // @f4 0x142503ba0
-namespace f4m_142503ba0 {
-int FUN_142503ba0()
+// src: PC_PDB_2019 0x142503ba0
+int IMovementQueryPathFollowing::GetNumNodesRemaining() const
 {
     return -1;
 }
-}   // namespace f4m_142503ba0
 
 // @f4 0x142503bb0
-namespace f4m_142503bb0 {
-class IMovementQueryPathFollowing;
-
-int FUN_142503bb0(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503bb0
+const BSPathingNode* IMovementQueryPathFollowing::GetNextNode() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_142503bb0
 
 // @f4 0x142503bc0
-namespace f4m_142503bc0 {
-class IMovementQueryPathFollowing;
-
-int FUN_142503bc0(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503bc0
+const BSPathingNode* IMovementQueryPathFollowing::GetLastNode() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_142503bc0
 
 // @f4 0x142503bd0
-namespace f4m_142503bd0 {
-class IMovementQueryPathFollowing;
-
-int FUN_142503bd0(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503bd0
+unsigned int IMovementQueryPathFollowing::GetLastNodeIndex() const
 {
     return 0;
 }
-}   // namespace f4m_142503bd0
 
 // @f4 0x142503be0
 namespace f4m_142503be0 {
@@ -882,34 +839,25 @@ void FUN_142503be0(void* self)
 }   // namespace f4m_142503be0
 
 // @f4 0x142503c00
-namespace f4m_142503c00 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503c00(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503c00
+bool IMovementQueryPathFollowing::IterateOverNextNodes(IMovementQueryPathFollowing::INodeVisitor&) const
 {
     return false;
 }
-}   // namespace f4m_142503c00
 
 // @f4 0x142503c10
-namespace f4m_142503c10 {
-class IMovementQueryPathFollowing;
-
-bool FUN_142503c10(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503c10
+bool IMovementQueryPathFollowing::GetCurrentPathDirection(NiPoint3A&) const
 {
     return false;
 }
-}   // namespace f4m_142503c10
 
 // @f4 0x142503c20
-namespace f4m_142503c20 {
-class IMovementQueryPathFollowing;
-
-int FUN_142503c20(const IMovementQueryPathFollowing*)
+// src: PC_PDB_2019 0x142503c20
+IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT IMovementQueryPathFollowing::IsPathFollowerTurningInPlace() const
 {
-    return 0;
+    return IMovementQueryPathFollowing::TIPR_NOT_TURNING;
 }
-}   // namespace f4m_142503c20
 
 // @f4 0x142503c30
 namespace f4m_142503c30 {

@@ -713,10 +713,17 @@ extern "C" void FUN_140efbe80(void* self)
 
 // @f4 0x140efbff0
 namespace f4m_140efbff0 {
-class PlayerCharacter;
+class TESObjectREFR;
 
-// src: RTTI (slot 244 of PlayerCharacter's vtable); the function's name is not known. It returns true.
-bool FUN_140efbff0(PlayerCharacter* object)
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    virtual bool CheckValidTarget(TESObjectREFR&) const;   // slot 244 in the game
+};
+
+// src: PC_PDB_2019 0x140efbff0
+bool PlayerCharacter::CheckValidTarget(TESObjectREFR&) const
 {
     return true;
 }

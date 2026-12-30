@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint2.h"
+#include "TESRegionNoiseFunction.h"
+#include "TESRegionPoint.h"
 
 // @f4 0x1402930b0
 namespace f4m_1402930b0 {
@@ -291,18 +294,13 @@ void FUN_140293800_Object::FUN_140293800(const FUN_140293800_Point* point, bool 
 }   // namespace f4m_140293800
 
 // @f4 0x140293830
-namespace f4m_140293830 {
-// src: reasoned — signature derived from the caller argument registers and the callee prologue.
-extern float FUN_140293870(void* owner, float x, float y, unsigned char flag, char mode);
-
-// Forwards the two floats at the pointed-to address and the two byte flags.  src: reasoned (Q9).
-float FUN_140293830(void* owner, float* params, char flag, char mode)
+// src: PC_PDB_2019 0x140293830
+float TESRegionNoiseFunction::GetValue(TESRegionPoint* apCheck, bool abInterp, bool abSmooth)
 {
-    if (!params)
+    if (!apCheck)
         return 0.0f;
-    return FUN_140293870(owner, params[0], params[1], (unsigned char)flag, mode);
+    return GetValue(apCheck->Point.x, apCheck->Point.y, (unsigned char)abInterp, abSmooth);
 }
-}   // namespace f4m_140293830
 
 // @f4 0x140293870
 namespace f4m_140293870 {

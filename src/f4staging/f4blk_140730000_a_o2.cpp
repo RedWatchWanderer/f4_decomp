@@ -565,15 +565,31 @@ bool FUN_14073a950(void* context, ManagedObject* const& object)
 
 // @f4 0x14073aa40
 namespace f4m_14073aa40 {
-extern "C" void* DAT_145aa4288;
-extern "C" void FUN_1400f9fe0(void* a, void* b, float* out);
+class TES;
+extern "C" TES* DAT_145aa4288;
+// 0x1400f9fe0
+extern "C" bool TES_GetLandHeight(TES* /*this*/, const void* acoord, float* afHeight);
 
-extern "C" void FUN_14073aa40(void* self, float value)
+class BSTerrainEffect
 {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* rdx = *reinterpret_cast<void**>(p + 0x30);
-    float result;
-    FUN_1400f9fe0(DAT_145aa4288, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &result);
-    *reinterpret_cast<float*>(p + 0x38) = result - value;
+public:
+	class BoneAdjustment
+	{
+	public:
+		char pad00[0x30];
+		void* pBone;
+		float fZOffset;
+
+		void SampleHeight(float afModelBaseHeight);
+	};
+};
+
+// src: PC_PDB_2019 0x14073aa40
+void BSTerrainEffect::BoneAdjustment::SampleHeight(float afModelBaseHeight)
+{
+	void* rdx = this->pBone;
+	float fsampleHeight;
+	TES_GetLandHeight(DAT_145aa4288, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &fsampleHeight);
+	this->fZOffset = fsampleHeight - afModelBaseHeight;
 }
 }   // namespace f4m_14073aa40

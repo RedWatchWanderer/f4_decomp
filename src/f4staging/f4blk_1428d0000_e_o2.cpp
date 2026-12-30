@@ -6,47 +6,51 @@
 #include <stdint.h>
 
 // @f4 0x1428de4c0
-namespace f4m_1428de4c0 {
-uint32_t FUN_1428de4c0(uint32_t flags)
+namespace BSDFPrePassShaderMacros {
+// src: PC_PDB_2019 0x1428de4c0
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    flags &= 0xffff2fff;
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    return flags;
+    auiID &= 0xffff2fff;
+    if ((auiID & 0x10000) && (auiID & 0x800))
+        auiID &= 0xfffef7ff;
+    return auiID;
 }
-}   // namespace f4m_1428de4c0
+}
 
 // @f4 0x1428de4f0
-namespace f4m_1428de4f0 {
-uint32_t FUN_1428de4f0(uint32_t flags)
+namespace BSDFPrePassShaderMacros {
+// src: PC_PDB_2019 0x1428de4f0
+unsigned int GetHullShaderID(unsigned int auiID)
 {
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    if ((flags & 0x80000) || (flags & 0x100000))
-        return flags;
+    if ((auiID & 0x10000) && (auiID & 0x800))
+        auiID &= 0xfffef7ff;
+    if ((auiID & 0x80000) || (auiID & 0x100000))
+        return auiID;
     return 0;
 }
-}   // namespace f4m_1428de4f0
+}
 
 // @f4 0x1428de520
-namespace f4m_1428de520 {
-uint32_t FUN_1428de520(uint32_t flags)
+namespace BSDFPrePassShaderMacros {
+// src: PC_PDB_2019 0x1428de520
+unsigned int GetDomainShaderID(unsigned int auiID)
 {
-    if ((flags & 0x10000) && (flags & 0x800))
-        flags &= 0xfffef7ff;
-    if ((flags & 0x80000) || (flags & 0x100000))
-        return flags;
+    if ((auiID & 0x10000) && (auiID & 0x800))
+        auiID &= 0xfffef7ff;
+    if ((auiID & 0x80000) || (auiID & 0x100000))
+        return auiID;
     return 0;
 }
-}   // namespace f4m_1428de520
+}
 
 // @f4 0x1428de550
-namespace f4m_1428de550 {
-uint32_t FUN_1428de550(uint32_t value)
+namespace BSDFPrePassShaderMacros {
+// src: PC_PDB_2019 0x1428de550
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    return value & 0xffffefe7;
+    return auiID & 0xffffefe7;
 }
-}   // namespace f4m_1428de550
+}
 
 // @f4 0x1428de560
 namespace f4m_1428de560 {
@@ -332,12 +336,13 @@ ShaderDefine_1428de8c0* FUN_1428de8c0(uint32_t technique, ShaderDefine_1428de8c0
 }   // namespace f4m_1428de8c0
 
 // @f4 0x1428deb50
-namespace f4m_1428deb50 {
-uint32_t FUN_1428deb50(uint32_t value)
+namespace BSDFCompositeShaderMacros {
+// src: PC_PDB_2019 0x1428deb50
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return value & 0xffe07011;
+    return auiID & 0xffe07011;
 }
-}   // namespace f4m_1428deb50
+}
 
 // @f4 0x1428deb60
 namespace f4m_1428deb60 {
@@ -355,22 +360,22 @@ uint32_t FUN_1428deb60(uint32_t flags)
 }   // namespace f4m_1428deb60
 
 // @f4 0x1428def90
-namespace f4m_1428def90 {
-// Returns the index it was given unchanged.
-int FUN_1428def90(int index)
+namespace BSSkyShaderMacros {
+// src: PC_PDB_2019 0x1428def90
+unsigned int GetVertexShaderID(unsigned int auiID)
 {
-    return index;
+    return auiID;
 }
-}   // namespace f4m_1428def90
+}
 
 // @f4 0x1428defa0
-namespace f4m_1428defa0 {
-// Returns the identifier it was given unchanged.
-int FUN_1428defa0(int id)
+namespace BSSkyShaderMacros {
+// src: PC_PDB_2019 0x1428defa0
+unsigned int GetPixelShaderID(unsigned int auiID)
 {
-    return id;
+    return auiID;
 }
-}   // namespace f4m_1428defa0
+}
 
 // @f4 0x1428defb0
 namespace f4m_1428defb0 {
@@ -378,13 +383,13 @@ int FUN_1428defb0(void* self) { return 15; }
 }   // namespace f4m_1428defb0
 
 // @f4 0x1428defc0
-namespace f4m_1428defc0 {
 extern const char DAT_14309fae0[];
 
-// The name of constant index (0 "World", 1 "QuadTransform").
-const char* FUN_1428defc0(uint32_t index)
+namespace BSFaceCustomizationShaderVertexConstants {
+// src: PC_PDB_2019 0x1428defc0
+const char* GetString(unsigned int auiIndex)
 {
-    switch (index) {
+    switch (auiIndex) {
     case 0:
         return "World";
     case 1:
@@ -392,14 +397,14 @@ const char* FUN_1428defc0(uint32_t index)
     }
     return DAT_14309fae0;
 }
-}   // namespace f4m_1428defc0
+}
 
 // @f4 0x1428deff0
-namespace f4m_1428deff0 {
-// 4 for 0, 1 for 1, 0 otherwise.
-uint32_t FUN_1428deff0(uint32_t value)
+namespace BSFaceCustomizationShaderVertexConstants {
+// src: PC_PDB_2019 0x1428deff0
+unsigned int GetSize(unsigned int auiIndex)
 {
-    switch (value) {
+    switch (auiIndex) {
     case 0:
         return 4;
     case 1:
@@ -407,4 +412,5 @@ uint32_t FUN_1428deff0(uint32_t value)
     }
     return 0;
 }
-}   // namespace f4m_1428deff0
+}
+

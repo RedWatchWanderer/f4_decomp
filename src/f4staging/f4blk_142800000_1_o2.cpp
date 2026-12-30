@@ -6,6 +6,11 @@
 #include <d3d11.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "BSGraphics_ShaderMacro.h"
+#include "BSImagespaceShaderAlphaBlend.h"
+#include "BSImagespaceShaderAmbientOcclusion.h"
+#include "BSImagespaceShaderAmbientOcclusionBlur.h"
+#include "BSShader.h"
 
 // @f4 0x142801030
 namespace f4m_142801030 {
@@ -840,12 +845,18 @@ void Renderer::ApplyConstantGroupVSPS(ConstantGroup* apConstantGroupVS, Constant
 
 // @f4 0x142801c50
 namespace f4m_142801c50 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceEffectParam;
 
-void FUN_142801c50(BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual void BorrowTextures(ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142801c50
+void ImageSpaceEffect::BorrowTextures(ImageSpaceEffectParam* /*apParam*/)
 {
 }
-}   // namespace f4m_142801c50
+} // namespace f4m_142801c50
 
 // @f4 0x142801c60
 namespace f4m_142801c60 {
@@ -1001,14 +1012,11 @@ void FUN_142801e40(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_142801e40
 
 // @f4 0x142801ed0
-namespace f4m_142801ed0 {
-class BSImagespaceShaderVatsTargetDebug;
-
-int FUN_142801ed0(const BSImagespaceShaderVatsTargetDebug*)
+// src: PC_PDB_2019 0x142801ed0
+unsigned int BSShader::GetBonesVertexConstant() const
 {
     return 0;
 }
-}   // namespace f4m_142801ed0
 
 // @f4 0x142801ee0
 namespace f4m_142801ee0 {
@@ -1053,52 +1061,31 @@ __m128* FUN_142801f10(Object_142801f10* object, __m128* result)
 }   // namespace f4m_142801f10
 
 // @f4 0x142801f20
-namespace f4m_142801f20 {
-struct Pair142801f20 {
-    void* first;
-    void* second;
-};
-
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142801f20* FUN_142801f20(void* self, Pair142801f20* out)
+// src: PC_PDB_2019 0x142801f20
+BSGraphics::ShaderMacro* BSImagespaceShaderAlphaBlend::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
-}   // namespace f4m_142801f20
 
 // @f4 0x142801f30
-namespace f4m_142801f30 {
-struct Pair142801f30 {
-    void* first;
-    void* second;
-};
-
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142801f30* FUN_142801f30(void* self, Pair142801f30* out)
+// src: PC_PDB_2019 0x142801f30
+BSGraphics::ShaderMacro* BSImagespaceShaderAmbientOcclusion::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
-}   // namespace f4m_142801f30
 
 // @f4 0x142801f40
-namespace f4m_142801f40 {
-struct Pair142801f40 {
-    void* first;
-    void* second;
-};
-
-// src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair142801f40* FUN_142801f40(void* self, Pair142801f40* out)
+// src: PC_PDB_2019 0x142801f40
+BSGraphics::ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur::GetImagespaceFXMacros(BSGraphics::ShaderMacro* apMacros)
 {
-    out->first = 0;
-    out->second = 0;
-    return out;
+    apMacros->Name = NULL;
+    apMacros->Definition = NULL;
+    return apMacros;
 }
-}   // namespace f4m_142801f40
 
 // @f4 0x142801f50
 namespace f4m_142801f50 {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSEffectShaderProperty.h"
+#include "BSShaderProperty.h"
 
 // @f4 0x1427ca000
 namespace f4m_1427ca000 {
@@ -1093,15 +1095,11 @@ void FUN_1427ca730(Owner* self, RenderState* state)
 }   // namespace f4m_1427ca730
 
 // @f4 0x1427ca800
-namespace f4m_1427ca800 {
-void FUN_1427bb7d0();
-
-void FUN_1427ca800(void)
+// src: PC_PDB_2019 0x1427ca800
+bool BSEffectShaderProperty::RegisterStreamables(NiStream& kStream)
 {
-    FUN_1427bb7d0();
-    return;
+    return BSShaderProperty::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1427ca800
 
 // @f4 0x1427ca810
 namespace f4m_1427ca810 {
@@ -1209,15 +1207,11 @@ void FUN_1427ca810(EffectShader_1427ca810* self, Stream_1427ca810* stream)
 }   // namespace f4m_1427ca810
 
 // @f4 0x1427ca9d0
-namespace f4m_1427ca9d0 {
-void FUN_1427bb850();
-
-void FUN_1427ca9d0(void)
+// src: PC_PDB_2019 0x1427ca9d0
+bool BSEffectShaderProperty::IsEqual(NiObject* pkObject)
 {
-    FUN_1427bb850();
-    return;
+    return BSShaderProperty::IsEqual(pkObject);
 }
-}   // namespace f4m_1427ca9d0
 
 // @f4 0x1427ca9e0
 namespace f4m_1427ca9e0 {
@@ -1310,14 +1304,11 @@ extern "C" BSEffectShaderProperty_1427caac0* FUN_1427caac0(BSEffectShaderPropert
 }   // namespace f4m_1427caac0
 
 // @f4 0x1427cab50
-namespace f4m_1427cab50 {
-class BSEffectShaderProperty;
-
-int FUN_1427cab50(const BSEffectShaderProperty*)
+// src: PC_PDB_2019 0x1427cab50
+int BSEffectShaderProperty::QShader() const
 {
     return 0;
 }
-}   // namespace f4m_1427cab50
 
 // @f4 0x1427cab60
 namespace f4m_1427cab60 {

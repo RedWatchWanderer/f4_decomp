@@ -5,6 +5,11 @@
 #include <new>
 #include <intrin.h>
 #include <math.h>
+#include "BSEffectShaderPropertyFloatController.h"
+#include "BSLightingShaderPropertyColorController.h"
+#include "BSLightingShaderPropertyUShortController.h"
+#include "NiFloatInterpController.h"
+#include "NiPoint3InterpController.h"
 
 // @f4 0x1428c5000
 namespace f4m_1428c5000 {
@@ -62,15 +67,11 @@ void FUN_1428c5050(BSLightingShaderPropertyUShortController* controller, NiStrea
 }   // namespace f4m_1428c5050
 
 // @f4 0x1428c50a0
-namespace f4m_1428c50a0 {
-void FUN_141c56440();
-
-void FUN_1428c50a0(void)
+// src: PC_PDB_2019 0x1428c50a0
+bool BSLightingShaderPropertyUShortController::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c56440();
-    return;
+    return NiFloatInterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c50a0
 
 // @f4 0x1428c50b0
 namespace f4m_1428c50b0 {
@@ -112,15 +113,11 @@ void Record::FUN_1428c50b0(File* file)
 }   // namespace f4m_1428c50b0
 
 // @f4 0x1428c5100
-namespace f4m_1428c5100 {
-void FUN_141c56460();
-
-void FUN_1428c5100(void)
+// src: PC_PDB_2019 0x1428c5100
+bool BSLightingShaderPropertyUShortController::IsEqual(NiObject* pkObject)
 {
-    FUN_141c56460();
-    return;
+    return NiFloatInterpController::IsEqual(pkObject);
 }
-}   // namespace f4m_1428c5100
 
 // @f4 0x1428c5110
 namespace f4m_1428c5110 {
@@ -216,13 +213,10 @@ BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortControll
 }   // namespace f4m_1428c51d0
 
 // @f4 0x1428c5200
-namespace f4m_1428c5200 {
-class BSLightingShaderPropertyUShortController;
-
-void FUN_1428c5200(BSLightingShaderPropertyUShortController*)
+// src: PC_PDB_2019 0x1428c5200
+void BSLightingShaderPropertyUShortController::Update(NiUpdateData&)
 {
 }
-}   // namespace f4m_1428c5200
 
 // @f4 0x1428c5210
 namespace f4m_1428c5210 {
@@ -267,15 +261,13 @@ void FUN_1428c5280(Obj* a, float* out)
 }   // namespace f4m_1428c5280
 
 // @f4 0x1428c52b0
-namespace f4m_1428c52b0 {
-void FUN_1428c5110();
-
-void FUN_1428c52b0(void)
+namespace CreateNS_BSLightingShaderPropertyUShortController {
+// src: PC_PDB_2019 0x1428c52b0
+NiObject* Create()
 {
-    FUN_1428c5110();
-    return;
+    return BSLightingShaderPropertyUShortController::CreateObject();
 }
-}   // namespace f4m_1428c52b0
+}
 
 // @f4 0x1428c52c0
 namespace f4m_1428c52c0 {
@@ -451,46 +443,18 @@ uint16_t* FUN_1428c5470(Object_1428c5470* object)
 }   // namespace f4m_1428c5470
 
 // @f4 0x1428c5490
-namespace f4m_1428c5490 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-int FUN_1428c5490(UnkObject* self) {
-    return self->unk50;
+// src: PC_PDB_2019 0x1428c5490
+unsigned int BSLightingShaderPropertyUShortController::QType() const
+{
+    return uiType;
 }
-}   // namespace f4m_1428c5490
 
 // @f4 0x1428c54a0
-namespace f4m_1428c54a0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-void FUN_1428c54a0(UnkObject* self, int value) {
-    self->unk50 = value;
+// src: PC_PDB_2019 0x1428c54a0
+void BSLightingShaderPropertyUShortController::SetType(unsigned int auiType)
+{
+    uiType = auiType;
 }
-}   // namespace f4m_1428c54a0
 
 // @f4 0x1428c54b0
 namespace f4m_1428c54b0 {
@@ -609,26 +573,18 @@ void Record::FUN_1428c55c0(File* file)
 }   // namespace f4m_1428c55c0
 
 // @f4 0x1428c5610
-namespace f4m_1428c5610 {
-void FUN_141c56160();
-
-void FUN_1428c5610(void)
+// src: PC_PDB_2019 0x1428c5610
+void BSLightingShaderPropertyColorController::LinkObject(NiStream& kStream)
 {
-    FUN_141c56160();
-    return;
+    NiPoint3InterpController::LinkObject(kStream);
 }
-}   // namespace f4m_1428c5610
 
 // @f4 0x1428c5620
-namespace f4m_1428c5620 {
-void FUN_141c56170();
-
-void FUN_1428c5620(void)
+// src: PC_PDB_2019 0x1428c5620
+bool BSLightingShaderPropertyColorController::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c56170();
-    return;
+    return NiPoint3InterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c5620
 
 // @f4 0x1428c5630
 namespace f4m_1428c5630 {
@@ -961,15 +917,13 @@ void BSLightingShaderPropertyColorController::FUN_1428c58f0(ShaderColor_1428c58f
 }   // namespace f4m_1428c58f0
 
 // @f4 0x1428c5920
-namespace f4m_1428c5920 {
-void FUN_1428c5690();
-
-void FUN_1428c5920(void)
+namespace CreateNS_BSLightingShaderPropertyColorController {
+// src: PC_PDB_2019 0x1428c5920
+NiObject* Create()
 {
-    FUN_1428c5690();
-    return;
+    return BSLightingShaderPropertyColorController::CreateObject();
 }
-}   // namespace f4m_1428c5920
+}
 
 // @f4 0x1428c5930
 namespace f4m_1428c5930 {
@@ -1144,46 +1098,18 @@ char* FUN_1428c5ae0(Object_1428c5ae0* object)
 }   // namespace f4m_1428c5ae0
 
 // @f4 0x1428c5b00
-namespace f4m_1428c5b00 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-int FUN_1428c5b00(UnkObject* self) {
-    return self->unk50;
+// src: PC_PDB_2019 0x1428c5b00
+unsigned int BSLightingShaderPropertyColorController::QType() const
+{
+    return uiType;
 }
-}   // namespace f4m_1428c5b00
 
 // @f4 0x1428c5b10
-namespace f4m_1428c5b10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
-};
-
-void FUN_1428c5b10(UnkObject* self, int value) {
-    self->unk50 = value;
+// src: PC_PDB_2019 0x1428c5b10
+void BSLightingShaderPropertyColorController::SetType(unsigned int auiType)
+{
+    uiType = auiType;
 }
-}   // namespace f4m_1428c5b10
 
 // @f4 0x1428c5b20
 namespace f4m_1428c5b20 {
@@ -1360,15 +1286,11 @@ void FUN_1428c5c80(BSEffectShaderPropertyFloatController* controller, NiStream* 
 }   // namespace f4m_1428c5c80
 
 // @f4 0x1428c5cd0
-namespace f4m_1428c5cd0 {
-void FUN_141c56440();
-
-void FUN_1428c5cd0(void)
+// src: PC_PDB_2019 0x1428c5cd0
+bool BSEffectShaderPropertyFloatController::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c56440();
-    return;
+    return NiFloatInterpController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1428c5cd0
 
 // @f4 0x1428c5ce0
 namespace f4m_1428c5ce0 {

@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <sys/stat.h>
 #include "BSTEventSink.h"
+#include "BSGraphics_Renderer.h"
+#include "Movie.h"
+#include "MoviePlayer.h"
 
 // @f4 0x142485000
 namespace f4m_142485000 {
@@ -382,15 +385,13 @@ bool BinkMoviePlayer_142485310::FUN_142485310(bool forceContinue, bool skipClear
 }   // namespace f4m_142485310
 
 // @f4 0x1424854f0
-namespace f4m_1424854f0 {
-void FUN_1424862c0();
+void Close_RAD_3D_image_pow2(BINKTEXTURESET* rad_image);
 
-void FUN_1424854f0(void)
+// src: PC_PDB_2019 0x1424854f0
+void Movie::HandleDelete(BINKTEXTURESET* apTextureSet)
 {
-    FUN_1424862c0();
-    return;
+    Close_RAD_3D_image_pow2(apTextureSet);
 }
-}   // namespace f4m_1424854f0
 
 // @f4 0x142485500
 namespace f4m_142485500 {
@@ -407,24 +408,24 @@ void FUN_142485500(void* unused, bool enable)
 }   // namespace f4m_142485500
 
 // @f4 0x142485520
-namespace f4m_142485520 {
-extern unsigned char DAT_1461e0900[];
-extern void* DAT_146593bf0;
-extern void* DAT_146593bf8;
+namespace BSGraphics {
+class Renderer;
+}
 
-void FUN_141d10860(void*, void*);
-void FUN_141d10f10(void*, void*);
+extern BSGraphics::VertexShader* DAT_146593bf0;   // pVertexShader
+extern BSGraphics::Renderer DAT_1461e0900;   // BSGraphics::gRenderer
+extern BSGraphics::PixelShader* DAT_146593bf8;   // pPixelShader
 
-void FUN_142485520()
+// src: PC_PDB_2019 0x142485520
+void MoviePlayer::Shutdown()
 {
-    if (DAT_146593bf0 != 0) {
-        FUN_141d10860(DAT_1461e0900, DAT_146593bf0);
+    if (DAT_146593bf0 != NULL) {
+        DAT_1461e0900.DestroyShader(DAT_146593bf0);
     }
-    if (DAT_146593bf8 != 0) {
-        FUN_141d10f10(DAT_1461e0900, DAT_146593bf8);
+    if (DAT_146593bf8 != NULL) {
+        DAT_1461e0900.DestroyShader(DAT_146593bf8);
     }
 }
-}   // namespace f4m_142485520
 
 // @f4 0x142485570
 namespace f4m_142485570 {

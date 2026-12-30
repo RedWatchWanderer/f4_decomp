@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BackgroundScreenModel.h"
+#include "Interface3D_Renderer.h"
 
 // @f4 0x1409e53f0
 namespace f4m_1409e53f0 {
@@ -616,26 +618,20 @@ void ViewSwitcher::FUN_1409e5b20(bool enablePrimary, bool forceUpdate)
 }   // namespace f4m_1409e5b20
 
 // @f4 0x1409e5ba0
-namespace f4m_1409e5ba0 {
-void* FUN_14204cab0();            // the top-level object
-void* FUN_140ae5ca0(void* top);    // its part
-void FUN_140ae5c10(void* part);    // handles the part
+class BSFixedString;
 
-// src: reasoned name. An object with a pending flag at +0x20.
-struct PendingFlagOwner {
-    char unk00[0x20];
-    bool pending;  // 20
-};
+namespace InterfaceStrings {
+const BSFixedString& QBackgroundScreenModel();
+}
 
-// src: reasoned name. Handles the pending work once and clears the flag.
-void FUN_1409e5ba0(PendingFlagOwner* owner)
+// src: PC_PDB_2019 0x1409e5ba0
+void BackgroundScreenModel::Hide()
 {
-    if (owner->pending) {
-        FUN_140ae5c10(FUN_140ae5ca0(FUN_14204cab0()));
-        owner->pending = false;
+    if (bShowing) {
+        Interface3D::Renderer::GetByName(InterfaceStrings::QBackgroundScreenModel())->Disable();
+        bShowing = false;
     }
 }
-}   // namespace f4m_1409e5ba0
 
 // @f4 0x1409e5be0
 namespace f4m_1409e5be0 {

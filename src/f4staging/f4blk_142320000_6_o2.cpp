@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_StateData.h"
 
 // @f4 0x142326220
 namespace f4m_142326220 {
@@ -220,12 +221,14 @@ void FUN_1423264b0(void*, void* value)
 }   // namespace f4m_1423264b0
 
 // @f4 0x1423264c0
-namespace f4m_1423264c0 {
-// Does nothing (an empty override or callback).
-void FUN_1423264c0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423264c0
+void StateData::Interface_Value::AddRef(void*, StateData::Interface::RefBehaviour)
 {
 }
-}   // namespace f4m_1423264c0
+}
+}
 
 // @f4 0x1423264d0
 namespace f4m_1423264d0 {
@@ -282,12 +285,14 @@ void* FUN_142326500(Unk142326500* obj) {
 }   // namespace f4m_142326500
 
 // @f4 0x142326510
-namespace f4m_142326510 {
-// Does nothing (an empty override or callback).
-void FUN_142326510()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142326510
+void StateData::InitDefaultStates_ForceLink()
 {
 }
-}   // namespace f4m_142326510
+}
+}
 
 // @f4 0x142326520
 namespace f4m_142326520 {
@@ -362,12 +367,14 @@ void FUN_142326580_Owner::FUN_142326580(void* object, int32_t mode)
 }   // namespace f4m_142326580
 
 // @f4 0x142326590
-namespace f4m_142326590 {
-// Does nothing (an empty override or callback).
-void FUN_142326590()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142326590
+void StateData::Interface_Value::Release(void*, StateData::Interface::RefBehaviour)
 {
 }
-}   // namespace f4m_142326590
+}
+}
 
 // @f4 0x1423265a0
 namespace f4m_1423265a0 {

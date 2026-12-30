@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "MovementCorrection.h"
 
 // @f4 0x142537000
 namespace f4m_142537000 {
@@ -53,13 +54,11 @@ void MovementCorrection::SetupCorrectionUpdateToFaceTarget(const IdleResultMovem
 }   // namespace f4m_142537000
 
 // @f4 0x142537130
-namespace f4m_142537130 {
-struct Obj {
-    int m_value;
-};
-
-void FUN_142537130(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_142537130
+// src: PC_PDB_2019 0x142537130
+void MovementCorrection::ClearCorrection()
+{
+    eCorrectionType = MovementCorrection::CORRECTION_TYPE_NONE;
+}
 
 // @f4 0x142537140
 namespace f4m_142537140 {

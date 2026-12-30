@@ -5,17 +5,14 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSFaceGenPendingHeadData.h"
 
 // @f4 0x14067b390
-namespace f4m_14067b390 {
-void FUN_14067b2d0();
-
-void FUN_14067b390(void)
+// src: PC_PDB_2019 0x14067b390
+bool BSFaceGenPendingHeadData::TryCompleteTask()
 {
-    FUN_14067b2d0();
-    return;
+    return UpdateLoadState();
 }
-}   // namespace f4m_14067b390
 
 // @f4 0x14067b4a0
 namespace f4m_14067b4a0 {

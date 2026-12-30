@@ -5,6 +5,16 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BGSLoadGameBuffer.h"
+#include "BGSSaveLoadBuffer.h"
+#include "BGSSaveLoadGame.h"
+#include "BSCurrent_ActionArray.h"
+#include "BSExtraData.h"
+#include "ExtraEnableStateParent.h"
+#include "ExtraFactionChanges.h"
+#include "ExtraInvestedGold.h"
+#include "ExtraTextDisplayData.h"
+#include "TESDataHandler.h"
 
 // @f4 0x1400b3010
 namespace f4m_1400b3010 {
@@ -165,16 +175,11 @@ void* FUN_1400b3150(UnkObject* self) {
 }   // namespace f4m_1400b3150
 
 // @f4 0x1400b3160
-namespace f4m_1400b3160 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_1400b3160(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x1400b3160
+BSExtraData* BSExtraData::GetNext() const
+{
+    return pNext;
 }
-}   // namespace f4m_1400b3160
 
 // @f4 0x1400b3170
 namespace f4m_1400b3170 {
@@ -254,29 +259,18 @@ bool FUN_1400b31b0()
 }   // namespace f4m_1400b31b0
 
 // @f4 0x1400b31e0
-namespace f4m_1400b31e0 {
-struct Obj {
-    char m_pad_0x0[0xf50];
-    void* m_value;
-};
-
-void* FUN_1400b31e0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1400b31e0
+// src: PC_PDB_2019 0x1400b31e0
+TESRegionList* TESDataHandler::GetRegionList()
+{
+    return pRegionList;
+}
 
 // @f4 0x1400b31f0
-namespace f4m_1400b31f0 {
-struct Object_1400b31f0
+// src: PC_PDB_2019 0x1400b31f0
+bool BGSSaveLoadGame::GetSaveGameLoading() const
 {
-    char pad00[0x360];
-    uint32_t flags;     // 0x360
-};
-
-// Tests flag bit 1 of the object's flags word.
-bool FUN_1400b31f0(Object_1400b31f0* o)
-{
-    return o->flags & 2 ? true : false;
+    return iGlobalFlags & 2 ? true : false;
 }
-}   // namespace f4m_1400b31f0
 
 // @f4 0x1400b3200
 namespace f4m_1400b3200 {
@@ -392,10 +386,13 @@ void FUN_1400b3270(void* self, uint32_t cap)
 
 // @f4 0x1400b32d0
 namespace f4m_1400b32d0 {
-class MagicCaster;
+class MagicCaster {
+public:
+    virtual void InterruptCastImpl(bool abDepleteEnergy);
+};
 
-// src: RTTI slot 9. InterruptCastImpl is inferred from the corresponding casting hooks.
-extern "C" void FUN_1400b32d0(MagicCaster*, bool /* depleteEnergy */)
+// src: PC_PDB_2019 0x1400b32d0
+void MagicCaster::InterruptCastImpl(bool /*abDepleteEnergy*/)
 {
 }
 }   // namespace f4m_1400b32d0
@@ -575,40 +572,27 @@ bool FUN_1400b34d0(Node* self, Node* key)
 }   // namespace f4m_1400b34d0
 
 // @f4 0x1400b34f0
-namespace f4m_1400b34f0 {
-struct Self1400b34f0 {
-    void* f000; void* f008; void* f010;
-    unsigned char value;
-};
-
-// src: reasoned - low bit of the byte at 0x18
-bool FUN_1400b34f0(Self1400b34f0* self)
+// src: PC_PDB_2019 0x1400b34f0
+bool ExtraEnableStateParent::IsInverse()
 {
-    if (self->value & 1)
+    if (cFlags & 1)
         return true;
     return false;
 }
-}   // namespace f4m_1400b34f0
 
 // @f4 0x1400b3500
-namespace f4m_1400b3500 {
-void FUN_140d06e20(void*, void*, void*, int);
-
-void FUN_1400b3500(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x1400b3500
+void BGSLoadGameBuffer::LoadData(char* apData, unsigned int auiSize)
 {
-    FUN_140d06e20(apArg1, apArg2, apArg3, 1);
+    LoadDataEndian(apData, auiSize, 1);
 }
-}   // namespace f4m_1400b3500
 
 // @f4 0x1400b3510
-namespace f4m_1400b3510 {
-void FUN_140d06e20(void*, void*, void*, int);
-
-void FUN_1400b3510(void* apArg1, void* apArg2, void* apArg3)
+// src: PC_PDB_2019 0x1400b3510
+void BGSLoadGameBuffer::LoadData(short* apData, unsigned int auiSize)
 {
-    FUN_140d06e20(apArg1, apArg2, apArg3, 2);
+    LoadDataEndian(apData, auiSize, 2);
 }
-}   // namespace f4m_1400b3510
 
 // @f4 0x1400b3520
 namespace f4m_1400b3520 {
@@ -935,16 +919,11 @@ unsigned int FUN_1400b3860(const unsigned int* value)
 }   // namespace f4m_1400b3860
 
 // @f4 0x1400b3870
-namespace f4m_1400b3870 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1400b3870 {
-    uint8_t unknown0[24];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1400b3870(Owner_1400b3870* p) { return p->value; }
-}   // namespace f4m_1400b3870
+// src: PC_PDB_2019 0x1400b3870
+unsigned int ExtraInvestedGold::QAmount() const
+{
+    return Amount;
+}
 
 // @f4 0x1400b3880
 namespace f4m_1400b3880 {
@@ -979,15 +958,13 @@ bool Object_1400b3890::FUN_1400b3890()
 }   // namespace f4m_1400b3890
 
 // @f4 0x1400b38a0
-namespace f4m_1400b38a0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1400b38a0 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t FUN_1400b38a0(Owner_1400b38a0* p) { return p->value; }
-}   // namespace f4m_1400b38a0
+namespace BSCurrent {
+// src: PC_PDB_2019 0x1400b38a0
+const __m128* ActionArray::QBase() const
+{
+    return pBuffer;
+}
+}
 
 // @f4 0x1400b38b0
 namespace f4m_1400b38b0 {
@@ -1074,18 +1051,11 @@ void* Cls1400b3910::FUN_1400b3910()
 }   // namespace f4m_1400b3910
 
 // @f4 0x1400b3930
-namespace f4m_1400b3930 {
-struct S_1400b3930 {
-    unsigned char unk00[0x20];
-    void* a;   // 0x20
-    void* b;   // 0x28
-};
-
-bool FUN_1400b3930(S_1400b3930* self)
+// src: PC_PDB_2019 0x1400b3930
+bool ExtraTextDisplayData::QCanHaveCustomName() const
 {
-    return self->a == nullptr && self->b == nullptr;
+    return pDisplayNameText == NULL && pOwnerQuest == NULL;
 }
-}   // namespace f4m_1400b3930
 
 // @f4 0x1400b3950
 namespace f4m_1400b3950 {
@@ -1114,46 +1084,29 @@ Handle_1400b3950 Object_1400b3950::FUN_1400b3950()
 }   // namespace f4m_1400b3950
 
 // @f4 0x1400b3960
-namespace f4m_1400b3960 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1400b3960 {
-    uint8_t unknown0[16];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1400b3960(Owner_1400b3960* p) { return p->value; }
-}   // namespace f4m_1400b3960
+namespace BSCurrent {
+// src: PC_PDB_2019 0x1400b3960
+unsigned int ActionArray::QCount() const
+{
+    return uiCount;
+}
+}
 
 // @f4 0x1400b3970
-namespace f4m_1400b3970 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-};
-
-void* FUN_1400b3970(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x1400b3970
+TESFaction* ExtraFactionChanges::QCrimeFaction() const
+{
+    return pCrimeFaction;
 }
-}   // namespace f4m_1400b3970
 
 // @f4 0x1400b3980
-namespace f4m_1400b3980 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1400b3980 {
-    uint8_t unknown0[12];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_1400b3980(Owner_1400b3980* p) { return p->value; }
-}   // namespace f4m_1400b3980
+namespace BSCurrent {
+// src: PC_PDB_2019 0x1400b3980
+unsigned int ActionArray::QEffectiveSize() const
+{
+    return uiEffectiveSize;
+}
+}
 
 // @f4 0x1400b3990
 namespace f4m_1400b3990 {
@@ -1173,17 +1126,11 @@ bool NiAVObject::FUN_1400b3990()
 }   // namespace f4m_1400b3990
 
 // @f4 0x1400b39a0
-namespace f4m_1400b39a0 {
-struct Object
+// src: PC_PDB_2019 0x1400b39a0
+bool BGSSaveLoadBuffer::QEmpty() const
 {
-    uint64_t unknown000;
-};
-
-bool FUN_1400b39a0(Object* object)
-{
-    return object->unknown000 == 0;
+    return pBuffer == NULL;
 }
-}   // namespace f4m_1400b39a0
 
 // @f4 0x1400b39b0
 namespace f4m_1400b39b0 {

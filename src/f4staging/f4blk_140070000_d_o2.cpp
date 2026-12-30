@@ -75,32 +75,98 @@ ScrollItem* ConcreteFormFactory<ScrollItem, static_cast<ENUM_FORM_ID>(26)>::FUN_
 }   // namespace f4m_14007d0c0
 
 // @f4 0x14007d110
+// src: PC_PDB_2019 0x14007d110
 namespace f4m_14007d110 {
-class ScrollItem;
 
-unsigned int FUN_14007d110(const ScrollItem*)
+enum CHUNK_ID : int;
+
+class SpellItem
 {
-    return 0x54495053u;
+public:
+protected:
+	virtual CHUNK_ID GetChunkID();
+};
+
+CHUNK_ID SpellItem::GetChunkID()
+{
+	return (CHUNK_ID)0x54495053u;
 }
-}   // namespace f4m_14007d110
+
+}	// namespace f4m_14007d110
 
 // @f4 0x14007d120
+// src: PC_PDB_2019 0x14007d120
 namespace f4m_14007d120 {
-struct Obj { char m_pad[1]; };
-Obj* FUN_14007d120(Obj* self) { return (Obj*)((char*)self + 0x108); }
-}   // namespace f4m_14007d120
+
+class MagicItem
+{
+public:
+	class Data
+	{
+	public:
+		int iCostOverride;
+		unsigned int iFlags;
+	};
+};
+
+class SpellItem
+{
+public:
+	char pad08[0x100];
+	MagicItem::Data data;	// 0x108
+
+protected:
+	virtual MagicItem::Data* GetData();
+};
+
+MagicItem::Data* SpellItem::GetData()
+{
+	return &data;
+}
+
+}	// namespace f4m_14007d120
 
 // @f4 0x14007d130
+// src: PC_PDB_2019 0x14007d130
 namespace f4m_14007d130 {
-struct Obj { char m_pad[1]; };
-Obj* FUN_14007d130(Obj* self) { return (Obj*)((char*)self + 0x108); }
-}   // namespace f4m_14007d130
+
+class MagicItem
+{
+public:
+	class Data
+	{
+	public:
+		int iCostOverride;
+		unsigned int iFlags;
+	};
+};
+
+class SpellItem
+{
+public:
+	char pad08[0x100];
+	MagicItem::Data data;	// 0x108
+
+protected:
+	virtual const MagicItem::Data* GetData() const;
+};
+
+const MagicItem::Data* SpellItem::GetData() const
+{
+	return &data;
+}
+
+}	// namespace f4m_14007d130
 
 // @f4 0x14007d140
 namespace f4m_14007d140 {
-class ScrollItem;
+class SpellItem {
+protected:
+    virtual unsigned __int64 GetDataSize() const;
+};
 
-unsigned int FUN_14007d140(const ScrollItem*)
+// src: PC_PDB_2019 0x14007d140
+unsigned __int64 SpellItem::GetDataSize() const
 {
     return 0x28u;
 }
@@ -108,131 +174,162 @@ unsigned int FUN_14007d140(const ScrollItem*)
 
 // @f4 0x14007d150
 namespace f4m_14007d150 {
-struct Obj {
-    char m_pad[0x11c];
-    int m_value;
+namespace MagicSystem {
+enum Delivery : int;
+}
+
+class SpellItem {
+public:
+    virtual MagicSystem::Delivery GetDelivery() const;
+    char pad08[0x108 - 0x8];
+    struct Data {
+        char pad00[0x14];
+        MagicSystem::Delivery eDelivery;
+    } data;
 };
 
-int FUN_14007d150(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x14007d150
+MagicSystem::Delivery SpellItem::GetDelivery() const
+{
+    return this->data.eDelivery;
+}
 }   // namespace f4m_14007d150
 
 // @f4 0x14007d160
 namespace f4m_14007d160 {
-struct S {
-    virtual int f0();
-    virtual int f1();
-    virtual int f2();
-    virtual int f3();
-    virtual int f4();
-    virtual int f5();
-    virtual int f6();
-    virtual int f7();
-    virtual int f8();
-    virtual int f9();
-    virtual int f10();
-    virtual int f11();
-    virtual int f12();
-    virtual int f13();
-    virtual int f14();
-    virtual int f15();
-    virtual int f16();
-    virtual int f17();
-    virtual int f18();
-    virtual int f19();
-    virtual int f20();
-    virtual int f21();
-    virtual int f22();
-    virtual int f23();
-    virtual int f24();
-    virtual int f25();
-    virtual int f26();
-    virtual int f27();
-    virtual int f28();
-    virtual int f29();
-    virtual int f30();
-    virtual int f31();
-    virtual int f32();
-    virtual int f33();
-    virtual int f34();
-    virtual int f35();
-    virtual int f36();
-    virtual int f37();
-    virtual int f38();
-    virtual int f39();
-    virtual int f40();
-    virtual int f41();
-    virtual int f42();
-    virtual int f43();
-    virtual int f44();
-    virtual int f45();
-    virtual int f46();
-    virtual int f47();
-    virtual int f48();
-    virtual int f49();
-    virtual int f50();
-    virtual int f51();
-    virtual int f52();
-    virtual int f53();
-    virtual int f54();
-    virtual int f55();
-    virtual int f56();
-    virtual int f57();
-    virtual int f58();
-    virtual int f59();
-    virtual int f60();
-    virtual int f61();
-    virtual int f62();
-    virtual int f63();
-    virtual int f64();
-    virtual int f65();
-    virtual int f66();
-    virtual int f67();
-    virtual int f68();
-    virtual int f69();
-    virtual int f70();
-    virtual int f71();
-    virtual int f72();
-    virtual int f73();
-    virtual int f74();
-    virtual int f75();
-    virtual int f76();
-    virtual int f77();
-    virtual int f78();
-    virtual int f79();
-    virtual int f80();
-    virtual int f81();
-    virtual int f82();
-    virtual int f83();
-    virtual int f84();
-    virtual int f85();
-    virtual int f86();
-    virtual int f87();
-    virtual int f88();
-    virtual int f89();
-    virtual int f90();
-    virtual int f91();
-    virtual int f92();
-    virtual int f93();
-    virtual int f94();
-    virtual int f95();
-    virtual int f96();
-    virtual int f97();
-    virtual int f98();
-    virtual int f99();
-    virtual int f100();
-    virtual int f101();
-    virtual int f102();
-    virtual int f103();
-    virtual int f104();
-    virtual int f105();
-    char pad[0x120 - 8];
-    float value;
+namespace MagicSystem {
+enum CastingType : int {
+    CONSTANT_EFFECT = 0,
+    FIRE_AND_FORGET = 1,
+    CONCENTRATION = 2,
+    CASTING_COUNT = 3,
+};
+}
+
+class SpellItem {
+public:
+    virtual void __vecDelDtor();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
+    virtual void CopyComponent();
+    virtual void CopyComponent(void*, void*);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
+    virtual void IsReference();
+    virtual void IsReference(void*);
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
+    virtual void Clone3D();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
+    virtual void ReplaceModel();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
+    virtual void Clone3D(void*, void*, void*);
+    virtual void ReplaceModel(void*);
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
+    virtual void GetSpellType();
+    virtual void SetCastingType();
+    virtual MagicSystem::CastingType GetCastingType() const;
+    virtual void SetDelivery();
+    virtual void GetDelivery();
+    virtual void IsValidDelivery();
+    virtual float GetFixedCastDuration() const;
+    char pad08[0x108 - 0x8];
+    struct Data {
+        char pad00[0x18];
+        float fCastDuration;
+    } data;
 };
 
-float FUN_14007d160(S* self)
+// src: PC_PDB_2019 0x14007d160
+float SpellItem::GetFixedCastDuration() const
 {
-    if (self->f105() == 2)
-        return self->value;
+    if (this->GetCastingType() == MagicSystem::CastingType::CONCENTRATION)
+        return this->data.fCastDuration;
     return 0.0f;
 }
 }   // namespace f4m_14007d160
@@ -305,28 +402,45 @@ extern "C" OBJECT_TYPE FUN_14007d1d0(const IFormFactory*)
 
 // @f4 0x14007d1e0
 namespace f4m_14007d1e0 {
-// src: reasoned name (reads a float member). A small object that keeps a float
-// at offset 0x18.
-struct FloatValueAt18 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    float value18;
+class SpellItem {
+public:
+    class Data {
+    public:
+        char pad00[0x18];
+        float fCastDuration;
+
+        float QCastDuration() const;
+    };
 };
 
-// Returns the float at offset 0x18.
-float FUN_14007d1e0(FloatValueAt18* self)
+// src: PC_PDB_2019 0x14007d1e0
+float SpellItem::Data::QCastDuration() const
 {
-    return self->value18;
+    return this->fCastDuration;
 }
 }   // namespace f4m_14007d1e0
 
 // @f4 0x14007d1f0
 namespace f4m_14007d1f0 {
-// Returns the 32-bit field at offset 0x14 of the object.
-int FUN_14007d1f0(int* object)
+namespace MagicSystem {
+enum Delivery : int;
+}
+
+class SpellItem {
+public:
+    class Data {
+    public:
+        char pad00[0x14];
+        MagicSystem::Delivery eDelivery;
+
+        MagicSystem::Delivery QDelivery() const;
+    };
+};
+
+// src: PC_PDB_2019 0x14007d1f0
+MagicSystem::Delivery SpellItem::Data::QDelivery() const
 {
-    return object[5];
+    return this->eDelivery;
 }
 }   // namespace f4m_14007d1f0
 
@@ -428,105 +542,143 @@ bool FUN_14007d2c0(void* context, ManagedObject* const& object)
 
 // @f4 0x14007d490
 namespace f4m_14007d490 {
-struct FormVTable;
-
-struct SpellForm
+class BGSMenuDisplayObject
 {
-    const FormVTable* spellVtable;
-    uint64_t unidentified08;
-    uint64_t unidentified10;
-    uint64_t unidentified18;
-    uint64_t unidentified20;
-    uint64_t unidentified28;
-    uint64_t unidentified30;
-    uint64_t unidentified38;
-    uint64_t unidentified40;
-    uint64_t unidentified48;
-    uint64_t unidentified50;
-    uint64_t unidentified58;
-    uint64_t unidentified60;
-    const FormVTable* nameVtable;
-    uint64_t unidentified70;
-    const FormVTable* keywordVtable;
-    const FormVTable* keywordInterfaceVtable;
-    uint64_t unidentified88;
-    uint64_t unidentified90;
-    uint64_t unidentified98;
-    uint64_t unidentifieda0;
-    uint64_t unidentifieda8;
-    uint64_t unidentifiedb0;
-    uint64_t unidentifiedb8;
-    uint64_t unidentifiedc0;
-    uint64_t unidentifiedc8;
-    const FormVTable* componentVtable;
-    uint64_t unidentifiedd8;
-    const FormVTable* equipSlotVtable;
-    uint64_t unidentifiede8;
-    const FormVTable* descriptionVtable;
+public:
+    virtual ~BGSMenuDisplayObject();
 };
 
-extern const FormVTable DAT_142c512e8;
-extern const FormVTable DAT_142c51718;
-extern const FormVTable DAT_142c51768;
-extern const FormVTable DAT_142c517b0;
-extern const FormVTable DAT_142c517d8;
-extern const FormVTable DAT_142c51828;
-extern const FormVTable DAT_142c51878;
-extern const FormVTable DAT_142c4bf38;
-
-void FUN_140078cf0(SpellForm* spell);
-void FUN_140142110(const FormVTable** equipSlot);
-void FUN_140077740(SpellForm* spell);
-
-void FUN_14007d490(SpellForm* spell)
+class MagicItem
 {
-    spell->spellVtable = &DAT_142c512e8;
-    spell->nameVtable = &DAT_142c51718;
-    spell->keywordVtable = &DAT_142c51768;
-    spell->keywordInterfaceVtable = &DAT_142c517b0;
-    spell->componentVtable = &DAT_142c517d8;
-    spell->equipSlotVtable = &DAT_142c51828;
-    spell->descriptionVtable = &DAT_142c51878;
-    FUN_140078cf0(spell);
-    spell->descriptionVtable = &DAT_142c4bf38;
-    FUN_140142110(&spell->equipSlotVtable);
-    spell->componentVtable = &DAT_142c4bf38;
-    return FUN_140077740(spell);
+public:
+    virtual ~MagicItem();
+    void RemoveAllEffects();
+};
+
+class SpellItem
+{
+public:
+    virtual ~SpellItem();
+
+    char pad08[0x60];
+    const void* nameVtable;  // 0x68 (TESFullName)
+    char pad70[0x8];
+    const void* keywordVtable; // 0x78 (BGSKeywordForm)
+    const void* keywordInterfaceVtable; // 0x80 (IKeywordFormBase)
+    char pad88[0x48];
+    const void* componentVtable; // 0xd0 (BGSEquipType)
+    char padD8[0x8];
+    const void* equipSlotVtable; // 0xe0 (BGSMenuDisplayObject)
+    char padE8[0x8];
+    const void* descriptionVtable; // 0xf0 (TESDescription)
+};
+
+extern const void* DAT_142c512e8;
+extern const void* DAT_142c51718;
+extern const void* DAT_142c51768;
+extern const void* DAT_142c517b0;
+extern const void* DAT_142c517d8;
+extern const void* DAT_142c51828;
+extern const void* DAT_142c51878;
+extern const void* DAT_142c4bf38;
+
+// src: PC_PDB_2019 0x14007d490
+SpellItem::~SpellItem()
+{
+    *(const void**)this = &DAT_142c512e8;
+    this->nameVtable = &DAT_142c51718;
+    this->keywordVtable = &DAT_142c51768;
+    this->keywordInterfaceVtable = &DAT_142c517b0;
+    this->componentVtable = &DAT_142c517d8;
+    this->equipSlotVtable = &DAT_142c51828;
+    this->descriptionVtable = &DAT_142c51878;
+    ((MagicItem*)this)->RemoveAllEffects();
+    this->descriptionVtable = &DAT_142c4bf38;
+    ((BGSMenuDisplayObject*)&this->equipSlotVtable)->BGSMenuDisplayObject::~BGSMenuDisplayObject();
+    this->componentVtable = &DAT_142c4bf38;
+    ((MagicItem*)this)->MagicItem::~MagicItem();
 }
 }   // namespace f4m_14007d490
 
 // @f4 0x14007d540
 namespace f4m_14007d540 {
-extern "C" void FUN_140077730(void*);
-extern void* DAT_1458d0580;
+namespace MagicSystem {
+enum SpellType : int;
+enum CastingType : int {
+    CASTING_COUNT = 3,
+};
+enum Delivery : int;
+}
+class BGSPerk;
 
-struct S {
-    char pad[0xd0];
-    void** comp_vtbl;
-    char pad2[0x38];
+class MagicItem
+{
+public:
+    class Data {
+    public:
+        int iCostOverride;      // 0x00
+        unsigned int iFlags;    // 0x04
+    };
+    virtual void InitializeData();
 };
 
-void* FUN_14007d540(S* self)
+class SpellItem
 {
-    *(uint32_t*)((char*)self + 0x108) = 0xffffffff;
-    *(uint32_t*)((char*)self + 0x118) = 3;
-    *(uint64_t*)((char*)self + 0x11c) = 5;
-    *(uint64_t*)((char*)self + 0x10c) = 0;
-    *(uint32_t*)((char*)self + 0x114) = 0;
-    *(uint32_t*)((char*)self + 0x124) = 0;
-    *(uint64_t*)((char*)self + 0x128) = 0;
-    FUN_140077730(self);
-    void** vt = self->comp_vtbl;
-    return ((void* (*)(void*, void*))vt[8])((char*)self + 0xd0, DAT_1458d0580);
+public:
+    class Data : public MagicItem::Data {
+    public:
+        MagicSystem::SpellType eSpellType;      // 0x08
+        float fChargeTime;                      // 0x0c
+        MagicSystem::CastingType eCastingType;  // 0x10
+        MagicSystem::Delivery eDelivery;        // 0x14
+        float fCastDuration;                    // 0x18
+        float fRange;                           // 0x1c
+        BGSPerk* pCastingPerk;                  // 0x20
+    };
+
+    virtual void InitializeData();
+    char pad08[0x100];
+    Data data;                  // 0x108
+};
+
+extern void* DAT_1458d0580;
+
+// src: PC_PDB_2019 0x14007d540
+void SpellItem::InitializeData()
+{
+    data.iCostOverride = -1;
+    data.eCastingType = MagicSystem::CASTING_COUNT;
+    *(unsigned __int64*)&data.eDelivery = 5;
+    *(unsigned __int64*)&data.iFlags = 0;
+    *(unsigned int*)&data.fChargeTime = 0;
+    *(unsigned int*)&data.fRange = 0;
+    data.pCastingPerk = nullptr;
+    ((MagicItem*)this)->MagicItem::InitializeData();
+    void** vt = *(void***)((char*)this + 0xd0);
+    ((void* (*)(void*, void*))vt[8])((char*)this + 0xd0, DAT_1458d0580);
 }
 }   // namespace f4m_14007d540
 
 // @f4 0x14007d5b0
 namespace f4m_14007d5b0 {
-extern "C" void FUN_140078cf0(void* self);
+class MagicItem
+{
+public:
+	void RemoveAllEffects();
+};
+
+class SpellItem
+{
+public:
+	virtual void ClearData();
+};
+
 // src: PC_PDB_2019 0x14007d5b0
-void FUN_14007d5b0(void* self) { FUN_140078cf0(self); }
-}   // namespace f4m_14007d5b0
+void SpellItem::ClearData()
+{
+	((MagicItem*)this)->RemoveAllEffects();
+}
+} // namespace f4m_14007d5b0
 
 // @f4 0x14007d5c0
 namespace f4m_14007d5c0 {
@@ -587,762 +739,791 @@ void SpellItem::InitItemImpl()
 }   // namespace f4m_14007d5c0
 
 // @f4 0x14007d680
+// src: PC_PDB_2019 0x14007d680
 namespace f4m_14007d680 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+class TESBoundObject;
+class SpellItem {
+public:
+    virtual TESBoundObject *GetMenuDisplayObject() const;
+
+    TESBoundObject *menuDispObject; // 0x08
 };
 
-void* FUN_14007d680(UnkObject* self) {
-    return self->unk08;
+TESBoundObject *SpellItem::GetMenuDisplayObject() const {
+    return this->menuDispObject;
 }
 }   // namespace f4m_14007d680
 
 // @f4 0x14007d690
+// src: PC_PDB_2019 0x14007d690
 namespace f4m_14007d690 {
-struct I {
-    virtual void* f0();
-    virtual void* f1();
-    virtual void* f2();
-    virtual void* f3();
-    virtual void* f4();
-    virtual void* f5();
-    virtual void* f6();
-    virtual void* f7();
-    virtual void* f8();
-    virtual void* f9();
-    virtual void* f10();
-    virtual void* f11();
-    virtual void* f12();
-    virtual void* f13();
-    virtual void* f14();
-    virtual void* f15();
-    virtual void* f16();
-    virtual void* f17();
-    virtual void* f18();
-    virtual void* f19();
-    virtual void* f20();
-    virtual void* f21();
-    virtual void* f22();
-    virtual void* f23();
-    virtual void* f24();
-    virtual void* f25();
-    virtual void* f26();
-    virtual void* f27();
-    virtual void* f28();
-    virtual void* f29();
-    virtual void* f30();
-    virtual void* f31();
-    virtual void* f32();
-    virtual void* f33();
-    virtual void* f34();
-    virtual void* f35();
-    virtual void* f36();
-    virtual void* f37();
-    virtual void* f38();
-    virtual void* f39();
-    virtual void* f40();
-    virtual void* f41();
-    virtual void* f42();
-    virtual void* f43();
-    virtual void* f44();
-    virtual void* f45();
-    virtual void* f46();
-    virtual void* f47();
-    virtual void* f48();
-    virtual void* f49();
-    virtual void* f50();
-    virtual void* f51();
-    virtual void* f52();
-    virtual void* f53();
-    virtual void* f54();
-    virtual void* f55();
-    virtual void* f56();
-    virtual void* f57();
-    virtual void* f58();
-    virtual void* f59();
-    virtual void* f60();
-    virtual void* f61();
-    virtual void* f62();
-    virtual void* f63();
-    virtual void* f64();
-    virtual void* f65();
-    virtual void* f66();
-    virtual void* f67();
-    virtual void* f68();
-    virtual void* f69();
-    virtual void* f70();
-    virtual void* f71();
-    virtual void* f72();
-    virtual void* f73();
-    virtual void* f74();
-    virtual void* f75();
-    virtual void* f76();
-    virtual void* f77();
-    virtual void* f78();
-    virtual void* f79();
-    virtual void* f80();
-    virtual void* f81();
-    virtual void* f82();
-    virtual void* f83();
-    virtual void* f84();
-    virtual void* f85();
-    virtual void* f86();
-    virtual void* f87();
-    virtual void* f88();
-    virtual void* f89();
-    virtual void* f90();
-    virtual void* f91();
-    virtual void* f92();
-    virtual void* f93();
-    virtual void* f94();
-    virtual void* f95();
-    virtual void* f96();
-    virtual void* f97();
-    virtual void* f98();
-    virtual void* f99();
-    virtual void* f100();
-    virtual void* f101();
-    virtual void* f102();
-    virtual void* f103();
-    virtual void* f104();
-    virtual void* f105();
-    virtual void* f106();
-    virtual void* f107();
-    virtual void* f108();
-    virtual void* f109();
-    virtual void* f110();
-    virtual void* f111();
-    virtual void* f112();
-    virtual void* f113();
-    virtual void* f114();
-    virtual void* f115();
-    virtual void* f116();
-    virtual void* f117();
-    virtual void* f118();
-    virtual void* f119();
-    virtual void* f120();
-    virtual void* f121();
-    virtual void* f122();
-    virtual void* f123();
-    virtual void* f124();
-    virtual void* f125();
-    virtual void* f126();
-    virtual void* f127();
-    virtual void* f128();
+class TESObject {
+public:
+    virtual ~TESObject(); // slot 0 (__vecDelDtor)
+    virtual void* GetFormComponentType(); // slot 1
+    virtual void* InitializeDataComponent(); // slot 2
+    virtual void* ClearDataComponent(); // slot 3
+    virtual void* InitComponent(); // slot 4
+    virtual void* CopyComponent(int); // slot 5
+    virtual void* CopyComponent(); // slot 6
+    virtual void* InitializeData(); // slot 7
+    virtual void* ClearData(); // slot 8
+    virtual void* Load(); // slot 9
+    virtual void* LoadPartial(); // slot 10
+    virtual void* LoadEdit(); // slot 11
+    virtual void* CreateDuplicateForm(); // slot 12
+    virtual void* AddChange(); // slot 13
+    virtual void* RemoveChange(); // slot 14
+    virtual void* FindInFileFast(); // slot 15
+    virtual void* CheckSaveGame(); // slot 16
+    virtual void* SaveGame(); // slot 17
+    virtual void* LoadGame(); // slot 18
+    virtual void* InitLoadGame(); // slot 19
+    virtual void* FinishLoadGame(); // slot 20
+    virtual void* Revert(); // slot 21
+    virtual void* InitItemImpl(); // slot 22
+    virtual void* GetRevertFile(); // slot 23
+    virtual void* GetDescriptionOwnerFile(); // slot 24
+    virtual void* GetSavedFormType(); // slot 25
+    virtual void* GetFormDetailedString(); // slot 26
+    virtual void* GetKnown(); // slot 27
+    virtual void* GetRandomAnim(); // slot 28
+    virtual void* GetPlayable(); // slot 29
+    virtual void* IsHeadingMarker(); // slot 30
+    virtual void* IsHeadtrackMarker(); // slot 31
+    virtual void* GetDangerous(); // slot 32
+    virtual void* QHasCurrents(); // slot 33
+    virtual void* GetObstacle(); // slot 34
+    virtual void* QIsLODLandObject(); // slot 35
+    virtual void* GetOnLocalMap(); // slot 36
+    virtual void* GetMustUpdate(); // slot 37
+    virtual void* SetOnLocalMap(); // slot 38
+    virtual void* GetIgnoredBySandbox(); // slot 39
+    virtual void* SetDelete(); // slot 40
+    virtual void* SetAltered(); // slot 41
+    virtual void* SaveObjectBound(); // slot 42
+    virtual void* LoadObjectBound(); // slot 43
+    virtual void* SavePreviewTransform(); // slot 44
+    virtual void* LoadPreviewTransform(); // slot 45
+    virtual void* IsBoundObject(); // slot 46
+    virtual void* IsObject(); // slot 47
+    virtual void* IsMagicItem(); // slot 48
+    virtual void* IsWater(); // slot 49
+    virtual void* IsReference() const; // slot 50
+    virtual void* IsReference(); // slot 51
+    virtual void* GetRefCount(); // slot 52
+    virtual void* GetTextForParsedSubTag(); // slot 53
+    virtual void* Copy(); // slot 54
+    virtual void* BelongsInGroup(); // slot 55
+    virtual void* CreateGroupData(); // slot 56
+    virtual void* GetFormEditorIDLength(); // slot 57
+    virtual void* GetFormEditorID(); // slot 58
+    virtual void* SetFormEditorID(); // slot 59
+    virtual void* IsParentForm(); // slot 60
+    virtual void* IsParentFormTree(); // slot 61
+    virtual void* IsFormTypeChild(); // slot 62
+    virtual void* LoopingActivate(); // slot 63
+    virtual void* Activate(); // slot 64
+    virtual void* SetFormID(); // slot 65
+    virtual void* GetObjectTypeName(); // slot 66
+    virtual void* QAvailableInGame(); // slot 67
+    virtual void* GetObjectTemplate(); // slot 68
+    virtual void* GetPreviewTransform(); // slot 69
+    virtual void* GetSoundTagComponent(); // slot 70
+    virtual void* GetFilledSlots(); // slot 71
+    virtual void* GetFilledSlotsImpl(); // slot 72
+    virtual void* GetDesirability(); // slot 73
+    virtual void* IsBoundAnimObject(); // slot 74
+    virtual void* GetWaterType(); // slot 75
+    virtual void* IsAutoCalc(); // slot 76
+    virtual void* SetAutoCalc(); // slot 77
+    virtual void* Clone3D(); // slot 78
+    virtual void* UnClone3D(); // slot 79
+    virtual void* IsMarker(); // slot 80
+    virtual void* IsOcclusionMarker(); // slot 81
+    virtual void* ReplaceModel(); // slot 82
+    virtual void* IncRef(); // slot 83
+    virtual void* DecRef(); // slot 84
 };
 
-uint32_t FUN_14007d690(I* self)
+class SpellItem : public TESObject {
+public:
+    virtual void* LoadGraphics(); // slot 85
+    virtual void* CreateInstanceData(); // slot 86
+    virtual void* GetBaseInstanceData(); // slot 87
+    virtual void* GetAttachedMarkersVisible(); // slot 88
+    virtual void* SetAttachedMarkersVisible(); // slot 89
+    virtual void* QSupportsCountPerInstance(); // slot 90
+    virtual void* SetObjectVoiceType(); // slot 91
+    virtual void* GetObjectVoiceType(); // slot 92
+    virtual void* GetSoundForTag(); // slot 93
+    virtual void* Clone3D(int); // slot 94
+    virtual void* ReplaceModel(int); // slot 95
+    virtual void* GetActivateText(); // slot 96
+    virtual void* CalculateDoFavor(); // slot 97
+    virtual void* HandleRemoveItemFromContainer(); // slot 98
+    virtual void* OnRemove3D(); // slot 99
+    virtual void* OnCheckModels(); // slot 100
+    virtual void* OnCopyReference(); // slot 101
+    virtual void* OnFinishScale(); // slot 102
+    virtual void* GetSpellType(); // slot 103
+    virtual void* SetCastingType(); // slot 104
+    virtual void* GetCastingType(); // slot 105
+    virtual void* SetDelivery(); // slot 106
+    virtual void* GetDelivery(); // slot 107
+    virtual void* IsValidDelivery(); // slot 108
+    virtual void* GetFixedCastDuration(); // slot 109
+    virtual void* GetRange(); // slot 110
+    virtual bool IgnoreResistance() const; // slot 111
+    virtual void* IgnoreLOS(); // slot 112
+    virtual void* IsFood(); // slot 113
+    virtual void* GetNoAbsorb(); // slot 114
+    virtual void* GetNoDualCastModifications(); // slot 115
+    virtual void* GetSkillUsageData(); // slot 116
+    virtual void* IsPoison(); // slot 117
+    virtual void* IsMedicine(); // slot 118
+    virtual void* AdjustCost(); // slot 119
+    virtual void* GetChargeTime(); // slot 120
+    virtual void* GetMaxEffectCount(); // slot 121
+    virtual void* GetAssociatedSkill(); // slot 122
+    virtual void* IsTwoHanded(); // slot 123
+    virtual void* GetChunkID(); // slot 124
+    virtual void* CopyMagicItemData(); // slot 125
+    virtual void* LoadMagicItemChunk(); // slot 126
+    virtual void* LoadChunkDataPostProcess(); // slot 127
+    virtual void* GetData(); // slot 128
+};
+
+bool SpellItem::IgnoreResistance() const
 {
-    void* p = self->f128();
+    void* p = const_cast<SpellItem *>(this)->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 20) & 1;
 }
 }   // namespace f4m_14007d690
 
 // @f4 0x14007d6c0
+// src: PC_PDB_2019 0x14007d6c0
 namespace f4m_14007d6c0 {
-struct I {
-    virtual void* f0();
-    virtual void* f1();
-    virtual void* f2();
-    virtual void* f3();
-    virtual void* f4();
-    virtual void* f5();
-    virtual void* f6();
-    virtual void* f7();
-    virtual void* f8();
-    virtual void* f9();
-    virtual void* f10();
-    virtual void* f11();
-    virtual void* f12();
-    virtual void* f13();
-    virtual void* f14();
-    virtual void* f15();
-    virtual void* f16();
-    virtual void* f17();
-    virtual void* f18();
-    virtual void* f19();
-    virtual void* f20();
-    virtual void* f21();
-    virtual void* f22();
-    virtual void* f23();
-    virtual void* f24();
-    virtual void* f25();
-    virtual void* f26();
-    virtual void* f27();
-    virtual void* f28();
-    virtual void* f29();
-    virtual void* f30();
-    virtual void* f31();
-    virtual void* f32();
-    virtual void* f33();
-    virtual void* f34();
-    virtual void* f35();
-    virtual void* f36();
-    virtual void* f37();
-    virtual void* f38();
-    virtual void* f39();
-    virtual void* f40();
-    virtual void* f41();
-    virtual void* f42();
-    virtual void* f43();
-    virtual void* f44();
-    virtual void* f45();
-    virtual void* f46();
-    virtual void* f47();
-    virtual void* f48();
-    virtual void* f49();
-    virtual void* f50();
-    virtual void* f51();
-    virtual void* f52();
-    virtual void* f53();
-    virtual void* f54();
-    virtual void* f55();
-    virtual void* f56();
-    virtual void* f57();
-    virtual void* f58();
-    virtual void* f59();
-    virtual void* f60();
-    virtual void* f61();
-    virtual void* f62();
-    virtual void* f63();
-    virtual void* f64();
-    virtual void* f65();
-    virtual void* f66();
-    virtual void* f67();
-    virtual void* f68();
-    virtual void* f69();
-    virtual void* f70();
-    virtual void* f71();
-    virtual void* f72();
-    virtual void* f73();
-    virtual void* f74();
-    virtual void* f75();
-    virtual void* f76();
-    virtual void* f77();
-    virtual void* f78();
-    virtual void* f79();
-    virtual void* f80();
-    virtual void* f81();
-    virtual void* f82();
-    virtual void* f83();
-    virtual void* f84();
-    virtual void* f85();
-    virtual void* f86();
-    virtual void* f87();
-    virtual void* f88();
-    virtual void* f89();
-    virtual void* f90();
-    virtual void* f91();
-    virtual void* f92();
-    virtual void* f93();
-    virtual void* f94();
-    virtual void* f95();
-    virtual void* f96();
-    virtual void* f97();
-    virtual void* f98();
-    virtual void* f99();
-    virtual void* f100();
-    virtual void* f101();
-    virtual void* f102();
-    virtual void* f103();
-    virtual void* f104();
-    virtual void* f105();
-    virtual void* f106();
-    virtual void* f107();
-    virtual void* f108();
-    virtual void* f109();
-    virtual void* f110();
-    virtual void* f111();
-    virtual void* f112();
-    virtual void* f113();
-    virtual void* f114();
-    virtual void* f115();
-    virtual void* f116();
-    virtual void* f117();
-    virtual void* f118();
-    virtual void* f119();
-    virtual void* f120();
-    virtual void* f121();
-    virtual void* f122();
-    virtual void* f123();
-    virtual void* f124();
-    virtual void* f125();
-    virtual void* f126();
-    virtual void* f127();
-    virtual void* f128();
+class TESObject {
+public:
+    virtual ~TESObject(); // slot 0 (__vecDelDtor)
+    virtual void* GetFormComponentType(); // slot 1
+    virtual void* InitializeDataComponent(); // slot 2
+    virtual void* ClearDataComponent(); // slot 3
+    virtual void* InitComponent(); // slot 4
+    virtual void* CopyComponent(int); // slot 5
+    virtual void* CopyComponent(); // slot 6
+    virtual void* InitializeData(); // slot 7
+    virtual void* ClearData(); // slot 8
+    virtual void* Load(); // slot 9
+    virtual void* LoadPartial(); // slot 10
+    virtual void* LoadEdit(); // slot 11
+    virtual void* CreateDuplicateForm(); // slot 12
+    virtual void* AddChange(); // slot 13
+    virtual void* RemoveChange(); // slot 14
+    virtual void* FindInFileFast(); // slot 15
+    virtual void* CheckSaveGame(); // slot 16
+    virtual void* SaveGame(); // slot 17
+    virtual void* LoadGame(); // slot 18
+    virtual void* InitLoadGame(); // slot 19
+    virtual void* FinishLoadGame(); // slot 20
+    virtual void* Revert(); // slot 21
+    virtual void* InitItemImpl(); // slot 22
+    virtual void* GetRevertFile(); // slot 23
+    virtual void* GetDescriptionOwnerFile(); // slot 24
+    virtual void* GetSavedFormType(); // slot 25
+    virtual void* GetFormDetailedString(); // slot 26
+    virtual void* GetKnown(); // slot 27
+    virtual void* GetRandomAnim(); // slot 28
+    virtual void* GetPlayable(); // slot 29
+    virtual void* IsHeadingMarker(); // slot 30
+    virtual void* IsHeadtrackMarker(); // slot 31
+    virtual void* GetDangerous(); // slot 32
+    virtual void* QHasCurrents(); // slot 33
+    virtual void* GetObstacle(); // slot 34
+    virtual void* QIsLODLandObject(); // slot 35
+    virtual void* GetOnLocalMap(); // slot 36
+    virtual void* GetMustUpdate(); // slot 37
+    virtual void* SetOnLocalMap(); // slot 38
+    virtual void* GetIgnoredBySandbox(); // slot 39
+    virtual void* SetDelete(); // slot 40
+    virtual void* SetAltered(); // slot 41
+    virtual void* SaveObjectBound(); // slot 42
+    virtual void* LoadObjectBound(); // slot 43
+    virtual void* SavePreviewTransform(); // slot 44
+    virtual void* LoadPreviewTransform(); // slot 45
+    virtual void* IsBoundObject(); // slot 46
+    virtual void* IsObject(); // slot 47
+    virtual void* IsMagicItem(); // slot 48
+    virtual void* IsWater(); // slot 49
+    virtual void* IsReference() const; // slot 50
+    virtual void* IsReference(); // slot 51
+    virtual void* GetRefCount(); // slot 52
+    virtual void* GetTextForParsedSubTag(); // slot 53
+    virtual void* Copy(); // slot 54
+    virtual void* BelongsInGroup(); // slot 55
+    virtual void* CreateGroupData(); // slot 56
+    virtual void* GetFormEditorIDLength(); // slot 57
+    virtual void* GetFormEditorID(); // slot 58
+    virtual void* SetFormEditorID(); // slot 59
+    virtual void* IsParentForm(); // slot 60
+    virtual void* IsParentFormTree(); // slot 61
+    virtual void* IsFormTypeChild(); // slot 62
+    virtual void* LoopingActivate(); // slot 63
+    virtual void* Activate(); // slot 64
+    virtual void* SetFormID(); // slot 65
+    virtual void* GetObjectTypeName(); // slot 66
+    virtual void* QAvailableInGame(); // slot 67
+    virtual void* GetObjectTemplate(); // slot 68
+    virtual void* GetPreviewTransform(); // slot 69
+    virtual void* GetSoundTagComponent(); // slot 70
+    virtual void* GetFilledSlots(); // slot 71
+    virtual void* GetFilledSlotsImpl(); // slot 72
+    virtual void* GetDesirability(); // slot 73
+    virtual void* IsBoundAnimObject(); // slot 74
+    virtual void* GetWaterType(); // slot 75
+    virtual void* IsAutoCalc(); // slot 76
+    virtual void* SetAutoCalc(); // slot 77
+    virtual void* Clone3D(); // slot 78
+    virtual void* UnClone3D(); // slot 79
+    virtual void* IsMarker(); // slot 80
+    virtual void* IsOcclusionMarker(); // slot 81
+    virtual void* ReplaceModel(); // slot 82
+    virtual void* IncRef(); // slot 83
+    virtual void* DecRef(); // slot 84
 };
 
-uint32_t FUN_14007d6c0(I* self)
+class SpellItem : public TESObject {
+public:
+    virtual void* LoadGraphics(); // slot 85
+    virtual void* CreateInstanceData(); // slot 86
+    virtual void* GetBaseInstanceData(); // slot 87
+    virtual void* GetAttachedMarkersVisible(); // slot 88
+    virtual void* SetAttachedMarkersVisible(); // slot 89
+    virtual void* QSupportsCountPerInstance(); // slot 90
+    virtual void* SetObjectVoiceType(); // slot 91
+    virtual void* GetObjectVoiceType(); // slot 92
+    virtual void* GetSoundForTag(); // slot 93
+    virtual void* Clone3D(int); // slot 94
+    virtual void* ReplaceModel(int); // slot 95
+    virtual void* GetActivateText(); // slot 96
+    virtual void* CalculateDoFavor(); // slot 97
+    virtual void* HandleRemoveItemFromContainer(); // slot 98
+    virtual void* OnRemove3D(); // slot 99
+    virtual void* OnCheckModels(); // slot 100
+    virtual void* OnCopyReference(); // slot 101
+    virtual void* OnFinishScale(); // slot 102
+    virtual void* GetSpellType(); // slot 103
+    virtual void* SetCastingType(); // slot 104
+    virtual void* GetCastingType(); // slot 105
+    virtual void* SetDelivery(); // slot 106
+    virtual void* GetDelivery(); // slot 107
+    virtual void* IsValidDelivery(); // slot 108
+    virtual void* GetFixedCastDuration(); // slot 109
+    virtual void* GetRange(); // slot 110
+    virtual void* IgnoreResistance(); // slot 111
+    virtual bool IgnoreLOS() const; // slot 112
+    virtual void* IsFood(); // slot 113
+    virtual void* GetNoAbsorb(); // slot 114
+    virtual void* GetNoDualCastModifications(); // slot 115
+    virtual void* GetSkillUsageData(); // slot 116
+    virtual void* IsPoison(); // slot 117
+    virtual void* IsMedicine(); // slot 118
+    virtual void* AdjustCost(); // slot 119
+    virtual void* GetChargeTime(); // slot 120
+    virtual void* GetMaxEffectCount(); // slot 121
+    virtual void* GetAssociatedSkill(); // slot 122
+    virtual void* IsTwoHanded(); // slot 123
+    virtual void* GetChunkID(); // slot 124
+    virtual void* CopyMagicItemData(); // slot 125
+    virtual void* LoadMagicItemChunk(); // slot 126
+    virtual void* LoadChunkDataPostProcess(); // slot 127
+    virtual void* GetData(); // slot 128
+};
+
+bool SpellItem::IgnoreLOS() const
 {
-    void* p = self->f128();
+    void* p = const_cast<SpellItem *>(this)->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 19) & 1;
 }
 }   // namespace f4m_14007d6c0
 
 // @f4 0x14007d6f0
+// src: PC_PDB_2019 0x14007d6f0
 namespace f4m_14007d6f0 {
-struct I {
-    virtual void* f0();
-    virtual void* f1();
-    virtual void* f2();
-    virtual void* f3();
-    virtual void* f4();
-    virtual void* f5();
-    virtual void* f6();
-    virtual void* f7();
-    virtual void* f8();
-    virtual void* f9();
-    virtual void* f10();
-    virtual void* f11();
-    virtual void* f12();
-    virtual void* f13();
-    virtual void* f14();
-    virtual void* f15();
-    virtual void* f16();
-    virtual void* f17();
-    virtual void* f18();
-    virtual void* f19();
-    virtual void* f20();
-    virtual void* f21();
-    virtual void* f22();
-    virtual void* f23();
-    virtual void* f24();
-    virtual void* f25();
-    virtual void* f26();
-    virtual void* f27();
-    virtual void* f28();
-    virtual void* f29();
-    virtual void* f30();
-    virtual void* f31();
-    virtual void* f32();
-    virtual void* f33();
-    virtual void* f34();
-    virtual void* f35();
-    virtual void* f36();
-    virtual void* f37();
-    virtual void* f38();
-    virtual void* f39();
-    virtual void* f40();
-    virtual void* f41();
-    virtual void* f42();
-    virtual void* f43();
-    virtual void* f44();
-    virtual void* f45();
-    virtual void* f46();
-    virtual void* f47();
-    virtual void* f48();
-    virtual void* f49();
-    virtual void* f50();
-    virtual void* f51();
-    virtual void* f52();
-    virtual void* f53();
-    virtual void* f54();
-    virtual void* f55();
-    virtual void* f56();
-    virtual void* f57();
-    virtual void* f58();
-    virtual void* f59();
-    virtual void* f60();
-    virtual void* f61();
-    virtual void* f62();
-    virtual void* f63();
-    virtual void* f64();
-    virtual void* f65();
-    virtual void* f66();
-    virtual void* f67();
-    virtual void* f68();
-    virtual void* f69();
-    virtual void* f70();
-    virtual void* f71();
-    virtual void* f72();
-    virtual void* f73();
-    virtual void* f74();
-    virtual void* f75();
-    virtual void* f76();
-    virtual void* f77();
-    virtual void* f78();
-    virtual void* f79();
-    virtual void* f80();
-    virtual void* f81();
-    virtual void* f82();
-    virtual void* f83();
-    virtual void* f84();
-    virtual void* f85();
-    virtual void* f86();
-    virtual void* f87();
-    virtual void* f88();
-    virtual void* f89();
-    virtual void* f90();
-    virtual void* f91();
-    virtual void* f92();
-    virtual void* f93();
-    virtual void* f94();
-    virtual void* f95();
-    virtual void* f96();
-    virtual void* f97();
-    virtual void* f98();
-    virtual void* f99();
-    virtual void* f100();
-    virtual void* f101();
-    virtual void* f102();
-    virtual void* f103();
-    virtual void* f104();
-    virtual void* f105();
-    virtual void* f106();
-    virtual void* f107();
-    virtual void* f108();
-    virtual void* f109();
-    virtual void* f110();
-    virtual void* f111();
-    virtual void* f112();
-    virtual void* f113();
-    virtual void* f114();
-    virtual void* f115();
-    virtual void* f116();
-    virtual void* f117();
-    virtual void* f118();
-    virtual void* f119();
-    virtual void* f120();
-    virtual void* f121();
-    virtual void* f122();
-    virtual void* f123();
-    virtual void* f124();
-    virtual void* f125();
-    virtual void* f126();
-    virtual void* f127();
-    virtual void* f128();
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+    virtual void* GetFormComponentType();
+    virtual void* InitializeDataComponent();
+    virtual void* ClearDataComponent();
+    virtual void* InitComponent();
+    virtual void* CopyComponent(void*, void*);
 };
 
-uint32_t FUN_14007d6f0(I* self)
+class TESObject : public BaseFormComponent {
+public:
+    virtual void* CopyComponent(void*);
+    virtual void* InitializeData();
+    virtual void* ClearData();
+    virtual void* Load();
+    virtual void* LoadPartial();
+    virtual void* LoadEdit();
+    virtual void* CreateDuplicateForm();
+    virtual void* AddChange();
+    virtual void* RemoveChange();
+    virtual void* FindInFileFast();
+    virtual void* CheckSaveGame();
+    virtual void* SaveGame();
+    virtual void* LoadGame();
+    virtual void* InitLoadGame();
+    virtual void* FinishLoadGame();
+    virtual void* Revert();
+    virtual void* InitItemImpl();
+    virtual void* GetRevertFile();
+    virtual void* GetDescriptionOwnerFile();
+    virtual void* GetSavedFormType();
+    virtual void* GetFormDetailedString();
+    virtual void* GetKnown();
+    virtual void* GetRandomAnim();
+    virtual void* GetPlayable();
+    virtual void* IsHeadingMarker();
+    virtual void* IsHeadtrackMarker();
+    virtual void* GetDangerous();
+    virtual void* QHasCurrents();
+    virtual void* GetObstacle();
+    virtual void* QIsLODLandObject();
+    virtual void* GetOnLocalMap();
+    virtual void* GetMustUpdate();
+    virtual void* SetOnLocalMap();
+    virtual void* GetIgnoredBySandbox();
+    virtual void* SetDelete();
+    virtual void* SetAltered();
+    virtual void* SaveObjectBound();
+    virtual void* LoadObjectBound();
+    virtual void* SavePreviewTransform();
+    virtual void* LoadPreviewTransform();
+    virtual void* IsBoundObject();
+    virtual void* IsObject();
+    virtual void* IsMagicItem();
+    virtual void* IsWater();
+    virtual void* IsReference() const;
+    virtual void* IsReference();
+    virtual void* GetRefCount();
+    virtual void* GetTextForParsedSubTag();
+    virtual void* Copy();
+    virtual void* BelongsInGroup();
+    virtual void* CreateGroupData();
+    virtual void* GetFormEditorIDLength();
+    virtual void* GetFormEditorID();
+    virtual void* SetFormEditorID();
+    virtual void* IsParentForm();
+    virtual void* IsParentFormTree();
+    virtual void* IsFormTypeChild();
+    virtual void* LoopingActivate();
+    virtual void* Activate();
+    virtual void* SetFormID();
+    virtual void* GetObjectTypeName();
+    virtual void* QAvailableInGame();
+    virtual void* GetObjectTemplate();
+    virtual void* GetPreviewTransform();
+    virtual void* GetSoundTagComponent();
+    virtual void* GetFilledSlots();
+    virtual void* GetFilledSlotsImpl();
+    virtual void* GetDesirability();
+    virtual void* IsBoundAnimObject();
+    virtual void* GetWaterType();
+    virtual void* IsAutoCalc();
+    virtual void* SetAutoCalc();
+    virtual void* Clone3D();
+    virtual void* UnClone3D();
+    virtual void* IsMarker();
+    virtual void* IsOcclusionMarker();
+    virtual void* ReplaceModel();
+    virtual void* IncRef();
+    virtual void* DecRef();
+};
+
+class SpellItem : public TESObject {
+public:
+    virtual ~SpellItem();
+    virtual void* LoadGraphics();
+    virtual void* CreateInstanceData();
+    virtual void* GetBaseInstanceData();
+    virtual void* GetAttachedMarkersVisible();
+    virtual void* SetAttachedMarkersVisible();
+    virtual void* QSupportsCountPerInstance();
+    virtual void* SetObjectVoiceType();
+    virtual void* GetObjectVoiceType();
+    virtual void* GetSoundForTag();
+    virtual void* Clone3D(int);
+    virtual void* ReplaceModel(int);
+    virtual void* GetActivateText();
+    virtual void* CalculateDoFavor();
+    virtual void* HandleRemoveItemFromContainer();
+    virtual void* OnRemove3D();
+    virtual void* OnCheckModels();
+    virtual void* OnCopyReference();
+    virtual void* OnFinishScale();
+    virtual void* GetSpellType();
+    virtual void* SetCastingType();
+    virtual void* GetCastingType();
+    virtual void* SetDelivery();
+    virtual void* GetDelivery();
+    virtual void* IsValidDelivery();
+    virtual void* GetFixedCastDuration();
+    virtual void* GetRange();
+    virtual void* IgnoreResistance();
+    virtual void* IgnoreLOS();
+    virtual void* IsFood();
+    virtual bool GetNoAbsorb() const; // slot 114
+    virtual void* GetNoDualCastModifications();
+    virtual void* GetSkillUsageData();
+    virtual void* IsPoison();
+    virtual void* IsMedicine();
+    virtual void* AdjustCost();
+    virtual void* GetChargeTime();
+    virtual void* GetMaxEffectCount();
+    virtual void* GetAssociatedSkill();
+    virtual void* IsTwoHanded();
+    virtual void* GetChunkID();
+    virtual void* CopyMagicItemData();
+    virtual void* LoadMagicItemChunk();
+    virtual void* LoadChunkDataPostProcess();
+    virtual void* GetData(); // slot 128
+};
+
+bool SpellItem::GetNoAbsorb() const
 {
-    void* p = self->f128();
+    void* p = const_cast<SpellItem *>(this)->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 21) & 1;
 }
 }   // namespace f4m_14007d6f0
 
 // @f4 0x14007d720
+// src: PC_PDB_2019 0x14007d720
 namespace f4m_14007d720 {
-struct I {
-    virtual void* f0();
-    virtual void* f1();
-    virtual void* f2();
-    virtual void* f3();
-    virtual void* f4();
-    virtual void* f5();
-    virtual void* f6();
-    virtual void* f7();
-    virtual void* f8();
-    virtual void* f9();
-    virtual void* f10();
-    virtual void* f11();
-    virtual void* f12();
-    virtual void* f13();
-    virtual void* f14();
-    virtual void* f15();
-    virtual void* f16();
-    virtual void* f17();
-    virtual void* f18();
-    virtual void* f19();
-    virtual void* f20();
-    virtual void* f21();
-    virtual void* f22();
-    virtual void* f23();
-    virtual void* f24();
-    virtual void* f25();
-    virtual void* f26();
-    virtual void* f27();
-    virtual void* f28();
-    virtual void* f29();
-    virtual void* f30();
-    virtual void* f31();
-    virtual void* f32();
-    virtual void* f33();
-    virtual void* f34();
-    virtual void* f35();
-    virtual void* f36();
-    virtual void* f37();
-    virtual void* f38();
-    virtual void* f39();
-    virtual void* f40();
-    virtual void* f41();
-    virtual void* f42();
-    virtual void* f43();
-    virtual void* f44();
-    virtual void* f45();
-    virtual void* f46();
-    virtual void* f47();
-    virtual void* f48();
-    virtual void* f49();
-    virtual void* f50();
-    virtual void* f51();
-    virtual void* f52();
-    virtual void* f53();
-    virtual void* f54();
-    virtual void* f55();
-    virtual void* f56();
-    virtual void* f57();
-    virtual void* f58();
-    virtual void* f59();
-    virtual void* f60();
-    virtual void* f61();
-    virtual void* f62();
-    virtual void* f63();
-    virtual void* f64();
-    virtual void* f65();
-    virtual void* f66();
-    virtual void* f67();
-    virtual void* f68();
-    virtual void* f69();
-    virtual void* f70();
-    virtual void* f71();
-    virtual void* f72();
-    virtual void* f73();
-    virtual void* f74();
-    virtual void* f75();
-    virtual void* f76();
-    virtual void* f77();
-    virtual void* f78();
-    virtual void* f79();
-    virtual void* f80();
-    virtual void* f81();
-    virtual void* f82();
-    virtual void* f83();
-    virtual void* f84();
-    virtual void* f85();
-    virtual void* f86();
-    virtual void* f87();
-    virtual void* f88();
-    virtual void* f89();
-    virtual void* f90();
-    virtual void* f91();
-    virtual void* f92();
-    virtual void* f93();
-    virtual void* f94();
-    virtual void* f95();
-    virtual void* f96();
-    virtual void* f97();
-    virtual void* f98();
-    virtual void* f99();
-    virtual void* f100();
-    virtual void* f101();
-    virtual void* f102();
-    virtual void* f103();
-    virtual void* f104();
-    virtual void* f105();
-    virtual void* f106();
-    virtual void* f107();
-    virtual void* f108();
-    virtual void* f109();
-    virtual void* f110();
-    virtual void* f111();
-    virtual void* f112();
-    virtual void* f113();
-    virtual void* f114();
-    virtual void* f115();
-    virtual void* f116();
-    virtual void* f117();
-    virtual void* f118();
-    virtual void* f119();
-    virtual void* f120();
-    virtual void* f121();
-    virtual void* f122();
-    virtual void* f123();
-    virtual void* f124();
-    virtual void* f125();
-    virtual void* f126();
-    virtual void* f127();
-    virtual void* f128();
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+    virtual void* GetFormComponentType();
+    virtual void* InitializeDataComponent();
+    virtual void* ClearDataComponent();
+    virtual void* InitComponent();
+    virtual void* CopyComponent(void*, void*);
 };
 
-uint32_t FUN_14007d720(I* self)
+class TESObject : public BaseFormComponent {
+public:
+    virtual void* CopyComponent(void*);
+    virtual void* InitializeData();
+    virtual void* ClearData();
+    virtual void* Load();
+    virtual void* LoadPartial();
+    virtual void* LoadEdit();
+    virtual void* CreateDuplicateForm();
+    virtual void* AddChange();
+    virtual void* RemoveChange();
+    virtual void* FindInFileFast();
+    virtual void* CheckSaveGame();
+    virtual void* SaveGame();
+    virtual void* LoadGame();
+    virtual void* InitLoadGame();
+    virtual void* FinishLoadGame();
+    virtual void* Revert();
+    virtual void* InitItemImpl();
+    virtual void* GetRevertFile();
+    virtual void* GetDescriptionOwnerFile();
+    virtual void* GetSavedFormType();
+    virtual void* GetFormDetailedString();
+    virtual void* GetKnown();
+    virtual void* GetRandomAnim();
+    virtual void* GetPlayable();
+    virtual void* IsHeadingMarker();
+    virtual void* IsHeadtrackMarker();
+    virtual void* GetDangerous();
+    virtual void* QHasCurrents();
+    virtual void* GetObstacle();
+    virtual void* QIsLODLandObject();
+    virtual void* GetOnLocalMap();
+    virtual void* GetMustUpdate();
+    virtual void* SetOnLocalMap();
+    virtual void* GetIgnoredBySandbox();
+    virtual void* SetDelete();
+    virtual void* SetAltered();
+    virtual void* SaveObjectBound();
+    virtual void* LoadObjectBound();
+    virtual void* SavePreviewTransform();
+    virtual void* LoadPreviewTransform();
+    virtual void* IsBoundObject();
+    virtual void* IsObject();
+    virtual void* IsMagicItem();
+    virtual void* IsWater();
+    virtual void* IsReference() const;
+    virtual void* IsReference();
+    virtual void* GetRefCount();
+    virtual void* GetTextForParsedSubTag();
+    virtual void* Copy();
+    virtual void* BelongsInGroup();
+    virtual void* CreateGroupData();
+    virtual void* GetFormEditorIDLength();
+    virtual void* GetFormEditorID();
+    virtual void* SetFormEditorID();
+    virtual void* IsParentForm();
+    virtual void* IsParentFormTree();
+    virtual void* IsFormTypeChild();
+    virtual void* LoopingActivate();
+    virtual void* Activate();
+    virtual void* SetFormID();
+    virtual void* GetObjectTypeName();
+    virtual void* QAvailableInGame();
+    virtual void* GetObjectTemplate();
+    virtual void* GetPreviewTransform();
+    virtual void* GetSoundTagComponent();
+    virtual void* GetFilledSlots();
+    virtual void* GetFilledSlotsImpl();
+    virtual void* GetDesirability();
+    virtual void* IsBoundAnimObject();
+    virtual void* GetWaterType();
+    virtual void* IsAutoCalc();
+    virtual void* SetAutoCalc();
+    virtual void* Clone3D();
+    virtual void* UnClone3D();
+    virtual void* IsMarker();
+    virtual void* IsOcclusionMarker();
+    virtual void* ReplaceModel();
+    virtual void* IncRef();
+    virtual void* DecRef();
+};
+
+class SpellItem : public TESObject {
+public:
+    virtual ~SpellItem();
+    virtual void* LoadGraphics();
+    virtual void* CreateInstanceData();
+    virtual void* GetBaseInstanceData();
+    virtual void* GetAttachedMarkersVisible();
+    virtual void* SetAttachedMarkersVisible();
+    virtual void* QSupportsCountPerInstance();
+    virtual void* SetObjectVoiceType();
+    virtual void* GetObjectVoiceType();
+    virtual void* GetSoundForTag();
+    virtual void* Clone3D(int);
+    virtual void* ReplaceModel(int);
+    virtual void* GetActivateText();
+    virtual void* CalculateDoFavor();
+    virtual void* HandleRemoveItemFromContainer();
+    virtual void* OnRemove3D();
+    virtual void* OnCheckModels();
+    virtual void* OnCopyReference();
+    virtual void* OnFinishScale();
+    virtual void* GetSpellType();
+    virtual void* SetCastingType();
+    virtual void* GetCastingType();
+    virtual void* SetDelivery();
+    virtual void* GetDelivery();
+    virtual void* IsValidDelivery();
+    virtual void* GetFixedCastDuration();
+    virtual void* GetRange();
+    virtual void* IgnoreResistance();
+    virtual void* IgnoreLOS();
+    virtual void* IsFood();
+    virtual void* GetNoAbsorb();
+    virtual bool GetNoDualCastModifications() const; // slot 115
+    virtual void* GetSkillUsageData();
+    virtual void* IsPoison();
+    virtual void* IsMedicine();
+    virtual void* AdjustCost();
+    virtual void* GetChargeTime();
+    virtual void* GetMaxEffectCount();
+    virtual void* GetAssociatedSkill();
+    virtual void* IsTwoHanded();
+    virtual void* GetChunkID();
+    virtual void* CopyMagicItemData();
+    virtual void* LoadMagicItemChunk();
+    virtual void* LoadChunkDataPostProcess();
+    virtual void* GetData(); // slot 128
+};
+
+bool SpellItem::GetNoDualCastModifications() const
 {
-    void* p = self->f128();
+    void* p = const_cast<SpellItem *>(this)->GetData();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
     return (bits >> 23) & 1;
 }
 }   // namespace f4m_14007d720
 
 // @f4 0x14007d750
+// src: PC_PDB_2019 0x14007d750
 namespace f4m_14007d750 {
-// An object whose state value at +0x118 is set and then acted on (its earlier fields are not known here).
-struct StatefulObject
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	void* unk58;
-	void* unk60;
-	void* unk68;
-	void* unk70;
-	void* unk78;
-	void* unk80;
-	void* unk88;
-	void* unk90;
-	void* unk98;
-	void* unkA0;
-	void* unkA8;
-	void* unkB0;
-	void* unkB8;
-	void* unkC0;
-	void* unkC8;
-	void* unkD0;
-	void* unkD8;
-	void* unkE0;
-	void* unkE8;
-	void* unkF0;
-	void* unkF8;
-	void* unk100;
-	void* unk108;
-	void* unk110;
-	int m_state;
+namespace MagicSystem { enum CastingType : int; }
 
-	void FUN_140077820();
-	void FUN_14007d750(int a_state);
+class SpellItem
+{
+public:
+	virtual void SetCastingType(MagicSystem::CastingType aeCastingType);
+
+	char pad08[0x118 - 8];
+	int eCastingType; // SpellItem::Data::eCastingType
+
+	void MagicItem_SetCastingType(); // 0x140077820 MagicItem::SetCastingType
 };
 
-// Sets the state, then lets the object react to it.
-void StatefulObject::FUN_14007d750(int a_state)
+void SpellItem::SetCastingType(MagicSystem::CastingType aeCastingType)
 {
-	m_state = a_state;
-	FUN_140077820();
+	this->eCastingType = (int)aeCastingType;
+	MagicItem_SetCastingType();
 }
 }   // namespace f4m_14007d750
 
 // @f4 0x14007d770
+// src: PC_PDB_2019 0x14007d770
 namespace f4m_14007d770 {
-extern void FUN_140077830(void*, uint32_t);
+namespace MagicSystem { enum Delivery : int; }
 
-struct S {
-    virtual bool f0();
-    virtual bool f1();
-    virtual bool f2();
-    virtual bool f3();
-    virtual bool f4();
-    virtual bool f5();
-    virtual bool f6();
-    virtual bool f7();
-    virtual bool f8();
-    virtual bool f9();
-    virtual bool f10();
-    virtual bool f11();
-    virtual bool f12();
-    virtual bool f13();
-    virtual bool f14();
-    virtual bool f15();
-    virtual bool f16();
-    virtual bool f17();
-    virtual bool f18();
-    virtual bool f19();
-    virtual bool f20();
-    virtual bool f21();
-    virtual bool f22();
-    virtual bool f23();
-    virtual bool f24();
-    virtual bool f25();
-    virtual bool f26();
-    virtual bool f27();
-    virtual bool f28();
-    virtual bool f29();
-    virtual bool f30();
-    virtual bool f31();
-    virtual bool f32();
-    virtual bool f33();
-    virtual bool f34();
-    virtual bool f35();
-    virtual bool f36();
-    virtual bool f37();
-    virtual bool f38();
-    virtual bool f39();
-    virtual bool f40();
-    virtual bool f41();
-    virtual bool f42();
-    virtual bool f43();
-    virtual bool f44();
-    virtual bool f45();
-    virtual bool f46();
-    virtual bool f47();
-    virtual bool f48();
-    virtual bool f49();
-    virtual bool f50();
-    virtual bool f51();
-    virtual bool f52();
-    virtual bool f53();
-    virtual bool f54();
-    virtual bool f55();
-    virtual bool f56();
-    virtual bool f57();
-    virtual bool f58();
-    virtual bool f59();
-    virtual bool f60();
-    virtual bool f61();
-    virtual bool f62();
-    virtual bool f63();
-    virtual bool f64();
-    virtual bool f65();
-    virtual bool f66();
-    virtual bool f67();
-    virtual bool f68();
-    virtual bool f69();
-    virtual bool f70();
-    virtual bool f71();
-    virtual bool f72();
-    virtual bool f73();
-    virtual bool f74();
-    virtual bool f75();
-    virtual bool f76();
-    virtual bool f77();
-    virtual bool f78();
-    virtual bool f79();
-    virtual bool f80();
-    virtual bool f81();
-    virtual bool f82();
-    virtual bool f83();
-    virtual bool f84();
-    virtual bool f85();
-    virtual bool f86();
-    virtual bool f87();
-    virtual bool f88();
-    virtual bool f89();
-    virtual bool f90();
-    virtual bool f91();
-    virtual bool f92();
-    virtual bool f93();
-    virtual bool f94();
-    virtual bool f95();
-    virtual bool f96();
-    virtual bool f97();
-    virtual bool f98();
-    virtual bool f99();
-    virtual bool f100();
-    virtual bool f101();
-    virtual bool f102();
-    virtual bool f103();
-    virtual bool f104();
-    virtual bool f105();
-    virtual bool f106();
-    virtual bool f107();
-    virtual bool f108();
-    char pad[0x11c - 8];
-    uint32_t field;
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+    virtual bool GetFormComponentType();
+    virtual bool InitializeDataComponent();
+    virtual bool ClearDataComponent();
+    virtual bool InitComponent();
+    virtual bool CopyComponent(void*, void*);
 };
 
-void FUN_14007d770(S* self, uint32_t value)
+class TESObject : public BaseFormComponent {
+public:
+    virtual bool CopyComponent(void*);
+    virtual bool InitializeData();
+    virtual bool ClearData();
+    virtual bool Load();
+    virtual bool LoadPartial();
+    virtual bool LoadEdit();
+    virtual bool CreateDuplicateForm();
+    virtual bool AddChange();
+    virtual bool RemoveChange();
+    virtual bool FindInFileFast();
+    virtual bool CheckSaveGame();
+    virtual bool SaveGame();
+    virtual bool LoadGame();
+    virtual bool InitLoadGame();
+    virtual bool FinishLoadGame();
+    virtual bool Revert();
+    virtual bool InitItemImpl();
+    virtual bool GetRevertFile();
+    virtual bool GetDescriptionOwnerFile();
+    virtual bool GetSavedFormType();
+    virtual bool GetFormDetailedString();
+    virtual bool GetKnown();
+    virtual bool GetRandomAnim();
+    virtual bool GetPlayable();
+    virtual bool IsHeadingMarker();
+    virtual bool IsHeadtrackMarker();
+    virtual bool GetDangerous();
+    virtual bool QHasCurrents();
+    virtual bool GetObstacle();
+    virtual bool QIsLODLandObject();
+    virtual bool GetOnLocalMap();
+    virtual bool GetMustUpdate();
+    virtual bool SetOnLocalMap();
+    virtual bool GetIgnoredBySandbox();
+    virtual bool SetDelete();
+    virtual bool SetAltered();
+    virtual bool SaveObjectBound();
+    virtual bool LoadObjectBound();
+    virtual bool SavePreviewTransform();
+    virtual bool LoadPreviewTransform();
+    virtual bool IsBoundObject();
+    virtual bool IsObject();
+    virtual bool IsMagicItem();
+    virtual bool IsWater();
+    virtual bool IsReference() const;
+    virtual bool IsReference();
+    virtual bool GetRefCount();
+    virtual bool GetTextForParsedSubTag();
+    virtual bool Copy();
+    virtual bool BelongsInGroup();
+    virtual bool CreateGroupData();
+    virtual bool GetFormEditorIDLength();
+    virtual bool GetFormEditorID();
+    virtual bool SetFormEditorID();
+    virtual bool IsParentForm();
+    virtual bool IsParentFormTree();
+    virtual bool IsFormTypeChild();
+    virtual bool LoopingActivate();
+    virtual bool Activate();
+    virtual bool SetFormID();
+    virtual bool GetObjectTypeName();
+    virtual bool QAvailableInGame();
+    virtual bool GetObjectTemplate();
+    virtual bool GetPreviewTransform();
+    virtual bool GetSoundTagComponent();
+    virtual bool GetFilledSlots();
+    virtual bool GetFilledSlotsImpl();
+    virtual bool GetDesirability();
+    virtual bool IsBoundAnimObject();
+    virtual bool GetWaterType();
+    virtual bool IsAutoCalc();
+    virtual bool SetAutoCalc();
+    virtual bool Clone3D();
+    virtual bool UnClone3D();
+    virtual bool IsMarker();
+    virtual bool IsOcclusionMarker();
+    virtual bool ReplaceModel();
+    virtual bool IncRef();
+    virtual bool DecRef();
+};
+
+class MagicItem : public TESObject {
+public:
+    virtual ~MagicItem();
+    virtual bool LoadGraphics();
+    virtual bool CreateInstanceData();
+    virtual bool GetBaseInstanceData();
+    virtual bool GetAttachedMarkersVisible();
+    virtual bool SetAttachedMarkersVisible();
+    virtual bool QSupportsCountPerInstance();
+    virtual bool SetObjectVoiceType();
+    virtual bool GetObjectVoiceType();
+    virtual bool GetSoundForTag();
+    virtual bool Clone3D(int);
+    virtual bool ReplaceModel(int);
+    virtual bool GetActivateText();
+    virtual bool CalculateDoFavor();
+    virtual bool HandleRemoveItemFromContainer();
+    virtual bool OnRemove3D();
+    virtual bool OnCheckModels();
+    virtual bool OnCopyReference();
+    virtual bool OnFinishScale();
+    virtual bool GetSpellType();
+    virtual bool SetCastingType();
+    virtual bool GetCastingType();
+    virtual void SetDelivery(MagicSystem::Delivery aeDelivery); // slot 106, 0x140077830
+    virtual bool GetDelivery();
+    virtual bool IsValidDelivery(); // slot 108
+};
+
+class SpellItem : public MagicItem {
+public:
+    struct Data {
+        char pad00[0x14];
+        MagicSystem::Delivery eDelivery;
+    };
+
+    virtual ~SpellItem();
+    virtual void SetDelivery(MagicSystem::Delivery aeDelivery); // slot 106
+    char pad08[0x108 - 8];
+    Data data;
+};
+
+void SpellItem::SetDelivery(MagicSystem::Delivery aeDelivery)
 {
-    if (self->f108()) {
-        self->field = value;
-        FUN_140077830(self, value);
+    if (this->IsValidDelivery()) {
+        this->data.eDelivery = aeDelivery;
+        MagicItem::SetDelivery(aeDelivery);
     }
 }
 }   // namespace f4m_14007d770
@@ -1788,37 +1969,95 @@ float SpellItem::GetChargeTime() const
 }   // namespace f4m_14007d990
 
 // @f4 0x14007dae0
+// src: PC_PDB_2019 0x14007dae0
 namespace f4m_14007dae0 {
-struct Obj {
-    char m_pad_0x0[0x124];
-    float m_value;
+class SpellItem {
+public:
+    class Data {
+    public:
+        char pad00[0x1c];
+        float fRange;
+    };
+
+    virtual float GetRange() const;
+
+    char pad08[0x108 - 8];
+    Data data;
 };
 
-float FUN_14007dae0(Obj* self) { return self->m_value; }
+float SpellItem::GetRange() const { return this->data.fRange; }
 }   // namespace f4m_14007dae0
 
 // @f4 0x14007daf0
 namespace f4m_14007daf0 {
-struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
-bool FUN_14007daf0(char* self)
+class BGSEquipSlot
 {
-    void* o = (char*)self + 0xd0;
-    VT* vt = *(VT**)o;
-    void* r = vt->fn(o, 0);
-    return r && (*(uint8_t*)((char*)r + 0x38) & 1);
+public:
+	char pad00[0x38];
+	unsigned int uiFlags;
+};
+
+class BGSEquipType
+{
+public:
+	virtual ~BGSEquipType();
+	virtual void* GetFormComponentType();
+	virtual void* InitializeDataComponent();
+	virtual void* ClearDataComponent();
+	virtual void* InitComponent();
+	virtual void* CopyComponent(void*);
+	virtual void* CopyComponent(void*, void*);
+	virtual BGSEquipSlot* GetEquipSlot(unsigned int);
+};
+
+class SpellItem
+{
+public:
+	virtual bool IsTwoHanded() const;
+
+	char pad08[0xD0 - 8];
+	BGSEquipType equipType;
+};
+
+// src: PC_PDB_2019 0x14007daf0
+bool SpellItem::IsTwoHanded() const
+{
+	BGSEquipSlot* pslot = ((BGSEquipType*)((char*)this + 0xD0))->GetEquipSlot(0);
+	return pslot && (*(unsigned char*)((char*)pslot + 0x38) & 1);
 }
-}   // namespace f4m_14007daf0
+} // namespace f4m_14007daf0
 
 // @f4 0x14007db30
 namespace f4m_14007db30 {
-extern "C" void FUN_14007e450(void* a, void* b);
-struct SDB30 { char pad[0x108]; };
-
-void FUN_14007db30(void* a, SDB30* b)
+class TESFile;
+class SpellItem
 {
-    FUN_14007e450(b, (char*)a + 0x108);
+public:
+	struct Data
+	{
+		char pad[0x28];
+	};
+
+	char pad08[0x108 - 8];
+	Data data;
+
+protected:
+	virtual void InitFromChunk(TESFile* apFile);
+};
+
+class TESFile
+{
+public:
+	template<class T>
+	bool GetChunkDataStructStream(T& aStruct);
+};
+
+// src: PC_PDB_2019 0x14007db30
+void SpellItem::InitFromChunk(TESFile* apFile)
+{
+	apFile->GetChunkDataStructStream(data);
 }
-}   // namespace f4m_14007db30
+} // namespace f4m_14007db30
 
 // @f4 0x14007db50
 namespace f4m_14007db50 {
@@ -1942,38 +2181,92 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
 
 // @f4 0x14007dc00
 namespace f4m_14007dc00 {
-struct SDC00 { char pad[0x128]; void* field; };
-struct DDC00 { char pad[0x2b0]; uint16_t code; };
-
-void FUN_14007dc00(SDC00* a, DDC00* b)
+class BGSPerk;
+class TESFile
 {
-    if (b->code < 0x22) a->field = 0;
+public:
+	char pad00[0x2B0];
+	unsigned short unk2B0;
+};
+
+class SpellItem
+{
+public:
+	struct Data
+	{
+		char pad00[0x20];
+		BGSPerk* pCastingPerk;
+	};
+
+	char pad08[0x108 - 8];
+	Data data;
+
+protected:
+	virtual void LoadChunkDataPostProcess(TESFile* apFile);
+};
+
+// src: PC_PDB_2019 0x14007dc00
+void SpellItem::LoadChunkDataPostProcess(TESFile* apFile)
+{
+	if (apFile->unk2B0 < 0x22)
+		data.pCastingPerk = 0;
 }
-}   // namespace f4m_14007dc00
+} // namespace f4m_14007dc00
 
 // @f4 0x14007dc20
 namespace f4m_14007dc20 {
-struct SDC20 {
-    char pad0[0x1a];
-    unsigned char tag;
-    char pad1[0xed];
-    int f108, f10c, f110, f114, f118, f11c, f120, f124;
-    void* p128;
+namespace MagicSystem {
+    enum SpellType : int;
+    enum CastingType : int;
+    enum Delivery : int;
+}
+class BGSPerk;
+
+class MagicItem
+{
 };
 
-void FUN_14007dc20(SDC20* dst, SDC20* src)
+class SpellItem
 {
+public:
+    struct Data
+    {
+        int iCostOverride;                  // 0x00
+        unsigned int iFlags;                // 0x04
+        MagicSystem::SpellType eSpellType;  // 0x08
+        float fChargeTime;                  // 0x0c
+        MagicSystem::CastingType eCastingType; // 0x10
+        MagicSystem::Delivery eDelivery;    // 0x14
+        float fCastDuration;                // 0x18
+        float fRange;                       // 0x1c
+        BGSPerk* pCastingPerk;              // 0x20
+    };
+
+protected:
+    virtual void CopyMagicItemData(MagicItem* apCopy);
+
+public:
+    char pad08[0x12];
+    unsigned char tag;          // 0x1a
+    char pad1b[0xed];
+    Data data;                  // 0x108
+};
+
+// src: PC_PDB_2019 0x14007dc20
+void SpellItem::CopyMagicItemData(MagicItem* apCopy)
+{
+    SpellItem* src = (SpellItem*)apCopy;
     if (!src) return;
-    if (src->tag != dst->tag) return;
-    dst->f108 = src->f108;
-    dst->f10c = src->f10c;
-    dst->f110 = src->f110;
-    dst->f118 = src->f118;
-    dst->f114 = src->f114;
-    dst->f11c = src->f11c;
-    dst->f120 = src->f120;
-    dst->f124 = src->f124;
-    dst->p128 = src->p128;
+    if (src->tag != this->tag) return;
+    this->data.iCostOverride = src->data.iCostOverride;
+    this->data.iFlags = src->data.iFlags;
+    this->data.eSpellType = src->data.eSpellType;
+    this->data.eCastingType = src->data.eCastingType;
+    this->data.fChargeTime = src->data.fChargeTime;
+    this->data.eDelivery = src->data.eDelivery;
+    this->data.fCastDuration = src->data.fCastDuration;
+    this->data.fRange = src->data.fRange;
+    this->data.pCastingPerk = src->data.pCastingPerk;
 }
 }   // namespace f4m_14007dc20
 

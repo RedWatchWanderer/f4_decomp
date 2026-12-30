@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_String.h"
 
 // @f4 0x142126050
 namespace f4m_142126050 {
@@ -362,14 +363,17 @@ bool Scaleform::String::HasExtension(const char* path)
 }   // namespace f4m_142126270
 
 // @f4 0x1421262f0
-namespace f4m_1421262f0 {
-void* FUN_1421263c0();
-
-bool FUN_1421262f0()
-{
-    return (FUN_1421263c0() != 0);
+namespace Scaleform {
+const char* ScanPathProtocol(const char* url);
 }
-}   // namespace f4m_1421262f0
+
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421262f0
+bool String::HasProtocol(const char* path)
+{
+    return (ScanPathProtocol(path) != NULL);
+}
+}
 
 // @f4 0x142126310
 namespace f4m_142126310 {

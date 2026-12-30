@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ImageSpaceEffectBlurCS.h"
 
 
 // @f4 0x1428d3130
@@ -212,54 +213,39 @@ void* FUN_1428d36e0(void* apArg1, int apArg2)
 }   // namespace f4m_1428d36e0
 
 // @f4 0x1428d3740
-namespace f4m_1428d3740 {
-struct Obj {
-    char m_pad_0x0[0xbc];
-    int m_value;
-};
-
-void FUN_1428d3740(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1428d3740
+// src: PC_PDB_2019 0x1428d3740
+void ImageSpaceEffectBlurCS::SetBlurHeight(int aiHeight)
+{
+    iBlurHeight = aiHeight;
+}
 
 // @f4 0x1428d3750
-namespace f4m_1428d3750 {
-struct Obj {
-    char m_pad_0x0[0xb8];
-    int m_value;
-};
-
-void FUN_1428d3750(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1428d3750
+// src: PC_PDB_2019 0x1428d3750
+void ImageSpaceEffectBlurCS::SetBlurWidth(int aiWidth)
+{
+    iBlurWidth = aiWidth;
+}
 
 // @f4 0x1428d3760
-namespace f4m_1428d3760 {
-struct Obj {
-    char m_pad_0x0[0xb4];
-    unsigned char m_value;
-};
-
-void FUN_1428d3760(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1428d3760
+// src: PC_PDB_2019 0x1428d3760
+void ImageSpaceEffectBlurCS::SetBrightPass(bool abBrightPass)
+{
+    bBrightPass = abBrightPass;
+}
 
 // @f4 0x1428d3770
-namespace f4m_1428d3770 {
-struct Obj {
-    char m_pad_0x0[0xb5];
-    unsigned char m_value;
-};
-
-void FUN_1428d3770(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1428d3770
+// src: PC_PDB_2019 0x1428d3770
+void ImageSpaceEffectBlurCS::SetHDRPass(bool abHDRPass)
+{
+    bHDRPass = abHDRPass;
+}
 
 // @f4 0x1428d3780
-namespace f4m_1428d3780 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    int m_value;
-};
-
-void FUN_1428d3780(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1428d3780
+// src: PC_PDB_2019 0x1428d3780
+void ImageSpaceEffectBlurCS::SetRadius(int aiRadius)
+{
+    iRadius = aiRadius;
+}
 
 // @f4 0x1428d3790
 namespace f4m_1428d3790 {

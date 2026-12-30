@@ -9,18 +9,26 @@
 
 // @f4 0x140fb80c0
 namespace f4m_140fb80c0 {
-// Reasoned: sets mode 8 in the flags at 0x260 (clearing bits 0, 1, 4 and 5).
-struct FUN_140fb80c0_Object
+class Projectile
 {
-    void FUN_140fb80c0();
+public:
+    virtual ~Projectile();
 
-    uint8_t  unk000[0x260];
-    volatile uint64_t flags; // 0x260, updated by other threads
+    char pad08[0x258];
+    volatile unsigned __int64 uiFlags;
 };
 
-void FUN_140fb80c0_Object::FUN_140fb80c0()
+class FlameProjectile : public Projectile
 {
-    flags = (flags & ~(uint64_t)0x33) | 8;
+protected:
+    virtual void Handle3DLoaded();
+};
+
+// src: PC_PDB_2019 0x140fb80c0
+// Sets bit 3 and clears bits 0, 1, 4 and 5 in uiFlags.
+void FlameProjectile::Handle3DLoaded()
+{
+    uiFlags = (uiFlags & ~(uint64_t)0x33) | 8;
 }
 }   // namespace f4m_140fb80c0
 
@@ -32,114 +40,153 @@ public:
     virtual ~FlameHandleRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct FlameShooterReference {
-    uint8_t unk00[0x20];
+class TESObjectREFR {
+public:
+    uint8_t pad00[0x20];
     FlameHandleRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct FlameShooterPointer {
-    FlameShooterReference* object;
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
 
-    FlameShooterPointer() : object(0) {}
-    ~FlameShooterPointer()
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
     {
-        if (object) {
-            FlameHandleRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            FlameHandleRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
     }
 };
 
-// src: modding community (ObjectRefHandle: a 32-bit handle to a reference)
-struct FlameRefHandle {
-    uint32_t value;
-
-    FlameRefHandle(const FlameRefHandle& other) : value(other.value) {}
+template <unsigned int T1, unsigned int T2>
+class BSUntypedPointerHandle {
+public:
+    uint32_t iBits;
 };
 
-extern FlameShooterReference* DAT_1459d6fd0;  // the player's reference
-
-bool FUN_14000ac90(const FlameRefHandle& handle, FlameShooterPointer& reference) throw();  // LookupREFRByHandle
-
-// src: reasoned layout from this function: a global holding two projectiles while its mode (+0x40) is 1
-struct FlameProjectileTracker {
-    uint8_t unk00[0x40];
-    int mode;           // 40
-    uint8_t unk44[0x14];
-    void* projectileA;  // 58
-    void* projectileB;  // 60
-};
-
-extern FlameProjectileTracker* DAT_1458e2a30;
-
-// src: RTTI (.?AVFlameProjectile@@, a Projectile); fields from this function
-struct FlameProjectileView {
-    uint8_t unk000[0x1a8];
-    FlameRefHandle shooter;  // 1A8
-};
-
-// src: RTTI (slot 233 of FlameProjectile's vtable); the function's name is not known. True when the tracker holds
-// this projectile (in mode 1) and the projectile's shooter is the player.
-bool FUN_140fb80e0(FlameProjectileView* projectile)
-{
-    bool result = false;
-    FlameProjectileTracker* tracker = DAT_1458e2a30;
-    if (tracker->mode == 1 && (projectile == tracker->projectileA || projectile == tracker->projectileB)) {
-        FlameShooterPointer shooter;
-        FUN_14000ac90(FlameRefHandle(projectile->shooter), shooter);
-        result = shooter.object && shooter.object == DAT_1459d6fd0;
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle(const BSPointerHandle& other)
+    {
+        this->iBits = other.iBits;
     }
-    return result;
+};
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut) throw();
+};
+
+extern TESObjectREFR* DAT_1459d6fd0;  // the player's reference
+
+class Projectile;
+
+struct VATS {
+    enum VATS_MODE_ENUM : int;
+
+    uint8_t pad00[0x40];
+    VATS_MODE_ENUM eMode;                     // 40
+    uint8_t pad44[0x14];
+    NiPointer<Projectile> spFirstProjectile;  // 58
+    NiPointer<Projectile> spLastProjectile;   // 60
+};
+
+extern VATS* DAT_1458e2a30;
+
+class Projectile {
+public:
+    virtual void v000();
+
+    uint8_t pad008[0x1a0];
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter;  // 1A8
+};
+
+class FlameProjectile : public Projectile {
+protected:
+    virtual bool ShouldUseDesiredTarget();
+};
+
+// True when VATS holds this projectile (in mode 1) and the projectile's shooter is the player.
+// src: PC_PDB_2019 0x140fb80e0
+bool FlameProjectile::ShouldUseDesiredTarget()
+{
+    bool bret = false;
+    VATS* pinstanceS = DAT_1458e2a30;
+    if (pinstanceS->eMode == 1 && (this == pinstanceS->spFirstProjectile.m_pObject || this == pinstanceS->spLastProjectile.m_pObject)) {
+        NiPointer<TESObjectREFR> spshooter;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>(hShooter), spshooter);
+        bret = spshooter.m_pObject && spshooter.m_pObject == DAT_1459d6fd0;
+    }
+    return bret;
 }
 }   // namespace f4m_140fb80e0
 
 // @f4 0x140fb8180
 namespace f4m_140fb8180 {
-// src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct FlameProjectileSaveBuffer {
-    void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+struct BGSSaveLoadBuffer {
+    char* pBuffer;  // 00
 };
 
-void FUN_140d0a110(FlameProjectileSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
+class BGSSaveGameBuffer {
+public:
+    void* vtable;               // 00
+    BGSSaveLoadBuffer Buffer;   // 08
+    uint32_t iBufferSize;       // 10
+    uint32_t iBufferPosition;   // 14
 
-// src: reasoned name: appends one value to the buffer, growing it first when needed
-template <class T>
-inline void FlameProjectileWrite(FlameProjectileSaveBuffer* buffer, T value)
-{
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
-        FUN_140d0a110(buffer, size);
+    template <class T>
+    inline void SaveSimpleData(T value)
+    {
+        uint32_t size = iBufferPosition + sizeof(T);
+        if (size > iBufferSize) {
+            ExpandBuffer(size);
+        }
+        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = value;
+        iBufferPosition = size;
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
-}
 
-// src: RTTI (.?AVFlameProjectile@@, a Projectile); fields from this function
-struct FlameProjectileSaveView {
-    uint8_t unk000[0x270];
-    float unk270;  // 270
-    float unk274;  // 274
+protected:
+    void ExpandBuffer(unsigned int auiMinSize);
 };
 
-void FUN_140fcd580(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer);  // the base projectile's save
+class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-// src: RTTI (slot 17 of FlameProjectile's vtable); the function's name is not known. Saves the base projectile, then
-// its two floats at +0x270 and +0x274.
-void FUN_140fb8180(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer)
+class Projectile {
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    uint8_t pad008[0x268];
+};
+
+class FlameProjectile : public Projectile {
+protected:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    float fExpirationTimer;  // 270
+    float fConeAngle;        // 274
+};
+
+// src: PC_PDB_2019 0x140fb8180
+void FlameProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    FUN_140fcd580(projectile, buffer);
-    FlameProjectileWrite(buffer, projectile->unk270);
-    FlameProjectileWrite(buffer, projectile->unk274);
+    Projectile::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveSimpleData(fExpirationTimer);
+    apSaveGameBuffer->SaveSimpleData(fConeAngle);
 }
 }   // namespace f4m_140fb8180
 
@@ -148,60 +195,80 @@ namespace f4m_140fb8210 {
 // Loads a flame projectile from a save: the projectile's own state, then its expiration timer and cone angle.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types.
-class BGSLoadFormBuffer
-{
+class BGSLoadGameBuffer {
 public:
-    void FUN_140d06e20(void* data, uint32_t size, uint32_t elementSize);
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-// src: RTTI (Projectile)
-class Projectile
-{
-public:
-    void FUN_140fcdaa0(BGSLoadFormBuffer* buffer);   // Projectile::LoadGame, the base class's own
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
-    unsigned char unknown000[0x270];
+class Projectile {
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    unsigned char pad008[0x268];
 };
 
-// src: RTTI (FlameProjectile); fields after CommonLibF4 Projectiles.h.
-class FlameProjectile : public Projectile
-{
-public:
-    void FUN_140fb8210(BGSLoadFormBuffer* buffer);
+class FlameProjectile : public Projectile {
+protected:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    float expirationTimer;
-    float coneAngle;
+    float fExpirationTimer;  // 270
+    float fConeAngle;        // 274
 };
 
-void FlameProjectile::FUN_140fb8210(BGSLoadFormBuffer* buffer)
+// src: PC_PDB_2019 0x140fb8210
+void FlameProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FUN_140fcdaa0(buffer);
-    buffer->FUN_140d06e20(&expirationTimer, sizeof(expirationTimer), sizeof(expirationTimer));
-    buffer->FUN_140d06e20(&coneAngle, sizeof(coneAngle), sizeof(coneAngle));
+    Projectile::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&fExpirationTimer, sizeof(fExpirationTimer), sizeof(fExpirationTimer));
+    apLoadGameBuffer->LoadDataEndian(&fConeAngle, sizeof(fConeAngle), sizeof(fConeAngle));
 }
 }   // namespace f4m_140fb8210
 
 // @f4 0x140fb8270
 namespace f4m_140fb8270 {
-void FUN_140fcdf10();
+class BGSLoadFormBuffer;
 
-void FUN_140fb8270(void)
+class Projectile
 {
-    FUN_140fcdf10();
-    return;
+public:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class FlameProjectile : public Projectile
+{
+protected:
+    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fb8270
+void FlameProjectile::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::InitLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fb8270
 
 // @f4 0x140fb8280
 namespace f4m_140fb8280 {
-void FUN_140fcdf70();
+class BGSLoadFormBuffer;
 
-void FUN_140fb8280(void)
+class Projectile
 {
-    FUN_140fcdf70();
-    return;
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class FlameProjectile : public Projectile
+{
+protected:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140fb8280
+void FlameProjectile::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile::FinishLoadGame(apLoadGameBuffer);
 }
 }   // namespace f4m_140fb8280
 
@@ -213,31 +280,29 @@ namespace f4m_140fb8290 {
 
 class BGSLoadFormBuffer;
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (Projectile)
 class Projectile
 {
 public:
-    void FUN_140fce030(BGSLoadFormBuffer* buffer);   // Projectile::Revert, the base class's own
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    unsigned char unknown000[0x270];
+    char pad08[0x268];
 };
 
-// src: RTTI (FlameProjectile); fields after CommonLibF4 Projectiles.h.
 class FlameProjectile : public Projectile
 {
-public:
-    void FUN_140fb8290(BGSLoadFormBuffer* buffer);
+protected:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    float expirationTimer;
-    float coneAngle;
+    float fExpirationTimer;
+    float fConeAngle;
 };
 
-void FlameProjectile::FUN_140fb8290(BGSLoadFormBuffer* buffer)
+// src: PC_PDB_2019 0x140fb8290
+void FlameProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    Projectile::FUN_140fce030(buffer);
-    expirationTimer = 0.0f;
-    coneAngle = 0.0f;
+    Projectile::Revert(apLoadGameBuffer);
+    fExpirationTimer = 0.0f;
+    fConeAngle = 0.0f;
 }
 }   // namespace f4m_140fb8290
 
@@ -594,22 +659,44 @@ bool FUN_140fb8710(void* context, ManagedObject* const& object)
 
 // @f4 0x140fb8cb0
 namespace f4m_140fb8cb0 {
-struct Object;
+class BGSDecalGroup {
+public:
+    ~BGSDecalGroup() throw();
+    void RemoveAllDecals() throw();
+};
 
-struct Object
-{
-	void** pVtable;
-	char pad08[0x18];
-	void** pVtable20;
-	char pad28[0x8];
-	void** pVtable30;
-	void** pVtable38;
-	void** pVtable40;
-	void** pVtable48;
-	void** pVtable50;
-	void** pVtable58;
-	char pad60[0x210];
-	unsigned __int64 u270;
+class MemoryManager {
+    friend class GrenadeProjectile;
+
+public:
+    char bInitialized;
+    void Deallocate(void* apMem, bool abAlignmentRequired) throw();
+
+protected:
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
+};
+
+class Projectile {
+public:
+    virtual ~Projectile() throw();
+
+    char pad08[0x18];
+    void** pVtable20;
+    char pad28[0x8];
+    void** pVtable30;
+    void** pVtable38;
+    void** pVtable40;
+    void** pVtable48;
+    void** pVtable50;
+    void** pVtable58;
+    char pad60[0x210];
+};
+
+class GrenadeProjectile : public Projectile {
+public:
+    virtual ~GrenadeProjectile() throw();
+
+    BGSDecalGroup* pDecalGroup;  // 270
 };
 
 extern unsigned int DAT_1438cce00;
@@ -622,45 +709,43 @@ extern void* DAT_142d56558[];
 extern void* DAT_142d56578[];
 extern void* DAT_142d56650[];
 extern void* DAT_142d56678[];
-void FUN_140183860(unsigned __int64);
-void FUN_1400abb50(unsigned __int64);
-void FUN_141b0f450(void*, void*);
-void FUN_140fc9df0(Object*);
 
-void FUN_140fb8cb0(Object* apThis)
+// src: PC_PDB_2019 0x140fb8cb0
+GrenadeProjectile::~GrenadeProjectile() throw()
 {
-	apThis->pVtable = DAT_142d55db8;
-	apThis->pVtable20 = DAT_142d56510;
-	apThis->pVtable30 = DAT_142d56528;
-	apThis->pVtable38 = DAT_142d56540;
-	apThis->pVtable40 = DAT_142d56558;
-	apThis->pVtable48 = DAT_142d56578;
-	apThis->pVtable50 = DAT_142d56650;
-	apThis->pVtable58 = DAT_142d56678;
-	unsigned __int64 v0 = apThis->u270;
-	if (v0)
-	{
-	FUN_140183860(v0);
-	}
-	unsigned __int64 v1 = apThis->u270;
-	if (v1)
-	{
-	FUN_1400abb50(v1);
-	if (DAT_1438cce00 != 2)
-	{
-	FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	DAT_1438cc980.Deallocate((void*)v1, false);
-	}
-	FUN_140fc9df0(apThis);
+    *reinterpret_cast<void***>(this) = DAT_142d55db8;
+    pVtable20 = DAT_142d56510;
+    pVtable30 = DAT_142d56528;
+    pVtable38 = DAT_142d56540;
+    pVtable40 = DAT_142d56558;
+    pVtable48 = DAT_142d56578;
+    pVtable50 = DAT_142d56650;
+    pVtable58 = DAT_142d56678;
+    BGSDecalGroup* v0 = pDecalGroup;
+    if (v0) {
+        v0->RemoveAllDecals();
+    }
+    BGSDecalGroup* v1 = pDecalGroup;
+    if (v1) {
+        v1->~BGSDecalGroup();
+        if (DAT_1438cce00 != 2) {
+            MemoryManager::UpdateInitState(&DAT_1438cc980.bInitialized, &DAT_1438cce00);
+        }
+        DAT_1438cc980.Deallocate(v1, false);
+    }
 }
 }   // namespace f4m_140fb8cb0
 
 // @f4 0x140fb8fd0
 namespace f4m_140fb8fd0 {
-class GrenadeProjectile;
+class GrenadeProjectile
+{
+public:
+    virtual bool IsGrenadeProjectile() const;
+};
 
-bool FUN_140fb8fd0(const GrenadeProjectile*)
+// src: PC_PDB_2019 0x140fb8fd0
+bool GrenadeProjectile::IsGrenadeProjectile() const
 {
     return true;
 }
@@ -668,23 +753,38 @@ bool FUN_140fb8fd0(const GrenadeProjectile*)
 
 // @f4 0x140fb8fe0
 namespace f4m_140fb8fe0 {
-// src: RTTI -- GrenadeProjectile, virtual function slot 205.
-// Broadcasts the projectile's "third person" state flag to the global event source.
-extern "C" {
-extern void* DAT_145ac64f0;   // event source global (loaded by value)
-void FUN_140d5f820(void* source, void* target, bool flag);
-}
-
-struct GrenadeStateFlags {
-    unsigned __int64 low : 9;
-    unsigned __int64 inThirdPerson : 1;   // +0x260, bit 9
-    unsigned __int64 rest : 54;
+class TESObjectREFR
+{
+public:
+    virtual ~TESObjectREFR();
 };
 
-void FUN_140fb8fe0(void* self)
+class TaskQueueInterface
 {
-    GrenadeStateFlags* flags = (GrenadeStateFlags*)((char*)self + 0x260);
-    bool flag = ~flags->inThirdPerson & 1;
-    FUN_140d5f820(DAT_145ac64f0, self, flag);
+public:
+    void QueueSetLightState(TESObjectREFR& arRef, bool abValue);
+};
+
+extern "C" TaskQueueInterface* DAT_145ac64f0;
+
+class Projectile : public TESObjectREFR
+{
+public:
+    char pad08[0x258];
+    unsigned __int64 uiFlags;
+};
+
+class GrenadeProjectile : public Projectile
+{
+public:
+    virtual void Process3D();
+};
+
+// src: PC_PDB_2019 0x140fb8fe0
+// Queues a light state update based on bit 9 of uiFlags.
+void GrenadeProjectile::Process3D()
+{
+    bool abValue = (~(uiFlags >> 9) & 1) != 0;
+    DAT_145ac64f0->QueueSetLightState(*this, abValue);
 }
 }   // namespace f4m_140fb8fe0

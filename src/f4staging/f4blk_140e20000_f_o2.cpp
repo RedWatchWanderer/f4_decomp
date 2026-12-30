@@ -177,10 +177,19 @@ void FUN_140e2f1a0(void*, void* object, void* object2, void* object3)
 
 // @f4 0x140e2fb20
 namespace f4m_140e2fb20 {
-void FUN_140e2a800(void*, void*, int);
+class Actor;
 
-void FUN_140e2fb20(void* apArg1, void* apArg2)
+class AIProcess
 {
-    FUN_140e2a800(apArg1, apArg2, 1);
+public:
+    void AddToProcedureIndexRunning(Actor* apActor, int ainumb);
+private:
+    void ProcessLand_Low(Actor* apActor);
+};
+
+// src: PC_PDB_2019 0x140e2fb20
+void AIProcess::ProcessLand_Low(Actor* apActor)
+{
+    AddToProcedureIndexRunning(apActor, 1);
 }
 }   // namespace f4m_140e2fb20

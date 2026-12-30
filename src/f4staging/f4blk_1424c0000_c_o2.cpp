@@ -2,10 +2,19 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSPathSmootherPOVSearch.h"
 
 // @f4 0x1424cc000
 namespace f4m_1424cc000 {
-float FUN_1424cc000()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetMovementPitch() const;   // slot 15 in the game
+};
+
+// src: PC_PDB_2019 0x1424cc000
+float NullMovementState::DoGetMovementPitch() const
 {
     return 0.0f;
 }
@@ -13,7 +22,15 @@ float FUN_1424cc000()
 
 // @f4 0x1424cc010
 namespace f4m_1424cc010 {
-float FUN_1424cc010()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetLookingHeight() const;   // slot 16 in the game
+};
+
+// src: PC_PDB_2019 0x1424cc010
+float NullMovementState::DoGetLookingHeight() const
 {
     return 0.0f;
 }
@@ -21,8 +38,15 @@ float FUN_1424cc010()
 
 // @f4 0x1424cc020
 namespace f4m_1424cc020 {
-// Always returns zero.
-float FUN_1424cc020()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetPathingRadius() const;   // slot 17 in the game
+};
+
+// src: PC_PDB_2019 0x1424cc020
+float NullMovementState::DoGetPathingRadius() const
 {
     return 0.0f;
 }
@@ -30,9 +54,20 @@ float FUN_1424cc020()
 
 // @f4 0x1424cc030
 namespace f4m_1424cc030 {
-class NullMovementState;
+template <class T, class U>
+class BSTSmartPointer;
+struct BSTSmartPointerIntrusiveRefCount;
+class IMovementParameters;
 
-bool FUN_1424cc030(const NullMovementState*)
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoMakeDefaultMovementParameters(BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount>&) const;   // slot 18 in the game
+};
+
+// src: PC_PDB_2019 0x1424cc030
+bool NullMovementState::DoMakeDefaultMovementParameters(BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount>&) const
 {
     return false;
 }
@@ -76,7 +111,15 @@ void* FUN_1424cc040()
 
 // @f4 0x1424cc0e0
 namespace f4m_1424cc0e0 {
-float FUN_1424cc0e0()
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual float DoGetFlightAngleGain() const;   // slot 20 in the game
+};
+
+// src: PC_PDB_2019 0x1424cc0e0
+float NullMovementState::DoGetFlightAngleGain() const
 {
     return 0.0f;
 }
@@ -84,19 +127,36 @@ float FUN_1424cc0e0()
 
 // @f4 0x1424cc0f0
 namespace f4m_1424cc0f0 {
-class NullMovementState;
-
-int FUN_1424cc0f0(const NullMovementState*)
+struct IMovementState
 {
-    return 0;
+    enum CHARACTER_STATE { CS_ON_GROUND, CS_JUMPING, CS_IN_AIR, CS_CLIMBING, CS_FLYING, CS_SWIMMING, CS_FLOATING };
+};
+
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual IMovementState::CHARACTER_STATE DoGetCharacterState() const;   // slot 21 in the game
+};
+
+// src: PC_PDB_2019 0x1424cc0f0
+IMovementState::CHARACTER_STATE NullMovementState::DoGetCharacterState() const
+{
+    return IMovementState::CS_ON_GROUND;
 }
 }   // namespace f4m_1424cc0f0
 
 // @f4 0x1424cc100
 namespace f4m_1424cc100 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoGetUseVelocityObstacles() const;   // slot 22 in the game
+};
 
-bool FUN_1424cc100(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cc100
+bool NullMovementState::DoGetUseVelocityObstacles() const
 {
     return false;
 }
@@ -104,9 +164,15 @@ bool FUN_1424cc100(const NullMovementState*)
 
 // @f4 0x1424cc110
 namespace f4m_1424cc110 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual unsigned int DoGetCollisionFilter() const;   // slot 23 in the game
+};
 
-int FUN_1424cc110(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cc110
+unsigned int NullMovementState::DoGetCollisionFilter() const
 {
     return 0;
 }
@@ -114,9 +180,15 @@ int FUN_1424cc110(const NullMovementState*)
 
 // @f4 0x1424cc120
 namespace f4m_1424cc120 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoCanRotate() const;   // slot 24 in the game
+};
 
-bool FUN_1424cc120(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cc120
+bool NullMovementState::DoCanRotate() const
 {
     return false;
 }
@@ -124,9 +196,20 @@ bool FUN_1424cc120(const NullMovementState*)
 
 // @f4 0x1424cc130
 namespace f4m_1424cc130 {
-class NullMovementState;
+template <class T, class U>
+class BSTSmartPointer;
+class BSPathingRequest;
+struct BSTSmartPointerIntrusiveRefCount;
 
-bool FUN_1424cc130(const NullMovementState*)
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoUpdatePathingRequest(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&) const;   // slot 25 in the game
+};
+
+// src: PC_PDB_2019 0x1424cc130
+bool NullMovementState::DoUpdatePathingRequest(BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> const&) const
 {
     return false;
 }
@@ -149,9 +232,15 @@ void NullMovementState::DoGetFaceTargetSource(NiPoint3& location, NiPoint3& orie
 
 // @f4 0x1424cc150
 namespace f4m_1424cc150 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoGetFaceTargetAllowRoll() const;   // slot 27 in the game
+};
 
-bool FUN_1424cc150(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cc150
+bool NullMovementState::DoGetFaceTargetAllowRoll() const
 {
     return false;
 }
@@ -159,9 +248,15 @@ bool FUN_1424cc150(const NullMovementState*)
 
 // @f4 0x1424cc160
 namespace f4m_1424cc160 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoShouldDecelerateToStop(float, float&) const;   // slot 28 in the game
+};
 
-bool FUN_1424cc160(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cc160
+bool NullMovementState::DoShouldDecelerateToStop(float, float&) const
 {
     return true;
 }
@@ -199,9 +294,15 @@ void NullMovementState::DoGetLookingLocation(NiPoint3& location) const
 
 // @f4 0x1424cc190
 namespace f4m_1424cc190 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoGetSprinting() const;   // slot 31 in the game
+};
 
-bool FUN_1424cc190(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cc190
+bool NullMovementState::DoGetSprinting() const
 {
     return false;
 }
@@ -209,9 +310,15 @@ bool FUN_1424cc190(const NullMovementState*)
 
 // @f4 0x1424cc1a0
 namespace f4m_1424cc1a0 {
-class NullMovementState;
+struct NullMovementState
+{
+    virtual ~NullMovementState();
+private:
+    virtual bool DoIsHovering() const;   // slot 32 in the game
+};
 
-bool FUN_1424cc1a0(const NullMovementState*)
+// src: PC_PDB_2019 0x1424cc1a0
+bool NullMovementState::DoIsHovering() const
 {
     return false;
 }
@@ -2252,24 +2359,16 @@ bool FUN_1424ccf70(BSPathSmootherPOVSearch* object, void** argument)
 }   // namespace f4m_1424ccf70
 
 // @f4 0x1424ccf90
-namespace f4m_1424ccf90 {
-void FUN_1424cd0e0(void*);
-void FUN_1424cd1e0(void*);
-void FUN_1424cd990(void*);
-void FUN_1424ce180(void*);
-void FUN_1424ce500(void*);
-void FUN_1424ce600(void*);
-
-void FUN_1424ccf90(void* apArg1)
+// src: PC_PDB_2019 0x1424ccf90
+void BSPathSmootherPOVSearch::BuildPOVList()
 {
-    FUN_1424cd0e0(apArg1);
-    FUN_1424cd1e0(apArg1);
-    FUN_1424ce500(apArg1);
-    FUN_1424cd990(apArg1);
-    FUN_1424ce180(apArg1);
-    FUN_1424ce600(apArg1);
+    AddStartPOV();
+    AddPOVsFromTrianglePath();
+    AddGoalPOV();
+    AddPOVsFromAvoidNodes();
+    AddPOVsFromStaticAvoidNodes();
+    AddGoalPOVsForGoalsOnNavMeshEdge();
 }
-}   // namespace f4m_1424ccf90
 
 // @f4 0x1424ccfe0
 namespace f4m_1424ccfe0 {

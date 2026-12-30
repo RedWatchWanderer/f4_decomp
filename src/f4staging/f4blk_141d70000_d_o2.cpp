@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "hclClothInstance.h"
 #include "havok_base.h"
 
 // @f4 0x141d7d160
@@ -548,22 +549,11 @@ void* FUN_141d7d860_Object::FUN_141d7d860(int32_t index) const
 }   // namespace f4m_141d7d860
 
 // @f4 0x141d7d870
-namespace f4m_141d7d870 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x141d7d870
+unsigned int hclClothInstance::getCurrentState() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-int FUN_141d7d870(const UnknownRecord* record)
-{
-    return record->unk18;
+    return m_currentState;
 }
-}   // namespace f4m_141d7d870
 
 // @f4 0x141d7d880
 namespace f4m_141d7d880 {

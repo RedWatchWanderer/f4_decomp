@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "MovementPlannerArbiter.h"
 
 // @f4 0x14253b060
 namespace f4m_14253b060 {
@@ -150,21 +151,18 @@ void* FUN_14253b1c0()
 }   // namespace f4m_14253b1c0
 
 // @f4 0x14253b220
-namespace f4m_14253b220 {
-unsigned char FUN_14253b220()
+// src: PC_PDB_2019 0x14253b220
+unsigned char MovementPlannerArbiter::GetArbiterSaveType() const
 {
     return 2;
 }
-}   // namespace f4m_14253b220
 
 // @f4 0x14253b230
-namespace f4m_14253b230 {
-// Returns a small constant stage index.
-unsigned char FUN_14253b230()
+// src: PC_PDB_2019 0x14253b230
+unsigned char MovementPlannerArbiter::QClassArbiterSaveType()
 {
     return 2;
 }
-}   // namespace f4m_14253b230
 
 // @f4 0x14253b240
 namespace f4m_14253b240 {
@@ -243,14 +241,11 @@ void FUN_14253b240(Context_14253b240* context)
 }   // namespace f4m_14253b240
 
 // @f4 0x14253b340
-namespace f4m_14253b340 {
-struct Obj {
-    char m_pad_0x0[0x20];
-    int m_value;
-};
-
-void FUN_14253b340(Obj* self) { self->m_value = 0; }
-}   // namespace f4m_14253b340
+// src: PC_PDB_2019 0x14253b340
+void MovementPlannerArbiter::Init(BSPathingStreamRead&)
+{
+    State.fTimeSinceLastUnblockedTranslation = 0;
+}
 
 // @f4 0x14253b350
 namespace f4m_14253b350 {

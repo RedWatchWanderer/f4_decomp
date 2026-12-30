@@ -6,6 +6,9 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiPSysBombModifier.h"
+#include "NiPSysBoundUpdateModifier.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141c6b210
 namespace f4m_141c6b210 {
@@ -121,16 +124,13 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 }   // namespace f4m_141c6b320
 
 // @f4 0x141c6b380
-namespace f4m_141c6b380 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6aa80();
-
-void FUN_141c6b380(void)
+namespace CreateNS_NiPSysBombModifier {
+// src: PC_PDB_2019 0x141c6b380
+NiObject* Create()
 {
-    FUN_141c6aa80();
-    return;
+    return NiPSysBombModifier::CreateObject();
 }
-}   // namespace f4m_141c6b380
+}
 
 // @f4 0x141c6b390
 namespace f4m_141c6b390 {
@@ -495,15 +495,11 @@ void FUN_141c6b670(NiPSysBoundUpdateModifier* self, NiStream* stream)
 }   // namespace f4m_141c6b670
 
 // @f4 0x141c6b700
-namespace f4m_141c6b700 {
-void FUN_141c64ee0();
-
-void FUN_141c6b700(void)
+// src: PC_PDB_2019 0x141c6b700
+void NiPSysBoundUpdateModifier::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c6b700
 
 // @f4 0x141c6b710
 namespace f4m_141c6b710 {

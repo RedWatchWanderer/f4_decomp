@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "MovementErrorTracker.h"
 
 // @f4 0x14252f020
 namespace f4m_14252f020 {
@@ -454,42 +455,25 @@ void FUN_14252f520()
 }   // namespace f4m_14252f520
 
 // @f4 0x14252f530
-namespace f4m_14252f530 {
-struct Getter14252f530 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    int f30;
-    unsigned char value34;
-};
-
-unsigned char FUN_14252f530(Getter14252f530* self) {
-    return self->value34;
+// src: PC_PDB_2019 0x14252f530
+bool MovementErrorTracker::QBuffering() const
+{
+    return Buffering;
 }
-}   // namespace f4m_14252f530
 
 // @f4 0x14252f540
-namespace f4m_14252f540 {
-struct Obj {
-    char m_pad[0x20];
-    float m_value;
-};
-
-float FUN_14252f540(Obj* self) { return self->m_value; }
-}   // namespace f4m_14252f540
+// src: PC_PDB_2019 0x14252f540
+float MovementErrorTracker::QError() const
+{
+    return fTotalError;
+}
 
 // @f4 0x14252f550
-namespace f4m_14252f550 {
-struct Obj {
-    char m_pad[0x28];
-    float m_value;
-};
-
-float FUN_14252f550(Obj* self) { return self->m_value; }
-}   // namespace f4m_14252f550
+// src: PC_PDB_2019 0x14252f550
+float MovementErrorTracker::QPredictedDisplacement() const
+{
+    return fTotalPredictedDisplacement;
+}
 
 // @f4 0x14252f560
 namespace f4m_14252f560 {

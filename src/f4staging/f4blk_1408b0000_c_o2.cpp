@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "CombatCoveredPathParameters.h"
+#include "CombatState.h"
 
 // @f4 0x1408bc010
 namespace f4m_1408bc010 {
@@ -750,39 +752,21 @@ bool Counter_1408bce00::FUN_1408bce00() const
 }   // namespace f4m_1408bce00
 
 // @f4 0x1408bce10
-namespace f4m_1408bce10 {
-// src: reasoned name. An object with a float field at +0x4.
-struct FieldHolder_f32_4 {
-    char unk00[0x4];
-    float field;  // 4
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_1408bce10(const FieldHolder_f32_4* holder)
+// src: PC_PDB_2019 0x1408bce10
+float CombatCoveredPathParameters::QStopDistance() const
 {
-    return holder->field;
+    return fStopDistance;
 }
-}   // namespace f4m_1408bce10
 
 // @f4 0x1408bce20
-namespace f4m_1408bce20 {
-// src: reasoned name. The fields this function touches.
-struct Record_1408bce20 {
-    char unk0[0x21];
-    bool enabled;  // 21
-    char unk22[0x1];
-    bool blocked;  // 23
-};
-
-// src: reasoned name. Whether the record is enabled and not blocked.
-bool FUN_1408bce20(const Record_1408bce20* record)
+// src: PC_PDB_2019 0x1408bce20
+bool CombatState::QTargetUnknown() const
 {
-    if (record->enabled && !record->blocked) {
+    if (bTargetLost && !bTargetSuspected) {
         return true;
     }
     return false;
 }
-}   // namespace f4m_1408bce20
 
 // @f4 0x1408bce40
 namespace f4m_1408bce40 {

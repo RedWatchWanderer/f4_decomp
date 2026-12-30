@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <utility>
+#include "ProcessLists.h"
 
 // @f4 0x140f0f090
 namespace f4m_140f0f090 {
@@ -250,12 +251,10 @@ void FUN_140f0f410(const ProcessLists_140f0f410* apThis)
 }   // namespace f4m_140f0f410
 
 // @f4 0x140f0f740
-namespace f4m_140f0f740 {
-// Does nothing (an empty override or callback).
-void FUN_140f0f740()
+// src: PC_PDB_2019 0x140f0f740
+void ProcessLists::CleanUpHandleListsAndMaps()
 {
 }
-}   // namespace f4m_140f0f740
 
 // @f4 0x140f0f750
 namespace f4m_140f0f750 {
@@ -462,15 +461,11 @@ void ProcessLists::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace f4m_140f0f8a0
 
 // @f4 0x140f0fa90
-namespace f4m_140f0fa90 {
-void FUN_140f06330();
-
-void FUN_140f0fa90(void)
+// src: PC_PDB_2019 0x140f0fa90
+void ProcessLists::InitLoadGame(BGSLoadGameBuffer*)
 {
-    FUN_140f06330();
-    return;
+    CalculateAliveActorList();
 }
-}   // namespace f4m_140f0fa90
 
 // @f4 0x140f0faa0
 namespace f4m_140f0faa0 {

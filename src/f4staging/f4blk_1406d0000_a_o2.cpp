@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BGSVisitProceduresInitActorLocation.h"
+#include "PathingRequestFlyAction.h"
 
 // @f4 0x1406da010
 namespace f4m_1406da010 {
@@ -247,21 +249,11 @@ void Object_1406da2d0::FUN_1406da2d0(uint32_t a_index)
 }   // namespace f4m_1406da2d0
 
 // @f4 0x1406da2f0
-namespace f4m_1406da2f0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint16_t unk1C;
-    uint8_t unk1E;
-    uint8_t unk1F;
-};
-
-unsigned int FUN_1406da2f0(UnkObject* self) {
-    return self->unk1F;
+// src: PC_PDB_2019 0x1406da2f0
+const bool BGSVisitProceduresInitActorLocation::QLookingForSafePos() const
+{
+    return bLookingForSafePos;
 }
-}   // namespace f4m_1406da2f0
 
 // @f4 0x1406da300
 namespace f4m_1406da300 {
@@ -355,39 +347,25 @@ void FUN_1406da350(RefCounted* apObject)
 }   // namespace f4m_1406da350
 
 // @f4 0x1406da370
-namespace f4m_1406da370 {
-struct Obj {
-    char m_pad[0x160];
-    int m_value;
-};
-
-void FUN_1406da370(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1406da370
+// src: PC_PDB_2019 0x1406da370
+void PathingRequestFlyAction::SetActionType(DEFAULT_OBJECT aeActionType)
+{
+    eActionType = aeActionType;
+}
 
 // @f4 0x1406da380
-namespace f4m_1406da380 {
-struct Object_1406da380
+// src: PC_PDB_2019 0x1406da380
+void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool abAllowMovingToSafePos)
 {
-    uint8_t unk00[0x20];
-    uint8_t value; // 0x20
-};
-
-// Sets the 8-bit field at offset 0x20.
-void FUN_1406da380(Object_1406da380* object, uint8_t value)
-{
-    object->value = value;
+    bAllowMovingToSafePos = abAllowMovingToSafePos;
 }
-}   // namespace f4m_1406da380
 
 // @f4 0x1406da390
-namespace f4m_1406da390 {
-struct Obj {
-    char m_pad[0x190];
-    unsigned char m_value;
-};
-
-void FUN_1406da390(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1406da390
+// src: PC_PDB_2019 0x1406da390
+void PathingRequestFlyAction::SetDisableCollisionChecks(bool abDisableCollisionChecks)
+{
+    bDisableCollisionChecks = abDisableCollisionChecks;
+}
 
 // @f4 0x1406da3a0
 namespace f4m_1406da3a0 {

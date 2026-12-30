@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiExtraData.h"
 #include <new>
+#include "BGSParticleArrayAttach.h"
 
 // @f4 0x140175060
 namespace f4m_140175060 {
@@ -836,12 +837,10 @@ void BGSParticleArrayAttach::CollectEmitterPolicy::Reset()
 }   // namespace f4m_140175e10
 
 // @f4 0x140175e70
-namespace f4m_140175e70 {
-// Does nothing (an empty override or callback).
-void FUN_140175e70()
+// src: PC_PDB_2019 0x140175e70
+void BGSParticleArrayAttach::EmitterPolicy::Reset()
 {
 }
-}   // namespace f4m_140175e70
 
 // @f4 0x140175e80
 namespace f4m_140175e80 {

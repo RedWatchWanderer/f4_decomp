@@ -5,6 +5,10 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "Scaleform_Render_BundleEntryRangeMatcher.h"
+#include "Scaleform_Render_SortKey.h"
+#include "Scaleform_Render_SortKeyInterface.h"
+#include "Scaleform_Render_TreeCacheMeshBase.h"
 
 // @f4 0x142361000
 namespace f4m_142361000 {
@@ -1073,12 +1077,14 @@ void TreeCacheContainer::HandleChanges(unsigned changeBits)
 }   // namespace f4m_142361670
 
 // @f4 0x1423619e0
-namespace f4m_1423619e0 {
-// Does nothing (an empty override or callback).
-void FUN_1423619e0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423619e0
+void TreeCacheMeshBase::HandleChanges(unsigned int changeBits)
 {
 }
-}   // namespace f4m_1423619e0
+}
+}
 
 // @f4 0x1423619f0
 namespace f4m_1423619f0 {
@@ -1514,39 +1520,30 @@ void FUN_142361e80(PointerArray* self, uint32_t index, uint64_t* out, uint64_t v
 }   // namespace f4m_142361e80
 
 // @f4 0x142361ef0
-namespace f4m_142361ef0 {
-struct Target
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142361ef0
+bool SortKey::MatchSingleItemOverlap(const SortKey& other)
 {
-    uint8_t unknown000[0xc];
-    uint32_t unknown00c;
-};
-
-struct Entry
-{
-    Target* unknown000;
-    uint64_t unknown008;
-};
-
-bool FUN_142361ef0(Entry* left, Entry* right)
-{
-    Target* target = left->unknown000;
-    uint32_t flags = target->unknown00c;
+    SortKeyInterface* target = pImpl;
+    uint32_t flags = target->Flags;
     if (flags & 0x8000)
         return false;
-    return left->unknown008 == right->unknown008 && target == right->unknown000 && (flags & 0x4000) != 0;
+    return Data == other.Data && target == other.pImpl && (flags & 0x4000) != 0;
 }
-}   // namespace f4m_142361ef0
+}
+}
 
 // @f4 0x142361f20
-namespace f4m_142361f20 {
-void FUN_14239be80(void* first, void* second, const uint32_t* value);  // takes the value by address
-
-// src: reasoned name (one instance of a template). Passes the value to 0x14081f940 by address.
-void FUN_142361f20(void* first, void* second, uint32_t value)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142361f20
+void BundleEntryRangeMatcher::MergeMatchingChains(BundleEntryRange& other, unsigned int mergeDepth)
 {
-    FUN_14239be80(first, second, &value);
+    Match(other, &mergeDepth);
 }
-}   // namespace f4m_142361f20
+}
+}
 
 // @f4 0x142361f60
 namespace f4m_142361f60 {

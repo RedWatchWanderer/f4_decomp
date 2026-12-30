@@ -6,6 +6,10 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSDynamicTriShape.h"
+#include "NiExtraData.h"
+#include "NiFrustumPlanes.h"
+#include "NiIntegersExtraData.h"
 
 // @f4 0x141bc4050
 namespace f4m_141bc4050 {
@@ -35,14 +39,11 @@ void* FUN_141bc4060(Obj* self) { return self->m_value; }
 }   // namespace f4m_141bc4060
 
 // @f4 0x141bc4070
-namespace f4m_141bc4070 {
-class BSDynamicTriShape;
-
-BSDynamicTriShape* FUN_141bc4070(BSDynamicTriShape* self)
+// src: PC_PDB_2019 0x141bc4070
+BSDynamicTriShape* BSDynamicTriShape::IsDynamicTriShape()
 {
-    return self;
+    return this;
 }
-}   // namespace f4m_141bc4070
 
 // @f4 0x141bc4080
 namespace f4m_141bc4080 {
@@ -219,26 +220,18 @@ void LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream)
 }   // namespace f4m_141bc4530
 
 // @f4 0x141bc45d0
-namespace f4m_141bc45d0 {
-void FUN_141b96440();
-
-void FUN_141bc45d0(void)
+// src: PC_PDB_2019 0x141bc45d0
+void NiIntegersExtraData::LinkObject(NiStream& kStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bc45d0
 
 // @f4 0x141bc45e0
-namespace f4m_141bc45e0 {
-void FUN_141b96450();
-
-void FUN_141bc45e0(void)
+// src: PC_PDB_2019 0x141bc45e0
+bool NiIntegersExtraData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bc45e0
 
 // @f4 0x141bc45f0
 namespace f4m_141bc45f0 {
@@ -1075,28 +1068,11 @@ NiCullingProcess* NiCullingProcess::FUN_141bc4e60(uint32_t flags)
 }   // namespace f4m_141bc4e60
 
 // @f4 0x141bc4eb0
-namespace f4m_141bc4eb0 {
-// NiPlane  // src: PDB 1.10.155
-struct NiPlane
+// src: PC_PDB_2019 0x141bc4eb0
+void NiFrustumPlanes::DisablePlane(unsigned int ePlane)
 {
-    float a[4];
-};
-
-// NiFrustumPlanes  // src: PDB 1.10.155
-struct NiFrustumPlanes
-{
-    NiPlane m_akCullingPlanes[6];
-    unsigned int m_uiActivePlanes;
-    unsigned int m_uiBasePlaneStates;
-    unsigned int m_Pad[2];
-};
-
-// NiFrustumPlanes::DisablePlane  // src: PDB 1.10.155
-void FUN_141bc4eb0(NiFrustumPlanes* this_, int ePlane)
-{
-    this_->m_uiActivePlanes &= ~(1 << ePlane);
+    m_uiActivePlanes &= ~(1 << ePlane);
 }
-}   // namespace f4m_141bc4eb0
 
 // @f4 0x141bc4ed0
 namespace f4m_141bc4ed0 {

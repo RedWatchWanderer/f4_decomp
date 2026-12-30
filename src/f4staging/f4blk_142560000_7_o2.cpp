@@ -5,6 +5,8 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "ICheckEndReachedFunctor.h"
+#include "PathFollowerStatePlayIdle.h"
 
 // @f4 0x142567020
 namespace f4m_142567020 {
@@ -742,24 +744,16 @@ void FUN_142567900(void* self)
 }   // namespace f4m_142567900
 
 // @f4 0x142567920
-namespace f4m_142567920 {
-struct CheckStoppedMovingFunctor;
-
-// src: RTTI (slot 2 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142567920(CheckStoppedMovingFunctor* object)
+// src: PC_PDB_2019 0x142567920
+void ICheckEndReachedFunctor::SaveGame(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_142567920
 
 // @f4 0x142567930
-namespace f4m_142567930 {
-struct CheckStoppedMovingFunctor;
-
-// src: RTTI (slot 3 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_142567930(CheckStoppedMovingFunctor* object)
+// src: PC_PDB_2019 0x142567930
+void ICheckEndReachedFunctor::LoadGame(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_142567930
 
 // @f4 0x142567940
 namespace f4m_142567940 {
@@ -979,17 +973,16 @@ extern "C" void FUN_142567b50(PathFollowerStatePlayIdle_142567b50* self)
 }   // namespace f4m_142567b50
 
 // @f4 0x142567bd0
-namespace f4m_142567bd0 {
-extern const float DAT_145c08da0[3];  // the zero point
+extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
 
-void FUN_142567c00(void* object, void* first, void* second, const float* offset, float radius, void* third);
-
-// Calls FUN_142567c00 with the zero point DAT_145c08da0 as the offset and a radius of 0.
-void FUN_142567bd0(void* object, void* first, void* second, void* third)
+// src: PC_PDB_2019 0x142567bd0
+void PathFollowerStatePlayIdle::Init(
+    const PathFollowerStateUpdateData& arData,
+    BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount> const& aspIdleData,
+    BSTSmartPointer<IMovementPlayIdleResult,BSTSmartPointerIntrusiveRefCount> const& aspIdleResult)
 {
-    FUN_142567c00(object, first, second, DAT_145c08da0, 0.0f, third);
+    Init(arData, aspIdleData, DAT_145c08da0, 0.0f, aspIdleResult);
 }
-}   // namespace f4m_142567bd0
 
 // @f4 0x142567df0
 namespace f4m_142567df0 {

@@ -4,6 +4,7 @@
 #include <new>
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "TESReactionForm.h"
 
 // @f4 0x140165010
 namespace f4m_140165010 {
@@ -198,25 +199,18 @@ void FUN_140165280(Object* apThis)
 }   // namespace f4m_140165280
 
 // @f4 0x1401652c0
-namespace f4m_1401652c0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-};
-
-void FUN_1401652c0(UnkObject* self) {
-    self->unk18 = 14;
+// src: PC_PDB_2019 0x1401652c0
+void TESReactionForm::InitializeDataComponent()
+{
+    m_cGroupFormType = 14;
 }
-}   // namespace f4m_1401652c0
 
 // @f4 0x1401652d0
-namespace f4m_1401652d0 {
-extern "C" void FUN_140165600(void* self);
 // src: PC_PDB_2019 0x1401652d0
-void FUN_1401652d0(void* self) { FUN_140165600(self); }
-}   // namespace f4m_1401652d0
+void TESReactionForm::ClearDataComponent()
+{
+    FreeReactionList();
+}
 
 // @f4 0x1401652e0
 namespace f4m_1401652e0 {

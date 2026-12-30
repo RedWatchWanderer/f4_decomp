@@ -4,13 +4,15 @@
 #include "BSTArray.h"
 
 // @f4 0x141b26490
-namespace f4m_141b26490 {
-extern unsigned char DAT_1438462e8;
-void FUN_141b26490(unsigned char value)
+extern bool DAT_1438462e8;   // bRumble
+
+namespace Rumble {
+// src: PC_PDB_2019 0x141b26490
+void SetRumble(bool abRumble)
 {
-    DAT_1438462e8 = value;
+    DAT_1438462e8 = abRumble;
 }
-}   // namespace f4m_141b26490
+}
 
 // @f4 0x141b268c0
 namespace f4m_141b268c0 {

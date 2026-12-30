@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <Windows.h>
+#include "QueuedFile.h"
 
 // @f4 0x141ca70e0
 namespace f4m_141ca70e0 {
@@ -315,23 +316,11 @@ bool QueuedFile::GetAllChildrenFinished() const
 }   // namespace f4m_141ca7d20
 
 // @f4 0x141ca7d40
-namespace f4m_141ca7d40 {
-// An object whose state is shared: other code claims and releases it while users are still reading
-// it, so the state word is written by operations that must not lose an update. Only that one word
-// is looked at here.
-struct SharedState {
-    uint8_t unknown00[0x58];   // +0x00  the rest of the object, untouched here
-    volatile uint32_t state;   // +0x58  the state itself, changed while readers are looking
-};
-
-// Whether the object is currently in the one state this question is about. The state takes more
-// than one value; anything else, including a change that lands between the read and the answer,
-// counts as no.
-bool FUN_141ca7d40(SharedState* self)
+// src: PC_PDB_2019 0x141ca7d40
+bool QueuedFile::QQueueing() const
 {
-    return self->state == 1;
+    return uiState == 1;
 }
-}   // namespace f4m_141ca7d40
 
 // @f4 0x141ca7d50
 namespace f4m_141ca7d50 {
@@ -504,23 +493,17 @@ void QueuedFile::CheckFinished() throw()
 }   // namespace f4m_141ca7db0
 
 // @f4 0x141ca7ee0
-namespace f4m_141ca7ee0 {
-// Does nothing (an empty override or callback).
-void FUN_141ca7ee0()
+// src: PC_PDB_2019 0x141ca7ee0
+void QueuedFile::Run()
 {
 }
-}   // namespace f4m_141ca7ee0
 
 // @f4 0x141ca7ef0
-namespace f4m_141ca7ef0 {
-void FUN_141ca7db0();
-
-void FUN_141ca7ef0(void)
+// src: PC_PDB_2019 0x141ca7ef0
+void QueuedFile::Finish()
 {
-    FUN_141ca7db0();
-    return;
+    CheckFinished();
 }
-}   // namespace f4m_141ca7ef0
 
 // @f4 0x141ca7f00
 namespace f4m_141ca7f00 {

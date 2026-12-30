@@ -6,6 +6,11 @@
 #include <new>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSShaderProperty.h"
+#include "BSWaterShaderProperty.h"
+#include "NiObjectNET.h"
+#include "NiProperty.h"
+#include "NiShadeProperty.h"
 
 // @f4 0x142831120
 namespace f4m_142831120 {
@@ -503,14 +508,11 @@ void Record::FUN_142831900(File* file)
 }   // namespace f4m_142831900
 
 // @f4 0x142831950
-namespace f4m_142831950 {
-class BSWaterShaderProperty;
-
-bool FUN_142831950(const BSWaterShaderProperty*)
+// src: PC_PDB_2019 0x142831950
+bool BSWaterShaderProperty::IsEqual(NiObject*)
 {
     return false;
 }
-}   // namespace f4m_142831950
 
 // @f4 0x142831960
 namespace f4m_142831960 {
@@ -558,15 +560,11 @@ void* AllocWithTag_142831960()
 }   // namespace f4m_142831960
 
 // @f4 0x1428319f0
-namespace f4m_1428319f0 {
-void FUN_141b97e60();
-
-void FUN_1428319f0(void)
+// src: PC_PDB_2019 0x1428319f0
+void BSWaterShaderProperty::PostLinkObject(NiStream& kStream)
 {
-    FUN_141b97e60();
-    return;
+    NiObjectNET::PostLinkObject(kStream);
 }
-}   // namespace f4m_1428319f0
 
 // @f4 0x142831a80
 namespace f4m_142831a80 {
@@ -631,14 +629,11 @@ BSWaterShaderProperty::~BSWaterShaderProperty() throw()
 }   // namespace f4m_142831a80
 
 // @f4 0x142831b00
-namespace f4m_142831b00 {
-class BSWaterShaderProperty;
-
-unsigned int FUN_142831b00(const BSWaterShaderProperty*)
+// src: PC_PDB_2019 0x142831b00
+int BSWaterShaderProperty::QShader() const
 {
     return 10u;
 }
-}   // namespace f4m_142831b00
 
 // @f4 0x142831b10
 namespace f4m_142831b10 {

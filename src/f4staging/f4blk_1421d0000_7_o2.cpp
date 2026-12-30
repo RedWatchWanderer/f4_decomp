@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1421d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_MeshBase.h"
+#include "Scaleform_Render_MeshProvider.h"
 
 
 // @f4 0x1421d73d0
@@ -40,11 +42,14 @@ uint32_t FUN_1421d73e0(Container_1421d73e0* container, uint32_t index)
 }   // namespace f4m_1421d73e0
 
 // @f4 0x1421d73f0
-namespace f4m_1421d73f0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421d73f0() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d73f0
+void MeshProvider::GetFillData(FillData* data, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags)
+{
 }
-}   // namespace f4m_1421d73f0
+}
+}
 
 // @f4 0x1421d7400
 namespace f4m_1421d7400 {
@@ -194,11 +199,15 @@ void ShapeMeshProvider::GetFillData(FillData* data, unsigned layer, unsigned fil
 }   // namespace f4m_1421d7400
 
 // @f4 0x1421d7570
-namespace f4m_1421d7570 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421d7570() {
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d7570
+void MeshProvider::GetFillMatrix(
+    MeshBase* mesh, Matrix2x4<float>* matrix, unsigned int layer, unsigned int fillIndex, unsigned int meshGenFlags)
+{
 }
-}   // namespace f4m_1421d7570
+}
+}
 
 // @f4 0x1421d7920
 namespace f4m_1421d7920 {
@@ -567,13 +576,15 @@ Transform_1421d7b60* FUN_1421d7b60(void* arg, Transform_1421d7b60* self)
 }   // namespace f4m_1421d7b60
 
 // @f4 0x1421d7bb0
-namespace f4m_1421d7bb0 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1421d7bb0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d7bb0
+unsigned int MeshProvider::GetLayerCount() const
 {
     return 1;
 }
-}   // namespace f4m_1421d7bb0
+}
+}
 
 // @f4 0x1421d7bc0
 namespace f4m_1421d7bc0 {
@@ -662,21 +673,15 @@ void* FUN_1421d7c00(Obj_1421d7c00* p)
 }   // namespace f4m_1421d7c00
 
 // @f4 0x1421d7c10
-namespace f4m_1421d7c10 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d7c10
+float MeshBase::GetMorphRatio() const
 {
-    uint8_t pad0[0x90];
-    float m90; // +0x90
-};
-
-
-float FUN_1421d7c10(Object* apArg1)
-{
-    return apArg1->m90;
+    return MorphRatio;
 }
-}   // namespace f4m_1421d7c10
+}
+}
 
 // @f4 0x1421d7c20
 namespace f4m_1421d7c20 {
@@ -803,18 +808,15 @@ void* Obj_1421d7c80::FUN_1421d7c80()
 }   // namespace f4m_1421d7c80
 
 // @f4 0x1421d7c90
-namespace f4m_1421d7c90 {
-struct Obj_1421d7c90
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1421d7c90
+Renderer2DImpl* MeshBase::GetRenderer() const
 {
-    char pad[80];
-    __int64 f;
-};
-
-__int64 FUN_1421d7c90(Obj_1421d7c90* p)
-{
-    return p->f;
+    return pRenderer2D;
 }
-}   // namespace f4m_1421d7c90
+}
+}
 
 // @f4 0x1421d7ca0
 namespace f4m_1421d7ca0 {

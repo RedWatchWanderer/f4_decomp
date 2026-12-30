@@ -7,6 +7,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "BGSPackageDataBool.h"
+#include "BGSProcedurePlayIdle.h"
+#include "IProcedure.h"
+#include "IProcedureTreeExecState.h"
 
 // @f4 0x140012000
 namespace f4m_140012000 {
@@ -272,11 +276,18 @@ void* FUN_1400121e0()
 
 // @f4 0x1400122b0
 namespace f4m_1400122b0 {
-// Same code as 0x14007b910 (matched). Original name unknown.
+class AITimer;
 
-extern float DAT_145ac7a08;
+extern float DAT_145ac7a08;   // AITimer::fTimer
 
-float FUN_1400122b0()
+class AITimer
+{
+public:
+    static float QTimer();
+};
+
+// src: PC_PDB_2019 0x1400122b0
+float AITimer::QTimer()
 {
     return DAT_145ac7a08;
 }
@@ -366,16 +377,13 @@ void* FUN_140012310()
 }   // namespace f4m_140012310
 
 // @f4 0x140012320
-namespace f4m_140012320 {
-// Global object whose address this accessor hands out.
-extern uint8_t DAT_145a02fb8[];
+extern const BSFixedString DAT_145a02fb8;   // kPackageDataBoolTypeName
 
-// Returns the address of the global object.
-void* FUN_140012320()
+// src: PC_PDB_2019 0x140012320
+const BSFixedString& BGSPackageDataBool::QTypeS()
 {
     return DAT_145a02fb8;
 }
-}   // namespace f4m_140012320
 
 // @f4 0x140012330
 namespace f4m_140012330 {
@@ -662,20 +670,16 @@ void EntryDBBase_1400124f0::ReleaseEntry(Entry_1400124f0* apEntry, uint32_t auiS
 }   // namespace f4m_1400124f0
 
 // @f4 0x1400126a0
-namespace f4m_1400126a0 {
-// Does nothing (an empty override or callback).
-void FUN_1400126a0()
+// src: PC_PDB_2019 0x1400126a0
+void IProcedure::Save()
 {
 }
-}   // namespace f4m_1400126a0
 
 // @f4 0x1400126b0
-namespace f4m_1400126b0 {
-// Does nothing (an empty override or callback).
-void FUN_1400126b0()
+// src: PC_PDB_2019 0x1400126b0
+void IProcedureTreeExecState::SaveGame(BGSSaveFormBuffer*, CustomActorPackageData*)
 {
 }
-}   // namespace f4m_1400126b0
 
 // @f4 0x1400126c0
 namespace f4m_1400126c0 {
@@ -940,30 +944,23 @@ bool FUN_140012a40(void* context, ManagedObject* const& object)
 }   // namespace f4m_140012a40
 
 // @f4 0x140012a90
-namespace f4m_140012a90 {
-// FUN_140012a90: virtual function slot 17 of BGSProcedurePlayIdle; answers with a constant.
-
-int FUN_140012a90()
+// src: PC_PDB_2019 0x140012a90
+unsigned int BGSProcedurePlayIdle::GetNumParamsExpected() const
 {
     return 1;
 }
-}   // namespace f4m_140012a90
 
 // @f4 0x140012aa0
-namespace f4m_140012aa0 {
-// Does nothing (an empty override or callback).
-void FUN_140012aa0()
+// src: PC_PDB_2019 0x140012aa0
+void BGSProcedurePlayIdle::InitExecState(BGSProcessContext& arContext) const
 {
 }
-}   // namespace f4m_140012aa0
 
 // @f4 0x140012ab0
-namespace f4m_140012ab0 {
-// Does nothing (an empty override or callback).
-void FUN_140012ab0()
+// src: PC_PDB_2019 0x140012ab0
+void BGSProcedurePlayIdle::InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const
 {
 }
-}   // namespace f4m_140012ab0
 
 // @f4 0x140012ac0
 namespace f4m_140012ac0 {

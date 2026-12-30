@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSTextureArray_StaticTexture.h"
 
 // @f4 0x141ce6000
 namespace f4m_141ce6000 {
@@ -96,32 +97,15 @@ unsigned int StaticTexture::LoadSlices(LoadDesc* apToLoadA, unsigned int auiLoad
 }   // namespace f4m_141ce61d0
 
 // @f4 0x141ce6570
-namespace f4m_141ce6570 {
-// Four counters of one block take part in this test: the whole at +0x50, one count that stands on its
-// own at +0x54, and the two counts at +0x58 and +0x5C, which are stored next to each other and read
-// together as the run they form.
-struct Parts
+namespace BSTextureArray {
+// src: PC_PDB_2019 0x141ce6570
+bool StaticTexture::PollLoadSlices() const
 {
-    uint8_t head[0x50];
-    uint32_t whole;    // +0x50
-    uint32_t single;   // +0x54
-    uint32_t first;    // +0x58
-    uint32_t second;   // +0x5C
-};
+    const uint32_t* pair = &uiLooseLoadedCount;
 
-// FUN_141ce6570  // src: unknown
-//
-// Whether the block's parts fill its whole: the count that stands on its own, plus the two counts
-// stored beside each other, against the whole. The comparison is made on the summed parts, so the
-// answer says nothing about how much is missing when it is no. Nothing is written and nothing is
-// called; the yes or no is the only result.
-bool FUN_141ce6570(const Parts* parts)
-{
-    const uint32_t* pair = &parts->first;
-
-    return parts->single + pair[0] + pair[1] == parts->whole;
+    return uiStreamLoadedCount + pair[0] + pair[1] == uiLoadCount;
 }
-}   // namespace f4m_141ce6570
+}
 
 // @f4 0x141ce6590
 namespace f4m_141ce6590 {

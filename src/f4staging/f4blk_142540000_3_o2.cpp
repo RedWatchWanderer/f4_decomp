@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSPathingActorAttributes.h"
+#include "MovementAgentActorAvoider.h"
 
 // @f4 0x142543040
 namespace f4m_142543040 {
@@ -466,22 +468,11 @@ unsigned FUN_142543b30(Obj* self) { return (self->m_value >> 7) & 1; }
 }   // namespace f4m_142543b30
 
 // @f4 0x142543b40
-namespace f4m_142543b40 {
-struct Record_142543b40
+// src: PC_PDB_2019 0x142543b40
+bool BSPathingActorAttributes::QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-};
-bool FUN_142543b40(const Record_142543b40* record, unsigned int mask)
-{
-    return (record->unk18 & mask) != 0;
+    return (uiData & aeFlag) != 0;
 }
-}   // namespace f4m_142543b40
 
 // @f4 0x142543b50
 namespace f4m_142543b50 {
@@ -675,16 +666,18 @@ void* FUN_142543e70()
 }   // namespace f4m_142543e70
 
 // @f4 0x142543ed0
-namespace f4m_142543ed0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142543ed0() { return 11; }
-}   // namespace f4m_142543ed0
+// src: PC_PDB_2019 0x142543ed0
+unsigned char MovementAgentActorAvoider::GetAgentSaveType() const
+{
+    return 11;
+}
 
 // @f4 0x142543ee0
-namespace f4m_142543ee0 {
-// Returns a fixed byte-sized constant.
-unsigned char FUN_142543ee0() { return 11; }
-}   // namespace f4m_142543ee0
+// src: PC_PDB_2019 0x142543ee0
+unsigned char MovementAgentActorAvoider::QClassAgentSaveType()
+{
+    return 11;
+}
 
 // @f4 0x142543ef0
 namespace f4m_142543ef0 {

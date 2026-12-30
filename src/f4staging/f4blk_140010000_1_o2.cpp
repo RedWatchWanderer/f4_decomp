@@ -8,6 +8,10 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "BGSProcedureBase.h"
+#include "BGSProcedureHeadtrack.h"
+#include "IProcedure.h"
+#include "IProcedureTreeExecState.h"
 
 // @f4 0x140011040
 namespace f4m_140011040 {
@@ -649,13 +653,11 @@ void FUN_140011710(void)
 }   // namespace f4m_140011710
 
 // @f4 0x140011720
-namespace f4m_140011720 {
-// BGSProcedureBase vtable slot 33 (RTTI): always answers true.
-bool FUN_140011720()
+// src: PC_PDB_2019 0x140011720
+bool BGSProcedureBase::CanHaveFlagOverrides() const
 {
     return true;
 }
-}   // namespace f4m_140011720
 
 // @f4 0x140011730
 namespace f4m_140011730 {
@@ -674,12 +676,10 @@ bool BGSProcedureBase::FUN_140011730()
 }   // namespace f4m_140011730
 
 // @f4 0x140011740
-namespace f4m_140011740 {
-// Does nothing (an empty override or callback).
-void FUN_140011740()
+// src: PC_PDB_2019 0x140011740
+void IProcedureTreeExecState::CleanUp(BGSProcedureCleanUpContext&)
 {
 }
-}   // namespace f4m_140011740
 
 // @f4 0x140011750
 namespace f4m_140011750 {
@@ -703,13 +703,11 @@ void BGSProcedureBase_ParameterArray_ParameterArray::Clear(bool freeMemory)
 }   // namespace f4m_140011750
 
 // @f4 0x140011780
-namespace f4m_140011780 {
-// Always true (a trivial override).
-bool FUN_140011780()
+// src: PC_PDB_2019 0x140011780
+bool IProcedure::Compare(IProcedure*)
 {
     return true;
 }
-}   // namespace f4m_140011780
 
 // @f4 0x140011790
 namespace f4m_140011790 {
@@ -734,12 +732,10 @@ void FUN_140011790(TargetObject* object, void* value, void* context, void** sour
 }   // namespace f4m_140011790
 
 // @f4 0x1400117e0
-namespace f4m_1400117e0 {
-// Does nothing (an empty override or callback).
-void FUN_1400117e0()
+// src: PC_PDB_2019 0x1400117e0
+void IProcedure::Copy(IProcedure*)
 {
 }
-}   // namespace f4m_1400117e0
 
 // @f4 0x1400117f0
 namespace f4m_1400117f0 {
@@ -1073,22 +1069,18 @@ bool BGSProcedureBase::FUN_140011b30()
 }   // namespace f4m_140011b30
 
 // @f4 0x140011b40
-namespace f4m_140011b40 {
-// Always false (a trivial override).
-bool FUN_140011b40()
+// src: PC_PDB_2019 0x140011b40
+bool BGSProcedureBase::GetCombatProcedure() const
 {
     return false;
 }
-}   // namespace f4m_140011b40
 
 // @f4 0x140011b50
-namespace f4m_140011b50 {
-// BGSProcedureBase vtable slot 23 (RTTI): always answers false.
-bool FUN_140011b50()
+// src: PC_PDB_2019 0x140011b50
+bool BGSProcedureBase::GetContinueWhenDone() const
 {
     return false;
 }
-}   // namespace f4m_140011b50
 
 // @f4 0x140011b60
 namespace f4m_140011b60 {
@@ -1159,13 +1151,11 @@ void* BGSPackageDataTypeCheckTargetRef::FUN_140011b90()
 }   // namespace f4m_140011b90
 
 // @f4 0x140011ba0
-namespace f4m_140011ba0 {
-// IProcedureTreeExecState vtable slot 3 (RTTI): returns no object.
-void* FUN_140011ba0()
+// src: PC_PDB_2019 0x140011ba0
+const BGSTopicSubtypeUnion* IProcedureTreeExecState::GetDialogueTopicSelection() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140011ba0
 
 // @f4 0x140011bb0
 namespace f4m_140011bb0 {
@@ -1232,21 +1222,11 @@ void* ScatterTableFindValue_140011bc0(Owner_140011bc0* table, const uint64_t& ke
 }   // namespace f4m_140011bc0
 
 // @f4 0x140011c50
-namespace f4m_140011c50 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_140011c50(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x140011c50
+const BGSPackageFlagOverrides* BGSProcedureBase::GetFlagOverrides() const
+{
+    return pFlagOverrides;
 }
-}   // namespace f4m_140011c50
 
 // @f4 0x140011c60
 namespace f4m_140011c60 {
@@ -1281,13 +1261,11 @@ ObjectRefHandle BGSProcedureBase::FUN_140011c60() const
 }   // namespace f4m_140011c60
 
 // @f4 0x140011c70
-namespace f4m_140011c70 {
-// IProcedureTreeExecState vtable slot 4 (RTTI): returns no object.
-void* FUN_140011c70()
+// src: PC_PDB_2019 0x140011c70
+const IAIWorldLocation* IProcedureTreeExecState::GetHoldPositionLocation() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140011c70
 
 // @f4 0x140011c80
 namespace f4m_140011c80 {
@@ -1306,13 +1284,11 @@ bool BGSProcedureBase::FUN_140011c80()
 }   // namespace f4m_140011c80
 
 // @f4 0x140011c90
-namespace f4m_140011c90 {
-// Always true (a trivial override).
-bool FUN_140011c90()
+// src: PC_PDB_2019 0x140011c90
+bool BGSProcedureHeadtrack::GetMentalOnly() const
 {
     return true;
 }
-}   // namespace f4m_140011c90
 
 // @f4 0x140011ca0
 namespace f4m_140011ca0 {
@@ -1367,27 +1343,18 @@ uint8_t FUN_140011d00(uint32_t unused, uint32_t index) {
 }   // namespace f4m_140011d00
 
 // @f4 0x140011d20
-namespace f4m_140011d20 {
-// Always false (a trivial override).
-bool FUN_140011d20()
+// src: PC_PDB_2019 0x140011d20
+bool BGSProcedureBase::GetSandbox() const
 {
     return false;
 }
-}   // namespace f4m_140011d20
 
 // @f4 0x140011d30
-namespace f4m_140011d30 {
-struct FUN_140011d30_Object {
-    uint8_t base[0x28];
-    uint32_t flags;
-};
-
-// Returns the lowest flag bit of the object.
-uint32_t FUN_140011d30(FUN_140011d30_Object* object)
+// src: PC_PDB_2019 0x140011d30
+bool BGSProcedureBase::GetSuccessCompletesPackage() const
 {
-    return object->flags & 1;
+    return uiFlags & 1;
 }
-}   // namespace f4m_140011d30
 
 // @f4 0x140011d40
 namespace f4m_140011d40 {
@@ -1449,14 +1416,11 @@ unsigned char* FUN_140011d60()
 }   // namespace f4m_140011d60
 
 // @f4 0x140011dc0
-namespace f4m_140011dc0 {
-class BGSProcedureBase;
-
-bool FUN_140011dc0(const BGSProcedureBase*)
+// src: PC_PDB_2019 0x140011dc0
+bool BGSProcedureBase::GetWarningToLeave(BGSProcessContext&) const
 {
     return false;
 }
-}   // namespace f4m_140011dc0
 
 // @f4 0x140011dd0
 namespace f4m_140011dd0 {
@@ -1510,12 +1474,10 @@ uint32_t HashTable::FUN_140011e10(uint32_t hash)
 }   // namespace f4m_140011e10
 
 // @f4 0x140011e20
-namespace f4m_140011e20 {
-// Does nothing (an empty override or callback).
-void FUN_140011e20()
+// src: PC_PDB_2019 0x140011e20
+void BGSProcedureBase::InitActorAnimPose(BGSProcessContext&) const
 {
 }
-}   // namespace f4m_140011e20
 
 // @f4 0x140011e30
 namespace f4m_140011e30 {
@@ -1557,20 +1519,16 @@ void BGSProcedureBase::FUN_140011e40()
 }   // namespace f4m_140011e40
 
 // @f4 0x140011e50
-namespace f4m_140011e50 {
-// Does nothing (an empty override or callback).
-void FUN_140011e50()
+// src: PC_PDB_2019 0x140011e50
+void IProcedure::InitExecState(BGSProcessContext&) const
 {
 }
-}   // namespace f4m_140011e50
 
 // @f4 0x140011e60
-namespace f4m_140011e60 {
-// Does nothing (an empty override or callback).
-void FUN_140011e60()
+// src: PC_PDB_2019 0x140011e60
+void IProcedureTreeExecState::InitLoadGame(BGSLoadFormBuffer*)
 {
 }
-}   // namespace f4m_140011e60
 
 // @f4 0x140011e70
 namespace f4m_140011e70 {
@@ -1605,29 +1563,23 @@ void C::FUN_140011e70(void* items)
 }   // namespace f4m_140011e70
 
 // @f4 0x140011e90
-namespace f4m_140011e90 {
-// Always false (a trivial override).
-bool FUN_140011e90()
+// src: PC_PDB_2019 0x140011e90
+bool BGSProcedureBase::IsForceGreet() const
 {
     return false;
 }
-}   // namespace f4m_140011e90
 
 // @f4 0x140011ea0
-namespace f4m_140011ea0 {
-// Does nothing (an empty override or callback).
-void FUN_140011ea0()
+// src: PC_PDB_2019 0x140011ea0
+void IProcedure::Load(TESFile*)
 {
 }
-}   // namespace f4m_140011ea0
 
 // @f4 0x140011eb0
-namespace f4m_140011eb0 {
-// Does nothing (an empty override or callback).
-void FUN_140011eb0()
+// src: PC_PDB_2019 0x140011eb0
+void IProcedureTreeExecState::LoadGame(BGSLoadFormBuffer*, CustomActorPackageData*)
 {
 }
-}   // namespace f4m_140011eb0
 
 // @f4 0x140011ec0
 namespace f4m_140011ec0 {

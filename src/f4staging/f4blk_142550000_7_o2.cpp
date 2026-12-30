@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "BSPathingSearchRayCast.h"
+#include "BSPrecisionTimer.h"
+#include "WaterPathRayValidator.h"
 
 // @f4 0x142557080
 namespace f4m_142557080 {
@@ -668,19 +671,15 @@ void FUN_1425577a0(void* apArg1, void* apArg2, void* apArg3)
 }   // namespace f4m_1425577a0
 
 // @f4 0x1425577b0
-namespace f4m_1425577b0 {
-int64_t FUN_141b158f0();  // the current tick count
-
-// Answers whether the timer's limit (+0xB0) is set and has been exceeded since its start (+0xA8).
-bool FUN_1425577b0(char* object)
+// src: PC_PDB_2019 0x1425577b0
+bool BSPathingSearchRayCast::CheckUpdateTime() const
 {
-    int64_t limit = *reinterpret_cast<int64_t*>(object + 0xB0);
-    if (limit && FUN_141b158f0() - *reinterpret_cast<int64_t*>(object + 0xA8) > *reinterpret_cast<int64_t*>(object + 0xB0)) {
+    int64_t limit = UpdateTimer.iTargetTime;
+    if (limit && BSPrecisionTimer::GetTimer() - UpdateTimer.iStartTime > UpdateTimer.iTargetTime) {
         return true;
     }
     return false;
 }
-}   // namespace f4m_1425577b0
 
 // @f4 0x1425577f0
 namespace f4m_1425577f0 {
@@ -967,24 +966,18 @@ DispatchObject142557c10* FUN_142557c10(DispatchObject142557c10* self)
 }   // namespace f4m_142557c10
 
 // @f4 0x142557c30
-namespace f4m_142557c30 {
-class WaterPathRayValidator;
-
-bool FUN_142557c30(const WaterPathRayValidator*)
+// src: PC_PDB_2019 0x142557c30
+bool WaterPathRayValidator::ValidateZDelta(const BSPathSmootherPOV&, const BSPathSmootherPOV&)
 {
     return true;
 }
-}   // namespace f4m_142557c30
 
 // @f4 0x142557c40
-namespace f4m_142557c40 {
-class WaterPathRayValidator;
-
-bool FUN_142557c40(const WaterPathRayValidator*)
+// src: PC_PDB_2019 0x142557c40
+bool WaterPathRayValidator::ValidateCastResult(const BSPathSmootherPOV&, const BSFastNavmeshEdgeLocation&)
 {
     return true;
 }
-}   // namespace f4m_142557c40
 
 // @f4 0x142557c50
 namespace f4m_142557c50 {

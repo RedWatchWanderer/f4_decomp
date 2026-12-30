@@ -6,6 +6,8 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "PipboyObject.h"
+#include "PipboyValue.h"
 
 // @f4 0x140c320c0
 namespace f4m_140c320c0 {
@@ -688,12 +690,11 @@ BSFixedStringPipboyValueEntry* BSFixedStringPipboyValueEntryKernel::GetNewEntry(
 }   // namespace f4m_140c32d10
 
 // @f4 0x140c32d90
-namespace f4m_140c32d90 {
-unsigned char FUN_140c32d90(void* self)
+// src: PC_PDB_2019 0x140c32d90
+PipboyValue::SERIALIZATION_DATA_TYPE PipboyObject::GetType() const
 {
-    return 8;
+    return PipboyValue::SDT_OBJECT;
 }
-}   // namespace f4m_140c32d90
 
 // @f4 0x140c32da0
 namespace f4m_140c32da0 {

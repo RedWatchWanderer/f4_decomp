@@ -5,6 +5,9 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
+#include "BSJobs_JobList.h"
+#include "BSJobs_JobListLocal.h"
+#include "BSJobs_JobThread.h"
 
 // @f4 0x141b50000
 namespace f4m_141b50000 {
@@ -220,46 +223,24 @@ void FUN_141b50480(void* apArg1)
 }   // namespace f4m_141b50480
 
 // @f4 0x141b50490
-namespace f4m_141b50490 {
-// src: reasoned layout of the shared state
-struct State_141b50490 {
-    char unk00[0xc4];
-    unsigned int count;  // c4
-    char unkc8[4];
-    unsigned char mode;  // cc
-};
-
-struct Handle_141b50490 {
-    State_141b50490* state;  // 00
-};
-
-// src: reasoned; sets the mode and the count (capped at 32). Name unknown.
-void FUN_141b50490(const Handle_141b50490* handle, unsigned char mode, unsigned int count)
+namespace BSJobs {
+// src: PC_PDB_2019 0x141b50490
+void JobList::SetConcurrencyParameters(unsigned char aPriority, unsigned int aNumThreads)
 {
-    State_141b50490* state = handle->state;
-    state->mode = mode;
-    state->count = count < 0x20 ? count : 0x20;
+    JobListLocal* state = pJob;
+    state->OverallPriority = aPriority;
+    state->UsedThreads = aNumThreads < 0x20 ? aNumThreads : 0x20;
 }
-}   // namespace f4m_141b50490
+}
 
 // @f4 0x141b504c0
-namespace f4m_141b504c0 {
-// src: reasoned layout of the shared state
-struct State_141b504c0 {
-    char unk00[0xc4];
-    unsigned int count;  // c4
-};
-
-struct Handle_141b504c0 {
-    State_141b504c0* state;  // 00
-};
-
-// src: reasoned; 1 when the count is zero. Name unknown.
-int FUN_141b504c0(const Handle_141b504c0* handle)
+namespace BSJobs {
+// src: PC_PDB_2019 0x141b504c0
+bool JobList::GetSingleThreaded() const
 {
-    return handle->state->count == 0;
+    return pJob->UsedThreads == 0;
 }
-}   // namespace f4m_141b504c0
+}
 
 // @f4 0x141b504e0
 namespace f4m_141b504e0 {
@@ -288,26 +269,27 @@ int FUN_141b504e0(Owner* self)
 
 // @f4 0x141b504f0
 namespace f4m_141b504f0 {
-struct Object;
-struct Type1_0;
-
-struct Object
+namespace BSJobs {
+class JobListLocal
 {
-	Type1_0* p0;
+public:
+    char pad00[0xc4];
+    unsigned int UsedThreads;   // 0xC4
 };
 
-struct Type1_0
+class JobList
 {
-	char pad00[0xc4];
-	unsigned int uc4;
+public:
+    unsigned int GetNumUsedThreads() const;
+
+    JobListLocal* pJob;   // 0x0
 };
 
-
-
-unsigned int FUN_141b504f0(Object* apThis)
+// src: PC_PDB_2019 0x141b504f0
+unsigned int JobList::GetNumUsedThreads() const
 {
-
-	return apThis->p0->uc4;
+    return pJob->UsedThreads;
+}
 }
 }   // namespace f4m_141b504f0
 
@@ -341,23 +323,17 @@ void FUN_141b50520(void** apThis)
 }   // namespace f4m_141b50520
 
 // @f4 0x141b50540
-namespace f4m_141b50540 {
-bool FUN_141b54110(void* state);
-
-struct Handle_141b50540 {
-    void* state;  // 00
-};
-
-// src: reasoned; FUN_141b54110 on the state, or true without one. Name unknown.
-bool FUN_141b50540(const Handle_141b50540* handle)
+namespace BSJobs {
+// src: PC_PDB_2019 0x141b50540
+bool JobList::TryWait()
 {
-    void* state = handle->state;
+    JobListLocal* state = pJob;
     if (state) {
-        return FUN_141b54110(state);
+        return state->TryWait();
     }
     return true;
 }
-}   // namespace f4m_141b50540
+}
 
 // @f4 0x141b50560
 namespace f4m_141b50560 {
@@ -371,26 +347,16 @@ void FUN_141b50560(void** apThis)
 }   // namespace f4m_141b50560
 
 // @f4 0x141b50580
-namespace f4m_141b50580 {
-struct Object
+namespace BSJobs {
+// src: PC_PDB_2019 0x141b50580
+bool JobList::IsSubmitted() const
 {
-    uint8_t unknown000[0xC8];
-    uint32_t flags;
-};
-
-struct Wrapper
-{
-    Object* object;
-};
-
-bool FUN_141b50580(const Wrapper* wrapper)
-{
-    Object* object = wrapper->object;
-    uint32_t flags = object->flags;
+    JobListLocal* object = pJob;
+    uint32_t flags = object->Flags;
     flags >>= 1;
     return (uint8_t)~flags & 1;
 }
-}   // namespace f4m_141b50580
+}
 
 // @f4 0x141b505a0
 namespace f4m_141b505a0 {
@@ -501,15 +467,13 @@ void JobSystem::FUN_141b50690(uint32_t a_arg, uint32_t a_threadCount)
 }   // namespace f4m_141b50690
 
 // @f4 0x141b50710
-namespace f4m_141b50710 {
-void FUN_141b53db0();
-
-void FUN_141b50710(void)
+namespace BSJobs {
+// src: PC_PDB_2019 0x141b50710
+void ShutdownSystem()
 {
-    FUN_141b53db0();
-    return;
+    JobThread::ShutDown();
 }
-}   // namespace f4m_141b50710
+}
 
 // @f4 0x141b50720
 namespace f4m_141b50720 {

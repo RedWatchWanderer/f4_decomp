@@ -4,6 +4,8 @@
 #include <string.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSShader.h"
+#include "NiTexture.h"
 
 // @f4 0x142833440
 namespace f4m_142833440 {
@@ -152,26 +154,11 @@ Obj* FUN_1428339f0(Obj* self) { return (Obj*)((char*)self + 0x218); }
 }   // namespace f4m_1428339f0
 
 // @f4 0x142833a00
-namespace f4m_142833a00 {
-// An object with a pointer at +0x38.
-struct Holder_142833a00
+// src: PC_PDB_2019 0x142833a00
+BSGraphics::Texture* BSShader::QBSGraphicsTexture(NiTexture* apTexture)
 {
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* m_value;  // 38
-};
-
-// Returns the object's pointer at +0x38, or null when there is no object.
-void* FUN_142833a00(const Holder_142833a00* a_holder)
-{
-	return a_holder ? a_holder->m_value : 0;
+    return apTexture ? apTexture->pRendererTexture : 0;
 }
-}   // namespace f4m_142833a00
 
 // @f4 0x142833a10
 namespace f4m_142833a10 {

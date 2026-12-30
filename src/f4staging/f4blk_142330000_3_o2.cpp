@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include <stdint.h>
+#include "Scaleform_Render_RenderEvent.h"
+#include "Scaleform_Render_RenderQueueItem.h"
 
 // @f4 0x142333010
 namespace f4m_142333010 {
@@ -13,27 +15,26 @@ Obj* FUN_142333010(Obj* self) { return (Obj*)((char*)self + 0x2a0); }
 }   // namespace f4m_142333010
 
 // @f4 0x142333020
-namespace f4m_142333020 {
-struct Object_142333020
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142333020
+RenderQueueItem::Interface* RenderQueueItem::GetInterface() const
 {
-    uint64_t value; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t FUN_142333020(const Object_142333020* object)
-{
-    return object->value;
+    return pImpl;
 }
-}   // namespace f4m_142333020
+}
+}
 
 // @f4 0x142333030
-namespace f4m_142333030 {
-// Always false (a trivial override).
-bool FUN_142333030()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142333030
+bool RenderEvent::GetListenerStatus() const
 {
     return false;
 }
-}   // namespace f4m_142333030
+}
+}
 
 // @f4 0x142333040
 namespace f4m_142333040 {

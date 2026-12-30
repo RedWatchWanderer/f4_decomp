@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <functional>
+#include "BSScript_Array.h"
 
 // @f4 0x142718000
 namespace f4m_142718000 {
@@ -258,13 +259,13 @@ int FUN_142718340(__int64 obj, __int64 value, __int64 value2, __int64 obj2)
 }   // namespace f4m_142718340
 
 // @f4 0x142718440
-namespace f4m_142718440 {
-// Always true (a trivial override).
-bool FUN_142718440()
+namespace BSScript {
+// src: PC_PDB_2019 0x142718440
+bool Array::SaveEmptyArray(BSStorage&, const IVMSaveLoadInterface&)
 {
     return true;
 }
-}   // namespace f4m_142718440
+}
 
 // @f4 0x142718790
 namespace f4m_142718790 {

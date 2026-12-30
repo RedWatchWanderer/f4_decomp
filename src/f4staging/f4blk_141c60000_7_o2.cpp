@@ -5,6 +5,12 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "NiMeshPSysData.h"
+#include "NiPSysAirFieldAirFrictionCtlr.h"
+#include "NiPSysAirFieldInheritVelocityCtlr.h"
+#include "NiPSysModifierFloatCtlr.h"
+#include "NiPSysUpdateCtlr.h"
+#include "NiTimeController.h"
 
 // @f4 0x141c67000
 namespace f4m_141c67000 {
@@ -97,16 +103,13 @@ Object* FUN_141c67040(Object* apThis)
 }   // namespace f4m_141c67040
 
 // @f4 0x141c670b0
-namespace f4m_141c670b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c66710();
-
-void FUN_141c670b0(void)
+namespace CreateNS_NiMeshPSysData {
+// src: PC_PDB_2019 0x141c670b0
+NiObject* Create()
 {
-    FUN_141c66710();
-    return;
+    return NiMeshPSysData::CreateObject();
 }
-}   // namespace f4m_141c670b0
+}
 
 // @f4 0x141c670c0
 namespace f4m_141c670c0 {
@@ -360,14 +363,11 @@ void FUN_141c673d0(SlotArray* array, unsigned int index, void** value)
 }   // namespace f4m_141c673d0
 
 // @f4 0x141c67440
-namespace f4m_141c67440 {
-struct Obj {
-    char m_pad[0xb8];
-    unsigned char m_value;
-};
-
-void FUN_141c67440(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_141c67440
+// src: PC_PDB_2019 0x141c67440
+void NiMeshPSysData::SetFillPoolsOnLoad(bool bFill)
+{
+    m_bFillPoolsOnLoad = bFill;
+}
 
 // @f4 0x141c67450
 namespace f4m_141c67450 {
@@ -426,59 +426,39 @@ void FUN_141c67450(PointerArray* array, uint16_t newSize)
 }   // namespace f4m_141c67450
 
 // @f4 0x141c67620
-namespace f4m_141c67620 {
-void FUN_141ba6580();
-
-void FUN_141c67620(void)
+// src: PC_PDB_2019 0x141c67620
+void NiPSysUpdateCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141ba6580();
-    return;
+    NiTimeController::LoadBinary(kStream);
 }
-}   // namespace f4m_141c67620
 
 // @f4 0x141c67630
-namespace f4m_141c67630 {
-void FUN_141ba6680();
-
-void FUN_141c67630(void)
+// src: PC_PDB_2019 0x141c67630
+void NiPSysUpdateCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141ba6680();
-    return;
+    NiTimeController::LinkObject(kStream);
 }
-}   // namespace f4m_141c67630
 
 // @f4 0x141c67640
-namespace f4m_141c67640 {
-void FUN_141ba66e0();
-
-void FUN_141c67640(void)
+// src: PC_PDB_2019 0x141c67640
+bool NiPSysUpdateCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141ba66e0();
-    return;
+    return NiTimeController::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c67640
 
 // @f4 0x141c67650
-namespace f4m_141c67650 {
-void FUN_141ba6730();
-
-void FUN_141c67650(void)
+// src: PC_PDB_2019 0x141c67650
+void NiPSysUpdateCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141ba6730();
-    return;
+    NiTimeController::SaveBinary(kStream);
 }
-}   // namespace f4m_141c67650
 
 // @f4 0x141c67660
-namespace f4m_141c67660 {
-void FUN_141ba6840();
-
-void FUN_141c67660(void)
+// src: PC_PDB_2019 0x141c67660
+bool NiPSysUpdateCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141ba6840();
-    return;
+    return NiTimeController::IsEqual(pkObject);
 }
-}   // namespace f4m_141c67660
 
 // @f4 0x141c67720
 namespace f4m_141c67720 {
@@ -618,16 +598,13 @@ bool FUN_141c67960(Object* object)
 }   // namespace f4m_141c67960
 
 // @f4 0x141c679b0
-namespace f4m_141c679b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c67670();
-
-void FUN_141c679b0(void)
+namespace CreateNS_NiPSysUpdateCtlr {
+// src: PC_PDB_2019 0x141c679b0
+NiObject* Create()
 {
-    FUN_141c67670();
-    return;
+    return NiPSysUpdateCtlr::CreateObject();
 }
-}   // namespace f4m_141c679b0
+}
 
 // @f4 0x141c679d0
 namespace f4m_141c679d0 {
@@ -720,59 +697,39 @@ NiObject* FUN_141c67a40(NiPSysAirFieldAirFrictionCtlr* self, NiCloningProcess* c
 }   // namespace f4m_141c67a40
 
 // @f4 0x141c67b20
-namespace f4m_141c67b20 {
-void FUN_141c7fed0();
-
-void FUN_141c67b20(void)
+// src: PC_PDB_2019 0x141c67b20
+void NiPSysAirFieldAirFrictionCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c67b20
 
 // @f4 0x141c67b30
-namespace f4m_141c67b30 {
-void FUN_141c7ff10();
-
-void FUN_141c67b30(void)
+// src: PC_PDB_2019 0x141c67b30
+void NiPSysAirFieldAirFrictionCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c67b30
 
 // @f4 0x141c67b40
-namespace f4m_141c67b40 {
-void FUN_141c7ffc0();
-
-void FUN_141c67b40(void)
+// src: PC_PDB_2019 0x141c67b40
+bool NiPSysAirFieldAirFrictionCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c67b40
 
 // @f4 0x141c67b50
-namespace f4m_141c67b50 {
-void FUN_141c7ffd0();
-
-void FUN_141c67b50(void)
+// src: PC_PDB_2019 0x141c67b50
+void NiPSysAirFieldAirFrictionCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c67b50
 
 // @f4 0x141c67b60
-namespace f4m_141c67b60 {
-void FUN_141c7ffe0();
-
-void FUN_141c67b60(void)
+// src: PC_PDB_2019 0x141c67b60
+bool NiPSysAirFieldAirFrictionCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c67b60
 
 // @f4 0x141c67b70
 namespace f4m_141c67b70 {
@@ -1086,15 +1043,13 @@ void NiPSysAirFieldAirFrictionCtlr::FUN_141c67d20(float& value) const
 }   // namespace f4m_141c67d20
 
 // @f4 0x141c67d60
-namespace f4m_141c67d60 {
-void FUN_141c67b70();
-
-void FUN_141c67d60(void)
+namespace CreateNS_NiPSysAirFieldAirFrictionCtlr {
+// src: PC_PDB_2019 0x141c67d60
+NiObject* Create()
 {
-    FUN_141c67b70();
-    return;
+    return NiPSysAirFieldAirFrictionCtlr::CreateObject();
 }
-}   // namespace f4m_141c67d60
+}
 
 // @f4 0x141c67d70
 namespace f4m_141c67d70 {
@@ -1209,56 +1164,37 @@ NiObject* FUN_141c67e40(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProces
 }   // namespace f4m_141c67e40
 
 // @f4 0x141c67f20
-namespace f4m_141c67f20 {
-void FUN_141c7fed0();
-
-void FUN_141c67f20(void)
+// src: PC_PDB_2019 0x141c67f20
+void NiPSysAirFieldInheritVelocityCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c67f20
 
 // @f4 0x141c67f30
-namespace f4m_141c67f30 {
-void FUN_141c7ff10();
-
-void FUN_141c67f30(void)
+// src: PC_PDB_2019 0x141c67f30
+void NiPSysAirFieldInheritVelocityCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c67f30
 
 // @f4 0x141c67f40
-namespace f4m_141c67f40 {
-void FUN_141c7ffc0();
-
-void FUN_141c67f40(void)
+// src: PC_PDB_2019 0x141c67f40
+bool NiPSysAirFieldInheritVelocityCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c67f40
 
 // @f4 0x141c67f50
-namespace f4m_141c67f50 {
-void FUN_141c7ffd0();
-
-void FUN_141c67f50(void)
+// src: PC_PDB_2019 0x141c67f50
+void NiPSysAirFieldInheritVelocityCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c67f50
 
 // @f4 0x141c67f60
-namespace f4m_141c67f60 {
-void FUN_141c7ffe0();
-
-void FUN_141c67f60(void)
+// src: PC_PDB_2019 0x141c67f60
+bool NiPSysAirFieldInheritVelocityCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c67f60
+

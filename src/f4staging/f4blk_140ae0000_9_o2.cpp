@@ -4,6 +4,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "Interface3D_Renderer.h"
 
 // @f4 0x140ae97e0
 namespace f4m_140ae97e0 {
@@ -413,29 +414,19 @@ uint32_t ModeOwner::FUN_140ae9d00() const
 }   // namespace f4m_140ae9d00
 
 // @f4 0x140ae9da0
-namespace f4m_140ae9da0 {
-// src: reasoned name. An object with a mode at +0x60, a style at +0x68 and an override at +0x1c0 (-1 for none).
-struct ModeStyleChoice {
-    char unk000[0x60];
-    int32_t mode;      // 60
-    char unk064[4];
-    int32_t style;     // 68
-    char unk06C[0x154];
-    int32_t override;  // 1C0
-};
-
-// src: reasoned name. The override when set; else 0x3f for modes 2 and 3, else by style (0x3c, 0x3f, 0x40, or -1).
-int32_t FUN_140ae9da0(const ModeStyleChoice* choice)
+namespace Interface3D {
+// src: PC_PDB_2019 0x140ae9da0
+unsigned int Renderer::FinalOffscreenTarget()
 {
-    int32_t result = choice->override;
+    int32_t result = iCustomRenderTarget;
     if (result == -1) {
-        switch (choice->mode) {
+        switch (postfx) {
         case 2:
         case 3:
             result = 0x3f;
             break;
         default:
-            switch (choice->style) {
+            switch (omsize) {
             case 0:
                 result = 0x3c;
                 break;
@@ -450,7 +441,7 @@ int32_t FUN_140ae9da0(const ModeStyleChoice* choice)
     }
     return result;
 }
-}   // namespace f4m_140ae9da0
+}
 
 // @f4 0x140ae9de0
 namespace f4m_140ae9de0 {

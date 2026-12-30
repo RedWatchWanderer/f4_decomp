@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_Text_StyledText.h"
 
 // @f4 0x1423e3000
 namespace f4m_1423e3000 {
@@ -673,24 +674,32 @@ void FUN_1423e33f0(Buffer* buffer, uint32_t value)
 }   // namespace f4m_1423e33f0
 
 // @f4 0x1423e3470
-namespace f4m_1423e3470 {
-void FUN_142278750(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
-
-void FUN_1423e3470(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1423e3470
+unsigned __int64 StyledText::AppendString(
+    const char* putf8String, unsigned __int64 stringSize, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt)
 {
-	FUN_142278750(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
+    return AppendString(putf8String, stringSize, StyledText::NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
 }
-}   // namespace f4m_1423e3470
+}
+}
+}
 
 // @f4 0x1423e34a0
-namespace f4m_1423e34a0 {
-void FUN_142278aa0(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
-
-void FUN_1423e34a0(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+namespace Scaleform {
+namespace Render {
+namespace Text {
+// src: PC_PDB_2019 0x1423e34a0
+unsigned __int64 StyledText::AppendString(
+    const wchar_t* pstr, unsigned __int64 length, const TextFormat* pdefTextFmt, const ParagraphFormat* pdefParaFmt)
 {
-	FUN_142278aa0(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
+    return AppendString(pstr, length, StyledText::NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
 }
-}   // namespace f4m_1423e34a0
+}
+}
+}
 
 // @f4 0x1423e34d0
 namespace f4m_1423e34d0 {

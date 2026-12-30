@@ -7,6 +7,8 @@
 #include <new>
 #include <stddef.h>
 #include "BSSimpleList.h"
+#include "BGSDebrisData.h"
+#include "BGSPreloadable.h"
 
 // @f4 0x1402ec050
 namespace f4m_1402ec050 {
@@ -326,20 +328,18 @@ void BSResource_IDArray::Clear(bool freeMemory)
 }   // namespace f4m_1402ec420
 
 // @f4 0x1402ec450
-namespace f4m_1402ec450 {
-// Does nothing (an empty override or callback).
-void FUN_1402ec450()
+// src: PC_PDB_2019 0x1402ec450
+void BGSPreloadable::ClearDataComponent()
 {
 }
-}   // namespace f4m_1402ec450
 
 // @f4 0x1402ec460
-namespace f4m_1402ec460 {
-// Does nothing (an empty override or callback).
-void FUN_1402ec460()
+class BaseFormComponent;
+
+// src: PC_PDB_2019 0x1402ec460
+void BGSPreloadable::CopyComponent(BaseFormComponent*)
 {
 }
-}   // namespace f4m_1402ec460
 
 // @f4 0x1402ec510
 namespace f4m_1402ec510 {
@@ -369,28 +369,11 @@ uint64_t FUN_1402ec520(const Object_1402ec520* object)
 }   // namespace f4m_1402ec520
 
 // @f4 0x1402ec530
-namespace f4m_1402ec530 {
-struct Record_1402ec530
+// src: PC_PDB_2019 0x1402ec530
+bool BGSDebrisData::GetHasCollisionData()
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned short unk50;
-    signed char flags;
-};
-
-int FUN_1402ec530(const Record_1402ec530* record)
-{
-    return record->flags & 1;
+    return cFlags & 1;
 }
-}   // namespace f4m_1402ec530
 
 // @f4 0x1402ec540
 namespace f4m_1402ec540 {
@@ -447,12 +430,10 @@ OBJECT_TYPE GetBGSDebrisFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_1402ec580
 
 // @f4 0x1402ec590
-namespace f4m_1402ec590 {
-// Does nothing (an empty override or callback).
-void FUN_1402ec590()
+// src: PC_PDB_2019 0x1402ec590
+void BGSPreloadable::InitializeDataComponent()
 {
 }
-}   // namespace f4m_1402ec590
 
 // @f4 0x1402ec5a0
 namespace f4m_1402ec5a0 {

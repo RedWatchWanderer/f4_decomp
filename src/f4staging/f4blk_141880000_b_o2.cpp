@@ -2,17 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbGeneratorOutputUtils.h"
 #include "havok_base.h"
 
 // @f4 0x14188b200
-namespace f4m_14188b200 {
-void FUN_14188a020(void*, void*, unsigned char);
-
-void FUN_14188b200(void* apArg1, void* apArg2)
+// src: PC_PDB_2019 0x14188b200
+void hkbGeneratorOutputUtils::copyGeneratorOutput(const hkbGeneratorOutput& from, hkbGeneratorOutput& to)
 {
-    FUN_14188a020(apArg1, apArg2, 1);
+    copyTrackData(from, to, true);
 }
-}   // namespace f4m_14188b200
 
 // @f4 0x14188b380
 namespace f4m_14188b380 {

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSPathingLOSMap.h"
 
 // @f4 0x14251f0f0
 namespace f4m_14251f0f0 {
@@ -1011,14 +1012,13 @@ bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned meshID, unsigned& offset) {
 }   // namespace f4m_14251fe70
 
 // @f4 0x14251ff00
-namespace f4m_14251ff00 {
-// Raises every non-positive entry of the signed byte table at +0x30 (count at +0x50) to 127.
-void FUN_14251ff00(char* object)
+// src: PC_PDB_2019 0x14251ff00
+void BSPathingLOSMap::ClearUnseenTriangles()
 {
-    for (uint32_t i = 0; i < *reinterpret_cast<uint32_t*>(object + 0x50); ++i) {
-        if ((*reinterpret_cast<signed char**>(object + 0x30))[i] <= 0) {
-            (*reinterpret_cast<signed char**>(object + 0x30))[i] = 127;
+    for (uint32_t i = 0; i < iTotalTriangleCount; ++i) {
+        if ((pTriangleScores)[i] <= 0) {
+            (pTriangleScores)[i] = 127;
         }
     }
 }
-}   // namespace f4m_14251ff00
+

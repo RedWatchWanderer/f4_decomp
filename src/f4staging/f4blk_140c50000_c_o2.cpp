@@ -36,23 +36,29 @@ bool FUN_140c5c040(void* context, ManagedObject* const& object)
 
 // @f4 0x140c5c090
 namespace f4m_140c5c090 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of DispelEffect.  src: RTTI
 extern const void* const DAT_142d2ee18[];
 
-struct CombatInventoryItem {
+class Actor;
+class MagicItem;
+class EffectItem;
+
+class DispelEffect {
+public:
     const void* const* vftable;
 
-    CombatInventoryItem* FUN_140c5c090();
+    DispelEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
-// Base class constructor.
-void FUN_140c4e360(CombatInventoryItem* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::FUN_140c5c090()
+// Base class constructor.
+// src: PC_PDB_2019 0x140c4e360
+void ActiveEffect(DispelEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+
+// src: PC_PDB_2019 0x140c5c090
+DispelEffect::DispelEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    FUN_140c4e360(this);
+    ActiveEffect(this, apCaster, apSpell, apEffect);
     vftable = DAT_142d2ee18;
-    return this;
 }
 }   // namespace f4m_140c5c090
 
@@ -521,142 +527,149 @@ bool FUN_140c5c9f0(void* context, Entry140c5c9f0** item)
 
 // @f4 0x140c5ca40
 namespace f4m_140c5ca40 {
-// src: PDB 1.10.155
-struct Actor;
-struct MagicItem;
-struct EffectItem;
-struct ActorValueInfo;
+class Actor;
+class MagicItem;
+class EffectItem;
+class ActorValueInfo;
 
-// src: PDB 1.10.155
 struct EffectSetting {
-    char pad0[0xcc];
-    float fSecondaryAVWeight;                 // 0xcc
-    char pad1[0x28];                          // 0xd0..
-    const ActorValueInfo* pSecondaryAV;       // 0xf8
+	char pad0[0xcc];
+	float fSecondaryAVWeight;                 // 0xcc
+	char pad1[0x28];                          // 0xd0..
+	const ActorValueInfo* pSecondaryAV;       // 0xf8
 };
 
-// ValueModifierEffect ctor.  src: PDB 1.10.155
-extern void FUN_140c8a820(void* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
-// ActiveEffect::QEffectSetting.  src: PDB 1.10.155
-extern EffectSetting* FUN_140c4eb80(void* self);
+extern void ValueModifierEffect_ctor(void* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect); // 0x140c8a820
+extern EffectSetting* ActiveEffect_QEffectSetting(void* self); // 0x140c4eb80
 
-// DualValueModifierEffect_vtbl.  src: PDB 1.10.155
-extern const unsigned char DAT_142d2f018[];
+extern const unsigned char DAT_142d2f018[]; // DualValueModifierEffect::`vftable'
 
-// src: PDB 1.10.155
-struct ValueModifierEffect {
-    const void* __vftable;                    // 0x00
-    char pad[0xa0];                           // 0x08..
+class ValueModifierEffect {
+public:
+	const void* __vftable;                    // 0x00
+	char pad[0xa0];                           // 0x08..
 };
 
-// src: PDB 1.10.155
-struct DualValueModifierEffect : ValueModifierEffect {
-    const ActorValueInfo* pSecondaryActorValue; // 0xa8
-    float fSecondaryAVWeight;                   // 0xb0
+class DualValueModifierEffect : public ValueModifierEffect {
+public:
+	const ActorValueInfo* pSecondaryActorValue; // 0xa8
+	float fSecondaryAVWeight;                   // 0xb0
+
+	// src: PC_PDB_2019 0x140c5ca40
+	DualValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 
-// DualValueModifierEffect::DualValueModifierEffect  src: PDB 1.10.155
-DualValueModifierEffect* FUN_140c5ca40(DualValueModifierEffect* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: PC_PDB_2019 0x140c5ca40
+DualValueModifierEffect::DualValueModifierEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    FUN_140c8a820(self, apCaster, apSpell, apEffect);
-    self->__vftable = DAT_142d2f018;
-    self->pSecondaryActorValue = FUN_140c4eb80(self)->pSecondaryAV;
-    EffectSetting* setting = FUN_140c4eb80(self);
-    if (setting->pSecondaryAV != nullptr) {
-        self->fSecondaryAVWeight = _mm_cvtss_f32(_mm_load_ss(&setting->fSecondaryAVWeight));
-        return self;
-    }
-    self->fSecondaryAVWeight = _mm_cvtss_f32(_mm_setzero_ps());
-    return self;
+	ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
+	this->__vftable = DAT_142d2f018;
+	this->pSecondaryActorValue = ActiveEffect_QEffectSetting(this)->pSecondaryAV;
+	EffectSetting* setting = ActiveEffect_QEffectSetting(this);
+	if (setting->pSecondaryAV != nullptr) {
+		this->fSecondaryAVWeight = _mm_cvtss_f32(_mm_load_ss(&setting->fSecondaryAVWeight));
+		return;
+	}
+	this->fSecondaryAVWeight = _mm_cvtss_f32(_mm_setzero_ps());
 }
 }   // namespace f4m_140c5ca40
 
 // @f4 0x140c5cac0
 namespace f4m_140c5cac0 {
-struct Object;
-struct Localm18;
-struct Localm28;
-class Type3_8;
-class Type4_8;
+class Actor;
+class MagicItem;
+class TESForm;
+class TBO_InstanceData;
+struct BSTSmartPointerIntrusiveRefCount;
 
-struct Memberb0_Object
+class MagicTarget
 {
-	char data[0x8];
+public:
+	Actor* GetTargetAsActor(); // 0x140c6cc60
 };
 
-struct Object
+class BGSEntryPoint
 {
-	char pad00[0x48];
-	unsigned __int64 u48;
+public:
+	enum ENTRY_POINT : int;
+	static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...); // 0x140560d00
+};
+
+template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+	T* pPtr;
+};
+
+class ActiveEffect
+{
+public:
+	virtual void unk00() = 0;
+	virtual void AdjustForPerks(Actor* apCaster, MagicTarget* apTarget); // 0x140c4e860
+
+	char pad08[0x40];
+	MagicItem* pSpell;
 	char pad50[0x60];
-	Memberb0_Object kb0;
 };
 
-struct Localm18
+class DualValueModifierEffect : public ActiveEffect
+{
+public:
+	// src: PC_PDB_2019 0x140c5cac0
+	virtual void AdjustForPerks(Actor* apCaster, MagicTarget* apTarget);
+
+	float fSecondaryAVWeight; // 0xb0
+};
+
+struct BGSObjectInstance
 {
 	char pad00[0x8];
-	Type4_8* p8;
+	BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-struct Localm28
+class BSIntrusiveRefCounted
 {
-	char pad00[0x8];
-	Type3_8* p8;
-};
-
-class Type3_8
-{
-
 public:
 	virtual void V0(unsigned int);
-	volatile long u8;
+	volatile long uiRefCount; // 0x8
 };
 
-class Type4_8
+void BGSObjectInstance_ctor(void*, unsigned __int64, unsigned int); // 0x1402f7b50
+
+// src: PC_PDB_2019 0x140c5cac0
+void DualValueModifierEffect::AdjustForPerks(Actor* apCaster, MagicTarget* apTarget)
 {
-
-public:
-	virtual void V0(unsigned int);
-	volatile long u8;
-};
-
-unsigned __int64 FUN_140c6cc60(unsigned __int64);
-void FUN_140c4e860(Object*, unsigned __int64, unsigned __int64);
-void FUN_1402f7b50(void*, unsigned __int64, unsigned int);
-void FUN_140560d00(unsigned int, unsigned __int64, void*, void*, void*);
-
-void FUN_140c5cac0(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Localm28 kLocalm28;
-	Localm18 kLocalm18;
-	unsigned __int64 v0;
-	if (auiArg2)
+	BGSObjectInstance spellInstance;
+	BGSObjectInstance targetInstance;
+	Actor* ptargetActor;
+	if (apTarget)
 	{
-	unsigned __int64 r0 = FUN_140c6cc60(auiArg2);
-	v0 = r0;
+	Actor* r0 = apTarget->GetTargetAsActor();
+	ptargetActor = r0;
 	}
 	else
 	{
-	v0 = 0;
+	ptargetActor = 0;
 	}
-	FUN_140c4e860(apThis, auiArg1, auiArg2);
-	if (auiArg1)
+	ActiveEffect::AdjustForPerks(apCaster, apTarget);
+	if (apCaster)
 	{
-	FUN_1402f7b50(&kLocalm18, apThis->u48, 0);
-	FUN_1402f7b50(&kLocalm28, v0, 0);
-	FUN_140560d00(0x1f, auiArg1, &kLocalm18, &kLocalm28, &apThis->kb0);
-	Type3_8* v1 = kLocalm28.p8;
+	BGSObjectInstance_ctor(&targetInstance, (unsigned __int64)this->pSpell, 0);
+	BGSObjectInstance_ctor(&spellInstance, (unsigned __int64)ptargetActor, 0);
+	BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x1f, apCaster, &targetInstance, &spellInstance, &this->fSecondaryAVWeight);
+	BSIntrusiveRefCounted* v1 = (BSIntrusiveRefCounted*)spellInstance.spInstanceData.pPtr;
 	if (v1)
 	{
-	if (!_InterlockedDecrement(&v1->u8))
+	if (!_InterlockedDecrement(&v1->uiRefCount))
 	{
 	v1->V0(1);
 	}
 	}
-	Type4_8* v2 = kLocalm18.p8;
+	BSIntrusiveRefCounted* v2 = (BSIntrusiveRefCounted*)targetInstance.spInstanceData.pPtr;
 	if (v2)
 	{
-	if (!_InterlockedDecrement(&v2->u8))
+	if (!_InterlockedDecrement(&v2->uiRefCount))
 	{
 	v2->V0(1);
 	}
@@ -667,33 +680,36 @@ void FUN_140c5cac0(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 au
 
 // @f4 0x140c5cba0
 namespace f4m_140c5cba0 {
-// Saves the effect as any active effect, then the value at +0xB0.
+// src: PC_PDB_2019 0x140c5cba0
+// Saves the effect as any active effect, then the secondary actor value weight.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
+class ActorValueInfo;
 
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSSaveFormBuffer); its data, capacity and position fields are named in our own words
-class BGSSaveFormBuffer
+// src: RTTI (BGSSaveGameBuffer)
+class BGSSaveGameBuffer
 {
 public:
-    void FUN_140d0a110(uint32_t size);   // grows the buffer to hold a size
+    void ExpandBuffer(unsigned int auiMinSize);
 
-    // Appends a value to the buffer.
     template <class T>
     void Write(T value)
     {
-        uint32_t end = position + sizeof(T);
-        if (end > capacity)
-            FUN_140d0a110(end);
-        *reinterpret_cast<T*>(data + position) = value;
-        position = end;
+        uint32_t end = iBufferPosition + sizeof(T);
+        if (end > iBufferSize)
+            ExpandBuffer(end);
+        *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 
     unsigned char unknown000[0x8];
-    char* data;          // 008
-    uint32_t capacity;   // 010
-    uint32_t position;   // 014
+    char* Buffer;              // 008
+    uint32_t iBufferSize;      // 010
+    uint32_t iBufferPosition;  // 014
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
 };
 
 // src: RTTI (ActiveEffect)
@@ -701,63 +717,90 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    void FUN_140c4f3d0(BGSSaveFormBuffer* buffer) const;   // the active effect's own SaveGame
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
 
-// src: RTTI (DualValueModifierEffect; base ValueModifierEffect); the value is named by its offset
+// src: RTTI (DualValueModifierEffect; base ValueModifierEffect)
 class DualValueModifierEffect : public ActiveEffect
 {
 public:
-    void FUN_140c5cba0(BGSSaveFormBuffer* buffer) const;   // SaveGame
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 
-    unsigned char unknown008[0xA8];
-    float unknown0B0;   // 0B0
+    unsigned char unknown008[0xA0];
+    const ActorValueInfo* pSecondaryActorValue; // 0xA8
+    float fSecondaryAVWeight;                    // 0xB0
 };
 
-void DualValueModifierEffect::FUN_140c5cba0(BGSSaveFormBuffer* buffer) const
+void DualValueModifierEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    ActiveEffect::FUN_140c4f3d0(buffer);
-    buffer->Write(unknown0B0);
+    ActiveEffect::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->Write(fSecondaryAVWeight);
 }
 }   // namespace f4m_140c5cba0
 
 // @f4 0x140c5cc00
 namespace f4m_140c5cc00 {
-struct Object;
+// src: PC_PDB_2019 0x140c5cc00
 
-struct Memberb0_Object
+class BGSLoadGameBuffer
 {
-	char data[0x8];
+public:
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
 };
 
-struct Object
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-	char pad00[0xb0];
-	Memberb0_Object kb0;
+};
+
+class ActorValueInfo;
+
+class ActiveEffect
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class DualValueModifierEffect : public ActiveEffect
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    unsigned char unknown008[0xA0];
+    const ActorValueInfo* pSecondaryActorValue; // 0xA8
+    float fSecondaryAVWeight;                    // 0xB0
 };
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
-void FUN_140c4f660(Object*);
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
 
-void FUN_140c5cc00(Object* apThis, unsigned __int64 auiArg1)
+void DualValueModifierEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-	unsigned int v0 = DAT_146a8c9c0;
-	DAT_146a8c9c0 = 0x5c;
-	FUN_140c4f660(apThis);
-	FUN_140d06e20(auiArg1, &apThis->kb0, 4, 4);
-	DAT_146a8c9c0 = v0;
+    unsigned int v0 = DAT_146a8c9c0;
+    DAT_146a8c9c0 = 0x5c;
+    ActiveEffect::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&this->fSecondaryAVWeight, 4, 4);
+    DAT_146a8c9c0 = v0;
 }
 }   // namespace f4m_140c5cc00
 
 // @f4 0x140c5cd40
 namespace f4m_140c5cd40 {
-struct Obj {
-    char m_pad_0x0[0xa8];
-    void* m_value;
+class ActorValueInfo;
+
+class DualValueModifierEffect {
+public:
+    virtual ~DualValueModifierEffect();
+    char pad08[0xa0];
+    const ActorValueInfo* pSecondaryActorValue; // a8
+
+    // src: PC_PDB_2019 0x140c5cd40
+    virtual const ActorValueInfo* GetAdditionalActorValue() const;
 };
 
-void* FUN_140c5cd40(Obj* self) { return self->m_value; }
+// src: PC_PDB_2019 0x140c5cd40
+const ActorValueInfo* DualValueModifierEffect::GetAdditionalActorValue() const
+{
+    return pSecondaryActorValue;
+}
 }   // namespace f4m_140c5cd40
 
 // @f4 0x140c5cd50
@@ -835,39 +878,20 @@ float DualValueModifierEffect::GetSecondaryMagnitude() const
 
 // @f4 0x140c5cdb0
 namespace f4m_140c5cdb0 {
-// FUN_140c5cdb0: returns the float at +0xB0.
-// src: reasoned (name unknown)
-struct Object_140c5cdb0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    float    value;  // B0
+class DualValueModifierEffect {
+public:
+    virtual ~DualValueModifierEffect();
+    char pad08[0xa8];
+    float fSecondaryAVWeight; // b0
 
-    float FUN_140c5cdb0();
+    // src: PC_PDB_2019 0x140c5cdb0
+    virtual float GetSecondaryAVWeight() const;
 };
 
-float Object_140c5cdb0::FUN_140c5cdb0()
+// src: PC_PDB_2019 0x140c5cdb0
+float DualValueModifierEffect::GetSecondaryAVWeight() const
 {
-    return value;
+    return fSecondaryAVWeight;
 }
 }   // namespace f4m_140c5cdb0
 

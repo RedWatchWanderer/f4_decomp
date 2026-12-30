@@ -2,17 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ArchiveManager.h"
 
 // @f4 0x141b5b380
-namespace f4m_141b5b380 {
-void* FUN_141b5b130(void* object, void* key);
-
-// src: reasoned; true when FUN_141b5b130 finds something. Name unknown.
-bool FUN_141b5b380(void* object, void* key)
+// src: PC_PDB_2019 0x141b5b380
+bool ArchiveManager::FindFile(const char* apFileName, ARCHIVE_TYPE aeArchiveType)
 {
-    return FUN_141b5b130(object, key) != 0;
+    return GetArchiveForFile(apFileName, aeArchiveType) != NULL;
 }
-}   // namespace f4m_141b5b380
 
 // @f4 0x141b5b3a0
 namespace f4m_141b5b3a0 {

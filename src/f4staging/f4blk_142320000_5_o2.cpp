@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "Scaleform_Render_TreeCacheRoot.h"
+#include "Scaleform_Render_VertexPath.h"
 
 // @f4 0x142325030
 namespace f4m_142325030 {
@@ -79,12 +81,14 @@ Owner_142325090* FUN_142325090(Member_142325090* member)
 }   // namespace f4m_142325090
 
 // @f4 0x1423250a0
-namespace f4m_1423250a0 {
-// Does nothing (an empty override or callback).
-void FUN_1423250a0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423250a0
+void VertexPath::GetMesh(unsigned int, TessMesh*) const
 {
 }
-}   // namespace f4m_1423250a0
+}
+}
 
 // @f4 0x1423250b0
 namespace f4m_1423250b0 {
@@ -178,31 +182,48 @@ void* FUN_1423250b0_Object::FUN_1423250b0() const
 }   // namespace f4m_1423250b0
 
 // @f4 0x1423250e0
-namespace f4m_1423250e0 {
-// Returns zero.
-int FUN_1423250e0() { return 0; }
-}   // namespace f4m_1423250e0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423250e0
+unsigned int VertexPath::GetMeshCount() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x1423250f0
-namespace f4m_1423250f0 {
-// Returns zero.
-int FUN_1423250f0() { return 0; }
-}   // namespace f4m_1423250f0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423250f0
+unsigned int VertexPath::GetMeshTriangleCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142325100
-namespace f4m_142325100 {
-// Returns zero.
-int FUN_142325100() { return 0; }
-}   // namespace f4m_142325100
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142325100
+unsigned int VertexPath::GetMeshVertexCount(unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142325110
-namespace f4m_142325110 {
-// Returns its argument unchanged.
-void* FUN_142325110(void* object)
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142325110
+TreeCacheRoot* TreeCacheRoot::GetThis()
 {
-    return object;
+    return this;
 }
-}   // namespace f4m_142325110
+}
+}
 
 // @f4 0x142325120
 namespace f4m_142325120 {
@@ -238,24 +259,36 @@ void* Unk142325120::FUN_142325120()
 }   // namespace f4m_142325120
 
 // @f4 0x142325130
-namespace f4m_142325130 {
-// Does nothing (an empty override or callback).
-void FUN_142325130()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142325130
+void VertexPath::GetTrianglesI16(unsigned int, unsigned short*, unsigned int, unsigned int) const
 {
 }
-}   // namespace f4m_142325130
+}
+}
 
 // @f4 0x142325140
-namespace f4m_142325140 {
-// Returns zero.
-int FUN_142325140() { return 0; }
-}   // namespace f4m_142325140
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142325140
+unsigned int VertexPath::GetVertexCount() const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142325150
-namespace f4m_142325150 {
-// Returns zero.
-int FUN_142325150() { return 0; }
-}   // namespace f4m_142325150
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142325150
+unsigned int VertexPath::GetVertices(TessMesh*, TessVertex*, unsigned int) const
+{
+    return 0;
+}
+}
+}
 
 // @f4 0x142325160
 namespace f4m_142325160 {
@@ -537,12 +570,14 @@ Arg1* FUN_142325520(void*, Arg1* apArg1)
 }   // namespace f4m_142325520
 
 // @f4 0x142325540
-namespace f4m_142325540 {
-// Does nothing (an empty override or callback).
-void FUN_142325540()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142325540
+void VertexPath::Transform(Matrix2x4<float> const&)
 {
 }
-}   // namespace f4m_142325540
+}
+}
 
 // @f4 0x142325550
 namespace f4m_142325550 {

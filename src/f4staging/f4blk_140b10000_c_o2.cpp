@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "ExamineMenu.h"
+#include "VatsEffectControl.h"
 
 // @f4 0x140b1c060
 namespace f4m_140b1c060 {
@@ -323,12 +325,9 @@ void* FUN_140b1c950(Object* obj)
 }   // namespace f4m_140b1c950
 
 // @f4 0x140b1cc80
-namespace f4m_140b1cc80 {
-void FUN_1401e8650();
-
-void FUN_140b1cc80(void)
+// src: PC_PDB_2019 0x140b1cc80
+void ExamineMenu::ResetHighlight()
 {
-    FUN_1401e8650();
-    return;
+    VatsEffectControl::ClearTargets();
 }
-}   // namespace f4m_140b1cc80
+

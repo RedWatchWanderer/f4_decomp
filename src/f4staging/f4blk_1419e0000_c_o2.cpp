@@ -3,14 +3,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include "hkXmlLexAnalyzer.h"
 
 // @f4 0x1419ec040
-namespace f4m_1419ec040 {
-// _handleError reports a lexical error token to the caller.
-int FUN_1419ec040(char const* desc) {
-    return 12;
+// src: PC_PDB_2019 0x1419ec040
+hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_handleError(const char* desc)
+{
+    return hkXmlLexAnalyzer::TOKEN_ERROR;
 }
-}   // namespace f4m_1419ec040
 
 // @f4 0x1419ec050
 namespace f4m_1419ec050 {

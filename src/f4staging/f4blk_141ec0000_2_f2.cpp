@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclSimClothData.h"
 
 // @f4 0x141ec2230
 namespace f4m_141ec2230 {
@@ -216,13 +217,12 @@ void hclSimClothData::enableLandscapeCollision(
 }   // namespace f4m_141ec2820
 
 // @f4 0x141ec2b70
-namespace f4m_141ec2b70 {
-extern const float DAT_142c48d60;  // 1
+extern const float DAT_142c48d60;   // 1.0f
 
-// Stores the value and its reciprocal (0 for a value of 0) into the pair.
-void FUN_141ec2b70(float* pair, float value)
+// src: PC_PDB_2019 0x141ec2b70
+void hclSimClothData::ParticleData::setMass(float mass)
 {
-    pair[0] = value;
-    pair[1] = value == 0.0f ? 0.0f : DAT_142c48d60 / value;
+    m_mass = mass;
+    m_invMass = mass == 0.0f ? 0.0f : DAT_142c48d60 / mass;
 }
-}   // namespace f4m_141ec2b70
+

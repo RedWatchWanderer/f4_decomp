@@ -1,18 +1,17 @@
 // src/f4staging/f4blk_140650000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatFormulas.h"
+#include "TESObjectWEAP.h"
 
 
 // @f4 0x14065f010
-namespace f4m_14065f010 {
-void FUN_14065f030(void* a, void* b, void* c, float d, float e);
-
-// Reasoned: FUN_14065f030 without the third argument.
-void FUN_14065f010(void* a, void* b, float d, float e)
+// src: PC_PDB_2019 0x14065f010
+float CombatFormulas::CalcWeaponDamage(
+    const TESForm* apActorForm, const TESObjectWEAP::InstanceData* apWeapon, float afCondition, float afDamageMultiplier)
 {
-    FUN_14065f030(a, b, NULL, d, e);
+    return CombatFormulas::CalcWeaponDamage(apActorForm, apWeapon, NULL, afCondition, afDamageMultiplier);
 }
-}   // namespace f4m_14065f010
 
 // @f4 0x14065f030
 namespace f4m_14065f030 {
@@ -571,12 +570,12 @@ float FUN_14065ff70(float scale, float factor, float bonus, bool firstFlag, bool
 }   // namespace f4m_14065ff70
 
 // @f4 0x14065fff0
-namespace f4m_14065fff0 {
-extern "C" float DAT_1437286b8;
+extern float DAT_1437286b8;   // the value of the setting fCombatDistance
 
-float FUN_14065fff0(float scalar)
+// src: PC_PDB_2019 0x14065fff0
+float CombatFormulas::CalcWeaponReach(float afReachMultiplier)
 {
     float factor = DAT_1437286b8;
-    return scalar * factor;
+    return afReachMultiplier * factor;
 }
-}   // namespace f4m_14065fff0
+

@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <new>
 #include <stdint.h>
+#include "BSConnectPoint_Children.h"
+#include "NiExtraData.h"
 
 // @f4 0x141d660b0
 namespace f4m_141d660b0 {
@@ -121,12 +123,12 @@ void* FUN_141d66700(void* value)
 }   // namespace f4m_141d66700
 
 // @f4 0x141d66710
-namespace f4m_141d66710 {
-// Does nothing (an empty override or callback).
-void FUN_141d66710()
+namespace BSConnectPoint {
+// src: PC_PDB_2019 0x141d66710
+void Children::CopyMembers(Children*, NiCloningProcess&)
 {
 }
-}   // namespace f4m_141d66710
+}
 
 // @f4 0x141d66840
 namespace f4m_141d66840 {
@@ -156,15 +158,13 @@ extern "C" void FUN_141d66840(Cls_141d66840* self, Arg_141d66840* arg)
 }   // namespace f4m_141d66840
 
 // @f4 0x141d668a0
-namespace f4m_141d668a0 {
-void FUN_141b96450();
-
-void FUN_141d668a0(void)
+namespace BSConnectPoint {
+// src: PC_PDB_2019 0x141d668a0
+bool Children::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141d668a0
+}
 
 // @f4 0x141d668b0
 namespace f4m_141d668b0 {
@@ -383,15 +383,13 @@ void Children::SaveBinary(NiStream& stream)
 }   // namespace f4m_141d668b0
 
 // @f4 0x141d66960
-namespace f4m_141d66960 {
-void FUN_141b964e0();
-
-void FUN_141d66960(void)
+namespace BSConnectPoint {
+// src: PC_PDB_2019 0x141d66960
+bool Children::IsEqual(NiObject* apObject)
 {
-    FUN_141b964e0();
-    return;
+    return NiExtraData::IsEqual(apObject);
 }
-}   // namespace f4m_141d66960
+}
 
 // @f4 0x141d66970
 namespace f4m_141d66970 {

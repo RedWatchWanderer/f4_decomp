@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140260000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NVFlex_Simulation.h"
 
 
 // @f4 0x14026c040
@@ -185,12 +186,11 @@ void FUN_14026c2b0(Object_14026c2b0* object, Point4Pair_14026c2b0* result)
 }   // namespace f4m_14026c2b0
 
 // @f4 0x14026c710
-namespace f4m_14026c710 {
-void FUN_14026ca90();
-
-void FUN_14026c710(void)
+namespace NVFlex {
+// src: PC_PDB_2019 0x14026c710
+void Simulation::finalize(float dt)
 {
-    FUN_14026ca90();
-    return;
+    updateInstances(dt);
 }
-}   // namespace f4m_14026c710
+}
+

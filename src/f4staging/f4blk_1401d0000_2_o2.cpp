@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include "GridArray.h"
 
 // @f4 0x1401d20a0
 namespace f4m_1401d20a0 {
@@ -398,21 +399,12 @@ void ConstructGridArray(GridArray* object)
 }   // namespace f4m_1401d2730
 
 // @f4 0x1401d2750
-namespace f4m_1401d2750 {
-struct Object
+// src: PC_PDB_2019 0x1401d2750
+void GridArray::Init()
 {
-	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-};
-
-
-void FUN_1401d2750(Object* apThis)
-{
-	apThis->uc = 0xffffd8f0;
-	apThis->u8 = 0xffffd8f0;
+    iCenterY = 0xffffd8f0;
+    iCenterX = 0xffffd8f0;
 }
-}   // namespace f4m_1401d2750
 
 // @f4 0x1401d2770
 namespace f4m_1401d2770 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "WorkbenchMenuBase.h"
 
 // @f4 0x140bec1c0
 namespace f4m_140bec1c0 {
@@ -83,24 +84,17 @@ void FUN_140bec230(Object_140bec230* self)
 }   // namespace f4m_140bec230
 
 // @f4 0x140bec2f0
-namespace f4m_140bec2f0 {
-class CookingMenu;
-
-// src: RTTI (slot 22 of CookingMenu's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140bec2f0(CookingMenu* object)
+// src: PC_PDB_2019 0x140bec2f0
+void WorkbenchMenuBase::BuildCanceled()
 {
 }
-}   // namespace f4m_140bec2f0
 
 // @f4 0x140bec300
-namespace f4m_140bec300 {
-class CookingMenu;
-
-bool FUN_140bec300(const CookingMenu*)
+// src: PC_PDB_2019 0x140bec300
+bool WorkbenchMenuBase::GetWorkbenchHasInventory() const
 {
     return false;
 }
-}   // namespace f4m_140bec300
 
 // @f4 0x140bec310
 namespace f4m_140bec310 {
@@ -117,16 +111,17 @@ uint64_t FUN_140bec310(uint64_t arg1)
 }   // namespace f4m_140bec310
 
 // @f4 0x140bec340
-namespace f4m_140bec340 {
-extern void* DAT_143732338;
+extern const char* DAT_143732338;   // the value of the setting sCannotBuildMessage
 
-void FUN_140ae1e90(void*, int, bool, bool);
-
-void FUN_140bec340()
-{
-    FUN_140ae1e90(DAT_143732338, 0, true, true);
+namespace SendHUDMessage {
+void ShowHUDMessage(const char* apcMessageA, const char* apcSoundA, bool abThrottle, bool abWarning);
 }
-}   // namespace f4m_140bec340
+
+// src: PC_PDB_2019 0x140bec340
+void WorkbenchMenuBase::ShowBuildFailureMessage()
+{
+    SendHUDMessage::ShowHUDMessage(DAT_143732338, NULL, true, true);
+}
 
 // @f4 0x140bec360
 namespace f4m_140bec360 {

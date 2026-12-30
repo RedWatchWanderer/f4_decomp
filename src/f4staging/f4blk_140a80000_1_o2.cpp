@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "HUDActorValueMeterBase.h"
+#include "HUDMeter.h"
+#include "HUDPlayerHealthMeter.h"
 
 // @f4 0x140a81010
 namespace f4m_140a81010 {
@@ -484,16 +487,12 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
 }   // namespace f4m_140a81770
 
 // @f4 0x140a818c0
-namespace f4m_140a818c0 {
-void FUN_140a4e700(void*);
-void FUN_140a81ac0(void*);
-
-void FUN_140a818c0(void* apArg1)
+// src: PC_PDB_2019 0x140a818c0
+void HUDPlayerHealthMeter::UpdateDisplayObject()
 {
-    FUN_140a81ac0(apArg1);
-    FUN_140a4e700(apArg1);
+    UpdateRadsBar();
+    HUDMeter::UpdateDisplayObject();
 }
-}   // namespace f4m_140a818c0
 
 // @f4 0x140a818f0
 namespace f4m_140a818f0 {

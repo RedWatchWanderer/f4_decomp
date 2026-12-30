@@ -4,14 +4,13 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "HUDActiveEffectsDisplay.h"
 
 // @f4 0x140a07190
-namespace f4m_140a07190 {
-// Does nothing (an empty override or callback).
-void FUN_140a07190()
+// src: PC_PDB_2019 0x140a07190
+void HUDActiveEffectsDisplay::SetColor()
 {
 }
-}   // namespace f4m_140a07190
 
 // @f4 0x140a071a0
 namespace f4m_140a071a0 {

@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "Script.h"
+#include "Sky.h"
 
 // @f4 0x140501010
 namespace f4m_140501010 {
@@ -629,16 +631,14 @@ bool Cmd_SetWeather_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 }   // namespace f4m_1405013e0
 
 // @f4 0x1405014a0
-namespace f4m_1405014a0 {
-void* FUN_140128cb0();
-void FUN_140651c80(void*);
-
-bool FUN_1405014a0()
+// src: PC_PDB_2019 0x1405014a0
+bool Script::ReleaseWeatherOverride(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    FUN_140651c80(FUN_140128cb0());
+    Sky::GetInstance()->ReleaseWeatherOverride();
     return true;
 }
-}   // namespace f4m_1405014a0
 
 // @f4 0x1405014c0
 namespace f4m_1405014c0 {
@@ -655,13 +655,13 @@ uintptr_t FUN_1405014c0(void*, void*, const void* input, void*, void*, void*, vo
 }   // namespace f4m_1405014c0
 
 // @f4 0x140501500
-namespace f4m_140501500 {
-// Always true (a trivial override).
-bool FUN_140501500()
+// src: PC_PDB_2019 0x140501500
+bool Script::TrapUpdateFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140501500
 
 // @f4 0x140501510
 namespace f4m_140501510 {

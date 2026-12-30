@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "DynamicNavmesh.h"
 
 
 // @f4 0x1424d7c40
@@ -71,14 +72,11 @@ void TimedOwner::FUN_1424d7c40()
 }   // namespace f4m_1424d7c40
 
 // @f4 0x1424d7f40
-namespace f4m_1424d7f40 {
-void FUN_1424d7cf0(char* object);
-
-// Sets the flag at offset 0x9C, clears the 32-bit value at offset 0x98 and continues in FUN_1424d7cf0.
-void FUN_1424d7f40(char* object)
+// src: PC_PDB_2019 0x1424d7f40
+void DynamicNavmesh::ForceUpdate()
 {
-    object[0x9C] = 1;
-    *reinterpret_cast<unsigned int*>(object + 0x98) = 0;
-    FUN_1424d7cf0(object);
+    bNeedsBuild = true;
+    LastModificationTime = 0;
+    Update();
 }
-}   // namespace f4m_1424d7f40
+

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "NiCollisionData.h"
 
 // @f4 0x141bdc130
 namespace f4m_141bdc130 {
@@ -163,12 +164,12 @@ void RemoveRegisteredReference(void *const *reference) {
 }   // namespace f4m_141bdc2d0
 
 // @f4 0x141bdc330
-namespace f4m_141bdc330 {
-// Does nothing (an empty override or callback).
-void FUN_141bdc330()
+namespace NiCollisionTraversals {
+// src: PC_PDB_2019 0x141bdc330
+void CreateCollisionData(NiAVObject*, NiCollisionData::CollisionMode)
 {
 }
-}   // namespace f4m_141bdc330
+}
 
 // @f4 0x141bdc340
 namespace f4m_141bdc340 {

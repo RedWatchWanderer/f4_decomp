@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "COL_LAYER.h"
+#include "bhkCharacterController.h"
 
 // @f4 0x141d9dcd0
 namespace f4m_141d9dcd0 {
@@ -46,19 +48,18 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* wor
 }   // namespace f4m_141d9dcd0
 
 // @f4 0x141d9dd30
-namespace f4m_141d9dd30 {
-bool FUN_141d9dd30(int type)
+// src: PC_PDB_2019 0x141d9dd30
+bool bhkCharacterController::CheckLayerPenetration(COL_LAYER aeLayer)
 {
-    if (type == 4 || type == 5 || type == 6 || type == 7 ||
-        type == 10 || type == 11 || type == 12 ||
-        type == 16 || type == 17 ||
-        type == 22 || type == 23 || type == 24 || type == 29)
+    if (aeLayer == L_CLUTTER || aeLayer == L_WEAPON || aeLayer == L_PROJECTILE || aeLayer == L_SPELL ||
+        aeLayer == L_PROPS || aeLayer == L_WATER || aeLayer == L_TRIGGER ||
+        aeLayer == L_CLOUDTRAP || aeLayer == L_GROUND ||
+        aeLayer == L_ACTORZONE || aeLayer == L_PROJECTILEZONE || aeLayer == L_GASTRAP || aeLayer == L_CLUTTER_LARGE)
     {
         return false;
     }
     return true;
 }
-}   // namespace f4m_141d9dd30
 
 // @f4 0x141d9dda0
 namespace f4m_141d9dda0 {

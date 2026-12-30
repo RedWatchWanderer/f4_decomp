@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_IMEManagerBase.h"
 
 // @f4 0x1422e23c0
 namespace f4m_1422e23c0 {
@@ -1316,8 +1317,12 @@ void FUN_1422e2f90(ResourceHolder1422e2f90_1422e2f90* holder)
 }   // namespace f4m_1422e2f90
 
 // @f4 0x1422e2ff0
-namespace f4m_1422e2ff0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1422e2ff0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1422e2ff0
+void IMEManagerBase::ClearCandidateListPath()
+{
 }
-}   // namespace f4m_1422e2ff0
+}
+}
+

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <windows.h>
+#include "hkbCharacterStringData.h"
+#include "hkbFootIkDriverInfo.h"
+#include "hkbVariableInfo.h"
 
 // @f4 0x1419b4000
 namespace f4m_1419b4000 {
@@ -71,14 +74,13 @@ void* FUN_1419b4040(unsigned __int64 size, void* p)
 }   // namespace f4m_1419b4040
 
 // @f4 0x1419b4050
-namespace f4m_1419b4050 {
-extern unsigned char DAT_145b09170[];
+extern const hkClass DAT_145b09170;   // hkbVariableInfoClass
 
-void* FUN_1419b4050()
+// src: PC_PDB_2019 0x1419b4050
+const hkClass& hkbVariableInfo::staticClass()
 {
     return DAT_145b09170;
 }
-}   // namespace f4m_1419b4050
 
 // @f4 0x1419b4060
 namespace f4m_1419b4060 {
@@ -90,24 +92,22 @@ void cleanupLoadedObjecthkbVariableInfo()
 }   // namespace f4m_1419b4060
 
 // @f4 0x1419b4070
-namespace f4m_1419b4070 {
-extern unsigned char DAT_145b09210[];
+extern const hkClass DAT_145b09210;   // hkbFootIkDriverInfoClass
 
-void* FUN_1419b4070()
+// src: PC_PDB_2019 0x1419b4070
+const hkClass& hkbFootIkDriverInfo::staticClass()
 {
     return DAT_145b09210;
 }
-}   // namespace f4m_1419b4070
 
 // @f4 0x1419b4080
-namespace f4m_1419b4080 {
-extern unsigned char DAT_145b091c0[];
+extern const hkClass DAT_145b091c0;   // hkbFootIkDriverInfoLegClass
 
-void* FUN_1419b4080()
+// src: PC_PDB_2019 0x1419b4080
+const hkClass& hkbFootIkDriverInfo::Leg::staticClass()
 {
     return DAT_145b091c0;
 }
-}   // namespace f4m_1419b4080
 
 // @f4 0x1419b4090
 namespace f4m_1419b4090 {
@@ -541,24 +541,22 @@ void* FUN_1419b4470(unsigned __int64 size, void* p)
 }   // namespace f4m_1419b4470
 
 // @f4 0x1419b4480
-namespace f4m_1419b4480 {
-extern unsigned char DAT_145b09360[];
+extern const hkClass DAT_145b09360;   // hkbCharacterStringDataClass
 
-void* FUN_1419b4480()
+// src: PC_PDB_2019 0x1419b4480
+const hkClass& hkbCharacterStringData::staticClass()
 {
     return DAT_145b09360;
 }
-}   // namespace f4m_1419b4480
 
 // @f4 0x1419b4490
-namespace f4m_1419b4490 {
-extern unsigned char DAT_145b09310[];
+extern const hkClass DAT_145b09310;   // hkbCharacterStringDataFileNameMeshNamePairClass
 
-void* FUN_1419b4490()
+// src: PC_PDB_2019 0x1419b4490
+const hkClass& hkbCharacterStringData::FileNameMeshNamePair::staticClass()
 {
     return DAT_145b09310;
 }
-}   // namespace f4m_1419b4490
 
 // @f4 0x1419b44a0
 namespace f4m_1419b44a0 {

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdarg.h>
+#include "BGSDialogueBranch.h"
 
 // @f4 0x140560060
 namespace f4m_140560060 {
@@ -952,21 +953,11 @@ void FUN_140560810(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_140560810
 
 // @f4 0x140560870
-namespace f4m_140560870 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void FUN_140560870(UnkObject* self, void* value) {
-    self->unk30 = value;
+// src: PC_PDB_2019 0x140560870
+void BGSDialogueBranch::SetStartingTopic(TESTopic* apStartingTopic)
+{
+    pStartingTopic = apStartingTopic;
 }
-}   // namespace f4m_140560870
 
 // @f4 0x140560880
 namespace f4m_140560880 {
@@ -1276,32 +1267,18 @@ void *FUN_140560bc0(ObjectWithPointer8 *object) { return object->pointer8; }
 }   // namespace f4m_140560bc0
 
 // @f4 0x140560bd0
-namespace f4m_140560bd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void* FUN_140560bd0(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x140560bd0
+TESQuest* BGSDialogueBranch::QQuest() const
+{
+    return pQuest;
 }
-}   // namespace f4m_140560bd0
 
 // @f4 0x140560be0
-namespace f4m_140560be0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140560be0 {
-    uint8_t unknown0[56];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140560be0(Owner_140560be0* p) { return p->value; }
-}   // namespace f4m_140560be0
+// src: PC_PDB_2019 0x140560be0
+DIALOGUE_TYPE BGSDialogueBranch::QType() const
+{
+    return eType;
+}
 
 // @f4 0x140560bf0
 namespace f4m_140560bf0 {

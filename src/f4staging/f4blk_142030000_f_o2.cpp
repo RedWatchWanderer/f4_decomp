@@ -4,6 +4,11 @@
 #include <windows.h>
 #include <intrin.h>
 #include <atomic>
+#include "Scaleform_Mutex_AreadyLockedAcquireInterface.h"
+#include "Scaleform_Thread.h"
+#include "Scaleform_ThreadList.h"
+#include "Scaleform_WaitCondition.h"
+#include "Scaleform_WaitConditionImpl.h"
 
 // @f4 0x14203f030
 namespace f4m_14203f030 {
@@ -331,20 +336,21 @@ void* FUN_14203f320(void* apArg1, int apArg2)
 }   // namespace f4m_14203f320
 
 // @f4 0x14203f360
-namespace f4m_14203f360 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203f360() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203f360
+void Mutex_AreadyLockedAcquireInterface::AddRef()
+{
 }
-}   // namespace f4m_14203f360
+}
 
 // @f4 0x14203f460
-namespace f4m_14203f460 {
-// Constant affirmative answer for the interior-cell world location query.
-bool FUN_14203f460()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203f460
+bool Mutex_AreadyLockedAcquireInterface::CanAcquire()
 {
     return true;
 }
-}   // namespace f4m_14203f460
+}
 
 // @f4 0x14203f470
 namespace f4m_14203f470 {
@@ -535,15 +541,13 @@ void FUN_14203f650(Object* apArg1, int apArg2)
 }   // namespace f4m_14203f650
 
 // @f4 0x14203f690
-namespace f4m_14203f690 {
-void FUN_14203f6a0();
-
-void FUN_14203f690(void)
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203f690
+void Thread::FinishAllThreads()
 {
-    FUN_14203f6a0();
-    return;
+    ThreadList::FinishAllThreads();
 }
-}   // namespace f4m_14203f690
+}
 
 // @f4 0x14203f6a0
 namespace f4m_14203f6a0 {
@@ -1092,25 +1096,14 @@ bool Thread::IsSuspended() const
 }   // namespace f4m_14203fb50
 
 // @f4 0x14203fb60
-namespace f4m_14203fb60 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
 namespace Scaleform {
-
-namespace Thread {
-
-bool MSleep(unsigned int milliseconds);
-
-}
-
-}
-
-bool FUN_14203fb60(unsigned int milliseconds)
+// src: PC_PDB_2019 0x14203fb60
+bool Thread::MSleep(unsigned int msecs)
 {
-    Sleep(milliseconds);
+    Sleep(msecs);
     return true;
 }
-}   // namespace f4m_14203fb60
+}
 
 // @f4 0x14203fb80
 namespace f4m_14203fb80 {
@@ -1299,21 +1292,13 @@ void Object::FUN_14203fbe0()
 }   // namespace f4m_14203fbe0
 
 // @f4 0x14203fc30
-namespace f4m_14203fc30 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203fc30
+void WaitCondition::NotifyAll()
 {
-    void* m0; // +0x0
-};
-
-void FUN_14203fc40(void*);
-
-void FUN_14203fc30(Object* apArg1)
-{
-    FUN_14203fc40(apArg1->m0);
+    pImpl->NotifyAll();
 }
-}   // namespace f4m_14203fc30
+}
 
 // @f4 0x14203fc40
 namespace f4m_14203fc40 {
@@ -1555,11 +1540,12 @@ int Thread::PRun()
 }   // namespace f4m_14203fce0
 
 // @f4 0x14203fe10
-namespace f4m_14203fe10 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14203fe10() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x14203fe10
+void Mutex_AreadyLockedAcquireInterface::Release(unsigned int flags)
+{
 }
-}   // namespace f4m_14203fe10
+}
 
 // @f4 0x14203fe20
 namespace f4m_14203fe20 {

@@ -11,15 +11,16 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include "Actor.h"
+#include "Script.h"
 
 // @f4 0x140506010
-namespace f4m_140506010 {
-// Always true (a trivial override).
-bool FUN_140506010()
+// src: PC_PDB_2019 0x140506010
+bool Script::SendSherlockDebugPage(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140506010
 
 // @f4 0x140506020
 namespace f4m_140506020 {
@@ -834,13 +835,13 @@ bool Cmd_SetAudioMultithreading_Execute(const SCRIPT_PARAMETER* parameters, cons
 }   // namespace f4m_140506bf0
 
 // @f4 0x140506c70
-namespace f4m_140506c70 {
-// Always true (a trivial override).
-bool FUN_140506c70()
+// src: PC_PDB_2019 0x140506c70
+bool Script::ShowWarningFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140506c70
 
 // @f4 0x140506c80
 namespace f4m_140506c80 {

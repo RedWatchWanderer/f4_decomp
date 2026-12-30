@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "Script.h"
 
 // @f4 0x1405220c0
 namespace f4m_1405220c0 {
@@ -716,13 +717,13 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }   // namespace f4m_140522490
 
 // @f4 0x140522600
-namespace f4m_140522600 {
-// Always true (a trivial override).
-bool FUN_140522600()
+// src: PC_PDB_2019 0x140522600
+bool Script::ShowAnimFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140522600
 
 // @f4 0x140522610
 namespace f4m_140522610 {
@@ -1228,22 +1229,22 @@ bool FUN_140522d40(uint8_t *a1,char *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uin
 }   // namespace f4m_140522d40
 
 // @f4 0x140522e70
-namespace f4m_140522e70 {
-// Always true (a trivial override).
-bool FUN_140522e70()
+// src: PC_PDB_2019 0x140522e70
+bool Script::ExportBetaComment(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140522e70
 
 // @f4 0x140522e80
-namespace f4m_140522e80 {
-// Always true (a trivial override).
-bool FUN_140522e80()
+// src: PC_PDB_2019 0x140522e80
+bool Script::ExportGameComment(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140522e80
 
 // @f4 0x140522e90
 namespace f4m_140522e90 {

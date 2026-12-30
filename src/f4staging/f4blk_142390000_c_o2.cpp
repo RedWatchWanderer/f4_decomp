@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_Bundle.h"
+#include "Scaleform_Render_BundleEntry.h"
+#include "Scaleform_Render_BundleEntryRange.h"
 
 // @f4 0x14239c150
 namespace f4m_14239c150 {
@@ -868,42 +871,35 @@ void Bundle::UpdateChain(BundleEntry* pnewTop)
 }   // namespace f4m_14239c600
 
 // @f4 0x14239c700
-namespace f4m_14239c700 {
-// Does nothing (an empty override or callback).
-void FUN_14239c700()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14239c700
+void Bundle::UpdateMesh(BundleEntry*)
 {
 }
-}   // namespace f4m_14239c700
+}
+}
 
 // @f4 0x14239c710
-namespace f4m_14239c710 {
-struct Node
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14239c710
+void BundleEntryRange::VerifyValidChildDepth()
 {
-    Node* next;
-    Node* value;
-};
-
-struct Wrapper
-{
-    Node* current;
-    Node* end;
-};
-
-void FUN_14239c710(Wrapper* wrapper)
-{
-    Node* node = wrapper->current;
-    Node* end = wrapper->end;
+    BundleEntry* node = pFirst;
+    BundleEntry* end = pLast;
     while (true)
     {
-        Node* item = node->value;
-        while (item != 0)
-            item = item->value;
+        BundleEntry* item = node->pChain;
+        while (item != NULL)
+            item = item->pChain;
         if (node == end)
             return;
-        node = node->next;
+        node = node->pNextPattern;
     }
 }
-}   // namespace f4m_14239c710
+}
+}
 
 // @f4 0x14239c740
 namespace f4m_14239c740 {

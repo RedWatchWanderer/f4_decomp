@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSDistTriggerModifier.h"
 #include "havok_base.h"
 #include <atomic>
 #include <type_traits>
@@ -366,14 +367,11 @@ DistTriggerModifier_141f664f0* DistTriggerModifier_141f664f0::FUN_141f664f0(Havo
 }   // namespace f4m_141f664f0
 
 // @f4 0x141f66530
-namespace f4m_141f66530 {
-class BSDistTriggerModifier;
-
-bool FUN_141f66530(const BSDistTriggerModifier*)
+// src: PC_PDB_2019 0x141f66530
+bool BSDistTriggerModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) const
 {
     return true;
 }
-}   // namespace f4m_141f66530
 
 // @f4 0x141f66540
 namespace f4m_141f66540 {

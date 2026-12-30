@@ -12,80 +12,132 @@
 
 // @f4 0x140c87010
 namespace f4m_140c87010 {
-typedef uint64_t vfunc_t(...);
+enum BSEventNotifyControl : int {
+    Continue = 0,
+    Stop = 1
+};
 
-class BSAudioManager;
+struct BSAnimationGraphEvent {
+    const int64_t uiHolderIDC;
+    const BSFixedString TagC;
+    const BSFixedString PayloadC;
+};
+
+template <class T>
+class BSTEventSource;
+
+template <class T>
+class BSTEventSink {
+public:
+    virtual BSEventNotifyControl ProcessEvent(const T&, BSTEventSource<T>*) = 0;
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+struct NiTransform {
+    char pad00[0x30];
+    NiPoint3 m_Translate;
+};
+
+class NiAVObject {
+public:
+    char pad00[0x70];
+    NiTransform m_kWorld;
+};
+
 class BSSoundHandle;
-class NiAVObject;
-class NiPoint3;
 namespace BSISoundDescriptor {
 struct ExtraResolutionData;
 }
-namespace BGSAnimSoundStateManager { BSFixedString const & QStopTag(); }
-uint32_t FUN_140c87010(uint8_t *self,uint8_t *a1, uint8_t *a2);
+namespace BGSAnimSoundStateManager { BSFixedString const & QPlayTag(); }
+
 class BSAudioManager {
 public:
-    void GetSoundHandleByName(BSSoundHandle &, char const *, float, unsigned int, BSISoundDescriptor::ExtraResolutionData *);
-    float GetListenerDistance(NiPoint3 const &) const;
+    static BSAudioManager& QInstance();
+    void GetSoundHandleByName(BSSoundHandle& arHandle, const char* apSoundName, float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData);
+    float GetListenerDistance(const NiPoint3& arEmitterPosition) const;
 };
+
 class BSSoundHandle {
 public:
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
     bool Play();
-    void SetObjectToFollow(NiAVObject *);
+    void SetObjectToFollow(NiAVObject* apObj);
+};
+
+class ReferenceEffectController {
+public:
+    virtual void v00() = 0;
+    virtual void v01(const BSFixedString&) = 0;
+};
+
+class ReferenceEffect {
+public:
+    virtual void v00();
+    char pad08[0x28];
+    ReferenceEffectController* pController; // 0x30
+    char pad38[0x10];
+};
+
+class SimpleAnimationGraphManagerHolder {
+public:
+    virtual void v00();
+    char pad08[0x10];
+};
+
+class SummonPlacementEffect
+    : public ReferenceEffect
+    , public SimpleAnimationGraphManagerHolder
+    , public BSTEventSink<BSAnimationGraphEvent> {
+public:
+    char pad68[0x18];
+    NiPointer<NiAVObject> spArtObject3D; // 0x80
+    char pad88[0x10];
+    bool bAnimationComplete;             // 0x98
+
+    virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent& arEventC, BSTEventSource<BSAnimationGraphEvent>* /*__formal*/);
 };
 
 extern int64_t DAT_1458d5150;
 
-uint64_t FUN_141ac9a70();
-
-struct SoundHandle {
-    uint32_t id;
-    uint8_t flag;
-    uint8_t state;
-    SoundHandle() : id(0xffffffff), flag(0), state(0) {}
-};
-
-uint32_t FUN_140c87010(uint8_t *self,uint8_t *a1, uint8_t *a2)
+// src: PC_PDB_2019 0x140c87010
+BSEventNotifyControl SummonPlacementEffect::ProcessEvent(const BSAnimationGraphEvent& arEventC, BSTEventSource<BSAnimationGraphEvent>* /*__formal*/)
 {
-    int64_t *v1;
-    int64_t v2;
-    uint32_t v3;
-    uint8_t *v4;
-    uint8_t *v5;
-    char *v6;
-    float v7;
-
-    v1 = *(int64_t **)(self + -0x30);
-    if (v1 != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*v1 + 8)))(v1,a1 + 8);
+    if (pController != 0) {
+        pController->v01(arEventC.TagC);
     }
-    if (*(int64_t *)(a1 + 8) == DAT_1458d5150) {
-        *(uint64_t *)(self + -0x30) = 0;
-        self[0x38] = (uint8_t)0x1;
+    if (*reinterpret_cast<const int64_t*>(&arEventC.TagC) == DAT_1458d5150) {
+        pController = 0;
+        bAnimationComplete = true;
     }
-    v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
-    if (*(int64_t *)v4 == *(int64_t *)(a1 + 8)) {
-        v3 = ((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QLength();
-        if (v3 != 0) {
-            v2 = *(int64_t *)(self + 0x20);
-            if (v2 != 0) {
-                v5 = (uint8_t *)FUN_141ac9a70();
-                v7 = ((BSAudioManager *)(v5))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v2 + 0xa0)));
+    if (*reinterpret_cast<const int64_t*>(&BGSAnimSoundStateManager::QPlayTag()) == *reinterpret_cast<const int64_t*>(&arEventC.TagC)) {
+        uint32_t len = const_cast<BSFixedString&>(arEventC.PayloadC).QLength();
+        if (len != 0) {
+            NiAVObject* artObject3D = spArtObject3D.m_pObject;
+            float fdistance;
+            if (artObject3D != 0) {
+                fdistance = BSAudioManager::QInstance().GetListenerDistance(artObject3D->m_kWorld.m_Translate);
             }
             else {
-                v7 = 0.0f;
+                fdistance = 0.0f;
             }
-            SoundHandle home_8;
-            v6 = ((char *)(((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QString()));
-            v5 = (uint8_t *)FUN_141ac9a70();
-            ((BSAudioManager *)(v5))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&home_8), (char const *)(v6), v7, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
-            ((BSSoundHandle *)((uint8_t *)&home_8))->SetObjectToFollow((NiAVObject *)(*(uint8_t **)(self + 0x20)));
-            ((BSSoundHandle *)((uint8_t *)&home_8))->Play();
-            return 0;
+            BSSoundHandle handle;
+            const char* soundName = const_cast<BSFixedString&>(arEventC.PayloadC).QString();
+            BSAudioManager::QInstance().GetSoundHandleByName(handle, soundName, fdistance, 0x10, 0);
+            handle.SetObjectToFollow(spArtObject3D.m_pObject);
+            handle.Play();
+            return Continue;
         }
-        return 0;
+        return Continue;
     }
-    return 0;
+    return Continue;
 }
 }   // namespace f4m_140c87010
 
@@ -539,26 +591,68 @@ void** FUN_140c87850(void** object)
 
 // @f4 0x140c878c0
 namespace f4m_140c878c0 {
-void FUN_1408216e0(char*);
-void FUN_140c7ba00(char*);
+class BGSArtObject;
+class BGSArtObjectCloneTask;
+class NiAVObject;
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+class BGSSaveLoadBuffer {
+public:
+    char* pBuffer;
+};
+
+class BGSLoadGameSubBuffer {
+public:
+    BGSSaveLoadBuffer Buffer;
+};
+
+class ReferenceEffect {
+public:
+    char pad00[0x48];
+    ReferenceEffect();
+};
+
+class SimpleAnimationGraphManagerHolder {
+protected:
+    char pad00[0x18];
+    SimpleAnimationGraphManagerHolder();
+};
+
+class SummonPlacementEffect
+    : public ReferenceEffect
+    , public SimpleAnimationGraphManagerHolder {
+public:
+    void* eventSinkVtbl;                          // 0x60
+    BGSArtObject* pArtObject;                     // 0x68
+    char pad70[0x10];
+    NiPointer<NiAVObject> spArtObject3D;          // 0x80
+    BGSLoadGameSubBuffer LoadedDataSubBuffer;     // 0x88
+    NiPointer<BGSArtObjectCloneTask> spCloneTask; // 0x90
+    bool bAnimationComplete;                      // 0x98
+
+    SummonPlacementEffect();
+};
+
 extern char DAT_142d32c28[];
 extern char DAT_142d32e58[];
 extern char DAT_142d32f38[];
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FUN_140c878c0(char* arg0)
+// src: PC_PDB_2019 0x140c878c0
+SummonPlacementEffect::SummonPlacementEffect()
 {
-    FUN_140c7ba00(arg0);
-    FUN_1408216e0((arg0 + 0x48));
-    *reinterpret_cast<char**>(arg0) = DAT_142d32c28;
-    *reinterpret_cast<char**>((arg0 + 0x48)) = DAT_142d32e58;
-    *reinterpret_cast<char**>((arg0 + 0x60)) = DAT_142d32f38;
-    *reinterpret_cast<char**>((arg0 + 0x68)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x80)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x88)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x90)) = 0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x98)) = static_cast<uint8_t>(0);
-    return arg0;
+    *reinterpret_cast<char**>(reinterpret_cast<char*>(this)) = DAT_142d32c28;
+    *reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x48) = DAT_142d32e58;
+    *reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x60) = DAT_142d32f38;
+    pArtObject = 0;
+    spArtObject3D.m_pObject = 0;
+    LoadedDataSubBuffer.Buffer.pBuffer = 0;
+    spCloneTask.m_pObject = 0;
+    bAnimationComplete = false;
 }
 }   // namespace f4m_140c878c0
 
@@ -901,98 +995,130 @@ const NiRTTI* SummonPlacementEffect::GetRTTI() const
 
 // @f4 0x140c87d10
 namespace f4m_140c87d10 {
-class SummonPlacementEffect;
+enum TEMP_EFFECT_TYPE : int;
 
-unsigned int FUN_140c87d10(const SummonPlacementEffect*)
+class SummonPlacementEffect
 {
-    return 0xbu;
+public:
+	virtual TEMP_EFFECT_TYPE GetType() const;
+};
+
+// src: PC_PDB_2019 0x140c87d10
+TEMP_EFFECT_TYPE SummonPlacementEffect::GetType() const
+{
+	return (TEMP_EFFECT_TYPE)0xbu;
 }
 }   // namespace f4m_140c87d10
 
 // @f4 0x140c87d20
 namespace f4m_140c87d20 {
-struct Object_140c87d20
+class SummonPlacementEffect
 {
-    uint8_t FUN_140c87d20() const;
+public:
+	bool QAnimationComplete() const;
 
-    uint8_t unk00[0x98];
-    uint8_t value; // 0x98
+	unsigned char unk00[0x98];
+	bool bAnimationComplete; // 0x98
 };
 
-// Returns the field at 0x98.
-uint8_t Object_140c87d20::FUN_140c87d20() const
+// src: PC_PDB_2019 0x140c87d20
+bool SummonPlacementEffect::QAnimationComplete() const
 {
-    return value;
+	return bAnimationComplete;
 }
 }   // namespace f4m_140c87d20
 
 // @f4 0x140c87d30
 namespace f4m_140c87d30 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+class ActiveEffectReferenceEffectController;
+
+class ActiveEffect
+{
+protected:
+	ActiveEffectReferenceEffectController & QHitEffectController();
+
+	char pad00[0x10];
 };
 
-void* FUN_140c87d30(UnkObject* self) {
-    return &self->unk10;
+// src: PC_PDB_2019 0x140c87d30
+ActiveEffectReferenceEffectController & ActiveEffect::QHitEffectController()
+{
+	return *(ActiveEffectReferenceEffectController *)((char *)this + 0x10);
 }
 }   // namespace f4m_140c87d30
 
 // @f4 0x140c87d40
 namespace f4m_140c87d40 {
-struct Object {
-    uint8_t pad0[0x80];
-    void* field;
+class NiAVObject;
+
+class SummonPlacementEffect
+{
+public:
+	NiAVObject * QObject();
+
+	unsigned char pad0[0x80];
+	NiAVObject * spArtObject3D; // 0x80
 };
 
-void* FUN_140c87d40(Object* obj)
+// src: PC_PDB_2019 0x140c87d40
+NiAVObject * SummonPlacementEffect::QObject()
 {
-    return obj->field;
+	return spArtObject3D;
 }
 }   // namespace f4m_140c87d40
 
 // @f4 0x140c87d50
 namespace f4m_140c87d50 {
-// FUN_140c87d50: returns the 32-bit handle at +0xB0 by value (through the caller's buffer).
-// src: reasoned (name unknown)
-struct Handle_140c87d50 {
-    Handle_140c87d50(uint32_t a_value) : value(a_value) {}
+class Actor;
 
-    uint32_t value;  // 00
-};
-
-struct Object_140c87d50 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint32_t handle;  // B0
-
-    Handle_140c87d50 FUN_140c87d50();
-};
-
-Handle_140c87d50 Object_140c87d50::FUN_140c87d50()
+template <class T, class Handle>
+class BSPointerHandle
 {
-    return Handle_140c87d50(handle);
+public:
+	BSPointerHandle(unsigned int a_value) : value(a_value) {}
+
+	unsigned int value;  // 00
+};
+
+template <int, int>
+class BSUntypedPointerHandle
+{
+};
+
+class SummonCreatureEffect
+{
+public:
+	BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QSummonedCreature() const;
+
+	unsigned __int64 unk00;  // 00
+	unsigned __int64 unk08;  // 08
+	unsigned __int64 unk10;  // 10
+	unsigned __int64 unk18;  // 18
+	unsigned __int64 unk20;  // 20
+	unsigned __int64 unk28;  // 28
+	unsigned __int64 unk30;  // 30
+	unsigned __int64 unk38;  // 38
+	unsigned __int64 unk40;  // 40
+	unsigned __int64 unk48;  // 48
+	unsigned __int64 unk50;  // 50
+	unsigned __int64 unk58;  // 58
+	unsigned __int64 unk60;  // 60
+	unsigned __int64 unk68;  // 68
+	unsigned __int64 unk70;  // 70
+	unsigned __int64 unk78;  // 78
+	unsigned __int64 unk80;  // 80
+	unsigned __int64 unk88;  // 88
+	unsigned __int64 unk90;  // 90
+	unsigned __int64 unk98;  // 98
+	unsigned __int64 unkA0;  // A0
+	unsigned __int64 unkA8;  // A8
+	unsigned int hSummonedCreature;  // B0
+};
+
+// src: PC_PDB_2019 0x140c87d50
+BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SummonCreatureEffect::QSummonedCreature() const
+{
+	return BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(hSummonedCreature);
 }
 }   // namespace f4m_140c87d50
 
@@ -1132,33 +1258,55 @@ bool FUN_140c87e60(void* context, Entry140c87e60** item)
 }   // namespace f4m_140c87e60
 
 // @f4 0x140c87eb0
+// src: PC_PDB_2019 0x140c87eb0
 namespace f4m_140c87eb0 {
 extern void *AllocateDefaultAlignedBytes(size_t);
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-struct Context {
-  unsigned previous;
-  Context(unsigned id) : previous(DAT_146a8c9c0) { DAT_146a8c9c0 = id; }
-  void restore() { DAT_146a8c9c0 = previous; }
+
+enum MEM_CONTEXT : unsigned int;
+
+struct AutoMemContext {
+  MEM_CONTEXT iOldMemContext;
+  AutoMemContext(unsigned id) : iOldMemContext(static_cast<MEM_CONTEXT>(DAT_146a8c9c0)) { DAT_146a8c9c0 = id; }
+  void restore() { DAT_146a8c9c0 = static_cast<unsigned>(iOldMemContext); }
 };
-struct MagicTarget;
-struct MagicItem;
+
+class ActiveEffect;
+class Actor;
+class ActorValueInfo;
+class MagicItem;
+class MagicTarget;
+
 enum Archetype {
-  Demoralize = 7,
-  TurnUndead = 24,
-  Rally = 38,
-  Calm = 6,
-  Frenzy = 8,
-  Banish = 42
+  kArchetype_Demoralize = 7,
+  kArchetype_TurnUndead = 24,
+  kArchetype_Rally = 38,
+  kArchetype_Calm = 6,
+  kArchetype_Frenzy = 8,
+  kArchetype_Banish = 42
 };
+
 struct EffectSetting {
-  char formAndData[0xd0];
-  Archetype archetype;
+  struct EffectSettingData {
+    char pad00[0x60];
+    Archetype eArchetype; // 0x60
+  };
+  char pad00[0x70];
+  EffectSettingData data; // 0x70
 };
-struct EffectItem {
-  float magnitude;
-  unsigned area, duration;
-  EffectSetting *setting;
+
+struct EffectItemData {
+  float fMagnitude;
+  int iArea;
+  int iDuration;
 };
+
+class EffectItem {
+public:
+  EffectItemData data;
+  EffectSetting *pEffectSetting;
+};
+
 struct DispatchTable;
 extern const DispatchTable DAT_142d332e8;
 extern const DispatchTable DAT_142d33408;
@@ -1166,83 +1314,98 @@ extern const DispatchTable DAT_142d331c8;
 extern const DispatchTable DAT_142d33648;
 extern const DispatchTable DAT_142d33768;
 extern const DispatchTable DAT_142d33528;
-struct ValueModifierEffect {
+
+class ValueModifierEffect {
+public:
   const DispatchTable *dispatch;
   unsigned char activeEffectState[0x90];
-  void *actorValue;
-  float value;
+  const ActorValueInfo *pWhichActorValue;
+  float fLastAVDelta;
   static void *operator new(size_t size) {
     return AllocateDefaultAlignedBytes(size);
   }
-  ValueModifierEffect(MagicTarget *target, MagicItem *spell, EffectItem *item) {
-    FUN_140c8a820(target, spell, item);
-  }
-  void FUN_140c8a820(MagicTarget *, MagicItem *, EffectItem *) throw();
+  ValueModifierEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) throw();
 };
-struct DemoralizeEffect : ValueModifierEffect {
-  DemoralizeEffect(MagicTarget *target, MagicItem *spell, EffectItem *item)
-      : ValueModifierEffect(target, spell, item) {
+
+class DemoralizeEffect : public ValueModifierEffect {
+public:
+  DemoralizeEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+      : ValueModifierEffect(apCaster, apSpell, apEffect) {
     dispatch = &DAT_142d332e8;
   }
 };
-struct TurnUndeadEffect : ValueModifierEffect {
-  TurnUndeadEffect(MagicTarget *target, MagicItem *spell, EffectItem *item)
-      : ValueModifierEffect(target, spell, item) {
+
+class TurnUndeadEffect : public ValueModifierEffect {
+public:
+  TurnUndeadEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+      : ValueModifierEffect(apCaster, apSpell, apEffect) {
     dispatch = &DAT_142d33408;
   }
 };
-struct RallyEffect : ValueModifierEffect {
-  RallyEffect(MagicTarget *target, MagicItem *spell, EffectItem *item)
-      : ValueModifierEffect(target, spell, item) {
+
+class RallyEffect : public ValueModifierEffect {
+public:
+  RallyEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+      : ValueModifierEffect(apCaster, apSpell, apEffect) {
     dispatch = &DAT_142d331c8;
   }
 };
-struct CalmEffect : ValueModifierEffect {
-  CalmEffect(MagicTarget *target, MagicItem *spell, EffectItem *item)
-      : ValueModifierEffect(target, spell, item) {
+
+class CalmEffect : public ValueModifierEffect {
+public:
+  CalmEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+      : ValueModifierEffect(apCaster, apSpell, apEffect) {
     dispatch = &DAT_142d33648;
   }
 };
-struct FrenzyEffect : ValueModifierEffect {
-  FrenzyEffect(MagicTarget *target, MagicItem *spell, EffectItem *item)
-      : ValueModifierEffect(target, spell, item) {
+
+class FrenzyEffect : public ValueModifierEffect {
+public:
+  FrenzyEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+      : ValueModifierEffect(apCaster, apSpell, apEffect) {
     dispatch = &DAT_142d33768;
   }
 };
-struct BanishEffect : ValueModifierEffect {
-  BanishEffect(MagicTarget *target, MagicItem *spell, EffectItem *item)
-      : ValueModifierEffect(target, spell, item) {
+
+class BanishEffect : public ValueModifierEffect {
+public:
+  BanishEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+      : ValueModifierEffect(apCaster, apSpell, apEffect) {
     dispatch = &DAT_142d33528;
   }
 };
 
-ValueModifierEffect *FUN_140c87eb0(MagicTarget *target, MagicItem *spell,
-                                   EffectItem *item) {
-  Context context(0x5c);
-  ValueModifierEffect *result = 0;
-  if (item) {
-    switch (item->setting->archetype) {
-    case Demoralize:
-      result = new DemoralizeEffect(target, spell, item);
+class TargetValueModifierEffect {
+public:
+  static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+};
+
+ActiveEffect *TargetValueModifierEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
+  AutoMemContext tempMemContext32(0x5c);
+  ActiveEffect *pnewEffect = 0;
+  if (apEffect) {
+    switch (apEffect->pEffectSetting->data.eArchetype) {
+    case kArchetype_Demoralize:
+      pnewEffect = (ActiveEffect *)new DemoralizeEffect(apCaster, apSpell, apEffect);
       break;
-    case TurnUndead:
-      result = new TurnUndeadEffect(target, spell, item);
+    case kArchetype_TurnUndead:
+      pnewEffect = (ActiveEffect *)new TurnUndeadEffect(apCaster, apSpell, apEffect);
       break;
-    case Rally:
-      result = new RallyEffect(target, spell, item);
+    case kArchetype_Rally:
+      pnewEffect = (ActiveEffect *)new RallyEffect(apCaster, apSpell, apEffect);
       break;
-    case Calm:
-      result = new CalmEffect(target, spell, item);
+    case kArchetype_Calm:
+      pnewEffect = (ActiveEffect *)new CalmEffect(apCaster, apSpell, apEffect);
       break;
-    case Frenzy:
-      result = new FrenzyEffect(target, spell, item);
+    case kArchetype_Frenzy:
+      pnewEffect = (ActiveEffect *)new FrenzyEffect(apCaster, apSpell, apEffect);
       break;
-    case Banish:
-      result = new BanishEffect(target, spell, item);
+    case kArchetype_Banish:
+      pnewEffect = (ActiveEffect *)new BanishEffect(apCaster, apSpell, apEffect);
       break;
     }
   }
-  context.restore();
-  return result;
+  tempMemContext32.restore();
+  return pnewEffect;
 }
 }   // namespace f4m_140c87eb0

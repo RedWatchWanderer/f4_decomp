@@ -1,6 +1,17 @@
 // src/f4staging/f4blk_1420a0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_ValueDetail.h"
+#include "Scaleform_GFx_AS3_AvmDisplayObj.h"
+#include "Scaleform_GFx_AS3_IntervalTimer.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
+#include "Scaleform_GFx_DisplayObject.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_ImageResource.h"
+#include "Scaleform_GFx_MovieImpl.h"
+#include "Scaleform_GFx_Resource.h"
+#include "Scaleform_Render_Image.h"
+#include "Scaleform_Render_ImageBase.h"
 
 
 // @f4 0x1420a7000
@@ -39,42 +50,17 @@ unsigned int ASConstString::GetHashFlags() const {
 }   // namespace f4m_1420a7000
 
 // @f4 0x1420a7010
-namespace f4m_1420a7010 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420a7010
+Scaleform::MemoryHeap* AvmDisplayObj::GetHeap() const
 {
-    uint8_t pad0[0x18];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    Object3* m20; // +0x20
-};
-
-struct Object3
-{
-    uint8_t pad0[0x10];
-    Object4* m10; // +0x10
-};
-
-struct Object4
-{
-    uint8_t pad0[0x40];
-    void* m40; // +0x40
-};
-
-
-void* FUN_1420a7010(Object* apArg1)
-{
-    return apArg1->m18->m20->m10->m40;
+    return pDispObj->pASRoot->pMovieImpl->pHeap;
 }
-}   // namespace f4m_1420a7010
+}
+}
+}
 
 // @f4 0x1420a7030
 namespace f4m_1420a7030 {
@@ -723,18 +709,17 @@ Object2* FUN_1420a7200(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_1420a7200
 
 // @f4 0x1420a7210
-namespace f4m_1420a7210 {
-struct Obj_1420a7210
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420a7210
+int IntervalTimer::GetId() const
 {
-    char pad[104];
-    int f;
-};
-
-int FUN_1420a7210(Obj_1420a7210* p)
-{
-    return p->f;
+    return Id;
 }
-}   // namespace f4m_1420a7210
+}
+}
+}
 
 // @f4 0x1420a7220
 namespace f4m_1420a7220 {
@@ -799,13 +784,15 @@ void* FUN_1420a7240(Object* apArg1, Object2* apArg2)
 }   // namespace f4m_1420a7240
 
 // @f4 0x1420a7280
-namespace f4m_1420a7280 {
-// Slot 60 of NiFloatInterpolator (RTTI): always returns true.
-int FUN_1420a7280()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1420a7280
+ImageBase::ImageType Image::GetImageType() const
 {
-    return 1;
+    return ImageBase::Type_Image;
 }
-}   // namespace f4m_1420a7280
+}
+}
 
 // @f4 0x1420a7290
 namespace f4m_1420a7290 {
@@ -847,18 +834,15 @@ void FUN_1420a72a0(Object* apArg1)
 }   // namespace f4m_1420a72a0
 
 // @f4 0x1420a72b0
-namespace f4m_1420a72b0 {
-struct Obj_1420a72b0
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420a72b0
+Resource::ResourceUse ImageResource::GetImageUse()
 {
-    char pad[96];
-    int f;
-};
-
-int FUN_1420a72b0(Obj_1420a72b0* p)
-{
-    return p->f;
+    return UseType;
 }
-}   // namespace f4m_1420a72b0
+}
+}
 
 // @f4 0x1420a72c0
 namespace f4m_1420a72c0 {
@@ -914,18 +898,19 @@ unsigned short FUN_1420a72e0(const Record_1420a72e0* record)
 }   // namespace f4m_1420a72e0
 
 // @f4 0x1420a72f0
-namespace f4m_1420a72f0 {
-struct Obj_1420a72f0
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+// src: PC_PDB_2019 0x1420a72f0
+long ValueDetail::GetIndex() const
 {
-    char pad[4];
-    int f;
-};
-
-int FUN_1420a72f0(Obj_1420a72f0* p)
-{
-    return p->f;
+    return ValueIndex;
 }
-}   // namespace f4m_1420a72f0
+}
+}
+}
+}
 
 // @f4 0x1420a7300
 namespace f4m_1420a7300 {

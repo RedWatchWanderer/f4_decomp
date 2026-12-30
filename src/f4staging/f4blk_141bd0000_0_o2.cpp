@@ -6,6 +6,11 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "Setting.h"
+#include "NiBSPNode.h"
+#include "NiBooleanExtraData.h"
+#include "NiColorExtraData.h"
+#include "NiExtraData.h"
+#include "NiNode.h"
 
 // @f4 0x141bd0040
 namespace f4m_141bd0040 {
@@ -235,26 +240,18 @@ void NiBooleanExtraData::FUN_141bd0360(NiStream& stream)
 }   // namespace f4m_141bd0360
 
 // @f4 0x141bd03b0
-namespace f4m_141bd03b0 {
-void FUN_141b96440();
-
-void FUN_141bd03b0(void)
+// src: PC_PDB_2019 0x141bd03b0
+void NiBooleanExtraData::LinkObject(NiStream& kStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd03b0
 
 // @f4 0x141bd03c0
-namespace f4m_141bd03c0 {
-void FUN_141b96450();
-
-void FUN_141bd03c0(void)
+// src: PC_PDB_2019 0x141bd03c0
+bool NiBooleanExtraData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd03c0
 
 // @f4 0x141bd03d0
 namespace f4m_141bd03d0 {
@@ -581,26 +578,18 @@ void Owner::FUN_141bd0750(Arg* arg)
 }   // namespace f4m_141bd0750
 
 // @f4 0x141bd0790
-namespace f4m_141bd0790 {
-void FUN_141b985b0();
-
-void FUN_141bd0790(void)
+// src: PC_PDB_2019 0x141bd0790
+void NiBSPNode::LinkObject(NiStream& stream)
 {
-    FUN_141b985b0();
-    return;
+    NiNode::LinkObject(stream);
 }
-}   // namespace f4m_141bd0790
 
 // @f4 0x141bd07a0
-namespace f4m_141bd07a0 {
-void FUN_141b98650();
-
-void FUN_141bd07a0(void)
+// src: PC_PDB_2019 0x141bd07a0
+bool NiBSPNode::RegisterStreamables(NiStream& stream)
 {
-    FUN_141b98650();
-    return;
+    return NiNode::RegisterStreamables(stream);
 }
-}   // namespace f4m_141bd07a0
 
 // @f4 0x141bd07b0
 namespace f4m_141bd07b0 {
@@ -856,26 +845,18 @@ void FUN_141bd0ec0(NiExtraData* self, void* stream) {
 }   // namespace f4m_141bd0ec0
 
 // @f4 0x141bd0f00
-namespace f4m_141bd0f00 {
-void FUN_141b96440();
-
-void FUN_141bd0f00(void)
+// src: PC_PDB_2019 0x141bd0f00
+void NiColorExtraData::LinkObject(NiStream& kStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(kStream);
 }
-}   // namespace f4m_141bd0f00
 
 // @f4 0x141bd0f10
-namespace f4m_141bd0f10 {
-void FUN_141b96450();
-
-void FUN_141bd0f10(void)
+// src: PC_PDB_2019 0x141bd0f10
+bool NiColorExtraData::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141bd0f10
 
 // @f4 0x141bd0f20
 namespace f4m_141bd0f20 {

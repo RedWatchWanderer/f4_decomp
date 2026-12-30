@@ -59,18 +59,26 @@ void FUN_141ed6af0(Object* apArg1, void* apArg2, Object2* apArg3)
 
 // @f4 0x141ed6b50
 namespace f4m_141ed6b50 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x2a4];
-    unsigned char m2a4; // +0x2a4
+public:
+    char m_bool;   // 0x0
 };
 
-
-bool FUN_141ed6b50(Object* apArg1)
+class hkbExtrapolatingTransitionEffect
 {
-    return (apArg1->m2a4 != 0);
+public:
+    virtual ~hkbExtrapolatingTransitionEffect();
+    virtual bool canRecycleOutput() const;   // slot 24 in the game
+
+    char pad08[0x29c];
+    hkBool m_isFromGeneratorActive;   // 0x2A4
+};
+
+// src: PC_PDB_2019 0x141ed6b50
+bool hkbExtrapolatingTransitionEffect::canRecycleOutput() const
+{
+    return (m_isFromGeneratorActive.m_bool != 0);
 }
 }   // namespace f4m_141ed6b50
 
@@ -169,25 +177,41 @@ hkbGeneratorSyncInfo const& hkbExtrapolatingTransitionEffect::getFromGeneratorSy
 
 // @f4 0x141ed6d30
 namespace f4m_141ed6d30 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0xa8];
-    float ma8; // +0xa8
-    uint8_t padac[0x1f4];
-    float m2a0; // +0x2a0
-    unsigned char m2a4; // +0x2a4
+public:
+    char m_bool;   // 0x0
 };
 
-
-float FUN_141ed6d30(Object* apArg1)
+class hkbBlendingTransitionEffect
 {
-    if (apArg1->m2a4 != 0)
+public:
+    virtual ~hkbBlendingTransitionEffect();
+
+    char pad08[0xa0];
+    float m_duration;   // 0xA8
+    char padAC[0x94];
+};
+
+class hkbExtrapolatingTransitionEffect : public hkbBlendingTransitionEffect
+{
+protected:
+    virtual float getTransitionDuration() const;   // slot 39 in the game
+
+public:
+    char pad140[0x160];
+    float m_toGeneratorDuration;   // 0x2A0
+    hkBool m_isFromGeneratorActive;   // 0x2A4
+};
+
+// src: PC_PDB_2019 0x141ed6d30
+float hkbExtrapolatingTransitionEffect::getTransitionDuration() const
+{
+    if (m_isFromGeneratorActive.m_bool != 0)
     {
-        return apArg1->ma8;
+        return m_duration;
     }
-    return apArg1->m2a0;
+    return m_toGeneratorDuration;
 }
 }   // namespace f4m_141ed6d30
 

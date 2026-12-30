@@ -104,13 +104,24 @@ BSPathingAvoidNode CombatPathUtilities::CreateActorAvoidNode(const Actor& arActo
 
 // @f4 0x1411f9150
 namespace f4m_1411f9150 {
-float FUN_140d864d0(void* object);
-
-float FUN_1411f9150(void* first, void* second, float offset)
+class Actor
 {
-    float firstValue = FUN_140d864d0(first);
-    float total = firstValue + offset;
-    float secondValue = FUN_140d864d0(second);
+public:
+    float GetRadius() const;
+};
+
+class CombatPathUtilities
+{
+public:
+    static float CalculateFollowDistance(const Actor& arActor, const Actor& arTarget, float afDistance);
+};
+
+// src: PC_PDB_2019 0x1411f9150
+float CombatPathUtilities::CalculateFollowDistance(const Actor& arActor, const Actor& arTarget, float afDistance)
+{
+    float firstValue = arActor.GetRadius();
+    float total = firstValue + afDistance;
+    float secondValue = arTarget.GetRadius();
     return secondValue + total;
 }
 }   // namespace f4m_1411f9150

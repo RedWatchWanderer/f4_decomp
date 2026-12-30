@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSBtrDB_DBTraits.h"
 
 // @f4 0x1407b80f0
 namespace f4m_1407b80f0 {
@@ -688,13 +689,13 @@ void FUN_1407b8be0(void** self) {
 }   // namespace f4m_1407b8be0
 
 // @f4 0x1407b8c60
-namespace f4m_1407b8c60 {
-// Always reports success.
-bool FUN_1407b8c60()
+namespace BGSBtrDB {
+// src: PC_PDB_2019 0x1407b8c60
+bool DBTraits::IsReleasable(const BSResource::ID&, BGSTerrainChunk* const&)
 {
     return true;
 }
-}   // namespace f4m_1407b8c60
+}
 
 // @f4 0x1407b8c70
 namespace f4m_1407b8c70 {

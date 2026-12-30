@@ -5,6 +5,8 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "RACE_DATA.h"
+#include "TESRace.h"
 
 // @f4 0x1400240b0
 namespace f4m_1400240b0 {
@@ -425,40 +427,43 @@ uint32_t FUN_1400248c0(DwordAt08* self)
 
 // @f4 0x1400248d0
 namespace f4m_1400248d0 {
-// A read-only word at offset 8 (distinct from the DwordAt08 type already in this unit).
-struct DwordAt08B
+class BSTArrayHeapAllocator
 {
-    void* unk00;      // 00
-    uint32_t unk08;   // 08
+public:
+    unsigned int QAllocSize() const;
+
+    char pad00[0x8];
+    unsigned int iAllocSize;   // 0x8
 };
 
-uint32_t FUN_1400248d0(DwordAt08B* self)
+// src: PC_PDB_2019 0x1400248d0
+unsigned int BSTArrayHeapAllocator::QAllocSize() const
 {
-    return self->unk08;
+    return iAllocSize;
 }
 }   // namespace f4m_1400248d0
 
 // @f4 0x1400248e0
-namespace f4m_1400248e0 {
-struct Obj {
-    char m_pad_0x0[0x1d4];
-    float m_value;
-};
-
-float FUN_1400248e0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1400248e0
+// src: PC_PDB_2019 0x1400248e0
+float TESRace::QAngleTolerance() const
+{
+    return Data.fAngleTolerance;
+}
 
 // @f4 0x1400248f0
 namespace f4m_1400248f0 {
-// The object this reads from; only the pointer it returns is known.
-struct SlotObject
+class BSTArrayHeapAllocator
 {
-    void* unk00;
+public:
+    const void* QBuffer() const;
+
+    void* pBuffer;   // 0x0
 };
 
-void* FUN_1400248f0(SlotObject* self)
+// src: PC_PDB_2019 0x1400248f0
+const void* BSTArrayHeapAllocator::QBuffer() const
 {
-    return self->unk00;
+    return pBuffer;
 }
 }   // namespace f4m_1400248f0
 

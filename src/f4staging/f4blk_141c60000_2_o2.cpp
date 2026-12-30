@@ -3,6 +3,14 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSGeometry.h"
+#include "BSStripParticleSystem.h"
+#include "NiPSysCylinderEmitter.h"
+#include "NiPSysEmitter.h"
+#include "NiPSysModifier.h"
+#include "NiPSysVolumeEmitter.h"
+#include "NiParticleSystem.h"
+#include "NiParticles.h"
 
 // @f4 0x141c62270
 namespace f4m_141c62270 {
@@ -84,26 +92,18 @@ void FUN_141c622b0(NiPSysCylinderEmitter* self, NiStream* stream)
 }   // namespace f4m_141c622b0
 
 // @f4 0x141c62320
-namespace f4m_141c62320 {
-void FUN_141c7f640();
-
-void FUN_141c62320(void)
+// src: PC_PDB_2019 0x141c62320
+void NiPSysCylinderEmitter::LinkObject(NiStream& kStream)
 {
-    FUN_141c7f640();
-    return;
+    NiPSysVolumeEmitter::LinkObject(kStream);
 }
-}   // namespace f4m_141c62320
 
 // @f4 0x141c62330
-namespace f4m_141c62330 {
-void FUN_141c7f680();
-
-void FUN_141c62330(void)
+// src: PC_PDB_2019 0x141c62330
+bool NiPSysCylinderEmitter::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7f680();
-    return;
+    return NiPSysVolumeEmitter::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c62330
 
 // @f4 0x141c62340
 namespace f4m_141c62340 {
@@ -226,15 +226,11 @@ NiPSysCylinderEmitter::NiPSysCylinderEmitter(char const* pcName, NiAVObject* pkE
 }   // namespace f4m_141c624b0
 
 // @f4 0x141c625b0
-namespace f4m_141c625b0 {
-void FUN_141c7f730();
-
-void FUN_141c625b0(void)
+// src: PC_PDB_2019 0x141c625b0
+void NiPSysCylinderEmitter::ProcessClone(NiCloningProcess& kCloning)
 {
-    FUN_141c7f730();
-    return;
+    NiPSysVolumeEmitter::ProcessClone(kCloning);
 }
-}   // namespace f4m_141c625b0
 
 // @f4 0x141c625c0
 namespace f4m_141c625c0 {
@@ -271,16 +267,13 @@ NiPSysCylinderEmitter* FUN_141c625c0(NiPSysCylinderEmitter* self)
 }   // namespace f4m_141c625c0
 
 // @f4 0x141c627f0
-namespace f4m_141c627f0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c62400();
-
-void FUN_141c627f0(void)
+namespace CreateNS_NiPSysCylinderEmitter {
+// src: PC_PDB_2019 0x141c627f0
+NiObject* Create()
 {
-    FUN_141c62400();
-    return;
+    return NiPSysCylinderEmitter::CreateObject();
 }
-}   // namespace f4m_141c627f0
+}
 
 // @f4 0x141c62820
 namespace f4m_141c62820 {
@@ -323,20 +316,18 @@ const NiRTTI* NiPSysCylinderEmitter::GetRTTI() const
 }   // namespace f4m_141c62880
 
 // @f4 0x141c62890
-namespace f4m_141c62890 {
-float FUN_141c62890()
+// src: PC_PDB_2019 0x141c62890
+float NiPSysEmitter::QEmitRateMultiplier()
 {
     return 1.0f;
 }
-}   // namespace f4m_141c62890
 
 // @f4 0x141c628a0
-namespace f4m_141c628a0 {
-float FUN_141c628a0()
+// src: PC_PDB_2019 0x141c628a0
+float NiPSysEmitter::QRadiusMultiplier()
 {
     return 1.0f;
 }
-}   // namespace f4m_141c628a0
 
 // @f4 0x141c628b0
 namespace f4m_141c628b0 {
@@ -365,59 +356,39 @@ void FUN_141c628b0(C* self, void* value)
 }   // namespace f4m_141c628b0
 
 // @f4 0x141c629b0
-namespace f4m_141c629b0 {
-void FUN_141c571a0();
-
-void FUN_141c629b0(void)
+// src: PC_PDB_2019 0x141c629b0
+void BSStripParticleSystem::LoadBinary(NiStream& kStream)
 {
-    FUN_141c571a0();
-    return;
+    NiParticleSystem::LoadBinary(kStream);
 }
-}   // namespace f4m_141c629b0
 
 // @f4 0x141c629c0
-namespace f4m_141c629c0 {
-void FUN_141c57220();
-
-void FUN_141c629c0(void)
+// src: PC_PDB_2019 0x141c629c0
+void BSStripParticleSystem::LinkObject(NiStream& kStream)
 {
-    FUN_141c57220();
-    return;
+    NiParticleSystem::LinkObject(kStream);
 }
-}   // namespace f4m_141c629c0
 
 // @f4 0x141c629d0
-namespace f4m_141c629d0 {
-void FUN_141c57430();
-
-void FUN_141c629d0(void)
+// src: PC_PDB_2019 0x141c629d0
+bool BSStripParticleSystem::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c57430();
-    return;
+    return NiParticleSystem::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c629d0
 
 // @f4 0x141c629e0
-namespace f4m_141c629e0 {
-void FUN_141c57490();
-
-void FUN_141c629e0(void)
+// src: PC_PDB_2019 0x141c629e0
+void BSStripParticleSystem::SaveBinary(NiStream& kStream)
 {
-    FUN_141c57490();
-    return;
+    NiParticleSystem::SaveBinary(kStream);
 }
-}   // namespace f4m_141c629e0
 
 // @f4 0x141c629f0
-namespace f4m_141c629f0 {
-void FUN_141c57540();
-
-void FUN_141c629f0(void)
+// src: PC_PDB_2019 0x141c629f0
+bool BSStripParticleSystem::IsEqual(NiObject* pkObject)
 {
-    FUN_141c57540();
-    return;
+    return NiParticleSystem::IsEqual(pkObject);
 }
-}   // namespace f4m_141c629f0
 
 // @f4 0x141c62ac0
 namespace f4m_141c62ac0 {
@@ -454,15 +425,11 @@ void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short a
 }   // namespace f4m_141c62ac0
 
 // @f4 0x141c62b90
-namespace f4m_141c62b90 {
-void FUN_141bb11e0();
-
-void FUN_141c62b90(void)
+// src: PC_PDB_2019 0x141c62b90
+void BSStripParticleSystem::OnVisible(NiCullingProcess& kCuller)
 {
-    FUN_141bb11e0();
-    return;
+    BSGeometry::OnVisible(kCuller);
 }
-}   // namespace f4m_141c62b90
 
 // @f4 0x141c62ba0
 namespace f4m_141c62ba0 {
@@ -485,16 +452,13 @@ Object* FUN_141c62ba0(Object* apThis)
 }   // namespace f4m_141c62ba0
 
 // @f4 0x141c62bd0
-namespace f4m_141c62bd0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c62a00();
-
-void FUN_141c62bd0(void)
+namespace CreateNS_BSStripParticleSystem {
+// src: PC_PDB_2019 0x141c62bd0
+NiObject* Create()
 {
-    FUN_141c62a00();
-    return;
+    return BSStripParticleSystem::CreateObject();
 }
-}   // namespace f4m_141c62bd0
+}
 
 // @f4 0x141c62be0
 namespace f4m_141c62be0 {
@@ -758,26 +722,18 @@ void FUN_141c62d10(NiPSysEmitter* self, NiStream* stream)
 }   // namespace f4m_141c62d10
 
 // @f4 0x141c62e90
-namespace f4m_141c62e90 {
-void FUN_141c64ee0();
-
-void FUN_141c62e90(void)
+// src: PC_PDB_2019 0x141c62e90
+void NiPSysEmitter::LinkObject(NiStream& kStream)
 {
-    FUN_141c64ee0();
-    return;
+    NiPSysModifier::LinkObject(kStream);
 }
-}   // namespace f4m_141c62e90
 
 // @f4 0x141c62ea0
-namespace f4m_141c62ea0 {
-void FUN_141c64f10();
-
-void FUN_141c62ea0(void)
+// src: PC_PDB_2019 0x141c62ea0
+bool NiPSysEmitter::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c62ea0
 
 // @f4 0x141c62eb0
 namespace f4m_141c62eb0 {

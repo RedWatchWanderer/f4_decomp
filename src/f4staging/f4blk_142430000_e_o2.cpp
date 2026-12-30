@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_AllocAddr.h"
 
 // @f4 0x14243e010
 namespace f4m_14243e010 {
@@ -402,12 +403,12 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 }   // namespace f4m_14243e2d0
 
 // @f4 0x14243e410
-namespace f4m_14243e410 {
-// Does nothing (an empty override or callback).
-void FUN_14243e410()
+namespace Scaleform {
+// src: PC_PDB_2019 0x14243e410
+void Link_RenderStats()
 {
 }
-}   // namespace f4m_14243e410
+}
 
 // @f4 0x14243e420
 namespace f4m_14243e420 {
@@ -532,15 +533,13 @@ void FUN_14243e4e0(void)
 }   // namespace f4m_14243e4e0
 
 // @f4 0x14243e4f0
-namespace f4m_14243e4f0 {
-void FUN_14243e950();
-
-void FUN_14243e4f0(void)
+namespace Scaleform {
+// src: PC_PDB_2019 0x14243e4f0
+void AllocAddr::AddSegment(unsigned __int64 addr, unsigned __int64 size)
 {
-    FUN_14243e950();
-    return;
+    Free(addr, size);
 }
-}   // namespace f4m_14243e4f0
+}
 
 // @f4 0x14243e500
 namespace f4m_14243e500 {

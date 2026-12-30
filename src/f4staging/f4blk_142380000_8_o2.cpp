@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "Scaleform_Render_StrokeSorter.h"
+#include "Scaleform_Render_Stroker.h"
 
 // @f4 0x142388190
 namespace f4m_142388190 {
@@ -289,20 +291,24 @@ void Container::FUN_142388560(Callback* callback)
 }   // namespace f4m_142388560
 
 // @f4 0x1423885d0
-namespace f4m_1423885d0 {
-// Does nothing (an empty override or callback).
-void FUN_1423885d0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423885d0
+void StrokeSorter::Transform(Matrix2x4<float> const&)
 {
 }
-}   // namespace f4m_1423885d0
+}
+}
 
 // @f4 0x1423885e0
-namespace f4m_1423885e0 {
-// Does nothing (an empty override or callback).
-void FUN_1423885e0()
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x1423885e0
+void Stroker::Transform(Matrix2x4<float> const&)
 {
 }
-}   // namespace f4m_1423885e0
+}
+}
 
 // @f4 0x1423885f0
 namespace f4m_1423885f0 {

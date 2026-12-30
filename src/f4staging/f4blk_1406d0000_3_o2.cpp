@@ -5,6 +5,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "BGSProcessParams.h"
+#include "ValidateAndAddToObjectListFunctor.h"
 
 // @f4 0x1406d3000
 namespace f4m_1406d3000 {
@@ -1131,45 +1133,18 @@ void FUN_1406d3be0(Record_1406d3be0* record, unsigned char value)
 }   // namespace f4m_1406d3be0
 
 // @f4 0x1406d3bf0
-namespace f4m_1406d3bf0 {
-// An object with a byte field at 0x32; the words below it are not read here.
-struct SetterTarget
+// src: PC_PDB_2019 0x1406d3bf0
+void BGSProcessParams::SetContinueProcessing(bool abContinue)
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint8_t value;   // 0x32
-};
-
-// Stores a byte into the object's field at 0x32.
-void FUN_1406d3bf0(SetterTarget* target, uint8_t value)
-{
-    target->value = value;
+    bContinueProcessing = abContinue;
 }
-}   // namespace f4m_1406d3bf0
 
 // @f4 0x1406d3c00
-namespace f4m_1406d3c00 {
-// An object with a byte field at 0x20; the words below it are not read here.
-struct ByteFieldObject
+// src: PC_PDB_2019 0x1406d3c00
+void ValidateAndAddToObjectListFunctor::SetStopAfterFirstFind(bool abSetting)
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t value;   // 0x20
-};
-
-// Stores a byte into the object's field at 0x20.
-void FUN_1406d3c00(ByteFieldObject* target, uint8_t value)
-{
-    target->value = value;
+    bStopAfterFirstFind = abSetting;
 }
-}   // namespace f4m_1406d3c00
 
 // @f4 0x1406d3c10
 namespace f4m_1406d3c10 {

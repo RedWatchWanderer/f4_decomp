@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "Setting.h"
 
 // @f4 0x141c920e0
 namespace f4m_141c920e0 {
@@ -49,14 +50,11 @@ uint32_t TypedValue::FUN_141c920e0() const
 }   // namespace f4m_141c920e0
 
 // @f4 0x141c92250
-namespace f4m_141c92250 {
-class Setting;
-
-bool FUN_141c92250(const Setting*)
+// src: PC_PDB_2019 0x141c92250
+bool Setting::IsPrefSetting()
 {
     return false;
 }
-}   // namespace f4m_141c92250
 
 // @f4 0x141c92260
 namespace f4m_141c92260 {

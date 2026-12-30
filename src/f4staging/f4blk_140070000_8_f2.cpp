@@ -5,38 +5,50 @@
 
 // @f4 0x140078ef0
 namespace f4m_140078ef0 {
-struct EntryFlags {
+
+struct EffectSetting
+{
     uint8_t unk00[0x73];
     uint8_t flags;
 };
 
-struct WeightedEntry {
-    uint8_t unk00[0x10];
-    EntryFlags *owner;
-    float value;
-};
-
-struct EntryList {
-    uint8_t unk00[0x98];
-    WeightedEntry **items;
-    uint8_t unkA0[0x8];
-    uint32_t count;
-};
-
-// Sums the weights of the entries whose owner does not have bit 0 set,
-// then returns the floored whole part of the sum, never below 0.
-float FUN_140078ef0(EntryList *list)
+struct EffectItem
 {
-    float total = 0.0f;
-    for (uint32_t i = 0; i < list->count; ++i) {
-        WeightedEntry *entry = list->items[i];
-        if ((entry->owner->flags & 1) == 0)
-            total += entry->value;
+    uint8_t unk00[0x10];
+    EffectSetting* pEffectSetting; // 0x10
+    float fRawCost;                    // 0x18
+};
+
+struct EffectItemArray
+{
+    EffectItem** pBuffer; // +0x00
+    uint32_t iAllocSize;  // +0x08
+    uint32_t pad0c;       // +0x0c
+    uint32_t iSize;       // +0x10
+};
+
+class MagicItem
+{
+public:
+    uint8_t unk00[0x98];
+    EffectItemArray listOfEffects; // 0x98
+
+    // src: PC_PDB_2019 0x140078ef0
+    float GetRawCost();
+};
+
+float MagicItem::GetRawCost()
+{
+    float fcost = 0.0f;
+    for (uint32_t i = 0; i < this->listOfEffects.iSize; ++i) {
+        EffectItem* entry = this->listOfEffects.pBuffer[i];
+        if ((entry->pEffectSetting->flags & 1) == 0)
+            fcost += entry->fRawCost;
     }
-    if (total < 0.0f)
+    if (fcost < 0.0f)
         return 0.0f;
-    float whole = (float)(int32_t)total;
-    float frac = total - whole;
+    float whole = (float)(int32_t)fcost;
+    float frac = fcost - whole;
     if (frac >= 0.0f)
         return whole;
     return whole - 1.0f;

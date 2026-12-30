@@ -629,39 +629,25 @@ int FUN_1416fc760(const UnknownRecord* record)
 
 // @f4 0x1416fc770
 namespace f4m_1416fc770 {
-struct UnknownRecord
+class hkbStateMachine
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
+public:
+    class StateInfo
+    {
+    public:
+        virtual ~StateInfo();
+        int getStateId() const;
+
+        char pad08[0x60];
+        int m_stateId;   // 0x68
+    };
+
 };
-int FUN_1416fc770(const UnknownRecord* record)
+
+// src: PC_PDB_2019 0x1416fc770
+int hkbStateMachine::StateInfo::getStateId() const
 {
-    return record->unk68;
+    return m_stateId;
 }
 }   // namespace f4m_1416fc770
 

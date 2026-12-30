@@ -7,28 +7,21 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "BSMeshCombinerComputeShader.h"
 
 // @f4 0x14286e0f0
-namespace f4m_14286e0f0 {
-void FUN_14286e110();
-
-void FUN_14286e0f0(void)
+// src: PC_PDB_2019 0x14286e0f0
+void BSMeshCombinerComputeShader::ReloadShaders()
 {
-    FUN_14286e110();
-    return;
+    ClearShaders();
 }
-}   // namespace f4m_14286e0f0
 
 // @f4 0x14286e100
-namespace f4m_14286e100 {
-void FUN_14286e110();
-
-void FUN_14286e100(void)
+// src: PC_PDB_2019 0x14286e100
+void BSMeshCombinerComputeShader::KillSDM()
 {
-    FUN_14286e110();
-    return;
+    ClearShaders();
 }
-}   // namespace f4m_14286e100
 
 // @f4 0x14286e110
 namespace f4m_14286e110 {
@@ -73,17 +66,15 @@ void BSMeshCombinerComputeShader::ClearShaders()
 }   // namespace f4m_14286e110
 
 // @f4 0x14286e190
-namespace f4m_14286e190 {
-extern uint32_t DAT_1438c99b8;
-void FUN_14286e110();
+class BSMeshCombinerComputeShader;
+extern unsigned int DAT_1438c99b8;   // BSMeshCombinerComputeShader::Threads2ExponentS
 
-// Stores the value in the global at 0x1438c99b8, then runs FUN_14286e110.
-void FUN_14286e190(uint32_t value)
+// src: PC_PDB_2019 0x14286e190
+void BSMeshCombinerComputeShader::SetThreadsPerGroup(unsigned int a2Exponent)
 {
-    DAT_1438c99b8 = value;
-    FUN_14286e110();
+    DAT_1438c99b8 = a2Exponent;
+    ClearShaders();
 }
-}   // namespace f4m_14286e190
 
 // @f4 0x14286e1b0
 namespace f4m_14286e1b0 {
@@ -241,24 +232,26 @@ void FUN_14286e550(char v)
 }   // namespace f4m_14286e550
 
 // @f4 0x14286e560
-namespace f4m_14286e560 {
-extern uint8_t DAT_1467326da;
+extern bool DAT_1467326da;   // BSDynamicObjectQueryManager::Enabled
 
-uint32_t FUN_14286e560()
+namespace BSDynamicObjectQueryManager {
+// src: PC_PDB_2019 0x14286e560
+bool QEnabled()
 {
     return DAT_1467326da;
 }
-}   // namespace f4m_14286e560
+}
 
 // @f4 0x14286e570
-namespace f4m_14286e570 {
-extern uint8_t DAT_1467326db;
+extern bool DAT_1467326db;   // BSDynamicObjectQueryManager::Active
 
-uint32_t FUN_14286e570()
+namespace BSDynamicObjectQueryManager {
+// src: PC_PDB_2019 0x14286e570
+bool QActive()
 {
     return DAT_1467326db;
 }
-}   // namespace f4m_14286e570
+}
 
 // @f4 0x14286e780
 namespace f4m_14286e780 {

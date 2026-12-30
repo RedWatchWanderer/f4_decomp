@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BGSSceneActionTimer.h"
+#include "CombatFormulas.h"
 
 // @f4 0x14059d200
 namespace f4m_14059d200 {
@@ -53,27 +55,13 @@ extern "C" void FUN_14059d380(FUN_14059d380_Object* self)
 }   // namespace f4m_14059d380
 
 // @f4 0x14059d5e0
-namespace f4m_14059d5e0 {
-// An interpolator keeping its current and target values.  src: reasoned name
-struct Interpolator {
-    uint8_t pad00[0x20];
-    float   current;   // +0x20
-    float   target;    // +0x24
-    uint8_t pad28[8];
-    float   output;    // +0x30
-};
-
-// src: reasoned name
-extern "C" float FUN_1406606a0(float target, float current);
-
-// Seeds the output from the current value and recomputes it when the target
-// differs.  src: reasoned name
-void FUN_14059d5e0(Interpolator* self)
+// src: PC_PDB_2019 0x14059d5e0
+void BGSSceneActionTimer::ComputeSeconds()
 {
-    float current = self->current;
-    float target = self->target;
-    self->output = current;
+    float current = fSeconds;
+    float target = fMinSeconds;
+    fCurrentSeconds = current;
     if (current != target)
-        self->output = FUN_1406606a0(target, current);
+        fCurrentSeconds = CombatFormulas::GetRandomBetween(target, current);
 }
-}   // namespace f4m_14059d5e0
+

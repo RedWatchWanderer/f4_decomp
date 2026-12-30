@@ -11,6 +11,12 @@
 #include <string.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include "BSGFxShaderFXTarget.h"
+#include "HUDCompassDirectionMarker.h"
+#include "HUDCompassMarker.h"
+#include "HUDComponentBase.h"
+#include "HUDMarkerData.h"
+#include "HUDModes.h"
 
 // @f4 0x140a22000
 namespace f4m_140a22000 {
@@ -379,14 +385,11 @@ void* FUN_140a22470(void* apArg1, int apArg2)
 }   // namespace f4m_140a22470
 
 // @f4 0x140a224e0
-namespace f4m_140a224e0 {
-class HUDCompassDirectionMarker;
-
-bool FUN_140a224e0(const HUDCompassDirectionMarker*)
+// src: PC_PDB_2019 0x140a224e0
+bool HUDCompassDirectionMarker::CanBeVisible() const
 {
     return true;
 }
-}   // namespace f4m_140a224e0
 
 // @f4 0x140a224f0
 namespace f4m_140a224f0 {
@@ -433,14 +436,11 @@ bool Object_140a224f0::FUN_140a224f0()
 }   // namespace f4m_140a224f0
 
 // @f4 0x140a22500
-namespace f4m_140a22500 {
-class HUDCompassDirectionMarker;
-
-bool FUN_140a22500(const HUDCompassDirectionMarker*)
+// src: PC_PDB_2019 0x140a22500
+bool HUDCompassDirectionMarker::CanStickToSides() const
 {
     return false;
 }
-}   // namespace f4m_140a22500
 
 // @f4 0x140a22510
 namespace f4m_140a22510 {
@@ -526,24 +526,18 @@ void FUN_140a22580(Record_140a22580* record)
 }   // namespace f4m_140a22580
 
 // @f4 0x140a22590
-namespace f4m_140a22590 {
-class HUDCompassDirectionMarker;
-
-bool FUN_140a22590(const HUDCompassDirectionMarker*)
+// src: PC_PDB_2019 0x140a22590
+bool HUDCompassDirectionMarker::IsDirectionMarker() const
 {
     return true;
 }
-}   // namespace f4m_140a22590
 
 // @f4 0x140a225a0
-namespace f4m_140a225a0 {
-class HUDCompassMarker;
-
-bool FUN_140a225a0(const HUDCompassMarker*)
+// src: PC_PDB_2019 0x140a225a0
+bool HUDCompassMarker::IsDirectionMarker() const
 {
     return false;
 }
-}   // namespace f4m_140a225a0
 
 // @f4 0x140a225b0
 namespace f4m_140a225b0 {
@@ -567,49 +561,25 @@ bool Object_140a225b0::FUN_140a225b0()
 }   // namespace f4m_140a225b0
 
 // @f4 0x140a225c0
-namespace f4m_140a225c0 {
-// src: reasoned name. An object with a float field at +0x108.
-struct FieldHolder_f32_108 {
-    char unk00[0x108];
-    float field;  // 108
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_140a225c0(const FieldHolder_f32_108* holder)
+// src: PC_PDB_2019 0x140a225c0
+float HUDCompassDirectionMarker::QHeading() const
 {
-    return holder->field;
+    return fHeading;
 }
-}   // namespace f4m_140a225c0
 
 // @f4 0x140a225d0
-namespace f4m_140a225d0 {
-// src: reasoned name. An object with a float field at +0xd0.
-struct FieldHolder_f32_d0 {
-    char unk00[0xd0];
-    float field;  // d0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_140a225d0(const FieldHolder_f32_d0* holder)
+// src: PC_PDB_2019 0x140a225d0
+float HUDCompassMarker::QHeading() const
 {
-    return holder->field;
+    return CompassMarkerData.fHeading;
 }
-}   // namespace f4m_140a225d0
 
 // @f4 0x140a225e0
-namespace f4m_140a225e0 {
-// src: reasoned name. An object with a uint8_t field at +0x35.
-struct FieldHolder_u8_35 {
-    char unk00[0x35];
-    uint8_t field;  // 35
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t FUN_140a225e0(const FieldHolder_u8_35* holder)
+// src: PC_PDB_2019 0x140a225e0
+bool HUDMarkerData::QIsHostile() const
 {
-    return holder->field;
+    return bHostile;
 }
-}   // namespace f4m_140a225e0
 
 // @f4 0x140a225f0
 namespace f4m_140a225f0 {
@@ -627,19 +597,11 @@ uint16_t FUN_140a225f0(const FieldHolder_u16_2a* holder)
 }   // namespace f4m_140a225f0
 
 // @f4 0x140a22600
-namespace f4m_140a22600 {
-// src: reasoned name. An object with a float field at +0x20.
-struct FieldHolder_f32_20 {
-    char unk00[0x20];
-    float field;  // 20
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-float FUN_140a22600(const FieldHolder_f32_20* holder)
+// src: PC_PDB_2019 0x140a22600
+float HUDMarkerData::QQuestMarkerDisplayDistance() const
 {
-    return holder->field;
+    return fMarkerDisplayDistance;
 }
-}   // namespace f4m_140a22600
 
 // @f4 0x140a22610
 namespace f4m_140a22610 {
@@ -939,21 +901,11 @@ void HUDActionPointMeter::FUN_140a22c10()
 }   // namespace f4m_140a22c10
 
 // @f4 0x140a22ca0
-namespace f4m_140a22ca0 {
-// src: reasoned name. An object with a byte at +0xf2.
-struct ByteAtf2 {
-    char unk00[0xf2];
-    uint8_t value;  // f2
-};
-
-void FUN_1420f1d40(ByteAtf2* object, uint8_t value);  // takes the object and the byte
-
-// src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xf2.
-void FUN_140a22ca0(ByteAtf2* object)
+// src: PC_PDB_2019 0x140a22ca0
+void HUDComponentBase::SetColor()
 {
-    FUN_1420f1d40(object, object->value);
+    SetToHUDColor(DisplayWarningColor);
 }
-}   // namespace f4m_140a22ca0
 
 // @f4 0x140a22cc0
 namespace f4m_140a22cc0 {
@@ -1148,19 +1100,11 @@ bool HUDComponentBase::Impl_IsVisible()
 }   // namespace f4m_140a22db0
 
 // @f4 0x140a22e10
-namespace f4m_140a22e10 {
-// src: reasoned name. An object with a uint8_t field at +0xe4.
-struct FieldHolder_u8_e4 {
-    char unk00[0xe4];
-    uint8_t field;  // e4
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t FUN_140a22e10(const FieldHolder_u8_e4* holder)
+// src: PC_PDB_2019 0x140a22e10
+bool HUDComponentBase::IsValidHUDMode() const
 {
-    return holder->field;
+    return ValidHUDModes.bCanBeVisible;
 }
-}   // namespace f4m_140a22e10
 
 // @f4 0x140a22e20
 namespace f4m_140a22e20 {

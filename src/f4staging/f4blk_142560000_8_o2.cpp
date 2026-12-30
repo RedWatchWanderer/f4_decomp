@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "PathFollowerStateFollowPathToParameter.h"
 
 // @f4 0x142568010
 namespace f4m_142568010 {
@@ -220,22 +221,11 @@ void FUN_142568230(S* self, A* a2, R** a3, float f, bool b1, float f2, void* p, 
 }   // namespace f4m_142568230
 
 // @f4 0x1425682d0
-namespace f4m_1425682d0 {
-struct Self1425682d0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    bool value38;
-};
-
-void FUN_1425682d0(Self1425682d0* self) {
-    self->value38 = false;
+// src: PC_PDB_2019 0x1425682d0
+void PathFollowerStateFollowPathToParameter::Init()
+{
+    bActorVectorToPathContributing = false;
 }
-}   // namespace f4m_1425682d0
 
 // @f4 0x142568850
 namespace f4m_142568850 {
@@ -593,28 +583,26 @@ bool FUN_142568aa0(MovementPath *path, const PathVector &motion, float tolerance
 }   // namespace f4m_142568aa0
 
 // @f4 0x142568cd0
-namespace f4m_142568cd0 {
-void FUN_142568d30(void* object, bool* result, void* argument);
+class NiPoint3A;
 
-// Calls FUN_142568d30 with a result flag that starts false; the flag is not used afterwards.
-void FUN_142568cd0(void* object, void* argument)
+// src: PC_PDB_2019 0x142568cd0
+bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(
+    const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection)
 {
     bool result = false;
-    FUN_142568d30(object, &result, argument);
+    return PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(arData, result, arRetDirection);
 }
-}   // namespace f4m_142568cd0
 
 // @f4 0x142568d00
-namespace f4m_142568d00 {
-void FUN_142568d30(void* object, bool* result, void* argument);
+class NiPoint3A;
 
-// Calls FUN_142568d30 on the target with a copy of the object's flag at +0x38.
-void FUN_142568d00(const char* object, void* target, void* argument)
+// src: PC_PDB_2019 0x142568d00
+bool PathFollowerStateFollowPathToParameter::ComputePotentialMovementDirection(
+    const PathFollowerStateUpdateData& arData, NiPoint3A& arRetDirection) const
 {
-    bool flag = *reinterpret_cast<const bool*>(object + 0x38);
-    FUN_142568d30(target, &flag, argument);
+    bool flag = bActorVectorToPathContributing;
+    return ComputeCurrentMovementDirection(arData, flag, arRetDirection);
 }
-}   // namespace f4m_142568d00
 
 // @f4 0x142568f80
 namespace f4m_142568f80 {

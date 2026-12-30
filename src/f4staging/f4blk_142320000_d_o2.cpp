@@ -4,6 +4,11 @@
 #include <cstdint>
 #include <new>
 #include <stdint.h>
+#include "Scaleform_Render_GradientImage.h"
+#include "Scaleform_Render_MeshBase.h"
+#include "Scaleform_Render_RenderQueueItem.h"
+#include "Scaleform_Render_RenderQueueProcessor.h"
+#include "Scaleform_Render_ViewMatrix3DPrimitive.h"
 
 // @f4 0x14232d000
 namespace f4m_14232d000 {
@@ -172,24 +177,26 @@ uint8_t FUN_14232d0c0(unsigned int key, unsigned int subKey, unsigned int flags)
 }   // namespace f4m_14232d0c0
 
 // @f4 0x14232d110
-namespace f4m_14232d110 {
-struct Obj {
-    char m_pad[0x98];
-    int m_value;
-};
-
-int FUN_14232d110(Obj* self) { return self->m_value; }
-}   // namespace f4m_14232d110
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14232d110
+unsigned int MeshBase::GetMeshGenFlags() const
+{
+    return MGFlags;
+}
+}
+}
 
 // @f4 0x14232d120
-namespace f4m_14232d120 {
-struct Obj {
-    char m_pad[0x40];
-    float m_value;
-};
-
-float FUN_14232d120(Obj* self) { return self->m_value; }
-}   // namespace f4m_14232d120
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14232d120
+float GradientImage::GetMorphRatio() const
+{
+    return MorphRatio;
+}
+}
+}
 
 // @f4 0x14232d130
 namespace f4m_14232d130 {
@@ -273,28 +280,15 @@ __int64 FUN_14232d170(const __int64* value)
 }   // namespace f4m_14232d170
 
 // @f4 0x14232d180
-namespace f4m_14232d180 {
-struct Record_14232d180
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14232d180
+RenderQueueProcessor::QueueProcessFilter RenderQueueProcessor::GetQueueEmitFilter() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-};
-int FUN_14232d180(const Record_14232d180* record)
-{
-    return record->unk30;
+    return QueueEmitFilter;
 }
-}   // namespace f4m_14232d180
+}
+}
 
 // @f4 0x14232d190
 namespace f4m_14232d190 {
@@ -395,25 +389,15 @@ found:
 }   // namespace f4m_14232d280
 
 // @f4 0x14232d2b0
-namespace f4m_14232d2b0 {
-struct Getter14232d2b0 {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    unsigned char value50;
-};
-
-unsigned char FUN_14232d2b0(Getter14232d2b0* self) {
-    return self->value50;
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14232d2b0
+bool ViewMatrix3DPrimitive::HasViewMatrix3D() const
+{
+    return bHasViewMatrix;
 }
-}   // namespace f4m_14232d2b0
+}
+}
 
 // @f4 0x14232d2c0
 namespace f4m_14232d2c0 {
@@ -1165,10 +1149,15 @@ uint32_t FUN_14232dd00(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_14232dd00
 
 // @f4 0x14232dd60
-namespace f4m_14232dd60 {
-// Returns zero.
-int FUN_14232dd60() { return 0; }
-}   // namespace f4m_14232dd60
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14232dd60
+RenderQueueItem::QIPrepareResult RenderQueueItem::Interface::Prepare(RenderQueueItem&, RenderQueueProcessor&, bool waitForCache)
+{
+    return RenderQueueItem::QIP_Done;
+}
+}
+}
 
 // @f4 0x14232dd70
 namespace f4m_14232dd70 {

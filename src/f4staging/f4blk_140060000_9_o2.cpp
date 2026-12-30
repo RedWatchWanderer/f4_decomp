@@ -572,20 +572,70 @@ void FUN_140069700(RefCountedObject** slot, RefCountedObject* object)
 
 // @f4 0x140069b10
 namespace f4m_140069b10 {
-// AlchemyItem::~AlchemyItem // src: PDB 1.10.155
+// src: PC_PDB_2019 0x140069b10
+// AlchemyItem::~AlchemyItem
 // Restores the AlchemyItem subobject vftables, releases owned data, then destroys each base in reverse order.
 
-extern void FUN_140078cf0(void* self);   // MagicItem::RemoveAllEffects
-extern void FUN_140152220(void* self);   // TESForm::ClearData
-extern void FUN_1401690c0(void* self);   // TESTexture::~TESTexture
-extern void FUN_141b427e0(void* self);   // BSFixedStringCS::~BSFixedStringCS
-extern void FUN_140049940(void* self);   // BGSCraftingUseSound::~BGSCraftingUseSound
-extern void FUN_140146e10(void* self);   // BGSPickupPutdownSounds::~BGSPickupPutdownSounds
-extern void FUN_140139580(void* self);   // BGSDestructibleObjectForm::~BGSDestructibleObjectForm
-extern void FUN_14016a200(void* self);   // TESWeightForm::~TESWeightForm
-extern void FUN_140142580(void* self);   // BGSMessageIcon::~BGSMessageIcon
-extern void FUN_140052c90(void* self);   // BGSModelMaterialSwap::~BGSModelMaterialSwap
-extern void FUN_140077740(void* self);   // MagicItem::~MagicItem
+class MagicItem {
+public:
+    void RemoveAllEffects();
+    ~MagicItem();
+};
+
+class TESForm {
+public:
+    void ClearData();
+};
+
+class TESTexture {
+public:
+    void* vftable;
+    char pad008[0x8];
+
+    ~TESTexture();
+};
+
+class BSFixedStringCS {
+public:
+    void* pData;
+
+    ~BSFixedStringCS();
+};
+
+class BGSLocalizedString {
+public:
+    BSFixedStringCS StringData;
+};
+
+class BGSCraftingUseSound {
+public:
+    ~BGSCraftingUseSound();
+};
+
+class BGSPickupPutdownSounds {
+public:
+    ~BGSPickupPutdownSounds();
+};
+
+class BGSDestructibleObjectForm {
+public:
+    ~BGSDestructibleObjectForm();
+};
+
+class TESWeightForm {
+public:
+    ~TESWeightForm();
+};
+
+class BGSMessageIcon {
+public:
+    ~BGSMessageIcon();
+};
+
+class BGSModelMaterialSwap {
+public:
+    ~BGSModelMaterialSwap();
+};
 
 extern const unsigned char DAT_142c4bf38[];  // BaseFormComponent vftable
 extern const unsigned char DAT_142c4d068[];
@@ -602,118 +652,145 @@ extern const unsigned char DAT_142c4d728[];
 extern const unsigned char DAT_142c4d768[];
 extern const unsigned char DAT_142c4d7a8[];
 
-struct VftHolder {
-    void* vftable;
+struct AlchemyItemData {
+    char pad000[0x20];                // 0x00 (MagicItem::Data)
+    struct {
+        void* StringData;
+    } strAddictionName;               // 0x20
 };
 
-struct BSFixedStringData {
-    void* data;
-};
-
-struct TESTextureSub {
-    void* vftable;
-};
-
-struct AlchemyItem {
-    VftHolder magicItem;              // 0x000
+class AlchemyItem {
+public:
     char pad008[0x60];                // 0x008
-    VftHolder fullName;               // 0x068
+    void* fullName_vftable;           // 0x068
     char pad070[0x8];                 // 0x070
-    VftHolder keywordForm;            // 0x078
-    VftHolder keywordBase;            // 0x080
+    void* keywordForm_vftable;        // 0x078
+    void* keywordBase_vftable;        // 0x080
     char pad088[0x48];                // 0x088
-    VftHolder materialSwap;           // 0x0d0
+    void* materialSwap_vftable;       // 0x0d0
     char pad0d8[0x38];                // 0x0d8
-    VftHolder icon;                   // 0x110
+    void* icon_vftable;               // 0x110
     char pad118[0x8];                 // 0x118
-    VftHolder messageIconForm;        // 0x120
+    void* messageIconForm_vftable;    // 0x120
     char pad128[0x10];                // 0x128
-    VftHolder weightForm;             // 0x138
+    void* weightForm_vftable;         // 0x138
     char pad140[0x8];                 // 0x140
-    VftHolder equipType;              // 0x148
+    void* equipType_vftable;          // 0x148
     char pad150[0x8];                 // 0x150
-    VftHolder destructible;           // 0x158
+    void* destructible_vftable;       // 0x158
     char pad160[0x8];                 // 0x160
-    VftHolder pickupPutdown;          // 0x168
+    void* pickupPutdown_vftable;      // 0x168
     char pad170[0x10];                // 0x170
-    VftHolder craftingUseSound;       // 0x180
+    void* craftingUseSound_vftable;   // 0x180
     char pad188[0x8];                 // 0x188
-    VftHolder description;            // 0x190
-    char pad198[0x30];                // 0x198
-    BSFixedStringData strAddictionNameStringData; // 0x1c8
-    TESTextureSub messageIcon;        // 0x1d0
+    void* description_vftable;        // 0x190
+    char pad198[0x10];                // 0x198
+    AlchemyItemData data;             // 0x1a8
+    char MessageIcon[0x10];           // 0x1d0
+
+    virtual ~AlchemyItem();
 };
 
-void FUN_140069b10(AlchemyItem* self)
+AlchemyItem::~AlchemyItem()
 {
-    self->magicItem.vftable = (void*)DAT_142c4d068;
-    self->fullName.vftable = (void*)DAT_142c4d498;
-    self->keywordForm.vftable = (void*)DAT_142c4d4e8;
-    self->keywordBase.vftable = (void*)DAT_142c4d530;
-    self->materialSwap.vftable = (void*)DAT_142c4d558;
-    self->icon.vftable = (void*)DAT_142c4d5b8;
-    self->messageIconForm.vftable = (void*)DAT_142c4d618;
-    self->weightForm.vftable = (void*)DAT_142c4d658;
-    self->equipType.vftable = (void*)DAT_142c4d698;
-    self->destructible.vftable = (void*)DAT_142c4d6e8;
-    self->pickupPutdown.vftable = (void*)DAT_142c4d728;
-    self->craftingUseSound.vftable = (void*)DAT_142c4d768;
-    self->description.vftable = (void*)DAT_142c4d7a8;
+    *(void**)this = (void*)DAT_142c4d068;
+    this->fullName_vftable = (void*)DAT_142c4d498;
+    this->keywordForm_vftable = (void*)DAT_142c4d4e8;
+    this->keywordBase_vftable = (void*)DAT_142c4d530;
+    this->materialSwap_vftable = (void*)DAT_142c4d558;
+    this->icon_vftable = (void*)DAT_142c4d5b8;
+    this->messageIconForm_vftable = (void*)DAT_142c4d618;
+    this->weightForm_vftable = (void*)DAT_142c4d658;
+    this->equipType_vftable = (void*)DAT_142c4d698;
+    this->destructible_vftable = (void*)DAT_142c4d6e8;
+    this->pickupPutdown_vftable = (void*)DAT_142c4d728;
+    this->craftingUseSound_vftable = (void*)DAT_142c4d768;
+    this->description_vftable = (void*)DAT_142c4d7a8;
 
-    FUN_140078cf0(self);
-    FUN_140152220(self);
-    FUN_1401690c0(&self->messageIcon);
-    FUN_141b427e0(&self->strAddictionNameStringData);
+    ((MagicItem*)this)->RemoveAllEffects();
+    ((TESForm*)this)->ClearData();
+    ((TESTexture*)&this->MessageIcon)->~TESTexture();
+    ((BSFixedStringCS*)&this->data.strAddictionName.StringData)->~BSFixedStringCS();
 
-    self->description.vftable = (void*)DAT_142c4bf38;
-    FUN_140049940(&self->craftingUseSound);
-    FUN_140146e10(&self->pickupPutdown);
-    FUN_140139580(&self->destructible);
+    this->description_vftable = (void*)DAT_142c4bf38;
+    ((BGSCraftingUseSound*)&this->craftingUseSound_vftable)->~BGSCraftingUseSound();
+    ((BGSPickupPutdownSounds*)&this->pickupPutdown_vftable)->~BGSPickupPutdownSounds();
+    ((BGSDestructibleObjectForm*)&this->destructible_vftable)->~BGSDestructibleObjectForm();
 
-    self->equipType.vftable = (void*)DAT_142c4bf38;
-    FUN_14016a200(&self->weightForm);
-    FUN_140142580(&self->messageIconForm);
-    FUN_1401690c0(&self->icon);
-    FUN_140052c90(&self->materialSwap);
+    this->equipType_vftable = (void*)DAT_142c4bf38;
+    ((TESWeightForm*)&this->weightForm_vftable)->~TESWeightForm();
+    ((BGSMessageIcon*)&this->messageIconForm_vftable)->~BGSMessageIcon();
+    ((TESTexture*)&this->icon_vftable)->~TESTexture();
+    ((BGSModelMaterialSwap*)&this->materialSwap_vftable)->~BGSModelMaterialSwap();
 
-    return FUN_140077740(self);
+    ((MagicItem*)this)->~MagicItem();
 }
 }   // namespace f4m_140069b10
 
 // @f4 0x140069ca0
 namespace f4m_140069ca0 {
-extern "C" void FUN_140077730(void*);
+class SpellItem;
+class BGSSoundDescriptorForm;
 
-struct S {
-    char unk00[0x1a8];
-    int unk1a8;
-    int unk1ac;
-    uint64_t unk1b0;
-    int unk1b8;
-    char unk1bc[4];
-    uint64_t unk1c0;
+class MagicItem {
+public:
+    virtual void InitializeData();
+    char pad08[0xD0 - 0x8];
 };
 
-void FUN_140069ca0(S* self)
+class AlchemyItem : public MagicItem {
+public:
+    struct Data {
+        int iCostOverride;                         // +0x00 (MagicItem::Data)
+        unsigned int iFlags;                       // +0x04 (MagicItem::Data)
+        SpellItem* pAddictionItem;                 // +0x08
+        float fAddictionChance;                    // +0x10
+        char pad14[4];                             // +0x14
+        BGSSoundDescriptorForm* pConsumptionSound; // +0x18
+    };
+
+    char padD0[0x1A8 - 0xD0];
+    Data data; // +0x1A8
+
+    // src: PC_PDB_2019 0x140069ca0
+    virtual void InitializeData();
+};
+
+// src: PC_PDB_2019 0x140069ca0
+void AlchemyItem::InitializeData()
 {
-    self->unk1a8 = -1;
-    self->unk1ac = 0;
-    self->unk1b0 = 0;
-    self->unk1b8 = 0;
-    self->unk1c0 = 0;
-    FUN_140077730(self);
+    this->data.iCostOverride = -1;
+    this->data.iFlags = 0;
+    this->data.pAddictionItem = 0;
+    this->data.fAddictionChance = 0.0f;
+    this->data.pConsumptionSound = 0;
+    this->MagicItem::InitializeData();
 }
 }   // namespace f4m_140069ca0
 
 // @f4 0x140069ce0
 namespace f4m_140069ce0 {
-void FUN_140078cf0(void* object);
-void FUN_140152220(void* object);
+class TESForm {
+public:
+    virtual void ClearData();
+};
 
-void FUN_140069ce0(void* object)
+class MagicItem : public TESForm {
+public:
+    void RemoveAllEffects();
+};
+
+class AlchemyItem : public MagicItem {
+public:
+    // src: PC_PDB_2019 0x140069ce0
+    virtual void ClearData();
+};
+
+// src: PC_PDB_2019 0x140069ce0
+void AlchemyItem::ClearData()
 {
-    FUN_140078cf0(object);
-    FUN_140152220(object);
+    this->RemoveAllEffects();
+    this->TESForm::ClearData();
 }
 }   // namespace f4m_140069ce0
 
@@ -840,52 +917,95 @@ void AlchemyItem::InitItemImpl()
 
 // @f4 0x140069dd0
 namespace f4m_140069dd0 {
-class AlchemyItem : public TESForm {
+class BGSKeyword;
+class BGSDefaultObjectManager;
+
+template<class T>
+class BSTSingletonImplicit {
 public:
-    bool FUN_14006b1e0() const;
-    const void* FUN_140069dd0() const;
+    static T& QInstance();
 };
 
-struct AlchemySharedDefaults;
-extern AlchemySharedDefaults* FUN_14006b2a0();
+class AlchemyItem {
+public:
+    char pad00[0x168];
+    // src: PC_PDB_2019 0x140069dd0
+    virtual BGSKeyword* GetDefaultKeyword() const;
+};
 
-// src: RTTI for AlchemyItem, virtual slot 7.
-const void* AlchemyItem::FUN_140069dd0() const
+// src: PC_PDB_2019 0x140069dd0
+BGSKeyword* AlchemyItem::GetDefaultKeyword() const
 {
-    AlchemySharedDefaults* defaults = FUN_14006b2a0();
-    return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(defaults) + 0x790);
+    BGSDefaultObjectManager* defaults = &BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
+    return *reinterpret_cast<BGSKeyword* const*>(reinterpret_cast<const unsigned char*>(defaults) + 0x790);
 }
 }   // namespace f4m_140069dd0
 
 // @f4 0x140069df0
 namespace f4m_140069df0 {
-class AlchemyItem : public TESForm {
-public:
-    void* FUN_140069df0() const;
-};
-struct SharedEffectResources;
-extern SharedEffectResources* FUN_14006b1f0();
+class ActorValueInfo;
+class ActorValue;
 
-// src: RTTI for AlchemyItem, virtual slot 122.
-void* AlchemyItem::FUN_140069df0() const
+template<class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class AlchemyItem {
+public:
+    char pad00[0x168];
+    // src: PC_PDB_2019 0x140069df0
+    virtual const ActorValueInfo* GetAssociatedSkill() const;
+};
+
+// src: PC_PDB_2019 0x140069df0
+const ActorValueInfo* AlchemyItem::GetAssociatedSkill() const
 {
-    SharedEffectResources* resources = FUN_14006b1f0();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
+    ActorValue* resources = &BSTSingletonImplicit<ActorValue>::QInstance();
+    return *reinterpret_cast<ActorValueInfo**>(reinterpret_cast<unsigned char*>(resources) + 0x28);
 }
 }   // namespace f4m_140069df0
 
 // @f4 0x140069e10
 namespace f4m_140069e10 {
-extern "C" void FUN_14006a610(void*, void*);
+class TESFile;
 
-struct S {
-    char unk00[0x1a8];
-    int field;
+class MagicItem {
+public:
+    struct Data {
+        int iCostOverride;
+        unsigned int iFlags;
+    };
+
+    virtual void InitializeData();
+    char pad08[0xD0 - 0x8];
 };
 
-void FUN_140069e10(S* a, void* b)
+class AlchemyItem : public MagicItem {
+public:
+    struct Data : MagicItem::Data {
+        char pad08[0x28 - 0x08];
+    };
+
+    char padD0[0x1A8 - 0xD0];
+    Data data; // +0x1A8
+
+protected:
+    // src: PC_PDB_2019 0x140069e10
+    virtual void InitFromChunk(TESFile* apFile);
+};
+
+class TESFile {
+public:
+    template<class T>
+    bool GetChunkDataStructStream(T& aStruct);
+};
+
+// src: PC_PDB_2019 0x140069e10
+void AlchemyItem::InitFromChunk(TESFile* apFile)
 {
-    FUN_14006a610(b, &a->field);
+    apFile->GetChunkDataStructStream<AlchemyItem::Data>(this->data);
 }
 }   // namespace f4m_140069e10
 

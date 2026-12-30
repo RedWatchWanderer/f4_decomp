@@ -6,6 +6,10 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPSysAgeDeathModifier.h"
+#include "NiPSysBombModifier.h"
+#include "NiPSysModifier.h"
+#include "NiParticleInfo.h"
 
 // @f4 0x141c6a060
 namespace f4m_141c6a060 {
@@ -40,15 +44,11 @@ void FUN_141c6a060(AgeDeathModifier* modifier, ObjectStream* stream)
 }   // namespace f4m_141c6a060
 
 // @f4 0x141c6a0a0
-namespace f4m_141c6a0a0 {
-void FUN_141c64f10();
-
-void FUN_141c6a0a0(void)
+// src: PC_PDB_2019 0x141c6a0a0
+bool NiPSysAgeDeathModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6a0a0
 
 // @f4 0x141c6a0b0
 namespace f4m_141c6a0b0 {
@@ -312,16 +312,13 @@ Object* FUN_141c6a570(Object* apThis)
 }   // namespace f4m_141c6a570
 
 // @f4 0x141c6a5b0
-namespace f4m_141c6a5b0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6a1a0();
-
-void FUN_141c6a5b0(void)
+namespace CreateNS_NiPSysAgeDeathModifier {
+// src: PC_PDB_2019 0x141c6a5b0
+NiObject* Create()
 {
-    FUN_141c6a1a0();
-    return;
+    return NiPSysAgeDeathModifier::CreateObject();
 }
-}   // namespace f4m_141c6a5b0
+}
 
 // @f4 0x141c6a5d0
 namespace f4m_141c6a5d0 {
@@ -364,18 +361,11 @@ const NiRTTI* NiPSysAgeDeathModifier::GetRTTI() const
 }   // namespace f4m_141c6a640
 
 // @f4 0x141c6a650
-namespace f4m_141c6a650 {
-struct Self141c6a650 {
-    void* f000; void* f008;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x10
-float FUN_141c6a650(Self141c6a650* self)
+// src: PC_PDB_2019 0x141c6a650
+float NiParticleInfo::QLifeSpan() const
 {
-    return self->value;
+    return m_fLifeSpan;
 }
-}   // namespace f4m_141c6a650
 
 // @f4 0x141c6a790
 namespace f4m_141c6a790 {
@@ -502,15 +492,11 @@ void FUN_141c6a8a0(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c6a8a0
 
 // @f4 0x141c6a8e0
-namespace f4m_141c6a8e0 {
-void FUN_141c64f10();
-
-void FUN_141c6a8e0(void)
+// src: PC_PDB_2019 0x141c6a8e0
+bool NiPSysBombModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6a8e0
 
 // @f4 0x141c6a8f0
 namespace f4m_141c6a8f0 {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "CombatPathMovementMessage.h"
 
 // @f4 0x1411fc050
 namespace f4m_1411fc050 {
@@ -204,22 +205,16 @@ uint32_t FUN_1411fc270() {
 }   // namespace f4m_1411fc270
 
 // @f4 0x1411fc2b0
-namespace f4m_1411fc2b0 {
-class CombatPathMovementMessage;
-
-void FUN_1411fc2b0(CombatPathMovementMessage*)
+// src: PC_PDB_2019 0x1411fc2b0
+void CombatPathMovementMessage::Write(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_1411fc2b0
 
 // @f4 0x1411fc2c0
-namespace f4m_1411fc2c0 {
-class CombatPathMovementMessage;
-
-void FUN_1411fc2c0(CombatPathMovementMessage*)
+// src: PC_PDB_2019 0x1411fc2c0
+void CombatPathMovementMessage::Read(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_1411fc2c0
 
 // @f4 0x1411fc2d0
 namespace f4m_1411fc2d0 {

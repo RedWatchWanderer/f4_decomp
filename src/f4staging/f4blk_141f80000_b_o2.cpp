@@ -5,6 +5,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hknpFirstPersonGun.h"
 
 // @f4 0x141f8b310
 namespace f4m_141f8b310 {
@@ -426,11 +427,10 @@ void hkQueue<hknpBodyId>::enqueue(const hknpBodyId& element)
 }   // namespace f4m_141f8b670
 
 // @f4 0x141f8b710
-namespace f4m_141f8b710 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141f8b710() {
+// src: PC_PDB_2019 0x141f8b710
+void hknpFirstPersonGun::initGun(hknpWorld* world)
+{
 }
-}   // namespace f4m_141f8b710
 
 // @f4 0x141f8b720
 namespace f4m_141f8b720 {

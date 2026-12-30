@@ -290,31 +290,37 @@ MissileProjectile::~MissileProjectile() throw()
 
 // @f4 0x140fc3490
 namespace f4m_140fc3490 {
-class ArrowProjectile;
-
-bool FUN_140fc3490(const ArrowProjectile*)
+class MissileProjectile
 {
-    return true;
+protected:
+	virtual bool IsMissileProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140fc3490
+bool MissileProjectile::IsMissileProjectile() const
+{
+	return true;
 }
 }   // namespace f4m_140fc3490
 
 // @f4 0x140fc34a0
 namespace f4m_140fc34a0 {
 // src: RTTI (NiRTTI: a name and the parent class's RTTI)
-struct NiRTTI_140fc34a0
+struct NiRTTI
 {
-    const char*             name;   // 0x00
-    const NiRTTI_140fc34a0* parent; // 0x08
+    const char*   m_pcName;     // 0x00
+    const NiRTTI* m_pkBaseRTTI; // 0x08
 };
 
-extern const NiRTTI_140fc34a0 DAT_145c08ec0; // the RTTI the object must derive from
+extern const NiRTTI DAT_145c08ec0; // the RTTI the object must derive from
 
 // src: modding community (NiObject: GetRTTI is virtual slot 2)
-struct NiObject_140fc34a0
+class NiAVObject
 {
+public:
     virtual void unk00();
     virtual void unk01();
-    virtual const NiRTTI_140fc34a0* GetRTTI() const; // slot 2
+    virtual const NiRTTI* GetRTTI() const; // slot 2
     virtual void unk03();
     virtual void unk04();
     virtual void unk05();
@@ -357,12 +363,12 @@ struct NiObject_140fc34a0
     virtual void unk2A();
     virtual void unk2B();
     virtual void unk2C();
-    virtual void Update(uint32_t flags); // slot 45
+    virtual void SetAppCulled(bool abAppCulled); // slot 45
 };
 
-// The reference whose 3D is checked.
-struct Reference_140fc34a0
+class MissileProjectile
 {
+public:
     virtual void unk00();
     virtual void unk01();
     virtual void unk02();
@@ -503,22 +509,24 @@ struct Reference_140fc34a0
     virtual void unk89();
     virtual void unk8A();
     virtual void unk8B();
-    virtual NiObject_140fc34a0* Get3D() const; // slot 140
+    virtual NiAVObject* Get3D() const; // slot 140
 
-    void FUN_140fc34a0();
+protected:
+    virtual void Process3D(); // slot 141
 };
 
-// Updates the reference's 3D when it derives from the wanted class.
-void Reference_140fc34a0::FUN_140fc34a0()
+// src: PC_PDB_2019 0x140fc34a0
+// Unculls the missile's 3D when it derives from the wanted class.
+void MissileProjectile::Process3D()
 {
-    NiObject_140fc34a0* object = Get3D();
-    if (object)
+    NiAVObject* pav = Get3D();
+    if (pav)
     {
-        for (const NiRTTI_140fc34a0* rtti = object->GetRTTI(); rtti; rtti = rtti->parent)
+        for (const NiRTTI* rtti = pav->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI)
         {
             if (rtti == &DAT_145c08ec0)
             {
-                object->Update(0);
+                pav->SetAppCulled(false);
                 return;
             }
         }

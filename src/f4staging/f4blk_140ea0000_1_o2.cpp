@@ -626,16 +626,34 @@ void FUN_140ea1810(Object_140ea1810* object, void* arg2, uint32_t arg3)
 
 // @f4 0x140ea1890
 namespace f4m_140ea1890 {
-// Does nothing (an empty override or callback).
-void FUN_140ea1890()
+class ActorValueInfo;
+class TESForm;
+
+class PlayerCharacter
+{
+public:
+    virtual ~PlayerCharacter();
+    virtual void UseSkill(const ActorValueInfo*, float, TESForm*);   // slot 264 in the game
+};
+
+// src: PC_PDB_2019 0x140ea1890
+void PlayerCharacter::UseSkill(const ActorValueInfo*, float, TESForm*)
 {
 }
 }   // namespace f4m_140ea1890
 
 // @f4 0x140ea18a0
 namespace f4m_140ea18a0 {
-// Does nothing (an empty override or callback).
-void FUN_140ea18a0()
+class ActorValueInfo;
+
+class PlayerCharacter
+{
+public:
+    void IncrementSkill(const ActorValueInfo*, unsigned int);
+};
+
+// src: PC_PDB_2019 0x140ea18a0
+void PlayerCharacter::IncrementSkill(const ActorValueInfo*, unsigned int)
 {
 }
 }   // namespace f4m_140ea18a0

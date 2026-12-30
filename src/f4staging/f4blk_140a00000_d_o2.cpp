@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "HUDActorValueMeterBase.h"
 
 // @f4 0x140a0d040
 namespace f4m_140a0d040 {
@@ -893,19 +894,11 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& d)
 }   // namespace f4m_140a0de60
 
 // @f4 0x140a0df40
-namespace f4m_140a0df40 {
-// src: reasoned name. An object with a void* field at +0x3f8.
-struct FieldHolder_ptr_3f8 {
-    char unk00[0x3f8];
-    void* field;  // 3f8
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* FUN_140a0df40(const FieldHolder_ptr_3f8* holder)
+// src: PC_PDB_2019 0x140a0df40
+const ActorValueInfo* HUDActorValueMeterBase::GetValueInfo() const
 {
-    return holder->field;
+    return pActorValue;
 }
-}   // namespace f4m_140a0df40
 
 // @f4 0x140a0df50
 namespace f4m_140a0df50 {

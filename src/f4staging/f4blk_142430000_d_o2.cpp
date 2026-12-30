@@ -4,6 +4,9 @@
 #include <emmintrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "Scaleform_Render_ComplexMeshVertexOutput.h"
+#include "Scaleform_Render_MeshCache.h"
+#include "Scaleform_Render_MeshCacheItem.h"
 
 // @f4 0x14243d010
 namespace f4m_14243d010 {
@@ -815,22 +818,15 @@ uint64_t FUN_14243d7c0(const Object_14243d7c0* object)
 }   // namespace f4m_14243d7c0
 
 // @f4 0x14243d7d0
-namespace f4m_14243d7d0 {
-struct Record_14243d7d0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14243d7d0
+MeshCacheListType MeshCacheItem::GetListType() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-};
-int FUN_14243d7d0(const Record_14243d7d0* record)
-{
-    return record->unk18;
+    return ListType;
 }
-}   // namespace f4m_14243d7d0
+}
+}
 
 // @f4 0x14243d7e0
 namespace f4m_14243d7e0 {
@@ -842,28 +838,15 @@ int FUN_14243d7e0()
 }   // namespace f4m_14243d7e0
 
 // @f4 0x14243d7f0
-namespace f4m_14243d7f0 {
-struct Record_14243d7f0
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x14243d7f0
+MeshCache::AllocResult ComplexMeshVertexOutput::GetResult() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-};
-int FUN_14243d7f0(const Record_14243d7f0* record)
-{
-    return record->unk30;
+    return AllocState;
 }
-}   // namespace f4m_14243d7f0
+}
+}
 
 // @f4 0x14243d800
 namespace f4m_14243d800 {

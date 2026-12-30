@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "HorseCameraState.h"
 
 // @f4 0x1412472a0
 namespace f4m_1412472a0 {
@@ -596,13 +597,10 @@ bool HorseCameraState::FUN_1412477c0() const
 }   // namespace f4m_1412477c0
 
 // @f4 0x1412477f0
-namespace f4m_1412477f0 {
-class HorseCameraState;
-
-void FUN_1412477f0(HorseCameraState*)
+// src: PC_PDB_2019 0x1412477f0
+void HorseCameraState::SetFreeRotationMode(bool, bool)
 {
 }
-}   // namespace f4m_1412477f0
 
 // @f4 0x141247990
 namespace f4m_141247990 {

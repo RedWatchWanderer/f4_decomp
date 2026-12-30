@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSCombinedCellGeometryDB_DBTraits.h"
 
 // @f4 0x14035d080
 namespace f4m_14035d080 {
@@ -336,13 +337,13 @@ void Holder_14035d2a0::FUN_14035d2a0()
 }   // namespace f4m_14035d2a0
 
 // @f4 0x14035d320
-namespace f4m_14035d320 {
-// Always true (a trivial override).
-bool FUN_14035d320()
+namespace BGSCombinedCellGeometryDB {
+// src: PC_PDB_2019 0x14035d320
+bool DBTraits::IsReleasable(const BSResource::ID&, Data* const&)
 {
     return true;
 }
-}   // namespace f4m_14035d320
+}
 
 // @f4 0x14035d330
 namespace f4m_14035d330 {
@@ -657,12 +658,12 @@ void FUN_14035dd70()
 }   // namespace f4m_14035dd70
 
 // @f4 0x14035de00
-namespace f4m_14035de00 {
-// Does nothing (an empty override or callback).
-void FUN_14035de00()
+namespace BGSCombinedCellGeometryDB {
+// src: PC_PDB_2019 0x14035de00
+void SetThreadAffinityEnabled(bool aEnabled)
 {
 }
-}   // namespace f4m_14035de00
+}
 
 // @f4 0x14035de10
 namespace f4m_14035de10 {

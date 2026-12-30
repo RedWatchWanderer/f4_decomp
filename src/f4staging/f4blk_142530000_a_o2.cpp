@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "MovementArbiter.h"
 
 // @f4 0x14253a030
 namespace f4m_14253a030 {
@@ -242,115 +243,79 @@ void FUN_14253a2f0(void* self)
 }   // namespace f4m_14253a2f0
 
 // @f4 0x14253a310
-namespace f4m_14253a310 {
-class MovementArbiter;
-
-void FUN_14253a310(MovementArbiter*)
+// src: PC_PDB_2019 0x14253a310
+void MovementArbiter::RegisterWithController(IMovementControllerRegisterInterface&)
 {
 }
-}   // namespace f4m_14253a310
 
 // @f4 0x14253a320
-namespace f4m_14253a320 {
-class MovementHandlerArbiter;
-
-int FUN_14253a320(const MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x14253a320
+IMovementDebugRenderingInterface* MovementArbiter::GetDebugRenderingInterface()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_14253a320
 
 // @f4 0x14253a330
-namespace f4m_14253a330 {
-class MovementPostUpdateArbiter;
-
-void FUN_14253a330(MovementPostUpdateArbiter*)
+// src: PC_PDB_2019 0x14253a330
+void MovementArbiter::Activate()
 {
 }
-}   // namespace f4m_14253a330
 
 // @f4 0x14253a340
-namespace f4m_14253a340 {
-class MovementPathManagerArbiter;
-
-void FUN_14253a340(MovementPathManagerArbiter*)
+// src: PC_PDB_2019 0x14253a340
+void MovementArbiter::Init(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_14253a340
 
 // @f4 0x14253a350
-namespace f4m_14253a350 {
-class MovementHandlerArbiter;
-
-void FUN_14253a350(MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x14253a350
+void MovementArbiter::Kill()
 {
 }
-}   // namespace f4m_14253a350
 
 // @f4 0x14253a360
-namespace f4m_14253a360 {
-class MovementHandlerArbiter;
-
-void FUN_14253a360(MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x14253a360
+void MovementArbiter::Deactivate()
 {
 }
-}   // namespace f4m_14253a360
 
 // @f4 0x14253a370
-namespace f4m_14253a370 {
-class MovementArbiter;
-
-void FUN_14253a370(MovementArbiter*)
+// src: PC_PDB_2019 0x14253a370
+void MovementArbiter::UnregisterWithController()
 {
 }
-}   // namespace f4m_14253a370
 
 // @f4 0x14253a380
-namespace f4m_14253a380 {
-class MovementArbiter;
-
-void FUN_14253a380(MovementArbiter*)
+// src: PC_PDB_2019 0x14253a380
+void MovementArbiter::SaveGame(BSPathingStreamWrite&) const
 {
 }
-}   // namespace f4m_14253a380
 
 // @f4 0x14253a390
-namespace f4m_14253a390 {
-class MovementArbiter;
-
-void FUN_14253a390(MovementArbiter*)
+// src: PC_PDB_2019 0x14253a390
+void MovementArbiter::LoadGame(BSPathingStreamRead&)
 {
 }
-}   // namespace f4m_14253a390
 
 // @f4 0x14253a3a0
-namespace f4m_14253a3a0 {
-class MovementPostUpdateArbiter;
-
-bool FUN_14253a3a0(const MovementPostUpdateArbiter*)
+// src: PC_PDB_2019 0x14253a3a0
+bool MovementArbiter::AddAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return false;
 }
-}   // namespace f4m_14253a3a0
 
 // @f4 0x14253a3b0
-namespace f4m_14253a3b0 {
-class MovementPostUpdateArbiter;
-
-bool FUN_14253a3b0(const MovementPostUpdateArbiter*)
+// src: PC_PDB_2019 0x14253a3b0
+bool MovementArbiter::RemoveAgent(BSTSmartPointer<MovementAgent,BSTSmartPointerIntrusiveRefCount> const&)
 {
     return false;
 }
-}   // namespace f4m_14253a3b0
 
 // @f4 0x14253a3c0
-namespace f4m_14253a3c0 {
-class MovementPostUpdateArbiter;
-
-void FUN_14253a3c0(MovementPostUpdateArbiter*)
+// src: PC_PDB_2019 0x14253a3c0
+void MovementArbiter::RemoveAllAgents()
 {
 }
-}   // namespace f4m_14253a3c0
 
 // @f4 0x14253a3d0
 namespace f4m_14253a3d0 {

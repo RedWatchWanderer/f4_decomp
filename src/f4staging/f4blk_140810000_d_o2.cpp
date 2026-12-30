@@ -495,12 +495,18 @@ void FUN_14081d440(void)
 
 // @f4 0x14081d450
 namespace f4m_14081d450 {
-void FUN_14081daa0();
-
-void FUN_14081d450(void)
+class IAnimationGraphManagerHolder
 {
-    FUN_14081daa0();
-    return;
+public:
+    bool Retarget3D(bool abRemapBones);
+protected:
+    bool SetAnimationGraphTargets(bool abMapBonesC);
+};
+
+// src: PC_PDB_2019 0x14081d450
+bool IAnimationGraphManagerHolder::Retarget3D(bool abRemapBones)
+{
+    return SetAnimationGraphTargets(abRemapBones);
 }
 }   // namespace f4m_14081d450
 

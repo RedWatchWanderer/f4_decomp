@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x1427170a0
 namespace f4m_1427170a0 {
@@ -90,18 +91,15 @@ void* FUN_142717130(void* object)
 }   // namespace f4m_142717130
 
 // @f4 0x142717140
-namespace f4m_142717140 {
-// The object this accessor reads from: a 64-bit field followed by the 16-bit value it returns.
-struct Rec142717140 {
-    uint64_t unk00;   // 0x00
-    uint16_t unk08;   // 0x08
-};
-
-uint16_t FUN_142717140(Rec142717140* self)
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x142717140
+unsigned int VDescTable::QParamCount() const
 {
-    return self->unk08;
+    return usParamCount;
 }
-}   // namespace f4m_142717140
+}
+}
 
 // @f4 0x142717150
 namespace f4m_142717150 {

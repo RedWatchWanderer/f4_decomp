@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BGSTerrainManager.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1407c2140
 namespace f4m_1407c2140 {
@@ -134,22 +136,11 @@ void* FUN_1407c2200(Object* object)
 }   // namespace f4m_1407c2200
 
 // @f4 0x1407c2220
-namespace f4m_1407c2220 {
-struct Arg1;
-
-struct Arg1
+// src: PC_PDB_2019 0x1407c2220
+void BGSTerrainManager::UpdateTreeLOD(TESObjectREFR* apTreeRef)
 {
-	char pad00[0xb8];
-	unsigned __int64 ub8;
-};
-
-void FUN_1407c2240(unsigned __int64, unsigned __int64);
-
-void FUN_1407c2220(unsigned __int64 auiArg0, Arg1* apArg1)
-{
-	FUN_1407c2240(auiArg0, apArg1->ub8);
+    UpdateTreeLOD(apTreeRef->pParentCell);
 }
-}   // namespace f4m_1407c2220
 
 // @f4 0x1407c2240
 namespace f4m_1407c2240 {

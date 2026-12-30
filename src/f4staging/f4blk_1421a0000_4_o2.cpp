@@ -4,6 +4,8 @@
 #include <math.h>
 #include <cmath>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Classes_fl_XML.h"
+#include "Scaleform_GFx_AS3_Instances_fl_Date.h"
 
 // @f4 0x1421a4340
 namespace f4m_1421a4340 {
@@ -314,16 +316,21 @@ void FUN_1421a4500(uint8_t* self, uint8_t* a1)
 }   // namespace f4m_1421a4500
 
 // @f4 0x1421a4600
-namespace f4m_1421a4600 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142174fe0();
-
-void FUN_1421a4600(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a4600
+void Date::dateGet(double& result)
 {
-    FUN_142174fe0();
-    return;
+    AS3getDate(result);
 }
-}   // namespace f4m_1421a4600
+}
+}
+}
+}
+}
 
 // @f4 0x1421a4610
 namespace f4m_1421a4610 {
@@ -455,28 +462,38 @@ void Date::dateUTCSet(const Value&, double value)
 }   // namespace f4m_1421a46b0
 
 // @f4 0x1421a46c0
-namespace f4m_1421a46c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142175070();
-
-void FUN_1421a46c0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a46c0
+void Date::dayGet(double& result)
 {
-    FUN_142175070();
-    return;
+    AS3getDay(result);
 }
-}   // namespace f4m_1421a46c0
+}
+}
+}
+}
+}
 
 // @f4 0x1421a46d0
-namespace f4m_1421a46d0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_1421755d0();
-
-void FUN_1421a46d0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+// src: PC_PDB_2019 0x1421a46d0
+void Date::dayUTCGet(double& result)
 {
-    FUN_1421755d0();
-    return;
+    AS3getUTCDay(result);
 }
-}   // namespace f4m_1421a46d0
+}
+}
+}
+}
+}
 
 // @f4 0x1421a46e0
 namespace f4m_1421a46e0 {
@@ -879,16 +896,21 @@ namespace Scaleform
 }   // namespace f4m_1421a48e0
 
 // @f4 0x1421a4ad0
-namespace f4m_1421a4ad0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_142172f40();
-
-void FUN_1421a4ad0(void)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl {
+// src: PC_PDB_2019 0x1421a4ad0
+void XML::defaultSettings(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>& result)
 {
-    FUN_142172f40();
-    return;
+    AS3defaultSettings(result);
 }
-}   // namespace f4m_1421a4ad0
+}
+}
+}
+}
+}
 
 // @f4 0x1421a4ae0
 namespace f4m_1421a4ae0 {

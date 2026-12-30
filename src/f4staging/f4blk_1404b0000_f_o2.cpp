@@ -15,10 +15,21 @@ void* FUN_1404bf030(void) {
 
 // @f4 0x1404bf050
 namespace f4m_1404bf050 {
-// Returns the fixed size of the buffer this class family allocates.
-int32_t FUN_1404bf050()
+enum ENUM_FORM_ID
 {
-    return 0x84;
+    SNDR_ID = 132,
+};   // only the values used here
+
+class BGSSoundDescriptorForm
+{
+public:
+    static ENUM_FORM_ID GetClassFormType();
+};
+
+// src: PC_PDB_2019 0x1404bf050
+ENUM_FORM_ID BGSSoundDescriptorForm::GetClassFormType()
+{
+    return SNDR_ID;
 }
 }   // namespace f4m_1404bf050
 

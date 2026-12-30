@@ -7,6 +7,9 @@
 #include "TESObjectREFR.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "BGSRetargetOnDeleteExtraData.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 
 // @f4 0x1400371b0
 namespace f4m_1400371b0 {
@@ -29,37 +32,25 @@ BGSRetargetOnDeleteExtraData* FUN_1400371b0(BGSRetargetOnDeleteExtraData* self, 
 }   // namespace f4m_1400371b0
 
 // @f4 0x140037270
-namespace f4m_140037270 {
-// Always false (a trivial override).
-bool FUN_140037270()
+// src: PC_PDB_2019 0x140037270
+bool BGSRetargetOnDeleteExtraData::IsStreamable() const
 {
     return false;
 }
-}   // namespace f4m_140037270
 
 // @f4 0x140037280
-namespace f4m_140037280 {
-// Always false (a trivial override).
-bool FUN_140037280()
+// src: PC_PDB_2019 0x140037280
+bool BGSRetargetOnDeleteExtraData::IsCloneable() const
 {
     return false;
 }
-}   // namespace f4m_140037280
 
 // @f4 0x140037290
-namespace f4m_140037290 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1C;
-};
-
-void FUN_140037290(UnkObject* self) {
-    self->unk1C = 0;
+// src: PC_PDB_2019 0x140037290
+void BGSRetargetOnDeleteExtraData::SkipRetarget()
+{
+    bShouldRetarget = false;
 }
-}   // namespace f4m_140037290
 
 // @f4 0x1400372a0
 namespace f4m_1400372a0 {
@@ -209,37 +200,33 @@ void* BGSRetargetOnDeleteExtraData::FUN_1400374e0(unsigned int flags)
 }   // namespace f4m_1400374e0
 
 // @f4 0x140037540
-namespace f4m_140037540 {
-extern uint8_t DAT_145c08e90[];
+class NiExtraData;
+class NiRTTI;
+extern const NiRTTI DAT_145c08e90;   // NiExtraData::ms_RTTI
 
-// Returns the address of a static object.
-void* FUN_140037540()
+// src: PC_PDB_2019 0x140037540
+const NiRTTI* NiExtraData::GetRTTI() const
 {
-    return DAT_145c08e90;
+    return &DAT_145c08e90;
 }
-}   // namespace f4m_140037540
 
 // @f4 0x140037550
-namespace f4m_140037550 {
-// Default for slot 22 of the NiObject vtable (shared by many Ni classes that do not override it):
-// returns a null result.
-// Real name unknown: the slot's name is not confirmed, so the address name is kept.
-void* FUN_140037550()
+class bhkBlendCollisionObject;
+
+// src: PC_PDB_2019 0x140037550
+bhkBlendCollisionObject* NiObject::IsBhkBlendCollisionObject()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140037550
 
 // @f4 0x140037560
-namespace f4m_140037560 {
-// Default for slot 24 of the NiObject vtable (shared by many Ni classes that do not override it):
-// returns a null result.
-// Real name unknown: the slot's name is not confirmed, so the address name is kept.
-void* FUN_140037560()
+class bhkLimitedHingeConstraint;
+
+// src: PC_PDB_2019 0x140037560
+bhkLimitedHingeConstraint* NiObject::IsBhkLimitedHingeConstraint()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140037560
 
 // @f4 0x140037570
 namespace f4m_140037570 {
@@ -272,22 +259,31 @@ int ReturnZero_140037590()
 }   // namespace f4m_140037590
 
 // @f4 0x1400375a0
-namespace f4m_1400375a0 {
-// Reports no inherited value for the retarget-on-delete extra data.
-int FUN_1400375a0() { return 0; }
-}   // namespace f4m_1400375a0
+class BSFadeNode;
+
+// src: PC_PDB_2019 0x1400375a0
+BSFadeNode* NiObject::IsFadeNode()
+{
+    return NULL;
+}
 
 // @f4 0x1400375b0
-namespace f4m_1400375b0 {
-// Returns zero.
-int FUN_1400375b0() { return 0; }
-}   // namespace f4m_1400375b0
+class BSGeometry;
+
+// src: PC_PDB_2019 0x1400375b0
+BSGeometry* NiObject::IsGeometry()
+{
+    return NULL;
+}
 
 // @f4 0x1400375c0
-namespace f4m_1400375c0 {
-// Returns zero.
-int FUN_1400375c0() { return 0; }
-}   // namespace f4m_1400375c0
+class NiLight;
+
+// src: PC_PDB_2019 0x1400375c0
+NiLight* NiObject::IsLight()
+{
+    return NULL;
+}
 
 // @f4 0x1400375d0
 namespace f4m_1400375d0 {
@@ -306,146 +302,137 @@ int BGSRetargetOnDeleteExtraData::FUN_1400375d0()
 }   // namespace f4m_1400375d0
 
 // @f4 0x1400375e0
-namespace f4m_1400375e0 {
-// Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
-struct BGSRetargetOnDeleteExtraData;
+class BSMultiBoundNode;
 
-// Virtual function slot 7 of BGSRetargetOnDeleteExtraData: the data has nothing to release
-// when it is deleted.
-uint32_t FUN_1400375e0(BGSRetargetOnDeleteExtraData* extraData)
+// src: PC_PDB_2019 0x1400375e0
+BSMultiBoundNode* NiObject::IsMultiBoundNode()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1400375e0
 
 // @f4 0x1400375f0
-namespace f4m_1400375f0 {
-// Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
-struct BGSRetargetOnDeleteExtraData;
+class NiGeometry;
 
-// Virtual function slot 14 of BGSRetargetOnDeleteExtraData: no extra data is attached to
-// this object.
-uint32_t FUN_1400375f0(BGSRetargetOnDeleteExtraData* extraData)
+// src: PC_PDB_2019 0x1400375f0
+NiGeometry* NiObject::IsNiGeometry()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1400375f0
 
 // @f4 0x140037600
-namespace f4m_140037600 {
-// Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
-struct BGSRetargetOnDeleteExtraData;
+class NiTriBasedGeom;
 
-// Virtual function slot of BGSRetargetOnDeleteExtraData: the object carries no extra data
-// of this kind.
-uint32_t FUN_140037600(BGSRetargetOnDeleteExtraData* extraData)
+// src: PC_PDB_2019 0x140037600
+NiTriBasedGeom* NiObject::IsNiTriBasedGeom()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140037600
 
 // @f4 0x140037610
-namespace f4m_140037610 {
-// Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
-struct BGSRetargetOnDeleteExtraData;
+class NiTriShape;
 
-// Virtual function slot of BGSRetargetOnDeleteExtraData: the object carries no extra data
-// of this kind.
-uint32_t FUN_140037610(BGSRetargetOnDeleteExtraData* extraData)
+// src: PC_PDB_2019 0x140037610
+NiTriShape* NiObject::IsNiTriShape()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140037610
 
 // @f4 0x140037620
-namespace f4m_140037620 {
-// Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
-struct BGSRetargetOnDeleteExtraData;
+class NiNode;
 
-// Virtual function slot of BGSRetargetOnDeleteExtraData: the object carries no extra data
-// of this kind.
-uint32_t FUN_140037620(BGSRetargetOnDeleteExtraData* extraData)
+// src: PC_PDB_2019 0x140037620
+NiNode* NiObject::IsNode()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140037620
 
 // @f4 0x140037630
-namespace f4m_140037630 {
-// Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
-struct BGSRetargetOnDeleteExtraData;
+class NiNode;
 
-// Virtual function slot of BGSRetargetOnDeleteExtraData: the object carries no extra data
-// of this kind.
-uint32_t FUN_140037630(BGSRetargetOnDeleteExtraData* extraData)
+// src: PC_PDB_2019 0x140037630
+const NiNode* NiObject::IsNode() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140037630
 
 // @f4 0x140037640
-namespace f4m_140037640 {
-// Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
-struct BGSRetargetOnDeleteExtraData;
+class NiParticleSystem;
 
-// Virtual function slot of BGSRetargetOnDeleteExtraData: the object carries no extra data
-// of this kind.
-uint32_t FUN_140037640(BGSRetargetOnDeleteExtraData* extraData)
+// src: PC_PDB_2019 0x140037640
+NiParticleSystem* NiObject::IsParticleSystem()
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_140037640
 
 // @f4 0x140037650
-namespace f4m_140037650 {
-// Returns zero.
-int FUN_140037650() { return 0; }
-}   // namespace f4m_140037650
+class NiParticles;
+
+// src: PC_PDB_2019 0x140037650
+NiParticles* NiObject::IsParticlesGeom()
+{
+    return NULL;
+}
 
 // @f4 0x140037660
-namespace f4m_140037660 {
-// Returns zero.
-int FUN_140037660() { return 0; }
-}   // namespace f4m_140037660
+class BSSegmentedTriShape;
+
+// src: PC_PDB_2019 0x140037660
+BSSegmentedTriShape* NiObject::IsSegmentedTriShape()
+{
+    return NULL;
+}
 
 // @f4 0x140037670
-namespace f4m_140037670 {
-// Returns zero.
-int FUN_140037670() { return 0; }
-}   // namespace f4m_140037670
+class BSSubIndexTriShape;
+
+// src: PC_PDB_2019 0x140037670
+BSSubIndexTriShape* NiObject::IsSubIndexTriShape()
+{
+    return NULL;
+}
 
 // @f4 0x140037680
-namespace f4m_140037680 {
-// Returns zero.
-int FUN_140037680() { return 0; }
-}   // namespace f4m_140037680
+class NiSwitchNode;
+
+// src: PC_PDB_2019 0x140037680
+NiSwitchNode* NiObject::IsSwitchNode()
+{
+    return NULL;
+}
 
 // @f4 0x140037690
-namespace f4m_140037690 {
-// Returns zero.
-int FUN_140037690() { return 0; }
-}   // namespace f4m_140037690
+class BSTriShape;
+
+// src: PC_PDB_2019 0x140037690
+BSTriShape* NiObject::IsTriShape()
+{
+    return NULL;
+}
 
 // @f4 0x1400376a0
-namespace f4m_1400376a0 {
-// Returns zero.
-int FUN_1400376a0() { return 0; }
-}   // namespace f4m_1400376a0
+class NiTriStrips;
+
+// src: PC_PDB_2019 0x1400376a0
+NiTriStrips* NiObject::IsTriStrips()
+{
+    return NULL;
+}
 
 // @f4 0x1400376b0
-namespace f4m_1400376b0 {
-// Returns zero.
-int FUN_1400376b0() { return 0; }
-}   // namespace f4m_1400376b0
+class bhkNPCollisionObject;
+
+// src: PC_PDB_2019 0x1400376b0
+bhkNPCollisionObject* NiObject::IsbhkNPCollisionObject()
+{
+    return NULL;
+}
 
 // @f4 0x1400376c0
-namespace f4m_1400376c0 {
-// Always false (a trivial override).
-bool FUN_1400376c0()
+// src: PC_PDB_2019 0x1400376c0
+bool NiExtraData::KeepForExport() const
 {
     return false;
 }
-}   // namespace f4m_1400376c0
 
 // @f4 0x1400376d0
 namespace f4m_1400376d0 {
@@ -688,120 +675,130 @@ bool DynamicIdleDataSingleton::GetRandomFileName(TESObjectREFR& arActor, BSScrap
 }   // namespace f4m_140037840
 
 // @f4 0x140037970
-namespace f4m_140037970 {
-// Returns the character code 0x24 ('$').
-char FUN_140037970()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x140037970
+const char QReplaceSymbol()
 {
     return 0x24;
 }
-}   // namespace f4m_140037970
+}
 
 // @f4 0x140037980
-namespace f4m_140037980 {
-// Returns the character code 0x2a ('*').
-char FUN_140037980()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x140037980
+const char QWildcardSymbol()
 {
     return 0x2a;
 }
-}   // namespace f4m_140037980
+}
 
 // @f4 0x140037990
-namespace f4m_140037990 {
-// Global object at 0x1458cedd8.
-extern uint8_t DAT_1458cedd8[];
+class BSFixedString;
+extern BSFixedString DAT_1458cedd8;   // VersionStringSC
 
-// Returns the address of that global object.
-void* FUN_140037990()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x140037990
+const BSFixedString& QVersionString()
 {
     return DAT_1458cedd8;
 }
-}   // namespace f4m_140037990
+}
 
 // @f4 0x1400379a0
-namespace f4m_1400379a0 {
-extern void* DAT_1458ced90;
+class BSFixedString;
+extern BSFixedString DAT_1458ced90;   // ArchetypeSymbolSC
 
-// Returns the address of the global slot DAT_1458ced90.
-void** FUN_1400379a0()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x1400379a0
+const BSFixedString& QArchetypeString()
 {
-    return &DAT_1458ced90;
+    return DAT_1458ced90;
 }
-}   // namespace f4m_1400379a0
+}
 
 // @f4 0x1400379b0
-namespace f4m_1400379b0 {
-extern void* DAT_1458ceda0;
+class BSFixedString;
+extern BSFixedString DAT_1458ceda0;   // SubgraphSymbolSC
 
-// Returns the address of the global slot DAT_1458ceda0.
-void** FUN_1400379b0()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x1400379b0
+const BSFixedString& QSubgraphString()
 {
-    return &DAT_1458ceda0;
+    return DAT_1458ceda0;
 }
-}   // namespace f4m_1400379b0
+}
 
 // @f4 0x1400379c0
-namespace f4m_1400379c0 {
-extern void* DAT_1458ced98;
+class BSFixedString;
+extern BSFixedString DAT_1458ced98;   // FlavorArchetypeSymbolSC
 
-// Returns the address of the global slot DAT_1458ced98.
-void** FUN_1400379c0()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x1400379c0
+const BSFixedString& QFlavorString()
 {
-    return &DAT_1458ced98;
+    return DAT_1458ced98;
 }
-}   // namespace f4m_1400379c0
+}
 
 // @f4 0x1400379d0
-namespace f4m_1400379d0 {
-extern void* DAT_1458cedc0;
+class BSFixedString;
+extern BSFixedString DAT_1458cedc0;   // DefaultArchetypeNameSC
 
-// Returns the address of the global slot DAT_1458cedc0.
-void** FUN_1400379d0()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x1400379d0
+const BSFixedString& QDefaultArchetype()
 {
-    return &DAT_1458cedc0;
+    return DAT_1458cedc0;
 }
-}   // namespace f4m_1400379d0
+}
 
 // @f4 0x1400379e0
-namespace f4m_1400379e0 {
-extern unsigned char DAT_1458ceda8[];
+class BSFixedString;
+extern BSFixedString DAT_1458ceda8;   // DefaultArchetypePrefixSC
 
-unsigned char* FUN_1400379e0()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x1400379e0
+const BSFixedString& QArchetypePrefix()
 {
     return DAT_1458ceda8;
 }
-}   // namespace f4m_1400379e0
+}
 
 // @f4 0x1400379f0
-namespace f4m_1400379f0 {
-extern void* DAT_1458cedb0;
+class BSFixedString;
+extern BSFixedString DAT_1458cedb0;   // DefaultArchetypeFacePrefixSC
 
-// Returns the address of the global slot DAT_1458cedb0.
-void** FUN_1400379f0()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x1400379f0
+const BSFixedString& QFaceArchetypePrefix()
 {
-    return &DAT_1458cedb0;
+    return DAT_1458cedb0;
 }
-}   // namespace f4m_1400379f0
+}
 
 // @f4 0x140037a00
-namespace f4m_140037a00 {
-extern void* DAT_1458cedb8;
+class BSFixedString;
+extern BSFixedString DAT_1458cedb8;   // DefaultArchetypeFlavorPrefixSC
 
-// Returns the address of the global slot DAT_1458cedb8.
-void** FUN_140037a00()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x140037a00
+const BSFixedString& QFlavorPrefix()
 {
-    return &DAT_1458cedb8;
+    return DAT_1458cedb8;
 }
-}   // namespace f4m_140037a00
+}
 
 // @f4 0x140037a10
-namespace f4m_140037a10 {
-extern unsigned char DAT_1458cedd0[];
+class BSFixedString;
+extern BSFixedString DAT_1458cedd0;   // DefaultFlavorArchetypeNameSC
 
-void* FUN_140037a10()
+namespace DynamicIdleDataSingleton {
+// src: PC_PDB_2019 0x140037a10
+const BSFixedString& QDefaultFlavorArchetypeName()
 {
     return DAT_1458cedd0;
 }
-}   // namespace f4m_140037a10
+}
 
 // @f4 0x140037a20
 namespace f4m_140037a20 {

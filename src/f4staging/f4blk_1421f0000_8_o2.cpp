@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x1421f8060
 namespace f4m_1421f8060 {
@@ -217,13 +218,16 @@ bool ResourceData::CreateResource(ResourceBindData* pbindData, LoadStates* plp, 
 }   // namespace f4m_1421f8570
 
 // @f4 0x1421f85b0
-namespace f4m_1421f85b0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1421f85b0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421f85b0
+bool CharacterDef::DefPointTestLocal(
+    Scaleform::Render::Point<float> const& pt, bool testShape, const DisplayObjectBase* pinst) const
 {
     return false;
 }
-}   // namespace f4m_1421f85b0
+}
+}
 
 // @f4 0x1421f85c0
 namespace f4m_1421f85c0 {

@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
+#include "hclObjectSpaceSkinPNOperator.h"
 
 // @f4 0x141e89070
 namespace f4m_141e89070 {
@@ -232,14 +233,11 @@ void Owner::FUN_141e89490(){vtable=DAT_142e897d8;second.release(512);first.relea
 }   // namespace f4m_141e89490
 
 // @f4 0x141e89550
-namespace f4m_141e89550 {
-class hclObjectSpaceSkinPNOperator;
-
-unsigned int FUN_141e89550(const hclObjectSpaceSkinPNOperator*)
+// src: PC_PDB_2019 0x141e89550
+unsigned int hclObjectSpaceSkinPNOperator::spuElfsSupported() const
 {
     return 0x1u;
 }
-}   // namespace f4m_141e89550
 
 // @f4 0x141e89560
 namespace f4m_141e89560 {

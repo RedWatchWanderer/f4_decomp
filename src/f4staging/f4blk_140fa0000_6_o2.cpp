@@ -406,82 +406,165 @@ char* FUN_140fa6440(char* arg0, char* arg1, uint8_t arg2)
 
 // @f4 0x140fa64e0
 namespace f4m_140fa64e0 {
-uint64_t FUN_1402f7bf0(uint64_t, uint64_t);
+class BGSProjectile;
+class TESObjectREFR;
+class CombatController;
+class TESObjectWEAP;
+class TESAmmo;
+class TESObjectCELL;
+class MagicItem;
+class AlchemyItem;
 
-uint64_t FUN_140fa64e0(uint64_t arg1, uint64_t arg2)
+namespace MagicSystem {
+enum CastingSource : int
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x2c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x28) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x24);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x24) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x20);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x20) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x1c);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x1c) = value11;
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x18);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x30) - 0x18) = value13;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x10);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x30) - 0x10) = value15;
-    const uint64_t value17 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x30) - 0x8) = value17;
-    FUN_1402f7bf0((arg1 + 0x30), (arg2 + 0x30));
-    const uint64_t value20 = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = value24;
-    const uint32_t value26 = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = value26;
-    const uint32_t value28 = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x54) = value28;
-    const uint64_t value30 = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = value30;
-    const uint64_t value32 = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = value32;
-    const uint64_t value34 = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = value34;
-    const uint32_t value36 = *reinterpret_cast<const uint32_t*>(arg2 + 0x70);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = value36;
-    const uint64_t value38 = *reinterpret_cast<const uint64_t*>(arg2 + 0x78);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = value38;
-    const uint32_t value40 = *reinterpret_cast<const uint32_t*>(arg2 + 0x80);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x80) = value40;
-    const uint32_t value42 = *reinterpret_cast<const uint32_t*>(arg2 + 0x84);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x84) = value42;
-    const uint32_t value44 = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x88) = value44;
-    const uint32_t value46 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8c) = value46;
-    const uint32_t value48 = *reinterpret_cast<const uint32_t*>(arg2 + 0x90);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x90) = value48;
-    const uint8_t value50 = *reinterpret_cast<const uint8_t*>(arg2 + 0x94);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x94) = static_cast<uint8_t>(static_cast<uint32_t>(value50));
-    const uint8_t value52 = *reinterpret_cast<const uint8_t*>(arg2 + 0x95);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x95) = static_cast<uint8_t>(static_cast<uint32_t>(value52));
-    const uint8_t value54 = *reinterpret_cast<const uint8_t*>(arg2 + 0x96);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x96) = static_cast<uint8_t>(static_cast<uint32_t>(value54));
-    const uint8_t value56 = *reinterpret_cast<const uint8_t*>(arg2 + 0x97);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x97) = static_cast<uint8_t>(static_cast<uint32_t>(value56));
-    const uint8_t value58 = *reinterpret_cast<const uint8_t*>(arg2 + 0x98);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x98) = static_cast<uint8_t>(static_cast<uint32_t>(value58));
-    const uint8_t value60 = *reinterpret_cast<const uint8_t*>(arg2 + 0x99);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x99) = static_cast<uint8_t>(static_cast<uint32_t>(value60));
-    const uint8_t value62 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9a);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9a) = static_cast<uint8_t>(static_cast<uint32_t>(value62));
-    const uint8_t value64 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9b);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9b) = static_cast<uint8_t>(static_cast<uint32_t>(value64));
-    const uint8_t value66 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9c);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9c) = static_cast<uint8_t>(static_cast<uint32_t>(value66));
-    const uint8_t value68 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9d);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9d) = static_cast<uint8_t>(static_cast<uint32_t>(value68));
-    const uint8_t value70 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9e);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(value70));
-    return arg1;
+    LEFT_HAND = 0,
+    RIGHT_HAND = 1,
+    OTHER = 2,
+    INSTANT = 3,
+    CASTING_SOURCE_COUNT = 4,
+};
+}
+
+namespace BGSBodyPartDefs {
+enum LIMB_ENUM : int
+{
+    LIMB_NONE = -1,
+    LIMB_BEGIN = 0,
+    LIMB_TORSO = 0,
+    LIMB_HEAD_1 = 1,
+    LIMB_EYE_1 = 2,
+    LIMB_LOOKAT_1 = 3,
+    LIMB_FLY_GRAB = 4,
+    LIMB_HEAD_2 = 5,
+    LIMB_LEFT_ARM_1 = 6,
+    LIMB_LEFT_ARM_2 = 7,
+    LIMB_RIGHT_ARM_1 = 8,
+    LIMB_RIGHT_ARM_2 = 9,
+    LIMB_LEFT_LEG_1 = 10,
+    LIMB_LEFT_LEG_2 = 11,
+    LIMB_LEFT_LEG_3 = 12,
+    LIMB_RIGHT_LEG_1 = 13,
+    LIMB_RIGHT_LEG_2 = 14,
+    LIMB_RIGHT_LEG_3 = 15,
+    LIMB_BRAIN = 0x10,
+    LIMB_WEAPON = 0x11,
+    LIMB_ROOT = 0x12,
+    LIMB_COM = 0x13,
+    LIMB_PELVIS = 0x14,
+    LIMB_CAMERA = 0x15,
+    LIMB_OFFSET_ROOT = 0x16,
+    LIMB_LEFT_FOOT = 0x17,
+    LIMB_RIGHT_FOOT = 0x18,
+    LIMB_FACE_TARGET_SOURCE = 0x19,
+    LIMB_COUNT = 0x1a,
+};
+}
+
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+class BGSEquipIndex
+{
+public:
+    unsigned int uiIndex;
+};
+
+class BGSObjectInstance
+{
+public:
+    BGSObjectInstance(const BGSObjectInstance& arCopy);
+
+    void* pObject;        // 0x00
+    void* spInstanceData; // 0x08
+};
+
+template <typename T>
+class BGSObjectInstanceT : public BGSObjectInstance
+{
+public:
+    BGSObjectInstanceT(const BGSObjectInstanceT& arCopy) : BGSObjectInstance(arCopy) {}
+};
+
+class ProjectileLaunchData
+{
+public:
+    ProjectileLaunchData(const ProjectileLaunchData& __that);
+
+    NiPoint3                         Origin;                   // 0x00
+    NiPoint3                         ContactNormal;            // 0x0C
+    BGSProjectile*                   pProjectileBase;          // 0x18
+    TESObjectREFR*                   pShooter;                 // 0x20
+    CombatController*                pShooterCombatController; // 0x28
+    BGSObjectInstanceT<TESObjectWEAP> FromWeapon;              // 0x30
+    TESAmmo*                         pFromAmmo;                // 0x40
+    BGSEquipIndex                    EquipIndex;               // 0x48
+    float                            fZAngle;                  // 0x4C
+    float                            fXAngle;                  // 0x50
+    float                            fYAngle;                  // 0x54
+    TESObjectREFR*                   pHomingTarget;            // 0x58
+    TESObjectCELL*                   pParentCell;              // 0x60
+    MagicItem*                       pSpell;                   // 0x68
+    MagicSystem::CastingSource       eCastingSource;           // 0x70
+    AlchemyItem*                     pPoison;                  // 0x78
+    int                              iArea;                    // 0x80
+    float                            fPower;                   // 0x84
+    float                            fScale;                   // 0x88
+    float                            fConeOfFireRadiusMult;    // 0x8C
+    BGSBodyPartDefs::LIMB_ENUM       eTargetLimb;              // 0x90
+    bool                             bAlwaysHit;               // 0x94
+    bool                             bNoDamageOutsideCombat;   // 0x95
+    bool                             bAutoAim;                 // 0x96
+    bool                             bUseOrigin;               // 0x97
+    bool                             bDeferInitialization;     // 0x98
+    bool                             bTracer;                  // 0x99
+    bool                             bForceConeOfFire;         // 0x9A
+    bool                             bIntentionalMiss;         // 0x9B
+    bool                             bAllow3D;                 // 0x9C
+    bool                             bPenetrates;              // 0x9D
+    bool                             bIgnoreNearCollisions;    // 0x9E
+};
+
+// src: PC_PDB_2019 0x140fa64e0
+ProjectileLaunchData::ProjectileLaunchData(const ProjectileLaunchData& __that)
+    : Origin(__that.Origin)
+    , ContactNormal(__that.ContactNormal)
+    , pProjectileBase(__that.pProjectileBase)
+    , pShooter(__that.pShooter)
+    , pShooterCombatController(__that.pShooterCombatController)
+    , FromWeapon(__that.FromWeapon)
+    , pFromAmmo(__that.pFromAmmo)
+    , EquipIndex(__that.EquipIndex)
+    , fZAngle(__that.fZAngle)
+    , fXAngle(__that.fXAngle)
+    , fYAngle(__that.fYAngle)
+    , pHomingTarget(__that.pHomingTarget)
+    , pParentCell(__that.pParentCell)
+    , pSpell(__that.pSpell)
+    , eCastingSource(__that.eCastingSource)
+    , pPoison(__that.pPoison)
+    , iArea(__that.iArea)
+    , fPower(__that.fPower)
+    , fScale(__that.fScale)
+    , fConeOfFireRadiusMult(__that.fConeOfFireRadiusMult)
+    , eTargetLimb(__that.eTargetLimb)
+    , bAlwaysHit(__that.bAlwaysHit)
+    , bNoDamageOutsideCombat(__that.bNoDamageOutsideCombat)
+    , bAutoAim(__that.bAutoAim)
+    , bUseOrigin(__that.bUseOrigin)
+    , bDeferInitialization(__that.bDeferInitialization)
+    , bTracer(__that.bTracer)
+    , bForceConeOfFire(__that.bForceConeOfFire)
+    , bIntentionalMiss(__that.bIntentionalMiss)
+    , bAllow3D(__that.bAllow3D)
+    , bPenetrates(__that.bPenetrates)
+    , bIgnoreNearCollisions(__that.bIgnoreNearCollisions)
+{
 }
 }   // namespace f4m_140fa64e0
 
@@ -564,33 +647,66 @@ void FUN_140fa68f0(Object* object) {
 // @f4 0x140fa6990
 namespace f4m_140fa6990 {
 extern "C" void* DAT_142d53438;
-extern "C" void FUN_140fa68f0(void* self);
-extern "C" void FUN_140fc9df0(void* self);
 
-struct Ref_140fa6990 {
-    void* vtable;
-    volatile long refCount;
-};
+struct BeamProjectileImpactEvent;
 
-struct Cls_140fa6990 {
-    uint8_t unk00[0x270];
-    void* vtable270;
-    uint8_t unk278[0x90];
-    Ref_140fa6990* ptr308;
-};
-
-extern "C" void FUN_140fa6990(Cls_140fa6990* self)
+template <typename T>
+class BSTEventSource
 {
-    Ref_140fa6990* p = self->ptr308;
-    if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            void** vt = *reinterpret_cast<void***>(p);
-            reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
+public:
+    ~BSTEventSource();
+};
+
+class Projectile
+{
+public:
+    virtual ~Projectile();
+};
+
+struct TBO_InstanceData
+{
+    void*         vtable;
+    volatile long uiRefCount;
+};
+
+class BeamProjectile
+{
+public:
+    ~BeamProjectile();
+
+    uint8_t pad000[0x270];
+    void*   vtable270; // 0x270
+    uint8_t pad278[0x58];
+    struct
+    {
+        uint8_t pad00[0x30];
+        struct
+        {
+            uint8_t pad00[0x08];
+            struct
+            {
+                TBO_InstanceData* pPtr; // 0x00
+            } spInstanceData;           // 0x08
+        } FromWeapon;                   // 0x30
+    } LaunchData;                       // 0x2D0
+};
+
+// src: PC_PDB_2019 0x140fa6990
+BeamProjectile::~BeamProjectile()
+{
+    TBO_InstanceData* pPtr = LaunchData.FromWeapon.spInstanceData.pPtr;
+    if (pPtr != nullptr)
+    {
+        if (_InterlockedDecrement(&pPtr->uiRefCount) == 0)
+        {
+            void** vt = *reinterpret_cast<void***>(pPtr);
+            reinterpret_cast<void (*)(void*, int)>(vt[0])(pPtr, 1);
         }
     }
-    self->vtable270 = &DAT_142d53438;
-    FUN_140fa68f0(reinterpret_cast<uint8_t*>(self) + 0x278);
-    FUN_140fc9df0(self);
+    vtable270 = &DAT_142d53438;
+    reinterpret_cast<BSTEventSource<BeamProjectileImpactEvent>*>(
+        reinterpret_cast<uint8_t*>(this) + 0x278)->~BSTEventSource();
+    reinterpret_cast<Projectile*>(this)->Projectile::~Projectile();
 }
 }   // namespace f4m_140fa6990
 

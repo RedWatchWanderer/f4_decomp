@@ -412,11 +412,10 @@ unsigned __int64 FUN_140fba890(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140fba8f0
 namespace f4m_140fba8f0 {
-class Object;
+class MagicItem;
 
-class Object
+class Projectile
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -628,25 +627,25 @@ public:
 	virtual void V207();
 	virtual void V208();
 	virtual void V209();
-	virtual unsigned char V210();
+	virtual bool V210() const;
+
+	bool IsRune() const;
+
 	char pad08[0x1c0];
-	unsigned __int64 u1c8;
+	MagicItem* pSpell;
 };
 
-
-
-unsigned char FUN_140fba8f0(Object* apThis)
+// src: PC_PDB_2019 0x140fba8f0
+bool Projectile::IsRune() const
 {
-	unsigned char r0 = apThis->V210();
-	unsigned __int64 v0 = r0;
-	if ((unsigned char)v0)
+	if (V210())
 	{
-	if (apThis->u1c8)
-	{
-	return 1;
+		if (pSpell)
+		{
+			return true;
+		}
 	}
-	}
-	return 0;
+	return false;
 }
 }   // namespace f4m_140fba8f0
 
@@ -1009,11 +1008,23 @@ void Hazard::Manager::Remove(Hazard* apHazard)
 
 // @f4 0x140fbadc0
 namespace f4m_140fbadc0 {
-extern float DAT_145b5b6d0;
-void FUN_140fbade0(void*, float);
+extern float DAT_145b5b6d0;   // appTimer.fDelta
 
-void FUN_140fbadc0(void* apArg1)
+class Hazard
 {
-    FUN_140fbade0(apArg1, DAT_145b5b6d0);
+public:
+    class Manager
+    {
+    public:
+        void Update(float afSecondsElapsed);
+        void Update();
+    };
+
+};
+
+// src: PC_PDB_2019 0x140fbadc0
+void Hazard::Manager::Update()
+{
+    Update(DAT_145b5b6d0);
 }
 }   // namespace f4m_140fbadc0

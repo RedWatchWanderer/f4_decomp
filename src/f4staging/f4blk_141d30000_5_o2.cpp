@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "BSGraphics_Renderer.h"
+#include "BSGraphics_RendererShadowState.h"
 
 // @f4 0x141d35080
 namespace f4m_141d35080 {
@@ -3740,34 +3742,29 @@ void FUN_141d354f0(Source_141d354f0* source, uint32_t index, int slotIndex, bool
 }   // namespace f4m_141d354f0
 
 // @f4 0x141d35590
-namespace f4m_141d35590 {
-struct Object_141d35590 {
-    void* unk00;        // 00
-    unsigned int mask;  // 08
-};
-
-// src: reasoned; sets bit n of the +8 mask. Name unknown.
-void FUN_141d35590(Object_141d35590* object, unsigned int n)
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d35590
+void RendererShadowState::SetVSTextureStateDirty(int aiFlag)
 {
-    object->mask |= 1 << n;
+    uiVSTextureStateDirty |= 1 << aiFlag;
 }
-}   // namespace f4m_141d35590
+}
 
 // @f4 0x141d355b0
-namespace f4m_141d355b0 {
-// Does nothing (an empty override or callback).
-void FUN_141d355b0()
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d355b0
+void Renderer::SyncDepthTarget(unsigned int auiDepthTargetC)
 {
 }
-}   // namespace f4m_141d355b0
+}
 
 // @f4 0x141d355c0
-namespace f4m_141d355c0 {
-// Does nothing (an empty override or callback).
-void FUN_141d355c0()
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d355c0
+void Renderer::SyncRenderTarget(unsigned int auiTargetC, unsigned int auiSlotC)
 {
 }
-}   // namespace f4m_141d355c0
+}
 
 // @f4 0x141d355d0
 namespace f4m_141d355d0 {
@@ -4007,12 +4004,13 @@ BSGraphics::Texture* BSGraphics::Renderer::FUN_141d35760(const char* apFilename)
 }   // namespace f4m_141d35760
 
 // @f4 0x141d357c0
-namespace f4m_141d357c0 {
-uint32_t FUN_141d357c0()
+namespace BSGraphics {
+// src: PC_PDB_2019 0x141d357c0
+unsigned int Renderer::GetTextureMaxDegradeLevel(const Texture* apTexture) const
 {
     return 3;
 }
-}   // namespace f4m_141d357c0
+}
 
 // @f4 0x141d357d0
 namespace f4m_141d357d0 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142120000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_MovieBindProcess.h"
 
 
 // @f4 0x14212d0b0
@@ -499,18 +500,15 @@ uint32_t FUN_14212dc70(Outer_14212dc70* self)
 }   // namespace f4m_14212dc70
 
 // @f4 0x14212dc80
-namespace f4m_14212dc80 {
-struct Obj_14212dc80
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14212dc80
+TempBindData* MovieBindProcess::GetTempBindData() const
 {
-    char pad[88];
-    __int64 f;
-};
-
-__int64 FUN_14212dc80(Obj_14212dc80* p)
-{
-    return p->f;
+    return pTempBindData;
 }
-}   // namespace f4m_14212dc80
+}
+}
 
 // @f4 0x14212dc90
 namespace f4m_14212dc90 {

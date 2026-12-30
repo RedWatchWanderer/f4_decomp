@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "Script.h"
 
 // @f4 0x14052a020
 namespace f4m_14052a020 {
@@ -1052,13 +1053,13 @@ bool Cmd_RemoveMod_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 }   // namespace f4m_14052a780
 
 // @f4 0x14052a960
-namespace f4m_14052a960 {
-// Always true (a trivial override).
-bool FUN_14052a960()
+// src: PC_PDB_2019 0x14052a960
+bool Script::SpawnTemplatedObjectFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_14052a960
 
 // @f4 0x14052a970
 namespace f4m_14052a970 {

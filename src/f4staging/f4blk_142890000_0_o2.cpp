@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
+#include "ImageSpaceEffectWaterDisplacement.h"
 
 // @f4 0x142890030
 namespace f4m_142890030 {
@@ -28,14 +29,11 @@ void Array::FUN_142890030(uint32_t count)
 }   // namespace f4m_142890030
 
 // @f4 0x142890070
-namespace f4m_142890070 {
-class ImageSpaceEffectWaterDisplacement;
-
-bool FUN_142890070(const ImageSpaceEffectWaterDisplacement*)
+// src: PC_PDB_2019 0x142890070
+bool ImageSpaceEffectWaterDisplacement::IsActive() const
 {
     return true;
 }
-}   // namespace f4m_142890070
 
 // @f4 0x142890080
 namespace f4m_142890080 {

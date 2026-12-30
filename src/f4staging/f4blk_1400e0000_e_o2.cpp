@@ -4,6 +4,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "AttachDistant3DTask.h"
+#include "QueuedHead.h"
+#include "TESObjectWEAP.h"
 
 // @f4 0x1400ee160
 namespace f4m_1400ee160 {
@@ -273,12 +276,10 @@ void CompleteOperation(void* self)
 }   // namespace f4m_1400ee490
 
 // @f4 0x1400ee4c0
-namespace f4m_1400ee4c0 {
-// Does nothing (an empty override or callback).
-void FUN_1400ee4c0()
+// src: PC_PDB_2019 0x1400ee4c0
+void QueuedHead::DoOnTaskFinished()
 {
 }
-}   // namespace f4m_1400ee4c0
 
 // @f4 0x1400ee4d0
 namespace f4m_1400ee4d0 {
@@ -409,12 +410,10 @@ unsigned int FUN_1400ee610(unsigned __int64 auiArg0)
 }   // namespace f4m_1400ee610
 
 // @f4 0x1400ee620
-namespace f4m_1400ee620 {
-// Does nothing (an empty override or callback).
-void FUN_1400ee620()
+// src: PC_PDB_2019 0x1400ee620
+void AttachDistant3DTask::Finish()
 {
 }
-}   // namespace f4m_1400ee620
 
 // @f4 0x1400ee630
 namespace f4m_1400ee630 {
@@ -686,14 +685,11 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::
 }   // namespace f4m_1400eea50
 
 // @f4 0x1400eeaa0
-namespace f4m_1400eeaa0 {
-struct Obj {
-    char m_pad_0x0[0x2d0];
-    void* m_value;
-};
-
-void* FUN_1400eeaa0(Obj* self) { return self->m_value; }
-}   // namespace f4m_1400eeaa0
+// src: PC_PDB_2019 0x1400eeaa0
+BGSModelMaterialSwap* TESObjectWEAP::Get1stPersonModel() const
+{
+    return p1stPersonModel;
+}
 
 // @f4 0x1400eeab0
 namespace f4m_1400eeab0 {

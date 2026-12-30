@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BSResource_MemoryFileStream.h"
 
 // @f4 0x141b8e020
 namespace f4m_141b8e020 {
@@ -293,16 +294,12 @@ void FUN_141b8e410(void*, void* block)
 }   // namespace f4m_141b8e410
 
 // @f4 0x141b8e540
-namespace f4m_141b8e540 {
 namespace BSResource {
-    class MemoryFileStream;
-}
-
-// src: RTTI (slot 2 of BSResource::MemoryFileStream's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141b8e540(BSResource::MemoryFileStream* object)
+// src: PC_PDB_2019 0x141b8e540
+void MemoryFileStream::DoClose()
 {
 }
-}   // namespace f4m_141b8e540
+}
 
 // @f4 0x141b8e550
 namespace f4m_141b8e550 {
@@ -1295,14 +1292,21 @@ namespace ReadBuffer
 }   // namespace f4m_141b8ef10
 
 // @f4 0x141b8efe0
-namespace f4m_141b8efe0 {
-void FUN_141b8ef10(void*, int);
-
-void FUN_141b8efe0(void* apArg1)
-{
-    FUN_141b8ef10(apArg1, 0x10);
+namespace BSResource {
+namespace ReadBuffer {
+void* AllocateAlign(unsigned __int64 aSize, unsigned __int64 aAlignment);
 }
-}   // namespace f4m_141b8efe0
+}
+
+namespace BSResource {
+namespace ReadBuffer {
+// src: PC_PDB_2019 0x141b8efe0
+void* Allocate(unsigned __int64 aSize)
+{
+    return AllocateAlign(aSize, 0x10);
+}
+}
+}
 
 // @f4 0x141b8eff0
 namespace f4m_141b8eff0 {

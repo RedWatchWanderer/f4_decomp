@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
+#include "BSPSysInheritVelocityModifier.h"
+#include "NiPSysModifier.h"
 
 // @f4 0x141c5c000
 namespace f4m_141c5c000 {
@@ -100,19 +102,11 @@ void Object_141c5c020::FUN_141c5c020(Inner_141c5c020* a_object)
 }   // namespace f4m_141c5c020
 
 // @f4 0x141c5c040
-namespace f4m_141c5c040 {
-struct Object_141c5c040
+// src: PC_PDB_2019 0x141c5c040
+void NiPSysModifier::SetActive(bool bActive)
 {
-    uint8_t unk00[0x28];
-    uint8_t value; // 0x28
-};
-
-// Sets the 8-bit field at offset 0x28.
-void FUN_141c5c040(Object_141c5c040* object, uint8_t value)
-{
-    object->value = value;
+    m_bActive = bActive;
 }
-}   // namespace f4m_141c5c040
 
 // @f4 0x141c5c050
 namespace f4m_141c5c050 {
@@ -522,15 +516,11 @@ void FUN_141c5c850(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c5c850
 
 // @f4 0x141c5c890
-namespace f4m_141c5c890 {
-void FUN_141c64f10();
-
-void FUN_141c5c890(void)
+// src: PC_PDB_2019 0x141c5c890
+bool BSPSysInheritVelocityModifier::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141c5c890
 
 // @f4 0x141c5c8a0
 namespace f4m_141c5c8a0 {
@@ -881,16 +871,13 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
 }   // namespace f4m_141c5cd70
 
 // @f4 0x141c5ce80
-namespace f4m_141c5ce80 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c5ca10();
-
-void FUN_141c5ce80(void)
+namespace CreateNS_BSPSysInheritVelocityModifier {
+// src: PC_PDB_2019 0x141c5ce80
+NiObject* Create()
 {
-    FUN_141c5ca10();
-    return;
+    return BSPSysInheritVelocityModifier::CreateObject();
 }
-}   // namespace f4m_141c5ce80
+}
 
 // @f4 0x141c5ce90
 namespace f4m_141c5ce90 {

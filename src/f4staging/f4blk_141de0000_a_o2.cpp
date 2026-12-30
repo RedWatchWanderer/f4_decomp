@@ -4,6 +4,36 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "hkbAiControlCancelPathCommand.h"
+#include "hkbAiControlPathToCommand.h"
+#include "hkbAuxiliaryNodeInfo.h"
+#include "hkbBehaviorEventsInfo.h"
+#include "hkbBehaviorGraphInternalStateInfo.h"
+#include "hkbBehaviorInfo.h"
+#include "hkbCameraVariablesChangedCommand.h"
+#include "hkbCharacterAddedInfo.h"
+#include "hkbCharacterControlCommand.h"
+#include "hkbCharacterInfo.h"
+#include "hkbCharacterSelectedInfo.h"
+#include "hkbCharacterSkinInfo.h"
+#include "hkbCharacterSteppedInfo.h"
+#include "hkbEventRaisedInfo.h"
+#include "hkbLinkedSymbolInfo.h"
+#include "hkbPhysicsInterface.h"
+#include "hkbRagdollInterface.h"
+#include "hkbRaiseEventCommand.h"
+#include "hkbRebuildScriptsCommand.h"
+#include "hkbSetBehaviorCommand.h"
+#include "hkbSetLocalTimeOfClipGeneratorCommand.h"
+#include "hkbSetNodePropertyCommand.h"
+#include "hkbSetSelectedCharacterCommand.h"
+#include "hkbSetWordVariableCommand.h"
+#include "hkbSimulationControlCommand.h"
+#include "hkbSimulationStateInfo.h"
+#include "hkbToolNodeType.h"
+#include "hkbWorldFromModelModeData.h"
+#include "hknpCapsuleShape.h"
 
 // @f4 0x141dea000
 namespace f4m_141dea000 {
@@ -19,14 +49,16 @@ void * hkcdShape::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141dea000
 
 // @f4 0x141dea010
-namespace f4m_141dea010 {
-extern unsigned char DAT_14656af50[];
+class hkClass;
+extern const hkClass DAT_14656af50;   // hkcdPlanarGeometryPrimitivesPlaneClass
 
-void* FUN_141dea010()
+namespace hkcdPlanarGeometryPrimitives {
+// src: PC_PDB_2019 0x141dea010
+const hkClass& Plane::staticClass()
 {
     return DAT_14656af50;
 }
-}   // namespace f4m_141dea010
+}
 
 // @f4 0x141dea020
 namespace f4m_141dea020 {
@@ -61,14 +93,13 @@ void * hkcdPlanarGeometryPrimitives::Plane::operator new(unsigned __int64, void 
 }   // namespace f4m_141dea050
 
 // @f4 0x141dea060
-namespace f4m_141dea060 {
-extern unsigned char DAT_14656afa0[];
+extern const hkClass DAT_14656afa0;   // hknpCapsuleShapeClass
 
-void* FUN_141dea060()
+// src: PC_PDB_2019 0x141dea060
+const hkClass& hknpCapsuleShape::staticClass()
 {
     return DAT_14656afa0;
 }
-}   // namespace f4m_141dea060
 
 // @f4 0x141dea070
 namespace f4m_141dea070 {
@@ -451,14 +482,13 @@ void * hkbWorldEnums::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141dea420
 
 // @f4 0x141dea430
-namespace f4m_141dea430 {
-extern unsigned char DAT_14656b290[];
+extern const hkClass DAT_14656b290;   // hkbWorldFromModelModeDataClass
 
-void* FUN_141dea430()
+// src: PC_PDB_2019 0x141dea430
+const hkClass& hkbWorldFromModelModeData::staticClass()
 {
     return DAT_14656b290;
 }
-}   // namespace f4m_141dea430
 
 // @f4 0x141dea440
 namespace f4m_141dea440 {
@@ -468,284 +498,256 @@ void FUN_141dea440() {
 }   // namespace f4m_141dea440
 
 // @f4 0x141dea450
-namespace f4m_141dea450 {
-extern unsigned char DAT_14656b2e0[];
+extern const hkClass DAT_14656b2e0;   // hkbPhysicsInterfaceClass
 
-void* FUN_141dea450()
+// src: PC_PDB_2019 0x141dea450
+const hkClass& hkbPhysicsInterface::staticClass()
 {
     return DAT_14656b2e0;
 }
-}   // namespace f4m_141dea450
 
 // @f4 0x141dea460
-namespace f4m_141dea460 {
-extern unsigned char DAT_14656b330[];
+extern const hkClass DAT_14656b330;   // hkbRagdollInterfaceClass
 
-void* FUN_141dea460()
+// src: PC_PDB_2019 0x141dea460
+const hkClass& hkbRagdollInterface::staticClass()
 {
     return DAT_14656b330;
 }
-}   // namespace f4m_141dea460
 
 // @f4 0x141dea470
-namespace f4m_141dea470 {
-extern unsigned char DAT_14656bed0[];
+extern const hkClass DAT_14656bed0;   // hkbSimulationControlCommandClass
 
-void* FUN_141dea470()
+// src: PC_PDB_2019 0x141dea470
+const hkClass& hkbSimulationControlCommand::staticClass()
 {
     return DAT_14656bed0;
 }
-}   // namespace f4m_141dea470
 
 // @f4 0x141dea480
-namespace f4m_141dea480 {
-extern unsigned char DAT_14656b7d0[];
+extern const hkClass DAT_14656b7d0;   // hkbCharacterControlCommandClass
 
-void* FUN_141dea480()
+// src: PC_PDB_2019 0x141dea480
+const hkClass& hkbCharacterControlCommand::staticClass()
 {
     return DAT_14656b7d0;
 }
-}   // namespace f4m_141dea480
 
 // @f4 0x141dea490
-namespace f4m_141dea490 {
-extern unsigned char DAT_14656bb50[];
+extern const hkClass DAT_14656bb50;   // hkbRaiseEventCommandClass
 
-void* FUN_141dea490()
+// src: PC_PDB_2019 0x141dea490
+const hkClass& hkbRaiseEventCommand::staticClass()
 {
     return DAT_14656bb50;
 }
-}   // namespace f4m_141dea490
 
 // @f4 0x141dea4a0
-namespace f4m_141dea4a0 {
-extern unsigned char DAT_14656bdd0[];
+extern const hkClass DAT_14656bdd0;   // hkbSetSelectedCharacterCommandClass
 
-void* FUN_141dea4a0()
+// src: PC_PDB_2019 0x141dea4a0
+const hkClass& hkbSetSelectedCharacterCommand::staticClass()
 {
     return DAT_14656bdd0;
 }
-}   // namespace f4m_141dea4a0
 
 // @f4 0x141dea4b0
-namespace f4m_141dea4b0 {
-extern unsigned char DAT_14656be50[];
+extern const hkClass DAT_14656be50;   // hkbSetWordVariableCommandClass
 
-void* FUN_141dea4b0()
+// src: PC_PDB_2019 0x141dea4b0
+const hkClass& hkbSetWordVariableCommand::staticClass()
 {
     return DAT_14656be50;
 }
-}   // namespace f4m_141dea4b0
 
 // @f4 0x141dea4c0
-namespace f4m_141dea4c0 {
-extern unsigned char DAT_14656bcd0[];
+extern const hkClass DAT_14656bcd0;   // hkbSetLocalTimeOfClipGeneratorCommandClass
 
-void* FUN_141dea4c0()
+// src: PC_PDB_2019 0x141dea4c0
+const hkClass& hkbSetLocalTimeOfClipGeneratorCommand::staticClass()
 {
     return DAT_14656bcd0;
 }
-}   // namespace f4m_141dea4c0
 
 // @f4 0x141dea4d0
-namespace f4m_141dea4d0 {
-extern unsigned char DAT_14656bc50[];
+extern const hkClass DAT_14656bc50;   // hkbSetBehaviorCommandClass
 
-void* FUN_141dea4d0()
+// src: PC_PDB_2019 0x141dea4d0
+const hkClass& hkbSetBehaviorCommand::staticClass()
 {
     return DAT_14656bc50;
 }
-}   // namespace f4m_141dea4d0
 
 // @f4 0x141dea4e0
-namespace f4m_141dea4e0 {
-extern unsigned char DAT_14656bd50[];
+extern const hkClass DAT_14656bd50;   // hkbSetNodePropertyCommandClass
 
-void* FUN_141dea4e0()
+// src: PC_PDB_2019 0x141dea4e0
+const hkClass& hkbSetNodePropertyCommand::staticClass()
 {
     return DAT_14656bd50;
 }
-}   // namespace f4m_141dea4e0
 
 // @f4 0x141dea4f0
-namespace f4m_141dea4f0 {
-extern unsigned char DAT_14656bbd0[];
+extern const hkClass DAT_14656bbd0;   // hkbRebuildScriptsCommandClass
 
-void* FUN_141dea4f0()
+// src: PC_PDB_2019 0x141dea4f0
+const hkClass& hkbRebuildScriptsCommand::staticClass()
 {
     return DAT_14656bbd0;
 }
-}   // namespace f4m_141dea4f0
 
 // @f4 0x141dea500
-namespace f4m_141dea500 {
-extern unsigned char DAT_14656b6d0[];
+extern const hkClass DAT_14656b6d0;   // hkbCameraVariablesChangedCommandClass
 
-void* FUN_141dea500()
+// src: PC_PDB_2019 0x141dea500
+const hkClass& hkbCameraVariablesChangedCommand::staticClass()
 {
     return DAT_14656b6d0;
 }
-}   // namespace f4m_141dea500
 
 // @f4 0x141dea510
-namespace f4m_141dea510 {
-extern unsigned char DAT_14656b400[];
+extern const hkClass DAT_14656b400;   // hkbAiControlPathToCommandClass
 
-void* FUN_141dea510()
+// src: PC_PDB_2019 0x141dea510
+const hkClass& hkbAiControlPathToCommand::staticClass()
 {
     return DAT_14656b400;
 }
-}   // namespace f4m_141dea510
 
 // @f4 0x141dea520
-namespace f4m_141dea520 {
-extern unsigned char DAT_14656b380[];
+extern const hkClass DAT_14656b380;   // hkbAiControlCancelPathCommandClass
 
-void* FUN_141dea520()
+// src: PC_PDB_2019 0x141dea520
+const hkClass& hkbAiControlCancelPathCommand::staticClass()
 {
     return DAT_14656b380;
 }
-}   // namespace f4m_141dea520
 
 // @f4 0x141dea530
-namespace f4m_141dea530 {
-extern unsigned char DAT_14656bfd0[];
+extern const hkClass DAT_14656bfd0;   // hkbToolNodeTypeClass
 
-void* FUN_141dea530()
+// src: PC_PDB_2019 0x141dea530
+const hkClass& hkbToolNodeType::staticClass()
 {
     return DAT_14656bfd0;
 }
-}   // namespace f4m_141dea530
 
 // @f4 0x141dea540
-namespace f4m_141dea540 {
-extern unsigned char DAT_14656b750[];
+extern const hkClass DAT_14656b750;   // hkbCharacterAddedInfoClass
 
-void* FUN_141dea540()
+// src: PC_PDB_2019 0x141dea540
+const hkClass& hkbCharacterAddedInfo::staticClass()
 {
     return DAT_14656b750;
 }
-}   // namespace f4m_141dea540
 
 // @f4 0x141dea550
-namespace f4m_141dea550 {
-extern unsigned char DAT_14656b850[];
+extern const hkClass DAT_14656b850;   // hkbCharacterInfoClass
 
-void* FUN_141dea550()
+// src: PC_PDB_2019 0x141dea550
+const hkClass& hkbCharacterInfo::staticClass()
 {
     return DAT_14656b850;
 }
-}   // namespace f4m_141dea550
 
 // @f4 0x141dea560
-namespace f4m_141dea560 {
-extern unsigned char DAT_14656b9d0[];
+extern const hkClass DAT_14656b9d0;   // hkbCharacterSteppedInfoClass
 
-void* FUN_141dea560()
+// src: PC_PDB_2019 0x141dea560
+const hkClass& hkbCharacterSteppedInfo::staticClass()
 {
     return DAT_14656b9d0;
 }
-}   // namespace f4m_141dea560
 
 // @f4 0x141dea570
-namespace f4m_141dea570 {
-extern unsigned char DAT_14656b950[];
+extern const hkClass DAT_14656b950;   // hkbCharacterSkinInfoClass
 
-void* FUN_141dea570()
+// src: PC_PDB_2019 0x141dea570
+const hkClass& hkbCharacterSkinInfo::staticClass()
 {
     return DAT_14656b950;
 }
-}   // namespace f4m_141dea570
 
 // @f4 0x141dea580
-namespace f4m_141dea580 {
-extern unsigned char DAT_14656b650[];
+extern const hkClass DAT_14656b650;   // hkbBehaviorInfoClass
 
-void* FUN_141dea580()
+// src: PC_PDB_2019 0x141dea580
+const hkClass& hkbBehaviorInfo::staticClass()
 {
     return DAT_14656b650;
 }
-}   // namespace f4m_141dea580
 
 // @f4 0x141dea590
-namespace f4m_141dea590 {
-extern unsigned char DAT_14656b600[];
+extern const hkClass DAT_14656b600;   // hkbBehaviorInfoIdToNamePairClass
 
-void* FUN_141dea590()
+// src: PC_PDB_2019 0x141dea590
+const hkClass& hkbBehaviorInfo::IdToNamePair::staticClass()
 {
     return DAT_14656b600;
 }
-}   // namespace f4m_141dea590
 
 // @f4 0x141dea5a0
-namespace f4m_141dea5a0 {
-extern unsigned char DAT_14656b500[];
+extern const hkClass DAT_14656b500;   // hkbBehaviorEventsInfoClass
 
-void* FUN_141dea5a0()
+// src: PC_PDB_2019 0x141dea5a0
+const hkClass& hkbBehaviorEventsInfo::staticClass()
 {
     return DAT_14656b500;
 }
-}   // namespace f4m_141dea5a0
 
 // @f4 0x141dea5b0
-namespace f4m_141dea5b0 {
-extern unsigned char DAT_14656ba50[];
+extern const hkClass DAT_14656ba50;   // hkbEventRaisedInfoClass
 
-void* FUN_141dea5b0()
+// src: PC_PDB_2019 0x141dea5b0
+const hkClass& hkbEventRaisedInfo::staticClass()
 {
     return DAT_14656ba50;
 }
-}   // namespace f4m_141dea5b0
 
 // @f4 0x141dea5c0
-namespace f4m_141dea5c0 {
-extern unsigned char DAT_14656bf50[];
+extern const hkClass DAT_14656bf50;   // hkbSimulationStateInfoClass
 
-void* FUN_141dea5c0()
+// src: PC_PDB_2019 0x141dea5c0
+const hkClass& hkbSimulationStateInfo::staticClass()
 {
     return DAT_14656bf50;
 }
-}   // namespace f4m_141dea5c0
 
 // @f4 0x141dea5d0
-namespace f4m_141dea5d0 {
-extern unsigned char DAT_14656bad0[];
+extern const hkClass DAT_14656bad0;   // hkbLinkedSymbolInfoClass
 
-void* FUN_141dea5d0()
+// src: PC_PDB_2019 0x141dea5d0
+const hkClass& hkbLinkedSymbolInfo::staticClass()
 {
     return DAT_14656bad0;
 }
-}   // namespace f4m_141dea5d0
 
 // @f4 0x141dea5e0
-namespace f4m_141dea5e0 {
-extern unsigned char DAT_14656b480[];
+extern const hkClass DAT_14656b480;   // hkbAuxiliaryNodeInfoClass
 
-void* FUN_141dea5e0()
+// src: PC_PDB_2019 0x141dea5e0
+const hkClass& hkbAuxiliaryNodeInfo::staticClass()
 {
     return DAT_14656b480;
 }
-}   // namespace f4m_141dea5e0
 
 // @f4 0x141dea5f0
-namespace f4m_141dea5f0 {
-extern unsigned char DAT_14656b580[];
+extern const hkClass DAT_14656b580;   // hkbBehaviorGraphInternalStateInfoClass
 
-void* FUN_141dea5f0()
+// src: PC_PDB_2019 0x141dea5f0
+const hkClass& hkbBehaviorGraphInternalStateInfo::staticClass()
 {
     return DAT_14656b580;
 }
-}   // namespace f4m_141dea5f0
 
 // @f4 0x141dea600
-namespace f4m_141dea600 {
-extern unsigned char DAT_14656b8d0[];
+extern const hkClass DAT_14656b8d0;   // hkbCharacterSelectedInfoClass
 
-void* FUN_141dea600()
+// src: PC_PDB_2019 0x141dea600
+const hkClass& hkbCharacterSelectedInfo::staticClass()
 {
     return DAT_14656b8d0;
 }
-}   // namespace f4m_141dea600
 
 // @f4 0x141dea610
 namespace f4m_141dea610 {

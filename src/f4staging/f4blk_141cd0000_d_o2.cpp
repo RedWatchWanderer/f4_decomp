@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BSBoneMap.h"
+#include "NiExtraData.h"
 
 // @f4 0x141cdd000
 namespace f4m_141cdd000 {
@@ -351,48 +353,32 @@ extern void* DAT_14609a098[];extern void* DAT_142e32178[];extern void* DAT_14384
 }   // namespace f4m_141cdd430
 
 // @f4 0x141cdd4f0
-namespace f4m_141cdd4f0 {
-void FUN_141b96400();
-
-void FUN_141cdd4f0(void)
+// src: PC_PDB_2019 0x141cdd4f0
+void BSBoneMap::LoadBinary(NiStream& arStream)
 {
-    FUN_141b96400();
-    return;
+    NiExtraData::LoadBinary(arStream);
 }
-}   // namespace f4m_141cdd4f0
 
 // @f4 0x141cdd500
-namespace f4m_141cdd500 {
-void FUN_141b96440();
-
-void FUN_141cdd500(void)
+// src: PC_PDB_2019 0x141cdd500
+void BSBoneMap::LinkObject(NiStream& arStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(arStream);
 }
-}   // namespace f4m_141cdd500
 
 // @f4 0x141cdd510
-namespace f4m_141cdd510 {
-void FUN_141b96450();
-
-void FUN_141cdd510(void)
+// src: PC_PDB_2019 0x141cdd510
+bool BSBoneMap::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141cdd510
 
 // @f4 0x141cdd520
-namespace f4m_141cdd520 {
-void FUN_141b964a0();
-
-void FUN_141cdd520(void)
+// src: PC_PDB_2019 0x141cdd520
+void BSBoneMap::SaveBinary(NiStream& arStream)
 {
-    FUN_141b964a0();
-    return;
+    NiExtraData::SaveBinary(arStream);
 }
-}   // namespace f4m_141cdd520
 
 // @f4 0x141cdd530
 namespace f4m_141cdd530 {

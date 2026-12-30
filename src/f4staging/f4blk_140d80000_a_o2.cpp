@@ -393,12 +393,26 @@ bool Owner::FUN_140d8a630()
 
 // @f4 0x140d8a650
 namespace f4m_140d8a650 {
-uint32_t FUN_14040cf00(void*, void*);
+class Actor;
+enum COMMAND_REFUSAL_TYPE { COMMAND_REFUSAL_NONE, COMMAND_REFUSAL_ANY, COMMAND_REFUSAL_IMPOSSIBLE, COMMAND_REFUSAL_MORAL, COMMAND_REFUSAL_COUNT };
 
-bool FUN_140d8a650(void* object, void* object2)
+class TESObjectREFR
 {
-    if (object2 != 0) {
-        if (FUN_14040cf00(object2, object) != 0) {
+public:
+    COMMAND_REFUSAL_TYPE CalculateWouldDoFavor(Actor* apActor);
+};
+
+class Actor
+{
+public:
+    bool WouldDoPlayerAFavor(TESObjectREFR* apRef);
+};
+
+// src: PC_PDB_2019 0x140d8a650
+bool Actor::WouldDoPlayerAFavor(TESObjectREFR* apRef)
+{
+    if (apRef != NULL) {
+        if (apRef->CalculateWouldDoFavor(this) != COMMAND_REFUSAL_NONE) {
             return false;
         }
     }

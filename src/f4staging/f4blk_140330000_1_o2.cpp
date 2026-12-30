@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESObjectARMO.h"
 
 // @f4 0x140331110
 namespace f4m_140331110 {
@@ -91,20 +92,11 @@ void FUN_140331160(Object* self, Stream* stream)
 }   // namespace f4m_140331160
 
 // @f4 0x140331230
-namespace f4m_140331230 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-};
-
-void* FUN_140331230(UnkObject* self) {
-    return self->unk28;
+// src: PC_PDB_2019 0x140331230
+BGSKeywordForm* TESObjectARMO::InstanceData::GetKeywordData() const
+{
+    return pKeywords;
 }
-}   // namespace f4m_140331230
 
 // @f4 0x140331240
 namespace f4m_140331240 {
@@ -166,19 +158,11 @@ void FUN_1403312b0(Container_1403312b0* container) {
 }   // namespace f4m_1403312b0
 
 // @f4 0x1403312e0
-namespace f4m_1403312e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-void* FUN_1403312e0(UnkObject* self) {
-    return self->unk20;
+// src: PC_PDB_2019 0x1403312e0
+BGSBlockBashData* TESObjectARMO::InstanceData::GetBlockBashData() const
+{
+    return pBlockBashData;
 }
-}   // namespace f4m_1403312e0
 
 // @f4 0x1403312f0
 namespace f4m_1403312f0 {
@@ -228,17 +212,11 @@ void ClearArmorInstanceExtra(void *instance) {
 }   // namespace f4m_140331360
 
 // @f4 0x140331390
-namespace f4m_140331390 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-void* FUN_140331390(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x140331390
+BSTArray<EnchantmentItem*,BSTArrayHeapAllocator>* TESObjectARMO::InstanceData::GetEnchantmentArray() const
+{
+    return pEnchantments;
 }
-}   // namespace f4m_140331390
 
 // @f4 0x1403313a0
 namespace f4m_1403313a0 {
@@ -322,18 +300,11 @@ extern "C" void FUN_140331430(FUN_140331430_Struct* self)
 }   // namespace f4m_140331430
 
 // @f4 0x1403314d0
-namespace f4m_1403314d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void* FUN_1403314d0(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1403314d0
+BSTArray<BGSMaterialSwap*,BSTArrayHeapAllocator>* TESObjectARMO::InstanceData::GetMaterialSwapArray() const
+{
+    return pMaterialSwapA;
 }
-}   // namespace f4m_1403314d0
 
 // @f4 0x1403314e0
 namespace f4m_1403314e0 {
@@ -439,28 +410,18 @@ float Unknown140331610::FUN_140331610() const
 }   // namespace f4m_140331610
 
 // @f4 0x140331620
-namespace f4m_140331620 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140331620 {
-    uint8_t unknown0[72];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140331620(Owner_140331620* p) { return p->value; }
-}   // namespace f4m_140331620
+// src: PC_PDB_2019 0x140331620
+int TESObjectARMO::InstanceData::GetValue() const
+{
+    return uiValue;
+}
 
 // @f4 0x140331630
-namespace f4m_140331630 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140331630 {
-    uint8_t unknown0[76];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140331630(Owner_140331630* p) { return p->value; }
-}   // namespace f4m_140331630
+// src: PC_PDB_2019 0x140331630
+unsigned int TESObjectARMO::InstanceData::GetHealth() const
+{
+    return uiHealth;
+}
 
 // @f4 0x140331640
 namespace f4m_140331640 {

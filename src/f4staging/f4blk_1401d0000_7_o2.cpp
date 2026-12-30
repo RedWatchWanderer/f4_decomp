@@ -37,16 +37,19 @@ uint32_t FUN_1401d7210(const char* filename, SoundResource* resource)
 }   // namespace f4m_1401d7210
 
 // @f4 0x1401d7330
-namespace f4m_1401d7330 {
-// src: reasoned name
-
-extern unsigned char DAT_1436da0e8[];
-
-void* FUN_1401d7330()
-{
-    return DAT_1436da0e8;
+namespace LipSynchAnimDB {
+class LipAudioInterface;
 }
-}   // namespace f4m_1401d7330
+
+extern LipSynchAnimDB::LipAudioInterface DAT_1436da0e8;   // LipSynchAnimDB::AudioInterface
+
+namespace LipSynchAnimDB {
+// src: PC_PDB_2019 0x1401d7330
+LipAudioInterface* QLipAudioInterface()
+{
+    return &DAT_1436da0e8;
+}
+}
 
 // @f4 0x1401d7340
 namespace f4m_1401d7340 {

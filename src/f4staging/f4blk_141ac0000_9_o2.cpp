@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSAudioManager.h"
 
 // @f4 0x141ac9450
 namespace f4m_141ac9450 {
@@ -333,37 +334,37 @@ bool BSAudioManager::SyncedPlaybackManager::HandleStop(BSGameSound& arSound) {
 }   // namespace f4m_141ac95d0
 
 // @f4 0x141ac9a70
-namespace f4m_141ac9a70 {
-extern void* DAT_145b0d208;
+class BSAudioManager;
+extern BSAudioManager* DAT_145b0d208;   // _tManagerInstanceS
 
-void* FUN_141ac9a70()
+// src: PC_PDB_2019 0x141ac9a70
+BSAudioManager& BSAudioManager::QInstance()
 {
-    return DAT_145b0d208;
+    return *DAT_145b0d208;
 }
-}   // namespace f4m_141ac9a70
 
 // @f4 0x141ac9a80
-namespace f4m_141ac9a80 {
-extern void* DAT_145b0d210;
+extern BSAudio* DAT_145b0d210;   // _tPlatformInstanceS
 
-void* FUN_141ac9a80()
+// src: PC_PDB_2019 0x141ac9a80
+BSAudio& BSAudioManager::QPlatformInstance()
 {
-    return DAT_145b0d210;
+    return *DAT_145b0d210;
 }
-}   // namespace f4m_141ac9a80
 
 // @f4 0x141ac9a90
-namespace f4m_141ac9a90 {
-extern void* DAT_145b0d208;
-extern void* DAT_145b0d210;
+class BSAudioManager;
+extern BSAudioManager* DAT_145b0d208;   // _tManagerInstanceS
+extern BSAudio* DAT_145b0d210;   // _tPlatformInstanceS
 
-bool FUN_141ac9a90()
+// src: PC_PDB_2019 0x141ac9a90
+bool BSAudioManager::QInitialized()
 {
-    if (DAT_145b0d208 != 0) {
-        if (DAT_145b0d210 != 0) {
+    if (DAT_145b0d208 != NULL) {
+        if (DAT_145b0d210 != NULL) {
             return true;
         }
     }
     return false;
 }
-}   // namespace f4m_141ac9a90
+

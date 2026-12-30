@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "Script.h"
 
 // @f4 0x140505050
 namespace f4m_140505050 {
@@ -711,13 +712,13 @@ unsigned char FUN_140505930(unsigned __int64 auiArg0, unsigned __int64 auiArg1, 
 }   // namespace f4m_140505930
 
 // @f4 0x1405059c0
-namespace f4m_1405059c0 {
-// Always true (a trivial override).
-bool FUN_1405059c0()
+// src: PC_PDB_2019 0x1405059c0
+bool Script::ShowCharGenMenu(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405059c0
 
 // @f4 0x1405059d0
 namespace f4m_1405059d0 {

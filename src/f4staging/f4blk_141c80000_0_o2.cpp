@@ -4,6 +4,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPSysFieldModifier.h"
+#include "NiPSysModifier.h"
+#include "NiPSysModifierBoolCtlr.h"
+#include "NiPSysModifierCtlr.h"
 
 // @f4 0x141c800f0
 namespace f4m_141c800f0 {
@@ -456,15 +460,11 @@ void FUN_141c80410(Object* apThis, unsigned __int64 auiArg1)
 }   // namespace f4m_141c80410
 
 // @f4 0x141c80450
-namespace f4m_141c80450 {
-void FUN_141c64f10();
-
-void FUN_141c80450(void)
+// src: PC_PDB_2019 0x141c80450
+bool NiPSysFieldModifier::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64f10();
-    return;
+    return NiPSysModifier::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c80450
 
 // @f4 0x141c80460
 namespace f4m_141c80460 {
@@ -737,32 +737,45 @@ const NiRTTI* NiPSysFieldModifier::GetRTTI() const
 }   // namespace f4m_141c80800
 
 // @f4 0x141c80810
-namespace f4m_141c80810 {
-void FUN_141c647e0();
-
-void FUN_141c80810(void)
+// src: PC_PDB_2019 0x141c80810
+void NiPSysModifierBoolCtlr::CopyMembers(NiPSysModifierBoolCtlr* pkDest, NiCloningProcess& kCloning)
 {
-    FUN_141c647e0();
-    return;
+    NiPSysModifierCtlr::CopyMembers(pkDest, kCloning);
 }
-}   // namespace f4m_141c80810
 
 // @f4 0x141c80820
 namespace f4m_141c80820 {
-struct Stream
+class NiStream;
+
+class NiPSysModifierCtlr
 {
-    uint8_t streamState[0x200];
-    uint32_t version;
+public:
+    virtual ~NiPSysModifierCtlr();
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
 };
 
-void FUN_141c64820(void* record, Stream* stream);
-void FUN_141bb9fe0(Stream* stream);
-
-void FUN_141c80820(void* record, Stream* stream)
+class NiPSysModifierBoolCtlr : public NiPSysModifierCtlr
 {
-    FUN_141c64820(record, stream);
-    if (stream->version < 0x0a010068)
-        return FUN_141bb9fe0(stream);
+public:
+    virtual void LoadBinary(NiStream& kStream);   // slot 27 in the game
+};
+
+class NiStream
+{
+public:
+    virtual ~NiStream();
+    void ReadLinkID();
+
+    char pad08[0x1f8];
+    unsigned int m_uiNifFileVersion;   // 0x200
+};
+
+// src: PC_PDB_2019 0x141c80820
+void NiPSysModifierBoolCtlr::LoadBinary(NiStream& kStream)
+{
+    NiPSysModifierCtlr::LoadBinary(kStream);
+    if (kStream.m_uiNifFileVersion < 0x0a010068)
+        kStream.ReadLinkID();
 }
 }   // namespace f4m_141c80820
 
@@ -774,37 +787,25 @@ struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* FUN_141c3
 }   // namespace f4m_141c80860
 
 // @f4 0x141c80910
-namespace f4m_141c80910 {
-void FUN_141c64880();
-
-void FUN_141c80910(void)
+// src: PC_PDB_2019 0x141c80910
+bool NiPSysModifierBoolCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c64880();
-    return;
+    return NiPSysModifierCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c80910
 
 // @f4 0x141c80920
-namespace f4m_141c80920 {
-void FUN_141c64890();
-
-void FUN_141c80920(void)
+// src: PC_PDB_2019 0x141c80920
+void NiPSysModifierBoolCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c64890();
-    return;
+    NiPSysModifierCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c80920
 
 // @f4 0x141c80930
-namespace f4m_141c80930 {
-void FUN_141c648d0();
-
-void FUN_141c80930(void)
+// src: PC_PDB_2019 0x141c80930
+bool NiPSysModifierBoolCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c648d0();
-    return;
+    return NiPSysModifierCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c80930
 
 // @f4 0x141c80940
 namespace f4m_141c80940 {

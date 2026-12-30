@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BGSLoadGameBuffer.h"
+#include "CombatPathingGoalPolicyFindCover.h"
+#include "CombatPathingGoalPolicyInvestigateLocation.h"
 
 // @f4 0x14119b900
 namespace f4m_14119b900 {
@@ -473,26 +476,10 @@ void FUN_14119bf80(Object* object, Array* array)
 }   // namespace f4m_14119bf80
 
 // @f4 0x14119bfe0
-namespace f4m_14119bfe0 {
-struct Object;
-
-struct Member38_Object
+// src: PC_PDB_2019 0x14119bfe0
+void CombatPathingGoalPolicyInvestigateLocation::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x38];
-	Member38_Object k38;
-};
-
-void FUN_1410122c0();
-void FUN_140d06e20(unsigned __int64, void*, unsigned int, unsigned int);
-
-void FUN_14119bfe0(Object* apThis, unsigned __int64 auiArg1)
-{
-	FUN_1410122c0();
-	FUN_140d06e20(auiArg1, &apThis->k38, 4, 4);
+    CombatPathingGoalPolicyFindCover::LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&fLOSDistance, 4, 4);
 }
-}   // namespace f4m_14119bfe0
+

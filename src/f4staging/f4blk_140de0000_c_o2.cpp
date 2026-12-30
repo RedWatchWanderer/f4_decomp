@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "FleePackage.h"
+#include "TrespassPackage.h"
+#include "bhkCharacterControllerCinfo.h"
 
 // @f4 0x140dec030
 namespace f4m_140dec030 {
@@ -16,127 +19,25 @@ bool FUN_140dec030(const Actor*)
 }   // namespace f4m_140dec030
 
 // @f4 0x140dec040
-namespace f4m_140dec040 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x140dec040
+void bhkCharacterControllerCinfo::MarkFlag(unsigned int auiFlags)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-};
-void FUN_140dec040(UnknownRecord* record, int value)
-{
-    record->unk64 |= value;
+    uiFlags |= auiFlags;
 }
-}   // namespace f4m_140dec040
 
 // @f4 0x140dec050
-namespace f4m_140dec050 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x140dec050
+void FleePackage::ModFleeTimer(float aftime)
 {
-	char pad00[0xec];
-	float fec;
-};
-
-
-
-void FUN_140dec050(Object* apThis, float afArg1)
-{
-	apThis->fec = afArg1 + apThis->fec;
+    fFleeTimer = aftime + fFleeTimer;
 }
-}   // namespace f4m_140dec050
 
 // @f4 0x140dec070
-namespace f4m_140dec070 {
-struct Record_140dec070
+// src: PC_PDB_2019 0x140dec070
+void TrespassPackage::ModNumberActors(int aiNumber)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
-    int unk74;
-    int unk78;
-    int unk7c;
-    int unk80;
-    int unk84;
-    int unk88;
-    int unk8c;
-    int unk90;
-    int unk94;
-    int unk98;
-    int unk9c;
-    int unka0;
-    int unka4;
-    int unka8;
-    int unkac;
-    int unkb0;
-    int unkb4;
-    int unkb8;
-    int unkbc;
-    int unkc0;
-    int unkc4;
-    int unkc8;
-    int unkcc;
-    int unkd0;
-    int unkd4;
-    int unkd8;
-    int unkdc;
-    int unke0;
-};
-void FUN_140dec070(Record_140dec070* record, int value)
-{
-    record->unke0 += value;
+    iNumberActors += aiNumber;
 }
-}   // namespace f4m_140dec070
 
 // @f4 0x140dec080
 namespace f4m_140dec080 {

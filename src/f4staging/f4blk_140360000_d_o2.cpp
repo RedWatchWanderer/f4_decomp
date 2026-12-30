@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BGSCombinedCellGeometryDB_CDXInfoKey.h"
 
 // @f4 0x14036d0e0
 namespace f4m_14036d0e0 {
@@ -894,16 +895,13 @@ void* FUN_14036d340(UnkObject* self) {
 }   // namespace f4m_14036d340
 
 // @f4 0x14036d350
-namespace f4m_14036d350 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14036d350 {
-    uint8_t unknown0[8];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_14036d350(Owner_14036d350* p) { return p->value; }
-}   // namespace f4m_14036d350
+namespace BGSCombinedCellGeometryDB {
+// src: PC_PDB_2019 0x14036d350
+unsigned int CDXInfoKey::QFile() const
+{
+    return LowBits;
+}
+}
 
 // @f4 0x14036d360
 namespace f4m_14036d360 {

@@ -7,31 +7,37 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include <stdint.h>
+#include "bhkCharRigidBodyControllerCinfo.h"
+#include "hknpBSCharacterProxy.h"
+#include "hknpCharacterProxy.h"
+#include "hknpCharacterProxyInternals.h"
+#include "hknpCharacterProxyListener.h"
 
 // @f4 0x141dc9000
-namespace f4m_141dc9000 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141dc9000() {
+class hknpCharacterProxy;
+
+// src: PC_PDB_2019 0x141dc9000
+void hknpCharacterProxyListener::objectInteractionCallback(
+    hknpCharacterProxy* proxy, const hknpCharacterObjectInteractionEvent& input, hknpCharacterObjectInteractionResult& output)
+{
 }
-}   // namespace f4m_141dc9000
 
 // @f4 0x141dc9010
-namespace f4m_141dc9010 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141dc9010() {
+// src: PC_PDB_2019 0x141dc9010
+void hknpCharacterProxyListener::processConstraintsCallback(
+    const hknpCharacterProxy* proxy, hkArray<hknpCharacterProxy::Contact,hkContainerHeapAllocator> const& manifold,
+    hkSimplexSolverInput& input)
+{
 }
-}   // namespace f4m_141dc9010
 
 // @f4 0x141dc9020
-namespace f4m_141dc9020 {
-void FUN_141dc9020(int64_t argument1)
+// src: PC_PDB_2019 0x141dc9020
+void hknpBSCharacterProxy::removeWorldSubscriptions()
 {
-  if ((*(int64_t *)(argument1 + 0x38) != 0) && (*(char *)(argument1 + 0x138) != '\0')) {
-    *(uint8_t *)(argument1 + 0x138) = 0;
-  }
-  return;
+    if ((m_world != NULL) && (m_subscribedToWorld != '\0')) {
+      m_subscribedToWorld = false;
+    }
 }
-}   // namespace f4m_141dc9020
 
 // @f4 0x141dc9040
 namespace f4m_141dc9040 {
@@ -102,90 +108,11 @@ void FUN_141dc9070(Quat_141dc9070* out, const Quat_141dc9070* in)
 }   // namespace f4m_141dc9070
 
 // @f4 0x141dc90a0
-namespace f4m_141dc90a0 {
-struct Record_141dc90a0
+// src: PC_PDB_2019 0x141dc90a0
+void hknpBSCharacterProxy::setMaxCastIterations(int aiMaxCastIterations)
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
-    int unk74;
-    int unk78;
-    int unk7c;
-    int unk80;
-    int unk84;
-    int unk88;
-    int unk8c;
-    int unk90;
-    int unk94;
-    int unk98;
-    int unk9c;
-    int unka0;
-    int unka4;
-    int unka8;
-    int unkac;
-    int unkb0;
-    int unkb4;
-    int unkb8;
-    int unkbc;
-    int unkc0;
-    int unkc4;
-    int unkc8;
-    int unkcc;
-    int unkd0;
-    int unkd4;
-    int unkd8;
-    int unkdc;
-    int unke0;
-    int unke4;
-    int unke8;
-    int unkec;
-    int unkf0;
-    int unkf4;
-    int unkf8;
-    int unkfc;
-    int unk100;
-    int unk104;
-    int unk108;
-    int unk10c;
-    int unk110;
-    int unk114;
-    int unk118;
-    int unk11c;
-    int unk120;
-    int unk124;
-    int unk128;
-};
-void FUN_141dc90a0(Record_141dc90a0* record, int value)
-{
-    record->unk128 = value;
+    m_maxCastIterations = aiMaxCastIterations;
 }
-}   // namespace f4m_141dc90a0
 
 // @f4 0x141dc90b0
 namespace f4m_141dc90b0 {
@@ -321,11 +248,12 @@ void FUN_141dc9100(Object* apArg1, void* apArg2)
 }   // namespace f4m_141dc9100
 
 // @f4 0x141dc91a0
-namespace f4m_141dc91a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141dc91a0() {
+class hknpCharacterProxy;
+
+// src: PC_PDB_2019 0x141dc91a0
+void hknpCharacterProxyListener::shapeChangedCallback(const hknpCharacterProxy* proxy)
+{
 }
-}   // namespace f4m_141dc91a0
 
 // @f4 0x141dc91b0
 namespace f4m_141dc91b0 {
@@ -739,49 +667,47 @@ void FUN_141dc9270() {
 }   // namespace f4m_141dc9270
 
 // @f4 0x141dc9280
-namespace f4m_141dc9280 {
-// FUN_141dc9280: passes its argument to FUN_141a6e260 and that result on to FUN_141a8ae50.
-// src: reasoned (name unknown)
-void* FUN_141a6e260(void* a_value);
-void FUN_141a8ae50(void* a_value);
-
-void FUN_141dc9280(void* a_value)
+// src: PC_PDB_2019 0x141dc9280
+void hknpBSCharacterProxy::validateManifold()
 {
-    FUN_141a8ae50(FUN_141a6e260(a_value));
+    hknpCharacterProxy::getInternals(this)->validateManifold();
 }
-}   // namespace f4m_141dc9280
 
 // @f4 0x141dc92b0
-namespace f4m_141dc92b0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc92b0()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc92b0
+void KillSDM()
 {
 }
-}   // namespace f4m_141dc92b0
+}
 
 // @f4 0x141dc92c0
-namespace f4m_141dc92c0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc92c0()
+class bhkWorld;
+
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc92c0
+void AddWorld(bhkWorld& arWorld)
 {
 }
-}   // namespace f4m_141dc92c0
+}
 
 // @f4 0x141dc92d0
-namespace f4m_141dc92d0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc92d0()
+class bhkWorld;
+
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc92d0
+void RemoveWorld(bhkWorld& arWorld)
 {
 }
-}   // namespace f4m_141dc92d0
+}
 
 // @f4 0x141dc92e0
-namespace f4m_141dc92e0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc92e0()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc92e0
+void Step()
 {
 }
-}   // namespace f4m_141dc92e0
+}
 
 // @f4 0x141dc92f0
 namespace f4m_141dc92f0 {
@@ -795,96 +721,114 @@ void FUN_141dc92f0()
 }   // namespace f4m_141dc92f0
 
 // @f4 0x141dc9320
-namespace f4m_141dc9320 {
-// Does nothing (an empty override or callback).
-void FUN_141dc9320()
+class hkVector4f;
+
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9320
+void UpdateCamera(
+    const hkVector4f& arhkvFrom, const hkVector4f& arhkvTo, const hkVector4f& arhkvUp, float afNearPlane, float afFarPlane,
+    float afFov, const char* apName)
 {
 }
-}   // namespace f4m_141dc9320
+}
 
 // @f4 0x141dc9330
-namespace f4m_141dc9330 {
-// Does nothing (an empty override or callback).
-void FUN_141dc9330()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9330
+void CaptureMovie(const char* apFilename, unsigned int auiCaptureTimeSec)
 {
 }
-}   // namespace f4m_141dc9330
+}
 
 // @f4 0x141dc9340
-namespace f4m_141dc9340 {
-// Does nothing (an empty override or callback).
-void FUN_141dc9340()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9340
+void EndCurrentCapture()
 {
 }
-}   // namespace f4m_141dc9340
+}
 
 // @f4 0x141dc9350
-namespace f4m_141dc9350 {
-// Does nothing (an empty override or callback).
-void FUN_141dc9350()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9350
+void SetPortNumber(int aiPort)
 {
 }
-}   // namespace f4m_141dc9350
+}
 
 // @f4 0x141dc9360
-namespace f4m_141dc9360 {
-// Always returns -1.
-int32_t FUN_141dc9360()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9360
+int QPortNumber()
 {
     return -1;
 }
-}   // namespace f4m_141dc9360
+}
 
 // @f4 0x141dc9370
-namespace f4m_141dc9370 {
-extern void* DAT_146565420;
-
-void FUN_141dc9370(void* rcx)
-{
-    DAT_146565420 = rcx;
+namespace bhkVisualDebugger {
+class ColorQueryI;
 }
-}   // namespace f4m_141dc9370
+
+extern bhkVisualDebugger::ColorQueryI* DAT_146565420;   // pColorQuery
+
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9370
+void SetColorQuery(ColorQueryI* apColorQuery)
+{
+    DAT_146565420 = apColorQuery;
+}
+}
 
 // @f4 0x141dc9380
-namespace f4m_141dc9380 {
-// Always false (a trivial override).
-bool FUN_141dc9380()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9380
+bool QIsActive()
 {
     return false;
 }
-}   // namespace f4m_141dc9380
+}
 
 // @f4 0x141dc9390
-namespace f4m_141dc9390 {
-// Always false (a trivial override).
-bool FUN_141dc9390()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9390
+bool QShowDisabledAsserts()
 {
     return false;
 }
-}   // namespace f4m_141dc9390
+}
 
 // @f4 0x141dc93a0
-namespace f4m_141dc93a0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc93a0()
+class hkQsTransformf;
+class hkbCharacter;
+
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc93a0
+void DrawFootIKGeometry(hkbCharacter& arCharacter, const hkQsTransformf& arGameWorldFromModel)
 {
 }
-}   // namespace f4m_141dc93a0
+}
 
 // @f4 0x141dc93b0
-namespace f4m_141dc93b0 {
-void FUN_141dc93b0()
+class NiNode;
+class bhkWorld;
+
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc93b0
+void SetDebugDisplayNode(NiNode* apNode, const bhkWorld* apDisplayWorld)
 {
 }
-}   // namespace f4m_141dc93b0
+}
 
 // @f4 0x141dc93c0
-namespace f4m_141dc93c0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc93c0()
+class bhkWorld;
+
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc93c0
+void UpdateDebugDisplay(const bhkWorld* apDisplayWorld)
 {
 }
-}   // namespace f4m_141dc93c0
+}
 
 // @f4 0x141dc93d0
 namespace f4m_141dc93d0 {
@@ -895,28 +839,28 @@ void FUN_141dc93d0()
 }   // namespace f4m_141dc93d0
 
 // @f4 0x141dc93e0
-namespace f4m_141dc93e0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc93e0()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc93e0
+void ToggleLocalProcess(int aiProcessTag)
 {
 }
-}   // namespace f4m_141dc93e0
+}
 
 // @f4 0x141dc93f0
-namespace f4m_141dc93f0 {
-// Does nothing (an empty override or callback).
-void FUN_141dc93f0()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc93f0
+void AddThread()
 {
 }
-}   // namespace f4m_141dc93f0
+}
 
 // @f4 0x141dc9400
-namespace f4m_141dc9400 {
-// Does nothing (an empty override or callback).
-void FUN_141dc9400()
+namespace bhkVisualDebugger {
+// src: PC_PDB_2019 0x141dc9400
+void RemoveThread()
 {
 }
-}   // namespace f4m_141dc9400
+}
 
 // @f4 0x141dc9410
 namespace f4m_141dc9410 {
@@ -1103,32 +1047,24 @@ void FUN_141dc9950(Object* apThis)
 }   // namespace f4m_141dc9950
 
 // @f4 0x141dc9980
-namespace f4m_141dc9980 {
-// Always returns zero.
-float FUN_141dc9980()
+// src: PC_PDB_2019 0x141dc9980
+float bhkCharRigidBodyControllerCinfo::GetKeepDistanceImpl() const
 {
     return 0.0f;
 }
-}   // namespace f4m_141dc9980
 
 // @f4 0x141dc9990
-namespace f4m_141dc9990 {
-// Always returns zero.
-float FUN_141dc9990()
+// src: PC_PDB_2019 0x141dc9990
+float bhkCharRigidBodyControllerCinfo::GetContactAngleSensitivityImpl() const
 {
     return 0.0f;
 }
-}   // namespace f4m_141dc9990
 
 // @f4 0x141dc99a0
-namespace f4m_141dc99a0 {
-class bhkCharRigidBodyControllerCinfo;
-
-// src: RTTI (slot 5 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141dc99a0(bhkCharRigidBodyControllerCinfo* object)
+// src: PC_PDB_2019 0x141dc99a0
+void bhkCharRigidBodyControllerCinfo::SetContactAngleSensitivityImpl(float)
 {
 }
-}   // namespace f4m_141dc99a0
 
 // @f4 0x141dc99b0
 namespace f4m_141dc99b0 {
@@ -1155,14 +1091,13 @@ void FUN_141dc99d0(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
 }   // namespace f4m_141dc99d0
 
 // @f4 0x141dc99f0
-namespace f4m_141dc99f0 {
-extern float DAT_142c48d60;
+extern float DAT_142c48d60;   // 1.0f
 
-float FUN_141dc99f0()
+// src: PC_PDB_2019 0x141dc99f0
+float bhkCharRigidBodyControllerCinfo::GetStepHeightMultiplier() const
 {
     return DAT_142c48d60;
 }
-}   // namespace f4m_141dc99f0
 
 // @f4 0x141dc9a00
 namespace f4m_141dc9a00 {

@@ -320,22 +320,52 @@ extern "C" void FUN_1417103f0()
 
 // @f4 0x141710430
 namespace f4m_141710430 {
-void* FUN_141627da0(void* object);
-void FUN_14161c1b0(void* destination, void* source, void* object);
+class BShkbAnimationGraph;
+class hkbContext;
 
-struct FlagsHolder
+class hkbNode
 {
-    uint8_t unknown000[0x30];
-    uint8_t unknown030;
+public:
+    virtual ~hkbNode();
+
+    char pad08[0x28];
+    unsigned __int64 m_userData;   // 0x30
 };
 
-void FUN_141710430(void* destination, void* source, FlagsHolder* object)
+class hkbGenerator : public hkbNode
 {
-    if ((object->unknown030 & 4) > 0)
+};
+
+class hkbStateMachine : public hkbGenerator
+{
+};
+
+class BShkbAnimationGraph
+{
+public:
+    void PushSpeedContour(const hkbContext& arContextC, const hkbStateMachine& arStateMachineC);
+};
+
+class BSStateMachineCallbackSingleton
+{
+public:
+    virtual ~BSStateMachineCallbackSingleton();
+private:
+    virtual void OnActivateImpl(const hkbContext& arContextC, const hkbStateMachine& arStateMachineC);   // slot 1 in the game
+};
+
+namespace BShkbAnimationGraphHelpers {
+BShkbAnimationGraph* GetGraphFromContext(const hkbContext& arContext);
+}
+
+// src: PC_PDB_2019 0x141710430
+void BSStateMachineCallbackSingleton::OnActivateImpl(const hkbContext& arContextC, const hkbStateMachine& arStateMachineC)
+{
+    if ((arStateMachineC.m_userData & 4) > 0)
     {
-        void* found = FUN_141627da0(source);
+        BShkbAnimationGraph* found = BShkbAnimationGraphHelpers::GetGraphFromContext(arContextC);
         if (found)
-            FUN_14161c1b0(found, source, object);
+            found->PushSpeedContour(arContextC, arStateMachineC);
     }
 }
 }   // namespace f4m_141710430

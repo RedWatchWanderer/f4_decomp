@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BGSStoryManagerNodeBase.h"
 
 // @f4 0x1407f0040
 namespace f4m_1407f0040 {
@@ -869,23 +870,11 @@ void* FUN_1407f0cc0(void* object)
 }   // namespace f4m_1407f0cc0
 
 // @f4 0x1407f0cd0
-namespace f4m_1407f0cd0 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+// src: PC_PDB_2019 0x1407f0cd0
+BGSStoryManagerBranchNode* BGSStoryManagerNodeBase::QParent() const
 {
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
-};
-
-uint64_t FUN_1407f0cd0(Word28Holder* object)
-{
-    return object->unk28;
+    return pParent;
 }
-}   // namespace f4m_1407f0cd0
 
 // @f4 0x1407f0ce0
 namespace f4m_1407f0ce0 {

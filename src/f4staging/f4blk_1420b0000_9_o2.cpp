@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MethodInfo.h"
+#include "Scaleform_GFx_AS3_WeakProxy.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
+#include "Scaleform_GFx_AvmSpriteBase.h"
 
 // @f4 0x1420b9090
 namespace f4m_1420b9090 {
@@ -549,13 +553,15 @@ bool FUN_1420b9380(SubObject_1420b9380* sub)
 }   // namespace f4m_1420b9380
 
 // @f4 0x1420b93d0
-namespace f4m_1420b93d0 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool FUN_1420b93d0()
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420b93d0
+bool AvmSpriteBase::MustBeInPlaylist() const
 {
     return false;
 }
-}   // namespace f4m_1420b93d0
+}
+}
 
 // @f4 0x1420b93e0
 namespace f4m_1420b93e0 {
@@ -569,34 +575,49 @@ bool FUN_1420b93e0(const unsigned char* flags)
 }   // namespace f4m_1420b93e0
 
 // @f4 0x1420b93f0
-namespace f4m_1420b93f0 {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
 // src: PC_PDB_2019 0x1420b93f0
-bool FUN_1420b93f0(unsigned char flags)
+bool MethodInfo::NeedArguments(unsigned char flags)
 {
     return (flags & 1) != 0;
 }
-}   // namespace f4m_1420b93f0
+}
+}
+}
+}
 
 // @f4 0x1420b9400
-namespace f4m_1420b9400 {
-struct Flags_1420b9400
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+// src: PC_PDB_2019 0x1420b9400
+bool MethodInfo::NeedRest() const
 {
-    uint8_t flags;                  
-};
-
-uint32_t FUN_1420b9400(const Flags_1420b9400* self)
-{
-    return (self->flags >> 2) & 1;
+    return (Flags >> 2) & 1;
 }
-}   // namespace f4m_1420b9400
+}
+}
+}
+}
 
 // @f4 0x1420b9410
-namespace f4m_1420b9410 {
-uint32_t FUN_1420b9410(uint8_t value)
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Abc {
+// src: PC_PDB_2019 0x1420b9410
+bool MethodInfo::NeedRest(unsigned char flags)
 {
-    return (value >> 2) & 1;
+    return (flags >> 2) & 1;
 }
-}   // namespace f4m_1420b9410
+}
+}
+}
+}
 
 // @f4 0x1420b9420
 namespace f4m_1420b9420 {
@@ -906,11 +927,14 @@ StringDataPtr* Tokenizer_1420b95d0::NextToken() {
 }   // namespace f4m_1420b95d0
 
 // @f4 0x1420b9640
-namespace f4m_1420b9640 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420b9640() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420b9640
+void ASMovieRootBase::NotifyAccelerometerEvent(const EventId* id, int evtIdAvv)
+{
 }
-}   // namespace f4m_1420b9640
+}
+}
 
 // @f4 0x1420b9650
 namespace f4m_1420b9650 {
@@ -1089,11 +1113,14 @@ void FUN_1420b9800(Object* apArg1, void* apArg2)
 }   // namespace f4m_1420b9800
 
 // @f4 0x1420b9850
-namespace f4m_1420b9850 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420b9850() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420b9850
+void ASMovieRootBase::NotifyGamePadAnalogEvent(const EventId* id)
+{
 }
-}   // namespace f4m_1420b9850
+}
+}
 
 // @f4 0x1420b9860
 namespace f4m_1420b9860 {
@@ -1191,11 +1218,14 @@ void FUN_1420b9860(Object* apArg1)
 }   // namespace f4m_1420b9860
 
 // @f4 0x1420b9880
-namespace f4m_1420b9880 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420b9880() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420b9880
+void ASMovieRootBase::NotifyGeolocationEvent(const EventId* id, int evtIdAvv)
+{
 }
-}   // namespace f4m_1420b9880
+}
+}
 
 // @f4 0x1420b9890
 namespace f4m_1420b9890 {
@@ -1306,21 +1336,17 @@ void FUN_1420b9970() {
 }   // namespace f4m_1420b9970
 
 // @f4 0x1420b9980
-namespace f4m_1420b9980 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+// src: PC_PDB_2019 0x1420b9980
+void WeakProxy::NotifyObjectDied()
 {
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-};
-
-
-void FUN_1420b9980(Object* apArg1)
-{
-    apArg1->m8 = 0;
+    pObject = NULL;
 }
-}   // namespace f4m_1420b9980
+}
+}
+}
 
 // @f4 0x1420b9990
 namespace f4m_1420b9990 {
@@ -1547,11 +1573,14 @@ void FUN_1420b9a20(Object* apArg1)
 }   // namespace f4m_1420b9a20
 
 // @f4 0x1420b9a30
-namespace f4m_1420b9a30 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420b9a30() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420b9a30
+void ASMovieRootBase::NotifyStatusEvent(const EventId* id)
+{
 }
-}   // namespace f4m_1420b9a30
+}
+}
 
 // @f4 0x1420b9c20
 namespace f4m_1420b9c20 {
@@ -1699,18 +1728,24 @@ void Value::ObjectInterface::ObjectRelease(Value* val, void* pobj)
 }   // namespace f4m_1420b9c80
 
 // @f4 0x1420b9ce0
-namespace f4m_1420b9ce0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420b9ce0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420b9ce0
+void ASMovieRootBase::OnAccelerometerEvent(const AccelerometerEvent&)
+{
 }
-}   // namespace f4m_1420b9ce0
+}
+}
 
 // @f4 0x1420b9fd0
-namespace f4m_1420b9fd0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1420b9fd0() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420b9fd0
+void ASMovieRootBase::OnAppLifecycleEvent(const AppLifecycleEvent&)
+{
 }
-}   // namespace f4m_1420b9fd0
+}
+}
 
 // @f4 0x1420b9fe0
 namespace f4m_1420b9fe0 {

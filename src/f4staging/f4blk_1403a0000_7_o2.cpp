@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include <intrin.h>
+#include "TESObjectLAND.h"
 
 // @f4 0x1403a7000
 namespace f4m_1403a7000 {
@@ -406,9 +407,8 @@ TESObjectLAND::LoadedLandData::LoadedLandData() : unk6560(0), unk6568(0)
 }   // namespace f4m_1403a7d70
 
 // @f4 0x1403a7ff0
-namespace f4m_1403a7ff0 {
-// Does nothing (an empty override or callback).
-void FUN_1403a7ff0()
+// src: PC_PDB_2019 0x1403a7ff0
+void TESObjectLAND::RemoveFromLandShaderBuffers(TESObjectLAND* apLand)
 {
 }
-}   // namespace f4m_1403a7ff0
+

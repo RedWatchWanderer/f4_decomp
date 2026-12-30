@@ -5,45 +5,17 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "AlarmPackage.h"
+#include "Crime.h"
+#include "TESForm.h"
+#include "TESPackage.h"
 
 // @f4 0x140f51020
-namespace f4m_140f51020 {
-struct UnknownRecord
+// src: PC_PDB_2019 0x140f51020
+unsigned int Crime::CalculateValueofStolenItem() const
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-    int unk6c;
-};
-int FUN_140f51020(const UnknownRecord* record)
-{
-    return record->unk6c;
+    return iValue;
 }
-}   // namespace f4m_140f51020
 
 // @f4 0x140f51030
 namespace f4m_140f51030 {
@@ -553,15 +525,11 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace f4m_140f51580
 
 // @f4 0x140f516d0
-namespace f4m_140f516d0 {
-void FUN_140152b90();
-
-void FUN_140f516d0(void)
+// src: PC_PDB_2019 0x140f516d0
+void AlarmPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    FUN_140152b90();
-    return;
+    TESForm::InitLoadGame(apLoadGameBuffer);
 }
-}   // namespace f4m_140f516d0
 
 // @f4 0x140f516e0
 namespace f4m_140f516e0 {

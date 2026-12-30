@@ -2,6 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPSysEmitter.h"
+#include "NiPSysEmitterCtlrData.h"
+#include "NiPSysEmitterDeclinationCtlr.h"
+#include "NiPSysEmitterDeclinationVarCtlr.h"
+#include "NiPSysEmitterInitialRadiusCtlr.h"
+#include "NiPSysEmitterLifeSpanCtlr.h"
+#include "NiPSysModifierFloatCtlr.h"
 
 // @f4 0x141c70050
 namespace f4m_141c70050 {
@@ -41,16 +48,15 @@ Object* FUN_141c70050(Object* apThis)
 }   // namespace f4m_141c70050
 
 // @f4 0x141c700a0
-namespace f4m_141c700a0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6fe70();
+class NiObject;
 
-void FUN_141c700a0(void)
+namespace CreateNS_NiPSysEmitterCtlrData {
+// src: PC_PDB_2019 0x141c700a0
+NiObject* Create()
 {
-    FUN_141c6fe70();
-    return;
+    return NiPSysEmitterCtlrData::CreateObject();
 }
-}   // namespace f4m_141c700a0
+}
 
 // @f4 0x141c700b0
 namespace f4m_141c700b0 {
@@ -237,26 +243,18 @@ NiObject* FUN_141c70290(NiPSysEmitterDeclinationCtlr* self, NiCloningProcess* cl
 }   // namespace f4m_141c70290
 
 // @f4 0x141c70370
-namespace f4m_141c70370 {
-void FUN_141c7fed0();
-
-void FUN_141c70370(void)
+// src: PC_PDB_2019 0x141c70370
+void NiPSysEmitterDeclinationCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c70370
 
 // @f4 0x141c70380
-namespace f4m_141c70380 {
-void FUN_141c7ff10();
-
-void FUN_141c70380(void)
+// src: PC_PDB_2019 0x141c70380
+void NiPSysEmitterDeclinationCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c70380
 
 // @f4 0x141c70390
 namespace f4m_141c70390 {
@@ -284,26 +282,18 @@ bool NiPSysEmitterDeclinationCtlr::RegisterStreamables(NiStream& kStream)
 }   // namespace f4m_141c70390
 
 // @f4 0x141c703a0
-namespace f4m_141c703a0 {
-void FUN_141c7ffd0();
-
-void FUN_141c703a0(void)
+// src: PC_PDB_2019 0x141c703a0
+void NiPSysEmitterDeclinationCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c703a0
 
 // @f4 0x141c703b0
-namespace f4m_141c703b0 {
-void FUN_141c7ffe0();
-
-void FUN_141c703b0(void)
+// src: PC_PDB_2019 0x141c703b0
+bool NiPSysEmitterDeclinationCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c703b0
 
 // @f4 0x141c70470
 namespace f4m_141c70470 {
@@ -558,15 +548,13 @@ void Object_141c70580::FUN_141c70580(float a_value)
 }   // namespace f4m_141c70580
 
 // @f4 0x141c70590
-namespace f4m_141c70590 {
-void FUN_141c703c0();
-
-void FUN_141c70590(void)
+namespace CreateNS_NiPSysEmitterDeclinationCtlr {
+// src: PC_PDB_2019 0x141c70590
+NiObject* Create()
 {
-    FUN_141c703c0();
-    return;
+    return NiPSysEmitterDeclinationCtlr::CreateObject();
 }
-}   // namespace f4m_141c70590
+}
 
 // @f4 0x141c705a0
 namespace f4m_141c705a0 {
@@ -620,18 +608,11 @@ const NiRTTI* NiPSysEmitterDeclinationCtlr::GetRTTI() const
 }   // namespace f4m_141c70620
 
 // @f4 0x141c70630
-namespace f4m_141c70630 {
-struct Self141c70630 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; int f038;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x3c
-void FUN_141c70630(Self141c70630* self, float value)
+// src: PC_PDB_2019 0x141c70630
+void NiPSysEmitter::SetDeclination(float fDeclination)
 {
-    self->value = value;
+    m_fDeclination = fDeclination;
 }
-}   // namespace f4m_141c70630
 
 // @f4 0x141c70640
 namespace f4m_141c70640 {
@@ -685,59 +666,39 @@ NiObject* FUN_141c70640(NiPSysEmitterDeclinationVarCtlr* self, NiCloningProcess*
 }   // namespace f4m_141c70640
 
 // @f4 0x141c70720
-namespace f4m_141c70720 {
-void FUN_141c7fed0();
-
-void FUN_141c70720(void)
+// src: PC_PDB_2019 0x141c70720
+void NiPSysEmitterDeclinationVarCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c70720
 
 // @f4 0x141c70730
-namespace f4m_141c70730 {
-void FUN_141c7ff10();
-
-void FUN_141c70730(void)
+// src: PC_PDB_2019 0x141c70730
+void NiPSysEmitterDeclinationVarCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c70730
 
 // @f4 0x141c70740
-namespace f4m_141c70740 {
-void FUN_141c7ffc0();
-
-void FUN_141c70740(void)
+// src: PC_PDB_2019 0x141c70740
+bool NiPSysEmitterDeclinationVarCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c70740
 
 // @f4 0x141c70750
-namespace f4m_141c70750 {
-void FUN_141c7ffd0();
-
-void FUN_141c70750(void)
+// src: PC_PDB_2019 0x141c70750
+void NiPSysEmitterDeclinationVarCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c70750
 
 // @f4 0x141c70760
-namespace f4m_141c70760 {
-void FUN_141c7ffe0();
-
-void FUN_141c70760(void)
+// src: PC_PDB_2019 0x141c70760
+bool NiPSysEmitterDeclinationVarCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c70760
 
 // @f4 0x141c70820
 namespace f4m_141c70820 {
@@ -886,15 +847,13 @@ void Object_141c70930::FUN_141c70930(float a_value)
 }   // namespace f4m_141c70930
 
 // @f4 0x141c70940
-namespace f4m_141c70940 {
-void FUN_141c70770();
-
-void FUN_141c70940(void)
+namespace CreateNS_NiPSysEmitterDeclinationVarCtlr {
+// src: PC_PDB_2019 0x141c70940
+NiObject* Create()
 {
-    FUN_141c70770();
-    return;
+    return NiPSysEmitterDeclinationVarCtlr::CreateObject();
 }
-}   // namespace f4m_141c70940
+}
 
 // @f4 0x141c70950
 namespace f4m_141c70950 {
@@ -948,18 +907,11 @@ const NiRTTI* NiPSysEmitterDeclinationVarCtlr::GetRTTI() const
 }   // namespace f4m_141c709c0
 
 // @f4 0x141c709d0
-namespace f4m_141c709d0 {
-struct Self141c709d0 {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
-    float value;
-};
-
-// src: reasoned - float accessor at offset 0x40
-void FUN_141c709d0(Self141c709d0* self, float value)
+// src: PC_PDB_2019 0x141c709d0
+void NiPSysEmitter::SetDeclinationVar(float fDeclinationVar)
 {
-    self->value = value;
+    m_fDeclinationVar = fDeclinationVar;
 }
-}   // namespace f4m_141c709d0
 
 // @f4 0x141c709e0
 namespace f4m_141c709e0 {
@@ -1013,59 +965,39 @@ NiObject* FUN_141c709e0(NiPSysEmitterInitialRadiusCtlr* self, NiCloningProcess* 
 }   // namespace f4m_141c709e0
 
 // @f4 0x141c70ac0
-namespace f4m_141c70ac0 {
-void FUN_141c7fed0();
-
-void FUN_141c70ac0(void)
+// src: PC_PDB_2019 0x141c70ac0
+void NiPSysEmitterInitialRadiusCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c70ac0
 
 // @f4 0x141c70ad0
-namespace f4m_141c70ad0 {
-void FUN_141c7ff10();
-
-void FUN_141c70ad0(void)
+// src: PC_PDB_2019 0x141c70ad0
+void NiPSysEmitterInitialRadiusCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c70ad0
 
 // @f4 0x141c70ae0
-namespace f4m_141c70ae0 {
-void FUN_141c7ffc0();
-
-void FUN_141c70ae0(void)
+// src: PC_PDB_2019 0x141c70ae0
+bool NiPSysEmitterInitialRadiusCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c70ae0
 
 // @f4 0x141c70af0
-namespace f4m_141c70af0 {
-void FUN_141c7ffd0();
-
-void FUN_141c70af0(void)
+// src: PC_PDB_2019 0x141c70af0
+void NiPSysEmitterInitialRadiusCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c70af0
 
 // @f4 0x141c70b00
-namespace f4m_141c70b00 {
-void FUN_141c7ffe0();
-
-void FUN_141c70b00(void)
+// src: PC_PDB_2019 0x141c70b00
+bool NiPSysEmitterInitialRadiusCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c70b00
 
 // @f4 0x141c70bc0
 namespace f4m_141c70bc0 {
@@ -1218,15 +1150,13 @@ void Object_141c70cd0::FUN_141c70cd0(float a_value)
 }   // namespace f4m_141c70cd0
 
 // @f4 0x141c70ce0
-namespace f4m_141c70ce0 {
-void FUN_141c70b10();
-
-void FUN_141c70ce0(void)
+namespace CreateNS_NiPSysEmitterInitialRadiusCtlr {
+// src: PC_PDB_2019 0x141c70ce0
+NiObject* Create()
 {
-    FUN_141c70b10();
-    return;
+    return NiPSysEmitterInitialRadiusCtlr::CreateObject();
 }
-}   // namespace f4m_141c70ce0
+}
 
 // @f4 0x141c70cf0
 namespace f4m_141c70cf0 {
@@ -1280,14 +1210,11 @@ const NiRTTI* NiPSysEmitterInitialRadiusCtlr::GetRTTI() const
 }   // namespace f4m_141c70d70
 
 // @f4 0x141c70d80
-namespace f4m_141c70d80 {
-// movss dword ptr [rcx + 0x5c], xmm1. // src: reasoned name
-
-void FUN_141c70d80(void* self, float a1)
+// src: PC_PDB_2019 0x141c70d80
+void NiPSysEmitter::SetInitialRadius(float fInitialRadius)
 {
-    *(float*)((char*)self + 0x5c) = a1;
+    m_fInitialRadius = fInitialRadius;
 }
-}   // namespace f4m_141c70d80
 
 // @f4 0x141c70d90
 namespace f4m_141c70d90 {
@@ -1341,59 +1268,39 @@ NiObject* FUN_141c70d90(NiPSysEmitterLifeSpanCtlr* self, NiCloningProcess* cloni
 }   // namespace f4m_141c70d90
 
 // @f4 0x141c70e70
-namespace f4m_141c70e70 {
-void FUN_141c7fed0();
-
-void FUN_141c70e70(void)
+// src: PC_PDB_2019 0x141c70e70
+void NiPSysEmitterLifeSpanCtlr::LoadBinary(NiStream& kStream)
 {
-    FUN_141c7fed0();
-    return;
+    NiPSysModifierFloatCtlr::LoadBinary(kStream);
 }
-}   // namespace f4m_141c70e70
 
 // @f4 0x141c70e80
-namespace f4m_141c70e80 {
-void FUN_141c7ff10();
-
-void FUN_141c70e80(void)
+// src: PC_PDB_2019 0x141c70e80
+void NiPSysEmitterLifeSpanCtlr::LinkObject(NiStream& kStream)
 {
-    FUN_141c7ff10();
-    return;
+    NiPSysModifierFloatCtlr::LinkObject(kStream);
 }
-}   // namespace f4m_141c70e80
 
 // @f4 0x141c70e90
-namespace f4m_141c70e90 {
-void FUN_141c7ffc0();
-
-void FUN_141c70e90(void)
+// src: PC_PDB_2019 0x141c70e90
+bool NiPSysEmitterLifeSpanCtlr::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7ffc0();
-    return;
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c70e90
 
 // @f4 0x141c70ea0
-namespace f4m_141c70ea0 {
-void FUN_141c7ffd0();
-
-void FUN_141c70ea0(void)
+// src: PC_PDB_2019 0x141c70ea0
+void NiPSysEmitterLifeSpanCtlr::SaveBinary(NiStream& kStream)
 {
-    FUN_141c7ffd0();
-    return;
+    NiPSysModifierFloatCtlr::SaveBinary(kStream);
 }
-}   // namespace f4m_141c70ea0
 
 // @f4 0x141c70eb0
-namespace f4m_141c70eb0 {
-void FUN_141c7ffe0();
-
-void FUN_141c70eb0(void)
+// src: PC_PDB_2019 0x141c70eb0
+bool NiPSysEmitterLifeSpanCtlr::IsEqual(NiObject* pkObject)
 {
-    FUN_141c7ffe0();
-    return;
+    return NiPSysModifierFloatCtlr::IsEqual(pkObject);
 }
-}   // namespace f4m_141c70eb0
 
 // @f4 0x141c70f70
 namespace f4m_141c70f70 {

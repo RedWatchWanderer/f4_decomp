@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "BSClothUtils_BSInstantiationUtil.h"
+#include "hclInstantiationUtil.h"
 
 // @f4 0x141dab2e0
 namespace f4m_141dab2e0 {
@@ -105,38 +107,32 @@ BSClothUtils::BSInstantiationUtil::BSInstantiationUtil(NiAVObject* apCloth3d, BS
 }   // namespace f4m_141dab330
 
 // @f4 0x141dab3a0
-namespace f4m_141dab3a0 {
-void FUN_141dab720();
-
-void FUN_141dab3a0(void)
+namespace BSClothUtils {
+// src: PC_PDB_2019 0x141dab3a0
+hclBuffer* BSInstantiationUtil::getUserDisplayBuffer(const hclBufferDefinition* apBufferDefinition)
 {
-    FUN_141dab720();
-    return;
+    return instantiateBSTriShapeBuffer(apBufferDefinition);
 }
-}   // namespace f4m_141dab3a0
+}
 
 // @f4 0x141dab3b0
-namespace f4m_141dab3b0 {
-void FUN_141dab720();
-
-void FUN_141dab3b0(void)
+namespace BSClothUtils {
+// src: PC_PDB_2019 0x141dab3b0
+hclBuffer* BSInstantiationUtil::getUserStaticBuffer(const hclBufferDefinition* apBufferDefinition)
 {
-    FUN_141dab720();
-    return;
+    return instantiateBSTriShapeBuffer(apBufferDefinition);
 }
-}   // namespace f4m_141dab3b0
+}
 
 // @f4 0x141dab3c0
-namespace f4m_141dab3c0 {
-void FUN_141dab3f0(void*);
-void FUN_141e18c10(void*);
-
-void FUN_141dab3c0(void* apArg1)
+namespace BSClothUtils {
+// src: PC_PDB_2019 0x141dab3c0
+void BSInstantiationUtil::instantiate()
 {
-    FUN_141e18c10(apArg1);
-    FUN_141dab3f0(apArg1);
+    instantiateBuffers();
+    instantiateTransformSet();
 }
-}   // namespace f4m_141dab3c0
+}
 
 // @f4 0x141dab720
 namespace f4m_141dab720 {

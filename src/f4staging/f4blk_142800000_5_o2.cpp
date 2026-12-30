@@ -2,6 +2,20 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSImagespaceShaderCopyShadowMapToArray.h"
+#include "BSImagespaceShaderCopyStencil.h"
+#include "BSImagespaceShaderCopyWaterMask.h"
+#include "BSImagespaceShaderDownsampleDepth.h"
+#include "BSImagespaceShaderSSLRBlurH.h"
+#include "BSImagespaceShaderSSLRBlurV.h"
+#include "BSImagespaceShaderSSLRPrepass.h"
+#include "BSImagespaceShaderSSLRRaytracing.h"
+#include "BSImagespaceShaderVLSScatterAccum.h"
+#include "BSImagespaceShaderVLSSliceCoord.h"
+#include "BSImagespaceShaderVLSSliceInterp.h"
+#include "BSImagespaceShaderVLSSliceScatterInterp.h"
+#include "BSImagespaceShaderVLSSliceScatterRay.h"
+#include "BSImagespaceShaderVLSSliceStencil.h"
 
 // @f4 0x1428050a0
 namespace f4m_1428050a0 {
@@ -286,140 +300,104 @@ void BSImagespaceShaderVLSSliceStencil::Render(BSTriShape * apGeometry, ImageSpa
 }   // namespace f4m_1428053f0
 
 // @f4 0x1428055b0
-namespace f4m_1428055b0 {
-class BSImagespaceShaderCopyShadowMapToArray;
-
-void FUN_1428055b0(BSImagespaceShaderCopyShadowMapToArray*)
+// src: PC_PDB_2019 0x1428055b0
+void BSImagespaceShaderCopyShadowMapToArray::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055b0
 
 // @f4 0x1428055c0
-namespace f4m_1428055c0 {
-class BSImagespaceShaderCopyStencil;
-
-void FUN_1428055c0(BSImagespaceShaderCopyStencil*)
+// src: PC_PDB_2019 0x1428055c0
+void BSImagespaceShaderCopyStencil::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055c0
 
 // @f4 0x1428055d0
-namespace f4m_1428055d0 {
-class BSImagespaceShaderCopyWaterMask;
-
-void FUN_1428055d0(BSImagespaceShaderCopyWaterMask*)
+// src: PC_PDB_2019 0x1428055d0
+void BSImagespaceShaderCopyWaterMask::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055d0
 
 // @f4 0x1428055e0
-namespace f4m_1428055e0 {
-class BSImagespaceShaderDownsampleDepth;
-
-void FUN_1428055e0(BSImagespaceShaderDownsampleDepth*)
+// src: PC_PDB_2019 0x1428055e0
+void BSImagespaceShaderDownsampleDepth::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055e0
 
 // @f4 0x1428055f0
-namespace f4m_1428055f0 {
-class BSImagespaceShaderSSLRBlurH;
-
-void FUN_1428055f0(BSImagespaceShaderSSLRBlurH*)
+// src: PC_PDB_2019 0x1428055f0
+void BSImagespaceShaderSSLRBlurH::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_1428055f0
 
 // @f4 0x142805600
-namespace f4m_142805600 {
-class BSImagespaceShaderSSLRBlurV;
-
-void FUN_142805600(BSImagespaceShaderSSLRBlurV*)
+// src: PC_PDB_2019 0x142805600
+void BSImagespaceShaderSSLRBlurV::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805600
 
 // @f4 0x142805610
-namespace f4m_142805610 {
-class BSImagespaceShaderSSLRPrepass;
-
-void FUN_142805610(BSImagespaceShaderSSLRPrepass*)
+// src: PC_PDB_2019 0x142805610
+void BSImagespaceShaderSSLRPrepass::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805610
 
 // @f4 0x142805620
-namespace f4m_142805620 {
-class BSImagespaceShaderSSLRRaytracing;
-
-void FUN_142805620(BSImagespaceShaderSSLRRaytracing*)
+// src: PC_PDB_2019 0x142805620
+void BSImagespaceShaderSSLRRaytracing::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805620
 
 // @f4 0x142805630
-namespace f4m_142805630 {
-class BSImagespaceShaderVLSScatterAccum;
-
-void FUN_142805630(BSImagespaceShaderVLSScatterAccum*)
+// src: PC_PDB_2019 0x142805630
+void BSImagespaceShaderVLSScatterAccum::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805630
 
 // @f4 0x142805640
-namespace f4m_142805640 {
-class BSImagespaceShaderVLSSliceCoord;
-
-void FUN_142805640(BSImagespaceShaderVLSSliceCoord*)
+// src: PC_PDB_2019 0x142805640
+void BSImagespaceShaderVLSSliceCoord::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805640
 
 // @f4 0x142805650
-namespace f4m_142805650 {
-class BSImagespaceShaderVLSSliceInterp;
-
-void FUN_142805650(BSImagespaceShaderVLSSliceInterp*)
+// src: PC_PDB_2019 0x142805650
+void BSImagespaceShaderVLSSliceInterp::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805650
 
 // @f4 0x142805660
-namespace f4m_142805660 {
-class BSImagespaceShaderVLSSliceScatterInterp;
-
-void FUN_142805660(BSImagespaceShaderVLSSliceScatterInterp*)
+// src: PC_PDB_2019 0x142805660
+void BSImagespaceShaderVLSSliceScatterInterp::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805660
 
 // @f4 0x142805670
-namespace f4m_142805670 {
-class BSImagespaceShaderVLSSliceScatterRay;
-
-void FUN_142805670(BSImagespaceShaderVLSSliceScatterRay*)
+// src: PC_PDB_2019 0x142805670
+void BSImagespaceShaderVLSSliceScatterRay::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805670
 
 // @f4 0x142805680
-namespace f4m_142805680 {
-class BSImagespaceShaderVLSSliceStencil;
-
-void FUN_142805680(BSImagespaceShaderVLSSliceStencil*)
+// src: PC_PDB_2019 0x142805680
+void BSImagespaceShaderVLSSliceStencil::RestoreGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805680
 
 // @f4 0x142805690
 namespace f4m_142805690 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceEffectParam;
 
-bool FUN_142805690(const BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual bool RestoreRenderStates(ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142805690
+bool ImageSpaceEffect::RestoreRenderStates(ImageSpaceEffectParam* /*apParam*/)
 {
     return false;
 }
-}   // namespace f4m_142805690
+} // namespace f4m_142805690
 
 // @f4 0x1428056a0
 namespace f4m_1428056a0 {
@@ -852,12 +830,17 @@ void Owner_142805b20::FUN_142805b20()
 
 // @f4 0x142805bf0
 namespace f4m_142805bf0 {
-class BSImagespaceShaderVatsTargetDebug;
 
-void FUN_142805bf0(BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual void ReturnTextures();
+};
+
+// src: PC_PDB_2019 0x142805bf0
+void ImageSpaceEffect::ReturnTextures()
 {
 }
-}   // namespace f4m_142805bf0
+} // namespace f4m_142805bf0
 
 // @f4 0x142805c00
 namespace f4m_142805c00 {
@@ -898,13 +881,19 @@ void Array::FUN_142805c10(uint32_t count)
 
 // @f4 0x142805cf0
 namespace f4m_142805cf0 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceEffectParam;
 
-bool FUN_142805cf0(const BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual bool SetRenderStates(ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142805cf0
+bool ImageSpaceEffect::SetRenderStates(ImageSpaceEffectParam* /*apParam*/)
 {
     return false;
 }
-}   // namespace f4m_142805cf0
+} // namespace f4m_142805cf0
 
 // @f4 0x142805d00
 namespace f4m_142805d00 {
@@ -1001,48 +990,43 @@ void FUN_142805df0(void* self, unsigned slot, unsigned mode, unsigned filter) {
 
 // @f4 0x142805e90
 namespace f4m_142805e90 {
-class BSImagespaceShaderVatsTargetDebug;
+class ImageSpaceManager;
+class ImageSpaceEffectParam;
 
-void FUN_142805e90(BSImagespaceShaderVatsTargetDebug*)
+class ImageSpaceEffect {
+public:
+    virtual void Setup(ImageSpaceManager* apManager, ImageSpaceEffectParam* apParam);
+};
+
+// src: PC_PDB_2019 0x142805e90
+void ImageSpaceEffect::Setup(ImageSpaceManager* /*apManager*/, ImageSpaceEffectParam* /*apParam*/)
 {
 }
-}   // namespace f4m_142805e90
+} // namespace f4m_142805e90
 
 // @f4 0x142805ea0
-namespace f4m_142805ea0 {
-class BSImagespaceShaderCopyShadowMapToArray;
-
-void FUN_142805ea0(BSImagespaceShaderCopyShadowMapToArray*)
+// src: PC_PDB_2019 0x142805ea0
+void BSImagespaceShaderCopyShadowMapToArray::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805ea0
 
 // @f4 0x142805eb0
-namespace f4m_142805eb0 {
-class BSImagespaceShaderCopyStencil;
-
-void FUN_142805eb0(BSImagespaceShaderCopyStencil*)
+// src: PC_PDB_2019 0x142805eb0
+void BSImagespaceShaderCopyStencil::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805eb0
 
 // @f4 0x142805ec0
-namespace f4m_142805ec0 {
-class BSImagespaceShaderCopyWaterMask;
-
-void FUN_142805ec0(BSImagespaceShaderCopyWaterMask*)
+// src: PC_PDB_2019 0x142805ec0
+void BSImagespaceShaderCopyWaterMask::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805ec0
 
 // @f4 0x142805ed0
-namespace f4m_142805ed0 {
-class BSImagespaceShaderDownsampleDepth;
-
-void FUN_142805ed0(BSImagespaceShaderDownsampleDepth*)
+// src: PC_PDB_2019 0x142805ed0
+void BSImagespaceShaderDownsampleDepth::SetupGeometry(BSRenderPass*)
 {
 }
-}   // namespace f4m_142805ed0
 
 // @f4 0x142805ee0
 namespace f4m_142805ee0 {

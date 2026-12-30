@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "PACKAGE_DATA.h"
+#include "TESPackage.h"
 
 // @f4 0x140718000
 namespace f4m_140718000 {
@@ -1277,29 +1279,11 @@ void FUN_140718f70(Object* apArg1)
 }   // namespace f4m_140718f70
 
 // @f4 0x140718f90
-namespace f4m_140718f90 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
-};
-
-void FUN_140718f90(UnkObject* self, void* value) {
-    self->unk70 = value;
+// src: PC_PDB_2019 0x140718f90
+void TESPackage::SetOwnerQuest(TESQuest* apQuest)
+{
+    pOwnerQuest = apQuest;
 }
-}   // namespace f4m_140718f90
 
 // @f4 0x140718fa0
 namespace f4m_140718fa0 {
@@ -1319,22 +1303,11 @@ int FUN_140718fa0(UnkObject* self) {
 }   // namespace f4m_140718fa0
 
 // @f4 0x140718fb0
-namespace f4m_140718fb0 {
-// Stand-in for the object whose byte field at 0x25 is written.
-struct UnkObject_140718fb0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
-};
-
-void FUN_140718fb0(UnkObject_140718fb0* self, char value) {
-    self->unk25 = value;
+// src: PC_PDB_2019 0x140718fb0
+void TESPackage::SetInterruptOverrideType(PACK_INTERRUPT_OVERRIDES aeOverride)
+{
+    PackData.cInterruptOverrideType = aeOverride;
 }
-}   // namespace f4m_140718fb0
 
 // @f4 0x140718fc0
 namespace f4m_140718fc0 {
@@ -1354,14 +1327,11 @@ unsigned int FUN_140718fc0(UnkObject* self) {
 }   // namespace f4m_140718fc0
 
 // @f4 0x140718fd0
-namespace f4m_140718fd0 {
-// Stores a byte at offset 0x26 of the object.
-// src: reasoned name from the stored field offset
-void FUN_140718fd0(char* object, char value)
+// src: PC_PDB_2019 0x140718fd0
+void TESPackage::SetMaxSpeed(PACK_MAX_SPEED aeSpeed)
 {
-    object[0x26] = value;
+    PackData.ucMaxSpeed = aeSpeed;
 }
-}   // namespace f4m_140718fd0
 
 // @f4 0x140718fe0
 namespace f4m_140718fe0 {

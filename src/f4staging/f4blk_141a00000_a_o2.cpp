@@ -4,6 +4,8 @@
 #include <setjmp.h>
 #include <string.h>
 #include <stdlib.h>
+#include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GarbageCollector.h"
 
 // @f4 0x141a0a040
 namespace f4m_141a0a040 {
@@ -441,18 +443,15 @@ void FUN_141a0a3d0(hkbInternal::hks::GarbageCollector* object, const hkbInternal
 }   // namespace f4m_141a0a3d0
 
 // @f4 0x141a0a3f0
-namespace f4m_141a0a3f0 {
-struct Object_141a0a3f0
+namespace hkbInternal {
+namespace hks {
+// src: PC_PDB_2019 0x141a0a3f0
+void GarbageCollector::clearValue()
 {
-    uint8_t unk000[0xe8];   
-    uint32_t unk0e8;        
-};
-
-void FUN_141a0a3f0(Object_141a0a3f0* object)
-{
-    object->unk0e8 = 0;
+    m_safeValue.t = 0;
 }
-}   // namespace f4m_141a0a3f0
+}
+}
 
 // @f4 0x141a0a410
 namespace f4m_141a0a410 {

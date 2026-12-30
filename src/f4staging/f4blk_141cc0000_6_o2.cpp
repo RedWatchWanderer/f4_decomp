@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSFurnitureMarkerNode.h"
+#include "NiExtraData.h"
 
 // @f4 0x141cc60c0
 namespace f4m_141cc60c0 {
@@ -770,26 +772,18 @@ void FUN_141cc6980(ExtraData_141cc6980* self, Stream_141cc6980* stream)
 }   // namespace f4m_141cc6980
 
 // @f4 0x141cc6af0
-namespace f4m_141cc6af0 {
-void FUN_141b96440();
-
-void FUN_141cc6af0(void)
+// src: PC_PDB_2019 0x141cc6af0
+void BSFurnitureMarkerNode::LinkObject(NiStream& aStream)
 {
-    FUN_141b96440();
-    return;
+    NiExtraData::LinkObject(aStream);
 }
-}   // namespace f4m_141cc6af0
 
 // @f4 0x141cc6b00
-namespace f4m_141cc6b00 {
-void FUN_141b96450();
-
-void FUN_141cc6b00(void)
+// src: PC_PDB_2019 0x141cc6b00
+bool BSFurnitureMarkerNode::RegisterStreamables(NiStream& aStream)
 {
-    FUN_141b96450();
-    return;
+    return NiExtraData::RegisterStreamables(aStream);
 }
-}   // namespace f4m_141cc6b00
 
 // @f4 0x141cc6b10
 namespace f4m_141cc6b10 {
@@ -893,15 +887,11 @@ void BSFurnitureMarkerNode::FUN_141cc6b10(NiStream* stream)
 }   // namespace f4m_141cc6b10
 
 // @f4 0x141cc6be0
-namespace f4m_141cc6be0 {
-void FUN_141b964e0();
-
-void FUN_141cc6be0(void)
+// src: PC_PDB_2019 0x141cc6be0
+bool BSFurnitureMarkerNode::IsEqual(NiObject* apObject)
 {
-    FUN_141b964e0();
-    return;
+    return NiExtraData::IsEqual(apObject);
 }
-}   // namespace f4m_141cc6be0
 
 // @f4 0x141cc6d00
 namespace f4m_141cc6d00 {

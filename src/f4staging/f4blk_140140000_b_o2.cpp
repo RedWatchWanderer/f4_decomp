@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <new>
+#include "ACTOR_BASE_DATA.h"
+#include "TESActorBaseData.h"
 
 // @f4 0x14014b040
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -969,12 +971,10 @@ void FUN_14014bbb0(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 }   // namespace f4m_14014bbb0
 
 // @f4 0x14014bbd0
-namespace f4m_14014bbd0 {
-// Does nothing (an empty override or callback).
-void FUN_14014bbd0()
+// src: PC_PDB_2019 0x14014bbd0
+void TESActorBaseData::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
 {
 }
-}   // namespace f4m_14014bbd0
 
 // @f4 0x14014bbe0
 namespace f4m_14014bbe0 {
@@ -1295,18 +1295,11 @@ bool TESActorBaseData::FUN_14014bf10() const
 }   // namespace f4m_14014bf10
 
 // @f4 0x14014bf20
-namespace f4m_14014bf20 {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-    uint16_t unk0E;
-};
-
-unsigned int FUN_14014bf20(UnkObject* self) {
-    return self->unk0E;
+// src: PC_PDB_2019 0x14014bf20
+unsigned short TESActorBaseData::GetLevelExact() const
+{
+    return actorData.sLevel;
 }
-}   // namespace f4m_14014bf20
 
 // @f4 0x14014bf30
 namespace f4m_14014bf30 {

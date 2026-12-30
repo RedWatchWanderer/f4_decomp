@@ -71,18 +71,26 @@ hkbnpRagdollInterface::hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInter
 
 // @f4 0x1417363f0
 namespace f4m_1417363f0 {
-struct Object;
-
-struct Object
+class hkBool
 {
-    uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+public:
+    char m_bool;   // 0x0
 };
 
-
-bool FUN_1417363f0(Object* apArg1)
+class hkbnpRagdollInterface
 {
-    return (apArg1->m58 != 0);
+public:
+    virtual ~hkbnpRagdollInterface();
+    virtual bool isInWorld() const;   // slot 4 in the game
+
+    char pad08[0x50];
+    hkBool m_addedToWorld;   // 0x58
+};
+
+// src: PC_PDB_2019 0x1417363f0
+bool hkbnpRagdollInterface::isInWorld() const
+{
+    return (m_addedToWorld.m_bool != 0);
 }
 }   // namespace f4m_1417363f0
 

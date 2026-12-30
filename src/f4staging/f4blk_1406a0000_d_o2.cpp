@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "IAITarget.h"
+#include "IAIWorldLocationHandle.h"
 
 // @f4 0x1406ad100
 namespace f4m_1406ad100 {
@@ -925,16 +927,18 @@ extern "C" void FUN_1406ad9d0(void* self)
 }   // namespace f4m_1406ad9d0
 
 // @f4 0x1406ada20
-namespace f4m_1406ada20 {
-// Returns zero.
-int FUN_1406ada20() { return 0; }
-}   // namespace f4m_1406ada20
+// src: PC_PDB_2019 0x1406ada20
+const PackageLocation* IAIWorldLocationHandle::GetAsPackageLocation() const
+{
+    return NULL;
+}
 
 // @f4 0x1406ada30
-namespace f4m_1406ada30 {
-// Returns zero.
-int FUN_1406ada30() { return 0; }
-}   // namespace f4m_1406ada30
+// src: PC_PDB_2019 0x1406ada30
+ObjectListIterInterface* IAITarget::GetIterInterface()
+{
+    return NULL;
+}
 
 // @f4 0x1406ada40
 namespace f4m_1406ada40 {

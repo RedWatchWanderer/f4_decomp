@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "MovementHandlerArbiter.h"
 
 // @f4 0x1424e7080
 namespace f4m_1424e7080 {
@@ -906,56 +907,33 @@ void* FUN_1424e7e90()
 }   // namespace f4m_1424e7e90
 
 // @f4 0x1424e7ef0
-namespace f4m_1424e7ef0 {
-class MovementHandlerArbiter;
-
-bool FUN_1424e7ef0(const MovementHandlerArbiter*)
+// src: PC_PDB_2019 0x1424e7ef0
+unsigned char MovementHandlerArbiter::GetArbiterSaveType() const
 {
     return false;
 }
-}   // namespace f4m_1424e7ef0
 
 // @f4 0x1424e7f00
-namespace f4m_1424e7f00 {
-// Always false (a trivial override).
-bool FUN_1424e7f00()
+// src: PC_PDB_2019 0x1424e7f00
+unsigned char MovementHandlerArbiter::QClassArbiterSaveType()
 {
     return false;
 }
-}   // namespace f4m_1424e7f00
 
 // @f4 0x1424e7f10
-namespace f4m_1424e7f10 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
-};
-
-void FUN_1424e7f10(UnkObject* self, void* value) {
-    self->unk60 = value;
+// src: PC_PDB_2019 0x1424e7f10
+void MovementHandlerArbiter::RegisterWithController(IMovementControllerRegisterInterface& arRegisterInterface)
+{
+    pRegisterInterface = &arRegisterInterface;
 }
-}   // namespace f4m_1424e7f10
 
 // @f4 0x1424e7f20
-namespace f4m_1424e7f20 {
-struct Obj {
-    char m_pad_0x0[0x60];
-    void* m_value;
-};
-
-void FUN_1424e7f20(Obj* self) { if (self->m_value) self->m_value = 0; }
-}   // namespace f4m_1424e7f20
+// src: PC_PDB_2019 0x1424e7f20
+void MovementHandlerArbiter::UnregisterWithController()
+{
+    if (pRegisterInterface)
+        pRegisterInterface = NULL;
+}
 
 // @f4 0x1424e7f40
 namespace f4m_1424e7f40 {

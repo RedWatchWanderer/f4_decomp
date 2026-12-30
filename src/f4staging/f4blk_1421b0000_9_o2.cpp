@@ -3,13 +3,15 @@
 #include "f4_common.h"
 #include <new>
 #include <stddef.h>
+#include "Scaleform_Formatter.h"
 
 // @f4 0x1421b91a0
-namespace f4m_1421b91a0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421b91a0() {
+namespace Scaleform {
+// src: PC_PDB_2019 0x1421b91a0
+void Formatter::Parse(const StringDataPtr&)
+{
 }
-}   // namespace f4m_1421b91a0
+}
 
 // @f4 0x1421b9580
 namespace f4m_1421b9580 {

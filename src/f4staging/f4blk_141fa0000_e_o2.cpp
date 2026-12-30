@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "hkJobQueue.h"
+#include "hkbCpuBehaviorJob.h"
 #include "havok_base.h"
 
 // @f4 0x141fae0b0
@@ -528,10 +530,11 @@ extern "C" int FUN_141fae400(void* self, Job_141fae400* job)
 }   // namespace f4m_141fae400
 
 // @f4 0x141fae520
-namespace f4m_141fae520 {
-// Same code as 0x142302720 (matched). Original name unknown.
-int FUN_141fae520(void* self) { return 1; }
-}   // namespace f4m_141fae520
+// src: PC_PDB_2019 0x141fae520
+hkJobQueue::JobStatus hkbCpuBehaviorJob::processGenerateNodesJob(hkJobQueue& jobQueue, hkJobQueue::JobQueueEntry& nextJobOut)
+{
+    return hkJobQueue::NO_JOBS_AVAILABLE;
+}
 
 // @f4 0x141fae530
 namespace f4m_141fae530 {

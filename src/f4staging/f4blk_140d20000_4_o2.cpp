@@ -9,17 +9,33 @@
 
 // @f4 0x140d24080
 namespace f4m_140d24080 {
-void FUN_140c4ede0(void*, bool);
-void FUN_140c8ade0(void*);
-uint8_t FUN_140d23f40(void*);
-
-void FUN_140d24080(void* object)
+class ActiveEffect
 {
-    if (FUN_140d23f40(object) == 0) {
-        FUN_140c4ede0(object, true);
+public:
+    void Dispel(bool abForceNow);
+};
+
+class ValueModifierEffect : public ActiveEffect
+{
+public:
+    void Start();
+};
+
+class EnhanceWeaponEffect : public ValueModifierEffect
+{
+public:
+    void Start();
+    bool SetWeaponEnchantment();
+};
+
+// src: PC_PDB_2019 0x140d24080
+void EnhanceWeaponEffect::Start(void)
+{
+    if (this->SetWeaponEnchantment() == 0) {
+        this->Dispel(true);
         return;
     }
-    FUN_140c8ade0(object);
+    this->ValueModifierEffect::Start();
 }
 }   // namespace f4m_140d24080
 

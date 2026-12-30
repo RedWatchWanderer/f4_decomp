@@ -8,6 +8,8 @@
 #include "BSSimpleList.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TES.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140100140
 namespace f4m_140100140 {
@@ -238,28 +240,17 @@ bool TES::IsInteriorBuffered(TESObjectCELL* apCell)
 }   // namespace f4m_140100450
 
 // @f4 0x140100500
-namespace f4m_140100500 {
-// A game object whose flags decide which dispatcher runs.  src: reasoned name
-struct DispatchNode {
-    uint8_t pad000[0x40];
-    uint8_t m_bFlags;           // 0x40
-};
-
-extern "C" void FUN_140100520(void* self, DispatchNode* node);
-extern "C" void FUN_1401007a0(void* self, DispatchNode* node);
-
-// Dispatches the node to the flagged or the plain handler.  src: reasoned name
-void FUN_140100500(void* self, DispatchNode* node)
+// src: PC_PDB_2019 0x140100500
+void TES::AddToBuffer(TESObjectCELL* apCell)
 {
-    if (!node)
+    if (!apCell)
         return;
 
-    if (node->m_bFlags & 1)
-        FUN_140100520(self, node);
+    if (apCell->sCellFlags & 1)
+        AddToInteriorBuffer(apCell);
     else
-        FUN_1401007a0(self, node);
+        AddToExteriorBuffer(apCell);
 }
-}   // namespace f4m_140100500
 
 // @f4 0x140100520
 namespace f4m_140100520 {

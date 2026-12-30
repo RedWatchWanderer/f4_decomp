@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BGSProcessContext.h"
+#include "PACKAGE_DATA.h"
+#include "TESPackage.h"
 
 // @f4 0x140717010
 namespace f4m_140717010 {
@@ -157,17 +160,11 @@ void StateFlags_SetBoth_1407170e0(StateFlags_1407170e0* state)
 }   // namespace f4m_1407170e0
 
 // @f4 0x140717100
-namespace f4m_140717100 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-void FUN_140717100(UnkObject* self) {
-    self->unk10 = 1;
+// src: PC_PDB_2019 0x140717100
+void BGSProcessContext::SetNodeFailed()
+{
+    bNodeDone = true;
 }
-}   // namespace f4m_140717100
 
 // @f4 0x140717110
 namespace f4m_140717110 {
@@ -1132,21 +1129,14 @@ unsigned char IsTwelfthFlagClear(const Record_140717d60* record)
 }   // namespace f4m_140717d60
 
 // @f4 0x140717d80
-namespace f4m_140717d80 {
-struct Flags
+// src: PC_PDB_2019 0x140717d80
+void TESPackage::SetLoadIntoFurniture(bool abVal)
 {
-    uint8_t unknown000[0x20];
-    uint32_t unknown020;
-};
-
-void FUN_140717d80(Flags* object, bool enable)
-{
-    if (enable)
-        object->unknown020 &= 0xffffefff;
+    if (abVal)
+        PackData.iPackFlags &= 0xffffefff;
     else
-        object->unknown020 |= 0x1000;
+        PackData.iPackFlags |= 0x1000;
 }
-}   // namespace f4m_140717d80
 
 // @f4 0x140717da0
 namespace f4m_140717da0 {

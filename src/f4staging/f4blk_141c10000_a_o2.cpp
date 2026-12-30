@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSMultiTargetTreadTransfController.h"
+#include "NiInterpController.h"
 
 // @f4 0x141c1a150
 namespace f4m_141c1a150 {
@@ -360,59 +362,39 @@ void FUN_141c1a690(StateOwner_141c1a690* owner, uint32_t mode)
 }   // namespace f4m_141c1a690
 
 // @f4 0x141c1a730
-namespace f4m_141c1a730 {
-void FUN_141c1b600();
-
-void FUN_141c1a730(void)
+// src: PC_PDB_2019 0x141c1a730
+void BSMultiTargetTreadTransfController::LoadBinary(NiStream& arStream)
 {
-    FUN_141c1b600();
-    return;
+    NiInterpController::LoadBinary(arStream);
 }
-}   // namespace f4m_141c1a730
 
 // @f4 0x141c1a740
-namespace f4m_141c1a740 {
-void FUN_141c1b610();
-
-void FUN_141c1a740(void)
+// src: PC_PDB_2019 0x141c1a740
+void BSMultiTargetTreadTransfController::LinkObject(NiStream& arStream)
 {
-    FUN_141c1b610();
-    return;
+    NiInterpController::LinkObject(arStream);
 }
-}   // namespace f4m_141c1a740
 
 // @f4 0x141c1a750
-namespace f4m_141c1a750 {
-void FUN_141c1b620();
-
-void FUN_141c1a750(void)
+// src: PC_PDB_2019 0x141c1a750
+bool BSMultiTargetTreadTransfController::RegisterStreamables(NiStream& arStream)
 {
-    FUN_141c1b620();
-    return;
+    return NiInterpController::RegisterStreamables(arStream);
 }
-}   // namespace f4m_141c1a750
 
 // @f4 0x141c1a760
-namespace f4m_141c1a760 {
-void FUN_141c1b630();
-
-void FUN_141c1a760(void)
+// src: PC_PDB_2019 0x141c1a760
+void BSMultiTargetTreadTransfController::SaveBinary(NiStream& arStream)
 {
-    FUN_141c1b630();
-    return;
+    NiInterpController::SaveBinary(arStream);
 }
-}   // namespace f4m_141c1a760
 
 // @f4 0x141c1a770
-namespace f4m_141c1a770 {
-void FUN_141c1b640();
-
-void FUN_141c1a770(void)
+// src: PC_PDB_2019 0x141c1a770
+bool BSMultiTargetTreadTransfController::IsEqual(NiObject* apObject)
 {
-    FUN_141c1b640();
-    return;
+    return NiInterpController::IsEqual(apObject);
 }
-}   // namespace f4m_141c1a770
 
 // @f4 0x141c1a840
 namespace f4m_141c1a840 {
@@ -689,34 +671,20 @@ void FUN_141c1ab50(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }   // namespace f4m_141c1ab50
 
 // @f4 0x141c1ab80
-namespace f4m_141c1ab80 {
-struct Entry
-{
-    uint8_t m_auGap00[8];
-    void*   m_pField8;
-};
+extern const unsigned short DAT_142e1cc04;   // NiInterpController::INVALID_INDEX
 
-struct Self
+// src: PC_PDB_2019 0x141c1ab80
+unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* apTarget)
 {
-    uint8_t m_auGap00[0x58];
-    Entry** m_pArray58;
-    uint16_t m_uCount60;
-};
-
-extern "C" uint16_t DAT_142e1cc04;
-
-uint16_t FUN_141c1ab80(Self* self, void* key)
-{
-    for (uint16_t i = 0; i < self->m_uCount60; ++i)
+    for (uint16_t i = 0; i < usNumLinks; ++i)
     {
-        Entry** arr = self->m_pArray58;
-        Entry* e = arr[i];
-        if (e->m_pField8 == key)
+        BSMultiTargetTreadTransfController::LinkAVObj** arr = pLinksA;
+        BSMultiTargetTreadTransfController::LinkAVObj* e = arr[i];
+        if (e->pTarget == apTarget)
             return i;
     }
     return DAT_142e1cc04;
 }
-}   // namespace f4m_141c1ab80
 
 // @f4 0x141c1abc0
 namespace f4m_141c1abc0 {

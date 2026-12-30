@@ -5,6 +5,8 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hkDisplayCylinder.h"
+#include "hkMemoryMeshBody.h"
 
 // @f4 0x141aab010
 namespace f4m_141aab010 {
@@ -123,14 +125,13 @@ hkObj* target_141aab170(hkObj* self, uint32_t flags) {
 }   // namespace f4m_141aab170
 
 // @f4 0x141aab1e0
-namespace f4m_141aab1e0 {
-extern unsigned char DAT_145b0c800[];
+extern const hkClass DAT_145b0c800;   // hkMemoryMeshBodyClass
 
-void* FUN_141aab1e0()
+// src: PC_PDB_2019 0x141aab1e0
+const hkClass& hkMemoryMeshBody::staticClass()
 {
     return DAT_145b0c800;
 }
-}   // namespace f4m_141aab1e0
 
 // @f4 0x141aab1f0
 namespace f4m_141aab1f0 {
@@ -531,11 +532,12 @@ void FUN_141aabd90(Object4* apArg1)
 }   // namespace f4m_141aabd90
 
 // @f4 0x141aabe30
-namespace f4m_141aabe30 {
-// Empty stub: returns immediately without touching any state.
-void FUN_141aabe30() {
+class hkVector4f;
+
+// src: PC_PDB_2019 0x141aabe30
+void hkDisplayCylinder::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a)
+{
 }
-}   // namespace f4m_141aabe30
 
 // @f4 0x141aabe40
 namespace f4m_141aabe40 {

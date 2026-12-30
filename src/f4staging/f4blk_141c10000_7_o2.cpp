@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include "BSFixedString.h"
+#include "NiControllerSequence.h"
 
 // @f4 0x141c17490
 namespace f4m_141c17490 {
@@ -632,26 +633,18 @@ void Holder_141c17ca0::FUN_141c17ca0(float a, float b, float c)
 }   // namespace f4m_141c17ca0
 
 // @f4 0x141c17d30
-namespace f4m_141c17d30 {
-class Node
+// src: PC_PDB_2019 0x141c17d30
+bool NiControllerSequence::VerifyDependencies(NiControllerSequence* pkSequence)
 {
-public:
-    uint8_t unknown000[0x80];
-    Node* parent;
-};
-
-bool FUN_141c17d30(Node* object, Node* node)
-{
-    Node* current = node->parent;
+    NiControllerSequence* current = pkSequence->m_pkPartnerSequence;
     while (current != NULL)
     {
-        if (current == object)
+        if (current == this)
             return false;
-        current = current->parent;
+        current = current->m_pkPartnerSequence;
     }
     return true;
 }
-}   // namespace f4m_141c17d30
 
 // @f4 0x141c17d60
 namespace f4m_141c17d60 {

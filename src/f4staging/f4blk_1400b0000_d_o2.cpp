@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
+#include "RADIO_DATA.h"
 
 // @f4 0x1400bd080
 namespace f4m_1400bd080 {
@@ -778,26 +779,17 @@ bool FUN_1400bda20(char* apA, char* apB)
 }   // namespace f4m_1400bda20
 
 // @f4 0x1400bda30
-namespace f4m_1400bda30 {
-struct A
+// src: PC_PDB_2019 0x1400bda30
+void RADIO_DATA::Copy(RADIO_DATA* apCopy)
 {
-    uint32_t f0;
-    uint32_t f4;
-    uint32_t f8;
-    uint8_t fc;
-};
-
-void FUN_1400bda30(A* dst, A* src)
-{
-    if (src)
+    if (apCopy)
     {
-        dst->f0 = src->f0;
-        dst->f4 = src->f4;
-        dst->f8 = src->f8;
-        dst->fc = src->fc;
+        fRadioStation = apCopy->fRadioStation;
+        fMinWeakSignalRange = apCopy->fMinWeakSignalRange;
+        fMaxWeakSignalRange = apCopy->fMaxWeakSignalRange;
+        bIgnoreDistanceCheck = apCopy->bIgnoreDistanceCheck;
     }
 }
-}   // namespace f4m_1400bda30
 
 // @f4 0x1400bda60
 namespace f4m_1400bda60 {

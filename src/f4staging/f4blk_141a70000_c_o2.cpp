@@ -5,6 +5,8 @@
 #include <new>
 #include <atomic>
 #include "hkPlanarPrelude.h"
+#include "hkMemorySnapshot.h"
+#include "hkStackTracer.h"
 
 // @f4 0x141a7c2b0
 namespace f4m_141a7c2b0 {
@@ -349,23 +351,12 @@ hkMemorySnapshot::hkMemorySnapshot(const hkMemorySnapshot& rhs)
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141a7c7c0
-namespace f4m_141a7c7c0 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141a7c7c0
+void hkMemorySnapshot::setAllocator(hkMemoryAllocator* a)
 {
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    void* m50; // +0x50
-};
-
-
-void FUN_141a7c7c0(Object* apArg1, void* apArg2)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m50 = apArg2;
+    m_mem = a;
+    m_callTree.m_allocator = a;
 }
-}   // namespace f4m_141a7c7c0
 
 // @f4 0x141a7c7d0
 namespace f4m_141a7c7d0 {

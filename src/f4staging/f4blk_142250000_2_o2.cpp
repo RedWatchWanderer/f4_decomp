@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_InteractiveObject.h"
+#include "Scaleform_Render_DrawableImage.h"
 
 // @f4 0x142252250
 namespace f4m_142252250 {
@@ -487,42 +489,26 @@ bool FUN_142252b50(uint32_t value)
 }   // namespace f4m_142252b50
 
 // @f4 0x142252b60
-namespace f4m_142252b60 {
-struct Record_142252b60
+namespace Scaleform {
+namespace Render {
+// src: PC_PDB_2019 0x142252b60
+bool DrawableImage::IsTransparent() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned char value;
-};
-unsigned char FUN_142252b60(const Record_142252b60* record)
-{
-    return record->value;
+    return Transparent;
 }
-}   // namespace f4m_142252b60
+}
+}
 
 // @f4 0x142252b70
-namespace f4m_142252b70 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142252b70
+bool InteractiveObject::IsUseHandCursorFlagTrue() const
 {
-    uint8_t pad0[0xb8];
-    int mb8; // +0xb8
-};
-
-
-bool FUN_142252b70(Object* apArg1)
-{
-    return ((apArg1->mb8 & 0x600) == 0x600);
+    return ((Flags & 0x600) == 0x600);
 }
-}   // namespace f4m_142252b70
+}
+}
 
 // @f4 0x142252b90
 namespace f4m_142252b90 {

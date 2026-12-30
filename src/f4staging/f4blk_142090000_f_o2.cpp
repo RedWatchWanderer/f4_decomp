@@ -1,14 +1,18 @@
 // src/f4staging/f4blk_142090000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASMovieRootBase.h"
 
 
 // @f4 0x14209fe00
-namespace f4m_14209fe00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_14209fe00() {
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x14209fe00
+void ASMovieRootBase::GenerateTouchEvents(unsigned int)
+{
 }
-}   // namespace f4m_14209fe00
+}
+}
 
 // @f4 0x14209fe10
 namespace f4m_14209fe10 {

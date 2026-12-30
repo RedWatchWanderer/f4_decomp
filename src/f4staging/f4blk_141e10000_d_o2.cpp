@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "bhkCharacterPointCollector.h"
+#include "bhkCharacterProxy.h"
 
 // @f4 0x141e1d040
 namespace f4m_141e1d040 {
@@ -132,22 +134,11 @@ void FUN_141e1d100(Object* apArg1)
 }   // namespace f4m_141e1d100
 
 // @f4 0x141e1d110
-namespace f4m_141e1d110 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141e1d110
+void bhkCharacterProxy::ClearCollectorCollisionData()
 {
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void FUN_141e1bb10(void*);
-
-void FUN_141e1d110(Object* apArg1)
-{
-    FUN_141e1bb10(&apArg1->m20);
+    m_ignoredCollisionStartCollector.ClearCollisionData();
 }
-}   // namespace f4m_141e1d110
 
 // @f4 0x141e1d120
 namespace f4m_141e1d120 {

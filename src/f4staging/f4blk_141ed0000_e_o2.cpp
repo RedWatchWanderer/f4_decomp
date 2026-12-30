@@ -213,26 +213,32 @@ hkbGetUpModifier::hkbGetUpModifier(const hkbGetUpModifier& mod)
 
 // @f4 0x141ede2d0
 namespace f4m_141ede2d0 {
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
-
 class hkbContext;
+
+class hkBool
+{
+public:
+    char m_bool;   // 0x0
+};
 
 class hkbGetUpModifier
 {
 public:
-    virtual void activate(const hkbContext& context);
+    virtual ~hkbGetUpModifier();
+    virtual void activate(const hkbContext& context);   // slot 7 in the game
 
-    uint8_t unknown008[0x78];
-    float unknown080;
-    float unknown084;
-    uint8_t unknown088;
+    char pad08[0x78];
+    float m_timeSinceBegin;   // 0x80
+    float m_timeStep;   // 0x84
+    hkBool m_initNextModify;   // 0x88
 };
 
-void FUN_141ede2d0(hkbGetUpModifier* object, const hkbContext& context)
+// src: PC_PDB_2019 0x141ede2d0
+void hkbGetUpModifier::activate(const hkbContext& context)
 {
-    object->unknown088 = 1;
-    object->unknown080 = 0.0f;
-    object->unknown084 = 0.0f;
+    m_initNextModify.m_bool = 1;
+    m_timeSinceBegin = 0.0f;
+    m_timeStep = 0.0f;
 }
 }   // namespace f4m_141ede2d0
 

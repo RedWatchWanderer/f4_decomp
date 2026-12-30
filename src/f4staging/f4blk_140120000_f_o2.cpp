@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <windows.h>
+#include "TESFile.h"
 
 // @f4 0x14012f470
 namespace f4m_14012f470 {
@@ -292,27 +293,18 @@ bool Owner_14012f770::FUN_14012f770(void* a)
 }   // namespace f4m_14012f770
 
 // @f4 0x14012f980
-namespace f4m_14012f980 {
-struct Node14012f980 {
-    uint8_t unk000[0x358];
-    uint32_t childCount;
-    uint32_t unk35C;
-    Node14012f980** children;
-};
-
-// Index 0 is the node itself, 1..childCount its children; anything else gives nothing.
-Node14012f980* FUN_14012f980(Node14012f980* node, uint32_t index)
+// src: PC_PDB_2019 0x14012f980
+TESFile* TESFile::GetIndexFile(unsigned int index)
 {
-    if (index > node->childCount)
-        return nullptr;
+    if (index > iMasterCount)
+        return NULL;
     if (index == 0)
-        return node;
-    Node14012f980** children = node->children;
-    if (!children)
-        return nullptr;
-    return children[index - 1];
+        return this;
+    TESFile** masters = m_pMasterPtrs;
+    if (!masters)
+        return NULL;
+    return masters[index - 1];
 }
-}   // namespace f4m_14012f980
 
 // @f4 0x14012f9b0
 namespace f4m_14012f9b0 {
@@ -386,8 +378,9 @@ uint32_t TableObj::FUN_14012fa00(const void* target) {
 }   // namespace f4m_14012fa00
 
 // @f4 0x14012fa40
-namespace f4m_14012fa40 {
-extern "C" void FUN_140132930(void* self);
 // src: PC_PDB_2019 0x14012fa40
-void FUN_14012fa40(void* self) { FUN_140132930(self); }
-}   // namespace f4m_14012fa40
+void TESFile::ClearMasters()
+{
+    ClearMasterLists();
+}
+

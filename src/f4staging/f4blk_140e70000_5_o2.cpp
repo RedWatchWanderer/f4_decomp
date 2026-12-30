@@ -538,26 +538,29 @@ void Object_140e75690::FUN_140e75690(float a_value)
 
 // @f4 0x140e756b0
 namespace f4m_140e756b0 {
-extern "C" {
-extern float DAT_142c4b1f0;
-}
+extern float DAT_142c4b1f0;   // -1.0f
 
-struct FloatOwner {
-    char precedingFields[0x41c];
-    float value;
-};
-
-struct Holder {
-    void* precedingField;
-    FloatOwner* owner;
-};
-
-// FUN_140e756b0: returns the owner's value, or a default when there is no owner.
-float FUN_140e756b0(Holder* self)
+struct MiddleHighProcessData
 {
-    FloatOwner* owner = self->owner;
+    char pad00[0x41c];
+    float fFurnitureEntryFootstepDeltaTarget;   // 0x41C
+};
+
+class AIProcess
+{
+public:
+    float GetFurnitureEntryFootstepDeltaTarget() const;
+
+    char pad00[0x8];
+    MiddleHighProcessData* pMiddleHigh;   // 0x8
+};
+
+// src: PC_PDB_2019 0x140e756b0
+float AIProcess::GetFurnitureEntryFootstepDeltaTarget() const
+{
+    MiddleHighProcessData* owner = pMiddleHigh;
     if (owner)
-        return owner->value;
+        return owner->fFurnitureEntryFootstepDeltaTarget;
     return DAT_142c4b1f0;
 }
 }   // namespace f4m_140e756b0

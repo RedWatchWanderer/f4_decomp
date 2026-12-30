@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSProcedureEatExecState.h"
 
 // @f4 0x1406cb020
 namespace f4m_1406cb020 {
@@ -1198,36 +1199,21 @@ void FUN_1406cbf40(void* object, Container* const& containerRef)
 }   // namespace f4m_1406cbf40
 
 // @f4 0x1406cbf80
-namespace f4m_1406cbf80 {
-void FUN_1406cbf80(void* rcx)
+// src: PC_PDB_2019 0x1406cbf80
+void BGSProcedureEatExecState::RecycleChildren()
 {
-    *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
+    pTargetFoodObject = NULL;
 }
-}   // namespace f4m_1406cbf80
 
 // @f4 0x1406cbf90
-namespace f4m_1406cbf90 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1406cbf90
+void BGSProcedureEatExecState::Init(bool abCreateFakeFood)
 {
-	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-};
-
-
-
-void FUN_1406cbf90(Object* apThis, unsigned char auiArg1)
-{
-	apThis->u14 = 0;
-	apThis->u15 = (unsigned char)auiArg1;
-	apThis->u8 = 0;
-	apThis->u10 = 0xf;
+    bAteRealFood = false;
+    bCreateFakeFood = (unsigned char)abCreateFakeFood;
+    pTargetFoodObject = NULL;
+    uiTargetFoodType = 0xf;
 }
-}   // namespace f4m_1406cbf90
 
 // @f4 0x1406cbfb0
 namespace f4m_1406cbfb0 {

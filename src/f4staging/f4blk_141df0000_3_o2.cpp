@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141df0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkpWheelFrictionConstraintData.h"
 
 
 // @f4 0x141df3000
@@ -313,34 +314,31 @@ void * BSLookAtModifierBoneData::operator new(unsigned __int64, void * arg1)
 }   // namespace f4m_141df3340
 
 // @f4 0x141df3350
-namespace f4m_141df3350 {
-extern unsigned char DAT_14656fbe0[];
+extern const hkClass DAT_14656fbe0;   // hkpWheelFrictionConstraintDataRuntimeClass
 
-void* FUN_141df3350()
+// src: PC_PDB_2019 0x141df3350
+const hkClass& hkpWheelFrictionConstraintData::Runtime::staticClass()
 {
     return DAT_14656fbe0;
 }
-}   // namespace f4m_141df3350
 
 // @f4 0x141df3360
-namespace f4m_141df3360 {
-extern unsigned char DAT_14656fb90[];
+extern const hkClass DAT_14656fb90;   // hkpWheelFrictionConstraintDataAtomsClass
 
-void* FUN_141df3360()
+// src: PC_PDB_2019 0x141df3360
+const hkClass& hkpWheelFrictionConstraintData::Atoms::staticClass()
 {
     return DAT_14656fb90;
 }
-}   // namespace f4m_141df3360
 
 // @f4 0x141df3370
-namespace f4m_141df3370 {
-extern unsigned char DAT_14656fc60[];
+extern const hkClass DAT_14656fc60;   // hkpWheelFrictionConstraintDataClass
 
-void* FUN_141df3370()
+// src: PC_PDB_2019 0x141df3370
+const hkClass& hkpWheelFrictionConstraintData::staticClass()
 {
     return DAT_14656fc60;
 }
-}   // namespace f4m_141df3370
 
 // @f4 0x141df3380
 namespace f4m_141df3380 {

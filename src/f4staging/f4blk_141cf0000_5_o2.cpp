@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include "BSProceduralLightningController.h"
 
 // @f4 0x141cf50a0
 namespace f4m_141cf50a0 {
@@ -795,14 +796,11 @@ unsigned char FUN_141cf5dd0(Object* apThis)
 }   // namespace f4m_141cf5dd0
 
 // @f4 0x141cf5e00
-namespace f4m_141cf5e00 {
-class BSProceduralLightningController;
-
-unsigned int FUN_141cf5e00(const BSProceduralLightningController*)
+// src: PC_PDB_2019 0x141cf5e00
+unsigned short BSProceduralLightningController::GetInterpolatorCount() const
 {
     return 0x9u;
 }
-}   // namespace f4m_141cf5e00
 
 // @f4 0x141cf5e10
 namespace f4m_141cf5e10 {
@@ -971,23 +969,17 @@ void FUN_141cf5ef0(Table* table, RefCounted* object, uint16_t index)
 }   // namespace f4m_141cf5ef0
 
 // @f4 0x141cf5f30
-namespace f4m_141cf5f30 {
-class BSProceduralLightningController;
-
-int FUN_141cf5f30(const BSProceduralLightningController*)
+// src: PC_PDB_2019 0x141cf5f30
+NiInterpolator* BSProceduralLightningController::CreatePoseInterpolator(unsigned short)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141cf5f30
 
 // @f4 0x141cf5f40
-namespace f4m_141cf5f40 {
-class BSProceduralLightningController;
-
-void FUN_141cf5f40(BSProceduralLightningController*)
+// src: PC_PDB_2019 0x141cf5f40
+void BSProceduralLightningController::SynchronizePoseInterpolator(NiInterpolator*, unsigned short)
 {
 }
-}   // namespace f4m_141cf5f40
 
 // @f4 0x141cf5f50
 namespace f4m_141cf5f50 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
+#include "BSResource_IEntryDB.h"
 
 // @f4 0x141b6d030
 namespace f4m_141b6d030 {
@@ -553,15 +554,19 @@ bool FUN_141b6d6c0()
 }   // namespace f4m_141b6d6c0
 
 // @f4 0x141b6d6e0
-namespace f4m_141b6d6e0 {
-extern uint32_t DAT_145c05fe0;
-
-// Sets the global value.
-void FUN_141b6d6e0(uint32_t value)
-{
-    DAT_145c05fe0 = value;
+namespace BSResource {
+class IEntryDB;
 }
-}   // namespace f4m_141b6d6e0
+
+extern unsigned int DAT_145c05fe0;   // BSResource::IEntryDB::PrimaryLoadingThreadID
+
+namespace BSResource {
+// src: PC_PDB_2019 0x141b6d6e0
+void IEntryDB::SetPrimaryLoadingThreadID(unsigned int aThreadID)
+{
+    DAT_145c05fe0 = aThreadID;
+}
+}
 
 // @f4 0x141b6d6f0
 namespace f4m_141b6d6f0 {

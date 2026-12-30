@@ -4,6 +4,9 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArenaScrapAllocBase.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141b13030
 namespace f4m_141b13030 {
@@ -302,25 +305,11 @@ void FUN_141b13890()
 }   // namespace f4m_141b13890
 
 // @f4 0x141b138a0
-namespace f4m_141b138a0 {
-// The scrap heap that backs the allocation.  src: reasoned name
-struct ScrapHeap {
-    char pad00[0x08];
-};
-
-extern "C" void* FUN_141b13f70(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
-
-// A holder of the thread scrap heap.  src: reasoned name
-struct ScrapHeapRef {
-    ScrapHeap* heap;   // +0x00
-};
-
-// Allocates an array from the holder's scrap heap.
-void* FUN_141b138a0(ScrapHeapRef* self, uint32_t count)
+// src: PC_PDB_2019 0x141b138a0
+void* BSTObjectArenaScrapAlloc::Allocate(unsigned int auiSize) const
 {
-    return FUN_141b13f70(self->heap, count, 8);
+    return pScrapHeap->Allocate(auiSize, 8);
 }
-}   // namespace f4m_141b138a0
 
 // @f4 0x141b138c0
 namespace f4m_141b138c0 {
@@ -551,27 +540,19 @@ bool FindTrimmedStringBounds(const char* text, size_t* first, size_t* last)
 }   // namespace f4m_141b13cf0
 
 // @f4 0x141b13d90
-namespace f4m_141b13d90 {
-void FUN_141b13f70(void* a, void* b, uint64_t value);
-
-// Forwards with the value widened.
-void FUN_141b13d90(void* a, void* b, uint32_t value)
+// src: PC_PDB_2019 0x141b13d90
+void* ScrapHeap::AllocateAlignImpl(unsigned __int64 aSize, unsigned int aAlignment)
 {
-    FUN_141b13f70(a, b, value);
+    return Allocate(aSize, aAlignment);
 }
-}   // namespace f4m_141b13d90
 
 // @f4 0x141b13da0
-namespace f4m_141b13da0 {
-void FUN_141b14580(void* heap, void* memory);
-
-// src: modding community (ScrapHeap::Deallocate is FUN_141b14580); frees *pointer from the heap and clears it.
-void FUN_141b13da0(void* heap, void** pointer)
+// src: PC_PDB_2019 0x141b13da0
+void ScrapHeap::DeallocateAlignImpl(void*& apBlock)
 {
-    FUN_141b14580(heap, *pointer);
-    *pointer = 0;
+    Deallocate(apBlock);
+    apBlock = 0;
 }
-}   // namespace f4m_141b13da0
 
 // @f4 0x141b13dd0
 namespace f4m_141b13dd0 {

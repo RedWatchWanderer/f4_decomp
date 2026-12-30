@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESEnchantableForm.h"
+#include "TESFileArray.h"
 
 // @f4 0x140150290
 namespace f4m_140150290 {
@@ -138,12 +140,10 @@ void TESEnchantableForm::FUN_140150450()
 }   // namespace f4m_140150450
 
 // @f4 0x140150470
-namespace f4m_140150470 {
-// Does nothing (an empty override or callback).
-void FUN_140150470()
+// src: PC_PDB_2019 0x140150470
+void TESEnchantableForm::ClearDataComponent()
 {
 }
-}   // namespace f4m_140150470
 
 // @f4 0x140150480
 namespace f4m_140150480 {
@@ -460,69 +460,39 @@ uint32_t TESEnchantableForm::FUN_140150900() const
 }   // namespace f4m_140150900
 
 // @f4 0x140150910
-namespace f4m_140150910 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint16_t unk12;
-};
-
-unsigned int FUN_140150910(UnkObject* self) {
-    return self->unk12;
+// src: PC_PDB_2019 0x140150910
+unsigned short TESEnchantableForm::QBaseCharge() const
+{
+    return iAmountofEnchantment;
 }
-}   // namespace f4m_140150910
 
 // @f4 0x140150920
-namespace f4m_140150920 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_140150920(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140150920
+EnchantmentItem* TESEnchantableForm::QBaseEnchanting() const
+{
+    return pFormEnchanting;
 }
-}   // namespace f4m_140150920
 
 // @f4 0x140150930
-namespace f4m_140150930 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint16_t unk12;
-};
-
-void FUN_140150930(UnkObject* self, uint16_t value) {
-    self->unk12 = value;
+// src: PC_PDB_2019 0x140150930
+void TESEnchantableForm::SetBaseCharge(unsigned short ausAmount)
+{
+    iAmountofEnchantment = ausAmount;
 }
-}   // namespace f4m_140150930
 
 // @f4 0x140150940
-namespace f4m_140150940 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void FUN_140150940(UnkObject* self, void* value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x140150940
+void TESEnchantableForm::SetBaseEnchanting(EnchantmentItem* apEnch)
+{
+    pFormEnchanting = apEnch;
 }
-}   // namespace f4m_140150940
 
 // @f4 0x140150950
-namespace f4m_140150950 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-};
-
-void FUN_140150950(UnkObject* self, uint16_t value) {
-    self->unk10 = value;
+// src: PC_PDB_2019 0x140150950
+void TESEnchantableForm::SetCastingType(MagicSystem::CastingType aeCastingType)
+{
+    eCastingType = aeCastingType;
 }
-}   // namespace f4m_140150950
 
 // @f4 0x140150960
 namespace f4m_140150960 {
@@ -687,14 +657,11 @@ void* FUN_140150de0(SourceArray* self)
 }   // namespace f4m_140150de0
 
 // @f4 0x140150ec0
-namespace f4m_140150ec0 {
-void FUN_140151180(void* const* item, uint32_t count);
-
-void FUN_140150ec0(void* item)
+// src: PC_PDB_2019 0x140150ec0
+const TESFileArray* TESFileArray::AddNew(TESFile* apFile)
 {
-    FUN_140151180(&item, 1);
+    return GetOrCreate(&apFile, 1);
 }
-}   // namespace f4m_140150ec0
 
 // @f4 0x140150ef0
 namespace f4m_140150ef0 {

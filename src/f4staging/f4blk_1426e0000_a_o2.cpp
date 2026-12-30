@@ -6,6 +6,11 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor.h"
+#include "BSScript_ObjBindPolicyInternal_WritePropertyFunctor.h"
 
 // @f4 0x1426ea030
 namespace f4m_1426ea030 {
@@ -928,15 +933,24 @@ unsigned int FUN_1426eaa70(UnkObject* self) {
 
 // @f4 0x1426eaa80
 namespace f4m_1426eaa80 {
-struct Object_1426eaa80 {
+namespace BSScript {
+class BoundScript
+{
+public:
+    enum DiffType : int;
+
+    BoundScript::DiffType QDiffType() const;
+
     char pad00[0x10];
-    int32_t mode : 3;  // 10
+    BoundScript::DiffType eDiffType : 3;   // 0x10
+    unsigned int uiPropertyCount : 29;
 };
 
-// Returns the signed 3-bit field at +0x10.
-int32_t FUN_1426eaa80(Object_1426eaa80* object)
+// src: PC_PDB_2019 0x1426eaa80
+BoundScript::DiffType BoundScript::QDiffType() const
 {
-    return object->mode;
+    return eDiffType;
+}
 }
 }   // namespace f4m_1426eaa80
 
@@ -958,29 +972,26 @@ bool NiAVObject::FUN_1426eaa90()
 }   // namespace f4m_1426eaa90
 
 // @f4 0x1426eaaa0
-namespace f4m_1426eaaa0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-unsigned int FUN_1426eaaa0(UnkObject* self) {
-    return self->unk08;
+namespace BSScript {
+namespace ObjBindPolicyInternal {
+// src: PC_PDB_2019 0x1426eaaa0
+bool FindBoundObjectOnChildFunctor::QFound() const
+{
+    return bFound;
 }
-}   // namespace f4m_1426eaaa0
+}
+}
 
 // @f4 0x1426eaab0
-namespace f4m_1426eaab0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int FUN_1426eaab0(UnkObject* self) {
-    return self->unk10;
+namespace BSScript {
+namespace ObjBindPolicyInternal {
+// src: PC_PDB_2019 0x1426eaab0
+bool FindBoundObjectOnParentFunctor::QFound() const
+{
+    return bFound;
 }
-}   // namespace f4m_1426eaab0
+}
+}
 
 // @f4 0x1426eaac0
 namespace f4m_1426eaac0 {
@@ -1097,26 +1108,26 @@ int FUN_1426eab60(Owner_1426eab60* self) { return self->value; }
 }   // namespace f4m_1426eab60
 
 // @f4 0x1426eab70
-namespace f4m_1426eab70 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1426eab70 {
-    int value;
-};
-
-// Returns the object's value field.
-int FUN_1426eab70(Owner_1426eab70* self) { return self->value; }
-}   // namespace f4m_1426eab70
+namespace BSScript {
+namespace ObjBindPolicyInternal {
+// src: PC_PDB_2019 0x1426eab70
+unsigned int CalculateAttachmentSizeFunctor::QSize() const
+{
+    return uiSize;
+}
+}
+}
 
 // @f4 0x1426eab80
-namespace f4m_1426eab80 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1426eab80 {
-    int value;
-};
-
-// Returns the object's value field.
-int FUN_1426eab80(Owner_1426eab80* self) { return self->value; }
-}   // namespace f4m_1426eab80
+namespace BSScript {
+namespace ObjBindPolicyInternal {
+// src: PC_PDB_2019 0x1426eab80
+unsigned int CalculatePropertySizeFunctor::QSize() const
+{
+    return uiSize;
+}
+}
+}
 
 // @f4 0x1426eab90
 namespace f4m_1426eab90 {
@@ -1153,17 +1164,15 @@ uint32_t SubtractDwordFieldsAt4And8_1426eabb0(const uint32_t* fields) {
 }   // namespace f4m_1426eabb0
 
 // @f4 0x1426eabc0
-namespace f4m_1426eabc0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int FUN_1426eabc0(UnkObject* self) {
-    return self->unk10;
+namespace BSScript {
+namespace ObjBindPolicyInternal {
+// src: PC_PDB_2019 0x1426eabc0
+bool WritePropertyFunctor::QSuccess() const
+{
+    return bSuccess;
 }
-}   // namespace f4m_1426eabc0
+}
+}
 
 // @f4 0x1426eabd0
 namespace f4m_1426eabd0 {

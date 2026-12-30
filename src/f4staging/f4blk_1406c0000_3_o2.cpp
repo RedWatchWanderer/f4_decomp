@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BGSProcedureActivateExecState.h"
+#include "BGSProcessContext.h"
 
 // @f4 0x1406c3000
 namespace f4m_1406c3000 {
@@ -765,31 +767,18 @@ void Object_1406c3820::FUN_1406c3820(uint32_t a_index)
 }   // namespace f4m_1406c3820
 
 // @f4 0x1406c3840
-namespace f4m_1406c3840 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-unsigned int FUN_1406c3840(UnkObject* self) {
-    return self->unk10;
+// src: PC_PDB_2019 0x1406c3840
+bool BGSProcessContext::QIsNodeDone() const
+{
+    return bNodeDone;
 }
-}   // namespace f4m_1406c3840
 
 // @f4 0x1406c3850
-namespace f4m_1406c3850 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
-};
-
-unsigned int FUN_1406c3850(UnkObject* self) {
-    return self->unk11;
+// src: PC_PDB_2019 0x1406c3850
+bool BGSProcessContext::QNodeSucceeded() const
+{
+    return bNodeSucceeded;
 }
-}   // namespace f4m_1406c3850
 
 // @f4 0x1406c3860
 namespace f4m_1406c3860 {
@@ -1359,32 +1348,17 @@ void FUN_1406c3d20(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg
 }   // namespace f4m_1406c3d20
 
 // @f4 0x1406c3d50
-namespace f4m_1406c3d50 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x1406c3d50
+void BGSProcedureActivateExecState::Init(
+    BGSProcessContext& arContext, IAITarget* apActivateItem, int aiNumToActivate, TESBoundObject* apAcquireObject)
 {
-	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	char pad40[0x18];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned char u60;
-};
-
-void FUN_1406c66b0();
-
-void FUN_1406c3d50(Object* apThis, void*, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned __int64 auiArg4)
-{
-	apThis->u30 = auiArg2;
-	apThis->u58 = (unsigned int)auiArg3;
-	apThis->u5c = 0;
-	apThis->u60 = 0;
-	apThis->u38 = auiArg4;
-	FUN_1406c66b0();
+    pActivateItem = apActivateItem;
+    iNumToActivate = (unsigned int)aiNumToActivate;
+    fActivateAnimTimer = 0;
+    bActivateAnim = false;
+    pActivateObject = apAcquireObject;
+    SetLocationFromTarget(arContext);
 }
-}   // namespace f4m_1406c3d50
 
 // @f4 0x1406c3d80
 namespace f4m_1406c3d80 {
@@ -1566,21 +1540,11 @@ void BGSProcedureActivateExecState::Process(BGSProcessContext& arContext)
 }   // namespace f4m_1406c3f40
 
 // @f4 0x1406c3fd0
-namespace f4m_1406c3fd0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void FUN_1406c3fd0(UnkObject* self, void* value) {
-    self->unk30 = value;
+// src: PC_PDB_2019 0x1406c3fd0
+void BGSProcedureActivateExecState::SetExternalTarget(IAITarget* apTarget)
+{
+    pActivateItem = apTarget;
 }
-}   // namespace f4m_1406c3fd0
 
 // @f4 0x1406c3fe0
 namespace f4m_1406c3fe0 {

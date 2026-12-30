@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSBoneLODExtraData.h"
+#include "BSMasterParticleSystem.h"
+#include "BSSegmentDataStorage.h"
 
 // @f4 0x141cf9070
 namespace f4m_141cf9070 {
@@ -85,16 +88,13 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 }   // namespace f4m_141cf90d0
 
 // @f4 0x141cf9230
-namespace f4m_141cf9230 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cf8f90();
-
-void FUN_141cf9230(void)
+namespace CreateNS_BSBoneLODExtraData {
+// src: PC_PDB_2019 0x141cf9230
+NiObject* Create()
 {
-    FUN_141cf8f90();
-    return;
+    return BSBoneLODExtraData::CreateObject();
 }
-}   // namespace f4m_141cf9230
+}
 
 // @f4 0x141cf9240
 namespace f4m_141cf9240 {
@@ -710,14 +710,11 @@ void Array::FUN_141cf9910(uint32_t count)
 }   // namespace f4m_141cf9910
 
 // @f4 0x141cf9950
-namespace f4m_141cf9950 {
-class BSBoneLODExtraData;
-
-bool FUN_141cf9950(const BSBoneLODExtraData*)
+// src: PC_PDB_2019 0x141cf9950
+bool BSBoneLODExtraData::KeepForExport() const
 {
     return true;
 }
-}   // namespace f4m_141cf9950
 
 // @f4 0x141cf9960
 namespace f4m_141cf9960 {
@@ -920,12 +917,10 @@ BSSegmentDataStorage* FUN_141cf9be0(BSSegmentDataStorage* self)
 }   // namespace f4m_141cf9be0
 
 // @f4 0x141cf9bf0
-namespace f4m_141cf9bf0 {
-// Does nothing (an empty override or callback).
-void FUN_141cf9bf0()
+// src: PC_PDB_2019 0x141cf9bf0
+void BSSegmentDataStorage::CopyMembers(BSSegmentDataStorage*, NiCloningProcess&)
 {
 }
-}   // namespace f4m_141cf9bf0
 
 // @f4 0x141cf9c00
 namespace f4m_141cf9c00 {
@@ -1027,14 +1022,44 @@ extern "C" void FUN_141cf9c20(void* self)
 
 // @f4 0x141cf9c60
 namespace f4m_141cf9c60 {
-extern char DAT_14609be70;
+class BSFixedString;
+class BSSegmentDataStorage;
+class NiExtraData;
 
-void* FUN_141b97a10(void* object, void* table);
+extern const BSFixedString DAT_14609be70;   // BSSegmentDataStorage::TagS
 
-// src: reasoned; true when FUN_141b97a10 finds the object in the global table. Name unknown.
-bool FUN_141cf9c60(void* object)
+class NiObjectNET
 {
-    return FUN_141b97a10(object, &DAT_14609be70) != 0;
+public:
+    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
+};
+
+class NiAVObject : public NiObjectNET
+{
+};
+
+class BSGeometry : public NiAVObject
+{
+};
+
+class BSTriShape : public BSGeometry
+{
+};
+
+class BSSubIndexTriShape : public BSTriShape
+{
+};
+
+class BSSegmentDataStorage
+{
+public:
+    static bool HasExtra(BSSubIndexTriShape* apObject);
+};
+
+// src: PC_PDB_2019 0x141cf9c60
+bool BSSegmentDataStorage::HasExtra(BSSubIndexTriShape* apObject)
+{
+    return apObject->GetExtraData(DAT_14609be70) != NULL;
 }
 }   // namespace f4m_141cf9c60
 
@@ -1267,11 +1292,9 @@ struct Writer{virtual void v0();virtual void v1();virtual void v2();virtual void
 }   // namespace f4m_141cf9f20
 
 // @f4 0x141cf9fd0
-namespace f4m_141cf9fd0 {
-class BSMasterParticleSystem;
-
-bool FUN_141cf9fd0(const BSMasterParticleSystem*)
+// src: PC_PDB_2019 0x141cf9fd0
+bool BSMasterParticleSystem::IsEqual(NiObject*)
 {
     return false;
 }
-}   // namespace f4m_141cf9fd0
+

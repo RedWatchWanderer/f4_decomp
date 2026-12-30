@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESEffectShader.h"
 
 // @f4 0x1403110f0
 namespace f4m_1403110f0 {
@@ -85,12 +86,10 @@ void FUN_140311170(Object* apArg1)
 }   // namespace f4m_140311170
 
 // @f4 0x140311200
-namespace f4m_140311200 {
-// Does nothing (an empty override or callback).
-void FUN_140311200()
+// src: PC_PDB_2019 0x140311200
+void TESEffectShader::InitializeData()
 {
 }
-}   // namespace f4m_140311200
 
 // @f4 0x140311210
 namespace f4m_140311210 {

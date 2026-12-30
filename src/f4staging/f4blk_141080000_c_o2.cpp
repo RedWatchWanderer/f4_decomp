@@ -6,6 +6,7 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "CombatState.h"
 
 // @f4 0x14108c030
 namespace f4m_14108c030 {
@@ -519,12 +520,10 @@ void FUN_14108cda0(FloatHolder_14108cda0* holder)
 }   // namespace f4m_14108cda0
 
 // @f4 0x14108cdc0
-namespace f4m_14108cdc0 {
-// Does nothing (an empty override or callback).
-void FUN_14108cdc0()
+// src: PC_PDB_2019 0x14108cdc0
+void CombatState::ReloadingWeapon(TESObjectWEAP*, bool)
 {
 }
-}   // namespace f4m_14108cdc0
 
 // @f4 0x14108cdd0
 namespace f4m_14108cdd0 {
@@ -579,12 +578,10 @@ void Obj_14108cdf0::FUN_14108cdf0(float unused, float delta) {
 }   // namespace f4m_14108cdf0
 
 // @f4 0x14108ce60
-namespace f4m_14108ce60 {
-// Does nothing (an empty override or callback).
-void FUN_14108ce60()
+// src: PC_PDB_2019 0x14108ce60
+void CombatState::PreActivateReference(TESObjectREFR* apRef)
 {
 }
-}   // namespace f4m_14108ce60
 
 // @f4 0x14108ce70
 namespace f4m_14108ce70 {

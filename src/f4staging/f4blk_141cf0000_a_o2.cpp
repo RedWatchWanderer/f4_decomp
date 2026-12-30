@@ -5,6 +5,10 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSMasterParticleSystem.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cfa100
 namespace f4m_141cfa100 {
@@ -157,15 +161,11 @@ void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, u
 }   // namespace f4m_141cfa320
 
 // @f4 0x141cfa3d0
-namespace f4m_141cfa3d0 {
-void FUN_141b97e60();
-
-void FUN_141cfa3d0(void)
+// src: PC_PDB_2019 0x141cfa3d0
+void BSMasterParticleSystem::PostLinkObject(NiStream& kStream)
 {
-    FUN_141b97e60();
-    return;
+    NiObjectNET::PostLinkObject(kStream);
 }
-}   // namespace f4m_141cfa3d0
 
 // @f4 0x141cfa3e0
 namespace f4m_141cfa3e0 {
@@ -849,16 +849,13 @@ bool Object::FUN_141cfaa20()
 }   // namespace f4m_141cfaa20
 
 // @f4 0x141cfab10
-namespace f4m_141cfab10 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141cf9fe0();
-
-void FUN_141cfab10(void)
+namespace CreateNS_BSMasterParticleSystem {
+// src: PC_PDB_2019 0x141cfab10
+NiObject* Create()
 {
-    FUN_141cf9fe0();
-    return;
+    return BSMasterParticleSystem::CreateObject();
 }
-}   // namespace f4m_141cfab10
+}
 
 // @f4 0x141cfab20
 namespace f4m_141cfab20 {

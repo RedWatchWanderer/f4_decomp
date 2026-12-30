@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <string.h>
 #include <windows.h>
+#include "BSPathingRequest.h"
+#include "PathingRequest.h"
+#include "PathingStreamMasterFileRead.h"
 
 // @f4 0x14077b0e0
 namespace f4m_14077b0e0 {
@@ -431,26 +434,18 @@ int FUN_14077b640()
 }   // namespace f4m_14077b640
 
 // @f4 0x14077b680
-namespace f4m_14077b680 {
-void FUN_1424c2480();
-
-void FUN_14077b680(void)
+// src: PC_PDB_2019 0x14077b680
+void PathingRequest::Write(BSPathingStreamWrite& arStream) const
 {
-    FUN_1424c2480();
-    return;
+    BSPathingRequest::Write(arStream);
 }
-}   // namespace f4m_14077b680
 
 // @f4 0x14077b690
-namespace f4m_14077b690 {
-void FUN_1424c25b0();
-
-void FUN_14077b690(void)
+// src: PC_PDB_2019 0x14077b690
+void PathingRequest::Read(BSPathingStreamRead& arStream)
 {
-    FUN_1424c25b0();
-    return;
+    BSPathingRequest::Read(arStream);
 }
-}   // namespace f4m_14077b690
 
 // @f4 0x14077b6a0
 namespace f4m_14077b6a0 {
@@ -1227,49 +1222,29 @@ bool PathingStreamMasterFileRead::FUN_14077bf20(uint8_t* value)
 }   // namespace f4m_14077bf20
 
 // @f4 0x14077bf60
-namespace f4m_14077bf60 {
-struct Buffer
+// src: PC_PDB_2019 0x14077bf60
+bool PathingStreamMasterFileRead::DoRead(char& arRetChar)
 {
-    uint8_t unknown000[8];
-    uint8_t* unknown008;
-};
-
-bool FUN_14077bf60(Buffer* object, uint8_t* destination)
-{
-    memcpy_s(destination, 1, object->unknown008, 1);
-    ++object->unknown008;
+    memcpy_s(&arRetChar, 1, pPointer, 1);
+    ++pPointer;
     return true;
 }
-}   // namespace f4m_14077bf60
 
 // @f4 0x14077bfa0
-namespace f4m_14077bfa0 {
-struct Buffer
+// src: PC_PDB_2019 0x14077bfa0
+bool PathingStreamMasterFileRead::DoRead(unsigned char& arRetByte)
 {
-    uint8_t unknown000[8];
-    uint8_t* unknown008;
-};
-
-bool FUN_14077bfa0(Buffer* object, uint8_t* destination)
-{
-    memcpy_s(destination, 1, object->unknown008, 1);
-    ++object->unknown008;
+    memcpy_s(&arRetByte, 1, pPointer, 1);
+    ++pPointer;
     return true;
 }
-}   // namespace f4m_14077bfa0
 
 // @f4 0x14077bfe0
-namespace f4m_14077bfe0 {
-struct Stream
+// src: PC_PDB_2019 0x14077bfe0
+bool PathingStreamMasterFileRead::DoRead(short& arRetShort)
 {
-    uint8_t unknown000[0x8];
-    uint8_t* source;
-};
-
-bool FUN_14077bfe0(Stream* object, void* destination)
-{
-    memcpy_s(destination, 2, object->source, 2);
-    object->source += 2;
+    memcpy_s(&arRetShort, 2, pPointer, 2);
+    pPointer += 2;
     return true;
 }
-}   // namespace f4m_14077bfe0
+

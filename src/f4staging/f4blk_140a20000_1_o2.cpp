@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140a20000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGFxShaderFXTarget.h"
+#include "HUDCompassMarkerBase.h"
 
 
 // @f4 0x140a211c0
@@ -62,21 +64,11 @@ bool FUN_140a21210(void* context, ManagedObject* const& object)
 }   // namespace f4m_140a21210
 
 // @f4 0x140a21450
-namespace f4m_140a21450 {
-// src: reasoned name. An object with a byte at +0xb0.
-struct ByteAtb0 {
-    char unk00[0xb0];
-    uint8_t value;  // b0
-};
-
-void FUN_1420f1d40(ByteAtb0* object, uint8_t value);  // takes the object and the byte
-
-// src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
-void FUN_140a21450(ByteAtb0* object)
+// src: PC_PDB_2019 0x140a21450
+void HUDCompassMarkerBase::SetCompassMarkerColor()
 {
-    FUN_1420f1d40(object, object->value);
+    SetToHUDColor(bShowHUDWarningColor);
 }
-}   // namespace f4m_140a21450
 
 // @f4 0x140a21470
 namespace f4m_140a21470 {

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <string.h>
+#include "BSExtraData.h"
 
 // @f4 0x14007f020
 namespace f4m_14007f020 {
@@ -1456,13 +1457,11 @@ bool FUN_14007fd70(ExtraData* self, ExtraData* other)
 }   // namespace f4m_14007fd70
 
 // @f4 0x14007fd90
-namespace f4m_14007fd90 {
-// Always false (a trivial override).
-bool FUN_14007fd90()
+// src: PC_PDB_2019 0x14007fd90
+bool BSExtraData::CompareImpl(const BSExtraData& arCompare) const
 {
     return false;
 }
-}   // namespace f4m_14007fd90
 
 // @f4 0x14007fda0
 namespace f4m_14007fda0 {

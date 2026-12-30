@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "BGSScene.h"
+#include "BGSSceneAction.h"
+#include "BGSSceneActionConversationBase.h"
 
 // @f4 0x1402c2010
 namespace f4m_1402c2010 {
@@ -25,14 +28,13 @@ void FUN_1402c2010(void*, void* block)
 }   // namespace f4m_1402c2010
 
 // @f4 0x1402c2060
-namespace f4m_1402c2060 {
-extern float DAT_142c4b1f0;
+extern float DAT_142c4b1f0;   // -1.0f
 
-float FUN_1402c2060()
+// src: PC_PDB_2019 0x1402c2060
+float BGSSceneAction::GetActionPercentDone(const BGSScene*)
 {
     return DAT_142c4b1f0;
 }
-}   // namespace f4m_1402c2060
 
 // @f4 0x1402c2070
 namespace f4m_1402c2070 {
@@ -73,12 +75,10 @@ TESTopicBGSSceneEntry* TESTopicBGSSceneEntryKernel::FUN_1402c2070(TESTopicBGSSce
 }   // namespace f4m_1402c2070
 
 // @f4 0x1402c2130
-namespace f4m_1402c2130 {
-// Does nothing (an empty override or callback).
-void FUN_1402c2130()
+// src: PC_PDB_2019 0x1402c2130
+void BGSSceneAction::OnDelete()
 {
 }
-}   // namespace f4m_1402c2130
 
 // @f4 0x1402c2140
 namespace f4m_1402c2140 {
@@ -184,29 +184,18 @@ void* Object_1402c2220::FUN_1402c2220(int32_t index) const
 }   // namespace f4m_1402c2220
 
 // @f4 0x1402c2230
-namespace f4m_1402c2230 {
-struct Object_1402c2230
+// src: PC_PDB_2019 0x1402c2230
+BGSSoundOutput* BGSSceneActionConversationBase::QSoundOutputModel() const
 {
-    uint8_t unk00[0x60];
-    uint64_t value; // 0x60
-};
-
-// Returns the 64-bit field at offset 0x60.
-uint64_t FUN_1402c2230(const Object_1402c2230* object)
-{
-    return object->value;
+    return pOutputModel;
 }
-}   // namespace f4m_1402c2230
 
 // @f4 0x1402c2240
-namespace f4m_1402c2240 {
-struct Obj {
-    char m_pad_0x0[0xb0];
-    void* m_value;
-};
-
-void* FUN_1402c2240(Obj* self) { return self->m_value; }
-}   // namespace f4m_1402c2240
+// src: PC_PDB_2019 0x1402c2240
+BGSScene* BGSScene::QTemplateScene() const
+{
+    return pTemplateScene;
+}
 
 // @f4 0x1402c2250
 namespace f4m_1402c2250 {
@@ -443,12 +432,10 @@ void FUN_1402c2560(Table* table, const uint64_t* key, void* value)
 }   // namespace f4m_1402c2560
 
 // @f4 0x1402c2600
-namespace f4m_1402c2600 {
-// Does nothing (an empty override or callback).
-void FUN_1402c2600()
+// src: PC_PDB_2019 0x1402c2600
+void BGSSceneAction::SetInput()
 {
 }
-}   // namespace f4m_1402c2600
 
 // @f4 0x1402c2610
 namespace f4m_1402c2610 {

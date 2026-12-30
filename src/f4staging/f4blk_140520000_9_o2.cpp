@@ -7,15 +7,16 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include <string.h>
+#include "Script.h"
 
 // @f4 0x140529080
-namespace f4m_140529080 {
-// Always false (a trivial override).
-bool FUN_140529080()
+// src: PC_PDB_2019 0x140529080
+bool Script::SaveHavokSnapshot(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& arfReturnValue, unsigned int& aruiOffset)
 {
     return false;
 }
-}   // namespace f4m_140529080
 
 // @f4 0x140529090
 namespace f4m_140529090 {
@@ -109,40 +110,40 @@ bool Script::SetNPCWeight(const SCRIPT_PARAMETER *apParameters, const char *apCo
 }   // namespace f4m_140529090
 
 // @f4 0x140529230
-namespace f4m_140529230 {
-// Always false (a trivial override).
-bool FUN_140529230()
+// src: PC_PDB_2019 0x140529230
+bool Script::ShowClosestLocationForSphere(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return false;
 }
-}   // namespace f4m_140529230
 
 // @f4 0x140529240
-namespace f4m_140529240 {
-// Always false (a trivial override).
-bool FUN_140529240()
+// src: PC_PDB_2019 0x140529240
+bool Script::PrintShaderMacros(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return false;
 }
-}   // namespace f4m_140529240
 
 // @f4 0x140529250
-namespace f4m_140529250 {
-// Always true (a trivial override).
-bool FUN_140529250()
+// src: PC_PDB_2019 0x140529250
+bool Script::ToggleAudioOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140529250
 
 // @f4 0x140529260
-namespace f4m_140529260 {
-// Always true (a trivial override).
-bool FUN_140529260()
+// src: PC_PDB_2019 0x140529260
+bool Script::TogglePapyrusLog(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140529260
 
 // @f4 0x140529270
 namespace f4m_140529270 {
@@ -446,49 +447,49 @@ bool Cmd_DumpPapyrusEventRegistrations_Execute(const SCRIPT_PARAMETER* parameter
 }   // namespace f4m_1405294c0
 
 // @f4 0x140529690
-namespace f4m_140529690 {
-// Always true (a trivial override).
-bool FUN_140529690()
+// src: PC_PDB_2019 0x140529690
+bool Script::ToggleContextOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140529690
 
 // @f4 0x1405296c0
-namespace f4m_1405296c0 {
-// Always true (a trivial override).
-bool FUN_1405296c0()
+// src: PC_PDB_2019 0x1405296c0
+bool Script::CreateGrassAt(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405296c0
 
 // @f4 0x1405296d0
-namespace f4m_1405296d0 {
-// Always true (a trivial override).
-bool FUN_1405296d0()
+// src: PC_PDB_2019 0x1405296d0
+bool Script::SetWarning(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405296d0
 
 // @f4 0x1405296e0
-namespace f4m_1405296e0 {
-// Always true (a trivial override).
-bool FUN_1405296e0()
+// src: PC_PDB_2019 0x1405296e0
+bool Script::TestFadeNodes(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405296e0
 
 // @f4 0x1405296f0
-namespace f4m_1405296f0 {
-// Always false (a trivial override).
-bool FUN_1405296f0()
+// src: PC_PDB_2019 0x1405296f0
+bool Script::SoundCatMod(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return false;
 }
-}   // namespace f4m_1405296f0
 
 // @f4 0x140529700
 namespace f4m_140529700 {
@@ -672,49 +673,49 @@ bool Cmd_PrintQuestSceneInfo_Execute(const SCRIPT_PARAMETER* parameters, const c
 }   // namespace f4m_140529960
 
 // @f4 0x1405299c0
-namespace f4m_1405299c0 {
-// Always true (a trivial override).
-bool FUN_1405299c0()
+// src: PC_PDB_2019 0x1405299c0
+bool Script::IsInvulnerableFunction(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405299c0
 
 // @f4 0x1405299d0
-namespace f4m_1405299d0 {
-// Always true (a trivial override).
-bool FUN_1405299d0()
+// src: PC_PDB_2019 0x1405299d0
+bool Script::ToggleHUDOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405299d0
 
 // @f4 0x1405299e0
-namespace f4m_1405299e0 {
-// Always true (a trivial override).
-bool FUN_1405299e0()
+// src: PC_PDB_2019 0x1405299e0
+bool Script::SetHUDOverlayMode(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405299e0
 
 // @f4 0x1405299f0
-namespace f4m_1405299f0 {
-// Always true (a trivial override).
-bool FUN_1405299f0()
+// src: PC_PDB_2019 0x1405299f0
+bool Script::ToggleWeaponOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_1405299f0
 
 // @f4 0x140529a00
-namespace f4m_140529a00 {
-// Always true (a trivial override).
-bool FUN_140529a00()
+// src: PC_PDB_2019 0x140529a00
+bool Script::ToggleAnimationOverlay(
+    const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
-}   // namespace f4m_140529a00
 
 // @f4 0x140529a10
 namespace f4m_140529a10 {

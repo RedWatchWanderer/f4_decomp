@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "BGSSoundDescriptor.h"
 
 // @f4 0x1404be020
 namespace f4m_1404be020 {
@@ -147,12 +148,17 @@ OBJECT_TYPE GetBGSSoundCategoryFactoryObjectType(const IFormFactory*)
 }   // namespace f4m_1404be150
 
 // @f4 0x1404be160
-namespace f4m_1404be160 {
-bool FUN_1404be160(unsigned int value)
-{
-    return value <= 0x2u;
+namespace BSISoundCategoryUtils {
+enum FadeType : int;
 }
-}   // namespace f4m_1404be160
+
+namespace BSISoundCategoryUtils {
+// src: PC_PDB_2019 0x1404be160
+bool IsExclusiveFadeType(FadeType aeType)
+{
+    return aeType <= 0x2u;
+}
+}
 
 // @f4 0x1404be170
 namespace f4m_1404be170 {
@@ -584,14 +590,11 @@ void MovementSettings::FUN_1404bea00(RecordReader* reader)
 }   // namespace f4m_1404bea00
 
 // @f4 0x1404bea80
-namespace f4m_1404bea80 {
-class BGSSoundDescriptor;
-
-bool FUN_1404bea80(const BGSSoundDescriptor*)
+// src: PC_PDB_2019 0x1404bea80
+bool BGSSoundDescriptor::DoHasChildForm(const TESForm*, unsigned int) const
 {
     return false;
 }
-}   // namespace f4m_1404bea80
 
 // @f4 0x1404bea90
 namespace f4m_1404bea90 {

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include "ExtraSayToTopicInfo.h"
 
 // @f4 0x1400be080
 namespace f4m_1400be080 {
@@ -578,26 +579,18 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo(DialogueItem* apItem, const BGSSoundOut
 }   // namespace f4m_1400be970
 
 // @f4 0x1400bea70
-namespace f4m_1400bea70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void FUN_1400bea70(UnkObject* self, void* value) {
-    self->unk18 = value;
+// src: PC_PDB_2019 0x1400bea70
+void ExtraSayToTopicInfo::SetTopic(TESTopic* apTopic)
+{
+    pTopic = apTopic;
 }
-}   // namespace f4m_1400bea70
 
 // @f4 0x1400bea80
-namespace f4m_1400bea80 {
-void FUN_1400bea80(unsigned char* owner, unsigned char value)
+// src: PC_PDB_2019 0x1400bea80
+void ExtraSayToTopicInfo::SetVoiceDone(bool abDone)
 {
-    owner[0x51] = value;
+    bVoiceDone = abDone;
 }
-}   // namespace f4m_1400bea80
 
 // @f4 0x1400bea90
 namespace f4m_1400bea90 {

@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include <string.h>
+#include "BSTAlignedScrapArrayAllocatorBase.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141b111f0
 namespace f4m_141b111f0 {
@@ -376,25 +378,13 @@ extern "C" bool FUN_141b11850(ScrapAlloc* self, uint8_t align, uint32_t minCap, 
 }   // namespace f4m_141b11850
 
 // @f4 0x141b11960
-namespace f4m_141b11960 {
-struct Object;
-
-struct Object
+// src: PC_PDB_2019 0x141b11960
+void BSTAlignedScrapArrayAllocatorBase::Deallocate()
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
-};
-
-void FUN_141b14580(unsigned __int64, unsigned __int64);
-
-void FUN_141b11960(Object* apThis)
-{
-	FUN_141b14580(apThis->u0, apThis->u8);
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+    pScrapHeap->Deallocate(pBuffer);
+    pBuffer = NULL;
+    iAllocSize = 0;
 }
-}   // namespace f4m_141b11960
 
 // @f4 0x141b11990
 namespace f4m_141b11990 {

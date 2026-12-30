@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSSaveLoadScrapBuffer.h"
+#include "BGSUnloadedFormBuffer.h"
 #include "havok_base.h"
 #include <intrin.h>
 
@@ -21,12 +24,11 @@ uint64_t FUN_140d0b070(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 }   // namespace f4m_140d0b070
 
 // @f4 0x140d0b0b0
-namespace f4m_140d0b0b0 {
-int FUN_140d0b0b0()
+// src: PC_PDB_2019 0x140d0b0b0
+unsigned int BGSUnloadedFormBuffer::QBufferOffset() const
 {
     return -1;
 }
-}   // namespace f4m_140d0b0b0
 
 // @f4 0x140d0b0c0
 namespace f4m_140d0b0c0 {
@@ -59,16 +61,11 @@ uint32_t FUN_140d0b0d0(char* arg0)
 }   // namespace f4m_140d0b0d0
 
 // @f4 0x140d0b0e0
-namespace f4m_140d0b0e0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* FUN_140d0b0e0(UnkObject* self) {
-    return self->unk08;
+// src: PC_PDB_2019 0x140d0b0e0
+char* BGSLoadGameBuffer::QBufferPtr()
+{
+    return Buffer.pBuffer;
 }
-}   // namespace f4m_140d0b0e0
 
 // @f4 0x140d0b0f0
 namespace f4m_140d0b0f0 {
@@ -151,11 +148,17 @@ void FUN_140d0b160()
 
 // @f4 0x140d0b230
 namespace f4m_140d0b230 {
-void FUN_141b0edb0(void*, int, int);
-
-void FUN_140d0b230(void* apArg1)
+class MemoryManager
 {
-    FUN_141b0edb0(apArg1, 0x40000000, 0x400000);
+protected:
+    void CreatePoolStore(unsigned int aAddressRangeSize, unsigned int aInitialCommit);
+    void SpecifyPools();
+};
+
+// src: PC_PDB_2019 0x140d0b230
+void MemoryManager::SpecifyPools()
+{
+    CreatePoolStore(0x40000000, 0x400000);
 }
 }   // namespace f4m_140d0b230
 

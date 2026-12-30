@@ -6,16 +6,15 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include "AbstractHeap.h"
+#include "IMemoryStore.h"
 
 // @f4 0x141b1e000
-namespace f4m_141b1e000 {
-class ScrapHeap;
-
-int FUN_141b1e000(const ScrapHeap*)
+// src: PC_PDB_2019 0x141b1e000
+void* IMemoryStore::TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment)
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_141b1e000
 
 // @f4 0x141b1e010
 namespace f4m_141b1e010 {
@@ -247,21 +246,11 @@ uint64_t FUN_141b1e1e0(uint64_t arg1)
 }   // namespace f4m_141b1e1e0
 
 // @f4 0x141b1e220
-namespace f4m_141b1e220 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* FUN_141b1e220(UnkObject* self) {
-    return self->unk30;
+// src: PC_PDB_2019 0x141b1e220
+const char* AbstractHeap::GetName() const
+{
+    return pName;
 }
-}   // namespace f4m_141b1e220
 
 // @f4 0x141b1e230
 namespace f4m_141b1e230 {
@@ -397,29 +386,18 @@ void FUN_141b1e3b0(const Heap_141b1e3b0* heap, Stats_141b1e3b0* stats)
 }   // namespace f4m_141b1e3b0
 
 // @f4 0x141b1e3f0
-namespace f4m_141b1e3f0 {
-class MemoryHeap;
-
-bool FUN_141b1e3f0(const MemoryHeap*)
+// src: PC_PDB_2019 0x141b1e3f0
+bool AbstractHeap::ShouldTrySmallBlockPools(unsigned __int64 auiSize, MEM_CONTEXT aeContext)
 {
     return true;
 }
-}   // namespace f4m_141b1e3f0
 
 // @f4 0x141b1e400
-namespace f4m_141b1e400 {
-struct Object_141b1e400
+// src: PC_PDB_2019 0x141b1e400
+unsigned int AbstractHeap::GetPageSize() const
 {
-    uint8_t unk00[0x40];
-    uint32_t value; // 0x40
-};
-
-// Returns the 32-bit field at offset 0x40.
-uint32_t FUN_141b1e400(const Object_141b1e400* object)
-{
-    return object->value;
+    return iPageSize;
 }
-}   // namespace f4m_141b1e400
 
 // @f4 0x141b1e410
 namespace f4m_141b1e410 {
@@ -590,42 +568,30 @@ void AbstractHeap::BaseFree(void * apPointer)
 }   // namespace f4m_141b1ee20
 
 // @f4 0x141b1eeb0
-namespace f4m_141b1eeb0 {
-class AbstractHeap;
-
-int FUN_141b1eeb0(const AbstractHeap*)
+// src: PC_PDB_2019 0x141b1eeb0
+unsigned __int64 AbstractHeap::CreateMorePages(void*, unsigned __int64, unsigned __int64)
 {
     return 0;
 }
-}   // namespace f4m_141b1eeb0
 
 // @f4 0x141b1eec0
-namespace f4m_141b1eec0 {
-class AbstractHeap;
-
-int FUN_141b1eec0(const AbstractHeap*)
+// src: PC_PDB_2019 0x141b1eec0
+unsigned __int64 AbstractHeap::CleanExtraPages(void*, unsigned __int64, unsigned __int64)
 {
     return 0;
 }
-}   // namespace f4m_141b1eec0
 
 // @f4 0x141b1eed0
-namespace f4m_141b1eed0 {
-class AbstractHeap;
-
-void FUN_141b1eed0(AbstractHeap*)
+// src: PC_PDB_2019 0x141b1eed0
+void AbstractHeap::DecommitPages(HeapBlock*)
 {
 }
-}   // namespace f4m_141b1eed0
 
 // @f4 0x141b1eee0
-namespace f4m_141b1eee0 {
-class MemoryHeap;
-
-void FUN_141b1eee0(MemoryHeap*)
+// src: PC_PDB_2019 0x141b1eee0
+void AbstractHeap::CommitPages(HeapBlock*, unsigned int)
 {
 }
-}   // namespace f4m_141b1eee0
 
 // @f4 0x141b1eef0
 namespace f4m_141b1eef0 {

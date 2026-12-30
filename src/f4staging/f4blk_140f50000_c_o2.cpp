@@ -5,6 +5,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TrespassPackage.h"
 
 // @f4 0x140f5c050
 namespace f4m_140f5c050 {
@@ -590,14 +591,11 @@ void FUN_140f5c960()
 }   // namespace f4m_140f5c960
 
 // @f4 0x140f5c970
-namespace f4m_140f5c970 {
-class TrespassPackage;
-
-bool FUN_140f5c970(const TrespassPackage*)
+// src: PC_PDB_2019 0x140f5c970
+bool TrespassPackage::IsPackageOwner(Actor*)
 {
     return false;
 }
-}   // namespace f4m_140f5c970
 
 // @f4 0x140f5c980
 namespace f4m_140f5c980 {

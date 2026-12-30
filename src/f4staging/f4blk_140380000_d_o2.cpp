@@ -358,28 +358,46 @@ OBJECT_TYPE GetBGSLocationRefTypeFactoryObjectType(const IFormFactory*)
 
 // @f4 0x14038d6c0
 namespace f4m_14038d6c0 {
-struct Object
+class BGSArtObject;
+class TESEffectShader;
+
+class TESForm
 {
-	void** pVtable;
-	char pad08[0x12];
-	volatile unsigned char u1a;
-	char pad1b[0x5];
-	volatile unsigned __int64 u20;
-	volatile unsigned __int64 u28;
-	volatile unsigned int u30;
+public:
+    TESForm();
 };
-void FUN_140151e30(Object* apThis);
 extern void* DAT_142c83cb8[];
 
-Object* FUN_14038d6c0(Object* apThis)
+struct BGSReferenceEffectData
 {
-	FUN_140151e30(apThis);
-	apThis->u1a = 0x3c;
-	apThis->pVtable = DAT_142c83cb8;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	return apThis;
+    BGSArtObject* volatile pArtObject;       // 0x00
+    TESEffectShader* volatile pEffectShader; // 0x08
+    volatile unsigned int uiFlags;           // 0x10
+};
+
+class BGSReferenceEffect
+{
+public:
+    void** vfptr;                        // 0x00
+    char pad08[0x12];                    // 0x08
+    volatile unsigned char cFormType;    // 0x1a
+    char pad1b[0x5];                     // 0x1b
+    BGSReferenceEffectData tData;        // 0x20
+
+    BGSReferenceEffect();
+};
+
+void TESForm_Ctor(TESForm* apThis); // 0x140151e30 TESForm::TESForm
+
+// src: PC_PDB_2019 0x14038d6c0
+BGSReferenceEffect::BGSReferenceEffect()
+{
+    TESForm_Ctor((TESForm*)this);
+    this->cFormType = 0x3c;
+    this->vfptr = DAT_142c83cb8;
+    this->tData.pArtObject = 0;
+    this->tData.pEffectShader = 0;
+    this->tData.uiFlags = 0;
 }
 }   // namespace f4m_14038d6c0
 
@@ -613,90 +631,106 @@ extern unsigned char DAT_1436cb140[];
 extern unsigned char DAT_1436cef60[];
 extern unsigned char DAT_1436cef88[];
 
-void* FUN_140153690(void* pForm, int fileIndex);
-void FUN_1401549f0(unsigned int* puiID, void* pFile);
-void* FUN_140152c90(unsigned int uiID);
-void FUN_140153d70(void* pForm, bool bInitialized);
-__int64 FUN_142936c62(__int64 object, int, __int64, __int64, int);
+// 0x140153690
+void* TESForm_GetFile(void* /*this*/ pForm, int fileIndex);
+// 0x1401549f0
+void TESForm_AddCompileIndex(unsigned int* puiID, void* pFile);
+// 0x140152c90
+void* TESForm_GetFormByNumericID(unsigned int uiID);
+// 0x140153d70
+void TESForm_SetInitialized(void* /*this*/ pForm, bool bInitialized);
+// 0x142936c62
+__int64 __RTDynamicCast(__int64 object, int, __int64, __int64, int);
 }
 
 struct BGSReferenceEffectData  // src: PDB 1.10.155
 {
-    void* pArtObject;      // 0x00
-    void* pEffectShader;   // 0x08
-    unsigned int uiFlags;  // 0x10
+	void* pArtObject;      // 0x00
+	void* pEffectShader;   // 0x08
+	unsigned int uiFlags;  // 0x10
 };
 
 struct BGSReferenceEffect  // src: PDB 1.10.155
 {
-    void* pVtbl;                     // 0x00
-    void* pSourceFiles;              // 0x08
-    unsigned int iFormFlags;         // 0x10
-    unsigned int iFormID;            // 0x14
-    unsigned short sInGameFormFlags; // 0x18
-    unsigned char cFormType;         // 0x1A
-    BGSReferenceEffectData tData;    // 0x20
+	void* pSourceFiles;              // 0x08
+	unsigned int iFormFlags;         // 0x10
+	unsigned int iFormID;            // 0x14
+	unsigned short sInGameFormFlags; // 0x18
+	unsigned char cFormType;         // 0x1A
+	char pad1B[0x5];
+	BGSReferenceEffectData tData;    // 0x20
+
+	// src: PC_PDB_2019 0x14038d8f0
+	virtual void InitItemImpl(void);
 };
 
-// BGSReferenceEffect::InitItemImpl  // src: PDB 1.10.155
-void FUN_14038d8f0(BGSReferenceEffect* self)
+void BGSReferenceEffect::InitItemImpl(void)
 {
-    unsigned char initByte = (unsigned char)(self->iFormFlags >> 3);
-    if ((initByte & 1) == 0)
-    {
-        unsigned int uiID = (unsigned int)self->tData.pArtObject;
-        if (uiID != 0)
-        {
-            void* pFile = FUN_140153690(self, -1);
-            FUN_1401549f0(&uiID, pFile);
-            void* pForm = FUN_140152c90(uiID);
-            self->tData.pArtObject = (void*)FUN_142936c62((__int64)pForm, 0, (__int64)DAT_1436cb140, (__int64)DAT_1436cef88, 0);
-        }
+	unsigned char initByte = (unsigned char)(this->iFormFlags >> 3);
+	if ((initByte & 1) == 0)
+	{
+		unsigned int uiID = (unsigned int)this->tData.pArtObject;
+		if (uiID != 0)
+		{
+			void* pFile = TESForm_GetFile(this, -1);
+			TESForm_AddCompileIndex(&uiID, pFile);
+			void* pForm = TESForm_GetFormByNumericID(uiID);
+			this->tData.pArtObject = (void*)__RTDynamicCast((__int64)pForm, 0, (__int64)DAT_1436cb140, (__int64)DAT_1436cef88, 0);
+		}
 
-        uiID = (unsigned int)self->tData.pEffectShader;
-        if (uiID != 0)
-        {
-            void* pFile = FUN_140153690(self, -1);
-            FUN_1401549f0(&uiID, pFile);
-            void* pForm = FUN_140152c90(uiID);
-            self->tData.pEffectShader = (void*)FUN_142936c62((__int64)pForm, 0, (__int64)DAT_1436cb140, (__int64)DAT_1436cef60, 0);
-        }
+		uiID = (unsigned int)this->tData.pEffectShader;
+		if (uiID != 0)
+		{
+			void* pFile = TESForm_GetFile(this, -1);
+			TESForm_AddCompileIndex(&uiID, pFile);
+			void* pForm = TESForm_GetFormByNumericID(uiID);
+			this->tData.pEffectShader = (void*)__RTDynamicCast((__int64)pForm, 0, (__int64)DAT_1436cb140, (__int64)DAT_1436cef60, 0);
+		}
 
-        FUN_140153d70(self, true);
-    }
+		TESForm_SetInitialized(this, true);
+	}
 }
 }   // namespace f4m_14038d8f0
 
 // @f4 0x14038d9c0
 namespace f4m_14038d9c0 {
-struct FormSourceFiles;
-struct BGSArtObject;
-struct TESEffectShader;
+class BGSArtObject;
+class TESEffectShader;
 
-struct TESForm
+struct TESFileContainer;
+
+class TESForm
 {
-    void* vtable;
-    FormSourceFiles* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t inGameFlags;
-    uint8_t formType;
+public:
+    virtual ~TESForm();
+    TESFileContainer* SourceFiles; // 0x08
+    uint32_t iFormFlags;           // 0x10
+    uint32_t iFormID;              // 0x14
+    uint16_t sInGameFormFlags;     // 0x18
+    uint8_t cFormType;             // 0x1a
 };
 
-struct BGSReferenceEffect : TESForm
+class BGSReferenceEffect : public TESForm
 {
-    BGSArtObject* effectArt;
-    TESEffectShader* effectShader;
-    uint32_t effectFlags;
+public:
+    struct Data
+    {
+        BGSArtObject* pArtObject;       // 0x00
+        TESEffectShader* pEffectShader; // 0x08
+        unsigned int uiFlags;           // 0x10
+    };
 
-    void FUN_14038d9c0();
+    Data tData; // 0x20
+
+    virtual void InitializeData();
 };
 
-void BGSReferenceEffect::FUN_14038d9c0()
+// src: PC_PDB_2019 0x14038d9c0
+void BGSReferenceEffect::InitializeData()
 {
-    effectArt = 0;
-    effectShader = 0;
-    effectFlags = 0;
+    tData.pArtObject = 0;
+    tData.pEffectShader = 0;
+    tData.uiFlags = 0;
 }
 }   // namespace f4m_14038d9c0
 
@@ -1022,36 +1056,31 @@ void* BGSReferenceEffect::FUN_14038df00(unsigned int flags)
 
 // @f4 0x14038df60
 namespace f4m_14038df60 {
-// Clears a reference effect form's data: no art object, no effect shader, no flags.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
 class BGSArtObject;
 class TESEffectShader;
 
-struct BGSReferenceEffectData
-{
-    BGSArtObject* artObject;
-    TESEffectShader* effectShader;
-    uint32_t flags;
-};
-
-// src: RTTI (BGSReferenceEffect)
 class BGSReferenceEffect
 {
 public:
-    void FUN_14038df60();
+    struct Data
+    {
+        BGSArtObject* pArtObject;        // 0x00
+        TESEffectShader* pEffectShader;  // 0x08
+        uint32_t uiFlags;                // 0x10
+    };
 
-    unsigned char unknown000[0x20];
-    BGSReferenceEffectData data;
+    virtual void ClearData();
+
+    unsigned char pad08[0x18];       // 0x08
+    Data tData;                      // 0x20
 };
 
-void BGSReferenceEffect::FUN_14038df60()
+// src: PC_PDB_2019 0x14038df60
+void BGSReferenceEffect::ClearData()
 {
-    data.artObject = 0;
-    data.effectShader = 0;
-    data.flags = 0;
+    tData.pArtObject = 0;
+    tData.pEffectShader = 0;
+    tData.uiFlags = 0;
 }
 }   // namespace f4m_14038df60
 

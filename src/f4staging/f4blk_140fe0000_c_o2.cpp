@@ -4,33 +4,64 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BGSCameraShot.h"
 
 // @f4 0x140fec300
 namespace f4m_140fec300 {
-// Reasoned: the object at 0x110 while the count at 0x120 is nonzero, else NULL.
-struct FUN_140fec300_Object
+class Projectile
 {
-    void* FUN_140fec300() const;
+public:
+    class ImpactData;
 
-    uint8_t  unk000[0x110];
-    void*    object; // 0x110
-    uint8_t  unk118[8];
-    uint32_t count;  // 0x120
+    struct ImpactsArray
+    {
+        ImpactData* pBuffer;
+        uint8_t pad08[8];
+        uint32_t iSize;
+    };
+
+    const ImpactData* GetImpactData() const;
+
+    uint8_t pad000[0x110];
+    ImpactsArray ImpactsA;
 };
 
-void* FUN_140fec300_Object::FUN_140fec300() const
+// src: PC_PDB_2019 0x140fec300
+const Projectile::ImpactData* Projectile::GetImpactData() const
 {
-    if (count == 0)
+    if (ImpactsA.iSize == 0)
         return NULL;
-    return object;
+    return ImpactsA.pBuffer;
 }
 }   // namespace f4m_140fec300
 
 // @f4 0x140fec320
 namespace f4m_140fec320 {
-// FUN_140fec320: returns address 0x110 into self.
-// src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* FUN_140fec320(void* self) { return (char*)self + 0x110; }
+class BSTArrayHeapAllocator;
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray
+{
+public:
+    char pad00[0x18];
+};
+
+class Projectile
+{
+public:
+    class ImpactData;
+
+    const BSTArray<ImpactData, BSTArrayHeapAllocator>& GetImpacts() const;
+
+    char pad00[0x110];
+    BSTArray<ImpactData, BSTArrayHeapAllocator> ImpactsA;
+};
+
+// src: PC_PDB_2019 0x140fec320
+const BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>& Projectile::GetImpacts() const
+{
+    return ImpactsA;
+}
 }   // namespace f4m_140fec320
 
 // @f4 0x140fec330
@@ -93,32 +124,11 @@ bool FUN_140fec370(Self140fec370* self)
 }   // namespace f4m_140fec370
 
 // @f4 0x140fec380
-namespace f4m_140fec380 {
-// The object whose float at 0x70 is read.
-struct WideFloatHolder
+// src: PC_PDB_2019 0x140fec380
+float BGSCameraShot::GetPlayerTimeMult() const
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    float value;
-};
-
-float FUN_140fec380(WideFloatHolder* self)
-{
-    return self->value;
+    return Data.fPlayerTimeMult;
 }
-}   // namespace f4m_140fec380
 
 // @f4 0x140fec390
 namespace f4m_140fec390 {

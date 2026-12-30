@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "PathingRequestFly.h"
+#include "PathingRequestFlyTakeOff.h"
 
 // @f4 0x140796010
 namespace f4m_140796010 {
@@ -118,15 +120,11 @@ void* FUN_140796100(void* apOut, Virtual3* apObject)
 }   // namespace f4m_140796100
 
 // @f4 0x140796130
-namespace f4m_140796130 {
-void FUN_140792620();
-
-void FUN_140796130(void)
+// src: PC_PDB_2019 0x140796130
+void PathingRequestFlyTakeOff::CopyTo(BSPathingRequest* apDest) const
 {
-    FUN_140792620();
-    return;
+    PathingRequestFly::CopyTo(apDest);
 }
-}   // namespace f4m_140796130
 
 // @f4 0x140796140
 namespace f4m_140796140 {
@@ -159,26 +157,18 @@ int FUN_140796180()
 }   // namespace f4m_140796180
 
 // @f4 0x1407961c0
-namespace f4m_1407961c0 {
-void FUN_140792700();
-
-void FUN_1407961c0(void)
+// src: PC_PDB_2019 0x1407961c0
+void PathingRequestFlyTakeOff::Write(BSPathingStreamWrite& arStream) const
 {
-    FUN_140792700();
-    return;
+    PathingRequestFly::Write(arStream);
 }
-}   // namespace f4m_1407961c0
 
 // @f4 0x1407961d0
-namespace f4m_1407961d0 {
-void FUN_140792820();
-
-void FUN_1407961d0(void)
+// src: PC_PDB_2019 0x1407961d0
+void PathingRequestFlyTakeOff::Read(BSPathingStreamRead& arStream)
 {
-    FUN_140792820();
-    return;
+    PathingRequestFly::Read(arStream);
 }
-}   // namespace f4m_1407961d0
 
 // @f4 0x1407961e0
 namespace f4m_1407961e0 {

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <xmmintrin.h>
+#include "BGSQuestObjective.h"
+#include "TESQuestStageItem.h"
 
 // @f4 0x1405f7040
 namespace f4m_1405f7040 {
@@ -611,28 +613,18 @@ void FUN_1405f7c70(Container* container, uint32_t index, const ValuePair* pair)
 }   // namespace f4m_1405f7c70
 
 // @f4 0x1405f7c90
-namespace f4m_1405f7c90 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1405f7c90 {
-    uint8_t unknown0[22];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_1405f7c90(Owner_1405f7c90* p, bool value) { p->value = value; }
-}   // namespace f4m_1405f7c90
+// src: PC_PDB_2019 0x1405f7c90
+void TESQuestStageItem::SetHasLogEntry(bool abHasLogEntry)
+{
+    m_bHasLogEntry = abHasLogEntry;
+}
 
 // @f4 0x1405f7ca0
-namespace f4m_1405f7ca0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_1405f7ca0 {
-    uint8_t unknown0[21];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_1405f7ca0(Owner_1405f7ca0* p, bool value) { p->value = value; }
-}   // namespace f4m_1405f7ca0
+// src: PC_PDB_2019 0x1405f7ca0
+void TESQuestStageItem::SetIndex(unsigned char aucIndex)
+{
+    ucIndex = aucIndex;
+}
 
 // @f4 0x1405f7cb0
 namespace f4m_1405f7cb0 {
@@ -738,16 +730,11 @@ void FUN_1405f7d20(UnkObject* self, void* value) {
 }   // namespace f4m_1405f7d20
 
 // @f4 0x1405f7d30
-namespace f4m_1405f7d30 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void FUN_1405f7d30(UnkObject* self, void* value) {
-    self->unk08 = value;
+// src: PC_PDB_2019 0x1405f7d30
+void BGSQuestObjective::SetOwner(TESQuest* apQuest)
+{
+    pOwnerQuest = apQuest;
 }
-}   // namespace f4m_1405f7d30
 
 // @f4 0x1405f7d40
 namespace f4m_1405f7d40 {

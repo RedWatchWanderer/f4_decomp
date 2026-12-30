@@ -4,6 +4,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "BGSRelationship.h"
 
 // @f4 0x1405891a0
 namespace f4m_1405891a0 {
@@ -926,19 +927,17 @@ OBJECT_TYPE GetObjectType(const BGSRelationshipObjectFactory*)
 }   // namespace f4m_140589f80
 
 // @f4 0x140589f90
-namespace f4m_140589f90 {
-// Reasoned: a 64-bit key for an unordered pair of ids (larger id in the high half).
-uint64_t FUN_140589f90(uint32_t a, uint32_t b)
+// src: PC_PDB_2019 0x140589f90
+unsigned __int64 BGSRelationship::GetRelationshipKey(unsigned int auiNPCID1, unsigned int auiNPCID2)
 {
-    if (a < b)
+    if (auiNPCID1 < auiNPCID2)
     {
-        uint32_t t = b;
-        b = a;
-        a = t;
+        uint32_t t = auiNPCID2;
+        auiNPCID2 = auiNPCID1;
+        auiNPCID1 = t;
     }
-    return ((uint64_t)a << 32) | b;
+    return ((uint64_t)auiNPCID1 << 32) | auiNPCID2;
 }
-}   // namespace f4m_140589f90
 
 // @f4 0x140589fb0
 namespace f4m_140589fb0 {

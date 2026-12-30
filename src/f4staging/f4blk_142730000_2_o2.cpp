@@ -10,12 +10,25 @@
 
 // @f4 0x142732080
 namespace f4m_142732080 {
-struct Obj {
-    char m_pad_0x0[0x82bc];
-    unsigned char m_value;
+namespace BSScript {
+namespace Internal {
+class VirtualMachine
+{
+public:
+    virtual ~VirtualMachine();
+    virtual void SetOverstressed(bool abOverstressed);   // slot 5 in the game
+
+    char pad08[0x82b4];
+    bool bOverstressed;   // 0x82BC
 };
 
-void FUN_142732080(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x142732080
+void VirtualMachine::SetOverstressed(bool abOverstressed)
+{
+    bOverstressed = abOverstressed;
+}
+}
+}
 }   // namespace f4m_142732080
 
 // @f4 0x142732090

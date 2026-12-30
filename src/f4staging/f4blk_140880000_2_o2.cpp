@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "ChildSelectorBase.h"
 
 // @f4 0x140882000
 namespace f4m_140882000 {
@@ -326,13 +327,11 @@ void FUN_1408821e0(void*, void* value)
 }   // namespace f4m_1408821e0
 
 // @f4 0x1408821f0
-namespace f4m_1408821f0 {
-// Always true (a trivial override).
-bool FUN_1408821f0()
+// src: PC_PDB_2019 0x1408821f0
+bool ChildSelectorBase::Validate(const CombatBehaviorTreeNode*)
 {
     return true;
 }
-}   // namespace f4m_1408821f0
 
 // @f4 0x140882200
 namespace f4m_140882200 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <typeinfo>
 #include <stdint.h>
+#include "BGSMod_Attachment_Mod.h"
 
 // @f4 0x1402f6010
 namespace f4m_1402f6010 {
@@ -1001,42 +1002,15 @@ void* FUN_1402f6f50(void* value)
 }   // namespace f4m_1402f6f50
 
 // @f4 0x1402f6f60
-namespace f4m_1402f6f60 {
-struct Record_1402f6f60
+namespace BGSMod {
+namespace Attachment {
+// src: PC_PDB_2019 0x1402f6f60
+unsigned char Mod::QLvlsPerTierScaledOffset() const
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned int unkc0;
-    unsigned char value;
-};
-
-unsigned char FUN_1402f6f60(const Record_1402f6f60* record)
-{
-    return record->value;
+    return cLvlsPerTierScaledOffset;
 }
-}   // namespace f4m_1402f6f60
+}
+}
 
 // @f4 0x1402f6f70
 namespace f4m_1402f6f70 {

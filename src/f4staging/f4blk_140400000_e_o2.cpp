@@ -230,9 +230,18 @@ void* FUN_14040eea0(ContainerObject* pContainer) {
 
 // @f4 0x14040eec0
 namespace f4m_14040eec0 {
-class TESObjectREFR;
+class TESObjectCELL;
 
-bool FUN_14040eec0(const TESObjectREFR*)
+class TESObjectREFR
+{
+public:
+    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;   // slot 183 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14040eec0
+bool TESObjectREFR::OnAddCellPerformQueueReference(TESObjectCELL&) const
 {
     return true;
 }
@@ -240,13 +249,23 @@ bool FUN_14040eec0(const TESObjectREFR*)
 
 // @f4 0x14040eed0
 namespace f4m_14040eed0 {
-void* FUN_14047fee0(void*);
-void FUN_14047ffe0(void*);
+struct REFR_LOCK;
 
-void FUN_14040eed0(void* object)
+class TESObjectREFR
 {
-    if (FUN_14047fee0(object) != 0) {
-        FUN_14047ffe0(object);
+public:
+    REFR_LOCK* GetLock() const;
+    void UnLock();
+    virtual void SaveGameTest();   // slot 189 in the game
+protected:
+    virtual ~TESObjectREFR();
+};
+
+// src: PC_PDB_2019 0x14040eed0
+void TESObjectREFR::SaveGameTest()
+{
+    if (GetLock() != NULL) {
+        UnLock();
     }
 }
 }   // namespace f4m_14040eed0

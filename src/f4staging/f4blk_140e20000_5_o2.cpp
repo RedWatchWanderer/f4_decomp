@@ -858,45 +858,81 @@ ActorValueStorage::ActorValueStorage() : lock(BSReadWriteLock()) {}
 
 // @f4 0x140e25a70
 namespace f4m_140e25a70 {
-extern void FUN_140e266b0(void);
-extern void FUN_141b10fc0(uint64_t);
-extern void FUN_141b111f0(uint64_t);
-extern void FUN_141b11250(uint64_t);
-
-void FUN_140e25a70(int64_t *argument1)
+class BSTArrayHeapAllocator
 {
-  FUN_140e266b0();
-  if (argument1[3] != 0) {
-    FUN_141b111f0((uint64_t)(argument1 + 3));
-    *(uint32_t *)(argument1 + 5) = 0;
-  }
-  FUN_141b10fc0((uint64_t)(argument1 + 5));
-  FUN_141b11250((uint64_t)(argument1 + 3));
-  if (*argument1 != 0) {
-    FUN_141b111f0((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
-  }
-  FUN_141b10fc0((uint64_t)(argument1 + 2));
-  FUN_141b11250((uint64_t)(argument1));
-  return;
+public:
+    void Deallocate() throw();
+
+    void* pBuffer;
+    uint32_t iAllocSize;
+    uint32_t pad0C;
+
+protected:
+    ~BSTArrayHeapAllocator() throw();
+};
+
+class BSTArrayBase
+{
+public:
+    uint32_t iSize;
+
+protected:
+    ~BSTArrayBase() throw();
+};
+
+class Array_140e25a70 : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    ~Array_140e25a70() throw()
+    {
+        if (pBuffer) {
+            Deallocate();
+            iSize = 0;
+        }
+    }
+};
+
+class ActorValueStorage
+{
+public:
+    ~ActorValueStorage();
+
+private:
+    void ClearData() throw();
+
+    Array_140e25a70 BaseValuesA;
+    Array_140e25a70 ModifiersA;
+};
+
+// src: PC_PDB_2019 0x140e25a70
+ActorValueStorage::~ActorValueStorage()
+{
+    ClearData();
 }
 }   // namespace f4m_140e25a70
 
 // @f4 0x140e25af0
 namespace f4m_140e25af0 {
-struct TargetStruct
-{
-    uint8_t unk00[0x10];
-    uint32_t unk10;
-    uint8_t unk14[0x14];
-    uint32_t unk28;
+class ActorValueStorage {
+public:
+    struct ArrayStub {
+        char pad00[0x10];
+        uint32_t size;
+        uint32_t pad14;
+    };
+
+    ArrayStub BaseValuesA;  // 00
+    ArrayStub ModifiersA;   // 18
+
+    bool IsEmpty() const;
 };
 
-extern "C" bool FUN_140e25af0(TargetStruct* self)
+// src: PC_PDB_2019 0x140e25af0
+bool ActorValueStorage::IsEmpty() const
 {
-    if (self->unk10 == 0)
+    if (BaseValuesA.size == 0)
     {
-        if (self->unk28 == 0)
+        if (ModifiersA.size == 0)
         {
             return true;
         }
@@ -953,98 +989,94 @@ float ActorValueStorage::GetBaseActorValue(const ActorValueInfo& arInfo) const
 
 // @f4 0x140e25ba0
 namespace f4m_140e25ba0 {
-// addr: 0x140e25ba0
-// src: public symbol PC_PDB_2019 0x140e25ba0
-// ActorValueStorage::GetBaseValueAt(arInfo, arResult)
-
-class BSReadWriteLock_140e25ba0;
-
-// BSReadWriteLock::LockForRead, UnlockRead
-extern void FUN_141b10930(BSReadWriteLock_140e25ba0* self);
-extern void FUN_141b10bf0(BSReadWriteLock_140e25ba0* self);
-
-class BSReadWriteLock_140e25ba0
+class BSReadWriteLock
 {
 public:
-    void LockForRead() { FUN_141b10930(this); }
-    void UnlockRead() { FUN_141b10bf0(this); }
+    void LockForRead();
+    void UnlockRead();
+
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-struct BSAutoReadLock_140e25ba0
+struct BSAutoReadLock
 {
-    BSReadWriteLock_140e25ba0* pLock;
-    BSAutoReadLock_140e25ba0(BSReadWriteLock_140e25ba0& l) : pLock(&l) { pLock->LockForRead(); }
-    ~BSAutoReadLock_140e25ba0() { if (pLock) pLock->UnlockRead(); }
+    BSReadWriteLock* pLock;
+    BSAutoReadLock(BSReadWriteLock& l) : pLock(&l) { pLock->LockForRead(); }
+    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
 };
 
-struct ActorValueInfo_140e25ba0
+class ActorValueInfo
 {
+public:
     char pad[0x14];
-    unsigned int formID;
+    unsigned int iFormID;
 };
 
-struct BaseValue_140e25ba0
+struct BaseValueEntry
 {
     unsigned int key;
     float value;
 };
 
-struct BaseValueIter_140e25ba0
+struct BaseValueIter
 {
-    BaseValue_140e25ba0* p;
+    BaseValueEntry* p;
 
-    BaseValueIter_140e25ba0() : p(0) {}
-    bool operator!=(BaseValueIter_140e25ba0 o) const { return p != o.p; }
-    BaseValueIter_140e25ba0& operator++() { ++p; return *this; }
-    BaseValue_140e25ba0* operator->() const { return p; }
+    BaseValueIter() : p(0) {}
+    bool operator!=(BaseValueIter o) const { return p != o.p; }
+    BaseValueIter& operator++() { ++p; return *this; }
+    BaseValueEntry* operator->() const { return p; }
 };
 
-struct BaseValueArray_140e25ba0
+struct BaseValueArray
 {
-    BaseValue_140e25ba0* data;
+    BaseValueEntry* data;
     unsigned int capacity;
     unsigned int pad;
     unsigned int size;
 
-    BaseValueIter_140e25ba0 begin()
+    BaseValueIter begin() const
     {
-        BaseValueIter_140e25ba0 r;
+        BaseValueIter r;
         if (size) r.p = data;
         return r;
     }
-    BaseValueIter_140e25ba0 end()
+    BaseValueIter end() const
     {
-        BaseValueIter_140e25ba0 r;
+        BaseValueIter r;
         if (size) r.p = data + size;
         return r;
     }
 };
 
-struct ActorValueStorage_140e25ba0
+class ActorValueStorage
 {
-    BaseValueArray_140e25ba0 baseValues;
+public:
+    BaseValueArray BaseValuesA;
     char pad[0x30 - 0x18];
-    BSReadWriteLock_140e25ba0 AVLock;
+    mutable BSReadWriteLock AVLock;
 
-    bool FUN_140e25ba0(const ActorValueInfo_140e25ba0& arInfo, float& arResult);
+    bool GetBaseValueAt(const ActorValueInfo& arInfo, float& arResult) const;
 };
 
-bool ActorValueStorage_140e25ba0::FUN_140e25ba0(const ActorValueInfo_140e25ba0& arInfo, float& arResult)
+// src: PC_PDB_2019 0x140e25ba0
+bool ActorValueStorage::GetBaseValueAt(const ActorValueInfo& arInfo, float& arResult) const
 {
-    BSAutoReadLock_140e25ba0 guard(AVLock);
-    bool found = false;
-    BaseValueIter_140e25ba0 it = baseValues.begin();
-    BaseValueIter_140e25ba0 end = baseValues.end();
+    BSAutoReadLock locker(AVLock);
+    bool bfound = false;
+    BaseValueIter it = BaseValuesA.begin();
+    BaseValueIter end = BaseValuesA.end();
     for (; it != end; ++it)
     {
-        if (it->key == arInfo.formID)
+        if (it->key == arInfo.iFormID)
         {
             arResult = it->value;
-            found = true;
+            bfound = true;
             break;
         }
     }
-    return found;
+    return bfound;
 }
 }   // namespace f4m_140e25ba0
 

@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <new>
+#include "BGSPackageDataLocationWrapper.h"
 
 // @f4 0x1406aa040
 namespace f4m_1406aa040 {
@@ -296,14 +297,11 @@ void Object_1406aa1d0::FUN_1406aa1d0()
 }   // namespace f4m_1406aa1d0
 
 // @f4 0x1406aa1f0
-namespace f4m_1406aa1f0 {
-class BGSPackageDataLocationWrapper;
-
-int FUN_1406aa1f0(const BGSPackageDataLocationWrapper*)
+// src: PC_PDB_2019 0x1406aa1f0
+const PackageLocation* BGSPackageDataLocationWrapper::GetAsPackageLocation() const
 {
-    return 0;
+    return NULL;
 }
-}   // namespace f4m_1406aa1f0
 
 // @f4 0x1406aa200
 namespace f4m_1406aa200 {
@@ -335,15 +333,13 @@ bool FUN_1406aa200_Owner::FUN_1406aa200(void* unused, void* value)
 }   // namespace f4m_1406aa200
 
 // @f4 0x1406aa220
-namespace f4m_1406aa220 {
-extern void* DAT_145a02fd8;
+extern const BSFixedString DAT_145a02fd8;   // kPackageDataLocationWrapperTypeName
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fd8.
-void* FUN_1406aa220()
+// src: PC_PDB_2019 0x1406aa220
+const BSFixedString& BGSPackageDataLocationWrapper::QTypeS()
 {
-    return &DAT_145a02fd8;
+    return DAT_145a02fd8;
 }
-}   // namespace f4m_1406aa220
 
 // @f4 0x1406aa230
 namespace f4m_1406aa230 {

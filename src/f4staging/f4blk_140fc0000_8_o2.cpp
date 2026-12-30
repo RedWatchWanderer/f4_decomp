@@ -234,6 +234,14 @@ Projectile::ImpactCreation::ImpactCreation(TESObjectREFR* apCollidee, hknpCollis
 
 // @f4 0x140fc8320
 namespace f4m_140fc8320 {
+struct bhkCollisionQueryResultHandle {
+    uint64_t ullData;
+};
+
+namespace bhkCollisionQuery {
+bool CancelQuery(const bhkCollisionQueryResultHandle& arRequestHandle);
+}
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -248,22 +256,28 @@ public:
     virtual void ReservedSlot0() = 0;
     virtual uint64_t Invoke() = 0;
 };
-uint64_t FUN_141dbcde0(uint64_t);
 
-struct ObservedLayout1 {
-    uint8_t unknown0[40];
-    uint64_t field28;
-    uint8_t unknown30[16];
-    uint64_t field40;
+class Projectile {
+public:
+    class ImpactData {
+    public:
+        ~ImpactData();
+
+        uint8_t unknown0[40];
+        uint64_t spColObj;
+        uint8_t unknown30[16];
+        uint64_t spClosestBone;
+    };
 };
 
-void FUN_140fc8320(const ObservedLayout1* typed1)
+// src: PC_PDB_2019 0x140fc8320
+Projectile::ImpactData::~ImpactData()
 {
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0x18));
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>((reinterpret_cast<uintptr_t>(this) + 0x18));
     if (!(value171 == 0xffffffffffffffffULL)) {
-        FUN_141dbcde0((reinterpret_cast<uintptr_t>(typed1) + 0x18));
+        bhkCollisionQuery::CancelQuery(*reinterpret_cast<const bhkCollisionQueryResultHandle*>(reinterpret_cast<uintptr_t>(this) + 0x18));
     }
-    const uint64_t value281 = typed1->field40;
+    const uint64_t value281 = this->spClosestBone;
     if (!(value281 == 0)) {
         const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (!(atomicValue371 != 0)) {
@@ -271,7 +285,7 @@ void FUN_140fc8320(const ObservedLayout1* typed1)
             reinterpret_cast<DispatchInterface140fc8320_2e*>(value281)->Invoke();
         }
     }
-    const uint64_t value491 = typed1->field28;
+    const uint64_t value491 = this->spColObj;
     if (!(value491 == 0)) {
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
         if (!(atomicValue581 != 0)) {
@@ -358,20 +372,17 @@ void ImpactData::LoadGame(void* apLoadGameBuffer)
 namespace f4m_140fc8b50 {
 extern uint32_t DAT_1438cce04;
 
-struct TESObjectREFR;
+class HandleManager;
+class Projectile;
 
-// Handle naming a reference; created through the handle table.
-struct ReferenceHandle
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
 {
-    uint32_t value;
-
-    ReferenceHandle() {}
-    explicit ReferenceHandle(TESObjectREFR* reference);
+public:
+    static BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> CreateHandle(T* apPtr);
 };
 
-void FUN_140d21bd0(ReferenceHandle* handle, TESObjectREFR* reference);
-
-// Three-component float vector (NiPoint3 layout).
+// Three-component float vector for the y/z/w elements of a rotation row.
 struct Point3
 {
     float x;
@@ -382,7 +393,7 @@ struct Point3
     Point3(float px, float py, float pz) : x(px), y(py), z(pz) {}
 };
 
-// One tracked point: an id and a position.
+// One rotation matrix row (NiPoint4 layout, matching in.cpp codegen).
 struct TrackedPoint
 {
     uint32_t id;
@@ -403,16 +414,26 @@ struct TrackedPoint
     }
 };
 
-// The reference's tracked points.
-struct TrackedPoints
+class NiAVObject
 {
+public:
     uint8_t pad00[0x30];
-    TrackedPoint points[3];  // 0x30
+    TrackedPoint m_kLocal[3];  // 0x30
 };
 
-// Placed reference; slot 140 returns its tracked points, and the handle count sits at 0x28.
-struct TESObjectREFR
+class Projectile
 {
+public:
+    class WobbleControl
+    {
+    public:
+        TrackedPoint OriginalRotation[3];                                        // 0x00
+        BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> hProjectile;  // 0x30
+        float fElapsedTime;                                                      // 0x34
+
+        WobbleControl(Projectile* apProjectile);
+    };
+
     virtual void Slot000();
     virtual void Slot001();
     virtual void Slot002();
@@ -553,44 +574,36 @@ struct TESObjectREFR
     virtual void Slot137();
     virtual void Slot138();
     virtual void Slot139();
-    virtual TrackedPoints* GetTrackedPoints();  // slot 140
+    virtual NiAVObject* Get3D();  // slot 140
 
     uint8_t pad08[0x20];
-    uint32_t handleRefCount;  // 0x28
+    uint32_t m_uiRefCount;  // 0x28
 };
 
-// Creates a handle for the reference; a reference no handle points at gets the invalid handle.
-inline ReferenceHandle::ReferenceHandle(TESObjectREFR* reference)
+// src: PC_PDB_2019 0x140fc8b50
+// Constructor: records a handle to the projectile and copies its local rotation.
+Projectile::WobbleControl::WobbleControl(Projectile* apProjectile)
 {
-    if (reference && (reference->handleRefCount & 0x3ff) == 0)
-        value = DAT_1438cce04;
+    hProjectile.iBits = 0;
+    fElapsedTime = 0.0f;
+    uint32_t bits;
+    if (apProjectile && (apProjectile->m_uiRefCount & 0x3ff) == 0)
+    {
+        bits = DAT_1438cce04;
+    }
     else
-        FUN_140d21bd0(this, reference);
-}
-
-class TrackedPointsCache
-{
-public:
-    TrackedPoint points[3];
-    ReferenceHandle reference;  // 0x30
-    uint32_t pad34;
-
-    TrackedPointsCache* FUN_140fc8b50(TESObjectREFR* source);
-};
-
-// Constructor: records a handle to the source and copies its tracked points.
-TrackedPointsCache* TrackedPointsCache::FUN_140fc8b50(TESObjectREFR* source)
-{
-    reference.value = 0;
-    pad34 = 0;
-    reference = ReferenceHandle(source);
-    TrackedPoints* tracked = source->GetTrackedPoints();
-    if (tracked)
+    {
+        BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> handle =
+            BSPointerHandleManagerInterface<Projectile, HandleManager>::CreateHandle(apProjectile);
+        bits = handle.iBits;
+    }
+    hProjectile.iBits = bits;
+    NiAVObject* p3d = apProjectile->Get3D();
+    if (p3d)
     {
         for (int i = 0; i < 3; ++i)
-            points[i] = tracked->points[i];
+            OriginalRotation[i] = p3d->m_kLocal[i];
     }
-    return this;
 }
 }   // namespace f4m_140fc8b50
 

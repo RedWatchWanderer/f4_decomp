@@ -98,41 +98,48 @@ unsigned char FUN_140e29160(Object* apThis)
 
 // @f4 0x140e291d0
 namespace f4m_140e291d0 {
-struct FloatState
+class AIProcess
 {
-    uint8_t unknown000[0x48];
-    float unknown048;
-    float unknown04c;
+public:
+    void SetLastTimeProcessed(float afTime, bool aAffectMovement);
+
+    char pad00[0x48];
+    float fHourLastProcessed;   // 0x48
+    float fTimeAdjustmentsMade;   // 0x4C
 };
 
-void FUN_140e291d0(FloatState* object, float value, uint8_t flag)
+// src: PC_PDB_2019 0x140e291d0
+void AIProcess::SetLastTimeProcessed(float afTime, bool aAffectMovement)
 {
-    if (flag)
+    if (aAffectMovement)
     {
-        object->unknown04c = 0.0f;
-        object->unknown048 = value;
+        fTimeAdjustmentsMade = 0.0f;
+        fHourLastProcessed = afTime;
     }
     else
     {
-        float delta = value - object->unknown048;
-        object->unknown048 = value;
-        object->unknown04c = delta + object->unknown04c;
+        float delta = afTime - fHourLastProcessed;
+        fHourLastProcessed = afTime;
+        fTimeAdjustmentsMade = delta + fTimeAdjustmentsMade;
     }
 }
 }   // namespace f4m_140e291d0
 
 // @f4 0x140e29200
 namespace f4m_140e29200 {
-struct Self140e29200 {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
-    unsigned int value;
+class AIProcess
+{
+public:
+    int GetProcessedDay() const;
+
+    char pad00[0x50];
+    unsigned int iDateLastProcessed;   // 0x50
 };
 
-// src: reasoned — 9-bit field read at offset 0x50
-unsigned int FUN_140e29200(Self140e29200* self)
+// src: PC_PDB_2019 0x140e29200
+int AIProcess::GetProcessedDay() const
 {
-    return self->value & 0x1ff;
+    return iDateLastProcessed & 0x1ff;
 }
 }   // namespace f4m_140e29200
 
@@ -642,10 +649,18 @@ uint8_t Object_140e29f70::FUN_140e29f70() const
 
 // @f4 0x140e29f80
 namespace f4m_140e29f80 {
-struct Obj {
-    char m_pad[0xe1];
-    unsigned char m_value;
+class AIProcess
+{
+public:
+    void SetIgnoringCombat(bool abIgnore);
+
+    char pad00[0xe1];
+    bool bIgnoringCombat;   // 0xE1
 };
 
-void FUN_140e29f80(Obj* self, unsigned char v) { self->m_value = v; }
+// src: PC_PDB_2019 0x140e29f80
+void AIProcess::SetIgnoringCombat(bool abIgnore)
+{
+    bIgnoringCombat = abIgnore;
+}
 }   // namespace f4m_140e29f80

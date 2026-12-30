@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <float.h>
+#include "NiBSplineColorInterpolator.h"
+#include "NiBSplineCompColorInterpolator.h"
+#include "NiBSplineInterpolator.h"
+#include "NiInterpolator.h"
 
 // @f4 0x141c362f0
 namespace f4m_141c362f0 {
@@ -180,26 +184,19 @@ void NiBSplineColorInterpolator::FUN_141c36460(NiStream& stream)
 }   // namespace f4m_141c36460
 
 // @f4 0x141c364b0
-namespace f4m_141c364b0 {
-void FUN_141c55a70();
-
-void FUN_141c364b0(void)
+// src: PC_PDB_2019 0x141c364b0
+void NiBSplineColorInterpolator::LinkObject(NiStream& kStream)
 {
-    FUN_141c55a70();
-    return;
+    NiBSplineInterpolator::LinkObject(kStream);
 }
-}   // namespace f4m_141c364b0
 
 // @f4 0x141c364c0
-namespace f4m_141c364c0 {
-unsigned char FUN_141c55a80();
-
-bool FUN_141c364c0()
+// src: PC_PDB_2019 0x141c364c0
+bool NiBSplineColorInterpolator::RegisterStreamables(NiStream& kStream)
 {
-    unsigned char result = FUN_141c55a80();
+    unsigned char result = NiBSplineInterpolator::RegisterStreamables(kStream);
     return result != 0;
 }
-}   // namespace f4m_141c364c0
 
 // @f4 0x141c364e0
 namespace f4m_141c364e0 {
@@ -369,14 +366,11 @@ NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& a_default
 }   // namespace f4m_141c366b0
 
 // @f4 0x141c36800
-namespace f4m_141c36800 {
-class NiBSplineColorInterpolator;
-
-bool FUN_141c36800(const NiBSplineColorInterpolator*)
+// src: PC_PDB_2019 0x141c36800
+bool NiBSplineColorInterpolator::IsColorAValueSupported() const
 {
     return true;
 }
-}   // namespace f4m_141c36800
 
 // @f4 0x141c36810
 namespace f4m_141c36810 {
@@ -428,14 +422,11 @@ void Stand141c36810::FUN_141c36810(const Rect141c36810& value)
 }   // namespace f4m_141c36810
 
 // @f4 0x141c36860
-namespace f4m_141c36860 {
-class NiBSplineColorInterpolator;
-
-unsigned int FUN_141c36860(const NiBSplineColorInterpolator*)
+// src: PC_PDB_2019 0x141c36860
+unsigned short NiBSplineColorInterpolator::GetChannelCount() const
 {
     return 1u;
 }
-}   // namespace f4m_141c36860
 
 // @f4 0x141c36870
 namespace f4m_141c36870 {
@@ -561,15 +552,13 @@ void NiBSplineColorInterpolator::FUN_141c36910(uint32_t newHandle, uint16_t chan
 }   // namespace f4m_141c36910
 
 // @f4 0x141c36930
-namespace f4m_141c36930 {
-void FUN_141c365a0();
-
-void FUN_141c36930(void)
+namespace CreateNS_NiBSplineColorInterpolator {
+// src: PC_PDB_2019 0x141c36930
+NiObject* Create()
 {
-    FUN_141c365a0();
-    return;
+    return NiBSplineColorInterpolator::CreateObject();
 }
-}   // namespace f4m_141c36930
+}
 
 // @f4 0x141c36940
 namespace f4m_141c36940 {
@@ -687,59 +676,39 @@ void Object_141c36a40::FUN_141c36a40(Inner_141c36a40* a_object)
 }   // namespace f4m_141c36a40
 
 // @f4 0x141c36a60
-namespace f4m_141c36a60 {
-void FUN_141c2bd50();
-
-void FUN_141c36a60(void)
+// src: PC_PDB_2019 0x141c36a60
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float& fValue)
 {
-    FUN_141c2bd50();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, fValue);
 }
-}   // namespace f4m_141c36a60
 
 // @f4 0x141c36a70
-namespace f4m_141c36a70 {
-void FUN_141c2bd70();
-
-void FUN_141c36a70(void)
+// src: PC_PDB_2019 0x141c36a70
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPoint3& kValue)
 {
-    FUN_141c2bd70();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c36a70
 
 // @f4 0x141c36a80
-namespace f4m_141c36a80 {
-void FUN_141c2bd90();
-
-void FUN_141c36a80(void)
+// src: PC_PDB_2019 0x141c36a80
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
-    FUN_141c2bd90();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c36a80
 
 // @f4 0x141c36a90
-namespace f4m_141c36a90 {
-void FUN_141c2bd60();
-
-void FUN_141c36a90(void)
+// src: PC_PDB_2019 0x141c36a90
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
-    FUN_141c2bd60();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, kValue);
 }
-}   // namespace f4m_141c36a90
 
 // @f4 0x141c36aa0
-namespace f4m_141c36aa0 {
-void FUN_141c2bd40();
-
-void FUN_141c36aa0(void)
+// src: PC_PDB_2019 0x141c36aa0
+bool NiBSplineColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, bool& bValue)
 {
-    FUN_141c2bd40();
-    return;
+    return NiInterpolator::Update(fTime, pkInterpTarget, bValue);
 }
-}   // namespace f4m_141c36aa0
 
 // @f4 0x141c36ba0
 namespace f4m_141c36ba0 {
@@ -811,22 +780,49 @@ void Record::FUN_141c36be0(File* file)
 
 // @f4 0x141c36c30
 namespace f4m_141c36c30 {
-void FUN_141c364b0();
+class NiStream;
 
-void FUN_141c36c30(void)
+class NiBSplineColorInterpolator
 {
-    FUN_141c364b0();
-    return;
+public:
+    virtual ~NiBSplineColorInterpolator();
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+class NiBSplineCompColorInterpolator : public NiBSplineColorInterpolator
+{
+public:
+    virtual void LinkObject(NiStream& kStream);   // slot 28 in the game
+};
+
+// src: PC_PDB_2019 0x141c36c30
+void NiBSplineCompColorInterpolator::LinkObject(NiStream& kStream)
+{
+    NiBSplineColorInterpolator::LinkObject(kStream);
 }
 }   // namespace f4m_141c36c30
 
 // @f4 0x141c36c40
 namespace f4m_141c36c40 {
-unsigned char FUN_141c364c0();
+class NiStream;
 
-bool FUN_141c36c40()
+class NiBSplineColorInterpolator
 {
-    unsigned char result = FUN_141c364c0();
+public:
+    virtual ~NiBSplineColorInterpolator();
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+class NiBSplineCompColorInterpolator : public NiBSplineColorInterpolator
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);   // slot 29 in the game
+};
+
+// src: PC_PDB_2019 0x141c36c40
+bool NiBSplineCompColorInterpolator::RegisterStreamables(NiStream& kStream)
+{
+    unsigned char result = NiBSplineColorInterpolator::RegisterStreamables(kStream);
     return result != 0;
 }
 }   // namespace f4m_141c36c40
@@ -1013,22 +1009,18 @@ uint64_t FUN_141c36e10(uint64_t arg1)
 }   // namespace f4m_141c36e10
 
 // @f4 0x141c36fe0
-namespace f4m_141c36fe0 {
-class NiBSplineCompColorInterpolator;
-
-bool FUN_141c36fe0(const NiBSplineCompColorInterpolator*)
+// src: PC_PDB_2019 0x141c36fe0
+bool NiBSplineCompColorInterpolator::UsesCompressedControlPoints() const
 {
     return true;
 }
-}   // namespace f4m_141c36fe0
 
 // @f4 0x141c36ff0
-namespace f4m_141c36ff0 {
-void FUN_141c36d10();
-
-void FUN_141c36ff0(void)
+namespace CreateNS_NiBSplineCompColorInterpolator {
+// src: PC_PDB_2019 0x141c36ff0
+NiObject* Create()
 {
-    FUN_141c36d10();
-    return;
+    return NiBSplineCompColorInterpolator::CreateObject();
 }
-}   // namespace f4m_141c36ff0
+}
+

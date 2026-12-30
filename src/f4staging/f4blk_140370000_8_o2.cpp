@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSLightingTemplate.h"
+#include "INTERIOR_DATA.h"
 
 // @f4 0x140378030
 namespace f4m_140378030 {
@@ -842,16 +844,11 @@ void FUN_140378c20(void* self)
 }   // namespace f4m_140378c20
 
 // @f4 0x140378c40
-namespace f4m_140378c40 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140378c40 {
-    uint8_t unknown0[32];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140378c40(Owner_140378c40* p) { return p->value; }
-}   // namespace f4m_140378c40
+// src: PC_PDB_2019 0x140378c40
+unsigned int BGSLightingTemplate::GetDataAmbient()
+{
+    return Data.iAmbient;
+}
 
 // @f4 0x140378c50
 namespace f4m_140378c50 {
@@ -882,28 +879,18 @@ void FUN_140378c50(const ColorSource_140378c50* source, ColorFloat_140378c50* ou
 }   // namespace f4m_140378c50
 
 // @f4 0x140378cb0
-namespace f4m_140378cb0 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140378cb0 {
-    uint8_t unknown0[32];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140378cb0(Owner_140378cb0* p, int value) { p->value = value; }
-}   // namespace f4m_140378cb0
+// src: PC_PDB_2019 0x140378cb0
+void BGSLightingTemplate::SetDataAmbient(unsigned int aiVal)
+{
+    Data.iAmbient = aiVal;
+}
 
 // @f4 0x140378cc0
-namespace f4m_140378cc0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140378cc0 {
-    uint8_t unknown0[36];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140378cc0(Owner_140378cc0* p) { return p->value; }
-}   // namespace f4m_140378cc0
+// src: PC_PDB_2019 0x140378cc0
+unsigned int BGSLightingTemplate::GetDataDirectional()
+{
+    return Data.iDirectional;
+}
 
 // @f4 0x140378cd0
 namespace f4m_140378cd0 {
@@ -936,28 +923,18 @@ void FUN_140378cd0(ColorSource_140378cd0* source, ColorFloat_140378cd0* out)
 }   // namespace f4m_140378cd0
 
 // @f4 0x140378d30
-namespace f4m_140378d30 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140378d30 {
-    uint8_t unknown0[36];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140378d30(Owner_140378d30* p, int value) { p->value = value; }
-}   // namespace f4m_140378d30
+// src: PC_PDB_2019 0x140378d30
+void BGSLightingTemplate::SetDataDirectional(unsigned int aiVal)
+{
+    Data.iDirectional = aiVal;
+}
 
 // @f4 0x140378d40
-namespace f4m_140378d40 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140378d40 {
-    uint8_t unknown0[52];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140378d40(Owner_140378d40* p) { return p->value; }
-}   // namespace f4m_140378d40
+// src: PC_PDB_2019 0x140378d40
+unsigned int BGSLightingTemplate::GetDataDirectionalXY()
+{
+    return Data.iDirectionalXY;
+}
 
 // @f4 0x140378d50
 namespace f4m_140378d50 {
@@ -977,12 +954,11 @@ void FUN_140378d50_Object::FUN_140378d50(uint32_t degrees)
 }   // namespace f4m_140378d50
 
 // @f4 0x140378d70
-namespace f4m_140378d70 {
-uint32_t FUN_140378d70(const unsigned char* object)
+// src: PC_PDB_2019 0x140378d70
+unsigned int BGSLightingTemplate::GetDataDirectionalZ()
 {
-    return *reinterpret_cast<const uint32_t*>(object + 0x38);
+    return Data.iDirectionalZ;
 }
-}   // namespace f4m_140378d70
 
 // @f4 0x140378d80
 namespace f4m_140378d80 {
@@ -1002,72 +978,32 @@ void FUN_140378d80_Object::FUN_140378d80(uint32_t degrees)
 }   // namespace f4m_140378d80
 
 // @f4 0x140378da0
-namespace f4m_140378da0 {
-// Stand-in for the object this getter reads.
-struct RatioOwnerA0
+// src: PC_PDB_2019 0x140378da0
+float BGSLightingTemplate::GetDataDirectionalFade()
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
-    uint64_t unk28; // 28
-    uint64_t unk30; // 30
-    float unk38;    // 38
-    float ratio;    // 3C
-};
-
-float FUN_140378da0(RatioOwnerA0* owner)
-{
-    return owner->ratio;
+    return Data.fDirectionalFade;
 }
-}   // namespace f4m_140378da0
 
 // @f4 0x140378db0
-namespace f4m_140378db0 {
-// Stand-in for the object this setter writes.
-struct RatioOwnerB0
+// src: PC_PDB_2019 0x140378db0
+void BGSLightingTemplate::SetDataDirectionalFade(float afVal)
 {
-    uint64_t unk00; // 00
-    uint64_t unk08; // 08
-    uint64_t unk10; // 10
-    uint64_t unk18; // 18
-    uint64_t unk20; // 20
-    uint64_t unk28; // 28
-    uint64_t unk30; // 30
-    float unk38;    // 38
-    float ratio;    // 3C
-};
-
-void FUN_140378db0(RatioOwnerB0* owner, float ratio)
-{
-    owner->ratio = ratio;
+    Data.fDirectionalFade = afVal;
 }
-}   // namespace f4m_140378db0
 
 // @f4 0x140378dc0
-namespace f4m_140378dc0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140378dc0 {
-    uint8_t unknown0[40];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140378dc0(Owner_140378dc0* p) { return p->value; }
-}   // namespace f4m_140378dc0
+// src: PC_PDB_2019 0x140378dc0
+unsigned int BGSLightingTemplate::GetDataFogNear()
+{
+    return Data.iFogColorNear;
+}
 
 // @f4 0x140378dd0
-namespace f4m_140378dd0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140378dd0 {
-    uint8_t unknown0[104];
-    int value;
-};
-
-// Reads the value through argument 1.
-int FUN_140378dd0(Owner_140378dd0* p) { return p->value; }
-}   // namespace f4m_140378dd0
+// src: PC_PDB_2019 0x140378dd0
+unsigned int BGSLightingTemplate::GetDataFogFar()
+{
+    return Data.iFogColorFar;
+}
 
 // @f4 0x140378de0
 namespace f4m_140378de0 {
@@ -1228,48 +1164,32 @@ void FUN_140378f20(const void* self, float* out) {
 }   // namespace f4m_140378f20
 
 // @f4 0x140378f80
-namespace f4m_140378f80 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140378f80 {
-    uint8_t unknown0[40];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140378f80(Owner_140378f80* p, int value) { p->value = value; }
-}   // namespace f4m_140378f80
+// src: PC_PDB_2019 0x140378f80
+void BGSLightingTemplate::SetDataFogNear(unsigned int aiVal)
+{
+    Data.iFogColorNear = aiVal;
+}
 
 // @f4 0x140378f90
-namespace f4m_140378f90 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140378f90 {
-    uint8_t unknown0[104];
-    int value;
-};
-
-// Stores the incoming value into the object's field.
-void FUN_140378f90(Owner_140378f90* p, int value) { p->value = value; }
-}   // namespace f4m_140378f90
+// src: PC_PDB_2019 0x140378f90
+void BGSLightingTemplate::SetDataFogFar(unsigned int aiVal)
+{
+    Data.iFogColorFar = aiVal;
+}
 
 // @f4 0x140378fa0
-namespace f4m_140378fa0 {
-struct Obj {
-    char m_pad[0x84];
-    int m_value;
-};
-
-void FUN_140378fa0(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_140378fa0
+// src: PC_PDB_2019 0x140378fa0
+void BGSLightingTemplate::SetDataFogHighNear(unsigned int aiVal)
+{
+    Data.iFogColorHighNear = aiVal;
+}
 
 // @f4 0x140378fb0
-namespace f4m_140378fb0 {
-struct Obj {
-    char m_pad[0x88];
-    int m_value;
-};
-
-void FUN_140378fb0(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_140378fb0
+// src: PC_PDB_2019 0x140378fb0
+void BGSLightingTemplate::SetDataFogHighFar(unsigned int aiVal)
+{
+    Data.iFogColorHighFar = aiVal;
+}
 
 // @f4 0x140378fc0
 namespace f4m_140378fc0 {

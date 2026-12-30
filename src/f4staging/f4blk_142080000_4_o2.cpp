@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_DisplayList.h"
+#include "Scaleform_GFx_DisplayObjContainer.h"
+#include "Scaleform_GFx_DisplayObject.h"
+#include "Scaleform_GFx_DisplayObjectBase.h"
+#include "Scaleform_GFx_InteractiveObject.h"
 
 // @f4 0x142084170
 namespace f4m_142084170 {
@@ -2243,24 +2248,16 @@ void FUN_142084d90(PoolState_142084d90* self)
 }   // namespace f4m_142084d90
 
 // @f4 0x142084ef0
-namespace f4m_142084ef0 {
-struct Object;
-
-struct Object
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142084ef0
+void DisplayObjContainer::ClearDisplayList()
 {
-    uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
-};
-
-void FUN_1421e84a0(void*);
-void FUN_1422054c0(void*, void*);
-
-void FUN_142084ef0(Object* apArg1)
-{
-    FUN_1422054c0(&apArg1->md8, apArg1);
-    FUN_1421e84a0(apArg1);
+    mDisplayList.Clear(this);
+    SetDirtyFlag();
 }
-}   // namespace f4m_142084ef0
+}
+}
 
 // @f4 0x142084f20
 namespace f4m_142084f20 {

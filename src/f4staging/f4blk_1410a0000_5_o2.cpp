@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
+#include "CombatTargetSelector.h"
 
 // @f4 0x1410a5480
 namespace f4m_1410a5480 {
@@ -1255,18 +1256,11 @@ void* CombatTargetSelectorStandard::FUN_1410a5ca0(uint32_t flags)
 }   // namespace f4m_1410a5ca0
 
 // @f4 0x1410a5d50
-namespace f4m_1410a5d50 {
-struct Self1410a5d50 {
-    void* f0;
-    void* f1;
-    void* value;
-};
-
-void FUN_1410a5d50(Self1410a5d50* self)
+// src: PC_PDB_2019 0x1410a5d50
+void CombatTargetSelector::ClearCombatController()
 {
-    self->value = nullptr;
+    pCombatController = NULL;
 }
-}   // namespace f4m_1410a5d50
 
 // @f4 0x1410a5d60
 namespace f4m_1410a5d60 {

@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSGFxDisplayObject.h"
+#include "BSGFxShaderFXTarget.h"
+#include "HUDMeter.h"
+#include "HUDMeterBase.h"
 
 // @f4 0x140a4e2c0
 namespace f4m_140a4e2c0 {
@@ -177,28 +181,17 @@ void FUN_140a4e520(PercentDisplayOwner* owner, float percent)
 }   // namespace f4m_140a4e520
 
 // @f4 0x140a4e600
-namespace f4m_140a4e600 {
-// src: reasoned name. The fields this function touches.
-struct Record_140a4e600 {
-    char unk0[0x1a8];
-    void* part;  // 1a8
-};
+extern char DAT_142d16d80[];
 
-extern char DAT_142d16d80[];  // the setting used when enabling
-
-void FUN_14210d600(void* part, void* setting);  // enables
-void FUN_14210d660(void* part, uint32_t value);  // disables
-
-// src: reasoned name. Enables the part at +0x1a8 with DAT_142d16d80, or disables it.
-void FUN_140a4e600(Record_140a4e600* record, bool enable)
+// src: PC_PDB_2019 0x140a4e600
+void HUDMeterBase::SetMeterFlashing(bool abFlashing)
 {
-    if (enable) {
-        FUN_14210d600(&record->part, DAT_142d16d80);
+    if (abFlashing) {
+        BarMC.GotoAndPlay(DAT_142d16d80);
     } else {
-        FUN_14210d660(&record->part, 1);
+        BarMC.GotoAndStopI(1);
     }
 }
-}   // namespace f4m_140a4e600
 
 // @f4 0x140a4e630
 namespace f4m_140a4e630 {
@@ -235,15 +228,13 @@ Object* FUN_140a4e630(Object* apThis)
 }   // namespace f4m_140a4e630
 
 // @f4 0x140a4e6f0
-namespace f4m_140a4e6f0 {
-extern float DAT_142c4b7a8;  // a float setting or constant
+extern float DAT_142c4b7a8;   // 1e+02f
 
-// src: reasoned name (one instance of a value getter). Returns the float.
-float FUN_140a4e6f0()
+// src: PC_PDB_2019 0x140a4e6f0
+float HUDMeter::CalculatePercent()
 {
     return DAT_142c4b7a8;
 }
-}   // namespace f4m_140a4e6f0
 
 // @f4 0x140a4e700
 namespace f4m_140a4e700 {

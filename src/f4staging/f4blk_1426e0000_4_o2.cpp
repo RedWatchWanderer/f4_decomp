@@ -3,18 +3,17 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
+#include "BSScript_ObjectBindPolicy.h"
 
 // @f4 0x1426e46e0
-namespace f4m_1426e46e0 {
-struct FUN_1426e46e0_Object;
-const char* FUN_141b41fe0(FUN_1426e46e0_Object* object);
-
-// Reasoned: the buffer size needed for the object's name (length plus two).
-int32_t FUN_1426e46e0(FUN_1426e46e0_Object* object)
+namespace BSScript {
+// src: PC_PDB_2019 0x1426e46e0
+unsigned int ObjectBindPolicy::GetStringSaveSize(const BSFixedString& asStr)
 {
-    return (int32_t)strlen(FUN_141b41fe0(object)) + 2;
+    return (int32_t)strlen(asStr.QString()) + 2;
 }
-}   // namespace f4m_1426e46e0
+}
 
 // @f4 0x1426e48a0
 namespace f4m_1426e48a0 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1420a0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ImageResource.h"
+#include "Scaleform_GFx_Resource.h"
 
 
 // @f4 0x1420ab110
@@ -1129,19 +1131,15 @@ Scaleform::GFx::Resource::ResourceType Scaleform::GFx::Resource::GetResourceType
 }   // namespace f4m_1420abb40
 
 // @f4 0x1420abb60
-namespace f4m_1420abb60 {
-struct FlagsOwner1420abb60
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1420abb60
+unsigned int ImageResource::GetResourceTypeCode() const
 {
-    char         Unknown000[0x60];
-    unsigned int Flags;
-};
-
-// Returns the object's flag word with bit 8 set (the stored value is left unchanged).
-unsigned int FUN_1420abb60(const FlagsOwner1420abb60* owner)
-{
-    return owner->Flags | 0x100;
+    return UseType | 0x100;
 }
-}   // namespace f4m_1420abb60
+}
+}
 
 // @f4 0x1420abb70
 namespace f4m_1420abb70 {

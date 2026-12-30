@@ -5,11 +5,21 @@
 #include <stdint.h>
 
 // @f4 0x1421310d0
-namespace f4m_1421310d0 {
-// Empty stub: returns immediately without touching any state.
-void FUN_1421310d0() {
+namespace Scaleform {
+namespace GFx {
+class LoadProcess;
+struct TagInfo;
 }
-}   // namespace f4m_1421310d0
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x1421310d0
+void GFx_EndLoader(LoadProcess* p, const TagInfo& tagInfo)
+{
+}
+}
+}
 
 // @f4 0x1421310e0
 namespace f4m_1421310e0 {
@@ -784,8 +794,19 @@ void GFx_FileAttributesLoader(LoadProcess* p, const TagInfo& tagInfo)
 }   // namespace f4m_142131b70
 
 // @f4 0x142131e00
-namespace f4m_142131e00 {
-// Empty stub: returns immediately without touching any state.
-void FUN_142131e00() {
+namespace Scaleform {
+namespace GFx {
+class LoadProcess;
+struct TagInfo;
 }
-}   // namespace f4m_142131e00
+}
+
+namespace Scaleform {
+namespace GFx {
+// src: PC_PDB_2019 0x142131e00
+void GFx_ExporterInfoLoader(LoadProcess* p, const TagInfo& tagInfo)
+{
+}
+}
+}
+

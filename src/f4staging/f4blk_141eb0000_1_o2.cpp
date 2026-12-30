@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclBuffer.h"
+#include "hclMoveParticlesOperator.h"
+#include "hclVectorBuffer.h"
 
 // @f4 0x141eb1780
 namespace f4m_141eb1780 {
@@ -103,14 +106,11 @@ void* FUN_141eb1ae0(Object* apArg1)
 }   // namespace f4m_141eb1ae0
 
 // @f4 0x141eb1b50
-namespace f4m_141eb1b50 {
-class hclMoveParticlesOperator;
-
-unsigned int FUN_141eb1b50(const hclMoveParticlesOperator*)
+// src: PC_PDB_2019 0x141eb1b50
+unsigned int hclMoveParticlesOperator::spuElfsSupported() const
 {
     return 1u;
 }
-}   // namespace f4m_141eb1b50
 
 // @f4 0x141eb1b60
 namespace f4m_141eb1b60 {
@@ -177,30 +177,21 @@ void hclMoveParticlesOperator::FUN_141eb1b90(ClothBufferUsage_141eb1b90* usage)
 }   // namespace f4m_141eb1b90
 
 // @f4 0x141eb1c00
-namespace f4m_141eb1c00 {
-class hclMoveParticlesOperator;
-
-// src: RTTI (slot 8 of hclMoveParticlesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_141eb1c00(hclMoveParticlesOperator* object)
+// src: PC_PDB_2019 0x141eb1c00
+void hclMoveParticlesOperator::getTransformSetUsage(hclTransformSetUsageTracker& tracker) const
 {
 }
-}   // namespace f4m_141eb1c00
 
 // @f4 0x141eb1c10
-namespace f4m_141eb1c10 {
-void FUN_141eb1c30(void* first, void* second, const char* record);
-void FUN_141eb1e10(void* first, void* second, const char* record);
-
-// Dispatches on bit 0 of the record's flags (+0x20): FUN_141eb1c30 when it is set, FUN_141eb1e10 otherwise.
-void FUN_141eb1c10(void* first, void* second, const char* record)
+// src: PC_PDB_2019 0x141eb1c10
+void hclMoveParticlesOperator::executeCpu(hclSimClothInstance* simClothInstance, const hclBuffer& referenceMesh) const
 {
-    if (record[0x20] & 1) {
-        FUN_141eb1c30(first, second, record);
+    if (referenceMesh.m_positions.m_flags & 1) {
+        _execute_simd(simClothInstance, referenceMesh);
     } else {
-        FUN_141eb1e10(first, second, record);
+        _execute_float(simClothInstance, referenceMesh);
     }
 }
-}   // namespace f4m_141eb1c10
 
 // @f4 0x141eb1e10
 namespace f4m_141eb1e10 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a51000
 namespace f4m_141a51000 {
@@ -26,27 +27,20 @@ int FUN_141a51020(Object* object)
 }   // namespace f4m_141a51020
 
 // @f4 0x141a51030
-namespace f4m_141a51030 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a51030
+int hks_obj_istable(const HksObject* x)
 {
-    int m0; // +0x0
-};
-
-
-int FUN_141a51030(Object* apArg1)
-{
-    if ((apArg1->m0 & 0xf) != 5)
+    if ((x->t & 0xf) != 5)
     {
-        if ((apArg1->m0 & 0xf) != 0xc)
+        if ((x->t & 0xf) != 0xc)
         {
             return 0;
         }
     }
     return 1;
 }
-}   // namespace f4m_141a51030
+}
 
 // @f4 0x141a51050
 namespace f4m_141a51050 {
@@ -67,27 +61,20 @@ int FUN_141a51050(const hkbInternal::HksObject* x)
 }   // namespace f4m_141a51050
 
 // @f4 0x141a51060
-namespace f4m_141a51060 {
-struct Object;
-
-struct Object
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a51060
+int hks_obj_isuserdata(const HksObject* x)
 {
-    int m0; // +0x0
-};
-
-
-int FUN_141a51060(Object* apArg1)
-{
-    if ((apArg1->m0 & 0xf) != 7)
+    if ((x->t & 0xf) != 7)
     {
-        if ((apArg1->m0 & 0xf) != 2)
+        if ((x->t & 0xf) != 2)
         {
             return 0;
         }
     }
     return 1;
 }
-}   // namespace f4m_141a51060
+}
 
 // @f4 0x141a51080
 namespace f4m_141a51080 {
@@ -435,23 +422,18 @@ void* FUN_141a511f0(const FUN_141a511f0_Value* apValue)
 }   // namespace f4m_141a511f0
 
 // @f4 0x141a51210
-namespace f4m_141a51210 {
-// Returns the type held in the low four bits of the header, reporting types 9 and 10 as type 6. Name unknown.
-struct FUN_141a51210_Value
+namespace hkbInternal {
+// src: PC_PDB_2019 0x141a51210
+int hks_obj_type(const HksObject* obj)
 {
-    unsigned int uiFlags;  // 00
-};
-
-unsigned int FUN_141a51210(const FUN_141a51210_Value* apValue)
-{
-    unsigned int uiType = apValue->uiFlags & 0xF;
+    unsigned int uiType = obj->t & 0xF;
     if (uiType == 9 || uiType == 10)
     {
         return 6;
     }
     return uiType;
 }
-}   // namespace f4m_141a51210
+}
 
 // @f4 0x141a51230
 namespace f4m_141a51230 {

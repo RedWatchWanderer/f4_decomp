@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BGSStoryTeller.h"
+#include "BSEventNotifyControl.h"
+#include "TESQuestStageItemDoneEvent.h"
 
 // @f4 0x1407f80b0
 namespace f4m_1407f80b0 {
@@ -622,25 +625,13 @@ BGSStoryTeller* FUN_1407f8980(BGSStoryTeller* teller)
 }   // namespace f4m_1407f8980
 
 // @f4 0x1407f8d10
-namespace f4m_1407f8d10 {
-struct Object;
-
-// A packed key.  src: reasoned name
-struct Key {
-    uint32_t id;
-    uint16_t index;
-    uint8_t kind;
-};
-
-void FUN_1407fafd0(Object* object, uint32_t id, uint16_t index, uint8_t kind);
-
-// Unpacks the key for the call; continues with 0.
-int FUN_1407f8d10(Object* object, const Key* key)
+// src: PC_PDB_2019 0x1407f8d10
+BSEventNotifyControl BGSStoryTeller::ProcessEvent(
+    const TESQuestStageItemDoneEvent& arEvt, BSTEventSource<TESQuestStageItemDoneEvent>*)
 {
-    FUN_1407fafd0(object, key->id, key->index, key->kind);
-    return 0;
+    RemoveWaitingStageForQuest(arEvt.uiQuestFormID, arEvt.usStageID, arEvt.ucItemID);
+    return Continue;
 }
-}   // namespace f4m_1407f8d10
 
 // @f4 0x1407f8de0
 namespace f4m_1407f8de0 {

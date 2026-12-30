@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSPathBuilder.h"
+#include "NullPathBuilderTracker.h"
 
 // @f4 0x142520350
 namespace f4m_142520350 {
@@ -228,31 +230,23 @@ void FUN_142520570(void* self)
 }   // namespace f4m_142520570
 
 // @f4 0x142520590
-namespace f4m_142520590 {
-class NullPathBuilderTracker;
-
-void FUN_142520590(NullPathBuilderTracker*)
+// src: PC_PDB_2019 0x142520590
+void NullPathBuilderTracker::TrackMessageWithPathingLocation(const BSPathingLocation&, unsigned int, const char*, char*)
 {
 }
-}   // namespace f4m_142520590
 
 // @f4 0x1425205a0
-namespace f4m_1425205a0 {
-class NullPathBuilderTracker;
-
-void FUN_1425205a0(NullPathBuilderTracker*)
+// src: PC_PDB_2019 0x1425205a0
+void NullPathBuilderTracker::TrackMessage(unsigned int, const char*, char*)
 {
 }
-}   // namespace f4m_1425205a0
 
 // @f4 0x1425205b0
-namespace f4m_1425205b0 {
-class NullPathBuilderTracker;
-
-void FUN_1425205b0(NullPathBuilderTracker*)
+// src: PC_PDB_2019 0x1425205b0
+void NullPathBuilderTracker::TrackNavmeshSearchResult(
+    BSScrapArray<BSFastNavmeshTriLocation> const&, BSScrapArray<BSFastNavmeshEdgeHandle> const&)
 {
 }
-}   // namespace f4m_1425205b0
 
 // @f4 0x1425205c0
 namespace f4m_1425205c0 {
@@ -399,14 +393,11 @@ extern "C" void FUN_1425206a0(Cls_1425206a0* self)
 }   // namespace f4m_1425206a0
 
 // @f4 0x142520bf0
-namespace f4m_142520bf0 {
-class BSPathBuilder;
-
-bool FUN_142520bf0(const BSPathBuilder*)
+// src: PC_PDB_2019 0x142520bf0
+bool BSPathBuilder::CheckSearchFinished() const
 {
     return true;
 }
-}   // namespace f4m_142520bf0
 
 // @f4 0x142520c00
 namespace f4m_142520c00 {

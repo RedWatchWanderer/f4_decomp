@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include <string.h>
 #include "NiRefObject.h"
+#include "NiBSplineBasisData.h"
+#include "NiBSplineData.h"
+#include "NiObject.h"
 
 // @f4 0x141c35010
 namespace f4m_141c35010 {
@@ -92,15 +95,15 @@ void* FUN_141c35110(void* self)
 }   // namespace f4m_141c35110
 
 // @f4 0x141c35120
-namespace f4m_141c35120 {
-void FUN_141c34e30();
+class NiObject;
 
-void FUN_141c35120(void)
+namespace CreateNS_NiBSplineBasisData {
+// src: PC_PDB_2019 0x141c35120
+NiObject* Create()
 {
-    FUN_141c34e30();
-    return;
+    return NiBSplineBasisData::CreateObject();
 }
-}   // namespace f4m_141c35120
+}
 
 // @f4 0x141c35130
 namespace f4m_141c35130 {
@@ -264,26 +267,18 @@ void FUN_141c35240(int64_t argument1,int64_t argument2)
 }   // namespace f4m_141c35240
 
 // @f4 0x141c35320
-namespace f4m_141c35320 {
-void FUN_141b94a50();
-
-void FUN_141c35320(void)
+// src: PC_PDB_2019 0x141c35320
+void NiBSplineData::LinkObject(NiStream& stream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(stream);
 }
-}   // namespace f4m_141c35320
 
 // @f4 0x141c35330
-namespace f4m_141c35330 {
-void FUN_141b94a60();
-
-void FUN_141c35330(void)
+// src: PC_PDB_2019 0x141c35330
+bool NiBSplineData::RegisterStreamables(NiStream& stream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(stream);
 }
-}   // namespace f4m_141c35330
 
 // @f4 0x141c35340
 namespace f4m_141c35340 {
@@ -829,16 +824,15 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
 }   // namespace f4m_141c359d0
 
 // @f4 0x141c35c50
-namespace f4m_141c35c50 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c35460();
+class NiObject;
 
-void FUN_141c35c50(void)
+namespace CreateNS_NiBSplineData {
+// src: PC_PDB_2019 0x141c35c50
+NiObject* Create()
 {
-    FUN_141c35460();
-    return;
+    return NiBSplineData::CreateObject();
 }
-}   // namespace f4m_141c35c50
+}
 
 // @f4 0x141c35c60
 namespace f4m_141c35c60 {

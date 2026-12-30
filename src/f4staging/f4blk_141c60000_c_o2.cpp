@@ -3,18 +3,19 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "NiPSysBoundUpdateModifier.h"
+#include "NiPSysBoxEmitter.h"
+#include "NiPSysVolumeEmitter.h"
+#include "NiParticleSystem.h"
 
 // @f4 0x141c6c5c0
-namespace f4m_141c6c5c0 {
-// Same code as 0x14019c020 (matched). Original name unknown.
-void FUN_141c6b7b0();
-
-void FUN_141c6c5c0(void)
+namespace CreateNS_NiPSysBoundUpdateModifier {
+// src: PC_PDB_2019 0x141c6c5c0
+NiObject* Create()
 {
-    FUN_141c6b7b0();
-    return;
+    return NiPSysBoundUpdateModifier::CreateObject();
 }
-}   // namespace f4m_141c6c5c0
+}
 
 // @f4 0x141c6c5d0
 namespace f4m_141c6c5d0 {
@@ -161,14 +162,11 @@ void* FUN_141c6c720(C* self)
 }   // namespace f4m_141c6c720
 
 // @f4 0x141c6c730
-namespace f4m_141c6c730 {
-struct Obj {
-    char m_pad[0x19d];
-    unsigned char m_value;
-};
-
-void FUN_141c6c730(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_141c6c730
+// src: PC_PDB_2019 0x141c6c730
+void NiParticleSystem::SetDynamicBounds(bool bDynamicBounds)
+{
+    m_bDynamicBounds = bDynamicBounds;
+}
 
 // @f4 0x141c6c740
 namespace f4m_141c6c740 {
@@ -311,26 +309,18 @@ void FUN_141c6cac0(NiPSysBoxEmitter* self, NiStream* stream)
 }   // namespace f4m_141c6cac0
 
 // @f4 0x141c6cb50
-namespace f4m_141c6cb50 {
-void FUN_141c7f640();
-
-void FUN_141c6cb50(void)
+// src: PC_PDB_2019 0x141c6cb50
+void NiPSysBoxEmitter::LinkObject(NiStream& kStream)
 {
-    FUN_141c7f640();
-    return;
+    NiPSysVolumeEmitter::LinkObject(kStream);
 }
-}   // namespace f4m_141c6cb50
 
 // @f4 0x141c6cb60
-namespace f4m_141c6cb60 {
-void FUN_141c7f680();
-
-void FUN_141c6cb60(void)
+// src: PC_PDB_2019 0x141c6cb60
+bool NiPSysBoxEmitter::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141c7f680();
-    return;
+    return NiPSysVolumeEmitter::RegisterStreamables(kStream);
 }
-}   // namespace f4m_141c6cb60
 
 // @f4 0x141c6cb70
 namespace f4m_141c6cb70 {
@@ -474,15 +464,11 @@ NiPSysBoxEmitter::NiPSysBoxEmitter(char const* pcName, NiAVObject* pkEmitterObj,
 }   // namespace f4m_141c6cd10
 
 // @f4 0x141c6ce20
-namespace f4m_141c6ce20 {
-void FUN_141c7f730();
-
-void FUN_141c6ce20(void)
+// src: PC_PDB_2019 0x141c6ce20
+void NiPSysBoxEmitter::ProcessClone(NiCloningProcess& kCloning)
 {
-    FUN_141c7f730();
-    return;
+    NiPSysVolumeEmitter::ProcessClone(kCloning);
 }
-}   // namespace f4m_141c6ce20
 
 // @f4 0x141c6ce30
 namespace f4m_141c6ce30 {

@@ -5,10 +5,14 @@
 
 // @f4 0x140fd5200
 namespace f4m_140fd5200 {
-class ArrowProjectile;
+class Projectile
+{
+protected:
+    virtual void OnEnterTrigger();
+};
 
-// src: RTTI (slot 230 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void FUN_140fd5200(ArrowProjectile* object)
+// src: PC_PDB_2019 0x140fd5200
+void Projectile::OnEnterTrigger()
 {
 }
 }   // namespace f4m_140fd5200
@@ -92,38 +96,42 @@ void Projectile::AddInitialVelocity()
 
 // @f4 0x140fd5350
 namespace f4m_140fd5350 {
-// A three-component float vector.  src: reasoned name
-struct Vector3 {
+
+class NiPoint3 {
+public:
     float x;
     float y;
     float z;
+
+    float UnitizeGetLength();
 };
 
-// The object the vector is stored in.  src: reasoned name
-struct VectorOwner {
+class Projectile {
+public:
     char pad00[0x180];
-    Vector3 direction;  // +0x180
+    NiPoint3 MovementDirection;  // 0x180
     char pad18c[0xc8];
-    float f254;         // +0x254
-    float f258;         // +0x258
+    float fDistanceMoved;        // 0x254
+    float fMovementDelta;        // 0x258
+
+protected:
+    void SetMovementDelta(const NiPoint3& arDelta, bool abAddDistance);
 };
 
-float FUN_14010d960(Vector3* vector);
-
-// Stores the vector, its length, and optionally accumulates the length.  src: reasoned name
-void FUN_140fd5350(VectorOwner* self, const Vector3* vector, bool accumulate)
+// src: PC_PDB_2019 0x140fd5350
+void Projectile::SetMovementDelta(const NiPoint3& arDelta, bool abAddDistance)
 {
-    Vector3* direction = &self->direction;
-    direction->x = vector->x;
-    direction->y = vector->y;
-    direction->z = vector->z;
+    NiPoint3* direction = &this->MovementDirection;
+    direction->x = arDelta.x;
+    direction->y = arDelta.y;
+    direction->z = arDelta.z;
 
-    float length = FUN_14010d960(&self->direction);
-    self->f258 = length;
+    float length = this->MovementDirection.UnitizeGetLength();
+    this->fMovementDelta = length;
 
-    if (accumulate) {
-        length += self->f254;
-        self->f254 = length;
+    if (abAddDistance) {
+        length += this->fDistanceMoved;
+        this->fDistanceMoved = length;
     }
 }
 }   // namespace f4m_140fd5350

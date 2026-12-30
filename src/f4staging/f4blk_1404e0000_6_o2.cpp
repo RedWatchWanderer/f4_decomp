@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "Script.h"
+#include "TESQuest.h"
 
 // @f4 0x1404e6040
 namespace f4m_1404e6040 {
@@ -603,29 +605,45 @@ void* FUN_1404e6860(void* self) { return self; }
 
 // @f4 0x1404e6870
 namespace f4m_1404e6870 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+template <class T>
+class BSSimpleList;
+struct SCRIPT_LOCAL;
+
+class ScriptLocals
+{
+public:
+    BSSimpleList<SCRIPT_LOCAL*>* GetLocalList();
+
+    char pad00[0x18];
+    BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;   // 0x18
 };
 
-void* FUN_1404e6870(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1404e6870
+BSSimpleList<SCRIPT_LOCAL*>* ScriptLocals::GetLocalList()
+{
+    return m_pLocalList;
 }
 }   // namespace f4m_1404e6870
 
 // @f4 0x1404e6880
 namespace f4m_1404e6880 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+template <class T>
+class BSSimpleList;
+struct SCRIPT_LOCAL;
+
+class ScriptLocals
+{
+public:
+    BSSimpleList<SCRIPT_LOCAL*> const* GetLocalList() const;
+
+    char pad00[0x18];
+    BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;   // 0x18
 };
 
-void* FUN_1404e6880(UnkObject* self) {
-    return self->unk18;
+// src: PC_PDB_2019 0x1404e6880
+BSSimpleList<SCRIPT_LOCAL*> const* ScriptLocals::GetLocalList() const
+{
+    return m_pLocalList;
 }
 }   // namespace f4m_1404e6880
 
@@ -813,22 +831,11 @@ float Object_1404e6920::FUN_1404e6920()
 }   // namespace f4m_1404e6920
 
 // @f4 0x1404e6930
-namespace f4m_1404e6930 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-};
-
-void* FUN_1404e6930(UnkObject* self) {
-    return self->unk38;
+// src: PC_PDB_2019 0x1404e6930
+char* Script::GetText()
+{
+    return m_text;
 }
-}   // namespace f4m_1404e6930
 
 // @f4 0x1404e6940
 namespace f4m_1404e6940 {
@@ -1016,36 +1023,18 @@ void FUN_1404e6a30(void)
 }   // namespace f4m_1404e6a30
 
 // @f4 0x1404e6a40
-namespace f4m_1404e6a40 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
-};
-
-void* FUN_1404e6a40(UnkObject* self) {
-    return self->unk58;
+// src: PC_PDB_2019 0x1404e6a40
+TESQuest* Script::QParentQuest() const
+{
+    return pParentQuest;
 }
-}   // namespace f4m_1404e6a40
 
 // @f4 0x1404e6a50
-namespace f4m_1404e6a50 {
-struct Obj {
-    char m_pad_0x0[0x2c8];
-    void* m_value;
-};
-
-void* FUN_1404e6a50(Obj* self) { return self->m_value; }
-}   // namespace f4m_1404e6a50
+// src: PC_PDB_2019 0x1404e6a50
+const BGSStoryEvent* TESQuest::QStartingEventData() const
+{
+    return pStartEventData;
+}
 
 // @f4 0x1404e6a60
 namespace f4m_1404e6a60 {

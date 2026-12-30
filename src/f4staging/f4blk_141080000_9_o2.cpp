@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include <type_traits>
+#include "CombatController.h"
 
 // @f4 0x141089050
 namespace f4m_141089050 {
@@ -1062,13 +1063,11 @@ int* FUN_141089e80(int* src, int* out) { *out = *src; return out; }
 }   // namespace f4m_141089e80
 
 // @f4 0x141089e90
-namespace f4m_141089e90 {
-// src: reasoned - float at offset 0x90
-float FUN_141089e90(void* self)
+// src: PC_PDB_2019 0x141089e90
+float CombatController::QLowMovementDelta() const
 {
-    return *(float*)((char*)self + 0x90);
+    return fLowMovementDelta;
 }
-}   // namespace f4m_141089e90
 
 // @f4 0x141089ea0
 namespace f4m_141089ea0 {

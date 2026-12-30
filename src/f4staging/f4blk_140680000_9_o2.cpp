@@ -212,10 +212,11 @@ void* FUN_1406896f0_Object::FUN_1406896f0()
 }   // namespace f4m_1406896f0
 
 // @f4 0x140689ba0
-namespace f4m_140689ba0 {
-// Returns the fixed value 0x1400; what the value means is not known yet.
-int FUN_140689ba0()
+namespace BSFaceGenUtils {
+// src: PC_PDB_2019 0x140689ba0
+unsigned int QCustomizationBufferSize()
 {
     return 0x1400;
 }
-}   // namespace f4m_140689ba0
+}
+

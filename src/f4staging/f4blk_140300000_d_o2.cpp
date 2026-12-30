@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "TESAmmo.h"
 
 // @f4 0x14030d040
 namespace f4m_14030d040 {
@@ -667,14 +668,11 @@ extern "C" void FUN_14030d2d0(Obj_14030d2d0* self, Arg_14030d2d0* arg)
 }   // namespace f4m_14030d2d0
 
 // @f4 0x14030d320
-namespace f4m_14030d320 {
-class TESAmmo;
-
-unsigned int FUN_14030d320(const TESAmmo*)
+// src: PC_PDB_2019 0x14030d320
+unsigned int TESAmmo::GetFilledSlotsImpl() const
 {
     return 0x28u;
 }
-}   // namespace f4m_14030d320
 
 // @f4 0x14030d330
 namespace f4m_14030d330 {

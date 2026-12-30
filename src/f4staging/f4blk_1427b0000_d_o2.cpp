@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "BSShaderTextureSet.h"
+#include "BSTextureSet.h"
+#include "NiObject.h"
 
 // @f4 0x1427bd000
 namespace f4m_1427bd000 {
@@ -90,26 +93,18 @@ void BSShaderTextureSet::FUN_1427bd080(NiStream* stream)
 }   // namespace f4m_1427bd080
 
 // @f4 0x1427bd110
-namespace f4m_1427bd110 {
-void FUN_141b94a50();
-
-void FUN_1427bd110(void)
+// src: PC_PDB_2019 0x1427bd110
+void BSShaderTextureSet::LinkObject(NiStream& kStream)
 {
-    FUN_141b94a50();
-    return;
+    NiObject::LinkObject(kStream);
 }
-}   // namespace f4m_1427bd110
 
 // @f4 0x1427bd120
-namespace f4m_1427bd120 {
-void FUN_141b94a60();
-
-void FUN_1427bd120(void)
+// src: PC_PDB_2019 0x1427bd120
+bool BSShaderTextureSet::RegisterStreamables(NiStream& kStream)
 {
-    FUN_141b94a60();
-    return;
+    return NiObject::RegisterStreamables(kStream);
 }
-}   // namespace f4m_1427bd120
 
 // @f4 0x1427bd130
 namespace f4m_1427bd130 {
@@ -161,14 +156,11 @@ void SaveBinary(BSShaderTextureSetView* set, TextureSetStream& stream)
 }   // namespace f4m_1427bd130
 
 // @f4 0x1427bd1c0
-namespace f4m_1427bd1c0 {
-class BSShaderTextureSet;
-
-bool FUN_1427bd1c0(const BSShaderTextureSet*)
+// src: PC_PDB_2019 0x1427bd1c0
+bool BSShaderTextureSet::IsEqual(NiObject*)
 {
     return false;
 }
-}   // namespace f4m_1427bd1c0
 
 // @f4 0x1427bd2b0
 namespace f4m_1427bd2b0 {
@@ -403,15 +395,13 @@ void ThreadFlag_Set(uint8_t value)
 }   // namespace f4m_1427bd4a0
 
 // @f4 0x1427bd4d0
-namespace f4m_1427bd4d0 {
-void FUN_1427bd1d0();
-
-void FUN_1427bd4d0(void)
+namespace CreateNS_BSShaderTextureSet {
+// src: PC_PDB_2019 0x1427bd4d0
+NiObject* Create()
 {
-    FUN_1427bd1d0();
-    return;
+    return BSShaderTextureSet::CreateObject();
 }
-}   // namespace f4m_1427bd4d0
+}
 
 // @f4 0x1427bd4e0
 namespace f4m_1427bd4e0 {
