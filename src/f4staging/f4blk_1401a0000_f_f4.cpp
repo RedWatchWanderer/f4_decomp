@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -92,11 +93,6 @@ void BGSInventoryList::FUN_1401afbd0(SaveGameFunctor& arFunctor) const
 
 // @f4 0x1401afc60
 namespace f4m_1401afc60 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer {
     void* pFiles;
 };

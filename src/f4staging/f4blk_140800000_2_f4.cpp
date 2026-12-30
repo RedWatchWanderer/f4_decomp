@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140800000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -130,22 +131,9 @@ namespace AnimationSystemUtils {
 
 // @f4 0x1408022c0
 namespace f4m_1408022c0 {
-class TESForm;
-
 class TESFileContainer {
 public:
     void* pFiles;   // meaning unknown
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
 };
 
 class TESForm : public BaseFormComponent {

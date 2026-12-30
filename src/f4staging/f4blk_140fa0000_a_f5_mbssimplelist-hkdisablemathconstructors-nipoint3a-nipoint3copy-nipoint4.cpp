@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiTransform.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -522,11 +523,6 @@ class TESObjectCELL
 {
   public:
     void AddReference(TESObjectREFR *, bool);
-};
-class __declspec(novtable) BaseFormComponent
-{
-  public:
-    virtual ~BaseFormComponent();
 };
 class TESObject : public TESForm
 {

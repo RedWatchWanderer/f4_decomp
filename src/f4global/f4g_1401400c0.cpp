@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <string.h>
 
 extern char DAT_1438cc980[];          // cbuffer
@@ -53,17 +54,6 @@ public:
 
 class TESFile;
 class TESFileContainer;
-class TESForm;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void UnknownVirtual08();   // placeholder slot, unused here
-    virtual void UnknownVirtual10();   // placeholder slot, unused here
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* apOwner);
-};
 
 class TESForm : public BaseFormComponent
 {

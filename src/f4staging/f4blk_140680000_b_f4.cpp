@@ -1025,7 +1025,6 @@ public:
 class BSLightingShaderProperty : public BSShaderProperty {};
 extern const NiRTTI DAT_146721908;
 
-class TESForm;
 class TESFileArray;
 class TESConditionItem;
 class BGSMaterialSwap;
@@ -1035,17 +1034,6 @@ class BGSListForm;
 namespace BSResource {
 struct ID;
 }
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-};
 
 class TESForm : public BaseFormComponent {
 public:

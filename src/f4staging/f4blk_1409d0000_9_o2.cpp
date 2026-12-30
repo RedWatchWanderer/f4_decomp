@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409d0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -561,11 +562,6 @@ public:
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFileContainer {
@@ -1248,11 +1244,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer {
 public:
     void* pFiles;  // meaning unknown
@@ -1584,7 +1575,6 @@ uint32_t FUN_1409d99c0(RecordList* list, Holder* holder)
 // @f4 0x1409d9a50
 namespace f4m_1409d9a50 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class TESBoundObject:public TESForm {};
 struct BSTSmartPointerIntrusiveRefCount;

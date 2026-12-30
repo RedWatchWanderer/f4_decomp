@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140000000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -568,23 +569,10 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
 // @f4 0x14000b400
 namespace f4m_14000b400 {
 class TESFile;
-class TESForm;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class TBO_InstanceData;
 
-// The base of the parts a form is built from.  src: PC_PDB_2019 (class name); virtual functions src: modding
-// community (CommonLibF4), order checked against the executable's vtable
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* apComponent, TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); virtual functions src: modding community
 // (CommonLibF4; slots 0x0C, 0x10 and 0x1A agree with the bound names)
 class TESForm : public BaseFormComponent {

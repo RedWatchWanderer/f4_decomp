@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 
@@ -33,12 +34,6 @@ public:
     T* operator->() const { return pPtr; }
 
     T* pPtr;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESForm : public BaseFormComponent
