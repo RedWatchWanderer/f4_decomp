@@ -152,7 +152,6 @@ class NiTimeController; class NiExtraDataContainer; class NiNode; class NiCollis
 class NiObjectNET : public NiObject {
 public: BSFixedString m_kName; NiPointer<NiTimeController> m_spControllers; NiExtraDataContainer* pExtra;
 };
-struct __declspec(align(16)) NiMatrix3 { float m[3][4]; };
 template<class T,class Owner> class NiTFlags { public:T m_ulFlags; };
 class NiAVObject : public NiObjectNET {
 public:

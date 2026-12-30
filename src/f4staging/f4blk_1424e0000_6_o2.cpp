@@ -108,7 +108,6 @@ public:
     void FUN_1424e6250(unsigned, unsigned);
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };
-struct __declspec(align(16)) NiMatrix3 { float rows[3][4]; };
 namespace BSNavmeshMath {
 struct OrientedBoundingBox { NiTransform Transform; NiPoint3 MinLocalPos, MaxLocalPos; };
 struct AxisAlignedBoundingBox { NiPoint3 min, max; };

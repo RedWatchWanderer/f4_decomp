@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140dc0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
@@ -991,11 +992,6 @@ void Actor::PollItemEquip(bool abForceEquipC) {
 namespace f4m_140dc4f30 {
 #define hkSse_floatThree DAT_142db9ea0
 #define hkSse_floatHalf DAT_142db9eb0
-
-class NiMatrix3 {
-public:
-  __m128 entry[3];
-};
 
 class NiQuaternion {
 public:

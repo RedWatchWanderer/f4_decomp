@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
@@ -32,12 +33,6 @@ struct BSGraphicsState
 };
 
 extern BSGraphicsState* DAT_146721b70;
-
-class NiMatrix3
-{
-public:
-    __m128 m_aafEntry[3];
-};
 
 class NiColor
 {

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -27,10 +28,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 class QueuedPromoteLargeReferencesTask;
-
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
 struct NiTransform {
     NiMatrix3 rotate;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include <intrin.h>
@@ -172,10 +173,6 @@ namespace f4m_142835e10 {
 // BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c6b140[];
 extern const void* DAT_142c496c8[];
-
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
 class NiNode;
 class NiTimeController;

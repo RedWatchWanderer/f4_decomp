@@ -231,12 +231,6 @@ struct NiColorA
     float a;
 };
 
-// src: PC_PDB_2019 (NiMatrix3: three 16-byte rows)
-struct __declspec(align(16)) NiMatrix3
-{
-    float m_pEntry[3][4];
-};
-
 // src: PC_PDB_2019 (NiFrustum)
 class NiFrustum
 {
