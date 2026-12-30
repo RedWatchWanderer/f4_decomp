@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "AITimer.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -318,12 +319,6 @@ class IKeywordFormBase
 {
 public:
     virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class TESFile;

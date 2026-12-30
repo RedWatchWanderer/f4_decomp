@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140680000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint2.h"
@@ -1227,11 +1228,6 @@ class TESAIForm : public BaseFormComponent {
 public:
     AIDATA_GAME AIData;
     BSSimpleList<TESPackage*> AIPackList;
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent {

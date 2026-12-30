@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -126,11 +127,6 @@ public:
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

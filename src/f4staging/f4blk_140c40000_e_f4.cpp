@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c40000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 
@@ -50,11 +51,6 @@ public:
     uint64_t uiField40;
     uint64_t uiField48;
     uint64_t uiField50;
-};
-
-struct ActorValueOwner
-{
-    virtual ~ActorValueOwner();
 };
 
 class Actor : public TESObjectREFR, public ActorValueOwner

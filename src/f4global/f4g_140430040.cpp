@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -420,11 +421,6 @@ public:
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct ActorValueEventSource {
