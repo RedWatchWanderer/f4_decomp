@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
@@ -149,13 +150,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> ReferenceHandle;
 extern "C" const unsigned DAT_1438cce04;                      // the null handle
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned m_uiRefCount;
-};
 // The low ten bits of the count word are the references.
 class BSHandleRefObject : public NiRefObject
 {
