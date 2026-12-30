@@ -145,12 +145,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -239,16 +233,6 @@ namespace f4m_140e0c550 {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 template <unsigned InvalidValue, unsigned AgeBits> class BSUntypedPointerHandle
 {
 public:
@@ -85,8 +86,6 @@ public:
 class BSIntrusiveRefCounted;
 
 class BaseExtraList;
-
-class BSReadWriteLock;
 
 class ExtraDataList;
 
@@ -365,16 +364,6 @@ public:
     unsigned char * pFlags;
 };
 
-
-
-
-
-class BSReadWriteLock
-{
-public:
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 
 

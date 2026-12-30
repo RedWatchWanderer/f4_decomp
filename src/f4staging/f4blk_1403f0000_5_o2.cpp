@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -262,10 +263,6 @@ void FUN_1403f5060(TESObjectREFR* apThis)
 
 // @f4 0x1403f51d0
 namespace f4m_1403f51d0 {
-struct BSReadWriteLock {
-    unsigned int writerThread;
-    volatile unsigned int lock;
-};
 struct BaseExtraList {
     BSExtraData* pHead;
     BSExtraData** ppTail;

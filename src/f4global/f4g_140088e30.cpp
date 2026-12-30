@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSReadWriteLock.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -65,17 +66,6 @@ private:
 enum EXTRA_DATA_TYPE
 {
     EXTRA_FOLLOWER = 0x1d
-};
-
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock

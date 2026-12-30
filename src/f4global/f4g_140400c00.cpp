@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -61,14 +62,6 @@ enum LeveledListAllBelowForce
     DEFAULT = 0,
     ALWAYS = 1,
     SHIFT_UP = 2
-};
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
 };
 template <class T>
 struct BSAutoLockReadLockPolicy

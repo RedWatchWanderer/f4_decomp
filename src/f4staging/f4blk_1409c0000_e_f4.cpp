@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 
@@ -484,15 +485,6 @@ class HandleManager;
 template <class T, class T_Manager> class BSPointerHandleManagerInterface {
 public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t threadID;
-    volatile uint32_t lockValue;
 };
 
 class BSReadLockGuard {
