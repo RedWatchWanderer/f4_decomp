@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d90000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiObject.h"
@@ -35,12 +36,6 @@ public:
       m_pObject->DecRefCount();
   }
   T *m_pObject;
-};
-
-class NiExtraData : public NiObject {
-public:
-  virtual ~NiExtraData();
-  const char *m_name;
 };
 
 class BSBound : public NiExtraData {
