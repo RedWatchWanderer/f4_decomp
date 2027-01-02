@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140890000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <new>
@@ -1228,15 +1229,6 @@ public:
     BSTArrayHeapAllocator animationGraphChannels;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* postUpdateDispelList;
-    unsigned int flags;
-};
-
 class ActorState
 {
 public:
@@ -1290,13 +1282,6 @@ public:
     BSSpinLock lock;
     unsigned int dispatchDepth;
     unsigned int nextDelegateID;
-};
-
-class AITimer
-{
-public:
-    float startTime;
-    float targetTime;
 };
 
 class BSFixedString

@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_141050000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -342,12 +345,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
 class ActorValueOwner
 {
 public:
@@ -390,15 +387,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
 };
 
 class ActorState
@@ -679,12 +667,6 @@ public:
     ActorValueInfo* pENDURANCE_CONDITION;       // +C8
     ActorValueInfo* pEXPERIENCE;                // +D0
     ActorValueInfo* pHEALTH;                    // +D8
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFullName : public BaseFormComponent

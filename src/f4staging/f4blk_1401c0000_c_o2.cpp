@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1401c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -100,25 +102,6 @@ uintptr_t FUN_1401cc160(void* self, void* a, void* b, void* c)
 
 // @f4 0x1401cc180
 namespace f4m_1401cc180 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -939,9 +922,7 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-struct NiMatrix3 { float m_entry[3][4]; }; // Three rows of four floats.
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 struct NiRTTI;
 class BSGeometry;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140200000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -408,14 +409,6 @@ bool FUN_14020e2f0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14020e320
 namespace f4m_14020e320 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t data[2];
-};
-
 template <int A, int B> class BSUntypedPointerHandle
 {
 public:
@@ -677,11 +670,6 @@ public:
   NiPoint3 m_Translate;
   float m_fScale;
   NiTransform() : m_fScale(1.0f) {}
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
 };
 
 class BSAutoReadLock {

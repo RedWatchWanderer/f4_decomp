@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -80,17 +85,6 @@ struct NiTransform
     float m_fScale;
 };
 
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
-
 class NiTimeController;
 
 class NiObjectNET : public NiObject
@@ -151,12 +145,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
 };
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -388,18 +376,6 @@ public:
     virtual void EventSuccessfullyProcessed();
     virtual void SetNotifyOnLoad(bool abValue);
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const;
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 

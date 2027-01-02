@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_140c70000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -231,18 +236,6 @@ public:
     char cNotifying;                                       // +50
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class LOADED_REF_DATA;
@@ -304,15 +297,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
-
 class ActorState
 {
 public:
@@ -358,20 +342,9 @@ public:
     uint64_t uiUnknown30;   // meaning unknown
 };
 
-struct AITimeStamp
-{
-    float fTime;   // name is a guess
-};
-
 struct BSNonReentrantSpinLock
 {
     uint32_t uiLock;   // name is a guess
-};
-
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;   // name is a guess
-    uint32_t uiLock;           // name is a guess
 };
 
 enum ACTOR_CRITICAL_STAGE
@@ -818,18 +791,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
@@ -849,17 +810,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-// src: PC_PDB_2019 MagicTarget
-class MagicTarget {
-public:
-    struct SpellDispelData;
-
-    virtual ~MagicTarget();
-
-    MagicTarget::SpellDispelData* pPostUpdateDispelList;
-    unsigned char ucFlags;
 };
 
 // src: PC_PDB_2019 IMovementState

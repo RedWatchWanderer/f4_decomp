@@ -1,6 +1,12 @@
 // src/f4staging/f4blk_1403e0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -167,16 +173,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 // src: PC_PDB_2019 class key and base; modding community full name component
 class TESFullName : public BaseFormComponent {
     BSFixedString fullName;
@@ -309,7 +305,6 @@ class NiExtraDataContainer;
 class NiLight;
 class NiNode;
 class NiTimeController;
-class TESForm;
 class TESObjectREFR;
 struct REFR_LIGHT;
 
@@ -320,21 +315,6 @@ public:
 };
 
 extern BSFixedString DAT_1459d6e30;
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -363,25 +343,6 @@ private:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
-};
-
-class NiPoint4 {
-    float m_pt[4];
-};
-
-class NiMatrix3 {
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiUpdateData {
@@ -540,17 +501,6 @@ public:
 
 extern Actor* DAT_1459d6fd0;
 extern BSShaderManager::State DAT_146721b70;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* parent);
-    virtual void CopyComponent(BaseFormComponent* from, TESForm* parent);
-    virtual void CopyComponent(BaseFormComponent* from);
-};
 
 class TESFileArray;
 

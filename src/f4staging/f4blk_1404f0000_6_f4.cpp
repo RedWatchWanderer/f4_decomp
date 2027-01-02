@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_1404f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
-#include "NiPoint3.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -97,21 +100,6 @@ public:
     BSPointerHandle() {}
 };
 
-struct NiMatrix3 {
-    float entry[3][4];              // 0x00
-};
-
-struct NiTransform {
-    NiMatrix3 rotate;               // 0x00
-    NiPoint3 translate;             // 0x30
-    float scale;                    // 0x3C
-};
-
-struct NiBound {
-    NiPoint3 center;                // 0x00
-    float radius;                   // 0x0C
-};
-
 // A scene graph object (NiObject, NiObjectNET and NiAVObject folded into one; layout after the reference count is
 // reasoned, the names from 0x110 on are guesses).
 class NiAVObject : public NiRefObject {
@@ -197,14 +185,6 @@ struct ActorValueChangedEvent;
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct BSTSinkArray {

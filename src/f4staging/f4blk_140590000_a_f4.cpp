@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140590000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -54,17 +58,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -127,15 +120,6 @@ public:
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* uiUnknown08; // meaning unknown
-    unsigned char uiUnknown10; // meaning unknown
 };
 
 class ActorState
@@ -295,11 +279,6 @@ class BGSDialogueBranch;
 enum ACTOR_CRITICAL_STAGE : int;
 template<class A, class B> struct BSTTuple;
 struct Modifiers;
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 class ActorValueStorage {
 public:
     BSTArray<BSTTuple<unsigned int, float> > BaseValuesA;
@@ -604,12 +583,6 @@ public:
     void* pHead;
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)
 class BGSScene : public TESForm, public IKeywordFormBase {
 public:
@@ -726,17 +699,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -799,15 +761,6 @@ public:
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
 };
 
 class ActorState

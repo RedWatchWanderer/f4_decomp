@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140bc0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <cstdint>
@@ -914,15 +917,6 @@ public:
     };
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
-
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
 class BSAutoReadLock {
 public:
@@ -1135,13 +1129,11 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {
 public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
 };
 class TESBoundObject:public TESForm {};
 class BGSNote:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {
@@ -1216,13 +1208,11 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {
 public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
 };
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {

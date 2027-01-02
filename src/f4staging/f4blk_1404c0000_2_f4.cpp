@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1404c0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiRefObject.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -32,11 +35,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A string from the string tables.  src: PC_PDB_2019 (class name)
 class BGSLocalizedString {
@@ -75,11 +73,6 @@ public:
 class BGSOpenCloseForm {
 public:
     virtual ~BGSOpenCloseForm();
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -137,13 +130,6 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* data;
-};
-// A reference-counted object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    volatile long m_uiRefCount;
 };
 // A NetImmerse object.  src: PC_PDB_2019 (class name)
 class NiObject : public NiRefObject {
@@ -257,15 +243,6 @@ public:
 	BSFixedString& operator=(const char* apString);
 
 	const char* pString;
-};
-
-class BaseFormComponent
-{
-public:
-	virtual ~BaseFormComponent();
-	virtual void v01();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
 };
 
 class TESTexture : public BaseFormComponent

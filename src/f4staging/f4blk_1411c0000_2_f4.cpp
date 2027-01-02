@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1411c0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimeStamp.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -734,10 +736,6 @@ public:
   char formState[8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class NiPoint3 {
-public:
-  float x, y, z;
-};
 class Actor : public TESObjectREFR {
 public:
   char refState[0x134 - sizeof(TESObjectREFR)];
@@ -817,10 +815,6 @@ struct ActorRef {
     }
   }
 };
-struct AITimeStamp {
-  float fTimeStamp;
-};
-class NiPoint3;
 struct CombatState;
 struct CombatState {
   bool GetTargetLastSuspectedLocation(NiPoint3 &) const;
@@ -1102,14 +1096,6 @@ public:
     void* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
 };
 
 class IMovementState {

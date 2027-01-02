@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140db0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -32,12 +35,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -708,12 +705,6 @@ public:
     char cNotifying;                                       // +50
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
@@ -734,12 +725,6 @@ public:
 
     // SetGraphVariable, int value form (not bound in the symbol map)
     bool FUN_14081d3f0(const BSFixedString& arName, int aiValue);
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class ActorValueOwner
@@ -776,15 +761,6 @@ public:
     uint64_t uiUnknownF8;    // meaning unknown
     uint64_t uiUnknown100;   // meaning unknown
     uint64_t uiUnknown108;   // meaning unknown
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
 };
 
 class ActorState

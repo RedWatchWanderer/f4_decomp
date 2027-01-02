@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140140000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -423,14 +425,6 @@ public:
         return *this;
     }
 };
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x; y = rhs.y; z = rhs.z;
-        return *this;
-    }
-};
 class __declspec(align(16)) NiTransform {
 public:
     NiPoint4 m_Rotate[3];
@@ -811,16 +805,6 @@ namespace BGSInventoryListEvent {
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

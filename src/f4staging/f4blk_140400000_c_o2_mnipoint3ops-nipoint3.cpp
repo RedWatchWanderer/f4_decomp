@@ -3,6 +3,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
@@ -58,14 +61,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    unsigned int m_uiRefCount;  // +08
-};
-
 class BSHandleRefObject : public NiRefObject
 {
 };
@@ -74,18 +69,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

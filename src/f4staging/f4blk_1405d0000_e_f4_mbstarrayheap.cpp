@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -326,13 +328,6 @@ public:
     uint8_t unknown024[0x4];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10); a private stand-in until include/ has it
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 // src: PDB 1.10.155 (base and the member; the size, 0x10)
 class TESFullName : public BaseFormComponent
 {
@@ -354,13 +349,6 @@ class TESCondition
 {
 public:
     class TESConditionItem* pHead;
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // src: PDB 1.10.155 (base)

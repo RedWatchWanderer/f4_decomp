@@ -1,8 +1,8 @@
 // src/f4staging/f4blk_140180000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
@@ -62,17 +62,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 template <class T, class C>
@@ -381,25 +370,6 @@ extern "C" void* FUN_141b0efd0(char* buffer, size_t size, unsigned int alignment
 class BGSDecalNode;
 extern "C" BGSDecalNode* FUN_14018a690(void* memory, NiNode* apRoot, bool abSkinnedNode);
 extern "C" unsigned int FUN_141b10d80(void* array, void* allocatorFunctor, unsigned int capacity, unsigned int elementSize);
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class BGSDecalNode : public NiRefObject
 {

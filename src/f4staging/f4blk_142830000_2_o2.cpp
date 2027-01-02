@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -129,23 +130,6 @@ struct NiTransform {
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount() {
-        long c = _InterlockedDecrement(&m_uiRefCount);
-        if (c == 0) DeleteThis();
-        return c;
-    }
 };
 
 struct TextureHeader {
@@ -635,20 +619,6 @@ void* FUN_1428325d0(UnkObject* self) {
 // @f4 0x1428326d0
 namespace f4m_1428326d0 {
 class NiCloningProcess;
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lNewCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lNewCount == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
 
 class NiSourceTexture : public NiRefObject {
 };

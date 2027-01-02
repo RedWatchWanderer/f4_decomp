@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_141050000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -280,12 +283,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
 
 class ActorValueOwner
 {
@@ -349,12 +346,6 @@ public:
     unsigned short usRefScale;         // +108
     unsigned char eModelState;         // +10A
     bool bPredestroyed;                // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
 };
 
 class Actor : public TESObjectREFR, public MagicTarget
@@ -1179,13 +1170,6 @@ public:
     uint32_t uiLockCount;
     uint32_t uiRegisteredEvents;
     uint32_t uiModifiedCount;
-};
-
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // The combat state of one actor; the members up to the cached target.  src: PC_PDB_2019 CombatController (layout)

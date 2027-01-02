@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_141230000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -89,18 +93,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -136,15 +128,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
 };
 
 class ActorState
@@ -254,12 +237,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
-class AITimer
-{
-public:
-    float fStartTime;  // name inferred
-    float fDuration;   // name inferred
-};
 
 class CombatEventSource
 {

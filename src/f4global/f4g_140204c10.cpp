@@ -4,6 +4,7 @@
 // operator), because the checker binds only placeholders.
 
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSExtraData.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -233,12 +234,6 @@ public:
     BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;   // 0x20
     BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA; // 0x38
     unsigned char cNotifying;                                           // 0x50
-};
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount; // 0x00
 };
 
 // src: PDB 1.10.155 (members)

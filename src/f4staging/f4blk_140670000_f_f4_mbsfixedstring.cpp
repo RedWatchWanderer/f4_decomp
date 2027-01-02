@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSFixedString.h"
@@ -56,12 +58,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* m_pkExtra;
-};
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 struct NiTFlags
@@ -553,16 +549,6 @@ namespace f4m_14067ff10 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
-
-// src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019
 class BSAutoWriteLock {

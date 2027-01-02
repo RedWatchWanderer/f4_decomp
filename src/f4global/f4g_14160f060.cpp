@@ -1,6 +1,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -281,17 +283,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (struct BSIntrusiveRefCounted: the member, the constructor, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
-
 // src: PDB 1.10.155 (struct template BSTSmartPointerIntrusiveRefCount: Acquire and Release)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -398,19 +389,6 @@ public:
             size = 0;
         }
     }
-};
-
-// src: PDB 1.10.155 (class BSReadWriteLock: LockForWrite, UnlockWrite and the other lock operations, the members; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
 };
 
 // src: PDB 1.10.155 (struct SubgraphClipData: the constructors, the copy assignment, the members and the size, 0x58)

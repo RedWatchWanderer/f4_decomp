@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140090000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <new>
 
@@ -32,15 +34,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
         FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
     return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -178,19 +171,6 @@ extern float DAT_1458d06b8;
 extern float DAT_1436d2870;
 extern float DAT_1458d06bc;
 extern float DAT_1458d06c0;
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct BSAutoWriteLock
 {
@@ -346,15 +326,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
-
 class BSAutoWriteLock
 {
 public:
@@ -479,15 +450,6 @@ struct ThreadMemoryContextScope {
     void Leave() {
         DAT_146a8c9c0 = previousContext;
     }
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockWord;
 };
 
 struct WriteLockGuard {

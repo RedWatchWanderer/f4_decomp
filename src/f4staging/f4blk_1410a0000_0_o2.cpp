@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1410a0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <new>
@@ -320,24 +323,6 @@ namespace f4m_1410a0450 {
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
 class NiPointer {
@@ -495,18 +480,6 @@ public:
     T* pObject;
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
-
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
 class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
@@ -632,24 +605,6 @@ template <class T>
 class CombatFlagsT {
 public:
     T Flags;
-};
-
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
 };
 
 // A counted reference.  src: PC_PDB_2019 NiPointer

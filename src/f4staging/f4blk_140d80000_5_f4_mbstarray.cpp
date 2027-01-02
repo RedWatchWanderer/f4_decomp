@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
@@ -97,11 +101,6 @@ private:
     T* m_pObject;
 };
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
@@ -160,16 +159,6 @@ public:
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiOwningThread;   // name is a guess
-    long iLockCount;           // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -327,12 +316,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
 class ActorValueOwner
 {
 public:
@@ -375,15 +358,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
 };
 
 class ActorState

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140180000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
@@ -517,23 +518,6 @@ class BGSImpactData;
 class BGSDecalEmitter;
 class BGSParticleObjectCloneTask;
 
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).  src: RTTI (vtable)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
-
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
 template <class T>
 class NiPointer {
@@ -573,13 +557,6 @@ class NiNode : public NiAVObject {
 class NiMatrix3 {
 public:
     float m_pEntry[3][4];
-};
-
-class NiTransform {
-public:
-    NiMatrix3 Rotate;
-    NiPoint3 Translate;
-    float fScale;
 };
 
 class BSSoundHandle {
@@ -794,22 +771,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
-// Reference count at +0x08; slot 1 of the vtable frees the object when the count reaches zero.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class BSTempEffect : public NiRefObject
 {
@@ -1168,7 +1129,6 @@ public:
     static MemoryManager& GetSingleton(){if(DAT_1438cce00!=2)UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980),&DAT_1438cce00);return DAT_1438cc980;}
     void Deallocate(void*,bool);
 };
-class NiRefObject {public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;void IncRefCount(){_InterlockedIncrement(&m_uiRefCount);}void DecRefCount(){const unsigned int count=_InterlockedDecrement(&m_uiRefCount);if(count==0)DeleteThis();}};
 template<class T> class NiPointer {
     T* m_pObject;
 public:

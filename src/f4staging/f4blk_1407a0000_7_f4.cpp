@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1407a0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include <new>
 #include "NiExtraData.h"
 #include "Setting.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include <xmmintrin.h>
 
 // @f4 0x1407a7010
@@ -62,18 +64,6 @@ public:
   char pad08[0x30 - 0x08];
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  long DecRefCount() {
-    long lCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!lCount)
-      DeleteThis();
-    return lCount;
-  }
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -706,24 +696,6 @@ private:
     int m_iValue;
 };
 
-class NiMatrix3
-{
-    __m128 m_pEntry[3];
-};
-
-class NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -781,12 +753,6 @@ public:
 
 private:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFileArray;

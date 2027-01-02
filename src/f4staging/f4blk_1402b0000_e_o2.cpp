@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1402b0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -581,25 +583,6 @@ void Object_1402be7c0::FUN_1402be7c0()
 
 // @f4 0x1402be800
 namespace f4m_1402be800 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -1010,14 +993,12 @@ public:
     NiExtraDataContainer* m_pkExtraData;
 };
 
-struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
 struct NiTransform
 {
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
 };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET
 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140090000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -78,22 +80,11 @@ public:
     BSPointerHandle<TESObjectREFR> hParentSpace;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
-
 class BaseExtraList {
 public:
     BSExtraData* head;
     void* flags;
     void* tail;
-};
-
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 // src: PC_PDB_2019 (40 bytes)
@@ -158,18 +149,6 @@ public:
 
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
 };
 
 template <class T>
@@ -612,24 +591,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class and member names)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer {
@@ -742,24 +703,6 @@ private:
 
 enum EXTRA_DATA_TYPE {
     kExtraData_OcclusionShape = 0x6d
-};
-
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -954,24 +897,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_Portal = 0x74
 };
 
-
-// src: PC_PDB_2019 (class and member names)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>

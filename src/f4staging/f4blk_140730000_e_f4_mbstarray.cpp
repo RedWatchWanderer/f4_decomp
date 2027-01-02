@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 
 // @f4 0x14073ee00
@@ -34,12 +36,6 @@ public:
     T* pPtr;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESForm : public BaseFormComponent
 {
 public:
@@ -54,11 +50,6 @@ class TESChildCell
 {
 public:
     virtual ~TESChildCell();
-};
-
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
 };
 
 struct BSNavmeshTriangleEdgePortal

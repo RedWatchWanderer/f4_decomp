@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141150000_e_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "NiPoint2.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -258,13 +260,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -358,8 +353,6 @@ public:
     CombatBehaviorController* pController;
 };
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
-
-class NiPoint2 { public: float x, y; };
 
 class CombatObjectBase : public NiRefObject {};
 template<class T, class Manager, class SaveBuffer, class LoadBuffer>

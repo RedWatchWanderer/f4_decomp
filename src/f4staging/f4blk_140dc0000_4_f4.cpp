@@ -1,6 +1,12 @@
 // src/f4staging/f4blk_140dc0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -180,15 +186,6 @@ public:
     BSExtraData* pHead;          // name is a guess
     BSExtraData** ppTail;        // name is a guess
     unsigned char* pPresenceBits;   // name is a guess
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
 };
 
 template <class T>
@@ -376,12 +373,6 @@ public:
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESForm : public BaseFormComponent
 {
 public:
@@ -390,18 +381,6 @@ public:
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class TESObjectCELL;
@@ -440,14 +419,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
 };
 
 class ActorState
@@ -1004,16 +975,6 @@ void Actor::PollItemEquip(bool abForceEquipC) {
 namespace f4m_140dc4f30 {
 #define hkSse_floatThree DAT_142db9ea0
 #define hkSse_floatHalf DAT_142db9eb0
-
-class NiPoint3 {
-public:
-  float x, y, z;
-};
-
-class NiMatrix3 {
-public:
-  __m128 entry[3];
-};
 
 class NiQuaternion {
 public:

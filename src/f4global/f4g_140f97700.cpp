@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSIntrusiveRefCounted.h"
 
 namespace BSContainer
 {
@@ -206,11 +207,6 @@ public:
     hkbProjectAssetManager* m_assetManager;
     int m_capabilities;
     int m_effectiveCapabilities;
-};
-
-struct BSIntrusiveRefCounted
-{
-    volatile uint32_t uiRefCount;
 };
 
 class BSIRagdollDriver

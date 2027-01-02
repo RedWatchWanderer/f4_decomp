@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
+#include "NiPoint3.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -39,14 +40,6 @@ public:
             size = 0;
         }
     }
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 };
 
 // Layout not used here; the pdb gives only its size (24 bytes).

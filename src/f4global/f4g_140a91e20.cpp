@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 class HandleManager;
 
@@ -20,17 +21,6 @@ class BSPointerHandle : public Handle
 {
 public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t uiWriterThread;
-    int32_t iLock;
 };
 
 class BSAutoReadLock

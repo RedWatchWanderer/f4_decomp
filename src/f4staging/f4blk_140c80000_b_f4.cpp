@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140c80000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -100,18 +103,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: PC_PDB_2019 ActorValueEvents
@@ -340,12 +331,6 @@ public:
     }
 };
 class BGSLoadFormBuffer;
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class ActiveEffect;
 

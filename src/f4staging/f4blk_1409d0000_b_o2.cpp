@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1409d0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
@@ -638,13 +640,6 @@ public:
 class BGSKeyword;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (the virtual destructor)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 // src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots)
 class IKeywordFormBase
 {
@@ -940,13 +935,6 @@ public:
 class BGSKeyword;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (the virtual destructor)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 // src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots)
 class IKeywordFormBase
 {
@@ -1150,15 +1138,6 @@ namespace f4m_1409dbbd0 {
 class BSExtraData;
 class TBO_InstanceData;
 class BGSMod;
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 class BSAutoReadLock
 {

@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -238,15 +240,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (struct, the member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
-
 // src: PDB 1.10.155 (struct template, Acquire and Release with their parameter)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -321,17 +314,6 @@ public:
     unsigned short sInGameFormFlags; // 18
     unsigned char cFormType;         // 1a
     uint8_t unknown01b[0x5];
-};
-
-// src: PDB 1.10.155 (class, the lock members and LockForRead / UnlockRead; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread; // 00
-    unsigned int uiLock;         // 04
 };
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)

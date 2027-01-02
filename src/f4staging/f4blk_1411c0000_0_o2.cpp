@@ -1,27 +1,14 @@
 // src/f4staging/f4blk_1411c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <float.h>
 #include "BSTArray.h"
 
 // @f4 0x1411c08d0
 namespace f4m_1411c08d0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
-
 template <class T>
 class NiPointer {
 public:
@@ -147,12 +134,6 @@ class CombatSuppressiveFireBehavior;
 
 // The AI clock the timers measure against (bss, runtime-updated).
 extern float DAT_145ac7a08;
-
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp {
 public:

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140d00000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
 #include <cstring>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -203,7 +205,6 @@ namespace f4m_140d09560 {
 
 // Private stand-ins until include/ has the types.
 class TESFile;
-class TESForm;
 class TESWaterForm;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
@@ -228,19 +229,6 @@ namespace BGSMod
         class Items;
     }
 }
-
-// src: CommonLibF4 FormComponents.h
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent();                                        // 02
-    virtual void ClearDataComponent();                                             // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
 class TESForm : public BaseFormComponent
@@ -1125,19 +1113,6 @@ void ByteBuffer::FUN_140d09eb0(const void* source, uint32_t count) {
 
 // @f4 0x140d09f30
 namespace f4m_140d09f30 {
-class NiPoint4 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
-
 class NiQuaternion {
 public:
     void FromRotation(const NiMatrix3& arRotation);

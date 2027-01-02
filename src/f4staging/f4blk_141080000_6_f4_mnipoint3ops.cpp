@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -76,7 +80,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 template <class T>
@@ -95,7 +98,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class TESBoundObject;
 class ExtraDataList;
@@ -133,13 +135,6 @@ public:
     bool bPredestroyed;
 };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08; 
-    unsigned char ucUnknown10; 
-};
 class ActorState
 {
 public:
@@ -467,16 +462,6 @@ public:
     Entry* pTerminator;
     uint64_t uiAllocator;      
     Entry* pTable;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 template <class T>

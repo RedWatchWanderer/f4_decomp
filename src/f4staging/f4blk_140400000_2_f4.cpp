@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140400000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -62,7 +66,6 @@ class NiObjectNET : public NiObject {
 };
 
 struct NiTransform { float rotation[3][4]; NiPoint3 translate; float scale; };
-struct NiBound { NiPoint3 center; float radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* parent;
@@ -102,7 +105,6 @@ public:
     static void AddObject(bhkNPCollisionObject* object, bhkWorldNS::ObjectRecData& data);
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 enum ENUM_FORM_ID { kLIGH = 0x22 };
 
@@ -316,10 +318,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-class NiMatrix3 {
-    float entry[3][4];
 };
 
 class NiTransform {
@@ -693,10 +691,6 @@ void TESObjectREFR::InitHavok() {
 
 // @f4 0x140402cb0
 namespace f4m_140402cb0 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
-
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141bc0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include <string.h>
@@ -45,9 +47,6 @@ struct NiAllocator {
         return DAT_1438cc980.Allocate(bytes, 0, false);
     }
 };
-
-struct NiTransform { float rotation[3][4], translate[3], scale; };
-struct NiBound { float center[3], radius; };
 
 void FUN_141b94a40(NiObject*, NiStream&);
 void FUN_141b90070(NiTransform*, NiStream&);

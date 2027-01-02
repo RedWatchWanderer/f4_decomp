@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140410000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -19,12 +21,6 @@ namespace BSContainer
         kContinue = 1
     };
 }
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESObject;
 
@@ -586,16 +582,6 @@ namespace BSContainer
     };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
-
 template <class T>
 struct BSAutoLockReadLockPolicy
 {
@@ -995,7 +981,6 @@ int Owner_14041fb30::FUN_14041fb30(Query_14041fb30* query)
 // @f4 0x14041fbd0
 namespace f4m_14041fbd0 {
 namespace BSContainer { enum ForEachResult { kContinue = 0, kStop = 1 }; }
-class BSReadWriteLock { public: unsigned int a; unsigned int b; void LockForRead() throw(); void UnlockRead() throw(); };
 class BSExtraData { public: char unk00[0x18]; unsigned int iID; };
 class BaseExtraList { public: char unk00[0x18]; bool HasExtra(unsigned char aeType) const throw(); };
 class ExtraDataList { public: char unk00[8]; BaseExtraList extraData; BSReadWriteLock extraRWLock; };
@@ -1380,7 +1365,6 @@ class TESObject;
 class BGSKeyword;
 class BGSComponent;
 class TESBoundObject;
-class BaseFormComponent;
 
 template <class T>
 class BSScrapArray;

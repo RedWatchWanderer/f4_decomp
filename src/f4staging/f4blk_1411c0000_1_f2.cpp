@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1411c0000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -118,15 +120,6 @@ public:
     uint64_t unk108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
-
 class IMovementState
 {
 public:
@@ -236,13 +229,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
 };
 
 class CombatInventory;
@@ -632,9 +618,6 @@ struct Actor {
 
 extern bool FUN_140023870(const unsigned &, Actor *&);
 
-struct AITimeStamp {
-  float fTimeStamp;
-};
 struct CombatState {
   char targetInformation[0x48];
   AITimeStamp fTargetLastSeenTimeStamp;

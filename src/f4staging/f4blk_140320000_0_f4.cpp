@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140320000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -39,32 +41,6 @@ public:
     ~BSFixedString();
     uint32_t QLength() const;
     void* pData;
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    float x;
-    float y;
-    float z;
-};
-
-class NiRefObject
-{
-public:
-    virtual void Unk000();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    volatile long m_uiRefCount;
 };
 
 template<class T> class NiPointer

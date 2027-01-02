@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -344,23 +346,12 @@ public:
     float a;
 };
 
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
-
 class __declspec(align(16)) NiPoint4 {
 public:
     float x;
     float y;
     float z;
     float w;
-};
-
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 struct UIShaderColors {

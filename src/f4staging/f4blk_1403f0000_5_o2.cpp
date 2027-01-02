@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1403f0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <stdint.h>
 
@@ -262,10 +264,6 @@ void FUN_1403f5060(TESObjectREFR* apThis)
 
 // @f4 0x1403f51d0
 namespace f4m_1403f51d0 {
-struct BSReadWriteLock {
-    unsigned int writerThread;
-    volatile unsigned int lock;
-};
 struct BaseExtraList {
     BSExtraData* pHead;
     BSExtraData** ppTail;
@@ -1161,37 +1159,6 @@ public:
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
     NiTimeController* GetControllers() const { return m_spControllers; }   // src: reasoned (reads m_spControllers, disasm 0x1403f59c0)
-};
-
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 class NiAVObject : public NiObjectNET

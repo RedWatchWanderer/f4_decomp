@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141d00000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 
@@ -44,21 +46,6 @@ public:
     ~BSFixedString() throw();
     BSFixedString& operator=(const BSFixedString& aRhs) throw();
     const char* pString;
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
 };
 
 template <class T>
@@ -261,14 +248,6 @@ void FUN_141d00cf0(Target* self) {
 
 // @f4 0x141d00d40
 namespace f4m_141d00d40 {
-struct NiTransform
-{
-    float rot[9];
-    float translate[3];
-    float scale;
-    float pad;
-};
-
 struct NiBound
 {
     uint32_t centerX;

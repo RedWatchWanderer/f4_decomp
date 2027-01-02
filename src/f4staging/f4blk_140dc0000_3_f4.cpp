@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140dc0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -343,13 +345,6 @@ public:
     unsigned char pad50[0x110 - 0x50];
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    unsigned char pad08[0x10];
-};
-
 class ActorState
 {
 public:
@@ -406,16 +401,6 @@ namespace BSContainer
         FER_CONTINUE = 1
     };
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

@@ -1,8 +1,9 @@
 // src/f4staging/f4blk_140510000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "Actor.h"
-#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -270,34 +271,6 @@ public:
     T* operator->() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// One row of a rotation matrix (padded to 16 bytes).
-struct Unknown14051e3e0MatrixRow {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    Unknown14051e3e0MatrixRow entry0;
-    Unknown14051e3e0MatrixRow entry1;
-    Unknown14051e3e0MatrixRow entry2;
-};
-
-// src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-// src: PC_PDB_2019 NiBound
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiNode;

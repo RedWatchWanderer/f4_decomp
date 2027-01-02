@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -39,16 +42,6 @@ enum EXTRA_DATA_TYPE
 
 class BGSKeyword;
 class HandleManager;
-
-// src: PDB 1.10.155 (members, virtual slots 0 and 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QHandleEntryIndex)
 class BSHandleRefObject : public NiRefObject
@@ -380,17 +373,6 @@ unsigned int AddUnique(BSTArray<Item, BlockAllocator>& arArray, const Item& arVa
     return index;
 }
 
-// src: PDB 1.10.155 (LockForRead and UnlockRead); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint8_t unknown000[0x8];
-};
-
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock policy of the shared header's BSAutoLock
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -408,12 +390,6 @@ public:
     BSExtraData* pHead;
     BSExtraData** ppTail;
     unsigned char* pFlags;
-};
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (base, members, the nested child type with its members); a private stand-in until include/ has it

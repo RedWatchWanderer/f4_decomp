@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141250000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -8,10 +10,6 @@
 
 // @f4 0x141252fd0
 namespace f4m_141252fd0 {
-class NiMatrix3 {
-public:
-  float entry[3][4];
-};
 class NiAVObject {
 public:
   char sceneObject[0x70];
@@ -125,9 +123,6 @@ public:
   char cameraState[0x10];
   PlayerCamera *camera;
   unsigned eID;
-};
-struct NiPoint2 {
-  float x, y;
 };
 class ThirdPersonState : public TESCameraState {
 public:

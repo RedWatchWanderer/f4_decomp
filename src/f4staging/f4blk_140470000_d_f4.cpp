@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_140470000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -12,16 +17,6 @@
 
 // @f4 0x14047d030
 namespace f4m_14047d030 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
-
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
@@ -57,11 +52,6 @@ private:
 };
 
 extern "C" BSExtraData* FUN_1400436a0(ExtraDataList* list, unsigned char type);
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -237,12 +227,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class BSHandleRefObject : public NiRefObject
 {
 };
@@ -251,18 +235,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;
@@ -465,12 +437,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -478,11 +444,6 @@ struct BSAutoLockReadLockPolicy {
 };
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
-
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -543,19 +504,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int uiWriterThread;
-    int iLock;
-};
 
 template <class Policy>
 class BSAutoReadWriteLock

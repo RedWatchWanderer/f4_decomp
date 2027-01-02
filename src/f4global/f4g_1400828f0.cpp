@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
+#include "BSIntrusiveRefCounted.h"
 template <unsigned InvalidValue, unsigned AgeBits> class BSUntypedPointerHandle
 {
 public:
@@ -82,11 +84,7 @@ public:
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 
-class BSIntrusiveRefCounted;
-
 class BaseExtraList;
-
-class BSReadWriteLock;
 
 class ExtraDataList;
 
@@ -349,12 +347,6 @@ enum REGION_DATA_ID : unsigned int;
 
 enum COL_LAYER : unsigned int;
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
-
 
 
 class BaseExtraList
@@ -365,16 +357,6 @@ public:
     unsigned char * pFlags;
 };
 
-
-
-
-
-class BSReadWriteLock
-{
-public:
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 
 

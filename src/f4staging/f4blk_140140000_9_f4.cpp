@@ -127,19 +127,8 @@ struct MemoryContextScope {
     ~MemoryContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-class TESForm;
 class TESFile;
 template<class K, class V> class BSTHashMap;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* a_copy);
-    virtual void CopyComponent(BaseFormComponent* a_copy, TESForm* a_owner);
-};
 class TESForm : public BaseFormComponent {
 public:
     virtual void InitializeData();

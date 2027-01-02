@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "Actor.h"
@@ -173,15 +174,9 @@ void FUN_140f1d230(ObjectReference* reference)
 
 // @f4 0x140f1d2d0
 namespace f4m_140f1d2d0 {
-class BSReadWriteLock;
 class BaseExtraList;
 class RefrInteraction;
 class TESObjectREFR;
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char) const;

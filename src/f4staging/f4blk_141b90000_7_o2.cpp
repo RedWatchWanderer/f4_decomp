@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b90000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -45,17 +46,6 @@ extern "C" NiExtraData_141b970b0* FUN_141b970b0(NiExtraData_141b970b0* self, uin
 
 // @f4 0x141b97130
 namespace f4m_141b97130 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
-
 // src: RTTI (class key)
 class NiExtraData : public NiRefObject {
 };
@@ -112,25 +102,6 @@ void NiPointerNiExtraDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex,
 
 // @f4 0x141b971e0
 namespace f4m_141b971e0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -806,12 +777,6 @@ bool NiObjectNET::RemoveExtraData(const BSFixedString& key)
 
 // @f4 0x141b97ae0
 namespace f4m_141b97ae0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {

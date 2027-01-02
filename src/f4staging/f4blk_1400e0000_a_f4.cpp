@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
@@ -22,12 +23,6 @@ class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
 public:
     void Deallocate(void* apMemory) const;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFileContainer
@@ -331,18 +326,6 @@ namespace f4m_1400eaa30 {
 class NiNode;
 class TESNPC;
 class TESObjectREFR;
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-};
 
 class BSFaceGenNiNode : public NiRefObject {
 public:

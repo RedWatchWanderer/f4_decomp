@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_140680000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "BaseFormComponent.h"
 #include "BSFaceGenAnimationData.h"
 #include "BSFixedString.h"
@@ -792,10 +797,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiPoint2 {
-    float x, y;
-};
-
 struct NiPoint4 {
     float x, y, z, w;
 };
@@ -815,12 +816,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET {
@@ -931,11 +926,6 @@ class NiTexture;
 class BSTextureSet;
 class BSShaderProperty;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
-
 class BSShaderMaterial : public BSIntrusiveRefCounted {
 public:
     virtual ~BSShaderMaterial();
@@ -1037,7 +1027,6 @@ public:
 class BSLightingShaderProperty : public BSShaderProperty {};
 extern const NiRTTI DAT_146721908;
 
-class TESForm;
 class TESFileArray;
 class TESConditionItem;
 class BGSMaterialSwap;
@@ -1047,17 +1036,6 @@ class BGSListForm;
 namespace BSResource {
 struct ID;
 }
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -1253,11 +1231,6 @@ public:
     BSSimpleList<TESPackage*> AIPackList;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
     DestructibleObjectData* pData;
@@ -1266,11 +1239,6 @@ public:
 class BGSSkinForm : public BaseFormComponent {
 public:
     TESObjectARMO* pFormSkin;
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {

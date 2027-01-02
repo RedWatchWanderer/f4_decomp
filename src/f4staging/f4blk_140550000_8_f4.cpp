@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140550000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 
 // @f4 0x140558460
@@ -32,11 +34,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A string from the string tables.  src: PC_PDB_2019 (class name)
 class BGSLocalizedString {
@@ -75,11 +72,6 @@ public:
 class BGSOpenCloseForm {
 public:
     virtual ~BGSOpenCloseForm();
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {

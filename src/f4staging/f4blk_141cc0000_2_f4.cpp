@@ -1,30 +1,15 @@
 // src/f4staging/f4blk_141cc0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiObject.h"
 
 // @f4 0x141cc2a50
 namespace f4m_141cc2a50 {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {
 };
@@ -179,12 +164,6 @@ public:
     BSTArrayBase count;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
     const char* name;

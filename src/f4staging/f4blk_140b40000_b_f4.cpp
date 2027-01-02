@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140b40000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <new>
@@ -8,7 +10,6 @@
 #include <string.h>
 #include <memory>
 #include <functional>
-#include "BSSpinLock.h"
 
 // @f4 0x140b4b130
 namespace f4m_140b4b130 {
@@ -178,10 +179,6 @@ private:
     T* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
-};
-
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
 };
 
 namespace BSStorageDefs {
@@ -857,10 +854,6 @@ struct DictionaryEntry {
     int32_t value;   // +0x14, written from the first argument
     uint64_t unk18;
     BSStringT text;  // +0x20, written from the third argument
-};
-
-struct BSReadWriteLock {
-    BSSpinLock spinLock;
 };
 
 extern DictionaryEntry** DAT_145a67850;  // entry table

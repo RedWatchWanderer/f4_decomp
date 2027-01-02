@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include <float.h>
@@ -58,15 +59,10 @@ public:
     LastAttackLocation = location;
   }
 };
-class BSReadWriteLock;
 extern void FUN_141b10930(BSReadWriteLock *) throw();
 extern void FUN_141b10bf0(BSReadWriteLock *) throw();
 extern void FUN_141b109b0(BSReadWriteLock *) throw();
 extern void FUN_141b10c00(BSReadWriteLock *) throw();
-class BSReadWriteLock {
-public:
-  unsigned owner, count;
-};
 class ReadGuard {
 public:
   BSReadWriteLock *lock;

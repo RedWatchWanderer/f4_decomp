@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include <windows.h>
 #include <string.h>
@@ -431,15 +432,8 @@ void FUN_1400e4d60(ModelLoader* apThis, Object2* ahRef)
 
 // @f4 0x1400e4e00
 namespace f4m_1400e4e00 {
-struct BSReadWriteLock;
 void FUN_141b10930(BSReadWriteLock* lock);   // BSReadWriteLock::LockRead
 void FUN_141b10bf0(BSReadWriteLock* lock);   // BSReadWriteLock::UnlockRead
-
-// src: modding community (BSReadWriteLock: owning thread id, then the lock count)
-struct BSReadWriteLock {
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 // src: reasoned name. Holds a read lock for its scope.
 struct BSAutoReadLock {

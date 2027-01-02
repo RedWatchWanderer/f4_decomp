@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140400000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -10,14 +12,6 @@
 
 // @f4 0x140401550
 namespace f4m_140401550 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
-
 // src: PC_PDB_2019 (BSAutoReadAndWriteLockPolicy: the read side)
 template <class T>
 struct BSAutoReadLockPolicy
@@ -659,17 +653,6 @@ public:
     unsigned char* pFlags;            // 10
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;      // 00
-    unsigned int uiLockCount;         // 04
-};
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -977,10 +960,6 @@ class NiAVObject;
 class TESObjectREFR;
 class NiNode;
 class NiCollisionObject;
-struct NiBound {
-  NiPoint3 center;
-  float radius;
-};
 template <class T> struct NiTFlags {
   T bits;
   bool IsSet(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
@@ -1111,15 +1090,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 class BSAutoReadLock {
 public:
     explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }

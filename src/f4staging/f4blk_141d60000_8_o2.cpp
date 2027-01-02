@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d60000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -388,25 +389,6 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 }
 
 // src: RTTI and modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long refCount;
-};
-
-// src: RTTI and modding community
 class NiAVObject : public NiRefObject {
 public:
     virtual void GetRTTI();
@@ -647,13 +629,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     void* pExtra;
-};
-
-// src: PDB 1.10.155
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 // src: PDB 1.10.155

@@ -1,4 +1,6 @@
 #include <stddef.h>
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 
 class ScrapHeap;
 class TESFile;
@@ -47,14 +49,6 @@ struct MemoryContext {
   unsigned int uiPrevious;
   explicit MemoryContext(unsigned int auiContext) : uiPrevious(DAT_146a8c9c0) { DAT_146a8c9c0 = auiContext; }
   ~MemoryContext() { DAT_146a8c9c0 = uiPrevious; }
-};
-class BaseFormComponent {
-public:
-  virtual ~BaseFormComponent();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:

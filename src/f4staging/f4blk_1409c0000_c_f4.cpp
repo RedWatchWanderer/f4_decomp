@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_1409c0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
+#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -38,16 +42,6 @@ enum ForEachResult
     CONTINUE = 1
 };
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock
@@ -682,15 +676,6 @@ public:
     uint8_t cFormType;                    // +0x1a
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
 class BSAutoWriteLock {
 public:
     explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
@@ -1262,14 +1247,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
@@ -1305,12 +1282,6 @@ class IKeywordFormBase
 {
 public:
     virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;
@@ -1381,15 +1352,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
     return spref;
 }
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {

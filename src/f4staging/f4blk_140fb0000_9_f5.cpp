@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140fb0000_9_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiTransform.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -67,16 +71,6 @@ public:
     operator T*() const { return m_pObject; }
 };
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
@@ -88,20 +82,6 @@ public:
     float y;
     float z;
     float w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
 };
 
 class NiAVObject;
@@ -152,18 +132,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

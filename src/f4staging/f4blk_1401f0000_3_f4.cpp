@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1401f0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -156,12 +158,6 @@ class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: PC_PDB_2019 ActorValueEvents
@@ -333,16 +329,6 @@ bool Workshop::FreeBuild()
 namespace f4m_1401f3ca0 {
 class BGSKeyword;
 class TESObjectREFR;
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

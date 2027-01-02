@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140b30000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -70,21 +72,10 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-
 template <class T>
 struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
 };
 
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -178,17 +169,6 @@ void ApplyChangesFunctor::WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack
 
 // @f4 0x140b32870
 namespace f4m_140b32870 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
-
 // Holds a write lock for its scope.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
 {

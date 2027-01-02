@@ -1,6 +1,12 @@
 // src/f4staging/f4blk_141160000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -412,8 +418,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR
@@ -441,13 +445,6 @@ public:
     uint32_t uiUnknown10C;              // meaning unknown
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -471,7 +468,6 @@ template <class T, class Owner> struct NiTFlags
 {
     T flags;   // name is a guess
 };
-struct AITimeStamp { float fTimeStamp; };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,
@@ -636,13 +632,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -748,10 +737,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;  // the thread's 
 class CombatObject : public NiRefObject {};
 
 class BSPathingCell;
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 // BSPathingRequest members from the 2019 symbols; the member types are cut down to their sizes.
 class BSPathingLocation

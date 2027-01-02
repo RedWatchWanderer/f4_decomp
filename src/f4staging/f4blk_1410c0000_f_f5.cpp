@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410c0000_f_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,21 +12,6 @@
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
-class NiRefObject {
-  public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    unsigned int IncRefCount() {
-        return _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-    }
-    unsigned int DecRefCount() {
-        unsigned int count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-};
 class BSHandleRefObject : public NiRefObject {
   public:
     unsigned int IncRefCount() {
@@ -84,28 +70,12 @@ template <class T, class H> class BSPointerHandle : public H {
     BSPointerHandle() {}
     BSPointerHandle(const H &other) : H(other) {}
 };
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 &operator=(const NiPoint3 &other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3A Angle;
     NiPoint3A Location;
     TESBoundObject *pObjectReference;
-};
-class BaseFormComponent {
-  public:
-    virtual ~BaseFormComponent();
 };
 class TESForm : public BaseFormComponent {
   public:

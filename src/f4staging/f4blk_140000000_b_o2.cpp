@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140000000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "Setting.h"
@@ -257,12 +261,6 @@ void FUN_14000b180(__m128* dst, const __m128* src) {
 
 // @f4 0x14000b190
 namespace f4m_14000b190 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-};
-
 template <class T>
 struct BSAutoLockWriteLockPolicy;
 
@@ -573,23 +571,10 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
 // @f4 0x14000b400
 namespace f4m_14000b400 {
 class TESFile;
-class TESForm;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class TBO_InstanceData;
 
-// The base of the parts a form is built from.  src: PC_PDB_2019 (class name); virtual functions src: modding
-// community (CommonLibF4), order checked against the executable's vtable
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* apComponent, TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); virtual functions src: modding community
 // (CommonLibF4; slots 0x0C, 0x10 and 0x1A agree with the bound names)
 class TESForm : public BaseFormComponent {
@@ -1606,18 +1591,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

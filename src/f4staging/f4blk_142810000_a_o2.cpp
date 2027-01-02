@@ -1,6 +1,11 @@
 // src/f4staging/f4blk_142810000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -798,30 +803,10 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-class NiPoint2
-{
-public:
-    float x, y;
-};
-
 class __declspec(align(16)) NiPoint4
 {
 public:
     float x, y, z, w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 class NiPlane
@@ -842,28 +827,12 @@ public:
     unsigned int uiUnknown6C; // meaning unknown
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void UnknownVirtual08();
-
-    unsigned int uiRefCount;
-};
-
 class NiObjectNET : public NiObject
 {
 public:
     BSFixedString m_kName;
     NiTimeController* pControllers;
     NiExtraDataContainer* pExtraData;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 kCenter;
-    float fRadius;
 };
 
 class NiAVObject : public NiObjectNET

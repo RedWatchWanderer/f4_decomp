@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -29,14 +31,6 @@ public:
 
 // src: PDB 1.10.155 (static const member hNull of BSUntypedPointerHandle<21, 5>)
 extern BSUntypedPointerHandle<21, 5> DAT_1438cce04;
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (class, the members, GetDeleted; the size, 0x20)
 class TESForm
@@ -461,15 +455,6 @@ public:
     {
         TManagerInterface::GetSmartPointer(ahHandle, *this);
     }
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 class BSExtraData

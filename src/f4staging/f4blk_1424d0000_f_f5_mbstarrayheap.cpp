@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BaseFormComponent.h"
@@ -16,15 +17,6 @@ namespace f4m_1424dfe70 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 extern float DAT_142c48d60; // src: PDB 1.10.155 0x142c48d60
-
-// src: PDB 1.10.155 (base, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>

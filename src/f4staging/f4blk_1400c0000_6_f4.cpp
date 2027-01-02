@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -542,16 +543,6 @@ public:
     virtual void Virtual044();
     virtual void Virtual045();
     virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
-};
-
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
 };
 
 // src: PC_PDB_2019 (class name)

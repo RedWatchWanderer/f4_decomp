@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1411d0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -321,15 +323,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, uint64_t auiVal, unsigned int auiStart);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiLock;
-};
-
 template <class T>
 struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -356,11 +349,6 @@ class CombatObject : public CombatObjectBase {
 };
 
 class CombatPathController : public CombatObject {
-};
-
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
 };
 
 class CombatPath;

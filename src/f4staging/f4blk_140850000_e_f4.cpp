@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140850000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -9,13 +12,6 @@
 // @f4 0x14085eb20
 namespace f4m_14085eb20 {
 class CombatNavmeshSearch; class CombatPathBuilder; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
-class NiPoint3 {
-public:
-    float x,y,z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
-struct NiPoint2 { float x,y; };
 template<class T> struct RequestPointer { T* pObject; };
 void FUN_141b10fd0(BSTArrayHeapAllocator*);
 void FUN_141b10d00(BSTArrayBase*);
@@ -46,7 +42,6 @@ struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase ba
 struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
 struct MeanderSettingsData { enum MeanderType { NONE=0 } eType; NiPoint2 AmplitudeRange, WavelengthRange; };
 class IMovementParameters;
-struct BSIntrusiveRefCounted { unsigned int m_refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
@@ -130,10 +125,6 @@ struct BSFastNavmeshTriHandle { BSNavmesh* pNavMesh;unsigned short usTriangle; }
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
-class NiRefObject {
-public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;
- void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0) DeleteThis(); }
-};
 class CombatObject : public NiRefObject {};
 class CombatTargetLocationSearch : public CombatObject {};
 template<class T> class NiPointer {

@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140580000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimeStamp.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -346,7 +350,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template <class T>
 class BSTEventSource
@@ -364,7 +367,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR
@@ -543,13 +545,6 @@ public:
 };
 extern MenuTopicManager* DAT_1458ceb30; // MenuTopicManager::pinstanceS
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -570,7 +565,6 @@ class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TE
 class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
-struct AITimeStamp { float fTimeStamp; };
 
 // Bases and members from the 2019 symbols; members of types this file does not model are unknowns.
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,

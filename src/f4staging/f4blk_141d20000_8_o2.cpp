@@ -1,13 +1,13 @@
 // src/f4staging/f4blk_141d20000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <string.h>
-#include "NiPoint3.h"
 #include <intrin.h>
 
 // @f4 0x141d28110
@@ -364,22 +364,6 @@ class NiCollisionObject;
 class NiCullingProcess;
 class NiUpdateData;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
-
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -442,9 +426,6 @@ private:
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* m_pExtraData;
 };
-
-struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
-struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {
 public:

@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_141020000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -12,7 +15,6 @@ class HandleManager;
 class AIProcess;
 class TESPackage;
 class TESObjectCELL;
-class ActorValueInfo;
 class CombatController;
 class DetectionListener;
 class CombatController;
@@ -89,19 +91,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -130,15 +119,6 @@ public:
     uint64_t uiUnknownF8;   // meaning unknown
     uint64_t uiUnknown100;  // meaning unknown
     uint64_t uiUnknown108;  // meaning unknown
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
 };
 
 class ActorState

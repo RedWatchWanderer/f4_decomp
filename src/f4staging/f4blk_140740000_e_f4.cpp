@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140740000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -256,7 +257,6 @@ void NavMeshInfoMap::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor) {
 
 // @f4 0x14074ee50
 namespace f4m_14074ee50 {
-class BSReadWriteLock;
 extern void FUN_141b10930(BSReadWriteLock *self);
 extern bool FUN_141b10f40(BSTArrayBase *self, void *arFunctor,
                           unsigned int auiAllocSize,
@@ -288,9 +288,6 @@ public:
     if (index != ~0u)
       new (static_cast<T *>(data) + index) T(value);
   }
-};
-class BSReadWriteLock {
-  unsigned state[2];
 };
 class ReadLockGuard {
   BSReadWriteLock *lock;

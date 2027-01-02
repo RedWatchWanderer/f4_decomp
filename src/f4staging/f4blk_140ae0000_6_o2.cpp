@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140ae0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "BSTArray.h"
 
@@ -603,23 +605,6 @@ bool FUN_140ae6b50()
 
 // @f4 0x140ae6b70
 namespace f4m_140ae6b70 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 0x08
-};
-
 class BSTriShape : public NiRefObject
 {
 };
@@ -817,13 +802,6 @@ void FUN_140ae6c80(RenderTarget* target, RenderContext* context, const ViewRect*
 
 // @f4 0x140ae6e60
 namespace f4m_140ae6e60 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 class NiPoint3
 {
 public:

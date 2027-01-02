@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140db0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -257,18 +260,6 @@ public:
     bool HasAnimationGraphManager() const;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 // Stand-in for BSTEventSource<ActorValueEvents::ActorValueChangedEvent> (0x58 bytes).
 struct ActorValueChangedEventSource
 {
@@ -516,22 +507,6 @@ public:
   virtual void unresolved_vfunc_15();
   virtual void PostUpdateAnimationGraphManager(const void *aspManager) const;
   virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool &arOut) const;
-};
-
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-};
-
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  unsigned char pad_0008[0x10];
 };
 
 class ActorState {

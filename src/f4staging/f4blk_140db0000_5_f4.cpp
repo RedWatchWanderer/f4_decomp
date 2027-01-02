@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140db0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -35,12 +39,6 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
 };
 
 class RefrInteraction : public BSIntrusiveRefCounted
@@ -117,12 +115,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -160,15 +152,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -1359,14 +1342,6 @@ void Unknown140db5cc0::FUN_140db5cc0()
 
 // @f4 0x140db5fd0
 namespace f4m_140db5fd0 {
-// src: Bethesda's BSReadWriteLock (UnlockWrite is a named function)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint8_t unk00[8];
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock); // LockForWrite
 void FUN_1400804c0(void* list, uint8_t flags);
 

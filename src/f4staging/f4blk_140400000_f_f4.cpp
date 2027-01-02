@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "BSSpinLock.h"
 
@@ -66,15 +67,6 @@ public:
 
 private:
     char extraListFields[0x18];
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int state[2];
 };
 
 template <class T> struct BSAutoLockReadLockPolicy {

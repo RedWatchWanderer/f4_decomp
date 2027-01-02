@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1409d0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -562,11 +564,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer {
 public:
     void* pFiles;  // meaning unknown
@@ -734,11 +731,6 @@ struct SetAddonTextureDegradeFunctor;
 BGSKeyword* FUN_1401e2a10();  // PowerArmor::GetFrameKeyword
 // BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::SetAddonTextureDegradeFunctor>
 void FUN_1409d7730(BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>* apArray, const SetAddonTextureDegradeFunctor& arFunctor);
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:
@@ -1252,11 +1244,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer {
 public:
     void* pFiles;  // meaning unknown
@@ -1425,11 +1412,6 @@ BGSKeyword* FUN_1401e2a10();  // PowerArmor::GetFrameKeyword
 // BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::QueueAddonsFunctor>
 void FUN_1409d76c0(BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>* apArray, const QueueAddonsFunctor& arFunctor);
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
-
 class BGSInventoryItem {
 public:
     class Stack : public BSIntrusiveRefCounted {
@@ -1593,10 +1575,8 @@ uint32_t FUN_1409d99c0(RecordList* list, Holder* holder)
 // @f4 0x1409d9a50
 namespace f4m_1409d9a50 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class TESBoundObject:public TESForm {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* get()const{return pPtr;}T* operator->()const{return pPtr;}};
 class ExtraDataList;

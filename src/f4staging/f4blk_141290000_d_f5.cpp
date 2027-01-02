@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_141290000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiMatrix3.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -31,10 +35,6 @@ public:
 
 template <class T, class TAllocator = BSTArrayHeapAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase {};
-
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 template <class T>
 struct BSTSingletonImplicit {
@@ -100,11 +100,6 @@ namespace BGSInventoryListEvent { struct Event; }
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class ActorValueOwner {
@@ -297,11 +292,6 @@ public:
     int eInputContext;
 };
 
-struct BSReadWriteLock {
-    unsigned int uiThreadID;
-    unsigned int uiLock;
-};
-
 struct HUDModeType {
     BSFixedString Name;
 };
@@ -321,18 +311,6 @@ public:
     BSTArray<UIShaderFXInfo, BSTArrayHeapAllocator> CachedBackgroundFXInfosA;
     BSReadWriteLock CachedQuadsLock;
     BSTOptional<HUDModeType> MenuHUDMode;
-};
-
-struct NiPoint4 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 struct BSSoundHandle {

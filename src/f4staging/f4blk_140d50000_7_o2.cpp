@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140d50000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -803,16 +807,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -842,11 +836,6 @@ public:
     virtual ~MagicTarget();
     virtual bool AddTarget(AddTargetData& arData);
     virtual TESObjectREFR* GetTargetStatsObject();
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFullName : public BaseFormComponent {
@@ -947,11 +936,6 @@ public:
     uint64_t uiUnknown00;
     uint64_t uiUnknown08;
     EffectSetting* pEffectSetting;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
 };
 
 class ActiveEffectReferenceEffectController {

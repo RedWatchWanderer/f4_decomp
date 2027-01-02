@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141280000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -110,15 +111,6 @@ public:
     NiCamera* pCamera;
     unsigned int Flags,RenderObjects,FadeNodeDepth;
 };
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(newRefCount==0) DeleteThis(); }
-    unsigned int m_uiRefCount;
-};
 template<class T> class NiPointer
 {
 public:
@@ -156,7 +148,6 @@ public:
     float fFadeAmount;
     unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
 };
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 class TESFileContainer { public: const TESFileArray* pArray; };
 class TESForm : public BaseFormComponent

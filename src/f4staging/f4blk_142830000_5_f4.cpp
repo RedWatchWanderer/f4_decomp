@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_142830000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -10,19 +14,6 @@
 namespace f4m_1428350f0 {
 class NiRTTI;
 class NiCloningProcess;
-
-class NiRefObject {
-public:
-  virtual ~NiRefObject() throw();
-  virtual void DeleteThis() throw();
-  long m_uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() throw() {
-    unsigned int uiRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (uiRefCount == 0)
-      DeleteThis();
-  }
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -170,21 +161,6 @@ namespace f4m_142835e10 {
 // BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c6b140[];
 extern const void* DAT_142c496c8[];
-
-struct NiMatrix3 {
-    float entry[3][4];
-};
-
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiNode;
 class NiTimeController;
